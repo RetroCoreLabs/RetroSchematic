@@ -69,6 +69,7 @@ same pins, and `ReadFrom` still says which file they come from.
 | Block menu: put a port on an edge, move a port earlier or later | `set_port_position` |
 | Drag an instance; drag parts onto an instance | `move_instance`; `move_into_block` |
 | Drag a chip; drag a connector box | `move_part`; `move_connector` |
+| View > Whole card: a block's place on the plane (`layout.blocks`; dragging a frame is not built yet) | `set_block_offset` |
 | View > Back, Forward | not a tool: the window's own history of where the user looked. `enter_block`, `leave_block` and `set_page` say where the tools work |
 | View > ND 1976 symbols, Modern symbols | `export_svg` (`symbols`), `set_display` (`symbols`, saved with the sheet) |
 | View > Show pin numbers, board positions, port arrows, buses | `set_display` (saved with the sheet); `export_svg` (`buses`) |

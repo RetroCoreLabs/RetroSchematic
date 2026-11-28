@@ -269,6 +269,36 @@ namespace RetroSchematic.Model
             for (int i = 0; blocks != null && i < blocks.Count; i++)
                 CheckNoLoop(blocks[i], byName, new List<string>());
             CheckSwitches(netlist);
+            CheckBlockOffsets(netlist, byName);
+        }
+
+        /// <summary>
+        /// The frame places of the whole-card plane (<c>layout.blocks</c>, docs/FORMAT.md): on the
+        /// top level only, each naming a block of the file once, at 0 or more on both axes.
+        /// </summary>
+        private static void CheckBlockOffsets(Netlist netlist, Dictionary<string, BlockDefinition> byName)
+        {
+            for (int i = 0; netlist.Blocks != null && i < netlist.Blocks.Count; i++)
+            {
+                if (netlist.Blocks[i].Layout?.Blocks != null)
+                    throw new NetlistException($"Block {netlist.Blocks[i].Name}: layout.blocks is only allowed on the top level.");
+            }
+            List<BlockOffset>? offsets = netlist.Layout?.Blocks;
+            if (offsets == null)
+                return;
+            if (netlist.FormatVersion == SupportedFormatVersion)
+                throw new NetlistException("A version 1 file cannot have layout.blocks; it has no blocks.");
+            HashSet<string> seen = new(StringComparer.Ordinal);
+            for (int i = 0; i < offsets.Count; i++)
+            {
+                BlockOffset o = offsets[i];
+                if (!byName.ContainsKey(o.Block))
+                    throw new NetlistException($"layout.blocks names block {o.Block}, which is not in the file.");
+                if (!seen.Add(o.Block))
+                    throw new NetlistException($"layout.blocks places block {o.Block} twice.");
+                if (!double.IsFinite(o.X) || !double.IsFinite(o.Y) || o.X < 0 || o.Y < 0)
+                    throw new NetlistException($"layout.blocks: block {o.Block} must be at 0 or more on both axes.");
+            }
         }
 
         /// <summary>

@@ -2,7 +2,7 @@
 
 Outstanding work only. Finished items are deleted.
 
-**Next:** whole-card view step 2.
+**Next:** whole-card view step 4 (hand moving), after the owner has looked at the wire limit below.
 
 ## Full review: what is left (review done 2026-11-28)
 
@@ -26,10 +26,12 @@ One extra "Whole card" view shows every block of a card on one plane. Decided:
   writes the same position as a move on the block's own page.
 
 Steps, smallest useful first:
-2. Card plane: wires between the frames (today each block names its port signals at its
-   edge), and a stored offset per block (`layout.blocks`). The builder itself is done
-   (RetroSchematic.Render/CardPlane.cs: framed areas packed in rows, a hidden block folds
-   into a small box in its own slot, a chip drawn in two blocks keeps both frames).
+- Wire or name tag on the plane: the limit is `CardPlane.LongHop` = 3000 mm (width plus height
+  of the box round a signal's port ends). Measured on 3207 (167 signals with two or more ends):
+  3000 -> 26 wires, 137 long-hop tags, 4 with no clean path, 0.9 s to draw; 6000 -> 38 wires,
+  111, 18, 1.4 s; 10000 -> 107 wires, 16, 44, 5.6 s. The owner picks the limit. Ports sit on
+  fixed sides (inputs left), which makes most hops long; putting a port on the side that faces
+  its partner is not done.
 4. Hand moving: tests for the moves that work now (chip, connector, block box, undo, save and
    load), a ghost outline while dragging, hand-drawn wires that stretch to follow a moved chip,
    dragging a piece of wire sideways.

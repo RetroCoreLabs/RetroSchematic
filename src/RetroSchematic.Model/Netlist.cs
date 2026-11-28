@@ -525,6 +525,34 @@ namespace RetroSchematic.Model
         /// Drawing only - a bus never changes what is connected to what.
         /// </summary>
         public List<BusLine>? Buses { get; set; }
+
+        /// <summary>
+        /// Where a block's frame stands on the whole-card plane, one entry per block placed by
+        /// hand, or null for none. Top level only; drawing only (docs/FORMAT.md).
+        /// </summary>
+        public List<BlockOffset>? Blocks { get; set; }
+    }
+
+    /// <summary>
+    /// The place of one block's frame on the whole-card plane: its top left corner, in drawing
+    /// units (mm) from the plane's top left. A block without an entry is packed in with the rest.
+    /// </summary>
+    public sealed class BlockOffset
+    {
+        /// <summary>
+        /// The block's name (a block definition with chips).
+        /// </summary>
+        public string Block { get; set; } = "";
+
+        /// <summary>
+        /// The frame's left edge, 0 or more.
+        /// </summary>
+        public double X { get; set; }
+
+        /// <summary>
+        /// The frame's top edge, 0 or more.
+        /// </summary>
+        public double Y { get; set; }
     }
 
     /// <summary>

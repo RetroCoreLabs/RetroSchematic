@@ -218,7 +218,13 @@ namespace RetroSchematic.Desktop
             else
             {
                 _pickedSwitch = "";
-                _session.PickAndTrace(b.Owner);
+                // the chip is picked in the block that holds it (on the whole-card plane as
+                // part:BLOCK/14D; on a block's drawing the block is opened when needed)
+                string level = string.Join("/", _session.Editor.LevelPath);
+                _session.PickChip(b.Owner);
+                // a chip inside another block opened that block, as a Bus use pick does
+                if (level != string.Join("/", _session.Editor.LevelPath))
+                    ShowEditState();
             }
             FrontView.PickedRef = b.Ref;
             BackView.PickedRef = b.Ref;
@@ -330,7 +336,8 @@ namespace RetroSchematic.Desktop
                 _pcbProblem = "The board type " + _pcbTemplate.Id + " has no columns yet (open).";
             Side(BoardSide.Component);
             Side(BoardSide.Solder);
-            string picked = _session.Selected.StartsWith("part:", StringComparison.Ordinal) ? _session.Selected.Substring(5) : _pickedSwitch.Length > 0 ? _pickedSwitch : "";
+            // a pick on the whole-card plane carries its block; the photo knows only the position
+            string picked = _session.Selected.StartsWith("part:", StringComparison.Ordinal) ? _session.PartRefOf(_session.Selected) : _pickedSwitch.Length > 0 ? _pickedSwitch : "";
             FrontView.PickedRef = picked;
             BackView.PickedRef = picked;
             string pickedNet = _session.Selected.StartsWith("net:", StringComparison.Ordinal) ? _session.Selected : "";

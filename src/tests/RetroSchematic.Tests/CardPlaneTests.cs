@@ -122,15 +122,26 @@ namespace RetroSchematic.Tests
                 Assert.That(folded.InstanceFrames[names[i]], Is.EqualTo(all.InstanceFrames[names[i]]), names[i] + " does not move");
             }
 
+            // the port names are written inside the folded box, and every port end is on its edge
+            // (one stub out), the same height as when the block is shown
             BlockDefinition lo = Hierarchy.FindBlock(root, "LO_FLOPPY")!;
             List<string> texts = new();
             for (int i = 0; i < folded.Items.Count; i++)
             {
-                if (folded.Items[i].Owner == "block:LO_FLOPPY" && folded.Items[i].Kind == DrawKind.Text)
-                    texts.Add(folded.Items[i].Text);
+                DrawItem it = folded.Items[i];
+                if (it.Kind == DrawKind.Text && it.Role == DrawRole.PinName && it.Y1 > shut.Y && it.Y1 < shut.Y + shut.Height
+                    && it.X1 > shut.X && it.X1 < shut.X + shut.Width)
+                    texts.Add(it.Text);
             }
             for (int p = 0; p < lo.Ports.Count; p++)
+            {
                 Assert.That(texts, Does.Contain(lo.Ports[p].Name), "port " + lo.Ports[p].Name);
+                string key = "LO_FLOPPY:" + lo.Ports[p].Name + ".0";
+                DrawPoint end = folded.Pins[key];
+                Assert.That(end.Y, Is.EqualTo(all.Pins[key].Y), key);
+                Assert.That(end.X < shut.X || end.X > shut.X + shut.Width, Is.True, key + " is outside the box");
+                Assert.That(System.Math.Min(System.Math.Abs(end.X - shut.X), System.Math.Abs(end.X - shut.X - shut.Width)), Is.LessThan(18), key + " is on its edge");
+            }
         }
 
         [Test]

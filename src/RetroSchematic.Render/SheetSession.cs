@@ -52,6 +52,10 @@ namespace RetroSchematic.Render
         private readonly HashSet<string> _tracePins = new(StringComparer.Ordinal);
         private readonly HashSet<string> _traceOwners = new(StringComparer.Ordinal);
 
+        // on the whole-card plane, a traced card signal: the owners of its signal inside each block
+        // (net:BLOCK/KEY), lit with the wires between the frames
+        private readonly HashSet<string> _traceNets = new(StringComparer.Ordinal);
+
         /// <summary>
         /// Called after the drawing was laid out again (new style, new options, or an edit).
         /// </summary>
@@ -352,31 +356,38 @@ namespace RetroSchematic.Render
         /// </param>
         public void Trace(string net)
         {
-            // on the whole-card plane the key carries its block (LO_SCSI/BD~00_0); every pin and
-            // owner traced then carries the same block, as the plane's steps do
-            SheetEditor ed = LevelOfName(net, out string local, out string prefix);
-            Netlist level = ed.Netlist;
-            Net? n = local.Length == 0 ? null : ed.FindNetByKey(local);
             _tracePins.Clear();
             _traceOwners.Clear();
+            _traceNets.Clear();
             _place = -1;
-            Traced = n == null ? "" : prefix + SheetLayout.NetKey(n);
+            // on the whole-card plane a card signal (the owner of the wires between the frames)
+            // is traced in every block it reaches through a port
+            CardSignal? card = CardSignalOf(net);
+            if (card != null)
+            {
+                Traced = net;
+                for (int e = 0; e < card.Ends.Count; e++)
+                {
+                    CardPortEnd end = card.Ends[e];
+                    string prefix = end.Block + "/";
+                    SheetEditor inside = LevelOfName(prefix + SheetLayout.NetKey(end.Inner), out _, out _);
+                    _tracePins.Add(end.Key);
+                    _traceNets.Add("net:" + prefix + SheetLayout.NetKey(end.Inner));
+                    TracePins(inside.Netlist, end.Inner, prefix);
+                }
+                TraceChanged?.Invoke(this);
+                return;
+            }
+            // on the whole-card plane the key carries its block (LO_SCSI/BD~00_0); every pin and
+            // owner traced then carries the same block, as the plane's steps do
+            SheetEditor ed = LevelOfName(net, out string local, out string prefixOf);
+            Netlist level = ed.Netlist;
+            Net? n = local.Length == 0 ? null : ed.FindNetByKey(local);
+            Traced = n == null ? "" : prefixOf + SheetLayout.NetKey(n);
             if (n != null)
             {
-                for (int i = 0; i < n.Pins.Count; i++)
-                {
-                    string at = n.Pins[i].At;
-                    _tracePins.Add(prefix + at);
-                    string part = n.Pins[i].PartRef;
-                    _traceOwners.Add("part:" + prefix + part);
-                    int pin = n.Pins[i].Pin;
-                    for (int g = 0; g < level.Gates.Count; g++)
-                    {
-                        Gate gate = level.Gates[g];
-                        if (gate.Part == part && (gate.Output == pin || gate.Inputs.Contains(pin)))
-                            _traceOwners.Add("gate:" + prefix + gate.Id);
-                    }
-                }
+                string prefix = prefixOf;
+                TracePins(level, n, prefix);
                 BusLine? onBus = ed.BusOf(n);
                 if (onBus != null)
                     _traceOwners.Add("bus:" + prefix + onBus.Name);
@@ -401,6 +412,26 @@ namespace RetroSchematic.Render
             TraceChanged?.Invoke(this);
         }
 
+        // the pins of a traced signal on one level, with the parts and gates they belong to, each
+        // name with the prefix in front (a block and a slash on the whole-card plane)
+        private void TracePins(Netlist level, Net n, string prefix)
+        {
+            for (int i = 0; i < n.Pins.Count; i++)
+            {
+                string at = n.Pins[i].At;
+                _tracePins.Add(prefix + at);
+                string part = n.Pins[i].PartRef;
+                _traceOwners.Add("part:" + prefix + part);
+                int pin = n.Pins[i].Pin;
+                for (int g = 0; g < level.Gates.Count; g++)
+                {
+                    Gate gate = level.Gates[g];
+                    if (gate.Part == part && (gate.Output == pin || gate.Inputs.Contains(pin)))
+                        _traceOwners.Add("gate:" + prefix + gate.Id);
+                }
+            }
+        }
+
         /// <summary>
         /// What the trace makes of a drawing step.
         /// </summary>
@@ -414,7 +445,7 @@ namespace RetroSchematic.Render
         {
             if (Traced.Length == 0)
                 return TraceRole.None;
-            if (item.Owner == "net:" + Traced)
+            if (item.Owner == "net:" + Traced || _traceNets.Contains(item.Owner))
                 return TraceRole.Signal;
             if (item.Owner.StartsWith("pin:", StringComparison.Ordinal) && _tracePins.Contains(item.Owner.Substring(4)))
                 return TraceRole.Signal;
@@ -451,6 +482,16 @@ namespace RetroSchematic.Render
         public List<string> TracedPins()
         {
             List<string> list = new();
+            // a card signal on the whole-card plane: its pins in every block it reaches
+            CardSignal? card = CardSignalOf(Traced);
+            for (int e = 0; card != null && e < card.Ends.Count; e++)
+            {
+                List<PinReference> pins = card.Ends[e].Inner.Pins;
+                for (int i = 0; i < pins.Count; i++)
+                    list.Add(card.Ends[e].Block + "/" + pins[i].At);
+            }
+            if (card != null)
+                return list;
             // on the whole-card plane the pins carry the block, as the plane's pin points do
             SheetEditor ed = LevelOfName(Traced, out string local, out string prefix);
             Net? n = local.Length == 0 ? null : ed.FindNetByKey(local);
@@ -679,6 +720,9 @@ namespace RetroSchematic.Render
             string t = text.Trim();
             if (t.Length == 0)
                 return found;
+            // the whole-card plane shows every block: search them all, each result with its block
+            if (WholeCard)
+                return SearchPlane(t);
             Netlist n = Netlist;
             for (int i = 0; i < n.Parts.Count; i++)
             {

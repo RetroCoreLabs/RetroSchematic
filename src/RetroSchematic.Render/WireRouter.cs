@@ -119,6 +119,25 @@ namespace RetroSchematic.Render
         public void Reserve(double left, double top, double right, double bottom, int net) => Mark(left, top, right, bottom, net);
 
         /// <summary>
+        /// Opens every grid point inside a box to all wires again, where <see cref="Reserve"/>
+        /// kept it for one signal. A point closed with <see cref="Block"/> stays closed, and a
+        /// wire already laid there stays.
+        /// </summary>
+        /// <param name="left">
+        /// Left edge.
+        /// </param>
+        /// <param name="top">
+        /// Top edge.
+        /// </param>
+        /// <param name="right">
+        /// Right edge.
+        /// </param>
+        /// <param name="bottom">
+        /// Bottom edge.
+        /// </param>
+        public void Release(double left, double top, double right, double bottom) => Mark(left, top, right, bottom, 0);
+
+        /// <summary>
         /// Routes one signal between its pin ends. Each pin end is given with the direction a wire
         /// must leave it in (away from its chip). Nothing is kept when any pin cannot be reached.
         /// </summary>

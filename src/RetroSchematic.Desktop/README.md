@@ -105,7 +105,7 @@ The toolbar has four view buttons (also View menu, F5-F8):
 | F6 | Original | the original schematic page the sheet was read from; a page picker appears when there are several |
 | F7 | PCB front | the photo of the component side |
 | F8 | PCB back | the photo of the solder side |
-| Shift+F5 | Whole card | every block on one plane, read-only; a block's corner switch folds it, the Blocks list ticks blocks on and off (remembered per card), the arrows step between the shown blocks |
+| Shift+F5 | Whole card | every block on one plane, read-only; a block's corner switch folds it, the Blocks list ticks blocks on and off (remembered per card), the arrows step between the shown blocks. Input ports are listed on a frame's left edge, the others on its right; wires join the ports that carry the same signal, and a signal whose ends lie far apart (or that has no clean path) gets a name tag at each end instead. A click on a wire, tag or port name traces the signal in every block. The search box finds parts, signals and pins in every block. A block's place can be fixed with the MCP tool `set_block_offset` |
 
 Every view zooms with the wheel, moves with a drag and fits with Ctrl+Enter or the Fit button,
 and keeps its own zoom when you switch away and back. The pages and photos are the sheet's

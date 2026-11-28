@@ -942,6 +942,33 @@
       "description": "Drawing only, never connections: wire paths fixed by hand. Optional (added within version 1).",
       "additionalProperties": false,
       "properties": {
+        "blocks": {
+          "type": "array",
+          "description": "Top level only: where a block's frame stands on the whole-card plane, its top left corner in mm. A block without an entry is packed in with the others. Drawing only. Optional (added within version 2, 2026-11-29).",
+          "items": {
+            "type": "object",
+            "required": [
+              "block",
+              "x",
+              "y"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "block": {
+                "type": "string",
+                "description": "The block's name."
+              },
+              "x": {
+                "type": "number",
+                "minimum": 0
+              },
+              "y": {
+                "type": "number",
+                "minimum": 0
+              }
+            }
+          }
+        },
         "wires": {
           "type": "array",
           "items": {

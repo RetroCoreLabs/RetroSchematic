@@ -699,6 +699,100 @@ namespace RetroSchematic.Render
         }
 
         /// <summary>
+        /// Puts a block's frame at a fixed place on the whole-card plane (<c>layout.blocks</c> on
+        /// the top level, docs/FORMAT.md); the other frames are packed round it. Drawing only;
+        /// one undo step. Works on any level: the place belongs to the whole card.
+        /// </summary>
+        /// <param name="block">
+        /// The block, one with chips (only those are on the plane).
+        /// </param>
+        /// <param name="x">
+        /// The frame's left edge in mm, 0 or more.
+        /// </param>
+        /// <param name="y">
+        /// The frame's top edge in mm, 0 or more.
+        /// </param>
+        /// <exception cref="SheetEditException">
+        /// Read-only, no such block on the plane, or a place below 0.
+        /// </exception>
+        public void SetBlockOffset(string block, double x, double y)
+        {
+            CheckWritable();
+            CheckPlaneBlock(block);
+            if (!double.IsFinite(x) || !double.IsFinite(y) || x < 0 || y < 0)
+                throw new SheetEditException("A block's place on the plane is 0 or more on both axes.");
+            Snapshot();
+            Root.Layout ??= new SheetLayoutSection();
+            Root.Layout.Blocks ??= new List<BlockOffset>();
+            BlockOffset? o = FindBlockOffset(block);
+            if (o == null)
+                Root.Layout.Blocks.Add(new BlockOffset { Block = block, X = x, Y = y });
+            else
+            {
+                o.X = x;
+                o.Y = y;
+            }
+            Done();
+        }
+
+        /// <summary>
+        /// Lets a block's frame be packed with the others again (drops its fixed place on the
+        /// whole-card plane). One undo step.
+        /// </summary>
+        /// <param name="block">
+        /// The block.
+        /// </param>
+        /// <exception cref="SheetEditException">
+        /// Read-only, or the block has no fixed place.
+        /// </exception>
+        public void ClearBlockOffset(string block)
+        {
+            CheckWritable();
+            BlockOffset o = FindBlockOffset(block)
+                ?? throw new SheetEditException($"Block {block} has no fixed place on the plane.");
+            Snapshot();
+            // Snapshot writes the card and keeps the same objects, so o is still in the list
+            Root.Layout!.Blocks!.Remove(o);
+            if (Root.Layout.Blocks.Count == 0)
+                Root.Layout.Blocks = null;
+            Done();
+        }
+
+        /// <summary>
+        /// A block's fixed place on the whole-card plane, or null when it is packed.
+        /// </summary>
+        /// <param name="block">
+        /// The block.
+        /// </param>
+        /// <returns>
+        /// The entry of <c>layout.blocks</c>, or null.
+        /// </returns>
+        public BlockOffset? FindBlockOffset(string block)
+        {
+            List<BlockOffset>? list = Root.Layout?.Blocks;
+            for (int i = 0; list != null && i < list.Count; i++)
+            {
+                if (list[i].Block == block)
+                    return list[i];
+            }
+            return null;
+        }
+
+        // only a block with chips is a frame on the plane (CardPlane.Areas)
+        private void CheckPlaneBlock(string block)
+        {
+            List<BlockDefinition> areas = CardPlane.Areas(Root);
+            for (int i = 0; i < areas.Count; i++)
+            {
+                if (areas[i].Name == block)
+                    return;
+            }
+            throw new SheetEditException(Hierarchy.FindBlock(Root, block) == null
+                ? $"There is no block {block}."
+                : $"Block {block} holds no chips, so it is not a frame on the whole-card plane.");
+        }
+
+        /// <summary>
         /// Copies the view's layout and instances back into its block, so a snapshot or a save
         /// holds them.
         /// </summary>

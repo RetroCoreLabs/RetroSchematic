@@ -572,6 +572,12 @@ namespace RetroSchematic.Render
         public Dictionary<string, List<List<DrawPoint>>> WireBranches { get; } = new(StringComparer.Ordinal);
 
         /// <summary>
+        /// On the whole-card plane: the signals that end in a name tag at their port ends instead
+        /// of a wire between the frames, by key, with why (see <see cref="CardPlane"/>).
+        /// </summary>
+        public Dictionary<string, string> NameTags { get; } = new(StringComparer.Ordinal);
+
+        /// <summary>
         /// Signals whose stored wire path was kept as it was.
         /// </summary>
         public List<string> KeptWires { get; } = new();

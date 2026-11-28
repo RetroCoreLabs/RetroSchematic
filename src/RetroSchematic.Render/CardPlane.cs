@@ -14,13 +14,13 @@ namespace RetroSchematic.Render
     /// The whole card on one plane: every block that holds chips is drawn as it is on its own
     /// (all of it, no pages), moved into place inside a labelled frame, and the frames are
     /// packed in rows. A hidden block is folded into a small dashed box with its port names.
+    /// Wires between the frames join the port ends that carry the same card signal.
     /// </summary>
     /// <remarks>
     /// Decided 2026-11-28 (docs/PLAN.md, "Whole-card view"):
     ///  - blocks as framed areas, each laid out as on its own page;
-    ///  - a hidden block folds into a small box that keeps its port names, so nothing moves.
-    /// Not done yet: wires between the frames (each block still names its port signals at its
-    /// edge), and a stored offset per block (the frames are packed in a fixed order).
+    ///  - a hidden block folds into a small box that keeps its port names, so nothing moves;
+    ///  - wires join the ports, with name tags for long hops.
     /// <para>
     /// Every name a block brings onto the plane carries that block: an owner <c>part:14D</c>
     /// inside block LO_SCSI becomes <c>part:LO_SCSI/14D</c>, a pin key <c>14D.3</c> becomes
@@ -28,11 +28,35 @@ namespace RetroSchematic.Render
     /// connectors. So a pick tells which block it came from, and a chip used in two blocks
     /// (14D on card 3207) is two different picks. <see cref="Qualify"/> makes such a name.
     /// </para>
+    /// <para>
+    /// Ports: each frame has a band on its left edge for the input ports and one on its right
+    /// edge for the others (output and both ways), one row per signal (a bus port has a row per
+    /// signal it carries), in port order. Each row ends in a short stub outside the frame: the
+    /// port end. A folded block keeps the same bands, so its port names are where its wires end.
+    /// The port names, stubs, wires and name tags belong to the card signal
+    /// (<see cref="CardSignal"/>, owner <c>net:KEY</c>), so a trace or a pick of it lights them.
+    /// </para>
+    /// <para>
+    /// Wire or name tag, the rule: a card signal with two or more port ends on the plane gets a
+    /// wire when the box round its ends is at most <see cref="LongHop"/> wide plus high, and the
+    /// router finds a path that stays within <see cref="Reach"/> of that box, round every frame,
+    /// crossing other wires only at a right angle. Otherwise each of its ends gets a name tag:
+    /// the ND net label (a diamond and the signal's name) beside the stub. A signal with one port
+    /// end on the plane gets a name tag when it also goes somewhere off the plane (a card
+    /// connector pin, a chip on the top level), and nothing else when it goes nowhere else.
+    /// Signals are routed shortest first. The room for every end's name tag is kept free of
+    /// other signals' wires until the end is wired, so a tag never lies on a wire.
+    /// </para>
+    /// <para>
+    /// Places: a block named in <c>layout.blocks</c> (top level) has its frame there; the other
+    /// frames are packed in rows round those, never on top of one.
+    /// </para>
     /// </remarks>
     public static class CardPlane
     {
         /// <summary>
-        /// The space between two frames, in drawing units.
+        /// The smallest space between two frames, in drawing units; the space grows when the
+        /// name tags need more room (two tags face each other in it, with room for wires).
         /// </summary>
         public const double Gap = 60;
 
@@ -41,9 +65,16 @@ namespace RetroSchematic.Render
         /// </summary>
         public const double HeaderHeight = 26;
 
-        // the font size of a frame's name and of a folded block's port list
-        private const double NameFont = 16;
-        private const double PortFont = 9;
+        /// <summary>
+        /// The longest hop drawn as a wire: the width plus the height of the box round a card
+        /// signal's port ends, in drawing units. A signal that spreads wider gets name tags.
+        /// </summary>
+        public const double LongHop = 3000;
+
+        /// <summary>
+        /// How far a wire between frames may stray outside the box round its ends.
+        /// </summary>
+        public const double Reach = 240;
 
         /// <summary>
         /// The owner prefix of a frame's on/off switch: a click on an owner
@@ -51,12 +82,43 @@ namespace RetroSchematic.Render
         /// </summary>
         public const string SwitchOwner = "blockswitch:";
 
+        /// <summary>
+        /// Why a card signal got name tags: its ends lie further apart than <see cref="LongHop"/>.
+        /// </summary>
+        public const string TagLongHop = "long hop";
+
+        /// <summary>
+        /// Why a card signal got name tags: the router found no clean path.
+        /// </summary>
+        public const string TagNoRoute = "no clean route";
+
+        /// <summary>
+        /// Why a card signal got a name tag: it has one end on the plane and goes on off it.
+        /// </summary>
+        public const string TagOffPlane = "goes off the plane";
+
+        // the font size of a frame's name and of the port names
+        private const double NameFont = 16;
+        private const double PortFont = 9;
+
         // the size of the on/off switch in a frame's top right corner
         private const double SwitchSize = 18;
 
-        // ports in one column of a folded block, and the width of a column
-        private const int PortsPerColumn = 24;
-        private const double PortColumnWidth = 110;
+        // the port rows: the first row's distance below the frame top, the distance between two
+        // rows (two grid steps, so a wire can pass between two tags), and the stub length
+        private const double RowTop = 36;
+        private const double Pitch = 12;
+        private const double Stub = 12;
+
+        // the free room between two facing rows of name tags, for wires running along a gap
+        private const double Channel = 120;
+
+        // the width between the two port bands of a folded block
+        private const double FoldMiddle = 24;
+
+        // the name tag: the ND net-label diamond and the gap before it (as SheetLayout draws it)
+        private const double Diamond = 8;
+        private const double TagOffset = 3;
 
         /// <summary>
         /// The blocks of a card that hold chips, in the order they are reached from the top
@@ -75,6 +137,20 @@ namespace RetroSchematic.Render
             Walk(root, root.Instances, found, seen);
             return found;
         }
+
+        /// <summary>
+        /// The card signals the plane joins: for every port signal of every block on the plane,
+        /// the signal it is on the highest level it reaches (see <see cref="CardSignal"/>), with
+        /// all its port ends. In the order first met.
+        /// </summary>
+        /// <param name="root">
+        /// The whole card.
+        /// </param>
+        /// <returns>
+        /// The card signals.
+        /// </returns>
+        public static List<CardSignal> Signals(Netlist root)
+            => Collect(root, Areas(root), new Dictionary<string, List<CardPortEnd>>(StringComparer.Ordinal));
 
         /// <summary>
         /// An owner name from a block's own drawing as it is on the plane: the block's name and a
@@ -135,90 +211,556 @@ namespace RetroSchematic.Render
         /// </param>
         /// <returns>
         /// The drawing; <see cref="SchematicDrawing.InstanceFrames"/> holds each block's frame
-        /// by block name.
+        /// by block name, <see cref="SchematicDrawing.Pins"/> each port end
+        /// (<see cref="CardPortEnd.Key"/>), <see cref="SchematicDrawing.WireBranches"/> the wires
+        /// between frames and <see cref="SchematicDrawing.NameTags"/> the signals with name tags.
         /// </returns>
         public static SchematicDrawing Build(Netlist root, SymbolStyle style, LayoutOptions options, ISet<string>? hidden)
         {
             List<BlockDefinition> areas = Areas(root);
+            Dictionary<string, List<CardPortEnd>> ends = new(StringComparer.Ordinal);
+            List<CardSignal> signals = Collect(root, areas, ends);
             LayoutOptions each = options.Copy();
             each.Pages = null;
             each.Page = 0;
 
             // draw each block on its own first, to know its size. A hidden block is measured
             // too: its slot keeps the full size, so folding it moves no other block.
-            SchematicDrawing?[] drawings = new SchematicDrawing?[areas.Count];
-            double[] widths = new double[areas.Count];
-            double[] heights = new double[areas.Count];
-            double total = 0;
-            for (int i = 0; i < areas.Count; i++)
+            int count = areas.Count;
+            SchematicDrawing?[] drawings = new SchematicDrawing?[count];
+            double[] widths = new double[count];
+            double[] heights = new double[count];
+            double[] lefts = new double[count];
+            double[] rights = new double[count];
+            int[] rows = new int[count];
+            double zone = 0;
+            for (int i = 0; i < count; i++)
             {
                 SchematicDrawing d = SheetLayout.Build(Hierarchy.ViewOf(root, areas[i]), style, each);
                 if (hidden == null || !hidden.Contains(areas[i].Name))
                     drawings[i] = d;
-                widths[i] = d.Width;
-                heights[i] = d.Height + HeaderHeight;
-                total += (widths[i] + Gap) * (heights[i] + Gap);
-            }
-
-            // pack the frames in rows, about as wide as the plane is tall
-            double rowLimit = Math.Max(800, Math.Sqrt(total) * 1.4);
-            double[] xs = new double[areas.Count];
-            double[] ys = new double[areas.Count];
-            double x = Gap, y = Gap, rowHeight = 0, width = Gap;
-            for (int i = 0; i < areas.Count; i++)
-            {
-                if (x > Gap && x + widths[i] > rowLimit)
+                List<CardPortEnd> list = ends[areas[i].Name];
+                int left = 0, right = 0;
+                for (int k = 0; k < list.Count; k++)
                 {
-                    x = Gap;
-                    y += rowHeight + Gap;
-                    rowHeight = 0;
+                    double w = SheetLayout.TextWidth(RowText(list[k], options.NameStyle), "", PortFont);
+                    if (IsLeft(list[k]))
+                    {
+                        left++;
+                        lefts[i] = Math.Max(lefts[i], w);
+                    }
+                    else
+                    {
+                        right++;
+                        rights[i] = Math.Max(rights[i], w);
+                    }
+                    zone = Math.Max(zone, TagLength(list[k].Signal, options.NameStyle));
                 }
-                xs[i] = x;
-                ys[i] = y;
-                x += widths[i] + Gap;
-                rowHeight = Math.Max(rowHeight, heights[i]);
-                width = Math.Max(width, x);
+                lefts[i] = OnGrid(lefts[i] + 12);
+                rights[i] = OnGrid(rights[i] + 12);
+                rows[i] = Math.Max(left, right);
+                widths[i] = OnGrid(lefts[i] + d.Width + rights[i]);
+                heights[i] = OnGrid(Math.Max(d.Height + HeaderHeight, RowTop + (rows[i] * Pitch)));
             }
 
-            SchematicDrawing plane = new(width, y + rowHeight + Gap) { NameStyle = options.NameStyle };
-            for (int i = 0; i < areas.Count; i++)
+            // two stubs and two name tags face each other across the space between frames, with
+            // room between them for the wires that run along it
+            double gap = OnGrid(Math.Max(Gap, (2 * (Stub + zone)) + Channel));
+            double[] xs = new double[count];
+            double[] ys = new double[count];
+            Place(root.Layout?.Blocks, areas, widths, heights, gap, xs, ys, out double planeWidth, out double planeHeight);
+
+            SchematicDrawing plane = new(planeWidth, planeHeight) { NameStyle = options.NameStyle };
+            for (int i = 0; i < count; i++)
             {
-                string owner = "block:" + areas[i].Name;
+                string name = areas[i].Name;
+                string owner = "block:" + name;
                 SchematicDrawing? d = drawings[i];
+                double w = widths[i], h = heights[i];
                 if (d == null)
                 {
-                    // folded: a small box at the top left of the block's slot, its ports in columns
-                    int columns = Math.Max(1, (areas[i].Ports.Count + PortsPerColumn - 1) / PortsPerColumn);
-                    int rows = Math.Min(areas[i].Ports.Count, PortsPerColumn);
-                    widths[i] = Math.Min(widths[i], Math.Max(160, (columns * PortColumnWidth) + 16));
-                    heights[i] = Math.Min(heights[i], HeaderHeight + 12 + (rows * (PortFont + 3)));
+                    // folded: the two port bands with a narrow middle, and room for the name
+                    double title = SheetLayout.TextWidth(name, "", NameFont) + SwitchSize + 24;
+                    w = Math.Min(w, OnGrid(Math.Max(title, lefts[i] + FoldMiddle + rights[i])));
+                    h = Math.Min(h, OnGrid(Math.Max(HeaderHeight + 12, RowTop + (rows[i] * Pitch))));
                 }
-                plane.InstanceFrames[areas[i].Name] = new PartFrame(xs[i], ys[i], widths[i], heights[i]);
+                plane.InstanceFrames[name] = new PartFrame(xs[i], ys[i], w, h);
                 plane.Items.Add(new DrawItem { Kind = DrawKind.GroupStart, Owner = owner });
                 plane.Items.Add(new DrawItem
                 {
                     Kind = DrawKind.Rect, Role = DrawRole.PartOutline, Confidence = Confidence.Read, Owner = owner,
-                    X1 = xs[i], Y1 = ys[i], X2 = widths[i], Y2 = heights[i], Dashed = d == null,
+                    X1 = xs[i], Y1 = ys[i], X2 = w, Y2 = h, Dashed = d == null,
                 });
                 plane.Items.Add(new DrawItem
                 {
                     Kind = DrawKind.Rect, Role = DrawRole.BlockHeader, Confidence = Confidence.Read, Owner = owner,
-                    X1 = xs[i], Y1 = ys[i], X2 = widths[i], Y2 = HeaderHeight,
+                    X1 = xs[i], Y1 = ys[i], X2 = w, Y2 = HeaderHeight,
                 });
                 plane.Items.Add(new DrawItem
                 {
                     Kind = DrawKind.Text, Role = DrawRole.PartLabel, Confidence = Confidence.Read, Owner = owner,
-                    X1 = xs[i] + 8, Y1 = ys[i] + HeaderHeight - 7, Text = areas[i].Name, FontSize = NameFont, Bold = true,
+                    X1 = xs[i] + 8, Y1 = ys[i] + HeaderHeight - 7, Text = name, FontSize = NameFont, Bold = true,
                 });
                 plane.Items.Add(new DrawItem { Kind = DrawKind.GroupEnd, Owner = owner });
-                AddSwitch(plane, areas[i].Name, xs[i] + widths[i] - SwitchSize - 5, ys[i] + ((HeaderHeight - SwitchSize) / 2), d != null);
-                if (d == null)
-                    AddPortList(plane, areas[i], xs[i], ys[i] + HeaderHeight, owner);
-                else
-                    AddShifted(plane, d, areas[i].Name, xs[i], ys[i] + HeaderHeight);
+                AddSwitch(plane, name, xs[i] + w - SwitchSize - 5, ys[i] + ((HeaderHeight - SwitchSize) / 2), d != null);
+                AddPorts(plane, ends[name], xs[i], ys[i], w, options.NameStyle);
+                if (d != null)
+                    AddShifted(plane, d, name, xs[i] + lefts[i], ys[i] + HeaderHeight);
             }
+            Join(plane, signals, options.NameStyle);
             return plane;
         }
+
+        /// <summary>
+        /// The card signals and every port end, in block order and port order; the ends of each
+        /// block also go into <paramref name="byBlock"/>.
+        /// </summary>
+        private static List<CardSignal> Collect(Netlist root, List<BlockDefinition> areas, Dictionary<string, List<CardPortEnd>> byBlock)
+        {
+            List<CardSignal> signals = new();
+            Dictionary<string, CardSignal> byKey = new(StringComparer.Ordinal);
+            // the instance path of each block on the plane: a flat pin under one of them is drawn
+            List<string> drawnPaths = new();
+            for (int a = 0; a < areas.Count; a++)
+            {
+                BlockDefinition block = areas[a];
+                List<CardPortEnd> list = new();
+                byBlock[block.Name] = list;
+                List<string>? path = PathTo(root, block.Name);
+                if (path == null)
+                    continue;
+                drawnPaths.Add(string.Join("/", path) + "/");
+
+                // the levels from the top down to the block: their signals, instances and blocks
+                int depth = path.Count;
+                List<Net>[] nets = new List<Net>[depth + 1];
+                List<BlockInstance>?[] instances = new List<BlockInstance>?[depth + 1];
+                BlockDefinition?[] blocks = new BlockDefinition?[depth + 1];
+                nets[0] = root.Nets;
+                instances[0] = root.Instances;
+                for (int d = 1; d <= depth; d++)
+                {
+                    BlockInstance inst = Hierarchy.FindInstance(instances[d - 1], path[d - 1])!;
+                    BlockDefinition b = Hierarchy.FindBlock(root, inst.Block)!;
+                    blocks[d] = b;
+                    nets[d] = b.Nets;
+                    instances[d] = b.Instances;
+                }
+
+                for (int p = 0; p < block.Ports.Count; p++)
+                {
+                    BlockPort port = block.Ports[p];
+                    for (int k = 0; k < port.Signals.Count; k++)
+                    {
+                        Net? inner = NetlistReader.FindNet(block.Nets, port.Signals[k]);
+                        if (inner == null)
+                            continue;
+                        Net top = Up(path, nets, instances, blocks, port.Name, k, inner, out int level);
+                        string prefix = level == 0 ? "" : string.Join("/", path.GetRange(0, level)) + "/";
+                        string key = prefix + SheetLayout.NetKey(top);
+                        if (!byKey.TryGetValue(key, out CardSignal? signal))
+                        {
+                            signal = new CardSignal { Key = key, Path = path.GetRange(0, level), Net = top };
+                            byKey[key] = signal;
+                            signals.Add(signal);
+                        }
+                        CardPortEnd end = new() { Block = block.Name, Port = port, Member = k, Inner = inner, Signal = signal };
+                        signal.Ends.Add(end);
+                        list.Add(end);
+                    }
+                }
+            }
+
+            // does a card signal go anywhere that is not drawn on the plane? The flattened card
+            // names each signal as the card signal's key does (docs/FORMAT.md, "The flattened
+            // netlist") and lists every pin it reaches
+            Netlist flat = Hierarchy.Flatten(root);
+            for (int i = 0; i < flat.Nets.Count; i++)
+            {
+                if (!byKey.TryGetValue(SheetLayout.NetKey(flat.Nets[i]), out CardSignal? signal))
+                    continue;
+                List<PinReference> pins = flat.Nets[i].Pins;
+                for (int k = 0; k < pins.Count && !signal.Elsewhere; k++)
+                    signal.Elsewhere = !UnderAny(pins[k].At, drawnPaths);
+            }
+            TagPrefixes(signals);
+            return signals;
+        }
+
+        // the shortest end of each signal's instance path that tells its name tag from every
+        // other card signal of the same name and level
+        private static void TagPrefixes(List<CardSignal> signals)
+        {
+            for (int s = 0; s < signals.Count; s++)
+            {
+                CardSignal me = signals[s];
+                string key = SheetLayout.NetKey(me.Net);
+                for (int n = 0; n <= me.Path.Count; n++)
+                {
+                    string mine = Suffix(me.Path, n);
+                    bool clash = false;
+                    for (int o = 0; o < signals.Count && !clash; o++)
+                        clash = o != s && SheetLayout.NetKey(signals[o].Net) == key && Suffix(signals[o].Path, n) == mine;
+                    me.TagPrefix = mine;
+                    if (!clash)
+                        break;
+                }
+            }
+        }
+
+        // the last n instance names of a path, each with a slash after it (all of it when shorter)
+        private static string Suffix(List<string> path, int n)
+        {
+            int from = Math.Max(0, path.Count - n);
+            string text = "";
+            for (int i = from; i < path.Count; i++)
+                text += path[i] + "/";
+            return text;
+        }
+
+        // follows a port signal up through the instance connections to the highest level it
+        // reaches; level gets that level's depth (0 = the top level)
+        private static Net Up(List<string> path, List<Net>[] nets, List<BlockInstance>?[] instances, BlockDefinition?[] blocks,
+            string port, int member, Net net, out int level)
+        {
+            level = path.Count;
+            while (level > 0)
+            {
+                BlockInstance? inst = Hierarchy.FindInstance(instances[level - 1], path[level - 1]);
+                PortConnection? pc = null;
+                for (int c = 0; inst?.Connections != null && c < inst.Connections.Count && pc == null; c++)
+                {
+                    if (inst.Connections[c].Port == port)
+                        pc = inst.Connections[c];
+                }
+                // the port is not connected above: the signal stays on its level
+                if (pc == null || member >= pc.Nets.Count)
+                    return net;
+                Net? outer = NetlistReader.FindNet(nets[level - 1], pc.Nets[member]);
+                if (outer == null)
+                    return net;
+                level--;
+                net = outer;
+                if (level == 0)
+                    return net;
+                // is it a port signal of its own level too? Then it goes up once more
+                BlockDefinition b = blocks[level]!;
+                bool more = false;
+                for (int q = 0; q < b.Ports.Count && !more; q++)
+                {
+                    for (int s = 0; s < b.Ports[q].Signals.Count && !more; s++)
+                    {
+                        if (NetlistReader.FindNet(b.Nets, b.Ports[q].Signals[s]) == net)
+                        {
+                            port = b.Ports[q].Name;
+                            member = s;
+                            more = true;
+                        }
+                    }
+                }
+                if (!more)
+                    return net;
+            }
+            return net;
+        }
+
+        // a flat pin is drawn on the plane when it is under the instance path of a drawn block
+        private static bool UnderAny(string at, List<string> paths)
+        {
+            for (int i = 0; i < paths.Count; i++)
+            {
+                if (at.StartsWith(paths[i], StringComparison.Ordinal))
+                    return true;
+            }
+            return false;
+        }
+
+        // puts every frame: those in layout.blocks at their place, the rest packed in rows round
+        // them, about as wide as the plane is tall, never on or nearer than gap to a placed frame
+        private static void Place(List<BlockOffset>? offsets, List<BlockDefinition> areas, double[] widths, double[] heights, double gap,
+            double[] xs, double[] ys, out double planeWidth, out double planeHeight)
+        {
+            int count = areas.Count;
+            bool[] fixedHere = new bool[count];
+            double total = 0;
+            for (int i = 0; i < count; i++)
+            {
+                total += (widths[i] + gap) * (heights[i] + gap);
+                for (int k = 0; offsets != null && k < offsets.Count; k++)
+                {
+                    if (offsets[k].Block == areas[i].Name)
+                    {
+                        xs[i] = offsets[k].X;
+                        ys[i] = offsets[k].Y;
+                        fixedHere[i] = true;
+                    }
+                }
+            }
+            double rowLimit = Math.Max(800, Math.Sqrt(total) * 1.4);
+            double x = gap, y = gap, rowHeight = 0;
+            for (int i = 0; i < count; i++)
+            {
+                if (fixedHere[i])
+                    continue;
+                while (true)
+                {
+                    if (x > gap && x + widths[i] > rowLimit)
+                    {
+                        x = gap;
+                        // a new row; an empty row still goes down by the gap, so a fixed frame in
+                        // the way is passed
+                        y += rowHeight + gap;
+                        rowHeight = 0;
+                    }
+                    int hit = FirstInTheWay(fixedHere, xs, ys, widths, heights, gap, x, y, widths[i], heights[i]);
+                    if (hit < 0)
+                        break;
+                    x = xs[hit] + widths[hit] + gap;
+                }
+                xs[i] = x;
+                ys[i] = y;
+                x += widths[i] + gap;
+                rowHeight = Math.Max(rowHeight, heights[i]);
+            }
+            planeWidth = gap;
+            planeHeight = gap;
+            for (int i = 0; i < count; i++)
+            {
+                planeWidth = Math.Max(planeWidth, xs[i] + widths[i] + gap);
+                planeHeight = Math.Max(planeHeight, ys[i] + heights[i] + gap);
+            }
+        }
+
+        // the first fixed frame that a frame at (x, y) would lie on or come nearer than gap to
+        private static int FirstInTheWay(bool[] fixedHere, double[] xs, double[] ys, double[] widths, double[] heights, double gap,
+            double x, double y, double w, double h)
+        {
+            for (int k = 0; k < fixedHere.Length; k++)
+            {
+                if (fixedHere[k] && x < xs[k] + widths[k] + gap && xs[k] < x + w + gap && y < ys[k] + heights[k] + gap && ys[k] < y + h + gap)
+                    return k;
+            }
+            return -1;
+        }
+
+        // the port rows of one frame: the name inside the band, the stub out to the port end
+        private static void AddPorts(SchematicDrawing plane, List<CardPortEnd> ends, double left, double top, double width, SignalNameStyle style)
+        {
+            int leftRow = 0, rightRow = 0;
+            for (int i = 0; i < ends.Count; i++)
+            {
+                CardPortEnd e = ends[i];
+                bool onLeft = IsLeft(e);
+                int row = onLeft ? leftRow++ : rightRow++;
+                double y = OnGrid(top + RowTop + (row * Pitch));
+                double edge = onLeft ? left : left + width;
+                double end = onLeft ? OnGrid(left - Stub) : OnGrid(left + width + Stub);
+                string owner = "net:" + e.Signal.Key;
+                plane.Items.Add(new DrawItem
+                {
+                    Kind = DrawKind.Line, Role = DrawRole.PinLine, Confidence = Confidence.Read, Owner = owner,
+                    X1 = edge, Y1 = y, X2 = end, Y2 = y,
+                });
+                plane.Items.Add(new DrawItem
+                {
+                    Kind = DrawKind.Text, Role = DrawRole.PinName, Confidence = Confidence.Read, Owner = owner,
+                    X1 = onLeft ? left + 6 : left + width - 6, Y1 = y + 3, Text = RowText(e, style), FontSize = PortFont,
+                    Anchor = onLeft ? TextAnchor.Start : TextAnchor.End,
+                });
+                plane.Pins[e.Key] = new DrawPoint(end, y);
+            }
+        }
+
+        // the wires between the frames, and the name tags where there is no wire (the rule is in
+        // the class remarks)
+        private static void Join(SchematicDrawing plane, List<CardSignal> signals, SignalNameStyle style)
+        {
+            WireRouter router = new(plane.Width, plane.Height);
+            // dictionaries with string keys have no index to walk, so foreach is used here
+            foreach (KeyValuePair<string, PartFrame> f in plane.InstanceFrames)
+                router.Block(f.Value.X, f.Value.Y, f.Value.X + f.Value.Width, f.Value.Y + f.Value.Height);
+
+            // keep each end's stub and tag room for its own signal
+            for (int s = 0; s < signals.Count; s++)
+            {
+                double room = TagLength(signals[s], style);
+                for (int e = 0; e < signals[s].Ends.Count; e++)
+                    Room(plane, router, signals[s].Ends[e], room, s + 1, true);
+            }
+
+            // the signals with two or more ends, shortest first
+            List<int> order = new();
+            List<double> spans = new();
+            for (int s = 0; s < signals.Count; s++)
+            {
+                if (signals[s].Ends.Count < 2)
+                {
+                    if (signals[s].Ends.Count == 1 && signals[s].Elsewhere)
+                        plane.NameTags[signals[s].Key] = TagOffPlane;
+                    continue;
+                }
+                order.Add(s);
+                spans.Add(Span(plane, signals[s]));
+            }
+            int[] byLength = order.ToArray();
+            double[] lengths = spans.ToArray();
+            Array.Sort(lengths, byLength);
+
+            List<DrawPoint> pins = new();
+            List<int> outward = new();
+            List<double[]> segments = new();
+            List<DrawPoint> junctions = new();
+            for (int i = 0; i < byLength.Length; i++)
+            {
+                CardSignal signal = signals[byLength[i]];
+                if (lengths[i] > LongHop)
+                {
+                    plane.NameTags[signal.Key] = TagLongHop;
+                    continue;
+                }
+                pins.Clear();
+                outward.Clear();
+                for (int e = 0; e < signal.Ends.Count; e++)
+                {
+                    pins.Add(plane.Pins[signal.Ends[e].Key]);
+                    outward.Add(IsLeft(signal.Ends[e]) ? -1 : 1);
+                }
+                if (!router.Route(byLength[i] + 1, pins, outward, Reach, segments, junctions))
+                {
+                    plane.NameTags[signal.Key] = TagNoRoute;
+                    continue;
+                }
+                AddWire(plane, signal.Key, segments, junctions);
+                // wired: its tag room is not needed, other wires may use what the wire left free
+                double room = TagLength(signal, style);
+                for (int e = 0; e < signal.Ends.Count; e++)
+                    Room(plane, router, signal.Ends[e], room, 0, false);
+            }
+
+            for (int s = 0; s < signals.Count; s++)
+            {
+                if (!plane.NameTags.ContainsKey(signals[s].Key))
+                    continue;
+                for (int e = 0; e < signals[s].Ends.Count; e++)
+                    AddTag(plane, signals[s].Ends[e], style);
+            }
+        }
+
+        // keeps (or gives back) the stub and tag room beside one port end, on the end's row line
+        private static void Room(SchematicDrawing plane, WireRouter router, CardPortEnd e, double room, int net, bool keep)
+        {
+            DrawPoint p = plane.Pins[e.Key];
+            // from the cell just outside the frame edge out to the far end of the tag
+            double near = IsLeft(e) ? p.X + Stub - WireRouter.Step : p.X - Stub + WireRouter.Step;
+            double far = IsLeft(e) ? p.X - room : p.X + room;
+            double l = Math.Min(near, far), r = Math.Max(near, far);
+            if (keep)
+                router.Reserve(l, p.Y - 1, r, p.Y + 1, net);
+            else
+                router.Release(l, p.Y - 1, r, p.Y + 1);
+        }
+
+        // the width plus the height of the box round a signal's port ends
+        private static double Span(SchematicDrawing plane, CardSignal signal)
+        {
+            DrawPoint first = plane.Pins[signal.Ends[0].Key];
+            double l = first.X, r = first.X, t = first.Y, b = first.Y;
+            for (int e = 1; e < signal.Ends.Count; e++)
+            {
+                DrawPoint p = plane.Pins[signal.Ends[e].Key];
+                l = Math.Min(l, p.X);
+                r = Math.Max(r, p.X);
+                t = Math.Min(t, p.Y);
+                b = Math.Max(b, p.Y);
+            }
+            return (r - l) + (b - t);
+        }
+
+        private static void AddWire(SchematicDrawing plane, string key, List<double[]> segments, List<DrawPoint> junctions)
+        {
+            plane.WireBranches[key] = WireRouter.Branches(segments);
+            string owner = "net:" + key;
+            for (int s = 0; s < segments.Count; s++)
+            {
+                double[] g = segments[s];
+                plane.Items.Add(new DrawItem
+                {
+                    Kind = DrawKind.Line, Role = DrawRole.Wire, Confidence = Confidence.Read, Owner = owner,
+                    X1 = g[0], Y1 = g[1], X2 = g[2], Y2 = g[3],
+                });
+            }
+            for (int s = 0; s < junctions.Count; s++)
+            {
+                plane.Items.Add(new DrawItem
+                {
+                    Kind = DrawKind.Circle, Role = DrawRole.Junction, Confidence = Confidence.Read, Owner = owner,
+                    X1 = junctions[s].X, Y1 = junctions[s].Y, X2 = LineWidths.JunctionRadius,
+                });
+            }
+        }
+
+        // a name tag at a port end: the ND net-label diamond and the card signal's name, outwards
+        private static void AddTag(SchematicDrawing plane, CardPortEnd e, SignalNameStyle style)
+        {
+            DrawPoint p = plane.Pins[e.Key];
+            double side = IsLeft(e) ? -1 : 1;
+            double x = p.X + (side * TagOffset), y = p.Y, half = Diamond / 2;
+            string owner = "net:" + e.Signal.Key;
+            plane.Items.Add(new DrawItem
+            {
+                Kind = DrawKind.Path, Role = DrawRole.NetLabel, Confidence = Confidence.Read, Owner = owner,
+                Path = new[]
+                {
+                    new PathSegment(PathOp.MoveTo, x, y),
+                    new PathSegment(PathOp.LineTo, x + (side * half), y - half),
+                    new PathSegment(PathOp.LineTo, x + (side * Diamond), y),
+                    new PathSegment(PathOp.LineTo, x + (side * half), y + half),
+                    new PathSegment(PathOp.Close, x, y),
+                },
+            });
+            plane.Items.Add(new DrawItem
+            {
+                Kind = DrawKind.Line, Role = DrawRole.PinLine, Confidence = Confidence.Read, Owner = owner,
+                X1 = p.X, Y1 = y, X2 = x, Y2 = y,
+            });
+            string text = TagText(e.Signal, style, out string sub);
+            double width = SheetLayout.TextWidth(text, sub, SheetLayout.SignalFont);
+            // written from its left edge on both sides, as SheetLayout writes a net label
+            double tx = side < 0 ? x - Diamond - 3 - width : x + Diamond + 3;
+            plane.Items.Add(new DrawItem
+            {
+                Kind = DrawKind.Text, Role = DrawRole.SignalName, Confidence = Confidence.Read, Owner = owner,
+                X1 = tx, Y1 = y + 3, Text = text, Subscript = sub, FontSize = SheetLayout.SignalFont,
+            });
+        }
+
+        // the name a tag shows: the signal's name in the sheet's style, with as much of its
+        // instance path in front as tells it from another card signal of the same name
+        private static string TagText(CardSignal signal, SignalNameStyle style, out string subscript)
+        {
+            return signal.TagPrefix + SignalNames.Format(signal.Net.Name, signal.Net.Active, style, out subscript);
+        }
+
+        // how far a name tag reaches out from its port end
+        private static double TagLength(CardSignal signal, SignalNameStyle style)
+        {
+            string text = TagText(signal, style, out string sub);
+            return TagOffset + Diamond + 3 + SheetLayout.TextWidth(text, sub, SheetLayout.SignalFont);
+        }
+
+        // the text of a port row: the port's name, and for a bus port also the signal's name
+        private static string RowText(CardPortEnd e, SignalNameStyle style)
+        {
+            if (e.Port.Signals.Count == 1)
+                return e.Port.Name;
+            return e.Port.Name + " " + SignalNames.Format(e.Inner.Name, e.Inner.Active, style, out _);
+        }
+
+        // inputs on the left edge; outputs and both-ways ports on the right
+        private static bool IsLeft(CardPortEnd e) => e.Port.Direction == PortDirection.Input;
+
+        // a length or place rounded to the routing grid
+        private static double OnGrid(double v) => Math.Round(v / WireRouter.Step) * WireRouter.Step;
 
         // the blocks below one level, depth first; a block with chips is an area
         private static void Walk(Netlist root, List<BlockInstance>? instances, List<BlockDefinition> found, HashSet<string> seen)
@@ -270,21 +812,6 @@ namespace RetroSchematic.Render
                 X1 = left + (SwitchSize / 2), Y1 = top + SwitchSize - 4, Text = shown ? "✓" : "–",
                 FontSize = SwitchSize - 2, Bold = true, Anchor = TextAnchor.Middle,
             });
-        }
-
-        // a folded block: its port names in columns under the header
-        private static void AddPortList(SchematicDrawing plane, BlockDefinition block, double left, double top, string owner)
-        {
-            for (int p = 0; p < block.Ports.Count; p++)
-            {
-                int column = p / PortsPerColumn, row = p % PortsPerColumn;
-                plane.Items.Add(new DrawItem
-                {
-                    Kind = DrawKind.Text, Role = DrawRole.PinName, Confidence = Confidence.Read, Owner = owner,
-                    X1 = left + 8 + (column * PortColumnWidth), Y1 = top + 6 + ((row + 1) * (PortFont + 3)),
-                    Text = block.Ports[p].Name, FontSize = PortFont,
-                });
-            }
         }
 
         // one block's drawing moved by (dx, dy): its steps (without its own title line), its pin

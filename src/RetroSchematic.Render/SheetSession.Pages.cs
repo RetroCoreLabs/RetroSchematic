@@ -125,7 +125,8 @@ namespace RetroSchematic.Render
         /// </returns>
         public string PageLabelOf(string owner)
         {
-            if (_options.Pages == null || _options.Pages.Pages.Count < 2)
+            // the whole-card plane has no pages
+            if (WholeCard || _options.Pages == null || _options.Pages.Pages.Count < 2)
                 return "";
             if (owner.StartsWith("net:", StringComparison.Ordinal))
             {
@@ -178,7 +179,7 @@ namespace RetroSchematic.Render
         /// </param>
         public void ShowPageOf(string owner)
         {
-            if (_options.Pages == null || OnThisPage(owner))
+            if (WholeCard || _options.Pages == null || OnThisPage(owner))
                 return;
             int page = PageOfOwner(owner);
             if (page >= 0)

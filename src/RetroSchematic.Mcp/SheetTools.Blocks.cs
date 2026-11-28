@@ -125,6 +125,38 @@ namespace RetroSchematic.Mcp
         }
 
         /// <summary>
+        /// Fixes where a block's frame stands on the whole-card plane, or lets it be packed again.
+        /// </summary>
+        /// <param name="block">
+        /// The block (one with chips).
+        /// </param>
+        /// <param name="xMm">
+        /// The frame's left edge in mm.
+        /// </param>
+        /// <param name="yMm">
+        /// The frame's top edge in mm.
+        /// </param>
+        /// <param name="clear">
+        /// True to drop the fixed place (x and y are then not used).
+        /// </param>
+        /// <returns>
+        /// What was done.
+        /// </returns>
+        [McpServerTool(Name = "set_block_offset"), Description("Fix where a block's frame stands on the whole-card plane (View > Whole card): its top left corner in mm, 0 or more, saved in the sheet as layout.blocks. The other frames are packed round it. clear=true lets it be packed with the rest again. Only blocks with chips are on the plane. Drawing only (edit mode; undoable).")]
+        public string SetBlockOffset([Description("Block name")] string block, [Description("Left edge in mm")] double xMm = 0, [Description("Top edge in mm")] double yMm = 0,
+            [Description("True to drop the fixed place")] bool clear = false)
+            => Run(e =>
+            {
+                if (clear)
+                {
+                    e.ClearBlockOffset(block);
+                    return "Block " + block + " is packed with the others on the whole-card plane again.";
+                }
+                e.SetBlockOffset(block, xMm, yMm);
+                return "Block " + block + " stands at " + xMm.ToString(CultureInfo.InvariantCulture) + ", " + yMm.ToString(CultureInfo.InvariantCulture) + " mm on the whole-card plane.";
+            });
+
+        /// <summary>
         /// Lists the block definitions.
         /// </summary>
         /// <returns>

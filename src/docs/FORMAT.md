@@ -552,6 +552,7 @@ exactly as in version 1. Two lists are added:
 | `instances[].block` | the block it is an instance of |
 | `instances[].position` | where the top left of the instance box is drawn, mm. Drawing only |
 | `instances[].connections[]` | one per port: `port` (its name) and `nets[]`, the signals on this level it joins, as `{net, active}`, as many as the port is wide, in the same bit order |
+| `layout.blocks[]` | optional (2026-11-29), top level only: where a block's frame stands on the whole-card plane, `{block, x, y}`, its top left corner in mm, 0 or more. Only blocks with chips are frames on the plane; a block without an entry is packed in rows round the placed ones. Drawing only |
 
 A signal on a level may have no pins of its own, only instance connections.
 
@@ -588,7 +589,9 @@ Everything version 1 checks, on every level, plus:
 - every instance connection names a port of its block, and has exactly as many signals as the
   port is wide, each of them a signal on the instance's level;
 - every port of an instance is connected once at most (an unconnected port is allowed and is
-  reported by the export as a warning).
+  reported by the export as a warning);
+- `layout.blocks` is on the top level only (never in a block's `layout`), names blocks of the
+  file, each once, at 0 or more on both axes; a version 1 file has none.
 
 ## The flattened netlist
 

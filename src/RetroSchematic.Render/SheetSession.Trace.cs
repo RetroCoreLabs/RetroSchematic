@@ -161,7 +161,23 @@ namespace RetroSchematic.Render
             area = new double[4];
             first = default;
             List<DrawPoint> points = new();
-            if (owner.StartsWith("net:", StringComparison.Ordinal))
+            CardSignal? card = owner.StartsWith("net:", StringComparison.Ordinal) ? CardSignalOf(owner.Substring(4)) : null;
+            if (card != null)
+            {
+                // a card signal on the plane: its port ends and its pins inside the shown blocks
+                for (int e = 0; e < card.Ends.Count; e++)
+                {
+                    if (Drawing.Pins.TryGetValue(card.Ends[e].Key, out DrawPoint end))
+                        points.Add(end);
+                    List<PinReference> pins = card.Ends[e].Inner.Pins;
+                    for (int i = 0; i < pins.Count; i++)
+                    {
+                        if (Drawing.Pins.TryGetValue(card.Ends[e].Block + "/" + pins[i].At, out DrawPoint p))
+                            points.Add(p);
+                    }
+                }
+            }
+            else if (owner.StartsWith("net:", StringComparison.Ordinal))
             {
                 // on the whole-card plane the signal and its pin points carry the block
                 SheetEditor ed = LevelOf(owner, out string local, out string prefix);
