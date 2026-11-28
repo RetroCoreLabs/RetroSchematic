@@ -2,7 +2,8 @@
 
 Outstanding work only. Finished items are deleted.
 
-**Next:** whole-card view step 4 (hand moving), after the owner has looked at the wire limit below.
+**Next:** whole-card view step 5 (drag ports, label positions, moves on the plane, keeping wire
+paths on a rename or page change), after the owner has looked at the wire limit below.
 
 ## Full review: what is left (review done 2026-11-28)
 
@@ -32,9 +33,8 @@ Steps, smallest useful first:
   111, 18, 1.4 s; 10000 -> 107 wires, 16, 44, 5.6 s. The owner picks the limit. Ports sit on
   fixed sides (inputs left), which makes most hops long; putting a port on the side that faces
   its partner is not done.
-4. Hand moving: tests for the moves that work now (chip, connector, block box, undo, save and
-   load), a ghost outline while dragging, hand-drawn wires that stretch to follow a moved chip,
-   dragging a piece of wire sideways.
+- Hand moving: a kept wire's side branch that joins a stretched end piece is not taken along
+  (docs/BUGS.md B16).
 5. Later: drag ports, label positions (format change), moves on the plane, and keeping wire
    paths when a signal is renamed or a part changes page.
 

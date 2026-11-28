@@ -313,6 +313,7 @@ namespace RetroSchematic.Render
             }
             if (!(allGatesMeasured && hasGates))
                 part.Position = new Point { X = xMm, Y = yMm };
+            FollowWires(now, LayoutFor(reference));
             Done();
         }
 
@@ -340,6 +341,8 @@ namespace RetroSchematic.Render
                 throw new SheetEditException($"{reference} is not a connector (P, F, P.A ...).");
             if (pinSide != null && pinSide != "left" && pinSide != "right")
                 throw new SheetEditException("The pin side is left or right.");
+            LayoutOptions options = LayoutForPage();
+            SchematicDrawing? before = DrawingForWires(options);
             Snapshot();
             Netlist.Connectors ??= new List<ConnectorUse>();
             ConnectorUse? use = null;
@@ -356,6 +359,7 @@ namespace RetroSchematic.Render
             use.Position = new Point { X = xMm, Y = yMm };
             if (pinSide != null)
                 use.PinSide = pinSide;
+            FollowWires(before, options);
             Done();
         }
 
@@ -566,6 +570,46 @@ namespace RetroSchematic.Render
             return shown == null || (page ?? CardPages.FirstPage(Netlist)) == shown;
         }
 
+        // the drawing as it is now, for FollowWires; null when no wire path is fixed (then there
+        // is nothing to follow and the layout is not built)
+        private SchematicDrawing? DrawingForWires(LayoutOptions options)
+            => Netlist.Layout == null || Netlist.Layout.Wires.Count == 0 ? null : SheetLayout.Build(Netlist, SymbolStyle.NorskData, options);
+
+        // after a move: every fixed wire path on the page drawn with these options whose end sat
+        // on a pin that moved is stretched to the pin's new place (WireStretch.Follow)
+        private void FollowWires(SchematicDrawing? before, LayoutOptions options)
+        {
+            if (before == null || Netlist.Layout == null || Netlist.Layout.Wires.Count == 0)
+                return;
+            SchematicDrawing after = SheetLayout.Build(Netlist, SymbolStyle.NorskData, options);
+            List<Point> from = new(), to = new();
+            // a dictionary has no index, so foreach walks it
+            foreach (KeyValuePair<string, DrawPoint> kv in before.Pins)
+            {
+                if (!after.Pins.TryGetValue(kv.Key, out DrawPoint now))
+                    continue;
+                Point a = new() { X = SheetLayout.XToMm(before, kv.Value.X), Y = SheetLayout.ToMm(kv.Value.Y) };
+                Point b = new() { X = SheetLayout.XToMm(after, now.X), Y = SheetLayout.ToMm(now.Y) };
+                if (a.X != b.X || a.Y != b.Y)
+                {
+                    from.Add(a);
+                    to.Add(b);
+                }
+            }
+            if (from.Count == 0)
+                return;
+            // on a card with pages only the paths of the page drawn are on these pins
+            string? page = options.Pages != null && options.Page >= 0 && options.Page < options.Pages.Pages.Count ? options.Pages.Pages[options.Page].CardPage : null;
+            string? first = Netlist.Pages != null && Netlist.Pages.Count > 0 ? Netlist.Pages[0].Id : null;
+            List<WirePath> wires = Netlist.Layout.Wires;
+            for (int i = 0; i < wires.Count; i++)
+            {
+                if (page != null && (wires[i].Page ?? first) != page)
+                    continue;
+                WireStretch.Follow(wires[i].Branches, from, to);
+            }
+        }
+
         private void RemoveWirePath(string name, ActiveLevel? active = null)
         {
             List<WirePath>? wires = Netlist.Layout?.Wires;
@@ -632,6 +676,19 @@ namespace RetroSchematic.Render
             ShowLevel();
             Modified = true;
             Changed?.Invoke(this);
+        }
+
+        /// <summary>
+        /// Undoes the last change and forgets it, so <see cref="Redo"/> cannot bring it back. For a
+        /// change the drawing turned out to refuse (a dragged wire piece that runs through a chip).
+        /// </summary>
+        /// <exception cref="SheetEditException">
+        /// Read-only, or nothing to take back.
+        /// </exception>
+        public void TakeBack()
+        {
+            Undo();
+            _redo.RemoveAt(_redo.Count - 1);
         }
 
         /// <summary>

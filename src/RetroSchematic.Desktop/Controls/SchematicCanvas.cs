@@ -481,6 +481,13 @@ namespace RetroSchematic.Desktop.Controls
                 double dx = _tool.Current.X - _tool.Start.X, dy = _tool.Current.Y - _tool.Start.Y;
                 context.DrawRectangle(null, preview, new Rect(box.X + dx, box.Y + dy, box.Width, box.Height));
             }
+            else if (_tool.Gesture == EditGesture.MoveWire)
+            {
+                // the dragged wire's branch as it would be laid on release
+                System.Collections.Generic.List<DrawPoint> ghost = _tool.WirePreview();
+                for (int i = 1; i < ghost.Count; i++)
+                    context.DrawLine(preview, new Point(ghost[i - 1].X, ghost[i - 1].Y), new Point(ghost[i].X, ghost[i].Y));
+            }
             else if (_tool.Gesture == EditGesture.Move && session.Selected.Length > 0)
             {
                 string reference = session.Selected.Substring(session.Selected.IndexOf(':') + 1);

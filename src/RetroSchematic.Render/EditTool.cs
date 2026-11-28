@@ -49,6 +49,12 @@ namespace RetroSchematic.Render
         /// Dragging a connector box to a new place.
         /// </summary>
         MoveConnector,
+
+        /// <summary>
+        /// Sliding one straight piece of a wire sideways; its neighbours stretch, and on release
+        /// the result is kept as the signal's fixed path.
+        /// </summary>
+        MoveWire,
     }
 
     /// <summary>
@@ -62,6 +68,8 @@ namespace RetroSchematic.Render
     /// connect the two.
     /// - Edit mode, press on a chip or gate: drag and let go to move the
     /// chip.
+    /// - Edit mode, press on a straight piece of a wire: drag it sideways and
+    /// let go; the neighbours stretch and the wire's path is kept as drawn.
     /// - Delete key: deletes the picked chip or signal, or takes the picked pin
     /// off its signal.
     /// A refused change does not throw out of here: its reason is put in <see cref="Message"/>.
@@ -71,11 +79,18 @@ namespace RetroSchematic.Render
         private readonly SheetSession _session;
         private readonly List<DrawPoint> _busPoints = new();
         private string _from = "";
+        private int _wireBranch = -1;
+        private int _wirePiece = -1;
 
         /// <summary>
         /// A drag shorter than this (drawing units) is a click, not a move.
         /// </summary>
         public const double MoveThreshold = 3;
+
+        /// <summary>
+        /// How near a piece of wire (drawing units) a press must be to grab it.
+        /// </summary>
+        public const double WireReach = 3;
 
         /// <summary>
         /// Works on one session.
@@ -274,7 +289,15 @@ namespace RetroSchematic.Render
             _session.Select(hit);
             Start = new DrawPoint(x, y);
             Current = Start;
-            if (hit.StartsWith("conn:", StringComparison.Ordinal))
+            if (hit.StartsWith("net:", StringComparison.Ordinal)
+                && _session.Drawing.WireBranches.TryGetValue(hit.Substring(4), out List<List<DrawPoint>>? wire)
+                && WireStretch.FindPiece(wire, x, y, WireReach, out _wireBranch, out _wirePiece))
+            {
+                // a straight piece of a laid wire: slide it sideways
+                _from = hit.Substring(4);
+                Gesture = EditGesture.MoveWire;
+            }
+            else if (hit.StartsWith("conn:", StringComparison.Ordinal))
             {
                 // a connector box (not one of its pins) is dragged like an instance box
                 _from = hit.Substring(5);
@@ -343,6 +366,19 @@ namespace RetroSchematic.Render
                 Message = _session.Picked.Count + " picked.";
                 return;
             }
+            if (g == EditGesture.MoveWire)
+            {
+                double step = WireStep(x, y);
+                if (step == 0)
+                    return;
+                string key = _from;
+                Try(() =>
+                {
+                    _session.MoveWirePiece(key, _wireBranch, _wirePiece, step);
+                    Message = "Moved a piece of " + key + "; its path is now kept as drawn.";
+                });
+                return;
+            }
             if (g == EditGesture.MoveConnector)
             {
                 double cx = x - Start.X, cy = y - Start.Y;
@@ -407,6 +443,34 @@ namespace RetroSchematic.Render
                     Message = "Moved " + _from + ".";
                 });
             }
+        }
+
+        /// <summary>
+        /// While a piece of wire is dragged: the branch it is in, as it would be laid on release
+        /// (drawing units), for the window to draw as a faint outline. Empty at other times.
+        /// </summary>
+        /// <returns>
+        /// The bend points of the changed branch.
+        /// </returns>
+        public List<DrawPoint> WirePreview()
+        {
+            List<DrawPoint> result = new();
+            if (Gesture != EditGesture.MoveWire || !_session.Drawing.WireBranches.TryGetValue(_from, out List<List<DrawPoint>>? wire))
+                return result;
+            List<List<RetroSchematic.Model.Point>> mm = new(wire.Count);
+            for (int b = 0; b < wire.Count; b++)
+            {
+                List<RetroSchematic.Model.Point> pts = new(wire[b].Count);
+                for (int i = 0; i < wire[b].Count; i++)
+                    pts.Add(new RetroSchematic.Model.Point { X = wire[b][i].X, Y = wire[b][i].Y });
+                mm.Add(pts);
+            }
+            // drawing units here: the step is whole grid steps, so the shape is the same
+            WireStretch.MovePiece(mm, _wireBranch, _wirePiece, WireStep(Current.X, Current.Y) * SheetLayout.UnitsPerMm);
+            List<RetroSchematic.Model.Point> changed = mm[_wireBranch];
+            for (int i = 0; i < changed.Count; i++)
+                result.Add(new DrawPoint(changed[i].X, changed[i].Y));
+            return result;
         }
 
         /// <summary>
@@ -482,6 +546,17 @@ namespace RetroSchematic.Render
             }
             _busPoints.Add(new DrawPoint(gx, gy));
             Current = new DrawPoint(gx, gy);
+        }
+
+        // how far the grabbed piece moves for the pointer at (x, y): across the piece only, in
+        // whole mm (grid steps)
+        private double WireStep(double x, double y)
+        {
+            if (!_session.Drawing.WireBranches.TryGetValue(_from, out List<List<DrawPoint>>? wire)
+                || _wireBranch < 0 || _wireBranch >= wire.Count || _wirePiece + 1 >= wire[_wireBranch].Count)
+                return 0;
+            double across = WireStretch.IsLevel(wire, _wireBranch, _wirePiece) ? y - Start.Y : x - Start.X;
+            return Math.Round(across / SheetLayout.UnitsPerMm, MidpointRounding.AwayFromZero);
         }
 
         private static string PartOf(string owner)

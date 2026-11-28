@@ -359,3 +359,17 @@ wire, as in the 25LS2521 `/EOUT` formula), so:
   when P0'..P3' are all low.
 `ChipFormulaTests` now counts 258 formulas read and 273 refused (was 252 and 279): the six
 texts above are read now, and nothing else changed.
+
+## B16 - a kept wire's side branch is not taken along when its chip moves (opened 2026-11-29)
+
+**What happens.** A wire path kept by hand (`layout.wires`) follows a moved chip, connector box
+or block box: each branch end on a moved pin goes to the pin's new place and the end pieces
+stretch (`WireStretch.Follow`). A later branch of the same signal that joins the wire on one of
+those changed end pieces is not moved with it. When the piece it joined has gone, the layout
+does not keep the path ("branch N does not end on the wire before it") and the signal is routed
+afresh, as before this change. The stored path stays in the file.
+
+**What a fix needs.** After stretching a branch, find each later branch whose joining end lay on
+the old pieces and is not on the new ones, and take that end along the way
+`WireStretch.MovePiece` already does for a slid piece. Which point of the new piece it should
+join (same distance from the pin, or same place on the sheet) is not decided.

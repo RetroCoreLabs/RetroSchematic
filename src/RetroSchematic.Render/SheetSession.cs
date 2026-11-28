@@ -534,6 +534,70 @@ namespace RetroSchematic.Render
         }
 
         /// <summary>
+        /// Slides one straight piece of a signal's laid wire sideways (see
+        /// <see cref="WireStretch.MovePiece"/>) and keeps the result as the signal's fixed path, in
+        /// one undo step. A routed wire becomes fixed this way. A result the layout would not keep
+        /// (it runs through a chip, a label or along another wire) is taken back: nothing changes.
+        /// </summary>
+        /// <param name="net">
+        /// The signal's key, as in <see cref="SchematicDrawing.WireBranches"/>.
+        /// </param>
+        /// <param name="branch">
+        /// The branch of the laid wire.
+        /// </param>
+        /// <param name="piece">
+        /// The piece in that branch.
+        /// </param>
+        /// <param name="step">
+        /// How far across the piece, in whole mm: down or right is more than 0.
+        /// </param>
+        /// <exception cref="SheetEditException">
+        /// No such signal or wire, or the layout refuses the new path (the message says why).
+        /// </exception>
+        public void MoveWirePiece(string net, int branch, int piece, double step)
+        {
+            Net? n = null;
+            for (int i = 0; i < Netlist.Nets.Count && n == null; i++)
+            {
+                if (SheetLayout.NetKey(Netlist.Nets[i]) == net)
+                    n = Netlist.Nets[i];
+            }
+            if (n == null)
+                throw new SheetEditException($"There is no signal {net}.");
+            if (!Drawing.WireBranches.TryGetValue(net, out List<List<DrawPoint>>? branches))
+                throw new SheetEditException($"Signal {net} has no wire on the drawing (it is shown with labels).");
+            List<List<Point>> mm = new();
+            for (int b = 0; b < branches.Count; b++)
+            {
+                List<Point> pts = new();
+                for (int i = 0; i < branches[b].Count; i++)
+                    pts.Add(new Point { X = SheetLayout.XToMm(Drawing, branches[b][i].X), Y = SheetLayout.ToMm(branches[b][i].Y) });
+                mm.Add(pts);
+            }
+            try
+            {
+                WireStretch.MovePiece(mm, branch, piece, step);
+            }
+            catch (ArgumentException e)
+            {
+                throw new SheetEditException(e.Message);
+            }
+            Editor.SetWirePath(n.Name, mm, n.Active == ActiveLevel.None ? null : n.Active);
+            // the drawing is laid out again on the change: a path it did not keep is taken back
+            if (!Drawing.KeptWires.Contains(net))
+            {
+                string why = "";
+                for (int i = 0; i < Drawing.RerouteReasons.Count; i++)
+                {
+                    if (Drawing.RerouteReasons[i].StartsWith(net + ": ", StringComparison.Ordinal))
+                        why = Drawing.RerouteReasons[i].Substring(net.Length + 2);
+                }
+                Editor.TakeBack();
+                throw new SheetEditException("That wire cannot go there" + (why.Length > 0 ? ": " + why : "") + ". Nothing was changed.");
+            }
+        }
+
+        /// <summary>
         /// Where a pin is drawn: the middle of its pin line, for centring the view on it.
         /// </summary>
         /// <param name="at">

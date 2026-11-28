@@ -212,14 +212,15 @@ both ways for an inout; the choice is remembered.
 |---|---|
 | Pick a chip in "Chip to place", click on the sheet | places it there, at the first free board position (1A, 2A, ...); Esc stops placing |
 | Drag from one pin dot to another | connects the two pins: a new signal, or the free pin joins the other's signal |
-| Drag a chip | moves it; only the drawing changes, not the signals |
+| Drag a chip | moves it; only the drawing changes, not the signals. A dashed outline shows where it goes; it moves when you let go. A wire whose path is kept by hand stretches to follow: its bends stay and only the end pieces change (a step is added where needed, never a slanted line) |
+| Drag a straight piece of wire across | slides that piece sideways; the pieces on each side stretch, and a dashed outline shows the result while you drag. On release the signal's path is kept as drawn (a routed wire becomes kept this way); one undo step. A path that would run through a chip, a label or along another wire is refused and nothing changes |
 | Delete | deletes the picked chip or signal, or takes the picked pin off its signal |
 | Edit > New bus, or the Bus button | name a bus, tick its signals (a filter box, and a pattern box such as BD*_0 or IDATA0-7), OK, then click out its path on the sheet; click the last point again or press Enter to finish. Drawing only: connections never change |
 | Pick a bus | the Bus members panel: add or remove a signal, redraw the path, delete the bus |
 | Ctrl-click chips, or drag a box round them on empty paper | picks several chips and instances at once |
 | Edit > Make block, the Make block button, or right-click > Make block | asks a name and shows the ports it will get (every signal that crosses the edge; numbered ones become one bus port), each name editable; the picked parts become one instance box. Connections never change |
 | Drag a picked chip onto an instance box | moves it (and the rest of the group picked) inside that block; one undo step |
-| Drag an instance box | moves it |
+| Drag an instance box, or a connector box by its body | moves it (dashed outline while dragging); kept wires on its pins stretch to follow |
 | Right-click a port pin of an instance | put the port on another edge of the box, or one place earlier or later along its edge (drawing only) |
 | Right-click an instance > Dissolve into this level | puts its inside back on this level |
 

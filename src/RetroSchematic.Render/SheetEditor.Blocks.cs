@@ -693,8 +693,11 @@ namespace RetroSchematic.Render
             CheckWritable();
             BlockInstance inst = Hierarchy.FindInstance(Netlist.Instances, instance)
                 ?? throw new SheetEditException($"There is no instance {instance} on this level.");
+            LayoutOptions options = LayoutForPage();
+            SchematicDrawing? before = DrawingForWires(options);
             Snapshot();
             inst.Position = new Point { X = xMm, Y = yMm };
+            FollowWires(before, options);
             Done();
         }
 
