@@ -151,7 +151,7 @@ namespace RetroSchematic.Model
         }
 
         /// <summary>
-        /// The connector with this id, or null (also null when it is for another bus).
+        /// The connector with this <paramref name="id"/>, or null (also null when it is for another bus).
         /// </summary>
         /// <param name="id">
         /// The id.

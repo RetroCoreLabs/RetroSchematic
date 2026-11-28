@@ -45,7 +45,9 @@ namespace RetroSchematic.Tests
         [OneTimeTearDown]
         public void Unload() => analyser?.Dispose();
 
-        /// <summary>The prototype's test crop: rows 1000-1511, columns 2000-2511 of the page.</summary>
+        /// <summary>
+        /// The prototype's test crop: rows 1000-1511, columns 2000-2511 of the page.
+        /// </summary>
         private static GreyImage Crop()
         {
             byte[] c = new byte[512 * 512];

@@ -18,9 +18,15 @@ namespace RetroSchematic.Render
         /// <summary>
         /// Creates a mark.
         /// </summary>
-        /// <param name="instance">The instance.</param>
-        /// <param name="port">The port the signal goes through.</param>
-        /// <param name="at">Where the port meets the box.</param>
+        /// <param name="instance">
+        /// The instance.
+        /// </param>
+        /// <param name="port">
+        /// The port the signal goes through.
+        /// </param>
+        /// <param name="at">
+        /// Where the port meets the box.
+        /// </param>
         public TraceMark(string instance, string port, DrawPoint at)
         {
             Instance = instance;
@@ -28,13 +34,19 @@ namespace RetroSchematic.Render
             At = at;
         }
 
-        /// <summary>The instance name.</summary>
+        /// <summary>
+        /// The instance name.
+        /// </summary>
         public string Instance { get; }
 
-        /// <summary>The port name.</summary>
+        /// <summary>
+        /// The port name.
+        /// </summary>
         public string Port { get; }
 
-        /// <summary>Where the port meets the box.</summary>
+        /// <summary>
+        /// Where the port meets the box.
+        /// </summary>
         public DrawPoint At { get; }
     }
 
@@ -212,6 +224,7 @@ namespace RetroSchematic.Render
         public List<TraceMark> TracedPortMarks()
         {
             List<TraceMark> marks = new();
+            // a set has no index, so foreach walks it
             foreach (string owner in _traceOwners)
             {
                 if (!owner.StartsWith("port:", StringComparison.Ordinal))

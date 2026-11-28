@@ -35,6 +35,14 @@ namespace RetroSchematic.Render
     public sealed class LayoutOptions
     {
         /// <summary>
+        /// A copy of these options (the catalogues and other objects are shared, not copied).
+        /// </summary>
+        /// <returns>
+        /// The copy.
+        /// </returns>
+        public LayoutOptions Copy() => (LayoutOptions)MemberwiseClone();
+
+        /// <summary>
         /// Write the small pin number beside each pin line.
         /// </summary>
         public bool ShowPinNumbers { get; set; } = true;
@@ -100,25 +108,23 @@ namespace RetroSchematic.Render
 
     /// <summary>
     /// Lays a netlist sheet out as a <see cref="SchematicDrawing"/>, the way the ND drawings do it.
-    /// <list type="bullet">
-    /// <item><description>A chip is a frame round its gate symbols, stacked one under the other.
+    /// - A chip is a frame round its gate symbols, stacked one under the other.
     /// Every pin is a short line out of the frame; its number is written on that line. A chip with
     /// no gates read is drawn as a box with its pins on two sides (DIP order) and the datasheet pin
-    /// names inside.</description></item>
-    /// <item><description>A chip sits at its board position (column number, row letter) on a grid
+    /// names inside.
+    /// - A chip sits at its board position (column number, row letter) on a grid
     /// whose columns and rows are as wide as the largest chip in them, with room between them for
     /// wires. A chip with a hand-set <c>position</c> (or whose gates all have one) sits there instead,
-    /// pushed down if it would cover another.</description></item>
-    /// <item><description>THE WIRE RULE. A signal is drawn as a wire only when it is short and
+    /// pushed down if it would cover another.
+    /// - THE WIRE RULE. A signal is drawn as a wire only when it is short and
     /// local: every one of its pins is drawn on this sheet (none on the backplane or front
     /// connector), it has at most <see cref="MaxWiredPins"/> pins, and its pins all lie within
     /// <see cref="WireReach"/> drawing units of each other across and down. Every other signal,
     /// and a short one the router cannot lay, gets at each pin a short stub ending in the ND
-    /// net-label diamond with the signal's name and its 0/1 subscript.</description></item>
-    /// <item><description>Wires are laid by <see cref="WireRouter"/> on a grid, round every chip
+    /// net-label diamond with the signal's name and its 0/1 subscript.
+    /// - Wires are laid by <see cref="WireRouter"/> on a grid, round every chip
     /// and gate frame, every text, and the room kept for every label, so a wire never crosses a
-    /// chip, never runs on top of another wire, and no text overlaps another.</description></item>
-    /// </list>
+    /// chip, never runs on top of another wire, and no text overlaps another.
     /// </summary>
     public static partial class SheetLayout
     {
@@ -316,6 +322,7 @@ namespace RetroSchematic.Render
             HashSet<string> wired = Route(d, netlist, candidates, pinPlans, busPins, options.ShowBuses);
 
             // 6. labels for the rest
+            // a dictionary has no index, so foreach walks it
             foreach (KeyValuePair<string, PinPlan> kv in pinPlans)
             {
                 PinPlan p = kv.Value;
@@ -885,6 +892,7 @@ namespace RetroSchematic.Render
             Dictionary<Net, int> netNumber = new(ReferenceEqualityComparer.Instance);
             for (int i = 0; i < netlist.Nets.Count; i++)
                 netNumber[netlist.Nets[i]] = i + 1;
+            // a dictionary has no index, so foreach walks it
             foreach (KeyValuePair<string, PinPlan> kv in pinPlans)
             {
                 PinPlan p = kv.Value;

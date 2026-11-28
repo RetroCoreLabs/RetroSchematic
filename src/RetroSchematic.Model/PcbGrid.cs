@@ -113,7 +113,7 @@ namespace RetroSchematic.Model
         }
 
         /// <summary>
-        /// Finds a board type by id in a catalogue folder (the one with chips/ and boards/).
+        /// Finds a board type by <paramref name="id"/> in a catalogue folder (the one with chips/ and boards/).
         /// </summary>
         /// <param name="catalog">
         /// The catalogue folder, or null.

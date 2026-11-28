@@ -191,13 +191,11 @@ namespace RetroSchematic.Render
 
         /// <summary>
         /// The signals a member text names, in sheet order. The text is one of:
-        /// <list type="bullet">
-        /// <item><description>a pattern with * (any characters), matched against each signal's
-        /// key: BD*_0 is every BD signal with subscript 0;</description></item>
-        /// <item><description>a numbered range, NAME first-last, with an optional _0 or _1:
-        /// IDATA0-7, BD0-15_1;</description></item>
-        /// <item><description>a single key (BD15_0) or a name only one signal has.</description></item>
-        /// </list>
+        /// - a pattern with * (any characters), matched against each signal's
+        /// key: BD*_0 is every BD signal with subscript 0;
+        /// - a numbered range, NAME first-last, with an optional _0 or _1:
+        /// IDATA0-7, BD0-15_1;
+        /// - a single key (BD15_0) or a name only one signal has.
         /// Several may be given separated by commas or spaces.
         /// </summary>
         /// <param name="text">

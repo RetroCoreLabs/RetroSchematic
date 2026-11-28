@@ -29,6 +29,7 @@ namespace RetroSchematic.Desktop.Tests
             public void DeleteTree(string subKey)
             {
                 List<string> gone = new();
+                // a dictionary has no index, so foreach walks its keys
                 foreach (string k in Keys.Keys)
                 {
                     if (k.Equals(subKey, StringComparison.OrdinalIgnoreCase) || k.StartsWith(subKey + @"\", StringComparison.OrdinalIgnoreCase))
@@ -49,6 +50,7 @@ namespace RetroSchematic.Desktop.Tests
             Assert.That(r.Keys[@"Software\Classes\.rsc"], Is.EqualTo(FileAssociation.ProgId));
             Assert.That(r.Keys[@"Software\Classes\.rsx"], Is.EqualTo(FileAssociation.ProgId));
             Assert.That(r.Keys[@"Software\Classes\RetroSchematic.Sheet\shell\open\command"], Is.EqualTo("\"X:\\Apps\\RetroSchematic.exe\" \"%1\""));
+            // a dictionary has no index, so foreach walks its keys
             foreach (string k in r.Keys.Keys)
                 Assert.That(k, Does.StartWith(@"Software\Classes\"), "nothing outside the user's own classes");
             a.Unregister();

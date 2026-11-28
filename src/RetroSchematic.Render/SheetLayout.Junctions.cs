@@ -49,6 +49,7 @@ namespace RetroSchematic.Render
                     have.Add((it.Owner, (long)Math.Round(it.X1 * 10), (long)Math.Round(it.Y1 * 10)));
             }
             List<DrawItem> dots = new();
+            // a dictionary has no index, so foreach walks it
             foreach (KeyValuePair<string, List<DrawItem>> kv in byNet)
             {
                 List<DrawItem> segs = kv.Value;
@@ -73,6 +74,7 @@ namespace RetroSchematic.Render
                             ways[ends[e]] += 2;
                     }
                 }
+                // a dictionary has no index, so foreach walks it
                 foreach (KeyValuePair<(long, long), int> w in ways)
                 {
                     if (w.Value < 3 || have.Contains((kv.Key, w.Key.Item1, w.Key.Item2)))

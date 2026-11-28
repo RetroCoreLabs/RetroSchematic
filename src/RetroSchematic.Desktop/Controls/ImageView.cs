@@ -34,6 +34,8 @@ namespace RetroSchematic.Desktop.Controls
         private double _zoom = 1;
         private Vector _offset;
         private bool _fitted;
+        // quarter turns clockwise the picture is shown at (0-3); the picture itself is unchanged
+        private int _turns;
         private Point? _dragFrom;
         private Point _pressAt;
         private bool _editing;
@@ -109,14 +111,22 @@ namespace RetroSchematic.Desktop.Controls
         public string? PickedNet { get; set; }
 
         /// <summary>
+        /// Handles a point on the picture.
+        /// </summary>
+        /// <param name="point">
+        /// The point, in picture pixels.
+        /// </param>
+        public delegate void PicturePointHandler(GridPoint point);
+
+        /// <summary>
         /// The mouse moved over the picture (picture pixels).
         /// </summary>
-        public event Action<GridPoint>? PictureMoved;
+        public event PicturePointHandler? PictureMoved;
 
         /// <summary>
         /// A click (press and release without a drag) on the picture (picture pixels).
         /// </summary>
-        public event Action<GridPoint>? PictureClicked;
+        public event PicturePointHandler? PictureClicked;
 
         /// <summary>
         /// Asked when a drag starts at a picture point: true takes the drag for editing (a
@@ -149,7 +159,28 @@ namespace RetroSchematic.Desktop.Controls
         /// The picture point.
         /// </returns>
         public GridPoint ToPicture(Point screen)
-            => new((screen.X - _offset.X) / _zoom * _pxPerUnit, (screen.Y - _offset.Y) / _zoom * _pxPerUnit);
+        {
+            // screen -> the turned picture (units) -> the picture as stored
+            double rx = (screen.X - _offset.X) / _zoom, ry = (screen.Y - _offset.Y) / _zoom;
+            Size s = PictureSize;
+            double u = rx, v = ry;
+            if (_turns == 1)
+            {
+                u = ry;
+                v = s.Height - rx;
+            }
+            else if (_turns == 2)
+            {
+                u = s.Width - rx;
+                v = s.Height - ry;
+            }
+            else if (_turns == 3)
+            {
+                u = s.Width - ry;
+                v = rx;
+            }
+            return new GridPoint(u * _pxPerUnit, v * _pxPerUnit);
+        }
 
         /// <summary>
         /// A picture point in pixels as a screen point.
@@ -160,7 +191,62 @@ namespace RetroSchematic.Desktop.Controls
         /// <returns>
         /// The point on the control.
         /// </returns>
-        public Point ToScreen(GridPoint p) => new((p.X / _pxPerUnit * _zoom) + _offset.X, (p.Y / _pxPerUnit * _zoom) + _offset.Y);
+        public Point ToScreen(GridPoint p)
+        {
+            // the picture as stored -> the turned picture (units) -> screen
+            double u = p.X / _pxPerUnit, v = p.Y / _pxPerUnit;
+            Size s = PictureSize;
+            double rx = u, ry = v;
+            if (_turns == 1)
+            {
+                rx = s.Height - v;
+                ry = u;
+            }
+            else if (_turns == 2)
+            {
+                rx = s.Width - u;
+                ry = s.Height - v;
+            }
+            else if (_turns == 3)
+            {
+                rx = v;
+                ry = s.Width - u;
+            }
+            return new Point((rx * _zoom) + _offset.X, (ry * _zoom) + _offset.Y);
+        }
+
+        /// <summary>
+        /// Gets the quarter turns clockwise the picture is shown at (0 to 3).
+        /// </summary>
+        public int Turns => _turns;
+
+        /// <summary>
+        /// Turns the shown picture by quarter turns and fits it to the window again. The
+        /// picture, its boxes and every stored point stay as they are; only the view turns.
+        /// </summary>
+        /// <param name="quarters">
+        /// Quarter turns: 1 clockwise, -1 anticlockwise, 2 half a turn.
+        /// </param>
+        public void Turn(int quarters)
+        {
+            _turns = (((_turns + quarters) % 4) + 4) % 4;
+            _fitted = false;
+            FitValues();
+            InvalidateVisual();
+        }
+
+        // the stored picture's size in units (0 without a picture)
+        private Size PictureSize => _bitmap?.Size ?? default;
+
+        // the size the picture takes on screen at zoom 1, after turning
+        private Size TurnedSize
+        {
+            get
+            {
+                Size s = PictureSize;
+                return (_turns & 1) == 1 ? new Size(s.Height, s.Width) : s;
+            }
+        }
 
         /// <summary>
         /// Simulates a click at a picture point (tests).
@@ -233,7 +319,7 @@ namespace RetroSchematic.Desktop.Controls
         {
             if (_bitmap == null || Bounds.Width <= 0 || Bounds.Height <= 0)
                 return false;
-            Size s = _bitmap.Size;
+            Size s = TurnedSize;
             _zoom = Math.Clamp(Math.Min(Bounds.Width / s.Width, Bounds.Height / s.Height), MinZoom, MaxZoom);
             _offset = new Vector((Bounds.Width - (s.Width * _zoom)) / 2, (Bounds.Height - (s.Height * _zoom)) / 2);
             _fitted = true;
@@ -284,7 +370,17 @@ namespace RetroSchematic.Desktop.Controls
             Size s = _bitmap.Size;
             using (context.PushClip(new Rect(Bounds.Size)))
             {
-                context.DrawImage(_bitmap, new Rect(s), new Rect(_offset.X, _offset.Y, s.Width * _zoom, s.Height * _zoom));
+                // turn (in picture units), then zoom and place
+                Matrix turn = _turns switch
+                {
+                    1 => new Matrix(0, 1, -1, 0, s.Height, 0),
+                    2 => new Matrix(-1, 0, 0, -1, s.Width, s.Height),
+                    3 => new Matrix(0, -1, 1, 0, 0, s.Width),
+                    _ => Matrix.Identity,
+                };
+                Matrix place = turn * Matrix.CreateScale(_zoom, _zoom) * Matrix.CreateTranslation(_offset.X, _offset.Y);
+                using (context.PushTransform(place))
+                    context.DrawImage(_bitmap, new Rect(s), new Rect(s));
                 DrawOverlay(context);
             }
         }

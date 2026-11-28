@@ -600,6 +600,13 @@ namespace RetroSchematic.Render
                     return;
                 owner = "net:" + owner.Substring(SheetLayout.OffPageOwner.Length);
             }
+            // a frame's corner switch on the whole-card plane shows or hides that block
+            if (owner.StartsWith(CardPlane.SwitchOwner, StringComparison.Ordinal))
+            {
+                string block = owner.Substring(CardPlane.SwitchOwner.Length);
+                SetBlockShown(block, HiddenBlocks.Contains(block));
+                return;
+            }
             if (owner == Selected)
                 return;
             Selected = owner;
@@ -730,6 +737,12 @@ namespace RetroSchematic.Render
 
         private void Relayout()
         {
+            if (WholeCard)
+            {
+                Drawing = CardPlane.Build(Editor.Root, Style, _options, HiddenBlocks);
+                DrawingChanged?.Invoke(this);
+                return;
+            }
             PlanPages();
             Drawing = SheetLayout.Build(Netlist, Style, _options);
             DrawingChanged?.Invoke(this);
@@ -947,7 +960,7 @@ namespace RetroSchematic.Render
                 BusSignal? bs = ConnectorPins.Kind(reference) == 'P' ? BusSignals.ByPin(ConnectorPins.Letter(reference), cpin) : null;
                 if (bs != null)
                 {
-                    sb.Append("Backplane name: ").Append(bs.Name);
+                    sb.Append("Backplane name: ").Append(SignalNames.Bus(bs, NameStyle));
                     if (bs.Direction != null)
                         sb.Append(" (").Append(bs.Direction).Append(')');
                     sb.Append('\n');

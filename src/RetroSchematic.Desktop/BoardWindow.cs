@@ -648,31 +648,49 @@ namespace RetroSchematic.Desktop
                 Note = Field(c.Note, "");
             }
 
-            /// <summary>The connector reference.</summary>
+            /// <summary>
+            /// The connector reference.
+            /// </summary>
             public TextBox Ref { get; }
 
-            /// <summary>The catalogue id.</summary>
+            /// <summary>
+            /// The catalogue id.
+            /// </summary>
             public TextBox Catalog { get; }
 
-            /// <summary>What it carries.</summary>
+            /// <summary>
+            /// What it carries.
+            /// </summary>
             public TextBox Use { get; }
 
-            /// <summary>Used on this card.</summary>
+            /// <summary>
+            /// Used on this card.
+            /// </summary>
             public CheckBox Used { get; }
 
-            /// <summary>The standard.</summary>
+            /// <summary>
+            /// The standard.
+            /// </summary>
             public TextBox Standard { get; }
 
-            /// <summary>The pin numbers in words.</summary>
+            /// <summary>
+            /// The pin numbers in words.
+            /// </summary>
             public TextBox Pins { get; }
 
-            /// <summary>The row letters.</summary>
+            /// <summary>
+            /// The row letters.
+            /// </summary>
             public TextBox Rows { get; }
 
-            /// <summary>Pins per row.</summary>
+            /// <summary>
+            /// Pins per row.
+            /// </summary>
             public TextBox PinsPerRow { get; }
 
-            /// <summary>Free text.</summary>
+            /// <summary>
+            /// Free text.
+            /// </summary>
             public TextBox Note { get; }
         }
     }

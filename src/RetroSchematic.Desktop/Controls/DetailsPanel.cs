@@ -28,14 +28,30 @@ namespace RetroSchematic.Desktop.Controls
         private readonly HashSet<string> _folded = new(StringComparer.Ordinal);
 
         /// <summary>
+        /// Handles a click on a pin row.
+        /// </summary>
+        /// <param name="pin">
+        /// The pin, such as 13C.7.
+        /// </param>
+        public delegate void PinClickedHandler(string pin);
+
+        /// <summary>
+        /// Handles a click on a signal name.
+        /// </summary>
+        /// <param name="netKey">
+        /// The signal's key.
+        /// </param>
+        public delegate void SignalClickedHandler(string netKey);
+
+        /// <summary>
         /// Raised when a row of a pin table is clicked, with the pin (such as 13C.7).
         /// </summary>
-        public event Action<string>? PinClicked;
+        public event PinClickedHandler? PinClicked;
 
         /// <summary>
         /// Raised when a signal name in a part's pin table is clicked, with the signal's key.
         /// </summary>
-        public event Action<string>? SignalClicked;
+        public event SignalClickedHandler? SignalClicked;
 
         /// <summary>
         /// The titles of the cards shown now, in order (for the tests).

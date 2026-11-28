@@ -95,6 +95,29 @@ namespace RetroSchematic.Render
         }
 
         /// <summary>
+        /// A bus catalogue line written on one line with its active level, like every signal:
+        /// the ND-100 bus's active-low BD1 is ~BD1, /BD1 or BD1_0, never a bare BD1 (which
+        /// reads as the active-high line).
+        /// </summary>
+        /// <param name="bus">
+        /// The bus catalogue's line.
+        /// </param>
+        /// <param name="style">
+        /// The style.
+        /// </param>
+        /// <returns>
+        /// The name for one line of text.
+        /// </returns>
+        public static string Bus(BusSignal bus, SignalNameStyle style)
+        {
+            // the catalogue writes the level as "low" or "high"; anything else is no level
+            ActiveLevel level = string.Equals(bus.Active, "low", StringComparison.OrdinalIgnoreCase) ? ActiveLevel.Low
+                : string.Equals(bus.Active, "high", StringComparison.OrdinalIgnoreCase) ? ActiveLevel.High
+                : ActiveLevel.None;
+            return Line(new Net { Name = bus.Name, Active = level }, style);
+        }
+
+        /// <summary>
         /// The text and subscript to draw for a chip pin's name: a pin the datasheet draws with
         /// a bar (<see cref="ChipPin.Inverted"/>) shows as /NAME, ~NAME or NAME with a small 0;
         /// any other pin name is plain in every style.

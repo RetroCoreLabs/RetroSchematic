@@ -105,8 +105,9 @@ The toolbar has four view buttons (also View menu, F5-F8):
 | F6 | Original | the original schematic page the sheet was read from; a page picker appears when there are several |
 | F7 | PCB front | the photo of the component side |
 | F8 | PCB back | the photo of the solder side |
+| Shift+F5 | Whole card | every block on one plane, read-only; a block's corner switch folds it, the Blocks list ticks blocks on and off (remembered per card), the arrows step between the shown blocks |
 
-Every view zooms with the wheel, moves with a drag and fits with Ctrl+0 or the Fit button,
+Every view zooms with the wheel, moves with a drag and fits with Ctrl+Enter or the Fit button,
 and keeps its own zoom when you switch away and back. The pages and photos are the sheet's
 `sources` and `photos` (see `docs/FORMAT.md`): inside the file for a `.rsx`, linked beside it
 for a `.rsc`. A PDF page is shown at 150 dpi. When a side has several photos (2A50 has the

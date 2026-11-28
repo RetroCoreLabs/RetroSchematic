@@ -15,22 +15,34 @@ namespace RetroSchematic.Render
     /// </summary>
     public sealed class SvgRequest
     {
-        /// <summary>The symbol set (default: the ND 1976 symbols).</summary>
+        /// <summary>
+        /// The symbol set (default: the ND 1976 symbols).
+        /// </summary>
         public SymbolStyle Style { get; set; } = SymbolStyle.NorskData;
 
-        /// <summary>The colours (default: the Light theme).</summary>
+        /// <summary>
+        /// The colours (default: the Light theme).
+        /// </summary>
         public SchematicTheme Theme { get; set; } = SchematicTheme.Default;
 
-        /// <summary>False draws every bus member on its own.</summary>
+        /// <summary>
+        /// False draws every bus member on its own.
+        /// </summary>
         public bool ShowBuses { get; set; } = true;
 
-        /// <summary>How active-low names are written.</summary>
+        /// <summary>
+        /// How active-low names are written.
+        /// </summary>
         public SignalNameStyle NameStyle { get; set; } = SignalNames.Default;
 
-        /// <summary>The drawn page (1, or 1.2 when split), "all" for every page, or null for the first.</summary>
+        /// <summary>
+        /// The drawn page (1, or 1.2 when split), "all" for every page, or null for the first.
+        /// </summary>
         public string? Page { get; set; }
 
-        /// <summary>The page layout, or null for the card's own (as-original when it has none).</summary>
+        /// <summary>
+        /// The page layout, or null for the card's own (as-original when it has none).
+        /// </summary>
         public PageLayoutMode? Mode { get; set; }
     }
 
@@ -39,16 +51,24 @@ namespace RetroSchematic.Render
     /// </summary>
     public sealed class SvgPage
     {
-        /// <summary>The drawn page's id, or empty for a card without pages.</summary>
+        /// <summary>
+        /// The drawn page's id, or empty for a card without pages.
+        /// </summary>
         public string Id { get; init; } = "";
 
-        /// <summary>The SVG text.</summary>
+        /// <summary>
+        /// The SVG text.
+        /// </summary>
         public string Svg { get; init; } = "";
 
-        /// <summary>The fixed wire paths that could not be used, each with its reason.</summary>
+        /// <summary>
+        /// The fixed wire paths that could not be used, each with its reason.
+        /// </summary>
         public List<string> Rerouted { get; } = new();
 
-        /// <summary>The buses that could not be drawn as given, each with its reason.</summary>
+        /// <summary>
+        /// The buses that could not be drawn as given, each with its reason.
+        /// </summary>
         public List<string> BusProblems { get; } = new();
     }
 

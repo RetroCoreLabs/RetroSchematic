@@ -19,7 +19,9 @@ namespace RetroSchematic.Tests
     /// </summary>
     public static class TestCards
     {
-        /// <summary>The 2A50 card as stored: one flat sheet.</summary>
+        /// <summary>
+        /// The 2A50 card as stored: one flat sheet.
+        /// </summary>
         public static readonly string Flat2A50 = Path.Combine(TestContext.CurrentContext.TestDirectory, "sheets", "nord-10", "2A50-sync-modem-buffer-1050.rsc");
 
         // the four blocks of 2A50 and their members, as in the block copy that was stored until
@@ -29,15 +31,21 @@ namespace RetroSchematic.Tests
         private static readonly string[] InterruptLogic = { "1A", "1B", "1C", "1D", "3A", "3B", "3C", "5A" };
         private static readonly string[] ModemInterface = { "13A", "15A", "15B", "17A", "19A", "C-19A-1" };
 
-        /// <summary>The word a test case uses for <see cref="Blocks2A50"/> in place of a file name.</summary>
+        /// <summary>
+        /// The word a test case uses for <see cref="Blocks2A50"/> in place of a file name.
+        /// </summary>
         public const string Blocks2A50Case = "made:2A50-blocks";
 
         /// <summary>
         /// A test case's sheet: the made-at-run-time card for <see cref="Blocks2A50Case"/>, else
         /// the file under the test's <c>sheets</c> folder.
         /// </summary>
-        /// <param name="sheet">The case's sheet name.</param>
-        /// <returns>The sheet file.</returns>
+        /// <param name="sheet">
+        /// The case's sheet name.
+        /// </param>
+        /// <returns>
+        /// The sheet file.
+        /// </returns>
         public static string Sheet(string sheet)
             => sheet == Blocks2A50Case ? Blocks2A50() : Path.Combine(TestContext.CurrentContext.TestDirectory, "sheets", sheet);
 
@@ -46,7 +54,9 @@ namespace RetroSchematic.Tests
         /// U3 interrupt-logic, U4 modem-interface), made from the flat sheet by the app's own
         /// make-block step and saved into the test's work folder.
         /// </summary>
-        /// <returns>The saved sheet file (a new one on every call, so a test may change it).</returns>
+        /// <returns>
+        /// The saved sheet file (a new one on every call, so a test may change it).
+        /// </returns>
         public static string Blocks2A50()
         {
             string folder = Path.Combine(TestContext.CurrentContext.WorkDirectory, "test-cards");

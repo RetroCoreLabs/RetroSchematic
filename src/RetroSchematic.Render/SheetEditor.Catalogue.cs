@@ -22,19 +22,17 @@ namespace RetroSchematic.Render
         /// Fills the board section from a catalogue entry, copies its component- and
         /// solder-side photos into the sheet, and adds the catalogue's switch text as a further
         /// source on the switch blocks it names.
-        /// <list type="bullet">
-        /// <item><description>Board: the catalogue's values replace the section; the old note
-        /// is kept.</description></item>
-        /// <item><description>Photos: a photo the sheet already has (the same bytes) keeps its
+        /// - Board: the catalogue's values replace the section; the old note
+        /// is kept.
+        /// - Photos: a photo the sheet already has (the same bytes) keeps its
         /// file and gets the catalogue's version, variant, caption and source; a new one is
         /// copied. A .rsc gets the file on disk in the folder the sheet's photos are in already,
         /// else in SHEETNAME-files/photos/; a .rsx (or a sheet not saved yet) holds it inside.
-        /// </description></item>
-        /// <item><description>Switches: "(position E1)" in the catalogue is our 1E (row letter
+        ///
+        /// - Switches: "(position E1)" in the catalogue is our 1E (row letter
         /// first there); a block of the sheet at that position gets the text as a source with
         /// kind catalogue, replacing an older catalogue source. Nothing else of the block
-        /// changes.</description></item>
-        /// </list>
+        /// changes.
         /// </summary>
         /// <param name="entry">
         /// The catalogue entry.

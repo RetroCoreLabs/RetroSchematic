@@ -69,6 +69,7 @@ namespace RetroSchematic.Render
             // which connectors, and which of their pins, the signals use
             Dictionary<string, List<int>> used = new(StringComparer.Ordinal);
             List<string> refs = new();
+            // a dictionary has no index, so foreach walks it
             foreach (KeyValuePair<string, Net> kv in netByPin)
             {
                 int dot = kv.Key.LastIndexOf('.');
@@ -391,8 +392,12 @@ namespace RetroSchematic.Render
         private static string? CatalogueName(string reference, int pin, Net net, ConnectorInfo? type, LayoutOptions options)
         {
             string? name = null;
+            BusSignal? bus = null;
             if (ConnectorPins.Kind(reference) == 'P' && options.BusSignals != null)
-                name = options.BusSignals.ByPin(ConnectorPins.Letter(reference), pin)?.Name;
+            {
+                bus = options.BusSignals.ByPin(ConnectorPins.Letter(reference), pin);
+                name = bus?.Name;
+            }
             if (name == null && type != null && type.PinNames.TryGetValue(pin, out string? n))
                 name = n;
             if (name == null || string.Equals(name, net.Name, StringComparison.OrdinalIgnoreCase))
@@ -401,6 +406,11 @@ namespace RetroSchematic.Render
             // what the catalogue adds
             if (name.StartsWith(net.Name + " ", StringComparison.OrdinalIgnoreCase))
                 return name.Substring(net.Name.Length + 1);
+            // a bus line is written with its level in the chosen name style, like every signal:
+            // the sheet's BD~01 is the bus's active-low BD1, so "= ~BD1" (or /BD1, BD1_0), never
+            // a bare "= BD1", which would read as the active-high line
+            if (bus != null)
+                return SignalNames.Bus(bus, options.NameStyle);
             return name;
         }
 

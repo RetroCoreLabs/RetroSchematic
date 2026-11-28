@@ -164,7 +164,7 @@ namespace RetroSchematic.Model
         /// 2. Up from the program's folder (<see cref="AppContext.BaseDirectory"/>): a sheet kept
         /// anywhere else - the user's own folder - still gets the catalogue that ships beside the
         /// program in the download. Before this fallback the command-line tool and the window's
-        /// File &gt; Open drew such a sheet with no chip files at all (found 24 November 2026 while
+        /// File, Open drew such a sheet with no chip files at all (found 24 November 2026 while
         /// writing the release workflow).
         /// </remarks>
         /// <param name="sheetPath">

@@ -192,7 +192,8 @@ namespace RetroSchematic.Tests
             Assert.That(l.Kind, Is.EqualTo("Connector"));
             SignalLink lev12 = l.Rows.Find(r => r.NetKey == "LEV12_0")!;
             Assert.That(lev12.Label, Is.EqualTo("35"));
-            Assert.That(lev12.Extra, Is.EqualTo("BINT12"));
+            // a bus line carries its level (BINT12 is active low; the default style writes /)
+            Assert.That(lev12.Extra, Is.EqualTo("/BINT12"));
             for (int i = 1; i < l.Rows.Count; i++)
                 Assert.That(int.Parse(l.Rows[i].Label) >= int.Parse(l.Rows[i - 1].Label), Is.True);
             Assert.That(SignalList.Of(s, "part:13D"), Is.Null);

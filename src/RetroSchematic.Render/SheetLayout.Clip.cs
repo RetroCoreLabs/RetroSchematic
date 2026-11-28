@@ -86,14 +86,30 @@ namespace RetroSchematic.Render
         /// <summary>
         /// True when a straight piece goes into the inside of a circle (not just touching it).
         /// </summary>
-        /// <param name="x1">Start X.</param>
-        /// <param name="y1">Start Y.</param>
-        /// <param name="x2">End X.</param>
-        /// <param name="y2">End Y.</param>
-        /// <param name="cx">Circle centre X.</param>
-        /// <param name="cy">Circle centre Y.</param>
-        /// <param name="r">Circle radius.</param>
-        /// <returns>True when part of the piece lies inside the circle.</returns>
+        /// <param name="x1">
+        /// Start X.
+        /// </param>
+        /// <param name="y1">
+        /// Start Y.
+        /// </param>
+        /// <param name="x2">
+        /// End X.
+        /// </param>
+        /// <param name="y2">
+        /// End Y.
+        /// </param>
+        /// <param name="cx">
+        /// Circle centre X.
+        /// </param>
+        /// <param name="cy">
+        /// Circle centre Y.
+        /// </param>
+        /// <param name="r">
+        /// Circle radius.
+        /// </param>
+        /// <returns>
+        /// True when part of the piece lies inside the circle.
+        /// </returns>
         public static bool EntersCircle(double x1, double y1, double x2, double y2, double cx, double cy, double r)
         {
             if (!Inside(x1, y1, x2, y2, cx, cy, r, out double t0, out double t1))
@@ -104,7 +120,9 @@ namespace RetroSchematic.Render
         /// <summary>
         /// Adds to <paramref name="keep"/> the parts of a piece outside a circle.
         /// </summary>
-        /// <returns>True when the piece was cut.</returns>
+        /// <returns>
+        /// True when the piece was cut.
+        /// </returns>
         private static bool Outside(double[] g, double cx, double cy, double r, List<double[]> keep)
         {
             if (!Inside(g[0], g[1], g[2], g[3], cx, cy, r, out double t0, out double t1) || t1 - t0 <= 1e-6)
@@ -121,9 +139,11 @@ namespace RetroSchematic.Render
         }
 
         /// <summary>
-        /// Where along a piece (0 = start, 1 = end) it is inside a circle: from t0 to t1.
+        /// Where along a piece (0 = start, 1 = end) it is inside a circle: from <paramref name="t0"/> to <paramref name="t1"/>.
         /// </summary>
-        /// <returns>False when no part is inside.</returns>
+        /// <returns>
+        /// False when no part is inside.
+        /// </returns>
         private static bool Inside(double x1, double y1, double x2, double y2, double cx, double cy, double r, out double t0, out double t1)
         {
             t0 = t1 = 0;

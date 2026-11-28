@@ -91,12 +91,13 @@ namespace RetroSchematic.Desktop
         /// </param>
         public void ShowView(string view)
         {
-            if (view != ViewDrawing && view != ViewOriginal && view != ViewFront && view != ViewBack && view != ViewOverview)
+            if (view != ViewDrawing && view != ViewOriginal && view != ViewFront && view != ViewBack && view != ViewOverview && view != ViewCard)
                 throw new ArgumentException("No view called " + view + ".", nameof(view));
             if (_session == null && view != ViewDrawing)
                 return;
             _view = view;
-            Canvas.IsVisible = view == ViewDrawing;
+            ShowWholeCard(view == ViewCard);
+            Canvas.IsVisible = view == ViewDrawing || view == ViewCard;
             OriginalView.IsVisible = view == ViewOriginal;
             FrontView.IsVisible = view == ViewFront;
             BackView.IsVisible = view == ViewBack;
@@ -105,12 +106,16 @@ namespace RetroSchematic.Desktop
                 FillOverview();
             FillPageTabs();
             PagePickerBar.IsVisible = view == ViewOriginal && PagePicker.ItemCount > 1;
+            if (view == ViewOriginal)
+                Avalonia.Threading.Dispatcher.UIThread.Post(OriginalView.Fit, Avalonia.Threading.DispatcherPriority.Loaded);
             ReadBar.IsVisible = _session != null && view == ViewOriginal;
             FillPhotoPicker();
             TbViewDrawing.IsChecked = view == ViewDrawing;
+            TbViewCard.IsChecked = view == ViewCard;
             TbViewOriginal.IsChecked = view == ViewOriginal;
             TbViewFront.IsChecked = view == ViewFront;
             TbViewBack.IsChecked = view == ViewBack;
+            UpdatePhotoMarkButtons();
         }
 
         private void OnViewButton(object? sender, RoutedEventArgs e)
@@ -144,6 +149,7 @@ namespace RetroSchematic.Desktop
         {
             bool open = _session != null;
             TbViewOriginal.IsEnabled = open;
+            TbViewCard.IsEnabled = open;
             TbViewFront.IsEnabled = open;
             TbViewBack.IsEnabled = open;
             BoardInfoItem.IsEnabled = open;
@@ -315,6 +321,9 @@ namespace RetroSchematic.Desktop
             byte[]? bytes = PictureOf(n.Sources[index], ref problem);
             OriginalView.SetPicture(bytes, problem ?? "");
             ShowReading();
+            // another page is another picture: show all of it, once the bars above have their
+            // final size (the page tabs hide and show with the view)
+            Avalonia.Threading.Dispatcher.UIThread.Post(OriginalView.Fit, Avalonia.Threading.DispatcherPriority.Loaded);
         }
 
         // a source page as picture bytes: a PDF page is rendered, a picture is used as it is

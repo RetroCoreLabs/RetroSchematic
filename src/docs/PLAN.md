@@ -2,7 +2,50 @@
 
 Outstanding work only. Finished items are deleted.
 
-**Next:** pin function text (chip catalogue step 4).
+**Next:** a deep, critical review of ALL code and documents (below), BEFORE any other work.
+
+## Full review of all code and documents (asked 2026-11-28, comes first)
+
+Nothing else continues until this is done. Every file, not only the ones known to be off:
+- Code: read every C# file under `src/` critically against `src/CLAUDE.md` (no LINQ, no
+  foreach, named delegates, member order, explicit types, error handling) and for real
+  defects: wrong logic, dead code, shortcuts, swallowed errors, missing tests. Fix each one;
+  a defect that cannot be fixed now goes into BUGS.md by name.
+- XML comments: every public and protected member checked against the `csharp-xml-comments`
+  rules (tags on their own lines, no entity escapes, no `<list>`, paramref, plain words), and
+  every comment checked to still say what the code does.
+- Documents: every `.md` file under `src/` (docs, READMEs, FORMAT.md, catalogue notes) read
+  against the code and the files as they are now; wrong or outdated text fixed, no machine
+  paths, plain words.
+- Proof: the build has no warnings, and the full test suite runs green afterwards.
+
+Then: whole-card view, step 2 (wires between the frames, stored block offsets).
+
+## Whole-card view and moving things by hand (decided 2026-11-28)
+
+One extra "Whole card" view shows every block of a card on one plane. Decided:
+- **Blocks as framed areas:** each block is laid out as today (no pages), inside a labelled
+  frame; the frames sit on one plane, and wires join their ports (name tags for long hops).
+- **On/off per block:** a switch in the top right corner of each frame (tick = shown, dash =
+  hidden). A hidden block folds into a small dashed box with its port names, so wires still
+  end on it; nothing else moves. A dropdown lists every block with a checkbox, plus Show all /
+  Hide all. The ticks are remembered per card in the user settings, not in the sheet file.
+- **Arrows to step between blocks:** when not every block is shown, back and forward arrows
+  move the view to the previous or next block (asked 2026-11-28).
+- **One shared set of positions:** the stored positions stay as they are; the plane adds one
+  offset per block (`layout.blocks[] {block, x, y}`, FORMAT.md and schema). A move on the plane
+  writes the same position as a move on the block's own page.
+
+Steps, smallest useful first:
+2. Card plane: wires between the frames (today each block names its port signals at its
+   edge), and a stored offset per block (`layout.blocks`). The builder itself is done
+   (RetroSchematic.Render/CardPlane.cs: framed areas packed in rows, a hidden block folds
+   into a small box in its own slot, a chip drawn in two blocks keeps both frames).
+4. Hand moving: tests for the moves that work now (chip, connector, block box, undo, save and
+   load), a ghost outline while dragging, hand-drawn wires that stretch to follow a moved chip,
+   dragging a piece of wire sideways.
+5. Later: drag ports, label positions (format change), moves on the plane, and keeping wire
+   paths when a signal is renamed or a part changes page.
 
 ## Release downloads: open items
 

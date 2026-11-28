@@ -60,11 +60,13 @@ namespace RetroSchematic.Render
         {
             double l = Math.Min(x1, x2), r = Math.Max(x1, x2), t = Math.Min(y1, y2), b = Math.Max(y1, y2);
             _picked.Clear();
+            // a dictionary has no index, so foreach walks it
             foreach (KeyValuePair<string, PartFrame> kv in Drawing.Frames)
             {
                 if (Inside(kv.Value, l, t, r, b))
                     _picked.Add("part:" + kv.Key);
             }
+            // a dictionary has no index, so foreach walks it
             foreach (KeyValuePair<string, PartFrame> kv in Drawing.InstanceFrames)
             {
                 if (Inside(kv.Value, l, t, r, b))

@@ -126,7 +126,7 @@ namespace RetroSchematic.Render
                     Label = ConnectorPins.Letter(reference) == null ? pins[i].Key.ToString(System.Globalization.CultureInfo.InvariantCulture) : ConnectorPins.Show(reference, pins[i].Key, session.Bus),
                     NetKey = SheetLayout.NetKey(pins[i].Value),
                     NetName = session.NameOf(pins[i].Value),
-                    Extra = bs == null || string.Equals(bs.Name, pins[i].Value.Name, System.StringComparison.OrdinalIgnoreCase) ? "" : bs.Name,
+                    Extra = bs == null || string.Equals(bs.Name, pins[i].Value.Name, System.StringComparison.OrdinalIgnoreCase) ? "" : SignalNames.Bus(bs, session.NameStyle),
                 });
             }
             return l;

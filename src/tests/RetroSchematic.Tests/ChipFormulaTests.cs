@@ -123,14 +123,16 @@ namespace RetroSchematic.Tests
                 using JsonDocument doc = JsonDocument.Parse(File.ReadAllText(files[i]));
                 JsonElement root = doc.RootElement;
                 List<string> pins = new();
-                foreach (JsonElement p in root.GetProperty("pins").EnumerateArray())
-                    pins.Add(p.GetProperty("name").GetString()!);
+                JsonElement pinArray = root.GetProperty("pins");
+                for (int k = 0; k < pinArray.GetArrayLength(); k++)
+                    pins.Add(pinArray[k].GetProperty("name").GetString()!);
                 if (!root.TryGetProperty("functions", out JsonElement fns) || fns.ValueKind != JsonValueKind.Array)
                     continue;
                 string id = Path.GetFileNameWithoutExtension(files[i]);
                 bool plain = id is "7400" or "7402" or "7404" or "7410" or "7420" or "7430" or "7486";
-                foreach (JsonElement fn in fns.EnumerateArray())
+                for (int k = 0; k < fns.GetArrayLength(); k++)
                 {
+                    JsonElement fn = fns[k];
                     if (!fn.TryGetProperty("formula", out JsonElement t) || t.ValueKind != JsonValueKind.String)
                         continue;
                     bool ok = ChipFormula.TryParse(t.GetString()!, pins, out _, out string? error);

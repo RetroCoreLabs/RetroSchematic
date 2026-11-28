@@ -136,6 +136,7 @@ namespace RetroSchematic.Tests
             // every signal of the decoder that also reaches page 1 has a marker on page 2 naming
             // page 1, and the other way round
             Assert.That(p2.OffPage.Count, Is.GreaterThan(0));
+            // a dictionary has no index, so foreach walks it
             foreach (KeyValuePair<string, List<string>> kv in p2.OffPage)
             {
                 Assert.That(kv.Value, Is.EqualTo(new List<string> { "1" }), kv.Key);

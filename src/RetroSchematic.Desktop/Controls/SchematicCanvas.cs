@@ -40,6 +40,8 @@ namespace RetroSchematic.Desktop.Controls
 
         private const double MinZoom = 0.1;
         private const double MaxZoom = 20;
+        // text smaller than this many screen pixels is not drawn (it cannot be read anyway)
+        private const double MinTextPixels = 2.5;
 
         private static readonly Typeface s_mono = new("Consolas, Courier New, monospace");
         private static readonly Typeface s_monoBold = new(new FontFamily("Consolas, Courier New, monospace"), FontStyle.Normal, FontWeight.Bold);
@@ -392,9 +394,18 @@ namespace RetroSchematic.Desktop.Controls
             SchematicDrawing d = session.Drawing;
             // on screen the trace pulses once a second; an exported picture shows it still
             double level = withGesture && TracePulse ? SheetSession.PulseLevel(_clock.Elapsed.TotalSeconds) : 0.6;
+            // on screen only what can be seen is drawn: the visible area in drawing units with a
+            // margin for thick trace lines, and no text below MinTextPixels on screen. An exported
+            // picture (withGesture false) draws everything.
+            double margin = 12;
+            double viewLeft = (-_offset.X / _zoom) - margin, viewTop = (-_offset.Y / _zoom) - margin;
+            double viewRight = ((Bounds.Width - _offset.X) / _zoom) + margin, viewBottom = ((Bounds.Height - _offset.Y) / _zoom) + margin;
+            double minFont = MinTextPixels / _zoom;
             for (int i = 0; i < d.Items.Count; i++)
             {
                 DrawItem it = d.Items[i];
+                if (withGesture && !SchematicDrawing.Visible(it, viewLeft, viewTop, viewRight, viewBottom, minFont))
+                    continue;
                 bool isLit = session.IsLit(it);
                 ItemStyle st = SchematicStyle.Of(it);
                 IBrush b = isLit ? lit : colours[(int)st.Stroke];

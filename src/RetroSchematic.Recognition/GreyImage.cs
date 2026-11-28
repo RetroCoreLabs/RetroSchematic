@@ -15,10 +15,18 @@ namespace RetroSchematic.Recognition;
 /// </summary>
 public sealed class GreyImage
 {
-    /// <summary>Creates a picture over the given pixels (not copied).</summary>
-    /// <param name="width">Width in pixels.</param>
-    /// <param name="height">Height in pixels.</param>
-    /// <param name="pixels">The pixels, <paramref name="width"/> x <paramref name="height"/> bytes.</param>
+    /// <summary>
+    /// Creates a picture over the given pixels (not copied).
+    /// </summary>
+    /// <param name="width">
+    /// Width in pixels.
+    /// </param>
+    /// <param name="height">
+    /// Height in pixels.
+    /// </param>
+    /// <param name="pixels">
+    /// The pixels, <paramref name="width"/> x <paramref name="height"/> bytes.
+    /// </param>
     public GreyImage(int width, int height, byte[] pixels)
     {
         ArgumentNullException.ThrowIfNull(pixels);
@@ -32,27 +40,45 @@ public sealed class GreyImage
         Pixels = pixels;
     }
 
-    /// <summary>Gets the width in pixels.</summary>
+    /// <summary>
+    /// Gets the width in pixels.
+    /// </summary>
     public int Width { get; }
 
-    /// <summary>Gets the height in pixels.</summary>
+    /// <summary>
+    /// Gets the height in pixels.
+    /// </summary>
     public int Height { get; }
 
-    /// <summary>Gets the pixels, row by row.</summary>
+    /// <summary>
+    /// Gets the pixels, row by row.
+    /// </summary>
     public byte[] Pixels { get; }
 
-    /// <summary>Reads a PNG or JPEG file as grey.</summary>
-    /// <param name="path">The picture file.</param>
-    /// <returns>The grey picture.</returns>
+    /// <summary>
+    /// Reads a PNG or JPEG file as grey.
+    /// </summary>
+    /// <param name="path">
+    /// The picture file.
+    /// </param>
+    /// <returns>
+    /// The grey picture.
+    /// </returns>
     public static GreyImage FromFile(string path)
     {
         byte[] bytes = System.IO.File.ReadAllBytes(path);
         return FromEncoded(bytes);
     }
 
-    /// <summary>Decodes a PNG or JPEG held in memory as grey.</summary>
-    /// <param name="encoded">The file's bytes.</param>
-    /// <returns>The grey picture.</returns>
+    /// <summary>
+    /// Decodes a PNG or JPEG held in memory as grey.
+    /// </summary>
+    /// <param name="encoded">
+    /// The file's bytes.
+    /// </param>
+    /// <returns>
+    /// The grey picture.
+    /// </returns>
     public static GreyImage FromEncoded(byte[] encoded)
     {
         using SKBitmap? decoded = SKBitmap.Decode(encoded);
@@ -64,9 +90,15 @@ public sealed class GreyImage
         return FromBitmap(decoded);
     }
 
-    /// <summary>Turns a Skia bitmap into grey.</summary>
-    /// <param name="bitmap">Any bitmap.</param>
-    /// <returns>The grey picture.</returns>
+    /// <summary>
+    /// Turns a Skia bitmap into grey.
+    /// </summary>
+    /// <param name="bitmap">
+    /// Any bitmap.
+    /// </param>
+    /// <returns>
+    /// The grey picture.
+    /// </returns>
     public static GreyImage FromBitmap(SKBitmap bitmap)
     {
         ArgumentNullException.ThrowIfNull(bitmap);
@@ -105,9 +137,15 @@ public sealed class GreyImage
         return new GreyImage(w, h, grey);
     }
 
-    /// <summary>Returns the picture turned clockwise by 0, 90, 180 or 270 degrees.</summary>
-    /// <param name="turnCw">Degrees clockwise.</param>
-    /// <returns>A new picture (or this one for 0).</returns>
+    /// <summary>
+    /// Returns the picture turned clockwise by 0, 90, 180 or 270 degrees.
+    /// </summary>
+    /// <param name="turnCw">
+    /// Degrees clockwise.
+    /// </param>
+    /// <returns>
+    /// A new picture (or this one for 0).
+    /// </returns>
     public GreyImage Rotate(int turnCw)
     {
         int t = ((turnCw % 360) + 360) % 360;

@@ -23,7 +23,9 @@ namespace RetroSchematic.Recognition;
 /// </summary>
 public sealed class PageAnalyser : IDisposable
 {
-    /// <summary>Letter size (pixels, the most common long side of a letter) the detector learned at.</summary>
+    /// <summary>
+    /// Letter size (pixels, the most common long side of a letter) the detector learned at.
+    /// </summary>
     public const double TargetLetterSize = 20.0;
 
     private const double CodeFloor = -2.995732273553991; // log(0.05): weaker code readings are dropped
@@ -35,8 +37,12 @@ public sealed class PageAnalyser : IDisposable
     private readonly SymbolDetector handDetector;
     private readonly SymbolDetector cadDetector;
 
-    /// <summary>Loads the three networks from a folder.</summary>
-    /// <param name="modelsDir">The folder with <c>det-L3.onnx</c>, <c>det-A.onnx</c> and <c>letters-A.onnx</c>.</param>
+    /// <summary>
+    /// Loads the three networks from a folder.
+    /// </summary>
+    /// <param name="modelsDir">
+    /// The folder with <c>det-L3.onnx</c>, <c>det-A.onnx</c> and <c>letters-A.onnx</c>.
+    /// </param>
     public PageAnalyser(string modelsDir)
     {
         letters = new LetterNet(Path.Combine(modelsDir, "letters-A.onnx"));
@@ -44,30 +50,54 @@ public sealed class PageAnalyser : IDisposable
         cadDetector = new SymbolDetector(Path.Combine(modelsDir, "det-A.onnx"));
     }
 
-    /// <summary>Gets the models folder beside the running program (<c>models/</c>).</summary>
+    /// <summary>
+    /// Gets the models folder beside the running program (<c>models/</c>).
+    /// </summary>
     public static string DefaultModelsDir => Path.Combine(AppContext.BaseDirectory, "models");
 
-    /// <summary>Gets or sets the lowest detector heat kept (prototype: 0.3).</summary>
+    /// <summary>
+    /// Gets or sets the lowest detector heat kept (prototype: 0.3).
+    /// </summary>
     public double Threshold { get; set; } = 0.3;
 
-    /// <summary>Gets or sets a value indicating whether the page is turned upright first (prototype <c>rotate.py</c>).</summary>
+    /// <summary>
+    /// Gets or sets a value indicating whether the page is turned upright first (prototype <c>rotate.py</c>).
+    /// </summary>
     public bool FindTurn { get; set; } = true;
 
-    /// <summary>Gets the letter network (for tests).</summary>
+    /// <summary>
+    /// Gets the letter network (for tests).
+    /// </summary>
     internal LetterNet Letters => letters;
 
-    /// <summary>Gets the hand-drawn detector (for tests).</summary>
+    /// <summary>
+    /// Gets the hand-drawn detector (for tests).
+    /// </summary>
     internal SymbolDetector HandDetector => handDetector;
 
-    /// <summary>Gets the CAD detector (for tests).</summary>
+    /// <summary>
+    /// Gets the CAD detector (for tests).
+    /// </summary>
     internal SymbolDetector CadDetector => cadDetector;
 
-    /// <summary>Analyses one page.</summary>
-    /// <param name="source">The page as stored (any scale; it is brought to the detector's scale).</param>
-    /// <param name="board">The board grid codes are read against.</param>
-    /// <param name="chipIds">Catalogue chip ids (<c>74157</c>, ...) for the type text; may be empty.</param>
-    /// <param name="style">The page style, or null to let the page-style rule decide.</param>
-    /// <returns>The finds, in source page pixels.</returns>
+    /// <summary>
+    /// Analyses one page.
+    /// </summary>
+    /// <param name="source">
+    /// The page as stored (any scale; it is brought to the detector's scale).
+    /// </param>
+    /// <param name="board">
+    /// The board grid codes are read against.
+    /// </param>
+    /// <param name="chipIds">
+    /// Catalogue chip ids (<c>74157</c>, ...) for the type text; may be empty.
+    /// </param>
+    /// <param name="style">
+    /// The page style, or null to let the page-style rule decide.
+    /// </param>
+    /// <returns>
+    /// The finds, in source page pixels.
+    /// </returns>
     public PageAnalysis Analyse(GreyImage source, BoardGrid board, IReadOnlyCollection<string> chipIds, PageStyle? style = null)
     {
         ArgumentNullException.ThrowIfNull(source);
@@ -154,8 +184,12 @@ public sealed class PageAnalyser : IDisposable
     /// <c>pageio.letter_size</c>: the most common long side of the letter-like ink pieces, any
     /// direction, after smoothing the counts with [1, 2, 1]. 0 when fewer than 30 pieces qualify.
     /// </summary>
-    /// <param name="g">The page.</param>
-    /// <returns>The size, or 0.</returns>
+    /// <param name="g">
+    /// The page.
+    /// </param>
+    /// <returns>
+    /// The size, or 0.
+    /// </returns>
     internal static double LetterSize(GreyImage g)
     {
         byte[] ink = ImageOps.OtsuInk(g, out _);
@@ -200,8 +234,12 @@ public sealed class PageAnalyser : IDisposable
     /// The page-style rule (prototype <c>pagestyle2.py</c>): spread of the letter heights and the
     /// median thickness of the long horizontal lines, one fitted straight-line rule.
     /// </summary>
-    /// <param name="w">The page work (pieces and line masks).</param>
-    /// <returns>The style.</returns>
+    /// <param name="w">
+    /// The page work (pieces and line masks).
+    /// </param>
+    /// <returns>
+    /// The style.
+    /// </returns>
     internal static PageStyle StyleOf(PageWork w)
     {
         (double spread, double thick) = w.StyleMeasures();
@@ -217,8 +255,12 @@ public sealed class PageAnalyser : IDisposable
     /// probability picks between the two turns on it. Where the prototype took a random sample
     /// of pieces (more than 3000 for the direction, 800 per turn), this takes every n-th piece.
     /// </summary>
-    /// <param name="g">The page at the detector's scale.</param>
-    /// <returns>0, 90, 180 or 270.</returns>
+    /// <param name="g">
+    /// The page at the detector's scale.
+    /// </param>
+    /// <returns>
+    /// 0, 90, 180 or 270.
+    /// </returns>
     internal int Turn(GreyImage g)
     {
         List<Blob> pcs0 = PageWork.LetterPieces(g);
@@ -364,9 +406,15 @@ public sealed class PageAnalyser : IDisposable
     /// <c>draft.py</c>'s <c>lev</c> with its look-alike rule: an edit distance where a character
     /// and its look-alike (O/0, I/1, S/5, Z/2, B/8, G/6, Q/0, D/0) cost nothing.
     /// </summary>
-    /// <param name="a">First text.</param>
-    /// <param name="b">Second text.</param>
-    /// <returns>The distance.</returns>
+    /// <param name="a">
+    /// First text.
+    /// </param>
+    /// <param name="b">
+    /// Second text.
+    /// </param>
+    /// <returns>
+    /// The distance.
+    /// </returns>
     internal static int Lev(string a, string b)
     {
         Span<int> p = stackalloc int[b.Length + 1];
@@ -397,9 +445,15 @@ public sealed class PageAnalyser : IDisposable
     /// <c>draft.py</c>'s <c>snap</c>: the one pool entry nearest to the text, when it is near enough
     /// (1 edit below 6 characters, else 2) and no other entry is as near. Otherwise the text.
     /// </summary>
-    /// <param name="t">The text read.</param>
-    /// <param name="pool">The names it may be.</param>
-    /// <returns>The snapped text.</returns>
+    /// <param name="t">
+    /// The text read.
+    /// </param>
+    /// <param name="pool">
+    /// The names it may be.
+    /// </param>
+    /// <returns>
+    /// The snapped text.
+    /// </returns>
     internal static string Snap(string t, IReadOnlyCollection<string> pool)
     {
         if (t.Length < 2)
@@ -412,6 +466,7 @@ public sealed class PageAnalyser : IDisposable
         int best = int.MaxValue;
         int atBest = 0;
         string? bestName = null;
+        // the pool is any collection and may have no index, so foreach walks it
         foreach (string d in pool)
         {
             if (d == t)
@@ -462,7 +517,9 @@ public sealed class PageAnalyser : IDisposable
         return c;
     }
 
-    /// <summary>The working state of one page: pieces, their letter probabilities, words.</summary>
+    /// <summary>
+    /// The working state of one page: pieces, their letter probabilities, words.
+    /// </summary>
     internal sealed class PageWork
     {
         private readonly GreyImage page;
@@ -556,7 +613,9 @@ public sealed class PageAnalyser : IDisposable
             return o;
         }
 
-        /// <summary>The two page-style measures (<c>pagefeat.py</c> features 0 and 3).</summary>
+        /// <summary>
+        /// The two page-style measures (<c>pagefeat.py</c> features 0 and 3).
+        /// </summary>
         public (double Spread, double Thickness) StyleMeasures()
         {
             List<Blob> all = ImageOps.Components(txt, page.Width, page.Height, out _);
@@ -772,7 +831,9 @@ public sealed class PageAnalyser : IDisposable
             }
         }
 
-        /// <summary><c>_one</c>: biggest first; a box whose centre lies in a kept box is the same symbol.</summary>
+        /// <summary>
+        /// <c>_one</c>: biggest first; a box whose centre lies in a kept box is the same symbol.
+        /// </summary>
         private static List<PageFind> OnePerSymbol(List<PageFind> l)
         {
             List<PageFind> sorted = new List<PageFind>(l);
@@ -1019,7 +1080,9 @@ public sealed class PageAnalyser : IDisposable
             return outp;
         }
 
-        /// <summary>Runs the letter network on the pieces from <paramref name="from"/> on.</summary>
+        /// <summary>
+        /// Runs the letter network on the pieces from <paramref name="from"/> on.
+        /// </summary>
         private void Classify(int from)
         {
             List<(int X, int Y)> cs = new List<(int X, int Y)>(pieces.Count - from);
@@ -1440,7 +1503,9 @@ public sealed class PageAnalyser : IDisposable
             }
         }
 
-        /// <summary><c>_read</c>: a code box read as a run, as a stack, and with the sliding window (FIX10).</summary>
+        /// <summary>
+        /// <c>_read</c>: a code box read as a run, as a stack, and with the sliding window (FIX10).
+        /// </summary>
         private (string? Code, double Score) Read(double[] b)
         {
             double[] reg = { b[0] - 4, b[1] - 4, b[0] + b[2] + 4, b[1] + b[3] + 4 };
@@ -1668,7 +1733,9 @@ public sealed class PageAnalyser : IDisposable
             return bestCode == null ? (null, -99) : (bestCode, bestSc);
         }
 
-        /// <summary><c>best_code</c>: number pieces + one letter piece, every grid code of that length.</summary>
+        /// <summary>
+        /// <c>best_code</c>: number pieces + one letter piece, every grid code of that length.
+        /// </summary>
         private (double Score, string? Code) BestCode(List<int> digits, int letter)
         {
             double best = 0;
@@ -1701,7 +1768,9 @@ public sealed class PageAnalyser : IDisposable
             return (best, code);
         }
 
-        /// <summary><c>best_span</c>: 4 pieces d d L L, numbers and letters next to each other (7-8C-D).</summary>
+        /// <summary>
+        /// <c>best_span</c>: 4 pieces d d L L, numbers and letters next to each other (7-8C-D).
+        /// </summary>
         private (double Score, string? Code) BestSpan(List<int> s)
         {
             double best = 0;

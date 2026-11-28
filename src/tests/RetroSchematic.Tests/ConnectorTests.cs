@@ -215,10 +215,11 @@ namespace RetroSchematic.Tests
             List<string> texts = Texts(d);
             // pin 11: the card says IOXE, the backplane BIOXE - both are shown
             Assert.That(texts, Does.Contain("/IOXE"));
-            Assert.That(texts, Does.Contain("= BIOXE"));
-            Assert.That(texts, Does.Contain("= BINT12"));
+            // a bus line carries its level (BIOXE is active low; the default style writes /)
+            Assert.That(texts, Does.Contain("= /BIOXE"));
+            Assert.That(texts, Does.Contain("= /BINT12"));
             // BA3 is the same on both: no second name
-            Assert.That(texts, Does.Not.Contain("= BA3"));
+            Assert.That(texts, Does.Not.Contain("= /BA3"));
             // the front connector's catalogue adds the modem plug pin
             Assert.That(texts, Does.Contain("(V.24 17)"));
             Assert.That(texts, Does.Contain("NORD-10 I/O device card: connector to the backplane"));
@@ -237,7 +238,7 @@ namespace RetroSchematic.Tests
             s.Select("pin:P.11");
             string text = s.Describe();
             Assert.That(text, Does.Contain("Backplane (pins 0-99), pin 11\n"));
-            Assert.That(text, Does.Contain("Backplane name: BIOXE"));
+            Assert.That(text, Does.Contain("Backplane name: /BIOXE"));
             Assert.That(text, Does.Contain("IOX enable"));
             s.Select("conn:P");
             Assert.That(s.Describe(), Does.StartWith("Backplane (pins 0-99)\nCatalogue: nord10-io-card-backplane"));
@@ -250,7 +251,7 @@ namespace RetroSchematic.Tests
             n.Sheet.Bus = MachineBus.Nd100;
             SchematicDrawing d = SheetLayout.Build(n, SymbolStyle.NorskData, new LayoutOptions { Catalog = new ChipCatalog(Catalog) });
             List<string> texts = Texts(d);
-            Assert.That(texts, Does.Not.Contain("= BIOXE"));
+            Assert.That(texts, Does.Not.Contain("= /BIOXE"));
             Assert.That(texts, Does.Not.Contain("NORD-10 I/O device card: connector to the backplane"));
         }
 
@@ -320,6 +321,7 @@ namespace RetroSchematic.Tests
             Assert.That(lev, Is.Not.Null);
             Assert.That(lev!.Name, Is.EqualTo("LEV12"));
             bool found = false;
+            // a dictionary has no index, so foreach walks it
             foreach (KeyValuePair<string, List<List<DrawPoint>>> kv in d.WireBranches)
             {
                 if (kv.Key.StartsWith("LEV12", System.StringComparison.Ordinal))
@@ -350,6 +352,7 @@ namespace RetroSchematic.Tests
             SchematicDrawing d = s.Drawing;
             PartFrame p = d.ConnectorFrames["P"];
             double chipsLeft = double.MaxValue, chipsRight = 0;
+            // a dictionary has no index, so foreach walks it
             foreach (KeyValuePair<string, PartFrame> kv in d.Frames)
             {
                 chipsLeft = System.Math.Min(chipsLeft, kv.Value.X);

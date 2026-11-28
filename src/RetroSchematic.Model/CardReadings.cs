@@ -33,10 +33,14 @@ namespace RetroSchematic.Model
     /// </summary>
     public sealed class ReadingPin
     {
-        /// <summary>The pin as written: REF.PIN (13D.7, or 18A.E1 on a connector).</summary>
+        /// <summary>
+        /// The pin as written: REF.PIN (13D.7, or 18A.E1 on a connector).
+        /// </summary>
         public string At { get; init; } = "";
 
-        /// <summary>Where it was read: file and line, such as p06.txt:12.</summary>
+        /// <summary>
+        /// Where it was read: file and line, such as p06.txt:12.
+        /// </summary>
         public string Where { get; init; } = "";
     }
 
@@ -45,22 +49,34 @@ namespace RetroSchematic.Model
     /// </summary>
     public sealed class ReadingGate
     {
-        /// <summary>The gate's name: REF/OUTPUT.</summary>
+        /// <summary>
+        /// The gate's name: REF/OUTPUT.
+        /// </summary>
         public string Id { get; init; } = "";
 
-        /// <summary>The kind as written: nand, nor, not, and, or, buffer, and-or-invert or other.</summary>
+        /// <summary>
+        /// The kind as written: nand, nor, not, and, or, buffer, and-or-invert or other.
+        /// </summary>
         public string Kind { get; init; } = "";
 
-        /// <summary>The input pin numbers.</summary>
+        /// <summary>
+        /// The input pin numbers.
+        /// </summary>
         public List<int> Inputs { get; } = new();
 
-        /// <summary>The output pin number.</summary>
+        /// <summary>
+        /// The output pin number.
+        /// </summary>
         public int Output { get; init; }
 
-        /// <summary>Where it was read: file and line.</summary>
+        /// <summary>
+        /// Where it was read: file and line.
+        /// </summary>
         public string Where { get; init; } = "";
 
-        /// <summary>The sheet number of the file it is on (set when the sheets are merged).</summary>
+        /// <summary>
+        /// The sheet number of the file it is on (set when the sheets are merged).
+        /// </summary>
         public string Page { get; set; } = "";
     }
 
@@ -69,13 +85,19 @@ namespace RetroSchematic.Model
     /// </summary>
     public sealed class ReadingConnector
     {
-        /// <summary>The connector catalogue file id.</summary>
+        /// <summary>
+        /// The connector catalogue file id.
+        /// </summary>
         public string Catalog { get; init; } = "";
 
-        /// <summary>What it is used for, as written.</summary>
+        /// <summary>
+        /// What it is used for, as written.
+        /// </summary>
         public string Use { get; init; } = "";
 
-        /// <summary>The sheet number it was named on.</summary>
+        /// <summary>
+        /// The sheet number it was named on.
+        /// </summary>
         public string Page { get; set; } = "";
     }
 
@@ -85,40 +107,64 @@ namespace RetroSchematic.Model
     /// </summary>
     public sealed class ReadingFile
     {
-        /// <summary>The file name (p06.txt).</summary>
+        /// <summary>
+        /// The file name (p06.txt).
+        /// </summary>
         public string File { get; init; } = "";
 
-        /// <summary>The block this sheet draws the inside of.</summary>
+        /// <summary>
+        /// The block this sheet draws the inside of.
+        /// </summary>
         public string Block { get; set; } = "";
 
-        /// <summary>The sheet number.</summary>
+        /// <summary>
+        /// The sheet number.
+        /// </summary>
         public string Page { get; set; } = "";
 
-        /// <summary>The parts: board position (or printed name) to type, in file order.</summary>
+        /// <summary>
+        /// The parts: board position (or printed name) to type, in file order.
+        /// </summary>
         public OrderedDictionary<string, string> Parts { get; } = new(StringComparer.Ordinal);
 
-        /// <summary>The optional boxes of the parts, in 300-dpi pixels (x, y, width, height).</summary>
+        /// <summary>
+        /// The optional boxes of the parts, in 300-dpi pixels (x, y, width, height).
+        /// </summary>
         public Dictionary<string, int[]> Boxes { get; } = new(StringComparer.Ordinal);
 
-        /// <summary>The gate lines, in file order.</summary>
+        /// <summary>
+        /// The gate lines, in file order.
+        /// </summary>
         public List<ReadingGate> Gates { get; } = new();
 
-        /// <summary>The net lines: name to pins, in file order (several lines of one name are one net).</summary>
+        /// <summary>
+        /// The net lines: name to pins, in file order (several lines of one name are one net).
+        /// </summary>
         public OrderedDictionary<string, List<ReadingPin>> Nets { get; } = new(StringComparer.Ordinal);
 
-        /// <summary>The note lines.</summary>
+        /// <summary>
+        /// The note lines.
+        /// </summary>
         public List<string> Notes { get; } = new();
 
-        /// <summary>Pins that could not be settled from the drawing (left out on purpose).</summary>
+        /// <summary>
+        /// Pins that could not be settled from the drawing (left out on purpose).
+        /// </summary>
         public HashSet<string> Open { get; } = new(StringComparer.Ordinal);
 
-        /// <summary>Pins drawn as unconnected stubs.</summary>
+        /// <summary>
+        /// Pins drawn as unconnected stubs.
+        /// </summary>
         public HashSet<string> Nc { get; } = new(StringComparer.Ordinal);
 
-        /// <summary>The port lines: block name to the signals drawn at that block box's edge.</summary>
+        /// <summary>
+        /// The port lines: block name to the signals drawn at that block box's edge.
+        /// </summary>
         public OrderedDictionary<string, List<string>> Ports { get; } = new(StringComparer.Ordinal);
 
-        /// <summary>The connector lines: part to connector catalogue and use.</summary>
+        /// <summary>
+        /// The connector lines: part to connector catalogue and use.
+        /// </summary>
         public OrderedDictionary<string, ReadingConnector> Connectors { get; } = new(StringComparer.Ordinal);
 
         /// <summary>
@@ -133,37 +179,59 @@ namespace RetroSchematic.Model
     /// </summary>
     public sealed class ReadingBlock
     {
-        /// <summary>The block's name.</summary>
+        /// <summary>
+        /// The block's name.
+        /// </summary>
         public string Name { get; init; } = "";
 
-        /// <summary>The parts: reference to type (the first sheet that names it wins).</summary>
+        /// <summary>
+        /// The parts: reference to type (the first sheet that names it wins).
+        /// </summary>
         public OrderedDictionary<string, string> Parts { get; } = new(StringComparer.Ordinal);
 
-        /// <summary>The sheet each part was first named on.</summary>
+        /// <summary>
+        /// The sheet each part was first named on.
+        /// </summary>
         public Dictionary<string, string> PartPage { get; } = new(StringComparer.Ordinal);
 
-        /// <summary>The nets: name to every pin line of that name, from every sheet of the block.</summary>
+        /// <summary>
+        /// The nets: name to every pin line of that name, from every sheet of the block.
+        /// </summary>
         public OrderedDictionary<string, List<ReadingPin>> Nets { get; } = new(StringComparer.Ordinal);
 
-        /// <summary>The gates, from every sheet of the block.</summary>
+        /// <summary>
+        /// The gates, from every sheet of the block.
+        /// </summary>
         public List<ReadingGate> Gates { get; } = new();
 
-        /// <summary>The sheet numbers of the block, in file order.</summary>
+        /// <summary>
+        /// The sheet numbers of the block, in file order.
+        /// </summary>
         public List<string> Pages { get; } = new();
 
-        /// <summary>The notes, each starting "sheet N: ".</summary>
+        /// <summary>
+        /// The notes, each starting "sheet N: ".
+        /// </summary>
         public List<string> Notes { get; } = new();
 
-        /// <summary>Pins left open on purpose.</summary>
+        /// <summary>
+        /// Pins left open on purpose.
+        /// </summary>
         public HashSet<string> Open { get; } = new(StringComparer.Ordinal);
 
-        /// <summary>Pins drawn as unconnected stubs.</summary>
+        /// <summary>
+        /// Pins drawn as unconnected stubs.
+        /// </summary>
         public HashSet<string> Nc { get; } = new(StringComparer.Ordinal);
 
-        /// <summary>The connector parts.</summary>
+        /// <summary>
+        /// The connector parts.
+        /// </summary>
         public OrderedDictionary<string, ReadingConnector> Connectors { get; } = new(StringComparer.Ordinal);
 
-        /// <summary>Each pin's net (the first net that names it), filled by the check.</summary>
+        /// <summary>
+        /// Each pin's net (the first net that names it), filled by the check.
+        /// </summary>
         public Dictionary<string, string> Owner { get; } = new(StringComparer.Ordinal);
 
         /// <summary>
@@ -195,16 +263,24 @@ namespace RetroSchematic.Model
     /// </summary>
     public sealed class ReadingSet
     {
-        /// <summary>The files, in name order.</summary>
+        /// <summary>
+        /// The files, in name order.
+        /// </summary>
         public List<ReadingFile> Files { get; } = new();
 
-        /// <summary>The blocks, in the order first named.</summary>
+        /// <summary>
+        /// The blocks, in the order first named.
+        /// </summary>
         public OrderedDictionary<string, ReadingBlock> Blocks { get; } = new(StringComparer.Ordinal);
 
-        /// <summary>Every problem the check found; a good reading set has none.</summary>
+        /// <summary>
+        /// Every problem the check found; a good reading set has none.
+        /// </summary>
         public List<string> Problems { get; } = new();
 
-        /// <summary>Chip types with no catalogue file (their pins were not checked), sorted.</summary>
+        /// <summary>
+        /// Chip types with no catalogue file (their pins were not checked), sorted.
+        /// </summary>
         public List<string> Missing { get; } = new();
 
         /// <summary>
@@ -221,7 +297,9 @@ namespace RetroSchematic.Model
     /// </summary>
     public static class CardReadings
     {
-        /// <summary>The supply net names: a power or ground pin may only be on one of these.</summary>
+        /// <summary>
+        /// The supply net names: a power or ground pin may only be on one of these.
+        /// </summary>
         public static readonly HashSet<string> Supply = new(StringComparer.Ordinal) { "+5V", "GND", "12V", "+12V", "-12V", "5VSTBY" };
 
         // the reading names that are a supply and so have no active level (5V as well)

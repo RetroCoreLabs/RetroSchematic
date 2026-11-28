@@ -157,16 +157,14 @@ namespace RetroSchematic.Model
 
         /// <summary>
         /// Writes a sheet with its files.
-        /// <list type="bullet">
-        ///   <item><description>.rsx: one zip holding "sheet.json" and every source page and photo
+        /// - .rsx: one zip holding "sheet.json" and every source page and photo
         ///   as "sources/NAME" and "photos/NAME"; the links in the written sheet name those
         ///   entries. A PDF source stores only its page, rendered as PNG at
         ///   <see cref="PackDpi"/> dpi ("sources/NAME-pN.png"), and keeps the PDF's name and page
-        ///   in <c>original</c>.</description></item>
-        ///   <item><description>.rsc: the JSON as text. Links stay links, made relative to the new
+        ///   in <c>original</c>.
+        /// - .rsc: the JSON as text. Links stay links, made relative to the new
         ///   sheet's folder; a file the store only holds in memory is written beside the sheet in
-        ///   "SHEETNAME-files/sources/" or ".../photos/".</description></item>
-        /// </list>
+        ///   "SHEETNAME-files/sources/" or ".../photos/".
         /// The netlist given is not changed; the one written is returned, and this store is set
         /// up for it (folder, held files), so the session can carry on with it.
         /// </summary>
@@ -233,6 +231,7 @@ namespace RetroSchematic.Model
                 using (ZipArchive zip = new(fs, ZipArchiveMode.Create))
                 {
                     WriteEntry(zip, SheetFile.ZipEntryName, new UTF8Encoding(false).GetBytes(json), CompressionLevel.Optimal);
+                    // a dictionary has no index, so foreach walks it
                     foreach (KeyValuePair<string, byte[]> e in entries)
                     {
                         // pictures are compressed already; deflating them again gains nothing
@@ -240,6 +239,7 @@ namespace RetroSchematic.Model
                     }
                 }
                 _held.Clear();
+                // a dictionary has no index, so foreach walks it
                 foreach (KeyValuePair<string, byte[]> e in entries)
                     _held[e.Key] = e.Value;
                 Folder = folder;

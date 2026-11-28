@@ -5,16 +5,16 @@
 //
 
 using System;
-using System.IO;
 using System.Collections.Generic;
 using System.Globalization;
+using System.IO;
 using Avalonia.Controls;
 using Avalonia.Interactivity;
 using Avalonia.Layout;
 using Avalonia.Platform.Storage;
+using RetroSchematic.Desktop.Themes;
 using RetroSchematic.Model;
 using RetroSchematic.Render;
-using RetroSchematic.Desktop.Themes;
 
 namespace RetroSchematic.Desktop
 {

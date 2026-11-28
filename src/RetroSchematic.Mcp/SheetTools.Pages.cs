@@ -175,6 +175,7 @@ namespace RetroSchematic.Mcp
                     sb.Append(' ').Append(n.Parts[i].Ref).Append(' ').Append(n.Parts[i].Type).Append(';');
             }
             sb.Append("\nConnector boxes:");
+            // a set has no index, so foreach walks it
             foreach (string c in d.Connectors)
                 sb.Append(' ').Append(c);
             StringBuilder local = new(), crossing = new();

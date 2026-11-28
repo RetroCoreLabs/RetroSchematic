@@ -233,11 +233,13 @@ namespace RetroSchematic.Render
             if (members.Count == 0)
                 throw new SheetEditException("Pick the parts (and instances) to put in the block first.");
             Split(members, out HashSet<string> parts, out HashSet<string> instances);
+            // a set has no index, so foreach walks it
             foreach (string r in parts)
             {
                 if (FindPart(r) == null)
                     throw new SheetEditException($"There is no part {r} on this level.");
             }
+            // a set has no index, so foreach walks it
             foreach (string r in instances)
             {
                 if (Hierarchy.FindInstance(Netlist.Instances, r) == null)

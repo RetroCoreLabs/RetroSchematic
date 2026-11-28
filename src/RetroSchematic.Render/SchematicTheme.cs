@@ -17,82 +17,134 @@ namespace RetroSchematic.Render
     /// </summary>
     public enum SchematicColour
     {
-        /// <summary>The paper behind everything.</summary>
+        /// <summary>
+        /// The paper behind everything.
+        /// </summary>
         Paper,
 
-        /// <summary>The sheet title.</summary>
+        /// <summary>
+        /// The sheet title.
+        /// </summary>
         Title,
 
-        /// <summary>The soft fill inside a chip box.</summary>
+        /// <summary>
+        /// The soft fill inside a chip box.
+        /// </summary>
         ChipFill,
 
-        /// <summary>A chip box's outline.</summary>
+        /// <summary>
+        /// A chip box's outline.
+        /// </summary>
         ChipOutline,
 
-        /// <summary>The soft fill inside a gate symbol.</summary>
+        /// <summary>
+        /// The soft fill inside a gate symbol.
+        /// </summary>
         GateFill,
 
-        /// <summary>A gate symbol's outline.</summary>
+        /// <summary>
+        /// A gate symbol's outline.
+        /// </summary>
         GateOutline,
 
-        /// <summary>The short line from a chip or gate to a pin end.</summary>
+        /// <summary>
+        /// The short line from a chip or gate to a pin end.
+        /// </summary>
         PinLine,
 
-        /// <summary>A pin number: small and muted.</summary>
+        /// <summary>
+        /// A pin number: small and muted.
+        /// </summary>
         PinNumber,
 
-        /// <summary>A pin's function name written inside a chip box.</summary>
+        /// <summary>
+        /// A pin's function name written inside a chip box.
+        /// </summary>
         PinName,
 
-        /// <summary>A chip's type above its box (7400), bold.</summary>
+        /// <summary>
+        /// A chip's type above its box (7400), bold.
+        /// </summary>
         PartTitle,
 
-        /// <summary>A chip's board position (11D) before its type: muted.</summary>
+        /// <summary>
+        /// A chip's board position (11D) before its type: muted.
+        /// </summary>
         BoardPosition,
 
-        /// <summary>A wire with no simulated value.</summary>
+        /// <summary>
+        /// A wire with no simulated value.
+        /// </summary>
         Wire,
 
-        /// <summary>A virtual bus line and its name.</summary>
+        /// <summary>
+        /// A virtual bus line and its name.
+        /// </summary>
         Bus,
 
-        /// <summary>The diamond label at a pin end for a signal that has no wire.</summary>
+        /// <summary>
+        /// The diamond label at a pin end for a signal that has no wire.
+        /// </summary>
         NetLabel,
 
-        /// <summary>A signal's name.</summary>
+        /// <summary>
+        /// A signal's name.
+        /// </summary>
         SignalName,
 
-        /// <summary>The dot where a wire branches.</summary>
+        /// <summary>
+        /// The dot where a wire branches.
+        /// </summary>
         Junction,
 
-        /// <summary>The dot at a pin end.</summary>
+        /// <summary>
+        /// The dot at a pin end.
+        /// </summary>
         PinDot,
 
-        /// <summary>The fill inside a block instance box.</summary>
+        /// <summary>
+        /// The fill inside a block instance box.
+        /// </summary>
         BlockFill,
 
-        /// <summary>The band across the top of a block instance box, behind its name.</summary>
+        /// <summary>
+        /// The band across the top of a block instance box, behind its name.
+        /// </summary>
         BlockHeader,
 
-        /// <summary>A block instance box's outline.</summary>
+        /// <summary>
+        /// A block instance box's outline.
+        /// </summary>
         BlockOutline,
 
-        /// <summary>The direction arrows on block port pins.</summary>
+        /// <summary>
+        /// The direction arrows on block port pins.
+        /// </summary>
         PortArrow,
 
-        /// <summary>Notes and other secondary text.</summary>
+        /// <summary>
+        /// Notes and other secondary text.
+        /// </summary>
         Note,
 
-        /// <summary>What was inferred, not read off the drawing (drawn dashed as well).</summary>
+        /// <summary>
+        /// What was inferred, not read off the drawing (drawn dashed as well).
+        /// </summary>
         Inferred,
 
-        /// <summary>What is not known at all: a warning colour (drawn dotted as well).</summary>
+        /// <summary>
+        /// What is not known at all: a warning colour (drawn dotted as well).
+        /// </summary>
         Open,
 
-        /// <summary>The picked item.</summary>
+        /// <summary>
+        /// The picked item.
+        /// </summary>
         Selection,
 
-        /// <summary>The traced signal.</summary>
+        /// <summary>
+        /// The traced signal.
+        /// </summary>
         Trace,
     }
 
@@ -102,13 +154,19 @@ namespace RetroSchematic.Render
     /// </summary>
     public enum LineStyle
     {
-        /// <summary>An unbroken line: read off the drawing.</summary>
+        /// <summary>
+        /// An unbroken line: read off the drawing.
+        /// </summary>
         Solid,
 
-        /// <summary>Dashes: inferred.</summary>
+        /// <summary>
+        /// Dashes: inferred.
+        /// </summary>
         Dashed,
 
-        /// <summary>Dots: not known.</summary>
+        /// <summary>
+        /// Dots: not known.
+        /// </summary>
         Dotted,
     }
 
@@ -120,12 +178,24 @@ namespace RetroSchematic.Render
         /// <summary>
         /// Creates a style.
         /// </summary>
-        /// <param name="stroke">Line or text colour.</param>
-        /// <param name="fill">Fill colour, or null for none.</param>
-        /// <param name="width">Line width in drawing units.</param>
-        /// <param name="line">Solid, dashed or dotted.</param>
-        /// <param name="bold">True for bold text.</param>
-        /// <param name="round">True for rounded line ends and joins.</param>
+        /// <param name="stroke">
+        /// Line or text colour.
+        /// </param>
+        /// <param name="fill">
+        /// Fill colour, or null for none.
+        /// </param>
+        /// <param name="width">
+        /// Line width in drawing units.
+        /// </param>
+        /// <param name="line">
+        /// Solid, dashed or dotted.
+        /// </param>
+        /// <param name="bold">
+        /// True for bold text.
+        /// </param>
+        /// <param name="round">
+        /// True for rounded line ends and joins.
+        /// </param>
         public ItemStyle(SchematicColour stroke, SchematicColour? fill, double width, LineStyle line, bool bold, bool round)
         {
             Stroke = stroke;
@@ -136,31 +206,49 @@ namespace RetroSchematic.Render
             Round = round;
         }
 
-        /// <summary>Line or text colour.</summary>
+        /// <summary>
+        /// Line or text colour.
+        /// </summary>
         public SchematicColour Stroke { get; }
 
-        /// <summary>Fill colour, or null for none.</summary>
+        /// <summary>
+        /// Fill colour, or null for none.
+        /// </summary>
         public SchematicColour? Fill { get; }
 
-        /// <summary>Line width in drawing units.</summary>
+        /// <summary>
+        /// Line width in drawing units.
+        /// </summary>
         public double Width { get; }
 
-        /// <summary>Solid, dashed or dotted.</summary>
+        /// <summary>
+        /// Solid, dashed or dotted.
+        /// </summary>
         public LineStyle Line { get; }
 
-        /// <summary>True for bold text.</summary>
+        /// <summary>
+        /// True for bold text.
+        /// </summary>
         public bool Bold { get; }
 
-        /// <summary>True for rounded line ends and joins.</summary>
+        /// <summary>
+        /// True for rounded line ends and joins.
+        /// </summary>
         public bool Round { get; }
 
         /// <summary>
         /// The dash pattern for a line style at a width, in drawing units (on, off, ...); empty
         /// for a solid line. Dots are drawn as zero-length dashes with round ends.
         /// </summary>
-        /// <param name="line">The style.</param>
-        /// <param name="width">The line width.</param>
-        /// <returns>The pattern.</returns>
+        /// <param name="line">
+        /// The style.
+        /// </param>
+        /// <param name="width">
+        /// The line width.
+        /// </param>
+        /// <returns>
+        /// The pattern.
+        /// </returns>
         public static double[] Dashes(LineStyle line, double width) => line switch
         {
             LineStyle.Dashed => new[] { 5 + (width * 1.5), 3 + width },
@@ -245,10 +333,14 @@ namespace RetroSchematic.Render
         public bool IsDark { get; }
 
         /// <summary>
-        /// A theme by id (case does not matter), or null.
+        /// A theme by <paramref name="id"/> (case does not matter), or null.
         /// </summary>
-        /// <param name="id">The id.</param>
-        /// <returns>The theme, or null.</returns>
+        /// <param name="id">
+        /// The id.
+        /// </param>
+        /// <returns>
+        /// The theme, or null.
+        /// </returns>
         public static SchematicTheme? Find(string? id)
         {
             for (int i = 0; id != null && i < s_all.Count; i++)
@@ -262,15 +354,23 @@ namespace RetroSchematic.Render
         /// <summary>
         /// A colour of this theme as #RRGGBB.
         /// </summary>
-        /// <param name="colour">Which colour.</param>
-        /// <returns>The value.</returns>
+        /// <param name="colour">
+        /// Which colour.
+        /// </param>
+        /// <returns>
+        /// The value.
+        /// </returns>
         public string Get(SchematicColour colour) => _colours[(int)colour];
 
         /// <summary>
         /// The resource name of a colour's brush in the window (SchematicWireBrush, ...).
         /// </summary>
-        /// <param name="colour">Which colour.</param>
-        /// <returns>The name.</returns>
+        /// <param name="colour">
+        /// Which colour.
+        /// </param>
+        /// <returns>
+        /// The name.
+        /// </returns>
         public static string BrushKey(SchematicColour colour) => "Schematic" + colour + "Brush";
 
         private static void Add(string id, bool dark, params string[] colours)
@@ -291,8 +391,12 @@ namespace RetroSchematic.Render
         /// <summary>
         /// The style of a drawing step.
         /// </summary>
-        /// <param name="it">The step.</param>
-        /// <returns>Its style.</returns>
+        /// <param name="it">
+        /// The step.
+        /// </param>
+        /// <returns>
+        /// Its style.
+        /// </returns>
         public static ItemStyle Of(DrawItem it)
         {
             bool block = it.Owner.StartsWith("inst:", StringComparison.Ordinal);

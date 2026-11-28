@@ -252,6 +252,7 @@ namespace RetroSchematic.Render
                     for (int k = start; k < end; k++)
                         members.Add(pins[order[k]].At);
                     double room = 0;
+                    // a dictionary has no index, so foreach walks it
                     foreach (KeyValuePair<string, PinPlan> kv in all)
                     {
                         PinPlan o = kv.Value;

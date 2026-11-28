@@ -130,6 +130,12 @@ namespace RetroSchematic.Desktop.Themes
         public System.Collections.Generic.List<string> RecentSheets { get; set; } = new();
 
         /// <summary>
+        /// The blocks folded on the whole-card view, per card: the key is the sheet file's full
+        /// path in lower case, the value the names of the folded blocks.
+        /// </summary>
+        public System.Collections.Generic.Dictionary<string, System.Collections.Generic.List<string>> HiddenBlocks { get; set; } = new();
+
+        /// <summary>
         /// How many sheets the recent list keeps.
         /// </summary>
         public const int RecentMax = 10;

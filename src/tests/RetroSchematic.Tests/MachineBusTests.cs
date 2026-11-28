@@ -71,6 +71,34 @@ namespace RetroSchematic.Tests
             Assert.That(n10.ByName("MC")!.Pins[0].Pin, Is.EqualTo(55));
         }
 
+        [TestCase(SignalNameStyle.Tilde, "= ~BD1")]
+        [TestCase(SignalNameStyle.Slash, "= /BD1")]
+        [TestCase(SignalNameStyle.Subscript, "= BD1_0")]
+        public void ABusLine_IsShownWithItsLevel_NeverBare(SignalNameStyle style, string expected)
+        {
+            // card 3207, backplane C pin A3: the sheet's BD~01 is the ND-100 bus's active-low
+            // BD1; a bare "= BD1" would read as the active-high line
+            string sheet = Path.Combine(TestContext.CurrentContext.TestDirectory, "sheets", "nd-100", "3207-scsi-floppy.rsc");
+            SheetSession s = new(sheet, SymbolStyle.NorskData, Catalog);
+            s.SetNameStyle(style);
+            BusSignal bd1 = s.BusSignals.ByName("BD1")!;
+            Assert.That(bd1.Name, Is.EqualTo("BD1"));
+            Assert.That(SignalNames.Bus(bd1, style), Is.EqualTo(expected.Substring(2)));
+            bool found = false;
+            for (int p = 0; p < s.PageCount && !found; p++)
+            {
+                s.SetPage(p);
+                for (int i = 0; i < s.Drawing.Items.Count; i++)
+                {
+                    string? text = s.Drawing.Items[i].Text;
+                    Assert.That(text, Is.Not.EqualTo("= BD1"), "a bus line without its level");
+                    if (text == expected)
+                        found = true;
+                }
+            }
+            Assert.That(found, Is.True, "pin C.A3 shows " + expected);
+        }
+
         [Test]
         public void SettingTheBus_MarksTheSheetChanged_PicksTheCatalogue_AndUndoes()
         {

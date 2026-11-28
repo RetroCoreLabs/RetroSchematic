@@ -98,6 +98,7 @@ namespace RetroSchematic.Tests
             Dictionary<string, string> now = Compute(Chips, null);
             List<string> wrong = new();
             int count = 0;
+            // a JSON object has no index, so foreach walks it
             foreach (JsonProperty p in rec.RootElement.EnumerateObject())
             {
                 count++;

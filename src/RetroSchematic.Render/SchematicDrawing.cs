@@ -685,6 +685,48 @@ namespace RetroSchematic.Render
         /// </param>
         public static void Bounds(DrawItem it, out double left, out double top, out double right, out double bottom)
         {
+            BoundsCore(it, out left, out top, out right, out bottom);
+        }
+
+        /// <summary>
+        /// Whether a drawing step has to be drawn for a view: it lies at least partly inside the
+        /// visible area, and a text is not too small to read. Big cards (card 3207 has about 395
+        /// chips) draw only what can be seen this way.
+        /// </summary>
+        /// <param name="it">
+        /// The drawing step.
+        /// </param>
+        /// <param name="left">
+        /// Left edge of the visible area, in drawing units.
+        /// </param>
+        /// <param name="top">
+        /// Top edge of the visible area.
+        /// </param>
+        /// <param name="right">
+        /// Right edge of the visible area.
+        /// </param>
+        /// <param name="bottom">
+        /// Bottom edge of the visible area.
+        /// </param>
+        /// <param name="minFontSize">
+        /// The smallest font size, in drawing units, worth drawing; 0 draws every text.
+        /// </param>
+        /// <returns>
+        /// True to draw the step; a group start or end is always true.
+        /// </returns>
+        public static bool Visible(DrawItem it, double left, double top, double right, double bottom, double minFontSize)
+        {
+            if (it.Kind == DrawKind.GroupStart || it.Kind == DrawKind.GroupEnd)
+                return true;
+            if (it.Kind == DrawKind.Text && it.FontSize < minFontSize)
+                return false;
+            BoundsCore(it, out double l, out double t, out double r, out double b);
+            return r >= left && l <= right && b >= top && t <= bottom;
+        }
+
+        // the box of one drawing step (see Bounds)
+        private static void BoundsCore(DrawItem it, out double left, out double top, out double right, out double bottom)
+        {
             switch (it.Kind)
             {
                 case DrawKind.Rect:

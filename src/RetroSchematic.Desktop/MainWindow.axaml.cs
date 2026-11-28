@@ -10,8 +10,8 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
 using Avalonia.Controls;
-using Avalonia.Input;
 using Avalonia.Controls.Primitives;     // ToggleButton
+using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.Platform.Storage;
 using RetroSchematic.Desktop.Controls;

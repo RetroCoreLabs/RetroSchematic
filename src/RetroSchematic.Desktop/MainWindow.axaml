@@ -78,7 +78,7 @@
         <Separator/>
         <MenuItem Header="_Settings..." x:Name="SettingsItem" Click="OnSettings" HotKey="Ctrl+OemComma" InputGesture="Ctrl+OemComma"/>
         <Separator/>
-        <MenuItem Header="_Fit to window" Click="OnFit" HotKey="Ctrl+D0" InputGesture="Ctrl+0"/>
+        <MenuItem Header="_Fit to window" Click="OnFit" HotKey="Ctrl+Enter" InputGesture="Ctrl+Enter"/>
         <Separator/>
         <MenuItem Header="Card _overview" Tag="overview" Click="OnViewItem" x:Name="OverviewItem" HotKey="F4" InputGesture="F4"
                   ToolTip.Tip="The card's pages with their titles, and the board photos"/>
@@ -89,6 +89,7 @@
         <MenuItem Header="_Drawing" Tag="drawing" Click="OnViewItem" HotKey="F5" InputGesture="F5"/>
         <MenuItem Header="_Original page" Tag="original" Click="OnViewItem" HotKey="F6" InputGesture="F6"/>
         <MenuItem Header="PCB _front (component side)" Tag="front" Click="OnViewItem" HotKey="F7" InputGesture="F7"/>
+        <MenuItem Header="_Whole card" Tag="card" Click="OnViewItem" HotKey="Shift+F5" InputGesture="Shift+F5"/>
         <MenuItem Header="PCB b_ack (solder side)" Tag="back" Click="OnViewItem" HotKey="F8" InputGesture="F8"/>
         <MenuItem Header="Chip bo_xes on the photos" x:Name="ChipBoxesItem" Click="OnChipBoxesItem" ToggleType="CheckBox" HotKey="F9" InputGesture="F9"/>
         <MenuItem Header="Board _corners on the photos" x:Name="BoardCornersItem" Click="OnBoardCornersItem" ToggleType="CheckBox"/>
@@ -132,7 +133,7 @@
         <Border Classes="toolbar-divider"/>
         <Button x:Name="TbZoomIn" Classes="toolbar-button icon" Click="OnZoomIn" IsEnabled="False" ToolTip.Tip="Zoom in" ToolTip.ShowOnDisabled="True"><Path Classes="toolbar-icon" Data="{StaticResource IconZoomIn}"/></Button>
         <Button x:Name="TbZoomOut" Classes="toolbar-button icon" Click="OnZoomOut" IsEnabled="False" ToolTip.Tip="Zoom out" ToolTip.ShowOnDisabled="True"><Path Classes="toolbar-icon" Data="{StaticResource IconZoomOut}"/></Button>
-        <Button x:Name="TbFit" Classes="toolbar-button icon" Click="OnFit" IsEnabled="False" ToolTip.Tip="Fit to window (Ctrl+0)" ToolTip.ShowOnDisabled="True"><Path Classes="toolbar-icon" Data="{StaticResource IconZoomFit}"/></Button>
+        <Button x:Name="TbFit" Classes="toolbar-button icon" Click="OnFit" IsEnabled="False" ToolTip.Tip="Fit to window (Ctrl+Enter)" ToolTip.ShowOnDisabled="True"><Path Classes="toolbar-icon" Data="{StaticResource IconZoomFit}"/></Button>
         <Border Classes="toolbar-divider"/>
         <ToggleButton x:Name="TbPinNumbers" Classes="toolbar-button" Click="OnTogglePinNumbers" ToolTip.Tip="Show pin numbers" ToolTip.ShowOnDisabled="True"><Path Classes="toolbar-icon" Data="{StaticResource IconPinNumbers}"/></ToggleButton>
         <ToggleButton x:Name="TbBoardPositions" Classes="toolbar-button" Click="OnToggleBoardPositions" ToolTip.Tip="Show board positions" ToolTip.ShowOnDisabled="True"><Path Classes="toolbar-icon" Data="{StaticResource IconBoardPositions}"/></ToggleButton>
@@ -147,13 +148,14 @@
         <Border Classes="toolbar-divider"/>
         <!-- what the middle shows: the drawing, the original page, or a photo of either side of the board -->
         <ToggleButton x:Name="TbViewDrawing" Classes="toolbar-button view-switch" Tag="drawing" Click="OnViewButton" Content="Drawing" ToolTip.Tip="The drawing (F5)"/>
+        <ToggleButton x:Name="TbViewCard" Classes="toolbar-button view-switch" Tag="card" Click="OnViewButton" Content="Whole card" IsEnabled="False" ToolTip.Tip="Every block of the card on one plane, read-only; fold a block with the switch in its corner (Shift+F5)" ToolTip.ShowOnDisabled="True"/>
         <ToggleButton x:Name="TbViewOriginal" Classes="toolbar-button view-switch" Tag="original" Click="OnViewButton" Content="Original" IsEnabled="False" ToolTip.Tip="The original schematic page the sheet was read from (F6)" ToolTip.ShowOnDisabled="True"/>
         <ToggleButton x:Name="TbViewFront" Classes="toolbar-button view-switch" Tag="front" Click="OnViewButton" Content="PCB front" IsEnabled="False" ToolTip.Tip="Photo of the component side of the board (F7)" ToolTip.ShowOnDisabled="True"/>
         <ToggleButton x:Name="TbViewBack" Classes="toolbar-button view-switch" Tag="back" Click="OnViewButton" Content="PCB back" IsEnabled="False" ToolTip.Tip="Photo of the solder side of the board (F8)" ToolTip.ShowOnDisabled="True"/>
         <!-- a divider and a label: the buttons after it are not views, they switch marks on and off on the PCB photos -->
         <Border Classes="toolbar-divider"/>
         <TextBlock x:Name="PhotoMarksLabel" Text="On photos:" VerticalAlignment="Center" Margin="2,0,4,0" Opacity="0.75"
-                   ToolTip.Tip="The next buttons draw marks on the PCB photos; they do not change the view"/>
+                   ToolTip.Tip="The next buttons draw marks on the PCB photos (PCB front and PCB back only); they do not change the view"/>
         <!-- the chip grid on the photos: boxes named by position, and the board outline -->
         <ToggleButton x:Name="TbChipBoxes" Classes="toolbar-button view-switch" Click="OnToggleChipBoxes" Content="Chips" IsEnabled="False"
                       ToolTip.Tip="Draw a see-through, named box on every chip of the PCB photos (dashed: the grid cell of its position code; solid: set by hand). In edit mode drag a box to move it, a box corner to size it, Shift and a corner to turn it." ToolTip.ShowOnDisabled="True"/>
@@ -212,10 +214,35 @@
           <StackPanel x:Name="PageTabs" Orientation="Horizontal" Spacing="2" Margin="0,6,0,0" IsVisible="False"/>
         </ScrollViewer>
         <StackPanel x:Name="LevelBar" DockPanel.Dock="Top" Orientation="Horizontal" Spacing="2" Margin="0,6,0,0" IsVisible="False"/>
+        <!-- the whole-card view: which blocks are shown, and arrows to step between the shown ones -->
+        <StackPanel x:Name="CardBar" DockPanel.Dock="Top" Orientation="Horizontal" Spacing="6" Margin="0,6,0,0" IsVisible="False">
+          <Button x:Name="CardBlocksButton" Classes="toolbar-button" Content="Blocks &#x25BE;" ToolTip.Tip="Tick the blocks to show; an unticked block folds into a small box with its port names">
+            <Button.Flyout>
+              <Flyout Placement="BottomEdgeAlignedLeft">
+                <StackPanel Spacing="4">
+                  <StackPanel Orientation="Horizontal" Spacing="6">
+                    <Button x:Name="CardShowAll" Classes="toolbar-button" Content="Show all" Click="OnCardShowAll"/>
+                    <Button x:Name="CardHideAll" Classes="toolbar-button" Content="Hide all" Click="OnCardHideAll"/>
+                  </StackPanel>
+                  <StackPanel x:Name="CardBlockList" Spacing="2"/>
+                </StackPanel>
+              </Flyout>
+            </Button.Flyout>
+          </Button>
+          <Button x:Name="CardPrevious" Classes="toolbar-button" Content="&#x25C0;" Click="OnCardPrevious"
+                  ToolTip.Tip="Go to the previous shown block (Left arrow)"/>
+          <Button x:Name="CardNext" Classes="toolbar-button" Content="&#x25B6;" Click="OnCardNext"
+                  ToolTip.Tip="Go to the next shown block (Right arrow)"/>
+          <TextBlock x:Name="CardBlockText" Classes="fluent-text" VerticalAlignment="Center"/>
+        </StackPanel>
         <!-- several original pages: pick which one the Original view shows -->
         <StackPanel x:Name="PagePickerBar" DockPanel.Dock="Top" Orientation="Horizontal" Spacing="6" Margin="0,6,0,0" IsVisible="False">
           <TextBlock Classes="fluent-text" Text="Page" VerticalAlignment="Center"/>
           <ComboBox x:Name="PagePicker" Classes="fluent-combobox" MinWidth="260" SelectionChanged="OnPagePicked"/>
+          <Button x:Name="OriginalPrevious" Classes="toolbar-button" Content="&#x25C0;" Click="OnOriginalPrevious"
+                  ToolTip.Tip="Previous original page (Left arrow)"/>
+          <Button x:Name="OriginalNext" Classes="toolbar-button" Content="&#x25B6;" Click="OnOriginalNext"
+                  ToolTip.Tip="Next original page (Right arrow)"/>
           <CheckBox x:Name="PageByHand" Content="Pick by hand" VerticalAlignment="Center" Click="OnPageByHand"
                     ToolTip.Tip="Off: the original page follows the drawn page shown. On: the page picked here stays"/>
         </StackPanel>

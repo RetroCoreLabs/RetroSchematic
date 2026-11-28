@@ -127,6 +127,7 @@ namespace RetroSchematic.Tests
 
         private static string AWiredSignal(SheetSession s)
         {
+            // a dictionary has no index, so foreach walks it
             foreach (KeyValuePair<string, List<List<DrawPoint>>> kv in s.Drawing.WireBranches)
                 return kv.Key;
             Assert.Fail("the demo sheet has no wired signal");

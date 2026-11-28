@@ -60,9 +60,14 @@ namespace RetroSchematic.Desktop
         public Dictionary<string, ComboBox> SheetControls { get; } = new(StringComparer.Ordinal);
 
         /// <summary>
+        /// Handles the settings being applied.
+        /// </summary>
+        public delegate void AppliedHandler();
+
+        /// <summary>
         /// Raised after the settings were applied, so the main window can show them.
         /// </summary>
-        public event Action? Applied;
+        public event AppliedHandler? Applied;
 
         /// <summary>
         /// Needed by the XAML loader; use the constructor with a session.

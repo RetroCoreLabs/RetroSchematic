@@ -18,19 +18,29 @@ namespace RetroSchematic.Recognition;
 /// </summary>
 internal sealed class LetterNet : IDisposable
 {
-    /// <summary>The class names in the network's output order.</summary>
+    /// <summary>
+    /// The class names in the network's output order.
+    /// </summary>
     public static readonly string[] Classes = BuildClasses();
 
-    /// <summary>Window size around a piece, page pixels.</summary>
+    /// <summary>
+    /// Window size around a piece, page pixels.
+    /// </summary>
     public const int Win = 48;
 
-    /// <summary>Network input size.</summary>
+    /// <summary>
+    /// Network input size.
+    /// </summary>
     public const int Size = 32;
 
     private readonly InferenceSession session;
 
-    /// <summary>Loads the network.</summary>
-    /// <param name="path">The ONNX file.</param>
+    /// <summary>
+    /// Loads the network.
+    /// </summary>
+    /// <param name="path">
+    /// The ONNX file.
+    /// </param>
     public LetterNet(string path)
     {
         SessionOptions o = new SessionOptions();
@@ -38,9 +48,15 @@ internal sealed class LetterNet : IDisposable
         session = new InferenceSession(path, o);
     }
 
-    /// <summary>Gets the index of a class name.</summary>
-    /// <param name="name">Such as <c>"7"</c>, <c>"B"</c>, <c>"sub0"</c>.</param>
-    /// <returns>The index.</returns>
+    /// <summary>
+    /// Gets the index of a class name.
+    /// </summary>
+    /// <param name="name">
+    /// Such as <c>"7"</c>, <c>"B"</c>, <c>"sub0"</c>.
+    /// </param>
+    /// <returns>
+    /// The index.
+    /// </returns>
     public static int IndexOf(string name)
     {
         for (int i = 0; i < Classes.Length; i++)
@@ -54,9 +70,15 @@ internal sealed class LetterNet : IDisposable
         throw new ArgumentException("Not a letter class: " + name, nameof(name));
     }
 
-    /// <summary>Gets the index of a one-character class.</summary>
-    /// <param name="c">A digit or capital letter.</param>
-    /// <returns>The index.</returns>
+    /// <summary>
+    /// Gets the index of a one-character class.
+    /// </summary>
+    /// <param name="c">
+    /// A digit or capital letter.
+    /// </param>
+    /// <returns>
+    /// The index.
+    /// </returns>
     public static int IndexOf(char c)
     {
         if (c >= '0' && c <= '9')
@@ -76,9 +98,15 @@ internal sealed class LetterNet : IDisposable
     /// Runs the network on windows centred at the given points of a page and returns the softmax
     /// probabilities, one row of <see cref="Classes"/> per point.
     /// </summary>
-    /// <param name="page">The page (at the detector's scale).</param>
-    /// <param name="centres">Window centres (x, y), already whole pixels.</param>
-    /// <returns>Probabilities, <c>centres.Count</c> x 39.</returns>
+    /// <param name="page">
+    /// The page (at the detector's scale).
+    /// </param>
+    /// <param name="centres">
+    /// Window centres (x, y), already whole pixels.
+    /// </param>
+    /// <returns>
+    /// Probabilities, <c>centres.Count</c> x 39.
+    /// </returns>
     public float[] Probabilities(GreyImage page, IReadOnlyList<(int X, int Y)> centres)
     {
         int n = centres.Count;
@@ -195,14 +223,30 @@ internal sealed class LetterNet : IDisposable
     }
 }
 
-/// <summary>One raw detector answer, in the coordinates of the picture it was run on.</summary>
-/// <param name="Class">Index into <see cref="SymbolDetector.Classes"/>.</param>
-/// <param name="Score">Centre heat, 0..1.</param>
-/// <param name="X">Box left.</param>
-/// <param name="Y">Box top.</param>
-/// <param name="W">Box width.</param>
-/// <param name="H">Box height.</param>
-/// <param name="Kind">Gate kind (index into <see cref="SymbolDetector.GateKinds"/>), or -1.</param>
+/// <summary>
+/// One raw detector answer, in the coordinates of the picture it was run on.
+/// </summary>
+/// <param name="Class">
+/// Index into <see cref="SymbolDetector.Classes"/>.
+/// </param>
+/// <param name="Score">
+/// Centre heat, 0..1.
+/// </param>
+/// <param name="X">
+/// Box left.
+/// </param>
+/// <param name="Y">
+/// Box top.
+/// </param>
+/// <param name="W">
+/// Box width.
+/// </param>
+/// <param name="H">
+/// Box height.
+/// </param>
+/// <param name="Kind">
+/// Gate kind (index into <see cref="SymbolDetector.GateKinds"/>), or -1.
+/// </param>
 internal readonly record struct Detection(int Class, double Score, int X, int Y, int W, int H, int Kind);
 
 /// <summary>
@@ -211,23 +255,33 @@ internal readonly record struct Detection(int Class, double Score, int X, int Y,
 /// </summary>
 internal sealed class SymbolDetector : IDisposable
 {
-    /// <summary>The detector's classes in output order.</summary>
+    /// <summary>
+    /// The detector's classes in output order.
+    /// </summary>
     public static readonly string[] Classes =
     {
         "chip", "gate", "resistor", "capacitor", "switch", "strap", "ground", "supply", "circle",
         "offpage", "dot", "poscode", "pinnum", "label",
     };
 
-    /// <summary>The gate kinds in output order.</summary>
+    /// <summary>
+    /// The gate kinds in output order.
+    /// </summary>
     public static readonly string[] GateKinds = { "nand", "nor", "not", "and", "or", "aoi", "buffer", "other" };
 
-    /// <summary>Output cell size in page pixels.</summary>
+    /// <summary>
+    /// Output cell size in page pixels.
+    /// </summary>
     private const int Stride = 4;
 
     private readonly InferenceSession session;
 
-    /// <summary>Loads a detector.</summary>
-    /// <param name="path">The ONNX file.</param>
+    /// <summary>
+    /// Loads a detector.
+    /// </summary>
+    /// <param name="path">
+    /// The ONNX file.
+    /// </param>
     public SymbolDetector(string path)
     {
         SessionOptions o = new SessionOptions();
@@ -235,7 +289,9 @@ internal sealed class SymbolDetector : IDisposable
         session = new InferenceSession(path, o);
     }
 
-    /// <summary>Gets the size of the last output, for tests: classes, height, width.</summary>
+    /// <summary>
+    /// Gets the size of the last output, for tests: classes, height, width.
+    /// </summary>
     public (int Classes, int H4, int W4) LastShape { get; private set; }
 
     /// <summary>
@@ -243,9 +299,15 @@ internal sealed class SymbolDetector : IDisposable
     /// the right and bottom, fed as grey / 255, and every class's heat map is searched for cells
     /// at least <paramref name="threshold"/> that no 3 x 3 neighbour beats.
     /// </summary>
-    /// <param name="page">The page at the detector's scale.</param>
-    /// <param name="threshold">Lowest heat kept (the prototype used 0.3).</param>
-    /// <returns>Every find, class by class, each class in scan order.</returns>
+    /// <param name="page">
+    /// The page at the detector's scale.
+    /// </param>
+    /// <param name="threshold">
+    /// Lowest heat kept (the prototype used 0.3).
+    /// </param>
+    /// <returns>
+    /// Every find, class by class, each class in scan order.
+    /// </returns>
     public List<Detection> Detect(GreyImage page, double threshold)
     {
         int h = page.Height;
@@ -334,7 +396,9 @@ internal sealed class SymbolDetector : IDisposable
     /// <inheritdoc/>
     public void Dispose() => session.Dispose();
 
-    /// <summary><c>m == cv2.dilate(m, ones 3x3)</c>: no neighbour inside the map is higher.</summary>
+    /// <summary>
+    /// <c>m == cv2.dilate(m, ones 3x3)</c>: no neighbour inside the map is higher.
+    /// </summary>
     private static bool IsPeak(ReadOnlySpan<float> h, int cb, int ow, int oh, int x, int y, float v)
     {
         for (int dy = -1; dy <= 1; dy++)

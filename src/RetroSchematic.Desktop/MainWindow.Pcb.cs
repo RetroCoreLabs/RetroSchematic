@@ -282,14 +282,26 @@ namespace RetroSchematic.Desktop
                 StatusText.Text = "Board outline: " + _frontCornersFrom + " on the front, " + _backCornersFrom + " on the back." + (_session?.Editor.ReadOnly == false ? " Drag a corner to move it." : "");
         }
 
+        /// <summary>
+        /// Enables the photo-mark buttons and menu items (Chips, Corners, Fingers) only on the
+        /// PCB photo views, the only views they draw on.
+        /// </summary>
+        public void UpdatePhotoMarkButtons()
+        {
+            bool photo = _session != null && (_view == ViewFront || _view == ViewBack);
+            TbChipBoxes.IsEnabled = photo;
+            TbBoardCorners.IsEnabled = photo;
+            TbEdgeFingers.IsEnabled = photo;
+            ChipBoxesItem.IsEnabled = photo;
+            BoardCornersItem.IsEnabled = photo;
+            EdgeFingersItem.IsEnabled = photo;
+        }
+
         // builds the grid boxes again for both photos shown
         private void RefreshPcb()
         {
             WirePcbViews();
-            bool open = _session != null;
-            TbChipBoxes.IsEnabled = open;
-            TbBoardCorners.IsEnabled = open;
-            TbEdgeFingers.IsEnabled = open;
+            UpdatePhotoMarkButtons();
             _frontFingers = new List<EdgeFinger>();
             _backFingers = new List<EdgeFinger>();
             _frontBoxes = new List<PcbBox>();

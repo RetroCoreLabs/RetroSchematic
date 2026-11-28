@@ -601,6 +601,7 @@ namespace RetroSchematic.Render
             // the goal for the heuristic: the nearest tree cell is not known cheaply, so the
             // distance to the tree's first pin is used, scaled down so it never overestimates much
             int gx = int.MaxValue, gy = 0;
+            // a set has no index, so foreach walks it
             foreach (int c in tree)
             {
                 gx = c % _width;

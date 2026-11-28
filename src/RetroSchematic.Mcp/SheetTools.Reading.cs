@@ -24,7 +24,9 @@ namespace RetroSchematic.Mcp
     /// </summary>
     public sealed partial class SheetTools
     {
-        /// <summary>The dpi a PDF source page is rendered at for reading (the boxes then carry it).</summary>
+        /// <summary>
+        /// The dpi a PDF source page is rendered at for reading (the boxes then carry it).
+        /// </summary>
         public const int ReadDpi = 300;
 
         private PageAnalyser? _analyser;
@@ -33,10 +35,18 @@ namespace RetroSchematic.Mcp
         /// <summary>
         /// Runs the page analyser on a source page.
         /// </summary>
-        /// <param name="source">The source page (number in list_sources).</param>
-        /// <param name="board">Board grid: empty for the sheet's bus, else nord-10 or nd-100.</param>
-        /// <param name="style">Drawing style: empty to let the page decide, else hand or cad.</param>
-        /// <returns>One line per find.</returns>
+        /// <param name="source">
+        /// The source page (number in list_sources).
+        /// </param>
+        /// <param name="board">
+        /// Board grid: empty for the sheet's bus, else nord-10 or nd-100.
+        /// </param>
+        /// <param name="style">
+        /// Drawing style: empty to let the page decide, else hand or cad.
+        /// </param>
+        /// <returns>
+        /// One line per find.
+        /// </returns>
         [McpServerTool(Name = "analyse_page"), Description("Run the page analyser (offline symbol finder, models/README.md) on an original page: finds chips and gates with the position code and chip type read for each, passive parts, circled backplane pins (circle), net-label diamonds (offpage) and wire dots. Every find is a guess (inferred); 'sure' = the detector at least 0.6 and a code read at the symbol. Boxes are in the page's pixels (a PDF page: rendered at 300 dpi). A find that already has a symbol box says which part. Then accept_find, set_symbol_box and connect_pin_on_page. Allowed read-only (changes nothing).")]
         public string AnalysePage([Description("The source page: its number in list_sources")] int source = 1,
             [Description("Board grid for position codes: empty = from the sheet's bus, or nord-10 (1-19, A-E) or nd-100 (1-29, A-H, J)")] string? board = null,
@@ -71,12 +81,24 @@ namespace RetroSchematic.Mcp
         /// <summary>
         /// Accepts a find of the last analysis of a page.
         /// </summary>
-        /// <param name="id">The find's number.</param>
-        /// <param name="code">The position code to use, empty for the one read.</param>
-        /// <param name="type">The chip type, empty for the one read.</param>
-        /// <param name="linkTo">An existing part to link to instead, or empty.</param>
-        /// <param name="source">The source page analysed.</param>
-        /// <returns>What was done.</returns>
+        /// <param name="id">
+        /// The find's number.
+        /// </param>
+        /// <param name="code">
+        /// The position code to use, empty for the one read.
+        /// </param>
+        /// <param name="type">
+        /// The chip type, empty for the one read.
+        /// </param>
+        /// <param name="linkTo">
+        /// An existing part to link to instead, or empty.
+        /// </param>
+        /// <param name="source">
+        /// The source page analysed.
+        /// </param>
+        /// <returns>
+        /// What was done.
+        /// </returns>
         [McpServerTool(Name = "accept_find"), Description("Accept a find of the last analyse_page of a source page (edit mode; undoable, one step). The find's box is stored as a symbol box drawn by the tool. A chip or gate is tied to a part: link_to an existing part; else the part at the code (read, or as given) when there is one - a second gate of a package goes on its next gate; else a new part of the chip type (read, or as given; it must be in the catalogue) is made there with confidence inferred, on the page read from this source. A circle, diamond or dot is stored without a part. A card without pages is converted to format version 3 first.")]
         public string AcceptFind([Description("The find's number from analyse_page")] int id,
             [Description("Position code to use (13D); empty = the code read")] string? code = null,
@@ -101,17 +123,39 @@ namespace RetroSchematic.Mcp
         /// <summary>
         /// Sets a symbol box by hand.
         /// </summary>
-        /// <param name="source">The source page.</param>
-        /// <param name="x">Left, page pixels.</param>
-        /// <param name="y">Top, page pixels.</param>
-        /// <param name="width">Width.</param>
-        /// <param name="height">Height.</param>
-        /// <param name="kind">What it holds.</param>
-        /// <param name="reference">The part, or empty.</param>
-        /// <param name="gate">The gate of the part, 0 for none.</param>
-        /// <param name="text">Label text or circled pin, or empty.</param>
-        /// <param name="index">0 to add, else the box to replace (1 first).</param>
-        /// <returns>What was done.</returns>
+        /// <param name="source">
+        /// The source page.
+        /// </param>
+        /// <param name="x">
+        /// Left, page pixels.
+        /// </param>
+        /// <param name="y">
+        /// Top, page pixels.
+        /// </param>
+        /// <param name="width">
+        /// Width.
+        /// </param>
+        /// <param name="height">
+        /// Height.
+        /// </param>
+        /// <param name="kind">
+        /// What it holds.
+        /// </param>
+        /// <param name="reference">
+        /// The part, or empty.
+        /// </param>
+        /// <param name="gate">
+        /// The gate of the part, 0 for none.
+        /// </param>
+        /// <param name="text">
+        /// Label text or circled pin, or empty.
+        /// </param>
+        /// <param name="index">
+        /// 0 to add, else the box to replace (1 first).
+        /// </param>
+        /// <returns>
+        /// What was done.
+        /// </returns>
         [McpServerTool(Name = "set_symbol_box"), Description("Set a symbol box drawn by hand on an original page (edit mode; undoable): where a part, a gate of a part, a passive part, a circled pin or a label is drawn, in the page's pixels (a PDF page: at 300 dpi). index 0 adds a box, n replaces box n. A card without pages is converted to format version 3 first.")]
         public string SetSymbolBox([Description("The source page: its number in list_sources")] int source,
             [Description("Left edge, page pixels")] double x, [Description("Top edge, page pixels")] double y,
@@ -140,12 +184,24 @@ namespace RetroSchematic.Mcp
         /// <summary>
         /// Connects a pin of the part drawn at a place on a page to a signal.
         /// </summary>
-        /// <param name="source">The source page.</param>
-        /// <param name="x">Wire end x, page pixels.</param>
-        /// <param name="y">Wire end y, page pixels.</param>
-        /// <param name="pin">The pin number.</param>
-        /// <param name="to">A pin or a signal name.</param>
-        /// <returns>What was done, with the part's pinout.</returns>
+        /// <param name="source">
+        /// The source page.
+        /// </param>
+        /// <param name="x">
+        /// Wire end x, page pixels.
+        /// </param>
+        /// <param name="y">
+        /// Wire end y, page pixels.
+        /// </param>
+        /// <param name="pin">
+        /// The pin number.
+        /// </param>
+        /// <param name="to">
+        /// A pin or a signal name.
+        /// </param>
+        /// <returns>
+        /// What was done, with the part's pinout.
+        /// </returns>
         [McpServerTool(Name = "connect_pin_on_page"), Description("Connect a wire end on an original page to a pin (edit mode; undoable): the part is the one whose symbol box holds the point (x, y in the page's pixels) or is within 40 px of it; pin is its pin number (the reply lists the part's pinout from the catalogue, pin number = name); to is another pin (13D.5), making or joining that pin's signal, or a signal's name. Symbol boxes come from accept_find or set_symbol_box.")]
         public string ConnectPinOnPage([Description("The source page: its number in list_sources")] int source,
             [Description("Wire end x, page pixels")] double x, [Description("Wire end y, page pixels")] double y,

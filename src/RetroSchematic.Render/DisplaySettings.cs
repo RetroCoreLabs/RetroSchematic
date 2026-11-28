@@ -184,19 +184,29 @@ namespace RetroSchematic.Render
     /// </summary>
     public enum DisplayOption
     {
-        /// <summary>Pin numbers.</summary>
+        /// <summary>
+        /// Pin numbers.
+        /// </summary>
         PinNumbers,
 
-        /// <summary>Board positions.</summary>
+        /// <summary>
+        /// Board positions.
+        /// </summary>
         BoardPositions,
 
-        /// <summary>Port direction arrows.</summary>
+        /// <summary>
+        /// Port direction arrows.
+        /// </summary>
         PortArrows,
 
-        /// <summary>The sheet's buses.</summary>
+        /// <summary>
+        /// The sheet's buses.
+        /// </summary>
         Buses,
 
-        /// <summary>The trace pulse.</summary>
+        /// <summary>
+        /// The trace pulse.
+        /// </summary>
         TracePulse,
     }
 

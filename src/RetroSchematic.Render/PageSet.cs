@@ -259,7 +259,7 @@ namespace RetroSchematic.Render
         }
 
         /// <summary>
-        /// The place of a drawn page by id, or -1.
+        /// The place of a drawn page by <paramref name="id"/>, or -1.
         /// </summary>
         /// <param name="id">
         /// The drawn page's id.
@@ -335,6 +335,7 @@ namespace RetroSchematic.Render
                         score[conns[c]] = new int[Pages.Count];
                 }
             }
+            // a dictionary has no index, so foreach walks it
             foreach (KeyValuePair<string, int[]> kv in score)
             {
                 string? cardPage = cardPages.TryGetValue(kv.Key, out string? cp) ? cp : null;

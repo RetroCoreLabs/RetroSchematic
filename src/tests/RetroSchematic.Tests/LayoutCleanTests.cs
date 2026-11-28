@@ -212,7 +212,7 @@ namespace RetroSchematic.Tests
         }
 
         /// <summary>
-        /// Chip frames, and (unless partsOnly) the box round each gate symbol.
+        /// Chip frames, and (unless <paramref name="partsOnly"/>) the box round each gate symbol.
         /// </summary>
         internal static List<Box> Frames(SchematicDrawing d, bool partsOnly)
         {

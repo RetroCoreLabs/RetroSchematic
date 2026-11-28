@@ -27,7 +27,9 @@ namespace RetroSchematic.Desktop
     /// </summary>
     public partial class MainWindow
     {
-        /// <summary>The dpi a PDF source page is rendered at for the analyser (boxes carry it).</summary>
+        /// <summary>
+        /// The dpi a PDF source page is rendered at for the analyser (boxes carry it).
+        /// </summary>
         private const int ReadDpi = 300;
 
         private const string NewPart = "(new part)";

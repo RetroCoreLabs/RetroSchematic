@@ -16,7 +16,9 @@ namespace RetroSchematic.Model
     /// </summary>
     public sealed class SheetCheckResult
     {
-        /// <summary>Null when the reader accepts the sheet, else why it refuses it.</summary>
+        /// <summary>
+        /// Null when the reader accepts the sheet, else why it refuses it.
+        /// </summary>
         public string? Invalid { get; set; }
 
         /// <summary>
@@ -25,7 +27,9 @@ namespace RetroSchematic.Model
         /// </summary>
         public List<string> Problems { get; } = new();
 
-        /// <summary>Part types with no chip file in the catalogue (their pins are not checked), sorted.</summary>
+        /// <summary>
+        /// Part types with no chip file in the catalogue (their pins are not checked), sorted.
+        /// </summary>
         public List<string> Missing { get; } = new();
 
         /// <summary>
@@ -40,19 +44,29 @@ namespace RetroSchematic.Model
         /// </summary>
         public List<string> Unconnected { get; } = new();
 
-        /// <summary>How many levels were checked: the top level and every block.</summary>
+        /// <summary>
+        /// How many levels were checked: the top level and every block.
+        /// </summary>
         public int Levels { get; set; }
 
-        /// <summary>How many parts, on every level.</summary>
+        /// <summary>
+        /// How many parts, on every level.
+        /// </summary>
         public int Parts { get; set; }
 
-        /// <summary>How many signals, on every level.</summary>
+        /// <summary>
+        /// How many signals, on every level.
+        /// </summary>
         public int Nets { get; set; }
 
-        /// <summary>How many pins on signals, on every level.</summary>
+        /// <summary>
+        /// How many pins on signals, on every level.
+        /// </summary>
         public int Pins { get; set; }
 
-        /// <summary>True when the sheet is valid and has no problems.</summary>
+        /// <summary>
+        /// True when the sheet is valid and has no problems.
+        /// </summary>
         public bool Ok => Invalid == null && Problems.Count == 0;
     }
 

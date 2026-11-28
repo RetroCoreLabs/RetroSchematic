@@ -67,7 +67,7 @@ namespace RetroSchematic.Render
         }
 
         /// <summary>
-        /// Shows a drawn page by id ("2", or "2.1" for part of a split page).
+        /// Shows a drawn page by <paramref name="id"/> ("2", or "2.1" for part of a split page).
         /// </summary>
         /// <param name="id">
         /// The drawn page's id.

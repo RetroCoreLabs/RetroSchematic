@@ -9,12 +9,24 @@ using System.Collections.Generic;
 
 namespace RetroSchematic.Recognition;
 
-/// <summary>One connected piece of ink: its bounding box and pixel count.</summary>
-/// <param name="X">Left edge.</param>
-/// <param name="Y">Top edge.</param>
-/// <param name="W">Width.</param>
-/// <param name="H">Height.</param>
-/// <param name="Area">Number of ink pixels.</param>
+/// <summary>
+/// One connected piece of ink: its bounding box and pixel count.
+/// </summary>
+/// <param name="X">
+/// Left edge.
+/// </param>
+/// <param name="Y">
+/// Top edge.
+/// </param>
+/// <param name="W">
+/// Width.
+/// </param>
+/// <param name="H">
+/// Height.
+/// </param>
+/// <param name="Area">
+/// Number of ink pixels.
+/// </param>
 internal readonly record struct Blob(int X, int Y, int W, int H, int Area);
 
 /// <summary>
@@ -27,9 +39,15 @@ internal static class ImageOps
     /// <c>cv2.threshold(g, 0, 255, THRESH_BINARY_INV + THRESH_OTSU)</c>: ink mask, 255 where the
     /// pixel is at or below Otsu's threshold.
     /// </summary>
-    /// <param name="g">The grey page.</param>
-    /// <param name="threshold">The threshold Otsu's rule chose.</param>
-    /// <returns>The ink mask.</returns>
+    /// <param name="g">
+    /// The grey page.
+    /// </param>
+    /// <param name="threshold">
+    /// The threshold Otsu's rule chose.
+    /// </param>
+    /// <returns>
+    /// The ink mask.
+    /// </returns>
     public static byte[] OtsuInk(GreyImage g, out int threshold)
     {
         byte[] px = g.Pixels;
@@ -95,12 +113,24 @@ internal static class ImageOps
     /// OpenCV 4: a run 5..69 opens to 6..70). Outside the picture counts as ink for the erosion and
     /// as paper for the dilation, as in OpenCV.
     /// </summary>
-    /// <param name="m">The mask.</param>
-    /// <param name="w">Width.</param>
-    /// <param name="h">Height.</param>
-    /// <param name="len">Bar length.</param>
-    /// <param name="horizontal">True for a horizontal bar.</param>
-    /// <returns>The opened mask.</returns>
+    /// <param name="m">
+    /// The mask.
+    /// </param>
+    /// <param name="w">
+    /// Width.
+    /// </param>
+    /// <param name="h">
+    /// Height.
+    /// </param>
+    /// <param name="len">
+    /// Bar length.
+    /// </param>
+    /// <param name="horizontal">
+    /// True for a horizontal bar.
+    /// </param>
+    /// <returns>
+    /// The opened mask.
+    /// </returns>
     public static byte[] OpenBar(byte[] m, int w, int h, int len, bool horizontal)
     {
         int lo = -(len / 2);
@@ -179,11 +209,21 @@ internal static class ImageOps
         return outp;
     }
 
-    /// <summary><c>cv2.dilate(m, ones 3x3)</c>: outside counts as paper.</summary>
-    /// <param name="m">The mask.</param>
-    /// <param name="w">Width.</param>
-    /// <param name="h">Height.</param>
-    /// <returns>The grown mask.</returns>
+    /// <summary>
+    /// <c>cv2.dilate(m, ones 3x3)</c>: outside counts as paper.
+    /// </summary>
+    /// <param name="m">
+    /// The mask.
+    /// </param>
+    /// <param name="w">
+    /// Width.
+    /// </param>
+    /// <param name="h">
+    /// Height.
+    /// </param>
+    /// <returns>
+    /// The grown mask.
+    /// </returns>
     public static byte[] Dilate3(byte[] m, int w, int h)
     {
         byte[] row = new byte[m.Length];
@@ -236,11 +276,21 @@ internal static class ImageOps
     /// of their first pixel in a top-to-bottom, left-to-right scan (OpenCV's numbering), and a
     /// label picture (0 = paper, piece k = k + 1).
     /// </summary>
-    /// <param name="m">The mask.</param>
-    /// <param name="w">Width.</param>
-    /// <param name="h">Height.</param>
-    /// <param name="labels">Receives the label picture.</param>
-    /// <returns>The pieces.</returns>
+    /// <param name="m">
+    /// The mask.
+    /// </param>
+    /// <param name="w">
+    /// Width.
+    /// </param>
+    /// <param name="h">
+    /// Height.
+    /// </param>
+    /// <param name="labels">
+    /// Receives the label picture.
+    /// </param>
+    /// <returns>
+    /// The pieces.
+    /// </returns>
     public static List<Blob> Components(byte[] m, int w, int h, out int[] labels)
     {
         int[] lab = new int[w * h];
@@ -393,12 +443,24 @@ internal static class ImageOps
     /// <c>cv2.resize(src, (dw, dh), interpolation=INTER_AREA)</c> for shrinking: each output pixel is
     /// the area-weighted mean of the source pixels it covers, rounded to the nearest byte.
     /// </summary>
-    /// <param name="src">Source pixels.</param>
-    /// <param name="sw">Source width.</param>
-    /// <param name="sh">Source height.</param>
-    /// <param name="dw">Output width.</param>
-    /// <param name="dh">Output height.</param>
-    /// <param name="dst">Receives dw x dh bytes.</param>
+    /// <param name="src">
+    /// Source pixels.
+    /// </param>
+    /// <param name="sw">
+    /// Source width.
+    /// </param>
+    /// <param name="sh">
+    /// Source height.
+    /// </param>
+    /// <param name="dw">
+    /// Output width.
+    /// </param>
+    /// <param name="dh">
+    /// Output height.
+    /// </param>
+    /// <param name="dst">
+    /// Receives dw x dh bytes.
+    /// </param>
     public static void ResizeArea(ReadOnlySpan<byte> src, int sw, int sh, int dw, int dh, Span<byte> dst)
     {
         double fx = (double)sw / dw;
@@ -453,9 +515,15 @@ internal static class ImageOps
     /// straight-line (bilinear) filtering instead, so a grown page is a little softer than the
     /// prototype's. Not used for pages already at the detector's scale (sheet 2A50).
     /// </summary>
-    /// <param name="g">The page.</param>
-    /// <param name="f">Scale factor.</param>
-    /// <returns>The scaled page.</returns>
+    /// <param name="g">
+    /// The page.
+    /// </param>
+    /// <param name="f">
+    /// Scale factor.
+    /// </param>
+    /// <returns>
+    /// The scaled page.
+    /// </returns>
     public static GreyImage Scale(GreyImage g, double f)
     {
         int dw = Math.Max(1, (int)Math.Round(g.Width * f));
@@ -495,8 +563,12 @@ internal static class ImageOps
     /// The prototype's contrast stretch (<c>pageio.render</c>): when the darkest 0.5 % of the page
     /// is lighter than 5, that level is taken as full black. Black pages are left alone.
     /// </summary>
-    /// <param name="g">The page.</param>
-    /// <returns>The page, stretched or unchanged.</returns>
+    /// <param name="g">
+    /// The page.
+    /// </param>
+    /// <returns>
+    /// The page, stretched or unchanged.
+    /// </returns>
     public static GreyImage StretchContrast(GreyImage g)
     {
         int n = g.Width * g.Height;

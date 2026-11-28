@@ -99,7 +99,7 @@ namespace RetroSchematic.Render
         }
 
         /// <summary>
-        /// Which side of the line through (x1,y1)-(x2,y2) the point (x,y) is on: the sign of the
+        /// Which side of the line through (<paramref name="x1"/>,<paramref name="y1"/>)-(<paramref name="x2"/>,<paramref name="y2"/>) the point (<paramref name="x"/>,<paramref name="y"/>) is on: the sign of the
         /// cross product; 0 when on the line.
         /// </summary>
         private static double Side(double x1, double y1, double x2, double y2, double x, double y)

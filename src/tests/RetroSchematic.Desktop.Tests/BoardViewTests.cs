@@ -333,6 +333,56 @@ namespace RetroSchematic.Desktop.Tests
                 canvas.TracePulse = true;
         }
 
+        [AvaloniaTest]
+        public void PhotoArrowKeys_TurnThePhoto_AndPointsStayOnThePicture()
+        {
+            MainWindow w = new() { Width = 1400, Height = 900 };
+            w.Show();
+            w.OpenSheet(Sheet2A50);
+            w.ShowView(MainWindow.ViewFront);
+            ImageView photo = w.Front;
+            GridPoint p = new(400, 1700);
+            // every turn: a picture point goes to the screen and back to the same point
+            for (int k = 0; k < 4; k++)
+            {
+                GridPoint back = photo.ToPicture(photo.ToScreen(p));
+                Assert.That(back.X, Is.EqualTo(p.X).Within(0.01), "turn " + photo.Turns);
+                Assert.That(back.Y, Is.EqualTo(p.Y).Within(0.01), "turn " + photo.Turns);
+                photo.Turn(1);
+            }
+            Assert.That(photo.Turns, Is.EqualTo(0));
+
+            w.KeyPressQwerty(PhysicalKey.ArrowRight, RawInputModifiers.None);
+            Assert.That(photo.Turns, Is.EqualTo(1), "Right turns a quarter clockwise");
+            w.KeyPressQwerty(PhysicalKey.ArrowLeft, RawInputModifiers.None);
+            w.KeyPressQwerty(PhysicalKey.ArrowLeft, RawInputModifiers.None);
+            Assert.That(photo.Turns, Is.EqualTo(3), "Left turns a quarter back");
+            w.KeyPressQwerty(PhysicalKey.ArrowUp, RawInputModifiers.None);
+            Assert.That(photo.Turns, Is.EqualTo(1), "Up turns half a turn");
+            w.KeyPressQwerty(PhysicalKey.ArrowDown, RawInputModifiers.None);
+            Assert.That(photo.Turns, Is.EqualTo(3), "Down turns half a turn");
+            w.Close();
+        }
+
+        [AvaloniaTest]
+        public void PhotoMarkButtons_WorkOnlyOnThePhotos()
+        {
+            MainWindow w = new();
+            w.Show();
+            w.OpenSheet(Sheet2A50);
+            string[] views = { MainWindow.ViewDrawing, MainWindow.ViewOriginal, MainWindow.ViewFront, MainWindow.ViewBack };
+            for (int i = 0; i < views.Length; i++)
+            {
+                w.ShowView(views[i]);
+                bool photo = views[i] == MainWindow.ViewFront || views[i] == MainWindow.ViewBack;
+                Assert.That(w.FindControl<ToggleButton>("TbChipBoxes")!.IsEnabled, Is.EqualTo(photo), views[i]);
+                Assert.That(w.FindControl<ToggleButton>("TbBoardCorners")!.IsEnabled, Is.EqualTo(photo), views[i]);
+                Assert.That(w.FindControl<ToggleButton>("TbEdgeFingers")!.IsEnabled, Is.EqualTo(photo), views[i]);
+                Assert.That(w.FindControl<MenuItem>("ChipBoxesItem")!.IsEnabled, Is.EqualTo(photo), views[i]);
+            }
+            w.Close();
+        }
+
         private static void SaveWindow(Window w, string name) => Save(w, name);
     }
 }

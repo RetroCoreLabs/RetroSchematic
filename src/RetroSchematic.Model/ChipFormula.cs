@@ -166,14 +166,12 @@ namespace RetroSchematic.Model
     /// </summary>
     /// <remarks>
     /// The grammar, loosest first:
-    /// <list type="bullet">
-    ///   <item><description><c>expr = term { OR term }</c></description></item>
-    ///   <item><description><c>term = xorTerm { XOR xorTerm }</c></description></item>
-    ///   <item><description><c>xorTerm = factor { [AND] factor }</c> - two factors side by side
-    ///   (B'A) are ANDed, as in the datasheets' function lines</description></item>
-    ///   <item><description><c>factor = NOT factor | ( expr ) | pin { ' } | 0 | 1</c> - each
-    ///   trailing ' after a pin name is a NOT</description></item>
-    /// </list>
+    /// - <c>expr = term { OR term }</c>
+    /// - <c>term = xorTerm { XOR xorTerm }</c>
+    /// - <c>xorTerm = factor { [AND] factor }</c> - two factors side by side
+    ///   (B'A) are ANDed, as in the datasheets' function lines
+    /// - <c>factor = NOT factor | ( expr ) | pin { ' } | 0 | 1</c> - each
+    ///   trailing ' after a pin name is a NOT
     /// The target before " = " must be a pin name. Anything else (free text such as "1Q = FF1",
     /// "Y = MEM[address] when ...") is refused with the place and the reason; the reader never
     /// guesses.

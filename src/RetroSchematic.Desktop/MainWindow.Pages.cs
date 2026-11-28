@@ -86,6 +86,9 @@ namespace RetroSchematic.Desktop
             {
                 // Page Up / Page Down anywhere a list or a text box has not used them
                 AddHandler(KeyDownEvent, OnPageKeys, RoutingStrategies.Bubble);
+                // the arrow keys are taken on the way down: otherwise focus moving between
+                // buttons uses them up before they reach the window
+                AddHandler(KeyDownEvent, OnArrowKeys, RoutingStrategies.Tunnel);
                 _pageKeys = true;
             }
             _overviewFrom = "";
@@ -95,13 +98,47 @@ namespace RetroSchematic.Desktop
 
         private void OnPageKeys(object? sender, KeyEventArgs e)
         {
-            if (e.Handled || _session == null || _session.PageCount < 2 || e.KeyModifiers != KeyModifiers.None)
+            if (e.Handled || _session == null || e.KeyModifiers != KeyModifiers.None)
+                return;
+            if (_session.PageCount < 2)
                 return;
             if (e.Key == Key.PageDown || e.Key == Key.PageUp)
             {
                 _session.StepPage(e.Key == Key.PageDown ? 1 : -1);
                 if (_view == ViewOverview)
                     ShowView(ViewDrawing);
+                e.Handled = true;
+            }
+        }
+
+        // the arrow keys on the photos (turn) and on the Original view (step the pages); a text
+        // box or a dropdown keeps its own arrow keys
+        private void OnArrowKeys(object? sender, KeyEventArgs e)
+        {
+            if (e.Handled || _session == null || e.KeyModifiers != KeyModifiers.None)
+                return;
+            if (e.Source is TextBox || e.Source is ComboBox || e.Source is ComboBoxItem)
+                return;
+            // on the PCB photos: Left / Right turn the board a quarter, Up / Down half a turn
+            if ((_view == ViewFront || _view == ViewBack) && (e.Key == Key.Left || e.Key == Key.Right || e.Key == Key.Up || e.Key == Key.Down))
+            {
+                Controls.ImageView photo = _view == ViewFront ? FrontView : BackView;
+                photo.Turn(e.Key == Key.Right ? 1 : e.Key == Key.Left ? -1 : 2);
+                StatusText.Text = "Photo turned to " + (photo.Turns * 90) + " degrees (arrow keys turn it; the photo file is unchanged).";
+                e.Handled = true;
+                return;
+            }
+            // Left / Right step through the original pages on the Original view
+            if (_view == ViewOriginal && (e.Key == Key.Left || e.Key == Key.Right))
+            {
+                StepOriginal(e.Key == Key.Right ? 1 : -1);
+                e.Handled = true;
+                return;
+            }
+            // Left / Right step between the shown blocks on the whole-card view
+            if (_view == ViewCard && (e.Key == Key.Left || e.Key == Key.Right))
+            {
+                StepCardBlock(e.Key == Key.Right ? 1 : -1);
                 e.Handled = true;
             }
         }
@@ -122,6 +159,26 @@ namespace RetroSchematic.Desktop
         private void OnPreviousPage(object? sender, RoutedEventArgs e) => _session?.StepPage(-1);
 
         private void OnPageByHand(object? sender, RoutedEventArgs e) => FollowOriginal();
+
+        private void OnOriginalPrevious(object? sender, RoutedEventArgs e) => StepOriginal(-1);
+
+        private void OnOriginalNext(object? sender, RoutedEventArgs e) => StepOriginal(1);
+
+        /// <summary>
+        /// Shows the previous or next original page on the Original view, and keeps it there.
+        /// </summary>
+        /// <param name="step">
+        /// 1 for the next page, -1 for the previous one; the first and last pages do not wrap.
+        /// </param>
+        public void StepOriginal(int step)
+        {
+            int to = PagePicker.SelectedIndex + step;
+            if (to < 0 || to >= PagePicker.ItemCount)
+                return;
+            // a page stepped to by hand stays, instead of following the drawn page
+            PageByHand.IsChecked = true;
+            PagePicker.SelectedIndex = to;
+        }
 
         // the Original view shows the source page the drawn page was read from, unless the
         // page picker is set by hand
@@ -146,7 +203,8 @@ namespace RetroSchematic.Desktop
             bool paged = _session != null && CardPages.HasPages(_session.Editor.Root);
             // the page tabs pick a drawing page: they mean nothing on the PCB photos, so they are
             // hidden there (the photo picker shows the board versions instead)
-            PageTabs.IsVisible = set != null && _view != ViewFront && _view != ViewBack;
+            // the card's page tabs belong to the drawing, not to the original pages or the photos
+            PageTabs.IsVisible = set != null && _view != ViewFront && _view != ViewBack && _view != ViewOriginal;
             if (set != null)
             {
                 ToggleButton overview = Tab("Card", "The card overview: its pages and the board photos (F4)", _view == ViewOverview);

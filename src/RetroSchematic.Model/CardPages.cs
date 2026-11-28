@@ -40,7 +40,7 @@ namespace RetroSchematic.Model
         public static string? FirstPage(Netlist netlist) => HasPages(netlist) ? netlist.Pages![0].Id : null;
 
         /// <summary>
-        /// A page by id, or null.
+        /// A page by <paramref name="id"/>, or null.
         /// </summary>
         /// <param name="netlist">
         /// The card.

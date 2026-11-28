@@ -15,16 +15,24 @@ namespace RetroSchematic.Model
     /// </summary>
     public sealed class CardEntry
     {
-        /// <summary>The sheet file (.rsc text or .rsx zip).</summary>
+        /// <summary>
+        /// The sheet file (.rsc text or .rsx zip).
+        /// </summary>
         public string File { get; init; } = "";
 
-        /// <summary>The sheet number as written in the title block ("2A50", "3207").</summary>
+        /// <summary>
+        /// The sheet number as written in the title block ("2A50", "3207").
+        /// </summary>
         public string Id { get; init; } = "";
 
-        /// <summary>The sheet title from the title block.</summary>
+        /// <summary>
+        /// The sheet title from the title block.
+        /// </summary>
         public string Title { get; init; } = "";
 
-        /// <summary>The board's own name from the board facts, or null when the file has none.</summary>
+        /// <summary>
+        /// The board's own name from the board facts, or null when the file has none.
+        /// </summary>
         public string? BoardTitle { get; init; }
 
         /// <summary>
@@ -34,10 +42,14 @@ namespace RetroSchematic.Model
         /// </summary>
         public string Family { get; init; } = "";
 
-        /// <summary>The number of drawing pages in the file (1 for a single-page sheet).</summary>
+        /// <summary>
+        /// The number of drawing pages in the file (1 for a single-page sheet).
+        /// </summary>
         public int Pages { get; init; }
 
-        /// <summary>The number of chips and other parts on the top level and in every block.</summary>
+        /// <summary>
+        /// The number of chips and other parts on the top level and in every block.
+        /// </summary>
         public int Parts { get; init; }
     }
 
@@ -48,7 +60,9 @@ namespace RetroSchematic.Model
     /// </summary>
     public static class CardLibrary
     {
-        /// <summary>The family name used for a file with no machine field.</summary>
+        /// <summary>
+        /// The family name used for a file with no machine field.
+        /// </summary>
         public const string UnknownFamily = "Not known";
 
         /// <summary>
@@ -57,8 +71,12 @@ namespace RetroSchematic.Model
         /// or the copy beside the program). The window, the bus use report and the MCP server all
         /// find the library this way.
         /// </summary>
-        /// <param name="catalogFolder">The chip catalogue folder (the one holding <c>chips</c>), or null.</param>
-        /// <returns>The library folder, or null when there is no catalogue folder.</returns>
+        /// <param name="catalogFolder">
+        /// The chip catalogue folder (the one holding <c>chips</c>), or null.
+        /// </param>
+        /// <returns>
+        /// The library folder, or null when there is no catalogue folder.
+        /// </returns>
         public static string? FolderBeside(string? catalogFolder)
             => catalogFolder == null ? null : Path.Combine(Path.GetDirectoryName(Path.GetFullPath(catalogFolder)) ?? catalogFolder, "sheets");
 
@@ -67,9 +85,15 @@ namespace RetroSchematic.Model
         /// be read is not listed; its name and the reason go into <paramref name="problems"/>.
         /// The result is sorted by family, then sheet number, then file name.
         /// </summary>
-        /// <param name="folder">The library folder (the repository's <c>sheets</c> folder).</param>
-        /// <param name="problems">One line per file that could not be read.</param>
-        /// <returns>The cards found.</returns>
+        /// <param name="folder">
+        /// The library folder (the repository's <c>sheets</c> folder).
+        /// </param>
+        /// <param name="problems">
+        /// One line per file that could not be read.
+        /// </param>
+        /// <returns>
+        /// The cards found.
+        /// </returns>
         public static List<CardEntry> Scan(string folder, List<string> problems)
         {
             List<CardEntry> cards = new();
@@ -110,8 +134,12 @@ namespace RetroSchematic.Model
         /// <summary>
         /// The families found, sorted, each named once.
         /// </summary>
-        /// <param name="cards">The cards from <see cref="Scan"/>.</param>
-        /// <returns>The family names.</returns>
+        /// <param name="cards">
+        /// The cards from <see cref="Scan"/>.
+        /// </param>
+        /// <returns>
+        /// The family names.
+        /// </returns>
         public static List<string> Families(List<CardEntry> cards)
         {
             List<string> names = new();

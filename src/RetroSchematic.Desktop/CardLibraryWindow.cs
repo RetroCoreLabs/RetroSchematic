@@ -72,19 +72,29 @@ namespace RetroSchematic.Desktop
             Load();
         }
 
-        /// <summary>The library folder read, or null when none was found.</summary>
+        /// <summary>
+        /// The library folder read, or null when none was found.
+        /// </summary>
         public string? Folder { get; private set; }
 
-        /// <summary>Every card read, before the family filter.</summary>
+        /// <summary>
+        /// Every card read, before the family filter.
+        /// </summary>
         public IReadOnlyList<CardEntry> All => _all;
 
-        /// <summary>The cards in the list, as shown.</summary>
+        /// <summary>
+        /// The cards in the list, as shown.
+        /// </summary>
         public IReadOnlyList<CardEntry> Shown => _shown;
 
-        /// <summary>The families in the filter box after "All families".</summary>
+        /// <summary>
+        /// The families in the filter box after "All families".
+        /// </summary>
         public IReadOnlyList<string> Families => _families;
 
-        /// <summary>The status line text.</summary>
+        /// <summary>
+        /// The status line text.
+        /// </summary>
         public string Status => _status.Text ?? "";
 
         /// <summary>

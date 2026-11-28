@@ -11,14 +11,12 @@ namespace RetroSchematic.Model
 {
     /// <summary>
     /// Pins on the card's connectors. A pin reference names the connector and the pin:
-    /// <list type="bullet">
-    ///   <item><description><c>P.32</c> - backplane pin 32, which connector it is on is not known yet;</description></item>
-    ///   <item><description><c>P.A.32</c> - backplane connector A, pin 32;</description></item>
-    ///   <item><description><c>F.81</c> and <c>F.A.81</c> - the same for a front connector;</description></item>
-    ///   <item><description><c>P.C.a17</c> - plug C, row a, pin 17, for a plug with rows (the ND-100 DIN 41612
+    /// - <c>P.32</c> - backplane pin 32, which connector it is on is not known yet;
+    /// - <c>P.A.32</c> - backplane connector A, pin 32;
+    /// - <c>F.81</c> and <c>F.A.81</c> - the same for a front connector;
+    /// - <c>P.C.a17</c> - plug C, row a, pin 17, for a plug with rows (the ND-100 DIN 41612
     ///   plugs A, B and C have rows a, b, c of 32 pins). ND's computer-drawn sheets print this pin as
-    ///   <c>C A17</c> (card 3207, sheet 2).</description></item>
-    /// </list>
+    ///   <c>C A17</c> (card 3207, sheet 2).
     /// <para>
     /// The row letter is written in front of the pin number, not as its own dot-separated part, so
     /// the rule "connector before the last dot, pin after it" still holds for every reference.

@@ -326,28 +326,26 @@ namespace RetroSchematic.Model
 
         /// <summary>
         /// The passive catalogue file that describes a part type as a card reading writes it
-        /// (<c>docs/&lt;card&gt;-readings/</c>, the type printed on the drawing), and how many pins it
+        /// (<c>docs/CARD-readings/</c>, where CARD is the card number, the type printed on the drawing), and how many pins it
         /// has. This is the ONE rule in C# for reading types; <c>tools/card-readings.py</c>
         /// (<c>passive_part</c>) has the same rule and the two must be changed together.
         /// </summary>
         /// <remarks>
-        /// <list type="bullet">
-        /// <item><description>A printed resistor or capacitor value (<c>4.7KOHM</c>, <c>.2KOHM</c>,
-        /// <c>100PF</c>): <c>resistor</c> or <c>capacitor</c>, 2 pins.</description></item>
-        /// <item><description>A Bourns 4600X SIP (<c>4606X_101_151</c>): <c>bourns-4600x-101</c>,
-        /// <c>-102</c> or <c>-104</c> by circuit, the pin count from the name.</description></item>
-        /// <item><description>A Bourns 4100R DIP of circuit 1 (<c>4116R_001_102</c>):
-        /// <c>bourns-4100r-1</c>, the pin count from the name.</description></item>
-        /// <item><description><c>1N4148</c> and <c>2N3906</c>: their own files, 2 and 3 pins.</description></item>
-        /// <item><description><c>STRAP</c> or <c>STR2</c>: <c>strap</c>, 2 pins.</description></item>
-        /// <item><description><c>TESTPOINT</c>: <c>test-point</c>, 1 pin.</description></item>
-        /// <item><description>An LED printed by its colour (<c>YELLOW</c>, <c>RED</c>,
-        /// <c>GREEN</c>): <c>led</c>, 2 pins.</description></item>
-        /// <item><description>A zener printed by its voltage (<c>5.6V_ZENER</c>): <c>zener</c>, 2 pins.</description></item>
-        /// <item><description>An oscillator printed by its frequency (<c>32MHZ</c>):
+        /// - A printed resistor or capacitor value (<c>4.7KOHM</c>, <c>.2KOHM</c>,
+        /// <c>100PF</c>): <c>resistor</c> or <c>capacitor</c>, 2 pins.
+        /// - A Bourns 4600X SIP (<c>4606X_101_151</c>): <c>bourns-4600x-101</c>,
+        /// <c>-102</c> or <c>-104</c> by circuit, the pin count from the name.
+        /// - A Bourns 4100R DIP of circuit 1 (<c>4116R_001_102</c>):
+        /// <c>bourns-4100r-1</c>, the pin count from the name.
+        /// - <c>1N4148</c> and <c>2N3906</c>: their own files, 2 and 3 pins.
+        /// - <c>STRAP</c> or <c>STR2</c>: <c>strap</c>, 2 pins.
+        /// - <c>TESTPOINT</c>: <c>test-point</c>, 1 pin.
+        /// - An LED printed by its colour (<c>YELLOW</c>, <c>RED</c>,
+        /// <c>GREEN</c>): <c>led</c>, 2 pins.
+        /// - A zener printed by its voltage (<c>5.6V_ZENER</c>): <c>zener</c>, 2 pins.
+        /// - An oscillator printed by its frequency (<c>32MHZ</c>):
         /// <c>oscillator</c>, pin count 0 because the module's pin numbering is not known (the
-        /// file says so), so its pin numbers are not checked.</description></item>
-        /// </list>
+        /// file says so), so its pin numbers are not checked.
         /// </remarks>
         /// <param name="type">
         /// The part type as the reading writes it.

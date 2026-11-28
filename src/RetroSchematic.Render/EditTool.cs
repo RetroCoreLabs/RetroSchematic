@@ -55,17 +55,15 @@ namespace RetroSchematic.Render
     /// Turns mouse presses, drags and keys on the drawing into calls on a session's
     /// <see cref="SheetEditor"/>. The window forwards its pointer and key events here (in drawing
     /// units) and draws <see cref="Gesture"/>'s preview line; it decides nothing itself.
-    /// <list type="bullet">
-    /// <item><description>Read-only: a press only picks.</description></item>
-    /// <item><description>Edit mode with a chip type chosen (<see cref="PlaceType"/>): a press
-    /// places that chip there.</description></item>
-    /// <item><description>Edit mode, press on a pin dot: drag to another pin dot and let go to
-    /// connect the two.</description></item>
-    /// <item><description>Edit mode, press on a chip or gate: drag and let go to move the
-    /// chip.</description></item>
-    /// <item><description>Delete key: deletes the picked chip or signal, or takes the picked pin
-    /// off its signal.</description></item>
-    /// </list>
+    /// - Read-only: a press only picks.
+    /// - Edit mode with a chip type chosen (<see cref="PlaceType"/>): a press
+    /// places that chip there.
+    /// - Edit mode, press on a pin dot: drag to another pin dot and let go to
+    /// connect the two.
+    /// - Edit mode, press on a chip or gate: drag and let go to move the
+    /// chip.
+    /// - Delete key: deletes the picked chip or signal, or takes the picked pin
+    /// off its signal.
     /// A refused change does not throw out of here: its reason is put in <see cref="Message"/>.
     /// </summary>
     public sealed partial class EditTool
@@ -498,6 +496,7 @@ namespace RetroSchematic.Render
         /// </summary>
         private string InstanceAt(double x, double y)
         {
+            // a dictionary has no index, so foreach walks it
             foreach (KeyValuePair<string, PartFrame> kv in _session.Drawing.InstanceFrames)
             {
                 PartFrame f = kv.Value;
