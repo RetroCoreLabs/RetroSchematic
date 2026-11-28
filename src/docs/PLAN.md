@@ -2,24 +2,17 @@
 
 Outstanding work only. Finished items are deleted.
 
-**Next:** a deep, critical review of ALL code and documents (below), BEFORE any other work.
+**Next:** fix the review's open bugs that need no decision (BUGS.md B10, B13, B15, chip boxes on
+the photos for chips inside blocks), then whole-card view step 2.
 
-## Full review of all code and documents (asked 2026-11-28, comes first)
+## Full review: what is left (review done 2026-11-28)
 
-Nothing else continues until this is done. Every file, not only the ones known to be off:
-- Code: read every C# file under `src/` critically against `src/CLAUDE.md` (no LINQ, no
-  foreach, named delegates, member order, explicit types, error handling) and for real
-  defects: wrong logic, dead code, shortcuts, swallowed errors, missing tests. Fix each one;
-  a defect that cannot be fixed now goes into BUGS.md by name.
-- XML comments: every public and protected member checked against the `csharp-xml-comments`
-  rules (tags on their own lines, no entity escapes, no `<list>`, paramref, plain words), and
-  every comment checked to still say what the code does.
-- Documents: every `.md` file under `src/` (docs, READMEs, FORMAT.md, catalogue notes) read
-  against the code and the files as they are now; wrong or outdated text fixed, no machine
-  paths, plain words.
-- Proof: the build has no warnings, and the full test suite runs green afterwards.
-
-Then: whole-card view, step 2 (wires between the frames, stored block offsets).
+- Documents about the drawings, not checked line by line against the scans: 2A50-reading.md,
+  2A50-interrupts.md, 2A50-catalogue-map.md, 2A50-passives-and-pins.md, 3207-reading.md,
+  BUS-SIGNALS.md, LIBRARY-INVENTORY.md. Their file names, tool names and class names were checked.
+- `src/eng/check-docs.json` waives files this repository does not have (`templates/*`,
+  `standards/README-TEMPLATE.md`, `AGENTS.md`): remove those entries.
+- The board photo overlay draws boxes only for top-level chips, so card 3207 shows none.
 
 ## Whole-card view and moving things by hand (decided 2026-11-28)
 

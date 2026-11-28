@@ -52,7 +52,7 @@ reading of a real drawing) with every kind of connection in it.
 | Do this | To get |
 |---|---|
 | File > New sheet | an empty design, in edit mode, for a NORD-10 card, an ND-100 card, or a bus not known yet (a warning until it is set in Settings, This sheet) |
-| File > Open sheet | open another sheet file (`*.json`), read-only |
+| File > Open sheet (Ctrl+O) | open another sheet file (`.rsc`, `.rsx` or an old `.json`), read-only |
 | File > Save sheet / Save sheet as | write the sheet as nd-netlist JSON, with every position |
 | File > Save as SVG | the drawing as shown, as an SVG file |
 | File > Export PNG | the whole sheet as a picture, twice the drawing size |
@@ -182,8 +182,8 @@ is connected. The View switches change the defaults.
 | Trace pulse | on: a traced signal pulses; off: it is shown still |
 | Line width | how thick every line is drawn: 0.5 x to 3 x the normal widths (chip and gate outlines are 1.7 x a wire) |
 
-The command line takes the same choices: `--theme <name>`, `--no-buses`,
-`--names slash|tilde|subscript`.
+`retroschematic render` takes the same choices on its command line: `--theme <name>`,
+`--no-buses`, `--names slash|tilde|subscript`. The window itself takes only a sheet file.
 
 ## Tracing a signal
 
@@ -237,7 +237,9 @@ standard input and output: `new_sheet` (with the machine bus: nord-10, nd-100 or
 `set_edit_mode`, `list_parts`, `list_nets`, `place_part`, `move_part`, `connect_pins`,
 `disconnect_pin`, `delete`, `create_bus`, `set_bus_path`, `add_bus_member`, `remove_bus_member`, `delete_bus`, `list_buses`, `make_block`, `dissolve_block`, `enter_block`, `leave_block`,
 `list_blocks`, `list_instances`, `set_port_position`, `get_signal_info`, `set_signal_description`, `undo`, `redo`, `save_sheet`, and for assisted reading `analyse_page`,
-`accept_find`, `set_symbol_box` and `connect_pin_on_page`. It uses the same `SheetEditor`, so the
+`accept_find`, `set_symbol_box` and `connect_pin_on_page`. These are the main ones; the server has many more
+(board facts, pages, photos, passives, lookups, checks), listed in
+[MCP coverage](../docs/MCP-COVERAGE.md). It uses the same `SheetEditor`, so the
 rules are the same as in the window.
 
 ## Themes

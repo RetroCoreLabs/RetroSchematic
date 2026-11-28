@@ -38,8 +38,7 @@ disk image, a configuration file, a capture, a saved session.
 
 ## Supported versions
 
-There are no tagged releases yet, so the **default branch is what is supported**. Once releases
-begin, the most recent one will be.
+The **most recent release** (the first is 0.1.0) and the default branch are supported.
 
 ## Credit
 

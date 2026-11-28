@@ -14,6 +14,7 @@ signal on a netlist sheet can be looked up and given a plain-words meaning.
 | `catalog/connectors/nd120-cpu-b-plug.json` | ND-120 CPU card 3202D, plug B (trace bus), from the owner's spreadsheet |
 | `catalog/connectors/nd100-3207-a-plug.json` | Card 3207 SCSI/floppy controller, plug A (floppy drive lines), read from its drawing ND-350007-A1 sheets 1-2 |
 | `catalog/connectors/nd100-3207-b-plug.json` | Card 3207 SCSI/floppy controller, plug B (SCSI bus), read from its drawing ND-350007-A1 sheet 3 |
+| `catalog/connectors/nd100-3207-sing-diff-socket.json` | Card 3207 SCSI/floppy controller, socket 18A: the plug-in board that switches SCSI between single-ended and differential (`J.18A`, see FORMAT.md) |
 
 **The two buses are different and are kept apart.** The NORD-10 I/O positions have separate
 address lines (BA0-BA17) and data lines (BD0-BD15) on plain pin numbers 0-99. The NORD-100 bus

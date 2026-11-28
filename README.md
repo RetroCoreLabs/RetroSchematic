@@ -86,7 +86,7 @@ A sheet is one drawing page of one card. It is stored as JSON (`src/docs/FORMAT.
 | `.rsx` | the same JSON zipped, together with its original drawing pages and PCB photos |
 
 Old `.json` sheets still open. Sheets live in one folder per machine under `src/sheets/`
-(`nord-10/` today). The app can register itself to open `.rsc` and `.rsx` files on
+(`nord-10/` and `nd-100/`, plus `demo/`). The app can register itself to open `.rsc` and `.rsx` files on
 double-click (File menu, current Windows user only).
 
 ## Programs
@@ -109,6 +109,9 @@ silicon) from a tag by `.github/workflows/release.yml`. Downloads are on the
   the clock of the receive interrupt enables. How its interrupts work is explained in
   `src/docs/2A50-interrupts.md`. Its passive parts (resistors, capacitors, switches, straps)
   and all 57 connector pins are in the file, with board photos of both sides.
+- **A second card is being read:** ND-100 card 3207, the SCSI/floppy controller
+  (`src/sheets/nd-100/3207-scsi-floppy.rsc`). It is not finished; what is read so far is in
+  `src/docs/3207-reading.md`.
 - **NORD-10 card edge and backplane:** which gold finger is which pin (proven on 2A50), the
   supply pins, and the backplane slots and IDENT/GRANT chains, with the places where ND's
   documents disagree listed (`src/docs/NORD10-EDGE-FINGERS.md`, `src/docs/NORD10-BACKPLANE.md`).
@@ -116,12 +119,12 @@ silicon) from a tag by `.github/workflows/release.yml`. Downloads are on the
   offline. It is a helper, not an automatic reader: on 2A50 it finds about 6 % of the
   connections (`src/docs/RECOGNITION-LEARNINGS.md`).
 - **Symbol catalogue:** all 128 parts of ND-13.003.01, drawn in ND and modern style.
-- **Chip catalogue:** 131 chip files from datasheets, with behaviour as data. A few have no
+- **Chip catalogue:** 168 chip files from datasheets, with behaviour as data. A few have no
   behaviour, and say why: no datasheet was found, or the datasheet gives no logic function.
 - **Bus catalogues:** NORD-10 (56 signals, with supply pins and line types) and ND-100 (68 signals, with the ND-120 names),
-  plus connector files for the NORD-10 backplane and modem front, the ND-100 C plug and the
-  ND-120 CPU's A and B plugs.
-- **Tests:** 648, all passing (run 2026-11-24): 592 for the libraries, 56 for the window. Run
+  plus connector files for the NORD-10 I/O card backplane, the ND-100 C plug, the ND-120 CPU's A
+  and B plugs, and card 3207's A and B plugs and SCSI socket (`src/catalog/connectors/`).
+- **Tests:** 884, all passing (run 2026-11-28): 813 for the libraries, 71 for the window. Run
   them with the command in Quick start. Known test problems are in `src/docs/BUGS.md`.
 - **Board types:** NORD-10 and ND-100 card grids (`src/catalog/boards/`), used to place chip
   boxes and edge-finger labels on the photos.
@@ -193,7 +196,7 @@ Mac by us yet.
 | `cli/retroschematic` (`.exe`) | the command-line tool (in its own folder because on Windows and macOS its name would clash with the window program's) |
 | `catalog/` | the chip, bus signal, connector, board and passive-part files the programs read |
 | `models/` | the three small trained networks for reading a scanned page |
-| `sheets/` | the sample sheets: `demo/demo-gates.rsc` and the NORD-10 card 2A50 in `nord-10/` |
+| `sheets/` | the sample sheets: `demo/demo-gates.rsc` and the NORD-10 card 2A50 in `nord-10/` (a build made after 0.1.0 also has the unfinished card 3207 in `nd-100/`) |
 
 Each program is one self-contained file: nothing else to install. Keep the folder together -
 the programs find `catalog/` and `models/` beside themselves.
@@ -336,6 +339,6 @@ See [CONTRIBUTING.md](.github/CONTRIBUTING.md). Security problems go through
 The code is MIT licensed - see [LICENSE](LICENSE). The scanned drawings and manuals under
 `src/docs/sources/` and the scanned pages stored with each sheet (`src/sheets/*/*-files/sources/`)
 are Norsk Data documents (card 3207's pages were scanned by Jonny Oddene for Sintran Data, 2024),
-the chip datasheets under `src/datasheets/` belong
+the chip datasheets the chip files quote belong
 to their makers (Texas Instruments, National Semiconductor, SMC and others), and the PCB photos
 under `src/sheets/` belong to their owner. None of them are covered by that licence.

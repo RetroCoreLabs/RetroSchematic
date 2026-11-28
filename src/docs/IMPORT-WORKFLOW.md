@@ -15,8 +15,8 @@ over an AI card at any point, and an agent can take over a manual one.
 
 ## The steps
 
-The app has an "Import card" panel that shows these steps in order and which are done. Each
-step is also an MCP tool.
+The plan is an "Import card" panel in the app that shows these steps in order and which are
+done, with each step also an MCP tool. That panel is not built yet (see "Built or not").
 
 1. **Pick the pages.** Choose the PDF and the pages of the card (title block, all sheets,
    every revision noted).
@@ -84,11 +84,12 @@ How this was measured and what was learned so far: `RECOGNITION-LEARNINGS.md`.
 - **Human-checked:** a person reviews and signs it off.
 - A person can reopen any item or card at any time.
 
-## Built or not (2026-11-24)
+## Built or not (checked 2026-11-28)
 
 - Built: new card (format v3 pages), sources and photos, PCB catalogue import, rule checks in
-  `retroschematic check` (part of round 1).
-- Being built: pre-analyse and assisted reading in the app (steps 5-6).
+  `retroschematic check` (part of round 1), and pre-analyse and assisted reading (steps 5-6):
+  Analyse page, Accept and the wire assist on the Original view, and the MCP tools
+  `analyse_page`, `accept_find`, `set_symbol_box` and `connect_pin_on_page`.
 - Not built: the "Import card" panel, page picking/turning/rendering in the app (steps 1-2),
   the review-round records, the "made by / checked in" fields, the finished states, the
   saved corrections and the retrain step.

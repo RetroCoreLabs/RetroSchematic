@@ -62,7 +62,7 @@ the scan while the other is smudged.
 
 | Field | What it is |
 |---|---|
-| `sheet` | the drawing: id (`2A50`), title, machine (free text), `bus` (`nord-10`, `nd-100` or `unknown`: which machine bus the card is for; it picks the bus-signal and connector catalogues, a NORD-10 sheet never uses the ND-100 ones and the other way round; missing reads as `unknown`, shown as a warning), drawing dates, and `source` (document file in `docs/sources/`, PDF page) |
+| `sheet` | the drawing: id (`2A50`), title, machine (free text), `bus` (`nord-10`, `nd-100` or `unknown`: which machine bus the card is for; it picks the bus-signal and connector catalogues, a NORD-10 sheet never uses the ND-100 ones and the other way round; missing reads as `unknown`, shown as a warning), `company` (from the title block), drawing dates (`drawn`, `updated`), and `source` (`document`: the document file in `docs/sources/`; `pdfPage`; `image`: the page drawn out as a picture, a path relative to `src/`) |
 | `parts[]` | one chip: `ref` = its position on the board as printed on the drawing (`13D`, `7-8C-D`), `type` (`7442`), `function`, `confidence`, `note`, optional `position` |
 | `gates[]` | one gate inside a part: `id` (`11D/1`), `part`, `kind` (`nand`, `nor`, `not`, `and`, `or`, `buffer`, `and-or-invert`, `other`; `and-or-invert` is the 7450/7451 gate: the inputs are taken in pairs in the order listed, each pair is ANDed and the output is the NOR of the pairs), `inputs` and `output` as pin numbers, optional `position` |
 | `nets[]` | one signal: `name` as on the drawing without subscript, `active` (`high` = subscript 1, `low` = subscript 0, `none`), `pins[]`, `note` |
@@ -401,7 +401,7 @@ looked up by connector, row and pin in the bus catalogue (2026-11-27).
 Plug C is the same in every ND-100 slot and is described once (`nd100-c-connector`, bus
 signals in `nd-bus-nd100`). Plugs A and B are wired per slot and differ from card to card: each
 card layout gets its own catalogue file for each (`nd120-cpu-a-plug`, `nd120-cpu-b-plug`, and
-for card 3207 the files made when its sheet 1 is read). Cards that share a layout, such as
+for card 3207 `nd100-3207-a-plug` and `nd100-3207-b-plug`). Cards that share a layout, such as
 editions of one controller, point to the same file.
 
 **`nets[].printed`** (optional, 2026-11-27): the label exactly as printed on the drawing when
@@ -448,8 +448,8 @@ pin 2k and the one behind it on the solder side pin 2k+1 (see
 A chip's area is the whole cell or cells its position code names: `13D` is column 13, row D;
 `7-8C-D` spans columns 7 to 8 and rows C to D. The solder side is the same grid mirrored left to
 right. The board type files say how they were measured, on which boards, and how sure that is;
-`nd100-card` has no columns yet (no ND-100 sheet has been read, so how its codes name the
-places is open).
+`nd100-card` has no columns yet (no ND-100 chip page has been matched against the photos, so how
+its codes name the places is open).
 
 ```json
 "pcb": { "template": "nord10-card",
@@ -514,7 +514,7 @@ a reader knows what the picture means:
   but never run along the same line. A branch point is marked with a dot.
 - **Reading colours.** A wire branch is drawn as sure as its own pin's reading: `read` in the
   ink colour, `inferred` in the inferred colour, `open` red and dashed.
-- **Line widths.** Chip frames and gate symbols are 2.25 times as thick as a wire.
+- **Line widths.** Chip frames, gate symbols and block outlines are 1.7 times as thick as a wire.
 
 These are drawing rules, not part of the format: a later program may draw the same file another
 way and the file stays valid.

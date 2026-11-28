@@ -101,10 +101,6 @@ Text printed beside the drawing (a truth table, a timing formula) is drawn with 
   printed text including group labels.
 - The drawing area grows to hold every mark, so text placed far from the box (74107's truth
   table) is not cut off.
-- Text printed on several lines: put `\n` where the line breaks (`"Serial\ninput"`), in any
-  printed text including group labels.
-- The drawing area grows to hold every mark, so text placed far from the box (74107's truth
-  table) is not cut off.
 - `anchor` on a text mark: `start` (left-aligned), `middle` (default) or `end`.
 - `numberOnBend: true` on a bent pin: its number is printed on the turned part (8831).
 - `numberAt` on a pin: where along the line its number stands, 0 = at the box, 1 = at the far end (default 0.5).

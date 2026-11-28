@@ -144,8 +144,9 @@ Go over the whole page at 400 dpi in a grid of tiles, then zoom to 1200 dpi roun
 
 - [ ] Mark where each part, gate, circle, passive and label sits on the scanned page (a box on
       the source page, linked to the part). These boxes are the training data for a symbol
-      finder that will read new cards first (`docs/PLAN.md`); they cost little now and cannot
-      be recovered later. Until the window can draw them, note that the card still needs them.
+      finder (`models/README.md`); they cost little now and cannot be recovered later. They are
+      stored as `symbolBoxes` (`docs/FORMAT.md`): Accept on the Original view, or the MCP tools
+      `accept_find` and `set_symbol_box`.
 
 - [ ] Open the sheet in the app: Drawing (F5), Original (F6), PCB front (F7), PCB back (F8).
       Trace a few signals end to end. Look at the drawing: nothing on top of anything else.
@@ -167,4 +168,4 @@ Go over the whole page at 400 dpi in a grid of tiles, then zoom to 1200 dpi roun
 | `sheets/<machine>/<sheet>-<name>.rsx` | all of the above packed in one zip |
 | `docs/<sheet>-reading.md` | the register-level reading, every row read / inferred / open |
 | `catalog/chips/<type>.json` | a chip type not yet in the catalogue, from its datasheet |
-| `datasheets/<maker>/*.pdf` | the datasheet PDF, with its web link in the chip file |
+| (none) | the datasheet PDF is not stored in the repository: the chip file names the document, its pages and its web link |
