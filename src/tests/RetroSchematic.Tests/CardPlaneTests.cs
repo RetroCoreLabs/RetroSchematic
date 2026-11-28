@@ -42,7 +42,7 @@ namespace RetroSchematic.Tests
                 Assert.That(plane.InstanceFrames.ContainsKey(areas[a].Name), Is.True, areas[a].Name);
                 for (int p = 0; p < areas[a].Parts.Count; p++)
                 {
-                    if (!plane.Frames.ContainsKey(areas[a].Parts[p].Ref) && !plane.Frames.ContainsKey(areas[a].Name + "/" + areas[a].Parts[p].Ref))
+                    if (!plane.Frames.ContainsKey(areas[a].Name + "/" + areas[a].Parts[p].Ref))
                         missing.Add(areas[a].Name + "/" + areas[a].Parts[p].Ref);
                 }
             }
@@ -60,16 +60,14 @@ namespace RetroSchematic.Tests
             }
             Assert.That(overlaps, Is.Empty);
 
-            // each block's chips lie inside its own frame; a chip drawn in two blocks (14D on
-            // 3207) has its second frame under BLOCK/ref
+            // each block's chips lie inside its own frame; every frame on the plane is under
+            // BLOCK/ref, so a chip drawn in two blocks (14D on 3207) has one frame in each
             for (int a = 0; a < areas.Count; a++)
             {
                 PartFrame block = plane.InstanceFrames[areas[a].Name];
                 for (int p = 0; p < areas[a].Parts.Count; p++)
                 {
-                    if (!plane.Frames.TryGetValue(areas[a].Name + "/" + areas[a].Parts[p].Ref, out PartFrame chip)
-                        && !plane.Frames.TryGetValue(areas[a].Parts[p].Ref, out chip))
-                        continue;
+                    Assert.That(plane.Frames.TryGetValue(areas[a].Name + "/" + areas[a].Parts[p].Ref, out PartFrame chip), Is.True);
                     Assert.That(chip.X >= block.X && chip.Y >= block.Y && chip.X + chip.Width <= block.X + block.Width + 0.01
                         && chip.Y + chip.Height <= block.Y + block.Height + 0.01, Is.True, areas[a].Parts[p].Ref + " inside " + areas[a].Name);
                 }
@@ -112,7 +110,8 @@ namespace RetroSchematic.Tests
             PartFrame open = all.InstanceFrames["LO_FLOPPY"];
             PartFrame shut = folded.InstanceFrames["LO_FLOPPY"];
             Assert.That(shut.Width * shut.Height, Is.LessThan(open.Width * open.Height), "the folded box is smaller");
-            Assert.That(folded.Frames.ContainsKey("32E"), Is.False, "the hidden block's chips are not drawn");
+            Assert.That(all.Frames.ContainsKey("LO_FLOPPY/32E"), Is.True, "drawn while the block is shown");
+            Assert.That(folded.Frames.ContainsKey("LO_FLOPPY/32E"), Is.False, "the hidden block's chips are not drawn");
             Assert.That(shut.X, Is.EqualTo(open.X));
             Assert.That(shut.Y, Is.EqualTo(open.Y));
             List<string> names = new(all.InstanceFrames.Keys);
@@ -151,14 +150,92 @@ namespace RetroSchematic.Tests
 
             s.Select(CardPlane.SwitchOwner + "LO_FLOPPY");
             Assert.That(s.HiddenBlocks.Contains("LO_FLOPPY"), Is.True);
-            Assert.That(s.Drawing.Frames.ContainsKey("32E"), Is.False, "folded");
+            Assert.That(s.Drawing.Frames.ContainsKey("LO_FLOPPY/32E"), Is.False, "folded");
             Assert.That(s.Selected, Is.Empty, "a switch click picks nothing");
             s.Select(CardPlane.SwitchOwner + "LO_FLOPPY");
             Assert.That(s.HiddenBlocks, Is.Empty);
-            Assert.That(s.Drawing.Frames.ContainsKey("32E"), Is.True, "shown again");
+            Assert.That(s.Drawing.Frames.ContainsKey("LO_FLOPPY/32E"), Is.True, "shown again");
 
             s.SetWholeCard(false);
             Assert.That(s.Editor.ReadOnly, Is.False, "editing comes back as it was");
+        }
+
+        [Test]
+        public void APickOnThePlane_CarriesItsBlock_AndIsDescribedFromThatBlock()
+        {
+            // BUGS.md B10: a pick on the plane was part:14D with no block, and was described
+            // from the block open before the view was turned on
+            SheetSession s = new(Sheet3207, SymbolStyle.NorskData, Catalog);
+            Netlist root = s.Editor.Root;
+            List<string> with14D = new();
+            List<BlockDefinition> areas = CardPlane.Areas(root);
+            for (int a = 0; a < areas.Count; a++)
+            {
+                for (int p = 0; p < areas[a].Parts.Count; p++)
+                {
+                    if (areas[a].Parts[p].Ref == "14D")
+                        with14D.Add(areas[a].Name);
+                }
+            }
+            Assert.That(with14D.Count, Is.EqualTo(2), "14D is drawn in two blocks on card 3207");
+
+            // what each block's own page says of its 14D, read with the session on that block
+            string[] expected = new string[2];
+            for (int b = 0; b < 2; b++)
+            {
+                SheetSession own = new(Sheet3207, SymbolStyle.NorskData, Catalog);
+                List<string> path = CardPlane.PathTo(own.Editor.Root, with14D[b])!;
+                for (int k = 0; k < path.Count; k++)
+                    own.OpenInstance(path[k]);
+                own.Select("part:14D");
+                expected[b] = own.Describe();
+                Assert.That(expected[b], Does.StartWith("Part 14D"));
+            }
+            Assert.That(expected[0], Is.Not.EqualTo(expected[1]), "the two blocks use different pins of 14D");
+
+            s.SetWholeCard(true);
+            for (int b = 0; b < 2; b++)
+            {
+                string owner = "part:" + with14D[b] + "/14D";
+                bool drawn = false;
+                for (int i = 0; i < s.Drawing.Items.Count; i++)
+                    drawn |= s.Drawing.Items[i].Owner == owner;
+                Assert.That(drawn, Is.True, owner + " is an owner on the plane");
+                s.Select(owner);
+                Assert.That(s.Describe(), Is.EqualTo(expected[b]), owner);
+                Assert.That(s.PartInfoOf(with14D[b] + "/14D"), Is.Not.Null);
+
+                // the chip's gates in its own block light, those of the same chip in the other do not
+                int lit = 0, litOther = 0;
+                for (int i = 0; i < s.Drawing.Items.Count; i++)
+                {
+                    DrawItem it = s.Drawing.Items[i];
+                    if (!s.IsLit(it))
+                        continue;
+                    if (it.Owner.StartsWith("gate:" + with14D[b] + "/14D/", System.StringComparison.Ordinal))
+                        lit++;
+                    if (it.Owner.StartsWith("gate:" + with14D[1 - b] + "/14D/", System.StringComparison.Ordinal))
+                        litOther++;
+                }
+                Assert.That(lit, Is.GreaterThan(0), "the gates of " + owner);
+                Assert.That(litOther, Is.EqualTo(0), "not the gates of the other block's 14D");
+            }
+
+            // a pin pick finds its signal in the pin's own block, and the key carries the block
+            string pinOwner = "";
+            for (int i = 0; i < s.Drawing.Items.Count && pinOwner.Length == 0; i++)
+            {
+                string o = s.Drawing.Items[i].Owner;
+                if (o.StartsWith("pin:" + with14D[0] + "/14D.", System.StringComparison.Ordinal) && s.SignalAt(o).Length > 0)
+                    pinOwner = o;
+            }
+            Assert.That(pinOwner, Is.Not.Empty);
+            string key = s.SignalAt(pinOwner);
+            Assert.That(key, Does.StartWith(with14D[0] + "/"));
+            Assert.That(s.SignalInfoOf(key), Is.Not.Null);
+            s.Trace(key);
+            Assert.That(s.Traced, Is.EqualTo(key));
+            Assert.That(s.TracedPins(), Does.Contain(pinOwner.Substring(4)));
         }
 
         private static bool Overlap(PartFrame a, PartFrame b)

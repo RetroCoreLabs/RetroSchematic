@@ -352,44 +352,48 @@ namespace RetroSchematic.Render
         /// </param>
         public void Trace(string net)
         {
-            Net? n = net.Length == 0 ? null : Editor.FindNetByKey(net);
+            // on the whole-card plane the key carries its block (LO_SCSI/BD~00_0); every pin and
+            // owner traced then carries the same block, as the plane's steps do
+            SheetEditor ed = LevelOfName(net, out string local, out string prefix);
+            Netlist level = ed.Netlist;
+            Net? n = local.Length == 0 ? null : ed.FindNetByKey(local);
             _tracePins.Clear();
             _traceOwners.Clear();
             _place = -1;
-            Traced = n == null ? "" : SheetLayout.NetKey(n);
+            Traced = n == null ? "" : prefix + SheetLayout.NetKey(n);
             if (n != null)
             {
                 for (int i = 0; i < n.Pins.Count; i++)
                 {
                     string at = n.Pins[i].At;
-                    _tracePins.Add(at);
+                    _tracePins.Add(prefix + at);
                     string part = n.Pins[i].PartRef;
-                    _traceOwners.Add("part:" + part);
+                    _traceOwners.Add("part:" + prefix + part);
                     int pin = n.Pins[i].Pin;
-                    for (int g = 0; g < Netlist.Gates.Count; g++)
+                    for (int g = 0; g < level.Gates.Count; g++)
                     {
-                        Gate gate = Netlist.Gates[g];
+                        Gate gate = level.Gates[g];
                         if (gate.Part == part && (gate.Output == pin || gate.Inputs.Contains(pin)))
-                            _traceOwners.Add("gate:" + gate.Id);
+                            _traceOwners.Add("gate:" + prefix + gate.Id);
                     }
                 }
-                BusLine? onBus = Editor.BusOf(n);
+                BusLine? onBus = ed.BusOf(n);
                 if (onBus != null)
-                    _traceOwners.Add("bus:" + onBus.Name);
+                    _traceOwners.Add("bus:" + prefix + onBus.Name);
                 // the instance ports it goes through to the blocks below
-                for (int i = 0; Netlist.Instances != null && i < Netlist.Instances.Count; i++)
+                for (int i = 0; level.Instances != null && i < level.Instances.Count; i++)
                 {
-                    BlockInstance inst = Netlist.Instances[i];
+                    BlockInstance inst = level.Instances[i];
                     for (int c = 0; inst.Connections != null && c < inst.Connections.Count; c++)
                     {
                         List<SignalRef> nets = inst.Connections[c].Nets;
                         for (int k = 0; k < nets.Count; k++)
                         {
-                            if (NetlistReader.FindNet(Netlist.Nets, nets[k]) != n)
+                            if (NetlistReader.FindNet(level.Nets, nets[k]) != n)
                                 continue;
-                            _tracePins.Add(SheetLayout.PortEnd(inst.Name, inst.Connections[c].Port));
-                            _traceOwners.Add("inst:" + inst.Name);
-                            _traceOwners.Add("port:" + inst.Name + ":" + inst.Connections[c].Port);
+                            _tracePins.Add(prefix + SheetLayout.PortEnd(inst.Name, inst.Connections[c].Port));
+                            _traceOwners.Add("inst:" + prefix + inst.Name);
+                            _traceOwners.Add("port:" + prefix + inst.Name + ":" + inst.Connections[c].Port);
                         }
                     }
                 }
@@ -433,8 +437,9 @@ namespace RetroSchematic.Render
         /// </returns>
         public List<string> TracedLevels()
         {
-            Net? n = Traced.Length == 0 ? null : Editor.FindNetByKey(Traced);
-            return n == null ? new List<string>() : Hierarchy.Reach(Editor.Root, Editor.LevelPath, n);
+            SheetEditor ed = LevelOfName(Traced, out string local, out _);
+            Net? n = local.Length == 0 ? null : ed.FindNetByKey(local);
+            return n == null ? new List<string>() : Hierarchy.Reach(ed.Root, ed.LevelPath, n);
         }
 
         /// <summary>
@@ -446,11 +451,13 @@ namespace RetroSchematic.Render
         public List<string> TracedPins()
         {
             List<string> list = new();
-            Net? n = Traced.Length == 0 ? null : Editor.FindNetByKey(Traced);
+            // on the whole-card plane the pins carry the block, as the plane's pin points do
+            SheetEditor ed = LevelOfName(Traced, out string local, out string prefix);
+            Net? n = local.Length == 0 ? null : ed.FindNetByKey(local);
             if (n != null)
             {
                 for (int i = 0; i < n.Pins.Count; i++)
-                    list.Add(n.Pins[i].At);
+                    list.Add(prefix + n.Pins[i].At);
             }
             return list;
         }
@@ -636,18 +643,21 @@ namespace RetroSchematic.Render
             // a gate belongs to its part: "gate:11D/1" is lit when "part:11D" is picked
             if (Selected.StartsWith("part:", StringComparison.Ordinal) && item.Owner.StartsWith("gate:", StringComparison.Ordinal))
                 return OwnerStartsWithPart(item.Owner, 5, Selected.Substring(5), '/');
-            // a picked bus lights its members' wires and names
+            // a picked bus lights its members' wires and names; on the whole-card plane both
+            // names carry their block, so a step from another block never matches
             if (Selected.StartsWith("bus:", StringComparison.Ordinal) && item.Owner.StartsWith("net:", StringComparison.Ordinal))
             {
-                Net? member = Editor.FindNetByKey(item.Owner.Substring(4));
-                BusLine? bus = member == null ? null : Editor.BusOf(member);
-                return bus != null && bus.Name == Selected.Substring(4);
+                SheetEditor ed = LevelOf(item.Owner, out string local, out string prefix);
+                Net? member = ed.FindNetByKey(local.Substring(4));
+                BusLine? bus = member == null ? null : ed.BusOf(member);
+                return bus != null && Selected == "bus:" + prefix + bus.Name;
             }
             // a pin belongs to the picked signal when the signal joins it
             if (Selected.StartsWith("net:", StringComparison.Ordinal) && item.Owner.StartsWith("pin:", StringComparison.Ordinal))
             {
-                Net? net = Editor.NetOf(item.Owner.Substring(4));
-                return net != null && SheetLayout.NetKey(net) == Selected.Substring(4);
+                SheetEditor ed = LevelOf(item.Owner, out string local, out string prefix);
+                Net? net = ed.NetOf(local.Substring(4));
+                return net != null && Selected == "net:" + prefix + SheetLayout.NetKey(net);
             }
             return false;
         }
@@ -707,24 +717,26 @@ namespace RetroSchematic.Render
         /// </returns>
         public string Describe()
         {
-            if (Selected.StartsWith("part:", StringComparison.Ordinal))
-                return DescribePart(Selected.Substring(5));
-            if (Selected.StartsWith("gate:", StringComparison.Ordinal))
-                return DescribeGate(Selected.Substring(5));
-            if (Selected.StartsWith("net:", StringComparison.Ordinal))
+            // on the whole-card plane a pick carries its block: look it up in that block
+            SheetEditor ed = LevelOf(Selected, out string sel, out _);
+            if (sel.StartsWith("part:", StringComparison.Ordinal))
+                return DescribePart(ed, sel.Substring(5));
+            if (sel.StartsWith("gate:", StringComparison.Ordinal))
+                return DescribeGate(ed, sel.Substring(5));
+            if (sel.StartsWith("net:", StringComparison.Ordinal))
                 return DescribeNet(Selected.Substring(4));
-            if (Selected.StartsWith("pin:", StringComparison.Ordinal))
-                return DescribePin(Selected.Substring(4));
-            if (Selected.StartsWith("bus:", StringComparison.Ordinal))
-                return DescribeBus(Selected.Substring(4));
-            if (Selected.StartsWith("inst:", StringComparison.Ordinal))
-                return DescribeInstance(Selected.Substring(5));
-            if (Selected.StartsWith("conn:", StringComparison.Ordinal))
-                return DescribeConnector(Selected.Substring(5));
-            if (Selected.StartsWith("port:", StringComparison.Ordinal))
+            if (sel.StartsWith("pin:", StringComparison.Ordinal))
+                return DescribePin(ed, sel.Substring(4));
+            if (sel.StartsWith("bus:", StringComparison.Ordinal))
+                return DescribeBus(ed, sel.Substring(4));
+            if (sel.StartsWith("inst:", StringComparison.Ordinal))
+                return DescribeInstance(ed, sel.Substring(5));
+            if (sel.StartsWith("conn:", StringComparison.Ordinal))
+                return DescribeConnector(ed, sel.Substring(5));
+            if (sel.StartsWith("port:", StringComparison.Ordinal))
             {
-                int colon = Selected.IndexOf(':', 5);
-                return colon < 0 ? "" : DescribeInstance(Selected.Substring(5, colon - 5));
+                int colon = sel.IndexOf(':', 5);
+                return colon < 0 ? "" : DescribeInstance(ed, sel.Substring(5, colon - 5));
             }
             return "";
         }
@@ -738,7 +750,12 @@ namespace RetroSchematic.Render
         /// <returns>
         /// The facts, or null.
         /// </returns>
-        public PartInfo? PartInfoOf(string reference) => PartInfo.Of(Editor, reference, NameStyle);
+        public PartInfo? PartInfoOf(string reference)
+        {
+            // on the whole-card plane the reference carries its block (LO_SCSI/14D)
+            SheetEditor ed = LevelOfName(reference, out string local, out _);
+            return PartInfo.Of(ed, local, NameStyle);
+        }
 
         /// <summary>
         /// Everything known about a signal on the level shown: what the file says, what the bus
@@ -753,12 +770,15 @@ namespace RetroSchematic.Render
         /// </returns>
         public SignalInfo? SignalInfoOf(string key)
         {
-            Net? n = Editor.FindNetByKey(key);
+            // on the whole-card plane the key carries its block (LO_SCSI/BD~00_0)
+            SheetEditor ed = LevelOfName(key, out string local, out string prefix);
+            Net? n = ed.FindNetByKey(local);
             if (n == null)
                 return null;
-            SignalInfo info = SignalInfo.Of(Editor, n, NameStyle, BusSignals);
-            // the drawn pages it is on (a card with pages)
-            info.Pages.AddRange(PagesOfSignal(key));
+            SignalInfo info = SignalInfo.Of(ed, n, NameStyle, BusSignals);
+            // the drawn pages it is on (a card with pages); the plane has no pages
+            if (prefix.Length == 0)
+                info.Pages.AddRange(PagesOfSignal(key));
             return info;
         }
 
@@ -808,10 +828,11 @@ namespace RetroSchematic.Render
         public List<string> BusMembers(string name)
         {
             List<string> list = new();
-            BusLine? bus = Editor.FindBus(name);
+            SheetEditor ed = LevelOfName(name, out string local, out _);
+            BusLine? bus = ed.FindBus(local);
             for (int i = 0; bus != null && i < bus.Members.Count; i++)
             {
-                Net? n = SheetLayout.FindMember(Netlist, bus.Members[i]);
+                Net? n = SheetLayout.FindMember(ed.Netlist, bus.Members[i]);
                 list.Add(n == null ? bus.Members[i].Net + " (not on the sheet)" : NameOf(n));
             }
             return list;
@@ -848,6 +869,7 @@ namespace RetroSchematic.Render
 
         private void Relayout()
         {
+            ResetPlaneLevels();
             if (WholeCard)
             {
                 Drawing = CardPlane.Build(Editor.Root, Style, _options, HiddenBlocks);
@@ -869,10 +891,10 @@ namespace RetroSchematic.Render
                 Select("");
         }
 
-        private string DescribePart(string reference)
+        private string DescribePart(SheetEditor ed, string reference)
         {
             StringBuilder sb = new();
-            Part? p = Editor.FindPart(reference);
+            Part? p = ed.FindPart(reference);
             if (p == null)
                 return "";
             sb.Append("Part ").Append(p.Ref).Append(": ").Append(p.Type).Append('\n');
@@ -900,22 +922,22 @@ namespace RetroSchematic.Render
             if (chip != null)
             {
                 for (int i = 0; i < chip.Pins.Count; i++)
-                    AppendPinLine(sb, p.Ref, chip.Pins[i].Number, SignalNames.PinLine(chip.Pins[i], _options.NameStyle));
+                    AppendPinLine(ed, sb, p.Ref, chip.Pins[i].Number, SignalNames.PinLine(chip.Pins[i], _options.NameStyle));
             }
             else
             {
                 // every pin of the part that is on a signal, in number order
-                List<int> pins = SheetLayout.PinsOnSignals(Netlist, p.Ref);
+                List<int> pins = SheetLayout.PinsOnSignals(ed.Netlist, p.Ref);
                 for (int i = 0; i < pins.Count; i++)
-                    AppendPinLine(sb, p.Ref, pins[i], "");
+                    AppendPinLine(ed, sb, p.Ref, pins[i], "");
             }
             return sb.ToString();
         }
 
-        private void AppendPinLine(StringBuilder sb, string reference, int pin, string name)
+        private void AppendPinLine(SheetEditor ed, StringBuilder sb, string reference, int pin, string name)
         {
             string at = reference + "." + pin.ToString(CultureInfo.InvariantCulture);
-            Net? net = Editor.NetOf(at);
+            Net? net = ed.NetOf(at);
             sb.Append("  ").Append(pin.ToString(CultureInfo.InvariantCulture).PadLeft(2));
             if (name.Length > 0)
                 sb.Append(' ').Append(name.PadRight(5));
@@ -938,12 +960,12 @@ namespace RetroSchematic.Render
             sb.Append('\n');
         }
 
-        private string DescribeGate(string id)
+        private static string DescribeGate(SheetEditor ed, string id)
         {
             StringBuilder sb = new();
-            for (int i = 0; i < Netlist.Gates.Count; i++)
+            for (int i = 0; i < ed.Netlist.Gates.Count; i++)
             {
-                Gate g = Netlist.Gates[i];
+                Gate g = ed.Netlist.Gates[i];
                 if (g.Id != id)
                     continue;
                 sb.Append("Gate ").Append(g.Id).Append(": ").Append(g.Kind.ToString().ToUpperInvariant()).Append('\n');
@@ -964,10 +986,10 @@ namespace RetroSchematic.Render
             return info == null ? "" : info.Details();
         }
 
-        private string DescribeInstance(string name)
+        private static string DescribeInstance(SheetEditor ed, string name)
         {
-            BlockInstance? inst = Hierarchy.FindInstance(Netlist.Instances, name);
-            BlockDefinition? b = inst == null ? null : Hierarchy.FindBlock(Editor.Root, inst.Block);
+            BlockInstance? inst = Hierarchy.FindInstance(ed.Netlist.Instances, name);
+            BlockDefinition? b = inst == null ? null : Hierarchy.FindBlock(ed.Root, inst.Block);
             if (inst == null || b == null)
                 return "";
             StringBuilder sb = new();
@@ -985,13 +1007,13 @@ namespace RetroSchematic.Render
             return sb.ToString();
         }
 
-        private string DescribePin(string at)
+        private string DescribePin(SheetEditor ed, string at)
         {
             int dot = at.LastIndexOf('.');
             if (dot <= 0)
                 return "";
             string reference = at.Substring(0, dot);
-            Part? part = Editor.FindPart(reference);
+            Part? part = ed.FindPart(reference);
             if (part == null && !ConnectorPins.IsConnector(reference))
                 return "";
             StringBuilder sb = new();
@@ -1022,7 +1044,7 @@ namespace RetroSchematic.Render
                 }
             }
             sb.Append('\n');
-            Net? net = Editor.NetOf(at);
+            Net? net = ed.NetOf(at);
             if (net == null)
                 sb.Append("Signal: none\n");
             else
@@ -1036,20 +1058,21 @@ namespace RetroSchematic.Render
                         sb.Append("Note: ").Append(r.Note).Append('\n');
                 }
                 // and everything about the signal the pin is on
-                sb.Append('\n').Append(SignalInfo.Of(Editor, net, NameStyle, BusSignals).Details());
+                sb.Append('\n').Append(SignalInfo.Of(ed, net, NameStyle, BusSignals).Details());
             }
             return sb.ToString();
         }
 
-        private string DescribeBus(string name)
+        private string DescribeBus(SheetEditor ed, string name)
         {
-            BusLine? bus = Editor.FindBus(name);
+            BusLine? bus = ed.FindBus(name);
             if (bus == null)
                 return "";
             StringBuilder sb = new();
             sb.Append("Bus ").Append(bus.Name).Append(" (drawing only: it does not change what is connected)\n");
             sb.Append("Signals:\n");
-            List<string> members = BusMembers(name);
+            // BusMembers finds the block again from the pick as it is on the plane
+            List<string> members = BusMembers(Selected.Substring(4));
             for (int i = 0; i < members.Count; i++)
                 sb.Append("  ").Append(members[i]).Append('\n');
             for (int i = 0; i < Drawing.BusProblems.Count; i++)

@@ -175,11 +175,12 @@ namespace RetroSchematic.Model
     public static class BusUse
     {
         /// <summary>
-        /// Every backplane signal of every card in the library: the sheet files (.rsc) under the
-        /// library folder, and the open sheet as it is in memory (unsaved edits included) in place
+        /// Every backplane signal of every card in the library: the sheet files (.rsc and .rsx)
+        /// under the library folder, and the open sheet as it is in memory (unsaved edits included) in place
         /// of its file. A sheet with no machine bus is left out. When one card is in several
-        /// files (2A50 with and without blocks), the file with the shortest name is used and the
-        /// note says so; a file that cannot be read is named in the note.
+        /// files (2A50 with and without blocks, or one card as both .rsc and .rsx), the file with
+        /// the shortest name is used (the first in name order on a tie, so .rsc before .rsx) and
+        /// the note says so; a file that cannot be read is named in the note.
         /// </summary>
         /// <param name="libraryFolder">
         /// The library folder (see <see cref="CardLibrary.FolderBeside"/>), or null.
@@ -207,16 +208,20 @@ namespace RetroSchematic.Model
             Dictionary<string, (string File, Netlist Sheet)> cards = new(StringComparer.Ordinal);
             if (libraryFolder != null && Directory.Exists(libraryFolder))
             {
-                string[] files = Directory.GetFiles(libraryFolder, "*" + SheetFile.TextEnding, SearchOption.AllDirectories);
+                // both kinds of sheet file, as the card library reads them (.rsc text, .rsx zip);
+                // a card kept in both is counted once, by its sheet number, below
+                string[] files = Directory.GetFiles(libraryFolder, "*.*", SearchOption.AllDirectories);
                 Array.Sort(files, StringComparer.Ordinal);
                 for (int i = 0; i < files.Length; i++)
                 {
+                    if (!files[i].EndsWith(SheetFile.TextEnding, StringComparison.OrdinalIgnoreCase) && !SheetFile.IsZipPath(files[i]))
+                        continue;
                     Netlist n;
                     try
                     {
                         n = NetlistReader.ReadFile(files[i]);
                     }
-                    catch (Exception e) when (e is NetlistException or IOException or System.Text.Json.JsonException)
+                    catch (Exception e) when (e is NetlistException or IOException or System.Text.Json.JsonException or InvalidDataException)
                     {
                         note.Append(Path.GetFileName(files[i])).Append(" not read: ").Append(e.Message).Append(". ");
                         continue;

@@ -2,17 +2,13 @@
 
 Outstanding work only. Finished items are deleted.
 
-**Next:** fix the review's open bugs that need no decision (BUGS.md B10, B13, B15, chip boxes on
-the photos for chips inside blocks), then whole-card view step 2.
+**Next:** whole-card view step 2.
 
 ## Full review: what is left (review done 2026-11-28)
 
 - Documents about the drawings, not checked line by line against the scans: 2A50-reading.md,
   2A50-interrupts.md, 2A50-catalogue-map.md, 2A50-passives-and-pins.md, 3207-reading.md,
   BUS-SIGNALS.md, LIBRARY-INVENTORY.md. Their file names, tool names and class names were checked.
-- `src/eng/check-docs.json` waives files this repository does not have (`templates/*`,
-  `standards/README-TEMPLATE.md`, `AGENTS.md`): remove those entries.
-- The board photo overlay draws boxes only for top-level chips, so card 3207 shows none.
 
 ## Whole-card view and moving things by hand (decided 2026-11-28)
 

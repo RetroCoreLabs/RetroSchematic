@@ -88,25 +88,31 @@ namespace RetroSchematic.Render
                 return owner.Substring(4);
             if (owner.StartsWith(SheetLayout.OffPageOwner, StringComparison.Ordinal))
                 return owner.Substring(SheetLayout.OffPageOwner.Length);
-            if (owner.StartsWith("pin:", StringComparison.Ordinal))
+            // on the whole-card plane the owner carries its block, and so does the key given back
+            SheetEditor ed = LevelOf(owner, out string local, out string prefix);
+            string key = "";
+            if (local.StartsWith("pin:", StringComparison.Ordinal))
             {
-                string at = owner.Substring(4);
+                string at = local.Substring(4);
                 int colon = at.IndexOf(':');
                 if (colon < 0)
                 {
-                    Net? n = Editor.NetOf(at);
-                    return n == null ? "" : SheetLayout.NetKey(n);
+                    Net? n = ed.NetOf(at);
+                    key = n == null ? "" : SheetLayout.NetKey(n);
                 }
-                // an instance's port end: U1:PORT.0 (a dot before the colon is not the pin's)
-                int dot = at.LastIndexOf('.');
-                return PortSignal(at.Substring(0, colon), at.Substring(colon + 1, (dot < colon ? at.Length : dot) - colon - 1));
+                else
+                {
+                    // an instance's port end: U1:PORT.0 (a dot before the colon is not the pin's)
+                    int dot = at.LastIndexOf('.');
+                    key = PortSignal(ed.Netlist, at.Substring(0, colon), at.Substring(colon + 1, (dot < colon ? at.Length : dot) - colon - 1));
+                }
             }
-            if (owner.StartsWith("port:", StringComparison.Ordinal))
+            else if (local.StartsWith("port:", StringComparison.Ordinal))
             {
-                int colon = owner.IndexOf(':', 5);
-                return colon < 0 ? "" : PortSignal(owner.Substring(5, colon - 5), owner.Substring(colon + 1));
+                int colon = local.IndexOf(':', 5);
+                key = colon < 0 ? "" : PortSignal(ed.Netlist, local.Substring(5, colon - 5), local.Substring(colon + 1));
             }
-            return "";
+            return key.Length == 0 ? "" : prefix + key;
         }
 
         /// <summary>
@@ -157,10 +163,12 @@ namespace RetroSchematic.Render
             List<DrawPoint> points = new();
             if (owner.StartsWith("net:", StringComparison.Ordinal))
             {
-                Net? n = Editor.FindNetByKey(owner.Substring(4));
+                // on the whole-card plane the signal and its pin points carry the block
+                SheetEditor ed = LevelOf(owner, out string local, out string prefix);
+                Net? n = ed.FindNetByKey(local.Substring(4));
                 for (int i = 0; n != null && i < n.Pins.Count; i++)
                 {
-                    if (Drawing.Pins.TryGetValue(n.Pins[i].At, out DrawPoint p))
+                    if (Drawing.Pins.TryGetValue(prefix + n.Pins[i].At, out DrawPoint p))
                         points.Add(p);
                 }
                 if (Traced == owner.Substring(4))
@@ -351,15 +359,15 @@ namespace RetroSchematic.Render
         /// The signal an instance's single port is connected to on this level, as its key, or
         /// empty (also for a bus port: it carries many signals).
         /// </summary>
-        private string PortSignal(string instance, string port)
+        private static string PortSignal(Netlist level, string instance, string port)
         {
-            BlockInstance? inst = Hierarchy.FindInstance(Netlist.Instances, instance);
+            BlockInstance? inst = Hierarchy.FindInstance(level.Instances, instance);
             for (int c = 0; inst?.Connections != null && c < inst.Connections.Count; c++)
             {
                 PortConnection pc = inst.Connections[c];
                 if (pc.Port != port || pc.Nets.Count != 1)
                     continue;
-                Net? n = NetlistReader.FindNet(Netlist.Nets, pc.Nets[0]);
+                Net? n = NetlistReader.FindNet(level.Nets, pc.Nets[0]);
                 return n == null ? "" : SheetLayout.NetKey(n);
             }
             return "";

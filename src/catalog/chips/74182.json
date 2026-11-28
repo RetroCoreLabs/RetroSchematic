@@ -125,27 +125,27 @@
   "functions": [
     {
       "output": "12",
-      "formula": "Cn+x = G0 OR (P0 AND Cn)",
+      "formula": "Cn+x = NOT /G0 OR (NOT /P0 AND Cn)",
       "text": "Datasheet equation, with G0 = NOT G0', P0 = NOT P0'. Function table: high when G0' low, or P0' low and Cn high; low otherwise."
     },
     {
       "output": "11",
-      "formula": "Cn+y = G1 OR (P1 AND G0) OR (P1 AND P0 AND Cn)",
+      "formula": "Cn+y = NOT /G1 OR (NOT /P1 AND NOT /G0) OR (NOT /P1 AND NOT /P0 AND Cn)",
       "text": "Datasheet equation (G = NOT G', P = NOT P')."
     },
     {
       "output": "9",
-      "formula": "Cn+z = G2 OR (P2 AND G1) OR (P2 AND P1 AND G0) OR (P2 AND P1 AND P0 AND Cn)",
+      "formula": "Cn+z = NOT /G2 OR (NOT /P2 AND NOT /G1) OR (NOT /P2 AND NOT /P1 AND NOT /G0) OR (NOT /P2 AND NOT /P1 AND NOT /P0 AND Cn)",
       "text": "Datasheet equation (G = NOT G', P = NOT P')."
     },
     {
       "output": "10",
-      "formula": "/G = NOT (G3 OR (P3 AND G2) OR (P3 AND P2 AND G1) OR (P3 AND P2 AND P1 AND G0))",
+      "formula": "/G = NOT (NOT /G3 OR (NOT /P3 AND NOT /G2) OR (NOT /P3 AND NOT /P2 AND NOT /G1) OR (NOT /P3 AND NOT /P2 AND NOT /P1 AND NOT /G0))",
       "text": "Datasheet: G' = (G3 + P3G2 + P3P2G1 + P3P2P1G0)'. Low when the group generates a carry."
     },
     {
       "output": "7",
-      "formula": "/P = NOT (P3 AND P2 AND P1 AND P0)",
+      "formula": "/P = NOT (NOT /P3 AND NOT /P2 AND NOT /P1 AND NOT /P0)",
       "text": "Low only when P3', P2', P1', P0' are all low."
     }
   ],

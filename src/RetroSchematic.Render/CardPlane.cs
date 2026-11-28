@@ -21,6 +21,13 @@ namespace RetroSchematic.Render
     ///  - a hidden block folds into a small box that keeps its port names, so nothing moves.
     /// Not done yet: wires between the frames (each block still names its port signals at its
     /// edge), and a stored offset per block (the frames are packed in a fixed order).
+    /// <para>
+    /// Every name a block brings onto the plane carries that block: an owner <c>part:14D</c>
+    /// inside block LO_SCSI becomes <c>part:LO_SCSI/14D</c>, a pin key <c>14D.3</c> becomes
+    /// <c>LO_SCSI/14D.3</c>, and so on for gates, signals, buses, instances, ports and
+    /// connectors. So a pick tells which block it came from, and a chip used in two blocks
+    /// (14D on card 3207) is two different picks. <see cref="Qualify"/> makes such a name.
+    /// </para>
     /// </remarks>
     public static class CardPlane
     {
@@ -67,6 +74,48 @@ namespace RetroSchematic.Render
             HashSet<string> seen = new(StringComparer.Ordinal);
             Walk(root, root.Instances, found, seen);
             return found;
+        }
+
+        /// <summary>
+        /// An owner name from a block's own drawing as it is on the plane: the block's name and a
+        /// slash go after the kind (<c>part:14D</c> in LO_SCSI gives <c>part:LO_SCSI/14D</c>).
+        /// An empty owner stays empty.
+        /// </summary>
+        /// <param name="block">
+        /// The block the drawing step comes from.
+        /// </param>
+        /// <param name="owner">
+        /// The owner name in the block's own drawing.
+        /// </param>
+        /// <returns>
+        /// The owner name on the plane.
+        /// </returns>
+        public static string Qualify(string block, string owner)
+        {
+            int colon = owner.IndexOf(':');
+            if (owner.Length == 0 || colon < 0)
+                return owner;
+            return string.Concat(owner.AsSpan(0, colon + 1), block, "/", owner.AsSpan(colon + 1));
+        }
+
+        /// <summary>
+        /// The instance names from the top level down to a block, along the same way
+        /// <see cref="Areas"/> first reaches it (depth first, in instance order).
+        /// </summary>
+        /// <param name="root">
+        /// The whole card.
+        /// </param>
+        /// <param name="block">
+        /// The block's name.
+        /// </param>
+        /// <returns>
+        /// The instance names, or null when no instance reaches the block.
+        /// </returns>
+        public static List<string>? PathTo(Netlist root, string block)
+        {
+            List<string> path = new();
+            HashSet<string> seen = new(StringComparer.Ordinal);
+            return Find(root, root.Instances, block, path, seen) ? path : null;
         }
 
         /// <summary>
@@ -187,6 +236,24 @@ namespace RetroSchematic.Render
             }
         }
 
+        // the same walk as Walk, keeping the instance names on the way down to the block
+        private static bool Find(Netlist root, List<BlockInstance>? instances, string block, List<string> path, HashSet<string> seen)
+        {
+            if (instances == null)
+                return false;
+            for (int i = 0; i < instances.Count; i++)
+            {
+                BlockDefinition? b = Hierarchy.FindBlock(root, instances[i].Block);
+                if (b == null || !seen.Add(b.Name))
+                    continue;
+                path.Add(instances[i].Name);
+                if (b.Name == block || Find(root, b.Instances, block, path, seen))
+                    return true;
+                path.RemoveAt(path.Count - 1);
+            }
+            return false;
+        }
+
         // the on/off switch in a frame's corner: a box with a tick (shown) or a dash (hidden);
         // the mark is a text so a click anywhere on it finds the switch before the header
         private static void AddSwitch(SchematicDrawing plane, string block, double left, double top, bool shown)
@@ -221,8 +288,8 @@ namespace RetroSchematic.Render
         }
 
         // one block's drawing moved by (dx, dy): its steps (without its own title line), its pin
-        // points and its frames. A key already on the plane (a chip whose gates are drawn in two
-        // blocks, such as 14D on card 3207) is stored a second time as BLOCK/key.
+        // points and its frames. Every owner and every key gets the block's name (BLOCK/key), so
+        // a chip whose gates are drawn in two blocks (14D on card 3207) is two things here.
         private static void AddShifted(SchematicDrawing plane, SchematicDrawing d, string block, double dx, double dy)
         {
             for (int i = 0; i < d.Items.Count; i++)
@@ -231,6 +298,7 @@ namespace RetroSchematic.Render
                 if (it.Role == DrawRole.Title)
                     continue;
                 DrawItem c = it.Clone();
+                c.Owner = Qualify(block, c.Owner);
                 c.X1 += dx;
                 c.Y1 += dy;
                 // a line's second point is a point; a rectangle's is its size, a circle's its radius
@@ -257,21 +325,15 @@ namespace RetroSchematic.Render
             // dictionaries with string keys have no index to walk, so foreach is used here
             foreach (KeyValuePair<string, DrawPoint> p in d.Pins)
             {
-                DrawPoint at = new(p.Value.X + dx, p.Value.Y + dy);
-                if (!plane.Pins.TryAdd(p.Key, at))
-                    plane.Pins[block + "/" + p.Key] = at;
+                plane.Pins[block + "/" + p.Key] = new DrawPoint(p.Value.X + dx, p.Value.Y + dy);
             }
             foreach (KeyValuePair<string, PartFrame> f in d.Frames)
             {
-                PartFrame at = new(f.Value.X + dx, f.Value.Y + dy, f.Value.Width, f.Value.Height);
-                if (!plane.Frames.TryAdd(f.Key, at))
-                    plane.Frames[block + "/" + f.Key] = at;
+                plane.Frames[block + "/" + f.Key] = new PartFrame(f.Value.X + dx, f.Value.Y + dy, f.Value.Width, f.Value.Height);
             }
             foreach (KeyValuePair<string, PartFrame> f in d.ConnectorFrames)
             {
-                PartFrame at = new(f.Value.X + dx, f.Value.Y + dy, f.Value.Width, f.Value.Height);
-                if (!plane.ConnectorFrames.TryAdd(f.Key, at))
-                    plane.ConnectorFrames[block + "/" + f.Key] = at;
+                plane.ConnectorFrames[block + "/" + f.Key] = new PartFrame(f.Value.X + dx, f.Value.Y + dy, f.Value.Width, f.Value.Height);
             }
         }
     }

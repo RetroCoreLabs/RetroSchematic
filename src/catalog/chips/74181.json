@@ -193,7 +193,7 @@
     },
     {
       "output": "14",
-      "formula": "A=B = F0 AND F1 AND F2 AND F3",
+      "formula": "A=B = /F0 AND /F1 AND /F2 AND /F3",
       "text": "Decoded from the function outputs (an AND of the four F lines in the block diagram); goes high (off) when all F outputs are high, i.e. A = B when the ALU is in subtract mode with Cn = H."
     }
   ],

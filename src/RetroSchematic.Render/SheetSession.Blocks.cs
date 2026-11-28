@@ -167,8 +167,10 @@ namespace RetroSchematic.Render
                 return owner;
             if (owner.StartsWith("gate:", StringComparison.Ordinal))
             {
-                int slash = owner.IndexOf('/', 5);
-                return "part:" + (slash < 0 ? owner.Substring(5) : owner.Substring(5, slash - 5));
+                // the gate number is after the last slash: on the whole-card plane the id also
+                // carries its block in front (gate:LO_SCSI/14D/1 is part:LO_SCSI/14D)
+                int slash = owner.LastIndexOf('/');
+                return "part:" + (slash < 5 ? owner.Substring(5) : owner.Substring(5, slash - 5));
             }
             if (owner.StartsWith("port:", StringComparison.Ordinal))
             {

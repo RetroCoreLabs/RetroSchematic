@@ -144,6 +144,41 @@ namespace RetroSchematic.Tests
         }
 
         [Test]
+        public void Overlay_DrawsTheChipsInsideBlocks_OneBoxPerChip()
+        {
+            // card 3207 keeps every chip in a block; the overlay drew only top-level chips, so
+            // it showed none. Its board type has no column grid yet, so the 2A50 grid and rows
+            // stand in here: the test is about which chips get a box, not where.
+            Netlist n = NetlistReader.ReadFile(CardReadingsTests.Sheet3207);
+            Assert.That(n.Parts.Count, Is.EqualTo(0), "no chips at the top level");
+            n.Pcb = NetlistReader.ReadFile(Sheet2A50).Pcb;
+            GridPoint[] c = { new(0, 0), new(1560, 0), new(1560, 1490), new(0, 1490) };
+            List<PcbBox> boxes = PcbOverlay.Build(n, Nord10(), c, false);
+            Assert.That(boxes.Count, Is.GreaterThan(0));
+            HashSet<string> refs = new();
+            int box14D = 0;
+            for (int i = 0; i < boxes.Count; i++)
+            {
+                Assert.That(refs.Add(boxes[i].Ref), Is.True, boxes[i].Ref + " has two boxes");
+                if (boxes[i].Ref == "14D")
+                    box14D++;
+            }
+            Assert.That(box14D, Is.EqualTo(1), "14D is drawn in two blocks but is one chip");
+            // every chip ref of every block that has a cell on this grid gets its box
+            HashSet<string> expected = new();
+            for (int b = 0; b < n.Blocks!.Count; b++)
+            {
+                for (int i = 0; i < n.Blocks[b].Parts.Count; i++)
+                {
+                    string r = n.Blocks[b].Parts[i].Ref;
+                    if (PcbGrid.Area(Nord10(), n.Pcb, r, out _, out _))
+                        expected.Add(r);
+                }
+            }
+            Assert.That(refs, Is.EquivalentTo(expected));
+        }
+
+        [Test]
         public void FindOutline_FindsTheBoardOnALightBackground_OrGivesUp()
         {
             // a 300 x 200 grey-white picture with a dark green board of 156 x 149 units at 40,20

@@ -206,7 +206,7 @@ in the block tick list of the window, or in the saved hidden-block names.
 **What a fix needs.** A frame for the top level (its name, whether it can be folded, where it
 sits in the tick list). That is a choice about how the view looks and is left to the owner.
 
-## B10 - picking a chip on the whole-card plane describes it from the current block (opened 2026-11-28)
+## B10 - picking a chip on the whole-card plane describes it from the current block (fixed 2026-11-29)
 
 **What happens.** On the whole-card plane, a click on a chip in another block picks
 `part:REF`, but the Details text (`SheetSession.Describe`), search and tracing all look in the
@@ -222,14 +222,32 @@ not given the block they came from, and the session's look-ups have no block to 
 `part:BLOCK/REF`), and look-ups in `SheetSession` that read the block from the owner. It
 changes the owner names the window and its tests use, so it is left to the owner.
 
+**Fix, 2026-11-29.** Every name a block brings onto the plane now carries the block:
+`CardPlane.AddShifted` gives each step's owner the block after its kind (`part:LO_SCSI/14D`,
+`gate:LO_SCSI/14D/1`, `pin:LO_SCSI/14D.3`, `net:LO_SCSI/KEY` and so on, `CardPlane.Qualify`),
+and every pin, chip frame and connector frame key is `BLOCK/key` (before, only a key already
+taken got the block). In the session, `LevelOf` and `LevelOfName` (SheetSession.WholeCard.cs)
+take the block off a name and give a read-only editor walked down to that block
+(`CardPlane.PathTo`); `Describe`, `IsLit`, `PartInfoOf`, `SignalAt`, `SignalInfoOf`,
+`BusMembers`, `Trace`, `TracedPins`, `TracedLevels`, `AreaOf` and the Details lists
+(`SignalList.Of`) look the name up there. Off the plane nothing changes: the owners are as
+before and the session's own editor is used. `SheetSession.WholeOf` now cuts a gate id at the
+last slash, so `gate:LO_SCSI/14D/1` belongs to `part:LO_SCSI/14D`. The test
+`CardPlaneTests.APickOnThePlane_CarriesItsBlock_AndIsDescribedFromThatBlock` picks both 14D
+chips of card 3207 on the plane and checks each is described as on its own block's page, that
+only its own gates light, and that a pin's signal and its trace carry the block. Not changed:
+`Search` on the plane still looks in the block that was open (the search box is for one level).
+
 ## B11 - a gate's chip is read from its id, which the reader does not check (opened 2026-11-28)
 
 **What happens.** A click on a gate picks `gate:ID`. `SheetSession.WholeOf` (Ctrl-click
 groups, the edit tool, the window) and `SheetSession.PageOfOwner` (which page a gate is on)
-take the chip from the id, the text before the slash: `11D/1` is chip `11D`. A gate whose id
+take the chip from the id, the text before the last slash: `11D/1` is chip `11D`. A gate whose id
 does not start with its chip and a slash (FORMAT.md only gives `11D/1` as an example) is
 taken for a chip of that whole id, or of the wrong one, so the group pick and the page are
-wrong. The two also cut differently: `WholeOf` at the first slash, `PageOfOwner` at the last.
+wrong. (Until 2026-11-29 the two also cut differently: `WholeOf` at the first slash,
+`PageOfOwner` at the last. Both cut at the last now, since a gate on the whole-card plane is
+`gate:BLOCK/PART/n`, B10.)
 
 **Cause.** The gate's own `part` field is the truth, but the owner name carries only the id,
 and `WholeOf` is static with no sheet to look the gate up in. `NetlistReader` accepts any id.
@@ -265,7 +283,7 @@ card 3207), so an edit inside one block cannot tell which entry is its own.
 carry the setting along (rename the lever's signal, follow a renamed switch block). Which part
 an entry means, when two blocks share the reference, is a format question for the owner.
 
-## B13 - bus use leaves out the cards kept as .rsx (opened 2026-11-28)
+## B13 - bus use leaves out the cards kept as .rsx (fixed 2026-11-29)
 
 **What happens.** The bus use report (`BusUse.OfLibrary`, used by the Bus use window and the MCP
 tools `bus_use` and `bus_use_report`) reads only the `.rsc` files of the sheets folder. A card
@@ -278,6 +296,14 @@ cards can differ.
 **What a fix needs.** Read `.rsx` files too, and decide which file wins when a card is there as
 both (the report keeps one file per sheet number today). The code is in the Model project, which
 was not part of this review, so it is left to the owner.
+
+**Fix, 2026-11-29.** `OfLibrary` reads every `.rsc` and `.rsx` file, picked the same way as
+`CardLibrary.Scan` (a zip that cannot be read is named in the note, as any other file). A card is
+still kept once, by its sheet number: the file with the shorter name wins, and on a tie the first
+in name order, so `X.rsc` is used before `X.rsx`; the note says which. The test
+`SharedHelperTests.BusUse_ReadsCardsKeptAsRsx_AndCountsACardInBothKindsOnce` builds a folder with
+2A50 only as `.rsx` and 3207 as both, and checks both cards are reported, 3207 once, from its
+`.rsc`.
 
 ## B14 - the Board window does not follow changes made in the main window (opened 2026-11-28)
 
@@ -295,7 +321,7 @@ its rows again, and edit mode gets an event of its own. Building the rows again 
 was typed and not saved yet, so when to do it is left to the owner. Since this review the window is
 at least closed when another sheet is opened, so it can no longer change a sheet not shown.
 
-## B15 - formula texts name active-low pins without the slash (opened 2026-11-28)
+## B15 - formula texts name active-low pins without the slash (fixed 2026-11-29)
 
 **What happens.** In the `functions` list of two chip files, a formula names an active-low pin by
 its bare name, so the formula reader refuses it ("not a pin name of the chip"):
@@ -317,3 +343,19 @@ numbers exactly.
 against the 74181 and 74182 data sheets at the same time: with active-low inputs the plain AND/OR
 in the text may be the wrong polarity, so only adding the slash is not enough. Then the test's
 two numbers are measured again and set.
+
+**Fix, 2026-11-29.** Checked against the TI pages the chip files already cite (The TTL Data Book,
+2nd ed. 1976, bitsavers `07.pdf`). A formula names pin levels (`/X` is the pin as it is on the
+wire, as in the 25LS2521 `/EOUT` formula), so:
+- **74181 A=B** (block diagram, 7-280, PDF page 279): pin 14 is a 4-input AND of the four F
+  output pins (9, 10, 11, 13). The text is now `A=B = /F0 AND /F1 AND /F2 AND /F3`: the same
+  gate, only the pin names change.
+- **74182** (7-282, PDF page 281): the inputs G0'..G3' and P0'..P3' are active low, Cn and
+  Cn+x/y/z active high, G' and P' active low. The data sheet's equations use the true-sense G and
+  P (G0 = NOT G0'), so each G and P in the text is now `NOT /Gn` or `NOT /Pn`, for example
+  `Cn+x = NOT /G0 OR (NOT /P0 AND Cn)`, and
+  `/P = NOT (NOT /P3 AND NOT /P2 AND NOT /P1 AND NOT /P0)`. Checked against the function tables
+  on the same page: G' is low when G3' is low, or P3' and G2' are low, and so on; P' is low only
+  when P0'..P3' are all low.
+`ChipFormulaTests` now counts 258 formulas read and 273 refused (was 252 and 279): the six
+texts above are read now, and nothing else changed.

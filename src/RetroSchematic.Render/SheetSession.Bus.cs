@@ -77,13 +77,16 @@ namespace RetroSchematic.Render
         /// The side-panel text for a connector box: its name, the catalogue entry the sheet
         /// names for it, and its pins with their signals.
         /// </summary>
+        /// <param name="ed">
+        /// The editor of the level the connector is on (a block's, on the whole-card plane).
+        /// </param>
         /// <param name="reference">
         /// The connector, such as P or P.A.
         /// </param>
         /// <returns>
         /// The text.
         /// </returns>
-        private string DescribeConnector(string reference)
+        private string DescribeConnector(SheetEditor ed, string reference)
         {
             System.Text.StringBuilder sb = new();
             sb.Append(ConnectorPins.Name(reference, Bus)).Append('\n');
@@ -97,9 +100,9 @@ namespace RetroSchematic.Render
                 if (!string.IsNullOrEmpty(uses[i].Note))
                     sb.Append("Note: ").Append(uses[i].Note).Append('\n');
             }
-            for (int i = 0; i < Netlist.Nets.Count; i++)
+            for (int i = 0; i < ed.Netlist.Nets.Count; i++)
             {
-                Net n = Netlist.Nets[i];
+                Net n = ed.Netlist.Nets[i];
                 for (int j = 0; j < n.Pins.Count; j++)
                 {
                     if (n.Pins[j].PartRef == reference)

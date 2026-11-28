@@ -4,6 +4,7 @@
 // RetroCore Labs — https://github.com/RetroCoreLabs
 //
 
+using System;
 using System.Collections.Generic;
 using RetroSchematic.Model;
 
@@ -62,7 +63,8 @@ namespace RetroSchematic.Render
     public static class PcbOverlay
     {
         /// <summary>
-        /// Every chip and switch block of the sheet that has an area, as boxes in the photo.
+        /// Every chip and switch block of the sheet that has an area, as boxes in the photo: the
+        /// chips at the top level and those inside blocks, one box per chip ref.
         /// </summary>
         /// <param name="root">
         /// The sheet (its top level).
@@ -82,20 +84,32 @@ namespace RetroSchematic.Render
         public static List<PcbBox> Build(Netlist root, BoardTemplate template, IReadOnlyList<GridPoint> corners, bool solder)
         {
             List<PcbBox> boxes = new();
+            // a chip ref names one physical chip at one board position, even when the drawing
+            // shows it in two blocks (14D on card 3207), so each ref gets one box
+            HashSet<string> seen = new(StringComparer.Ordinal);
             for (int i = 0; i < root.Parts.Count; i++)
             {
                 Part p = root.Parts[i];
-                Add(boxes, root, template, corners, solder, p.Ref, "part:" + p.Ref, p.Type, p.Function);
+                if (seen.Add(p.Ref))
+                    Add(boxes, root, template, corners, solder, p.Ref, "part:" + p.Ref, p.Type, p.Function);
+            }
+            // the chips inside blocks (card 3207 has all its chips there), first block first
+            for (int b = 0; root.Blocks != null && b < root.Blocks.Count; b++)
+            {
+                List<Part> parts = root.Blocks[b].Parts;
+                for (int i = 0; i < parts.Count; i++)
+                {
+                    Part p = parts[i];
+                    if (seen.Add(p.Ref))
+                        Add(boxes, root, template, corners, solder, p.Ref, "part:" + p.Ref, p.Type, p.Function);
+                }
             }
             for (int i = 0; root.Switches != null && i < root.Switches.Count; i++)
             {
                 SwitchBlock s = root.Switches[i];
                 // a switches entry and a SW-DIP-n part with the same ref are one thing
                 // (docs/FORMAT.md): the part's box is already there
-                bool isPart = false;
-                for (int k = 0; k < root.Parts.Count && !isPart; k++)
-                    isPart = root.Parts[k].Ref == s.Ref;
-                if (isPart)
+                if (seen.Contains(s.Ref))
                     continue;
                 Add(boxes, root, template, corners, solder, s.Ref, "switch:" + s.Ref, "switch", s.Function);
             }

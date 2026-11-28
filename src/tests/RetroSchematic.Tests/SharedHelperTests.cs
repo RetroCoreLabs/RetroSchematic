@@ -124,5 +124,38 @@ namespace RetroSchematic.Tests
                 fromOpen |= withOpen[i].SheetFile == "open.rsc";
             Assert.That(fromOpen, Is.True);
         }
+
+        [Test]
+        public void BusUse_ReadsCardsKeptAsRsx_AndCountsACardInBothKindsOnce()
+        {
+            // BUGS.md B13: only .rsc files were read, so a card kept as .rsx was left out
+            string folder = Path.Combine(TestContext.CurrentContext.TestDirectory, "bususe-rsx");
+            if (Directory.Exists(folder))
+                Directory.Delete(folder, true);
+            Directory.CreateDirectory(folder);
+            try
+            {
+                SheetFile.WriteText(Path.Combine(folder, "a2a50" + SheetFile.ZipEnding), File.ReadAllText(Sheet2A50));
+                string text3207 = File.ReadAllText(CardReadingsTests.Sheet3207);
+                SheetFile.WriteText(Path.Combine(folder, "b3207" + SheetFile.TextEnding), text3207);
+                SheetFile.WriteText(Path.Combine(folder, "b3207" + SheetFile.ZipEnding), text3207);
+                StringBuilder note = new();
+                List<BusSignalUse> all = BusUse.OfLibrary(folder, Catalog(), null, null, note, out int cards);
+                Assert.That(cards, Is.EqualTo(2), "2A50 from its .rsx, 3207 once");
+                Assert.That(note.ToString(), Is.EqualTo("Card 3207 is in two files; b3207.rsc is used. "));
+                bool seen2A50 = false, rsx3207 = false;
+                for (int i = 0; i < all.Count; i++)
+                {
+                    seen2A50 |= all[i].Card == "2A50";
+                    rsx3207 |= all[i].Card == "3207" && SheetFile.IsZipPath(all[i].SheetFile);
+                }
+                Assert.That(seen2A50, Is.True, "the card kept only as .rsx is in the report");
+                Assert.That(rsx3207, Is.False, "the .rsc file of 3207 is the one used");
+            }
+            finally
+            {
+                Directory.Delete(folder, true);
+            }
+        }
     }
 }
