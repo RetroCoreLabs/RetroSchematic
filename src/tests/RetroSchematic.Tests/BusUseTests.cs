@@ -87,7 +87,7 @@ namespace RetroSchematic.Tests
         public void ANord10Card_IsReportedOnItsEdgeFingers()
         {
             List<BusSignalUse> uses = Uses(Sheet2A50);
-            Assert.That(uses.Count, Is.GreaterThan(10));
+            Assert.That(uses.Count, Is.EqualTo(50));
             bool chip = false;
             for (int i = 0; i < uses.Count; i++)
             {

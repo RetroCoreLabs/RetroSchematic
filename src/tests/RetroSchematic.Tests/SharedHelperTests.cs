@@ -82,7 +82,7 @@ namespace RetroSchematic.Tests
             Assert.That(pages[0].Id, Is.EqualTo("1"));
             Assert.That(pages[0].Svg, Does.Contain("<svg"));
             List<SvgPage> split = SheetRender.Svg(n, Catalog(), new SvgRequest { Page = "all", Mode = PageLayoutMode.Split });
-            Assert.That(split.Count, Is.GreaterThan(1), "40 chips are more than one split page");
+            Assert.That(split.Count, Is.EqualTo(3), "40 chips are more than one split page");
             Assert.Throws<System.ArgumentException>(() => SheetRender.Svg(n, Catalog(), new SvgRequest { Page = "9" }));
         }
 
@@ -105,7 +105,7 @@ namespace RetroSchematic.Tests
             Assert.That(CardLibrary.FolderBeside(null), Is.Null);
             StringBuilder note = new();
             List<BusSignalUse> all = BusUse.OfLibrary(folder, Catalog(), null, null, note, out int cards);
-            Assert.That(cards, Is.EqualTo(2), "2A50 (two files, one card) and 3207; the demo has no bus");
+            Assert.That(cards, Is.EqualTo(2), "2A50 and 3207; the demo has no bus");
             Assert.That(note.ToString(), Is.Empty, "one card, one file (owner rule 2026-11-28)");
             bool seen2A50 = false, seen3207 = false;
             for (int i = 0; i < all.Count; i++)

@@ -111,8 +111,8 @@ namespace RetroSchematic.Tests
                     connectorsJoined += connectorPins;
                 }
             }
-            Assert.That(joined, Is.GreaterThan(40), "most BD pins join their bus");
-            Assert.That(connectorsJoined, Is.GreaterThan(0), "backplane BD pins are among the members");
+            Assert.That(joined, Is.EqualTo(62), "most BD pins join their bus");
+            Assert.That(connectorsJoined, Is.EqualTo(16), "backplane BD pins are among the members");
         }
 
         [Test]

@@ -58,7 +58,7 @@ namespace RetroSchematic.Tests
             SheetSession s = new(real, SymbolStyle.NorskData, DemoSheetLayoutTests.Catalog);
             s.Editor.ReadOnly = false;
             List<string> nets = new(s.Drawing.WireBranches.Keys);
-            Assert.That(nets.Count, Is.GreaterThan(10));
+            Assert.That(nets.Count, Is.EqualTo(66));
             Dictionary<string, string> before = new();
             for (int i = 0; i < nets.Count; i++)
                 before[nets[i]] = Shape(s.Drawing, nets[i]);

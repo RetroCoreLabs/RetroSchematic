@@ -32,13 +32,13 @@ namespace RetroSchematic.Desktop.Tests
             CardLibraryWindow lib = w.OpenCardLibrary();
             Assert.That(lib.Families, Does.Contain("NORD-10").And.Contain("ND-100"), lib.Status);
 
-
             lib.PickFamily("ND-100");
             Assert.That(lib.Shown.Count, Is.EqualTo(1));
             Assert.That(lib.Shown[0].Id, Is.EqualTo("3207"));
-            Assert.That(lib.Shown[0].Pages, Is.GreaterThan(1));
+            Assert.That(lib.Shown[0].Pages, Is.EqualTo(3));
 
             lib.PickFamily("NORD-10");
+            Assert.That(lib.Shown.Count, Is.EqualTo(1), "the NORD-10 cards in the library");
             for (int i = 0; i < lib.Shown.Count; i++)
                 Assert.That(lib.Shown[i].Id, Is.EqualTo("2A50"));
 
@@ -63,11 +63,18 @@ namespace RetroSchematic.Desktop.Tests
             File.WriteAllText(Path.Combine(work, "broken.rsc"), "{ not json");
 
             List<string> problems = new();
-            List<CardEntry> cards = CardLibrary.Scan(work, problems);
-            Assert.That(cards.Count, Is.EqualTo(1));
-            Assert.That(CardLibrary.Families(cards), Is.EqualTo(new[] { "ND-500" }));
-            Assert.That(problems.Count, Is.EqualTo(1));
-            Assert.That(problems[0], Does.StartWith("broken.rsc"));
+            try
+            {
+                List<CardEntry> cards = CardLibrary.Scan(work, problems);
+                Assert.That(cards.Count, Is.EqualTo(1));
+                Assert.That(CardLibrary.Families(cards), Is.EqualTo(new[] { "ND-500" }));
+                Assert.That(problems.Count, Is.EqualTo(1));
+                Assert.That(problems[0], Does.StartWith("broken.rsc"));
+            }
+            finally
+            {
+                Directory.Delete(work, true);
+            }
         }
 
         [AvaloniaTest]

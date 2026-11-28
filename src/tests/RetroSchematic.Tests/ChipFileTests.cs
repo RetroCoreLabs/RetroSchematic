@@ -45,8 +45,10 @@ namespace RetroSchematic.Tests
             {
                 string name = Path.GetFileName(files[f]);
                 using JsonDocument doc = JsonDocument.Parse(File.ReadAllText(files[f]));
-                if (!doc.RootElement.TryGetProperty("pins", out JsonElement pins) || pins.ValueKind != JsonValueKind.Array)
-                    continue; // a part with no datasheet found (its file says so in "unknown")
+                // every chip file has a pin table (a part with no datasheet found has no file at
+                // all), so a file without one is a fault, not a file to step over
+                bool hasPins = doc.RootElement.TryGetProperty("pins", out JsonElement pins) && pins.ValueKind == JsonValueKind.Array;
+                Assert.That(hasPins, Is.True, name + " has no pin table");
                 for (int i = 0; i < pins.GetArrayLength(); i++)
                 {
                     string role = pins[i].GetProperty("role").GetString()!;

@@ -34,7 +34,7 @@ namespace RetroSchematic.Tests
             // lays nothing, so the wire must still be there afterwards, crossing cell and all
             List<DrawPoint> path = new();
             Assert.That(router.FindPath(5, new DrawPoint(150, 12), new DrawPoint(150, 150), path), Is.True);
-            Assert.That(path.Count, Is.GreaterThanOrEqualTo(2));
+            Assert.That(path.Count, Is.EqualTo(4));
             for (double x = 66; x <= 234; x += WireRouter.Step)
                 Assert.That(router.IsFree(x, 60, x, 60), Is.False, "the wire is still laid at x = " + x);
             // and the bus path itself was taken back off, everywhere off the wire's row

@@ -12,6 +12,9 @@ using RetroSchematic.Render;
 
 namespace RetroSchematic.Tests
 {
+    /// <summary>
+    /// Reading a sheet file into a netlist: the 2A50 sync modem sheet is valid and complete.
+    /// </summary>
     [TestFixture]
     public class NetlistTests
     {
@@ -29,7 +32,7 @@ namespace RetroSchematic.Tests
         {
             Netlist netlist = NetlistReader.ReadFile(SyncModemSheet);
             Assert.That(netlist.Sheet.Id, Is.EqualTo("2A50"));
-            Assert.That(netlist.Parts.Count, Is.GreaterThan(20));
+            Assert.That(netlist.Parts.Count, Is.EqualTo(62));
         }
 
         [Test]

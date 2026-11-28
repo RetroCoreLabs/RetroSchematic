@@ -40,9 +40,9 @@ namespace RetroSchematic.Tests
         {
             // Deliberately NOT compared with HEAD: the order is build, test, commit, so right after
             // a commit the binary carries the parent commit and a HEAD check would go red.
+            // no git, or not a checkout, fails here with git's own words: the tests run from the
+            // checkout, so a missing git is a fault to see, not a reason to skip
             string kind = RunGit("cat-file -t " + BuildIdentity.Commit);
-            if (kind.Length == 0)
-                Assert.Ignore("git could not answer here (no git, or not a checkout)");
             Assert.That(kind, Is.EqualTo("commit"));
         }
 
@@ -74,32 +74,29 @@ namespace RetroSchematic.Tests
         /// The git arguments.
         /// </param>
         /// <returns>
-        /// The trimmed output, or an empty string when git could not answer.
+        /// The trimmed output, or a line saying why git did not answer (so the test that reads it
+        /// fails with that text). A git that cannot be started throws, and the test fails with it.
         /// </returns>
         private static string RunGit(string arguments)
         {
-            try
+            ProcessStartInfo start = new("git", arguments)
             {
-                ProcessStartInfo start = new("git", arguments)
-                {
-                    WorkingDirectory = Path.GetDirectoryName(typeof(BuildIdentityTests).Assembly.Location) ?? ".",
-                    RedirectStandardOutput = true,
-                    RedirectStandardError = true,
-                    UseShellExecute = false,
-                    CreateNoWindow = true,
-                };
-                using Process? p = Process.Start(start);
-                if (p == null)
-                    return string.Empty;
-                string output = p.StandardOutput.ReadToEnd();
-                if (!p.WaitForExit(10_000) || p.ExitCode != 0)
-                    return string.Empty;
-                return output.Trim();
-            }
-            catch (Exception)
-            {
-                return string.Empty;
-            }
+                WorkingDirectory = Path.GetDirectoryName(typeof(BuildIdentityTests).Assembly.Location) ?? ".",
+                RedirectStandardOutput = true,
+                RedirectStandardError = true,
+                UseShellExecute = false,
+                CreateNoWindow = true,
+            };
+            using Process? p = Process.Start(start);
+            if (p == null)
+                return "git did not start";
+            string output = p.StandardOutput.ReadToEnd();
+            string error = p.StandardError.ReadToEnd();
+            if (!p.WaitForExit(10_000))
+                return "git did not finish in 10 s";
+            if (p.ExitCode != 0)
+                return "git ended with code " + p.ExitCode + ": " + error.Trim();
+            return output.Trim();
         }
     }
 }

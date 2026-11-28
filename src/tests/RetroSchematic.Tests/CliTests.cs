@@ -168,8 +168,10 @@ namespace RetroSchematic.Tests
         {
             string folder = Path.Combine(TestContext.CurrentContext.TestDirectory, "docs", "3207-readings");
             int code = Run(out string output, out _, "readings", "check", folder);
-            Assert.That(output.Length, Is.GreaterThan(0));
-            Assert.That(code, Is.EqualTo(output.Contains("PROBLEM", StringComparison.Ordinal) ? 1 : 0), output);
+            // the readings folder is kept clean, so the check must pass; the old check took its
+            // answer from the output and so could not fail
+            Assert.That(code, Is.EqualTo(0), output);
+            Assert.That(output, Does.Not.Contain("PROBLEM").And.Contain("0 problem(s)"));
             Assert.That(Run(out _, out _, "readings", "other", folder), Is.EqualTo(2));
             Assert.That(Run(out _, out _, "readings", "sheet", folder), Is.EqualTo(2));
         }

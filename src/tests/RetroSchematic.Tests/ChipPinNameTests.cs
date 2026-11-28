@@ -20,8 +20,9 @@ namespace RetroSchematic.Tests
     /// base name plus <c>"inverted": true</c>, and formulas write it as <c>/NAME</c>. These tests
     /// check that no chip file has a raw ' in a pin name, and that every formula still gives the
     /// same truth table as before the names were changed (the record in
-    /// <c>Data/pin-rename-truth.json</c> was made from the old files, with the old names mapped to
-    /// the new ones, by <see cref="WriteRecord"/>).
+    /// <c>Data/pin-rename-truth.json</c> was made once from the old files, with each old name X'
+    /// read as the new key /X). The one-off test that wrote the record, and that old-name mapping,
+    /// were taken out on 2026-11-28 because the old files no longer exist; both are in git history.
     /// </summary>
     [TestFixture]
     public class ChipPinNameTests
@@ -95,7 +96,7 @@ namespace RetroSchematic.Tests
         {
             string recordPath = Path.Combine(TestContext.CurrentContext.TestDirectory, "Data", "pin-rename-truth.json");
             using JsonDocument rec = JsonDocument.Parse(File.ReadAllText(recordPath));
-            Dictionary<string, string> now = Compute(Chips, null);
+            Dictionary<string, string> now = Compute(Chips);
             List<string> wrong = new();
             int count = 0;
             // a JSON object has no index, so foreach walks it
@@ -107,41 +108,18 @@ namespace RetroSchematic.Tests
                 else if (hash != p.Value.GetString())
                     wrong.Add(p.Name + ": truth table changed");
             }
-            Assert.That(count, Is.GreaterThan(500), "the record holds every formula");
+            Assert.That(count, Is.EqualTo(1247), "the record holds every formula");
             // a formula that is lost is reported by the loop above; a new chip file adds formulas the
-            // record (made before the pin rename) never had, and that is not a fault
-            Assert.That(now.Count, Is.GreaterThanOrEqualTo(count), "fewer formulas than the record");
+            // record (made before the pin rename) never had, and that is not a fault, so the number
+            // of formulas now is not checked against the record
             Assert.That(wrong, Is.Empty, string.Join("\n", wrong));
         }
 
         /// <summary>
-        /// Writes the truth-table record from the chip files as they are now, with each old
-        /// inverted name (X') read as the new key (/X). Run once, on the old files, before the
-        /// rename script.
-        /// </summary>
-        [Test]
-        [Explicit("writes the record; run only on the files from before the rename")]
-        public void WriteRecord()
-        {
-            string? folder = Environment.GetEnvironmentVariable("RETROSCHEMATIC_TRUTH_OUT");
-            Assert.That(folder, Is.Not.Null, "set RETROSCHEMATIC_TRUTH_OUT to the test project's Data folder");
-            Dictionary<string, string> map = new();
-            Dictionary<string, string> all = Compute(Chips, map);
-            List<string> keys = new(all.Keys);
-            keys.Sort(StringComparer.Ordinal);
-            StringBuilder sb = new("{\n");
-            for (int i = 0; i < keys.Count; i++)
-                sb.Append("  ").Append(JsonSerializer.Serialize(keys[i])).Append(": \"").Append(all[keys[i]]).Append('"').Append(i + 1 < keys.Count ? ",\n" : "\n");
-            sb.Append("}\n");
-            File.WriteAllText(Path.Combine(folder!, "pin-rename-truth.json"), sb.ToString());
-        }
-
-        /// <summary>
         /// The truth-table hash of every behaviour formula of every chip file, keyed
-        /// "chip|place|target". With <paramref name="oldNames"/> not null, a pin name ending in '
-        /// is read as /name (the old files); with null the names are taken as they are.
+        /// "chip|place|target", with the names taken as the files write them.
         /// </summary>
-        internal static Dictionary<string, string> Compute(string folder, Dictionary<string, string>? oldNames)
+        internal static Dictionary<string, string> Compute(string folder)
         {
             Dictionary<string, string> result = new();
             string[] files = Directory.GetFiles(folder, "*.json");
@@ -193,28 +171,17 @@ namespace RetroSchematic.Tests
                     List<string> withTarget = new(names) { "EXPRESSION-TARGET" };
                     string formula = expression ? "EXPRESSION-TARGET = " + text : text;
                     Assert.That(ChipFormula.TryParse(formula, withTarget, out ChipFormula? cf, out string? error), Is.True, id + " " + formula + ": " + error);
-                    string target = Key(cf!.Target, oldNames);
-                    result[id + "|" + place + "|" + target] = Hash(cf.Expression, oldNames);
+                    result[id + "|" + place + "|" + cf!.Target] = Hash(cf.Expression);
                 }
             }
             return result;
         }
 
         /// <summary>
-        /// A name as the new files write it: X' becomes /X when reading the old files.
-        /// </summary>
-        private static string Key(string name, Dictionary<string, string>? oldNames)
-        {
-            if (oldNames != null && name.Length > 1 && name[^1] == '\'')
-                return "/" + name.Substring(0, name.Length - 1);
-            return name;
-        }
-
-        /// <summary>
         /// Evaluates the expression for every value of its names (sorted by their new key), or for
         /// 4096 fixed pseudo-random values when it has more than 12, and hashes the results.
         /// </summary>
-        private static string Hash(FormulaNode e, Dictionary<string, string>? oldNames)
+        private static string Hash(FormulaNode e)
         {
             List<string> used = new();
             e.CollectPins(used);
@@ -225,7 +192,7 @@ namespace RetroSchematic.Tests
                 for (int k = 0; k < vars.Count; k++)
                     seen |= vars[k].Name == used[i];
                 if (!seen)
-                    vars.Add((Key(used[i], oldNames), used[i]));
+                    vars.Add((used[i], used[i]));
             }
             vars.Sort((a, b) => string.CompareOrdinal(a.Key, b.Key));
             StringBuilder bits = new();

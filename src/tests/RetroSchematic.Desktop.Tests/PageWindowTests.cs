@@ -32,7 +32,9 @@ namespace RetroSchematic.Desktop.Tests
         // (the same picture again, so the Original view has two pages to choose between). Saved
         // in the test's own work folder, never in the sheets folder: a copy left there by a
         // stopped run is read as a second 2A50 by the card library and Bus use. The save
-        // rewrites the picture links for the new folder. Deleted after the test.
+        // rewrites the picture links for the new folder. Each test deletes it in its own
+        // finally block: a [TearDown] does not run under [AvaloniaTest] (measured 2026-11-28,
+        // both copies stayed on disk after a run with a [TearDown] that deleted them; see B5).
         [SetUp]
         public void SetUp()
         {
@@ -47,8 +49,8 @@ namespace RetroSchematic.Desktop.Tests
             e.Save(_card);
         }
 
-        [TearDown]
-        public void TearDown()
+        /// <summary>Deletes this test's copy of the card.</summary>
+        private void DeleteCard()
         {
             if (File.Exists(_card))
                 File.Delete(_card);
@@ -57,83 +59,97 @@ namespace RetroSchematic.Desktop.Tests
         [AvaloniaTest]
         public void PageTabs_PageKeys_AndTheOriginalViewFollowing()
         {
-            MainWindow w = new() { Width = 1400, Height = 900 };
-            w.Show();
-            w.OpenSheet(_card);
-            SheetSession s = w.Session!;
-            Assert.That(w.PageTabStrip.IsVisible, Is.True);
-            Assert.That(w.PageTabStrip.Children.Count, Is.EqualTo(3), "the card tab and two pages");
-            Assert.That(w.OriginalPageShown, Is.EqualTo(0), "page 1 is read from source 1");
+            try
+            {
+                MainWindow w = new() { Width = 1400, Height = 900 };
+                w.Show();
+                w.OpenSheet(_card);
+                SheetSession s = w.Session!;
+                Assert.That(w.PageTabStrip.IsVisible, Is.True);
+                Assert.That(w.PageTabStrip.Children.Count, Is.EqualTo(3), "the card tab and two pages");
+                Assert.That(w.OriginalPageShown, Is.EqualTo(0), "page 1 is read from source 1");
 
-            // a click on the page 2 tab draws page 2, and the Original view follows it
-            // the tabs are laid out before they can be clicked
-            Avalonia.Threading.Dispatcher.UIThread.RunJobs();
-            ToggleButton tab2 = (ToggleButton)w.PageTabStrip.Children[2];
-            Click(w, tab2);
-            Assert.That(s.PageIndex, Is.EqualTo(1));
-            Assert.That(s.Drawing.Frames.ContainsKey("13D"), Is.True);
-            Assert.That(s.Drawing.Frames.ContainsKey("11D"), Is.False);
-            Assert.That(w.OriginalPageShown, Is.EqualTo(1), "page 2 is read from source 2");
-            Assert.That(((ToggleButton)w.PageTabStrip.Children[2]).IsChecked, Is.True);
-            BoardViewTests.Save(w, "pages-drawing-page2");
+                // a click on the page 2 tab draws page 2, and the Original view follows it
+                // the tabs are laid out before they can be clicked
+                Avalonia.Threading.Dispatcher.UIThread.RunJobs();
+                ToggleButton tab2 = (ToggleButton)w.PageTabStrip.Children[2];
+                Click(w, tab2);
+                Assert.That(s.PageIndex, Is.EqualTo(1));
+                Assert.That(s.Drawing.Frames.ContainsKey("13D"), Is.True);
+                Assert.That(s.Drawing.Frames.ContainsKey("11D"), Is.False);
+                Assert.That(w.OriginalPageShown, Is.EqualTo(1), "page 2 is read from source 2");
+                Assert.That(((ToggleButton)w.PageTabStrip.Children[2]).IsChecked, Is.True);
+                BoardViewTests.Save(w, "pages-drawing-page2");
 
-            // Page Up goes back to page 1, Page Down forward again
-            w.KeyPress(Key.PageUp, RawInputModifiers.None, PhysicalKey.PageUp, null);
-            Assert.That(s.PageIndex, Is.EqualTo(0));
-            Assert.That(w.OriginalPageShown, Is.EqualTo(0));
-            w.KeyPress(Key.PageDown, RawInputModifiers.None, PhysicalKey.PageDown, null);
-            Assert.That(s.PageIndex, Is.EqualTo(1));
+                // Page Up goes back to page 1, Page Down forward again
+                w.KeyPress(Key.PageUp, RawInputModifiers.None, PhysicalKey.PageUp, null);
+                Assert.That(s.PageIndex, Is.EqualTo(0));
+                Assert.That(w.OriginalPageShown, Is.EqualTo(0));
+                w.KeyPress(Key.PageDown, RawInputModifiers.None, PhysicalKey.PageDown, null);
+                Assert.That(s.PageIndex, Is.EqualTo(1));
 
-            // Back goes to page 1 again
-            w.GoBack();
-            Assert.That(s.PageIndex, Is.EqualTo(0));
+                // Back goes to page 1 again
+                w.GoBack();
+                Assert.That(s.PageIndex, Is.EqualTo(0));
 
-            // picked by hand: the Original view stays where it was put
-            w.FindControl<CheckBox>("PageByHand")!.IsChecked = true;
-            w.Pages.SelectedIndex = 1;
-            s.SetPage(1);
-            s.SetPage(0);
-            Assert.That(w.OriginalPageShown, Is.EqualTo(1), "picked by hand, not followed");
-            w.Close();
+                // picked by hand: the Original view stays where it was put
+                w.FindControl<CheckBox>("PageByHand")!.IsChecked = true;
+                w.Pages.SelectedIndex = 1;
+                s.SetPage(1);
+                s.SetPage(0);
+                Assert.That(w.OriginalPageShown, Is.EqualTo(1), "picked by hand, not followed");
+                w.Close();
+            }
+            finally
+            {
+                DeleteCard();
+            }
         }
 
         [AvaloniaTest]
         public void TheOverview_ListsThePages_AndThePhotos_AndAPageButtonDrawsIt()
         {
-            MainWindow w = new() { Width = 1400, Height = 900 };
-            w.Show();
-            w.OpenSheet(_card);
-            w.ShowView(MainWindow.ViewOverview);
-            Assert.That(w.CurrentView, Is.EqualTo(MainWindow.ViewOverview));
-            int buttons = 0, images = 0;
-            Button? page2 = null;
-            for (int i = 0; i < w.Overview.Children.Count; i++)
+            try
             {
-                if (w.Overview.Children[i] is Button b)
+                MainWindow w = new() { Width = 1400, Height = 900 };
+                w.Show();
+                w.OpenSheet(_card);
+                w.ShowView(MainWindow.ViewOverview);
+                Assert.That(w.CurrentView, Is.EqualTo(MainWindow.ViewOverview));
+                int buttons = 0, images = 0;
+                Button? page2 = null;
+                for (int i = 0; i < w.Overview.Children.Count; i++)
                 {
-                    buttons++;
-                    if (b.Content is string t && t.StartsWith("2.", System.StringComparison.Ordinal))
-                        page2 = b;
-                }
-                if (w.Overview.Children[i] is WrapPanel photos)
-                {
-                    for (int k = 0; k < photos.Children.Count; k++)
+                    if (w.Overview.Children[i] is Button b)
                     {
-                        if (photos.Children[k] is StackPanel cell && cell.Children[0] is Image)
-                            images++;
+                        buttons++;
+                        if (b.Content is string t && t.StartsWith("2.", System.StringComparison.Ordinal))
+                            page2 = b;
+                    }
+                    if (w.Overview.Children[i] is WrapPanel photos)
+                    {
+                        for (int k = 0; k < photos.Children.Count; k++)
+                        {
+                            if (photos.Children[k] is StackPanel cell && cell.Children[0] is Image)
+                                images++;
+                        }
                     }
                 }
+                Assert.That(buttons, Is.EqualTo(2), "one button per page");
+                Assert.That(images, Is.EqualTo(4), "2A50's four board photos");
+                Assert.That(page2, Is.Not.Null);
+                Assert.That((string)page2!.Content!, Does.Contain("Address decoder").And.Contain("2 chips"));
+                BoardViewTests.Save(w, "pages-overview");
+                page2.Command?.Execute(null);
+                page2.RaiseEvent(new Avalonia.Interactivity.RoutedEventArgs(Button.ClickEvent));
+                Assert.That(w.CurrentView, Is.EqualTo(MainWindow.ViewDrawing));
+                Assert.That(w.Session!.PageIndex, Is.EqualTo(1));
+                w.Close();
             }
-            Assert.That(buttons, Is.EqualTo(2), "one button per page");
-            Assert.That(images, Is.EqualTo(4), "2A50's four board photos");
-            Assert.That(page2, Is.Not.Null);
-            Assert.That((string)page2!.Content!, Does.Contain("Address decoder").And.Contain("2 chips"));
-            BoardViewTests.Save(w, "pages-overview");
-            page2.Command?.Execute(null);
-            page2.RaiseEvent(new Avalonia.Interactivity.RoutedEventArgs(Button.ClickEvent));
-            Assert.That(w.CurrentView, Is.EqualTo(MainWindow.ViewDrawing));
-            Assert.That(w.Session!.PageIndex, Is.EqualTo(1));
-            w.Close();
+            finally
+            {
+                DeleteCard();
+            }
         }
 
         private static void Click(Window w, Control c)

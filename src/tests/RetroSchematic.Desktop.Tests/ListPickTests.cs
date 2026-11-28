@@ -101,7 +101,7 @@ namespace RetroSchematic.Desktop.Tests
             Avalonia.Threading.Dispatcher.UIThread.RunJobs();
             Assert.That(w.FindControl<Button>("SearchClear")!.IsVisible, Is.True, "the clear button shows while there is text");
             System.Collections.IList found = (System.Collections.IList)w.FindControl<ListBox>("FoundList")!.ItemsSource!;
-            Assert.That(found.Count, Is.GreaterThan(0));
+            Assert.That(found.Count, Is.EqualTo(1));
             Controls.SideRow pin = (Controls.SideRow)found[0]!;
             Assert.That(pin.Icon, Is.EqualTo("IconPinNumbers"));
             Assert.That(pin.Main, Is.EqualTo("5A.8"));

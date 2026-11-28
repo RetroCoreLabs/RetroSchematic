@@ -311,6 +311,7 @@ namespace RetroSchematic.Tests
                 n.Pins.Add(new PinReference { At = pins[i] });
             return n;
         }
+
         [Test]
         public void On2A50_TheOpenCollectorLinesStillWithoutAPullUp_AreTheListedReadingQuestions()
         {

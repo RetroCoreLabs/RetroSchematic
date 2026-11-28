@@ -58,7 +58,7 @@ namespace RetroSchematic.Desktop.Tests
             w.ShowView(MainWindow.ViewOriginal);
             Assert.That(w.PageTabStrip.IsVisible, Is.False, "the Backplane tabs belong to the drawing, not the original pages");
             ComboBox picker = w.FindControl<ComboBox>("PagePicker")!;
-            Assert.That(picker.ItemCount, Is.GreaterThan(2), "3207 has many original pages");
+            Assert.That(picker.ItemCount, Is.EqualTo(24), "3207 has many original pages");
             picker.SelectedIndex = 0;
 
             w.StepOriginal(1);

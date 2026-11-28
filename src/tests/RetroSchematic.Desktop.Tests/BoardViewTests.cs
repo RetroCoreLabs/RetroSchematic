@@ -99,13 +99,22 @@ namespace RetroSchematic.Desktop.Tests
         [AvaloniaTest]
         public void APackedSheet_ShowsThePicturesFromInsideTheZip()
         {
-            MainWindow w = new();
-            w.Show();
-            w.OpenSheet(Packed2A50("shows"));
-            Assert.That(w.Session!.Editor.Files.Holds("photos/322049-component-side-I-old.jpg"), Is.True);
-            Assert.That(w.Front.Bitmap!.PixelSize, Is.EqualTo(new PixelSize(2500, 2500)));
-            Assert.That(w.Original.Bitmap!.PixelSize, Is.EqualTo(new PixelSize(3507, 2496)));
-            w.Close();
+            // deleted in finally: a [TearDown] does not run under [AvaloniaTest] (see B5)
+            string zip = Packed2A50("shows");
+            try
+            {
+                MainWindow w = new();
+                w.Show();
+                w.OpenSheet(zip);
+                Assert.That(w.Session!.Editor.Files.Holds("photos/322049-component-side-I-old.jpg"), Is.True);
+                Assert.That(w.Front.Bitmap!.PixelSize, Is.EqualTo(new PixelSize(2500, 2500)));
+                Assert.That(w.Original.Bitmap!.PixelSize, Is.EqualTo(new PixelSize(3507, 2496)));
+                w.Close();
+            }
+            finally
+            {
+                File.Delete(zip);
+            }
         }
 
         /// <summary>
@@ -221,7 +230,7 @@ namespace RetroSchematic.Desktop.Tests
             Assert.That(d.AllText(), Does.Contain("SMN3").And.Contain("BA9").And.Contain("gives 1 (inferred)"));
             Assert.That(w.SwitchEditor.IsVisible, Is.False, "read-only: no editor");
             ListBox parts = w.FindControl<ListBox>("PartsList")!;
-            Assert.That(parts.SelectedIndex, Is.GreaterThanOrEqualTo(0));
+            Assert.That(parts.SelectedIndex, Is.EqualTo(62), "the switch is picked in the list");
 
             w.SetEditMode(true);
             w.PickSwitch("15E");
@@ -244,52 +253,61 @@ namespace RetroSchematic.Desktop.Tests
             string work = Path.Combine(TestContext.CurrentContext.WorkDirectory, "boardwindow");
             Directory.CreateDirectory(work);
             string sheet = Path.Combine(work, "copy.rsx");
-            File.Copy(Packed2A50("board"), sheet, overwrite: true);
-            MainWindow w = new();
-            w.Show();
-            w.OpenSheet(sheet);
-            BoardWindow b = w.OpenBoardWindow()!;
-            Assert.That(b.Thumbnails, Has.Count.EqualTo(5), "one page, four photos (old and new board, both sides)");
-            Assert.That(b.Thumbnails.TrueForAll(t => t != null), Is.True, "every thumbnail could be read");
-            Assert.That(b.Fields.Number.Text, Is.EqualTo("322049"));
-            SaveWindow(b, "board-window");
+            string packed = Packed2A50("board");
+            File.Copy(packed, sheet, overwrite: true);
+            File.Delete(packed);
+            // the folder is deleted in finally: a [TearDown] does not run under [AvaloniaTest] (see B5)
+            try
+            {
+                MainWindow w = new();
+                w.Show();
+                w.OpenSheet(sheet);
+                BoardWindow b = w.OpenBoardWindow()!;
+                Assert.That(b.Thumbnails, Has.Count.EqualTo(5), "one page, four photos (old and new board, both sides)");
+                Assert.That(b.Thumbnails, Has.None.Null, "every thumbnail could be read");
+                Assert.That(b.Fields.Number.Text, Is.EqualTo("322049"));
+                SaveWindow(b, "board-window");
 
-            // read-only: refused, and the window says so
-            b.Fields.Layers.Text = "4";
-            Assert.That(b.SaveBoard(), Is.False);
-            Assert.That(b.Message, Does.Contain("read-only").IgnoreCase.Or.Contain("edit mode").IgnoreCase);
+                // read-only: refused, and the window says so
+                b.Fields.Layers.Text = "4";
+                Assert.That(b.SaveBoard(), Is.False);
+                Assert.That(b.Message, Does.Contain("read-only").IgnoreCase.Or.Contain("edit mode").IgnoreCase);
 
-            w.SetEditMode(true);
-            b.Refresh();
-            b.Fields.Layers.Text = "4";
-            Assert.That(b.SaveBoard(), Is.True, b.Message);
-            Assert.That(w.Session!.Editor.Root.Board!.Specifications!.Layers, Is.EqualTo(4));
-            b.Fields.Width.Text = "wide";
-            Assert.That(b.SaveBoard(), Is.False);
+                w.SetEditMode(true);
+                b.Refresh();
+                b.Fields.Layers.Text = "4";
+                Assert.That(b.SaveBoard(), Is.True, b.Message);
+                Assert.That(w.Session!.Editor.Root.Board!.Specifications!.Layers, Is.EqualTo(4));
+                b.Fields.Width.Text = "wide";
+                Assert.That(b.SaveBoard(), Is.False);
 
-            // a connector marked not used: 2A50 has one, the 0-99 connector P (the modem lines
-            // are its pins 81-95 since 2026-11-23, so there is no separate front connector)
-            Assert.That(b.ConnectorRows, Has.Count.EqualTo(1));
-            BoardWindow.ConnectorRow row = b.ConnectorRows[0];
-            row.Used.IsChecked = false;
-            Assert.That(b.SaveConnector(row), Is.True, b.Message);
-            Assert.That(w.Session.Editor.Root.Connectors![0].Used, Is.False);
+                // a connector marked not used: 2A50 has one, the 0-99 connector P (the modem lines
+                // are its pins 81-95 since 2026-11-23, so there is no separate front connector)
+                Assert.That(b.ConnectorRows, Has.Count.EqualTo(1));
+                BoardWindow.ConnectorRow row = b.ConnectorRows[0];
+                row.Used.IsChecked = false;
+                Assert.That(b.SaveConnector(row), Is.True, b.Message);
+                Assert.That(w.Session.Editor.Root.Connectors![0].Used, Is.False);
 
-            // import a photo and a PDF page into the .rsx: both held inside
-            string photo = Path.Combine(TestContext.CurrentContext.TestDirectory, "sheets", "nord-10", "2A50-files", "photos", "322049-solder-side-I-old.jpg");
-            Assert.That(b.ImportPhoto(photo, BoardSide.Solder), Is.True, b.Message);
-            Assert.That(w.Session.Editor.Root.Photos, Has.Count.EqualTo(5));
-            Assert.That(b.RemovePhoto(4), Is.True);
-            Assert.That(BoardWindow.ParsePages("63-65, 70", 252, out List<int> pages), Is.True);
-            Assert.That(pages, Is.EqualTo(new[] { 63, 64, 65, 70 }));
-            Assert.That(BoardWindow.ParsePages("300", 252, out _), Is.False);
-            Assert.That(b.ImportSource(photo, new int[0]), Is.True, "a picture is one page");
-            Assert.That(w.Session.Editor.Root.Sources, Has.Count.EqualTo(2));
-            Assert.That(w.Pages.ItemCount, Is.EqualTo(2), "the page picker follows");
-            Assert.That(b.RemoveSource(1), Is.True);
-            b.Close();
-            w.Close();
-            Directory.Delete(work, recursive: true);
+                // import a photo and a PDF page into the .rsx: both held inside
+                string photo = Path.Combine(TestContext.CurrentContext.TestDirectory, "sheets", "nord-10", "2A50-files", "photos", "322049-solder-side-I-old.jpg");
+                Assert.That(b.ImportPhoto(photo, BoardSide.Solder), Is.True, b.Message);
+                Assert.That(w.Session.Editor.Root.Photos, Has.Count.EqualTo(5));
+                Assert.That(b.RemovePhoto(4), Is.True);
+                Assert.That(BoardWindow.ParsePages("63-65, 70", 252, out List<int> pages), Is.True);
+                Assert.That(pages, Is.EqualTo(new[] { 63, 64, 65, 70 }));
+                Assert.That(BoardWindow.ParsePages("300", 252, out _), Is.False);
+                Assert.That(b.ImportSource(photo, new int[0]), Is.True, "a picture is one page");
+                Assert.That(w.Session.Editor.Root.Sources, Has.Count.EqualTo(2));
+                Assert.That(w.Pages.ItemCount, Is.EqualTo(2), "the page picker follows");
+                Assert.That(b.RemoveSource(1), Is.True);
+                b.Close();
+                w.Close();
+            }
+            finally
+            {
+                Directory.Delete(work, recursive: true);
+            }
         }
 
         private static void Collect(Control c, List<ComboBox> into)

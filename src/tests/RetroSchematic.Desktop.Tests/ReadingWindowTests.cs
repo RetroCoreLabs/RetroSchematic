@@ -47,7 +47,7 @@ namespace RetroSchematic.Desktop.Tests
 
             w.AnalyseShownPage();
             PageAnalysis a = w.Analysis!;
-            Assert.That(a.Finds.Count, Is.GreaterThan(90));
+            Assert.That(a.Finds.Count, Is.EqualTo(432));
             Assert.That(w.Original.Finds!.Count, Is.EqualTo(a.Finds.Count), "every find drawn");
             Assert.That(w.Original.Boxes, Is.Empty, "no accepted box yet");
             BoardViewTests.Save(w, "reading-finds");
@@ -72,13 +72,15 @@ namespace RetroSchematic.Desktop.Tests
             Assert.That(w.Original.Finds!.Count, Is.EqualTo(a.Finds.Count - 1), "the accepted find is drawn as its box");
 
             // a gate find with a code nobody has: change the code to a free one and make a 7400
-            PageFind g = a.Finds[0];
-            for (int i = a.Finds.Count - 1; i >= 0; i--)
+            // the first gate find; with none the test must fail here, not go on with another kind
+            PageFind? g = null;
+            for (int i = 0; i < a.Finds.Count && g == null; i++)
             {
                 if (a.Finds[i].Kind == "gate")
                     g = a.Finds[i];
             }
-            w.PickFind(g.Id);
+            Assert.That(g, Is.Not.Null, "the page has a gate find");
+            w.PickFind(g!.Id);
             w.FindControl<TextBox>("FindCode")!.Text = "19E";
             w.FindControl<TextBox>("FindType")!.Text = "7400";
             Assert.That(w.AcceptPickedFind(), Is.EqualTo("19E"));
@@ -107,6 +109,7 @@ namespace RetroSchematic.Desktop.Tests
             Assert.That(w.Session.Editor.FindPart("19E"), Is.Null);
             w.Session.Editor.Undo();
             Assert.That(w.Session.Editor.Root.SymbolBoxes, Is.Null);
+            w.Close();
         }
     }
 }

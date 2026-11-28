@@ -72,7 +72,7 @@ namespace RetroSchematic.Tests
                 if (it.Owner == "bus:BD_1")
                     Assert.That(s.TraceOf(it), Is.EqualTo(TraceRole.Dimmed), "the other bus stays dim");
             }
-            Assert.That(shown, Is.GreaterThan(0));
+            Assert.That(shown, Is.EqualTo(4));
         }
 
         [Test]

@@ -135,7 +135,7 @@ namespace RetroSchematic.Tests
             Assert.That(p2.Frames.Count, Is.EqualTo(2));
             // every signal of the decoder that also reaches page 1 has a marker on page 2 naming
             // page 1, and the other way round
-            Assert.That(p2.OffPage.Count, Is.GreaterThan(0));
+            Assert.That(p2.OffPage.Count, Is.EqualTo(22));
             // a dictionary has no index, so foreach walks it
             foreach (KeyValuePair<string, List<string>> kv in p2.OffPage)
             {
@@ -226,7 +226,7 @@ namespace RetroSchematic.Tests
         {
             Netlist n = NetlistReader.ReadFile(Sheet2A50);
             PageSet set = PageSet.Of(n, PageLayoutMode.Split, 16);
-            Assert.That(set.Pages.Count, Is.GreaterThan(1), "40 chips is over the limit of 16");
+            Assert.That(set.Pages.Count, Is.EqualTo(3), "40 chips is over the limit of 16");
             int total = 0;
             for (int p = 0; p < set.Pages.Count; p++)
             {
@@ -279,11 +279,11 @@ namespace RetroSchematic.Tests
             List<PageMeasure> split = PageStats.Measure(n, cat, PageLayoutMode.Split, 16);
             Assert.That(one, Has.Count.EqualTo(1));
             Assert.That(one[0].OffPageMarkers, Is.EqualTo(0), "one page: nothing goes off it");
-            Assert.That(split.Count, Is.GreaterThan(1));
+            Assert.That(split.Count, Is.EqualTo(3));
             int markers = 0;
             for (int i = 0; i < split.Count; i++)
                 markers += split[i].OffPageMarkers;
-            Assert.That(markers, Is.GreaterThan(0));
+            Assert.That(markers, Is.EqualTo(213));
         }
 
         private static string ReplaceFirst(string text, string what, string with)

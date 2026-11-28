@@ -149,7 +149,7 @@ namespace RetroSchematic.Tests
                 }
                 Assert.That(ways, Is.GreaterThanOrEqualTo(3), "dot at " + dot.X1 + "," + dot.Y1 + " on " + dot.Owner);
             }
-            Assert.That(dots, Is.GreaterThan(0), "2A50 has branching wires");
+            Assert.That(dots, Is.EqualTo(25), "2A50 has branching wires");
         }
 
         [Test]

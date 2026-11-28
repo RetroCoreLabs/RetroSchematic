@@ -43,7 +43,7 @@ namespace RetroSchematic.Tests
             s.OpenInstance(half);
             s.OpenInstance(block);
             Assert.That(s.LevelNames().Count, Is.EqualTo(4));
-            Assert.That(s.Drawing.Frames.Count, Is.GreaterThanOrEqualTo(parts), "every part of the block gets a frame");
+            Assert.That(s.Drawing.Frames.Count, Is.EqualTo(parts), "every part of the block gets a frame");
             if (chip != null)
                 Assert.That(s.Drawing.Frames.ContainsKey(chip), Is.True, chip);
         }

@@ -44,20 +44,30 @@ namespace RetroSchematic.Desktop.Tests
     }
 
     /// <summary>
-    /// Removes the private settings folder after the run. A [TearDown] does not run under
-    /// [AvaloniaTest], so the cleanup is here, once for the whole assembly.
+    /// Removes the private settings folder and the test cards made during the run. A [TearDown]
+    /// does not run under [AvaloniaTest], so the cleanup is here, once for the whole assembly.
     /// </summary>
     [SetUpFixture]
     public sealed class SettingsCleanup
     {
         /// <summary>
-        /// Delete the settings folder.
+        /// Delete the settings folder and the test cards.
         /// </summary>
         [OneTimeTearDown]
         public void RemoveSettingsFolder()
         {
             if (Directory.Exists(TestAppBuilder.SettingsFolder))
                 Directory.Delete(TestAppBuilder.SettingsFolder, true);
+            RetroSchematic.Tests.TestCards.DeleteCopies();
+            // the folders the window tests make their copies in; each test deletes its own
+            // files, and the empty folders go here
+            string[] folders = { "packed", "pagetest" };
+            for (int i = 0; i < folders.Length; i++)
+            {
+                string folder = Path.Combine(TestContext.CurrentContext.WorkDirectory, folders[i]);
+                if (Directory.Exists(folder))
+                    Directory.Delete(folder, true);
+            }
         }
     }
 }

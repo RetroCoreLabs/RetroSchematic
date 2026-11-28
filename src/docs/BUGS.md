@@ -129,7 +129,7 @@ points are not settled; each one also has a note in its reading file.
   inside each block; drivers outside a block are not counted, so a bus such as BD~00-23 shows
   as `output`. `directionConfidence` is `inferred` or `open` on every one.
 
-## B5 - PageWindowTests leaves its working copies behind (opened 2026-11-28)
+## B5 - PageWindowTests leaves its working copies behind (fixed 2026-11-28)
 
 `tests/RetroSchematic.Desktop.Tests/PageWindowTests.cs` saves a two-page copy of 2A50 in
 `SetUp` and deletes it in `TearDown`. After a full test run both copies
@@ -141,6 +141,11 @@ Until 2026-11-28 the copies were written into the test's `sheets` folder, where 
 and the Bus use window read them as extra 2A50 cards. They are now written to the test's own work
 folder (`pagetest/`), so they no longer reach the library. The left-behind files are still a
 fault, and this entry stays open until the cause is found and fixed.
+
+**Cause and fix, 2026-11-28.** The `[TearDown]` never ran: under `[AvaloniaTest]` (Avalonia.Headless.NUnit
+11.3.6) a `[TearDown]` is not called, as `TestAppBuilder.cs` already notes. Measured: with the
+old folder emptied, a run of the two tests left both copies behind. Each test now deletes its
+copy in its own `finally` block; the same run then leaves the `pagetest/` folder empty.
 
 ## B7 - card 3207: chips with no datasheet found, and reading points the catalogue raised (opened 2026-11-28)
 
@@ -289,3 +294,26 @@ switching edit mode raises no event at all (`SheetEditor.ReadOnly` is a plain pr
 its rows again, and edit mode gets an event of its own. Building the rows again throws away what
 was typed and not saved yet, so when to do it is left to the owner. Since this review the window is
 at least closed when another sheet is opened, so it can no longer change a sheet not shown.
+
+## B15 - formula texts name active-low pins without the slash (opened 2026-11-28)
+
+**What happens.** In the `functions` list of two chip files, a formula names an active-low pin by
+its bare name, so the formula reader refuses it ("not a pin name of the chip"):
+
+- `catalog/chips/74181.json`: `A=B = F0 AND F1 AND F2 AND F3` (F0..F3 are stored with
+  `"inverted": true`, so a formula must write them `/F0`..`/F3`);
+- `catalog/chips/74182.json`: `Cn+x = G0 OR (P0 AND Cn)`, and the same for `Cn+y` and `Cn+z`,
+  and also `/G = NOT (G3 OR ...)` and `/P = NOT (P3 AND ...)` (G0..G3 and P0..P3 are all stored
+  as active low).
+
+**How it was found.** `ChipFormulaTests.TheCatalogue_PlainGatesAreAllRead_AndTheRestIsReadOrRefused`
+read the pin names without the slash for active-low pins, so it refused every formula that used
+one (25LS2521's `/EOUT` formula among them): the four on A=B and Cn+x/y/z were hidden, and
+the /G and /P ones were refused for the wrong reason. With the names read the way the
+product reads them (`ChipPin.KeyOf`) 252 formulas are read and 279 refused; the test checks both
+numbers exactly.
+
+**What a fix needs.** Each of the four texts rewritten with the slash names, and the logic checked
+against the 74181 and 74182 data sheets at the same time: with active-low inputs the plain AND/OR
+in the text may be the wrong polarity, so only adding the slash is not enough. Then the test's
+two numbers are measured again and set.

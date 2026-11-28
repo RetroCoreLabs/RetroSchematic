@@ -264,12 +264,12 @@ namespace RetroSchematic.Tests
         /// by a wire or a bus entry that starts at the pin, or, where no wire could be routed, by
         /// a tag (diamond) beside it. Never neither, and never both a wire and a tag.
         /// </summary>
-        [TestCase("nord-10/2A50-sync-modem-buffer-1050.rsc", SymbolStyle.NorskData, true)]
-        [TestCase("nord-10/2A50-sync-modem-buffer-1050.rsc", SymbolStyle.Modern, true)]
-        [TestCase("nord-10/2A50-sync-modem-buffer-1050.rsc", SymbolStyle.NorskData, false)]
-        [TestCase(TestCards.Blocks2A50Case, SymbolStyle.NorskData, true)]
-        [TestCase("demo/demo-gates.rsc", SymbolStyle.NorskData, true)]
-        public void EveryConnectorPin_HasAWire_OrATag_NeverNeitherNorBoth(string sheet, SymbolStyle style, bool buses)
+        [TestCase("nord-10/2A50-sync-modem-buffer-1050.rsc", SymbolStyle.NorskData, true, 43)]
+        [TestCase("nord-10/2A50-sync-modem-buffer-1050.rsc", SymbolStyle.Modern, true, 47)]
+        [TestCase("nord-10/2A50-sync-modem-buffer-1050.rsc", SymbolStyle.NorskData, false, 45)]
+        [TestCase(TestCards.Blocks2A50Case, SymbolStyle.NorskData, true, 20)]
+        [TestCase("demo/demo-gates.rsc", SymbolStyle.NorskData, true, 5)]
+        public void EveryConnectorPin_HasAWire_OrATag_NeverNeitherNorBoth(string sheet, SymbolStyle style, bool buses, int wired)
         {
             string file = TestCards.Sheet(sheet);
             Netlist n = NetlistReader.ReadFile(file);
@@ -304,8 +304,8 @@ namespace RetroSchematic.Tests
                         wiredPins++;
                 }
             }
-            if (sheet.StartsWith("nord-10/2A50-sync-modem-buffer-1050.rsc", System.StringComparison.Ordinal))
-                Assert.That(wiredPins, Is.GreaterThan(30), "most connector pins of 2A50 get a real wire");
+            // the rest are joined by a tag; the count is pinned per case, measured 2026-11-28
+            Assert.That(wiredPins, Is.EqualTo(wired), "connector pins joined by a real wire");
         }
 
         [Test]

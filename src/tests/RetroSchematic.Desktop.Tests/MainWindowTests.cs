@@ -34,6 +34,7 @@ namespace RetroSchematic.Desktop.Tests
         public void EveryTheme_GivesEveryBrush()
         {
             IReadOnlyList<ThemeDefinition> themes = ThemeManager.Instance.Themes;
+            Assert.That(themes.Count, Is.EqualTo(8), "the loop below must have themes to check");
             IReadOnlyList<string> keys = ThemeManager.BrushKeys;
             for (int t = 0; t < themes.Count; t++)
             {
@@ -51,6 +52,7 @@ namespace RetroSchematic.Desktop.Tests
             Assert.That(ThemeManager.ValueKey(SignalValue.NotSimulated), Is.Null, "no value keeps the ink colour");
             SignalValue[] values = { SignalValue.Unknown, SignalValue.Zero, SignalValue.One, SignalValue.NotDriven, SignalValue.Conflict };
             IReadOnlyList<ThemeDefinition> themes = ThemeManager.Instance.Themes;
+            Assert.That(themes.Count, Is.EqualTo(8), "the loop below must have themes to check");
             for (int t = 0; t < themes.Count; t++)
             {
                 Color paper = Lookup(ThemeManager.SchematicPaperKey, themes[t]);
@@ -111,7 +113,7 @@ namespace RetroSchematic.Desktop.Tests
             Assert.That(empty.Ink, Is.EqualTo(0), "ink in the drawing area before any sheet was opened");
 
             w.OpenSheet(Sheet);
-            Assert.That(w.Session!.Netlist.Parts.Count, Is.GreaterThan(20));
+            Assert.That(w.Session!.Netlist.Parts.Count, Is.EqualTo(62));
             Counts withSheet = Count(w, light);
             Assert.That(withSheet.Ink, Is.GreaterThan(0), "no ink drawn - the sheet did not reach the screen");
             Assert.That(withSheet.Paper, Is.GreaterThan(10000));

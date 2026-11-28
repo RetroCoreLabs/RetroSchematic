@@ -143,14 +143,14 @@ namespace RetroSchematic.Tests
         public void TheRealSheet_GetsSomeWires_AndLabelsForTheFarSignals()
         {
             SchematicDrawing d = Draw(Real, SymbolStyle.NorskData);
-            Assert.That(Wires(d).Count, Is.GreaterThan(10));
+            Assert.That(Wires(d).Count, Is.EqualTo(850));
             int diamonds = 0;
             for (int i = 0; i < d.Items.Count; i++)
             {
                 if (d.Items[i].Role == DrawRole.NetLabel)
                     diamonds++;
             }
-            Assert.That(diamonds, Is.GreaterThan(50));
+            Assert.That(diamonds, Is.EqualTo(351));
         }
 
         [Test]
@@ -258,15 +258,26 @@ namespace RetroSchematic.Tests
 
         internal readonly struct Box
         {
+            /// <summary>The left, top, right and bottom edges.</summary>
             public readonly double L, T, R, B;
+
+            /// <summary>The owner and the text of the drawing step the box came from.</summary>
             public readonly string Owner, Text;
+
+            /// <summary>The role of the drawing step the box came from.</summary>
             public readonly DrawRole Role;
 
+            /// <summary>
+            /// A box from its four edges and what it came from.
+            /// </summary>
             public Box(double l, double t, double r, double b, string owner, string text, DrawRole role)
             {
                 L = l; T = t; R = r; B = b; Owner = owner; Text = text; Role = role;
             }
 
+            /// <summary>
+            /// The box a drawing step covers (a line: its real extent, not the wider picking box).
+            /// </summary>
             public static Box Of(DrawItem it)
             {
                 SchematicDrawing.Bounds(it, out double l, out double t, out double r, out double b);
@@ -279,6 +290,10 @@ namespace RetroSchematic.Tests
                 return new Box(l, t, r, b, it.Owner, it.Text, it.Role);
             }
 
+            /// <summary>
+            /// The smallest box holding this one and <paramref name="o"/>; it keeps this box's
+            /// owner, text and role.
+            /// </summary>
             public Box Union(Box o) => new(Math.Min(L, o.L), Math.Min(T, o.T), Math.Max(R, o.R), Math.Max(B, o.B), Owner, Text, Role);
 
             /// <summary>

@@ -70,5 +70,30 @@ namespace RetroSchematic.Tests
             e.Save(path);
             return path;
         }
+
+        /// <summary>
+        /// Deletes every copy <see cref="Blocks2A50"/> made in this run. Called once at the end
+        /// of the run by each test project: before 2026-11-28 nothing deleted them, and 784 were
+        /// found left in one test folder.
+        /// </summary>
+        public static void DeleteCopies()
+        {
+            string folder = Path.Combine(TestContext.CurrentContext.WorkDirectory, "test-cards");
+            if (Directory.Exists(folder))
+                Directory.Delete(folder, true);
+        }
+    }
+
+    /// <summary>
+    /// Runs once around all the model tests (every fixture is in this namespace).
+    /// </summary>
+    [SetUpFixture]
+    public sealed class TestRunCleanup
+    {
+        /// <summary>
+        /// Deletes the test cards made during the run.
+        /// </summary>
+        [OneTimeTearDown]
+        public void DeleteTestCards() => TestCards.DeleteCopies();
     }
 }

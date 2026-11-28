@@ -116,7 +116,7 @@ namespace RetroSchematic.Tests
                 Assert.That(s.TracedPins(), Does.Contain(at), at + " is lit by its trace");
                 checkedOutputs++;
             }
-            Assert.That(checkedOutputs, Is.GreaterThan(60));
+            Assert.That(checkedOutputs, Is.EqualTo(69));
             s.Trace("N_3B_8");
             Assert.That(s.TracedPins(), Is.EquivalentTo(new[] { "3B.8", "7B.11" }));
             // following it backwards: the 7451's four inputs, in the gate's input order

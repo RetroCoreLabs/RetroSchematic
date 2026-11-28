@@ -87,7 +87,7 @@ namespace RetroSchematic.Tests
                     && (System.Math.Abs(System.Math.Abs(l.X1 - ring.X) - SheetLayout.PinDotRadius) < 0.01 || System.Math.Abs(System.Math.Abs(l.X2 - ring.X) - SheetLayout.PinDotRadius) < 0.01))
                     touching++;
             }
-            Assert.That(touching, Is.GreaterThanOrEqualTo(1), "a line ends exactly on the ring's edge");
+            Assert.That(touching, Is.EqualTo(2), "a line ends exactly on the ring's edge");
         }
 
         [Test]

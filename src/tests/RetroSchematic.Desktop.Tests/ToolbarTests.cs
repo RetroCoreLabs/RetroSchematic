@@ -32,7 +32,7 @@ namespace RetroSchematic.Desktop.Tests
             MainWindow w = new();
             w.Show();
             List<Button> buttons = ToolbarButtons(w);
-            Assert.That(buttons.Count, Is.GreaterThanOrEqualTo(25));
+            Assert.That(buttons.Count, Is.EqualTo(37));
             for (int i = 0; i < buttons.Count; i++)
             {
                 // the view switcher (Drawing, Original, PCB front, PCB back) is labelled with words

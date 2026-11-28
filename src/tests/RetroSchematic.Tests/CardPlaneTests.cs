@@ -97,7 +97,7 @@ namespace RetroSchematic.Tests
                     Assert.That(path[k].CX, Is.LessThanOrEqualTo(60), "arc radius on " + plane.Items[i].Owner);
                 }
             }
-            Assert.That(arcs, Is.GreaterThan(0), "card 3207 has AND gates");
+            Assert.That(arcs, Is.EqualTo(99), "card 3207 has AND gates");
         }
 
         [Test]

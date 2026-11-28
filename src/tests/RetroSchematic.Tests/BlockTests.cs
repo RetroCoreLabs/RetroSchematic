@@ -190,7 +190,7 @@ namespace RetroSchematic.Tests
             BlockDefinition b = e.Root.Blocks![0];
             // the ports on the left edge, in drawing order
             List<BlockPort> left = b.Ports.FindAll(p => SheetLayout.SideOf(p) == PortSide.Left);
-            Assert.That(left.Count, Is.GreaterThan(2));
+            Assert.That(left.Count, Is.EqualTo(16));
             string first = left[0].Name, second = left[1].Name;
             Assert.Throws<SheetEditException>(() => e.MovePortAlong("m", first, -1), "already first");
             e.MovePortAlong("m", first, 1);
@@ -202,7 +202,6 @@ namespace RetroSchematic.Tests
             Assert.That(SheetLayout.SideOf(left[0]), Is.EqualTo(PortSide.Right));
             e.Undo();
             e.Undo();
-            Assert.That(left.Count, Is.GreaterThan(0));
             Assert.That(e.Root.Blocks![0].Ports.Find(p => p.Name == first)!.Order, Is.Null, "undo puts the port order back");
         }
 
@@ -246,7 +245,7 @@ namespace RetroSchematic.Tests
                     ports++;
             }
             Assert.That(ports, Is.EqualTo(e.Root.Blocks[0].Ports.Count), "one pin line per port");
-            Assert.That(arrows, Is.GreaterThanOrEqualTo(ports), "every port has an arrow (two for inout)");
+            Assert.That(arrows, Is.EqualTo(35), "every port has an arrow (two for inout)");
             Assert.That(SvgRenderer.Write(d), Does.Contain("id=\"inst-U1\""));
 
             LayoutOptions off = new() { Catalog = e.Catalog, ShowPortArrows = false };
@@ -256,7 +255,7 @@ namespace RetroSchematic.Tests
             // drawing never changes the sheet
             Assert.That(e.Netlist.Nets.Exists(n => n.Pins.Exists(p => p.At.Contains(':'))), Is.False);
         }
-    
+
         [Test]
         public void TheBlocksDemo_ConnectsExactlyWhat2A50Connects()
         {
@@ -395,5 +394,5 @@ namespace RetroSchematic.Tests
             Assert.That(t.DissolveBlock("M1"), Does.StartWith("Dissolved M1"));
             Assert.That(Hierarchy.Connections(t.Editor.Root), Is.EqualTo(before));
         }
-}
+    }
 }

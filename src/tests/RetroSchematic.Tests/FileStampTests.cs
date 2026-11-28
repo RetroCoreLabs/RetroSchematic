@@ -39,7 +39,7 @@ namespace RetroSchematic.Tests
                 Assert.That(n.File!.Revision, Is.GreaterThanOrEqualTo(1), files[i]);
                 Assert.That(DateTime.TryParseExact(n.File.Modified, "yyyy-MM-ddTHH:mm:ssZ", CultureInfo.InvariantCulture, DateTimeStyles.AdjustToUniversal, out _), Is.True, files[i] + ": " + n.File.Modified);
             }
-            Assert.That(sheets, Is.GreaterThanOrEqualTo(3));
+            Assert.That(sheets, Is.EqualTo(3));
         }
 
         [TestCase(".rsc")]
@@ -47,17 +47,26 @@ namespace RetroSchematic.Tests
         public void EverySave_RaisesTheRevisionByOne_AndSetsTheTime(string ending)
         {
             string work = Path.Combine(TestContext.CurrentContext.WorkDirectory, "stamp" + ending);
-            int before = NetlistReader.ReadFile(Demo).File!.Revision;
-            DateTime start = DateTime.UtcNow.AddSeconds(-1);
-            SheetEditor editor = new(NetlistReader.ReadFile(Demo), null);
-            editor.Save(work);
-            Netlist once = NetlistReader.ReadFile(work);
-            Assert.That(once.File!.Revision, Is.EqualTo(before + 1));
-            DateTime saved = DateTime.ParseExact(once.File.Modified, "yyyy-MM-ddTHH:mm:ssZ", CultureInfo.InvariantCulture, DateTimeStyles.AdjustToUniversal);
-            Assert.That(saved, Is.GreaterThanOrEqualTo(start.AddSeconds(-1)));
+            try
+            {
+                int before = NetlistReader.ReadFile(Demo).File!.Revision;
+                // the stamp keeps whole seconds, so the start is taken a second early
+                DateTime start = DateTime.UtcNow.AddSeconds(-1);
+                SheetEditor editor = new(NetlistReader.ReadFile(Demo), null);
+                editor.Save(work);
+                DateTime end = DateTime.UtcNow.AddSeconds(1);
+                Netlist once = NetlistReader.ReadFile(work);
+                Assert.That(once.File!.Revision, Is.EqualTo(before + 1));
+                DateTime saved = DateTime.ParseExact(once.File.Modified, "yyyy-MM-ddTHH:mm:ssZ", CultureInfo.InvariantCulture, DateTimeStyles.AdjustToUniversal);
+                Assert.That(saved, Is.InRange(start, end), "the stamp is the time of the save");
 
-            editor.Save(work);
-            Assert.That(NetlistReader.ReadFile(work).File!.Revision, Is.EqualTo(before + 2));
+                editor.Save(work);
+                Assert.That(NetlistReader.ReadFile(work).File!.Revision, Is.EqualTo(before + 2));
+            }
+            finally
+            {
+                File.Delete(work);
+            }
         }
 
         [Test]
@@ -66,8 +75,15 @@ namespace RetroSchematic.Tests
             Netlist old = NetlistReader.ReadFile(Demo);
             old.File = null;
             string work = Path.Combine(TestContext.CurrentContext.WorkDirectory, "unstamped.rsc");
-            new SheetEditor(old, null).Save(work);
-            Assert.That(NetlistReader.ReadFile(work).File!.Revision, Is.EqualTo(1));
+            try
+            {
+                new SheetEditor(old, null).Save(work);
+                Assert.That(NetlistReader.ReadFile(work).File!.Revision, Is.EqualTo(1));
+            }
+            finally
+            {
+                File.Delete(work);
+            }
         }
     }
 }

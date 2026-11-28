@@ -29,6 +29,7 @@ namespace RetroSchematic.Tests
         [Test]
         public void EveryKind_HasPinTableAndBothShapes()
         {
+            Assert.That(Kinds.Length, Is.EqualTo(126), "the gate kinds read from the pin tables");
             for (int i = 0; i < Kinds.Length; i++)
             {
                 Assert.That(File.Exists(Path.Combine(CatalogRoot, "pins", Kinds[i] + ".json")), Kinds[i]);

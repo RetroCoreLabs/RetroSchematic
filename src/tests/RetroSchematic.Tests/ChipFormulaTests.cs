@@ -111,7 +111,9 @@ namespace RetroSchematic.Tests
         /// <summary>
         /// Every formula in the catalogue is either read in full or refused; the plain gates
         /// (7400, 7402, 7404, 7410, 7420, 7430, 7486) are all read. The refused ones are the
-        /// free-text formulas that item 6 of the plan turns into structured behaviour.
+        /// free-text formulas that item 6 of the plan turns into structured behaviour. Both counts
+        /// are exact (measured 2026-11-28): a change to the reader or to a chip file shows here.
+        /// Six of the refused ones are faults in the 74181 and 74182 files, BUGS.md B15.
         /// </summary>
         [Test]
         public void TheCatalogue_PlainGatesAreAllRead_AndTheRestIsReadOrRefused()
@@ -124,8 +126,14 @@ namespace RetroSchematic.Tests
                 JsonElement root = doc.RootElement;
                 List<string> pins = new();
                 JsonElement pinArray = root.GetProperty("pins");
+                // an active-low pin is named /X in a formula, the same as the behaviour check
+                // reads it; with the bare names every formula on such a pin was refused
                 for (int k = 0; k < pinArray.GetArrayLength(); k++)
-                    pins.Add(pinArray[k].GetProperty("name").GetString()!);
+                {
+                    string name = pinArray[k].GetProperty("name").GetString()!;
+                    bool inv = pinArray[k].TryGetProperty("inverted", out JsonElement iv) && iv.ValueKind == JsonValueKind.True;
+                    pins.Add(ChipPin.KeyOf(name, inv));
+                }
                 if (!root.TryGetProperty("functions", out JsonElement fns) || fns.ValueKind != JsonValueKind.Array)
                     continue;
                 string id = Path.GetFileNameWithoutExtension(files[i]);
@@ -148,7 +156,8 @@ namespace RetroSchematic.Tests
                 }
             }
             TestContext.Out.WriteLine("formulas read: " + read + ", refused: " + refused);
-            Assert.That(read, Is.GreaterThan(0));
+            Assert.That(read, Is.EqualTo(252));
+            Assert.That(refused, Is.EqualTo(279), "six of these are B15 (bare names for active-low pins)");
         }
     }
 }
