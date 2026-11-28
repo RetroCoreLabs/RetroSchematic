@@ -24,13 +24,15 @@ namespace RetroSchematic.Mcp
     /// </summary>
     public sealed partial class SheetTools
     {
+        // the last analysis of each source page, with the file the page was then, so an analysis
+        // is never used for another page after the sources were changed (remove_source renumbers)
+        private readonly Dictionary<int, (PageAnalysis Analysis, int? Dpi, string File)> _analyses = new();
+        private PageAnalyser? _analyser;
+
         /// <summary>
         /// The dpi a PDF source page is rendered at for reading (the boxes then carry it).
         /// </summary>
         public const int ReadDpi = 300;
-
-        private PageAnalyser? _analyser;
-        private readonly Dictionary<int, (PageAnalysis Analysis, int? Dpi)> _analyses = new();
 
         /// <summary>
         /// Runs the page analyser on a source page.
@@ -74,7 +76,7 @@ namespace RetroSchematic.Mcp
             if (e.Catalog != null)
                 ids.UnionWith(e.Catalog.Types());
             PageAnalysis a = _analyser.Analyse(GreyImage.FromEncoded(picture), grid, ids, st);
-            _analyses[source] = (a, dpi);
+            _analyses[source] = (a, dpi, e.Root.Sources![source - 1].File);
             return Report(e.Root, source, a);
         }
 
@@ -107,7 +109,7 @@ namespace RetroSchematic.Mcp
             [Description("The source page that was analysed")] int source = 1)
             => Run(e =>
             {
-                PageFind f = FindOf(source, id);
+                PageFind f = FindOf(e, source, id);
                 SymbolBox box = BoxOf(source, f);
                 string? part = e.AcceptFind(box,
                     string.IsNullOrWhiteSpace(code) ? f.Code : code,
@@ -230,10 +232,13 @@ namespace RetroSchematic.Mcp
             return sb.ToString();
         }
 
-        private PageFind FindOf(int source, int id)
+        private PageFind FindOf(SheetEditor e, int source, int id)
         {
-            if (!_analyses.TryGetValue(source, out (PageAnalysis Analysis, int? Dpi) a))
+            if (!_analyses.TryGetValue(source, out (PageAnalysis Analysis, int? Dpi, string File) a))
                 throw new SheetEditException($"Source page {source} has not been analysed; run analyse_page first.");
+            List<SourcePage>? sources = e.Root.Sources;
+            if (sources == null || source < 1 || source > sources.Count || sources[source - 1].File != a.File)
+                throw new SheetEditException($"Source page {source} is not the page that was analysed ({a.File}); run analyse_page again.");
             List<PageFind> finds = a.Analysis.Finds;
             for (int i = 0; i < finds.Count; i++)
             {

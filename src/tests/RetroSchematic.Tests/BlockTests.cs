@@ -48,6 +48,26 @@ namespace RetroSchematic.Tests
         }
 
         [Test]
+        public void Flatten_KeepsPartValuesAndSignalFacts()
+        {
+            // a passive's value and a signal's supply mark and description are facts of the card,
+            // not of the drawing, so the flat level keeps them
+            Netlist n = new() { Format = "nd-netlist", FormatVersion = 1 };
+            n.Parts.Add(new Part { Ref = "R1", Type = "R", Value = "1K", Tolerance = "5%", ValueConfidence = Confidence.Read });
+            Net vcc = new() { Name = "AVC", Supply = true, Description = "analog supply", Function = new List<string> { "supply" } };
+            vcc.Pins.Add(new PinReference { At = "R1.1" });
+            n.Nets.Add(vcc);
+            Netlist flat = Hierarchy.Flatten(n);
+            Assert.That(flat.Parts[0].Value, Is.EqualTo("1K"));
+            Assert.That(flat.Parts[0].Tolerance, Is.EqualTo("5%"));
+            Assert.That(flat.Parts[0].ValueConfidence, Is.EqualTo(Confidence.Read));
+            Assert.That(flat.Nets[0].Supply, Is.True);
+            Assert.That(flat.Nets[0].Description, Is.EqualTo("analog supply"));
+            Assert.That(flat.Nets[0].Function, Is.EqualTo(new List<string> { "supply" }));
+            Assert.That(flat.Nets[0].Function, Is.Not.SameAs(vcc.Function));
+        }
+
+        [Test]
         public void MakeBlock_ThenDissolve_LeavesTheFlattenedNetlistExactlyAsItWas()
         {
             SheetEditor e = Open();

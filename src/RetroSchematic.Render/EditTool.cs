@@ -69,7 +69,7 @@ namespace RetroSchematic.Render
     public sealed partial class EditTool
     {
         private readonly SheetSession _session;
-        private readonly System.Collections.Generic.List<DrawPoint> _busPoints = new();
+        private readonly List<DrawPoint> _busPoints = new();
         private string _from = "";
 
         /// <summary>
@@ -128,7 +128,7 @@ namespace RetroSchematic.Render
         /// <summary>
         /// The bend points clicked so far for <see cref="BusPathFor"/> (drawing units, on the grid).
         /// </summary>
-        public System.Collections.Generic.IReadOnlyList<DrawPoint> BusPoints => _busPoints;
+        public IReadOnlyList<DrawPoint> BusPoints => _busPoints;
 
         /// <summary>
         /// Starts clicking out the path of a bus. Each press adds a bend point on the grid, made
@@ -173,7 +173,7 @@ namespace RetroSchematic.Render
                 _busPoints.Clear();
                 return;
             }
-            System.Collections.Generic.List<RetroSchematic.Model.Point> mm = new();
+            List<RetroSchematic.Model.Point> mm = new();
             for (int i = 0; i < _busPoints.Count; i++)
                 mm.Add(new RetroSchematic.Model.Point { X = SheetLayout.XToMm(_session.Drawing, _busPoints[i].X), Y = SheetLayout.ToMm(_busPoints[i].Y) });
             _busPoints.Clear();
@@ -188,34 +188,6 @@ namespace RetroSchematic.Render
                         Message += " " + _session.Drawing.BusProblems[i] + ".";
                 }
             });
-        }
-
-        private void AddBusPoint(double x, double y)
-        {
-            double step = WireRouter.Step;
-            double gx = Math.Round(x / step) * step, gy = Math.Round(y / step) * step;
-            if (_busPoints.Count > 0)
-            {
-                DrawPoint last = _busPoints[^1];
-                // a press on (or within a grid step of) the last point finishes the path
-                if (Math.Abs(x - last.X) <= step && Math.Abs(y - last.Y) <= step)
-                {
-                    FinishBusPath();
-                    return;
-                }
-                // level or upright: keep the larger of the two moves
-                if (Math.Abs(gx - last.X) >= Math.Abs(gy - last.Y))
-                    gy = last.Y;
-                else
-                    gx = last.X;
-                if (gx == last.X && gy == last.Y)
-                {
-                    FinishBusPath();
-                    return;
-                }
-            }
-            _busPoints.Add(new DrawPoint(gx, gy));
-            Current = new DrawPoint(gx, gy);
         }
 
         /// <summary>
@@ -482,6 +454,34 @@ namespace RetroSchematic.Render
             _session.Trace("");
             Gesture = EditGesture.None;
             Message = "";
+        }
+
+        private void AddBusPoint(double x, double y)
+        {
+            double step = WireRouter.Step;
+            double gx = Math.Round(x / step) * step, gy = Math.Round(y / step) * step;
+            if (_busPoints.Count > 0)
+            {
+                DrawPoint last = _busPoints[^1];
+                // a press on (or within a grid step of) the last point finishes the path
+                if (Math.Abs(x - last.X) <= step && Math.Abs(y - last.Y) <= step)
+                {
+                    FinishBusPath();
+                    return;
+                }
+                // level or upright: keep the larger of the two moves
+                if (Math.Abs(gx - last.X) >= Math.Abs(gy - last.Y))
+                    gy = last.Y;
+                else
+                    gx = last.X;
+                if (gx == last.X && gy == last.Y)
+                {
+                    FinishBusPath();
+                    return;
+                }
+            }
+            _busPoints.Add(new DrawPoint(gx, gy));
+            Current = new DrawPoint(gx, gy);
         }
 
         private static string PartOf(string owner)

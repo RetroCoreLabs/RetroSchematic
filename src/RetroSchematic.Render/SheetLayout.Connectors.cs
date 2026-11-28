@@ -73,6 +73,8 @@ namespace RetroSchematic.Render
             foreach (KeyValuePair<string, Net> kv in netByPin)
             {
                 int dot = kv.Key.LastIndexOf('.');
+                if (dot <= 0)
+                    continue;
                 string reference = kv.Key.Substring(0, dot);
                 if (!ConnectorPins.IsConnector(reference))
                     continue;

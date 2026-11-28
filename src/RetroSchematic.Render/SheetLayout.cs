@@ -35,14 +35,6 @@ namespace RetroSchematic.Render
     public sealed class LayoutOptions
     {
         /// <summary>
-        /// A copy of these options (the catalogues and other objects are shared, not copied).
-        /// </summary>
-        /// <returns>
-        /// The copy.
-        /// </returns>
-        public LayoutOptions Copy() => (LayoutOptions)MemberwiseClone();
-
-        /// <summary>
         /// Write the small pin number beside each pin line.
         /// </summary>
         public bool ShowPinNumbers { get; set; } = true;
@@ -104,6 +96,14 @@ namespace RetroSchematic.Render
         /// Which of <see cref="Pages"/> to draw (0 = first).
         /// </summary>
         public int Page { get; set; }
+
+        /// <summary>
+        /// A copy of these options (the catalogues and other objects are shared, not copied).
+        /// </summary>
+        /// <returns>
+        /// The copy.
+        /// </returns>
+        public LayoutOptions Copy() => (LayoutOptions)MemberwiseClone();
     }
 
     /// <summary>
@@ -165,6 +165,10 @@ namespace RetroSchematic.Render
         private const double Diamond = 8;
         private const double LabelOffset = 3;
         private const double PartGap = 48;
+
+        // the modern AND-OR-INVERT is two AND shapes in front of a NOR, so it is wider
+        private const double AoiExtra = 20;
+
         /// <summary>
         /// The radius of the small ring at a pin end.
         /// </summary>
@@ -386,6 +390,35 @@ namespace RetroSchematic.Render
         public static double FromMm(double mm) => Margin + (mm * UnitsPerMm);
 
         /// <summary>
+        /// The numbers of a part's pins that are on a signal, lowest first, each once: the pins
+        /// to show for a chip that has no chip file.
+        /// </summary>
+        /// <param name="netlist">
+        /// The level the part is on.
+        /// </param>
+        /// <param name="reference">
+        /// The part, such as 13D.
+        /// </param>
+        /// <returns>
+        /// The pin numbers.
+        /// </returns>
+        public static List<int> PinsOnSignals(Netlist netlist, string reference)
+        {
+            List<int> pins = new();
+            for (int i = 0; i < netlist.Nets.Count; i++)
+            {
+                List<PinReference> on = netlist.Nets[i].Pins;
+                for (int j = 0; j < on.Count; j++)
+                {
+                    if (on[j].PartRef == reference && !pins.Contains(on[j].Pin))
+                        pins.Add(on[j].Pin);
+                }
+            }
+            pins.Sort();
+            return pins;
+        }
+
+        /// <summary>
         /// The less sure of two readings: OPEN, then INFERRED, then READ.
         /// </summary>
         /// <param name="a">
@@ -500,14 +533,13 @@ namespace RetroSchematic.Render
                 }
                 else
                 {
-                    for (int pin = 1; pin <= 64; pin++)
+                    // no chip file: the pins that are on a signal, in number order
+                    List<int> onSignals = PinsOnSignals(netlist, part.Ref);
+                    for (int i = 0; i < onSignals.Count; i++)
                     {
-                        if (netByPin.ContainsKey(part.Ref + "." + pin.ToString(CultureInfo.InvariantCulture)))
-                        {
-                            numbers.Add(pin);
-                            names.Add("");
-                            subs.Add("");
-                        }
+                        numbers.Add(onSignals[i]);
+                        names.Add("");
+                        subs.Add("");
                     }
                 }
                 int left = (numbers.Count + 1) / 2;
@@ -560,9 +592,6 @@ namespace RetroSchematic.Render
         private static double SymbolWidth(Gate g, SymbolStyle style)
             => GateWidth + (style == SymbolStyle.NorskData && g.Kind == GateKind.And ? AndTail : 0) + (style == SymbolStyle.Modern ? 6 : 0)
                 + (style == SymbolStyle.Modern && g.Kind == GateKind.AndOrInvert ? AoiExtra : 0);
-
-        // the modern AND-OR-INVERT is two AND shapes in front of a NOR, so it is wider
-        private const double AoiExtra = 20;
 
         /// <summary>
         /// Room a label takes beyond the pin end: the diamond, a gap, the name and its subscript.
@@ -859,15 +888,15 @@ namespace RetroSchematic.Render
         /// <param name="pinPlans">
         /// Every drawn pin.
         /// </param>
-        /// <returns>
-        /// The names of the signals that got a wire.
-        /// </returns>
         /// <param name="busPins">
         /// Filled with the pins that joined a bus (they get no label).
         /// </param>
         /// <param name="showBuses">
         /// False to leave the buses out (see <see cref="LayoutOptions.ShowBuses"/>).
         /// </param>
+        /// <returns>
+        /// The keys of the signals that got a wire.
+        /// </returns>
         private static HashSet<string> Route(SchematicDrawing d, Netlist netlist, List<Net> candidates, Dictionary<string, PinPlan> pinPlans, HashSet<string> busPins, bool showBuses)
         {
             HashSet<string> wired = new(StringComparer.Ordinal);
@@ -975,12 +1004,10 @@ namespace RetroSchematic.Render
                 for (int j = 0; j < net.Pins.Count; j++)
                     pins.Add(pinPlans[net.Pins[j].At]);
                 pins.Sort((a, b) => a.X != b.X ? a.X.CompareTo(b.X) : a.Y.CompareTo(b.Y));
-                Confidence worst = Confidence.Read;
                 for (int j = 0; j < pins.Count; j++)
                 {
                     ends.Add(new DrawPoint(pins[j].X, pins[j].Y));
                     outward.Add(pins[j].Side);
-                    worst = Worse(worst, PinConfidence(net, pins[j].At));
                 }
                 if (!router.Route(netNumber[net], ends, outward, 120, segments, junctions))
                     continue;
@@ -1010,30 +1037,28 @@ namespace RetroSchematic.Render
         /// </param>
         private static void AddWire(SchematicDrawing d, Net net, List<PinPlan> pins, List<double[]> segments, List<DrawPoint> junctions)
         {
+            Confidence worst = Confidence.Read;
+            for (int j = 0; j < pins.Count; j++)
+                worst = Worse(worst, PinConfidence(net, pins[j].At));
+            d.WireBranches[NetKey(net)] = WireRouter.Branches(segments);
+            string owner = "net:" + NetKey(net);
+            for (int s = 0; s < segments.Count; s++)
             {
-                Confidence worst = Confidence.Read;
-                for (int j = 0; j < pins.Count; j++)
-                    worst = Worse(worst, PinConfidence(net, pins[j].At));
-                d.WireBranches[NetKey(net)] = WireRouter.Branches(segments);
-                string owner = "net:" + NetKey(net);
-                for (int s = 0; s < segments.Count; s++)
+                double[] g = segments[s];
+                // a branch is as sure as its own pin; the first branch also joins the first pin,
+                // so it is as sure as the less sure of those two
+                int branch = (int)g[4];
+                Confidence c = PinConfidence(net, pins[branch].At);
+                if (branch == 1)
+                    c = Worse(c, PinConfidence(net, pins[0].At));
+                d.Items.Add(new DrawItem
                 {
-                    double[] g = segments[s];
-                    // a branch is as sure as its own pin; the first branch also joins the first pin,
-                    // so it is as sure as the less sure of those two
-                    int branch = (int)g[4];
-                    Confidence c = PinConfidence(net, pins[branch].At);
-                    if (branch == 1)
-                        c = Worse(c, PinConfidence(net, pins[0].At));
-                    d.Items.Add(new DrawItem
-                    {
-                        Kind = DrawKind.Line, Role = DrawRole.Wire, Confidence = c, Owner = owner,
-                        X1 = g[0], Y1 = g[1], X2 = g[2], Y2 = g[3], Dashed = c == Confidence.Open,
-                    });
-                }
-                for (int s = 0; s < junctions.Count; s++)
-                    d.Items.Add(new DrawItem { Kind = DrawKind.Circle, Role = DrawRole.Junction, Confidence = worst, Owner = owner, X1 = junctions[s].X, Y1 = junctions[s].Y, X2 = LineWidths.JunctionRadius });
+                    Kind = DrawKind.Line, Role = DrawRole.Wire, Confidence = c, Owner = owner,
+                    X1 = g[0], Y1 = g[1], X2 = g[2], Y2 = g[3], Dashed = c == Confidence.Open,
+                });
             }
+            for (int s = 0; s < junctions.Count; s++)
+                d.Items.Add(new DrawItem { Kind = DrawKind.Circle, Role = DrawRole.Junction, Confidence = worst, Owner = owner, X1 = junctions[s].X, Y1 = junctions[s].Y, X2 = LineWidths.JunctionRadius });
         }
 
         private static Confidence PinConfidence(Net net, string at)
@@ -1131,7 +1156,7 @@ namespace RetroSchematic.Render
                 if (p.Owner.StartsWith("gate:", StringComparison.Ordinal))
                 {
                     Gate g = FindGate(plan, p.Owner.Substring(5));
-                    inner = p.Side < 0 ? plan.X + FramePad : plan.X + FramePad + SymbolWidth(g, style) - (style == SymbolStyle.Modern ? 0 : 0);
+                    inner = p.Side < 0 ? plan.X + FramePad : plan.X + FramePad + SymbolWidth(g, style);
                 }
                 else
                     inner = p.Side < 0 ? plan.X : plan.X + plan.Width;
@@ -1162,7 +1187,8 @@ namespace RetroSchematic.Render
                 if (plan.Gates[i].Id == id)
                     return plan.Gates[i];
             }
-            return plan.Gates[0];
+            // a gate pin is only ever made from one of the plan's own gates
+            throw new InvalidOperationException("Pin owner gate:" + id + " is not a gate of " + plan.Part.Ref + ".");
         }
 
         /// <summary>

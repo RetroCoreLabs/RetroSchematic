@@ -156,6 +156,11 @@ namespace RetroSchematic.Render
                 throw new SheetEditException("There is no block " + block + ".");
             if (CurrentBlock()?.Name == block)
                 throw new SheetEditException("A block cannot hold an instance of itself.");
+            // nor through others: the new block must not hold, at any depth, a block on the
+            // way down to this level (the reader refuses such a sheet: "Block X contains itself")
+            string? loop = LoopThrough(block);
+            if (loop != null)
+                throw new SheetEditException("Block " + block + " holds an instance of block " + loop + ", which this level is inside; a block cannot contain itself.");
             if (Hierarchy.FindInstance(Netlist.Instances, n) != null || FindPart(n) != null)
                 throw new SheetEditException("The name " + n + " is taken on this level.");
             Snapshot();
@@ -251,6 +256,39 @@ namespace RetroSchematic.Render
                     return i;
             }
             return -1;
+        }
+
+        // the block on the way down to this level that the given block holds, at any depth
+        // (itself included), or null when an instance of it here makes no loop
+        private string? LoopThrough(string block)
+        {
+            HashSet<string> above = new(System.StringComparer.Ordinal);
+            List<BlockInstance>? instances = Root.Instances;
+            for (int i = 0; i < _path.Count; i++)
+            {
+                BlockInstance? inst = Hierarchy.FindInstance(instances, _path[i]);
+                BlockDefinition? b = inst == null ? null : Hierarchy.FindBlock(Root, inst.Block);
+                if (b == null)
+                    break;
+                above.Add(b.Name);
+                instances = b.Instances;
+            }
+            if (above.Count == 0)
+                return null;
+            // walk down from the block; each block is looked at once
+            HashSet<string> seen = new(System.StringComparer.Ordinal);
+            List<string> todo = new() { block };
+            for (int t = 0; t < todo.Count; t++)
+            {
+                if (above.Contains(todo[t]))
+                    return todo[t];
+                if (!seen.Add(todo[t]))
+                    continue;
+                BlockDefinition? d = Hierarchy.FindBlock(Root, todo[t]);
+                for (int k = 0; d?.Instances != null && k < d.Instances.Count; k++)
+                    todo.Add(d.Instances[k].Block);
+            }
+            return null;
         }
 
         // every instance of the block, on every level, loses its connection to the port

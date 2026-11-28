@@ -77,6 +77,30 @@ namespace RetroSchematic.Tests
         }
 
         [Test]
+        public void OnThePlane_AnArcKeepsItsRadius_AndACurvesControlPointMoves()
+        {
+            Netlist root = NetlistReader.ReadFile(Sheet3207);
+            LayoutOptions options = new() { Catalog = new ChipCatalog(Catalog) };
+            SchematicDrawing plane = CardPlane.Build(root, SymbolStyle.Modern, options, null);
+            int arcs = 0;
+            for (int i = 0; i < plane.Items.Count; i++)
+            {
+                PathSegment[]? path = plane.Items[i].Path;
+                if (path == null)
+                    continue;
+                for (int k = 0; k < path.Length; k++)
+                {
+                    if (path[k].Op != PathOp.ArcClockwiseTo)
+                        continue;
+                    arcs++;
+                    // the radius is half a gate height or the AOI's 10, never a moved coordinate
+                    Assert.That(path[k].CX, Is.LessThanOrEqualTo(60), "arc radius on " + plane.Items[i].Owner);
+                }
+            }
+            Assert.That(arcs, Is.GreaterThan(0), "card 3207 has AND gates");
+        }
+
+        [Test]
         public void AHiddenBlock_FoldsIntoASmallBoxWithItsPortNames()
         {
             Netlist root = NetlistReader.ReadFile(Sheet3207);

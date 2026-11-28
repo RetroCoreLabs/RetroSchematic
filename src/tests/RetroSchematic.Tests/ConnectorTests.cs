@@ -94,6 +94,10 @@ namespace RetroSchematic.Tests
         [TestCase("A17")]
         [TestCase("ab3")]
         [TestCase("17a")]
+        // a plain number of 1000 or more would share its key with a row pin (1017 is a17)
+        [TestCase("1017")]
+        [TestCase("1000")]
+        [TestCase("a1000")]
         public void ABadPin_IsRefused(string text)
         {
             Assert.That(ConnectorPins.TryParsePin(text, out _), Is.False);

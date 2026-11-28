@@ -16,9 +16,9 @@ using Avalonia.Styling;
 using Avalonia.Threading;
 using RetroSchematic.Desktop.Themes;
 using RetroSchematic.Model;
+using RetroSchematic.Render;
 using PathSegment = RetroSchematic.Render.PathSegment;
 using Point = Avalonia.Point;
-using RetroSchematic.Render;
 
 namespace RetroSchematic.Desktop.Controls
 {
@@ -32,19 +32,34 @@ namespace RetroSchematic.Desktop.Controls
     /// </summary>
     public sealed class SchematicCanvas : Control
     {
+        private static readonly Typeface s_mono = new("Consolas, Courier New, monospace");
+        private static readonly Typeface s_monoBold = new(new FontFamily("Consolas, Courier New, monospace"), FontStyle.Normal, FontWeight.Bold);
+
+        // the hover text shows after the pointer rests on one item for about 400 ms
+        private readonly DispatcherTimer _hover;
+        private readonly System.Diagnostics.Stopwatch _clock = System.Diagnostics.Stopwatch.StartNew();
+
         private SheetSession? _session;
         private EditTool? _tool;
         private double _zoom = 1;
         private Vector _offset;
         private Point? _dragFrom;
+        private bool _panned;
+        private string _hoverOwner = "";
+
+        // the trace pulse: while a signal is traced, each drawn frame asks for the next one
+        // (RequestAnimationFrame), so the pulse runs at the screen's pace and never asks for
+        // more frames than get drawn. A fixed 40 ms timer at Render priority did that before:
+        // on a big sheet a frame takes longer than 40 ms, the queue never emptied, and input
+        // waited behind it (docs/BUGS.md B1). The level itself (how bright, at what moment) is
+        // SheetSession.PulseLevel in the library.
+        private bool _framePending;
+        private bool _tracePulse = true;
 
         private const double MinZoom = 0.1;
         private const double MaxZoom = 20;
         // text smaller than this many screen pixels is not drawn (it cannot be read anyway)
         private const double MinTextPixels = 2.5;
-
-        private static readonly Typeface s_mono = new("Consolas, Courier New, monospace");
-        private static readonly Typeface s_monoBold = new(new FontFamily("Consolas, Courier New, monospace"), FontStyle.Normal, FontWeight.Bold);
 
         /// <summary>
         /// Called after the edit tool did something or refused to; the window shows the message.
@@ -76,22 +91,6 @@ namespace RetroSchematic.Desktop.Controls
         /// The right button was clicked without dragging the view: the window shows its menu.
         /// </summary>
         public event OwnerHandler? MenuRequested;
-
-        private bool _panned;
-
-        // the trace pulse: while a signal is traced, each drawn frame asks for the next one
-        // (RequestAnimationFrame), so the pulse runs at the screen's pace and never asks for
-        // more frames than get drawn. A fixed 40 ms timer at Render priority did that before:
-        // on a big sheet a frame takes longer than 40 ms, the queue never emptied, and input
-        // waited behind it (docs/BUGS.md B1). The level itself (how bright, at what moment) is
-        // SheetSession.PulseLevel in the library.
-        private bool _framePending;
-        private bool _tracePulse = true;
-
-        // the hover text shows after the pointer rests on one item for about 400 ms
-        private readonly DispatcherTimer _hover;
-        private string _hoverOwner = "";
-        private readonly System.Diagnostics.Stopwatch _clock = System.Diagnostics.Stopwatch.StartNew();
 
         /// <summary>
         /// Creates the canvas; it repaints when the theme changes.
@@ -163,12 +162,6 @@ namespace RetroSchematic.Desktop.Controls
         }
 
         /// <inheritdoc/>
-        protected override void OnAttachedToVisualTree(VisualTreeAttachmentEventArgs e)
-        {
-            base.OnAttachedToVisualTree(e);
-        }
-
-        /// <inheritdoc/>
         protected override void OnDetachedFromVisualTree(VisualTreeAttachmentEventArgs e)
         {
             base.OnDetachedFromVisualTree(e);
@@ -196,6 +189,12 @@ namespace RetroSchematic.Desktop.Controls
                 }
                 _session = value;
                 _tool = value == null ? null : new EditTool(value);
+                // the hover text and a view drag belong to the sheet shown before
+                _hover.Stop();
+                _hoverOwner = "";
+                _dragFrom = null;
+                if (HoverText != null)
+                    ShowHover("");
                 if (_session != null)
                 {
                     _session.DrawingChanged += OnDrawingChanged;

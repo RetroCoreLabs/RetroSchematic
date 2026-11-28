@@ -146,7 +146,7 @@ namespace RetroSchematic.Desktop
             if (_session == null)
                 return null;
             int source = ShownSource;
-            double k = ViewScale(source, ReadDpiOfBoxes(source));
+            double k = ViewScale(ReadDpiOfBoxes(source));
             SymbolBox? b = SymbolBoxes.PartBoxAt(_session.Editor.Root, source, x / k, y / k, SheetEditor.WireEndMargin);
             if (b == null)
             {
@@ -198,19 +198,22 @@ namespace RetroSchematic.Desktop
 
         private async void OnAnalysePage(object? sender, RoutedEventArgs e)
         {
-            (GreyImage picture, BoardGrid grid, HashSet<string> ids, int source, int? dpi)? job = AnalysisJob();
-            if (job == null)
-                return;
+            // the sheet the run is for: another sheet opened while it runs does not get its finds
+            SheetSession? session = _session;
             AnalyseButton.IsEnabled = false;
-            ReadStatus.Text = "Analysing the page...";
             try
             {
+                // inside the try: a page picture that cannot be decoded is reported too
+                (GreyImage picture, BoardGrid grid, HashSet<string> ids, int source, int? dpi)? job = AnalysisJob();
+                if (job == null)
+                    return;
+                ReadStatus.Text = "Analysing the page...";
                 PageAnalysis a = await Task.Run(() =>
                 {
                     s_analyser ??= new PageAnalyser(PageAnalyser.DefaultModelsDir);
                     return s_analyser.Analyse(job.Value.picture, job.Value.grid, job.Value.ids);
                 });
-                if (ShownSource == job.Value.source)
+                if (_session == session && ShownSource == job.Value.source)
                     TakeAnalysis(a, job.Value.source, job.Value.dpi);
             }
             catch (Exception ex) when (ex is InvalidOperationException || ex is System.IO.IOException || ex is Microsoft.ML.OnnxRuntime.OnnxRuntimeException)
@@ -299,7 +302,7 @@ namespace RetroSchematic.Desktop
         {
             if (_analysis == null)
                 return;
-            double k = ViewScale(_analysedSource, _analysedDpi);
+            double k = ViewScale(_analysedDpi);
             PageFind? best = null;
             for (int i = 0; i < _analysis.Finds.Count; i++)
             {
@@ -354,7 +357,7 @@ namespace RetroSchematic.Desktop
         }
 
         // shown picture pixels per box pixel: a PDF page is shown at ShowDpi, boxes are at their dpi
-        private static double ViewScale(int source, int? boxDpi) => boxDpi == null ? 1.0 : ShowDpi / (double)boxDpi.Value;
+        private static double ViewScale(int? boxDpi) => boxDpi == null ? 1.0 : ShowDpi / (double)boxDpi.Value;
 
         // the dpi of boxes on a source: a PDF source is read at ReadDpi, a picture at its own pixels
         private int? ReadDpiOfBoxes(int source)
@@ -379,7 +382,7 @@ namespace RetroSchematic.Desktop
                 SymbolBox b = stored[i];
                 if (b.Source != source)
                     continue;
-                double k = ViewScale(source, b.Dpi);
+                double k = ViewScale(b.Dpi);
                 string name = b.Ref ?? b.Text ?? b.Kind;
                 if (b.Gate != null)
                     name += "/" + b.Gate.Value.ToString(CultureInfo.InvariantCulture);
@@ -400,7 +403,7 @@ namespace RetroSchematic.Desktop
             List<FindMark> marks = new();
             if (_analysis != null && _analysedSource == source)
             {
-                double k = ViewScale(source, _analysedDpi);
+                double k = ViewScale(_analysedDpi);
                 for (int i = 0; i < _analysis.Finds.Count; i++)
                 {
                     PageFind f = _analysis.Finds[i];

@@ -146,9 +146,18 @@ public sealed class GreyImage
     /// <returns>
     /// A new picture (or this one for 0).
     /// </returns>
+    /// <exception cref="ArgumentException">
+    /// <paramref name="turnCw"/> is not a whole number of quarter turns.
+    /// </exception>
     public GreyImage Rotate(int turnCw)
     {
         int t = ((turnCw % 360) + 360) % 360;
+        if (t % 90 != 0)
+        {
+            // only quarter turns move pixels onto pixels; any other angle would be read as 270
+            throw new ArgumentException("A picture turns by 0, 90, 180 or 270 degrees, not " + turnCw + ".", nameof(turnCw));
+        }
+
         if (t == 0)
         {
             return this;

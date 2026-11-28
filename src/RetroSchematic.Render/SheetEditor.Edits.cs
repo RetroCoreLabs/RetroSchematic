@@ -93,6 +93,8 @@ namespace RetroSchematic.Render
         /// <summary>
         /// Sets a part's facts. A null value keeps what is there; empty text removes an optional
         /// fact. Value and tolerance are only for passive parts and only as written on the drawing.
+        /// A passive part given a chip type must have its value and tolerance removed in the same
+        /// call, and it no longer serves a chip.
         /// </summary>
         /// <param name="reference">
         /// The part.
@@ -116,7 +118,7 @@ namespace RetroSchematic.Render
         /// A passive part's tolerance as written, or null to keep, or empty to remove.
         /// </param>
         /// <exception cref="SheetEditException">
-        /// Read-only, no such part, an empty type, or a value on a chip.
+        /// Read-only, no such part, an empty type, or a value or tolerance on a chip.
         /// </exception>
         public void SetPartInfo(string reference, string? type, string? function, Confidence? confidence, string? note, string? value = null, string? tolerance = null)
         {
@@ -127,6 +129,10 @@ namespace RetroSchematic.Render
             bool passive = PassiveParts.KindOf(type?.Trim() ?? p.Type) != PassiveKind.None;
             if (!passive && (!string.IsNullOrEmpty(value) || !string.IsNullOrEmpty(tolerance)))
                 throw new SheetEditException("Only a passive part (R, C, D ...) has a value or tolerance; " + reference + " is a " + (type ?? p.Type) + ".");
+            // a passive part turned into a chip must not keep its value or tolerance: the reader
+            // refuses a chip with either, so they must be removed in the same call (empty text)
+            if (!passive && ((value == null && p.Value != null) || (tolerance == null && p.Tolerance != null)))
+                throw new SheetEditException(reference + " has a value or tolerance, which a " + (type ?? p.Type).Trim() + " cannot have; remove them in the same change (empty value and tolerance).");
             Snapshot();
             p = FindPart(reference)!;
             if (type != null)
@@ -141,6 +147,13 @@ namespace RetroSchematic.Render
                 p.Value = value.Trim().Length == 0 ? null : value.Trim();
             if (tolerance != null)
                 p.Tolerance = tolerance.Trim().Length == 0 ? null : tolerance.Trim();
+            if (!passive)
+            {
+                // a chip has no value (so no value confidence) and serves no chip: these facts
+                // belong to passive parts only, and no other edit can remove them
+                p.ValueConfidence = null;
+                p.Serves = null;
+            }
             Done();
         }
 

@@ -61,6 +61,19 @@ namespace RetroSchematic.Render
         };
 
         /// <summary>
+        /// Sets which bus the card is for. Marks the sheet as changed; can be undone.
+        /// </summary>
+        /// <param name="bus">
+        /// The bus.
+        /// </param>
+        public void SetBus(MachineBus bus)
+        {
+            if (bus == Bus && Editor.Root.Sheet.Bus != null)
+                return;
+            Editor.SetBus(bus);
+        }
+
+        /// <summary>
         /// The side-panel text for a connector box: its name, the catalogue entry the sheet
         /// names for it, and its pins with their signals.
         /// </summary>
@@ -94,19 +107,6 @@ namespace RetroSchematic.Render
                 }
             }
             return sb.ToString();
-        }
-
-        /// <summary>
-        /// Sets which bus the card is for. Marks the sheet as changed; can be undone.
-        /// </summary>
-        /// <param name="bus">
-        /// The bus.
-        /// </param>
-        public void SetBus(MachineBus bus)
-        {
-            if (bus == Bus && Editor.Root.Sheet.Bus != null)
-                return;
-            Editor.SetBus(bus);
         }
     }
 }

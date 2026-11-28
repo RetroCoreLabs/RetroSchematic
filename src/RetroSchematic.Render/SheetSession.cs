@@ -729,131 +729,6 @@ namespace RetroSchematic.Render
             return "";
         }
 
-        private static bool Has(string value, string text) => value.Contains(text, StringComparison.OrdinalIgnoreCase);
-
-        private static bool OwnerStartsWithPart(string owner, int start, string part, char separator)
-            => owner.Length > start + part.Length && owner[start + part.Length] == separator
-                && string.CompareOrdinal(owner, start, part, 0, part.Length) == 0;
-
-        private void Relayout()
-        {
-            if (WholeCard)
-            {
-                Drawing = CardPlane.Build(Editor.Root, Style, _options, HiddenBlocks);
-                DrawingChanged?.Invoke(this);
-                return;
-            }
-            PlanPages();
-            Drawing = SheetLayout.Build(Netlist, Style, _options);
-            DrawingChanged?.Invoke(this);
-        }
-
-        private void OnEdited(SheetEditor editor)
-        {
-            Relayout();
-            if (Traced.Length > 0)
-                Trace(Traced);
-            // a pick that no longer exists (a deleted part) is dropped
-            if (Selected.Length > 0 && Describe().Length == 0)
-                Select("");
-        }
-
-        private string DescribePart(string reference)
-        {
-            StringBuilder sb = new();
-            Part? p = Editor.FindPart(reference);
-            if (p == null)
-                return "";
-            sb.Append("Part ").Append(p.Ref).Append(": ").Append(p.Type).Append('\n');
-            if (!string.IsNullOrEmpty(p.Function))
-                sb.Append(p.Function).Append('\n');
-            sb.Append("Reading: ").Append(ConfidenceText(p.Confidence)).Append('\n');
-            if (!string.IsNullOrEmpty(p.Note))
-                sb.Append("Note: ").Append(p.Note).Append('\n');
-            AppendSource(sb);
-            ChipInfo? chip = _options.Catalog?.Get(p.Type);
-            if (_options.Catalog != null)
-            {
-                if (chip == null)
-                    sb.Append("Catalogue: no chip file for ").Append(p.Type).Append('\n');
-                else
-                {
-                    sb.Append("Catalogue: ").Append(chip.Title).Append('\n');
-                    for (int i = 0; i < chip.Formulas.Count; i++)
-                        sb.Append("  ").Append(chip.Formulas[i]).Append('\n');
-                }
-            }
-
-            // the pins and their signals: every pin of the chip file, else the pins on a signal
-            sb.Append("Pins:\n");
-            if (chip != null)
-            {
-                for (int i = 0; i < chip.Pins.Count; i++)
-                    AppendPinLine(sb, p.Ref, chip.Pins[i].Number, SignalNames.PinLine(chip.Pins[i], _options.NameStyle));
-            }
-            else
-            {
-                for (int pin = 1; pin <= 64; pin++)
-                {
-                    if (Editor.NetOf(p.Ref + "." + pin.ToString(CultureInfo.InvariantCulture)) != null)
-                        AppendPinLine(sb, p.Ref, pin, "");
-                }
-            }
-            return sb.ToString();
-        }
-
-        private void AppendPinLine(StringBuilder sb, string reference, int pin, string name)
-        {
-            string at = reference + "." + pin.ToString(CultureInfo.InvariantCulture);
-            Net? net = Editor.NetOf(at);
-            sb.Append("  ").Append(pin.ToString(CultureInfo.InvariantCulture).PadLeft(2));
-            if (name.Length > 0)
-                sb.Append(' ').Append(name.PadRight(5));
-            sb.Append("  ").Append(net == null ? "-" : NameOf(net));
-            if (net != null)
-            {
-                PinReference? r = FindPin(net, at);
-                if (r != null && r.Confidence != Confidence.Read)
-                    sb.Append("  (").Append(ConfidenceText(r.Confidence)).Append(')');
-            }
-            sb.Append('\n');
-        }
-
-        private void AppendSource(StringBuilder sb)
-        {
-            SourceReference s = Netlist.Sheet.Source;
-            sb.Append("Source: sheet ").Append(Netlist.Sheet.Id).Append(", ").Append(s.Document);
-            if (s.PdfPage.HasValue)
-                sb.Append(", page ").Append(s.PdfPage.Value.ToString(CultureInfo.InvariantCulture));
-            sb.Append('\n');
-        }
-
-        private string DescribeGate(string id)
-        {
-            StringBuilder sb = new();
-            for (int i = 0; i < Netlist.Gates.Count; i++)
-            {
-                Gate g = Netlist.Gates[i];
-                if (g.Id != id)
-                    continue;
-                sb.Append("Gate ").Append(g.Id).Append(": ").Append(g.Kind.ToString().ToUpperInvariant()).Append('\n');
-                sb.Append("Inputs: pins ");
-                for (int j = 0; j < g.Inputs.Count; j++)
-                    sb.Append(j == 0 ? "" : ", ").Append(g.Inputs[j].ToString(CultureInfo.InvariantCulture));
-                sb.Append("\nOutput: pin ").Append(g.Output.ToString(CultureInfo.InvariantCulture)).Append('\n');
-                sb.Append("Reading: ").Append(ConfidenceText(g.Confidence)).Append('\n');
-                if (!string.IsNullOrEmpty(g.Note))
-                    sb.Append("Note: ").Append(g.Note).Append('\n');
-            }
-            return sb.ToString();
-        }
-
-        private string DescribeNet(string name)
-        {
-            SignalInfo? info = SignalInfoOf(name);
-            return info == null ? "" : info.Details();
-        }
-
         /// <summary>
         /// The facts of a part on the level shown, for the Details panel.
         /// </summary>
@@ -920,6 +795,174 @@ namespace RetroSchematic.Render
         /// </param>
         public void SetSignalInfo(string key, string? description, DescriptionSource? source, string? note)
             => Editor.SetNetInfo(key, description, source, note);
+
+        /// <summary>
+        /// The members of a bus, as their keys (BD15_0), for the "Bus members" panel.
+        /// </summary>
+        /// <param name="name">
+        /// The bus.
+        /// </param>
+        /// <returns>
+        /// The member keys, or an empty list for no such bus.
+        /// </returns>
+        public List<string> BusMembers(string name)
+        {
+            List<string> list = new();
+            BusLine? bus = Editor.FindBus(name);
+            for (int i = 0; bus != null && i < bus.Members.Count; i++)
+            {
+                Net? n = SheetLayout.FindMember(Netlist, bus.Members[i]);
+                list.Add(n == null ? bus.Members[i].Net + " (not on the sheet)" : NameOf(n));
+            }
+            return list;
+        }
+
+        /// <summary>
+        /// Every signal's key (BD15_0) whose name contains the filter (case does not matter), in
+        /// sheet order, for the New bus dialog.
+        /// </summary>
+        /// <param name="filter">
+        /// The text to look for; empty lists every signal.
+        /// </param>
+        /// <returns>
+        /// The keys.
+        /// </returns>
+        public List<string> SignalKeys(string filter)
+        {
+            List<string> list = new();
+            string f = filter.Trim();
+            for (int i = 0; i < Netlist.Nets.Count; i++)
+            {
+                string key = SheetLayout.NetKey(Netlist.Nets[i]);
+                if (f.Length == 0 || Has(key, f))
+                    list.Add(key);
+            }
+            return list;
+        }
+
+        private static bool Has(string value, string text) => value.Contains(text, StringComparison.OrdinalIgnoreCase);
+
+        private static bool OwnerStartsWithPart(string owner, int start, string part, char separator)
+            => owner.Length > start + part.Length && owner[start + part.Length] == separator
+                && string.CompareOrdinal(owner, start, part, 0, part.Length) == 0;
+
+        private void Relayout()
+        {
+            if (WholeCard)
+            {
+                Drawing = CardPlane.Build(Editor.Root, Style, _options, HiddenBlocks);
+                DrawingChanged?.Invoke(this);
+                return;
+            }
+            PlanPages();
+            Drawing = SheetLayout.Build(Netlist, Style, _options);
+            DrawingChanged?.Invoke(this);
+        }
+
+        private void OnEdited(SheetEditor editor)
+        {
+            Relayout();
+            if (Traced.Length > 0)
+                Trace(Traced);
+            // a pick that no longer exists (a deleted part) is dropped
+            if (Selected.Length > 0 && Describe().Length == 0)
+                Select("");
+        }
+
+        private string DescribePart(string reference)
+        {
+            StringBuilder sb = new();
+            Part? p = Editor.FindPart(reference);
+            if (p == null)
+                return "";
+            sb.Append("Part ").Append(p.Ref).Append(": ").Append(p.Type).Append('\n');
+            if (!string.IsNullOrEmpty(p.Function))
+                sb.Append(p.Function).Append('\n');
+            sb.Append("Reading: ").Append(ConfidenceText(p.Confidence)).Append('\n');
+            if (!string.IsNullOrEmpty(p.Note))
+                sb.Append("Note: ").Append(p.Note).Append('\n');
+            AppendSource(sb);
+            ChipInfo? chip = _options.Catalog?.Get(p.Type);
+            if (_options.Catalog != null)
+            {
+                if (chip == null)
+                    sb.Append("Catalogue: no chip file for ").Append(p.Type).Append('\n');
+                else
+                {
+                    sb.Append("Catalogue: ").Append(chip.Title).Append('\n');
+                    for (int i = 0; i < chip.Formulas.Count; i++)
+                        sb.Append("  ").Append(chip.Formulas[i]).Append('\n');
+                }
+            }
+
+            // the pins and their signals: every pin of the chip file, else the pins on a signal
+            sb.Append("Pins:\n");
+            if (chip != null)
+            {
+                for (int i = 0; i < chip.Pins.Count; i++)
+                    AppendPinLine(sb, p.Ref, chip.Pins[i].Number, SignalNames.PinLine(chip.Pins[i], _options.NameStyle));
+            }
+            else
+            {
+                // every pin of the part that is on a signal, in number order
+                List<int> pins = SheetLayout.PinsOnSignals(Netlist, p.Ref);
+                for (int i = 0; i < pins.Count; i++)
+                    AppendPinLine(sb, p.Ref, pins[i], "");
+            }
+            return sb.ToString();
+        }
+
+        private void AppendPinLine(StringBuilder sb, string reference, int pin, string name)
+        {
+            string at = reference + "." + pin.ToString(CultureInfo.InvariantCulture);
+            Net? net = Editor.NetOf(at);
+            sb.Append("  ").Append(pin.ToString(CultureInfo.InvariantCulture).PadLeft(2));
+            if (name.Length > 0)
+                sb.Append(' ').Append(name.PadRight(5));
+            sb.Append("  ").Append(net == null ? "-" : NameOf(net));
+            if (net != null)
+            {
+                PinReference? r = FindPin(net, at);
+                if (r != null && r.Confidence != Confidence.Read)
+                    sb.Append("  (").Append(ConfidenceText(r.Confidence)).Append(')');
+            }
+            sb.Append('\n');
+        }
+
+        private void AppendSource(StringBuilder sb)
+        {
+            SourceReference s = Netlist.Sheet.Source;
+            sb.Append("Source: sheet ").Append(Netlist.Sheet.Id).Append(", ").Append(s.Document);
+            if (s.PdfPage.HasValue)
+                sb.Append(", page ").Append(s.PdfPage.Value.ToString(CultureInfo.InvariantCulture));
+            sb.Append('\n');
+        }
+
+        private string DescribeGate(string id)
+        {
+            StringBuilder sb = new();
+            for (int i = 0; i < Netlist.Gates.Count; i++)
+            {
+                Gate g = Netlist.Gates[i];
+                if (g.Id != id)
+                    continue;
+                sb.Append("Gate ").Append(g.Id).Append(": ").Append(g.Kind.ToString().ToUpperInvariant()).Append('\n');
+                sb.Append("Inputs: pins ");
+                for (int j = 0; j < g.Inputs.Count; j++)
+                    sb.Append(j == 0 ? "" : ", ").Append(g.Inputs[j].ToString(CultureInfo.InvariantCulture));
+                sb.Append("\nOutput: pin ").Append(g.Output.ToString(CultureInfo.InvariantCulture)).Append('\n');
+                sb.Append("Reading: ").Append(ConfidenceText(g.Confidence)).Append('\n');
+                if (!string.IsNullOrEmpty(g.Note))
+                    sb.Append("Note: ").Append(g.Note).Append('\n');
+            }
+            return sb.ToString();
+        }
+
+        private string DescribeNet(string name)
+        {
+            SignalInfo? info = SignalInfoOf(name);
+            return info == null ? "" : info.Details();
+        }
 
         private string DescribeInstance(string name)
         {
@@ -996,50 +1039,6 @@ namespace RetroSchematic.Render
                 sb.Append('\n').Append(SignalInfo.Of(Editor, net, NameStyle, BusSignals).Details());
             }
             return sb.ToString();
-        }
-
-        /// <summary>
-        /// The members of a bus, as their keys (BD15_0), for the "Bus members" panel.
-        /// </summary>
-        /// <param name="name">
-        /// The bus.
-        /// </param>
-        /// <returns>
-        /// The member keys, or an empty list for no such bus.
-        /// </returns>
-        public List<string> BusMembers(string name)
-        {
-            List<string> list = new();
-            BusLine? bus = Editor.FindBus(name);
-            for (int i = 0; bus != null && i < bus.Members.Count; i++)
-            {
-                Net? n = SheetLayout.FindMember(Netlist, bus.Members[i]);
-                list.Add(n == null ? bus.Members[i].Net + " (not on the sheet)" : NameOf(n));
-            }
-            return list;
-        }
-
-        /// <summary>
-        /// Every signal's key (BD15_0) whose name contains the filter (case does not matter), in
-        /// sheet order, for the New bus dialog.
-        /// </summary>
-        /// <param name="filter">
-        /// The text to look for; empty lists every signal.
-        /// </param>
-        /// <returns>
-        /// The keys.
-        /// </returns>
-        public List<string> SignalKeys(string filter)
-        {
-            List<string> list = new();
-            string f = filter.Trim();
-            for (int i = 0; i < Netlist.Nets.Count; i++)
-            {
-                string key = SheetLayout.NetKey(Netlist.Nets[i]);
-                if (f.Length == 0 || Has(key, f))
-                    list.Add(key);
-            }
-            return list;
         }
 
         private string DescribeBus(string name)

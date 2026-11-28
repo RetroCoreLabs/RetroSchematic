@@ -70,6 +70,22 @@ namespace RetroSchematic.Tests
         }
 
         [Test]
+        public void RotateTurnsByQuarterTurnsAndRefusesAnyOtherAngle()
+        {
+            // 3 x 2:  1 2 3 / 4 5 6
+            GreyImage g = new GreyImage(3, 2, new byte[] { 1, 2, 3, 4, 5, 6 });
+            GreyImage cw = g.Rotate(90);
+            Assert.That(cw.Width, Is.EqualTo(2));
+            Assert.That(cw.Height, Is.EqualTo(3));
+            Assert.That(cw.Pixels, Is.EqualTo(new byte[] { 4, 1, 5, 2, 6, 3 }));
+            Assert.That(g.Rotate(-90).Pixels, Is.EqualTo(g.Rotate(270).Pixels));
+            Assert.That(g.Rotate(270).Pixels, Is.EqualTo(new byte[] { 3, 6, 2, 5, 1, 4 }));
+            Assert.That(g.Rotate(180).Pixels, Is.EqualTo(new byte[] { 6, 5, 4, 3, 2, 1 }));
+            Assert.That(g.Rotate(360), Is.SameAs(g));
+            Assert.Throws<ArgumentException>(() => g.Rotate(45));
+        }
+
+        [Test]
         public void OpeningABarShiftsTheRunOnePixelAsOpenCvDoes()
         {
             // measured with OpenCV 4: a run at 5..69 opened with a 60-long bar comes out at 6..70
@@ -216,9 +232,9 @@ namespace RetroSchematic.Tests
             Assert.That(a.Scale, Is.EqualTo(1.0));
             Assert.That(a.Style, Is.EqualTo(PageStyle.Hand));
 
-            // the prototype's counts are the floor, with a margin of 2 for the port
-            Assert.That(chips, Is.InRange(pChips - 2, pChips + 2));
-            Assert.That(gates, Is.InRange(pGates - 2, pGates + 2));
+            // the port finds exactly the prototype's chips and gates
+            Assert.That(chips, Is.EqualTo(pChips));
+            Assert.That(gates, Is.EqualTo(pGates));
             Assert.That(a.Milliseconds, Is.LessThan(15000), "a few seconds on a desktop CPU");
 
             // same symbols: every prototype chip and gate has a find of the same kind at the same place
@@ -226,6 +242,7 @@ namespace RetroSchematic.Tests
             int sameCode = 0;
             int sameType = 0;
             int total = 0;
+            List<string> misses = new List<string>();
             string[] kinds = { "chips", "gates" };
             for (int k = 0; k < kinds.Length; k++)
             {
@@ -235,6 +252,7 @@ namespace RetroSchematic.Tests
                     total++;
                     JsonElement b = list[i].GetProperty("box");
                     JsonElement r = list[i].GetProperty("ref");
+                    bool boxHit = false;
                     for (int j = 0; j < a.Finds.Count; j++)
                     {
                         PageFind f = a.Finds[j];
@@ -242,23 +260,41 @@ namespace RetroSchematic.Tests
                             && Math.Abs(f.Width - b[2].GetInt32()) <= 2 && Math.Abs(f.Height - b[3].GetInt32()) <= 2)
                         {
                             sameBox++;
+                            boxHit = true;
                             string? want = r.ValueKind == JsonValueKind.String ? r.GetString() : null;
                             sameCode += f.Code == want ? 1 : 0;
+                            if (f.Code != want)
+                            {
+                                misses.Add($"code {kinds[k]} {i} box {b}: want {want ?? "null"} got {f.Code ?? "null"}");
+                            }
+
                             if (k == 0)
                             {
                                 JsonElement t = list[i].GetProperty("type");
-                                sameType += f.TypeId == (t.ValueKind == JsonValueKind.String ? t.GetString() : null) ? 1 : 0;
+                                string? wt = t.ValueKind == JsonValueKind.String ? t.GetString() : null;
+                                sameType += f.TypeId == wt ? 1 : 0;
+                                if (f.TypeId != wt)
+                                {
+                                    misses.Add($"type chips {i} box {b}: want {wt ?? "null"} got {f.TypeId ?? "null"}");
+                                }
                             }
                             break;
                         }
+                    }
+
+                    if (!boxHit)
+                    {
+                        misses.Add($"box {kinds[k]} {i} box {b} ref {r}");
                     }
                 }
             }
 
             TestContext.Out.WriteLine($"same box {sameBox} of {total}, same code {sameCode} of {total}, same chip type {sameType} of {pChips}");
-            Assert.That(sameType, Is.GreaterThanOrEqualTo(pChips - 1));
-            Assert.That(sameBox, Is.GreaterThanOrEqualTo(total - 2));
-            Assert.That(sameCode, Is.GreaterThanOrEqualTo(total - 4));
+            // every prototype symbol must match in box, position code and chip type; each miss is named
+            Assert.That(misses, Is.Empty, string.Join("; ", misses));
+            Assert.That(sameType, Is.EqualTo(pChips));
+            Assert.That(sameBox, Is.EqualTo(total));
+            Assert.That(sameCode, Is.EqualTo(total));
         }
     }
 }

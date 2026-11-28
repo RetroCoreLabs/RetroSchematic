@@ -387,6 +387,13 @@ namespace RetroSchematic.Render
                     p.Position = new Point { X = p.Position.X + dx, Y = p.Position.Y + dy };
                 Netlist.Parts.Add(p);
             }
+            // a passive part follows the chip it serves when that chip was renamed (else it would
+            // name a chip of this level that has the old name, or none)
+            for (int i = 0; i < b.Parts.Count; i++)
+            {
+                if (b.Parts[i].Serves != null && rename.TryGetValue(b.Parts[i].Serves!, out string? served))
+                    b.Parts[i].Serves = served;
+            }
             for (int i = 0; i < b.Gates.Count; i++)
             {
                 Gate g = b.Gates[i];
@@ -417,7 +424,6 @@ namespace RetroSchematic.Render
                     }
                 }
             }
-            Dictionary<string, string> netRename = new(StringComparer.Ordinal);
             for (int i = 0; i < b.Nets.Count; i++)
             {
                 Net n = b.Nets[i];
@@ -433,10 +439,7 @@ namespace RetroSchematic.Render
                     continue;
                 }
                 if (FindNet(n.Name, n.Active) != null)
-                {
-                    netRename[SheetLayout.NetKey(n)] = instance + "/" + n.Name;
                     n.Name = instance + "/" + n.Name;
-                }
                 Netlist.Nets.Add(n);
             }
             // inner instances come up too; their connections name inside signals
@@ -458,13 +461,17 @@ namespace RetroSchematic.Render
                 }
                 Netlist.Instances!.Add(inner);
             }
-            // the inside's fixed wire paths, for signals that came up whole
+            // the inside's fixed wire paths, for signals that came up whole. A path names its signal
+            // as it was inside; the clone keeps the order of the block's signals, so the same place
+            // in the copy is that signal, under the name it has here now
             for (int i = 0; b.Layout != null && i < b.Layout.Wires.Count; i++)
             {
                 WirePath w = b.Layout.Wires[i];
-                Net? n = NetlistReader.FindNet(Netlist.Nets, new SignalRef { Net = w.Net, Active = w.Active });
-                if (n == null || joins.ContainsValue(n))
+                Net? was = NetlistReader.FindNet(original.Nets, new SignalRef { Net = w.Net, Active = w.Active });
+                int at = was == null ? -1 : original.Nets.IndexOf(was);
+                if (at < 0 || joins.ContainsKey(b.Nets[at]))
                     continue;
+                w.Net = b.Nets[at].Name;
                 Netlist.Layout ??= new SheetLayoutSection();
                 Netlist.Layout.Wires.Add(w);
             }

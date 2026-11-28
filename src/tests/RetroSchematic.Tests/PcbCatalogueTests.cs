@@ -214,5 +214,39 @@ namespace RetroSchematic.Tests
             Assert.That(File.Exists(Path.Combine(sheetDir, "my-files", "photos", "322049-component-side-I-new.jpg")), Is.True);
             Assert.That(e.Files.Holds(e.Root.Photos[1].File), Is.False, "a .rsc links");
         }
+
+        /// <summary>
+        /// A refused import writes no file at all: the clash with the last photo is found
+        /// before the photos ahead of it are copied.
+        /// </summary>
+        [Test]
+        public void Import_IntoRsc_WithAClashingFile_WritesNothing()
+        {
+            string sheetDir = Path.Combine(_dir, "sheet");
+            string photos = Path.Combine(sheetDir, "card-files", "photos");
+            Directory.CreateDirectory(photos);
+            File.WriteAllBytes(Path.Combine(photos, "322049-component-side-I-new.jpg"), new byte[] { 1, 2, 3 });
+            SheetEditor e = new(SheetEditor.NewSheet("T", "t", MachineBus.Nord10), null) { ReadOnly = false, Files = new SheetAttachments { Folder = sheetDir } };
+            SheetEditException ex = Assert.Throws<SheetEditException>(() => e.ImportFromCatalogue(PcbCatalogue.Load(CatalogueFile).Find("322049")[0], Path.Combine(sheetDir, "card.rsc")))!;
+            Assert.That(ex.Message, Does.Contain("A different file is already at"));
+            Assert.That(File.Exists(Path.Combine(photos, "322049-component-side-I-old.jpg")), Is.False, "the first photo was not copied");
+            Assert.That(File.Exists(Path.Combine(photos, "322049-solder-side-I-old.jpg")), Is.False, "the second photo was not copied");
+            Assert.That(e.Root.Photos, Is.Null);
+        }
+
+        /// <summary>
+        /// The catalogue may put more than one space after "position"; the note still gives the
+        /// catalogue's own spelling of the position.
+        /// </summary>
+        [Test]
+        public void Import_SwitchTextWithTwoSpaces_GivesTheCatalogueSpellingInTheNote()
+        {
+            File.WriteAllText(CatalogueFile, Json.Replace("(position E1)", "(position  E1)", System.StringComparison.Ordinal), new UTF8Encoding(false));
+            Netlist n = SheetEditor.NewSheet("T", "t", MachineBus.Nord10);
+            n.Switches = new() { new SwitchBlock { Ref = "1E", LeverCount = 4 } };
+            SheetEditor e = new(n, null) { ReadOnly = false };
+            e.ImportFromCatalogue(PcbCatalogue.Load(CatalogueFile).Find("322049")[0], null);
+            Assert.That(e.Root.Switches![0].MoreSources![0].Note, Is.EqualTo("The catalogue writes the position row letter first: its E1 is our 1E."));
+        }
     }
 }

@@ -105,6 +105,8 @@ namespace RetroSchematic.Model
         public static SheetCheckResult Run(Netlist root, ChipCatalog? catalog)
         {
             SheetCheckResult r = new();
+            // writing sets the format version the file would get; a check must not change the sheet
+            int version = root.FormatVersion;
             try
             {
                 NetlistReader.Parse(NetlistReader.Write(root));
@@ -113,11 +115,15 @@ namespace RetroSchematic.Model
             {
                 r.Invalid = e.Message;
             }
-            Level(r, "top", root.Parts, root.Gates, root.Nets, catalog);
+            finally
+            {
+                root.FormatVersion = version;
+            }
+            Level(r, "top", "", root.Parts, root.Gates, root.Nets, catalog);
             for (int i = 0; root.Blocks != null && i < root.Blocks.Count; i++)
             {
                 BlockDefinition b = root.Blocks[i];
-                Level(r, "block " + b.Name, b.Parts, b.Gates, b.Nets, catalog);
+                Level(r, "block " + b.Name, b.Name + "/", b.Parts, b.Gates, b.Nets, catalog);
             }
             r.Missing.AddRange(r.MissingParts.Keys);
             return r;
@@ -148,13 +154,13 @@ namespace RetroSchematic.Model
             return sb.ToString();
         }
 
-        private static void Level(SheetCheckResult r, string level, List<Part> parts, List<Gate> gates, List<Net> nets, ChipCatalog? catalog)
+        // prefix: the part's name as listed starts with it: empty on the top level (13D), BLOCK/
+        // inside a block (BLOCK/13D)
+        private static void Level(SheetCheckResult r, string level, string prefix, List<Part> parts, List<Gate> gates, List<Net> nets, ChipCatalog? catalog)
         {
             r.Levels++;
             r.Parts += parts.Count;
             r.Nets += nets.Count;
-            // the part's name as listed: 13D on the top level, BLOCK/13D inside a block
-            string prefix = level == "top" ? "" : level.Substring(6) + "/";
             Dictionary<string, Part> byRef = new(StringComparer.Ordinal);
             for (int i = 0; i < parts.Count; i++)
             {

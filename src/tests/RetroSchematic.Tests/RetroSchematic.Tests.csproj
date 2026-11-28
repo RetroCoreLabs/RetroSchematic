@@ -13,6 +13,8 @@
     <ProjectReference Include="..\..\RetroSchematic.Render\RetroSchematic.Render.csproj" />
     <ProjectReference Include="..\..\RetroSchematic.Mcp\RetroSchematic.Mcp.csproj" />
     <ProjectReference Include="..\..\RetroSchematic.Recognition\RetroSchematic.Recognition.csproj" />
+    <!-- the command-line tool, so its commands are tested by calling Program.Main -->
+    <ProjectReference Include="..\..\RetroSchematic.Cli\RetroSchematic.Cli.csproj" />
   </ItemGroup>
   <ItemGroup>
     <None Include="..\..\sheets\**\*.rsc;..\..\sheets\**\*.rsx;..\..\sheets\**\*.png;..\..\sheets\**\*.jpg" Link="sheets\%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />

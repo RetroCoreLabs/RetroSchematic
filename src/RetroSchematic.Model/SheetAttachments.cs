@@ -57,6 +57,11 @@ namespace RetroSchematic.Model
         public string? Folder { get; set; }
 
         /// <summary>
+        /// The names held in memory (the entries of a .rsx and every imported file).
+        /// </summary>
+        public IReadOnlyCollection<string> HeldNames => _held.Keys;
+
+        /// <summary>
         /// The store for a sheet file: the zip entries of a .rsx are read into memory, the links
         /// of a .rsc are read from disk when asked for.
         /// </summary>
@@ -86,11 +91,6 @@ namespace RetroSchematic.Model
             }
             return a;
         }
-
-        /// <summary>
-        /// The names held in memory (the entries of a .rsx and every imported file).
-        /// </summary>
-        public IReadOnlyCollection<string> HeldNames => _held.Keys;
 
         /// <summary>
         /// Puts a file's bytes into the store under a name (replacing one of that name).
@@ -248,10 +248,13 @@ namespace RetroSchematic.Model
 
             // plain text: links, relative to the new folder
             string sideFolder = Path.GetFileNameWithoutExtension(path) + "-files";
+            // the held file each side-folder link was written from, so two held files with one
+            // file name never land on the same link
+            Dictionary<string, string> written = new(StringComparer.Ordinal);
             for (int i = 0; copy.Sources != null && i < copy.Sources.Count; i++)
-                copy.Sources[i].File = Relink(copy.Sources[i].File, folder, sideFolder + "/sources/");
+                copy.Sources[i].File = Relink(copy.Sources[i].File, folder, sideFolder + "/sources/", written);
             for (int i = 0; copy.Photos != null && i < copy.Photos.Count; i++)
-                copy.Photos[i].File = Relink(copy.Photos[i].File, folder, sideFolder + "/photos/");
+                copy.Photos[i].File = Relink(copy.Photos[i].File, folder, sideFolder + "/photos/", written);
             SheetFile.WriteText(path, toJson(copy));
             _held.Clear();
             Folder = folder;
@@ -259,12 +262,20 @@ namespace RetroSchematic.Model
         }
 
         // a link for a sheet in another folder: a held file is written out beside the sheet, a
-        // file on disk keeps its place and gets a new relative path
-        private string Relink(string name, string folder, string sidePrefix)
+        // file on disk keeps its place and gets a new relative path. Two held files with the same
+        // file name (from different folders) get -2, -3 ... so neither overwrites the other
+        private string Relink(string name, string folder, string sidePrefix, Dictionary<string, string> written)
         {
             if (_held.TryGetValue(name, out byte[]? bytes))
             {
-                string link = sidePrefix + FileName(name);
+                string first = sidePrefix + FileName(name);
+                string link = first;
+                string stem = first.Substring(0, first.Length - Path.GetExtension(first).Length);
+                for (int n = 2; written.TryGetValue(link, out string? from) && from != name; n++)
+                    link = stem + "-" + n.ToString(System.Globalization.CultureInfo.InvariantCulture) + Path.GetExtension(first);
+                if (written.ContainsKey(link))
+                    return link;
+                written[link] = name;
                 string full = Path.Combine(folder, link.Replace('/', Path.DirectorySeparatorChar));
                 Directory.CreateDirectory(Path.GetDirectoryName(full)!);
                 File.WriteAllBytes(full, bytes);

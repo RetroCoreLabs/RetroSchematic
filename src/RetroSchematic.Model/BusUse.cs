@@ -298,6 +298,83 @@ namespace RetroSchematic.Model
             return list;
         }
 
+        /// <summary>
+        /// The role in words, as the window and the report show it.
+        /// </summary>
+        /// <param name="pin">
+        /// The chip pin.
+        /// </param>
+        /// <returns>
+        /// The text.
+        /// </returns>
+        public static string RoleText(BusChipPin pin) => pin.Role switch
+        {
+            BusRole.Drives => pin.OutputType.Length > 0 ? "drives (" + pin.OutputType + ")" : "drives",
+            BusRole.Receives => "receives",
+            BusRole.Passive => "passive part",
+            _ => "not catalogued",
+        };
+
+        /// <summary>
+        /// A Markdown report of the bus use of many cards: per bus, one table per signal with the
+        /// card, the backplane pin, and every chip pin with what it does.
+        /// </summary>
+        /// <param name="uses">
+        /// The signals of every card (from <see cref="Of"/>).
+        /// </param>
+        /// <returns>
+        /// The Markdown text.
+        /// </returns>
+        public static string ToMarkdown(List<BusSignalUse> uses)
+        {
+            StringBuilder sb = new();
+            sb.Append("# Backplane bus use per card\n\n");
+            sb.Append("Made by RetroSchematic from the sheet files. For every backplane signal a card uses: the pin, and every chip pin the\n");
+            sb.Append("signal reaches through the card's blocks, with what the pin does according to the chip catalogue. \"not catalogued\"\n");
+            sb.Append("means the chip has no catalogue file yet; nothing is guessed.\n");
+            MachineBus[] order = { MachineBus.Nd100, MachineBus.Nord10, MachineBus.Unknown };
+            for (int b = 0; b < order.Length; b++)
+            {
+                bool any = false;
+                for (int i = 0; i < uses.Count && !any; i++)
+                    any = uses[i].Bus == order[b];
+                if (!any)
+                    continue;
+                sb.Append("\n## ").Append(order[b] == MachineBus.Nd100 ? "ND-100 bus (backplane plugs A, B and C)" : order[b] == MachineBus.Nord10 ? "NORD-10 bus (card-edge fingers)" : "Bus not known").Append("\n\n");
+                // summary: signal x card
+                sb.Append("| Card | Signal | Pin | Bus catalogue | Driven by the card | Read by the card |\n|---|---|---|---|---|---|\n");
+                for (int i = 0; i < uses.Count; i++)
+                {
+                    BusSignalUse u = uses[i];
+                    if (u.Bus != order[b])
+                        continue;
+                    sb.Append("| ").Append(u.Card).Append(" | ").Append(Cell(u.Signal)).Append(" | ").Append(Cell(string.Join(", ", u.BackplanePins)))
+                        .Append(" | ").Append(Cell(u.CatalogueName ?? "")).Append(" | ").Append(u.Driven ? "yes" : "").Append(" | ").Append(u.Received ? "yes" : "").Append(" |\n");
+                }
+                for (int i = 0; i < uses.Count; i++)
+                {
+                    BusSignalUse u = uses[i];
+                    if (u.Bus != order[b])
+                        continue;
+                    sb.Append("\n### ").Append(u.Card).Append(' ').Append(Cell(u.Signal)).Append(" (").Append(Cell(string.Join(", ", u.BackplanePins))).Append(")\n\n");
+                    if (u.Chips.Count == 0)
+                    {
+                        sb.Append("No chip pin on this signal (a supply, or not read yet).\n");
+                        continue;
+                    }
+                    sb.Append("| Block | Part | Type | Pin | Pin name | What it does |\n|---|---|---|---|---|---|\n");
+                    for (int k = 0; k < u.Chips.Count; k++)
+                    {
+                        BusChipPin c = u.Chips[k];
+                        sb.Append("| ").Append(Cell(c.Path.Length == 0 ? "(top)" : c.Path.Substring(c.Path.LastIndexOf('/') + 1))).Append(" | ").Append(Cell(c.Part)).Append(" | ").Append(Cell(c.Type))
+                            .Append(c.ReadFrom != null ? " (pins from " + c.ReadFrom + ")" : "").Append(" | ").Append(Cell(c.Pin)).Append(" | ").Append(Cell(c.PinName))
+                            .Append(" | ").Append(RoleText(c)).Append(" |\n");
+                    }
+                }
+            }
+            return sb.ToString();
+        }
+
         // the chip pins of one signal on one level, then the same signal inside every instance it
         // is connected to; depth stops a block that (wrongly) contains itself
         private static void Follow(Netlist root, List<Net> nets, List<Part> parts, List<BlockInstance>? instances, string name, ActiveLevel active,
@@ -406,83 +483,6 @@ namespace RetroSchematic.Model
                     return nets[i].Active;
             }
             return ActiveLevel.None;
-        }
-
-        /// <summary>
-        /// The role in words, as the window and the report show it.
-        /// </summary>
-        /// <param name="pin">
-        /// The chip pin.
-        /// </param>
-        /// <returns>
-        /// The text.
-        /// </returns>
-        public static string RoleText(BusChipPin pin) => pin.Role switch
-        {
-            BusRole.Drives => pin.OutputType.Length > 0 ? "drives (" + pin.OutputType + ")" : "drives",
-            BusRole.Receives => "receives",
-            BusRole.Passive => "passive part",
-            _ => "not catalogued",
-        };
-
-        /// <summary>
-        /// A Markdown report of the bus use of many cards: per bus, one table per signal with the
-        /// card, the backplane pin, and every chip pin with what it does.
-        /// </summary>
-        /// <param name="uses">
-        /// The signals of every card (from <see cref="Of"/>).
-        /// </param>
-        /// <returns>
-        /// The Markdown text.
-        /// </returns>
-        public static string ToMarkdown(List<BusSignalUse> uses)
-        {
-            StringBuilder sb = new();
-            sb.Append("# Backplane bus use per card\n\n");
-            sb.Append("Made by RetroSchematic from the sheet files. For every backplane signal a card uses: the pin, and every chip pin the\n");
-            sb.Append("signal reaches through the card's blocks, with what the pin does according to the chip catalogue. \"not catalogued\"\n");
-            sb.Append("means the chip has no catalogue file yet; nothing is guessed.\n");
-            MachineBus[] order = { MachineBus.Nd100, MachineBus.Nord10, MachineBus.Unknown };
-            for (int b = 0; b < order.Length; b++)
-            {
-                bool any = false;
-                for (int i = 0; i < uses.Count && !any; i++)
-                    any = uses[i].Bus == order[b];
-                if (!any)
-                    continue;
-                sb.Append("\n## ").Append(order[b] == MachineBus.Nd100 ? "ND-100 bus (backplane plugs A, B and C)" : order[b] == MachineBus.Nord10 ? "NORD-10 bus (card-edge fingers)" : "Bus not known").Append("\n\n");
-                // summary: signal x card
-                sb.Append("| Card | Signal | Pin | Bus catalogue | Driven by the card | Read by the card |\n|---|---|---|---|---|---|\n");
-                for (int i = 0; i < uses.Count; i++)
-                {
-                    BusSignalUse u = uses[i];
-                    if (u.Bus != order[b])
-                        continue;
-                    sb.Append("| ").Append(u.Card).Append(" | ").Append(Cell(u.Signal)).Append(" | ").Append(Cell(string.Join(", ", u.BackplanePins)))
-                        .Append(" | ").Append(Cell(u.CatalogueName ?? "")).Append(" | ").Append(u.Driven ? "yes" : "").Append(" | ").Append(u.Received ? "yes" : "").Append(" |\n");
-                }
-                for (int i = 0; i < uses.Count; i++)
-                {
-                    BusSignalUse u = uses[i];
-                    if (u.Bus != order[b])
-                        continue;
-                    sb.Append("\n### ").Append(u.Card).Append(' ').Append(Cell(u.Signal)).Append(" (").Append(Cell(string.Join(", ", u.BackplanePins))).Append(")\n\n");
-                    if (u.Chips.Count == 0)
-                    {
-                        sb.Append("No chip pin on this signal (a supply, or not read yet).\n");
-                        continue;
-                    }
-                    sb.Append("| Block | Part | Type | Pin | Pin name | What it does |\n|---|---|---|---|---|---|\n");
-                    for (int k = 0; k < u.Chips.Count; k++)
-                    {
-                        BusChipPin c = u.Chips[k];
-                        sb.Append("| ").Append(Cell(c.Path.Length == 0 ? "(top)" : c.Path.Substring(c.Path.LastIndexOf('/') + 1))).Append(" | ").Append(Cell(c.Part)).Append(" | ").Append(Cell(c.Type))
-                            .Append(c.ReadFrom != null ? " (pins from " + c.ReadFrom + ")" : "").Append(" | ").Append(Cell(c.Pin)).Append(" | ").Append(Cell(c.PinName))
-                            .Append(" | ").Append(RoleText(c)).Append(" |\n");
-                    }
-                }
-            }
-            return sb.ToString();
         }
 
         // a table cell: a | or a ~ would be read as Markdown

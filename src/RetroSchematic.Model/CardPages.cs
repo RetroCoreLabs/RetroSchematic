@@ -285,12 +285,6 @@ namespace RetroSchematic.Model
             }
         }
 
-        private static void CheckNamed(HashSet<string> ids, string what, string? page)
-        {
-            if (page != null && !ids.Contains(page))
-                throw new NetlistException($"{what} is on page {page}, which is not in the pages list.");
-        }
-
         /// <summary>
         /// Turns a version 1 or 2 file into version 3 with one page: the page takes the sheet's
         /// title and number, is read from the first source page (when there is one), and holds
@@ -384,6 +378,12 @@ namespace RetroSchematic.Model
                 if (Find(netlist, id) == null)
                     return id;
             }
+        }
+
+        private static void CheckNamed(HashSet<string> ids, string what, string? page)
+        {
+            if (page != null && !ids.Contains(page))
+                throw new NetlistException($"{what} is on page {page}, which is not in the pages list.");
         }
     }
 }

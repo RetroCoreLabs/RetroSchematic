@@ -51,6 +51,9 @@ namespace RetroSchematic.Render
             }
             if (nets.Count == 0)
                 throw new SheetEditException("A bus needs at least one signal.");
+            // the same rule as SetBusPath: no path yet, or a line of at least two points
+            if (path != null && path.Count == 1)
+                throw new SheetEditException("A bus path needs at least two points, or none to set later.");
             CheckPath(path);
             for (int i = 0; i < nets.Count; i++)
                 CheckNotOnBus(nets[i], null);
@@ -190,14 +193,15 @@ namespace RetroSchematic.Render
         }
 
         /// <summary>
-        /// The signals a member text names, in sheet order. The text is one of:
-        /// - a pattern with * (any characters), matched against each signal's
-        /// key: BD*_0 is every BD signal with subscript 0;
-        /// - a numbered range, NAME first-last, with an optional _0 or _1:
-        /// IDATA0-7, BD0-15_1;
-        /// - a single key (BD15_0) or a name only one signal has.
-        /// Several may be given separated by commas or spaces.
+        /// The signals a member text names, in sheet order. Several may be given, separated by
+        /// commas, semicolons or spaces.
         /// </summary>
+        /// <remarks>
+        /// Each piece of the text is one of:
+        /// - a pattern with * (any characters) matched against each signal's key: BD*_0 is every BD signal with subscript 0;
+        /// - a numbered range, NAME first-last, with an optional _0 or _1 (IDATA0-7, BD0-15_1); numbers with no signal are skipped;
+        /// - a single key (BD15_0) or a name only one signal has.
+        /// </remarks>
         /// <param name="text">
         /// The text.
         /// </param>

@@ -103,13 +103,18 @@ namespace RetroSchematic.Desktop
         }
 
         /// <summary>
+        /// Why the defaults could not be saved the last time they were applied, or null.
+        /// </summary>
+        public string? SaveProblem { get; private set; }
+
+        /// <summary>
         /// Stores the defaults and the sheet's values and tells the main window. The sheet is
         /// only changed when one of its values differs from what it holds.
         /// </summary>
         public void ApplyChoices()
         {
             UiSettings.Instance.FromDefaults(ReadDefaults());
-            UiSettings.Instance.Save();
+            SaveProblem = UiSettings.Instance.Save();
             if (_session != null)
             {
                 SheetDisplay next = ReadSheet();

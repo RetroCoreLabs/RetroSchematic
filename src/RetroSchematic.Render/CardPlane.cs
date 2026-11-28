@@ -245,7 +245,10 @@ namespace RetroSchematic.Render
                     for (int k = 0; k < moved.Length; k++)
                     {
                         PathSegment s = c.Path[k];
-                        moved[k] = new PathSegment(s.Op, s.X + dx, s.Y + dy, s.CX + dx, s.CY + dy);
+                        // only a curve's CX, CY is a point; an arc's CX is its radius and stays
+                        moved[k] = s.Op == PathOp.QuadTo
+                            ? new PathSegment(s.Op, s.X + dx, s.Y + dy, s.CX + dx, s.CY + dy)
+                            : new PathSegment(s.Op, s.X + dx, s.Y + dy, s.CX, s.CY);
                     }
                     c.Path = moved;
                 }

@@ -169,7 +169,8 @@ namespace RetroSchematic.Model
         }
 
         /// <summary>
-        /// The part whose box on a source page holds a point (the smallest such box), or null.
+        /// The part box on a source page that holds a point (the smallest such box); when no box
+        /// holds it, the nearest box within <paramref name="margin"/>; else null.
         /// </summary>
         /// <param name="netlist">
         /// The card.

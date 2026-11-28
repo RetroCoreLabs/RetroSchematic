@@ -33,6 +33,15 @@ namespace RetroSchematic.Tests
         }
 
         [Test]
+        public void AnInputEdgeThatIsNotRisingOrFalling_IsRefused()
+        {
+            // a stage has figures for a rising and a falling output only; an enable edge must not
+            // be worked out as one of them
+            Assert.Throws<System.ArgumentException>(() => PathDelay.Calculate(new[] { Buffer }, OutputEdge.FloatToHigh));
+            Assert.Throws<System.ArgumentException>(() => PathDelay.Calculate(new[] { Buffer }, OutputEdge.Access));
+        }
+
+        [Test]
         public void TwoInvertersBringTheEdgeBack()
         {
             PathDelayResult r = PathDelay.Calculate(new[] { Inverter, Inverter }, OutputEdge.LowToHigh);

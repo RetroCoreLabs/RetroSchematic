@@ -225,7 +225,8 @@ namespace RetroSchematic.Mcp
             StringBuilder sb = new();
             for (int i = 0; i < pages.Count; i++)
             {
-                string outPath = request.Page == "all"
+                // a card without pages has one drawn page with no id: it goes to the path as given
+                string outPath = request.Page == "all" && pages[i].Id.Length > 0
                     ? Path.Combine(Path.GetDirectoryName(Path.GetFullPath(path)) ?? "", Path.GetFileNameWithoutExtension(path) + "-" + pages[i].Id + ".svg")
                     : path;
                 try

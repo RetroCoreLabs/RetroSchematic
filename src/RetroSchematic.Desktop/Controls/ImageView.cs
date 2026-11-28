@@ -13,8 +13,8 @@ using Avalonia.Input;
 using Avalonia.Media;
 using Avalonia.Media.Imaging;
 using RetroSchematic.Model;
-using Point = Avalonia.Point;
 using RetroSchematic.Render;
+using Point = Avalonia.Point;
 
 namespace RetroSchematic.Desktop.Controls
 {
@@ -296,9 +296,18 @@ namespace RetroSchematic.Desktop.Controls
             EmptyText = emptyText;
             if (bytes != null)
             {
-                using MemoryStream ms = new(bytes, writable: false);
-                _bitmap = new Bitmap(ms);
-                _pxPerUnit = _bitmap.Size.Width > 0 ? _bitmap.PixelSize.Width / _bitmap.Size.Width : 1;
+                try
+                {
+                    using MemoryStream ms = new(bytes, writable: false);
+                    _bitmap = new Bitmap(ms);
+                    _pxPerUnit = _bitmap.Size.Width > 0 ? _bitmap.PixelSize.Width / _bitmap.Size.Width : 1;
+                }
+                catch (Exception ex) when (ex is ArgumentException || ex is InvalidOperationException || ex is IOException || ex is NotSupportedException)
+                {
+                    // a file that is not a picture this program can read: the view says why
+                    _bitmap = null;
+                    EmptyText = "The picture cannot be shown: " + ex.Message;
+                }
             }
             _fitted = false;
             InvalidateVisual();
@@ -415,7 +424,7 @@ namespace RetroSchematic.Desktop.Controls
                 context.DrawGeometry(new SolidColorBrush(Color.FromArgb(alpha, c.R, c.G, c.B)), edge, g);
                 // the position name on a small paper tag at the box's top left
                 FormattedText t = new(b.Ref, System.Globalization.CultureInfo.InvariantCulture, FlowDirection.LeftToRight, Typeface.Default, 12, ink);
-                Point at = ToScreen(TopLeft(b.Corners));
+                Point at = TopLeftOnScreen(b.Corners);
                 Rect tag = new(at.X + 2, at.Y + 2, t.Width + 6, t.Height + 2);
                 context.FillRectangle(paper, tag, 3);
                 context.DrawText(t, new Point(tag.X + 3, tag.Y + 1));
@@ -511,14 +520,16 @@ namespace RetroSchematic.Desktop.Controls
 
         private static double Distance(Point a, Point b) => Math.Sqrt(((a.X - b.X) * (a.X - b.X)) + ((a.Y - b.Y) * (a.Y - b.Y)));
 
-        // the corner nearest the top left of the screen
-        private static GridPoint TopLeft(GridPoint[] c)
+        // the corner nearest the top left of the screen; measured on screen, so a turned
+        // picture still gets its tag at the top left
+        private Point TopLeftOnScreen(GridPoint[] c)
         {
-            GridPoint best = c[0];
+            Point best = ToScreen(c[0]);
             for (int i = 1; i < c.Length; i++)
             {
-                if (c[i].X + c[i].Y < best.X + best.Y)
-                    best = c[i];
+                Point p = ToScreen(c[i]);
+                if (p.X + p.Y < best.X + best.Y)
+                    best = p;
             }
             return best;
         }

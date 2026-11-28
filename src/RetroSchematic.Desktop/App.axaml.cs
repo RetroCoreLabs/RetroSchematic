@@ -35,8 +35,10 @@ namespace RetroSchematic.Desktop
                 MainWindow window = new();
                 // a sheet named on the command line, else the one open last time
                 string? path = desktop.Args != null && desktop.Args.Length > 0 ? desktop.Args[0] : UiSettings.Instance.LastSheet;
+                // a file that cannot be read any more is reported in the status bar, so the
+                // program still starts
                 if (!string.IsNullOrEmpty(path) && File.Exists(path))
-                    window.OpenSheet(path);
+                    window.TryOpen(path);
                 desktop.MainWindow = window;
             }
             base.OnFrameworkInitializationCompleted();

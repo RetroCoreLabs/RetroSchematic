@@ -246,7 +246,9 @@ namespace RetroSchematic.Model
                     ids.Add(new Net
                     {
                         Name = prefix + n.Name, Active = n.Active, Drive = n.Drive, DriveConfidence = n.DriveConfidence,
-                        PullUp = n.PullUp, Note = n.Note, Printed = n.Printed,
+                        PullUp = n.PullUp, Note = n.Note, Printed = n.Printed, Supply = n.Supply,
+                        Description = n.Description, DescriptionSource = n.DescriptionSource,
+                        Function = n.Function == null ? null : new List<string>(n.Function),
                     });
                 }
                 id[n] = k;
@@ -262,7 +264,13 @@ namespace RetroSchematic.Model
             for (int i = 0; i < parts.Count; i++)
             {
                 Part p = parts[i];
-                flat.Parts.Add(new Part { Ref = prefix + p.Ref, Type = p.Type, Function = p.Function, Confidence = p.Confidence, Note = p.Note });
+                // Serves and Page are left out: they name places in the drawing (a board position,
+                // a page) that do not exist in the one flat level
+                flat.Parts.Add(new Part
+                {
+                    Ref = prefix + p.Ref, Type = p.Type, Function = p.Function, Confidence = p.Confidence, Note = p.Note,
+                    Value = p.Value, Tolerance = p.Tolerance, ValueConfidence = p.ValueConfidence,
+                });
             }
             for (int i = 0; i < gates.Count; i++)
             {
@@ -298,10 +306,10 @@ namespace RetroSchematic.Model
                 Expand(root, b.Parts, b.Gates, b.Nets, b.Instances, prefix + inst.Name + "/", inner, flat, ids, places);
             }
         }
-    
+
         /// <summary>
         /// One signal on one level and the flattened signal it is part of.
         /// </summary>
         private sealed record Place(string Prefix, Net Net, int Id);
-}
+    }
 }

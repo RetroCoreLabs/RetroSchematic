@@ -171,6 +171,7 @@ namespace RetroSchematic.Desktop
             if (_session == null)
                 return null;
             BoardWindow w = new(_session);
+            KeepForSheet(w);
             w.Show(this);
             return w;
         }
@@ -225,7 +226,8 @@ namespace RetroSchematic.Desktop
                 bool there = File.Exists(path);
                 // the underscore would be read as an access key: double it
                 MenuItem item = new() { Header = (i + 1) + "  " + path.Replace("_", "__") + (there ? "" : "  (missing)"), IsEnabled = there };
-                item.Click += (s, a) => OpenSheet(path);
+                // a file changed since it was listed is reported, not thrown
+                item.Click += (s, a) => TryOpen(path);
                 recent.Items.Add(item);
             }
             recent.IsEnabled = list.Count > 0;
@@ -252,16 +254,29 @@ namespace RetroSchematic.Desktop
         public void ShowBusChip(string sheetFile, string path, string part)
         {
             if (_session == null || (sheetFile.Length > 0 && !string.Equals(Path.GetFullPath(_session.SheetPath ?? ""), Path.GetFullPath(sheetFile), StringComparison.OrdinalIgnoreCase)))
-                OpenSheet(sheetFile);
+            {
+                if (!TryOpen(sheetFile))
+                    return;
+            }
             if (_session == null)
                 return;
             while (_session.LevelNames().Count > 1)
                 _session.LeaveInstance();
-            if (path.Length > 0)
+            try
             {
-                string[] steps = path.Split('/');
-                for (int i = 0; i < steps.Length; i++)
-                    _session.OpenInstance(steps[i]);
+                if (path.Length > 0)
+                {
+                    string[] steps = path.Split('/');
+                    for (int i = 0; i < steps.Length; i++)
+                        _session.OpenInstance(steps[i]);
+                }
+            }
+            catch (SheetEditException ex)
+            {
+                // the block path came from the report, which may be older than the sheet
+                StatusText.Text = "Bus use: " + ex.Message;
+                ShowEditState();
+                return;
             }
             _session.Select("part:" + part);
             StatusText.Text = "Bus use: part " + part + (path.Length > 0 ? " inside " + path : "") + ".";

@@ -6,6 +6,7 @@
 
 using System.IO;
 using PDFtoImage;
+using PDFtoImage.Exceptions;
 
 namespace RetroSchematic.Render
 {
@@ -40,9 +41,16 @@ namespace RetroSchematic.Render
             if (page < 1 || page > count)
                 throw new IOException("The PDF has " + count + " pages; page " + page + " does not exist.");
             using MemoryStream png = new();
+            try
+            {
 #pragma warning disable CA1416 // PDFium runs on Windows, Linux and macOS, the platforms this program is built for
-            Conversion.SavePng(png, pdf, page - 1, options: new RenderOptions(Dpi: dpi));
+                Conversion.SavePng(png, pdf, page - 1, options: new RenderOptions(Dpi: dpi));
 #pragma warning restore CA1416
+            }
+            catch (PdfException e)
+            {
+                throw new IOException("The PDF page " + page + " cannot be drawn: " + e.Message, e);
+            }
             return png.ToArray();
         }
 
@@ -55,11 +63,22 @@ namespace RetroSchematic.Render
         /// <returns>
         /// The page count.
         /// </returns>
+        /// <exception cref="IOException">
+        /// The bytes are not a PDF that PDFium can open.
+        /// </exception>
         public static int Count(byte[] pdf)
         {
+            try
+            {
 #pragma warning disable CA1416
-            return Conversion.GetPageCount(pdf);
+                return Conversion.GetPageCount(pdf);
 #pragma warning restore CA1416
+            }
+            catch (PdfException e)
+            {
+                // the PDFium wrapper's own error, given as the IOException callers already handle
+                throw new IOException("The file is not a PDF that can be read: " + e.Message, e);
+            }
         }
     }
 }

@@ -18,13 +18,13 @@ namespace RetroSchematic.Desktop.Themes
     /// <summary>
     /// Runtime theming, the same design as RetroCommander's ThemeManager (RetroCommander repository,
     /// RetroCommander.Desktop/Themes/ThemeManager.cs), so the RetroCore Labs tools look and switch alike:
-    ///   * Every brush the XAML uses is supplied PER theme through
-    ///     <see cref="IResourceDictionary.ThemeDictionaries"/>.
-    ///   * Switching theme only sets <see cref="Application.RequestedThemeVariant"/>; every
-    ///     {DynamicResource ...} lookup follows, so the whole window re-colours at once.
-    ///   * Custom themes are a <see cref="ThemeVariant"/> that INHERITS Light or Dark, so Avalonia's
-    ///     own Fluent controls (buttons, scroll bars, DataGrid) keep drawing correctly.
-    ///   * The chosen theme is saved in %APPDATA%\RetroSchematic\ui-settings.json.
+    ///  - Every brush the XAML uses is supplied PER theme through
+    ///    <see cref="IResourceDictionary.ThemeDictionaries"/>.
+    ///  - Switching theme only sets <see cref="Application.RequestedThemeVariant"/>; every
+    ///    {DynamicResource ...} lookup follows, so the whole window re-colours at once.
+    ///  - Custom themes are a <see cref="ThemeVariant"/> that INHERITS Light or Dark, so Avalonia's
+    ///    own Fluent controls (buttons, scroll bars, DataGrid) keep drawing correctly.
+    ///  - The chosen theme is saved in %APPDATA%\RetroSchematic\ui-settings.json.
     ///
     /// Added for this program: the drawing brushes (paper, ink, part frame, inferred reading, note,
     /// selection). The schematic canvas looks them up by key on every paint, so a theme change
@@ -33,9 +33,6 @@ namespace RetroSchematic.Desktop.Themes
     /// </summary>
     public sealed class ThemeManager
     {
-        private readonly List<ThemeDefinition> _themes = new();
-        private Application? _app;
-
         // The brush keys, in the same order as Palette.ToArray(). Keep the two lists aligned;
         // MainWindowTests.EveryTheme_GivesEveryBrush checks that every theme gives every key.
         private static readonly string[] s_brushKeys =
@@ -77,6 +74,9 @@ namespace RetroSchematic.Desktop.Themes
             SchematicNetLabelKey,
             AccentHoverKey,
         };
+
+        private readonly List<ThemeDefinition> _themes = new();
+        private Application? _app;
 
         /// <summary>
         /// Brush key: the paper behind the drawing.
@@ -164,27 +164,6 @@ namespace RetroSchematic.Desktop.Themes
         /// </summary>
         public const string AccentHoverKey = "FluentAccentHoverBrush";
 
-        /// <summary>
-        /// The brush key for a simulated value, or null for <see cref="SignalValue.NotSimulated"/>
-        /// (the item keeps its ink and reading colour).
-        /// </summary>
-        /// <param name="value">
-        /// The value.
-        /// </param>
-        /// <returns>
-        /// The brush key, or null.
-        /// </returns>
-        public static string? ValueKey(SignalValue value) => value switch
-        {
-            SignalValue.NotSimulated => null,
-            SignalValue.Unknown => ValueUnknownKey,
-            SignalValue.Zero => ValueZeroKey,
-            SignalValue.One => ValueOneKey,
-            SignalValue.NotDriven => ValueNotDrivenKey,
-            SignalValue.Conflict => ValueConflictKey,
-            _ => throw new ArgumentOutOfRangeException(nameof(value), value, "a signal value this program does not know"),
-        };
-
         private ThemeManager()
         {
             BuildThemes();
@@ -209,6 +188,30 @@ namespace RetroSchematic.Desktop.Themes
         /// The applied theme (set by <see cref="Initialize"/>).
         /// </summary>
         public ThemeDefinition Current { get; private set; } = null!;
+
+        /// <summary>
+        /// The brush key for a simulated value, or null for <see cref="SignalValue.NotSimulated"/>
+        /// (the item keeps its ink and reading colour).
+        /// </summary>
+        /// <param name="value">
+        /// The value.
+        /// </param>
+        /// <returns>
+        /// The brush key, or null.
+        /// </returns>
+        /// <exception cref="ArgumentOutOfRangeException">
+        /// A value this program does not know.
+        /// </exception>
+        public static string? ValueKey(SignalValue value) => value switch
+        {
+            SignalValue.NotSimulated => null,
+            SignalValue.Unknown => ValueUnknownKey,
+            SignalValue.Zero => ValueZeroKey,
+            SignalValue.One => ValueOneKey,
+            SignalValue.NotDriven => ValueNotDrivenKey,
+            SignalValue.Conflict => ValueConflictKey,
+            _ => throw new ArgumentOutOfRangeException(nameof(value), value, "a signal value this program does not know"),
+        };
 
         /// <summary>
         /// Registers every theme's brushes on the application and applies the saved theme (Light
@@ -236,20 +239,22 @@ namespace RetroSchematic.Desktop.Themes
         /// <param name="persist">
         /// True to save the choice for the next start.
         /// </param>
-        public void Apply(string themeId, bool persist = true)
+        /// <returns>
+        /// Null, or why the choice could not be saved (for the status bar).
+        /// </returns>
+        public string? Apply(string themeId, bool persist = true)
         {
             if (_app == null)
-                return;
+                return null;
             ThemeDefinition? theme = FindById(themeId);
             if (theme == null)
-                return;
+                return null;
             Current = theme;
             _app.RequestedThemeVariant = theme.Variant;
-            if (persist)
-            {
-                UiSettings.Instance.Theme = theme.Id;
-                UiSettings.Instance.Save();
-            }
+            if (!persist)
+                return null;
+            UiSettings.Instance.Theme = theme.Id;
+            return UiSettings.Instance.Save();
         }
 
         private ThemeDefinition? FindById(string? id)
@@ -641,13 +646,6 @@ namespace RetroSchematic.Desktop.Themes
         /// </summary>
         public string ErrorText = "#FFFFFF";
 
-
-
-
-
-
-
-
         /// <summary>
         /// A simulated signal with no value yet.
         /// </summary>
@@ -673,10 +671,6 @@ namespace RetroSchematic.Desktop.Themes
         /// </summary>
         public string ValueConflict = "#FF0000";
 
-
-
-
-
         /// <summary>
         /// An accent button under the pointer; null uses the accent colour.
         /// </summary>
@@ -685,6 +679,9 @@ namespace RetroSchematic.Desktop.Themes
         /// <summary>
         /// The colours in brush-key order.
         /// </summary>
+        /// <param name="st">
+        /// The drawing colours of the same theme, from the Render library.
+        /// </param>
         /// <returns>
         /// The hex colours, one per brush key, in the key list's order.
         /// </returns>

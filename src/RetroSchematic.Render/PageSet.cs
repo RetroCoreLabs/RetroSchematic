@@ -63,16 +63,16 @@ namespace RetroSchematic.Render
     /// </summary>
     public sealed class PageSet
     {
+        private readonly Dictionary<string, int> _partPage = new(StringComparer.Ordinal);
+        private readonly Dictionary<string, int> _connectorPage = new(StringComparer.Ordinal);
+        private readonly Dictionary<string, int> _instancePage = new(StringComparer.Ordinal);
+
         /// <summary>
         /// A card page with more chips than this (passive parts not counted) is split when the
         /// page layout is "split automatically". The limit is a choice, not read from anything:
         /// about the number of chips that fit an A3 drawing at the size the viewer draws.
         /// </summary>
         public const int DefaultChipLimit = 16;
-
-        private readonly Dictionary<string, int> _partPage = new(StringComparer.Ordinal);
-        private readonly Dictionary<string, int> _connectorPage = new(StringComparer.Ordinal);
-        private readonly Dictionary<string, int> _instancePage = new(StringComparer.Ordinal);
 
         private PageSet(Netlist netlist)
         {
@@ -158,12 +158,6 @@ namespace RetroSchematic.Render
             set.PlaceConnectors();
             set.PlaceInstances();
             return set;
-        }
-
-        private void Add(int page, string part)
-        {
-            Pages[page].Parts.Add(part);
-            _partPage[part] = page;
         }
 
         /// <summary>
@@ -294,6 +288,12 @@ namespace RetroSchematic.Render
                     return i;
             }
             return -1;
+        }
+
+        private void Add(int page, string part)
+        {
+            Pages[page].Parts.Add(part);
+            _partPage[part] = page;
         }
 
         // A connector box goes on its own card page. When that page is split, it goes on the
@@ -471,6 +471,10 @@ namespace RetroSchematic.Render
             int pages = (chips + chipLimit - 1) / chipLimit;
             int cap = ((chips + pages - 1) / pages) + Math.Max(1, ((chips + pages - 1) / pages) / 4);
 
+            // two sets for Weight, kept and cleared for each pair instead of made anew
+            HashSet<int> inA = new();
+            HashSet<int> both = new();
+
             // 4: join the pair that shares the most signals while it fits
             while (true)
             {
@@ -483,7 +487,7 @@ namespace RetroSchematic.Render
                         int size = sa + ChipCount(parts, groups[b]);
                         if (size > cap)
                             continue;
-                        int w = Weight(netsOf, groups[a], groups[b]);
+                        int w = Weight(netsOf, groups[a], groups[b], inA, both);
                         if (w > bestW || (w == bestW && w > 0 && size < bestSize))
                         {
                             bestA = a;
@@ -507,7 +511,7 @@ namespace RetroSchematic.Render
                 int best = 1, bestW = -1;
                 for (int b = 1; b < groups.Count; b++)
                 {
-                    int w = Weight(netsOf, groups[0], groups[b]);
+                    int w = Weight(netsOf, groups[0], groups[b], inA, both);
                     if (w > bestW)
                     {
                         best = b;
@@ -542,16 +546,16 @@ namespace RetroSchematic.Render
             return c;
         }
 
-        // how many signals two groups share
-        private static int Weight(List<int>[] netsOf, List<int> a, List<int> b)
+        // how many signals two groups share; inA and both are scratch sets, cleared here
+        private static int Weight(List<int>[] netsOf, List<int> a, List<int> b, HashSet<int> inA, HashSet<int> both)
         {
-            HashSet<int> inA = new();
+            inA.Clear();
+            both.Clear();
             for (int i = 0; i < a.Count; i++)
             {
                 for (int k = 0; k < netsOf[a[i]].Count; k++)
                     inA.Add(netsOf[a[i]][k]);
             }
-            HashSet<int> both = new();
             for (int i = 0; i < b.Count; i++)
             {
                 for (int k = 0; k < netsOf[b[i]].Count; k++)

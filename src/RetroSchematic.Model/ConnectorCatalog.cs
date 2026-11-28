@@ -78,6 +78,9 @@ namespace RetroSchematic.Model
             if (!Directory.Exists(dir))
                 return c;
             string[] files = Directory.GetFiles(dir, "*.json");
+            // the disk gives no fixed order; sorted, the same files always read the same way
+            // (when two files have one id, the later name wins every time)
+            Array.Sort(files, StringComparer.Ordinal);
             for (int i = 0; i < files.Length; i++)
                 c.Read(File.ReadAllText(files[i]));
             return c;

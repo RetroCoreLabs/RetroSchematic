@@ -205,8 +205,15 @@ namespace RetroSchematic.Desktop
             string? path = file?.TryGetLocalPath();
             if (path == null)
                 return;
-            File.WriteAllText(path, BusUse.ToMarkdown(new List<BusSignalUse>(_shown)));
-            _status.Text = "Saved " + path;
+            try
+            {
+                File.WriteAllText(path, BusUse.ToMarkdown(new List<BusSignalUse>(_shown)));
+                _status.Text = "Saved " + path;
+            }
+            catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException)
+            {
+                _status.Text = "Could not save " + path + ": " + ex.Message;
+            }
         }
     }
 }

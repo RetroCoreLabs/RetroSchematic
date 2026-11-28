@@ -363,12 +363,6 @@ namespace RetroSchematic.Desktop.Controls
             Card("IconPinTable", "Levers (" + s.Levers.Count.ToString(CultureInfo.InvariantCulture) + ")", levers);
         }
 
-        // a board value, or "not known" in the muted colour
-        private static TextBlock Value(string? v) => v == null ? Text("not known", "detail-muted") : Text(v, "detail-value");
-
-        private static string? Count(int? n, string one, string many)
-            => n == null ? null : n.Value.ToString(CultureInfo.InvariantCulture) + " " + (n.Value == 1 ? one : many);
-
         /// <summary>
         /// Shows a connector, a bus or a block: its facts and the signals on it, each row a link
         /// that traces its signal.
@@ -406,34 +400,6 @@ namespace RetroSchematic.Desktop.Controls
             for (int i = 0; i < l.Rows.Count; i++)
                 list.Children.Add(ListRow(i, l.Rows[i]));
             Card("IconSignal", "Signals (" + l.Rows.Count.ToString(CultureInfo.InvariantCulture) + ")", list);
-        }
-
-        // a list row: the row's own name (monospace), the signal, the extra word
-        private static Grid ListColumns()
-        {
-            Grid g = new();
-            g.ColumnDefinitions.Add(new ColumnDefinition(new Avalonia.Controls.GridLength(62)));
-            g.ColumnDefinitions.Add(new ColumnDefinition(1, Avalonia.Controls.GridUnitType.Star));
-            g.ColumnDefinitions.Add(new ColumnDefinition(new Avalonia.Controls.GridLength(96)));
-            return g;
-        }
-
-        // the whole row is the link: a click traces the row's signal
-        private Button ListRow(int index, SignalLink r)
-        {
-            Grid g = ListColumns();
-            TextBlock label = new() { Text = r.Label };
-            label.Classes.Add("detail-mono");
-            g.Children.Add(label);
-            Cell(g, r.NetName.Length > 0 ? r.NetName : "-", 1, "");
-            Cell(g, r.Extra, 2, "dir");
-            Button row = new() { Content = g, Tag = r.NetKey, IsEnabled = r.NetKey.Length > 0 };
-            row.Classes.Add("pin-row");
-            if (index % 2 == 1)
-                row.Classes.Add("alt");
-            row.Click += (s, e) => SignalClicked?.Invoke(r.NetKey);
-            PinRows.Add(r.Label);
-            return row;
         }
 
         /// <summary>
@@ -489,6 +455,40 @@ namespace RetroSchematic.Desktop.Controls
                 }
             }
             return _folded.Contains(key);
+        }
+
+        // a board value, or "not known" in the muted colour
+        private static TextBlock Value(string? v) => v == null ? Text("not known", "detail-muted") : Text(v, "detail-value");
+
+        private static string? Count(int? n, string one, string many)
+            => n == null ? null : n.Value.ToString(CultureInfo.InvariantCulture) + " " + (n.Value == 1 ? one : many);
+
+        // a list row: the row's own name (monospace), the signal, the extra word
+        private static Grid ListColumns()
+        {
+            Grid g = new();
+            g.ColumnDefinitions.Add(new ColumnDefinition(new Avalonia.Controls.GridLength(62)));
+            g.ColumnDefinitions.Add(new ColumnDefinition(1, Avalonia.Controls.GridUnitType.Star));
+            g.ColumnDefinitions.Add(new ColumnDefinition(new Avalonia.Controls.GridLength(96)));
+            return g;
+        }
+
+        // the whole row is the link: a click traces the row's signal
+        private Button ListRow(int index, SignalLink r)
+        {
+            Grid g = ListColumns();
+            TextBlock label = new() { Text = r.Label };
+            label.Classes.Add("detail-mono");
+            g.Children.Add(label);
+            Cell(g, r.NetName.Length > 0 ? r.NetName : "-", 1, "");
+            Cell(g, r.Extra, 2, "dir");
+            Button row = new() { Content = g, Tag = r.NetKey, IsEnabled = r.NetKey.Length > 0 };
+            row.Classes.Add("pin-row");
+            if (index % 2 == 1)
+                row.Classes.Add("alt");
+            row.Click += (s, e) => SignalClicked?.Invoke(r.NetKey);
+            PinRows.Add(r.Label);
+            return row;
         }
 
         private void Clear()

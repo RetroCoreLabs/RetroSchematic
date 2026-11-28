@@ -81,6 +81,9 @@ namespace RetroSchematic.Desktop
         {
             _root.Children.Clear();
             _connectors.Clear();
+            // the old thumbnails left the window with the rows that showed them
+            for (int i = 0; i < Thumbnails.Count; i++)
+                Thumbnails[i]?.Dispose();
             Thumbnails.Clear();
             Netlist n = _session.Editor.Root;
             bool editing = !_session.Editor.ReadOnly;
@@ -464,9 +467,12 @@ namespace RetroSchematic.Desktop
         private Control Thumb(string file, int? pdfPage)
         {
             Bitmap? bmp = null;
+            string why = "cannot be read";
             try
             {
                 byte[]? bytes = _session.Editor.Files.Read(file);
+                if (bytes == null)
+                    why = "the file is not there";
                 if (bytes != null && SheetAttachments.IsPdf(file))
                     bytes = pdfPage != null && SheetEditor.Pdf != null ? SheetEditor.Pdf(bytes, pdfPage.Value, 24) : null;
                 if (bytes != null)
@@ -477,11 +483,13 @@ namespace RetroSchematic.Desktop
             }
             catch (Exception ex) when (ex is IOException || ex is ArgumentException || ex is InvalidOperationException)
             {
+                // the row still names the file; the box says why there is no picture
                 bmp = null;
+                why = "cannot be read: " + ex.Message;
             }
             Thumbnails.Add(bmp);
             if (bmp == null)
-                return new Border { Width = ThumbWidth, Height = 90, Child = Muted("cannot be read") };
+                return new Border { Width = ThumbWidth, Height = 90, Child = Muted(why) };
             return new Image { Source = bmp, Width = ThumbWidth, Stretch = Stretch.Uniform };
         }
 

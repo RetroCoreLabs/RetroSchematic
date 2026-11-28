@@ -43,7 +43,7 @@ namespace RetroSchematic.Mcp
             [Description("Card page the bus is drawn on (a card with pages); empty for the page the tools work on")] string? page = null)
             => OnPage(page, e =>
             {
-                List<Point>? points = string.IsNullOrWhiteSpace(path) ? null : ParseBranches(path)[0];
+                List<Point>? points = string.IsNullOrWhiteSpace(path) ? null : ParsePath(path);
                 e.CreateBus(name, new List<string> { members }, points);
                 return "Created bus " + name + " with " + e.FindBus(name)!.Members.Count + " signals. " + BusReport(e, name);
             });
@@ -64,7 +64,7 @@ namespace RetroSchematic.Mcp
         public string SetBusPath([Description("Bus name")] string name, [Description("Path points, e.g. \"120,50 120,220\"")] string path)
             => Run(e =>
             {
-                e.SetBusPath(name, ParseBranches(path)[0]);
+                e.SetBusPath(name, ParsePath(path));
                 return "Set the path of bus " + name + ". " + BusReport(e, name);
             });
 
@@ -152,6 +152,24 @@ namespace RetroSchematic.Mcp
                 sb.Append('\n');
             }
             return sb.Length == 0 ? "No buses." : sb.ToString();
+        }
+
+        /// <summary>
+        /// Reads a bus path, "x,y x,y ...": one line of points. A path with no points, or with a
+        /// ';' (a bus has no branches), is refused rather than cut short.
+        /// </summary>
+        /// <param name="text">
+        /// The path as text.
+        /// </param>
+        /// <returns>
+        /// The points.
+        /// </returns>
+        private static List<Point> ParsePath(string text)
+        {
+            List<List<Point>> branches = ParseBranches(text);
+            if (branches.Count != 1 || branches[0].Count == 0)
+                throw new SheetEditException("A bus path is one line of x,y points separated by spaces, not \"" + text + "\".");
+            return branches[0];
         }
 
         /// <summary>

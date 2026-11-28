@@ -145,6 +145,8 @@ namespace RetroSchematic.Tests
             Assert.Throws<SheetEditException>(() => e.CreateBus("X", new List<string> { "BD3_0" }, null));
             Assert.Throws<SheetEditException>(() => e.CreateBus("X", new List<string> { "IDATA0-7" },
                 new List<Point> { new() { X = 1, Y = 1 }, new() { X = 5, Y = 9 } }), "slanted path");
+            Assert.Throws<SheetEditException>(() => e.CreateBus("X", new List<string> { "IDATA0-7" },
+                new List<Point> { new() { X = 1, Y = 1 } }), "a path of one point is no line");
             e.CreateBus("IDATA", new List<string> { "IDATA0-7" }, null);
             Assert.That(e.FindBus("IDATA")!.Members.Count, Is.EqualTo(8));
             e.RemoveBusMember("IDATA", "IDATA7_1");

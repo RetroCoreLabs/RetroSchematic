@@ -62,6 +62,18 @@ namespace RetroSchematic.Tests
         }
 
         [Test]
+        public void SheetCheck_LeavesTheSheetAsItWas()
+        {
+            // the check writes the sheet out to read it back; that must not change the format
+            // version of the sheet in memory
+            Netlist n = NetlistReader.ReadFile(Sheet2A50);
+            n.FormatVersion = 1;
+            SheetCheckResult r = SheetCheck.Run(n, Catalog());
+            Assert.That(n.FormatVersion, Is.EqualTo(1));
+            Assert.That(r.Invalid, Is.Null, r.Invalid);
+        }
+
+        [Test]
         public void SheetRender_DrawsThePageAsked_AndRefusesAPageThatIsNot()
         {
             Netlist n = NetlistReader.ReadFile(Sheet2A50);

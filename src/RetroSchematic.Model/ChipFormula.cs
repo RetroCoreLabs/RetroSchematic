@@ -105,11 +105,14 @@ namespace RetroSchematic.Model
                             return true;
                     }
                     return false;
-                default:
+                case FormulaKind.Xor:
                     bool odd = false;
                     for (int i = 0; i < Children.Count; i++)
                         odd ^= Children[i].Evaluate(levels);
                     return odd;
+                default:
+                    // a new kind must be taught here, never worked out as some other kind
+                    throw new InvalidOperationException("Formula step kind " + Kind + " cannot be worked out.");
             }
         }
 

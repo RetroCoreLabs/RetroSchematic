@@ -97,9 +97,9 @@ namespace RetroSchematic.Render
                     Net? n = Editor.NetOf(at);
                     return n == null ? "" : SheetLayout.NetKey(n);
                 }
-                // an instance's port end: U1:PORT.0
+                // an instance's port end: U1:PORT.0 (a dot before the colon is not the pin's)
                 int dot = at.LastIndexOf('.');
-                return PortSignal(at.Substring(0, colon), at.Substring(colon + 1, (dot < 0 ? at.Length : dot) - colon - 1));
+                return PortSignal(at.Substring(0, colon), at.Substring(colon + 1, (dot < colon ? at.Length : dot) - colon - 1));
             }
             if (owner.StartsWith("port:", StringComparison.Ordinal))
             {

@@ -18,6 +18,21 @@ namespace RetroSchematic.Render
     public sealed class DisplaySettings
     {
         /// <summary>
+        /// The line width factors the settings window offers.
+        /// </summary>
+        public static readonly double[] LineWidthChoices = { 0.5, 0.75, 1, 1.25, 1.5, 2, 3 };
+
+        /// <summary>
+        /// The smallest line width factor the viewer accepts.
+        /// </summary>
+        public const double MinLineWidth = 0.5;
+
+        /// <summary>
+        /// The largest line width factor the viewer accepts.
+        /// </summary>
+        public const double MaxLineWidth = 3;
+
+        /// <summary>
         /// How active-low and active-high names are written.
         /// </summary>
         public SignalNameStyle NameStyle { get; set; } = SignalNames.Default;
@@ -61,21 +76,6 @@ namespace RetroSchematic.Render
         /// How thick every line is drawn, as a factor of the normal widths (1 = normal).
         /// </summary>
         public double LineWidth { get; set; } = 1;
-
-        /// <summary>
-        /// The smallest line width factor the viewer accepts.
-        /// </summary>
-        public const double MinLineWidth = 0.5;
-
-        /// <summary>
-        /// The largest line width factor the viewer accepts.
-        /// </summary>
-        public const double MaxLineWidth = 3;
-
-        /// <summary>
-        /// The line width factors the settings window offers.
-        /// </summary>
-        public static readonly double[] LineWidthChoices = { 0.5, 0.75, 1, 1.25, 1.5, 2, 3 };
 
         /// <summary>
         /// A line width factor kept inside <see cref="MinLineWidth"/> .. <see cref="MaxLineWidth"/>;
@@ -298,7 +298,8 @@ namespace RetroSchematic.Render
             DisplayOption.BoardPositions => s.BoardPositions,
             DisplayOption.PortArrows => s.PortArrows,
             DisplayOption.Buses => s.Buses,
-            _ => s.TracePulse,
+            DisplayOption.TracePulse => s.TracePulse,
+            _ => throw new ArgumentOutOfRangeException(nameof(o), o, "Not a display option."),
         };
 
         private static void Set(SheetDisplay s, DisplayOption o, bool v)
@@ -309,7 +310,8 @@ namespace RetroSchematic.Render
                 case DisplayOption.BoardPositions: s.BoardPositions = v; break;
                 case DisplayOption.PortArrows: s.PortArrows = v; break;
                 case DisplayOption.Buses: s.Buses = v; break;
-                default: s.TracePulse = v; break;
+                case DisplayOption.TracePulse: s.TracePulse = v; break;
+                default: throw new ArgumentOutOfRangeException(nameof(o), o, "Not a display option.");
             }
         }
 

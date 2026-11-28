@@ -21,6 +21,11 @@ namespace RetroSchematic.Render
     public static partial class SheetLayout
     {
         /// <summary>
+        /// The height of the band across the top of an instance box that holds its name.
+        /// </summary>
+        private const double HeaderHeight = 16;
+
+        /// <summary>
         /// The edge a port is drawn on: its own choice, else inputs left, outputs and inouts
         /// right, bus inputs on top and other bus ports at the bottom.
         /// </summary>
@@ -304,10 +309,6 @@ namespace RetroSchematic.Render
         }
 
         /// <summary>
-        /// What a port is connected to on this level, as short text: one signal's key, or for a
-        /// bus port the first and last (BD0_0 .. BD15_0, 16); empty when not connected.
-        /// </summary>
-        /// <summary>
         /// A port's name as written inside its box, in the chosen name style: a port named for
         /// an active-low signal (CL_0, BA_0) is /CL, ~CL or CL_0; a bus port adds [n:0]. The
         /// port's own name in the file never changes.
@@ -339,6 +340,11 @@ namespace RetroSchematic.Render
             return name;
         }
 
+        /// <summary>
+        /// What a port is connected to on this level, as short text in the chosen name style: one
+        /// signal's name, or for a bus port the first and last and the count (/BD0 .. /BD15, 16);
+        /// empty when not connected.
+        /// </summary>
         private static string Connected(BlockInstance inst, Netlist netlist, BlockPort port, SignalNameStyle style)
         {
             for (int c = 0; inst.Connections != null && c < inst.Connections.Count; c++)
@@ -377,11 +383,6 @@ namespace RetroSchematic.Render
             at[ports.Count] = ports.Count == 0 ? 0 : x + 12;
             return at;
         }
-
-        /// <summary>
-        /// The height of the band across the top of an instance box that holds its name.
-        /// </summary>
-        private const double HeaderHeight = 16;
 
         private static void DrawInstance(SchematicDrawing d, Netlist netlist, InstancePlan plan, LayoutOptions options)
         {

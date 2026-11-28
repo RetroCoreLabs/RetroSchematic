@@ -42,6 +42,17 @@ namespace RetroSchematic.Model
         public string Key => KeyOf(Name, Inverted);
 
         /// <summary>
+        /// The pin's role from catalog/chips/FORMAT.md (input, output, power, ground, clock, ...).
+        /// </summary>
+        public string Role { get; set; } = "";
+
+        /// <summary>
+        /// For an output: "totem-pole", "open-collector", "open-collector-high-voltage" or
+        /// "three-state"; empty when the file does not say or the pin is not an output.
+        /// </summary>
+        public string OutputType { get; set; } = "";
+
+        /// <summary>
         /// The key of a pin name: <c>/NAME</c> when inverted, else the name.
         /// </summary>
         /// <param name="name">
@@ -54,17 +65,6 @@ namespace RetroSchematic.Model
         /// The key.
         /// </returns>
         public static string KeyOf(string name, bool inverted) => inverted ? "/" + name : name;
-
-        /// <summary>
-        /// The pin's role from catalog/chips/FORMAT.md (input, output, power, ground, clock, ...).
-        /// </summary>
-        public string Role { get; set; } = "";
-
-        /// <summary>
-        /// For an output: "totem-pole", "open-collector", "open-collector-high-voltage" or
-        /// "three-state"; empty when the file does not say or the pin is not an output.
-        /// </summary>
-        public string OutputType { get; set; } = "";
     }
 
     /// <summary>
@@ -157,7 +157,9 @@ namespace RetroSchematic.Model
         /// one found by walking up from the running program's folder.
         /// </summary>
         /// <remarks>
-        /// <para><b>The lookup order, and why</b></para>
+        /// <para>
+        /// The lookup order, and why:
+        /// </para>
         /// 1. Up from the sheet: a sheet inside a checkout of the repository (or inside the
         /// unpacked download, under <c>sheets/</c>) uses the <c>catalog</c> folder beside it, so a
         /// newer catalogue copied there wins.
@@ -316,12 +318,6 @@ namespace RetroSchematic.Model
             return "74S" + type.Substring(i);
         }
 
-        // the 74 logic families whose parts share the pins of the plain type (PCT included, as in
-        // tools/card-readings.py)
-        private static bool IsFamily(string family)
-            => family == "LS" || family == "S" || family == "F" || family == "ALS" || family == "AS" || family == "L"
-                || family == "H" || family == "HC" || family == "HCT" || family == "PCT";
-
         /// <summary>
         /// The title of a passive kind from its <c>catalog/passives/</c> file, else the kind in
         /// words.
@@ -460,6 +456,12 @@ namespace RetroSchematic.Model
                 g.Kind = inverted ? GateKind.Nor : GateKind.Or;
             return g;
         }
+
+        // the 74 logic families whose parts share the pins of the plain type (PCT included, as in
+        // tools/card-readings.py)
+        private static bool IsFamily(string family)
+            => family == "LS" || family == "S" || family == "F" || family == "ALS" || family == "AS" || family == "L"
+                || family == "H" || family == "HC" || family == "HCT" || family == "PCT";
 
         private static int PinNumber(List<ChipPin> pins, string name)
         {

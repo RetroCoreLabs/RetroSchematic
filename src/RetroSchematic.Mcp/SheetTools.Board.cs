@@ -392,7 +392,8 @@ namespace RetroSchematic.Mcp
             if (f == null)
                 return "The board type " + (t?.Id ?? id ?? "(none)") + " has no gold-finger layout (edgeFingers in catalog/boards).";
             ConnectorInfo? info = f.Connector == null ? null : ConnectorCatalog.Load(e.Catalog?.Folder, n.Sheet.Bus ?? MachineBus.Unknown).Get(f.Connector);
-            // the sheet's signal on each backplane pin
+            // the sheet's signal on each pin of the backplane plug P (the edge the fingers are on);
+            // the pins of other plugs (P.A, P.B ...) have the same numbers and are not these fingers
             Dictionary<int, string> used = new();
             for (int i = 0; i < n.Nets.Count; i++)
             {
@@ -400,7 +401,7 @@ namespace RetroSchematic.Mcp
                 {
                     string at = n.Nets[i].Pins[j].At;
                     int dot = at.LastIndexOf('.');
-                    if (dot > 0 && at[0] == 'P' && ConnectorPins.IsConnector(at.Substring(0, dot))
+                    if (dot == 1 && at[0] == 'P'
                         && int.TryParse(at.Substring(dot + 1), NumberStyles.None, CultureInfo.InvariantCulture, out int pin))
                         used[pin] = n.Nets[i].Name;
                 }

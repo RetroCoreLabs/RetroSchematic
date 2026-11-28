@@ -67,6 +67,25 @@ namespace RetroSchematic.Model
     /// </summary>
     public static class PassiveParts
     {
+        // a printed value used as a part type in a reading: 100PF, 4.7KOHM, .2KOHM (a leading dot
+        // is how ND writes 0.2 kohm)
+        private static readonly Regex s_readingValue = new(@"^\d*\.?\d+(PF|NF|UF|KOHM|OHM|MOHM)$", RegexOptions.CultureInvariant);
+
+        // a Bourns 4600X conformal SIP network: 46, the pin count, X, the circuit (101 bussed,
+        // 102 isolated, 104 dual terminator), then the value code; the dash may be read as _ or
+        // left out (4608X104_221/331)
+        private static readonly Regex s_bourns4600 = new(@"^46(\d\d)X_?(101|102|104)_", RegexOptions.CultureInvariant);
+
+        // a Bourns 4100R molded DIP network: 41, the pin count, R, the circuit (written 001 on the
+        // ND drawing for circuit 1, isolated), then the value code
+        private static readonly Regex s_bourns4100 = new(@"^41(\d\d)R_?0*(1)_", RegexOptions.CultureInvariant);
+
+        // a clock oscillator printed by its frequency: 10MHZ, 32MHZ
+        private static readonly Regex s_oscillator = new(@"^\d+(\.\d+)?MHZ$", RegexOptions.CultureInvariant);
+
+        // a zener diode printed by its voltage: 5.6V_ZENER
+        private static readonly Regex s_zener = new(@"^\d+(\.\d+)?V_ZENER$", RegexOptions.CultureInvariant);
+
         /// <summary>
         /// The most resistors or levers a counted type may have.
         /// </summary>
@@ -305,25 +324,6 @@ namespace RetroSchematic.Model
             _ => "chip",
         };
 
-        // a printed value used as a part type in a reading: 100PF, 4.7KOHM, .2KOHM (a leading dot
-        // is how ND writes 0.2 kohm)
-        private static readonly Regex s_readingValue = new(@"^\d*\.?\d+(PF|NF|UF|KOHM|OHM|MOHM)$", RegexOptions.CultureInvariant);
-
-        // a Bourns 4600X conformal SIP network: 46, the pin count, X, the circuit (101 bussed,
-        // 102 isolated, 104 dual terminator), then the value code; the dash may be read as _ or
-        // left out (4608X104_221/331)
-        private static readonly Regex s_bourns4600 = new(@"^46(\d\d)X_?(101|102|104)_", RegexOptions.CultureInvariant);
-
-        // a Bourns 4100R molded DIP network: 41, the pin count, R, the circuit (written 001 on the
-        // ND drawing for circuit 1, isolated), then the value code
-        private static readonly Regex s_bourns4100 = new(@"^41(\d\d)R_?0*(1)_", RegexOptions.CultureInvariant);
-
-        // a clock oscillator printed by its frequency: 10MHZ, 32MHZ
-        private static readonly Regex s_oscillator = new(@"^\d+(\.\d+)?MHZ$", RegexOptions.CultureInvariant);
-
-        // a zener diode printed by its voltage: 5.6V_ZENER
-        private static readonly Regex s_zener = new(@"^\d+(\.\d+)?V_ZENER$", RegexOptions.CultureInvariant);
-
         /// <summary>
         /// The passive catalogue file that describes a part type as a card reading writes it
         /// (<c>docs/CARD-readings/</c>, where CARD is the card number, the type printed on the drawing), and how many pins it
@@ -361,26 +361,6 @@ namespace RetroSchematic.Model
         /// True when the type is a passive part.
         /// </returns>
         public static bool ReadingPart(string type, out string catalogueId, out int pinCount)
-            => ReadingPartCore(type, out catalogueId, out pinCount);
-
-        /// <summary>
-        /// Whether a reading's part type is a passive part whose file exists in the catalogue's
-        /// <c>passives</c> folder. The reading check and the sheet check both ask this, so a
-        /// type counts as catalogued in the same way everywhere.
-        /// </summary>
-        /// <param name="type">
-        /// The part type as the reading or the sheet writes it.
-        /// </param>
-        /// <param name="catalogFolder">
-        /// The catalogue folder (the one holding <c>chips</c> and <c>passives</c>).
-        /// </param>
-        /// <returns>
-        /// True when the type is a passive part and its file is there.
-        /// </returns>
-        public static bool HasPassiveFile(string type, string catalogFolder)
-            => ReadingPart(type, out string id, out _) && System.IO.File.Exists(System.IO.Path.Combine(catalogFolder, "passives", id + ".json"));
-
-        private static bool ReadingPartCore(string type, out string catalogueId, out int pinCount)
         {
             catalogueId = "";
             pinCount = 0;
@@ -443,6 +423,24 @@ namespace RetroSchematic.Model
             }
             return false;
         }
+
+
+        /// <summary>
+        /// Whether a reading's part type is a passive part whose file exists in the catalogue's
+        /// <c>passives</c> folder. The reading check and the sheet check both ask this, so a
+        /// type counts as catalogued in the same way everywhere.
+        /// </summary>
+        /// <param name="type">
+        /// The part type as the reading or the sheet writes it.
+        /// </param>
+        /// <param name="catalogFolder">
+        /// The catalogue folder (the one holding <c>chips</c> and <c>passives</c>).
+        /// </param>
+        /// <returns>
+        /// True when the type is a passive part and its file is there.
+        /// </returns>
+        public static bool HasPassiveFile(string type, string catalogFolder)
+            => ReadingPart(type, out string id, out _) && System.IO.File.Exists(System.IO.Path.Combine(catalogFolder, "passives", id + ".json"));
 
         private static ChipPin Pin(int number, string name) => new() { Number = number, Name = name, Role = "passive" };
 

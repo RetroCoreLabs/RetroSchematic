@@ -24,12 +24,13 @@ namespace RetroSchematic.Model
         public const int SupportedFormatVersion = 1;
 
         /// <summary>
-        /// The newest format version this reader understands: version 2 adds blocks.
+        /// The format version of a design with blocks or instances: version 2 adds blocks.
         /// </summary>
         public const int BlocksFormatVersion = 2;
 
         /// <summary>
-        /// The newest format version this reader understands: version 3 adds a card's pages.
+        /// The format version of a card with pages, the newest this reader understands: version 3
+        /// adds a card's pages.
         /// </summary>
         public const int PagesFormatVersion = 3;
 
@@ -63,26 +64,39 @@ namespace RetroSchematic.Model
         /// <summary>
         /// Read and check JSON text.
         /// </summary>
-        /// <exception cref="NetlistException">
-        /// The text is not a valid version-1 netlist.
-        /// </exception>
         /// <param name="json">
         /// The file's text.
         /// </param>
         /// <returns>
         /// The checked netlist.
         /// </returns>
+        /// <exception cref="NetlistException">
+        /// The text is not JSON, not a netlist, of a format version this reader does not know, or
+        /// fails one of the checks.
+        /// </exception>
         public static Netlist Parse(string json)
         {
             // Look at the header first, so a newer file gets a version message and not a field error.
-            using (JsonDocument header = JsonDocument.Parse(json))
+            JsonDocument header;
+            try
+            {
+                header = JsonDocument.Parse(json);
+            }
+            catch (JsonException e)
+            {
+                throw new NetlistException("Invalid netlist: " + e.Message, e);
+            }
+            using (header)
             {
                 JsonElement root = header.RootElement;
-                if (!root.TryGetProperty("format", out JsonElement format) || format.GetString() != "nd-netlist")
+                if (root.ValueKind != JsonValueKind.Object)
+                    throw new NetlistException("Not an ND netlist file: the text is not a JSON object.");
+                if (!root.TryGetProperty("format", out JsonElement format) || format.ValueKind != JsonValueKind.String || format.GetString() != "nd-netlist")
                     throw new NetlistException("Not an ND netlist file: \"format\" must be \"nd-netlist\".");
                 if (!root.TryGetProperty("formatVersion", out JsonElement version) || version.ValueKind != JsonValueKind.Number)
                     throw new NetlistException("\"formatVersion\" is missing.");
-                int v = version.GetInt32();
+                if (!version.TryGetInt32(out int v))
+                    throw new NetlistException("\"formatVersion\" " + version.GetRawText() + " is not a whole number.");
                 if (v != SupportedFormatVersion && v != BlocksFormatVersion && v != PagesFormatVersion)
                     throw new NetlistException($"Format version {v} is not supported; this reader knows versions {SupportedFormatVersion}, {BlocksFormatVersion} and {PagesFormatVersion}.");
                 if (v == SupportedFormatVersion && (root.TryGetProperty("blocks", out _) || root.TryGetProperty("instances", out _)))

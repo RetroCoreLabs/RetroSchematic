@@ -53,6 +53,7 @@ namespace RetroSchematic.Mcp
                 }
                 catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException || ex is NetlistException || ex is System.Text.Json.JsonException)
                 {
+                    // a file that cannot be read is reported as not valid, as McpCoverageTests expects
                     return "NOT VALID: " + path + ": " + ex.Message;
                 }
                 string? folder = CatalogFolder(path);

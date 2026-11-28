@@ -36,6 +36,8 @@ namespace RetroSchematic.Desktop
         private readonly List<string> _partOwners = new();
         private readonly List<string> _netOwners = new();
         private readonly List<string> _foundOwners = new();
+        // the Board, Settings, New bus and Make block windows open on the sheet shown
+        private readonly List<Window> _sheetWindows = new();
         private SheetSession? _session;
         private bool _syncingLists;
 
@@ -130,12 +132,22 @@ namespace RetroSchematic.Desktop
                 _session.SelectionChanged -= OnSelectionChanged;
                 _session.DrawingChanged -= OnDrawingChanged;
                 _session.TraceChanged -= OnTraceChanged;
+                // the whole-card view listens to the old sheet while it is on
+                LeaveWholeCard();
             }
+            // a window opened on the old sheet would go on changing a sheet no longer shown
+            CloseSheetWindows();
             _session = s;
             _history.Clear();
             _analysis = null;
             _pickedFind = null;
             _wirePart = null;
+            FindBar.IsVisible = false;
+            PinBar.IsVisible = false;
+            // the Original view follows the drawn page again; a page picked by hand was for the old sheet
+            PageByHand.IsChecked = false;
+            // corners found in a photo are kept by file name, which another card may use too
+            _foundCorners.Clear();
             _session.SelectionChanged += OnSelectionChanged;
             _session.DrawingChanged += OnDrawingChanged;
             _session.TraceChanged += OnTraceChanged;
@@ -464,7 +476,10 @@ namespace RetroSchematic.Desktop
             {
                 ApplyDisplay();
                 ShowEditState();
+                if (w.SaveProblem != null)
+                    StatusText.Text = w.SaveProblem;
             };
+            KeepForSheet(w);
             w.Show(this);
             return w;
         }
@@ -798,8 +813,10 @@ namespace RetroSchematic.Desktop
         {
             if (sender is MenuItem mi && mi.Tag is string id)
             {
-                ThemeManager.Instance.Apply(id);
+                string? problem = ThemeManager.Instance.Apply(id);
                 BuildThemeMenu();
+                if (problem != null)
+                    StatusText.Text = problem;
             }
         }
 
@@ -834,16 +851,53 @@ namespace RetroSchematic.Desktop
                 TryOpen(path);
         }
 
-        private void TryOpen(string path)
+        /// <summary>
+        /// Opens a sheet file as <see cref="OpenSheet"/> does, but a file that cannot be read is
+        /// reported in the status bar instead of thrown (the menus, the card library, the start).
+        /// </summary>
+        /// <param name="path">
+        /// The sheet file.
+        /// </param>
+        /// <returns>
+        /// True when the sheet was opened.
+        /// </returns>
+        internal bool TryOpen(string path)
         {
             try
             {
                 OpenSheet(path);
+                return true;
             }
-            catch (Exception ex) when (ex is IOException || ex is FormatException || ex is System.Text.Json.JsonException || ex is NetlistException)
+            catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException || ex is FormatException || ex is System.Text.Json.JsonException || ex is NetlistException)
             {
                 StatusText.Text = "Could not open " + path + ": " + ex.Message;
+                return false;
             }
+        }
+
+        // a window that works on the open sheet: closed when another sheet is shown
+        private void KeepForSheet(Window w)
+        {
+            _sheetWindows.Add(w);
+            w.Closed += OnSheetWindowClosed;
+        }
+
+        private void OnSheetWindowClosed(object? sender, EventArgs e)
+        {
+            if (sender is Window w)
+            {
+                w.Closed -= OnSheetWindowClosed;
+                _sheetWindows.Remove(w);
+            }
+        }
+
+        private void CloseSheetWindows()
+        {
+            // a copy: each Close takes the window out of the list
+            Window[] open = _sheetWindows.ToArray();
+            for (int i = 0; i < open.Length; i++)
+                open[i].Close();
+            _sheetWindows.Clear();
         }
 
         private void OnSave(object? sender, RoutedEventArgs e)
@@ -900,8 +954,15 @@ namespace RetroSchematic.Desktop
             string? path = file?.TryGetLocalPath();
             if (path == null)
                 return;
-            File.WriteAllText(path, SvgRenderer.Write(_session.Drawing, SchematicTheme.Find(ThemeManager.Instance.Current?.Id) ?? SchematicTheme.Default));
-            StatusText.Text = "Saved " + path;
+            try
+            {
+                File.WriteAllText(path, SvgRenderer.Write(_session.Drawing, SchematicTheme.Find(ThemeManager.Instance.Current?.Id) ?? SchematicTheme.Default));
+                StatusText.Text = "Saved " + path;
+            }
+            catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException)
+            {
+                StatusText.Text = "Could not save " + path + ": " + ex.Message;
+            }
         }
 
         private async void OnExportPng(object? sender, RoutedEventArgs e)
@@ -917,8 +978,15 @@ namespace RetroSchematic.Desktop
             string? path = file?.TryGetLocalPath();
             if (path == null)
                 return;
-            Canvas.ExportPng(path, 2);
-            StatusText.Text = "Exported " + path;
+            try
+            {
+                Canvas.ExportPng(path, 2);
+                StatusText.Text = "Exported " + path;
+            }
+            catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException)
+            {
+                StatusText.Text = "Could not export " + path + ": " + ex.Message;
+            }
         }
 
         private void OnToggleEditMode(object? sender, RoutedEventArgs e) => SetEditMode(_session != null && _session.Editor.ReadOnly);
@@ -1016,6 +1084,7 @@ namespace RetroSchematic.Desktop
                 }
                 ShowEditState();
             };
+            KeepForSheet(dialog);
             dialog.Show(this);
             return dialog;
         }
@@ -1088,8 +1157,15 @@ namespace RetroSchematic.Desktop
                 StatusText.Text = "File association works on Windows only.";
                 return;
             }
-            a.Register(exe);
-            StatusText.Text = ".rsc and .rsx files now open with RetroSchematic (for this Windows user).";
+            try
+            {
+                a.Register(exe);
+                StatusText.Text = ".rsc and .rsx files now open with RetroSchematic (for this Windows user).";
+            }
+            catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException || ex is System.Security.SecurityException)
+            {
+                StatusText.Text = "The file association could not be written: " + ex.Message;
+            }
         }
 
         internal void OnUnassociate(object? sender, RoutedEventArgs e)
@@ -1100,8 +1176,15 @@ namespace RetroSchematic.Desktop
                 StatusText.Text = "File association works on Windows only.";
                 return;
             }
-            a.Unregister();
-            StatusText.Text = ".rsc and .rsx files no longer open with RetroSchematic.";
+            try
+            {
+                a.Unregister();
+                StatusText.Text = ".rsc and .rsx files no longer open with RetroSchematic.";
+            }
+            catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException || ex is System.Security.SecurityException)
+            {
+                StatusText.Text = "The file association could not be removed: " + ex.Message;
+            }
         }
 
         private void OnNdStyle(object? sender, RoutedEventArgs e) => SetStyle(SymbolStyle.NorskData);
@@ -1225,6 +1308,7 @@ namespace RetroSchematic.Desktop
                     StatusText.Text = "Made instance " + dialog.Created + ". Double-click it to open it.";
                 ShowEditState();
             };
+            KeepForSheet(dialog);
             dialog.Show(this);
             return dialog;
         }

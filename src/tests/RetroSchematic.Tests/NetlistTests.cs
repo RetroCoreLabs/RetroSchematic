@@ -52,9 +52,20 @@ namespace RetroSchematic.Tests
         [Test]
         public void UnknownVersion_IsRefused()
         {
-            // version 2 (blocks) is known since the blocks work; 3 is the first unknown one
-            NetlistException e = Assert.Throws<NetlistException>(() => NetlistReader.Parse(Minimal.Replace("\"formatVersion\":1", "\"formatVersion\":3", StringComparison.Ordinal)))!;
-            Assert.That(e.Message, Does.Contain("version 3"));
+            // versions 2 (blocks) and 3 (pages) are known; 4 is the first unknown one
+            NetlistException e = Assert.Throws<NetlistException>(() => NetlistReader.Parse(Minimal.Replace("\"formatVersion\":1", "\"formatVersion\":4", StringComparison.Ordinal)))!;
+            Assert.That(e.Message, Does.Contain("Format version 4 is not supported"));
+        }
+
+        [Test]
+        public void TextThatIsNotJson_IsRefusedAsANetlistError()
+        {
+            // a broken header is a NetlistException like every other bad file, not a bare JsonException
+            Assert.Throws<NetlistException>(() => NetlistReader.Parse("{ \"format\": "));
+            Assert.Throws<NetlistException>(() => NetlistReader.Parse("[1, 2]"));
+            Assert.Throws<NetlistException>(() => NetlistReader.Parse("{\"format\":7,\"formatVersion\":1}"));
+            NetlistException e = Assert.Throws<NetlistException>(() => NetlistReader.Parse(Minimal.Replace("\"formatVersion\":1", "\"formatVersion\":1.5", StringComparison.Ordinal)))!;
+            Assert.That(e.Message, Does.Contain("not a whole number"));
         }
 
         [Test]
@@ -121,6 +132,11 @@ namespace RetroSchematic.Tests
         [TestCase("D13")]
         [TestCase("13")]
         [TestCase("13d")]
+        // digits of another script (Arabic-Indic 1 and 3), and a number too big for an int:
+        // refused, not thrown out of TryParse
+        [TestCase("١٣D")]
+        [TestCase("99999999999D")]
+        [TestCase("7-99999999999C")]
         public void BoardPosition_RejectsOtherText(string text)
         {
             Assert.Throws<FormatException>(() => BoardPosition.Parse(text));

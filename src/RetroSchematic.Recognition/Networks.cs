@@ -43,7 +43,8 @@ internal sealed class LetterNet : IDisposable
     /// </param>
     public LetterNet(string path)
     {
-        SessionOptions o = new SessionOptions();
+        // the session keeps its own copy of the options, so they are freed once it is made
+        using SessionOptions o = new SessionOptions();
         o.GraphOptimizationLevel = GraphOptimizationLevel.ORT_ENABLE_ALL;
         session = new InferenceSession(path, o);
     }
@@ -284,7 +285,8 @@ internal sealed class SymbolDetector : IDisposable
     /// </param>
     public SymbolDetector(string path)
     {
-        SessionOptions o = new SessionOptions();
+        // the session keeps its own copy of the options, so they are freed once it is made
+        using SessionOptions o = new SessionOptions();
         o.GraphOptimizationLevel = GraphOptimizationLevel.ORT_ENABLE_ALL;
         session = new InferenceSession(path, o);
     }

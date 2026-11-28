@@ -101,6 +101,17 @@ namespace RetroSchematic.Render
         public bool Modified { get; private set; }
 
         /// <summary>
+        /// The sheet's source pages and photos: held in memory or linked on disk.
+        /// </summary>
+        public SheetAttachments Files { get; set; } = new();
+
+        /// <summary>
+        /// Renders a PDF page as a picture: used to show a PDF source page and to store it in a
+        /// .rsx. Null when no renderer is set; a PDF source then cannot be shown or packed.
+        /// </summary>
+        public static PdfPageRenderer? Pdf { get; set; } = PdfPages.Render;
+
+        /// <summary>
         /// An empty sheet in format version 1, for a new design.
         /// </summary>
         /// <param name="id">
@@ -404,7 +415,8 @@ namespace RetroSchematic.Render
         }
 
         /// <summary>
-        /// Takes a pin off its signal. A signal left with no pins is removed.
+        /// Takes a pin off its signal. A signal left with no pins is removed, unless a block port
+        /// carries it.
         /// </summary>
         /// <param name="pin">
         /// The pin, such as 11D.3.
@@ -422,13 +434,14 @@ namespace RetroSchematic.Render
                     break;
                 }
             }
-            if (net.Pins.Count == 0)
+            // a signal a block port still carries stays, with no pins, like one made by AddNet
+            if (net.Pins.Count == 0 && !IsCarried(net))
                 Netlist.Nets.Remove(net);
             Done();
         }
 
         /// <summary>
-        /// Removes a signal and every connection on it.
+        /// Removes a signal and every connection on it. Refused for a signal a block port carries.
         /// </summary>
         /// <param name="name">
         /// The signal's name.
@@ -437,6 +450,9 @@ namespace RetroSchematic.Render
         {
             CheckWritable();
             Net net = FindNetByKey(name) ?? throw new SheetEditException($"There is no signal {name}.");
+            // the reader refuses a port connection to a signal that is not there
+            if (IsCarried(net))
+                throw new SheetEditException($"Signal {name} goes through a block port; take it off the port first.");
             Snapshot();
             // a deleted signal also leaves its bus (a bus left empty goes too)
             BusLine? bus = BusOf(net);
@@ -564,7 +580,8 @@ namespace RetroSchematic.Render
 
         /// <summary>
         /// Removes a chip, its gates, and its pins from every signal. A signal left with no pins
-        /// is removed.
+        /// is removed, unless a block port carries it. A passive part that served the chip no
+        /// longer serves one.
         /// </summary>
         /// <param name="reference">
         /// The part, such as 13D.
@@ -588,8 +605,14 @@ namespace RetroSchematic.Render
                     if (pins[j].PartRef == reference)
                         pins.RemoveAt(j);
                 }
-                if (pins.Count == 0)
+                if (pins.Count == 0 && !IsCarried(Netlist.Nets[i]))
                     Netlist.Nets.RemoveAt(i);
+            }
+            // the reader refuses a part that serves a chip which is not there
+            for (int i = 0; i < Netlist.Parts.Count; i++)
+            {
+                if (Netlist.Parts[i].Serves == reference)
+                    Netlist.Parts[i].Serves = null;
             }
             Done();
         }
@@ -649,17 +672,6 @@ namespace RetroSchematic.Render
             Root.Photos = written.Photos;
             Modified = false;
         }
-
-        /// <summary>
-        /// The sheet's source pages and photos: held in memory or linked on disk.
-        /// </summary>
-        public SheetAttachments Files { get; set; } = new();
-
-        /// <summary>
-        /// Renders a PDF page as a picture: used to show a PDF source page and to store it in a
-        /// .rsx. Null when no renderer is set; a PDF source then cannot be shown or packed.
-        /// </summary>
-        public static PdfPageRenderer? Pdf { get; set; } = PdfPages.Render;
 
         // the JSON of a sheet, read back and checked first, so a sheet the reader would refuse
         // is never saved
@@ -812,6 +824,34 @@ namespace RetroSchematic.Render
             if (function != null)
                 n.Function = function.Count == 0 ? null : function;
             Done();
+        }
+
+        // true when an instance's port connection on this level, or a port of the block shown,
+        // names the signal
+        private bool IsCarried(Net net)
+        {
+            for (int i = 0; Netlist.Instances != null && i < Netlist.Instances.Count; i++)
+            {
+                List<PortConnection>? conns = Netlist.Instances[i].Connections;
+                for (int c = 0; conns != null && c < conns.Count; c++)
+                {
+                    for (int k = 0; k < conns[c].Nets.Count; k++)
+                    {
+                        if (NetlistReader.FindNet(Netlist.Nets, conns[c].Nets[k]) == net)
+                            return true;
+                    }
+                }
+            }
+            BlockDefinition? b = CurrentBlock();
+            for (int i = 0; b != null && i < b.Ports.Count; i++)
+            {
+                for (int k = 0; k < b.Ports[i].Signals.Count; k++)
+                {
+                    if (NetlistReader.FindNet(Netlist.Nets, b.Ports[i].Signals[k]) == net)
+                        return true;
+                }
+            }
+            return false;
         }
 
         private void CheckWritable()

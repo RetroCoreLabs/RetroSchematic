@@ -14,7 +14,9 @@ namespace RetroSchematic.Model
     /// uncommitted changes, and when it was built.
     /// </summary>
     /// <remarks>
-    /// <para><b>Where the values come from</b></para>
+    /// <para>
+    /// Where the values come from:
+    /// </para>
     /// Directory.Build.props stamps every assembly with <c>AssemblyMetadata</c> entries (BuildDate,
     /// BuildTime, GitCommit, GitBranch, GitDirty) at build time. This class reads them back. The
     /// mechanism is copied from RetroTerm (RetroTerm.Core/BuildIdentity.cs), where it was added on
@@ -22,13 +24,17 @@ namespace RetroSchematic.Model
     /// which build was answering. It is shown in the Desktop About box, by
     /// <c>retroschematic --version</c> and in the MCP server's version.
     ///
-    /// <para><b>The running program first, this library second</b></para>
+    /// <para>
+    /// The running program first, this library second:
+    /// </para>
     /// The stamp is read from the entry assembly (the program that was launched) when it carries
     /// our stamp. Under a test runner the entry assembly is the runner, which carries none, so this
     /// library is used instead - both are built from the same tree by the same rules, and it keeps
     /// the stamp testable.
     ///
-    /// <para><b>Never throws</b></para>
+    /// <para>
+    /// Never throws:
+    /// </para>
     /// Every value falls back to "unknown". A missing stamp loses a little information; an exception
     /// while a program reports who it is would stop it starting.
     /// </remarks>

@@ -42,10 +42,12 @@ namespace RetroSchematic.Render
         private readonly int _height;
         private readonly int[] _owner;
         private readonly byte[] _used;
-        private readonly int[] _usedBy;
         private readonly int[] _cost;
         private readonly int[] _from;
         private readonly int[] _seen;
+
+        // the search queue, kept and cleared for each search instead of made anew
+        private readonly PriorityQueue<int, int> _open = new();
         private int _stamp;
 
         // a cell that a wire may reach from any direction (the free end of a bus entry); -1 for none
@@ -67,11 +69,16 @@ namespace RetroSchematic.Render
             int n = _width * _height;
             _owner = new int[n];
             _used = new byte[n];
-            _usedBy = new int[n];
             _cost = new int[n * 4];
             _from = new int[n * 4];
             _seen = new int[n * 4];
         }
+
+        /// <summary>
+        /// Why the last <see cref="Keep"/> or <see cref="LayPath"/> refused its path, in plain
+        /// words; empty when it kept it.
+        /// </summary>
+        public string Refusal { get; private set; } = "";
 
         /// <summary>
         /// Marks every grid point inside a box (edges included) as closed to all wires.
@@ -174,7 +181,7 @@ namespace RetroSchematic.Render
                 int end = path[^1];
                 if (!treePins.ContainsKey(end))
                     junctions.Add(new DrawPoint((end % _width) * Step, (end / _width) * Step));
-                Lay(net, path, marked);
+                Lay(path, marked);
                 AddSegments(path, segments, p);
                 for (int i = 0; i < path.Count; i++)
                     tree.Add(path[i]);
@@ -265,7 +272,7 @@ namespace RetroSchematic.Render
                 int end = cells[^1];
                 if (b > 0 && !pinIndex.ContainsKey(end))
                     junctions.Add(new DrawPoint((end % _width) * Step, (end / _width) * Step));
-                Lay(net, cells, marked);
+                Lay(cells, marked);
                 AddSegments(cells, segments, pinIndex[cells[0]]);
                 for (int i = 0; i < cells.Count; i++)
                     tree.Add(cells[i]);
@@ -305,6 +312,37 @@ namespace RetroSchematic.Render
         /// True when the point was reached; nothing is laid otherwise.
         /// </returns>
         public bool RouteTo(int net, DrawPoint pin, int outward, DrawPoint target, double reach, List<double[]> segments)
+            => RouteTo(net, pin, outward, target, reach, segments, new List<int>());
+
+        /// <summary>
+        /// The bend points of the branches laid for a signal, in the order <see cref="Route"/>
+        /// or <see cref="Keep"/> laid them: each branch from its own pin to the wire before it.
+        /// </summary>
+        /// <param name="segments">
+        /// The pieces as filled by <see cref="Route"/> or <see cref="Keep"/>.
+        /// </param>
+        /// <returns>
+        /// One list of bend points per branch.
+        /// </returns>
+        public static List<List<DrawPoint>> Branches(List<double[]> segments)
+        {
+            List<List<DrawPoint>> list = new();
+            int current = -1;
+            for (int i = 0; i < segments.Count; i++)
+            {
+                double[] g = segments[i];
+                if ((int)g[4] != current)
+                {
+                    current = (int)g[4];
+                    list.Add(new List<DrawPoint> { new(g[0], g[1]) });
+                }
+                list[^1].Add(new DrawPoint(g[2], g[3]));
+            }
+            return list;
+        }
+
+        // RouteTo, keeping what it laid in marked so a caller can take it off again
+        private bool RouteTo(int net, DrawPoint pin, int outward, DrawPoint target, double reach, List<double[]> segments, List<int> marked)
         {
             segments.Clear();
             int px = (int)Math.Round(pin.X / Step), py = (int)Math.Round(pin.Y / Step);
@@ -326,8 +364,7 @@ namespace RetroSchematic.Render
             if (!found)
                 return false;
             // the search runs from the pin to the target; lay it and keep it in that order
-            List<int> marked = new();
-            Lay(net, path, marked);
+            Lay(path, marked);
             AddSegments(path, segments, 1);
             return true;
         }
@@ -400,7 +437,7 @@ namespace RetroSchematic.Render
                 }
             }
             List<int> marked = new();
-            Lay(net, cells, marked);
+            Lay(cells, marked);
             return true;
         }
 
@@ -427,27 +464,23 @@ namespace RetroSchematic.Render
         {
             points.Clear();
             List<double[]> segments = new();
+            List<int> marked = new();
             for (int side = 1; side >= -1; side -= 2)
             {
-                if (!RouteTo(net, from, side, to, 240, segments))
+                marked.Clear();
+                if (!RouteTo(net, from, side, to, 240, segments, marked))
                     continue;
-                // RouteTo laid it; take it back off, the caller lays it with LayPath
-                List<int> cells = new();
+                // RouteTo laid it; take it back off (the wires it crossed stay as they were), the
+                // caller lays it with LayPath
                 List<DrawPoint> pts = new() { new DrawPoint(segments[0][0], segments[0][1]) };
                 for (int i = 0; i < segments.Count; i++)
                     pts.Add(new DrawPoint(segments[i][2], segments[i][3]));
-                Expand(pts, cells);
-                Unmark(cells);
+                Unmark(marked);
                 points.AddRange(pts);
                 return true;
             }
             return false;
         }
-
-        /// <summary>
-        /// Why the last <see cref="Keep"/> refused its path, in plain words; empty when it kept it.
-        /// </summary>
-        public string Refusal { get; private set; } = "";
 
         private string Where(int cell) => $"({(cell % _width) * Step}, {(cell / _width) * Step})";
 
@@ -515,33 +548,6 @@ namespace RetroSchematic.Render
             return d == 1 ? 0 : d == -1 ? 1 : d == _width ? 2 : 3;
         }
 
-        /// <summary>
-        /// The bend points of the branches laid for a signal, in the order <see cref="Route"/>
-        /// or <see cref="Keep"/> laid them: each branch from its own pin to the wire before it.
-        /// </summary>
-        /// <param name="segments">
-        /// The pieces as filled by <see cref="Route"/> or <see cref="Keep"/>.
-        /// </param>
-        /// <returns>
-        /// One list of bend points per branch.
-        /// </returns>
-        public static List<List<DrawPoint>> Branches(List<double[]> segments)
-        {
-            List<List<DrawPoint>> list = new();
-            int current = -1;
-            for (int i = 0; i < segments.Count; i++)
-            {
-                double[] g = segments[i];
-                if ((int)g[4] != current)
-                {
-                    current = (int)g[4];
-                    list.Add(new List<DrawPoint> { new(g[0], g[1]) });
-                }
-                list[^1].Add(new DrawPoint(g[2], g[3]));
-            }
-            return list;
-        }
-
         private void Mark(double left, double top, double right, double bottom, int value)
         {
             int x0 = Math.Max(0, (int)Math.Ceiling(left / Step)), x1 = Math.Min(_width - 1, (int)Math.Floor(right / Step));
@@ -599,7 +605,8 @@ namespace RetroSchematic.Render
             _stamp++;
             path.Clear();
             // the goal for the heuristic: the nearest tree cell is not known cheaply, so the
-            // distance to the tree's first pin is used, scaled down so it never overestimates much
+            // distance is used only while the tree is one cell (see Heuristic); with more cells
+            // the heuristic is 0 and the search is a plain cheapest-first search
             int gx = int.MaxValue, gy = 0;
             // a set has no index, so foreach walks it
             foreach (int c in tree)
@@ -608,7 +615,8 @@ namespace RetroSchematic.Render
                 gy = c / _width;
                 break;
             }
-            PriorityQueue<int, int> open = new();
+            PriorityQueue<int, int> open = _open;
+            open.Clear();
             int firstDir = outward > 0 ? 0 : 1;
             int sx = start % _width, sy = start / _width;
             int nx0 = sx + s_dx[firstDir], ny0 = sy + s_dy[firstDir];
@@ -661,17 +669,15 @@ namespace RetroSchematic.Render
             }
             if (goal < 0)
                 return false;
-            // walk back
-            List<int> back = new();
+            // walk back from the goal to the pin, then turn the list round
             int s = goal;
             while (s >= 0)
             {
-                back.Add(s >> 2);
+                path.Add(s >> 2);
                 s = _from[s];
             }
-            back.Add(-1 - s);
-            for (int i = back.Count - 1; i >= 0; i--)
-                path.Add(back[i]);
+            path.Add(-1 - s);
+            path.Reverse();
             return true;
         }
 
@@ -750,7 +756,9 @@ namespace RetroSchematic.Render
             return dir < 2 ? u == Vertical : u == Horizontal;
         }
 
-        private void Lay(int net, List<int> path, List<int> marked)
+        // marks the cells of a path as wire; each cell goes into marked with what it held before
+        // (cell * 8 + old flags), so Unmark can put back a crossing of another wire
+        private void Lay(List<int> path, List<int> marked)
         {
             for (int i = 0; i < path.Count; i++)
             {
@@ -763,19 +771,16 @@ namespace RetroSchematic.Render
                     bool inH = Math.Abs(path[i] - path[i - 1]) == 1, outH = Math.Abs(path[i + 1] - path[i]) == 1;
                     flag = inH != outH ? (byte)(Corner | Horizontal | Vertical) : inH ? Horizontal : Vertical;
                 }
+                marked.Add((c * 8) + _used[c]);
                 _used[c] |= flag;
-                _usedBy[c] = net;
-                marked.Add(c);
             }
         }
 
+        // takes back what Lay did, last cell first, so a cell laid twice gets its first value back
         private void Unmark(List<int> marked)
         {
-            for (int i = 0; i < marked.Count; i++)
-            {
-                _used[marked[i]] = 0;
-                _usedBy[marked[i]] = 0;
-            }
+            for (int i = marked.Count - 1; i >= 0; i--)
+                _used[marked[i] >> 3] = (byte)(marked[i] & 7);
         }
 
         private void AddSegments(List<int> path, List<double[]> segments, int branch)

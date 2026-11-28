@@ -161,14 +161,16 @@ namespace RetroSchematic.Desktop
         }
 
         /// <summary>
-        /// Opens the picked card in the main window.
+        /// Opens the picked card in the main window; a file that cannot be opened is reported in
+        /// the status line here and in the main window.
         /// </summary>
         public void OpenPicked()
         {
             int i = _list.SelectedIndex;
             if (i < 0 || i >= _shown.Count)
                 return;
-            _main.OpenSheet(_shown[i].File);
+            if (!_main.TryOpen(_shown[i].File))
+                _status.Text = "Could not open " + _shown[i].File + " (the main window's status bar says why).";
         }
     }
 }

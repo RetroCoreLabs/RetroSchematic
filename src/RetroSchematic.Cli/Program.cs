@@ -19,6 +19,7 @@ namespace RetroSchematic.Cli
         private const string Help =
             "retroschematic --version                                  show the build: version, commit, branch, build date and time\n" +
             "retroschematic check <sheet.rsc>                          check a netlist file\n" +
+            "retroschematic stats <sheet.rsc>                          measure the drawing: wire length, pieces and crossings\n" +
             "retroschematic pack <sheet.rsc> <sheet.rsx>                save as one zipped file with every source page and photo inside\n" +
             "retroschematic import-board <sheet> <pcb.json> [number]     fill the board info from the ND PCB catalogue (part or card number;\n" +
             "    default the sheet's own) and save the sheet; the photos are copied in\n" +
@@ -38,10 +39,12 @@ namespace RetroSchematic.Cli
         /// Entry point.
         /// </summary>
         /// <param name="args">
-        /// The command (check or render) and its file names.
+        /// The command (check, stats, pack, import-board, render, to-pages, pages or readings) and its
+        /// file names and options.
         /// </param>
         /// <returns>
-        /// 0 when the command worked, 1 when the sheet file is not valid or cannot be read, 2 for a wrong command line.
+        /// 0 when the command worked, 1 when the sheet file is not valid, cannot be read or written,
+        /// or the change is refused, 2 for a wrong command line.
         /// </returns>
         public static int Main(string[] args)
         {
@@ -139,10 +142,17 @@ namespace RetroSchematic.Cli
                     case "pages":
                     {
                         int limit = PageSet.DefaultChipLimit;
-                        for (int a = 2; a + 1 < args.Length; a++)
+                        for (int a = 2; a < args.Length; a++)
                         {
-                            if (args[a] == "--limit")
-                                limit = int.Parse(args[++a], System.Globalization.CultureInfo.InvariantCulture);
+                            // --limit needs a whole number above 0; anything else is a wrong command line
+                            if (args[a] != "--limit" || a + 1 >= args.Length
+                                || !int.TryParse(args[a + 1], System.Globalization.NumberStyles.None, System.Globalization.CultureInfo.InvariantCulture, out limit)
+                                || limit < 1)
+                            {
+                                Console.Error.WriteLine($"Unknown or wrong option \"{args[a]}\": use --limit <n>, n at least 1.");
+                                return 2;
+                            }
+                            a++;
                         }
                         // a file without pages is measured as if converted (nothing is written)
                         string? cat = ChipCatalog.FindForSheet(args[1]);
@@ -195,7 +205,7 @@ namespace RetroSchematic.Cli
                                 style = SymbolStyle.Modern;
                             else if (args[a] != "nd")
                             {
-                                Console.Error.WriteLine($"Unknown option \"{args[a]}\": use nd, modern, --theme <name>, --no-buses or --names <style>.");
+                                Console.Error.WriteLine($"Unknown option \"{args[a]}\": use nd, modern, --theme <name>, --no-buses, --names <style>, --page <id>|all, --split or --as-original.");
                                 return 2;
                             }
                         }
@@ -216,8 +226,9 @@ namespace RetroSchematic.Cli
                         }
                         for (int pg = 0; pg < pages.Count; pg++)
                         {
-                            // "all": one file per drawn page, named after the page
-                            string outPath = pageId == "all"
+                            // "all": one file per drawn page, named after the page; a card without
+                            // pages has one drawn page with no id, written to the name as given
+                            string outPath = pageId == "all" && pages[pg].Id.Length > 0
                                 ? Path.Combine(Path.GetDirectoryName(Path.GetFullPath(args[2]))!, Path.GetFileNameWithoutExtension(args[2]) + "-" + pages[pg].Id + ".svg")
                                 : args[2];
                             File.WriteAllText(outPath, pages[pg].Svg);
@@ -239,8 +250,9 @@ namespace RetroSchematic.Cli
                 Console.Error.WriteLine($"{args[1]}: {e.Message}");
                 return 1;
             }
-            catch (IOException e)
+            catch (Exception e) when (e is IOException or UnauthorizedAccessException or SheetEditException)
             {
+                // a file that cannot be read or written, or a save or import the editor refuses
                 Console.Error.WriteLine(e.Message);
                 return 1;
             }
@@ -282,7 +294,7 @@ namespace RetroSchematic.Cli
                 }
                 return set.Problems.Count == 0 ? 0 : 1;
             }
-            catch (Exception e) when (e is ReadingException or IOException or NetlistException or SheetEditException)
+            catch (Exception e) when (e is ReadingException or IOException or UnauthorizedAccessException or NetlistException or SheetEditException)
             {
                 Console.Error.WriteLine(e.Message);
                 return 1;

@@ -397,14 +397,6 @@ namespace RetroSchematic.Render
     public sealed class DrawItem
     {
         /// <summary>
-        /// A copy of this step (the path, if any, is shared: paths are never changed after drawing).
-        /// </summary>
-        /// <returns>
-        /// The copy.
-        /// </returns>
-        public DrawItem Clone() => (DrawItem)MemberwiseClone();
-
-        /// <summary>
         /// What kind of step this is.
         /// </summary>
         public DrawKind Kind;
@@ -451,18 +443,6 @@ namespace RetroSchematic.Render
         public string Subscript = "";
 
         /// <summary>
-        /// The font size of a subscript: 0.8 of the text, at least 8 so it can be read, but never
-        /// bigger than the text itself (a chip pin name is 7: its 0 is 7 too).
-        /// </summary>
-        /// <param name="fontSize">
-        /// The size of the text it follows.
-        /// </param>
-        /// <returns>
-        /// The subscript's size.
-        /// </returns>
-        public static double SubscriptSize(double fontSize) => Math.Min(fontSize, Math.Max(8, fontSize * 0.8));
-
-        /// <summary>
         /// Font size in drawing units.
         /// </summary>
         public double FontSize = 10;
@@ -482,6 +462,26 @@ namespace RetroSchematic.Render
         /// it belongs to nothing that can be picked (the title).
         /// </summary>
         public string Owner = "";
+
+        /// <summary>
+        /// The font size of a subscript: 0.8 of the text, at least 8 so it can be read, but never
+        /// bigger than the text itself (a chip pin name is 7: its 0 is 7 too).
+        /// </summary>
+        /// <param name="fontSize">
+        /// The size of the text it follows.
+        /// </param>
+        /// <returns>
+        /// The subscript's size.
+        /// </returns>
+        public static double SubscriptSize(double fontSize) => Math.Min(fontSize, Math.Max(8, fontSize * 0.8));
+
+        /// <summary>
+        /// A copy of this step (the path, if any, is shared: paths are never changed after drawing).
+        /// </summary>
+        /// <returns>
+        /// The copy.
+        /// </returns>
+        public DrawItem Clone() => (DrawItem)MemberwiseClone();
     }
 
     /// <summary>
@@ -643,28 +643,6 @@ namespace RetroSchematic.Render
         }
 
         /// <summary>
-        /// How strongly an item claims a click; lower wins. See <see cref="HitTest"/>.
-        /// </summary>
-        /// <param name="it">
-        /// The drawing step.
-        /// </param>
-        /// <returns>
-        /// 0 (pin dot) to 4 (part frame).
-        /// </returns>
-        private static int Rank(DrawItem it)
-        {
-            if (it.Role == DrawRole.PinDot)
-                return 0;
-            if (it.Role == DrawRole.SignalName || it.Role == DrawRole.NetLabel || it.Role == DrawRole.OffPage || it.Role == DrawRole.PartLabel || it.Role == DrawRole.BoardPosition || it.Role == DrawRole.PinName)
-                return 1;
-            if (it.Owner.StartsWith("gate:", StringComparison.Ordinal))
-                return 2;
-            if (it.Role == DrawRole.Wire)
-                return 3;
-            return 4;
-        }
-
-        /// <summary>
         /// The box an item covers. Text width is estimated at 0.6 x the font size per character,
         /// which is the monospace width the sheet is drawn with.
         /// </summary>
@@ -724,6 +702,59 @@ namespace RetroSchematic.Render
             return r >= left && l <= right && b >= top && t <= bottom;
         }
 
+        /// <summary>
+        /// How strongly an item claims a click; lower wins. See <see cref="HitTest"/>.
+        /// </summary>
+        /// <param name="it">
+        /// The drawing step.
+        /// </param>
+        /// <returns>
+        /// 0 (pin dot) to 4 (part frame).
+        /// </returns>
+        private static int Rank(DrawItem it)
+        {
+            if (it.Role == DrawRole.PinDot)
+                return 0;
+            if (it.Role == DrawRole.SignalName || it.Role == DrawRole.NetLabel || it.Role == DrawRole.OffPage || it.Role == DrawRole.PartLabel || it.Role == DrawRole.BoardPosition || it.Role == DrawRole.PinName)
+                return 1;
+            if (it.Owner.StartsWith("gate:", StringComparison.Ordinal))
+                return 2;
+            if (it.Role == DrawRole.Wire)
+                return 3;
+            return 4;
+        }
+
+        // widens a box by the short clockwise arc of radius r from (x0, y0) to (x1, y1)
+        private static void ArcBox(double x0, double y0, double x1, double y1, double r, ref double left, ref double top, ref double right, ref double bottom)
+        {
+            double dx = x1 - x0, dy = y1 - y0;
+            double chord = Math.Sqrt((dx * dx) + (dy * dy));
+            if (chord == 0 || r <= 0)
+                return;
+            double half = Math.Min(chord / 2, r);
+            // the bulge side: the chord's direction turned a quarter towards the left of the
+            // screen's clockwise turn, which with Y down is (dy, -dx)
+            double bx = dy / chord, by = -dx / chord;
+            double mx = (x0 + x1) / 2, my = (y0 + y1) / 2;
+            double h = Math.Sqrt((r * r) - (half * half));
+            double cx = mx - (bx * h), cy = my - (by * h);
+            ArcExtreme(cx + r, cy, mx, my, bx, by, ref left, ref top, ref right, ref bottom);
+            ArcExtreme(cx - r, cy, mx, my, bx, by, ref left, ref top, ref right, ref bottom);
+            ArcExtreme(cx, cy + r, mx, my, bx, by, ref left, ref top, ref right, ref bottom);
+            ArcExtreme(cx, cy - r, mx, my, bx, by, ref left, ref top, ref right, ref bottom);
+        }
+
+        // takes in one of the circle's four outer points when it lies on the arc's side of the chord
+        private static void ArcExtreme(double x, double y, double mx, double my, double bx, double by, ref double left, ref double top, ref double right, ref double bottom)
+        {
+            if (((x - mx) * bx) + ((y - my) * by) <= 0)
+                return;
+            left = Math.Min(left, x);
+            right = Math.Max(right, x);
+            top = Math.Min(top, y);
+            bottom = Math.Max(bottom, y);
+        }
+
         // the box of one drawing step (see Bounds)
         private static void BoundsCore(DrawItem it, out double left, out double top, out double right, out double bottom)
         {
@@ -745,12 +776,29 @@ namespace RetroSchematic.Render
                 case DrawKind.Path:
                     left = double.MaxValue; top = double.MaxValue; right = double.MinValue; bottom = double.MinValue;
                     PathSegment[] p = it.Path!;
+                    double lastX = 0, lastY = 0;
                     for (int i = 0; i < p.Length; i++)
                     {
                         if (p[i].Op == PathOp.Close)
                             continue;
                         left = Math.Min(left, p[i].X); right = Math.Max(right, p[i].X);
                         top = Math.Min(top, p[i].Y); bottom = Math.Max(bottom, p[i].Y);
+                        if (p[i].Op == PathOp.QuadTo)
+                        {
+                            // a quadratic curve stays inside the box of its ends and its control point
+                            left = Math.Min(left, p[i].CX); right = Math.Max(right, p[i].CX);
+                            top = Math.Min(top, p[i].CY); bottom = Math.Max(bottom, p[i].CY);
+                        }
+                        else if (p[i].Op == PathOp.ArcClockwiseTo)
+                        {
+                            // the short clockwise arc (as SvgRenderer and the canvas draw it, Y
+                            // down) is the part of its circle on the bulge side of the chord; the
+                            // circle's left, right, top and bottom points on that side widen the box
+                            // (an AND gate's round front)
+                            ArcBox(lastX, lastY, p[i].X, p[i].Y, p[i].CX, ref left, ref top, ref right, ref bottom);
+                        }
+                        lastX = p[i].X;
+                        lastY = p[i].Y;
                     }
                     return;
                 default:

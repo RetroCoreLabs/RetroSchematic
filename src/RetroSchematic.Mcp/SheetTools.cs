@@ -71,6 +71,8 @@ namespace RetroSchematic.Mcp
             MachineBus b = ParseBus(bus);
             _editor = new SheetEditor(SheetEditor.NewSheet(id, title, b), Catalog(null)) { ReadOnly = false };
             _path = null;
+            // the page analyses belong to the sheet that was open before
+            _analyses.Clear();
             return "New sheet " + id + " for the " + SheetSession.BusText(b) + " in edit mode."
                 + (b == MachineBus.Unknown ? " Warning: the bus is not known, so no bus catalogue is used." : "")
                 + (_editor.Catalog == null ? " No chip catalogue was found, so no chip can be placed." : "");
@@ -103,6 +105,8 @@ namespace RetroSchematic.Mcp
             // the source pages and photos: inside the zip of a .rsx, linked from a .rsc
             _editor = new SheetEditor(n, Catalog(path)) { ReadOnly = !edit, Files = SheetAttachments.Load(path) };
             _path = path;
+            // the page analyses belong to the sheet that was open before
+            _analyses.Clear();
             return string.Create(CultureInfo.InvariantCulture,
                 $"Opened {n.Sheet.Id} {n.Sheet.Title}: {n.Parts.Count} parts, {n.Gates.Count} gates, {n.Nets.Count} signals, {(edit ? "edit mode" : "read-only")}.");
         }

@@ -23,6 +23,40 @@ namespace RetroSchematic.Render
         private const double ShortestPiece = 0.05;
 
         /// <summary>
+        /// True when a straight piece goes into the inside of a circle (not just touching it).
+        /// </summary>
+        /// <param name="x1">
+        /// Start X.
+        /// </param>
+        /// <param name="y1">
+        /// Start Y.
+        /// </param>
+        /// <param name="x2">
+        /// End X.
+        /// </param>
+        /// <param name="y2">
+        /// End Y.
+        /// </param>
+        /// <param name="cx">
+        /// Circle centre X.
+        /// </param>
+        /// <param name="cy">
+        /// Circle centre Y.
+        /// </param>
+        /// <param name="r">
+        /// Circle radius.
+        /// </param>
+        /// <returns>
+        /// True when part of the piece lies inside the circle.
+        /// </returns>
+        public static bool EntersCircle(double x1, double y1, double x2, double y2, double cx, double cy, double r)
+        {
+            if (!Inside(x1, y1, x2, y2, cx, cy, r, out double t0, out double t1))
+                return false;
+            return t1 - t0 > 1e-6;
+        }
+
+        /// <summary>
         /// Cuts every straight line where it enters and leaves a circle, keeping only the parts
         /// outside every circle. A line that only touches a circle's edge is left as it is.
         /// </summary>
@@ -81,40 +115,6 @@ namespace RetroSchematic.Render
             }
             d.Items.Clear();
             d.Items.AddRange(output);
-        }
-
-        /// <summary>
-        /// True when a straight piece goes into the inside of a circle (not just touching it).
-        /// </summary>
-        /// <param name="x1">
-        /// Start X.
-        /// </param>
-        /// <param name="y1">
-        /// Start Y.
-        /// </param>
-        /// <param name="x2">
-        /// End X.
-        /// </param>
-        /// <param name="y2">
-        /// End Y.
-        /// </param>
-        /// <param name="cx">
-        /// Circle centre X.
-        /// </param>
-        /// <param name="cy">
-        /// Circle centre Y.
-        /// </param>
-        /// <param name="r">
-        /// Circle radius.
-        /// </param>
-        /// <returns>
-        /// True when part of the piece lies inside the circle.
-        /// </returns>
-        public static bool EntersCircle(double x1, double y1, double x2, double y2, double cx, double cy, double r)
-        {
-            if (!Inside(x1, y1, x2, y2, cx, cy, r, out double t0, out double t1))
-                return false;
-            return t1 - t0 > 1e-6;
         }
 
         /// <summary>

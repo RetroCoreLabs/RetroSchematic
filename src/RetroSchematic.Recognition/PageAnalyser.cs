@@ -1390,10 +1390,10 @@ public sealed class PageAnalyser : IDisposable
 
                     string?[] cands =
                     {
-                    t,
-                    t.Length >= 2 && (t.StartsWith("DM", StringComparison.Ordinal) || t.StartsWith("DH", StringComparison.Ordinal) || t.StartsWith("SN", StringComparison.Ordinal) || t.StartsWith("0M", StringComparison.Ordinal)) ? t.Substring(2) : null,
-                    t.Length >= 2 && t.Length <= 3 && IsDigits(t) ? "74" + t : null,
-                };
+                        t,
+                        t.Length >= 2 && (t.StartsWith("DM", StringComparison.Ordinal) || t.StartsWith("DH", StringComparison.Ordinal) || t.StartsWith("SN", StringComparison.Ordinal) || t.StartsWith("0M", StringComparison.Ordinal)) ? t.Substring(2) : null,
+                        t.Length >= 2 && t.Length <= 3 && IsDigits(t) ? "74" + t : null,
+                    };
                     for (int c = 0; c < cands.Length; c++)
                     {
                         string? cand = cands[c];

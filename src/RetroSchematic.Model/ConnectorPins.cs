@@ -10,7 +10,10 @@ using System.Collections.Generic;
 namespace RetroSchematic.Model
 {
     /// <summary>
-    /// Pins on the card's connectors. A pin reference names the connector and the pin:
+    /// Pins on the card's connectors: how a pin reference names the connector and the pin.
+    /// </summary>
+    /// <remarks>
+    /// A pin reference names the connector and the pin:
     /// - <c>P.32</c> - backplane pin 32, which connector it is on is not known yet;
     /// - <c>P.A.32</c> - backplane connector A, pin 32;
     /// - <c>F.81</c> and <c>F.A.81</c> - the same for a front connector;
@@ -31,7 +34,7 @@ namespace RetroSchematic.Model
     /// The part of the reference before the last dot (<c>P</c>, <c>P.A</c>) is the connector, so
     /// every place that splits a pin at its last dot keeps working; old files with only
     /// <c>P.n</c> and <c>F.n</c> read unchanged and mean "connector not known yet".
-    /// </summary>
+    /// </remarks>
     public static class ConnectorPins
     {
         /// <summary>
@@ -42,7 +45,7 @@ namespace RetroSchematic.Model
 
         /// <summary>
         /// Reads the pin part of a reference (after the last dot): a plain number ("32") or a row
-        /// letter a-z followed by a number of 1-999 ("a17").
+        /// letter a-z followed by a number of 1-999 ("a17"). A plain number is 0-999.
         /// </summary>
         /// <param name="text">
         /// The text after the last dot.
@@ -73,6 +76,9 @@ namespace RetroSchematic.Model
                 key = row * RowBase + n;
                 return true;
             }
+            // a plain number of RowBase or more would take the key of a row pin (1017 is a17)
+            if (n >= RowBase)
+                return false;
             key = n;
             return true;
         }
@@ -109,6 +115,7 @@ namespace RetroSchematic.Model
         /// The text.
         /// </returns>
         public static string PinText(int key) => (RowOf(key) ?? "") + NumberOf(key).ToString(System.Globalization.CultureInfo.InvariantCulture);
+
         /// <summary>
         /// True when the part of a pin reference before its last dot is a connector: P, F, or
         /// P.x / F.x with a connector letter, or J.x: a socket or header on the board itself, x its
@@ -179,13 +186,13 @@ namespace RetroSchematic.Model
         /// <param name="pin">
         /// The pin number.
         /// </param>
-        /// <returns>
-        /// The text.
-        /// </returns>
         /// <param name="bus">
         /// The sheet's machine bus, when known. On a NORD-10 card (one connector) a pin with no
         /// letter is shown as its plain number, not "?.n".
         /// </param>
+        /// <returns>
+        /// The text.
+        /// </returns>
         public static string Show(string partRef, int pin, MachineBus? bus = null)
         {
             // pin is a key: a row pin prints as "a17" (see the class notes)

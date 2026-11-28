@@ -182,6 +182,49 @@ namespace RetroSchematic.Tests
             Directory.Delete(Path.GetDirectoryName(rsx)!, recursive: true);
         }
 
+        /// <summary>
+        /// Bytes that are not a PDF, or a page that is not there, give the IOException that the
+        /// callers (the board window, packing a .rsx) handle, not the PDF library's own error.
+        /// </summary>
+        [Test]
+        public void PdfPages_NotAPdf_OrNoSuchPage_IsAnIOException()
+        {
+            byte[] junk = Encoding.ASCII.GetBytes("this is not a PDF file at all");
+            Assert.Throws<IOException>(() => PdfPages.Count(junk));
+            Assert.Throws<IOException>(() => PdfPages.Render(junk, 1, 72));
+            Assert.Throws<IOException>(() => PdfPages.Render(TinyPdf(2), 3, 72));
+            Assert.Throws<IOException>(() => PdfPages.Render(TinyPdf(2), 0, 72));
+        }
+
+        /// <summary>
+        /// Two held photos with the same file name from different folders, saved as a .rsc, are
+        /// written as two files: neither overwrites the other.
+        /// </summary>
+        [Test]
+        public void TwoHeldFilesWithOneName_AreWrittenAsTwoFiles()
+        {
+            string rsc = Scratch("two.rsc");
+            Netlist n = SheetEditor.NewSheet("T", "two photos", MachineBus.Nord10);
+            n.Photos = new()
+            {
+                new BoardPhoto { File = "old/front.jpg", Side = BoardSide.Component },
+                new BoardPhoto { File = "new/front.jpg", Side = BoardSide.Component },
+                new BoardPhoto { File = "old/front.jpg", Side = BoardSide.Solder },
+            };
+            SheetAttachments files = new();
+            files.Put("old/front.jpg", new byte[] { 1, 2, 3 });
+            files.Put("new/front.jpg", new byte[] { 4, 5 });
+            Netlist written = files.Save(rsc, n, NetlistReader.Write, null);
+            Assert.That(written.Photos![0].File, Is.EqualTo("two-files/photos/front.jpg"));
+            Assert.That(written.Photos[1].File, Is.EqualTo("two-files/photos/front-2.jpg"));
+            // the same held file named twice is written once and linked twice
+            Assert.That(written.Photos[2].File, Is.EqualTo(written.Photos[0].File));
+            SheetAttachments disk = SheetAttachments.Load(rsc);
+            Assert.That(disk.Read(written.Photos[0].File), Is.EqualTo(new byte[] { 1, 2, 3 }));
+            Assert.That(disk.Read(written.Photos[1].File), Is.EqualTo(new byte[] { 4, 5 }));
+            Directory.Delete(Path.GetDirectoryName(rsc)!, recursive: true);
+        }
+
         [Test]
         public void MissingLinkedFile_StopsTheSave_AndSaysWhich()
         {

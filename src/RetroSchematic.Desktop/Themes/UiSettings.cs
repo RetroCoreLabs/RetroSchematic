@@ -20,6 +20,11 @@ namespace RetroSchematic.Desktop.Themes
         private static UiSettings? s_instance;
 
         /// <summary>
+        /// How many sheets the recent list keeps.
+        /// </summary>
+        public const int RecentMax = 10;
+
+        /// <summary>
         /// For tests: when set, settings are read from and written to this folder instead of
         /// %APPDATA%, so a test run never touches the user's own preferences.
         /// </summary>
@@ -77,6 +82,30 @@ namespace RetroSchematic.Desktop.Themes
         public double LineWidth { get; set; } = 1;
 
         /// <summary>
+        /// The last sheet file opened, re-opened at start.
+        /// </summary>
+        public string? LastSheet { get; set; }
+
+        /// <summary>
+        /// The sheets opened most recently, newest first, at most <see cref="RecentMax"/>.
+        /// </summary>
+        public System.Collections.Generic.List<string> RecentSheets { get; set; } = new();
+
+        /// <summary>
+        /// The blocks folded on the whole-card view, per card: the key is the sheet file's full
+        /// path in lower case, the value the names of the folded blocks.
+        /// </summary>
+        public System.Collections.Generic.Dictionary<string, System.Collections.Generic.List<string>> HiddenBlocks { get; set; } = new();
+
+        /// <summary>
+        /// Why the settings file could not be read, or null. The program still starts with the
+        /// defaults, and the main window shows this text in its status bar, so a broken settings
+        /// file is seen instead of silently ignored.
+        /// </summary>
+        [System.Text.Json.Serialization.JsonIgnore]
+        public string? LoadProblem { get; private set; }
+
+        /// <summary>
         /// The defaults for all sheets as the library's settings.
         /// </summary>
         /// <returns>
@@ -120,27 +149,6 @@ namespace RetroSchematic.Desktop.Themes
         }
 
         /// <summary>
-        /// The last sheet file opened, re-opened at start.
-        /// </summary>
-        public string? LastSheet { get; set; }
-
-        /// <summary>
-        /// The sheets opened most recently, newest first, at most <see cref="RecentMax"/>.
-        /// </summary>
-        public System.Collections.Generic.List<string> RecentSheets { get; set; } = new();
-
-        /// <summary>
-        /// The blocks folded on the whole-card view, per card: the key is the sheet file's full
-        /// path in lower case, the value the names of the folded blocks.
-        /// </summary>
-        public System.Collections.Generic.Dictionary<string, System.Collections.Generic.List<string>> HiddenBlocks { get; set; } = new();
-
-        /// <summary>
-        /// How many sheets the recent list keeps.
-        /// </summary>
-        public const int RecentMax = 10;
-
-        /// <summary>
         /// Puts a sheet first in the recent list (moved up when it is already there; the oldest
         /// falls off past <see cref="RecentMax"/>). Paths are compared without case, as Windows does.
         /// </summary>
@@ -159,14 +167,6 @@ namespace RetroSchematic.Desktop.Themes
             if (RecentSheets.Count > RecentMax)
                 RecentSheets.RemoveRange(RecentMax, RecentSheets.Count - RecentMax);
         }
-
-        /// <summary>
-        /// Why the settings file could not be read, or null. The program still starts with the
-        /// defaults, and the main window shows this text in its status bar, so a broken settings
-        /// file is seen instead of silently ignored.
-        /// </summary>
-        [System.Text.Json.Serialization.JsonIgnore]
-        public string? LoadProblem { get; private set; }
 
         /// <summary>
         /// Writes the settings. Returns null, or the reason it failed (shown in the status bar).
@@ -212,13 +212,21 @@ namespace RetroSchematic.Desktop.Themes
                 return new UiSettings();
             try
             {
-                return JsonSerializer.Deserialize<UiSettings>(File.ReadAllText(file)) ?? new UiSettings();
+                UiSettings s = JsonSerializer.Deserialize<UiSettings>(File.ReadAllText(file)) ?? new UiSettings();
+                // a hand-edited file may say null for a list; the program needs them there
+                s.RecentSheets ??= new System.Collections.Generic.List<string>();
+                s.HiddenBlocks ??= new System.Collections.Generic.Dictionary<string, System.Collections.Generic.List<string>>();
+                return s;
             }
             catch (JsonException e)
             {
                 return new UiSettings { LoadProblem = "Settings file " + file + " could not be read (" + e.Message + "); defaults used." };
             }
             catch (IOException e)
+            {
+                return new UiSettings { LoadProblem = "Settings file " + file + " could not be read (" + e.Message + "); defaults used." };
+            }
+            catch (UnauthorizedAccessException e)
             {
                 return new UiSettings { LoadProblem = "Settings file " + file + " could not be read (" + e.Message + "); defaults used." };
             }

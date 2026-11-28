@@ -30,6 +30,35 @@ namespace RetroSchematic.Tests
         }
 
         [Test]
+        public void APathsBox_HoldsItsCurves_AndTheRoundFrontOfAnAndGate()
+        {
+            // an AND body from x 0 to 20, its round front of radius 10 reaching x 30
+            DrawItem and = new()
+            {
+                Kind = DrawKind.Path,
+                Path = new[]
+                {
+                    new PathSegment(PathOp.MoveTo, 0, 0),
+                    new PathSegment(PathOp.LineTo, 20, 0),
+                    new PathSegment(PathOp.ArcClockwiseTo, 20, 20, 10),
+                    new PathSegment(PathOp.LineTo, 0, 20),
+                    new PathSegment(PathOp.Close, 0, 0),
+                },
+            };
+            SchematicDrawing.Bounds(and, out double l, out double t, out double r, out double b);
+            Assert.That(r, Is.EqualTo(30), "the front of the arc");
+            Assert.That(SchematicDrawing.Visible(and, 25, 5, 100, 15, 0), Is.True, "only the round front is in view");
+
+            DrawItem curve = new()
+            {
+                Kind = DrawKind.Path,
+                Path = new[] { new PathSegment(PathOp.MoveTo, 0, 0), new PathSegment(PathOp.QuadTo, 0, 20, 30, 10) },
+            };
+            SchematicDrawing.Bounds(curve, out l, out t, out r, out b);
+            Assert.That(r, Is.EqualTo(30), "the control point");
+        }
+
+        [Test]
         public void TextTooSmall_IsSkipped_AndGroupMarks_AreKept()
         {
             DrawItem text = new() { Kind = DrawKind.Text, X1 = 10, Y1 = 20, Text = "13D", FontSize = 4 };

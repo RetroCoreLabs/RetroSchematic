@@ -323,8 +323,14 @@ namespace RetroSchematic.Model
         /// <returns>
         /// The total delay range and the edge at the end of the path.
         /// </returns>
+        /// <exception cref="ArgumentException">
+        /// <paramref name="inputEdge"/> is not <see cref="OutputEdge.LowToHigh"/> or
+        /// <see cref="OutputEdge.HighToLow"/>: a path stage has delays for those two edges only.
+        /// </exception>
         public static PathDelayResult Calculate(ReadOnlySpan<PathStage> stages, OutputEdge inputEdge)
         {
+            if (inputEdge != OutputEdge.LowToHigh && inputEdge != OutputEdge.HighToLow)
+                throw new ArgumentException("A signal path starts with a rising or a falling edge, not " + inputEdge + ".", nameof(inputEdge));
             OutputEdge edge = inputEdge;
             double min = 0;
             double typ = 0;
@@ -356,6 +362,12 @@ namespace RetroSchematic.Model
         /// <summary>
         /// Both directions at once: the fastest and slowest the path can be for either input edge.
         /// </summary>
+        /// <param name="stages">
+        /// The parts on the path, first to last.
+        /// </param>
+        /// <returns>
+        /// The result for a rising input edge and the result for a falling one.
+        /// </returns>
         public static (PathDelayResult InputRising, PathDelayResult InputFalling) CalculateBoth(ReadOnlySpan<PathStage> stages)
         {
             return (Calculate(stages, OutputEdge.LowToHigh), Calculate(stages, OutputEdge.HighToLow));
@@ -376,6 +388,9 @@ namespace RetroSchematic.Model
         /// <returns>
         /// Every timing entry in the file, in file order; empty when it has none.
         /// </returns>
+        /// <exception cref="InvalidDataException">
+        /// An entry's edge is not one of the list in catalog/chips/FORMAT.md.
+        /// </exception>
         public static List<TimingArc> Read(string chipFilePath)
         {
             List<TimingArc> result = new();
@@ -433,6 +448,9 @@ namespace RetroSchematic.Model
         /// <returns>
         /// The stage with the path's tPLH and tPHL.
         /// </returns>
+        /// <exception cref="InvalidDataException">
+        /// The entries do not list both tPLH and tPHL for the path.
+        /// </exception>
         public static PathStage Stage(List<TimingArc> arcs, string name, string from, string to, bool inverting)
         {
             DelayNs? rising = null;

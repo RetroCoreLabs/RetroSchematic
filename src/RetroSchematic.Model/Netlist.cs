@@ -627,7 +627,7 @@ namespace RetroSchematic.Model
     }
 
     /// <summary>
-    /// The drawing's title block and where the scan is.
+    /// The file's save stamp: how many times it was saved and when last.
     /// </summary>
     public sealed class FileStamp
     {
@@ -1029,8 +1029,20 @@ namespace RetroSchematic.Model
         /// The part ref: everything before the last dot. Worked out from <see cref="At"/>, so it
         /// is not written to the file (the format has only "at").
         /// </summary>
+        /// <exception cref="System.FormatException">
+        /// <see cref="At"/> has no part before a dot.
+        /// </exception>
         [System.Text.Json.Serialization.JsonIgnore]
-        public string PartRef => At.Substring(0, At.LastIndexOf('.'));
+        public string PartRef
+        {
+            get
+            {
+                int dot = At.LastIndexOf('.');
+                if (dot <= 0)
+                    throw new System.FormatException($"\"{At}\" is not <part>.<pin number>.");
+                return At.Substring(0, dot);
+            }
+        }
 
         /// <summary>
         /// The pin number: everything after the last dot. A connector pin with a row (P.C.a17)

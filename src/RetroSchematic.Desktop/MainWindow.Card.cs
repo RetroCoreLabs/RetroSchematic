@@ -22,8 +22,6 @@ namespace RetroSchematic.Desktop
         /// </summary>
         public const string ViewCard = "card";
 
-        // the shown block the arrows went to last, or -1
-        private int _cardStep = -1;
         private bool _fillingBlocks;
 
         /// <summary>
@@ -50,8 +48,11 @@ namespace RetroSchematic.Desktop
             }
             if (shown.Count == 0)
                 return;
-            _cardStep = _cardStep < 0 ? (step > 0 ? 0 : shown.Count - 1) : (((_cardStep + step) % shown.Count) + shown.Count) % shown.Count;
-            string name = shown[_cardStep];
+            // the step goes from the block shown last, found by name: a tick changed since then
+            // moves the others in the list, and a block hidden since starts the round again
+            int at = shown.IndexOf(CardBlockText.Text ?? "");
+            at = at < 0 ? (step > 0 ? 0 : shown.Count - 1) : (((at + step) % shown.Count) + shown.Count) % shown.Count;
+            string name = shown[at];
             CardBlockText.Text = name;
             if (_session.Drawing.InstanceFrames.TryGetValue(name, out PartFrame f))
                 Canvas.ShowArea(new[] { f.X, f.Y, f.Width, f.Height }, new DrawPoint(f.X, f.Y));
@@ -72,11 +73,20 @@ namespace RetroSchematic.Desktop
             {
                 _session.DrawingChanged -= OnCardDrawingChanged;
             }
-            _cardStep = -1;
             CardBlockText.Text = "";
             _session.SetWholeCard(on);
             FillCardBlocks();
             Avalonia.Threading.Dispatcher.UIThread.Post(Canvas.FitToWindow, Avalonia.Threading.DispatcherPriority.Loaded);
+        }
+
+        // another sheet is about to be shown: stop listening to the one shown now, and forget
+        // the block the arrows went to (the new sheet starts on the drawing)
+        private void LeaveWholeCard()
+        {
+            if (_session != null)
+                _session.DrawingChanged -= OnCardDrawingChanged;
+            CardBlockText.Text = "";
+            CardBlockList.Children.Clear();
         }
 
         // a corner switch was clicked (or a tick changed): keep the list and the settings in step

@@ -116,6 +116,35 @@ namespace RetroSchematic.Tests
         }
 
         [Test]
+        public void AddInstance_RefusesALoopThroughAnotherBlock()
+        {
+            SheetEditor e = Editor();
+            e.CreateBlock("OUTER");
+            e.CreateBlock("INNER");
+            e.AddInstance("U1", "OUTER", null, null);
+            e.EnterInstance("U1");
+            e.AddInstance("U2", "INNER", null, null);
+            e.EnterInstance("U2");
+            // inside INNER, which is inside OUTER: OUTER here would contain itself
+            SheetEditException ex = Assert.Throws<SheetEditException>(() => e.AddInstance("U3", "OUTER", null, null))!;
+            Assert.That(ex.Message, Does.Contain("cannot contain itself"));
+            e.LeaveInstance();
+            e.LeaveInstance();
+            // a block that holds INNER, put inside INNER, loops through it too
+            e.CreateBlock("WRAP");
+            e.AddInstance("U4", "WRAP", null, null);
+            e.EnterInstance("U4");
+            e.AddInstance("U5", "INNER", null, null);
+            e.LeaveInstance();
+            e.EnterInstance("U1");
+            e.EnterInstance("U2");
+            Assert.Throws<SheetEditException>(() => e.AddInstance("U6", "WRAP", null, null));
+            e.LeaveInstance();
+            e.LeaveInstance();
+            Assert.DoesNotThrow(() => NetlistReader.Parse(NetlistReader.Write(e.Root)), "the sheet is still one the reader takes");
+        }
+
+        [Test]
         public void ABlockBuiltPieceByPiece_SavesAndReadsBack()
         {
             SheetEditor e = Editor();

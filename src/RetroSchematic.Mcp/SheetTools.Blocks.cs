@@ -105,7 +105,7 @@ namespace RetroSchematic.Mcp
             }
             catch (SheetEditException x)
             {
-                throw new McpException(x.Message);
+                throw new McpException(x.Message, x);
             }
             return LevelReport(e);
         }
@@ -203,8 +203,16 @@ namespace RetroSchematic.Mcp
             [Description("left, right, top or bottom")] string side, [Description("Place along the edge, -1 for port order")] int order = -1)
             => Run(e =>
             {
-                if (!Enum.TryParse(side, true, out PortSide s) || int.TryParse(side, out _))
-                    throw new SheetEditException("The edge is left, right, top or bottom, not " + side + ".");
+                // the four names only: Enum.TryParse would also take a number, or a list such as
+                // "left,right" (Left OR Right is Right)
+                PortSide s = side.Trim().ToLowerInvariant() switch
+                {
+                    "left" => PortSide.Left,
+                    "right" => PortSide.Right,
+                    "top" => PortSide.Top,
+                    "bottom" => PortSide.Bottom,
+                    _ => throw new SheetEditException("The edge is left, right, top or bottom, not " + side + "."),
+                };
                 e.SetPortPosition(block, port, s, order < 0 ? null : order);
                 return "Port " + port + " of " + block + " is on the " + s.ToString().ToLowerInvariant() + " edge.";
             });

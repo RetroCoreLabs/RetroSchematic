@@ -22,18 +22,23 @@ namespace RetroSchematic.Render
         /// Fills the board section from a catalogue entry, copies its component- and
         /// solder-side photos into the sheet, and adds the catalogue's switch text as a further
         /// source on the switch blocks it names.
-        /// - Board: the catalogue's values replace the section; the old note
-        /// is kept.
-        /// - Photos: a photo the sheet already has (the same bytes) keeps its
-        /// file and gets the catalogue's version, variant, caption and source; a new one is
-        /// copied. A .rsc gets the file on disk in the folder the sheet's photos are in already,
-        /// else in SHEETNAME-files/photos/; a .rsx (or a sheet not saved yet) holds it inside.
-        ///
-        /// - Switches: "(position E1)" in the catalogue is our 1E (row letter
-        /// first there); a block of the sheet at that position gets the text as a source with
-        /// kind catalogue, replacing an older catalogue source. Nothing else of the block
-        /// changes.
         /// </summary>
+        /// <remarks>
+        /// <para>
+        /// Board: the catalogue's values replace the section; the old note is kept.
+        /// </para>
+        /// <para>
+        /// Photos: a photo the sheet already has (the same bytes) keeps its file and gets the
+        /// catalogue's version, variant, caption and source; a new one is copied. A .rsc gets the
+        /// file on disk in the folder the sheet's photos are in already, else in
+        /// SHEETNAME-files/photos/; a .rsx (or a sheet not saved yet) holds it inside.
+        /// </para>
+        /// <para>
+        /// Switches: "(position E1)" in the catalogue is our 1E (row letter first there); a block
+        /// of the sheet at that position gets the text as a source with kind catalogue, replacing
+        /// an older catalogue source. Nothing else of the block changes.
+        /// </para>
+        /// </remarks>
         /// <param name="entry">
         /// The catalogue entry.
         /// </param>
@@ -121,8 +126,13 @@ namespace RetroSchematic.Render
                     if (block.MoreSources[j].Kind == SourceKind.Catalogue)
                         block.MoreSources.RemoveAt(j);
                 }
-                string written = text!.Substring(text.IndexOf("(position ", StringComparison.Ordinal) + 10);
-                written = written.Substring(0, written.IndexOf(')'));
+                // the catalogue's own spelling, row letter(s) then column: "1E" was written "E1".
+                // Built from the position found, since the catalogue may put more than one space
+                // after "position", which a search for "(position " would miss.
+                int digits = 0;
+                while (digits < at!.Length && char.IsAsciiDigit(at[digits]))
+                    digits++;
+                string written = at.Substring(digits) + at.Substring(0, digits);
                 block.MoreSources.Add(new DescriptionSource
                 {
                     Kind = SourceKind.Catalogue,
@@ -135,13 +145,39 @@ namespace RetroSchematic.Render
                 said.Append("Switch ").Append(block.Ref).Append(": the catalogue's text added as a source.\n");
             }
 
+            // every clash is found before any file is written, so a refusal leaves the disk and
+            // the sheet as they were: a different file already at a place, or two catalogue
+            // photos that would get the same name
+            bool[] there = new bool[toWrite.Count];
+            for (int i = 0; i < toWrite.Count; i++)
+            {
+                for (int j = 0; j < i; j++)
+                {
+                    if (string.Equals(toWrite[j].Path, toWrite[i].Path, StringComparison.OrdinalIgnoreCase))
+                        throw new SheetEditException("Two catalogue photos would both be written to " + toWrite[i].Path + "; nothing was imported.");
+                }
+                if (!File.Exists(toWrite[i].Path))
+                    continue;
+                if (!Same(File.ReadAllBytes(toWrite[i].Path), toWrite[i].Bytes))
+                    throw new SheetEditException("A different file is already at " + toWrite[i].Path + "; nothing was imported.");
+                there[i] = true;
+            }
+            for (int i = 0; i < toHold.Count; i++)
+            {
+                for (int j = 0; j < i; j++)
+                {
+                    if (string.Equals(toHold[j].Name, toHold[i].Name, StringComparison.OrdinalIgnoreCase))
+                        throw new SheetEditException("Two catalogue photos would both be held as " + toHold[i].Name + "; nothing was imported.");
+                }
+                // a held file of that name with other bytes is another photo: never written over
+                if (Files.Holds(toHold[i].Name) && !Same(Files.Read(toHold[i].Name)!, toHold[i].Bytes))
+                    throw new SheetEditException("The sheet already holds a different file " + toHold[i].Name + "; nothing was imported.");
+            }
             // now change: files first (a failed write changes nothing in the sheet)
             for (int i = 0; i < toWrite.Count; i++)
             {
-                if (File.Exists(toWrite[i].Path) && Same(File.ReadAllBytes(toWrite[i].Path), toWrite[i].Bytes))
+                if (there[i])
                     continue;
-                if (File.Exists(toWrite[i].Path))
-                    throw new SheetEditException("A different file is already at " + toWrite[i].Path + "; nothing was imported.");
                 Directory.CreateDirectory(Path.GetDirectoryName(toWrite[i].Path)!);
                 File.WriteAllBytes(toWrite[i].Path, toWrite[i].Bytes);
             }
@@ -158,30 +194,6 @@ namespace RetroSchematic.Render
             if (b.NdSystem == null && entry.CatalogueSystem != null)
                 said.Append("The catalogue's machine \"").Append(entry.CatalogueSystem).Append("\" is not NORD-10 or ND-100, so ndSystem is left empty.\n");
             return said.ToString();
-        }
-
-        // the index of a photo with these bytes, or -1
-        private int SamePhoto(List<BoardPhoto> photos, byte[] bytes)
-        {
-            for (int i = 0; i < photos.Count; i++)
-            {
-                byte[]? b = Files.Read(photos[i].File);
-                if (b != null && Same(b, bytes))
-                    return i;
-            }
-            return -1;
-        }
-
-        // where a .rsc's new photos go: beside the photos it has, else SHEETNAME-files/photos
-        private static string PhotoFolder(List<BoardPhoto> photos, string sheetPath)
-        {
-            for (int i = 0; i < photos.Count; i++)
-            {
-                int slash = photos[i].File.LastIndexOf('/');
-                if (slash > 0 && !photos[i].File.StartsWith("../", StringComparison.Ordinal))
-                    return photos[i].File.Substring(0, slash);
-            }
-            return Path.GetFileNameWithoutExtension(sheetPath) + "-files/photos";
         }
 
         /// <summary>
@@ -208,6 +220,30 @@ namespace RetroSchematic.Render
                 sb.Append('-').Append(Safe(photo.Variant));
             sb.Append(Path.GetExtension(photo.Path).ToLowerInvariant());
             return sb.ToString();
+        }
+
+        // the index of a photo with these bytes, or -1
+        private int SamePhoto(List<BoardPhoto> photos, byte[] bytes)
+        {
+            for (int i = 0; i < photos.Count; i++)
+            {
+                byte[]? b = Files.Read(photos[i].File);
+                if (b != null && Same(b, bytes))
+                    return i;
+            }
+            return -1;
+        }
+
+        // where a .rsc's new photos go: beside the photos it has, else SHEETNAME-files/photos
+        private static string PhotoFolder(List<BoardPhoto> photos, string sheetPath)
+        {
+            for (int i = 0; i < photos.Count; i++)
+            {
+                int slash = photos[i].File.LastIndexOf('/');
+                if (slash > 0 && !photos[i].File.StartsWith("../", StringComparison.Ordinal))
+                    return photos[i].File.Substring(0, slash);
+            }
+            return Path.GetFileNameWithoutExtension(sheetPath) + "-files/photos";
         }
 
         // letters and digits kept, every run of anything else becomes one '-'

@@ -17,9 +17,10 @@ using RetroSchematic.Render;
 namespace RetroSchematic.Desktop
 {
     /// <summary>
-    /// The four views of the middle of the window: the drawing, the original schematic page(s),
-    /// and photos of the board's component side (front) and solder side (back). Each view zooms
-    /// and pans like the drawing and keeps its own zoom. The pictures come from the sheet's
+    /// The views of the middle of the window: the drawing, the whole card on one plane, the card
+    /// overview, the original schematic page(s), and photos of the board's component side (front)
+    /// and solder side (back). Each picture view zooms and pans like the drawing and keeps its own
+    /// zoom. The pictures come from the sheet's
     /// "sources" and "photos" (docs/FORMAT.md), held inside a .rsx or linked from a .rsc.
     /// </summary>
     public partial class MainWindow
@@ -59,7 +60,7 @@ namespace RetroSchematic.Desktop
         private int _backPick;
 
         /// <summary>
-        /// The view shown now: drawing, original, front or back.
+        /// The view shown now: drawing, card, overview, original, front or back.
         /// </summary>
         public string CurrentView => _view;
 
@@ -84,11 +85,14 @@ namespace RetroSchematic.Desktop
         public ComboBox Pages => PagePicker;
 
         /// <summary>
-        /// Shows one of the four views. Each keeps its own zoom and place.
+        /// Shows one of the views. Each keeps its own zoom and place.
         /// </summary>
         /// <param name="view">
-        /// drawing, original, front or back.
+        /// drawing, card, overview, original, front or back (the View constants).
         /// </param>
+        /// <exception cref="ArgumentException">
+        /// No view has that name.
+        /// </exception>
         public void ShowView(string view)
         {
             if (view != ViewDrawing && view != ViewOriginal && view != ViewFront && view != ViewBack && view != ViewOverview && view != ViewCard)

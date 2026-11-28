@@ -160,3 +160,132 @@ Checked on the drawings at full size, 2026-11-28; the readings were right in all
   for both, so its pins must be read per diode from the drawing.
 - **RN1 / RN3 (4608X104_221/331, sheet 19):** the Bourns figure joins R2 to pin 1 and R1 to
   pin 8, so 330 ohm goes to ground (pin 1) and 220 ohm to TERMS (pin 8), as read.
+
+## B8 - bus use stops quietly at 32 block levels (opened 2026-11-28)
+
+**What happens.** The bus use report (`BusUse.Of`, used by the Bus use window and the MCP
+server's bus use tool) follows each backplane signal down through the block instances. At a
+depth of more than 32 levels it stops and returns what it has found so far, with no message.
+A design that deep only happens when a block contains itself, directly or through others.
+
+**Cause.** A sheet read from a file cannot have such a loop: `NetlistReader` refuses it
+("Block X contains itself"). But the open sheet is passed in as it is in memory, and an edit
+that makes a loop is not checked there before the report runs. The depth limit keeps the report
+from running forever, but a report cut short looks like a complete one.
+
+**What a fix needs.** The report must say that a card was cut short (in the note the window and
+the MCP tool already show), or refuse the card with the loop named. `BusUse.Of` has no way to
+pass a note back today, so its signature has to change; that is left to the owner.
+
+**Partly closed, 2026-11-28.** `SheetEditor.AddInstance` now refuses an instance that makes a
+loop through other blocks, not only a block put inside itself. The other edits that move
+things into blocks (`MakeBlock`, moving parts into an instance) were not checked for this in
+that review, so B8 stays open.
+
+**Checked, 2026-11-28 (second Render review).** `MakeBlock` makes a new block that only the
+new instance uses, `DissolveInstance` brings a block's inner instances up one level, and
+`MoveIntoInstance` is the two of them in turn: none of these can make a loop that was not there
+before. So no edit makes a loop now. B8 stays open all the same: a design more than 32 levels
+deep with no loop at all is still cut short with no message.
+## B9 - the whole-card view leaves out the top level's own chips (opened 2026-11-28)
+
+**What happens.** The whole-card view (`CardPlane`) draws one frame per block that holds chips.
+It never draws the top level itself, so chips placed directly at the top level are missing from
+the plane. Card 2A50 has 62 chips at its top level and one block, so its whole-card view shows
+only that one block. Card 3207 has no chips at its top level and is not affected.
+
+**Cause.** `CardPlane.Areas` walks the block instances below the top level and returns
+`BlockDefinition`s; the top level is a `Netlist`, not a block, so it has no place in that list,
+in the block tick list of the window, or in the saved hidden-block names.
+
+**What a fix needs.** A frame for the top level (its name, whether it can be folded, where it
+sits in the tick list). That is a choice about how the view looks and is left to the owner.
+
+## B10 - picking a chip on the whole-card plane describes it from the current block (opened 2026-11-28)
+
+**What happens.** On the whole-card plane, a click on a chip in another block picks
+`part:REF`, but the Details text (`SheetSession.Describe`), search and tracing all look in the
+block the session was on before the view was turned on (`SheetSession.Netlist`). A chip from
+another block gets an empty or wrong description, and two blocks with a chip of the same
+reference (14D on card 3207) cannot be told apart by the pick, since the drawing steps keep the
+plain owner `part:14D` (only the pin and frame keys get the `BLOCK/` prefix).
+
+**Cause.** The plane is built by copying each block's drawing; the owner names on its steps are
+not given the block they came from, and the session's look-ups have no block to search in.
+
+**What a fix needs.** Owner names on the plane that carry the block (for example
+`part:BLOCK/REF`), and look-ups in `SheetSession` that read the block from the owner. It
+changes the owner names the window and its tests use, so it is left to the owner.
+
+## B11 - a gate's chip is read from its id, which the reader does not check (opened 2026-11-28)
+
+**What happens.** A click on a gate picks `gate:ID`. `SheetSession.WholeOf` (Ctrl-click
+groups, the edit tool, the window) and `SheetSession.PageOfOwner` (which page a gate is on)
+take the chip from the id, the text before the slash: `11D/1` is chip `11D`. A gate whose id
+does not start with its chip and a slash (FORMAT.md only gives `11D/1` as an example) is
+taken for a chip of that whole id, or of the wrong one, so the group pick and the page are
+wrong. The two also cut differently: `WholeOf` at the first slash, `PageOfOwner` at the last.
+
+**Cause.** The gate's own `part` field is the truth, but the owner name carries only the id,
+and `WholeOf` is static with no sheet to look the gate up in. `NetlistReader` accepts any id.
+Every sheet in `sheets/` was checked on 2026-11-28: all gate ids are `PART/n`, so no card
+shows the fault today.
+
+**What a fix needs.** Either the reader refuses a gate id that is not `PART/n` (a format rule,
+so FORMAT.md and the reader change, in the Model project), or the gate owner name carries the
+part, or `WholeOf` looks the gate up in the sheet (its signature and its callers change). Left
+to the owner.
+
+## B12 - edits do not keep the switches section in step (opened 2026-11-28)
+
+**What happens.** The sheet's `switches` section says which signal each lever of a switch block
+sets, and the reader checks that a lever's two pins carry that signal. Three edits change pins
+or names without looking at that section:
+ - `SheetEditor.Disconnect` can take the signal off a lever's pins: on 2A50, taking every pin
+   off SMN0 gives "Switch block 15E: lever 4 is said to set SMN0, but its pins 4 and 5 carry
+   nothing and GND".
+ - `SheetEditor.SetNet` renames a signal (wire paths, bus members and ports follow), but a lever
+   that names it keeps the old name, so the same check fails.
+ - `SheetEditor.RenamePart` of a switch block leaves the section on the old name; the reader then
+   finds no such part and skips the entry, so the settings are quietly lost from the check.
+
+The sheet is not saved in the first two cases (`Save` reads the text back and refuses it with
+the reader's reason), so nothing wrong reaches a file, but the edit itself was allowed.
+
+**Cause.** None of these edits read `Netlist.Switches`. The section is kept on the card and
+names a part by its reference alone, while the same reference can be used in two blocks (14D on
+card 3207), so an edit inside one block cannot tell which entry is its own.
+
+**What a fix needs.** Either the edits refuse a change that breaks a lever's setting, or they
+carry the setting along (rename the lever's signal, follow a renamed switch block). Which part
+an entry means, when two blocks share the reference, is a format question for the owner.
+
+## B13 - bus use leaves out the cards kept as .rsx (opened 2026-11-28)
+
+**What happens.** The bus use report (`BusUse.OfLibrary`, used by the Bus use window and the MCP
+tools `bus_use` and `bus_use_report`) reads only the `.rsc` files of the sheets folder. A card
+kept only as a zipped `.rsx` file is not in the report, and nothing says it was left out. The card
+library (`CardLibrary.Scan`, the MCP tool `list_cards`) reads both kinds, so the two lists of
+cards can differ.
+
+**Cause.** `OfLibrary` asks the folder for `"*" + SheetFile.TextEnding` only.
+
+**What a fix needs.** Read `.rsx` files too, and decide which file wins when a card is there as
+both (the report keeps one file per sheet number today). The code is in the Model project, which
+was not part of this review, so it is left to the owner.
+
+## B14 - the Board window does not follow changes made in the main window (opened 2026-11-28)
+
+**What happens.** The Board window (File > Board info...) builds its rows once, and again only
+after a change made in the window itself. Turning edit mode on or off in the main window (Ctrl+E),
+an Undo or Redo there, or an import of board info from the PCB catalogue leaves the Board window
+as it was: its buttons stay off (or on) and its fields show the old values until the window is
+closed and opened again. A Save board facts pressed then writes the old field values back.
+
+**Cause.** `BoardWindow` listens to nothing: `SheetSession.DrawingChanged` is not hooked, and
+switching edit mode raises no event at all (`SheetEditor.ReadOnly` is a plain property).
+
+**What a fix needs.** The window hooks `DrawingChanged` (and unhooks it when closed) and builds
+its rows again, and edit mode gets an event of its own. Building the rows again throws away what
+was typed and not saved yet, so when to do it is left to the owner. Since this review the window is
+at least closed when another sheet is opened, so it can no longer change a sheet not shown.
