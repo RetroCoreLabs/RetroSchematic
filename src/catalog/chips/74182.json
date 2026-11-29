@@ -91,19 +91,22 @@
       "pin": 12,
       "name": "Cn+x",
       "role": "output",
-      "outputType": "totem-pole"
+      "outputType": "totem-pole",
+      "text": "carry output Cn+x: Cn+x = G0 + P0 Cn (page 7-282)"
     },
     {
       "pin": 11,
       "name": "Cn+y",
       "role": "output",
-      "outputType": "totem-pole"
+      "outputType": "totem-pole",
+      "text": "carry output Cn+y: Cn+y = G1 + P1 G0 + P1 P0 Cn (page 7-282)"
     },
     {
       "pin": 9,
       "name": "Cn+z",
       "role": "output",
-      "outputType": "totem-pole"
+      "outputType": "totem-pole",
+      "text": "carry output Cn+z: Cn+z = G2 + P2 G1 + P2 P1 G0 + P2 P1 P0 Cn (page 7-282)"
     },
     {
       "pin": 10,

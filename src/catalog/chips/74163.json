@@ -29,7 +29,8 @@
       "pin": 2,
       "name": "CLOCK",
       "role": "clock",
-      "edge": "rising"
+      "edge": "rising",
+      "text": "clock: the four flip-flops change together on the rising edge (page 7-190)"
     },
     {
       "pin": 1,
@@ -56,7 +57,8 @@
         "12",
         "11"
       ],
-      "whenInactive": "hold"
+      "whenInactive": "hold",
+      "text": "count enable P: P and T must both be high to count (page 7-190)"
     },
     {
       "pin": 10,
@@ -76,52 +78,61 @@
     {
       "pin": 3,
       "name": "A",
-      "role": "input"
+      "role": "input",
+      "text": "preset data input A: loaded into QA at the next rising clock edge while LOAD is low (page 7-190)"
     },
     {
       "pin": 4,
       "name": "B",
-      "role": "input"
+      "role": "input",
+      "text": "preset data input B: loaded into QB at the next rising clock edge while LOAD is low (page 7-190)"
     },
     {
       "pin": 5,
       "name": "C",
-      "role": "input"
+      "role": "input",
+      "text": "preset data input C: loaded into QC at the next rising clock edge while LOAD is low (page 7-190)"
     },
     {
       "pin": 6,
       "name": "D",
-      "role": "input"
+      "role": "input",
+      "text": "preset data input D: loaded into QD at the next rising clock edge while LOAD is low (page 7-190)"
     },
     {
       "pin": 14,
       "name": "QA",
       "role": "output",
-      "outputType": "totem-pole"
+      "outputType": "totem-pole",
+      "text": "counter output QA, the least significant bit (page 7-190)"
     },
     {
       "pin": 13,
       "name": "QB",
       "role": "output",
-      "outputType": "totem-pole"
+      "outputType": "totem-pole",
+      "text": "counter output QB (page 7-190)"
     },
     {
       "pin": 12,
       "name": "QC",
       "role": "output",
-      "outputType": "totem-pole"
+      "outputType": "totem-pole",
+      "text": "counter output QC (page 7-190)"
     },
     {
       "pin": 11,
       "name": "QD",
       "role": "output",
-      "outputType": "totem-pole"
+      "outputType": "totem-pole",
+      "text": "counter output QD, the most significant bit (page 7-190)"
     },
     {
       "pin": 15,
       "name": "RIPPLE CARRY OUTPUT",
       "role": "output",
-      "outputType": "totem-pole"
+      "outputType": "totem-pole",
+      "text": "ripple carry: high at the maximum count while ENABLE T is high, a pulse about as long as the high part of QA; enables the next counter (page 7-190)"
     }
   ],
   "functions": [

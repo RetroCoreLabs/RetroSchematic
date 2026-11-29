@@ -50,7 +50,8 @@
     {
       "pin": 10,
       "name": "SERIAL INPUT",
-      "role": "input"
+      "role": "input",
+      "text": "serial input: shifted into QA at the rising clock edge while SHIFT/LOAD is high (function table, page 7-212)"
     },
     {
       "pin": 11,
@@ -104,14 +105,16 @@
       "pin": 9,
       "name": "QH",
       "role": "output",
-      "outputType": "totem-pole"
+      "outputType": "totem-pole",
+      "text": "output of the last stage, H (page 7-212)"
     },
     {
       "pin": 7,
       "name": "QH",
       "inverted": true,
       "role": "output",
-      "outputType": "totem-pole"
+      "outputType": "totem-pole",
+      "text": "inverted output of the last stage: the complement of QH (page 7-212)"
     }
   ],
   "functions": [

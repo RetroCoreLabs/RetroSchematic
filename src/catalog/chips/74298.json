@@ -28,42 +28,50 @@
     {
       "pin": 3,
       "name": "A1",
-      "role": "input"
+      "role": "input",
+      "text": "data input A1 of word 1: stored in QA at the falling clock edge while WORD SELECT is low (function table, page 7-432)"
     },
     {
       "pin": 2,
       "name": "A2",
-      "role": "input"
+      "role": "input",
+      "text": "data input A2 of word 2: stored in QA at the falling clock edge while WORD SELECT is high (function table, page 7-432)"
     },
     {
       "pin": 4,
       "name": "B1",
-      "role": "input"
+      "role": "input",
+      "text": "data input B1 of word 1: stored in QB at the falling clock edge while WORD SELECT is low (function table, page 7-432)"
     },
     {
       "pin": 1,
       "name": "B2",
-      "role": "input"
+      "role": "input",
+      "text": "data input B2 of word 2: stored in QB at the falling clock edge while WORD SELECT is high (function table, page 7-432)"
     },
     {
       "pin": 9,
       "name": "C1",
-      "role": "input"
+      "role": "input",
+      "text": "data input C1 of word 1: stored in QC at the falling clock edge while WORD SELECT is low (function table, page 7-432)"
     },
     {
       "pin": 5,
       "name": "C2",
-      "role": "input"
+      "role": "input",
+      "text": "data input C2 of word 2: stored in QC at the falling clock edge while WORD SELECT is high (function table, page 7-432)"
     },
     {
       "pin": 7,
       "name": "D1",
-      "role": "input"
+      "role": "input",
+      "text": "data input D1 of word 1: stored in QD at the falling clock edge while WORD SELECT is low (function table, page 7-432)"
     },
     {
       "pin": 6,
       "name": "D2",
-      "role": "input"
+      "role": "input",
+      "text": "data input D2 of word 2: stored in QD at the falling clock edge while WORD SELECT is high (function table, page 7-432)"
     },
     {
       "pin": 10,
@@ -75,31 +83,36 @@
       "pin": 11,
       "name": "CLOCK",
       "role": "clock",
-      "edge": "falling"
+      "edge": "falling",
+      "text": "clock: the selected word is stored on the falling (high-to-low) edge (page 7-432)"
     },
     {
       "pin": 15,
       "name": "QA",
       "role": "output",
-      "outputType": "totem-pole"
+      "outputType": "totem-pole",
+      "text": "output of flip-flop A: the A input of the word selected at the last falling clock edge (function table, page 7-432)"
     },
     {
       "pin": 14,
       "name": "QB",
       "role": "output",
-      "outputType": "totem-pole"
+      "outputType": "totem-pole",
+      "text": "output of flip-flop B: the B input of the word selected at the last falling clock edge (function table, page 7-432)"
     },
     {
       "pin": 13,
       "name": "QC",
       "role": "output",
-      "outputType": "totem-pole"
+      "outputType": "totem-pole",
+      "text": "output of flip-flop C: the C input of the word selected at the last falling clock edge (function table, page 7-432)"
     },
     {
       "pin": 12,
       "name": "QD",
       "role": "output",
-      "outputType": "totem-pole"
+      "outputType": "totem-pole",
+      "text": "output of flip-flop D: the D input of the word selected at the last falling clock edge (function table, page 7-432)"
     }
   ],
   "functions": [

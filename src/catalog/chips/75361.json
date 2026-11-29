@@ -65,12 +65,14 @@
     {
       "pin": 3,
       "name": "1A",
-      "role": "input"
+      "role": "input",
+      "text": "input of driver 1: 1Y = NOT(1A AND E) (positive logic, page 5-15)"
     },
     {
       "pin": 5,
       "name": "2A",
-      "role": "input"
+      "role": "input",
+      "text": "input of driver 2: 2Y = NOT(2A AND E) (positive logic, page 5-15)"
     },
     {
       "pin": 4,

@@ -25,14 +25,16 @@
     {
       "pin": 2,
       "name": "INA",
-      "role": "input"
+      "role": "input",
+      "text": "driver input of channel A: drives BUSA not inverted while DRIVER_DISABLE is low (page 3-42)"
     },
     {
       "pin": 3,
       "name": "OUTA",
       "role": "output",
       "outputType": "three-state",
-      "enabledBy": "RECEIVER_DISABLE"
+      "enabledBy": "RECEIVER_DISABLE",
+      "text": "three-state receiver output of channel A: the BUSA level not inverted; off while RECEIVER_DISABLE is high (page 3-42)"
     },
     {
       "pin": 4,
@@ -45,14 +47,16 @@
     {
       "pin": 5,
       "name": "INB",
-      "role": "input"
+      "role": "input",
+      "text": "driver input of channel B: drives BUSB not inverted while DRIVER_DISABLE is low (page 3-42)"
     },
     {
       "pin": 6,
       "name": "OUTB",
       "role": "output",
       "outputType": "three-state",
-      "enabledBy": "RECEIVER_DISABLE"
+      "enabledBy": "RECEIVER_DISABLE",
+      "text": "three-state receiver output of channel B: the BUSB level not inverted; off while RECEIVER_DISABLE is high (page 3-42)"
     },
     {
       "pin": 7,
@@ -92,12 +96,14 @@
       "name": "OUTC",
       "role": "output",
       "outputType": "three-state",
-      "enabledBy": "RECEIVER_DISABLE"
+      "enabledBy": "RECEIVER_DISABLE",
+      "text": "three-state receiver output of channel C: the BUSC level not inverted; off while RECEIVER_DISABLE is high (page 3-42)"
     },
     {
       "pin": 11,
       "name": "INC",
-      "role": "input"
+      "role": "input",
+      "text": "driver input of channel C: drives BUSC not inverted while DRIVER_DISABLE is low (page 3-42)"
     },
     {
       "pin": 12,
@@ -112,12 +118,14 @@
       "name": "OUTD",
       "role": "output",
       "outputType": "three-state",
-      "enabledBy": "RECEIVER_DISABLE"
+      "enabledBy": "RECEIVER_DISABLE",
+      "text": "three-state receiver output of channel D: the BUSD level not inverted; off while RECEIVER_DISABLE is high (page 3-42)"
     },
     {
       "pin": 14,
       "name": "IND",
-      "role": "input"
+      "role": "input",
+      "text": "driver input of channel D: drives BUSD not inverted while DRIVER_DISABLE is low (page 3-42)"
     },
     {
       "pin": 15,

@@ -22,24 +22,28 @@
     {
       "pin": 2,
       "name": "1D1",
-      "role": "input"
+      "role": "input",
+      "text": "data input of latch 1D1: passed to 1Q1 while enable 1G is high (page 7-113)"
     },
     {
       "pin": 3,
       "name": "1D2",
-      "role": "input"
+      "role": "input",
+      "text": "data input of latch 1D2: passed to 1Q2 while enable 1G is high (page 7-113)"
     },
     {
       "pin": 4,
       "name": "1Q2",
       "role": "output",
-      "outputType": "totem-pole"
+      "outputType": "totem-pole",
+      "text": "output of latch 1Q2: follows 1D2 while 1G is high, keeps the last level after 1G goes low (function table, page 7-113)"
     },
     {
       "pin": 5,
       "name": "1Q1",
       "role": "output",
-      "outputType": "totem-pole"
+      "outputType": "totem-pole",
+      "text": "output of latch 1Q1: follows 1D1 while 1G is high, keeps the last level after 1G goes low (function table, page 7-113)"
     },
     {
       "pin": 6,
@@ -55,23 +59,27 @@
       "pin": 8,
       "name": "2Q1",
       "role": "output",
-      "outputType": "totem-pole"
+      "outputType": "totem-pole",
+      "text": "output of latch 2Q1: follows 2D1 while 2G is high, keeps the last level after 2G goes low (function table, page 7-113)"
     },
     {
       "pin": 9,
       "name": "2Q2",
       "role": "output",
-      "outputType": "totem-pole"
+      "outputType": "totem-pole",
+      "text": "output of latch 2Q2: follows 2D2 while 2G is high, keeps the last level after 2G goes low (function table, page 7-113)"
     },
     {
       "pin": 10,
       "name": "2D2",
-      "role": "input"
+      "role": "input",
+      "text": "data input of latch 2D2: passed to 2Q2 while enable 2G is high (page 7-113)"
     },
     {
       "pin": 11,
       "name": "2D1",
-      "role": "input"
+      "role": "input",
+      "text": "data input of latch 2D1: passed to 2Q1 while enable 2G is high (page 7-113)"
     },
     {
       "pin": 12,
@@ -100,46 +108,54 @@
     {
       "pin": 15,
       "name": "2D3",
-      "role": "input"
+      "role": "input",
+      "text": "data input of latch 2D3: passed to 2Q3 while enable 2G is high (page 7-113)"
     },
     {
       "pin": 16,
       "name": "2D4",
-      "role": "input"
+      "role": "input",
+      "text": "data input of latch 2D4: passed to 2Q4 while enable 2G is high (page 7-113)"
     },
     {
       "pin": 17,
       "name": "2Q4",
       "role": "output",
-      "outputType": "totem-pole"
+      "outputType": "totem-pole",
+      "text": "output of latch 2Q4: follows 2D4 while 2G is high, keeps the last level after 2G goes low (function table, page 7-113)"
     },
     {
       "pin": 18,
       "name": "2Q3",
       "role": "output",
-      "outputType": "totem-pole"
+      "outputType": "totem-pole",
+      "text": "output of latch 2Q3: follows 2D3 while 2G is high, keeps the last level after 2G goes low (function table, page 7-113)"
     },
     {
       "pin": 19,
       "name": "1Q3",
       "role": "output",
-      "outputType": "totem-pole"
+      "outputType": "totem-pole",
+      "text": "output of latch 1Q3: follows 1D3 while 1G is high, keeps the last level after 1G goes low (function table, page 7-113)"
     },
     {
       "pin": 20,
       "name": "1Q4",
       "role": "output",
-      "outputType": "totem-pole"
+      "outputType": "totem-pole",
+      "text": "output of latch 1Q4: follows 1D4 while 1G is high, keeps the last level after 1G goes low (function table, page 7-113)"
     },
     {
       "pin": 21,
       "name": "1D4",
-      "role": "input"
+      "role": "input",
+      "text": "data input of latch 1D4: passed to 1Q4 while enable 1G is high (page 7-113)"
     },
     {
       "pin": 22,
       "name": "1D3",
-      "role": "input"
+      "role": "input",
+      "text": "data input of latch 1D3: passed to 1Q3 while enable 1G is high (page 7-113)"
     },
     {
       "pin": 23,

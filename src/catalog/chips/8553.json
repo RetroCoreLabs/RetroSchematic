@@ -29,7 +29,8 @@
         "11",
         "12"
       ],
-      "whenInactive": "float"
+      "whenInactive": "float",
+      "text": "read input 1, active low: both READ inputs low (with ENABLE low and WRITE high) put the latch contents on the I/O pins (truth table, page 3-70)"
     },
     {
       "pin": 2,
@@ -46,14 +47,16 @@
         "11",
         "12"
       ],
-      "whenInactive": "float"
+      "whenInactive": "float",
+      "text": "enable, active low: while high the chip does nothing and the I/O pins float (truth table, page 3-70)"
     },
     {
       "pin": 3,
       "name": "CLEAR",
       "role": "input",
       "async": true,
-      "active": "high"
+      "active": "high",
+      "text": "clear, active high: with ENABLE low it enters low into every latch (truth table, page 3-70)"
     },
     {
       "pin": 4,
@@ -128,13 +131,15 @@
       "pin": 13,
       "name": "WRITE2",
       "role": "input",
-      "active": "low"
+      "active": "low",
+      "text": "write input 2, active low: both WRITE inputs low (with ENABLE low) store the I/O pin levels in the latches (truth table, page 3-70)"
     },
     {
       "pin": 14,
       "name": "WRITE1",
       "role": "input",
-      "active": "low"
+      "active": "low",
+      "text": "write input 1, active low: both WRITE inputs low (with ENABLE low) store the I/O pin levels in the latches (truth table, page 3-70)"
     },
     {
       "pin": 15,
@@ -151,7 +156,8 @@
         "11",
         "12"
       ],
-      "whenInactive": "float"
+      "whenInactive": "float",
+      "text": "read input 2, active low: both READ inputs low (with ENABLE low and WRITE high) put the latch contents on the I/O pins (truth table, page 3-70)"
     },
     {
       "pin": 16,

@@ -23,32 +23,38 @@
     {
       "pin": 1,
       "name": "A",
-      "role": "input"
+      "role": "input",
+      "text": "input A, ANDed with B (positive logic, page 5-18)"
     },
     {
       "pin": 2,
       "name": "C",
-      "role": "input"
+      "role": "input",
+      "text": "input C, ANDed with D (positive logic, page 5-18)"
     },
     {
       "pin": 3,
       "name": "D",
-      "role": "input"
+      "role": "input",
+      "text": "input D, ANDed with C (positive logic, page 5-18)"
     },
     {
       "pin": 4,
       "name": "E",
-      "role": "input"
+      "role": "input",
+      "text": "input E, ANDed with F and G (positive logic, page 5-18)"
     },
     {
       "pin": 5,
       "name": "F",
-      "role": "input"
+      "role": "input",
+      "text": "input F, ANDed with E and G (positive logic, page 5-18)"
     },
     {
       "pin": 6,
       "name": "G",
-      "role": "input"
+      "role": "input",
+      "text": "input G, ANDed with E and F (positive logic, page 5-18)"
     },
     {
       "pin": 7,
@@ -59,17 +65,20 @@
       "pin": 8,
       "name": "Y",
       "role": "output",
-      "outputType": "totem-pole"
+      "outputType": "totem-pole",
+      "text": "output: Y = NOT(AB + CD + EFG + HI) (positive logic, page 5-18)"
     },
     {
       "pin": 9,
       "name": "H",
-      "role": "input"
+      "role": "input",
+      "text": "input H, ANDed with I (positive logic, page 5-18)"
     },
     {
       "pin": 10,
       "name": "I",
-      "role": "input"
+      "role": "input",
+      "text": "input I, ANDed with H (positive logic, page 5-18)"
     },
     {
       "pin": 11,
@@ -86,7 +95,8 @@
     {
       "pin": 13,
       "name": "B",
-      "role": "input"
+      "role": "input",
+      "text": "input B, ANDed with A (positive logic, page 5-18)"
     },
     {
       "pin": 14,

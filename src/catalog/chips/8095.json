@@ -56,79 +56,92 @@
         "11",
         "13"
       ],
-      "whenInactive": "float"
+      "whenInactive": "float",
+      "text": "control /G2, active low: both /G1 and /G2 must be low to enable all six outputs (truth table, page 3-7)"
     },
     {
       "pin": 2,
       "name": "A1",
-      "role": "input"
+      "role": "input",
+      "text": "data input of buffer 1 (truth table, page 3-7)"
     },
     {
       "pin": 3,
       "name": "Y1",
       "role": "output",
       "outputType": "three-state",
-      "enabledBy": "1,15"
+      "enabledBy": "1,15",
+      "text": "three-state output of buffer 1: Y1 = A1 while /G1 and /G2 are both low, high impedance otherwise (truth table, page 3-7)"
     },
     {
       "pin": 4,
       "name": "A2",
-      "role": "input"
+      "role": "input",
+      "text": "data input of buffer 2 (truth table, page 3-7)"
     },
     {
       "pin": 5,
       "name": "Y2",
       "role": "output",
       "outputType": "three-state",
-      "enabledBy": "1,15"
+      "enabledBy": "1,15",
+      "text": "three-state output of buffer 2: Y2 = A2 while /G1 and /G2 are both low, high impedance otherwise (truth table, page 3-7)"
     },
     {
       "pin": 6,
       "name": "A3",
-      "role": "input"
+      "role": "input",
+      "text": "data input of buffer 3 (truth table, page 3-7)"
     },
     {
       "pin": 7,
       "name": "Y3",
       "role": "output",
       "outputType": "three-state",
-      "enabledBy": "1,15"
+      "enabledBy": "1,15",
+      "text": "three-state output of buffer 3: Y3 = A3 while /G1 and /G2 are both low, high impedance otherwise (truth table, page 3-7)"
     },
     {
       "pin": 10,
       "name": "A4",
-      "role": "input"
+      "role": "input",
+      "text": "data input of buffer 4 (truth table, page 3-7)"
     },
     {
       "pin": 9,
       "name": "Y4",
       "role": "output",
       "outputType": "three-state",
-      "enabledBy": "1,15"
+      "enabledBy": "1,15",
+      "text": "three-state output of buffer 4: Y4 = A4 while /G1 and /G2 are both low, high impedance otherwise (truth table, page 3-7)"
     },
     {
       "pin": 12,
       "name": "A5",
-      "role": "input"
+      "role": "input",
+      "text": "data input of buffer 5 (truth table, page 3-7)"
     },
     {
       "pin": 11,
       "name": "Y5",
       "role": "output",
       "outputType": "three-state",
-      "enabledBy": "1,15"
+      "enabledBy": "1,15",
+      "text": "three-state output of buffer 5: Y5 = A5 while /G1 and /G2 are both low, high impedance otherwise (truth table, page 3-7)"
     },
     {
       "pin": 14,
       "name": "A6",
-      "role": "input"
+      "role": "input",
+      "text": "data input of buffer 6 (truth table, page 3-7)"
     },
     {
       "pin": 13,
       "name": "Y6",
       "role": "output",
       "outputType": "three-state",
-      "enabledBy": "1,15"
+      "enabledBy": "1,15",
+      "text": "three-state output of buffer 6: Y6 = A6 while /G1 and /G2 are both low, high impedance otherwise (truth table, page 3-7)"
     }
   ],
   "functions": [

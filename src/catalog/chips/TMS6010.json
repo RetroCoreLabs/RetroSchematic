@@ -60,7 +60,8 @@
       "role": "output",
       "outputType": "three-state",
       "enabledBy": "ROD",
-      "source": "from the TMS 6011 sheet (TI 1975 Semiconductor Memory Data Book, printed pages 152-157, PDF 153-158); the ND manual calls the 6010 equivalent (ND-13.003.01, printed page 59, PDF page 65: 'TMS6010 Universal asynchronous receiver/transmitter (TMS 6011, AY-5-1012, AY-5-1013)')"
+      "source": "from the TMS 6011 sheet (TI 1975 Semiconductor Memory Data Book, printed pages 152-157, PDF 153-158); the ND manual calls the 6010 equivalent (ND-13.003.01, printed page 59, PDF page 65: 'TMS6010 Universal asynchronous receiver/transmitter (TMS 6011, AY-5-1012, AY-5-1013)')",
+      "text": "receiver output RO8, three-state: bit 8 of the received word (most significant); low for words shorter than 8 bits; floats while ROD is high (page 154)"
     },
     {
       "pin": 6,
@@ -68,7 +69,8 @@
       "role": "output",
       "outputType": "three-state",
       "enabledBy": "ROD",
-      "source": "from the TMS 6011 sheet (TI 1975 Semiconductor Memory Data Book, printed pages 152-157, PDF 153-158); the ND manual calls the 6010 equivalent (ND-13.003.01, printed page 59, PDF page 65: 'TMS6010 Universal asynchronous receiver/transmitter (TMS 6011, AY-5-1012, AY-5-1013)')"
+      "source": "from the TMS 6011 sheet (TI 1975 Semiconductor Memory Data Book, printed pages 152-157, PDF 153-158); the ND manual calls the 6010 equivalent (ND-13.003.01, printed page 59, PDF page 65: 'TMS6010 Universal asynchronous receiver/transmitter (TMS 6011, AY-5-1012, AY-5-1013)')",
+      "text": "receiver output RO7, three-state: bit 7 of the received word; floats while ROD is high (page 154)"
     },
     {
       "pin": 7,
@@ -76,7 +78,8 @@
       "role": "output",
       "outputType": "three-state",
       "enabledBy": "ROD",
-      "source": "from the TMS 6011 sheet (TI 1975 Semiconductor Memory Data Book, printed pages 152-157, PDF 153-158); the ND manual calls the 6010 equivalent (ND-13.003.01, printed page 59, PDF page 65: 'TMS6010 Universal asynchronous receiver/transmitter (TMS 6011, AY-5-1012, AY-5-1013)')"
+      "source": "from the TMS 6011 sheet (TI 1975 Semiconductor Memory Data Book, printed pages 152-157, PDF 153-158); the ND manual calls the 6010 equivalent (ND-13.003.01, printed page 59, PDF page 65: 'TMS6010 Universal asynchronous receiver/transmitter (TMS 6011, AY-5-1012, AY-5-1013)')",
+      "text": "receiver output RO6, three-state: bit 6 of the received word; floats while ROD is high (page 154)"
     },
     {
       "pin": 8,
@@ -84,7 +87,8 @@
       "role": "output",
       "outputType": "three-state",
       "enabledBy": "ROD",
-      "source": "from the TMS 6011 sheet (TI 1975 Semiconductor Memory Data Book, printed pages 152-157, PDF 153-158); the ND manual calls the 6010 equivalent (ND-13.003.01, printed page 59, PDF page 65: 'TMS6010 Universal asynchronous receiver/transmitter (TMS 6011, AY-5-1012, AY-5-1013)')"
+      "source": "from the TMS 6011 sheet (TI 1975 Semiconductor Memory Data Book, printed pages 152-157, PDF 153-158); the ND manual calls the 6010 equivalent (ND-13.003.01, printed page 59, PDF page 65: 'TMS6010 Universal asynchronous receiver/transmitter (TMS 6011, AY-5-1012, AY-5-1013)')",
+      "text": "receiver output RO5, three-state: bit 5 of the received word; floats while ROD is high (page 154)"
     },
     {
       "pin": 9,
@@ -92,7 +96,8 @@
       "role": "output",
       "outputType": "three-state",
       "enabledBy": "ROD",
-      "source": "from the TMS 6011 sheet (TI 1975 Semiconductor Memory Data Book, printed pages 152-157, PDF 153-158); the ND manual calls the 6010 equivalent (ND-13.003.01, printed page 59, PDF page 65: 'TMS6010 Universal asynchronous receiver/transmitter (TMS 6011, AY-5-1012, AY-5-1013)')"
+      "source": "from the TMS 6011 sheet (TI 1975 Semiconductor Memory Data Book, printed pages 152-157, PDF 153-158); the ND manual calls the 6010 equivalent (ND-13.003.01, printed page 59, PDF page 65: 'TMS6010 Universal asynchronous receiver/transmitter (TMS 6011, AY-5-1012, AY-5-1013)')",
+      "text": "receiver output RO4, three-state: bit 4 of the received word; floats while ROD is high (page 154)"
     },
     {
       "pin": 10,
@@ -100,7 +105,8 @@
       "role": "output",
       "outputType": "three-state",
       "enabledBy": "ROD",
-      "source": "from the TMS 6011 sheet (TI 1975 Semiconductor Memory Data Book, printed pages 152-157, PDF 153-158); the ND manual calls the 6010 equivalent (ND-13.003.01, printed page 59, PDF page 65: 'TMS6010 Universal asynchronous receiver/transmitter (TMS 6011, AY-5-1012, AY-5-1013)')"
+      "source": "from the TMS 6011 sheet (TI 1975 Semiconductor Memory Data Book, printed pages 152-157, PDF 153-158); the ND manual calls the 6010 equivalent (ND-13.003.01, printed page 59, PDF page 65: 'TMS6010 Universal asynchronous receiver/transmitter (TMS 6011, AY-5-1012, AY-5-1013)')",
+      "text": "receiver output RO3, three-state: bit 3 of the received word; floats while ROD is high (page 154)"
     },
     {
       "pin": 11,
@@ -108,7 +114,8 @@
       "role": "output",
       "outputType": "three-state",
       "enabledBy": "ROD",
-      "source": "from the TMS 6011 sheet (TI 1975 Semiconductor Memory Data Book, printed pages 152-157, PDF 153-158); the ND manual calls the 6010 equivalent (ND-13.003.01, printed page 59, PDF page 65: 'TMS6010 Universal asynchronous receiver/transmitter (TMS 6011, AY-5-1012, AY-5-1013)')"
+      "source": "from the TMS 6011 sheet (TI 1975 Semiconductor Memory Data Book, printed pages 152-157, PDF 153-158); the ND manual calls the 6010 equivalent (ND-13.003.01, printed page 59, PDF page 65: 'TMS6010 Universal asynchronous receiver/transmitter (TMS 6011, AY-5-1012, AY-5-1013)')",
+      "text": "receiver output RO2, three-state: bit 2 of the received word; floats while ROD is high (page 154)"
     },
     {
       "pin": 12,
@@ -116,7 +123,8 @@
       "role": "output",
       "outputType": "three-state",
       "enabledBy": "ROD",
-      "source": "from the TMS 6011 sheet (TI 1975 Semiconductor Memory Data Book, printed pages 152-157, PDF 153-158); the ND manual calls the 6010 equivalent (ND-13.003.01, printed page 59, PDF page 65: 'TMS6010 Universal asynchronous receiver/transmitter (TMS 6011, AY-5-1012, AY-5-1013)')"
+      "source": "from the TMS 6011 sheet (TI 1975 Semiconductor Memory Data Book, printed pages 152-157, PDF 153-158); the ND manual calls the 6010 equivalent (ND-13.003.01, printed page 59, PDF page 65: 'TMS6010 Universal asynchronous receiver/transmitter (TMS 6011, AY-5-1012, AY-5-1013)')",
+      "text": "receiver output RO1, three-state: bit 1 of the received word (least significant); floats while ROD is high (page 154)"
     },
     {
       "pin": 13,
@@ -124,7 +132,8 @@
       "role": "output",
       "outputType": "three-state",
       "enabledBy": "SFD",
-      "source": "from the TMS 6011 sheet (TI 1975 Semiconductor Memory Data Book, printed pages 152-157, PDF 153-158); the ND manual calls the 6010 equivalent (ND-13.003.01, printed page 59, PDF page 65: 'TMS6010 Universal asynchronous receiver/transmitter (TMS 6011, AY-5-1012, AY-5-1013)')"
+      "source": "from the TMS 6011 sheet (TI 1975 Semiconductor Memory Data Book, printed pages 152-157, PDF 153-158); the ND manual calls the 6010 equivalent (ND-13.003.01, printed page 59, PDF page 65: 'TMS6010 Universal asynchronous receiver/transmitter (TMS 6011, AY-5-1012, AY-5-1013)')",
+      "text": "parity error flag: high when the received parity is wrong; low while PI is high; floats while SFD is high (pages 153-154)"
     },
     {
       "pin": 14,
@@ -132,7 +141,8 @@
       "role": "output",
       "outputType": "three-state",
       "enabledBy": "SFD",
-      "source": "from the TMS 6011 sheet (TI 1975 Semiconductor Memory Data Book, printed pages 152-157, PDF 153-158); the ND manual calls the 6010 equivalent (ND-13.003.01, printed page 59, PDF page 65: 'TMS6010 Universal asynchronous receiver/transmitter (TMS 6011, AY-5-1012, AY-5-1013)')"
+      "source": "from the TMS 6011 sheet (TI 1975 Semiconductor Memory Data Book, printed pages 152-157, PDF 153-158); the ND manual calls the 6010 equivalent (ND-13.003.01, printed page 59, PDF page 65: 'TMS6010 Universal asynchronous receiver/transmitter (TMS 6011, AY-5-1012, AY-5-1013)')",
+      "text": "framing error flag: high when the stop bit of the received word is invalid or missing; floats while SFD is high (page 154)"
     },
     {
       "pin": 15,
@@ -140,7 +150,8 @@
       "role": "output",
       "outputType": "three-state",
       "enabledBy": "SFD",
-      "source": "from the TMS 6011 sheet (TI 1975 Semiconductor Memory Data Book, printed pages 152-157, PDF 153-158); the ND manual calls the 6010 equivalent (ND-13.003.01, printed page 59, PDF page 65: 'TMS6010 Universal asynchronous receiver/transmitter (TMS 6011, AY-5-1012, AY-5-1013)')"
+      "source": "from the TMS 6011 sheet (TI 1975 Semiconductor Memory Data Book, printed pages 152-157, PDF 153-158); the ND manual calls the 6010 equivalent (ND-13.003.01, printed page 59, PDF page 65: 'TMS6010 Universal asynchronous receiver/transmitter (TMS 6011, AY-5-1012, AY-5-1013)')",
+      "text": "overrun error flag, three-state; floats while SFD is high (page 153)"
     },
     {
       "pin": 16,
@@ -180,7 +191,8 @@
       "role": "output",
       "outputType": "three-state",
       "enabledBy": "SFD",
-      "source": "from the TMS 6011 sheet (TI 1975 Semiconductor Memory Data Book, printed pages 152-157, PDF 153-158); the ND manual calls the 6010 equivalent (ND-13.003.01, printed page 59, PDF page 65: 'TMS6010 Universal asynchronous receiver/transmitter (TMS 6011, AY-5-1012, AY-5-1013)')"
+      "source": "from the TMS 6011 sheet (TI 1975 Semiconductor Memory Data Book, printed pages 152-157, PDF 153-158); the ND manual calls the 6010 equivalent (ND-13.003.01, printed page 59, PDF page 65: 'TMS6010 Universal asynchronous receiver/transmitter (TMS 6011, AY-5-1012, AY-5-1013)')",
+      "text": "data ready flag, three-state: a received word is in the receiver buffer register; a low on DRR resets it low; floats while SFD is high (pages 153-154)"
     },
     {
       "pin": 20,
@@ -195,7 +207,8 @@
       "role": "input",
       "async": true,
       "active": "high",
-      "source": "from the TMS 6011 sheet (TI 1975 Semiconductor Memory Data Book, printed pages 152-157, PDF 153-158); the ND manual calls the 6010 equivalent (ND-13.003.01, printed page 59, PDF page 65: 'TMS6010 Universal asynchronous receiver/transmitter (TMS 6011, AY-5-1012, AY-5-1013)')"
+      "source": "from the TMS 6011 sheet (TI 1975 Semiconductor Memory Data Book, printed pages 152-157, PDF 153-158); the ND manual calls the 6010 equivalent (ND-13.003.01, printed page 59, PDF page 65: 'TMS6010 Universal asynchronous receiver/transmitter (TMS 6011, AY-5-1012, AY-5-1013)')",
+      "text": "master reset: a high level resets all status and transmitter registers and sets TO high; the receiver outputs are not reset (page 153)"
     },
     {
       "pin": 22,
@@ -203,7 +216,8 @@
       "role": "output",
       "outputType": "three-state",
       "enabledBy": "SFD",
-      "source": "from the TMS 6011 sheet (TI 1975 Semiconductor Memory Data Book, printed pages 152-157, PDF 153-158); the ND manual calls the 6010 equivalent (ND-13.003.01, printed page 59, PDF page 65: 'TMS6010 Universal asynchronous receiver/transmitter (TMS 6011, AY-5-1012, AY-5-1013)')"
+      "source": "from the TMS 6011 sheet (TI 1975 Semiconductor Memory Data Book, printed pages 152-157, PDF 153-158); the ND manual calls the 6010 equivalent (ND-13.003.01, printed page 59, PDF page 65: 'TMS6010 Universal asynchronous receiver/transmitter (TMS 6011, AY-5-1012, AY-5-1013)')",
+      "text": "transmitter buffer register empty flag: high when a word has moved to the transmitter register and a new word can be loaded; floats while SFD is high (page 154)"
     },
     {
       "pin": 23,
@@ -233,49 +247,57 @@
       "pin": 26,
       "name": "TI1",
       "role": "input",
-      "source": "from the TMS 6011 sheet (TI 1975 Semiconductor Memory Data Book, printed pages 152-157, PDF 153-158); the ND manual calls the 6010 equivalent (ND-13.003.01, printed page 59, PDF page 65: 'TMS6010 Universal asynchronous receiver/transmitter (TMS 6011, AY-5-1012, AY-5-1013)')"
+      "source": "from the TMS 6011 sheet (TI 1975 Semiconductor Memory Data Book, printed pages 152-157, PDF 153-158); the ND manual calls the 6010 equivalent (ND-13.003.01, printed page 59, PDF page 65: 'TMS6010 Universal asynchronous receiver/transmitter (TMS 6011, AY-5-1012, AY-5-1013)')",
+      "text": "transmitter input TI1: bit 1 of the word loaded while TBRL is low; the least significant bit (page 154)"
     },
     {
       "pin": 27,
       "name": "TI2",
       "role": "input",
-      "source": "from the TMS 6011 sheet (TI 1975 Semiconductor Memory Data Book, printed pages 152-157, PDF 153-158); the ND manual calls the 6010 equivalent (ND-13.003.01, printed page 59, PDF page 65: 'TMS6010 Universal asynchronous receiver/transmitter (TMS 6011, AY-5-1012, AY-5-1013)')"
+      "source": "from the TMS 6011 sheet (TI 1975 Semiconductor Memory Data Book, printed pages 152-157, PDF 153-158); the ND manual calls the 6010 equivalent (ND-13.003.01, printed page 59, PDF page 65: 'TMS6010 Universal asynchronous receiver/transmitter (TMS 6011, AY-5-1012, AY-5-1013)')",
+      "text": "transmitter input TI2: bit 2 of the word loaded while TBRL is low (page 154)"
     },
     {
       "pin": 28,
       "name": "TI3",
       "role": "input",
-      "source": "from the TMS 6011 sheet (TI 1975 Semiconductor Memory Data Book, printed pages 152-157, PDF 153-158); the ND manual calls the 6010 equivalent (ND-13.003.01, printed page 59, PDF page 65: 'TMS6010 Universal asynchronous receiver/transmitter (TMS 6011, AY-5-1012, AY-5-1013)')"
+      "source": "from the TMS 6011 sheet (TI 1975 Semiconductor Memory Data Book, printed pages 152-157, PDF 153-158); the ND manual calls the 6010 equivalent (ND-13.003.01, printed page 59, PDF page 65: 'TMS6010 Universal asynchronous receiver/transmitter (TMS 6011, AY-5-1012, AY-5-1013)')",
+      "text": "transmitter input TI3: bit 3 of the word loaded while TBRL is low (page 154)"
     },
     {
       "pin": 29,
       "name": "TI4",
       "role": "input",
-      "source": "from the TMS 6011 sheet (TI 1975 Semiconductor Memory Data Book, printed pages 152-157, PDF 153-158); the ND manual calls the 6010 equivalent (ND-13.003.01, printed page 59, PDF page 65: 'TMS6010 Universal asynchronous receiver/transmitter (TMS 6011, AY-5-1012, AY-5-1013)')"
+      "source": "from the TMS 6011 sheet (TI 1975 Semiconductor Memory Data Book, printed pages 152-157, PDF 153-158); the ND manual calls the 6010 equivalent (ND-13.003.01, printed page 59, PDF page 65: 'TMS6010 Universal asynchronous receiver/transmitter (TMS 6011, AY-5-1012, AY-5-1013)')",
+      "text": "transmitter input TI4: bit 4 of the word loaded while TBRL is low (page 154)"
     },
     {
       "pin": 30,
       "name": "TI5",
       "role": "input",
-      "source": "from the TMS 6011 sheet (TI 1975 Semiconductor Memory Data Book, printed pages 152-157, PDF 153-158); the ND manual calls the 6010 equivalent (ND-13.003.01, printed page 59, PDF page 65: 'TMS6010 Universal asynchronous receiver/transmitter (TMS 6011, AY-5-1012, AY-5-1013)')"
+      "source": "from the TMS 6011 sheet (TI 1975 Semiconductor Memory Data Book, printed pages 152-157, PDF 153-158); the ND manual calls the 6010 equivalent (ND-13.003.01, printed page 59, PDF page 65: 'TMS6010 Universal asynchronous receiver/transmitter (TMS 6011, AY-5-1012, AY-5-1013)')",
+      "text": "transmitter input TI5: bit 5 of the word loaded while TBRL is low (page 154)"
     },
     {
       "pin": 31,
       "name": "TI6",
       "role": "input",
-      "source": "from the TMS 6011 sheet (TI 1975 Semiconductor Memory Data Book, printed pages 152-157, PDF 153-158); the ND manual calls the 6010 equivalent (ND-13.003.01, printed page 59, PDF page 65: 'TMS6010 Universal asynchronous receiver/transmitter (TMS 6011, AY-5-1012, AY-5-1013)')"
+      "source": "from the TMS 6011 sheet (TI 1975 Semiconductor Memory Data Book, printed pages 152-157, PDF 153-158); the ND manual calls the 6010 equivalent (ND-13.003.01, printed page 59, PDF page 65: 'TMS6010 Universal asynchronous receiver/transmitter (TMS 6011, AY-5-1012, AY-5-1013)')",
+      "text": "transmitter input TI6: bit 6 of the word loaded while TBRL is low (page 154)"
     },
     {
       "pin": 32,
       "name": "TI7",
       "role": "input",
-      "source": "from the TMS 6011 sheet (TI 1975 Semiconductor Memory Data Book, printed pages 152-157, PDF 153-158); the ND manual calls the 6010 equivalent (ND-13.003.01, printed page 59, PDF page 65: 'TMS6010 Universal asynchronous receiver/transmitter (TMS 6011, AY-5-1012, AY-5-1013)')"
+      "source": "from the TMS 6011 sheet (TI 1975 Semiconductor Memory Data Book, printed pages 152-157, PDF 153-158); the ND manual calls the 6010 equivalent (ND-13.003.01, printed page 59, PDF page 65: 'TMS6010 Universal asynchronous receiver/transmitter (TMS 6011, AY-5-1012, AY-5-1013)')",
+      "text": "transmitter input TI7: bit 7 of the word loaded while TBRL is low (page 154)"
     },
     {
       "pin": 33,
       "name": "TI8",
       "role": "input",
-      "source": "from the TMS 6011 sheet (TI 1975 Semiconductor Memory Data Book, printed pages 152-157, PDF 153-158); the ND manual calls the 6010 equivalent (ND-13.003.01, printed page 59, PDF page 65: 'TMS6010 Universal asynchronous receiver/transmitter (TMS 6011, AY-5-1012, AY-5-1013)')"
+      "source": "from the TMS 6011 sheet (TI 1975 Semiconductor Memory Data Book, printed pages 152-157, PDF 153-158); the ND manual calls the 6010 equivalent (ND-13.003.01, printed page 59, PDF page 65: 'TMS6010 Universal asynchronous receiver/transmitter (TMS 6011, AY-5-1012, AY-5-1013)')",
+      "text": "transmitter input TI8: bit 8 of the word loaded while TBRL is low (page 154)"
     },
     {
       "pin": 34,
@@ -289,31 +311,36 @@
       "pin": 35,
       "name": "PI",
       "role": "input",
-      "source": "from the TMS 6011 sheet (TI 1975 Semiconductor Memory Data Book, printed pages 152-157, PDF 153-158); the ND manual calls the 6010 equivalent (ND-13.003.01, printed page 59, PDF page 65: 'TMS6010 Universal asynchronous receiver/transmitter (TMS 6011, AY-5-1012, AY-5-1013)')"
+      "source": "from the TMS 6011 sheet (TI 1975 Semiconductor Memory Data Book, printed pages 152-157, PDF 153-158); the ND manual calls the 6010 equivalent (ND-13.003.01, printed page 59, PDF page 65: 'TMS6010 Universal asynchronous receiver/transmitter (TMS 6011, AY-5-1012, AY-5-1013)')",
+      "text": "parity inhibit: high turns off parity generation and checking, the stop bit follows the data bit, and PE is held low (page 153)"
     },
     {
       "pin": 36,
       "name": "SBS",
       "role": "input",
-      "source": "from the TMS 6011 sheet (TI 1975 Semiconductor Memory Data Book, printed pages 152-157, PDF 153-158); the ND manual calls the 6010 equivalent (ND-13.003.01, printed page 59, PDF page 65: 'TMS6010 Universal asynchronous receiver/transmitter (TMS 6011, AY-5-1012, AY-5-1013)')"
+      "source": "from the TMS 6011 sheet (TI 1975 Semiconductor Memory Data Book, printed pages 152-157, PDF 153-158); the ND manual calls the 6010 equivalent (ND-13.003.01, printed page 59, PDF page 65: 'TMS6010 Universal asynchronous receiver/transmitter (TMS 6011, AY-5-1012, AY-5-1013)')",
+      "text": "stop bit select: high gives two stop bits, low one (page 153)"
     },
     {
       "pin": 37,
       "name": "WLS2",
       "role": "input",
-      "source": "from the TMS 6011 sheet (TI 1975 Semiconductor Memory Data Book, printed pages 152-157, PDF 153-158); the ND manual calls the 6010 equivalent (ND-13.003.01, printed page 59, PDF page 65: 'TMS6010 Universal asynchronous receiver/transmitter (TMS 6011, AY-5-1012, AY-5-1013)')"
+      "source": "from the TMS 6011 sheet (TI 1975 Semiconductor Memory Data Book, printed pages 152-157, PDF 153-158); the ND manual calls the 6010 equivalent (ND-13.003.01, printed page 59, PDF page 65: 'TMS6010 Universal asynchronous receiver/transmitter (TMS 6011, AY-5-1012, AY-5-1013)')",
+      "text": "word length select 2: with WLS1 sets 5, 6, 7 or 8 data bits (low, low = 5; high, high = 8) (page 153)"
     },
     {
       "pin": 38,
       "name": "WLS1",
       "role": "input",
-      "source": "from the TMS 6011 sheet (TI 1975 Semiconductor Memory Data Book, printed pages 152-157, PDF 153-158); the ND manual calls the 6010 equivalent (ND-13.003.01, printed page 59, PDF page 65: 'TMS6010 Universal asynchronous receiver/transmitter (TMS 6011, AY-5-1012, AY-5-1013)')"
+      "source": "from the TMS 6011 sheet (TI 1975 Semiconductor Memory Data Book, printed pages 152-157, PDF 153-158); the ND manual calls the 6010 equivalent (ND-13.003.01, printed page 59, PDF page 65: 'TMS6010 Universal asynchronous receiver/transmitter (TMS 6011, AY-5-1012, AY-5-1013)')",
+      "text": "word length select 1: with WLS2 sets 5, 6, 7 or 8 data bits (WLS1 high, WLS2 low = 6) (page 153)"
     },
     {
       "pin": 39,
       "name": "PS",
       "role": "input",
-      "source": "from the TMS 6011 sheet (TI 1975 Semiconductor Memory Data Book, printed pages 152-157, PDF 153-158); the ND manual calls the 6010 equivalent (ND-13.003.01, printed page 59, PDF page 65: 'TMS6010 Universal asynchronous receiver/transmitter (TMS 6011, AY-5-1012, AY-5-1013)')"
+      "source": "from the TMS 6011 sheet (TI 1975 Semiconductor Memory Data Book, printed pages 152-157, PDF 153-158); the ND manual calls the 6010 equivalent (ND-13.003.01, printed page 59, PDF page 65: 'TMS6010 Universal asynchronous receiver/transmitter (TMS 6011, AY-5-1012, AY-5-1013)')",
+      "text": "parity select: high selects even parity, low odd parity (page 153)"
     },
     {
       "pin": 40,

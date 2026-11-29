@@ -32,7 +32,8 @@
         "9",
         "8",
         "11"
-      ]
+      ],
+      "text": "reset input 1: with R0(1) and R0(2) both high QA-QD go low; with either low the counter counts (reset/count function table, page 7-73)"
     },
     {
       "pin": 3,
@@ -45,7 +46,8 @@
         "9",
         "8",
         "11"
-      ]
+      ],
+      "text": "reset input 2: with R0(1) and R0(2) both high QA-QD go low; with either low the counter counts (reset/count function table, page 7-73)"
     },
     {
       "pin": 4,
@@ -72,13 +74,15 @@
       "pin": 8,
       "name": "QC",
       "role": "output",
-      "outputType": "totem-pole"
+      "outputType": "totem-pole",
+      "text": "second output of the divide-by-eight section (page 7-73)"
     },
     {
       "pin": 9,
       "name": "QB",
       "role": "output",
-      "outputType": "totem-pole"
+      "outputType": "totem-pole",
+      "text": "first output of the divide-by-eight section (clocked by B; page 7-73)"
     },
     {
       "pin": 10,
@@ -89,13 +93,15 @@
       "pin": 11,
       "name": "QD",
       "role": "output",
-      "outputType": "totem-pole"
+      "outputType": "totem-pole",
+      "text": "last output of the divide-by-eight section, most significant bit of the 4-bit count (page 7-73)"
     },
     {
       "pin": 12,
       "name": "QA",
       "role": "output",
-      "outputType": "totem-pole"
+      "outputType": "totem-pole",
+      "text": "output of the divide-by-two section (clocked by A); joined to input B for the 4-bit count (note C, page 7-73)"
     },
     {
       "pin": 13,

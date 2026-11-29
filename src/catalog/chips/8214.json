@@ -22,39 +22,46 @@
       "controls": [
         "7"
       ],
-      "whenInactive": "float"
+      "whenInactive": "float",
+      "text": "enable of section 1, active low: high puts output Y1 in the high-impedance state (page 3-28)"
     },
     {
       "pin": 2,
       "name": "B",
-      "role": "input"
+      "role": "input",
+      "text": "select input B, common to both sections; with A it picks which C input reaches the output (page 3-28)"
     },
     {
       "pin": 3,
       "name": "1C3",
-      "role": "input"
+      "role": "input",
+      "text": "data input 1C3 of section 1, picked when B,A give 3 (page 3-28)"
     },
     {
       "pin": 4,
       "name": "1C2",
-      "role": "input"
+      "role": "input",
+      "text": "data input 1C2 of section 1, picked when B,A give 2 (page 3-28)"
     },
     {
       "pin": 5,
       "name": "1C1",
-      "role": "input"
+      "role": "input",
+      "text": "data input 1C1 of section 1, picked when B,A give 1 (page 3-28)"
     },
     {
       "pin": 6,
       "name": "1C0",
-      "role": "input"
+      "role": "input",
+      "text": "data input 1C0 of section 1, picked when B,A give 0 (page 3-28)"
     },
     {
       "pin": 7,
       "name": "Y1",
       "role": "output",
       "outputType": "three-state",
-      "enabledBy": "G1"
+      "enabledBy": "G1",
+      "text": "three-state output of section 1: the picked 1C input, not inverted; high impedance while /G1 is high (page 3-28)"
     },
     {
       "pin": 8,
@@ -66,32 +73,38 @@
       "name": "Y2",
       "role": "output",
       "outputType": "three-state",
-      "enabledBy": "G2"
+      "enabledBy": "G2",
+      "text": "three-state output of section 2: the picked 2C input, not inverted; high impedance while /G2 is high (page 3-28)"
     },
     {
       "pin": 10,
       "name": "2C0",
-      "role": "input"
+      "role": "input",
+      "text": "data input 2C0 of section 2, picked when B,A give 0 (page 3-28)"
     },
     {
       "pin": 11,
       "name": "2C1",
-      "role": "input"
+      "role": "input",
+      "text": "data input 2C1 of section 2, picked when B,A give 1 (page 3-28)"
     },
     {
       "pin": 12,
       "name": "2C2",
-      "role": "input"
+      "role": "input",
+      "text": "data input 2C2 of section 2, picked when B,A give 2 (page 3-28)"
     },
     {
       "pin": 13,
       "name": "2C3",
-      "role": "input"
+      "role": "input",
+      "text": "data input 2C3 of section 2, picked when B,A give 3 (page 3-28)"
     },
     {
       "pin": 14,
       "name": "A",
-      "role": "input"
+      "role": "input",
+      "text": "select input A, common to both sections; with B it picks which C input reaches the output (page 3-28)"
     },
     {
       "pin": 15,
@@ -101,7 +114,8 @@
       "controls": [
         "9"
       ],
-      "whenInactive": "float"
+      "whenInactive": "float",
+      "text": "enable of section 2, active low: high puts output Y2 in the high-impedance state (page 3-28)"
     },
     {
       "pin": 16,

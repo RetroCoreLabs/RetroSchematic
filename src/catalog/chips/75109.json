@@ -34,22 +34,26 @@
     {
       "pin": 1,
       "name": "1A",
-      "role": "input"
+      "role": "input",
+      "text": "logic input A of driver 1: with 1B picks which of 1Y, 1Z is on (truth table, page 4-16)"
     },
     {
       "pin": 2,
       "name": "1B",
-      "role": "input"
+      "role": "input",
+      "text": "logic input B of driver 1: with 1A picks which of 1Y, 1Z is on (truth table, page 4-16)"
     },
     {
       "pin": 5,
       "name": "2A",
-      "role": "input"
+      "role": "input",
+      "text": "logic input A of driver 2: with 2B picks which of 2Y, 2Z is on (truth table, page 4-16)"
     },
     {
       "pin": 6,
       "name": "2B",
-      "role": "input"
+      "role": "input",
+      "text": "logic input B of driver 2: with 2A picks which of 2Y, 2Z is on (truth table, page 4-16)"
     },
     {
       "pin": 3,

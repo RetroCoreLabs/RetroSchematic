@@ -48,14 +48,16 @@
       "pin": 6,
       "name": "Q",
       "role": "output",
-      "outputType": "totem-pole"
+      "outputType": "totem-pole",
+      "text": "pulse output Q: goes high for one timed pulse when the chip is triggered (function table, page 1)"
     },
     {
       "pin": 1,
       "name": "Q",
       "inverted": true,
       "role": "output",
-      "outputType": "totem-pole"
+      "outputType": "totem-pole",
+      "text": "pulse output /Q: the complement of Q, goes low for the timed pulse (function table, page 1)"
     },
     {
       "pin": 9,

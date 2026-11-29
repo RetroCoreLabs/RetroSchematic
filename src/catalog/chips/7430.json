@@ -17,32 +17,38 @@
     {
       "pin": 1,
       "name": "A",
-      "role": "input"
+      "role": "input",
+      "text": "input A"
     },
     {
       "pin": 2,
       "name": "B",
-      "role": "input"
+      "role": "input",
+      "text": "input B"
     },
     {
       "pin": 3,
       "name": "C",
-      "role": "input"
+      "role": "input",
+      "text": "input C"
     },
     {
       "pin": 4,
       "name": "D",
-      "role": "input"
+      "role": "input",
+      "text": "input D"
     },
     {
       "pin": 5,
       "name": "E",
-      "role": "input"
+      "role": "input",
+      "text": "input E"
     },
     {
       "pin": 6,
       "name": "F",
-      "role": "input"
+      "role": "input",
+      "text": "input F"
     },
     {
       "pin": 7,
@@ -53,7 +59,8 @@
       "pin": 8,
       "name": "Y",
       "role": "output",
-      "outputType": "totem-pole"
+      "outputType": "totem-pole",
+      "text": "output: Y = NOT(A AND B AND C AND D AND E AND F AND G AND H) (positive logic, page 1)"
     },
     {
       "pin": 9,
@@ -68,12 +75,14 @@
     {
       "pin": 11,
       "name": "G",
-      "role": "input"
+      "role": "input",
+      "text": "input G"
     },
     {
       "pin": 12,
       "name": "H",
-      "role": "input"
+      "role": "input",
+      "text": "input H"
     },
     {
       "pin": 13,

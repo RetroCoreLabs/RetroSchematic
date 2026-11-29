@@ -18,33 +18,39 @@
       "pin": 1,
       "name": "1Y",
       "role": "output",
-      "outputType": "open-collector"
+      "outputType": "open-collector",
+      "text": "open-collector buffer output of gate 1: 1Y = NOT(1A OR 1B) (positive logic, page 1)"
     },
     {
       "pin": 2,
       "name": "1A",
-      "role": "input"
+      "role": "input",
+      "text": "input 1A of gate 1"
     },
     {
       "pin": 3,
       "name": "1B",
-      "role": "input"
+      "role": "input",
+      "text": "input 1B of gate 1"
     },
     {
       "pin": 4,
       "name": "2Y",
       "role": "output",
-      "outputType": "open-collector"
+      "outputType": "open-collector",
+      "text": "open-collector buffer output of gate 2: 2Y = NOT(2A OR 2B) (positive logic, page 1)"
     },
     {
       "pin": 5,
       "name": "2A",
-      "role": "input"
+      "role": "input",
+      "text": "input 2A of gate 2"
     },
     {
       "pin": 6,
       "name": "2B",
-      "role": "input"
+      "role": "input",
+      "text": "input 2B of gate 2"
     },
     {
       "pin": 7,
@@ -54,34 +60,40 @@
     {
       "pin": 8,
       "name": "3A",
-      "role": "input"
+      "role": "input",
+      "text": "input 3A of gate 3"
     },
     {
       "pin": 9,
       "name": "3B",
-      "role": "input"
+      "role": "input",
+      "text": "input 3B of gate 3"
     },
     {
       "pin": 10,
       "name": "3Y",
       "role": "output",
-      "outputType": "open-collector"
+      "outputType": "open-collector",
+      "text": "open-collector buffer output of gate 3: 3Y = NOT(3A OR 3B) (positive logic, page 1)"
     },
     {
       "pin": 11,
       "name": "4A",
-      "role": "input"
+      "role": "input",
+      "text": "input 4A of gate 4"
     },
     {
       "pin": 12,
       "name": "4B",
-      "role": "input"
+      "role": "input",
+      "text": "input 4B of gate 4"
     },
     {
       "pin": 13,
       "name": "4Y",
       "role": "output",
-      "outputType": "open-collector"
+      "outputType": "open-collector",
+      "text": "open-collector buffer output of gate 4: 4Y = NOT(4A OR 4B) (positive logic, page 1)"
     },
     {
       "pin": 14,

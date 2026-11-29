@@ -17,12 +17,14 @@
     {
       "pin": 1,
       "name": "1A",
-      "role": "input"
+      "role": "input",
+      "text": "input 1A of gate 1"
     },
     {
       "pin": 2,
       "name": "1B",
-      "role": "input"
+      "role": "input",
+      "text": "input 1B of gate 1"
     },
     {
       "pin": 3,
@@ -32,18 +34,21 @@
     {
       "pin": 4,
       "name": "1C",
-      "role": "input"
+      "role": "input",
+      "text": "input 1C of gate 1"
     },
     {
       "pin": 5,
       "name": "1D",
-      "role": "input"
+      "role": "input",
+      "text": "input 1D of gate 1"
     },
     {
       "pin": 6,
       "name": "1Y",
       "role": "output",
-      "outputType": "totem-pole"
+      "outputType": "totem-pole",
+      "text": "output of gate 1: 1Y = 1A AND 1B AND 1C AND 1D (positive logic, SN74LS21 datasheet, page 1)"
     },
     {
       "pin": 7,
@@ -54,17 +59,20 @@
       "pin": 8,
       "name": "2Y",
       "role": "output",
-      "outputType": "totem-pole"
+      "outputType": "totem-pole",
+      "text": "output of gate 2: 2Y = 2A AND 2B AND 2C AND 2D (positive logic, SN74LS21 datasheet, page 1)"
     },
     {
       "pin": 9,
       "name": "2A",
-      "role": "input"
+      "role": "input",
+      "text": "input 2A of gate 2"
     },
     {
       "pin": 10,
       "name": "2B",
-      "role": "input"
+      "role": "input",
+      "text": "input 2B of gate 2"
     },
     {
       "pin": 11,
@@ -74,12 +82,14 @@
     {
       "pin": 12,
       "name": "2C",
-      "role": "input"
+      "role": "input",
+      "text": "input 2C of gate 2"
     },
     {
       "pin": 13,
       "name": "2D",
-      "role": "input"
+      "role": "input",
+      "text": "input 2D of gate 2"
     },
     {
       "pin": 14,

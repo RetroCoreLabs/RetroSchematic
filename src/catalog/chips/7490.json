@@ -32,7 +32,8 @@
         "9",
         "8",
         "11"
-      ]
+      ],
+      "text": "reset-to-0 input 1: with R0(1) and R0(2) both high (and R9(1), R9(2) not both high) QA-QD go low (reset/count function table, page 7-73)"
     },
     {
       "pin": 3,
@@ -45,7 +46,8 @@
         "9",
         "8",
         "11"
-      ]
+      ],
+      "text": "reset-to-0 input 2: with R0(1) and R0(2) both high (and R9(1), R9(2) not both high) QA-QD go low (reset/count function table, page 7-73)"
     },
     {
       "pin": 4,
@@ -69,7 +71,8 @@
         "9",
         "8",
         "11"
-      ]
+      ],
+      "text": "reset-to-9 input 1: with R9(1) and R9(2) both high, QD and QA go high and QC, QB low (count 9; reset/count function table, page 7-73)"
     },
     {
       "pin": 7,
@@ -82,19 +85,22 @@
         "9",
         "8",
         "11"
-      ]
+      ],
+      "text": "reset-to-9 input 2: with R9(1) and R9(2) both high, QD and QA go high and QC, QB low (count 9; reset/count function table, page 7-73)"
     },
     {
       "pin": 8,
       "name": "QC",
       "role": "output",
-      "outputType": "totem-pole"
+      "outputType": "totem-pole",
+      "text": "output of the divide-by-five section, its second bit (page 7-73)"
     },
     {
       "pin": 9,
       "name": "QB",
       "role": "output",
-      "outputType": "totem-pole"
+      "outputType": "totem-pole",
+      "text": "output of the divide-by-five section, its first bit (clocked by B; page 7-73)"
     },
     {
       "pin": 10,
@@ -105,13 +111,15 @@
       "pin": 11,
       "name": "QD",
       "role": "output",
-      "outputType": "totem-pole"
+      "outputType": "totem-pole",
+      "text": "output of the divide-by-five section, its last bit; joined to input A for the bi-quinary count (page 7-73)"
     },
     {
       "pin": 12,
       "name": "QA",
       "role": "output",
-      "outputType": "totem-pole"
+      "outputType": "totem-pole",
+      "text": "output of the divide-by-two section (clocked by A); joined to input B for the BCD count (page 7-73)"
     },
     {
       "pin": 13,

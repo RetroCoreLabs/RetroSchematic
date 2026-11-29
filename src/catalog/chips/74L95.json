@@ -17,17 +17,20 @@
     {
       "pin": 1,
       "name": "SER",
-      "role": "input"
+      "role": "input",
+      "text": "serial input: goes into QA at the falling edge of clock 1 while MODE is low (shift right; function table, page 7-89)"
     },
     {
       "pin": 2,
       "name": "B",
-      "role": "input"
+      "role": "input",
+      "text": "parallel data input B: loaded into QB at the falling edge of clock 2 while MODE is high (function table, page 7-89)"
     },
     {
       "pin": 3,
       "name": "C",
-      "role": "input"
+      "role": "input",
+      "text": "parallel data input C: loaded into QC at the falling edge of clock 2 while MODE is high (function table, page 7-89)"
     },
     {
       "pin": 4,
@@ -38,7 +41,8 @@
     {
       "pin": 5,
       "name": "D",
-      "role": "input"
+      "role": "input",
+      "text": "parallel data input D: loaded into QD at the falling edge of clock 2 while MODE is high (function table, page 7-89); also the serial input for shift left"
     },
     {
       "pin": 6,
@@ -64,13 +68,15 @@
       "pin": 9,
       "name": "QD",
       "role": "output",
-      "outputType": "totem-pole"
+      "outputType": "totem-pole",
+      "text": "output of stage D (page 7-89); joined to input C for shift left"
     },
     {
       "pin": 10,
       "name": "QC",
       "role": "output",
-      "outputType": "totem-pole"
+      "outputType": "totem-pole",
+      "text": "output of stage C (page 7-89)"
     },
     {
       "pin": 11,
@@ -81,18 +87,21 @@
       "pin": 12,
       "name": "QB",
       "role": "output",
-      "outputType": "totem-pole"
+      "outputType": "totem-pole",
+      "text": "output of stage B (page 7-89)"
     },
     {
       "pin": 13,
       "name": "QA",
       "role": "output",
-      "outputType": "totem-pole"
+      "outputType": "totem-pole",
+      "text": "output of stage A (page 7-89)"
     },
     {
       "pin": 14,
       "name": "A",
-      "role": "input"
+      "role": "input",
+      "text": "parallel data input A: loaded into QA at the falling edge of clock 2 while MODE is high (function table, page 7-89)"
     }
   ],
   "functions": [

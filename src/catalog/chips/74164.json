@@ -41,62 +41,72 @@
       "pin": 8,
       "name": "CLOCK",
       "role": "clock",
-      "edge": "rising"
+      "edge": "rising",
+      "text": "clock: data shifts one place (QA toward QH) on the rising edge (page 7-206)"
     },
     {
       "pin": 9,
       "name": "CLEAR",
       "role": "input",
       "async": true,
-      "active": "low"
+      "active": "low",
+      "text": "clear, active low: sets every flip-flop low at once, whatever the clock (page 7-206)"
     },
     {
       "pin": 3,
       "name": "QA",
       "role": "output",
-      "outputType": "totem-pole"
+      "outputType": "totem-pole",
+      "text": "output of stage A; takes A AND B at the rising clock edge (page 7-206)"
     },
     {
       "pin": 4,
       "name": "QB",
       "role": "output",
-      "outputType": "totem-pole"
+      "outputType": "totem-pole",
+      "text": "output of stage B (page 7-206)"
     },
     {
       "pin": 5,
       "name": "QC",
       "role": "output",
-      "outputType": "totem-pole"
+      "outputType": "totem-pole",
+      "text": "output of stage C (page 7-206)"
     },
     {
       "pin": 6,
       "name": "QD",
       "role": "output",
-      "outputType": "totem-pole"
+      "outputType": "totem-pole",
+      "text": "output of stage D (page 7-206)"
     },
     {
       "pin": 10,
       "name": "QE",
       "role": "output",
-      "outputType": "totem-pole"
+      "outputType": "totem-pole",
+      "text": "output of stage E (page 7-206)"
     },
     {
       "pin": 11,
       "name": "QF",
       "role": "output",
-      "outputType": "totem-pole"
+      "outputType": "totem-pole",
+      "text": "output of stage F (page 7-206)"
     },
     {
       "pin": 12,
       "name": "QG",
       "role": "output",
-      "outputType": "totem-pole"
+      "outputType": "totem-pole",
+      "text": "output of stage G (page 7-206)"
     },
     {
       "pin": 13,
       "name": "QH",
       "role": "output",
-      "outputType": "totem-pole"
+      "outputType": "totem-pole",
+      "text": "output of stage H (page 7-206)"
     }
   ],
   "functions": [

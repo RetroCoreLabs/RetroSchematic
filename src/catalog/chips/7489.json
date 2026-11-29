@@ -17,7 +17,8 @@
     {
       "pin": 1,
       "name": "A",
-      "role": "input"
+      "role": "input",
+      "text": "select (address) input A: with the other three picks one of the 16 words (page 2-28)"
     },
     {
       "pin": 2,
@@ -43,26 +44,30 @@
     {
       "pin": 4,
       "name": "D1",
-      "role": "input"
+      "role": "input",
+      "text": "data input 1: written into bit 1 of the addressed word while ME and WE are low (truth table, page 2-28)"
     },
     {
       "pin": 5,
       "name": "S1",
       "role": "output",
       "outputType": "open-collector",
-      "enabledBy": "2"
+      "enabledBy": "2",
+      "text": "open-collector sense output 1: the complement of bit 1 of the addressed word during a read; logical 1 (off) while writing or holding (truth table, page 2-28)"
     },
     {
       "pin": 6,
       "name": "D2",
-      "role": "input"
+      "role": "input",
+      "text": "data input 2: written into bit 2 of the addressed word while ME and WE are low (truth table, page 2-28)"
     },
     {
       "pin": 7,
       "name": "S2",
       "role": "output",
       "outputType": "open-collector",
-      "enabledBy": "2"
+      "enabledBy": "2",
+      "text": "open-collector sense output 2: the complement of bit 2 of the addressed word during a read; logical 1 (off) while writing or holding (truth table, page 2-28)"
     },
     {
       "pin": 8,
@@ -74,39 +79,46 @@
       "name": "S3",
       "role": "output",
       "outputType": "open-collector",
-      "enabledBy": "2"
+      "enabledBy": "2",
+      "text": "open-collector sense output 3: the complement of bit 3 of the addressed word during a read; logical 1 (off) while writing or holding (truth table, page 2-28)"
     },
     {
       "pin": 10,
       "name": "D3",
-      "role": "input"
+      "role": "input",
+      "text": "data input 3: written into bit 3 of the addressed word while ME and WE are low (truth table, page 2-28)"
     },
     {
       "pin": 11,
       "name": "S4",
       "role": "output",
       "outputType": "open-collector",
-      "enabledBy": "2"
+      "enabledBy": "2",
+      "text": "open-collector sense output 4: the complement of bit 4 of the addressed word during a read; logical 1 (off) while writing or holding (truth table, page 2-28)"
     },
     {
       "pin": 12,
       "name": "D4",
-      "role": "input"
+      "role": "input",
+      "text": "data input 4: written into bit 4 of the addressed word while ME and WE are low (truth table, page 2-28)"
     },
     {
       "pin": 13,
       "name": "D",
-      "role": "input"
+      "role": "input",
+      "text": "select (address) input D: with the other three picks one of the 16 words (page 2-28)"
     },
     {
       "pin": 14,
       "name": "C",
-      "role": "input"
+      "role": "input",
+      "text": "select (address) input C: with the other three picks one of the 16 words (page 2-28)"
     },
     {
       "pin": 15,
       "name": "B",
-      "role": "input"
+      "role": "input",
+      "text": "select (address) input B: with the other three picks one of the 16 words (page 2-28)"
     },
     {
       "pin": 16,

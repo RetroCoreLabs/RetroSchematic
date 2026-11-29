@@ -28,34 +28,40 @@
     {
       "pin": 1,
       "name": "1A",
-      "role": "input"
+      "role": "input",
+      "text": "input A of driver 1 (function table, page 6-51)"
     },
     {
       "pin": 2,
       "name": "1B",
-      "role": "input"
+      "role": "input",
+      "text": "input B of driver 1 (function table, page 6-51)"
     },
     {
       "pin": 6,
       "name": "2A",
-      "role": "input"
+      "role": "input",
+      "text": "input A of driver 2 (function table, page 6-51)"
     },
     {
       "pin": 7,
       "name": "2B",
-      "role": "input"
+      "role": "input",
+      "text": "input B of driver 2 (function table, page 6-51)"
     },
     {
       "pin": 3,
       "name": "1Y",
       "role": "output",
-      "outputType": "open-collector-high-voltage"
+      "outputType": "open-collector-high-voltage",
+      "text": "open-collector high-voltage (30 V) output of driver 1: on (low) only when 1A and 1B are both high, Y = NOT(AB) (function table, page 6-51)"
     },
     {
       "pin": 5,
       "name": "2Y",
       "role": "output",
-      "outputType": "open-collector-high-voltage"
+      "outputType": "open-collector-high-voltage",
+      "text": "open-collector high-voltage (30 V) output of driver 2: on (low) only when 2A and 2B are both high, Y = NOT(AB) (function table, page 6-51)"
     }
   ],
   "functions": [

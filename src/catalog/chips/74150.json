@@ -28,82 +28,98 @@
     {
       "pin": 8,
       "name": "E0",
-      "role": "input"
+      "role": "input",
+      "text": "data input E0: W is its complement when D,C,B,A select 0 and STROBE is low (function table, page 7-158)"
     },
     {
       "pin": 7,
       "name": "E1",
-      "role": "input"
+      "role": "input",
+      "text": "data input E1: W is its complement when D,C,B,A select 1 and STROBE is low (function table, page 7-158)"
     },
     {
       "pin": 6,
       "name": "E2",
-      "role": "input"
+      "role": "input",
+      "text": "data input E2: W is its complement when D,C,B,A select 2 and STROBE is low (function table, page 7-158)"
     },
     {
       "pin": 5,
       "name": "E3",
-      "role": "input"
+      "role": "input",
+      "text": "data input E3: W is its complement when D,C,B,A select 3 and STROBE is low (function table, page 7-158)"
     },
     {
       "pin": 4,
       "name": "E4",
-      "role": "input"
+      "role": "input",
+      "text": "data input E4: W is its complement when D,C,B,A select 4 and STROBE is low (function table, page 7-158)"
     },
     {
       "pin": 3,
       "name": "E5",
-      "role": "input"
+      "role": "input",
+      "text": "data input E5: W is its complement when D,C,B,A select 5 and STROBE is low (function table, page 7-158)"
     },
     {
       "pin": 2,
       "name": "E6",
-      "role": "input"
+      "role": "input",
+      "text": "data input E6: W is its complement when D,C,B,A select 6 and STROBE is low (function table, page 7-158)"
     },
     {
       "pin": 1,
       "name": "E7",
-      "role": "input"
+      "role": "input",
+      "text": "data input E7: W is its complement when D,C,B,A select 7 and STROBE is low (function table, page 7-158)"
     },
     {
       "pin": 23,
       "name": "E8",
-      "role": "input"
+      "role": "input",
+      "text": "data input E8: W is its complement when D,C,B,A select 8 and STROBE is low (function table, page 7-158)"
     },
     {
       "pin": 22,
       "name": "E9",
-      "role": "input"
+      "role": "input",
+      "text": "data input E9: W is its complement when D,C,B,A select 9 and STROBE is low (function table, page 7-158)"
     },
     {
       "pin": 21,
       "name": "E10",
-      "role": "input"
+      "role": "input",
+      "text": "data input E10: W is its complement when D,C,B,A select 10 and STROBE is low (function table, page 7-158)"
     },
     {
       "pin": 20,
       "name": "E11",
-      "role": "input"
+      "role": "input",
+      "text": "data input E11: W is its complement when D,C,B,A select 11 and STROBE is low (function table, page 7-158)"
     },
     {
       "pin": 19,
       "name": "E12",
-      "role": "input"
+      "role": "input",
+      "text": "data input E12: W is its complement when D,C,B,A select 12 and STROBE is low (function table, page 7-158)"
     },
     {
       "pin": 18,
       "name": "E13",
-      "role": "input"
+      "role": "input",
+      "text": "data input E13: W is its complement when D,C,B,A select 13 and STROBE is low (function table, page 7-158)"
     },
     {
       "pin": 17,
       "name": "E14",
-      "role": "input"
+      "role": "input",
+      "text": "data input E14: W is its complement when D,C,B,A select 14 and STROBE is low (function table, page 7-158)"
     },
     {
       "pin": 16,
       "name": "E15",
-      "role": "input"
+      "role": "input",
+      "text": "data input E15: W is its complement when D,C,B,A select 15 and STROBE is low (function table, page 7-158)"
     },
     {
       "pin": 15,
@@ -114,12 +130,14 @@
     {
       "pin": 14,
       "name": "B",
-      "role": "input"
+      "role": "input",
+      "text": "data select B (function table, page 7-158)"
     },
     {
       "pin": 13,
       "name": "C",
-      "role": "input"
+      "role": "input",
+      "text": "data select C (function table, page 7-158)"
     },
     {
       "pin": 11,
@@ -135,13 +153,15 @@
       "controls": [
         "10"
       ],
-      "whenInactive": "high"
+      "whenInactive": "high",
+      "text": "strobe, active low: while high W is high (function table, page 7-158)"
     },
     {
       "pin": 10,
       "name": "W",
       "role": "output",
-      "outputType": "totem-pole"
+      "outputType": "totem-pole",
+      "text": "output: the complement of the selected E input while STROBE is low (function table, page 7-158)"
     }
   ],
   "functions": [

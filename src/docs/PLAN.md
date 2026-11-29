@@ -98,9 +98,9 @@ tools. Left:
   for every chip used on the 3207 and 2A50 cards down to the 74629 (2026-11-29, in order of use),
   each from the datasheet named in its `sources`. Every chip a card uses now has text on every signal
   pin (2026-11-29). Power and ground pins stay without text on purpose (`ChipHowItWorksTests`
-  checks that a supply pin shows nothing); 75176 needs nothing more. Still to fill: the chip files
-  no card uses (about 100; 7401, 7405, 7406, 7428 done), from their cited datasheets. Check each file's bars against its datasheet while doing it
-  (BUGS.md B22). More function tables can go into `ChipHowItWorksTests` the same way (with the
+  checks that a supply pin shows nothing); 75176 needs nothing more. The chip files no card uses
+  have text on every signal pin too (2026-11-29), each from the datasheet named in its `sources`.
+  Bars seen on those datasheets but missing in the files are listed in BUGS.md B22. More function tables can go into `ChipHowItWorksTests` the same way (with the
   page). One-shots and memories in the step model: BUGS.md B21.
 - Logic simulator and MCP tools (section 9), first test the ICW 2215 octal write on 2A50.
 

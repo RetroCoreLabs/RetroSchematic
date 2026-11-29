@@ -103,13 +103,15 @@
       "pin": 4,
       "name": "1Y",
       "role": "output",
-      "outputType": "open-collector"
+      "outputType": "open-collector",
+      "text": "open-collector output of receiver 1: low when 1A - 1B is below -25 mV and strobes 1G and S are both high; high when 1A - 1B is above +25 mV or either strobe is low (truth table, page 4-8)"
     },
     {
       "pin": 9,
       "name": "2Y",
       "role": "output",
-      "outputType": "open-collector"
+      "outputType": "open-collector",
+      "text": "open-collector output of receiver 2: low when 2A - 2B is below -25 mV and strobes 2G and S are both high; high when 2A - 2B is above +25 mV or either strobe is low (truth table, page 4-8)"
     }
   ],
   "functions": [

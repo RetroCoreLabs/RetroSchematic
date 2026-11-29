@@ -49,70 +49,82 @@
     {
       "pin": 2,
       "name": "1A",
-      "role": "input"
+      "role": "input",
+      "text": "data input 1A: its complement drives 1Y while SELECT is low (function table, page 7-372)"
     },
     {
       "pin": 3,
       "name": "1B",
-      "role": "input"
+      "role": "input",
+      "text": "data input 1B: its complement drives 1Y while SELECT is high (function table, page 7-372)"
     },
     {
       "pin": 4,
       "name": "1Y",
       "role": "output",
       "outputType": "three-state",
-      "enabledBy": "15"
+      "enabledBy": "15",
+      "text": "three-state output 1Y: the complement of the selected input; high impedance while G is high (function table, page 7-372)"
     },
     {
       "pin": 5,
       "name": "2A",
-      "role": "input"
+      "role": "input",
+      "text": "data input 2A: its complement drives 2Y while SELECT is low (function table, page 7-372)"
     },
     {
       "pin": 6,
       "name": "2B",
-      "role": "input"
+      "role": "input",
+      "text": "data input 2B: its complement drives 2Y while SELECT is high (function table, page 7-372)"
     },
     {
       "pin": 7,
       "name": "2Y",
       "role": "output",
       "outputType": "three-state",
-      "enabledBy": "15"
+      "enabledBy": "15",
+      "text": "three-state output 2Y: the complement of the selected input; high impedance while G is high (function table, page 7-372)"
     },
     {
       "pin": 11,
       "name": "3A",
-      "role": "input"
+      "role": "input",
+      "text": "data input 3A: its complement drives 3Y while SELECT is low (function table, page 7-372)"
     },
     {
       "pin": 10,
       "name": "3B",
-      "role": "input"
+      "role": "input",
+      "text": "data input 3B: its complement drives 3Y while SELECT is high (function table, page 7-372)"
     },
     {
       "pin": 9,
       "name": "3Y",
       "role": "output",
       "outputType": "three-state",
-      "enabledBy": "15"
+      "enabledBy": "15",
+      "text": "three-state output 3Y: the complement of the selected input; high impedance while G is high (function table, page 7-372)"
     },
     {
       "pin": 14,
       "name": "4A",
-      "role": "input"
+      "role": "input",
+      "text": "data input 4A: its complement drives 4Y while SELECT is low (function table, page 7-372)"
     },
     {
       "pin": 13,
       "name": "4B",
-      "role": "input"
+      "role": "input",
+      "text": "data input 4B: its complement drives 4Y while SELECT is high (function table, page 7-372)"
     },
     {
       "pin": 12,
       "name": "4Y",
       "role": "output",
       "outputType": "three-state",
-      "enabledBy": "15"
+      "enabledBy": "15",
+      "text": "three-state output 4Y: the complement of the selected input; high impedance while G is high (function table, page 7-372)"
     }
   ],
   "functions": [

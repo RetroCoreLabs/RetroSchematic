@@ -24,7 +24,8 @@
       "pin": 1,
       "name": "1CK",
       "role": "clock",
-      "edge": "falling"
+      "edge": "falling",
+      "text": "clock of flip-flop 1: J and K act on the clock pulse (function table, page 5-22)"
     },
     {
       "pin": 2,
@@ -35,12 +36,14 @@
       "controls": [
         "12",
         "13"
-      ]
+      ],
+      "text": "clear of flip-flop 1, active low: sets 1Q low at once, whatever the clock (function table, page 5-22)"
     },
     {
       "pin": 3,
       "name": "1K",
-      "role": "input"
+      "role": "input",
+      "text": "K input of flip-flop 1: K high, J low clears Q; both high toggles (function table, page 5-22)"
     },
     {
       "pin": 4,
@@ -52,7 +55,8 @@
       "pin": 5,
       "name": "2CK",
       "role": "clock",
-      "edge": "falling"
+      "edge": "falling",
+      "text": "clock of flip-flop 2: J and K act on the clock pulse (function table, page 5-22)"
     },
     {
       "pin": 6,
@@ -63,30 +67,35 @@
       "controls": [
         "9",
         "8"
-      ]
+      ],
+      "text": "clear of flip-flop 2, active low: sets 2Q low at once, whatever the clock (function table, page 5-22)"
     },
     {
       "pin": 7,
       "name": "2J",
-      "role": "input"
+      "role": "input",
+      "text": "J input of flip-flop 2: J high, K low sets Q; both high toggles (function table, page 5-22)"
     },
     {
       "pin": 8,
       "name": "2Q",
       "inverted": true,
       "role": "output",
-      "outputType": "totem-pole"
+      "outputType": "totem-pole",
+      "text": "output /2Q of flip-flop 2, the complement of 2Q (function table, page 5-22)"
     },
     {
       "pin": 9,
       "name": "2Q",
       "role": "output",
-      "outputType": "totem-pole"
+      "outputType": "totem-pole",
+      "text": "output 2Q of flip-flop 2 (function table, page 5-22)"
     },
     {
       "pin": 10,
       "name": "2K",
-      "role": "input"
+      "role": "input",
+      "text": "K input of flip-flop 2: K high, J low clears Q; both high toggles (function table, page 5-22)"
     },
     {
       "pin": 11,
@@ -97,19 +106,22 @@
       "pin": 12,
       "name": "1Q",
       "role": "output",
-      "outputType": "totem-pole"
+      "outputType": "totem-pole",
+      "text": "output 1Q of flip-flop 1 (function table, page 5-22)"
     },
     {
       "pin": 13,
       "name": "1Q",
       "inverted": true,
       "role": "output",
-      "outputType": "totem-pole"
+      "outputType": "totem-pole",
+      "text": "output /1Q of flip-flop 1, the complement of 1Q (function table, page 5-22)"
     },
     {
       "pin": 14,
       "name": "1J",
-      "role": "input"
+      "role": "input",
+      "text": "J input of flip-flop 1: J high, K low sets Q; both high toggles (function table, page 5-22)"
     }
   ],
   "functions": [

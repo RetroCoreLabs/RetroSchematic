@@ -50,12 +50,14 @@
       "name": "CLEAR",
       "role": "input",
       "async": true,
-      "active": "low"
+      "active": "low",
+      "text": "clear, active low: overrides every other input and sets all flip-flops to 0 at once (page 7-217)"
     },
     {
       "pin": 1,
       "name": "SERIAL INPUT",
-      "role": "input"
+      "role": "input",
+      "text": "serial input: shifted into the first stage at the rising clock edge while SHIFT/LOAD is high (page 7-217)"
     },
     {
       "pin": 2,
@@ -109,7 +111,8 @@
       "pin": 13,
       "name": "QH",
       "role": "output",
-      "outputType": "totem-pole"
+      "outputType": "totem-pole",
+      "text": "output of the last stage, H (page 7-217)"
     }
   ],
   "functions": [

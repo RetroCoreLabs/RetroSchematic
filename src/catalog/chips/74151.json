@@ -28,42 +28,50 @@
     {
       "pin": 4,
       "name": "D0",
-      "role": "input"
+      "role": "input",
+      "text": "data input D0: passed to Y (and inverted to W) when C,B,A select 0 and STROBE is low (function table, page 7-158)"
     },
     {
       "pin": 3,
       "name": "D1",
-      "role": "input"
+      "role": "input",
+      "text": "data input D1: passed to Y (and inverted to W) when C,B,A select 1 and STROBE is low (function table, page 7-158)"
     },
     {
       "pin": 2,
       "name": "D2",
-      "role": "input"
+      "role": "input",
+      "text": "data input D2: passed to Y (and inverted to W) when C,B,A select 2 and STROBE is low (function table, page 7-158)"
     },
     {
       "pin": 1,
       "name": "D3",
-      "role": "input"
+      "role": "input",
+      "text": "data input D3: passed to Y (and inverted to W) when C,B,A select 3 and STROBE is low (function table, page 7-158)"
     },
     {
       "pin": 15,
       "name": "D4",
-      "role": "input"
+      "role": "input",
+      "text": "data input D4: passed to Y (and inverted to W) when C,B,A select 4 and STROBE is low (function table, page 7-158)"
     },
     {
       "pin": 14,
       "name": "D5",
-      "role": "input"
+      "role": "input",
+      "text": "data input D5: passed to Y (and inverted to W) when C,B,A select 5 and STROBE is low (function table, page 7-158)"
     },
     {
       "pin": 13,
       "name": "D6",
-      "role": "input"
+      "role": "input",
+      "text": "data input D6: passed to Y (and inverted to W) when C,B,A select 6 and STROBE is low (function table, page 7-158)"
     },
     {
       "pin": 12,
       "name": "D7",
-      "role": "input"
+      "role": "input",
+      "text": "data input D7: passed to Y (and inverted to W) when C,B,A select 7 and STROBE is low (function table, page 7-158)"
     },
     {
       "pin": 11,
@@ -74,7 +82,8 @@
     {
       "pin": 10,
       "name": "B",
-      "role": "input"
+      "role": "input",
+      "text": "data select B (function table, page 7-158)"
     },
     {
       "pin": 9,
@@ -91,19 +100,22 @@
         "5",
         "6"
       ],
-      "whenInactive": "Y low, W high"
+      "whenInactive": "Y low, W high",
+      "text": "strobe, active low: while high Y is low and W is high (function table, page 7-158)"
     },
     {
       "pin": 5,
       "name": "Y",
       "role": "output",
-      "outputType": "totem-pole"
+      "outputType": "totem-pole",
+      "text": "output: the selected D input while STROBE is low (function table, page 7-158)"
     },
     {
       "pin": 6,
       "name": "W",
       "role": "output",
-      "outputType": "totem-pole"
+      "outputType": "totem-pole",
+      "text": "output: the complement of Y (function table, page 7-158)"
     }
   ],
   "functions": [

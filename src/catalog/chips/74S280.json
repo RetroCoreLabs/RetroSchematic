@@ -34,59 +34,70 @@
     {
       "pin": 8,
       "name": "A",
-      "role": "input"
+      "role": "input",
+      "text": "data input A, one of the nine inputs whose high levels are counted (function table, page 7-406)"
     },
     {
       "pin": 9,
       "name": "B",
-      "role": "input"
+      "role": "input",
+      "text": "data input B, one of the nine inputs whose high levels are counted (function table, page 7-406)"
     },
     {
       "pin": 10,
       "name": "C",
-      "role": "input"
+      "role": "input",
+      "text": "data input C, one of the nine inputs whose high levels are counted (function table, page 7-406)"
     },
     {
       "pin": 11,
       "name": "D",
-      "role": "input"
+      "role": "input",
+      "text": "data input D, one of the nine inputs whose high levels are counted (function table, page 7-406)"
     },
     {
       "pin": 12,
       "name": "E",
-      "role": "input"
+      "role": "input",
+      "text": "data input E, one of the nine inputs whose high levels are counted (function table, page 7-406)"
     },
     {
       "pin": 13,
       "name": "F",
-      "role": "input"
+      "role": "input",
+      "text": "data input F, one of the nine inputs whose high levels are counted (function table, page 7-406)"
     },
     {
       "pin": 1,
       "name": "G",
-      "role": "input"
+      "role": "input",
+      "text": "data input G, one of the nine inputs whose high levels are counted (function table, page 7-406)"
     },
     {
       "pin": 2,
       "name": "H",
-      "role": "input"
+      "role": "input",
+      "text": "data input H, one of the nine inputs whose high levels are counted (function table, page 7-406)"
     },
     {
       "pin": 4,
       "name": "I",
-      "role": "input"
+      "role": "input",
+      "text": "data input I, one of the nine inputs whose high levels are counted (function table, page 7-406)"
     },
     {
       "pin": 5,
       "name": "SUM EVEN",
       "role": "output",
-      "outputType": "totem-pole"
+      "outputType": "totem-pole",
+      "text": "sum even: high when 0, 2, 4, 6 or 8 of inputs A to I are high (function table, page 7-406)"
     },
     {
       "pin": 6,
       "name": "SUM ODD",
       "role": "output",
-      "outputType": "totem-pole"
+      "outputType": "totem-pole",
+      "text": "sum odd: high when 1, 3, 5, 7 or 9 of inputs A to I are high (function table, page 7-406)"
     }
   ],
   "functions": [

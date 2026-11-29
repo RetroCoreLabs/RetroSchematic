@@ -94,7 +94,8 @@
       "controls": [
         "6"
       ],
-      "whenInactive": "float"
+      "whenInactive": "float",
+      "text": "memory enable 2, active low: all three ME inputs must be low; any one high puts the output in the high-impedance state (page 2-11)"
     },
     {
       "pin": 5,
@@ -105,7 +106,8 @@
       "controls": [
         "6"
       ],
-      "whenInactive": "float"
+      "whenInactive": "float",
+      "text": "memory enable 3, active low: all three ME inputs must be low; any one high puts the output in the high-impedance state (page 2-11)"
     },
     {
       "pin": 12,

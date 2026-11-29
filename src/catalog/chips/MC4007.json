@@ -18,25 +18,29 @@
       "pin": 1,
       "name": "Q3_1",
       "role": "output",
-      "outputType": "totem-pole"
+      "outputType": "totem-pole",
+      "text": "output Q3 of decoder 1, active low: low when Y,X give 3 and the enable is low (truth table, page 229)"
     },
     {
       "pin": 2,
       "name": "Q2_1",
       "role": "output",
-      "outputType": "totem-pole"
+      "outputType": "totem-pole",
+      "text": "output Q2 of decoder 1, active low: low when Y,X give 2 and the enable is low (truth table, page 229)"
     },
     {
       "pin": 3,
       "name": "Q1_1",
       "role": "output",
-      "outputType": "totem-pole"
+      "outputType": "totem-pole",
+      "text": "output Q1 of decoder 1, active low: low when Y,X give 1 and the enable is low (truth table, page 229)"
     },
     {
       "pin": 4,
       "name": "Q0_1",
       "role": "output",
-      "outputType": "totem-pole"
+      "outputType": "totem-pole",
+      "text": "output Q0 of decoder 1, active low: low when Y,X give 0 and the enable is low (truth table, page 229)"
     },
     {
       "pin": 5,
@@ -49,17 +53,20 @@
         "2",
         "1"
       ],
-      "whenInactive": null
+      "whenInactive": null,
+      "text": "enable of decoder 1, active low: must be low for the decode in the truth table (page 229)"
     },
     {
       "pin": 6,
       "name": "X1",
-      "role": "input"
+      "role": "input",
+      "text": "select input X of decoder 1, weight 1 (truth table, page 229)"
     },
     {
       "pin": 7,
       "name": "Y1",
-      "role": "input"
+      "role": "input",
+      "text": "select input Y of decoder 1, weight 2 (truth table, page 229)"
     },
     {
       "pin": 8,
@@ -69,12 +76,14 @@
     {
       "pin": 9,
       "name": "Y2",
-      "role": "input"
+      "role": "input",
+      "text": "select input Y of decoder 2, weight 2 (truth table, page 229)"
     },
     {
       "pin": 10,
       "name": "X2",
-      "role": "input"
+      "role": "input",
+      "text": "select input X of decoder 2, weight 1 (truth table, page 229)"
     },
     {
       "pin": 11,
@@ -87,31 +96,36 @@
         "14",
         "15"
       ],
-      "whenInactive": null
+      "whenInactive": null,
+      "text": "enable of decoder 2, active low: must be low for the decode in the truth table (page 229)"
     },
     {
       "pin": 12,
       "name": "Q0_2",
       "role": "output",
-      "outputType": "totem-pole"
+      "outputType": "totem-pole",
+      "text": "output Q0 of decoder 2, active low: low when Y,X give 0 and the enable is low (truth table, page 229)"
     },
     {
       "pin": 13,
       "name": "Q1_2",
       "role": "output",
-      "outputType": "totem-pole"
+      "outputType": "totem-pole",
+      "text": "output Q1 of decoder 2, active low: low when Y,X give 1 and the enable is low (truth table, page 229)"
     },
     {
       "pin": 14,
       "name": "Q2_2",
       "role": "output",
-      "outputType": "totem-pole"
+      "outputType": "totem-pole",
+      "text": "output Q2 of decoder 2, active low: low when Y,X give 2 and the enable is low (truth table, page 229)"
     },
     {
       "pin": 15,
       "name": "Q3_2",
       "role": "output",
-      "outputType": "totem-pole"
+      "outputType": "totem-pole",
+      "text": "output Q3 of decoder 2, active low: low when Y,X give 3 and the enable is low (truth table, page 229)"
     },
     {
       "pin": 16,

@@ -18,7 +18,8 @@
       "pin": 1,
       "name": "CLOCK",
       "role": "clock",
-      "edge": "rising"
+      "edge": "rising",
+      "text": "clock: the register shifts one place (A toward E) on the rising edge, while CLEAR is high and PRESET ENABLE low (page 7-95)"
     },
     {
       "pin": 2,
@@ -99,19 +100,22 @@
     {
       "pin": 9,
       "name": "SER",
-      "role": "input"
+      "role": "input",
+      "text": "serial input: its level goes into QA at the rising clock edge (function table, page 7-95)"
     },
     {
       "pin": 10,
       "name": "QE",
       "role": "output",
-      "outputType": "totem-pole"
+      "outputType": "totem-pole",
+      "text": "output of stage E (function table, page 7-95)"
     },
     {
       "pin": 11,
       "name": "QD",
       "role": "output",
-      "outputType": "totem-pole"
+      "outputType": "totem-pole",
+      "text": "output of stage D (function table, page 7-95)"
     },
     {
       "pin": 12,
@@ -122,19 +126,22 @@
       "pin": 13,
       "name": "QC",
       "role": "output",
-      "outputType": "totem-pole"
+      "outputType": "totem-pole",
+      "text": "output of stage C (function table, page 7-95)"
     },
     {
       "pin": 14,
       "name": "QB",
       "role": "output",
-      "outputType": "totem-pole"
+      "outputType": "totem-pole",
+      "text": "output of stage B (function table, page 7-95)"
     },
     {
       "pin": 15,
       "name": "QA",
       "role": "output",
-      "outputType": "totem-pole"
+      "outputType": "totem-pole",
+      "text": "output of stage A (function table, page 7-95)"
     },
     {
       "pin": 16,

@@ -82,38 +82,44 @@
       "pin": 10,
       "name": "CLOCK",
       "role": "clock",
-      "edge": "rising"
+      "edge": "rising",
+      "text": "clock: load or shift on the rising edge (function table, page 7-324)"
     },
     {
       "pin": 15,
       "name": "QA",
       "role": "output",
-      "outputType": "totem-pole"
+      "outputType": "totem-pole",
+      "text": "output of stage A (function table, page 7-324); takes the J and /K serial data at the rising clock edge in shift mode"
     },
     {
       "pin": 14,
       "name": "QB",
       "role": "output",
-      "outputType": "totem-pole"
+      "outputType": "totem-pole",
+      "text": "output of stage B (function table, page 7-324)"
     },
     {
       "pin": 13,
       "name": "QC",
       "role": "output",
-      "outputType": "totem-pole"
+      "outputType": "totem-pole",
+      "text": "output of stage C (function table, page 7-324)"
     },
     {
       "pin": 12,
       "name": "QD",
       "role": "output",
-      "outputType": "totem-pole"
+      "outputType": "totem-pole",
+      "text": "output of stage D (function table, page 7-324)"
     },
     {
       "pin": 11,
       "name": "QD",
       "inverted": true,
       "role": "output",
-      "outputType": "totem-pole"
+      "outputType": "totem-pole",
+      "text": "inverted output of the last stage: the complement of QD (function table, page 7-324)"
     }
   ],
   "functions": [

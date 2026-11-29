@@ -501,6 +501,21 @@ chip files may have the same fault; check each when its datasheet is read. On th
 scan there is a line over 1B (pin 2) but not over 2B or 2A; it is not clear enough to act on,
 so 1A and 1B were left as they were.
 
+**Third pass, seen but not fixed (2026-11-29).** Reading the datasheets of the chip files no card
+uses for pin text, these pins are drawn with a bar but stored without `inverted`. Fixing them means
+renaming the pin in formulas, `behaviour`, `timing` and `rules` and new hashes in
+`pin-rename-truth.json`, so they stay open here:
+
+| File | Pins | Datasheet page that draws the bar |
+|------|------|-----------------------------------|
+| 2107B | CS, DOUT, WE | Intel 1976 Data Catalog, pin configuration and pin names, page 2-58 |
+| TMS4030 | CS, DO (file: DOUT) | TI bulletin DL-S 7512240, pin diagram, page 41 |
+| 3101 | CS, WE, O1-O4 | Intel 1976 Data Catalog, pin configuration and pin names, page 2-87 |
+| MK4096P | WRITE, RAS, CAS, CS | Mostek 1978 Memory Data Book, pin connections, page 91 |
+| TMS6010 | DRR, TBRL | TI 1975 Memory Data Book, TMS 6011 pin diagram, page 152 |
+| 8553 | READ, WRITE, ENABLE | National 1976 TTL Databook, DM8553 connection diagram, page 3-70 |
+| MC4007 | E1, E2 (ENABLE) | Motorola 1971 TTL Data Book, MC4007 logic diagram, page 229 |
+
 ## B23 - most chip timing entries name pins in loose words, so the simulator uses a unit delay (opened 2026-11-29, card chips fixed and checked against the datasheets 2026-11-29, rest open)
 
 **What happened.** The simulator takes an output's delay from the chip file's `timing` entries.

@@ -34,73 +34,87 @@
     {
       "pin": 1,
       "name": "A",
-      "role": "input"
+      "role": "input",
+      "text": "input A, one of the 13 inputs of the NAND gate (page 5-38)"
     },
     {
       "pin": 2,
       "name": "B",
-      "role": "input"
+      "role": "input",
+      "text": "input B, one of the 13 inputs of the NAND gate (page 5-38)"
     },
     {
       "pin": 3,
       "name": "C",
-      "role": "input"
+      "role": "input",
+      "text": "input C, one of the 13 inputs of the NAND gate (page 5-38)"
     },
     {
       "pin": 4,
       "name": "D",
-      "role": "input"
+      "role": "input",
+      "text": "input D, one of the 13 inputs of the NAND gate (page 5-38)"
     },
     {
       "pin": 5,
       "name": "E",
-      "role": "input"
+      "role": "input",
+      "text": "input E, one of the 13 inputs of the NAND gate (page 5-38)"
     },
     {
       "pin": 6,
       "name": "F",
-      "role": "input"
+      "role": "input",
+      "text": "input F, one of the 13 inputs of the NAND gate (page 5-38)"
     },
     {
       "pin": 7,
       "name": "G",
-      "role": "input"
+      "role": "input",
+      "text": "input G, one of the 13 inputs of the NAND gate (page 5-38)"
     },
     {
       "pin": 10,
       "name": "H",
-      "role": "input"
+      "role": "input",
+      "text": "input H, one of the 13 inputs of the NAND gate (page 5-38)"
     },
     {
       "pin": 11,
       "name": "I",
-      "role": "input"
+      "role": "input",
+      "text": "input I, one of the 13 inputs of the NAND gate (page 5-38)"
     },
     {
       "pin": 12,
       "name": "J",
-      "role": "input"
+      "role": "input",
+      "text": "input J, one of the 13 inputs of the NAND gate (page 5-38)"
     },
     {
       "pin": 13,
       "name": "K",
-      "role": "input"
+      "role": "input",
+      "text": "input K, one of the 13 inputs of the NAND gate (page 5-38)"
     },
     {
       "pin": 14,
       "name": "L",
-      "role": "input"
+      "role": "input",
+      "text": "input L, one of the 13 inputs of the NAND gate (page 5-38)"
     },
     {
       "pin": 15,
       "name": "M",
-      "role": "input"
+      "role": "input",
+      "text": "input M, one of the 13 inputs of the NAND gate (page 5-38)"
     },
     {
       "pin": 9,
       "name": "Y",
       "role": "output",
-      "outputType": "totem-pole"
+      "outputType": "totem-pole",
+      "text": "output: Y = NOT(A AND B AND ... AND M), low only when all 13 inputs are high (positive logic, page 5-38)"
     }
   ],
   "functions": [

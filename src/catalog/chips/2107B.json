@@ -23,17 +23,20 @@
     {
       "pin": 2,
       "name": "A9",
-      "role": "input"
+      "role": "input",
+      "text": "address input A9: with the other eleven picks one of the 4096 bits (pin names, page 2-58)"
     },
     {
       "pin": 3,
       "name": "A10",
-      "role": "input"
+      "role": "input",
+      "text": "address input A10: with the other eleven picks one of the 4096 bits (pin names, page 2-58)"
     },
     {
       "pin": 4,
       "name": "A11",
-      "role": "input"
+      "role": "input",
+      "text": "address input A11: with the other eleven picks one of the 4096 bits (pin names, page 2-58)"
     },
     {
       "pin": 5,
@@ -49,29 +52,34 @@
     {
       "pin": 6,
       "name": "DIN",
-      "role": "input"
+      "role": "input",
+      "text": "data input: the bit written into the addressed cell (pin names, page 2-58)"
     },
     {
       "pin": 7,
       "name": "DOUT",
       "role": "output",
       "outputType": "three-state",
-      "enabledBy": "CS,CE"
+      "enabledBy": "CS,CE",
+      "text": "data output, three-state: the addressed bit when read; high impedance while CS is high (pin names, page 2-58)"
     },
     {
       "pin": 8,
       "name": "A0",
-      "role": "input"
+      "role": "input",
+      "text": "address input A0: with the other eleven picks one of the 4096 bits; A0-A5 are also the refresh address (pin names, page 2-58)"
     },
     {
       "pin": 9,
       "name": "A1",
-      "role": "input"
+      "role": "input",
+      "text": "address input A1: with the other eleven picks one of the 4096 bits; A0-A5 are also the refresh address (pin names, page 2-58)"
     },
     {
       "pin": 10,
       "name": "A2",
-      "role": "input"
+      "role": "input",
+      "text": "address input A2: with the other eleven picks one of the 4096 bits; A0-A5 are also the refresh address (pin names, page 2-58)"
     },
     {
       "pin": 11,
@@ -89,17 +97,20 @@
     {
       "pin": 13,
       "name": "A3",
-      "role": "input"
+      "role": "input",
+      "text": "address input A3: with the other eleven picks one of the 4096 bits; A0-A5 are also the refresh address (pin names, page 2-58)"
     },
     {
       "pin": 14,
       "name": "A4",
-      "role": "input"
+      "role": "input",
+      "text": "address input A4: with the other eleven picks one of the 4096 bits; A0-A5 are also the refresh address (pin names, page 2-58)"
     },
     {
       "pin": 15,
       "name": "A5",
-      "role": "input"
+      "role": "input",
+      "text": "address input A5: with the other eleven picks one of the 4096 bits; A0-A5 are also the refresh address (pin names, page 2-58)"
     },
     {
       "pin": 16,
@@ -122,17 +133,20 @@
     {
       "pin": 19,
       "name": "A6",
-      "role": "input"
+      "role": "input",
+      "text": "address input A6: with the other eleven picks one of the 4096 bits (pin names, page 2-58)"
     },
     {
       "pin": 20,
       "name": "A7",
-      "role": "input"
+      "role": "input",
+      "text": "address input A7: with the other eleven picks one of the 4096 bits (pin names, page 2-58)"
     },
     {
       "pin": 21,
       "name": "A8",
-      "role": "input"
+      "role": "input",
+      "text": "address input A8: with the other eleven picks one of the 4096 bits (pin names, page 2-58)"
     },
     {
       "pin": 22,

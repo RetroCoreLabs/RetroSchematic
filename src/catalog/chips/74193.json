@@ -84,39 +84,45 @@
       "pin": 3,
       "name": "QA",
       "role": "output",
-      "outputType": "totem-pole"
+      "outputType": "totem-pole",
+      "text": "counter output QA, the least significant bit (page 7-306)"
     },
     {
       "pin": 2,
       "name": "QB",
       "role": "output",
-      "outputType": "totem-pole"
+      "outputType": "totem-pole",
+      "text": "counter output QB (page 7-306)"
     },
     {
       "pin": 6,
       "name": "QC",
       "role": "output",
-      "outputType": "totem-pole"
+      "outputType": "totem-pole",
+      "text": "counter output QC (page 7-306)"
     },
     {
       "pin": 7,
       "name": "QD",
       "role": "output",
-      "outputType": "totem-pole"
+      "outputType": "totem-pole",
+      "text": "counter output QD, the most significant bit (page 7-306)"
     },
     {
       "pin": 12,
       "name": "CARRY",
       "inverted": true,
       "role": "output",
-      "outputType": "totem-pole"
+      "outputType": "totem-pole",
+      "text": "carry output, active low: a low pulse as wide as the count-up input pulse when the counter overflows; feeds the count-up input of the next counter (page 7-306)"
     },
     {
       "pin": 13,
       "name": "BORROW",
       "inverted": true,
       "role": "output",
-      "outputType": "totem-pole"
+      "outputType": "totem-pole",
+      "text": "borrow output, active low: a low pulse as wide as the count-down input pulse when the counter underflows; feeds the count-down input of the next counter (page 7-306)"
     }
   ],
   "functions": [

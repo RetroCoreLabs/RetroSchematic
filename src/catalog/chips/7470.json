@@ -34,17 +34,20 @@
       "controls": [
         "8",
         "6"
-      ]
+      ],
+      "text": "clear, active low: sets Q low and /Q high at once, whatever the clock (function table, page 5-21)"
     },
     {
       "pin": 3,
       "name": "J1",
-      "role": "input"
+      "role": "input",
+      "text": "J input J1: J = J1 AND J2 AND /J (positive logic, page 5-21)"
     },
     {
       "pin": 4,
       "name": "J2",
-      "role": "input"
+      "role": "input",
+      "text": "J input J2: J = J1 AND J2 AND /J (positive logic, page 5-21)"
     },
     {
       "pin": 5,
@@ -58,7 +61,8 @@
       "name": "Q",
       "inverted": true,
       "role": "output",
-      "outputType": "totem-pole"
+      "outputType": "totem-pole",
+      "text": "flip-flop output /Q, the complement of Q except while preset and clear are both low (function table, page 5-21)"
     },
     {
       "pin": 7,
@@ -69,7 +73,8 @@
       "pin": 8,
       "name": "Q",
       "role": "output",
-      "outputType": "totem-pole"
+      "outputType": "totem-pole",
+      "text": "flip-flop output Q (function table, page 5-21)"
     },
     {
       "pin": 9,
@@ -81,18 +86,21 @@
     {
       "pin": 10,
       "name": "K1",
-      "role": "input"
+      "role": "input",
+      "text": "K input K1: K = K1 AND K2 AND /K (positive logic, page 5-21)"
     },
     {
       "pin": 11,
       "name": "K2",
-      "role": "input"
+      "role": "input",
+      "text": "K input K2: K = K1 AND K2 AND /K (positive logic, page 5-21)"
     },
     {
       "pin": 12,
       "name": "CK",
       "role": "clock",
-      "edge": "rising"
+      "edge": "rising",
+      "text": "clock: J and K act on the rising edge (function table, page 5-21)"
     },
     {
       "pin": 13,
@@ -103,7 +111,8 @@
       "controls": [
         "8",
         "6"
-      ]
+      ],
+      "text": "preset, active low: sets Q high and /Q low at once, whatever the clock (function table, page 5-21)"
     },
     {
       "pin": 14,

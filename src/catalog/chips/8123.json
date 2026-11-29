@@ -17,41 +17,48 @@
     {
       "pin": 1,
       "name": "S",
-      "role": "input"
+      "role": "input",
+      "text": "select, common to all four sections: low passes the A inputs, high passes the B inputs (truth table, page 3-13)"
     },
     {
       "pin": 2,
       "name": "A1",
-      "role": "input"
+      "role": "input",
+      "text": "data input A1: passed to Y1 while S is low (truth table, page 3-13)"
     },
     {
       "pin": 3,
       "name": "B1",
-      "role": "input"
+      "role": "input",
+      "text": "data input B1: passed to Y1 while S is high (truth table, page 3-13)"
     },
     {
       "pin": 4,
       "name": "Y1",
       "role": "output",
       "outputType": "three-state",
-      "enabledBy": "G"
+      "enabledBy": "G",
+      "text": "three-state output Y1: the selected input while G is low, high impedance while G is high (truth table, page 3-13)"
     },
     {
       "pin": 5,
       "name": "A2",
-      "role": "input"
+      "role": "input",
+      "text": "data input A2: passed to Y2 while S is low (truth table, page 3-13)"
     },
     {
       "pin": 6,
       "name": "B2",
-      "role": "input"
+      "role": "input",
+      "text": "data input B2: passed to Y2 while S is high (truth table, page 3-13)"
     },
     {
       "pin": 7,
       "name": "Y2",
       "role": "output",
       "outputType": "three-state",
-      "enabledBy": "G"
+      "enabledBy": "G",
+      "text": "three-state output Y2: the selected input while G is low, high impedance while G is high (truth table, page 3-13)"
     },
     {
       "pin": 8,
@@ -63,34 +70,40 @@
       "name": "Y3",
       "role": "output",
       "outputType": "three-state",
-      "enabledBy": "G"
+      "enabledBy": "G",
+      "text": "three-state output Y3: the selected input while G is low, high impedance while G is high (truth table, page 3-13)"
     },
     {
       "pin": 10,
       "name": "B3",
-      "role": "input"
+      "role": "input",
+      "text": "data input B3: passed to Y3 while S is high (truth table, page 3-13)"
     },
     {
       "pin": 11,
       "name": "A3",
-      "role": "input"
+      "role": "input",
+      "text": "data input A3: passed to Y3 while S is low (truth table, page 3-13)"
     },
     {
       "pin": 12,
       "name": "Y4",
       "role": "output",
       "outputType": "three-state",
-      "enabledBy": "G"
+      "enabledBy": "G",
+      "text": "three-state output Y4: the selected input while G is low, high impedance while G is high (truth table, page 3-13)"
     },
     {
       "pin": 13,
       "name": "B4",
-      "role": "input"
+      "role": "input",
+      "text": "data input B4: passed to Y4 while S is high (truth table, page 3-13)"
     },
     {
       "pin": 14,
       "name": "A4",
-      "role": "input"
+      "role": "input",
+      "text": "data input A4: passed to Y4 while S is low (truth table, page 3-13)"
     },
     {
       "pin": 15,
@@ -103,7 +116,8 @@
         "9",
         "12"
       ],
-      "whenInactive": "float"
+      "whenInactive": "float",
+      "text": "enable, active low: while high every output is in the high-impedance state (truth table, page 3-13)"
     },
     {
       "pin": 16,

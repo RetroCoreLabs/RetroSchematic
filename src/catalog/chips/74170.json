@@ -28,22 +28,26 @@
     {
       "pin": 15,
       "name": "D1",
-      "role": "input"
+      "role": "input",
+      "text": "data input of bit 1: written into the word picked by WA,WB while GW is low (page 7-237)"
     },
     {
       "pin": 1,
       "name": "D2",
-      "role": "input"
+      "role": "input",
+      "text": "data input of bit 2: written into the word picked by WA,WB while GW is low (page 7-237)"
     },
     {
       "pin": 2,
       "name": "D3",
-      "role": "input"
+      "role": "input",
+      "text": "data input of bit 3: written into the word picked by WA,WB while GW is low (page 7-237)"
     },
     {
       "pin": 3,
       "name": "D4",
-      "role": "input"
+      "role": "input",
+      "text": "data input of bit 4: written into the word picked by WA,WB while GW is low (page 7-237)"
     },
     {
       "pin": 14,
@@ -94,25 +98,29 @@
       "pin": 10,
       "name": "Q1",
       "role": "output",
-      "outputType": "open-collector"
+      "outputType": "open-collector",
+      "text": "open-collector data output of bit 1: the word picked by RA,RB while GR is low; off (high) while GR is high (page 7-237)"
     },
     {
       "pin": 9,
       "name": "Q2",
       "role": "output",
-      "outputType": "open-collector"
+      "outputType": "open-collector",
+      "text": "open-collector data output of bit 2: the word picked by RA,RB while GR is low; off (high) while GR is high (page 7-237)"
     },
     {
       "pin": 7,
       "name": "Q3",
       "role": "output",
-      "outputType": "open-collector"
+      "outputType": "open-collector",
+      "text": "open-collector data output of bit 3: the word picked by RA,RB while GR is low; off (high) while GR is high (page 7-237)"
     },
     {
       "pin": 6,
       "name": "Q4",
       "role": "output",
-      "outputType": "open-collector"
+      "outputType": "open-collector",
+      "text": "open-collector data output of bit 4: the word picked by RA,RB while GR is low; off (high) while GR is high (page 7-237)"
     }
   ],
   "functions": [

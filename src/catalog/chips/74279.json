@@ -31,7 +31,8 @@
       "inverted": true,
       "role": "input",
       "async": true,
-      "active": "low"
+      "active": "low",
+      "text": "reset of latch 1, active low: with every S input high, a low here makes 1Q low (function table, page 5-60)"
     },
     {
       "pin": 2,
@@ -39,7 +40,8 @@
       "inverted": true,
       "role": "input",
       "async": true,
-      "active": "low"
+      "active": "low",
+      "text": "set of latch 1, active low: low makes 1Q high; either S input low counts as S low (function table, page 5-60)"
     },
     {
       "pin": 3,
@@ -47,13 +49,15 @@
       "inverted": true,
       "role": "input",
       "async": true,
-      "active": "low"
+      "active": "low",
+      "text": "set of latch 1, active low: low makes 1Q high; either S input low counts as S low (function table, page 5-60)"
     },
     {
       "pin": 4,
       "name": "1Q",
       "role": "output",
-      "outputType": "totem-pole"
+      "outputType": "totem-pole",
+      "text": "latch output 1Q: high after a set, low after a reset; high while S and R are both low, which does not persist (function table, page 5-60)"
     },
     {
       "pin": 5,
@@ -61,7 +65,8 @@
       "inverted": true,
       "role": "input",
       "async": true,
-      "active": "low"
+      "active": "low",
+      "text": "reset of latch 2, active low: with every S input high, a low here makes 2Q low (function table, page 5-60)"
     },
     {
       "pin": 6,
@@ -69,13 +74,15 @@
       "inverted": true,
       "role": "input",
       "async": true,
-      "active": "low"
+      "active": "low",
+      "text": "set of latch 2, active low: low makes 2Q high (function table, page 5-60)"
     },
     {
       "pin": 7,
       "name": "2Q",
       "role": "output",
-      "outputType": "totem-pole"
+      "outputType": "totem-pole",
+      "text": "latch output 2Q: high after a set, low after a reset; high while S and R are both low, which does not persist (function table, page 5-60)"
     },
     {
       "pin": 10,
@@ -83,7 +90,8 @@
       "inverted": true,
       "role": "input",
       "async": true,
-      "active": "low"
+      "active": "low",
+      "text": "reset of latch 3, active low: with every S input high, a low here makes 3Q low (function table, page 5-60)"
     },
     {
       "pin": 11,
@@ -91,7 +99,8 @@
       "inverted": true,
       "role": "input",
       "async": true,
-      "active": "low"
+      "active": "low",
+      "text": "set of latch 3, active low: low makes 3Q high; either S input low counts as S low (function table, page 5-60)"
     },
     {
       "pin": 12,
@@ -99,13 +108,15 @@
       "inverted": true,
       "role": "input",
       "async": true,
-      "active": "low"
+      "active": "low",
+      "text": "set of latch 3, active low: low makes 3Q high; either S input low counts as S low (function table, page 5-60)"
     },
     {
       "pin": 9,
       "name": "3Q",
       "role": "output",
-      "outputType": "totem-pole"
+      "outputType": "totem-pole",
+      "text": "latch output 3Q: high after a set, low after a reset; high while S and R are both low, which does not persist (function table, page 5-60)"
     },
     {
       "pin": 14,
@@ -113,7 +124,8 @@
       "inverted": true,
       "role": "input",
       "async": true,
-      "active": "low"
+      "active": "low",
+      "text": "reset of latch 4, active low: with every S input high, a low here makes 4Q low (function table, page 5-60)"
     },
     {
       "pin": 15,
@@ -121,13 +133,15 @@
       "inverted": true,
       "role": "input",
       "async": true,
-      "active": "low"
+      "active": "low",
+      "text": "set of latch 4, active low: low makes 4Q high (function table, page 5-60)"
     },
     {
       "pin": 13,
       "name": "4Q",
       "role": "output",
-      "outputType": "totem-pole"
+      "outputType": "totem-pole",
+      "text": "latch output 4Q: high after a set, low after a reset; high while S and R are both low, which does not persist (function table, page 5-60)"
     }
   ],
   "functions": [

@@ -40,24 +40,28 @@
     {
       "pin": 2,
       "name": "1A",
-      "role": "input"
+      "role": "input",
+      "text": "input A of gate 1: 1Y = NOT(1A AND G) (positive logic, page 6-46)"
     },
     {
       "pin": 13,
       "name": "2A",
-      "role": "input"
+      "role": "input",
+      "text": "input A of gate 2: 2Y = NOT(2A AND G) (positive logic, page 6-46)"
     },
     {
       "pin": 3,
       "name": "1Y",
       "role": "output",
-      "outputType": "totem-pole"
+      "outputType": "totem-pole",
+      "text": "output of NAND gate 1: 1Y = NOT(1A AND G); wire it to 1B to drive transistor 1, giving 1C = 1A AND G (positive logic, page 6-46)"
     },
     {
       "pin": 12,
       "name": "2Y",
       "role": "output",
-      "outputType": "totem-pole"
+      "outputType": "totem-pole",
+      "text": "output of NAND gate 2: 2Y = NOT(2A AND G); wire it to 2B to drive transistor 2, giving 2C = 2A AND G (positive logic, page 6-46)"
     },
     {
       "pin": 4,

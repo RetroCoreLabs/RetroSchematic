@@ -48,7 +48,8 @@
       "pin": 6,
       "name": "OUT1",
       "role": "output",
-      "outputType": "totem-pole"
+      "outputType": "totem-pole",
+      "text": "output of receiver 1, driven by IN+1, IN-1 and STROBE1; RTL, DTL and TTL compatible (page 3-22)"
     },
     {
       "pin": 7,
@@ -59,7 +60,8 @@
       "pin": 8,
       "name": "OUT2",
       "role": "output",
-      "outputType": "totem-pole"
+      "outputType": "totem-pole",
+      "text": "output of receiver 2, driven by IN+2, IN-2 and STROBE2; RTL, DTL and TTL compatible (page 3-22)"
     },
     {
       "pin": 9,

@@ -17,7 +17,8 @@
     {
       "pin": 1,
       "name": "B3",
-      "role": "input"
+      "role": "input",
+      "text": "B3 input, bit 3 of word B (bit 3 is the most significant; function table, page 7-57)"
     },
     {
       "pin": 2,
@@ -41,19 +42,22 @@
       "pin": 5,
       "name": "A>Bout",
       "role": "output",
-      "outputType": "totem-pole"
+      "outputType": "totem-pole",
+      "text": "high when word A is greater than word B, or when they are equal and the cascade inputs say A greater (function table, page 7-57)"
     },
     {
       "pin": 6,
       "name": "A=Bout",
       "role": "output",
-      "outputType": "totem-pole"
+      "outputType": "totem-pole",
+      "text": "high when the words are equal and the cascade input A=B is high (function table, page 7-57)"
     },
     {
       "pin": 7,
       "name": "A<Bout",
       "role": "output",
-      "outputType": "totem-pole"
+      "outputType": "totem-pole",
+      "text": "high when word A is less than word B, or when they are equal and the cascade inputs say A less (function table, page 7-57)"
     },
     {
       "pin": 8,
@@ -63,37 +67,44 @@
     {
       "pin": 9,
       "name": "B0",
-      "role": "input"
+      "role": "input",
+      "text": "B0 input, bit 0 of word B (bit 3 is the most significant; function table, page 7-57)"
     },
     {
       "pin": 10,
       "name": "A0",
-      "role": "input"
+      "role": "input",
+      "text": "A0 input, bit 0 of word A (bit 3 is the most significant; function table, page 7-57)"
     },
     {
       "pin": 11,
       "name": "B1",
-      "role": "input"
+      "role": "input",
+      "text": "B1 input, bit 1 of word B (bit 3 is the most significant; function table, page 7-57)"
     },
     {
       "pin": 12,
       "name": "A1",
-      "role": "input"
+      "role": "input",
+      "text": "A1 input, bit 1 of word A (bit 3 is the most significant; function table, page 7-57)"
     },
     {
       "pin": 13,
       "name": "A2",
-      "role": "input"
+      "role": "input",
+      "text": "A2 input, bit 2 of word A (bit 3 is the most significant; function table, page 7-57)"
     },
     {
       "pin": 14,
       "name": "B2",
-      "role": "input"
+      "role": "input",
+      "text": "B2 input, bit 2 of word B (bit 3 is the most significant; function table, page 7-57)"
     },
     {
       "pin": 15,
       "name": "A3",
-      "role": "input"
+      "role": "input",
+      "text": "A3 input, bit 3 of word A (bit 3 is the most significant; function table, page 7-57)"
     },
     {
       "pin": 16,

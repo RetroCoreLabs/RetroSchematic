@@ -36,19 +36,22 @@
       "pin": 23,
       "name": "A1",
       "inverted": true,
-      "role": "input"
+      "role": "input",
+      "text": "operand A bit 1 (pin designation, page 7-271)"
     },
     {
       "pin": 21,
       "name": "A2",
       "inverted": true,
-      "role": "input"
+      "role": "input",
+      "text": "operand A bit 2 (pin designation, page 7-271)"
     },
     {
       "pin": 19,
       "name": "A3",
       "inverted": true,
-      "role": "input"
+      "role": "input",
+      "text": "operand A bit 3 (pin designation, page 7-271)"
     },
     {
       "pin": 1,
@@ -61,19 +64,22 @@
       "pin": 22,
       "name": "B1",
       "inverted": true,
-      "role": "input"
+      "role": "input",
+      "text": "operand B bit 1 (pin designation, page 7-271)"
     },
     {
       "pin": 20,
       "name": "B2",
       "inverted": true,
-      "role": "input"
+      "role": "input",
+      "text": "operand B bit 2 (pin designation, page 7-271)"
     },
     {
       "pin": 18,
       "name": "B3",
       "inverted": true,
-      "role": "input"
+      "role": "input",
+      "text": "operand B bit 3 (pin designation, page 7-271)"
     },
     {
       "pin": 6,
@@ -116,28 +122,32 @@
       "name": "F0",
       "inverted": true,
       "role": "output",
-      "outputType": "totem-pole"
+      "outputType": "totem-pole",
+      "text": "function output bit 0 (pin designation, page 7-271)"
     },
     {
       "pin": 10,
       "name": "F1",
       "inverted": true,
       "role": "output",
-      "outputType": "totem-pole"
+      "outputType": "totem-pole",
+      "text": "function output bit 1 (pin designation, page 7-271)"
     },
     {
       "pin": 11,
       "name": "F2",
       "inverted": true,
       "role": "output",
-      "outputType": "totem-pole"
+      "outputType": "totem-pole",
+      "text": "function output bit 2 (pin designation, page 7-271)"
     },
     {
       "pin": 13,
       "name": "F3",
       "inverted": true,
       "role": "output",
-      "outputType": "totem-pole"
+      "outputType": "totem-pole",
+      "text": "function output bit 3 (pin designation, page 7-271)"
     },
     {
       "pin": 16,

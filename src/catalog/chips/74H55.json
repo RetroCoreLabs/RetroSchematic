@@ -23,22 +23,26 @@
     {
       "pin": 1,
       "name": "A",
-      "role": "input"
+      "role": "input",
+      "text": "input A, ANDed with B, C and D (positive logic, page 5-19)"
     },
     {
       "pin": 2,
       "name": "B",
-      "role": "input"
+      "role": "input",
+      "text": "input B, ANDed with A, C and D (positive logic, page 5-19)"
     },
     {
       "pin": 3,
       "name": "C",
-      "role": "input"
+      "role": "input",
+      "text": "input C, ANDed with A, B and D (positive logic, page 5-19)"
     },
     {
       "pin": 4,
       "name": "D",
-      "role": "input"
+      "role": "input",
+      "text": "input D, ANDed with A, B and C (positive logic, page 5-19)"
     },
     {
       "pin": 5,
@@ -60,7 +64,8 @@
       "pin": 8,
       "name": "Y",
       "role": "output",
-      "outputType": "totem-pole"
+      "outputType": "totem-pole",
+      "text": "output: Y = NOT(ABCD + EFGH + X), X being the output of a 74H60 or 74H62 expander (positive logic, page 5-19)"
     },
     {
       "pin": 9,
@@ -72,22 +77,26 @@
     {
       "pin": 10,
       "name": "E",
-      "role": "input"
+      "role": "input",
+      "text": "input E, ANDed with F, G and H (positive logic, page 5-19)"
     },
     {
       "pin": 11,
       "name": "F",
-      "role": "input"
+      "role": "input",
+      "text": "input F, ANDed with E, G and H (positive logic, page 5-19)"
     },
     {
       "pin": 12,
       "name": "G",
-      "role": "input"
+      "role": "input",
+      "text": "input G, ANDed with E, F and H (positive logic, page 5-19)"
     },
     {
       "pin": 13,
       "name": "H",
-      "role": "input"
+      "role": "input",
+      "text": "input H, ANDed with E, F and G (positive logic, page 5-19)"
     },
     {
       "pin": 14,

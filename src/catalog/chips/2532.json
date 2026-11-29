@@ -30,7 +30,8 @@
     {
       "pin": 3,
       "name": "IN1",
-      "role": "input"
+      "role": "input",
+      "text": "data input of register 1: entered while REC1 is 0; ignored while it is 1 (truth table, page 111)"
     },
     {
       "pin": 4,
@@ -48,7 +49,8 @@
     {
       "pin": 6,
       "name": "IN2",
-      "role": "input"
+      "role": "input",
+      "text": "data input of register 2: entered while REC2 is 0; ignored while it is 1 (truth table, page 111)"
     },
     {
       "pin": 7,
@@ -72,7 +74,8 @@
     {
       "pin": 10,
       "name": "IN3",
-      "role": "input"
+      "role": "input",
+      "text": "data input of register 3: entered while REC3 is 0; ignored while it is 1 (truth table, page 111)"
     },
     {
       "pin": 11,
@@ -103,7 +106,8 @@
     {
       "pin": 15,
       "name": "IN4",
-      "role": "input"
+      "role": "input",
+      "text": "data input of register 4: entered while REC4 is 0; ignored while it is 1 (truth table, page 111)"
     },
     {
       "pin": 16,

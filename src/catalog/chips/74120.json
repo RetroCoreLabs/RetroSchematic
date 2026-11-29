@@ -59,14 +59,16 @@
       "pin": 6,
       "name": "1Y",
       "role": "output",
-      "outputType": "totem-pole"
+      "outputType": "totem-pole",
+      "text": "clock output of section 1: passes the clock pulses of 1C while output pulses are started (function table, page 7-118)"
     },
     {
       "pin": 7,
       "name": "1Y",
       "inverted": true,
       "role": "output",
-      "outputType": "totem-pole"
+      "outputType": "totem-pole",
+      "text": "inverted clock output of section 1: always the opposite of 1Y (page 7-118)"
     },
     {
       "pin": 15,
@@ -102,14 +104,16 @@
       "pin": 10,
       "name": "2Y",
       "role": "output",
-      "outputType": "totem-pole"
+      "outputType": "totem-pole",
+      "text": "clock output of section 2: passes the clock pulses of 2C while output pulses are started (function table, page 7-118)"
     },
     {
       "pin": 9,
       "name": "2Y",
       "inverted": true,
       "role": "output",
-      "outputType": "totem-pole"
+      "outputType": "totem-pole",
+      "text": "inverted clock output of section 2: always the opposite of 2Y (page 7-118)"
     }
   ],
   "functions": [

@@ -25,17 +25,20 @@
       "name": "1Q",
       "inverted": true,
       "role": "output",
-      "outputType": "totem-pole"
+      "outputType": "totem-pole",
+      "text": "inverted output of latch 1: always the opposite of 1Q (function table, page 7-35)"
     },
     {
       "pin": 2,
       "name": "1D",
-      "role": "input"
+      "role": "input",
+      "text": "data input of latch 1: passed to 1Q while enable 1-2 is high (page 7-35)"
     },
     {
       "pin": 3,
       "name": "2D",
-      "role": "input"
+      "role": "input",
+      "text": "data input of latch 2: passed to 2Q while enable 1-2 is high (page 7-35)"
     },
     {
       "pin": 4,
@@ -60,38 +63,44 @@
     {
       "pin": 6,
       "name": "3D",
-      "role": "input"
+      "role": "input",
+      "text": "data input of latch 3: passed to 3Q while enable 3-4 is high (page 7-35)"
     },
     {
       "pin": 7,
       "name": "4D",
-      "role": "input"
+      "role": "input",
+      "text": "data input of latch 4: passed to 4Q while enable 3-4 is high (page 7-35)"
     },
     {
       "pin": 8,
       "name": "4Q",
       "inverted": true,
       "role": "output",
-      "outputType": "totem-pole"
+      "outputType": "totem-pole",
+      "text": "inverted output of latch 4: always the opposite of 4Q (function table, page 7-35)"
     },
     {
       "pin": 9,
       "name": "4Q",
       "role": "output",
-      "outputType": "totem-pole"
+      "outputType": "totem-pole",
+      "text": "output of latch 4: follows 4D while enable 3-4 is high, keeps the last level after enable goes low (page 7-35)"
     },
     {
       "pin": 10,
       "name": "3Q",
       "role": "output",
-      "outputType": "totem-pole"
+      "outputType": "totem-pole",
+      "text": "output of latch 3: follows 3D while enable 3-4 is high, keeps the last level after enable goes low (page 7-35)"
     },
     {
       "pin": 11,
       "name": "3Q",
       "inverted": true,
       "role": "output",
-      "outputType": "totem-pole"
+      "outputType": "totem-pole",
+      "text": "inverted output of latch 3: always the opposite of 3Q (function table, page 7-35)"
     },
     {
       "pin": 12,
@@ -117,19 +126,22 @@
       "name": "2Q",
       "inverted": true,
       "role": "output",
-      "outputType": "totem-pole"
+      "outputType": "totem-pole",
+      "text": "inverted output of latch 2: always the opposite of 2Q (function table, page 7-35)"
     },
     {
       "pin": 15,
       "name": "2Q",
       "role": "output",
-      "outputType": "totem-pole"
+      "outputType": "totem-pole",
+      "text": "output of latch 2: follows 2D while enable 1-2 is high, keeps the last level after enable goes low (page 7-35)"
     },
     {
       "pin": 16,
       "name": "1Q",
       "role": "output",
-      "outputType": "totem-pole"
+      "outputType": "totem-pole",
+      "text": "output of latch 1: follows 1D while enable 1-2 is high, keeps the last level after enable goes low (page 7-35)"
     }
   ],
   "functions": [

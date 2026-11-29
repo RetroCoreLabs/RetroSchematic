@@ -78,13 +78,15 @@
     {
       "pin": 7,
       "name": "SER",
-      "role": "input"
+      "role": "input",
+      "text": "serial input: its level goes into stage A at the rising clock edge, while CLEAR is low and the presets are inactive (register function table, page 7-86)"
     },
     {
       "pin": 8,
       "name": "CLOCK",
       "role": "clock",
-      "edge": "rising"
+      "edge": "rising",
+      "text": "clock: the register shifts one place (A toward D) on the rising edge (page 7-86)"
     },
     {
       "pin": 9,

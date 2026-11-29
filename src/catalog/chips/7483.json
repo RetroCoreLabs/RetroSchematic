@@ -17,23 +17,27 @@
     {
       "pin": 1,
       "name": "A4",
-      "role": "input"
+      "role": "input",
+      "text": "A4 input, bit 4 of the 4-bit number A (bit 1 is the least significant; page 7-53)"
     },
     {
       "pin": 2,
       "name": "S3",
       "role": "output",
-      "outputType": "totem-pole"
+      "outputType": "totem-pole",
+      "text": "sum output, bit 3 of A + B + C0 (page 7-53)"
     },
     {
       "pin": 3,
       "name": "A3",
-      "role": "input"
+      "role": "input",
+      "text": "A3 input, bit 3 of the 4-bit number A (bit 1 is the least significant; page 7-53)"
     },
     {
       "pin": 4,
       "name": "B3",
-      "role": "input"
+      "role": "input",
+      "text": "B3 input, bit 3 of the 4-bit number B (bit 1 is the least significant; page 7-53)"
     },
     {
       "pin": 5,
@@ -45,33 +49,39 @@
       "pin": 6,
       "name": "S2",
       "role": "output",
-      "outputType": "totem-pole"
+      "outputType": "totem-pole",
+      "text": "sum output, bit 2 of A + B + C0 (page 7-53)"
     },
     {
       "pin": 7,
       "name": "B2",
-      "role": "input"
+      "role": "input",
+      "text": "B2 input, bit 2 of the 4-bit number B (bit 1 is the least significant; page 7-53)"
     },
     {
       "pin": 8,
       "name": "A2",
-      "role": "input"
+      "role": "input",
+      "text": "A2 input, bit 2 of the 4-bit number A (bit 1 is the least significant; page 7-53)"
     },
     {
       "pin": 9,
       "name": "S1",
       "role": "output",
-      "outputType": "totem-pole"
+      "outputType": "totem-pole",
+      "text": "sum output, bit 1 of A + B + C0 (page 7-53)"
     },
     {
       "pin": 10,
       "name": "A1",
-      "role": "input"
+      "role": "input",
+      "text": "A1 input, bit 1 of the 4-bit number A (bit 1 is the least significant; page 7-53)"
     },
     {
       "pin": 11,
       "name": "B1",
-      "role": "input"
+      "role": "input",
+      "text": "B1 input, bit 1 of the 4-bit number B (bit 1 is the least significant; page 7-53)"
     },
     {
       "pin": 12,
@@ -81,24 +91,28 @@
     {
       "pin": 13,
       "name": "C0",
-      "role": "input"
+      "role": "input",
+      "text": "carry input into bit 1 (page 7-53)"
     },
     {
       "pin": 14,
       "name": "C4",
       "role": "output",
-      "outputType": "totem-pole"
+      "outputType": "totem-pole",
+      "text": "carry output from bit 4 (page 7-53)"
     },
     {
       "pin": 15,
       "name": "S4",
       "role": "output",
-      "outputType": "totem-pole"
+      "outputType": "totem-pole",
+      "text": "sum output, bit 4 of A + B + C0 (page 7-53)"
     },
     {
       "pin": 16,
       "name": "B4",
-      "role": "input"
+      "role": "input",
+      "text": "B4 input, bit 4 of the 4-bit number B (bit 1 is the least significant; page 7-53)"
     }
   ],
   "functions": [
