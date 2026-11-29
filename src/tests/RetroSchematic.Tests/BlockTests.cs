@@ -205,6 +205,31 @@ namespace RetroSchematic.Tests
             Assert.That(e.Root.Blocks![0].Ports.Find(p => p.Name == first)!.Order, Is.Null, "undo puts the port order back");
         }
 
+        [TestCase(SignalNameStyle.Slash)]
+        [TestCase(SignalNameStyle.Tilde)]
+        [TestCase(SignalNameStyle.Subscript)]
+        public void ABusPortsConnectionText_FollowsTheNameStyle(SignalNameStyle style)
+        {
+            SheetEditor e = Open();
+            e.MakeBlock("read-multiplexers", null, new List<string>(ReadMux), null);
+            SchematicDrawing d = SheetLayout.Build(e.Netlist, SymbolStyle.NorskData, new LayoutOptions { Catalog = e.Catalog, NameStyle = style });
+            int seen = 0;
+            for (int i = 0; i < d.Items.Count; i++)
+            {
+                string? text = d.Items[i].Text;
+                if (text == null || !text.Contains(" .. ", System.StringComparison.Ordinal))
+                    continue;
+                seen++;
+                // the first and last signal, each written the way the chosen style writes it
+                string firstName = text.Substring(0, text.IndexOf(" .. ", System.StringComparison.Ordinal));
+                if (style == SignalNameStyle.Subscript)
+                    Assert.That(firstName, Does.Not.StartWith("/").And.Not.StartWith("~"), text);
+                else
+                    Assert.That(firstName.EndsWith("_0", System.StringComparison.Ordinal) || firstName.EndsWith("_1", System.StringComparison.Ordinal), Is.False, text);
+            }
+            Assert.That(seen, Is.GreaterThan(0), "the block has bus ports with connection text");
+        }
+
         private static double PinY(SchematicDrawing d, string owner)
         {
             for (int i = 0; i < d.Items.Count; i++)

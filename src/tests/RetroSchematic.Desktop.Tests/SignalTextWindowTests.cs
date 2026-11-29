@@ -4,6 +4,7 @@
 // RetroCore Labs — https://github.com/RetroCoreLabs
 //
 
+using System.Collections.Generic;
 using System.IO;
 using Avalonia.Controls;
 using Avalonia.Headless.NUnit;
@@ -61,6 +62,27 @@ namespace RetroSchematic.Desktop.Tests
             Assert.That(w.Title, Does.Contain("(changed)"));
             w.Session.Editor.Undo();
             Assert.That(w.Session.Editor.FindNetByKey("IOXE_0")!.Description, Is.Null);
+            w.Close();
+        }
+
+        [AvaloniaTest]
+        public void InEditMode_FunctionTags_AreTyped_Saved_ShownAgain_AndCleared()
+        {
+            MainWindow w = Open();
+            w.SetEditMode(true);
+            w.PickFromList("net:IOXE_0");
+            TextBox tags = w.FindControl<TextBox>("FunctionTagsBox")!;
+            tags.Text = " interrupt,status , ,interrupt";
+            w.SaveSignalText();
+            List<string>? got = w.Session!.Editor.FindNetByKey("IOXE_0")!.Function;
+            Assert.That(got, Is.EqualTo(new List<string> { "interrupt", "status" }));
+            // picking another signal and back fills the field from the sheet
+            w.PickFromList("net:LEV12_0");
+            w.PickFromList("net:IOXE_0");
+            Assert.That(w.FindControl<TextBox>("FunctionTagsBox")!.Text, Is.EqualTo("interrupt, status"));
+            w.FindControl<TextBox>("FunctionTagsBox")!.Text = "";
+            w.SaveSignalText();
+            Assert.That(w.Session.Editor.FindNetByKey("IOXE_0")!.Function, Is.Null);
             w.Close();
         }
 

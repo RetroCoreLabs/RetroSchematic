@@ -1001,8 +1001,46 @@ namespace RetroSchematic.Render
         /// <param name="note">
         /// Notes, or empty.
         /// </param>
-        public void SetSignalInfo(string key, string? description, DescriptionSource? source, string? note)
-            => Editor.SetNetInfo(key, description, source, note);
+        /// <param name="functionTags">
+        /// The function tags as typed in the window, split by commas (interrupt, status); empty
+        /// removes them, null leaves them as they are.
+        /// </param>
+        public void SetSignalInfo(string key, string? description, DescriptionSource? source, string? note, string? functionTags = null)
+            => Editor.SetNetInfo(key, description, source, note, functionTags == null ? null : SplitTags(functionTags));
+
+        /// <summary>
+        /// Splits function tags typed as one line ("interrupt, status") into the tags, trimmed,
+        /// with empty ones and repeats left out.
+        /// </summary>
+        /// <param name="text">
+        /// The typed line.
+        /// </param>
+        /// <returns>
+        /// The tags in the order typed; empty when there are none.
+        /// </returns>
+        public static List<string> SplitTags(string text)
+        {
+            List<string> tags = new();
+            string[] parts = text.Split(',');
+            for (int i = 0; i < parts.Length; i++)
+            {
+                string t = parts[i].Trim();
+                if (t.Length > 0 && !tags.Contains(t))
+                    tags.Add(t);
+            }
+            return tags;
+        }
+
+        /// <summary>
+        /// A signal's function tags as one line for the window's field ("interrupt, status").
+        /// </summary>
+        /// <param name="net">
+        /// The signal.
+        /// </param>
+        /// <returns>
+        /// The tags joined by commas; empty when it has none.
+        /// </returns>
+        public static string TagsLine(Net net) => net.Function == null ? "" : string.Join(", ", net.Function);
 
         /// <summary>
         /// The members of a bus, as their keys (BD15_0), for the "Bus members" panel.

@@ -249,8 +249,6 @@ place and Java on the PATH.
 
 Blocks follow FORMAT.md, "Format version 2". Buses follow FORMAT.md, `layout.buses`.
 
-- The text written at a bus port of an instance ("BD0_0 .. BD15_0") still uses the subscript
-  form, not the chosen name style.
 - 2A50's own BD buses (BD_0, BD_1): the owner decides whether they stay (each viewer can now hide
   them with View > Show buses). With them the sheet
   draws cleanly, but the long entry wires read worse than labels, and 7 pins cannot reach their
@@ -291,7 +289,6 @@ Blocks follow FORMAT.md, "Format version 2". Buses follow FORMAT.md, `layout.bus
   side).
 - Inside a block, a signal that reaches a connector only on the top level shows the connector
   box there; the block's own port is the way in.
-- Function tags on a signal are read, written and shown, but the window has no field for them.
 - 2A50 signals the reading document does not explain (DEQL, OSC, the SMN switch lines, the
   numbered N_ nets and others) have no description; a backplane signal among them shows the bus
   catalogue's text.

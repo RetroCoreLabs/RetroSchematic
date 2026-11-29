@@ -364,6 +364,7 @@
             <TextBox x:Name="SourcePlaceBox" Watermark="Place in it: section or page"/>
             <ComboBox x:Name="SourceConfidenceBox" Classes="fluent-combobox" HorizontalAlignment="Stretch"
                       ToolTip.Tip="How sure the description is"/>
+            <TextBox x:Name="FunctionTagsBox" Watermark="Function tags, split by commas: interrupt, status"/>
             <TextBox x:Name="NotesBox" AcceptsReturn="True" TextWrapping="Wrap" MaxHeight="70" Watermark="Notes"/>
             <Button Classes="fluent-button" Content="Save signal text" Click="OnSignalTextSave"/>
           </StackPanel>

@@ -552,6 +552,7 @@ namespace RetroSchematic.Desktop
             SourcePlaceBox.Text = s?.Place ?? "";
             SourceConfidenceBox.SelectedIndex = s == null ? 0 : (int)s.Confidence;
             NotesBox.Text = n.Note ?? "";
+            FunctionTagsBox.Text = SheetSession.TagsLine(n);
         }
 
         /// <summary>
@@ -571,7 +572,7 @@ namespace RetroSchematic.Desktop
             };
             try
             {
-                _session.SetSignalInfo(_editedSignal, DescriptionBox.Text, source, NotesBox.Text);
+                _session.SetSignalInfo(_editedSignal, DescriptionBox.Text, source, NotesBox.Text, FunctionTagsBox.Text ?? "");
                 StatusText.Text = "Saved the text of the signal.";
             }
             catch (SheetEditException ex)
