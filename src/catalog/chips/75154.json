@@ -103,25 +103,29 @@
       "pin": 13,
       "name": "1Y",
       "role": "output",
-      "outputType": "totem-pole"
+      "outputType": "totem-pole",
+      "text": "output of receiver 1: the inverse of 1A (logic Y = A'); TTL and DTL compatible, active pull-up (page 4-79)"
     },
     {
       "pin": 12,
       "name": "2Y",
       "role": "output",
-      "outputType": "totem-pole"
+      "outputType": "totem-pole",
+      "text": "output of receiver 2: the inverse of 2A (logic Y = A'); TTL and DTL compatible, active pull-up (page 4-79)"
     },
     {
       "pin": 11,
       "name": "3Y",
       "role": "output",
-      "outputType": "totem-pole"
+      "outputType": "totem-pole",
+      "text": "output of receiver 3: the inverse of 3A (logic Y = A'); TTL and DTL compatible, active pull-up (page 4-79)"
     },
     {
       "pin": 10,
       "name": "4Y",
       "role": "output",
-      "outputType": "totem-pole"
+      "outputType": "totem-pole",
+      "text": "output of receiver 4: the inverse of 4A (logic Y = A'); TTL and DTL compatible, active pull-up (page 4-79)"
     }
   ],
   "functions": [

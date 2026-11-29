@@ -18,11 +18,13 @@
       "pin": 1,
       "name": "CK",
       "role": "clock",
-      "edge": "rising"
+      "edge": "rising",
+      "text": "clock: LOAD, HOLD, INCREMENT and DECREMENT happen on its rising edge (function table, page 6-8)"
     },
     {
       "pin": 2,
       "name": "LD",
+      "inverted": true,
       "role": "input",
       "active": "low",
       "text": "load: low loads D7-D0 at the clock edge"
@@ -30,46 +32,55 @@
     {
       "pin": 3,
       "name": "D0",
-      "role": "input"
+      "role": "input",
+      "text": "data input D0: loaded into Q0 while LD is low, at the clock edge (page 6-8)"
     },
     {
       "pin": 4,
       "name": "D1",
-      "role": "input"
+      "role": "input",
+      "text": "data input D1: loaded into Q1 while LD is low, at the clock edge (page 6-8)"
     },
     {
       "pin": 5,
       "name": "D2",
-      "role": "input"
+      "role": "input",
+      "text": "data input D2: loaded into Q2 while LD is low, at the clock edge (page 6-8)"
     },
     {
       "pin": 6,
       "name": "D3",
-      "role": "input"
+      "role": "input",
+      "text": "data input D3: loaded into Q3 while LD is low, at the clock edge (page 6-8)"
     },
     {
       "pin": 7,
       "name": "D4",
-      "role": "input"
+      "role": "input",
+      "text": "data input D4: loaded into Q4 while LD is low, at the clock edge (page 6-8)"
     },
     {
       "pin": 8,
       "name": "D5",
-      "role": "input"
+      "role": "input",
+      "text": "data input D5: loaded into Q5 while LD is low, at the clock edge (page 6-8)"
     },
     {
       "pin": 9,
       "name": "D6",
-      "role": "input"
+      "role": "input",
+      "text": "data input D6: loaded into Q6 while LD is low, at the clock edge (page 6-8)"
     },
     {
       "pin": 10,
       "name": "D7",
-      "role": "input"
+      "role": "input",
+      "text": "data input D7: loaded into Q7 while LD is low, at the clock edge (page 6-8)"
     },
     {
       "pin": 11,
       "name": "UD",
+      "inverted": true,
       "role": "input",
       "text": "up/down: low = count up (INCREMENT), high = count down (DECREMENT)"
     },
@@ -81,6 +92,7 @@
     {
       "pin": 13,
       "name": "OE",
+      "inverted": true,
       "role": "enable",
       "active": "low",
       "controls": [
@@ -99,6 +111,7 @@
     {
       "pin": 14,
       "name": "CBO",
+      "inverted": true,
       "role": "output",
       "outputType": "totem-pole",
       "text": "carry/borrow out: counting up (UD low), low when Q7-Q0 are all high; counting down (UD high), low when they are all low (and CBI is low); otherwise high"
@@ -110,7 +123,8 @@
       "outputType": "three-state",
       "enabledBy": [
         "13"
-      ]
+      ],
+      "text": "counter output Q7, three-state; driven while OE is low, high impedance while OE is high; sinks 24 mA (page 6-8)"
     },
     {
       "pin": 16,
@@ -119,7 +133,8 @@
       "outputType": "three-state",
       "enabledBy": [
         "13"
-      ]
+      ],
+      "text": "counter output Q6, three-state; driven while OE is low, high impedance while OE is high; sinks 24 mA (page 6-8)"
     },
     {
       "pin": 17,
@@ -128,7 +143,8 @@
       "outputType": "three-state",
       "enabledBy": [
         "13"
-      ]
+      ],
+      "text": "counter output Q5, three-state; driven while OE is low, high impedance while OE is high; sinks 24 mA (page 6-8)"
     },
     {
       "pin": 18,
@@ -137,7 +153,8 @@
       "outputType": "three-state",
       "enabledBy": [
         "13"
-      ]
+      ],
+      "text": "counter output Q4, three-state; driven while OE is low, high impedance while OE is high; sinks 24 mA (page 6-8)"
     },
     {
       "pin": 19,
@@ -146,7 +163,8 @@
       "outputType": "three-state",
       "enabledBy": [
         "13"
-      ]
+      ],
+      "text": "counter output Q3, three-state; driven while OE is low, high impedance while OE is high; sinks 24 mA (page 6-8)"
     },
     {
       "pin": 20,
@@ -155,7 +173,8 @@
       "outputType": "three-state",
       "enabledBy": [
         "13"
-      ]
+      ],
+      "text": "counter output Q2, three-state; driven while OE is low, high impedance while OE is high; sinks 24 mA (page 6-8)"
     },
     {
       "pin": 21,
@@ -164,7 +183,8 @@
       "outputType": "three-state",
       "enabledBy": [
         "13"
-      ]
+      ],
+      "text": "counter output Q1, three-state; driven while OE is low, high impedance while OE is high; sinks 24 mA (page 6-8)"
     },
     {
       "pin": 22,
@@ -173,11 +193,13 @@
       "outputType": "three-state",
       "enabledBy": [
         "13"
-      ]
+      ],
+      "text": "counter output Q0, three-state; driven while OE is low, high impedance while OE is high; sinks 24 mA (page 6-8)"
     },
     {
       "pin": 23,
       "name": "CBI",
+      "inverted": true,
       "role": "input",
       "active": "low",
       "text": "carry/borrow in: low lets the counter count; high turns counting into HOLD"
@@ -192,47 +214,47 @@
   "functions": [
     {
       "output": "22",
-      "formula": "Q0 = OE' ? FF0 : Z",
+      "formula": "Q0 = /OE' ? FF0 : Z",
       "text": "Shows counter bit 0 while OE is low; high impedance while OE is high."
     },
     {
       "output": "21",
-      "formula": "Q1 = OE' ? FF1 : Z",
+      "formula": "Q1 = /OE' ? FF1 : Z",
       "text": "Shows counter bit 1 while OE is low; high impedance while OE is high."
     },
     {
       "output": "20",
-      "formula": "Q2 = OE' ? FF2 : Z",
+      "formula": "Q2 = /OE' ? FF2 : Z",
       "text": "Shows counter bit 2 while OE is low; high impedance while OE is high."
     },
     {
       "output": "19",
-      "formula": "Q3 = OE' ? FF3 : Z",
+      "formula": "Q3 = /OE' ? FF3 : Z",
       "text": "Shows counter bit 3 while OE is low; high impedance while OE is high."
     },
     {
       "output": "18",
-      "formula": "Q4 = OE' ? FF4 : Z",
+      "formula": "Q4 = /OE' ? FF4 : Z",
       "text": "Shows counter bit 4 while OE is low; high impedance while OE is high."
     },
     {
       "output": "17",
-      "formula": "Q5 = OE' ? FF5 : Z",
+      "formula": "Q5 = /OE' ? FF5 : Z",
       "text": "Shows counter bit 5 while OE is low; high impedance while OE is high."
     },
     {
       "output": "16",
-      "formula": "Q6 = OE' ? FF6 : Z",
+      "formula": "Q6 = /OE' ? FF6 : Z",
       "text": "Shows counter bit 6 while OE is low; high impedance while OE is high."
     },
     {
       "output": "15",
-      "formula": "Q7 = OE' ? FF7 : Z",
+      "formula": "Q7 = /OE' ? FF7 : Z",
       "text": "Shows counter bit 7 while OE is low; high impedance while OE is high."
     },
     {
       "output": "14",
-      "formula": "CBO = NOT(CBI' AND ((UD' AND FF0 AND FF1 AND FF2 AND FF3 AND FF4 AND FF5 AND FF6 AND FF7) OR (UD AND FF0' AND FF1' AND FF2' AND FF3' AND FF4' AND FF5' AND FF6' AND FF7')))",
+      "formula": "/CBO = NOT(/CBI' AND ((/UD' AND FF0 AND FF1 AND FF2 AND FF3 AND FF4 AND FF5 AND FF6 AND FF7) OR (/UD AND FF0' AND FF1' AND FF2' AND FF3' AND FF4' AND FF5' AND FF6' AND FF7')))",
       "text": "carry/borrow out: counting up (UD low), low when Q7-Q0 are all high; counting down (UD high), low when they are all low (and CBI is low); otherwise high"
     }
   ],
@@ -240,11 +262,11 @@
     "bits": 8,
     "changesOn": "rising edge of CK",
     "rules": [
-      "LD low: LOAD, Q = D7-D0",
-      "LD high, CBI high: HOLD",
-      "LD high, CBI low, UD low: INCREMENT (count up by one)",
-      "LD high, CBI low, UD high: DECREMENT (count down by one)",
-      "OE does not affect counting"
+      "/LD low: LOAD, Q = D7-D0",
+      "/LD high, /CBI high: HOLD",
+      "/LD high, /CBI low, /UD low: INCREMENT (count up by one)",
+      "/LD high, /CBI low, /UD high: DECREMENT (count down by one)",
+      "/OE does not affect counting"
     ]
   },
   "electrical": {
@@ -256,8 +278,8 @@
   },
   "timing": [
     {
-      "from": "CBI",
-      "to": "CBO",
+      "from": "/CBI",
+      "to": "/CBO",
       "edge": "PLH",
       "minNs": null,
       "typNs": 35,
@@ -266,8 +288,8 @@
       "symbol": "tPD"
     },
     {
-      "from": "CBI",
-      "to": "CBO",
+      "from": "/CBI",
+      "to": "/CBO",
       "edge": "PHL",
       "minNs": null,
       "typNs": 35,
@@ -297,7 +319,7 @@
     },
     {
       "from": "CK",
-      "to": "CBO",
+      "to": "/CBO",
       "edge": "PLH",
       "minNs": null,
       "typNs": 55,
@@ -307,7 +329,7 @@
     },
     {
       "from": "CK",
-      "to": "CBO",
+      "to": "/CBO",
       "edge": "PHL",
       "minNs": null,
       "typNs": 55,
@@ -316,7 +338,7 @@
       "symbol": "tPD"
     },
     {
-      "from": "OE",
+      "from": "/OE",
       "to": "any Q",
       "edge": "PZX",
       "minNs": null,
@@ -326,7 +348,7 @@
       "symbol": "tPZX"
     },
     {
-      "from": "OE",
+      "from": "/OE",
       "to": "any Q",
       "edge": "PXZ",
       "minNs": null,
@@ -381,7 +403,7 @@
       {
         "name": "FF0",
         "kind": "flip-flop",
-        "next": "FF0 = (LD' AND D0) OR (LD AND CBI AND FF0) OR (LD AND CBI' AND (FF0'))",
+        "next": "FF0 = (/LD' AND D0) OR (/LD AND /CBI AND FF0) OR (/LD AND /CBI' AND (FF0'))",
         "clock": {
           "pin": "CK",
           "edge": "rising"
@@ -391,7 +413,7 @@
       {
         "name": "FF1",
         "kind": "flip-flop",
-        "next": "FF1 = (LD' AND D1) OR (LD AND CBI AND FF1) OR (LD AND CBI' AND (FF1 XOR ((UD' AND FF0) OR (UD AND FF0'))))",
+        "next": "FF1 = (/LD' AND D1) OR (/LD AND /CBI AND FF1) OR (/LD AND /CBI' AND (FF1 XOR ((/UD' AND FF0) OR (/UD AND FF0'))))",
         "clock": {
           "pin": "CK",
           "edge": "rising"
@@ -401,7 +423,7 @@
       {
         "name": "FF2",
         "kind": "flip-flop",
-        "next": "FF2 = (LD' AND D2) OR (LD AND CBI AND FF2) OR (LD AND CBI' AND (FF2 XOR ((UD' AND FF0 AND FF1) OR (UD AND FF0' AND FF1'))))",
+        "next": "FF2 = (/LD' AND D2) OR (/LD AND /CBI AND FF2) OR (/LD AND /CBI' AND (FF2 XOR ((/UD' AND FF0 AND FF1) OR (/UD AND FF0' AND FF1'))))",
         "clock": {
           "pin": "CK",
           "edge": "rising"
@@ -411,7 +433,7 @@
       {
         "name": "FF3",
         "kind": "flip-flop",
-        "next": "FF3 = (LD' AND D3) OR (LD AND CBI AND FF3) OR (LD AND CBI' AND (FF3 XOR ((UD' AND FF0 AND FF1 AND FF2) OR (UD AND FF0' AND FF1' AND FF2'))))",
+        "next": "FF3 = (/LD' AND D3) OR (/LD AND /CBI AND FF3) OR (/LD AND /CBI' AND (FF3 XOR ((/UD' AND FF0 AND FF1 AND FF2) OR (/UD AND FF0' AND FF1' AND FF2'))))",
         "clock": {
           "pin": "CK",
           "edge": "rising"
@@ -421,7 +443,7 @@
       {
         "name": "FF4",
         "kind": "flip-flop",
-        "next": "FF4 = (LD' AND D4) OR (LD AND CBI AND FF4) OR (LD AND CBI' AND (FF4 XOR ((UD' AND FF0 AND FF1 AND FF2 AND FF3) OR (UD AND FF0' AND FF1' AND FF2' AND FF3'))))",
+        "next": "FF4 = (/LD' AND D4) OR (/LD AND /CBI AND FF4) OR (/LD AND /CBI' AND (FF4 XOR ((/UD' AND FF0 AND FF1 AND FF2 AND FF3) OR (/UD AND FF0' AND FF1' AND FF2' AND FF3'))))",
         "clock": {
           "pin": "CK",
           "edge": "rising"
@@ -431,7 +453,7 @@
       {
         "name": "FF5",
         "kind": "flip-flop",
-        "next": "FF5 = (LD' AND D5) OR (LD AND CBI AND FF5) OR (LD AND CBI' AND (FF5 XOR ((UD' AND FF0 AND FF1 AND FF2 AND FF3 AND FF4) OR (UD AND FF0' AND FF1' AND FF2' AND FF3' AND FF4'))))",
+        "next": "FF5 = (/LD' AND D5) OR (/LD AND /CBI AND FF5) OR (/LD AND /CBI' AND (FF5 XOR ((/UD' AND FF0 AND FF1 AND FF2 AND FF3 AND FF4) OR (/UD AND FF0' AND FF1' AND FF2' AND FF3' AND FF4'))))",
         "clock": {
           "pin": "CK",
           "edge": "rising"
@@ -441,7 +463,7 @@
       {
         "name": "FF6",
         "kind": "flip-flop",
-        "next": "FF6 = (LD' AND D6) OR (LD AND CBI AND FF6) OR (LD AND CBI' AND (FF6 XOR ((UD' AND FF0 AND FF1 AND FF2 AND FF3 AND FF4 AND FF5) OR (UD AND FF0' AND FF1' AND FF2' AND FF3' AND FF4' AND FF5'))))",
+        "next": "FF6 = (/LD' AND D6) OR (/LD AND /CBI AND FF6) OR (/LD AND /CBI' AND (FF6 XOR ((/UD' AND FF0 AND FF1 AND FF2 AND FF3 AND FF4 AND FF5) OR (/UD AND FF0' AND FF1' AND FF2' AND FF3' AND FF4' AND FF5'))))",
         "clock": {
           "pin": "CK",
           "edge": "rising"
@@ -451,7 +473,7 @@
       {
         "name": "FF7",
         "kind": "flip-flop",
-        "next": "FF7 = (LD' AND D7) OR (LD AND CBI AND FF7) OR (LD AND CBI' AND (FF7 XOR ((UD' AND FF0 AND FF1 AND FF2 AND FF3 AND FF4 AND FF5 AND FF6) OR (UD AND FF0' AND FF1' AND FF2' AND FF3' AND FF4' AND FF5' AND FF6'))))",
+        "next": "FF7 = (/LD' AND D7) OR (/LD AND /CBI AND FF7) OR (/LD AND /CBI' AND (FF7 XOR ((/UD' AND FF0 AND FF1 AND FF2 AND FF3 AND FF4 AND FF5 AND FF6) OR (/UD AND FF0' AND FF1' AND FF2' AND FF3' AND FF4' AND FF5' AND FF6'))))",
         "clock": {
           "pin": "CK",
           "edge": "rising"
@@ -467,7 +489,7 @@
         "outputEnable": {
           "pins": [
             {
-              "pin": "OE",
+              "pin": "/OE",
               "active": "low"
             }
           ],
@@ -482,7 +504,7 @@
         "outputEnable": {
           "pins": [
             {
-              "pin": "OE",
+              "pin": "/OE",
               "active": "low"
             }
           ],
@@ -497,7 +519,7 @@
         "outputEnable": {
           "pins": [
             {
-              "pin": "OE",
+              "pin": "/OE",
               "active": "low"
             }
           ],
@@ -512,7 +534,7 @@
         "outputEnable": {
           "pins": [
             {
-              "pin": "OE",
+              "pin": "/OE",
               "active": "low"
             }
           ],
@@ -527,7 +549,7 @@
         "outputEnable": {
           "pins": [
             {
-              "pin": "OE",
+              "pin": "/OE",
               "active": "low"
             }
           ],
@@ -542,7 +564,7 @@
         "outputEnable": {
           "pins": [
             {
-              "pin": "OE",
+              "pin": "/OE",
               "active": "low"
             }
           ],
@@ -557,7 +579,7 @@
         "outputEnable": {
           "pins": [
             {
-              "pin": "OE",
+              "pin": "/OE",
               "active": "low"
             }
           ],
@@ -572,7 +594,7 @@
         "outputEnable": {
           "pins": [
             {
-              "pin": "OE",
+              "pin": "/OE",
               "active": "low"
             }
           ],
@@ -581,8 +603,8 @@
         "source": "book pages 6-8, 6-9, 6-10 (PDF pages 251, 252, 253) - Monolithic Memories LSI Databook, 6th ed. (1985), section 6, SN54/74LS469"
       },
       {
-        "pin": "CBO",
-        "formula": "CBO = NOT(CBI' AND ((UD' AND FF0 AND FF1 AND FF2 AND FF3 AND FF4 AND FF5 AND FF6 AND FF7) OR (UD AND FF0' AND FF1' AND FF2' AND FF3' AND FF4' AND FF5' AND FF6' AND FF7')))",
+        "pin": "/CBO",
+        "formula": "/CBO = NOT(/CBI' AND ((/UD' AND FF0 AND FF1 AND FF2 AND FF3 AND FF4 AND FF5 AND FF6 AND FF7) OR (/UD AND FF0' AND FF1' AND FF2' AND FF3' AND FF4' AND FF5' AND FF6' AND FF7')))",
         "type": "totem-pole",
         "source": "book pages 6-8, 6-9, 6-10 (PDF pages 251, 252, 253) - Monolithic Memories LSI Databook, 6th ed. (1985), section 6, SN54/74LS469 (description and switching table)"
       }

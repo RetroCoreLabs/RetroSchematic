@@ -24,42 +24,50 @@
     {
       "pin": 2,
       "name": "A0",
-      "role": "input"
+      "role": "input",
+      "text": "A0: A input to the comparator, compared with B0 (pin description, page 9-110)"
     },
     {
       "pin": 3,
       "name": "B0",
-      "role": "input"
+      "role": "input",
+      "text": "B0: B input to the comparator, compared with A0 (pin description, page 9-110)"
     },
     {
       "pin": 4,
       "name": "A1",
-      "role": "input"
+      "role": "input",
+      "text": "A1: A input to the comparator, compared with B1 (pin description, page 9-110)"
     },
     {
       "pin": 5,
       "name": "B1",
-      "role": "input"
+      "role": "input",
+      "text": "B1: B input to the comparator, compared with A1 (pin description, page 9-110)"
     },
     {
       "pin": 6,
       "name": "A2",
-      "role": "input"
+      "role": "input",
+      "text": "A2: A input to the comparator, compared with B2 (pin description, page 9-110)"
     },
     {
       "pin": 7,
       "name": "B2",
-      "role": "input"
+      "role": "input",
+      "text": "B2: B input to the comparator, compared with A2 (pin description, page 9-110)"
     },
     {
       "pin": 8,
       "name": "A3",
-      "role": "input"
+      "role": "input",
+      "text": "A3: A input to the comparator, compared with B3 (pin description, page 9-110)"
     },
     {
       "pin": 9,
       "name": "B3",
-      "role": "input"
+      "role": "input",
+      "text": "B3: B input to the comparator, compared with A3 (pin description, page 9-110)"
     },
     {
       "pin": 10,
@@ -69,42 +77,50 @@
     {
       "pin": 11,
       "name": "A4",
-      "role": "input"
+      "role": "input",
+      "text": "A4: A input to the comparator, compared with B4 (pin description, page 9-110)"
     },
     {
       "pin": 12,
       "name": "B4",
-      "role": "input"
+      "role": "input",
+      "text": "B4: B input to the comparator, compared with A4 (pin description, page 9-110)"
     },
     {
       "pin": 13,
       "name": "A5",
-      "role": "input"
+      "role": "input",
+      "text": "A5: A input to the comparator, compared with B5 (pin description, page 9-110)"
     },
     {
       "pin": 14,
       "name": "B5",
-      "role": "input"
+      "role": "input",
+      "text": "B5: B input to the comparator, compared with A5 (pin description, page 9-110)"
     },
     {
       "pin": 15,
       "name": "A6",
-      "role": "input"
+      "role": "input",
+      "text": "A6: A input to the comparator, compared with B6 (pin description, page 9-110)"
     },
     {
       "pin": 16,
       "name": "B6",
-      "role": "input"
+      "role": "input",
+      "text": "B6: B input to the comparator, compared with A6 (pin description, page 9-110)"
     },
     {
       "pin": 17,
       "name": "A7",
-      "role": "input"
+      "role": "input",
+      "text": "A7: A input to the comparator, compared with B7 (pin description, page 9-110)"
     },
     {
       "pin": 18,
       "name": "B7",
-      "role": "input"
+      "role": "input",
+      "text": "B7: B input to the comparator, compared with A7 (pin description, page 9-110)"
     },
     {
       "pin": 19,

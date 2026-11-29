@@ -11,6 +11,12 @@
       "url": "https://cdn.shopify.com/s/files/1/0268/7746/0673/files/107413.pdf",
       "pages": "1-3",
       "familyUsed": "NTE7413"
+    },
+    {
+      "document": "TI The TTL Data Book for Design Engineers, 2nd ed. (1981), pin assignments, SN5413/SN7413 dual 4-input positive-NAND Schmitt triggers",
+      "url": "https://bitsavers.mirrorservice.org/components/ti/_dataBooks/1981_TI_The_TTL_Data_Book_For_Design_Engineers_2ed.pdf",
+      "pages": "book page 5-9 (PDF page 82): pin assignment, positive logic Y = (ABCD)'",
+      "familyUsed": "SN7413"
     }
   ],
   "pins": [
@@ -18,36 +24,42 @@
       "pin": 1,
       "name": "1A",
       "role": "input",
-      "schmitt": true
+      "schmitt": true,
+      "text": "Schmitt-trigger input 1A of NAND gate 1"
     },
     {
       "pin": 2,
       "name": "1B",
       "role": "input",
-      "schmitt": true
+      "schmitt": true,
+      "text": "Schmitt-trigger input 1B of NAND gate 1"
     },
     {
       "pin": 3,
       "name": "NC",
-      "role": "nc"
+      "role": "nc",
+      "text": "no internal connection (page 5-9)"
     },
     {
       "pin": 4,
       "name": "1C",
       "role": "input",
-      "schmitt": true
+      "schmitt": true,
+      "text": "Schmitt-trigger input 1C of NAND gate 1"
     },
     {
       "pin": 5,
       "name": "1D",
       "role": "input",
-      "schmitt": true
+      "schmitt": true,
+      "text": "Schmitt-trigger input 1D of NAND gate 1"
     },
     {
       "pin": 6,
       "name": "1Y",
       "role": "output",
-      "outputType": "totem-pole"
+      "outputType": "totem-pole",
+      "text": "output of gate 1: Y = NOT(1A AND 1B AND 1C AND 1D) (positive logic, page 5-9)"
     },
     {
       "pin": 7,
@@ -58,36 +70,42 @@
       "pin": 8,
       "name": "2Y",
       "role": "output",
-      "outputType": "totem-pole"
+      "outputType": "totem-pole",
+      "text": "output of gate 2: Y = NOT(2A AND 2B AND 2C AND 2D) (positive logic, page 5-9)"
     },
     {
       "pin": 9,
       "name": "2A",
       "role": "input",
-      "schmitt": true
+      "schmitt": true,
+      "text": "Schmitt-trigger input 2A of NAND gate 2"
     },
     {
       "pin": 10,
       "name": "2B",
       "role": "input",
-      "schmitt": true
+      "schmitt": true,
+      "text": "Schmitt-trigger input 2B of NAND gate 2"
     },
     {
       "pin": 11,
       "name": "NC",
-      "role": "nc"
+      "role": "nc",
+      "text": "no internal connection (page 5-9)"
     },
     {
       "pin": 12,
       "name": "2C",
       "role": "input",
-      "schmitt": true
+      "schmitt": true,
+      "text": "Schmitt-trigger input 2C of NAND gate 2"
     },
     {
       "pin": 13,
       "name": "2D",
       "role": "input",
-      "schmitt": true
+      "schmitt": true,
+      "text": "Schmitt-trigger input 2D of NAND gate 2"
     },
     {
       "pin": 14,

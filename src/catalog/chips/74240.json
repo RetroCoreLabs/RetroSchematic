@@ -40,7 +40,10 @@
       "name": "2Y4",
       "role": "output",
       "outputType": "three-state",
-      "text": "output of buffer 2Y4: the inverse of 2A4 while 2G is low; off (high impedance) while 2G is high (table 1, page 12)"
+      "text": "output of buffer 2Y4: the inverse of 2A4 while 2G is low; off (high impedance) while 2G is high (table 1, page 12)",
+      "enabledBy": [
+        "19"
+      ]
     },
     {
       "pin": 4,
@@ -53,7 +56,10 @@
       "name": "2Y3",
       "role": "output",
       "outputType": "three-state",
-      "text": "output of buffer 2Y3: the inverse of 2A3 while 2G is low; off (high impedance) while 2G is high (table 1, page 12)"
+      "text": "output of buffer 2Y3: the inverse of 2A3 while 2G is low; off (high impedance) while 2G is high (table 1, page 12)",
+      "enabledBy": [
+        "19"
+      ]
     },
     {
       "pin": 6,
@@ -66,7 +72,10 @@
       "name": "2Y2",
       "role": "output",
       "outputType": "three-state",
-      "text": "output of buffer 2Y2: the inverse of 2A2 while 2G is low; off (high impedance) while 2G is high (table 1, page 12)"
+      "text": "output of buffer 2Y2: the inverse of 2A2 while 2G is low; off (high impedance) while 2G is high (table 1, page 12)",
+      "enabledBy": [
+        "19"
+      ]
     },
     {
       "pin": 8,
@@ -79,7 +88,10 @@
       "name": "2Y1",
       "role": "output",
       "outputType": "three-state",
-      "text": "output of buffer 2Y1: the inverse of 2A1 while 2G is low; off (high impedance) while 2G is high (table 1, page 12)"
+      "text": "output of buffer 2Y1: the inverse of 2A1 while 2G is low; off (high impedance) while 2G is high (table 1, page 12)",
+      "enabledBy": [
+        "19"
+      ]
     },
     {
       "pin": 10,
@@ -97,7 +109,10 @@
       "name": "1Y4",
       "role": "output",
       "outputType": "three-state",
-      "text": "output of buffer 1Y4: the inverse of 1A4 while 1G is low; off (high impedance) while 1G is high (table 1, page 12)"
+      "text": "output of buffer 1Y4: the inverse of 1A4 while 1G is low; off (high impedance) while 1G is high (table 1, page 12)",
+      "enabledBy": [
+        "1"
+      ]
     },
     {
       "pin": 13,
@@ -110,7 +125,10 @@
       "name": "1Y3",
       "role": "output",
       "outputType": "three-state",
-      "text": "output of buffer 1Y3: the inverse of 1A3 while 1G is low; off (high impedance) while 1G is high (table 1, page 12)"
+      "text": "output of buffer 1Y3: the inverse of 1A3 while 1G is low; off (high impedance) while 1G is high (table 1, page 12)",
+      "enabledBy": [
+        "1"
+      ]
     },
     {
       "pin": 15,
@@ -123,7 +141,10 @@
       "name": "1Y2",
       "role": "output",
       "outputType": "three-state",
-      "text": "output of buffer 1Y2: the inverse of 1A2 while 1G is low; off (high impedance) while 1G is high (table 1, page 12)"
+      "text": "output of buffer 1Y2: the inverse of 1A2 while 1G is low; off (high impedance) while 1G is high (table 1, page 12)",
+      "enabledBy": [
+        "1"
+      ]
     },
     {
       "pin": 17,
@@ -136,7 +157,10 @@
       "name": "1Y1",
       "role": "output",
       "outputType": "three-state",
-      "text": "output of buffer 1Y1: the inverse of 1A1 while 1G is low; off (high impedance) while 1G is high (table 1, page 12)"
+      "text": "output of buffer 1Y1: the inverse of 1A1 while 1G is low; off (high impedance) while 1G is high (table 1, page 12)",
+      "enabledBy": [
+        "1"
+      ]
     },
     {
       "pin": 19,

@@ -34,42 +34,50 @@
     {
       "pin": 1,
       "name": "NC",
-      "role": "nc"
+      "role": "nc",
+      "text": "no internal connection"
     },
     {
       "pin": 6,
       "name": "NC",
-      "role": "nc"
+      "role": "nc",
+      "text": "no internal connection"
     },
     {
       "pin": 7,
       "name": "NC",
-      "role": "nc"
+      "role": "nc",
+      "text": "no internal connection"
     },
     {
       "pin": 8,
       "name": "NC",
-      "role": "nc"
+      "role": "nc",
+      "text": "no internal connection"
     },
     {
       "pin": 9,
       "name": "NC",
-      "role": "nc"
+      "role": "nc",
+      "text": "no internal connection"
     },
     {
       "pin": 14,
       "name": "NC",
-      "role": "nc"
+      "role": "nc",
+      "text": "no internal connection"
     },
     {
       "pin": 3,
       "name": "1A",
-      "role": "input"
+      "role": "input",
+      "text": "logic input of driver 1, TTL and DTL compatible (page 4-68)"
     },
     {
       "pin": 4,
       "name": "2A",
-      "role": "input"
+      "role": "input",
+      "text": "logic input of driver 2, TTL and DTL compatible (page 4-68)"
     },
     {
       "pin": 2,

@@ -17,35 +17,41 @@
     {
       "pin": 1,
       "name": "1A",
-      "role": "input"
+      "role": "input",
+      "text": "input 1A of gate 1"
     },
     {
       "pin": 2,
       "name": "1Y",
       "role": "output",
-      "outputType": "open-collector-high-voltage"
+      "outputType": "open-collector-high-voltage",
+      "text": "open-collector high-voltage (30 V) output of gate 1: 1Y = NOT 1A (positive logic, page 1)"
     },
     {
       "pin": 3,
       "name": "2A",
-      "role": "input"
+      "role": "input",
+      "text": "input 2A of gate 2"
     },
     {
       "pin": 4,
       "name": "2Y",
       "role": "output",
-      "outputType": "open-collector-high-voltage"
+      "outputType": "open-collector-high-voltage",
+      "text": "open-collector high-voltage (30 V) output of gate 2: 2Y = NOT 2A (positive logic, page 1)"
     },
     {
       "pin": 5,
       "name": "3A",
-      "role": "input"
+      "role": "input",
+      "text": "input 3A of gate 3"
     },
     {
       "pin": 6,
       "name": "3Y",
       "role": "output",
-      "outputType": "open-collector-high-voltage"
+      "outputType": "open-collector-high-voltage",
+      "text": "open-collector high-voltage (30 V) output of gate 3: 3Y = NOT 3A (positive logic, page 1)"
     },
     {
       "pin": 7,
@@ -56,34 +62,40 @@
       "pin": 8,
       "name": "4Y",
       "role": "output",
-      "outputType": "open-collector-high-voltage"
+      "outputType": "open-collector-high-voltage",
+      "text": "open-collector high-voltage (30 V) output of gate 4: 4Y = NOT 4A (positive logic, page 1)"
     },
     {
       "pin": 9,
       "name": "4A",
-      "role": "input"
+      "role": "input",
+      "text": "input 4A of gate 4"
     },
     {
       "pin": 10,
       "name": "5Y",
       "role": "output",
-      "outputType": "open-collector-high-voltage"
+      "outputType": "open-collector-high-voltage",
+      "text": "open-collector high-voltage (30 V) output of gate 5: 5Y = NOT 5A (positive logic, page 1)"
     },
     {
       "pin": 11,
       "name": "5A",
-      "role": "input"
+      "role": "input",
+      "text": "input 5A of gate 5"
     },
     {
       "pin": 12,
       "name": "6Y",
       "role": "output",
-      "outputType": "open-collector-high-voltage"
+      "outputType": "open-collector-high-voltage",
+      "text": "open-collector high-voltage (30 V) output of gate 6: 6Y = NOT 6A (positive logic, page 1)"
     },
     {
       "pin": 13,
       "name": "6A",
-      "role": "input"
+      "role": "input",
+      "text": "input 6A of gate 6"
     },
     {
       "pin": 14,

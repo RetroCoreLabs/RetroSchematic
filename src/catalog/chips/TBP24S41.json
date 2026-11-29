@@ -17,37 +17,44 @@
     {
       "pin": 1,
       "name": "A6",
-      "role": "input"
+      "role": "input",
+      "text": "address input A6; A9-A0 pick one of the 1024 words"
     },
     {
       "pin": 2,
       "name": "A5",
-      "role": "input"
+      "role": "input",
+      "text": "address input A5; A9-A0 pick one of the 1024 words"
     },
     {
       "pin": 3,
       "name": "A4",
-      "role": "input"
+      "role": "input",
+      "text": "address input A4; A9-A0 pick one of the 1024 words"
     },
     {
       "pin": 4,
       "name": "A3",
-      "role": "input"
+      "role": "input",
+      "text": "address input A3; A9-A0 pick one of the 1024 words"
     },
     {
       "pin": 5,
       "name": "A0",
-      "role": "input"
+      "role": "input",
+      "text": "address input A0; A9-A0 pick one of the 1024 words"
     },
     {
       "pin": 6,
       "name": "A1",
-      "role": "input"
+      "role": "input",
+      "text": "address input A1; A9-A0 pick one of the 1024 words"
     },
     {
       "pin": 7,
       "name": "A2",
-      "role": "input"
+      "role": "input",
+      "text": "address input A2; A9-A0 pick one of the 1024 words"
     },
     {
       "pin": 8,
@@ -119,17 +126,20 @@
     {
       "pin": 15,
       "name": "A9",
-      "role": "input"
+      "role": "input",
+      "text": "address input A9; A9-A0 pick one of the 1024 words"
     },
     {
       "pin": 16,
       "name": "A8",
-      "role": "input"
+      "role": "input",
+      "text": "address input A8; A9-A0 pick one of the 1024 words"
     },
     {
       "pin": 17,
       "name": "A7",
-      "role": "input"
+      "role": "input",
+      "text": "address input A7; A9-A0 pick one of the 1024 words"
     },
     {
       "pin": 18,

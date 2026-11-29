@@ -14,8 +14,8 @@
      "pages": "6-20, 6-21 (PDF pages 20-21)", "familyUsed": "SN7440"}
   ],
   "pins": [
-    {"pin": 14, "name": "VCC", "role": "power", "voltage": "+5 V"},
-    {"pin": 7,  "name": "GND", "role": "ground"},
+    {"pin": 14, "name": "VCC", "role": "power", "voltage": "+5 V", "text": "supply, +5 V"},
+    {"pin": 7,  "name": "GND", "role": "ground", "text": "ground"},
     {"pin": 1,  "name": "1A", "role": "input"},
     {"pin": 2,  "name": "1B", "role": "input"},
     {"pin": 3,  "name": "NC", "role": "nc"},

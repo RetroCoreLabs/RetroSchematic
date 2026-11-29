@@ -11,8 +11,8 @@
      "pages": "book pages 7-151, 7-153, 7-154 (PDF pages 150, 152, 153)", "familyUsed": "SN74148"}
   ],
   "pins": [
-    {"pin": 16, "name": "VCC", "role": "power", "voltage": "+5 V"},
-    {"pin": 8,  "name": "GND", "role": "ground"},
+    {"pin": 16, "name": "VCC", "role": "power", "voltage": "+5 V", "text": "supply, +5 V"},
+    {"pin": 8,  "name": "GND", "role": "ground", "text": "ground"},
     {"pin": 10, "name": "0", "role": "input", "text": "data input, active low, lowest priority"},
     {"pin": 11, "name": "1", "role": "input", "text": "data input, active low"},
     {"pin": 12, "name": "2", "role": "input", "text": "data input, active low"},

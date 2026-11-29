@@ -17,6 +17,7 @@
     {
       "pin": 1,
       "name": "G1",
+      "inverted": true,
       "role": "enable",
       "active": "low",
       "controls": [
@@ -25,43 +26,50 @@
         "7",
         "9"
       ],
-      "whenInactive": "float"
+      "whenInactive": "float",
+      "text": "enable for buffers 1-4, active low; high puts Y1-Y4 in the high-impedance state (description and truth table, page 3-7)"
     },
     {
       "pin": 2,
       "name": "A1",
-      "role": "input"
+      "role": "input",
+      "text": "data input of buffer 1"
     },
     {
       "pin": 3,
       "name": "Y1",
       "role": "output",
       "outputType": "three-state",
-      "enabledBy": "G1"
+      "enabledBy": "/G1",
+      "text": "output of buffer 1: the same as A1 while G1 is low; high impedance while G1 is high (truth table, page 3-7)"
     },
     {
       "pin": 4,
       "name": "A2",
-      "role": "input"
+      "role": "input",
+      "text": "data input of buffer 2"
     },
     {
       "pin": 5,
       "name": "Y2",
       "role": "output",
       "outputType": "three-state",
-      "enabledBy": "G1"
+      "enabledBy": "/G1",
+      "text": "output of buffer 2: the same as A2 while G1 is low; high impedance while G1 is high (truth table, page 3-7)"
     },
     {
       "pin": 6,
       "name": "A3",
-      "role": "input"
+      "role": "input",
+      "text": "data input of buffer 3"
     },
     {
       "pin": 7,
       "name": "Y3",
       "role": "output",
       "outputType": "three-state",
-      "enabledBy": "G1"
+      "enabledBy": "/G1",
+      "text": "output of buffer 3: the same as A3 while G1 is low; high impedance while G1 is high (truth table, page 3-7)"
     },
     {
       "pin": 8,
@@ -73,47 +81,55 @@
       "name": "Y4",
       "role": "output",
       "outputType": "three-state",
-      "enabledBy": "G1"
+      "enabledBy": "/G1",
+      "text": "output of buffer 4: the same as A4 while G1 is low; high impedance while G1 is high (truth table, page 3-7)"
     },
     {
       "pin": 10,
       "name": "A4",
-      "role": "input"
+      "role": "input",
+      "text": "data input of buffer 4"
     },
     {
       "pin": 11,
       "name": "Y5",
       "role": "output",
       "outputType": "three-state",
-      "enabledBy": "G2"
+      "enabledBy": "/G2",
+      "text": "output of buffer 5: the same as A5 while G2 is low; high impedance while G2 is high (truth table, page 3-7)"
     },
     {
       "pin": 12,
       "name": "A5",
-      "role": "input"
+      "role": "input",
+      "text": "data input of buffer 5"
     },
     {
       "pin": 13,
       "name": "Y6",
       "role": "output",
       "outputType": "three-state",
-      "enabledBy": "G2"
+      "enabledBy": "/G2",
+      "text": "output of buffer 6: the same as A6 while G2 is low; high impedance while G2 is high (truth table, page 3-7)"
     },
     {
       "pin": 14,
       "name": "A6",
-      "role": "input"
+      "role": "input",
+      "text": "data input of buffer 6"
     },
     {
       "pin": 15,
       "name": "G2",
+      "inverted": true,
       "role": "enable",
       "active": "low",
       "controls": [
         "11",
         "13"
       ],
-      "whenInactive": "float"
+      "whenInactive": "float",
+      "text": "enable for buffers 5 and 6, active low; high puts Y5 and Y6 in the high-impedance state (description and truth table, page 3-7)"
     },
     {
       "pin": 16,
@@ -125,12 +141,12 @@
   "functions": [
     {
       "output": "3,5,7,9",
-      "formula": "Yn = An when G1' ; Z when G1 high",
+      "formula": "Yn = An when /G1' ; Z when /G1 high",
       "text": "Y1..Y4 give the same level as A1..A4 while G1 is low; they float (high impedance) while G1 is high."
     },
     {
       "output": "11,13",
-      "formula": "Yn = An when G2' ; Z when G2 high",
+      "formula": "Yn = An when /G2' ; Z when /G2 high",
       "text": "Y5, Y6 give the same level as A5, A6 while G2 is low; they float while G2 is high."
     }
   ],
@@ -215,7 +231,7 @@
         "outputEnable": {
           "pins": [
             {
-              "pin": "G1",
+              "pin": "/G1",
               "active": "low"
             }
           ],
@@ -230,7 +246,7 @@
         "outputEnable": {
           "pins": [
             {
-              "pin": "G1",
+              "pin": "/G1",
               "active": "low"
             }
           ],
@@ -245,7 +261,7 @@
         "outputEnable": {
           "pins": [
             {
-              "pin": "G1",
+              "pin": "/G1",
               "active": "low"
             }
           ],
@@ -260,7 +276,7 @@
         "outputEnable": {
           "pins": [
             {
-              "pin": "G1",
+              "pin": "/G1",
               "active": "low"
             }
           ],
@@ -275,7 +291,7 @@
         "outputEnable": {
           "pins": [
             {
-              "pin": "G2",
+              "pin": "/G2",
               "active": "low"
             }
           ],
@@ -290,7 +306,7 @@
         "outputEnable": {
           "pins": [
             {
-              "pin": "G2",
+              "pin": "/G2",
               "active": "low"
             }
           ],

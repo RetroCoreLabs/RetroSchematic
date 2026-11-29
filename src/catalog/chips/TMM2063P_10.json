@@ -22,47 +22,56 @@
     {
       "pin": 2,
       "name": "A12",
-      "role": "input"
+      "role": "input",
+      "text": "address input A12; A12-A0 pick one of the 8192 words"
     },
     {
       "pin": 3,
       "name": "A7",
-      "role": "input"
+      "role": "input",
+      "text": "address input A7; A12-A0 pick one of the 8192 words"
     },
     {
       "pin": 4,
       "name": "A6",
-      "role": "input"
+      "role": "input",
+      "text": "address input A6; A12-A0 pick one of the 8192 words"
     },
     {
       "pin": 5,
       "name": "A5",
-      "role": "input"
+      "role": "input",
+      "text": "address input A5; A12-A0 pick one of the 8192 words"
     },
     {
       "pin": 6,
       "name": "A4",
-      "role": "input"
+      "role": "input",
+      "text": "address input A4; A12-A0 pick one of the 8192 words"
     },
     {
       "pin": 7,
       "name": "A3",
-      "role": "input"
+      "role": "input",
+      "text": "address input A3; A12-A0 pick one of the 8192 words"
     },
     {
       "pin": 8,
       "name": "A2",
-      "role": "input"
+      "role": "input",
+      "text": "address input A2; A12-A0 pick one of the 8192 words"
     },
     {
       "pin": 9,
       "name": "A1",
-      "role": "input"
+      "role": "input",
+      "text": "address input A1; A12-A0 pick one of the 8192 words"
     },
     {
       "pin": 10,
       "name": "A0",
-      "role": "input"
+      "role": "input",
+      "text": "address input A0; A12-A0 pick one of the 8192 words"
     },
     {
       "pin": 11,
@@ -144,7 +153,8 @@
     {
       "pin": 21,
       "name": "A10",
-      "role": "input"
+      "role": "input",
+      "text": "address input A10; A12-A0 pick one of the 8192 words"
     },
     {
       "pin": 22,
@@ -168,17 +178,20 @@
     {
       "pin": 23,
       "name": "A11",
-      "role": "input"
+      "role": "input",
+      "text": "address input A11; A12-A0 pick one of the 8192 words"
     },
     {
       "pin": 24,
       "name": "A9",
-      "role": "input"
+      "role": "input",
+      "text": "address input A9; A12-A0 pick one of the 8192 words"
     },
     {
       "pin": 25,
       "name": "A8",
-      "role": "input"
+      "role": "input",
+      "text": "address input A8; A12-A0 pick one of the 8192 words"
     },
     {
       "pin": 26,

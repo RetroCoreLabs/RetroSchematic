@@ -471,6 +471,20 @@ with the truth table, so the two 74123 trigger expressions (`74123|clock0`, `741
 only change is 1CLR -> /1CLR and 2CLR -> /2CLR) got their new hashes written in; the expressions
 are otherwise the same text. No test count changed.
 
+**Second pass (2026-11-29).** Eleven more pins in five files, each now `inverted` and written
+`/NAME` in formulas, `behaviour`, `timing` and `rules`:
+
+| File | Pins | Datasheet page that draws the bar |
+|------|------|-----------------------------------|
+| 74461 | OE, CI, CO | MMI LSI Databook 1985, SN74LS461 logic symbol and function table, page 6-4 |
+| 74469 | OE, LD, UD, CBI, CBO | same book, SN74LS469 logic symbol and function table, page 6-8 |
+| 8097, 8098 | G1, G2 | National TTL Databook 1976, DM8097/8098 connection diagrams and truth tables, page 3-7 |
+| 8160 | STROBE | same book, DM8160 connection diagram and truth table, page 3-17 |
+
+The 8097/8098 `enabledBy` names were changed to `/G1`, `/G2` too. Only the 8160 has an entry in
+`pin-rename-truth.json`; `8160|out0|Y` got its new hash (the expression changed only STROBE ->
+/STROBE). 25LS2521, 75150, 75154 and 7413 were checked against their pin diagrams and are right.
+
 **Still open.** Only the files whose datasheet was read for pin text were checked. The other
 chip files may have the same fault; check each when its datasheet is read. On the 74123 page 1
 scan there is a line over 1B (pin 2) but not over 2B or 2A; it is not clear enough to act on,

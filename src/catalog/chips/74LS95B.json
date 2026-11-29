@@ -23,22 +23,26 @@
     {
       "pin": 2,
       "name": "A",
-      "role": "input"
+      "role": "input",
+      "text": "parallel data input A: loaded into QA on the high-to-low edge of clock 2 while MODE is high (function table, page 7-89)"
     },
     {
       "pin": 3,
       "name": "B",
-      "role": "input"
+      "role": "input",
+      "text": "parallel data input B: loaded into QB on the high-to-low edge of clock 2 while MODE is high; for shift left wire QC to B (page 7-89)"
     },
     {
       "pin": 4,
       "name": "C",
-      "role": "input"
+      "role": "input",
+      "text": "parallel data input C: loaded into QC on the high-to-low edge of clock 2 while MODE is high; for shift left wire QD to C (page 7-89)"
     },
     {
       "pin": 5,
       "name": "D",
-      "role": "input"
+      "role": "input",
+      "text": "parallel data input D: loaded into QD on clock 2 while MODE is high; also the serial input for shift left (page 7-89)"
     },
     {
       "pin": 6,
@@ -69,25 +73,29 @@
       "pin": 10,
       "name": "QD",
       "role": "output",
-      "outputType": "totem-pole"
+      "outputType": "totem-pole",
+      "text": "output QD, last stage of shift right (page 7-89)"
     },
     {
       "pin": 11,
       "name": "QC",
       "role": "output",
-      "outputType": "totem-pole"
+      "outputType": "totem-pole",
+      "text": "output QC; shift right moves QC to QD"
     },
     {
       "pin": 12,
       "name": "QB",
       "role": "output",
-      "outputType": "totem-pole"
+      "outputType": "totem-pole",
+      "text": "output QB; shift right moves QB to QC"
     },
     {
       "pin": 13,
       "name": "QA",
       "role": "output",
-      "outputType": "totem-pole"
+      "outputType": "totem-pole",
+      "text": "output QA; shift right moves QA to QB (page 7-89)"
     },
     {
       "pin": 14,

@@ -101,11 +101,10 @@ and the MCP tools. Left:
 - ND-100 plug rows in pin references (`P.C.a.17`): see section 8.
 - Chip catalogue as data: pin texts (the pin `text` field, catalog/chips/FORMAT.md) are filled
   for every chip used on the 3207 and 2A50 cards down to the 74629 (2026-11-29, in order of use),
-  each from the datasheet named in its `sources`. Still to fill on used chips: 75176 power pins only;
-  74461, 74469, 25LS2521, PAL16L8, PAL20L8B, PAL20L10, TBP18S030, TBP24S41, 75154, 75150, 8098, 8097,
-  8160 (big data books), 7413 (its cited source is a shop file), ICL7660, AD558, TL061, FD1797_02,
-  MC14536BCP, Z80A_CPU, Z80A_CTC, 2764_2, TMM2063P_10, 74LS95B, AM9517_4PC, MC8T26A, NCR5386, AM29864;
-  then the chip files no card uses. Check each file's bars against its datasheet while doing it
+  each from the datasheet named in its `sources`. Every chip a card uses now has text on every signal
+  pin (2026-11-29). Power and ground pins stay without text on purpose (`ChipHowItWorksTests`
+  checks that a supply pin shows nothing); 75176 needs nothing more. Still to fill: the chip files
+  no card uses (about 100; 7401, 7405, 7406, 7428 done), from their cited datasheets. Check each file's bars against its datasheet while doing it
   (BUGS.md B22). More function tables can go into `ChipHowItWorksTests` the same way (with the
   page). One-shots and memories in the step model: BUGS.md B21.
 - Logic simulator and MCP tools (section 9), first test the ICW 2215 octal write on 2A50.
