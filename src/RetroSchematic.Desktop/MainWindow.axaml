@@ -85,6 +85,8 @@
         <MenuItem Header="Show port _arrows" x:Name="PortArrowsItem" Click="OnTogglePortArrows" ToggleType="CheckBox" IsChecked="True"/>
         <MenuItem Header="Show b_uses" x:Name="ShowBusesItem" Click="OnToggleShowBuses" ToggleType="CheckBox" IsChecked="True"
                   ToolTip.Tip="Off: buses are hidden and every member is drawn on its own. The sheet keeps its buses."/>
+        <MenuItem Header="Show the _scan behind the drawing" x:Name="ScanBehindItem" Click="OnToggleScanBehind" ToggleType="CheckBox" IsEnabled="False"
+                  ToolTip.Tip="Draws the original page, faded, under the drawing to compare. It is fitted to the drawing's frame, so the lining up is only approximate."/>
         <Separator/>
         <MenuItem Header="_Settings..." x:Name="SettingsItem" Click="OnSettings" HotKey="Ctrl+OemComma" InputGesture="Ctrl+OemComma"/>
         <Separator/>
@@ -342,6 +344,10 @@
           <!-- the picked bus and its signals; every change goes through SheetEditor -->
           <!-- the picked switch block, editable in edit mode; built in MainWindow.Board.cs -->
           <StackPanel DockPanel.Dock="Bottom" x:Name="SwitchPanel" IsVisible="False" Margin="0,8,0,0" Spacing="4"/>
+          <!-- the picked signal's name, level, drive and pull-up, and the picked part's and pin's
+               confidence, editable in edit mode; built in MainWindow.Facts.cs -->
+          <StackPanel DockPanel.Dock="Bottom" x:Name="SignalFactsPanel" IsVisible="False" Margin="0,8,0,0" Spacing="4"/>
+          <StackPanel DockPanel.Dock="Bottom" x:Name="PartEditPanel" IsVisible="False" Margin="0,8,0,0" Spacing="4"/>
           <StackPanel DockPanel.Dock="Bottom" x:Name="BusPanel" IsVisible="False" Margin="0,8,0,0" Spacing="4">
             <TextBlock x:Name="BusTitle" Classes="fluent-text-header"/>
             <ListBox x:Name="BusMemberList" MaxHeight="220"

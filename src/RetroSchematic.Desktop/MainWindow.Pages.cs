@@ -152,6 +152,9 @@ namespace RetroSchematic.Desktop
             // a page change is a step in the Back / Forward history
             Record(session);
             StatusText.Text = "Page " + (session.CurrentPage?.Id ?? "") + ": " + (session.CurrentPage?.Title ?? "");
+            // the scan behind the drawing follows the page's own original page
+            if (ScanBehindItem.IsChecked)
+                ShowScanBehind(false);
         }
 
         private void OnNextPage(object? sender, RoutedEventArgs e) => _session?.StepPage(1);

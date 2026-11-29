@@ -33,6 +33,45 @@ namespace RetroSchematic.Desktop.Tests
         private static string Blocks => RetroSchematic.Tests.TestCards.Blocks2A50();
 
         [AvaloniaTest]
+        public void TheScanBehindTheDrawing_IsFittedToTheFrame_AndTheStatusSaysItIsApproximate()
+        {
+            MainWindow w = new() { Width = 1400, Height = 900 };
+            w.Show();
+            w.OpenSheet(Sheet2A50);
+            Controls.SchematicCanvas canvas = w.FindControl<Controls.SchematicCanvas>("Canvas")!;
+            Assert.That(canvas.Underlay, Is.Null, "off by default");
+            w.SetScanBehind(true);
+            Assert.That(w.ScanBehind, Is.True);
+            Assert.That(canvas.Underlay, Is.Not.Null, "the 2A50 page is drawn under the drawing");
+            PartFrame box = canvas.UnderlayBox;
+            SchematicDrawing d = w.Session!.Drawing;
+            Assert.That(box.X, Is.GreaterThanOrEqualTo(0));
+            Assert.That(box.Y, Is.GreaterThanOrEqualTo(0));
+            Assert.That(box.X + box.Width, Is.LessThanOrEqualTo(d.Width + 0.001));
+            Assert.That(box.Y + box.Height, Is.LessThanOrEqualTo(d.Height + 0.001));
+            Assert.That(box.Width == d.Width || box.Height == d.Height, Is.True, "as large as fits");
+            Assert.That(box.Width / box.Height, Is.EqualTo((double)canvas.Underlay!.PixelSize.Width / canvas.Underlay.PixelSize.Height).Within(1e-9), "its shape kept");
+            string status = w.FindControl<TextBlock>("StatusText")!.Text ?? "";
+            Assert.That(status, Does.Contain("fitted to the drawing's frame").And.Contain("approximate"));
+            w.SetScanBehind(false);
+            Assert.That(canvas.Underlay, Is.Null);
+            w.Close();
+        }
+
+        [AvaloniaTest]
+        public void TheScanBehindTheDrawing_StaysOffOnASheetWithNoPage_AndSaysWhy()
+        {
+            MainWindow w = new();
+            w.Show();
+            w.OpenSheet(Path.Combine(TestContext.CurrentContext.TestDirectory, "sheets", "demo", "demo-gates.rsc"));
+            w.SetScanBehind(true);
+            Assert.That(w.ScanBehind, Is.False);
+            Assert.That(w.FindControl<Controls.SchematicCanvas>("Canvas")!.Underlay, Is.Null);
+            Assert.That(w.FindControl<TextBlock>("StatusText")!.Text, Does.Contain("no original page"));
+            w.Close();
+        }
+
+        [AvaloniaTest]
         public void PortArrows_OffOnOff_ByToolbarAndMenu() => OffOnOff(Blocks, "TbPortArrows", "PortArrowsItem", w => Count(w, DrawRole.PortArrow) > 0);
 
         [AvaloniaTest]

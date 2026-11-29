@@ -101,7 +101,12 @@ the drive type worked out from the chip catalogue (with a warning for mixed driv
 CONFLICT line when the file says something else), the driving pins, the loads, and every pin
 like `13C.7  74153 1Y  output`. Over a chip pin the hover also gives what the pin does, from
 the chip file (`13C.1 1G: strobe of section 1, active low; ...`). In edit mode the panel also has fields for the description, its
-source and the notes.
+source and the notes, and a **Signal** editor: the name, the subscript (1 active high, 0 active
+low, none), the drive (normal output, open-collector shared, open-collector high voltage,
+three-state bus, no driver, or not known) with how sure it is, and the pull-up. A picked part gets
+an **Edit part** box: how sure the part is (read, inferred, open), and a pin of it with how sure
+that pin is. Each save is one undo step; the file's rules are checked first (a pull-up only on an
+open-collector line) and a refusal shows its reason in the status bar.
 
 ## Views: drawing, original page, board photos
 
@@ -114,6 +119,11 @@ The toolbar has four view buttons (also View menu, F5-F8):
 | F7 | PCB front | the photo of the component side |
 | F8 | PCB back | the photo of the solder side |
 | Shift+F5 | Whole card | every block on one plane, read-only; a block's corner switch folds it, the Blocks list ticks blocks on and off (remembered per card), the arrows step between the shown blocks. Input ports are listed on a frame's left edge, the others on its right; wires join the ports that carry the same signal, and a signal whose ends lie far apart (or that has no clean path) gets a name tag at each end instead. A click on a wire, tag or port name traces the signal in every block. The search box finds parts, signals and pins in every block. Opened in edit mode, the plane takes two moves and nothing else: drag a frame by its header to put the block there (saved in the sheet, `layout.blocks`; the MCP tool `set_block_offset` does the same), or drag a chip inside a frame (it moves on the block's own page too: one set of positions). Undo and redo work; every other change is refused until you leave the view |
+
+View > Show the scan behind the drawing draws the sheet's original page, faded, under the
+drawing to compare. The sheet keeps no corners or scale for its pages, so the page is fitted to
+the drawing's frame (its shape kept, centred) and the status bar says the lining up is
+approximate. A sheet with no original page says so and the switch stays off.
 
 Every view zooms with the wheel, moves with a drag and fits with Ctrl+Enter or the Fit button,
 and keeps its own zoom when you switch away and back. The pages and photos are the sheet's
@@ -315,6 +325,7 @@ both ways for an inout; the choice is remembered.
 | Drag from one pin dot to another | connects the two pins: a new signal, or the free pin joins the other's signal |
 | Drag a chip | moves it; only the drawing changes, not the signals. A dashed outline shows where it goes; it moves when you let go. A wire whose path is kept by hand stretches to follow: its bends stay and only the end pieces change (a step is added where needed, never a slanted line) |
 | Drag a straight piece of wire across | slides that piece sideways; the pieces on each side stretch, and a dashed outline shows the result while you drag. On release the signal's path is kept as drawn (a routed wire becomes kept this way); one undo step. A path that would run through a chip, a label or along another wire is refused and nothing changes |
+| Alt and drag a gate of a chip with several gates | moves that gate alone to a place of its own (saved in the sheet, `gates[].place`); it is drawn there with its chip's board position over it, and a wire kept by hand on its pins follows. Drag it again (no Alt) to move it on. A chip keeps at least one gate in its frame; moving the chip leaves such a gate where it is |
 | Delete | deletes the picked chip or signal, or takes the picked pin off its signal |
 | Edit > Add passive part | a small dialog: type (R, C, C-POL, D, STRAP, RN-SIP-n, SW-DIP-n), the name on the drawing, or the part it serves when the drawing gives none, value and tolerance. The same call as the MCP tool `add_passive`; a refusal is shown in the dialog. A part with no place of its own is drawn under the part it serves, also when that is a switch block |
 | Edit > New bus, or the Bus button | name a bus, tick its signals (a filter box, and a pattern box such as BD*_0 or IDATA0-7), OK, then click out its path on the sheet; click the last point again or press Enter to finish. Drawing only: connections never change |

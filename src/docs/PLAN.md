@@ -168,9 +168,14 @@ reasoning - about 6-8 workers.
 - Every net has a name: the printed one, or an automatic one from the driving output
   (`N_11D_1`), with a field saying which. Automatic names do not change when a chip is moved.
 - The driving output and the line type (normal, open-collector shared, three-state bus) are marked.
-- Layout: chip positions and fixed wire paths are saved (`parts[].position`, `layout.wires`).
-  Still missing: label positions, several layouts for one netlist (the original sheet, a tidied
-  one), and keeping the layout as on the scan so the scan can be shown behind the drawing.
+- Layout: chip positions, gates on their own, fixed wire paths and label places are saved
+  (`parts[].position`, `gates[].place`, `layout.wires`, `layout.labels`). Still missing:
+  - several layouts for one netlist (the original sheet, a tidied one). Not built: the plan does
+    not say how they are kept (named layouts inside one sheet file, or one file per layout that
+    points at the same netlist), and that is the owner's call.
+  - keeping the layout as on the scan. The scan can be shown behind the drawing (View menu), but
+    the sheet stores no corners or scale for its pages, so it is only fitted to the drawing's
+    frame and does not line up with the chips.
 
 ## 2. Logic description of each part
 
@@ -198,12 +203,10 @@ The file layout must cover all of this from the start; adding it later rewrites 
 The window has no logic of its own: every action calls the shared libraries, and the
 command-line tool and an MCP tool can do the same.
 
-- View: show the original scan behind the drawing to compare. Wires start at the pin ends,
-  which are the same in both symbol styles except the ND AND gate's output (10 units further
-  right), so switching style still moves those wires a little.
+- Wires start at the pin ends, which are the same in both symbol styles except the ND AND
+  gate's output (10 units further right), so switching style still moves those wires a little.
 - A picked signal lights its pins on this sheet only; across sheets is not done.
-- Editing, still missing: rename a signal and set its subscript, drive and pull-up; change a
-  part's or pin's confidence and note; move a single gate; hand-placed wire bend points (wires
+- Editing, still missing: a part's and a pin's note from the window; hand-placed wire bend points (wires
   are routed again from the pin ends after every change). A chip whose formulas are not plain
   gates (7474, counters) is placed without gate symbols and shown as a pin list.
 

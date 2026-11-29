@@ -56,6 +56,11 @@ namespace RetroSchematic.Desktop.Controls
         private bool _framePending;
         private bool _tracePulse = true;
 
+        /// <summary>
+        /// How strongly the scan behind the drawing shows (0 to 1).
+        /// </summary>
+        public const double UnderlayOpacity = 0.35;
+
         private const double MinZoom = 0.1;
         private const double MaxZoom = 20;
         // text smaller than this many screen pixels is not drawn (it cannot be read anyway)
@@ -153,6 +158,32 @@ namespace RetroSchematic.Desktop.Controls
                 ShowHover("");
             if (owner.Length > 0)
                 _hover.Start();
+        }
+
+        /// <summary>
+        /// The original scan drawn faded under the drawing to compare, or null for none.
+        /// </summary>
+        public Bitmap? Underlay { get; private set; }
+
+        /// <summary>
+        /// Where <see cref="Underlay"/> is drawn, in drawing units (<see cref="ScanUnderlay.Fit"/>).
+        /// </summary>
+        public PartFrame UnderlayBox { get; private set; }
+
+        /// <summary>
+        /// Sets the scan drawn faded under the drawing, or null to draw none.
+        /// </summary>
+        /// <param name="scan">
+        /// The picture, or null. The canvas does not dispose of it; the caller does.
+        /// </param>
+        /// <param name="box">
+        /// Where it goes, in drawing units.
+        /// </param>
+        public void SetUnderlay(Bitmap? scan, PartFrame box)
+        {
+            Underlay = scan;
+            UnderlayBox = box;
+            InvalidateVisual();
         }
 
         /// <summary>
@@ -375,7 +406,15 @@ namespace RetroSchematic.Desktop.Controls
             if (_session == null)
                 return;
             using (context.PushTransform(Matrix.CreateScale(_zoom, _zoom) * Matrix.CreateTranslation(_offset.X, _offset.Y)))
+            {
+                // the original scan, faded, under everything drawn (View > Scan behind the drawing)
+                if (Underlay != null)
+                {
+                    using (context.PushOpacity(UnderlayOpacity))
+                        context.DrawImage(Underlay, new Rect(UnderlayBox.X, UnderlayBox.Y, UnderlayBox.Width, UnderlayBox.Height));
+                }
                 DrawSheet(context, true);
+            }
             NextPulseFrame();
         }
 
@@ -583,7 +622,7 @@ namespace RetroSchematic.Desktop.Controls
             }
             if (p.Properties.IsLeftButtonPressed && _tool != null)
             {
-                _tool.PointerDown(ToDrawingX(p.Position.X), ToDrawingY(p.Position.Y), (e.KeyModifiers & KeyModifiers.Control) != 0);
+                _tool.PointerDown(ToDrawingX(p.Position.X), ToDrawingY(p.Position.Y), (e.KeyModifiers & KeyModifiers.Control) != 0, (e.KeyModifiers & KeyModifiers.Alt) != 0);
                 if (_tool.Gesture != EditGesture.None)
                     e.Pointer.Capture(this);
                 Report();

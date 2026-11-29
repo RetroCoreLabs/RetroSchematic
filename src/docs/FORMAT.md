@@ -64,13 +64,14 @@ the scan while the other is smudged.
 |---|---|
 | `sheet` | the drawing: id (`2A50`), title, machine (free text), `bus` (`nord-10`, `nd-100` or `unknown`: which machine bus the card is for; it picks the bus-signal and connector catalogues, a NORD-10 sheet never uses the ND-100 ones and the other way round; missing reads as `unknown`, shown as a warning), `company` (from the title block), drawing dates (`drawn`, `updated`), and `source` (`document`: the document file in `docs/sources/`; `pdfPage`; `image`: the page drawn out as a picture, a path relative to `src/`) |
 | `parts[]` | one chip: `ref` = its position on the board as printed on the drawing (`13D`, `7-8C-D`), `type` (`7442`), `function`, `confidence`, `note`, optional `position` |
-| `gates[]` | one gate inside a part: `id` (`11D/1`), `part`, `kind` (`nand`, `nor`, `not`, `and`, `or`, `buffer`, `and-or-invert`, `other`; `and-or-invert` is the 7450/7451 gate: the inputs are taken in pairs in the order listed, each pair is ANDed and the output is the NOR of the pairs), `inputs` and `output` as pin numbers, optional `position` |
+| `gates[]` | one gate inside a part: `id` (`11D/1`), `part`, `kind` (`nand`, `nor`, `not`, `and`, `or`, `buffer`, `and-or-invert`, `other`; `and-or-invert` is the 7450/7451 gate: the inputs are taken in pairs in the order listed, each pair is ANDed and the output is the NOR of the pairs), `inputs` and `output` as pin numbers, optional `position`, optional `place` |
 | `nets[]` | one signal: `name` as on the drawing without subscript, `active` (`high` = subscript 1, `low` = subscript 0, `none`), `pins[]`, `note` |
 | `nets[].drive` | what drives the line: `totem-pole` (normal TTL output), `open-collector` (outputs that can only pull low; several may share the line, which then needs a pull-up and is the AND of them), `open-collector-high-voltage` (open collector whose output may be pulled up above 5 V - 7406/7407 up to 30 V, 7416/7417 up to 15 V; the pull-up voltage goes in `pullUp`), `three-state` (bus driver that can switch off), or `none`. Absent means not read yet |
 | `nets[].driveConfidence` | how sure the `drive` value is |
 | `nets[].pullUp` | for an open-collector line: the pull-up as written on the drawing, or `open` |
 | `nets[].pins[]` | `at` = `<part ref>.<pin>`; `P.<n>` = backplane pin and `F.<n>` = front connector pin, the connector not known yet; `P.<letter>.<n>` / `F.<letter>.<n>` (such as `P.A.32`) when the connector is known - a card can have several edge connectors, and the drawing shows the pin as `A.32`; pin 0 is allowed on a connector; plus `confidence` and `note` |
 | `position` | on a gate: where the gate is drawn on the sheet, in millimetres from the top left of the scan. On a part: where the top left corner of the chip's frame is drawn, same units; the editor writes it when a chip is placed or moved. Optional on both: absent means not measured, and the renderer lays it out itself (a part with no position but measured gates gets a frame round its gates; otherwise it sits at its board position) |
+| `gates[].place` | optional (2026-11-29): the gate is drawn on its own, moved by hand away from its chip's frame. `{x, y}` is the top left of the gate symbol in millimetres (6 drawing units to the mm) from the drawing's top left, the same as a part's `position`, and moves right with the board grid when a connector box stands on the left. The gate is drawn there with its chip's board position over it, its pin lines and pin numbers; the frame holds the other gates. Not the same as `position` (measured on the scan, only used to place a frame). Alt and drag a gate in edit mode writes it; dragging a gate already on its own moves it again. Moving the chip leaves the gate where it is. A chip keeps at least one gate in its frame. Drawing only |
 
 A pin reference splits at its LAST dot, so a part ref such as `7-8C-D` is fine.
 
@@ -79,6 +80,7 @@ A pin reference splits at its LAST dot, so a part ref such as `7-8C-D` is fine.
 - `format` is `nd-netlist` and `formatVersion` is known.
 - Every gate names an existing part, and every pin reference names an existing part or `P`/`F`.
 - No pin is in two nets.
+- A part keeps at least one gate with no `place` (in its frame).
 - Part refs and gate ids are unique.
 
 ## Supply signals of a card

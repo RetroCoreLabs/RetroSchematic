@@ -419,6 +419,9 @@ namespace RetroSchematic.Render
                 }
                 if (g.Position != null)
                     g.Position = new Point { X = g.Position.X + dx, Y = g.Position.Y + dy };
+                // a gate drawn on its own moves with its chip out of the block
+                if (g.Place != null)
+                    g.Place = new Point { X = g.Place.X + dx, Y = g.Place.Y + dy };
                 Netlist.Gates.Add(g);
             }
             // which inside signal each connected port bit joins here

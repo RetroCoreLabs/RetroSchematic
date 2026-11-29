@@ -261,6 +261,13 @@ namespace RetroSchematic.Render
             {
                 right = Math.Max(right, plans[i].X + plans[i].Width + plans[i].RightReach);
                 bottom = Math.Max(bottom, plans[i].Y + plans[i].Height + 12);
+                for (int k = 0; k < plans[i].Apart.Count; k++)
+                {
+                    // a gate on its own, with room for the label at its output
+                    Gate g = plans[i].Apart[k];
+                    right = Math.Max(right, FromMm(g.Place!.X) + shift + SymbolWidth(g, style) + PinOut + plans[i].RightReach);
+                    bottom = Math.Max(bottom, FromMm(g.Place.Y) + GateHeight(g) + 12);
+                }
             }
             // instance boxes: at their position, or in a row below everything else
             List<InstancePlan> boxes = PlaceInstances(netlist, plans, netByPin, bottom, options.NameStyle, shift);
@@ -298,6 +305,20 @@ namespace RetroSchematic.Render
                     p.X += plans[i].X;
                     p.Y += plans[i].Y;
                     pinPlans[p.At] = p;
+                }
+                // a gate on its own stands at its stored place, moved right with the board grid
+                for (int k = 0; k < plans[i].Apart.Count; k++)
+                {
+                    Point place = plans[i].Apart[k].Place!;
+                    DrawPoint at = new(FromMm(place.X) + shift, FromMm(place.Y));
+                    plans[i].ApartAt.Add(at);
+                    List<PinPlan> pins = plans[i].ApartPins[k];
+                    for (int j = 0; j < pins.Count; j++)
+                    {
+                        pins[j].X += at.X;
+                        pins[j].Y += at.Y;
+                        pinPlans[pins[j].At] = pins[j];
+                    }
                 }
             }
             for (int i = 0; i < boxes.Count; i++)
@@ -518,8 +539,31 @@ namespace RetroSchematic.Render
             PartPlan plan = new() { Part = part };
             for (int i = 0; i < netlist.Gates.Count; i++)
             {
-                if (netlist.Gates[i].Part == part.Ref)
+                if (netlist.Gates[i].Part != part.Ref)
+                    continue;
+                // a gate moved by hand to a place of its own is drawn there, not in the frame
+                if (netlist.Gates[i].Place != null)
+                    plan.Apart.Add(netlist.Gates[i]);
+                else
                     plan.Gates.Add(netlist.Gates[i]);
+            }
+            // the reader keeps at least one gate in the frame; should none be left (a sheet built
+            // in memory), every gate is drawn in the frame and the places are not used
+            if (plan.Gates.Count == 0 && plan.Apart.Count > 0)
+            {
+                plan.Gates.AddRange(plan.Apart);
+                plan.Apart.Clear();
+            }
+            for (int i = 0; i < plan.Apart.Count; i++)
+            {
+                // pins relative to the gate symbol's top left; moved to the sheet in Build
+                Gate g = plan.Apart[i];
+                double h = GateHeight(g);
+                List<PinPlan> pins = new();
+                for (int k = 0; k < g.Inputs.Count; k++)
+                    pins.Add(ApartPin(part, g.Inputs[k], -1, -PinOut, (k + 1) * PinPitch, "gate:" + g.Id, netByPin));
+                pins.Add(ApartPin(part, g.Output, 1, SymbolWidth(g, style) + PinOut, h / 2, "gate:" + g.Id, netByPin));
+                plan.ApartPins.Add(pins);
             }
 
             if (plan.Gates.Count > 0)
@@ -617,6 +661,15 @@ namespace RetroSchematic.Render
             PinPlan p = new() { At = at, Number = pin, Side = side, X = x, Y = y, Owner = owner, Net = net, Confidence = part.Confidence };
             plan.Pins.Add(p);
             return p;
+        }
+
+        // a pin of a gate drawn on its own: like AddPin, but kept out of the chip's own pins, so
+        // placing, turning round and lining up the chip never move it
+        private static PinPlan ApartPin(Part part, int pin, int side, double x, double y, string owner, Dictionary<string, Net> netByPin)
+        {
+            string at = part.Ref + "." + pin.ToString(CultureInfo.InvariantCulture);
+            netByPin.TryGetValue(at, out Net? net);
+            return new PinPlan { At = at, Number = pin, Side = side, X = x, Y = y, Owner = owner, Net = net, Confidence = part.Confidence };
         }
 
         private static double GateHeight(Gate g) => Math.Max(24, (g.Inputs.Count + 1) * PinPitch);
@@ -1203,7 +1256,10 @@ namespace RetroSchematic.Render
                 if (plan.Mirrored)
                     MirrorItems(d, firstItem, plan.X + (plan.Width / 2));
                 d.Items.Add(new DrawItem { Kind = DrawKind.GroupEnd, Owner = gateOwner });
+                d.GateFrames[g.Id] = new PartFrame(gx, gy, SymbolWidth(g, style), h);
             }
+            for (int i = 0; i < plan.Apart.Count; i++)
+                DrawApartGate(d, plan, i, style, options);
 
             for (int i = 0; i < plan.Pins.Count; i++)
             {
@@ -1297,6 +1353,38 @@ namespace RetroSchematic.Render
                         break;
                 }
             }
+        }
+
+        // a gate moved by hand away from its chip: its symbol at its own place with the chip's
+        // board position over it (so a reader knows which chip it is), and its pin lines and
+        // pin numbers, the way a gate in the frame has them. It is never turned round.
+        private static void DrawApartGate(SchematicDrawing d, PartPlan plan, int index, SymbolStyle style, LayoutOptions options)
+        {
+            Gate g = plan.Apart[index];
+            string gateOwner = "gate:" + g.Id;
+            double gx = plan.ApartAt[index].X, gy = plan.ApartAt[index].Y, h = GateHeight(g), w = SymbolWidth(g, style);
+            d.Items.Add(new DrawItem { Kind = DrawKind.GroupStart, Owner = gateOwner });
+            if (options.ShowBoardPositions)
+                Text(d, DrawRole.BoardPosition, plan.Part.Confidence, gateOwner, gx, gy - 3, plan.Part.Ref, PinFont, TextAnchor.Start);
+            if (style == SymbolStyle.NorskData)
+                NorskDataSymbol(d, g, gateOwner, gx, gy, h, GateOutputType(options.Catalog, plan.Part.Type, g.Output));
+            else
+                ModernSymbol(d, g, gateOwner, gx, gy, h);
+            List<PinPlan> pins = plan.ApartPins[index];
+            for (int i = 0; i < pins.Count; i++)
+            {
+                PinPlan p = pins[i];
+                double inner = p.Side < 0 ? gx : gx + w;
+                Line(d, DrawRole.PinLine, plan.Part.Confidence, p.Owner, inner, p.Y, p.X, p.Y);
+                if (options.ShowPinNumbers)
+                {
+                    double nx = p.Side < 0 ? p.X + 1 : gx + w + 1;
+                    Text(d, DrawRole.PinNumber, plan.Part.Confidence, p.Owner, nx, p.Y - 2, p.Number.ToString(CultureInfo.InvariantCulture), PinFont, TextAnchor.Start);
+                }
+                PinDot(d, p.At, p.X, p.Y);
+            }
+            d.Items.Add(new DrawItem { Kind = DrawKind.GroupEnd, Owner = gateOwner });
+            d.GateFrames[g.Id] = new PartFrame(gx, gy, w, h);
         }
 
         private static Gate FindGate(PartPlan plan, string id)
@@ -1643,6 +1731,11 @@ namespace RetroSchematic.Render
             public List<Gate> Gates = new();
             public List<double> GateY = new();
             public List<PinPlan> Pins = new();
+            // gates drawn on their own (Gate.Place), each with its pins and the top left of its
+            // symbol on the sheet (set in Build, once the room on the left is known)
+            public List<Gate> Apart = new();
+            public List<List<PinPlan>> ApartPins = new();
+            public List<DrawPoint> ApartAt = new();
             public double X, Y, Width, Height, LeftReach, RightReach;
             // drawn turned round: inputs on the right, outputs on the left (FaceConnectors)
             public bool Mirrored;

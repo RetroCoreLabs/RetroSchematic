@@ -10,6 +10,7 @@ using Avalonia.Headless;
 using Avalonia.Headless.NUnit;
 using NUnit.Framework;
 using RetroSchematic.Desktop.Themes;
+using RetroSchematic.Model;
 using RetroSchematic.Render;
 
 namespace RetroSchematic.Desktop.Tests
@@ -141,6 +142,73 @@ namespace RetroSchematic.Desktop.Tests
             Assert.That(text, Does.Contain("half 1"));
             Assert.That(text, Does.Contain("half 2"));
             Save(w, "panel-how-it-works");
+            w.Close();
+        }
+
+        [AvaloniaTest]
+        public void InEditMode_ASignalIsRenamed_AndItsDriveAndPullUpSet_WithTheFileRulesChecked()
+        {
+            MainWindow w = Open();
+            w.PickFromList("net:BD0_0");
+            Assert.That(w.SignalFactsEditor.IsVisible, Is.False, "read-only: no editor");
+            w.SetEditMode(true);
+            w.PickFromList("net:BD0_0");
+            Assert.That(w.SignalFactsEditor.IsVisible, Is.True);
+            Assert.That(w.SignalFacts.Drive.SelectedIndex, Is.EqualTo(4), "three-state bus");
+
+            // a pull-up on a three-state line: refused, with the reason in the status bar
+            w.SignalFacts.PullUp.Text = "1k to +5V";
+            Assert.That(w.SaveSignalFacts(), Is.False);
+            Assert.That(w.FindControl<TextBlock>("StatusText")!.Text, Does.Contain("open-collector"));
+            Assert.That(w.Session!.Editor.FindNetByKey("BD0_0")!.PullUp, Is.Null);
+
+            // open-collector shared with a pull-up, and renamed to active high
+            w.SignalFacts.Drive.SelectedIndex = 2;
+            w.SignalFacts.Name.Text = "DB0";
+            w.SignalFacts.Level.SelectedIndex = 0;
+            Assert.That(w.SaveSignalFacts(), Is.True, w.FindControl<TextBlock>("StatusText")!.Text);
+            Net n = w.Session.Editor.FindNetByKey("DB0_1")!;
+            Assert.That(n.Drive, Is.EqualTo(LineDrive.OpenCollector));
+            Assert.That(n.PullUp, Is.EqualTo("1k to +5V"));
+            Assert.That(w.Session.Selected, Is.EqualTo("net:DB0_1"), "the pick follows the rename");
+            Assert.That(w.Session.Editor.FindNetByKey("BD0_0"), Is.Null);
+            w.Session.Editor.Undo();
+            Assert.That(w.Session.Editor.FindNetByKey("DB0_1"), Is.Null, "the rename is its own undo step");
+            Assert.That(w.Session.Editor.FindNetByKey("BD0_0")!.PullUp, Is.EqualTo("1k to +5V"));
+            w.Close();
+        }
+
+        [AvaloniaTest]
+        public void InEditMode_APartsAndAPinsConfidenceAreSet()
+        {
+            MainWindow w = Open();
+            w.SetEditMode(true);
+            w.PickFromList("part:13E");
+            Assert.That(w.PartEditor.IsVisible, Is.True);
+            w.PartFacts.Confidence.SelectedIndex = 1;
+            Assert.That(w.SavePartConfidence(), Is.True);
+            Assert.That(w.Session!.Editor.FindPart("13E")!.Confidence, Is.EqualTo(Confidence.Inferred));
+            w.PickFromList("part:13E");
+            int at = -1;
+            for (int i = 0; i < w.PartFacts.Pin.ItemCount; i++)
+            {
+                if (((string)w.PartFacts.Pin.Items[i]!).StartsWith("13E.4 ", System.StringComparison.Ordinal))
+                    at = i;
+            }
+            Assert.That(at, Is.GreaterThanOrEqualTo(0), "pin 13E.4 is in the list");
+            w.PartFacts.Pin.SelectedIndex = at;
+            w.PartFacts.PinConfidence.SelectedIndex = 2;
+            Assert.That(w.SavePinConfidence(), Is.True);
+            Net smn3 = w.Session.Editor.FindNet("SMN3")!;
+            Confidence c = Confidence.Read;
+            for (int i = 0; i < smn3.Pins.Count; i++)
+            {
+                if (smn3.Pins[i].At == "13E.4")
+                    c = smn3.Pins[i].Confidence;
+            }
+            Assert.That(c, Is.EqualTo(Confidence.Open));
+            w.SetEditMode(false);
+            Assert.That(w.PartEditor.IsVisible, Is.False);
             w.Close();
         }
 

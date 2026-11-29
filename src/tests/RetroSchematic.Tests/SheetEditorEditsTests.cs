@@ -177,5 +177,50 @@ namespace RetroSchematic.Tests
             Assert.That(Hierarchy.FindInstance(e.Netlist.Instances, "U9"), Is.Null);
             Assert.That(Hierarchy.FindBlock(e.Root, "DEC"), Is.Not.Null, "the block stays");
         }
+
+        [Test]
+        public void SetNetDrive_SetsTheDrive_OneUndoStep_AndKeepsThePullUpRule()
+        {
+            SheetEditor e = Editor();
+            string start = NetlistReader.Write(e.Root);
+            // BD0_0 is a three-state bus line with no pull-up
+            Assert.Throws<SheetEditException>(() => e.SetNet("BD0_0", null, null, null, null, "1k to +5V"), "a pull-up on a three-state line breaks the file rule");
+            Assert.That(e.CanUndo, Is.False, "a refused change leaves no undo step");
+            e.SetNetDrive("BD0_0", LineDrive.OpenCollector, Confidence.Inferred);
+            Assert.That(e.FindNetByKey("BD0_0")!.Drive, Is.EqualTo(LineDrive.OpenCollector));
+            Assert.That(e.FindNetByKey("BD0_0")!.DriveConfidence, Is.EqualTo(Confidence.Inferred));
+            e.SetNet("BD0_0", null, null, null, null, "1k to +5V");
+            Assert.That(e.FindNetByKey("BD0_0")!.PullUp, Is.EqualTo("1k to +5V"));
+            SheetEditException ex = Assert.Throws<SheetEditException>(() => e.SetNetDrive("BD0_0", LineDrive.ThreeState, null))!;
+            Assert.That(ex.Message, Does.Contain("pull-up"));
+            Assert.Throws<SheetEditException>(() => e.SetNetDrive("BD0_0", null, Confidence.Read), "a confidence with no drive");
+            // the file written must read back (the reader holds the same rules)
+            Assert.DoesNotThrow(() => NetlistReader.Parse(NetlistReader.Write(e.Root)));
+            e.Undo();
+            e.Undo();
+            Assert.That(NetlistReader.Write(e.Root), Is.EqualTo(start), "two changes, two undo steps");
+            Assert.Throws<SheetEditException>(() => Editor(false).SetNetDrive("BD0_0", LineDrive.TotemPole, null), "read-only");
+        }
+
+        [Test]
+        public void SetPinConfidence_ChangesOnePin_AndIsRefusedForAFreePin()
+        {
+            SheetEditor e = Editor();
+            string start = NetlistReader.Write(e.Root);
+            e.SetPinConfidence("13E.4", Confidence.Open, "hard to read");
+            PinReference? p = null;
+            Net smn3 = e.FindNet("SMN3")!;
+            for (int i = 0; i < smn3.Pins.Count; i++)
+            {
+                if (smn3.Pins[i].At == "13E.4")
+                    p = smn3.Pins[i];
+            }
+            Assert.That(p!.Confidence, Is.EqualTo(Confidence.Open));
+            Assert.That(p.Note, Is.EqualTo("hard to read"));
+            e.Undo();
+            Assert.That(NetlistReader.Write(e.Root), Is.EqualTo(start));
+            Assert.Throws<SheetEditException>(() => e.SetPinConfidence("13E.99", Confidence.Read, null));
+            Assert.Throws<SheetEditException>(() => Editor(false).SetPinConfidence("13E.4", Confidence.Read, null));
+        }
     }
 }

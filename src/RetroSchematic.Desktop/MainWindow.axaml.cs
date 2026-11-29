@@ -132,6 +132,7 @@ namespace RetroSchematic.Desktop
                 Canvas.Tool.Cancel();
             ShowEditState();
             ShowSignalEditor();
+            ShowPartEditor(_session.Selected);
         }
 
         private void Show(SheetSession s)
@@ -176,6 +177,9 @@ namespace RetroSchematic.Desktop
             FillChipBox();
             _picturesFrom = "";
             LoadPictures();
+            // the scan shown behind the old sheet's drawing is not this sheet's
+            DropScan();
+            ShowScanBehind(true);
             ShowView(ViewDrawing);
             ShowDetails(s, "");
             Record(s);
@@ -536,6 +540,7 @@ namespace RetroSchematic.Desktop
         {
             string key = _session == null || _session.Editor.ReadOnly || _session.Selected.Length == 0 ? "" : _session.SignalAt(_session.Selected);
             Net? n = key.Length == 0 ? null : _session!.Editor.FindNetByKey(key);
+            ShowSignalFacts(n, key);
             SignalEditPanel.IsVisible = n != null;
             _editedSignal = n == null ? "" : key;
             if (n == null)
@@ -597,6 +602,7 @@ namespace RetroSchematic.Desktop
         private void ShowDetails(SheetSession session, string owner)
         {
             SwitchPanel.IsVisible = false;
+            ShowPartEditor(owner);
             if (owner.Length == 0)
             {
                 // nothing picked: what the board is, with a way into the Board window
@@ -759,6 +765,9 @@ namespace RetroSchematic.Desktop
         {
             FillLists();
             LoadPictures();
+            // the drawing may have changed size or page: the scan under it is fitted again
+            if (ScanBehindItem.IsChecked)
+                ShowScanBehind(false);
             if (session.Selected.Length == 0 && _pickedSwitch.Length == 0)
                 ShowDetails(session, "");
             else if (_pickedSwitch.Length > 0)

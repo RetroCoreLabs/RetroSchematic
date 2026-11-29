@@ -320,6 +320,9 @@ namespace RetroSchematic.Render
                 if (other != null && other != n)
                     throw new SheetEditException("There is a signal " + name + " of that level already; connect the pins to join them.");
             }
+            // the file rule (NetlistReader): a pull-up only on an open-collector line
+            if (pullUp != null && pullUp.Trim().Length > 0 && !IsOpenCollector(n.Drive))
+                throw new SheetEditException("Only an open-collector line has a pull-up; set the drive of " + n.Name + " to open-collector first.");
             string oldKey = SheetLayout.NetKey(n);
             Snapshot();
             n = FindNetByKey(oldKey)!;
@@ -398,6 +401,83 @@ namespace RetroSchematic.Render
                 s.Source.PdfPage = pdfPage.Value == 0 ? null : pdfPage.Value;
             Done();
         }
+
+        /// <summary>
+        /// Sets what kind of output drives a signal line (normal, open-collector shared,
+        /// three-state bus ...) and how sure that is, or removes it.
+        /// </summary>
+        /// <param name="key">
+        /// The signal's key (BD3_0), or a name only one signal has.
+        /// </param>
+        /// <param name="drive">
+        /// The drive, or null to remove it (the line's drive is then not known).
+        /// </param>
+        /// <param name="confidence">
+        /// How sure the drive is, or null for no confidence written.
+        /// </param>
+        /// <exception cref="SheetEditException">
+        /// Read-only, no such signal, a confidence with no drive, or a drive that is not
+        /// open-collector on a line that has a pull-up (the file allows a pull-up only there).
+        /// </exception>
+        public void SetNetDrive(string key, LineDrive? drive, Confidence? confidence)
+        {
+            CheckWritable();
+            Net n = FindNetByKey(key) ?? throw new SheetEditException("There is no signal " + key + " on this level.");
+            if (drive == null && confidence != null)
+                throw new SheetEditException("A confidence needs a drive to be about.");
+            if (n.PullUp != null && !IsOpenCollector(drive))
+                throw new SheetEditException(n.Name + " has a pull-up (" + n.PullUp + "), which only an open-collector line may have; remove the pull-up first.");
+            string k = SheetLayout.NetKey(n);
+            Snapshot();
+            n = FindNetByKey(k)!;
+            n.Drive = drive;
+            n.DriveConfidence = confidence;
+            Done();
+        }
+
+        /// <summary>
+        /// Sets how sure the reading of one pin on a signal is, and its note.
+        /// </summary>
+        /// <param name="pin">
+        /// The pin, such as 13D.7.
+        /// </param>
+        /// <param name="confidence">
+        /// Read, inferred or open.
+        /// </param>
+        /// <param name="note">
+        /// Free text, or null to keep, or empty to remove.
+        /// </param>
+        /// <exception cref="SheetEditException">
+        /// Read-only, or the pin is on no signal on this level.
+        /// </exception>
+        public void SetPinConfidence(string pin, Confidence confidence, string? note)
+        {
+            CheckWritable();
+            if (FindPinReference(pin) == null)
+                throw new SheetEditException("Pin " + pin + " is on no signal on this level.");
+            Snapshot();
+            PinReference p = FindPinReference(pin)!;
+            p.Confidence = confidence;
+            if (note != null)
+                p.Note = Optional(note);
+            Done();
+        }
+
+        private PinReference? FindPinReference(string pin)
+        {
+            for (int i = 0; i < Netlist.Nets.Count; i++)
+            {
+                List<PinReference> pins = Netlist.Nets[i].Pins;
+                for (int j = 0; j < pins.Count; j++)
+                {
+                    if (pins[j].At == pin)
+                        return pins[j];
+                }
+            }
+            return null;
+        }
+
+        private static bool IsOpenCollector(LineDrive? d) => d == LineDrive.OpenCollector || d == LineDrive.OpenCollectorHighVoltage;
 
         private static string? Optional(string text) => text.Trim().Length == 0 ? null : text.Trim();
 

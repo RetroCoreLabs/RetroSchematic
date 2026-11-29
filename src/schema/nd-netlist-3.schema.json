@@ -971,6 +971,23 @@
               }
             }
           },
+          "place": {
+            "type": "object",
+            "description": "Where the gate is drawn on its own, moved by hand away from its chip's frame: the top left of the symbol in mm from the drawing's top left. Drawing only.",
+            "required": [
+              "x",
+              "y"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "x": {
+                "type": "number"
+              },
+              "y": {
+                "type": "number"
+              }
+            }
+          },
           "confidence": {
             "$ref": "#/$defs/confidence"
           },

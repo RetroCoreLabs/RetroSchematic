@@ -911,6 +911,13 @@ namespace RetroSchematic.Model
         public Point? Position { get; set; }
 
         /// <summary>
+        /// Where the gate is drawn on its own, moved by hand away from its chip's frame: the top
+        /// left of its symbol in mm from the drawing's top left, or null when it is drawn inside
+        /// the frame. Drawing only. A chip keeps at least one gate in its frame.
+        /// </summary>
+        public Point? Place { get; set; }
+
+        /// <summary>
         /// How sure.
         /// </summary>
         public Confidence Confidence { get; set; }

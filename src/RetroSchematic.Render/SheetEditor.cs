@@ -303,6 +303,62 @@ namespace RetroSchematic.Render
         }
 
         /// <summary>
+        /// Moves one gate of a chip to a place of its own, away from the chip's frame (the gate's
+        /// <c>place</c>), or back into the frame. Only the drawing changes; fixed wires and label
+        /// places on the gate's pins follow it. One undo step.
+        /// </summary>
+        /// <param name="id">
+        /// The gate, such as 13D/6.
+        /// </param>
+        /// <param name="xMm">
+        /// New left edge of the gate symbol in millimetres, or null to put it back in the frame.
+        /// </param>
+        /// <param name="yMm">
+        /// New top edge in millimetres (not used when <paramref name="xMm"/> is null).
+        /// </param>
+        /// <exception cref="SheetEditException">
+        /// Read-only, no such gate, or it is the chip's last gate in its frame (a chip keeps one
+        /// there; move the chip instead).
+        /// </exception>
+        public void MoveGate(string id, double? xMm, double yMm)
+        {
+            CheckWritable();
+            Gate gate = FindGate(id) ?? throw new SheetEditException("There is no gate " + id + " on this level.");
+            if (xMm != null && gate.Place == null)
+            {
+                bool another = false;
+                for (int i = 0; i < Netlist.Gates.Count && !another; i++)
+                {
+                    Gate g = Netlist.Gates[i];
+                    another = g != gate && g.Part == gate.Part && g.Place == null;
+                }
+                if (!another)
+                    throw new SheetEditException(id + " is the last gate in the frame of " + gate.Part + "; a chip keeps one gate in its frame, so move the chip instead.");
+            }
+            if (xMm == null && gate.Place == null)
+                return;
+            if (xMm != null && gate.Place != null && gate.Place.X == xMm.Value && gate.Place.Y == yMm)
+                return;
+            LayoutOptions options = LayoutFor(gate.Part);
+            SchematicDrawing now = SheetLayout.Build(Netlist, SymbolStyle.NorskData, options);
+            Snapshot();
+            gate = FindGate(id)!;
+            gate.Place = xMm == null ? null : new Point { X = xMm.Value, Y = yMm };
+            FollowWires(now, options);
+            Done();
+        }
+
+        private Gate? FindGate(string id)
+        {
+            for (int i = 0; i < Netlist.Gates.Count; i++)
+            {
+                if (Netlist.Gates[i].Id == id)
+                    return Netlist.Gates[i];
+            }
+            return null;
+        }
+
+        /// <summary>
         /// Moves a chip of a block by a distance, as a drag on the whole-card plane does. The
         /// chip's stored position is the same one its block's own page uses (one shared set of
         /// positions), so the move shows on both. Allowed in edit mode and while

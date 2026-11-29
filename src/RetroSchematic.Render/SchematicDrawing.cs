@@ -539,6 +539,12 @@ namespace RetroSchematic.Render
         public Dictionary<string, PartFrame> Frames { get; } = new(StringComparer.Ordinal);
 
         /// <summary>
+        /// The box of each drawn gate symbol, by gate id (13D/6): inside its chip's frame, or on
+        /// its own where it was moved by hand (<see cref="RetroSchematic.Model.Gate.Place"/>).
+        /// </summary>
+        public Dictionary<string, PartFrame> GateFrames { get; } = new(StringComparer.Ordinal);
+
+        /// <summary>
         /// The box of each block instance, by instance name.
         /// </summary>
         public Dictionary<string, PartFrame> InstanceFrames { get; } = new(StringComparer.Ordinal);

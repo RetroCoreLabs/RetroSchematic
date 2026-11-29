@@ -81,6 +81,12 @@ namespace RetroSchematic.Render
         /// (square corners), a click on another pin of the signal or on its wire finishes it.
         /// </summary>
         HandWire,
+
+        /// <summary>
+        /// Dragging one gate of a chip to a place of its own (Alt and drag a gate in the frame, or
+        /// drag a gate already on its own).
+        /// </summary>
+        MoveGate,
     }
 
     /// <summary>
@@ -255,7 +261,25 @@ namespace RetroSchematic.Render
         /// <param name="ctrl">
         /// True when Ctrl is held.
         /// </param>
-        public void PointerDown(double x, double y, bool ctrl)
+        public void PointerDown(double x, double y, bool ctrl) => PointerDown(x, y, ctrl, false);
+
+        /// <summary>
+        /// The mouse button went down at a point, with Ctrl and Alt as held. With Alt, a press on
+        /// a gate of a chip drags that gate alone to a place of its own.
+        /// </summary>
+        /// <param name="x">
+        /// X in drawing units.
+        /// </param>
+        /// <param name="y">
+        /// Y in drawing units.
+        /// </param>
+        /// <param name="ctrl">
+        /// True when Ctrl is held.
+        /// </param>
+        /// <param name="alt">
+        /// True when Alt is held.
+        /// </param>
+        public void PointerDown(double x, double y, bool ctrl, bool alt)
         {
             Message = "";
             if (BusPathFor != null)
@@ -374,6 +398,12 @@ namespace RetroSchematic.Render
                 if (_session.Drawing.Pins.TryGetValue(_from, out DrawPoint p))
                     Start = p;
                 Gesture = EditGesture.Wire;
+            }
+            else if (hit.StartsWith("gate:", StringComparison.Ordinal) && (alt || IsApart(hit.Substring(5))))
+            {
+                // one gate alone: Alt and drag in the frame, or a gate already on its own
+                _from = hit.Substring(5);
+                Gesture = EditGesture.MoveGate;
             }
             else if (hit.StartsWith("part:", StringComparison.Ordinal) || hit.StartsWith("gate:", StringComparison.Ordinal))
             {
@@ -510,6 +540,17 @@ namespace RetroSchematic.Render
                     RetroSchematic.Model.Net? joined = _session.Editor.NetOf(_from);
                     _session.Select("net:" + (joined == null ? net : SheetLayout.NetKey(joined)));
                     Message = "Connected " + _from + " to " + to + " on " + net + ".";
+                });
+            }
+            else if (g == EditGesture.MoveGate)
+            {
+                double gdx = x - Start.X, gdy = y - Start.Y;
+                if ((Math.Abs(gdx) < MoveThreshold && Math.Abs(gdy) < MoveThreshold) || !_session.Drawing.GateFrames.TryGetValue(_from, out PartFrame gf))
+                    return;
+                Try(() =>
+                {
+                    _session.Editor.MoveGate(_from, SheetLayout.XToMm(_session.Drawing, gf.X + gdx), SheetLayout.ToMm(gf.Y + gdy));
+                    Message = "Moved gate " + _from + " to a place of its own.";
                 });
             }
             else if (g == EditGesture.Move)
@@ -653,6 +694,17 @@ namespace RetroSchematic.Render
                 return 0;
             double across = WireStretch.IsLevel(wire, _wireBranch, _wirePiece) ? y - Start.Y : x - Start.X;
             return Math.Round(across / SheetLayout.UnitsPerMm, MidpointRounding.AwayFromZero);
+        }
+
+        // true when the gate is drawn on its own, away from its chip's frame
+        private bool IsApart(string id)
+        {
+            for (int i = 0; i < _session.Editor.Netlist.Gates.Count; i++)
+            {
+                if (_session.Editor.Netlist.Gates[i].Id == id)
+                    return _session.Editor.Netlist.Gates[i].Place != null;
+            }
+            return false;
         }
 
         private static string PartOf(string owner)

@@ -476,6 +476,18 @@ namespace RetroSchematic.Model
                 if (!parts.Contains(gate.Part))
                     throw new NetlistException($"Gate {gate.Id} is in part {gate.Part}, which is not in the parts list.");
             }
+            // a gate drawn on its own (place): its chip keeps at least one gate in its frame, so
+            // the chip still has a frame to stand in and to be moved by
+            for (int i = 0; i < gateList.Count; i++)
+            {
+                if (gateList[i].Place == null)
+                    continue;
+                bool kept = false;
+                for (int k = 0; k < gateList.Count && !kept; k++)
+                    kept = gateList[k].Part == gateList[i].Part && gateList[k].Place == null;
+                if (!kept)
+                    throw new NetlistException($"Every gate of part {gateList[i].Part} has a place of its own; a chip keeps at least one gate in its frame.");
+            }
 
             Dictionary<string, string> pinOwner = new(StringComparer.Ordinal);
             for (int i = 0; i < netList.Count; i++)

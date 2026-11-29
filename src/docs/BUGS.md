@@ -812,3 +812,15 @@ drawing says why. Tests: `BlockTests.MakeBlock_KeepsTheOutsidePart_AndJoinsThePo
 stored path. When no branch joins only outside pins (the first branch crossed the edge) the
 outside part is still routed again, and the note says so. An inside part whose branches meet
 only through the outside part is dropped, with its own note.
+
+## B34 - A gate on its own is not counted when chips and connector boxes are placed (opened 2026-11-29)
+
+**What happens.** A gate moved away from its chip (`gates[].place`) is drawn at its stored place
+after the chips and connector boxes are placed. The placing step does not know it is there: a
+chip laid out by the board grid (no `position` of its own) can land on top of it, and a
+connector box is lined up only with the pins inside chip frames, not with the gate's pins. The
+wires route round it, since its symbol is drawn before routing.
+
+**What a fix needs.** The gate's box taken into the "pushed down past anything it would cover"
+check in `SheetLayout.Place` and its pins into the connector lining up
+(`SheetLayout.Connectors`). Not done.
