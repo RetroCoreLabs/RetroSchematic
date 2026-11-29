@@ -183,6 +183,19 @@ namespace RetroSchematic.Model
         public string Source { get; init; } = "";
 
         /// <summary>
+        /// The retrigger lockout in ns per pF of the timing capacitor (the file's
+        /// <c>retriggerLockout.nsPerPf</c>): a retrigger that starts sooner than this times Cext after
+        /// the trigger that started the pulse is ignored (74123: 0.22, SN54122 datasheet page 2).
+        /// Null when the file gives none.
+        /// </summary>
+        public double? RetriggerLockoutNsPerPf { get; set; }
+
+        /// <summary>
+        /// Where the retrigger lockout is printed.
+        /// </summary>
+        public string RetriggerLockoutSource { get; set; } = "";
+
+        /// <summary>
         /// Points of K read from a datasheet graph (the file's <c>kGraph</c>), used where the
         /// formula does not hold (at or below <see cref="MinCextPf"/>): capacitor in pF and K, sorted
         /// by capacitor. Empty when the file has none.
@@ -781,6 +794,11 @@ namespace RetroSchematic.Model
                 Source = Str(p, "source"),
             };
             StrList(p, "cPins", f.CPins);
+            if (p.TryGetProperty("retriggerLockout", out JsonElement lockout) && lockout.ValueKind == JsonValueKind.Object)
+            {
+                f.RetriggerLockoutNsPerPf = Num(lockout, "nsPerPf");
+                f.RetriggerLockoutSource = Str(lockout, "source");
+            }
             if (p.TryGetProperty("kGraph", out JsonElement g) && g.ValueKind == JsonValueKind.Object)
             {
                 f.KGraphSource = Str(g, "source");

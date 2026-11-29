@@ -269,7 +269,8 @@ namespace RetroSchematic.Model
         /// The other names a drawing's type is looked up under when no file has the exact name, in
         /// the order they are tried: the part before a slash (VP12/12 -> VP12), then each of those
         /// without a maker's prefix (<see cref="MakerPrefixes"/>), without a package suffix
-        /// (<see cref="PackageSuffixes"/>), and without both.
+        /// (<see cref="PackageSuffixes"/>), and without both. Each of those is also tried with its
+        /// dashes taken out (DC10-35T -> DC1035T), after the forms with the dashes.
         /// </summary>
         /// <param name="type">
         /// The type as the drawing writes it.
@@ -283,6 +284,17 @@ namespace RetroSchematic.Model
             int slash = type.IndexOf('/');
             if (slash > 0)
                 bases.Add(type.Substring(0, slash));
+            // a delay line's maker writes a dash (DC10-35T) that the file name leaves out (DC1035T)
+            int baseCount = bases.Count;
+            for (int b = 0; b < baseCount; b++)
+            {
+                if (bases[b].IndexOf('-') >= 0)
+                {
+                    string noDash = bases[b].Replace("-", "");
+                    if (!bases.Contains(noDash))
+                        bases.Add(noDash);
+                }
+            }
             List<string> result = new();
             for (int b = 0; b < bases.Count; b++)
             {

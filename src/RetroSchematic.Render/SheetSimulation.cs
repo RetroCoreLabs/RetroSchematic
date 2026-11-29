@@ -220,7 +220,7 @@ namespace RetroSchematic.Render
         public string TimeText() => LogicSim.TimeText(Sim.NowPs);
 
         /// <summary>
-        /// One line for the status bar: time, signals at X, conflicts so far.
+        /// One line for the status bar: time, signals at X, conflicts and timing faults so far.
         /// </summary>
         /// <returns>
         /// The line.
@@ -235,7 +235,8 @@ namespace RetroSchematic.Render
             }
             return "Simulating: " + TimeText() + ", " + unknown.ToString(CultureInfo.InvariantCulture) + " of "
                 + _values.Count.ToString(CultureInfo.InvariantCulture) + " signals X, "
-                + Sim.Conflicts.Count.ToString(CultureInfo.InvariantCulture) + " conflicts so far.";
+                + Sim.Conflicts.Count.ToString(CultureInfo.InvariantCulture) + " conflicts, "
+                + Sim.TimingFaults.Count.ToString(CultureInfo.InvariantCulture) + " timing faults so far.";
         }
 
         private string SimKeyOf(string sessionKey)

@@ -32,6 +32,7 @@ namespace RetroSchematic.Model
     /// - <c>read GROUP</c> and <c>expect GROUP = NUMBER</c>: a group as a number, X and Z bits named
     /// - <c>iox write ADDRESS VALUE</c>, <c>iox read ADDRESS [wda=VALUE]</c>: the cycle the bus catalogue writes down
     /// - <c>await SIGNAL active|inactive max TIME</c>: runs until a bus signal is at that level; fails at TIME
+    /// - <c>expect no timing faults</c>: fails when the run so far broke a setup, hold or pulse-width limit
     /// A target with spaces goes in double quotes; CONNECTOR.SIGNAL (P.BFQ1) is that connector's
     /// pin of the signal. Once a bus is named, a bus signal name (IOXE, BIOXE) is its backplane pin.
     /// </para>
@@ -97,6 +98,8 @@ namespace RetroSchematic.Model
                 st.Sb.Append('\n');
             }
             st.Result.Steps = st.Sb.ToString();
+            for (int i = 0; i < sim.TimingFaults.Count; i++)
+                st.Result.TimingFaults.Add(sim.TimingFaults[i]);
             st.Result.Timing = Timing(sim, st.Watch, st.StartChange);
             st.Result.Vcd = Vcd(sim, st.Watch, st.Start, st.WatchTime, st.StartChange);
             return st.Result;
@@ -227,6 +230,25 @@ namespace RetroSchematic.Model
                 }
                 case "expect":
                 {
+                    if (w.Length == 4 && w[1].ToLowerInvariant() == "no" && w[2].ToLowerInvariant() == "timing" && w[3].ToLowerInvariant() == "faults")
+                    {
+                        // what was set just before happens now
+                        sim.RunFor(0);
+                        if (sim.Mode == SimMode.LogicOnly)
+                            throw new ArgumentException("timing limits are lengths of time; logic-only mode does not check them (use mode delays).");
+                        if (sim.TimingFaults.Count == 0)
+                        {
+                            sb.Append("ok, no timing faults");
+                            break;
+                        }
+                        StringBuilder all = new();
+                        for (int i = 0; i < sim.TimingFaults.Count; i++)
+                            all.Append('\n').Append(sim.TimingFaults[i].ToString());
+                        string fail = "FAILED: " + sim.TimingFaults.Count.ToString(CultureInfo.InvariantCulture) + " timing fault(s) at " + LogicSim.TimeText(sim.NowPs) + all;
+                        st.Result.Failures.Add(fail);
+                        sb.Append(fail);
+                        break;
+                    }
                     Need(w, 3, where);
                     if (IsGroupStep(st, w, out string group, out string valueText))
                     {

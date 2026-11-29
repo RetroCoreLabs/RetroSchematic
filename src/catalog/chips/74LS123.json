@@ -269,7 +269,7 @@
           "active": "low"
         },
         "retriggerable": true,
-        "pulseFormula": {
+        "pulseFormula": {"retriggerLockout": {"nsPerPf": 0.22, "source": "TI SN54122 (SDLS043) page 2, note to Figure 1: retrigger pulses starting before 0.22 Cext (in picofarads) nanoseconds after the initial trigger pulse will be ignored and the output duration will remain unchanged"}, 
           "k": 0.33,
           "addOhm": 0,
           "rPin": "1Rext/Cext",
@@ -337,7 +337,7 @@
           "active": "low"
         },
         "retriggerable": true,
-        "pulseFormula": {
+        "pulseFormula": {"retriggerLockout": {"nsPerPf": 0.22, "source": "TI SN54122 (SDLS043) page 2, note to Figure 1: retrigger pulses starting before 0.22 Cext (in picofarads) nanoseconds after the initial trigger pulse will be ignored and the output duration will remain unchanged"}, 
           "k": 0.33,
           "addOhm": 0,
           "rPin": "2Rext/Cext",

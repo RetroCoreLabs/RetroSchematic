@@ -345,6 +345,9 @@ namespace RetroSchematic.Model
                 StoredBits(ci, c);
             for (int i = 0; i < c.Outs.Length; i++)
                 Output(c, c.Outs[i]);
+            // setup, hold and pulse widths are lengths of time: not checked in logic-only mode
+            if (c.Limits.Length > 0 && c.Started && Mode == SimMode.Delays)
+                CheckLimits(c);
             for (int p = 0; p < pc; p++)
                 c.PrevPins[p] = c.Slots[p];
             c.Started = true;
@@ -445,10 +448,15 @@ namespace RetroSchematic.Model
                 bit.Gen++;
                 return old == 0 ? (byte)0 : (byte)2;
             }
+            // a retrigger within the lockout after the trigger that started the pulse is ignored
+            // and the pulse keeps its length (SN54122 datasheet page 2, note to Figure 1)
+            bool locked = old == 1 && bit.LockoutPs > 0 && bit.TriggerPs >= 0 && NowPs - bit.TriggerPs < bit.LockoutPs;
             if (fires == 1)
             {
-                if (old == 1 && !bit.Retrigger)
+                if (old == 1 && (!bit.Retrigger || locked))
                     return 1;
+                if (old != 1)
+                    bit.TriggerPs = NowPs;
                 bit.Gen++;
                 if (bit.PulsePs < 0)
                     return 2;
@@ -457,7 +465,7 @@ namespace RetroSchematic.Model
             }
             if (fires == 2)
             {
-                if (old == 1 && !bit.Retrigger)
+                if (old == 1 && (!bit.Retrigger || locked))
                     return 1;
                 bit.Gen++;
                 return 2;

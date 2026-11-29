@@ -70,6 +70,7 @@ namespace RetroSchematic.Model
                 else if (File.Exists(file))
                 {
                     c.Arcs = ChipTimingReader.Read(file, info.Revision);
+                    ReadLimits(c, info, file);
                     c.ArcPaths = new List<TimingPath>[c.Arcs.Count];
                     for (int a = 0; a < c.Arcs.Count; a++)
                     {
@@ -365,6 +366,13 @@ namespace RetroSchematic.Model
                 }
                 double seconds = factor * cap * (r + pf.AddOhm);
                 bit.PulsePs = Math.Max(1, (long)Math.Round(seconds * 1e12));
+                if (bit.Retrigger && pf.RetriggerLockoutNsPerPf != null)
+                {
+                    // ns per pF times Cext in pF, in picoseconds
+                    bit.LockoutPs = (long)Math.Round(pf.RetriggerLockoutNsPerPf.Value * cap * 1e12 * 1000);
+                    _notes.Add(string.Create(CultureInfo.InvariantCulture,
+                        $"{who}: a retrigger sooner than {bit.LockoutPs / 1000.0:0.###} ns = {pf.RetriggerLockoutNsPerPf.Value} x {cRef} {cap * 1e12:0.###} pF after the trigger that started the pulse is ignored ({pf.RetriggerLockoutSource})"));
+                }
                 _notes.Add(string.Create(CultureInfo.InvariantCulture,
                     $"{who}: pulse {seconds * 1e9:0.###} ns = {factor:0.####} x {cRef} {cap * 1e12:0.###} pF x ({rRef} {r:0.###} ohm + {pf.AddOhm} ohm) ({(fromGraph ? "K read from graph: " + pf.KGraphSource : pf.Source)})."));
             }

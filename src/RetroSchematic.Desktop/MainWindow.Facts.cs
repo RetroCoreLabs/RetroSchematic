@@ -15,8 +15,8 @@ namespace RetroSchematic.Desktop
 {
     /// <summary>
     /// Editing a signal's and a part's facts from the Details panel in edit mode: a signal's name,
-    /// subscript (active level), drive and pull-up; a part's confidence and the confidence of one
-    /// of its pins. Every change is one call into <see cref="SheetEditor"/> (one undo step), and a
+    /// subscript (active level), drive and pull-up; a part's confidence and note, and the
+    /// confidence and note of one of its pins. Every change is one call into <see cref="SheetEditor"/> (one undo step), and a
     /// change the file rules refuse shows the reason in the status bar.
     /// </summary>
     public partial class MainWindow
@@ -31,6 +31,7 @@ namespace RetroSchematic.Desktop
         private string _editedPart = "";
         private readonly List<string> _editedPartPins = new();
         private List<Confidence> _editedPinConfidences = new();
+        private readonly List<string> _editedPinNotes = new();
 
         /// <summary>
         /// The signal facts editor: name, subscript, drive, pull-up (for the tests).
@@ -38,7 +39,8 @@ namespace RetroSchematic.Desktop
         public SignalFactsFields SignalFacts { get; } = new();
 
         /// <summary>
-        /// The part editor: the part's confidence, and a pin and its confidence (for the tests).
+        /// The part editor: the part's confidence and note, and a pin with its confidence and note
+        /// (for the tests).
         /// </summary>
         public PartFactsFields PartFacts { get; } = new();
 
@@ -103,7 +105,8 @@ namespace RetroSchematic.Desktop
         }
 
         /// <summary>
-        /// Saves the part editor's part confidence into the picked part (one undo step).
+        /// Saves the part editor's part confidence and note into the picked part (one undo step;
+        /// an empty note removes it).
         /// </summary>
         /// <returns>
         /// True when taken; false when refused (the status bar says why).
@@ -114,7 +117,7 @@ namespace RetroSchematic.Desktop
                 return false;
             try
             {
-                _session.Editor.SetPartInfo(_editedPart, null, null, (Confidence)Math.Max(0, PartFacts.Confidence.SelectedIndex), null);
+                _session.Editor.SetPartInfo(_editedPart, null, null, (Confidence)Math.Max(0, PartFacts.Confidence.SelectedIndex), PartFacts.Note.Text ?? "");
                 StatusText.Text = "Saved part " + _editedPart + ".";
                 return true;
             }
@@ -130,7 +133,8 @@ namespace RetroSchematic.Desktop
         }
 
         /// <summary>
-        /// Saves the part editor's pin confidence into the pin picked in it (one undo step).
+        /// Saves the part editor's pin confidence and pin note into the pin picked in it (one undo
+        /// step; an empty note removes it).
         /// </summary>
         /// <returns>
         /// True when taken; false when refused (the status bar says why).
@@ -142,7 +146,7 @@ namespace RetroSchematic.Desktop
             string pin = _editedPartPins[PartFacts.Pin.SelectedIndex];
             try
             {
-                _session.Editor.SetPinConfidence(pin, (Confidence)Math.Max(0, PartFacts.PinConfidence.SelectedIndex), null);
+                _session.Editor.SetPinConfidence(pin, (Confidence)Math.Max(0, PartFacts.PinConfidence.SelectedIndex), PartFacts.PinNote.Text ?? "");
                 StatusText.Text = "Saved pin " + pin + ".";
                 return true;
             }
@@ -187,6 +191,7 @@ namespace RetroSchematic.Desktop
         {
             PartEditPanel.Children.Clear();
             _editedPartPins.Clear();
+            _editedPinNotes.Clear();
             string reference = owner.StartsWith("part:", StringComparison.Ordinal) ? owner.Substring(5) : "";
             Part? p = _session == null || _session.Editor.ReadOnly || reference.Length == 0 ? null : _session.Editor.FindPart(reference);
             PartEditPanel.IsVisible = p != null;
@@ -196,6 +201,8 @@ namespace RetroSchematic.Desktop
             PartEditPanel.Children.Add(new TextBlock { Text = "Edit part " + reference, Classes = { "fluent-text-header" } });
             PartFacts.Confidence.SelectedIndex = (int)p.Confidence;
             PartEditPanel.Children.Add(Relabelled("How sure", PartFacts.Confidence));
+            PartFacts.Note.Text = p.Note ?? "";
+            PartEditPanel.Children.Add(Relabelled("Note", PartFacts.Note));
             Button savePart = new() { Content = "Save part" };
             savePart.Classes.Add("fluent-button");
             savePart.Click += (s, e) => SavePartConfidence();
@@ -216,6 +223,7 @@ namespace RetroSchematic.Desktop
                         _editedPartPins.Add(r.At);
                         texts.Add(r.At + "  " + nets[i].Name);
                         confs.Add(r.Confidence);
+                        _editedPinNotes.Add(r.Note ?? "");
                     }
                 }
             }
@@ -225,10 +233,12 @@ namespace RetroSchematic.Desktop
             PartFacts.Pin.SelectionChanged -= OnFactsPinPicked;
             PartFacts.Pin.SelectedIndex = 0;
             PartFacts.PinConfidence.SelectedIndex = (int)confs[0];
+            PartFacts.PinNote.Text = _editedPinNotes[0];
             _editedPinConfidences = confs;
             PartFacts.Pin.SelectionChanged += OnFactsPinPicked;
             PartEditPanel.Children.Add(Relabelled("Pin", PartFacts.Pin));
             PartEditPanel.Children.Add(Relabelled("How sure", PartFacts.PinConfidence));
+            PartEditPanel.Children.Add(Relabelled("Pin note", PartFacts.PinNote));
             Button savePin = new() { Content = "Save pin" };
             savePin.Classes.Add("fluent-button");
             savePin.Click += (s, e) => SavePinConfidence();
@@ -239,7 +249,10 @@ namespace RetroSchematic.Desktop
         {
             int i = PartFacts.Pin.SelectedIndex;
             if (i >= 0 && i < _editedPinConfidences.Count)
+            {
                 PartFacts.PinConfidence.SelectedIndex = (int)_editedPinConfidences[i];
+                PartFacts.PinNote.Text = _editedPinNotes[i];
+            }
         }
 
         // the editor's fields are kept between picks, so one is taken out of the row it was in
@@ -309,6 +322,16 @@ namespace RetroSchematic.Desktop
             /// How sure the picked pin's reading is.
             /// </summary>
             public ComboBox PinConfidence { get; } = Combo(s_confidences, "How sure the pin's reading is");
+
+            /// <summary>
+            /// The part's note (free text; empty removes it).
+            /// </summary>
+            public TextBox Note { get; } = Box(null, "note on the part");
+
+            /// <summary>
+            /// The picked pin's note (free text; empty removes it).
+            /// </summary>
+            public TextBox PinNote { get; } = Box(null, "note on the pin");
         }
     }
 }

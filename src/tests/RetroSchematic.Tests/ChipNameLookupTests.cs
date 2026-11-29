@@ -26,6 +26,7 @@ namespace RetroSchematic.Tests
         [TestCase("DM8160", "8160")]
         [TestCase("N8T26", null)]
         [TestCase("SN74LS74AN", "74LS74")]
+        [TestCase("DC10-35T", "DC1035T")]
         public void ATypeWithAPrefixSuffixOrSlash_FindsTheFile(string type, string? file)
         {
             ChipInfo? chip = new ChipCatalog(CatalogFolder).Get(type);
@@ -61,6 +62,7 @@ namespace RetroSchematic.Tests
             Assert.That(forms, Is.EqualTo(new List<string> { "74LS00N", "SN74LS00", "74LS00" }));
             Assert.That(ChipCatalog.NameForms("VP12/12"), Is.EqualTo(new List<string> { "VP12" }));
             Assert.That(ChipCatalog.NameForms("7400"), Is.Empty);
+            Assert.That(ChipCatalog.NameForms("DC10-35T"), Is.EqualTo(new List<string> { "DC1035T" }));
         }
     }
 }

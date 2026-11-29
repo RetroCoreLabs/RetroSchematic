@@ -4,6 +4,7 @@
 // RetroCore Labs — https://github.com/RetroCoreLabs
 //
 
+using System.Collections.Generic;
 using System.IO;
 using Avalonia.Controls;
 using Avalonia.Headless;
@@ -210,6 +211,53 @@ namespace RetroSchematic.Desktop.Tests
             w.SetEditMode(false);
             Assert.That(w.PartEditor.IsVisible, Is.False);
             w.Close();
+        }
+
+        [AvaloniaTest]
+        public void InEditMode_APartsAndAPinsNoteAreSet_OneUndoStepEach()
+        {
+            MainWindow w = Open();
+            w.SetEditMode(true);
+            w.PickFromList("part:13E");
+            string? before = w.Session!.Editor.FindPart("13E")!.Note;
+            Assert.That(w.PartFacts.Note.Text ?? "", Is.EqualTo(before ?? ""), "the box shows the part's note");
+            w.PartFacts.Note.Text = "checked against the photo";
+            Assert.That(w.SavePartConfidence(), Is.True);
+            Assert.That(w.Session.Editor.FindPart("13E")!.Note, Is.EqualTo("checked against the photo"));
+
+            w.PickFromList("part:13E");
+            int at = -1;
+            for (int i = 0; i < w.PartFacts.Pin.ItemCount; i++)
+            {
+                if (((string)w.PartFacts.Pin.Items[i]!).StartsWith("13E.4 ", System.StringComparison.Ordinal))
+                    at = i;
+            }
+            Assert.That(at, Is.GreaterThanOrEqualTo(0), "pin 13E.4 is in the list");
+            w.PartFacts.Pin.SelectedIndex = at;
+            w.PartFacts.PinNote.Text = "trace hidden under the chip";
+            Assert.That(w.SavePinConfidence(), Is.True);
+            Assert.That(PinNote(w, "13E.4"), Is.EqualTo("trace hidden under the chip"));
+
+            w.Session.Editor.Undo();
+            Assert.That(PinNote(w, "13E.4"), Is.Null, "the pin note is its own undo step");
+            Assert.That(w.Session.Editor.FindPart("13E")!.Note, Is.EqualTo("checked against the photo"));
+            w.Session.Editor.Undo();
+            Assert.That(w.Session.Editor.FindPart("13E")!.Note, Is.EqualTo(before), "the part note is its own undo step");
+            w.Close();
+        }
+
+        private static string? PinNote(MainWindow w, string pin)
+        {
+            List<Net> nets = w.Session!.Editor.Netlist.Nets;
+            for (int i = 0; i < nets.Count; i++)
+            {
+                for (int j = 0; j < nets[i].Pins.Count; j++)
+                {
+                    if (nets[i].Pins[j].At == pin)
+                        return nets[i].Pins[j].Note;
+                }
+            }
+            return "no such pin";
         }
 
         private static MainWindow Open()

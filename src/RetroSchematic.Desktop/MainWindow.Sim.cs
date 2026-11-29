@@ -107,6 +107,9 @@ namespace RetroSchematic.Desktop
                 string head = _simulation!.Sim.Bus == null || _simulation.Sim.Bus.Machine != bus ? "bus " + (bus == MachineBus.Nd100 ? "nd-100" : "nord-10") + "\n" : "";
                 SimScriptResult r = _simulation.RunSteps(head + script);
                 said = r.Steps + (r.Failures.Count > 0 ? "FAILED:\n" + string.Join("\n", r.Failures) : "");
+                // every limit broken so far is shown in the panel too, not only counted
+                for (int i = 0; i < _simulation.Sim.TimingFaults.Count; i++)
+                    said += "\n" + _simulation.Sim.TimingFaults[i].ToString();
             }
             catch (ArgumentException e)
             {

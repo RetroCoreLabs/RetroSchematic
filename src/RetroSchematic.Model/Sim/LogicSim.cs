@@ -40,7 +40,7 @@ namespace RetroSchematic.Model
             "Model: values 0, 1, X (not known), Z (not driven). "
             + "Delays: the chip file's typical delay for the input that changed and the output edge (maximum when no typical is printed); 1 ns unit delay where no entry matches (named in the notes). "
             + "An output that changes again before its delay is up takes only the newest value (inertial). "
-            + "Setup and hold times are not checked. "
+            + "Setup, hold and pulse-width limits of the chip files (timingLimits) are checked in delay mode and each one broken is reported; a change to or from X is not measured. "
             + "Part with no chip file, no behaviour, a memory (contents not known) or an analog condition: X, named. "
             + "A pin whose connection is open, an input that floats (Z), a resistor between two logic lines, a diode: X. "
             + "Pull-up resistor (to a high supply) makes a let-go line 1; open-collector lines are wired AND. "
@@ -178,6 +178,9 @@ namespace RetroSchematic.Model
             _notes.Clear();
             _conflicts.Clear();
             _changes.Clear();
+            _timingFaults.Clear();
+            _limitsNotChecked.Clear();
+            _limitsListed.Clear();
             _queue.Clear();
             NowPs = 0;
             if (Mode == SimMode.LogicOnly)

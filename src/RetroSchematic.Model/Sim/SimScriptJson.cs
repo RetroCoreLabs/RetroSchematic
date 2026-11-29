@@ -78,6 +78,26 @@ namespace RetroSchematic.Model
                 for (int i = 0; i < sim.Conflicts.Count; i++)
                     j.WriteStringValue(sim.Conflicts[i].ToString());
                 j.WriteEndArray();
+                j.WriteStartArray("timingFaults");
+                for (int i = 0; i < sim.TimingFaults.Count; i++)
+                {
+                    SimTimingFault f = sim.TimingFaults[i];
+                    j.WriteStartObject();
+                    j.WriteNumber("timePs", f.TimePs);
+                    j.WriteString("chip", f.Chip);
+                    j.WriteString("type", f.Type);
+                    j.WriteString("pin", f.Pin);
+                    j.WriteString("what", f.What);
+                    j.WriteNumber("limitNs", f.LimitNs);
+                    j.WriteNumber("measuredPs", f.MeasuredPs);
+                    j.WriteString("text", f.ToString());
+                    j.WriteEndObject();
+                }
+                j.WriteEndArray();
+                j.WriteStartArray("timingLimitsNotChecked");
+                for (int i = 0; i < sim.TimingLimitsNotChecked.Count; i++)
+                    j.WriteStringValue(sim.TimingLimitsNotChecked[i]);
+                j.WriteEndArray();
                 j.WriteStartArray("notes");
                 for (int i = 0; i < sim.Notes.Count; i++)
                     j.WriteStringValue(sim.Notes[i]);

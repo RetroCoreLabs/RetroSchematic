@@ -25,6 +25,11 @@ namespace RetroSchematic.Model
         public List<string> Failures { get; } = new();
 
         /// <summary>
+        /// Every setup, hold and pulse-width limit the run broke (time, chip, pin, limit, measured).
+        /// </summary>
+        public List<SimTimingFault> TimingFaults { get; } = new();
+
+        /// <summary>
         /// Each step with its line, time and what it did.
         /// </summary>
         public List<SimStepResult> StepResults { get; } = new();

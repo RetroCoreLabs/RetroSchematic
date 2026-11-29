@@ -116,69 +116,27 @@ NOR, NOT, AND, OR and XOR are drawn in both styles from one pin table, checked b
   figures); the 74118 file has no electrical figures yet (book page 7-100 not entered);
 - parts on sheet 2A50 with no catalogue entry: 7451 (only inside the 7450 entry); COM 2601 has
   a chip file but no runnable behaviour (its datasheet leaves gaps);
-- the candidates folder and process for symbols found on drawings but not in the manual.
-
-### Layout
-
-```
-src/catalog/
-  chips/7402.json          what the chip is: pins (in/out/power, open collector, three-state),
-                           gates with a formula per output, stored state, delays, datasheet source
-  symbols/nd1976/NOR.json  how ND draws it: text description for an AI, the marks that tell it
-                           from look-alikes, manual page, chips it is used for, the pin check rule
-  symbols/nd1976/NOR.svg
-  symbols/nd1976/NOR.png   cut-out from the manual page
-  symbols/modern/NOR.json, NOR.svg
-  symbols/pins/NOR.json    the one shared pin table both SVGs are tested against
-  candidates/              symbols found on drawings but not in the manual, waiting for review
-src/docs/SYMBOL-CATALOG.md the process document
-```
-
-Chip and symbol are separate files because one chip can be drawn with several symbols (a 7400
-as NAND, or as OR with inverted inputs). Every fact carries where it came from.
-
-A symbol not in the manual: the reader writes a candidate (cut-out, description, position code,
-pin numbers, chip type, its guess marked as a guess), proves it by pin numbers against the
-datasheet and the chip count against the parts list, and it moves into `symbols/` only when
-approved. Until then every use of it in a netlist is `inferred`, never `read`.
-
-Work split for building it: one worker per group of manual pages (symbol files and cut-outs),
-one per chip family (chip files from datasheets), one for the SVGs and the pin-table test, and a
-final check that compares the symbol files against the manual pages without seeing the others'
-reasoning - about 6-8 workers.
+- the candidates folder (`catalog/candidates/`) and its process. A symbol not in the manual: the
+  reader writes a candidate (cut-out, description, position code, pin numbers, chip type, its
+  guess marked as a guess), proves it by pin numbers against the datasheet and the chip count
+  against the parts list, and it moves into `symbols/` only when approved. Until then every use
+  of it in a netlist is `inferred`, never `read`.
 
 ## 1b. Signal names and layout
 
-- Every net has a name: the printed one, or an automatic one from the driving output
-  (`N_11D_1`), with a field saying which. Automatic names do not change when a chip is moved.
-- The driving output and the line type (normal, open-collector shared, three-state bus) are marked.
-- Layout: chip positions, gates on their own, fixed wire paths and label places are saved
-  (`parts[].position`, `gates[].place`, `layout.wires`, `layout.labels`), in one or several named
-  layouts; edits of the connections are made in every layout (docs/BUGS.md B35). Still missing:
-  - keeping the layout as on the scan. The scan can be shown behind the drawing (View menu), but
-    the sheet stores no corners or scale for its pages, so it is only fitted to the drawing's
-    frame and does not line up with the chips.
+- Automatic net names: unnamed nets on the sheets carry names like `N_11D_1` that the reader
+  wrote by hand; nothing makes them, and no field says a name is automatic rather than printed.
+- Keeping the layout as on the scan. The scan can be shown behind the drawing (View menu), but
+  the sheet stores no corners or scale for its pages, so it is only fitted to the drawing's frame
+  and does not line up with the chips.
 
 ## 2. Logic description of each part
 
-In the symbol/part file, so the viewer and the MCP tool can work out signal values:
-
-- simple gates: a formula per output (7402 pin 1 = NOT(pin 2 OR pin 3));
-- open-collector outputs (7401, 7403, 7405, 7438): only pull low; a line with several is the
-  AND of them and needs a pull-up. That is a property of the WIRE, so the netlist marks such
-  lines;
-- three-state outputs (8097/8098): a line has a fourth value, "not driven", and two drivers on
-  at once is an error;
-- parts with memory (7474, counters, COM2601): stored state plus a rule for when it changes
-  (rising clock edge). The COM2601 needs its own model; one exists in C# in RetroCore
-  (`Emulated.HW/SMC/COM/COM2601/COM2601.cs`);
-- a serial engine for the UARTs (TMS6010 described from the TMS 6011 sheet, COM 2601): the
-  format has no way to say "shift at 16 times the bit rate"; it needs a format addition, and the
-  TMS 6011 sheet does not say which clock edge shifts (`docs/BUGS.md` B3);
-- an OPEN (unknown) connection gives "unknown", never a quiet 0;
-- a field for the datasheet delay of each part, even if the first simulator ignores it.
-
-The file layout must cover all of this from the start; adding it later rewrites every converter.
+- The COM2601 needs its own model; one exists in C# in RetroCore
+  (`Emulated.HW/SMC/COM/COM2601/COM2601.cs`).
+- A serial engine for the UARTs (TMS6010 described from the TMS 6011 sheet, COM 2601): the format
+  has no way to say "shift at 16 times the bit rate"; it needs a format addition, and the TMS 6011
+  sheet does not say which clock edge shifts (`docs/BUGS.md` B3).
 
 ## 3. Avalonia viewer
 
@@ -188,7 +146,7 @@ command-line tool and an MCP tool can do the same.
 - Wires start at the pin ends, which are the same in both symbol styles except the ND AND
   gate's output (10 units further right), so switching style still moves those wires a little.
 - A picked signal lights its pins on this sheet only; across sheets is not done.
-- Editing, still missing: a part's and a pin's note from the window; hand-placed wire bend points (wires
+- Editing, still missing: hand-placed wire bend points (wires
   are routed again from the pin ends after every change). A chip whose formulas are not plain
   gates (7474, counters) is placed without gate symbols and shown as a pin list.
 
@@ -224,7 +182,7 @@ place and Java on the PATH.
 ## 6. Renderer
 
 - Wires are routed again from scratch after every change; hand-placed bend points are not kept
-  yet (see section 1b). A wire can still take a long way round a busy corner of a sheet.
+  yet (see section 3). A wire can still take a long way round a busy corner of a sheet.
 
 ## 7. Virtual buses and blocks - what is still open
 
@@ -268,14 +226,13 @@ The engine and its MCP tools are in `Model/Sim/` and docs/MCP-COVERAGE.md. Still
 - 3207 (SCSI/floppy) register reads and writes: the ND-100 cycle is built, 3207's register map
   is not in any repository document (B36);
 
-- setup, hold and pulse-width limits (`timingLimits`) are not checked; a run should report each
-  one broken (their pin names have the same loose words as B23);
+- `timingLimits` entries the simulator does not check (catalog/chips/FORMAT.md, Timing limits the
+  simulator checks): other kinds (`pulse width` with no level, frequencies, cycle times) and pin words
+  that name no exact pin; each run lists them in `timingLimitsNotChecked`;
 - the 7 timing entries still in loose words (7450, 7494, 8553; BUGS.md B23): their pages do not
   name the pins, so each needs another page (logic diagram, waveform) that does;
 - memory contents: a PROM's or PAL's fuse map, when one is found, given to the simulator; and a
   RAM's written words held (today every memory data output is X while it drives);
-- a 74123 retrigger lockout (retrigger before 0.22 Cext ns after the first trigger is ignored,
-  SN54122 datasheet) is not run;
 - analog conditions (75154 line receiver thresholds) have no level, so the modem side of 2A50 is
   X; a way to give a line receiver's input as "on" or "off" in a script;
 - ICW bit 7 on 2A50 (BUGS.md B24).

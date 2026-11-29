@@ -77,6 +77,10 @@ namespace RetroSchematic.Model
         /// The one-shot's pulse width in picoseconds, or -1 when it is not known.
         /// </summary>
         public long PulsePs = -1;
+        // a retrigger sooner than this after the trigger that started the pulse is ignored; 0 when none
+        public long LockoutPs;
+        // when the trigger that started the running pulse came
+        public long TriggerPs = -1;
 
         public string PulseWhy = "";
         public int Gen;
@@ -137,5 +141,13 @@ namespace RetroSchematic.Model
         public bool ClockReadsStored;
         public bool Dirty;
         public bool Started;
+        // the chip file's setup, hold and pulse-width limits, resolved to pins (LogicSim.Limits.cs)
+        public TimingLimitCheck[] Limits = System.Array.Empty<TimingLimitCheck>();
+        // per limit: the time of the last reference edge (hold), -1 when none yet
+        public long[] LimitEdgePs = System.Array.Empty<long>();
+        // per pin: since when it holds its level after a change from the other known level, -1 when not known
+        public long[] SincePs = System.Array.Empty<long>();
+        // per pin: the package pin number
+        public int[] PinNumbers = System.Array.Empty<int>();
     }
 }

@@ -147,6 +147,28 @@ hold and minimum pulse width go in `"timingLimits": [{"what": "setup", "pin": "D
 "typMHz": 25}` (the datasheet's "fmax": the guaranteed minimum of the maximum rate, and typical). A missing figure is `null`, never guessed; a missing minimum means the datasheet
 gives none - the path-delay function then uses 0 ns for that minimum and says so.
 
+### Timing limits the simulator checks
+
+LogicSim (delay mode only) checks a 	imingLimits entry when all of these hold
+(ChipTimingLimits in RetroSchematic.Model); every other entry is listed in the run's
+	imingLimitsNotChecked with the reason, never guessed:
+
+- what is exactly setup, hold, pulse width high or pulse width low, and minNs is a number;
+- pin is a pin name as the file writes it (/NAME for a barred pin), or a name that becomes one
+  with a section number in front (CK covers 1CK and 2CK; /Q covers /1Q); a setup entry may
+  end in  (high-level data) or  (low-level data), and is then checked only when the data pin is
+  at that level at the edge (the TI sheets' two setup figures);
+- for setup and hold, ef is a pin name followed by  rising or  falling (CK rising); with a
+  section number the reference pin of the same section is used. A pulse width has no ef.
+
+What is measured: only a change from one known level to the other counts (a change to or from X
+or Z leaves the time not known, and no fault is reported from it). Setup: the time from the data
+pin's last change to the reference edge (0 when both change at one moment). Hold: the time from
+the edge to the data pin's next change. Pulse width: the time the pin stayed at the level. Each
+broken limit is a timing fault (time, chip, pin, limit, measured), shown in the run result, the
+script JSON (	imingFaults), the MCP tools and the window; the script step
+xpect no timing faults fails when there is one. LogicSimTimingLimitTests checks it.
+
 ### Naming the pins of a timing entry
 
 The simulator (LogicSim) takes an output's delay only from entries whose `from` and `to` name its
@@ -233,7 +255,8 @@ so an exact file always wins:
 3. the plain or the Schottky file of a 74 family part (see Naming the pins of a timing entry);
 4. the other forms of the name (`ChipCatalog.NameForms`), each tried by steps 1-3: the part before
    a slash (`VP12/12` -> `VP12`), then without a maker's prefix, without a package suffix, and
-   without both (`SN74LS00N` -> `74LS00N`, `SN74LS00`, `74LS00`).
+   without both (`SN74LS00N` -> `74LS00N`, `SN74LS00`, `74LS00`); a name with dashes is then
+   tried the same way with the dashes taken out (`DC10-35T` -> `DC1035T`).
 
 Maker prefixes (dropped only when a digit follows): `SN`, `DM`, `MC`, `N` (owner's list,
 2026-11-29). Package suffixes (dropped only after a digit, or after a revision letter that follows a

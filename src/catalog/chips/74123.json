@@ -266,7 +266,7 @@
           "active": "low"
         },
         "retriggerable": true,
-        "pulseFormula": {"k": 0.28, "addOhm": 700, "rPin": "1Rext/Cext", "cPins": ["1Cext", "1Rext/Cext"], "minCextPf": 1000, "withoutDiode": true, "source": "TI SN54122 pages 1, 2, 4, 5, 7: tw = K RT Cext (1 + 0.7/RT), K = 0.28, RT in kohm, Cext in pF over 1000 pF, without the protection diode of Figure 2"},
+        "pulseFormula": {"retriggerLockout": {"nsPerPf": 0.22, "source": "TI SN54122 (SDLS043) page 2, note to Figure 1: retrigger pulses starting before 0.22 Cext (in picofarads) nanoseconds after the initial trigger pulse will be ignored and the output duration will remain unchanged"}, "k": 0.28, "addOhm": 700, "rPin": "1Rext/Cext", "cPins": ["1Cext", "1Rext/Cext"], "minCextPf": 1000, "withoutDiode": true, "source": "TI SN54122 pages 1, 2, 4, 5, 7: tw = K RT Cext (1 + 0.7/RT), K = 0.28, RT in kohm, Cext in pF over 1000 pF, without the protection diode of Figure 2"},
         "pulseWidth": "tw = K RT Cext (1 + 0.7/RT), K = 0.28, RT in kohm, Cext in pF, tw in ns (Cext > 1000 pF); restarts on each trigger",
         "source": "1, 2, 4, 5, 7 - TI SN54122 (function table: trigger on A falling with B high, B rising with A low, or clear rising with A low and B high)"
       },
@@ -282,7 +282,7 @@
           "active": "low"
         },
         "retriggerable": true,
-        "pulseFormula": {"k": 0.28, "addOhm": 700, "rPin": "2Rext/Cext", "cPins": ["2Cext", "2Rext/Cext"], "minCextPf": 1000, "withoutDiode": true, "source": "TI SN54122 pages 1, 2, 4, 5, 7: tw = K RT Cext (1 + 0.7/RT), K = 0.28, RT in kohm, Cext in pF over 1000 pF, without the protection diode of Figure 2"},
+        "pulseFormula": {"retriggerLockout": {"nsPerPf": 0.22, "source": "TI SN54122 (SDLS043) page 2, note to Figure 1: retrigger pulses starting before 0.22 Cext (in picofarads) nanoseconds after the initial trigger pulse will be ignored and the output duration will remain unchanged"}, "k": 0.28, "addOhm": 700, "rPin": "2Rext/Cext", "cPins": ["2Cext", "2Rext/Cext"], "minCextPf": 1000, "withoutDiode": true, "source": "TI SN54122 pages 1, 2, 4, 5, 7: tw = K RT Cext (1 + 0.7/RT), K = 0.28, RT in kohm, Cext in pF over 1000 pF, without the protection diode of Figure 2"},
         "pulseWidth": "tw = K RT Cext (1 + 0.7/RT), K = 0.28, RT in kohm, Cext in pF, tw in ns (Cext > 1000 pF); restarts on each trigger",
         "source": "1, 2, 4, 5, 7 - TI SN54122 (function table: trigger on A falling with B high, B rising with A low, or clear rising with A low and B high)"
       }

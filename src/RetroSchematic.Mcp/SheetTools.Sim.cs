@@ -100,7 +100,7 @@ namespace RetroSchematic.Mcp
             {
                 string done = s.Set(target, v);
                 bool stable = s.RunUntilStable(1_000_000_000);
-                return done + (stable ? " Stable at " : " Still changing at ") + LogicSim.TimeText(s.NowPs) + "." + Conflicts(s);
+                return done + (stable ? " Stable at " : " Still changing at ") + LogicSim.TimeText(s.NowPs) + "." + Conflicts(s) + TimingFaults(s);
             }
             catch (ArgumentException e)
             {
@@ -174,7 +174,7 @@ namespace RetroSchematic.Mcp
         /// <returns>
         /// A line per step, the timing record, the model's rules and notes.
         /// </returns>
-        [McpServerTool(Name = "sim_run_script"), Description("Run simulator steps, one per line (# comment): mode delays|logic-only (starts again at 0); bus nd-100|nord-10; set GROUP = NUMBER (all lines of BD or BA; 0x, 0o, 0b or decimal; Z lets go); read GROUP / expect GROUP = NUMBER (X and Z bits named); pulse SIGNAL N ns (a bus strobe: active, N, not active); iox write ADDRESS VALUE / iox read ADDRESS [wda=VALUE] (the IOX cycle the bus catalogue writes down; no answer fails at the bus timeout); await SIGNAL active|inactive max N us (waits for a bus signal, fails at N); set TARGET 0|1|X|Z (a name with spaces in double quotes; P.NAME is connector P's pin of signal NAME); wait N ns|us|ms; stable [N us]; pulse TARGET LEVEL N ns (set, wait, set back); expect TARGET VALUE; read TARGET; switch REF LEVER on|off (starts again at 0); watch TARGET ... (timing record and VCD). Pins set one after another change at one moment, when time next runs. Returns a line per step, the timing record of watched signals, the model's rules and notes; writes the VCD file when vcdPath is given. A failed expect makes the tool FAIL. Allowed read-only (writes only the VCD file).")]
+        [McpServerTool(Name = "sim_run_script"), Description("Run simulator steps, one per line (# comment): mode delays|logic-only (starts again at 0); bus nd-100|nord-10; set GROUP = NUMBER (all lines of BD or BA; 0x, 0o, 0b or decimal; Z lets go); read GROUP / expect GROUP = NUMBER (X and Z bits named); pulse SIGNAL N ns (a bus strobe: active, N, not active); iox write ADDRESS VALUE / iox read ADDRESS [wda=VALUE] (the IOX cycle the bus catalogue writes down; no answer fails at the bus timeout); await SIGNAL active|inactive max N us (waits for a bus signal, fails at N); set TARGET 0|1|X|Z (a name with spaces in double quotes; P.NAME is connector P's pin of signal NAME); wait N ns|us|ms; stable [N us]; pulse TARGET LEVEL N ns (set, wait, set back); expect TARGET VALUE; read TARGET; switch REF LEVER on|off (starts again at 0); watch TARGET ... (timing record and VCD); expect no timing faults (fails when a setup, hold or pulse-width limit of a chip file was broken). Every broken limit is listed under TIMING FAULTS with time, chip, pin, limit and measured time. Pins set one after another change at one moment, when time next runs. Returns a line per step, the timing record of watched signals, the model's rules and notes; writes the VCD file when vcdPath is given. A failed expect makes the tool FAIL. Allowed read-only (writes only the VCD file).")]
         public string SimRunScript([Description("The steps, one per line")] string script, [Description("Full path of a .vcd file to write, or empty")] string vcdPath = "")
         {
             LogicSim s = Sim();
@@ -202,7 +202,7 @@ namespace RetroSchematic.Mcp
             sb.Append(r.Steps);
             if (r.Timing.Length > 0)
                 sb.Append("Timing record:\n").Append(r.Timing);
-            sb.Append(Conflicts(s)).Append('\n').Append(LogicSim.ModelChoices).Append('\n').Append(Notes(s));
+            sb.Append(Conflicts(s)).Append(TimingFaults(s)).Append('\n').Append(LogicSim.ModelChoices).Append('\n').Append(Notes(s));
             if (r.Failures.Count > 0)
                 throw new McpException(r.Failures.Count + " expect step(s) failed:\n" + string.Join("\n", r.Failures) + "\n\n" + sb);
             return sb.ToString();
@@ -260,6 +260,25 @@ namespace RetroSchematic.Mcp
             sb.Append("Notes:\n");
             for (int i = 0; i < s.Notes.Count; i++)
                 sb.Append("- ").Append(s.Notes[i]).Append('\n');
+            return sb.ToString();
+        }
+
+        // every setup, hold and pulse-width limit broken so far, and the limits not checked
+        private static string TimingFaults(LogicSim s)
+        {
+            StringBuilder sb = new();
+            if (s.TimingFaults.Count > 0)
+            {
+                sb.Append("\nTIMING FAULTS:\n");
+                for (int i = 0; i < s.TimingFaults.Count; i++)
+                    sb.Append(s.TimingFaults[i]).Append('\n');
+            }
+            if (s.TimingLimitsNotChecked.Count > 0)
+            {
+                sb.Append("\nTiming limits not checked:\n");
+                for (int i = 0; i < s.TimingLimitsNotChecked.Count; i++)
+                    sb.Append("- ").Append(s.TimingLimitsNotChecked[i]).Append('\n');
+            }
             return sb.ToString();
         }
 
