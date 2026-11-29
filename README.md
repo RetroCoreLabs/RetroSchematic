@@ -128,7 +128,7 @@ silicon) from a tag by `.github/workflows/release.yml`. Downloads are on the
   them with the command in Quick start. Known test problems are in `src/docs/BUGS.md`.
 - **Board types:** NORD-10 and ND-100 card grids (`src/catalog/boards/`), used to place chip
   boxes and edge-finger labels on the photos.
-- **Outstanding work** (simulator, KiCad/Logisim converters, Verilog export, more cards,
+- **Outstanding work** (Verilog export, more cards,
   smaller downloads, a macOS app bundle) is in
   `src/docs/PLAN.md`.
 
@@ -289,16 +289,25 @@ use `src/catalog`, `src/models` and `src/sheets` directly. A release is made by 
 dotnet test RetroSchematic.slnx -nodeReuse:false
 dotnet run --project RetroSchematic.Cli -- check sheets\nord-10\2A50-sync-modem-buffer-1050.rsc
 dotnet run --project RetroSchematic.Cli -- render sheets\nord-10\2A50-sync-modem-buffer-1050.rsc 2A50.svg nd
+dotnet run --project RetroSchematic.Cli -- export sheets
+ord-10A50-sync-modem-buffer-1050.rsc --kicad 2A50.net
+dotnet run --project RetroSchematic.Cli -- export sheets
+ord-10A50-sync-modem-buffer-1050.rsc --logisim 2A50.circ
 dotnet run --project RetroSchematic.Desktop -- sheets\nord-10\2A50-sync-modem-buffer-1050.rsc
 ```
 
-Use `modern` instead of `nd` for modern gate symbols.
+Use `modern` instead of `nd` for modern gate symbols. `export --kicad` writes `2A50.net` and
+`2A50.kicad_sch` (KiCad 9); `export --logisim` writes a Logisim-evolution 3.8 file. Both
+refuse a sheet with an OPEN connection and list every one. The window has the same two
+exports in the File menu.
 
 ## Current limitations
 
 - **Only one card is read so far.** A library of NORD-1, NORD-10 and ND-100 cards is planned.
 - **No simulator yet** - the run/step buttons and value colours exist, but nothing simulates.
-- **No KiCad, Logisim or Verilog export yet.**
+- **KiCad and Logisim exports are connection-only.** The KiCad netlist has no footprints
+  and the schematic has labels, not wires; in Logisim only parts its TTL library has work,
+  every other part is an empty subcircuit. No Verilog export yet.
 - **Busy sheets still have long wires** - a large card like 2A50 draws correctly but is
   crowded; connector boxes and chips can be moved by hand.
 

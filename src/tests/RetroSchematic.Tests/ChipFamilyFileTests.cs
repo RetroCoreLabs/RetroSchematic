@@ -106,6 +106,59 @@ namespace RetroSchematic.Tests
             Assert.That(ChipTimingReader.Read(Path.Combine(CatalogFolder, "chips", id + ".json")), Is.Empty);
         }
 
+        [TestCase("74240")]
+        [TestCase("74244")]
+        [TestCase("74245")]
+        [TestCase("74373")]
+        [TestCase("74374")]
+        [TestCase("74461")]
+        [TestCase("74469")]
+        [TestCase("74260")]
+        [TestCase("74200")]
+        public void B27_APlainFile_WithNoPlainFigures_HoldsNoTiming(string id)
+        {
+            // B27: these held S, LS or F figures; the 1976 TTL book (pages 5-52 to 5-70) and the
+            // MMI 1985 book list no plain part, so the file keeps pins and logic only
+            string path = Path.Combine(CatalogFolder, "chips", id + ".json");
+            Assert.That(ChipTimingReader.Read(path), Is.Empty);
+            using System.Text.Json.JsonDocument doc = System.Text.Json.JsonDocument.Parse(File.ReadAllText(path));
+            Assert.That(doc.RootElement.GetProperty("timingLimits").GetArrayLength(), Is.EqualTo(0));
+        }
+
+        [TestCase("74S240", 12)]
+        [TestCase("74S244", 12)]
+        [TestCase("74LS245", 8)]
+        [TestCase("74LS373", 8)]
+        [TestCase("74LS374", 6)]
+        [TestCase("74LS461", 8)]
+        [TestCase("74LS469", 8)]
+        [TestCase("74F260", 2)]
+        [TestCase("74S200", 10)]
+        public void B27_TheFamilyFigures_HaveTheirOwnFile(string type, int entries)
+        {
+            ChipInfo chip = new ChipCatalog(CatalogFolder).Get(type)!;
+            Assert.That(chip.ReadFrom, Is.Null, type + " has its own file");
+            Assert.That(chip.DelaysNotOwn, Is.False);
+            Assert.That(ChipTimingReader.Read(Path.Combine(CatalogFolder, "chips", type + ".json")).Count, Is.EqualTo(entries));
+        }
+
+        [Test]
+        public void A74S240_RunsWithTheS240Delay()
+        {
+            // SDLS144D page 6, section 6.8: SN74S240 tPHL typ 4.5 ns (1A1 pin 2 -> 1Y1 pin 18)
+            Netlist n = OnePart("74S240", "G:U1.1", "A:U1.2", "Y:U1.18", "VCC:U1.20", "GND:U1.10");
+            LogicSim s = new(n, new ChipCatalog(CatalogFolder));
+            s.Set("G", SimValue.Low);
+            s.Set("A", SimValue.Low);
+            Assert.That(s.RunUntilStable(1_000_000), Is.True);
+            Assert.That(s.Read("Y"), Is.EqualTo(SimValue.High));
+            s.Set("A", SimValue.High);
+            s.RunFor(4_499);
+            Assert.That(s.Read("Y"), Is.EqualTo(SimValue.High));
+            s.RunFor(1);
+            Assert.That(s.Read("Y"), Is.EqualTo(SimValue.Low));
+        }
+
         [Test]
         public void A7411_TakesTheUnitDelay_AndSaysSo()
         {

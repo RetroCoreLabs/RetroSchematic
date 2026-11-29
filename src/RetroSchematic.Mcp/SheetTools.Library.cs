@@ -166,7 +166,7 @@ namespace RetroSchematic.Mcp
         /// <returns>
         /// Title, pins, formulas and gates.
         /// </returns>
-        [McpServerTool(Name = "get_chip"), Description("One chip type from the catalogue (catalog/chips): title, which file the pins come from (a 74 family part with no file of its own, such as 74LS240, uses the plain 74240; failing that the Schottky 74S file of the same number, such as 74S112 for 74LS112: same pins, other timing), every pin (number, name, inverted, role, output type), the formulas, and the gates that follow from them. A passive type (R, C, RN-SIP-8, SW-DIP-4 ...) gives its pins. Says so when there is no file: never guessed.")]
+        [McpServerTool(Name = "get_chip"), Description("One chip type from the catalogue (catalog/chips): title, which file the pins come from (a 74 family part with no file of its own, such as 74ALS240, uses the plain 74240; failing that the Schottky 74S file of the same number, such as 74S112 for 74LS112: same pins, other timing), every pin (number, name, inverted, role, output type), the formulas, and the gates that follow from them. A passive type (R, C, RN-SIP-8, SW-DIP-4 ...) gives its pins. Says so when there is no file: never guessed.")]
         public string GetChip([Description("Chip type, e.g. 74LS240")] string type)
         {
             ChipCatalog cat = CatalogForLookup();

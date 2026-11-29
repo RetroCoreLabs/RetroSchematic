@@ -182,6 +182,8 @@ namespace RetroSchematic.Desktop
             SaveAsItem.IsEnabled = true;
             SaveSvgItem.IsEnabled = true;
             ExportPngItem.IsEnabled = true;
+            ExportKiCadItem.IsEnabled = true;
+            ExportLogisimItem.IsEnabled = true;
             EditModeItem.IsEnabled = true;
             TbExportPng.IsEnabled = true;
             TbExportSvg.IsEnabled = true;
@@ -1004,6 +1006,69 @@ namespace RetroSchematic.Desktop
             {
                 Canvas.ExportPng(path, 2);
                 StatusText.Text = "Exported " + path;
+            }
+            catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException)
+            {
+                StatusText.Text = "Could not export " + path + ": " + ex.Message;
+            }
+        }
+
+        private async void OnExportKiCad(object? sender, RoutedEventArgs e)
+        {
+            if (_session == null)
+                return;
+            IStorageFile? file = await StorageProvider.SaveFilePickerAsync(new FilePickerSaveOptions
+            {
+                Title = "Export to KiCad (netlist; the schematic goes beside it)",
+                DefaultExtension = "net",
+                SuggestedFileName = _session.Netlist.Sheet.Id + ".net",
+            });
+            string? path = file?.TryGetLocalPath();
+            if (path == null)
+                return;
+            // the same export as the command line's export --kicad and the MCP tool export_kicad
+            ExportDesign design = ExportDesign.Build(_session.Editor.Root, _session.Editor.Catalog);
+            try
+            {
+                string sch = Path.ChangeExtension(path, ".kicad_sch");
+                File.WriteAllText(path, KiCadExport.Netlist(design));
+                File.WriteAllText(sch, KiCadExport.Schematic(design, Path.GetFileNameWithoutExtension(sch)));
+                StatusText.Text = "Exported " + path + " and " + sch + ": " + design.Parts.Count + " parts, " + design.Nets.Count + " signals";
+            }
+            catch (ExportException ex)
+            {
+                StatusText.Text = "Not exported (" + ex.Lines.Count + "): " + string.Join("; ", ex.Lines);
+            }
+            catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException)
+            {
+                StatusText.Text = "Could not export " + path + ": " + ex.Message;
+            }
+        }
+
+        private async void OnExportLogisim(object? sender, RoutedEventArgs e)
+        {
+            if (_session == null)
+                return;
+            IStorageFile? file = await StorageProvider.SaveFilePickerAsync(new FilePickerSaveOptions
+            {
+                Title = "Export to Logisim",
+                DefaultExtension = "circ",
+                SuggestedFileName = _session.Netlist.Sheet.Id + ".circ",
+            });
+            string? path = file?.TryGetLocalPath();
+            if (path == null)
+                return;
+            // the same export as the command line's export --logisim and the MCP tool export_logisim
+            ExportDesign design = ExportDesign.Build(_session.Editor.Root, _session.Editor.Catalog);
+            try
+            {
+                LogisimResult result = LogisimExport.Write(design);
+                File.WriteAllText(path, result.Text);
+                StatusText.Text = "Exported " + path + ": " + result.Mapped.Count + " TTL library parts, " + result.Subcircuits.Count + " empty subcircuits";
+            }
+            catch (ExportException ex)
+            {
+                StatusText.Text = "Not exported (" + ex.Lines.Count + "): " + string.Join("; ", ex.Lines);
             }
             catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException)
             {

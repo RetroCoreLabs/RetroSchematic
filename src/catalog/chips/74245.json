@@ -319,96 +319,24 @@
   ],
   "state": null,
   "electrical": {
-    "outputLowMaxCurrentMa": 24,
-    "outputHighMaxCurrentMa": -15,
+    "outputLowMaxCurrentMa": null,
+    "outputHighMaxCurrentMa": null,
     "outputMaxVoltageV": null,
     "inputSchmitt": true,
     "vtPlusV": null,
     "vtMinusV": null,
-    "hysteresisV": 0.4,
-    "notes": "SN74LS245 figures (pages 3-5). A and B inputs have hysteresis 0.2 V min, 0.4 V typ (page 5); thresholds not given. Off-state current 20 uA high, -200 uA low."
+    "hysteresisV": null,
+    "notes": "No figures: no plain 74245 datasheet was found (see unknown)."
   },
-  "timing": [
-    {
-      "from": "A*",
-      "to": "B*",
-      "edge": "PLH",
-      "minNs": null,
-      "typNs": 8,
-      "maxNs": 12,
-      "conditions": "VCC 5 V, TA 25 C, RL 667 ohm, CL 45 pF"
-    },
-    {
-      "from": "B*",
-      "to": "A*",
-      "edge": "PLH",
-      "minNs": null,
-      "typNs": 8,
-      "maxNs": 12,
-      "conditions": "VCC 5 V, TA 25 C, RL 667 ohm, CL 45 pF"
-    },
-    {
-      "from": "A*",
-      "to": "B*",
-      "edge": "PHL",
-      "minNs": null,
-      "typNs": 8,
-      "maxNs": 12,
-      "conditions": "VCC 5 V, TA 25 C, RL 667 ohm, CL 45 pF"
-    },
-    {
-      "from": "B*",
-      "to": "A*",
-      "edge": "PHL",
-      "minNs": null,
-      "typNs": 8,
-      "maxNs": 12,
-      "conditions": "VCC 5 V, TA 25 C, RL 667 ohm, CL 45 pF"
-    },
-    {
-      "from": "/OE",
-      "to": "A1, A2, A3, A4, A5, A6, A7, A8, B1, B2, B3, B4, B5, B6, B7, B8",
-      "edge": "PZL",
-      "minNs": null,
-      "typNs": 27,
-      "maxNs": 40,
-      "conditions": "VCC 5 V, TA 25 C, RL 667 ohm, CL 45 pF"
-    },
-    {
-      "from": "/OE",
-      "to": "A1, A2, A3, A4, A5, A6, A7, A8, B1, B2, B3, B4, B5, B6, B7, B8",
-      "edge": "PZH",
-      "minNs": null,
-      "typNs": 25,
-      "maxNs": 40,
-      "conditions": "VCC 5 V, TA 25 C, RL 667 ohm, CL 45 pF"
-    },
-    {
-      "from": "/OE",
-      "to": "A1, A2, A3, A4, A5, A6, A7, A8, B1, B2, B3, B4, B5, B6, B7, B8",
-      "edge": "PLZ",
-      "minNs": null,
-      "typNs": 15,
-      "maxNs": 25,
-      "conditions": "VCC 5 V, TA 25 C, RL 667 ohm, CL 5 pF"
-    },
-    {
-      "from": "/OE",
-      "to": "A1, A2, A3, A4, A5, A6, A7, A8, B1, B2, B3, B4, B5, B6, B7, B8",
-      "edge": "PHZ",
-      "minNs": null,
-      "typNs": 15,
-      "maxNs": 28,
-      "conditions": "VCC 5 V, TA 25 C, RL 667 ohm, CL 5 pF"
-    }
-  ],
+  "timing": [],
   "timingLimits": [],
   "unknown": [
+    "Delays and output currents of a plain 74245: no TI datasheet gives them. The TI 1976 TTL Data Book page 5-56 lists the 245 only as SN54LS245/SN74LS245. The simulator uses the 1 ns unit delay and names it.",
     "The switching table (page 5) does not name the from/to pins; port to port for tPLH/tPHL and OE for the enable/disable times are taken from what those times mean.",
     "The datasheet gives no delay for a change of DIR alone.",
     "vtPlusV and vtMinusV: only the hysteresis is given."
   ],
-  "notes": "A and B pins are both inputs and outputs; they are listed with role output (three-state) as the 8553 file does. Plain file: the lookup uses it for 74LS245.",
+  "notes": "Pins and logic from the datasheet in sources (familyUsed SN74LS245). This file holds no timing: no plain 74245 figures were found, and another family's are not used (they are in 74LS245.json).",
   "behaviour": {
     "kind": "logic",
     "source": "pages 1, 3 - TI SN54LS245/SN74LS245 datasheet SDLS146B (October 1976, revised September 2016)",

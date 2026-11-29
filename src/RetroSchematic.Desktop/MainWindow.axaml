@@ -37,6 +37,10 @@
                   ToolTip.Tip="Pick pcb.json (the ND PCB catalogue): fills the board facts, copies the board photos and adds the catalogue's switch text; the board is found by its part or card number"/>
         <MenuItem Header="Save as S_VG..." Click="OnSaveSvg" x:Name="SaveSvgItem" IsEnabled="False"/>
         <MenuItem Header="Export _PNG..." Click="OnExportPng" x:Name="ExportPngItem" IsEnabled="False"/>
+        <MenuItem Header="Export to _KiCad..." Click="OnExportKiCad" x:Name="ExportKiCadItem" IsEnabled="False"
+                  ToolTip.Tip="KiCad 9: the netlist (.net) and a schematic beside it (.kicad_sch); every block flattened; refused, with the list, when a connection is OPEN"/>
+        <MenuItem Header="Export to _Logisim..." Click="OnExportLogisim" x:Name="ExportLogisimItem" IsEnabled="False"
+                  ToolTip.Tip="Logisim-evolution 3.8 (.circ): TTL library parts where Logisim has the same part, every other part an empty subcircuit; refused, with the list, when a connection is OPEN"/>
         <Separator/>
         <!-- per-user Windows file association (HKEY_CURRENT_USER only, no administrator rights) -->
         <MenuItem Header="Open .rsc/.rsx files with RetroSchematic" Click="OnAssociate" x:Name="AssociateItem"/>

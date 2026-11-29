@@ -163,8 +163,11 @@ namespace RetroSchematic.Tests
             // 273 -> 353 refused); the refused ones are the same texts the plain files hold
             // 2026-11-29: 74LS51 (2, its own pins, B26), 74LS11 (3) and 74LS138 (8, copies of the
             // plain files' functions) added: 364 -> 377 read, refused unchanged
-            Assert.That(read, Is.EqualTo(377));
-            Assert.That(refused, Is.EqualTo(353));
+            // 2026-11-29: nine family files (74S240, 74S244, 74LS245, 74LS373, 74LS374, 74LS461,
+            // 74LS469, 74F260, 74S200; BUGS.md B27), each a copy of its plain file's functions list:
+            // 377 -> 379 read, 353 -> 420 refused (the same texts the plain files hold)
+            Assert.That(read, Is.EqualTo(379));
+            Assert.That(refused, Is.EqualTo(420));
         }
     }
 }

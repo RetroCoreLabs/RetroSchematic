@@ -131,11 +131,13 @@ namespace RetroSchematic.Tests
         [Test]
         public void AFamilyPart_ReadFromAFileThatNamesIt_KeepsThoseDelays()
         {
-            // 74245.json was read from the SN74LS245 (its familyUsed), so a 74LS245 has its own delays
-            // (74LS11 was the case here until it got its own file, 74LS11.json)
+            // no plain file holds another family's delays any more (B27): 74LS245 was read from
+            // 74245.json here until it got its own file, 74LS245.json, so the rule is checked on
+            // the file text alone
             ChipInfo chip = new ChipCatalog(CatalogFolder).Get("74LS245")!;
-            Assert.That(chip.ReadFrom, Is.EqualTo("74245"));
+            Assert.That(chip.ReadFrom, Is.Null, "74LS245 has its own file");
             Assert.That(chip.DelaysNotOwn, Is.False);
+            Assert.That(ChipCatalog.NamesPart("{\"sources\":[{\"familyUsed\":\"SN74LS245\"}]}", "74LS245"), Is.True);
             Assert.That(ChipCatalog.NamesPart("{\"sources\":[{\"familyUsed\":\"SN74LS125A\"}]}", "74LS125"), Is.False, "a revision letter is another part");
             Assert.That(ChipCatalog.NamesPart("{\"sources\":[{\"familyUsed\":\"SN74LS245 (J, N)\"}]}", "74LS245"), Is.True);
         }

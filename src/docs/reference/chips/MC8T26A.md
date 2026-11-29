@@ -51,14 +51,14 @@ Package DIP-16 · family 8T · catalogue file [catalog/chips/MC8T26A.json](https
 
 | From | To | Edge | Max ns | Conditions |
 |---|---|---|---|---|
-| BUS | RO | PLH | 14 | VCC 5 V, TA 25 C, 30 pF load (Figure 1) |
-| BUS | RO | PHL | 14 | VCC 5 V, TA 25 C, 30 pF load (Figure 1) |
-| DI | BUS | PLH | 14 | VCC 5 V, TA 25 C, 300 pF load (Figure 2) |
-| DI | BUS | PHL | 14 | VCC 5 V, TA 25 C, 300 pF load (Figure 2) |
-| /RE | RO | PLZ | 15 | VCC 5 V, TA 25 C (Figure 3) |
-| /RE | RO | PZL | 20 | VCC 5 V, TA 25 C (Figure 3) |
-| DE | BUS | PLZ | 20 | VCC 5 V, TA 25 C (Figure 4) |
-| DE | BUS | PZL | 25 | VCC 5 V, TA 25 C (Figure 4) |
+| BUS* | RO* | PLH | 14 | VCC 5 V, TA 25 C, 30 pF load (Figure 1) |
+| BUS* | RO* | PHL | 14 | VCC 5 V, TA 25 C, 30 pF load (Figure 1) |
+| DI* | BUS* | PLH | 14 | VCC 5 V, TA 25 C, 300 pF load (Figure 2) |
+| DI* | BUS* | PHL | 14 | VCC 5 V, TA 25 C, 300 pF load (Figure 2) |
+| /RE | RO1, RO2, RO3, RO4 | PLZ | 15 | VCC 5 V, TA 25 C (Figure 3) |
+| /RE | RO1, RO2, RO3, RO4 | PZL | 20 | VCC 5 V, TA 25 C (Figure 3) |
+| DE | BUS1, BUS2, BUS3, BUS4 | PLZ | 20 | VCC 5 V, TA 25 C (Figure 4) |
+| DE | BUS1, BUS2, BUS3, BUS4 | PZL | 25 | VCC 5 V, TA 25 C (Figure 4) |
 
 ## Not known
 
@@ -279,8 +279,8 @@ No sheet in this repository uses this chip yet.
       },
       "timing": [
         {
-          "from": "BUS",
-          "to": "RO",
+          "from": "BUS*",
+          "to": "RO*",
           "edge": "PLH",
           "minNs": null,
           "typNs": null,
@@ -289,8 +289,8 @@ No sheet in this repository uses this chip yet.
           "symbol": "tPLH(R)"
         },
         {
-          "from": "BUS",
-          "to": "RO",
+          "from": "BUS*",
+          "to": "RO*",
           "edge": "PHL",
           "minNs": null,
           "typNs": null,
@@ -299,8 +299,8 @@ No sheet in this repository uses this chip yet.
           "symbol": "tPHL(R)"
         },
         {
-          "from": "DI",
-          "to": "BUS",
+          "from": "DI*",
+          "to": "BUS*",
           "edge": "PLH",
           "minNs": null,
           "typNs": null,
@@ -309,8 +309,8 @@ No sheet in this repository uses this chip yet.
           "symbol": "tPLH(D)"
         },
         {
-          "from": "DI",
-          "to": "BUS",
+          "from": "DI*",
+          "to": "BUS*",
           "edge": "PHL",
           "minNs": null,
           "typNs": null,
@@ -320,7 +320,7 @@ No sheet in this repository uses this chip yet.
         },
         {
           "from": "/RE",
-          "to": "RO",
+          "to": "RO1, RO2, RO3, RO4",
           "edge": "PLZ",
           "minNs": null,
           "typNs": null,
@@ -330,7 +330,7 @@ No sheet in this repository uses this chip yet.
         },
         {
           "from": "/RE",
-          "to": "RO",
+          "to": "RO1, RO2, RO3, RO4",
           "edge": "PZL",
           "minNs": null,
           "typNs": null,
@@ -340,7 +340,7 @@ No sheet in this repository uses this chip yet.
         },
         {
           "from": "DE",
-          "to": "BUS",
+          "to": "BUS1, BUS2, BUS3, BUS4",
           "edge": "PLZ",
           "minNs": null,
           "typNs": null,
@@ -350,7 +350,7 @@ No sheet in this repository uses this chip yet.
         },
         {
           "from": "DE",
-          "to": "BUS",
+          "to": "BUS1, BUS2, BUS3, BUS4",
           "edge": "PZL",
           "minNs": null,
           "typNs": null,

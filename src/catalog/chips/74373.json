@@ -231,115 +231,20 @@
     ]
   },
   "electrical": {
-    "outputLowMaxCurrentMa": 24,
-    "outputHighMaxCurrentMa": -2.6,
+    "outputLowMaxCurrentMa": null,
+    "outputHighMaxCurrentMa": null,
     "outputMaxVoltageV": null,
     "inputSchmitt": false,
-    "notes": "SN74LS373 figures (page 6); off-state current +/-20 uA. SN74S373: IOL 20 mA (page 10, VOL test), IOH -6.5 mA (page 9); its C input has hysteresis (page 1)."
+    "notes": "No figures: no plain 74373 datasheet was found (see unknown)."
   },
-  "timing": [
-    {
-      "from": "*D",
-      "to": "*Q",
-      "edge": "PLH",
-      "minNs": null,
-      "typNs": 12,
-      "maxNs": 18,
-      "conditions": "VCC 5 V, TA 25 C, RL 667 ohm, CL 45 pF"
-    },
-    {
-      "from": "*D",
-      "to": "*Q",
-      "edge": "PHL",
-      "minNs": null,
-      "typNs": 12,
-      "maxNs": 18,
-      "conditions": "VCC 5 V, TA 25 C, RL 667 ohm, CL 45 pF"
-    },
-    {
-      "from": "C",
-      "to": "1Q, 2Q, 3Q, 4Q, 5Q, 6Q, 7Q, 8Q",
-      "edge": "PLH",
-      "minNs": null,
-      "typNs": 20,
-      "maxNs": 30,
-      "conditions": "VCC 5 V, TA 25 C, RL 667 ohm, CL 45 pF"
-    },
-    {
-      "from": "C",
-      "to": "1Q, 2Q, 3Q, 4Q, 5Q, 6Q, 7Q, 8Q",
-      "edge": "PHL",
-      "minNs": null,
-      "typNs": 18,
-      "maxNs": 30,
-      "conditions": "VCC 5 V, TA 25 C, RL 667 ohm, CL 45 pF"
-    },
-    {
-      "from": "/OC",
-      "to": "1Q, 2Q, 3Q, 4Q, 5Q, 6Q, 7Q, 8Q",
-      "edge": "PZH",
-      "minNs": null,
-      "typNs": 15,
-      "maxNs": 28,
-      "conditions": "VCC 5 V, TA 25 C, RL 667 ohm, CL 45 pF"
-    },
-    {
-      "from": "/OC",
-      "to": "1Q, 2Q, 3Q, 4Q, 5Q, 6Q, 7Q, 8Q",
-      "edge": "PZL",
-      "minNs": null,
-      "typNs": 25,
-      "maxNs": 36,
-      "conditions": "VCC 5 V, TA 25 C, RL 667 ohm, CL 45 pF"
-    },
-    {
-      "from": "/OC",
-      "to": "1Q, 2Q, 3Q, 4Q, 5Q, 6Q, 7Q, 8Q",
-      "edge": "PHZ",
-      "minNs": null,
-      "typNs": 15,
-      "maxNs": 25,
-      "conditions": "VCC 5 V, TA 25 C, RL 667 ohm, CL 5 pF"
-    },
-    {
-      "from": "/OC",
-      "to": "1Q, 2Q, 3Q, 4Q, 5Q, 6Q, 7Q, 8Q",
-      "edge": "PLZ",
-      "minNs": null,
-      "typNs": 12,
-      "maxNs": 20,
-      "conditions": "VCC 5 V, TA 25 C, RL 667 ohm, CL 5 pF"
-    }
-  ],
-  "timingLimits": [
-    {
-      "what": "pulse width",
-      "pin": "C high",
-      "minNs": 15
-    },
-    {
-      "what": "pulse width",
-      "pin": "C low",
-      "minNs": 15
-    },
-    {
-      "what": "setup",
-      "pin": "D",
-      "ref": "C",
-      "minNs": 5
-    },
-    {
-      "what": "hold",
-      "pin": "D",
-      "ref": "C",
-      "minNs": 20
-    }
-  ],
+  "timing": [],
+  "timingLimits": [],
   "unknown": [
+    "Delays and output currents of a plain 74373: no TI datasheet gives them. The TI 1976 TTL Data Book page 5-70 lists the 373 only as SN54LS373/SN74LS373 and SN54S373/SN74S373. The simulator uses the 1 ns unit delay and names it.",
     "The recommended-conditions table (page 6) labels the pulse widths 'CLK high' and 'CLK low' for both types; for the 'LS373 they are taken as the C input.",
     "The setup and hold reference edge is not spelled out for the latch; taken as C going low."
   ],
-  "notes": "Timing is the SN74LS373 table (page 7). SN74S373 (page 10, RL 280 ohm, CL 15 pF): D to Q 7/12 both edges, C to Q tPLH 7/14, tPHL 12/18, OC tPZH 8/15, tPZL 11/18, tPHZ 6/9, tPLZ 8/12 ns typ/max; setup 0 ns, hold 10 ns, pulse width 6 ns high, 7.3 ns low (page 9). Plain file: the lookup uses it for 74LS373 and 74S373.",
+  "notes": "Pins and logic from the datasheet in sources (familyUsed SN74LS373). This file holds no timing: no plain 74373 figures were found, and another family's are not used (they are in 74LS373.json).",
   "behaviour": {
     "kind": "logic",
     "source": "pages 1, 3, 4 - TI SN54LS373/SN54LS374/SN54S373/SN54S374/SN74LS373/SN74LS374/SN74S373/SN74S374 datasheet SDLS165B (October 1975, revised August 2002)",

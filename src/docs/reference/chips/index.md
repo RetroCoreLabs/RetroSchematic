@@ -2,7 +2,7 @@
 
 # Chips
 
-Every chip in the chip catalogue (`catalog/chips`), 168 files. Each page holds the
+Every chip in the chip catalogue (`catalog/chips`), 213 files. Each page holds the
 pins, functions and timing read from the datasheet, with the page they came from, the
 symbol drawings, and the sheets that use the chip. The file format is in
 [the chip catalogue format](../../../catalog/chips/FORMAT.md).
@@ -109,21 +109,66 @@ symbol drawings, and the sheets that use the chip. The file format is in
 | [7495](7495.md) | 4-bit right-shift, left-shift register | DIP-14 |  |
 | [7496](7496.md) | 5-bit shift register | DIP-16 |  |
 | [7497](7497.md) | Synchronous 6-bit binary rate multiplier | DIP-16 | 1 |
+| [74F00](74F00.md) | Quadruple 2-input NAND gate | DIP-14 |  |
+| [74F02](74F02.md) | Quadruple 2-input NOR gate | DIP-14 |  |
+| [74F04](74F04.md) | Hex inverter | DIP-14 |  |
+| [74F08](74F08.md) | Quadruple 2-input AND gate | DIP-14 |  |
+| [74F10](74F10.md) | Triple 3-input NAND gate | DIP-14 |  |
+| [74F112](74F112.md) | Dual J-K negative-edge-triggered flip-flop with preset and clear | DIP-16 |  |
+| [74F161](74F161.md) | Synchronous 4-bit counter | DIP-16 |  |
+| [74F191](74F191.md) | Synchronous up/down counter | DIP-16 |  |
+| [74F32](74F32.md) | Quadruple 2-input OR gate | DIP-14 |  |
+| [74F74](74F74.md) | Dual D-type edge-triggered flip-flop | DIP-14 |  |
 | [74H11](74H11.md) | Triple 3-input AND gate | DIP-14 |  |
 | [74H21](74H21.md) | Dual 4-input AND gate | DIP-14 |  |
 | [74H52](74H52.md) | Expandable 4-wide AND-OR gates | DIP-14 |  |
 | [74H54](74H54.md) | Expandable 2-2-2-3-input AND-OR-INVERT gates | DIP-14 |  |
 | [74H55](74H55.md) | 2-wide 4-input AND-OR-INVERT gates | DIP-14 |  |
 | [74L95](74L95.md) | 4-bit parallel-access shift register | DIP-14 |  |
+| [74LS00](74LS00.md) | Quadruple 2-input NAND gate | DIP-14 |  |
+| [74LS02](74LS02.md) | Quadruple 2-input NOR gate | DIP-14 |  |
+| [74LS04](74LS04.md) | Hex inverter | DIP-14 |  |
+| [74LS08](74LS08.md) | Quadruple 2-input AND gate | DIP-14 |  |
+| [74LS10](74LS10.md) | Triple 3-input NAND gate | DIP-14 |  |
+| [74LS11](74LS11.md) | Triple 3-input positive-AND gates | DIP-14 |  |
+| [74LS112](74LS112.md) | Dual J-K negative-edge-triggered flip-flop with preset and clear | DIP-16 |  |
+| [74LS125](74LS125.md) | Quadruple bus buffers with 3-state outputs | DIP-14 |  |
+| [74LS13](74LS13.md) | Dual 4-input NAND Schmitt trigger | DIP-14 |  |
+| [74LS138](74LS138.md) | 3-line to 8-line decoder/demultiplexer | DIP-16 |  |
+| [74LS139](74LS139.md) | Dual 2-line to 4-line decoders/demultiplexers | DIP-16 |  |
+| [74LS14](74LS14.md) | Hex Schmitt-trigger inverter | DIP-14 |  |
+| [74LS153](74LS153.md) | Dual 4-line-to-1-line data selector/multiplexer | DIP-16 |  |
+| [74LS157](74LS157.md) | Quadruple 2-line-to-1-line data selector/multiplexer (74158 has inverted output) | DIP-16 |  |
+| [74LS175](74LS175.md) | Quadruple D-type flip-flop with clear | DIP-16 |  |
+| [74LS20](74LS20.md) | Dual 4-input NAND gate | DIP-14 |  |
+| [74LS221](74LS221.md) | Dual monostable multivibrator (pin compatible with 74123) | DIP-16 |  |
+| [74LS240](74LS240.md) | Octal buffer and line driver with 3-state outputs, inverting | DIP-20 |  |
+| [74LS244](74LS244.md) | Octal buffer and line driver with 3-state outputs, non-inverting | DIP-20 |  |
+| [74LS273](74LS273.md) | Octal D-type flip-flop with clear | DIP-20 |  |
+| [74LS32](74LS32.md) | Quadruple 2-input OR gate | DIP-14 |  |
+| [74LS393](74LS393.md) | Dual 4-bit binary ripple counter | DIP-14 |  |
+| [74LS51](74LS51.md) | 2-wide 3-input and 2-wide 2-input AND-OR-INVERT gates | DIP-14 |  |
 | [74LS642_1](74LS642_1.md) | Octal bus transceiver, inverting, open-collector outputs, 48 mA version (-1) | DIP-20 |  |
+| [74LS74](74LS74.md) | Dual D-type edge-triggered flip-flop | DIP-14 |  |
 | [74LS95B](74LS95B.md) | 4-bit parallel-access shift register | DIP-14 |  |
+| [74S00](74S00.md) | Quadruple 2-input NAND gate | DIP-14 |  |
+| [74S02](74S02.md) | Quadruple 2-input NOR gate | DIP-14 |  |
+| [74S04](74S04.md) | Hex inverter | DIP-14 |  |
+| [74S08](74S08.md) | Quadruple 2-input AND gate | DIP-14 |  |
+| [74S10](74S10.md) | Triple 3-input NAND gate | DIP-14 |  |
 | [74S112](74S112.md) | Dual J-K negative-edge-triggered flip-flop with preset and clear | DIP-16 |  |
 | [74S114](74S114.md) | Dual J-K negative-edge-triggered flip-flop with preset, common clear and common clock | DIP-14 |  |
+| [74S132](74S132.md) | Quadruple 2-input positive NAND Schmitt trigger | DIP-14 |  |
 | [74S133](74S133.md) | 13-input positive NAND gate | DIP-16 |  |
 | [74S157](74S157.md) | Quadruple 2-line-to-1-line data selector/multiplexer, Schottky | DIP-16 | 1 |
+| [74S175](74S175.md) | Quadruple D-type flip-flop with clear | DIP-16 |  |
 | [74S258](74S258.md) | Quadruple 2-line-to-1-line data selector multiplexer with tri-state outputs | DIP-16 |  |
 | [74S280](74S280.md) | 9-bit odd/even parity generator/checker | DIP-14 |  |
+| [74S32](74S32.md) | Quadruple 2-input OR gate | DIP-14 |  |
+| [74S374](74S374.md) | Octal D-type edge-triggered flip-flops with 3-state outputs | DIP-20 |  |
+| [74S51](74S51.md) | Dual 2-wide 2-input AND-OR-INVERT gate | DIP-14 |  |
 | [74S64](74S64.md) | 4-2-3-2-input AND-OR-invert gates | DIP-14 |  |
+| [74S74](74S74.md) | Dual D-type edge-triggered flip-flop | DIP-14 |  |
 | [75107](75107.md) | Dual line receiver | DIP-14 |  |
 | [75108](75108.md) | Dual line receiver (open collector) | DIP-14 |  |
 | [75109](75109.md) | Dual line driver (75109-75110) | DIP-14 |  |

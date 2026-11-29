@@ -232,101 +232,18 @@
     ]
   },
   "electrical": {
-    "outputLowMaxCurrentMa": 24,
-    "outputHighMaxCurrentMa": -2.6,
+    "outputLowMaxCurrentMa": null,
+    "outputHighMaxCurrentMa": null,
     "outputMaxVoltageV": null,
     "inputSchmitt": false,
-    "notes": "SN74LS374 figures (page 6); off-state current +/-20 uA. SN74S374: IOL 20 mA (page 10, VOL test), IOH -6.5 mA (page 9); its CLK input has hysteresis (page 1)."
+    "notes": "No figures: no plain 74374 datasheet was found (see unknown)."
   },
-  "timing": [
-    {
-      "from": "CLK",
-      "to": "1Q, 2Q, 3Q, 4Q, 5Q, 6Q, 7Q, 8Q",
-      "edge": "PLH",
-      "minNs": null,
-      "typNs": 15,
-      "maxNs": 28,
-      "conditions": "VCC 5 V, TA 25 C, RL 667 ohm, CL 45 pF"
-    },
-    {
-      "from": "CLK",
-      "to": "1Q, 2Q, 3Q, 4Q, 5Q, 6Q, 7Q, 8Q",
-      "edge": "PHL",
-      "minNs": null,
-      "typNs": 19,
-      "maxNs": 28,
-      "conditions": "VCC 5 V, TA 25 C, RL 667 ohm, CL 45 pF"
-    },
-    {
-      "from": "/OC",
-      "to": "1Q, 2Q, 3Q, 4Q, 5Q, 6Q, 7Q, 8Q",
-      "edge": "PZH",
-      "minNs": null,
-      "typNs": 20,
-      "maxNs": 26,
-      "conditions": "VCC 5 V, TA 25 C, RL 667 ohm, CL 45 pF"
-    },
-    {
-      "from": "/OC",
-      "to": "1Q, 2Q, 3Q, 4Q, 5Q, 6Q, 7Q, 8Q",
-      "edge": "PZL",
-      "minNs": null,
-      "typNs": 21,
-      "maxNs": 28,
-      "conditions": "VCC 5 V, TA 25 C, RL 667 ohm, CL 45 pF"
-    },
-    {
-      "from": "/OC",
-      "to": "1Q, 2Q, 3Q, 4Q, 5Q, 6Q, 7Q, 8Q",
-      "edge": "PHZ",
-      "minNs": null,
-      "typNs": 15,
-      "maxNs": 28,
-      "conditions": "VCC 5 V, TA 25 C, RL 667 ohm, CL 5 pF"
-    },
-    {
-      "from": "/OC",
-      "to": "1Q, 2Q, 3Q, 4Q, 5Q, 6Q, 7Q, 8Q",
-      "edge": "PLZ",
-      "minNs": null,
-      "typNs": 12,
-      "maxNs": 20,
-      "conditions": "VCC 5 V, TA 25 C, RL 667 ohm, CL 5 pF"
-    }
+  "timing": [],
+  "timingLimits": [],
+  "unknown": [
+    "Delays and output currents of a plain 74374: no TI datasheet gives them. The TI 1976 TTL Data Book page 5-70 lists the 374 only as SN54LS374/SN74LS374 and SN54S374/SN74S374. The simulator uses the 1 ns unit delay and names it."
   ],
-  "timingLimits": [
-    {
-      "what": "clock frequency",
-      "pin": "CLK",
-      "minMHz": 35,
-      "typMHz": 50
-    },
-    {
-      "what": "pulse width",
-      "pin": "CLK high",
-      "minNs": 15
-    },
-    {
-      "what": "pulse width",
-      "pin": "CLK low",
-      "minNs": 15
-    },
-    {
-      "what": "setup",
-      "pin": "D",
-      "ref": "CLK",
-      "minNs": 20
-    },
-    {
-      "what": "hold",
-      "pin": "D",
-      "ref": "CLK",
-      "minNs": 0,
-      "text": "0 ns applies only below 10 MHz data rate; above 10 MHz use 5 ns (page 6 footnote)"
-    }
-  ],
-  "unknown": [],
-  "notes": "Timing is the SN74LS374 table (page 7). SN74S374 (page 10, RL 280 ohm, CL 15 pF): fmax 75/100 MHz; CLK to Q tPLH 8/15, tPHL 11/17; OC tPZH 8/15, tPZL 11/18, tPHZ 5/9, tPLZ 7/12 ns typ/max; setup 5 ns, hold 2 ns, pulse width 6 ns high, 7.3 ns low (page 9). The card uses both 74LS374 and 74S374. Plain file: the lookup uses it for both.",
+  "notes": "Pins and logic from the datasheet in sources (familyUsed SN74LS374). This file holds no timing: no plain 74374 figures were found, and another family's are not used (they are in 74LS374.json).",
   "behaviour": {
     "kind": "logic",
     "source": "pages 1, 3, 4 - TI SN54LS373/SN54LS374/SN54S373/SN54S374/SN74LS373/SN74LS374/SN74S373/SN74S374 datasheet SDLS165B (October 1975, revised August 2002)",

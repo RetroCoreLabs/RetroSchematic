@@ -69,7 +69,7 @@ namespace RetroSchematic.Tests
             Assert.That(drive.Role, Is.EqualTo(BusRole.Drives));
             Assert.That(drive.OutputType, Is.EqualTo("three-state"));
             Assert.That(drive.PinName, Is.EqualTo("2Y1"));
-            Assert.That(drive.ReadFrom, Is.EqualTo("74240"), "a 74S240 has no file of its own");
+            Assert.That(drive.ReadFrom, Is.Null, "a 74S240 has its own file (B27)");
             Assert.That(Chip(bd0, "S_ND_INT", "8A", "11").Role, Is.EqualTo(BusRole.Receives));
         }
 

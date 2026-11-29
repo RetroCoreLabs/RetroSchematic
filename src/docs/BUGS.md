@@ -581,7 +581,7 @@ Found while checking, not changed:
   timing and no output currents, and the simulator names the unit delay. The LS figures went to
   74LS11.json (SDLS131 page 3) and 74LS138.json (SDLS014 page 4), both read again on the page;
   74LS125.json and 74LS139.json already had them. Tests in `ChipFamilyFileTests`. Other plain
-  files with the same fault are B27.
+  files with the same fault are B27 (fixed).
 - 74260.json holds the SN74F260's 25 C column; the full-range column (tPLH 1.2/6.5, tPHL 1/4.5) is
   not in the file.
 - MC14536BCP has a switching table (page 4, clock to Q1, Q16, reset to Qn at VDD 5/10/15 V); it
@@ -673,23 +673,69 @@ right; the delays are another family's.
 a file per family), read from the datasheet each file already cites (most TI sheets list 74, 74LS
 and 74S side by side), and LogicSim choosing by the part's type. No test is red for this.
 
-## B27 - more plain chip files hold another family's figures (opened 2026-11-29)
+## B27 - more plain chip files held another family's figures (fixed 2026-11-29)
 
-**What happens.** A plain part (74245 on a card) found under its own id takes that file's
-timing as its own. These plain files were read from another family's datasheet (their
-`familyUsed`): 74240 and 74244 (SN74S240/SN74S244), 74245, 74373, 74374, 74461, 74469
-(SN74LS...), 74260 (SN74F260), 74200 (DM74S200; no plain 74200 datasheet was found, notes). So a
-plain part on a card would run with LS, S or F delays. Found while fixing the four files above;
-not changed in that session.
+**Fixed (2026-11-29).** Nine plain files were read from another family's datasheet (their
+`familyUsed`), so a plain part on a card would have run with LS, S or F delays. No plain part
+exists in the books read, so each plain file now keeps its pins and logic and holds no timing,
+no timing limits and no output currents; `unknown` says why, with the page:
 
-**What a fix needs.** The same as for 74125/7411/74138/74139: each plain file gets the plain
-part's own TI figures, or no timing where TI makes no plain part, and the family figures move to a
-file named for that part (74LS245.json, ...) with page citations.
+| plain file | why no plain figures | family figures moved to |
+|---|---|---|
+| 74240 | TI 1976 TTL Data Book page 5-54: only SN74LS240 and SN74S240 | 74S240.json (SDLS144D page 6, section 6.8; 74LS240.json was there already) |
+| 74244 | page 5-55: only SN74LS244 (the S244 is in SDLS144D) | 74S244.json (SDLS144D page 6, section 6.8) |
+| 74245 | page 5-56: only SN74LS245 | 74LS245.json (SDLS146B page 5, section 7.6) |
+| 74373 | page 5-70: only SN74LS373 and SN74S373 | 74LS373.json (SDLS165B pages 6, 7) |
+| 74374 | page 5-70: only SN74LS374 and SN74S374 | 74LS374.json (SDLS165B pages 6, 7; 74S374.json was there already) |
+| 74461, 74469 | MMI LSI Databook 1985 section 6 gives only SN54/74LS461 and LS469 | 74LS461.json, 74LS469.json (book pages 6-6, 6-10) |
+| 74260 | page 5-58: only SN74S260 | 74F260.json (SDFS012A page 2) |
+| 74200 | no plain 74200 datasheet; page 5-52 lists only SN74LS200A and SN74S200A | 74S200.json (National 1977 Memory Databook pages 2-11 to 2-13) |
+
+The TI figures were checked again against SDLS144D, SDLS146B, SDLS165B and SDFS012A in this
+session; they were right. The MMI figures were moved as they were (not read again). What the
+cards use (sheets/**): 74S240 (10), 74LS240 (3), 74LS244 (16), 74LS245 (1), 74LS373 (12),
+74LS374 (2), 74S374 (5), 74LS461 (6), 74LS469 (3), 74F260 (1); no card uses a 74200 or 74S200.
+Every card part of these types now has a file of its own. Not made: 74S373.json (no card uses
+it; the figures are on SDLS165B pages 9, 10).
+
+Tests: `ChipFamilyFileTests.B27_APlainFile_WithNoPlainFigures_HoldsNoTiming`,
+`B27_TheFamilyFigures_HaveTheirOwnFile`, `A74S240_RunsWithTheS240Delay`;
+`BusUseTests` (5A, a 74S240, is read from its own file).
 
 ## Family field: one rule (2026-11-29)
 
 `family` was written "74" in 74LS95B.json and 74LS642_1.json, and "74S" in 74200.json, while other
 files wrote the family of their id. FORMAT.md ("Family") now states the rule: 74 plus the letters
 between 74 and the first digit of the id. The three files were changed; 74200.json says "74" now
-(its figures are 74S: B27). `ChipFileTests.EveryFile_WithA74Id_NamesTheFamilyOfItsId` checks
+(its figures moved to 74S200.json: B27). `ChipFileTests.EveryFile_WithA74Id_NamesTheFamilyOfItsId` checks
 every file.
+
+## B28 - Logisim export: parts outside the TTL library are empty subcircuits (opened 2026-11-29)
+
+**What happens.** `LogisimExport` maps a part to Logisim-evolution's TTL library only when the
+library has the same part (the type, or the plain type of a family part) with the same pin
+count, output pins and unused pins as the chip file (`LogisimTtl.For`). On 2A50 that is 20 of
+63 parts, on 3207 152 of 399. Every other part (74153, 74174, 7497, 8097, 8098, COM2601,
+74LS51, 74LS629, PALs, memories, resistors, ...) becomes a subcircuit named
+`TYPE_no_model` (`L_` in front of a leading digit) with the right pins and nothing inside, so
+its outputs are not driven and the circuit does not run past it.
+
+**What a fix needs.** The inside of each such subcircuit built from the chip file's
+`behaviour` (formulas to Logisim gates, stored bits to flip-flops, three-state outputs to
+controlled buffers), checked by running it with `logisim-evolution -tty table` against the
+chip's truth table. Not started.
+
+Also: the supply pins of TTL library parts have no port in Logisim (its VccGndPorts
+attribute is left off), so the supply nets reach only the other parts.
+
+## B29 - KiCad export: references with a block path fail KiCad's annotation check (opened 2026-11-29)
+
+**What happens.** `kicad-cli sch export netlist` (9.0.7) on the exported schematic warns
+"schematic has annotation errors" for 2A50 and 3207. The references are the sheet's own
+(18-19E, 7-8C-D, P.A, J.18A, and BLOCKLEV/SCSI/3C after flattening), not KiCad's letter plus
+number. The netlist KiCad makes from the schematic still has exactly the same parts, nets and
+pins as the exported .net (checked on both cards). KiCad also writes a / in a net name as
+{slash} in its own netlist.
+
+**What a fix needs.** The owner's choice: keep the ND references (the warning stays), or
+renumber for KiCad (U1, U2 ... with the ND reference kept in a field). Not changed.

@@ -228,125 +228,18 @@
   ],
   "state": null,
   "electrical": {
-    "outputLowMaxCurrentMa": 64,
-    "outputHighMaxCurrentMa": -15,
+    "outputLowMaxCurrentMa": null,
+    "outputHighMaxCurrentMa": null,
     "outputMaxVoltageV": 5.5,
     "inputSchmitt": true,
-    "notes": "SN74S24x figures (page 4). SN74LS24x: IOL 24 mA, IOH -15 mA. Three-state outputs drive bus lines; can drive terminated lines down to 133 ohm (page 1)."
+    "notes": "No figures: no plain 74240 datasheet was found (see unknown)."
   },
-  "timing": [
-    {
-      "from": "1A*",
-      "to": "1Y*",
-      "edge": "PLH",
-      "minNs": null,
-      "typNs": 4.5,
-      "maxNs": 7,
-      "conditions": "VCC 5 V, TA 25 C, RL 90 ohm, CL 50 pF"
-    },
-    {
-      "from": "2A*",
-      "to": "2Y*",
-      "edge": "PLH",
-      "minNs": null,
-      "typNs": 4.5,
-      "maxNs": 7,
-      "conditions": "VCC 5 V, TA 25 C, RL 90 ohm, CL 50 pF"
-    },
-    {
-      "from": "1A*",
-      "to": "1Y*",
-      "edge": "PHL",
-      "minNs": null,
-      "typNs": 4.5,
-      "maxNs": 7,
-      "conditions": "VCC 5 V, TA 25 C, RL 90 ohm, CL 50 pF"
-    },
-    {
-      "from": "2A*",
-      "to": "2Y*",
-      "edge": "PHL",
-      "minNs": null,
-      "typNs": 4.5,
-      "maxNs": 7,
-      "conditions": "VCC 5 V, TA 25 C, RL 90 ohm, CL 50 pF"
-    },
-    {
-      "from": "/1G",
-      "to": "1Y1, 1Y2, 1Y3, 1Y4",
-      "edge": "PZL",
-      "minNs": null,
-      "typNs": 10,
-      "maxNs": 15,
-      "conditions": "VCC 5 V, TA 25 C, RL 90 ohm, CL 50 pF"
-    },
-    {
-      "from": "/2G",
-      "to": "2Y1, 2Y2, 2Y3, 2Y4",
-      "edge": "PZL",
-      "minNs": null,
-      "typNs": 10,
-      "maxNs": 15,
-      "conditions": "VCC 5 V, TA 25 C, RL 90 ohm, CL 50 pF"
-    },
-    {
-      "from": "/1G",
-      "to": "1Y1, 1Y2, 1Y3, 1Y4",
-      "edge": "PZH",
-      "minNs": null,
-      "typNs": 6.5,
-      "maxNs": 10,
-      "conditions": "VCC 5 V, TA 25 C, RL 90 ohm, CL 50 pF"
-    },
-    {
-      "from": "/2G",
-      "to": "2Y1, 2Y2, 2Y3, 2Y4",
-      "edge": "PZH",
-      "minNs": null,
-      "typNs": 6.5,
-      "maxNs": 10,
-      "conditions": "VCC 5 V, TA 25 C, RL 90 ohm, CL 50 pF"
-    },
-    {
-      "from": "/1G",
-      "to": "1Y1, 1Y2, 1Y3, 1Y4",
-      "edge": "PLZ",
-      "minNs": null,
-      "typNs": 10,
-      "maxNs": 15,
-      "conditions": "VCC 5 V, TA 25 C, RL 90 ohm, CL 5 pF"
-    },
-    {
-      "from": "/2G",
-      "to": "2Y1, 2Y2, 2Y3, 2Y4",
-      "edge": "PLZ",
-      "minNs": null,
-      "typNs": 10,
-      "maxNs": 15,
-      "conditions": "VCC 5 V, TA 25 C, RL 90 ohm, CL 5 pF"
-    },
-    {
-      "from": "/1G",
-      "to": "1Y1, 1Y2, 1Y3, 1Y4",
-      "edge": "PHZ",
-      "minNs": null,
-      "typNs": 6,
-      "maxNs": 9,
-      "conditions": "VCC 5 V, TA 25 C, RL 90 ohm, CL 5 pF"
-    },
-    {
-      "from": "/2G",
-      "to": "2Y1, 2Y2, 2Y3, 2Y4",
-      "edge": "PHZ",
-      "minNs": null,
-      "typNs": 6,
-      "maxNs": 9,
-      "conditions": "VCC 5 V, TA 25 C, RL 90 ohm, CL 5 pF"
-    }
-  ],
+  "timing": [],
   "timingLimits": [],
-  "unknown": [],
-  "notes": "Timing is the SN74S24x table (page 6); the SN74LS24x is slower (tPLH 9/14 ns for the 'LS240, 12/18 ns for the 'LS244, enable times up to 30 ns). The card uses both 74S and 74LS parts of this type.",
+  "unknown": [
+    "Delays and output currents of a plain 74240: no TI datasheet gives them. The TI 1976 TTL Data Book page 5-54 lists the 240 only as SN54LS240/SN74LS240 and SN54S240/SN74S240. The simulator uses the 1 ns unit delay and names it."
+  ],
+  "notes": "Pins and logic from the datasheet in sources (familyUsed SN74S240). This file holds no timing: no plain 74240 figures were found, and another family's are not used (they are in 74S240.json).",
   "behaviour": {
     "kind": "logic",
     "source": "pages 1, 3 - TI SN74LS240/SN74S240/SN74LS244/SN74S244 datasheet SDLS144D (April 1985, revised October 2016)",

@@ -106,7 +106,7 @@ namespace RetroSchematic.Model
         public List<string> Formulas { get; } = new();
 
         /// <summary>
-        /// The file the chip was read from when it is not the type's own: a 74LS240 with no file
+        /// The file the chip was read from when it is not the type's own: a 74ALS240 with no file
         /// of its own is read from 74240 (same pins and logic, other timing). Null for its own file.
         /// </summary>
         public string? ReadFrom { get; set; }
@@ -245,7 +245,7 @@ namespace RetroSchematic.Model
             // a type with a path character in it is not a chip name; never read outside the folder
             if (type.Length > 0 && type.IndexOfAny(Path.GetInvalidFileNameChars()) < 0 && File.Exists(path))
                 info = Parse(File.ReadAllText(path));
-            // a 74 family part with no file of its own (74LS240, 74F04) has the pins and logic of the
+            // a 74 family part with no file of its own (74ALS240, 74HCT04) has the pins and logic of the
             // plain type (74240, 7404); its timing is not the same, so ReadFrom says which file it is
             string? plain = info == null ? PlainType(type) : null;
             if (plain != null)

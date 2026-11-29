@@ -36,18 +36,18 @@ Package DIP-40 · family MOS LSI · catalogue file [catalog/chips/Z80A_CPU.json]
 | 26 | /RESET | input | low |  | acts at once (not clocked); resets the interrupt enable flip-flop, clears PC and registers I and R, sets interrupt mode 0 (8080A mode); during reset the address and data bus are high impedance and all control outputs inactive; must be low for at least 3 clock cycles |
 | 27 | /M1 | output |  | totem-pole | machine cycle one: the current machine cycle is the op code fetch of an instruction; with IORQ it marks interrupt acknowledge |
 | 28 | /RFSH | output |  | totem-pole | refresh: the lower 7 bits of the address bus hold a refresh address for dynamic memories and the current MREQ should be used for a refresh read |
-| 29 | GND | ground |  |  |  |
+| 29 | GND | ground |  |  | ground |
 | 30 | A0 | output |  | three-state | enabled by BUSRQ; address bus bit 0 (least significant) |
-| 31 | A1 | output |  | three-state | enabled by BUSRQ |
-| 32 | A2 | output |  | three-state | enabled by BUSRQ |
-| 33 | A3 | output |  | three-state | enabled by BUSRQ |
-| 34 | A4 | output |  | three-state | enabled by BUSRQ |
-| 35 | A5 | output |  | three-state | enabled by BUSRQ |
-| 36 | A6 | output |  | three-state | enabled by BUSRQ |
-| 37 | A7 | output |  | three-state | enabled by BUSRQ |
-| 38 | A8 | output |  | three-state | enabled by BUSRQ |
-| 39 | A9 | output |  | three-state | enabled by BUSRQ |
-| 40 | A10 | output |  | three-state | enabled by BUSRQ |
+| 31 | A1 | output |  | three-state | enabled by BUSRQ; address bus bit 1; tri-state output, active high |
+| 32 | A2 | output |  | three-state | enabled by BUSRQ; address bus bit 2; tri-state output, active high |
+| 33 | A3 | output |  | three-state | enabled by BUSRQ; address bus bit 3; tri-state output, active high |
+| 34 | A4 | output |  | three-state | enabled by BUSRQ; address bus bit 4; tri-state output, active high |
+| 35 | A5 | output |  | three-state | enabled by BUSRQ; address bus bit 5; tri-state output, active high |
+| 36 | A6 | output |  | three-state | enabled by BUSRQ; address bus bit 6; tri-state output, active high |
+| 37 | A7 | output |  | three-state | enabled by BUSRQ; address bus bit 7; tri-state output, active high |
+| 38 | A8 | output |  | three-state | enabled by BUSRQ; address bus bit 8; tri-state output, active high |
+| 39 | A9 | output |  | three-state | enabled by BUSRQ; address bus bit 9; tri-state output, active high |
+| 40 | A10 | output |  | three-state | enabled by BUSRQ; address bus bit 10; tri-state output, active high |
 
 ## Functions
 
@@ -80,26 +80,28 @@ Changes on: clock PHI; RESET low acts while held
 
 | From | To | Edge | Max ns | Conditions |
 |---|---|---|---|---|
-| PHI | A0 | PHL | 110 | address output delay from the clock, CL 50 pF; add 10 ns per extra 50 pF up to 100 pF for address lines |
-| BUSRQ | A0 | PXZ | 90 | address delay to float, CL 50 pF |
-| PHI | D0 | PHL | 150 | data output delay, CL 50 pF; add 10 ns per extra 50 pF up to 200 pF for the data bus |
-| PHI | D0 | PXZ | 90 | data delay to float during write cycle |
-| PHI | MREQ | PHL | 85 | from falling edge of clock, CL 50 pF |
-| PHI | MREQ | PLH | 85 | from rising or falling edge of clock (tDH(MR), tDH-bar(MR)), CL 50 pF |
-| PHI | IORQ | PHL | 85 | 75 ns from rising edge, 85 ns from falling edge, CL 50 pF |
-| PHI | IORQ | PLH | 85 | from rising or falling edge, CL 50 pF |
-| PHI | RD | PHL | 95 | 85 ns from rising edge, 95 ns from falling edge, CL 50 pF |
-| PHI | RD | PLH | 85 | from rising or falling edge, CL 50 pF |
-| PHI | WR | PHL | 80 | 65 ns from rising edge, 80 ns from falling edge, CL 50 pF |
-| PHI | WR | PLH | 80 | from falling edge, CL 50 pF |
-| PHI | M1 | PHL | 100 | from rising edge, CL 50 pF |
-| PHI | M1 | PLH | 100 | from rising edge, CL 50 pF |
-| PHI | RFSH | PHL | 130 | from rising edge, CL 50 pF |
-| PHI | RFSH | PLH | 120 | from rising edge, CL 50 pF |
-| PHI | HALT | PHL | 300 | from falling edge, CL 50 pF |
-| PHI | BUSAK | PHL | 100 | from rising edge, CL 50 pF |
-| PHI | BUSAK | PLH | 100 | from falling edge, CL 50 pF |
-| PHI | MREQ | PXZ | 80 | delay to float of MREQ, IORQ, RD and WR |
+| PHI | A0, A1, A2, A3, A4, A5, A6, A7, A8, A9, A10, A11, A12, A13, A14, A15 | PHL | 110 | address output delay from the clock, CL 50 pF; add 10 ns per extra 50 pF up to 100 pF for address lines |
+| PHI | A0, A1, A2, A3, A4, A5, A6, A7, A8, A9, A10, A11, A12, A13, A14, A15 | PLH | 110 | address output delay from the clock, CL 50 pF; add 10 ns per extra 50 pF up to 100 pF for address lines |
+| PHI | A0, A1, A2, A3, A4, A5, A6, A7, A8, A9, A10, A11, A12, A13, A14, A15 | PXZ | 90 | address delay to float, CL 50 pF |
+| PHI | D0, D1, D2, D3, D4, D5, D6, D7 | PHL | 150 | data output delay, CL 50 pF; add 10 ns per extra 50 pF up to 200 pF for the data bus |
+| PHI | D0, D1, D2, D3, D4, D5, D6, D7 | PLH | 150 | data output delay, CL 50 pF; add 10 ns per extra 50 pF up to 200 pF for the data bus |
+| PHI | D0, D1, D2, D3, D4, D5, D6, D7 | PXZ | 90 | data delay to float during write cycle |
+| PHI | /MREQ | PHL | 85 | from falling edge of clock, CL 50 pF |
+| PHI | /MREQ | PLH | 85 | from rising or falling edge of clock (tDH(MR), tDH-bar(MR)), CL 50 pF |
+| PHI | /IORQ | PHL | 85 | 75 ns from rising edge, 85 ns from falling edge, CL 50 pF |
+| PHI | /IORQ | PLH | 85 | from rising or falling edge, CL 50 pF |
+| PHI | /RD | PHL | 95 | 85 ns from rising edge, 95 ns from falling edge, CL 50 pF |
+| PHI | /RD | PLH | 85 | from rising or falling edge, CL 50 pF |
+| PHI | /WR | PHL | 80 | 65 ns from rising edge, 80 ns from falling edge, CL 50 pF |
+| PHI | /WR | PLH | 80 | from falling edge, CL 50 pF |
+| PHI | /M1 | PHL | 100 | from rising edge, CL 50 pF |
+| PHI | /M1 | PLH | 100 | from rising edge, CL 50 pF |
+| PHI | /RFSH | PHL | 130 | from rising edge, CL 50 pF |
+| PHI | /RFSH | PLH | 120 | from rising edge, CL 50 pF |
+| PHI | /HALT | PHL | 300 | from falling edge, CL 50 pF |
+| PHI | /BUSAK | PHL | 100 | from rising edge, CL 50 pF |
+| PHI | /BUSAK | PLH | 100 | from falling edge, CL 50 pF |
+| PHI | /MREQ, /IORQ, /RD, /WR | PXZ | 80 | delay to float of MREQ, IORQ, RD and WR |
 
 ## Timing limits
 
@@ -415,7 +417,8 @@ No sheet in this repository uses this chip yet.
         {
           "pin": 29,
           "name": "GND",
-          "role": "ground"
+          "role": "ground",
+          "text": "ground"
         },
         {
           "pin": 30,
@@ -430,70 +433,80 @@ No sheet in this repository uses this chip yet.
           "name": "A1",
           "role": "output",
           "outputType": "three-state",
-          "enabledBy": "BUSRQ"
+          "enabledBy": "BUSRQ",
+          "text": "address bus bit 1; tri-state output, active high"
         },
         {
           "pin": 32,
           "name": "A2",
           "role": "output",
           "outputType": "three-state",
-          "enabledBy": "BUSRQ"
+          "enabledBy": "BUSRQ",
+          "text": "address bus bit 2; tri-state output, active high"
         },
         {
           "pin": 33,
           "name": "A3",
           "role": "output",
           "outputType": "three-state",
-          "enabledBy": "BUSRQ"
+          "enabledBy": "BUSRQ",
+          "text": "address bus bit 3; tri-state output, active high"
         },
         {
           "pin": 34,
           "name": "A4",
           "role": "output",
           "outputType": "three-state",
-          "enabledBy": "BUSRQ"
+          "enabledBy": "BUSRQ",
+          "text": "address bus bit 4; tri-state output, active high"
         },
         {
           "pin": 35,
           "name": "A5",
           "role": "output",
           "outputType": "three-state",
-          "enabledBy": "BUSRQ"
+          "enabledBy": "BUSRQ",
+          "text": "address bus bit 5; tri-state output, active high"
         },
         {
           "pin": 36,
           "name": "A6",
           "role": "output",
           "outputType": "three-state",
-          "enabledBy": "BUSRQ"
+          "enabledBy": "BUSRQ",
+          "text": "address bus bit 6; tri-state output, active high"
         },
         {
           "pin": 37,
           "name": "A7",
           "role": "output",
           "outputType": "three-state",
-          "enabledBy": "BUSRQ"
+          "enabledBy": "BUSRQ",
+          "text": "address bus bit 7; tri-state output, active high"
         },
         {
           "pin": 38,
           "name": "A8",
           "role": "output",
           "outputType": "three-state",
-          "enabledBy": "BUSRQ"
+          "enabledBy": "BUSRQ",
+          "text": "address bus bit 8; tri-state output, active high"
         },
         {
           "pin": 39,
           "name": "A9",
           "role": "output",
           "outputType": "three-state",
-          "enabledBy": "BUSRQ"
+          "enabledBy": "BUSRQ",
+          "text": "address bus bit 9; tri-state output, active high"
         },
         {
           "pin": 40,
           "name": "A10",
           "role": "output",
           "outputType": "three-state",
-          "enabledBy": "BUSRQ"
+          "enabledBy": "BUSRQ",
+          "text": "address bus bit 10; tri-state output, active high"
         }
       ],
       "functions": [
@@ -535,7 +548,7 @@ No sheet in this repository uses this chip yet.
       "timing": [
         {
           "from": "PHI",
-          "to": "A0",
+          "to": "A0, A1, A2, A3, A4, A5, A6, A7, A8, A9, A10, A11, A12, A13, A14, A15",
           "edge": "PHL",
           "minNs": null,
           "typNs": null,
@@ -544,8 +557,18 @@ No sheet in this repository uses this chip yet.
           "symbol": "tD(AD)"
         },
         {
-          "from": "BUSRQ",
-          "to": "A0",
+          "from": "PHI",
+          "to": "A0, A1, A2, A3, A4, A5, A6, A7, A8, A9, A10, A11, A12, A13, A14, A15",
+          "edge": "PLH",
+          "minNs": null,
+          "typNs": null,
+          "maxNs": 110,
+          "conditions": "address output delay from the clock, CL 50 pF; add 10 ns per extra 50 pF up to 100 pF for address lines",
+          "symbol": "tD(AD)"
+        },
+        {
+          "from": "PHI",
+          "to": "A0, A1, A2, A3, A4, A5, A6, A7, A8, A9, A10, A11, A12, A13, A14, A15",
           "edge": "PXZ",
           "minNs": null,
           "typNs": null,
@@ -555,7 +578,7 @@ No sheet in this repository uses this chip yet.
         },
         {
           "from": "PHI",
-          "to": "D0",
+          "to": "D0, D1, D2, D3, D4, D5, D6, D7",
           "edge": "PHL",
           "minNs": null,
           "typNs": null,
@@ -565,7 +588,17 @@ No sheet in this repository uses this chip yet.
         },
         {
           "from": "PHI",
-          "to": "D0",
+          "to": "D0, D1, D2, D3, D4, D5, D6, D7",
+          "edge": "PLH",
+          "minNs": null,
+          "typNs": null,
+          "maxNs": 150,
+          "conditions": "data output delay, CL 50 pF; add 10 ns per extra 50 pF up to 200 pF for the data bus",
+          "symbol": "tD(D)"
+        },
+        {
+          "from": "PHI",
+          "to": "D0, D1, D2, D3, D4, D5, D6, D7",
           "edge": "PXZ",
           "minNs": null,
           "typNs": null,
@@ -575,7 +608,7 @@ No sheet in this repository uses this chip yet.
         },
         {
           "from": "PHI",
-          "to": "MREQ",
+          "to": "/MREQ",
           "edge": "PHL",
           "minNs": null,
           "typNs": null,
@@ -585,7 +618,7 @@ No sheet in this repository uses this chip yet.
         },
         {
           "from": "PHI",
-          "to": "MREQ",
+          "to": "/MREQ",
           "edge": "PLH",
           "minNs": null,
           "typNs": null,
@@ -595,7 +628,7 @@ No sheet in this repository uses this chip yet.
         },
         {
           "from": "PHI",
-          "to": "IORQ",
+          "to": "/IORQ",
           "edge": "PHL",
           "minNs": null,
           "typNs": null,
@@ -605,7 +638,7 @@ No sheet in this repository uses this chip yet.
         },
         {
           "from": "PHI",
-          "to": "IORQ",
+          "to": "/IORQ",
           "edge": "PLH",
           "minNs": null,
           "typNs": null,
@@ -615,7 +648,7 @@ No sheet in this repository uses this chip yet.
         },
         {
           "from": "PHI",
-          "to": "RD",
+          "to": "/RD",
           "edge": "PHL",
           "minNs": null,
           "typNs": null,
@@ -625,7 +658,7 @@ No sheet in this repository uses this chip yet.
         },
         {
           "from": "PHI",
-          "to": "RD",
+          "to": "/RD",
           "edge": "PLH",
           "minNs": null,
           "typNs": null,
@@ -635,7 +668,7 @@ No sheet in this repository uses this chip yet.
         },
         {
           "from": "PHI",
-          "to": "WR",
+          "to": "/WR",
           "edge": "PHL",
           "minNs": null,
           "typNs": null,
@@ -645,7 +678,7 @@ No sheet in this repository uses this chip yet.
         },
         {
           "from": "PHI",
-          "to": "WR",
+          "to": "/WR",
           "edge": "PLH",
           "minNs": null,
           "typNs": null,
@@ -655,7 +688,7 @@ No sheet in this repository uses this chip yet.
         },
         {
           "from": "PHI",
-          "to": "M1",
+          "to": "/M1",
           "edge": "PHL",
           "minNs": null,
           "typNs": null,
@@ -665,7 +698,7 @@ No sheet in this repository uses this chip yet.
         },
         {
           "from": "PHI",
-          "to": "M1",
+          "to": "/M1",
           "edge": "PLH",
           "minNs": null,
           "typNs": null,
@@ -675,7 +708,7 @@ No sheet in this repository uses this chip yet.
         },
         {
           "from": "PHI",
-          "to": "RFSH",
+          "to": "/RFSH",
           "edge": "PHL",
           "minNs": null,
           "typNs": null,
@@ -685,7 +718,7 @@ No sheet in this repository uses this chip yet.
         },
         {
           "from": "PHI",
-          "to": "RFSH",
+          "to": "/RFSH",
           "edge": "PLH",
           "minNs": null,
           "typNs": null,
@@ -695,7 +728,7 @@ No sheet in this repository uses this chip yet.
         },
         {
           "from": "PHI",
-          "to": "HALT",
+          "to": "/HALT",
           "edge": "PHL",
           "minNs": null,
           "typNs": null,
@@ -705,7 +738,7 @@ No sheet in this repository uses this chip yet.
         },
         {
           "from": "PHI",
-          "to": "BUSAK",
+          "to": "/BUSAK",
           "edge": "PHL",
           "minNs": null,
           "typNs": null,
@@ -715,7 +748,7 @@ No sheet in this repository uses this chip yet.
         },
         {
           "from": "PHI",
-          "to": "BUSAK",
+          "to": "/BUSAK",
           "edge": "PLH",
           "minNs": null,
           "typNs": null,
@@ -725,7 +758,7 @@ No sheet in this repository uses this chip yet.
         },
         {
           "from": "PHI",
-          "to": "MREQ",
+          "to": "/MREQ, /IORQ, /RD, /WR",
           "edge": "PXZ",
           "minNs": null,
           "typNs": null,

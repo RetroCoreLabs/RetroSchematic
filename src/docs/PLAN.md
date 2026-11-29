@@ -200,7 +200,6 @@ The file layout must cover all of this from the start; adding it later rewrites 
 The window has no logic of its own: every action calls the shared libraries, and the
 command-line tool and an MCP tool can do the same.
 
-- File: export to KiCad, Logisim.
 - View: show the original scan behind the drawing to compare. Wires start at the pin ends,
   which are the same in both symbol styles except the ND AND gate's output (10 units further
   right), so switching style still moves those wires a little.
@@ -212,8 +211,10 @@ command-line tool and an MCP tool can do the same.
 
 ## 4. Converters
 
-- KiCad netlist and schematic. Which import paths KiCad 9 offers is not checked yet.
-- Logisim-evolution `.circ` (XML). Whether its TTL library has every part used is not checked.
+- KiCad: footprints (left empty: the chip files give DIP-n but not the row spacing), wires
+  instead of labels in the schematic, and references KiCad's annotation check takes (docs/BUGS.md
+  B29).
+- Logisim: the inside of each empty subcircuit from the chip file's formulas (docs/BUGS.md B28).
 - EDIF if a tool needs it.
 
 ## 5. Verilog export
@@ -309,10 +310,7 @@ The engine and its MCP tools are in `Model/Sim/` and docs/MCP-COVERAGE.md. Still
   from its datasheet page;
 - a 74LS123.json (other pulse-width law, B25) from its datasheet; until then it runs with
   "family delays not known";
-- plain chip files that still hold another family's figures (BUGS.md B27): 74240, 74244, 74245,
-  74260, 74373, 74374, 74461, 74469, 74200 - each given the plain part's own figures or none,
-  and the family figures moved to a file named for that part;
-- the three card chip files whose datasheets could not be fetched (74LS95B, 74461, 74469, B23)
+- the three card chip files whose datasheets could not be fetched (74LS95B, 74LS461, 74LS469, B23)
   read against their pages;
 - which load row a 74S part's delay comes from (15 pF or 50 pF; today the larger typical);
 - memory contents: a PROM's or PAL's fuse map, when one is found, given to the simulator; and a

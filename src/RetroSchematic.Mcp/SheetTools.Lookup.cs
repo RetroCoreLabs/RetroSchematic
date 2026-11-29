@@ -247,6 +247,97 @@ namespace RetroSchematic.Mcp
         }
 
         /// <summary>
+        /// Writes the KiCad netlist and schematic of the whole design.
+        /// </summary>
+        /// <param name="path">
+        /// The .net file; the .kicad_sch goes beside it.
+        /// </param>
+        /// <returns>
+        /// The files written and the notes, or why the export was refused.
+        /// </returns>
+        [McpServerTool(Name = "export_kicad"), Description("Write the whole design for KiCad 9, as the command line's export --kicad and File > Export to KiCad do: the netlist (.net, every part with ref, value = chip type, empty footprint; every signal with its pins, connector pins included) and a schematic beside it (.kicad_sch, one symbol per part from the chip file's pins, a label on every connected pin). Every block is flattened (references U1/3C). An OPEN connection refuses the export and every one is listed. Allowed read-only (writes only the two files).")]
+        public string ExportKiCad([Description("Full path of the .net file to write")] string path)
+        {
+            SheetEditor e = Open();
+            ExportDesign design = ExportDesign.Build(e.Root, e.Catalog);
+            if (!design.Ok)
+                return Refused(design);
+            string sch = Path.ChangeExtension(path, ".kicad_sch");
+            try
+            {
+                File.WriteAllText(path, KiCadExport.Netlist(design));
+                File.WriteAllText(sch, KiCadExport.Schematic(design, Path.GetFileNameWithoutExtension(sch)));
+            }
+            catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException)
+            {
+                throw new McpException("Could not write " + path + ": " + ex.Message, ex);
+            }
+            StringBuilder sb = new();
+            sb.Append("Wrote ").Append(path).Append(" and ").Append(sch).Append(": ").Append(design.Parts.Count).Append(" parts, ").Append(design.Nets.Count).Append(" signals\n");
+            for (int i = 0; i < design.Notes.Count; i++)
+                sb.Append(design.Notes[i]).Append('\n');
+            return sb.ToString();
+        }
+
+        /// <summary>
+        /// Writes the Logisim-evolution file of the whole design.
+        /// </summary>
+        /// <param name="path">
+        /// The .circ file.
+        /// </param>
+        /// <returns>
+        /// The file written, which parts came from the TTL library, and the notes, or why the
+        /// export was refused.
+        /// </returns>
+        [McpServerTool(Name = "export_logisim"), Description("Write the whole design as a Logisim-evolution 3.8 .circ file, as the command line's export --logisim and File > Export to Logisim do: parts the TTL library has (same pin count, output pins and unused pins as the chip file) are that part; every other part is an empty subcircuit named TYPE_no_model with the right pins and nothing inside. Signals are joined by tunnels; connector pins are Logisim pins. Every block is flattened. An OPEN connection refuses the export and every one is listed. Allowed read-only (writes only the file).")]
+        public string ExportLogisim([Description("Full path of the .circ file to write")] string path)
+        {
+            SheetEditor e = Open();
+            ExportDesign design = ExportDesign.Build(e.Root, e.Catalog);
+            if (!design.Ok)
+                return Refused(design);
+            LogisimResult result = LogisimExport.Write(design);
+            try
+            {
+                File.WriteAllText(path, result.Text);
+            }
+            catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException)
+            {
+                throw new McpException("Could not write " + path + ": " + ex.Message, ex);
+            }
+            StringBuilder sb = new();
+            sb.Append("Wrote ").Append(path).Append(": ").Append(design.Parts.Count).Append(" parts, ").Append(design.Nets.Count).Append(" signals\n");
+            for (int i = 0; i < result.Mapped.Count; i++)
+                sb.Append(result.Mapped[i]).Append('\n');
+            for (int i = 0; i < result.Subcircuits.Count; i++)
+                sb.Append("Empty subcircuit: ").Append(result.Subcircuits[i]).Append('\n');
+            for (int i = 0; i < result.Notes.Count; i++)
+                sb.Append(result.Notes[i]).Append('\n');
+            for (int i = 0; i < design.Notes.Count; i++)
+                sb.Append(design.Notes[i]).Append('\n');
+            return sb.ToString();
+        }
+
+        /// <summary>
+        /// The text of a refused export: every OPEN connection and problem.
+        /// </summary>
+        /// <param name="design">
+        /// The export view that is not OK.
+        /// </param>
+        /// <returns>
+        /// The text.
+        /// </returns>
+        private static string Refused(ExportDesign design)
+        {
+            StringBuilder sb = new("Not written: the export cannot be made.\n");
+            for (int i = 0; i < design.Open.Count; i++)
+                sb.Append("OPEN: ").Append(design.Open[i]).Append('\n');
+            for (int i = 0; i < design.Problems.Count; i++)
+                sb.Append(design.Problems[i]).Append('\n');
+            return sb.ToString();
+        }
+
+        /// <summary>
         /// Measures both page layouts.
         /// </summary>
         /// <param name="limit">

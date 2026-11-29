@@ -81,7 +81,7 @@ namespace RetroSchematic.Model
         public string OutputType { get; set; } = "";
 
         /// <summary>
-        /// The catalogue file used when it is not the type's own (74S240 read from 74240).
+        /// The catalogue file used when it is not the type's own (74ALS240 read from 74240).
         /// </summary>
         public string? ReadFrom { get; set; }
     }

@@ -270,132 +270,22 @@
     ]
   },
   "electrical": {
-    "outputLowMaxCurrentMa": 24,
-    "outputHighMaxCurrentMa": -3.2,
+    "outputLowMaxCurrentMa": null,
+    "outputHighMaxCurrentMa": null,
     "outputMaxVoltageV": null,
     "inputSchmitt": false,
-    "notes": "Commercial figures (IOL and IOH are the VOL/VOH test currents; the book gives no separate recommended IOL/IOH). Off-state current +/-100 uA. Built as a hard-wired PAL (MMI HMSI)."
+    "notes": "No figures: no plain 74469 datasheet was found (see unknown)."
   },
-  "timing": [
-    {
-      "from": "/CBI",
-      "to": "/CBO",
-      "edge": "PLH",
-      "minNs": null,
-      "typNs": 35,
-      "maxNs": 50,
-      "conditions": "commercial, VCC 4.75-5.25 V, TA 0-75 C, CL 50 pF, R1 200 ohm, R2 390 ohm (test load)",
-      "symbol": "tPD"
-    },
-    {
-      "from": "/CBI",
-      "to": "/CBO",
-      "edge": "PHL",
-      "minNs": null,
-      "typNs": 35,
-      "maxNs": 50,
-      "conditions": "commercial, VCC 4.75-5.25 V, TA 0-75 C, CL 50 pF, R1 200 ohm, R2 390 ohm (test load)",
-      "symbol": "tPD"
-    },
-    {
-      "from": "CK",
-      "to": "Q0, Q1, Q2, Q3, Q4, Q5, Q6, Q7",
-      "edge": "PLH",
-      "minNs": null,
-      "typNs": 20,
-      "maxNs": 30,
-      "conditions": "commercial, VCC 4.75-5.25 V, TA 0-75 C, CL 50 pF, R1 200 ohm, R2 390 ohm (test load)",
-      "symbol": "tCLK"
-    },
-    {
-      "from": "CK",
-      "to": "Q0, Q1, Q2, Q3, Q4, Q5, Q6, Q7",
-      "edge": "PHL",
-      "minNs": null,
-      "typNs": 20,
-      "maxNs": 30,
-      "conditions": "commercial, VCC 4.75-5.25 V, TA 0-75 C, CL 50 pF, R1 200 ohm, R2 390 ohm (test load)",
-      "symbol": "tCLK"
-    },
-    {
-      "from": "CK",
-      "to": "/CBO",
-      "edge": "PLH",
-      "minNs": null,
-      "typNs": 55,
-      "maxNs": 80,
-      "conditions": "commercial, VCC 4.75-5.25 V, TA 0-75 C, CL 50 pF, R1 200 ohm, R2 390 ohm (test load)",
-      "symbol": "tPD"
-    },
-    {
-      "from": "CK",
-      "to": "/CBO",
-      "edge": "PHL",
-      "minNs": null,
-      "typNs": 55,
-      "maxNs": 80,
-      "conditions": "commercial, VCC 4.75-5.25 V, TA 0-75 C, CL 50 pF, R1 200 ohm, R2 390 ohm (test load)",
-      "symbol": "tPD"
-    },
-    {
-      "from": "/OE",
-      "to": "Q0, Q1, Q2, Q3, Q4, Q5, Q6, Q7",
-      "edge": "PZX",
-      "minNs": null,
-      "typNs": 20,
-      "maxNs": 35,
-      "conditions": "commercial, VCC 4.75-5.25 V, TA 0-75 C, CL 50 pF, R1 200 ohm, R2 390 ohm (test load)",
-      "symbol": "tPZX"
-    },
-    {
-      "from": "/OE",
-      "to": "Q0, Q1, Q2, Q3, Q4, Q5, Q6, Q7",
-      "edge": "PXZ",
-      "minNs": null,
-      "typNs": 20,
-      "maxNs": 35,
-      "conditions": "commercial, VCC 4.75-5.25 V, TA 0-75 C, CL 50 pF, R1 200 ohm, R2 390 ohm (test load)",
-      "symbol": "tPXZ"
-    }
-  ],
-  "timingLimits": [
-    {
-      "what": "clock frequency",
-      "pin": "CK",
-      "minMHz": 12.5,
-      "typMHz": null
-    },
-    {
-      "what": "pulse width",
-      "pin": "CK low",
-      "minNs": 35
-    },
-    {
-      "what": "pulse width",
-      "pin": "CK high",
-      "minNs": 25
-    },
-    {
-      "what": "setup",
-      "pin": "inputs",
-      "ref": "CK",
-      "minNs": 50
-    },
-    {
-      "what": "hold",
-      "pin": "inputs",
-      "ref": "CK",
-      "minNs": 0,
-      "text": "typical -15 ns"
-    }
-  ],
+  "timing": [],
+  "timingLimits": [],
   "unknown": [
+    "Delays and output currents of a plain 74469: the only datasheet read, the MMI LSI Databook 1985 section 6, gives the part only as SN54/74LS469. The simulator uses the 1 ns unit delay and names it.",
     "CBO and CBI: the description says CBO is low when Q7-Q0 are all high (up) or all low (down), without naming CBI; the switching table gives a CBI-to-CBO delay, so CBI is taken to take part. Whether LD affects CBO is not stated.",
     "Output type of CBO: the description says only the data outputs (Q) are three-state; totem-pole is taken from that, not stated.",
     "The book gives one delay per path, not split into PLH and PHL; both edges carry the same figure here.",
     "The function table's DECREMENT row is printed with CBI low (L); read from the scan at normal size."
   ],
-  "notes": "Military figures (book page 6-10): fmax 10.5 MHz, CBI-CBO 35/60, CK-Q 20/35, CK-CBO 55/95, enable/disable 20/45 ns typ/max; setup 60 ns, clock width 40 ns low, 30 ns high. Commercial clock low width also shows a typical 10 ns. Plain file: the lookup uses it for 74LS469.",
+  "notes": "Pins and logic from the datasheet in sources (familyUsed SN74LS469). This file holds no timing: no plain 74469 figures were found, and another family's are not used (they are in 74LS469.json).",
   "behaviour": {
     "kind": "logic",
     "source": "book pages 6-8, 6-9, 6-10 (PDF pages 251, 252, 253) - Monolithic Memories LSI Databook, 6th ed. (1985), section 6, SN54/74LS469",

@@ -139,8 +139,9 @@ namespace RetroSchematic.Tests
             // move_instance, move_into_block), validate (check_sheet, missing_chips,
             // check_readings, import_readings); set_block_offset (the whole-card plane) 97;
             // place_port and set_label_place (hand moving, PLAN step 5) 99; the logic simulator
-            // (sim_reset, sim_set_pin, sim_set_switch, sim_read, sim_run_script, sim_expect) 105
-            Assert.That(tools, Is.EqualTo(105));
+            // (sim_reset, sim_set_pin, sim_set_switch, sim_read, sim_run_script, sim_expect) 105;
+            // export_kicad and export_logisim (PLAN section 4, 2026-11-29) 107
+            Assert.That(tools, Is.EqualTo(107));
             Assert.That(typeof(SheetTools).GetCustomAttribute<McpServerToolTypeAttribute>(), Is.Not.Null);
         }
 

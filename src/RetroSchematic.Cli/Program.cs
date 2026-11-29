@@ -31,6 +31,10 @@ namespace RetroSchematic.Cli
             "    holding every part (written back to the same file unless out is given; .rsc or .rsx)\n" +
             "retroschematic pages <sheet> [--limit n]                  list the drawn pages and measure both page layouts: pages,\n" +
             "    wire length, crossings, labels and off-page markers\n" +
+            "retroschematic export <sheet> --kicad <out.net>            KiCad 9: the netlist (out.net) and a schematic beside it\n" +
+            "    (out.kicad_sch); every block flattened; an OPEN connection stops it and is listed\n" +
+            "retroschematic export <sheet> --logisim <out.circ>         Logisim-evolution 3.8: TTL parts from its TTL library, every\n" +
+            "    other part an empty subcircuit named as such; an OPEN connection stops it and is listed\n" +
             "retroschematic readings check <folder>                    check a card's reading files (pNN.txt; docs/3207-readings/README.md)\n" +
             "retroschematic readings sheet <folder> <sheet>            check them and write every read block into the sheet (saved,\n" +
             "    file stamp raised); the same as tools/card-readings.py check / sheet\n";
@@ -70,6 +74,9 @@ namespace RetroSchematic.Cli
                 Netlist netlist = NetlistReader.ReadFile(args[1]);
                 switch (args[0])
                 {
+                    case "export":
+                        return Export(args, netlist);
+
                     case "check":
                     {
                         Console.WriteLine($"{args[1]}: format version {netlist.FormatVersion}, {netlist.Parts.Count} parts, {netlist.Gates.Count} gates, {netlist.Nets.Count} nets - OK");
@@ -299,6 +306,57 @@ namespace RetroSchematic.Cli
                 Console.Error.WriteLine(e.Message);
                 return 1;
             }
+        }
+
+        /// <summary>
+        /// export SHEET --kicad OUT.net or --logisim OUT.circ: the same exports as File > Export
+        /// in the window and the MCP tools export_kicad and export_logisim.
+        /// </summary>
+        /// <param name="args">
+        /// The command line.
+        /// </param>
+        /// <param name="netlist">
+        /// The sheet.
+        /// </param>
+        /// <returns>
+        /// 0 when written, 1 when the export is refused (OPEN connections and other problems are
+        /// listed), 2 for a wrong command line.
+        /// </returns>
+        private static int Export(string[] args, Netlist netlist)
+        {
+            if (args.Length != 4 || (args[2] != "--kicad" && args[2] != "--logisim"))
+            {
+                Console.Error.Write(Help);
+                return 2;
+            }
+            string? cat = ChipCatalog.FindForSheet(args[1]);
+            ExportDesign design = ExportDesign.Build(netlist, cat == null ? null : new ChipCatalog(cat));
+            try
+            {
+                if (args[2] == "--kicad")
+                {
+                    string sch = Path.ChangeExtension(args[3], ".kicad_sch");
+                    File.WriteAllText(args[3], KiCadExport.Netlist(design));
+                    File.WriteAllText(sch, KiCadExport.Schematic(design, Path.GetFileNameWithoutExtension(sch)));
+                    Console.WriteLine($"Wrote {args[3]} and {sch}: {design.Parts.Count} parts, {design.Nets.Count} signals");
+                }
+                else
+                {
+                    LogisimResult result = LogisimExport.Write(design);
+                    File.WriteAllText(args[3], result.Text);
+                    Console.WriteLine($"Wrote {args[3]}: {design.Parts.Count} parts ({result.Mapped.Count} from the TTL library), {design.Nets.Count} signals");
+                    for (int i = 0; i < result.Notes.Count; i++)
+                        Console.WriteLine(result.Notes[i]);
+                }
+            }
+            catch (ExportException e)
+            {
+                Console.Error.WriteLine(e.Message);
+                return 1;
+            }
+            for (int i = 0; i < design.Notes.Count; i++)
+                Console.WriteLine(design.Notes[i]);
+            return 0;
         }
 
         /// <summary>

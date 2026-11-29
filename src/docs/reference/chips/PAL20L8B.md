@@ -52,10 +52,10 @@ Package DIP-24 · family PAL · catalogue file [catalog/chips/PAL20L8B.json](htt
 
 | From | To | Edge | Typ ns | Max ns | Conditions |
 |---|---|---|---|---|---|
-| any input or feedback | any output | PLH | 12 | 15 | commercial range (VCC 4.75-5.25 V, TA 0-75 C), test load R1 200 ohm, R2 390 ohm (1986 handbook page 2-76); the datasheet gives one tPD for both output edges |
-| any input or feedback | any output | PHL | 12 | 15 | commercial range (VCC 4.75-5.25 V, TA 0-75 C), test load R1 200 ohm, R2 390 ohm (1986 handbook page 2-76); the datasheet gives one tPD for both output edges |
-| any input | any output | PZX | 12 | 18 | commercial range (VCC 4.75-5.25 V, TA 0-75 C), test load R1 200 ohm, R2 390 ohm (1986 handbook page 2-76); tPZX, input to output enable through the enable product term |
-| any input | any output | PXZ | 12 | 15 | commercial range (VCC 4.75-5.25 V, TA 0-75 C), test load R1 200 ohm, R2 390 ohm (1986 handbook page 2-76); tPXZ, input to output disable through the enable product term |
+| any | any | PLH | 12 | 15 | commercial range (VCC 4.75-5.25 V, TA 0-75 C), test load R1 200 ohm, R2 390 ohm (1986 handbook page 2-76); the datasheet gives one tPD for both output edges |
+| any | any | PHL | 12 | 15 | commercial range (VCC 4.75-5.25 V, TA 0-75 C), test load R1 200 ohm, R2 390 ohm (1986 handbook page 2-76); the datasheet gives one tPD for both output edges |
+| any | any | PZX | 12 | 18 | commercial range (VCC 4.75-5.25 V, TA 0-75 C), test load R1 200 ohm, R2 390 ohm (1986 handbook page 2-76); tPZX, input to output enable through the enable product term |
+| any | any | PXZ | 12 | 15 | commercial range (VCC 4.75-5.25 V, TA 0-75 C), test load R1 200 ohm, R2 390 ohm (1986 handbook page 2-76); tPXZ, input to output disable through the enable product term |
 
 ## Not known
 
@@ -289,8 +289,8 @@ No sheet in this repository uses this chip yet.
       },
       "timing": [
         {
-          "from": "any input or feedback",
-          "to": "any output",
+          "from": "any",
+          "to": "any",
           "edge": "PLH",
           "minNs": null,
           "typNs": 12,
@@ -298,8 +298,8 @@ No sheet in this repository uses this chip yet.
           "conditions": "commercial range (VCC 4.75-5.25 V, TA 0-75 C), test load R1 200 ohm, R2 390 ohm (1986 handbook page 2-76); the datasheet gives one tPD for both output edges"
         },
         {
-          "from": "any input or feedback",
-          "to": "any output",
+          "from": "any",
+          "to": "any",
           "edge": "PHL",
           "minNs": null,
           "typNs": 12,
@@ -307,8 +307,8 @@ No sheet in this repository uses this chip yet.
           "conditions": "commercial range (VCC 4.75-5.25 V, TA 0-75 C), test load R1 200 ohm, R2 390 ohm (1986 handbook page 2-76); the datasheet gives one tPD for both output edges"
         },
         {
-          "from": "any input",
-          "to": "any output",
+          "from": "any",
+          "to": "any",
           "edge": "PZX",
           "minNs": null,
           "typNs": 12,
@@ -316,8 +316,8 @@ No sheet in this repository uses this chip yet.
           "conditions": "commercial range (VCC 4.75-5.25 V, TA 0-75 C), test load R1 200 ohm, R2 390 ohm (1986 handbook page 2-76); tPZX, input to output enable through the enable product term"
         },
         {
-          "from": "any input",
-          "to": "any output",
+          "from": "any",
+          "to": "any",
           "edge": "PXZ",
           "minNs": null,
           "typNs": 12,

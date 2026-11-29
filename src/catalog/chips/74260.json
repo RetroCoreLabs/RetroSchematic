@@ -114,37 +114,19 @@
   ],
   "state": null,
   "electrical": {
-    "outputLowMaxCurrentMa": 20,
-    "outputHighMaxCurrentMa": -1,
+    "outputLowMaxCurrentMa": null,
+    "outputHighMaxCurrentMa": null,
     "outputMaxVoltageV": null,
     "inputSchmitt": false,
-    "notes": "SN74F260 figures (page 2)."
+    "notes": "No figures: no plain 74260 datasheet was found (see unknown)."
   },
-  "timing": [
-    {
-      "from": "*A, *B, *C, *D, *E",
-      "to": "*Y",
-      "edge": "PLH",
-      "minNs": 1.7,
-      "typNs": 4,
-      "maxNs": 5.5,
-      "conditions": "VCC 5 V, TA 25 C, RL 500 ohm, CL 50 pF"
-    },
-    {
-      "from": "*A, *B, *C, *D, *E",
-      "to": "*Y",
-      "edge": "PHL",
-      "minNs": 1,
-      "typNs": 2.5,
-      "maxNs": 4,
-      "conditions": "VCC 5 V, TA 25 C, RL 500 ohm, CL 50 pF"
-    }
-  ],
+  "timing": [],
   "timingLimits": [],
   "unknown": [
+    "Delays and output currents of a plain 74260: no TI datasheet gives them. The TI 1976 TTL Data Book page 5-58 lists the 260 only as SN54S260/SN74S260. The simulator uses the 1 ns unit delay and names it.",
     "Only the SN74F260 sheet was read; no plain 74260 or 74LS260 figures are in this file."
   ],
-  "notes": "Over VCC 4.5-5.5 V and 0-70 C the SN74F260 gives tPLH 1.2-6.5 ns and tPHL 1-4.5 ns (page 2). Plain file: the lookup uses it for 74F260.",
+  "notes": "Pins and logic from the datasheet in sources (familyUsed SN74F260). This file holds no timing: no plain 74260 figures were found, and another family's are not used (they are in 74F260.json).",
   "behaviour": {
     "kind": "logic",
     "source": "page 1 - TI SN74F260 datasheet SDFS012A (January 1989, revised October 1993)",

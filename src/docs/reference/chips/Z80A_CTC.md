@@ -12,7 +12,7 @@ Package DIP-28 · family MOS LSI · catalogue file [catalog/chips/Z80A_CTC.json]
 | 2 | D5 | output |  | three-state | data bus bit 5 |
 | 3 | D6 | output |  | three-state | data bus bit 6 |
 | 4 | D7 | output |  | three-state | data bus bit 7 |
-| 5 | GND | ground |  |  |  |
+| 5 | GND | ground |  |  | ground |
 | 6 | /RD | input | low |  | read cycle status: with IORQ and CE low, the CPU reads the down-counter of the channel picked by CS1,CS0; with RD high during T1 and IORQ and CE low, the CTC makes an internal write (it has no write input) |
 | 7 | ZCTO0 | output |  | totem-pole | zero count/timeout of channel 0 (drawn ZC/TO0), active high pulse when the down-counter decrements to zero, in counter and timer mode; can drive Darlington transistors (IOHD -1.5 mA at 1.5 V) |
 | 8 | ZCTO1 | output |  | totem-pole | zero count/timeout of channel 1 (drawn ZC/TO1) |
@@ -76,14 +76,16 @@ Changes on: rising edge of CLK; active edge of CLK/TRGn (synchronised to CLK); I
 
 | From | To | Edge | Max ns | Conditions |
 |---|---|---|---|---|
-| CLK | D0 | PHL | 200 | clock rising to data out delay; add 10 ns per 50 pF more load, 200 pF max |
-| CLK | D0 | PXZ | 110 | clock falling to data out float |
-| M1 | IEO | PHL | 190 | M1 falling to IEO falling, interrupt immediately before M1; add 2 ns per 10 pF up to 100 pF |
-| IORQ | D0 | PHL | 160 | IORQ falling to data out (interrupt acknowledge cycle) |
+| CLK | D0, D1, D2, D3, D4, D5, D6, D7 | PHL | 200 | clock rising to data out delay; add 10 ns per 50 pF more load, 200 pF max |
+| CLK | D0, D1, D2, D3, D4, D5, D6, D7 | PLH | 200 | clock rising to data out delay; add 10 ns per 50 pF more load, 200 pF max |
+| CLK | D0, D1, D2, D3, D4, D5, D6, D7 | PXZ | 110 | clock falling to data out float |
+| /M1 | IEO | PHL | 190 | M1 falling to IEO falling, interrupt immediately before M1; add 2 ns per 10 pF up to 100 pF |
+| /IORQ | D0, D1, D2, D3, D4, D5, D6, D7 | PHL | 160 | IORQ falling to data out (interrupt acknowledge cycle) |
+| /IORQ | D0, D1, D2, D3, D4, D5, D6, D7 | PLH | 160 | IORQ falling to data out (interrupt acknowledge cycle) |
 | IEI | IEO | PHL | 130 | IEI falling to IEO falling |
 | IEI | IEO | PLH | 160 | IEI rising to IEO rising, after ED decode |
-| CLK | ZCTO0 | PLH | 190 | clock rising to ZC/TO rising |
-| CLK | ZCTO0 | PHL | 190 | clock falling to ZC/TO falling |
+| CLK | ZCTO0, ZCTO1, ZCTO2 | PLH | 190 | clock rising to ZC/TO rising |
+| CLK | ZCTO0, ZCTO1, ZCTO2 | PHL | 190 | clock falling to ZC/TO falling |
 
 ## Timing limits
 
@@ -180,7 +182,8 @@ No sheet in this repository uses this chip yet.
         {
           "pin": 5,
           "name": "GND",
-          "role": "ground"
+          "role": "ground",
+          "text": "ground"
         },
         {
           "pin": 6,
@@ -395,7 +398,7 @@ No sheet in this repository uses this chip yet.
       "timing": [
         {
           "from": "CLK",
-          "to": "D0",
+          "to": "D0, D1, D2, D3, D4, D5, D6, D7",
           "edge": "PHL",
           "minNs": null,
           "typNs": null,
@@ -405,7 +408,17 @@ No sheet in this repository uses this chip yet.
         },
         {
           "from": "CLK",
-          "to": "D0",
+          "to": "D0, D1, D2, D3, D4, D5, D6, D7",
+          "edge": "PLH",
+          "minNs": null,
+          "typNs": null,
+          "maxNs": 200,
+          "conditions": "clock rising to data out delay; add 10 ns per 50 pF more load, 200 pF max",
+          "symbol": "TdC(DO)"
+        },
+        {
+          "from": "CLK",
+          "to": "D0, D1, D2, D3, D4, D5, D6, D7",
           "edge": "PXZ",
           "minNs": null,
           "typNs": null,
@@ -414,7 +427,7 @@ No sheet in this repository uses this chip yet.
           "symbol": "TdC(DOz)"
         },
         {
-          "from": "M1",
+          "from": "/M1",
           "to": "IEO",
           "edge": "PHL",
           "minNs": null,
@@ -424,9 +437,19 @@ No sheet in this repository uses this chip yet.
           "symbol": "TdM1(IEO)"
         },
         {
-          "from": "IORQ",
-          "to": "D0",
+          "from": "/IORQ",
+          "to": "D0, D1, D2, D3, D4, D5, D6, D7",
           "edge": "PHL",
+          "minNs": null,
+          "typNs": null,
+          "maxNs": 160,
+          "conditions": "IORQ falling to data out (interrupt acknowledge cycle)",
+          "symbol": "TdIO(DOI)"
+        },
+        {
+          "from": "/IORQ",
+          "to": "D0, D1, D2, D3, D4, D5, D6, D7",
+          "edge": "PLH",
           "minNs": null,
           "typNs": null,
           "maxNs": 160,
@@ -455,7 +478,7 @@ No sheet in this repository uses this chip yet.
         },
         {
           "from": "CLK",
-          "to": "ZCTO0",
+          "to": "ZCTO0, ZCTO1, ZCTO2",
           "edge": "PLH",
           "minNs": null,
           "typNs": null,
@@ -465,7 +488,7 @@ No sheet in this repository uses this chip yet.
         },
         {
           "from": "CLK",
-          "to": "ZCTO0",
+          "to": "ZCTO0, ZCTO1, ZCTO2",
           "edge": "PHL",
           "minNs": null,
           "typNs": null,
