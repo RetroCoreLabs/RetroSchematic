@@ -101,7 +101,7 @@ namespace RetroSchematic.Render
         {
             LayoutOptions options = new() { Catalog = catalog, ShowBuses = request.ShowBuses, NameStyle = request.NameStyle };
             if (CardPages.HasPages(netlist))
-                options.Pages = PageSet.Of(netlist, request.Mode ?? netlist.PageLayout ?? PageLayoutMode.AsOriginal, PageSet.DefaultChipLimit);
+                options.Pages = PageSet.Of(netlist, request.Mode ?? netlist.PageLayout ?? PageLayoutMode.AsOriginal, PageSet.ChipLimitFor(netlist));
             int first = 0, last = 0;
             if (options.Pages != null && request.Page == "all")
                 last = options.Pages.Pages.Count - 1;

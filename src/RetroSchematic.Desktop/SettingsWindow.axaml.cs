@@ -60,6 +60,17 @@ namespace RetroSchematic.Desktop
         public Dictionary<string, ComboBox> SheetControls { get; } = new(StringComparer.Ordinal);
 
         /// <summary>
+        /// The text box of each fixed number (settings.json), by its key, holding the value for all
+        /// sheets (<see cref="ToolSettings"/>).
+        /// </summary>
+        public Dictionary<string, TextBox> NumberControls { get; } = new(StringComparer.Ordinal);
+
+        /// <summary>
+        /// This sheet's own chips per page (empty = use the value for all sheets).
+        /// </summary>
+        public TextBox? SheetChipsPerPage { get; private set; }
+
+        /// <summary>
         /// Handles the settings being applied.
         /// </summary>
         public delegate void AppliedHandler();
@@ -99,6 +110,7 @@ namespace RetroSchematic.Desktop
             for (int r = 0; r < Keys.Length; r++)
                 AddRow(r + 1, Keys[r], s_labels[r], r == 0 ? s_nameChoices : r == 1 ? s_symbolChoices : r == 2 ? themeNames.ToArray() : Keys[r] == "width" ? s_widthChoices : null);
             AddBusRow(Keys.Length + 1);
+            AddNumberRows(Keys.Length + 2);
             Fill();
         }
 
@@ -115,6 +127,9 @@ namespace RetroSchematic.Desktop
         {
             UiSettings.Instance.FromDefaults(ReadDefaults());
             SaveProblem = UiSettings.Instance.Save();
+            string? numbers = ApplyNumbers();
+            if (numbers != null)
+                SaveProblem = SaveProblem == null ? numbers : SaveProblem + " " + numbers;
             if (_session != null)
             {
                 SheetDisplay next = ReadSheet();
@@ -177,6 +192,85 @@ namespace RetroSchematic.Desktop
             AddCell(sheet, row, 2);
         }
 
+        /// <summary>
+        /// The fixed numbers: one row each with its value for all sheets (settings.json); the
+        /// reason is the row's tooltip. Chips per page may also be set for this sheet.
+        /// </summary>
+        /// <param name="row">
+        /// The first grid row.
+        /// </param>
+        private void AddNumberRows(int row)
+        {
+            Rows.RowDefinitions.Add(new RowDefinition(GridLength.Auto));
+            AddCell(new TextBlock { Text = "Fixed numbers (settings.json)", Classes = { "fluent-text" }, FontWeight = Avalonia.Media.FontWeight.Bold }, row, 0);
+            IReadOnlyList<ToolSetting> all = ToolSettings.All;
+            for (int i = 0; i < all.Count; i++)
+            {
+                int r = row + 1 + i;
+                Rows.RowDefinitions.Add(new RowDefinition(GridLength.Auto));
+                string tip = all[i].Reason + " Default " + all[i].Default.ToString(System.Globalization.CultureInfo.InvariantCulture) + " " + all[i].Unit + ".";
+                TextBlock label = new() { Text = all[i].Key + " (" + all[i].Unit + ")", Classes = { "fluent-text" }, VerticalAlignment = VerticalAlignment.Center };
+                ToolTip.SetTip(label, tip);
+                AddCell(label, r, 0);
+                TextBox box = new() { Width = 180, Classes = { "fluent-textbox" } };
+                ToolTip.SetTip(box, tip);
+                NumberControls[all[i].Key] = box;
+                AddCell(box, r, 1);
+                if (all[i].Key == "pages.chipsPerPage")
+                {
+                    SheetChipsPerPage = new TextBox { Width = 180, Classes = { "fluent-textbox" }, IsEnabled = _session != null, Watermark = UseDefault };
+                    AddCell(SheetChipsPerPage, r, 2);
+                }
+                else
+                {
+                    AddCell(new TextBlock { Text = "(all sheets)", Classes = { "fluent-text" }, VerticalAlignment = VerticalAlignment.Center }, r, 2);
+                }
+            }
+        }
+
+        /// <summary>
+        /// Takes the fixed numbers from their boxes into <see cref="ToolSettings.Current"/> and
+        /// writes settings.json. A box that does not hold a whole number of at least 1 keeps the
+        /// old value, and is named.
+        /// </summary>
+        /// <returns>
+        /// Why a value was not taken or the file not written, or null.
+        /// </returns>
+        private string? ApplyNumbers()
+        {
+            ToolSettings next = new();
+            List<string> bad = new();
+            IReadOnlyList<ToolSetting> all = ToolSettings.All;
+            for (int i = 0; i < all.Count; i++)
+            {
+                string key = all[i].Key;
+                next.Set(key, ToolSettings.Current.Get(key));
+                if (!double.TryParse(NumberControls[key].Text, System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out double v))
+                {
+                    bad.Add(key);
+                    continue;
+                }
+                try
+                {
+                    next.Set(key, v);
+                }
+                catch (ArgumentException)
+                {
+                    bad.Add(key);
+                }
+            }
+            ToolSettings.Current = next;
+            try
+            {
+                next.Save(ToolSettings.DefaultFile);
+            }
+            catch (Exception e) when (e is System.IO.IOException or UnauthorizedAccessException)
+            {
+                return "The settings file could not be written: " + e.Message;
+            }
+            return bad.Count == 0 ? null : "Not a whole number of at least 1, kept as it was: " + string.Join(", ", bad) + ".";
+        }
+
         private void AddCell(Control c, int row, int column)
         {
             c.Margin = new Avalonia.Thickness(2, 4);
@@ -201,7 +295,15 @@ namespace RetroSchematic.Desktop
             DefaultControls["pulse"].SelectedIndex = d.TracePulse ? 0 : 1;
             DefaultControls["width"].SelectedIndex = WidthIndex(d.LineWidth);
 
+            for (int i = 0; i < ToolSettings.All.Count; i++)
+            {
+                string key = ToolSettings.All[i].Key;
+                NumberControls[key].Text = ToolSettings.Current.Get(key).ToString(System.Globalization.CultureInfo.InvariantCulture);
+            }
+
             SheetDisplay s = _session?.SheetDisplay ?? new SheetDisplay();
+            if (SheetChipsPerPage != null)
+                SheetChipsPerPage.Text = s.ChipsPerPage?.ToString(System.Globalization.CultureInfo.InvariantCulture) ?? "";
             SheetControls["names"].SelectedIndex = SignalNames.TryParseStyle(s.NameStyle, out SignalNameStyle ns) ? (int)ns + 1 : 0;
             SheetControls["symbols"].SelectedIndex = DisplaySettings.TryParseSymbols(s.Symbols, out SymbolStyle sy) ? (sy == SymbolStyle.Modern ? 2 : 1) : 0;
             SheetControls["theme"].SelectedIndex = s.Theme == null || ThemeIndex(s.Theme) < 0 ? 0 : ThemeIndex(s.Theme) + 1;
@@ -257,6 +359,9 @@ namespace RetroSchematic.Desktop
             i = SheetControls["width"].SelectedIndex;
             if (i > 0)
                 s.LineWidth = DisplaySettings.LineWidthChoices[i - 1];
+            // an empty box (or one that is not a whole number of at least 1) uses the value for all sheets
+            if (SheetChipsPerPage != null && int.TryParse(SheetChipsPerPage.Text, System.Globalization.NumberStyles.None, System.Globalization.CultureInfo.InvariantCulture, out int chips) && chips >= 1)
+                s.ChipsPerPage = chips;
             return s;
         }
 
@@ -308,7 +413,7 @@ namespace RetroSchematic.Desktop
         private static bool Same(SheetDisplay a, SheetDisplay b)
             => a.NameStyle == b.NameStyle && a.Symbols == b.Symbols && a.Theme == b.Theme && a.PinNumbers == b.PinNumbers
             && a.BoardPositions == b.BoardPositions && a.PortArrows == b.PortArrows && a.Buses == b.Buses && a.TracePulse == b.TracePulse
-            && a.LineWidth == b.LineWidth;
+            && a.LineWidth == b.LineWidth && a.ChipsPerPage == b.ChipsPerPage;
 
         private void OnOk(object? sender, RoutedEventArgs e)
         {

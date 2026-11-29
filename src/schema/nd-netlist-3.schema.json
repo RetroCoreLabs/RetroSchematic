@@ -1602,6 +1602,11 @@
           "minimum": 0.5,
           "maximum": 3,
           "description": "How thick every line is drawn, as a factor of the normal widths (1 = normal)."
+        },
+        "chipsPerPage": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "A block with more chips than this is split into pages on this sheet; missing = the settings file's pages.chipsPerPage (default 16). Layout only."
         }
       }
     },

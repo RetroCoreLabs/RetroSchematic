@@ -59,7 +59,8 @@ namespace RetroSchematic.Model
             + "Races between paths are not shown. One-shots and delay lines are lengths of time: they give X and say they need delay mode.";
 
         // the most passes at one moment in logic-only mode before the run is called unsettled
-        private const int MaxPassesAtOneMoment = 100_000;
+        // settings file, sim.maxPassesAtOneMoment (default 100000)
+        private static int MaxPassesAtOneMoment => ToolSettings.Current.SimMaxPassesAtOneMoment;
 
         // driver kinds
         internal const byte TotemPole = 0;

@@ -181,7 +181,62 @@ namespace RetroSchematic.Model
         /// Where in the datasheet the formula is printed.
         /// </summary>
         public string Source { get; init; } = "";
+
+        /// <summary>
+        /// Points of K read from a datasheet graph (the file's <c>kGraph</c>), used where the
+        /// formula does not hold (at or below <see cref="MinCextPf"/>): capacitor in pF and K, sorted
+        /// by capacitor. Empty when the file has none.
+        /// </summary>
+        public List<KGraphPoint> KGraph { get; } = new();
+
+        /// <summary>
+        /// Where the graph is printed (the <c>kGraph</c> object's <c>source</c>).
+        /// </summary>
+        public string KGraphSource { get; set; } = "";
+
+        /// <summary>
+        /// K for a capacitor from the graph points: a straight line between the two read points on
+        /// each side, along the logarithm of the capacitor (the graph's capacitor axis is
+        /// logarithmic). Never outside the read points.
+        /// </summary>
+        /// <param name="cextPf">
+        /// The capacitor in pF.
+        /// </param>
+        /// <param name="k">
+        /// K, or 0 when the capacitor is outside the points.
+        /// </param>
+        /// <returns>
+        /// True when the capacitor lies between the first and the last read point.
+        /// </returns>
+        public bool TryKFromGraph(double cextPf, out double k)
+        {
+            k = 0;
+            if (KGraph.Count < 2 || cextPf < KGraph[0].CextPf || cextPf > KGraph[KGraph.Count - 1].CextPf)
+                return false;
+            for (int i = 0; i + 1 < KGraph.Count; i++)
+            {
+                KGraphPoint a = KGraph[i];
+                KGraphPoint b = KGraph[i + 1];
+                if (cextPf > b.CextPf)
+                    continue;
+                double t = (Math.Log10(cextPf) - Math.Log10(a.CextPf)) / (Math.Log10(b.CextPf) - Math.Log10(a.CextPf));
+                k = a.K + t * (b.K - a.K);
+                return true;
+            }
+            return false;
+        }
     }
+
+    /// <summary>
+    /// One point read from a one-shot's K graph: the capacitor in pF and K there.
+    /// </summary>
+    /// <param name="CextPf">
+    /// The capacitor in pF.
+    /// </param>
+    /// <param name="K">
+    /// The factor K read at that capacitor.
+    /// </param>
+    public readonly record struct KGraphPoint(double CextPf, double K);
 
     /// <summary>
     /// A named step between inputs and outputs (a carry inside an adder). Other formulas may use
@@ -611,7 +666,7 @@ namespace RetroSchematic.Model
                 if (pinNames.IndexOf(o.Pin) < 0)
                     errors.Add("output " + o.Pin + " is not a pin of the chip");
                 CheckFormula(o.Formula, names, o.Pin, errors);
-                if (o.Type is not ("totem-pole" or "open-collector" or "open-collector-high-voltage" or "three-state" or "open-emitter"))
+                if (o.Type is not ("totem-pole" or "passive" or "open-collector" or "open-collector-high-voltage" or "three-state" or "open-emitter"))
                     errors.Add(o.Pin + ": output type \"" + o.Type + "\" is not known");
                 if (o.OutputEnable != null)
                 {
@@ -726,6 +781,16 @@ namespace RetroSchematic.Model
                 Source = Str(p, "source"),
             };
             StrList(p, "cPins", f.CPins);
+            if (p.TryGetProperty("kGraph", out JsonElement g) && g.ValueKind == JsonValueKind.Object)
+            {
+                f.KGraphSource = Str(g, "source");
+                if (g.TryGetProperty("points", out JsonElement pts) && pts.ValueKind == JsonValueKind.Array)
+                {
+                    for (int i = 0; i < pts.GetArrayLength(); i++)
+                        f.KGraph.Add(new KGraphPoint(Num(pts[i], "cextPf") ?? 0, Num(pts[i], "k") ?? 0));
+                }
+                f.KGraph.Sort(static (a, b) => a.CextPf.CompareTo(b.CextPf));
+            }
             return f;
         }
 

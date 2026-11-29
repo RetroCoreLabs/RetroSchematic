@@ -25,7 +25,7 @@ namespace RetroSchematic.Tests
 
         private static readonly HashSet<string> OutputTypes = new()
         {
-            "totem-pole", "open-collector", "open-collector-high-voltage", "three-state", "open-emitter",
+            "totem-pole", "open-collector", "open-collector-high-voltage", "three-state", "open-emitter", "passive",
         };
 
         [Test]

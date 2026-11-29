@@ -38,6 +38,11 @@ namespace RetroSchematic.Mcp
             // server info a client sees at the handshake - from the build stamp, see
             // RetroSchematic.Model/BuildIdentity.cs
             Console.Error.WriteLine(BuildIdentity.Describe("retroschematic-mcp"));
+            // the fixed numbers (page split, wire limits) from the same settings file the window
+            // and the command-line tool read; a broken file is said on standard error
+            string? settingsProblem = ToolSettings.LoadDefaultFile();
+            if (settingsProblem != null)
+                Console.Error.WriteLine(settingsProblem);
             builder.Services.AddMcpServer(o =>
                 {
                     o.ServerInfo = new Implementation

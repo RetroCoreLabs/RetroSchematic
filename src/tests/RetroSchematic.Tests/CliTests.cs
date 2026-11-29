@@ -59,6 +59,16 @@ namespace RetroSchematic.Tests
         }
 
         [Test]
+        public void Settings_ListsEveryFixedNumber_WithItsDefault()
+        {
+            Assert.That(Run(out string output, out string error, "settings"), Is.EqualTo(0), error);
+            Assert.That(output, Does.Contain("not there: every value is its default"));
+            Assert.That(output, Does.Contain("pages.chipsPerPage = 16 chips (default 16)"));
+            Assert.That(output, Does.Contain("layout.maxWiredPins = 6 pins (default 6)"));
+            Assert.That(output, Does.Contain("wholeCard.longHop = 3000 drawing units (default 3000)"));
+        }
+
+        [Test]
         public void Simulate_WritesJsonPerStep_AndAVcdFile()
         {
             string script = _out + ".sim";

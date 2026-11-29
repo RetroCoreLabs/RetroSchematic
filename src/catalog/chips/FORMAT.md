@@ -60,7 +60,7 @@ checks it.
 | `input` | ordinary logic input | `schmitt: true` if it is a Schmitt trigger input |
 | `clock` | input whose EDGE makes something happen | `edge`: `rising` or `falling` |
 | `enable` | input that switches outputs on or off | `active`: `high`/`low`; `controls`: the output pin numbers; `whenInactive`: what those outputs do when it is not active: `float` (three-state, Z), `low`, `high`, or `hold` |
-| `output` | logic output | `outputType`: `totem-pole`, `open-collector`, `open-collector-high-voltage`, `three-state`, `open-emitter` |
+| `output` | logic output | `outputType`: `totem-pole`, `open-collector`, `open-collector-high-voltage`, `three-state`, `open-emitter`, `passive` (a tap of a passive delay line: no supply, the input level later) |
 | `analog` | not a logic pin (timing resistor/capacitor, reference) | `text` |
 | `nc` | not connected | |
 
@@ -175,8 +175,9 @@ Examples:
 
 A family part (74LS00, 74S04, 74F74) with no file of its own is read from the plain file (or the
 74S file) for its pins and logic. Its delays are taken from that file only when one of its
-sources has `familyUsed` naming that very part (`SN74LS11` names 74LS11; `SN74LS125A` does not
-name 74LS125). Otherwise the simulator uses the 1 ns unit delay and says "family delays not known"
+sources has `familyUsed` naming that very part (`SN74LS11` names 74LS11). A revision letter is
+never dropped by this rule (`SN74LS125A` does not name 74LS125): revisions have their own sets,
+see Revisions below. Otherwise the simulator uses the 1 ns unit delay and says "family delays not known"
 in its notes. A family file is made by copying the plain file and editing id, family, sources,
 electrical, timing, timingLimits, unknown, notes and the page citations from the family's datasheet.
 
@@ -184,6 +185,60 @@ Where the datasheet's words cover pins that a single field cannot (74240: G1 ena
 outputs), the entry is written once per group with the same figures. `ChipTimingTests` checks that
 every entry of every chip used on a card sheet (sheets/**) resolves; entries still in loose words
 are listed in docs/BUGS.md (B23).
+
+## Revisions
+
+One chip file per part. A revision of the same part (the A in 74LS74A, the B in 75176B) is
+not a file of its own: it is a set in the part's `revisions` list, holding only what differs.
+The file's own top-level `timing`, `timingLimits`, `electrical` and `sources` are the default
+set, for the part with no letter. Pins, functions and behaviour are shared by every revision.
+Families (74, 74LS, 74S, 74F) are different parts and keep their own files.
+
+```json
+"revisions": [
+  {"revision": "A", "part": "74LS74A",
+   "sources": [{"document": "TI The TTL Data Book, 2nd ed. 1976", "pages": "6-56, 6-57", "familyUsed": "SN74LS74A"}],
+   "timing": [ ... ], "timingLimits": [ ... ], "electrical": { ... }}
+]
+```
+
+| field | meaning |
+|---|---|
+| `revision` | the letter, one upper-case letter |
+| `part` | the exact type the drawing writes: the file's `id` followed by the letter |
+| `sources` | the datasheets the set's figures were read from (always at least one) |
+| `timing`, `timingLimits`, `electrical` | optional; a field the set leaves out is the default set's |
+
+A drawing's type picks the set exactly: a part typed `74LS74A` with no `74LS74A.json` is read from
+`74LS74.json` when its `revisions` list has a set whose `part` is `74LS74A`, and the simulator then
+takes that set's `timing` (`ChipInfo.Revision`, `ChipTimingReader.Read(path, revision)`). A letter
+the list does not name is not found. A part typed `74LS74` gets the default set. Where the only
+datasheet read is the revision's (the 1976 TI book lists the SN74LS74A, no plain 'LS74), the
+default set is left empty (`timing: []`, electrical figures `null`, a line in `unknown`), so the
+plain part runs with the 1 ns unit delay and says so. Files with a revisions set (2026-11-29):
+74LS74, 74151, 74F161, 75107, 75108, 75361 (A, all figures), 75176 (B, all figures), 74LS125 and
+74LS139 (A, sources only: their default figures equal the A sheet's, see their `notes`).
+`ChipRevisionTests` checks every set.
+
+Files whose source names a part with a letter that was not moved (TL061C, MC14536B, 2532B) are
+left as they are: whether that letter is a revision of the same part was not checked.
+
+## Names
+
+A drawing's type finds its file in this order (`ChipCatalog.Get`); the first that gives a file wins,
+so an exact file always wins:
+
+1. the exact name (`MC4007.json` for MC4007);
+2. a revision set of the part's file (74LS74A, see Revisions);
+3. the plain or the Schottky file of a 74 family part (see Naming the pins of a timing entry);
+4. the other forms of the name (`ChipCatalog.NameForms`), each tried by steps 1-3: the part before
+   a slash (`VP12/12` -> `VP12`), then without a maker's prefix, without a package suffix, and
+   without both (`SN74LS00N` -> `74LS00N`, `SN74LS00`, `74LS00`).
+
+Maker prefixes (dropped only when a digit follows): `SN`, `DM`, `MC`, `N` (owner's list,
+2026-11-29). Package suffixes (dropped only after a digit, or after a revision letter that follows a
+digit): `CP`, `N`, `J`, `W`, `D`, `P`, `L`. The file found is named in `ReadFrom`.
+`ChipNameLookupTests` checks it.
 
 ## Unknown
 
@@ -219,10 +274,10 @@ every pin it names exists, every output pin has an entry, every fact has a `sour
 | field | meaning |
 |---|---|
 | `kind` | `logic`, or `none` with a `reason` when there is no datasheet or no logic function (an optocoupler). A chip whose datasheet does describe a behaviour never gets `none`. |
-| `outputs[]` | one per output pin: `formula` (its value while it drives), `type` (`totem-pole`, `open-collector`, `open-collector-high-voltage`, `three-state`, `open-emitter`), `outputEnable` |
+| `outputs[]` | one per output pin: `formula` (its value while it drives), `type` (`totem-pole`, `open-collector`, `open-collector-high-voltage`, `three-state`, `open-emitter`, `passive`), `outputEnable`. A `passive` output (DC1035T delay line tap: `T50 = IN` with a 50 ns timing entry) gets every change of its formula after its delay, however short the pulse (transport delay); every other output drops a change that a newer one replaces before it arrives (inertial delay). It drives the line like a totem-pole output, it is not drawn as a gate, and in logic-only mode the chip gives X and says it needs delay mode |
 | `outputEnable` | `pins`: every pin that must be at its `active` level (`high`/`low`) for the output to drive; `when` (optional): a formula expression that must also be 1, for an enable made from stored bits (a RAM drives only while `CE AND NOT LCS`, LCS being chip select latched at the rise of CE); at least one of the two; `disabled`: `Z` (floats), `0` or `1` while it does not |
 | `stored[]` | one per stored bit. `kind`: `flip-flop`, `latch`, `counter`, `one-shot`. `next`: the value it takes, as a formula with the bit's name as target. `clock`: `pin` or `when` (an expression, for a clock made of several pins or a ripple stage) and `edge`: `rising` (L->H), `falling` (H->L), `level-high`, `level-low` (a latch follows while the level holds). `set`/`clear`: a pin that forces 1/0 at once, with `whenSetAndClear` saying which wins. `async`: a list of `{when, value}` rules for an at-once load that needs more than one pin; the first that acts wins. A one-shot has `pulseWidth` (datasheet words) and `retriggerable` instead of `next`. |
-| `pulseFormula` | one-shot only, optional: the datasheet's width formula as data, width in seconds = `k` x Cext (F) x (Rext (ohm) + `addOhm`). Rext is the one resistor from `rPin` to a high supply on the sheet, Cext the one capacitor between the two `cPins`; `minCextPf`: the formula holds only above this capacitor value; `withoutDiode: true`: it is for the circuit with no diode on `rPin`; `source`. 74221: `k` 0.6931 (ln 2); 74123: `k` 0.28, `addOhm` 700, `minCextPf` 1000. Without it the simulator gives the pulse as X |
+| `pulseFormula` | one-shot only, optional: the datasheet's width formula as data, width in seconds = `k` x Cext (F) x (Rext (ohm) + `addOhm`). Rext is the one resistor from `rPin` to a high supply on the sheet, Cext the one capacitor between the two `cPins`; `minCextPf`: the formula holds only above this capacitor value; `withoutDiode: true`: it is for the circuit with no diode on `rPin`; `source`. 74221: `k` 0.6931 (ln 2); 74123: `k` 0.28, `addOhm` 700, `minCextPf` 1000. `kGraph` (optional): `{readFrom: "graph", source, points: [{cextPf, k}]}`, K read from a datasheet graph at named capacitor values, used at or below `minCextPf`: the simulator takes K on a straight line between the two read points on each side (along the log of Cext, as the graph's axis is logarithmic), never outside the first and last point; outside them the pulse is X with a note naming the range. 74LS123: nine points from 100 pF to 1 uF read from TI SDLS043 page 9, Figure 7. Without it the simulator gives the pulse as X |
 | `internal[]` | named steps (`formula` with the step's name as target), such as an adder's carries |
 | `conditions[]` | logic values made from analog levels (`name`, `meaning` with the datasheet's thresholds), such as a line receiver's input threshold |
 | `memory` | `name`, `words`, `width`, `address` (least significant first; pins, or stored bits when the chip latches its address: the 2107B takes A0..A11 into LA0..LA11 at the rise of CE, the MK4096 takes A0..A5 into ROW0..ROW5 at the fall of RAS and into COL0..COL5 at the fall of CAS, and `address` lists those bits), `writeAddress` when it differs, `dataIn`, `write` (`when` + `edge`); formulas read the addressed word's bit n as name + n (`M1`) |

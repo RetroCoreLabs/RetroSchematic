@@ -155,13 +155,13 @@ namespace RetroSchematic.Render
         /// <summary>
         /// A signal with more pins than this is never drawn as a wire.
         /// </summary>
-        public const int MaxWiredPins = 6;
+        public static int MaxWiredPins => RetroSchematic.Model.ToolSettings.Current.MaxWiredPins; // settings file, layout.maxWiredPins (default 6)
 
         /// <summary>
         /// A signal whose pins spread further than this (drawing units, across or down) is never
         /// drawn as a wire.
         /// </summary>
-        public const double WireReach = 420;
+        public static double WireReach => RetroSchematic.Model.ToolSettings.Current.WireReach; // settings file, layout.wireReach (default 420)
 
         /// <summary>
         /// Font size of signal names.

@@ -163,12 +163,12 @@ namespace RetroSchematic.Tests
         [TestCase("FD1797_02", "/RE", "DRQ", OutputEdge.HighToLow, Description = "TDRR: DRQ goes low on reset (FD179X-02 page 19); was PLH")]
         [TestCase("Z80A_CPU", "PHI", "A0", OutputEdge.DrivenToFloat, Description = "tF(AD) is from the clock (Z80 spec page 9); was from /BUSRQ")]
         [TestCase("AM29864", "T0", "R0", OutputEdge.LowToHigh, Description = "T to R delay (AMD 1985 page 8-62); was missing")]
-        [TestCase("75176", "D", "B", OutputEdge.LowToHigh, Description = "B is a driver output too (SLLS101I page 6); was A only")]
+        [TestCase("75176B", "D", "B", OutputEdge.LowToHigh, Description = "B is a driver output too (SLLS101I page 6, SN75176B: the file's revision B set); was A only")]
         [TestCase("TBP24S41", "/G2", "Q0", OutputEdge.DrivenToFloat, Description = "/G2 disable (TI 1981 page 2-24); was missing")]
         public void DatasheetFix_IsInTheChipFile(string id, string fromPin, string toPin, OutputEdge edge)
         {
             ChipInfo chip = new ChipCatalog(CatalogFolder).Get(id)!;
-            List<TimingArc> arcs = ChipTimingReader.Read(Path.Combine(CatalogFolder, "chips", id + ".json"));
+            List<TimingArc> arcs = ChipTimingReader.Read(Path.Combine(CatalogFolder, "chips", (chip.ReadFrom ?? id) + ".json"), chip.Revision);
             List<TimingPath> paths = new();
             bool found = false;
             for (int a = 0; a < arcs.Count && !found; a++)

@@ -36,7 +36,7 @@ namespace RetroSchematic.Tests
             Assert.That(r.Text, Does.Contain("module rs_COM2601 ("));
             Assert.That(string.Join("\n", r.Stubs), Does.Contain("COM2601: no model"));
             // the part with no chip file is listed; a lever with no setting holds its lines at x, named
-            Assert.That(string.Join("\n", r.Stubs), Does.Contain("part 18-19E (VP12/12) has no chip file"));
+            Assert.That(string.Join("\n", r.Stubs), Does.Contain("VP12/12: no model"));
             Assert.That(string.Join("\n", r.XLines), Does.Contain("lever 1 of switch 15E: its position is not known"));
             // every clock from a gate and every at-once set and clear is listed
             Assert.That(string.Join("\n", r.Warnings), Does.Contain("clock from a gate: 3C (7474)"));
@@ -262,6 +262,56 @@ namespace RetroSchematic.Tests
             {
                 Directory.Delete(dir, true);
             }
+        }
+
+        // TI 1976 TTL Data Book page 5-22 (74) and page 5-34 (112), function tables: PRESET L,
+        // CLEAR L gives Q H and Q-bar H ("nonstable"), read from the page images 2026-11-29
+        private static Netlist PresetAndClear()
+        {
+            Netlist n = new() { Format = "nd-netlist", FormatVersion = 1 };
+            n.Parts.Add(new Part { Ref = "U1", Type = "7474" });
+            n.Parts.Add(new Part { Ref = "U2", Type = "74LS112" });
+            string[] nets =
+            {
+                "PR:U1.4 U2.4 P.1", "CLR:U1.1 U2.15 P.2", "D:U1.2 U2.3 U2.2 P.3", "CK:U1.3 U2.1 P.4",
+                "Q74:U1.5", "QB74:U1.6", "Q112:U2.5", "QB112:U2.6", "VCC:U1.14 U2.16", "GND:U1.7 U2.8",
+            };
+            for (int i = 0; i < nets.Length; i++)
+            {
+                int colon = nets[i].IndexOf(':');
+                Net net = new() { Name = nets[i].Substring(0, colon), Active = ActiveLevel.None };
+                string[] pins = nets[i].Substring(colon + 1).Split(' ');
+                for (int k = 0; k < pins.Length; k++)
+                    net.Pins.Add(new PinReference { At = pins[k], Confidence = Confidence.Read });
+                n.Nets.Add(net);
+            }
+            return n;
+        }
+
+        private const string BothActScript = "set P.3 0\nset P.4 0\nset P.1 1\nset P.2 1\nstable\nset P.1 0\nset P.2 0\nstable\n"
+            + "expect Q74 1\nexpect QB74 1\nexpect Q112 1\nexpect QB112 1\n";
+
+        [Test]
+        public void PresetAndClearTogether_TheSimulatorGivesBothOutputsHigh()
+        {
+            VerilogTestBenchResult r = VerilogTestBench.Write(PresetAndClear(), new ChipCatalog(CatalogFolder), BothActScript);
+            Assert.That(r.SimFailures, Is.Empty);
+            Assert.That(r.Checks, Is.EqualTo(4));
+        }
+
+        [TestCase(VerilogForm.Simulation)]
+        [TestCase(VerilogForm.Synthesis)]
+        [Category("VerilogTools")]
+        public void PresetAndClearTogether_RunInIcarus_GivesBothOutputsHigh(VerilogForm form)
+        {
+            RequireTool("iverilog");
+            VerilogTestBenchResult r = VerilogTestBench.Write(PresetAndClear(), new ChipCatalog(CatalogFolder), BothActScript, form);
+            Assert.That(r.SimFailures, Is.Empty, "the simulator itself");
+            string output = RunIcarus(r.Design.Text, r.Text);
+            if (form == VerilogForm.Synthesis)
+                CompareKnownLines(r, output);
+            else
+                CompareWithSimulator(r, output);
         }
 
         // compares the lines the simulator knows (0 or 1); x and z lines have no two-value form

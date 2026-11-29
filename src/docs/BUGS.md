@@ -829,8 +829,13 @@ simulator's value on every line it knows and pass every expect.
   (75154), memories, parts with no behaviour (COM2601), parts with no chip file (VP12/12). Every
   level the sheet does not give (a line nothing drives and nothing pulls, a supply that is not a
   logic level, an open pin) is such an input too: 255 on 2A50;
-- where set and clear act together and the chip file says neither wins (7474), set wins on the
-  stored bit (as the Logisim export, owner decision in B31); the simulator gives x there;
+- where set and clear act together and the chip file says neither wins (7474, 74x112), both
+  outputs are high while both act in the simulator and in both Verilog forms, as the TI 1976 TTL
+  Data Book function tables print (page 5-22 for the 74, page 5-34 for the 112: Q H, Q-bar H,
+  "nonstable"; read from the page images 2026-11-29). Checked in Icarus on a 7474 and a 74LS112
+  (`VerilogExportTests.PresetAndClearTogether_*`). Only the stored bit when both return high
+  differs: set wins on it here (as the Logisim export, owner decision in B31), the simulator
+  gives x, and the datasheet says the state "will not persist";
 - two enabled drivers on one line: the first one wins; output `rs_clash` is 1 while two drive 0
   and 1 (the simulator gives x). No test drives a clash;
 - Verilator lint warns of latches (LATCH) and of loops through gates (UNOPTFLAT, for instance
@@ -850,9 +855,11 @@ simulator's value on every line it knows and pass every expect.
 - no behaviour (COM2601, FD1797, NCR5386, AM9517, ...) and parts with no chip file.
 
 **Different from the simulator:** where preset and clear both act and the chip file says neither
-wins (74F112, 74LS112, 74S112), preset wins on the stored bit (owner, 2026-11-29, as in the
+wins (7474, 74F112, 74LS112, 74S112), preset wins on the stored bit (owner, 2026-11-29, as in the
 owner's ND-120 Verilog), so the bit is 1 after both return high where the simulator has X; the
-outputs follow the chip file, both high while both act (named in the export's list of built parts). Logisim has no x for a stored bit: a flip-flop
+outputs follow the chip file's formulas, both high while both act, as the TI function tables print
+(1976 TTL Data Book pages 5-22 and 5-34; named in the export's list of built parts). The Logisim
+run itself does not check that row (see Not checked below). Logisim has no x for a stored bit: a flip-flop
 starts at 0, the simulator's at X.
 
 **Not checked:** subcircuits with stored bits load and run in Logisim but are not checked

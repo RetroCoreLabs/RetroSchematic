@@ -18,6 +18,7 @@ namespace RetroSchematic.Cli
     {
         private const string Help =
             "retroschematic --version                                  show the build: version, commit, branch, build date and time\n" +
+            "retroschematic settings                                   list the fixed numbers (settings.json beside the window's settings)\n" +
             "retroschematic check <sheet.rsc>                          check a netlist file\n" +
             "retroschematic stats <sheet.rsc>                          measure the drawing: wire length, pieces and crossings\n" +
             "retroschematic pack <sheet.rsc> <sheet.rsx>                save as one zipped file with every source page and photo inside\n" +
@@ -64,6 +65,23 @@ namespace RetroSchematic.Cli
             if (args.Length == 1 && (args[0] == "--version" || args[0] == "version"))
             {
                 Console.WriteLine(BuildIdentity.Describe("retroschematic"));
+                return 0;
+            }
+
+            // the fixed numbers (page split, wire limits) from the settings file the window and
+            // the MCP server read too; a broken file is said, and the defaults are used
+            string? settingsProblem = ToolSettings.LoadDefaultFile();
+            if (settingsProblem != null)
+                Console.Error.WriteLine(settingsProblem);
+            if (args.Length == 1 && args[0] == "settings")
+            {
+                Console.WriteLine("Settings file: " + ToolSettings.DefaultFile + (File.Exists(ToolSettings.DefaultFile) ? "" : " (not there: every value is its default)"));
+                for (int i = 0; i < ToolSettings.All.Count; i++)
+                {
+                    ToolSetting s = ToolSettings.All[i];
+                    Console.WriteLine(string.Create(System.Globalization.CultureInfo.InvariantCulture,
+                        $"{s.Key} = {ToolSettings.Current.Get(s.Key)} {s.Unit} (default {s.Default}): {s.Reason}"));
+                }
                 return 0;
             }
 
@@ -176,7 +194,7 @@ namespace RetroSchematic.Cli
 
                     case "pages":
                     {
-                        int limit = PageSet.DefaultChipLimit;
+                        int limit = PageSet.ChipLimitFor(netlist);
                         for (int a = 2; a < args.Length; a++)
                         {
                             // --limit needs a whole number above 0; anything else is a wrong command line

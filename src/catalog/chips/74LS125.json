@@ -306,5 +306,19 @@
         "source": "pages 1, 2 - TI SN54125/SN54126/SN54LS125A/SN54LS126A/SN74125/SN74126/SN74LS125A/SN74LS126A datasheet SDLS044A (December 1983, revised March 2002) (logic diagram Y = A; description: disabled when G is high)"
       }
     ]
-  }
+  },
+  "revisions": [
+    {
+      "revision": "A",
+      "part": "74LS125A",
+      "sources": [
+        {
+          "document": "TI SN54125/SN54126/SN54LS125A/SN54LS126A/SN74125/SN74126/SN74LS125A/SN74LS126A datasheet SDLS044A (December 1983, revised March 2002)",
+          "url": "https://www.ti.com/lit/ds/symlink/sn74ls125a.pdf",
+          "pages": "1, 2, 5, 6",
+          "familyUsed": "SN74LS125A"
+        }
+      ]
+    }
+  ]
 }

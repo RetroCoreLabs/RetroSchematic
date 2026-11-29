@@ -91,6 +91,14 @@ namespace RetroSchematic.Tests
     public sealed class TestRunCleanup
     {
         /// <summary>
+        /// Points the fixed numbers file (settings.json) at a folder that does not exist, so the
+        /// command-line tests read the defaults and never the user's own file.
+        /// </summary>
+        [OneTimeSetUp]
+        public void KeepTheUsersSettingsOut()
+            => ToolSettings.DirectoryOverride = System.IO.Path.Combine(System.IO.Path.GetTempPath(), "RetroSchematic.Tests-no-settings-" + System.Environment.ProcessId);
+
+        /// <summary>
         /// Deletes the test cards made during the run.
         /// </summary>
         [OneTimeTearDown]

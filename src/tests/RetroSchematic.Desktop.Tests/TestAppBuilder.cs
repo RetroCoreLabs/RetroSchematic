@@ -36,6 +36,8 @@ namespace RetroSchematic.Desktop.Tests
         {
             // before App starts: ThemeManager reads the settings during start-up
             UiSettings.DirectoryOverride = SettingsFolder;
+            // the fixed numbers file too: a test never reads the user's own settings.json
+            RetroSchematic.Model.ToolSettings.DirectoryOverride = SettingsFolder;
             UiSettings.Reset();
             return AppBuilder.Configure<App>()
                 .UseSkia()

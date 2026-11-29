@@ -99,147 +99,17 @@
   ],
   "state": null,
   "electrical": {
-    "outputLowMaxCurrentMa": 60,
-    "outputHighMaxCurrentMa": -60,
+    "outputLowMaxCurrentMa": null,
+    "outputHighMaxCurrentMa": null,
     "outputMaxVoltageV": null,
     "inputSchmitt": false,
-    "notes": "Driver: IOH -60 mA, IOL 60 mA. Receiver output: IOH -0.4 mA, IOL 8 mA. Receiver input hysteresis 50 mV typ, input resistance 12 kohm min. Bus pins -7 V to +12 V. Supply 4.75-5.25 V (pages 4, 6)."
+    "notes": ""
   },
-  "timing": [
-    {
-      "from": "D",
-      "to": "A, B",
-      "edge": "PLH",
-      "minNs": null,
-      "typNs": 15,
-      "maxNs": 22,
-      "conditions": "VCC 5 V, TA 25 C, RL 54 ohm; differential output delay, given once for both directions",
-      "symbol": "td(OD)"
-    },
-    {
-      "from": "D",
-      "to": "A, B",
-      "edge": "PHL",
-      "minNs": null,
-      "typNs": 15,
-      "maxNs": 22,
-      "conditions": "VCC 5 V, TA 25 C, RL 54 ohm; differential output delay, given once for both directions",
-      "symbol": "td(OD)"
-    },
-    {
-      "from": "D",
-      "to": "A, B",
-      "edge": "rise",
-      "minNs": null,
-      "typNs": 20,
-      "maxNs": 30,
-      "conditions": "VCC 5 V, TA 25 C, RL 54 ohm; differential output transition time",
-      "symbol": "tt(OD)"
-    },
-    {
-      "from": "D",
-      "to": "A, B",
-      "edge": "fall",
-      "minNs": null,
-      "typNs": 20,
-      "maxNs": 30,
-      "conditions": "VCC 5 V, TA 25 C, RL 54 ohm; differential output transition time, given once for both directions",
-      "symbol": "tt(OD)"
-    },
-    {
-      "from": "DE",
-      "to": "A, B",
-      "edge": "PZH",
-      "minNs": null,
-      "typNs": 85,
-      "maxNs": 120,
-      "conditions": "VCC 5 V, TA 25 C, RL 110 ohm"
-    },
-    {
-      "from": "DE",
-      "to": "A, B",
-      "edge": "PZL",
-      "minNs": null,
-      "typNs": 40,
-      "maxNs": 60,
-      "conditions": "VCC 5 V, TA 25 C, RL 110 ohm"
-    },
-    {
-      "from": "DE",
-      "to": "A, B",
-      "edge": "PHZ",
-      "minNs": null,
-      "typNs": 150,
-      "maxNs": 250,
-      "conditions": "VCC 5 V, TA 25 C, RL 110 ohm"
-    },
-    {
-      "from": "DE",
-      "to": "A, B",
-      "edge": "PLZ",
-      "minNs": null,
-      "typNs": 20,
-      "maxNs": 30,
-      "conditions": "VCC 5 V, TA 25 C, RL 110 ohm"
-    },
-    {
-      "from": "A, B",
-      "to": "R",
-      "edge": "PLH",
-      "minNs": null,
-      "typNs": 21,
-      "maxNs": 35,
-      "conditions": "VCC 5 V, TA 25 C, CL 15 pF, VID 0 to 3 V"
-    },
-    {
-      "from": "A, B",
-      "to": "R",
-      "edge": "PHL",
-      "minNs": null,
-      "typNs": 23,
-      "maxNs": 35,
-      "conditions": "VCC 5 V, TA 25 C, CL 15 pF, VID 0 to 3 V"
-    },
-    {
-      "from": "/RE",
-      "to": "R",
-      "edge": "PZH",
-      "minNs": null,
-      "typNs": 10,
-      "maxNs": 20,
-      "conditions": "VCC 5 V, TA 25 C, CL 15 pF"
-    },
-    {
-      "from": "/RE",
-      "to": "R",
-      "edge": "PZL",
-      "minNs": null,
-      "typNs": 12,
-      "maxNs": 20,
-      "conditions": "VCC 5 V, TA 25 C, CL 15 pF"
-    },
-    {
-      "from": "/RE",
-      "to": "R",
-      "edge": "PHZ",
-      "minNs": null,
-      "typNs": 20,
-      "maxNs": 35,
-      "conditions": "VCC 5 V, TA 25 C, CL 15 pF"
-    },
-    {
-      "from": "/RE",
-      "to": "R",
-      "edge": "PLZ",
-      "minNs": null,
-      "typNs": 17,
-      "maxNs": 25,
-      "conditions": "VCC 5 V, TA 25 C, CL 15 pF"
-    }
-  ],
+  "timing": [],
   "timingLimits": [],
   "unknown": [
-    "The driver function table (section 6.3.1, page 12) was not read; the driver direction (A = D, B = NOT D) is read from the simplified schematic on page 1 (open bubble on the B output) and the note on page 4 that A is the non-inverting terminal."
+    "The driver function table (section 6.3.1, page 12) was not read; the driver direction (A = D, B = NOT D) is read from the simplified schematic on page 1 (open bubble on the B output) and the note on page 4 that A is the non-inverting terminal.",
+    "Timing, timing limits and electrical figures of the plain 75176: the datasheet read is for the 75176B only, so they are in the revision B set (revisions) and not known for the plain part."
   ],
   "notes": "The card drawing names the pins EB (pin 3, drive enable), D (pin 4), EY~ (pin 2, receive enable), Y (pin 1), B and B~ (pins 6, 7). The datasheet gives no minimum delays.",
   "behaviour": {
@@ -299,5 +169,159 @@
         "source": "page 13 - TI SN65176B/SN75176B datasheet SLLS101I (July 1985, revised August 2025) (Table 6-2)"
       }
     ]
-  }
+  },
+  "revisions": [
+    {
+      "revision": "B",
+      "part": "75176B",
+      "sources": [
+        {
+          "document": "TI SN65176B/SN75176B datasheet SLLS101I (July 1985, revised August 2025)",
+          "url": "https://www.ti.com/lit/ds/symlink/sn75176b.pdf",
+          "pages": "1, 3, 4, 5, 6, 13",
+          "familyUsed": "SN75176B"
+        }
+      ],
+      "timing": [
+        {
+          "from": "D",
+          "to": "A, B",
+          "edge": "PLH",
+          "minNs": null,
+          "typNs": 15,
+          "maxNs": 22,
+          "conditions": "VCC 5 V, TA 25 C, RL 54 ohm; differential output delay, given once for both directions",
+          "symbol": "td(OD)"
+        },
+        {
+          "from": "D",
+          "to": "A, B",
+          "edge": "PHL",
+          "minNs": null,
+          "typNs": 15,
+          "maxNs": 22,
+          "conditions": "VCC 5 V, TA 25 C, RL 54 ohm; differential output delay, given once for both directions",
+          "symbol": "td(OD)"
+        },
+        {
+          "from": "D",
+          "to": "A, B",
+          "edge": "rise",
+          "minNs": null,
+          "typNs": 20,
+          "maxNs": 30,
+          "conditions": "VCC 5 V, TA 25 C, RL 54 ohm; differential output transition time",
+          "symbol": "tt(OD)"
+        },
+        {
+          "from": "D",
+          "to": "A, B",
+          "edge": "fall",
+          "minNs": null,
+          "typNs": 20,
+          "maxNs": 30,
+          "conditions": "VCC 5 V, TA 25 C, RL 54 ohm; differential output transition time, given once for both directions",
+          "symbol": "tt(OD)"
+        },
+        {
+          "from": "DE",
+          "to": "A, B",
+          "edge": "PZH",
+          "minNs": null,
+          "typNs": 85,
+          "maxNs": 120,
+          "conditions": "VCC 5 V, TA 25 C, RL 110 ohm"
+        },
+        {
+          "from": "DE",
+          "to": "A, B",
+          "edge": "PZL",
+          "minNs": null,
+          "typNs": 40,
+          "maxNs": 60,
+          "conditions": "VCC 5 V, TA 25 C, RL 110 ohm"
+        },
+        {
+          "from": "DE",
+          "to": "A, B",
+          "edge": "PHZ",
+          "minNs": null,
+          "typNs": 150,
+          "maxNs": 250,
+          "conditions": "VCC 5 V, TA 25 C, RL 110 ohm"
+        },
+        {
+          "from": "DE",
+          "to": "A, B",
+          "edge": "PLZ",
+          "minNs": null,
+          "typNs": 20,
+          "maxNs": 30,
+          "conditions": "VCC 5 V, TA 25 C, RL 110 ohm"
+        },
+        {
+          "from": "A, B",
+          "to": "R",
+          "edge": "PLH",
+          "minNs": null,
+          "typNs": 21,
+          "maxNs": 35,
+          "conditions": "VCC 5 V, TA 25 C, CL 15 pF, VID 0 to 3 V"
+        },
+        {
+          "from": "A, B",
+          "to": "R",
+          "edge": "PHL",
+          "minNs": null,
+          "typNs": 23,
+          "maxNs": 35,
+          "conditions": "VCC 5 V, TA 25 C, CL 15 pF, VID 0 to 3 V"
+        },
+        {
+          "from": "/RE",
+          "to": "R",
+          "edge": "PZH",
+          "minNs": null,
+          "typNs": 10,
+          "maxNs": 20,
+          "conditions": "VCC 5 V, TA 25 C, CL 15 pF"
+        },
+        {
+          "from": "/RE",
+          "to": "R",
+          "edge": "PZL",
+          "minNs": null,
+          "typNs": 12,
+          "maxNs": 20,
+          "conditions": "VCC 5 V, TA 25 C, CL 15 pF"
+        },
+        {
+          "from": "/RE",
+          "to": "R",
+          "edge": "PHZ",
+          "minNs": null,
+          "typNs": 20,
+          "maxNs": 35,
+          "conditions": "VCC 5 V, TA 25 C, CL 15 pF"
+        },
+        {
+          "from": "/RE",
+          "to": "R",
+          "edge": "PLZ",
+          "minNs": null,
+          "typNs": 17,
+          "maxNs": 25,
+          "conditions": "VCC 5 V, TA 25 C, CL 15 pF"
+        }
+      ],
+      "timingLimits": [],
+      "electrical": {
+        "outputLowMaxCurrentMa": 60,
+        "outputHighMaxCurrentMa": -60,
+        "outputMaxVoltageV": null,
+        "inputSchmitt": false,
+        "notes": "Driver: IOH -60 mA, IOL 60 mA. Receiver output: IOH -0.4 mA, IOL 8 mA. Receiver input hysteresis 50 mV typ, input resistance 12 kohm min. Bus pins -7 V to +12 V. Supply 4.75-5.25 V (pages 4, 6)."
+      }
+    }
+  ]
 }

@@ -46,7 +46,7 @@ namespace RetroSchematic.Model
         /// <summary>
         /// The resolution a PDF page is rendered at when it is packed into a .rsx.
         /// </summary>
-        public const int PackDpi = 300;
+        public static int PackDpi => ToolSettings.Current.PackDpi; // settings file, pack.dpi (default 300)
 
         /// <summary>
         /// The folder name kept page analyses live under: a zip entry folder in a .rsx, and a

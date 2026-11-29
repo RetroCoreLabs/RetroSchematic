@@ -266,6 +266,17 @@ version). A new program that writes sheet files must raise the stamp too.
   | `buses` | true / false | Draw the buses; false draws every member on its own |
   | `tracePulse` | true / false | A traced signal pulses; false shows it still |
   | `lineWidth` | 0.5 to 3 | How thick every line is drawn, as a factor of the normal widths (1 = normal) |
+  | `chipsPerPage` | a whole number, at least 1 | A block with more chips than this is split into pages on this sheet (2026-11-29); missing = the settings file's `pages.chipsPerPage` (default 16). Layout only |
+
+  The program's other fixed numbers are not in the sheet: they are in one settings file,
+  `settings.json` beside the window's `ui-settings.json` (%APPDATA%\RetroSchematic), read by the
+  window (Settings, "Fixed numbers"), the command-line tool (`retroschematic settings` lists them)
+  and the MCP server alike. Each entry has its key, value, default, unit and reason; a missing file
+  or entry is the default, which gives exactly the results the program gave before the file:
+  `pages.chipsPerPage` 16, `layout.maxWiredPins` 6, `layout.wireReach` 420, `wholeCard.longHop`
+  3000, `wholeCard.reach` 240 (drawing units), `router.bendCost` 6, `truthTable.maxInputs` 8,
+  `sim.maxPassesAtOneMoment` 100000, `passives.maxCount` 32, `pack.dpi` 300, `edit.moveThreshold`
+  3 and `edit.wireReach` 3 (`RetroSchematic.Model/ToolSettings.cs`).
 
   ```json
   "display": { "nameStyle": "subscript", "buses": false }

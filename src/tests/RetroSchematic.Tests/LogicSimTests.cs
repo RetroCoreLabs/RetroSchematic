@@ -281,6 +281,50 @@ namespace RetroSchematic.Tests
             Assert.That(string.Join("\n", s.Notes), Does.Contain("pulse 6591.2 ns"));
         }
 
+        [Test]
+        public void A74LS123_Below1uF_TakesKReadFromTheGraph()
+        {
+            // TI SDLS043 page 9, Figure 7: K 0.365 at 1000 pF (read from graph); tw = K RT Cext:
+            // 0.365 x 1000 pF x 10 kohm = 3650 ns
+            LogicSim s = Sim(new[] { "U1 74LS123", "R1 R 10k", "C1 C 1000pF" }, new[]
+            {
+                "A:U1.1 P.1", "B:U1.2 P.2", "CLR:U1.3 P.3", "Q:U1.13",
+                "CX:U1.14 C1.1", "RCX:U1.15 C1.2 R1.2", "VCC:U1.16 R1.1", "GND:U1.8",
+            });
+            string notes = string.Join("\n", s.Notes);
+            Assert.That(notes, Does.Contain("pulse 3650 ns = 0.365 x C1 1000 pF"));
+            Assert.That(notes, Does.Contain("K read from graph"));
+        }
+
+        [Test]
+        public void A74LS123_K_IsTakenBetweenTwoReadPointsOnly()
+        {
+            ChipInfo chip = new ChipCatalog(CatalogFolder).Get("74LS123")!;
+            PulseFormula pf = chip.Behaviour!.Stored[0].PulseFormula!;
+            // between 1000 pF (0.365) and 3160 pF (0.34), on the log of Cext
+            Assert.That(pf.TryKFromGraph(2000, out double k), Is.True);
+            double t = (Math.Log10(2000) - 3) / (Math.Log10(3160) - 3);
+            Assert.That(k, Is.EqualTo(0.365 + t * (0.34 - 0.365)));
+            Assert.That(pf.TryKFromGraph(99, out _), Is.False);
+            Assert.That(pf.TryKFromGraph(1_000_001, out _), Is.False);
+        }
+
+        [Test]
+        public void A74LS123_BelowTheGraph_GivesAnUnknownPulse_AndSaysWhy()
+        {
+            LogicSim s = Sim(new[] { "U1 74LS123", "R1 R 10k", "C1 C 47pF" }, new[]
+            {
+                "A:U1.1 P.1", "B:U1.2 P.2", "CLR:U1.3 P.3", "Q:U1.13",
+                "CX:U1.14 C1.1", "RCX:U1.15 C1.2 R1.2", "VCC:U1.16 R1.1", "GND:U1.8",
+            });
+            Assert.That(string.Join("\n", s.Notes), Does.Contain("capacitor C1 47 pF is outside the points read from the graph (100 to 1000000 pF"));
+            Set(s, "P.2", 0);
+            Set(s, "P.1", 0);
+            Set(s, "P.3", 1);
+            Set(s, "P.2", 1);
+            Assert.That(s.Read("Q"), Is.EqualTo(SimValue.Unknown));
+        }
+
         // ---- the line rules ----
 
         [Test]

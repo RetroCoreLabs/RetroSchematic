@@ -135,7 +135,8 @@ namespace RetroSchematic.Tests
             t.OpenSheet(Sheet2A50);
             Assert.That(t.CheckSheet(), Does.StartWith("1 level(s), 62 parts, 196 signals, 612 pins."));
             // DM8160 reads 8160.json, the file read from the DM8160 datasheet (ChipCatalog.Get, 2026-11-29)
-            Assert.That(t.MissingChips(), Does.Contain("VP12/12: ").And.Not.Contain("DM8160"));
+            // VP12/12 reads VP12.json by the slash form (ChipCatalog.NameForms, 2026-11-29)
+            Assert.That(t.MissingChips(), Is.EqualTo("Every part type on the sheet has a chip file."));
             string report = t.CheckReadings(CardReadingsTests.Readings3207);
             Assert.That(report, Does.Contain("block F_ND_INT: sheets 6,7,8,9, 88 parts, 264 nets, 919 pins, 58 gates"));
             Assert.That(report, Does.EndWith("0 problem(s)\n"));

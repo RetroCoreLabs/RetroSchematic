@@ -27,7 +27,7 @@ namespace RetroSchematic.Tests
             SheetTools t = new(TestContext.CurrentContext.TestDirectory);
             t.OpenSheet(Sheet2A50);
             string reset = t.SimReset();
-            Assert.That(reset, Does.Contain("Simulation built, time 0.").And.Contain("Model: values 0, 1, X").And.Contain("VP12/12) has no chip file"));
+            Assert.That(reset, Does.Contain("Simulation built, time 0.").And.Contain("Model: values 0, 1, X").And.Contain("VP12/12) has no logic behaviour"));
             Assert.That(t.SimSetSwitch("15E", 1, false), Does.Contain("started again at 0"));
             Assert.That(t.SimSetPin("P.11", "1"), Does.StartWith("Connector pin P.11 (IOXE_0) driven 1.").And.Contain("Stable at"));
             Assert.That(t.SimRead("IOXE_0"), Does.Contain("IOXE_0 = 1").And.Contain("P.11 (connector) is driven 1 from outside"));

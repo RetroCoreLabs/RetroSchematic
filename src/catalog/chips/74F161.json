@@ -160,199 +160,18 @@
     ]
   },
   "electrical": {
-    "outputLowMaxCurrentMa": 20,
-    "outputHighMaxCurrentMa": -1,
+    "outputLowMaxCurrentMa": null,
+    "outputHighMaxCurrentMa": null,
     "outputMaxVoltageV": null,
     "inputSchmitt": false,
-    "notes": "IOL 20 mA, IOH -1 mA (recommended operating conditions, page 6). IIL: ENP, CLK, A-D, CLR -0.6 mA; ENT and LOAD -1.2 mA; IIH 20 uA."
+    "notes": ""
   },
-  "timing": [
-    {
-      "from": "CLOCK",
-      "to": "RIPPLE CARRY OUTPUT",
-      "edge": "PLH",
-      "minNs": 4.2,
-      "typNs": 9.6,
-      "maxNs": 14,
-      "conditions": "VCC 5 V, TA 25 C, CL 50 pF, RL 500 ohm"
-    },
-    {
-      "from": "CLOCK",
-      "to": "RIPPLE CARRY OUTPUT",
-      "edge": "PHL",
-      "minNs": 4.2,
-      "typNs": 9.6,
-      "maxNs": 14,
-      "conditions": "VCC 5 V, TA 25 C, CL 50 pF, RL 500 ohm"
-    },
-    {
-      "from": "CLOCK",
-      "to": "QA, QB, QC, QD",
-      "edge": "PLH",
-      "minNs": 2.7,
-      "typNs": 5.1,
-      "maxNs": 7.5,
-      "conditions": "LOAD high; VCC 5 V, TA 25 C, CL 50 pF, RL 500 ohm"
-    },
-    {
-      "from": "CLOCK",
-      "to": "QA, QB, QC, QD",
-      "edge": "PHL",
-      "minNs": 2.7,
-      "typNs": 7.1,
-      "maxNs": 10,
-      "conditions": "LOAD high; VCC 5 V, TA 25 C, CL 50 pF, RL 500 ohm"
-    },
-    {
-      "from": "CLOCK",
-      "to": "QA, QB, QC, QD",
-      "edge": "PLH",
-      "minNs": 3.2,
-      "typNs": 5.6,
-      "maxNs": 8.5,
-      "conditions": "LOAD low; VCC 5 V, TA 25 C, CL 50 pF, RL 500 ohm"
-    },
-    {
-      "from": "CLOCK",
-      "to": "QA, QB, QC, QD",
-      "edge": "PHL",
-      "minNs": 3.2,
-      "typNs": 5.6,
-      "maxNs": 8.5,
-      "conditions": "LOAD low; VCC 5 V, TA 25 C, CL 50 pF, RL 500 ohm"
-    },
-    {
-      "from": "ENABLE T",
-      "to": "RIPPLE CARRY OUTPUT",
-      "edge": "PLH",
-      "minNs": 1.7,
-      "typNs": 4.1,
-      "maxNs": 7.5,
-      "conditions": "VCC 5 V, TA 25 C, CL 50 pF, RL 500 ohm"
-    },
-    {
-      "from": "ENABLE T",
-      "to": "RIPPLE CARRY OUTPUT",
-      "edge": "PHL",
-      "minNs": 1.7,
-      "typNs": 4.1,
-      "maxNs": 7.5,
-      "conditions": "VCC 5 V, TA 25 C, CL 50 pF, RL 500 ohm"
-    },
-    {
-      "from": "CLEAR",
-      "to": "QA, QB, QC, QD",
-      "edge": "PHL",
-      "minNs": 4.7,
-      "typNs": 8.6,
-      "maxNs": 12,
-      "conditions": "VCC 5 V, TA 25 C, CL 50 pF, RL 500 ohm"
-    },
-    {
-      "from": "CLEAR",
-      "to": "RIPPLE CARRY OUTPUT",
-      "edge": "PHL",
-      "minNs": 3.7,
-      "typNs": 7.6,
-      "maxNs": 10.5,
-      "conditions": "VCC 5 V, TA 25 C, CL 50 pF, RL 500 ohm"
-    }
-  ],
-  "timingLimits": [
-    {
-      "what": "max clock frequency",
-      "pin": "CLOCK",
-      "minMHz": 100,
-      "typMHz": 120,
-      "text": "switching table fmax at TA 25 C: min 100, typ 120 MHz (90 MHz min over the full range); recommended fclock 0 to 90 MHz"
-    },
-    {
-      "what": "pulse width",
-      "pin": "CLOCK",
-      "minNs": 5,
-      "text": "CLK high or low while loading"
-    },
-    {
-      "what": "pulse width high",
-      "pin": "CLOCK",
-      "minNs": 4,
-      "text": "counting"
-    },
-    {
-      "what": "pulse width low",
-      "pin": "CLOCK",
-      "minNs": 7,
-      "text": "counting"
-    },
-    {
-      "what": "pulse width",
-      "pin": "CLEAR",
-      "minNs": 5
-    },
-    {
-      "what": "setup",
-      "pin": "A, B, C, D",
-      "ref": "CLOCK",
-      "minNs": 5
-    },
-    {
-      "what": "setup",
-      "pin": "LOAD (high)",
-      "ref": "CLOCK",
-      "minNs": 11.5
-    },
-    {
-      "what": "setup",
-      "pin": "LOAD (low)",
-      "ref": "CLOCK",
-      "minNs": 9.5
-    },
-    {
-      "what": "setup",
-      "pin": "ENABLE P, ENABLE T (high)",
-      "ref": "CLOCK",
-      "minNs": 11.5
-    },
-    {
-      "what": "setup",
-      "pin": "ENABLE P, ENABLE T (low)",
-      "ref": "CLOCK",
-      "minNs": 5
-    },
-    {
-      "what": "setup",
-      "pin": "CLEAR high (recovery)",
-      "ref": "CLOCK",
-      "minNs": 6
-    },
-    {
-      "what": "hold",
-      "pin": "A, B, C, D",
-      "ref": "CLOCK",
-      "minNs": 2
-    },
-    {
-      "what": "hold",
-      "pin": "LOAD (high)",
-      "ref": "CLOCK",
-      "minNs": 2
-    },
-    {
-      "what": "hold",
-      "pin": "LOAD (low)",
-      "ref": "CLOCK",
-      "minNs": 0
-    },
-    {
-      "what": "hold",
-      "pin": "ENABLE P, ENABLE T",
-      "ref": "CLOCK",
-      "minNs": 0
-    }
-  ],
+  "timing": [],
+  "timingLimits": [],
   "unknown": [
     "The card sheets name the part 74F161; the TI datasheet read is for the SN74F161A (TI lists no plain SN74F161). Whether the parts on the cards are 74F161 or 74F161A is not known.",
-    "The ripple-carry formula is from the description (page 1: ENT fed forward, high pulse while the count is 15). The logic diagram (page 3) shows the RCO AND gate with one more input, from the CLR path; it was not traced gate by gate."
+    "The ripple-carry formula is from the description (page 1: ENT fed forward, high pulse while the count is 15). The logic diagram (page 3) shows the RCO AND gate with one more input, from the CLR path; it was not traced gate by gate.",
+    "Timing, timing limits and electrical figures of the plain 74F161: the datasheet read is for the 74F161A only, so they are in the revision A set (revisions) and not known for the plain part."
   ],
   "notes": "Binary counter with asynchronous clear (page 1: a low at CLR sets all four outputs low, whatever CLK, LOAD, ENP and ENT). Timing is the TA 25 C column of the switching table (page 7: VCC 5 V, CL 50 pF, RL 500 ohm); the full-range column (VCC 4.5-5.5 V, TA 0-70 C) has the same minimums and maximums 0.5 to 1.5 ns higher. Timing limits are the full-range MIN column of the timing requirements (page 7). The F161A has a fully independent clock (page 1): changes at ENP, ENT or LOAD do nothing until the clock edge, so the plain 74161's rules about when ENABLE and LOAD may change do not apply.",
   "behaviour": {
@@ -448,5 +267,210 @@
         "source": "1, 3 - TI SN74F161A datasheet SDFS056B (March 1987, revised August 2001)"
       }
     ]
-  }
+  },
+  "revisions": [
+    {
+      "revision": "A",
+      "part": "74F161A",
+      "sources": [
+        {
+          "document": "TI SN74F161A datasheet SDFS056B (March 1987, revised August 2001)",
+          "url": "https://www.ti.com/lit/ds/symlink/sn74f161a.pdf",
+          "pages": "1, 3, 6, 7",
+          "familyUsed": "SN74F161A"
+        }
+      ],
+      "timing": [
+        {
+          "from": "CLOCK",
+          "to": "RIPPLE CARRY OUTPUT",
+          "edge": "PLH",
+          "minNs": 4.2,
+          "typNs": 9.6,
+          "maxNs": 14,
+          "conditions": "VCC 5 V, TA 25 C, CL 50 pF, RL 500 ohm"
+        },
+        {
+          "from": "CLOCK",
+          "to": "RIPPLE CARRY OUTPUT",
+          "edge": "PHL",
+          "minNs": 4.2,
+          "typNs": 9.6,
+          "maxNs": 14,
+          "conditions": "VCC 5 V, TA 25 C, CL 50 pF, RL 500 ohm"
+        },
+        {
+          "from": "CLOCK",
+          "to": "QA, QB, QC, QD",
+          "edge": "PLH",
+          "minNs": 2.7,
+          "typNs": 5.1,
+          "maxNs": 7.5,
+          "conditions": "LOAD high; VCC 5 V, TA 25 C, CL 50 pF, RL 500 ohm"
+        },
+        {
+          "from": "CLOCK",
+          "to": "QA, QB, QC, QD",
+          "edge": "PHL",
+          "minNs": 2.7,
+          "typNs": 7.1,
+          "maxNs": 10,
+          "conditions": "LOAD high; VCC 5 V, TA 25 C, CL 50 pF, RL 500 ohm"
+        },
+        {
+          "from": "CLOCK",
+          "to": "QA, QB, QC, QD",
+          "edge": "PLH",
+          "minNs": 3.2,
+          "typNs": 5.6,
+          "maxNs": 8.5,
+          "conditions": "LOAD low; VCC 5 V, TA 25 C, CL 50 pF, RL 500 ohm"
+        },
+        {
+          "from": "CLOCK",
+          "to": "QA, QB, QC, QD",
+          "edge": "PHL",
+          "minNs": 3.2,
+          "typNs": 5.6,
+          "maxNs": 8.5,
+          "conditions": "LOAD low; VCC 5 V, TA 25 C, CL 50 pF, RL 500 ohm"
+        },
+        {
+          "from": "ENABLE T",
+          "to": "RIPPLE CARRY OUTPUT",
+          "edge": "PLH",
+          "minNs": 1.7,
+          "typNs": 4.1,
+          "maxNs": 7.5,
+          "conditions": "VCC 5 V, TA 25 C, CL 50 pF, RL 500 ohm"
+        },
+        {
+          "from": "ENABLE T",
+          "to": "RIPPLE CARRY OUTPUT",
+          "edge": "PHL",
+          "minNs": 1.7,
+          "typNs": 4.1,
+          "maxNs": 7.5,
+          "conditions": "VCC 5 V, TA 25 C, CL 50 pF, RL 500 ohm"
+        },
+        {
+          "from": "CLEAR",
+          "to": "QA, QB, QC, QD",
+          "edge": "PHL",
+          "minNs": 4.7,
+          "typNs": 8.6,
+          "maxNs": 12,
+          "conditions": "VCC 5 V, TA 25 C, CL 50 pF, RL 500 ohm"
+        },
+        {
+          "from": "CLEAR",
+          "to": "RIPPLE CARRY OUTPUT",
+          "edge": "PHL",
+          "minNs": 3.7,
+          "typNs": 7.6,
+          "maxNs": 10.5,
+          "conditions": "VCC 5 V, TA 25 C, CL 50 pF, RL 500 ohm"
+        }
+      ],
+      "timingLimits": [
+        {
+          "what": "max clock frequency",
+          "pin": "CLOCK",
+          "minMHz": 100,
+          "typMHz": 120,
+          "text": "switching table fmax at TA 25 C: min 100, typ 120 MHz (90 MHz min over the full range); recommended fclock 0 to 90 MHz"
+        },
+        {
+          "what": "pulse width",
+          "pin": "CLOCK",
+          "minNs": 5,
+          "text": "CLK high or low while loading"
+        },
+        {
+          "what": "pulse width high",
+          "pin": "CLOCK",
+          "minNs": 4,
+          "text": "counting"
+        },
+        {
+          "what": "pulse width low",
+          "pin": "CLOCK",
+          "minNs": 7,
+          "text": "counting"
+        },
+        {
+          "what": "pulse width",
+          "pin": "CLEAR",
+          "minNs": 5
+        },
+        {
+          "what": "setup",
+          "pin": "A, B, C, D",
+          "ref": "CLOCK",
+          "minNs": 5
+        },
+        {
+          "what": "setup",
+          "pin": "LOAD (high)",
+          "ref": "CLOCK",
+          "minNs": 11.5
+        },
+        {
+          "what": "setup",
+          "pin": "LOAD (low)",
+          "ref": "CLOCK",
+          "minNs": 9.5
+        },
+        {
+          "what": "setup",
+          "pin": "ENABLE P, ENABLE T (high)",
+          "ref": "CLOCK",
+          "minNs": 11.5
+        },
+        {
+          "what": "setup",
+          "pin": "ENABLE P, ENABLE T (low)",
+          "ref": "CLOCK",
+          "minNs": 5
+        },
+        {
+          "what": "setup",
+          "pin": "CLEAR high (recovery)",
+          "ref": "CLOCK",
+          "minNs": 6
+        },
+        {
+          "what": "hold",
+          "pin": "A, B, C, D",
+          "ref": "CLOCK",
+          "minNs": 2
+        },
+        {
+          "what": "hold",
+          "pin": "LOAD (high)",
+          "ref": "CLOCK",
+          "minNs": 2
+        },
+        {
+          "what": "hold",
+          "pin": "LOAD (low)",
+          "ref": "CLOCK",
+          "minNs": 0
+        },
+        {
+          "what": "hold",
+          "pin": "ENABLE P, ENABLE T",
+          "ref": "CLOCK",
+          "minNs": 0
+        }
+      ],
+      "electrical": {
+        "outputLowMaxCurrentMa": 20,
+        "outputHighMaxCurrentMa": -1,
+        "outputMaxVoltageV": null,
+        "inputSchmitt": false,
+        "notes": "IOL 20 mA, IOH -1 mA (recommended operating conditions, page 6). IIL: ENP, CLK, A-D, CLR -0.6 mA; ENT and LOAD -1.2 mA; IIH 20 uA."
+      }
+    }
+  ]
 }

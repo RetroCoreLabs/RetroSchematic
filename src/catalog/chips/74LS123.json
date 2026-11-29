@@ -9,7 +9,7 @@
     {
       "document": "TI SN54122, SN54123, SN54130, SN54LS122, SN54LS123, SN74122, SN74123, SN74130, SN74LS122, SN74LS123 Retriggerable monostable multivibrators, SDLS043 (December 1983, revised March 1988)",
       "url": "https://www.ti.com/lit/ds/symlink/sn74ls123.pdf",
-      "pages": "1, 6, 8",
+      "pages": "1, 6, 8, 9",
       "familyUsed": "SN74LS123"
     }
   ],
@@ -249,9 +249,10 @@
     }
   ],
   "unknown": [
-    "K for Cext below 1 uF is only given as a graph (Figure 7), so the simulator has no width there; the file holds only the 0.33 figure for Cext >= 1 uF."
+    "K for Cext below 1 uF is only given as a graph (Figure 7), so the simulator has no width there; the file holds only the 0.33 figure for Cext >= 1 uF.",
+    "K below 100 pF: Figure 7 (page 9) starts at 100 pF, so the pulse width with a smaller capacitor is not known."
   ],
-  "notes": "SN74LS123 figures from SDLS043 page 6; pins and logic are those of the 74123 (same datasheet, page 1).",
+  "notes": "SN74LS123 figures from SDLS043 page 6; pins and logic are those of the 74123 (same datasheet, page 1). K below 1 uF is read from graph (Figure 7, page 9) at nine points from 100 pF to 1 uF, each to the nearest 0.005 at best; the simulator takes K on a straight line between the two read points on each side (along the log of Cext), never outside them. At 1 uF the graph shows K 0.315 where the page 8 formula for Cext >= 1 uF says 0.33.",
   "behaviour": {
     "kind": "logic",
     "source": "1, 6, 8 - TI SDLS043, SN74LS123",
@@ -277,9 +278,51 @@
             "1Rext/Cext"
           ],
           "minCextPf": 1000000,
-          "source": "TI SDLS043 page 8: for Cext >= 1 uF, tw = 0.33 RT Cext (RT in kohm, Cext in pF, tw in ns); no diode needed"
+          "source": "TI SDLS043 page 8: for Cext >= 1 uF, tw = 0.33 RT Cext (RT in kohm, Cext in pF, tw in ns); no diode needed",
+          "kGraph": {
+            "readFrom": "graph",
+            "source": "TI SDLS043 page 9, Figure 7 (K vs Cext, VCC 5 V, TA 25 C; K is independent of R), read from graph at its grid lines",
+            "points": [
+              {
+                "cextPf": 100,
+                "k": 0.49
+              },
+              {
+                "cextPf": 316,
+                "k": 0.405
+              },
+              {
+                "cextPf": 1000,
+                "k": 0.365
+              },
+              {
+                "cextPf": 3160,
+                "k": 0.34
+              },
+              {
+                "cextPf": 10000,
+                "k": 0.33
+              },
+              {
+                "cextPf": 31600,
+                "k": 0.32
+              },
+              {
+                "cextPf": 100000,
+                "k": 0.315
+              },
+              {
+                "cextPf": 316000,
+                "k": 0.315
+              },
+              {
+                "cextPf": 1000000,
+                "k": 0.315
+              }
+            ]
+          }
         },
-        "pulseWidth": "tw = 0.33 RT Cext for Cext >= 1 uF (page 8); below that K is read from Figure 7; restarts on each trigger",
+        "pulseWidth": "tw = 0.33 RT Cext for Cext >= 1 uF (page 8); below that tw = K RT Cext with K read from graph (Figure 7, page 9) between 100 pF and 1 uF; restarts on each trigger",
         "source": "1, 6, 8 - TI SDLS043 (function table on page 1 is shared with the 74123)"
       },
       {
@@ -303,9 +346,51 @@
             "2Rext/Cext"
           ],
           "minCextPf": 1000000,
-          "source": "TI SDLS043 page 8: for Cext >= 1 uF, tw = 0.33 RT Cext (RT in kohm, Cext in pF, tw in ns); no diode needed"
+          "source": "TI SDLS043 page 8: for Cext >= 1 uF, tw = 0.33 RT Cext (RT in kohm, Cext in pF, tw in ns); no diode needed",
+          "kGraph": {
+            "readFrom": "graph",
+            "source": "TI SDLS043 page 9, Figure 7 (K vs Cext, VCC 5 V, TA 25 C; K is independent of R), read from graph at its grid lines",
+            "points": [
+              {
+                "cextPf": 100,
+                "k": 0.49
+              },
+              {
+                "cextPf": 316,
+                "k": 0.405
+              },
+              {
+                "cextPf": 1000,
+                "k": 0.365
+              },
+              {
+                "cextPf": 3160,
+                "k": 0.34
+              },
+              {
+                "cextPf": 10000,
+                "k": 0.33
+              },
+              {
+                "cextPf": 31600,
+                "k": 0.32
+              },
+              {
+                "cextPf": 100000,
+                "k": 0.315
+              },
+              {
+                "cextPf": 316000,
+                "k": 0.315
+              },
+              {
+                "cextPf": 1000000,
+                "k": 0.315
+              }
+            ]
+          }
         },
-        "pulseWidth": "tw = 0.33 RT Cext for Cext >= 1 uF (page 8); below that K is read from Figure 7; restarts on each trigger",
+        "pulseWidth": "tw = 0.33 RT Cext for Cext >= 1 uF (page 8); below that tw = K RT Cext with K read from graph (Figure 7, page 9) between 100 pF and 1 uF; restarts on each trigger",
         "source": "1, 6, 8 - TI SDLS043 (function table on page 1 is shared with the 74123)"
       }
     ],

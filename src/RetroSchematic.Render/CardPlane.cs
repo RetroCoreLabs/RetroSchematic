@@ -72,12 +72,12 @@ namespace RetroSchematic.Render
         /// The longest hop drawn as a wire: the width plus the height of the box round a card
         /// signal's port ends, in drawing units. A signal that spreads wider gets name tags.
         /// </summary>
-        public const double LongHop = 3000;
+        public static double LongHop => RetroSchematic.Model.ToolSettings.Current.WholeCardLongHop; // settings file, wholeCard.longHop (default 3000)
 
         /// <summary>
         /// How far a wire between frames may stray outside the box round its ends.
         /// </summary>
-        public const double Reach = 240;
+        public static double Reach => RetroSchematic.Model.ToolSettings.Current.WholeCardReach; // settings file, wholeCard.reach (default 240)
 
         /// <summary>
         /// The owner prefix of a frame's on/off switch: a click on an owner

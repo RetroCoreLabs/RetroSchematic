@@ -76,7 +76,7 @@ namespace RetroSchematic.Model
         /// The most inputs (enable pins not counted) a table is made for: 8 inputs are 256 rows
         /// to work through. A wider output (the 74181) gets no table and says why.
         /// </summary>
-        public const int MaxInputs = 8;
+        public static int MaxInputs => ToolSettings.Current.TruthTableMaxInputs; // settings file, truthTable.maxInputs (default 8)
 
         /// <summary>
         /// The truth table of one output.

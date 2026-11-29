@@ -97,6 +97,13 @@ namespace RetroSchematic.Model
         /// </summary>
         public byte Type;
 
+        /// <summary>
+        /// True for a passive output (a delay line tap): every change of its value arrives after
+        /// the delay, however short the pulse (transport delay); a gate output instead drops a
+        /// change that a newer one replaces before it arrives (inertial delay).
+        /// </summary>
+        public bool Transport;
+
         public int[] EnableSlots = System.Array.Empty<int>();
         public bool[] EnableLow = System.Array.Empty<bool>();
         public SimProgram? EnableWhen;

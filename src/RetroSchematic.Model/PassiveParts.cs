@@ -89,7 +89,7 @@ namespace RetroSchematic.Model
         /// <summary>
         /// The most resistors or levers a counted type may have.
         /// </summary>
-        public const int MaxCount = 32;
+        public static int MaxCount => ToolSettings.Current.PassivesMaxCount; // settings file, passives.maxCount (default 32)
 
         /// <summary>
         /// The kind a part type names, or <see cref="PassiveKind.None"/> for a chip.

@@ -117,12 +117,12 @@ namespace RetroSchematic.Render
         /// <summary>
         /// A drag shorter than this (drawing units) is a click, not a move.
         /// </summary>
-        public const double MoveThreshold = 3;
+        public static double MoveThreshold => RetroSchematic.Model.ToolSettings.Current.EditMoveThreshold; // settings file, edit.moveThreshold (default 3)
 
         /// <summary>
         /// How near a piece of wire (drawing units) a press must be to grab it.
         /// </summary>
-        public const double WireReach = 3;
+        public static double WireReach => RetroSchematic.Model.ToolSettings.Current.EditWireReach; // settings file, edit.wireReach (default 3)
 
         /// <summary>
         /// Works on one session.

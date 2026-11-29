@@ -413,10 +413,10 @@ namespace RetroSchematic.Mcp
         /// Both reports.
         /// </returns>
         [McpServerTool(Name = "page_stats"), Description("Measure both page layouts of the current level, as the command line's pages does: per drawn page the chips, parts, wire length, pieces, crossings, labels and off-page markers, for as-original and for split. A card without pages is measured as if converted (nothing changes). Allowed read-only.")]
-        public string PageStatsReport([Description("For split: the chip count above which a page is split; 0 for the default (16)")] int limit = 0)
+        public string PageStatsReport([Description("For split: the chip count above which a page is split; 0 for the sheet's own or the settings file's (default 16)")] int limit = 0)
         {
             SheetEditor e = Open();
-            return PageStats.ReportBoth(e.Netlist, e.Catalog, limit <= 0 ? PageSet.DefaultChipLimit : limit);
+            return PageStats.ReportBoth(e.Netlist, e.Catalog, limit <= 0 ? PageSet.ChipLimitFor(e.Netlist) : limit);
         }
 
         // a plain name made into a drawing owner: a part, else a pin (it has a dot), else a signal

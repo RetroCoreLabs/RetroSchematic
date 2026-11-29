@@ -139,7 +139,7 @@ namespace RetroSchematic.Tests
         {
             LogicSim sim = new(NetlistReader.ReadFile(Sheet2A50), new ChipCatalog(CatalogFolder));
             string notes = string.Join(System.Environment.NewLine, sim.Notes);
-            Assert.That(notes, Does.Contain("part 18-19E (VP12/12) has no chip file"));
+            Assert.That(notes, Does.Contain("part 18-19E (VP12/12) has no logic behaviour in its chip file: a DC-DC converter"));
             Assert.That(notes, Does.Contain("part 7-8C-D (COM2601) has no logic behaviour"));
             // RR one-shot 17D: R-17D-2 10 kohm, C-17D-2 220 pF -> 0.6931 x 220 pF x 10 kohm
             Assert.That(notes, Does.Contain("17D P1: pulse 1524.82 ns"));

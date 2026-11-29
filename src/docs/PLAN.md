@@ -111,11 +111,11 @@ gate symbols have a description, the marks that tell them apart, and the manual'
 NOR, NOT, AND, OR and XOR are drawn in both styles from one pin table, checked by `GateShapeTests`.
 `docs/SYMBOL-CATALOG.md` shows it all. Still missing:
 
-- a datasheet for DC1035T, and a real 74H datasheet for 74H11 and 74H21 (they carry LS
+- a datasheet for DC1035T (its file holds the pins and tap times from the ND pages; maker,
+  tolerances and loads are not known), and a real 74H datasheet for 74H11 and 74H21 (they carry LS
   figures); the 74118 file has no electrical figures yet (book page 7-100 not entered);
-- parts on sheet 2A50 with no catalogue entry: 7451 (only inside the 7450 entry); the sheet's
-  type `VP12/12` has a slash, so it does not find `VP12.json` (which now holds the brochure's
-  pins); COM 2601 has a chip file but no runnable behaviour (its datasheet leaves gaps);
+- parts on sheet 2A50 with no catalogue entry: 7451 (only inside the 7450 entry); COM 2601 has
+  a chip file but no runnable behaviour (its datasheet leaves gaps);
 - the candidates folder and process for symbols found on drawings but not in the manual.
 
 ### Layout
@@ -209,7 +209,8 @@ passes Verilator lint and Yosys 0.9 `synth` on both cards, and the two 2A50 IOX 
 Icarus and Verilator with the simulator's value on every line it knows. Still open:
 
 - the synthesisable form (BUGS.md B30): lines the simulator leaves at x are not compared (73 and
-  93 of 194 on 2A50), set wins where set and clear act together on a 7474, two drivers at once
+  93 of 194 on 2A50), the stored bit left after set and clear acted together on a 7474 (set
+  wins; both outputs are high while both act, as the datasheet prints), two drivers at once
   only raise `rs_clash`; then a real FPGA board;
 - test benches for more scripts: every script of LogicSim2A50Tests (today two), and 3207 once it
   has scripts.

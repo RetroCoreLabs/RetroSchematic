@@ -105,6 +105,31 @@ namespace RetroSchematic.Desktop.Tests
         }
 
         [AvaloniaTest]
+        public void FixedNumbers_AreInTheSettingsWindow_AndSavedToSettingsJson()
+        {
+            MainWindow w = Open(Blocks);
+            SettingsWindow s = w.OpenSettings();
+            try
+            {
+                Assert.That(s.NumberControls.Count, Is.EqualTo(RetroSchematic.Model.ToolSettings.All.Count));
+                Assert.That(s.NumberControls["pages.chipsPerPage"].Text, Is.EqualTo("16"));
+                Assert.That(s.NumberControls["layout.maxWiredPins"].Text, Is.EqualTo("6"));
+                s.NumberControls["layout.maxWiredPins"].Text = "7";
+                s.ApplyChoices();
+                Assert.That(s.SaveProblem, Is.Null);
+                Assert.That(RetroSchematic.Model.ToolSettings.Current.MaxWiredPins, Is.EqualTo(7));
+                Assert.That(RetroSchematic.Model.ToolSettings.Load(RetroSchematic.Model.ToolSettings.DefaultFile).MaxWiredPins, Is.EqualTo(7));
+            }
+            finally
+            {
+                RetroSchematic.Model.ToolSettings.Current = new RetroSchematic.Model.ToolSettings();
+                System.IO.File.Delete(RetroSchematic.Model.ToolSettings.DefaultFile);
+                s.Close();
+                w.Close();
+            }
+        }
+
+        [AvaloniaTest]
         public void TracePulse_OffOnOff_InTheSettingsWindow()
         {
             MainWindow w = Open(Blocks);

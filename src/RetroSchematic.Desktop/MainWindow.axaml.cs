@@ -62,6 +62,11 @@ namespace RetroSchematic.Desktop
             OpenDemoItem.IsEnabled = SheetFiles.FindDemo(AppContext.BaseDirectory) != null;
             if (UiSettings.Instance.LoadProblem != null)
                 StatusText.Text = UiSettings.Instance.LoadProblem;
+            // the fixed numbers (page split, wire limits) from settings.json beside ui-settings.json,
+            // the same file the command-line tool and the MCP server read
+            string? numbersProblem = ToolSettings.LoadDefaultFile();
+            if (numbersProblem != null)
+                StatusText.Text = numbersProblem;
         }
 
         /// <summary>

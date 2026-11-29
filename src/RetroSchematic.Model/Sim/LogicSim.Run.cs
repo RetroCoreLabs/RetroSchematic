@@ -437,6 +437,14 @@ namespace RetroSchematic.Model
             int dr = o.Driver;
             if (d == _driverTarget[dr])
                 return;
+            if (o.Transport)
+            {
+                // transport delay: every change is kept, none replaces an earlier one
+                byte before = _driverTarget[dr];
+                _driverTarget[dr] = d;
+                _queue.Push(new SimEvent { Time = NowPs + Delay(c, o, before, d), Kind = 0, Index = dr, Value = d, Gen = _driverGen[dr] });
+                return;
+            }
             _driverGen[dr]++;
             _driverTarget[dr] = d;
             if (d == _driverValue[dr])

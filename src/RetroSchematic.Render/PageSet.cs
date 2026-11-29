@@ -75,7 +75,7 @@ namespace RetroSchematic.Render
         /// page layout is "split automatically". The limit is a choice, not read from anything:
         /// about the number of chips that fit an A3 drawing at the size the viewer draws.
         /// </summary>
-        public const int DefaultChipLimit = 16;
+        public static int DefaultChipLimit => RetroSchematic.Model.ToolSettings.Current.ChipsPerPage; // settings file, pages.chipsPerPage (default 16)
 
         private PageSet(Netlist netlist)
         {
@@ -112,7 +112,20 @@ namespace RetroSchematic.Render
         /// <returns>
         /// The pages.
         /// </returns>
-        public static PageSet Of(Netlist netlist) => Of(netlist, netlist.PageLayout ?? PageLayoutMode.AsOriginal, DefaultChipLimit);
+        public static PageSet Of(Netlist netlist) => Of(netlist, netlist.PageLayout ?? PageLayoutMode.AsOriginal, ChipLimitFor(netlist));
+
+        /// <summary>
+        /// The chip count above which a block of this sheet is split: the sheet's own
+        /// (display section, <c>chipsPerPage</c>) when it sets one, else the settings file's
+        /// <c>pages.chipsPerPage</c> (<see cref="DefaultChipLimit"/>).
+        /// </summary>
+        /// <param name="netlist">
+        /// The sheet.
+        /// </param>
+        /// <returns>
+        /// The chip limit.
+        /// </returns>
+        public static int ChipLimitFor(Netlist netlist) => netlist.Display?.ChipsPerPage ?? DefaultChipLimit;
 
         /// <summary>
         /// Works out the drawn pages of a card.

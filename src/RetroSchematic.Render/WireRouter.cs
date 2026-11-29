@@ -28,7 +28,8 @@ namespace RetroSchematic.Render
         /// </summary>
         public const double Step = 6;
 
-        private const int BendCost = 6;
+        // settings file, router.bendCost (default 6)
+        private static int BendCost => RetroSchematic.Model.ToolSettings.Current.RouterBendCost;
         private const int Hard = -1;
         private const byte Horizontal = 1;
         private const byte Vertical = 2;

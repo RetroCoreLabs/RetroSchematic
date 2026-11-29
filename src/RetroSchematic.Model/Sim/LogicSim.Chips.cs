@@ -69,7 +69,7 @@ namespace RetroSchematic.Model
                 }
                 else if (File.Exists(file))
                 {
-                    c.Arcs = ChipTimingReader.Read(file);
+                    c.Arcs = ChipTimingReader.Read(file, info.Revision);
                     c.ArcPaths = new List<TimingPath>[c.Arcs.Count];
                     for (int a = 0; a < c.Arcs.Count; a++)
                     {
@@ -84,10 +84,16 @@ namespace RetroSchematic.Model
                 }
             }
             ChipBehaviour? b = info.Behaviour;
-            if (b == null || b.Kind != "logic")
+            // a delay line (passive taps) is nothing but lengths of time: with no delays it has no value
+            bool passive = false;
+            for (int i = 0; b != null && i < b.Outputs.Count; i++)
+                passive |= b.Outputs[i].Type == "passive";
+            if (b == null || b.Kind != "logic" || (passive && Mode == SimMode.LogicOnly))
             {
-                string why = "part " + p.Ref + " (" + p.Type + ") has no logic behaviour in its chip file" + (b != null && b.Reason.Length > 0 ? ": " + b.Reason : "");
-                if (Mode == SimMode.LogicOnly && info.Title != null && info.Title.Contains("delay line", StringComparison.OrdinalIgnoreCase))
+                string why = passive
+                    ? "part " + p.Ref + " (" + p.Type + "): it is a delay line, a length of time, so it needs delay mode"
+                    : "part " + p.Ref + " (" + p.Type + ") has no logic behaviour in its chip file" + (b != null && b.Reason.Length > 0 ? ": " + b.Reason : "");
+                if (!passive && Mode == SimMode.LogicOnly && info.Title != null && info.Title.Contains("delay line", StringComparison.OrdinalIgnoreCase))
                     why += "; it is a delay line, a length of time, so it needs delay mode";
                 c.Unknowns.Add(why);
                 _notes.Add(why + "; its outputs are X.");
@@ -187,13 +193,16 @@ namespace RetroSchematic.Model
                     Key = bo.Pin,
                     Type = bo.Type switch
                     {
-                        "totem-pole" => TotemPole,
+                        "totem-pole" or "passive" => TotemPole,
                         "open-collector" or "open-collector-high-voltage" => OpenCollector,
                         "open-emitter" => OpenEmitter,
                         "three-state" => ThreeState,
                         _ => throw new InvalidDataException("Chip " + info.Id + ": output type " + bo.Type + " is not known."),
                     },
                 };
+                // a passive output (delay line tap) carries the input level, later, and passes
+                // every pulse; on the line it drives like a totem-pole output
+                o.Transport = bo.Type == "passive";
                 if (!ChipFormula.TryParse(bo.Formula, names, out ChipFormula? f, out string? error))
                     throw new InvalidDataException("Chip " + info.Id + ": output formula " + bo.Formula + " is not read: " + error);
                 o.Formula = SimProgram.Compile(f!.Expression, slots, internals, unknown, c.Unknowns);
@@ -334,11 +343,18 @@ namespace RetroSchematic.Model
                         diode = true;
                     }
                 }
+                // below the formula's range K comes from the points read from the datasheet's graph,
+                // between two read points only; outside them the width is not known
+                bool below = cap >= 0 && pf.MinCextPf != null && cap * 1e12 <= pf.MinCextPf.Value;
+                double factor = pf.K;
+                bool fromGraph = below && pf.KGraph.Count >= 2 && pf.TryKFromGraph(cap * 1e12, out factor);
                 string fault = rCount != 1 ? "found " + rCount + " resistors from " + pf.RPin + " to a high supply (one is needed)"
                     : cCount != 1 ? "found " + cCount + " capacitors between " + pf.CPins[0] + " and " + pf.CPins[1] + " (one is needed)"
                     : r < 0 ? "the value of resistor " + rRef + " is not known"
                     : cap < 0 ? "the value of capacitor " + cRef + " is not known (a value needs its unit, pF or µF)"
-                    : pf.MinCextPf != null && cap * 1e12 <= pf.MinCextPf.Value ? "capacitor " + cRef + " is not above " + pf.MinCextPf.Value.ToString(CultureInfo.InvariantCulture) + " pF, where the formula holds"
+                    : below && pf.KGraph.Count >= 2 && !fromGraph ? string.Create(CultureInfo.InvariantCulture,
+                        $"capacitor {cRef} {cap * 1e12:0.###} pF is outside the points read from the graph ({pf.KGraph[0].CextPf} to {pf.KGraph[pf.KGraph.Count - 1].CextPf} pF, {pf.KGraphSource}), and K is never taken outside them")
+                    : below && !fromGraph ? "capacitor " + cRef + " is not above " + pf.MinCextPf!.Value.ToString(CultureInfo.InvariantCulture) + " pF, where the formula holds"
                     : pf.WithoutDiode && diode ? "a diode sits on " + pf.RPin + ", and the formula is for the circuit without one"
                     : "";
                 if (fault.Length > 0)
@@ -347,10 +363,10 @@ namespace RetroSchematic.Model
                     _notes.Add(bit.PulseWhy + ".");
                     continue;
                 }
-                double seconds = pf.K * cap * (r + pf.AddOhm);
+                double seconds = factor * cap * (r + pf.AddOhm);
                 bit.PulsePs = Math.Max(1, (long)Math.Round(seconds * 1e12));
                 _notes.Add(string.Create(CultureInfo.InvariantCulture,
-                    $"{who}: pulse {seconds * 1e9:0.###} ns = {pf.K} x {cRef} {cap * 1e12:0.###} pF x ({rRef} {r:0.###} ohm + {pf.AddOhm} ohm) ({pf.Source})."));
+                    $"{who}: pulse {seconds * 1e9:0.###} ns = {factor:0.####} x {cRef} {cap * 1e12:0.###} pF x ({rRef} {r:0.###} ohm + {pf.AddOhm} ohm) ({(fromGraph ? "K read from graph: " + pf.KGraphSource : pf.Source)})."));
             }
         }
 

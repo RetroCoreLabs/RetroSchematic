@@ -1441,12 +1441,18 @@ namespace RetroSchematic.Model
         public double? LineWidth { get; set; }
 
         /// <summary>
+        /// The chip count above which a block of this sheet is split into pages; null uses the
+        /// settings file's <c>pages.chipsPerPage</c> (default 16). Layout only, never connections.
+        /// </summary>
+        public int? ChipsPerPage { get; set; }
+
+        /// <summary>
         /// True when no value is set, so the section can be left out of the file.
         /// </summary>
         /// <returns>
         /// True when empty.
         /// </returns>
         public bool IsEmpty() => NameStyle == null && Symbols == null && Theme == null && PinNumbers == null
-            && BoardPositions == null && PortArrows == null && Buses == null && TracePulse == null && LineWidth == null;
+            && BoardPositions == null && PortArrows == null && Buses == null && TracePulse == null && LineWidth == null && ChipsPerPage == null;
     }
 }

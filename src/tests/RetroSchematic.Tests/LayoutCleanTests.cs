@@ -149,7 +149,9 @@ namespace RetroSchematic.Tests
             // wires no longer loop round them, and READY FOR SENDING gets a wire (one piece fewer in all)
             // re-measured 2026-11-29: the modem pins 81-95 have a box of their own on the right
             // (connectors[].boxes); with that box taken out of the sheet the old 875 comes back
-            Assert.That(Wires(d).Count, Is.EqualTo(830));
+            // re-measured 2026-11-29: VP12/12 now reads VP12.json (slash form of the name lookup), so
+            // the converter is drawn with its pins; with the name forms switched off the old 830 comes back
+            Assert.That(Wires(d).Count, Is.EqualTo(829));
             int diamonds = 0;
             for (int i = 0; i < d.Items.Count; i++)
             {

@@ -119,6 +119,13 @@ namespace RetroSchematic.Model
         public bool DelaysNotOwn { get; set; }
 
         /// <summary>
+        /// The revision letter picked by the drawing's exact type (<c>A</c> for a 74LS74A read from
+        /// 74LS74.json's revision A set), or null for the file's default set (catalog/chips/FORMAT.md,
+        /// Revisions).
+        /// </summary>
+        public string? Revision { get; set; }
+
+        /// <summary>
         /// The structured behaviour (the file's <c>behaviour</c> object), or null when the file
         /// has none.
         /// </summary>
@@ -241,10 +248,139 @@ namespace RetroSchematic.Model
                 _cache[type] = info;
                 return info;
             }
+            info = Resolve(type);
+            // the name as the drawing writes it may carry a maker's prefix, a package suffix or a
+            // slash (SN74LS00N, VP12/12); the exact name was tried first and wins (FORMAT.md, Names)
+            if (info == null)
+            {
+                List<string> forms = NameForms(type);
+                for (int i = 0; i < forms.Count && info == null; i++)
+                {
+                    info = Resolve(forms[i]);
+                    if (info != null)
+                        info.ReadFrom ??= forms[i];
+                }
+            }
+            _cache[type] = info;
+            return info;
+        }
+
+        /// <summary>
+        /// The other names a drawing's type is looked up under when no file has the exact name, in
+        /// the order they are tried: the part before a slash (VP12/12 -> VP12), then each of those
+        /// without a maker's prefix (<see cref="MakerPrefixes"/>), without a package suffix
+        /// (<see cref="PackageSuffixes"/>), and without both.
+        /// </summary>
+        /// <param name="type">
+        /// The type as the drawing writes it.
+        /// </param>
+        /// <returns>
+        /// The names to try, without the exact name itself.
+        /// </returns>
+        public static List<string> NameForms(string type)
+        {
+            List<string> bases = new() { type };
+            int slash = type.IndexOf('/');
+            if (slash > 0)
+                bases.Add(type.Substring(0, slash));
+            List<string> result = new();
+            for (int b = 0; b < bases.Count; b++)
+            {
+                string n = bases[b];
+                if (b > 0)
+                    AddOnce(result, n);
+                string? noPrefix = WithoutPrefix(n);
+                string? noSuffix = WithoutSuffix(n);
+                if (noPrefix != null)
+                    AddOnce(result, noPrefix);
+                if (noSuffix != null)
+                    AddOnce(result, noSuffix);
+                string? both = noPrefix == null ? null : WithoutSuffix(noPrefix);
+                if (both != null)
+                    AddOnce(result, both);
+            }
+            return result;
+        }
+
+        /// <summary>
+        /// The maker prefixes dropped from the front of a type when a digit follows them (owner's
+        /// list, 2026-11-29): DM (National), SN (Texas Instruments), MC (Motorola), N (Signetics).
+        /// </summary>
+        public static readonly string[] MakerPrefixes = { "SN", "DM", "MC", "N" };
+
+        /// <summary>
+        /// The package suffixes dropped from the end of a type when a digit or a revision letter
+        /// comes before them: N, J, W, D (TI and National plastic, ceramic, flat and small-outline
+        /// packages), P, L and CP (Motorola plastic and ceramic).
+        /// </summary>
+        public static readonly string[] PackageSuffixes = { "CP", "N", "J", "W", "D", "P", "L" };
+
+        private static void AddOnce(List<string> list, string name)
+        {
+            if (name.Length > 0 && !list.Contains(name))
+                list.Add(name);
+        }
+
+        private static string? WithoutPrefix(string type)
+        {
+            for (int i = 0; i < MakerPrefixes.Length; i++)
+            {
+                string p = MakerPrefixes[i];
+                if (type.Length > p.Length && type.StartsWith(p, StringComparison.Ordinal) && char.IsAsciiDigit(type[p.Length]))
+                    return type.Substring(p.Length);
+            }
+            return null;
+        }
+
+        private static string? WithoutSuffix(string type)
+        {
+            for (int i = 0; i < PackageSuffixes.Length; i++)
+            {
+                string s = PackageSuffixes[i];
+                int rest = type.Length - s.Length;
+                if (rest < 2 || !type.EndsWith(s, StringComparison.Ordinal))
+                    continue;
+                // a digit before the suffix (7400N), or a revision letter after a digit (74LS74AN)
+                char c = type[rest - 1];
+                if (char.IsAsciiDigit(c) || (char.IsAsciiLetterUpper(c) && rest >= 2 && char.IsAsciiDigit(type[rest - 2])))
+                    return type.Substring(0, rest);
+            }
+            return null;
+        }
+
+        // the file for one exact name: its own, a revision set, the plain or the Schottky file
+        private ChipInfo? Resolve(string type)
+        {
+            ChipInfo? info = null;
             string path = Path.Combine(Folder, "chips", type + ".json");
             // a type with a path character in it is not a chip name; never read outside the folder
             if (type.Length > 0 && type.IndexOfAny(Path.GetInvalidFileNameChars()) < 0 && File.Exists(path))
                 info = Parse(File.ReadAllText(path));
+            // a revision of a part (74LS74A) with no file of its own: the part's file (74LS74.json)
+            // when its revisions list names this exact type; the revision's set then gives the
+            // timing, limits, electrical figures and sources that differ (FORMAT.md, Revisions)
+            if (info == null)
+            {
+                (string Base, string Letter)? rev = RevisionOf(type);
+                if (rev.HasValue)
+                {
+                    string basePath = Path.Combine(Folder, "chips", rev.Value.Base + ".json");
+                    if (File.Exists(basePath))
+                    {
+                        string json = File.ReadAllText(basePath);
+                        string? letter = RevisionNamed(json, type);
+                        if (letter != null)
+                        {
+                            info = Parse(json);
+                            if (info != null)
+                            {
+                                info.ReadFrom = rev.Value.Base;
+                                info.Revision = letter;
+                            }
+                        }
+                    }
+                }
+            }
             // a 74 family part with no file of its own (74ALS240, 74HCT04) has the pins and logic of the
             // plain type (74240, 7404); its timing is not the same, so ReadFrom says which file it is
             string? plain = info == null ? PlainType(type) : null;
@@ -281,25 +417,9 @@ namespace RetroSchematic.Model
                     }
                 }
             }
-            // a National part named with its maker prefix (DM8160) whose file is kept under the
-            // bare number (8160.json): used only when that file says it was read from that very
-            // part (a source with familyUsed DM8160), so no other maker's part is taken for it
-            if (info == null && type.Length > 2 && type.StartsWith("DM", StringComparison.Ordinal) && char.IsAsciiDigit(type[2]))
-            {
-                string bare = type.Substring(2);
-                string barePath = Path.Combine(Folder, "chips", bare + ".json");
-                if (File.Exists(barePath))
-                {
-                    string json = File.ReadAllText(barePath);
-                    if (NamesFamily(json, type))
-                    {
-                        info = Parse(json);
-                        if (info != null)
-                            info.ReadFrom = bare;
-                    }
-                }
-            }
-            _cache[type] = info;
+            // a maker's prefix (DM8160 -> 8160.json) is dropped by NameForms in Get, the owner's
+            // fixed list (2026-11-29); before, only DM was dropped and only when the file named
+            // that very part in a familyUsed
             return info;
         }
 
@@ -346,17 +466,71 @@ namespace RetroSchematic.Model
             return false;
         }
 
-        private static bool NamesFamily(string json, string type)
+        /// <summary>
+        /// Splits a type into the part and its revision letter: 74LS74A -> (74LS74, A), 75176B ->
+        /// (75176, B). Only one upper-case letter after a digit counts. Null for anything else.
+        /// </summary>
+        /// <param name="type">
+        /// The chip type as the drawing writes it.
+        /// </param>
+        /// <returns>
+        /// The part and the letter, or null.
+        /// </returns>
+        public static (string Base, string Letter)? RevisionOf(string type)
         {
-            using System.Text.Json.JsonDocument doc = System.Text.Json.JsonDocument.Parse(json);
-            if (!doc.RootElement.TryGetProperty("sources", out System.Text.Json.JsonElement s) || s.ValueKind != System.Text.Json.JsonValueKind.Array)
-                return false;
-            for (int i = 0; i < s.GetArrayLength(); i++)
+            int n = type.Length;
+            if (n < 3 || !char.IsAsciiLetterUpper(type[n - 1]) || !char.IsAsciiDigit(type[n - 2]))
+                return null;
+            return (type.Substring(0, n - 1), type.Substring(n - 1));
+        }
+
+        /// <summary>
+        /// The revision letter of the set in the file's <c>revisions</c> list whose <c>part</c> is
+        /// exactly this type, or null when none is.
+        /// </summary>
+        /// <param name="json">
+        /// The chip file's text.
+        /// </param>
+        /// <param name="type">
+        /// The exact type, such as 74LS74A.
+        /// </param>
+        /// <returns>
+        /// The letter, or null.
+        /// </returns>
+        public static string? RevisionNamed(string json, string type)
+        {
+            using JsonDocument doc = JsonDocument.Parse(json);
+            JsonElement? set = RevisionSet(doc.RootElement, type, byPart: true);
+            return set.HasValue && set.Value.TryGetProperty("revision", out JsonElement r) && r.ValueKind == JsonValueKind.String ? r.GetString() : null;
+        }
+
+        /// <summary>
+        /// The set of the file's <c>revisions</c> list for a revision letter (or, with
+        /// <paramref name="byPart"/>, for a part name), or null when the file has none.
+        /// </summary>
+        /// <param name="root">
+        /// The chip file's root object.
+        /// </param>
+        /// <param name="key">
+        /// The revision letter, or the part name.
+        /// </param>
+        /// <param name="byPart">
+        /// True to match the set's <c>part</c>, false to match its <c>revision</c>.
+        /// </param>
+        /// <returns>
+        /// The set, or null.
+        /// </returns>
+        public static JsonElement? RevisionSet(JsonElement root, string key, bool byPart)
+        {
+            if (!root.TryGetProperty("revisions", out JsonElement list) || list.ValueKind != JsonValueKind.Array)
+                return null;
+            string field = byPart ? "part" : "revision";
+            for (int i = 0; i < list.GetArrayLength(); i++)
             {
-                if (s[i].TryGetProperty("familyUsed", out System.Text.Json.JsonElement f) && f.ValueKind == System.Text.Json.JsonValueKind.String && f.GetString() == type)
-                    return true;
+                if (list[i].TryGetProperty(field, out JsonElement v) && v.ValueKind == JsonValueKind.String && v.GetString() == key)
+                    return list[i];
             }
-            return false;
+            return null;
         }
 
         /// <summary>
@@ -485,6 +659,9 @@ namespace RetroSchematic.Model
                     string text = formula.GetString()!;
                     info.Formulas.Add(text);
                     string output = f.TryGetProperty("output", out JsonElement o) && o.ValueKind == JsonValueKind.String ? o.GetString()! : "";
+                    // a delay line tap is not a gate: the chip is drawn with its pins listed
+                    if (IsPassiveOutput(output, info.Pins))
+                        continue;
                     Gate? g = GateFromFormula(text, output, info.Pins);
                     if (g != null)
                         info.Gates.Add(g);
@@ -567,6 +744,18 @@ namespace RetroSchematic.Model
         private static bool IsFamily(string family)
             => family == "LS" || family == "S" || family == "F" || family == "ALS" || family == "AS" || family == "L"
                 || family == "H" || family == "HC" || family == "HCT" || family == "PCT";
+
+        private static bool IsPassiveOutput(string output, List<ChipPin> pins)
+        {
+            if (!int.TryParse(output, NumberStyles.None, CultureInfo.InvariantCulture, out int number))
+                return false;
+            for (int i = 0; i < pins.Count; i++)
+            {
+                if (pins[i].Number == number && pins[i].OutputType == "passive")
+                    return true;
+            }
+            return false;
+        }
 
         private static int PinNumber(List<ChipPin> pins, string name)
         {

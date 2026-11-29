@@ -4,10 +4,159 @@
   "id": "DC1035T",
   "family": null,
   "title": "100 ns delay line with 10 ns taps",
-  "package": null,
-  "sources": [],
-  "pins": [],
-  "functions": [],
+  "package": "14 pins (pins 1-14 as numbered on the ND drawings; case not known)",
+  "sources": [
+    {
+      "document": "ND-13.003.01 ND circuit diagram symbols (1976)",
+      "pages": "57",
+      "familyUsed": "DC10-35T"
+    },
+    {
+      "document": "NORD-10 card drawings 4A27, 2A90, 4A44, 4A67",
+      "pages": "PDF pages 154, 102, 185, 223",
+      "familyUsed": "DC10-35T"
+    }
+  ],
+  "pins": [
+    {
+      "pin": 1,
+      "name": "IN",
+      "role": "input",
+      "text": "input of the line (ND drawings, NORD-10 drawings 4A27 (PDF page 154), 2A90 (PDF page 102), 4A44 (PDF page 185), 4A67 (PDF page 223), where the part is drawn with its tap times and pin numbers)"
+    },
+    {
+      "pin": 2,
+      "name": "T10",
+      "role": "output",
+      "outputType": "passive",
+      "text": "tap, the input delayed 10 ns (tap time printed on the ND drawings)"
+    },
+    {
+      "pin": 3,
+      "name": "T20",
+      "role": "output",
+      "outputType": "passive",
+      "text": "tap, the input delayed 20 ns (tap time printed on the ND drawings)"
+    },
+    {
+      "pin": 4,
+      "name": "T30",
+      "role": "output",
+      "outputType": "passive",
+      "text": "tap, the input delayed 30 ns (tap time printed on the ND drawings)"
+    },
+    {
+      "pin": 5,
+      "name": "T40",
+      "role": "output",
+      "outputType": "passive",
+      "text": "tap, the input delayed 40 ns (tap time printed on the ND drawings)"
+    },
+    {
+      "pin": 6,
+      "name": "T50",
+      "role": "output",
+      "outputType": "passive",
+      "text": "tap, the input delayed 50 ns (tap time printed on the ND drawings)"
+    },
+    {
+      "pin": 7,
+      "name": "GND",
+      "role": "ground"
+    },
+    {
+      "pin": 8,
+      "name": "T100",
+      "role": "output",
+      "outputType": "passive",
+      "text": "end of the line, the input delayed 100 ns (tap time printed on the ND drawings)"
+    },
+    {
+      "pin": 9,
+      "name": "T90",
+      "role": "output",
+      "outputType": "passive",
+      "text": "tap, the input delayed 90 ns (tap time printed on the ND drawings)"
+    },
+    {
+      "pin": 10,
+      "name": "T80",
+      "role": "output",
+      "outputType": "passive",
+      "text": "tap, the input delayed 80 ns (tap time printed on the ND drawings)"
+    },
+    {
+      "pin": 11,
+      "name": "T70",
+      "role": "output",
+      "outputType": "passive",
+      "text": "tap, the input delayed 70 ns (tap time printed on the ND drawings)"
+    },
+    {
+      "pin": 12,
+      "name": "T60",
+      "role": "output",
+      "outputType": "passive",
+      "text": "tap, the input delayed 60 ns (tap time printed on the ND drawings)"
+    },
+    {
+      "pin": 14,
+      "name": "NC",
+      "role": "nc"
+    }
+  ],
+  "functions": [
+    {
+      "output": "2",
+      "formula": "T10 = IN",
+      "text": "The input level, 10 ns later."
+    },
+    {
+      "output": "3",
+      "formula": "T20 = IN",
+      "text": "The input level, 20 ns later."
+    },
+    {
+      "output": "4",
+      "formula": "T30 = IN",
+      "text": "The input level, 30 ns later."
+    },
+    {
+      "output": "5",
+      "formula": "T40 = IN",
+      "text": "The input level, 40 ns later."
+    },
+    {
+      "output": "6",
+      "formula": "T50 = IN",
+      "text": "The input level, 50 ns later."
+    },
+    {
+      "output": "12",
+      "formula": "T60 = IN",
+      "text": "The input level, 60 ns later."
+    },
+    {
+      "output": "11",
+      "formula": "T70 = IN",
+      "text": "The input level, 70 ns later."
+    },
+    {
+      "output": "10",
+      "formula": "T80 = IN",
+      "text": "The input level, 80 ns later."
+    },
+    {
+      "output": "9",
+      "formula": "T90 = IN",
+      "text": "The input level, 90 ns later."
+    },
+    {
+      "output": "8",
+      "formula": "T100 = IN",
+      "text": "The input level, 100 ns later."
+    }
+  ],
   "state": null,
   "electrical": {
     "outputLowMaxCurrentMa": null,
@@ -16,14 +165,260 @@
     "inputSchmitt": null,
     "notes": ""
   },
-  "timing": [],
+  "timing": [
+    {
+      "from": "IN",
+      "to": "T10",
+      "edge": "PLH",
+      "minNs": null,
+      "typNs": 10,
+      "maxNs": null,
+      "conditions": "tap time as printed on the ND drawings; no datasheet, no tolerance known"
+    },
+    {
+      "from": "IN",
+      "to": "T10",
+      "edge": "PHL",
+      "minNs": null,
+      "typNs": 10,
+      "maxNs": null,
+      "conditions": "tap time as printed on the ND drawings; no datasheet, no tolerance known"
+    },
+    {
+      "from": "IN",
+      "to": "T20",
+      "edge": "PLH",
+      "minNs": null,
+      "typNs": 20,
+      "maxNs": null,
+      "conditions": "tap time as printed on the ND drawings; no datasheet, no tolerance known"
+    },
+    {
+      "from": "IN",
+      "to": "T20",
+      "edge": "PHL",
+      "minNs": null,
+      "typNs": 20,
+      "maxNs": null,
+      "conditions": "tap time as printed on the ND drawings; no datasheet, no tolerance known"
+    },
+    {
+      "from": "IN",
+      "to": "T30",
+      "edge": "PLH",
+      "minNs": null,
+      "typNs": 30,
+      "maxNs": null,
+      "conditions": "tap time as printed on the ND drawings; no datasheet, no tolerance known"
+    },
+    {
+      "from": "IN",
+      "to": "T30",
+      "edge": "PHL",
+      "minNs": null,
+      "typNs": 30,
+      "maxNs": null,
+      "conditions": "tap time as printed on the ND drawings; no datasheet, no tolerance known"
+    },
+    {
+      "from": "IN",
+      "to": "T40",
+      "edge": "PLH",
+      "minNs": null,
+      "typNs": 40,
+      "maxNs": null,
+      "conditions": "tap time as printed on the ND drawings; no datasheet, no tolerance known"
+    },
+    {
+      "from": "IN",
+      "to": "T40",
+      "edge": "PHL",
+      "minNs": null,
+      "typNs": 40,
+      "maxNs": null,
+      "conditions": "tap time as printed on the ND drawings; no datasheet, no tolerance known"
+    },
+    {
+      "from": "IN",
+      "to": "T50",
+      "edge": "PLH",
+      "minNs": null,
+      "typNs": 50,
+      "maxNs": null,
+      "conditions": "tap time as printed on the ND drawings; no datasheet, no tolerance known"
+    },
+    {
+      "from": "IN",
+      "to": "T50",
+      "edge": "PHL",
+      "minNs": null,
+      "typNs": 50,
+      "maxNs": null,
+      "conditions": "tap time as printed on the ND drawings; no datasheet, no tolerance known"
+    },
+    {
+      "from": "IN",
+      "to": "T60",
+      "edge": "PLH",
+      "minNs": null,
+      "typNs": 60,
+      "maxNs": null,
+      "conditions": "tap time as printed on the ND drawings; no datasheet, no tolerance known"
+    },
+    {
+      "from": "IN",
+      "to": "T60",
+      "edge": "PHL",
+      "minNs": null,
+      "typNs": 60,
+      "maxNs": null,
+      "conditions": "tap time as printed on the ND drawings; no datasheet, no tolerance known"
+    },
+    {
+      "from": "IN",
+      "to": "T70",
+      "edge": "PLH",
+      "minNs": null,
+      "typNs": 70,
+      "maxNs": null,
+      "conditions": "tap time as printed on the ND drawings; no datasheet, no tolerance known"
+    },
+    {
+      "from": "IN",
+      "to": "T70",
+      "edge": "PHL",
+      "minNs": null,
+      "typNs": 70,
+      "maxNs": null,
+      "conditions": "tap time as printed on the ND drawings; no datasheet, no tolerance known"
+    },
+    {
+      "from": "IN",
+      "to": "T80",
+      "edge": "PLH",
+      "minNs": null,
+      "typNs": 80,
+      "maxNs": null,
+      "conditions": "tap time as printed on the ND drawings; no datasheet, no tolerance known"
+    },
+    {
+      "from": "IN",
+      "to": "T80",
+      "edge": "PHL",
+      "minNs": null,
+      "typNs": 80,
+      "maxNs": null,
+      "conditions": "tap time as printed on the ND drawings; no datasheet, no tolerance known"
+    },
+    {
+      "from": "IN",
+      "to": "T90",
+      "edge": "PLH",
+      "minNs": null,
+      "typNs": 90,
+      "maxNs": null,
+      "conditions": "tap time as printed on the ND drawings; no datasheet, no tolerance known"
+    },
+    {
+      "from": "IN",
+      "to": "T90",
+      "edge": "PHL",
+      "minNs": null,
+      "typNs": 90,
+      "maxNs": null,
+      "conditions": "tap time as printed on the ND drawings; no datasheet, no tolerance known"
+    },
+    {
+      "from": "IN",
+      "to": "T100",
+      "edge": "PLH",
+      "minNs": null,
+      "typNs": 100,
+      "maxNs": null,
+      "conditions": "tap time as printed on the ND drawings; no datasheet, no tolerance known"
+    },
+    {
+      "from": "IN",
+      "to": "T100",
+      "edge": "PHL",
+      "minNs": null,
+      "typNs": 100,
+      "maxNs": null,
+      "conditions": "tap time as printed on the ND drawings; no datasheet, no tolerance known"
+    }
+  ],
   "timingLimits": [],
   "unknown": [
-    "No datasheet found. Sources tried: Web searches for \"DC10-35T\" with datasheet / DC-DC converter / delay line terms; bitsavers component databooks for National, TI, Intel, Mostek, Motorola, Signetics (listings only). Manufacturer unknown. Package, pins, function, electrical figures and timing all unknown."
+    "No datasheet found. Sources tried: Web searches for \"DC10-35T\" with datasheet / DC-DC converter / delay line terms; bitsavers component databooks for National, TI, Intel, Mostek, Motorola, Signetics (listings only).",
+    "Maker not known: the part shows a triangle logo and date-like codes such as 77F2T.",
+    "Inferred, not read: that the line is passive (no supply pin, only ground on pin 7), and so that every tap gives the input level unchanged, only later, and passes a pulse of any width.",
+    "Not known: the tolerance of the tap times, rise times, impedance, the load a tap may drive, and the input's load."
   ],
-  "notes": "Title from the ND 1976 circuit-diagram-symbols manual (part number printed there: DC10-35T).",
+  "notes": "Pins and tap times from the ND pages named in sources (owner's reading, 2026-11-29): pin 1 IN; taps 2 = 10, 3 = 20, 4 = 30, 5 = 40, 6 = 50, 12 = 60, 11 = 70, 10 = 80, 9 = 90 ns; pin 8 = 100 ns, the end; pin 7 GND; pin 14 not connected. The drawings write the type DC10-35T; the file id has no dash, as in the symbol catalogue.",
   "behaviour": {
-    "kind": "none",
-    "reason": "no datasheet found (see unknown); no behaviour is taken from any other part"
+    "kind": "logic",
+    "source": "ND-13.003.01 page 57 and the NORD-10 drawings named in sources (tap times); passive line inferred",
+    "outputs": [
+      {
+        "pin": "T10",
+        "formula": "T10 = IN",
+        "type": "passive",
+        "source": "tap time 10 ns printed on the ND drawings"
+      },
+      {
+        "pin": "T20",
+        "formula": "T20 = IN",
+        "type": "passive",
+        "source": "tap time 20 ns printed on the ND drawings"
+      },
+      {
+        "pin": "T30",
+        "formula": "T30 = IN",
+        "type": "passive",
+        "source": "tap time 30 ns printed on the ND drawings"
+      },
+      {
+        "pin": "T40",
+        "formula": "T40 = IN",
+        "type": "passive",
+        "source": "tap time 40 ns printed on the ND drawings"
+      },
+      {
+        "pin": "T50",
+        "formula": "T50 = IN",
+        "type": "passive",
+        "source": "tap time 50 ns printed on the ND drawings"
+      },
+      {
+        "pin": "T60",
+        "formula": "T60 = IN",
+        "type": "passive",
+        "source": "tap time 60 ns printed on the ND drawings"
+      },
+      {
+        "pin": "T70",
+        "formula": "T70 = IN",
+        "type": "passive",
+        "source": "tap time 70 ns printed on the ND drawings"
+      },
+      {
+        "pin": "T80",
+        "formula": "T80 = IN",
+        "type": "passive",
+        "source": "tap time 80 ns printed on the ND drawings"
+      },
+      {
+        "pin": "T90",
+        "formula": "T90 = IN",
+        "type": "passive",
+        "source": "tap time 90 ns printed on the ND drawings"
+      },
+      {
+        "pin": "T100",
+        "formula": "T100 = IN",
+        "type": "passive",
+        "source": "tap time 100 ns printed on the ND drawings"
+      }
+    ]
   }
 }

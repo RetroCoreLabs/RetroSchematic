@@ -391,11 +391,36 @@ namespace RetroSchematic.Model
         /// <exception cref="InvalidDataException">
         /// An entry's edge is not one of the list in catalog/chips/FORMAT.md.
         /// </exception>
-        public static List<TimingArc> Read(string chipFilePath)
+        public static List<TimingArc> Read(string chipFilePath) => Read(chipFilePath, null);
+
+        /// <summary>
+        /// Every timing path of one revision of the chip: the revision set's own <c>timing</c> list
+        /// when it has one, else the file's default list (catalog/chips/FORMAT.md, Revisions).
+        /// </summary>
+        /// <param name="chipFilePath">
+        /// The chip file.
+        /// </param>
+        /// <param name="revision">
+        /// The revision letter (A), or null for the default set.
+        /// </param>
+        /// <returns>
+        /// Every timing entry of that set, in file order; empty when it has none.
+        /// </returns>
+        /// <exception cref="InvalidDataException">
+        /// An entry's edge is not one of the list in catalog/chips/FORMAT.md.
+        /// </exception>
+        public static List<TimingArc> Read(string chipFilePath, string? revision)
         {
             List<TimingArc> result = new();
             using JsonDocument doc = JsonDocument.Parse(File.ReadAllText(chipFilePath));
-            if (!doc.RootElement.TryGetProperty("timing", out JsonElement timing) || timing.ValueKind != JsonValueKind.Array)
+            JsonElement from = doc.RootElement;
+            if (revision != null)
+            {
+                JsonElement? set = ChipCatalog.RevisionSet(doc.RootElement, revision, byPart: false);
+                if (set.HasValue && set.Value.TryGetProperty("timing", out JsonElement own) && own.ValueKind == JsonValueKind.Array)
+                    from = set.Value;
+            }
+            if (!from.TryGetProperty("timing", out JsonElement timing) || timing.ValueKind != JsonValueKind.Array)
                 return result;
             for (int i = 0; i < timing.GetArrayLength(); i++)
             {
