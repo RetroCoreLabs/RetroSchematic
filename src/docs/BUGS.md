@@ -501,10 +501,16 @@ chip files may have the same fault; check each when its datasheet is read. On th
 scan there is a line over 1B (pin 2) but not over 2B or 2A; it is not clear enough to act on,
 so 1A and 1B were left as they were.
 
-**Third pass, seen but not fixed (2026-11-29).** Reading the datasheets of the chip files no card
-uses for pin text, these pins are drawn with a bar but stored without `inverted`. Fixing them means
-renaming the pin in formulas, `behaviour`, `timing` and `rules` and new hashes in
-`pin-rename-truth.json`, so they stay open here:
+**Third pass, fixed (2026-11-29).** Reading the datasheets of the chip files no card uses for pin
+text, these pins were seen drawn with a bar but stored without `inverted`. Each page was read again
+(as an image) before the change, and each pin is now `inverted` and written `/NAME` in `enabledBy`,
+`functions` formulas, `behaviour` (formulas, clock and enable pins), `timing` and `timingLimits`;
+prose was left as it was. A name written with the old prime (`E1'`) became `/E1'`, as on the 74461.
+The truth table of every formula is unchanged; `pin-rename-truth.json` holds the new hashes (the
+names are part of the hash), 31 entries, six of them under a new key because the output itself was
+renamed (`2107B|out0|/DOUT`, `TMS4030|out0|/DOUT`, `3101|out0..3|/O1../O4`). TMS4030 keeps the
+file's name DOUT for the pin the page calls DO. In MK4096P the limit reference "RAS/CAS falling"
+became "/RAS or /CAS falling".
 
 | File | Pins | Datasheet page that draws the bar |
 |------|------|-----------------------------------|
@@ -515,6 +521,10 @@ renaming the pin in formulas, `behaviour`, `timing` and `rules` and new hashes i
 | TMS6010 | DRR, TBRL | TI 1975 Memory Data Book, TMS 6011 pin diagram, page 152 |
 | 8553 | READ, WRITE, ENABLE | National 1976 TTL Databook, DM8553 connection diagram, page 3-70 |
 | MC4007 | E1, E2 (ENABLE) | Motorola 1971 TTL Data Book, MC4007 logic diagram, page 229 |
+
+**Still open (seen 2026-11-29, not fixed).** The DM8214 connection diagram (National 1976 TTL
+Databook page 3-28) draws ENABLE G1 (pin 1) and G2 (pin 15) with a bar; 8214.json stores them plain.
+Fixing it is the same rename as above.
 
 ## B23 - most chip timing entries name pins in loose words, so the simulator uses a unit delay (opened 2026-11-29, card chips fixed and checked against the datasheets 2026-11-29, rest open)
 
@@ -543,13 +553,36 @@ reading (`CLOCK -> any Q` on a 74174 is CLOCK -> 1Q..6Q); `any -> Y` on identica
 entry named one output as an example (2764 `/CE -> O0`, Z80 `PHI -> A0`, FD1797 `/RE -> DAL0`)
 now name every output of that bus, as the figure's own name says (tCE, tD(AD), tDACC).
 
-**What is still loose: 165 entries in 26 files, none used on a card.** 74181 (22, carry and
-group paths need the ALU's own table read), MC4007 (24), 8833 and 8835 (12 each), 8214 and 8123
-(8 each), 7485 (8), 74148 (8), 8831 (6), 74200 (6), 74155 (6), 8553 (5), 75107, 75108, 75109,
-75450, 7483, 7450, MCT2 (4 each), TMS6010, TIL113, 8820, 75361, 75322 (2 each), 7494 and 2107B
-(1 each; 2107B "CE falling -> DOUT" names an edge, not a pin). Each needs its datasheet page read
-to split words like "A or B -> Y or Z" and "IN/MODE -> OUT" into pins; that was not done in this
-session. They stay loose and the simulator names them in its notes.
+**The 165 loose entries of the files no card uses (2026-11-29).** Each switching table was read
+again as a page image (the page in the file's `sources`) and 158 entries were written in exact
+pins; no figure changed. Where the words cover pin groups one field cannot, the entry was split
+with the same figures: 74155 "A, B, 2C, 1G or 2G -> Y" is A, B -> all eight Y, 1G -> 1Y0..1Y3,
+2C, 2G -> 2Y0..2Y3; 8831 data paths per channel (IN_A* -> OUT_A*, IN_B* -> OUT_B*) and MODE1,
+MODE2 -> OUT_A1, OUT_B1 (the mode text: inversion is on the A1 and B1 outputs), disables A_DIS* ->
+OUT_A*, B_DIS* -> OUT_B*; 8833 and 8835 driver and receiver paths one per letter (INA -> BUSA ...).
+The others: 74148 "0 thru 7" -> 0..7; 74181 "any A or B" -> all eight /A, /B inputs, "Ai or Bi ->
+Fi" -> `/A*, /B*` -> `/F*`, Cn -> /F0../F3; 7483 `A*, B*` -> `S*` and all A, B -> C4; 7485 "any A
+or B data input" -> A0..A3, B0..B3; 7450 gate inputs `*A, *B, *C, *D` -> `*Y`; 74S200 address ->
+A..H, ME' -> /ME1, /ME2, /ME3; 75107, 75108 `*A, *B` and `*G, S` -> `*Y`; 75109 `*A, *B` and
+`*C, D` -> `*Y, *Z`; 75322, 75361 `*A, E` -> `*Y`; 75450 `*A, G` -> `*Y` and `*C`; 8123 `A*, B*`
+-> `Y*`, S and G -> Y1..Y4; 8214 `*C0..*C3` -> `Y*`, A, B -> Y1, Y2, `G*` -> `Y*`; 8553 CLEAR ->
+IO1..IO8; 8820 `IN-*, IN+*` -> `OUT*`; MC4007 `X*`, `Y*`, `/E*` -> `Q0_*`..`Q3_*`; MCT2 and TIL113
+IF (the input diode current) -> from ANODE, CATHODE; TMS6010 ROD -> RO1..RO8; 2107B tCF from CE
+(the edge is in `edge`).
+
+**Still loose: 7 entries, none used on a card.** Their page does not name the pins, and nothing
+was guessed:
+- 7450 "7460 expander input -> 1Y" (2): the input is on another chip, not a pin of this one.
+- 7494 "preset (PEn with Pn) -> QD" (1): page 7-88 says only "output from preset"; which preset
+  pins (PE1, PE2, P1D, P2D) is not on the page.
+- 8553 "/ENABLE/READ -> IO" (4): the enable and disable rows on page 3-71 have no FROM column.
+
+**Was not checked, now checked: 74LS95B, 74LS461, 74LS469 (and the plain 74461, 74469).** The
+books were fetched from a bitsavers mirror on 2026-11-29 and read as page images: TI 1981 TTL book
+pages 7-89 and 7-93 (74LS95B: pins, function table, recommended conditions, electrical and switching
+figures) and MMI LSI Databook 1985 pages 6-4 to 6-6 and 6-8 to 6-10 (pins, function tables, logic
+diagram, operating, electrical and switching figures, military figures in the notes). Every value in
+the files matches the pages; nothing was changed.
 
 **Checked against the datasheets (2026-11-29).** The switching table of every one of the 71 chip
 files used on a card was read again as page images, except three (below): 68 checked, 57 right as
@@ -584,8 +617,6 @@ figure (min, typ, max) was wrong; the errors were pins, edges and missing paths:
 
 `ChipTimingTests.DatasheetFix_IsInTheChipFile` checks five of these (each case fails on the old file).
 
-**Not checked: 74LS95B, 74461, 74469.** Their data books are on www.bitsavers.org, which answered
-403 Forbidden on this day; the mirror tried answered 404. They stay as converted from their own words.
 
 Found while checking, not changed:
 - 74125.json, 7411.json, 74138.json, 74139.json were plain "74" files that held LS (or LS...A)
@@ -660,9 +691,10 @@ until that is settled.
   Book pages 4-117 to 4-121 (74F191, TI has none).
 - Family parts that keep their real delays from a file that names them: 74LS11, 74LS138,
   74LS245, 74LS373, 74LS374, 74LS461, 74LS469, 74LS629, 74S240, 74F260.
-- Left with "family delays not known": 74LS123 (its pulse-width law differs: tw = K RT Cext with K
-  from a graph, SDLS043 page 8; the 74123 file's formula would be wrong for it) and 74LS51 (other
-  pins, B26).
+- Left with "family delays not known": 74LS51 (other pins, B26). 74LS123 has its own file since
+  2026-11-29 (74LS123.json, SDLS043 pages 1, 6, 8): the LS switching, electrical and operating
+  figures, and the width law as printed: tw = 0.33 RT Cext only for Cext of 1 uF or more (`k` 0.33,
+  `minCextPf` 1000000); below that K is a graph (Figure 7), so the file gives no width there.
 
 Tests: `ChipTimingTests.AFamilyPart_WithNoFileOfItsOwn_DoesNotTakeThePlainPartsDelays` (74ALS00),
 `AFamilyPart_ReadFromAFileThatNamesIt_KeepsThoseDelays` (74LS11), `A74LS00_HasItsOwnFile_WithTheLSFigures`.

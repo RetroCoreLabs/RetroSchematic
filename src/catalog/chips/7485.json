@@ -133,7 +133,7 @@
   "state": null,
   "timing": [
     {
-      "from": "any A or B",
+      "from": "A0, A1, A2, A3, B0, B1, B2, B3",
       "to": "A<Bout,A>Bout",
       "edge": "PLH",
       "minNs": null,
@@ -142,7 +142,7 @@
       "conditions": "VCC 5 V, TA 25 C, CL 15 pF, RL 400 ohm, 1 gate level"
     },
     {
-      "from": "any A or B",
+      "from": "A0, A1, A2, A3, B0, B1, B2, B3",
       "to": "A<Bout,A>Bout",
       "edge": "PLH",
       "minNs": null,
@@ -151,7 +151,7 @@
       "conditions": "VCC 5 V, TA 25 C, CL 15 pF, RL 400 ohm, 2 gate levels"
     },
     {
-      "from": "any A or B",
+      "from": "A0, A1, A2, A3, B0, B1, B2, B3",
       "to": "A<Bout,A>Bout",
       "edge": "PLH",
       "minNs": null,
@@ -160,7 +160,7 @@
       "conditions": "VCC 5 V, TA 25 C, CL 15 pF, RL 400 ohm, 3 gate levels"
     },
     {
-      "from": "any A or B",
+      "from": "A0, A1, A2, A3, B0, B1, B2, B3",
       "to": "A=Bout",
       "edge": "PLH",
       "minNs": null,
@@ -169,7 +169,7 @@
       "conditions": "VCC 5 V, TA 25 C, CL 15 pF, RL 400 ohm, 4 gate levels"
     },
     {
-      "from": "any A or B",
+      "from": "A0, A1, A2, A3, B0, B1, B2, B3",
       "to": "A<Bout,A>Bout",
       "edge": "PHL",
       "minNs": null,
@@ -178,7 +178,7 @@
       "conditions": "VCC 5 V, TA 25 C, CL 15 pF, RL 400 ohm, 1 gate level"
     },
     {
-      "from": "any A or B",
+      "from": "A0, A1, A2, A3, B0, B1, B2, B3",
       "to": "A<Bout,A>Bout",
       "edge": "PHL",
       "minNs": null,
@@ -187,7 +187,7 @@
       "conditions": "VCC 5 V, TA 25 C, CL 15 pF, RL 400 ohm, 2 gate levels"
     },
     {
-      "from": "any A or B",
+      "from": "A0, A1, A2, A3, B0, B1, B2, B3",
       "to": "A<Bout,A>Bout",
       "edge": "PHL",
       "minNs": null,
@@ -196,7 +196,7 @@
       "conditions": "VCC 5 V, TA 25 C, CL 15 pF, RL 400 ohm, 3 gate levels"
     },
     {
-      "from": "any A or B",
+      "from": "A0, A1, A2, A3, B0, B1, B2, B3",
       "to": "A=Bout",
       "edge": "PHL",
       "minNs": null,

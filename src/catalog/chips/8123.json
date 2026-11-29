@@ -143,8 +143,8 @@
   },
   "timing": [
     {
-      "from": "A/B",
-      "to": "Y",
+      "from": "A*, B*",
+      "to": "Y*",
       "edge": "PLH",
       "minNs": 4,
       "typNs": 8,
@@ -152,8 +152,8 @@
       "conditions": "VCC 5 V, TA 25 C, CL 50 pF, RL 400 ohm"
     },
     {
-      "from": "A/B",
-      "to": "Y",
+      "from": "A*, B*",
+      "to": "Y*",
       "edge": "PHL",
       "minNs": 5,
       "typNs": 11,
@@ -162,7 +162,7 @@
     },
     {
       "from": "S",
-      "to": "Y",
+      "to": "Y1, Y2, Y3, Y4",
       "edge": "PLH",
       "minNs": 5,
       "typNs": 15,
@@ -171,7 +171,7 @@
     },
     {
       "from": "S",
-      "to": "Y",
+      "to": "Y1, Y2, Y3, Y4",
       "edge": "PHL",
       "minNs": 8,
       "typNs": 17,
@@ -180,7 +180,7 @@
     },
     {
       "from": "G",
-      "to": "Y",
+      "to": "Y1, Y2, Y3, Y4",
       "edge": "PZH",
       "minNs": 9,
       "typNs": 18,
@@ -189,7 +189,7 @@
     },
     {
       "from": "G",
-      "to": "Y",
+      "to": "Y1, Y2, Y3, Y4",
       "edge": "PZL",
       "minNs": 10,
       "typNs": 23,
@@ -198,7 +198,7 @@
     },
     {
       "from": "G",
-      "to": "Y",
+      "to": "Y1, Y2, Y3, Y4",
       "edge": "PHZ",
       "minNs": 4,
       "typNs": 7,
@@ -207,7 +207,7 @@
     },
     {
       "from": "G",
-      "to": "Y",
+      "to": "Y1, Y2, Y3, Y4",
       "edge": "PLZ",
       "minNs": 9,
       "typNs": 19,

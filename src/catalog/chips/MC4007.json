@@ -45,6 +45,7 @@
     {
       "pin": 5,
       "name": "E1",
+      "inverted": true,
       "role": "enable",
       "active": "low",
       "controls": [
@@ -88,6 +89,7 @@
     {
       "pin": 11,
       "name": "E2",
+      "inverted": true,
       "role": "enable",
       "active": "low",
       "controls": [
@@ -166,8 +168,8 @@
   },
   "timing": [
     {
-      "from": "X",
-      "to": "Q0",
+      "from": "X*",
+      "to": "Q0_*",
       "edge": "PHL",
       "minNs": null,
       "typNs": 11.5,
@@ -175,8 +177,8 @@
       "conditions": "TA 25 C, typical only (turn-on delay)"
     },
     {
-      "from": "X",
-      "to": "Q0",
+      "from": "X*",
+      "to": "Q0_*",
       "edge": "PLH",
       "minNs": null,
       "typNs": 14.0,
@@ -184,8 +186,8 @@
       "conditions": "TA 25 C, typical only (turn-off delay)"
     },
     {
-      "from": "X",
-      "to": "Q1",
+      "from": "X*",
+      "to": "Q1_*",
       "edge": "PHL",
       "minNs": null,
       "typNs": 15.5,
@@ -193,8 +195,8 @@
       "conditions": "TA 25 C, typical only (turn-on delay)"
     },
     {
-      "from": "X",
-      "to": "Q1",
+      "from": "X*",
+      "to": "Q1_*",
       "edge": "PLH",
       "minNs": null,
       "typNs": 19.0,
@@ -202,8 +204,8 @@
       "conditions": "TA 25 C, typical only (turn-off delay)"
     },
     {
-      "from": "X",
-      "to": "Q2",
+      "from": "X*",
+      "to": "Q2_*",
       "edge": "PHL",
       "minNs": null,
       "typNs": 11.5,
@@ -211,8 +213,8 @@
       "conditions": "TA 25 C, typical only (turn-on delay)"
     },
     {
-      "from": "X",
-      "to": "Q2",
+      "from": "X*",
+      "to": "Q2_*",
       "edge": "PLH",
       "minNs": null,
       "typNs": 14.0,
@@ -220,8 +222,8 @@
       "conditions": "TA 25 C, typical only (turn-off delay)"
     },
     {
-      "from": "X",
-      "to": "Q3",
+      "from": "X*",
+      "to": "Q3_*",
       "edge": "PHL",
       "minNs": null,
       "typNs": 15.5,
@@ -229,8 +231,8 @@
       "conditions": "TA 25 C, typical only (turn-on delay)"
     },
     {
-      "from": "X",
-      "to": "Q3",
+      "from": "X*",
+      "to": "Q3_*",
       "edge": "PLH",
       "minNs": null,
       "typNs": 19.0,
@@ -238,8 +240,8 @@
       "conditions": "TA 25 C, typical only (turn-off delay)"
     },
     {
-      "from": "Y",
-      "to": "Q0",
+      "from": "Y*",
+      "to": "Q0_*",
       "edge": "PHL",
       "minNs": null,
       "typNs": 11.5,
@@ -247,8 +249,8 @@
       "conditions": "TA 25 C, typical only (turn-on delay)"
     },
     {
-      "from": "Y",
-      "to": "Q0",
+      "from": "Y*",
+      "to": "Q0_*",
       "edge": "PLH",
       "minNs": null,
       "typNs": 14.0,
@@ -256,8 +258,8 @@
       "conditions": "TA 25 C, typical only (turn-off delay)"
     },
     {
-      "from": "Y",
-      "to": "Q1",
+      "from": "Y*",
+      "to": "Q1_*",
       "edge": "PHL",
       "minNs": null,
       "typNs": 11.5,
@@ -265,8 +267,8 @@
       "conditions": "TA 25 C, typical only (turn-on delay)"
     },
     {
-      "from": "Y",
-      "to": "Q1",
+      "from": "Y*",
+      "to": "Q1_*",
       "edge": "PLH",
       "minNs": null,
       "typNs": 14.0,
@@ -274,8 +276,8 @@
       "conditions": "TA 25 C, typical only (turn-off delay)"
     },
     {
-      "from": "Y",
-      "to": "Q2",
+      "from": "Y*",
+      "to": "Q2_*",
       "edge": "PHL",
       "minNs": null,
       "typNs": 15.5,
@@ -283,8 +285,8 @@
       "conditions": "TA 25 C, typical only (turn-on delay)"
     },
     {
-      "from": "Y",
-      "to": "Q2",
+      "from": "Y*",
+      "to": "Q2_*",
       "edge": "PLH",
       "minNs": null,
       "typNs": 19.0,
@@ -292,8 +294,8 @@
       "conditions": "TA 25 C, typical only (turn-off delay)"
     },
     {
-      "from": "Y",
-      "to": "Q3",
+      "from": "Y*",
+      "to": "Q3_*",
       "edge": "PHL",
       "minNs": null,
       "typNs": 15.5,
@@ -301,8 +303,8 @@
       "conditions": "TA 25 C, typical only (turn-on delay)"
     },
     {
-      "from": "Y",
-      "to": "Q3",
+      "from": "Y*",
+      "to": "Q3_*",
       "edge": "PLH",
       "minNs": null,
       "typNs": 19.0,
@@ -310,8 +312,8 @@
       "conditions": "TA 25 C, typical only (turn-off delay)"
     },
     {
-      "from": "E",
-      "to": "Q0",
+      "from": "/E*",
+      "to": "Q0_*",
       "edge": "PHL",
       "minNs": null,
       "typNs": 13.5,
@@ -319,8 +321,8 @@
       "conditions": "TA 25 C, typical only (turn-on delay)"
     },
     {
-      "from": "E",
-      "to": "Q0",
+      "from": "/E*",
+      "to": "Q0_*",
       "edge": "PLH",
       "minNs": null,
       "typNs": 14.5,
@@ -328,8 +330,8 @@
       "conditions": "TA 25 C, typical only (turn-off delay)"
     },
     {
-      "from": "E",
-      "to": "Q1",
+      "from": "/E*",
+      "to": "Q1_*",
       "edge": "PHL",
       "minNs": null,
       "typNs": 13.5,
@@ -337,8 +339,8 @@
       "conditions": "TA 25 C, typical only (turn-on delay)"
     },
     {
-      "from": "E",
-      "to": "Q1",
+      "from": "/E*",
+      "to": "Q1_*",
       "edge": "PLH",
       "minNs": null,
       "typNs": 14.5,
@@ -346,8 +348,8 @@
       "conditions": "TA 25 C, typical only (turn-off delay)"
     },
     {
-      "from": "E",
-      "to": "Q2",
+      "from": "/E*",
+      "to": "Q2_*",
       "edge": "PHL",
       "minNs": null,
       "typNs": 13.5,
@@ -355,8 +357,8 @@
       "conditions": "TA 25 C, typical only (turn-on delay)"
     },
     {
-      "from": "E",
-      "to": "Q2",
+      "from": "/E*",
+      "to": "Q2_*",
       "edge": "PLH",
       "minNs": null,
       "typNs": 14.5,
@@ -364,8 +366,8 @@
       "conditions": "TA 25 C, typical only (turn-off delay)"
     },
     {
-      "from": "E",
-      "to": "Q3",
+      "from": "/E*",
+      "to": "Q3_*",
       "edge": "PHL",
       "minNs": null,
       "typNs": 13.5,
@@ -373,8 +375,8 @@
       "conditions": "TA 25 C, typical only (turn-on delay)"
     },
     {
-      "from": "E",
-      "to": "Q3",
+      "from": "/E*",
+      "to": "Q3_*",
       "edge": "PLH",
       "minNs": null,
       "typNs": 14.5,
@@ -394,49 +396,49 @@
     "outputs": [
       {
         "pin": "Q0_1",
-        "formula": "Q0_1 = NOT (E1' AND X1' AND Y1')",
+        "formula": "Q0_1 = NOT (/E1' AND X1' AND Y1')",
         "type": "totem-pole",
         "source": "pdf 229-230 - Motorola 1971 TTL Integrated Circuits Data Book (truth table, E = 0 rows; level with E high not printed - see unknown)"
       },
       {
         "pin": "Q1_1",
-        "formula": "Q1_1 = NOT (E1' AND X1 AND Y1')",
+        "formula": "Q1_1 = NOT (/E1' AND X1 AND Y1')",
         "type": "totem-pole",
         "source": "pdf 229-230 - Motorola 1971 TTL Integrated Circuits Data Book (truth table, E = 0 rows; level with E high not printed - see unknown)"
       },
       {
         "pin": "Q2_1",
-        "formula": "Q2_1 = NOT (E1' AND X1' AND Y1)",
+        "formula": "Q2_1 = NOT (/E1' AND X1' AND Y1)",
         "type": "totem-pole",
         "source": "pdf 229-230 - Motorola 1971 TTL Integrated Circuits Data Book (truth table, E = 0 rows; level with E high not printed - see unknown)"
       },
       {
         "pin": "Q3_1",
-        "formula": "Q3_1 = NOT (E1' AND X1 AND Y1)",
+        "formula": "Q3_1 = NOT (/E1' AND X1 AND Y1)",
         "type": "totem-pole",
         "source": "pdf 229-230 - Motorola 1971 TTL Integrated Circuits Data Book (truth table, E = 0 rows; level with E high not printed - see unknown)"
       },
       {
         "pin": "Q0_2",
-        "formula": "Q0_2 = NOT (E2' AND X2' AND Y2')",
+        "formula": "Q0_2 = NOT (/E2' AND X2' AND Y2')",
         "type": "totem-pole",
         "source": "pdf 229-230 - Motorola 1971 TTL Integrated Circuits Data Book (truth table, E = 0 rows; level with E high not printed - see unknown)"
       },
       {
         "pin": "Q1_2",
-        "formula": "Q1_2 = NOT (E2' AND X2 AND Y2')",
+        "formula": "Q1_2 = NOT (/E2' AND X2 AND Y2')",
         "type": "totem-pole",
         "source": "pdf 229-230 - Motorola 1971 TTL Integrated Circuits Data Book (truth table, E = 0 rows; level with E high not printed - see unknown)"
       },
       {
         "pin": "Q2_2",
-        "formula": "Q2_2 = NOT (E2' AND X2' AND Y2)",
+        "formula": "Q2_2 = NOT (/E2' AND X2' AND Y2)",
         "type": "totem-pole",
         "source": "pdf 229-230 - Motorola 1971 TTL Integrated Circuits Data Book (truth table, E = 0 rows; level with E high not printed - see unknown)"
       },
       {
         "pin": "Q3_2",
-        "formula": "Q3_2 = NOT (E2' AND X2 AND Y2)",
+        "formula": "Q3_2 = NOT (/E2' AND X2 AND Y2)",
         "type": "totem-pole",
         "source": "pdf 229-230 - Motorola 1971 TTL Integrated Circuits Data Book (truth table, E = 0 rows; level with E high not printed - see unknown)"
       }

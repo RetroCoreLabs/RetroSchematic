@@ -67,7 +67,7 @@
   },
   "timing": [
     {
-      "from": "IF",
+      "from": "ANODE, CATHODE",
       "to": "COLLECTOR",
       "edge": "rise",
       "minNs": null,
@@ -77,7 +77,7 @@
       "symbol": "tr"
     },
     {
-      "from": "IF",
+      "from": "ANODE, CATHODE",
       "to": "COLLECTOR",
       "edge": "fall",
       "minNs": null,

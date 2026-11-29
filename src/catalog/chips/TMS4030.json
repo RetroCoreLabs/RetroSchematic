@@ -41,6 +41,7 @@
     {
       "pin": 5,
       "name": "CS",
+      "inverted": true,
       "role": "enable",
       "active": "low",
       "controls": [
@@ -58,9 +59,10 @@
     {
       "pin": 7,
       "name": "DOUT",
+      "inverted": true,
       "role": "output",
       "outputType": "three-state",
-      "enabledBy": "CS,CE",
+      "enabledBy": "/CS,CE",
       "text": "data output, three-state: the addressed bit when read; enabled only while CS is low (page 41)"
     },
     {
@@ -180,7 +182,7 @@
   "timing": [
     {
       "from": "CE",
-      "to": "DOUT",
+      "to": "/DOUT",
       "edge": "access",
       "minNs": null,
       "typNs": null,
@@ -190,7 +192,7 @@
     },
     {
       "from": "A0, A1, A2, A3, A4, A5, A6, A7, A8, A9, A10, A11",
-      "to": "DOUT",
+      "to": "/DOUT",
       "edge": "access",
       "minNs": null,
       "typNs": null,
@@ -200,7 +202,7 @@
     },
     {
       "from": "CE",
-      "to": "DOUT",
+      "to": "/DOUT",
       "edge": "PZL",
       "minNs": null,
       "typNs": null,
@@ -244,7 +246,7 @@
     },
     {
       "what": "setup",
-      "pin": "CS",
+      "pin": "/CS",
       "ref": "CE rising",
       "minNs": 0
     },
@@ -262,7 +264,7 @@
     },
     {
       "what": "hold",
-      "pin": "CS",
+      "pin": "/CS",
       "ref": "CE rising",
       "minNs": 150
     },
@@ -446,7 +448,7 @@
       {
         "name": "LCS",
         "kind": "flip-flop",
-        "next": "LCS = CS",
+        "next": "LCS = /CS",
         "clock": {
           "pin": "CE",
           "edge": "rising"
@@ -483,8 +485,8 @@
     },
     "outputs": [
       {
-        "pin": "DOUT",
-        "formula": "DOUT = NOT MEM1",
+        "pin": "/DOUT",
+        "formula": "/DOUT = NOT MEM1",
         "type": "three-state",
         "outputEnable": {
           "when": "CE AND NOT LCS",

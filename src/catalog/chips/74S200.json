@@ -157,7 +157,7 @@
   },
   "timing": [
     {
-      "from": "address",
+      "from": "A, B, C, D, E, F, G, H",
       "to": "Y",
       "edge": "PLH",
       "minNs": null,
@@ -166,7 +166,7 @@
       "conditions": "VCC 5 V, TA 25 C, CL 30 pF, RL 300 ohm"
     },
     {
-      "from": "address",
+      "from": "A, B, C, D, E, F, G, H",
       "to": "Y",
       "edge": "PHL",
       "minNs": null,
@@ -175,7 +175,7 @@
       "conditions": "VCC 5 V, TA 25 C, CL 30 pF, RL 300 ohm"
     },
     {
-      "from": "ME'",
+      "from": "/ME1, /ME2, /ME3",
       "to": "Y",
       "edge": "PZH",
       "minNs": null,
@@ -184,7 +184,7 @@
       "conditions": "VCC 5 V, TA 25 C, CL 30 pF, RL 300 ohm"
     },
     {
-      "from": "ME'",
+      "from": "/ME1, /ME2, /ME3",
       "to": "Y",
       "edge": "PZL",
       "minNs": null,
@@ -211,7 +211,7 @@
       "conditions": "VCC 5 V, TA 25 C, CL 30 pF, RL 300 ohm, sense recovery from write enable"
     },
     {
-      "from": "ME'",
+      "from": "/ME1, /ME2, /ME3",
       "to": "Y",
       "edge": "PHZ",
       "minNs": null,
@@ -220,7 +220,7 @@
       "conditions": "VCC 5 V, TA 25 C, CL 5 pF, RL 300 ohm"
     },
     {
-      "from": "ME'",
+      "from": "/ME1, /ME2, /ME3",
       "to": "Y",
       "edge": "PLZ",
       "minNs": null,

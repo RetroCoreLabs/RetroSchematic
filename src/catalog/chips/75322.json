@@ -120,8 +120,8 @@
   },
   "timing": [
     {
-      "from": "A or E",
-      "to": "Y",
+      "from": "*A, E",
+      "to": "*Y",
       "edge": "PLH",
       "minNs": 12,
       "typNs": 27,
@@ -129,8 +129,8 @@
       "conditions": "VCC1 5 V, VCC2 12 V, TA 25 C, CL 300 pF, external TIS149 p-n-p"
     },
     {
-      "from": "A or E",
-      "to": "Y",
+      "from": "*A, E",
+      "to": "*Y",
       "edge": "PHL",
       "minNs": 14,
       "typNs": 31,

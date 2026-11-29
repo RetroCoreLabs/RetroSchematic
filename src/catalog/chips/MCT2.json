@@ -67,7 +67,7 @@
   },
   "timing": [
     {
-      "from": "IF",
+      "from": "ANODE, CATHODE",
       "to": "COLLECTOR",
       "edge": "turnOn",
       "minNs": null,
@@ -77,7 +77,7 @@
       "symbol": "turn-on, output 5 V to 0.8 V"
     },
     {
-      "from": "IF",
+      "from": "ANODE, CATHODE",
       "to": "COLLECTOR",
       "edge": "turnOff",
       "minNs": null,
@@ -87,7 +87,7 @@
       "symbol": "turn-off, output saturated to 2.0 V"
     },
     {
-      "from": "IF",
+      "from": "ANODE, CATHODE",
       "to": "COLLECTOR",
       "edge": "turnOn",
       "minNs": null,
@@ -97,7 +97,7 @@
       "symbol": "turn-on, output 5 V to 0.8 V"
     },
     {
-      "from": "IF",
+      "from": "ANODE, CATHODE",
       "to": "COLLECTOR",
       "edge": "turnOff",
       "minNs": null,

@@ -100,7 +100,7 @@ tools. Left:
   pin (2026-11-29). Power and ground pins stay without text on purpose (`ChipHowItWorksTests`
   checks that a supply pin shows nothing); 75176 needs nothing more. The chip files no card uses
   have text on every signal pin too (2026-11-29), each from the datasheet named in its `sources`.
-  Bars seen on those datasheets but missing in the files are listed in BUGS.md B22. More function tables can go into `ChipHowItWorksTests` the same way (with the
+  Bars seen on those datasheets but missing in the files: the 8214 G1, G2 (BUGS.md B22). More function tables can go into `ChipHowItWorksTests` the same way (with the
   page). One-shots and memories in the step model: BUGS.md B21.
 - Logic simulator and MCP tools (section 9), first test the ICW 2215 octal write on 2A50.
 
@@ -292,12 +292,8 @@ The engine and its MCP tools are in `Model/Sim/` and docs/MCP-COVERAGE.md. Still
 
 - setup, hold and pulse-width limits (`timingLimits`) are not checked; a run should report each
   one broken (their pin names have the same loose words as B23);
-- the 165 timing entries still in loose words, in 26 chip files no card uses (BUGS.md B23), each
-  from its datasheet page;
-- a 74LS123.json (other pulse-width law, B25) from its datasheet; until then it runs with
-  "family delays not known";
-- the three card chip files whose datasheets could not be fetched (74LS95B, 74LS461, 74LS469, B23)
-  read against their pages;
+- the 7 timing entries still in loose words (7450, 7494, 8553; BUGS.md B23): their pages do not
+  name the pins, so each needs another page (logic diagram, waveform) that does;
 - which load row a 74S part's delay comes from (15 pF or 50 pF; today the larger typical);
 - memory contents: a PROM's or PAL's fuse map, when one is found, given to the simulator; and a
   RAM's written words held (today every memory data output is X while it drives);

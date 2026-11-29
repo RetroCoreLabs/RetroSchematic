@@ -135,8 +135,8 @@
   },
   "timing": [
     {
-      "from": "A,B (differential)",
-      "to": "Y",
+      "from": "*A, *B",
+      "to": "*Y",
       "edge": "PLH",
       "minNs": null,
       "typNs": 19,
@@ -144,8 +144,8 @@
       "conditions": "VCC+ 5 V, VCC- -5 V, TA 25 C, RL 390 ohm, CL 15 pF"
     },
     {
-      "from": "A,B (differential)",
-      "to": "Y",
+      "from": "*A, *B",
+      "to": "*Y",
       "edge": "PHL",
       "minNs": null,
       "typNs": 19,
@@ -153,8 +153,8 @@
       "conditions": "VCC+ 5 V, VCC- -5 V, TA 25 C, RL 390 ohm, CL 15 pF"
     },
     {
-      "from": "G or S",
-      "to": "Y",
+      "from": "*G, S",
+      "to": "*Y",
       "edge": "PLH",
       "minNs": null,
       "typNs": 13,
@@ -162,8 +162,8 @@
       "conditions": "VCC+ 5 V, VCC- -5 V, TA 25 C, RL 390 ohm, CL 15 pF"
     },
     {
-      "from": "G or S",
-      "to": "Y",
+      "from": "*G, S",
+      "to": "*Y",
       "edge": "PHL",
       "minNs": null,
       "typNs": 13,

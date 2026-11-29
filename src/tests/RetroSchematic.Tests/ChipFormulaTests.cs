@@ -166,8 +166,10 @@ namespace RetroSchematic.Tests
             // 2026-11-29: nine family files (74S240, 74S244, 74LS245, 74LS373, 74LS374, 74LS461,
             // 74LS469, 74F260, 74S200; BUGS.md B27), each a copy of its plain file's functions list:
             // 377 -> 379 read, 353 -> 420 refused (the same texts the plain files hold)
+            // 2026-11-29: 74LS123 added (B22/B23 work), a copy of the 74123 functions list whose four
+            // texts name the one-shot as PULSE1/PULSE2, which is not a pin: 420 -> 424 refused
             Assert.That(read, Is.EqualTo(379));
-            Assert.That(refused, Is.EqualTo(420));
+            Assert.That(refused, Is.EqualTo(424));
         }
     }
 }

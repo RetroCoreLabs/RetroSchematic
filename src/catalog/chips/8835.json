@@ -164,8 +164,8 @@
   },
   "timing": [
     {
-      "from": "IN",
-      "to": "BUS",
+      "from": "INA",
+      "to": "BUSA",
       "edge": "PHL",
       "minNs": null,
       "typNs": 10,
@@ -173,8 +173,35 @@
       "conditions": "Figure 1 driver load"
     },
     {
-      "from": "IN",
-      "to": "BUS",
+      "from": "INB",
+      "to": "BUSB",
+      "edge": "PHL",
+      "minNs": null,
+      "typNs": 10,
+      "maxNs": 20,
+      "conditions": "Figure 1 driver load"
+    },
+    {
+      "from": "INC",
+      "to": "BUSC",
+      "edge": "PHL",
+      "minNs": null,
+      "typNs": 10,
+      "maxNs": 20,
+      "conditions": "Figure 1 driver load"
+    },
+    {
+      "from": "IND",
+      "to": "BUSD",
+      "edge": "PHL",
+      "minNs": null,
+      "typNs": 10,
+      "maxNs": 20,
+      "conditions": "Figure 1 driver load"
+    },
+    {
+      "from": "INA",
+      "to": "BUSA",
       "edge": "PLH",
       "minNs": null,
       "typNs": 11,
@@ -182,8 +209,35 @@
       "conditions": "Figure 1 driver load"
     },
     {
-      "from": "BUS",
-      "to": "OUT",
+      "from": "INB",
+      "to": "BUSB",
+      "edge": "PLH",
+      "minNs": null,
+      "typNs": 11,
+      "maxNs": 30,
+      "conditions": "Figure 1 driver load"
+    },
+    {
+      "from": "INC",
+      "to": "BUSC",
+      "edge": "PLH",
+      "minNs": null,
+      "typNs": 11,
+      "maxNs": 30,
+      "conditions": "Figure 1 driver load"
+    },
+    {
+      "from": "IND",
+      "to": "BUSD",
+      "edge": "PLH",
+      "minNs": null,
+      "typNs": 11,
+      "maxNs": 30,
+      "conditions": "Figure 1 driver load"
+    },
+    {
+      "from": "BUSA",
+      "to": "OUTA",
       "edge": "PHL",
       "minNs": null,
       "typNs": 16,
@@ -191,8 +245,62 @@
       "conditions": "Figure 2 receiver load"
     },
     {
-      "from": "BUS",
-      "to": "OUT",
+      "from": "BUSB",
+      "to": "OUTB",
+      "edge": "PHL",
+      "minNs": null,
+      "typNs": 16,
+      "maxNs": 35,
+      "conditions": "Figure 2 receiver load"
+    },
+    {
+      "from": "BUSC",
+      "to": "OUTC",
+      "edge": "PHL",
+      "minNs": null,
+      "typNs": 16,
+      "maxNs": 35,
+      "conditions": "Figure 2 receiver load"
+    },
+    {
+      "from": "BUSD",
+      "to": "OUTD",
+      "edge": "PHL",
+      "minNs": null,
+      "typNs": 16,
+      "maxNs": 35,
+      "conditions": "Figure 2 receiver load"
+    },
+    {
+      "from": "BUSA",
+      "to": "OUTA",
+      "edge": "PLH",
+      "minNs": null,
+      "typNs": 18,
+      "maxNs": 30,
+      "conditions": "Figure 2 receiver load"
+    },
+    {
+      "from": "BUSB",
+      "to": "OUTB",
+      "edge": "PLH",
+      "minNs": null,
+      "typNs": 18,
+      "maxNs": 30,
+      "conditions": "Figure 2 receiver load"
+    },
+    {
+      "from": "BUSC",
+      "to": "OUTC",
+      "edge": "PLH",
+      "minNs": null,
+      "typNs": 18,
+      "maxNs": 30,
+      "conditions": "Figure 2 receiver load"
+    },
+    {
+      "from": "BUSD",
+      "to": "OUTD",
       "edge": "PLH",
       "minNs": null,
       "typNs": 18,
@@ -201,7 +309,7 @@
     },
     {
       "from": "DRIVER_DISABLE",
-      "to": "BUS",
+      "to": "BUSA, BUSB, BUSC, BUSD",
       "edge": "PHZ",
       "minNs": null,
       "typNs": 8,
@@ -210,7 +318,7 @@
     },
     {
       "from": "DRIVER_DISABLE",
-      "to": "BUS",
+      "to": "BUSA, BUSB, BUSC, BUSD",
       "edge": "PLZ",
       "minNs": null,
       "typNs": 20,
@@ -219,7 +327,7 @@
     },
     {
       "from": "DRIVER_DISABLE",
-      "to": "BUS",
+      "to": "BUSA, BUSB, BUSC, BUSD",
       "edge": "PZH",
       "minNs": null,
       "typNs": 24,
@@ -228,7 +336,7 @@
     },
     {
       "from": "DRIVER_DISABLE",
-      "to": "BUS",
+      "to": "BUSA, BUSB, BUSC, BUSD",
       "edge": "PZL",
       "minNs": null,
       "typNs": 19,
@@ -237,7 +345,7 @@
     },
     {
       "from": "RECEIVER_DISABLE",
-      "to": "OUT",
+      "to": "OUTA, OUTB, OUTC, OUTD",
       "edge": "PHZ",
       "minNs": null,
       "typNs": 6,
@@ -246,7 +354,7 @@
     },
     {
       "from": "RECEIVER_DISABLE",
-      "to": "OUT",
+      "to": "OUTA, OUTB, OUTC, OUTD",
       "edge": "PLZ",
       "minNs": null,
       "typNs": 13,
@@ -255,7 +363,7 @@
     },
     {
       "from": "RECEIVER_DISABLE",
-      "to": "OUT",
+      "to": "OUTA, OUTB, OUTC, OUTD",
       "edge": "PZH",
       "minNs": null,
       "typNs": 16,
@@ -264,7 +372,7 @@
     },
     {
       "from": "RECEIVER_DISABLE",
-      "to": "OUT",
+      "to": "OUTA, OUTB, OUTC, OUTD",
       "edge": "PZL",
       "minNs": null,
       "typNs": 33,

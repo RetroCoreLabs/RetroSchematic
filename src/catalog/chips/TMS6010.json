@@ -180,6 +180,7 @@
     {
       "pin": 18,
       "name": "DRR",
+      "inverted": true,
       "role": "input",
       "active": "low",
       "text": "data ready reset",
@@ -222,6 +223,7 @@
     {
       "pin": 23,
       "name": "TBRL",
+      "inverted": true,
       "role": "input",
       "active": "low",
       "text": "transmitter buffer register load; data moves on to the transmitter register on the low-to-high edge",
@@ -422,7 +424,7 @@
   },
   "timing": [
     {
-      "from": "DRR",
+      "from": "/DRR",
       "to": "DR",
       "edge": "PHL",
       "minNs": null,
@@ -431,7 +433,7 @@
       "conditions": "1 Series 74 TTL load"
     },
     {
-      "from": "TBRL",
+      "from": "/TBRL",
       "to": "TBRE",
       "edge": "PHL",
       "minNs": null,
@@ -441,7 +443,7 @@
     },
     {
       "from": "ROD",
-      "to": "RO",
+      "to": "RO1, RO2, RO3, RO4, RO5, RO6, RO7, RO8",
       "edge": "PZX",
       "minNs": null,
       "typNs": 300,
@@ -451,7 +453,7 @@
     },
     {
       "from": "ROD",
-      "to": "RO",
+      "to": "RO1, RO2, RO3, RO4, RO5, RO6, RO7, RO8",
       "edge": "PXZ",
       "minNs": null,
       "typNs": 300,
@@ -489,7 +491,7 @@
     },
     {
       "what": "pulseWidth",
-      "pin": "TBRL",
+      "pin": "/TBRL",
       "ref": null,
       "minNs": 400
     },
@@ -525,20 +527,20 @@
     },
     {
       "what": "pulseWidth",
-      "pin": "DRR",
+      "pin": "/DRR",
       "ref": null,
       "minNs": 250
     },
     {
       "what": "setup",
       "pin": "TI1-TI8",
-      "ref": "TBRL",
+      "ref": "/TBRL",
       "minNs": 10
     },
     {
       "what": "hold",
       "pin": "TI1-TI8",
-      "ref": "TBRL",
+      "ref": "/TBRL",
       "minNs": 20
     },
     {

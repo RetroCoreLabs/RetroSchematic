@@ -194,8 +194,8 @@
   },
   "timing": [
     {
-      "from": "A, B, 2C, 1G or 2G",
-      "to": "Y",
+      "from": "A, B",
+      "to": "1Y0, 1Y1, 1Y2, 1Y3, 2Y0, 2Y1, 2Y2, 2Y3",
       "edge": "PLH",
       "minNs": null,
       "typNs": 13,
@@ -203,8 +203,26 @@
       "conditions": "2 levels of logic; VCC 5 V, TA 25 C, CL 15 pF, RL 400 ohm"
     },
     {
-      "from": "A, B, 2C, 1G or 2G",
-      "to": "Y",
+      "from": "1G",
+      "to": "1Y0, 1Y1, 1Y2, 1Y3",
+      "edge": "PLH",
+      "minNs": null,
+      "typNs": 13,
+      "maxNs": 20,
+      "conditions": "2 levels of logic; VCC 5 V, TA 25 C, CL 15 pF, RL 400 ohm"
+    },
+    {
+      "from": "2C, 2G",
+      "to": "2Y0, 2Y1, 2Y2, 2Y3",
+      "edge": "PLH",
+      "minNs": null,
+      "typNs": 13,
+      "maxNs": 20,
+      "conditions": "2 levels of logic; VCC 5 V, TA 25 C, CL 15 pF, RL 400 ohm"
+    },
+    {
+      "from": "A, B",
+      "to": "1Y0, 1Y1, 1Y2, 1Y3, 2Y0, 2Y1, 2Y2, 2Y3",
       "edge": "PHL",
       "minNs": null,
       "typNs": 18,
@@ -212,8 +230,26 @@
       "conditions": "2 levels of logic; VCC 5 V, TA 25 C, CL 15 pF, RL 400 ohm"
     },
     {
-      "from": "A or B",
-      "to": "Y",
+      "from": "1G",
+      "to": "1Y0, 1Y1, 1Y2, 1Y3",
+      "edge": "PHL",
+      "minNs": null,
+      "typNs": 18,
+      "maxNs": 27,
+      "conditions": "2 levels of logic; VCC 5 V, TA 25 C, CL 15 pF, RL 400 ohm"
+    },
+    {
+      "from": "2C, 2G",
+      "to": "2Y0, 2Y1, 2Y2, 2Y3",
+      "edge": "PHL",
+      "minNs": null,
+      "typNs": 18,
+      "maxNs": 27,
+      "conditions": "2 levels of logic; VCC 5 V, TA 25 C, CL 15 pF, RL 400 ohm"
+    },
+    {
+      "from": "A, B",
+      "to": "1Y0, 1Y1, 1Y2, 1Y3, 2Y0, 2Y1, 2Y2, 2Y3",
       "edge": "PLH",
       "minNs": null,
       "typNs": 21,
@@ -221,8 +257,8 @@
       "conditions": "3 levels of logic; VCC 5 V, TA 25 C, CL 15 pF, RL 400 ohm"
     },
     {
-      "from": "A or B",
-      "to": "Y",
+      "from": "A, B",
+      "to": "1Y0, 1Y1, 1Y2, 1Y3, 2Y0, 2Y1, 2Y2, 2Y3",
       "edge": "PHL",
       "minNs": null,
       "typNs": 21,
@@ -231,7 +267,7 @@
     },
     {
       "from": "1C",
-      "to": "Y",
+      "to": "1Y0, 1Y1, 1Y2, 1Y3",
       "edge": "PLH",
       "minNs": null,
       "typNs": 16,
@@ -240,7 +276,7 @@
     },
     {
       "from": "1C",
-      "to": "Y",
+      "to": "1Y0, 1Y1, 1Y2, 1Y3",
       "edge": "PHL",
       "minNs": null,
       "typNs": 20,

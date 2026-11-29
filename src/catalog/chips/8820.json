@@ -117,8 +117,8 @@
   },
   "timing": [
     {
-      "from": "IN",
-      "to": "OUT",
+      "from": "IN-*, IN+*",
+      "to": "OUT*",
       "edge": "response",
       "minNs": null,
       "typNs": 40,
@@ -127,8 +127,8 @@
       "symbol": "tr"
     },
     {
-      "from": "IN",
-      "to": "OUT",
+      "from": "IN-*, IN+*",
+      "to": "OUT*",
       "edge": "response",
       "minNs": null,
       "typNs": 150,

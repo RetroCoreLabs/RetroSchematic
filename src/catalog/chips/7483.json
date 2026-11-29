@@ -163,8 +163,8 @@
       "conditions": "VCC 5 V, TA 25 C, CL 15 pF, RL 400 ohm"
     },
     {
-      "from": "Ai,Bi",
-      "to": "Si",
+      "from": "A*, B*",
+      "to": "S*",
       "edge": "PLH",
       "minNs": null,
       "typNs": 16,
@@ -172,8 +172,8 @@
       "conditions": "VCC 5 V, TA 25 C, CL 15 pF, RL 400 ohm"
     },
     {
-      "from": "Ai,Bi",
-      "to": "Si",
+      "from": "A*, B*",
+      "to": "S*",
       "edge": "PHL",
       "minNs": null,
       "typNs": 16,
@@ -199,7 +199,7 @@
       "conditions": "VCC 5 V, TA 25 C, CL 15 pF, RL 780 ohm"
     },
     {
-      "from": "Ai,Bi",
+      "from": "A1, A2, A3, A4, B1, B2, B3, B4",
       "to": "C4",
       "edge": "PLH",
       "minNs": null,
@@ -208,7 +208,7 @@
       "conditions": "VCC 5 V, TA 25 C, CL 15 pF, RL 780 ohm"
     },
     {
-      "from": "Ai,Bi",
+      "from": "A1, A2, A3, A4, B1, B2, B3, B4",
       "to": "C4",
       "edge": "PHL",
       "minNs": null,

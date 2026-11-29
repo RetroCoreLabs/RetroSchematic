@@ -276,7 +276,7 @@
       "conditions": "VCC 5 V, TA 25 C, CL 15 pF, RL 400 ohm"
     },
     {
-      "from": "A or B",
+      "from": "/A0, /A1, /A2, /A3, /B0, /B1, /B2, /B3",
       "to": "Cn+4",
       "edge": "PLH",
       "minNs": null,
@@ -285,7 +285,7 @@
       "conditions": "M 0 V, S0=S3=4.5 V, S1=S2=0 V (SUM mode); CL 15 pF, RL 400 ohm, 25 C"
     },
     {
-      "from": "A or B",
+      "from": "/A0, /A1, /A2, /A3, /B0, /B1, /B2, /B3",
       "to": "Cn+4",
       "edge": "PHL",
       "minNs": null,
@@ -294,7 +294,7 @@
       "conditions": "SUM mode"
     },
     {
-      "from": "A or B",
+      "from": "/A0, /A1, /A2, /A3, /B0, /B1, /B2, /B3",
       "to": "Cn+4",
       "edge": "PLH",
       "minNs": null,
@@ -303,7 +303,7 @@
       "conditions": "M 0 V, S0=S3=0 V, S1=S2=4.5 V (DIFF mode)"
     },
     {
-      "from": "A or B",
+      "from": "/A0, /A1, /A2, /A3, /B0, /B1, /B2, /B3",
       "to": "Cn+4",
       "edge": "PHL",
       "minNs": null,
@@ -313,7 +313,7 @@
     },
     {
       "from": "Cn",
-      "to": "F",
+      "to": "/F0, /F1, /F2, /F3",
       "edge": "PLH",
       "minNs": null,
       "typNs": 13,
@@ -322,7 +322,7 @@
     },
     {
       "from": "Cn",
-      "to": "F",
+      "to": "/F0, /F1, /F2, /F3",
       "edge": "PHL",
       "minNs": null,
       "typNs": 12,
@@ -330,7 +330,7 @@
       "conditions": "M 0 V (SUM or DIFF mode)"
     },
     {
-      "from": "A or B",
+      "from": "/A0, /A1, /A2, /A3, /B0, /B1, /B2, /B3",
       "to": "/G",
       "edge": "PLH",
       "minNs": null,
@@ -339,7 +339,7 @@
       "conditions": "SUM mode"
     },
     {
-      "from": "A or B",
+      "from": "/A0, /A1, /A2, /A3, /B0, /B1, /B2, /B3",
       "to": "/G",
       "edge": "PHL",
       "minNs": null,
@@ -348,7 +348,7 @@
       "conditions": "SUM mode"
     },
     {
-      "from": "A or B",
+      "from": "/A0, /A1, /A2, /A3, /B0, /B1, /B2, /B3",
       "to": "/G",
       "edge": "PLH",
       "minNs": null,
@@ -357,7 +357,7 @@
       "conditions": "DIFF mode"
     },
     {
-      "from": "A or B",
+      "from": "/A0, /A1, /A2, /A3, /B0, /B1, /B2, /B3",
       "to": "/G",
       "edge": "PHL",
       "minNs": null,
@@ -366,7 +366,7 @@
       "conditions": "DIFF mode"
     },
     {
-      "from": "A or B",
+      "from": "/A0, /A1, /A2, /A3, /B0, /B1, /B2, /B3",
       "to": "/P",
       "edge": "PLH",
       "minNs": null,
@@ -375,7 +375,7 @@
       "conditions": "SUM mode"
     },
     {
-      "from": "A or B",
+      "from": "/A0, /A1, /A2, /A3, /B0, /B1, /B2, /B3",
       "to": "/P",
       "edge": "PHL",
       "minNs": null,
@@ -384,7 +384,7 @@
       "conditions": "SUM mode"
     },
     {
-      "from": "A or B",
+      "from": "/A0, /A1, /A2, /A3, /B0, /B1, /B2, /B3",
       "to": "/P",
       "edge": "PLH",
       "minNs": null,
@@ -393,7 +393,7 @@
       "conditions": "DIFF mode"
     },
     {
-      "from": "A or B",
+      "from": "/A0, /A1, /A2, /A3, /B0, /B1, /B2, /B3",
       "to": "/P",
       "edge": "PHL",
       "minNs": null,
@@ -402,8 +402,8 @@
       "conditions": "DIFF mode"
     },
     {
-      "from": "Ai or Bi",
-      "to": "Fi",
+      "from": "/A*, /B*",
+      "to": "/F*",
       "edge": "PLH",
       "minNs": null,
       "typNs": 28,
@@ -411,8 +411,8 @@
       "conditions": "SUM mode"
     },
     {
-      "from": "Ai or Bi",
-      "to": "Fi",
+      "from": "/A*, /B*",
+      "to": "/F*",
       "edge": "PHL",
       "minNs": null,
       "typNs": 21,
@@ -420,8 +420,8 @@
       "conditions": "SUM mode"
     },
     {
-      "from": "Ai or Bi",
-      "to": "Fi",
+      "from": "/A*, /B*",
+      "to": "/F*",
       "edge": "PLH",
       "minNs": null,
       "typNs": 32,
@@ -429,8 +429,8 @@
       "conditions": "DIFF mode"
     },
     {
-      "from": "Ai or Bi",
-      "to": "Fi",
+      "from": "/A*, /B*",
+      "to": "/F*",
       "edge": "PHL",
       "minNs": null,
       "typNs": 23,
@@ -438,8 +438,8 @@
       "conditions": "DIFF mode"
     },
     {
-      "from": "Ai or Bi",
-      "to": "Fi",
+      "from": "/A*, /B*",
+      "to": "/F*",
       "edge": "PLH",
       "minNs": null,
       "typNs": 32,
@@ -447,8 +447,8 @@
       "conditions": "M 4.5 V (logic mode)"
     },
     {
-      "from": "Ai or Bi",
-      "to": "Fi",
+      "from": "/A*, /B*",
+      "to": "/F*",
       "edge": "PHL",
       "minNs": null,
       "typNs": 23,
@@ -456,7 +456,7 @@
       "conditions": "M 4.5 V (logic mode)"
     },
     {
-      "from": "A or B",
+      "from": "/A0, /A1, /A2, /A3, /B0, /B1, /B2, /B3",
       "to": "A=B",
       "edge": "PLH",
       "minNs": null,
@@ -465,7 +465,7 @@
       "conditions": "DIFF mode"
     },
     {
-      "from": "A or B",
+      "from": "/A0, /A1, /A2, /A3, /B0, /B1, /B2, /B3",
       "to": "A=B",
       "edge": "PHL",
       "minNs": null,

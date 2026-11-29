@@ -163,7 +163,7 @@
   },
   "timing": [
     {
-      "from": "0 thru 7",
+      "from": "0, 1, 2, 3, 4, 5, 6, 7",
       "to": "A0, A1, A2",
       "edge": "PLH",
       "minNs": null,
@@ -172,7 +172,7 @@
       "conditions": "in-phase output; VCC 5 V, TA 25 C, CL 15 pF, RL 400 ohm"
     },
     {
-      "from": "0 thru 7",
+      "from": "0, 1, 2, 3, 4, 5, 6, 7",
       "to": "A0, A1, A2",
       "edge": "PHL",
       "minNs": null,
@@ -181,7 +181,7 @@
       "conditions": "in-phase output; VCC 5 V, TA 25 C, CL 15 pF, RL 400 ohm"
     },
     {
-      "from": "0 thru 7",
+      "from": "0, 1, 2, 3, 4, 5, 6, 7",
       "to": "A0, A1, A2",
       "edge": "PLH",
       "minNs": null,
@@ -190,7 +190,7 @@
       "conditions": "out-of-phase output; VCC 5 V, TA 25 C, CL 15 pF, RL 400 ohm"
     },
     {
-      "from": "0 thru 7",
+      "from": "0, 1, 2, 3, 4, 5, 6, 7",
       "to": "A0, A1, A2",
       "edge": "PHL",
       "minNs": null,
@@ -199,7 +199,7 @@
       "conditions": "out-of-phase output; VCC 5 V, TA 25 C, CL 15 pF, RL 400 ohm"
     },
     {
-      "from": "0 thru 7",
+      "from": "0, 1, 2, 3, 4, 5, 6, 7",
       "to": "EO",
       "edge": "PLH",
       "minNs": null,
@@ -208,7 +208,7 @@
       "conditions": "out-of-phase output; VCC 5 V, TA 25 C, CL 15 pF, RL 400 ohm"
     },
     {
-      "from": "0 thru 7",
+      "from": "0, 1, 2, 3, 4, 5, 6, 7",
       "to": "EO",
       "edge": "PHL",
       "minNs": null,
@@ -217,7 +217,7 @@
       "conditions": "out-of-phase output; VCC 5 V, TA 25 C, CL 15 pF, RL 400 ohm"
     },
     {
-      "from": "0 thru 7",
+      "from": "0, 1, 2, 3, 4, 5, 6, 7",
       "to": "GS",
       "edge": "PLH",
       "minNs": null,
@@ -226,7 +226,7 @@
       "conditions": "in-phase output; VCC 5 V, TA 25 C, CL 15 pF, RL 400 ohm"
     },
     {
-      "from": "0 thru 7",
+      "from": "0, 1, 2, 3, 4, 5, 6, 7",
       "to": "GS",
       "edge": "PHL",
       "minNs": null,

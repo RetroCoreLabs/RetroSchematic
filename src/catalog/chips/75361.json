@@ -116,8 +116,8 @@
   },
   "timing": [
     {
-      "from": "A or E",
-      "to": "Y",
+      "from": "*A, E",
+      "to": "*Y",
       "edge": "PLH",
       "minNs": 10,
       "typNs": 36,
@@ -125,8 +125,8 @@
       "conditions": "VCC1 5 V, VCC2 20 V, TA 25 C, CL 390 pF, RD 10 ohm"
     },
     {
-      "from": "A or E",
-      "to": "Y",
+      "from": "*A, E",
+      "to": "*Y",
       "edge": "PHL",
       "minNs": 10,
       "typNs": 31,

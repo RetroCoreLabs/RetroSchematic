@@ -164,8 +164,8 @@
   },
   "timing": [
     {
-      "from": "IN/MODE",
-      "to": "OUT",
+      "from": "IN_A*",
+      "to": "OUT_A*",
       "edge": "PHL",
       "minNs": null,
       "typNs": 13,
@@ -173,8 +173,26 @@
       "conditions": "VCC 5 V, TA 25 C"
     },
     {
-      "from": "IN/MODE",
-      "to": "OUT",
+      "from": "IN_B*",
+      "to": "OUT_B*",
+      "edge": "PHL",
+      "minNs": null,
+      "typNs": 13,
+      "maxNs": 25,
+      "conditions": "VCC 5 V, TA 25 C"
+    },
+    {
+      "from": "MODE1, MODE2",
+      "to": "OUT_A1, OUT_B1",
+      "edge": "PHL",
+      "minNs": null,
+      "typNs": 13,
+      "maxNs": 25,
+      "conditions": "VCC 5 V, TA 25 C"
+    },
+    {
+      "from": "IN_A*",
+      "to": "OUT_A*",
       "edge": "PLH",
       "minNs": null,
       "typNs": 13,
@@ -182,8 +200,26 @@
       "conditions": "VCC 5 V, TA 25 C"
     },
     {
-      "from": "DIS",
-      "to": "OUT",
+      "from": "IN_B*",
+      "to": "OUT_B*",
+      "edge": "PLH",
+      "minNs": null,
+      "typNs": 13,
+      "maxNs": 25,
+      "conditions": "VCC 5 V, TA 25 C"
+    },
+    {
+      "from": "MODE1, MODE2",
+      "to": "OUT_A1, OUT_B1",
+      "edge": "PLH",
+      "minNs": null,
+      "typNs": 13,
+      "maxNs": 25,
+      "conditions": "VCC 5 V, TA 25 C"
+    },
+    {
+      "from": "A_DIS1, A_DIS2",
+      "to": "OUT_A1, OUT_A2",
       "edge": "PHZ",
       "minNs": null,
       "typNs": 6,
@@ -191,8 +227,17 @@
       "conditions": "VCC 5 V, TA 25 C"
     },
     {
-      "from": "DIS",
-      "to": "OUT",
+      "from": "B_DIS1, B_DIS2",
+      "to": "OUT_B1, OUT_B2",
+      "edge": "PHZ",
+      "minNs": null,
+      "typNs": 6,
+      "maxNs": 12,
+      "conditions": "VCC 5 V, TA 25 C"
+    },
+    {
+      "from": "A_DIS1, A_DIS2",
+      "to": "OUT_A1, OUT_A2",
       "edge": "PLZ",
       "minNs": null,
       "typNs": 14,
@@ -200,8 +245,17 @@
       "conditions": "VCC 5 V, TA 25 C"
     },
     {
-      "from": "DIS",
-      "to": "OUT",
+      "from": "B_DIS1, B_DIS2",
+      "to": "OUT_B1, OUT_B2",
+      "edge": "PLZ",
+      "minNs": null,
+      "typNs": 14,
+      "maxNs": 22,
+      "conditions": "VCC 5 V, TA 25 C"
+    },
+    {
+      "from": "A_DIS1, A_DIS2",
+      "to": "OUT_A1, OUT_A2",
       "edge": "PZH",
       "minNs": null,
       "typNs": 14,
@@ -209,8 +263,26 @@
       "conditions": "VCC 5 V, TA 25 C"
     },
     {
-      "from": "DIS",
-      "to": "OUT",
+      "from": "B_DIS1, B_DIS2",
+      "to": "OUT_B1, OUT_B2",
+      "edge": "PZH",
+      "minNs": null,
+      "typNs": 14,
+      "maxNs": 22,
+      "conditions": "VCC 5 V, TA 25 C"
+    },
+    {
+      "from": "A_DIS1, A_DIS2",
+      "to": "OUT_A1, OUT_A2",
+      "edge": "PZL",
+      "minNs": null,
+      "typNs": 18,
+      "maxNs": 27,
+      "conditions": "VCC 5 V, TA 25 C"
+    },
+    {
+      "from": "B_DIS1, B_DIS2",
+      "to": "OUT_B1, OUT_B2",
       "edge": "PZL",
       "minNs": null,
       "typNs": 18,

@@ -23,6 +23,7 @@
     {
       "pin": 2,
       "name": "CS",
+      "inverted": true,
       "role": "enable",
       "active": "low",
       "controls": [
@@ -37,6 +38,7 @@
     {
       "pin": 3,
       "name": "WE",
+      "inverted": true,
       "role": "input",
       "active": "low",
       "text": "write enable, active low: with CS low, low writes D1-D4 into the addressed word and high reads it (truth table, page 2-87)"
@@ -50,6 +52,7 @@
     {
       "pin": 5,
       "name": "O1",
+      "inverted": true,
       "role": "output",
       "outputType": "open-collector",
       "text": "open-collector data output 1: the complement of bit 1 of the addressed word during a read; high while writing or not selected (truth table, page 2-87)"
@@ -63,6 +66,7 @@
     {
       "pin": 7,
       "name": "O2",
+      "inverted": true,
       "role": "output",
       "outputType": "open-collector",
       "text": "open-collector data output 2: the complement of bit 2 of the addressed word during a read; high while writing or not selected (truth table, page 2-87)"
@@ -75,6 +79,7 @@
     {
       "pin": 9,
       "name": "O3",
+      "inverted": true,
       "role": "output",
       "outputType": "open-collector",
       "text": "open-collector data output 3: the complement of bit 3 of the addressed word during a read; high while writing or not selected (truth table, page 2-87)"
@@ -88,6 +93,7 @@
     {
       "pin": 11,
       "name": "O4",
+      "inverted": true,
       "role": "output",
       "outputType": "open-collector",
       "text": "open-collector data output 4: the complement of bit 4 of the addressed word during a read; high while writing or not selected (truth table, page 2-87)"
@@ -126,7 +132,7 @@
   "functions": [
     {
       "output": "5,7,9,11",
-      "formula": "On = NOT mem[A3..A0][n] when CS' AND WE; else high (off)",
+      "formula": "On = NOT mem[A3..A0][n] when /CS' AND /WE; else high (off)",
       "text": "Selected (CS low) and reading (WE high): outputs give the complement of the stored word. During a write, or when not selected, the outputs are high (open collector off)."
     }
   ],
@@ -148,7 +154,7 @@
   "timing": [
     {
       "from": "A0, A1, A2, A3",
-      "to": "O1, O2, O3, O4",
+      "to": "/O1, /O2, /O3, /O4",
       "edge": "access",
       "minNs": 10,
       "typNs": null,
@@ -157,8 +163,8 @@
       "symbol": "tA"
     },
     {
-      "from": "CS",
-      "to": "O1, O2, O3, O4",
+      "from": "/CS",
+      "to": "/O1, /O2, /O3, /O4",
       "edge": "access",
       "minNs": 5,
       "typNs": null,
@@ -167,8 +173,8 @@
       "symbol": "tS, chip select to output"
     },
     {
-      "from": "WE",
-      "to": "O1, O2, O3, O4",
+      "from": "/WE",
+      "to": "/O1, /O2, /O3, /O4",
       "edge": "recovery",
       "minNs": null,
       "typNs": null,
@@ -180,20 +186,20 @@
   "timingLimits": [
     {
       "what": "pulseWidth",
-      "pin": "WE (tWP)",
+      "pin": "/WE (tWP)",
       "ref": null,
       "minNs": 40
     },
     {
       "what": "setup",
       "pin": "D (data-write overlap tDW)",
-      "ref": "WE",
+      "ref": "/WE",
       "minNs": 40
     },
     {
       "what": "hold",
       "pin": "write recovery tWR",
-      "ref": "WE",
+      "ref": "/WE",
       "minNs": 5
     }
   ],
@@ -222,33 +228,33 @@
         "D4"
       ],
       "write": {
-        "when": "NOT CS AND NOT WE",
+        "when": "NOT /CS AND NOT /WE",
         "edge": "level-high"
       },
       "source": "pdf 97-99 (printed 2-87..2-89) - Intel 1976 Data Catalog (truth table)"
     },
     "outputs": [
       {
-        "pin": "O1",
-        "formula": "O1 = NOT (NOT CS AND WE AND M1)",
+        "pin": "/O1",
+        "formula": "/O1 = NOT (NOT /CS AND /WE AND M1)",
         "type": "open-collector",
         "source": "pdf 97-99 (printed 2-87..2-89) - Intel 1976 Data Catalog"
       },
       {
-        "pin": "O2",
-        "formula": "O2 = NOT (NOT CS AND WE AND M2)",
+        "pin": "/O2",
+        "formula": "/O2 = NOT (NOT /CS AND /WE AND M2)",
         "type": "open-collector",
         "source": "pdf 97-99 (printed 2-87..2-89) - Intel 1976 Data Catalog"
       },
       {
-        "pin": "O3",
-        "formula": "O3 = NOT (NOT CS AND WE AND M3)",
+        "pin": "/O3",
+        "formula": "/O3 = NOT (NOT /CS AND /WE AND M3)",
         "type": "open-collector",
         "source": "pdf 97-99 (printed 2-87..2-89) - Intel 1976 Data Catalog"
       },
       {
-        "pin": "O4",
-        "formula": "O4 = NOT (NOT CS AND WE AND M4)",
+        "pin": "/O4",
+        "formula": "/O4 = NOT (NOT /CS AND /WE AND M4)",
         "type": "open-collector",
         "source": "pdf 97-99 (printed 2-87..2-89) - Intel 1976 Data Catalog"
       }

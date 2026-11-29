@@ -29,6 +29,7 @@
     {
       "pin": 3,
       "name": "WRITE",
+      "inverted": true,
       "role": "input",
       "active": "low",
       "text": "read/write input, active low: low writes, high reads (pin names, page 91)"
@@ -36,6 +37,7 @@
     {
       "pin": 4,
       "name": "RAS",
+      "inverted": true,
       "role": "clock",
       "edge": "falling",
       "text": "row address strobe: latches A0..A5 as row address"
@@ -91,6 +93,7 @@
     {
       "pin": 13,
       "name": "CS",
+      "inverted": true,
       "role": "enable",
       "active": "low",
       "controls": [
@@ -104,12 +107,13 @@
       "name": "DOUT",
       "role": "output",
       "outputType": "three-state",
-      "enabledBy": "CS",
+      "enabledBy": "/CS",
       "text": "data output, three-state, TTL compatible; latched and valid into the next cycle (features, page 91)"
     },
     {
       "pin": 15,
       "name": "CAS",
+      "inverted": true,
       "role": "clock",
       "edge": "falling",
       "text": "column address strobe: latches A0..A5 as column address, CS and DIN"
@@ -145,7 +149,7 @@
   },
   "timing": [
     {
-      "from": "RAS",
+      "from": "/RAS",
       "to": "DOUT",
       "edge": "access",
       "minNs": null,
@@ -155,7 +159,7 @@
       "symbol": "tRAC"
     },
     {
-      "from": "CAS",
+      "from": "/CAS",
       "to": "DOUT",
       "edge": "access",
       "minNs": null,
@@ -165,7 +169,7 @@
       "symbol": "tCAC"
     },
     {
-      "from": "CAS",
+      "from": "/CAS",
       "to": "DOUT",
       "edge": "PXZ",
       "minNs": 0,
@@ -175,7 +179,7 @@
       "symbol": "tOFF"
     },
     {
-      "from": "RAS",
+      "from": "/RAS",
       "to": "DOUT",
       "edge": "access",
       "minNs": null,
@@ -185,7 +189,7 @@
       "symbol": "tRAC"
     },
     {
-      "from": "CAS",
+      "from": "/CAS",
       "to": "DOUT",
       "edge": "access",
       "minNs": null,
@@ -195,7 +199,7 @@
       "symbol": "tCAC"
     },
     {
-      "from": "CAS",
+      "from": "/CAS",
       "to": "DOUT",
       "edge": "PXZ",
       "minNs": 0,
@@ -205,7 +209,7 @@
       "symbol": "tOFF"
     },
     {
-      "from": "RAS",
+      "from": "/RAS",
       "to": "DOUT",
       "edge": "access",
       "minNs": null,
@@ -215,7 +219,7 @@
       "symbol": "tRAC"
     },
     {
-      "from": "CAS",
+      "from": "/CAS",
       "to": "DOUT",
       "edge": "access",
       "minNs": null,
@@ -225,7 +229,7 @@
       "symbol": "tCAC"
     },
     {
-      "from": "CAS",
+      "from": "/CAS",
       "to": "DOUT",
       "edge": "PXZ",
       "minNs": 0,
@@ -238,14 +242,14 @@
   "timingLimits": [
     {
       "what": "cycleTime",
-      "pin": "RAS (tRC)",
+      "pin": "/RAS (tRC)",
       "ref": null,
       "minNs": 375,
       "text": "MK4096-6; -16: 425; -11: 500"
     },
     {
       "what": "pulseWidth",
-      "pin": "RAS (tRAS)",
+      "pin": "/RAS (tRAS)",
       "ref": null,
       "minNs": 250,
       "maxNs": 10000,
@@ -253,14 +257,14 @@
     },
     {
       "what": "pulseWidth",
-      "pin": "RAS precharge (tRP)",
+      "pin": "/RAS precharge (tRP)",
       "ref": null,
       "minNs": 115,
       "text": "-6; -16: 125; -11: 150"
     },
     {
       "what": "pulseWidth",
-      "pin": "CAS (tCAS)",
+      "pin": "/CAS (tCAS)",
       "ref": null,
       "minNs": 140,
       "text": "-6; -16: 165; -11: 200"
@@ -268,25 +272,25 @@
     {
       "what": "setup",
       "pin": "A (tAS)",
-      "ref": "RAS/CAS falling",
+      "ref": "/RAS or /CAS falling",
       "minNs": 0
     },
     {
       "what": "hold",
       "pin": "A (tAH)",
-      "ref": "RAS/CAS falling",
+      "ref": "/RAS or /CAS falling",
       "minNs": 60,
       "text": "-6; -16: 80; -11: 100"
     },
     {
       "what": "hold",
-      "pin": "CS (tCH)",
-      "ref": "CAS falling",
+      "pin": "/CS (tCH)",
+      "ref": "/CAS falling",
       "minNs": 100
     },
     {
       "what": "delay",
-      "pin": "RAS to CAS (tRCL)",
+      "pin": "/RAS to /CAS (tRCL)",
       "ref": null,
       "minNs": 60,
       "maxNs": 110,
@@ -295,46 +299,46 @@
     {
       "what": "setup",
       "pin": "read command (tRCS)",
-      "ref": "CAS falling",
+      "ref": "/CAS falling",
       "minNs": 0
     },
     {
       "what": "hold",
       "pin": "read command (tRCH)",
-      "ref": "CAS",
+      "ref": "/CAS",
       "minNs": 0
     },
     {
       "what": "hold",
-      "pin": "WRITE (tWCH)",
-      "ref": "CAS",
+      "pin": "/WRITE (tWCH)",
+      "ref": "/CAS",
       "minNs": 110,
       "text": "-6; -16: 130; -11: 150"
     },
     {
       "what": "pulseWidth",
-      "pin": "WRITE (tWP)",
+      "pin": "/WRITE (tWP)",
       "ref": null,
       "minNs": 110,
       "text": "-6; -16: 130; -11: 150"
     },
     {
       "what": "setup",
-      "pin": "WRITE to CAS lead (tCWL)",
-      "ref": "CAS",
+      "pin": "/WRITE to /CAS lead (tCWL)",
+      "ref": "/CAS",
       "minNs": 110,
       "text": "-6; -16: 130; -11: 150"
     },
     {
       "what": "setup",
       "pin": "DIN (tDS)",
-      "ref": "CAS or WRITE falling",
+      "ref": "/CAS or /WRITE falling",
       "minNs": 0
     },
     {
       "what": "hold",
       "pin": "DIN (tDH)",
-      "ref": "CAS or WRITE falling",
+      "ref": "/CAS or /WRITE falling",
       "minNs": 110,
       "text": "-6; -16: 130; -11: 150"
     },
@@ -368,7 +372,7 @@
         "kind": "flip-flop",
         "next": "ROW0 = A0",
         "clock": {
-          "pin": "RAS",
+          "pin": "/RAS",
           "edge": "falling"
         },
         "source": "pdf 97-103 (printed 91-97) - Mostek 1978 Memory Data Book, MK4096, ADDRESSING (printed 96): RAS (negative going) latches the 6 row address bits"
@@ -378,7 +382,7 @@
         "kind": "flip-flop",
         "next": "ROW1 = A1",
         "clock": {
-          "pin": "RAS",
+          "pin": "/RAS",
           "edge": "falling"
         },
         "source": "pdf 97-103 (printed 91-97) - Mostek 1978 Memory Data Book, MK4096, ADDRESSING (printed 96): RAS (negative going) latches the 6 row address bits"
@@ -388,7 +392,7 @@
         "kind": "flip-flop",
         "next": "ROW2 = A2",
         "clock": {
-          "pin": "RAS",
+          "pin": "/RAS",
           "edge": "falling"
         },
         "source": "pdf 97-103 (printed 91-97) - Mostek 1978 Memory Data Book, MK4096, ADDRESSING (printed 96): RAS (negative going) latches the 6 row address bits"
@@ -398,7 +402,7 @@
         "kind": "flip-flop",
         "next": "ROW3 = A3",
         "clock": {
-          "pin": "RAS",
+          "pin": "/RAS",
           "edge": "falling"
         },
         "source": "pdf 97-103 (printed 91-97) - Mostek 1978 Memory Data Book, MK4096, ADDRESSING (printed 96): RAS (negative going) latches the 6 row address bits"
@@ -408,7 +412,7 @@
         "kind": "flip-flop",
         "next": "ROW4 = A4",
         "clock": {
-          "pin": "RAS",
+          "pin": "/RAS",
           "edge": "falling"
         },
         "source": "pdf 97-103 (printed 91-97) - Mostek 1978 Memory Data Book, MK4096, ADDRESSING (printed 96): RAS (negative going) latches the 6 row address bits"
@@ -418,7 +422,7 @@
         "kind": "flip-flop",
         "next": "ROW5 = A5",
         "clock": {
-          "pin": "RAS",
+          "pin": "/RAS",
           "edge": "falling"
         },
         "source": "pdf 97-103 (printed 91-97) - Mostek 1978 Memory Data Book, MK4096, ADDRESSING (printed 96): RAS (negative going) latches the 6 row address bits"
@@ -428,7 +432,7 @@
         "kind": "flip-flop",
         "next": "COL0 = A0",
         "clock": {
-          "pin": "CAS",
+          "pin": "/CAS",
           "edge": "falling"
         },
         "source": "pdf 97-103 (printed 91-97) - Mostek 1978 Memory Data Book, MK4096, ADDRESSING (printed 96): CAS latches the 6 column address bits plus Chip Select"
@@ -438,7 +442,7 @@
         "kind": "flip-flop",
         "next": "COL1 = A1",
         "clock": {
-          "pin": "CAS",
+          "pin": "/CAS",
           "edge": "falling"
         },
         "source": "pdf 97-103 (printed 91-97) - Mostek 1978 Memory Data Book, MK4096, ADDRESSING (printed 96): CAS latches the 6 column address bits plus Chip Select"
@@ -448,7 +452,7 @@
         "kind": "flip-flop",
         "next": "COL2 = A2",
         "clock": {
-          "pin": "CAS",
+          "pin": "/CAS",
           "edge": "falling"
         },
         "source": "pdf 97-103 (printed 91-97) - Mostek 1978 Memory Data Book, MK4096, ADDRESSING (printed 96): CAS latches the 6 column address bits plus Chip Select"
@@ -458,7 +462,7 @@
         "kind": "flip-flop",
         "next": "COL3 = A3",
         "clock": {
-          "pin": "CAS",
+          "pin": "/CAS",
           "edge": "falling"
         },
         "source": "pdf 97-103 (printed 91-97) - Mostek 1978 Memory Data Book, MK4096, ADDRESSING (printed 96): CAS latches the 6 column address bits plus Chip Select"
@@ -468,7 +472,7 @@
         "kind": "flip-flop",
         "next": "COL4 = A4",
         "clock": {
-          "pin": "CAS",
+          "pin": "/CAS",
           "edge": "falling"
         },
         "source": "pdf 97-103 (printed 91-97) - Mostek 1978 Memory Data Book, MK4096, ADDRESSING (printed 96): CAS latches the 6 column address bits plus Chip Select"
@@ -478,7 +482,7 @@
         "kind": "flip-flop",
         "next": "COL5 = A5",
         "clock": {
-          "pin": "CAS",
+          "pin": "/CAS",
           "edge": "falling"
         },
         "source": "pdf 97-103 (printed 91-97) - Mostek 1978 Memory Data Book, MK4096, ADDRESSING (printed 96): CAS latches the 6 column address bits plus Chip Select"
@@ -486,9 +490,9 @@
       {
         "name": "LCS",
         "kind": "flip-flop",
-        "next": "LCS = CS",
+        "next": "LCS = /CS",
         "clock": {
-          "pin": "CAS",
+          "pin": "/CAS",
           "edge": "falling"
         },
         "source": "pdf 97-103 (printed 91-97) - Mostek 1978 Memory Data Book, MK4096, ADDRESSING (printed 96): CAS latches Chip Select"
@@ -496,9 +500,9 @@
       {
         "name": "EW",
         "kind": "flip-flop",
-        "next": "EW = NOT WRITE",
+        "next": "EW = NOT /WRITE",
         "clock": {
-          "pin": "CAS",
+          "pin": "/CAS",
           "edge": "falling"
         },
         "source": "pdf 97-103 (printed 91-97) - Mostek 1978 Memory Data Book, MK4096, DATA INPUT/OUTPUT and DATA OUTPUT LATCH (printed 96-97): a write cycle is WRITE low before CAS goes low; then the output holds a logic 1"
@@ -506,9 +510,9 @@
       {
         "name": "ACT",
         "kind": "flip-flop",
-        "next": "ACT = NOT RAS AND NOT CS",
+        "next": "ACT = NOT /RAS AND NOT /CS",
         "clock": {
-          "pin": "CAS",
+          "pin": "/CAS",
           "edge": "falling"
         },
         "source": "pdf 97-103 (printed 91-97) - Mostek 1978 Memory Data Book, MK4096, DATA INPUT/OUTPUT and DATA OUTPUT LATCH (printed 96-97): at every falling CAS the output goes open; it drives again only if RAS is active and the chip is selected, and stays valid until the next falling CAS. RAS-only cycles do not change it."
@@ -518,7 +522,7 @@
         "kind": "latch",
         "next": "OD = EW OR MEM1",
         "clock": {
-          "when": "NOT CAS AND WRITE",
+          "when": "NOT /CAS AND /WRITE",
           "edge": "level-high"
         },
         "source": "pdf 97-103 (printed 91-97) - Mostek 1978 Memory Data Book, MK4096, DATA INPUT/OUTPUT and DATA OUTPUT LATCH (printed 96-97): the output latch takes the data read while CAS is low (read part of the cycle, WRITE high); same polarity as the input; a write cycle gives a logic 1. It holds when WRITE falls (read-modify-write) and after CAS rises."
@@ -546,7 +550,7 @@
         "DIN"
       ],
       "write": {
-        "when": "NOT WRITE AND NOT CAS AND NOT RAS AND NOT LCS",
+        "when": "NOT /WRITE AND NOT /CAS AND NOT /RAS AND NOT LCS",
         "edge": "rising"
       },
       "source": "pdf 97-103 (printed 91-97) - Mostek 1978 Memory Data Book, MK4096, DATA INPUT/OUTPUT and DATA OUTPUT LATCH (printed 96-97): data in is latched by the later of WRITE and CAS to fall while RAS is active; not written when CS was high at CAS time. The order of row and column bits inside the 12-bit address is not stated (it does not change the logic). Refresh (the cells forget unless each row is cycled every 2 ms) is not part of the logic model."

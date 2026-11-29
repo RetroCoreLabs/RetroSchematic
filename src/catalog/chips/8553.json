@@ -17,6 +17,7 @@
     {
       "pin": 1,
       "name": "READ1",
+      "inverted": true,
       "role": "enable",
       "active": "low",
       "controls": [
@@ -35,6 +36,7 @@
     {
       "pin": 2,
       "name": "ENABLE",
+      "inverted": true,
       "role": "enable",
       "active": "low",
       "controls": [
@@ -63,7 +65,7 @@
       "name": "IO1",
       "role": "output",
       "outputType": "three-state",
-      "enabledBy": "ENABLE,READ1,READ2",
+      "enabledBy": "/ENABLE,/READ1,/READ2",
       "text": "bidirectional: data input when floating, latch output when read"
     },
     {
@@ -71,7 +73,7 @@
       "name": "IO2",
       "role": "output",
       "outputType": "three-state",
-      "enabledBy": "ENABLE,READ1,READ2",
+      "enabledBy": "/ENABLE,/READ1,/READ2",
       "text": "bidirectional: data input when floating, latch output when read"
     },
     {
@@ -79,7 +81,7 @@
       "name": "IO3",
       "role": "output",
       "outputType": "three-state",
-      "enabledBy": "ENABLE,READ1,READ2",
+      "enabledBy": "/ENABLE,/READ1,/READ2",
       "text": "bidirectional: data input when floating, latch output when read"
     },
     {
@@ -87,7 +89,7 @@
       "name": "IO4",
       "role": "output",
       "outputType": "three-state",
-      "enabledBy": "ENABLE,READ1,READ2",
+      "enabledBy": "/ENABLE,/READ1,/READ2",
       "text": "bidirectional: data input when floating, latch output when read"
     },
     {
@@ -100,7 +102,7 @@
       "name": "IO5",
       "role": "output",
       "outputType": "three-state",
-      "enabledBy": "ENABLE,READ1,READ2",
+      "enabledBy": "/ENABLE,/READ1,/READ2",
       "text": "bidirectional: data input when floating, latch output when read"
     },
     {
@@ -108,7 +110,7 @@
       "name": "IO6",
       "role": "output",
       "outputType": "three-state",
-      "enabledBy": "ENABLE,READ1,READ2",
+      "enabledBy": "/ENABLE,/READ1,/READ2",
       "text": "bidirectional: data input when floating, latch output when read"
     },
     {
@@ -116,7 +118,7 @@
       "name": "IO7",
       "role": "output",
       "outputType": "three-state",
-      "enabledBy": "ENABLE,READ1,READ2",
+      "enabledBy": "/ENABLE,/READ1,/READ2",
       "text": "bidirectional: data input when floating, latch output when read"
     },
     {
@@ -124,12 +126,13 @@
       "name": "IO8",
       "role": "output",
       "outputType": "three-state",
-      "enabledBy": "ENABLE,READ1,READ2",
+      "enabledBy": "/ENABLE,/READ1,/READ2",
       "text": "bidirectional: data input when floating, latch output when read"
     },
     {
       "pin": 13,
       "name": "WRITE2",
+      "inverted": true,
       "role": "input",
       "active": "low",
       "text": "write input 2, active low: both WRITE inputs low (with ENABLE low) store the I/O pin levels in the latches (truth table, page 3-70)"
@@ -137,6 +140,7 @@
     {
       "pin": 14,
       "name": "WRITE1",
+      "inverted": true,
       "role": "input",
       "active": "low",
       "text": "write input 1, active low: both WRITE inputs low (with ENABLE low) store the I/O pin levels in the latches (truth table, page 3-70)"
@@ -144,6 +148,7 @@
     {
       "pin": 15,
       "name": "READ2",
+      "inverted": true,
       "role": "enable",
       "active": "low",
       "controls": [
@@ -169,7 +174,7 @@
   "functions": [
     {
       "output": "4,5,6,7,9,10,11,12",
-      "formula": "IOn = latch n when ENABLE' AND READ1' AND READ2' AND WRITE1 AND WRITE2; otherwise Z",
+      "formula": "IOn = latch n when /ENABLE' AND /READ1' AND /READ2' AND /WRITE1 AND /WRITE2; otherwise Z",
       "text": "The I/O pins drive the stored byte only when ENABLE and both READ inputs are low and both WRITE inputs are high (read). Otherwise they float and act as inputs."
     }
   ],
@@ -195,7 +200,7 @@
   "timing": [
     {
       "from": "CLEAR",
-      "to": "IO",
+      "to": "IO1, IO2, IO3, IO4, IO5, IO6, IO7, IO8",
       "edge": "PHL",
       "minNs": null,
       "typNs": 21,
@@ -203,7 +208,7 @@
       "conditions": "VCC 5 V, TA 25 C, CL 50 pF, RL 400 ohm"
     },
     {
-      "from": "ENABLE/READ",
+      "from": "/ENABLE/READ",
       "to": "IO",
       "edge": "PZH",
       "minNs": null,
@@ -212,7 +217,7 @@
       "conditions": "VCC 5 V, TA 25 C, CL 50 pF, RL 400 ohm"
     },
     {
-      "from": "ENABLE/READ",
+      "from": "/ENABLE/READ",
       "to": "IO",
       "edge": "PZL",
       "minNs": null,
@@ -221,7 +226,7 @@
       "conditions": "VCC 5 V, TA 25 C, CL 50 pF, RL 400 ohm"
     },
     {
-      "from": "ENABLE/READ",
+      "from": "/ENABLE/READ",
       "to": "IO",
       "edge": "PHZ",
       "minNs": null,
@@ -230,7 +235,7 @@
       "conditions": "VCC 5 V, TA 25 C, CL 5 pF, RL 400 ohm"
     },
     {
-      "from": "ENABLE/READ",
+      "from": "/ENABLE/READ",
       "to": "IO",
       "edge": "PLZ",
       "minNs": null,
@@ -298,7 +303,7 @@
         "kind": "latch",
         "next": "L1 = NOT CLEAR AND IO1",
         "clock": {
-          "when": "CLEAR OR (NOT ENABLE AND NOT WRITE1 AND NOT WRITE2)",
+          "when": "CLEAR OR (NOT /ENABLE AND NOT /WRITE1 AND NOT /WRITE2)",
           "edge": "level-high"
         },
         "source": "pdf 415-416 (printed 3-70, 3-71) - National Semiconductor 1976 TTL Databook (truth table: CLEAR high enters L, WRITE low takes the bus levels)"
@@ -308,7 +313,7 @@
         "kind": "latch",
         "next": "L2 = NOT CLEAR AND IO2",
         "clock": {
-          "when": "CLEAR OR (NOT ENABLE AND NOT WRITE1 AND NOT WRITE2)",
+          "when": "CLEAR OR (NOT /ENABLE AND NOT /WRITE1 AND NOT /WRITE2)",
           "edge": "level-high"
         },
         "source": "pdf 415-416 (printed 3-70, 3-71) - National Semiconductor 1976 TTL Databook (truth table: CLEAR high enters L, WRITE low takes the bus levels)"
@@ -318,7 +323,7 @@
         "kind": "latch",
         "next": "L3 = NOT CLEAR AND IO3",
         "clock": {
-          "when": "CLEAR OR (NOT ENABLE AND NOT WRITE1 AND NOT WRITE2)",
+          "when": "CLEAR OR (NOT /ENABLE AND NOT /WRITE1 AND NOT /WRITE2)",
           "edge": "level-high"
         },
         "source": "pdf 415-416 (printed 3-70, 3-71) - National Semiconductor 1976 TTL Databook (truth table: CLEAR high enters L, WRITE low takes the bus levels)"
@@ -328,7 +333,7 @@
         "kind": "latch",
         "next": "L4 = NOT CLEAR AND IO4",
         "clock": {
-          "when": "CLEAR OR (NOT ENABLE AND NOT WRITE1 AND NOT WRITE2)",
+          "when": "CLEAR OR (NOT /ENABLE AND NOT /WRITE1 AND NOT /WRITE2)",
           "edge": "level-high"
         },
         "source": "pdf 415-416 (printed 3-70, 3-71) - National Semiconductor 1976 TTL Databook (truth table: CLEAR high enters L, WRITE low takes the bus levels)"
@@ -338,7 +343,7 @@
         "kind": "latch",
         "next": "L5 = NOT CLEAR AND IO5",
         "clock": {
-          "when": "CLEAR OR (NOT ENABLE AND NOT WRITE1 AND NOT WRITE2)",
+          "when": "CLEAR OR (NOT /ENABLE AND NOT /WRITE1 AND NOT /WRITE2)",
           "edge": "level-high"
         },
         "source": "pdf 415-416 (printed 3-70, 3-71) - National Semiconductor 1976 TTL Databook (truth table: CLEAR high enters L, WRITE low takes the bus levels)"
@@ -348,7 +353,7 @@
         "kind": "latch",
         "next": "L6 = NOT CLEAR AND IO6",
         "clock": {
-          "when": "CLEAR OR (NOT ENABLE AND NOT WRITE1 AND NOT WRITE2)",
+          "when": "CLEAR OR (NOT /ENABLE AND NOT /WRITE1 AND NOT /WRITE2)",
           "edge": "level-high"
         },
         "source": "pdf 415-416 (printed 3-70, 3-71) - National Semiconductor 1976 TTL Databook (truth table: CLEAR high enters L, WRITE low takes the bus levels)"
@@ -358,7 +363,7 @@
         "kind": "latch",
         "next": "L7 = NOT CLEAR AND IO7",
         "clock": {
-          "when": "CLEAR OR (NOT ENABLE AND NOT WRITE1 AND NOT WRITE2)",
+          "when": "CLEAR OR (NOT /ENABLE AND NOT /WRITE1 AND NOT /WRITE2)",
           "edge": "level-high"
         },
         "source": "pdf 415-416 (printed 3-70, 3-71) - National Semiconductor 1976 TTL Databook (truth table: CLEAR high enters L, WRITE low takes the bus levels)"
@@ -368,7 +373,7 @@
         "kind": "latch",
         "next": "L8 = NOT CLEAR AND IO8",
         "clock": {
-          "when": "CLEAR OR (NOT ENABLE AND NOT WRITE1 AND NOT WRITE2)",
+          "when": "CLEAR OR (NOT /ENABLE AND NOT /WRITE1 AND NOT /WRITE2)",
           "edge": "level-high"
         },
         "source": "pdf 415-416 (printed 3-70, 3-71) - National Semiconductor 1976 TTL Databook (truth table: CLEAR high enters L, WRITE low takes the bus levels)"
@@ -382,23 +387,23 @@
         "outputEnable": {
           "pins": [
             {
-              "pin": "ENABLE",
+              "pin": "/ENABLE",
               "active": "low"
             },
             {
-              "pin": "READ1",
+              "pin": "/READ1",
               "active": "low"
             },
             {
-              "pin": "READ2",
+              "pin": "/READ2",
               "active": "low"
             },
             {
-              "pin": "WRITE1",
+              "pin": "/WRITE1",
               "active": "high"
             },
             {
-              "pin": "WRITE2",
+              "pin": "/WRITE2",
               "active": "high"
             }
           ],
@@ -413,23 +418,23 @@
         "outputEnable": {
           "pins": [
             {
-              "pin": "ENABLE",
+              "pin": "/ENABLE",
               "active": "low"
             },
             {
-              "pin": "READ1",
+              "pin": "/READ1",
               "active": "low"
             },
             {
-              "pin": "READ2",
+              "pin": "/READ2",
               "active": "low"
             },
             {
-              "pin": "WRITE1",
+              "pin": "/WRITE1",
               "active": "high"
             },
             {
-              "pin": "WRITE2",
+              "pin": "/WRITE2",
               "active": "high"
             }
           ],
@@ -444,23 +449,23 @@
         "outputEnable": {
           "pins": [
             {
-              "pin": "ENABLE",
+              "pin": "/ENABLE",
               "active": "low"
             },
             {
-              "pin": "READ1",
+              "pin": "/READ1",
               "active": "low"
             },
             {
-              "pin": "READ2",
+              "pin": "/READ2",
               "active": "low"
             },
             {
-              "pin": "WRITE1",
+              "pin": "/WRITE1",
               "active": "high"
             },
             {
-              "pin": "WRITE2",
+              "pin": "/WRITE2",
               "active": "high"
             }
           ],
@@ -475,23 +480,23 @@
         "outputEnable": {
           "pins": [
             {
-              "pin": "ENABLE",
+              "pin": "/ENABLE",
               "active": "low"
             },
             {
-              "pin": "READ1",
+              "pin": "/READ1",
               "active": "low"
             },
             {
-              "pin": "READ2",
+              "pin": "/READ2",
               "active": "low"
             },
             {
-              "pin": "WRITE1",
+              "pin": "/WRITE1",
               "active": "high"
             },
             {
-              "pin": "WRITE2",
+              "pin": "/WRITE2",
               "active": "high"
             }
           ],
@@ -506,23 +511,23 @@
         "outputEnable": {
           "pins": [
             {
-              "pin": "ENABLE",
+              "pin": "/ENABLE",
               "active": "low"
             },
             {
-              "pin": "READ1",
+              "pin": "/READ1",
               "active": "low"
             },
             {
-              "pin": "READ2",
+              "pin": "/READ2",
               "active": "low"
             },
             {
-              "pin": "WRITE1",
+              "pin": "/WRITE1",
               "active": "high"
             },
             {
-              "pin": "WRITE2",
+              "pin": "/WRITE2",
               "active": "high"
             }
           ],
@@ -537,23 +542,23 @@
         "outputEnable": {
           "pins": [
             {
-              "pin": "ENABLE",
+              "pin": "/ENABLE",
               "active": "low"
             },
             {
-              "pin": "READ1",
+              "pin": "/READ1",
               "active": "low"
             },
             {
-              "pin": "READ2",
+              "pin": "/READ2",
               "active": "low"
             },
             {
-              "pin": "WRITE1",
+              "pin": "/WRITE1",
               "active": "high"
             },
             {
-              "pin": "WRITE2",
+              "pin": "/WRITE2",
               "active": "high"
             }
           ],
@@ -568,23 +573,23 @@
         "outputEnable": {
           "pins": [
             {
-              "pin": "ENABLE",
+              "pin": "/ENABLE",
               "active": "low"
             },
             {
-              "pin": "READ1",
+              "pin": "/READ1",
               "active": "low"
             },
             {
-              "pin": "READ2",
+              "pin": "/READ2",
               "active": "low"
             },
             {
-              "pin": "WRITE1",
+              "pin": "/WRITE1",
               "active": "high"
             },
             {
-              "pin": "WRITE2",
+              "pin": "/WRITE2",
               "active": "high"
             }
           ],
@@ -599,23 +604,23 @@
         "outputEnable": {
           "pins": [
             {
-              "pin": "ENABLE",
+              "pin": "/ENABLE",
               "active": "low"
             },
             {
-              "pin": "READ1",
+              "pin": "/READ1",
               "active": "low"
             },
             {
-              "pin": "READ2",
+              "pin": "/READ2",
               "active": "low"
             },
             {
-              "pin": "WRITE1",
+              "pin": "/WRITE1",
               "active": "high"
             },
             {
-              "pin": "WRITE2",
+              "pin": "/WRITE2",
               "active": "high"
             }
           ],
