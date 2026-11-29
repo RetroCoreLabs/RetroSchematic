@@ -100,7 +100,7 @@ tools. Left:
   pin (2026-11-29). Power and ground pins stay without text on purpose (`ChipHowItWorksTests`
   checks that a supply pin shows nothing); 75176 needs nothing more. The chip files no card uses
   have text on every signal pin too (2026-11-29), each from the datasheet named in its `sources`.
-  Bars seen on those datasheets but missing in the files: the 8214 G1, G2 (BUGS.md B22). More function tables can go into `ChipHowItWorksTests` the same way (with the
+  More function tables can go into `ChipHowItWorksTests` the same way (with the
   page). One-shots and memories in the step model: BUGS.md B21.
 - Logic simulator and MCP tools (section 9), first test the ICW 2215 octal write on 2A50.
 

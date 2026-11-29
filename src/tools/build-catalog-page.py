@@ -88,8 +88,12 @@ def behaviour_lines(b):
     for o in b.get("outputs") or []:
         en = o.get("outputEnable")
         e = ""
-        if en:
+        # outputEnable is either a list of pins with their active level, or one expression in
+        # "when" (FORMAT.md; the RAM files use the expression form, e.g. "CE AND NOT LCS").
+        if en and en.get("pins"):
             e = " - drives when " + " and ".join(f"{p['pin']} {p['active']}" for p in en["pins"]) + f", else {en['disabled']}"
+        elif en and en.get("when"):
+            e = f" - drives when `{cell(en['when'])}`, else {en['disabled']}"
         out.append(f"  - `{cell(o['formula'])}` ({o['type']}){e}")
     return out
 

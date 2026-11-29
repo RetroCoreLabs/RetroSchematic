@@ -45,10 +45,10 @@ All symbols: [symbol catalogue](../../SYMBOL-CATALOG.md).
 
 | From | To | Edge | Typ ns | Conditions |
 |---|---|---|---|---|
-| IF | COLLECTOR | turnOn | 1100 | IF 15 mA, VCC 5 V, RL 2 k, RB open |
-| IF | COLLECTOR | turnOff | 50000 | IF 15 mA, VCC 5 V, RL 2 k, RB open |
-| IF | COLLECTOR | turnOn | 1300 | IF 20 mA, VCC 5 V, RL 2 k, RB 100 k |
-| IF | COLLECTOR | turnOff | 20000 | IF 20 mA, VCC 5 V, RL 2 k, RB 100 k |
+| ANODE, CATHODE | COLLECTOR | turnOn | 1100 | IF 15 mA, VCC 5 V, RL 2 k, RB open |
+| ANODE, CATHODE | COLLECTOR | turnOff | 50000 | IF 15 mA, VCC 5 V, RL 2 k, RB open |
+| ANODE, CATHODE | COLLECTOR | turnOn | 1300 | IF 20 mA, VCC 5 V, RL 2 k, RB 100 k |
+| ANODE, CATHODE | COLLECTOR | turnOff | 20000 | IF 20 mA, VCC 5 V, RL 2 k, RB 100 k |
 
 ## Not known
 
@@ -142,7 +142,7 @@ No sheet in this repository uses this chip yet.
       },
       "timing": [
         {
-          "from": "IF",
+          "from": "ANODE, CATHODE",
           "to": "COLLECTOR",
           "edge": "turnOn",
           "minNs": null,
@@ -152,7 +152,7 @@ No sheet in this repository uses this chip yet.
           "symbol": "turn-on, output 5 V to 0.8 V"
         },
         {
-          "from": "IF",
+          "from": "ANODE, CATHODE",
           "to": "COLLECTOR",
           "edge": "turnOff",
           "minNs": null,
@@ -162,7 +162,7 @@ No sheet in this repository uses this chip yet.
           "symbol": "turn-off, output saturated to 2.0 V"
         },
         {
-          "from": "IF",
+          "from": "ANODE, CATHODE",
           "to": "COLLECTOR",
           "edge": "turnOn",
           "minNs": null,
@@ -172,7 +172,7 @@ No sheet in this repository uses this chip yet.
           "symbol": "turn-on, output 5 V to 0.8 V"
         },
         {
-          "from": "IF",
+          "from": "ANODE, CATHODE",
           "to": "COLLECTOR",
           "edge": "turnOff",
           "minNs": null,

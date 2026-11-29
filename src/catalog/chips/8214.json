@@ -17,6 +17,7 @@
     {
       "pin": 1,
       "name": "G1",
+      "inverted": true,
       "role": "enable",
       "active": "low",
       "controls": [
@@ -60,7 +61,7 @@
       "name": "Y1",
       "role": "output",
       "outputType": "three-state",
-      "enabledBy": "G1",
+      "enabledBy": "/G1",
       "text": "three-state output of section 1: the picked 1C input, not inverted; high impedance while /G1 is high (page 3-28)"
     },
     {
@@ -73,7 +74,7 @@
       "name": "Y2",
       "role": "output",
       "outputType": "three-state",
-      "enabledBy": "G2",
+      "enabledBy": "/G2",
       "text": "three-state output of section 2: the picked 2C input, not inverted; high impedance while /G2 is high (page 3-28)"
     },
     {
@@ -109,6 +110,7 @@
     {
       "pin": 15,
       "name": "G2",
+      "inverted": true,
       "role": "enable",
       "active": "low",
       "controls": [
@@ -127,12 +129,12 @@
   "functions": [
     {
       "output": "7",
-      "formula": "Y1 = (B'A' AND 1C0) OR (B'A AND 1C1) OR (BA' AND 1C2) OR (BA AND 1C3) when G1'; Z when G1 high",
+      "formula": "Y1 = (B'A' AND 1C0) OR (B'A AND 1C1) OR (BA' AND 1C2) OR (BA AND 1C3) when /G1'; Z when /G1 high",
       "text": "Y1 gives the 1C input picked by B,A (true data) while G1 is low; floats while G1 is high."
     },
     {
       "output": "9",
-      "formula": "Y2 = (B'A' AND 2C0) OR (B'A AND 2C1) OR (BA' AND 2C2) OR (BA AND 2C3) when G2'; Z when G2 high",
+      "formula": "Y2 = (B'A' AND 2C0) OR (B'A AND 2C1) OR (BA' AND 2C2) OR (BA AND 2C3) when /G2'; Z when /G2 high",
       "text": "Same for section 2 with G2."
     }
   ],
@@ -182,7 +184,7 @@
       "conditions": "VCC 5 V, TA 25 C, CL 50 pF, RL 400 ohm"
     },
     {
-      "from": "G*",
+      "from": "/G*",
       "to": "Y*",
       "edge": "PZH",
       "minNs": null,
@@ -191,7 +193,7 @@
       "conditions": "VCC 5 V, TA 25 C, CL 50 pF, RL 400 ohm"
     },
     {
-      "from": "G*",
+      "from": "/G*",
       "to": "Y*",
       "edge": "PZL",
       "minNs": null,
@@ -200,7 +202,7 @@
       "conditions": "VCC 5 V, TA 25 C, CL 50 pF, RL 400 ohm"
     },
     {
-      "from": "G*",
+      "from": "/G*",
       "to": "Y*",
       "edge": "PHZ",
       "minNs": null,
@@ -209,7 +211,7 @@
       "conditions": "VCC 5 V, TA 25 C, CL 5 pF, RL 400 ohm"
     },
     {
-      "from": "G*",
+      "from": "/G*",
       "to": "Y*",
       "edge": "PLZ",
       "minNs": null,
@@ -234,7 +236,7 @@
         "outputEnable": {
           "pins": [
             {
-              "pin": "G1",
+              "pin": "/G1",
               "active": "low"
             }
           ],
@@ -249,7 +251,7 @@
         "outputEnable": {
           "pins": [
             {
-              "pin": "G2",
+              "pin": "/G2",
               "active": "low"
             }
           ],

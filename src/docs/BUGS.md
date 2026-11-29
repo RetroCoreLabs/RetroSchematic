@@ -522,9 +522,16 @@ became "/RAS or /CAS falling".
 | 8553 | READ, WRITE, ENABLE | National 1976 TTL Databook, DM8553 connection diagram, page 3-70 |
 | MC4007 | E1, E2 (ENABLE) | Motorola 1971 TTL Data Book, MC4007 logic diagram, page 229 |
 
-**Still open (seen 2026-11-29, not fixed).** The DM8214 connection diagram (National 1976 TTL
-Databook page 3-28) draws ENABLE G1 (pin 1) and G2 (pin 15) with a bar; 8214.json stores them plain.
-Fixing it is the same rename as above.
+**Fourth pass, fixed (2026-11-29).** The DM8214 connection diagram (National 1976 TTL Databook
+page 3-28, read as an image) draws ENABLE G1 (pin 1) and G2 (pin 15) with a bar. Both are now
+`inverted` and written `/G1`, `/G2` in `enabledBy`, the `functions` formulas, `behaviour` and
+`timing`. No `pin-rename-truth.json` entry changed: the 8214 output formulas do not name G1 or G2
+(the enable is a separate field). TMS4030 pin 7 was renamed DOUT -> DO, as the pin diagram on
+page 41 names it (drawn with a bar), so it is written `/DO` everywhere; the record key
+`TMS4030|out0|/DOUT` became `TMS4030|out0|/DO` with the same hash.
+
+**Still open (seen 2026-11-29).** The same TMS4030 pin diagram names pin 6 DI; the file says DIN.
+Not renamed, because it was not asked for; it is the same kind of rename (no bar).
 
 ## B23 - most chip timing entries name pins in loose words, so the simulator uses a unit delay (opened 2026-11-29, card chips fixed and checked against the datasheets 2026-11-29, rest open)
 
