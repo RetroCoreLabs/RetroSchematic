@@ -76,8 +76,12 @@ Both files hold iox write and iox read (2026-11-29). The handshake is the script
   (ND-06.016.01 printed II-4-6; ND-06.015.02 says 10 us on 6-25 and 15 us on 6-5). Data 40 ns
   before BIOXE and BINACK 75 ns after BINPUT come from the ND-120 Verilog/PAL (source V120P),
   not the manual; every other gap no document gives is 0 ns and named in the note.
-- Neither cycle lets BA or BD go at its end: no document says when the CPU does, and on a card
-  sheet a let-go line with no pull-up reads X (where the bus is pulled up is open, item 4 below).
+- Bus release (2026-11-29, read from the page images): the ND-100 write lets BD go when BIOXE
+  drops (Fig. III.2.4, printed III-2-8; printed III-2-9 "the NORD-100 bus is released"); the
+  read lets it go at BINPUT (Fig. III.2.5). The NORD-10 write lets BA and BD go, and the read BA,
+  t3 (200 ns) after IOXE drops (ND-06.004.01 Figs. 3 and 4, printed 6-3). A let-go line reads Z:
+  no document found gives either bus's termination level or values (docs/BUGS.md B36; two 2A50
+  cycle tests are red on purpose until it is found).
 
 ## Sources
 
@@ -230,7 +234,8 @@ those cards' cables only and are not in the bus catalogue; their pins are open.
 4. Whether BINPUT and BCON are tri-state (figure 7.4) or open collector (the 7438 on 2A50), and
    where the open-collector lines are pulled up.
 5. The bus handshake is read from ND-06.004.01 (above, "cycles"). Still open: when the card drops
-   BCON and BINPUT after IOXE, and when the CPU lets BA and BD go.
+   BCON and BINPUT after IOXE. When the CPU lets BA and BD go is read from Figs. 3 and 4
+   (above); what a let-go line reads is not (no termination found).
 6. What the prefix letters W, B and E in the backwiring list mean.
 
 ## NORD-100 (ND-100) bus, plug C

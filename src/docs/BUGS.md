@@ -1006,13 +1006,37 @@ III-2-10 (Fig. III.2.4, III.2.5) gives the ND-100 one. Both are read into the ca
 **Still open.**
 - When the card drops BCON/BINPUT (NORD-10) or BDRY/BINPUT (ND-100) after the strobe: no time
   given, so the cycles do not wait for it.
-- When the CPU lets BA and BD go after a cycle, and where the bus is pulled up: the cycles leave
-  the lines driven (a let-go line with no pull-up reads X on the card sheet).
+- Bus release, done 2026-11-29 (owner's decision, read from the page images): ND-100 write lets
+  BD go when BIOXE drops (ND-06.016.01 Fig. III.2.4, printed III-2-8, and printed III-2-9 "the
+  NORD-100 bus is released"); ND-100 read already let BD go at BINPUT (Fig. III.2.5, printed
+  III-2-10). NORD-10 write lets BA and BD go, and read lets BA go, t3 (200 ns) after IOXE drops
+  (ND-06.004.01 Figs. 3 and 4, printed 6-3).
+- **What a let-go line reads is still open, so it stays Z.** No bus termination level or value
+  was found: ND-100 - ND-80.001.2 says crate positions 0 and 23 hold bus terminations but gives
+  no values; ND-06.016.01 Appendix F (printed F-1) gives only the logic levels and 0.8 mA load
+  per slot; ND-06.015.02 says only "precise balance and termination"; that manual and
+  ND-80.001.2 exist here only as OCR text, not page images. NORD-10 - ND-06.004.01 (Fig. 2,
+  section 9.2, chapter 10) and ND-06.012.01 chapter 1 (pages 1-4 to 1-9) name no termination
+  or pull-up. The ND-120 3202D CPU card's 4.7 kohm pull-up on each BD line (NDInsight
+  ND-100-BUS-C-CONNECTOR.md) is a secondary source for one CPU card, not a bus termination, and
+  is not used. Needed: the termination card or backplane document (values and the level it
+  pulls to) for each bus.
+- **Two tests are RED on purpose because of this** (LogicSimIoxCycleTests
+  `IoxWrite2215ToIcw_WithDelays_LatchesAsTheCardTestsDo` and
+  `IoxReadIsr_AfterIoxWrite2215_WithDelays_GivesTheEnablesAndActive`). When the NORD-10 write
+  lets BA and BD go, the floating lines (the simulator names BA1_0 at 11C pin 1A and BD0_0 at
+  5C pin A5) reach the 2A50 register latch: 3C FF2 (IRFTIE) is clocked with X and reads X, and
+  the ISR read after it gives X bits. On the real bus the termination holds those lines, so the
+  fix is the termination level from a document, not a level picked here. The logic-only
+  versions of the tests still pass.
 - ND-100 gaps no manual gives (data 40 ns before BIOXE and BINACK 75 ns after BINPUT come from
   the ND-120 Verilog/PAL; the others are 0 ns).
-- No ND-100 card is tested with a cycle: 3207's register map (which address answers, what each
-  register holds) is not in any repository document (docs/3207-reading.md has none), so no IOX
-  test is run on it and no value is taken from the simulator.
+- No ND-100 card is tested with a cycle. 3207's SCSI register map is now in
+  docs/3207-reading.md ("IOX register map", from the RetroCore emulator source and SINTRAN's
+  driver IP-P2-SCSI-DRIV.NPL), but the sheet holds no logic inside boxes SCSI and FLOPPY (the
+  address decode on S_ND_INT, sheets 20-24, is not read), so no IOX test can check the card.
+  Open in the map: the memory address register split (driver 14-0/23-15, emulator 15-0/23-16),
+  offsets 10, 12 and 53 (emulator only), the base address (emulator only), the floppy side.
 
 ## B37 - register read and write steps need a card's register list (opened 2026-11-29)
 

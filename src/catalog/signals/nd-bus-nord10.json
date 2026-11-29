@@ -57,9 +57,11 @@
         "await BCON active max 5 us",
         "wait 200 ns",
         "set BIOXE 1",
-        "wait 200 ns"
+        "wait 200 ns",
+        "set BA = Z",
+        "set BD = Z"
       ],
-      "note": "From ND-06.004.01 Fig. 4: BA and BD valid at least 200 ns (t0) before IOXE; IOXE active; the card answers CONNECT (BCON) within 0 to 5 us, or the CPU gives a level-14 timeout (ND-06.004.01 6-1: 5 us; ND-06.012.01 says 5-6 us); IOXE drops about 200 ns (t2) after BCON; BA and BD held at least 200 ns (t3) after. The card drops BCON when IOXE drops; no document gives a time for that, so the cycle does not wait for it (and BCON is open collector: with no pull-up on the card its not-active level reads Z). The times used are the minimums the document gives. The cycle does not let BA and BD go at its end: no document says when the CPU does, where the bus is pulled up is open (docs/BUS-SIGNALS.md, NORD-10 item 4; docs/BUGS.md B38), and a let-go line reads X on the card."
+      "note": "From ND-06.004.01 Fig. 4: BA and BD valid at least 200 ns (t0) before IOXE; IOXE active; the card answers CONNECT (BCON) within 0 to 5 us, or the CPU gives a level-14 timeout (ND-06.004.01 6-1: 5 us; ND-06.012.01 says 5-6 us); IOXE drops about 200 ns (t2) after BCON; BA and BD held at least 200 ns (t3) after. The card drops BCON when IOXE drops; no document gives a time for that, so the cycle does not wait for it (and BCON is open collector: with no pull-up on the card its not-active level reads Z). The times used are the minimums the document gives. Bus release (owner's decision 2026-11-29, read from the page image, printed 6-3): Fig. 4 ends the VALID window of ADDRESS (bit 0-10) and of DATA t3 (min. 200 ns) after IOXE drops, and the line then goes back to the 0 (not active) level; the CPU lets BA and BD go (Z) there. The figure draws the logical level only, not who holds it; what a let-go line reads is the bus termination, and no NORD-10 document found (ND-06.004.01, ND-06.012.01 chapter 1) gives a termination or pull-up, so the line stays Z (docs/BUGS.md B36)."
     },
     {
       "name": "iox read",
@@ -75,9 +77,10 @@
         "wait 200 ns",
         "read BD",
         "set BIOXE 1",
-        "wait 200 ns"
+        "wait 200 ns",
+        "set BA = Z"
       ],
-      "note": "From ND-06.004.01 Fig. 3: as the write, and the card gives BCON and BINPUT together with its data on BD, stable until IOXE ends. iox read ADDRESS wda=VALUE: the CPU drives that value on DATA until CONNECT (Fig. 3); without it BD floats (Z). Timeout 5 us (ND-06.004.01 6-1; ND-06.012.01 says 5-6 us). Inferred: the moment the data is read (at the end of t2, just before IOXE drops) and that the CPU lets BD go at the moment BCON comes. BINPUT is not checked; the card drops BCON and BINPUT when IOXE drops, with no time given, so the cycle does not wait for that. The cycle does not let BA go at its end: no document says when the CPU does, where the bus is pulled up is open (docs/BUS-SIGNALS.md, NORD-10 item 4; docs/BUGS.md B38), and a let-go line reads X on the card."
+      "note": "From ND-06.004.01 Fig. 3: as the write, and the card gives BCON and BINPUT together with its data on BD, stable until IOXE ends. iox read ADDRESS wda=VALUE: the CPU drives that value on DATA until CONNECT (Fig. 3); without it BD floats (Z). Timeout 5 us (ND-06.004.01 6-1; ND-06.012.01 says 5-6 us). Inferred: the moment the data is read (at the end of t2, just before IOXE drops) and that the CPU lets BD go at the moment BCON comes. BINPUT is not checked; the card drops BCON and BINPUT when IOXE drops, with no time given, so the cycle does not wait for that. Bus release (printed 6-3, Fig. 3, read from the page image): the CPU's DATA window ends at CONNECT (read, as above), and ADDRESS (bit 0-10) goes back to the 0 level t3 (min. 200 ns) after IOXE drops; the CPU lets BA go (Z) there. No NORD-10 document found gives the bus termination, so a let-go line stays Z (docs/BUGS.md B36)."
     }
   ],
   "signals": [

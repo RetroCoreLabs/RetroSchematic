@@ -108,6 +108,77 @@ Proved by matching sheet 2 against the plug C table in ND-06.016.01 F-2 (read):
 - Port shapes (arrow in, arrow out, six-sided) are recorded as drawn. A direction becomes a fact
   only when the logic sheet behind it shows what drives the line.
 
+## IOX register map (SCSI side)
+
+Written 2026-11-29 on the owner's instruction. Two sources, neither of them the drawing:
+
+- **RetroCore emulator source** (file `NDBusDiscControllerSCSI.cs`, class
+  `NDBusDiscControllerSCSI`, enum `Register`), not an ND document. An emulator is not the
+  hardware authority.
+- **SINTRAN's SCSI driver** (NPL source `IP-P2-SCSI-DRIV.NPL` in the NDInsight repository,
+  the `SYMBOL` block at the top of the file, lines 25-69). Every access is written
+  `T:=HDEV+<name>; *IOXT`, so these are offsets from the card's base IOX address.
+
+The drawing cannot prove any row yet: the sheet file holds `SCSI` and `FLOPPY` as boxes with
+ports only, and the S_ND_INT sheets (20-24), which hold the address decode, are not read.
+
+Offsets are octal, added to the base address. Status per row: **matches-SINTRAN** (the same
+offset and direction in both sources), **emulator-only** (in the emulator, not in the
+driver), **proven-by-drawing** (none yet).
+
+| Offset | Name | Direction | What it is (driver comment) | Status |
+|---|---|---|---|---|
+| 0 | RLMAR | read | memory address register, low part | matches-SINTRAN (bit range differs, see below) |
+| 1 | WLMAR | write | memory address register, low part | matches-SINTRAN (bit range differs) |
+| 2 | REDAT | read | data | matches-SINTRAN |
+| 3 | WRDAT | write | data | matches-SINTRAN |
+| 4 | RSTAU | read | status; driver bits: 2 controller busy, 11 interrupt from NCR, 15 REQ from SCSI bus | matches-SINTRAN |
+| 5 | WCONT | write | control; driver bit 5 enable DMA | matches-SINTRAN |
+| 6 | RHMAR | read | memory address register, high part | matches-SINTRAN (bit range differs) |
+| 7 | WHMAR | write | memory address register, high part | matches-SINTRAN (bit range differs) |
+| 10 | RXWC_HI | read | external word count bits 16-23 (emulator: "only used with the ND-3204") | emulator-only |
+| 12 | RXWC | read | external word count bits 0-15 (same note) | emulator-only |
+| 40 | RNDAT | read | NCR 5386 data register | matches-SINTRAN |
+| 41 | WNDAT | write | NCR data register | matches-SINTRAN |
+| 42 | RNCOM | read | NCR command register | matches-SINTRAN |
+| 43 | WNCOM | write | NCR command register | matches-SINTRAN |
+| 44 | RNCNT | read | NCR control register | matches-SINTRAN |
+| 45 | WNCNT | write | NCR control register | matches-SINTRAN |
+| 46 | RDESI | read | destination ID | matches-SINTRAN |
+| 47 | WDESI | write | destination ID | matches-SINTRAN |
+| 50 | RAUXS | read | auxiliary status; driver bit 7 data register full | matches-SINTRAN |
+| 51 | WAUXS | write | auxiliary status | matches-SINTRAN |
+| 52 | ROIDN | read | own ID number | matches-SINTRAN |
+| 53 | WOIDN | write | own ID number | emulator-only |
+| 54 | RITRG | read | interrupt register | matches-SINTRAN |
+| 56 | RSOUI | read | source ID | matches-SINTRAN |
+| 62 | RDIST | read | diagnostic status; driver bit 7 self-test complete | matches-SINTRAN |
+| 70 | RTCM | read | transfer counter, most significant | matches-SINTRAN |
+| 71 | WTCM | write | transfer counter, most significant | matches-SINTRAN |
+| 72 | RTC2 | read | transfer counter, second | matches-SINTRAN |
+| 73 | WTC2 | write | transfer counter, second | matches-SINTRAN |
+| 74 | RTCL | read | transfer counter, least | matches-SINTRAN |
+| 75 | WTCL | write | transfer counter, least | matches-SINTRAN |
+
+Where the two sources disagree, or only one speaks:
+
+- **Memory address register split.** The driver comments say the low register holds bits
+  14-0 and the high one bits 23-15; the emulator splits at 15-0 and 23-16. Not settled: the
+  drawing (S_ND_INT) decides.
+- **Unused offsets.** The emulator's comment says an unused IOX gives no IOX error but a
+  connect error and undefined data. No ND document seen says so: emulator-only.
+- **Base address.** The emulator header gives four thumbwheel (TH2) settings: 144300-144377
+  (ident 140440), 144400-144477 (140441), 144500-144577 (140442), 144600-144677 (140443)
+  octal. The driver takes the base from its data field (`HDEV`) and does not name it:
+  emulator-only.
+- **Floppy side.** The emulator's floppy classes model the 3112 card, not the 3207 floppy
+  side; no 3207 floppy register map was found.
+
+**No 3207 IOX test is run.** A test may only check what the drawing or SINTRAN proves on the
+card's own logic, and the sheet holds none of it yet (an IOX played on it today would time out
+because the boxes are not filled, which says nothing about the card). Tests follow once
+S_ND_INT is read (docs/BUGS.md B36).
+
 ## Chips named by the board list (not yet checked on the drawing)
 
 `pcb.json` and the sintran.com mirror page list AM9517 (DMA), FD1797 (floppy controller),
