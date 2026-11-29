@@ -62,7 +62,9 @@ namespace RetroSchematic.Tests
             // re-measured 2026-11-29: the 75150 line drivers 17A and 19A are drawn turned round to face
             // the connector box (PLAN section 6), so their wires no longer loop round them and READY
             // FOR SENDING (P.89 to 15A.6) now gets a wire too
-            Assert.That(nets.Count, Is.EqualTo(70), string.Join(", ", nets));
+            // re-measured 2026-11-29: the modem pins 81-95 have a box of their own on the right
+            // (connectors[].boxes); with that box taken out of the sheet the old 70 comes back
+            Assert.That(nets.Count, Is.EqualTo(68), string.Join(", ", nets));
             Dictionary<string, string> before = new();
             for (int i = 0; i < nets.Count; i++)
                 before[nets[i]] = Shape(s.Drawing, nets[i]);

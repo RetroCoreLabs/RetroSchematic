@@ -5598,7 +5598,16 @@
       "catalog": "nord10-io-card-backplane",
       "note": "The one backplane connector of a NORD-10 I/O card position; no document names it, so its letter stays unknown.",
       "use": "the NORD-10 I/O bus (pins 6-55: address, data, IOX and interrupt lines) and the cable side (56-99: the modem V.24 lines, the +-12V made on the card, grounds)",
-      "pins": "0-99"
+      "pins": "0-99",
+      "boxes": [
+        {
+          "name": "modem",
+          "pins": "81-95",
+          "title": "P modem (V.24)",
+          "side": "right",
+          "note": "The circled modem pins 81-95 stand on the right edge of ND's drawing, apart from the bus pins; drawn here in a box of their own on the right (owner, 2026-11-29)."
+        }
+      ]
     }
   ],
   "board": {

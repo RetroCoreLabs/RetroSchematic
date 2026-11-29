@@ -150,7 +150,9 @@ namespace RetroSchematic.Tests
                 Assert.That(ways, Is.GreaterThanOrEqualTo(3), "dot at " + dot.X1 + "," + dot.Y1 + " on " + dot.Owner);
             }
             // re-measured 2026-11-29 (BUGS.md B20): the pull-ups R-15E-n now stand under switch 15E
-            Assert.That(dots, Is.EqualTo(28), "2A50 has branching wires");
+            // 26 since 2026-11-29 (was 28): the modem pins 81-95 have a box of their own on the
+            // right (connectors[].boxes); with that box taken out of the sheet 28 comes back
+            Assert.That(dots, Is.EqualTo(26), "2A50 has branching wires");
         }
 
         [Test]

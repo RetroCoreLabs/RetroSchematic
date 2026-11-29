@@ -118,8 +118,47 @@ namespace RetroSchematic.Model
             Check(netlist);
             CardPages.Check(netlist);
             SymbolBoxes.Check(netlist);
+            CheckConnectorBoxes(netlist);
             CheckLayouts(netlist);
             return netlist;
+        }
+
+        // the boxes of their own of each connector (connectors[].boxes): a name each, unique in
+        // its connector; pins that can be read; a side and a pin side from the allowed words; no
+        // pin in two boxes
+        private static void CheckConnectorBoxes(Netlist netlist)
+        {
+            for (int i = 0; netlist.Connectors != null && i < netlist.Connectors.Count; i++)
+            {
+                ConnectorUse use = netlist.Connectors[i];
+                HashSet<string> names = new(StringComparer.Ordinal);
+                List<(int First, int Last)> all = new();
+                for (int b = 0; use.Boxes != null && b < use.Boxes.Count; b++)
+                {
+                    ConnectorBox box = use.Boxes[b];
+                    string where = $"Connector {use.Ref}, box \"{box.Name}\"";
+                    if (!ConnectorBox.IsName(box.Name))
+                        throw new NetlistException($"{where}: a box name is letters, digits, - and _.");
+                    if (!names.Add(box.Name))
+                        throw new NetlistException($"{where} is named twice.");
+                    string? problem = ConnectorBox.TryParseRanges(box.Pins, out List<(int First, int Last)> ranges);
+                    if (problem != null)
+                        throw new NetlistException($"{where}: {problem}.");
+                    for (int r = 0; r < ranges.Count; r++)
+                    {
+                        for (int k = 0; k < all.Count; k++)
+                        {
+                            if (ranges[r].First <= all[k].Last && all[k].First <= ranges[r].Last)
+                                throw new NetlistException($"{where}: its pins are also in another box of the connector.");
+                        }
+                    }
+                    all.AddRange(ranges);
+                    if (box.Side != null && box.Side != "left" && box.Side != "right")
+                        throw new NetlistException($"{where}: the side is left or right, not \"{box.Side}\".");
+                    if (box.PinSide != null && box.PinSide != "left" && box.PinSide != "right" && box.PinSide != "top" && box.PinSide != "bottom")
+                        throw new NetlistException($"{where}: the pin side is left, right, top or bottom, not \"{box.PinSide}\".");
+                }
+            }
         }
 
         // the named layouts (docs/FORMAT.md, "Several layouts"): the names first, then each

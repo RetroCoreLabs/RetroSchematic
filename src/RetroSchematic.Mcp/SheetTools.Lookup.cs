@@ -255,7 +255,7 @@ namespace RetroSchematic.Mcp
         /// <returns>
         /// The files written and the notes, or why the export was refused.
         /// </returns>
-        [McpServerTool(Name = "export_kicad"), Description("Write the whole design for KiCad 9, as the command line's export --kicad and File > Export to KiCad do: the netlist (.net, every part with ref, value = chip type, empty footprint; every signal with its pins, connector pins included) and a schematic beside it (.kicad_sch, one symbol per part from the chip file's pins, a label on every connected pin). Every block is flattened (references U1/3C). An OPEN connection refuses the export and every one is listed. Allowed read-only (writes only the two files).")]
+        [McpServerTool(Name = "export_kicad"), Description("Write the whole design for KiCad 9, as the command line's export --kicad and File > Export to KiCad do: the netlist (.net, every part with a KiCad reference - chips U1, U2 ..., connectors J1 ..., passive parts R, RN, C, D, JP, SW by kind - and the sheet's own reference in the field ND reference, value = chip type, empty footprint; every signal with its pins, connector pins included) and a schematic beside it (.kicad_sch, one symbol per part from the chip file's pins, a label on every connected pin). Every block is flattened (the ND reference then carries the block path, U1/3C). An OPEN connection refuses the export and every one is listed. Allowed read-only (writes only the two files).")]
         public string ExportKiCad([Description("Full path of the .net file to write")] string path)
         {
             SheetEditor e = Open();

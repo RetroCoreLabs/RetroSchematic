@@ -277,9 +277,12 @@ namespace RetroSchematic.Tests
         /// </summary>
         // 2A50 ND symbols with buses: 44 since 2026-11-29 (was 43): with the 75150 drivers turned round
         // to face the box, READY FOR SENDING (P.89) gets a wire instead of a tag
-        [TestCase("nord-10/2A50-sync-modem-buffer-1050.rsc", SymbolStyle.NorskData, true, 44)]
-        [TestCase("nord-10/2A50-sync-modem-buffer-1050.rsc", SymbolStyle.Modern, true, 47)]
-        [TestCase("nord-10/2A50-sync-modem-buffer-1050.rsc", SymbolStyle.NorskData, false, 45)]
+        // 2A50, all three cases, changed 2026-11-29 (44, 47, 45 before): the modem pins 81-95 moved
+        // into a box of their own on the right edge (connectors[].boxes, as on ND's drawing). With
+        // that box taken out of the sheet the old 44, 47 and 45 come back (measured).
+        [TestCase("nord-10/2A50-sync-modem-buffer-1050.rsc", SymbolStyle.NorskData, true, 41)]
+        [TestCase("nord-10/2A50-sync-modem-buffer-1050.rsc", SymbolStyle.Modern, true, 48)]
+        [TestCase("nord-10/2A50-sync-modem-buffer-1050.rsc", SymbolStyle.NorskData, false, 50)]
         [TestCase(TestCards.Blocks2A50Case, SymbolStyle.NorskData, true, 20)]
         [TestCase("demo/demo-gates.rsc", SymbolStyle.NorskData, true, 5)]
         public void EveryConnectorPin_HasAWire_OrATag_NeverNeitherNorBoth(string sheet, SymbolStyle style, bool buses, int wired)
@@ -360,6 +363,10 @@ namespace RetroSchematic.Tests
             return sb.ToString();
         }
 
+        // P.81 .. P.95: the pins of 2A50's modem box (connectors[].boxes)
+        private static bool InModemBox(string pin)
+            => int.TryParse(pin.Substring(2), System.Globalization.NumberStyles.None, System.Globalization.CultureInfo.InvariantCulture, out int n) && n >= 81 && n <= 95;
+
         private static bool Near(double x, double y, DrawPoint p) => System.Math.Abs(x - p.X) < 6 && System.Math.Abs(y - p.Y) < 0.5;
 
         [Test]
@@ -379,11 +386,92 @@ namespace RetroSchematic.Tests
             Assert.That(p.X + p.Width, Is.LessThan(chipsLeft), "backplane box left of every chip");
             Assert.That(d.ShiftX, Is.GreaterThan(0), "room was made on the left");
             Assert.That(d.Pins["P.11"].X, Is.GreaterThan(p.X + p.Width), "its pins are on the side facing the chips");
-            // every circled pin is on the one 0-99 connector (owner's decision 2026-11-23): the
-            // modem lines 81-95 are rows of the same box, not a front box of their own
+            // every circled pin is on the one 0-99 connector (owner's decision 2026-11-23); the
+            // modem pins 81-95 are drawn in a box of their own on the right edge, as on ND's
+            // drawing (owner, 2026-11-29: connectors[].boxes)
             Assert.That(d.ConnectorFrames.ContainsKey("F"), Is.False, "no front connector box");
-            Assert.That(d.Pins["P.81"].X, Is.EqualTo(d.Pins["P.11"].X), "the modem pins are on the same box, same side");
-            Assert.That(chipsRight, Is.GreaterThan(0));
+            Assert.That(d.ConnectorFrames.ContainsKey("P#modem"), Is.True, "the modem box");
+            PartFrame m = d.ConnectorFrames["P#modem"];
+            Assert.That(m.X, Is.GreaterThan(chipsRight), "the modem box stands right of every chip");
+            Assert.That(d.Pins["P.81"].X, Is.LessThan(m.X), "its pins face the chips, on its left side");
+            Assert.That(d.Pins["P.95"].X, Is.EqualTo(d.Pins["P.81"].X));
+            Assert.That(d.Pins["P.80"].X, Is.EqualTo(d.Pins["P.11"].X), "pin 80 is outside 81-95 and stays in the bus box");
+        }
+
+        [Test]
+        public void TheModemBox_MovedByHand_KeepsItsPlace_PerNamedLayout()
+        {
+            SheetEditor e = new(NetlistReader.ReadFile(Sheet2A50), new ChipCatalog(Catalog)) { ReadOnly = false };
+            e.MoveConnector("P#modem", 600, 30, "left");
+            ConnectorBox box = e.FindConnectorBox("P", "modem")!;
+            Assert.That(box.Position!.X, Is.EqualTo(600));
+            Assert.That(box.PinSide, Is.EqualTo("left"));
+            SchematicDrawing d = SheetLayout.Build(e.Netlist, SymbolStyle.NorskData, new LayoutOptions { Catalog = e.Catalog });
+            Assert.That(SheetLayout.XToMm(d, d.ConnectorFrames["P#modem"].X), Is.EqualTo(600));
+            Assert.Throws<SheetEditException>(() => e.MoveConnector("P#nobox", 10, 10));
+            e.AddLayout("plain");
+            Assert.That(box.Position, Is.Null, "a new layout places the box automatically");
+            e.ChooseLayout("main");
+            Assert.That(box.Position!.X, Is.EqualTo(600));
+            Netlist back = NetlistReader.Parse(NetlistReader.Write(e.Root));
+            Assert.That(SheetLayouts.Stale(back), Is.Empty);
+            SheetLayouts.Choose(back, "plain");
+            SheetLayouts.Choose(back, "main");
+            Assert.That(SheetLayouts.FindBox(back, "P#modem")!.Position!.X, Is.EqualTo(600), "the place survives writing and switching");
+        }
+
+        [Test]
+        public void ABadConnectorBox_IsRefused_WithAReason()
+        {
+            string text = File.ReadAllText(Sheet2A50);
+            string bad = text.Replace("\"pins\": \"81-95\"", "\"pins\": \"95-81\"", System.StringComparison.Ordinal);
+            Assert.That(bad, Is.Not.EqualTo(text));
+            NetlistException ex = Assert.Throws<NetlistException>(() => NetlistReader.Parse(bad))!;
+            Assert.That(ex.Message, Does.Contain("box \"modem\"").And.Contain("ends before it starts"));
+            string twice = text.Replace("\"pins\": \"81-95\"", "\"pins\": \"50-60\"", System.StringComparison.Ordinal);
+            Assert.That(NetlistReader.Parse(twice).Connectors![0].Boxes![0].Pins, Is.EqualTo("50-60"));
+            string side = text.Replace("\"side\": \"right\"", "\"side\": \"up\"", System.StringComparison.Ordinal);
+            Assert.Throws<NetlistException>(() => NetlistReader.Parse(side));
+        }
+
+        [Test]
+        public void On2A50_TheModemDriversAndReceivers_FaceTheModemBoxOnTheRight()
+        {
+            SheetSession s = new(Sheet2A50, SymbolStyle.NorskData, Catalog);
+            SchematicDrawing d = s.Drawing;
+            PartFrame m = d.ConnectorFrames["P#modem"];
+            int checkedPins = 0;
+            for (int pin = 81; pin <= 95; pin++)
+            {
+                Net? net = null;
+                for (int i = 0; i < s.Netlist.Nets.Count && net == null; i++)
+                {
+                    for (int k = 0; k < s.Netlist.Nets[i].Pins.Count; k++)
+                    {
+                        if (s.Netlist.Nets[i].Pins[k].At == "P." + pin.ToString(System.Globalization.CultureInfo.InvariantCulture))
+                            net = s.Netlist.Nets[i];
+                    }
+                }
+                if (net == null || SupplyNets.IsSupply(net.Name))
+                    continue;
+                for (int k = 0; k < net.Pins.Count; k++)
+                {
+                    string at = net.Pins[k].At;
+                    int dot = at.LastIndexOf('.');
+                    string part = at.Substring(0, dot);
+                    if (ConnectorPins.IsConnector(part) || !d.Frames.TryGetValue(part, out PartFrame f))
+                        continue;
+                    // only the chips: a resistor or capacitor on a modem line is not turned
+                    Part? chip = s.Editor.FindPart(part);
+                    if (chip == null || PassiveParts.IsPassive(chip.Type))
+                        continue;
+                    // a line pin of a 75150 driver or a 75154 receiver is on its right edge
+                    Assert.That(d.Pins[at].X, Is.GreaterThan(f.X + f.Width), at + " faces the modem box");
+                    Assert.That(d.Pins[at].X, Is.LessThan(m.X));
+                    checkedPins++;
+                }
+            }
+            Assert.That(checkedPins, Is.GreaterThan(8), "the modem lines reach the drivers and receivers");
         }
 
         [Test]
@@ -459,7 +547,8 @@ namespace RetroSchematic.Tests
             // a dictionary has no index, so foreach walks it
             foreach (KeyValuePair<string, DrawPoint> kv in d.Pins)
             {
-                if (!kv.Key.StartsWith("P.", System.StringComparison.Ordinal))
+                // the modem pins 81-95 are in the box of their own (P#modem), which stays put
+                if (!kv.Key.StartsWith("P.", System.StringComparison.Ordinal) || InModemBox(kv.Key))
                     continue;
                 pins++;
                 DrawPoint at = kv.Value;
@@ -505,13 +594,13 @@ namespace RetroSchematic.Tests
             Assert.That(ConnectorPins.CountRowPins(NetlistReader.ReadFile(Sheet2A50)), Is.EqualTo(0), "a NORD-10 card has one row");
         }
 
-        // true when a point is a connector pin end
+        // true when a point is a pin end of the bus box P (not of the modem box P#modem)
         private static bool OnConnectorPin(SchematicDrawing d, DrawPoint q)
         {
             // a dictionary has no index, so foreach walks it
             foreach (KeyValuePair<string, DrawPoint> kv in d.Pins)
             {
-                if (kv.Key.StartsWith("P.", System.StringComparison.Ordinal) && System.Math.Abs(kv.Value.X - q.X) < 1 && System.Math.Abs(kv.Value.Y - q.Y) < 1)
+                if (kv.Key.StartsWith("P.", System.StringComparison.Ordinal) && !InModemBox(kv.Key) && System.Math.Abs(kv.Value.X - q.X) < 1 && System.Math.Abs(kv.Value.Y - q.Y) < 1)
                     return true;
             }
             return false;

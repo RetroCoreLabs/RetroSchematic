@@ -827,7 +827,7 @@ against a sequence of clock edges: `-tty table` starts every row from a fresh st
 never shows. A check needs Logisim's test-vector run (`-w`) with sequential rows, or a clock
 part and `-tty` halt; not started.
 
-## B29 - KiCad export: references with a block path fail KiCad's annotation check (opened 2026-11-29)
+## B29 - KiCad export: references with a block path fail KiCad's annotation check (fixed 2026-11-29)
 
 **What happens.** `kicad-cli sch export netlist` (9.0.7) on the exported schematic warns
 "schematic has annotation errors" for 2A50 and 3207. The references are the sheet's own
@@ -836,8 +836,14 @@ number. The netlist KiCad makes from the schematic still has exactly the same pa
 pins as the exported .net (checked on both cards). KiCad also writes a / in a net name as
 {slash} in its own netlist.
 
-**What a fix needs.** The owner's choice: keep the ND references (the warning stays), or
-renumber for KiCad (U1, U2 ... with the ND reference kept in a field). Not changed.
+**Fix (owner's choice, 2026-11-29).** The parts are numbered for KiCad: chips U1, U2 ...,
+connectors J1 ..., passive parts by kind (R, RN, C, D, JP, SW), in part order
+(`KiCadExport.References`). The sheet's own reference is kept in the field `ND reference`,
+shown on the drawing under KiCad's reference and written in the .net file too. Tests:
+`ExportTests.KiCad_ReadsTheSchematic_WithNoAnnotationWarning_AndGivesTheSameNetlist` (category
+`KiCadTools`, runs kicad-cli 9.0: no annotation warning on 2A50 and 3207, and KiCad's netlist
+has exactly the parts, signals and pins of the exported one; KiCad's own one-pin nets for
+unconnected pins are left out), `ExportTests.KiCadReferences_ArePrefixAndNumber_ByKind`.
 
 ## B32 - Buffers that are not open-collector have no ND symbol (opened 2026-11-29)
 

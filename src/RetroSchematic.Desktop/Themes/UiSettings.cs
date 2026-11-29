@@ -78,6 +78,12 @@ namespace RetroSchematic.Desktop.Themes
         public bool PlanePortsFacePartners { get; set; } = true;
 
         /// <summary>
+        /// Draw the block ports that carry only supply lines (GND, +5V, H) on instance boxes and
+        /// on the whole-card plane (true, the default); false hides them in the drawing only.
+        /// </summary>
+        public bool ShowSupplyPorts { get; set; } = true;
+
+        /// <summary>
         /// Default: a traced signal pulses.
         /// </summary>
         public bool TracePulse { get; set; } = true;

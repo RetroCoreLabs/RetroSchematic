@@ -97,34 +97,79 @@ namespace RetroSchematic.Render
                 List<int> pins = used[reference];
                 pins.Sort();
                 ConnectorInfo? type = TypeOf(netlist, reference, options);
-                ConnectorPlan plan = new() { Ref = reference, Title = ConnectorPins.Name(reference, netlist.Sheet.Bus), TypeTitle = type?.Title, Use = UseOf(netlist, reference) };
-                double numberWidth = 0, nameWidth = 0, otherWidth = 0;
+                ConnectorUse? use = UseOf(netlist, reference);
+                // the boxes of their own (connectors[].boxes) take the pins they name, in the
+                // order written; the connector's own box keeps the rest
+                List<ConnectorBox>? boxes = use?.Boxes;
+                int count = boxes == null ? 0 : boxes.Count;
+                List<int>[] taken = new List<int>[count];
+                List<int> rest = new();
+                List<(int First, int Last)>[] ranges = new List<(int First, int Last)>[count];
+                for (int b = 0; b < count; b++)
+                {
+                    taken[b] = new List<int>();
+                    // a box whose pins cannot be read takes none; the sheet check names it
+                    if (ConnectorBox.TryParseRanges(boxes![b].Pins, out ranges[b]) != null)
+                        ranges[b].Clear();
+                }
                 for (int i = 0; i < pins.Count; i++)
                 {
-                    string at = reference + "." + ConnectorPins.PinText(pins[i]);
-                    Net net = netByPin[at];
-                    ConnectorRow row = new()
+                    int into = -1;
+                    for (int b = 0; b < count && into < 0; b++)
                     {
-                        Number = ConnectorPins.Letter(reference) == null ? ConnectorPins.PinText(pins[i]) : ConnectorPins.Show(reference, pins[i], netlist.Sheet.Bus),
-                        Net = net,
-                        Other = CatalogueName(reference, pins[i], net, type, options),
-                    };
-                    plan.Rows.Add(row);
-                    plan.Numbers.Add(pins[i]);
-                    numberWidth = Math.Max(numberWidth, TextWidth(row.Number, "", PinFont));
-                    nameWidth = Math.Max(nameWidth, NameWidth(net, options.NameStyle) * PinFont / SignalFont);
-                    if (row.Other != null)
-                        otherWidth = Math.Max(otherWidth, TextWidth(OtherText(row.Other), "", PinFont));
+                        if (ConnectorBox.Holds(ranges[b], pins[i]))
+                            into = b;
+                    }
+                    if (into < 0)
+                        rest.Add(pins[i]);
+                    else
+                        taken[into].Add(pins[i]);
                 }
-                plan.NameX = Snap(numberWidth + 10);
-                plan.OtherX = plan.NameX + nameWidth + 8;
-                double width = plan.OtherX + otherWidth + 6;
-                width = Math.Max(width, TextWidth(plan.Title, "", LabelFont) + 10);
-                plan.Width = Snap(width + 6);
-                plan.Height = Snap(HeaderHeight + 8 + (pins.Count * PinPitch) + 6);
-                plans.Add(plan);
+                string name = ConnectorPins.Name(reference, netlist.Sheet.Bus);
+                if (rest.Count > 0)
+                    plans.Add(MeasureBox(netlist, netByPin, options, reference, reference, name, type, use, null, rest));
+                for (int b = 0; b < count; b++)
+                {
+                    if (taken[b].Count == 0)
+                        continue;
+                    ConnectorBox box = boxes![b];
+                    plans.Add(MeasureBox(netlist, netByPin, options, reference, ConnectorBox.KeyOf(reference, box.Name), box.Title ?? name + " " + box.Name, type, use, box, taken[b]));
+                }
             }
             return plans;
+        }
+
+        // one box: the pins it holds, in pin order, each a row with its number, signal and the
+        // catalogue's name
+        private static ConnectorPlan MeasureBox(Netlist netlist, Dictionary<string, Net> netByPin, LayoutOptions options, string reference, string key, string title,
+            ConnectorInfo? type, ConnectorUse? use, ConnectorBox? box, List<int> pins)
+        {
+            ConnectorPlan plan = new() { Ref = reference, Key = key, Title = title, TypeTitle = type?.Title, Use = use, Box = box };
+            double numberWidth = 0, nameWidth = 0, otherWidth = 0;
+            for (int i = 0; i < pins.Count; i++)
+            {
+                string at = reference + "." + ConnectorPins.PinText(pins[i]);
+                Net net = netByPin[at];
+                ConnectorRow row = new()
+                {
+                    Number = ConnectorPins.Letter(reference) == null ? ConnectorPins.PinText(pins[i]) : ConnectorPins.Show(reference, pins[i], netlist.Sheet.Bus),
+                    Net = net,
+                    Other = CatalogueName(reference, pins[i], net, type, options),
+                };
+                plan.Rows.Add(row);
+                plan.Numbers.Add(pins[i]);
+                numberWidth = Math.Max(numberWidth, TextWidth(row.Number, "", PinFont));
+                nameWidth = Math.Max(nameWidth, NameWidth(net, options.NameStyle) * PinFont / SignalFont);
+                if (row.Other != null)
+                    otherWidth = Math.Max(otherWidth, TextWidth(OtherText(row.Other), "", PinFont));
+            }
+            plan.NameX = Snap(numberWidth + 10);
+            plan.OtherX = plan.NameX + nameWidth + 8;
+            double width = plan.OtherX + otherWidth + 6;
+            width = Math.Max(width, TextWidth(plan.Title, "", LabelFont) + 10);
+            plan.Width = Snap(width + 6);
+            plan.Height = Snap(HeaderHeight + 8 + (pins.Count * PinPitch) + 6);
+            return plan;
         }
 
         /// <summary>
@@ -173,24 +218,24 @@ namespace RetroSchematic.Render
             for (int c = 0; c < connectors.Count; c++)
             {
                 ConnectorPlan plan = connectors[c];
-                string? stored = plan.Use?.PinSide;
+                string? stored = plan.StoredPinSide;
                 // a box placed by hand may have its pins on its top or bottom edge: a row of
                 // columns, the wires leaving up or down (an automatic box keeps them on a side)
-                if (plan.Use?.Position != null && (stored == "top" || stored == "bottom"))
+                if (plan.Position != null && (stored == "top" || stored == "bottom"))
                 {
                     plan.PinSide = stored == "top" ? -2 : 2;
-                    plan.Left = MeanOf(plan, pinX, middle) < middle;
+                    plan.Left = plan.FixedSide != 0 ? plan.FixedSide < 0 : MeanOf(plan, pinX, middle) < middle;
                     anyLeft |= plan.Left;
                     EdgeShape(plan, style);
                     continue;
                 }
                 // the side is chosen from the chips even for a box moved by hand, so moving the box
                 // never changes the room on the left and so never moves the chips
-                plan.Left = MeanOf(plan, pinX, middle) < middle;
+                plan.Left = plan.FixedSide != 0 ? plan.FixedSide < 0 : MeanOf(plan, pinX, middle) < middle;
                 anyLeft |= plan.Left;
-                if (plan.Use?.Position != null)
+                if (plan.Position != null)
                 {
-                    double centre = FromMm(plan.Use.Position.X) + shift + (plan.Width / 2);
+                    double centre = FromMm(plan.Position.X) + shift + (plan.Width / 2);
                     plan.PinSide = stored == "left" ? -1 : stored == "right" ? 1 : (centre < middle ? 1 : -1);
                     continue;
                 }
@@ -305,7 +350,8 @@ namespace RetroSchematic.Render
             for (int i = 0; i < plans.Length; i++)
             {
                 PartPlan chip = plans[i];
-                if (chip.Mirrored || PassiveParts.IsPassive(chip.Part.Type) || chip.Part.Position != null)
+                // a hand choice (parts[].turned, true or false) wins over this one
+                if (chip.Mirrored || chip.Part.Turned != null || PassiveParts.IsPassive(chip.Part.Type) || chip.Part.Position != null)
                     continue;
                 int side = 0;
                 bool mixed = false, awayAll = true;
@@ -329,8 +375,8 @@ namespace RetroSchematic.Render
                             continue;
                         }
                         // the box's middle: at its stored place, or left of the chips or right of them
-                        bool boxLeft = box.Use?.Position != null
-                            ? FromMm(box.Use.Position.X) + shift + (box.Width / 2) < centre
+                        bool boxLeft = box.Position != null
+                            ? FromMm(box.Position.X) + shift + (box.Width / 2) < centre
                             : box.Left;
                         if ((boxLeft ? -1 : 1) == p.Side)
                             awayAll = false;
@@ -421,10 +467,10 @@ namespace RetroSchematic.Render
             for (int c = 0; c < connectors.Count; c++)
             {
                 ConnectorPlan plan = connectors[c];
-                if (plan.Use?.Position != null)
+                if (plan.Position != null)
                 {
-                    plan.X = Snap(FromMm(plan.Use.Position.X) + shift);
-                    plan.Y = Snap(FromMm(plan.Use.Position.Y));
+                    plan.X = Snap(FromMm(plan.Position.X) + shift);
+                    plan.Y = Snap(FromMm(plan.Position.Y));
                     continue;
                 }
                 double wanted = MeanOf(plan, pinY, top + (plan.Height / 2)) - (plan.Height / 2);
@@ -599,7 +645,7 @@ namespace RetroSchematic.Render
         /// </summary>
         private static void DrawConnector(SchematicDrawing d, ConnectorPlan plan, LayoutOptions options)
         {
-            string owner = "conn:" + plan.Ref;
+            string owner = "conn:" + plan.Key;
             d.Items.Add(new DrawItem { Kind = DrawKind.GroupStart, Owner = owner });
             d.Items.Add(new DrawItem
             {
@@ -618,7 +664,7 @@ namespace RetroSchematic.Render
             if (plan.PinSide == -2 || plan.PinSide == 2)
             {
                 DrawEdgePins(d, plan, options);
-                d.ConnectorFrames[plan.Ref] = new PartFrame(plan.X, plan.Y, plan.Width, plan.Height);
+                d.ConnectorFrames[plan.Key] = new PartFrame(plan.X, plan.Y, plan.Width, plan.Height);
                 d.Items.Add(new DrawItem { Kind = DrawKind.GroupEnd, Owner = owner });
                 return;
             }
@@ -640,7 +686,7 @@ namespace RetroSchematic.Render
                     Text(d, DrawRole.Note, Confidence.Read, "pin:" + p.At, right ? edge - plan.OtherX : edge + plan.OtherX, baseLine, OtherText(row.Other), PinFont, anchor);
                 PinDot(d, p.At, p.X, p.Y);
             }
-            d.ConnectorFrames[plan.Ref] = new PartFrame(plan.X, plan.Y, plan.Width, plan.Height);
+            d.ConnectorFrames[plan.Key] = new PartFrame(plan.X, plan.Y, plan.Width, plan.Height);
             d.Items.Add(new DrawItem { Kind = DrawKind.GroupEnd, Owner = owner });
         }
 
@@ -673,7 +719,12 @@ namespace RetroSchematic.Render
         /// </summary>
         private sealed class ConnectorPlan
         {
+            // the connector (pin references start with it)
             public string Ref = "";
+            // the box's name in owners and frames: the connector, or P#modem for a box of its own
+            public string Key = "";
+            // the box of its own this plan draws, or null for the connector's own box
+            public ConnectorBox? Box;
             public string Title = "";
             public string? TypeTitle;
             public List<PinPlan> Pins = new();
@@ -686,6 +737,15 @@ namespace RetroSchematic.Render
             // -1 pins on the left, 1 on the right, -2 on the top edge, 2 on the bottom edge
             public int PinSide = -1;
             public double X, Y, Width, Height, NameX, OtherX;
+
+            // where the box was put by hand: a box of its own keeps its own place
+            public Point? Position => Box != null ? Box.Position : Use?.Position;
+
+            // the pin side stored for the box, or null
+            public string? StoredPinSide => Box != null ? Box.PinSide : Use?.PinSide;
+
+            // the side of the chips the sheet asks for: -1 left, 1 right, 0 chosen from the chips
+            public int FixedSide => Box?.Side == "left" ? -1 : Box?.Side == "right" ? 1 : 0;
         }
 
         /// <summary>

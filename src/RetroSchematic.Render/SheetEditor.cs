@@ -303,6 +303,68 @@ namespace RetroSchematic.Render
         }
 
         /// <summary>
+        /// Turns a chip round by hand, or gives the choice back to the layout (the part's
+        /// <c>turned</c> field, docs/FORMAT.md): true draws it mirrored left to right, false never
+        /// turns it, null lets the layout decide (it turns a chip whose line pins face away from
+        /// their connector box). The hand choice wins over the layout's. It is kept in the layout
+        /// shown, like a chip's position; fixed wires and label places on its pins follow it. One
+        /// undo step.
+        /// </summary>
+        /// <param name="reference">
+        /// The chip on the level shown, such as 17A.
+        /// </param>
+        /// <param name="turned">
+        /// True, false or null as above.
+        /// </param>
+        /// <returns>
+        /// True when the chip is drawn turned round after the change.
+        /// </returns>
+        /// <exception cref="SheetEditException">
+        /// Read-only, no such part, or a passive part (only chips are turned).
+        /// </exception>
+        public bool TurnPart(string reference, bool? turned)
+        {
+            CheckWritable();
+            Part part = FindPart(reference) ?? throw new SheetEditException($"There is no part {reference} on the sheet.");
+            if (PassiveParts.IsPassive(part.Type))
+                throw new SheetEditException($"{reference} is a {part.Type}; only chips are turned round.");
+            LayoutOptions options = LayoutFor(reference);
+            if (part.Turned == turned)
+                return IsDrawnTurned(reference, options);
+            SchematicDrawing? before = DrawingForWires(options);
+            Snapshot();
+            part.Turned = turned;
+            FollowWires(before, options);
+            Done();
+            return IsDrawnTurned(reference, options);
+        }
+
+        /// <summary>
+        /// True when a chip on the level shown is drawn turned round, by hand or by the layout.
+        /// </summary>
+        /// <param name="reference">
+        /// The chip, such as 17A.
+        /// </param>
+        /// <returns>
+        /// True when turned.
+        /// </returns>
+        /// <exception cref="SheetEditException">
+        /// No such part.
+        /// </exception>
+        public bool IsTurned(string reference)
+        {
+            if (FindPart(reference) == null)
+                throw new SheetEditException($"There is no part {reference} on the sheet.");
+            return IsDrawnTurned(reference, LayoutFor(reference));
+        }
+
+        private bool IsDrawnTurned(string reference, LayoutOptions options)
+        {
+            SchematicDrawing d = SheetLayout.Build(Netlist, SymbolStyle.NorskData, options);
+            return d.Turned.Contains(reference);
+        }
+
+        /// <summary>
         /// Moves one gate of a chip to a place of its own, away from the chip's frame (the gate's
         /// <c>place</c>), or back into the frame. Only the drawing changes; fixed wires and label
         /// places on the gate's pins follow it. One undo step.
@@ -450,7 +512,8 @@ namespace RetroSchematic.Render
         /// has none. Optionally sets which side of the box its pins are on.
         /// </summary>
         /// <param name="reference">
-        /// The connector as pin references name it, such as P.
+        /// The connector as pin references name it, such as P, or a box of its own of that
+        /// connector (<c>P#modem</c>, see <see cref="ConnectorBox"/>).
         /// </param>
         /// <param name="xMm">
         /// New left edge in millimetres.
@@ -464,23 +527,38 @@ namespace RetroSchematic.Render
         public void MoveConnector(string reference, double xMm, double yMm, string? pinSide = null)
         {
             CheckWritable();
-            if (!ConnectorPins.IsConnector(reference))
+            string connector = ConnectorBox.ConnectorOf(reference);
+            string? boxName = ConnectorBox.BoxOf(reference);
+            if (!ConnectorPins.IsConnector(connector))
                 throw new SheetEditException($"{reference} is not a connector (P, F, P.A ...).");
             if (pinSide != null && pinSide != "left" && pinSide != "right" && pinSide != "top" && pinSide != "bottom")
                 throw new SheetEditException("The pin side is left, right, top or bottom.");
             LayoutOptions options = LayoutForPage();
             SchematicDrawing? before = DrawingForWires(options);
+            ConnectorBox? box = boxName == null ? null : FindConnectorBox(connector, boxName);
+            if (boxName != null && box == null)
+                throw new SheetEditException($"Connector {connector} has no box named {boxName}.");
             Snapshot();
+            if (box != null)
+            {
+                // a box of its own keeps its own place
+                box.Position = new Point { X = xMm, Y = yMm };
+                if (pinSide != null)
+                    box.PinSide = pinSide;
+                FollowWires(before, options);
+                Done();
+                return;
+            }
             Netlist.Connectors ??= new List<ConnectorUse>();
             ConnectorUse? use = null;
             for (int i = 0; i < Netlist.Connectors.Count && use == null; i++)
             {
-                if (Netlist.Connectors[i].Ref == reference)
+                if (Netlist.Connectors[i].Ref == connector)
                     use = Netlist.Connectors[i];
             }
             if (use == null)
             {
-                use = new ConnectorUse { Ref = reference };
+                use = new ConnectorUse { Ref = connector };
                 Netlist.Connectors.Add(use);
             }
             use.Position = new Point { X = xMm, Y = yMm };
@@ -488,6 +566,34 @@ namespace RetroSchematic.Render
                 use.PinSide = pinSide;
             FollowWires(before, options);
             Done();
+        }
+
+        /// <summary>
+        /// A box of its own of a connector on the level shown (<c>connectors[].boxes</c>), or null.
+        /// </summary>
+        /// <param name="connector">
+        /// The connector, such as P.
+        /// </param>
+        /// <param name="name">
+        /// The box's name.
+        /// </param>
+        /// <returns>
+        /// The box, or null.
+        /// </returns>
+        public ConnectorBox? FindConnectorBox(string connector, string name)
+        {
+            for (int i = 0; Netlist.Connectors != null && i < Netlist.Connectors.Count; i++)
+            {
+                ConnectorUse use = Netlist.Connectors[i];
+                if (use.Ref != connector || use.Boxes == null)
+                    continue;
+                for (int b = 0; b < use.Boxes.Count; b++)
+                {
+                    if (use.Boxes[b].Name == name)
+                        return use.Boxes[b];
+                }
+            }
+            return null;
         }
 
         /// <summary>

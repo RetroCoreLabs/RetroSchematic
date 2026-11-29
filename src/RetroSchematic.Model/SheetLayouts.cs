@@ -67,7 +67,7 @@ namespace RetroSchematic.Model
         /// True when it has nothing but a name and a note.
         /// </returns>
         public static bool IsEmpty(NamedLayout layout)
-            => layout.Parts == null && layout.Gates == null && layout.Instances == null && layout.Connectors == null
+            => layout.Parts == null && layout.Turns == null && layout.Gates == null && layout.Instances == null && layout.Connectors == null
                 && layout.Ports == null && layout.Layout == null && layout.Blocks == null;
 
         /// <summary>
@@ -89,12 +89,20 @@ namespace RetroSchematic.Model
         {
             NamedLayout l = new() { Name = name, Note = note };
             l.Parts = PartsOf(root.Parts);
+            l.Turns = TurnsOf(root.Parts);
             l.Gates = GatesOf(root.Gates);
             l.Instances = InstancesOf(root.Instances);
             List<ConnectorPlace> connectors = new();
             for (int i = 0; root.Connectors != null && i < root.Connectors.Count; i++)
             {
                 ConnectorUse c = root.Connectors[i];
+                // a box of its own is stored under its key (P#modem)
+                for (int b = 0; c.Boxes != null && b < c.Boxes.Count; b++)
+                {
+                    ConnectorBox box = c.Boxes[b];
+                    if (box.Position != null || box.PinSide != null)
+                        connectors.Add(new ConnectorPlace { Ref = ConnectorBox.KeyOf(c.Ref, box.Name), Position = box.Position == null ? null : new Point { X = box.Position.X, Y = box.Position.Y }, PinSide = box.PinSide });
+                }
                 if (c.Position == null && c.PinSide == null)
                     continue;
                 connectors.Add(new ConnectorPlace { Ref = c.Ref, Position = c.Position == null ? null : new Point { X = c.Position.X, Y = c.Position.Y }, PinSide = c.PinSide });
@@ -115,17 +123,48 @@ namespace RetroSchematic.Model
                 {
                     Block = block.Name,
                     Parts = PartsOf(block.Parts),
+                    Turns = TurnsOf(block.Parts),
                     Gates = GatesOf(block.Gates),
                     Instances = InstancesOf(block.Instances),
                     Layout = block.Layout == null ? null : NetlistReader.Clone(block.Layout),
                 };
-                if (inside.Parts != null || inside.Gates != null || inside.Instances != null || inside.Layout != null)
+                if (inside.Parts != null || inside.Turns != null || inside.Gates != null || inside.Instances != null || inside.Layout != null)
                     blocks.Add(inside);
             }
             l.Ports = ports.Count == 0 ? null : ports;
             l.Blocks = blocks.Count == 0 ? null : blocks;
             l.Layout = root.Layout == null ? null : NetlistReader.Clone(root.Layout);
             return l;
+        }
+
+        /// <summary>
+        /// The box of its own a key names (<c>P#modem</c>), or null.
+        /// </summary>
+        /// <param name="root">
+        /// The whole sheet.
+        /// </param>
+        /// <param name="key">
+        /// The box key.
+        /// </param>
+        /// <returns>
+        /// The box, or null.
+        /// </returns>
+        public static ConnectorBox? FindBox(Netlist root, string key)
+        {
+            string connector = ConnectorBox.ConnectorOf(key);
+            string? name = ConnectorBox.BoxOf(key);
+            for (int i = 0; name != null && root.Connectors != null && i < root.Connectors.Count; i++)
+            {
+                ConnectorUse use = root.Connectors[i];
+                if (use.Ref != connector || use.Boxes == null)
+                    continue;
+                for (int b = 0; b < use.Boxes.Count; b++)
+                {
+                    if (use.Boxes[b].Name == name)
+                        return use.Boxes[b];
+                }
+            }
+            return null;
         }
 
         /// <summary>
@@ -142,16 +181,34 @@ namespace RetroSchematic.Model
         public static void Apply(Netlist root, NamedLayout layout)
         {
             ApplyParts(root.Parts, layout.Parts);
+            ApplyTurns(root.Parts, layout.Turns);
             ApplyGates(root.Gates, layout.Gates);
             ApplyInstances(root.Instances, layout.Instances);
             for (int i = 0; root.Connectors != null && i < root.Connectors.Count; i++)
             {
                 root.Connectors[i].Position = null;
                 root.Connectors[i].PinSide = null;
+                for (int b = 0; root.Connectors[i].Boxes != null && b < root.Connectors[i].Boxes!.Count; b++)
+                {
+                    root.Connectors[i].Boxes![b].Position = null;
+                    root.Connectors[i].Boxes![b].PinSide = null;
+                }
             }
             for (int i = 0; layout.Connectors != null && i < layout.Connectors.Count; i++)
             {
                 ConnectorPlace c = layout.Connectors[i];
+                // a box of its own (P#modem): its place goes into the box; a box that is not in
+                // the sheet is not used (Stale lists it)
+                if (ConnectorBox.BoxOf(c.Ref) != null)
+                {
+                    ConnectorBox? box = FindBox(root, c.Ref);
+                    if (box != null)
+                    {
+                        box.Position = c.Position == null ? null : new Point { X = c.Position.X, Y = c.Position.Y };
+                        box.PinSide = c.PinSide;
+                    }
+                    continue;
+                }
                 root.Connectors ??= new List<ConnectorUse>();
                 ConnectorUse? use = null;
                 for (int k = 0; k < root.Connectors.Count && use == null; k++)
@@ -192,6 +249,7 @@ namespace RetroSchematic.Model
                         inside = layout.Blocks[k];
                 }
                 ApplyParts(block.Parts, inside?.Parts);
+                ApplyTurns(block.Parts, inside?.Turns);
                 ApplyGates(block.Gates, inside?.Gates);
                 ApplyInstances(block.Instances, inside?.Instances);
                 block.Layout = inside?.Layout == null ? null : NetlistReader.Clone(inside.Layout);
@@ -339,6 +397,7 @@ namespace RetroSchematic.Model
         public static void KeepUnused(Netlist was, NamedLayout old, NamedLayout fresh)
         {
             fresh.Parts = KeepParts(was.Parts, old.Parts, fresh.Parts);
+            fresh.Turns = KeepTurns(was.Parts, old.Turns, fresh.Turns);
             fresh.Gates = KeepGates(was.Gates, old.Gates, fresh.Gates);
             fresh.Instances = KeepInstances(was.Instances, old.Instances, fresh.Instances);
             for (int k = 0; old.Ports != null && k < old.Ports.Count; k++)
@@ -377,9 +436,10 @@ namespace RetroSchematic.Model
                 }
                 BlockLayout target = now ?? new BlockLayout { Block = inside.Block };
                 target.Parts = KeepParts(b.Parts, inside.Parts, target.Parts);
+                target.Turns = KeepTurns(b.Parts, inside.Turns, target.Turns);
                 target.Gates = KeepGates(b.Gates, inside.Gates, target.Gates);
                 target.Instances = KeepInstances(b.Instances, inside.Instances, target.Instances);
-                if (now == null && (target.Parts != null || target.Gates != null || target.Instances != null))
+                if (now == null && (target.Parts != null || target.Turns != null || target.Gates != null || target.Instances != null))
                 {
                     fresh.Blocks ??= new List<BlockLayout>();
                     fresh.Blocks.Add(target);
@@ -413,11 +473,18 @@ namespace RetroSchematic.Model
                 NamedLayout l = root.Layouts[i];
                 string where = "layout \"" + l.Name + "\"";
                 StaleLevel(lines, where, root.Parts, root.Gates, root.Instances, l.Parts, l.Gates, l.Instances);
+                StaleTurns(lines, where, root.Parts, l.Turns);
                 StaleDrawing(lines, where, root.Nets, l.Layout);
                 for (int k = 0; l.Layout?.Blocks != null && k < l.Layout.Blocks.Count; k++)
                 {
                     if (FindBlock(root, l.Layout.Blocks[k].Block) == null)
                         lines.Add(where + " places the frame of block " + l.Layout.Blocks[k].Block + ", which is not in the sheet");
+                }
+                for (int k = 0; l.Connectors != null && k < l.Connectors.Count; k++)
+                {
+                    string key = l.Connectors[k].Ref;
+                    if (ConnectorBox.BoxOf(key) != null && FindBox(root, key) == null)
+                        lines.Add(where + " places connector box " + key + ", which is not in the sheet");
                 }
                 for (int p = 0; l.Ports != null && p < l.Ports.Count; p++)
                 {
@@ -438,6 +505,7 @@ namespace RetroSchematic.Model
                         continue;
                     }
                     StaleLevel(lines, where + ", block " + b.Name, b.Parts, b.Gates, b.Instances, inside.Parts, inside.Gates, inside.Instances);
+                    StaleTurns(lines, where + ", block " + b.Name, b.Parts, inside.Turns);
                     StaleDrawing(lines, where + ", block " + b.Name, b.Nets, inside.Layout);
                 }
             }
@@ -482,12 +550,13 @@ namespace RetroSchematic.Model
                 }
                 string where = "layout \"" + l.Name + "\"";
                 Unique(where, "part", l.Parts, null, null);
+                UniqueTurns(where, l.Turns);
                 Unique(where, "gate", null, l.Gates, null);
                 Unique(where, "instance", null, null, l.Instances);
                 HashSet<string> seen = new(StringComparer.Ordinal);
                 for (int k = 0; l.Connectors != null && k < l.Connectors.Count; k++)
                 {
-                    if (!ConnectorPins.IsConnector(l.Connectors[k].Ref))
+                    if (!ConnectorPins.IsConnector(ConnectorBox.ConnectorOf(l.Connectors[k].Ref)))
                         throw new NetlistException(where + ": " + l.Connectors[k].Ref + " is not a connector.");
                     if (!seen.Add(l.Connectors[k].Ref))
                         throw new NetlistException(where + " places connector " + l.Connectors[k].Ref + " twice.");
@@ -556,6 +625,30 @@ namespace RetroSchematic.Model
                     list.Add(new PartPlace { Ref = parts[i].Ref, X = parts[i].Position!.X, Y = parts[i].Position!.Y });
             }
             return list.Count == 0 ? null : list;
+        }
+
+        private static List<PartTurn>? TurnsOf(List<Part> parts)
+        {
+            List<PartTurn> list = new();
+            for (int i = 0; i < parts.Count; i++)
+            {
+                if (parts[i].Turned != null)
+                    list.Add(new PartTurn { Ref = parts[i].Ref, Turned = parts[i].Turned!.Value });
+            }
+            return list.Count == 0 ? null : list;
+        }
+
+        private static void ApplyTurns(List<Part> parts, List<PartTurn>? turns)
+        {
+            for (int i = 0; i < parts.Count; i++)
+            {
+                parts[i].Turned = null;
+                for (int k = 0; turns != null && k < turns.Count; k++)
+                {
+                    if (turns[k].Ref == parts[i].Ref)
+                        parts[i].Turned = turns[k].Turned;
+                }
+            }
         }
 
         private static List<GatePlace>? GatesOf(List<Gate> gates)
@@ -764,6 +857,49 @@ namespace RetroSchematic.Model
                 if (!names.Contains(instancePlaces[k].Name))
                     lines.Add(where + " places instance " + instancePlaces[k].Name + ", which is not in the sheet");
             }
+        }
+
+        // a turn for a part not in the sheet: kept and not used
+        private static void StaleTurns(List<string> lines, string where, List<Part> parts, List<PartTurn>? turns)
+        {
+            for (int k = 0; turns != null && k < turns.Count; k++)
+            {
+                bool found = false;
+                for (int i = 0; i < parts.Count && !found; i++)
+                    found = parts[i].Ref == turns[k].Ref;
+                if (!found)
+                    lines.Add(where + " turns part " + turns[k].Ref + ", which is not in the sheet");
+            }
+        }
+
+        // a part turned twice in one layout is refused
+        private static void UniqueTurns(string where, List<PartTurn>? turns)
+        {
+            HashSet<string> seen = new(StringComparer.Ordinal);
+            for (int k = 0; turns != null && k < turns.Count; k++)
+            {
+                if (!seen.Add(turns[k].Ref))
+                    throw new NetlistException(where + " turns part " + turns[k].Ref + " twice.");
+            }
+        }
+
+        // the turns of the old layout for parts not in the sheet even then; a turn the new
+        // layout holds for the same part wins
+        private static List<PartTurn>? KeepTurns(List<Part> parts, List<PartTurn>? old, List<PartTurn>? fresh)
+        {
+            for (int k = 0; old != null && k < old.Count; k++)
+            {
+                bool found = false;
+                for (int i = 0; i < parts.Count && !found; i++)
+                    found = parts[i].Ref == old[k].Ref;
+                for (int i = 0; fresh != null && i < fresh.Count && !found; i++)
+                    found = fresh[i].Ref == old[k].Ref;
+                if (found)
+                    continue;
+                fresh ??= new List<PartTurn>();
+                fresh.Add(old[k]);
+            }
+            return fresh;
         }
 
         private static void Unique(string where, string what, List<PartPlace>? parts, List<GatePlace>? gates, List<InstancePlace>? instances)

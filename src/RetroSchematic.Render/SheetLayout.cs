@@ -70,6 +70,14 @@ namespace RetroSchematic.Render
         public bool PlanePortsFacePartners { get; set; } = true;
 
         /// <summary>
+        /// Draw the ports of a block that carry only supply lines (GND, +5V, H and other
+        /// supplies) on its instance box and on the whole-card plane (the default). Off leaves
+        /// those ports out of the drawing only: the block keeps them, and every connection stays
+        /// as it is in the sheet.
+        /// </summary>
+        public bool ShowSupplyPorts { get; set; } = true;
+
+        /// <summary>
         /// The factor every line width is drawn with (the "Line width" setting; 1 = normal).
         /// It changes only how thick lines are, never where anything goes.
         /// </summary>
@@ -219,7 +227,7 @@ namespace RetroSchematic.Render
         {
             // an instance's port ends take part in the drawing as pins of their signals; a copy
             // of the sheet carries them, so the sheet itself is never changed
-            netlist = WithPortEnds(netlist);
+            netlist = WithPortEnds(netlist, options.ShowSupplyPorts);
             // a card with pages: only the parts, connector boxes and instances of one drawn page;
             // the signals stay card-wide (docs/FORMAT.md, "Format version 3: pages")
             PageSet? pages = options.Pages;
@@ -246,7 +254,13 @@ namespace RetroSchematic.Render
             // 1. measure every chip
             PartPlan[] plans = new PartPlan[netlist.Parts.Count];
             for (int i = 0; i < plans.Length; i++)
+            {
                 plans[i] = Measure(netlist, netlist.Parts[i], style, options, netByPin);
+                // a chip turned round by hand (parts[].turned) is drawn turned whatever the
+                // layout would choose
+                if (netlist.Parts[i].Turned == true && !PassiveParts.IsPassive(netlist.Parts[i].Type))
+                    Mirror(plans[i]);
+            }
 
             // 2. place them; a connector box that goes left of the chips moves the board grid
             // right by its room (chips placed by hand stay where they are)
@@ -276,7 +290,7 @@ namespace RetroSchematic.Render
                 }
             }
             // instance boxes: at their position, or in a row below everything else
-            List<InstancePlan> boxes = PlaceInstances(netlist, plans, netByPin, bottom, options.NameStyle, shift, style);
+            List<InstancePlan> boxes = PlaceInstances(netlist, plans, netByPin, bottom, options.NameStyle, shift, style, options.ShowSupplyPorts);
             for (int i = 0; i < boxes.Count; i++)
             {
                 right = Math.Max(right, boxes[i].X + boxes[i].Width + boxes[i].RightReach);
@@ -1306,6 +1320,8 @@ namespace RetroSchematic.Render
             }
             DrawItem label = Text(d, DrawRole.PartLabel, part.Confidence, owner, typeX, plan.Y - 5, part.Type, LabelFont, TextAnchor.Start);
             label.Bold = true;
+            if (plan.Mirrored)
+                d.Turned.Add(part.Ref);
 
             for (int i = 0; i < plan.Gates.Count; i++)
             {

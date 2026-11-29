@@ -125,6 +125,10 @@
           "position": {
             "$ref": "#/$defs/point"
           },
+          "turned": {
+            "type": "boolean",
+            "description": "Turned round by hand (2026-11-29): true draws the chip mirrored left to right, false never turns it. Missing: the layout decides (it turns a chip whose line pins face away from their connector box). Only chips, not passive parts."
+          },
           "value": {
             "type": "string",
             "description": "passive part: the value as written on the drawing (1k, 470p)"
@@ -559,6 +563,57 @@
           "pinsPerRow": {
             "type": "integer",
             "minimum": 1
+          },
+          "boxes": {
+            "type": "array",
+            "description": "Boxes of their own for some of the connector's pins (2026-11-29): the drawing shows the pins a box names in that box; the rest stay in the connector's own box. Only the drawing changes.",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "name",
+                "pins"
+              ],
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9_-]+$",
+                  "description": "Unique within the connector. A stored place names the box as the connector, # and this name (P#modem)."
+                },
+                "pins": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "The pins the box holds: ranges and single pins, comma separated (81-95, or 81-85, 90; a17-a20 for row pins). No pin in two boxes."
+                },
+                "title": {
+                  "type": "string",
+                  "description": "The header text. Missing: the connector's name and the box's name."
+                },
+                "side": {
+                  "enum": [
+                    "left",
+                    "right"
+                  ],
+                  "description": "Which side of the chips an automatically placed box stands on. Missing: the side its chips are nearer to."
+                },
+                "position": {
+                  "$ref": "#/$defs/point",
+                  "description": "Top-left corner in millimetres, when the box was put there by hand."
+                },
+                "pinSide": {
+                  "enum": [
+                    "left",
+                    "right",
+                    "top",
+                    "bottom"
+                  ],
+                  "description": "As the connector's own pinSide."
+                },
+                "note": {
+                  "type": "string"
+                }
+              }
+            }
           }
         }
       }
@@ -1200,6 +1255,27 @@
             }
           }
         },
+        "turns": {
+          "type": "array",
+          "description": "Chips turned round by hand (parts[].turned) on the top level.",
+          "items": {
+            "type": "object",
+            "required": [
+              "ref",
+              "turned"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "ref": {
+                "type": "string",
+                "minLength": 1
+              },
+              "turned": {
+                "type": "boolean"
+              }
+            }
+          }
+        },
         "gates": {
           "type": "array",
           "description": "Gate places (gates[].position, which moves with its chip, and gates[].place) of the top level.",
@@ -1225,7 +1301,7 @@
         },
         "connectors": {
           "type": "array",
-          "description": "Connector boxes placed by hand (connectors[].position, pinSide).",
+          "description": "Connector boxes placed by hand (connectors[].position, pinSide); a box of its own is named P#modem (connectors[].boxes).",
           "items": {
             "type": "object",
             "required": [

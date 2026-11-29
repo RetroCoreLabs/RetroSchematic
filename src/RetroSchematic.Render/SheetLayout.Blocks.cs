@@ -128,10 +128,14 @@ namespace RetroSchematic.Render
         /// <param name="netlist">
         /// The sheet.
         /// </param>
+        /// <param name="supplyPorts">
+        /// False leaves out the ports that carry only supply lines (<see cref="IsSupplyPort"/>):
+        /// they are not drawn, so they get no pin either.
+        /// </param>
         /// <returns>
         /// The sheet, or the copy.
         /// </returns>
-        private static Netlist WithPortEnds(Netlist netlist)
+        private static Netlist WithPortEnds(Netlist netlist, bool supplyPorts)
         {
             if (netlist.Instances == null || netlist.Instances.Count == 0)
                 return netlist;
@@ -146,6 +150,8 @@ namespace RetroSchematic.Render
                     BlockPort? port = FindPort(b, pc.Port);
                     if (port == null || port.Signals.Count != 1 || pc.Nets.Count != 1)
                         continue;
+                    if (!supplyPorts && IsSupplyPort(copy, inst, port))
+                        continue;
                     // a single port on any edge: left and right leave sideways, top and bottom
                     // leave up and down (PLAN section 7, done 2026-11-29)
                     Net? n = NetlistReader.FindNet(copy.Nets, pc.Nets[0]);
@@ -154,6 +160,54 @@ namespace RetroSchematic.Render
             }
             return copy;
         }
+
+        /// <summary>
+        /// True when a port of an instance carries only supply lines: every signal it is
+        /// connected to on the instance's level is a supply (<see cref="SupplyNets.IsSupply"/>,
+        /// or a signal marked as one). A port with no connection is not a supply port.
+        /// </summary>
+        /// <param name="netlist">
+        /// The level the instance is on.
+        /// </param>
+        /// <param name="inst">
+        /// The instance.
+        /// </param>
+        /// <param name="port">
+        /// One of its block's ports.
+        /// </param>
+        /// <returns>
+        /// True for a supply port.
+        /// </returns>
+        public static bool IsSupplyPort(Netlist netlist, BlockInstance inst, BlockPort port)
+        {
+            bool any = false;
+            for (int c = 0; inst.Connections != null && c < inst.Connections.Count; c++)
+            {
+                PortConnection pc = inst.Connections[c];
+                if (pc.Port != port.Name)
+                    continue;
+                for (int k = 0; k < pc.Nets.Count; k++)
+                {
+                    Net? n = NetlistReader.FindNet(netlist.Nets, pc.Nets[k]);
+                    if (n == null || !IsSupplyNet(n))
+                        return false;
+                    any = true;
+                }
+            }
+            return any;
+        }
+
+        /// <summary>
+        /// True for a supply line: marked as one in the sheet, or named as one
+        /// (<see cref="SupplyNets.IsSupply"/>).
+        /// </summary>
+        /// <param name="net">
+        /// The signal.
+        /// </param>
+        /// <returns>
+        /// True for a supply.
+        /// </returns>
+        public static bool IsSupplyNet(Net net) => net.Supply == true || SupplyNets.IsSupply(net.Name);
 
         private static BlockPort? FindPort(BlockDefinition b, string name)
         {
@@ -172,7 +226,7 @@ namespace RetroSchematic.Render
         /// connector box.
         /// </summary>
         private static List<InstancePlan> PlaceInstances(Netlist netlist, PartPlan[] parts, Dictionary<string, Net> netByPin, double bottom, SignalNameStyle style, double shift,
-            SymbolStyle symbols)
+            SymbolStyle symbols, bool supplyPorts)
         {
             List<InstancePlan> list = new();
             double rowX = Margin, rowY = bottom + PartGap;
@@ -182,7 +236,7 @@ namespace RetroSchematic.Render
                 BlockDefinition? b = Hierarchy.FindBlock(netlist, inst.Block);
                 if (b == null)
                     continue;
-                InstancePlan plan = Measure(inst, b, netlist, netByPin, style);
+                InstancePlan plan = Measure(inst, b, netlist, netByPin, style, supplyPorts);
                 if (inst.Position != null)
                 {
                     plan.X = Snap(Math.Max(FromMm(inst.Position.X) + shift, Margin + plan.LeftReach));
@@ -241,12 +295,18 @@ namespace RetroSchematic.Render
             return list;
         }
 
-        private static InstancePlan Measure(BlockInstance inst, BlockDefinition b, Netlist netlist, Dictionary<string, Net> netByPin, SignalNameStyle style)
+        private static InstancePlan Measure(BlockInstance inst, BlockDefinition b, Netlist netlist, Dictionary<string, Net> netByPin, SignalNameStyle style, bool supplyPorts)
         {
             InstancePlan plan = new() { Instance = inst, Block = b };
             List<BlockPort>[] bySide = { new(), new(), new(), new() };
             for (int i = 0; i < b.Ports.Count; i++)
+            {
+                // a supply port is left out of the drawing when supply ports are hidden; the
+                // block and the sheet keep it
+                if (!supplyPorts && IsSupplyPort(netlist, inst, b.Ports[i]))
+                    continue;
                 bySide[(int)SideOf(b.Ports[i])].Add(b.Ports[i]);
+            }
             for (int s = 0; s < 4; s++)
             {
                 List<BlockPort> ports = bySide[s];

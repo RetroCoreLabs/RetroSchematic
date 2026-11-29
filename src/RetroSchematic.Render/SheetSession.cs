@@ -322,6 +322,27 @@ namespace RetroSchematic.Render
         }
 
         /// <summary>
+        /// True when the ports that carry only supply lines are drawn on instance boxes and on
+        /// the whole-card plane (see <see cref="LayoutOptions.ShowSupplyPorts"/>).
+        /// </summary>
+        public bool ShowSupplyPorts => _options.ShowSupplyPorts;
+
+        /// <summary>
+        /// Shows or hides the supply ports in the drawing (see
+        /// <see cref="LayoutOptions.ShowSupplyPorts"/>). The sheet is not changed.
+        /// </summary>
+        /// <param name="show">
+        /// True to draw them.
+        /// </param>
+        public void SetShowSupplyPorts(bool show)
+        {
+            if (show == _options.ShowSupplyPorts)
+                return;
+            _options.ShowSupplyPorts = show;
+            Relayout();
+        }
+
+        /// <summary>
         /// Saves the sheet (see <see cref="SheetEditor.Save"/>) and remembers the file for the next save.
         /// </summary>
         /// <param name="path">
@@ -884,7 +905,7 @@ namespace RetroSchematic.Render
             if (sel.StartsWith("inst:", StringComparison.Ordinal))
                 return DescribeInstance(ed, sel.Substring(5));
             if (sel.StartsWith("conn:", StringComparison.Ordinal))
-                return DescribeConnector(ed, sel.Substring(5));
+                return DescribeConnector(ed, ConnectorBox.ConnectorOf(sel.Substring(5)));
             if (sel.StartsWith("port:", StringComparison.Ordinal))
             {
                 int colon = sel.IndexOf(':', 5);

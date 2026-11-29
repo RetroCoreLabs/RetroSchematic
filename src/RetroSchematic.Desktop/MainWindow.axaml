@@ -61,6 +61,12 @@
         <MenuItem Header="_Fix the picked signal's wire path" Click="OnFixWire" x:Name="FixWireItem" IsEnabled="False"
                   ToolTip.Tip="Keep this wire exactly where it is now; it is saved with the sheet"/>
         <MenuItem Header="Route the picked signal _automatically again" Click="OnFreeWire" x:Name="FreeWireItem" IsEnabled="False"/>
+        <MenuItem Header="_Turn the picked chip" x:Name="TurnChipItem" IsEnabled="False"
+                  ToolTip.Tip="Mirror the picked chip left to right by hand, or let the layout decide. Kept in the layout shown; only the drawing changes">
+          <MenuItem Header="Turned _round" Tag="on" Click="OnTurnChip"/>
+          <MenuItem Header="_Never turned" Tag="off" Click="OnTurnChip"/>
+          <MenuItem Header="The _layout decides" Tag="auto" Click="OnTurnChip"/>
+        </MenuItem>
         <MenuItem Header="Draw a _wire path by hand" Click="OnDrawWire" x:Name="DrawWireItem" IsEnabled="False"
                   ToolTip.Tip="Click a pin, then each corner, then a pin or the wire of the same signal; Esc stops. The path is kept with the sheet"/>
         <Separator/>
@@ -83,6 +89,8 @@
         <MenuItem Header="Show _pin numbers" x:Name="PinNumbersItem" Click="OnTogglePinNumbers" ToggleType="CheckBox" IsChecked="True"/>
         <MenuItem Header="Show _board positions" x:Name="BoardPositionsItem" Click="OnToggleBoardPositions" ToggleType="CheckBox" IsChecked="True"/>
         <MenuItem Header="Show port _arrows" x:Name="PortArrowsItem" Click="OnTogglePortArrows" ToggleType="CheckBox" IsChecked="True"/>
+        <MenuItem Header="Show _supply ports (GND, +5V, H)" x:Name="SupplyPortsItem" Click="OnToggleSupplyPorts" ToggleType="CheckBox" IsChecked="True"
+                  ToolTip.Tip="On: block ports that carry only supply lines are drawn. Off: they are left out of the drawing; the blocks keep them and every connection stays."/>
         <MenuItem Header="Show b_uses" x:Name="ShowBusesItem" Click="OnToggleShowBuses" ToggleType="CheckBox" IsChecked="True"
                   ToolTip.Tip="Off: buses are hidden and every member is drawn on its own. The sheet keeps its buses."/>
         <MenuItem Header="Show the _scan behind the drawing" x:Name="ScanBehindItem" Click="OnToggleScanBehind" ToggleType="CheckBox" IsEnabled="False"

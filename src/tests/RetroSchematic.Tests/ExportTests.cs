@@ -52,6 +52,19 @@ namespace RetroSchematic.Tests
 
             Dictionary<string, string> got = new(StringComparer.Ordinal);
             Dictionary<string, string> comps = new(StringComparer.Ordinal);
+            // KiCad's reference of each part (U1, J1, R1 ...) and the sheet's own, kept in the
+            // field "ND reference" (BUGS.md B29)
+            Dictionary<string, string> ndOf = new(StringComparer.Ordinal);
+            List<object> components = SExpr.Child(file, "components")!;
+            for (int i = 1; i < components.Count; i++)
+            {
+                List<object> comp = (List<object>)components[i];
+                string kicad = SExpr.Value(comp, "ref")!;
+                Assert.That(KiCadReference.IsMatch(kicad), Is.True, kicad + " is letters and a number");
+                Assert.That(ndOf.ContainsKey(kicad), Is.False, kicad + " is used once");
+                ndOf[kicad] = NdReference(comp);
+                comps[ndOf[kicad]] = SExpr.Value(comp, "value")!;
+            }
             List<object> nets = SExpr.Child(file, "nets")!;
             for (int i = 1; i < nets.Count; i++)
             {
@@ -61,14 +74,11 @@ namespace RetroSchematic.Tests
                 {
                     List<object> node = (List<object>)net[k];
                     if ((string)node[0] == "node")
-                        pins.Add(SExpr.Value(node, "ref") + "." + SExpr.Value(node, "pin"));
+                        pins.Add(ndOf[SExpr.Value(node, "ref")!] + "." + SExpr.Value(node, "pin"));
                 }
                 pins.Sort(StringComparer.Ordinal);
                 got[SExpr.Value(net, "name")!] = string.Join(" ", pins);
             }
-            List<object> components = SExpr.Child(file, "components")!;
-            for (int i = 1; i < components.Count; i++)
-                comps[SExpr.Value((List<object>)components[i], "ref")!] = SExpr.Value((List<object>)components[i], "value")!;
 
             Assert.That(got.Count, Is.EqualTo(want.Count));
             // a dictionary has no index: foreach over it, as the coding rules allow
@@ -79,6 +89,154 @@ namespace RetroSchematic.Tests
             }
             for (int i = 0; i < flat.Parts.Count; i++)
                 Assert.That(comps[flat.Parts[i].Ref], Is.EqualTo(flat.Parts[i].Type));
+        }
+
+        // a reference KiCad's annotation check takes: letters, then a number from 1
+        private static readonly System.Text.RegularExpressions.Regex KiCadReference = new("^[A-Z]+[1-9][0-9]*$");
+
+        // the value of the field "ND reference" of a netlist comp: (fields (field (name N) V))
+        private static string NdReference(List<object> comp)
+        {
+            List<object> fields = SExpr.Child(comp, "fields")!;
+            for (int i = 1; i < fields.Count; i++)
+            {
+                List<object> f = (List<object>)fields[i];
+                if (SExpr.Value(f, "name") == KiCadExport.NdField && f.Count > 2 && f[2] is string v)
+                    return v;
+            }
+            throw new AssertionException("no ND reference field in " + SExpr.Value(comp, "ref"));
+        }
+
+        [Test]
+        public void KiCadReferences_ArePrefixAndNumber_ByKind()
+        {
+            ExportDesign design = ExportDesign.Build(NetlistReader.ReadFile(Sheet2A50), new ChipCatalog(CatalogFolder));
+            Dictionary<string, string> refs = KiCadExport.References(design);
+            Assert.That(refs.Count, Is.EqualTo(design.Parts.Count));
+            Assert.That(refs["P"], Is.EqualTo("J1"), "the backplane connector");
+            int chips = 0, passives = 0;
+            for (int i = 0; i < design.Parts.Count; i++)
+            {
+                ExportPart p = design.Parts[i];
+                string r = refs[p.Ref];
+                Assert.That(KiCadReference.IsMatch(r), Is.True, r);
+                if (PassiveParts.KindOf(p.Type) == PassiveKind.Resistor)
+                {
+                    Assert.That(r, Does.StartWith("R").And.Not.StartWith("RN"), p.Ref);
+                    passives++;
+                }
+                else if (PassiveParts.KindOf(p.Type) == PassiveKind.Capacitor)
+                {
+                    Assert.That(r, Does.StartWith("C"), p.Ref);
+                    passives++;
+                }
+                else if (!p.IsConnector && !PassiveParts.IsPassive(p.Type))
+                {
+                    Assert.That(r, Does.StartWith("U"), p.Ref);
+                    chips++;
+                }
+            }
+            Assert.That(chips, Is.GreaterThan(30));
+            Assert.That(passives, Is.GreaterThan(0));
+            // the ND reference is shown on the drawing (not hidden) under the KiCad one
+            string sch = KiCadExport.Schematic(design, "test");
+            Assert.That(sch, Does.Contain("(property \"ND reference\" \"18-19E\""));
+            Assert.That(sch, Does.Contain("(reference \"" + refs["18-19E"] + "\")"));
+        }
+
+        // where the KiCad 9 installer puts kicad-cli, under Program Files (checked 2026-11-29)
+        private static readonly string KiCadCli = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles), "KiCad", "9.0", "bin", "kicad-cli.exe");
+
+        /// <summary>
+        /// KiCad 9 reads the exported schematic without an annotation warning (BUGS.md B29), and
+        /// the netlist it makes from that schematic has exactly the parts (KiCad reference, value,
+        /// ND reference field), signals and pins of the exported netlist. Skipped only when
+        /// kicad-cli is not installed.
+        /// </summary>
+        [TestCaseSource(nameof(Sheets))]
+        [Category("KiCadTools")]
+        public void KiCad_ReadsTheSchematic_WithNoAnnotationWarning_AndGivesTheSameNetlist(string sheet)
+        {
+            if (!File.Exists(KiCadCli))
+                Assert.Ignore("kicad-cli 9.0 is not installed at " + KiCadCli + ".");
+            ExportDesign design = ExportDesign.Build(NetlistReader.ReadFile(sheet), new ChipCatalog(CatalogFolder));
+            string dir = Path.Combine(Path.GetTempPath(), "retroschematic-kicad-" + Guid.NewGuid().ToString("N"));
+            Directory.CreateDirectory(dir);
+            try
+            {
+                string sch = Path.Combine(dir, "card.kicad_sch");
+                string back = Path.Combine(dir, "back.net");
+                File.WriteAllText(sch, KiCadExport.Schematic(design, "card"));
+                System.Diagnostics.ProcessStartInfo psi = new(KiCadCli)
+                {
+                    RedirectStandardOutput = true,
+                    RedirectStandardError = true,
+                    UseShellExecute = false,
+                    CreateNoWindow = true,
+                };
+                psi.ArgumentList.Add("sch");
+                psi.ArgumentList.Add("export");
+                psi.ArgumentList.Add("netlist");
+                psi.ArgumentList.Add("-o");
+                psi.ArgumentList.Add(back);
+                psi.ArgumentList.Add(sch);
+                using System.Diagnostics.Process proc = System.Diagnostics.Process.Start(psi)!;
+                System.Threading.Tasks.Task<string> err = proc.StandardError.ReadToEndAsync();
+                string output = proc.StandardOutput.ReadToEnd() + err.Result;
+                proc.WaitForExit();
+                Assert.That(proc.ExitCode, Is.EqualTo(0), output);
+                Assert.That(output, Does.Not.Contain("annotation"), "KiCad's annotation check: " + output);
+                Assert.That(Shape(SExpr.Parse(File.ReadAllText(back)), true), Is.EqualTo(Shape(SExpr.Parse(KiCadExport.Netlist(design)), false)));
+            }
+            finally
+            {
+                Directory.Delete(dir, true);
+            }
+        }
+
+        // a netlist as text to compare: every part (reference, value, ND reference) and every
+        // signal with its pins, each list sorted. KiCad writes a local label's net as /NAME and
+        // a / in a name as {slash}; that is taken back. A netlist net is (net (code) (name)
+        // (class) node ...)
+        private static string Shape(List<object> file, bool fromKiCad)
+        {
+            List<string> lines = new();
+            List<object> components = SExpr.Child(file, "components")!;
+            for (int i = 1; i < components.Count; i++)
+            {
+                List<object> comp = (List<object>)components[i];
+                lines.Add("comp " + SExpr.Value(comp, "ref") + " " + SExpr.Value(comp, "value") + " " + NdReference(comp));
+            }
+            List<object> nets = SExpr.Child(file, "nets")!;
+            for (int i = 1; i < nets.Count; i++)
+            {
+                List<object> net = (List<object>)nets[i];
+                string name = SExpr.Value(net, "name")!;
+                // KiCad lists each symbol pin that is on no signal as a net of its own with that
+                // one pin; the export lists only signals, so such a net is left out (it must hold
+                // exactly one pin, so a real signal is never left out this way)
+                if (fromKiCad && name.StartsWith("unconnected-(", StringComparison.Ordinal))
+                {
+                    Assert.That(net.Count, Is.EqualTo(5), name + " holds one pin");
+                    continue;
+                }
+                if (fromKiCad)
+                {
+                    Assert.That(name, Does.StartWith("/"), name);
+                    name = name.Substring(1).Replace("{slash}", "/", StringComparison.Ordinal);
+                }
+                List<string> pins = new();
+                for (int k = 1; k < net.Count; k++)
+                {
+                    List<object> node = (List<object>)net[k];
+                    if ((string)node[0] == "node")
+                        pins.Add(SExpr.Value(node, "ref") + "." + SExpr.Value(node, "pin"));
+                }
+                pins.Sort(StringComparer.Ordinal);
+                lines.Add("net " + name + ": " + string.Join(" ", pins));
+            }
+            lines.Sort(StringComparer.Ordinal);
+            return string.Join("\n", lines);
         }
 
         [TestCaseSource(nameof(Sheets))]

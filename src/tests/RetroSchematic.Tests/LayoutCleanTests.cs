@@ -86,8 +86,9 @@ namespace RetroSchematic.Tests
                         && frames[j].Owner == "inst:" + texts[i].Owner.Substring(5, texts[i].Owner.IndexOf(':', 5) - 5))
                         continue;
                     // and everything of a connector box inside it: its title, pin numbers and names
+                    // (a box of its own, conn:P#modem, holds pins of connector P)
                     if (frames[j].Owner.StartsWith("conn:", System.StringComparison.Ordinal)
-                        && (texts[i].Owner == frames[j].Owner || frames[j].Owner == "conn:" + PartOf(texts[i].Owner)))
+                        && (texts[i].Owner == frames[j].Owner || "conn:" + ConnectorBox.ConnectorOf(frames[j].Owner.Substring(5)) == "conn:" + PartOf(texts[i].Owner)))
                         continue;
                     // and an instance's title, written in the header band of its own box
                     if (texts[i].Role == DrawRole.PartLabel && texts[i].Owner.StartsWith("inst:", System.StringComparison.Ordinal) && frames[j].Owner == texts[i].Owner)
@@ -146,7 +147,9 @@ namespace RetroSchematic.Tests
             // re-measured 2026-11-29 (BUGS.md B20): the pull-ups R-15E-n now stand under switch 15E
             // re-measured 2026-11-29: the 75150 drivers turned round to face the connector box; their
             // wires no longer loop round them, and READY FOR SENDING gets a wire (one piece fewer in all)
-            Assert.That(Wires(d).Count, Is.EqualTo(875));
+            // re-measured 2026-11-29: the modem pins 81-95 have a box of their own on the right
+            // (connectors[].boxes); with that box taken out of the sheet the old 875 comes back
+            Assert.That(Wires(d).Count, Is.EqualTo(830));
             int diamonds = 0;
             for (int i = 0; i < d.Items.Count; i++)
             {
@@ -156,7 +159,9 @@ namespace RetroSchematic.Tests
             // re-measured 2026-11-29 (BUGS.md B20): more signals get wires, fewer get labels
             // 340 since 2026-11-29 (was 342): READY FOR SENDING gets a wire now that the 75150 drivers
             // face the connector box, so its two tags (at P.89 and 15A.6) go
-            Assert.That(diamonds, Is.EqualTo(340));
+            // 346 since 2026-11-29: the modem box on the right (connectors[].boxes); without it
+            // the old 340 comes back
+            Assert.That(diamonds, Is.EqualTo(346));
         }
 
         [Test]

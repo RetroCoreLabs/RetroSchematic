@@ -63,7 +63,7 @@ the scan while the other is smudged.
 | Field | What it is |
 |---|---|
 | `sheet` | the drawing: id (`2A50`), title, machine (free text), `bus` (`nord-10`, `nd-100` or `unknown`: which machine bus the card is for; it picks the bus-signal and connector catalogues, a NORD-10 sheet never uses the ND-100 ones and the other way round; missing reads as `unknown`, shown as a warning), `company` (from the title block), drawing dates (`drawn`, `updated`), and `source` (`document`: the document file in `docs/sources/`; `pdfPage`; `image`: the page drawn out as a picture, a path relative to `src/`) |
-| `parts[]` | one chip: `ref` = its position on the board as printed on the drawing (`13D`, `7-8C-D`), `type` (`7442`), `function`, `confidence`, `note`, optional `position` |
+| `parts[]` | one chip: `ref` = its position on the board as printed on the drawing (`13D`, `7-8C-D`), `type` (`7442`), `function`, `confidence`, `note`, optional `position`, optional `turned` (true: drawn turned round, mirrored left to right, by hand; false: never turned; missing: the layout decides - it turns a chip whose line pins face away from their connector box; the hand choice wins; chips only, 2026-11-29) |
 | `gates[]` | one gate inside a part: `id` (`11D/1`), `part`, `kind` (`nand`, `nor`, `not`, `and`, `or`, `buffer`, `and-or-invert`, `other`; `and-or-invert` is the 7450/7451 gate: the inputs are taken in pairs in the order listed, each pair is ANDed and the output is the NOR of the pairs), `inputs` and `output` as pin numbers, optional `position`, optional `place` |
 | `nets[]` | one signal: `name` as on the drawing without subscript, `active` (`high` = subscript 1, `low` = subscript 0, `none`), `pins[]`, `note` |
 | `nets[].drive` | what drives the line: `totem-pole` (normal TTL output), `open-collector` (outputs that can only pull low; several may share the line, which then needs a pull-up and is the AND of them), `open-collector-high-voltage` (open collector whose output may be pulled up above 5 V - 7406/7407 up to 30 V, 7416/7417 up to 15 V; the pull-up voltage goes in `pullUp`), `three-state` (bus driver that can switch off), or `none`. Absent means not read yet |
@@ -206,6 +206,19 @@ version). A new program that writes sheet files must raise the stamp too.
   the header), and their wires leave up or down. Without a `position`, `top` and `bottom` are
   read as no side (the side facing the chips). Both format versions accept it.
 
+  **A box of its own for some pins** (`connectors[].boxes`, 2026-11-29, every format version):
+  `"boxes": [ { "name": "modem", "pins": "81-95", "title": "P modem (V.24)", "side": "right" } ]`.
+  The pins a box names (ranges and single pins, comma separated: `81-95`, `81-85, 90`, `a17-a20`)
+  are drawn in that box; the rest stay in the connector's own box. They stay pins of the
+  connector (`P.81`); only the drawing changes. `name` (letters, digits, `-`, `_`) is unique in
+  the connector, and no pin is in two boxes. Optional: `title` (default: the connector's name
+  and the box's name), `side` (`left` or `right`: which side of the chips the box stands on when
+  placed automatically; default: the side its chips are nearer to), `position` and `pinSide`
+  (as the connector's own, set when the box is moved by hand), `note`. The box is named
+  `P#modem` (connector, `#`, name) where a place is stored for it: in a named layout's
+  `connectors` list, and by the MCP tool `move_connector`. On 2A50 the modem pins 81-95 have
+  such a box on the right, as on ND's drawing, so the line receivers turn round to face it.
+
   **Where a connector box goes.** Without a `position`, a box goes on the side of the chips
   that its signals' chip pins are nearer to (by the mean X of those pins; supply lines and
   signals with more than 6 chip pins keep their tags, so they do not count), level with the
@@ -271,22 +284,25 @@ instances) are stored once. Each layout has its own places:
 | Place | Field in the sheet |
 |-------|--------------------|
 | chip places | `parts[].position` |
+| chips turned round by hand | `parts[].turned` |
 | gate places | `gates[].position` (moves with its chip when every gate of the chip has one) and `gates[].place` |
 | instance boxes | `instances[].position` |
 | connector boxes | `connectors[].position`, `connectors[].pinSide` |
 | port places | `blocks[].ports[].side`, `.order` |
 | wire paths, buses, labels, frame places | `layout` (top level), with `layout.blocks` |
-| the same inside each block | `blocks[].parts[].position`, `.gates[]`, `.instances[]`, `.layout` |
+| the same inside each block | `blocks[].parts[].position`, `.turned`, `.gates[]`, `.instances[]`, `.layout` |
 
 Two optional top-level fields, right after `layout`, always together:
 
 - `layoutName`: the name of the layout shown. **Its places are the sheet's own fields** listed
   above, so every reader, drawing and edit works on it as on a sheet with one layout.
-- `layouts`: every layout in order, `{name, note?, parts?, gates?, instances?, connectors?,
+- `layouts`: every layout in order, `{name, note?, parts?, turns?, gates?, instances?, connectors?,
   ports?, layout?, blocks?}`. The entry named `layoutName` holds only `name` and `note`. Every
-  other entry holds its places: `parts [{ref, x, y}]`, `gates [{id, position?, place?}]`,
-  `instances [{name, x, y}]`, `connectors [{ref, position?, pinSide?}]`, `ports [{block, port,
-  side?, order?}]`, `layout` (as the top-level `layout`), `blocks [{block, parts?, gates?,
+  other entry holds its places: `parts [{ref, x, y}]`, `turns [{ref, turned}]` (chips turned round
+  by hand, `parts[].turned`), `gates [{id, position?, place?}]`,
+  `instances [{name, x, y}]`, `connectors [{ref, position?, pinSide?}]` (`ref` is `P#modem` for a
+  box of its own), `ports [{block, port,
+  side?, order?}]`, `layout` (as the top-level `layout`), `blocks [{block, parts?, turns?, gates?,
   instances?, layout?}]`. A place not listed is drawn automatically.
 
 ```json

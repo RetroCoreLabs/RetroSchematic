@@ -79,7 +79,7 @@ namespace RetroSchematic.Render
         {
             StringBuilder sb = new();
             sb.Append(style).Append('|').Append(options.ShowPinNumbers).Append('|').Append(options.ShowBoardPositions).Append('|')
-                .Append(options.ShowPortArrows).Append('|').Append(options.ShowBuses).Append('|').Append(options.LineScale).Append('|')
+                .Append(options.ShowPortArrows).Append('|').Append(options.ShowSupplyPorts).Append('|').Append(options.ShowBuses).Append('|').Append(options.LineScale).Append('|')
                 .Append(options.NameStyle).Append('|').Append(root.Format).Append('|').Append(root.FormatVersion).Append('\n');
             sb.Append(NetlistReader.ToJson(root.Sheet)).Append('\n');
             sb.Append(NetlistReader.ToJson(block)).Append('\n');

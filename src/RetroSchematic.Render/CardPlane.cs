@@ -153,7 +153,7 @@ namespace RetroSchematic.Render
         /// The card signals.
         /// </returns>
         public static List<CardSignal> Signals(Netlist root)
-            => Collect(root, Areas(root), new Dictionary<string, List<CardPortEnd>>(StringComparer.Ordinal));
+            => Collect(root, Areas(root), new Dictionary<string, List<CardPortEnd>>(StringComparer.Ordinal), true);
 
         /// <summary>
         /// An owner name from a block's own drawing as it is on the plane: the block's name and a
@@ -249,7 +249,7 @@ namespace RetroSchematic.Render
             cache?.BeginPlane();
             List<BlockDefinition> areas = Areas(root);
             Dictionary<string, List<CardPortEnd>> ends = new(StringComparer.Ordinal);
-            List<CardSignal> signals = Collect(root, areas, ends);
+            List<CardSignal> signals = Collect(root, areas, ends, options.ShowSupplyPorts);
             LayoutOptions each = options.Copy();
             each.Pages = null;
             each.Page = 0;
@@ -349,7 +349,9 @@ namespace RetroSchematic.Render
         /// The card signals and every port end, in block order and port order; the ends of each
         /// block also go into <paramref name="byBlock"/>.
         /// </summary>
-        private static List<CardSignal> Collect(Netlist root, List<BlockDefinition> areas, Dictionary<string, List<CardPortEnd>> byBlock)
+        // supplyPorts false: a port whose signals are all supply lines on the level they come
+        // from gets no end on the plane (the "show supply ports" setting); the sheet keeps it
+        private static List<CardSignal> Collect(Netlist root, List<BlockDefinition> areas, Dictionary<string, List<CardPortEnd>> byBlock, bool supplyPorts)
         {
             List<CardSignal> signals = new();
             Dictionary<string, CardSignal> byKey = new(StringComparer.Ordinal);
@@ -384,6 +386,8 @@ namespace RetroSchematic.Render
                 for (int p = 0; p < block.Ports.Count; p++)
                 {
                     BlockPort port = block.Ports[p];
+                    if (!supplyPorts && AllSupply(path, nets, instances, blocks, block, port))
+                        continue;
                     for (int k = 0; k < port.Signals.Count; k++)
                     {
                         Net? inner = NetlistReader.FindNet(block.Nets, port.Signals[k]);
@@ -579,6 +583,24 @@ namespace RetroSchematic.Render
         }
 
         // the port rows of one frame: the name inside the band, the stub out to the port end
+        // true when every signal of the port is a supply line where it comes from (a port with
+        // no signal found is not a supply port)
+        private static bool AllSupply(List<string> path, List<Net>[] nets, List<BlockInstance>?[] instances, BlockDefinition?[] blocks, BlockDefinition block, BlockPort port)
+        {
+            bool any = false;
+            for (int k = 0; k < port.Signals.Count; k++)
+            {
+                Net? inner = NetlistReader.FindNet(block.Nets, port.Signals[k]);
+                if (inner == null)
+                    continue;
+                Net top = Up(path, nets, instances, blocks, port.Name, k, inner, out _);
+                if (!SheetLayout.IsSupplyNet(top))
+                    return false;
+                any = true;
+            }
+            return any;
+        }
+
         private static void AddPorts(SchematicDrawing plane, List<CardPortEnd> ends, double left, double top, double width, SignalNameStyle style, bool arrows)
         {
             int leftRow = 0, rightRow = 0;

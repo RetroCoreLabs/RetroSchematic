@@ -57,6 +57,7 @@ namespace RetroSchematic.Render
             {
                 use.Position ??= Root.Connectors[at].Position;
                 use.PinSide ??= Root.Connectors[at].PinSide;
+                use.Boxes ??= Root.Connectors[at].Boxes;
                 Root.Connectors[at] = use;
             }
             Done();

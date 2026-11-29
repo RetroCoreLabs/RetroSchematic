@@ -360,5 +360,12 @@ namespace RetroSchematic.Model
         /// first page. A signal from another page reaches the box through an off-page marker.
         /// </summary>
         public string? Page { get; set; }
+
+        /// <summary>
+        /// Boxes of their own for some of the connector's pins (<see cref="ConnectorBox"/>), or
+        /// null. The pins they name are drawn in those boxes; the rest stay in the connector's
+        /// own box.
+        /// </summary>
+        public List<ConnectorBox>? Boxes { get; set; }
     }
 }

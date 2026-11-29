@@ -28,8 +28,12 @@ namespace RetroSchematic.Model
     /// <para>
     /// The footprint is left empty: a chip file gives the package (DIP-20) but not the row
     /// spacing, and the netlist reader takes an empty footprint. Every block is flattened
-    /// (<see cref="Hierarchy.Flatten"/>), so references carry the block path (U1/3C). The
-    /// schematic has one symbol per part, made from the chip file's pins (inputs, clocks and
+    /// (<see cref="Hierarchy.Flatten"/>). KiCad's annotation check wants a reference of letters
+    /// and a number, so the parts are numbered for KiCad (<see cref="References"/>): chips U1,
+    /// U2 ..., connectors J1 ..., passive parts by kind (R, RN, C, D, JP, SW); the sheet's own
+    /// reference (13D, 7-8C-D, P.A, or BLOCKLEV/SCSI/3C after flattening) is kept in the field
+    /// <c>ND reference</c>, shown on the drawing under the KiCad reference (owner, 2026-11-29,
+    /// docs/BUGS.md B29). The schematic has one symbol per part, made from the chip file's pins (inputs, clocks and
     /// enables on the left, every other pin on the right), and a local label on every pin that
     /// is on a signal; there are no wires.
     /// </para>
@@ -54,6 +58,7 @@ namespace RetroSchematic.Model
         public static string Netlist(ExportDesign design)
         {
             design.ThrowIfNotOk();
+            Dictionary<string, string> refs = References(design);
             StringBuilder sb = new();
             sb.Append("(export (version \"E\")\n");
             sb.Append("  (design\n");
@@ -65,9 +70,10 @@ namespace RetroSchematic.Model
             for (int i = 0; i < design.Parts.Count; i++)
             {
                 ExportPart p = design.Parts[i];
-                sb.Append("\n    (comp (ref ").Append(Q(p.Ref)).Append(")\n");
+                sb.Append("\n    (comp (ref ").Append(Q(refs[p.Ref])).Append(")\n");
                 sb.Append("      (value ").Append(Q(p.Type)).Append(")\n");
                 sb.Append("      (footprint \"\")\n");
+                sb.Append("      (fields (field (name ").Append(Q(NdField)).Append(") ").Append(Q(p.Ref)).Append("))\n");
                 sb.Append("      (libsource (lib \"retroschematic\") (part ").Append(Q(p.Type)).Append(") (description ").Append(Q(p.Title)).Append("))\n");
                 sb.Append("      (sheetpath (names \"/\") (tstamps \"/\"))\n");
                 sb.Append("      (tstamps ").Append(Q(Uuid("comp " + p.Ref))).Append("))");
@@ -82,7 +88,7 @@ namespace RetroSchematic.Model
                 {
                     ExportNode node = n.Nodes[k];
                     ExportPin pin = design.Part(node.Ref)!.Pin(node.Pin)!;
-                    sb.Append("\n      (node (ref ").Append(Q(node.Ref)).Append(") (pin ").Append(Q(node.Pin)).Append(')');
+                    sb.Append("\n      (node (ref ").Append(Q(refs[node.Ref])).Append(") (pin ").Append(Q(node.Pin)).Append(')');
                     if (pin.Name != pin.Number)
                         sb.Append(" (pinfunction ").Append(Q(pin.Name)).Append(')');
                     sb.Append(" (pintype ").Append(Q(PinType(pin))).Append("))");
@@ -112,6 +118,7 @@ namespace RetroSchematic.Model
         public static string Schematic(ExportDesign design, string project)
         {
             design.ThrowIfNotOk();
+            Dictionary<string, string> refs = References(design);
             string root = Uuid("sheet " + design.SheetId);
             StringBuilder sb = new();
             sb.Append("(kicad_sch\n\t(version 20250114)\n\t(generator \"retroschematic\")\n\t(generator_version \"9.0\")\n");
@@ -167,7 +174,7 @@ namespace RetroSchematic.Model
                     pinAt[p.Ref + "." + left[k].Number] = (ox - (8 * Step), oy + (2 * k * Step));
                 for (int k = 0; k < right.Count; k++)
                     pinAt[p.Ref + "." + right[k].Number] = (ox + (8 * Step), oy + (2 * k * Step));
-                PlacedSymbol(sb, p, "retroschematic:" + symbolOf[p.Ref], ox, oy, root, project);
+                PlacedSymbol(sb, p, refs[p.Ref], "retroschematic:" + symbolOf[p.Ref], ox, oy, root, project);
                 x += 40;
                 column++;
             }
@@ -185,6 +192,65 @@ namespace RetroSchematic.Model
             }
             sb.Append("\t(sheet_instances\n\t\t(path \"/\"\n\t\t\t(page \"1\")\n\t\t)\n\t)\n\t(embedded_fonts no)\n)\n");
             return sb.ToString();
+        }
+
+        /// <summary>
+        /// The name of the field that keeps the sheet's own reference of a part (13D, P.A).
+        /// </summary>
+        public const string NdField = "ND reference";
+
+        /// <summary>
+        /// The reference KiCad gets for every part: a letter prefix by kind (<see cref="Prefix"/>)
+        /// and a number counted from 1 per prefix, in the design's part order.
+        /// </summary>
+        /// <param name="design">
+        /// The export view.
+        /// </param>
+        /// <returns>
+        /// The KiCad reference by the sheet's reference.
+        /// </returns>
+        public static Dictionary<string, string> References(ExportDesign design)
+        {
+            Dictionary<string, string> refs = new(StringComparer.Ordinal);
+            Dictionary<string, int> next = new(StringComparer.Ordinal);
+            for (int i = 0; i < design.Parts.Count; i++)
+            {
+                ExportPart p = design.Parts[i];
+                string prefix = Prefix(p);
+                next.TryGetValue(prefix, out int n);
+                n++;
+                next[prefix] = n;
+                refs[p.Ref] = prefix + n.ToString(CultureInfo.InvariantCulture);
+            }
+            return refs;
+        }
+
+        /// <summary>
+        /// The letters a part's KiCad reference starts with, as KiCad's own libraries use them:
+        /// J for a connector, R a resistor, RN a resistor network, C a capacitor, D a diode, JP a
+        /// strap, SW a switch block, U every chip (also one with no chip file).
+        /// </summary>
+        /// <param name="p">
+        /// The part.
+        /// </param>
+        /// <returns>
+        /// The prefix.
+        /// </returns>
+        public static string Prefix(ExportPart p)
+        {
+            if (p.IsConnector)
+                return "J";
+            return PassiveParts.KindOf(p.Type) switch
+            {
+                PassiveKind.Resistor => "R",
+                PassiveKind.ResistorNetwork => "RN",
+                PassiveKind.Capacitor => "C",
+                PassiveKind.CapacitorPolarised => "C",
+                PassiveKind.Diode => "D",
+                PassiveKind.Strap => "JP",
+                PassiveKind.SwitchBlock => "SW",
+                _ => "U",
+            };
         }
 
         /// <summary>
@@ -324,7 +390,7 @@ namespace RetroSchematic.Model
             decimal top = 2 * Step, bottom = -((2 * (rows - 1)) + 2) * Step;
             sb.Append("\t\t(symbol ").Append(Q("retroschematic:" + name)).Append('\n');
             sb.Append("\t\t\t(exclude_from_sim no)\n\t\t\t(in_bom yes)\n\t\t\t(on_board yes)\n");
-            Property(sb, "\t\t\t", "Reference", p.IsConnector ? "J" : "U", 0, top + (2 * Step), false);
+            Property(sb, "\t\t\t", "Reference", Prefix(p), 0, top + (2 * Step), false);
             Property(sb, "\t\t\t", "Value", p.Type, 0, bottom - (2 * Step), false);
             Property(sb, "\t\t\t", "Footprint", "", 0, 0, true);
             Property(sb, "\t\t\t", "Datasheet", "", 0, 0, true);
@@ -350,13 +416,15 @@ namespace RetroSchematic.Model
             sb.Append("\t\t\t\t\t(number ").Append(Q(pin.Number)).Append("\n\t\t\t\t\t\t(effects\n\t\t\t\t\t\t\t(font\n\t\t\t\t\t\t\t\t(size 1.27 1.27)\n\t\t\t\t\t\t\t)\n\t\t\t\t\t\t)\n\t\t\t\t\t)\n\t\t\t\t)\n");
         }
 
-        private static void PlacedSymbol(StringBuilder sb, ExportPart p, string libId, decimal x, decimal y, string root, string project)
+        private static void PlacedSymbol(StringBuilder sb, ExportPart p, string reference, string libId, decimal x, decimal y, string root, string project)
         {
             sb.Append("\t(symbol\n\t\t(lib_id ").Append(Q(libId)).Append(")\n");
             sb.Append("\t\t(at ").Append(N(x)).Append(' ').Append(N(y)).Append(" 0)\n");
             sb.Append("\t\t(unit 1)\n\t\t(exclude_from_sim no)\n\t\t(in_bom yes)\n\t\t(on_board yes)\n\t\t(dnp no)\n");
             sb.Append("\t\t(uuid ").Append(Q(Uuid("comp " + p.Ref))).Append(")\n");
-            Property(sb, "\t\t", "Reference", p.Ref, x, y - (4 * Step), false);
+            Property(sb, "\t\t", "Reference", reference, x, y - (6 * Step), false);
+            // the sheet's own reference, shown under KiCad's
+            Property(sb, "\t\t", NdField, p.Ref, x, y - (4 * Step), false);
             Property(sb, "\t\t", "Value", p.Type, x, y - (2 * Step), false);
             Property(sb, "\t\t", "Footprint", "", x, y, true);
             Property(sb, "\t\t", "Datasheet", "", x, y, true);
@@ -364,7 +432,7 @@ namespace RetroSchematic.Model
             for (int i = 0; i < p.Pins.Count; i++)
                 sb.Append("\t\t(pin ").Append(Q(p.Pins[i].Number)).Append("\n\t\t\t(uuid ").Append(Q(Uuid("pin " + p.Ref + "." + p.Pins[i].Number))).Append(")\n\t\t)\n");
             sb.Append("\t\t(instances\n\t\t\t(project ").Append(Q(project)).Append("\n\t\t\t\t(path ").Append(Q("/" + root)).Append("\n");
-            sb.Append("\t\t\t\t\t(reference ").Append(Q(p.Ref)).Append(")\n\t\t\t\t\t(unit 1)\n\t\t\t\t)\n\t\t\t)\n\t\t)\n\t)\n");
+            sb.Append("\t\t\t\t\t(reference ").Append(Q(reference)).Append(")\n\t\t\t\t\t(unit 1)\n\t\t\t\t)\n\t\t\t)\n\t\t)\n\t)\n");
         }
     }
 }

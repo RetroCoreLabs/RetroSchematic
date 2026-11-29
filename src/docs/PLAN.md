@@ -2,7 +2,7 @@
 
 Outstanding work only. Finished items are deleted.
 
-**Next:** turn a chip round by hand, kept per named layout (window command, MCP tool, one undo step).
+**Next:** the FPGA form of the Verilog export (docs/BUGS.md B30).
 
 ## Full review: what is left (review done 2026-11-28)
 
@@ -194,9 +194,8 @@ command-line tool and an MCP tool can do the same.
 
 ## 4. Converters
 
-- KiCad: footprints (left empty: the chip files give DIP-n but not the row spacing), wires
-  instead of labels in the schematic, and references KiCad's annotation check takes (docs/BUGS.md
-  B29).
+- KiCad: footprints (left empty: the chip files give DIP-n but not the row spacing) and wires
+  instead of labels in the schematic.
 - Logisim: the inside of each empty subcircuit from the chip file's formulas (docs/BUGS.md B28).
 - EDIF if a tool needs it.
 
@@ -222,11 +221,6 @@ place and Java on the PATH.
 
 - Wires are routed again from scratch after every change; hand-placed bend points are not kept
   yet (see section 1b). A wire can still take a long way round a busy corner of a sheet.
-- A chip turned round to face its connector box is decided by the layout only; there is no
-  field to turn a chip round by hand, and a chip placed by hand is never turned. On 2A50 the box
-  with the modem pins stands left of the chips, so the 75150 drivers turn round and the 75154
-  receivers already face it; ND's own drawing has the modem pins on its right edge, which would
-  need the modem pins in a box of their own on the right.
 
 ## 7. Virtual buses and blocks - what is still open
 
@@ -234,8 +228,6 @@ Blocks follow FORMAT.md, "Format version 2". Buses follow FORMAT.md, `layout.bus
 
 - An instance with no position is put in a row below the chips, not among them; a block with
   many ports (read multiplexers: 45) makes a tall box.
-- Make block makes ports for the supply lines too (GND, H); a rule for leaving them out (they
-  are the same signal everywhere) is not decided.
 - The trace lights the ports a signal goes through and the Details panel lists every level it
   reaches; the drawing of the other levels is lit only when that level is opened.
 - Verilog export of blocks (one module per block) belongs with section 5.

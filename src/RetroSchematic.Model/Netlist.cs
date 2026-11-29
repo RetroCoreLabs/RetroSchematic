@@ -657,6 +657,12 @@ namespace RetroSchematic.Model
         public List<PortPlace>? Ports { get; set; }
 
         /// <summary>
+        /// The top-level chips turned round by hand in this layout (<see cref="Part.Turned"/>),
+        /// or null for none.
+        /// </summary>
+        public List<PartTurn>? Turns { get; set; }
+
+        /// <summary>
         /// The top level's layout section (wire paths, buses, labels, frame places), or null.
         /// </summary>
         public SheetLayoutSection? Layout { get; set; }
@@ -665,6 +671,22 @@ namespace RetroSchematic.Model
         /// The places inside each block, or null for none.
         /// </summary>
         public List<BlockLayout>? Blocks { get; set; }
+    }
+
+    /// <summary>
+    /// A chip's hand choice of turning in a stored layout (<see cref="Part.Turned"/>).
+    /// </summary>
+    public sealed class PartTurn
+    {
+        /// <summary>
+        /// The part's board position (13D).
+        /// </summary>
+        public string Ref { get; set; } = "";
+
+        /// <summary>
+        /// True: drawn turned round. False: never turned.
+        /// </summary>
+        public bool Turned { get; set; }
     }
 
     /// <summary>
@@ -803,6 +825,11 @@ namespace RetroSchematic.Model
         /// Instance boxes inside the block, or null for none.
         /// </summary>
         public List<InstancePlace>? Instances { get; set; }
+
+        /// <summary>
+        /// The chips in the block turned round by hand in this layout, or null for none.
+        /// </summary>
+        public List<PartTurn>? Turns { get; set; }
 
         /// <summary>
         /// The block's layout section (wire paths, buses, labels), or null.
@@ -1056,6 +1083,14 @@ namespace RetroSchematic.Model
         /// not placed by hand. The editor writes it when a chip is placed or moved.
         /// </summary>
         public Point? Position { get; set; }
+
+        /// <summary>
+        /// Turned round by hand: true draws the chip mirrored left to right (its pins and
+        /// symbols on the other side), false never turns it, null lets the layout decide (it
+        /// turns a chip whose line pins face away from their connector box). The hand choice
+        /// wins over the layout's.
+        /// </summary>
+        public bool? Turned { get; set; }
 
         /// <summary>
         /// For a passive part (resistor, capacitor, see <see cref="PassiveParts"/>): the value as

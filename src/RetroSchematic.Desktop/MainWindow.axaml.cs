@@ -219,6 +219,7 @@ namespace RetroSchematic.Desktop
             FixWireItem.IsEnabled = netPicked;
             FreeWireItem.IsEnabled = netPicked;
             DrawWireItem.IsEnabled = editing && !_session!.WholeCard;
+            TurnChipItem.IsEnabled = editing && !_session!.WholeCard && _session.Selected.StartsWith("part:", StringComparison.Ordinal);
             TbUndo.IsEnabled = UndoItem.IsEnabled;
             TbRedo.IsEnabled = RedoItem.IsEnabled;
             TbEditMode.IsChecked = editing;
@@ -441,6 +442,8 @@ namespace RetroSchematic.Desktop
             TbShowBuses.IsChecked = d.Buses;
             PlanePortsFaceItem.IsChecked = UiSettings.Instance.PlanePortsFacePartners;
             _session?.SetPlanePortsFacePartners(UiSettings.Instance.PlanePortsFacePartners);
+            SupplyPortsItem.IsChecked = UiSettings.Instance.ShowSupplyPorts;
+            _session?.SetShowSupplyPorts(UiSettings.Instance.ShowSupplyPorts);
             Canvas.TracePulse = d.TracePulse;
             // a sheet with a theme of its own shows in it; the saved choice is not changed
             if (ThemeManager.Instance.Current != null && !string.Equals(ThemeManager.Instance.Current.Id, d.Theme, StringComparison.OrdinalIgnoreCase))
@@ -505,6 +508,19 @@ namespace RetroSchematic.Desktop
         }
 
         private void OnTogglePlanePortsFace(object? sender, RoutedEventArgs e) => TogglePlanePortsFace();
+
+        /// <summary>
+        /// Turns over whether the block ports that carry only supply lines (GND, +5V, H) are drawn.
+        /// Only the drawing changes; the blocks keep those ports. Kept in the app settings. Public
+        /// so the window tests can use it.
+        /// </summary>
+        public void ToggleSupplyPorts()
+        {
+            UiSettings.Instance.ShowSupplyPorts = !UiSettings.Instance.ShowSupplyPorts;
+            SaveDefaults();
+        }
+
+        private void OnToggleSupplyPorts(object? sender, RoutedEventArgs e) => ToggleSupplyPorts();
 
         /// <summary>
         /// Opens the settings window. Public so the window tests can use it.
@@ -1187,6 +1203,38 @@ namespace RetroSchematic.Desktop
             Canvas.Tool.StartHandWire();
             StatusText.Text = Canvas.Tool.Message;
             Canvas.Focus();
+        }
+
+        /// <summary>
+        /// Turns the picked chip round by hand (true), never turns it (false), or lets the layout
+        /// decide (null). One undo step; kept in the layout shown. Public so the window tests can
+        /// use it.
+        /// </summary>
+        /// <param name="turned">
+        /// True, false or null as above.
+        /// </param>
+        public void TurnPickedChip(bool? turned)
+        {
+            if (_session == null || !_session.Selected.StartsWith("part:", StringComparison.Ordinal))
+                return;
+            string reference = _session.Selected.Substring(5);
+            try
+            {
+                bool now = _session.Editor.TurnPart(reference, turned);
+                string how = turned == null ? "the layout decides" : turned.Value ? "turned round by hand" : "never turned";
+                StatusText.Text = reference + ": " + how + "; it is drawn " + (now ? "turned round." : "the normal way.");
+            }
+            catch (SheetEditException ex)
+            {
+                StatusText.Text = ex.Message;
+            }
+            ShowEditState();
+        }
+
+        private void OnTurnChip(object? sender, RoutedEventArgs e)
+        {
+            string? tag = (sender as MenuItem)?.Tag as string;
+            TurnPickedChip(tag == "on" ? true : tag == "off" ? false : null);
         }
 
         private void WireCommand(bool fix)

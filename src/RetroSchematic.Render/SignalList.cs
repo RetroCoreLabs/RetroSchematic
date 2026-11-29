@@ -86,7 +86,7 @@ namespace RetroSchematic.Render
             // on the whole-card plane the owner carries its block: the list is made from that block
             SheetEditor ed = session.LevelOf(owner, out string local, out string prefix);
             if (local.StartsWith("conn:", System.StringComparison.Ordinal))
-                return Connector(session, ed, prefix, local.Substring(5));
+                return Connector(session, ed, prefix, ConnectorBox.ConnectorOf(local.Substring(5)));
             if (local.StartsWith("bus:", System.StringComparison.Ordinal))
                 return Bus(session, ed, prefix, local.Substring(4));
             if (local.StartsWith("inst:", System.StringComparison.Ordinal))

@@ -550,7 +550,13 @@ namespace RetroSchematic.Render
         public Dictionary<string, PartFrame> InstanceFrames { get; } = new(StringComparer.Ordinal);
 
         /// <summary>
-        /// The box of each connector, by connector reference (P, F, P.A ...).
+        /// The chips drawn turned round (mirrored left to right), by hand or by the layout.
+        /// </summary>
+        public HashSet<string> Turned { get; } = new(StringComparer.Ordinal);
+
+        /// <summary>
+        /// The box of each connector, by connector reference (P, F, P.A ...), and of each box of
+        /// its own of a connector (<c>P#modem</c>).
         /// </summary>
         public Dictionary<string, PartFrame> ConnectorFrames { get; } = new(StringComparer.Ordinal);
 

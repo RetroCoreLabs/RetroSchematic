@@ -141,5 +141,42 @@ namespace RetroSchematic.Desktop.Tests
             Assert.That(UiSettings.Instance.PlanePortsFacePartners, Is.EqualTo(start));
             Assert.That(w.Session.PlanePortsFacePartners, Is.EqualTo(start));
         }
+
+        [AvaloniaTest]
+        public void TurnThePickedChip_TurnsIt_InOneUndoStep()
+        {
+            MainWindow w = new();
+            w.Show();
+            w.OpenSheet(Sheet2A50);
+            MenuItem item = w.FindControl<MenuItem>("TurnChipItem")!;
+            w.Session!.Select("part:17A");
+            Assert.That(item.IsEnabled, Is.False, "read-only: nothing to turn");
+            w.SetEditMode(true);
+            w.Session.Select("part:17A");
+            w.TurnPickedChip(true);
+            Assert.That(item.IsEnabled, Is.True);
+            Assert.That(w.Session.Drawing.Turned.Contains("17A"), Is.True);
+            w.Session.Editor.Undo();
+            Assert.That(w.Session.Drawing.Turned.Contains("17A"), Is.False, "one undo step");
+        }
+
+        [AvaloniaTest]
+        public void TheSupplyPortSetting_FollowsAndRemembersTheSetting()
+        {
+            MainWindow w = new();
+            w.Show();
+            w.OpenSheet(Sheet2A50);
+            bool start = UiSettings.Instance.ShowSupplyPorts;
+            MenuItem item = w.FindControl<MenuItem>("SupplyPortsItem")!;
+            Assert.That(item.IsChecked, Is.EqualTo(start));
+            Assert.That(w.Session!.ShowSupplyPorts, Is.EqualTo(start));
+            w.ToggleSupplyPorts();
+            Assert.That(UiSettings.Instance.ShowSupplyPorts, Is.EqualTo(!start));
+            Assert.That(item.IsChecked, Is.EqualTo(!start));
+            Assert.That(w.Session.ShowSupplyPorts, Is.EqualTo(!start));
+            w.ToggleSupplyPorts();
+            Assert.That(UiSettings.Instance.ShowSupplyPorts, Is.EqualTo(start));
+            Assert.That(w.Session.ShowSupplyPorts, Is.EqualTo(start));
+        }
     }
 }

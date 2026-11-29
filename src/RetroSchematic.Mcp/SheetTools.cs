@@ -272,6 +272,33 @@ namespace RetroSchematic.Mcp
             });
 
         /// <summary>
+        /// Turns a chip round by hand, or gives the choice back to the layout.
+        /// </summary>
+        /// <param name="reference">
+        /// The chip on the current level.
+        /// </param>
+        /// <param name="turned">
+        /// on, off or auto.
+        /// </param>
+        /// <returns>
+        /// What was done, and whether the chip is drawn turned round now.
+        /// </returns>
+        [McpServerTool(Name = "turn_part"), Description("Turn a chip round (mirror it left to right) by hand, on the current level (edit mode; one undo step). on: drawn turned round; off: never turned; auto: the layout decides (it turns a chip whose line pins face away from their connector box). The hand choice wins and is kept in the layout shown, like a chip's position. Only the drawing changes.")]
+        public string TurnPart([Description("Board position, e.g. 17A")] string reference, [Description("on, off or auto")] string turned)
+            => Run(e =>
+            {
+                bool? value = turned switch
+                {
+                    "on" => true,
+                    "off" => false,
+                    "auto" => null,
+                    _ => throw new SheetEditException("turned is on, off or auto, not \"" + turned + "\"."),
+                };
+                bool now = e.TurnPart(reference, value);
+                return "Set " + reference + " to " + turned + "; it is drawn " + (now ? "turned round." : "the normal way.");
+            });
+
+        /// <summary>
         /// Moves a connector box.
         /// </summary>
         /// <param name="reference">
@@ -292,7 +319,7 @@ namespace RetroSchematic.Mcp
         /// <returns>
         /// What was done.
         /// </returns>
-        [McpServerTool(Name = "move_connector"), Description("Move a connector box (P backplane, F front, P.A ...) to a place of its own (mm), kept in the sheet. Without this a box goes where its wires are shortest.")]
+        [McpServerTool(Name = "move_connector"), Description("Move a connector box (P backplane, F front, P.A ...) to a place of its own (mm), kept in the sheet. A box of its own of a connector (connectors[].boxes) is named P#modem. Without this a box goes where its wires are shortest.")]
         public string MoveConnector([Description("Connector, e.g. P")] string reference, [Description("New left edge in mm")] double xMm, [Description("New top edge in mm")] double yMm,
             [Description("Pins on the left, right, top or bottom edge of the box; empty to keep")] string? pinSide = null,
             [Description("Card page to draw the box on (a card with pages); empty to keep")] string? page = null)
