@@ -12,14 +12,18 @@
 #   publish  One download per platform, each built ON ITS OWN operating system's runner (as
 #            RetroTerm does), so the native libraries (Avalonia's SkiaSharp and HarfBuzzSharp,
 #            ONNX Runtime, PDFium) are the ones for that system and macOS binaries can be signed
-#            there. Every program is self-contained (no .NET install needed) and one file; the
-#            native libraries are packed inside it and unpacked at first start.
+#            there. Every program is self-contained (no .NET install needed). The viewer and the
+#            MCP server share one folder and one copy of the runtime; the command-line tool is
+#            one file in cli/.
 #
 #   release  Downloads the archives, writes SHA256SUMS.txt and creates the GitHub release.
 #
 # WHAT ONE DOWNLOAD HOLDS (the folder RetroSchematic-<version>-<rid>/):
-#   RetroSchematic(.exe)       the viewer and editor (Desktop)
-#   retroschematic-mcp(.exe)   the MCP server (stdio)
+#   RetroSchematic(.exe)       the viewer and editor (Desktop), with its runtime files beside it
+#   retroschematic-mcp(.exe)   the MCP server (stdio), in the same folder
+#                              (on macOS both are in RetroSchematic.app/Contents/MacOS/, with
+#                              models/ and a catalog/ copy; Info.plist and the .icns icon in
+#                              Contents/)
 #   cli/retroschematic(.exe)   the command-line tool. In its own folder because on Windows and
 #                              macOS file names ignore case, and RetroSchematic.exe and
 #                              retroschematic.exe would be the same file.
@@ -112,12 +116,27 @@ jobs:
           pkg="out/pkg/RetroSchematic-${version}-${{ matrix.rid }}"
           echo "PKG=$pkg" >> "$GITHUB_ENV"
           echo "VERSION=$version" >> "$GITHUB_ENV"
+          # The viewer and the MCP server go into ONE folder as plain (not single-file) programs,
+          # so they share one copy of the .NET runtime and the native libraries. Measured on
+          # win-x64, 29 November 2026: three single-file programs = 314 MB unpacked, 142.5 MB
+          # zipped (programs only). On macOS that folder is
+          # RetroSchematic.app/Contents/MacOS. The files both publishes write are the same
+          # (compared file by file; only our own three DLLs differ, by their build-time stamp).
+          # Measured 29 November 2026 with the full download layout: osx-arm64 tar.gz 170.9 MB
+          # (single files) -> 122.6 MB; win-x64 zip 118.9 MB (unpacked 240 MB).
+          # The command-line tool stays one file in cli/: its name differs from the viewer's
+          # only in case, so it cannot share the folder.
+          # Not used: single-file compression (the zip shrank 142.5 -> 139.2 MB only, and every
+          # start pays the unpacking) and trimming (the JSON reading uses reflection, and the
+          # trimmer stops the build with IL2026 errors on NetlistReader.cs).
           # No XML documentation files and no .pdb files in a download: they are for building
           # against the libraries, not for running the programs.
-          common="-c Release -r ${{ matrix.rid }} --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:DebugType=none -p:PublishDocumentationFile=false -p:PublishReferencesDocumentationFiles=false -p:Version=$version -nodeReuse:false"
-          dotnet publish RetroSchematic.Desktop/RetroSchematic.Desktop.csproj $common -o "$pkg"
-          dotnet publish RetroSchematic.Mcp/RetroSchematic.Mcp.csproj $common -o "$pkg"
-          dotnet publish RetroSchematic.Cli/RetroSchematic.Cli.csproj $common -o "$pkg/cli"
+          if [ "${{ runner.os }}" = "macOS" ]; then bin="$pkg/RetroSchematic.app/Contents/MacOS"; else bin="$pkg"; fi
+          echo "BIN=$bin" >> "$GITHUB_ENV"
+          common="-c Release -r ${{ matrix.rid }} --self-contained true -p:DebugType=none -p:PublishDocumentationFile=false -p:PublishReferencesDocumentationFiles=false -p:Version=$version -nodeReuse:false"
+          dotnet publish RetroSchematic.Desktop/RetroSchematic.Desktop.csproj $common -o "$bin"
+          dotnet publish RetroSchematic.Mcp/RetroSchematic.Mcp.csproj $common -o "$bin"
+          dotnet publish RetroSchematic.Cli/RetroSchematic.Cli.csproj $common -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -o "$pkg/cli"
 
       - name: Add the catalogues, models and sample sheets
         run: |
@@ -126,17 +145,42 @@ jobs:
           # folder; they are for linking C++ code against it, not for running.
           find "$PKG" -name '*.lib' -delete
           # The whole catalogue folders the programs read, replacing the partial copy the Desktop
-          # project makes, so the download and the repository carry the same files.
-          rm -rf "$PKG/catalog"
+          # project makes, so the download and the repository carry the same files. On macOS a
+          # copy goes inside the .app too (found up from the program's folder), so the app still
+          # has its catalogue after it is dragged into Applications; the copy beside the .app
+          # serves cli/ and the sample sheets.
+          rm -rf "$PKG/catalog" "$BIN/catalog" "$BIN/sheets"
           for d in chips signals connectors boards passives; do
             mkdir -p "$PKG/catalog/$d"
             cp -R "catalog/$d/." "$PKG/catalog/$d/"
           done
+          if [ "$BIN" != "$PKG" ]; then cp -R "$PKG/catalog" "$BIN/catalog"; fi
           rm -rf "$PKG/sheets"
           cp -R sheets "$PKG/sheets"
           cp ../README.md ../LICENSE "$PKG/"
-          chmod +x "$PKG/RetroSchematic${{ matrix.exe }}" "$PKG/retroschematic-mcp${{ matrix.exe }}" "$PKG/cli/retroschematic${{ matrix.exe }}"
-          ls -la "$PKG" "$PKG/cli" "$PKG/models"
+          chmod +x "$BIN/RetroSchematic${{ matrix.exe }}" "$BIN/retroschematic-mcp${{ matrix.exe }}" "$PKG/cli/retroschematic${{ matrix.exe }}"
+          ls -la "$PKG" "$PKG/cli" "$BIN/models"
+
+      # macOS only shows an icon for a .app bundle (RetroTerm does the same): Info.plist from
+      # src/packaging/macos/, and an .icns drawn from src/assets/RetroSchematic.svg at every size
+      # of the iconset, 16 to 1024.
+      - name: macOS - finish RetroSchematic.app
+        if: runner.os == 'macOS'
+        run: |
+          set -e
+          brew install librsvg
+          app="$PKG/RetroSchematic.app"
+          mkdir -p "$app/Contents/Resources"
+          sed "s/__VERSION__/$VERSION/g" packaging/macos/Info.plist > "$app/Contents/Info.plist"
+          plutil -lint "$app/Contents/Info.plist"
+          iconset=out/RetroSchematic.iconset
+          mkdir -p "$iconset"
+          for s in 16 32 128 256 512; do
+            rsvg-convert -w $s -h $s assets/RetroSchematic.svg -o "$iconset/icon_${s}x${s}.png"
+            rsvg-convert -w $((s*2)) -h $((s*2)) assets/RetroSchematic.svg -o "$iconset/icon_${s}x${s}@2x.png"
+          done
+          iconutil -c icns "$iconset" -o "$app/Contents/Resources/RetroSchematic.icns"
+          ls -la "$app/Contents" "$app/Contents/Resources"
 
       # The SDK signs a macOS program when it is published on a Mac; this signs the three again
       # ad hoc (no identity) and checks them, since Apple silicon refuses to start an unsigned
@@ -146,10 +190,10 @@ jobs:
         if: runner.os == 'macOS'
         run: |
           set -e
-          for f in "$PKG/RetroSchematic" "$PKG/retroschematic-mcp" "$PKG/cli/retroschematic"; do
-            codesign --force --sign - "$f"
-            codesign --verify --strict --verbose=2 "$f"
-          done
+          codesign --force --deep --sign - "$PKG/RetroSchematic.app"
+          codesign --verify --deep --strict --verbose=2 "$PKG/RetroSchematic.app"
+          codesign --force --sign - "$PKG/cli/retroschematic"
+          codesign --verify --strict --verbose=2 "$PKG/cli/retroschematic"
 
       # Proof that each published program starts on its own system, from the download folder and
       # not from the repository: the command-line tool's version and a check of the 2A50 sheet.
@@ -158,6 +202,15 @@ jobs:
           set -e
           "$PKG/cli/retroschematic${{ matrix.exe }}" --version
           "$PKG/cli/retroschematic${{ matrix.exe }}" check "$PKG/sheets/nord-10/2A50-sync-modem-buffer-1050.rsc"
+      # The MCP server from the shared folder answers an initialize request. Its input is held
+      # open by the sleep: on end of input the server stops before it replies. The sleep only
+      # bounds the wait, the check is the reply itself.
+      - name: Start the published MCP server
+        run: |
+          set -e
+          { printf '%s\n' '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-06-18","capabilities":{},"clientInfo":{"name":"smoke","version":"1"}}}'; sleep 30; } \
+            | "$BIN/retroschematic-mcp${{ matrix.exe }}" 2>/dev/null > out/mcp-reply.txt
+          grep '"serverInfo"' out/mcp-reply.txt
 
       # Windows gets a zip; Linux and macOS get a tar.gz, which keeps the executable bits.
       - name: Windows - build the zip
@@ -214,8 +267,10 @@ jobs:
           - Windows x64: RetroSchematic-${v}-win-x64.zip - unzip, run RetroSchematic.exe.
           - Linux x64: RetroSchematic-${v}-linux-x64.tar.gz - tar -xzf it, run ./RetroSchematic.
           - macOS Apple silicon: RetroSchematic-${v}-osx-arm64.tar.gz; macOS Intel: RetroSchematic-${v}-osx-x64.tar.gz.
-            Signed ad hoc, not notarised: after unpacking run
-            xattr -dr com.apple.quarantine RetroSchematic-${v}-osx-arm64 (or -osx-x64) once.
+            Open RetroSchematic.app (it may be dragged into Applications). The MCP server is
+            RetroSchematic.app/Contents/MacOS/retroschematic-mcp. Signed ad hoc, not notarised:
+            after unpacking run xattr -dr com.apple.quarantine RetroSchematic-${v}-osx-arm64
+            (or -osx-x64) once.
 
           SHA256SUMS.txt holds the SHA-256 of every download.
           EOF

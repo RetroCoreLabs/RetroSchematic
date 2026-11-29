@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- The Info.plist of RetroSchematic.app, taken from RetroTerm's (src/packaging/macos/Info.plist
+     in that repository). The release workflow copies it into RetroSchematic.app/Contents/ and
+     replaces __VERSION__ with the version from the tag.
+
+     CFBundleExecutable is the file in Contents/MacOS/ that macOS starts (the viewer), and
+     CFBundleIconFile is RetroSchematic.icns in Contents/Resources/, which the workflow draws from
+     src/assets/RetroSchematic.svg. Without the bundle and this file a macOS program has no icon:
+     Finder and the Dock only read an icon out of a .app.
+
+     The bundle identifier is reverse-DNS on the GitHub Pages host, because there is no domain of
+     our own (NAMING.md in the RCL repository). -->
+<plist version="1.0">
+<dict>
+    <key>CFBundleName</key>
+    <string>RetroSchematic</string>
+    <key>CFBundleDisplayName</key>
+    <string>RetroSchematic</string>
+    <key>CFBundleIdentifier</key>
+    <string>io.github.retrocorelabs.retroschematic</string>
+    <key>CFBundleExecutable</key>
+    <string>RetroSchematic</string>
+    <key>CFBundleIconFile</key>
+    <string>RetroSchematic.icns</string>
+    <key>CFBundlePackageType</key>
+    <string>APPL</string>
+    <key>CFBundleShortVersionString</key>
+    <string>__VERSION__</string>
+    <key>CFBundleVersion</key>
+    <string>__VERSION__</string>
+    <key>CFBundleInfoDictionaryVersion</key>
+    <string>6.0</string>
+    <key>LSApplicationCategoryType</key>
+    <string>public.app-category.developer-tools</string>
+    <key>LSMinimumSystemVersion</key>
+    <string>12.0</string>
+    <key>NSHighResolutionCapable</key>
+    <true/>
+    <key>NSHumanReadableCopyright</key>
+    <string>RetroCore Labs</string>
+</dict>
+</plist>

@@ -43,13 +43,11 @@ Steps, smallest useful first:
 
 ## Release downloads: open items
 
-- **Make the downloads smaller.** Each archive is about 160 MB (three self-contained
-  single-file programs plus models). Measure what takes the space, then try: .NET single-file
-  compression (slower start - measure it), trimming, one shared runtime folder for the three
-  programs instead of three copies. Keep only what is proven to start and pass the release
-  smoke test.
-- **macOS `.app` bundle** with the icon, like RetroTerm, so users do not start a bare program
-  from a folder.
+- Trimming would make the downloads smaller still, but the JSON reading uses reflection and the
+  trimmer stops the build (IL2026 on NetlistReader.cs); it needs source-generated JSON first.
+- The new layout (viewer and MCP server sharing one folder, RetroSchematic.app on macOS) has not
+  run on GitHub yet: the .icns step, codesign of the .app and the viewer starting on macOS are
+  proved only by the next tag.
 
 ## Cards with pages: open items
 
