@@ -18,9 +18,16 @@ card, and the fold stays while you pick other things.
   else it goes (bus, connector, block levels), and a table of its pins. Click a pin row to
   centre the drawing on that pin.
 - **A part:** board position, type, function, catalogue title and where it was read, then every
-  pin with the signal on it. A passive part (resistor, capacitor, switch block, strap, diode)
-  also shows its kind, its value and tolerance as written on the drawing, and, for a part the
-  drawing gives no name, the chip it serves.
+  pin with the signal on it and, in the "What it does" column, the pin's text from the chip
+  file's datasheet (a pin with no text shows nothing). A chip with behaviour data also gets a
+  **How it works** card, made from that data and never written by hand per chip: one sentence,
+  a truth table per group of alike outputs (an input that does not matter is X; the first rows
+  are the output-enable rows), and lines for the clock (up L->H, down H->L), the at-once preset,
+  clear and load rules, and outputs read from stored bits. When alike outputs share inputs (the
+  select pins of a 74153 or 74157) a box shows them in a band, "select (both halves)", over one
+  column per half or section, every pin with the sheet's own signal name. A passive part
+  (resistor, capacitor, switch block, strap, diode) also shows its kind, its value and tolerance
+  as written on the drawing, and, for a part the drawing gives no name, the part it serves.
 - **A connector, a bus or a block:** its facts and the list of signals on it.
 
 In the part, connector, bus and block lists, clicking a row traces that row's signal, as a click
@@ -92,7 +99,8 @@ saved in the sheet (MCP: `move_connector`, which can also set the pin side).
 right: what it does and where that is written (the sheet's own text, else the bus catalogue's),
 the drive type worked out from the chip catalogue (with a warning for mixed drivers and a
 CONFLICT line when the file says something else), the driving pins, the loads, and every pin
-like `13C.7  74153 1Y  output`. In edit mode the panel also has fields for the description, its
+like `13C.7  74153 1Y  output`. Over a chip pin the hover also gives what the pin does, from
+the chip file (`13C.1 1G: strobe of section 1, active low; ...`). In edit mode the panel also has fields for the description, its
 source and the notes.
 
 ## Views: drawing, original page, board photos
@@ -254,6 +262,7 @@ both ways for an inout; the choice is remembered.
 | Drag a chip | moves it; only the drawing changes, not the signals. A dashed outline shows where it goes; it moves when you let go. A wire whose path is kept by hand stretches to follow: its bends stay and only the end pieces change (a step is added where needed, never a slanted line) |
 | Drag a straight piece of wire across | slides that piece sideways; the pieces on each side stretch, and a dashed outline shows the result while you drag. On release the signal's path is kept as drawn (a routed wire becomes kept this way); one undo step. A path that would run through a chip, a label or along another wire is refused and nothing changes |
 | Delete | deletes the picked chip or signal, or takes the picked pin off its signal |
+| Edit > Add passive part | a small dialog: type (R, C, C-POL, D, STRAP, RN-SIP-n, SW-DIP-n), the name on the drawing, or the part it serves when the drawing gives none, value and tolerance. The same call as the MCP tool `add_passive`; a refusal is shown in the dialog. A part with no place of its own is drawn under the part it serves, also when that is a switch block |
 | Edit > New bus, or the Bus button | name a bus, tick its signals (a filter box, and a pattern box such as BD*_0 or IDATA0-7), OK, then click out its path on the sheet; click the last point again or press Enter to finish. Drawing only: connections never change |
 | Pick a bus | the Bus members panel: add or remove a signal, redraw the path, delete the bus |
 | Ctrl-click chips, or drag a box round them on empty paper | picks several chips and instances at once |

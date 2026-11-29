@@ -284,6 +284,24 @@ namespace RetroSchematic.Tests
             return n;
         }
 
+        /// <summary>
+        /// A pull-up that serves a switch block (not a chip) is drawn right under the block, in
+        /// its column, not below everything else (the R-15E-n of 2A50).
+        /// </summary>
+        [Test]
+        public void APullUpServingASwitchBlock_IsDrawnUnderTheBlock()
+        {
+            Netlist n = SwitchSheet(4, "SMN3");
+            n.Parts.Add(new Part { Ref = "R-15E-1", Type = "R", Serves = "15E" });
+            n.Nets.Add(Net("+5V", ActiveLevel.None, "R-15E-1.1"));
+            n.Nets[0].Pins.Add(new PinReference { At = "R-15E-1.2" });
+            SchematicDrawing d = SheetLayout.Build(n, SymbolStyle.NorskData, new LayoutOptions { Catalog = new ChipCatalog(Catalog) });
+            PartFrame sw = d.Frames["15E"], r = d.Frames["R-15E-1"];
+            Assert.That(r.X, Is.EqualTo(sw.X), "in the block's column");
+            Assert.That(r.Y, Is.GreaterThan(sw.Y + sw.Height - 1), "below the block");
+            Assert.That(r.Y - (sw.Y + sw.Height), Is.LessThan(60), "right under it, not far away");
+        }
+
         private static Netlist SwitchSheet(int leverCount, string leverSignal)
         {
             Netlist n = SheetEditor.NewSheet("T", "t");

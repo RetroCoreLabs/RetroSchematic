@@ -201,6 +201,7 @@ namespace RetroSchematic.Desktop
             TbWire.IsEnabled = editing;
             TbBus.IsEnabled = editing;
             NewBusItem.IsEnabled = editing;
+            AddPassiveItem.IsEnabled = editing;
             TbBus.IsChecked = Canvas.Tool?.BusPathFor != null;
             ShowBusPanel();
             bool canBlock = editing && _session!.PickedMembers().Count > 0;
@@ -1091,6 +1092,33 @@ namespace RetroSchematic.Desktop
         }
 
         private void OnNewBus(object? sender, RoutedEventArgs e) => OpenNewBusDialog();
+
+        /// <summary>
+        /// Opens the Add passive part dialog (edit mode).
+        /// </summary>
+        /// <returns>
+        /// The dialog, already shown (the tests drive it directly), or null outside edit mode.
+        /// </returns>
+        public AddPassiveWindow? OpenAddPassiveDialog()
+        {
+            if (_session == null || _session.Editor.ReadOnly)
+            {
+                StatusText.Text = "Switch on edit mode to add a passive part.";
+                return null;
+            }
+            AddPassiveWindow dialog = new(_session);
+            dialog.Closed += (s, a) =>
+            {
+                if (dialog.Added != null)
+                    StatusText.Text = "Added " + dialog.Added + ".";
+                ShowEditState();
+            };
+            KeepForSheet(dialog);
+            dialog.Show(this);
+            return dialog;
+        }
+
+        private void OnAddPassive(object? sender, RoutedEventArgs e) => OpenAddPassiveDialog();
 
         private void ShowBusPanel()
         {

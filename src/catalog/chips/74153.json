@@ -45,33 +45,39 @@
       "controls": [
         "7"
       ],
-      "whenInactive": "low"
+      "whenInactive": "low",
+      "text": "strobe of section 1, active low; while it is high 1Y is low (function table, page 7-165)"
     },
     {
       "pin": 6,
       "name": "1C0",
-      "role": "input"
+      "role": "input",
+      "text": "data input 0 of section 1, passed to 1Y when B,A select 0"
     },
     {
       "pin": 5,
       "name": "1C1",
-      "role": "input"
+      "role": "input",
+      "text": "data input 1 of section 1, passed to 1Y when B,A select 1"
     },
     {
       "pin": 4,
       "name": "1C2",
-      "role": "input"
+      "role": "input",
+      "text": "data input 2 of section 1, passed to 1Y when B,A select 2"
     },
     {
       "pin": 3,
       "name": "1C3",
-      "role": "input"
+      "role": "input",
+      "text": "data input 3 of section 1, passed to 1Y when B,A select 3"
     },
     {
       "pin": 7,
       "name": "1Y",
       "role": "output",
-      "outputType": "totem-pole"
+      "outputType": "totem-pole",
+      "text": "output of section 1: the data input picked by B and A while 1G is low"
     },
     {
       "pin": 15,
@@ -81,33 +87,39 @@
       "controls": [
         "9"
       ],
-      "whenInactive": "low"
+      "whenInactive": "low",
+      "text": "strobe of section 2, active low; while it is high 2Y is low (function table, page 7-165)"
     },
     {
       "pin": 10,
       "name": "2C0",
-      "role": "input"
+      "role": "input",
+      "text": "data input 0 of section 2, passed to 2Y when B,A select 0"
     },
     {
       "pin": 11,
       "name": "2C1",
-      "role": "input"
+      "role": "input",
+      "text": "data input 1 of section 2, passed to 2Y when B,A select 1"
     },
     {
       "pin": 12,
       "name": "2C2",
-      "role": "input"
+      "role": "input",
+      "text": "data input 2 of section 2, passed to 2Y when B,A select 2"
     },
     {
       "pin": 13,
       "name": "2C3",
-      "role": "input"
+      "role": "input",
+      "text": "data input 3 of section 2, passed to 2Y when B,A select 3"
     },
     {
       "pin": 9,
       "name": "2Y",
       "role": "output",
-      "outputType": "totem-pole"
+      "outputType": "totem-pole",
+      "text": "output of section 2: the data input picked by B and A while 2G is low"
     }
   ],
   "functions": [

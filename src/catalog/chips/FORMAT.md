@@ -55,6 +55,13 @@ and the electrical figures. Every fact comes from a datasheet that was actually 
 | `analog` | not a logic pin (timing resistor/capacitor, reference) | `text` |
 | `nc` | not connected | |
 
+Any pin may carry `text`: what the pin does, in a few plain words, taken from a datasheet named
+in `sources` (with the page when it helps: "strobe of section 1, active low; while it is high 1Y
+is low (function table, page 7-165)"). It is never made up; a pin the datasheet says nothing
+about has no `text`. The viewer shows it on hover over the pin and in the "What it does" column
+of the Details pin table; a pin without it shows nothing there. `ChipBehaviourTests` checks that
+every `text` is words and that a file with any pin text names its datasheet in `sources`.
+
 A clear, preset, load or reset input that acts at once (not on a clock edge) is `input` with
 `"async": true` and `active`. An output that is three-state names its enable pin in `enabledBy`.
 
@@ -174,3 +181,18 @@ every pin it names exists, every output pin has an entry, every fact has a `sour
 
 Names of stored bits, internal steps, conditions and memory bits may be used in formulas like
 pin names, so they must not be the same as a pin name.
+
+### What the viewer makes from it
+
+The Details panel's "How it works" card is generated from `behaviour` alone
+(`RetroSchematic.Model/ChipHowItWorks.cs`): outputs whose formulas have the same shape form one
+group; each group gets the truth table of its first output (`ChipTruthTable.cs`: every input
+level is tried, with the enable pins active, then rows that differ in one input only are joined
+with X, as the datasheets write them; the output-enable rows come first; an output with more
+than 8 inputs, or one read from stored bits, gets no table and says why). Clock, set, clear and
+`async` rules become lines. `ChipStepper.cs` runs the stored bits step by step with 0, 1 and X
+(not known); `ChipHowItWorksTests` checks the generated tables against the datasheets'
+function tables (7486, 74153, 74157, 74S157) and runs a 7474 through clock, preset and clear.
+So an output formula must give the datasheet's level in every row of its function table,
+including the rows where preset and clear act together (the 7474's Q is
+`FF1 OR (1PR' AND 1CLR')`: both outputs are high then).

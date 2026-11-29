@@ -69,6 +69,36 @@ namespace RetroSchematic.Tests
             Assert.That(errors, Is.Empty, id + ":\n  " + string.Join("\n  ", errors));
         }
 
+        /// <summary>
+        /// A pin's <c>text</c> (what the pin does, FORMAT.md, Pins) is a string with words in
+        /// it, and a file with any pin text names the datasheet it comes from in its sources.
+        /// </summary>
+        [TestCaseSource(nameof(ChipIds))]
+        public void EveryPinText_IsWords_FromACitedDatasheet(string id)
+        {
+            using JsonDocument doc = JsonDocument.Parse(File.ReadAllText(Path.Combine(Chips, id + ".json")));
+            JsonElement root = doc.RootElement;
+            JsonElement ps = root.GetProperty("pins");
+            int texts = 0;
+            for (int i = 0; i < ps.GetArrayLength(); i++)
+            {
+                if (!ps[i].TryGetProperty("text", out JsonElement t))
+                    continue;
+                Assert.That(t.ValueKind, Is.EqualTo(JsonValueKind.String), id + " pin " + ps[i].GetProperty("pin") + ": text is not a string");
+                Assert.That(t.GetString()!.Trim(), Is.Not.Empty, id + " pin " + ps[i].GetProperty("pin") + ": empty text");
+                texts++;
+            }
+            if (texts == 0)
+                return;
+            bool cited = false;
+            if (root.TryGetProperty("sources", out JsonElement src) && src.ValueKind == JsonValueKind.Array)
+            {
+                for (int i = 0; i < src.GetArrayLength() && !cited; i++)
+                    cited = src[i].TryGetProperty("document", out JsonElement d) && d.GetString()!.Trim().Length > 0;
+            }
+            Assert.That(cited, Is.True, id + ": pin texts with no datasheet in sources");
+        }
+
         [Test]
         public void TheChecker_RefusesWhatIsWrong()
         {

@@ -143,14 +143,16 @@ namespace RetroSchematic.Tests
         public void TheRealSheet_GetsSomeWires_AndLabelsForTheFarSignals()
         {
             SchematicDrawing d = Draw(Real, SymbolStyle.NorskData);
-            Assert.That(Wires(d).Count, Is.EqualTo(850));
+            // re-measured 2026-11-29 (BUGS.md B20): the pull-ups R-15E-n now stand under switch 15E
+            Assert.That(Wires(d).Count, Is.EqualTo(876));
             int diamonds = 0;
             for (int i = 0; i < d.Items.Count; i++)
             {
                 if (d.Items[i].Role == DrawRole.NetLabel)
                     diamonds++;
             }
-            Assert.That(diamonds, Is.EqualTo(351));
+            // re-measured 2026-11-29 (BUGS.md B20): more signals get wires, fewer get labels
+            Assert.That(diamonds, Is.EqualTo(342));
         }
 
         [Test]

@@ -289,7 +289,8 @@ namespace RetroSchematic.Tests
             // chips instead of 17, 12 and 11), the router keeps each marker's room free, and the
             // backplane box is drawn on every page with its own pins there, so far fewer pins
             // need a marker
-            Assert.That(markers, Is.EqualTo(162));
+            // re-measured 2026-11-29 (BUGS.md B20): the pull-ups R-15E-n now stand under switch 15E
+            Assert.That(markers, Is.EqualTo(159));
         }
 
         private static string ReplaceFirst(string text, string what, string with)

@@ -1,0 +1,311 @@
+//
+// SPDX-License-Identifier: MIT
+// Copyright (c) 1985-2026 Ronny Hansen
+// RetroCore Labs — https://github.com/RetroCoreLabs
+//
+
+using System;
+using System.Collections.Generic;
+using System.IO;
+using NUnit.Framework;
+using RetroSchematic.Model;
+using RetroSchematic.Render;
+
+namespace RetroSchematic.Tests
+{
+    /// <summary>
+    /// The chip catalogue as data, steps 4 to 6: the pin text (what a pin does, from the chip
+    /// file's datasheet) on hover and in the pin table; the generated "How it works" card; and
+    /// the generated truth tables checked against the datasheets' own function tables, with a
+    /// 7474 run through clock, preset and clear.
+    /// </summary>
+    /// <remarks>
+    /// The function tables below are copied from TI, The TTL Data Book for Design Engineers,
+    /// 2nd edition 1976 (bitsavers components/ti/_dataBooks/1976_TI_The_TTL_Data_Book_2ed),
+    /// read from the page images on 2026-11-29:
+    ///  - 7486: section 7 (07.pdf), book page 7-65 (PDF page 64), function table;
+    ///  - 74153: 07.pdf, book page 7-165 (PDF page 164), function table;
+    ///  - 74157 and 74S157: 07.pdf, book page 7-181 (PDF page 180), function table, the
+    ///    '157 / 'S157 output column;
+    ///  - 7474: section 5 (05.pdf), book page 5-22 (PDF page 22), function table.
+    /// </remarks>
+    [TestFixture]
+    public class ChipHowItWorksTests
+    {
+        private static readonly string CatalogFolder = Path.Combine(TestContext.CurrentContext.TestDirectory, "catalog");
+        private static readonly string Sheet2A50 = Path.Combine(TestContext.CurrentContext.TestDirectory, "sheets", "nord-10", "2A50-sync-modem-buffer-1050.rsc");
+
+        private static ChipInfo Chip(string id) => new ChipCatalog(CatalogFolder).Get(id) ?? throw new InvalidOperationException("no chip " + id);
+
+        [Test]
+        public void APinText_IsRead_AndAPinWithNoTextIsEmpty()
+        {
+            ChipInfo c = Chip("74153");
+            ChipPin g = Pin(c, 1);
+            Assert.That(g.Text, Does.StartWith("strobe of section 1, active low"));
+            Assert.That(Pin(c, 16).Text, Is.Empty, "VCC has no text in the file");
+        }
+
+        [Test]
+        public void HoverOnAChipPin_AddsWhatThePinDoes_AndAPinWithNoTextAddsNothing()
+        {
+            SheetSession s = new(Sheet2A50, SymbolStyle.NorskData, CatalogFolder);
+            string? tip = s.TooltipAt("pin:13C.1");
+            Assert.That(tip, Does.Contain("13C.1 1G: strobe of section 1, active low"));
+            // the supply pin has no text: the hover has no pin line for it
+            Assert.That(s.PinTextAt("pin:13C.16"), Is.Empty);
+            string? vcc = s.TooltipAt("pin:13C.16");
+            Assert.That(vcc == null || !vcc.Contains("13C.16", StringComparison.Ordinal), Is.True);
+            // a signal's own pins keep their old hover text first
+            Assert.That(s.TooltipAt("pin:P.11"), Does.StartWith("/IOXE\nIOX enable"));
+        }
+
+        [Test]
+        public void ThePartPinTable_CarriesThePinText()
+        {
+            SheetSession s = new(Sheet2A50, SymbolStyle.NorskData, CatalogFolder);
+            PartInfo p = s.PartInfoOf("3C")!;
+            PartPinRow clr = p.Pins[0];
+            Assert.That(clr.Number, Is.EqualTo(1));
+            Assert.That(clr.Text, Does.StartWith("clear of flip-flop 1, active low"));
+            Assert.That(p.Pins[6].Text, Is.Empty, "pin 7 is GND, no text");
+        }
+
+        // ---- step 6: generated tables equal the datasheets' function tables ----
+
+        [Test]
+        public void The7486Table_IsTheDatasheetsFunctionTable()
+        {
+            // 7-65 (PDF page 64): A B -> Y
+            Same("7486", "1Y", new[] { "1A", "1B" }, new[] { "L L : L", "L H : H", "H L : H", "H H : L" });
+        }
+
+        [Test]
+        public void The74153Table_IsTheDatasheetsFunctionTable()
+        {
+            // 7-165 (PDF page 164): B A C0 C1 C2 C3 G -> Y
+            Same("74153", "1Y", new[] { "B", "A", "1C0", "1C1", "1C2", "1C3", "1G" }, new[]
+            {
+                "X X X X X X H : L",
+                "L L L X X X L : L",
+                "L L H X X X L : H",
+                "L H X L X X L : L",
+                "L H X H X X L : H",
+                "H L X X L X L : L",
+                "H L X X H X L : H",
+                "H H X X X L L : L",
+                "H H X X X H L : H",
+            });
+        }
+
+        [TestCase("74157")]
+        [TestCase("74S157")]
+        public void The157Table_IsTheDatasheetsFunctionTable(string id)
+        {
+            // 7-181 (PDF page 180): STROBE SELECT A B -> Y ('157, 'L157, 'LS157, 'S157)
+            Same(id, "1Y", new[] { "STROBE", "SELECT", "1A", "1B" }, new[]
+            {
+                "H X X X : L",
+                "L L L X : L",
+                "L L H X : H",
+                "L H X L : L",
+                "L H X H : H",
+            });
+        }
+
+        [Test]
+        public void The7474_GivesTheDatasheetsFunctionTable()
+        {
+            // 5-22 (PDF page 22): PRESET CLEAR CLOCK D -> Q Q-bar
+            ChipInfo c = Chip("7474");
+            for (int d = 0; d < 2; d++)
+            {
+                // L H X X -> H L ; H L X X -> L H ; L L X X -> H* H*
+                ChipStepper s = new(c);
+                Apply(s, pr: false, clr: true, ck: false, d: d == 1);
+                Assert.That(Q(s), Is.EqualTo("H L"));
+                Apply(s, pr: true, clr: false, ck: true, d: d == 1);
+                Assert.That(Q(s), Is.EqualTo("L H"));
+                Apply(s, pr: false, clr: false, ck: false, d: d == 1);
+                Assert.That(Q(s), Is.EqualTo("H H"));
+            }
+            for (int q0 = 0; q0 < 2; q0++)
+            {
+                for (int d = 0; d < 2; d++)
+                {
+                    // H H up D -> D, not D
+                    ChipStepper s = Start(c, q0 == 1);
+                    Apply(s, true, true, false, d == 1);
+                    Apply(s, true, true, true, d == 1);
+                    Assert.That(Q(s), Is.EqualTo(d == 1 ? "H L" : "L H"));
+
+                    // H H L X -> Q0, Q0-bar
+                    s = Start(c, q0 == 1);
+                    Apply(s, true, true, false, d == 1);
+                    Assert.That(Q(s), Is.EqualTo(q0 == 1 ? "H L" : "L H"));
+                }
+            }
+        }
+
+        [Test]
+        public void A7474_RunsThroughClockPresetAndClear()
+        {
+            ChipStepper s = new(Chip("7474"));
+            Assert.That(Q(s), Is.EqualTo("X X"), "nothing set yet: not known");
+            Apply(s, true, false, false, false);
+            Assert.That(Q(s), Is.EqualTo("L H"), "clear low: Q low at once");
+            Apply(s, true, true, false, true);
+            Assert.That(Q(s), Is.EqualTo("L H"), "clear back high, clock low: holds");
+            Apply(s, true, true, true, true);
+            Assert.That(Q(s), Is.EqualTo("H L"), "clock up with D high");
+            Apply(s, true, true, true, false);
+            Assert.That(Q(s), Is.EqualTo("H L"), "D changes while the clock stays high: no edge, holds");
+            Apply(s, true, true, false, false);
+            Assert.That(Q(s), Is.EqualTo("H L"), "clock down: holds");
+            Apply(s, true, true, true, false);
+            Assert.That(Q(s), Is.EqualTo("L H"), "clock up with D low");
+            Apply(s, false, true, true, false);
+            Assert.That(Q(s), Is.EqualTo("H L"), "preset low: Q high at once, whatever the clock");
+            Apply(s, true, true, false, false);
+            Apply(s, true, true, true, false);
+            Assert.That(Q(s), Is.EqualTo("L H"), "preset released, clock up with D low");
+            Apply(s, false, false, false, false);
+            Assert.That(Q(s), Is.EqualTo("H H"), "preset and clear both low: both outputs high");
+            Apply(s, true, true, false, false);
+            Assert.That(Q(s), Is.EqualTo("X X"), "both released together: the datasheet says it is not stable");
+            Assert.That(s.Output("2Q"), Is.EqualTo("X"), "the other flip-flop was never touched");
+        }
+
+        [Test]
+        public void TheStepper_RefusesAOneShot()
+        {
+            Assert.Throws<NotSupportedException>(() => new ChipStepper(Chip("74121")));
+        }
+
+        // ---- step 5: the card ----
+
+        [Test]
+        public void The74153Card_HasTheTwoHalvesBox_WithTheSheetsNames()
+        {
+            SheetSession s = new(Sheet2A50, SymbolStyle.NorskData, CatalogFolder);
+            PartInfo p = s.PartInfoOf("13C")!;
+            ChipHowItWorks how = p.How!;
+            Assert.That(how.Sentence, Does.StartWith("Dual 4-line-to-1-line data selector/multiplexer: 2 outputs from 12 inputs"));
+            Assert.That(how.Groups, Has.Count.EqualTo(1));
+            HowGroup g = how.Groups[0];
+            Assert.That(g.Outputs, Is.EqualTo(new[] { "1Y", "2Y" }));
+            Assert.That(g.Band, Is.EqualTo("select (both halves)"));
+            Assert.That(g.Shared, Is.EqualTo(new[] { "B", "A" }));
+            Assert.That(g.Sections[0].Title, Is.EqualTo("half 1"));
+            Assert.That(g.Sections[0].Pins, Is.EqualTo(new[] { "1G", "1C0", "1C1", "1C2", "1C3", "1Y" }));
+            Assert.That(g.Sections[1].Pins, Is.EqualTo(new[] { "2G", "2C0", "2C1", "2C2", "2C3", "2Y" }));
+            // the sheet's own names: the select pins are on signals of this card
+            Assert.That(p.PinSignals.ContainsKey("A"), Is.True);
+            Assert.That(p.PinSignals.ContainsKey("B"), Is.True);
+            Assert.That(g.Table.Rows[0].ToString(), Is.EqualTo("X X X X X X H : L"), "the output-enable row first");
+        }
+
+        [Test]
+        public void The157Card_SharesSelectAndStrobe_OverFourSections()
+        {
+            ChipHowItWorks how = ChipHowItWorks.Of(Chip("74157"))!;
+            HowGroup g = how.Groups[0];
+            Assert.That(g.Outputs, Has.Count.EqualTo(4));
+            Assert.That(g.Band, Is.EqualTo("select (all 4 sections)"));
+            Assert.That(g.Shared, Is.EqualTo(new[] { "STROBE", "SELECT" }));
+        }
+
+        [Test]
+        public void The7474Card_HasClockAsyncAndOutputLines()
+        {
+            ChipHowItWorks how = ChipHowItWorks.Of(Chip("7474"))!;
+            List<string> lines = new();
+            for (int i = 0; i < how.Rows.Count; i++)
+                lines.Add(how.Rows[i].Kind + ": " + how.Rows[i].Text);
+            Assert.That(lines, Does.Contain("clock: 1CK up (L->H): FF1 = 1D"));
+            Assert.That(lines, Does.Contain("async: 1PR low: FF1 = 1 at once"));
+            Assert.That(lines, Does.Contain("async: 1CLR low: FF1 = 0 at once"));
+            Assert.That(lines, Does.Contain("output: 1Q = FF1 OR (1PR' AND 1CLR')"));
+            Assert.That(how.Sentence, Does.Contain("2 stored bits changed by 1CK, 2CK"));
+        }
+
+        [Test]
+        public void A74240Card_HasAnOutputEnableRow_ThatFloats()
+        {
+            ChipHowItWorks how = ChipHowItWorks.Of(Chip("74240"))!;
+            TruthTable t = how.Groups[0].Table;
+            Assert.That(t.Refused, Is.Empty);
+            Assert.That(t.Rows[0].Output, Is.EqualTo("Z"));
+        }
+
+        [Test]
+        public void AFallingClock_IsCalledDown()
+        {
+            Assert.That(ChipHowItWorks.EdgeWords("falling"), Is.EqualTo("down (H->L)"));
+            Assert.That(ChipHowItWorks.EdgeWords("rising"), Is.EqualTo("up (L->H)"));
+        }
+
+        [TestCaseSource(typeof(ChipBehaviourTests), nameof(ChipBehaviourTests.ChipIds))]
+        public void EveryChip_GetsACard(string id)
+        {
+            ChipInfo c = Chip(id);
+            ChipHowItWorks? how = ChipHowItWorks.Of(c);
+            Assert.That(how, Is.Not.Null);
+            Assert.That(how!.Sentence, Is.Not.Empty);
+        }
+
+        private static ChipPin Pin(ChipInfo c, int number)
+        {
+            for (int i = 0; i < c.Pins.Count; i++)
+            {
+                if (c.Pins[i].Number == number)
+                    return c.Pins[i];
+            }
+            throw new InvalidOperationException("no pin " + number);
+        }
+
+        // the generated table of an output, rows written in the datasheet's column order, equals
+        // the datasheet's rows (as sets: the books do not all use one row order)
+        private static void Same(string id, string output, string[] columns, string[] datasheet)
+        {
+            ChipInfo c = Chip(id);
+            BehaviourOutput? o = null;
+            for (int i = 0; i < c.Behaviour!.Outputs.Count; i++)
+            {
+                if (c.Behaviour.Outputs[i].Pin == output)
+                    o = c.Behaviour.Outputs[i];
+            }
+            TruthTable t = ChipTruthTables.Of(c, o!);
+            Assert.That(t.Refused, Is.Empty);
+            Assert.That(t.Columns, Is.EquivalentTo(columns));
+            List<string> got = new();
+            for (int r = 0; r < t.Rows.Count; r++)
+            {
+                string[] cells = new string[columns.Length];
+                for (int k = 0; k < columns.Length; k++)
+                    cells[k] = t.Rows[r].Inputs[t.Columns.IndexOf(columns[k])];
+                got.Add(string.Join(" ", cells) + " : " + t.Rows[r].Output);
+            }
+            Assert.That(got, Is.EquivalentTo(datasheet), id + " generated:\n" + string.Join("\n", got));
+        }
+
+        private static ChipStepper Start(ChipInfo c, bool high)
+        {
+            ChipStepper s = new(c);
+            Apply(s, !high, high, false, false);
+            Apply(s, true, true, false, false);
+            return s;
+        }
+
+        private static void Apply(ChipStepper s, bool pr, bool clr, bool ck, bool d)
+        {
+            s.Set("1PR", pr);
+            s.Set("1CLR", clr);
+            s.Set("1CK", ck);
+            s.Set("1D", d);
+            s.Step();
+        }
+
+        private static string Q(ChipStepper s) => s.Output("1Q") + " " + s.Output("/1Q");
+    }
+}

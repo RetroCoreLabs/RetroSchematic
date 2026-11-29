@@ -58,7 +58,8 @@ namespace RetroSchematic.Tests
             SheetSession s = new(real, SymbolStyle.NorskData, DemoSheetLayoutTests.Catalog);
             s.Editor.ReadOnly = false;
             List<string> nets = new(s.Drawing.WireBranches.Keys);
-            Assert.That(nets.Count, Is.EqualTo(66));
+            // re-measured 2026-11-29 (BUGS.md B20): the pull-ups R-15E-n now stand under switch 15E (SMN3, IDENT2 and IDENT3 get wires now)
+            Assert.That(nets.Count, Is.EqualTo(69), string.Join(", ", nets));
             Dictionary<string, string> before = new();
             for (int i = 0; i < nets.Count; i++)
                 before[nets[i]] = Shape(s.Drawing, nets[i]);

@@ -56,6 +56,8 @@
                   ToolTip.Tip="Keep this wire exactly where it is now; it is saved with the sheet"/>
         <MenuItem Header="Route the picked signal _automatically again" Click="OnFreeWire" x:Name="FreeWireItem" IsEnabled="False"/>
         <Separator/>
+        <MenuItem Header="Add _passive part..." Click="OnAddPassive" x:Name="AddPassiveItem" IsEnabled="False"
+                  ToolTip.Tip="Add a resistor, capacitor, diode, strap, resistor network or switch block (edit mode)"/>
         <MenuItem Header="New _bus..." Click="OnNewBus" x:Name="NewBusItem" IsEnabled="False"
                   ToolTip.Tip="Name a bus, tick its signals, then click out its path (drawing only)"/>
         <Separator/>

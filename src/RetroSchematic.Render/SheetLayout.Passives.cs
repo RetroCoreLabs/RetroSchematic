@@ -100,45 +100,67 @@ namespace RetroSchematic.Render
         /// Places the passive parts that have no position of their own: just below the chip they
         /// serve (<see cref="Part.Serves"/>), else below the first chip that shares a signal with
         /// them that is not a supply line, else below everything; each moved down past anything it
-        /// would cover.
+        /// would cover. A passive part that serves another passive part (the pull-ups R-15E-n of
+        /// the switch block 15E on 2A50) is placed in a second round, below the part it serves
+        /// once that part has its place.
         /// </summary>
         private static void PlaceNearChips(Netlist netlist, PartPlan[] plans, bool[] nearChip, List<PartPlan> placed, double left)
         {
             double bottom = Margin + 42;
             for (int i = 0; i < placed.Count; i++)
                 bottom = Math.Max(bottom, placed[i].Y + placed[i].Height + PartGap + 18);
-            for (int i = 0; i < plans.Length; i++)
+            // round 0: parts that serve a chip or nothing; round 1: parts that serve a passive part
+            for (int round = 0; round < 2; round++)
             {
-                if (!nearChip[i])
-                    continue;
-                PartPlan? anchor = AnchorOf(netlist, plans, nearChip, plans[i].Part);
-                if (anchor != null)
+                for (int i = 0; i < plans.Length; i++)
                 {
-                    plans[i].X = Snap(anchor.X);
-                    plans[i].Y = Snap(anchor.Y + anchor.Height + PartGap);
+                    if (!nearChip[i] || ServesPassive(plans, nearChip, plans[i].Part) != (round == 1))
+                        continue;
+                    Place(netlist, plans, nearChip, placed, left, bottom, i);
                 }
-                else
-                {
-                    plans[i].X = Snap(Margin + left + plans[i].LeftReach);
-                    plans[i].Y = Snap(bottom);
-                }
-                for (bool moved = true; moved;)
-                {
-                    moved = false;
-                    for (int j = 0; j < placed.Count; j++)
-                    {
-                        if (Covers(plans[i], placed[j]))
-                        {
-                            plans[i].Y = Snap(placed[j].Y + placed[j].Height + PartGap + 18);
-                            moved = true;
-                        }
-                    }
-                }
-                placed.Add(plans[i]);
             }
         }
 
-        private static PartPlan? AnchorOf(Netlist netlist, PartPlan[] plans, bool[] nearChip, Part part)
+        // true when the part serves a part that is itself placed among the passives
+        private static bool ServesPassive(PartPlan[] plans, bool[] nearChip, Part part)
+        {
+            for (int i = 0; part.Serves != null && i < plans.Length; i++)
+            {
+                if (nearChip[i] && plans[i].Part.Ref == part.Serves)
+                    return true;
+            }
+            return false;
+        }
+
+        private static void Place(Netlist netlist, PartPlan[] plans, bool[] nearChip, List<PartPlan> placed, double left, double bottom, int i)
+        {
+            PartPlan? anchor = AnchorOf(netlist, plans, nearChip, placed, plans[i].Part);
+            if (anchor != null)
+            {
+                plans[i].X = Snap(anchor.X);
+                plans[i].Y = Snap(anchor.Y + anchor.Height + PartGap);
+            }
+            else
+            {
+                plans[i].X = Snap(Margin + left + plans[i].LeftReach);
+                plans[i].Y = Snap(bottom);
+            }
+            for (bool moved = true; moved;)
+            {
+                moved = false;
+                for (int j = 0; j < placed.Count; j++)
+                {
+                    if (Covers(plans[i], placed[j]))
+                    {
+                        plans[i].Y = Snap(placed[j].Y + placed[j].Height + PartGap + 18);
+                        moved = true;
+                    }
+                }
+            }
+            placed.Add(plans[i]);
+        }
+
+        private static PartPlan? AnchorOf(Netlist netlist, PartPlan[] plans, bool[] nearChip, List<PartPlan> placed, Part part)
         {
             string? target = part.Serves;
             if (target == null)
@@ -163,7 +185,8 @@ namespace RetroSchematic.Render
             }
             for (int i = 0; target != null && i < plans.Length; i++)
             {
-                if (!nearChip[i] && plans[i].Part.Ref == target)
+                // a chip, or a passive part that already has its place (a switch block)
+                if (plans[i].Part.Ref == target && (!nearChip[i] || placed.Contains(plans[i])))
                     return plans[i];
             }
             return null;

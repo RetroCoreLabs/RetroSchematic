@@ -53,6 +53,12 @@ namespace RetroSchematic.Model
         public string OutputType { get; set; } = "";
 
         /// <summary>
+        /// What the pin does, in the words of the datasheet named in the chip file's sources
+        /// (the pin's <c>text</c> field); empty when the file has none, and then nothing is shown.
+        /// </summary>
+        public string Text { get; set; } = "";
+
+        /// <summary>
         /// The key of a pin name: <c>/NAME</c> when inverted, else the name.
         /// </summary>
         /// <param name="name">
@@ -104,6 +110,12 @@ namespace RetroSchematic.Model
         /// of its own is read from 74240 (same pins and logic, other timing). Null for its own file.
         /// </summary>
         public string? ReadFrom { get; set; }
+
+        /// <summary>
+        /// The structured behaviour (the file's <c>behaviour</c> object), or null when the file
+        /// has none.
+        /// </summary>
+        public ChipBehaviour? Behaviour { get; set; }
     }
 
     /// <summary>
@@ -370,6 +382,7 @@ namespace RetroSchematic.Model
                     Inverted = p.TryGetProperty("inverted", out JsonElement inv) && inv.ValueKind == JsonValueKind.True,
                     Role = p.TryGetProperty("role", out JsonElement r) ? r.GetString() ?? "" : "",
                     OutputType = p.TryGetProperty("outputType", out JsonElement ot) ? ot.GetString() ?? "" : "",
+                    Text = p.TryGetProperty("text", out JsonElement tx) && tx.ValueKind == JsonValueKind.String ? tx.GetString() ?? "" : "",
                 });
             }
             if (root.TryGetProperty("functions", out JsonElement fs) && fs.ValueKind == JsonValueKind.Array)
@@ -387,6 +400,8 @@ namespace RetroSchematic.Model
                         info.Gates.Add(g);
                 }
             }
+            if (root.TryGetProperty("behaviour", out JsonElement be) && be.ValueKind == JsonValueKind.Object)
+                info.Behaviour = ChipBehaviour.Parse(be);
             return info;
         }
 

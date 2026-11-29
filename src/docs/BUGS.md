@@ -402,3 +402,44 @@ only when `BusProblems` names it.
 **What a fix needs.** A bus path for each drawn page, or a fresh route of a split page's buses
 from where its members' pins are on that page (not from the card page's two path ends). Which of
 the two is wanted is the owner's call.
+
+## B19 - the 7474's Q output was not high while preset and clear both act (fixed 2026-11-29)
+
+**What happened.** In `catalog/chips/7474.json` the behaviour said `1Q = FF1` and
+`/1Q = NOT FF1 OR (1PR' AND 1CLR')`. The function table (TI The TTL Data Book, 2nd ed. 1976,
+page 5-22, PDF page 22 of `05.pdf`) gives Q = H and Q-bar = H while PRESET and CLEAR are both
+low. With both acting the stored bit is not known (the file says neither wins), so the old Q
+formula gave "not known" where the datasheet says high. Found by the new step model
+(`ChipStepper`) checked against that table.
+
+**Fix.** `1Q = FF1 OR (1PR' AND 1CLR')`, the same for 2Q. The truth-table record
+`tests/RetroSchematic.Tests/Data/pin-rename-truth.json` (kept from the pin rename) has these
+two entries changed to the new formulas' tables, `7474|out0|1Q` and `7474|out2|2Q`, and nothing
+else.
+
+## B20 - a part serving a switch block was drawn far from it; four 2A50 layout counts re-measured (fixed 2026-11-29)
+
+**What happened.** A passive part with no place of its own is drawn under the part it serves
+(`SheetLayout.PlaceNearChips`), but only a chip could be that part. The pull-ups R-15E-1..4 on
+2A50 serve the switch block 15E, which is itself a passive part, so they went to the bottom of
+the sheet, far from it.
+
+**Fix.** Passive parts are placed in two rounds; a part serving a passive part is placed in the
+second, under that part. `PassivePartTests.APullUpServingASwitchBlock_IsDrawnUnderTheBlock`
+fails without the change. On 2A50 the freed room changes the routing, and four measured numbers
+were set again, each with this entry named at the assert: wire pieces 850 -> 876 and name labels 351 -> 342
+(`LayoutCleanTests`), off-page markers in split mode 162 -> 159 (`PageTests`), junction dots
+25 -> 28 (`StyleTests`), signals drawn with wires 66 -> 69 (`SavedLayoutTests`: SMN3, IDENT2 and
+IDENT3 now get wires; the lists before and after were compared).
+
+## B21 - the step model does not run one-shots or memory arrays (opened 2026-11-29)
+
+**What happens.** `ChipStepper` (Model) runs flip-flops, latches and counters from the chip
+files' behaviour data. A chip with a one-shot (74121, 74123, 74221) or a memory array (RAMs,
+PROMs) is refused with `NotSupportedException` naming this entry
+(`ChipHowItWorksTests.TheStepper_RefusesAOneShot`).
+
+**What a fix needs.** A one-shot needs time (its pulse width comes from a resistor and a
+capacitor, in the datasheet's words in `pulseWidth`), so it belongs in the timed logic
+simulator of PLAN.md section 9. A memory needs the array's words held and the address and write
+rules of `memory` run.

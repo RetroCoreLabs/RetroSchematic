@@ -42,71 +42,84 @@
         "9",
         "12"
       ],
-      "whenInactive": "low"
+      "whenInactive": "low",
+      "text": "strobe, common to all four sections, active low; while it is high every Y output is low (function table, page 7-181)"
     },
     {
       "pin": 2,
       "name": "1A",
-      "role": "input"
+      "role": "input",
+      "text": "input A of section 1, passed to 1Y while SELECT is low"
     },
     {
       "pin": 3,
       "name": "1B",
-      "role": "input"
+      "role": "input",
+      "text": "input B of section 1, passed to 1Y while SELECT is high"
     },
     {
       "pin": 4,
       "name": "1Y",
       "role": "output",
-      "outputType": "totem-pole"
+      "outputType": "totem-pole",
+      "text": "output of section 1, true data (the A or B input picked by SELECT)"
     },
     {
       "pin": 5,
       "name": "2A",
-      "role": "input"
+      "role": "input",
+      "text": "input A of section 2, passed to 2Y while SELECT is low"
     },
     {
       "pin": 6,
       "name": "2B",
-      "role": "input"
+      "role": "input",
+      "text": "input B of section 2, passed to 2Y while SELECT is high"
     },
     {
       "pin": 7,
       "name": "2Y",
       "role": "output",
-      "outputType": "totem-pole"
+      "outputType": "totem-pole",
+      "text": "output of section 2, true data (the A or B input picked by SELECT)"
     },
     {
       "pin": 11,
       "name": "3A",
-      "role": "input"
+      "role": "input",
+      "text": "input A of section 3, passed to 3Y while SELECT is low"
     },
     {
       "pin": 10,
       "name": "3B",
-      "role": "input"
+      "role": "input",
+      "text": "input B of section 3, passed to 3Y while SELECT is high"
     },
     {
       "pin": 9,
       "name": "3Y",
       "role": "output",
-      "outputType": "totem-pole"
+      "outputType": "totem-pole",
+      "text": "output of section 3, true data (the A or B input picked by SELECT)"
     },
     {
       "pin": 14,
       "name": "4A",
-      "role": "input"
+      "role": "input",
+      "text": "input A of section 4, passed to 4Y while SELECT is low"
     },
     {
       "pin": 13,
       "name": "4B",
-      "role": "input"
+      "role": "input",
+      "text": "input B of section 4, passed to 4Y while SELECT is high"
     },
     {
       "pin": 12,
       "name": "4Y",
       "role": "output",
-      "outputType": "totem-pole"
+      "outputType": "totem-pole",
+      "text": "output of section 4, true data (the A or B input picked by SELECT)"
     }
   ],
   "functions": [

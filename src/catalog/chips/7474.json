@@ -29,18 +29,21 @@
       "controls": [
         "5",
         "6"
-      ]
+      ],
+      "text": "clear of flip-flop 1, active low: Q low and Q-bar high at once, whatever the clock (function table, page 5-22)"
     },
     {
       "pin": 2,
       "name": "1D",
-      "role": "input"
+      "role": "input",
+      "text": "data input of flip-flop 1, taken at the rising clock edge"
     },
     {
       "pin": 3,
       "name": "1CK",
       "role": "clock",
-      "edge": "rising"
+      "edge": "rising",
+      "text": "clock of flip-flop 1: D is stored on the rising edge (L->H)"
     },
     {
       "pin": 4,
@@ -51,20 +54,23 @@
       "controls": [
         "5",
         "6"
-      ]
+      ],
+      "text": "preset of flip-flop 1, active low: Q high and Q-bar low at once, whatever the clock"
     },
     {
       "pin": 5,
       "name": "1Q",
       "role": "output",
-      "outputType": "totem-pole"
+      "outputType": "totem-pole",
+      "text": "output Q of flip-flop 1; high together with Q-bar while preset and clear are both low (not stable)"
     },
     {
       "pin": 6,
       "name": "1Q",
       "inverted": true,
       "role": "output",
-      "outputType": "totem-pole"
+      "outputType": "totem-pole",
+      "text": "output Q-bar of flip-flop 1, the inverse of Q; high together with Q while preset and clear are both low"
     },
     {
       "pin": 7,
@@ -76,13 +82,15 @@
       "name": "2Q",
       "inverted": true,
       "role": "output",
-      "outputType": "totem-pole"
+      "outputType": "totem-pole",
+      "text": "output Q-bar of flip-flop 2, the inverse of Q; high together with Q while preset and clear are both low"
     },
     {
       "pin": 9,
       "name": "2Q",
       "role": "output",
-      "outputType": "totem-pole"
+      "outputType": "totem-pole",
+      "text": "output Q of flip-flop 2; high together with Q-bar while preset and clear are both low (not stable)"
     },
     {
       "pin": 10,
@@ -93,18 +101,21 @@
       "controls": [
         "9",
         "8"
-      ]
+      ],
+      "text": "preset of flip-flop 2, active low: Q high and Q-bar low at once, whatever the clock"
     },
     {
       "pin": 11,
       "name": "2CK",
       "role": "clock",
-      "edge": "rising"
+      "edge": "rising",
+      "text": "clock of flip-flop 2: D is stored on the rising edge (L->H)"
     },
     {
       "pin": 12,
       "name": "2D",
-      "role": "input"
+      "role": "input",
+      "text": "data input of flip-flop 2, taken at the rising clock edge"
     },
     {
       "pin": 13,
@@ -115,7 +126,8 @@
       "controls": [
         "9",
         "8"
-      ]
+      ],
+      "text": "clear of flip-flop 2, active low: Q low and Q-bar high at once, whatever the clock (function table, page 5-22)"
     },
     {
       "pin": 14,
@@ -406,7 +418,7 @@
     "outputs": [
       {
         "pin": "1Q",
-        "formula": "1Q = FF1",
+        "formula": "1Q = FF1 OR (1PR' AND 1CLR')",
         "type": "totem-pole",
         "source": "5-22 (PDF page 22) - TI The TTL Data Book for Design Engineers"
       },
@@ -418,7 +430,7 @@
       },
       {
         "pin": "2Q",
-        "formula": "2Q = FF2",
+        "formula": "2Q = FF2 OR (2PR' AND 2CLR')",
         "type": "totem-pole",
         "source": "5-22 (PDF page 22) - TI The TTL Data Book for Design Engineers"
       },

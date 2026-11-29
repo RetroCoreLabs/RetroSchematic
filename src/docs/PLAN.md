@@ -96,21 +96,15 @@ and the MCP tools. Left:
   Each one is stored as OCR'd text (Markdown) of the pages that chip needs, plus its figures
   (pinout, function table, timing) made again as SVG from the original PDF, so it stays small
   but useful. The web link to the original PDF is kept in the chip file. Not started.
-- Passive parts, follow-up: window, an edit-mode menu entry to add a passive part (the MCP
-  tool `add_passive` and `SheetEditor.AddPassive` exist). 2A50: the pull-ups of the
-  open-collector bus lines CONNECT, INPUT, LEV10 and LEV12 are not on the sheet (reading
-  question, docs/2A50-passives-and-pins.md); a passive serving a part that is not a chip (the
-  switch pull-ups R-15E-n) is drawn far from it.
+- 2A50: the pull-ups of the open-collector bus lines CONNECT, INPUT, LEV10 and LEV12 are not
+  on the sheet (reading question, docs/2A50-passives-and-pins.md).
 - ND-100 plug rows in pin references (`P.C.a.17`): see section 8.
-- Chip catalogue as data. Steps 1 and 2 are done: the formula reader
-  (`RetroSchematic.Model/ChipFormula.cs`) and the structured `behaviour` of every chip file
-  (`catalog/chips/FORMAT.md`, Behaviour; `RetroSchematic.Model/ChipBehaviour.cs`;
-  `ChipBehaviourTests` checks every chip file). Inverted pin names are done (base name + `inverted`, `/NAME` in formulas). Still to do, in this order: (4) function text per pin (hover + Details column); (5) the
-  generated "How it works" card in Details (sentence, truth table, output-enable row, clock row
-  with up L->H / down H->L, async rows; muxes 74153/74157/74S157 with the sheet's own mapping
-  and the two-halves box with the "select (both halves)" band); (6) tests: generated truth
-  tables equal the datasheets' function tables (test data with page citations), a 7474
-  sequence test.
+- Chip catalogue as data: pin texts (the pin `text` field, catalog/chips/FORMAT.md) are filled
+  for the chips whose datasheet was read for it: 74153, 74157, 74S157, 7486, 7474, and the
+  106 files that had some before. The other chip files still lack text on most pins; fill them
+  from their cited datasheets as the cards are read. More function tables can go into
+  `ChipHowItWorksTests` the same way (with the page). One-shots and memories in the step model:
+  BUGS.md B21.
 - Logic simulator and MCP tools (section 9), first test the ICW 2215 octal write on 2A50.
 
 ## 0. Sheet 2A50 - what the wire reading left open

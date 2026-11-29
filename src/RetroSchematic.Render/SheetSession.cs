@@ -892,7 +892,8 @@ namespace RetroSchematic.Render
 
         /// <summary>
         /// The hover text for an item of the drawing: for anything of a signal (wire, label, pin)
-        /// its name, the first line of its description, its drive and driving pin; else null.
+        /// its name, the first line of its description, its drive and driving pin; for a chip pin
+        /// whose chip file says what the pin does, a line with that text too; else null.
         /// </summary>
         /// <param name="owner">
         /// The owner of the item under the pointer.
@@ -903,7 +904,42 @@ namespace RetroSchematic.Render
         public string? TooltipAt(string owner)
         {
             string key = owner.Length == 0 ? "" : SignalAt(owner);
-            return key.Length == 0 ? null : SignalInfoOf(key)?.Tooltip();
+            string? signal = key.Length == 0 ? null : SignalInfoOf(key)?.Tooltip();
+            string pin = owner.Length == 0 ? "" : PinTextAt(owner);
+            if (pin.Length == 0)
+                return signal;
+            return signal == null ? pin : signal + "\n" + pin;
+        }
+
+        /// <summary>
+        /// For a chip pin, the pin and what it does from the chip file: <c>13C.1 1G: strobe ...</c>;
+        /// empty for anything else and for a pin whose file says nothing.
+        /// </summary>
+        /// <param name="owner">
+        /// The owner of the item under the pointer.
+        /// </param>
+        /// <returns>
+        /// The line, or empty.
+        /// </returns>
+        public string PinTextAt(string owner)
+        {
+            SheetEditor ed = LevelOf(owner, out string local, out _);
+            if (!local.StartsWith("pin:", StringComparison.Ordinal))
+                return "";
+            string at = local.Substring(4);
+            int dot = at.LastIndexOf('.');
+            if (at.IndexOf(':') >= 0 || dot <= 0
+                || !int.TryParse(at.AsSpan(dot + 1), System.Globalization.NumberStyles.None, System.Globalization.CultureInfo.InvariantCulture, out int number))
+                return "";
+            Part? part = ed.FindPart(at.Substring(0, dot));
+            ChipInfo? chip = part == null ? null : ed.Catalog?.Get(part.Type);
+            for (int i = 0; chip != null && i < chip.Pins.Count; i++)
+            {
+                ChipPin p = chip.Pins[i];
+                if (p.Number == number && p.Text.Length > 0)
+                    return at + " " + SignalNames.PinLine(p, NameStyle) + ": " + p.Text;
+            }
+            return "";
         }
 
         /// <summary>

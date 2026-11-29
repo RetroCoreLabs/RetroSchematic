@@ -187,6 +187,13 @@
 
   <!-- the pin table: header, rows with alternating shading, the driver row marked; the
        "inputs of the driving gate" rows in a signal's Electrical card look the same -->
+  <!-- the How it works card: the box round the sections of a mux, and its shared band -->
+  <Style Selector="Border.how-box">
+    <Setter Property="BorderBrush" Value="{DynamicResource FluentBorderLightBrush}"/>
+  </Style>
+  <Style Selector="Border.pin-head">
+    <Setter Property="Background" Value="{DynamicResource FluentBorderLightBrush}"/>
+  </Style>
   <Style Selector="Grid.pin-head TextBlock">
     <Setter Property="Foreground" Value="{DynamicResource FluentTextSecondaryBrush}"/>
     <Setter Property="FontFamily" Value="{DynamicResource FluentFontFamily}"/>

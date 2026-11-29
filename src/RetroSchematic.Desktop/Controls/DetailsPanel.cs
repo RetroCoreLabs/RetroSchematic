@@ -242,6 +242,8 @@ namespace RetroSchematic.Desktop.Controls
                 pins.Children.Add(PartRow(i, r));
             }
             Card("IconPinTable", "Pins (" + p.Pins.Count.ToString(CultureInfo.InvariantCulture) + ")", pins);
+            if (p.How != null)
+                Card("IconDescription", "How it works", HowCard(p.How, p.PinSignals));
         }
 
         /// <summary>
@@ -455,6 +457,103 @@ namespace RetroSchematic.Desktop.Controls
                 }
             }
             return _folded.Contains(key);
+        }
+
+        // the generated "How it works" card: sentence, a table per group of alike outputs (with
+        // the sections box and its shared band when the outputs share inputs), then the lines
+        private static StackPanel HowCard(ChipHowItWorks how, Dictionary<string, string> signals)
+        {
+            StackPanel body = Body();
+            TextBlock sentence = Text(how.Sentence, "detail-value");
+            sentence.TextWrapping = TextWrapping.Wrap;
+            body.Children.Add(sentence);
+            for (int g = 0; g < how.Groups.Count; g++)
+            {
+                HowGroup group = how.Groups[g];
+                if (group.Sections.Count > 0)
+                    body.Children.Add(SectionsBox(group, signals));
+                TruthTable t = group.Table;
+                // the stored and the too-wide outputs are said in the lines below the tables
+                if (t.Refused.Length > 0)
+                    continue;
+                string title = string.Join(", ", group.Outputs);
+                body.Children.Add(Text(title + (group.Outputs.Count > 1 ? " (table for " + group.Outputs[0] + ", the others alike)" : ""), "detail-muted"));
+                body.Children.Add(TruthGrid(t, group.Sections.Count > 0 ? null : signals));
+            }
+            for (int i = 0; i < how.Rows.Count; i++)
+            {
+                TextBlock line = Text(how.Rows[i].Kind + ": " + how.Rows[i].Text, "detail-value");
+                line.TextWrapping = TextWrapping.Wrap;
+                body.Children.Add(line);
+            }
+            return body;
+        }
+
+        // the box of a group whose outputs share inputs: the band with the shared inputs on top,
+        // then one column per section, every pin with the sheet's own signal name
+        private static Border SectionsBox(HowGroup group, Dictionary<string, string> signals)
+        {
+            StackPanel inner = new() { Spacing = 2 };
+            Border band = new() { Padding = new Avalonia.Thickness(4, 2), Margin = new Avalonia.Thickness(0, 0, 0, 4) };
+            band.Classes.Add("pin-head");
+            System.Text.StringBuilder sb = new();
+            sb.Append(group.Band).Append(": ");
+            for (int i = 0; i < group.Shared.Count; i++)
+                sb.Append(i > 0 ? ", " : "").Append(PinAndSignal(group.Shared[i], signals));
+            TextBlock bandText = Text(sb.ToString(), "detail-value");
+            bandText.TextWrapping = TextWrapping.Wrap;
+            band.Child = bandText;
+            inner.Children.Add(band);
+            Grid columns = new();
+            for (int s = 0; s < group.Sections.Count; s++)
+            {
+                columns.ColumnDefinitions.Add(new ColumnDefinition(1, Avalonia.Controls.GridUnitType.Star));
+                StackPanel col = new() { Margin = new Avalonia.Thickness(0, 0, 6, 0) };
+                col.Children.Add(Text(group.Sections[s].Title, "detail-muted"));
+                for (int i = 0; i < group.Sections[s].Pins.Count; i++)
+                    col.Children.Add(Text(PinAndSignal(group.Sections[s].Pins[i], signals), "detail-mono"));
+                Grid.SetColumn(col, s);
+                columns.Children.Add(col);
+            }
+            inner.Children.Add(columns);
+            Border box = new() { Child = inner, BorderThickness = new Avalonia.Thickness(1), Padding = new Avalonia.Thickness(4), Margin = new Avalonia.Thickness(0, 4, 0, 4) };
+            box.Classes.Add("how-box");
+            return box;
+        }
+
+        private static string PinAndSignal(string pin, Dictionary<string, string> signals)
+            => signals.TryGetValue(pin, out string? name) ? pin + " = " + name : pin + " (free)";
+
+        // a truth table: a header of pin names (with signal names when given), then the rows
+        private static Grid TruthGrid(TruthTable t, Dictionary<string, string>? signals)
+        {
+            Grid g = new() { Margin = new Avalonia.Thickness(0, 2, 0, 6) };
+            int cols = t.Columns.Count + 1;
+            for (int c = 0; c < cols; c++)
+                g.ColumnDefinitions.Add(new ColumnDefinition(Avalonia.Controls.GridLength.Auto));
+            for (int r = 0; r <= t.Rows.Count; r++)
+                g.RowDefinitions.Add(new RowDefinition(Avalonia.Controls.GridLength.Auto));
+            for (int c = 0; c < cols; c++)
+            {
+                string pin = c < t.Columns.Count ? t.Columns[c] : t.Output;
+                string head = signals != null && signals.TryGetValue(pin, out string? name) ? pin + " " + name : pin;
+                TextBlock h = Text(head, "detail-muted");
+                h.Margin = new Avalonia.Thickness(0, 0, 8, 2);
+                Grid.SetColumn(h, c);
+                g.Children.Add(h);
+            }
+            for (int r = 0; r < t.Rows.Count; r++)
+            {
+                for (int c = 0; c < cols; c++)
+                {
+                    TextBlock v = Text(c < t.Columns.Count ? t.Rows[r].Inputs[c] : t.Rows[r].Output, "detail-mono");
+                    v.Margin = new Avalonia.Thickness(0, 0, 8, 0);
+                    Grid.SetColumn(v, c);
+                    Grid.SetRow(v, r + 1);
+                    g.Children.Add(v);
+                }
+            }
+            return g;
         }
 
         // a board value, or "not known" in the muted colour
@@ -688,6 +787,7 @@ namespace RetroSchematic.Desktop.Controls
             g.ColumnDefinitions.Add(new ColumnDefinition(new Avalonia.Controls.GridLength(64)));
             g.ColumnDefinitions.Add(new ColumnDefinition(new Avalonia.Controls.GridLength(54)));
             g.ColumnDefinitions.Add(new ColumnDefinition(1, Avalonia.Controls.GridUnitType.Star));
+            g.ColumnDefinitions.Add(new ColumnDefinition(1.4, Avalonia.Controls.GridUnitType.Star));
             return g;
         }
 
@@ -696,7 +796,7 @@ namespace RetroSchematic.Desktop.Controls
             Grid g = PartColumns();
             g.Classes.Add("pin-head");
             g.Margin = new Avalonia.Thickness(6, 0, 4, 4);
-            string[] texts = { "Pin", "Name", "Dir", "Signal" };
+            string[] texts = { "Pin", "Name", "Dir", "Signal", "What it does" };
             for (int i = 0; i < texts.Length; i++)
             {
                 TextBlock t = new() { Text = texts[i] };
@@ -746,6 +846,14 @@ namespace RetroSchematic.Desktop.Controls
             }
             Grid.SetColumn(signal, 3);
             g.Children.Add(signal);
+            // what the pin does, from the chip file's datasheet; a pin with no text shows nothing
+            if (r.Text.Length > 0)
+            {
+                TextBlock what = new() { Text = r.Text, TextWrapping = TextWrapping.Wrap, Margin = new Avalonia.Thickness(4, 0, 0, 0) };
+                what.Classes.Add("detail-muted");
+                Grid.SetColumn(what, 4);
+                g.Children.Add(what);
+            }
             Button row = Finish(index, r.At, g, false);
             // a pin with a signal: the row traces it, as a click on the wire does
             if (r.NetKey.Length > 0)

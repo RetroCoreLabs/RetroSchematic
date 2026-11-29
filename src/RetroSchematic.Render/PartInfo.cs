@@ -45,6 +45,11 @@ namespace RetroSchematic.Render
         /// The signal's name in the chosen style, or empty when the pin is free.
         /// </summary>
         public string NetName { get; init; } = "";
+
+        /// <summary>
+        /// What the pin does, from the chip file's datasheet (the pin's <c>text</c>), or empty.
+        /// </summary>
+        public string Text { get; init; } = "";
     }
 
     /// <summary>
@@ -119,6 +124,18 @@ namespace RetroSchematic.Render
         public string? Serves { get; init; }
 
         /// <summary>
+        /// The generated "How it works" card for a chip with behaviour data, or null.
+        /// </summary>
+        public ChipHowItWorks? How { get; init; }
+
+        /// <summary>
+        /// The signal name on each pin of the chip, by pin key (<c>/NAME</c> for a pin drawn with
+        /// a bar), in the chosen style; a free pin is not in it. Used to write the "How it works"
+        /// card with the sheet's own names.
+        /// </summary>
+        public Dictionary<string, string> PinSignals { get; } = new(System.StringComparer.Ordinal);
+
+        /// <summary>
         /// Gathers the facts of a part on the level shown.
         /// </summary>
         /// <param name="editor">
@@ -161,13 +178,19 @@ namespace RetroSchematic.Render
                 Tolerance = p.Tolerance,
                 ValueConfidence = p.ValueConfidence,
                 Serves = p.Serves,
+                How = chip == null ? null : ChipHowItWorks.Of(chip),
             };
             if (chip != null)
             {
                 List<ChipPin> pins = new(chip.Pins);
                 pins.Sort((a, b) => a.Number.CompareTo(b.Number));
                 for (int i = 0; i < pins.Count; i++)
-                    info.Pins.Add(Row(editor, p.Ref, pins[i].Number, SignalNames.PinLine(pins[i], style), SignalPin.DirectionOf(pins[i].Role), style));
+                {
+                    PartPinRow row = Row(editor, p.Ref, pins[i].Number, SignalNames.PinLine(pins[i], style), SignalPin.DirectionOf(pins[i].Role), style, pins[i].Text);
+                    info.Pins.Add(row);
+                    if (row.NetName.Length > 0)
+                        info.PinSignals[pins[i].Key] = row.NetName;
+                }
                 return info;
             }
             // no chip file: the pins that are on a signal, in number order
@@ -183,11 +206,11 @@ namespace RetroSchematic.Render
             }
             numbers.Sort();
             for (int i = 0; i < numbers.Count; i++)
-                info.Pins.Add(Row(editor, p.Ref, numbers[i], "", "", style));
+                info.Pins.Add(Row(editor, p.Ref, numbers[i], "", "", style, ""));
             return info;
         }
 
-        private static PartPinRow Row(SheetEditor editor, string reference, int number, string name, string direction, SignalNameStyle style)
+        private static PartPinRow Row(SheetEditor editor, string reference, int number, string name, string direction, SignalNameStyle style, string text)
         {
             string at = reference + "." + number.ToString(CultureInfo.InvariantCulture);
             Net? n = editor.NetOf(at);
@@ -199,6 +222,7 @@ namespace RetroSchematic.Render
                 Direction = direction,
                 NetKey = n == null ? "" : SheetLayout.NetKey(n),
                 NetName = n == null ? "" : SignalNames.Line(n, style),
+                Text = text,
             };
         }
     }

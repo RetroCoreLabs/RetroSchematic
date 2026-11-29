@@ -106,7 +106,7 @@ namespace RetroSchematic.Tests
                 if (!now.TryGetValue(p.Name, out string? hash))
                     wrong.Add(p.Name + ": the formula is gone");
                 else if (hash != p.Value.GetString())
-                    wrong.Add(p.Name + ": truth table changed");
+                    wrong.Add(p.Name + ": truth table changed (now " + hash + ")");
             }
             Assert.That(count, Is.EqualTo(1247), "the record holds every formula");
             // a formula that is lost is reported by the loop above; a new chip file adds formulas the

@@ -123,6 +123,27 @@ namespace RetroSchematic.Desktop.Tests
             w.Close();
         }
 
+        /// <summary>
+        /// A picked 74153 shows what each pin does in the pin table and the generated "How it
+        /// works" card with the two-halves box and its shared select band.
+        /// </summary>
+        [AvaloniaTest]
+        public void APickedMux_ShowsPinTexts_AndTheHowItWorksCard()
+        {
+            MainWindow w = Open();
+            w.PickFromList("part:13C");
+            Controls.DetailsPanel d = w.FindControl<Controls.DetailsPanel>("Details")!;
+            Assert.That(d.Sections, Does.Contain("How it works"));
+            string text = d.AllText();
+            Assert.That(text, Does.Contain("What it does"));
+            Assert.That(text, Does.Contain("strobe of section 1, active low"));
+            Assert.That(text, Does.Contain("select (both halves): B = "));
+            Assert.That(text, Does.Contain("half 1"));
+            Assert.That(text, Does.Contain("half 2"));
+            Save(w, "panel-how-it-works");
+            w.Close();
+        }
+
         private static MainWindow Open()
         {
             MainWindow w = new() { Width = 1500, Height = 1000 };

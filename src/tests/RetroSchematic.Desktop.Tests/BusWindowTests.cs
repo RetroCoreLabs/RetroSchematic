@@ -61,5 +61,33 @@ namespace RetroSchematic.Desktop.Tests
             Assert.That(((List<string>)w.FindControl<ListBox>("BusMemberList")!.ItemsSource!).Count, Is.EqualTo(2));
             w.Close();
         }
+
+        /// <summary>
+        /// Edit, Add passive part: the menu entry is on only in edit mode, the dialog refuses an
+        /// unnamed part with nothing to serve, and adds a named one to the sheet.
+        /// </summary>
+        [AvaloniaTest]
+        public void AddPassive_FromTheMenu_AddsThePart()
+        {
+            MainWindow w = new();
+            w.Show();
+            w.OpenSheet(Demo);
+            MenuItem item = w.FindControl<MenuItem>("AddPassiveItem")!;
+            Assert.That(item.IsEnabled, Is.False, "not in read-only mode");
+            Assert.That(w.OpenAddPassiveDialog(), Is.Null);
+            w.SetEditMode(true);
+            Assert.That(item.IsEnabled, Is.True);
+            AddPassiveWindow dialog = w.OpenAddPassiveDialog()!;
+            dialog.Fill("R", "", "", "1k", "");
+            Assert.That(dialog.TryAdd(), Is.False, "no name and nothing served: refused");
+            Assert.That(dialog.Problem, Is.Not.Empty);
+            dialog.Fill("R", "R99", "", "1k", "5%");
+            Assert.That(dialog.TryAdd(), Is.True);
+            dialog.Close();
+            Model.Part p = w.Session!.Editor.FindPart("R99")!;
+            Assert.That(p.Value, Is.EqualTo("1k"));
+            Assert.That(p.Tolerance, Is.EqualTo("5%"));
+            w.Close();
+        }
     }
 }
