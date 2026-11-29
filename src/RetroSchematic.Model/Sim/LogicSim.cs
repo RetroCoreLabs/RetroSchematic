@@ -291,6 +291,9 @@ namespace RetroSchematic.Model
                 pins.Add(kv.Key);
             pins.Sort(StringComparer.Ordinal);
             Bus = new SimBus(catalog, pins);
+            // the bus's idle resistors (they sit on the CPU's cards, seen through the backplane)
+            // and the CPU's drivers that switch off while a bus signal is active
+            ApplyBus(true);
             return "Bus " + SimBus.BusWord(bus) + ": " + Bus.OnCardCount.ToString(CultureInfo.InvariantCulture) + " of its "
                 + catalog.Signals.Count.ToString(CultureInfo.InvariantCulture) + " signals are on this card"
                 + (sheetBus == null || sheetBus == MachineBus.Unknown ? " (the sheet does not say its bus)" : "") + ".";
@@ -515,6 +518,8 @@ namespace RetroSchematic.Model
             // the one-shot widths come from the passives, now that every line is known
             for (int c = 0; c < _chips.Length; c++)
                 PulseWidths(flat, _chips[c]);
+            // the named bus's idle resistors and CPU driver gates (kept over a Reset)
+            ApplyBus(false);
         }
 
         private bool? LeverSetting(Netlist flat, string reference, int lever)

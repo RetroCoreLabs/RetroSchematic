@@ -41,5 +41,12 @@ namespace RetroSchematic.Model
         /// The script steps, in order.
         /// </summary>
         public List<string> Steps { get; } = new();
+
+        /// <summary>
+        /// What an IOX read does with a step holding {wda} when no wda value is given: null puts
+        /// Z there (the CPU lets BD go), <c>keep</c> skips the step (the CPU's BD drivers keep the
+        /// value they hold).
+        /// </summary>
+        public string? WdaNotGiven { get; set; }
     }
 }

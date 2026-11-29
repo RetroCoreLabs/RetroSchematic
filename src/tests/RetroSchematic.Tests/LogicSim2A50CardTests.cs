@@ -122,17 +122,19 @@ namespace RetroSchematic.Tests
         }
 
         [Test]
-        public void OsrRead_AfterOcw5_GivesTheEnables_Bits6And7Zero_Bits8And9NotDriven()
+        public void OsrRead_AfterOcw5_GivesTheEnables_Bits6And7Zero_Bits8And9HeldByTheBusPullUp()
         {
-            // OSR bit 0 ORFTIE, 1 OERRIE, bits 6 and 7 are 0, bits 8 and 9 not driven
-            // (2A50-reading.md "Status words")
+            // OSR bit 0 ORFTIE, 1 OERRIE, bits 6 and 7 are 0 (2A50-reading.md "Status words");
+            // the card does not drive bits 8 and 9, so they read the bus pull-up: 1K to +5 V on
+            // the CPU's I/O DATA card (NORD-10 drawings sheet 2A11, 1011/II, PDF page 14) = 0
             (_, SimScriptResult r) = Run(Start + Write(0x47, "5") + Read(0x46));
             SimBusValue v = LastRead(r);
             Bit(v, 0, 1, "OSR ORFTIE");
             Bit(v, 1, 0, "OSR OERRIE");
             Bit(v, 6, 0, "OSR bit 6");
             Bit(v, 7, 0, "OSR bit 7");
-            Assert.That(v.NotDriven & 0x300, Is.EqualTo(0x300), "OSR bits 8 and 9 are not driven: " + v);
+            Bit(v, 8, 0, "OSR bit 8 (bus pull-up)");
+            Bit(v, 9, 0, "OSR bit 9 (bus pull-up)");
         }
 
         [Test]

@@ -55,8 +55,25 @@ each `{ name, source, page, steps }`, where `steps` are simulator script steps i
 and a `read GROUP` step giving the value of an IOX read. Only a cycle read from a document goes
 here, with its source and page, and a 
 ote that names every step no document gives. Read
-cycles also use {wda}: the value of iox read ADDRESS wda=VALUE, or Z when none is given. The
+cycles also use {wda}: the value of iox read ADDRESS wda=VALUE, or Z when none is given (a cycle
+with `wdaNotGiven: keep` leaves that step out, so the CPU's drivers keep their value). The
 simulator's line groups (BD, BA) are every signal named GROUP plus a bit number.
+
+A signal may hold `idle`: the resistor that holds the line when nobody drives it
+(`{ pull, resistor, to }`, or `open`), with source and page. The simulator puts it on the card's
+bus pin when the bus is named (the card sees the CPU card's resistor through the backplane). A
+file may hold `cpuDrivers`: how the CPU drives a line group - always, or off while a signal is
+active (`offWhile`). The simulator switches the CPU's drivers on that group off at the moment the
+signal goes active and on again when it goes not active; the CPU's own gate delay is not on the
+drawing and is 0 ns.
+
+NORD-10 (2026-11-29, read from the page images of the NORD-10 drawings): 1K to +5 V on BINPUT,
+BCON, BINT10/11/12/13/15, BSKIP and RESTART (sheet 2A27 I/O CONTROL 1027/VII, PDF page 34) and on
+every BD line (sheet 2A11 I/O DATA 1011/II, PDF page 14; BD0 and BD12 drawn in full, the others
+inferred from the fork mark and the count of 16 in the title block). +5 V = logical 0 (figure
+7.4). BA0-BA11 always driven (sheet 2A10 I/O ADDRESS 1010/VI, PDF page 13); BD driven by the CPU
+except while BINPUT is active (sheet 2A11). BA12-BA17: open. ND-100: no `idle` (termination open,
+docs/BUGS.md B36).
 
 Both files hold iox write and iox read (2026-11-29). The handshake is the script step
 wait SIGNAL active max T, which fails at the bus timeout when no card answers.
@@ -68,7 +85,9 @@ Both files hold iox write and iox read (2026-11-29). The handshake is the script
   5-6 us); IOXE drops 200 ns after BCON; BA and BD held at least 200 ns after. A read: the card
   gives BCON and BINPUT with its data on BD. Inferred, and said so in the note: the moment the
   read data is taken (the end of the 200 ns after BCON) and that the CPU lets BD go when BCON
-  comes. Not waited for: BCON dropping (no time given).
+  comes. Not waited for: BCON dropping (no time given). Since 2026-11-29 the CPU does not let
+  BA or BD go: BA0-BA11 are always driven and BD is off only while BINPUT is active
+  (cpuDrivers, from sheets 2A10 and 2A11).
 - **ND-100** (source IO16, ND-06.016.01, printed pages III-2-7 to III-2-10, Fig. III.2.4 and
   III.2.5; second source IO26, ND-06.026 ND-110 Functional Description, Figs. 52 and 53): the
   address on BD with BAPR active, held 50 ns; the data; BIOXE; the card answers BDRY (a read:
@@ -78,10 +97,9 @@ Both files hold iox write and iox read (2026-11-29). The handshake is the script
   not the manual; every other gap no document gives is 0 ns and named in the note.
 - Bus release (2026-11-29, read from the page images): the ND-100 write lets BD go when BIOXE
   drops (Fig. III.2.4, printed III-2-8; printed III-2-9 "the NORD-100 bus is released"); the
-  read lets it go at BINPUT (Fig. III.2.5). The NORD-10 write lets BA and BD go, and the read BA,
-  t3 (200 ns) after IOXE drops (ND-06.004.01 Figs. 3 and 4, printed 6-3). A let-go line reads Z:
-  no document found gives either bus's termination level or values (docs/BUGS.md B36; two 2A50
-  cycle tests are red on purpose until it is found).
+  read lets it go at BINPUT (Fig. III.2.5). On ND-100 a let-go line reads Z: the termination
+  level is open (docs/BUGS.md B36). NORD-10: see `cpuDrivers` and `idle` above; Figs. 3 and 4 end
+  only the VALID window, and the CPU's drawings show its drivers stay on.
 
 ## Sources
 
@@ -231,11 +249,11 @@ those cards' cables only and are not in the bus catalogue; their pins are open.
    disagree). Where BGRANT comes from (no source in the list).
 3. Where BFQ1 (2A50 pin 4) and BFQ2 (pin 5) come from: the backwiring list has pins 4 and 5
    empty on every I/O position, and FQ1 only at A22 pin 6 with one connection. Their frequency.
-4. Whether BINPUT and BCON are tri-state (figure 7.4) or open collector (the 7438 on 2A50), and
-   where the open-collector lines are pulled up.
+4. Whether BINPUT and BCON are tri-state (figure 7.4) or open collector (the 7438 on 2A50).
+   Where they are pulled up is read: 1K to +5 V on A22 I/O CONTROL (sheet 2A27, above).
 5. The bus handshake is read from ND-06.004.01 (above, "cycles"). Still open: when the card drops
-   BCON and BINPUT after IOXE. When the CPU lets BA and BD go is read from Figs. 3 and 4
-   (above); what a let-go line reads is not (no termination found).
+   BCON and BINPUT after IOXE; the delay of the CPU's BD driver enable (inverter and DM8831),
+   not on sheet 2A11; what BA12-BA17 read when not driven (no driver or resistor found).
 6. What the prefix letters W, B and E in the backwiring list mean.
 
 ## NORD-100 (ND-100) bus, plug C

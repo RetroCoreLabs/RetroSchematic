@@ -63,15 +63,27 @@ Figure 7.4 also lists DMA cable signals between card 1022 and cards 1014/1092 (D
 DINPUT, device request, WRITE, CF clear flag, DR0-2 bus address, DEQL, BERROR, BCOMPLETE, BRBUSY,
 BSTART, RRQ, data MDB0-15). They belong to those cards' cables, not to the bus.
 
-## Pull-ups on the open-collector lines - OPEN
+## Pull-ups on the bus lines - READ (2026-11-29)
 
-`2A50-passives-and-pins.md` asks where LEV10 (BINT10, pin 27), LEV12 (BINT12, pin 35),
-CONNECT (BCON, pin 23) and INPUT (BINPUT, pin 15) are pulled up, since 2A50 drives them
-open-collector with no resistor of its own. The backwiring list has no resistors, and the photos
-of the I/O backplanes 501062, xx6022 and 501048 show none. The only other end of those lines is
-A22, I/O CONTROL, so the pull-ups are most likely on that card (INFERRED from the wiring only).
-Reading the A22 drawing would settle it.
+The pull-ups are on the CPU's own I/O cards, not on the backplane (read from the page images of
+the NORD-10 drawings):
 
+- Sheet 2A27 I/O CONTROL 1027/VII (PDF page 34), card A22: a 1K resistor to +5 V on BINPUT
+  (pin 24), RESTART (26), BCON (28), BINT10 (30), BINT11 (32), BINT12 (34), BINT13 (36), BINT15
+  (40) and BSKIP (48). BIOXE (pin 18) is driven by gate 4A, with no resistor.
+- Sheet 2A11 I/O DATA 1011/II (PDF page 14), card A24: 1K to +5 V on every BD line. Drawn in
+  full on BD0 and BD12; the others carry the short fork mark, and the title block says
+  "16 motstander a 1K inntegnet 13.7.73" (16 resistors of 1K drawn in), so the fork = 1K is
+  inferred from the count. The CPU's BD drivers (DM8831 2A, 4A, 6A, 8A) are disabled by
+  LINPUT1 = (BINPUT)1: the CPU drives BD at all times except while a device holds BINPUT.
+- Sheet 2A10 I/O ADDRESS 1010/VI (PDF page 13), card A23: BA0-BA11 come from DM8831 4A, 4B, 4C
+  with their disables tied to GND, so they are always driven (the 74175 latched address,
+  clocked by CIKL). BA12-BA17: no driver or resistor found (OPEN).
+
+A line at +5 V is logical 0, not active (ND-06.012.01 figure 7.4). The A22 connector list
+(Backwiring til NORD-10, PDF page 25, printed 23) has BINT10 0 on pin 30; the OCR's "GINIT10"
+was a misreading. Two OCR errors fixed from the signal code list (PDF page 38, printed 36):
+BD0 0 is A24:W04 (not W40), and BCON 0 is also at A32:W23.
 ## Mechanics and photos
 
 The backplane sockets have two rows of contacts, 50 per card side (READ on the photos). The crate
@@ -80,5 +92,4 @@ Mek. Industri A.S., Horten, with positions 1-24 on the rail. Photos in the ND PC
 501062 (I/O bus, 8 positions, also shown in a crate), xx6022 (a shorter I/O bus board), 501048
 (bus receiver backplane, card 6009, 16 positions). How A01-A32 sit on rails of 24 is OPEN.
 
-The NORD-10 Input/Output manual ND-06.004 (named by the NORD-10/S manual for levels and timing)
-was not found; it is the most likely place for the terminations (pull-ups).
+The pull-ups are on the CPU's I/O cards (see above); ND-06.004.01 gives the cycle timing.

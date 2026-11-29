@@ -107,6 +107,17 @@ namespace RetroSchematic.Model
         /// How sure the description is.
         /// </summary>
         public Confidence DescriptionConfidence { get; set; } = Confidence.Open;
+
+        /// <summary>
+        /// The resistor that holds the line when nobody drives it, from the catalogue's
+        /// <c>idle</c> entry: <c>up</c> for a pull-up to +5 V, null when no document gives one.
+        /// </summary>
+        public string? IdlePull { get; set; }
+
+        /// <summary>
+        /// The idle resistor in words, with its document and page, or null.
+        /// </summary>
+        public string? IdleText { get; set; }
     }
 
     /// <summary>
@@ -137,6 +148,12 @@ namespace RetroSchematic.Model
         /// source; empty when no document in the repository gives the cycle.
         /// </summary>
         public List<BusCycle> Cycles { get; } = new();
+
+        /// <summary>
+        /// How the CPU drives its line groups (always, or off while a signal is active), from
+        /// the catalogue's <c>cpuDrivers</c> entries; empty when no document gives it.
+        /// </summary>
+        public List<BusCpuDriver> CpuDrivers { get; } = new();
 
         /// <summary>
         /// An empty catalogue (for an unknown bus, or no catalogue folder).
@@ -236,7 +253,7 @@ namespace RetroSchematic.Model
                 for (int i = 0; i < cycles.GetArrayLength(); i++)
                 {
                     JsonElement e = cycles[i];
-                    BusCycle cycle = new() { Name = Str(e, "name") ?? "", Page = Str(e, "page") ?? "" };
+                    BusCycle cycle = new() { Name = Str(e, "name") ?? "", Page = Str(e, "page") ?? "", WdaNotGiven = Str(e, "wdaNotGiven") };
                     string? sid = Str(e, "source");
                     cycle.Source = sid != null && sources.TryGetValue(sid, out string? cycleDoc) ? cycleDoc : sid ?? "";
                     if (e.TryGetProperty("steps", out JsonElement steps) && steps.ValueKind == JsonValueKind.Array)
@@ -247,10 +264,28 @@ namespace RetroSchematic.Model
                     Cycles.Add(cycle);
                 }
             }
+            if (root.TryGetProperty("cpuDrivers", out JsonElement drivers) && drivers.ValueKind == JsonValueKind.Array)
+            {
+                for (int i = 0; i < drivers.GetArrayLength(); i++)
+                {
+                    JsonElement e = drivers[i];
+                    string? sid = Str(e, "source");
+                    string driverSrc = sid != null && sources.TryGetValue(sid, out string? driverDoc) ? driverDoc : sid ?? "";
+                    CpuDrivers.Add(new BusCpuDriver { Group = Str(e, "group") ?? "", OffWhile = Str(e, "offWhile"), Source = driverSrc + ", " + (Str(e, "page") ?? "") });
+                }
+            }
             for (int i = 0; i < list.GetArrayLength(); i++)
             {
                 JsonElement e = list[i];
                 BusSignal s = new() { Name = Str(e, "name") ?? "" };
+                if (e.TryGetProperty("idle", out JsonElement idle) && idle.TryGetProperty("value", out JsonElement iv) && iv.ValueKind == JsonValueKind.Object)
+                {
+                    // a resistor the bus has on this line (the CPU's own cards); "open" gives none
+                    s.IdlePull = Str(iv, "pull");
+                    string? sid = Str(idle, "source");
+                    string idleSrc = sid != null && sources.TryGetValue(sid, out string? idleDoc) ? idleDoc : sid ?? "";
+                    s.IdleText = "bus pull-" + s.IdlePull + " " + (Str(iv, "resistor") ?? "") + " to " + (Str(iv, "to") ?? "") + " (" + idleSrc + ", " + (Str(idle, "page") ?? "") + ")";
+                }
                 if (e.TryGetProperty("namesOnCards", out JsonElement names))
                 {
                     for (int j = 0; j < names.GetArrayLength(); j++)

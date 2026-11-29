@@ -442,8 +442,13 @@ namespace RetroSchematic.Model
             else if (wda != "Z")
                 outer.Append(", WDA ").Append(wda);
             outer.Append(", cycle from ").Append(cycle.Source).Append(cycle.Page.Length > 0 ? ", " + cycle.Page : "").Append(':');
+            bool keepBd = wda == "Z" && string.Equals(cycle.WdaNotGiven, "keep", StringComparison.OrdinalIgnoreCase);
             for (int i = 0; i < cycle.Steps.Count; i++)
             {
+                // no wda given, and the catalogue says the CPU's BD drivers keep what they hold
+                // (NORD-10: they are always on, 1011/II): the step that would drive WDA is left out
+                if (keepBd && cycle.Steps[i].Contains("{wda}", StringComparison.Ordinal))
+                    continue;
                 string text = cycle.Steps[i]
                     .Replace("{address}", "0o" + Convert.ToString(address, 8), StringComparison.Ordinal)
                     .Replace("{value}", "0o" + Convert.ToString(value, 8), StringComparison.Ordinal)

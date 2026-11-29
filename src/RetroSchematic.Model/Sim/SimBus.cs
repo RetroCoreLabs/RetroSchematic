@@ -394,6 +394,33 @@ namespace RetroSchematic.Model
         }
 
         /// <summary>
+        /// Every backplane pin of the card that carries a line of a group.
+        /// </summary>
+        /// <param name="group">
+        /// The group (BD, BA).
+        /// </param>
+        /// <returns>
+        /// The pins, in bit order.
+        /// </returns>
+        /// <exception cref="ArgumentException">
+        /// Not a group.
+        /// </exception>
+        public List<string> GroupPins(string group)
+        {
+            BusSignal?[] bits = Group(group);
+            List<string> all = new();
+            for (int b = 0; b < bits.Length; b++)
+            {
+                if (bits[b] == null)
+                    continue;
+                IReadOnlyList<string> pins = PinsOf(bits[b]!);
+                for (int k = 0; k < pins.Count; k++)
+                    all.Add(pins[k]);
+            }
+            return all;
+        }
+
+        /// <summary>
         /// Drives one bus signal to a line level on every pin the card has it on.
         /// </summary>
         /// <param name="sim">

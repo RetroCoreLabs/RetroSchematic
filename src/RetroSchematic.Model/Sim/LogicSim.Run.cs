@@ -38,8 +38,12 @@ namespace RetroSchematic.Model
             target = PinByName(target);
             if (_externalByPin.TryGetValue(target, out int d))
             {
-                _driverValue[d] = (byte)value;
-                _driverTarget[d] = (byte)value;
+                // a CPU driver with a gate (BD off while BINPUT is active) puts out what the
+                // gate lets through; the wanted value comes back when the gate opens
+                _driverWant[d] = (byte)value;
+                byte put = GatedValue(d);
+                _driverValue[d] = put;
+                _driverTarget[d] = put;
                 _driverGen[d]++;
                 MarkNet(_driverNet[d]);
                 return "Connector pin " + target + " (" + _nets[_driverNet[d]].Key + ") driven " + SimValues.Letter(value) + ".";
@@ -223,6 +227,9 @@ namespace RetroSchematic.Model
                 _changes.Add(new SimChange(NowPs, net.Key, (SimValue)v));
                 for (int k = 0; k < net.Readers.Count; k++)
                     MarkChip(net.Readers[k]);
+                // a gate of CPU drivers (BINPUT for BD on NORD-10) switches them at this moment
+                if (_gatedByNet.Count > 0)
+                    Regate(n);
             }
             _dirtyNetCount = 0;
             for (int i = 0; i < _dirtyChipCount; i++)

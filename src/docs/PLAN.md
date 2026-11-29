@@ -76,8 +76,6 @@ tools. Left:
   Each one is stored as OCR'd text (Markdown) of the pages that chip needs, plus its figures
   (pinout, function table, timing) made again as SVG from the original PDF, so it stays small
   but useful. The web link to the original PDF is kept in the chip file. Not started.
-- 2A50: the pull-ups of the open-collector bus lines CONNECT, INPUT, LEV10 and LEV12 are not
-  on the sheet (reading question, docs/2A50-passives-and-pins.md).
 - ND-100 plug rows in pin references (`P.C.a.17`): see section 8.
 - Chip catalogue as data: pin texts (the pin `text` field, catalog/chips/FORMAT.md) are filled
   for every chip used on the 3207 and 2A50 cards down to the 74629 (2026-11-29, in order of use),
@@ -220,8 +218,8 @@ Blocks follow FORMAT.md, "Format version 2". Buses follow FORMAT.md, `layout.bus
 
 The engine and its MCP tools are in `Model/Sim/` and docs/MCP-COVERAGE.md. Still open:
 
-- IOX cycles: when the card drops its answer and when the CPU lets BA/BD go are not in any
-  document (BUGS.md B36); register read and write need a card's register list (B37); whole-card
+- IOX cycles: when the card drops its answer is in no document; the ND-100 bus termination
+  level is open; the NORD-10 CPU's BD driver enable delay is not on sheet 2A11 (BUGS.md B36); register read and write need a card's register list (B37); whole-card
   values the reading does not give (B38);
 - 3207 (SCSI/floppy) register reads and writes: the ND-100 cycle is built, 3207's register map
   is not in any repository document (B36);

@@ -1003,32 +1003,37 @@ III-2-10 (Fig. III.2.4, III.2.5) gives the ND-100 one. Both are read into the ca
   tests show, the ISR read after it gives the same bits, and an IOX to 700 octal (no card)
   fails at 5 us.
 
+**Built from the NORD-10 drawings (2026-11-29, read from the page images).**
+- Bus pull-ups (catalog/signals/nd-bus-nord10.json, `idle`): 1K to +5 V on BINPUT, BCON,
+  BINT10/11/12/13/15, BSKIP and RESTART (sheet 2A27 I/O CONTROL 1027/VII, PDF page 34) and on
+  BD0-BD15 (sheet 2A11 I/O DATA 1011/II, PDF page 14; BD0 and BD12 drawn in full, the rest
+  inferred from the fork mark and "16 motstander a 1K inntegnet"). +5 V = logical 0. The simulator
+  puts them on the card's bus pins when the sheet names nord-10.
+- The CPU's drivers (`cpuDrivers`): BA0-BA11 always driven (sheet 2A10 I/O ADDRESS 1010/VI, PDF
+  page 13, DM8831 disables to GND); BD driven except while BINPUT is active (sheet 2A11, DM8831
+  disables on LINPUT1 = (BINPUT)1). The NORD-10 cycles no longer let BA or BD go; an iox read
+  without wda keeps the CPU's BD value.
+- The two tests that were red on purpose pass now: BA1_0 (11C pin 1A) and BD0_0 (5C pin A5)
+  floated after the write and reached the 3C register latch as X; they are now held by the CPU's
+  drivers. New tests: an idle BD line reads 0 from the pull-up on an OSR read; the CPU lets BD go
+  while the card holds BINPUT and drives it again after. The card test that said OSR bits 8 and 9
+  read Z now says they read 0 (the pull-up).
+- Backplane data fixed (catalog/boards/nord10-backplane.json): BD0 0 is A24:W04, not W40; BCON is
+  at A32:W23 (signal code list PDF page 38, printed 36); the A22 pull-up question is closed.
+
 **Still open.**
 - When the card drops BCON/BINPUT (NORD-10) or BDRY/BINPUT (ND-100) after the strobe: no time
   given, so the cycles do not wait for it.
-- Bus release, done 2026-11-29 (owner's decision, read from the page images): ND-100 write lets
-  BD go when BIOXE drops (ND-06.016.01 Fig. III.2.4, printed III-2-8, and printed III-2-9 "the
-  NORD-100 bus is released"); ND-100 read already let BD go at BINPUT (Fig. III.2.5, printed
-  III-2-10). NORD-10 write lets BA and BD go, and read lets BA go, t3 (200 ns) after IOXE drops
-  (ND-06.004.01 Figs. 3 and 4, printed 6-3).
-- **What a let-go line reads is still open, so it stays Z.** No bus termination level or value
-  was found: ND-100 - ND-80.001.2 says crate positions 0 and 23 hold bus terminations but gives
-  no values; ND-06.016.01 Appendix F (printed F-1) gives only the logic levels and 0.8 mA load
-  per slot; ND-06.015.02 says only "precise balance and termination"; that manual and
-  ND-80.001.2 exist here only as OCR text, not page images. NORD-10 - ND-06.004.01 (Fig. 2,
-  section 9.2, chapter 10) and ND-06.012.01 chapter 1 (pages 1-4 to 1-9) name no termination
-  or pull-up. The ND-120 3202D CPU card's 4.7 kohm pull-up on each BD line (NDInsight
-  ND-100-BUS-C-CONNECTOR.md) is a secondary source for one CPU card, not a bus termination, and
-  is not used. Needed: the termination card or backplane document (values and the level it
-  pulls to) for each bus.
-- **Two tests are RED on purpose because of this** (LogicSimIoxCycleTests
-  `IoxWrite2215ToIcw_WithDelays_LatchesAsTheCardTestsDo` and
-  `IoxReadIsr_AfterIoxWrite2215_WithDelays_GivesTheEnablesAndActive`). When the NORD-10 write
-  lets BA and BD go, the floating lines (the simulator names BA1_0 at 11C pin 1A and BD0_0 at
-  5C pin A5) reach the 2A50 register latch: 3C FF2 (IRFTIE) is clocked with X and reads X, and
-  the ISR read after it gives X bits. On the real bus the termination holds those lines, so the
-  fix is the termination level from a document, not a level picked here. The logic-only
-  versions of the tests still pass.
+- NORD-10: the delay of the CPU's BD driver enable (the inverter to LINPUT1 and the DM8831) is
+  not on sheet 2A11 and is 0 ns. So at the end of an IOX read, when 2A50 drops BINPUT about 60 ns
+  after IOXE drops while some of its BD drivers are still on, the simulator shows a short fight
+  on BD1, BD6, BD7 and BD15. Not hidden; it needs the CPU card's real enable delay.
+- NORD-10 BA12-BA17: no driver or resistor found on the CPU's I/O cards; they stay Z when not set.
+- **ND-100 bus termination: open, not modelled.** The termination is on the backplane at both
+  ends (ND-80.001.2 printed page 40: crate positions 0 and 23 are bus terminations). Photos of
+  backwiring 322650 show dual terminator packs marked "BI 899-5 R220/330" and
+  "14-3- 181/391G" (180/390 ohm). Which end of each pair goes to +5 V is not proven, and which
+  lines each pack terminates is open, so no level is set; an ND-100 let-go line reads Z.
 - ND-100 gaps no manual gives (data 40 ns before BIOXE and BINACK 75 ns after BINPUT come from
   the ND-120 Verilog/PAL; the others are 0 ns).
 - No ND-100 card is tested with a cycle. 3207's SCSI register map is now in
@@ -1049,10 +1054,10 @@ come from: a `registers` section per card, filled from its reading document.
 ## B38 - 2A50 whole-card values the reading does not settle (opened 2026-11-29)
 
 Values not tested because no document gives them; none was taken from the simulator.
-- **IDR bits 8-15.** docs/2A50-reading.md "Status words" writes them as 0. On the sheet the card
-  does not drive those BD lines on an IDR read (the simulator shows Z). On the active-low bus a
-  line nobody drives reads 0 only if something pulls it up, and where the NORD-10 bus is pulled
-  up is open (docs/BUS-SIGNALS.md "Still open for NORD-10" item 4). The test waits for that.
+- **IDR bits 8-15.** docs/2A50-reading.md "Status words" writes them as 0. The card does not
+  drive those BD lines on an IDR read; since 2026-11-29 the NORD-10 bus pull-up (1K to +5 V on
+  the A24 I/O DATA card, sheet 2A11, B36) makes them read 0 in the simulator. No IDR test is
+  written yet.
 - **ISR and OSR bits 10-14** (RQTS, CARR, CDSTL, DSR, RFS): their polarity is unsettled in the
   reading (bit 11 only is set by the test program's message). Bits 3-8 of ISR and 2-5 of OSR come
   from the COM 2601, which has no model (its outputs are X).

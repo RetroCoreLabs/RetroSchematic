@@ -113,6 +113,55 @@ namespace RetroSchematic.Tests
         }
 
         [Test]
+        public void IoxWrite2215_LeavesBaAndBdDriven_NotFloating()
+        {
+            // the lines that floated before (BA1 and BD0 reached the register latch as X): BA0-11
+            // are always driven (NORD-10 drawings sheet 2A10, 1010/VI) and BD is driven by the CPU
+            // except while BINPUT is active (sheet 2A11, 1011/II)
+            (LogicSim s, SimScriptResult r) = Run(Start + "iox write 0o103 0o2215\nstable");
+            Assert.That(r.Failures, Is.Empty, string.Join("\n", r.Failures));
+            Assert.That(s.Read(s.Bus!.PinOrName("BA1")), Is.EqualTo(SimValue.Low), s.Explain(s.Bus.PinOrName("BA1")));
+            Assert.That(s.Read(s.Bus.PinOrName("BD0")), Is.EqualTo(SimValue.Low), s.Explain(s.Bus.PinOrName("BD0")));
+        }
+
+        [Test]
+        public void IoxReadOsr_AnIdleBdLine_ReadsZeroFromTheBusPullUp()
+        {
+            // OSR bits 8 and 9: the card does not drive them (2A50 sheet), so the 1K to +5 V on the
+            // CPU's I/O DATA card holds them at +5 V = logical 0 (ND-06.012.01 figure 7.4)
+            (LogicSim s, SimScriptResult r) = Run(Start + "iox write 0o107 0o5\nstable\niox read 0o106");
+            Assert.That(r.Failures, Is.Empty, string.Join("\n", r.Failures));
+            SimBusValue v = LastStep(r).Value!.Value;
+            Bit(v, 8, 0, "OSR bit 8");
+            Bit(v, 9, 0, "OSR bit 9");
+            Assert.That(s.Explain(s.Bus!.PinOrName("BD8")), Does.Contain("bus pull-up 1 kohm to +5V"));
+        }
+
+        [Test]
+        public void IoxRead_TheCpuLetsBdGoWhileTheCardHoldsBinput_AndDrivesItAgainAfter()
+        {
+            // the CPU drives all ones; were its BD drivers still on during the read, bits 8 and 9
+            // (not driven by the card) would read 1 or fight; they read 0, the bus pull-up
+            (LogicSim s, SimScriptResult r) = Run(Start + "iox write 0o107 0o5\nstable\nset BD = 0o177777\nstable\niox read 0o106");
+            Assert.That(r.Failures, Is.Empty, string.Join("\n", r.Failures));
+            SimBusValue v = LastStep(r).Value!.Value;
+            Bit(v, 8, 0, "OSR bit 8 while BINPUT is active");
+            Bit(v, 9, 0, "OSR bit 9 while BINPUT is active");
+            // once the card drops BINPUT (when IOXE drops) the CPU's value comes back
+            (LogicSim s2, SimScriptResult r2) = Run(Start + "iox write 0o107 0o5\nstable\nset BD = 0o177777\nstable\niox read 0o106\nstable");
+            Assert.That(r2.Failures, Is.Empty, string.Join("\n", r2.Failures));
+            Assert.That(s2.Read(s2.Bus!.PinOrName("BINPUT")), Is.EqualTo(SimValue.High), s2.Explain(s2.Bus.PinOrName("BINPUT")));
+            SimBusValue after = s2.Bus.ReadGroup(s2, "BD");
+            Assert.That(after.Value, Is.EqualTo(0xFFFF), after.ToString());
+            Assert.That(after.Unknown | after.NotDriven, Is.EqualTo(0), after.ToString());
+            // not checked here: at the end of the read the card drops BINPUT about 60 ns after
+            // IOXE drops while some of its own BD drivers are still on, and the CPU's drivers
+            // come back at once (their delay is not on sheet 2A11), so the simulator shows a short
+            // fight on four BD lines (docs/BUGS.md B36)
+            Assert.That(s.Read(s.Bus!.PinOrName("BINPUT")), Is.Not.EqualTo(SimValue.Unknown));
+        }
+
+        [Test]
         public void IoxWrite_InLogicOnlyMode_LatchesTheSame()
         {
             (LogicSim s, SimScriptResult r) = Run("mode logic-only\n" + Start + "iox write 0o103 0o101402");
