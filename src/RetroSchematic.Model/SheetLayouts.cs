@@ -391,6 +391,8 @@ namespace RetroSchematic.Model
         /// The stored places that name something no longer in the sheet (a part, gate, instance,
         /// connector entry, block or port; a signal or pin named by a wire path, a label place
         /// or a bus member; a block frame), one line each. They are kept in the file and not used.
+        /// The shown layout's own wire paths, labels and buses are checked the same way, on the
+        /// top level and in every block.
         /// </summary>
         /// <param name="root">
         /// The whole sheet.
@@ -401,6 +403,11 @@ namespace RetroSchematic.Model
         public static List<string> Stale(Netlist root)
         {
             List<string> lines = new();
+            // the shown layout's own wire paths, labels and buses, on the top level and in every
+            // block (the B35 follow-up, owner 2026-11-29)
+            StaleDrawing(lines, "the shown layout", root.Nets, root.Layout);
+            for (int k = 0; root.Blocks != null && k < root.Blocks.Count; k++)
+                StaleDrawing(lines, "the shown layout, block " + root.Blocks[k].Name, root.Blocks[k].Nets, root.Blocks[k].Layout);
             for (int i = 0; root.Layouts != null && i < root.Layouts.Count; i++)
             {
                 NamedLayout l = root.Layouts[i];

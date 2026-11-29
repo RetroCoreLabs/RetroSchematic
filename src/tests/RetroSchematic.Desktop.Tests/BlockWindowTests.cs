@@ -122,5 +122,24 @@ namespace RetroSchematic.Desktop.Tests
             w.TogglePortArrows();
             Assert.That(UiSettings.Instance.PortArrows, Is.EqualTo(start));
         }
+
+        [AvaloniaTest]
+        public void ThePlanePortSideSetting_FollowsAndRemembersTheSetting()
+        {
+            MainWindow w = new();
+            w.Show();
+            w.OpenSheet(Sheet2A50);
+            bool start = UiSettings.Instance.PlanePortsFacePartners;
+            MenuItem item = w.FindControl<MenuItem>("PlanePortsFaceItem")!;
+            Assert.That(item.IsChecked, Is.EqualTo(start));
+            Assert.That(w.Session!.PlanePortsFacePartners, Is.EqualTo(start));
+            w.TogglePlanePortsFace();
+            Assert.That(UiSettings.Instance.PlanePortsFacePartners, Is.EqualTo(!start));
+            Assert.That(item.IsChecked, Is.EqualTo(!start));
+            Assert.That(w.Session.PlanePortsFacePartners, Is.EqualTo(!start));
+            w.TogglePlanePortsFace();
+            Assert.That(UiSettings.Instance.PlanePortsFacePartners, Is.EqualTo(start));
+            Assert.That(w.Session.PlanePortsFacePartners, Is.EqualTo(start));
+        }
     }
 }

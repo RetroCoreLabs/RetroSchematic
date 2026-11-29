@@ -72,6 +72,12 @@ namespace RetroSchematic.Desktop.Themes
         public bool ShowBuses { get; set; } = true;
 
         /// <summary>
+        /// Whole-card view: each block port on the frame edge that faces the blocks it joins
+        /// (true), or the fixed rule, inputs left and the others right (false).
+        /// </summary>
+        public bool PlanePortsFacePartners { get; set; } = true;
+
+        /// <summary>
         /// Default: a traced signal pulses.
         /// </summary>
         public bool TracePulse { get; set; } = true;

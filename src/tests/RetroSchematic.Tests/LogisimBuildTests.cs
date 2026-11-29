@@ -51,6 +51,25 @@ namespace RetroSchematic.Tests
         }
 
         [Test]
+        public void Card3207_The112FlipFlops_LetPresetWin_AndSaySo()
+        {
+            // owner, 2026-11-29: where the chip file says neither wins, the export lets preset win
+            // on the stored bit and names how that differs from the datasheet
+            ExportDesign design = ExportDesign.Build(NetlistReader.ReadFile(Path.Combine(TestContext.CurrentContext.TestDirectory, "sheets", "nd-100", "3207-scsi-floppy.rsc")), new ChipCatalog(CatalogFolder));
+            LogisimResult r = LogisimExport.Write(design);
+            int found = 0;
+            for (int i = 0; i < r.Built.Count; i++)
+            {
+                if (!r.Built[i].Contains(": 74F112") && !r.Built[i].Contains(": 74LS112") && !r.Built[i].Contains(": 74S112"))
+                    continue;
+                found++;
+                Assert.That(r.Built[i], Does.Contain("here preset wins, so the bit is 1 afterwards"), r.Built[i]);
+                Assert.That(r.Built[i], Does.Contain("Q-bar while both act is high"), r.Built[i]);
+            }
+            Assert.That(found, Is.EqualTo(3), "74F112, 74LS112 and 74S112 on card 3207");
+        }
+
+        [Test]
         public void TwoA50_The74174IsBuilt_TheUartAndTheOneShotAreNot()
         {
             ExportDesign design = ExportDesign.Build(NetlistReader.ReadFile(Path.Combine(TestContext.CurrentContext.TestDirectory, "sheets", "nord-10", "2A50-sync-modem-buffer-1050.rsc")), new ChipCatalog(CatalogFolder));

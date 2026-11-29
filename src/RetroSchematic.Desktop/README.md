@@ -88,9 +88,10 @@ choice picks the bus-signal and connector catalogues.
 
 **Connectors.** The card's connectors are boxes beside the chips: the backplane (`P`) and a
 front connector (`F`), one row per pin in pin order with the pin number, the signal's name and,
-when the catalogue names that pin differently, its name too (`/IOXE = BIOXE`). A pin whose
-connector letter is not known shows a plain number and the box says "connector not known";
-`A.32` means connector A, pin 32. Click a pin to trace its signal like any chip pin. Each box
+when the catalogue names that pin differently, its name too (`/IOXE = BIOXE`). A NORD-10 card
+has one row of gold fingers, its single edge connector, so its pins are plain numbers and the
+box says "Backplane (pins 0-99)". On an ND-100 card a pin whose plug letter is not known shows
+`?.32` and the box says "connector not known"; `A.32` means plug A, pin 32. Click a pin to trace its signal like any chip pin. Each box
 goes left or right of the chips, on the side and at the height where its wires are shortest,
 with its pins facing the chips; bus lines such as BD0..BD15 join a short piece of the bus right
 beside the box. In edit mode, drag a box by its body to put it somewhere else; the place is

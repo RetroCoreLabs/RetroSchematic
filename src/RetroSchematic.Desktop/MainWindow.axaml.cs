@@ -439,6 +439,8 @@ namespace RetroSchematic.Desktop
             TbPortArrows.IsChecked = d.PortArrows;
             ShowBusesItem.IsChecked = d.Buses;
             TbShowBuses.IsChecked = d.Buses;
+            PlanePortsFaceItem.IsChecked = UiSettings.Instance.PlanePortsFacePartners;
+            _session?.SetPlanePortsFacePartners(UiSettings.Instance.PlanePortsFacePartners);
             Canvas.TracePulse = d.TracePulse;
             // a sheet with a theme of its own shows in it; the saved choice is not changed
             if (ThemeManager.Instance.Current != null && !string.Equals(ThemeManager.Instance.Current.Id, d.Theme, StringComparison.OrdinalIgnoreCase))
@@ -490,6 +492,19 @@ namespace RetroSchematic.Desktop
         }
 
         private void OnToggleShowBuses(object? sender, RoutedEventArgs e) => ToggleShowBuses();
+
+        /// <summary>
+        /// Turns over where the whole-card view puts the block ports: facing the blocks they join,
+        /// or the fixed rule (inputs left). Kept in the app settings. Public so the window tests
+        /// can use it.
+        /// </summary>
+        public void TogglePlanePortsFace()
+        {
+            UiSettings.Instance.PlanePortsFacePartners = !UiSettings.Instance.PlanePortsFacePartners;
+            SaveDefaults();
+        }
+
+        private void OnTogglePlanePortsFace(object? sender, RoutedEventArgs e) => TogglePlanePortsFace();
 
         /// <summary>
         /// Opens the settings window. Public so the window tests can use it.

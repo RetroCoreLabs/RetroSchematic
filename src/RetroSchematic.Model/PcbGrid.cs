@@ -73,6 +73,12 @@ namespace RetroSchematic.Model
         public List<string>? BoardsMeasured { get; set; }
 
         /// <summary>
+        /// Facts about the plug edge of the card (which side, plug order, pin rows, pin 1), each
+        /// a short text with its source; kept for reading, not drawn yet.
+        /// </summary>
+        public Dictionary<string, string>? PlugEdge { get; set; }
+
+        /// <summary>
         /// How sure the grid is (inferred: measured from photos, not from a drawing).
         /// </summary>
         public Confidence Confidence { get; set; }

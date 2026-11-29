@@ -3,28 +3,381 @@
   "catalogFormatVersion": 1,
   "id": "74118",
   "family": "74",
-  "title": "6-bit set latch",
-  "package": null,
-  "sources": [],
-  "pins": [],
-  "functions": [],
-  "state": null,
+  "title": "Hex set-reset latches with common reset",
+  "package": "DIP-16",
+  "sources": [
+    {
+      "document": "TI The TTL Data Book for Design Engineers, 1984, 7th European edition (ISBN 3-88078-037-4), SN74118: pin-out, function table and switching characteristics on book pages 7-99 to 7-101, and 5-38",
+      "url": "https://datasheet.datasheetarchive.com/originals/scans/Scans-110/22.pdf",
+      "pages": "book pages 7-99 to 7-101 and 5-38 (scan PDF pages 425-427 and 129)",
+      "familyUsed": "SN74118"
+    }
+  ],
+  "pins": [
+    {
+      "pin": 16,
+      "name": "VCC",
+      "role": "power",
+      "voltage": "+5 V"
+    },
+    {
+      "pin": 8,
+      "name": "GND",
+      "role": "ground"
+    },
+    {
+      "pin": 7,
+      "name": "NC",
+      "role": "nc"
+    },
+    {
+      "pin": 9,
+      "name": "R",
+      "inverted": true,
+      "role": "input",
+      "async": true,
+      "active": "low",
+      "text": "common reset of all six latches, active low: with a latch's S input high, a low here makes its Q low; it does not act while that S is low (function table, page 7-99)"
+    },
+    {
+      "pin": 1,
+      "name": "S1",
+      "inverted": true,
+      "role": "input",
+      "async": true,
+      "active": "low",
+      "text": "set of latch 1, active low: low makes Q1 high whatever /R is (function table, page 7-99)"
+    },
+    {
+      "pin": 4,
+      "name": "S2",
+      "inverted": true,
+      "role": "input",
+      "async": true,
+      "active": "low",
+      "text": "set of latch 2, active low: low makes Q2 high whatever /R is (function table, page 7-99)"
+    },
+    {
+      "pin": 6,
+      "name": "S3",
+      "inverted": true,
+      "role": "input",
+      "async": true,
+      "active": "low",
+      "text": "set of latch 3, active low: low makes Q3 high whatever /R is (function table, page 7-99)"
+    },
+    {
+      "pin": 10,
+      "name": "S4",
+      "inverted": true,
+      "role": "input",
+      "async": true,
+      "active": "low",
+      "text": "set of latch 4, active low: low makes Q4 high whatever /R is (function table, page 7-99)"
+    },
+    {
+      "pin": 12,
+      "name": "S5",
+      "inverted": true,
+      "role": "input",
+      "async": true,
+      "active": "low",
+      "text": "set of latch 5, active low: low makes Q5 high whatever /R is (function table, page 7-99)"
+    },
+    {
+      "pin": 15,
+      "name": "S6",
+      "inverted": true,
+      "role": "input",
+      "async": true,
+      "active": "low",
+      "text": "set of latch 6, active low: low makes Q6 high whatever /R is (function table, page 7-99)"
+    },
+    {
+      "pin": 2,
+      "name": "Q1",
+      "role": "output",
+      "outputType": "totem-pole",
+      "text": "latch output 1: high after a set, low after a reset, holds while /S1 and /R are both high (function table, page 7-99)"
+    },
+    {
+      "pin": 3,
+      "name": "Q2",
+      "role": "output",
+      "outputType": "totem-pole",
+      "text": "latch output 2: high after a set, low after a reset, holds while /S2 and /R are both high (function table, page 7-99)"
+    },
+    {
+      "pin": 5,
+      "name": "Q3",
+      "role": "output",
+      "outputType": "totem-pole",
+      "text": "latch output 3: high after a set, low after a reset, holds while /S3 and /R are both high (function table, page 7-99)"
+    },
+    {
+      "pin": 11,
+      "name": "Q4",
+      "role": "output",
+      "outputType": "totem-pole",
+      "text": "latch output 4: high after a set, low after a reset, holds while /S4 and /R are both high (function table, page 7-99)"
+    },
+    {
+      "pin": 13,
+      "name": "Q5",
+      "role": "output",
+      "outputType": "totem-pole",
+      "text": "latch output 5: high after a set, low after a reset, holds while /S5 and /R are both high (function table, page 7-99)"
+    },
+    {
+      "pin": 14,
+      "name": "Q6",
+      "role": "output",
+      "outputType": "totem-pole",
+      "text": "latch output 6: high after a set, low after a reset, holds while /S6 and /R are both high (function table, page 7-99)"
+    }
+  ],
+  "functions": [
+    {
+      "output": "2,3,5,11,13,14",
+      "formula": "Q = latch state",
+      "text": "Each output is its latch's stored bit. Six latches, each with its own active-low set (/S) and one active-low reset (/R, pin 9) common to all six."
+    }
+  ],
+  "state": {
+    "bits": 6,
+    "changesOn": "levels on /S and /R (no clock)",
+    "rules": [
+      "/S=L: Q = H, whatever /R is (set wins)",
+      "/S=H, /R=L: Q = L",
+      "/S=H, /R=H: Q = Q0 (store)"
+    ]
+  },
   "electrical": {
     "outputLowMaxCurrentMa": null,
     "outputHighMaxCurrentMa": null,
     "outputMaxVoltageV": null,
     "inputSchmitt": null,
-    "notes": ""
+    "notes": "The electrical figures are on book page 7-100; they were not entered here (not read in this pass), so every field stays empty."
   },
-  "timing": [],
+  "timing": [
+    {
+      "from": "/S1",
+      "to": "Q1",
+      "edge": "PLH",
+      "minNs": null,
+      "typNs": 18,
+      "maxNs": 29,
+      "conditions": "VCC 5 V, TA 25 C, CL 15 pF (set to Q high, as printed)"
+    },
+    {
+      "from": "/R",
+      "to": "Q1",
+      "edge": "PHL",
+      "minNs": null,
+      "typNs": 18,
+      "maxNs": 29,
+      "conditions": "VCC 5 V, TA 25 C, CL 15 pF (reset to Q low, as printed)"
+    },
+    {
+      "from": "/S2",
+      "to": "Q2",
+      "edge": "PLH",
+      "minNs": null,
+      "typNs": 18,
+      "maxNs": 29,
+      "conditions": "VCC 5 V, TA 25 C, CL 15 pF (set to Q high, as printed)"
+    },
+    {
+      "from": "/R",
+      "to": "Q2",
+      "edge": "PHL",
+      "minNs": null,
+      "typNs": 18,
+      "maxNs": 29,
+      "conditions": "VCC 5 V, TA 25 C, CL 15 pF (reset to Q low, as printed)"
+    },
+    {
+      "from": "/S3",
+      "to": "Q3",
+      "edge": "PLH",
+      "minNs": null,
+      "typNs": 18,
+      "maxNs": 29,
+      "conditions": "VCC 5 V, TA 25 C, CL 15 pF (set to Q high, as printed)"
+    },
+    {
+      "from": "/R",
+      "to": "Q3",
+      "edge": "PHL",
+      "minNs": null,
+      "typNs": 18,
+      "maxNs": 29,
+      "conditions": "VCC 5 V, TA 25 C, CL 15 pF (reset to Q low, as printed)"
+    },
+    {
+      "from": "/S4",
+      "to": "Q4",
+      "edge": "PLH",
+      "minNs": null,
+      "typNs": 18,
+      "maxNs": 29,
+      "conditions": "VCC 5 V, TA 25 C, CL 15 pF (set to Q high, as printed)"
+    },
+    {
+      "from": "/R",
+      "to": "Q4",
+      "edge": "PHL",
+      "minNs": null,
+      "typNs": 18,
+      "maxNs": 29,
+      "conditions": "VCC 5 V, TA 25 C, CL 15 pF (reset to Q low, as printed)"
+    },
+    {
+      "from": "/S5",
+      "to": "Q5",
+      "edge": "PLH",
+      "minNs": null,
+      "typNs": 18,
+      "maxNs": 29,
+      "conditions": "VCC 5 V, TA 25 C, CL 15 pF (set to Q high, as printed)"
+    },
+    {
+      "from": "/R",
+      "to": "Q5",
+      "edge": "PHL",
+      "minNs": null,
+      "typNs": 18,
+      "maxNs": 29,
+      "conditions": "VCC 5 V, TA 25 C, CL 15 pF (reset to Q low, as printed)"
+    },
+    {
+      "from": "/S6",
+      "to": "Q6",
+      "edge": "PLH",
+      "minNs": null,
+      "typNs": 18,
+      "maxNs": 29,
+      "conditions": "VCC 5 V, TA 25 C, CL 15 pF (set to Q high, as printed)"
+    },
+    {
+      "from": "/R",
+      "to": "Q6",
+      "edge": "PHL",
+      "minNs": null,
+      "typNs": 18,
+      "maxNs": 29,
+      "conditions": "VCC 5 V, TA 25 C, CL 15 pF (reset to Q low, as printed)"
+    }
+  ],
   "timingLimits": [],
   "unknown": [
-    "No datasheet for the SN74118 was found. Tried: TI symlink URLs sn74118 / sn74ls118 (404); the TI TTL Data Book 2nd ed. 1976 (all sections on bitsavers; the part is not in it); the 1977 TI supplement; the 1971 TI IC catalog; web searches. datasheetarchive.com lists a one-page 1975/76 scan of an SN74118N but the file could not be downloaded.",
-    "Package, pin-out, pin roles, function, state rules, electrical figures and timing: all unknown. A forum post gives a pin list, but that is not a datasheet and was not used."
+    "The switching table has a third row, printed as \"to logical 0 level from set\", 10 ns typical and 17 ns maximum (VCC 5 V, 25 C, 15 pF). What that row means is not clear from the page; it is recorded here as printed and is not used by the simulator.",
+    "The electrical figures of page 7-100 are not entered yet.",
+    "No minimum delays are printed."
   ],
-  "notes": "Placeholder: everything is unknown until a datasheet is found.",
+  "notes": "Siemens FLJ361 is listed as an equivalent in cross-reference tables; that is a cross-reference only, not proven against a Siemens datasheet.",
   "behaviour": {
-    "kind": "none",
-    "reason": "no datasheet found (see unknown); no behaviour is taken from any other part"
+    "kind": "logic",
+    "source": "book pages 7-99 to 7-101 and 5-38 (scan PDF pages 425-427 and 129) - TI The TTL Data Book for Design Engineers, 1984, 7th European edition (ISBN 3-88078-037-4), SN74118: pin-out, function table and switching characteristics on book pages 7-99 to 7-101, and 5-38",
+    "stored": [
+      {
+        "name": "L1",
+        "kind": "latch",
+        "next": "L1 = NOT /S1 OR (L1 AND /R)",
+        "clock": {
+          "when": "1",
+          "edge": "level-high"
+        },
+        "source": "book pages 7-99 to 7-101 and 5-38 (scan PDF pages 425-427 and 129) - TI The TTL Data Book for Design Engineers, 1984, 7th European edition (ISBN 3-88078-037-4), SN74118: pin-out, function table and switching characteristics on book pages 7-99 to 7-101, and 5-38 (function table: /S low gives Q = 1 whatever /R)"
+      },
+      {
+        "name": "L2",
+        "kind": "latch",
+        "next": "L2 = NOT /S2 OR (L2 AND /R)",
+        "clock": {
+          "when": "1",
+          "edge": "level-high"
+        },
+        "source": "book pages 7-99 to 7-101 and 5-38 (scan PDF pages 425-427 and 129) - TI The TTL Data Book for Design Engineers, 1984, 7th European edition (ISBN 3-88078-037-4), SN74118: pin-out, function table and switching characteristics on book pages 7-99 to 7-101, and 5-38 (function table: /S low gives Q = 1 whatever /R)"
+      },
+      {
+        "name": "L3",
+        "kind": "latch",
+        "next": "L3 = NOT /S3 OR (L3 AND /R)",
+        "clock": {
+          "when": "1",
+          "edge": "level-high"
+        },
+        "source": "book pages 7-99 to 7-101 and 5-38 (scan PDF pages 425-427 and 129) - TI The TTL Data Book for Design Engineers, 1984, 7th European edition (ISBN 3-88078-037-4), SN74118: pin-out, function table and switching characteristics on book pages 7-99 to 7-101, and 5-38 (function table: /S low gives Q = 1 whatever /R)"
+      },
+      {
+        "name": "L4",
+        "kind": "latch",
+        "next": "L4 = NOT /S4 OR (L4 AND /R)",
+        "clock": {
+          "when": "1",
+          "edge": "level-high"
+        },
+        "source": "book pages 7-99 to 7-101 and 5-38 (scan PDF pages 425-427 and 129) - TI The TTL Data Book for Design Engineers, 1984, 7th European edition (ISBN 3-88078-037-4), SN74118: pin-out, function table and switching characteristics on book pages 7-99 to 7-101, and 5-38 (function table: /S low gives Q = 1 whatever /R)"
+      },
+      {
+        "name": "L5",
+        "kind": "latch",
+        "next": "L5 = NOT /S5 OR (L5 AND /R)",
+        "clock": {
+          "when": "1",
+          "edge": "level-high"
+        },
+        "source": "book pages 7-99 to 7-101 and 5-38 (scan PDF pages 425-427 and 129) - TI The TTL Data Book for Design Engineers, 1984, 7th European edition (ISBN 3-88078-037-4), SN74118: pin-out, function table and switching characteristics on book pages 7-99 to 7-101, and 5-38 (function table: /S low gives Q = 1 whatever /R)"
+      },
+      {
+        "name": "L6",
+        "kind": "latch",
+        "next": "L6 = NOT /S6 OR (L6 AND /R)",
+        "clock": {
+          "when": "1",
+          "edge": "level-high"
+        },
+        "source": "book pages 7-99 to 7-101 and 5-38 (scan PDF pages 425-427 and 129) - TI The TTL Data Book for Design Engineers, 1984, 7th European edition (ISBN 3-88078-037-4), SN74118: pin-out, function table and switching characteristics on book pages 7-99 to 7-101, and 5-38 (function table: /S low gives Q = 1 whatever /R)"
+      }
+    ],
+    "outputs": [
+      {
+        "pin": "Q1",
+        "formula": "Q1 = L1",
+        "type": "totem-pole",
+        "source": "book pages 7-99 to 7-101 and 5-38 (scan PDF pages 425-427 and 129) - TI The TTL Data Book for Design Engineers, 1984, 7th European edition (ISBN 3-88078-037-4), SN74118: pin-out, function table and switching characteristics on book pages 7-99 to 7-101, and 5-38"
+      },
+      {
+        "pin": "Q2",
+        "formula": "Q2 = L2",
+        "type": "totem-pole",
+        "source": "book pages 7-99 to 7-101 and 5-38 (scan PDF pages 425-427 and 129) - TI The TTL Data Book for Design Engineers, 1984, 7th European edition (ISBN 3-88078-037-4), SN74118: pin-out, function table and switching characteristics on book pages 7-99 to 7-101, and 5-38"
+      },
+      {
+        "pin": "Q3",
+        "formula": "Q3 = L3",
+        "type": "totem-pole",
+        "source": "book pages 7-99 to 7-101 and 5-38 (scan PDF pages 425-427 and 129) - TI The TTL Data Book for Design Engineers, 1984, 7th European edition (ISBN 3-88078-037-4), SN74118: pin-out, function table and switching characteristics on book pages 7-99 to 7-101, and 5-38"
+      },
+      {
+        "pin": "Q4",
+        "formula": "Q4 = L4",
+        "type": "totem-pole",
+        "source": "book pages 7-99 to 7-101 and 5-38 (scan PDF pages 425-427 and 129) - TI The TTL Data Book for Design Engineers, 1984, 7th European edition (ISBN 3-88078-037-4), SN74118: pin-out, function table and switching characteristics on book pages 7-99 to 7-101, and 5-38"
+      },
+      {
+        "pin": "Q5",
+        "formula": "Q5 = L5",
+        "type": "totem-pole",
+        "source": "book pages 7-99 to 7-101 and 5-38 (scan PDF pages 425-427 and 129) - TI The TTL Data Book for Design Engineers, 1984, 7th European edition (ISBN 3-88078-037-4), SN74118: pin-out, function table and switching characteristics on book pages 7-99 to 7-101, and 5-38"
+      },
+      {
+        "pin": "Q6",
+        "formula": "Q6 = L6",
+        "type": "totem-pole",
+        "source": "book pages 7-99 to 7-101 and 5-38 (scan PDF pages 425-427 and 129) - TI The TTL Data Book for Design Engineers, 1984, 7th European edition (ISBN 3-88078-037-4), SN74118: pin-out, function table and switching characteristics on book pages 7-99 to 7-101, and 5-38"
+      }
+    ]
   }
 }

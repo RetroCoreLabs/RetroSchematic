@@ -41,11 +41,15 @@ namespace RetroSchematic.Tests
                 File.Delete(files[i]);
         }
 
-        [Test]
-        public void Card3207_EveryPortSignal_IsJoined_ByAWireOrNameTags()
+        // measured 2026-11-29: with each port on the edge facing the blocks it joins (the
+        // default since 2026-11-29) 60 wires, 100 long hops, 7 with no clean route; with the
+        // fixed rule (inputs left, setting off) 26, 137 and 4, as before that change
+        [TestCase(true, 60, 100, 7)]
+        [TestCase(false, 26, 137, 4)]
+        public void Card3207_EveryPortSignal_IsJoined_ByAWireOrNameTags(bool face, int wiresWanted, int longHopWanted, int noRouteWanted)
         {
             Netlist root = NetlistReader.ReadFile(Sheet3207);
-            SchematicDrawing plane = CardPlane.Build(root, SymbolStyle.NorskData, new LayoutOptions { Catalog = new ChipCatalog(Catalog) }, null);
+            SchematicDrawing plane = CardPlane.Build(root, SymbolStyle.NorskData, new LayoutOptions { Catalog = new ChipCatalog(Catalog), PlanePortsFacePartners = face }, null);
             List<CardSignal> signals = CardPlane.Signals(root);
 
             // the card signal keys are the names the flattened card gives the same signals
@@ -89,9 +93,9 @@ namespace RetroSchematic.Tests
             Assert.That(signals.Count, Is.EqualTo(260));
             Assert.That(ends, Is.EqualTo(442));
             Assert.That(multi, Is.EqualTo(167));
-            Assert.That(wires, Is.EqualTo(26));
-            Assert.That(longHop, Is.EqualTo(137));
-            Assert.That(noRoute, Is.EqualTo(4));
+            Assert.That(wires, Is.EqualTo(wiresWanted));
+            Assert.That(longHop, Is.EqualTo(longHopWanted));
+            Assert.That(noRoute, Is.EqualTo(noRouteWanted));
             Assert.That(single, Is.EqualTo(93));
             Assert.That(offPlane, Is.EqualTo(singleOff));
             Assert.That(singleOff, Is.EqualTo(88));

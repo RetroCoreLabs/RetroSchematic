@@ -5,6 +5,7 @@
 //
 
 using System;
+using System.Collections.Generic;
 using System.IO;
 using NUnit.Framework;
 using RetroSchematic.Model;
@@ -71,6 +72,21 @@ namespace RetroSchematic.Tests
                 Assert.That(Overlap(d.Frames[chips[i]], gate), Is.False, "chip " + chips[i] + " is drawn over gate 1A/2");
         }
 
+
+        [Test]
+        public void AnInstanceBox_DoesNotLandOnAGateOnItsOwn()
+        {
+            // the B34 follow-up (owner, 2026-11-29): a gate on its own where an instance box
+            // stands pushes the box down, as a chip does
+            SheetEditor e = new(NetlistReader.ReadFile(Demo), new ChipCatalog(Path.GetDirectoryName(Catalog)!)) { ReadOnly = false };
+            string inst = e.MakeBlock("B", null, new List<string> { "5A" }, null);
+            BlockInstance bi = Hierarchy.FindInstance(e.Netlist.Instances, inst)!;
+            Assert.That(bi.Position, Is.Not.Null, "Make block gives the box a place");
+            Gate g = GateOf(e.Netlist, "1A/2");
+            g.Place = new Point { X = bi.Position!.X, Y = bi.Position.Y };
+            SchematicDrawing d = Draw(e.Netlist);
+            Assert.That(Overlap(d.InstanceFrames[inst], d.GateFrames["1A/2"]), Is.False, "the instance box is drawn over gate 1A/2");
+        }
 
         [Test]
         public void AChipOfTheBoardGrid_DoesNotLandOnAGateOnItsOwn()

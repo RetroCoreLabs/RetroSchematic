@@ -79,7 +79,9 @@ namespace RetroSchematic.Tests
             File.WriteAllText(bad, "{ not json");
             Assert.That(Run(out _, out string error, "check", bad), Is.EqualTo(1));
             Assert.That(error, Does.Contain("Invalid netlist"));
-            Assert.That(Run(out _, out _, "check", _out + "-missing.rsc"), Is.EqualTo(1));
+            Assert.That(Run(out string missingOut, out string missing, "check", _out + "-missing.rsc"), Is.EqualTo(1));
+            Assert.That(missing, Does.Contain("-missing.rsc: cannot be read: "), "a file that cannot be read gives the reason");
+            Assert.That(missingOut, Does.Not.Contain("OK"), "and no check report");
         }
 
         [Test]

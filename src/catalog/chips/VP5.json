@@ -3,10 +3,45 @@
   "catalogFormatVersion": 1,
   "id": "VP5",
   "family": null,
-  "title": "Voltage converter (VP 12 is equal)",
-  "package": null,
-  "sources": [],
-  "pins": [],
+  "title": "Reliability V-PAC VP5: 1 W unregulated DC-DC converter, 5 V in, 5 V out (printed +/-5 V)",
+  "package": "V-PAC case VA (pin 4 left out; top view, page 3)",
+  "sources": [
+    {
+      "document": "Reliability Inc., \"1 WATT UNREGULATED DC/DC CONVERTERS V-PAC AND S-PAC SERIES\" brochure (4 pages; DataSheet4U copy, no date)",
+      "url": "http://sintran.com/library/libother/extern/VP12-12.pdf",
+      "pages": "2 (model table and specifications), 3 (VA case, top view)",
+      "familyUsed": "VP5"
+    }
+  ],
+  "pins": [
+    {
+      "pin": 1,
+      "name": "+IN",
+      "role": "power",
+      "voltage": "+5 V in",
+      "text": "input supply plus, 5 V (page 2, 3)"
+    },
+    {
+      "pin": 12,
+      "name": "-IN",
+      "role": "ground",
+      "text": "input supply return (page 3)"
+    },
+    {
+      "pin": 11,
+      "name": "+OUT",
+      "role": "power",
+      "voltage": "5 V isolated output",
+      "text": "output plus, isolated 5 V (page 2, 3)"
+    },
+    {
+      "pin": 10,
+      "name": "-OUT",
+      "role": "power",
+      "voltage": "5 V isolated output",
+      "text": "output minus (page 3)"
+    }
+  ],
   "functions": [],
   "state": null,
   "electrical": {
@@ -14,16 +49,16 @@
     "outputHighMaxCurrentMa": null,
     "outputMaxVoltageV": null,
     "inputSchmitt": null,
-    "notes": ""
+    "notes": "Page 2: 5 V in (4.75-5.25 V); output printed as +/-5 V, 200 mA; output within 10 %; ripple 300 mV peak to peak; switching at 100 kHz; 500 V DC isolation; -25 to +71 C. Unregulated."
   },
   "timing": [],
   "timingLimits": [],
   "unknown": [
-    "No datasheet found. Sources tried: Web searches for \"VP5\" with datasheet / DC-DC converter / delay line terms; bitsavers component databooks for National, TI, Intel, Mostek, Motorola, Signetics (listings only). Manufacturer unknown. Package, pins, function, electrical figures and timing all unknown."
+    "Only pins 1, 10, 11 and 12 are named for the VA case on page 3; the other pin positions are not listed here."
   ],
-  "notes": "Title from the ND 1976 circuit-diagram-symbols manual (part number printed there: VP5).",
+  "notes": "Same brochure and series as VP12/12.",
   "behaviour": {
     "kind": "none",
-    "reason": "no datasheet found (see unknown); no behaviour is taken from any other part"
+    "reason": "a DC-DC converter: no logic to run"
   }
 }

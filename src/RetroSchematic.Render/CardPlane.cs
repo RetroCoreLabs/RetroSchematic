@@ -29,9 +29,12 @@ namespace RetroSchematic.Render
     /// (14D on card 3207) is two different picks. <see cref="Qualify"/> makes such a name.
     /// </para>
     /// <para>
-    /// Ports: each frame has a band on its left edge for the input ports and one on its right
-    /// edge for the others (output and both ways), one row per signal (a bus port has a row per
-    /// signal it carries), in port order. Each row ends in a short stub outside the frame: the
+    /// Ports: each frame has a band on its left edge and one on its right edge, one row per
+    /// signal (a bus port has a row per signal it carries), in port order. By default each port
+    /// end is on the edge that faces the blocks it joins (owner, 2026-11-29); with
+    /// <see cref="LayoutOptions.PlanePortsFacePartners"/> off, the fixed rule: inputs left, the
+    /// others (output and both ways) right. An end that joins no other block keeps the fixed
+    /// rule. Each stub carries a direction arrow when port arrows are shown. Each row ends in a short stub outside the frame: the
     /// port end. A folded block keeps the same bands, so its port names are where its wires end.
     /// The port names, stubs, wires and name tags belong to the card signal
     /// (<see cref="CardSignal"/>, owner <c>net:KEY</c>), so a trace or a pick of it lights them.
@@ -260,6 +263,7 @@ namespace RetroSchematic.Render
             double[] lefts = new double[count];
             double[] rights = new double[count];
             int[] rows = new int[count];
+            SchematicDrawing?[] inner = new SchematicDrawing?[count];
             double zone = 0;
             for (int i = 0; i < count; i++)
             {
@@ -267,25 +271,13 @@ namespace RetroSchematic.Render
                 if (hidden == null || !hidden.Contains(areas[i].Name))
                     drawings[i] = d;
                 List<CardPortEnd> list = ends[areas[i].Name];
-                int left = 0, right = 0;
                 for (int k = 0; k < list.Count; k++)
                 {
-                    double w = SheetLayout.TextWidth(RowText(list[k], options.NameStyle), "", PortFont);
-                    if (IsLeft(list[k]))
-                    {
-                        left++;
-                        lefts[i] = Math.Max(lefts[i], w);
-                    }
-                    else
-                    {
-                        right++;
-                        rights[i] = Math.Max(rights[i], w);
-                    }
+                    list[k].OnLeft = FixedLeft(list[k]);
                     zone = Math.Max(zone, TagLength(list[k].Signal, options.NameStyle));
                 }
-                lefts[i] = OnGrid(lefts[i] + 12);
-                rights[i] = OnGrid(rights[i] + 12);
-                rows[i] = Math.Max(left, right);
+                inner[i] = d;
+                Bands(list, options.NameStyle, out lefts[i], out rights[i], out rows[i]);
                 widths[i] = OnGrid(lefts[i] + d.Width + rights[i]);
                 heights[i] = OnGrid(Math.Max(d.Height + HeaderHeight, RowTop + (rows[i] * Pitch)));
             }
@@ -296,6 +288,21 @@ namespace RetroSchematic.Render
             double[] xs = new double[count];
             double[] ys = new double[count];
             Place(root.Layout?.Blocks, areas, widths, heights, gap, xs, ys, out double planeWidth, out double planeHeight);
+
+            // each port end on the side that faces the blocks it joins (owner, 2026-11-29), unless
+            // the View menu setting asks for the fixed rule. The sides are chosen from the frames
+            // placed with the fixed rule; the bands are then measured again and the frames placed
+            // once more, so a frame whose bands changed width still keeps the gap.
+            if (options.PlanePortsFacePartners && FaceTheirPartners(areas, ends, xs, widths))
+            {
+                for (int i = 0; i < count; i++)
+                {
+                    Bands(ends[areas[i].Name], options.NameStyle, out lefts[i], out rights[i], out rows[i]);
+                    widths[i] = OnGrid(lefts[i] + inner[i]!.Width + rights[i]);
+                    heights[i] = OnGrid(Math.Max(inner[i]!.Height + HeaderHeight, RowTop + (rows[i] * Pitch)));
+                }
+                Place(root.Layout?.Blocks, areas, widths, heights, gap, xs, ys, out planeWidth, out planeHeight);
+            }
 
             SchematicDrawing plane = new(planeWidth, planeHeight) { NameStyle = options.NameStyle };
             for (int i = 0; i < count; i++)
@@ -330,7 +337,7 @@ namespace RetroSchematic.Render
                 });
                 plane.Items.Add(new DrawItem { Kind = DrawKind.GroupEnd, Owner = owner });
                 AddSwitch(plane, name, xs[i] + w - SwitchSize - 5, ys[i] + ((HeaderHeight - SwitchSize) / 2), d != null);
-                AddPorts(plane, ends[name], xs[i], ys[i], w, options.NameStyle);
+                AddPorts(plane, ends[name], xs[i], ys[i], w, options.NameStyle, options.ShowPortArrows);
                 if (d != null)
                     AddShifted(plane, d, name, xs[i] + lefts[i], ys[i] + HeaderHeight);
             }
@@ -572,7 +579,7 @@ namespace RetroSchematic.Render
         }
 
         // the port rows of one frame: the name inside the band, the stub out to the port end
-        private static void AddPorts(SchematicDrawing plane, List<CardPortEnd> ends, double left, double top, double width, SignalNameStyle style)
+        private static void AddPorts(SchematicDrawing plane, List<CardPortEnd> ends, double left, double top, double width, SignalNameStyle style, bool arrows)
         {
             int leftRow = 0, rightRow = 0;
             for (int i = 0; i < ends.Count; i++)
@@ -595,6 +602,10 @@ namespace RetroSchematic.Render
                     X1 = onLeft ? left + 6 : left + width - 6, Y1 = y + 3, Text = RowText(e, style), FontSize = PortFont,
                     Anchor = onLeft ? TextAnchor.Start : TextAnchor.End,
                 });
+                // the direction mark on the stub: into the frame for an input, out of it for an
+                // output, both for both ways; the same in both symbol styles
+                if (arrows)
+                    SheetLayout.PortArrow(plane, owner, e.Port.Direction, edge, y, end, y);
                 plane.Pins[e.Key] = new DrawPoint(end, y);
             }
         }
@@ -784,8 +795,76 @@ namespace RetroSchematic.Render
             return e.Port.Name + " " + SignalNames.Format(e.Inner.Name, e.Inner.Active, style, out _);
         }
 
-        // inputs on the left edge; outputs and both-ways ports on the right
-        private static bool IsLeft(CardPortEnd e) => e.Port.Direction == PortDirection.Input;
+        // the edge the plane chose for the end (see FaceTheirPartners)
+        private static bool IsLeft(CardPortEnd e) => e.OnLeft;
+
+        // the fixed rule: inputs on the left edge; outputs and both-ways ports on the right
+        private static bool FixedLeft(CardPortEnd e) => e.Port.Direction == PortDirection.Input;
+
+        // Each port end goes on the edge that faces the blocks it connects to: left when the
+        // middle of the other ends' frames lies left of its own frame's middle, else right. An
+        // end with no partner on the plane keeps the fixed rule. Returns true when any end
+        // changed side.
+        private static bool FaceTheirPartners(List<BlockDefinition> areas, Dictionary<string, List<CardPortEnd>> ends, double[] xs, double[] widths)
+        {
+            Dictionary<string, int> index = new(StringComparer.Ordinal);
+            for (int i = 0; i < areas.Count; i++)
+                index[areas[i].Name] = i;
+            bool changed = false;
+            for (int i = 0; i < areas.Count; i++)
+            {
+                List<CardPortEnd> list = ends[areas[i].Name];
+                double mine = xs[i] + (widths[i] / 2);
+                for (int k = 0; k < list.Count; k++)
+                {
+                    CardPortEnd e = list[k];
+                    double sum = 0;
+                    int n = 0;
+                    for (int o = 0; o < e.Signal.Ends.Count; o++)
+                    {
+                        CardPortEnd other = e.Signal.Ends[o];
+                        if (other.Block == e.Block || !index.TryGetValue(other.Block, out int j))
+                            continue;
+                        sum += xs[j] + (widths[j] / 2);
+                        n++;
+                    }
+                    if (n == 0)
+                        continue;
+                    bool left = sum / n < mine;
+                    if (left != e.OnLeft)
+                    {
+                        e.OnLeft = left;
+                        changed = true;
+                    }
+                }
+            }
+            return changed;
+        }
+
+        // the widths of a frame's two port bands and its number of rows
+        private static void Bands(List<CardPortEnd> list, SignalNameStyle style, out double lefts, out double rights, out int rows)
+        {
+            int left = 0, right = 0;
+            lefts = 0;
+            rights = 0;
+            for (int k = 0; k < list.Count; k++)
+            {
+                double w = SheetLayout.TextWidth(RowText(list[k], style), "", PortFont);
+                if (IsLeft(list[k]))
+                {
+                    left++;
+                    lefts = Math.Max(lefts, w);
+                }
+                else
+                {
+                    right++;
+                    rights = Math.Max(rights, w);
+                }
+            }
+            lefts = OnGrid(lefts + 12);
+            rights = OnGrid(rights + 12);
+            rows = Math.Max(left, right);
+        }
 
         // a length or place rounded to the routing grid
         private static double OnGrid(double v) => Math.Round(v / WireRouter.Step) * WireRouter.Step;

@@ -2,7 +2,7 @@
 
 Outstanding work only. Finished items are deleted.
 
-**Next:** whole-card view: the kept wire's side branch (docs/BUGS.md B16).
+**Next:** turn a chip round by hand, kept per named layout (window command, MCP tool, one undo step).
 
 ## Full review: what is left (review done 2026-11-28)
 
@@ -26,14 +26,11 @@ One extra "Whole card" view shows every block of a card on one plane. Decided:
   writes the same position as a move on the block's own page.
 
 Steps, smallest useful first:
-- Hand moving: a kept wire's side branch that joins a stretched end piece is not taken along
-  (docs/BUGS.md B16).
 - Ports: a port pin can be dragged on an instance box (on the level above the block). A block's
   own page draws no block edge with port pins (its port signals are drawn as ordinary labels),
-  so there is nothing to drag there. On the plane the port rows follow a fixed rule (inputs
-  left, the rest right, in port order) and do not use a port's side and place; whether they
-  should is the owner's call. The fixed sides make most hops long; putting a port on the side
-  that faces its partner is not done.
+  so there is nothing to drag there. On the plane each port row goes on the edge facing the
+  blocks it joins (View menu setting, default on; off is the old fixed rule). A port's own side
+  and place from the file are not used on the plane.
 
 ## Release downloads: open items
 
@@ -42,12 +39,6 @@ Steps, smallest useful first:
 - The new layout (viewer and MCP server sharing one folder, RetroSchematic.app on macOS) has not
   run on GitHub yet: the .icns step, codesign of the .app and the viewer starting on macOS are
   proved only by the next tag.
-
-## Cards with pages: open items
-
-- On a split page a bus keeps the path stored for the whole card page, which may not fit the
-  smaller drawing: on 2A50 split at 16, BD_1 is not drawn on pages 1.1 and 1.3 (no free path;
-  docs/BUGS.md B18). A path per drawn page, or routing a split page's buses afresh, is not done.
 
 ## Assisted reading: open items
 
@@ -120,10 +111,11 @@ gate symbols have a description, the marks that tell them apart, and the manual'
 NOR, NOT, AND, OR and XOR are drawn in both styles from one pin table, checked by `GateShapeTests`.
 `docs/SYMBOL-CATALOG.md` shows it all. Still missing:
 
-- a datasheet for 74118 (its chip file has the title only), VP5, VP12 and DC1035T, and a real
-  74H datasheet for 74H11 and 74H21 (they carry LS figures);
-- parts on sheet 2A50 with no catalogue entry: 7451 (only inside the 7450 entry) and VP12/12's
-  pins; COM 2601 has a chip file but no runnable behaviour (its datasheet leaves gaps);
+- a datasheet for DC1035T, and a real 74H datasheet for 74H11 and 74H21 (they carry LS
+  figures); the 74118 file has no electrical figures yet (book page 7-100 not entered);
+- parts on sheet 2A50 with no catalogue entry: 7451 (only inside the 7450 entry); the sheet's
+  type `VP12/12` has a slash, so it does not find `VP12.json` (which now holds the brochure's
+  pins); COM 2601 has a chip file but no runnable behaviour (its datasheet leaves gaps);
 - the candidates folder and process for symbols found on drawings but not in the manual.
 
 ### Layout
@@ -163,9 +155,6 @@ reasoning - about 6-8 workers.
 - Layout: chip positions, gates on their own, fixed wire paths and label places are saved
   (`parts[].position`, `gates[].place`, `layout.wires`, `layout.labels`), in one or several named
   layouts; edits of the connections are made in every layout (docs/BUGS.md B35). Still missing:
-  - an instance box placed automatically can land on a gate drawn on its own (docs/BUGS.md B34);
-  - the sheet check does not list the shown layout's wire paths, labels and buses that name a
-    signal or pin no longer there (docs/BUGS.md B35);
   - keeping the layout as on the scan. The scan can be shown behind the drawing (View menu), but
     the sheet stores no corners or scale for its pages, so it is only fitted to the drawing's
     frame and does not line up with the chips.
@@ -243,10 +232,6 @@ place and Java on the PATH.
 
 Blocks follow FORMAT.md, "Format version 2". Buses follow FORMAT.md, `layout.buses`.
 
-- 2A50's own BD buses (BD_0, BD_1): the owner decides whether they stay (each viewer can now hide
-  them with View > Show buses). With them the sheet
-  draws cleanly, but the long entry wires read worse than labels, and 7 pins cannot reach their
-  bus (the render lists them). The blocks demo has them deleted.
 - An instance with no position is put in a row below the chips, not among them; a block with
   many ports (read multiplexers: 45) makes a tall box.
 - Make block makes ports for the supply lines too (GND, H); a rule for leaving them out (they
@@ -257,9 +242,6 @@ Blocks follow FORMAT.md, "Format version 2". Buses follow FORMAT.md, `layout.bus
 
 ## 8. Connectors and signal facts - what is still open
 
-- The NORD-10 card connector's letter is not known (no NORD-10 document names it), so 2A50's
-  pins stay `P.n` and its box says "connector not known". The same holds for the modem pins
-  81-95 (`F.n`).
 - Card 3207 (SCSI/floppy): its plug A and B files hold the pins and printed labels only. What
   the floppy signals mean, and which SCSI pins carry what in single-ended vs differential mode
   (sheet 18, part 18A), is read with the logic sheets. Other cards with the same plug A or B
@@ -268,13 +250,12 @@ Blocks follow FORMAT.md, "Format version 2". Buses follow FORMAT.md, `layout.bus
   rows of both (plug B: 75 positions). The drawing wins for the card; the general rule stays
   open until a copy of ND-06.017.01 "ND-100 Backplane/Bus Description" (1979) is found. It is
   listed as not available in the sintran.com library mirror (checked 2026-11-27).
-- The ND-120 CPU plug files (`nd120-cpu-a-plug`, `nd120-cpu-b-plug`) say `"machine": "ND-120
-  ..."`, which the bus filter does not take as ND-100, so an ND-100 sheet never sees them.
 - The board edge view (finger positions) knows only the one-row NORD-10 card edge. ND-100 row
   pins (`P.C.a17`) are read by the format and counted (the view says how many it does not show),
-  but they cannot be drawn: which edge of an ND-100 card is the backplane edge, where plugs A, B
-  and C sit along it, and which row is nearest the board are not known (catalog/boards/
-  nd100-card.json has no edge layout), and the row count of plugs A and B waits for ND-06.017.01.
+  but they cannot be drawn yet. The edge, the order A, B, C, the row nearest the edge and pin 1
+  are now in catalog/boards/nd100-card.json (`plugEdge`) and the plug file (`edgeLayout`), from
+  ND-06.016.01; what is still missing to draw them is where each plug starts in mm along the edge
+  and the pin pitch measured on a photo. The row count of plugs A and B waits for ND-06.017.01.
 - Inside a block, a signal that reaches a connector only on the top level shows the connector
   box there; the block's own port is the way in.
 - 2A50 signals the reading document does not explain (DEQL, OSC, the SMN switch lines, the
@@ -289,7 +270,6 @@ The engine and its MCP tools are in `Model/Sim/` and docs/MCP-COVERAGE.md. Still
   one broken (their pin names have the same loose words as B23);
 - the 7 timing entries still in loose words (7450, 7494, 8553; BUGS.md B23): their pages do not
   name the pins, so each needs another page (logic diagram, waveform) that does;
-- which load row a 74S part's delay comes from (15 pF or 50 pF; today the larger typical);
 - memory contents: a PROM's or PAL's fuse map, when one is found, given to the simulator; and a
   RAM's written words held (today every memory data output is X while it drives);
 - a 74123 retrigger lockout (retrigger before 0.22 Cext ns after the first trigger is ignored,

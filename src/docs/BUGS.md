@@ -360,7 +360,7 @@ wire, as in the 25LS2521 `/EOUT` formula), so:
 `ChipFormulaTests` now counts 258 formulas read and 273 refused (was 252 and 279): the six
 texts above are read now, and nothing else changed.
 
-## B16 - a kept wire's side branch is not taken along when its chip moves (opened 2026-11-29)
+## B16 - a kept wire's side branch is not taken along when its chip moves (opened 2026-11-29, fixed 2026-11-29)
 
 **What happens.** A wire path kept by hand (`layout.wires`) follows a moved chip, connector box
 or block box: each branch end on a moved pin goes to the pin's new place and the end pieces
@@ -373,6 +373,8 @@ afresh, as before this change. The stored path stays in the file.
 the old pieces and is not on the new ones, and take that end along the way
 `WireStretch.MovePiece` already does for a slid piece. Which point of the new piece it should
 join (same distance from the pin, or same place on the sheet) is not decided.
+
+**Fixed (owner's choice 2026-11-29).** The joining point slides with the piece it sat on: by the end piece's move across itself (a level piece up or down, an upright one left or right), or by the whole step for a branch moved whole. The side branch keeps its own bends (only its end piece stretches), and a branch joining that side branch is taken along in turn (`WireStretch.Follow`, test `HandMoveTests.Follow_TakesASideBranchAlong_WhenItJoinedTheStretchedEndPiece`).
 
 ## B17 - a block's place on the plane was read as drawing units, not mm; a layout section was dropped with block places in it (fixed 2026-11-29)
 
@@ -387,7 +389,7 @@ section when it had no wires and no buses left, so the block places in it were l
 expects 600 mm at 3600 drawing units. Both deletes now drop the section only when nothing at all
 is left in it (wires, buses, block places, label places: `SheetEditor.TidyLayout`).
 
-## B18 - a split page draws a bus on the card page's stored path, which may not fit (opened 2026-11-29)
+## B18 - a split page draws a bus on the card page's stored path, which may not fit (opened 2026-11-29, fixed 2026-11-29)
 
 **What happens.** A bus in `layout.buses` has one stored path for its card page. In split mode
 each drawn page holds only part of the card page, laid out afresh, so the stored path can run
@@ -402,6 +404,8 @@ only when `BusProblems` names it.
 **What a fix needs.** A bus path for each drawn page, or a fresh route of a split page's buses
 from where its members' pins are on that page (not from the card page's two path ends). Which of
 the two is wanted is the owner's call.
+
+**Fixed (owner's choice 2026-11-29: route again).** On a part of a split card page the stored path is never used. The bus is routed afresh between free points beside two of its member pins of chips drawn on that page (the pair farthest apart that gives a free path), and the members join it there. With fewer than two such pins no long line is drawn; connector pins still gather beside their box, and `BusProblems` says so. Measured on 2A50 split at 16: BD_1 is now drawn on page 1.1; on page 1.3 it has one chip pin only, so it has no line there (test `PageOpenItemsTests.OnASplitPage_ABus_IsRoutedAgainToFitThatPage`).
 
 ## B19 - the 7474's Q output was not high while preset and clear both act (fixed 2026-11-29)
 
@@ -813,8 +817,9 @@ then Yosys. Not started.
 - no behaviour (COM2601, FD1797, NCR5386, AM9517, ...) and parts with no chip file.
 
 **Different from the simulator:** where preset and clear both act and the chip file says neither
-wins (74F112, 74LS112, 74S112), the Logisim flip-flop's reset wins, so its stored bit is 0 there
-(named in the export's list of built parts). Logisim has no x for a stored bit: a flip-flop
+wins (74F112, 74LS112, 74S112), preset wins on the stored bit (owner, 2026-11-29, as in the
+owner's ND-120 Verilog), so the bit is 1 after both return high where the simulator has X; the
+outputs follow the chip file, both high while both act (named in the export's list of built parts). Logisim has no x for a stored bit: a flip-flop
 starts at 0, the simulator's at X.
 
 **Not checked:** subcircuits with stored bits load and run in Logisim but are not checked
@@ -846,6 +851,11 @@ is wrong. So that gate still shows a box with BUFFER written in it.
 **What a fix needs.** An ND drawing of a three-state buffer (an ND card drawing that uses one,
 or a later issue of the symbol manual), cut out and added the way ADDING-A-SYMBOL.md says. Not
 found yet.
+
+**Done so far (2026-11-29).** In ND style a three-state buffer is now drawn as the ND buffer box
+with no open-collector diagonal, and a small outline triangle at the enable input (the pin with
+role "enable" in the chip file). This is OUR OWN mark, not taken from ND-13.003.01, so the entry
+stays open until an ND drawing of one is found.
 
 ## B33 - Make block: the outside part of a split wire path was dropped (fixed 2026-11-29)
 
@@ -882,8 +892,10 @@ them as past any chip. `SheetLayout.Connectors` counts the gate's pins where it 
 the side a box goes on and for its height. Tests: `GateApartPlacingTests` (each fails with the
 change switched off: chip 3A drawn over gate 1A/2, and box P at 396 instead of 636).
 
-**Still open.** An instance box (`SheetLayout.PlaceInstances`) is pushed down past chips only,
-not past a gate on its own, so it can still land on one.
+**Instance boxes (fixed 2026-11-29).** An instance box at a stored place (`SheetLayout.PlaceInstances`)
+is now pushed down past a gate on its own as past a chip; a box with no place goes in the row
+below everything, which already counted those gates. Test:
+`GateApartPlacingTests.AnInstanceBox_DoesNotLandOnAGateOnItsOwn`.
 
 ## B35 - Named layouts: edits of the connections were not carried into the other layouts (fixed 2026-11-29)
 
@@ -914,8 +926,9 @@ carrying switched off; the seventh, the check, fails on the old `Stale`, which l
 - There is no edit that renames an instance, a block, a port or a connector (a port is named
   only when its block is made), so there is nothing of these to carry. A rename edit added later
   must go through `Carried` like the others.
-- The sheet check does not list wire paths, labels or buses of the layout SHOWN that name a
-  signal or pin no longer there; only the other layouts' are listed.
+- (Fixed 2026-11-29) The sheet check now also lists the shown layout's own wire paths, labels
+  and buses that name a signal or pin no longer there, on the top level and in every block
+  (test `LayoutCarryTests.TheCheck_ListsWirePathsLabelsAndBusesOfTheShownLayout_ThatNameNothing`).
 
 A part's page (`parts[].page`) is the same in every layout on purpose: it says which original
 page the part was read from.

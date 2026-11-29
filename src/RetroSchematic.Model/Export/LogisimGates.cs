@@ -26,7 +26,7 @@ namespace RetroSchematic.Model
     /// at (-30,0); a controlled buffer its data at (-20,0) and its control at (-10,10); a Constant
     /// is its own output. A D flip-flop (logisim-evolution appearance) has D at (-10,10), clock
     /// (-10,50), Q (50,10), not Q (50,50), reset (20,60) and preset (20,0); its trigger is
-    /// rising, falling, high or low; when preset and reset both act, reset wins.
+    /// rising, falling, high or low; when preset and reset both act, reset wins (so preset is held off while reset acts where the chip file says set wins or neither wins).
     /// </remarks>
     internal sealed class LogisimGates
     {
@@ -131,7 +131,7 @@ namespace RetroSchematic.Model
             for (int i = 0; i < b.Outputs.Count; i++)
                 g.Output(b.Outputs[i], outs[i], PinLabelOf(chip.Pins[slots[b.Outputs[i].Pin]].Number));
             // an output pin with no behaviour entry stays undriven
-            why = neither ? "where preset and clear both act, the chip file says neither wins (both outputs high); a Logisim flip-flop's reset wins, so its stored bit is 0 there" : "";
+            why = neither ? "where preset and clear both act, the chip file says neither wins: Q and Q-bar are both high while both act (as here), and the bit left when both return high is not given (X in the simulator); here preset wins, so the bit is 1 afterwards. This follows the owner's ND-120 Verilog, where preset wins on Q (as the owner says; that Verilog was not read here); the datasheet's Q-bar while both act is high, which a plain preset-wins flip-flop does not give" : "";
             return g._comps;
         }
 
@@ -176,6 +176,12 @@ namespace RetroSchematic.Model
             FormulaNode cp = s.Clear == null ? Constant(false) : Acting(Name(s.Clear.Pin), s.Clear.Active == "low");
             bool setWins = s.WhenSetAndClear.StartsWith("set wins", StringComparison.Ordinal);
             bool clearWins = s.WhenSetAndClear.StartsWith("clear wins", StringComparison.Ordinal);
+            // where the chip file says neither wins (7474, 74x112: Q and Q-bar both high while
+            // both act, the bit left afterwards not given), preset wins on the stored bit, as the
+            // owner's ND-120 Verilog does (decided 2026-11-29); the outputs still follow the
+            // chip file's formulas, so both are high while both act
+            bool neitherWins = s.Set != null && s.Clear != null && !setWins && !clearWins;
+            bool presetFirst = setWins || neitherWins;
             FormulaNode set = sp;
             FormulaNode reset = cp;
             if (s.Async.Count > 0)
@@ -195,16 +201,16 @@ namespace RetroSchematic.Model
                 }
                 // the pins act only when no rule does; both pins together come before the rules
                 FormulaNode both = And(sp, cp);
-                set = Or(And(Not(both), Or(And(sp, noneBefore), aset)), setWins ? both : Constant(false));
-                reset = Or(And(Not(both), Or(And(cp, noneBefore), areset)), setWins ? Constant(false) : both);
+                set = Or(And(Not(both), Or(And(sp, noneBefore), aset)), presetFirst ? both : Constant(false));
+                reset = Or(And(Not(both), Or(And(cp, noneBefore), areset)), presetFirst ? Constant(false) : both);
             }
-            else if (setWins)
+            else if (presetFirst)
             {
                 reset = And(cp, Not(sp));
             }
             Tunnel(Node(set), x + 20, y);
             Tunnel(Node(reset), x + 20, y + 60);
-            return s.Set != null && s.Clear != null && !setWins && !clearWins;
+            return neitherWins;
         }
 
         private void Output(BehaviourOutput bo, FormulaNode formula, string pin)

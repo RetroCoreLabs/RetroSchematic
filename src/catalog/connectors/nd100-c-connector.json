@@ -67,7 +67,7 @@
       "pinNumbering": {
         "value": "open",
         "confidence": "open",
-        "note": "not given"
+        "note": "not given in ND-06.016.01. Card 3207 has a 96-pin housing here (Harting 09 03 196 6921, rows a, b and c, printed on the housing) and uses all three rows: that conflicts with the 64 lines of section I.2.3, and both are kept until the general rule is found"
       },
       "source": "N100",
       "page": "section I.2.3 (printed I-2-8, I-2-9)",
@@ -80,12 +80,21 @@
       "pinNumbering": {
         "value": "open",
         "confidence": "open",
-        "note": "not given"
+        "note": "not given in ND-06.016.01. Card 3207 has a 96-pin housing here (Harting 09 03 196 6921, rows a, b and c, printed on the housing) and uses all three rows: that conflicts with the 64 lines of section I.2.3, and both are kept until the general rule is found"
       },
       "source": "N100",
       "page": "section I.2.3 (printed I-2-8, I-2-9)",
       "confidence": "read"
     }
   ],
+  "edgeLayout": {
+    "edge": "the plugs sit on the card's 366.8 mm side (ND-06.016.01, figures I-2-8 and I-2-9)",
+    "order": "A, B and C along that edge, C at the corner next to chip column 1 (ND-06.016.01, pages E-1, E-3, E-8)",
+    "rows": "row a is the pin row nearest the card edge, then b, then c (ND-06.016.01, page E-8; the solder-side silkscreen of card 3207)",
+    "pinOne": "pin 1 of each plug at the end towards plug A; inferred, not read (the pin-1 circles on the 3207 silkscreen, and the 322602 strap on Ca/b/c30, which is 5V St.by in table F-2)",
+    "notation": "Ca.23 = plug C, row a, pin 23 (ND-06.016.01, page E-8)",
+    "source": "N100",
+    "confidence": "read, except pinOne (inferred)"
+  },
   "note": "Every module has plug C; a module may also have A and B (read). Signal per pin: catalog/signals/nd-bus-nord100.json."
 }

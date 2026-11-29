@@ -636,6 +636,12 @@ namespace RetroSchematic.Render
         public List<string> BusProblems { get; } = new();
 
         /// <summary>
+        /// True when this drawing is one part of a split card page; its buses are then routed
+        /// again to fit it instead of taking the card page's stored path.
+        /// </summary>
+        public bool OnSplitPage { get; set; }
+
+        /// <summary>
         /// For each signal with an off-page marker on this page, by key: the other drawn pages
         /// it is on, in page order.
         /// </summary>

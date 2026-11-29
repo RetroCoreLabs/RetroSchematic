@@ -104,6 +104,8 @@
         <MenuItem Header="_Original page" Tag="original" Click="OnViewItem" HotKey="F6" InputGesture="F6"/>
         <MenuItem Header="PCB _front (component side)" Tag="front" Click="OnViewItem" HotKey="F7" InputGesture="F7"/>
         <MenuItem Header="_Whole card" Tag="card" Click="OnViewItem" HotKey="Shift+F5" InputGesture="Shift+F5"/>
+        <MenuItem Header="Whole card: ports _face the blocks they join" x:Name="PlanePortsFaceItem" Click="OnTogglePlanePortsFace" ToggleType="CheckBox" IsChecked="True"
+                  ToolTip.Tip="On: each block port is drawn on the frame edge that faces the blocks it is wired to. Off: inputs on the left edge, the others on the right."/>
         <MenuItem Header="PCB b_ack (solder side)" Tag="back" Click="OnViewItem" HotKey="F8" InputGesture="F8"/>
         <MenuItem Header="Chip bo_xes on the photos" x:Name="ChipBoxesItem" Click="OnChipBoxesItem" ToggleType="CheckBox" HotKey="F9" InputGesture="F9"/>
         <MenuItem Header="Board _corners on the photos" x:Name="BoardCornersItem" Click="OnBoardCornersItem" ToggleType="CheckBox"/>

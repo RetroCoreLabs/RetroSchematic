@@ -172,6 +172,17 @@ namespace RetroSchematic.Tests
         }
 
         [Test]
+        public void Nd110AndNd120Files_CountAsNd100()
+        {
+            // one family on the ND-100 bus (owner, 2026-11-29)
+            Assert.That(BusCatalog.IsFor("ND-120 CPU", MachineBus.Nd100), Is.True);
+            Assert.That(BusCatalog.IsFor("ND-110", MachineBus.Nd100), Is.True);
+            Assert.That(BusCatalog.IsFor("ND-120 CPU", MachineBus.Nord10), Is.False);
+            Assert.That(BusCatalog.IsFor("NORD-10", MachineBus.Nd100), Is.False);
+            Assert.That(ConnectorCatalog.Load(Catalog, MachineBus.Nd100).Get("nd120-cpu-a-plug"), Is.Not.Null, "an ND-100 sheet sees the ND-120 CPU plug");
+        }
+
+        [Test]
         public void ARowLetter_OnAChipPin_IsRefused()
         {
             Netlist n = SheetEditor.NewSheet("X", "x", MachineBus.Nd100);

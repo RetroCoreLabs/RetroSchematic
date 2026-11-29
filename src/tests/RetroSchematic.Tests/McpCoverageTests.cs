@@ -119,7 +119,19 @@ namespace RetroSchematic.Tests
         {
             SheetTools t = Tools();
             Assert.That(t.CheckSheet(CardReadingsTests.Sheet3207), Does.EndWith("0 problem(s)\n"));
-            Assert.That(t.CheckSheet(Path.Combine(TestContext.CurrentContext.TestDirectory, "nothing.rsc")), Does.StartWith("NOT VALID: "));
+            // a file that cannot be read is an error result, not a "not valid" report
+            ModelContextProtocol.McpException? gone = Assert.Throws<ModelContextProtocol.McpException>(() => t.CheckSheet(Path.Combine(TestContext.CurrentContext.TestDirectory, "nothing.rsc")));
+            Assert.That(gone!.Message, Does.StartWith("Could not read ").And.Contain("nothing.rsc"));
+            string junk = Path.Combine(TestContext.CurrentContext.TestDirectory, "mcp-check-not-json.rsc");
+            File.WriteAllText(junk, "{ not json");
+            try
+            {
+                Assert.That(t.CheckSheet(junk), Does.StartWith("NOT VALID: "), "a file that is read but is not a sheet stays a report");
+            }
+            finally
+            {
+                File.Delete(junk);
+            }
             t.OpenSheet(Sheet2A50);
             Assert.That(t.CheckSheet(), Does.StartWith("1 level(s), 62 parts, 196 signals, 612 pins."));
             // DM8160 reads 8160.json, the file read from the DM8160 datasheet (ChipCatalog.Get, 2026-11-29)

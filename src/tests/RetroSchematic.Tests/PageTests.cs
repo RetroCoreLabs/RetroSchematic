@@ -290,7 +290,11 @@ namespace RetroSchematic.Tests
             // backplane box is drawn on every page with its own pins there, so far fewer pins
             // need a marker
             // re-measured 2026-11-29 (BUGS.md B20): the pull-ups R-15E-n now stand under switch 15E
-            Assert.That(markers, Is.EqualTo(159));
+            // re-measured 2026-11-29 (BUGS.md B18): a split page routes its buses again between
+            // the member pins on it instead of using the card page's stored path. Measured: 159
+            // with that change switched off, 162 with it; which three markers changed is not
+            // broken down further
+            Assert.That(markers, Is.EqualTo(162));
         }
 
         private static string ReplaceFirst(string text, string what, string with)

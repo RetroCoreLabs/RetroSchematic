@@ -187,6 +187,27 @@ namespace RetroSchematic.Tests
         }
 
         [Test]
+        public void TheCheck_ListsWirePathsLabelsAndBusesOfTheShownLayout_ThatNameNothing()
+        {
+            SheetEditor e = TwoLayouts();
+            e.Root.Layout = new SheetLayoutSection
+            {
+                Wires = { new WirePath { Net = "GONE", Branches = { new List<Point> { new() { X = 0, Y = 0 }, new() { X = 9, Y = 0 } } } } },
+                Labels = new List<LabelPlace> { new() { Net = "NAB", Pin = "9Z.1", X = 1, Y = 1 } },
+                Buses = new List<BusLine> { new() { Name = "B", Members = { new BusMember { Net = "NAB" }, new BusMember { Net = "LOST" } } } },
+            };
+            List<string> lines = SheetLayouts.Stale(e.Root);
+            Assert.That(lines, Is.EqualTo(new List<string>
+            {
+                "the shown layout has a wire path for signal GONE, which is not in the sheet",
+                "the shown layout places a label at pin 9Z.1, which is on no signal",
+                "the shown layout has bus B carry signal LOST, which is not in the sheet",
+            }));
+            SheetCheckResult r = SheetCheck.Run(e.Root, null);
+            Assert.That(r.Problems, Does.Contain("the shown layout has a wire path for signal GONE, which is not in the sheet"));
+        }
+
+        [Test]
         public void TheCheck_ListsWirePathsLabelsAndBusesOfAnotherLayout_ThatNameNothing()
         {
             SheetEditor e = TwoLayouts();

@@ -97,6 +97,24 @@ namespace RetroSchematic.Desktop.Tests
         }
 
         [AvaloniaTest]
+        public void OpeningAnotherSheet_ClosesTheOldSheetsSideWindows()
+        {
+            MainWindow w = new();
+            w.Show();
+            w.OpenSheet(Demo);
+            SignalPlotWindow plot = w.OpenSignalPlot();
+            BoardWindow? board = w.OpenBoardWindow();
+            Assert.That(board, Is.Not.Null);
+            bool plotClosed = false, boardClosed = false;
+            plot.Closed += (s, e) => plotClosed = true;
+            board!.Closed += (s, e) => boardClosed = true;
+            w.OpenSheet(Demo);
+            Assert.That(plotClosed, Is.True, "the signal plot of the old sheet is closed");
+            Assert.That(boardClosed, Is.True, "the Board window of the old sheet is closed");
+            Assert.That(w.OpenSignalPlot(), Is.Not.SameAs(plot), "a new plot opens for the new sheet");
+        }
+
+        [AvaloniaTest]
         public void ThePlotWindow_DrawsThePickedSignalsWaveform()
         {
             MainWindow w = new();

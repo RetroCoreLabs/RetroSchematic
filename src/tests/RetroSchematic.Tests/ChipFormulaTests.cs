@@ -169,7 +169,10 @@ namespace RetroSchematic.Tests
             // 2026-11-29: 74LS123 added (B22/B23 work), a copy of the 74123 functions list whose four
             // texts name the one-shot as PULSE1/PULSE2, which is not a pin: 420 -> 424 refused
             Assert.That(read, Is.EqualTo(379));
-            Assert.That(refused, Is.EqualTo(424));
+            // 2026-11-29: 74118 filled from the TI 1984 data book; its one functions entry is
+            // "Q = latch state" in words, as the 74279's is (its behaviour is in "stored"):
+            // 424 -> 425 refused
+            Assert.That(refused, Is.EqualTo(425));
         }
     }
 }

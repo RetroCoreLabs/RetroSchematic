@@ -104,6 +104,8 @@ namespace RetroSchematic.Desktop
             {
                 _plot = new SignalPlotWindow(this);
                 _plot.Closed += (s, e) => _plot = null;
+                // it plots the open sheet's run: closed when another sheet is shown
+                KeepForSheet(_plot);
                 _plot.Show(this);
             }
             else

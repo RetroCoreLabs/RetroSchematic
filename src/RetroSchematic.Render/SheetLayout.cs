@@ -64,6 +64,12 @@ namespace RetroSchematic.Render
         public bool ShowBuses { get; set; } = true;
 
         /// <summary>
+        /// On the whole-card plane, put each block port on the frame edge that faces the blocks
+        /// it joins (the default). Off uses the fixed rule: inputs left, the others right.
+        /// </summary>
+        public bool PlanePortsFacePartners { get; set; } = true;
+
+        /// <summary>
         /// The factor every line width is drawn with (the "Line width" setting; 1 = normal).
         /// It changes only how thick lines are, never where anything goes.
         /// </summary>
@@ -270,7 +276,7 @@ namespace RetroSchematic.Render
                 }
             }
             // instance boxes: at their position, or in a row below everything else
-            List<InstancePlan> boxes = PlaceInstances(netlist, plans, netByPin, bottom, options.NameStyle, shift);
+            List<InstancePlan> boxes = PlaceInstances(netlist, plans, netByPin, bottom, options.NameStyle, shift, style);
             for (int i = 0; i < boxes.Count; i++)
             {
                 right = Math.Max(right, boxes[i].X + boxes[i].Width + boxes[i].RightReach);
@@ -293,6 +299,9 @@ namespace RetroSchematic.Render
             d.NameStyle = options.NameStyle;
             d.LineScale = options.LineScale;
             d.ShiftX = shift;
+            // a part of a split card page: a bus's stored path is for the whole card page, so
+            // the bus is routed again here to fit this page (docs/BUGS.md B18)
+            d.OnSplitPage = paged && pages!.Pages[pageNo].Id != pages.Pages[pageNo].CardPage;
             Text(d, DrawRole.Title, Confidence.Read, "", Margin, 24, title, TitleFont, TextAnchor.Start);
 
             // 3. which signals get a wire
@@ -1306,7 +1315,7 @@ namespace RetroSchematic.Render
                 d.Items.Add(new DrawItem { Kind = DrawKind.GroupStart, Owner = gateOwner });
                 int firstItem = d.Items.Count;
                 if (style == SymbolStyle.NorskData)
-                    NorskDataSymbol(d, g, gateOwner, gx, gy, h, GateOutputType(options.Catalog, part.Type, g.Output));
+                    NorskDataSymbol(d, g, gateOwner, gx, gy, h, GateOutputType(options.Catalog, part.Type, g.Output), GateEnableInput(options.Catalog, part.Type, g));
                 else
                     ModernSymbol(d, g, gateOwner, gx, gy, h);
                 // a chip drawn turned round: its symbols mirrored about the middle of its frame
@@ -1424,7 +1433,7 @@ namespace RetroSchematic.Render
             if (options.ShowBoardPositions)
                 Text(d, DrawRole.BoardPosition, plan.Part.Confidence, gateOwner, gx, gy - 3, plan.Part.Ref, PinFont, TextAnchor.Start);
             if (style == SymbolStyle.NorskData)
-                NorskDataSymbol(d, g, gateOwner, gx, gy, h, GateOutputType(options.Catalog, plan.Part.Type, g.Output));
+                NorskDataSymbol(d, g, gateOwner, gx, gy, h, GateOutputType(options.Catalog, plan.Part.Type, g.Output), GateEnableInput(options.Catalog, plan.Part.Type, g));
             else
                 ModernSymbol(d, g, gateOwner, gx, gy, h);
             List<PinPlan> pins = plan.ApartPins[index];
@@ -1566,7 +1575,10 @@ namespace RetroSchematic.Render
         /// The output type of the gate's output pin from the chip file (open-collector ...), or
         /// empty when not known.
         /// </param>
-        private static void NorskDataSymbol(SchematicDrawing d, Gate gate, string owner, double x, double y, double h, string outputType)
+        /// <param name="enableInput">
+        /// Which input is the enable pin in the chip file, or -1.
+        /// </param>
+        private static void NorskDataSymbol(SchematicDrawing d, Gate gate, string owner, double x, double y, double h, string outputType, int enableInput)
         {
             double r = x + GateWidth, b = y + h, m = y + (h / 2);
             Confidence c = gate.Confidence;
@@ -1623,14 +1635,54 @@ namespace RetroSchematic.Render
                     Line(d, DrawRole.Symbol, c, owner, half, b, r, m);
                     break;
                 }
+                case GateKind.Buffer when outputType == "three-state":
+                {
+                    // OUR OWN ADDITION, not in ND-13.003.01 (owner, 2026-11-29; BUGS.md B32): the
+                    // manual's buffer outline (the 7407 box split down the middle) without the
+                    // open-collector diagonal, and a small triangle on the control pin,
+                    // pointing into the box, to mark the enable
+                    double half = x + (GateWidth / 2);
+                    Line(d, DrawRole.Symbol, c, owner, half, y, half, b);
+                    if (enableInput >= 0)
+                    {
+                        double cy = y + ((enableInput + 1) * PinPitch);
+                        d.Items.Add(new DrawItem
+                        {
+                            Kind = DrawKind.Path, Role = DrawRole.Symbol, Confidence = c, Owner = owner,
+                            Path = new[]
+                            {
+                                new PathSegment(PathOp.MoveTo, x, cy - 3),
+                                new PathSegment(PathOp.LineTo, x + 5, cy),
+                                new PathSegment(PathOp.LineTo, x, cy + 3),
+                                new PathSegment(PathOp.Close, x, cy - 3),
+                            },
+                        });
+                    }
+                    break;
+                }
                 default:
-                    // Not in ND-13.003.01 (a buffer that is not open-collector, such as the
-                    // three-state 74125: BUGS.md B32), or not drawn by this layout yet: the kind
+                    // Not in ND-13.003.01 (a buffer that is neither open-collector nor
+                    // three-state: BUGS.md B32), or not drawn by this layout yet: the kind
                     // is written in the box, so it shows as unfinished instead of looking like a
                     // NAND.
                     Text(d, DrawRole.Symbol, c, owner, x + 3, m + 3, gate.Kind.ToString().ToUpperInvariant(), 8, TextAnchor.Start);
                     break;
             }
+        }
+
+        // which of a gate's inputs is an enable pin in the chip file (role "enable"), or -1
+        private static int GateEnableInput(ChipCatalog? catalog, string type, Gate g)
+        {
+            ChipInfo? chip = catalog?.Get(type);
+            for (int k = 0; chip != null && k < g.Inputs.Count; k++)
+            {
+                for (int i = 0; i < chip.Pins.Count; i++)
+                {
+                    if (chip.Pins[i].Number == g.Inputs[k] && chip.Pins[i].Role == "enable")
+                        return k;
+                }
+            }
+            return -1;
         }
 
         // the output type of one output pin from the chip file, or empty when the chip or the pin

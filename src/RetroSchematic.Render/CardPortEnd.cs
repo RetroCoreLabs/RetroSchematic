@@ -40,6 +40,12 @@ namespace RetroSchematic.Render
         public CardSignal Signal { get; init; } = new();
 
         /// <summary>
+        /// True when the end is drawn on the frame's left edge, false for the right edge. Set by
+        /// the plane: the side facing the blocks it connects to, or the fixed rule (inputs left).
+        /// </summary>
+        public bool OnLeft { get; set; }
+
+        /// <summary>
         /// The end's name in <see cref="SchematicDrawing.Pins"/>: block, colon, port, dot and the
         /// member number (<c>F_ND_INT:BD_0.3</c>).
         /// </summary>

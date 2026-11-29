@@ -51,9 +51,15 @@ namespace RetroSchematic.Mcp
                 {
                     root = NetlistReader.ReadFile(path);
                 }
-                catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException || ex is NetlistException || ex is System.Text.Json.JsonException)
+                catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException)
                 {
-                    // a file that cannot be read is reported as not valid, as McpCoverageTests expects
+                    // a file that cannot be read is an error, not a "not valid" report: nothing
+                    // was checked (owner, 2026-11-29)
+                    throw new McpException("Could not read " + path + ": " + ex.Message, ex);
+                }
+                catch (Exception ex) when (ex is NetlistException || ex is System.Text.Json.JsonException)
+                {
+                    // the file was read, and the reader refuses what is in it
                     return "NOT VALID: " + path + ": " + ex.Message;
                 }
                 string? folder = CatalogFolder(path);

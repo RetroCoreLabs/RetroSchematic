@@ -112,9 +112,27 @@ namespace RetroSchematic.Render
                     continue;
                 }
                 List<DrawPoint> points = new();
-                for (int i = 0; i < bus.Path.Count; i++)
-                    points.Add(new DrawPoint(FromMm(bus.Path[i].X) + d.ShiftX, FromMm(bus.Path[i].Y)));
-                if (!router.LayPath(busNumber, points))
+                bool noLine = false;
+                if (d.OnSplitPage)
+                {
+                    // the stored path is for the whole card page: route the bus again between
+                    // its member pins on this page (docs/BUGS.md B18)
+                    string? why = SplitPagePath(netlist, router, busNumber, bus, pinPlans, points);
+                    if (why != null && why.Length > 0)
+                    {
+                        d.BusProblems.Add(bus.Name + ": on this part of a split page " + why + ", so the bus is not drawn");
+                        continue;
+                    }
+                    // fewer than two chip pins here: no long line, but the connector pins still
+                    // gather into the bus beside their box
+                    noLine = why != null;
+                }
+                else
+                {
+                    for (int i = 0; i < bus.Path.Count; i++)
+                        points.Add(new DrawPoint(FromMm(bus.Path[i].X) + d.ShiftX, FromMm(bus.Path[i].Y)));
+                }
+                if (!d.OnSplitPage && !router.LayPath(busNumber, points))
                 {
                     string why = router.Refusal;
                     List<DrawPoint> fresh = new();
@@ -127,19 +145,22 @@ namespace RetroSchematic.Render
                     d.BusProblems.Add(bus.Name + ": the stored path is not used (" + why + "); it was routed afresh between its two ends");
                     points = fresh;
                 }
-                d.BusPaths[bus.Name] = points;
                 string owner = "bus:" + bus.Name;
-                for (int i = 1; i < points.Count; i++)
+                if (!noLine)
                 {
-                    d.Items.Add(new DrawItem
+                    d.BusPaths[bus.Name] = points;
+                    for (int i = 1; i < points.Count; i++)
                     {
-                        Kind = DrawKind.Line, Role = DrawRole.Bus, Confidence = Confidence.Read, Owner = owner,
-                        X1 = points[i - 1].X, Y1 = points[i - 1].Y, X2 = points[i].X, Y2 = points[i].Y,
-                    });
+                        d.Items.Add(new DrawItem
+                        {
+                            Kind = DrawKind.Line, Role = DrawRole.Bus, Confidence = Confidence.Read, Owner = owner,
+                            X1 = points[i - 1].X, Y1 = points[i - 1].Y, X2 = points[i].X, Y2 = points[i].Y,
+                        });
+                    }
+                    DrawItem title = Text(d, DrawRole.Bus, Confidence.Read, owner, points[0].X + 3, points[0].Y - 4, bus.Name, SignalFont, TextAnchor.Start);
+                    title.Bold = true;
+                    router.Block(points[0].X + 3, points[0].Y - 4 - SignalFont, points[0].X + 3 + TextWidth(bus.Name, "", SignalFont), points[0].Y - 2);
                 }
-                DrawItem title = Text(d, DrawRole.Bus, Confidence.Read, owner, points[0].X + 3, points[0].Y - 4, bus.Name, SignalFont, TextAnchor.Start);
-                title.Bold = true;
-                router.Block(points[0].X + 3, points[0].Y - 4 - SignalFont, points[0].X + 3 + TextWidth(bus.Name, "", SignalFont), points[0].Y - 2);
 
                 double widest = 0;
                 List<PinPlan> pins = new();
@@ -172,7 +193,9 @@ namespace RetroSchematic.Render
                     }
                 }
                 List<BusSlot> slots = Slots(points, widest);
-                for (int i = 0; i < pins.Count; i++)
+                if (noLine && pins.Count > 0)
+                    d.BusProblems.Add(bus.Name + ": on this part of a split page only one member pin of a chip is drawn, so the bus line is not drawn; pin " + pins[0].At + " keeps its label");
+                for (int i = 0; !noLine && i < pins.Count; i++)
                 {
                     if (!JoinBus(d, router, netNumber[pinNet[i]], pinNet[i], pins[i], slots, segments))
                     {
@@ -181,7 +204,10 @@ namespace RetroSchematic.Render
                     }
                     busPins.Add(pins[i].At);
                 }
+                int joinedBefore = busPins.Count;
                 ConnectorStubs(d, router, bus, connectorPins, connectorNets, pinPlans, busPins);
+                if (noLine && pins.Count == 0 && busPins.Count == joinedBefore)
+                    d.BusProblems.Add(bus.Name + ": on this part of a split page no member pin of a chip and no connector box with two member pins is drawn, so the bus is not drawn");
                 // the bus ports of block instances that carry this bus's signals
                 for (int i = 0; i < boxes.Count; i++)
                 {
@@ -196,6 +222,122 @@ namespace RetroSchematic.Render
                     }
                 }
             }
+        }
+
+        /// <summary>
+        /// Routes a bus again for one part of a split card page: from beside one member pin drawn
+        /// here to beside the member pin farthest from it, round everything on the grid, and lays
+        /// it. The ends stand 4, 6 or 8 grid steps out from the pins, the first that gives a free
+        /// path. Connector pins are left out (they join the bus beside their box).
+        /// </summary>
+        /// <param name="netlist">
+        /// The level drawn.
+        /// </param>
+        /// <param name="router">
+        /// The router.
+        /// </param>
+        /// <param name="busNumber">
+        /// The bus's own number on the router.
+        /// </param>
+        /// <param name="bus">
+        /// The bus.
+        /// </param>
+        /// <param name="pinPlans">
+        /// Every drawn pin.
+        /// </param>
+        /// <param name="points">
+        /// Filled with the laid path.
+        /// </param>
+        /// <returns>
+        /// Null when the path is laid; empty text when fewer than two member pins of chips are
+        /// drawn here (no long line is needed); else why not in plain words.
+        /// </returns>
+        private static string? SplitPagePath(Netlist netlist, WireRouter router, int busNumber, BusLine bus,
+            Dictionary<string, PinPlan> pinPlans, List<DrawPoint> points)
+        {
+            List<PinPlan> pins = new();
+            for (int m = 0; m < bus.Members.Count; m++)
+            {
+                Net? n = FindMember(netlist, bus.Members[m]);
+                for (int j = 0; n != null && j < n.Pins.Count; j++)
+                {
+                    if (pinPlans.TryGetValue(n.Pins[j].At, out PinPlan? p)
+                        && !(p.Owner.StartsWith("pin:", StringComparison.Ordinal) && ConnectorPins.IsConnector(PartOfPin(p.At))))
+                    {
+                        pins.Add(p);
+                    }
+                }
+            }
+            if (pins.Count < 2)
+                return "";
+            // pairs of member pins, farthest apart first (counted along the grid); the bus runs
+            // between free points beside the first pair that gives a free path
+            int pairs = pins.Count * (pins.Count - 1) / 2;
+            int[] pa = new int[pairs], pb = new int[pairs];
+            double[] dist = new double[pairs];
+            int k = 0;
+            for (int i = 0; i < pins.Count; i++)
+            {
+                for (int j = i + 1; j < pins.Count; j++, k++)
+                {
+                    pa[k] = i;
+                    pb[k] = j;
+                    dist[k] = -(Math.Abs(pins[i].X - pins[j].X) + Math.Abs(pins[i].Y - pins[j].Y));
+                }
+            }
+            int[] order = new int[pairs];
+            for (int i = 0; i < pairs; i++)
+                order[i] = i;
+            Array.Sort(dist, order);
+            for (int t = 0; t < pairs && t < 40; t++)
+            {
+                int q = order[t];
+                if (!FreeBeside(router, pins[pa[q]], out DrawPoint from) || !FreeBeside(router, pins[pb[q]], out DrawPoint to))
+                    continue;
+                if (from.X == to.X && from.Y == to.Y)
+                    continue;
+                if ((router.FindPath(busNumber, from, to, points) && router.LayPath(busNumber, points))
+                    || (router.FindPath(busNumber, to, from, points) && router.LayPath(busNumber, points)))
+                {
+                    return null;
+                }
+            }
+            points.Clear();
+            return "no free path was found between its member pins";
+        }
+
+        // the nearest free grid point out from a pin end, the way its wire leaves it: 3 to 12
+        // grid steps out, and up to 3 steps to either side of that line
+        private static bool FreeBeside(WireRouter router, PinPlan p, out DrawPoint at)
+        {
+            double s = WireRouter.Step;
+            int outward = p.Outward != 0 ? p.Outward : p.Side;
+            for (int out1 = 3; out1 <= 12; out1++)
+            {
+                for (int side = 0; side <= 6; side++)
+                {
+                    // 0, +1, -1, +2, -2, +3, -3
+                    int across = (side + 1) / 2 * (side % 2 == 1 ? 1 : -1);
+                    double x = p.X, y = p.Y;
+                    if (outward == 1 || outward == -1)
+                    {
+                        x += outward * out1 * s;
+                        y += across * s;
+                    }
+                    else
+                    {
+                        y += (outward == 2 ? 1 : -1) * out1 * s;
+                        x += across * s;
+                    }
+                    if (router.IsFree(x, y, x, y))
+                    {
+                        at = new DrawPoint(x, y);
+                        return true;
+                    }
+                }
+            }
+            at = new DrawPoint(p.X, p.Y);
+            return false;
         }
 
         /// <summary>

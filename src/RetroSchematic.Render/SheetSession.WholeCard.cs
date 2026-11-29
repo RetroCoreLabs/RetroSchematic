@@ -200,6 +200,28 @@ namespace RetroSchematic.Render
         }
 
         /// <summary>
+        /// True when the whole-card plane puts each block port on the frame edge facing the
+        /// blocks it joins; false for the fixed rule (inputs left, the others right).
+        /// </summary>
+        public bool PlanePortsFacePartners => _options.PlanePortsFacePartners;
+
+        /// <summary>
+        /// Chooses where the whole-card plane puts the block ports (see
+        /// <see cref="LayoutOptions.PlanePortsFacePartners"/>); the plane is drawn again when shown.
+        /// </summary>
+        /// <param name="face">
+        /// True for the side facing the joined blocks, false for the fixed rule.
+        /// </param>
+        public void SetPlanePortsFacePartners(bool face)
+        {
+            if (face == _options.PlanePortsFacePartners)
+                return;
+            _options.PlanePortsFacePartners = face;
+            if (WholeCard)
+                Relayout();
+        }
+
+        /// <summary>
         /// The level a name from the whole-card plane belongs to. On the plane a name carries its
         /// block (<c>LO_SCSI/14D</c>, see <see cref="CardPlane"/>): this gives a read-only editor
         /// standing on that block, and the name inside it (<c>14D</c>). Off the plane, or for a

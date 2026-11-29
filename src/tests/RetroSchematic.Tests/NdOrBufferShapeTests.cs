@@ -68,6 +68,8 @@ namespace RetroSchematic.Tests
             n.Gates.Add(new Gate { Id = "1A/1", Part = "1A", Kind = GateKind.Or, Inputs = new List<int> { 1, 2 }, Output = 3, Confidence = Confidence.Read });
             n.Gates.Add(new Gate { Id = "2A/1", Part = "2A", Kind = GateKind.Buffer, Inputs = new List<int> { 1 }, Output = 2, Confidence = Confidence.Read });
             n.Gates.Add(new Gate { Id = "3A/1", Part = "3A", Kind = GateKind.Buffer, Inputs = new List<int> { 2 }, Output = 3, Confidence = Confidence.Read });
+            // the second gate of the 74125 with its enable pin 4 (/2G) listed as an input
+            n.Gates.Add(new Gate { Id = "3A/2", Part = "3A", Kind = GateKind.Buffer, Inputs = new List<int> { 4, 5 }, Output = 6, Confidence = Confidence.Read });
             string catalog = ChipCatalog.Find(TestContext.CurrentContext.TestDirectory)!;
             return SheetLayout.Build(n, SymbolStyle.NorskData, new LayoutOptions { Catalog = new ChipCatalog(catalog) });
         }
@@ -115,15 +117,22 @@ namespace RetroSchematic.Tests
         }
 
         /// <summary>
-        /// The three-state 74125 is not in ND-13.003.01; it keeps the kind written in the box so
-        /// nobody takes it for a drawn ND symbol (BUGS.md B32).
+        /// The three-state 74125 is not in ND-13.003.01 (BUGS.md B32): our own mark is the split
+        /// box with no open-collector diagonal, and an outline triangle at the enable input
+        /// when the gate lists that pin.
         /// </summary>
         [Test]
-        public void ThreeStateBuffer_NotInTheManual_KeepsItsKindWritten()
+        public void ThreeStateBuffer_IsTheSplitBox_WithNoDiagonal_AndAnEnableMark()
         {
             List<DrawItem> g = GateItems(Draw(), "3A/1");
-            Assert.That(Count(g, DrawKind.Text), Is.EqualTo(1));
-            Assert.That(Count(g, DrawKind.Line), Is.Zero);
+            Assert.That(Count(g, DrawKind.Text), Is.Zero, "no kind written in the box");
+            Assert.That(Count(g, DrawKind.Line), Is.EqualTo(1), "only the middle line");
+            Assert.That(Count(g, DrawKind.Path), Is.Zero, "the gate lists no enable pin");
+
+            List<DrawItem> e = GateItems(Draw(), "3A/2");
+            Assert.That(Count(e, DrawKind.Text), Is.Zero);
+            Assert.That(Count(e, DrawKind.Line), Is.EqualTo(1));
+            Assert.That(Count(e, DrawKind.Path), Is.EqualTo(1), "the enable mark");
         }
     }
 }

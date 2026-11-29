@@ -154,6 +154,39 @@ namespace RetroSchematic.Tests
         }
 
         [Test]
+        public void Follow_TakesASideBranchAlong_WhenItJoinedTheStretchedEndPiece()
+        {
+            // B16: the first branch's end piece (0,10)-(8,10) moves down 4 with its pin; the side
+            // branch joined it at (4,10), so its joining point slides to (4,14) and it keeps its
+            // own bend at (4,30)
+            List<List<Point>> tree = new()
+            {
+                new List<Point> { P(0, 10), P(8, 10), P(8, 40), P(20, 40) },
+                new List<Point> { P(30, 30), P(4, 30), P(4, 10) },
+            };
+            WireStretch.Follow(tree, new List<Point> { P(0, 10) }, new List<Point> { P(0, 14) });
+            Assert.That(Text(tree), Is.EqualTo("0,14 8,14 8,40 20,40 | 30,30 4,30 4,14"));
+
+            // a branch moved whole takes its side branch along by the same step
+            List<List<Point>> both = new()
+            {
+                new List<Point> { P(0, 10), P(5, 10), P(5, 20), P(0, 20) },
+                new List<Point> { P(20, 15), P(5, 15) },
+            };
+            WireStretch.Follow(both, new List<Point> { P(0, 10), P(0, 20) }, new List<Point> { P(0, 12), P(0, 22) });
+            Assert.That(Text(both), Is.EqualTo("0,12 5,12 5,22 0,22 | 20,15 5,15"), "an upright piece moved along itself: the join stays on it");
+
+            // a join on a piece that did not move stays as it is
+            List<List<Point>> far = new()
+            {
+                new List<Point> { P(0, 10), P(8, 10), P(8, 40), P(20, 40) },
+                new List<Point> { P(30, 25), P(8, 25) },
+            };
+            WireStretch.Follow(far, new List<Point> { P(0, 10) }, new List<Point> { P(0, 14) });
+            Assert.That(Text(far), Is.EqualTo("0,14 8,14 8,40 20,40 | 30,25 8,25"));
+        }
+
+        [Test]
         public void MovePiece_StretchesNeighbours_AndAddsAStubAtABranchEnd()
         {
             // the middle upright piece moves 4 right: the level pieces on each side stretch

@@ -52,6 +52,7 @@ namespace RetroSchematic.Render
                 if (first < 0 && last < 0)
                     continue;
                 changed = true;
+                List<Point> old = new(pts);
                 if (first >= 0 && last >= 0
                     && to[first].X - from[first].X == to[last].X - from[last].X
                     && to[first].Y - from[first].Y == to[last].Y - from[last].Y)
@@ -60,6 +61,7 @@ namespace RetroSchematic.Render
                     double dx = to[first].X - from[first].X, dy = to[first].Y - from[first].Y;
                     for (int i = 0; i < pts.Count; i++)
                         pts[i] = new Point { X = pts[i].X + dx, Y = pts[i].Y + dy };
+                    TakeJoinsAlong(branches, b, old, new Point { X = dx, Y = dy }, null, null);
                     continue;
                 }
                 if (first >= 0)
@@ -71,8 +73,72 @@ namespace RetroSchematic.Render
                     pts.Reverse();
                 }
                 Clean(pts);
+                // a later branch that joined one of the stretched end pieces slides with it
+                // (docs/BUGS.md B16)
+                Point? startShift = first >= 0 ? Across(old[0], old[1], to[first]) : null;
+                Point? endShift = last >= 0 ? Across(old[^1], old[^2], to[last]) : null;
+                TakeJoinsAlong(branches, b, old, null, startShift, endShift);
             }
             return changed;
+        }
+
+        // the part of a branch end's move that runs across its end piece (a level piece moves up
+        // or down, an upright one left or right): that is how far the piece itself slides
+        private static Point Across(Point end, Point next, Point to)
+            => end.Y == next.Y ? new Point { X = 0, Y = to.Y - end.Y } : new Point { X = to.X - end.X, Y = 0 };
+
+        // Takes along every later branch whose joining end lay on the old form of branch b and is
+        // no longer on the new one. The joining end moves as the piece it sat on moved: by
+        // "whole" for a branch moved whole, else by the slide of the first or the last piece. The
+        // side branch keeps its own bends: only its end piece stretches (StretchStart), and a
+        // branch joining that one is taken along in turn.
+        private static void TakeJoinsAlong(List<List<Point>> branches, int b, List<Point> old, Point? whole, Point? startShift, Point? endShift)
+        {
+            List<Point> now = branches[b];
+            for (int j = b + 1; j < branches.Count; j++)
+            {
+                List<Point> other = branches[j];
+                if (other.Count < 2)
+                    continue;
+                bool atEnd = OnPath(old, other[^1]) && !OnPath(now, other[^1]);
+                bool atStart = !atEnd && OnPath(old, other[0]) && !OnPath(now, other[0]);
+                if (!atEnd && !atStart)
+                    continue;
+                Point join = atEnd ? other[^1] : other[0];
+                Point? shift = whole ?? ShiftAt(old, join, startShift, endShift);
+                if (shift == null || (shift.X == 0 && shift.Y == 0))
+                    continue;
+                List<Point> before = new(other);
+                if (atEnd)
+                    other.Reverse();
+                Point q = new() { X = join.X + shift.X, Y = join.Y + shift.Y };
+                Point next = other[1];
+                StretchStart(other, q);
+                if (atEnd)
+                    other.Reverse();
+                Clean(other);
+                // the side branch's own end piece slid: branches joining it come along too
+                Point slide = Across(join, next, q);
+                TakeJoinsAlong(branches, j, before, null, atEnd ? null : slide, atEnd ? slide : null);
+            }
+        }
+
+        // which slide applies to a point on the old branch: the first piece's or the last piece's
+        // (for a single piece whose two ends both moved, the nearer end's)
+        private static Point? ShiftAt(List<Point> old, Point p, Point? startShift, Point? endShift)
+        {
+            bool onFirst = OnPiece(old[0], old[1], p), onLast = OnPiece(old[^2], old[^1], p);
+            if (onFirst && onLast && startShift != null && endShift != null)
+            {
+                double toStart = Math.Abs(p.X - old[0].X) + Math.Abs(p.Y - old[0].Y);
+                double toEnd = Math.Abs(p.X - old[^1].X) + Math.Abs(p.Y - old[^1].Y);
+                return toStart <= toEnd ? startShift : endShift;
+            }
+            if (onFirst && startShift != null)
+                return startShift;
+            if (onLast && endShift != null)
+                return endShift;
+            return null;
         }
 
         /// <summary>

@@ -73,9 +73,26 @@ namespace RetroSchematic.Cli
             if (args[0] == "readings")
                 return Readings(args);
 
+            Netlist netlist;
             try
             {
-                Netlist netlist = NetlistReader.ReadFile(args[1]);
+                netlist = NetlistReader.ReadFile(args[1]);
+            }
+            catch (Exception e) when (e is IOException or UnauthorizedAccessException)
+            {
+                // nothing was read, so nothing was checked: an error with the reason, not a
+                // "not valid" report (owner, 2026-11-29)
+                Console.Error.WriteLine($"{args[1]}: cannot be read: {e.Message}");
+                return 1;
+            }
+            catch (NetlistException e)
+            {
+                Console.Error.WriteLine($"{args[1]}: {e.Message}");
+                return 1;
+            }
+
+            try
+            {
                 switch (args[0])
                 {
                     case "export":

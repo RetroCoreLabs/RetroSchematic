@@ -105,6 +105,31 @@ namespace RetroSchematic.Tests
         }
 
         [Test]
+        public void OnASplitPage_ABus_IsRoutedAgainToFitThatPage()
+        {
+            // B18: the card page's stored path is never used on a split page; BD_1 used to be
+            // missing on pages 1.1 and 1.3 because that path ran through a chip or off the grid
+            Netlist n = NetlistReader.ReadFile(Sheet2A50);
+            List<SchematicDrawing> pages = SplitPages(n, 16, out PageSet set);
+            List<string> seen = new();
+            for (int p = 0; p < pages.Count; p++)
+            {
+                Assert.That(pages[p].OnSplitPage, Is.EqualTo(set.Pages[p].Id != set.Pages[p].CardPage), "page " + set.Pages[p].Id);
+                for (int i = 0; i < pages[p].BusProblems.Count; i++)
+                {
+                    Assert.That(pages[p].BusProblems[i], Does.Not.Contain("stored path"), "page " + set.Pages[p].Id);
+                    seen.Add(set.Pages[p].Id + " " + pages[p].BusProblems[i]);
+                }
+            }
+            for (int p = 0; p < pages.Count; p++)
+            {
+                // on 1.3 BD_1 has one chip pin only, so it needs no bus line there
+                if (set.Pages[p].Id == "1.1")
+                    Assert.That(pages[p].BusPaths.ContainsKey("BD_1"), Is.True, "BD_1 is drawn on page " + set.Pages[p].Id + "; " + string.Join(" | ", seen));
+            }
+        }
+
+        [Test]
         public void TheSplit_KeepsTheLimit_AndLeavesNoOneChipPageThatFitsElsewhere()
         {
             Netlist n = NetlistReader.ReadFile(Sheet2A50);

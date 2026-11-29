@@ -28,7 +28,7 @@ symbol drawings, and the sheets that use the chip. The file format is in
 | [74100](74100.md) | 8-bit bistable latches | DIP-24 |  |
 | [74107](74107.md) | Dual J-K master-slave flip-flop | DIP-14 |  |
 | [7411](7411.md) | Triple 3-input positive-AND gates | DIP-14 |  |
-| [74118](74118.md) | 6-bit set latch |  |  |
+| [74118](74118.md) | Hex set-reset latches with common reset | DIP-16 |  |
 | [74120](74120.md) | Pulse synchronizer | DIP-16 |  |
 | [74121](74121.md) | Monostable multivibrator | DIP-14 |  |
 | [74123](74123.md) | Retriggerable monostable multivibrator with clear | DIP-16 |  |
@@ -228,7 +228,7 @@ symbol drawings, and the sheets that use the chip. The file format is in
 | [TMM2063P_10](TMM2063P_10.md) | 8192 x 8 bit static RAM, N-channel silicon gate MOS, 100 ns | DIP-28 (0.3 inch) |  |
 | [TMS4030](TMS4030.md) | 4096-bit (4K x 1) dynamic RAM, N-channel | DIP-22 |  |
 | [TMS6010](TMS6010.md) | Universal asynchronous receiver/transmitter (UART) | DIP-40 |  |
-| [VP12](VP12.md) | Voltage converter |  |  |
-| [VP5](VP5.md) | Voltage converter (VP 12 is equal) |  |  |
+| [VP12](VP12.md) | Reliability V-PAC VP12/12: 1 W unregulated DC-DC converter, 5 V in, dual isolated 12 V out | V-PAC case VD (pin positions 1-24, pin 4 left out; top view, page 3) |  |
+| [VP5](VP5.md) | Reliability V-PAC VP5: 1 W unregulated DC-DC converter, 5 V in, 5 V out (printed +/-5 V) | V-PAC case VA (pin 4 left out; top view, page 3) |  |
 | [Z80A_CPU](Z80A_CPU.md) | Z80A 8-bit microprocessor (4 MHz grade of the Z80 CPU), N-channel MOS | DIP-40 |  |
 | [Z80A_CTC](Z80A_CTC.md) | Z80A CTC four-channel counter/timer circuit (4 MHz grade), N-channel MOS | DIP-28 |  |

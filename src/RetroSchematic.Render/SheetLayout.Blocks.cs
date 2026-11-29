@@ -166,11 +166,13 @@ namespace RetroSchematic.Render
         }
 
         /// <summary>
-        /// Measures and places every instance box: at its position (pushed down past any chip it
-        /// would cover), or, without one, in a row below everything else. A stored position is
-        /// moved right by <paramref name="shift"/>, the room left for a connector box.
+        /// Measures and places every instance box: at its position (pushed down past any chip or
+        /// gate drawn on its own that it would cover), or, without one, in a row below everything
+        /// else. A stored position is moved right by <paramref name="shift"/>, the room left for a
+        /// connector box.
         /// </summary>
-        private static List<InstancePlan> PlaceInstances(Netlist netlist, PartPlan[] parts, Dictionary<string, Net> netByPin, double bottom, SignalNameStyle style, double shift)
+        private static List<InstancePlan> PlaceInstances(Netlist netlist, PartPlan[] parts, Dictionary<string, Net> netByPin, double bottom, SignalNameStyle style, double shift,
+            SymbolStyle symbols)
         {
             List<InstancePlan> list = new();
             double rowX = Margin, rowY = bottom + PartGap;
@@ -196,6 +198,19 @@ namespace RetroSchematic.Render
                             {
                                 plan.Y = Snap(p.Y + p.Height + PartGap + plan.TopReach);
                                 moved = true;
+                            }
+                            // a gate drawn on its own counts like a chip (the B34 follow-up)
+                            for (int k = 0; k < p.Apart.Count; k++)
+                            {
+                                Gate g = p.Apart[k];
+                                double gx = FromMm(g.Place!.X) + shift, gy = FromMm(g.Place.Y);
+                                double gw = SymbolWidth(g, symbols) + PinOut + p.RightReach, gh = GateHeight(g);
+                                if (plan.X - plan.LeftReach < gx + gw + PartGap && gx - PinOut < plan.X + plan.Width + plan.RightReach + PartGap
+                                    && plan.Y - plan.TopReach < gy + gh + PartGap && gy - 18 < plan.Y + plan.Height + plan.BottomReach + PartGap)
+                                {
+                                    plan.Y = Snap(gy + gh + PartGap + plan.TopReach);
+                                    moved = true;
+                                }
                             }
                         }
                     }
