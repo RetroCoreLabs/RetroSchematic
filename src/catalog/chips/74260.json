@@ -122,8 +122,8 @@
   },
   "timing": [
     {
-      "from": "any input",
-      "to": "Y",
+      "from": "*A, *B, *C, *D, *E",
+      "to": "*Y",
       "edge": "PLH",
       "minNs": 1.7,
       "typNs": 4,
@@ -131,8 +131,8 @@
       "conditions": "VCC 5 V, TA 25 C, RL 500 ohm, CL 50 pF"
     },
     {
-      "from": "any input",
-      "to": "Y",
+      "from": "*A, *B, *C, *D, *E",
+      "to": "*Y",
       "edge": "PHL",
       "minNs": 1,
       "typNs": 2.5,

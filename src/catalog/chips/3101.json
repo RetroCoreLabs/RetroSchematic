@@ -133,8 +133,8 @@
   },
   "timing": [
     {
-      "from": "A",
-      "to": "O",
+      "from": "A0, A1, A2, A3",
+      "to": "O1, O2, O3, O4",
       "edge": "access",
       "minNs": 10,
       "typNs": null,
@@ -144,7 +144,7 @@
     },
     {
       "from": "CS",
-      "to": "O",
+      "to": "O1, O2, O3, O4",
       "edge": "access",
       "minNs": 5,
       "typNs": null,
@@ -154,7 +154,7 @@
     },
     {
       "from": "WE",
-      "to": "O",
+      "to": "O1, O2, O3, O4",
       "edge": "recovery",
       "minNs": null,
       "typNs": null,

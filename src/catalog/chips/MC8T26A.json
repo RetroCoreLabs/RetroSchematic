@@ -195,8 +195,8 @@
   },
   "timing": [
     {
-      "from": "BUS",
-      "to": "RO",
+      "from": "BUS*",
+      "to": "RO*",
       "edge": "PLH",
       "minNs": null,
       "typNs": null,
@@ -205,8 +205,8 @@
       "symbol": "tPLH(R)"
     },
     {
-      "from": "BUS",
-      "to": "RO",
+      "from": "BUS*",
+      "to": "RO*",
       "edge": "PHL",
       "minNs": null,
       "typNs": null,
@@ -215,8 +215,8 @@
       "symbol": "tPHL(R)"
     },
     {
-      "from": "DI",
-      "to": "BUS",
+      "from": "DI*",
+      "to": "BUS*",
       "edge": "PLH",
       "minNs": null,
       "typNs": null,
@@ -225,8 +225,8 @@
       "symbol": "tPLH(D)"
     },
     {
-      "from": "DI",
-      "to": "BUS",
+      "from": "DI*",
+      "to": "BUS*",
       "edge": "PHL",
       "minNs": null,
       "typNs": null,
@@ -236,7 +236,7 @@
     },
     {
       "from": "/RE",
-      "to": "RO",
+      "to": "RO1, RO2, RO3, RO4",
       "edge": "PLZ",
       "minNs": null,
       "typNs": null,
@@ -246,7 +246,7 @@
     },
     {
       "from": "/RE",
-      "to": "RO",
+      "to": "RO1, RO2, RO3, RO4",
       "edge": "PZL",
       "minNs": null,
       "typNs": null,
@@ -256,7 +256,7 @@
     },
     {
       "from": "DE",
-      "to": "BUS",
+      "to": "BUS1, BUS2, BUS3, BUS4",
       "edge": "PLZ",
       "minNs": null,
       "typNs": null,
@@ -266,7 +266,7 @@
     },
     {
       "from": "DE",
-      "to": "BUS",
+      "to": "BUS1, BUS2, BUS3, BUS4",
       "edge": "PZL",
       "minNs": null,
       "typNs": null,

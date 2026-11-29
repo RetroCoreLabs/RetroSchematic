@@ -140,8 +140,8 @@
   },
   "timing": [
     {
-      "from": "CLR",
-      "to": "Q'",
+      "from": "*CLR",
+      "to": "/*Q",
       "edge": "PLH",
       "minNs": null,
       "typNs": 16,
@@ -149,8 +149,8 @@
       "conditions": "VCC 5 V, TA 25 C, CL 15 pF, RL 400 ohm"
     },
     {
-      "from": "CLR",
-      "to": "Q",
+      "from": "*CLR",
+      "to": "*Q",
       "edge": "PHL",
       "minNs": null,
       "typNs": 25,
@@ -158,8 +158,8 @@
       "conditions": "VCC 5 V, TA 25 C, CL 15 pF, RL 400 ohm"
     },
     {
-      "from": "CLK",
-      "to": "Q or Q'",
+      "from": "*CLK",
+      "to": "*Q, /*Q",
       "edge": "PLH",
       "minNs": null,
       "typNs": 16,
@@ -167,8 +167,8 @@
       "conditions": "VCC 5 V, TA 25 C, CL 15 pF, RL 400 ohm"
     },
     {
-      "from": "CLK",
-      "to": "Q or Q'",
+      "from": "*CLK",
+      "to": "*Q, /*Q",
       "edge": "PHL",
       "minNs": null,
       "typNs": 25,

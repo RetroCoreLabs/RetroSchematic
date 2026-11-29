@@ -195,6 +195,34 @@ namespace RetroSchematic.Desktop.Controls
         }
 
         /// <summary>
+        /// Adds the simulation's card under a signal already shown: its value now, and for an X
+        /// the first causes the simulator finds walking back from it.
+        /// </summary>
+        /// <param name="value">
+        /// The value in words (0, 1, X, Z, conflict) with the time.
+        /// </param>
+        /// <param name="whyUnknown">
+        /// The causes, one per line; empty when the value is not X.
+        /// </param>
+        public void AddSimulation(string value, string whyUnknown)
+        {
+            StackPanel body = Body();
+            Grid rows = Rows();
+            AddRow(rows, "Value", Text(value, "detail-value"));
+            body.Children.Add(rows);
+            if (whyUnknown.Length > 0)
+            {
+                body.Children.Add(Text("Why unknown:", "detail-muted"));
+                SelectableTextBlock t = new() { Text = whyUnknown.TrimEnd(), TextWrapping = TextWrapping.Wrap };
+                t.Classes.Add("detail-value");
+                body.Children.Add(t);
+            }
+            PlainText += (PlainText.Length > 0 ? Environment.NewLine : "") + "Value: " + value
+                + (whyUnknown.Length > 0 ? Environment.NewLine + "Why unknown:" + Environment.NewLine + whyUnknown : "");
+            Card("IconElectrical", "Simulation", body);
+        }
+
+        /// <summary>
         /// Shows a part: its board position, type and function, where it was read, and every pin
         /// with the signal on it.
         /// </summary>

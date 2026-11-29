@@ -161,7 +161,7 @@
   "timing": [
     {
       "from": "/LOAD",
-      "to": "QA..QD",
+      "to": "QA, QB, QC, QD",
       "edge": "PLH",
       "minNs": null,
       "typNs": 22,
@@ -170,7 +170,7 @@
     },
     {
       "from": "/LOAD",
-      "to": "QA..QD",
+      "to": "QA, QB, QC, QD",
       "edge": "PHL",
       "minNs": null,
       "typNs": 33,
@@ -178,8 +178,8 @@
       "conditions": "VCC 5 V, TA 25 C, CL 15 pF, RL 400 ohm"
     },
     {
-      "from": "A..D",
-      "to": "QA..QD",
+      "from": "A",
+      "to": "QA",
       "edge": "PLH",
       "minNs": null,
       "typNs": 14,
@@ -187,8 +187,62 @@
       "conditions": "VCC 5 V, TA 25 C, CL 15 pF, RL 400 ohm"
     },
     {
-      "from": "A..D",
-      "to": "QA..QD",
+      "from": "B",
+      "to": "QB",
+      "edge": "PLH",
+      "minNs": null,
+      "typNs": 14,
+      "maxNs": 22,
+      "conditions": "VCC 5 V, TA 25 C, CL 15 pF, RL 400 ohm"
+    },
+    {
+      "from": "C",
+      "to": "QC",
+      "edge": "PLH",
+      "minNs": null,
+      "typNs": 14,
+      "maxNs": 22,
+      "conditions": "VCC 5 V, TA 25 C, CL 15 pF, RL 400 ohm"
+    },
+    {
+      "from": "D",
+      "to": "QD",
+      "edge": "PLH",
+      "minNs": null,
+      "typNs": 14,
+      "maxNs": 22,
+      "conditions": "VCC 5 V, TA 25 C, CL 15 pF, RL 400 ohm"
+    },
+    {
+      "from": "A",
+      "to": "QA",
+      "edge": "PHL",
+      "minNs": null,
+      "typNs": 35,
+      "maxNs": 50,
+      "conditions": "VCC 5 V, TA 25 C, CL 15 pF, RL 400 ohm"
+    },
+    {
+      "from": "B",
+      "to": "QB",
+      "edge": "PHL",
+      "minNs": null,
+      "typNs": 35,
+      "maxNs": 50,
+      "conditions": "VCC 5 V, TA 25 C, CL 15 pF, RL 400 ohm"
+    },
+    {
+      "from": "C",
+      "to": "QC",
+      "edge": "PHL",
+      "minNs": null,
+      "typNs": 35,
+      "maxNs": 50,
+      "conditions": "VCC 5 V, TA 25 C, CL 15 pF, RL 400 ohm"
+    },
+    {
+      "from": "D",
+      "to": "QD",
       "edge": "PHL",
       "minNs": null,
       "typNs": 35,
@@ -215,7 +269,7 @@
     },
     {
       "from": "CLOCK",
-      "to": "QA..QD",
+      "to": "QA, QB, QC, QD",
       "edge": "PLH",
       "minNs": null,
       "typNs": 16,
@@ -224,7 +278,7 @@
     },
     {
       "from": "CLOCK",
-      "to": "QA..QD",
+      "to": "QA, QB, QC, QD",
       "edge": "PHL",
       "minNs": null,
       "typNs": 24,

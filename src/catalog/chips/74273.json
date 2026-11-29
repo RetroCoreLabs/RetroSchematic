@@ -217,7 +217,7 @@
   "timing": [
     {
       "from": "/CLR",
-      "to": "any Q",
+      "to": "1Q, 2Q, 3Q, 4Q, 5Q, 6Q, 7Q, 8Q",
       "edge": "PHL",
       "minNs": null,
       "typNs": 18,
@@ -226,7 +226,7 @@
     },
     {
       "from": "CLK",
-      "to": "any Q",
+      "to": "1Q, 2Q, 3Q, 4Q, 5Q, 6Q, 7Q, 8Q",
       "edge": "PLH",
       "minNs": null,
       "typNs": 17,
@@ -235,7 +235,7 @@
     },
     {
       "from": "CLK",
-      "to": "any Q",
+      "to": "1Q, 2Q, 3Q, 4Q, 5Q, 6Q, 7Q, 8Q",
       "edge": "PHL",
       "minNs": null,
       "typNs": 18,

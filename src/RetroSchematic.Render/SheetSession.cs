@@ -91,6 +91,12 @@ namespace RetroSchematic.Render
         public event DrawingChangedHandler? TraceChanged;
 
         /// <summary>
+        /// Called when the simulator gave the signals new values (<see cref="SetValues"/>,
+        /// <see cref="ClearValues"/>): only the colours changed, so only a repaint is needed.
+        /// </summary>
+        public event DrawingChangedHandler? ValuesChanged;
+
+        /// <summary>
         /// Opens a sheet file, read-only. <paramref name="catalogFolder"/> is the catalogue's folder
         /// (the one holding <c>chips/</c>), used to show what a picked chip is, to list a gateless
         /// chip's pins and to place chips; null leaves that out.
@@ -650,6 +656,44 @@ namespace RetroSchematic.Render
             else
                 _values[key] = value;
             DrawingChanged?.Invoke(this);
+        }
+
+        /// <summary>
+        /// Gives many signals their simulated values at once and redraws once (the simulator's
+        /// step). Signals not in the lists keep what they had.
+        /// </summary>
+        /// <param name="nets">
+        /// The signals' keys (NAME, NAME_1, NAME_0).
+        /// </param>
+        /// <param name="values">
+        /// Their values, in the same order.
+        /// </param>
+        /// <exception cref="ArgumentException">
+        /// The two lists are not the same length.
+        /// </exception>
+        public void SetValues(IReadOnlyList<string> nets, IReadOnlyList<SignalValue> values)
+        {
+            if (nets.Count != values.Count)
+                throw new ArgumentException("One value per signal is needed.", nameof(values));
+            for (int i = 0; i < nets.Count; i++)
+            {
+                if (values[i] == SignalValue.NotSimulated)
+                    _values.Remove(nets[i]);
+                else
+                    _values[nets[i]] = values[i];
+            }
+            ValuesChanged?.Invoke(this);
+        }
+
+        /// <summary>
+        /// Takes every simulated value away; the drawing goes back to its own colours.
+        /// </summary>
+        public void ClearValues()
+        {
+            if (_values.Count == 0)
+                return;
+            _values.Clear();
+            ValuesChanged?.Invoke(this);
         }
 
         /// <summary>

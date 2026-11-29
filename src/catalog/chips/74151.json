@@ -128,7 +128,7 @@
   },
   "timing": [
     {
-      "from": "A, B or C",
+      "from": "A, B, C",
       "to": "Y",
       "edge": "PLH",
       "minNs": null,
@@ -137,7 +137,7 @@
       "conditions": "4 levels; VCC 5 V, TA 25 C, CL 15 pF, RL 400 ohm"
     },
     {
-      "from": "A, B or C",
+      "from": "A, B, C",
       "to": "Y",
       "edge": "PHL",
       "minNs": null,
@@ -146,7 +146,7 @@
       "conditions": "4 levels; VCC 5 V, TA 25 C, CL 15 pF, RL 400 ohm"
     },
     {
-      "from": "A, B or C",
+      "from": "A, B, C",
       "to": "W",
       "edge": "PLH",
       "minNs": null,
@@ -155,7 +155,7 @@
       "conditions": "3 levels; VCC 5 V, TA 25 C, CL 15 pF, RL 400 ohm"
     },
     {
-      "from": "A, B or C",
+      "from": "A, B, C",
       "to": "W",
       "edge": "PHL",
       "minNs": null,
@@ -200,7 +200,7 @@
       "conditions": "VCC 5 V, TA 25 C, CL 15 pF, RL 400 ohm"
     },
     {
-      "from": "D0 thru D7",
+      "from": "D0, D1, D2, D3, D4, D5, D6, D7",
       "to": "Y",
       "edge": "PLH",
       "minNs": null,
@@ -209,7 +209,7 @@
       "conditions": "VCC 5 V, TA 25 C, CL 15 pF, RL 400 ohm"
     },
     {
-      "from": "D0 thru D7",
+      "from": "D0, D1, D2, D3, D4, D5, D6, D7",
       "to": "Y",
       "edge": "PHL",
       "minNs": null,
@@ -218,7 +218,7 @@
       "conditions": "VCC 5 V, TA 25 C, CL 15 pF, RL 400 ohm"
     },
     {
-      "from": "D0 thru D7",
+      "from": "D0, D1, D2, D3, D4, D5, D6, D7",
       "to": "W",
       "edge": "PLH",
       "minNs": null,
@@ -227,7 +227,7 @@
       "conditions": "VCC 5 V, TA 25 C, CL 15 pF, RL 400 ohm"
     },
     {
-      "from": "D0 thru D7",
+      "from": "D0, D1, D2, D3, D4, D5, D6, D7",
       "to": "W",
       "edge": "PHL",
       "minNs": null,

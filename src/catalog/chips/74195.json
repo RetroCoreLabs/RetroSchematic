@@ -152,7 +152,7 @@
   "timing": [
     {
       "from": "/CLEAR",
-      "to": "QA..QD",
+      "to": "QA, QB, QC, QD",
       "edge": "PHL",
       "minNs": null,
       "typNs": 19,
@@ -161,7 +161,7 @@
     },
     {
       "from": "CLOCK",
-      "to": "QA..QD, QD'",
+      "to": "QA, QB, QC, QD, /QD",
       "edge": "PLH",
       "minNs": null,
       "typNs": 14,
@@ -170,7 +170,7 @@
     },
     {
       "from": "CLOCK",
-      "to": "QA..QD, QD'",
+      "to": "QA, QB, QC, QD, /QD",
       "edge": "PHL",
       "minNs": null,
       "typNs": 17,

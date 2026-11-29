@@ -151,7 +151,7 @@
   "timing": [
     {
       "from": "ME",
-      "to": "S1-S4",
+      "to": "S1, S2, S3, S4",
       "edge": "PLH",
       "minNs": null,
       "typNs": 23,
@@ -160,7 +160,7 @@
     },
     {
       "from": "ME",
-      "to": "S1-S4",
+      "to": "S1, S2, S3, S4",
       "edge": "PHL",
       "minNs": null,
       "typNs": 23,
@@ -168,8 +168,8 @@
       "conditions": "VCC 5 V, TA 25 C, CL 30 pF, RL1 300 ohm, RL2 600 ohm"
     },
     {
-      "from": "A,B,C,D",
-      "to": "S1-S4",
+      "from": "A, B, C, D",
+      "to": "S1, S2, S3, S4",
       "edge": "PLH",
       "minNs": null,
       "typNs": 34,
@@ -177,8 +177,8 @@
       "conditions": "VCC 5 V, TA 25 C, CL 30 pF, RL1 300 ohm, RL2 600 ohm"
     },
     {
-      "from": "A,B,C,D",
-      "to": "S1-S4",
+      "from": "A, B, C, D",
+      "to": "S1, S2, S3, S4",
       "edge": "PHL",
       "minNs": null,
       "typNs": 35,
@@ -186,8 +186,8 @@
       "conditions": "VCC 5 V, TA 25 C, CL 30 pF, RL1 300 ohm, RL2 600 ohm"
     },
     {
-      "from": "WE (sense recovery after writing)",
-      "to": "S1-S4",
+      "from": "WE",
+      "to": "S1, S2, S3, S4",
       "edge": "PLH",
       "minNs": null,
       "typNs": 35,

@@ -419,8 +419,8 @@ namespace RetroSchematic.Model
 
         /// <summary>
         /// The delay of an output change: the largest typical delay (maximum when no typical is
-        /// printed) of the chip file's timing entries from an input that changed (or "any") to
-        /// this output (or "any") for this edge; 1 ns when none matches, named once in the notes.
+        /// printed) of the chip file's timing entries whose exact pins (TimingPins) run from an
+        /// input that changed (or any input) to this output (or any output) for this edge; 1 ns when none matches, named once in the notes.
         /// </summary>
         private long Delay(SimChip c, SimOut o, byte from, byte to)
         {
@@ -429,20 +429,27 @@ namespace RetroSchematic.Model
             for (int i = 0; i < arcs.Count; i++)
             {
                 TimingArc a = arcs[i];
-                // FORMAT.md: "any" for every output, and "Y" for every output of identical
-                // gates when the chip has no pin called Y
-                if (a.To != o.Key && a.To != "any" && !(a.To == "Y" && !HasPin(c, "Y")))
-                    continue;
                 if (!EdgeFits(a.Edge, from, to))
                     continue;
-                bool fromFits = a.From == "any";
-                for (int p = 0; p < c.PinKeys.Length && !fromFits; p++)
-                    fromFits = c.Started && c.PrevPins[p] != c.Slots[p] && c.PinKeys[p] == a.From;
-                if (!fromFits)
-                    continue;
-                double ns = a.Delay.Typ ?? a.Delay.Max ?? -1;
-                if (ns > best)
-                    best = ns;
+                // the exact pins of the entry (TimingPins); a loose entry has no paths and is not used
+                List<TimingPath> paths = c.ArcPaths[i];
+                for (int k = 0; k < paths.Count; k++)
+                {
+                    TimingPath path = paths[k];
+                    if (path.To != o.Pin && path.To != -1)
+                        continue;
+                    bool fromFits = path.From == null;
+                    int[]? fp = path.From;
+                    // at the chip's first evaluation every input has just come to its level (there
+                    // is no earlier level to compare with), so every input counts as changed
+                    for (int p = 0; fp != null && p < fp.Length && !fromFits; p++)
+                        fromFits = !c.Started || c.PrevPins[fp[p]] != c.Slots[fp[p]];
+                    if (!fromFits)
+                        continue;
+                    double ns = a.Delay.Typ ?? a.Delay.Max ?? -1;
+                    if (ns > best)
+                        best = ns;
+                }
             }
             if (best > 0)
                 return Math.Max(1, (long)Math.Round(best * 1000));
@@ -454,18 +461,13 @@ namespace RetroSchematic.Model
             return 1000;
         }
 
-        private static bool HasPin(SimChip c, string key)
-        {
-            for (int i = 0; i < c.PinKeys.Length; i++)
-            {
-                if (c.PinKeys[i] == key)
-                    return true;
-            }
-            return false;
-        }
-
         private static bool EdgeFits(OutputEdge e, byte from, byte to)
         {
+            // X to floating: one of the disable figures; floating to X: one of the enable figures
+            if (from == 2 && to == 3)
+                return e == OutputEdge.HighToFloat || e == OutputEdge.LowToFloat || e == OutputEdge.DrivenToFloat;
+            if (from == 3 && to == 2)
+                return e == OutputEdge.FloatToHigh || e == OutputEdge.FloatToLow || e == OutputEdge.FloatToDriven;
             if (from == 2 || to == 2)
             {
                 // to or from X: either data edge, the larger delay is taken

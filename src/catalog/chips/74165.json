@@ -147,7 +147,7 @@
   "timing": [
     {
       "from": "SHIFT/LOAD",
-      "to": "any output",
+      "to": "QH, /QH",
       "edge": "PLH",
       "minNs": null,
       "typNs": 21,
@@ -156,7 +156,7 @@
     },
     {
       "from": "SHIFT/LOAD",
-      "to": "any output",
+      "to": "QH, /QH",
       "edge": "PHL",
       "minNs": null,
       "typNs": 27,
@@ -165,7 +165,7 @@
     },
     {
       "from": "CLOCK",
-      "to": "any output",
+      "to": "QH, /QH",
       "edge": "PLH",
       "minNs": null,
       "typNs": 16,
@@ -174,7 +174,7 @@
     },
     {
       "from": "CLOCK",
-      "to": "any output",
+      "to": "QH, /QH",
       "edge": "PHL",
       "minNs": null,
       "typNs": 21,

@@ -146,8 +146,8 @@
   },
   "timing": [
     {
-      "from": "CK1 or CK2",
-      "to": "any Q",
+      "from": "CK1, CK2",
+      "to": "QA, QB, QC, QD",
       "edge": "PLH",
       "minNs": null,
       "typNs": 18,
@@ -155,8 +155,8 @@
       "conditions": "VCC 5 V, TA 25 C, RL 2 kohm, CL 15 pF"
     },
     {
-      "from": "CK1 or CK2",
-      "to": "any Q",
+      "from": "CK1, CK2",
+      "to": "QA, QB, QC, QD",
       "edge": "PHL",
       "minNs": null,
       "typNs": 21,

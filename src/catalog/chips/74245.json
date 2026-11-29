@@ -330,8 +330,8 @@
   },
   "timing": [
     {
-      "from": "A or B",
-      "to": "B or A",
+      "from": "A*",
+      "to": "B*",
       "edge": "PLH",
       "minNs": null,
       "typNs": 8,
@@ -339,8 +339,26 @@
       "conditions": "VCC 5 V, TA 25 C, RL 667 ohm, CL 45 pF"
     },
     {
-      "from": "A or B",
-      "to": "B or A",
+      "from": "B*",
+      "to": "A*",
+      "edge": "PLH",
+      "minNs": null,
+      "typNs": 8,
+      "maxNs": 12,
+      "conditions": "VCC 5 V, TA 25 C, RL 667 ohm, CL 45 pF"
+    },
+    {
+      "from": "A*",
+      "to": "B*",
+      "edge": "PHL",
+      "minNs": null,
+      "typNs": 8,
+      "maxNs": 12,
+      "conditions": "VCC 5 V, TA 25 C, RL 667 ohm, CL 45 pF"
+    },
+    {
+      "from": "B*",
+      "to": "A*",
       "edge": "PHL",
       "minNs": null,
       "typNs": 8,
@@ -349,7 +367,7 @@
     },
     {
       "from": "/OE",
-      "to": "any A or B",
+      "to": "A1, A2, A3, A4, A5, A6, A7, A8, B1, B2, B3, B4, B5, B6, B7, B8",
       "edge": "PZL",
       "minNs": null,
       "typNs": 27,
@@ -358,7 +376,7 @@
     },
     {
       "from": "/OE",
-      "to": "any A or B",
+      "to": "A1, A2, A3, A4, A5, A6, A7, A8, B1, B2, B3, B4, B5, B6, B7, B8",
       "edge": "PZH",
       "minNs": null,
       "typNs": 25,
@@ -367,7 +385,7 @@
     },
     {
       "from": "/OE",
-      "to": "any A or B",
+      "to": "A1, A2, A3, A4, A5, A6, A7, A8, B1, B2, B3, B4, B5, B6, B7, B8",
       "edge": "PLZ",
       "minNs": null,
       "typNs": 15,
@@ -376,7 +394,7 @@
     },
     {
       "from": "/OE",
-      "to": "any A or B",
+      "to": "A1, A2, A3, A4, A5, A6, A7, A8, B1, B2, B3, B4, B5, B6, B7, B8",
       "edge": "PHZ",
       "minNs": null,
       "typNs": 15,

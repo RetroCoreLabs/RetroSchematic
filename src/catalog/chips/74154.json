@@ -286,8 +286,8 @@
   },
   "timing": [
     {
-      "from": "A, B, C or D",
-      "to": "any output",
+      "from": "A, B, C, D",
+      "to": "any",
       "edge": "PLH",
       "minNs": null,
       "typNs": 24,
@@ -295,8 +295,8 @@
       "conditions": "3 levels of logic; VCC 5 V, TA 25 C, CL 15 pF, RL 400 ohm"
     },
     {
-      "from": "A, B, C or D",
-      "to": "any output",
+      "from": "A, B, C, D",
+      "to": "any",
       "edge": "PHL",
       "minNs": null,
       "typNs": 22,
@@ -304,8 +304,8 @@
       "conditions": "3 levels of logic; VCC 5 V, TA 25 C, CL 15 pF, RL 400 ohm"
     },
     {
-      "from": "G1 or G2",
-      "to": "any output",
+      "from": "G1, G2",
+      "to": "any",
       "edge": "PLH",
       "minNs": null,
       "typNs": 20,
@@ -313,8 +313,8 @@
       "conditions": "VCC 5 V, TA 25 C, CL 15 pF, RL 400 ohm"
     },
     {
-      "from": "G1 or G2",
-      "to": "any output",
+      "from": "G1, G2",
+      "to": "any",
       "edge": "PHL",
       "minNs": null,
       "typNs": 18,

@@ -56,7 +56,20 @@ namespace RetroSchematic.Model
             {
                 string file = ChipFile(info);
                 if (File.Exists(file))
+                {
                     c.Arcs = ChipTimingReader.Read(file);
+                    c.ArcPaths = new List<TimingPath>[c.Arcs.Count];
+                    for (int a = 0; a < c.Arcs.Count; a++)
+                    {
+                        c.ArcPaths[a] = new List<TimingPath>();
+                        string loose = TimingPins.Resolve(c.Arcs[a].From, c.Arcs[a].To, info.Pins, c.ArcPaths[a]);
+                        if (loose.Length > 0 && !_looseNoted.Contains(p.Type))
+                        {
+                            _looseNoted.Add(p.Type);
+                            _notes.Add("Timing entry of " + p.Type + " not used, its pins are not exact (catalog/chips/FORMAT.md, Timing): " + c.Arcs[a].From + " -> " + c.Arcs[a].To + ": " + loose + ".");
+                        }
+                    }
+                }
             }
             ChipBehaviour? b = info.Behaviour;
             if (b == null || b.Kind != "logic")

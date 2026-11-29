@@ -154,8 +154,8 @@
   },
   "timing": [
     {
-      "from": "Data",
-      "to": "Y",
+      "from": "*A, *B",
+      "to": "*Y",
       "edge": "PLH",
       "minNs": null,
       "typNs": 5,
@@ -163,8 +163,8 @@
       "conditions": "VCC 5 V, TA 25 C, CL 15 pF, RL 280 ohm"
     },
     {
-      "from": "Data",
-      "to": "Y",
+      "from": "*A, *B",
+      "to": "*Y",
       "edge": "PHL",
       "minNs": null,
       "typNs": 4.5,
@@ -172,8 +172,8 @@
       "conditions": "VCC 5 V, TA 25 C, CL 15 pF, RL 280 ohm"
     },
     {
-      "from": "Strobe",
-      "to": "Y",
+      "from": "STROBE",
+      "to": "1Y, 2Y, 3Y, 4Y",
       "edge": "PLH",
       "minNs": null,
       "typNs": 8.5,
@@ -181,8 +181,8 @@
       "conditions": "VCC 5 V, TA 25 C, CL 15 pF, RL 280 ohm"
     },
     {
-      "from": "Strobe",
-      "to": "Y",
+      "from": "STROBE",
+      "to": "1Y, 2Y, 3Y, 4Y",
       "edge": "PHL",
       "minNs": null,
       "typNs": 7.5,
@@ -190,8 +190,8 @@
       "conditions": "VCC 5 V, TA 25 C, CL 15 pF, RL 280 ohm"
     },
     {
-      "from": "Select",
-      "to": "Y",
+      "from": "SELECT",
+      "to": "1Y, 2Y, 3Y, 4Y",
       "edge": "PLH",
       "minNs": null,
       "typNs": 9.5,
@@ -199,8 +199,8 @@
       "conditions": "VCC 5 V, TA 25 C, CL 15 pF, RL 280 ohm"
     },
     {
-      "from": "Select",
-      "to": "Y",
+      "from": "SELECT",
+      "to": "1Y, 2Y, 3Y, 4Y",
       "edge": "PHL",
       "minNs": null,
       "typNs": 9.5,

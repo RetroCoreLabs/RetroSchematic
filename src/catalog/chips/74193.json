@@ -191,8 +191,8 @@
       "conditions": "VCC 5 V, TA 25 C, CL 15 pF, RL 400 ohm"
     },
     {
-      "from": "UP or DOWN",
-      "to": "QA..QD",
+      "from": "UP, DOWN",
+      "to": "QA, QB, QC, QD",
       "edge": "PLH",
       "minNs": null,
       "typNs": 25,
@@ -200,8 +200,8 @@
       "conditions": "VCC 5 V, TA 25 C, CL 15 pF, RL 400 ohm"
     },
     {
-      "from": "UP or DOWN",
-      "to": "QA..QD",
+      "from": "UP, DOWN",
+      "to": "QA, QB, QC, QD",
       "edge": "PHL",
       "minNs": null,
       "typNs": 31,
@@ -210,7 +210,7 @@
     },
     {
       "from": "/LOAD",
-      "to": "QA..QD",
+      "to": "QA, QB, QC, QD",
       "edge": "PLH",
       "minNs": null,
       "typNs": 27,
@@ -219,7 +219,7 @@
     },
     {
       "from": "/LOAD",
-      "to": "QA..QD",
+      "to": "QA, QB, QC, QD",
       "edge": "PHL",
       "minNs": null,
       "typNs": 29,
@@ -228,7 +228,7 @@
     },
     {
       "from": "CLEAR",
-      "to": "QA..QD",
+      "to": "QA, QB, QC, QD",
       "edge": "PHL",
       "minNs": null,
       "typNs": 22,

@@ -501,21 +501,40 @@ chip files may have the same fault; check each when its datasheet is read. On th
 scan there is a line over 1B (pin 2) but not over 2B or 2A; it is not clear enough to act on,
 so 1A and 1B were left as they were.
 
-## B23 - most chip timing entries name pins in loose words, so the simulator uses a unit delay (opened 2026-11-29)
+## B23 - most chip timing entries name pins in loose words, so the simulator uses a unit delay (opened 2026-11-29, card chips fixed 2026-11-29, rest open)
 
-**What happens.** The simulator takes an output's delay from the chip file's `timing` entries
-whose `from` is the input that changed (or `any`) and whose `to` is the output (or `any`, or `Y`
-for every output of identical gates when the chip has no pin Y), as FORMAT.md says. On
-2026-11-29, 635 of the 904 timing entries in 138 of the 168 chip files name pins in words that
-are not pin names: `A` (39), `any Q` (67), `A or B` (28), `any Y` (26), `any output` (22), `Q'`
-and `CLR'` (old names from before the 2026-11-23 rename), `QA..QD`, `0 thru 7`, and others. For
-those the simulator uses a 1 ns unit delay and names every such output in its notes ("Unit delay
-1 ns: no timing entry of 7400 ..."). On sheet 2A50 this covers nearly every gate.
+**What happened.** The simulator takes an output's delay from the chip file's `timing` entries.
+On 2026-11-29, 555 of the 904 entries (110 files) named pins in words that are not pins (`any Q`,
+`Data`, `Q'`, `QA..QD`, `0 thru 7`, ...), and 80 more (32 files) used `any -> Y`, which the old code matched
+to every output of a chip with no pin Y. For those the simulator used a 1 ns unit delay.
 
-**What a fix needs.** Each entry rewritten with the chip's pin names (or `any`), one entry per
-path where the datasheet's words cover several pins, checked against the datasheet named in
-`sources`. A test that every `from` and `to` is a pin name or `any` should come with it.
-No test is red for this: the unit delay is a stated model choice, not a wrong value.
+**Fix so far (2026-11-29).** FORMAT.md ("Naming the pins of a timing entry") now defines an exact
+form: pin names, `#N` pin numbers, comma lists, and `*` for a section number (`*A, *B` -> `*Y`).
+`TimingPins` reads it and LogicSim uses only entries that resolve. Every entry of every chip file
+used on a card sheet (2A50, 3207, demo: 71 files) is rewritten in it, and
+`ChipTimingTests.EveryTimingEntry_OfEveryChipOnACardSheet_NamesExactPins` checks it. Across the
+whole catalogue 783 of 948 entries are exact (the count grew where one entry had to become one per
+pin group, as on the 74240: G1 enables only the 1Y outputs). On 2A50 the old rule left 78 of the
+154 chip outputs with no usable entry; after the change one output still takes the unit delay in
+the ICW write test: the end of the 74221 pulse (17D 1Q), which no datasheet figure times (the
+width is the delay).
+
+How each word became pins: the datasheet's FROM/TO heading read against the file's own pin list
+(which came from the same datasheet). The switching tables were read again on the page for the
+74153 (TI 1976 page 7-167) and the 7497 (pages 7-102 to 7-105: "Rate" and "Any Rate Input" are
+inputs A..F). The others were mapped from the file's own words where the pin list allows only one
+reading (`CLOCK -> any Q` on a 74174 is CLOCK -> 1Q..6Q); `any -> Y` on identical gates became
+`*A, *B, ... -> *Y`, the meaning FORMAT.md gave `any`/`Y` before. Memories and processors whose
+entry named one output as an example (2764 `/CE -> O0`, Z80 `PHI -> A0`, FD1797 `/RE -> DAL0`)
+now name every output of that bus, as the figure's own name says (tCE, tD(AD), tDACC).
+
+**What is still loose: 165 entries in 26 files, none used on a card.** 74181 (22, carry and
+group paths need the ALU's own table read), MC4007 (24), 8833 and 8835 (12 each), 8214 and 8123
+(8 each), 7485 (8), 74148 (8), 8831 (6), 74200 (6), 74155 (6), 8553 (5), 75107, 75108, 75109,
+75450, 7483, 7450, MCT2 (4 each), TMS6010, TIL113, 8820, 75361, 75322 (2 each), 7494 and 2107B
+(1 each; 2107B "CE falling -> DOUT" names an edge, not a pin). Each needs its datasheet page read
+to split words like "A or B -> Y or Z" and "IN/MODE -> OUT" into pins; that was not done in this
+session. They stay loose and the simulator names them in its notes.
 
 ## B24 - 2A50: the reading says ICW bit 7 enables the timeout, the netlist gives the opposite level (opened 2026-11-29)
 
@@ -531,4 +550,15 @@ or polarity on that path is wrong. The sheet's other ICW bits come out as the re
 **What a fix needs.** The scan of sheet 2A50 (PDF page 64) read again at 11B pin 10, the
 TIMEOUTEN label and 19C pin 10, and the driver's use of bit 7 compared. No test asserts bit 7
 until that is settled.
+
+## B25 - a 74LS, 74S or 74F part with no file of its own takes the plain 74 part's delays (opened 2026-11-29)
+
+**What happens.** ChipCatalog reads a 74LS00 (no file of its own) from 7400.json, for its pins and
+logic, which are the same (ChipInfo.ReadFrom). LogicSim then takes the timing from that same file,
+so a 74LS00 on sheet 3207 runs with the SN7400's 11/7 ns, not the SN74LS00's figures. The pins are
+right; the delays are another family's.
+
+**What a fix needs.** Each family's figures in the file (a `family` field on each timing entry, or
+a file per family), read from the datasheet each file already cites (most TI sheets list 74, 74LS
+and 74S side by side), and LogicSim choosing by the part's type. No test is red for this.
 

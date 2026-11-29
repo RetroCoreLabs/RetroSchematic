@@ -140,8 +140,8 @@
   },
   "timing": [
     {
-      "from": "A",
-      "to": "S",
+      "from": "A0, A1, A2, A3",
+      "to": "S1, S2, S3, S4",
       "edge": "PLH",
       "minNs": null,
       "typNs": 27,
@@ -149,8 +149,8 @@
       "conditions": "VCC 5 V, TA 25 C, CL 50 pF, RL 400 ohm"
     },
     {
-      "from": "A",
-      "to": "S",
+      "from": "A0, A1, A2, A3",
+      "to": "S1, S2, S3, S4",
       "edge": "PHL",
       "minNs": null,
       "typNs": 28,
@@ -159,7 +159,7 @@
     },
     {
       "from": "ME",
-      "to": "S",
+      "to": "S1, S2, S3, S4",
       "edge": "PZH",
       "minNs": null,
       "typNs": 14,
@@ -168,7 +168,7 @@
     },
     {
       "from": "ME",
-      "to": "S",
+      "to": "S1, S2, S3, S4",
       "edge": "PZL",
       "minNs": null,
       "typNs": 19,
@@ -177,7 +177,7 @@
     },
     {
       "from": "ME",
-      "to": "S",
+      "to": "S1, S2, S3, S4",
       "edge": "PHZ",
       "minNs": null,
       "typNs": 12,
@@ -186,7 +186,7 @@
     },
     {
       "from": "ME",
-      "to": "S",
+      "to": "S1, S2, S3, S4",
       "edge": "PLZ",
       "minNs": null,
       "typNs": 21,
@@ -195,7 +195,7 @@
     },
     {
       "from": "WE",
-      "to": "S",
+      "to": "S1, S2, S3, S4",
       "edge": "recovery",
       "minNs": null,
       "typNs": 42,

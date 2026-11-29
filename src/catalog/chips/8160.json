@@ -129,7 +129,7 @@
   },
   "timing": [
     {
-      "from": "A/B",
+      "from": "A1, A2, A3, A4, A5, A6, B1, B2, B3, B4, B5, B6",
       "to": "Y",
       "edge": "PLH",
       "minNs": null,
@@ -138,7 +138,7 @@
       "conditions": "VCC 5 V, TA 25 C, CL 15 pF, RL 400 ohm"
     },
     {
-      "from": "A/B",
+      "from": "A1, A2, A3, A4, A5, A6, B1, B2, B3, B4, B5, B6",
       "to": "Y",
       "edge": "PHL",
       "minNs": null,

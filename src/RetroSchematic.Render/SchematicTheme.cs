@@ -146,6 +146,31 @@ namespace RetroSchematic.Render
         /// The traced signal.
         /// </summary>
         Trace,
+
+        /// <summary>
+        /// A simulated signal at 0: the darker green (Logisim's idea).
+        /// </summary>
+        ValueZero,
+
+        /// <summary>
+        /// A simulated signal at 1: the brighter green.
+        /// </summary>
+        ValueOne,
+
+        /// <summary>
+        /// A simulated signal whose level is not known (X).
+        /// </summary>
+        ValueUnknown,
+
+        /// <summary>
+        /// A simulated signal nothing drives (Z, floating).
+        /// </summary>
+        ValueNotDriven,
+
+        /// <summary>
+        /// A simulated signal driven both ways at once (a conflict).
+        /// </summary>
+        ValueConflict,
     }
 
     /// <summary>
@@ -270,39 +295,48 @@ namespace RetroSchematic.Render
 
         static SchematicTheme()
         {
-            // order of every row: SchematicColour order (see the enum)
+            // order of every row: SchematicColour order (see the enum); the last five are the
+            // simulated values 0, 1, X, Z and conflict
             Add("Light", false,
                 "#FAFAF7", "#1F2937", "#FFF8DB", "#8C1C1C", "#FFF3C4", "#8C1C1C", "#A04040", "#9CA3AF", "#4B5563", "#111827",
                 "#6B7280", "#00796B", "#1D4ED8", "#7B1FA2", "#0D47A1", "#00796B", "#A04040", "#EEF3FB", "#C9D8F2", "#1E3A8A",
-                "#2E7D32", "#6B7280", "#C2410C", "#DC2626", "#0078D7", "#FF8C00");
+                "#2E7D32", "#6B7280", "#C2410C", "#DC2626", "#0078D7", "#FF8C00",
+                "#006400", "#00A000", "#757575", "#2828FF", "#E00000");
             Add("Dark", true,
                 "#1E1E1E", "#E5E7EB", "#2D2B20", "#E0A458", "#36321F", "#E0A458", "#C08A50", "#7D7D7D", "#B8B8B8", "#F3F4F6",
                 "#9A9A9A", "#4DD0C4", "#6EA8FE", "#C792EA", "#82B1FF", "#4DD0C4", "#C08A50", "#1E2A3D", "#2C3E5C", "#7AA2F7",
-                "#66BB6A", "#9CA3AF", "#F0A050", "#FF5555", "#0A84FF", "#FF8C00");
+                "#66BB6A", "#9CA3AF", "#F0A050", "#FF5555", "#0A84FF", "#FF8C00",
+                "#2E9B2E", "#66FF66", "#9A9A9A", "#7A9BFF", "#FF5050");
             Add("SolarizedDark", true,
                 "#002B36", "#EEE8D5", "#073642", "#B58900", "#0A3D4A", "#B58900", "#839496", "#586E75", "#93A1A1", "#FDF6E3",
                 "#657B83", "#2AA198", "#268BD2", "#D33682", "#6C71C4", "#2AA198", "#839496", "#0B3A47", "#11505F", "#93A1A1",
-                "#859900", "#657B83", "#CB4B16", "#DC322F", "#268BD2", "#FFAA00");
+                "#859900", "#657B83", "#CB4B16", "#DC322F", "#268BD2", "#FFAA00",
+                "#2E9B2E", "#66FF66", "#93A1A1", "#6C9BE8", "#FF5A4F");
             Add("Nord", true,
                 "#2E3440", "#ECEFF4", "#3B4252", "#D8DEE9", "#434C5E", "#D8DEE9", "#A3ABB9", "#7B88A1", "#D8DEE9", "#ECEFF4",
                 "#616E88", "#88C0D0", "#81A1C1", "#B48EAD", "#8FBCBB", "#88C0D0", "#A3ABB9", "#353C4A", "#434C5E", "#5E81AC",
-                "#D08770", "#9AA4B5", "#EBCB8B", "#BF616A", "#88C0D0", "#FFAA00");
+                "#D08770", "#9AA4B5", "#EBCB8B", "#BF616A", "#88C0D0", "#FFAA00",
+                "#3FA34D", "#8FE38F", "#A3ABB9", "#88C0D0", "#FF6B6B");
             Add("RetroGreen", true,
                 "#001100", "#66FF66", "#002200", "#00DD00", "#003300", "#00DD00", "#00AA00", "#007700", "#00BB00", "#88FF88",
                 "#009900", "#33FF99", "#00FFCC", "#CCFF66", "#99FF99", "#33FF99", "#00AA00", "#001A08", "#003311", "#00FF66",
-                "#FFFF00", "#00AA00", "#DDDD00", "#FF4040", "#FFFFFF", "#FFAA00");
+                "#FFFF00", "#00AA00", "#DDDD00", "#FF4040", "#FFFFFF", "#FFAA00",
+                "#2E9B2E", "#66FF66", "#9A9A9A", "#7A9BFF", "#FF4040");
             Add("AmberCrt", true,
                 "#1A0F00", "#FFC040", "#2A1800", "#FFB000", "#332000", "#FFB000", "#CC8800", "#8A5A00", "#DDA030", "#FFD080",
                 "#AA7000", "#FFCC66", "#FF9900", "#FFE0A0", "#FFD966", "#FFCC66", "#CC8800", "#241500", "#3A2400", "#FFA000",
-                "#FF6A00", "#CC8800", "#FFFF00", "#FF4040", "#FFFFFF", "#FF5500");
+                "#FF6A00", "#CC8800", "#FFFF00", "#FF4040", "#FFFFFF", "#FF5500",
+                "#2E9B2E", "#66FF66", "#B0B0B0", "#7A9BFF", "#FF4040");
             Add("Synthwave", true,
                 "#262335", "#FFFFFF", "#2F2A45", "#FF7EDB", "#34294F", "#FF7EDB", "#B893CE", "#7E6A9A", "#D6C3E8", "#F4EEFF",
                 "#9A86B8", "#36F9F6", "#72F1B8", "#FEDE5D", "#F97E72", "#36F9F6", "#B893CE", "#2A2140", "#3B2E5A", "#AF6DF9",
-                "#FF8B39", "#B893CE", "#FFCC00", "#FE4450", "#FFFFFF", "#FFAA00");
+                "#FF8B39", "#B893CE", "#FFCC00", "#FE4450", "#FFFFFF", "#FFAA00",
+                "#2E9B2E", "#66FF66", "#B893CE", "#36F9F6", "#FE4450");
             Add("HighContrast", true,
                 "#000000", "#FFFFFF", "#101010", "#F0F0F0", "#1A1A1A", "#F0F0F0", "#E0E0E0", "#B0B0B0", "#E0E0E0", "#FFFFFF",
                 "#C8C8C8", "#00FFFF", "#00A0FF", "#FF80FF", "#80FF80", "#00FFFF", "#E0E0E0", "#001030", "#002060", "#4080FF",
-                "#FF9900", "#E0E0E0", "#FFFF00", "#FF3030", "#FF00FF", "#FFA500");
+                "#FF9900", "#E0E0E0", "#FFFF00", "#FF3030", "#FF00FF", "#FFA500",
+                "#00A000", "#00FF00", "#C0C0C0", "#00A0FF", "#FF3030");
         }
 
         private SchematicTheme(string id, bool dark, string[] colours)

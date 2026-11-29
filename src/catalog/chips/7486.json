@@ -127,8 +127,8 @@
   "state": null,
   "timing": [
     {
-      "from": "A or B",
-      "to": "Y",
+      "from": "*A, *B",
+      "to": "*Y",
       "edge": "PLH",
       "minNs": null,
       "typNs": 15,
@@ -136,8 +136,8 @@
       "conditions": "VCC 5 V, TA 25 C, CL 15 pF, RL 400 ohm, other input low"
     },
     {
-      "from": "A or B",
-      "to": "Y",
+      "from": "*A, *B",
+      "to": "*Y",
       "edge": "PHL",
       "minNs": null,
       "typNs": 11,
@@ -145,8 +145,8 @@
       "conditions": "VCC 5 V, TA 25 C, CL 15 pF, RL 400 ohm, other input low"
     },
     {
-      "from": "A or B",
-      "to": "Y",
+      "from": "*A, *B",
+      "to": "*Y",
       "edge": "PLH",
       "minNs": null,
       "typNs": 18,
@@ -154,8 +154,8 @@
       "conditions": "VCC 5 V, TA 25 C, CL 15 pF, RL 400 ohm, other input high"
     },
     {
-      "from": "A or B",
-      "to": "Y",
+      "from": "*A, *B",
+      "to": "*Y",
       "edge": "PHL",
       "minNs": null,
       "typNs": 13,

@@ -195,7 +195,7 @@
   "timing": [
     {
       "from": "CLOCK",
-      "to": "any Q",
+      "to": "QA, QB, QC, QD, QE",
       "edge": "PLH",
       "minNs": null,
       "typNs": 25,
@@ -204,7 +204,7 @@
     },
     {
       "from": "CLOCK",
-      "to": "any Q",
+      "to": "QA, QB, QC, QD, QE",
       "edge": "PHL",
       "minNs": null,
       "typNs": 25,
@@ -212,8 +212,8 @@
       "conditions": "VCC 5 V, TA 25 C, CL 15 pF, RL 400 ohm"
     },
     {
-      "from": "preset or PE",
-      "to": "any Q",
+      "from": "A, B, C, D, E, PE",
+      "to": "QA, QB, QC, QD, QE",
       "edge": "PLH",
       "minNs": null,
       "typNs": 28,
@@ -222,7 +222,7 @@
     },
     {
       "from": "CLEAR",
-      "to": "any Q",
+      "to": "QA, QB, QC, QD, QE",
       "edge": "PHL",
       "minNs": null,
       "typNs": null,

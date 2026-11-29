@@ -121,8 +121,8 @@
   },
   "timing": [
     {
-      "from": "A or S",
-      "to": "Y",
+      "from": "*A, S",
+      "to": "*Y",
       "edge": "PLH",
       "minNs": null,
       "typNs": 60,
@@ -130,8 +130,8 @@
       "conditions": "VCC+ 12 V, VCC- -12 V, TA 25 C, CL 15 pF, RL 7 kohm"
     },
     {
-      "from": "A or S",
-      "to": "Y",
+      "from": "*A, S",
+      "to": "*Y",
       "edge": "PHL",
       "minNs": null,
       "typNs": 45,

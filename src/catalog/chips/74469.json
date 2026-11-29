@@ -299,7 +299,7 @@
     },
     {
       "from": "CK",
-      "to": "any Q",
+      "to": "Q0, Q1, Q2, Q3, Q4, Q5, Q6, Q7",
       "edge": "PLH",
       "minNs": null,
       "typNs": 20,
@@ -309,7 +309,7 @@
     },
     {
       "from": "CK",
-      "to": "any Q",
+      "to": "Q0, Q1, Q2, Q3, Q4, Q5, Q6, Q7",
       "edge": "PHL",
       "minNs": null,
       "typNs": 20,
@@ -339,7 +339,7 @@
     },
     {
       "from": "/OE",
-      "to": "any Q",
+      "to": "Q0, Q1, Q2, Q3, Q4, Q5, Q6, Q7",
       "edge": "PZX",
       "minNs": null,
       "typNs": 20,
@@ -349,7 +349,7 @@
     },
     {
       "from": "/OE",
-      "to": "any Q",
+      "to": "Q0, Q1, Q2, Q3, Q4, Q5, Q6, Q7",
       "edge": "PXZ",
       "minNs": null,
       "typNs": 20,

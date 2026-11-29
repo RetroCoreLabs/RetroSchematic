@@ -93,6 +93,12 @@ namespace RetroSchematic.Desktop.Controls
         public event OwnerHandler? MenuRequested;
 
         /// <summary>
+        /// A left click while <see cref="SimulationClicks"/> is on: the window sets the input
+        /// that was hit. The edit tool does not see the click.
+        /// </summary>
+        public event OwnerHandler? SimulationClicked;
+
+        /// <summary>
         /// Creates the canvas; it repaints when the theme changes.
         /// </summary>
         public SchematicCanvas()
@@ -107,6 +113,12 @@ namespace RetroSchematic.Desktop.Controls
             _hover.Stop();
             ActualThemeVariantChanged += OnThemeChanged;
         }
+
+        /// <summary>
+        /// True while the simulation runs: a left click goes to <see cref="SimulationClicked"/>
+        /// with what it hit, not to the edit tool.
+        /// </summary>
+        public bool SimulationClicks { get; set; }
 
         /// <summary>
         /// The hover text shown now, or null. The text itself is built in the library
@@ -186,6 +198,7 @@ namespace RetroSchematic.Desktop.Controls
                     _session.DrawingChanged -= OnDrawingChanged;
                     _session.SelectionChanged -= OnSelectionChanged;
                     _session.TraceChanged -= OnDrawingChanged;
+                    _session.ValuesChanged -= OnDrawingChanged;
                 }
                 _session = value;
                 _tool = value == null ? null : new EditTool(value);
@@ -200,6 +213,7 @@ namespace RetroSchematic.Desktop.Controls
                     _session.DrawingChanged += OnDrawingChanged;
                     _session.SelectionChanged += OnSelectionChanged;
                     _session.TraceChanged += OnDrawingChanged;
+                    _session.ValuesChanged += OnDrawingChanged;
                 }
                 FitToWindow();
             }
@@ -551,6 +565,12 @@ namespace RetroSchematic.Desktop.Controls
                     e.Handled = true;
                     return;
                 }
+            }
+            if (p.Properties.IsLeftButtonPressed && SimulationClicks && Session != null)
+            {
+                SimulationClicked?.Invoke(Session.Drawing.HitTest(ToDrawingX(p.Position.X), ToDrawingY(p.Position.Y)));
+                e.Handled = true;
+                return;
             }
             if (p.Properties.IsLeftButtonPressed && _tool != null)
             {

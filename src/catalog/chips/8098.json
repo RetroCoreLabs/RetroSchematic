@@ -160,8 +160,8 @@
   },
   "timing": [
     {
-      "from": "A",
-      "to": "Y",
+      "from": "A*",
+      "to": "Y*",
       "edge": "PLH",
       "minNs": null,
       "typNs": 11,
@@ -169,8 +169,8 @@
       "conditions": "VCC 5 V, TA 25 C, CL 50 pF, RL 400 ohm"
     },
     {
-      "from": "A",
-      "to": "Y",
+      "from": "A*",
+      "to": "Y*",
       "edge": "PHL",
       "minNs": null,
       "typNs": 10,
@@ -178,8 +178,8 @@
       "conditions": "VCC 5 V, TA 25 C, CL 50 pF, RL 400 ohm"
     },
     {
-      "from": "G",
-      "to": "Y",
+      "from": "/G1",
+      "to": "Y1, Y2, Y3, Y4",
       "edge": "PZH",
       "minNs": null,
       "typNs": 21,
@@ -187,8 +187,17 @@
       "conditions": "VCC 5 V, TA 25 C, CL 50 pF, RL 400 ohm"
     },
     {
-      "from": "G",
-      "to": "Y",
+      "from": "/G2",
+      "to": "Y5, Y6",
+      "edge": "PZH",
+      "minNs": null,
+      "typNs": 21,
+      "maxNs": 35,
+      "conditions": "VCC 5 V, TA 25 C, CL 50 pF, RL 400 ohm"
+    },
+    {
+      "from": "/G1",
+      "to": "Y1, Y2, Y3, Y4",
       "edge": "PZL",
       "minNs": null,
       "typNs": 24,
@@ -196,8 +205,17 @@
       "conditions": "VCC 5 V, TA 25 C, CL 50 pF, RL 400 ohm"
     },
     {
-      "from": "G",
-      "to": "Y",
+      "from": "/G2",
+      "to": "Y5, Y6",
+      "edge": "PZL",
+      "minNs": null,
+      "typNs": 24,
+      "maxNs": 37,
+      "conditions": "VCC 5 V, TA 25 C, CL 50 pF, RL 400 ohm"
+    },
+    {
+      "from": "/G1",
+      "to": "Y1, Y2, Y3, Y4",
       "edge": "PHZ",
       "minNs": null,
       "typNs": 6,
@@ -205,8 +223,26 @@
       "conditions": "VCC 5 V, TA 25 C, CL 5 pF, RL 400 ohm"
     },
     {
-      "from": "G",
-      "to": "Y",
+      "from": "/G2",
+      "to": "Y5, Y6",
+      "edge": "PHZ",
+      "minNs": null,
+      "typNs": 6,
+      "maxNs": 11,
+      "conditions": "VCC 5 V, TA 25 C, CL 5 pF, RL 400 ohm"
+    },
+    {
+      "from": "/G1",
+      "to": "Y1, Y2, Y3, Y4",
+      "edge": "PLZ",
+      "minNs": null,
+      "typNs": 16,
+      "maxNs": 27,
+      "conditions": "VCC 5 V, TA 25 C, CL 5 pF, RL 400 ohm"
+    },
+    {
+      "from": "/G2",
+      "to": "Y5, Y6",
       "edge": "PLZ",
       "minNs": null,
       "typNs": 16,

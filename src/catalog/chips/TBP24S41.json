@@ -182,8 +182,8 @@
       "symbol": "ta(A)"
     },
     {
-      "from": "G1",
-      "to": "Q0",
+      "from": "/G1",
+      "to": "Q0, Q1, Q2, Q3",
       "edge": "access",
       "minNs": null,
       "typNs": 20,
@@ -192,8 +192,8 @@
       "symbol": "ta(S)"
     },
     {
-      "from": "G1",
-      "to": "Q0",
+      "from": "/G1",
+      "to": "Q0, Q1, Q2, Q3",
       "edge": "PXZ",
       "minNs": null,
       "typNs": 20,

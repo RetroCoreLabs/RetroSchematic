@@ -209,9 +209,6 @@ command-line tool and an MCP tool can do the same.
   part's or pin's confidence and note; move a single gate; hand-placed wire bend points (wires
   are routed again from the pin ends after every change). A chip whose formulas are not plain
   gates (7474, counters) is placed without gate symbols and shown as a pin list.
-- Simulation: the toolbar buttons (run, pause, step, reset) and the value colours (0, 1, not
-  driven, unknown, driven twice) exist, but nothing simulates yet; click an input to set 0 or 1.
-- Signal plot window (logic analyser view).
 
 ## 4. Converters
 
@@ -306,10 +303,14 @@ Blocks follow FORMAT.md, "Format version 2". Buses follow FORMAT.md, `layout.bus
 
 The engine and its MCP tools are in `Model/Sim/` and docs/MCP-COVERAGE.md. Still open:
 
-- the window's run and step buttons, on the same engine;
 - setup, hold and pulse-width limits (`timingLimits`) are not checked; a run should report each
   one broken (their pin names have the same loose words as B23);
-- timing entries with pin names (BUGS.md B23), so the datasheet delays are used everywhere;
+- the 165 timing entries still in loose words, in 26 chip files no card uses (BUGS.md B23), each
+  from its datasheet page;
+- a 74LS, 74S or 74F part takes the plain 74 file's delays (BUGS.md B25);
+- the simulator's "why unknown" lists every X input of the chip that drives the line, also those
+  of other gates in the same package (on the demo sheet, NAB_0 names 1A pins 3A, 3B, 4A, 4B,
+  which are not connected);
 - memory contents: a PROM's or PAL's fuse map, when one is found, given to the simulator; and a
   RAM's written words held (today every memory data output is X while it drives);
 - a 74123 retrigger lockout (retrigger before 0.22 Cext ns after the first trigger is ignored,

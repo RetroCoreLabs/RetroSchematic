@@ -121,6 +121,8 @@ namespace RetroSchematic.Model
         public SimBit[] Bits = System.Array.Empty<SimBit>();
         public SimOut[] Outs = System.Array.Empty<SimOut>();
         public List<TimingArc> Arcs = new();
+        // the pins each entry of Arcs stands for (TimingPins.Resolve); empty for a loose entry
+        public List<TimingPath>[] ArcPaths = System.Array.Empty<List<TimingPath>>();
         public readonly List<string> Unknowns = new();
         public bool ClockReadsStored;
         public bool Dirty;

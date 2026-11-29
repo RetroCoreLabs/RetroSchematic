@@ -92,14 +92,14 @@
     "notes": "DC characteristics (page 9), VCC 4.75..5.25 V, 0..70 C: VOL 0.4 V max at IOL 2 mA, VOH 2.4 V min at IOH 250 uA; VIL 0.8 V max, VIH 2.0 V min; clock VILC -0.3..0.45 V, VIHC VCC-0.6..VCC+0.3 V; ICC 120 mA max; Darlington drive current IOHD -1.5 mA min at VOH 1.5 V, REXT 390 ohm (ZC/TO pins). Capacitance: clock 20 pF, input 5 pF, output 10 pF. INT is open drain. All AC figures assume 50 pF load."
   },
   "timing": [
-    {"from": "CLK", "to": "D0", "edge": "PHL", "minNs": null, "typNs": null, "maxNs": 200, "conditions": "clock rising to data out delay; add 10 ns per 50 pF more load, 200 pF max", "symbol": "TdC(DO)"},
-    {"from": "CLK", "to": "D0", "edge": "PXZ", "minNs": null, "typNs": null, "maxNs": 110, "conditions": "clock falling to data out float", "symbol": "TdC(DOz)"},
-    {"from": "M1", "to": "IEO", "edge": "PHL", "minNs": null, "typNs": null, "maxNs": 190, "conditions": "M1 falling to IEO falling, interrupt immediately before M1; add 2 ns per 10 pF up to 100 pF", "symbol": "TdM1(IEO)"},
-    {"from": "IORQ", "to": "D0", "edge": "PHL", "minNs": null, "typNs": null, "maxNs": 160, "conditions": "IORQ falling to data out (interrupt acknowledge cycle)", "symbol": "TdIO(DOI)"},
+    {"from": "CLK", "to": "D0, D1, D2, D3, D4, D5, D6, D7", "edge": "PHL", "minNs": null, "typNs": null, "maxNs": 200, "conditions": "clock rising to data out delay; add 10 ns per 50 pF more load, 200 pF max", "symbol": "TdC(DO)"},
+    {"from": "CLK", "to": "D0, D1, D2, D3, D4, D5, D6, D7", "edge": "PXZ", "minNs": null, "typNs": null, "maxNs": 110, "conditions": "clock falling to data out float", "symbol": "TdC(DOz)"},
+    {"from": "/M1", "to": "IEO", "edge": "PHL", "minNs": null, "typNs": null, "maxNs": 190, "conditions": "M1 falling to IEO falling, interrupt immediately before M1; add 2 ns per 10 pF up to 100 pF", "symbol": "TdM1(IEO)"},
+    {"from": "/IORQ", "to": "D0, D1, D2, D3, D4, D5, D6, D7", "edge": "PHL", "minNs": null, "typNs": null, "maxNs": 160, "conditions": "IORQ falling to data out (interrupt acknowledge cycle)", "symbol": "TdIO(DOI)"},
     {"from": "IEI", "to": "IEO", "edge": "PHL", "minNs": null, "typNs": null, "maxNs": 130, "conditions": "IEI falling to IEO falling", "symbol": "TdIEI(IEOf)"},
     {"from": "IEI", "to": "IEO", "edge": "PLH", "minNs": null, "typNs": null, "maxNs": 160, "conditions": "IEI rising to IEO rising, after ED decode", "symbol": "TdIEI(IEOr)"},
-    {"from": "CLK", "to": "ZCTO0", "edge": "PLH", "minNs": null, "typNs": null, "maxNs": 190, "conditions": "clock rising to ZC/TO rising", "symbol": "TdC(ZC/TOr)"},
-    {"from": "CLK", "to": "ZCTO0", "edge": "PHL", "minNs": null, "typNs": null, "maxNs": 190, "conditions": "clock falling to ZC/TO falling", "symbol": "TdC(ZC/TOf)"}
+    {"from": "CLK", "to": "ZCTO0, ZCTO1, ZCTO2", "edge": "PLH", "minNs": null, "typNs": null, "maxNs": 190, "conditions": "clock rising to ZC/TO rising", "symbol": "TdC(ZC/TOr)"},
+    {"from": "CLK", "to": "ZCTO0, ZCTO1, ZCTO2", "edge": "PHL", "minNs": null, "typNs": null, "maxNs": 190, "conditions": "clock falling to ZC/TO falling", "symbol": "TdC(ZC/TOf)"}
   ],
   "timingLimits": [
     {"what": "clock period", "pin": "CLK", "ref": null, "minNs": 250, "text": "TcC; max: TcC = TwCh + TwCl + TrC + TfC"},

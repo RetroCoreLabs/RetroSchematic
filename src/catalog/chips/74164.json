@@ -125,7 +125,7 @@
   "timing": [
     {
       "from": "CLEAR",
-      "to": "any Q",
+      "to": "QA, QB, QC, QD, QE, QF, QG, QH",
       "edge": "PHL",
       "minNs": null,
       "typNs": 24,
@@ -134,7 +134,7 @@
     },
     {
       "from": "CLEAR",
-      "to": "any Q",
+      "to": "QA, QB, QC, QD, QE, QF, QG, QH",
       "edge": "PHL",
       "minNs": null,
       "typNs": 28,
@@ -143,7 +143,7 @@
     },
     {
       "from": "CLOCK",
-      "to": "any Q",
+      "to": "QA, QB, QC, QD, QE, QF, QG, QH",
       "edge": "PLH",
       "minNs": 8,
       "typNs": 17,
@@ -152,7 +152,7 @@
     },
     {
       "from": "CLOCK",
-      "to": "any Q",
+      "to": "QA, QB, QC, QD, QE, QF, QG, QH",
       "edge": "PLH",
       "minNs": 10,
       "typNs": 20,
@@ -161,7 +161,7 @@
     },
     {
       "from": "CLOCK",
-      "to": "any Q",
+      "to": "QA, QB, QC, QD, QE, QF, QG, QH",
       "edge": "PHL",
       "minNs": 10,
       "typNs": 21,
@@ -170,7 +170,7 @@
     },
     {
       "from": "CLOCK",
-      "to": "any Q",
+      "to": "QA, QB, QC, QD, QE, QF, QG, QH",
       "edge": "PHL",
       "minNs": 10,
       "typNs": 25,

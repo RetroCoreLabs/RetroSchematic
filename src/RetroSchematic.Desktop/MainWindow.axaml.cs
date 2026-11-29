@@ -53,6 +53,7 @@ namespace RetroSchematic.Desktop
             Canvas.ToolMessage += OnToolMessage;
             Canvas.InstanceOpened += owner => OpenInstance(owner.Substring(5));
             Canvas.MenuRequested += owner => ShowDrawingMenu(owner);
+            Canvas.SimulationClicked += SimClick;
             AddHandler(PointerPressedEvent, OnSideButtons, Avalonia.Interactivity.RoutingStrategies.Tunnel);
             Details.PinClicked += CentreOnPin;
             Details.SignalClicked += key => PickFromList("net:" + key);
@@ -118,6 +119,13 @@ namespace RetroSchematic.Desktop
         {
             if (_session == null)
                 return;
+            if (on && _simulation != null)
+            {
+                // the sheet stays read-only while it is simulated (Reset ends the simulation)
+                StatusText.Text = "The sheet is read-only while it is simulated: press Reset to end the simulation first.";
+                ShowEditState();
+                return;
+            }
             // on the whole-card view the plane stays read-only and only takes its moves
             _session.SetEditMode(on);
             if (!on && Canvas.Tool != null)
@@ -128,6 +136,9 @@ namespace RetroSchematic.Desktop
 
         private void Show(SheetSession s)
         {
+            // a simulation belongs to the sheet it was started on
+            if (_simulation != null)
+                SimReset();
             if (_session != null)
             {
                 _session.SelectionChanged -= OnSelectionChanged;
@@ -179,6 +190,7 @@ namespace RetroSchematic.Desktop
             TbZoomIn.IsEnabled = true;
             TbZoomOut.IsEnabled = true;
             TbFit.IsEnabled = true;
+            ShowSimState();
             if (TbTrace.IsChecked == true && Canvas.Tool != null)
                 Canvas.Tool.TraceMode = true;
             OnTraceChanged(s);
@@ -606,7 +618,10 @@ namespace RetroSchematic.Desktop
             string key = session.SignalAt(owner);
             SignalInfo? info = key.Length == 0 ? null : session.SignalInfoOf(key);
             if (info != null)
+            {
                 Details.ShowSignal(info);
+                ShowSimulationDetails(key);
+            }
             else
                 Details.ShowText("Details", session.Describe());
             // the separate list of traced pins is only needed when the panel shows something else

@@ -132,11 +132,42 @@ the enable pin.
 
 `symbol` (optional) keeps the datasheet's own name for the figure (`tRAC`, `tACC`, `ta(CE)`).
 
-`from` and `to` are pin names (or `any`/`Y` for all inputs/outputs of identical gates). Setup,
+`from` and `to` name exact pins, by the rules below. Setup,
 hold and minimum pulse width go in `"timingLimits": [{"what": "setup", "pin": "D", "ref": "CLK",
 "minNs": 20}]`. The highest clock rate is `{"what": "clock frequency", "pin": "CLK", "minMHz": 15,
 "typMHz": 25}` (the datasheet's "fmax": the guaranteed minimum of the maximum rate, and typical). A missing figure is `null`, never guessed; a missing minimum means the datasheet
 gives none - the path-delay function then uses 0 ns for that minimum and says so.
+
+### Naming the pins of a timing entry
+
+The simulator (LogicSim) takes an output's delay only from entries whose `from` and `to` name its
+pins exactly (`TimingPins` in RetroSchematic.Model reads them); an entry in loose words is not used,
+and the simulator says so in its notes and uses a 1 ns unit delay. Each field is:
+
+- `any`: every input (in `from`) or every output (in `to`), alone in the field.
+- A list of terms split by commas: `"A, B, C"`. The entry covers each output in `to`, from any of
+  the inputs in `from`.
+- A term is a pin name exactly as the file writes it (`/NAME` for a pin drawn with a bar, see
+  Pins), or `#N` for pin number N.
+- A term may hold one `*` standing for a section number (one or more digits): `*A` is 1A, 2A, ...
+  When `to` holds a `*`, the entry is one path per section number that the first `*` term of `to`
+  matches, and every `*` in `from` takes the same number. `*` in `from` needs a `*` in `to`.
+
+Examples:
+
+| datasheet's words | from | to |
+|---|---|---|
+| 7400: from A or B to Y (each gate alike) | `*A, *B` | `*Y` |
+| 74153: from Data to Y | `*C0, *C1, *C2, *C3` | `*Y` |
+| 74153: from Select to Y | `A, B` | `1Y, 2Y` |
+| 74174: from Clock to any Q | `CLOCK` | `1Q, 2Q, 3Q, 4Q, 5Q, 6Q` |
+| 8097: from A to Y | `A*` | `Y*` |
+| 74221: from Clear to Q-bar | `/*CLR` | `/*Q` |
+
+Where the datasheet's words cover pins that a single field cannot (74240: G1 enables only the 1Y
+outputs), the entry is written once per group with the same figures. `ChipTimingTests` checks that
+every entry of every chip used on a card sheet (sheets/**) resolves; entries still in loose words
+are listed in docs/BUGS.md (B23).
 
 ## Unknown
 

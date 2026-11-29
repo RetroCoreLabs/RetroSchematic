@@ -64,6 +64,8 @@ namespace RetroSchematic.Model
         private readonly Dictionary<string, bool?> _levers = new(StringComparer.Ordinal);
         private readonly SimEventQueue _queue = new();
         private readonly List<string> _notes = new();
+        // chip types whose loose timing entry is already named in the notes
+        private readonly HashSet<string> _looseNoted = new();
         private readonly List<SimConflict> _conflicts = new();
         private readonly List<SimChange> _changes = new();
 

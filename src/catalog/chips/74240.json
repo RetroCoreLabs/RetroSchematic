@@ -236,8 +236,8 @@
   },
   "timing": [
     {
-      "from": "A",
-      "to": "any Y",
+      "from": "1A*",
+      "to": "1Y*",
       "edge": "PLH",
       "minNs": null,
       "typNs": 4.5,
@@ -245,8 +245,17 @@
       "conditions": "VCC 5 V, TA 25 C, RL 90 ohm, CL 50 pF"
     },
     {
-      "from": "A",
-      "to": "any Y",
+      "from": "2A*",
+      "to": "2Y*",
+      "edge": "PLH",
+      "minNs": null,
+      "typNs": 4.5,
+      "maxNs": 7,
+      "conditions": "VCC 5 V, TA 25 C, RL 90 ohm, CL 50 pF"
+    },
+    {
+      "from": "1A*",
+      "to": "1Y*",
       "edge": "PHL",
       "minNs": null,
       "typNs": 4.5,
@@ -254,8 +263,17 @@
       "conditions": "VCC 5 V, TA 25 C, RL 90 ohm, CL 50 pF"
     },
     {
-      "from": "G",
-      "to": "any Y",
+      "from": "2A*",
+      "to": "2Y*",
+      "edge": "PHL",
+      "minNs": null,
+      "typNs": 4.5,
+      "maxNs": 7,
+      "conditions": "VCC 5 V, TA 25 C, RL 90 ohm, CL 50 pF"
+    },
+    {
+      "from": "/1G",
+      "to": "1Y1, 1Y2, 1Y3, 1Y4",
       "edge": "PZL",
       "minNs": null,
       "typNs": 10,
@@ -263,8 +281,17 @@
       "conditions": "VCC 5 V, TA 25 C, RL 90 ohm, CL 50 pF"
     },
     {
-      "from": "G",
-      "to": "any Y",
+      "from": "/2G",
+      "to": "2Y1, 2Y2, 2Y3, 2Y4",
+      "edge": "PZL",
+      "minNs": null,
+      "typNs": 10,
+      "maxNs": 15,
+      "conditions": "VCC 5 V, TA 25 C, RL 90 ohm, CL 50 pF"
+    },
+    {
+      "from": "/1G",
+      "to": "1Y1, 1Y2, 1Y3, 1Y4",
       "edge": "PZH",
       "minNs": null,
       "typNs": 6.5,
@@ -272,8 +299,17 @@
       "conditions": "VCC 5 V, TA 25 C, RL 90 ohm, CL 50 pF"
     },
     {
-      "from": "G",
-      "to": "any Y",
+      "from": "/2G",
+      "to": "2Y1, 2Y2, 2Y3, 2Y4",
+      "edge": "PZH",
+      "minNs": null,
+      "typNs": 6.5,
+      "maxNs": 10,
+      "conditions": "VCC 5 V, TA 25 C, RL 90 ohm, CL 50 pF"
+    },
+    {
+      "from": "/1G",
+      "to": "1Y1, 1Y2, 1Y3, 1Y4",
       "edge": "PLZ",
       "minNs": null,
       "typNs": 10,
@@ -281,8 +317,26 @@
       "conditions": "VCC 5 V, TA 25 C, RL 90 ohm, CL 5 pF"
     },
     {
-      "from": "G",
-      "to": "any Y",
+      "from": "/2G",
+      "to": "2Y1, 2Y2, 2Y3, 2Y4",
+      "edge": "PLZ",
+      "minNs": null,
+      "typNs": 10,
+      "maxNs": 15,
+      "conditions": "VCC 5 V, TA 25 C, RL 90 ohm, CL 5 pF"
+    },
+    {
+      "from": "/1G",
+      "to": "1Y1, 1Y2, 1Y3, 1Y4",
+      "edge": "PHZ",
+      "minNs": null,
+      "typNs": 6,
+      "maxNs": 9,
+      "conditions": "VCC 5 V, TA 25 C, RL 90 ohm, CL 5 pF"
+    },
+    {
+      "from": "/2G",
+      "to": "2Y1, 2Y2, 2Y3, 2Y4",
       "edge": "PHZ",
       "minNs": null,
       "typNs": 6,

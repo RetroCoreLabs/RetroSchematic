@@ -309,8 +309,6 @@ namespace RetroSchematic.Desktop.Themes
                 ErrorBackground = "#FDE7E9",
                 ErrorBorder = "#E81123",
                 ErrorText = "#C42B1C",
-                // signal values, Logisim's idea (0 dark green, 1 bright green) made readable on this paper
-                ValueUnknown = "#757575", ValueZero = "#006400", ValueOne = "#00A000", ValueNotDriven = "#2828FF", ValueConflict = "#E00000",
             }));
 
             _themes.Add(new ThemeDefinition("Dark", "Dark", ThemeVariant.Dark, new Palette
@@ -334,8 +332,6 @@ namespace RetroSchematic.Desktop.Themes
                 ErrorBackground = "#3A1D1D",
                 ErrorBorder = "#C44C4C",
                 ErrorText = "#FF99A4",
-                // signal values, Logisim's idea (0 dark green, 1 bright green) made readable on this paper
-                ValueUnknown = "#9A9A9A", ValueZero = "#2E9B2E", ValueOne = "#66FF66", ValueNotDriven = "#7A9BFF", ValueConflict = "#FF5050",
             }));
 
             _themes.Add(new ThemeDefinition("SolarizedDark", "Solarized Dark",
@@ -360,8 +356,6 @@ namespace RetroSchematic.Desktop.Themes
                     ErrorBackground = "#3A1F1A",
                     ErrorBorder = "#DC322F",
                     ErrorText = "#E8857F",
-                    // signal values, Logisim's idea (0 dark green, 1 bright green) made readable on this paper
-                    ValueUnknown = "#9A9A9A", ValueZero = "#2E9B2E", ValueOne = "#66FF66", ValueNotDriven = "#7A9BFF", ValueConflict = "#FF5050",
                 }));
 
             _themes.Add(new ThemeDefinition("Nord", "Nord",
@@ -386,8 +380,6 @@ namespace RetroSchematic.Desktop.Themes
                     ErrorBackground = "#43292C",
                     ErrorBorder = "#BF616A",
                     ErrorText = "#D99CA3",
-                    // signal values, Logisim's idea (0 dark green, 1 bright green) made readable on this paper
-                    ValueUnknown = "#9A9A9A", ValueZero = "#2E9B2E", ValueOne = "#66FF66", ValueNotDriven = "#7A9BFF", ValueConflict = "#FF5050",
                 }));
 
             _themes.Add(new ThemeDefinition("RetroGreen", "Retro Green",
@@ -412,8 +404,6 @@ namespace RetroSchematic.Desktop.Themes
                     ErrorBackground = "#220000",
                     ErrorBorder = "#FF3300",
                     ErrorText = "#FF6644",
-                    // signal values, Logisim's idea (0 dark green, 1 bright green) made readable on this paper
-                    ValueUnknown = "#9A9A9A", ValueZero = "#2E9B2E", ValueOne = "#66FF66", ValueNotDriven = "#7A9BFF", ValueConflict = "#FF5050",
                 }));
 
             _themes.Add(new ThemeDefinition("AmberCrt", "Amber CRT",
@@ -438,8 +428,6 @@ namespace RetroSchematic.Desktop.Themes
                     ErrorBackground = "#220000",
                     ErrorBorder = "#FF3300",
                     ErrorText = "#FF6644",
-                    // signal values, Logisim's idea (0 dark green, 1 bright green) made readable on this paper
-                    ValueUnknown = "#9A9A9A", ValueZero = "#2E9B2E", ValueOne = "#66FF66", ValueNotDriven = "#7A9BFF", ValueConflict = "#FF5050",
                 }));
 
             _themes.Add(new ThemeDefinition("Synthwave", "Synthwave '84",
@@ -464,8 +452,6 @@ namespace RetroSchematic.Desktop.Themes
                     ErrorBackground = "#351525",
                     ErrorBorder = "#FE4450",
                     ErrorText = "#F97E72",
-                    // signal values, Logisim's idea (0 dark green, 1 bright green) made readable on this paper
-                    ValueUnknown = "#9A9A9A", ValueZero = "#2E9B2E", ValueOne = "#66FF66", ValueNotDriven = "#7A9BFF", ValueConflict = "#FF5050",
                 }));
 
             _themes.Add(new ThemeDefinition("HighContrast", "High Contrast",
@@ -490,8 +476,6 @@ namespace RetroSchematic.Desktop.Themes
                     ErrorBackground = "#000000",
                     ErrorBorder = "#FF0000",
                     ErrorText = "#FF6666",
-                    // signal values, Logisim's idea (0 dark green, 1 bright green) made readable on this paper
-                    ValueUnknown = "#9A9A9A", ValueZero = "#2E9B2E", ValueOne = "#66FF66", ValueNotDriven = "#7A9BFF", ValueConflict = "#FF5050",
                 }));
         }
     }
@@ -646,30 +630,10 @@ namespace RetroSchematic.Desktop.Themes
         /// </summary>
         public string ErrorText = "#FFFFFF";
 
-        /// <summary>
-        /// A simulated signal with no value yet.
-        /// </summary>
-        public string ValueUnknown = "#808080";
 
-        /// <summary>
-        /// A simulated 0.
-        /// </summary>
-        public string ValueZero = "#006400";
 
-        /// <summary>
-        /// A simulated 1.
-        /// </summary>
-        public string ValueOne = "#00D200";
 
-        /// <summary>
-        /// A signal nothing drives.
-        /// </summary>
-        public string ValueNotDriven = "#2828FF";
 
-        /// <summary>
-        /// A signal driven both ways.
-        /// </summary>
-        public string ValueConflict = "#FF0000";
 
         /// <summary>
         /// An accent button under the pointer; null uses the accent colour.
@@ -695,7 +659,8 @@ namespace RetroSchematic.Desktop.Themes
                 ErrorBackground, ErrorBorder, ErrorText,
                 st.Get(SchematicColour.Paper), st.Get(SchematicColour.Title), st.Get(SchematicColour.ChipOutline),
                 st.Get(SchematicColour.Inferred), st.Get(SchematicColour.Note), st.Get(SchematicColour.Selection), st.Get(SchematicColour.Open),
-                ValueUnknown, ValueZero, ValueOne, ValueNotDriven, ValueConflict, st.Get(SchematicColour.Trace),
+                st.Get(SchematicColour.ValueUnknown), st.Get(SchematicColour.ValueZero), st.Get(SchematicColour.ValueOne),
+                st.Get(SchematicColour.ValueNotDriven), st.Get(SchematicColour.ValueConflict), st.Get(SchematicColour.Trace),
                 st.Get(SchematicColour.Wire), st.Get(SchematicColour.Bus), st.Get(SchematicColour.NetLabel),
                 AccentHover ?? AccentBlue,
             };

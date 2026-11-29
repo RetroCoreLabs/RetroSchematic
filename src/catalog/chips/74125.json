@@ -170,8 +170,8 @@
   },
   "timing": [
     {
-      "from": "A",
-      "to": "Y",
+      "from": "*A",
+      "to": "*Y",
       "edge": "PLH",
       "minNs": null,
       "typNs": 9,
@@ -179,8 +179,8 @@
       "conditions": "VCC 5 V, TA 25 C, RL 667 ohm, CL 45 pF"
     },
     {
-      "from": "A",
-      "to": "Y",
+      "from": "*A",
+      "to": "*Y",
       "edge": "PHL",
       "minNs": null,
       "typNs": 7,
@@ -188,8 +188,8 @@
       "conditions": "VCC 5 V, TA 25 C, RL 667 ohm, CL 45 pF"
     },
     {
-      "from": "G",
-      "to": "Y",
+      "from": "/*G",
+      "to": "*Y",
       "edge": "PZH",
       "minNs": null,
       "typNs": 12,
@@ -197,8 +197,8 @@
       "conditions": "VCC 5 V, TA 25 C, RL 667 ohm, CL 45 pF"
     },
     {
-      "from": "G",
-      "to": "Y",
+      "from": "/*G",
+      "to": "*Y",
       "edge": "PZL",
       "minNs": null,
       "typNs": 15,
@@ -206,8 +206,8 @@
       "conditions": "VCC 5 V, TA 25 C, RL 667 ohm, CL 45 pF"
     },
     {
-      "from": "G",
-      "to": "Y",
+      "from": "/*G",
+      "to": "*Y",
       "edge": "PHZ",
       "minNs": null,
       "typNs": null,
@@ -215,8 +215,8 @@
       "conditions": "VCC 5 V, TA 25 C, RL 667 ohm, CL 5 pF"
     },
     {
-      "from": "G",
-      "to": "Y",
+      "from": "/*G",
+      "to": "*Y",
       "edge": "PLZ",
       "minNs": null,
       "typNs": null,

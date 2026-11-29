@@ -241,7 +241,7 @@
   "timing": [
     {
       "from": "CLK",
-      "to": "any Q",
+      "to": "1Q, 2Q, 3Q, 4Q, 5Q, 6Q, 7Q, 8Q",
       "edge": "PLH",
       "minNs": null,
       "typNs": 15,
@@ -250,7 +250,7 @@
     },
     {
       "from": "CLK",
-      "to": "any Q",
+      "to": "1Q, 2Q, 3Q, 4Q, 5Q, 6Q, 7Q, 8Q",
       "edge": "PHL",
       "minNs": null,
       "typNs": 19,
@@ -259,7 +259,7 @@
     },
     {
       "from": "/OC",
-      "to": "any Q",
+      "to": "1Q, 2Q, 3Q, 4Q, 5Q, 6Q, 7Q, 8Q",
       "edge": "PZH",
       "minNs": null,
       "typNs": 20,
@@ -268,7 +268,7 @@
     },
     {
       "from": "/OC",
-      "to": "any Q",
+      "to": "1Q, 2Q, 3Q, 4Q, 5Q, 6Q, 7Q, 8Q",
       "edge": "PZL",
       "minNs": null,
       "typNs": 21,
@@ -277,7 +277,7 @@
     },
     {
       "from": "/OC",
-      "to": "any Q",
+      "to": "1Q, 2Q, 3Q, 4Q, 5Q, 6Q, 7Q, 8Q",
       "edge": "PHZ",
       "minNs": null,
       "typNs": 15,
@@ -286,7 +286,7 @@
     },
     {
       "from": "/OC",
-      "to": "any Q",
+      "to": "1Q, 2Q, 3Q, 4Q, 5Q, 6Q, 7Q, 8Q",
       "edge": "PLZ",
       "minNs": null,
       "typNs": 12,

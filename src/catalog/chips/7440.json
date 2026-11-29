@@ -35,8 +35,8 @@
   ],
   "state": null,
   "timing": [
-    {"from": "any", "to": "Y", "edge": "PLH", "minNs": null, "typNs": 13, "maxNs": 22, "conditions": "VCC 5 V, TA 25 C, CL 15 pF, RL 133 ohm"},
-    {"from": "any", "to": "Y", "edge": "PHL", "minNs": null, "typNs": 8, "maxNs": 15, "conditions": "VCC 5 V, TA 25 C, CL 15 pF, RL 133 ohm"}
+    {"from": "*A, *B, *C, *D", "to": "*Y", "edge": "PLH", "minNs": null, "typNs": 13, "maxNs": 22, "conditions": "VCC 5 V, TA 25 C, CL 15 pF, RL 133 ohm"},
+    {"from": "*A, *B, *C, *D", "to": "*Y", "edge": "PHL", "minNs": null, "typNs": 8, "maxNs": 15, "conditions": "VCC 5 V, TA 25 C, CL 15 pF, RL 133 ohm"}
   ],
   "timingLimits": [],
   "electrical": {

@@ -209,7 +209,7 @@
   "timing": [
     {
       "from": "A, B, C",
-      "to": "any Y",
+      "to": "any",
       "edge": "PLH",
       "minNs": null,
       "typNs": 11,
@@ -218,7 +218,7 @@
     },
     {
       "from": "A, B, C",
-      "to": "any Y",
+      "to": "any",
       "edge": "PHL",
       "minNs": null,
       "typNs": 18,
@@ -227,7 +227,7 @@
     },
     {
       "from": "A, B, C",
-      "to": "any Y",
+      "to": "any",
       "edge": "PLH",
       "minNs": null,
       "typNs": 21,
@@ -236,7 +236,7 @@
     },
     {
       "from": "A, B, C",
-      "to": "any Y",
+      "to": "any",
       "edge": "PHL",
       "minNs": null,
       "typNs": 20,
@@ -245,7 +245,7 @@
     },
     {
       "from": "G1, /G2A, /G2B",
-      "to": "any Y",
+      "to": "any",
       "edge": "PLH",
       "minNs": null,
       "typNs": 12,
@@ -254,7 +254,7 @@
     },
     {
       "from": "G1, /G2A, /G2B",
-      "to": "any Y",
+      "to": "any",
       "edge": "PHL",
       "minNs": null,
       "typNs": 20,
@@ -263,7 +263,7 @@
     },
     {
       "from": "G1, /G2A, /G2B",
-      "to": "any Y",
+      "to": "any",
       "edge": "PLH",
       "minNs": null,
       "typNs": 14,
@@ -272,7 +272,7 @@
     },
     {
       "from": "G1, /G2A, /G2B",
-      "to": "any Y",
+      "to": "any",
       "edge": "PHL",
       "minNs": null,
       "typNs": 13,

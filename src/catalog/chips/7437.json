@@ -122,8 +122,8 @@
   },
   "timing": [
     {
-      "from": "any",
-      "to": "Y",
+      "from": "*A, *B",
+      "to": "*Y",
       "edge": "PLH",
       "minNs": null,
       "typNs": 13,
@@ -131,8 +131,8 @@
       "conditions": "VCC 5 V, TA 25 C, RL 133 ohm, CL 45 pF"
     },
     {
-      "from": "any",
-      "to": "Y",
+      "from": "*A, *B",
+      "to": "*Y",
       "edge": "PHL",
       "minNs": null,
       "typNs": 8,

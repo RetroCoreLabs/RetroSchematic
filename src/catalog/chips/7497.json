@@ -235,7 +235,7 @@
       "conditions": "VCC 5 V, TA 25 C, N = 10, CL 15 pF, RL 400 ohm"
     },
     {
-      "from": "RATE",
+      "from": "A, B, C, D, E, F",
       "to": "Z",
       "edge": "PLH",
       "minNs": null,
@@ -244,7 +244,7 @@
       "conditions": "VCC 5 V, TA 25 C, N = 10, CL 15 pF, RL 400 ohm"
     },
     {
-      "from": "RATE",
+      "from": "A, B, C, D, E, F",
       "to": "Z",
       "edge": "PHL",
       "minNs": null,
@@ -325,7 +325,7 @@
       "conditions": "VCC 5 V, TA 25 C, N = 10, CL 15 pF, RL 400 ohm; the table prints this row under tPHL for the Clear-to-Z path"
     },
     {
-      "from": "any rate input",
+      "from": "A, B, C, D, E, F",
       "to": "Y",
       "edge": "PLH",
       "minNs": null,
@@ -334,7 +334,7 @@
       "conditions": "VCC 5 V, TA 25 C, N = 10, CL 15 pF, RL 400 ohm"
     },
     {
-      "from": "any rate input",
+      "from": "A, B, C, D, E, F",
       "to": "Y",
       "edge": "PHL",
       "minNs": null,

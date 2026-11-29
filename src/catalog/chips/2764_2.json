@@ -251,8 +251,8 @@
       "symbol": "tACC"
     },
     {
-      "from": "CE",
-      "to": "O0",
+      "from": "/CE",
+      "to": "O0, O1, O2, O3, O4, O5, O6, O7",
       "edge": "access",
       "minNs": null,
       "typNs": null,
@@ -261,8 +261,8 @@
       "symbol": "tCE"
     },
     {
-      "from": "OE",
-      "to": "O0",
+      "from": "/OE",
+      "to": "O0, O1, O2, O3, O4, O5, O6, O7",
       "edge": "access",
       "minNs": null,
       "typNs": null,
@@ -271,8 +271,8 @@
       "symbol": "tOE"
     },
     {
-      "from": "OE",
-      "to": "O0",
+      "from": "/OE",
+      "to": "O0, O1, O2, O3, O4, O5, O6, O7",
       "edge": "PXZ",
       "minNs": 0,
       "typNs": null,

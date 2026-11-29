@@ -205,8 +205,8 @@
   },
   "timing": [
     {
-      "from": "any input or feedback",
-      "to": "any output",
+      "from": "any",
+      "to": "any",
       "edge": "PLH",
       "minNs": null,
       "typNs": 12,
@@ -214,8 +214,8 @@
       "conditions": "commercial range (VCC 4.75-5.25 V, TA 0-75 C), test load R1 200 ohm, R2 390 ohm (1986 handbook page 2-76); the datasheet gives one tPD for both output edges"
     },
     {
-      "from": "any input or feedback",
-      "to": "any output",
+      "from": "any",
+      "to": "any",
       "edge": "PHL",
       "minNs": null,
       "typNs": 12,
@@ -223,8 +223,8 @@
       "conditions": "commercial range (VCC 4.75-5.25 V, TA 0-75 C), test load R1 200 ohm, R2 390 ohm (1986 handbook page 2-76); the datasheet gives one tPD for both output edges"
     },
     {
-      "from": "any input",
-      "to": "any output",
+      "from": "any",
+      "to": "any",
       "edge": "PZX",
       "minNs": null,
       "typNs": 12,
@@ -232,8 +232,8 @@
       "conditions": "commercial range (VCC 4.75-5.25 V, TA 0-75 C), test load R1 200 ohm, R2 390 ohm (1986 handbook page 2-76); tPZX, input to output enable through the enable product term"
     },
     {
-      "from": "any input",
-      "to": "any output",
+      "from": "any",
+      "to": "any",
       "edge": "PXZ",
       "minNs": null,
       "typNs": 12,

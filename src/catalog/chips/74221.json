@@ -158,8 +158,8 @@
   },
   "timing": [
     {
-      "from": "A",
-      "to": "Q",
+      "from": "*A",
+      "to": "*Q",
       "edge": "PLH",
       "minNs": null,
       "typNs": 45,
@@ -167,8 +167,8 @@
       "conditions": "VCC 5 V, TA 25 C, CL 15 pF, RL 400 ohm, Cext 80 pF, Rext 2 kohm"
     },
     {
-      "from": "B",
-      "to": "Q",
+      "from": "*B",
+      "to": "*Q",
       "edge": "PLH",
       "minNs": null,
       "typNs": 35,
@@ -176,8 +176,8 @@
       "conditions": "VCC 5 V, TA 25 C, CL 15 pF, RL 400 ohm, Cext 80 pF, Rext 2 kohm"
     },
     {
-      "from": "A",
-      "to": "Q'",
+      "from": "*A",
+      "to": "/*Q",
       "edge": "PHL",
       "minNs": null,
       "typNs": 50,
@@ -185,8 +185,8 @@
       "conditions": "VCC 5 V, TA 25 C, CL 15 pF, RL 400 ohm, Cext 80 pF, Rext 2 kohm"
     },
     {
-      "from": "B",
-      "to": "Q'",
+      "from": "*B",
+      "to": "/*Q",
       "edge": "PHL",
       "minNs": null,
       "typNs": 40,
@@ -194,8 +194,8 @@
       "conditions": "VCC 5 V, TA 25 C, CL 15 pF, RL 400 ohm, Cext 80 pF, Rext 2 kohm"
     },
     {
-      "from": "CLR'",
-      "to": "Q",
+      "from": "/*CLR",
+      "to": "*Q",
       "edge": "PHL",
       "minNs": null,
       "typNs": null,
@@ -203,8 +203,8 @@
       "conditions": "VCC 5 V, TA 25 C, CL 15 pF, RL 400 ohm, Cext 80 pF, Rext 2 kohm"
     },
     {
-      "from": "CLR'",
-      "to": "Q'",
+      "from": "/*CLR",
+      "to": "/*Q",
       "edge": "PLH",
       "minNs": null,
       "typNs": null,

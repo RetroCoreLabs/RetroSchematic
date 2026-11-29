@@ -250,8 +250,8 @@
       "symbol": "tACC"
     },
     {
-      "from": "CS1",
-      "to": "IO1",
+      "from": "/CS1",
+      "to": "IO1, IO2, IO3, IO4, IO5, IO6, IO7, IO8",
       "edge": "access",
       "minNs": null,
       "typNs": null,
@@ -270,8 +270,8 @@
       "symbol": "tCO2"
     },
     {
-      "from": "OE",
-      "to": "IO1",
+      "from": "/OE",
+      "to": "IO1, IO2, IO3, IO4, IO5, IO6, IO7, IO8",
       "edge": "access",
       "minNs": null,
       "typNs": null,
@@ -280,8 +280,8 @@
       "symbol": "tOE"
     },
     {
-      "from": "CS1",
-      "to": "IO1",
+      "from": "/CS1",
+      "to": "IO1, IO2, IO3, IO4, IO5, IO6, IO7, IO8",
       "edge": "PZX",
       "minNs": 10,
       "typNs": null,
@@ -290,8 +290,8 @@
       "symbol": "tCLZ"
     },
     {
-      "from": "CS1",
-      "to": "IO1",
+      "from": "/CS1",
+      "to": "IO1, IO2, IO3, IO4, IO5, IO6, IO7, IO8",
       "edge": "PXZ",
       "minNs": null,
       "typNs": null,
@@ -300,8 +300,8 @@
       "symbol": "tCHZ"
     },
     {
-      "from": "OE",
-      "to": "IO1",
+      "from": "/OE",
+      "to": "IO1, IO2, IO3, IO4, IO5, IO6, IO7, IO8",
       "edge": "PZX",
       "minNs": 5,
       "typNs": null,
@@ -310,8 +310,8 @@
       "symbol": "tOLZ"
     },
     {
-      "from": "OE",
-      "to": "IO1",
+      "from": "/OE",
+      "to": "IO1, IO2, IO3, IO4, IO5, IO6, IO7, IO8",
       "edge": "PXZ",
       "minNs": null,
       "typNs": null,
@@ -320,8 +320,8 @@
       "symbol": "tOHZ"
     },
     {
-      "from": "WE",
-      "to": "IO1",
+      "from": "/WE",
+      "to": "IO1, IO2, IO3, IO4, IO5, IO6, IO7, IO8",
       "edge": "PZX",
       "minNs": 5,
       "typNs": null,
@@ -330,8 +330,8 @@
       "symbol": "tWLZ"
     },
     {
-      "from": "WE",
-      "to": "IO1",
+      "from": "/WE",
+      "to": "IO1, IO2, IO3, IO4, IO5, IO6, IO7, IO8",
       "edge": "PXZ",
       "minNs": null,
       "typNs": null,

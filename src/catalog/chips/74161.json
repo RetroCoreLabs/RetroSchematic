@@ -188,7 +188,7 @@
     },
     {
       "from": "CLOCK",
-      "to": "any Q",
+      "to": "QA, QB, QC, QD",
       "edge": "PLH",
       "minNs": null,
       "typNs": 13,
@@ -197,7 +197,7 @@
     },
     {
       "from": "CLOCK",
-      "to": "any Q",
+      "to": "QA, QB, QC, QD",
       "edge": "PHL",
       "minNs": null,
       "typNs": 15,
@@ -206,7 +206,7 @@
     },
     {
       "from": "CLOCK",
-      "to": "any Q",
+      "to": "QA, QB, QC, QD",
       "edge": "PLH",
       "minNs": null,
       "typNs": 17,
@@ -215,7 +215,7 @@
     },
     {
       "from": "CLOCK",
-      "to": "any Q",
+      "to": "QA, QB, QC, QD",
       "edge": "PHL",
       "minNs": null,
       "typNs": 19,
@@ -242,7 +242,7 @@
     },
     {
       "from": "CLEAR",
-      "to": "any Q",
+      "to": "QA, QB, QC, QD",
       "edge": "PHL",
       "minNs": null,
       "typNs": 26,

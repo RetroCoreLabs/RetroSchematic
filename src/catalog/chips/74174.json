@@ -170,7 +170,7 @@
   "timing": [
     {
       "from": "CLEAR",
-      "to": "any Q",
+      "to": "1Q, 2Q, 3Q, 4Q, 5Q, 6Q",
       "edge": "PHL",
       "minNs": null,
       "typNs": 23,
@@ -179,7 +179,7 @@
     },
     {
       "from": "CLOCK",
-      "to": "any Q",
+      "to": "1Q, 2Q, 3Q, 4Q, 5Q, 6Q",
       "edge": "PLH",
       "minNs": null,
       "typNs": 20,
@@ -188,7 +188,7 @@
     },
     {
       "from": "CLOCK",
-      "to": "any Q",
+      "to": "1Q, 2Q, 3Q, 4Q, 5Q, 6Q",
       "edge": "PHL",
       "minNs": null,
       "typNs": 24,

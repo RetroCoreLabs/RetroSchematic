@@ -102,12 +102,12 @@
     "notes": "DC characteristics (page 18), TA 0..70 C, VDD +12 V +-0.6 V, VCC +5 V +-0.25 V: VIH 2.6 V min, VIL 0.8 V max, VOH 2.8 V min at -100 uA, VOL 0.45 V max at 1.6 mA; input leakage 10 uA, output leakage 10 uA; power 0.5 W max. VDD 10 mA nominal, VCC 35 mA nominal. Absolute maximum VDD and any input -0.3..15 V. DRQ and INTRQ are open drain and need 10K pull-ups."
   },
   "timing": [
-    {"from": "RE", "to": "DAL0", "edge": "access", "minNs": null, "typNs": null, "maxNs": 350, "conditions": "CL 50 pF", "symbol": "TDACC"},
-    {"from": "RE", "to": "DAL0", "edge": "PXZ", "minNs": 50, "typNs": null, "maxNs": 150, "conditions": "data hold from RE, CL 50 pF", "symbol": "TDOH"},
-    {"from": "RE", "to": "DRQ", "edge": "PLH", "minNs": null, "typNs": 400, "maxNs": 500, "conditions": "DRQ reset from RE (DRQ is open drain: reset means released)", "symbol": "TDRR"},
-    {"from": "RE", "to": "INTRQ", "edge": "PLH", "minNs": null, "typNs": 500, "maxNs": 3000, "conditions": "INTRQ reset from RE; times double when clock = 1 MHz", "symbol": "TIRR"},
-    {"from": "WE", "to": "DRQ", "edge": "PLH", "minNs": null, "typNs": 400, "maxNs": 500, "conditions": "DRQ reset from WE", "symbol": "TDRR"},
-    {"from": "WE", "to": "INTRQ", "edge": "PLH", "minNs": null, "typNs": 500, "maxNs": 3000, "conditions": "INTRQ reset from WE; times double when clock = 1 MHz", "symbol": "TIRR"}
+    {"from": "/RE", "to": "DAL0, DAL1, DAL2, DAL3, DAL4, DAL5, DAL6, DAL7", "edge": "access", "minNs": null, "typNs": null, "maxNs": 350, "conditions": "CL 50 pF", "symbol": "TDACC"},
+    {"from": "/RE", "to": "DAL0, DAL1, DAL2, DAL3, DAL4, DAL5, DAL6, DAL7", "edge": "PXZ", "minNs": 50, "typNs": null, "maxNs": 150, "conditions": "data hold from RE, CL 50 pF", "symbol": "TDOH"},
+    {"from": "/RE", "to": "DRQ", "edge": "PLH", "minNs": null, "typNs": 400, "maxNs": 500, "conditions": "DRQ reset from RE (DRQ is open drain: reset means released)", "symbol": "TDRR"},
+    {"from": "/RE", "to": "INTRQ", "edge": "PLH", "minNs": null, "typNs": 500, "maxNs": 3000, "conditions": "INTRQ reset from RE; times double when clock = 1 MHz", "symbol": "TIRR"},
+    {"from": "/WE", "to": "DRQ", "edge": "PLH", "minNs": null, "typNs": 400, "maxNs": 500, "conditions": "DRQ reset from WE", "symbol": "TDRR"},
+    {"from": "/WE", "to": "INTRQ", "edge": "PLH", "minNs": null, "typNs": 500, "maxNs": 3000, "conditions": "INTRQ reset from WE; times double when clock = 1 MHz", "symbol": "TIRR"}
   ],
   "timingLimits": [
     {"what": "setup", "pin": "A0,A1,CS", "ref": "RE", "minNs": 50, "symbol": "TSET"},

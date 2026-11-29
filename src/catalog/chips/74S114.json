@@ -149,8 +149,8 @@
   },
   "timing": [
     {
-      "from": "PRESET or CLEAR",
-      "to": "Q or Q'",
+      "from": "*PR",
+      "to": "*Q",
       "edge": "PLH",
       "minNs": null,
       "typNs": 4,
@@ -158,8 +158,17 @@
       "conditions": "VCC 5 V, TA 25 C, CL 15 pF, RL 280 ohm"
     },
     {
-      "from": "PRESET or CLEAR",
-      "to": "Q' or Q",
+      "from": "CLR",
+      "to": "1Q, 2Q",
+      "edge": "PLH",
+      "minNs": null,
+      "typNs": 4,
+      "maxNs": 7,
+      "conditions": "VCC 5 V, TA 25 C, CL 15 pF, RL 280 ohm"
+    },
+    {
+      "from": "*PR",
+      "to": "/*Q",
       "edge": "PHL",
       "minNs": null,
       "typNs": 5,
@@ -167,8 +176,17 @@
       "conditions": "clock high; VCC 5 V, TA 25 C, CL 15 pF, RL 280 ohm"
     },
     {
-      "from": "PRESET or CLEAR",
-      "to": "Q' or Q",
+      "from": "CLR",
+      "to": "1Q, 2Q",
+      "edge": "PHL",
+      "minNs": null,
+      "typNs": 5,
+      "maxNs": 7,
+      "conditions": "clock high; VCC 5 V, TA 25 C, CL 15 pF, RL 280 ohm"
+    },
+    {
+      "from": "*PR",
+      "to": "/*Q",
       "edge": "PHL",
       "minNs": null,
       "typNs": 5,
@@ -176,8 +194,17 @@
       "conditions": "clock low; VCC 5 V, TA 25 C, CL 15 pF, RL 280 ohm"
     },
     {
-      "from": "CLOCK",
-      "to": "Q or Q'",
+      "from": "CLR",
+      "to": "1Q, 2Q",
+      "edge": "PHL",
+      "minNs": null,
+      "typNs": 5,
+      "maxNs": 7,
+      "conditions": "clock low; VCC 5 V, TA 25 C, CL 15 pF, RL 280 ohm"
+    },
+    {
+      "from": "CK",
+      "to": "1Q, /1Q, 2Q, /2Q",
       "edge": "PLH",
       "minNs": null,
       "typNs": 4,
@@ -185,8 +212,8 @@
       "conditions": "VCC 5 V, TA 25 C, CL 15 pF, RL 280 ohm"
     },
     {
-      "from": "CLOCK",
-      "to": "Q or Q'",
+      "from": "CK",
+      "to": "1Q, /1Q, 2Q, /2Q",
       "edge": "PHL",
       "minNs": null,
       "typNs": 5,

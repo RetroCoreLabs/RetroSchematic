@@ -128,7 +128,7 @@
   },
   "timing": [
     {
-      "from": "A1 or A2",
+      "from": "A1, A2",
       "to": "Q",
       "edge": "PLH",
       "minNs": null,
@@ -146,7 +146,7 @@
       "conditions": "Cext 80 pF, Rint to VCC; VCC 5 V, TA 25 C, CL 15 pF, RL 400 ohm"
     },
     {
-      "from": "A1 or A2",
+      "from": "A1, A2",
       "to": "/Q",
       "edge": "PHL",
       "minNs": null,

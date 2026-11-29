@@ -257,6 +257,48 @@ read-only mode; the Trace tool does the same. A click on a chip body or the pape
 - Tab centres the view on each place in turn (pins first, then the block entries); Shift-Tab
   goes back.
 
+## Simulating the sheet
+
+The toolbar's last group runs the logic simulator (`LogicSim`, the same engine as the MCP
+`sim_*` tools) on the sheet shown:
+
+| Button | What it does |
+|---|---|
+| Run | starts the simulation if none runs, then moves time on by itself: 10 ns every 100 ms |
+| Pause | stops time; the values stay on the drawing |
+| Step | moves time on by 10 ns (starts the simulation first if none runs) |
+| Reset | ends the simulation: the colours go, editing comes back as it was; the next Run or Step starts again at time 0 |
+| Plot | opens the signal plot window (below) |
+
+While it simulates the sheet is read-only (Edit mode is refused until Reset). A click on a
+connector pin or on a signal (wire, name or tag) sets it to 1, a second click to 0; the status bar
+says what was set. A signal is a test input then: what drives it is overruled. Chip pins cannot
+be set. The status bar shows the time and how many signals are X.
+
+Each signal's wires, tags and name take its value colour. The colours are the theme's
+(`SchematicTheme` in RetroSchematic.Render, so screen and file use one table):
+
+| Value | Light | Dark | Solarized Dark | Nord | Retro Green | Amber CRT | Synthwave '84 | High Contrast |
+|---|---|---|---|---|---|---|---|---|
+| 0 | #006400 dark green | #2E9B2E | #2E9B2E | #3FA34D | #2E9B2E | #2E9B2E | #2E9B2E | #00A000 |
+| 1 | #00A000 bright green | #66FF66 | #66FF66 | #8FE38F | #66FF66 | #66FF66 | #66FF66 | #00FF00 |
+| X (not known) | #757575 grey | #9A9A9A | #93A1A1 | #A3ABB9 | #9A9A9A | #B0B0B0 | #B893CE | #C0C0C0 |
+| Z (nothing drives it) | #2828FF blue | #7A9BFF | #6C9BE8 | #88C0D0 | #7A9BFF | #7A9BFF | #36F9F6 | #00A0FF |
+| conflict (two drivers fight) | #E00000 red | #FF5050 | #FF5A4F | #FF6B6B | #FF4040 | #FF4040 | #FE4450 | #FF3030 |
+
+0 is always the darker green and 1 the brighter one (Logisim's idea); every colour is at least 3
+to 1 against its theme's paper (`MainWindowTests.SignalValues_AreReadable_OnEveryThemesPaper`).
+
+Pick a signal while simulating and Details gets a **Simulation** card: its value and the time,
+and for an X the first causes the simulator finds walking back from it ("Why unknown": a part
+with no model, an open connection, a line nothing drives, a conflict).
+
+**Signal plot** (Plot button): a logic analyser view. Tick signals in the list on the left; each
+gets a row with its level over time, read from the simulator's change record (the record the VCD
+file is written from): 1 high, 0 low, Z on the middle line, X a filled band. Run, Pause and Step
+are on its own bar too. Zoom in, Zoom out and Fit change the time scale; the bar under the plot
+scrolls through time, and the plot follows the latest time while it is scrolled to the end.
+
 ## Editing
 
 Switch on Edit > Edit mode first; a sheet always opens read-only.
@@ -309,7 +351,8 @@ rules are the same as in the window.
 
 The themes and their colours are RetroCommander's, so both programs look the same under one
 theme name. `Themes/ThemeManager.cs` adds six colours for the drawing itself (paper, ink, chip
-frame, inferred, note, picked item). The choice is saved in `%APPDATA%\RetroSchematic\ui-settings.json`.
+frame, inferred, note, picked item) and the five simulated value colours, all taken from
+`SchematicTheme` (see Simulating the sheet). The choice is saved in `%APPDATA%\RetroSchematic\ui-settings.json`.
 
 ## Tests
 

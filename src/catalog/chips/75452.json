@@ -74,8 +74,8 @@
   },
   "timing": [
     {
-      "from": "A or B",
-      "to": "Y",
+      "from": "*A, *B",
+      "to": "*Y",
       "edge": "PLH",
       "minNs": null,
       "typNs": 26,
@@ -83,8 +83,8 @@
       "conditions": "VCC 5 V, TA 25 C, IO ~200 mA, CL 15 pF, RL 50 ohm"
     },
     {
-      "from": "A or B",
-      "to": "Y",
+      "from": "*A, *B",
+      "to": "*Y",
       "edge": "PHL",
       "minNs": null,
       "typNs": 24,

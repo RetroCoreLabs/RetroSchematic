@@ -150,7 +150,7 @@
   "timing": [
     {
       "from": "CLEAR",
-      "to": "Q",
+      "to": "Q1, Q2, Q3, Q4",
       "edge": "PHL",
       "minNs": null,
       "typNs": 18,
@@ -159,7 +159,7 @@
     },
     {
       "from": "CLOCK",
-      "to": "Q",
+      "to": "Q1, Q2, Q3, Q4",
       "edge": "PLH",
       "minNs": null,
       "typNs": 16,
@@ -168,7 +168,7 @@
     },
     {
       "from": "CLOCK",
-      "to": "Q",
+      "to": "Q1, Q2, Q3, Q4",
       "edge": "PHL",
       "minNs": null,
       "typNs": 20,
@@ -176,8 +176,8 @@
       "conditions": "VCC 5 V, TA 25 C, CL 50 pF, RL 400 ohm"
     },
     {
-      "from": "M/N",
-      "to": "Q",
+      "from": "M, N",
+      "to": "Q1, Q2, Q3, Q4",
       "edge": "PZH",
       "minNs": 7,
       "typNs": 16,
@@ -185,8 +185,8 @@
       "conditions": "VCC 5 V, TA 25 C, CL 50 pF, RL 400 ohm"
     },
     {
-      "from": "M/N",
-      "to": "Q",
+      "from": "M, N",
+      "to": "Q1, Q2, Q3, Q4",
       "edge": "PZL",
       "minNs": 7,
       "typNs": 21,
@@ -194,8 +194,8 @@
       "conditions": "VCC 5 V, TA 25 C, CL 50 pF, RL 400 ohm"
     },
     {
-      "from": "M/N",
-      "to": "Q",
+      "from": "M, N",
+      "to": "Q1, Q2, Q3, Q4",
       "edge": "PHZ",
       "minNs": 3,
       "typNs": 5,
@@ -203,8 +203,8 @@
       "conditions": "VCC 5 V, TA 25 C, CL 5 pF, RL 400 ohm"
     },
     {
-      "from": "M/N",
-      "to": "Q",
+      "from": "M, N",
+      "to": "Q1, Q2, Q3, Q4",
       "edge": "PLZ",
       "minNs": 3,
       "typNs": 11,
