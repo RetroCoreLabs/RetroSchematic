@@ -120,8 +120,8 @@ namespace RetroSchematic.Render
         }
 
         /// <summary>
-        /// A copy of the sheet in which every connected single port on the left or right edge of
-        /// an instance is one more pin of the signal it is connected to (named by
+        /// A copy of the sheet in which every connected single port of an instance, on any edge,
+        /// is one more pin of the signal it is connected to (named by
         /// <see cref="PortEnd"/>), so the router and the labels treat it like a chip pin. The
         /// sheet itself is returned when it has no instances.
         /// </summary>
@@ -146,9 +146,8 @@ namespace RetroSchematic.Render
                     BlockPort? port = FindPort(b, pc.Port);
                     if (port == null || port.Signals.Count != 1 || pc.Nets.Count != 1)
                         continue;
-                    PortSide side = SideOf(port);
-                    if (side != PortSide.Left && side != PortSide.Right)
-                        continue;
+                    // a single port on any edge: left and right leave sideways, top and bottom
+                    // leave up and down (PLAN section 7, done 2026-11-29)
                     Net? n = NetlistReader.FindNet(copy.Nets, pc.Nets[0]);
                     n?.Pins.Add(new PinReference { At = PortEnd(inst.Name, port.Name), Confidence = Confidence.Read });
                 }
@@ -280,19 +279,29 @@ namespace RetroSchematic.Render
                             break;
                     }
                     pp.Connected = Connected(inst, netlist, port, style);
-                    if (port.Signals.Count == 1 && (side == PortSide.Left || side == PortSide.Right))
+                    Net? single = null;
+                    if (port.Signals.Count == 1)
+                        netByPin.TryGetValue(PortEnd(inst.Name, port.Name), out single);
+                    if (single != null)
                     {
                         string at = PortEnd(inst.Name, port.Name);
-                        netByPin.TryGetValue(at, out Net? net);
-                        if (net != null)
+                        // a top or bottom pin's wire leaves up or down; its label, when it gets
+                        // one, is written to the right of the pin end, as a label is written on
+                        // ND's drawings
+                        pp.Pin = new PinPlan
                         {
-                            pp.Pin = new PinPlan { At = at, Number = 0, Side = side == PortSide.Left ? -1 : 1, Owner = "inst:" + inst.Name, Net = net, Confidence = Confidence.Read };
-                            double reach = PinOut + LabelWidth(net, style) + 4;
-                            if (side == PortSide.Left)
-                                plan.LeftReach = Math.Max(plan.LeftReach, reach);
-                            else
-                                plan.RightReach = Math.Max(plan.RightReach, reach);
-                        }
+                            At = at, Number = 0, Side = side == PortSide.Left ? -1 : 1, Owner = "inst:" + inst.Name, Net = single, Confidence = Confidence.Read,
+                            Outward = side == PortSide.Top ? -2 : side == PortSide.Bottom ? 2 : 0,
+                        };
+                        double reach = PinOut + LabelWidth(single, style) + 4;
+                        if (side == PortSide.Left)
+                            plan.LeftReach = Math.Max(plan.LeftReach, reach);
+                        else if (side == PortSide.Right)
+                            plan.RightReach = Math.Max(plan.RightReach, reach);
+                        else if (side == PortSide.Top)
+                            plan.TopReach = Math.Max(plan.TopReach, PinOut + 4 + SignalFont + 6);
+                        else
+                            plan.BottomReach = Math.Max(plan.BottomReach, PinOut + 6 + SignalFont);
                     }
                     else if (side == PortSide.Top)
                         plan.TopReach = Math.Max(plan.TopReach, PinOut + 4 + SignalFont + 6);
@@ -363,6 +372,18 @@ namespace RetroSchematic.Render
             return "";
         }
 
+        // the one signal a single port is connected to on this level, or null
+        private static Net? SingleNet(BlockInstance inst, Netlist netlist, BlockPort port)
+        {
+            for (int c = 0; inst.Connections != null && c < inst.Connections.Count; c++)
+            {
+                PortConnection pc = inst.Connections[c];
+                if (pc.Port == port.Name && pc.Nets.Count == 1)
+                    return NetlistReader.FindNet(netlist.Nets, pc.Nets[0]);
+            }
+            return null;
+        }
+
         /// <summary>
         /// Where the pins along the top or bottom edge go: the middle of each one's room, and,
         /// as the last entry, the width all of them need. Each pin's room is the wider of its
@@ -377,6 +398,11 @@ namespace RetroSchematic.Render
                 BlockPort p = ports[i];
                 string name = PortLabel(p, style);
                 double room = Math.Max(TextWidth(name, "", PinFont), TextWidth(Connected(inst, netlist, p, style), "", SignalFont)) + 12;
+                // a single port connected to one signal may get a label written to the right of
+                // its pin end: the right half of its room must hold that label
+                Net? single = p.Signals.Count == 1 ? SingleNet(inst, netlist, p) : null;
+                if (single != null)
+                    room = Math.Max(room, (2 * (LabelWidth(single, style) + LabelOffset)) + 12);
                 at[i] = x + (room / 2);
                 x += room;
             }
@@ -438,16 +464,80 @@ namespace RetroSchematic.Render
                     PinDot(d, pp.Pin.At, pp.EndX, pp.EndY);
                     continue;
                 }
-                // a bus port or a top/bottom port: what it is connected to, written at its end
-                if (pp.Connected.Length > 0)
-                {
-                    double ty = pp.Side == PortSide.Top ? pp.EndY - 4 : pp.Side == PortSide.Bottom ? pp.EndY + 4 + SignalFont : pp.EndY - 3;
-                    TextAnchor a = pp.Side == PortSide.Left ? TextAnchor.End : pp.Side == PortSide.Right ? TextAnchor.Start : TextAnchor.Middle;
-                    double tx = pp.Side == PortSide.Left ? pp.EndX - 3 : pp.Side == PortSide.Right ? pp.EndX + 3 : pp.EndX;
-                    Text(d, DrawRole.SignalName, Confidence.Read, portOwner, tx, ty, pp.Connected, SignalFont, a);
-                }
+                // a bus port that joins a bus on this level gets its text where it meets the bus
+                // (or, when it cannot reach the bus, at its end after the wires are laid)
+                if (pp.Bus != null)
+                    continue;
+                PortText(d, plan.Instance.Name, pp);
             }
             d.Items.Add(new DrawItem { Kind = DrawKind.GroupEnd, Owner = owner });
+        }
+
+        // a bus port or an unconnected port: what it is connected to, written at its end
+        private static void PortText(SchematicDrawing d, string instance, PortPlan pp)
+        {
+            if (pp.Connected.Length == 0)
+                return;
+            string portOwner = "port:" + instance + ":" + pp.Port.Name;
+            double ty = pp.Side == PortSide.Top ? pp.EndY - 4 : pp.Side == PortSide.Bottom ? pp.EndY + 4 + SignalFont : pp.EndY - 3;
+            TextAnchor a = pp.Side == PortSide.Left ? TextAnchor.End : pp.Side == PortSide.Right ? TextAnchor.Start : TextAnchor.Middle;
+            double tx = pp.Side == PortSide.Left ? pp.EndX - 3 : pp.Side == PortSide.Right ? pp.EndX + 3 : pp.EndX;
+            Text(d, DrawRole.SignalName, Confidence.Read, portOwner, tx, ty, pp.Connected, SignalFont, a);
+        }
+
+        /// <summary>
+        /// Marks each bus port of the instances whose signals are all members of one virtual bus
+        /// with a path on this level: that port is joined to the bus instead of only showing its
+        /// connection text.
+        /// </summary>
+        /// <param name="netlist">
+        /// The sheet.
+        /// </param>
+        /// <param name="boxes">
+        /// The placed instances.
+        /// </param>
+        private static void FindBusPorts(Netlist netlist, List<InstancePlan> boxes)
+        {
+            List<BusLine>? buses = netlist.Layout?.Buses;
+            if (buses == null || buses.Count == 0)
+                return;
+            HashSet<Net> members = new(ReferenceEqualityComparer.Instance);
+            for (int i = 0; i < boxes.Count; i++)
+            {
+                BlockInstance inst = boxes[i].Instance;
+                for (int k = 0; k < boxes[i].Ports.Count; k++)
+                {
+                    PortPlan pp = boxes[i].Ports[k];
+                    PortConnection? pc = null;
+                    for (int c = 0; inst.Connections != null && c < inst.Connections.Count; c++)
+                    {
+                        if (inst.Connections[c].Port == pp.Port.Name)
+                            pc = inst.Connections[c];
+                    }
+                    if (pp.Port.Signals.Count < 2 || pc == null || pc.Nets.Count < 2)
+                        continue;
+                    for (int b = 0; pp.Bus == null && b < buses.Count; b++)
+                    {
+                        if (buses[b].Path.Count < 2)
+                            continue;
+                        members.Clear();
+                        for (int m = 0; m < buses[b].Members.Count; m++)
+                        {
+                            Net? n = FindMember(netlist, buses[b].Members[m]);
+                            if (n != null)
+                                members.Add(n);
+                        }
+                        bool all = true;
+                        for (int j = 0; all && j < pc.Nets.Count; j++)
+                        {
+                            Net? n = NetlistReader.FindNet(netlist.Nets, pc.Nets[j]);
+                            all = n != null && members.Contains(n);
+                        }
+                        if (all)
+                            pp.Bus = buses[b];
+                    }
+                }
+            }
         }
 
         /// <summary>
@@ -472,6 +562,11 @@ namespace RetroSchematic.Render
             public double EdgeX, EdgeY, EndX, EndY;
             public string Connected = "";
             public PinPlan? Pin;
+
+            // the virtual bus on this level that carries every signal of this bus port, or null;
+            // such a port is joined to its bus when the wires are laid
+            public BusLine? Bus;
+            public bool Joined;
         }
     }
 }

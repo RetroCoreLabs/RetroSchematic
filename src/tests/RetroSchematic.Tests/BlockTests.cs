@@ -281,6 +281,196 @@ namespace RetroSchematic.Tests
             Assert.That(e.Netlist.Nets.Exists(n => n.Pins.Exists(p => p.At.Contains(':'))), Is.False);
         }
 
+        /// <summary>
+        /// A single port moved to the top or bottom edge is a pin end on the level above: its
+        /// signal gets a wire that leaves the end straight up (top) or down (bottom), or a label
+        /// at the end (PLAN section 7; before, it showed only its connection text).
+        /// </summary>
+        [TestCase(PortSide.Top)]
+        [TestCase(PortSide.Bottom)]
+        public void ASinglePortOnTheTopOrBottomEdge_GetsAWireOrALabel(PortSide side)
+        {
+            SheetEditor e = Open();
+            e.MakeBlock("modem-interface", null, new List<string>(Modem), null);
+            BlockInstance inst = e.Root.Instances![0];
+            string port = "";
+            for (int i = 0; port.Length == 0 && i < inst.Connections!.Count; i++)
+            {
+                if (inst.Connections[i].Nets.Count == 1)
+                    port = inst.Connections[i].Port;
+            }
+            Assert.That(port, Is.Not.Empty, "the block has a connected single port");
+            e.SetPortPosition("modem-interface", port, side, 0);
+            SchematicDrawing d = SheetLayout.Build(e.Netlist, SymbolStyle.NorskData, new LayoutOptions { Catalog = e.Catalog });
+            string at = SheetLayout.PortEnd(inst.Name, port);
+            Assert.That(d.Pins.ContainsKey(at), Is.True, "the port end is a pin of its signal");
+            DrawPoint end = d.Pins[at];
+            DrawPoint edge = d.PortEdges[inst.Name + ":" + port];
+            Assert.That(end.X, Is.EqualTo(edge.X), "the pin line is upright");
+            Assert.That(side == PortSide.Top ? end.Y < edge.Y : end.Y > edge.Y, Is.True, "the pin leaves the box outwards");
+            bool label = d.Labels.ContainsKey(at);
+            int upright = 0, level = 0;
+            for (int i = 0; i < d.Items.Count; i++)
+            {
+                DrawItem it = d.Items[i];
+                if (it.Role != DrawRole.Wire || it.Kind != DrawKind.Line)
+                    continue;
+                bool fromEnd = (System.Math.Abs(it.X1 - end.X) < 1e-6 && System.Math.Abs(it.Y1 - end.Y) < 1e-6)
+                    || (System.Math.Abs(it.X2 - end.X) < 1e-6 && System.Math.Abs(it.Y2 - end.Y) < 1e-6);
+                if (!fromEnd)
+                    continue;
+                if (System.Math.Abs(it.X1 - it.X2) < 1e-6)
+                {
+                    upright++;
+                    // the wire runs away from the box, never back over it
+                    double other = System.Math.Abs(it.Y1 - end.Y) < 1e-6 ? it.Y2 : it.Y1;
+                    Assert.That(side == PortSide.Top ? other < end.Y : other > end.Y, Is.True, "the wire leaves outwards");
+                }
+                else
+                    level++;
+            }
+            Assert.That(label || upright > 0, Is.True, "a wire or a label at the port end");
+            Assert.That(level, Is.Zero, "no wire leaves the end sideways");
+        }
+
+        /// <summary>
+        /// A bus port of an instance whose signals all ride a virtual bus on the level above is
+        /// joined to that bus by a bus-thick line from the port end to the bus, with its
+        /// connection text at the entry (PLAN section 7; before, it showed only the text). With
+        /// buses switched off nothing is joined.
+        /// </summary>
+        [Test]
+        public void ABusPort_IsJoinedToTheVirtualBusOnTheLevelAbove()
+        {
+            SheetEditor e = Open();
+            e.MakeBlock("read-mux", null, new List<string>(ReadMux), null);
+            BlockInstance inst = e.Root.Instances![0];
+            SchematicDrawing d = SheetLayout.Build(e.Netlist, SymbolStyle.NorskData, new LayoutOptions { Catalog = e.Catalog });
+            Assert.That(d.BusPorts.Count, Is.GreaterThan(0), string.Join("; ", d.BusProblems));
+            // a dictionary has no index, so foreach walks it
+            foreach (KeyValuePair<string, string> kv in d.BusPorts)
+            {
+                DrawPoint edge = d.PortEdges[kv.Key];
+                List<DrawPoint> bus = d.BusPaths[kv.Value];
+                // the bus-thick line starts at the port end and its last piece ends on the bus
+                bool startsAtPort = false, endsOnBus = false;
+                for (int i = 0; i < d.Items.Count; i++)
+                {
+                    DrawItem it = d.Items[i];
+                    if (it.Role != DrawRole.Bus || it.Kind != DrawKind.Line || it.Owner != "bus:" + kv.Value)
+                        continue;
+                    // the route starts at the pin end, straight out from where the port meets the box
+                    double dx = System.Math.Abs(it.X1 - edge.X), dy = System.Math.Abs(it.Y1 - edge.Y);
+                    if ((dx < 1e-6 || dy < 1e-6) && dx + dy > 1 && dx + dy <= 40)
+                        startsAtPort = true;
+                    for (int k = 1; k < bus.Count; k++)
+                    {
+                        DrawPoint a = bus[k - 1], b = bus[k];
+                        bool on = a.X == b.X
+                            ? System.Math.Abs(it.X2 - a.X) < 1e-6 && it.Y2 >= System.Math.Min(a.Y, b.Y) && it.Y2 <= System.Math.Max(a.Y, b.Y)
+                            : System.Math.Abs(it.Y2 - a.Y) < 1e-6 && it.X2 >= System.Math.Min(a.X, b.X) && it.X2 <= System.Math.Max(a.X, b.X);
+                        if (on && it.X1 != it.X2 && it.Y1 != it.Y2)
+                            endsOnBus = true;
+                    }
+                }
+                Assert.That(startsAtPort, Is.True, kv.Key + ": the line leaves the port end");
+                Assert.That(endsOnBus, Is.True, kv.Key + ": a 45-degree piece meets the bus");
+                Assert.That(kv.Key, Does.StartWith(inst.Name + ":"));
+            }
+            SchematicDrawing off = SheetLayout.Build(e.Netlist, SymbolStyle.NorskData, new LayoutOptions { Catalog = e.Catalog, ShowBuses = false });
+            Assert.That(off.BusPorts, Is.Empty);
+        }
+
+        /// <summary>
+        /// Make block splits the fixed wire path of a signal that crosses the new edge: a branch
+        /// that joins two pins both inside the block is kept inside it, and the note says the
+        /// part outside was dropped and why (PLAN section 7; before, the whole path was dropped
+        /// with no word). A block holding only one of the pins keeps nothing, and says so.
+        /// </summary>
+        [TestCase(true)]
+        [TestCase(false)]
+        public void MakeBlock_SplitsAFixedWirePath_AtTheNewEdge(bool bothEnds)
+        {
+            SheetEditor e = Open();
+            LayoutOptions options = e.LayoutForPage();
+            SchematicDrawing d = SheetLayout.Build(e.Netlist, SymbolStyle.NorskData, options);
+            // a routed signal on three or more chips whose first branch joins pins of two chips
+            // that hold no other pin of it
+            Net? pick = null;
+            string partA = "", partB = "";
+            List<List<DrawPoint>>? branches = null;
+            for (int i = 0; pick == null && i < e.Netlist.Nets.Count; i++)
+            {
+                Net n = e.Netlist.Nets[i];
+                if (!d.WireBranches.TryGetValue(SheetLayout.NetKey(n), out List<List<DrawPoint>>? br) || br.Count < 2)
+                    continue;
+                string a = PinAtPoint(d, n, br[0][0]), b = PinAtPoint(d, n, br[0][^1]);
+                if (a.Length == 0 || b.Length == 0)
+                    continue;
+                a = a.Substring(0, a.LastIndexOf('.'));
+                b = b.Substring(0, b.LastIndexOf('.'));
+                int onA = 0, onB = 0;
+                for (int j = 0; j < n.Pins.Count; j++)
+                {
+                    if (n.Pins[j].PartRef == a)
+                        onA++;
+                    if (n.Pins[j].PartRef == b)
+                        onB++;
+                }
+                if (a == b || onA != 1 || onB != 1 || e.FindPart(a) == null || e.FindPart(b) == null || n.Pins.Count < 3)
+                    continue;
+                pick = n;
+                partA = a;
+                partB = b;
+                branches = br;
+            }
+            Assert.That(pick, Is.Not.Null, "2A50 has such a signal");
+            // fix the routed path as it is
+            List<List<Point>> mm = new();
+            for (int k = 0; k < branches!.Count; k++)
+            {
+                List<Point> one = new();
+                for (int q = 0; q < branches[k].Count; q++)
+                    one.Add(new Point { X = SheetLayout.XToMm(d, branches[k][q].X), Y = SheetLayout.ToMm(branches[k][q].Y) });
+                mm.Add(one);
+            }
+            e.SetWirePath(pick!.Name, mm, pick.Active);
+            List<string> members = bothEnds ? new List<string> { partA, partB } : new List<string> { partA };
+            e.MakeBlock("b", null, members, null);
+            BlockDefinition block = Hierarchy.FindBlock(e.Root, "b")!;
+            string key = SheetLayout.NetKey(pick);
+            Assert.That(e.WirePathOf(pick.Name, pick.Active), Is.Null, "the outside part is dropped");
+            Assert.That(e.MakeBlockWireNotes.Count, Is.EqualTo(1));
+            Assert.That(e.MakeBlockWireNotes[0], Does.StartWith(key + ":").And.Contain("B33"));
+            if (bothEnds)
+            {
+                Assert.That(block.Layout, Is.Not.Null);
+                Assert.That(block.Layout!.Wires.Count, Is.EqualTo(1));
+                Assert.That(block.Layout.Wires[0].Branches.Count, Is.EqualTo(1), "the first branch, between the two inside pins");
+                Assert.That(e.MakeBlockWireNotes[0], Does.Contain("inside the block is kept"));
+                // drawn inside the block, the kept part is used as it is
+                e.EnterInstance(e.Root.Instances![0].Name);
+                SchematicDrawing inner = SheetLayout.Build(e.Netlist, SymbolStyle.NorskData, e.LayoutForPage());
+                Assert.That(inner.KeptWires, Does.Contain(key), string.Join("; ", inner.RerouteReasons));
+            }
+            else
+            {
+                Assert.That(block.Layout == null || block.Layout.Wires.Count == 0, Is.True);
+                Assert.That(e.MakeBlockWireNotes[0], Does.Contain("only one of its pins is inside"));
+            }
+        }
+
+        // the pin of signal n whose end is at point p, or empty
+        private static string PinAtPoint(SchematicDrawing d, Net n, DrawPoint p)
+        {
+            for (int j = 0; j < n.Pins.Count; j++)
+            {
+                if (d.Pins.TryGetValue(n.Pins[j].At, out DrawPoint at) && System.Math.Abs(at.X - p.X) < 1 && System.Math.Abs(at.Y - p.Y) < 1)
+                    return n.Pins[j].At;
+            }
+            return "";
+        }
+
         [Test]
         public void TheBlocksDemo_ConnectsExactlyWhat2A50Connects()
         {

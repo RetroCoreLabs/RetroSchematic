@@ -148,7 +148,8 @@ namespace RetroSchematic.Render
         /// The pin ends, on the grid.
         /// </param>
         /// <param name="outward">
-        /// For each pin, the direction a wire leaves it: +1 to the right, -1 to the left.
+        /// For each pin, the direction a wire leaves it: +1 to the right, -1 to the left, +2 down,
+        /// -2 up (a port on the bottom or top edge of a block box).
         /// </param>
         /// <param name="reach">
         /// How far (units) a route may stray outside the box round the pins.
@@ -316,7 +317,7 @@ namespace RetroSchematic.Render
         /// The pin end.
         /// </param>
         /// <param name="outward">
-        /// The direction the wire leaves the pin: +1 right, -1 left.
+        /// The direction the wire leaves the pin: +1 right, -1 left, +2 down, -2 up.
         /// </param>
         /// <param name="target">
         /// The point to reach, on the grid.
@@ -636,7 +637,7 @@ namespace RetroSchematic.Render
             }
             PriorityQueue<int, int> open = _open;
             open.Clear();
-            int firstDir = outward > 0 ? 0 : 1;
+            int firstDir = FirstDirection(outward);
             int sx = start % _width, sy = start / _width;
             int nx0 = sx + s_dx[firstDir], ny0 = sy + s_dy[firstDir];
             if (nx0 < minX || nx0 > maxX || ny0 < minY || ny0 > maxY)
@@ -767,13 +768,18 @@ namespace RetroSchematic.Render
             {
                 // a bare pin end (the first pin, no wire yet) is entered from outside its chip;
                 // a pin end that already has its wire is not joined again
-                return u == 0 && dir == (outward > 0 ? 1 : 0);
+                return u == 0 && dir == (FirstDirection(outward) ^ 1);
             }
             if ((u & Corner) != 0)
                 return false;
             // a straight wire is joined at a right angle only
             return dir < 2 ? u == Vertical : u == Horizontal;
         }
+
+        // the step direction (index into s_dx, s_dy) a wire takes leaving a pin end: +1 right (0),
+        // -1 left (1), +2 down (2), -2 up (3)
+        private static int FirstDirection(int outward)
+            => outward == 2 ? 2 : outward == -2 ? 3 : outward > 0 ? 0 : 1;
 
         // marks the cells of a path as wire; each cell goes into marked with what it held before
         // (cell * 8 + old flags), so Unmark can put back a crossing of another wire

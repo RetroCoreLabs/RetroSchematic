@@ -66,7 +66,11 @@ namespace RetroSchematic.Mcp
                     p.Name = renames[i].Substring(eq + 1);
                 }
                 string name = e.MakeBlock(block, string.IsNullOrWhiteSpace(instance) ? null : instance, list, ports);
-                return "Made block " + block + " as instance " + name + ".\n" + PortsReport(Hierarchy.FindBlock(e.Root, block)!);
+                // what happened to fixed wire paths that crossed the new edge
+                StringBuilder notes = new();
+                for (int k = 0; k < e.MakeBlockWireNotes.Count; k++)
+                    notes.Append("Wire path ").Append(e.MakeBlockWireNotes[k]).Append('\n');
+                return "Made block " + block + " as instance " + name + ".\n" + notes + PortsReport(Hierarchy.FindBlock(e.Root, block)!);
             });
 
         /// <summary>

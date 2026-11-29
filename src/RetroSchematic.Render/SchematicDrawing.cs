@@ -556,6 +556,12 @@ namespace RetroSchematic.Render
         public Dictionary<string, DrawPoint> PortEdges { get; } = new(StringComparer.Ordinal);
 
         /// <summary>
+        /// The bus ports of instances that are joined to a virtual bus on this level, by
+        /// "U1:PORT", with the name of the bus each one joins.
+        /// </summary>
+        public Dictionary<string, string> BusPorts { get; } = new(StringComparer.Ordinal);
+
+        /// <summary>
         /// How the signal names in this drawing are written.
         /// </summary>
         public SignalNameStyle NameStyle { get; set; } = SignalNames.Default;

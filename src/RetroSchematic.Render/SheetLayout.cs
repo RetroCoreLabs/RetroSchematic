@@ -322,6 +322,9 @@ namespace RetroSchematic.Render
                 d.Frames[plans[i].Part.Ref] = new PartFrame(plans[i].X, plans[i].Y, plans[i].Width, plans[i].Height);
                 DrawPart(d, plans[i], style, options);
             }
+            // bus ports whose signals all ride one virtual bus join that bus (PLAN section 7)
+            if (options.ShowBuses)
+                FindBusPorts(netlist, boxes);
             for (int i = 0; i < boxes.Count; i++)
                 DrawInstance(d, netlist, boxes[i], options);
             for (int i = 0; i < connectors.Count; i++)
@@ -335,7 +338,17 @@ namespace RetroSchematic.Render
             // a label placed by hand keeps its place when that place is free
             Dictionary<string, DrawPoint> placedLabels = PlaceLabels(d, netlist, pinPlans);
             HashSet<string> busPins = new(StringComparer.Ordinal);
-            HashSet<string> wired = Route(d, netlist, candidates, pinPlans, busPins, options.ShowBuses, placedLabels);
+            HashSet<string> wired = Route(d, netlist, candidates, pinPlans, busPins, options.ShowBuses, placedLabels, boxes);
+            // a bus port that could not reach its bus shows its connection text at its end
+            for (int i = 0; i < boxes.Count; i++)
+            {
+                for (int k = 0; k < boxes[i].Ports.Count; k++)
+                {
+                    PortPlan pp = boxes[i].Ports[k];
+                    if (pp.Bus != null && !pp.Joined)
+                        PortText(d, boxes[i].Instance.Name, pp);
+                }
+            }
 
             // 6. labels for the rest
             // a dictionary has no index, so foreach walks it
@@ -916,8 +929,11 @@ namespace RetroSchematic.Render
         /// <param name="placedLabels">
         /// The labels placed by hand that are used, by pin: where each starts.
         /// </param>
+        /// <param name="boxes">
+        /// The placed block instances, whose bus ports may join a bus.
+        /// </param>
         private static HashSet<string> Route(SchematicDrawing d, Netlist netlist, List<Net> candidates, Dictionary<string, PinPlan> pinPlans, HashSet<string> busPins, bool showBuses,
-            Dictionary<string, DrawPoint> placedLabels)
+            Dictionary<string, DrawPoint> placedLabels, List<InstancePlan> boxes)
         {
             HashSet<string> wired = new(StringComparer.Ordinal);
             if (candidates.Count == 0 && (!showBuses || netlist.Layout?.Buses == null || netlist.Layout.Buses.Count == 0))
@@ -962,7 +978,7 @@ namespace RetroSchematic.Render
 
             // buses first: their lines and entries claim their room before any wire is laid
             if (showBuses)
-                DrawBuses(d, netlist, router, netNumber, pinPlans, busPins);
+                DrawBuses(d, netlist, router, netNumber, pinPlans, busPins, boxes);
 
             List<DrawPoint> ends = new();
             List<int> outward = new();
@@ -1032,7 +1048,7 @@ namespace RetroSchematic.Render
                 for (int j = 0; j < pins.Count; j++)
                 {
                     ends.Add(new DrawPoint(pins[j].X, pins[j].Y));
-                    outward.Add(pins[j].Side);
+                    outward.Add(pins[j].Outward != 0 ? pins[j].Outward : pins[j].Side);
                 }
                 if (!router.Route(netNumber[net], ends, outward, 120, segments, junctions))
                     continue;
@@ -1162,7 +1178,7 @@ namespace RetroSchematic.Render
                 double gx = plan.X + FramePad, gy = plan.Y + plan.GateY[i], h = GateHeight(g);
                 d.Items.Add(new DrawItem { Kind = DrawKind.GroupStart, Owner = gateOwner });
                 if (style == SymbolStyle.NorskData)
-                    NorskDataSymbol(d, g, gateOwner, gx, gy, h);
+                    NorskDataSymbol(d, g, gateOwner, gx, gy, h, GateOutputType(options.Catalog, part.Type, g.Output));
                 else
                     ModernSymbol(d, g, gateOwner, gx, gy, h);
                 d.Items.Add(new DrawItem { Kind = DrawKind.GroupEnd, Owner = gateOwner });
@@ -1318,7 +1334,11 @@ namespace RetroSchematic.Render
         /// <param name="h">
         /// Height of the symbol.
         /// </param>
-        private static void NorskDataSymbol(SchematicDrawing d, Gate gate, string owner, double x, double y, double h)
+        /// <param name="outputType">
+        /// The output type of the gate's output pin from the chip file (open-collector ...), or
+        /// empty when not known.
+        /// </param>
+        private static void NorskDataSymbol(SchematicDrawing d, Gate gate, string owner, double x, double y, double h, string outputType)
         {
             double r = x + GateWidth, b = y + h, m = y + (h / 2);
             Confidence c = gate.Confidence;
@@ -1351,12 +1371,53 @@ namespace RetroSchematic.Render
                     Line(d, DrawRole.Symbol, c, owner, mid, y, r, b);
                     Line(d, DrawRole.Symbol, c, owner, mid, b, r, y);
                     break;
+                case GateKind.Or:
+                {
+                    // ND-13.003.01 page 10 (PDF page 16), "7432 Quadruple 2-input OR gate": one
+                    // box split down the middle, the NOR's X in the left half and a triangle in
+                    // the right half, its point on the middle of the right edge.
+                    double half = x + (GateWidth / 2);
+                    Line(d, DrawRole.Symbol, c, owner, half, y, half, b);
+                    Line(d, DrawRole.Symbol, c, owner, x, y, half, b);
+                    Line(d, DrawRole.Symbol, c, owner, x, b, half, y);
+                    Line(d, DrawRole.Symbol, c, owner, half, y, r, m);
+                    Line(d, DrawRole.Symbol, c, owner, r, m, half, b);
+                    break;
+                }
+                case GateKind.Buffer when outputType.StartsWith("open-collector", StringComparison.Ordinal):
+                {
+                    // ND-13.003.01 page 6 (PDF page 12), "7407 Hex buffer/driver with
+                    // open-collector high-voltage output": one box split down the middle, the
+                    // left half empty, the right half one diagonal from its bottom left corner to
+                    // the middle of the right edge (the open-collector mark, as on the 7409).
+                    double half = x + (GateWidth / 2);
+                    Line(d, DrawRole.Symbol, c, owner, half, y, half, b);
+                    Line(d, DrawRole.Symbol, c, owner, half, b, r, m);
+                    break;
+                }
                 default:
-                    // Not drawn by this layout yet: the kind is written in the box, so it shows as
-                    // unfinished instead of looking like a NAND.
+                    // Not in ND-13.003.01 (a buffer that is not open-collector, such as the
+                    // three-state 74125: BUGS.md B32), or not drawn by this layout yet: the kind
+                    // is written in the box, so it shows as unfinished instead of looking like a
+                    // NAND.
                     Text(d, DrawRole.Symbol, c, owner, x + 3, m + 3, gate.Kind.ToString().ToUpperInvariant(), 8, TextAnchor.Start);
                     break;
             }
+        }
+
+        // the output type of one output pin from the chip file, or empty when the chip or the pin
+        // is not in the catalogue
+        private static string GateOutputType(ChipCatalog? catalog, string type, int output)
+        {
+            ChipInfo? chip = catalog?.Get(type);
+            if (chip == null)
+                return "";
+            for (int i = 0; i < chip.Pins.Count; i++)
+            {
+                if (chip.Pins[i].Number == output)
+                    return chip.Pins[i].OutputType;
+            }
+            return "";
         }
 
         private static void ModernSymbol(SchematicDrawing d, Gate gate, string owner, double x, double y, double h)
@@ -1511,6 +1572,10 @@ namespace RetroSchematic.Render
             public string At = "";
             public int Number;
             public int Side;
+
+            // the direction a wire leaves the pin end when it is not along Side: +2 down, -2 up
+            // (a port on the bottom or top edge of a block box); 0 means along Side
+            public int Outward;
             public double X, Y;
             public string Owner = "";
             public string Name = "";

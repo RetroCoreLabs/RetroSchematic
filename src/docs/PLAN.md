@@ -242,8 +242,6 @@ place and Java on the PATH.
 - Connector boxes go left or right of the chips. On 2A50 the front connector's wires still loop
   round the 75154 receivers, whose inputs are on their left side; the 75150/75154 chips would
   need to be turned round (a mirrored chip) to fix that.
-- OR and buffer symbols in ND style are not transcribed from the manual yet; they are drawn as
-  a labelled box.
 
 ## 7. Virtual buses and blocks - what is still open
 
@@ -253,16 +251,10 @@ Blocks follow FORMAT.md, "Format version 2". Buses follow FORMAT.md, `layout.bus
   them with View > Show buses). With them the sheet
   draws cleanly, but the long entry wires read worse than labels, and 7 pins cannot reach their
   bus (the render lists them). The blocks demo has them deleted.
-- A bus port of an instance is not yet joined to a virtual bus on the level above: it shows
-  only the text of what it is connected to (BD0_0 .. BD15_0, 16).
-- Only single ports on the left and right edges of an instance get wires or labels on the
-  level above. A single port moved to the top or bottom edge shows only its connection text.
 - An instance with no position is put in a row below the chips, not among them; a block with
   many ports (read multiplexers: 45) makes a tall box.
 - Make block makes ports for the supply lines too (GND, H); a rule for leaving them out (they
   are the same signal everywhere) is not decided.
-- Making a block drops the fixed wire path of a signal that crosses the new edge (it joined
-  pins that are now on two levels); the wire is routed again.
 - The trace lights the ports a signal goes through and the Details panel lists every level it
   reaches; the drawing of the other levels is lit only when that level is opened.
 - Verilog export of blocks (one module per block) belongs with section 5.

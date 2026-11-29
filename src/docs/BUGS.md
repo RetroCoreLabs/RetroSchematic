@@ -779,3 +779,31 @@ pins as the exported .net (checked on both cards). KiCad also writes a / in a ne
 
 **What a fix needs.** The owner's choice: keep the ND references (the warning stays), or
 renumber for KiCad (U1, U2 ... with the ND reference kept in a field). Not changed.
+
+## B32 - Buffers that are not open-collector have no ND symbol (opened 2026-11-29)
+
+**What happens.** In ND style the OR gate (7432) and the open-collector buffer (7407, 7417) are
+now drawn as ND-13.003.01 draws them (page 10 and page 6). The three-state buffer 74125 /
+74LS125 (on card 3207) is not in the manual: the manual's only one-input buffers are the
+open-collector 7407 and 7417, and the diagonal in the 7407 box is the open-collector mark (the
+7409 AND has the same one). Drawing a three-state buffer with it would say open-collector, which
+is wrong. So that gate still shows a box with BUFFER written in it.
+
+**What a fix needs.** An ND drawing of a three-state buffer (an ND card drawing that uses one,
+or a later issue of the symbol manual), cut out and added the way ADDING-A-SYMBOL.md says. Not
+found yet.
+
+## B33 - Make block: the outside part of a split wire path is dropped (opened 2026-11-29)
+
+**What happens.** When Make block splits the fixed wire path of a signal that crosses the new
+edge, the part inside the block is kept there when its branches join all the inside pins by
+themselves (moved with its pins to where the block's level draws them). The part outside is
+always dropped and routed again, and `SheetEditor.MakeBlockWireNotes` (also in the MCP
+make_block reply) names the signal and says why. The reason: on the level above, the signal now
+has one more pin end, the new instance's port, which has no place until that level is drawn,
+and the router keeps a fixed path only when it reaches every pin of its signal
+(`WireRouter.Keep`). An inside part whose branches meet only through the outside part is
+dropped too, with its own note.
+
+**What a fix needs.** A way for the layout to keep part of a fixed path and route only the
+missing pins onto it (the port end, or the pins the inside part does not reach). Not started.

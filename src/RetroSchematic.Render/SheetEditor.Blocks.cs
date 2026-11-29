@@ -205,7 +205,8 @@ namespace RetroSchematic.Render
         /// block where the selection was. Signals wholly inside move with it; signals that cross
         /// the edge are split: the inside part keeps the name inside the block and is carried
         /// by a port, the outside part keeps its name here and is connected to that port. The
-        /// flattened netlist does not change.
+        /// flattened netlist does not change. A fixed wire path of a crossing signal is split at
+        /// the edge; what is kept and what is dropped is in <see cref="MakeBlockWireNotes"/>.
         /// </summary>
         /// <param name="blockName">
         /// The new block's name.
@@ -261,6 +262,12 @@ namespace RetroSchematic.Render
                     throw new SheetEditException($"Two ports are called {ports[i].Name}.");
             }
             Point? anchor = Anchor(parts);
+            // the level as drawn now: the pin ends a fixed wire path of a crossing signal runs
+            // between, so that path can be split at the new edge
+            SchematicDrawing? before = DrawingForWires(LayoutForPage());
+            MakeBlockWireNotes.Clear();
+            _splitPaths.Clear();
+            _splitPins.Clear();
 
             Snapshot();
             BlockDefinition b = new() { Name = blockName };
@@ -296,6 +303,9 @@ namespace RetroSchematic.Render
                     MoveWirePath(n, b);
                     continue;
                 }
+                // its fixed path joined pins that are now on two levels: split at the edge (the
+                // inside part kept in the block when it stands on its own), before its pins move
+                SplitWirePath(n, parts, b, before);
                 Net inner = new() { Name = n.Name, Active = n.Active, Drive = n.Drive, DriveConfidence = n.DriveConfidence, PullUp = n.PullUp, Note = n.Note };
                 for (int j = n.Pins.Count - 1; j >= 0; j--)
                 {
@@ -305,8 +315,6 @@ namespace RetroSchematic.Render
                         n.Pins.RemoveAt(j);
                     }
                 }
-                // its old fixed path joined pins that are now on two levels
-                RemoveWirePath(n.Name, n.Active);
                 b.Nets.Insert(0, inner);
                 outerOf[inner] = n;
             }
@@ -342,6 +350,9 @@ namespace RetroSchematic.Render
             Netlist.Instances.Add(inst);
             if (_path.Count == 0)
                 Root.Instances = Netlist.Instances;
+            // the inside parts of split wire paths follow their pins to where the block's own
+            // level draws them
+            FitInnerWires(b);
             Done();
             return instanceName;
         }

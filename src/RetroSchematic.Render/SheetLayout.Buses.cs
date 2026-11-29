@@ -93,8 +93,11 @@ namespace RetroSchematic.Render
         /// <param name="busPins">
         /// Filled with the pins that joined a bus.
         /// </param>
+        /// <param name="boxes">
+        /// The placed block instances; each bus port marked for a bus is joined to it.
+        /// </param>
         private static void DrawBuses(SchematicDrawing d, Netlist netlist, WireRouter router, Dictionary<Net, int> netNumber,
-            Dictionary<string, PinPlan> pinPlans, HashSet<string> busPins)
+            Dictionary<string, PinPlan> pinPlans, HashSet<string> busPins, List<InstancePlan> boxes)
         {
             List<BusLine>? buses = netlist.Layout?.Buses;
             List<double[]> segments = new();
@@ -179,6 +182,19 @@ namespace RetroSchematic.Render
                     busPins.Add(pins[i].At);
                 }
                 ConnectorStubs(d, router, bus, connectorPins, connectorNets, pinPlans, busPins);
+                // the bus ports of block instances that carry this bus's signals
+                for (int i = 0; i < boxes.Count; i++)
+                {
+                    for (int k = 0; k < boxes[i].Ports.Count; k++)
+                    {
+                        PortPlan pp = boxes[i].Ports[k];
+                        if (pp.Bus != bus)
+                            continue;
+                        pp.Joined = JoinBusPort(d, router, busNumber, bus, boxes[i].Instance.Name, pp, slots, segments);
+                        if (!pp.Joined)
+                            d.BusProblems.Add(bus.Name + ": bus port " + boxes[i].Instance.Name + ":" + pp.Port.Name + " could not reach the bus; it keeps its connection text");
+                    }
+                }
             }
         }
 
@@ -372,8 +388,145 @@ namespace RetroSchematic.Render
         /// </returns>
         private static bool JoinBus(SchematicDrawing d, WireRouter router, int number, Net net, PinPlan p, List<BusSlot> slots, List<double[]> segments)
         {
+            if (!JoinEntry(router, number, p.X, p.Y, p.Outward != 0 ? p.Outward : p.Side, NameWidth(net, d.NameStyle), slots, segments,
+                out DrawPoint a, out DrawPoint e, out double tx, out double ty))
+            {
+                return false;
+            }
+            string owner = "net:" + NetKey(net);
+            Confidence c = PinConfidence(net, p.At);
+            for (int i = 0; i < segments.Count; i++)
+            {
+                double[] g = segments[i];
+                d.Items.Add(new DrawItem
+                {
+                    Kind = DrawKind.Line, Role = DrawRole.Wire, Confidence = c, Owner = owner,
+                    X1 = g[0], Y1 = g[1], X2 = g[2], Y2 = g[3], Dashed = c == Confidence.Open,
+                });
+            }
+            // the 45-degree entry onto the bus
+            d.Items.Add(new DrawItem
+            {
+                Kind = DrawKind.Line, Role = DrawRole.Wire, Confidence = c, Owner = owner,
+                X1 = a.X, Y1 = a.Y, X2 = e.X, Y2 = e.Y, Dashed = c == Confidence.Open,
+            });
+            DrawItem t = Text(d, DrawRole.SignalName, c, owner, tx, ty, net.Name, SignalFont, TextAnchor.Start);
+            SetName(t, net, d.NameStyle);
+            return true;
+        }
+
+        /// <summary>
+        /// Joins a bus port of a block instance to the bus on this level that carries every
+        /// signal the port is connected to: a bus-thick line from the port end to the nearest
+        /// free entry, the 45-degree piece onto the bus, and the port's connection text
+        /// (/BD0 .. /BD15, 16) at the entry. Tries the three nearest entries.
+        /// </summary>
+        /// <param name="d">
+        /// The drawing.
+        /// </param>
+        /// <param name="router">
+        /// The router.
+        /// </param>
+        /// <param name="busNumber">
+        /// The bus's own number on the router.
+        /// </param>
+        /// <param name="bus">
+        /// The bus.
+        /// </param>
+        /// <param name="instance">
+        /// The instance's name.
+        /// </param>
+        /// <param name="pp">
+        /// The port pin, placed on the sheet.
+        /// </param>
+        /// <param name="slots">
+        /// The bus's entries; each one tried is marked taken on that side.
+        /// </param>
+        /// <param name="segments">
+        /// Scratch list for the route.
+        /// </param>
+        /// <returns>
+        /// True when the port joined the bus.
+        /// </returns>
+        private static bool JoinBusPort(SchematicDrawing d, WireRouter router, int busNumber, BusLine bus, string instance, PortPlan pp,
+            List<BusSlot> slots, List<double[]> segments)
+        {
+            int outward = pp.Side == PortSide.Left ? -1 : pp.Side == PortSide.Right ? 1 : pp.Side == PortSide.Top ? -2 : 2;
+            double w = TextWidth(pp.Connected, "", SignalFont);
+            if (!JoinEntry(router, busNumber, pp.EndX, pp.EndY, outward, w, slots, segments, out DrawPoint a, out DrawPoint e, out double tx, out double ty))
+                return false;
+            string owner = "bus:" + bus.Name;
+            for (int i = 0; i < segments.Count; i++)
+            {
+                double[] g = segments[i];
+                d.Items.Add(new DrawItem
+                {
+                    Kind = DrawKind.Line, Role = DrawRole.Bus, Confidence = Confidence.Read, Owner = owner,
+                    X1 = g[0], Y1 = g[1], X2 = g[2], Y2 = g[3],
+                });
+            }
+            // the 45-degree entry onto the bus
+            d.Items.Add(new DrawItem
+            {
+                Kind = DrawKind.Line, Role = DrawRole.Bus, Confidence = Confidence.Read, Owner = owner,
+                X1 = a.X, Y1 = a.Y, X2 = e.X, Y2 = e.Y,
+            });
+            Text(d, DrawRole.SignalName, Confidence.Read, "port:" + instance + ":" + pp.Port.Name, tx, ty, pp.Connected, SignalFont, TextAnchor.Start);
+            d.BusPorts[instance + ":" + pp.Port.Name] = bus.Name;
+            return true;
+        }
+
+        /// <summary>
+        /// Finds the nearest free entry of a bus that a route from a pin end reaches, and lays
+        /// that route. Tries the three nearest entries; each one tried is marked taken.
+        /// </summary>
+        /// <param name="router">
+        /// The router.
+        /// </param>
+        /// <param name="number">
+        /// The number the route is laid under on the router.
+        /// </param>
+        /// <param name="px">
+        /// The pin end, X.
+        /// </param>
+        /// <param name="py">
+        /// The pin end, Y.
+        /// </param>
+        /// <param name="outward">
+        /// The direction the route leaves the pin end: +1 right, -1 left, +2 down, -2 up.
+        /// </param>
+        /// <param name="w">
+        /// The width of the text written at the entry.
+        /// </param>
+        /// <param name="slots">
+        /// The bus's entries.
+        /// </param>
+        /// <param name="segments">
+        /// Filled with the route.
+        /// </param>
+        /// <param name="a">
+        /// Where the route ends, one step beside the bus.
+        /// </param>
+        /// <param name="e">
+        /// The point on the bus the 45-degree piece reaches.
+        /// </param>
+        /// <param name="tx">
+        /// The text's left edge.
+        /// </param>
+        /// <param name="ty">
+        /// The text's baseline.
+        /// </param>
+        /// <returns>
+        /// True when an entry was reached.
+        /// </returns>
+        private static bool JoinEntry(WireRouter router, int number, double px, double py, int outward, double w, List<BusSlot> slots,
+            List<double[]> segments, out DrawPoint a, out DrawPoint e, out double tx, out double ty)
+        {
             double s = WireRouter.Step;
-            double w = NameWidth(net, d.NameStyle);
+            a = new DrawPoint(px, py);
+            e = a;
+            tx = 0;
+            ty = 0;
             for (int attempt = 0; attempt < 3; attempt++)
             {
                 int best = -1, bestSide = 0;
@@ -381,7 +534,7 @@ namespace RetroSchematic.Render
                 for (int i = 0; i < slots.Count; i++)
                 {
                     BusSlot slot = slots[i];
-                    int side = slot.Upright ? (p.X < slot.X ? -1 : 1) : (p.Y < slot.Y ? -1 : 1);
+                    int side = slot.Upright ? (px < slot.X ? -1 : 1) : (py < slot.Y ? -1 : 1);
                     if (side < 0 ? slot.TakenBefore : slot.TakenAfter)
                         continue;
                     double ax = slot.Upright ? slot.X + (side * s) : slot.X - s;
@@ -396,7 +549,7 @@ namespace RetroSchematic.Render
                             slot.TakenAfter = true;
                         continue;
                     }
-                    double cost = Math.Abs(p.X - ax) + Math.Abs(p.Y - ay);
+                    double cost = Math.Abs(px - ax) + Math.Abs(py - ay);
                     if (cost < bestCost)
                     {
                         bestCost = cost;
@@ -406,38 +559,20 @@ namespace RetroSchematic.Render
                 }
                 if (best < 0)
                     return false;
-                BusSlot e = slots[best];
+                BusSlot entry = slots[best];
                 // taken whether or not the route works: a failed entry is not tried again
                 if (bestSide < 0)
-                    e.TakenBefore = true;
+                    entry.TakenBefore = true;
                 else
-                    e.TakenAfter = true;
-                DrawPoint a = e.Upright ? new DrawPoint(e.X + (bestSide * s), e.Y - s) : new DrawPoint(e.X - s, e.Y + (bestSide * s));
+                    entry.TakenAfter = true;
+                a = entry.Upright ? new DrawPoint(entry.X + (bestSide * s), entry.Y - s) : new DrawPoint(entry.X - s, entry.Y + (bestSide * s));
                 // the name's room (with a little margin) is closed to every wire
-                NameAt(e.Upright, bestSide, a.X, a.Y, w, out double tx, out double ty);
+                NameAt(entry.Upright, bestSide, a.X, a.Y, w, out tx, out ty);
                 router.Block(tx - 3, ty - SignalFont - 2, tx + w + 3, ty + (0.3 * SignalFont) + 2);
-                router.Block(e.X, e.Y, e.X, e.Y);
-                if (!router.RouteTo(number, new DrawPoint(p.X, p.Y), p.Side, a, 420, segments))
+                router.Block(entry.X, entry.Y, entry.X, entry.Y);
+                if (!router.RouteTo(number, new DrawPoint(px, py), outward, a, 420, segments))
                     continue;
-                string owner = "net:" + NetKey(net);
-                Confidence c = PinConfidence(net, p.At);
-                for (int i = 0; i < segments.Count; i++)
-                {
-                    double[] g = segments[i];
-                    d.Items.Add(new DrawItem
-                    {
-                        Kind = DrawKind.Line, Role = DrawRole.Wire, Confidence = c, Owner = owner,
-                        X1 = g[0], Y1 = g[1], X2 = g[2], Y2 = g[3], Dashed = c == Confidence.Open,
-                    });
-                }
-                // the 45-degree entry onto the bus
-                d.Items.Add(new DrawItem
-                {
-                    Kind = DrawKind.Line, Role = DrawRole.Wire, Confidence = c, Owner = owner,
-                    X1 = a.X, Y1 = a.Y, X2 = e.X, Y2 = e.Y, Dashed = c == Confidence.Open,
-                });
-                DrawItem t = Text(d, DrawRole.SignalName, c, owner, tx, ty, net.Name, SignalFont, TextAnchor.Start);
-                SetName(t, net, d.NameStyle);
+                e = new DrawPoint(entry.X, entry.Y);
                 return true;
             }
             return false;
