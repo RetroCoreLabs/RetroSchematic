@@ -144,6 +144,45 @@ the next wire end joins the same signal. Each accept and each connection is one 
 analyser reads about half the position codes and does not read pin numbers, so wires are always
 connected this way, by a person (or by an agent through the MCP tools below).
 
+## Cards with pages
+
+A card with pages (format version 3, `docs/FORMAT.md`) keeps every schematic page of the card in
+one file. Only the top level has pages; inside a block the drawing is one page.
+
+- **Page tabs** above the drawing: a **Card** tab first (the card overview), then one tab per
+  drawn page with its id and title. A click draws that page. The tabs are hidden on the
+  Original view and the PCB photos.
+- **Card overview** (View > Card overview, F4, or the Card tab): the card's title and board,
+  each page with its title, sheet number, chips and parts and the original page it was read
+  from (a click draws it; a split page lists its drawn pages under it), and the board photos.
+- **Page Down / Page Up** (also View > Next page and Previous page) step to the next or
+  previous drawn page, and stop at the first and last; from the overview they go to the
+  drawing. A page change is a step for Back and Forward, and the view fits the new page.
+- **Off-page markers**: a signal that goes on to another page has, after its name label, a
+  small box naming those pages (`p. 2, 3`). A click on it goes to the next of them and picks and
+  traces the signal there. A connector box is drawn on every page its pins' signals reach, each
+  time with that page's pins only.
+- **The Original view follows the page**: it shows the original page the drawn page was read
+  from, unless **Pick by hand** is ticked above it.
+- **View > Split crowded pages automatically**: off, one drawn page per original page; on, a
+  page with more than 16 chips is drawn as several pages (`1.1`, `1.2`, ...), grouped by the
+  signals they share, never more than 16 chips on one (a register group the split keeps whole
+  can be more, and is named in the `pages` report). The setting is saved with the card (undo
+  works); the signals never change.
+- **File menu, in edit mode**: **Convert to a card with pages** (a sheet without pages becomes
+  page 1 with every part; nothing connected changes), **Add a page...** (an empty page at the
+  end; chips placed while it is shown go on it), **Put the picked part on page...** (asks the
+  page's id). Each is one undo step; save to keep it.
+
+The MCP tools for pages: `convert_to_pages`, `list_pages`, `add_page`, `set_page_info`,
+`set_part_page`, `set_page` (the page the other tools work on), `get_page` (a drawn page's
+parts, connector boxes and the signals that cross to other pages), `set_page_layout`
+(`as-original` or `split`) and `page_stats`. On the command line, `retroschematic to-pages
+<sheet> [out]` turns a version 1 or 2 file into version 3 with one page, and `retroschematic
+pages <sheet> [--limit n]` lists the drawn pages and measures both layouts (chips, parts, wire
+length, crossings, labels and off-page markers per page) with the split at n chips (16 when
+not given).
+
 ## The board
 
 With nothing picked, Details shows the **Board** card: title, machine, card and part numbers, print and ECO

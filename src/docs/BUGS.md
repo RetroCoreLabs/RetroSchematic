@@ -386,3 +386,19 @@ section when it had no wires and no buses left, so the block places in it were l
 **Fix.** The plane multiplies the stored place by `SheetLayout.UnitsPerMm` (6), and the test now
 expects 600 mm at 3600 drawing units. Both deletes now drop the section only when nothing at all
 is left in it (wires, buses, block places, label places: `SheetEditor.TidyLayout`).
+
+## B18 - a split page draws a bus on the card page's stored path, which may not fit (opened 2026-11-29)
+
+**What happens.** A bus in `layout.buses` has one stored path for its card page. In split mode
+each drawn page holds only part of the card page, laid out afresh, so the stored path can run
+through a chip or a label there. The layout then routes the bus afresh between the path's two
+ends, and when that also fails the bus is not drawn on that page and its member pins keep their
+labels (the drawing's `BusProblems` says so). Measured on 2A50 split at 16: BD_1 is not drawn
+on page 1.1 (the path runs through something at (1680, 408)) nor on page 1.3 (the path is off the
+grid there); on page 1.2 it is routed afresh. The test
+`PageOpenItemsTests.ABus_IsDrawnOnlyOnAPageWithAMemberOnIt` accepts a bus that is not drawn
+only when `BusProblems` names it.
+
+**What a fix needs.** A bus path for each drawn page, or a fresh route of a split page's buses
+from where its members' pins are on that page (not from the card page's two path ends). Which of
+the two is wanted is the owner's call.

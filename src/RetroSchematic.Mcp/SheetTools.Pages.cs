@@ -62,6 +62,9 @@ namespace RetroSchematic.Mcp
             for (int i = 0; i < set.Pages.Count; i++)
                 sb.Append(' ').Append(set.Pages[i].Id);
             sb.Append('\n');
+            // what the split could not keep to its chip limit
+            for (int i = 0; i < set.Notes.Count; i++)
+                sb.Append("Note: ").Append(set.Notes[i]).Append('\n');
             return sb.ToString();
         }
 

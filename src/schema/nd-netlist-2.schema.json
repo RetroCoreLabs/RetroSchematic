@@ -137,8 +137,8 @@
         "properties": {
           "ref": {
             "type": "string",
-            "description": "The connector as pin references name it: P or F (connector not known yet), or P.A, F.B ... with the connector letter.",
-            "pattern": "^[PF](\\.[A-Za-z0-9]+)?$"
+            "description": "The connector as pin references name it: P or F (connector not known yet), or P.A, F.B ... with the connector letter; J.x for a socket or header on the board at board position x (J.18A).",
+            "pattern": "^([PF](\\.[A-Za-z0-9]+)?|J\\.[A-Za-z0-9]+)$"
           },
           "catalog": {
             "type": "string"

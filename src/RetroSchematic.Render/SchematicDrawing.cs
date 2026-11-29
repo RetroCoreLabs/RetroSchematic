@@ -624,6 +624,13 @@ namespace RetroSchematic.Render
         public Dictionary<string, List<string>> OffPage { get; } = new(StringComparer.Ordinal);
 
         /// <summary>
+        /// For each signal with an off-page marker on this page: how far the marker reaches past
+        /// the end of the signal's name (the gap and the box). The layout keeps that room free
+        /// beside every label of the signal, as it keeps the label's own room.
+        /// </summary>
+        internal Dictionary<Net, double> MarkerRooms { get; } = new(ReferenceEqualityComparer.Instance);
+
+        /// <summary>
         /// The owner ("part:11D", "gate:11D/1", "net:BD0", "pin:11D.3") of what lies under a point,
         /// or an empty string. The smaller, deliberate target wins: a pin dot, then a signal name
         /// or part label, then a gate, then a wire, then the rest of the part frame. A wire that

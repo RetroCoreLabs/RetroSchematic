@@ -67,6 +67,9 @@ namespace RetroSchematic.Render
         private readonly Dictionary<string, int> _connectorPage = new(StringComparer.Ordinal);
         private readonly Dictionary<string, int> _instancePage = new(StringComparer.Ordinal);
 
+        // each connector pin on a signal (P.12): the drawn pages its box is drawn on with it
+        private readonly Dictionary<string, List<int>> _connectorPinPages = new(StringComparer.Ordinal);
+
         /// <summary>
         /// A card page with more chips than this (passive parts not counted) is split when the
         /// page layout is "split automatically". The limit is a choice, not read from anything:
@@ -88,6 +91,12 @@ namespace RetroSchematic.Render
         /// The drawn pages, in order.
         /// </summary>
         public List<DrawnPage> Pages { get; } = new();
+
+        /// <summary>
+        /// What the split could not do as asked, one sentence each: a group it keeps together
+        /// that has more chips than the limit. Empty when every drawn page keeps the limit.
+        /// </summary>
+        public List<string> Notes { get; } = new();
 
         /// <summary>
         /// The layout used.
@@ -142,7 +151,7 @@ namespace RetroSchematic.Render
                         if (partPages[netlist.Parts[i].Ref] == page.Id)
                             parts.Add(netlist.Parts[i]);
                     }
-                    List<List<Part>> groups = mode == PageLayoutMode.Split ? Split(netlist, parts, chipLimit) : new List<List<Part>> { parts };
+                    List<List<Part>> groups = mode == PageLayoutMode.Split ? Split(netlist, parts, chipLimit, set.Notes) : new List<List<Part>> { parts };
                     for (int g = 0; g < groups.Count; g++)
                     {
                         string id = groups.Count == 1 ? page.Id : page.Id + "." + (g + 1).ToString(CultureInfo.InvariantCulture);
@@ -155,8 +164,9 @@ namespace RetroSchematic.Render
                     }
                 }
             }
-            set.PlaceConnectors();
+            // instances first: a connector pin goes on the pages of the instances on its signal too
             set.PlaceInstances();
+            set.PlaceConnectors();
             return set;
         }
 
@@ -172,7 +182,10 @@ namespace RetroSchematic.Render
         public int PageOfPart(string reference) => _partPage.TryGetValue(reference, out int p) ? p : -1;
 
         /// <summary>
-        /// The drawn page a connector box is on, or -1.
+        /// The home page of a connector box, or -1: the drawn page of its card page that shares
+        /// the most signals with its pins. The box is drawn on every page that one of its pins'
+        /// signals reaches (<see cref="DrawnPage.Connectors"/>), each time with those pins only;
+        /// a pin whose signal reaches no drawn part or instance is drawn on the home page.
         /// </summary>
         /// <param name="reference">
         /// The connector (P, F, P.A ...).
@@ -209,7 +222,31 @@ namespace RetroSchematic.Render
                 return -1;
             string r = at.Substring(0, dot);
             int p = PageOfPart(r);
-            return p >= 0 ? p : PageOfConnector(r);
+            if (p >= 0)
+                return p;
+            if (_connectorPinPages.TryGetValue(at, out List<int>? on))
+                return on[0];
+            return PageOfConnector(r);
+        }
+
+        /// <summary>
+        /// True when a pin is drawn on a drawn page: a part's pin on its part's page, a connector
+        /// pin on each page its box shows it (see <see cref="PageOfConnector"/>).
+        /// </summary>
+        /// <param name="at">
+        /// The pin, such as 11D.3 or P.81.
+        /// </param>
+        /// <param name="page">
+        /// The drawn page's place in <see cref="Pages"/>.
+        /// </param>
+        /// <returns>
+        /// True when the pin is drawn there.
+        /// </returns>
+        public bool IsPinOn(string at, int page)
+        {
+            if (_connectorPinPages.TryGetValue(at, out List<int>? on))
+                return on.Contains(page);
+            return PageOfPin(at) == page;
         }
 
         /// <summary>
@@ -226,6 +263,12 @@ namespace RetroSchematic.Render
             bool[] on = new bool[Pages.Count];
             for (int j = 0; j < net.Pins.Count; j++)
             {
+                if (_connectorPinPages.TryGetValue(net.Pins[j].At, out List<int>? pinPages))
+                {
+                    for (int k = 0; k < pinPages.Count; k++)
+                        on[pinPages[k]] = true;
+                    continue;
+                }
                 int p = PageOfPin(net.Pins[j].At);
                 if (p >= 0)
                     on[p] = true;
@@ -350,7 +393,53 @@ namespace RetroSchematic.Render
                 if (best < 0)
                     best = 0;
                 _connectorPage[kv.Key] = best;
-                Pages[best].Connectors.Add(kv.Key);
+            }
+
+            // each connector pin goes on every drawn page its signal reaches through a part or an
+            // instance, so a card whose backplane pins serve several pages has a box on each,
+            // with that page's pins; a pin whose signal reaches none of them stays at home
+            bool[] on = new bool[Pages.Count];
+            for (int i = 0; i < Netlist.Nets.Count; i++)
+            {
+                Net net = Netlist.Nets[i];
+                Array.Clear(on);
+                bool any = false;
+                for (int j = 0; j < net.Pins.Count; j++)
+                {
+                    int p = PageOfPart(net.Pins[j].PartRef);
+                    if (p >= 0)
+                        any = on[p] = true;
+                }
+                for (int k = 0; Netlist.Instances != null && k < Netlist.Instances.Count; k++)
+                {
+                    BlockInstance inst = Netlist.Instances[k];
+                    for (int c = 0; inst.Connections != null && c < inst.Connections.Count; c++)
+                    {
+                        for (int n = 0; n < inst.Connections[c].Nets.Count; n++)
+                        {
+                            SignalRef r = inst.Connections[c].Nets[n];
+                            if (r.Net == net.Name && (r.Active == null || r.Active == net.Active))
+                                any = on[PageOfInstance(inst.Name)] = true;
+                        }
+                    }
+                }
+                for (int j = 0; j < net.Pins.Count; j++)
+                {
+                    string r = net.Pins[j].PartRef;
+                    if (!ConnectorPins.IsConnector(r))
+                        continue;
+                    List<int> pages = new();
+                    for (int p = 0; any && p < on.Length; p++)
+                    {
+                        if (on[p])
+                            pages.Add(p);
+                    }
+                    if (pages.Count == 0)
+                        pages.Add(_connectorPage[r]);
+                    _connectorPinPages[net.Pins[j].At] = pages;
+                    for (int p = 0; p < pages.Count; p++)
+                        Pages[pages[p]].Connectors.Add(r);
+                }
             }
         }
 
@@ -393,7 +482,30 @@ namespace RetroSchematic.Render
         /// <returns>
         /// One list of parts per drawn page.
         /// </returns>
-        public static List<List<Part>> Split(Netlist netlist, List<Part> parts, int chipLimit)
+        public static List<List<Part>> Split(Netlist netlist, List<Part> parts, int chipLimit) => Split(netlist, parts, chipLimit, null);
+
+        /// <summary>
+        /// Splits the parts of one crowded card page into groups for drawn pages, as
+        /// <see cref="Split(Netlist, List{Part}, int)"/> does, and says what could not keep the
+        /// limit.
+        /// </summary>
+        /// <param name="netlist">
+        /// The card.
+        /// </param>
+        /// <param name="parts">
+        /// The parts of the card page, in file order.
+        /// </param>
+        /// <param name="chipLimit">
+        /// A page with more chips than this is split.
+        /// </param>
+        /// <param name="notes">
+        /// Gets one sentence for every group kept together that has more chips than the limit;
+        /// null to leave them out.
+        /// </param>
+        /// <returns>
+        /// One list of parts per drawn page.
+        /// </returns>
+        public static List<List<Part>> Split(Netlist netlist, List<Part> parts, int chipLimit, List<string>? notes)
         {
             int n = parts.Count;
             int chips = 0;
@@ -467,9 +579,31 @@ namespace RetroSchematic.Render
                 groups[g].Add(i);
             }
 
+            // a unit the split keeps whole that is over the limit by itself: said, not hidden
+            for (int g = 0; notes != null && g < groups.Count; g++)
+            {
+                int size = ChipCount(parts, groups[g]);
+                if (size <= chipLimit)
+                    continue;
+                System.Text.StringBuilder refs = new();
+                for (int i = 0; i < groups[g].Count; i++)
+                {
+                    if (PassiveParts.IsPassive(parts[groups[g][i]].Type))
+                        continue;
+                    if (refs.Length > 0)
+                        refs.Append(", ");
+                    refs.Append(parts[groups[g][i]].Ref);
+                }
+                notes.Add(size.ToString(CultureInfo.InvariantCulture) + " chips are kept together on one page (" + refs
+                    + ": a register group, chips of one type sharing two or more signals), more than the limit of "
+                    + chipLimit.ToString(CultureInfo.InvariantCulture));
+            }
+
             // 3
             int pages = (chips + chipLimit - 1) / chipLimit;
-            int cap = ((chips + pages - 1) / pages) + Math.Max(1, ((chips + pages - 1) / pages) / 4);
+            int share = (chips + pages - 1) / pages;
+            // a page takes up to a quarter more than an even share, but never more than the limit
+            int cap = Math.Min(chipLimit, share + Math.Max(1, share / 4));
 
             // two sets for Weight, kept and cleared for each pair instead of made anew
             HashSet<int> inA = new();
@@ -502,24 +636,15 @@ namespace RetroSchematic.Render
                 groups[bestA].AddRange(groups[bestB]);
                 groups.RemoveAt(bestB);
             }
-            // then the smallest groups together until there are no more groups than pages
-            while (groups.Count > pages)
+            // then the smallest groups together, never past the limit, until there are no more
+            // groups than pages; when no two groups fit together any more, the card gets more
+            // pages than first worked out
+            while (groups.Count > pages && JoinSmallest(parts, groups, netsOf, inA, both, chipLimit, int.MaxValue))
             {
-                groups.Sort((x, y) => ChipCount(parts, x).CompareTo(ChipCount(parts, y)));
-                // the smallest group joins the group it shares the most signals with; on a tie (or
-                // none shared) the next smallest
-                int best = 1, bestW = -1;
-                for (int b = 1; b < groups.Count; b++)
-                {
-                    int w = Weight(netsOf, groups[0], groups[b], inA, both);
-                    if (w > bestW)
-                    {
-                        best = b;
-                        bestW = w;
-                    }
-                }
-                groups[best].AddRange(groups[0]);
-                groups.RemoveAt(0);
+            }
+            // and no page is left with one chip when that chip fits on another page
+            while (JoinSmallest(parts, groups, netsOf, inA, both, chipLimit, 1))
+            {
             }
             for (int g = 0; g < groups.Count; g++)
                 groups[g].Sort();
@@ -533,6 +658,57 @@ namespace RetroSchematic.Render
                 result.Add(list);
             }
             return result;
+        }
+
+        // joins the smallest group that has at most "most" chips and fits with another group
+        // within the limit to the group it shares the most signals with (on a tie the smaller
+        // one, then the first); false when no such pair is left
+        private static bool JoinSmallest(List<Part> parts, List<List<int>> groups, List<int>[] netsOf, HashSet<int> inA, HashSet<int> both, int chipLimit, int most)
+        {
+            if (groups.Count < 2)
+                return false;
+            groups.Sort(BySize(parts));
+            for (int a = 0; a < groups.Count; a++)
+            {
+                int sa = ChipCount(parts, groups[a]);
+                if (sa > most)
+                    return false;
+                int best = -1, bestW = -1;
+                for (int b = 0; b < groups.Count; b++)
+                {
+                    if (b == a || sa + ChipCount(parts, groups[b]) > chipLimit)
+                        continue;
+                    int w = Weight(netsOf, groups[a], groups[b], inA, both);
+                    if (w > bestW)
+                    {
+                        best = b;
+                        bestW = w;
+                    }
+                }
+                if (best < 0)
+                    continue;
+                groups[best].AddRange(groups[a]);
+                groups.RemoveAt(a);
+                return true;
+            }
+            return false;
+        }
+
+        // orders groups by chip count, smallest first; a stable tie by first part keeps the
+        // result the same from run to run
+        private static Comparison<List<int>> BySize(List<Part> parts)
+            => (x, y) =>
+            {
+                int c = ChipCount(parts, x).CompareTo(ChipCount(parts, y));
+                return c != 0 ? c : Smallest(x).CompareTo(Smallest(y));
+            };
+
+        private static int Smallest(List<int> group)
+        {
+            int m = int.MaxValue;
+            for (int i = 0; i < group.Count; i++)
+                m = Math.Min(m, group[i]);
+            return m;
         }
 
         private static int ChipCount(List<Part> parts, List<int> group)

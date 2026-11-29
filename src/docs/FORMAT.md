@@ -730,11 +730,21 @@ card's `pageLayout`:
   chip is a unit; a passive part joins the chip it serves, else the first chip it shares a
   signal with; chips of one type that share two or more signals (a register group: common
   clock and clear, common selects) are one unit; the number of pages is the chip count divided
-  by 16, rounded up, and a page may take a quarter more than an even share; the two units that
-  share the most signals are joined over and over while the result fits; then the smallest
-  groups are joined until there are no more groups than pages. Supply lines do not count as
-  shared signals. A connector box goes on the drawn page that shares the most signals with it.
+  by 16, rounded up, and a page may take a quarter more than an even share but never more than
+  16; the two units that share the most signals are joined over and over while the result fits;
+  then the smallest groups are joined, again never past 16, until there are no more groups than
+  pages (when no two fit together any more, the card gets more pages); last, a page with one
+  chip joins another page that still has room for it. A unit that is over 16 by itself (a
+  register group the split keeps whole) stays on one page and is named in a note. Supply lines
+  do not count as shared signals.
   The file never changes.
+- **connector boxes on pages** (both layouts): a connector box is drawn on every drawn page
+  that one of its pins' signals reaches through a part or an instance there, and each box shows
+  only the pins whose signals reach that page. A pin whose signal reaches no part or instance is
+  drawn on the box's home page: the drawn page of its card page (the `connectors` entry's
+  `page`, else the first) that shares the most signals with it.
+- **buses on pages**: a bus in `layout.buses` belongs to its card page, and is drawn on a drawn
+  page of that card page only when one of its member signals has a pin drawn there.
 
 **Off-page markers.** On a drawn page only that page's parts, connector boxes and instances are
 drawn. A signal with a pin on another page is never wired on this page; each of its pins here

@@ -35,10 +35,6 @@ Steps, smallest useful first:
   its partner is not done.
 - Hand moving: a kept wire's side branch that joins a stretched end piece is not taken along
   (docs/BUGS.md B16).
-- A chip moved on the plane takes 0.56-0.60 s on 3207 (measured 2026-11-29; on the block's own
-  page 0.22-0.29 s). 0.43-0.45 s of it is drawing the whole plane again (every block laid out and
-  every wire between the frames routed afresh). Drawing again only the block that changed, and
-  keeping the others, would remove most of it. Not done.
 - Ports: a port pin can be dragged on an instance box (on the level above the block). A block's
   own page draws no block edge with port pins (its port signals are drawn as ordinary labels),
   so there is nothing to drag there. On the plane the port rows follow a fixed rule (inputs
@@ -57,22 +53,9 @@ Steps, smallest useful first:
 
 ## Cards with pages: open items
 
-The format (version 3), the window, the command line and the MCP tools are built. Left:
-
-- A connector box sits on one page only. A card whose backplane pins are drawn on several
-  pages needs a connector box per page (each showing its own pins).
-- In split mode the stored wire paths and buses belong to the card page, so every drawn part of
-  a split page gets them. Seen on 2A50 split at 16: page 1.2 draws the BD_0 and BD_1 buses as
-  empty bars that nothing on that page connects to. A bus should only be drawn on a drawn page
-  that has members on it.
-- The split's chip limit is not kept when a group the splitter will not break (passives,
-  register groups) is bigger: 2A50 at limit 20 gives a 27-chip page. At limit 12 it leaves a
-  page with one chip.
-- The off-page marker can overlap the room the router keeps for a label.
-- Fit to window on a page leaves out the drawing's title, so a long title runs off the right.
-- The schema file (schema/nd-netlist-3.schema.json) is not checked by a test.
-- The Desktop README does not describe pages yet (page tabs, F4 overview, Page Up/Down, the
-  three File menu items, the split switch, the new MCP tools, the CLI to-pages/pages commands).
+- On a split page a bus keeps the path stored for the whole card page, which may not fit the
+  smaller drawing: on 2A50 split at 16, BD_1 is not drawn on pages 1.1 and 1.3 (no free path;
+  docs/BUGS.md B18). A path per drawn page, or routing a split page's buses afresh, is not done.
 
 ## Assisted reading: open items
 
@@ -297,8 +280,6 @@ Blocks follow FORMAT.md, "Format version 2". Buses follow FORMAT.md, `layout.bus
   pins that are now on two levels); the wire is routed again.
 - The trace lights the ports a signal goes through and the Details panel lists every level it
   reaches; the drawing of the other levels is lit only when that level is opened.
-- No test checks the written files against the JSON schemas; the blocks demo and 2A50 were
-  checked by hand (no problems).
 - Verilog export of blocks (one module per block) belongs with section 5.
 
 ## 8. Connectors and signal facts - what is still open

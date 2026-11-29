@@ -154,6 +154,11 @@ namespace RetroSchematic.Render
         /// </summary>
         public const double SignalFont = 9;
 
+        /// <summary>
+        /// Font size of the sheet's title line.
+        /// </summary>
+        public const double TitleFont = 16;
+
         private const double PinFont = 7;
         private const double LabelFont = 10;
         private const double GateWidth = 36;
@@ -223,9 +228,9 @@ namespace RetroSchematic.Render
                 Net net = netlist.Nets[i];
                 for (int j = 0; j < net.Pins.Count; j++)
                 {
-                    // a connector box drawn on another page is not on this one
+                    // a connector pin drawn on other pages only (each page's box has its own pins)
                     string owner = net.Pins[j].At.Substring(0, Math.Max(0, net.Pins[j].At.LastIndexOf('.')));
-                    if (paged && ConnectorPins.IsConnector(owner) && !pages!.Pages[pageNo].Connectors.Contains(owner))
+                    if (paged && ConnectorPins.IsConnector(owner) && !pages!.IsPinOn(net.Pins[j].At, pageNo))
                         continue;
                     netByPin[net.Pins[j].At] = net;
                     pinRef[net.Pins[j].At] = net.Pins[j];
@@ -268,16 +273,17 @@ namespace RetroSchematic.Render
                 right = Math.Max(right, connectors[i].X + connectors[i].Width);
                 bottom = Math.Max(bottom, connectors[i].Y + connectors[i].Height + 12);
             }
+            string title = netlist.Sheet.Id + "  " + netlist.Sheet.Title;
+            if (paged)
+                title += "  - page " + pages!.Pages[pageNo].Id + ": " + pages.Pages[pageNo].Title;
+            title += "  (" + (style == SymbolStyle.NorskData ? "ND symbols" : "modern symbols") + ")";
+            // the sheet is at least as wide as its title, so Fit to window and the SVG show all of it
+            right = Math.Max(right, Margin + TextWidth(title, "", TitleFont));
             SchematicDrawing d = new(Snap(right + Margin), Snap(bottom + Margin));
             d.NameStyle = options.NameStyle;
             d.LineScale = options.LineScale;
             d.ShiftX = shift;
-            string title = netlist.Sheet.Id + "  " + netlist.Sheet.Title;
-            if (paged)
-                title += "  - page " + pages!.Pages[pageNo].Id + ": " + pages.Pages[pageNo].Title;
-            Text(d, DrawRole.Title, Confidence.Read, "", Margin, 24,
-                title + "  (" + (style == SymbolStyle.NorskData ? "ND symbols" : "modern symbols") + ")",
-                16, TextAnchor.Start);
+            Text(d, DrawRole.Title, Confidence.Read, "", Margin, 24, title, TitleFont, TextAnchor.Start);
 
             // 3. which signals get a wire
             Dictionary<string, PinPlan> pinPlans = new(StringComparer.Ordinal);
@@ -321,6 +327,10 @@ namespace RetroSchematic.Render
             for (int i = 0; i < connectors.Count; i++)
                 DrawConnector(d, connectors[i], options);
 
+            // on a page: the room of each signal's off-page marker, kept beside its labels
+            if (paged)
+                MeasureMarkers(d, pinPlans, pages!, pageNo);
+
             // 5. route the short signals round everything drawn so far and every label's room;
             // a label placed by hand keeps its place when that place is free
             Dictionary<string, DrawPoint> placedLabels = PlaceLabels(d, netlist, pinPlans);
@@ -344,7 +354,7 @@ namespace RetroSchematic.Render
                 {
                     DrawLabel(d, p, pinRef[p.At].Confidence, placedLabels.TryGetValue(p.At, out DrawPoint start) ? start : new DrawPoint(p.X, p.Y));
                     if (paged && !SupplyNets.IsSupply(p.Net.Name))
-                        DrawOffPage(d, p, pages!, pageNo);
+                        DrawOffPage(d, p, pages!, pageNo, placedLabels.TryGetValue(p.At, out DrawPoint from) ? from : new DrawPoint(p.X, p.Y));
                 }
             }
 
@@ -945,7 +955,7 @@ namespace RetroSchematic.Render
                     ReservePlacedLabel(router, d, p, start, netNumber[p.Net]);
                     continue;
                 }
-                LabelBox(p, d.NameStyle, out double l, out double t, out double r, out double b);
+                LabelBox(d, p, out double l, out double t, out double r, out double b);
                 // a little room round each label, so a wire passing by does not touch the text
                 router.Reserve(Math.Min(l, p.X) - 4, t - 2, Math.Max(r, p.X) + 4, b + 2, netNumber[p.Net]);
             }
@@ -1087,13 +1097,14 @@ namespace RetroSchematic.Render
         }
 
         /// <summary>
-        /// The box a pin's label takes: from the pin end outwards, the diamond and the name.
+        /// The box a pin's label takes: from the pin end outwards, the diamond, the name and, on
+        /// a page, the room of the off-page marker after it.
         /// </summary>
+        /// <param name="d">
+        /// The drawing (how signal names are written, and the marker rooms).
+        /// </param>
         /// <param name="p">
         /// The pin, with a signal.
-        /// </param>
-        /// <param name="style">
-        /// How signal names are written.
         /// </param>
         /// <param name="left">
         /// Left edge.
@@ -1107,8 +1118,8 @@ namespace RetroSchematic.Render
         /// <param name="bottom">
         /// Bottom edge.
         /// </param>
-        private static void LabelBox(PinPlan p, SignalNameStyle style, out double left, out double top, out double right, out double bottom)
-            => LabelBoxAt(p.Net!, p.Side, p.X, p.Y, style, out left, out top, out right, out bottom);
+        private static void LabelBox(SchematicDrawing d, PinPlan p, out double left, out double top, out double right, out double bottom)
+            => LabelBoxAt(d, p.Net!, p.Side, p.X, p.Y, out left, out top, out right, out bottom);
 
         private static void DrawPart(SchematicDrawing d, PartPlan plan, SymbolStyle style, LayoutOptions options)
         {
@@ -1226,7 +1237,15 @@ namespace RetroSchematic.Render
                 Line(d, DrawRole.PinLine, c, owner, p.X, p.Y, start.X, p.Y);
             if (start.Y != p.Y)
                 Line(d, DrawRole.PinLine, c, owner, start.X, p.Y, start.X, start.Y);
-            LabelBoxAt(net, p.Side, start.X, start.Y, d.NameStyle, out double bl, out double bt, out double br, out double bb);
+            LabelBoxAt(d, net, p.Side, start.X, start.Y, out double bl, out double bt, out double br, out double bb);
+            if (d.MarkerRooms.TryGetValue(net, out double marker))
+            {
+                // the spot is the label itself; the marker after it is not part of what is dragged
+                if (p.Side < 0)
+                    bl += marker;
+                else
+                    br -= marker;
+            }
             d.Labels[p.At] = new LabelSpot(NetKey(net), start, new PartFrame(bl, bt, br - bl, bb - bt));
             // the diamond starts a little past the label start, so the pin dot stays clear of it
             double s = p.Side, x = start.X + (p.Side * LabelOffset), y = start.Y, half = Diamond / 2;

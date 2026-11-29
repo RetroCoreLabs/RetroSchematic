@@ -24,6 +24,9 @@ namespace RetroSchematic.Render
         // the card signals the plane joins between its frames, by key (net:KEY owns their wires)
         private readonly Dictionary<string, CardSignal> _planeSignals = new(StringComparer.Ordinal);
 
+        // each block's drawing from the last plane, so a change lays out only its own block
+        private readonly CardPlaneCache _planeCache = new();
+
         // the editor's read-only state from before the whole-card view was turned on
         private bool _readOnlyBefore;
 

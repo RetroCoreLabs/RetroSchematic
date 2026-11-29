@@ -4,6 +4,7 @@
     <GenerateDocumentationFile>false</GenerateDocumentationFile>
   </PropertyGroup>
   <ItemGroup>
+    <PackageReference Include="JsonSchema.Net" Version="7.3.4" />
     <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />
     <PackageReference Include="NUnit" Version="4.3.2" />
     <PackageReference Include="NUnit3TestAdapter" Version="5.0.0" />
@@ -19,6 +20,8 @@
   <ItemGroup>
     <None Include="..\..\sheets\**\*.rsc;..\..\sheets\**\*.rsx;..\..\sheets\**\*.png;..\..\sheets\**\*.jpg" Link="sheets\%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
     <None Include="Data\*.json" CopyToOutputDirectory="PreserveNewest" />
+    <!-- the file format schemas, for the check of every sheet file (SheetSchemaTests) -->
+    <None Include="..\..\schema\*.json" Link="schema\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
     <!-- card 3207's reading files, for the reading check and import (CardReadings) -->
     <None Include="..\..\docs\3207-readings\*.txt" Link="docs\3207-readings\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
     <None Include="..\..\catalog\chips\*.json" Link="catalog\chips\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />

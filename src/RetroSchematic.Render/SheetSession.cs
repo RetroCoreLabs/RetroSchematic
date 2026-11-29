@@ -980,7 +980,7 @@ namespace RetroSchematic.Render
             ResetPlaneLevels();
             if (WholeCard)
             {
-                Drawing = CardPlane.Build(Editor.Root, Style, _options, HiddenBlocks);
+                Drawing = CardPlane.Build(Editor.Root, Style, _options, HiddenBlocks, _planeCache);
                 DrawingChanged?.Invoke(this);
                 return;
             }

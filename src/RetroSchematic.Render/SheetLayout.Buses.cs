@@ -258,7 +258,7 @@ namespace RetroSchematic.Render
                         PinPlan o = kv.Value;
                         if (o.X != first.X || o.Y < first.Y || o.Y > last.Y || o.Net == null || members.Contains(o.At))
                             continue;
-                        LabelBox(o, d.NameStyle, out double l, out _, out double r, out _);
+                        LabelBox(d, o, out double l, out _, out double r, out _);
                         room = Math.Max(room, r - l);
                     }
                     double x = first.X + (side * Math.Max(3 * s, Snap(room + (2 * s))));

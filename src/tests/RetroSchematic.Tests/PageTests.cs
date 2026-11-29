@@ -135,7 +135,9 @@ namespace RetroSchematic.Tests
             Assert.That(p2.Frames.Count, Is.EqualTo(2));
             // every signal of the decoder that also reaches page 1 has a marker on page 2 naming
             // page 1, and the other way round
-            Assert.That(p2.OffPage.Count, Is.EqualTo(22));
+            // (22 before 2026-11-29: the backplane box was drawn on page 1 only, so the decoder's
+            // address lines from P went off page 2; now page 2 has its own P box with those pins)
+            Assert.That(p2.OffPage.Count, Is.EqualTo(16));
             // a dictionary has no index, so foreach walks it
             foreach (KeyValuePair<string, List<string>> kv in p2.OffPage)
             {
@@ -283,7 +285,11 @@ namespace RetroSchematic.Tests
             int markers = 0;
             for (int i = 0; i < split.Count; i++)
                 markers += split[i].OffPageMarkers;
-            Assert.That(markers, Is.EqualTo(213));
+            // 213 before 2026-11-29. Since then the split keeps its limit (pages of 16, 13 and 11
+            // chips instead of 17, 12 and 11), the router keeps each marker's room free, and the
+            // backplane box is drawn on every page with its own pins there, so far fewer pins
+            // need a marker
+            Assert.That(markers, Is.EqualTo(162));
         }
 
         private static string ReplaceFirst(string text, string what, string with)

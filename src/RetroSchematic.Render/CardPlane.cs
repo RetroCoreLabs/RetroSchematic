@@ -216,7 +216,34 @@ namespace RetroSchematic.Render
         /// between frames and <see cref="SchematicDrawing.NameTags"/> the signals with name tags.
         /// </returns>
         public static SchematicDrawing Build(Netlist root, SymbolStyle style, LayoutOptions options, ISet<string>? hidden)
+            => Build(root, style, options, hidden, null);
+
+        /// <summary>
+        /// Draws the whole card on one plane, using again each block drawing kept in
+        /// <paramref name="cache"/> whose block has not changed since; the wires between the
+        /// frames are routed again every time. The result is the same as without a cache.
+        /// </summary>
+        /// <param name="root">
+        /// The whole card.
+        /// </param>
+        /// <param name="style">
+        /// The symbol style.
+        /// </param>
+        /// <param name="options">
+        /// The layout options; the page settings are ignored (each block is drawn whole).
+        /// </param>
+        /// <param name="hidden">
+        /// Names of the blocks folded into a small box, or null to show every block.
+        /// </param>
+        /// <param name="cache">
+        /// The block drawings kept from the last plane, or null to lay out every block.
+        /// </param>
+        /// <returns>
+        /// The drawing, as <see cref="Build(Netlist, SymbolStyle, LayoutOptions, ISet{string})"/> gives it.
+        /// </returns>
+        public static SchematicDrawing Build(Netlist root, SymbolStyle style, LayoutOptions options, ISet<string>? hidden, CardPlaneCache? cache)
         {
+            cache?.BeginPlane();
             List<BlockDefinition> areas = Areas(root);
             Dictionary<string, List<CardPortEnd>> ends = new(StringComparer.Ordinal);
             List<CardSignal> signals = Collect(root, areas, ends);
@@ -236,7 +263,7 @@ namespace RetroSchematic.Render
             double zone = 0;
             for (int i = 0; i < count; i++)
             {
-                SchematicDrawing d = SheetLayout.Build(Hierarchy.ViewOf(root, areas[i]), style, each);
+                SchematicDrawing d = cache != null ? cache.Get(root, areas[i], style, each) : SheetLayout.Build(Hierarchy.ViewOf(root, areas[i]), style, each);
                 if (hidden == null || !hidden.Contains(areas[i].Name))
                     drawings[i] = d;
                 List<CardPortEnd> list = ends[areas[i].Name];

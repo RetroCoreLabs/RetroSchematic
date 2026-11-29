@@ -207,6 +207,11 @@ namespace RetroSchematic.Render
                 Net? n = Editor.FindNetByKey(owner.Substring(4));
                 return n == null || set.PagesOf(n).Contains(_options.Page);
             }
+            // a connector box (and its pins) can be drawn on several pages
+            if (owner.StartsWith("conn:", StringComparison.Ordinal) && set.Pages[_options.Page].Connectors.Contains(owner.Substring(5)))
+                return true;
+            if (owner.StartsWith("pin:", StringComparison.Ordinal) && set.IsPinOn(owner.Substring(4), _options.Page))
+                return true;
             int p = PageOfOwner(owner);
             return p < 0 || p == _options.Page;
         }

@@ -59,7 +59,7 @@ namespace RetroSchematic.Render
         {
             if (p.Side * (ax - p.X) < 0)
                 return "the place is on the chip's side of the pin end";
-            LabelBoxAt(p.Net!, p.Side, ax, ay, d.NameStyle, out double l, out double t, out double r, out double b);
+            LabelBoxAt(d, p.Net!, p.Side, ax, ay, out double l, out double t, out double r, out double b);
             // the joining line: level from the pin end, then upright to the label
             double lx1 = Math.Min(p.X, ax), lx2 = Math.Max(p.X, ax);
             double uy1 = Math.Min(p.Y, ay), uy2 = Math.Max(p.Y, ay);
@@ -111,7 +111,7 @@ namespace RetroSchematic.Render
                     ox = at.X;
                     oy = at.Y;
                 }
-                LabelBoxAt(o.Net, o.Side, ox, oy, d.NameStyle, out double ol, out double ot, out double or, out double ob);
+                LabelBoxAt(d, o.Net, o.Side, ox, oy, out double ol, out double ot, out double or, out double ob);
                 PartFrame room = new(ol, ot, or - ol, ob - ot);
                 if (Hits(room, l, t, r, b, lx1, p.Y, lx2, ax, uy1, uy2))
                     return "the place lies on the label of pin " + o.At;
@@ -134,19 +134,19 @@ namespace RetroSchematic.Render
         // keeps the room of each label placed by hand, and its joining line, free of other wires
         private static void ReservePlacedLabel(WireRouter router, SchematicDrawing d, PinPlan p, DrawPoint at, int net)
         {
-            LabelBoxAt(p.Net!, p.Side, at.X, at.Y, d.NameStyle, out double l, out double t, out double r, out double b);
+            LabelBoxAt(d, p.Net!, p.Side, at.X, at.Y, out double l, out double t, out double r, out double b);
             router.Reserve(Math.Min(l, at.X) - 4, t - 2, Math.Max(r, at.X) + 4, b + 2, net);
             router.Reserve(Math.Min(p.X, at.X) - 1, p.Y - 1, Math.Max(p.X, at.X) + 1, p.Y + 1, net);
             router.Reserve(at.X - 1, Math.Min(p.Y, at.Y) - 1, at.X + 1, Math.Max(p.Y, at.Y) + 1, net);
         }
 
         /// <summary>
-        /// The box a label takes when it starts at a point: from there outwards, the diamond and
-        /// the name.
+        /// The room a label takes when it starts at a point: from there outwards, the diamond,
+        /// the name and, on a page, the off-page marker after it (<see cref="SchematicDrawing.MarkerRooms"/>).
         /// </summary>
-        private static void LabelBoxAt(Net net, double side, double x, double y, SignalNameStyle style, out double left, out double top, out double right, out double bottom)
+        private static void LabelBoxAt(SchematicDrawing d, Net net, double side, double x, double y, out double left, out double top, out double right, out double bottom)
         {
-            double w = LabelWidth(net, style);
+            double w = LabelWidth(net, d.NameStyle) + (d.MarkerRooms.TryGetValue(net, out double marker) ? marker : 0);
             left = side < 0 ? x - w : x;
             right = side < 0 ? x : x + w;
             top = y - SignalFont + 3;

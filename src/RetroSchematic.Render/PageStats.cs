@@ -193,6 +193,10 @@ namespace RetroSchematic.Render
             }
             sb.Append(string.Format(c, "  total: wire {0:0} steps in {1} pieces, {2} crossings, {3} labels, {4} off-page markers, area {5:0} square units\n",
                 length / WireRouter.Step, pieces, crossings, labels, markers, area));
+            // what the split could not keep to its chip limit
+            List<string> notes = PageSet.Of(netlist, mode, chipLimit).Notes;
+            for (int i = 0; i < notes.Count; i++)
+                sb.Append("  note: ").Append(notes[i]).Append('\n');
             return sb.ToString();
         }
     }
