@@ -55,7 +55,19 @@ namespace RetroSchematic.Model
             if (_catalog != null)
             {
                 string file = ChipFile(info);
-                if (File.Exists(file))
+                if (info.DelaysNotOwn)
+                {
+                    // a family part read from another family's file (74LS00 from 7400.json): the
+                    // pins and logic are the same, the delays are not, so none are taken (B25)
+                    c.DelaysNotOwn = "family delays not known: " + p.Type + " has no chip file of its own and "
+                        + info.ReadFrom + ".json holds another family's figures";
+                    if (!_looseNoted.Contains(p.Type))
+                    {
+                        _looseNoted.Add(p.Type);
+                        _notes.Add("Unit delay 1 ns for every output of " + p.Type + ": " + c.DelaysNotOwn + ".");
+                    }
+                }
+                else if (File.Exists(file))
                 {
                     c.Arcs = ChipTimingReader.Read(file);
                     c.ArcPaths = new List<TimingPath>[c.Arcs.Count];

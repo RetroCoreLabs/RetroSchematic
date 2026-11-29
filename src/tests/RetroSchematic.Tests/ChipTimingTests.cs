@@ -106,6 +106,99 @@ namespace RetroSchematic.Tests
         }
 
         [Test]
+        public void AFamilyPart_WithNoFileOfItsOwn_DoesNotTakeThePlainPartsDelays()
+        {
+            // B25: a 74ALS00 has no file and is read from 7400.json (the SN7400's 11/7 ns); those
+            // delays are not the 74ALS00's, so it runs with the unit delay, named as such
+            ChipInfo chip = new ChipCatalog(CatalogFolder).Get("74ALS00")!;
+            Assert.That(chip.ReadFrom, Is.EqualTo("7400"));
+            Assert.That(chip.DelaysNotOwn, Is.True);
+            LogicSim s = new(Nand("74ALS00"), new ChipCatalog(CatalogFolder));
+            s.Set("A", SimValue.High);
+            s.Set("B", SimValue.High);
+            Assert.That(s.RunUntilStable(1_000_000), Is.True);
+            s.Set("A", SimValue.Low);
+            s.RunFor(999);
+            Assert.That(s.Read("Y"), Is.EqualTo(SimValue.Low));
+            s.RunFor(1);
+            Assert.That(s.Read("Y"), Is.EqualTo(SimValue.High));
+            bool named = false;
+            for (int i = 0; i < s.Notes.Count; i++)
+                named |= s.Notes[i].Contains("family delays not known", StringComparison.Ordinal) && s.Notes[i].Contains("74ALS00", StringComparison.Ordinal);
+            Assert.That(named, Is.True, string.Join(Environment.NewLine, s.Notes));
+        }
+
+        [Test]
+        public void AFamilyPart_ReadFromAFileThatNamesIt_KeepsThoseDelays()
+        {
+            // 7411.json was read from the SN74LS11 (its familyUsed), so a 74LS11 has its own delays
+            ChipInfo chip = new ChipCatalog(CatalogFolder).Get("74LS11")!;
+            Assert.That(chip.ReadFrom, Is.EqualTo("7411"));
+            Assert.That(chip.DelaysNotOwn, Is.False);
+            Assert.That(ChipCatalog.NamesPart("{\"sources\":[{\"familyUsed\":\"SN74LS125A\"}]}", "74LS125"), Is.False, "a revision letter is another part");
+            Assert.That(ChipCatalog.NamesPart("{\"sources\":[{\"familyUsed\":\"SN74LS245 (J, N)\"}]}", "74LS245"), Is.True);
+        }
+
+        [Test]
+        public void A74LS00_HasItsOwnFile_WithTheLSFigures()
+        {
+            // 74LS00.json: SN74LS00 tPLH typ 9 ns (TI SDLS025D page 7); before it was read from
+            // 7400.json and ran with the SN7400's 11 ns
+            ChipInfo chip = new ChipCatalog(CatalogFolder).Get("74LS00")!;
+            Assert.That(chip.ReadFrom, Is.Null);
+            LogicSim s = new(Nand("74LS00"), new ChipCatalog(CatalogFolder));
+            s.Set("A", SimValue.High);
+            s.Set("B", SimValue.High);
+            Assert.That(s.RunUntilStable(1_000_000), Is.True);
+            s.Set("A", SimValue.Low);
+            s.RunFor(8_999);
+            Assert.That(s.Read("Y"), Is.EqualTo(SimValue.Low));
+            s.RunFor(1);
+            Assert.That(s.Read("Y"), Is.EqualTo(SimValue.High));
+        }
+
+        [TestCase("FD1797_02", "/RE", "DRQ", OutputEdge.HighToLow, Description = "TDRR: DRQ goes low on reset (FD179X-02 page 19); was PLH")]
+        [TestCase("Z80A_CPU", "PHI", "A0", OutputEdge.DrivenToFloat, Description = "tF(AD) is from the clock (Z80 spec page 9); was from /BUSRQ")]
+        [TestCase("AM29864", "T0", "R0", OutputEdge.LowToHigh, Description = "T to R delay (AMD 1985 page 8-62); was missing")]
+        [TestCase("75176", "D", "B", OutputEdge.LowToHigh, Description = "B is a driver output too (SLLS101I page 6); was A only")]
+        [TestCase("TBP24S41", "/G2", "Q0", OutputEdge.DrivenToFloat, Description = "/G2 disable (TI 1981 page 2-24); was missing")]
+        public void DatasheetFix_IsInTheChipFile(string id, string fromPin, string toPin, OutputEdge edge)
+        {
+            ChipInfo chip = new ChipCatalog(CatalogFolder).Get(id)!;
+            List<TimingArc> arcs = ChipTimingReader.Read(Path.Combine(CatalogFolder, "chips", id + ".json"));
+            List<TimingPath> paths = new();
+            bool found = false;
+            for (int a = 0; a < arcs.Count && !found; a++)
+            {
+                if (arcs[a].Edge != edge || TimingPins.Resolve(arcs[a].From, arcs[a].To, chip.Pins, paths).Length > 0)
+                    continue;
+                for (int k = 0; k < paths.Count && !found; k++)
+                {
+                    if (paths[k].To < 0 || chip.Pins[paths[k].To].Key != toPin || paths[k].From == null)
+                        continue;
+                    for (int f = 0; f < paths[k].From!.Length; f++)
+                        found |= chip.Pins[paths[k].From![f]].Key == fromPin;
+                }
+            }
+            Assert.That(found, Is.True, id + ": no " + edge + " entry from " + fromPin + " to " + toPin);
+        }
+
+        private static Netlist Nand(string type)
+        {
+            Netlist n = new() { Format = "nd-netlist", FormatVersion = 1 };
+            n.Parts.Add(new Part { Ref = "U1", Type = type });
+            string[] nets = { "A:U1.1", "B:U1.2", "Y:U1.3", "VCC:U1.14", "GND:U1.7" };
+            for (int i = 0; i < nets.Length; i++)
+            {
+                int colon = nets[i].IndexOf(':');
+                Net net = new() { Name = nets[i].Substring(0, colon), Active = ActiveLevel.None };
+                net.Pins.Add(new PinReference { At = nets[i].Substring(colon + 1), Confidence = Confidence.Read });
+                n.Nets.Add(net);
+            }
+            return n;
+        }
+
+        [Test]
         public void A74153_DataToY_TakesTheDatasheetsTypicalDelay_NotTheUnitDelay()
         {
             // 74153.json: Data -> Y tPLH typical 12 ns (TI 1976, page 7-167); the entry used to

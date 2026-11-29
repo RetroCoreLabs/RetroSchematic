@@ -164,6 +164,13 @@ Examples:
 | 8097: from A to Y | `A*` | `Y*` |
 | 74221: from Clear to Q-bar | `/*CLR` | `/*Q` |
 
+A family part (74LS00, 74S04, 74F74) with no file of its own is read from the plain file (or the
+74S file) for its pins and logic. Its delays are taken from that file only when one of its
+sources has `familyUsed` naming that very part (`SN74LS11` names 74LS11; `SN74LS125A` does not
+name 74LS125). Otherwise the simulator uses the 1 ns unit delay and says "family delays not known"
+in its notes. A family file is made by copying the plain file and editing id, family, sources,
+electrical, timing, timingLimits, unknown, notes and the page citations from the family's datasheet.
+
 Where the datasheet's words cover pins that a single field cannot (74240: G1 enables only the 1Y
 outputs), the entry is written once per group with the same figures. `ChipTimingTests` checks that
 every entry of every chip used on a card sheet (sheets/**) resolves; entries still in loose words

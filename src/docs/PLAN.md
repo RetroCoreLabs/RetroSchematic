@@ -307,10 +307,11 @@ The engine and its MCP tools are in `Model/Sim/` and docs/MCP-COVERAGE.md. Still
   one broken (their pin names have the same loose words as B23);
 - the 165 timing entries still in loose words, in 26 chip files no card uses (BUGS.md B23), each
   from its datasheet page;
-- a 74LS, 74S or 74F part takes the plain 74 file's delays (BUGS.md B25);
-- the simulator's "why unknown" lists every X input of the chip that drives the line, also those
-  of other gates in the same package (on the demo sheet, NAB_0 names 1A pins 3A, 3B, 4A, 4B,
-  which are not connected);
+- a 74LS51.json (other pins than the 7451, BUGS.md B26) and a 74LS123.json (other pulse-width
+  law, B25), each from its datasheet; until then both run with "family delays not known";
+- the three card chip files whose datasheets could not be fetched (74LS95B, 74461, 74469, B23)
+  read against their pages;
+- which load row a 74S part's delay comes from (15 pF or 50 pF; today the larger typical);
 - memory contents: a PROM's or PAL's fuse map, when one is found, given to the simulator; and a
   RAM's written words held (today every memory data output is X while it drives);
 - a 74123 retrigger lockout (retrigger before 0.22 Cext ns after the first trigger is ignored,

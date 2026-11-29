@@ -1,0 +1,309 @@
+{
+  "catalogFormat": "nd-chip",
+  "catalogFormatVersion": 1,
+  "id": "74LS221",
+  "family": "74LS",
+  "title": "Dual monostable multivibrator (pin compatible with 74123)",
+  "package": "DIP-16",
+  "sources": [
+    {
+      "document": "TI The TTL Data Book 2nd ed. 1976, SN54LS221/SN74LS221 (section 6, Oct 1976)",
+      "url": "https://bitsavers.mirrorservice.org/components/ti/_dataBooks/1976_TI_The_TTL_Data_Book_2ed/06.pdf",
+      "pages": "6-68, 6-69, 6-71, 6-72 (PDF pages 68, 69, 71, 72)",
+      "familyUsed": "SN74LS221"
+    }
+  ],
+  "pins": [
+    {
+      "pin": 16,
+      "name": "VCC",
+      "role": "power",
+      "voltage": "+5 V"
+    },
+    {
+      "pin": 8,
+      "name": "GND",
+      "role": "ground"
+    },
+    {
+      "pin": 1,
+      "name": "1A",
+      "role": "input",
+      "text": "negative-transition trigger input (fires on a falling edge while B is high)"
+    },
+    {
+      "pin": 2,
+      "name": "1B",
+      "role": "input",
+      "schmitt": true,
+      "text": "positive-transition Schmitt-trigger input (fires on a rising edge while A is low)"
+    },
+    {
+      "pin": 3,
+      "name": "1CLR",
+      "inverted": true,
+      "role": "input",
+      "async": true,
+      "active": "low",
+      "text": "overriding clear: low ends the pulse, Q low; a rising edge with A low and B high also fires"
+    },
+    {
+      "pin": 13,
+      "name": "1Q",
+      "role": "output",
+      "outputType": "totem-pole",
+      "text": "Q output of one-shot 1; low at rest, gives one high pulse when triggered, width about 0.7 x Cext x Rext; a low CLEAR ends it (function table, page 6-68)"
+    },
+    {
+      "pin": 4,
+      "name": "1Q",
+      "inverted": true,
+      "role": "output",
+      "outputType": "totem-pole",
+      "text": "inverted Q output of one-shot 1, the opposite of 1Q (function table, page 6-68)"
+    },
+    {
+      "pin": 14,
+      "name": "1Cext",
+      "role": "analog",
+      "text": "timing capacitor terminal"
+    },
+    {
+      "pin": 15,
+      "name": "1Rext/Cext",
+      "role": "analog",
+      "text": "timing resistor to VCC and capacitor terminal"
+    },
+    {
+      "pin": 9,
+      "name": "2A",
+      "role": "input",
+      "text": "negative-transition trigger input (fires on a falling edge while B is high)"
+    },
+    {
+      "pin": 10,
+      "name": "2B",
+      "role": "input",
+      "schmitt": true,
+      "text": "positive-transition Schmitt-trigger input (fires on a rising edge while A is low)"
+    },
+    {
+      "pin": 11,
+      "name": "2CLR",
+      "inverted": true,
+      "role": "input",
+      "async": true,
+      "active": "low",
+      "text": "overriding clear: low ends the pulse, Q low; a rising edge with A low and B high also fires"
+    },
+    {
+      "pin": 5,
+      "name": "2Q",
+      "role": "output",
+      "outputType": "totem-pole",
+      "text": "Q output of one-shot 2; low at rest, gives one high pulse when triggered, width about 0.7 x Cext x Rext; a low CLEAR ends it (function table, page 6-68)"
+    },
+    {
+      "pin": 12,
+      "name": "2Q",
+      "inverted": true,
+      "role": "output",
+      "outputType": "totem-pole",
+      "text": "inverted Q output of one-shot 2, the opposite of 2Q (function table, page 6-68)"
+    },
+    {
+      "pin": 6,
+      "name": "2Cext",
+      "role": "analog",
+      "text": "timing capacitor terminal"
+    },
+    {
+      "pin": 7,
+      "name": "2Rext/Cext",
+      "role": "analog",
+      "text": "timing resistor to VCC and capacitor terminal"
+    }
+  ],
+  "functions": [
+    {
+      "output": "13,5",
+      "formula": "Q = pulse state (high for tw after a trigger)",
+      "text": "Q goes high for tw = Cext * Rext * ln2 (about 0.7 Cext Rext) after a trigger; not retriggerable; once fired it ignores A and B."
+    },
+    {
+      "output": "4,12",
+      "formula": "Q' = NOT Q",
+      "text": "Complement output."
+    }
+  ],
+  "state": {
+    "bits": 1,
+    "changesOn": "trigger edge on A or B, or rising edge of CLR'",
+    "rules": [
+      "CLR' low: Q = L, Q' = H at once, regardless of A and B",
+      "A high or B low (steady): no trigger, Q = L",
+      "CLR' high, A low, B rising: one output pulse",
+      "CLR' high, A falling, B high: one output pulse",
+      "CLR' rising, A low, B high: one output pulse",
+      "Pulse width tw(out) = Cext Rext ln2 ~ 0.7 Cext Rext; once fired the output no longer depends on A and B; not retriggerable",
+      "Cext = 0, Rext = 2 kohm gives typically 47 ns (switching table, page 6-72)"
+    ]
+  },
+  "electrical": {
+    "outputLowMaxCurrentMa": 8,
+    "outputHighMaxCurrentMa": -0.4,
+    "outputMaxVoltageV": null,
+    "inputSchmitt": true,
+    "notes": "SN74LS221 (page 6-71): VCC 4.75-5.25 V, TA 0-70 C. A input VT+ typ 1.0 V max 2 V, VT- min 0.8 typ 1.0 V; B input VT+ typ 1.0 V max 2 V, VT- min 0.8 typ 0.9 V. Input edge rate: B min 1 V/s, A min 1 V/us. Rext 1.4-100 kohm, Cext 0-1000 uF. Duty cycle max 67% at RT 2 kohm, 90% at max Rext. IIL A -0.4 mA, B -0.4 mA, clear -0.8 mA."
+  },
+  "timing": [
+    {
+      "from": "*A",
+      "to": "*Q",
+      "edge": "PLH",
+      "minNs": null,
+      "typNs": 45,
+      "maxNs": 70,
+      "conditions": "VCC 5 V, TA 25 C, CL 15 pF, RL 2 kohm, Cext 80 pF, Rext 2 kohm"
+    },
+    {
+      "from": "*B",
+      "to": "*Q",
+      "edge": "PLH",
+      "minNs": null,
+      "typNs": 35,
+      "maxNs": 55,
+      "conditions": "VCC 5 V, TA 25 C, CL 15 pF, RL 2 kohm, Cext 80 pF, Rext 2 kohm"
+    },
+    {
+      "from": "*A",
+      "to": "/*Q",
+      "edge": "PHL",
+      "minNs": null,
+      "typNs": 50,
+      "maxNs": 80,
+      "conditions": "VCC 5 V, TA 25 C, CL 15 pF, RL 2 kohm, Cext 80 pF, Rext 2 kohm"
+    },
+    {
+      "from": "*B",
+      "to": "/*Q",
+      "edge": "PHL",
+      "minNs": null,
+      "typNs": 40,
+      "maxNs": 65,
+      "conditions": "VCC 5 V, TA 25 C, CL 15 pF, RL 2 kohm, Cext 80 pF, Rext 2 kohm"
+    },
+    {
+      "from": "/*CLR",
+      "to": "*Q",
+      "edge": "PHL",
+      "minNs": null,
+      "typNs": 35,
+      "maxNs": 55,
+      "conditions": "VCC 5 V, TA 25 C, CL 15 pF, RL 2 kohm, Cext 80 pF, Rext 2 kohm"
+    },
+    {
+      "from": "/*CLR",
+      "to": "/*Q",
+      "edge": "PLH",
+      "minNs": null,
+      "typNs": 44,
+      "maxNs": 65,
+      "conditions": "VCC 5 V, TA 25 C, CL 15 pF, RL 2 kohm, Cext 80 pF, Rext 2 kohm"
+    }
+  ],
+  "timingLimits": [
+    {
+      "what": "pulseWidth",
+      "pin": "A or B",
+      "minNs": 40,
+      "ref": null
+    },
+    {
+      "what": "pulseWidth",
+      "pin": "CLR'",
+      "minNs": 40,
+      "ref": null
+    },
+    {
+      "what": "setup",
+      "pin": "CLR' inactive",
+      "ref": "trigger",
+      "minNs": 15
+    },
+    {
+      "what": "outputPulseWidth",
+      "pin": "Q",
+      "text": "tw(out): Cext 80 pF, Rext 2k: 70/120/150 ns; Cext 0, Rext 2k: 20/47/70 ns; Cext 100 pF, Rext 10k: 600/670/750 ns; Cext 1 uF, Rext 10k: 6/6.7/7.5 ms (min/typ/max)",
+      "ref": null
+    }
+  ],
+  "unknown": [
+    "No minimum propagation delays printed."
+  ],
+  "notes": "Pin-compatible with the 74123 except that it does not retrigger.",
+  "behaviour": {
+    "kind": "logic",
+    "source": "6-68, 6-69, 6-71, 6-72 (PDF pages 68, 69, 71, 72) - TI The TTL Data Book 2nd ed. 1976",
+    "stored": [
+      {
+        "name": "P1",
+        "kind": "one-shot",
+        "clock": {
+          "when": "NOT 1A AND 1B AND /1CLR",
+          "edge": "rising"
+        },
+        "clear": {
+          "pin": "/1CLR",
+          "active": "low"
+        },
+        "retriggerable": false,
+        "pulseFormula": {"k": 0.6931, "addOhm": 0, "rPin": "1Rext/Cext", "cPins": ["1Cext", "1Rext/Cext"], "source": "6-68 - TI The TTL Data Book 2nd ed. 1976: tw(out) = Cext Rext ln2"},
+        "pulseWidth": "tw = Cext Rext ln2, about 0.7 Cext Rext; Cext 0 and Rext 2 kohm give typically 30 ns",
+        "source": "6-68, 6-69, 6-71, 6-72 (PDF pages 68, 69, 71, 72) - TI The TTL Data Book 2nd ed. 1976 (function table: trigger on A falling with B high, B rising with A low, or clear rising with A low and B high)"
+      },
+      {
+        "name": "P2",
+        "kind": "one-shot",
+        "clock": {
+          "when": "NOT 2A AND 2B AND /2CLR",
+          "edge": "rising"
+        },
+        "clear": {
+          "pin": "/2CLR",
+          "active": "low"
+        },
+        "retriggerable": false,
+        "pulseFormula": {"k": 0.6931, "addOhm": 0, "rPin": "2Rext/Cext", "cPins": ["2Cext", "2Rext/Cext"], "source": "6-68 - TI The TTL Data Book 2nd ed. 1976: tw(out) = Cext Rext ln2"},
+        "pulseWidth": "tw = Cext Rext ln2, about 0.7 Cext Rext; Cext 0 and Rext 2 kohm give typically 30 ns",
+        "source": "6-68, 6-69, 6-71, 6-72 (PDF pages 68, 69, 71, 72) - TI The TTL Data Book 2nd ed. 1976 (function table: trigger on A falling with B high, B rising with A low, or clear rising with A low and B high)"
+      }
+    ],
+    "outputs": [
+      {
+        "pin": "1Q",
+        "formula": "1Q = P1",
+        "type": "totem-pole",
+        "source": "6-68, 6-69, 6-71, 6-72 (PDF pages 68, 69, 71, 72) - TI The TTL Data Book 2nd ed. 1976"
+      },
+      {
+        "pin": "/1Q",
+        "formula": "/1Q = NOT P1",
+        "type": "totem-pole",
+        "source": "6-68, 6-69, 6-71, 6-72 (PDF pages 68, 69, 71, 72) - TI The TTL Data Book 2nd ed. 1976"
+      },
+      {
+        "pin": "2Q",
+        "formula": "2Q = P2",
+        "type": "totem-pole",
+        "source": "6-68, 6-69, 6-71, 6-72 (PDF pages 68, 69, 71, 72) - TI The TTL Data Book 2nd ed. 1976"
+      },
+      {
+        "pin": "/2Q",
+        "formula": "/2Q = NOT P2",
+        "type": "totem-pole",
+        "source": "6-68, 6-69, 6-71, 6-72 (PDF pages 68, 69, 71, 72) - TI The TTL Data Book 2nd ed. 1976"
+      }
+    ]
+  }
+}

@@ -1,0 +1,374 @@
+{
+  "catalogFormat": "nd-chip",
+  "catalogFormatVersion": 1,
+  "id": "74LS175",
+  "family": "74LS",
+  "title": "Quadruple D-type flip-flop with clear",
+  "package": "DIP-16",
+  "sources": [
+    {
+      "document": "TI The TTL Data Book for Design Engineers, 2nd ed. (1976), section 7, TYPES SN54174, SN54175, SN54LS174, SN54LS175, SN54S174, SN54S175, SN74174, SN74175, SN74LS174, SN74LS175, SN74S174, SN74S175 Hex/quadruple D-type flip-flops with clear, bulletin DL-S 7611803 (revised October 1976)",
+      "url": "http://www.bitsavers.org/components/ti/_dataBooks/1976_TI_The_TTL_Data_Book_2ed/07.pdf",
+      "pages": "book pages 7-253, 7-257 (PDF pages 252, 256)",
+      "familyUsed": "SN74LS175"
+    }
+  ],
+  "pins": [
+    {
+      "pin": 16,
+      "name": "VCC",
+      "role": "power",
+      "voltage": "+5 V"
+    },
+    {
+      "pin": 8,
+      "name": "GND",
+      "role": "ground"
+    },
+    {
+      "pin": 9,
+      "name": "CLOCK",
+      "role": "clock",
+      "edge": "rising",
+      "text": "clock; on the rising (low-to-high) edge each Q takes its D input; at a steady high or low D has no effect (page 7-253)"
+    },
+    {
+      "pin": 1,
+      "name": "CLEAR",
+      "role": "input",
+      "async": true,
+      "active": "low",
+      "text": "clear, active low; while low all Q outputs are low and all /Q outputs high, no matter the clock (function table, page 7-253)"
+    },
+    {
+      "pin": 4,
+      "name": "1D",
+      "role": "input",
+      "text": "data input of flip-flop 1, taken on the rising clock edge"
+    },
+    {
+      "pin": 2,
+      "name": "1Q",
+      "role": "output",
+      "outputType": "totem-pole",
+      "text": "output of flip-flop 1: takes 1D on the rising clock edge; low while CLEAR is low (function table, page 7-253)"
+    },
+    {
+      "pin": 3,
+      "name": "1Q",
+      "inverted": true,
+      "role": "output",
+      "outputType": "totem-pole",
+      "text": "inverted output of flip-flop 1, always the opposite of 1Q (function table, page 7-253)"
+    },
+    {
+      "pin": 5,
+      "name": "2D",
+      "role": "input",
+      "text": "data input of flip-flop 2, taken on the rising clock edge"
+    },
+    {
+      "pin": 7,
+      "name": "2Q",
+      "role": "output",
+      "outputType": "totem-pole",
+      "text": "output of flip-flop 2: takes 2D on the rising clock edge; low while CLEAR is low (function table, page 7-253)"
+    },
+    {
+      "pin": 6,
+      "name": "2Q",
+      "inverted": true,
+      "role": "output",
+      "outputType": "totem-pole",
+      "text": "inverted output of flip-flop 2, always the opposite of 2Q (function table, page 7-253)"
+    },
+    {
+      "pin": 12,
+      "name": "3D",
+      "role": "input",
+      "text": "data input of flip-flop 3, taken on the rising clock edge"
+    },
+    {
+      "pin": 10,
+      "name": "3Q",
+      "role": "output",
+      "outputType": "totem-pole",
+      "text": "output of flip-flop 3: takes 3D on the rising clock edge; low while CLEAR is low (function table, page 7-253)"
+    },
+    {
+      "pin": 11,
+      "name": "3Q",
+      "inverted": true,
+      "role": "output",
+      "outputType": "totem-pole",
+      "text": "inverted output of flip-flop 3, always the opposite of 3Q (function table, page 7-253)"
+    },
+    {
+      "pin": 13,
+      "name": "4D",
+      "role": "input",
+      "text": "data input of flip-flop 4, taken on the rising clock edge"
+    },
+    {
+      "pin": 15,
+      "name": "4Q",
+      "role": "output",
+      "outputType": "totem-pole",
+      "text": "output of flip-flop 4: takes 4D on the rising clock edge; low while CLEAR is low (function table, page 7-253)"
+    },
+    {
+      "pin": 14,
+      "name": "4Q",
+      "inverted": true,
+      "role": "output",
+      "outputType": "totem-pole",
+      "text": "inverted output of flip-flop 4, always the opposite of 4Q (function table, page 7-253)"
+    }
+  ],
+  "functions": [
+    {
+      "output": "2",
+      "formula": "1Q = FF1",
+      "text": "Flip-flop 1 output."
+    },
+    {
+      "output": "3",
+      "formula": "/1Q = NOT FF1",
+      "text": "Complement of flip-flop 1."
+    },
+    {
+      "output": "7",
+      "formula": "2Q = FF2",
+      "text": "Flip-flop 2 output."
+    },
+    {
+      "output": "6",
+      "formula": "/2Q = NOT FF2",
+      "text": "Complement of flip-flop 2."
+    },
+    {
+      "output": "10",
+      "formula": "3Q = FF3",
+      "text": "Flip-flop 3 output."
+    },
+    {
+      "output": "11",
+      "formula": "/3Q = NOT FF3",
+      "text": "Complement of flip-flop 3."
+    },
+    {
+      "output": "15",
+      "formula": "4Q = FF4",
+      "text": "Flip-flop 4 output."
+    },
+    {
+      "output": "14",
+      "formula": "/4Q = NOT FF4",
+      "text": "Complement of flip-flop 4."
+    }
+  ],
+  "state": {
+    "bits": 4,
+    "changesOn": "rising edge of CLOCK",
+    "rules": [
+      "CLEAR low: Q = 0 (Q' = 1) at once",
+      "CLEAR high, rising CLOCK edge: Q = D",
+      "CLEAR high, CLOCK high or low (no edge): hold"
+    ]
+  },
+  "electrical": {
+    "outputLowMaxCurrentMa": 8,
+    "outputHighMaxCurrentMa": -0.4,
+    "outputMaxVoltageV": null,
+    "inputSchmitt": false,
+    "notes": ""
+  },
+  "timing": [
+    {
+      "from": "CLEAR",
+      "to": "/1Q, /2Q, /3Q, /4Q",
+      "edge": "PLH",
+      "minNs": null,
+      "typNs": 16,
+      "maxNs": 25,
+      "conditions": "VCC 5 V, TA 25 C, CL 15 pF, RL 2 kohm"
+    },
+    {
+      "from": "CLEAR",
+      "to": "1Q, 2Q, 3Q, 4Q",
+      "edge": "PHL",
+      "minNs": null,
+      "typNs": 23,
+      "maxNs": 35,
+      "conditions": "VCC 5 V, TA 25 C, CL 15 pF, RL 2 kohm"
+    },
+    {
+      "from": "CLOCK",
+      "to": "1Q, 2Q, 3Q, 4Q, /1Q, /2Q, /3Q, /4Q",
+      "edge": "PLH",
+      "minNs": null,
+      "typNs": 20,
+      "maxNs": 30,
+      "conditions": "VCC 5 V, TA 25 C, CL 15 pF, RL 2 kohm"
+    },
+    {
+      "from": "CLOCK",
+      "to": "1Q, 2Q, 3Q, 4Q, /1Q, /2Q, /3Q, /4Q",
+      "edge": "PHL",
+      "minNs": null,
+      "typNs": 21,
+      "maxNs": 30,
+      "conditions": "VCC 5 V, TA 25 C, CL 15 pF, RL 2 kohm"
+    }
+  ],
+  "timingLimits": [
+    {
+      "what": "max clock frequency",
+      "pin": "CLOCK",
+      "minMHz": 30,
+      "typMHz": 40,
+      "text": "recommended fclock 0 to 30 MHz",
+      "ref": null
+    },
+    {
+      "what": "pulse width",
+      "pin": "CLOCK or CLEAR",
+      "minNs": 20,
+      "ref": null
+    },
+    {
+      "what": "setup",
+      "pin": "D",
+      "ref": "CLOCK",
+      "minNs": 20
+    },
+    {
+      "what": "setup",
+      "pin": "CLEAR inactive state",
+      "ref": "CLOCK",
+      "minNs": 25
+    },
+    {
+      "what": "hold",
+      "pin": "D",
+      "ref": "CLOCK",
+      "minNs": 5
+    }
+  ],
+  "unknown": [
+    "No minimum propagation delays printed."
+  ],
+  "notes": "Figures from the SN74LS175 tables on page 7-257 (PDF page 256): IOH -400 uA, IOL 8 mA, switching at CL 15 pF, RL 2 kohm. Pins and function table are shared with the 74175 (page 7-253).",
+  "behaviour": {
+    "kind": "logic",
+    "source": "book pages 7-253, 7-257 (PDF pages 252, 256) - TI The TTL Data Book for Design Engineers",
+    "stored": [
+      {
+        "name": "FF1",
+        "kind": "flip-flop",
+        "next": "FF1 = 1D",
+        "clock": {
+          "pin": "CLOCK",
+          "edge": "rising"
+        },
+        "clear": {
+          "pin": "CLEAR",
+          "active": "low"
+        },
+        "source": "book pages 7-253, 7-257 (PDF pages 252, 256) - TI The TTL Data Book for Design Engineers (function table)"
+      },
+      {
+        "name": "FF2",
+        "kind": "flip-flop",
+        "next": "FF2 = 2D",
+        "clock": {
+          "pin": "CLOCK",
+          "edge": "rising"
+        },
+        "clear": {
+          "pin": "CLEAR",
+          "active": "low"
+        },
+        "source": "book pages 7-253, 7-257 (PDF pages 252, 256) - TI The TTL Data Book for Design Engineers (function table)"
+      },
+      {
+        "name": "FF3",
+        "kind": "flip-flop",
+        "next": "FF3 = 3D",
+        "clock": {
+          "pin": "CLOCK",
+          "edge": "rising"
+        },
+        "clear": {
+          "pin": "CLEAR",
+          "active": "low"
+        },
+        "source": "book pages 7-253, 7-257 (PDF pages 252, 256) - TI The TTL Data Book for Design Engineers (function table)"
+      },
+      {
+        "name": "FF4",
+        "kind": "flip-flop",
+        "next": "FF4 = 4D",
+        "clock": {
+          "pin": "CLOCK",
+          "edge": "rising"
+        },
+        "clear": {
+          "pin": "CLEAR",
+          "active": "low"
+        },
+        "source": "book pages 7-253, 7-257 (PDF pages 252, 256) - TI The TTL Data Book for Design Engineers (function table)"
+      }
+    ],
+    "outputs": [
+      {
+        "pin": "1Q",
+        "formula": "1Q = FF1",
+        "type": "totem-pole",
+        "source": "book pages 7-253, 7-257 (PDF pages 252, 256) - TI The TTL Data Book for Design Engineers"
+      },
+      {
+        "pin": "/1Q",
+        "formula": "/1Q = NOT FF1",
+        "type": "totem-pole",
+        "source": "book pages 7-253, 7-257 (PDF pages 252, 256) - TI The TTL Data Book for Design Engineers"
+      },
+      {
+        "pin": "2Q",
+        "formula": "2Q = FF2",
+        "type": "totem-pole",
+        "source": "book pages 7-253, 7-257 (PDF pages 252, 256) - TI The TTL Data Book for Design Engineers"
+      },
+      {
+        "pin": "/2Q",
+        "formula": "/2Q = NOT FF2",
+        "type": "totem-pole",
+        "source": "book pages 7-253, 7-257 (PDF pages 252, 256) - TI The TTL Data Book for Design Engineers"
+      },
+      {
+        "pin": "3Q",
+        "formula": "3Q = FF3",
+        "type": "totem-pole",
+        "source": "book pages 7-253, 7-257 (PDF pages 252, 256) - TI The TTL Data Book for Design Engineers"
+      },
+      {
+        "pin": "/3Q",
+        "formula": "/3Q = NOT FF3",
+        "type": "totem-pole",
+        "source": "book pages 7-253, 7-257 (PDF pages 252, 256) - TI The TTL Data Book for Design Engineers"
+      },
+      {
+        "pin": "4Q",
+        "formula": "4Q = FF4",
+        "type": "totem-pole",
+        "source": "book pages 7-253, 7-257 (PDF pages 252, 256) - TI The TTL Data Book for Design Engineers"
+      },
+      {
+        "pin": "/4Q",
+        "formula": "/4Q = NOT FF4",
+        "type": "totem-pole",
+        "source": "book pages 7-253, 7-257 (PDF pages 252, 256) - TI The TTL Data Book for Design Engineers"
+      }
+    ]
+  }
+}

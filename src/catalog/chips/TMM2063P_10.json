@@ -240,8 +240,8 @@
   },
   "timing": [
     {
-      "from": "A0",
-      "to": "IO1",
+      "from": "A0, A1, A2, A3, A4, A5, A6, A7, A8, A9, A10, A11, A12",
+      "to": "IO1, IO2, IO3, IO4, IO5, IO6, IO7, IO8",
       "edge": "access",
       "minNs": null,
       "typNs": null,
@@ -261,7 +261,7 @@
     },
     {
       "from": "CS2",
-      "to": "IO1",
+      "to": "IO1, IO2, IO3, IO4, IO5, IO6, IO7, IO8",
       "edge": "access",
       "minNs": null,
       "typNs": null,
@@ -338,6 +338,26 @@
       "maxNs": 30,
       "conditions": "WE to output in high-Z",
       "symbol": "tWHZ"
+    },
+    {
+      "from": "CS2",
+      "to": "IO1, IO2, IO3, IO4, IO5, IO6, IO7, IO8",
+      "edge": "PZX",
+      "minNs": 10,
+      "typNs": null,
+      "maxNs": null,
+      "conditions": "CS1 or CS2 to output in low-Z; load fig. 1, CL 30 pF",
+      "symbol": "tCLZ"
+    },
+    {
+      "from": "CS2",
+      "to": "IO1, IO2, IO3, IO4, IO5, IO6, IO7, IO8",
+      "edge": "PXZ",
+      "minNs": null,
+      "typNs": null,
+      "maxNs": 40,
+      "conditions": "CS1 or CS2 to output in high-Z; load fig. 1",
+      "symbol": "tCHZ"
     }
   ],
   "timingLimits": [

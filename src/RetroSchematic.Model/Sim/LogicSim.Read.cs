@@ -139,7 +139,7 @@ namespace RetroSchematic.Model
             {
                 sb.Append(target).Append(" (").Append(o!.Key).Append(", output of ").Append(c!.Type).Append(") = ").Append(SimValues.Letter(v));
                 if (v == SimValue.Unknown)
-                    ChipWhy(c, sb);
+                    ChipWhy(c, o, sb);
                 sb.Append("\n  on line ").Append(_nets[_driverNet[o.Driver]].Key).Append(" = ").Append(SimValues.Letter((SimValue)_nets[_driverNet[o.Driver]].Value));
                 Causes(_nets[_driverNet[o.Driver]].Key, v, sb);
                 return sb.ToString();
@@ -235,7 +235,7 @@ namespace RetroSchematic.Model
                         break;
                 }
                 if (dv == 2 && _driverChip[d] >= 0)
-                    ChipWhy(_chips[_driverChip[d]], sb);
+                    ChipWhy(_chips[_driverChip[d]], OutOfDriver(_chips[_driverChip[d]], d), sb);
             }
             if (net.Conflict)
                 sb.Append("\n  CONFLICT: one driver drives 0 and another 1");
@@ -249,14 +249,16 @@ namespace RetroSchematic.Model
                 sb.Append("\n  nothing drives it and no resistor pulls it");
         }
 
-        // why a chip drives X: what it cannot run, then its inputs that are X (one level)
-        private void ChipWhy(SimChip c, StringBuilder sb)
+        // why a chip output drives X: what the chip cannot run, then the inputs and stored bits
+        // at X that this output depends on (one level; every input when o has no formula)
+        private void ChipWhy(SimChip c, SimOut? o, StringBuilder sb)
         {
+            bool[]? dep = DependsOn(c, o);
             for (int i = 0; i < c.Unknowns.Count; i++)
                 sb.Append("\n    because ").Append(c.Unknowns[i]);
             for (int i = 0; i < c.Bits.Length; i++)
             {
-                if (c.Bits[i].PulseWhy.Length > 0)
+                if (c.Bits[i].PulseWhy.Length > 0 && (dep == null || dep[c.PinKeys.Length + i]))
                     sb.Append("\n    because ").Append(c.Bits[i].PulseWhy);
             }
             List<string> xs = new();
@@ -265,6 +267,8 @@ namespace RetroSchematic.Model
                 string role = c.PinRoles[p];
                 if (role == "output" || role == "power" || role == "ground" || role == "analog" || role == "nc" || c.Slots[p] != 2)
                     continue;
+                if (dep != null && !dep[p])
+                    continue;
                 xs.Add(c.PinKeys[p] + (c.PinNet[p] < 0 ? " (on no signal)" : c.PinOpen[p] ? " (connection open)" : " (" + _nets[c.PinNet[p]].Key + ")"));
             }
             if (xs.Count > 0)
@@ -272,7 +276,7 @@ namespace RetroSchematic.Model
             List<string> bits = new();
             for (int i = 0; i < c.Bits.Length; i++)
             {
-                if (c.Slots[c.PinKeys.Length + i] == 2)
+                if (c.Slots[c.PinKeys.Length + i] == 2 && (dep == null || dep[c.PinKeys.Length + i]))
                     bits.Add(c.Bits[i].Name);
             }
             if (bits.Count > 0)
@@ -317,10 +321,15 @@ namespace RetroSchematic.Model
                         continue;
                     driverX = true;
                     SimChip c = _chips[_driverChip[d]];
+                    // only what this output reads (formula, enable, the stored bits behind them),
+                    // not the other gates of the same package
+                    bool[]? dep = DependsOn(c, OutOfDriver(c, d));
                     for (int k = 0; k < c.Unknowns.Count; k++)
                         Add(causes, c.Unknowns[k]);
                     for (int k = 0; k < c.Bits.Length; k++)
                     {
+                        if (dep != null && !dep[c.PinKeys.Length + k])
+                            continue;
                         if (c.Bits[k].PulseWhy.Length > 0 && c.Slots[c.PinKeys.Length + k] == 2)
                             Add(causes, c.Bits[k].PulseWhy);
                         else if (c.Slots[c.PinKeys.Length + k] == 2)
@@ -330,6 +339,8 @@ namespace RetroSchematic.Model
                     {
                         string role = c.PinRoles[p];
                         if (role == "output" || role == "power" || role == "ground" || role == "analog" || role == "nc" || c.Slots[p] != 2)
+                            continue;
+                        if (dep != null && !dep[p])
                             continue;
                         int n = c.PinNet[p];
                         if (n < 0)
@@ -352,6 +363,67 @@ namespace RetroSchematic.Model
                 }
             }
             return string.Join("\n", causes);
+        }
+
+        // the output of chip c that is driver d, or null
+        private static SimOut? OutOfDriver(SimChip c, int d)
+        {
+            for (int i = 0; i < c.Outs.Length; i++)
+            {
+                if (c.Outs[i].Driver == d)
+                    return c.Outs[i];
+            }
+            return null;
+        }
+
+        /// <summary>
+        /// The value slots an output depends on: what its formula and its enable read, and for
+        /// every stored bit among them what that bit's next value, clock, set, clear and at-once
+        /// load rules read, followed to the end. Null when the output has no formula (a part
+        /// with no model): then every input counts.
+        /// </summary>
+        private static bool[]? DependsOn(SimChip c, SimOut? o)
+        {
+            if (o == null || o.Formula == null)
+                return null;
+            bool[] dep = new bool[c.Slots.Length];
+            List<int> todo = new();
+            Mark(dep, todo, o.Formula);
+            Mark(dep, todo, o.EnableWhen);
+            for (int i = 0; i < o.EnableSlots.Length; i++)
+                Mark(dep, todo, o.EnableSlots[i]);
+            int pins = c.PinKeys.Length;
+            for (int t = 0; t < todo.Count; t++)
+            {
+                int slot = todo[t];
+                if (slot < pins || slot - pins >= c.Bits.Length)
+                    continue;
+                SimBit b = c.Bits[slot - pins];
+                Mark(dep, todo, b.Next);
+                Mark(dep, todo, b.ClockWhen);
+                Mark(dep, todo, b.ClockSlot);
+                Mark(dep, todo, b.SetSlot);
+                Mark(dep, todo, b.ClearSlot);
+                for (int k = 0; k < b.AsyncWhen.Length; k++)
+                    Mark(dep, todo, b.AsyncWhen[k]);
+                for (int k = 0; k < b.AsyncValue.Length; k++)
+                    Mark(dep, todo, b.AsyncValue[k]);
+            }
+            return dep;
+        }
+
+        private static void Mark(bool[] dep, List<int> todo, SimProgram? p)
+        {
+            for (int i = 0; p != null && i < p.SlotsRead.Length; i++)
+                Mark(dep, todo, p.SlotsRead[i]);
+        }
+
+        private static void Mark(bool[] dep, List<int> todo, int slot)
+        {
+            if (slot < 0 || slot >= dep.Length || dep[slot])
+                return;
+            dep[slot] = true;
+            todo.Add(slot);
         }
 
         private static void Add(List<string> list, string s)

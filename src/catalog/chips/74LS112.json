@@ -1,0 +1,351 @@
+{
+  "catalogFormat": "nd-chip",
+  "catalogFormatVersion": 1,
+  "id": "74LS112",
+  "family": "74LS",
+  "title": "Dual J-K negative-edge-triggered flip-flop with preset and clear",
+  "package": "DIP-16",
+  "sources": [
+    {
+      "document": "TI The TTL Data Book for Design Engineers, 2nd ed. (1976), section 5, 54/74 families pin assignments and function tables",
+      "url": "http://www.bitsavers.org/components/ti/_dataBooks/1976_TI_The_TTL_Data_Book_2ed/05.pdf",
+      "pages": "book page 5-34 (PDF page 34)",
+      "familyUsed": "SN74LS112"
+    },
+    {
+      "document": "TI The TTL Data Book for Design Engineers, 2nd ed. (1976), section 6, Series 54LS/74LS flip-flops: recommended operating conditions, electrical and switching characteristics",
+      "url": "http://www.bitsavers.org/components/ti/_dataBooks/1976_TI_The_TTL_Data_Book_2ed/06.pdf",
+      "pages": "book pages 6-56, 6-57 (PDF pages 56, 57)",
+      "familyUsed": "SN74LS112"
+    }
+  ],
+  "pins": [
+    {
+      "pin": 16,
+      "name": "VCC",
+      "role": "power",
+      "voltage": "+5 V"
+    },
+    {
+      "pin": 8,
+      "name": "GND",
+      "role": "ground"
+    },
+    {
+      "pin": 3,
+      "name": "1J",
+      "role": "input",
+      "text": "J input of flip-flop 1; J high, K low sets Q high on the falling clock edge; J and K both high toggles (function table, page 5-34)"
+    },
+    {
+      "pin": 2,
+      "name": "1K",
+      "role": "input",
+      "text": "K input of flip-flop 1; K high, J low sets Q low on the falling clock edge (function table, page 5-34)"
+    },
+    {
+      "pin": 4,
+      "name": "1PR",
+      "role": "input",
+      "async": true,
+      "active": "low",
+      "text": "preset of flip-flop 1, active low; low sets Q high and /Q low at once, no clock needed (function table, page 5-34)"
+    },
+    {
+      "pin": 5,
+      "name": "1Q",
+      "role": "output",
+      "outputType": "totem-pole",
+      "text": "Q output of flip-flop 1 (function table, page 5-34)"
+    },
+    {
+      "pin": 6,
+      "name": "1Q",
+      "inverted": true,
+      "role": "output",
+      "outputType": "totem-pole",
+      "text": "inverted Q output of flip-flop 1, the opposite of Q (except both high while preset and clear are both low) (function table, page 5-34)"
+    },
+    {
+      "pin": 1,
+      "name": "1CK",
+      "role": "clock",
+      "edge": "falling",
+      "text": "clock of flip-flop 1; J and K act on the falling (high-to-low) edge (function table, page 5-34)"
+    },
+    {
+      "pin": 15,
+      "name": "1CLR",
+      "role": "input",
+      "async": true,
+      "active": "low",
+      "text": "clear of flip-flop 1, active low; low sets Q low and /Q high at once, no clock needed (function table, page 5-34)"
+    },
+    {
+      "pin": 11,
+      "name": "2J",
+      "role": "input",
+      "text": "J input of flip-flop 2; J high, K low sets Q high on the falling clock edge; J and K both high toggles (function table, page 5-34)"
+    },
+    {
+      "pin": 12,
+      "name": "2K",
+      "role": "input",
+      "text": "K input of flip-flop 2; K high, J low sets Q low on the falling clock edge (function table, page 5-34)"
+    },
+    {
+      "pin": 10,
+      "name": "2PR",
+      "role": "input",
+      "async": true,
+      "active": "low",
+      "text": "preset of flip-flop 2, active low; low sets Q high and /Q low at once, no clock needed (function table, page 5-34)"
+    },
+    {
+      "pin": 9,
+      "name": "2Q",
+      "role": "output",
+      "outputType": "totem-pole",
+      "text": "Q output of flip-flop 2 (function table, page 5-34)"
+    },
+    {
+      "pin": 7,
+      "name": "2Q",
+      "inverted": true,
+      "role": "output",
+      "outputType": "totem-pole",
+      "text": "inverted Q output of flip-flop 2, the opposite of Q (except both high while preset and clear are both low) (function table, page 5-34)"
+    },
+    {
+      "pin": 13,
+      "name": "2CK",
+      "role": "clock",
+      "edge": "falling",
+      "text": "clock of flip-flop 2; J and K act on the falling (high-to-low) edge (function table, page 5-34)"
+    },
+    {
+      "pin": 14,
+      "name": "2CLR",
+      "role": "input",
+      "async": true,
+      "active": "low",
+      "text": "clear of flip-flop 2, active low; low sets Q low and /Q high at once, no clock needed (function table, page 5-34)"
+    }
+  ],
+  "functions": [
+    {
+      "output": "5",
+      "formula": "1Q = FF1",
+      "text": "Flip-flop 1 output."
+    },
+    {
+      "output": "6",
+      "formula": "/1Q = NOT FF1",
+      "text": "Complement of flip-flop 1 (except both high while PRESET and CLEAR are both low)."
+    },
+    {
+      "output": "9",
+      "formula": "2Q = FF2",
+      "text": "Flip-flop 2 output."
+    },
+    {
+      "output": "7",
+      "formula": "/2Q = NOT FF2",
+      "text": "Complement of flip-flop 2 (except both high while PRESET and CLEAR are both low)."
+    }
+  ],
+  "state": {
+    "bits": 2,
+    "changesOn": "falling edge of each flip-flop's CK",
+    "rules": [
+      "PRESET low, CLEAR high: Q = 1, Q' = 0 at once",
+      "PRESET high, CLEAR low: Q = 0, Q' = 1 at once",
+      "PRESET low and CLEAR low: Q = 1 and Q' = 1 (not stable: does not persist when preset and clear return high)",
+      "PRESET high, CLEAR high, falling CLOCK edge: J=L,K=L hold; J=H,K=L Q=1; J=L,K=H Q=0; J=H,K=H toggle",
+      "CLOCK high (no falling edge): hold"
+    ]
+  },
+  "electrical": {
+    "outputLowMaxCurrentMa": 8,
+    "outputHighMaxCurrentMa": -0.4,
+    "outputMaxVoltageV": null,
+    "inputSchmitt": false,
+    "notes": "'LS76, 'LS112 column, page 6-56: clear and preset inputs IIL -0.8 mA max (clear tested with preset high and preset with clear high), IIH 60 uA; J, K IIL -0.4 mA, IIH 20 uA; clock IIL -0.8 mA, IIH 80 uA."
+  },
+  "timing": [
+    {
+      "from": "*PR",
+      "to": "*Q",
+      "edge": "PLH",
+      "minNs": null,
+      "typNs": 11,
+      "maxNs": 20,
+      "conditions": "VCC 5 V, TA 25 C, CL 15 pF, RL 2 kohm"
+    },
+    {
+      "from": "*CLR",
+      "to": "/*Q",
+      "edge": "PLH",
+      "minNs": null,
+      "typNs": 11,
+      "maxNs": 20,
+      "conditions": "VCC 5 V, TA 25 C, CL 15 pF, RL 2 kohm"
+    },
+    {
+      "from": "*PR",
+      "to": "/*Q",
+      "edge": "PHL",
+      "minNs": null,
+      "typNs": 15,
+      "maxNs": 30,
+      "conditions": "VCC 5 V, TA 25 C, CL 15 pF, RL 2 kohm"
+    },
+    {
+      "from": "*CLR",
+      "to": "*Q",
+      "edge": "PHL",
+      "minNs": null,
+      "typNs": 15,
+      "maxNs": 30,
+      "conditions": "VCC 5 V, TA 25 C, CL 15 pF, RL 2 kohm"
+    },
+    {
+      "from": "*CK",
+      "to": "*Q, /*Q",
+      "edge": "PLH",
+      "minNs": null,
+      "typNs": 11,
+      "maxNs": 20,
+      "conditions": "VCC 5 V, TA 25 C, CL 15 pF, RL 2 kohm"
+    },
+    {
+      "from": "*CK",
+      "to": "*Q, /*Q",
+      "edge": "PHL",
+      "minNs": null,
+      "typNs": 15,
+      "maxNs": 30,
+      "conditions": "VCC 5 V, TA 25 C, CL 15 pF, RL 2 kohm"
+    }
+  ],
+  "timingLimits": [
+    {
+      "what": "max clock frequency",
+      "pin": "CLOCK",
+      "minMHz": 30,
+      "typMHz": 45,
+      "ref": null
+    },
+    {
+      "what": "pulse width",
+      "pin": "CLOCK high",
+      "minNs": 20,
+      "ref": null
+    },
+    {
+      "what": "pulse width",
+      "pin": "CLOCK low",
+      "minNs": null,
+      "ref": null
+    },
+    {
+      "what": "pulse width",
+      "pin": "PRESET or CLEAR low",
+      "minNs": 25,
+      "ref": null
+    },
+    {
+      "what": "setup",
+      "pin": "J, K (high-level data)",
+      "ref": "CLOCK falling",
+      "minNs": 20
+    },
+    {
+      "what": "setup",
+      "pin": "J, K (low-level data)",
+      "ref": "CLOCK falling",
+      "minNs": 20
+    },
+    {
+      "what": "hold",
+      "pin": "J, K",
+      "ref": "CLOCK falling",
+      "minNs": 0
+    }
+  ],
+  "unknown": [
+    "Minimum clock-low pulse width: the 'LS112 table gives none.",
+    "No minimum propagation delays printed."
+  ],
+  "notes": "Data taken from the family tables of the 1976 TTL Data Book, columns 'LS112 (switching at CL 15 pF, RL 2 kohm; the table gives one figure for clear, preset or clock, Q or Q-bar).",
+  "behaviour": {
+    "kind": "logic",
+    "source": "book page 5-34 (PDF page 34) - TI The TTL Data Book for Design Engineers",
+    "stored": [
+      {
+        "name": "FF1",
+        "kind": "flip-flop",
+        "next": "FF1 = (1J AND NOT FF1) OR (NOT (1K) AND FF1)",
+        "clock": {
+          "pin": "1CK",
+          "edge": "falling"
+        },
+        "set": {
+          "pin": "1PR",
+          "active": "low"
+        },
+        "clear": {
+          "pin": "1CLR",
+          "active": "low"
+        },
+        "whenSetAndClear": "neither wins: Q and Q' are both high while both act; not stable, the bit left when both return high is not given",
+        "source": "book page 5-34 (PDF page 34) - TI The TTL Data Book for Design Engineers"
+      },
+      {
+        "name": "FF2",
+        "kind": "flip-flop",
+        "next": "FF2 = (2J AND NOT FF2) OR (NOT (2K) AND FF2)",
+        "clock": {
+          "pin": "2CK",
+          "edge": "falling"
+        },
+        "set": {
+          "pin": "2PR",
+          "active": "low"
+        },
+        "clear": {
+          "pin": "2CLR",
+          "active": "low"
+        },
+        "whenSetAndClear": "neither wins: Q and Q' are both high while both act; not stable, the bit left when both return high is not given",
+        "source": "book page 5-34 (PDF page 34) - TI The TTL Data Book for Design Engineers"
+      }
+    ],
+    "outputs": [
+      {
+        "pin": "1Q",
+        "formula": "1Q = FF1 OR (1PR' AND 1CLR')",
+        "type": "totem-pole",
+        "source": "book page 5-34 (PDF page 34) - TI The TTL Data Book for Design Engineers"
+      },
+      {
+        "pin": "/1Q",
+        "formula": "/1Q = NOT FF1 OR (1PR' AND 1CLR')",
+        "type": "totem-pole",
+        "source": "book page 5-34 (PDF page 34) - TI The TTL Data Book for Design Engineers"
+      },
+      {
+        "pin": "2Q",
+        "formula": "2Q = FF2 OR (2PR' AND 2CLR')",
+        "type": "totem-pole",
+        "source": "book page 5-34 (PDF page 34) - TI The TTL Data Book for Design Engineers"
+      },
+      {
+        "pin": "/2Q",
+        "formula": "/2Q = NOT FF2 OR (2PR' AND 2CLR')",
+        "type": "totem-pole",
+        "source": "book page 5-34 (PDF page 34) - TI The TTL Data Book for Design Engineers"
+      }
+    ]
+  }
+}

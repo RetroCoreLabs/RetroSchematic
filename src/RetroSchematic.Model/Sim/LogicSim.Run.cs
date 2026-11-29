@@ -456,7 +456,9 @@ namespace RetroSchematic.Model
             if (!o.UnitNoted)
             {
                 o.UnitNoted = true;
-                _notes.Add("Unit delay 1 ns: no timing entry of " + c.Type + " names the changed input and output " + o.Key + " of " + c.Ref + " for this edge.");
+                // a family part with no delays of its own is named once for the type at setup
+                if (c.DelaysNotOwn.Length == 0)
+                    _notes.Add("Unit delay 1 ns: no timing entry of " + c.Type + " names the changed input and output " + o.Key + " of " + c.Ref + " for this edge.");
             }
             return 1000;
         }

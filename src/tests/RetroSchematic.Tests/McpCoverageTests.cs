@@ -105,8 +105,8 @@ namespace RetroSchematic.Tests
             Assert.That(t.BusUseReport(md, null, "3207"), Is.EqualTo("Wrote " + md + "."));
             Assert.That(File.ReadAllText(md), Does.Contain("3207"));
 
-            string chip = t.GetChip("74LS112");
-            Assert.That(chip, Does.Contain("Pins and logic from 74S112.json"));
+            string chip = t.GetChip("74LS114");
+            Assert.That(chip, Does.Contain("Pins and logic from 74S114.json"));
             Assert.That(t.GetChip("7400"), Does.StartWith("7400: "));
             // HY5010_100: a delay line on card 3207, no datasheet found yet (see BUGS.md B7), so no chip file
             McpException ex = Assert.Throws<McpException>(() => t.GetChip("HY5010_100"))!;

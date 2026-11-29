@@ -104,10 +104,10 @@
   "timing": [
     {"from": "/RE", "to": "DAL0, DAL1, DAL2, DAL3, DAL4, DAL5, DAL6, DAL7", "edge": "access", "minNs": null, "typNs": null, "maxNs": 350, "conditions": "CL 50 pF", "symbol": "TDACC"},
     {"from": "/RE", "to": "DAL0, DAL1, DAL2, DAL3, DAL4, DAL5, DAL6, DAL7", "edge": "PXZ", "minNs": 50, "typNs": null, "maxNs": 150, "conditions": "data hold from RE, CL 50 pF", "symbol": "TDOH"},
-    {"from": "/RE", "to": "DRQ", "edge": "PLH", "minNs": null, "typNs": 400, "maxNs": 500, "conditions": "DRQ reset from RE (DRQ is open drain: reset means released)", "symbol": "TDRR"},
-    {"from": "/RE", "to": "INTRQ", "edge": "PLH", "minNs": null, "typNs": 500, "maxNs": 3000, "conditions": "INTRQ reset from RE; times double when clock = 1 MHz", "symbol": "TIRR"},
-    {"from": "/WE", "to": "DRQ", "edge": "PLH", "minNs": null, "typNs": 400, "maxNs": 500, "conditions": "DRQ reset from WE", "symbol": "TDRR"},
-    {"from": "/WE", "to": "INTRQ", "edge": "PLH", "minNs": null, "typNs": 500, "maxNs": 3000, "conditions": "INTRQ reset from WE; times double when clock = 1 MHz", "symbol": "TIRR"}
+    {"from": "/RE", "to": "DRQ", "edge": "PHL", "minNs": null, "typNs": 400, "maxNs": 500, "conditions": "DRQ reset from RE (reset: the output goes low, waveforms page 19)", "symbol": "TDRR"},
+    {"from": "/RE", "to": "INTRQ", "edge": "PHL", "minNs": null, "typNs": 500, "maxNs": 3000, "conditions": "INTRQ reset from RE (reset: the output goes low, waveforms page 19); times double when clock = 1 MHz", "symbol": "TIRR"},
+    {"from": "/WE", "to": "DRQ", "edge": "PHL", "minNs": null, "typNs": 400, "maxNs": 500, "conditions": "DRQ reset from WE (reset: the output goes low, waveforms page 20)", "symbol": "TDRR"},
+    {"from": "/WE", "to": "INTRQ", "edge": "PHL", "minNs": null, "typNs": 500, "maxNs": 3000, "conditions": "INTRQ reset from WE (reset: the output goes low, waveforms page 20); times double when clock = 1 MHz", "symbol": "TIRR"}
   ],
   "timingLimits": [
     {"what": "setup", "pin": "A0,A1,CS", "ref": "RE", "minNs": 50, "symbol": "TSET"},

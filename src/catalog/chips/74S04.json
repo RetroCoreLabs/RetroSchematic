@@ -1,0 +1,230 @@
+{
+  "catalogFormat": "nd-chip",
+  "catalogFormatVersion": 1,
+  "id": "74S04",
+  "family": "74S",
+  "title": "Hex inverter",
+  "package": "DIP-14",
+  "sources": [
+    {
+      "document": "TI SN5404/SN7404/SN74LS04/SN74S04 datasheet SDLS029C",
+      "url": "https://www.ti.com/lit/ds/symlink/sn7404.pdf",
+      "pages": "1, 7",
+      "familyUsed": "SN74S04"
+    }
+  ],
+  "pins": [
+    {
+      "pin": 1,
+      "name": "1A",
+      "role": "input",
+      "text": "input of inverter 1"
+    },
+    {
+      "pin": 2,
+      "name": "1Y",
+      "role": "output",
+      "outputType": "totem-pole",
+      "text": "output of inverter 1: Y = NOT A (function table, page 2)"
+    },
+    {
+      "pin": 3,
+      "name": "2A",
+      "role": "input",
+      "text": "input of inverter 2"
+    },
+    {
+      "pin": 4,
+      "name": "2Y",
+      "role": "output",
+      "outputType": "totem-pole",
+      "text": "output of inverter 2: Y = NOT A (function table, page 2)"
+    },
+    {
+      "pin": 5,
+      "name": "3A",
+      "role": "input",
+      "text": "input of inverter 3"
+    },
+    {
+      "pin": 6,
+      "name": "3Y",
+      "role": "output",
+      "outputType": "totem-pole",
+      "text": "output of inverter 3: Y = NOT A (function table, page 2)"
+    },
+    {
+      "pin": 7,
+      "name": "GND",
+      "role": "ground"
+    },
+    {
+      "pin": 8,
+      "name": "4Y",
+      "role": "output",
+      "outputType": "totem-pole",
+      "text": "output of inverter 4: Y = NOT A (function table, page 2)"
+    },
+    {
+      "pin": 9,
+      "name": "4A",
+      "role": "input",
+      "text": "input of inverter 4"
+    },
+    {
+      "pin": 10,
+      "name": "5Y",
+      "role": "output",
+      "outputType": "totem-pole",
+      "text": "output of inverter 5: Y = NOT A (function table, page 2)"
+    },
+    {
+      "pin": 11,
+      "name": "5A",
+      "role": "input",
+      "text": "input of inverter 5"
+    },
+    {
+      "pin": 12,
+      "name": "6Y",
+      "role": "output",
+      "outputType": "totem-pole",
+      "text": "output of inverter 6: Y = NOT A (function table, page 2)"
+    },
+    {
+      "pin": 13,
+      "name": "6A",
+      "role": "input",
+      "text": "input of inverter 6"
+    },
+    {
+      "pin": 14,
+      "name": "VCC",
+      "role": "power",
+      "voltage": "+5 V"
+    }
+  ],
+  "functions": [
+    {
+      "output": "2",
+      "formula": "1Y = NOT 1A",
+      "text": "1Y is the inverse of 1A."
+    },
+    {
+      "output": "4",
+      "formula": "2Y = NOT 2A",
+      "text": "2Y is the inverse of 2A."
+    },
+    {
+      "output": "6",
+      "formula": "3Y = NOT 3A",
+      "text": "3Y is the inverse of 3A."
+    },
+    {
+      "output": "8",
+      "formula": "4Y = NOT 4A",
+      "text": "4Y is the inverse of 4A."
+    },
+    {
+      "output": "10",
+      "formula": "5Y = NOT 5A",
+      "text": "5Y is the inverse of 5A."
+    },
+    {
+      "output": "12",
+      "formula": "6Y = NOT 6A",
+      "text": "6Y is the inverse of 6A."
+    }
+  ],
+  "state": null,
+  "electrical": {
+    "outputLowMaxCurrentMa": 20,
+    "outputHighMaxCurrentMa": -1,
+    "outputMaxVoltageV": null,
+    "inputSchmitt": false,
+    "notes": ""
+  },
+  "timing": [
+    {
+      "from": "*A",
+      "to": "*Y",
+      "edge": "PLH",
+      "minNs": null,
+      "typNs": 3,
+      "maxNs": 4.5,
+      "conditions": "VCC 5 V, TA 25 C, RL 280 ohm, CL 15 pF"
+    },
+    {
+      "from": "*A",
+      "to": "*Y",
+      "edge": "PHL",
+      "minNs": null,
+      "typNs": 3,
+      "maxNs": 5,
+      "conditions": "VCC 5 V, TA 25 C, RL 280 ohm, CL 15 pF"
+    },
+    {
+      "from": "*A",
+      "to": "*Y",
+      "edge": "PLH",
+      "minNs": null,
+      "typNs": 4.5,
+      "maxNs": null,
+      "conditions": "VCC 5 V, TA 25 C, RL 280 ohm, CL 50 pF"
+    },
+    {
+      "from": "*A",
+      "to": "*Y",
+      "edge": "PHL",
+      "minNs": null,
+      "typNs": 5,
+      "maxNs": null,
+      "conditions": "VCC 5 V, TA 25 C, RL 280 ohm, CL 50 pF"
+    }
+  ],
+  "timingLimits": [],
+  "unknown": [],
+  "notes": "The datasheet gives no minimum propagation delay; minNs is null (the path-delay function uses 0 ns). No setup/hold/pulse-width limits apply to a gate, so timingLimits is empty. Figures are the SN74S04 tables (page 7). The 50 pF rows of the table give only a typical figure, so their maxNs is null.",
+  "behaviour": {
+    "kind": "logic",
+    "source": "1, 7 - TI SN5404/SN7404/SN74LS04/SN74S04 datasheet SDLS029C",
+    "outputs": [
+      {
+        "pin": "1Y",
+        "formula": "1Y = NOT 1A",
+        "type": "totem-pole",
+        "source": "1, 7 - TI SN5404/SN7404/SN74LS04/SN74S04 datasheet SDLS029C"
+      },
+      {
+        "pin": "2Y",
+        "formula": "2Y = NOT 2A",
+        "type": "totem-pole",
+        "source": "1, 7 - TI SN5404/SN7404/SN74LS04/SN74S04 datasheet SDLS029C"
+      },
+      {
+        "pin": "3Y",
+        "formula": "3Y = NOT 3A",
+        "type": "totem-pole",
+        "source": "1, 7 - TI SN5404/SN7404/SN74LS04/SN74S04 datasheet SDLS029C"
+      },
+      {
+        "pin": "4Y",
+        "formula": "4Y = NOT 4A",
+        "type": "totem-pole",
+        "source": "1, 7 - TI SN5404/SN7404/SN74LS04/SN74S04 datasheet SDLS029C"
+      },
+      {
+        "pin": "5Y",
+        "formula": "5Y = NOT 5A",
+        "type": "totem-pole",
+        "source": "1, 7 - TI SN5404/SN7404/SN74LS04/SN74S04 datasheet SDLS029C"
+      },
+      {
+        "pin": "6Y",
+        "formula": "6Y = NOT 6A",
+        "type": "totem-pole",
+        "source": "1, 7 - TI SN5404/SN7404/SN74LS04/SN74S04 datasheet SDLS029C"
+      }
+    ]
+  }
+}

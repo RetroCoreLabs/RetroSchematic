@@ -53,8 +53,9 @@ namespace RetroSchematic.Tests
             Assert.That(ChipCatalog.SchottkyType("Z80A_CPU"), Is.Null);
             Assert.That(ChipCatalog.PlainType("74PCT240"), Is.EqualTo("74240"), "PCT is a family, as in the script");
             ChipCatalog c = Catalog();
-            Assert.That(c.Get("74LS112")!.ReadFrom, Is.EqualTo("74S112"));
-            Assert.That(c.Get("74LS157")!.ReadFrom, Is.EqualTo("74157"), "the plain file comes first");
+            // 74LS112 and 74LS157 have their own files since 2026-11-29 (BUGS.md B25); these two do not
+            Assert.That(c.Get("74LS114")!.ReadFrom, Is.EqualTo("74S114"));
+            Assert.That(c.Get("74ALS157")!.ReadFrom, Is.EqualTo("74157"), "the plain file comes first");
             Assert.That(c.Get("74S112")!.ReadFrom, Is.Null);
         }
 

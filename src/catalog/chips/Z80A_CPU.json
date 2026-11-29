@@ -93,8 +93,10 @@
   },
   "timing": [
     {"from": "PHI", "to": "A0, A1, A2, A3, A4, A5, A6, A7, A8, A9, A10, A11, A12, A13, A14, A15", "edge": "PHL", "minNs": null, "typNs": null, "maxNs": 110, "conditions": "address output delay from the clock, CL 50 pF; add 10 ns per extra 50 pF up to 100 pF for address lines", "symbol": "tD(AD)"},
-    {"from": "/BUSRQ", "to": "A0, A1, A2, A3, A4, A5, A6, A7, A8, A9, A10, A11, A12, A13, A14, A15", "edge": "PXZ", "minNs": null, "typNs": null, "maxNs": 90, "conditions": "address delay to float, CL 50 pF", "symbol": "tF(AD)"},
+    {"from": "PHI", "to": "A0, A1, A2, A3, A4, A5, A6, A7, A8, A9, A10, A11, A12, A13, A14, A15", "edge": "PLH", "minNs": null, "typNs": null, "maxNs": 110, "conditions": "address output delay from the clock, CL 50 pF; add 10 ns per extra 50 pF up to 100 pF for address lines", "symbol": "tD(AD)"},
+    {"from": "PHI", "to": "A0, A1, A2, A3, A4, A5, A6, A7, A8, A9, A10, A11, A12, A13, A14, A15", "edge": "PXZ", "minNs": null, "typNs": null, "maxNs": 90, "conditions": "address delay to float, CL 50 pF", "symbol": "tF(AD)"},
     {"from": "PHI", "to": "D0, D1, D2, D3, D4, D5, D6, D7", "edge": "PHL", "minNs": null, "typNs": null, "maxNs": 150, "conditions": "data output delay, CL 50 pF; add 10 ns per extra 50 pF up to 200 pF for the data bus", "symbol": "tD(D)"},
+    {"from": "PHI", "to": "D0, D1, D2, D3, D4, D5, D6, D7", "edge": "PLH", "minNs": null, "typNs": null, "maxNs": 150, "conditions": "data output delay, CL 50 pF; add 10 ns per extra 50 pF up to 200 pF for the data bus", "symbol": "tD(D)"},
     {"from": "PHI", "to": "D0, D1, D2, D3, D4, D5, D6, D7", "edge": "PXZ", "minNs": null, "typNs": null, "maxNs": 90, "conditions": "data delay to float during write cycle", "symbol": "tF(D)"},
     {"from": "PHI", "to": "/MREQ", "edge": "PHL", "minNs": null, "typNs": null, "maxNs": 85, "conditions": "from falling edge of clock, CL 50 pF", "symbol": "tDL(MR)"},
     {"from": "PHI", "to": "/MREQ", "edge": "PLH", "minNs": null, "typNs": null, "maxNs": 85, "conditions": "from rising or falling edge of clock (tDH(MR), tDH-bar(MR)), CL 50 pF", "symbol": "tDH(MR)"},

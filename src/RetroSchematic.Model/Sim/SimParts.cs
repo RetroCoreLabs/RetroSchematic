@@ -124,6 +124,9 @@ namespace RetroSchematic.Model
         // the pins each entry of Arcs stands for (TimingPins.Resolve); empty for a loose entry
         public List<TimingPath>[] ArcPaths = System.Array.Empty<List<TimingPath>>();
         public readonly List<string> Unknowns = new();
+        // empty, or why the chip has no delays of its own (a family part read from another
+        // family's file, BUGS.md B25)
+        public string DelaysNotOwn = "";
         public bool ClockReadsStored;
         public bool Dirty;
         public bool Started;

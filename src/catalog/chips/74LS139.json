@@ -1,0 +1,310 @@
+{
+  "catalogFormat": "nd-chip",
+  "catalogFormatVersion": 1,
+  "id": "74LS139",
+  "family": "74LS",
+  "title": "Dual 2-line to 4-line decoders/demultiplexers",
+  "package": "DIP-16",
+  "sources": [
+    {
+      "document": "TI The TTL Data Book for Design Engineers, 2nd ed. (1976), section 7, SN54LS138/SN54LS139/SN74LS138/SN74LS139 decoders/demultiplexers (revised October 1976)",
+      "url": "http://www.bitsavers.org/components/ti/_dataBooks/1976_TI_The_TTL_Data_Book_2ed/07.pdf",
+      "pages": "book pages 7-135, 7-136 (PDF pages 134, 135)",
+      "familyUsed": "SN74LS139"
+    },
+    {
+      "document": "TI SN54LS139A/SN54S139/SN74LS139A/SN74S139A datasheet SDLS013A (December 1972, revised March 1988)",
+      "url": "https://www.ti.com/lit/ds/symlink/sn74ls139a.pdf",
+      "pages": "1, 2, 3, 4",
+      "familyUsed": "SN74LS139A"
+    }
+  ],
+  "pins": [
+    {
+      "pin": 1,
+      "name": "1G",
+      "inverted": true,
+      "role": "enable",
+      "active": "low",
+      "controls": [
+        "4",
+        "5",
+        "6",
+        "7"
+      ],
+      "whenInactive": "high",
+      "text": "enable of decoder 1, active low; while it is high 1Y0-1Y3 are all high (function table, page 1)"
+    },
+    {
+      "pin": 2,
+      "name": "1A",
+      "role": "input",
+      "text": "select input A of decoder 1, low bit of B,A"
+    },
+    {
+      "pin": 3,
+      "name": "1B",
+      "role": "input",
+      "text": "select input B of decoder 1, high bit of B,A"
+    },
+    {
+      "pin": 4,
+      "name": "1Y0",
+      "role": "output",
+      "outputType": "totem-pole",
+      "text": "output 1Y0; goes low when decoder 1 is enabled and B,A = 0, else high (function table, page 1)"
+    },
+    {
+      "pin": 5,
+      "name": "1Y1",
+      "role": "output",
+      "outputType": "totem-pole",
+      "text": "output 1Y1; goes low when decoder 1 is enabled and B,A = 1, else high (function table, page 1)"
+    },
+    {
+      "pin": 6,
+      "name": "1Y2",
+      "role": "output",
+      "outputType": "totem-pole",
+      "text": "output 1Y2; goes low when decoder 1 is enabled and B,A = 2, else high (function table, page 1)"
+    },
+    {
+      "pin": 7,
+      "name": "1Y3",
+      "role": "output",
+      "outputType": "totem-pole",
+      "text": "output 1Y3; goes low when decoder 1 is enabled and B,A = 3, else high (function table, page 1)"
+    },
+    {
+      "pin": 8,
+      "name": "GND",
+      "role": "ground"
+    },
+    {
+      "pin": 9,
+      "name": "2Y3",
+      "role": "output",
+      "outputType": "totem-pole",
+      "text": "output 2Y3; goes low when decoder 2 is enabled and B,A = 3, else high (function table, page 1)"
+    },
+    {
+      "pin": 10,
+      "name": "2Y2",
+      "role": "output",
+      "outputType": "totem-pole",
+      "text": "output 2Y2; goes low when decoder 2 is enabled and B,A = 2, else high (function table, page 1)"
+    },
+    {
+      "pin": 11,
+      "name": "2Y1",
+      "role": "output",
+      "outputType": "totem-pole",
+      "text": "output 2Y1; goes low when decoder 2 is enabled and B,A = 1, else high (function table, page 1)"
+    },
+    {
+      "pin": 12,
+      "name": "2Y0",
+      "role": "output",
+      "outputType": "totem-pole",
+      "text": "output 2Y0; goes low when decoder 2 is enabled and B,A = 0, else high (function table, page 1)"
+    },
+    {
+      "pin": 13,
+      "name": "2B",
+      "role": "input",
+      "text": "select input B of decoder 2, high bit of B,A"
+    },
+    {
+      "pin": 14,
+      "name": "2A",
+      "role": "input",
+      "text": "select input A of decoder 2, low bit of B,A"
+    },
+    {
+      "pin": 15,
+      "name": "2G",
+      "inverted": true,
+      "role": "enable",
+      "active": "low",
+      "controls": [
+        "12",
+        "11",
+        "10",
+        "9"
+      ],
+      "whenInactive": "high",
+      "text": "enable of decoder 2, active low; while it is high 2Y0-2Y3 are all high (function table, page 1)"
+    },
+    {
+      "pin": 16,
+      "name": "VCC",
+      "role": "power",
+      "voltage": "+5 V"
+    }
+  ],
+  "functions": [
+    {
+      "output": "4",
+      "formula": "1Y0 = NOT(/1G' AND 1B' AND 1A')",
+      "text": "1Y0 is low when 1G is low and 1B,1A = 0; high otherwise."
+    },
+    {
+      "output": "5",
+      "formula": "1Y1 = NOT(/1G' AND 1B' AND 1A)",
+      "text": "1Y1 is low when 1G is low and 1B,1A = 1; high otherwise."
+    },
+    {
+      "output": "6",
+      "formula": "1Y2 = NOT(/1G' AND 1B AND 1A')",
+      "text": "1Y2 is low when 1G is low and 1B,1A = 2; high otherwise."
+    },
+    {
+      "output": "7",
+      "formula": "1Y3 = NOT(/1G' AND 1B AND 1A)",
+      "text": "1Y3 is low when 1G is low and 1B,1A = 3; high otherwise."
+    },
+    {
+      "output": "12",
+      "formula": "2Y0 = NOT(/2G' AND 2B' AND 2A')",
+      "text": "2Y0 is low when 2G is low and 2B,2A = 0; high otherwise."
+    },
+    {
+      "output": "11",
+      "formula": "2Y1 = NOT(/2G' AND 2B' AND 2A)",
+      "text": "2Y1 is low when 2G is low and 2B,2A = 1; high otherwise."
+    },
+    {
+      "output": "10",
+      "formula": "2Y2 = NOT(/2G' AND 2B AND 2A')",
+      "text": "2Y2 is low when 2G is low and 2B,2A = 2; high otherwise."
+    },
+    {
+      "output": "9",
+      "formula": "2Y3 = NOT(/2G' AND 2B AND 2A)",
+      "text": "2Y3 is low when 2G is low and 2B,2A = 3; high otherwise."
+    }
+  ],
+  "state": null,
+  "electrical": {
+    "outputLowMaxCurrentMa": 8,
+    "outputHighMaxCurrentMa": -0.4,
+    "outputMaxVoltageV": null,
+    "inputSchmitt": false,
+    "notes": "SN74LS139 figures, 1976 TTL Data Book book page 7-136: IOL 8 mA, IOH -400 uA."
+  },
+  "timing": [
+    {
+      "from": "*A, *B",
+      "to": "*Y0, *Y1, *Y2, *Y3",
+      "edge": "PLH",
+      "minNs": null,
+      "typNs": 13,
+      "maxNs": 20,
+      "conditions": "VCC 5 V, TA 25 C, RL 2 kohm, CL 15 pF; 2 levels of delay"
+    },
+    {
+      "from": "*A, *B",
+      "to": "*Y0, *Y1, *Y2, *Y3",
+      "edge": "PHL",
+      "minNs": null,
+      "typNs": 22,
+      "maxNs": 33,
+      "conditions": "VCC 5 V, TA 25 C, RL 2 kohm, CL 15 pF; 2 levels of delay"
+    },
+    {
+      "from": "*A, *B",
+      "to": "*Y0, *Y1, *Y2, *Y3",
+      "edge": "PLH",
+      "minNs": null,
+      "typNs": 18,
+      "maxNs": 29,
+      "conditions": "VCC 5 V, TA 25 C, RL 2 kohm, CL 15 pF; 3 levels of delay"
+    },
+    {
+      "from": "*A, *B",
+      "to": "*Y0, *Y1, *Y2, *Y3",
+      "edge": "PHL",
+      "minNs": null,
+      "typNs": 25,
+      "maxNs": 38,
+      "conditions": "VCC 5 V, TA 25 C, RL 2 kohm, CL 15 pF; 3 levels of delay"
+    },
+    {
+      "from": "/*G",
+      "to": "*Y0, *Y1, *Y2, *Y3",
+      "edge": "PLH",
+      "minNs": null,
+      "typNs": 16,
+      "maxNs": 24,
+      "conditions": "VCC 5 V, TA 25 C, RL 2 kohm, CL 15 pF; 2 levels of delay"
+    },
+    {
+      "from": "/*G",
+      "to": "*Y0, *Y1, *Y2, *Y3",
+      "edge": "PHL",
+      "minNs": null,
+      "typNs": 21,
+      "maxNs": 32,
+      "conditions": "VCC 5 V, TA 25 C, RL 2 kohm, CL 15 pF; 2 levels of delay"
+    }
+  ],
+  "timingLimits": [],
+  "unknown": [
+    "The datasheet does not say which select-to-output paths have 2 and which have 3 levels of delay."
+  ],
+  "notes": "Timing is the SN74LS139 table of the 1976 TI TTL Data Book (book page 7-136, CL 15 pF, RL 2 kohm): select 2 levels tPLH 13/20, tPHL 22/33; 3 levels tPLH 18/29, tPHL 25/38; enable 2 levels tPLH 16/24, tPHL 21/32 ns typ/max. These equal the SN74LS139A figures of SDLS013A page 3. The 1976 book pin assignment (page 7-135) equals this file's pins. Pin text and behaviour sources still cite the SDLS013A sheet.",
+  "behaviour": {
+    "kind": "logic",
+    "source": "pages 1, 2 - TI SN54LS139A/SN54S139/SN74LS139A/SN74S139A datasheet SDLS013A (December 1972, revised March 1988)",
+    "outputs": [
+      {
+        "pin": "1Y0",
+        "formula": "1Y0 = NOT(/1G' AND 1B' AND 1A')",
+        "type": "totem-pole",
+        "source": "pages 1, 2 - TI SN54LS139A/SN54S139/SN74LS139A/SN74S139A datasheet SDLS013A (December 1972, revised March 1988) (function table)"
+      },
+      {
+        "pin": "1Y1",
+        "formula": "1Y1 = NOT(/1G' AND 1B' AND 1A)",
+        "type": "totem-pole",
+        "source": "pages 1, 2 - TI SN54LS139A/SN54S139/SN74LS139A/SN74S139A datasheet SDLS013A (December 1972, revised March 1988) (function table)"
+      },
+      {
+        "pin": "1Y2",
+        "formula": "1Y2 = NOT(/1G' AND 1B AND 1A')",
+        "type": "totem-pole",
+        "source": "pages 1, 2 - TI SN54LS139A/SN54S139/SN74LS139A/SN74S139A datasheet SDLS013A (December 1972, revised March 1988) (function table)"
+      },
+      {
+        "pin": "1Y3",
+        "formula": "1Y3 = NOT(/1G' AND 1B AND 1A)",
+        "type": "totem-pole",
+        "source": "pages 1, 2 - TI SN54LS139A/SN54S139/SN74LS139A/SN74S139A datasheet SDLS013A (December 1972, revised March 1988) (function table)"
+      },
+      {
+        "pin": "2Y0",
+        "formula": "2Y0 = NOT(/2G' AND 2B' AND 2A')",
+        "type": "totem-pole",
+        "source": "pages 1, 2 - TI SN54LS139A/SN54S139/SN74LS139A/SN74S139A datasheet SDLS013A (December 1972, revised March 1988) (function table)"
+      },
+      {
+        "pin": "2Y1",
+        "formula": "2Y1 = NOT(/2G' AND 2B' AND 2A)",
+        "type": "totem-pole",
+        "source": "pages 1, 2 - TI SN54LS139A/SN54S139/SN74LS139A/SN74S139A datasheet SDLS013A (December 1972, revised March 1988) (function table)"
+      },
+      {
+        "pin": "2Y2",
+        "formula": "2Y2 = NOT(/2G' AND 2B AND 2A')",
+        "type": "totem-pole",
+        "source": "pages 1, 2 - TI SN54LS139A/SN54S139/SN74LS139A/SN74S139A datasheet SDLS013A (December 1972, revised March 1988) (function table)"
+      },
+      {
+        "pin": "2Y3",
+        "formula": "2Y3 = NOT(/2G' AND 2B AND 2A)",
+        "type": "totem-pole",
+        "source": "pages 1, 2 - TI SN54LS139A/SN54S139/SN74LS139A/SN74S139A datasheet SDLS013A (December 1972, revised March 1988) (function table)"
+      }
+    ]
+  }
+}

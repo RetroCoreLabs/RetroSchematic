@@ -108,7 +108,7 @@
   "timing": [
     {
       "from": "D",
-      "to": "A",
+      "to": "A, B",
       "edge": "PLH",
       "minNs": null,
       "typNs": 15,
@@ -118,7 +118,7 @@
     },
     {
       "from": "D",
-      "to": "A",
+      "to": "A, B",
       "edge": "PHL",
       "minNs": null,
       "typNs": 15,
@@ -128,7 +128,7 @@
     },
     {
       "from": "D",
-      "to": "A",
+      "to": "A, B",
       "edge": "rise",
       "minNs": null,
       "typNs": 20,
@@ -137,8 +137,18 @@
       "symbol": "tt(OD)"
     },
     {
+      "from": "D",
+      "to": "A, B",
+      "edge": "fall",
+      "minNs": null,
+      "typNs": 20,
+      "maxNs": 30,
+      "conditions": "VCC 5 V, TA 25 C, RL 54 ohm; differential output transition time, given once for both directions",
+      "symbol": "tt(OD)"
+    },
+    {
       "from": "DE",
-      "to": "A",
+      "to": "A, B",
       "edge": "PZH",
       "minNs": null,
       "typNs": 85,
@@ -147,7 +157,7 @@
     },
     {
       "from": "DE",
-      "to": "A",
+      "to": "A, B",
       "edge": "PZL",
       "minNs": null,
       "typNs": 40,
@@ -156,7 +166,7 @@
     },
     {
       "from": "DE",
-      "to": "A",
+      "to": "A, B",
       "edge": "PHZ",
       "minNs": null,
       "typNs": 150,
@@ -165,7 +175,7 @@
     },
     {
       "from": "DE",
-      "to": "A",
+      "to": "A, B",
       "edge": "PLZ",
       "minNs": null,
       "typNs": 20,
@@ -173,7 +183,7 @@
       "conditions": "VCC 5 V, TA 25 C, RL 110 ohm"
     },
     {
-      "from": "A",
+      "from": "A, B",
       "to": "R",
       "edge": "PLH",
       "minNs": null,
@@ -182,7 +192,7 @@
       "conditions": "VCC 5 V, TA 25 C, CL 15 pF, VID 0 to 3 V"
     },
     {
-      "from": "A",
+      "from": "A, B",
       "to": "R",
       "edge": "PHL",
       "minNs": null,

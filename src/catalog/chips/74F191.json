@@ -1,0 +1,554 @@
+{
+  "catalogFormat": "nd-chip",
+  "catalogFormatVersion": 1,
+  "id": "74F191",
+  "family": "74F",
+  "title": "Synchronous up/down counter",
+  "package": "DIP-16",
+  "sources": [
+    {
+      "document": "Fairchild FAST Data Book (1985), 54F/74F191 Up/Down Binary Counter With Preset and Ripple Clock",
+      "url": "https://bitsavers.mirrorservice.org/components/fairchild/_dataBooks/1985_Fairchild_FAST_Data_Book.pdf",
+      "pages": "book pages 4-117 to 4-121 (PDF pages 162-166)",
+      "familyUsed": "74F191"
+    }
+  ],
+  "pins": [
+    {
+      "pin": 16,
+      "name": "VCC",
+      "role": "power",
+      "voltage": "+5 V"
+    },
+    {
+      "pin": 8,
+      "name": "GND",
+      "role": "ground"
+    },
+    {
+      "pin": 15,
+      "name": "A",
+      "role": "input",
+      "text": "data input (preset)"
+    },
+    {
+      "pin": 1,
+      "name": "B",
+      "role": "input",
+      "text": "data input (preset)"
+    },
+    {
+      "pin": 10,
+      "name": "C",
+      "role": "input",
+      "text": "data input (preset)"
+    },
+    {
+      "pin": 9,
+      "name": "D",
+      "role": "input",
+      "text": "data input (preset)"
+    },
+    {
+      "pin": 11,
+      "name": "LOAD",
+      "inverted": true,
+      "role": "input",
+      "async": true,
+      "active": "low",
+      "text": "low: QA..QD take A..D at once, independent of the clock"
+    },
+    {
+      "pin": 4,
+      "name": "G",
+      "inverted": true,
+      "role": "input",
+      "text": "count enable, active low: high inhibits counting; may change with the clock in either state if setup and hold times are met (page 4-118)"
+    },
+    {
+      "pin": 5,
+      "name": "D/U",
+      "inverted": true,
+      "role": "input",
+      "text": "down/up: low counts up, high counts down"
+    },
+    {
+      "pin": 14,
+      "name": "CLOCK",
+      "role": "clock",
+      "edge": "rising",
+      "text": "clock; the outputs change on its low-to-high edge while the enable input is low (page 4-118)"
+    },
+    {
+      "pin": 3,
+      "name": "QA",
+      "role": "output",
+      "outputType": "totem-pole",
+      "text": "counter output QA, lowest bit (page 4-118)"
+    },
+    {
+      "pin": 2,
+      "name": "QB",
+      "role": "output",
+      "outputType": "totem-pole",
+      "text": "counter output QB (page 4-118)"
+    },
+    {
+      "pin": 6,
+      "name": "QC",
+      "role": "output",
+      "outputType": "totem-pole",
+      "text": "counter output QC (page 4-118)"
+    },
+    {
+      "pin": 7,
+      "name": "QD",
+      "role": "output",
+      "outputType": "totem-pole",
+      "text": "counter output QD, top bit (page 4-118)"
+    },
+    {
+      "pin": 12,
+      "name": "MAX/MIN",
+      "role": "output",
+      "outputType": "totem-pole",
+      "text": "terminal count output (Fairchild TC), active high: goes high at 0 counting down or at 15 counting up and stays high until the state changes or D/U' changes; not to be used as a clock, it can show decoding spikes (page 4-118)"
+    },
+    {
+      "pin": 13,
+      "name": "RIPPLE CLOCK",
+      "inverted": true,
+      "role": "output",
+      "outputType": "totem-pole",
+      "text": "ripple clock output (Fairchild RC), normally high; when G' is low and TC is high it goes low when the clock next goes low and stays low until the clock goes high again; feeds the enable or clock of the next counter (page 4-118)"
+    }
+  ],
+  "functions": [
+    {
+      "output": "3,2,6,7",
+      "formula": "QA..QD = Q[0..3]",
+      "text": "The four counter bits (QA least significant)."
+    },
+    {
+      "output": "12",
+      "formula": "MAX/MIN = (/D/U = L AND Q = 15) OR (/D/U = H AND Q = 0)",
+      "text": "High while the count is 15 counting up or 0 counting down; stays high until the state or the direction changes (Functional Description, page 4-118)."
+    },
+    {
+      "output": "13",
+      "formula": "/RIPPLE CLOCK = NOT (MAX/MIN AND /G = L AND CLOCK = L)",
+      "text": "Low while the clock is low, G' is low and TC is high, else high (RC truth table, page 4-118); used to cascade into the next counter's enable or clock."
+    }
+  ],
+  "state": {
+    "bits": 4,
+    "changesOn": "rising edge of CLOCK",
+    "rules": [
+      "LOAD' low: Q = D,C,B,A at once, independent of the clock (asynchronous)",
+      "G' high: counting inhibited, Q holds",
+      "G' low, D/U' low: Q = Q + 1 (mod 16) at the rising clock edge",
+      "G' low, D/U' high: Q = Q - 1 (mod 16) at the rising clock edge",
+      "G' and D/U' may change with the clock in either state, provided the setup and hold times are met (page 4-118)"
+    ]
+  },
+  "electrical": {
+    "outputLowMaxCurrentMa": null,
+    "outputHighMaxCurrentMa": null,
+    "outputMaxVoltageV": null,
+    "inputSchmitt": false,
+    "notes": "Fairchild gives the load as unit loads only (page 4-117): outputs 25 U.L. high / 12.5 U.L. low; CE input 0.5/1.125 U.L., other inputs 0.5/0.375 U.L. The U.L. definition is in the book's section 3, not read."
+  },
+  "timing": [
+    {
+      "from": "/LOAD",
+      "to": "QA, QB, QC, QD",
+      "edge": "PLH",
+      "minNs": 5,
+      "typNs": 8.5,
+      "maxNs": 11,
+      "conditions": "VCC 5 V, TA 25 C, CL 50 pF; RL in the book's section 3, not read"
+    },
+    {
+      "from": "/LOAD",
+      "to": "QA, QB, QC, QD",
+      "edge": "PHL",
+      "minNs": 5.5,
+      "typNs": 9,
+      "maxNs": 12,
+      "conditions": "VCC 5 V, TA 25 C, CL 50 pF; RL in the book's section 3, not read"
+    },
+    {
+      "from": "A",
+      "to": "QA",
+      "edge": "PLH",
+      "minNs": 3,
+      "typNs": 4.5,
+      "maxNs": 7,
+      "conditions": "VCC 5 V, TA 25 C, CL 50 pF; RL in the book's section 3, not read"
+    },
+    {
+      "from": "B",
+      "to": "QB",
+      "edge": "PLH",
+      "minNs": 3,
+      "typNs": 4.5,
+      "maxNs": 7,
+      "conditions": "VCC 5 V, TA 25 C, CL 50 pF; RL in the book's section 3, not read"
+    },
+    {
+      "from": "C",
+      "to": "QC",
+      "edge": "PLH",
+      "minNs": 3,
+      "typNs": 4.5,
+      "maxNs": 7,
+      "conditions": "VCC 5 V, TA 25 C, CL 50 pF; RL in the book's section 3, not read"
+    },
+    {
+      "from": "D",
+      "to": "QD",
+      "edge": "PLH",
+      "minNs": 3,
+      "typNs": 4.5,
+      "maxNs": 7,
+      "conditions": "VCC 5 V, TA 25 C, CL 50 pF; RL in the book's section 3, not read"
+    },
+    {
+      "from": "A",
+      "to": "QA",
+      "edge": "PHL",
+      "minNs": 6,
+      "typNs": 10,
+      "maxNs": 13,
+      "conditions": "VCC 5 V, TA 25 C, CL 50 pF; RL in the book's section 3, not read"
+    },
+    {
+      "from": "B",
+      "to": "QB",
+      "edge": "PHL",
+      "minNs": 6,
+      "typNs": 10,
+      "maxNs": 13,
+      "conditions": "VCC 5 V, TA 25 C, CL 50 pF; RL in the book's section 3, not read"
+    },
+    {
+      "from": "C",
+      "to": "QC",
+      "edge": "PHL",
+      "minNs": 6,
+      "typNs": 10,
+      "maxNs": 13,
+      "conditions": "VCC 5 V, TA 25 C, CL 50 pF; RL in the book's section 3, not read"
+    },
+    {
+      "from": "D",
+      "to": "QD",
+      "edge": "PHL",
+      "minNs": 6,
+      "typNs": 10,
+      "maxNs": 13,
+      "conditions": "VCC 5 V, TA 25 C, CL 50 pF; RL in the book's section 3, not read"
+    },
+    {
+      "from": "CLOCK",
+      "to": "/RIPPLE CLOCK",
+      "edge": "PLH",
+      "minNs": 3,
+      "typNs": 5.5,
+      "maxNs": 7.5,
+      "conditions": "VCC 5 V, TA 25 C, CL 50 pF; RL in the book's section 3, not read"
+    },
+    {
+      "from": "CLOCK",
+      "to": "/RIPPLE CLOCK",
+      "edge": "PHL",
+      "minNs": 3,
+      "typNs": 5,
+      "maxNs": 7,
+      "conditions": "VCC 5 V, TA 25 C, CL 50 pF; RL in the book's section 3, not read"
+    },
+    {
+      "from": "CLOCK",
+      "to": "QA, QB, QC, QD",
+      "edge": "PLH",
+      "minNs": 3,
+      "typNs": 5.5,
+      "maxNs": 7.5,
+      "conditions": "VCC 5 V, TA 25 C, CL 50 pF; RL in the book's section 3, not read"
+    },
+    {
+      "from": "CLOCK",
+      "to": "QA, QB, QC, QD",
+      "edge": "PHL",
+      "minNs": 5,
+      "typNs": 8.5,
+      "maxNs": 11,
+      "conditions": "VCC 5 V, TA 25 C, CL 50 pF; RL in the book's section 3, not read"
+    },
+    {
+      "from": "CLOCK",
+      "to": "MAX/MIN",
+      "edge": "PLH",
+      "minNs": 6,
+      "typNs": 10,
+      "maxNs": 13,
+      "conditions": "VCC 5 V, TA 25 C, CL 50 pF; RL in the book's section 3, not read"
+    },
+    {
+      "from": "CLOCK",
+      "to": "MAX/MIN",
+      "edge": "PHL",
+      "minNs": 5,
+      "typNs": 8.5,
+      "maxNs": 11,
+      "conditions": "VCC 5 V, TA 25 C, CL 50 pF; RL in the book's section 3, not read"
+    },
+    {
+      "from": "/G",
+      "to": "/RIPPLE CLOCK",
+      "edge": "PLH",
+      "minNs": 3,
+      "typNs": 5,
+      "maxNs": 7,
+      "conditions": "VCC 5 V, TA 25 C, CL 50 pF; RL in the book's section 3, not read"
+    },
+    {
+      "from": "/G",
+      "to": "/RIPPLE CLOCK",
+      "edge": "PHL",
+      "minNs": 3,
+      "typNs": 5.5,
+      "maxNs": 7,
+      "conditions": "VCC 5 V, TA 25 C, CL 50 pF; RL in the book's section 3, not read"
+    },
+    {
+      "from": "/D/U",
+      "to": "/RIPPLE CLOCK",
+      "edge": "PLH",
+      "minNs": 7,
+      "typNs": 11,
+      "maxNs": 18,
+      "conditions": "VCC 5 V, TA 25 C, CL 50 pF; RL in the book's section 3, not read"
+    },
+    {
+      "from": "/D/U",
+      "to": "/RIPPLE CLOCK",
+      "edge": "PHL",
+      "minNs": 5.5,
+      "typNs": 9,
+      "maxNs": 12,
+      "conditions": "VCC 5 V, TA 25 C, CL 50 pF; RL in the book's section 3, not read"
+    },
+    {
+      "from": "/D/U",
+      "to": "MAX/MIN",
+      "edge": "PLH",
+      "minNs": 4,
+      "typNs": 7,
+      "maxNs": 10,
+      "conditions": "VCC 5 V, TA 25 C, CL 50 pF; RL in the book's section 3, not read"
+    },
+    {
+      "from": "/D/U",
+      "to": "MAX/MIN",
+      "edge": "PHL",
+      "minNs": 4,
+      "typNs": 6.5,
+      "maxNs": 10,
+      "conditions": "VCC 5 V, TA 25 C, CL 50 pF; RL in the book's section 3, not read"
+    }
+  ],
+  "timingLimits": [
+    {
+      "what": "maxClockFrequency",
+      "pin": "CLOCK",
+      "minMHz": 100,
+      "typMHz": 125,
+      "text": "fmax at TA 25 C: min 100, typ 125 MHz; 74F over the commercial range: 90 MHz min",
+      "ref": null
+    },
+    {
+      "what": "pulseWidth",
+      "pin": "CLOCK",
+      "minNs": 5,
+      "text": "CP pulse width low",
+      "ref": null
+    },
+    {
+      "what": "pulseWidth",
+      "pin": "/LOAD",
+      "minNs": 6,
+      "text": "PL pulse width low",
+      "ref": null
+    },
+    {
+      "what": "setup",
+      "pin": "A..D",
+      "ref": "/LOAD",
+      "minNs": 5,
+      "text": "Pn to PL, high or low"
+    },
+    {
+      "what": "hold",
+      "pin": "A..D",
+      "ref": "/LOAD",
+      "minNs": 2,
+      "text": "Pn to PL, high or low"
+    },
+    {
+      "what": "setup",
+      "pin": "/G",
+      "ref": "CLOCK",
+      "minNs": 10,
+      "text": "CE low to CP"
+    },
+    {
+      "what": "hold",
+      "pin": "/G",
+      "ref": "CLOCK",
+      "minNs": 0,
+      "text": "CE low to CP"
+    },
+    {
+      "what": "setup",
+      "pin": "/D/U",
+      "ref": "CLOCK",
+      "minNs": 12,
+      "text": "U/D to CP, high or low"
+    },
+    {
+      "what": "hold",
+      "pin": "/D/U",
+      "ref": "CLOCK",
+      "minNs": 0,
+      "text": "U/D to CP, high or low"
+    },
+    {
+      "what": "recovery",
+      "pin": "/LOAD",
+      "ref": "CLOCK",
+      "minNs": 6,
+      "text": "PL to CP"
+    }
+  ],
+  "unknown": [
+    "outputLowMaxCurrentMa and outputHighMaxCurrentMa: the 74F191 pages give output drive in unit loads only (25/12.5 U.L., page 4-117); the mA value of a unit load is in section 3 of the book, which was not read.",
+    "Load resistor of the AC figures: the table (page 4-120) gives CL 50 pF and refers to section 3 for the load, which was not read.",
+    "The exact gate logic of MAX/MIN (TC) and RIPPLE CLOCK' (RC) is read from the Functional Description and the RC truth table (page 4-118), not traced through the logic diagram (page 4-119)."
+  ],
+  "notes": "The 74F191 is in the Fairchild FAST book; TI's SN74F191 datasheet was not found (ti.com answers 404). Fairchild pin names: P0-P3 = A-D, Q0-Q3 = QA-QD, PL = LOAD', CE = G', U/D = D/U', CP = CLOCK, TC = MAX/MIN, RC = RIPPLE CLOCK'; pin numbers are the same (page 4-117). Timing is the TA 25 C column of the AC table (page 4-120); the 74F commercial column has the same minimums and maximums 1 to 2 ns higher. The table adds CE to RC delays, written here as /G to /RIPPLE CLOCK. Timing limits are the 74F commercial column (page 4-121). Unlike the plain 74191, CE and U/D may change with the clock in either state as long as setup and hold are met (page 4-118).",
+  "behaviour": {
+    "kind": "logic",
+    "source": "book pages 4-117 to 4-119 (PDF pages 162-164) - Fairchild FAST Data Book (1985), 54F/74F191 Up/Down Binary Counter With Preset and Ripple Clock",
+    "stored": [
+      {
+        "name": "FA",
+        "kind": "counter",
+        "next": "FA = FA XOR (/G AND ((/D/U AND 1) OR (NOT /D/U AND 1)))",
+        "clock": {
+          "pin": "CLOCK",
+          "edge": "rising"
+        },
+        "async": [
+          {
+            "when": "NOT /LOAD",
+            "value": "A"
+          }
+        ],
+        "source": "book pages 4-117 to 4-119 (PDF pages 162-164) - Fairchild FAST Data Book (1985), 54F/74F191 Up/Down Binary Counter With Preset and Ripple Clock (Mode Select Table, page 4-118: PL low presets at once; CE low counts, U/D low up, high down)"
+      },
+      {
+        "name": "FB",
+        "kind": "counter",
+        "next": "FB = FB XOR (/G AND ((/D/U AND NOT FA) OR (NOT /D/U AND FA)))",
+        "clock": {
+          "pin": "CLOCK",
+          "edge": "rising"
+        },
+        "async": [
+          {
+            "when": "NOT /LOAD",
+            "value": "B"
+          }
+        ],
+        "source": "book pages 4-117 to 4-119 (PDF pages 162-164) - Fairchild FAST Data Book (1985), 54F/74F191 Up/Down Binary Counter With Preset and Ripple Clock (Mode Select Table, page 4-118: PL low presets at once; CE low counts, U/D low up, high down)"
+      },
+      {
+        "name": "FC",
+        "kind": "counter",
+        "next": "FC = FC XOR (/G AND ((/D/U AND NOT FA AND NOT FB) OR (NOT /D/U AND FA AND FB)))",
+        "clock": {
+          "pin": "CLOCK",
+          "edge": "rising"
+        },
+        "async": [
+          {
+            "when": "NOT /LOAD",
+            "value": "C"
+          }
+        ],
+        "source": "book pages 4-117 to 4-119 (PDF pages 162-164) - Fairchild FAST Data Book (1985), 54F/74F191 Up/Down Binary Counter With Preset and Ripple Clock (Mode Select Table, page 4-118: PL low presets at once; CE low counts, U/D low up, high down)"
+      },
+      {
+        "name": "FD",
+        "kind": "counter",
+        "next": "FD = FD XOR (/G AND ((/D/U AND NOT FA AND NOT FB AND NOT FC) OR (NOT /D/U AND FA AND FB AND FC)))",
+        "clock": {
+          "pin": "CLOCK",
+          "edge": "rising"
+        },
+        "async": [
+          {
+            "when": "NOT /LOAD",
+            "value": "D"
+          }
+        ],
+        "source": "book pages 4-117 to 4-119 (PDF pages 162-164) - Fairchild FAST Data Book (1985), 54F/74F191 Up/Down Binary Counter With Preset and Ripple Clock (Mode Select Table, page 4-118: PL low presets at once; CE low counts, U/D low up, high down)"
+      }
+    ],
+    "internal": [
+      {
+        "formula": "MAXMIN = (NOT /D/U AND FA AND FB AND FC AND FD) OR (/D/U AND NOT FA AND NOT FB AND NOT FC AND NOT FD)",
+        "source": "book pages 4-117 to 4-119 (PDF pages 162-164) - Fairchild FAST Data Book (1985), 54F/74F191 Up/Down Binary Counter With Preset and Ripple Clock (Functional Description, page 4-118: TC high at 0 counting down and at 15 counting up)"
+      }
+    ],
+    "outputs": [
+      {
+        "pin": "QA",
+        "formula": "QA = FA",
+        "type": "totem-pole",
+        "source": "book pages 4-117 to 4-119 (PDF pages 162-164) - Fairchild FAST Data Book (1985), 54F/74F191 Up/Down Binary Counter With Preset and Ripple Clock"
+      },
+      {
+        "pin": "QB",
+        "formula": "QB = FB",
+        "type": "totem-pole",
+        "source": "book pages 4-117 to 4-119 (PDF pages 162-164) - Fairchild FAST Data Book (1985), 54F/74F191 Up/Down Binary Counter With Preset and Ripple Clock"
+      },
+      {
+        "pin": "QC",
+        "formula": "QC = FC",
+        "type": "totem-pole",
+        "source": "book pages 4-117 to 4-119 (PDF pages 162-164) - Fairchild FAST Data Book (1985), 54F/74F191 Up/Down Binary Counter With Preset and Ripple Clock"
+      },
+      {
+        "pin": "QD",
+        "formula": "QD = FD",
+        "type": "totem-pole",
+        "source": "book pages 4-117 to 4-119 (PDF pages 162-164) - Fairchild FAST Data Book (1985), 54F/74F191 Up/Down Binary Counter With Preset and Ripple Clock"
+      },
+      {
+        "pin": "MAX/MIN",
+        "formula": "MAX/MIN = MAXMIN",
+        "type": "totem-pole",
+        "source": "book pages 4-117 to 4-119 (PDF pages 162-164) - Fairchild FAST Data Book (1985), 54F/74F191 Up/Down Binary Counter With Preset and Ripple Clock"
+      },
+      {
+        "pin": "/RIPPLE CLOCK",
+        "formula": "/RIPPLE CLOCK = NOT (MAXMIN AND NOT /G AND NOT CLOCK)",
+        "type": "totem-pole",
+        "source": "book pages 4-117 to 4-119 (PDF pages 162-164) - Fairchild FAST Data Book (1985), 54F/74F191 Up/Down Binary Counter With Preset and Ripple Clock"
+      }
+    ]
+  }
+}

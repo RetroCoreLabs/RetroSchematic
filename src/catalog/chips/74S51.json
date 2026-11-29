@@ -1,0 +1,189 @@
+{
+  "catalogFormat": "nd-chip",
+  "catalogFormatVersion": 1,
+  "id": "74S51",
+  "family": "74S",
+  "title": "Dual 2-wide 2-input AND-OR-INVERT gate",
+  "package": "DIP-14",
+  "sources": [
+    {
+      "document": "TI The TTL Data Book for Design Engineers, 2nd ed. 1976, section 5 (pin assignments)",
+      "url": "https://bitsavers.mirrorservice.org/components/ti/_dataBooks/1976_TI_The_TTL_Data_Book_2ed/05.pdf",
+      "pages": "5-16 (PDF page 16)",
+      "familyUsed": "SN74S51 (J, N package)"
+    },
+    {
+      "document": "TI The TTL Data Book for Design Engineers, 2nd ed. 1976, section 6 (AND-OR-INVERT gates with totem-pole outputs)",
+      "url": "https://bitsavers.mirrorservice.org/components/ti/_dataBooks/1976_TI_The_TTL_Data_Book_2ed/06.pdf",
+      "pages": "6-30, 6-31 (PDF pages 30-31)",
+      "familyUsed": "SN74S51"
+    }
+  ],
+  "pins": [
+    {
+      "pin": 1,
+      "name": "1A",
+      "role": "input",
+      "text": "input of AND-OR-INVERT gate 1 (first AND pair; 1Y = NOT(1A AND 1B OR 1C AND 1D), positive logic, page 5-16)"
+    },
+    {
+      "pin": 2,
+      "name": "2A",
+      "role": "input",
+      "text": "input of AND-OR-INVERT gate 2 (first AND pair; 2Y = NOT(2A AND 2B OR 2C AND 2D), positive logic, page 5-16)"
+    },
+    {
+      "pin": 3,
+      "name": "2B",
+      "role": "input",
+      "text": "input of AND-OR-INVERT gate 2 (first AND pair; 2Y = NOT(2A AND 2B OR 2C AND 2D), positive logic, page 5-16)"
+    },
+    {
+      "pin": 4,
+      "name": "2C",
+      "role": "input",
+      "text": "input of AND-OR-INVERT gate 2 (second AND pair; 2Y = NOT(2A AND 2B OR 2C AND 2D), positive logic, page 5-16)"
+    },
+    {
+      "pin": 5,
+      "name": "2D",
+      "role": "input",
+      "text": "input of AND-OR-INVERT gate 2 (second AND pair; 2Y = NOT(2A AND 2B OR 2C AND 2D), positive logic, page 5-16)"
+    },
+    {
+      "pin": 6,
+      "name": "2Y",
+      "role": "output",
+      "outputType": "totem-pole",
+      "text": "output of gate 2: low when 2A and 2B are both high or 2C and 2D are both high, else high (page 5-16)"
+    },
+    {
+      "pin": 7,
+      "name": "GND",
+      "role": "ground"
+    },
+    {
+      "pin": 8,
+      "name": "1Y",
+      "role": "output",
+      "outputType": "totem-pole",
+      "text": "output of gate 1: low when 1A and 1B are both high or 1C and 1D are both high, else high (page 5-16)"
+    },
+    {
+      "pin": 9,
+      "name": "1C",
+      "role": "input",
+      "text": "input of AND-OR-INVERT gate 1 (second AND pair; 1Y = NOT(1A AND 1B OR 1C AND 1D), positive logic, page 5-16)"
+    },
+    {
+      "pin": 10,
+      "name": "1D",
+      "role": "input",
+      "text": "input of AND-OR-INVERT gate 1 (second AND pair; 1Y = NOT(1A AND 1B OR 1C AND 1D), positive logic, page 5-16)"
+    },
+    {
+      "pin": 11,
+      "name": "NC",
+      "role": "nc"
+    },
+    {
+      "pin": 12,
+      "name": "NC",
+      "role": "nc"
+    },
+    {
+      "pin": 13,
+      "name": "1B",
+      "role": "input",
+      "text": "input of AND-OR-INVERT gate 1 (first AND pair; 1Y = NOT(1A AND 1B OR 1C AND 1D), positive logic, page 5-16)"
+    },
+    {
+      "pin": 14,
+      "name": "VCC",
+      "role": "power",
+      "voltage": "+5 V"
+    }
+  ],
+  "functions": [
+    {
+      "output": "8",
+      "formula": "1Y = NOT ((1A AND 1B) OR (1C AND 1D))",
+      "text": "Gate 1: 1Y is low when 1A and 1B are both high, or 1C and 1D are both high."
+    },
+    {
+      "output": "6",
+      "formula": "2Y = NOT ((2A AND 2B) OR (2C AND 2D))",
+      "text": "Gate 2: 2Y is low when 2A and 2B are both high, or 2C and 2D are both high."
+    }
+  ],
+  "state": null,
+  "timing": [
+    {
+      "from": "*A, *B, *C, *D",
+      "to": "*Y",
+      "edge": "PLH",
+      "minNs": null,
+      "typNs": 3.5,
+      "maxNs": 5.5,
+      "conditions": "VCC 5 V, TA 25 C, CL 15 pF, RL 280 ohm"
+    },
+    {
+      "from": "*A, *B, *C, *D",
+      "to": "*Y",
+      "edge": "PHL",
+      "minNs": null,
+      "typNs": 3.5,
+      "maxNs": 5.5,
+      "conditions": "VCC 5 V, TA 25 C, CL 15 pF, RL 280 ohm"
+    },
+    {
+      "from": "*A, *B, *C, *D",
+      "to": "*Y",
+      "edge": "PLH",
+      "minNs": null,
+      "typNs": 5,
+      "maxNs": null,
+      "conditions": "VCC 5 V, TA 25 C, CL 50 pF, RL 280 ohm"
+    },
+    {
+      "from": "*A, *B, *C, *D",
+      "to": "*Y",
+      "edge": "PHL",
+      "minNs": null,
+      "typNs": 5.5,
+      "maxNs": null,
+      "conditions": "VCC 5 V, TA 25 C, CL 50 pF, RL 280 ohm"
+    }
+  ],
+  "timingLimits": [],
+  "electrical": {
+    "outputLowMaxCurrentMa": 20,
+    "outputHighMaxCurrentMa": -1,
+    "outputMaxVoltageV": null,
+    "inputSchmitt": false,
+    "notes": ""
+  },
+  "unknown": [
+    "Maximum delays at CL 50 pF: the table gives the typical only.",
+    "No minimum propagation delays printed."
+  ],
+  "notes": "Same pinout as the 7451 ('51, 'H51 and 'S51 share the drawing on page 5-16; pins 11 and 12 are marked 'make no external connection'). Positive logic Y = NOT(AB + CD). Switching table on page 6-31 ('S51, 'S64 row): CL 15 pF, RL 280 ohm: tPLH 3.5 typ / 5.5 max ns, tPHL 3.5 typ / 5.5 max ns; CL 50 pF, RL 280 ohm: tPLH 5 typ, tPHL 5.5 typ. IOH -1000 uA and IOL 20 mA (74S family) on page 6-30. No minimum delays given; the path-delay function uses 0 ns.",
+  "behaviour": {
+    "kind": "logic",
+    "source": "5-16 (PDF page 16) - TI The TTL Data Book for Design Engineers",
+    "outputs": [
+      {
+        "pin": "1Y",
+        "formula": "1Y = NOT ((1A AND 1B) OR (1C AND 1D))",
+        "type": "totem-pole",
+        "source": "5-16 (PDF page 16) - TI The TTL Data Book for Design Engineers"
+      },
+      {
+        "pin": "2Y",
+        "formula": "2Y = NOT ((2A AND 2B) OR (2C AND 2D))",
+        "type": "totem-pole",
+        "source": "5-16 (PDF page 16) - TI The TTL Data Book for Design Engineers"
+      }
+    ]
+  }
+}

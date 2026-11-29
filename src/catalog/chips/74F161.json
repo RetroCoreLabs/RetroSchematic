@@ -1,0 +1,452 @@
+{
+  "catalogFormat": "nd-chip",
+  "catalogFormatVersion": 1,
+  "id": "74F161",
+  "family": "74F",
+  "title": "Synchronous 4-bit counter",
+  "package": "DIP-16",
+  "sources": [
+    {
+      "document": "TI SN74F161A datasheet SDFS056B (March 1987, revised August 2001)",
+      "url": "https://www.ti.com/lit/ds/symlink/sn74f161a.pdf",
+      "pages": "1, 3, 6, 7",
+      "familyUsed": "SN74F161A"
+    }
+  ],
+  "pins": [
+    {
+      "pin": 16,
+      "name": "VCC",
+      "role": "power",
+      "voltage": "+5 V"
+    },
+    {
+      "pin": 8,
+      "name": "GND",
+      "role": "ground"
+    },
+    {
+      "pin": 2,
+      "name": "CLOCK",
+      "role": "clock",
+      "edge": "rising",
+      "text": "clock; all four flip-flops change together on its rising edge (page 1)"
+    },
+    {
+      "pin": 1,
+      "name": "CLEAR",
+      "role": "input",
+      "async": true,
+      "active": "low",
+      "text": "clear, active low; on the 161 a low sets all four outputs low at once, no matter clock, load or enable (page 1)"
+    },
+    {
+      "pin": 9,
+      "name": "LOAD",
+      "role": "input",
+      "active": "low",
+      "text": "synchronous load: acts at the next rising clock edge"
+    },
+    {
+      "pin": 7,
+      "name": "ENABLE P",
+      "role": "enable",
+      "active": "high",
+      "controls": [
+        "14",
+        "13",
+        "12",
+        "11"
+      ],
+      "whenInactive": "hold",
+      "text": "count enable P; P and T must both be high to count (page 1)"
+    },
+    {
+      "pin": 10,
+      "name": "ENABLE T",
+      "role": "enable",
+      "active": "high",
+      "controls": [
+        "14",
+        "13",
+        "12",
+        "11",
+        "15"
+      ],
+      "whenInactive": "hold",
+      "text": "also gates the ripple carry output; when low, the counter holds and RIPPLE CARRY is low"
+    },
+    {
+      "pin": 3,
+      "name": "A",
+      "role": "input",
+      "text": "data input A; loaded into QA at the next rising clock edge while LOAD is low (page 1)"
+    },
+    {
+      "pin": 4,
+      "name": "B",
+      "role": "input",
+      "text": "data input B; loaded into QB at the next rising clock edge while LOAD is low (page 1)"
+    },
+    {
+      "pin": 5,
+      "name": "C",
+      "role": "input",
+      "text": "data input C; loaded into QC at the next rising clock edge while LOAD is low (page 1)"
+    },
+    {
+      "pin": 6,
+      "name": "D",
+      "role": "input",
+      "text": "data input D; loaded into QD at the next rising clock edge while LOAD is low (page 1)"
+    },
+    {
+      "pin": 14,
+      "name": "QA",
+      "role": "output",
+      "outputType": "totem-pole",
+      "text": "counter output QA, lowest bit (page 1)"
+    },
+    {
+      "pin": 13,
+      "name": "QB",
+      "role": "output",
+      "outputType": "totem-pole",
+      "text": "counter output QB (page 1)"
+    },
+    {
+      "pin": 12,
+      "name": "QC",
+      "role": "output",
+      "outputType": "totem-pole",
+      "text": "counter output QC (page 1)"
+    },
+    {
+      "pin": 11,
+      "name": "QD",
+      "role": "output",
+      "outputType": "totem-pole",
+      "text": "counter output QD, top bit (page 1)"
+    },
+    {
+      "pin": 15,
+      "name": "RIPPLE CARRY OUTPUT",
+      "role": "output",
+      "outputType": "totem-pole",
+      "text": "ripple carry output; a high pulse about as long as the high part of QA when the count overflows and T is high; enables the next stage (page 1)"
+    }
+  ],
+  "functions": [
+    {
+      "output": "14,13,12,11",
+      "formula": "QA,QB,QC,QD = counter state bits 0..3",
+      "text": "QA is the least significant bit."
+    },
+    {
+      "output": "15",
+      "formula": "RIPPLE CARRY OUTPUT = ENABLE T AND QA AND QB AND QC AND QD",
+      "text": "High at count 15 while ENABLE T is high; the pulse lasts about as long as the high part of QA. Used to enable the next stage."
+    }
+  ],
+  "state": {
+    "bits": 4,
+    "changesOn": "rising edge of CLOCK",
+    "rules": [
+      "CLEAR low: QA-QD = 0 at once, regardless of clock, load and enable inputs",
+      "else LOAD low: QA,QB,QC,QD = A,B,C,D at the next rising clock edge, regardless of the enable inputs",
+      "else ENABLE P and ENABLE T both high: count up by one (binary, 0-15, wraps to 0) at each rising clock edge",
+      "else (P or T low): hold",
+      "Changes at ENABLE P, ENABLE T or LOAD that change the mode have no effect on the counter until the next clock edge; only the setup and hold times decide the mode (page 1)"
+    ]
+  },
+  "electrical": {
+    "outputLowMaxCurrentMa": 20,
+    "outputHighMaxCurrentMa": -1,
+    "outputMaxVoltageV": null,
+    "inputSchmitt": false,
+    "notes": "IOL 20 mA, IOH -1 mA (recommended operating conditions, page 6). IIL: ENP, CLK, A-D, CLR -0.6 mA; ENT and LOAD -1.2 mA; IIH 20 uA."
+  },
+  "timing": [
+    {
+      "from": "CLOCK",
+      "to": "RIPPLE CARRY OUTPUT",
+      "edge": "PLH",
+      "minNs": 4.2,
+      "typNs": 9.6,
+      "maxNs": 14,
+      "conditions": "VCC 5 V, TA 25 C, CL 50 pF, RL 500 ohm"
+    },
+    {
+      "from": "CLOCK",
+      "to": "RIPPLE CARRY OUTPUT",
+      "edge": "PHL",
+      "minNs": 4.2,
+      "typNs": 9.6,
+      "maxNs": 14,
+      "conditions": "VCC 5 V, TA 25 C, CL 50 pF, RL 500 ohm"
+    },
+    {
+      "from": "CLOCK",
+      "to": "QA, QB, QC, QD",
+      "edge": "PLH",
+      "minNs": 2.7,
+      "typNs": 5.1,
+      "maxNs": 7.5,
+      "conditions": "LOAD high; VCC 5 V, TA 25 C, CL 50 pF, RL 500 ohm"
+    },
+    {
+      "from": "CLOCK",
+      "to": "QA, QB, QC, QD",
+      "edge": "PHL",
+      "minNs": 2.7,
+      "typNs": 7.1,
+      "maxNs": 10,
+      "conditions": "LOAD high; VCC 5 V, TA 25 C, CL 50 pF, RL 500 ohm"
+    },
+    {
+      "from": "CLOCK",
+      "to": "QA, QB, QC, QD",
+      "edge": "PLH",
+      "minNs": 3.2,
+      "typNs": 5.6,
+      "maxNs": 8.5,
+      "conditions": "LOAD low; VCC 5 V, TA 25 C, CL 50 pF, RL 500 ohm"
+    },
+    {
+      "from": "CLOCK",
+      "to": "QA, QB, QC, QD",
+      "edge": "PHL",
+      "minNs": 3.2,
+      "typNs": 5.6,
+      "maxNs": 8.5,
+      "conditions": "LOAD low; VCC 5 V, TA 25 C, CL 50 pF, RL 500 ohm"
+    },
+    {
+      "from": "ENABLE T",
+      "to": "RIPPLE CARRY OUTPUT",
+      "edge": "PLH",
+      "minNs": 1.7,
+      "typNs": 4.1,
+      "maxNs": 7.5,
+      "conditions": "VCC 5 V, TA 25 C, CL 50 pF, RL 500 ohm"
+    },
+    {
+      "from": "ENABLE T",
+      "to": "RIPPLE CARRY OUTPUT",
+      "edge": "PHL",
+      "minNs": 1.7,
+      "typNs": 4.1,
+      "maxNs": 7.5,
+      "conditions": "VCC 5 V, TA 25 C, CL 50 pF, RL 500 ohm"
+    },
+    {
+      "from": "CLEAR",
+      "to": "QA, QB, QC, QD",
+      "edge": "PHL",
+      "minNs": 4.7,
+      "typNs": 8.6,
+      "maxNs": 12,
+      "conditions": "VCC 5 V, TA 25 C, CL 50 pF, RL 500 ohm"
+    },
+    {
+      "from": "CLEAR",
+      "to": "RIPPLE CARRY OUTPUT",
+      "edge": "PHL",
+      "minNs": 3.7,
+      "typNs": 7.6,
+      "maxNs": 10.5,
+      "conditions": "VCC 5 V, TA 25 C, CL 50 pF, RL 500 ohm"
+    }
+  ],
+  "timingLimits": [
+    {
+      "what": "max clock frequency",
+      "pin": "CLOCK",
+      "minMHz": 100,
+      "typMHz": 120,
+      "text": "switching table fmax at TA 25 C: min 100, typ 120 MHz (90 MHz min over the full range); recommended fclock 0 to 90 MHz"
+    },
+    {
+      "what": "pulse width",
+      "pin": "CLOCK",
+      "minNs": 5,
+      "text": "CLK high or low while loading"
+    },
+    {
+      "what": "pulse width high",
+      "pin": "CLOCK",
+      "minNs": 4,
+      "text": "counting"
+    },
+    {
+      "what": "pulse width low",
+      "pin": "CLOCK",
+      "minNs": 7,
+      "text": "counting"
+    },
+    {
+      "what": "pulse width",
+      "pin": "CLEAR",
+      "minNs": 5
+    },
+    {
+      "what": "setup",
+      "pin": "A, B, C, D",
+      "ref": "CLOCK",
+      "minNs": 5
+    },
+    {
+      "what": "setup",
+      "pin": "LOAD (high)",
+      "ref": "CLOCK",
+      "minNs": 11.5
+    },
+    {
+      "what": "setup",
+      "pin": "LOAD (low)",
+      "ref": "CLOCK",
+      "minNs": 9.5
+    },
+    {
+      "what": "setup",
+      "pin": "ENABLE P, ENABLE T (high)",
+      "ref": "CLOCK",
+      "minNs": 11.5
+    },
+    {
+      "what": "setup",
+      "pin": "ENABLE P, ENABLE T (low)",
+      "ref": "CLOCK",
+      "minNs": 5
+    },
+    {
+      "what": "setup",
+      "pin": "CLEAR high (recovery)",
+      "ref": "CLOCK",
+      "minNs": 6
+    },
+    {
+      "what": "hold",
+      "pin": "A, B, C, D",
+      "ref": "CLOCK",
+      "minNs": 2
+    },
+    {
+      "what": "hold",
+      "pin": "LOAD (high)",
+      "ref": "CLOCK",
+      "minNs": 2
+    },
+    {
+      "what": "hold",
+      "pin": "LOAD (low)",
+      "ref": "CLOCK",
+      "minNs": 0
+    },
+    {
+      "what": "hold",
+      "pin": "ENABLE P, ENABLE T",
+      "ref": "CLOCK",
+      "minNs": 0
+    }
+  ],
+  "unknown": [
+    "The card sheets name the part 74F161; the TI datasheet read is for the SN74F161A (TI lists no plain SN74F161). Whether the parts on the cards are 74F161 or 74F161A is not known.",
+    "The ripple-carry formula is from the description (page 1: ENT fed forward, high pulse while the count is 15). The logic diagram (page 3) shows the RCO AND gate with one more input, from the CLR path; it was not traced gate by gate."
+  ],
+  "notes": "Binary counter with asynchronous clear (page 1: a low at CLR sets all four outputs low, whatever CLK, LOAD, ENP and ENT). Timing is the TA 25 C column of the switching table (page 7: VCC 5 V, CL 50 pF, RL 500 ohm); the full-range column (VCC 4.5-5.5 V, TA 0-70 C) has the same minimums and maximums 0.5 to 1.5 ns higher. Timing limits are the full-range MIN column of the timing requirements (page 7). The F161A has a fully independent clock (page 1): changes at ENP, ENT or LOAD do nothing until the clock edge, so the plain 74161's rules about when ENABLE and LOAD may change do not apply.",
+  "behaviour": {
+    "kind": "logic",
+    "source": "1, 3 - TI SN74F161A datasheet SDFS056B (March 1987, revised August 2001)",
+    "stored": [
+      {
+        "name": "FA",
+        "kind": "counter",
+        "next": "FA = (NOT LOAD AND A) OR (LOAD AND (FA XOR (ENABLE P AND ENABLE T)))",
+        "clock": {
+          "pin": "CLOCK",
+          "edge": "rising"
+        },
+        "clear": {
+          "pin": "CLEAR",
+          "active": "low"
+        },
+        "source": "1, 3 - TI SN74F161A datasheet SDFS056B (March 1987, revised August 2001)"
+      },
+      {
+        "name": "FB",
+        "kind": "counter",
+        "next": "FB = (NOT LOAD AND B) OR (LOAD AND (FB XOR (ENABLE P AND ENABLE T AND FA)))",
+        "clock": {
+          "pin": "CLOCK",
+          "edge": "rising"
+        },
+        "clear": {
+          "pin": "CLEAR",
+          "active": "low"
+        },
+        "source": "1, 3 - TI SN74F161A datasheet SDFS056B (March 1987, revised August 2001)"
+      },
+      {
+        "name": "FC",
+        "kind": "counter",
+        "next": "FC = (NOT LOAD AND C) OR (LOAD AND (FC XOR (ENABLE P AND ENABLE T AND FA AND FB)))",
+        "clock": {
+          "pin": "CLOCK",
+          "edge": "rising"
+        },
+        "clear": {
+          "pin": "CLEAR",
+          "active": "low"
+        },
+        "source": "1, 3 - TI SN74F161A datasheet SDFS056B (March 1987, revised August 2001)"
+      },
+      {
+        "name": "FD",
+        "kind": "counter",
+        "next": "FD = (NOT LOAD AND D) OR (LOAD AND (FD XOR (ENABLE P AND ENABLE T AND FA AND FB AND FC)))",
+        "clock": {
+          "pin": "CLOCK",
+          "edge": "rising"
+        },
+        "clear": {
+          "pin": "CLEAR",
+          "active": "low"
+        },
+        "source": "1, 3 - TI SN74F161A datasheet SDFS056B (March 1987, revised August 2001)"
+      }
+    ],
+    "outputs": [
+      {
+        "pin": "QA",
+        "formula": "QA = FA",
+        "type": "totem-pole",
+        "source": "1, 3 - TI SN74F161A datasheet SDFS056B (March 1987, revised August 2001)"
+      },
+      {
+        "pin": "QB",
+        "formula": "QB = FB",
+        "type": "totem-pole",
+        "source": "1, 3 - TI SN74F161A datasheet SDFS056B (March 1987, revised August 2001)"
+      },
+      {
+        "pin": "QC",
+        "formula": "QC = FC",
+        "type": "totem-pole",
+        "source": "1, 3 - TI SN74F161A datasheet SDFS056B (March 1987, revised August 2001)"
+      },
+      {
+        "pin": "QD",
+        "formula": "QD = FD",
+        "type": "totem-pole",
+        "source": "1, 3 - TI SN74F161A datasheet SDFS056B (March 1987, revised August 2001)"
+      },
+      {
+        "pin": "RIPPLE CARRY OUTPUT",
+        "formula": "RIPPLE CARRY OUTPUT = ENABLE T AND FA AND FB AND FC AND FD",
+        "type": "totem-pole",
+        "source": "1, 3 - TI SN74F161A datasheet SDFS056B (March 1987, revised August 2001)"
+      }
+    ]
+  }
+}

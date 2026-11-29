@@ -1,0 +1,452 @@
+{
+  "catalogFormat": "nd-chip",
+  "catalogFormatVersion": 1,
+  "id": "74LS74",
+  "family": "74LS",
+  "title": "Dual D-type edge-triggered flip-flop",
+  "package": "DIP-14",
+  "sources": [
+    {
+      "document": "TI The TTL Data Book for Design Engineers, 2nd ed. 1976, section 5 (pin assignments and function tables)",
+      "url": "https://bitsavers.mirrorservice.org/components/ti/_dataBooks/1976_TI_The_TTL_Data_Book_2ed/05.pdf",
+      "pages": "5-22 (PDF page 22)",
+      "familyUsed": "SN74LS74A (J, N package)"
+    },
+    {
+      "document": "TI The TTL Data Book for Design Engineers, 2nd ed. 1976, section 6 (Series 54LS/74LS flip-flops)",
+      "url": "https://bitsavers.mirrorservice.org/components/ti/_dataBooks/1976_TI_The_TTL_Data_Book_2ed/06.pdf",
+      "pages": "6-56, 6-57 (PDF pages 56-57)",
+      "familyUsed": "SN74LS74A"
+    }
+  ],
+  "pins": [
+    {
+      "pin": 1,
+      "name": "1CLR",
+      "role": "input",
+      "async": true,
+      "active": "low",
+      "controls": [
+        "5",
+        "6"
+      ],
+      "text": "clear of flip-flop 1, active low: Q low and Q-bar high at once, whatever the clock (function table, page 5-22)"
+    },
+    {
+      "pin": 2,
+      "name": "1D",
+      "role": "input",
+      "text": "data input of flip-flop 1, taken at the rising clock edge"
+    },
+    {
+      "pin": 3,
+      "name": "1CK",
+      "role": "clock",
+      "edge": "rising",
+      "text": "clock of flip-flop 1: D is stored on the rising edge (L->H)"
+    },
+    {
+      "pin": 4,
+      "name": "1PR",
+      "role": "input",
+      "async": true,
+      "active": "low",
+      "controls": [
+        "5",
+        "6"
+      ],
+      "text": "preset of flip-flop 1, active low: Q high and Q-bar low at once, whatever the clock"
+    },
+    {
+      "pin": 5,
+      "name": "1Q",
+      "role": "output",
+      "outputType": "totem-pole",
+      "text": "output Q of flip-flop 1; high together with Q-bar while preset and clear are both low (not stable)"
+    },
+    {
+      "pin": 6,
+      "name": "1Q",
+      "inverted": true,
+      "role": "output",
+      "outputType": "totem-pole",
+      "text": "output Q-bar of flip-flop 1, the inverse of Q; high together with Q while preset and clear are both low"
+    },
+    {
+      "pin": 7,
+      "name": "GND",
+      "role": "ground"
+    },
+    {
+      "pin": 8,
+      "name": "2Q",
+      "inverted": true,
+      "role": "output",
+      "outputType": "totem-pole",
+      "text": "output Q-bar of flip-flop 2, the inverse of Q; high together with Q while preset and clear are both low"
+    },
+    {
+      "pin": 9,
+      "name": "2Q",
+      "role": "output",
+      "outputType": "totem-pole",
+      "text": "output Q of flip-flop 2; high together with Q-bar while preset and clear are both low (not stable)"
+    },
+    {
+      "pin": 10,
+      "name": "2PR",
+      "role": "input",
+      "async": true,
+      "active": "low",
+      "controls": [
+        "9",
+        "8"
+      ],
+      "text": "preset of flip-flop 2, active low: Q high and Q-bar low at once, whatever the clock"
+    },
+    {
+      "pin": 11,
+      "name": "2CK",
+      "role": "clock",
+      "edge": "rising",
+      "text": "clock of flip-flop 2: D is stored on the rising edge (L->H)"
+    },
+    {
+      "pin": 12,
+      "name": "2D",
+      "role": "input",
+      "text": "data input of flip-flop 2, taken at the rising clock edge"
+    },
+    {
+      "pin": 13,
+      "name": "2CLR",
+      "role": "input",
+      "async": true,
+      "active": "low",
+      "controls": [
+        "9",
+        "8"
+      ],
+      "text": "clear of flip-flop 2, active low: Q low and Q-bar high at once, whatever the clock (function table, page 5-22)"
+    },
+    {
+      "pin": 14,
+      "name": "VCC",
+      "role": "power",
+      "voltage": "+5 V"
+    }
+  ],
+  "functions": [
+    {
+      "output": "5",
+      "formula": "1Q = state1",
+      "text": "Stored bit of flip-flop 1."
+    },
+    {
+      "output": "6",
+      "formula": "/1Q = NOT state1",
+      "text": "Inverse of 1Q (both high while 1PR and 1CLR are both low)."
+    },
+    {
+      "output": "9",
+      "formula": "2Q = state2",
+      "text": "Stored bit of flip-flop 2."
+    },
+    {
+      "output": "8",
+      "formula": "/2Q = NOT state2",
+      "text": "Inverse of 2Q (both high while 2PR and 2CLR are both low)."
+    }
+  ],
+  "state": {
+    "bits": 2,
+    "changesOn": "rising edge of nCK, each flip-flop on its own clock",
+    "rules": [
+      "PR low, CLR high: Q = 1, Q' = 0 at once",
+      "PR high, CLR low: Q = 0, Q' = 1 at once",
+      "PR low, CLR low: Q = 1 and Q' = 1; not stable, does not persist when PR and CLR return high",
+      "PR high, CLR high, rising edge of CK: Q = D",
+      "PR high, CLR high, CK low: hold"
+    ]
+  },
+  "timing": [
+    {
+      "from": "1PR",
+      "to": "1Q",
+      "edge": "PLH",
+      "minNs": null,
+      "typNs": 13,
+      "maxNs": 25,
+      "conditions": "VCC 5 V, TA 25 C, CL 15 pF, RL 2 kohm"
+    },
+    {
+      "from": "1PR",
+      "to": "/1Q",
+      "edge": "PHL",
+      "minNs": null,
+      "typNs": 25,
+      "maxNs": 40,
+      "conditions": "VCC 5 V, TA 25 C, CL 15 pF, RL 2 kohm"
+    },
+    {
+      "from": "1CLR",
+      "to": "/1Q",
+      "edge": "PLH",
+      "minNs": null,
+      "typNs": 13,
+      "maxNs": 25,
+      "conditions": "VCC 5 V, TA 25 C, CL 15 pF, RL 2 kohm"
+    },
+    {
+      "from": "1CLR",
+      "to": "1Q",
+      "edge": "PHL",
+      "minNs": null,
+      "typNs": 25,
+      "maxNs": 40,
+      "conditions": "VCC 5 V, TA 25 C, CL 15 pF, RL 2 kohm"
+    },
+    {
+      "from": "1CK",
+      "to": "1Q",
+      "edge": "PLH",
+      "minNs": null,
+      "typNs": 13,
+      "maxNs": 25,
+      "conditions": "VCC 5 V, TA 25 C, CL 15 pF, RL 2 kohm"
+    },
+    {
+      "from": "1CK",
+      "to": "1Q",
+      "edge": "PHL",
+      "minNs": null,
+      "typNs": 25,
+      "maxNs": 40,
+      "conditions": "VCC 5 V, TA 25 C, CL 15 pF, RL 2 kohm"
+    },
+    {
+      "from": "1CK",
+      "to": "/1Q",
+      "edge": "PLH",
+      "minNs": null,
+      "typNs": 13,
+      "maxNs": 25,
+      "conditions": "VCC 5 V, TA 25 C, CL 15 pF, RL 2 kohm"
+    },
+    {
+      "from": "1CK",
+      "to": "/1Q",
+      "edge": "PHL",
+      "minNs": null,
+      "typNs": 25,
+      "maxNs": 40,
+      "conditions": "VCC 5 V, TA 25 C, CL 15 pF, RL 2 kohm"
+    },
+    {
+      "from": "2PR",
+      "to": "2Q",
+      "edge": "PLH",
+      "minNs": null,
+      "typNs": 13,
+      "maxNs": 25,
+      "conditions": "VCC 5 V, TA 25 C, CL 15 pF, RL 2 kohm"
+    },
+    {
+      "from": "2PR",
+      "to": "/2Q",
+      "edge": "PHL",
+      "minNs": null,
+      "typNs": 25,
+      "maxNs": 40,
+      "conditions": "VCC 5 V, TA 25 C, CL 15 pF, RL 2 kohm"
+    },
+    {
+      "from": "2CLR",
+      "to": "/2Q",
+      "edge": "PLH",
+      "minNs": null,
+      "typNs": 13,
+      "maxNs": 25,
+      "conditions": "VCC 5 V, TA 25 C, CL 15 pF, RL 2 kohm"
+    },
+    {
+      "from": "2CLR",
+      "to": "2Q",
+      "edge": "PHL",
+      "minNs": null,
+      "typNs": 25,
+      "maxNs": 40,
+      "conditions": "VCC 5 V, TA 25 C, CL 15 pF, RL 2 kohm"
+    },
+    {
+      "from": "2CK",
+      "to": "2Q",
+      "edge": "PLH",
+      "minNs": null,
+      "typNs": 13,
+      "maxNs": 25,
+      "conditions": "VCC 5 V, TA 25 C, CL 15 pF, RL 2 kohm"
+    },
+    {
+      "from": "2CK",
+      "to": "2Q",
+      "edge": "PHL",
+      "minNs": null,
+      "typNs": 25,
+      "maxNs": 40,
+      "conditions": "VCC 5 V, TA 25 C, CL 15 pF, RL 2 kohm"
+    },
+    {
+      "from": "2CK",
+      "to": "/2Q",
+      "edge": "PLH",
+      "minNs": null,
+      "typNs": 13,
+      "maxNs": 25,
+      "conditions": "VCC 5 V, TA 25 C, CL 15 pF, RL 2 kohm"
+    },
+    {
+      "from": "2CK",
+      "to": "/2Q",
+      "edge": "PHL",
+      "minNs": null,
+      "typNs": 25,
+      "maxNs": 40,
+      "conditions": "VCC 5 V, TA 25 C, CL 15 pF, RL 2 kohm"
+    }
+  ],
+  "timingLimits": [
+    {
+      "what": "pulse width high",
+      "pin": "CK",
+      "ref": null,
+      "minNs": 25
+    },
+    {
+      "what": "pulse width low",
+      "pin": "CK",
+      "ref": null,
+      "minNs": null
+    },
+    {
+      "what": "pulse width low",
+      "pin": "PR",
+      "ref": null,
+      "minNs": 25
+    },
+    {
+      "what": "pulse width low",
+      "pin": "CLR",
+      "ref": null,
+      "minNs": 25
+    },
+    {
+      "what": "setup",
+      "pin": "D (high-level data)",
+      "ref": "CK rising",
+      "minNs": 25
+    },
+    {
+      "what": "setup",
+      "pin": "D (low-level data)",
+      "ref": "CK rising",
+      "minNs": 20
+    },
+    {
+      "what": "hold",
+      "pin": "D",
+      "ref": "CK rising",
+      "minNs": 5
+    },
+    {
+      "what": "max clock frequency",
+      "pin": "CK",
+      "ref": null,
+      "minNs": null,
+      "minMHz": 25,
+      "typMHz": 33
+    }
+  ],
+  "electrical": {
+    "outputLowMaxCurrentMa": 8,
+    "outputHighMaxCurrentMa": -0.4,
+    "outputMaxVoltageV": null,
+    "inputSchmitt": false,
+    "notes": ""
+  },
+  "unknown": [
+    "Minimum clock-low pulse width: the 'LS74A table gives none (only clock high and preset or clear low).",
+    "No minimum propagation delays printed."
+  ],
+  "notes": "Figures from the 'LS74A columns on pages 6-56, 6-57 (the 1976 book lists the SN74LS74A, no plain 'LS74): IOH -400 uA, IOL 8 mA, switching at CL 15 pF, RL 2 kohm. The datasheet gives no minimum propagation delays; the path-delay function uses 0 ns for the minimum.",
+  "behaviour": {
+    "kind": "logic",
+    "source": "5-22 (PDF page 22) - TI The TTL Data Book for Design Engineers",
+    "stored": [
+      {
+        "name": "FF1",
+        "kind": "flip-flop",
+        "next": "FF1 = 1D",
+        "clock": {
+          "pin": "1CK",
+          "edge": "rising"
+        },
+        "set": {
+          "pin": "1PR",
+          "active": "low"
+        },
+        "clear": {
+          "pin": "1CLR",
+          "active": "low"
+        },
+        "whenSetAndClear": "neither wins: Q and Q' are both high while both act; not stable, the bit left when both return high is not given",
+        "source": "5-22 (PDF page 22) - TI The TTL Data Book for Design Engineers (function table)"
+      },
+      {
+        "name": "FF2",
+        "kind": "flip-flop",
+        "next": "FF2 = 2D",
+        "clock": {
+          "pin": "2CK",
+          "edge": "rising"
+        },
+        "set": {
+          "pin": "2PR",
+          "active": "low"
+        },
+        "clear": {
+          "pin": "2CLR",
+          "active": "low"
+        },
+        "whenSetAndClear": "neither wins: Q and Q' are both high while both act; not stable, the bit left when both return high is not given",
+        "source": "5-22 (PDF page 22) - TI The TTL Data Book for Design Engineers (function table)"
+      }
+    ],
+    "outputs": [
+      {
+        "pin": "1Q",
+        "formula": "1Q = FF1 OR (1PR' AND 1CLR')",
+        "type": "totem-pole",
+        "source": "5-22 (PDF page 22) - TI The TTL Data Book for Design Engineers"
+      },
+      {
+        "pin": "/1Q",
+        "formula": "/1Q = NOT FF1 OR (1PR' AND 1CLR')",
+        "type": "totem-pole",
+        "source": "5-22 (PDF page 22) - TI The TTL Data Book for Design Engineers"
+      },
+      {
+        "pin": "2Q",
+        "formula": "2Q = FF2 OR (2PR' AND 2CLR')",
+        "type": "totem-pole",
+        "source": "5-22 (PDF page 22) - TI The TTL Data Book for Design Engineers"
+      },
+      {
+        "pin": "/2Q",
+        "formula": "/2Q = NOT FF2 OR (2PR' AND 2CLR')",
+        "type": "totem-pole",
+        "source": "5-22 (PDF page 22) - TI The TTL Data Book for Design Engineers"
+      }
+    ]
+  }
+}

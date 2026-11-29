@@ -112,6 +112,13 @@ namespace RetroSchematic.Model
         public string? ReadFrom { get; set; }
 
         /// <summary>
+        /// True when the file's timing entries are not this type's own: a family part (74LS00)
+        /// read from another family's file (7400.json, the SN7400's figures) whose sources do not
+        /// name this very part. The simulator then does not use those delays (BUGS.md B25).
+        /// </summary>
+        public bool DelaysNotOwn { get; set; }
+
+        /// <summary>
         /// The structured behaviour (the file's <c>behaviour</c> object), or null when the file
         /// has none.
         /// </summary>
@@ -246,9 +253,14 @@ namespace RetroSchematic.Model
                 string plainPath = Path.Combine(Folder, "chips", plain + ".json");
                 if (File.Exists(plainPath))
                 {
-                    info = Parse(File.ReadAllText(plainPath));
+                    string json = File.ReadAllText(plainPath);
+                    info = Parse(json);
                     if (info != null)
+                    {
                         info.ReadFrom = plain;
+                        // the delays are this part's only when the file was read from it
+                        info.DelaysNotOwn = !NamesPart(json, type);
+                    }
                 }
             }
             // no plain file either: the Schottky file of the same number has the same pins (74LS112
@@ -260,9 +272,13 @@ namespace RetroSchematic.Model
                 string schottkyPath = Path.Combine(Folder, "chips", schottky + ".json");
                 if (File.Exists(schottkyPath))
                 {
-                    info = Parse(File.ReadAllText(schottkyPath));
+                    string json = File.ReadAllText(schottkyPath);
+                    info = Parse(json);
                     if (info != null)
+                    {
                         info.ReadFrom = schottky;
+                        info.DelaysNotOwn = !NamesPart(json, type);
+                    }
                 }
             }
             // a National part named with its maker prefix (DM8160) whose file is kept under the
@@ -285,6 +301,49 @@ namespace RetroSchematic.Model
             }
             _cache[type] = info;
             return info;
+        }
+
+        /// <summary>
+        /// True when a source of the file has a <c>familyUsed</c> that is exactly this part, read
+        /// without the maker's letters in front of the 74 and without words after it:
+        /// <c>SN74LS11</c> and <c>SN74LS245 (J, N)</c> name 74LS11 and 74LS245. A revision letter is
+        /// not dropped: <c>SN74LS125A</c> does not name 74LS125.
+        /// </summary>
+        /// <param name="json">
+        /// The chip file's text.
+        /// </param>
+        /// <param name="type">
+        /// The part type, such as 74LS11.
+        /// </param>
+        /// <returns>
+        /// True when the file names that part.
+        /// </returns>
+        public static bool NamesPart(string json, string type)
+        {
+            using System.Text.Json.JsonDocument doc = System.Text.Json.JsonDocument.Parse(json);
+            if (!doc.RootElement.TryGetProperty("sources", out System.Text.Json.JsonElement s) || s.ValueKind != System.Text.Json.JsonValueKind.Array)
+                return false;
+            for (int i = 0; i < s.GetArrayLength(); i++)
+            {
+                if (!s[i].TryGetProperty("familyUsed", out System.Text.Json.JsonElement f) || f.ValueKind != System.Text.Json.JsonValueKind.String)
+                    continue;
+                string name = f.GetString() ?? "";
+                int start = name.IndexOf("74", StringComparison.Ordinal);
+                if (start < 0)
+                    continue;
+                // only maker letters may come before the 74 (SN, DM)
+                bool letters = true;
+                for (int k = 0; k < start; k++)
+                    letters &= char.IsAsciiLetterUpper(name[k]);
+                if (!letters)
+                    continue;
+                int end = start;
+                while (end < name.Length && name[end] != ' ' && name[end] != '(')
+                    end++;
+                if (string.Equals(name.Substring(start, end - start), type, StringComparison.Ordinal))
+                    return true;
+            }
+            return false;
         }
 
         private static bool NamesFamily(string json, string type)

@@ -172,8 +172,8 @@
   },
   "timing": [
     {
-      "from": "A0",
-      "to": "Q0",
+      "from": "A0, A1, A2, A3, A4, A5, A6, A7, A8, A9",
+      "to": "Q0, Q1, Q2, Q3",
       "edge": "access",
       "minNs": null,
       "typNs": 40,
@@ -193,6 +193,26 @@
     },
     {
       "from": "/G1",
+      "to": "Q0, Q1, Q2, Q3",
+      "edge": "PXZ",
+      "minNs": null,
+      "typNs": 20,
+      "maxNs": 30,
+      "conditions": "disable time, CL 5 pF",
+      "symbol": "tPXZ"
+    },
+    {
+      "from": "/G2",
+      "to": "Q0, Q1, Q2, Q3",
+      "edge": "access",
+      "minNs": null,
+      "typNs": 20,
+      "maxNs": 30,
+      "conditions": "access from chip select (enable time); CL 30 pF",
+      "symbol": "ta(S)"
+    },
+    {
+      "from": "/G2",
       "to": "Q0, Q1, Q2, Q3",
       "edge": "PXZ",
       "minNs": null,

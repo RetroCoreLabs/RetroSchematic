@@ -1,0 +1,194 @@
+{
+  "catalogFormat": "nd-chip",
+  "catalogFormatVersion": 1,
+  "id": "74S10",
+  "family": "74S",
+  "title": "Triple 3-input NAND gate",
+  "package": "DIP-14",
+  "sources": [
+    {
+      "document": "TI SN5410/SN7410/SN74LS10/SN74S10 datasheet SDLS035A",
+      "url": "https://www.ti.com/lit/ds/symlink/sn74ls10.pdf",
+      "pages": "1, 5",
+      "familyUsed": "SN74S10"
+    }
+  ],
+  "pins": [
+    {
+      "pin": 1,
+      "name": "1A",
+      "role": "input",
+      "text": "input of NAND gate 1"
+    },
+    {
+      "pin": 2,
+      "name": "1B",
+      "role": "input",
+      "text": "input of NAND gate 1"
+    },
+    {
+      "pin": 3,
+      "name": "2A",
+      "role": "input",
+      "text": "input of NAND gate 2"
+    },
+    {
+      "pin": 4,
+      "name": "2B",
+      "role": "input",
+      "text": "input of NAND gate 2"
+    },
+    {
+      "pin": 5,
+      "name": "2C",
+      "role": "input",
+      "text": "input of NAND gate 2"
+    },
+    {
+      "pin": 6,
+      "name": "2Y",
+      "role": "output",
+      "outputType": "totem-pole",
+      "text": "output of gate 2: Y = NOT(A AND B AND C): low only when all three inputs are high (function table, page 1)"
+    },
+    {
+      "pin": 7,
+      "name": "GND",
+      "role": "ground"
+    },
+    {
+      "pin": 8,
+      "name": "3Y",
+      "role": "output",
+      "outputType": "totem-pole",
+      "text": "output of gate 3: Y = NOT(A AND B AND C): low only when all three inputs are high (function table, page 1)"
+    },
+    {
+      "pin": 9,
+      "name": "3A",
+      "role": "input",
+      "text": "input of NAND gate 3"
+    },
+    {
+      "pin": 10,
+      "name": "3B",
+      "role": "input",
+      "text": "input of NAND gate 3"
+    },
+    {
+      "pin": 11,
+      "name": "3C",
+      "role": "input",
+      "text": "input of NAND gate 3"
+    },
+    {
+      "pin": 12,
+      "name": "1Y",
+      "role": "output",
+      "outputType": "totem-pole",
+      "text": "output of gate 1: Y = NOT(A AND B AND C): low only when all three inputs are high (function table, page 1)"
+    },
+    {
+      "pin": 13,
+      "name": "1C",
+      "role": "input",
+      "text": "input of NAND gate 1"
+    },
+    {
+      "pin": 14,
+      "name": "VCC",
+      "role": "power",
+      "voltage": "+5 V"
+    }
+  ],
+  "functions": [
+    {
+      "output": "6",
+      "formula": "2Y = NOT(2A AND 2B AND 2C)",
+      "text": "2Y is the NAND of 2A, 2B, 2C."
+    },
+    {
+      "output": "8",
+      "formula": "3Y = NOT(3A AND 3B AND 3C)",
+      "text": "3Y is the NAND of 3A, 3B, 3C."
+    },
+    {
+      "output": "12",
+      "formula": "1Y = NOT(1A AND 1B AND 1C)",
+      "text": "1Y is the NAND of 1A, 1B, 1C."
+    }
+  ],
+  "state": null,
+  "electrical": {
+    "outputLowMaxCurrentMa": 20,
+    "outputHighMaxCurrentMa": -1,
+    "outputMaxVoltageV": null,
+    "inputSchmitt": false,
+    "notes": ""
+  },
+  "timing": [
+    {
+      "from": "*A, *B, *C",
+      "to": "*Y",
+      "edge": "PLH",
+      "minNs": null,
+      "typNs": 3,
+      "maxNs": 4.5,
+      "conditions": "VCC 5 V, TA 25 C, RL 280 ohm, CL 15 pF"
+    },
+    {
+      "from": "*A, *B, *C",
+      "to": "*Y",
+      "edge": "PHL",
+      "minNs": null,
+      "typNs": 3,
+      "maxNs": 5,
+      "conditions": "VCC 5 V, TA 25 C, RL 280 ohm, CL 15 pF"
+    },
+    {
+      "from": "*A, *B, *C",
+      "to": "*Y",
+      "edge": "PLH",
+      "minNs": null,
+      "typNs": 4.5,
+      "maxNs": null,
+      "conditions": "VCC 5 V, TA 25 C, RL 280 ohm, CL 50 pF"
+    },
+    {
+      "from": "*A, *B, *C",
+      "to": "*Y",
+      "edge": "PHL",
+      "minNs": null,
+      "typNs": 5,
+      "maxNs": null,
+      "conditions": "VCC 5 V, TA 25 C, RL 280 ohm, CL 50 pF"
+    }
+  ],
+  "timingLimits": [],
+  "unknown": [],
+  "notes": "The datasheet gives no minimum propagation delay; minNs is null (the path-delay function uses 0 ns). No setup/hold/pulse-width limits apply to a gate, so timingLimits is empty. Figures are the SN74S10 page (page 5). The 50 pF rows of the table give only a typical figure, so their maxNs is null.",
+  "behaviour": {
+    "kind": "logic",
+    "source": "1, 5 - TI SN5410/SN7410/SN74LS10/SN74S10 datasheet SDLS035A",
+    "outputs": [
+      {
+        "pin": "2Y",
+        "formula": "2Y = NOT(2A AND 2B AND 2C)",
+        "type": "totem-pole",
+        "source": "1, 5 - TI SN5410/SN7410/SN74LS10/SN74S10 datasheet SDLS035A"
+      },
+      {
+        "pin": "3Y",
+        "formula": "3Y = NOT(3A AND 3B AND 3C)",
+        "type": "totem-pole",
+        "source": "1, 5 - TI SN5410/SN7410/SN74LS10/SN74S10 datasheet SDLS035A"
+      },
+      {
+        "pin": "1Y",
+        "formula": "1Y = NOT(1A AND 1B AND 1C)",
+        "type": "totem-pole",
+        "source": "1, 5 - TI SN5410/SN7410/SN74LS10/SN74S10 datasheet SDLS035A"
+      }
+    ]
+  }
+}

@@ -158,8 +158,11 @@ namespace RetroSchematic.Tests
             TestContext.Out.WriteLine("formulas read: " + read + ", refused: " + refused);
             // 2026-11-29: six more read (252 -> 258, 279 -> 273), the 74181 A=B and the five 74182
             // texts rewritten with the slash names from the TI data sheet (BUGS.md B15)
-            Assert.That(read, Is.EqualTo(258));
-            Assert.That(refused, Is.EqualTo(273));
+            // 2026-11-29: 42 family files added (74LS00 ... 74F191, BUGS.md B25), each a copy of its
+            // plain file's functions list, so the counts grow by those copies (258 -> 364 read,
+            // 273 -> 353 refused); the refused ones are the same texts the plain files hold
+            Assert.That(read, Is.EqualTo(364));
+            Assert.That(refused, Is.EqualTo(353));
         }
     }
 }

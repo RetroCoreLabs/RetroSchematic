@@ -1,0 +1,206 @@
+{
+  "catalogFormat": "nd-chip",
+  "catalogFormatVersion": 1,
+  "id": "74S32",
+  "family": "74S",
+  "title": "Quadruple 2-input OR gate",
+  "package": "DIP-14",
+  "sources": [
+    {
+      "document": "TI SN5432/SN7432/SN74LS32/SN74S32 datasheet SDLS100",
+      "url": "https://www.ti.com/lit/ds/symlink/sn7432.pdf",
+      "pages": "1, 5",
+      "familyUsed": "SN74S32"
+    }
+  ],
+  "pins": [
+    {
+      "pin": 1,
+      "name": "1A",
+      "role": "input",
+      "text": "input of OR gate 1"
+    },
+    {
+      "pin": 2,
+      "name": "1B",
+      "role": "input",
+      "text": "input of OR gate 1"
+    },
+    {
+      "pin": 3,
+      "name": "1Y",
+      "role": "output",
+      "outputType": "totem-pole",
+      "text": "output of gate 1: Y = A OR B: high when either input is high (function table, page 1)"
+    },
+    {
+      "pin": 4,
+      "name": "2A",
+      "role": "input",
+      "text": "input of OR gate 2"
+    },
+    {
+      "pin": 5,
+      "name": "2B",
+      "role": "input",
+      "text": "input of OR gate 2"
+    },
+    {
+      "pin": 6,
+      "name": "2Y",
+      "role": "output",
+      "outputType": "totem-pole",
+      "text": "output of gate 2: Y = A OR B: high when either input is high (function table, page 1)"
+    },
+    {
+      "pin": 7,
+      "name": "GND",
+      "role": "ground"
+    },
+    {
+      "pin": 8,
+      "name": "3Y",
+      "role": "output",
+      "outputType": "totem-pole",
+      "text": "output of gate 3: Y = A OR B: high when either input is high (function table, page 1)"
+    },
+    {
+      "pin": 9,
+      "name": "3A",
+      "role": "input",
+      "text": "input of OR gate 3"
+    },
+    {
+      "pin": 10,
+      "name": "3B",
+      "role": "input",
+      "text": "input of OR gate 3"
+    },
+    {
+      "pin": 11,
+      "name": "4Y",
+      "role": "output",
+      "outputType": "totem-pole",
+      "text": "output of gate 4: Y = A OR B: high when either input is high (function table, page 1)"
+    },
+    {
+      "pin": 12,
+      "name": "4A",
+      "role": "input",
+      "text": "input of OR gate 4"
+    },
+    {
+      "pin": 13,
+      "name": "4B",
+      "role": "input",
+      "text": "input of OR gate 4"
+    },
+    {
+      "pin": 14,
+      "name": "VCC",
+      "role": "power",
+      "voltage": "+5 V"
+    }
+  ],
+  "functions": [
+    {
+      "output": "3",
+      "formula": "1Y = 1A OR 1B",
+      "text": "1Y is the OR of 1A, 1B."
+    },
+    {
+      "output": "6",
+      "formula": "2Y = 2A OR 2B",
+      "text": "2Y is the OR of 2A, 2B."
+    },
+    {
+      "output": "8",
+      "formula": "3Y = 3A OR 3B",
+      "text": "3Y is the OR of 3A, 3B."
+    },
+    {
+      "output": "11",
+      "formula": "4Y = 4A OR 4B",
+      "text": "4Y is the OR of 4A, 4B."
+    }
+  ],
+  "state": null,
+  "electrical": {
+    "outputLowMaxCurrentMa": 20,
+    "outputHighMaxCurrentMa": -1,
+    "outputMaxVoltageV": null,
+    "inputSchmitt": false,
+    "notes": ""
+  },
+  "timing": [
+    {
+      "from": "*A, *B",
+      "to": "*Y",
+      "edge": "PLH",
+      "minNs": null,
+      "typNs": 4,
+      "maxNs": 7,
+      "conditions": "VCC 5 V, TA 25 C, RL 280 ohm, CL 15 pF"
+    },
+    {
+      "from": "*A, *B",
+      "to": "*Y",
+      "edge": "PHL",
+      "minNs": null,
+      "typNs": 4,
+      "maxNs": 7,
+      "conditions": "VCC 5 V, TA 25 C, RL 280 ohm, CL 15 pF"
+    },
+    {
+      "from": "*A, *B",
+      "to": "*Y",
+      "edge": "PLH",
+      "minNs": null,
+      "typNs": 5,
+      "maxNs": null,
+      "conditions": "VCC 5 V, TA 25 C, RL 280 ohm, CL 50 pF"
+    },
+    {
+      "from": "*A, *B",
+      "to": "*Y",
+      "edge": "PHL",
+      "minNs": null,
+      "typNs": 5,
+      "maxNs": null,
+      "conditions": "VCC 5 V, TA 25 C, RL 280 ohm, CL 50 pF"
+    }
+  ],
+  "timingLimits": [],
+  "unknown": [],
+  "notes": "The datasheet gives no minimum propagation delay; minNs is null (the path-delay function uses 0 ns). No setup/hold/pulse-width limits apply to a gate, so timingLimits is empty. Figures are the SN74S32 page (page 5). The 50 pF rows of the table give only a typical figure, so their maxNs is null. The scan of the 50 pF tPHL figure is poor; read at 600 dpi it is 5.",
+  "behaviour": {
+    "kind": "logic",
+    "source": "1, 5 - TI SN5432/SN7432/SN74LS32/SN74S32 datasheet SDLS100",
+    "outputs": [
+      {
+        "pin": "1Y",
+        "formula": "1Y = 1A OR 1B",
+        "type": "totem-pole",
+        "source": "1, 5 - TI SN5432/SN7432/SN74LS32/SN74S32 datasheet SDLS100"
+      },
+      {
+        "pin": "2Y",
+        "formula": "2Y = 2A OR 2B",
+        "type": "totem-pole",
+        "source": "1, 5 - TI SN5432/SN7432/SN74LS32/SN74S32 datasheet SDLS100"
+      },
+      {
+        "pin": "3Y",
+        "formula": "3Y = 3A OR 3B",
+        "type": "totem-pole",
+        "source": "1, 5 - TI SN5432/SN7432/SN74LS32/SN74S32 datasheet SDLS100"
+      },
+      {
+        "pin": "4Y",
+        "formula": "4Y = 4A OR 4B",
+        "type": "totem-pole",
+        "source": "1, 5 - TI SN5432/SN7432/SN74LS32/SN74S32 datasheet SDLS100"
+      }
+    ]
+  }
+}

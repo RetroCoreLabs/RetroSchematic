@@ -241,8 +241,8 @@
   },
   "timing": [
     {
-      "from": "A0",
-      "to": "O0",
+      "from": "A0, A1, A2, A3, A4, A5, A6, A7, A8, A9, A10, A11, A12",
+      "to": "O0, O1, O2, O3, O4, O5, O6, O7",
       "edge": "access",
       "minNs": null,
       "typNs": null,
@@ -278,6 +278,16 @@
       "typNs": null,
       "maxNs": 60,
       "conditions": "OE high to output float, CE = VIL; sampled, not 100% tested; from OE or CE whichever first",
+      "symbol": "tDF"
+    },
+    {
+      "from": "/CE",
+      "to": "O0, O1, O2, O3, O4, O5, O6, O7",
+      "edge": "PXZ",
+      "minNs": 0,
+      "typNs": null,
+      "maxNs": 60,
+      "conditions": "CE high to output float, OE = VIL; sampled, not 100% tested; from OE or CE whichever first (note 4, page 4-20)",
       "symbol": "tDF"
     }
   ],

@@ -163,8 +163,8 @@
   },
   "timing": [
     {
-      "from": "A0",
-      "to": "Q0",
+      "from": "A0, A1, A2, A3, A4",
+      "to": "Q0, Q1, Q2, Q3, Q4, Q5, Q6, Q7",
       "edge": "access",
       "minNs": null,
       "typNs": 25,

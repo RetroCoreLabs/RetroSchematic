@@ -501,7 +501,7 @@ chip files may have the same fault; check each when its datasheet is read. On th
 scan there is a line over 1B (pin 2) but not over 2B or 2A; it is not clear enough to act on,
 so 1A and 1B were left as they were.
 
-## B23 - most chip timing entries name pins in loose words, so the simulator uses a unit delay (opened 2026-11-29, card chips fixed 2026-11-29, rest open)
+## B23 - most chip timing entries name pins in loose words, so the simulator uses a unit delay (opened 2026-11-29, card chips fixed and checked against the datasheets 2026-11-29, rest open)
 
 **What happened.** The simulator takes an output's delay from the chip file's `timing` entries.
 On 2026-11-29, 555 of the 904 entries (110 files) named pins in words that are not pins (`any Q`,
@@ -536,6 +536,63 @@ group paths need the ALU's own table read), MC4007 (24), 8833 and 8835 (12 each)
 to split words like "A or B -> Y or Z" and "IN/MODE -> OUT" into pins; that was not done in this
 session. They stay loose and the simulator names them in its notes.
 
+**Checked against the datasheets (2026-11-29).** The switching table of every one of the 71 chip
+files used on a card was read again as page images, except three (below): 68 checked, 57 right as
+they stood, 11 with entries that were wrong or missing (19 entries changed, 29 added). No printed
+figure (min, typ, max) was wrong; the errors were pins, edges and missing paths:
+
+- FD1797_02 (FD179X-02 data sheet May 1980, pages 19-20): TDRR and TIRR from /RE and from /WE
+  (4 entries) were PLH; the waveforms show DRQ and INTRQ going low on reset, now PHL.
+- Z80A_CPU (product spec Mar 1978, page 9): tF(AD) was from /BUSRQ, the table gives it from the
+  clock: now PHI. tD(AD) 110 and tD(D) 150 had only PHL; the figure is for the output delay, PLH added.
+- Z80A_CTC (product spec Feb 1980, page 10, Z-80A column): TdC(DO) 200 and TdIO(DOI) 160 had only
+  PHL; PLH added.
+- AM29864 (AMD 1985 data book page 8-62): only R -> T and /OET1 had entries. Added T* -> R* (PLH
+  4.0/5.2, PHL 4.9/5.9) and the enable and disable times of /OET2, /OER1, /OER2 ("/OET to T or /OER
+  to R": 6.5/12, 9.5/12, 3.5/8.0, 3.5/8.0).
+- 75176 (SLLS101I page 6): B is a driver output and a receiver input too: the 7 driver entries'
+  `to` "A" -> "A, B", the 2 receiver entries' `from` "A" -> "A, B"; tt(OD) fall 20/30 added
+  (one transition time for both edges).
+- AM9517_4PC (Am9517A data sheet pages 10-11, -4 column): TAFAB, TFAAB to A0..A7 (was A0);
+  TAFDB, TFADB to DB0..DB7 (was DB0); TAK to DACK0..DACK3 with PHL 220 added (DACK polarity is
+  set by software); TASM PLH and PHL 190 to A0..A7 (was PHL to A0); TDQ1 HREQ PHL 120 added; TAD
+  from A0..A3, /CS to DB0..DB7 (was A0 -> DB0).
+- TBP18S030 (TI 1981 bipolar book page 2-11): ta(A) from A0..A4 to Q0..Q7 (was A0 -> Q0).
+- TBP24S41 (same book page 2-24): ta(A) from A0..A9 to Q0..Q3 (was A0 -> Q0); /G2 -> Q0..Q3
+  access ta(S) 20/30 and tPXZ 20/30 added.
+- 2764_2 (Intel 1983 memory handbook pages 4-20, 4-21): tACC from A0..A12 to O0..O7 (was A0 -> O0);
+  /CE -> O0..O7 PXZ tDF 0/60 added (note 4: from OE or CE, whichever is first).
+- TMM2063P_10 (Toshiba 1987 page B-37): tACC from A0..A12 to IO1..IO8, tCO2 to IO1..IO8 (was one
+  pin); CS2 tCLZ (PZX min 10) and tCHZ (PXZ max 40) added ("CS1 or CS2").
+- COM2601 (SMC 1982 data book printed page 95): had no timing; RDE -> RD1..RD8 PZX 180/250 and PXZ
+  100/250 added.
+
+`ChipTimingTests.DatasheetFix_IsInTheChipFile` checks five of these (each case fails on the old file).
+
+**Not checked: 74LS95B, 74461, 74469.** Their data books are on www.bitsavers.org, which answered
+403 Forbidden on this day; the mirror tried answered 404. They stay as converted from their own words.
+
+Found while checking, not changed:
+- 74125.json, 7411.json, 74138.json, 74139.json are plain "74" files that hold LS (or LS...A)
+  figures, as their familyUsed says. A card that uses a plain 74125 would run with LS125A delays;
+  no card does today.
+- 74260.json holds the SN74F260's 25 C column; the full-range column (tPLH 1.2/6.5, tPHL 1/4.5) is
+  not in the file.
+- MC14536BCP has a switching table (page 4, clock to Q1, Q16, reset to Qn at VDD 5/10/15 V); it
+  names pins the file does not have and the card's VDD is not known, so no entry was added.
+- 74S files give a second row at CL 50 pF with typical only; the simulator takes the larger
+  typical of the two (the 50 pF row).
+
+## B26 - 74LS51 is read with the 7451's pins, and the 74LS51 has other pins (opened 2026-11-29)
+
+**What happens.** A 74LS51 on a card has no file and is read from 7451.json. TI's 1976 TTL Data
+Book page 5-16 draws the 'L51/'LS51 on its own pin drawing: one 2-wide 3-input AND-OR-INVERT gate
+(1Y = NOT(1A 1B 1C + 1D 1E 1F)) and one 2-wide 2-input, not the 7451's two 2-wide 2-input gates.
+So the card's 74LS51 pins are read wrong, not only its delays.
+
+**What a fix needs.** A 74LS51.json from that page (pins, behaviour, the LS timing on page 6-31),
+then the card's 74LS51 wiring checked against it. Not done in this session.
+
 ## B24 - 2A50: the reading says ICW bit 7 enables the timeout, the netlist gives the opposite level (opened 2026-11-29)
 
 **What happens.** `docs/2A50-reading.md` ("ICW, offset 3") says bit 7 is TIMEOUTEN, "enable the
@@ -551,7 +608,45 @@ or polarity on that path is wrong. The sheet's other ICW bits come out as the re
 TIMEOUTEN label and 19C pin 10, and the driver's use of bit 7 compared. No test asserts bit 7
 until that is settled.
 
-## B25 - a 74LS, 74S or 74F part with no file of its own takes the plain 74 part's delays (opened 2026-11-29)
+## B25 - a 74LS, 74S or 74F part with no file of its own takes the plain 74 part's delays (fixed 2026-11-29)
+
+**Fixed (2026-11-29).** Cause: ChipCatalog read a family part with no file from the plain (or
+74S) file, and LogicSim took that file's timing as if it were the part's own. Now:
+
+- ChipCatalog sets `DelaysNotOwn` when a family part is read from another file whose sources do
+  not name that very part in `familyUsed` (maker letters before the 74 and words after it are
+  dropped; a revision letter is not: SN74LS125A does not name 74LS125). LogicSim then takes no
+  delays for it: every output uses the 1 ns unit delay, named in the notes as "family delays not
+  known".
+- 42 family files were made from their datasheets (each a copy of the plain file with id, family,
+  sources, electrical, timing, timingLimits, unknown, notes and page citations edited): 74LS00,
+  74LS02, 74LS04, 74LS08, 74LS10, 74LS13, 74LS14, 74LS20, 74LS32, 74LS112, 74LS125, 74LS139,
+  74LS153, 74LS157, 74LS175, 74LS221, 74LS240, 74LS244, 74LS273, 74LS393, 74LS74, 74S00, 74S02,
+  74S04, 74S08, 74S10, 74S32, 74S51, 74S74, 74S132, 74S175, 74S374, 74F00, 74F02, 74F04, 74F08,
+  74F10, 74F32, 74F74, 74F112, 74F161, 74F191. Sources: TI symlink data sheets (SDLS025D,
+  SDLS027, SDLS029C, SDLS033, SDLS035A, SDLS049C, SDLS079, SDLS090, SDLS100, SDLS144D, SDLS165B,
+  SDFS035A..SDFS056B), the TI 1976 TTL Data Book sections 5-7, and the Fairchild 1985 FAST Data
+  Book pages 4-117 to 4-121 (74F191, TI has none).
+- Family parts that keep their real delays from a file that names them: 74LS11, 74LS138,
+  74LS245, 74LS373, 74LS374, 74LS461, 74LS469, 74LS629, 74S240, 74F260.
+- Left with "family delays not known": 74LS123 (its pulse-width law differs: tw = K RT Cext with K
+  from a graph, SDLS043 page 8; the 74123 file's formula would be wrong for it) and 74LS51 (other
+  pins, B26).
+
+Tests: `ChipTimingTests.AFamilyPart_WithNoFileOfItsOwn_DoesNotTakeThePlainPartsDelays` (74ALS00),
+`AFamilyPart_ReadFromAFileThatNamesIt_KeepsThoseDelays` (74LS11), `A74LS00_HasItsOwnFile_WithTheLSFigures`.
+
+Open points found on the way:
+- 74F00: the F data sheet puts 3A on pin 9, 3B on 10, 4A on 12, 4B on 13; 7400.json has them the
+  other way. The file follows the F sheet (same logic, A and B are alike in a NAND).
+- 74F161.json is read from the SN74F161A (TI has no SN74F161), and 74LS74.json from the SN74LS74A
+  (the 1976 book has only the A part). Whether the boards carry the A parts is not known.
+- 74F191.json: output current and the AC test load resistor are in section 3 of the Fairchild
+  book, not read; both are null and listed in `unknown`.
+- 74S374: the clock input has hysteresis (page 1); `inputSchmitt` is one flag for the chip and
+  stays false.
+
+The text from when it was opened:
 
 **What happens.** ChipCatalog reads a 74LS00 (no file of its own) from 7400.json, for its pins and
 logic, which are the same (ChipInfo.ReadFrom). LogicSim then takes the timing from that same file,
