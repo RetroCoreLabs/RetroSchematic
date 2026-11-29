@@ -118,7 +118,38 @@ namespace RetroSchematic.Model
             Check(netlist);
             CardPages.Check(netlist);
             SymbolBoxes.Check(netlist);
+            CheckLayouts(netlist);
             return netlist;
+        }
+
+        // the named layouts (docs/FORMAT.md, "Several layouts"): the names first, then each
+        // stored layout is put into a copy of the sheet and that copy gets the same checks as the
+        // sheet itself, so a stored layout can hold nothing the sheet's own fields could not
+        private static void CheckLayouts(Netlist netlist)
+        {
+            SheetLayouts.CheckNames(netlist);
+            for (int i = 0; netlist.Layouts != null && i < netlist.Layouts.Count; i++)
+            {
+                NamedLayout l = netlist.Layouts[i];
+                if (l.Name == netlist.LayoutName)
+                    continue;
+                if (netlist.FormatVersion == SupportedFormatVersion && (l.Instances != null || l.Ports != null || l.Blocks != null))
+                    throw new NetlistException($"Layout \"{l.Name}\": a version 1 file has no blocks, so its layouts have no instance, port or block places.");
+                Netlist trial = Clone(netlist);
+                trial.FormatVersion = netlist.FormatVersion;
+                trial.Layouts = null;
+                trial.LayoutName = null;
+                SheetLayouts.Apply(trial, l);
+                try
+                {
+                    Check(trial);
+                    CardPages.Check(trial);
+                }
+                catch (NetlistException e)
+                {
+                    throw new NetlistException($"Layout \"{l.Name}\": " + e.Message, e);
+                }
+            }
         }
 
         /// <summary>

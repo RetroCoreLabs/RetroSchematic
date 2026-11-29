@@ -86,6 +86,7 @@ same pins, and `ReadFrom` still says which file they come from.
 | View > Card overview | `list_pages`, `list_sources` |
 | View > Next page, Previous page | `set_page`, `get_page` |
 | View > Split crowded pages automatically | `set_page_layout` |
+| View > Layout: pick a named layout; new, copy, rename, delete one | `list_layouts`, `choose_layout`; `add_layout`, `copy_layout`, `rename_layout`, `delete_layout` |
 | View > Drawing, Original page, PCB front, PCB back | `get_page`, `list_sources`, `get_pcb_grid` (the pictures themselves are files the sheet names) |
 | View > Chip boxes on the photos | `get_pcb_grid`, `set_chip_box` |
 | View > Board corners on the photos | `get_pcb_grid`, `set_photo_corners` |

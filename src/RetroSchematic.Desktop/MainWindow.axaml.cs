@@ -237,6 +237,7 @@ namespace RetroSchematic.Desktop
             UpLevelItem.IsEnabled = inside;
             ShowLevelBar();
             FillPageTabs();
+            FillLayoutMenu();
             // leaving edit mode drops an editing tool back to Select (Trace stays: it works read-only)
             if (!editing && (TbPlace.IsChecked == true || TbWire.IsChecked == true))
                 PickTool(TbSelect);

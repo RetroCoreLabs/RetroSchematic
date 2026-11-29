@@ -109,6 +109,19 @@
     "layout": {
       "$ref": "#/$defs/layout"
     },
+    "layoutName": {
+      "type": "string",
+      "minLength": 1,
+      "description": "The name of the layout shown; set exactly when layouts is. Drawing only. Optional (added within every version, 2026-11-29)."
+    },
+    "layouts": {
+      "type": "array",
+      "minItems": 1,
+      "description": "Every named layout in order (docs/FORMAT.md, 'Several layouts'). Drawing only. Optional (added within every version, 2026-11-29).",
+      "items": {
+        "$ref": "#/$defs/namedLayout"
+      }
+    },
     "blocks": {
       "type": "array",
       "description": "Block definitions (Verilog modules).",
@@ -1570,6 +1583,252 @@
         },
         "note": {
           "type": "string"
+        }
+      }
+    },
+    "namedLayout": {
+      "type": "object",
+      "required": [
+        "name"
+      ],
+      "additionalProperties": false,
+      "description": "One named layout: its places, stored apart from the connections. The entry named by layoutName holds only name and note (its places are the sheet's own fields). Drawing only.",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Unique in the file, upper and lower case not counted; no spaces at its ends."
+        },
+        "note": {
+          "type": "string"
+        },
+        "parts": {
+          "type": "array",
+          "description": "Chip places (parts[].position) of the top level.",
+          "items": {
+            "type": "object",
+            "required": [
+              "ref",
+              "x",
+              "y"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "ref": {
+                "type": "string",
+                "minLength": 1
+              },
+              "x": {
+                "type": "number"
+              },
+              "y": {
+                "type": "number"
+              }
+            }
+          }
+        },
+        "gates": {
+          "type": "array",
+          "description": "Gate places (gates[].position, which moves with its chip, and gates[].place) of the top level.",
+          "items": {
+            "type": "object",
+            "required": [
+              "id"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "position": {
+                "$ref": "#/$defs/point"
+              },
+              "place": {
+                "$ref": "#/$defs/point"
+              }
+            }
+          }
+        },
+        "instances": {
+          "type": "array",
+          "description": "Instance boxes (instances[].position) of the top level.",
+          "items": {
+            "type": "object",
+            "required": [
+              "name",
+              "x",
+              "y"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "name": {
+                "type": "string",
+                "minLength": 1
+              },
+              "x": {
+                "type": "number"
+              },
+              "y": {
+                "type": "number"
+              }
+            }
+          }
+        },
+        "connectors": {
+          "type": "array",
+          "description": "Connector boxes placed by hand (connectors[].position, pinSide).",
+          "items": {
+            "type": "object",
+            "required": [
+              "ref"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "ref": {
+                "type": "string",
+                "minLength": 1
+              },
+              "position": {
+                "$ref": "#/$defs/point"
+              },
+              "pinSide": {
+                "enum": [
+                  "left",
+                  "right",
+                  "top",
+                  "bottom"
+                ]
+              }
+            }
+          }
+        },
+        "ports": {
+          "type": "array",
+          "description": "Port places on instance boxes (blocks[].ports[].side, order).",
+          "items": {
+            "type": "object",
+            "required": [
+              "block",
+              "port"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "block": {
+                "type": "string"
+              },
+              "port": {
+                "type": "string"
+              },
+              "side": {
+                "enum": [
+                  "left",
+                  "right",
+                  "top",
+                  "bottom"
+                ]
+              },
+              "order": {
+                "type": "integer",
+                "minimum": 0
+              }
+            }
+          }
+        },
+        "layout": {
+          "$ref": "#/$defs/layout"
+        },
+        "blocks": {
+          "type": "array",
+          "description": "The places inside each block.",
+          "items": {
+            "type": "object",
+            "required": [
+              "block"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "block": {
+                "type": "string"
+              },
+              "parts": {
+                "type": "array",
+                "description": "Chip places inside the block.",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "ref",
+                    "x",
+                    "y"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "ref": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "x": {
+                      "type": "number"
+                    },
+                    "y": {
+                      "type": "number"
+                    }
+                  }
+                }
+              },
+              "gates": {
+                "type": "array",
+                "description": "Gate places inside the block.",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "id"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "position": {
+                      "$ref": "#/$defs/point"
+                    },
+                    "place": {
+                      "$ref": "#/$defs/point"
+                    }
+                  }
+                }
+              },
+              "instances": {
+                "type": "array",
+                "description": "Instance boxes inside the block.",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "name",
+                    "x",
+                    "y"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "name": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "x": {
+                      "type": "number"
+                    },
+                    "y": {
+                      "type": "number"
+                    }
+                  }
+                }
+              },
+              "layout": {
+                "$ref": "#/$defs/layout"
+              }
+            }
+          }
         }
       }
     }

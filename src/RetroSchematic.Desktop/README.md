@@ -71,6 +71,7 @@ reading of a real drawing) with every kind of connection in it.
 | Search box | lists matching parts, signals and pins (write a pin as 11D.3) |
 | View > ND 1976 symbols / Modern symbols | switch the symbol set; what is picked stays picked |
 | View > Fit to window | the whole sheet in view |
+| View > Layout | the sheet's named layouts: tick one to show it; every move goes to the one ticked. New empty layout (every place drawn automatically), Copy this layout, Rename this layout, Delete this layout. The connections are the same in every layout; each keeps its own chip, gate, box, port, wire, label and bus places (docs/FORMAT.md, "Several layouts"). Each change is one undo step and works read-only too |
 | View > Theme | Light, Dark, Solarized Dark, Nord, Retro Green, Amber CRT, Synthwave '84, High Contrast |
 | Mouse wheel | zoom round the pointer |
 | Right or middle button drag | move the sheet |

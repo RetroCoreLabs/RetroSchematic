@@ -2,8 +2,7 @@
 
 Outstanding work only. Finished items are deleted.
 
-**Next:** whole-card view: the owner picks the wire limit (`CardPlane.LongHop`, below); then the
-kept wire's side branch (docs/BUGS.md B16).
+**Next:** whole-card view: the kept wire's side branch (docs/BUGS.md B16).
 
 ## Full review: what is left (review done 2026-11-28)
 
@@ -27,19 +26,14 @@ One extra "Whole card" view shows every block of a card on one plane. Decided:
   writes the same position as a move on the block's own page.
 
 Steps, smallest useful first:
-- Wire or name tag on the plane: the limit is `CardPlane.LongHop` = 3000 mm (width plus height
-  of the box round a signal's port ends). Measured on 3207 (167 signals with two or more ends):
-  3000 -> 26 wires, 137 long-hop tags, 4 with no clean path, 0.9 s to draw; 6000 -> 38 wires,
-  111, 18, 1.4 s; 10000 -> 107 wires, 16, 44, 5.6 s. The owner picks the limit. Ports sit on
-  fixed sides (inputs left), which makes most hops long; putting a port on the side that faces
-  its partner is not done.
 - Hand moving: a kept wire's side branch that joins a stretched end piece is not taken along
   (docs/BUGS.md B16).
 - Ports: a port pin can be dragged on an instance box (on the level above the block). A block's
   own page draws no block edge with port pins (its port signals are drawn as ordinary labels),
   so there is nothing to drag there. On the plane the port rows follow a fixed rule (inputs
   left, the rest right, in port order) and do not use a port's side and place; whether they
-  should is the owner's call, together with the wire limit above.
+  should is the owner's call. The fixed sides make most hops long; putting a port on the side
+  that faces its partner is not done.
 
 ## Release downloads: open items
 
@@ -167,10 +161,8 @@ reasoning - about 6-8 workers.
   (`N_11D_1`), with a field saying which. Automatic names do not change when a chip is moved.
 - The driving output and the line type (normal, open-collector shared, three-state bus) are marked.
 - Layout: chip positions, gates on their own, fixed wire paths and label places are saved
-  (`parts[].position`, `gates[].place`, `layout.wires`, `layout.labels`). Still missing:
-  - several layouts for one netlist (the original sheet, a tidied one). Not built: the plan does
-    not say how they are kept (named layouts inside one sheet file, or one file per layout that
-    points at the same netlist), and that is the owner's call.
+  (`parts[].position`, `gates[].place`, `layout.wires`, `layout.labels`), in one or several named
+  layouts (what the other layouts do not follow yet: docs/BUGS.md B35). Still missing:
   - keeping the layout as on the scan. The scan can be shown behind the drawing (View menu), but
     the sheet stores no corners or scale for its pages, so it is only fitted to the drawing's
     frame and does not line up with the chips.
@@ -304,6 +296,8 @@ The engine and its MCP tools are in `Model/Sim/` and docs/MCP-COVERAGE.md. Still
 - ICW bit 7 on 2A50 (BUGS.md B24).
 
 ## 10. Web version (low priority - last)
+
+Not yet, owner 2026-11-29.
 
 - How the tools split the work: content (cards, chips, signals, metadata) is made and edited
   in the Avalonia desktop app, together with an LLM through the MCP server. The web version is

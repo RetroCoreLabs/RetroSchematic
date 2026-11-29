@@ -125,6 +125,11 @@ namespace RetroSchematic.Model
                 BlockDefinition b = root.Blocks[i];
                 Level(r, "block " + b.Name, b.Name + "/", b.Parts, b.Gates, b.Nets, catalog);
             }
+            // a stored layout that places something no longer in the sheet (docs/FORMAT.md,
+            // "Several layouts"): the place is kept and not used, and said here
+            List<string> stale = SheetLayouts.Stale(root);
+            for (int i = 0; i < stale.Count; i++)
+                r.Problems.Add(stale[i]);
             r.Missing.AddRange(r.MissingParts.Keys);
             return r;
         }

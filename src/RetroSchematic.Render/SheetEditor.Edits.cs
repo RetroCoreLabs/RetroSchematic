@@ -74,6 +74,8 @@ namespace RetroSchematic.Render
                 }
             }
             RenameLabelPins(reference, to);
+            // the part's place in every other named layout follows the new name
+            SheetLayouts.RenamePart(Root, CurrentBlock()?.Name, reference, to);
             // the symbol boxes and the board boxes belong to the top level's parts
             if (_path.Count == 0)
             {

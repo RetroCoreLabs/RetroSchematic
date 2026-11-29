@@ -878,3 +878,25 @@ wires route round it, since its symbol is drawn before routing.
 **What a fix needs.** The gate's box taken into the "pushed down past anything it would cover"
 check in `SheetLayout.Place` and its pins into the connector lining up
 (`SheetLayout.Connectors`). Not done.
+
+## B35 - Named layouts: changes to the connections are not carried into the other layouts (opened 2026-11-29)
+
+**What happens.** A sheet can hold several named layouts (docs/FORMAT.md, "Several layouts");
+edits go to the layout shown. Renaming a part is carried into every layout. Nothing else is:
+
+- renaming a signal, an instance, a block, a port or a connector leaves the other layouts'
+  places under the old name;
+- making a block, moving parts into a block, or dissolving an instance moves parts between
+  levels, but in the other layouts their places stay on the old level;
+- deleting a part, gate, instance or block leaves its places in the other layouts.
+
+Such a place is kept and not used (the thing is then drawn automatically in that layout).
+Chip, gate, instance, block and port places are listed by the sheet check
+(`SheetLayouts.Stale`, `check_sheet`). Wire paths, labels and buses of another layout that name
+a signal or pin no longer there are not listed (the reader keeps such entries in the shown
+layout too, see `layout.labels`).
+
+**What a fix needs.** Each of those edits doing to every stored layout what it does to the
+shown one (as `SheetLayouts.RenamePart` does for a part), and the stale list covering wire
+paths, labels and buses. A part's page (`parts[].page`) is the same in every layout on purpose:
+it says which original page the part was read from.

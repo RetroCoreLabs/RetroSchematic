@@ -262,6 +262,55 @@ version). A new program that writes sheet files must raise the stamp too.
   switch blocks are ordinary `parts[]` entries with pins in nets; see "Passive parts" below.
   Both format versions accept them. Older files have none and stay valid.
 
+## Several layouts (added within every version, 2026-11-29)
+
+One sheet can hold several named layouts of the same connections - the drawing as on the
+original page, a tidied one, a sparse one. The connections (parts, gates, nets, blocks, ports,
+instances) are stored once. Each layout has its own places:
+
+| Place | Field in the sheet |
+|-------|--------------------|
+| chip places | `parts[].position` |
+| gate places | `gates[].position` (moves with its chip when every gate of the chip has one) and `gates[].place` |
+| instance boxes | `instances[].position` |
+| connector boxes | `connectors[].position`, `connectors[].pinSide` |
+| port places | `blocks[].ports[].side`, `.order` |
+| wire paths, buses, labels, frame places | `layout` (top level), with `layout.blocks` |
+| the same inside each block | `blocks[].parts[].position`, `.gates[]`, `.instances[]`, `.layout` |
+
+Two optional top-level fields, right after `layout`, always together:
+
+- `layoutName`: the name of the layout shown. **Its places are the sheet's own fields** listed
+  above, so every reader, drawing and edit works on it as on a sheet with one layout.
+- `layouts`: every layout in order, `{name, note?, parts?, gates?, instances?, connectors?,
+  ports?, layout?, blocks?}`. The entry named `layoutName` holds only `name` and `note`. Every
+  other entry holds its places: `parts [{ref, x, y}]`, `gates [{id, position?, place?}]`,
+  `instances [{name, x, y}]`, `connectors [{ref, position?, pinSide?}]`, `ports [{block, port,
+  side?, order?}]`, `layout` (as the top-level `layout`), `blocks [{block, parts?, gates?,
+  instances?, layout?}]`. A place not listed is drawn automatically.
+
+```json
+"layout": { "wires": [] },
+"layoutName": "main",
+"layouts": [ { "name": "main" },
+             { "name": "tidy", "parts": [ { "ref": "13D", "x": 120, "y": 40 } ] } ]
+```
+
+A file with one layout has neither field and is read and written exactly as before. Adding a
+second layout names the sheet's own layout `main`. Choosing another layout in a program stores
+the shown places under the shown name and puts the chosen layout's places into the sheet's own
+fields; saved then, the file says the chosen layout in `layoutName` (so the sheet opens in the
+layout it was saved in, and the diff of such a save moves places between the two). Instance,
+port and block places need blocks, so a version 1 file has none.
+
+Checks a reader makes: both fields or neither; at least one layout; every name not empty, with
+no spaces at its ends, unique not counting upper and lower case; exactly one entry has the
+shown name, and it holds no place; no list of a layout names the same thing twice; and each
+stored layout, put into a copy of the sheet, passes every check the sheet's own fields pass
+(such as "a chip keeps at least one gate in its frame"). A place that names a part, gate,
+instance, block or port no longer in the sheet is kept and not used; the sheet check
+(`check_sheet`) lists it as a problem. Renaming a part carries its places into every layout.
+
 ## Passive parts
 
 A pull-up resistor, a capacitor, a switch block or a strap is a normal part: it has a `ref`, a

@@ -98,6 +98,8 @@
         <MenuItem Header="Pre_vious page" Click="OnPreviousPage" x:Name="PreviousPageItem" IsEnabled="False" InputGesture="PageUp"/>
         <MenuItem Header="Split crowded pages automatically" x:Name="SplitPagesItem" Click="OnToggleSplitPages" ToggleType="CheckBox" IsEnabled="False"
                   ToolTip.Tip="Off: one drawn page per original page. On: a page with more than 16 chips is drawn as several pages, grouped by shared signals (saved with the card)"/>
+        <MenuItem Header="_Layout" x:Name="LayoutMenu" IsEnabled="False"
+                  ToolTip.Tip="The sheet's named layouts: each keeps its own places for chips, boxes, wires and labels; the connections are shared. Moves go to the layout ticked"/>
         <MenuItem Header="_Drawing" Tag="drawing" Click="OnViewItem" HotKey="F5" InputGesture="F5"/>
         <MenuItem Header="_Original page" Tag="original" Click="OnViewItem" HotKey="F6" InputGesture="F6"/>
         <MenuItem Header="PCB _front (component side)" Tag="front" Click="OnViewItem" HotKey="F7" InputGesture="F7"/>

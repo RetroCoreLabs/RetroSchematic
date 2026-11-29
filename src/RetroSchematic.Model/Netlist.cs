@@ -179,6 +179,19 @@ namespace RetroSchematic.Model
         public SheetLayoutSection? Layout { get; set; }
 
         /// <summary>
+        /// The name of the layout shown, or null for a sheet with one layout and no names
+        /// (docs/FORMAT.md, "Several layouts"). Set exactly when <see cref="Layouts"/> is.
+        /// </summary>
+        public string? LayoutName { get; set; }
+
+        /// <summary>
+        /// Every named layout of the sheet in order, or null for a sheet with one layout. The
+        /// entry named <see cref="LayoutName"/> holds only its name and note: its places are the
+        /// sheet's own fields. The others hold their places (see <see cref="NamedLayout"/>).
+        /// </summary>
+        public List<NamedLayout>? Layouts { get; set; }
+
+        /// <summary>
         /// Which catalogue entry describes each of the card's connectors (P, F, P.A ...), or
         /// null. A connector with no entry is still drawn, with its pins and signal names.
         /// </summary>
@@ -594,6 +607,207 @@ namespace RetroSchematic.Model
         /// The frame's top edge, 0 or more.
         /// </summary>
         public double Y { get; set; }
+    }
+
+    /// <summary>
+    /// One named layout of the sheet (docs/FORMAT.md, "Several layouts"): every place the
+    /// drawing keeps (chip and gate places, instance and connector boxes, port places, wire
+    /// paths, label places, buses and frame places), stored apart from the connections. The
+    /// layout being shown lives in the sheet's own fields; its entry in
+    /// <see cref="Netlist.Layouts"/> holds only its name and note. Drawing only.
+    /// </summary>
+    public sealed class NamedLayout
+    {
+        /// <summary>
+        /// The layout's name, unique in the file (not counting upper and lower case).
+        /// </summary>
+        public string Name { get; set; } = "";
+
+        /// <summary>
+        /// Free text: what the layout is for, such as "as on the original page".
+        /// </summary>
+        public string? Note { get; set; }
+
+        /// <summary>
+        /// The top level's chip places (<see cref="Part.Position"/>), or null for none.
+        /// </summary>
+        public List<PartPlace>? Parts { get; set; }
+
+        /// <summary>
+        /// The top level's gate places (<see cref="Gate.Position"/> and <see cref="Gate.Place"/>),
+        /// or null for none.
+        /// </summary>
+        public List<GatePlace>? Gates { get; set; }
+
+        /// <summary>
+        /// The top level's instance boxes (<see cref="BlockInstance.Position"/>), or null for none.
+        /// </summary>
+        public List<InstancePlace>? Instances { get; set; }
+
+        /// <summary>
+        /// The connector boxes placed by hand (<see cref="ConnectorUse.Position"/> and
+        /// <see cref="ConnectorUse.PinSide"/>), or null for none.
+        /// </summary>
+        public List<ConnectorPlace>? Connectors { get; set; }
+
+        /// <summary>
+        /// The port places on instance boxes (<see cref="BlockPort.Side"/> and
+        /// <see cref="BlockPort.Order"/>), or null for none.
+        /// </summary>
+        public List<PortPlace>? Ports { get; set; }
+
+        /// <summary>
+        /// The top level's layout section (wire paths, buses, labels, frame places), or null.
+        /// </summary>
+        public SheetLayoutSection? Layout { get; set; }
+
+        /// <summary>
+        /// The places inside each block, or null for none.
+        /// </summary>
+        public List<BlockLayout>? Blocks { get; set; }
+    }
+
+    /// <summary>
+    /// Where a chip's frame stands in a stored layout: its top left corner in mm.
+    /// </summary>
+    public sealed class PartPlace
+    {
+        /// <summary>
+        /// The part's board position (13D).
+        /// </summary>
+        public string Ref { get; set; } = "";
+
+        /// <summary>
+        /// From the left, in mm.
+        /// </summary>
+        public double X { get; set; }
+
+        /// <summary>
+        /// From the top, in mm.
+        /// </summary>
+        public double Y { get; set; }
+    }
+
+    /// <summary>
+    /// Where a gate is drawn in a stored layout: its measured place (<see cref="Gate.Position"/>,
+    /// which moves with its chip when every gate of the chip has one) and its place of its own
+    /// away from the chip's frame (<see cref="Gate.Place"/>).
+    /// </summary>
+    public sealed class GatePlace
+    {
+        /// <summary>
+        /// The gate's id (11D/1).
+        /// </summary>
+        public string Id { get; set; } = "";
+
+        /// <summary>
+        /// The gate's <see cref="Gate.Position"/> in this layout, or null.
+        /// </summary>
+        public Point? Position { get; set; }
+
+        /// <summary>
+        /// The gate's <see cref="Gate.Place"/> in this layout, or null.
+        /// </summary>
+        public Point? Place { get; set; }
+    }
+
+    /// <summary>
+    /// Where an instance box stands in a stored layout: its top left corner in mm.
+    /// </summary>
+    public sealed class InstancePlace
+    {
+        /// <summary>
+        /// The instance's name (U1).
+        /// </summary>
+        public string Name { get; set; } = "";
+
+        /// <summary>
+        /// From the left, in mm.
+        /// </summary>
+        public double X { get; set; }
+
+        /// <summary>
+        /// From the top, in mm.
+        /// </summary>
+        public double Y { get; set; }
+    }
+
+    /// <summary>
+    /// Where a connector box stands in a stored layout, and which side its pins are on.
+    /// </summary>
+    public sealed class ConnectorPlace
+    {
+        /// <summary>
+        /// The connector (P, F, P.A).
+        /// </summary>
+        public string Ref { get; set; } = "";
+
+        /// <summary>
+        /// The box's top left corner in mm, or null to place it automatically.
+        /// </summary>
+        public Point? Position { get; set; }
+
+        /// <summary>
+        /// The side the pins are on (as <see cref="ConnectorUse.PinSide"/>), or null.
+        /// </summary>
+        public string? PinSide { get; set; }
+    }
+
+    /// <summary>
+    /// Where a block's port is drawn on its instance boxes in a stored layout.
+    /// </summary>
+    public sealed class PortPlace
+    {
+        /// <summary>
+        /// The block's name.
+        /// </summary>
+        public string Block { get; set; } = "";
+
+        /// <summary>
+        /// The port's name.
+        /// </summary>
+        public string Port { get; set; } = "";
+
+        /// <summary>
+        /// The edge, or null for the default.
+        /// </summary>
+        public PortSide? Side { get; set; }
+
+        /// <summary>
+        /// The place along the edge (0 first), or null for port order.
+        /// </summary>
+        public int? Order { get; set; }
+    }
+
+    /// <summary>
+    /// The places inside one block in a stored layout: the same kinds as the top level's.
+    /// </summary>
+    public sealed class BlockLayout
+    {
+        /// <summary>
+        /// The block's name.
+        /// </summary>
+        public string Block { get; set; } = "";
+
+        /// <summary>
+        /// Chip places inside the block, or null for none.
+        /// </summary>
+        public List<PartPlace>? Parts { get; set; }
+
+        /// <summary>
+        /// Gates drawn on their own inside the block, or null for none.
+        /// </summary>
+        public List<GatePlace>? Gates { get; set; }
+
+        /// <summary>
+        /// Instance boxes inside the block, or null for none.
+        /// </summary>
+        public List<InstancePlace>? Instances { get; set; }
+
+        /// <summary>
+        /// The block's layout section (wire paths, buses, labels), or null.
+        /// </summary>
+        public SheetLayoutSection? Layout { get; set; }
     }
 
     /// <summary>
