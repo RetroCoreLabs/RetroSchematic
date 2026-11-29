@@ -18,43 +18,50 @@
       "pin": 1,
       "name": "0",
       "role": "output",
-      "outputType": "totem-pole"
+      "outputType": "totem-pole",
+      "text": "decimal output 0; low when D,C,B,A = 0, else high; all outputs stay high for 10-15 (function table, page 7-15)"
     },
     {
       "pin": 2,
       "name": "1",
       "role": "output",
-      "outputType": "totem-pole"
+      "outputType": "totem-pole",
+      "text": "decimal output 1; low when D,C,B,A = 1, else high; all outputs stay high for 10-15 (function table, page 7-15)"
     },
     {
       "pin": 3,
       "name": "2",
       "role": "output",
-      "outputType": "totem-pole"
+      "outputType": "totem-pole",
+      "text": "decimal output 2; low when D,C,B,A = 2, else high; all outputs stay high for 10-15 (function table, page 7-15)"
     },
     {
       "pin": 4,
       "name": "3",
       "role": "output",
-      "outputType": "totem-pole"
+      "outputType": "totem-pole",
+      "text": "decimal output 3; low when D,C,B,A = 3, else high; all outputs stay high for 10-15 (function table, page 7-15)"
     },
     {
       "pin": 5,
       "name": "4",
       "role": "output",
-      "outputType": "totem-pole"
+      "outputType": "totem-pole",
+      "text": "decimal output 4; low when D,C,B,A = 4, else high; all outputs stay high for 10-15 (function table, page 7-15)"
     },
     {
       "pin": 6,
       "name": "5",
       "role": "output",
-      "outputType": "totem-pole"
+      "outputType": "totem-pole",
+      "text": "decimal output 5; low when D,C,B,A = 5, else high; all outputs stay high for 10-15 (function table, page 7-15)"
     },
     {
       "pin": 7,
       "name": "6",
       "role": "output",
-      "outputType": "totem-pole"
+      "outputType": "totem-pole",
+      "text": "decimal output 6; low when D,C,B,A = 6, else high; all outputs stay high for 10-15 (function table, page 7-15)"
     },
     {
       "pin": 8,
@@ -65,39 +72,46 @@
       "pin": 9,
       "name": "7",
       "role": "output",
-      "outputType": "totem-pole"
+      "outputType": "totem-pole",
+      "text": "decimal output 7; low when D,C,B,A = 7, else high; all outputs stay high for 10-15 (function table, page 7-15)"
     },
     {
       "pin": 10,
       "name": "8",
       "role": "output",
-      "outputType": "totem-pole"
+      "outputType": "totem-pole",
+      "text": "decimal output 8; low when D,C,B,A = 8, else high; all outputs stay high for 10-15 (function table, page 7-15)"
     },
     {
       "pin": 11,
       "name": "9",
       "role": "output",
-      "outputType": "totem-pole"
+      "outputType": "totem-pole",
+      "text": "decimal output 9; low when D,C,B,A = 9, else high; all outputs stay high for 10-15 (function table, page 7-15)"
     },
     {
       "pin": 12,
       "name": "D",
-      "role": "input"
+      "role": "input",
+      "text": "BCD input D, top bit (weight 8)"
     },
     {
       "pin": 13,
       "name": "C",
-      "role": "input"
+      "role": "input",
+      "text": "BCD input C (weight 4)"
     },
     {
       "pin": 14,
       "name": "B",
-      "role": "input"
+      "role": "input",
+      "text": "BCD input B (weight 2)"
     },
     {
       "pin": 15,
       "name": "A",
-      "role": "input"
+      "role": "input",
+      "text": "BCD input A, lowest bit (weight 1) of D,C,B,A"
     },
     {
       "pin": 16,

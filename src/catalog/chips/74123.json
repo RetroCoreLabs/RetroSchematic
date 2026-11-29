@@ -40,6 +40,7 @@
     {
       "pin": 3,
       "name": "1CLR",
+      "inverted": true,
       "role": "input",
       "async": true,
       "active": "low",
@@ -49,14 +50,16 @@
       "pin": 13,
       "name": "1Q",
       "role": "output",
-      "outputType": "totem-pole"
+      "outputType": "totem-pole",
+      "text": "Q output of one-shot 1; gives a high pulse when triggered; triggering again during the pulse makes it longer; a low CLR ends it (page 1)"
     },
     {
       "pin": 4,
       "name": "1Q",
       "inverted": true,
       "role": "output",
-      "outputType": "totem-pole"
+      "outputType": "totem-pole",
+      "text": "inverted Q output of one-shot 1, the opposite of 1Q (page 1)"
     },
     {
       "pin": 14,
@@ -85,6 +88,7 @@
     {
       "pin": 11,
       "name": "2CLR",
+      "inverted": true,
       "role": "input",
       "async": true,
       "active": "low",
@@ -94,14 +98,16 @@
       "pin": 5,
       "name": "2Q",
       "role": "output",
-      "outputType": "totem-pole"
+      "outputType": "totem-pole",
+      "text": "Q output of one-shot 2; gives a high pulse when triggered; triggering again during the pulse makes it longer; a low CLR ends it (page 1)"
     },
     {
       "pin": 12,
       "name": "2Q",
       "inverted": true,
       "role": "output",
-      "outputType": "totem-pole"
+      "outputType": "totem-pole",
+      "text": "inverted Q output of one-shot 2, the opposite of 2Q (page 1)"
     },
     {
       "pin": 6,
@@ -252,11 +258,11 @@
         "name": "P1",
         "kind": "one-shot",
         "clock": {
-          "when": "NOT 1A AND 1B AND 1CLR",
+          "when": "NOT 1A AND 1B AND /1CLR",
           "edge": "rising"
         },
         "clear": {
-          "pin": "1CLR",
+          "pin": "/1CLR",
           "active": "low"
         },
         "retriggerable": true,
@@ -267,11 +273,11 @@
         "name": "P2",
         "kind": "one-shot",
         "clock": {
-          "when": "NOT 2A AND 2B AND 2CLR",
+          "when": "NOT 2A AND 2B AND /2CLR",
           "edge": "rising"
         },
         "clear": {
-          "pin": "2CLR",
+          "pin": "/2CLR",
           "active": "low"
         },
         "retriggerable": true,

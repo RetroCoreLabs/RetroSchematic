@@ -51,14 +51,16 @@
       "pin": 13,
       "name": "1Q",
       "role": "output",
-      "outputType": "totem-pole"
+      "outputType": "totem-pole",
+      "text": "Q output of one-shot 1; low at rest, gives one high pulse when triggered, width about 0.7 x Cext x Rext; a low CLEAR ends it (function table, page 6-68)"
     },
     {
       "pin": 4,
       "name": "1Q",
       "inverted": true,
       "role": "output",
-      "outputType": "totem-pole"
+      "outputType": "totem-pole",
+      "text": "inverted Q output of one-shot 1, the opposite of 1Q (function table, page 6-68)"
     },
     {
       "pin": 14,
@@ -98,14 +100,16 @@
       "pin": 5,
       "name": "2Q",
       "role": "output",
-      "outputType": "totem-pole"
+      "outputType": "totem-pole",
+      "text": "Q output of one-shot 2; low at rest, gives one high pulse when triggered, width about 0.7 x Cext x Rext; a low CLEAR ends it (function table, page 6-68)"
     },
     {
       "pin": 12,
       "name": "2Q",
       "inverted": true,
       "role": "output",
-      "outputType": "totem-pole"
+      "outputType": "totem-pole",
+      "text": "inverted Q output of one-shot 2, the opposite of 2Q (function table, page 6-68)"
     },
     {
       "pin": 6,

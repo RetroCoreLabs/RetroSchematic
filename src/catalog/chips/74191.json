@@ -76,44 +76,51 @@
       "pin": 14,
       "name": "CLOCK",
       "role": "clock",
-      "edge": "rising"
+      "edge": "rising",
+      "text": "clock; the outputs change on its low-to-high edge while the enable input is low (page 7-296)"
     },
     {
       "pin": 3,
       "name": "QA",
       "role": "output",
-      "outputType": "totem-pole"
+      "outputType": "totem-pole",
+      "text": "counter output QA, lowest bit (page 7-296)"
     },
     {
       "pin": 2,
       "name": "QB",
       "role": "output",
-      "outputType": "totem-pole"
+      "outputType": "totem-pole",
+      "text": "counter output QB (page 7-296)"
     },
     {
       "pin": 6,
       "name": "QC",
       "role": "output",
-      "outputType": "totem-pole"
+      "outputType": "totem-pole",
+      "text": "counter output QC (page 7-296)"
     },
     {
       "pin": 7,
       "name": "QD",
       "role": "output",
-      "outputType": "totem-pole"
+      "outputType": "totem-pole",
+      "text": "counter output QD, top bit (page 7-296)"
     },
     {
       "pin": 12,
       "name": "MAX/MIN",
       "role": "output",
-      "outputType": "totem-pole"
+      "outputType": "totem-pole",
+      "text": "maximum/minimum count output; a high pulse about one full clock cycle long when the counter overflows or underflows (page 7-296)"
     },
     {
       "pin": 13,
       "name": "RIPPLE CLOCK",
       "inverted": true,
       "role": "output",
-      "outputType": "totem-pole"
+      "outputType": "totem-pole",
+      "text": "ripple clock output; a low pulse as wide as the low part of the clock when an overflow or underflow exists; feeds the enable or clock of the next counter (page 7-296)"
     }
   ],
   "functions": [

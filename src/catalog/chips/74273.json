@@ -17,6 +17,7 @@
     {
       "pin": 1,
       "name": "CLR",
+      "inverted": true,
       "role": "input",
       "async": true,
       "active": "low",
@@ -29,51 +30,60 @@
         "15",
         "16",
         "19"
-      ]
+      ],
+      "text": "clear, active low; while low all Q outputs are low, no matter the clock (function table, page 1)"
     },
     {
       "pin": 2,
       "name": "1Q",
       "role": "output",
-      "outputType": "totem-pole"
+      "outputType": "totem-pole",
+      "text": "output of flip-flop 1: set to 1D on the rising edge of CLK; low while CLR is low (function table, page 1)"
     },
     {
       "pin": 3,
       "name": "1D",
-      "role": "input"
+      "role": "input",
+      "text": "data input of flip-flop 1, taken on the rising edge of CLK"
     },
     {
       "pin": 4,
       "name": "2D",
-      "role": "input"
+      "role": "input",
+      "text": "data input of flip-flop 2, taken on the rising edge of CLK"
     },
     {
       "pin": 5,
       "name": "2Q",
       "role": "output",
-      "outputType": "totem-pole"
+      "outputType": "totem-pole",
+      "text": "output of flip-flop 2: set to 2D on the rising edge of CLK; low while CLR is low (function table, page 1)"
     },
     {
       "pin": 6,
       "name": "3Q",
       "role": "output",
-      "outputType": "totem-pole"
+      "outputType": "totem-pole",
+      "text": "output of flip-flop 3: set to 3D on the rising edge of CLK; low while CLR is low (function table, page 1)"
     },
     {
       "pin": 7,
       "name": "3D",
-      "role": "input"
+      "role": "input",
+      "text": "data input of flip-flop 3, taken on the rising edge of CLK"
     },
     {
       "pin": 8,
       "name": "4D",
-      "role": "input"
+      "role": "input",
+      "text": "data input of flip-flop 4, taken on the rising edge of CLK"
     },
     {
       "pin": 9,
       "name": "4Q",
       "role": "output",
-      "outputType": "totem-pole"
+      "outputType": "totem-pole",
+      "text": "output of flip-flop 4: set to 4D on the rising edge of CLK; low while CLR is low (function table, page 1)"
     },
     {
       "pin": 10,
@@ -84,51 +94,60 @@
       "pin": 11,
       "name": "CLK",
       "role": "clock",
-      "edge": "rising"
+      "edge": "rising",
+      "text": "clock; on the rising edge each Q takes its D input; while it is high or low D has no effect (page 1)"
     },
     {
       "pin": 12,
       "name": "5Q",
       "role": "output",
-      "outputType": "totem-pole"
+      "outputType": "totem-pole",
+      "text": "output of flip-flop 5: set to 5D on the rising edge of CLK; low while CLR is low (function table, page 1)"
     },
     {
       "pin": 13,
       "name": "5D",
-      "role": "input"
+      "role": "input",
+      "text": "data input of flip-flop 5, taken on the rising edge of CLK"
     },
     {
       "pin": 14,
       "name": "6D",
-      "role": "input"
+      "role": "input",
+      "text": "data input of flip-flop 6, taken on the rising edge of CLK"
     },
     {
       "pin": 15,
       "name": "6Q",
       "role": "output",
-      "outputType": "totem-pole"
+      "outputType": "totem-pole",
+      "text": "output of flip-flop 6: set to 6D on the rising edge of CLK; low while CLR is low (function table, page 1)"
     },
     {
       "pin": 16,
       "name": "7Q",
       "role": "output",
-      "outputType": "totem-pole"
+      "outputType": "totem-pole",
+      "text": "output of flip-flop 7: set to 7D on the rising edge of CLK; low while CLR is low (function table, page 1)"
     },
     {
       "pin": 17,
       "name": "7D",
-      "role": "input"
+      "role": "input",
+      "text": "data input of flip-flop 7, taken on the rising edge of CLK"
     },
     {
       "pin": 18,
       "name": "8D",
-      "role": "input"
+      "role": "input",
+      "text": "data input of flip-flop 8, taken on the rising edge of CLK"
     },
     {
       "pin": 19,
       "name": "8Q",
       "role": "output",
-      "outputType": "totem-pole"
+      "outputType": "totem-pole",
+      "text": "output of flip-flop 8: set to 8D on the rising edge of CLK; low while CLR is low (function table, page 1)"
     },
     {
       "pin": 20,
@@ -183,9 +202,9 @@
     "bits": 8,
     "changesOn": "rising edge of CLK",
     "rules": [
-      "CLR low: all eight flip-flops = 0 at once",
-      "CLR high, rising CLK: flip-flop = D",
-      "CLR high, CLK low (no edge): hold"
+      "/CLR low: all eight flip-flops = 0 at once",
+      "/CLR high, rising CLK: flip-flop = D",
+      "/CLR high, CLK low (no edge): hold"
     ]
   },
   "electrical": {
@@ -197,7 +216,7 @@
   },
   "timing": [
     {
-      "from": "CLR",
+      "from": "/CLR",
       "to": "any Q",
       "edge": "PHL",
       "minNs": null,
@@ -233,7 +252,7 @@
     },
     {
       "what": "pulse width",
-      "pin": "CLK or CLR",
+      "pin": "CLK or /CLR",
       "minNs": 16.5
     },
     {
@@ -244,7 +263,7 @@
     },
     {
       "what": "setup",
-      "pin": "CLR inactive state",
+      "pin": "/CLR inactive state",
       "ref": "CLK",
       "minNs": 25
     },
@@ -270,7 +289,7 @@
           "edge": "rising"
         },
         "clear": {
-          "pin": "CLR",
+          "pin": "/CLR",
           "active": "low"
         },
         "source": "pages 1, 2 - TI SN54273/SN54LS273/SN74273/SN74LS273 datasheet SDLS090 (October 1976, revised March 1988) (function table)"
@@ -284,7 +303,7 @@
           "edge": "rising"
         },
         "clear": {
-          "pin": "CLR",
+          "pin": "/CLR",
           "active": "low"
         },
         "source": "pages 1, 2 - TI SN54273/SN54LS273/SN74273/SN74LS273 datasheet SDLS090 (October 1976, revised March 1988) (function table)"
@@ -298,7 +317,7 @@
           "edge": "rising"
         },
         "clear": {
-          "pin": "CLR",
+          "pin": "/CLR",
           "active": "low"
         },
         "source": "pages 1, 2 - TI SN54273/SN54LS273/SN74273/SN74LS273 datasheet SDLS090 (October 1976, revised March 1988) (function table)"
@@ -312,7 +331,7 @@
           "edge": "rising"
         },
         "clear": {
-          "pin": "CLR",
+          "pin": "/CLR",
           "active": "low"
         },
         "source": "pages 1, 2 - TI SN54273/SN54LS273/SN74273/SN74LS273 datasheet SDLS090 (October 1976, revised March 1988) (function table)"
@@ -326,7 +345,7 @@
           "edge": "rising"
         },
         "clear": {
-          "pin": "CLR",
+          "pin": "/CLR",
           "active": "low"
         },
         "source": "pages 1, 2 - TI SN54273/SN54LS273/SN74273/SN74LS273 datasheet SDLS090 (October 1976, revised March 1988) (function table)"
@@ -340,7 +359,7 @@
           "edge": "rising"
         },
         "clear": {
-          "pin": "CLR",
+          "pin": "/CLR",
           "active": "low"
         },
         "source": "pages 1, 2 - TI SN54273/SN54LS273/SN74273/SN74LS273 datasheet SDLS090 (October 1976, revised March 1988) (function table)"
@@ -354,7 +373,7 @@
           "edge": "rising"
         },
         "clear": {
-          "pin": "CLR",
+          "pin": "/CLR",
           "active": "low"
         },
         "source": "pages 1, 2 - TI SN54273/SN54LS273/SN74273/SN74LS273 datasheet SDLS090 (October 1976, revised March 1988) (function table)"
@@ -368,7 +387,7 @@
           "edge": "rising"
         },
         "clear": {
-          "pin": "CLR",
+          "pin": "/CLR",
           "active": "low"
         },
         "source": "pages 1, 2 - TI SN54273/SN54LS273/SN74273/SN74LS273 datasheet SDLS090 (October 1976, revised March 1988) (function table)"

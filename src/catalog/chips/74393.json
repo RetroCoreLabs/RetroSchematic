@@ -37,31 +37,36 @@
       "name": "1CLEAR",
       "role": "input",
       "async": true,
-      "active": "high"
+      "active": "high",
+      "text": "clear of counter 1, active high; high sets all four outputs low (page 7-489)"
     },
     {
       "pin": 3,
       "name": "1QA",
       "role": "output",
-      "outputType": "totem-pole"
+      "outputType": "totem-pole",
+      "text": "output QA of 4-bit binary counter 1, lowest bit (page 7-489)"
     },
     {
       "pin": 4,
       "name": "1QB",
       "role": "output",
-      "outputType": "totem-pole"
+      "outputType": "totem-pole",
+      "text": "output QB of 4-bit binary counter 1 (page 7-489)"
     },
     {
       "pin": 5,
       "name": "1QC",
       "role": "output",
-      "outputType": "totem-pole"
+      "outputType": "totem-pole",
+      "text": "output QC of 4-bit binary counter 1 (page 7-489)"
     },
     {
       "pin": 6,
       "name": "1QD",
       "role": "output",
-      "outputType": "totem-pole"
+      "outputType": "totem-pole",
+      "text": "output QD of 4-bit binary counter 1, top bit (page 7-489)"
     },
     {
       "pin": 13,
@@ -75,31 +80,36 @@
       "name": "2CLEAR",
       "role": "input",
       "async": true,
-      "active": "high"
+      "active": "high",
+      "text": "clear of counter 2, active high; high sets all four outputs low (page 7-489)"
     },
     {
       "pin": 11,
       "name": "2QA",
       "role": "output",
-      "outputType": "totem-pole"
+      "outputType": "totem-pole",
+      "text": "output QA of 4-bit binary counter 2, lowest bit (page 7-489)"
     },
     {
       "pin": 10,
       "name": "2QB",
       "role": "output",
-      "outputType": "totem-pole"
+      "outputType": "totem-pole",
+      "text": "output QB of 4-bit binary counter 2 (page 7-489)"
     },
     {
       "pin": 9,
       "name": "2QC",
       "role": "output",
-      "outputType": "totem-pole"
+      "outputType": "totem-pole",
+      "text": "output QC of 4-bit binary counter 2 (page 7-489)"
     },
     {
       "pin": 8,
       "name": "2QD",
       "role": "output",
-      "outputType": "totem-pole"
+      "outputType": "totem-pole",
+      "text": "output QD of 4-bit binary counter 2, top bit (page 7-489)"
     }
   ],
   "functions": [

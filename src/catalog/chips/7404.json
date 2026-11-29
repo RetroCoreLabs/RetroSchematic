@@ -17,35 +17,41 @@
     {
       "pin": 1,
       "name": "1A",
-      "role": "input"
+      "role": "input",
+      "text": "input of inverter 1"
     },
     {
       "pin": 2,
       "name": "1Y",
       "role": "output",
-      "outputType": "totem-pole"
+      "outputType": "totem-pole",
+      "text": "output of inverter 1: Y = NOT A (function table, page 2)"
     },
     {
       "pin": 3,
       "name": "2A",
-      "role": "input"
+      "role": "input",
+      "text": "input of inverter 2"
     },
     {
       "pin": 4,
       "name": "2Y",
       "role": "output",
-      "outputType": "totem-pole"
+      "outputType": "totem-pole",
+      "text": "output of inverter 2: Y = NOT A (function table, page 2)"
     },
     {
       "pin": 5,
       "name": "3A",
-      "role": "input"
+      "role": "input",
+      "text": "input of inverter 3"
     },
     {
       "pin": 6,
       "name": "3Y",
       "role": "output",
-      "outputType": "totem-pole"
+      "outputType": "totem-pole",
+      "text": "output of inverter 3: Y = NOT A (function table, page 2)"
     },
     {
       "pin": 7,
@@ -56,34 +62,40 @@
       "pin": 8,
       "name": "4Y",
       "role": "output",
-      "outputType": "totem-pole"
+      "outputType": "totem-pole",
+      "text": "output of inverter 4: Y = NOT A (function table, page 2)"
     },
     {
       "pin": 9,
       "name": "4A",
-      "role": "input"
+      "role": "input",
+      "text": "input of inverter 4"
     },
     {
       "pin": 10,
       "name": "5Y",
       "role": "output",
-      "outputType": "totem-pole"
+      "outputType": "totem-pole",
+      "text": "output of inverter 5: Y = NOT A (function table, page 2)"
     },
     {
       "pin": 11,
       "name": "5A",
-      "role": "input"
+      "role": "input",
+      "text": "input of inverter 5"
     },
     {
       "pin": 12,
       "name": "6Y",
       "role": "output",
-      "outputType": "totem-pole"
+      "outputType": "totem-pole",
+      "text": "output of inverter 6: Y = NOT A (function table, page 2)"
     },
     {
       "pin": 13,
       "name": "6A",
-      "role": "input"
+      "role": "input",
+      "text": "input of inverter 6"
     },
     {
       "pin": 14,

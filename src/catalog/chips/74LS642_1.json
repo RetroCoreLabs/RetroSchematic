@@ -204,6 +204,7 @@
     {
       "pin": 19,
       "name": "G",
+      "inverted": true,
       "role": "enable",
       "active": "low",
       "controls": [
@@ -237,82 +238,82 @@
   "functions": [
     {
       "output": "2",
-      "formula": "A1 = (G' AND DIR') ? NOT B1 : Z",
+      "formula": "A1 = (/G' AND DIR') ? NOT B1 : Z",
       "text": "A1 pulls low when B1 is high, while G and DIR are low; otherwise off."
     },
     {
       "output": "18",
-      "formula": "B1 = (G' AND DIR) ? NOT A1 : Z",
+      "formula": "B1 = (/G' AND DIR) ? NOT A1 : Z",
       "text": "B1 pulls low when A1 is high, while G is low and DIR is high; otherwise off."
     },
     {
       "output": "3",
-      "formula": "A2 = (G' AND DIR') ? NOT B2 : Z",
+      "formula": "A2 = (/G' AND DIR') ? NOT B2 : Z",
       "text": "A2 pulls low when B2 is high, while G and DIR are low; otherwise off."
     },
     {
       "output": "17",
-      "formula": "B2 = (G' AND DIR) ? NOT A2 : Z",
+      "formula": "B2 = (/G' AND DIR) ? NOT A2 : Z",
       "text": "B2 pulls low when A2 is high, while G is low and DIR is high; otherwise off."
     },
     {
       "output": "4",
-      "formula": "A3 = (G' AND DIR') ? NOT B3 : Z",
+      "formula": "A3 = (/G' AND DIR') ? NOT B3 : Z",
       "text": "A3 pulls low when B3 is high, while G and DIR are low; otherwise off."
     },
     {
       "output": "16",
-      "formula": "B3 = (G' AND DIR) ? NOT A3 : Z",
+      "formula": "B3 = (/G' AND DIR) ? NOT A3 : Z",
       "text": "B3 pulls low when A3 is high, while G is low and DIR is high; otherwise off."
     },
     {
       "output": "5",
-      "formula": "A4 = (G' AND DIR') ? NOT B4 : Z",
+      "formula": "A4 = (/G' AND DIR') ? NOT B4 : Z",
       "text": "A4 pulls low when B4 is high, while G and DIR are low; otherwise off."
     },
     {
       "output": "15",
-      "formula": "B4 = (G' AND DIR) ? NOT A4 : Z",
+      "formula": "B4 = (/G' AND DIR) ? NOT A4 : Z",
       "text": "B4 pulls low when A4 is high, while G is low and DIR is high; otherwise off."
     },
     {
       "output": "6",
-      "formula": "A5 = (G' AND DIR') ? NOT B5 : Z",
+      "formula": "A5 = (/G' AND DIR') ? NOT B5 : Z",
       "text": "A5 pulls low when B5 is high, while G and DIR are low; otherwise off."
     },
     {
       "output": "14",
-      "formula": "B5 = (G' AND DIR) ? NOT A5 : Z",
+      "formula": "B5 = (/G' AND DIR) ? NOT A5 : Z",
       "text": "B5 pulls low when A5 is high, while G is low and DIR is high; otherwise off."
     },
     {
       "output": "7",
-      "formula": "A6 = (G' AND DIR') ? NOT B6 : Z",
+      "formula": "A6 = (/G' AND DIR') ? NOT B6 : Z",
       "text": "A6 pulls low when B6 is high, while G and DIR are low; otherwise off."
     },
     {
       "output": "13",
-      "formula": "B6 = (G' AND DIR) ? NOT A6 : Z",
+      "formula": "B6 = (/G' AND DIR) ? NOT A6 : Z",
       "text": "B6 pulls low when A6 is high, while G is low and DIR is high; otherwise off."
     },
     {
       "output": "8",
-      "formula": "A7 = (G' AND DIR') ? NOT B7 : Z",
+      "formula": "A7 = (/G' AND DIR') ? NOT B7 : Z",
       "text": "A7 pulls low when B7 is high, while G and DIR are low; otherwise off."
     },
     {
       "output": "12",
-      "formula": "B7 = (G' AND DIR) ? NOT A7 : Z",
+      "formula": "B7 = (/G' AND DIR) ? NOT A7 : Z",
       "text": "B7 pulls low when A7 is high, while G is low and DIR is high; otherwise off."
     },
     {
       "output": "9",
-      "formula": "A8 = (G' AND DIR') ? NOT B8 : Z",
+      "formula": "A8 = (/G' AND DIR') ? NOT B8 : Z",
       "text": "A8 pulls low when B8 is high, while G and DIR are low; otherwise off."
     },
     {
       "output": "11",
-      "formula": "B8 = (G' AND DIR) ? NOT A8 : Z",
+      "formula": "B8 = (/G' AND DIR) ? NOT A8 : Z",
       "text": "B8 pulls low when A8 is high, while G is low and DIR is high; otherwise off."
     }
   ],
@@ -365,7 +366,7 @@
       "conditions": "VCC 5 V, TA 25 C, RL 667 ohm, CL 45 pF"
     },
     {
-      "from": "G, DIR",
+      "from": "/G, DIR",
       "to": "A",
       "edge": "PLH",
       "minNs": null,
@@ -375,7 +376,7 @@
       "symbol": "output disable time from low level"
     },
     {
-      "from": "G, DIR",
+      "from": "/G, DIR",
       "to": "B",
       "edge": "PLH",
       "minNs": null,
@@ -385,7 +386,7 @@
       "symbol": "output disable time from low level"
     },
     {
-      "from": "G, DIR",
+      "from": "/G, DIR",
       "to": "A",
       "edge": "PHL",
       "minNs": null,
@@ -395,7 +396,7 @@
       "symbol": "output enable time from high level"
     },
     {
-      "from": "G, DIR",
+      "from": "/G, DIR",
       "to": "B",
       "edge": "PHL",
       "minNs": null,
@@ -421,7 +422,7 @@
         "outputEnable": {
           "pins": [
             {
-              "pin": "G",
+              "pin": "/G",
               "active": "low"
             },
             {
@@ -440,7 +441,7 @@
         "outputEnable": {
           "pins": [
             {
-              "pin": "G",
+              "pin": "/G",
               "active": "low"
             },
             {
@@ -459,7 +460,7 @@
         "outputEnable": {
           "pins": [
             {
-              "pin": "G",
+              "pin": "/G",
               "active": "low"
             },
             {
@@ -478,7 +479,7 @@
         "outputEnable": {
           "pins": [
             {
-              "pin": "G",
+              "pin": "/G",
               "active": "low"
             },
             {
@@ -497,7 +498,7 @@
         "outputEnable": {
           "pins": [
             {
-              "pin": "G",
+              "pin": "/G",
               "active": "low"
             },
             {
@@ -516,7 +517,7 @@
         "outputEnable": {
           "pins": [
             {
-              "pin": "G",
+              "pin": "/G",
               "active": "low"
             },
             {
@@ -535,7 +536,7 @@
         "outputEnable": {
           "pins": [
             {
-              "pin": "G",
+              "pin": "/G",
               "active": "low"
             },
             {
@@ -554,7 +555,7 @@
         "outputEnable": {
           "pins": [
             {
-              "pin": "G",
+              "pin": "/G",
               "active": "low"
             },
             {
@@ -573,7 +574,7 @@
         "outputEnable": {
           "pins": [
             {
-              "pin": "G",
+              "pin": "/G",
               "active": "low"
             },
             {
@@ -592,7 +593,7 @@
         "outputEnable": {
           "pins": [
             {
-              "pin": "G",
+              "pin": "/G",
               "active": "low"
             },
             {
@@ -611,7 +612,7 @@
         "outputEnable": {
           "pins": [
             {
-              "pin": "G",
+              "pin": "/G",
               "active": "low"
             },
             {
@@ -630,7 +631,7 @@
         "outputEnable": {
           "pins": [
             {
-              "pin": "G",
+              "pin": "/G",
               "active": "low"
             },
             {
@@ -649,7 +650,7 @@
         "outputEnable": {
           "pins": [
             {
-              "pin": "G",
+              "pin": "/G",
               "active": "low"
             },
             {
@@ -668,7 +669,7 @@
         "outputEnable": {
           "pins": [
             {
-              "pin": "G",
+              "pin": "/G",
               "active": "low"
             },
             {
@@ -687,7 +688,7 @@
         "outputEnable": {
           "pins": [
             {
-              "pin": "G",
+              "pin": "/G",
               "active": "low"
             },
             {
@@ -706,7 +707,7 @@
         "outputEnable": {
           "pins": [
             {
-              "pin": "G",
+              "pin": "/G",
               "active": "low"
             },
             {

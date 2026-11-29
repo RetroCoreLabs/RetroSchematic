@@ -23,32 +23,38 @@
     {
       "pin": 1,
       "name": "A",
-      "role": "input"
+      "role": "input",
+      "text": "input A of the 4-input AND (A,B,C,D) that feeds the NOR (Y = NOT(ABCD + EF + GHI + JK), page 5-20)"
     },
     {
       "pin": 2,
       "name": "E",
-      "role": "input"
+      "role": "input",
+      "text": "input E of the 2-input AND (E,F) that feeds the NOR (Y = NOT(ABCD + EF + GHI + JK), page 5-20)"
     },
     {
       "pin": 3,
       "name": "F",
-      "role": "input"
+      "role": "input",
+      "text": "input F of the 2-input AND (E,F) that feeds the NOR (Y = NOT(ABCD + EF + GHI + JK), page 5-20)"
     },
     {
       "pin": 4,
       "name": "G",
-      "role": "input"
+      "role": "input",
+      "text": "input G of the 3-input AND (G,H,I) that feeds the NOR (Y = NOT(ABCD + EF + GHI + JK), page 5-20)"
     },
     {
       "pin": 5,
       "name": "H",
-      "role": "input"
+      "role": "input",
+      "text": "input H of the 3-input AND (G,H,I) that feeds the NOR (Y = NOT(ABCD + EF + GHI + JK), page 5-20)"
     },
     {
       "pin": 6,
       "name": "I",
-      "role": "input"
+      "role": "input",
+      "text": "input I of the 3-input AND (G,H,I) that feeds the NOR (Y = NOT(ABCD + EF + GHI + JK), page 5-20)"
     },
     {
       "pin": 7,
@@ -59,32 +65,38 @@
       "pin": 8,
       "name": "Y",
       "role": "output",
-      "outputType": "totem-pole"
+      "outputType": "totem-pole",
+      "text": "output: low when any one AND group has all its inputs high, else high (positive logic, page 5-20)"
     },
     {
       "pin": 9,
       "name": "J",
-      "role": "input"
+      "role": "input",
+      "text": "input J of the 2-input AND (J,K) that feeds the NOR (Y = NOT(ABCD + EF + GHI + JK), page 5-20)"
     },
     {
       "pin": 10,
       "name": "K",
-      "role": "input"
+      "role": "input",
+      "text": "input K of the 2-input AND (J,K) that feeds the NOR (Y = NOT(ABCD + EF + GHI + JK), page 5-20)"
     },
     {
       "pin": 11,
       "name": "B",
-      "role": "input"
+      "role": "input",
+      "text": "input B of the 4-input AND (A,B,C,D) that feeds the NOR (Y = NOT(ABCD + EF + GHI + JK), page 5-20)"
     },
     {
       "pin": 12,
       "name": "C",
-      "role": "input"
+      "role": "input",
+      "text": "input C of the 4-input AND (A,B,C,D) that feeds the NOR (Y = NOT(ABCD + EF + GHI + JK), page 5-20)"
     },
     {
       "pin": 13,
       "name": "D",
-      "role": "input"
+      "role": "input",
+      "text": "input D of the 4-input AND (A,B,C,D) that feeds the NOR (Y = NOT(ABCD + EF + GHI + JK), page 5-20)"
     },
     {
       "pin": 14,

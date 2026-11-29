@@ -59,7 +59,8 @@
       "pin": 7,
       "name": "1Y",
       "role": "output",
-      "outputType": "totem-pole"
+      "outputType": "totem-pole",
+      "text": "output of oscillator 1; a square wave of about 50 percent duty cycle; held high while 1EN is high (page 1)"
     },
     {
       "pin": 8,
@@ -77,7 +78,8 @@
       "pin": 10,
       "name": "2Y",
       "role": "output",
-      "outputType": "totem-pole"
+      "outputType": "totem-pole",
+      "text": "output of oscillator 2; a square wave of about 50 percent duty cycle; held high while 2EN is high (page 1)"
     },
     {
       "pin": 11,

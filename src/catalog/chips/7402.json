@@ -18,33 +18,39 @@
       "pin": 1,
       "name": "1Y",
       "role": "output",
-      "outputType": "totem-pole"
+      "outputType": "totem-pole",
+      "text": "output of gate 1: Y = NOT(A OR B): high only when both inputs are low (function table, page 1)"
     },
     {
       "pin": 2,
       "name": "1A",
-      "role": "input"
+      "role": "input",
+      "text": "input of NOR gate 1"
     },
     {
       "pin": 3,
       "name": "1B",
-      "role": "input"
+      "role": "input",
+      "text": "input of NOR gate 1"
     },
     {
       "pin": 4,
       "name": "2Y",
       "role": "output",
-      "outputType": "totem-pole"
+      "outputType": "totem-pole",
+      "text": "output of gate 2: Y = NOT(A OR B): high only when both inputs are low (function table, page 1)"
     },
     {
       "pin": 5,
       "name": "2A",
-      "role": "input"
+      "role": "input",
+      "text": "input of NOR gate 2"
     },
     {
       "pin": 6,
       "name": "2B",
-      "role": "input"
+      "role": "input",
+      "text": "input of NOR gate 2"
     },
     {
       "pin": 7,
@@ -54,34 +60,40 @@
     {
       "pin": 8,
       "name": "3A",
-      "role": "input"
+      "role": "input",
+      "text": "input of NOR gate 3"
     },
     {
       "pin": 9,
       "name": "3B",
-      "role": "input"
+      "role": "input",
+      "text": "input of NOR gate 3"
     },
     {
       "pin": 10,
       "name": "3Y",
       "role": "output",
-      "outputType": "totem-pole"
+      "outputType": "totem-pole",
+      "text": "output of gate 3: Y = NOT(A OR B): high only when both inputs are low (function table, page 1)"
     },
     {
       "pin": 11,
       "name": "4A",
-      "role": "input"
+      "role": "input",
+      "text": "input of NOR gate 4"
     },
     {
       "pin": 12,
       "name": "4B",
-      "role": "input"
+      "role": "input",
+      "text": "input of NOR gate 4"
     },
     {
       "pin": 13,
       "name": "4Y",
       "role": "output",
-      "outputType": "totem-pole"
+      "outputType": "totem-pole",
+      "text": "output of gate 4: Y = NOT(A OR B): high only when both inputs are low (function table, page 1)"
     },
     {
       "pin": 14,

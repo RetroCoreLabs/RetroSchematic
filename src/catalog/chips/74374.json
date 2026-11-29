@@ -17,6 +17,7 @@
     {
       "pin": 1,
       "name": "OC",
+      "inverted": true,
       "role": "enable",
       "active": "low",
       "controls": [
@@ -39,17 +40,20 @@
       "outputType": "three-state",
       "enabledBy": [
         "1"
-      ]
+      ],
+      "text": "output of flip-flop 1: set to 1D on the rising edge of CLK; off (high impedance) while OC is high (function table, page 3)"
     },
     {
       "pin": 3,
       "name": "1D",
-      "role": "input"
+      "role": "input",
+      "text": "data input of flip-flop 1, taken on the rising edge of CLK"
     },
     {
       "pin": 4,
       "name": "2D",
-      "role": "input"
+      "role": "input",
+      "text": "data input of flip-flop 2, taken on the rising edge of CLK"
     },
     {
       "pin": 5,
@@ -58,7 +62,8 @@
       "outputType": "three-state",
       "enabledBy": [
         "1"
-      ]
+      ],
+      "text": "output of flip-flop 2: set to 2D on the rising edge of CLK; off (high impedance) while OC is high (function table, page 3)"
     },
     {
       "pin": 6,
@@ -67,17 +72,20 @@
       "outputType": "three-state",
       "enabledBy": [
         "1"
-      ]
+      ],
+      "text": "output of flip-flop 3: set to 3D on the rising edge of CLK; off (high impedance) while OC is high (function table, page 3)"
     },
     {
       "pin": 7,
       "name": "3D",
-      "role": "input"
+      "role": "input",
+      "text": "data input of flip-flop 3, taken on the rising edge of CLK"
     },
     {
       "pin": 8,
       "name": "4D",
-      "role": "input"
+      "role": "input",
+      "text": "data input of flip-flop 4, taken on the rising edge of CLK"
     },
     {
       "pin": 9,
@@ -86,7 +94,8 @@
       "outputType": "three-state",
       "enabledBy": [
         "1"
-      ]
+      ],
+      "text": "output of flip-flop 4: set to 4D on the rising edge of CLK; off (high impedance) while OC is high (function table, page 3)"
     },
     {
       "pin": 10,
@@ -97,7 +106,8 @@
       "pin": 11,
       "name": "CLK",
       "role": "clock",
-      "edge": "rising"
+      "edge": "rising",
+      "text": "clock; on the rising edge each Q takes its D input (page 1)"
     },
     {
       "pin": 12,
@@ -106,17 +116,20 @@
       "outputType": "three-state",
       "enabledBy": [
         "1"
-      ]
+      ],
+      "text": "output of flip-flop 5: set to 5D on the rising edge of CLK; off (high impedance) while OC is high (function table, page 3)"
     },
     {
       "pin": 13,
       "name": "5D",
-      "role": "input"
+      "role": "input",
+      "text": "data input of flip-flop 5, taken on the rising edge of CLK"
     },
     {
       "pin": 14,
       "name": "6D",
-      "role": "input"
+      "role": "input",
+      "text": "data input of flip-flop 6, taken on the rising edge of CLK"
     },
     {
       "pin": 15,
@@ -125,7 +138,8 @@
       "outputType": "three-state",
       "enabledBy": [
         "1"
-      ]
+      ],
+      "text": "output of flip-flop 6: set to 6D on the rising edge of CLK; off (high impedance) while OC is high (function table, page 3)"
     },
     {
       "pin": 16,
@@ -134,17 +148,20 @@
       "outputType": "three-state",
       "enabledBy": [
         "1"
-      ]
+      ],
+      "text": "output of flip-flop 7: set to 7D on the rising edge of CLK; off (high impedance) while OC is high (function table, page 3)"
     },
     {
       "pin": 17,
       "name": "7D",
-      "role": "input"
+      "role": "input",
+      "text": "data input of flip-flop 7, taken on the rising edge of CLK"
     },
     {
       "pin": 18,
       "name": "8D",
-      "role": "input"
+      "role": "input",
+      "text": "data input of flip-flop 8, taken on the rising edge of CLK"
     },
     {
       "pin": 19,
@@ -153,7 +170,8 @@
       "outputType": "three-state",
       "enabledBy": [
         "1"
-      ]
+      ],
+      "text": "output of flip-flop 8: set to 8D on the rising edge of CLK; off (high impedance) while OC is high (function table, page 3)"
     },
     {
       "pin": 20,
@@ -165,42 +183,42 @@
   "functions": [
     {
       "output": "2",
-      "formula": "1Q = OC' ? FF1 : Z",
+      "formula": "1Q = /OC' ? FF1 : Z",
       "text": "Shows flip-flop 1 while OC is low; high impedance while OC is high."
     },
     {
       "output": "5",
-      "formula": "2Q = OC' ? FF2 : Z",
+      "formula": "2Q = /OC' ? FF2 : Z",
       "text": "Shows flip-flop 2 while OC is low; high impedance while OC is high."
     },
     {
       "output": "6",
-      "formula": "3Q = OC' ? FF3 : Z",
+      "formula": "3Q = /OC' ? FF3 : Z",
       "text": "Shows flip-flop 3 while OC is low; high impedance while OC is high."
     },
     {
       "output": "9",
-      "formula": "4Q = OC' ? FF4 : Z",
+      "formula": "4Q = /OC' ? FF4 : Z",
       "text": "Shows flip-flop 4 while OC is low; high impedance while OC is high."
     },
     {
       "output": "12",
-      "formula": "5Q = OC' ? FF5 : Z",
+      "formula": "5Q = /OC' ? FF5 : Z",
       "text": "Shows flip-flop 5 while OC is low; high impedance while OC is high."
     },
     {
       "output": "15",
-      "formula": "6Q = OC' ? FF6 : Z",
+      "formula": "6Q = /OC' ? FF6 : Z",
       "text": "Shows flip-flop 6 while OC is low; high impedance while OC is high."
     },
     {
       "output": "16",
-      "formula": "7Q = OC' ? FF7 : Z",
+      "formula": "7Q = /OC' ? FF7 : Z",
       "text": "Shows flip-flop 7 while OC is low; high impedance while OC is high."
     },
     {
       "output": "19",
-      "formula": "8Q = OC' ? FF8 : Z",
+      "formula": "8Q = /OC' ? FF8 : Z",
       "text": "Shows flip-flop 8 while OC is low; high impedance while OC is high."
     }
   ],
@@ -210,7 +228,7 @@
     "rules": [
       "rising CLK: flip-flop = D",
       "CLK low (no edge): hold",
-      "OC does not affect the flip-flops"
+      "/OC does not affect the flip-flops"
     ]
   },
   "electrical": {
@@ -240,7 +258,7 @@
       "conditions": "VCC 5 V, TA 25 C, RL 667 ohm, CL 45 pF"
     },
     {
-      "from": "OC",
+      "from": "/OC",
       "to": "any Q",
       "edge": "PZH",
       "minNs": null,
@@ -249,7 +267,7 @@
       "conditions": "VCC 5 V, TA 25 C, RL 667 ohm, CL 45 pF"
     },
     {
-      "from": "OC",
+      "from": "/OC",
       "to": "any Q",
       "edge": "PZL",
       "minNs": null,
@@ -258,7 +276,7 @@
       "conditions": "VCC 5 V, TA 25 C, RL 667 ohm, CL 45 pF"
     },
     {
-      "from": "OC",
+      "from": "/OC",
       "to": "any Q",
       "edge": "PHZ",
       "minNs": null,
@@ -267,7 +285,7 @@
       "conditions": "VCC 5 V, TA 25 C, RL 667 ohm, CL 5 pF"
     },
     {
-      "from": "OC",
+      "from": "/OC",
       "to": "any Q",
       "edge": "PLZ",
       "minNs": null,
@@ -402,7 +420,7 @@
         "outputEnable": {
           "pins": [
             {
-              "pin": "OC",
+              "pin": "/OC",
               "active": "low"
             }
           ],
@@ -417,7 +435,7 @@
         "outputEnable": {
           "pins": [
             {
-              "pin": "OC",
+              "pin": "/OC",
               "active": "low"
             }
           ],
@@ -432,7 +450,7 @@
         "outputEnable": {
           "pins": [
             {
-              "pin": "OC",
+              "pin": "/OC",
               "active": "low"
             }
           ],
@@ -447,7 +465,7 @@
         "outputEnable": {
           "pins": [
             {
-              "pin": "OC",
+              "pin": "/OC",
               "active": "low"
             }
           ],
@@ -462,7 +480,7 @@
         "outputEnable": {
           "pins": [
             {
-              "pin": "OC",
+              "pin": "/OC",
               "active": "low"
             }
           ],
@@ -477,7 +495,7 @@
         "outputEnable": {
           "pins": [
             {
-              "pin": "OC",
+              "pin": "/OC",
               "active": "low"
             }
           ],
@@ -492,7 +510,7 @@
         "outputEnable": {
           "pins": [
             {
-              "pin": "OC",
+              "pin": "/OC",
               "active": "low"
             }
           ],
@@ -507,7 +525,7 @@
         "outputEnable": {
           "pins": [
             {
-              "pin": "OC",
+              "pin": "/OC",
               "active": "low"
             }
           ],

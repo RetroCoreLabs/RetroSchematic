@@ -17,6 +17,7 @@
     {
       "pin": 1,
       "name": "1G",
+      "inverted": true,
       "role": "enable",
       "active": "low",
       "controls": [
@@ -28,7 +29,8 @@
     {
       "pin": 2,
       "name": "1A",
-      "role": "input"
+      "role": "input",
+      "text": "data input of buffer 1"
     },
     {
       "pin": 3,
@@ -37,11 +39,13 @@
       "outputType": "three-state",
       "enabledBy": [
         "1"
-      ]
+      ],
+      "text": "output of buffer 1: Y = A while 1G is low; off (high impedance) while 1G is high (page 1)"
     },
     {
       "pin": 4,
       "name": "2G",
+      "inverted": true,
       "role": "enable",
       "active": "low",
       "controls": [
@@ -53,7 +57,8 @@
     {
       "pin": 5,
       "name": "2A",
-      "role": "input"
+      "role": "input",
+      "text": "data input of buffer 2"
     },
     {
       "pin": 6,
@@ -62,7 +67,8 @@
       "outputType": "three-state",
       "enabledBy": [
         "4"
-      ]
+      ],
+      "text": "output of buffer 2: Y = A while 2G is low; off (high impedance) while 2G is high (page 1)"
     },
     {
       "pin": 7,
@@ -76,16 +82,19 @@
       "outputType": "three-state",
       "enabledBy": [
         "10"
-      ]
+      ],
+      "text": "output of buffer 3: Y = A while 3G is low; off (high impedance) while 3G is high (page 1)"
     },
     {
       "pin": 9,
       "name": "3A",
-      "role": "input"
+      "role": "input",
+      "text": "data input of buffer 3"
     },
     {
       "pin": 10,
       "name": "3G",
+      "inverted": true,
       "role": "enable",
       "active": "low",
       "controls": [
@@ -101,16 +110,19 @@
       "outputType": "three-state",
       "enabledBy": [
         "13"
-      ]
+      ],
+      "text": "output of buffer 4: Y = A while 4G is low; off (high impedance) while 4G is high (page 1)"
     },
     {
       "pin": 12,
       "name": "4A",
-      "role": "input"
+      "role": "input",
+      "text": "data input of buffer 4"
     },
     {
       "pin": 13,
       "name": "4G",
+      "inverted": true,
       "role": "enable",
       "active": "low",
       "controls": [
@@ -129,22 +141,22 @@
   "functions": [
     {
       "output": "3",
-      "formula": "1Y = 1G' ? 1A : Z",
+      "formula": "1Y = /1G' ? 1A : Z",
       "text": "1Y follows 1A while 1G is low; high impedance while 1G is high."
     },
     {
       "output": "6",
-      "formula": "2Y = 2G' ? 2A : Z",
+      "formula": "2Y = /2G' ? 2A : Z",
       "text": "2Y follows 2A while 2G is low; high impedance while 2G is high."
     },
     {
       "output": "8",
-      "formula": "3Y = 3G' ? 3A : Z",
+      "formula": "3Y = /3G' ? 3A : Z",
       "text": "3Y follows 3A while 3G is low; high impedance while 3G is high."
     },
     {
       "output": "11",
-      "formula": "4Y = 4G' ? 4A : Z",
+      "formula": "4Y = /4G' ? 4A : Z",
       "text": "4Y follows 4A while 4G is low; high impedance while 4G is high."
     }
   ],
@@ -228,7 +240,7 @@
         "outputEnable": {
           "pins": [
             {
-              "pin": "1G",
+              "pin": "/1G",
               "active": "low"
             }
           ],
@@ -243,7 +255,7 @@
         "outputEnable": {
           "pins": [
             {
-              "pin": "2G",
+              "pin": "/2G",
               "active": "low"
             }
           ],
@@ -258,7 +270,7 @@
         "outputEnable": {
           "pins": [
             {
-              "pin": "3G",
+              "pin": "/3G",
               "active": "low"
             }
           ],
@@ -273,7 +285,7 @@
         "outputEnable": {
           "pins": [
             {
-              "pin": "4G",
+              "pin": "/4G",
               "active": "low"
             }
           ],

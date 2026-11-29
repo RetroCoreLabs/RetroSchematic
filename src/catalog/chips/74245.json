@@ -204,6 +204,7 @@
     {
       "pin": 19,
       "name": "OE",
+      "inverted": true,
       "role": "enable",
       "active": "low",
       "controls": [
@@ -237,82 +238,82 @@
   "functions": [
     {
       "output": "2",
-      "formula": "A1 = (OE' AND DIR') ? B1 : Z",
+      "formula": "A1 = (/OE' AND DIR') ? B1 : Z",
       "text": "A1 drives B1 while OE and DIR are low; otherwise high impedance."
     },
     {
       "output": "18",
-      "formula": "B1 = (OE' AND DIR) ? A1 : Z",
+      "formula": "B1 = (/OE' AND DIR) ? A1 : Z",
       "text": "B1 drives A1 while OE is low and DIR is high; otherwise high impedance."
     },
     {
       "output": "3",
-      "formula": "A2 = (OE' AND DIR') ? B2 : Z",
+      "formula": "A2 = (/OE' AND DIR') ? B2 : Z",
       "text": "A2 drives B2 while OE and DIR are low; otherwise high impedance."
     },
     {
       "output": "17",
-      "formula": "B2 = (OE' AND DIR) ? A2 : Z",
+      "formula": "B2 = (/OE' AND DIR) ? A2 : Z",
       "text": "B2 drives A2 while OE is low and DIR is high; otherwise high impedance."
     },
     {
       "output": "4",
-      "formula": "A3 = (OE' AND DIR') ? B3 : Z",
+      "formula": "A3 = (/OE' AND DIR') ? B3 : Z",
       "text": "A3 drives B3 while OE and DIR are low; otherwise high impedance."
     },
     {
       "output": "16",
-      "formula": "B3 = (OE' AND DIR) ? A3 : Z",
+      "formula": "B3 = (/OE' AND DIR) ? A3 : Z",
       "text": "B3 drives A3 while OE is low and DIR is high; otherwise high impedance."
     },
     {
       "output": "5",
-      "formula": "A4 = (OE' AND DIR') ? B4 : Z",
+      "formula": "A4 = (/OE' AND DIR') ? B4 : Z",
       "text": "A4 drives B4 while OE and DIR are low; otherwise high impedance."
     },
     {
       "output": "15",
-      "formula": "B4 = (OE' AND DIR) ? A4 : Z",
+      "formula": "B4 = (/OE' AND DIR) ? A4 : Z",
       "text": "B4 drives A4 while OE is low and DIR is high; otherwise high impedance."
     },
     {
       "output": "6",
-      "formula": "A5 = (OE' AND DIR') ? B5 : Z",
+      "formula": "A5 = (/OE' AND DIR') ? B5 : Z",
       "text": "A5 drives B5 while OE and DIR are low; otherwise high impedance."
     },
     {
       "output": "14",
-      "formula": "B5 = (OE' AND DIR) ? A5 : Z",
+      "formula": "B5 = (/OE' AND DIR) ? A5 : Z",
       "text": "B5 drives A5 while OE is low and DIR is high; otherwise high impedance."
     },
     {
       "output": "7",
-      "formula": "A6 = (OE' AND DIR') ? B6 : Z",
+      "formula": "A6 = (/OE' AND DIR') ? B6 : Z",
       "text": "A6 drives B6 while OE and DIR are low; otherwise high impedance."
     },
     {
       "output": "13",
-      "formula": "B6 = (OE' AND DIR) ? A6 : Z",
+      "formula": "B6 = (/OE' AND DIR) ? A6 : Z",
       "text": "B6 drives A6 while OE is low and DIR is high; otherwise high impedance."
     },
     {
       "output": "8",
-      "formula": "A7 = (OE' AND DIR') ? B7 : Z",
+      "formula": "A7 = (/OE' AND DIR') ? B7 : Z",
       "text": "A7 drives B7 while OE and DIR are low; otherwise high impedance."
     },
     {
       "output": "12",
-      "formula": "B7 = (OE' AND DIR) ? A7 : Z",
+      "formula": "B7 = (/OE' AND DIR) ? A7 : Z",
       "text": "B7 drives A7 while OE is low and DIR is high; otherwise high impedance."
     },
     {
       "output": "9",
-      "formula": "A8 = (OE' AND DIR') ? B8 : Z",
+      "formula": "A8 = (/OE' AND DIR') ? B8 : Z",
       "text": "A8 drives B8 while OE and DIR are low; otherwise high impedance."
     },
     {
       "output": "11",
-      "formula": "B8 = (OE' AND DIR) ? A8 : Z",
+      "formula": "B8 = (/OE' AND DIR) ? A8 : Z",
       "text": "B8 drives A8 while OE is low and DIR is high; otherwise high impedance."
     }
   ],
@@ -347,7 +348,7 @@
       "conditions": "VCC 5 V, TA 25 C, RL 667 ohm, CL 45 pF"
     },
     {
-      "from": "OE",
+      "from": "/OE",
       "to": "any A or B",
       "edge": "PZL",
       "minNs": null,
@@ -356,7 +357,7 @@
       "conditions": "VCC 5 V, TA 25 C, RL 667 ohm, CL 45 pF"
     },
     {
-      "from": "OE",
+      "from": "/OE",
       "to": "any A or B",
       "edge": "PZH",
       "minNs": null,
@@ -365,7 +366,7 @@
       "conditions": "VCC 5 V, TA 25 C, RL 667 ohm, CL 45 pF"
     },
     {
-      "from": "OE",
+      "from": "/OE",
       "to": "any A or B",
       "edge": "PLZ",
       "minNs": null,
@@ -374,7 +375,7 @@
       "conditions": "VCC 5 V, TA 25 C, RL 667 ohm, CL 5 pF"
     },
     {
-      "from": "OE",
+      "from": "/OE",
       "to": "any A or B",
       "edge": "PHZ",
       "minNs": null,
@@ -401,7 +402,7 @@
         "outputEnable": {
           "pins": [
             {
-              "pin": "OE",
+              "pin": "/OE",
               "active": "low"
             },
             {
@@ -420,7 +421,7 @@
         "outputEnable": {
           "pins": [
             {
-              "pin": "OE",
+              "pin": "/OE",
               "active": "low"
             },
             {
@@ -439,7 +440,7 @@
         "outputEnable": {
           "pins": [
             {
-              "pin": "OE",
+              "pin": "/OE",
               "active": "low"
             },
             {
@@ -458,7 +459,7 @@
         "outputEnable": {
           "pins": [
             {
-              "pin": "OE",
+              "pin": "/OE",
               "active": "low"
             },
             {
@@ -477,7 +478,7 @@
         "outputEnable": {
           "pins": [
             {
-              "pin": "OE",
+              "pin": "/OE",
               "active": "low"
             },
             {
@@ -496,7 +497,7 @@
         "outputEnable": {
           "pins": [
             {
-              "pin": "OE",
+              "pin": "/OE",
               "active": "low"
             },
             {
@@ -515,7 +516,7 @@
         "outputEnable": {
           "pins": [
             {
-              "pin": "OE",
+              "pin": "/OE",
               "active": "low"
             },
             {
@@ -534,7 +535,7 @@
         "outputEnable": {
           "pins": [
             {
-              "pin": "OE",
+              "pin": "/OE",
               "active": "low"
             },
             {
@@ -553,7 +554,7 @@
         "outputEnable": {
           "pins": [
             {
-              "pin": "OE",
+              "pin": "/OE",
               "active": "low"
             },
             {
@@ -572,7 +573,7 @@
         "outputEnable": {
           "pins": [
             {
-              "pin": "OE",
+              "pin": "/OE",
               "active": "low"
             },
             {
@@ -591,7 +592,7 @@
         "outputEnable": {
           "pins": [
             {
-              "pin": "OE",
+              "pin": "/OE",
               "active": "low"
             },
             {
@@ -610,7 +611,7 @@
         "outputEnable": {
           "pins": [
             {
-              "pin": "OE",
+              "pin": "/OE",
               "active": "low"
             },
             {
@@ -629,7 +630,7 @@
         "outputEnable": {
           "pins": [
             {
-              "pin": "OE",
+              "pin": "/OE",
               "active": "low"
             },
             {
@@ -648,7 +649,7 @@
         "outputEnable": {
           "pins": [
             {
-              "pin": "OE",
+              "pin": "/OE",
               "active": "low"
             },
             {
@@ -667,7 +668,7 @@
         "outputEnable": {
           "pins": [
             {
-              "pin": "OE",
+              "pin": "/OE",
               "active": "low"
             },
             {
@@ -686,7 +687,7 @@
         "outputEnable": {
           "pins": [
             {
-              "pin": "OE",
+              "pin": "/OE",
               "active": "low"
             },
             {

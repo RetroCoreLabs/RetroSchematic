@@ -29,80 +29,94 @@
       "pin": 9,
       "name": "CLOCK",
       "role": "clock",
-      "edge": "rising"
+      "edge": "rising",
+      "text": "clock; on the rising (low-to-high) edge each Q takes its D input; at a steady high or low D has no effect (page 7-253)"
     },
     {
       "pin": 1,
       "name": "CLEAR",
       "role": "input",
       "async": true,
-      "active": "low"
+      "active": "low",
+      "text": "clear, active low; while low all Q outputs are low, no matter the clock (function table, page 7-253)"
     },
     {
       "pin": 3,
       "name": "1D",
-      "role": "input"
+      "role": "input",
+      "text": "data input of flip-flop 1, taken on the rising clock edge"
     },
     {
       "pin": 2,
       "name": "1Q",
       "role": "output",
-      "outputType": "totem-pole"
+      "outputType": "totem-pole",
+      "text": "output of flip-flop 1: takes 1D on the rising clock edge; low while CLEAR is low (function table, page 7-253)"
     },
     {
       "pin": 4,
       "name": "2D",
-      "role": "input"
+      "role": "input",
+      "text": "data input of flip-flop 2, taken on the rising clock edge"
     },
     {
       "pin": 5,
       "name": "2Q",
       "role": "output",
-      "outputType": "totem-pole"
+      "outputType": "totem-pole",
+      "text": "output of flip-flop 2: takes 2D on the rising clock edge; low while CLEAR is low (function table, page 7-253)"
     },
     {
       "pin": 6,
       "name": "3D",
-      "role": "input"
+      "role": "input",
+      "text": "data input of flip-flop 3, taken on the rising clock edge"
     },
     {
       "pin": 7,
       "name": "3Q",
       "role": "output",
-      "outputType": "totem-pole"
+      "outputType": "totem-pole",
+      "text": "output of flip-flop 3: takes 3D on the rising clock edge; low while CLEAR is low (function table, page 7-253)"
     },
     {
       "pin": 11,
       "name": "4D",
-      "role": "input"
+      "role": "input",
+      "text": "data input of flip-flop 4, taken on the rising clock edge"
     },
     {
       "pin": 10,
       "name": "4Q",
       "role": "output",
-      "outputType": "totem-pole"
+      "outputType": "totem-pole",
+      "text": "output of flip-flop 4: takes 4D on the rising clock edge; low while CLEAR is low (function table, page 7-253)"
     },
     {
       "pin": 13,
       "name": "5D",
-      "role": "input"
+      "role": "input",
+      "text": "data input of flip-flop 5, taken on the rising clock edge"
     },
     {
       "pin": 12,
       "name": "5Q",
       "role": "output",
-      "outputType": "totem-pole"
+      "outputType": "totem-pole",
+      "text": "output of flip-flop 5: takes 5D on the rising clock edge; low while CLEAR is low (function table, page 7-253)"
     },
     {
       "pin": 14,
       "name": "6D",
-      "role": "input"
+      "role": "input",
+      "text": "data input of flip-flop 6, taken on the rising clock edge"
     },
     {
       "pin": 15,
       "name": "6Q",
       "role": "output",
-      "outputType": "totem-pole"
+      "outputType": "totem-pole",
+      "text": "output of flip-flop 6: takes 6D on the rising clock edge; low while CLEAR is low (function table, page 7-253)"
     }
   ],
   "functions": [

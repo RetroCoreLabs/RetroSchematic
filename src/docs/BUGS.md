@@ -443,3 +443,35 @@ PROMs) is refused with `NotSupportedException` naming this entry
 capacitor, in the datasheet's words in `pulseWidth`), so it belongs in the timed logic
 simulator of PLAN.md section 9. A memory needs the array's words held and the address and write
 rules of `memory` run.
+
+## B22 - pins the datasheet draws with a bar were stored without `inverted` (fixed 2026-11-29)
+
+**What happened.** While pin text was filled from the cited datasheets, eleven chip files were
+found with a pin the datasheet draws with a bar (active low) stored as a plain name, so the
+viewer showed it as active high. The pin numbers and roles were right; only the bar was missing.
+The 2026-11-23 rename (FORMAT.md, Pins) changed only names that had a ' in them, so a pin that
+never had one was not touched.
+
+| File | Pins | Datasheet page that draws the bar |
+|------|------|-----------------------------------|
+| 74138 | G2A, G2B | SN74LS138 (SDLS014), pin diagram and function table, pages 1-2 |
+| 74139 | 1G, 2G | SN74LS139A (SDLS013A), page 1 |
+| 74373, 74374 | OC | SN74LS373 (SDLS165B), pin diagram page 1, function tables page 3 |
+| 74273 | CLR | SN74LS273 (SDLS090), page 1 |
+| 74240, 74244 | 1G, 2G | SN74S240 (SDLS144D), logic diagram page 1, pin table page 3 |
+| 74123 | 1CLR, 2CLR | SN74123 (SDLS043), page 1 |
+| 74125 | 1G, 2G, 3G, 4G | SN74LS125A (SDLS044A), page 1 |
+| 74245 | OE | SN74LS245 (SDLS146B), page 1 |
+| 74LS642_1 | G | SN74LS642 (SDLS189), page 1 |
+
+**Fix.** Each pin now has `"inverted": true`, and the files write it `/NAME` in formulas,
+`behaviour` and `timing` (FORMAT.md). `ChipPinNameTests.EveryFormula_KeepsItsTruthTable` still
+passes. Its record (`tests/RetroSchematic.Tests/Data/pin-rename-truth.json`) hashes the names
+with the truth table, so the two 74123 trigger expressions (`74123|clock0`, `74123|clock1`, whose
+only change is 1CLR -> /1CLR and 2CLR -> /2CLR) got their new hashes written in; the expressions
+are otherwise the same text. No test count changed.
+
+**Still open.** Only the files whose datasheet was read for pin text were checked. The other
+chip files may have the same fault; check each when its datasheet is read. On the 74123 page 1
+scan there is a line over 1B (pin 2) but not over 2B or 2A; it is not clear enough to act on,
+so 1A and 1B were left as they were.

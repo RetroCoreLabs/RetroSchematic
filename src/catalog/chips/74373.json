@@ -17,6 +17,7 @@
     {
       "pin": 1,
       "name": "OC",
+      "inverted": true,
       "role": "enable",
       "active": "low",
       "controls": [
@@ -39,17 +40,20 @@
       "outputType": "three-state",
       "enabledBy": [
         "1"
-      ]
+      ],
+      "text": "output of latch 1: follows 1D while C is high, holds when C is low; off (high impedance) while OC is high (function table, page 3)"
     },
     {
       "pin": 3,
       "name": "1D",
-      "role": "input"
+      "role": "input",
+      "text": "data input of latch 1"
     },
     {
       "pin": 4,
       "name": "2D",
-      "role": "input"
+      "role": "input",
+      "text": "data input of latch 2"
     },
     {
       "pin": 5,
@@ -58,7 +62,8 @@
       "outputType": "three-state",
       "enabledBy": [
         "1"
-      ]
+      ],
+      "text": "output of latch 2: follows 2D while C is high, holds when C is low; off (high impedance) while OC is high (function table, page 3)"
     },
     {
       "pin": 6,
@@ -67,17 +72,20 @@
       "outputType": "three-state",
       "enabledBy": [
         "1"
-      ]
+      ],
+      "text": "output of latch 3: follows 3D while C is high, holds when C is low; off (high impedance) while OC is high (function table, page 3)"
     },
     {
       "pin": 7,
       "name": "3D",
-      "role": "input"
+      "role": "input",
+      "text": "data input of latch 3"
     },
     {
       "pin": 8,
       "name": "4D",
-      "role": "input"
+      "role": "input",
+      "text": "data input of latch 4"
     },
     {
       "pin": 9,
@@ -86,7 +94,8 @@
       "outputType": "three-state",
       "enabledBy": [
         "1"
-      ]
+      ],
+      "text": "output of latch 4: follows 4D while C is high, holds when C is low; off (high impedance) while OC is high (function table, page 3)"
     },
     {
       "pin": 10,
@@ -106,17 +115,20 @@
       "outputType": "three-state",
       "enabledBy": [
         "1"
-      ]
+      ],
+      "text": "output of latch 5: follows 5D while C is high, holds when C is low; off (high impedance) while OC is high (function table, page 3)"
     },
     {
       "pin": 13,
       "name": "5D",
-      "role": "input"
+      "role": "input",
+      "text": "data input of latch 5"
     },
     {
       "pin": 14,
       "name": "6D",
-      "role": "input"
+      "role": "input",
+      "text": "data input of latch 6"
     },
     {
       "pin": 15,
@@ -125,7 +137,8 @@
       "outputType": "three-state",
       "enabledBy": [
         "1"
-      ]
+      ],
+      "text": "output of latch 6: follows 6D while C is high, holds when C is low; off (high impedance) while OC is high (function table, page 3)"
     },
     {
       "pin": 16,
@@ -134,17 +147,20 @@
       "outputType": "three-state",
       "enabledBy": [
         "1"
-      ]
+      ],
+      "text": "output of latch 7: follows 7D while C is high, holds when C is low; off (high impedance) while OC is high (function table, page 3)"
     },
     {
       "pin": 17,
       "name": "7D",
-      "role": "input"
+      "role": "input",
+      "text": "data input of latch 7"
     },
     {
       "pin": 18,
       "name": "8D",
-      "role": "input"
+      "role": "input",
+      "text": "data input of latch 8"
     },
     {
       "pin": 19,
@@ -153,7 +169,8 @@
       "outputType": "three-state",
       "enabledBy": [
         "1"
-      ]
+      ],
+      "text": "output of latch 8: follows 8D while C is high, holds when C is low; off (high impedance) while OC is high (function table, page 3)"
     },
     {
       "pin": 20,
@@ -165,42 +182,42 @@
   "functions": [
     {
       "output": "2",
-      "formula": "1Q = OC' ? L1 : Z",
+      "formula": "1Q = /OC' ? L1 : Z",
       "text": "Shows latch 1 while OC is low; high impedance while OC is high."
     },
     {
       "output": "5",
-      "formula": "2Q = OC' ? L2 : Z",
+      "formula": "2Q = /OC' ? L2 : Z",
       "text": "Shows latch 2 while OC is low; high impedance while OC is high."
     },
     {
       "output": "6",
-      "formula": "3Q = OC' ? L3 : Z",
+      "formula": "3Q = /OC' ? L3 : Z",
       "text": "Shows latch 3 while OC is low; high impedance while OC is high."
     },
     {
       "output": "9",
-      "formula": "4Q = OC' ? L4 : Z",
+      "formula": "4Q = /OC' ? L4 : Z",
       "text": "Shows latch 4 while OC is low; high impedance while OC is high."
     },
     {
       "output": "12",
-      "formula": "5Q = OC' ? L5 : Z",
+      "formula": "5Q = /OC' ? L5 : Z",
       "text": "Shows latch 5 while OC is low; high impedance while OC is high."
     },
     {
       "output": "15",
-      "formula": "6Q = OC' ? L6 : Z",
+      "formula": "6Q = /OC' ? L6 : Z",
       "text": "Shows latch 6 while OC is low; high impedance while OC is high."
     },
     {
       "output": "16",
-      "formula": "7Q = OC' ? L7 : Z",
+      "formula": "7Q = /OC' ? L7 : Z",
       "text": "Shows latch 7 while OC is low; high impedance while OC is high."
     },
     {
       "output": "19",
-      "formula": "8Q = OC' ? L8 : Z",
+      "formula": "8Q = /OC' ? L8 : Z",
       "text": "Shows latch 8 while OC is low; high impedance while OC is high."
     }
   ],
@@ -210,7 +227,7 @@
     "rules": [
       "C high: latch = D (transparent)",
       "C low: hold",
-      "OC does not affect the latches"
+      "/OC does not affect the latches"
     ]
   },
   "electrical": {
@@ -258,7 +275,7 @@
       "conditions": "VCC 5 V, TA 25 C, RL 667 ohm, CL 45 pF"
     },
     {
-      "from": "OC",
+      "from": "/OC",
       "to": "any Q",
       "edge": "PZH",
       "minNs": null,
@@ -267,7 +284,7 @@
       "conditions": "VCC 5 V, TA 25 C, RL 667 ohm, CL 45 pF"
     },
     {
-      "from": "OC",
+      "from": "/OC",
       "to": "any Q",
       "edge": "PZL",
       "minNs": null,
@@ -276,7 +293,7 @@
       "conditions": "VCC 5 V, TA 25 C, RL 667 ohm, CL 45 pF"
     },
     {
-      "from": "OC",
+      "from": "/OC",
       "to": "any Q",
       "edge": "PHZ",
       "minNs": null,
@@ -285,7 +302,7 @@
       "conditions": "VCC 5 V, TA 25 C, RL 667 ohm, CL 5 pF"
     },
     {
-      "from": "OC",
+      "from": "/OC",
       "to": "any Q",
       "edge": "PLZ",
       "minNs": null,
@@ -416,7 +433,7 @@
         "outputEnable": {
           "pins": [
             {
-              "pin": "OC",
+              "pin": "/OC",
               "active": "low"
             }
           ],
@@ -431,7 +448,7 @@
         "outputEnable": {
           "pins": [
             {
-              "pin": "OC",
+              "pin": "/OC",
               "active": "low"
             }
           ],
@@ -446,7 +463,7 @@
         "outputEnable": {
           "pins": [
             {
-              "pin": "OC",
+              "pin": "/OC",
               "active": "low"
             }
           ],
@@ -461,7 +478,7 @@
         "outputEnable": {
           "pins": [
             {
-              "pin": "OC",
+              "pin": "/OC",
               "active": "low"
             }
           ],
@@ -476,7 +493,7 @@
         "outputEnable": {
           "pins": [
             {
-              "pin": "OC",
+              "pin": "/OC",
               "active": "low"
             }
           ],
@@ -491,7 +508,7 @@
         "outputEnable": {
           "pins": [
             {
-              "pin": "OC",
+              "pin": "/OC",
               "active": "low"
             }
           ],
@@ -506,7 +523,7 @@
         "outputEnable": {
           "pins": [
             {
-              "pin": "OC",
+              "pin": "/OC",
               "active": "low"
             }
           ],
@@ -521,7 +538,7 @@
         "outputEnable": {
           "pins": [
             {
-              "pin": "OC",
+              "pin": "/OC",
               "active": "low"
             }
           ],

@@ -17,34 +17,40 @@
     {
       "pin": 1,
       "name": "1A",
-      "role": "input"
+      "role": "input",
+      "text": "input of NOR gate 1"
     },
     {
       "pin": 2,
       "name": "1B",
-      "role": "input"
+      "role": "input",
+      "text": "input of NOR gate 1"
     },
     {
       "pin": 3,
       "name": "1C",
-      "role": "input"
+      "role": "input",
+      "text": "input of NOR gate 1"
     },
     {
       "pin": 4,
       "name": "2A",
-      "role": "input"
+      "role": "input",
+      "text": "input of NOR gate 2"
     },
     {
       "pin": 5,
       "name": "1Y",
       "role": "output",
-      "outputType": "totem-pole"
+      "outputType": "totem-pole",
+      "text": "output of gate 1: Y = NOT(A OR B OR C OR D OR E): high only when all five inputs are low (page 1)"
     },
     {
       "pin": 6,
       "name": "2Y",
       "role": "output",
-      "outputType": "totem-pole"
+      "outputType": "totem-pole",
+      "text": "output of gate 2: Y = NOT(A OR B OR C OR D OR E): high only when all five inputs are low (page 1)"
     },
     {
       "pin": 7,
@@ -54,32 +60,38 @@
     {
       "pin": 8,
       "name": "2B",
-      "role": "input"
+      "role": "input",
+      "text": "input of NOR gate 2"
     },
     {
       "pin": 9,
       "name": "2C",
-      "role": "input"
+      "role": "input",
+      "text": "input of NOR gate 2"
     },
     {
       "pin": 10,
       "name": "2D",
-      "role": "input"
+      "role": "input",
+      "text": "input of NOR gate 2"
     },
     {
       "pin": 11,
       "name": "2E",
-      "role": "input"
+      "role": "input",
+      "text": "input of NOR gate 2"
     },
     {
       "pin": 12,
       "name": "1D",
-      "role": "input"
+      "role": "input",
+      "text": "input of NOR gate 1"
     },
     {
       "pin": 13,
       "name": "1E",
-      "role": "input"
+      "role": "input",
+      "text": "input of NOR gate 1"
     },
     {
       "pin": 14,

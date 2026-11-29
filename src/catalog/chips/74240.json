@@ -17,6 +17,7 @@
     {
       "pin": 1,
       "name": "1G",
+      "inverted": true,
       "role": "enable",
       "active": "low",
       "controls": [
@@ -38,7 +39,8 @@
       "pin": 3,
       "name": "2Y4",
       "role": "output",
-      "outputType": "three-state"
+      "outputType": "three-state",
+      "text": "output of buffer 2Y4: the inverse of 2A4 while 2G is low; off (high impedance) while 2G is high (table 1, page 12)"
     },
     {
       "pin": 4,
@@ -50,7 +52,8 @@
       "pin": 5,
       "name": "2Y3",
       "role": "output",
-      "outputType": "three-state"
+      "outputType": "three-state",
+      "text": "output of buffer 2Y3: the inverse of 2A3 while 2G is low; off (high impedance) while 2G is high (table 1, page 12)"
     },
     {
       "pin": 6,
@@ -62,7 +65,8 @@
       "pin": 7,
       "name": "2Y2",
       "role": "output",
-      "outputType": "three-state"
+      "outputType": "three-state",
+      "text": "output of buffer 2Y2: the inverse of 2A2 while 2G is low; off (high impedance) while 2G is high (table 1, page 12)"
     },
     {
       "pin": 8,
@@ -74,7 +78,8 @@
       "pin": 9,
       "name": "2Y1",
       "role": "output",
-      "outputType": "three-state"
+      "outputType": "three-state",
+      "text": "output of buffer 2Y1: the inverse of 2A1 while 2G is low; off (high impedance) while 2G is high (table 1, page 12)"
     },
     {
       "pin": 10,
@@ -91,7 +96,8 @@
       "pin": 12,
       "name": "1Y4",
       "role": "output",
-      "outputType": "three-state"
+      "outputType": "three-state",
+      "text": "output of buffer 1Y4: the inverse of 1A4 while 1G is low; off (high impedance) while 1G is high (table 1, page 12)"
     },
     {
       "pin": 13,
@@ -103,7 +109,8 @@
       "pin": 14,
       "name": "1Y3",
       "role": "output",
-      "outputType": "three-state"
+      "outputType": "three-state",
+      "text": "output of buffer 1Y3: the inverse of 1A3 while 1G is low; off (high impedance) while 1G is high (table 1, page 12)"
     },
     {
       "pin": 15,
@@ -115,7 +122,8 @@
       "pin": 16,
       "name": "1Y2",
       "role": "output",
-      "outputType": "three-state"
+      "outputType": "three-state",
+      "text": "output of buffer 1Y2: the inverse of 1A2 while 1G is low; off (high impedance) while 1G is high (table 1, page 12)"
     },
     {
       "pin": 17,
@@ -127,11 +135,13 @@
       "pin": 18,
       "name": "1Y1",
       "role": "output",
-      "outputType": "three-state"
+      "outputType": "three-state",
+      "text": "output of buffer 1Y1: the inverse of 1A1 while 1G is low; off (high impedance) while 1G is high (table 1, page 12)"
     },
     {
       "pin": 19,
       "name": "2G",
+      "inverted": true,
       "role": "enable",
       "active": "low",
       "controls": [
@@ -153,42 +163,42 @@
   "functions": [
     {
       "output": "18",
-      "formula": "1Y1 = 1G' ? NOT 1A1 : Z",
+      "formula": "1Y1 = /1G' ? NOT 1A1 : Z",
       "text": "the inverse of 1A1 while 1G is low; high impedance while 1G is high."
     },
     {
       "output": "16",
-      "formula": "1Y2 = 1G' ? NOT 1A2 : Z",
+      "formula": "1Y2 = /1G' ? NOT 1A2 : Z",
       "text": "the inverse of 1A2 while 1G is low; high impedance while 1G is high."
     },
     {
       "output": "14",
-      "formula": "1Y3 = 1G' ? NOT 1A3 : Z",
+      "formula": "1Y3 = /1G' ? NOT 1A3 : Z",
       "text": "the inverse of 1A3 while 1G is low; high impedance while 1G is high."
     },
     {
       "output": "12",
-      "formula": "1Y4 = 1G' ? NOT 1A4 : Z",
+      "formula": "1Y4 = /1G' ? NOT 1A4 : Z",
       "text": "the inverse of 1A4 while 1G is low; high impedance while 1G is high."
     },
     {
       "output": "9",
-      "formula": "2Y1 = 2G' ? NOT 2A1 : Z",
+      "formula": "2Y1 = /2G' ? NOT 2A1 : Z",
       "text": "the inverse of 2A1 while 2G is low; high impedance while 2G is high."
     },
     {
       "output": "7",
-      "formula": "2Y2 = 2G' ? NOT 2A2 : Z",
+      "formula": "2Y2 = /2G' ? NOT 2A2 : Z",
       "text": "the inverse of 2A2 while 2G is low; high impedance while 2G is high."
     },
     {
       "output": "5",
-      "formula": "2Y3 = 2G' ? NOT 2A3 : Z",
+      "formula": "2Y3 = /2G' ? NOT 2A3 : Z",
       "text": "the inverse of 2A3 while 2G is low; high impedance while 2G is high."
     },
     {
       "output": "3",
-      "formula": "2Y4 = 2G' ? NOT 2A4 : Z",
+      "formula": "2Y4 = /2G' ? NOT 2A4 : Z",
       "text": "the inverse of 2A4 while 2G is low; high impedance while 2G is high."
     }
   ],
@@ -270,7 +280,7 @@
         "outputEnable": {
           "pins": [
             {
-              "pin": "1G",
+              "pin": "/1G",
               "active": "low"
             }
           ],
@@ -285,7 +295,7 @@
         "outputEnable": {
           "pins": [
             {
-              "pin": "1G",
+              "pin": "/1G",
               "active": "low"
             }
           ],
@@ -300,7 +310,7 @@
         "outputEnable": {
           "pins": [
             {
-              "pin": "1G",
+              "pin": "/1G",
               "active": "low"
             }
           ],
@@ -315,7 +325,7 @@
         "outputEnable": {
           "pins": [
             {
-              "pin": "1G",
+              "pin": "/1G",
               "active": "low"
             }
           ],
@@ -330,7 +340,7 @@
         "outputEnable": {
           "pins": [
             {
-              "pin": "2G",
+              "pin": "/2G",
               "active": "low"
             }
           ],
@@ -345,7 +355,7 @@
         "outputEnable": {
           "pins": [
             {
-              "pin": "2G",
+              "pin": "/2G",
               "active": "low"
             }
           ],
@@ -360,7 +370,7 @@
         "outputEnable": {
           "pins": [
             {
-              "pin": "2G",
+              "pin": "/2G",
               "active": "low"
             }
           ],
@@ -375,7 +385,7 @@
         "outputEnable": {
           "pins": [
             {
-              "pin": "2G",
+              "pin": "/2G",
               "active": "low"
             }
           ],
