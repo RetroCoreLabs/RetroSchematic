@@ -159,11 +159,11 @@ The window shows these by pointing; the server needs them as words or as single 
 | `create_block`, `set_block_port`, `remove_block_port` | a block built by hand, as a reading gives it |
 | `add_instance`, `remove_instance`, `connect_port` | instances and what their ports are connected to |
 | `missing_chips` | the part types with no chip file, with the parts that use them |
-| `sim_reset`, `sim_set_pin`, `sim_set_switch`, `sim_read`, `sim_run_script`, `sim_expect` | the logic simulator (PLAN.md section 9); the window has no run or step buttons yet |
+| `sim_reset`, `sim_bus`, `sim_set_pin`, `sim_set_switch`, `sim_read`, `sim_run_script`, `sim_expect` | the logic simulator (PLAN.md section 9); the window has Run, Pause, Step, Reset, Simulate > Logic only and the bus panel |
 
 ### The logic simulator tools (added 2026-11-29)
 
-All six call one shared helper, `Model/Sim/LogicSim.cs` (the engine) and `Model/Sim/SimScript.cs`
+All seven call one shared helper, `Model/Sim/LogicSim.cs` (the engine) and `Model/Sim/SimScript.cs`
 (the script steps); the tools only read their arguments and turn the answer into text. The
 simulation is built from the open sheet when a sim tool is first used, or again by `sim_reset`;
 opening or starting another sheet throws it away. A change made to the sheet after that is not
@@ -171,9 +171,32 @@ seen until `sim_reset`.
 
 | Tool | What it does |
 |---|---|
-| `sim_reset` | build the simulation again at time 0; returns the model rules and every part it cannot run |
+| `sim_reset` | build the simulation again at time 0, `mode` `delays` (datasheet delays) or `logic-only` (every gate at once, no times; one-shots and delay lines give X and say they need delays); keeps the bus named; returns the model rules and every part it cannot run |
+| `sim_bus` | name the bus, `nd-100` or `nord-10`: it picks the bus catalogue (pins and names differ); a bus that is not the sheet's `bus` field is refused; returns the line groups and the named bus actions the catalogue holds |
 | `sim_set_pin` | a connector pin (`P.11`) to 0, 1, X or Z, as the bus would drive it, or a signal (`IOXE_0`) forced as a test input; then runs until stable |
 | `sim_set_switch` | one switch lever on or off; starts again at 0 |
 | `sim_read` | one signal, connector pin or chip pin with value, drivers and, for X, the first causes; empty for every signal and every stored bit |
-| `sim_run_script` | steps `set`, `wait`, `stable`, `pulse`, `expect`, `read`, `switch`, `watch`; a table per step, a timing record and a VCD file; a failed `expect` fails the tool |
+| `sim_run_script` | steps `mode`, `bus`, `set`, `wait`, `stable`, `pulse`, `expect`, `read`, `switch`, `watch`, `iox` (below); a table per step, a timing record and a VCD file; a failed `expect` fails the tool |
 | `sim_expect` | one check; a wrong value fails the tool, with the value found and why |
+
+### Simulator script steps (also the `simulate` command of the CLI)
+
+One step per line, `#` starts a comment, a name with spaces goes in double quotes.
+
+| Step | What it does |
+|---|---|
+| `mode delays` / `mode logic-only` | the run's mode; starts again at 0. Logic only: every gate switches at once, in order; races are not shown; one-shots and delay lines give X and say they need delays; a loop that never settles (an oscillator) stops the run with a message |
+| `bus nd-100` / `bus nord-10` | names the bus and so the bus catalogue (`catalog/signals`). Every bus step below needs it; a bus that is not the sheet's `bus` field is refused |
+| `set TARGET 0\|1\|X\|Z` | a connector pin (`P.11`, `P.C.c19`), a connector pin by its signal (`"P.RECEIVED DATA"`), or a signal forced. Once a bus is named, a bus signal name (`IOXE`, `BIOXE`, `BA3`) is the card's backplane pin. Values are line levels |
+| `set GROUP = NUMBER` | every line of a group at once (`BD`, `BA`; a group is every catalogue signal named GROUP plus a bit number). 0x hex, 0o octal, 0b binary or decimal; a 1 bit is the line's active level (low on both ND buses). `Z` lets every line go, `X` drives X. A 1 bit on a line the card does not have is refused |
+| `read GROUP`, `expect GROUP = NUMBER` | a group read as a number, with the X bits, Z bits and lines the card does not have named |
+| `pulse SIGNAL N ns` | a strobe: the bus signal at its active level for N, then not active |
+| `pulse TARGET LEVEL N ns` | set, wait, set back what it was |
+| `iox write ADDRESS VALUE`, `iox read ADDRESS` | plays the IOX cycle the bus catalogue writes down (`cycles` in the catalogue file, docs/BUS-SIGNALS.md). Neither catalogue holds one, because no document in the repository gives the order and timing (docs/BUGS.md B36), so both are refused with what is missing |
+| `register ...` | refused: no catalogue has a card's register list (docs/BUGS.md B37) |
+| `wait`, `stable`, `expect`, `read`, `switch`, `watch` | as before |
+
+The CLI: `retroschematic simulate <sheet> <script> <out.json> [--vcd <out.vcd>] [--mode delays|logic-only]`
+writes every step with its time, what it said and any value read as JSON, and the watched
+signals as a VCD file; exit 1 when an expect fails. `tools/sim-bus-example.py` drives the same
+steps one call at a time through this MCP server with the official MCP Python package.

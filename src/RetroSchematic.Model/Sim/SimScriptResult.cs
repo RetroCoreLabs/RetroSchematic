@@ -25,6 +25,11 @@ namespace RetroSchematic.Model
         public List<string> Failures { get; } = new();
 
         /// <summary>
+        /// Each step with its line, time and what it did.
+        /// </summary>
+        public List<SimStepResult> StepResults { get; } = new();
+
+        /// <summary>
         /// Every change of a watched signal: time, name, value.
         /// </summary>
         public string Timing { get; set; } = "";

@@ -14,7 +14,8 @@ namespace RetroSchematic.Desktop
 {
     /// <summary>
     /// The window's part of the logic simulator: the Run, Pause, Step and Reset buttons, clicks
-    /// that set inputs, the value line in Details, and the signal plot window. All the logic is in
+    /// that set inputs, the value line in Details, the signal plot window, the mode (Simulate >
+    /// Logic only) and the bus panel. All the logic is in
     /// <see cref="SheetSimulation"/> (Render library); this only calls it.
     /// </summary>
     public partial class MainWindow
@@ -23,6 +24,7 @@ namespace RetroSchematic.Desktop
         private DispatcherTimer? _simTimer;
         private SheetSimulation? _simulation;
         private SignalPlotWindow? _plot;
+        private BusPanelWindow? _busPanel;
 
         /// <summary>
         /// The simulation running on the sheet shown, or null when none is.
@@ -33,6 +35,88 @@ namespace RetroSchematic.Desktop
         /// True while time goes on by itself (Run pressed, not paused).
         /// </summary>
         public bool SimRunning => _simTimer != null && _simTimer.IsEnabled;
+
+        /// <summary>
+        /// The mode the next run uses, and the running one: with delays, or logic only.
+        /// </summary>
+        public SimMode SimModeChoice { get; private set; } = SimMode.Delays;
+
+        /// <summary>
+        /// Chooses logic only (every gate at once) or delays. A running simulation starts again
+        /// at 0 in the new mode.
+        /// </summary>
+        /// <param name="logicOnly">
+        /// True for logic only.
+        /// </param>
+        public void SetLogicOnly(bool logicOnly)
+        {
+            SimModeChoice = logicOnly ? SimMode.LogicOnly : SimMode.Delays;
+            SimLogicOnlyItem.IsChecked = logicOnly;
+            if (_simulation != null)
+            {
+                _simulation.Sim.SetMode(SimModeChoice);
+                // starts again at 0 and clears the change and conflict records the colours read
+                _simulation.Reset();
+                AfterSimChange();
+            }
+        }
+
+        /// <summary>
+        /// Opens the bus panel (or brings it forward).
+        /// </summary>
+        /// <returns>
+        /// The window.
+        /// </returns>
+        public BusPanelWindow OpenBusPanel()
+        {
+            if (_busPanel == null)
+            {
+                _busPanel = new BusPanelWindow(this);
+                _busPanel.Closed += (s, e) => _busPanel = null;
+                // it drives the open sheet's run: closed when another sheet is shown
+                KeepForSheet(_busPanel);
+                _busPanel.Show(this);
+            }
+            else
+            {
+                _busPanel.Activate();
+            }
+            return _busPanel;
+        }
+
+        /// <summary>
+        /// Runs simulator steps for the bus panel: starts the simulation if none runs, names the
+        /// bus when it is not named yet, runs the steps, and updates colours, Details and the plot.
+        /// </summary>
+        /// <param name="bus">
+        /// The bus picked in the panel.
+        /// </param>
+        /// <param name="script">
+        /// The steps.
+        /// </param>
+        /// <returns>
+        /// What the steps did, or why they were refused.
+        /// </returns>
+        public string BusSteps(MachineBus bus, string script)
+        {
+            if (!EnsureSimulation())
+                return "No sheet is open.";
+            string said;
+            try
+            {
+                string head = _simulation!.Sim.Bus == null || _simulation.Sim.Bus.Machine != bus ? "bus " + (bus == MachineBus.Nd100 ? "nd-100" : "nord-10") + "\n" : "";
+                SimScriptResult r = _simulation.RunSteps(head + script);
+                said = r.Steps + (r.Failures.Count > 0 ? "FAILED:\n" + string.Join("\n", r.Failures) : "");
+            }
+            catch (ArgumentException e)
+            {
+                // a refused step is shown in the panel, not hidden
+                said = "Refused: " + e.Message;
+            }
+            AfterSimChange();
+            StatusText.Text = _simulation!.Status();
+            return said;
+        }
 
         /// <summary>
         /// Run: starts the simulation if none is running and lets time go on by itself, one step
@@ -145,7 +229,7 @@ namespace RetroSchematic.Desktop
                 return true;
             if (Canvas.Tool != null)
                 Canvas.Tool.Cancel();
-            _simulation = new SheetSimulation(_session);
+            _simulation = new SheetSimulation(_session, SimModeChoice);
             Canvas.SimulationClicks = true;
             ShowEditState();
             AfterSimChange();
@@ -183,6 +267,7 @@ namespace RetroSchematic.Desktop
             TbStep.IsEnabled = sheet;
             TbReset.IsEnabled = _simulation != null;
             TbPlot.IsEnabled = sheet;
+            BusPanelItem.IsEnabled = sheet;
         }
 
         // the simulation's card under a signal shown in Details
@@ -213,5 +298,9 @@ namespace RetroSchematic.Desktop
         private void OnSimReset(object? sender, RoutedEventArgs e) => SimReset();
 
         private void OnSignalPlot(object? sender, RoutedEventArgs e) => OpenSignalPlot();
+
+        private void OnBusPanel(object? sender, RoutedEventArgs e) => OpenBusPanel();
+
+        private void OnToggleLogicOnly(object? sender, RoutedEventArgs e) => SetLogicOnly(SimLogicOnlyItem.IsChecked);
     }
 }

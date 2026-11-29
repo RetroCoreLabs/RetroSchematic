@@ -43,11 +43,26 @@ namespace RetroSchematic.Render
         /// The sheet.
         /// </param>
         public SheetSimulation(SheetSession session)
+            : this(session, SimMode.Delays)
+        {
+        }
+
+        /// <summary>
+        /// Starts a simulation of the session's sheet at time 0 in a mode and makes the sheet
+        /// read-only.
+        /// </summary>
+        /// <param name="session">
+        /// The sheet.
+        /// </param>
+        /// <param name="mode">
+        /// With delays, or logic only.
+        /// </param>
+        public SheetSimulation(SheetSession session, SimMode mode)
         {
             _session = session;
             _editBefore = session.EditMode;
             session.SetEditMode(false);
-            Sim = new LogicSim(session.Netlist, session.Editor.Catalog);
+            Sim = new LogicSim(session.Netlist, session.Editor.Catalog, mode);
             List<Net> nets = session.Netlist.Nets;
             for (int i = 0; i < nets.Count; i++)
             {
@@ -88,6 +103,32 @@ namespace RetroSchematic.Render
             _changesRead = 0;
             _conflictsRead = 0;
             Publish();
+        }
+
+        /// <summary>
+        /// Runs simulator script steps on this simulation (the bus panel's buttons make them) and
+        /// colours the signals by their new values.
+        /// </summary>
+        /// <param name="script">
+        /// The steps, one per line (SimScript).
+        /// </param>
+        /// <returns>
+        /// The run's result: a line per step and the failed checks.
+        /// </returns>
+        /// <exception cref="ArgumentException">
+        /// A step cannot be read or is refused; the message says why. Steps before it have run.
+        /// </exception>
+        public SimScriptResult RunSteps(string script)
+        {
+            try
+            {
+                return SimScript.Run(Sim, script);
+            }
+            finally
+            {
+                // whatever ran before a refused step is shown
+                Publish();
+            }
         }
 
         /// <summary>

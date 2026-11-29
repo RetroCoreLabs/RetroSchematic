@@ -39,7 +39,10 @@ namespace RetroSchematic.Cli
             "retroschematic export <sheet> --verilog <out.v> [script]   Verilog: a module per chip type from the chip files' behaviour,\n" +
             "    run as the simulator runs it (0, 1, x, z); with a simulator script also out_tb.v, a test bench\n" +
             "    with the script's pin changes, times and checks (iverilog -g2012 out.v out_tb.v)\n" +
-            "retroschematic readings check <folder>                    check a card's reading files (pNN.txt; docs/3207-readings/README.md)\n" +
+            "retroschematic simulate <sheet> <script> <out.json> [--vcd <out.vcd>] [--mode delays|logic-only]\n" +
+            "    run a simulator script (docs/MCP-COVERAGE.md, sim_run_script) on the sheet; writes every step with its time\n" +
+            "    and what it did as JSON, and the watched signals as a VCD file; exit 1 when an expect step fails\n" +
+            "retroschematic readings check <folder>                   check a card's reading files (pNN.txt; docs/3207-readings/README.md)\n" +
             "retroschematic readings sheet <folder> <sheet>            check them and write every read block into the sheet (saved,\n" +
             "    file stamp raised); the same as tools/card-readings.py check / sheet\n";
 
@@ -97,6 +100,9 @@ namespace RetroSchematic.Cli
                 {
                     case "export":
                         return Export(args, netlist);
+
+                    case "simulate":
+                        return Simulate(args, netlist);
 
                     case "check":
                     {
@@ -343,6 +349,57 @@ namespace RetroSchematic.Cli
         /// 0 when written, 1 when the export is refused (OPEN connections and other problems are
         /// listed), 2 for a wrong command line.
         /// </returns>
+        // simulate <sheet> <script> <out.json> [--vcd <out.vcd>] [--mode delays|logic-only]
+        private static int Simulate(string[] args, Netlist netlist)
+        {
+            if (args.Length < 4)
+            {
+                Console.Error.Write(Help);
+                return 2;
+            }
+            string? vcd = null;
+            SimMode mode = SimMode.Delays;
+            for (int a = 4; a < args.Length; a++)
+            {
+                if (args[a] == "--vcd" && a + 1 < args.Length)
+                {
+                    vcd = args[++a];
+                }
+                else if (args[a] == "--mode" && a + 1 < args.Length && (args[a + 1] == "delays" || args[a + 1] == "logic-only"))
+                {
+                    mode = args[++a] == "logic-only" ? SimMode.LogicOnly : SimMode.Delays;
+                }
+                else
+                {
+                    Console.Error.WriteLine($"Unknown or wrong option \"{args[a]}\": use --vcd <out.vcd> or --mode delays|logic-only.");
+                    return 2;
+                }
+            }
+            string? cat = ChipCatalog.FindForSheet(args[1]);
+            LogicSim sim = new(netlist, cat == null ? null : new ChipCatalog(cat), mode);
+            SimScriptResult result;
+            try
+            {
+                result = SimScript.Run(sim, File.ReadAllText(args[2]));
+            }
+            catch (ArgumentException e)
+            {
+                // a step that cannot be read or is refused: nothing half-written
+                Console.Error.WriteLine($"{args[2]}: {e.Message}");
+                return 1;
+            }
+            File.WriteAllText(args[3], SimScriptJson.Write(sim, result, args[1]));
+            Console.WriteLine($"Wrote {args[3]}");
+            if (vcd != null)
+            {
+                File.WriteAllText(vcd, result.Vcd);
+                Console.WriteLine($"Wrote {vcd}" + (result.Vcd.Length == 0 ? " (empty: the script has no watch step)" : ""));
+            }
+            for (int i = 0; i < result.Failures.Count; i++)
+                Console.Error.WriteLine(result.Failures[i]);
+            return result.Failures.Count == 0 ? 0 : 1;
+        }
+
         private static int Export(string[] args, Netlist netlist)
         {
             if (args.Length >= 4 && args[2] == "--verilog")

@@ -47,5 +47,22 @@ namespace RetroSchematic.Tests
             Assert.That(f.Message, Does.StartWith("1 expect step(s) failed:"));
             Assert.That(t.SimRead(), Does.Contain("3C 7474: FF1=").And.Contain("IRFTIE_1 = 1"));
         }
+
+        [Test]
+        public void SimBusAndLogicOnly_StepByStep()
+        {
+            SheetTools t = new(TestContext.CurrentContext.TestDirectory);
+            t.OpenSheet(Sheet2A50);
+            Assert.That(t.SimReset("logic-only"), Does.Contain("Mode: logic only.").And.Contain("Mode: logic only. Every gate switches at once"));
+            Assert.Throws<McpException>(() => t.SimReset("fast"));
+            McpException wrong = Assert.Throws<McpException>(() => t.SimBus("nd-100"))!;
+            Assert.That(wrong.Message, Does.Contain("is for the NORD-10 bus"));
+            Assert.That(t.SimBus("nord-10"), Does.Contain("Line groups: BA, BD").And.Contain("Named bus actions: none.").And.Contain("B36"));
+            // the bus stays named from call to call: each script is one step of the session
+            Assert.That(t.SimRunScript("set BA = 0o103"), Does.Contain("BA = 0o103 (0x43) on 10 lines"));
+            Assert.That(t.SimRunScript("expect BA = 0o103"), Does.Contain("ok, BA = 0o103"));
+            // a reset keeps the bus
+            Assert.That(t.SimReset("delays"), Does.Contain("Bus NORD-10"));
+        }
     }
 }

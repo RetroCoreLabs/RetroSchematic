@@ -51,6 +51,16 @@ namespace RetroSchematic.Model
             + "A ripple stage inside a chip (clock made from its own stored bits) takes no time of its own. "
             + "Connector pins are not driven (Z) until the script sets them.";
 
+        /// <summary>
+        /// The rule of logic-only mode, written into the notes of every logic-only run.
+        /// </summary>
+        public const string LogicOnlyRule =
+            "Mode: logic only. Every gate switches at once; a change runs through the logic in order at the same moment, with no delays. "
+            + "Races between paths are not shown. One-shots and delay lines are lengths of time: they give X and say they need delay mode.";
+
+        // the most passes at one moment in logic-only mode before the run is called unsettled
+        private const int MaxPassesAtOneMoment = 100_000;
+
         // driver kinds
         internal const byte TotemPole = 0;
         internal const byte OpenCollector = 1;
@@ -98,11 +108,44 @@ namespace RetroSchematic.Model
         /// The chip catalogue, or null (every chip then has no model).
         /// </param>
         public LogicSim(Netlist sheet, ChipCatalog? catalog)
+            : this(sheet, catalog, SimMode.Delays)
+        {
+        }
+
+        /// <summary>
+        /// Builds the simulation of a sheet in a mode and starts it.
+        /// </summary>
+        /// <param name="sheet">
+        /// The sheet. It is read, never changed.
+        /// </param>
+        /// <param name="catalog">
+        /// The chip catalogue, or null (every chip then has no model).
+        /// </param>
+        /// <param name="mode">
+        /// With delays, or logic only (every gate at once).
+        /// </param>
+        public LogicSim(Netlist sheet, ChipCatalog? catalog, SimMode mode)
         {
             _sheet = sheet;
             _catalog = catalog;
+            Mode = mode;
             Reset();
         }
+
+        /// <summary>
+        /// With delays, or logic only. Change it with <see cref="SetMode"/>.
+        /// </summary>
+        public SimMode Mode { get; private set; }
+
+        /// <summary>
+        /// The bus chosen with <see cref="ChooseBus(MachineBus)"/>, or null when none is.
+        /// </summary>
+        public SimBus? Bus { get; private set; }
+
+        /// <summary>
+        /// The sheet simulated.
+        /// </summary>
+        public Netlist Sheet => _sheet;
 
         /// <summary>
         /// The time now, in picoseconds from the start.
@@ -136,6 +179,8 @@ namespace RetroSchematic.Model
             _changes.Clear();
             _queue.Clear();
             NowPs = 0;
+            if (Mode == SimMode.LogicOnly)
+                _notes.Add(LogicOnlyRule);
             Build();
             // power on: every chip is worked out once at time 0
             for (int i = 0; i < _nets.Length; i++)
@@ -180,6 +225,71 @@ namespace RetroSchematic.Model
                 throw new ArgumentException("Switch block " + reference + " has levers 1 to " + count + ".", nameof(lever));
             _levers[reference + "#" + lever.ToString(CultureInfo.InvariantCulture)] = on;
             Reset();
+        }
+
+        /// <summary>
+        /// Changes the mode and starts again at time 0 (switch levers and the bus are kept).
+        /// </summary>
+        /// <param name="mode">
+        /// With delays, or logic only.
+        /// </param>
+        public void SetMode(SimMode mode)
+        {
+            Mode = mode;
+            Reset();
+        }
+
+        /// <summary>
+        /// Names the bus the card sits on, which picks the bus catalogue (pin and signal names
+        /// differ between NORD-10 and ND-100). Bus steps (line groups, strobes, bus actions) need it.
+        /// </summary>
+        /// <param name="bus">
+        /// NORD-10 or ND-100.
+        /// </param>
+        /// <returns>
+        /// What was chosen, in words.
+        /// </returns>
+        /// <exception cref="ArgumentException">
+        /// The bus is unknown, or the sheet says another bus.
+        /// </exception>
+        public string ChooseBus(MachineBus bus)
+        {
+            if (bus == MachineBus.Unknown)
+                throw new ArgumentException("Name the bus: nd-100 or nord-10.", nameof(bus));
+            return ChooseBus(BusCatalog.Load(_catalog?.Folder, bus));
+        }
+
+        /// <summary>
+        /// Names the bus with a catalogue already read (a test may give its own).
+        /// </summary>
+        /// <param name="catalog">
+        /// The bus catalogue.
+        /// </param>
+        /// <returns>
+        /// What was chosen, in words.
+        /// </returns>
+        /// <exception cref="ArgumentException">
+        /// The bus is unknown, the catalogue is empty, or the sheet says another bus.
+        /// </exception>
+        public string ChooseBus(BusCatalog catalog)
+        {
+            MachineBus bus = catalog.Bus;
+            if (bus == MachineBus.Unknown)
+                throw new ArgumentException("Name the bus: nd-100 or nord-10.", nameof(catalog));
+            MachineBus? sheetBus = _sheet.Sheet.Bus;
+            if (sheetBus != null && sheetBus != MachineBus.Unknown && sheetBus != bus)
+                throw new ArgumentException("The sheet is for the " + SimBus.BusWord(sheetBus.Value) + " bus (its bus field), not " + SimBus.BusWord(bus) + ".", nameof(catalog));
+            if (catalog.Signals.Count == 0)
+                throw new ArgumentException("No bus catalogue for " + SimBus.BusWord(bus) + " was found in catalog/signals.", nameof(catalog));
+            List<string> pins = new();
+            // a plain walk over the connector pin map
+            foreach (KeyValuePair<string, int> kv in _externalByPin)
+                pins.Add(kv.Key);
+            pins.Sort(StringComparer.Ordinal);
+            Bus = new SimBus(catalog, pins);
+            return "Bus " + SimBus.BusWord(bus) + ": " + Bus.OnCardCount.ToString(CultureInfo.InvariantCulture) + " of its "
+                + catalog.Signals.Count.ToString(CultureInfo.InvariantCulture) + " signals are on this card"
+                + (sheetBus == null || sheetBus == MachineBus.Unknown ? " (the sheet does not say its bus)" : "") + ".";
         }
 
         private SwitchBlock? FindSwitch(string reference)
@@ -340,7 +450,8 @@ namespace RetroSchematic.Model
                         _nets[kv.Value].StrictUnknown.Add("pin " + at + " has no pin number");
                     continue;
                 }
-                if (IsConnector(flat, reference))
+                // the connector list is the top sheet's; a flattened copy does not carry it
+                if (IsConnector(_sheet, reference))
                 {
                     // a connector pin: something outside the card drives it, set by the script
                     _externalByPin[at] = dNet.Count;

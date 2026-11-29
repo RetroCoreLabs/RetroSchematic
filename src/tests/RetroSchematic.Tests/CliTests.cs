@@ -59,6 +59,39 @@ namespace RetroSchematic.Tests
         }
 
         [Test]
+        public void Simulate_WritesJsonPerStep_AndAVcdFile()
+        {
+            string script = _out + ".sim";
+            File.WriteAllText(script, "mode logic-only\nbus nord-10\nwatch IOXE_0\nset IOXE 1\nset BA = 0o103\nstable\nexpect BA = 0o103\nread BA\npulse IOXE 100 ns\n");
+            Assert.That(Run(out string output, out string error, "simulate", Sheet2A50, script, _out + ".json", "--vcd", _out + ".vcd"), Is.EqualTo(0), error);
+            Assert.That(output, Does.Contain("Wrote " + _out + ".json"));
+            using System.Text.Json.JsonDocument doc = System.Text.Json.JsonDocument.Parse(File.ReadAllText(_out + ".json"));
+            System.Text.Json.JsonElement root = doc.RootElement;
+            Assert.That(root.GetProperty("mode").GetString(), Is.EqualTo("logic-only"));
+            Assert.That(root.GetProperty("bus").GetString(), Is.EqualTo("NORD-10"));
+            Assert.That(root.GetProperty("ok").GetBoolean(), Is.True);
+            System.Text.Json.JsonElement steps = root.GetProperty("steps");
+            Assert.That(steps.GetArrayLength(), Is.EqualTo(9));
+            System.Text.Json.JsonElement read = steps[7];
+            Assert.That(read.GetProperty("step").GetString(), Is.EqualTo("read BA"));
+            Assert.That(read.GetProperty("value").GetProperty("value").GetInt64(), Is.EqualTo(0x43));
+            Assert.That(File.ReadAllText(_out + ".vcd"), Does.Contain("$var wire 1 ! IOXE_0 $end"));
+        }
+
+        [Test]
+        public void Simulate_AFailedExpect_GivesExit1_AndABusStepWithNoBusIsRefused()
+        {
+            string script = _out + ".sim";
+            File.WriteAllText(script, "set P.11 1\nstable\nexpect IOXE_0 0\n");
+            Assert.That(Run(out _, out string error, "simulate", Sheet2A50, script, _out + ".json"), Is.EqualTo(1));
+            Assert.That(error, Does.Contain("FAILED: IOXE_0 is 1, expected 0"));
+            File.WriteAllText(script, "set BD = 0x12\n");
+            Assert.That(Run(out _, out string refused, "simulate", Sheet2A50, script, _out + ".json"), Is.EqualTo(1));
+            Assert.That(refused, Does.Contain("no bus is named"));
+            Assert.That(Run(out _, out _, "simulate", Sheet2A50, script, _out + ".json", "--mode", "fast"), Is.EqualTo(2));
+        }
+
+        [Test]
         public void Version_AndAWrongCommandLine()
         {
             Assert.That(Run(out string version, out _, "--version"), Is.EqualTo(0));

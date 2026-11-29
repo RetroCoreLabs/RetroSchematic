@@ -938,3 +938,52 @@ carrying switched off; the seventh, the check, fails on the old `Stale`, which l
 
 A part's page (`parts[].page`) is the same in every layout on purpose: it says which original
 page the part was read from.
+
+## B36 - IOX write and read cannot be played as bus cycles: no document gives the cycle (opened 2026-11-29)
+
+**What happens.** The script steps `iox write ADDRESS VALUE` and `iox read ADDRESS` (and the
+bus panel's Write and Read) are refused on both buses. The player is built: it plays the steps of
+a `cycles` entry in the bus catalogue file (`BusCatalog.Cycles`, `SimScript` step `iox`), with
+the address and value put in, and an IOX read gives the value of the cycle's `read` step. Neither
+catalogue has a `cycles` entry, and none is made up.
+
+**What is missing, and where it would come from.**
+- NORD-10: the order of BA, BD and IOXE in an IOX transfer, how long IOXE is active, how long
+  address and data must be held before and after it, and when the card's answer (BD, BINPUT,
+  BCON) is valid for a read. docs/BUS-SIGNALS.md "Still open for NORD-10" item 5. The NORD-10/S
+  manual says this is in ND-06.004 "NORD-10 Input/Output manual", which is not in the repository.
+- ND-100: ND-06.016.01 Appendix F names the lines (BIOXE strobe, BAPR address present, BINPUT
+  and BINACK, BDRY) one by one, but the IOX transfer's order and timing has not been read into
+  the repository; it would come from the bus timing chapter of ND-06.016.01 (not yet read).
+
+Until then a script drives the lines itself (`set BA = ...`, `set BD = ...`, `pulse IOXE ...`),
+and says in its own words that the order is its choice. The whole-card tests
+(`LogicSim2A50CardTests`) do this in logic-only mode, where no time is chosen at all.
+
+## B37 - register read and write steps need a card's register list (opened 2026-11-29)
+
+**What happens.** `register ...` steps are refused. A register step would name a register
+(ICW, ISR) instead of an address, which needs each card's register names, offsets and read or
+write direction in a file the simulator reads. They are written in words today
+(docs/2A50-reading.md "Register decode"); no catalogue or sheet field holds them. Where it would
+come from: a `registers` section per card, filled from its reading document.
+
+## B38 - 2A50 whole-card values the reading does not settle (opened 2026-11-29)
+
+Values not tested because no document gives them; none was taken from the simulator.
+- **IDR bits 8-15.** docs/2A50-reading.md "Status words" writes them as 0. On the sheet the card
+  does not drive those BD lines on an IDR read (the simulator shows Z). On the active-low bus a
+  line nobody drives reads 0 only if something pulls it up, and where the NORD-10 bus is pulled
+  up is open (docs/BUS-SIGNALS.md "Still open for NORD-10" item 4). The test waits for that.
+- **ISR and OSR bits 10-14** (RQTS, CARR, CDSTL, DSR, RFS): their polarity is unsettled in the
+  reading (bit 11 only is set by the test program's message). Bits 3-8 of ISR and 2-5 of OSR come
+  from the COM 2601, which has no model (its outputs are X).
+- **ICW bit 7** (TIMEOUTEN): B24. **ICW bit 4** (CL, clear the card) and the timeout counter's
+  period: not traced in the reading.
+- **The RR one-shot (74221 17D).** The reading says ICW bit 10 pulses it; it does not say whether
+  the pulse starts with the strobe or at its end, nor its width. The width 1524.82 ns comes from
+  the 74221 datasheet formula and the drawing's R and C, and the test checks the line is high
+  1 us after the strobe and low once stable; the exact edge times are not tested, as the end of
+  the pulse uses the 1 ns unit delay (B23). Master clear also starts the pulse on this netlist;
+  no document says so.
+- **3207 register reads and writes**: wait for its bus cycle (B36).

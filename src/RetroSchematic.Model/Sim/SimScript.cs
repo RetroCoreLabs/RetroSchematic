@@ -25,6 +25,14 @@ namespace RetroSchematic.Model
     /// - <c>read TARGET</c>: the value and why
     /// - <c>switch REF LEVER on|off</c>: set a switch lever; this starts the simulation again
     /// - <c>watch TARGET ...</c>: signals for the timing record and the VCD file
+    /// - <c>mode delays|logic-only</c>: with datasheet delays, or every gate at once; starts again at 0
+    /// - <c>bus nd-100|nord-10</c>: names the bus, which picks the bus catalogue; bus steps need it
+    /// - <c>set GROUP = NUMBER</c>: every line of a group (BD, BA) at once; Z lets them go
+    /// - <c>pulse SIGNAL TIME</c>: a strobe of a bus signal (active, TIME, then not active)
+    /// - <c>read GROUP</c> and <c>expect GROUP = NUMBER</c>: a group as a number, X and Z bits named
+    /// - <c>iox write ADDRESS VALUE</c>, <c>iox read ADDRESS</c>: the cycle the bus catalogue writes down
+    /// A target with spaces goes in double quotes; CONNECTOR.SIGNAL (P.BFQ1) is that connector's
+    /// pin of the signal. Once a bus is named, a bus signal name (IOXE, BIOXE) is its backplane pin.
     /// </para>
     /// </remarks>
     public static class SimScript
@@ -52,12 +60,8 @@ namespace RetroSchematic.Model
         /// </summary>
         internal static SimScriptResult Run(LogicSim sim, string script, List<SimScriptStep>? record)
         {
-            SimScriptResult result = new();
-            StringBuilder sb = new();
-            List<string> watch = new();
-            List<SimValue> start = new();
-            long watchTime = 0;
-            int startChange = sim.Changes.Count;
+            RunState st = new(sim, record);
+            st.StartChange = sim.Changes.Count;
             string[] lines = script.Replace("\r", "", StringComparison.Ordinal).Split('\n');
             for (int li = 0; li < lines.Length; li++)
             {
@@ -65,123 +69,379 @@ namespace RetroSchematic.Model
                 int hash = line.IndexOf('#');
                 if (hash >= 0)
                     line = line.Substring(0, hash);
-                string[] w = line.Split(' ', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+                string[] w = Words(line);
                 if (w.Length == 0)
                     continue;
                 string where = "line " + (li + 1).ToString(CultureInfo.InvariantCulture) + " (" + line.Trim() + ")";
-                sb.Append('[').Append(LogicSim.TimeText(sim.NowPs)).Append("] ").Append(line.Trim()).Append(": ");
+                SimStepResult sr = new() { Line = li + 1, Step = line.Trim(), TimePs = sim.NowPs };
+                st.Sb.Append('[').Append(LogicSim.TimeText(sim.NowPs)).Append("] ").Append(line.Trim()).Append(": ");
+                int text = st.Sb.Length;
+                int failures = st.Result.Failures.Count;
                 try
                 {
-                    switch (w[0].ToLowerInvariant())
-                    {
-                        case "set":
-                            Need(w, 3, where);
-                            record?.Add(new SimScriptStep(SimStepKind.Set, sim.NowPs, w[1], Value(w[2], where)));
-                            sb.Append(sim.Set(w[1], Value(w[2], where)));
-                            break;
-                        case "wait":
-                            Need(w, 3, where);
-                            record?.Add(new SimScriptStep(SimStepKind.Settle, sim.NowPs, "", SimValue.NotDriven));
-                            sim.RunFor(Time(w[1], w[2], where));
-                            sb.Append("now ").Append(LogicSim.TimeText(sim.NowPs));
-                            break;
-                        case "stable":
-                        {
-                            long max = w.Length >= 3 ? Time(w[1], w[2], where) : 1_000_000_000;
-                            record?.Add(new SimScriptStep(SimStepKind.Settle, sim.NowPs, "", SimValue.NotDriven));
-                            bool stable = sim.RunUntilStable(max);
-                            sb.Append(stable ? "stable at " + LogicSim.TimeText(sim.NowPs) : "NOT stable after " + LogicSim.TimeText(max) + "; still changing");
-                            break;
-                        }
-                        case "pulse":
-                        {
-                            Need(w, 5, where);
-                            // what the script set it to before (Z: not driven, or no force)
-                            SimValue before = sim.SetValueOf(w[1]);
-                            record?.Add(new SimScriptStep(SimStepKind.Set, sim.NowPs, w[1], Value(w[2], where)));
-                            sim.Set(w[1], Value(w[2], where));
-                            record?.Add(new SimScriptStep(SimStepKind.Settle, sim.NowPs, "", SimValue.NotDriven));
-                            sim.RunFor(Time(w[3], w[4], where));
-                            record?.Add(new SimScriptStep(SimStepKind.Set, sim.NowPs, w[1], before));
-                            sim.Set(w[1], before);
-                            sb.Append(w[1]).Append(' ').Append(w[2]).Append(" for ").Append(w[3]).Append(' ').Append(w[4])
-                                .Append(", back to ").Append(SimValues.Letter(before));
-                            break;
-                        }
-                        case "expect":
-                        {
-                            Need(w, 3, where);
-                            SimValue want = Value(w[2], where);
-                            // what was set just before happens now
-                            record?.Add(new SimScriptStep(SimStepKind.Settle, sim.NowPs, "", SimValue.NotDriven));
-                            sim.RunFor(0);
-                            SimValue got = sim.Read(w[1]);
-                            record?.Add(new SimScriptStep(SimStepKind.Check, sim.NowPs, w[1], want));
-                            if (got == want)
-                            {
-                                sb.Append("ok, ").Append(SimValues.Letter(got));
-                            }
-                            else
-                            {
-                                string fail = "FAILED: " + w[1] + " is " + SimValues.Letter(got) + ", expected " + SimValues.Letter(want) + " at " + LogicSim.TimeText(sim.NowPs) + "\n" + sim.Explain(w[1]);
-                                result.Failures.Add(fail);
-                                sb.Append(fail);
-                            }
-                            break;
-                        }
-                        case "read":
-                            Need(w, 2, where);
-                            record?.Add(new SimScriptStep(SimStepKind.Settle, sim.NowPs, "", SimValue.NotDriven));
-                            sim.RunFor(0);
-                            sb.Append(sim.Explain(w[1]));
-                            break;
-                        case "switch":
-                        {
-                            Need(w, 4, where);
-                            if (!int.TryParse(w[2], NumberStyles.Integer, CultureInfo.InvariantCulture, out int lever))
-                                throw new ArgumentException(where + ": the lever is not a number.");
-                            bool on = w[3].Equals("on", StringComparison.OrdinalIgnoreCase) ? true
-                                : w[3].Equals("off", StringComparison.OrdinalIgnoreCase) ? false
-                                : throw new ArgumentException(where + ": a lever is on or off.");
-                            if (record != null)
-                            {
-                                // a lever is set before the card is powered: in Verilog it is part of the design
-                                for (int k = 0; k < record.Count; k++)
-                                {
-                                    if (record[k].Kind != SimStepKind.Switch)
-                                        throw new ArgumentException(where + ": for a test bench every switch step comes before the other steps.");
-                                }
-                                record.Add(new SimScriptStep(SimStepKind.Switch, 0, w[1] + "#" + w[2], on ? SimValue.High : SimValue.Low));
-                            }
-                            sim.SetSwitch(w[1], lever, on);
-                            startChange = 0;
-                            sb.Append("switch ").Append(w[1]).Append(" lever ").Append(w[2]).Append(' ').Append(w[3]).Append("; simulation started again at 0");
-                            break;
-                        }
-                        case "watch":
-                            for (int k = 1; k < w.Length; k++)
-                            {
-                                // checks that the target exists
-                                start.Add(sim.Read(w[k]));
-                                watch.Add(w[k]);
-                                watchTime = sim.NowPs;
-                            }
-                            sb.Append("watching ").Append(w.Length - 1);
-                            break;
-                        default:
-                            throw new ArgumentException(where + ": the step " + w[0] + " is not known (set, wait, stable, pulse, expect, read, switch, watch).");
-                    }
+                    Step(st, w, where, sr, true);
                 }
                 catch (ArgumentException e) when (!e.Message.StartsWith("line ", StringComparison.Ordinal))
                 {
                     throw new ArgumentException(where + ": " + e.Message, e);
                 }
-                sb.Append('\n');
+                catch (InvalidOperationException e)
+                {
+                    // a logic-only run that does not settle: named, never hidden
+                    throw new ArgumentException(where + ": " + e.Message, e);
+                }
+                sr.Said = st.Sb.ToString(text, st.Sb.Length - text);
+                sr.Failed = st.Result.Failures.Count > failures;
+                st.Result.StepResults.Add(sr);
+                st.Sb.Append('\n');
             }
-            result.Steps = sb.ToString();
-            result.Timing = Timing(sim, watch, startChange);
-            result.Vcd = Vcd(sim, watch, start, watchTime, startChange);
-            return result;
+            st.Result.Steps = st.Sb.ToString();
+            st.Result.Timing = Timing(sim, st.Watch, st.StartChange);
+            st.Result.Vcd = Vcd(sim, st.Watch, st.Start, st.WatchTime, st.StartChange);
+            return st.Result;
+        }
+
+        /// <summary>
+        /// Splits a step into words; text in double quotes is one word (a signal name with spaces).
+        /// </summary>
+        /// <param name="line">
+        /// The step, comment taken away.
+        /// </param>
+        /// <returns>
+        /// The words.
+        /// </returns>
+        public static string[] Words(string line)
+        {
+            List<string> words = new();
+            StringBuilder w = new();
+            bool quoted = false;
+            bool any = false;
+            for (int i = 0; i < line.Length; i++)
+            {
+                char ch = line[i];
+                if (ch == '"')
+                {
+                    quoted = !quoted;
+                    any = true;
+                    continue;
+                }
+                if (!quoted && char.IsWhiteSpace(ch))
+                {
+                    if (any)
+                        words.Add(w.ToString());
+                    w.Clear();
+                    any = false;
+                    continue;
+                }
+                w.Append(ch);
+                any = true;
+            }
+            if (quoted)
+                throw new ArgumentException("a quote is not closed: " + line.Trim());
+            if (any)
+                words.Add(w.ToString());
+            return words.ToArray();
+        }
+
+        private static void Step(RunState st, string[] w, string where, SimStepResult sr, bool top)
+        {
+            LogicSim sim = st.Sim;
+            List<SimScriptStep>? record = st.Record;
+            StringBuilder sb = st.Sb;
+            switch (w[0].ToLowerInvariant())
+            {
+                case "mode":
+                {
+                    Need(w, 2, where);
+                    string m = w[1].ToLowerInvariant();
+                    SimMode mode = m == "delays" || m == "delay" ? SimMode.Delays
+                        : m == "logic-only" || m == "logic" ? SimMode.LogicOnly
+                        : throw new ArgumentException("a mode is delays or logic-only.");
+                    if (record != null && mode == SimMode.LogicOnly)
+                        throw new ArgumentException("a test bench runs with delays; logic-only mode is not written into one.");
+                    sim.SetMode(mode);
+                    st.StartChange = 0;
+                    sb.Append(mode == SimMode.LogicOnly ? "logic only (every gate at once, no delays)" : "with delays").Append("; simulation started again at 0");
+                    break;
+                }
+                case "bus":
+                {
+                    Need(w, 2, where);
+                    if (!SimBus.TryParseBus(w[1], out MachineBus bus))
+                        throw new ArgumentException("the bus is nd-100 or nord-10, not " + w[1] + ".");
+                    sb.Append(sim.ChooseBus(bus));
+                    break;
+                }
+                case "set":
+                {
+                    Need(w, 3, where);
+                    if (IsGroupStep(st, w, out string group, out string valueText))
+                    {
+                        string said = Bus(st, where).SetGroup(sim, group, valueText);
+                        sb.Append(said);
+                        break;
+                    }
+                    string target = Target(st, w[1]);
+                    record?.Add(new SimScriptStep(SimStepKind.Set, sim.NowPs, target, Value(w[2], where)));
+                    sb.Append(sim.Set(target, Value(w[2], where)));
+                    break;
+                }
+                case "wait":
+                    Need(w, 3, where);
+                    record?.Add(new SimScriptStep(SimStepKind.Settle, sim.NowPs, "", SimValue.NotDriven));
+                    sim.RunFor(Time(w[1], w[2], where));
+                    sb.Append("now ").Append(LogicSim.TimeText(sim.NowPs));
+                    break;
+                case "stable":
+                {
+                    long max = w.Length >= 3 ? Time(w[1], w[2], where) : 1_000_000_000;
+                    record?.Add(new SimScriptStep(SimStepKind.Settle, sim.NowPs, "", SimValue.NotDriven));
+                    bool stable = sim.RunUntilStable(max);
+                    sb.Append(stable ? "stable at " + LogicSim.TimeText(sim.NowPs) : "NOT stable after " + LogicSim.TimeText(max) + "; still changing");
+                    break;
+                }
+                case "pulse":
+                {
+                    if (w.Length == 4)
+                    {
+                        // a strobe of a bus signal: active level, the time, then not active
+                        if (record != null)
+                            throw new ArgumentException("a bus strobe is not written into a test bench; use pulse PIN LEVEL TIME.");
+                        sb.Append(Bus(st, where).Strobe(sim, w[1], Time(w[2], w[3], where)));
+                        break;
+                    }
+                    Need(w, 5, where);
+                    string target = Target(st, w[1]);
+                    // what the script set it to before (Z: not driven, or no force)
+                    SimValue before = sim.SetValueOf(target);
+                    record?.Add(new SimScriptStep(SimStepKind.Set, sim.NowPs, target, Value(w[2], where)));
+                    sim.Set(target, Value(w[2], where));
+                    record?.Add(new SimScriptStep(SimStepKind.Settle, sim.NowPs, "", SimValue.NotDriven));
+                    sim.RunFor(Time(w[3], w[4], where));
+                    record?.Add(new SimScriptStep(SimStepKind.Set, sim.NowPs, target, before));
+                    sim.Set(target, before);
+                    sb.Append(w[1]).Append(' ').Append(w[2]).Append(" for ").Append(w[3]).Append(' ').Append(w[4])
+                        .Append(", back to ").Append(SimValues.Letter(before));
+                    break;
+                }
+                case "expect":
+                {
+                    Need(w, 3, where);
+                    if (IsGroupStep(st, w, out string group, out string valueText))
+                    {
+                        if (!SimBus.TryParseNumber(valueText, out long want))
+                            throw new ArgumentException(valueText + " is not a number (0x1234, 0o40, 0b101, 1234).");
+                        sim.RunFor(0);
+                        SimBusValue got = Bus(st, where).ReadGroup(sim, group);
+                        sr.Value = got;
+                        if (got.AllKnown && got.Value == want)
+                        {
+                            sb.Append("ok, ").Append(got.ToString());
+                        }
+                        else
+                        {
+                            string fail = "FAILED: " + got + ", expected " + SimBus.NumberText(want) + " at " + LogicSim.TimeText(sim.NowPs);
+                            st.Result.Failures.Add(fail);
+                            sb.Append(fail);
+                        }
+                        break;
+                    }
+                    string target = Target(st, w[1]);
+                    SimValue wantLevel = Value(w[2], where);
+                    // what was set just before happens now
+                    record?.Add(new SimScriptStep(SimStepKind.Settle, sim.NowPs, "", SimValue.NotDriven));
+                    sim.RunFor(0);
+                    SimValue level = sim.Read(target);
+                    record?.Add(new SimScriptStep(SimStepKind.Check, sim.NowPs, target, wantLevel));
+                    if (level == wantLevel)
+                    {
+                        sb.Append("ok, ").Append(SimValues.Letter(level));
+                    }
+                    else
+                    {
+                        string fail = "FAILED: " + w[1] + " is " + SimValues.Letter(level) + ", expected " + SimValues.Letter(wantLevel) + " at " + LogicSim.TimeText(sim.NowPs) + "\n" + sim.Explain(target);
+                        st.Result.Failures.Add(fail);
+                        sb.Append(fail);
+                    }
+                    break;
+                }
+                case "read":
+                    Need(w, 2, where);
+                    record?.Add(new SimScriptStep(SimStepKind.Settle, sim.NowPs, "", SimValue.NotDriven));
+                    sim.RunFor(0);
+                    if (sim.Bus != null && sim.Bus.IsGroup(w[1]))
+                    {
+                        SimBusValue v = sim.Bus.ReadGroup(sim, w[1]);
+                        sr.Value = v;
+                        st.LastRead = v;
+                        sb.Append(v.ToString());
+                        break;
+                    }
+                    sb.Append(sim.Explain(Target(st, w[1])));
+                    break;
+                case "switch":
+                {
+                    Need(w, 4, where);
+                    if (!int.TryParse(w[2], NumberStyles.Integer, CultureInfo.InvariantCulture, out int lever))
+                        throw new ArgumentException(where + ": the lever is not a number.");
+                    bool on = w[3].Equals("on", StringComparison.OrdinalIgnoreCase) ? true
+                        : w[3].Equals("off", StringComparison.OrdinalIgnoreCase) ? false
+                        : throw new ArgumentException(where + ": a lever is on or off.");
+                    if (record != null)
+                    {
+                        // a lever is set before the card is powered: in Verilog it is part of the design
+                        for (int k = 0; k < record.Count; k++)
+                        {
+                            if (record[k].Kind != SimStepKind.Switch)
+                                throw new ArgumentException(where + ": for a test bench every switch step comes before the other steps.");
+                        }
+                        record.Add(new SimScriptStep(SimStepKind.Switch, 0, w[1] + "#" + w[2], on ? SimValue.High : SimValue.Low));
+                    }
+                    sim.SetSwitch(w[1], lever, on);
+                    st.StartChange = 0;
+                    sb.Append("switch ").Append(w[1]).Append(" lever ").Append(w[2]).Append(' ').Append(w[3]).Append("; simulation started again at 0");
+                    break;
+                }
+                case "watch":
+                    for (int k = 1; k < w.Length; k++)
+                    {
+                        string target = Target(st, w[k]);
+                        // checks that the target exists
+                        st.Start.Add(sim.Read(target));
+                        st.Watch.Add(target);
+                        st.WatchTime = sim.NowPs;
+                    }
+                    sb.Append("watching ").Append(w.Length - 1);
+                    break;
+                case "iox":
+                    if (!top)
+                        throw new ArgumentException("a bus cycle cannot hold another bus action.");
+                    Iox(st, w, where, sr);
+                    break;
+                case "register":
+                    throw new ArgumentException("register read and write need the card's register list with names and addresses; no catalogue in the repository holds one yet (docs/BUGS.md B37). Use iox read or iox write with the address.");
+                default:
+                    throw new ArgumentException(where + ": the step " + w[0] + " is not known (mode, bus, set, wait, stable, pulse, expect, read, switch, watch, iox).");
+            }
+        }
+
+        // iox write ADDRESS VALUE / iox read ADDRESS: the cycle the bus catalogue writes down
+        private static void Iox(RunState st, string[] w, string where, SimStepResult sr)
+        {
+            Need(w, 3, where);
+            SimBus bus = Bus(st, where);
+            string kind = w[1].ToLowerInvariant();
+            if (kind != "write" && kind != "read")
+                throw new ArgumentException("an IOX step is iox write ADDRESS VALUE or iox read ADDRESS.");
+            if (!SimBus.TryParseNumber(w[2], out long address))
+                throw new ArgumentException(w[2] + " is not an address (0x1234, 0o40, 0b101, 1234).");
+            long value = 0;
+            if (kind == "write")
+            {
+                Need(w, 4, where);
+                if (!SimBus.TryParseNumber(w[3], out value))
+                    throw new ArgumentException(w[3] + " is not a value (0x1234, 0o40, 0b101, 1234).");
+            }
+            BusCycle? cycle = bus.Catalog.Cycle("iox " + kind);
+            if (cycle == null)
+                throw new ArgumentException(NoCycle(bus.Machine, kind));
+            st.LastRead = null;
+            StringBuilder outer = st.Sb;
+            outer.Append("IOX ").Append(kind).Append(' ').Append(SimBus.NumberText(address));
+            if (kind == "write")
+                outer.Append(" = ").Append(SimBus.NumberText(value));
+            outer.Append(", cycle from ").Append(cycle.Source).Append(cycle.Page.Length > 0 ? ", " + cycle.Page : "").Append(':');
+            for (int i = 0; i < cycle.Steps.Count; i++)
+            {
+                string text = cycle.Steps[i]
+                    .Replace("{address}", "0o" + Convert.ToString(address, 8), StringComparison.Ordinal)
+                    .Replace("{value}", "0o" + Convert.ToString(value, 8), StringComparison.Ordinal);
+                string[] sw = Words(text);
+                if (sw.Length == 0)
+                    continue;
+                outer.Append("\n    ").Append(text).Append(": ");
+                Step(st, sw, where + ", cycle step " + (i + 1).ToString(CultureInfo.InvariantCulture), sr, false);
+            }
+            if (kind == "read")
+            {
+                if (st.LastRead == null)
+                    throw new ArgumentException("the catalogue's IOX read cycle has no read step, so it gives no value.");
+                sr.Value = st.LastRead;
+                outer.Append("\n    IOX read gives ").Append(st.LastRead.Value.ToString());
+            }
+        }
+
+        /// <summary>
+        /// Why a bus has no IOX cycle to play: what is missing and where it would come from.
+        /// </summary>
+        /// <param name="bus">
+        /// The bus.
+        /// </param>
+        /// <param name="kind">
+        /// write or read.
+        /// </param>
+        /// <returns>
+        /// The message.
+        /// </returns>
+        public static string NoCycle(MachineBus bus, string kind)
+        {
+            string head = "the " + SimBus.BusWord(bus) + " bus catalogue holds no IOX " + kind + " cycle, and the simulator does not make one up: ";
+            string why = bus == MachineBus.Nord10
+                ? "no document in this repository gives the order and timing of BA, BD and IOXE in an IOX transfer (docs/BUS-SIGNALS.md, 'Still open for NORD-10', item 5; it would come from ND-06.004, the NORD-10 Input/Output manual, which is not here)"
+                : "ND-06.016.01 Appendix F names the lines (BIOXE strobe, BAPR address present, BINPUT and BINACK, BDRY) but the order and timing of an IOX transfer has not been read into the repository (it would come from the bus timing chapter of ND-06.016.01)";
+            return head + why + ". See docs/BUGS.md B36. Drive the lines yourself with set BA = ..., set BD = ... and pulse.";
+        }
+
+        private static bool IsGroupStep(RunState st, string[] w, out string group, out string valueText)
+        {
+            group = w[1];
+            valueText = "";
+            if (w.Length >= 4 && w[2] == "=")
+            {
+                valueText = w[3];
+                if (st.Sim.Bus == null)
+                    throw new ArgumentException(NoBus());
+                return true;
+            }
+            if (st.Sim.Bus != null && st.Sim.Bus.IsGroup(w[1]))
+            {
+                valueText = w[2];
+                return true;
+            }
+            return false;
+        }
+
+        private static SimBus Bus(RunState st, string where)
+        {
+            // where is named by the caller's catch
+            if (st.Sim.Bus == null)
+                throw new ArgumentException(NoBus());
+            return st.Sim.Bus;
+        }
+
+        private static string NoBus() => "this is a bus step, and no bus is named: put bus nd-100 or bus nord-10 first (it picks the bus catalogue).";
+
+        // a bus signal name goes to the card's backplane pin once a bus is named
+        private static string Target(RunState st, string name) => st.Sim.Bus != null ? st.Sim.Bus.PinOrName(name) : name;
+
+        // what one run carries from step to step
+        private sealed class RunState
+        {
+            public readonly LogicSim Sim;
+            public readonly List<SimScriptStep>? Record;
+            public readonly SimScriptResult Result = new();
+            public readonly StringBuilder Sb = new();
+            public readonly List<string> Watch = new();
+            public readonly List<SimValue> Start = new();
+            public long WatchTime;
+            public int StartChange;
+            public SimBusValue? LastRead;
+
+            public RunState(LogicSim sim, List<SimScriptStep>? record)
+            {
+                Sim = sim;
+                Record = record;
+            }
         }
 
         private static void Need(string[] w, int count, string where)

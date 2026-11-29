@@ -311,6 +311,21 @@ file is written from): 1 high, 0 low, Z on the middle line, X a filled band. Run
 are on its own bar too. Zoom in, Zoom out and Fit change the time scale; the bar under the plot
 scrolls through time, and the plot follows the latest time while it is scrolled to the end.
 
+**Simulate > Logic only**: off, each chip output changes after its datasheet delay; on, every gate
+switches at once, in order, with no times (one-shots and delay lines then show X and say they
+need delays; races are not shown). Changing it starts a running simulation again at 0.
+
+**Simulate > Bus panel**: drives the card's bus. The bus box starts as the sheet's bus (NORD-10 or
+ND-100) and picks the bus catalogue; a bus that is not the sheet's is refused. Address and Value
+take 0x hex, 0o octal, 0b binary or decimal. Set address drives the address lines (BA on
+NORD-10, BD on ND-100, where address and data share the lines), Set data drives BD, Let data go
+stops driving BD so the card's own answer can be read, Read data reads BD as a number with its X
+and Z bits named, Strobe pulses one bus signal (IOXE) for the time in ns. Write and Read play the
+IOX cycle the bus catalogue writes down; neither catalogue holds one yet, because no document in
+the repository gives the order and timing (docs/BUGS.md B36), so they show why they are refused.
+Every button runs simulator script steps (docs/MCP-COVERAGE.md), so the drawing colours and the
+signal plot follow.
+
 ## Editing
 
 Switch on Edit > Edit mode first; a sheet always opens read-only.

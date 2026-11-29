@@ -28,11 +28,54 @@ namespace RetroSchematic.Mcp
         /// <returns>
         /// What was built, the model's rules and what it cannot run.
         /// </returns>
-        [McpServerTool(Name = "sim_reset"), Description("Build the logic simulation of the open sheet again from the sheet as it is now, and start at time 0: every stored bit X, every connector pin not driven, no signal forced, switch levers as the sheet's switches section says. Returns the model's rules and every part it cannot run. Allowed read-only.")]
-        public string SimReset()
+        [McpServerTool(Name = "sim_reset"), Description("Build the logic simulation of the open sheet again from the sheet as it is now, and start at time 0: every stored bit X, every connector pin not driven, no signal forced, switch levers as the sheet's switches section says. mode: 'delays' (each chip output changes after its datasheet delay) or 'logic-only' (every gate switches at once, settled in order, no times; one-shots and delay lines then give X and say they need delay mode; races are not shown). The bus named with sim_bus is kept. Returns the model's rules and every part it cannot run. Allowed read-only.")]
+        public string SimReset([Description("delays or logic-only")] string mode = "delays")
         {
-            _sim = new LogicSim(Open().Netlist, Open().Catalog);
-            return "Simulation built, time 0.\n" + LogicSim.ModelChoices + "\n" + Notes(_sim);
+            SimMode m = ModeOf(mode);
+            SimBus? bus = _sim?.Bus;
+            _sim = new LogicSim(Open().Netlist, Open().Catalog, m);
+            string said = "";
+            if (bus != null)
+                said = _sim.ChooseBus(bus.Catalog) + "\n";
+            return "Simulation built, time 0. Mode: " + (m == SimMode.LogicOnly ? "logic only" : "with delays") + ".\n" + said + LogicSim.ModelChoices + "\n" + Notes(_sim);
+        }
+
+        /// <summary>
+        /// Names the bus the card sits on.
+        /// </summary>
+        /// <param name="bus">
+        /// nd-100 or nord-10.
+        /// </param>
+        /// <returns>
+        /// What was chosen, its line groups and named actions.
+        /// </returns>
+        [McpServerTool(Name = "sim_bus"), Description("Name the bus the simulated card sits on: 'nd-100' (also ND-110, ND-120) or 'nord-10'. It picks the bus catalogue (pin and signal names differ). A bus that is not the sheet's bus field is refused. After it, script steps may use line groups (set BD = 0x1234, set BA = 0o40, read BD, expect BD = 5), strobes (pulse IOXE 500 ns) and bus signal names for the card's backplane pins; iox write/read play only a cycle the catalogue writes down (none does yet: the documents are missing, docs/BUGS.md B36). Allowed read-only.")]
+        public string SimBus([Description("nd-100 or nord-10")] string bus)
+        {
+            if (!Model.SimBus.TryParseBus(bus, out MachineBus b))
+                throw new McpException("The bus is nd-100 or nord-10, not " + bus + ".");
+            LogicSim s = Sim();
+            try
+            {
+                string said = s.ChooseBus(b);
+                StringBuilder sb = new();
+                sb.Append(said).Append("\nLine groups: ").Append(string.Join(", ", s.Bus!.GroupNames)).Append('.');
+                sb.Append("\nNamed bus actions: ");
+                if (s.Bus.Catalog.Cycles.Count == 0)
+                {
+                    sb.Append("none. ").Append(SimScript.NoCycle(b, "write"));
+                }
+                else
+                {
+                    for (int i = 0; i < s.Bus.Catalog.Cycles.Count; i++)
+                        sb.Append(i > 0 ? ", " : "").Append(s.Bus.Catalog.Cycles[i].Name);
+                }
+                return sb.ToString();
+            }
+            catch (ArgumentException e)
+            {
+                throw new McpException(e.Message, e);
+            }
         }
 
         /// <summary>
@@ -131,7 +174,7 @@ namespace RetroSchematic.Mcp
         /// <returns>
         /// A line per step, the timing record, the model's rules and notes.
         /// </returns>
-        [McpServerTool(Name = "sim_run_script"), Description("Run simulator steps, one per line (# comment): set TARGET 0|1|X|Z; wait N ns|us|ms; stable [N us]; pulse TARGET LEVEL N ns (set, wait, set back); expect TARGET VALUE; read TARGET; switch REF LEVER on|off (starts again at 0); watch TARGET ... (timing record and VCD). Pins set one after another change at one moment, when time next runs. Returns a line per step, the timing record of watched signals, the model's rules and notes; writes the VCD file when vcdPath is given. A failed expect makes the tool FAIL. Allowed read-only (writes only the VCD file).")]
+        [McpServerTool(Name = "sim_run_script"), Description("Run simulator steps, one per line (# comment): mode delays|logic-only (starts again at 0); bus nd-100|nord-10; set GROUP = NUMBER (all lines of BD or BA; 0x, 0o, 0b or decimal; Z lets go); read GROUP / expect GROUP = NUMBER (X and Z bits named); pulse SIGNAL N ns (a bus strobe: active, N, not active); iox write ADDRESS VALUE / iox read ADDRESS (only a cycle the bus catalogue writes down); set TARGET 0|1|X|Z (a name with spaces in double quotes; P.NAME is connector P's pin of signal NAME); wait N ns|us|ms; stable [N us]; pulse TARGET LEVEL N ns (set, wait, set back); expect TARGET VALUE; read TARGET; switch REF LEVER on|off (starts again at 0); watch TARGET ... (timing record and VCD). Pins set one after another change at one moment, when time next runs. Returns a line per step, the timing record of watched signals, the model's rules and notes; writes the VCD file when vcdPath is given. A failed expect makes the tool FAIL. Allowed read-only (writes only the VCD file).")]
         public string SimRunScript([Description("The steps, one per line")] string script, [Description("Full path of a .vcd file to write, or empty")] string vcdPath = "")
         {
             LogicSim s = Sim();
@@ -200,6 +243,16 @@ namespace RetroSchematic.Mcp
 
         // the simulation of the open sheet, built on first use
         private LogicSim Sim() => _sim ??= new LogicSim(Open().Netlist, Open().Catalog);
+
+        private static SimMode ModeOf(string mode)
+        {
+            string m = mode.Trim().ToLowerInvariant();
+            if (m.Length == 0 || m == "delays" || m == "delay")
+                return SimMode.Delays;
+            if (m == "logic-only" || m == "logic")
+                return SimMode.LogicOnly;
+            throw new McpException("The mode is delays or logic-only, not " + mode + ".");
+        }
 
         private static string Notes(LogicSim s)
         {

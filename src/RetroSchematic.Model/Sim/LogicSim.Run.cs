@@ -35,6 +35,7 @@ namespace RetroSchematic.Model
         /// </exception>
         public string Set(string target, SimValue value)
         {
+            target = PinByName(target);
             if (_externalByPin.TryGetValue(target, out int d))
             {
                 _driverValue[d] = (byte)value;
@@ -62,8 +63,7 @@ namespace RetroSchematic.Model
             long end = NowPs + Math.Max(0, ps);
             // the changes set since time last ran happen now, all at once
             Settle();
-            while (_queue.Count > 0 && _queue.NextTime <= end)
-                Step();
+            RunEvents(end);
             NowPs = end;
         }
 
@@ -82,12 +82,39 @@ namespace RetroSchematic.Model
         {
             long end = NowPs + Math.Max(0, maxPs);
             Settle();
-            while (_queue.Count > 0 && _queue.NextTime <= end)
-                Step();
+            RunEvents(end);
             if (_queue.Count == 0)
                 return true;
             NowPs = end;
             return false;
+        }
+
+        // handles every event up to a time; in logic-only mode a loop that keeps changing at one
+        // moment (an oscillator, a latch fighting itself) is stopped and named, never hidden
+        private void RunEvents(long end)
+        {
+            long at = -1;
+            int passes = 0;
+            while (_queue.Count > 0 && _queue.NextTime <= end)
+            {
+                if (_queue.NextTime == at)
+                {
+                    passes++;
+                    if (passes > MaxPassesAtOneMoment)
+                    {
+                        string why = "Logic-only mode: the logic still changes after " + MaxPassesAtOneMoment.ToString(CultureInfo.InvariantCulture)
+                            + " passes at " + TimeText(at) + " (a loop with no delay, such as an oscillator); it needs delay mode";
+                        _notes.Add(why + ".");
+                        throw new InvalidOperationException(why + ".");
+                    }
+                }
+                else
+                {
+                    at = _queue.NextTime;
+                    passes = 0;
+                }
+                Step();
+            }
         }
 
         private void Step()
@@ -124,7 +151,8 @@ namespace RetroSchematic.Model
 
         /// <summary>
         /// Resolves every changed line, then works out every chip that reads one. Chip outputs
-        /// change only through events with a delay above 0, so one pass is enough.
+        /// change only through events (with delay 0 in logic-only mode, handled in the next pass
+        /// at the same moment), so one pass is enough.
         /// </summary>
         private void Settle()
         {
@@ -424,6 +452,9 @@ namespace RetroSchematic.Model
         /// </summary>
         private long Delay(SimChip c, SimOut o, byte from, byte to)
         {
+            // logic only: every gate at once; the change is handled in the next pass at this moment
+            if (Mode == SimMode.LogicOnly)
+                return 0;
             double best = -1;
             List<TimingArc> arcs = c.Arcs;
             for (int i = 0; i < arcs.Count; i++)
@@ -503,6 +534,41 @@ namespace RetroSchematic.Model
         private static byte Acting(byte level, bool low) => level == 2 ? (byte)2 : low ? (byte)(1 - level) : level;
 
         private static byte And(byte a, byte b) => a == 0 || b == 0 ? (byte)0 : a == 1 && b == 1 ? (byte)1 : (byte)2;
+
+        /// <summary>
+        /// A connector pin named by the signal on it: P.RECEIVED DATA is the pin of connector P
+        /// whose signal is RECEIVED DATA (the first such pin when the signal is on several).
+        /// Anything else comes back as it was.
+        /// </summary>
+        /// <param name="target">
+        /// A target as a script writes it.
+        /// </param>
+        /// <returns>
+        /// The connector pin, or <paramref name="target"/>.
+        /// </returns>
+        public string PinByName(string target)
+        {
+            if (_externalByPin.ContainsKey(target) || _netByPin.ContainsKey(target) || _netByKey.ContainsKey(target))
+                return target;
+            string best = "";
+            // a plain walk over the connector pin map
+            foreach (KeyValuePair<string, int> kv in _externalByPin)
+            {
+                string at = kv.Key;
+                int dot = at.LastIndexOf('.');
+                string part = at.Substring(0, dot + 1);
+                if (target.Length <= part.Length || !target.StartsWith(part, StringComparison.Ordinal))
+                    continue;
+                string name = target.Substring(part.Length);
+                List<string> keys = _nets[_driverNet[kv.Value]].Keys;
+                bool same = false;
+                for (int k = 0; k < keys.Count && !same; k++)
+                    same = keys[k] == name || (keys[k].Length == name.Length + 2 && keys[k].StartsWith(name, StringComparison.Ordinal) && keys[k][name.Length] == '_');
+                if (same && (best.Length == 0 || string.CompareOrdinal(at, best) < 0))
+                    best = at;
+            }
+            return best.Length > 0 ? best : target;
+        }
 
         private int NetIndex(string target)
         {

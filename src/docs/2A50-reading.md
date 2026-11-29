@@ -253,3 +253,11 @@ confirmed: both are a live copy of the COM 2601 SCT pin (pin 5), not latched.
 IACTIVE = 1, TEST = 1, SCEE = 0, CARREN = 0 and HALF = 0 come out as the ICW table above says,
 and LEV12 follows IRFTIE and IRFT. A write to modem 2's address leaves the latches untouched.
 Bit 7 does not agree: the latch gives TIMEOUTEN_0 high, its not-active level (docs/BUGS.md B24).
+
+`tests/RetroSchematic.Tests/LogicSim2A50CardTests.cs` (2026-11-29) runs whole-card checks in
+logic-only mode, the lines held as levels (no NORD-10 bus timing is documented, docs/BUGS.md
+B36), after a master clear: ICW bits 1, 8, 9, 15 set IERRIE, SCEE, CARREN and HALF; OCW 5 after
+ICW 2204 sets ORFTIE and PRQTS, and OCW 0 clears them; an ISR read after ICW 2215 gives bits 0-2
+= 1, 0, 1 and bits 9, 15 = 0; an OSR read after OCW 5 gives bits 0, 1 = 1, 0, bits 6, 7 = 0 and
+bits 8, 9 not driven; ICW bit 10 starts the RR one-shot (17D) and it ends. What the reading does
+not settle is listed in docs/BUGS.md B38.

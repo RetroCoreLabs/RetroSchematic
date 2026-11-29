@@ -121,6 +121,12 @@
         <Separator/>
         <MenuItem Header="_Theme" x:Name="ThemeMenu"/>
       </MenuItem>
+      <MenuItem Header="_Simulate">
+        <MenuItem Header="_Logic only (every gate at once, no delays)" x:Name="SimLogicOnlyItem" Click="OnToggleLogicOnly" ToggleType="CheckBox"
+                  ToolTip.Tip="Off: each chip output changes after its datasheet delay. On: every gate switches at once, in order; one-shots and delay lines give X and say they need delays; races are not shown. A change starts the simulation again at 0"/>
+        <MenuItem Header="_Bus panel..." x:Name="BusPanelItem" Click="OnBusPanel" IsEnabled="False"
+                  ToolTip.Tip="Drive the card's bus: address and value boxes, Write, Read and strobe buttons, as the bus catalogue of the sheet's bus gives the lines"/>
+      </MenuItem>
       <MenuItem Header="_Help">
         <MenuItem Header="_About RetroSchematic..." x:Name="AboutItem" Click="OnAbout"/>
       </MenuItem>

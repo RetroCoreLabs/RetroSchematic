@@ -87,6 +87,8 @@ namespace RetroSchematic.Model
             if (b == null || b.Kind != "logic")
             {
                 string why = "part " + p.Ref + " (" + p.Type + ") has no logic behaviour in its chip file" + (b != null && b.Reason.Length > 0 ? ": " + b.Reason : "");
+                if (Mode == SimMode.LogicOnly && info.Title != null && info.Title.Contains("delay line", StringComparison.OrdinalIgnoreCase))
+                    why += "; it is a delay line, a length of time, so it needs delay mode";
                 c.Unknowns.Add(why);
                 _notes.Add(why + "; its outputs are X.");
                 c.Slots = new byte[pc];
@@ -279,6 +281,13 @@ namespace RetroSchematic.Model
                     continue;
                 PulseFormula? pf = b.Stored[i].PulseFormula;
                 string who = c.Ref + " " + bit.Name;
+                if (Mode == SimMode.LogicOnly)
+                {
+                    // a pulse is a length of time; logic-only mode has none, so no quiet value
+                    bit.PulseWhy = who + ": a one-shot's pulse is a length of time, so it needs delay mode; in logic-only mode its output is X once triggered";
+                    _notes.Add(bit.PulseWhy + ".");
+                    continue;
+                }
                 if (pf == null)
                 {
                     bit.PulseWhy = who + ": the chip file gives the pulse width only in words (" + b.Stored[i].PulseWidth + "), so the pulse length is X";

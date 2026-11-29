@@ -47,6 +47,7 @@ namespace RetroSchematic.Model
         /// </exception>
         public SimValue Read(string target)
         {
+            target = PinByName(target);
             if (TryChipOutput(target, out SimChip? c, out SimOut? o))
             {
                 byte v = _driverValue[o!.Driver];
@@ -76,6 +77,7 @@ namespace RetroSchematic.Model
         /// </returns>
         public SimValue SetValueOf(string target)
         {
+            target = PinByName(target);
             if (_externalByPin.TryGetValue(target, out int d))
                 return (SimValue)_driverValue[d];
             SimNet net = _nets[NetIndex(target)];
@@ -92,7 +94,10 @@ namespace RetroSchematic.Model
         /// The key, as <see cref="Changes"/> names lines.
         /// </returns>
         public string LineKey(string target)
-            => _nets[_netByPin.TryGetValue(target, out int pn) ? pn : NetIndex(target)].Key;
+        {
+            target = PinByName(target);
+            return _nets[_netByPin.TryGetValue(target, out int pn) ? pn : NetIndex(target)].Key;
+        }
 
         /// <summary>
         /// The value of a stored bit of a chip.
@@ -133,6 +138,7 @@ namespace RetroSchematic.Model
         /// </returns>
         public string Explain(string target)
         {
+            target = PinByName(target);
             SimValue v = Read(target);
             StringBuilder sb = new();
             if (TryChipOutput(target, out SimChip? c, out SimOut? o))

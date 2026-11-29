@@ -49,6 +49,14 @@ drawing uses for the same pin, e.g. LEV10 for BINT10), `group`, `active`, `direc
 `description`, and on NORD-100 sometimes `cpuCardDriver` (the driver chip on the ND-120 3202D CPU
 card, from a secondary source).
 
+A signals file may hold `cycles`: named bus actions the simulator plays (`iox write`, `iox read`),
+each `{ name, source, page, steps }`, where `steps` are simulator script steps in order
+(docs/MCP-COVERAGE.md, "Simulator script steps") with `{address}` and `{value}` for the numbers,
+and a `read GROUP` step giving the value of an IOX read. Only a cycle read from a document goes
+here, with its source and page. Neither file has one yet: no document in the repository gives
+the order and timing of an IOX transfer (docs/BUGS.md B36). The simulator's line groups (BD, BA)
+are every signal named GROUP plus a bit number.
+
 ## Sources
 
 | Id | Document | Used for |

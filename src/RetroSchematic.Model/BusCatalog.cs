@@ -133,6 +133,12 @@ namespace RetroSchematic.Model
         public List<BusSignal> Signals { get; } = new();
 
         /// <summary>
+        /// The named bus actions (IOX write, IOX read) the catalogue writes down, with their
+        /// source; empty when no document in the repository gives the cycle.
+        /// </summary>
+        public List<BusCycle> Cycles { get; } = new();
+
+        /// <summary>
         /// An empty catalogue (for an unknown bus, or no catalogue folder).
         /// </summary>
         /// <param name="bus">
@@ -223,6 +229,22 @@ namespace RetroSchematic.Model
                     string? id = Str(src[i], "id");
                     if (id != null)
                         sources[id] = Str(src[i], "document") ?? id;
+                }
+            }
+            if (root.TryGetProperty("cycles", out JsonElement cycles) && cycles.ValueKind == JsonValueKind.Array)
+            {
+                for (int i = 0; i < cycles.GetArrayLength(); i++)
+                {
+                    JsonElement e = cycles[i];
+                    BusCycle cycle = new() { Name = Str(e, "name") ?? "", Page = Str(e, "page") ?? "" };
+                    string? sid = Str(e, "source");
+                    cycle.Source = sid != null && sources.TryGetValue(sid, out string? cycleDoc) ? cycleDoc : sid ?? "";
+                    if (e.TryGetProperty("steps", out JsonElement steps) && steps.ValueKind == JsonValueKind.Array)
+                    {
+                        for (int j = 0; j < steps.GetArrayLength(); j++)
+                            cycle.Steps.Add(steps[j].GetString() ?? "");
+                    }
+                    Cycles.Add(cycle);
                 }
             }
             for (int i = 0; i < list.GetArrayLength(); i++)
@@ -321,6 +343,25 @@ namespace RetroSchematic.Model
                     if (pins[j].Pin == pin && pins[j].Row == null && string.Equals(pins[j].Connector, want, StringComparison.OrdinalIgnoreCase))
                         return Signals[i];
                 }
+            }
+            return null;
+        }
+
+        /// <summary>
+        /// The named bus action, or null when the catalogue does not hold it.
+        /// </summary>
+        /// <param name="name">
+        /// The name, such as <c>iox write</c>.
+        /// </param>
+        /// <returns>
+        /// The cycle, or null.
+        /// </returns>
+        public BusCycle? Cycle(string name)
+        {
+            for (int i = 0; i < Cycles.Count; i++)
+            {
+                if (string.Equals(Cycles[i].Name, name, StringComparison.OrdinalIgnoreCase))
+                    return Cycles[i];
             }
             return null;
         }
