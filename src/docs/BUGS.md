@@ -979,26 +979,40 @@ carrying switched off; the seventh, the check, fails on the old `Stale`, which l
 A part's page (`parts[].page`) is the same in every layout on purpose: it says which original
 page the part was read from.
 
-## B36 - IOX write and read cannot be played as bus cycles: no document gives the cycle (opened 2026-11-29)
+## B36 - IOX write and read as bus cycles: built from ND-06.004.01 and ND-06.016.01; what stays open (opened 2026-11-29)
 
-**What happens.** The script steps `iox write ADDRESS VALUE` and `iox read ADDRESS` (and the
-bus panel's Write and Read) are refused on both buses. The player is built: it plays the steps of
-a `cycles` entry in the bus catalogue file (`BusCatalog.Cycles`, `SimScript` step `iox`), with
-the address and value put in, and an IOX read gives the value of the cycle's `read` step. Neither
-catalogue has a `cycles` entry, and none is made up.
+**What was wrong.** The script steps iox write ADDRESS VALUE and iox read ADDRESS (and the
+bus panel's Write and Read) were refused on both buses: neither catalogue had a cycles entry,
+and the NORD-10 manual ND-06.004 was thought to be missing.
 
-**What is missing, and where it would come from.**
-- NORD-10: the order of BA, BD and IOXE in an IOX transfer, how long IOXE is active, how long
-  address and data must be held before and after it, and when the card's answer (BD, BINPUT,
-  BCON) is valid for a read. docs/BUS-SIGNALS.md "Still open for NORD-10" item 5. The NORD-10/S
-  manual says this is in ND-06.004 "NORD-10 Input/Output manual", which is not in the repository.
-- ND-100: ND-06.016.01 Appendix F names the lines (BIOXE strobe, BAPR address present, BINPUT
-  and BINACK, BDRY) one by one, but the IOX transfer's order and timing has not been read into
-  the repository; it would come from the bus timing chapter of ND-06.016.01 (not yet read).
+**Found.** ND-06.004.01 NORD-10 Input/Output System (April 1974), printed pages 6-1 to 6-3
+(Fig. 3 input, Fig. 4 output) gives the NORD-10 IOX cycle; ND-06.016.01 printed pages III-2-7 to
+III-2-10 (Fig. III.2.4, III.2.5) gives the ND-100 one. Both are read into the catalogues
+(docs/BUS-SIGNALS.md, "cycles").
 
-Until then a script drives the lines itself (`set BA = ...`, `set BD = ...`, `pulse IOXE ...`),
-and says in its own words that the order is its choice. The whole-card tests
-(`LogicSim2A50CardTests`) do this in logic-only mode, where no time is chosen at all.
+**Built (2026-11-29).**
+- The script step wait SIGNAL active|inactive max T: runs simulated time until the bus signal
+  is at that level, or fails the step at T with what the line is doing. Logic-only mode checks
+  the settled level at once.
+- cycles for iox write and iox read in nd-bus-nord10.json and nd-bus-nd100.json, each step
+  that no document gives named in the entry's note (inferred, from the ND-120 Verilog/PAL, or
+  0 ns "not in any document", as the owner decided 2026-11-29).
+- iox write and iox read [wda=VALUE] play the cycle; a card that does not answer fails the
+  step at the timeout (NORD-10 5 us, ND-100 8 us) and the rest of the cycle is not played.
+- Tests (LogicSimIoxCycleTests): 2A50 IOX write 2215 to ICW latches what the logic-only card
+  tests show, the ISR read after it gives the same bits, and an IOX to 700 octal (no card)
+  fails at 5 us.
+
+**Still open.**
+- When the card drops BCON/BINPUT (NORD-10) or BDRY/BINPUT (ND-100) after the strobe: no time
+  given, so the cycles do not wait for it.
+- When the CPU lets BA and BD go after a cycle, and where the bus is pulled up: the cycles leave
+  the lines driven (a let-go line with no pull-up reads X on the card sheet).
+- ND-100 gaps no manual gives (data 40 ns before BIOXE and BINACK 75 ns after BINPUT come from
+  the ND-120 Verilog/PAL; the others are 0 ns).
+- No ND-100 card is tested with a cycle: 3207's register map (which address answers, what each
+  register holds) is not in any repository document (docs/3207-reading.md has none), so no IOX
+  test is run on it and no value is taken from the simulator.
 
 ## B37 - register read and write steps need a card's register list (opened 2026-11-29)
 
@@ -1026,4 +1040,4 @@ Values not tested because no document gives them; none was taken from the simula
   1 us after the strobe and low once stable; the exact edge times are not tested, as the end of
   the pulse uses the 1 ns unit delay (B23). Master clear also starts the pulse on this netlist;
   no document says so.
-- **3207 register reads and writes**: wait for its bus cycle (B36).
+- **3207 register reads and writes**: the ND-100 cycle is built (B36), but 3207's register map is not in any repository document, so nothing is tested.

@@ -89,6 +89,61 @@ namespace RetroSchematic.Model
             return false;
         }
 
+        /// <summary>
+        /// Runs time on until a line reaches a level, or until a span has gone by. The line is
+        /// checked after every moment at which something happens, so the time it stops at is the
+        /// moment the line got there.
+        /// </summary>
+        /// <param name="target">
+        /// The connector pin, signal or chip pin to watch.
+        /// </param>
+        /// <param name="level">
+        /// The level to wait for.
+        /// </param>
+        /// <param name="maxPs">
+        /// The longest span to wait, in picoseconds.
+        /// </param>
+        /// <returns>
+        /// True when the line reached the level (the time is then that moment); false when it
+        /// did not (the time is then the end of the span).
+        /// </returns>
+        /// <exception cref="InvalidOperationException">
+        /// A logic-only run keeps changing at one moment.
+        /// </exception>
+        public bool RunUntilLevel(string target, SimValue level, long maxPs)
+        {
+            long end = NowPs + Math.Max(0, maxPs);
+            Settle();
+            if (Read(target) == level)
+                return true;
+            long at = -1;
+            int passes = 0;
+            while (_queue.Count > 0 && _queue.NextTime <= end)
+            {
+                if (_queue.NextTime == at)
+                {
+                    passes++;
+                    if (passes > MaxPassesAtOneMoment)
+                    {
+                        string why = "Logic-only mode: the logic still changes after " + MaxPassesAtOneMoment.ToString(CultureInfo.InvariantCulture)
+                            + " passes at " + TimeText(at) + " (a loop with no delay, such as an oscillator); it needs delay mode";
+                        _notes.Add(why + ".");
+                        throw new InvalidOperationException(why + ".");
+                    }
+                }
+                else
+                {
+                    at = _queue.NextTime;
+                    passes = 0;
+                }
+                Step();
+                if (Read(target) == level)
+                    return true;
+            }
+            NowPs = end;
+            return false;
+        }
+
         // handles every event up to a time; in logic-only mode a loop that keeps changing at one
         // moment (an oscillator, a latch fighting itself) is stopped and named, never hidden
         private void RunEvents(long end)

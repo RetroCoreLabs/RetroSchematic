@@ -53,9 +53,31 @@ A signals file may hold `cycles`: named bus actions the simulator plays (`iox wr
 each `{ name, source, page, steps }`, where `steps` are simulator script steps in order
 (docs/MCP-COVERAGE.md, "Simulator script steps") with `{address}` and `{value}` for the numbers,
 and a `read GROUP` step giving the value of an IOX read. Only a cycle read from a document goes
-here, with its source and page. Neither file has one yet: no document in the repository gives
-the order and timing of an IOX transfer (docs/BUGS.md B36). The simulator's line groups (BD, BA)
-are every signal named GROUP plus a bit number.
+here, with its source and page, and a 
+ote that names every step no document gives. Read
+cycles also use {wda}: the value of iox read ADDRESS wda=VALUE, or Z when none is given. The
+simulator's line groups (BD, BA) are every signal named GROUP plus a bit number.
+
+Both files hold iox write and iox read (2026-11-29). The handshake is the script step
+wait SIGNAL active max T, which fails at the bus timeout when no card answers.
+
+- **NORD-10** (source IO04, ND-06.004.01 NORD-10 Input/Output System, April 1974, printed pages
+  6-1 to 6-3, Fig. 3 input and Fig. 4 output; second source IO12, ND-06.012.01 NORD-10/S
+  Input/Output System, Fig. 2.3 and 2.5): BA and BD valid at least 200 ns before IOXE; IOXE
+  active; the card answers BCON within 5 us (else the CPU's level-14 timeout; ND-06.012.01 says
+  5-6 us); IOXE drops 200 ns after BCON; BA and BD held at least 200 ns after. A read: the card
+  gives BCON and BINPUT with its data on BD. Inferred, and said so in the note: the moment the
+  read data is taken (the end of the 200 ns after BCON) and that the CPU lets BD go when BCON
+  comes. Not waited for: BCON dropping (no time given).
+- **ND-100** (source IO16, ND-06.016.01, printed pages III-2-7 to III-2-10, Fig. III.2.4 and
+  III.2.5; second source IO26, ND-06.026 ND-110 Functional Description, Figs. 52 and 53): the
+  address on BD with BAPR active, held 50 ns; the data; BIOXE; the card answers BDRY (a read:
+  BINPUT, then the CPU lets BD go and gives BINACK, then the card's data and BDRY). Timeout 8 us
+  (ND-06.016.01 printed II-4-6; ND-06.015.02 says 10 us on 6-25 and 15 us on 6-5). Data 40 ns
+  before BIOXE and BINACK 75 ns after BINPUT come from the ND-120 Verilog/PAL (source V120P),
+  not the manual; every other gap no document gives is 0 ns and named in the note.
+- Neither cycle lets BA or BD go at its end: no document says when the CPU does, and on a card
+  sheet a let-go line with no pull-up reads X (where the bus is pulled up is open, item 4 below).
 
 ## Sources
 
@@ -207,7 +229,8 @@ those cards' cables only and are not in the bus catalogue; their pins are open.
    empty on every I/O position, and FQ1 only at A22 pin 6 with one connection. Their frequency.
 4. Whether BINPUT and BCON are tri-state (figure 7.4) or open collector (the 7438 on 2A50), and
    where the open-collector lines are pulled up.
-5. The exact bus handshake (timing, what BINPUT and BCON mean in the protocol).
+5. The bus handshake is read from ND-06.004.01 (above, "cycles"). Still open: when the card drops
+   BCON and BINPUT after IOXE, and when the CPU lets BA and BD go.
 6. What the prefix letters W, B and E in the backwiring list mean.
 
 ## NORD-100 (ND-100) bus, plug C

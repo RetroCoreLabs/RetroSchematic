@@ -323,8 +323,9 @@ take 0x hex, 0o octal, 0b binary or decimal. Set address drives the address line
 NORD-10, BD on ND-100, where address and data share the lines), Set data drives BD, Let data go
 stops driving BD so the card's own answer can be read, Read data reads BD as a number with its X
 and Z bits named, Strobe pulses one bus signal (IOXE) for the time in ns. Write and Read play the
-IOX cycle the bus catalogue writes down; neither catalogue holds one yet, because no document in
-the repository gives the order and timing (docs/BUGS.md B36), so they show why they are refused.
+IOX cycle the bus catalogue writes down (NORD-10 from ND-06.004.01, ND-100 from ND-06.016.01;
+docs/BUS-SIGNALS.md): address, data and strobe in order, waiting for the card's answer. A card
+that does not answer shows the failure at the bus timeout (NORD-10 5 us, ND-100 8 us).
 Every button runs simulator script steps (docs/MCP-COVERAGE.md), so the drawing colours and the
 signal plot follow.
 

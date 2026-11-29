@@ -42,7 +42,10 @@ namespace RetroSchematic.Desktop.Tests
             Assert.That(plot.Plot.Rows, Is.EqualTo(1));
             Assert.That(plot.Plot.WaveOf(0)[plot.Plot.WaveOf(0).Count - 1].Value, Is.EqualTo(SimValue.Low));
             panel.DoRead();
-            Assert.That(panel.Output.Text, Does.StartWith("Refused:").And.Contain("holds no IOX read cycle"));
+            // the Read button plays the catalogue's IOX read cycle (ND-06.004.01 Fig. 3). This card
+            // was never master-cleared and its address switch is not set, so CONNECT is X and the
+            // cycle fails at the 5 us timeout (ND-06.004.01 6-1), shown in the panel
+            Assert.That(panel.Output.Text, Does.Contain("cycle from ND-06.004.01").And.Contain("BCON did not go active (0) within 5 us"), panel.Output.Text);
             panel.Strobe.Text = "IOXE";
             panel.StrobeNs.Text = "500";
             panel.DoStrobe();

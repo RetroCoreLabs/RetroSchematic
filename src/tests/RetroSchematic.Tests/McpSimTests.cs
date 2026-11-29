@@ -57,7 +57,7 @@ namespace RetroSchematic.Tests
             Assert.Throws<McpException>(() => t.SimReset("fast"));
             McpException wrong = Assert.Throws<McpException>(() => t.SimBus("nd-100"))!;
             Assert.That(wrong.Message, Does.Contain("is for the NORD-10 bus"));
-            Assert.That(t.SimBus("nord-10"), Does.Contain("Line groups: BA, BD").And.Contain("Named bus actions: none.").And.Contain("B36"));
+            Assert.That(t.SimBus("nord-10"), Does.Contain("Line groups: BA, BD").And.Contain("Named bus actions: iox write, iox read"));
             // the bus stays named from call to call: each script is one step of the session
             Assert.That(t.SimRunScript("set BA = 0o103"), Does.Contain("BA = 0o103 (0x43) on 10 lines"));
             Assert.That(t.SimRunScript("expect BA = 0o103"), Does.Contain("ok, BA = 0o103"));

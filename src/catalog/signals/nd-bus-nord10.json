@@ -26,12 +26,58 @@
     {
       "id": "N10S",
       "document": "ND-06.008.01 NORD-10/S Reference Manual, Revision A",
-      "note": "Sections 3.3 (IOX), IDENT instruction, 4.1 (Input/Output hardware) and 4.1.3 (vectored interrupt identification). It refers to the NORD-10 Input/Output manual ND-06.004 for signal levels, definitions and timing; that manual was NOT found on this machine."
+      "note": "Sections 3.3 (IOX), IDENT instruction, 4.1 (Input/Output hardware) and 4.1.3 (vectored interrupt identification). It refers to the NORD-10 Input/Output manual ND-06.004 for signal levels, definitions and timing; that manual was found later and is source IO04."
     },
     {
       "id": "F612",
       "document": "ND manual ND-06.012.01: figure 3.1 'I/O slot/plug layout' (page 3-3) and figure 7.4 'Signal distribution I/O bus B and C rack' (section 7.4)",
       "note": "Read from the owner's screenshots of the two figures (2026-11-24); the rest of the manual has not been read here. Figure 7.4 is drawn for the 'I/O bus B and C rack'; whether that rack is wired exactly like the I/O positions A25-A32 of the CPU crate in Backwiring til NORD-10 is OPEN - where the two disagree (pins 6-9, 19, 47, 51) both readings are kept and named."
+    },
+    {
+      "id": "IO04",
+      "document": "ND-06.004.01 NORD-10 Input/Output System (April 1974)",
+      "note": "Read from the page images: printed pages 6-1 to 6-3 (the IOX transfer, Fig. 3 input and Fig. 4 output) and 9-1/9-2 (electrical). Logic 1 is the low level."
+    },
+    {
+      "id": "IO12",
+      "document": "ND-06.012.01 NORD-10/S Input/Output System",
+      "note": "Second source for the IOX cycle: Fig. 2.3, the page after it and Fig. 2.5 (PDF pages 25, 28 and 29). It gives the timeout as 5-6 us."
+    }
+  ],
+  "cycles": [
+    {
+      "name": "iox write",
+      "source": "IO04",
+      "page": "printed pages 6-1 to 6-3, Fig. 4 (output)",
+      "steps": [
+        "set BA = {address}",
+        "set BD = {value}",
+        "wait 200 ns",
+        "set BIOXE 0",
+        "await BCON active max 5 us",
+        "wait 200 ns",
+        "set BIOXE 1",
+        "wait 200 ns"
+      ],
+      "note": "From ND-06.004.01 Fig. 4: BA and BD valid at least 200 ns (t0) before IOXE; IOXE active; the card answers CONNECT (BCON) within 0 to 5 us, or the CPU gives a level-14 timeout (ND-06.004.01 6-1: 5 us; ND-06.012.01 says 5-6 us); IOXE drops about 200 ns (t2) after BCON; BA and BD held at least 200 ns (t3) after. The card drops BCON when IOXE drops; no document gives a time for that, so the cycle does not wait for it (and BCON is open collector: with no pull-up on the card its not-active level reads Z). The times used are the minimums the document gives. The cycle does not let BA and BD go at its end: no document says when the CPU does, where the bus is pulled up is open (docs/BUS-SIGNALS.md, NORD-10 item 4; docs/BUGS.md B38), and a let-go line reads X on the card."
+    },
+    {
+      "name": "iox read",
+      "source": "IO04",
+      "page": "printed pages 6-1 to 6-3, Fig. 3 (input)",
+      "steps": [
+        "set BA = {address}",
+        "set BD = {wda}",
+        "wait 200 ns",
+        "set BIOXE 0",
+        "await BCON active max 5 us",
+        "set BD = Z",
+        "wait 200 ns",
+        "read BD",
+        "set BIOXE 1",
+        "wait 200 ns"
+      ],
+      "note": "From ND-06.004.01 Fig. 3: as the write, and the card gives BCON and BINPUT together with its data on BD, stable until IOXE ends. iox read ADDRESS wda=VALUE: the CPU drives that value on DATA until CONNECT (Fig. 3); without it BD floats (Z). Timeout 5 us (ND-06.004.01 6-1; ND-06.012.01 says 5-6 us). Inferred: the moment the data is read (at the end of t2, just before IOXE drops) and that the CPU lets BD go at the moment BCON comes. BINPUT is not checked; the card drops BCON and BINPUT when IOXE drops, with no time given, so the cycle does not wait for that. The cycle does not let BA go at its end: no document says when the CPU does, where the bus is pulled up is open (docs/BUS-SIGNALS.md, NORD-10 item 4; docs/BUGS.md B38), and a let-go line reads X on the card."
     }
   ],
   "signals": [

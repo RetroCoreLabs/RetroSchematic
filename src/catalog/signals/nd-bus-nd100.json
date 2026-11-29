@@ -50,6 +50,67 @@
       "id": "XL",
       "document": "Owner's spreadsheet 'ND-120 Commands' (kept outside this repository): sheets A-PLUG, B-PLUG, C-PLUG (ND-BUS), C-BUS, Signal Names",
       "note": "Second-hand: the owner's notes, partly typed from ND-06.016.01 Appendix F and partly from the ND-120 3202D CPU schematics ('ND-120 schematics' is written under the A-PLUG sheet). The NDInsight C-connector note appears to be made from this spreadsheet (it names the same sheets as its source). Confidence of its facts is 'inferred'; ND manual facts are never replaced."
+    },
+    {
+      "id": "IO16",
+      "document": "ND-06.016.01 NORD-100 Input/Output System (1980), the IOX transfer",
+      "note": "Read from the page images: printed pages III-2-7 to III-2-10 (Fig. III.2.4 and III.2.5), the pages with Fig. III.2.7, F-3/F-4, and II-4-6 (the 8 us timeout). Same manual as source N100."
+    },
+    {
+      "id": "IO15",
+      "document": "ND manual ND-06.015.02 (title not recorded here)",
+      "note": "Gives other IOX timeouts: 10 us (printed page 6-25) and 15 us (6-5). Not used for the cycle; the owner chose ND-06.016.01's 8 us (2026-11-29)."
+    },
+    {
+      "id": "IO26",
+      "document": "ND-06.026 ND-110 Functional Description",
+      "note": "Second source for the ND-100 bus IOX cycle: Figs. 52 and 53 (PDF pages 163-164)."
+    },
+    {
+      "id": "V120P",
+      "document": "nd-120 repository, ND-120 Verilog and PAL equations (PAL 44401B note; BIF_BCTL_BDRV_7)",
+      "note": "A re-creation of the ND-120 CPU, not an ND document. Gives two gaps no manual gives: data on BD 40 ns before BIOXE, and BINACK 75 ns after BINPUT. Used by the owner's decision of 2026-11-29, marked in each cycle."
+    }
+  ],
+  "cycles": [
+    {
+      "name": "iox write",
+      "source": "IO16",
+      "page": "printed pages III-2-7 to III-2-10, Fig. III.2.4",
+      "steps": [
+        "set BD = {address}",
+        "set BAPR 0",
+        "wait 50 ns",
+        "set BAPR 1",
+        "set BD = {value}",
+        "wait 40 ns",
+        "set BIOXE 0",
+        "await BDRY active max 8 us",
+        "set BIOXE 1"
+      ],
+      "note": "From ND-06.016.01: the address on BD with BAPR active (cards latch the address on the leading edge of BAPR), the address held about 50 ns after; then the data on BD; BIOXE active; the card that matches answers BDRY; the CPU takes BDRY and drops BIOXE; the card drops BDRY when BIOXE goes. Timeout 8 us (ND-06.016.01 printed II-4-6; ND-06.015.02 says 10 us on 6-25 and 15 us on 6-5). Data on BD 40 ns before BIOXE: from the ND-120 Verilog/PAL (PAL 44401B note; BIF_BCTL_BDRV_7), not the manual. 0 ns, not in any document: the address before BAPR; BAPR's end and the data going on BD (both at the end of the 50 ns); BIOXE dropping after BDRY. The cycle does not let BD go at its end: no document says when the CPU does, and a let-go line with no pull-up on the sheet reads X on the card. Inferred: BAPR not active is driven high here, standing for the bus pull-up of a wired-OR line. The cycle does not wait for BDRY to drop: no document gives a time for it."
+    },
+    {
+      "name": "iox read",
+      "source": "IO16",
+      "page": "printed pages III-2-7 to III-2-10, Fig. III.2.5",
+      "steps": [
+        "set BD = {address}",
+        "set BAPR 0",
+        "wait 50 ns",
+        "set BAPR 1",
+        "set BD = {wda}",
+        "set BIOXE 0",
+        "await BINPUT active max 8 us",
+        "set BD = Z",
+        "wait 75 ns",
+        "set BINACK 0",
+        "await BDRY active max 8 us",
+        "read BD",
+        "set BIOXE 1",
+        "set BINACK 1"
+      ],
+      "note": "From ND-06.016.01: the address cycle as for a write; BIOXE active; the card answers BINPUT; the CPU stops driving BD and makes BINACK active; the card puts its data on BD and gives BDRY; the CPU takes the data on BDRY and drops BIOXE and BINACK; the card drops BINPUT and BDRY. iox read ADDRESS wda=VALUE: the CPU's WDA buffer drives BD from BIOXE until BINPUT, then lets go; without it BD floats (Z) (owner's decision, 2026-11-29). Timeout 8 us for each answer (ND-06.016.01 printed II-4-6; ND-06.015.02 says 10 us on 6-25 and 15 us on 6-5). BINACK 75 ns after BINPUT: from the ND-120 Verilog/PAL (PAL 44401B note; BIF_BCTL_BDRV_7), not the manual. 0 ns, not in any document: the address before BAPR; BAPR's end and the WDA value going on BD; BIOXE after that; the CPU letting BD go at BINPUT; the data read at BDRY; BIOXE and BINACK dropping after it. Inferred: not active is driven high here for BAPR and BINACK, standing for the bus pull-up. The cycle does not wait for BINPUT and BDRY to drop: no document gives a time for it."
     }
   ],
   "signals": [

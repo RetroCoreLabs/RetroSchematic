@@ -262,10 +262,11 @@ Blocks follow FORMAT.md, "Format version 2". Buses follow FORMAT.md, `layout.bus
 
 The engine and its MCP tools are in `Model/Sim/` and docs/MCP-COVERAGE.md. Still open:
 
-- IOX write and read as bus cycles: the player is built, but neither bus catalogue holds a cycle,
-  as no document here gives the order and timing (BUGS.md B36); register read and write need a
-  card's register list (B37); whole-card values the reading does not give (B38);
-- 3207 (SCSI/floppy) register reads and writes, once its bus cycle is known (B36);
+- IOX cycles: when the card drops its answer and when the CPU lets BA/BD go are not in any
+  document (BUGS.md B36); register read and write need a card's register list (B37); whole-card
+  values the reading does not give (B38);
+- 3207 (SCSI/floppy) register reads and writes: the ND-100 cycle is built, 3207's register map
+  is not in any repository document (B36);
 
 - setup, hold and pulse-width limits (`timingLimits`) are not checked; a run should report each
   one broken (their pin names have the same loose words as B23);

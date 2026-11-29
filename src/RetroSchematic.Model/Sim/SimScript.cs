@@ -30,7 +30,8 @@ namespace RetroSchematic.Model
     /// - <c>set GROUP = NUMBER</c>: every line of a group (BD, BA) at once; Z lets them go
     /// - <c>pulse SIGNAL TIME</c>: a strobe of a bus signal (active, TIME, then not active)
     /// - <c>read GROUP</c> and <c>expect GROUP = NUMBER</c>: a group as a number, X and Z bits named
-    /// - <c>iox write ADDRESS VALUE</c>, <c>iox read ADDRESS</c>: the cycle the bus catalogue writes down
+    /// - <c>iox write ADDRESS VALUE</c>, <c>iox read ADDRESS [wda=VALUE]</c>: the cycle the bus catalogue writes down
+    /// - <c>await SIGNAL active|inactive max TIME</c>: runs until a bus signal is at that level; fails at TIME
     /// A target with spaces goes in double quotes; CONNECTOR.SIGNAL (P.BFQ1) is that connector's
     /// pin of the signal. Once a bus is named, a bus signal name (IOXE, BIOXE) is its backplane pin.
     /// </para>
@@ -313,6 +314,9 @@ namespace RetroSchematic.Model
                     }
                     sb.Append("watching ").Append(w.Length - 1);
                     break;
+                case "await":
+                    Await(st, w, where, sr);
+                    break;
                 case "iox":
                     if (!top)
                         throw new ArgumentException("a bus cycle cannot hold another bus action.");
@@ -321,11 +325,62 @@ namespace RetroSchematic.Model
                 case "register":
                     throw new ArgumentException("register read and write need the card's register list with names and addresses; no catalogue in the repository holds one yet (docs/BUGS.md B37). Use iox read or iox write with the address.");
                 default:
-                    throw new ArgumentException(where + ": the step " + w[0] + " is not known (mode, bus, set, wait, stable, pulse, expect, read, switch, watch, iox).");
+                    throw new ArgumentException(where + ": the step " + w[0] + " is not known (mode, bus, set, wait, stable, pulse, expect, read, switch, watch, await, iox).");
             }
         }
 
-        // iox write ADDRESS VALUE / iox read ADDRESS: the cycle the bus catalogue writes down
+        // await SIGNAL active|inactive max TIME: a handshake. With delays time runs on until the
+        // line is at the level; without it the step fails at TIME, saying what the line was doing.
+        // In logic-only mode there is no time: the card is settled and the level checked at once.
+        private static void Await(RunState st, string[] w, string where, SimStepResult sr)
+        {
+            if (w.Length != 6 || !w[3].Equals("max", StringComparison.OrdinalIgnoreCase))
+                throw new ArgumentException("an await step is await SIGNAL active|inactive max TIME (a number and ns, us or ms: max 5 us).");
+            if (st.Record != null)
+                throw new ArgumentException("an await step is not written into a test bench.");
+            LogicSim sim = st.Sim;
+            SimBus bus = Bus(st, where);
+            bool active = w[2].Equals("active", StringComparison.OrdinalIgnoreCase) ? true
+                : w[2].Equals("inactive", StringComparison.OrdinalIgnoreCase) ? false
+                : throw new ArgumentException("an await level is active or inactive, not " + w[2] + ".");
+            BusSignal? s = bus.Signal(w[1]);
+            if (s == null)
+                throw new ArgumentException("the " + SimBus.BusWord(bus.Machine) + " bus has no signal " + w[1] + ".");
+            if (s.Active != "low" && s.Active != "high")
+                throw new ArgumentException("the catalogue gives no active level for " + s.Name + ", so it cannot be awaited.");
+            IReadOnlyList<string> pins = bus.PinsOf(s);
+            if (pins.Count == 0)
+                throw new ArgumentException("this card has no pin for the bus signal " + s.Name + ".");
+            long max = Time(w[4], w[5], where);
+            SimValue want = SimBus.Level(s, active);
+            long from = sim.NowPs;
+            bool reached;
+            if (sim.Mode == SimMode.LogicOnly)
+            {
+                sim.RunUntilStable(1_000_000_000);
+                reached = sim.Read(pins[0]) == want;
+            }
+            else
+            {
+                reached = sim.RunUntilLevel(pins[0], want, max);
+            }
+            string word = active ? "active" : "not active";
+            if (reached)
+            {
+                st.Sb.Append(s.Name).Append(' ').Append(word).Append(" (").Append(SimValues.Letter(want)).Append(") at ").Append(LogicSim.TimeText(sim.NowPs))
+                    .Append(", after ").Append(LogicSim.TimeText(sim.NowPs - from));
+                return;
+            }
+            SimValue got = sim.Read(pins[0]);
+            string fail = "FAILED: " + s.Name + " did not go " + word + " (" + SimValues.Letter(want) + ")"
+                + (sim.Mode == SimMode.LogicOnly ? " once the card was settled (logic-only mode, no time)" : " within " + LogicSim.TimeText(max))
+                + "; at " + LogicSim.TimeText(sim.NowPs) + " it is " + SimValues.Letter(got) + "\n" + sim.Explain(pins[0]);
+            st.Result.Failures.Add(fail);
+            st.Sb.Append(fail);
+            st.AwaitFailed = true;
+        }
+
+        // iox write ADDRESS VALUE / iox read ADDRESS [wda=VALUE]: the cycle the bus catalogue writes down
         private static void Iox(RunState st, string[] w, string where, SimStepResult sr)
         {
             Need(w, 3, where);
@@ -336,31 +391,54 @@ namespace RetroSchematic.Model
             if (!SimBus.TryParseNumber(w[2], out long address))
                 throw new ArgumentException(w[2] + " is not an address (0x1234, 0o40, 0b101, 1234).");
             long value = 0;
+            string wda = "Z";
             if (kind == "write")
             {
                 Need(w, 4, where);
+                if (w.Length > 4)
+                    throw new ArgumentException("an IOX write is iox write ADDRESS VALUE.");
                 if (!SimBus.TryParseNumber(w[3], out value))
                     throw new ArgumentException(w[3] + " is not a value (0x1234, 0o40, 0b101, 1234).");
+            }
+            else if (w.Length > 3)
+            {
+                // the value the CPU drives on BD at the start of a read (the A register); without it BD floats
+                if (w.Length > 4 || !w[3].StartsWith("wda=", StringComparison.OrdinalIgnoreCase)
+                    || !SimBus.TryParseNumber(w[3].Substring(4), out long wdaValue))
+                    throw new ArgumentException("an IOX read is iox read ADDRESS or iox read ADDRESS wda=VALUE (the value the CPU drives on BD at the start of the read).");
+                wda = "0o" + Convert.ToString(wdaValue, 8);
             }
             BusCycle? cycle = bus.Catalog.Cycle("iox " + kind);
             if (cycle == null)
                 throw new ArgumentException(NoCycle(bus.Machine, kind));
             st.LastRead = null;
+            st.AwaitFailed = false;
             StringBuilder outer = st.Sb;
             outer.Append("IOX ").Append(kind).Append(' ').Append(SimBus.NumberText(address));
             if (kind == "write")
                 outer.Append(" = ").Append(SimBus.NumberText(value));
+            else if (wda != "Z")
+                outer.Append(", WDA ").Append(wda);
             outer.Append(", cycle from ").Append(cycle.Source).Append(cycle.Page.Length > 0 ? ", " + cycle.Page : "").Append(':');
             for (int i = 0; i < cycle.Steps.Count; i++)
             {
                 string text = cycle.Steps[i]
                     .Replace("{address}", "0o" + Convert.ToString(address, 8), StringComparison.Ordinal)
-                    .Replace("{value}", "0o" + Convert.ToString(value, 8), StringComparison.Ordinal);
+                    .Replace("{value}", "0o" + Convert.ToString(value, 8), StringComparison.Ordinal)
+                    .Replace("{wda}", wda, StringComparison.Ordinal);
                 string[] sw = Words(text);
                 if (sw.Length == 0)
                     continue;
                 outer.Append("\n    ").Append(text).Append(": ");
                 Step(st, sw, where + ", cycle step " + (i + 1).ToString(CultureInfo.InvariantCulture), sr, false);
+                if (st.AwaitFailed)
+                {
+                    // no answer: the CPU's timeout. The rest of the cycle is not played, and the
+                    // lines stay as the cycle left them
+                    outer.Append("\n    the IOX cycle stopped here: no answer within the bus timeout; the rest of the cycle is not played.");
+                    st.AwaitFailed = false;
+                    return;
+                }
             }
             if (kind == "read")
             {
@@ -385,11 +463,9 @@ namespace RetroSchematic.Model
         /// </returns>
         public static string NoCycle(MachineBus bus, string kind)
         {
-            string head = "the " + SimBus.BusWord(bus) + " bus catalogue holds no IOX " + kind + " cycle, and the simulator does not make one up: ";
-            string why = bus == MachineBus.Nord10
-                ? "no document in this repository gives the order and timing of BA, BD and IOXE in an IOX transfer (docs/BUS-SIGNALS.md, 'Still open for NORD-10', item 5; it would come from ND-06.004, the NORD-10 Input/Output manual, which is not here)"
-                : "ND-06.016.01 Appendix F names the lines (BIOXE strobe, BAPR address present, BINPUT and BINACK, BDRY) but the order and timing of an IOX transfer has not been read into the repository (it would come from the bus timing chapter of ND-06.016.01)";
-            return head + why + ". See docs/BUGS.md B36. Drive the lines yourself with set BA = ..., set BD = ... and pulse.";
+            string doc = bus == MachineBus.Nord10 ? "ND-06.004.01 NORD-10 Input/Output System, printed pages 6-1 to 6-3" : "ND-06.016.01, printed pages III-2-7 to III-2-10";
+            return "the " + SimBus.BusWord(bus) + " bus catalogue file holds no IOX " + kind + " cycle (its cycles entry is missing), and the simulator does not make one up; the cycle comes from " + doc
+                + " (docs/BUS-SIGNALS.md). Drive the lines yourself with set BA = ..., set BD = ... and pulse.";
         }
 
         private static bool IsGroupStep(RunState st, string[] w, out string group, out string valueText)
@@ -436,6 +512,7 @@ namespace RetroSchematic.Model
             public long WatchTime;
             public int StartChange;
             public SimBusValue? LastRead;
+            public bool AwaitFailed;
 
             public RunState(LogicSim sim, List<SimScriptStep>? record)
             {

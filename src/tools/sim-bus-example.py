@@ -18,8 +18,9 @@ Run from src/, after dotnet build RetroSchematic.slnx:
         --sheet sheets/nord-10/2A50-sync-modem-buffer-1050.rsc
 
 What it does on card 2A50 (NORD-10 synchronous modem): logic-only mode, names the NORD-10 bus,
-puts address 103 octal (modem 1, ICW) on BA and reads it back, then shows that an IOX write
-is refused because no document in the repository gives the NORD-10 bus cycle (docs/BUGS.md B36).
+puts address 103 octal (modem 1, ICW) on BA and reads it back, then plays an IOX write, the
+NORD-10 bus cycle from ND-06.004.01 (docs/BUS-SIGNALS.md). The card here is not master-cleared
+first, so it may not answer; then the step fails at the 5 us bus timeout and says so.
 """
 
 import argparse
@@ -64,11 +65,11 @@ async def main(server, sheet):
             print(await call("sim_run_script", script="set BA = 0o103\nstable"))
             print(await call("sim_run_script", script="read BA"))
             print(await call("sim_read", target="DEQL_1"))
-            # 4. a named bus action with no documented cycle is refused, loudly
+            # 4. the IOX write cycle from the bus catalogue; no answer fails the tool, loudly
             try:
-                await call("sim_run_script", script="iox write 0o103 0o2215")
+                print(await call("sim_run_script", script="iox write 0o103 0o2215"))
             except RuntimeError as e:
-                print("refused, as it must be:", str(e).splitlines()[0])
+                print("the IOX cycle failed:", str(e).splitlines()[0])
 
 
 if __name__ == "__main__":

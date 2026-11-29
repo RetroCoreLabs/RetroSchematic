@@ -228,19 +228,29 @@ namespace RetroSchematic.Tests
         // ---- 5. named bus actions ----
 
         [Test]
-        public void IoxOnNord10_IsRefused_TheCycleIsNotDocumented()
+        public void IoxWithACatalogueThatHasNoCycle_IsRefused_NothingIsMadeUp()
         {
+            // a catalogue file without a cycles entry: the step is refused and names the document
+            BusCatalog c = BusCatalog.Empty(MachineBus.Nord10);
+            c.Read("{\"machine\":\"NORD-10\",\"signals\":[{\"name\":\"BA0\",\"group\":\"address\",\"active\":{\"value\":\"low\"},\"pins\":{\"value\":[{\"connector\":\"open\",\"pin\":32}]}}]}");
             LogicSim s = new(NetlistReader.ReadFile(Sheet2A50), Catalog());
-            ArgumentException e = Assert.Throws<ArgumentException>(() => SimScript.Run(s, "bus nord-10\niox write 0o103 0o2215"))!;
-            Assert.That(e.Message, Does.Contain("holds no IOX write cycle").And.Contain("ND-06.004").And.Contain("B36"));
+            s.ChooseBus(c);
+            ArgumentException e = Assert.Throws<ArgumentException>(() => SimScript.Run(s, "iox write 0o103 0o2215"))!;
+            Assert.That(e.Message, Does.Contain("holds no IOX write cycle").And.Contain("ND-06.004.01"));
         }
 
         [Test]
-        public void IoxOnNd100_IsRefused_TheCycleIsNotDocumented()
+        public void BothBusCatalogues_HoldTheIoxCycles_WithTheirDocuments()
         {
-            LogicSim s = new(NetlistReader.ReadFile(Sheet3207), Catalog());
-            ArgumentException e = Assert.Throws<ArgumentException>(() => SimScript.Run(s, "bus nd-100\niox read 0o1560"))!;
-            Assert.That(e.Message, Does.Contain("holds no IOX read cycle").And.Contain("ND-06.016.01"));
+            BusCatalog n10 = BusCatalog.Load(CatalogFolder, MachineBus.Nord10);
+            BusCatalog n100 = BusCatalog.Load(CatalogFolder, MachineBus.Nd100);
+            Assert.That(n10.Cycle("iox write")!.Source, Does.StartWith("ND-06.004.01"));
+            Assert.That(n10.Cycle("iox read")!.Source, Does.StartWith("ND-06.004.01"));
+            Assert.That(n100.Cycle("iox write")!.Source, Does.StartWith("ND-06.016.01"));
+            Assert.That(n100.Cycle("iox read")!.Source, Does.StartWith("ND-06.016.01"));
+            // the timeouts the owner chose: NORD-10 5 us (ND-06.004.01 6-1), ND-100 8 us (ND-06.016.01 II-4-6)
+            Assert.That(n10.Cycle("iox write")!.Steps, Does.Contain("await BCON active max 5 us"));
+            Assert.That(n100.Cycle("iox write")!.Steps, Does.Contain("await BDRY active max 8 us"));
         }
 
         [Test]
