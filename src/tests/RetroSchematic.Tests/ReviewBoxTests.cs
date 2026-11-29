@@ -1,0 +1,194 @@
+//
+// SPDX-License-Identifier: MIT
+// Copyright (c) 1985-2026 Ronny Hansen
+// RetroCore Labs — https://github.com/RetroCoreLabs
+//
+
+using System;
+using System.Collections.Generic;
+using System.IO;
+using NUnit.Framework;
+using RetroSchematic.Mcp;
+using RetroSchematic.Model;
+using RetroSchematic.Recognition;
+using RetroSchematic.Render;
+
+namespace RetroSchematic.Tests
+{
+    /// <summary>
+    /// The chip-box review (docs/CARD-LIBRARY.md, "Checking the chip boxes"): the boxes go
+    /// through a write and a read unchanged, the reader refuses a broken one, a verdict is set
+    /// (a fix keeps the finder's own box, and taking it back puts that box back), the finder's
+    /// chip finds become boxes not checked, the MCP tools list and set them, and the NORD-10
+    /// library holds the pre-marked boxes.
+    /// </summary>
+    [TestFixture]
+    public class ReviewBoxTests
+    {
+        private static readonly string Sheets = Path.Combine(TestContext.CurrentContext.TestDirectory, "sheets");
+
+        // a card with one source page and two boxes on it, not checked
+        private static Netlist Card()
+        {
+            Netlist n = SheetEditor.NewSheet("T", "t", MachineBus.Nord10);
+            n.Sources = new List<SourcePage> { new SourcePage { File = "t-files/sources/p1.png" } };
+            n.ReviewBoxes = new List<ReviewBox>
+            {
+                new ReviewBox { Source = 1, X = 10, Y = 20, Width = 30, Height = 100, Kind = "chip", Code = "13D", Type = "7442", Score = 0.9, Finder = "det-L3, 2026-11-29" },
+                new ReviewBox { Source = 1, X = 200, Y = 20, Width = 30, Height = 100, Kind = "chip", Score = 0.4 },
+            };
+            return n;
+        }
+
+        [Test]
+        public void ReviewBoxes_GoThroughWriteAndReadUnchanged()
+        {
+            Netlist n = Card();
+            ReviewBoxes.Set(n, 1, ReviewState.Fixed, "box too short", new ReviewRect { X = 11, Y = 18, Width = 31, Height = 120 });
+            ReviewBoxes.Set(n, 2, ReviewState.Rejected, "a resistor, not a chip", null);
+            string once = NetlistReader.Write(n);
+            Assert.That(once, Does.Contain("\"reviewBoxes\""));
+            Assert.That(once, Does.Contain("\"state\": \"fixed\""));
+            Assert.That(once, Does.Contain("\"state\": \"rejected\""));
+            Assert.That(NetlistReader.Write(NetlistReader.Parse(once)), Is.EqualTo(once));
+            Netlist back = NetlistReader.Parse(once);
+            Assert.That(back.ReviewBoxes![0].Found!.Height, Is.EqualTo(100), "the finder's own box is kept");
+            Assert.That(back.ReviewBoxes[0].Height, Is.EqualTo(120));
+            Assert.That(back.ReviewBoxes[1].Comment, Is.EqualTo("a resistor, not a chip"));
+            // a box not checked writes its state too: the file says nobody looked yet
+            Assert.That(NetlistReader.Write(Card()), Does.Contain("\"state\": \"not-checked\""));
+        }
+
+        [Test]
+        public void TheReader_RefusesBrokenReviewBoxes()
+        {
+            Netlist n = Card();
+            n.ReviewBoxes![0].Source = 2;
+            Assert.Throws<NetlistException>(() => NetlistReader.Parse(NetlistReader.Write(n)), "a page the card does not have");
+            n = Card();
+            n.ReviewBoxes![0].Width = 0;
+            Assert.Throws<NetlistException>(() => NetlistReader.Parse(NetlistReader.Write(n)), "no width");
+            n = Card();
+            n.ReviewBoxes![0].State = ReviewState.Fixed;
+            Assert.Throws<NetlistException>(() => NetlistReader.Parse(NetlistReader.Write(n)), "fixed without the finder's box");
+            n = Card();
+            n.ReviewBoxes![0].Found = new ReviewRect { X = 1, Y = 1, Width = 1, Height = 1 };
+            Assert.Throws<NetlistException>(() => NetlistReader.Parse(NetlistReader.Write(n)), "a found box on a box not fixed");
+            n = Card();
+            n.ReviewBoxes![0].Score = 1.5;
+            Assert.Throws<NetlistException>(() => NetlistReader.Parse(NetlistReader.Write(n)), "a score over 1");
+            string bad = NetlistReader.Write(Card()).Replace("\"not-checked\"", "\"maybe\"");
+            Assert.Throws<NetlistException>(() => NetlistReader.Parse(bad), "a state that is not one of the four");
+        }
+
+        [Test]
+        public void Set_FixKeepsTheFindersBox_AndAVerdictAfterItPutsItBack()
+        {
+            Netlist n = Card();
+            ReviewBoxes.Set(n, 1, ReviewState.Fixed, null, new ReviewRect { X = 12, Y = 22, Width = 28, Height = 90 });
+            Assert.That((n.ReviewBoxes![0].X, n.ReviewBoxes[0].Found!.X), Is.EqualTo((12.0, 10.0)));
+            // fixed again: the finder's box stays the first one
+            ReviewBoxes.Set(n, 1, ReviewState.Fixed, null, new ReviewRect { X = 14, Y = 22, Width = 28, Height = 90 });
+            Assert.That((n.ReviewBoxes[0].X, n.ReviewBoxes[0].Found!.X), Is.EqualTo((14.0, 10.0)));
+            // accepted after all: the verdict is about the finder's own box
+            ReviewBoxes.Set(n, 1, ReviewState.Accepted, "ok after all", null);
+            Assert.That((n.ReviewBoxes[0].X, n.ReviewBoxes[0].Width, n.ReviewBoxes[0].Found), Is.EqualTo((10.0, 30.0, (ReviewRect?)null)));
+            Assert.That(n.ReviewBoxes[0].Comment, Is.EqualTo("ok after all"));
+            ReviewBoxes.Set(n, 1, ReviewState.NotChecked, null, null);
+            Assert.That(n.ReviewBoxes[0].Comment, Is.EqualTo("ok after all"), "null keeps the comment");
+            ReviewBoxes.Set(n, 1, ReviewState.NotChecked, "  ", null);
+            Assert.That(n.ReviewBoxes[0].Comment, Is.Null, "an empty comment removes it");
+            Assert.Throws<ArgumentException>(() => ReviewBoxes.Set(n, 3, ReviewState.Accepted, null, null));
+            Assert.Throws<ArgumentException>(() => ReviewBoxes.Set(n, 1, ReviewState.Fixed, null, null));
+            Assert.That(ReviewBoxes.Summary(n), Is.EqualTo("2 boxes: 2 not checked, 0 accepted, 0 rejected, 0 fixed"));
+        }
+
+        [Test]
+        public void TheEditor_SetsAVerdictReadOnly_AsOneUndoStep_AndKeepsAPageThatHasBoxes()
+        {
+            SheetEditor e = new(Card(), null) { ReadOnly = true };
+            Assert.That(e.SetReviewBox(2, ReviewState.Rejected, "no chip", null), Is.EqualTo("Review box 2 is rejected (no chip)."));
+            Assert.That(e.Modified, Is.True, "a verdict is saved with the card");
+            Assert.Throws<SheetEditException>(() => e.SetReviewBox(5, ReviewState.Accepted, null, null));
+            Assert.Throws<SheetEditException>(() => e.AddReviewBoxes(1, new List<ReviewBox>()), "the page already has boxes");
+            e.ReadOnly = false;
+            e.Undo();
+            Assert.That(e.Root.ReviewBoxes![1].State, Is.EqualTo(ReviewState.NotChecked));
+        }
+
+        [Test]
+        public void FromAnalysis_TakesTheChipFinds_NotChecked()
+        {
+            PageAnalysis a = new() { Detector = "det-L3" };
+            a.Finds.Add(new PageFind { Id = 1, Kind = "chip", X = 5, Y = 6, Width = 40, Height = 200, Score = 0.71234, Code = "9E", TypeId = "74175" });
+            a.Finds.Add(new PageFind { Id = 2, Kind = "gate", X = 50, Y = 6, Width = 20, Height = 20, Score = 0.9 });
+            a.Finds.Add(new PageFind { Id = 3, Kind = "resistor", X = 90, Y = 6, Width = 8, Height = 30, Score = 0.9 });
+            a.Finds.Add(new PageFind { Id = 4, Kind = "chip", X = 300, Y = 6, Width = 40, Height = 180, Score = 0.35 });
+            List<ReviewBox> boxes = BoxPremark.FromAnalysis(a, 2, new DateTimeOffset(2026, 11, 29, 12, 0, 0, TimeSpan.Zero));
+            Assert.That(boxes, Has.Count.EqualTo(2));
+            Assert.That((boxes[0].Source, boxes[0].X, boxes[0].Height, boxes[0].Code, boxes[0].Type, boxes[0].Score), Is.EqualTo((2, 5.0, 200.0, "9E", "74175", 0.712)));
+            Assert.That(boxes[0].Finder, Is.EqualTo("det-L3, 2026-11-29"));
+            Assert.That(boxes[1].State, Is.EqualTo(ReviewState.NotChecked));
+            Assert.That(boxes[1].Code, Is.Null);
+        }
+
+        [Test]
+        public void TheMcpTools_ListAndSetTheReview()
+        {
+            SheetTools t = new(TestContext.CurrentContext.TestDirectory);
+            string path = Path.Combine(Sheets, "nord-10", "1001-main-arithmetic.rsc");
+            t.OpenSheet(path);
+            int count = NetlistReader.ReadFile(path).ReviewBoxes!.Count;
+            string all = t.ListReviewBoxes();
+            Assert.That(all, Does.StartWith(count + " boxes: "));
+            Assert.That(all.Split('\n', StringSplitOptions.RemoveEmptyEntries), Has.Length.EqualTo(count + 1));
+            // read-only is enough: a verdict changes no part, pin or signal
+            Assert.That(t.SetReviewBox(1, "accepted", "right"), Does.StartWith("Review box 1 is accepted (right)."));
+            Assert.That(t.SetReviewBox(2, "fixed", null, 100, 200, 50, 300), Does.StartWith("Review box 2 is fixed."));
+            Assert.That(t.SetReviewBox(3, "rejected", "two chips in one box"), Does.StartWith("Review box 3 is rejected"));
+            Assert.That(t.ListReviewBoxes(state: "accepted"), Does.Contain("1: source 1, ").And.Contain("accepted, comment: right"));
+            Assert.That(t.ListReviewBoxes(state: "fixed"), Does.Contain("2: source 1, box 100,200 50x300").And.Contain("finder's box"));
+            Assert.That(t.SetReviewBox(1, "accepted", "-"), Does.Not.Contain("(right)"), "'-' removes the comment");
+            Assert.Throws<ModelContextProtocol.McpException>(() => t.SetReviewBox(1, "maybe"));
+            Assert.Throws<ModelContextProtocol.McpException>(() => t.SetReviewBox(2, "fixed"), "a fix needs the box");
+            Assert.Throws<ModelContextProtocol.McpException>(() => t.ListReviewBoxes(state: "maybe"));
+            // the page has boxes: pre-marking keeps them and runs nothing
+            Assert.That(t.PremarkReviewBoxes(), Does.StartWith("Source 1: has review boxes; kept."));
+        }
+
+        [Test]
+        public void EveryNord10Card_HasItsChipBoxesPremarked()
+        {
+            // the chip finder (det-L3) ran over every stored NORD-10 page on 2026-11-29
+            // (retroschematic premark-boxes); nothing is learned until the owner has checked them
+            string[] files = Directory.GetFiles(Path.Combine(Sheets, "nord-10"), "*.rsc");
+            int cards = 0, boxes = 0, pagesWithout = 0, pages = 0;
+            for (int i = 0; i < files.Length; i++)
+            {
+                Netlist n = NetlistReader.ReadFile(files[i]);
+                cards++;
+                int sources = n.Sources?.Count ?? 0;
+                pages += sources;
+                boxes += n.ReviewBoxes?.Count ?? 0;
+                for (int s = 1; s <= sources; s++)
+                {
+                    bool has = false;
+                    for (int b = 0; n.ReviewBoxes != null && b < n.ReviewBoxes.Count; b++)
+                        has |= n.ReviewBoxes[b].Source == s;
+                    pagesWithout += has ? 0 : 1;
+                }
+                for (int b = 0; n.ReviewBoxes != null && b < n.ReviewBoxes.Count; b++)
+                    Assert.That(n.ReviewBoxes[b].Kind, Is.EqualTo("chip"), files[i]);
+            }
+            Assert.That(cards, Is.EqualTo(166));
+            Assert.That(pages, Is.EqualTo(PremarkedPages));
+            Assert.That(boxes, Is.EqualTo(PremarkedBoxes));
+            Assert.That(pagesWithout, Is.EqualTo(PagesWithNoChipFound), "pages where the finder found no chip");
+        }
+
+        // measured from the pre-marking run of 2026-11-29 (CARD-LIBRARY.md)
+        private const int PremarkedPages = 245;
+        private const int PremarkedBoxes = 3371;
+        private const int PagesWithNoChipFound = 13;
+    }
+}

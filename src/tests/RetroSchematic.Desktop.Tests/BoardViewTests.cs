@@ -29,7 +29,7 @@ namespace RetroSchematic.Desktop.Tests
     [TestFixture]
     public class BoardViewTests
     {
-        private static readonly string Sheet2A50 = Path.Combine(TestContext.CurrentContext.TestDirectory, "sheets", "nord-10", "2A50-sync-modem-buffer-1050.rsc");
+        private static readonly string Sheet2A50 = Path.Combine(TestContext.CurrentContext.TestDirectory, "sheets", "nord-10", "1050-sync-modem-buffer.rsc");
         // no card is stored zipped (owner rule 2026-11-28): the zip these tests need is made from
         // the text sheet at run time, by the app's own save, with the page and photos packed in
         private static string Packed2A50(string name)
@@ -290,7 +290,7 @@ namespace RetroSchematic.Desktop.Tests
                 Assert.That(w.Session.Editor.Root.Connectors![0].Used, Is.False);
 
                 // import a photo and a PDF page into the .rsx: both held inside
-                string photo = Path.Combine(TestContext.CurrentContext.TestDirectory, "sheets", "nord-10", "2A50-files", "photos", "322049-solder-side-I-old.jpg");
+                string photo = Path.Combine(TestContext.CurrentContext.TestDirectory, "sheets", "nord-10", "1050-sync-modem-buffer-files", "photos", "322049-solder-side-I-old.jpg");
                 Assert.That(b.ImportPhoto(photo, BoardSide.Solder), Is.True, b.Message);
                 Assert.That(w.Session.Editor.Root.Photos, Has.Count.EqualTo(5));
                 Assert.That(b.RemovePhoto(4), Is.True);

@@ -23,7 +23,7 @@ namespace RetroSchematic.Tests
     [TestFixture]
     public class MirroredChipTests
     {
-        private static readonly string Sheet2A50 = Path.Combine(TestContext.CurrentContext.TestDirectory, "sheets", "nord-10", "2A50-sync-modem-buffer-1050.rsc");
+        private static readonly string Sheet2A50 = Path.Combine(TestContext.CurrentContext.TestDirectory, "sheets", "nord-10", "1050-sync-modem-buffer.rsc");
         private static readonly string Catalog = Path.Combine(TestContext.CurrentContext.TestDirectory, "catalog");
 
         private static SchematicDrawing Draw(SheetEditor e) => SheetLayout.Build(e.Netlist, SymbolStyle.NorskData, new LayoutOptions { Catalog = e.Catalog });

@@ -119,6 +119,7 @@ namespace RetroSchematic.Model
             CardPages.Check(netlist);
             SymbolBoxes.Check(netlist);
             CardCheck.Check(netlist);
+            ReviewBoxes.Check(netlist);
             CheckConnectorBoxes(netlist);
             CheckLayouts(netlist);
             return netlist;

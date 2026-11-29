@@ -7,5 +7,7 @@
   <ItemGroup>
     <ProjectReference Include="..\RetroSchematic.Model\RetroSchematic.Model.csproj" />
     <ProjectReference Include="..\RetroSchematic.Render\RetroSchematic.Render.csproj" />
+    <!-- the chip finder, for premark-boxes -->
+    <ProjectReference Include="..\RetroSchematic.Recognition\RetroSchematic.Recognition.csproj" />
   </ItemGroup>
 </Project>

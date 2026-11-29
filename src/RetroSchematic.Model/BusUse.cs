@@ -93,9 +93,15 @@ namespace RetroSchematic.Model
     public sealed class BusSignalUse
     {
         /// <summary>
-        /// The card (the sheet id, 3207).
+        /// The card as its sheet id (3207); two cards may share one (1111 and 1211 are both 3A11).
         /// </summary>
         public string Card { get; set; } = "";
+
+        /// <summary>
+        /// The card number the card is known by (<see cref="BusUse.CardKey"/>: <c>board.number</c>,
+        /// else the sheet id), unique in the library.
+        /// </summary>
+        public string CardNumber { get; set; } = "";
 
         /// <summary>
         /// The card's title.
@@ -177,10 +183,13 @@ namespace RetroSchematic.Model
         /// <summary>
         /// Every backplane signal of every card in the library: the sheet files (.rsc and .rsx)
         /// under the library folder, and the open sheet as it is in memory (unsaved edits included) in place
-        /// of its file. A sheet with no machine bus is left out. When one card is in several
-        /// files (2A50 with and without blocks, or one card as both .rsc and .rsx), the file with
-        /// the shortest name is used (the first in name order on a tie, so .rsc before .rsx) and
-        /// the note says so; a file that cannot be read is named in the note.
+        /// of its file. A sheet with no machine bus is left out. A card is known by its card number
+        /// (<c>board.number</c>; the sheet number only when the file has no card number), never by
+        /// its sheet number alone: two cards may share a sheet number (1111 and 1211 are both
+        /// 3A11; owner rule 2026-11-29). When one card is in several files (one card as both .rsc
+        /// and .rsx), the file with the shortest name is used (the first in name order on a tie,
+        /// so .rsc before .rsx) and the note says so; a file that cannot be read is named in the
+        /// note.
         /// </summary>
         /// <param name="libraryFolder">
         /// The library folder (see <see cref="CardLibrary.FolderBeside"/>), or null.
@@ -201,7 +210,7 @@ namespace RetroSchematic.Model
         /// Gets how many cards were read.
         /// </param>
         /// <returns>
-        /// The signals, card by card in sheet-number order.
+        /// The signals, card by card in card-number order.
         /// </returns>
         public static List<BusSignalUse> OfLibrary(string? libraryFolder, ChipCatalog? catalog, Netlist? open, string? openPath, StringBuilder note, out int cardCount)
         {
@@ -209,7 +218,7 @@ namespace RetroSchematic.Model
             if (libraryFolder != null && Directory.Exists(libraryFolder))
             {
                 // both kinds of sheet file, as the card library reads them (.rsc text, .rsx zip);
-                // a card kept in both is counted once, by its sheet number, below
+                // a card kept in both is counted once, by its card number, below
                 string[] files = Directory.GetFiles(libraryFolder, "*.*", SearchOption.AllDirectories);
                 Array.Sort(files, StringComparer.Ordinal);
                 for (int i = 0; i < files.Length; i++)
@@ -228,19 +237,20 @@ namespace RetroSchematic.Model
                     }
                     if (n.Sheet.Bus == null || n.Sheet.Bus == MachineBus.Unknown)
                         continue;
-                    if (cards.TryGetValue(n.Sheet.Id, out (string File, Netlist Sheet) had))
+                    string key = CardKey(n);
+                    if (cards.TryGetValue(key, out (string File, Netlist Sheet) had))
                     {
                         string keep = Path.GetFileName(had.File).Length <= Path.GetFileName(files[i]).Length ? had.File : files[i];
-                        note.Append("Card ").Append(n.Sheet.Id).Append(" is in two files; ").Append(Path.GetFileName(keep)).Append(" is used. ");
+                        note.Append("Card ").Append(key).Append(" is in two files; ").Append(Path.GetFileName(keep)).Append(" is used. ");
                         if (keep == had.File)
                             continue;
                     }
-                    cards[n.Sheet.Id] = (files[i], n);
+                    cards[key] = (files[i], n);
                 }
             }
             // the open sheet replaces its file: what is in memory is what is reported
             if (open != null && open.Sheet.Bus != null && open.Sheet.Bus != MachineBus.Unknown)
-                cards[open.Sheet.Id] = (openPath ?? "", open);
+                cards[CardKey(open)] = (openPath ?? "", open);
             List<string> ids = new(cards.Keys);
             ids.Sort(StringComparer.Ordinal);
             List<BusSignalUse> all = new();
@@ -249,6 +259,19 @@ namespace RetroSchematic.Model
             cardCount = cards.Count;
             return all;
         }
+
+        /// <summary>
+        /// The key a card is known by in the library: its card number (<c>board.number</c>),
+        /// else its sheet number for a file without board facts.
+        /// </summary>
+        /// <param name="n">
+        /// The card's sheet.
+        /// </param>
+        /// <returns>
+        /// The card number, or the sheet number.
+        /// </returns>
+        public static string CardKey(Netlist n)
+            => string.IsNullOrWhiteSpace(n.Board?.Number) ? n.Sheet.Id : n.Board!.Number!;
 
         /// <summary>
         /// Every backplane signal of one card.
@@ -282,6 +305,7 @@ namespace RetroSchematic.Model
                     use ??= new BusSignalUse
                     {
                         Card = sheet.Sheet.Id,
+                        CardNumber = CardKey(sheet),
                         CardTitle = sheet.Sheet.Title ?? "",
                         SheetFile = sheetFile,
                         Bus = bus,

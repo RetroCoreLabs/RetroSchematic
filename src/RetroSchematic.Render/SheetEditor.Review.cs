@@ -1,0 +1,118 @@
+//
+// SPDX-License-Identifier: MIT
+// Copyright (c) 1985-2026 Ronny Hansen
+// RetroCore Labs — https://github.com/RetroCoreLabs
+//
+
+using System;
+using System.Collections.Generic;
+using RetroSchematic.Model;
+
+namespace RetroSchematic.Render
+{
+    /// <summary>
+    /// The chip-box review of the sheet (<see cref="Netlist.ReviewBoxes"/>, docs/CARD-LIBRARY.md,
+    /// "Checking the chip boxes"). A verdict on a box changes no part, pin or signal, so it is
+    /// allowed also when the sheet is open read-only; each change is one undo step.
+    /// </summary>
+    public sealed partial class SheetEditor
+    {
+        /// <summary>
+        /// Sets what a person said about a review box: not checked, accepted, rejected or fixed
+        /// (with the new box), and a comment.
+        /// </summary>
+        /// <param name="index">
+        /// The box, 1 = first.
+        /// </param>
+        /// <param name="state">
+        /// The new state.
+        /// </param>
+        /// <param name="comment">
+        /// The comment, null to keep the one there, empty to remove it.
+        /// </param>
+        /// <param name="box">
+        /// For a fix: the box as it should be; else null.
+        /// </param>
+        /// <returns>
+        /// What was done, in words.
+        /// </returns>
+        /// <exception cref="SheetEditException">
+        /// The box does not exist, or a fix has no box.
+        /// </exception>
+        public string SetReviewBox(int index, ReviewState state, string? comment, ReviewRect? box)
+        {
+            Netlist test = NetlistReader.Clone(Root);
+            try
+            {
+                ReviewBoxes.Set(test, index, state, comment, box);
+                ReviewBoxes.Check(test);
+            }
+            catch (Exception e) when (e is ArgumentException or NetlistException)
+            {
+                throw new SheetEditException(e.Message);
+            }
+            Snapshot();
+            Root.ReviewBoxes = test.ReviewBoxes;
+            Done();
+            ReviewBox b = Root.ReviewBoxes![index - 1];
+            return "Review box " + index + " is " + ReviewBoxes.Word(b.State) + (b.Comment != null ? " (" + b.Comment + ")" : "") + ".";
+        }
+
+        /// <summary>
+        /// Adds boxes made by the chip finder for one source page, as not checked. A page that
+        /// already has review boxes is refused, so a person's verdicts are never replaced.
+        /// </summary>
+        /// <param name="source">
+        /// The source page, 1 = first.
+        /// </param>
+        /// <param name="boxes">
+        /// The new boxes (their source is set to <paramref name="source"/>).
+        /// </param>
+        /// <exception cref="SheetEditException">
+        /// The page does not exist or already has review boxes, or a box breaks a rule.
+        /// </exception>
+        public void AddReviewBoxes(int source, List<ReviewBox> boxes)
+        {
+            if (HasReviewBoxes(source))
+                throw new SheetEditException("Source " + source + " already has review boxes; they are kept.");
+            Netlist test = NetlistReader.Clone(Root);
+            test.ReviewBoxes ??= new List<ReviewBox>();
+            for (int i = 0; i < boxes.Count; i++)
+            {
+                boxes[i].Source = source;
+                boxes[i].State = ReviewState.NotChecked;
+                test.ReviewBoxes.Add(boxes[i]);
+            }
+            try
+            {
+                ReviewBoxes.Check(test);
+            }
+            catch (NetlistException e)
+            {
+                throw new SheetEditException(e.Message);
+            }
+            Snapshot();
+            Root.ReviewBoxes = test.ReviewBoxes.Count == 0 ? null : test.ReviewBoxes;
+            Done();
+        }
+
+        /// <summary>
+        /// True when a source page has review boxes.
+        /// </summary>
+        /// <param name="source">
+        /// The source page, 1 = first.
+        /// </param>
+        /// <returns>
+        /// True when at least one review box is on that page.
+        /// </returns>
+        public bool HasReviewBoxes(int source)
+        {
+            for (int i = 0; Root.ReviewBoxes != null && i < Root.ReviewBoxes.Count; i++)
+            {
+                if (Root.ReviewBoxes[i].Source == source)
+                    return true;
+            }
+            return false;
+        }
+    }
+}

@@ -20,7 +20,7 @@ namespace RetroSchematic.Tests
     public class ConnectorTests
     {
         private static readonly string Catalog = Path.Combine(TestContext.CurrentContext.TestDirectory, "catalog");
-        private static readonly string Sheet2A50 = Path.Combine(TestContext.CurrentContext.TestDirectory, "sheets", "nord-10", "2A50-sync-modem-buffer-1050.rsc");
+        private static readonly string Sheet2A50 = Path.Combine(TestContext.CurrentContext.TestDirectory, "sheets", "nord-10", "1050-sync-modem-buffer.rsc");
 
         [TestCase("P", true)]
         [TestCase("F", true)]
@@ -280,9 +280,9 @@ namespace RetroSchematic.Tests
         // 2A50, all three cases, changed 2026-11-29 (44, 47, 45 before): the modem pins 81-95 moved
         // into a box of their own on the right edge (connectors[].boxes, as on ND's drawing). With
         // that box taken out of the sheet the old 44, 47 and 45 come back (measured).
-        [TestCase("nord-10/2A50-sync-modem-buffer-1050.rsc", SymbolStyle.NorskData, true, 41)]
-        [TestCase("nord-10/2A50-sync-modem-buffer-1050.rsc", SymbolStyle.Modern, true, 48)]
-        [TestCase("nord-10/2A50-sync-modem-buffer-1050.rsc", SymbolStyle.NorskData, false, 50)]
+        [TestCase("nord-10/1050-sync-modem-buffer.rsc", SymbolStyle.NorskData, true, 41)]
+        [TestCase("nord-10/1050-sync-modem-buffer.rsc", SymbolStyle.Modern, true, 48)]
+        [TestCase("nord-10/1050-sync-modem-buffer.rsc", SymbolStyle.NorskData, false, 50)]
         [TestCase(TestCards.Blocks2A50Case, SymbolStyle.NorskData, true, 20)]
         [TestCase("demo/demo-gates.rsc", SymbolStyle.NorskData, true, 5)]
         public void EveryConnectorPin_HasAWire_OrATag_NeverNeitherNorBoth(string sheet, SymbolStyle style, bool buses, int wired)

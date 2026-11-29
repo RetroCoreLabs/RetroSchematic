@@ -811,7 +811,7 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | Code | Document | Note |
 |---|---|---|
 | BW | Backwiring til NORD-10 (A/S Norsk Data-Elektronikk): connector specification list, connector lists per card position, signal code list | Typed wiring list of the NORD-10 CPU crate. The connector lists of A22 and A25 were checked against the page images; the OCR of the other slot pages agrees with them pin for pin. |
-| S2A50 | NORD-10 drawings, sheet 2A50 SYNCHRONOUS MODEM BUFFER 1050 (1973), as read pin by pin in this repository (sheets/nord-10/2A50-sync-modem-buffer-1050.rsc, docs/2A50-reading.md) | The names the card drawing uses (LEV10, IOXE, MC ...) differ from the backplane names (BINT10, BIOXE, BMCL ...); the pin numbers match. |
+| S2A50 | NORD-10 drawings, sheet 2A50 SYNCHRONOUS MODEM BUFFER 1050 (1973), as read pin by pin in this repository (sheets/nord-10/1050-sync-modem-buffer.rsc, docs/2A50-reading.md) | The names the card drawing uses (LEV10, IOXE, MC ...) differ from the backplane names (BINT10, BIOXE, BMCL ...); the pin numbers match. |
 | N10S | ND-06.008.01 NORD-10/S Reference Manual, Revision A | Sections 3.3 (IOX), IDENT instruction, 4.1 (Input/Output hardware) and 4.1.3 (vectored interrupt identification). It refers to the NORD-10 Input/Output manual ND-06.004 for signal levels, definitions and timing; that manual was NOT found on this machine. |
 | F612 | ND manual ND-06.012.01: figure 3.1 'I/O slot/plug layout' (page 3-3) and figure 7.4 'Signal distribution I/O bus B and C rack' (section 7.4) | Read from the owner's screenshots of the two figures (2026-11-24); the rest of the manual has not been read here. Figure 7.4 is drawn for the 'I/O bus B and C rack'; whether that rack is wired exactly like the I/O positions A25-A32 of the CPU crate in Backwiring til NORD-10 is OPEN - where the two disagree (pins 6-9, 19, 47, 51) both readings are kept and named. |
 
@@ -842,7 +842,7 @@ Each fact with the document it came from, the page, and how sure it is (read, in
         },
         {
           "id": "S2A50",
-          "document": "NORD-10 drawings, sheet 2A50 SYNCHRONOUS MODEM BUFFER 1050 (1973), as read pin by pin in this repository (sheets/nord-10/2A50-sync-modem-buffer-1050.rsc, docs/2A50-reading.md)",
+          "document": "NORD-10 drawings, sheet 2A50 SYNCHRONOUS MODEM BUFFER 1050 (1973), as read pin by pin in this repository (sheets/nord-10/1050-sync-modem-buffer.rsc, docs/2A50-reading.md)",
           "note": "The names the card drawing uses (LEV10, IOXE, MC ...) differ from the backplane names (BINT10, BIOXE, BMCL ...); the pin numbers match."
         },
         {

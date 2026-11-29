@@ -15,7 +15,7 @@ R = sys.argv[1]; R2 = sys.argv[2] if len(sys.argv) > 2 else None   # R2: a secon
 WORK = ["n10-61", "n10-62", "n10-63", "n10-65", "n10-66", "binder8", "binder96", "iosys228", "iosys237", "nd12041"]
 def load(page):
     if page == "p64":
-        return (json.load(open(os.path.join(os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..")), "sheets/nord-10/2A50-sync-modem-buffer-1050.rsc"), encoding="utf-8")),
+        return (json.load(open(os.path.join(os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..")), "sheets/nord-10/1050-sync-modem-buffer.rsc"), encoding="utf-8")),
                 json.load(open(f"{R}/p64/2A50-dump.json")), json.load(open(f"{R}/p64/2A50-draft.rsc", encoding="utf-8")))
     return (json.load(open(f"loop/key/{page}.json", encoding="utf-8")), json.load(open(f"{R}/{page}/{page}-dump.json")),
             json.load(open(f"{R}/{page}/{page}-draft.rsc", encoding="utf-8")))

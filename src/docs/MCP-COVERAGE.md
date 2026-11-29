@@ -109,6 +109,8 @@ same pins, and `ReadFrom` still says which file they come from.
 | Original page panel: Draw box, move or size a box, the box bar (kind, part, gate, pin, signal) | `set_symbol_box` |
 | Original page panel: wire assist (connect a wire end to a pin) | `connect_pin_on_page` |
 | Original page panel: keep the page picked by hand | not a tool: screen only |
+| Chip-box review panel: the list of boxes, Accept, Reject, Fix (drag the box), Not checked, comment | `list_review_boxes`, `set_review_box` |
+| Chip-box review: pre-mark the pages that have no boxes (also `retroschematic premark-boxes`) | `premark_review_boxes` |
 
 ## The command-line tool
 

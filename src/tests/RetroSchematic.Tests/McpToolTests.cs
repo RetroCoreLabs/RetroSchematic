@@ -146,8 +146,9 @@ namespace RetroSchematic.Tests
             // sim_bus (names the bus for the simulator, 2026-11-29) 116; the window tools
             // (window_list, window_topics, window_view, window_selection, window_problems,
             // window_picture; 2026-11-29) 122; the card library facts (get_card_facts,
-            // set_card_facts; 2026-11-29) 124
-            Assert.That(tools, Is.EqualTo(124));
+            // set_card_facts; 2026-11-29) 124; the chip-box review (list_review_boxes,
+            // set_review_box, premark_review_boxes; 2026-11-29) 127
+            Assert.That(tools, Is.EqualTo(127));
             Assert.That(typeof(SheetTools).GetCustomAttribute<McpServerToolTypeAttribute>(), Is.Not.Null);
         }
 
@@ -161,7 +162,7 @@ namespace RetroSchematic.Tests
         public void SignalInfo_ComesFromTheBusCatalogue_UntilADescriptionIsSet()
         {
             SheetTools t = Tools();
-            t.OpenSheet(System.IO.Path.Combine(TestContext.CurrentContext.TestDirectory, "sheets", "nord-10", "2A50-sync-modem-buffer-1050.rsc"));
+            t.OpenSheet(System.IO.Path.Combine(TestContext.CurrentContext.TestDirectory, "sheets", "nord-10", "1050-sync-modem-buffer.rsc"));
             string info = t.GetSignalInfo("IOXE_0");
             Assert.That(info, Does.Contain("What it does: IOX enable"));
             Assert.That(info, Does.Contain("Source: bus catalogue, BIOXE"));
@@ -182,7 +183,7 @@ namespace RetroSchematic.Tests
         public void BoardTools_ReadAndChange_TheBoardFacts()
         {
             SheetTools t = Tools();
-            string sheet = Path.Combine(TestContext.CurrentContext.TestDirectory, "sheets", "nord-10", "2A50-sync-modem-buffer-1050.rsc");
+            string sheet = Path.Combine(TestContext.CurrentContext.TestDirectory, "sheets", "nord-10", "1050-sync-modem-buffer.rsc");
             t.OpenSheet(sheet);
             Assert.That(t.GetBoardInfo(), Does.Contain("\"partNumber\": \"322049\"").And.Contain("\"pins\": \"0-99\""));
             Assert.That(t.GetSwitches(), Does.Contain("\"ref\": \"15E\"").And.Contain("\"signal\": \"IDENT5\""));
@@ -204,9 +205,9 @@ namespace RetroSchematic.Tests
             Assert.That(t.GetSwitches(), Does.Contain("9Z"));
             Assert.Throws<McpException>(() => t.SetSwitch("{\"ref\":\"9Y\",\"leverCount\":2,\"levers\":[{\"number\":3,\"confidence\":\"open\"}]}"), "lever 3 of 2");
             t.RemoveSwitch("9Z");
-            string photo = Path.Combine(TestContext.CurrentContext.TestDirectory, "sheets", "nord-10", "2A50-files", "photos", "322049-solder-side-I-old.jpg");
-            Assert.That(t.AddPhoto(photo, "solder"), Does.Contain("2A50-files/photos/322049-solder-side-I-old.jpg"), "a .rsc links by a relative path");
-            Assert.That(t.ListSources(), Does.Contain("5. 2A50-files/photos/322049-solder-side-I-old.jpg - solder side [linked]"));
+            string photo = Path.Combine(TestContext.CurrentContext.TestDirectory, "sheets", "nord-10", "1050-sync-modem-buffer-files", "photos", "322049-solder-side-I-old.jpg");
+            Assert.That(t.AddPhoto(photo, "solder"), Does.Contain("1050-sync-modem-buffer-files/photos/322049-solder-side-I-old.jpg"), "a .rsc links by a relative path");
+            Assert.That(t.ListSources(), Does.Contain("5. 1050-sync-modem-buffer-files/photos/322049-solder-side-I-old.jpg - solder side [linked]"));
             t.RemovePhoto(5);
             Assert.Throws<McpException>(() => t.AddSource(Path.Combine(TestContext.CurrentContext.TestDirectory, "no-such.png")));
         }
@@ -219,7 +220,7 @@ namespace RetroSchematic.Tests
         public void PcbGridTools_ReadAreas_SetBoxAndCorners()
         {
             SheetTools t = Tools();
-            string sheet = Path.Combine(TestContext.CurrentContext.TestDirectory, "sheets", "nord-10", "2A50-sync-modem-buffer-1050.rsc");
+            string sheet = Path.Combine(TestContext.CurrentContext.TestDirectory, "sheets", "nord-10", "1050-sync-modem-buffer.rsc");
             t.OpenSheet(sheet);
             string grid = t.GetPcbGrid();
             Assert.That(grid, Does.Contain("Board type: nord10-card").And.Contain("  13D 7442: 97.62,93.5").And.Contain("  1E switch:"));
@@ -243,7 +244,7 @@ namespace RetroSchematic.Tests
         public void EdgeFingers_NamePinsAndSignals()
         {
             SheetTools t = Tools();
-            t.OpenSheet(Path.Combine(TestContext.CurrentContext.TestDirectory, "sheets", "nord-10", "2A50-sync-modem-buffer-1050.rsc"));
+            t.OpenSheet(Path.Combine(TestContext.CurrentContext.TestDirectory, "sheets", "nord-10", "1050-sync-modem-buffer.rsc"));
             string s = t.GetEdgeFingers();
             Assert.That(s, Does.Contain("50 fingers per side, 2.54 mm apart"));
             Assert.That(s, Does.Contain("  16, 56.41: 32 = BA0 * | 33 = BA1 *"));
@@ -258,7 +259,7 @@ namespace RetroSchematic.Tests
         public void PageTools_AddAPage_MoveParts_AndShowTheCrossingSignals()
         {
             SheetTools t = Tools();
-            string sheet = Path.Combine(TestContext.CurrentContext.TestDirectory, "sheets", "nord-10", "2A50-sync-modem-buffer-1050.rsc");
+            string sheet = Path.Combine(TestContext.CurrentContext.TestDirectory, "sheets", "nord-10", "1050-sync-modem-buffer.rsc");
             t.OpenSheet(sheet);
             Assert.That(t.ListPages(), Does.StartWith("* 1: SYNCHRONOUS MODEM BUFFER 1050, source 1, sheet 2A50, 40 chips, 62 parts"));
             Assert.Throws<McpException>(() => t.AddPage("Decoder"), "read-only");

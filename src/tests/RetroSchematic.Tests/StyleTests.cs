@@ -22,7 +22,7 @@ namespace RetroSchematic.Tests
     [TestFixture]
     public class StyleTests
     {
-        private static readonly string Sheet2A50 = Path.Combine(TestContext.CurrentContext.TestDirectory, "sheets", "nord-10", "2A50-sync-modem-buffer-1050.rsc");
+        private static readonly string Sheet2A50 = Path.Combine(TestContext.CurrentContext.TestDirectory, "sheets", "nord-10", "1050-sync-modem-buffer.rsc");
         private static string Blocks => TestCards.Blocks2A50();
 
         /// <summary>
@@ -30,8 +30,8 @@ namespace RetroSchematic.Tests
         /// equal edges joined into a closed outline, drawn with a solid line. An inferred front
         /// connector pin once had its diamond drawn dashed, which cut pieces out of it (BUGS.md B2).
         /// </summary>
-        [TestCase("nord-10/2A50-sync-modem-buffer-1050.rsc", SymbolStyle.NorskData)]
-        [TestCase("nord-10/2A50-sync-modem-buffer-1050.rsc", SymbolStyle.Modern)]
+        [TestCase("nord-10/1050-sync-modem-buffer.rsc", SymbolStyle.NorskData)]
+        [TestCase("nord-10/1050-sync-modem-buffer.rsc", SymbolStyle.Modern)]
         [TestCase(TestCards.Blocks2A50Case, SymbolStyle.NorskData)]
         [TestCase(TestCards.Blocks2A50Case, SymbolStyle.Modern)]
         [TestCase("demo/demo-gates.rsc", SymbolStyle.NorskData)]

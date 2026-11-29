@@ -21,7 +21,7 @@ namespace RetroSchematic.Tests
     [TestFixture]
     public class BlockTests
     {
-        private static readonly string Sheet2A50 = Path.Combine(TestContext.CurrentContext.TestDirectory, "sheets", "nord-10", "2A50-sync-modem-buffer-1050.rsc");
+        private static readonly string Sheet2A50 = Path.Combine(TestContext.CurrentContext.TestDirectory, "sheets", "nord-10", "1050-sync-modem-buffer.rsc");
 
         // the four groups of the demo design (docs/PLAN.md section 7)
         private static readonly string[] AddressDecode = { "13E", "13D", "11C", "9E", "11E" };

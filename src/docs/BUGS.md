@@ -1104,6 +1104,15 @@ moved half a step (5.08 mm) fails: worked out while building, 20 of the 160 bodi
   board measures about 362 mm edge to edge, not 367 mm. With the corners mapped to 367 mm the
   number cells drift by up to about 26 pixels (0.36 of a step) from the chip lines, from row 1
   to row 35. Which is right is open (the catalogue size, or the photo).
+  Counted 2026-11-29 in the ND PCB catalogue (pcb.json, `specifications.size` of every board
+  with ndSystem 100): 75 boards are 367 x 280 mm, 2 are 336 x 120 mm (3401 N-110 PCX Butterfly
+  CPU and MMS, 3402 N-110 PCX Butterfly Local Bus 2MB). Owner rule 2026-11-29: all ND-100 cards
+  are the same size, so the 2 are outliers and are taken as wrong (pcb.json is not ours and is
+  not changed; note that its own text says both are boards mounted in a PC). The manual
+  ND-06.016.01 gives the plug edge as 366.8 mm. So catalog/boards/nd100-card.json keeps
+  367 x 280 mm. The 3207 photo still measures about 362 mm: the photo and the catalogue do NOT
+  agree, about 5 mm (1.4 %), and this stays open. Not checked yet: whether the photo's hole
+  pitch is really 0.1 inch over the whole board (a photo taken at a slant would shrink one end).
 - Row 1's edge: on the 3207 photo the chip of number 1 is about 3.5 mm (at hole scale) from
   the plug-C end edge, not 5.1 mm. Kept at 5.1 mm as measured over 14 boards; open.
 - The delay line VALOR DL2182 coded 17F lies in the cell of 18F on the photo, and the one coded

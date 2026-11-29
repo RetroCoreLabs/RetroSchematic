@@ -15,7 +15,7 @@ Run from src/, after dotnet build RetroSchematic.slnx:
 
     python tools/sim-bus-example.py
     python tools/sim-bus-example.py --server RetroSchematic.Mcp/bin/Debug/net10.0/retroschematic-mcp.exe \
-        --sheet sheets/nord-10/2A50-sync-modem-buffer-1050.rsc
+        --sheet sheets/nord-10/1050-sync-modem-buffer.rsc
 
 What it does on card 2A50 (NORD-10 synchronous modem): logic-only mode, names the NORD-10 bus,
 puts address 103 octal (modem 1, ICW) on BA and reads it back, then plays an IOX write, the
@@ -77,6 +77,6 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     p.add_argument("--server", default=os.path.join(here, "RetroSchematic.Mcp", "bin", "Debug", "net10.0",
                                                      "retroschematic-mcp.exe" if os.name == "nt" else "retroschematic-mcp"))
-    p.add_argument("--sheet", default=os.path.join(here, "sheets", "nord-10", "2A50-sync-modem-buffer-1050.rsc"))
+    p.add_argument("--sheet", default=os.path.join(here, "sheets", "nord-10", "1050-sync-modem-buffer.rsc"))
     a = p.parse_args()
     asyncio.run(main(a.server, a.sheet))

@@ -21,7 +21,7 @@ namespace RetroSchematic.Tests
     [TestFixture]
     public class TurnPartTests
     {
-        private static readonly string Sheet2A50 = Path.Combine(TestContext.CurrentContext.TestDirectory, "sheets", "nord-10", "2A50-sync-modem-buffer-1050.rsc");
+        private static readonly string Sheet2A50 = Path.Combine(TestContext.CurrentContext.TestDirectory, "sheets", "nord-10", "1050-sync-modem-buffer.rsc");
         private static readonly string Catalog = Path.Combine(TestContext.CurrentContext.TestDirectory, "catalog");
 
         private static SheetEditor Open() => new(NetlistReader.ReadFile(Sheet2A50), new ChipCatalog(Catalog)) { ReadOnly = false };

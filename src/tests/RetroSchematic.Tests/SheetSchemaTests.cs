@@ -59,7 +59,7 @@ namespace RetroSchematic.Tests
         public void TheCheck_FindsABrokenFile()
         {
             // the check is real: a part without its reference fails the version 3 schema
-            string text = SheetFile.ReadText(Path.Combine(Sheets, "nord-10", "2A50-sync-modem-buffer-1050.rsc"));
+            string text = SheetFile.ReadText(Path.Combine(Sheets, "nord-10", "1050-sync-modem-buffer.rsc"));
             JsonNode doc = JsonNode.Parse(text)!;
             doc["parts"]![0]!.AsObject().Remove("ref");
             JsonSchema schema = JsonSchema.FromText(File.ReadAllText(Path.Combine(Schemas, "nd-netlist-3.schema.json")));

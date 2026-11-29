@@ -47,7 +47,7 @@ signal are not steps. The tooltips name where the buttons go ("Back to 11D 7402"
 
 ```powershell
 # from the src folder
-dotnet run --project RetroSchematic.Desktop -- sheets\nord-10\2A50-sync-modem-buffer-1050.rsc
+dotnet run --project RetroSchematic.Desktop -- sheets\nord-10\1050-sync-modem-buffer.rsc
 ```
 
 The program is `RetroSchematic.exe`. With no file named it opens the sheet that was open last time.

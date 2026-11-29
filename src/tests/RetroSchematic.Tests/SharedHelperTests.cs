@@ -20,7 +20,7 @@ namespace RetroSchematic.Tests
     [TestFixture]
     public class SharedHelperTests
     {
-        private static readonly string Sheet2A50 = Path.Combine(TestContext.CurrentContext.TestDirectory, "sheets", "nord-10", "2A50-sync-modem-buffer-1050.rsc");
+        private static readonly string Sheet2A50 = Path.Combine(TestContext.CurrentContext.TestDirectory, "sheets", "nord-10", "1050-sync-modem-buffer.rsc");
 
         private static ChipCatalog Catalog() => new(DemoSheetLayoutTests.Catalog);
 
@@ -125,6 +125,33 @@ namespace RetroSchematic.Tests
             for (int i = 0; i < withOpen.Count; i++)
                 fromOpen |= withOpen[i].SheetFile == "open.rsc";
             Assert.That(fromOpen, Is.True);
+        }
+
+        [Test]
+        public void BusUse_TwoCardsWithOneSheetNumber_AreTwoCards()
+        {
+            // cards 1111 and 1211 both have sheet number 3A11: two cards, not one card stored
+            // twice (owner rule 2026-11-29); a card is known by its card number
+            string folder = Path.Combine(TestContext.CurrentContext.TestDirectory, "bususe-same-sheet");
+            if (Directory.Exists(folder))
+                Directory.Delete(folder, true);
+            Directory.CreateDirectory(folder);
+            try
+            {
+                string nord10 = Path.Combine(TestContext.CurrentContext.TestDirectory, "sheets", "nord-10");
+                File.Copy(Path.Combine(nord10, "1111-floppy-disc-control.rsc"), Path.Combine(folder, "1111-floppy-disc-control.rsc"));
+                File.Copy(Path.Combine(nord10, "1211-mpm-data-buffer-line-driver.rsc"), Path.Combine(folder, "1211-mpm-data-buffer-line-driver.rsc"));
+                Assert.That(NetlistReader.ReadFile(Path.Combine(folder, "1111-floppy-disc-control.rsc")).Sheet.Id, Is.EqualTo("3A11"));
+                Assert.That(NetlistReader.ReadFile(Path.Combine(folder, "1211-mpm-data-buffer-line-driver.rsc")).Sheet.Id, Is.EqualTo("3A11"));
+                StringBuilder note = new();
+                BusUse.OfLibrary(folder, Catalog(), null, null, note, out int cards);
+                Assert.That(cards, Is.EqualTo(2));
+                Assert.That(note.ToString(), Is.Empty, "no card is reported as in two files");
+            }
+            finally
+            {
+                Directory.Delete(folder, true);
+            }
         }
 
         [Test]

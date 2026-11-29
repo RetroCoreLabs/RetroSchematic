@@ -281,7 +281,7 @@ namespace RetroSchematic.Tests
         [Test]
         public void APartGoingToAnotherPage_DropsTheFixedPathsThatEndOnIt_AndNamesThem()
         {
-            SheetEditor e = new(NetlistReader.ReadFile(Path.Combine(TestContext.CurrentContext.TestDirectory, "sheets", "nord-10", "2A50-sync-modem-buffer-1050.rsc")), null) { ReadOnly = false };
+            SheetEditor e = new(NetlistReader.ReadFile(Path.Combine(TestContext.CurrentContext.TestDirectory, "sheets", "nord-10", "1050-sync-modem-buffer.rsc")), null) { ReadOnly = false };
             e.ConvertToPages();
             string p2 = e.AddPage("Second", null, null);
             // a signal on 13D and one that is not, each with a fixed path on page 1
@@ -309,7 +309,7 @@ namespace RetroSchematic.Tests
             Assert.That(e.WirePathOf(on.Name, on.Active), Is.Not.Null, "one undo brings it back");
         }
 
-        private static readonly string Sheet2A50 = Path.Combine(TestContext.CurrentContext.TestDirectory, "sheets", "nord-10", "2A50-sync-modem-buffer-1050.rsc");
+        private static readonly string Sheet2A50 = Path.Combine(TestContext.CurrentContext.TestDirectory, "sheets", "nord-10", "1050-sync-modem-buffer.rsc");
 
         // 2A50: a sheet with many name labels (the demo sheet wires every signal)
         private static SheetSession Labelled()

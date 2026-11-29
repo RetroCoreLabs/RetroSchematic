@@ -22,7 +22,7 @@ namespace RetroSchematic.Tests
         /// <summary>
         /// The 2A50 card as stored: one flat sheet.
         /// </summary>
-        public static readonly string Flat2A50 = Path.Combine(TestContext.CurrentContext.TestDirectory, "sheets", "nord-10", "2A50-sync-modem-buffer-1050.rsc");
+        public static readonly string Flat2A50 = Path.Combine(TestContext.CurrentContext.TestDirectory, "sheets", "nord-10", "1050-sync-modem-buffer.rsc");
 
         // the four blocks of 2A50 and their members, as in the block copy that was stored until
         // 2026-11-28: the chips of each function with their resistors, capacitors and straps

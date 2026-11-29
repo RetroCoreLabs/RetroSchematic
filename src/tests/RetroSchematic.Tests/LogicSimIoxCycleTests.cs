@@ -21,7 +21,7 @@ namespace RetroSchematic.Tests
     public class LogicSimIoxCycleTests
     {
         private static readonly string CatalogFolder = Path.Combine(TestContext.CurrentContext.TestDirectory, "catalog");
-        private static readonly string Sheet2A50 = Path.Combine(TestContext.CurrentContext.TestDirectory, "sheets", "nord-10", "2A50-sync-modem-buffer-1050.rsc");
+        private static readonly string Sheet2A50 = Path.Combine(TestContext.CurrentContext.TestDirectory, "sheets", "nord-10", "1050-sync-modem-buffer.rsc");
 
         // modem 1 (IOX 100-107 octal), master-cleared, INIDENT and INGRANT not active (as LogicSim2A50CardTests)
         private const string Start =

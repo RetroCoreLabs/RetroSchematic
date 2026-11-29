@@ -8,7 +8,7 @@ the chips, and the signal lines (nets) between their pins. Every converter (KiCa
 EDIF), the renderer and the viewer read this file and nothing else.
 
 The schema is `schema/nd-netlist-1.schema.json`. The first sheet written in it is
-`sheets/nord-10/2A50-sync-modem-buffer-1050.rsc`.
+`sheets/nord-10/1050-sync-modem-buffer.rsc`.
 
 ## File endings
 
@@ -867,6 +867,34 @@ given, is a connector pin (a connector, a dot and the pin), and that `net` is gi
 `by: hand` and loses its `score`. A version 1 or 2 file has no
 `symbolBoxes`; adding the first box to such a card converts it to version 3 (one page) in the
 same step.
+
+## Review boxes
+
+`reviewBoxes[]` (any format version, card-wide) holds the boxes the chip finder marked on the
+original pages, each with what a person said about it ([CARD-LIBRARY.md](CARD-LIBRARY.md),
+"Checking the chip boxes"). They are kept apart from the symbol boxes: a review box names no
+part and never changes what is connected. Once checked they are training data for the finder.
+
+| Field | What it is |
+|---|---|
+| `source` | the original page: its place in `sources`, 1 = first |
+| `x`, `y`, `width`, `height` | the box now, in pixels of the source picture (the fixed box when `state` is `fixed`) |
+| `kind` | what the finder says is in it (`chip`) |
+| `code`, `type` | the position code and the catalogue chip type the finder read, when it read one |
+| `score` | how sure the finder was, 0..1 |
+| `finder` | which finder made it and when (`det-L3, 2026-11-29`) |
+| `state` | `not-checked`, `accepted` (one chip, edge to edge), `rejected` (no chip, or not one chip), `fixed` (a chip, the box moved or sized by hand) |
+| `comment` | what the person said is wrong |
+| `found` | for `fixed` only: the finder's own box (`x`, `y`, `width`, `height`) |
+
+```json
+"reviewBoxes": [ { "source": 1, "x": 1936, "y": 952, "width": 128, "height": 641, "kind": "chip",
+  "code": "10B", "type": "74181", "score": 0.642, "finder": "det-L3, 2026-11-29", "state": "not-checked" } ]
+```
+
+A reader checks that each box names a source page the card has, has a width and height above 0,
+a kind, a score from 0 to 1 and one of the four states, and that `found` is there exactly when
+the state is `fixed`. Accepting, rejecting or un-checking a fixed box puts the finder's box back.
 
 ## Kept page analyses
 

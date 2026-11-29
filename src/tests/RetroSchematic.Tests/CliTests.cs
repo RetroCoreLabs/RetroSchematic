@@ -19,7 +19,7 @@ namespace RetroSchematic.Tests
     [TestFixture]
     public class CliTests
     {
-        private static readonly string Sheet2A50 = Path.Combine(TestContext.CurrentContext.TestDirectory, "sheets", "nord-10", "2A50-sync-modem-buffer-1050.rsc");
+        private static readonly string Sheet2A50 = Path.Combine(TestContext.CurrentContext.TestDirectory, "sheets", "nord-10", "1050-sync-modem-buffer.rsc");
         private string _out = "";
 
         [SetUp]
@@ -115,7 +115,7 @@ namespace RetroSchematic.Tests
         public void Check_ReadsTheSheet_AndAFileThatIsNotASheetGivesOne()
         {
             int code = Run(out string output, out _, "check", Sheet2A50);
-            Assert.That(output, Does.Contain("2A50-sync-modem-buffer-1050.rsc: format version "));
+            Assert.That(output, Does.Contain("1050-sync-modem-buffer.rsc: format version "));
             Assert.That(output, Does.Contain("62 parts"));
             Assert.That(code, Is.EqualTo(0), output);
             string bad = _out + ".rsc";

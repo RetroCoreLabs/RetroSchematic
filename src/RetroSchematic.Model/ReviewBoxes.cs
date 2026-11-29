@@ -1,0 +1,322 @@
+//
+// SPDX-License-Identifier: MIT
+// Copyright (c) 1985-2026 Ronny Hansen
+// RetroCore Labs — https://github.com/RetroCoreLabs
+//
+
+using System;
+using System.Collections.Generic;
+using System.Globalization;
+
+namespace RetroSchematic.Model
+{
+    /// <summary>
+    /// What a person said about a box the chip finder put on an original page
+    /// (docs/CARD-LIBRARY.md, "Checking the chip boxes").
+    /// </summary>
+    public enum ReviewState
+    {
+        /// <summary>
+        /// Nobody has looked at the box yet.
+        /// </summary>
+        NotChecked,
+
+        /// <summary>
+        /// The box is right: it holds one chip, edge to edge.
+        /// </summary>
+        Accepted,
+
+        /// <summary>
+        /// The box is wrong: there is no chip there, or it is not one chip.
+        /// </summary>
+        Rejected,
+
+        /// <summary>
+        /// There is a chip, but the box was moved or sized by hand; the finder's own box is kept
+        /// in <see cref="ReviewBox.Found"/>.
+        /// </summary>
+        Fixed,
+    }
+
+    /// <summary>
+    /// A box in page pixels.
+    /// </summary>
+    public sealed class ReviewRect
+    {
+        /// <summary>
+        /// Left edge in pixels of the source picture.
+        /// </summary>
+        public double X { get; set; }
+
+        /// <summary>
+        /// Top edge in pixels.
+        /// </summary>
+        public double Y { get; set; }
+
+        /// <summary>
+        /// Width in pixels.
+        /// </summary>
+        public double Width { get; set; }
+
+        /// <summary>
+        /// Height in pixels.
+        /// </summary>
+        public double Height { get; set; }
+    }
+
+    /// <summary>
+    /// One box the chip finder marked on an original page, with what a person said about it
+    /// (<c>reviewBoxes[]</c> in the card file). It is kept apart from the symbol boxes: it names
+    /// no part and never changes what is connected. Once checked, the boxes are training data
+    /// for the finder.
+    /// </summary>
+    public sealed class ReviewBox
+    {
+        /// <summary>
+        /// The original page the box is on: its place in the card's <c>sources</c>, 1 = first.
+        /// </summary>
+        public int Source { get; set; }
+
+        /// <summary>
+        /// Left edge in pixels of the source picture, as the box is now (the fixed box when
+        /// <see cref="State"/> is <see cref="ReviewState.Fixed"/>).
+        /// </summary>
+        public double X { get; set; }
+
+        /// <summary>
+        /// Top edge in pixels.
+        /// </summary>
+        public double Y { get; set; }
+
+        /// <summary>
+        /// Width in pixels.
+        /// </summary>
+        public double Width { get; set; }
+
+        /// <summary>
+        /// Height in pixels.
+        /// </summary>
+        public double Height { get; set; }
+
+        /// <summary>
+        /// What the finder says is in the box (<c>chip</c>).
+        /// </summary>
+        public string Kind { get; set; } = "";
+
+        /// <summary>
+        /// The position code the finder read beside the box (<c>13D</c>), or null when none was read.
+        /// </summary>
+        public string? Code { get; set; }
+
+        /// <summary>
+        /// The chip type the finder read and matched in the catalogue (<c>74157</c>), or null.
+        /// </summary>
+        public string? Type { get; set; }
+
+        /// <summary>
+        /// How sure the finder was, 0..1.
+        /// </summary>
+        public double Score { get; set; }
+
+        /// <summary>
+        /// The finder that made the box and when (<c>det-L3, 2026-11-29</c>).
+        /// </summary>
+        public string? Finder { get; set; }
+
+        /// <summary>
+        /// What a person said about the box.
+        /// </summary>
+        public ReviewState State { get; set; }
+
+        /// <summary>
+        /// The person's comment (what is wrong), or null.
+        /// </summary>
+        public string? Comment { get; set; }
+
+        /// <summary>
+        /// The finder's own box, kept when the box was fixed by hand; null otherwise.
+        /// </summary>
+        public ReviewRect? Found { get; set; }
+    }
+
+    /// <summary>
+    /// The checks and changes of the review boxes of a card (<see cref="Netlist.ReviewBoxes"/>).
+    /// </summary>
+    public static class ReviewBoxes
+    {
+        /// <summary>
+        /// The file word for a state (<c>not-checked</c>, <c>accepted</c>, <c>rejected</c>,
+        /// <c>fixed</c>).
+        /// </summary>
+        /// <param name="state">
+        /// The state.
+        /// </param>
+        /// <returns>
+        /// The word.
+        /// </returns>
+        public static string Word(ReviewState state) => state switch
+        {
+            ReviewState.Accepted => "accepted",
+            ReviewState.Rejected => "rejected",
+            ReviewState.Fixed => "fixed",
+            _ => "not-checked",
+        };
+
+        /// <summary>
+        /// Reads a state from its file word.
+        /// </summary>
+        /// <param name="word">
+        /// <c>not-checked</c>, <c>accepted</c>, <c>rejected</c> or <c>fixed</c>.
+        /// </param>
+        /// <param name="state">
+        /// Gets the state.
+        /// </param>
+        /// <returns>
+        /// True when the word is one of the four.
+        /// </returns>
+        public static bool TryParse(string? word, out ReviewState state)
+        {
+            switch ((word ?? "").Trim().ToLowerInvariant())
+            {
+                case "not-checked":
+                    state = ReviewState.NotChecked;
+                    return true;
+                case "accepted":
+                    state = ReviewState.Accepted;
+                    return true;
+                case "rejected":
+                    state = ReviewState.Rejected;
+                    return true;
+                case "fixed":
+                    state = ReviewState.Fixed;
+                    return true;
+                default:
+                    state = ReviewState.NotChecked;
+                    return false;
+            }
+        }
+
+        /// <summary>
+        /// Checks the review boxes of a card: each names a source page the card has, has a width
+        /// and height above 0, a kind, a score from 0 to 1, and keeps the finder's own box
+        /// exactly when it was fixed.
+        /// </summary>
+        /// <param name="n">
+        /// The card.
+        /// </param>
+        /// <exception cref="NetlistException">
+        /// A box breaks one of the rules.
+        /// </exception>
+        public static void Check(Netlist n)
+        {
+            if (n.ReviewBoxes == null)
+                return;
+            int sources = n.Sources?.Count ?? 0;
+            for (int i = 0; i < n.ReviewBoxes.Count; i++)
+            {
+                ReviewBox b = n.ReviewBoxes[i];
+                string where = "Review box " + (i + 1).ToString(CultureInfo.InvariantCulture);
+                if (b.Source < 1 || b.Source > sources)
+                    throw new NetlistException($"{where}: source {b.Source} does not exist; the card has {sources} source page(s).");
+                if (!(b.Width > 0) || !(b.Height > 0))
+                    throw new NetlistException(where + " needs a width and a height above 0.");
+                if (string.IsNullOrWhiteSpace(b.Kind))
+                    throw new NetlistException(where + " has no kind.");
+                if (b.Score < 0 || b.Score > 1)
+                    throw new NetlistException(where + ": the score is from 0 to 1.");
+                if (b.State == ReviewState.Fixed && b.Found == null)
+                    throw new NetlistException(where + " is fixed but does not keep the finder's own box (found).");
+                if (b.State != ReviewState.Fixed && b.Found != null)
+                    throw new NetlistException(where + " keeps a found box but is not fixed.");
+                if (b.Found != null && (!(b.Found.Width > 0) || !(b.Found.Height > 0)))
+                    throw new NetlistException(where + ": the found box needs a width and a height above 0.");
+            }
+        }
+
+        /// <summary>
+        /// Sets what a person said about a box. Fixing gives the new box; the finder's own box is
+        /// kept the first time. Accepting or rejecting a fixed box puts the finder's box back.
+        /// </summary>
+        /// <param name="n">
+        /// The card.
+        /// </param>
+        /// <param name="index">
+        /// The box, 1 = first.
+        /// </param>
+        /// <param name="state">
+        /// The new state.
+        /// </param>
+        /// <param name="comment">
+        /// The comment, null to keep the one there, empty to remove it.
+        /// </param>
+        /// <param name="box">
+        /// For <see cref="ReviewState.Fixed"/>: the box as it should be; else null.
+        /// </param>
+        /// <exception cref="ArgumentException">
+        /// The box does not exist, or a fix has no box (or a box with no size).
+        /// </exception>
+        public static void Set(Netlist n, int index, ReviewState state, string? comment, ReviewRect? box)
+        {
+            int count = n.ReviewBoxes?.Count ?? 0;
+            if (index < 1 || index > count)
+                throw new ArgumentException($"Review box {index} does not exist; the card has {count}.", nameof(index));
+            ReviewBox b = n.ReviewBoxes![index - 1];
+            if (state == ReviewState.Fixed)
+            {
+                if (box == null || !(box.Width > 0) || !(box.Height > 0))
+                    throw new ArgumentException("A fixed box needs the new box, with a width and a height above 0.", nameof(box));
+                b.Found ??= new ReviewRect { X = b.X, Y = b.Y, Width = b.Width, Height = b.Height };
+                b.X = box.X;
+                b.Y = box.Y;
+                b.Width = box.Width;
+                b.Height = box.Height;
+            }
+            else if (b.Found != null)
+            {
+                // the hand-made box is dropped: the verdict is about the finder's own box
+                b.X = b.Found.X;
+                b.Y = b.Found.Y;
+                b.Width = b.Found.Width;
+                b.Height = b.Found.Height;
+                b.Found = null;
+            }
+            b.State = state;
+            if (comment != null)
+                b.Comment = comment.Trim().Length == 0 ? null : comment.Trim();
+        }
+
+        /// <summary>
+        /// Counts the boxes in each state.
+        /// </summary>
+        /// <param name="n">
+        /// The card.
+        /// </param>
+        /// <returns>
+        /// One line: <c>12 boxes: 9 not checked, 2 accepted, 1 rejected, 0 fixed</c>.
+        /// </returns>
+        public static string Summary(Netlist n)
+        {
+            int nc = 0, ac = 0, rj = 0, fx = 0;
+            List<ReviewBox> list = n.ReviewBoxes ?? new List<ReviewBox>();
+            for (int i = 0; i < list.Count; i++)
+            {
+                switch (list[i].State)
+                {
+                    case ReviewState.Accepted:
+                        ac++;
+                        break;
+                    case ReviewState.Rejected:
+                        rj++;
+                        break;
+                    case ReviewState.Fixed:
+                        fx++;
+                        break;
+                    default:
+                        nc++;
+                        break;
+                }
+            }
+            return string.Create(CultureInfo.InvariantCulture, $"{list.Count} boxes: {nc} not checked, {ac} accepted, {rj} rejected, {fx} fixed");
+        }
+    }
+}

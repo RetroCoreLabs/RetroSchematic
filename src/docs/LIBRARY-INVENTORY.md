@@ -72,7 +72,7 @@ different revisions.
 | Async modem buffer | 1046 / 2A46 / 58-60 |
 | CDC line printer interface | 1047 / 2A47 / 61 |
 | Magtape control A, B | 1048, 1049 / 2A48, 2A49 / 62, 63 |
-| Sync modem buffer - **read** (`sheets/nord-10/2A50-sync-modem-buffer-1050.rsc`) | 1050 / 2A50 / 64 |
+| Sync modem buffer - **read** (`sheets/nord-10/1050-sync-modem-buffer.rsc`) | 1050 / 2A50 / 64 |
 | Read, write, drive control module | 1051-1053 / 2A51-2A53 / 65-67 |
 | Panel control 2 | 1054 / 2A54 / 68 |
 | Memory control | 1055 / 2A55 / 69 |

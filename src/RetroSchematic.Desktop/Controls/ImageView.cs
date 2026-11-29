@@ -34,6 +34,8 @@ namespace RetroSchematic.Desktop.Controls
         private double _zoom = 1;
         private Vector _offset;
         private bool _fitted;
+        // a box to zoom to once the control has a size (ZoomTo before the first layout)
+        private Rect? _zoomTarget;
         // quarter turns clockwise the picture is shown at (0-3); the picture itself is unchanged
         private int _turns;
         private Point? _dragFrom;
@@ -362,6 +364,47 @@ namespace RetroSchematic.Desktop.Controls
         /// </param>
         public void ZoomCentre(double factor) => ZoomAt(new Point(Bounds.Width / 2, Bounds.Height / 2), factor);
 
+        /// <summary>
+        /// Zooms so a box of the picture fills about a third of the control, centred on it (the
+        /// chip-box review). Before the control has a size, the zoom is made at the first drawing.
+        /// </summary>
+        /// <param name="x">
+        /// Left edge, picture pixels.
+        /// </param>
+        /// <param name="y">
+        /// Top edge, picture pixels.
+        /// </param>
+        /// <param name="width">
+        /// Width, picture pixels.
+        /// </param>
+        /// <param name="height">
+        /// Height, picture pixels.
+        /// </param>
+        public void ZoomTo(double x, double y, double width, double height)
+        {
+            _zoomTarget = new Rect(x, y, Math.Max(1, width), Math.Max(1, height));
+            if (ZoomToTarget())
+                InvalidateVisual();
+        }
+
+        // makes the zoom asked for by ZoomTo; false while there is no picture or no size yet
+        private bool ZoomToTarget()
+        {
+            if (_zoomTarget == null || _bitmap == null || Bounds.Width <= 0 || Bounds.Height <= 0)
+                return false;
+            Rect r = _zoomTarget.Value;
+            _zoomTarget = null;
+            // the box in units; a quarter turn swaps its sides on screen, so the larger side is
+            // used both ways
+            double side = Math.Max(r.Width, r.Height) / _pxPerUnit;
+            _zoom = Math.Clamp(Math.Min(Bounds.Width, Bounds.Height) / (3 * side), MinZoom, MaxZoom);
+            _offset = default;
+            Point c = ToScreen(new GridPoint(r.X + (r.Width / 2), r.Y + (r.Height / 2)));
+            _offset = new Vector((Bounds.Width / 2) - c.X, (Bounds.Height / 2) - c.Y);
+            _fitted = true;
+            return true;
+        }
+
         /// <inheritdoc/>
         public override void Render(DrawingContext context)
         {
@@ -374,7 +417,7 @@ namespace RetroSchematic.Desktop.Controls
                 context.DrawText(t, new Point(Math.Max(8, (Bounds.Width - t.Width) / 2), Math.Max(8, (Bounds.Height - t.Height) / 2)));
                 return;
             }
-            if (!_fitted)
+            if (!ZoomToTarget() && !_fitted)
                 FitValues();
             Size s = _bitmap.Size;
             using (context.PushClip(new Rect(Bounds.Size)))

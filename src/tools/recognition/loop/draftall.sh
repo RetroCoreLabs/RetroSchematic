@@ -12,4 +12,4 @@ for p in $P; do mkdir -p $o/$p
 done
 mkdir -p $o/p64
 BOX2=1 FIX1=1 FIX2=1 FIX3=1 DETTHR=${THR:-0.3} DET=$(dm p64) DETMODE=add python -I scripts/draft.py out/p64-300.png ${LET:-model/letters-A.onnx} $REPO/src/catalog $o/p64 2A50 >/dev/null 2>&1
-python -I scripts/score.py $o/p64/2A50-draft.rsc $o/p64/2A50-dump.json $REPO/src/sheets/nord-10/2A50-sync-modem-buffer-1050.rsc out/p64-300.png $o/p64/errors.png $o/p64/score.json > /dev/null
+python -I scripts/score.py $o/p64/2A50-draft.rsc $o/p64/2A50-dump.json $REPO/src/sheets/nord-10/1050-sync-modem-buffer.rsc out/p64-300.png $o/p64/errors.png $o/p64/score.json > /dev/null

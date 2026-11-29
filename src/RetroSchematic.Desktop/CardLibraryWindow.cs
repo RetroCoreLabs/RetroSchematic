@@ -58,7 +58,7 @@ namespace RetroSchematic.Desktop
             bar.Children.Add(reload);
             _list.DoubleTapped += (s, e) => OpenPicked();
 
-            TextBlock head = new() { Text = "Family     Card    Title                                    Pages  Parts  Front Back  Original Ours I/O  File", FontFamily = new FontFamily("Consolas,Menlo,monospace"), Margin = new Avalonia.Thickness(4, 0, 0, 4) };
+            TextBlock head = new() { Text = "Family     Card  Sheet   Title                                    Pages  Parts  Front Back  Original Ours I/O  File", FontFamily = new FontFamily("Consolas,Menlo,monospace"), Margin = new Avalonia.Thickness(4, 0, 0, 4) };
             Grid grid = new() { RowDefinitions = new RowDefinitions("Auto,Auto,*,Auto"), Margin = new Avalonia.Thickness(10) };
             Grid.SetRow(bar, 0);
             Grid.SetRow(head, 1);
@@ -157,9 +157,9 @@ namespace RetroSchematic.Desktop
                     title = title.Substring(0, 39) + "~";
                 CardFacts f = c.Facts;
                 string pages = f.OriginalPages == CardHas.No ? "-" : CardLibrary.Mark(f.OriginalPages) + " " + f.PagesKnown.ToString(CultureInfo.InvariantCulture);
-                lines.Add(string.Format(CultureInfo.InvariantCulture, "{0,-10} {1,-7} {2,-40} {3,5}  {4,5}  {5,-5} {6,-5} {7,-8} {8,-4} {9,-3}  {10}",
+                lines.Add(string.Format(CultureInfo.InvariantCulture, "{0,-10} {11,-5} {1,-7} {2,-40} {3,5}  {4,5}  {5,-5} {6,-5} {7,-8} {8,-4} {9,-3}  {10}",
                     c.Family, c.Id, title, c.Pages, c.Parts, CardLibrary.Mark(f.ComponentPhoto), CardLibrary.Mark(f.SolderPhoto), pages,
-                    f.OurDrawing ? "yes" : "-", f.IoDescribed ? "yes" : "-", Folder != null ? Path.GetRelativePath(Folder, c.File) : c.File));
+                    f.OurDrawing ? "yes" : "-", f.IoDescribed ? "yes" : "-", Folder != null ? Path.GetRelativePath(Folder, c.File) : c.File, c.Number));
             }
             _list.ItemsSource = lines;
         }

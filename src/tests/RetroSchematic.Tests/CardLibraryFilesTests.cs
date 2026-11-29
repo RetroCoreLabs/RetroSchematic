@@ -63,7 +63,7 @@ namespace RetroSchematic.Tests
         [Test]
         public void Detect_DrawnCard_HasEverythingInTheFile()
         {
-            Netlist n = NetlistReader.ReadFile(Path.Combine(Sheets, "nord-10", "2A50-sync-modem-buffer-1050.rsc"));
+            Netlist n = NetlistReader.ReadFile(Path.Combine(Sheets, "nord-10", "1050-sync-modem-buffer.rsc"));
             CardFacts f = CardFacts.Detect(n);
             Assert.That(f.ComponentPhoto, Is.EqualTo(CardHas.InFile));
             Assert.That(f.SolderPhoto, Is.EqualTo(CardHas.InFile));

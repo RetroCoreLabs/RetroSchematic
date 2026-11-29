@@ -5,10 +5,16 @@ card file; there is no second file. A card we have not drawn yet is the same fil
 only facts. This document says where each detail comes from, how to put it in the file, and how
 to mark how sure it is.
 
-The files live in `sheets/nord-10/` and `sheets/nd-100/`, named by sheet number and card number:
-`2A18-tape-reader-interface-1018.rsc` (NORD-10: sheet number first, card number last),
-`3094-n-100-ethernet-if-ii.rsc` (ND-100: card number first). A NORD-10 card without a sheet
-number in its title block is named by card number only.
+The files live in `sheets/nord-10/` and `sheets/nd-100/`, named after the card's PCB number
+(`board.number`) and then its title: `1018-tape-reader-interface.rsc`,
+`3094-n-100-ethernet-if-ii.rsc`. The folder beside it has the same name with `-files`
+(`1018-tape-reader-interface-files/`). Owner rule 2026-11-29: the file is named after the card
+number; the sheet number is only inside the file.
+
+Two cards may have the same sheet number: 1111 and 1211 are both drawn on sheet 3A11. That is
+fine, as only one card is open at a time. Sheet numbers, chip codes and other names must be
+unique **inside one file** only; nothing across the library treats two files with one sheet
+number as one card stored twice (the bus use report knows a card by its card number).
 
 ## What a card file holds
 
@@ -113,6 +119,46 @@ retroschematic check <sheet>
 
 The tests read every file in `sheets/` against its schema and run the same check
 (`CardLibraryFilesTests`, `SheetSchemaTests`).
+
+## Checking the chip boxes
+
+The chip finder (the page analyser, `models/README.md`) has marked every chip it found on the
+stored NORD-10 pages (2026-11-29, `retroschematic premark-boxes`): 3371 boxes on the 245 pages
+of the 166 cards; on 13 pages it found no chip. Each mark is a **review box**
+in the card file (`reviewBoxes`, [FORMAT.md](FORMAT.md)), state `not-checked`. A review box names
+no part and changes nothing on the card. Nothing is learned from them yet: the finder is trained
+again only after the boxes have been checked.
+
+In the window:
+
+1. Open a card (File > Card library) and press F6 for the Original view.
+2. Tick **Check chip boxes**. The list on the right shows every box of the card, page by page:
+   number, page, the code and chip type the finder read, its score, the state, and `*` when
+   there is a comment. **Show** limits the list to one state.
+3. Click a box in the list (or on the page). The page zooms to it and draws it in the pick
+   colour; the other boxes are dashed while not checked and solid once checked.
+4. Write what is wrong in **Comment** if anything, then press:
+   - **Accept** - the box holds one chip, edge to edge;
+   - **Reject** - there is no chip in the box, or it is not one chip (two chips, a gate, a
+     resistor, a label);
+   - **Fix** - there is a chip but the box is wrong. Then drag on the page: inside the box moves
+     it, at a corner sizes it, elsewhere draws the right box. The finder's own box is kept
+     (`found`) so the two can be compared;
+   - **Not checked** - takes the verdict back.
+   The list then moves on to the next box not checked. Each verdict is one undo step.
+5. Save (Ctrl+S). The verdicts and comments are written into the card file.
+
+A verdict is allowed when the card is open read-only: it changes no part, pin or signal.
+A chip the finder missed is not in the list; write it in the comment of a box near it.
+
+From an agent: the MCP tools `list_review_boxes` (all, one page, or one state) and
+`set_review_box` (state, comment, and for a fix the box in page pixels), then `save_sheet`.
+`premark_review_boxes` (and `retroschematic premark-boxes <sheet>`) marks the pages of a card
+that have no review boxes yet; a page that has some is never marked again, so no verdict is
+replaced.
+
+The boxes are in the pixels of the stored page picture. Only chips (finder kind `chip`) are
+marked; gates, passive parts, circled pins and dots are not in the review.
 
 ## Sizes
 

@@ -22,7 +22,7 @@ namespace RetroSchematic.Desktop.Tests
     public class CardLibraryWindowTests
     {
         private static readonly string Demo = Path.Combine(TestContext.CurrentContext.TestDirectory, "sheets", "demo", "demo-gates.rsc");
-        private static readonly string Sheet2A50 = Path.Combine(TestContext.CurrentContext.TestDirectory, "sheets", "nord-10", "2A50-sync-modem-buffer-1050.rsc");
+        private static readonly string Sheet2A50 = Path.Combine(TestContext.CurrentContext.TestDirectory, "sheets", "nord-10", "1050-sync-modem-buffer.rsc");
 
         [AvaloniaTest]
         public void TheLibrary_ListsTheCardsByFamily_FromTheFiles_AndOpensOne()

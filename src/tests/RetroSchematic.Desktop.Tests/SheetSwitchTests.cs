@@ -22,7 +22,7 @@ namespace RetroSchematic.Desktop.Tests
     public class SheetSwitchTests
     {
         private static readonly string Sheet3207 = Path.Combine(TestContext.CurrentContext.TestDirectory, "sheets", "nd-100", "3207-scsi-floppy.rsc");
-        private static readonly string Sheet2A50 = Path.Combine(TestContext.CurrentContext.TestDirectory, "sheets", "nord-10", "2A50-sync-modem-buffer-1050.rsc");
+        private static readonly string Sheet2A50 = Path.Combine(TestContext.CurrentContext.TestDirectory, "sheets", "nord-10", "1050-sync-modem-buffer.rsc");
 
         [AvaloniaTest]
         public void OpeningAnotherSheet_InTheWholeCardView_LeavesNoBlockOfTheOldCard()

@@ -25,7 +25,7 @@ namespace RetroSchematic.Tests
         private static IEnumerable<TestCaseData> Sheets()
         {
             // the stored flat card, and the same card in four blocks made at run time
-            string[] names = { "2A50-sync-modem-buffer-1050.rsc", TestCards.Blocks2A50Case };
+            string[] names = { "1050-sync-modem-buffer.rsc", TestCards.Blocks2A50Case };
             for (int i = 0; i < names.Length; i++)
             {
                 string sheet = names[i] == TestCards.Blocks2A50Case ? names[i] : Path.Combine(Folder, names[i]);

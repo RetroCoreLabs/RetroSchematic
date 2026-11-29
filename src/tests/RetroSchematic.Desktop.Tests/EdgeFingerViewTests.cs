@@ -21,7 +21,7 @@ namespace RetroSchematic.Desktop.Tests
     [TestFixture]
     public class EdgeFingerViewTests
     {
-        private static readonly string Sheet2A50 = Path.Combine(TestContext.CurrentContext.TestDirectory, "sheets", "nord-10", "2A50-sync-modem-buffer-1050.rsc");
+        private static readonly string Sheet2A50 = Path.Combine(TestContext.CurrentContext.TestDirectory, "sheets", "nord-10", "1050-sync-modem-buffer.rsc");
 
         [AvaloniaTest]
         public void Fingers_HoverNamesThePin_ClickPicksTheSignal_BackIsMirrored()

@@ -1,7 +1,7 @@
 # 2A50: how the modem card raises interrupt levels 10 and 12
 
 Sheet 2A50 "SYNCHRONOUS MODEM BUFFER 1050" (NORD-10 drawings, PDF page 64), netlist
-`sheets/nord-10/2A50-sync-modem-buffer-1050.rsc`. Every wire and pin named below was read
+`sheets/nord-10/1050-sync-modem-buffer.rsc`. Every wire and pin named below was read
 again on 2026-11-23 from the scan rendered at 1200 dpi and compared with the netlist. The
 register-level reading of the whole card is in `docs/2A50-reading.md`.
 

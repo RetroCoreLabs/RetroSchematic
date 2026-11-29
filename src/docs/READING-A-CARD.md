@@ -5,7 +5,7 @@ for an LLM agent doing the work, and for the person checking it. Follow it in or
 every line; a step left out is the kind of gap that was found by hand on the first card.
 
 The worked example for every step is NORD-10 sheet 2A50, the synchronous modem buffer card
-1050: `sheets/nord-10/2A50-sync-modem-buffer-1050.rsc`, with `docs/2A50-reading.md` and
+1050: `sheets/nord-10/1050-sync-modem-buffer.rsc`, with `docs/2A50-reading.md` and
 `docs/2A50-interrupts.md`.
 
 The reading method itself (symbols, subscripts, how to prove a chip type) is in the
@@ -42,7 +42,7 @@ The reading method itself (symbols, subscripts, how to prove a chip type) is in 
 ## 2. Make the sheet file and its files
 
 - [ ] Create `sheets/<machine>/<sheet>-<card-name>-<card-number>.rsc`
-      (e.g. `sheets/nord-10/2A50-sync-modem-buffer-1050.rsc`), with the window (File > New
+      (e.g. `sheets/nord-10/1050-sync-modem-buffer.rsc`), with the window (File > New
       sheet) or the MCP tool `new_sheet`. Set `bus` to `nord-10` or `nd-100`: it picks the bus
       signal and connector catalogues.
 - [ ] Render each drawing page to PNG at 300 dpi and put it in

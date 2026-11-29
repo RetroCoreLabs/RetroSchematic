@@ -201,7 +201,7 @@ jobs:
         run: |
           set -e
           "$PKG/cli/retroschematic${{ matrix.exe }}" --version
-          "$PKG/cli/retroschematic${{ matrix.exe }}" check "$PKG/sheets/nord-10/2A50-sync-modem-buffer-1050.rsc"
+          "$PKG/cli/retroschematic${{ matrix.exe }}" check "$PKG/sheets/nord-10/1050-sync-modem-buffer.rsc"
       # The MCP server from the shared folder answers an initialize request. Its input is held
       # open by the sleep: on end of input the server stops before it replies. The sleep only
       # bounds the wait, the check is the reply itself.

@@ -294,6 +294,8 @@
                       ToolTip.Tip="Click a wire end next to a part's box, pick the pin, and it goes on the signal named here"/>
             <CheckBox x:Name="DrawBox" Content="Draw box" VerticalAlignment="Center" Click="OnDrawBox"
                       ToolTip.Tip="Edit mode: drag a box round a symbol to store it as a symbol box. A drag inside a box moves it, at a corner sizes it"/>
+            <CheckBox x:Name="ReviewToggle" Content="Check chip boxes" VerticalAlignment="Center" Click="OnReviewToggle"
+                      ToolTip.Tip="Show the list of chip boxes the chip finder marked, one by one: accept, reject or fix each, with a comment"/>
             <TextBlock x:Name="ReadStatus" Classes="fluent-text" VerticalAlignment="Center" TextWrapping="Wrap"/>
           </StackPanel>
           <StackPanel x:Name="FindBar" Orientation="Horizontal" Spacing="6" IsVisible="False">
@@ -334,6 +336,33 @@
             <Button x:Name="ConnectPinButton" Classes="fluent-button" Content="Connect" Click="OnConnectPin"/>
           </StackPanel>
         </StackPanel>
+        <!-- the chip-box review (docs/CARD-LIBRARY.md, "Checking the chip boxes"): every box the
+             chip finder marked on the original pages; picking one shows it on its page -->
+        <Border x:Name="ReviewPanel" DockPanel.Dock="Right" Classes="panel-border" Margin="6,6,0,6" Padding="8" Width="300" IsVisible="False">
+          <DockPanel>
+            <TextBlock x:Name="ReviewSummary" DockPanel.Dock="Top" Classes="fluent-text" TextWrapping="Wrap" Margin="0,0,0,4"/>
+            <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Spacing="6" Margin="0,0,0,4">
+              <TextBlock Classes="fluent-text" Text="Show" VerticalAlignment="Center"/>
+              <ComboBox x:Name="ReviewFilter" Classes="fluent-combobox" MinWidth="150" SelectionChanged="OnReviewFilter"/>
+            </StackPanel>
+            <StackPanel DockPanel.Dock="Bottom" Spacing="4" Margin="0,4,0,0">
+              <TextBlock x:Name="ReviewPicked" Classes="fluent-text" TextWrapping="Wrap"/>
+              <TextBlock Classes="fluent-text" Text="Comment (what is wrong)"/>
+              <TextBox x:Name="ReviewComment" AcceptsReturn="True" TextWrapping="Wrap" MinHeight="48"/>
+              <WrapPanel>
+                <Button x:Name="ReviewAccept" Classes="fluent-button" Content="Accept" Click="OnReviewAccept" Margin="0,0,4,4"
+                        ToolTip.Tip="The box holds one chip, edge to edge"/>
+                <Button x:Name="ReviewReject" Classes="fluent-button" Content="Reject" Click="OnReviewReject" Margin="0,0,4,4"
+                        ToolTip.Tip="There is no chip in the box, or not one chip"/>
+                <Button x:Name="ReviewFix" Classes="fluent-button" Content="Fix" Click="OnReviewFix" Margin="0,0,4,4"
+                        ToolTip.Tip="There is a chip but the box is wrong: then drag on the page. Inside the box moves it, at a corner sizes it, elsewhere draws a new one"/>
+                <Button x:Name="ReviewReset" Classes="fluent-button" Content="Not checked" Click="OnReviewReset" Margin="0,0,4,4"
+                        ToolTip.Tip="Take the verdict back"/>
+              </WrapPanel>
+            </StackPanel>
+            <ListBox x:Name="ReviewList" SelectionChanged="OnReviewPicked"/>
+          </DockPanel>
+        </Border>
         <Border Classes="panel-border" Margin="0,6" ClipToBounds="True">
           <!-- the drawing area; the window link's picture topic draws this (MainWindow.Link.cs) -->
           <Grid x:Name="DrawingArea">

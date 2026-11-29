@@ -50,7 +50,7 @@ namespace RetroSchematic.Mcp
                 shown++;
                 string title = c.BoardTitle != null && c.BoardTitle != c.Title ? c.Title + " (" + c.BoardTitle + ")" : c.Title;
                 CardFacts f = c.Facts;
-                sb.Append(CultureInfo.InvariantCulture, $"{c.Family} {c.Id}: {title}; {c.Pages} page(s), {c.Parts} parts; front photo {CardLibrary.Mark(f.ComponentPhoto)}, back photo {CardLibrary.Mark(f.SolderPhoto)}, original pages {CardLibrary.Mark(f.OriginalPages)}, our drawing {(f.OurDrawing ? "yes" : "no")}, I/O {(f.IoDescribed ? "yes" : "no")}; {c.File}\n");
+                sb.Append(CultureInfo.InvariantCulture, $"{c.Family} {c.Id}: card {c.Number}, {title}; {c.Pages} page(s), {c.Parts} parts; front photo {CardLibrary.Mark(f.ComponentPhoto)}, back photo {CardLibrary.Mark(f.SolderPhoto)}, original pages {CardLibrary.Mark(f.OriginalPages)}, our drawing {(f.OurDrawing ? "yes" : "no")}, I/O {(f.IoDescribed ? "yes" : "no")}; {c.File}\n");
             }
             sb.Insert(0, folder + ": " + shown.ToString(CultureInfo.InvariantCulture) + " card file(s)" + (string.IsNullOrWhiteSpace(family) ? "" : " in " + family) + ".\n");
             for (int i = 0; i < problems.Count; i++)
@@ -101,7 +101,7 @@ namespace RetroSchematic.Mcp
         /// </returns>
         [McpServerTool(Name = "bus_use"), Description("Every backplane signal of every card (ND-100 plugs, NORD-10 edge fingers) as File > Bus use shows it: card, signal, backplane pins, the bus catalogue's name, D when a chip drives it and R when one reads it, then each chip pin on it down through the blocks (path, part, type, * when the pins come from another file of the 74 family, pin, pin name, what it does). The open sheet counts as it is in memory. Filter by signal (part of the name, any case), card (sheet number) and bus (nd-100 or nord-10).")]
         public string BusUseOf([Description("Part of a signal name, e.g. IOXE; empty for all")] string? signal = null,
-            [Description("Card sheet number, e.g. 2A50; empty for all")] string? card = null,
+            [Description("Card sheet number (2A50) or card number (1050); empty for all")] string? card = null,
             [Description("nd-100, nord-10, or empty for both")] string? bus = null)
         {
             List<BusSignalUse> shown = BusUseFiltered(signal, card, bus, out string status);
@@ -141,7 +141,7 @@ namespace RetroSchematic.Mcp
         [McpServerTool(Name = "bus_use_report"), Description("The bus use report as Markdown, the same as the Bus use window's 'Save report': a table per signal of every card's chips on it. With a path it is written to that file (only the report file is written); without, the Markdown is returned. Same filters as bus_use.")]
         public string BusUseReport([Description("Full path of the .md file to write; empty to return the text")] string? path = null,
             [Description("Part of a signal name; empty for all")] string? signal = null,
-            [Description("Card sheet number; empty for all")] string? card = null,
+            [Description("Card sheet number or card number; empty for all")] string? card = null,
             [Description("nd-100, nord-10, or empty for both")] string? bus = null)
         {
             string md = BusUse.ToMarkdown(BusUseFiltered(signal, card, bus, out _));
@@ -241,7 +241,10 @@ namespace RetroSchematic.Mcp
                 BusSignalUse u = all[i];
                 if (only != null && u.Bus != only)
                     continue;
-                if (!string.IsNullOrWhiteSpace(card) && !string.Equals(u.Card, card.Trim(), StringComparison.OrdinalIgnoreCase))
+                // a card is asked for by its sheet number or its card number (two cards may share
+                // a sheet number: 1111 and 1211 are both 3A11)
+                if (!string.IsNullOrWhiteSpace(card) && !string.Equals(u.Card, card.Trim(), StringComparison.OrdinalIgnoreCase)
+                    && !string.Equals(u.CardNumber, card.Trim(), StringComparison.OrdinalIgnoreCase))
                     continue;
                 if (!string.IsNullOrWhiteSpace(signal) && !u.Signal.Contains(signal.Trim(), StringComparison.OrdinalIgnoreCase)
                     && (u.CatalogueName == null || !u.CatalogueName.Contains(signal.Trim(), StringComparison.OrdinalIgnoreCase)))

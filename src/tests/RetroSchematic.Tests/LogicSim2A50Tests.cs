@@ -42,7 +42,7 @@ namespace RetroSchematic.Tests
     public class LogicSim2A50Tests
     {
         private static readonly string CatalogFolder = Path.Combine(TestContext.CurrentContext.TestDirectory, "catalog");
-        private static readonly string Sheet2A50 = Path.Combine(TestContext.CurrentContext.TestDirectory, "sheets", "nord-10", "2A50-sync-modem-buffer-1050.rsc");
+        private static readonly string Sheet2A50 = Path.Combine(TestContext.CurrentContext.TestDirectory, "sheets", "nord-10", "1050-sync-modem-buffer.rsc");
 
         // backplane pins of BA0-9 and BD0-15 on this card (the sheet's own nets)
         private static readonly int[] BaPins = { 32, 33, 34, 36, 37, 38, 40, 41, 42, 44 };

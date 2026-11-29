@@ -25,10 +25,10 @@ namespace RetroSchematic.Tests
     public class RecognitionTests
     {
         private static readonly string PagePng = Path.Combine(TestContext.CurrentContext.TestDirectory,
-            "sheets", "nord-10", "2A50-files", "sources", "2A50-sync-modem-buffer-1050-p64.png");
+            "sheets", "nord-10", "1050-sync-modem-buffer-files", "sources", "2A50-sync-modem-buffer-1050-p64.png");
 
         private static readonly string Sheet2A50 = Path.Combine(TestContext.CurrentContext.TestDirectory,
-            "sheets", "nord-10", "2A50-sync-modem-buffer-1050.rsc");
+            "sheets", "nord-10", "1050-sync-modem-buffer.rsc");
 
         private static PageAnalyser? analyser;
         private static GreyImage? page;

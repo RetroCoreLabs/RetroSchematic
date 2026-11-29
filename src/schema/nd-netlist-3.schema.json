@@ -1291,6 +1291,99 @@
         }
       },
       "description": "The card's I/O description: IOX addresses, registers, bits, levels, ident, DMA; every fact with its source and proven/inferred/unknown/emulator-only; conflicts kept as conflicts."
+    },
+    "reviewBoxes": {
+      "type": "array",
+      "description": "Boxes the chip finder marked on the original pages, each with what a person said about it (docs/CARD-LIBRARY.md, 'Checking the chip boxes'). They name no part and never change what is connected.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "source",
+          "x",
+          "y",
+          "width",
+          "height",
+          "kind",
+          "score",
+          "state"
+        ],
+        "properties": {
+          "source": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "x": {
+            "type": "number"
+          },
+          "y": {
+            "type": "number"
+          },
+          "width": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "height": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "kind": {
+            "type": "string",
+            "minLength": 1
+          },
+          "code": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          },
+          "score": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "finder": {
+            "type": "string"
+          },
+          "state": {
+            "enum": [
+              "not-checked",
+              "accepted",
+              "rejected",
+              "fixed"
+            ]
+          },
+          "comment": {
+            "type": "string"
+          },
+          "found": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "x",
+              "y",
+              "width",
+              "height"
+            ],
+            "properties": {
+              "x": {
+                "type": "number"
+              },
+              "y": {
+                "type": "number"
+              },
+              "width": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "height": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              }
+            }
+          }
+        }
+      }
     }
   },
   "$defs": {

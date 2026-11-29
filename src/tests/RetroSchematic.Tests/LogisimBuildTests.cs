@@ -33,7 +33,7 @@ namespace RetroSchematic.Tests
 
         public static IEnumerable<string> Sheets()
         {
-            yield return "nord-10/2A50-sync-modem-buffer-1050.rsc";
+            yield return "nord-10/1050-sync-modem-buffer.rsc";
             yield return "nd-100/3207-scsi-floppy.rsc";
         }
 
@@ -72,7 +72,7 @@ namespace RetroSchematic.Tests
         [Test]
         public void TwoA50_The74174IsBuilt_TheUartAndTheOneShotAreNot()
         {
-            ExportDesign design = ExportDesign.Build(NetlistReader.ReadFile(Path.Combine(TestContext.CurrentContext.TestDirectory, "sheets", "nord-10", "2A50-sync-modem-buffer-1050.rsc")), new ChipCatalog(CatalogFolder));
+            ExportDesign design = ExportDesign.Build(NetlistReader.ReadFile(Path.Combine(TestContext.CurrentContext.TestDirectory, "sheets", "nord-10", "1050-sync-modem-buffer.rsc")), new ChipCatalog(CatalogFolder));
             LogisimResult r = LogisimExport.Write(design);
             string built = string.Join("\n", r.Built);
             string notes = string.Join("\n", r.Notes);

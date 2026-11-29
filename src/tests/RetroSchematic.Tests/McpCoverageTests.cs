@@ -21,7 +21,7 @@ namespace RetroSchematic.Tests
     [TestFixture]
     public class McpCoverageTests
     {
-        private static readonly string Sheet2A50 = Path.Combine(TestContext.CurrentContext.TestDirectory, "sheets", "nord-10", "2A50-sync-modem-buffer-1050.rsc");
+        private static readonly string Sheet2A50 = Path.Combine(TestContext.CurrentContext.TestDirectory, "sheets", "nord-10", "1050-sync-modem-buffer.rsc");
         private string _out = "";
 
         [SetUp]
@@ -92,7 +92,10 @@ namespace RetroSchematic.Tests
             // no sheet open: the library tools still work
             string cards = t.ListCards();
             Assert.That(cards, Does.Contain("ND-100 3207: "));
-            Assert.That(cards, Does.Contain("NORD-10 2A50: "));
+            Assert.That(cards, Does.Contain("NORD-10 2A50: card 1050, "));
+            // two cards on one sheet number are listed as two cards, each by its card number
+            Assert.That(cards, Does.Contain("NORD-10 3A11: card 1111, "));
+            Assert.That(cards, Does.Contain("NORD-10 3A11: card 1211, "));
             Assert.That(t.ListCards("ND-100"), Does.Not.Contain("2A50"));
             Assert.That(t.ListFamilies(), Does.Contain("ND-100: 31 card file(s)"), "the card library of 2026-11-29: 31 ND-100 cards, 166 NORD-10 cards");
             Assert.That(t.ListFamilies(), Does.Contain("NORD-10: 166 card file(s)"));

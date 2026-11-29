@@ -113,6 +113,7 @@ namespace RetroSchematic.Desktop
             if (view == ViewOriginal)
                 Avalonia.Threading.Dispatcher.UIThread.Post(OriginalView.Fit, Avalonia.Threading.DispatcherPriority.Loaded);
             ReadBar.IsVisible = _session != null && view == ViewOriginal;
+            ShowReviewPanel();
             FillPhotoPicker();
             TbViewDrawing.IsChecked = view == ViewDrawing;
             TbViewCard.IsChecked = view == ViewCard;

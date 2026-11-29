@@ -46,6 +46,26 @@ namespace RetroSchematic.Tests
         }
 
         [Test]
+        public void TheBoardSize_Is367By280_AndEveryNd100CardFileAgrees()
+        {
+            // owner rule 2026-11-29: all ND-100 cards are one size. 75 of the 77 ND-100 boards
+            // in the ND PCB catalogue are 367 x 280 mm; 3401 and 3402 are the outliers (B39)
+            BoardTemplate t = Nd100();
+            Assert.That((t.Size.WidthMm, t.Size.HeightMm), Is.EqualTo((367.0, 280.0)));
+            string[] files = Directory.GetFiles(Path.Combine(TestContext.CurrentContext.TestDirectory, "sheets", "nd-100"), "*.rsc");
+            int withSize = 0;
+            for (int i = 0; i < files.Length; i++)
+            {
+                BoardSize? s = NetlistReader.ReadFile(files[i]).Board?.Specifications?.Size;
+                if (s == null)
+                    continue;
+                withSize++;
+                Assert.That((s.WidthMm, s.HeightMm), Is.EqualTo((t.Size.WidthMm, t.Size.HeightMm)), files[i]);
+            }
+            Assert.That(withSize, Is.EqualTo(29), "3004 and 3107 have no size in the catalogue");
+        }
+
+        [Test]
         public void NumberOne_IsAtThePlugCEnd_CountingAwayFromIt()
         {
             BoardTemplate t = Nd100();

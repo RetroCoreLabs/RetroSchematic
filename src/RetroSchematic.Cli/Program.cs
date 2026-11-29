@@ -7,6 +7,7 @@
 using System;
 using System.IO;
 using RetroSchematic.Model;
+using RetroSchematic.Recognition;
 using RetroSchematic.Render;
 
 namespace RetroSchematic.Cli
@@ -27,6 +28,8 @@ namespace RetroSchematic.Cli
             "    --links: the photos are written as web links in the card section instead (a card without our drawing)\n" +
             "retroschematic card <sheet> <facts.json>                 write the card library facts (a JSON object with card and io\n" +
             "    sections, docs/CARD-LIBRARY.md) into the sheet and save it\n" +
+            "retroschematic premark-boxes <sheet>                     run the chip finder on every original page that has no\n" +
+            "    review boxes yet and store its chip boxes as not checked (docs/CARD-LIBRARY.md, \"Checking the chip boxes\")\n" +
             "retroschematic render <sheet.rsc> <out.svg> [nd|modern] [--theme <name>] [--no-buses] [--names slash|tilde|subscript]\n" +
             "    [--page <id>|all] [--split] [--as-original]\n" +
             "    draw it as SVG (default: nd symbols, the Light theme, buses drawn, /NAME for active low; a card with\n" +
@@ -161,6 +164,9 @@ namespace RetroSchematic.Cli
                         Console.WriteLine($"Wrote {args[1]}");
                         return 0;
                     }
+
+                    case "premark-boxes":
+                        return PremarkBoxes(args[1], netlist);
 
                     case "pack":
                     {
@@ -446,6 +452,57 @@ namespace RetroSchematic.Cli
             for (int i = 0; i < result.Failures.Count; i++)
                 Console.Error.WriteLine(result.Failures[i]);
             return result.Failures.Count == 0 ? 0 : 1;
+        }
+
+        // runs the chip finder on every original page of a card that has no review boxes yet,
+        // stores the chip boxes as not checked and saves the card (docs/CARD-LIBRARY.md,
+        // "Checking the chip boxes"); 0 when it worked, 1 when a page could not be read
+        private static int PremarkBoxes(string path, Netlist netlist)
+        {
+            string? cat = ChipCatalog.FindForSheet(path);
+            ChipCatalog? catalog = cat == null ? null : new ChipCatalog(cat);
+            System.Collections.Generic.HashSet<string> ids = new(StringComparer.Ordinal);
+            if (catalog != null)
+                ids.UnionWith(catalog.Types());
+            CodeRange range = BoardTemplate.CodeRangeOf(cat, netlist)
+                ?? PageAnalyser.RangeOf(netlist.Sheet.Bus == MachineBus.Nd100 ? BoardGrid.Nd100 : BoardGrid.Nord10);
+            SheetEditor e = new(netlist, catalog) { Files = SheetAttachments.Load(path), ReadOnly = false };
+            int sources = netlist.Sources?.Count ?? 0;
+            int added = 0;
+            DateTimeOffset made = DateTimeOffset.Now;
+            using PageAnalyser analyser = new(PageAnalyser.DefaultModelsDir);
+            for (int s = 1; s <= sources; s++)
+            {
+                if (e.HasReviewBoxes(s))
+                {
+                    Console.WriteLine($"{path}: source {s} already has review boxes; kept.");
+                    continue;
+                }
+                byte[] picture;
+                try
+                {
+                    // review boxes hold picture pixels only; a PDF page has no fixed pixels
+                    picture = e.SourcePicture(s, 300, out int? dpi);
+                    if (dpi != null)
+                    {
+                        Console.Error.WriteLine($"{path}: source {s} is a PDF page; left out (review boxes hold picture pixels only).");
+                        continue;
+                    }
+                }
+                catch (SheetEditException ex)
+                {
+                    Console.Error.WriteLine($"{path}: source {s}: {ex.Message}");
+                    return 1;
+                }
+                System.Collections.Generic.List<ReviewBox> boxes = BoxPremark.Run(analyser, picture, range, ids, s, made);
+                if (boxes.Count > 0)
+                    e.AddReviewBoxes(s, boxes);
+                added += boxes.Count;
+                Console.WriteLine($"{path}: source {s}: {boxes.Count} chip box(es)");
+            }
+            e.Save(path);
+            Console.WriteLine($"Wrote {path}: {added} chip box(es) added; {ReviewBoxes.Summary(e.Root)}");
+            return 0;
         }
 
         private static int Export(string[] args, Netlist netlist)

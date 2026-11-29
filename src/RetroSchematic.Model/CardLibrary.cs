@@ -26,6 +26,13 @@ namespace RetroSchematic.Model
         public string Id { get; init; } = "";
 
         /// <summary>
+        /// The card number the card is known by: <c>board.number</c> ("1050", "3207"), else the
+        /// sheet number. Unique in the library, where two cards may share a sheet number (1111
+        /// and 1211 are both 3A11; owner rule 2026-11-29).
+        /// </summary>
+        public string Number { get; init; } = "";
+
+        /// <summary>
         /// The sheet title from the title block.
         /// </summary>
         public string Title { get; init; } = "";
@@ -125,6 +132,7 @@ namespace RetroSchematic.Model
                 {
                     File = f,
                     Id = n.Sheet.Id,
+                    Number = BusUse.CardKey(n),
                     Title = n.Sheet.Title ?? "",
                     BoardTitle = n.Board?.Title,
                     Family = string.IsNullOrWhiteSpace(n.Sheet.Machine) || string.Equals(n.Sheet.Machine, "none", StringComparison.OrdinalIgnoreCase)
@@ -176,6 +184,8 @@ namespace RetroSchematic.Model
             int c = string.Compare(a.Family, b.Family, StringComparison.OrdinalIgnoreCase);
             if (c == 0)
                 c = string.Compare(a.Id, b.Id, StringComparison.OrdinalIgnoreCase);
+            if (c == 0)
+                c = string.Compare(a.Number, b.Number, StringComparison.OrdinalIgnoreCase);
             if (c == 0)
                 c = string.Compare(a.File, b.File, StringComparison.OrdinalIgnoreCase);
             return c;

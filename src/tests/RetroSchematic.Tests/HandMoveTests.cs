@@ -20,7 +20,7 @@ namespace RetroSchematic.Tests
     [TestFixture]
     public class HandMoveTests
     {
-        private static readonly string Sheet2A50 = Path.Combine(TestContext.CurrentContext.TestDirectory, "sheets", "nord-10", "2A50-sync-modem-buffer-1050.rsc");
+        private static readonly string Sheet2A50 = Path.Combine(TestContext.CurrentContext.TestDirectory, "sheets", "nord-10", "1050-sync-modem-buffer.rsc");
         private const double U = SheetLayout.UnitsPerMm;
         private string _scratch = "";
 

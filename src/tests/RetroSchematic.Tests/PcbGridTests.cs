@@ -22,7 +22,7 @@ namespace RetroSchematic.Tests
     public class PcbGridTests
     {
         private static readonly string Catalog = Path.Combine(TestContext.CurrentContext.TestDirectory, "catalog");
-        private static readonly string Sheet2A50 = Path.Combine(TestContext.CurrentContext.TestDirectory, "sheets", "nord-10", "2A50-sync-modem-buffer-1050.rsc");
+        private static readonly string Sheet2A50 = Path.Combine(TestContext.CurrentContext.TestDirectory, "sheets", "nord-10", "1050-sync-modem-buffer.rsc");
 
         private static BoardTemplate Nord10() => BoardTemplate.Find(Catalog, "nord10-card")!;
 

@@ -331,14 +331,29 @@ namespace RetroSchematic.Desktop
             _readingWired = true;
             OriginalView.PictureClicked += p =>
             {
-                if (WireAssist.IsChecked == true)
+                if (ReviewOn)
+                    ClickReviewBox(p.X, p.Y);
+                else if (WireAssist.IsChecked == true)
                     PickWireEnd(p.X, p.Y);
                 else if (!ClickFind(p.X, p.Y))
                     ClickSymbolBox(p.X, p.Y);
             };
-            OriginalView.EditStart = StartBoxDrag;
-            OriginalView.EditMove = MoveBoxDrag;
-            OriginalView.EditEnd = EndBoxDrag;
+            // the chip-box review's fix drag comes first; it takes the drag only while Fix is armed
+            OriginalView.EditStart = (p, shift) => StartReviewDrag(p) || StartBoxDrag(p, shift);
+            OriginalView.EditMove = p =>
+            {
+                if (_reviewDragMode.Length > 0)
+                    MoveReviewDrag(p);
+                else
+                    MoveBoxDrag(p);
+            };
+            OriginalView.EditEnd = () =>
+            {
+                if (_reviewDragMode.Length > 0)
+                    EndReviewDrag();
+                else
+                    EndBoxDrag();
+            };
         }
 
         // a click on the picture: the smallest open find under it; false when there is none
@@ -471,7 +486,9 @@ namespace RetroSchematic.Desktop
                     });
                 }
             }
-            OriginalView.Finds = marks;
+            // the chip-box review draws its own boxes in place of the analyser's finds
+            OriginalView.Finds = ReviewOn ? ReviewMarks(source) : marks;
+            ShowReviewPanel();
             OriginalView.InvalidateVisual();
         }
 

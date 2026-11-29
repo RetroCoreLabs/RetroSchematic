@@ -271,6 +271,13 @@ namespace RetroSchematic.Model
         /// <see cref="IoSection"/>.
         /// </summary>
         public IoSection? Io { get; set; }
+
+        /// <summary>
+        /// The boxes the chip finder marked on the original pages, each with what a person said
+        /// about it (not checked, accepted, rejected, fixed, and a comment), or null. See
+        /// <see cref="ReviewBox"/> and docs/CARD-LIBRARY.md.
+        /// </summary>
+        public List<ReviewBox>? ReviewBoxes { get; set; }
     }
 
     /// <summary>

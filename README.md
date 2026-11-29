@@ -204,10 +204,10 @@ the programs find `catalog/` and `models/` beside themselves.
 ### 3. Open the 2A50 sample
 
 Start `RetroSchematic` (double-click `RetroSchematic.exe` on Windows), then File > Open sheet...
-and pick `sheets/nord-10/2A50-sync-modem-buffer-1050.rsc`. The scanned drawing page and the board
-photos are in the folder `2A50-files` beside it (F5-F8 switch between them). File > Open the demo sheet opens
+and pick `sheets/nord-10/1050-sync-modem-buffer.rsc`. The scanned drawing page and the board
+photos are in the folder `1050-sync-modem-buffer-files` beside it (F5-F8 switch between them). File > Open the demo sheet opens
 the small demo. A sheet can also be given on the command line:
-`RetroSchematic.exe sheets\nord-10\2A50-sync-modem-buffer-1050.rsc`. (The window program from a
+`RetroSchematic.exe sheets\nord-10\1050-sync-modem-buffer.rsc`. (The window program from a
 download has not been started by us yet on any system; the command-line tool and the MCP
 server have, on Windows and Linux.)
 
@@ -240,8 +240,8 @@ From the unpacked folder (Windows shown; on Linux and macOS use `./cli/retrosche
 
 ```powershell
 .\cli\retroschematic.exe --version
-.\cli\retroschematic.exe check sheets\nord-10\2A50-sync-modem-buffer-1050.rsc
-.\cli\retroschematic.exe render sheets\nord-10\2A50-sync-modem-buffer-1050.rsc 2A50.svg nd
+.\cli\retroschematic.exe check sheets\nord-10\1050-sync-modem-buffer.rsc
+.\cli\retroschematic.exe render sheets\nord-10\1050-sync-modem-buffer.rsc 2A50.svg nd
 ```
 
 `retroschematic` with no arguments lists every command.
@@ -287,14 +287,14 @@ use `src/catalog`, `src/models` and `src/sheets` directly. A release is made by 
 ```powershell
 # from the src folder
 dotnet test RetroSchematic.slnx -nodeReuse:false
-dotnet run --project RetroSchematic.Cli -- check sheets\nord-10\2A50-sync-modem-buffer-1050.rsc
-dotnet run --project RetroSchematic.Cli -- render sheets\nord-10\2A50-sync-modem-buffer-1050.rsc 2A50.svg nd
+dotnet run --project RetroSchematic.Cli -- check sheets\nord-10\1050-sync-modem-buffer.rsc
+dotnet run --project RetroSchematic.Cli -- render sheets\nord-10\1050-sync-modem-buffer.rsc 2A50.svg nd
 dotnet run --project RetroSchematic.Cli -- export sheets
 ord-10A50-sync-modem-buffer-1050.rsc --kicad 2A50.net
 dotnet run --project RetroSchematic.Cli -- export sheets
 ord-10A50-sync-modem-buffer-1050.rsc --logisim 2A50.circ
-dotnet run --project RetroSchematic.Cli -- export sheets\nord-10\2A50-sync-modem-buffer-1050.rsc --verilog 2A50.v
-dotnet run --project RetroSchematic.Desktop -- sheets\nord-10\2A50-sync-modem-buffer-1050.rsc
+dotnet run --project RetroSchematic.Cli -- export sheets\nord-10\1050-sync-modem-buffer.rsc --verilog 2A50.v
+dotnet run --project RetroSchematic.Desktop -- sheets\nord-10\1050-sync-modem-buffer.rsc
 ```
 
 Use `modern` instead of `nd` for modern gate symbols. `export --kicad` writes `2A50.net` and
