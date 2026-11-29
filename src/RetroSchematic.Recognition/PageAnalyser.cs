@@ -28,6 +28,11 @@ public sealed class PageAnalyser : IDisposable
     /// </summary>
     public const double TargetLetterSize = 20.0;
 
+    /// <summary>
+    /// The detector threshold a new analyser starts with (<see cref="Threshold"/>).
+    /// </summary>
+    public const double DefaultThreshold = 0.3;
+
     private const double CodeFloor = -2.995732273553991; // log(0.05): weaker code readings are dropped
     private const int Bar = 60;                           // long-line bar length, classic.py L
 
@@ -58,7 +63,7 @@ public sealed class PageAnalyser : IDisposable
     /// <summary>
     /// Gets or sets the lowest detector heat kept (prototype: 0.3).
     /// </summary>
-    public double Threshold { get; set; } = 0.3;
+    public double Threshold { get; set; } = DefaultThreshold;
 
     /// <summary>
     /// Gets or sets a value indicating whether the page is turned upright first (prototype <c>rotate.py</c>).

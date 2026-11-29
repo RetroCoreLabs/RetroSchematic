@@ -62,20 +62,17 @@ Steps, smallest useful first:
 Phase 1 is built: the models (`models/`), the page analyser (`RetroSchematic.Recognition`, a port
 of the offline prototype that gives the same 19 chips, 74 gates and 81 codes on the 2A50 page),
 symbol boxes in the format (version 3), the Original view's Analyse page / accept / wire assist,
-and the MCP tools. Left:
+boxes drawn, moved and sized by hand, circles tied to their connector pin and diamonds to their
+signal, the analysis kept in the sheet's files (FORMAT.md, "Kept page analyses"), and the MCP
+tools. Left:
 
-- A symbol box is drawn by the tool or accepted only; the window cannot draw a box by hand or
-  move one yet (the MCP tool `set_symbol_box` can). Clicking an accepted box does not pick its
-  part.
-- Circles, diamonds and dots can be accepted as boxes, but a circled pin is not tied to its
-  connector pin (`text`) and a diamond is not tied to its signal from the window.
 - The prototype's rule-based boxes (`classic.py`) and its wire tracing are not ported; the
   analyser is the detector path only.
 - A page needing a turn or a scale change is read the prototype's way, but no such page is in
   the repository, so those paths have no test against the prototype. A grown page uses bilinear
   filtering where the prototype used cubic.
-- The analysis runs once per click and is not kept in the file; reopening the sheet needs a new
-  run.
+- A kept analysis of a source page that was removed from the card stays in the file (never
+  used); a way to drop such runs is not built.
 - Training: once 10-20 cards have accepted boxes, retrain the detector on them and measure it on
   a card it has never seen before trusting it.
 

@@ -48,7 +48,17 @@ namespace RetroSchematic.Model
         /// </summary>
         public const int PackDpi = 300;
 
+        /// <summary>
+        /// The folder name kept page analyses live under: a zip entry folder in a .rsx, and a
+        /// folder inside "SHEETNAME-files" beside a .rsc (docs/FORMAT.md, "Kept page analyses").
+        /// </summary>
+        public const string AnalysisFolder = "analysis/";
+
         private readonly Dictionary<string, byte[]> _held = new(StringComparer.Ordinal);
+
+        // the kept page analyses, by name ("analysis/HASH.json"); no link in the sheet names them,
+        // so they are kept apart from the linked files and are always written with the sheet
+        private readonly Dictionary<string, byte[]> _analyses = new(StringComparer.Ordinal);
 
         /// <summary>
         /// The folder of the sheet file, which relative links start from; null for a sheet not
@@ -60,6 +70,11 @@ namespace RetroSchematic.Model
         /// The names held in memory (the entries of a .rsx and every imported file).
         /// </summary>
         public IReadOnlyCollection<string> HeldNames => _held.Keys;
+
+        /// <summary>
+        /// The names of the kept page analyses (<c>analysis/HASH.json</c>).
+        /// </summary>
+        public IReadOnlyCollection<string> AnalysisNames => _analyses.Keys;
 
         /// <summary>
         /// The store for a sheet file: the zip entries of a .rsx are read into memory, the links
@@ -76,7 +91,17 @@ namespace RetroSchematic.Model
             SheetAttachments a = new() { Folder = Path.GetDirectoryName(Path.GetFullPath(sheetPath)) };
             byte[] bytes = File.ReadAllBytes(sheetPath);
             if (!SheetFile.IsZip(bytes))
+            {
+                // a .rsc keeps its analyses in SHEETNAME-files/analysis/ beside it
+                string dir = Path.Combine(a.Folder!, SideFolder(sheetPath), "analysis");
+                if (Directory.Exists(dir))
+                {
+                    string[] kept = Directory.GetFiles(dir, "*.json");
+                    for (int i = 0; i < kept.Length; i++)
+                        a._analyses[AnalysisFolder + Path.GetFileName(kept[i])] = File.ReadAllBytes(kept[i]);
+                }
                 return a;
+            }
             using MemoryStream ms = new(bytes, writable: false);
             using ZipArchive zip = new(ms, ZipArchiveMode.Read);
             for (int i = 0; i < zip.Entries.Count; i++)
@@ -87,7 +112,10 @@ namespace RetroSchematic.Model
                 using Stream s = e.Open();
                 using MemoryStream copy = new();
                 s.CopyTo(copy);
-                a._held[e.FullName] = copy.ToArray();
+                if (e.FullName.StartsWith(AnalysisFolder, StringComparison.Ordinal))
+                    a._analyses[e.FullName] = copy.ToArray();
+                else
+                    a._held[e.FullName] = copy.ToArray();
             }
             return a;
         }
@@ -102,6 +130,44 @@ namespace RetroSchematic.Model
         /// The file's bytes.
         /// </param>
         public void Put(string name, byte[] bytes) => _held[name] = bytes;
+
+        /// <summary>
+        /// Keeps a page analysis file (replacing one of that name); it is written with the sheet.
+        /// </summary>
+        /// <param name="name">
+        /// The name, starting with <see cref="AnalysisFolder"/>.
+        /// </param>
+        /// <param name="bytes">
+        /// The JSON file's bytes.
+        /// </param>
+        /// <exception cref="ArgumentException">
+        /// The name is not in the analysis folder, or names a sub-folder.
+        /// </exception>
+        public void PutAnalysis(string name, byte[] bytes)
+        {
+            if (!name.StartsWith(AnalysisFolder, StringComparison.Ordinal) || name.IndexOf('/', AnalysisFolder.Length) >= 0 || name.IndexOf('\\') >= 0)
+                throw new ArgumentException("A kept analysis is named " + AnalysisFolder + "NAME.json.", nameof(name));
+            _analyses[name] = bytes;
+        }
+
+        /// <summary>
+        /// The bytes of a kept page analysis, or null.
+        /// </summary>
+        /// <param name="name">
+        /// The name.
+        /// </param>
+        /// <returns>
+        /// The bytes, or null.
+        /// </returns>
+        public byte[]? ReadAnalysis(string name) => _analyses.TryGetValue(name, out byte[]? b) ? b : null;
+
+        /// <summary>
+        /// Removes a kept page analysis; the next save no longer writes it.
+        /// </summary>
+        /// <param name="name">
+        /// The name.
+        /// </param>
+        public void RemoveAnalysis(string name) => _analyses.Remove(name);
 
         /// <summary>
         /// True when the store holds the bytes itself (not just a link to disk).
@@ -232,6 +298,9 @@ namespace RetroSchematic.Model
                 {
                     WriteEntry(zip, SheetFile.ZipEntryName, new UTF8Encoding(false).GetBytes(json), CompressionLevel.Optimal);
                     // a dictionary has no index, so foreach walks it
+                    foreach (KeyValuePair<string, byte[]> e in _analyses)
+                        WriteEntry(zip, e.Key, e.Value, CompressionLevel.Optimal);
+                    // a dictionary has no index, so foreach walks it
                     foreach (KeyValuePair<string, byte[]> e in entries)
                     {
                         // pictures are compressed already; deflating them again gains nothing
@@ -247,7 +316,7 @@ namespace RetroSchematic.Model
             }
 
             // plain text: links, relative to the new folder
-            string sideFolder = Path.GetFileNameWithoutExtension(path) + "-files";
+            string sideFolder = SideFolder(path);
             // the held file each side-folder link was written from, so two held files with one
             // file name never land on the same link
             Dictionary<string, string> written = new(StringComparer.Ordinal);
@@ -256,6 +325,7 @@ namespace RetroSchematic.Model
             for (int i = 0; copy.Photos != null && i < copy.Photos.Count; i++)
                 copy.Photos[i].File = Relink(copy.Photos[i].File, folder, sideFolder + "/photos/", written);
             SheetFile.WriteText(path, toJson(copy));
+            WriteAnalyses(Path.Combine(folder, sideFolder, "analysis"));
             _held.Clear();
             Folder = folder;
             return copy;
@@ -285,6 +355,30 @@ namespace RetroSchematic.Model
             if (!File.Exists(old))
                 throw new IOException("Linked file " + name + " was not found at " + old + ".");
             return Path.GetRelativePath(folder, old).Replace('\\', '/');
+        }
+
+        // the side folder of a .rsc: SHEETNAME-files
+        private static string SideFolder(string sheetPath) => Path.GetFileNameWithoutExtension(sheetPath) + "-files";
+
+        // the kept analyses of a .rsc: written into dir, and a .json there that is no longer kept
+        // (a page run again, or removed) is deleted, so reopening never brings back an old run
+        private void WriteAnalyses(string dir)
+        {
+            if (Directory.Exists(dir))
+            {
+                string[] old = Directory.GetFiles(dir, "*.json");
+                for (int i = 0; i < old.Length; i++)
+                {
+                    if (!_analyses.ContainsKey(AnalysisFolder + Path.GetFileName(old[i])))
+                        File.Delete(old[i]);
+                }
+            }
+            if (_analyses.Count == 0)
+                return;
+            Directory.CreateDirectory(dir);
+            // a dictionary has no index, so foreach walks it
+            foreach (KeyValuePair<string, byte[]> e in _analyses)
+                File.WriteAllBytes(Path.Combine(dir, e.Key.Substring(AnalysisFolder.Length)), e.Value);
         }
 
         private byte[] Need(string name) => Read(name) ?? throw new IOException("Linked file " + name + " was not found" + (PathOf(name) is string p ? " at " + p : "") + ".");

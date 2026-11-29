@@ -324,6 +324,9 @@ namespace RetroSchematic.Desktop
             string? problem = null;
             byte[]? bytes = PictureOf(n.Sources[index], ref problem);
             OriginalView.SetPicture(bytes, problem ?? "");
+            // a run kept in the sheet for this page is shown at once (refused when stale)
+            if (bytes != null && (_analysis == null || _analysedSource != index + 1))
+                ShowKeptAnalysis();
             ShowReading();
             // another page is another picture: show all of it, once the bars above have their
             // final size (the page tabs hide and show with the view)

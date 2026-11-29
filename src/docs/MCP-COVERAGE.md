@@ -96,7 +96,8 @@ same pins, and `ReadFrom` still says which file they come from.
 | Side panel: Parts and Signals lists | `list_parts`, `list_nets` |
 | Side panel: signal description, its source and how sure | `get_signal_info`, `set_signal_description` |
 | Side panel: bus members (add, remove, redraw, delete) | `add_bus_member`, `remove_bus_member`, `set_bus_path`, `delete_bus` |
-| Original page panel: Analyse page, accept a find | `analyse_page`, `accept_find`, `set_symbol_box` |
+| Original page panel: Analyse page (a kept run is shown when the page is opened), accept a find (with the pin a circle names, the signal a diamond names) | `analyse_page`, `accept_find` |
+| Original page panel: Draw box, move or size a box, the box bar (kind, part, gate, pin, signal) | `set_symbol_box` |
 | Original page panel: wire assist (connect a wire end to a pin) | `connect_pin_on_page` |
 | Original page panel: keep the page picked by hand | not a tool: screen only |
 

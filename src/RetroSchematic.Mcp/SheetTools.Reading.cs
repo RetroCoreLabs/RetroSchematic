@@ -46,13 +46,17 @@ namespace RetroSchematic.Mcp
         /// <param name="style">
         /// Drawing style: empty to let the page decide, else hand or cad.
         /// </param>
+        /// <param name="again">
+        /// True to run the analyser even when a kept analysis fits.
+        /// </param>
         /// <returns>
         /// One line per find.
         /// </returns>
-        [McpServerTool(Name = "analyse_page"), Description("Run the page analyser (offline symbol finder, models/README.md) on an original page: finds chips and gates with the position code and chip type read for each, passive parts, circled backplane pins (circle), net-label diamonds (offpage) and wire dots. Every find is a guess (inferred); 'sure' = the detector at least 0.6 and a code read at the symbol. Boxes are in the page's pixels (a PDF page: rendered at 300 dpi). A find that already has a symbol box says which part. Then accept_find, set_symbol_box and connect_pin_on_page. Allowed read-only (changes nothing).")]
+        [McpServerTool(Name = "analyse_page"), Description("Run the page analyser (offline symbol finder, models/README.md) on an original page: finds chips and gates with the position code and chip type read for each, passive parts, circled backplane pins (circle), net-label diamonds (offpage) and wire dots. Every find is a guess (inferred); 'sure' = the detector at least 0.6 and a code read at the symbol. Boxes are in the page's pixels (a PDF page: rendered at 300 dpi). A find that already has a symbol box says which part. The result is kept in the sheet's files (analysis/HASH.json, written on the next save_sheet) with the page picture's hash, the model files' hashes and the analyser version; the next call on the same page uses the kept one when all of these still fit (the report says so), else runs again. again=true always runs. Then accept_find, set_symbol_box and connect_pin_on_page. Allowed read-only (changes no part, pin or signal).")]
         public string AnalysePage([Description("The source page: its number in list_sources")] int source = 1,
             [Description("Board grid for position codes: empty = from the sheet's bus, or nord-10 (1-19, A-E) or nd-100 (1-29, A-H, J)")] string? board = null,
-            [Description("Drawing style: empty = the page-style rule decides, or hand or cad")] string? style = null)
+            [Description("Drawing style: empty = the page-style rule decides, or hand or cad")] string? style = null,
+            [Description("true = run the analyser even when a kept analysis fits")] bool again = false)
         {
             SheetEditor e = Open();
             byte[] picture;
@@ -71,13 +75,29 @@ namespace RetroSchematic.Mcp
                 : style == "hand" ? PageStyle.Hand
                 : style == "cad" ? PageStyle.Cad
                 : throw new McpException("style is hand, cad or empty.");
-            _analyser ??= new PageAnalyser(PageAnalyser.DefaultModelsDir);
             HashSet<string> ids = new(StringComparer.Ordinal);
             if (e.Catalog != null)
                 ids.UnionWith(e.Catalog.Types());
-            PageAnalysis a = _analyser.Analyse(GreyImage.FromEncoded(picture), grid, ids, st);
-            _analyses[source] = (a, dpi, e.Root.Sources![source - 1].File);
-            return Report(e.Root, source, a);
+            SourcePage page = e.Root.Sources![source - 1];
+            AnalysisKey key = StoredAnalysis.KeyFor(picture, dpi, grid, st, ids, PageAnalyser.DefaultModelsDir, PageAnalyser.DefaultThreshold, true);
+            string? why = null, made = null;
+            PageAnalysis? a = again ? null : StoredAnalysis.Find(e.Files, key, out why, out made);
+            string head = "";
+            if (a != null)
+            {
+                head = "Kept analysis from " + made + " used (same picture, models and analyser; again=true runs it anew)." + "\n";
+            }
+            else
+            {
+                _analyser ??= new PageAnalyser(PageAnalyser.DefaultModelsDir);
+                a = _analyser.Analyse(GreyImage.FromEncoded(picture), grid, ids, st);
+                StoredAnalysis.Keep(e.Files, key, a, page.File, page.PdfPage, DateTimeOffset.Now);
+                e.MarkAnalysisKept();
+                if (why != null)
+                    head = "The kept analysis was not used: " + why + ". Ran it again and kept the new one." + "\n";
+            }
+            _analyses[source] = (a, dpi, page.File);
+            return head + Report(e.Root, source, a);
         }
 
         /// <summary>
@@ -98,25 +118,35 @@ namespace RetroSchematic.Mcp
         /// <param name="source">
         /// The source page analysed.
         /// </param>
+        /// <param name="text">
+        /// The connector pin a circle names, or a label's text, or empty.
+        /// </param>
+        /// <param name="net">
+        /// The signal a diamond names, or empty.
+        /// </param>
         /// <returns>
         /// What was done.
         /// </returns>
-        [McpServerTool(Name = "accept_find"), Description("Accept a find of the last analyse_page of a source page (edit mode; undoable, one step). The find's box is stored as a symbol box drawn by the tool. A chip or gate is tied to a part: link_to an existing part; else the part at the code (read, or as given) when there is one - a second gate of a package goes on its next gate; else a new part of the chip type (read, or as given; it must be in the catalogue) is made there with confidence inferred, on the page read from this source. A circle, diamond or dot is stored without a part. A card without pages is converted to format version 3 first.")]
+        [McpServerTool(Name = "accept_find"), Description("Accept a find of the last analyse_page of a source page (edit mode; undoable, one step). The find's box is stored as a symbol box drawn by the tool. A chip or gate is tied to a part: link_to an existing part; else the part at the code (read, or as given) when there is one - a second gate of a package goes on its next gate; else a new part of the chip type (read, or as given; it must be in the catalogue) is made there with confidence inferred, on the page read from this source. A circle, diamond or dot is stored without a part: give text for the connector pin a circle names (P.32) and net for the signal a diamond (offpage) names (it must be on the card). A card without pages is converted to format version 3 first.")]
         public string AcceptFind([Description("The find's number from analyse_page")] int id,
             [Description("Position code to use (13D); empty = the code read")] string? code = null,
             [Description("Chip type for a new part (74157); empty = the type read")] string? type = null,
             [Description("An existing part to link the box to instead; empty for none")] string? linkTo = null,
-            [Description("The source page that was analysed")] int source = 1)
+            [Description("The source page that was analysed")] int source = 1,
+            [Description("A circle: the connector pin it names (P.32); a label: its text; empty for none")] string? text = null,
+            [Description("A diamond (offpage): the signal it names; empty for none")] string? net = null)
             => Run(e =>
             {
                 PageFind f = FindOf(e, source, id);
                 SymbolBox box = BoxOf(source, f);
+                box.Text = string.IsNullOrWhiteSpace(text) ? null : text.Trim();
+                box.Net = string.IsNullOrWhiteSpace(net) ? null : net.Trim();
                 string? part = e.AcceptFind(box,
                     string.IsNullOrWhiteSpace(code) ? f.Code : code,
                     string.IsNullOrWhiteSpace(type) ? f.TypeId : type,
                     string.IsNullOrWhiteSpace(linkTo) ? null : linkTo);
                 if (part == null)
-                    return string.Create(CultureInfo.InvariantCulture, $"Stored find {id} ({f.Kind}) as a symbol box without a part.");
+                    return string.Create(CultureInfo.InvariantCulture, $"Stored find {id} ({f.Kind}) as a symbol box without a part{(box.Text != null ? ", text " + box.Text : "")}{(box.Net != null ? ", signal " + box.Net : "")}.");
                 SymbolBox stored = e.Root.SymbolBoxes![^1];
                 return string.Create(CultureInfo.InvariantCulture,
                     $"Find {id} ({f.Kind}) is now the box of {part}{(stored.Gate != null ? " gate " + stored.Gate.Value.ToString(CultureInfo.InvariantCulture) : "")} ({e.FindPart(part)!.Type}).");
@@ -155,10 +185,13 @@ namespace RetroSchematic.Mcp
         /// <param name="index">
         /// 0 to add, else the box to replace (1 first).
         /// </param>
+        /// <param name="net">
+        /// The signal a diamond names, or empty.
+        /// </param>
         /// <returns>
         /// What was done.
         /// </returns>
-        [McpServerTool(Name = "set_symbol_box"), Description("Set a symbol box drawn by hand on an original page (edit mode; undoable): where a part, a gate of a part, a passive part, a circled pin or a label is drawn, in the page's pixels (a PDF page: at 300 dpi). index 0 adds a box, n replaces box n. A card without pages is converted to format version 3 first.")]
+        [McpServerTool(Name = "set_symbol_box"), Description("Set a symbol box drawn by hand on an original page (edit mode; undoable): where a part, a gate of a part, a passive part, a circled pin (text = the connector pin, P.32), a net-label diamond (kind offpage, net = the signal it names) or a label is drawn, in the page's pixels (a PDF page: at 300 dpi). index 0 adds a box, n replaces box n. A card without pages is converted to format version 3 first.")]
         public string SetSymbolBox([Description("The source page: its number in list_sources")] int source,
             [Description("Left edge, page pixels")] double x, [Description("Top edge, page pixels")] double y,
             [Description("Width, page pixels")] double width, [Description("Height, page pixels")] double height,
@@ -166,7 +199,8 @@ namespace RetroSchematic.Mcp
             [Description("The part it is (13D), empty for none")] string? reference = null,
             [Description("Which gate of the part, 1 = first; 0 for none")] int gate = 0,
             [Description("A label's text, or the pin a circle names (P.81)")] string? text = null,
-            [Description("0 to add a box; n to replace box n")] int index = 0)
+            [Description("0 to add a box; n to replace box n")] int index = 0,
+            [Description("A diamond (offpage): the signal it names; empty for none")] string? net = null)
             => Run(e =>
             {
                 int? dpi = null;
@@ -177,7 +211,8 @@ namespace RetroSchematic.Mcp
                     Source = source, X = x, Y = y, Width = width, Height = height, Dpi = dpi, Kind = kind,
                     Ref = string.IsNullOrWhiteSpace(reference) ? null : reference.Trim(),
                     Gate = gate > 0 ? gate : null,
-                    Text = string.IsNullOrWhiteSpace(text) ? null : text,
+                    Text = string.IsNullOrWhiteSpace(text) ? null : text.Trim(),
+                    Net = string.IsNullOrWhiteSpace(net) ? null : net.Trim(),
                     By = "hand",
                 }, index - 1);
                 return string.Create(CultureInfo.InvariantCulture, $"Symbol box {at + 1} set.");

@@ -694,7 +694,8 @@ training data for the symbol finder (`models/README.md`).
 | `ref` | the part it is (`13D`, `R5`); not for a circle, diamond, dot or label |
 | `gate` | for a gate: which gate of the part, 1 = the part's first |
 | `gateKind` | the gate kind the box shows (`nand`, `nor`, ...), for training |
-| `text` | a label's text, or the pin a circle names (`P.81`) |
+| `text` | a label's text, or the connector pin a circle names (`P.81`, `P.C.a17`, `F.81`) |
+| `net` | for a net-label diamond (`offpage`) only: the signal it names, a signal on the card |
 | `by` | `hand` (a person drew it) or `tool` (the page analyser found it and a person or an agent accepted it) |
 | `score` | for a box by the tool: how sure the finder was, 0..1 |
 | `note` | free text |
@@ -706,9 +707,47 @@ training data for the symbol finder (`models/README.md`).
 
 A reader checks that each box names a source page the card has, has a width and height above
 0, holds a kind from the list, names a part that is on the card (when it names one), names a
-gate only together with a part, and was drawn by `hand` or `tool`. A version 1 or 2 file has no
+gate only together with a part, and was drawn by `hand` or `tool`; that a circle's `text`, when
+given, is a connector pin (a connector, a dot and the pin), and that `net` is given only on an
+`offpage` box and names a signal on the card. A box moved or sized by hand in the window becomes
+`by: hand` and loses its `score`. A version 1 or 2 file has no
 `symbolBoxes`; adding the first box to such a card converts it to version 3 (one page) in the
 same step.
+
+## Kept page analyses
+
+The page analyser's result (its finds, `models/README.md`) is kept with the sheet, so reopening
+the sheet does not need a new run. It is not part of the sheet JSON and never changes what is
+connected; it is a held file beside the source pages:
+
+- in a `.rsx`: the zip entry `analysis/HASH.json`;
+- beside a `.rsc`: `SHEETNAME-files/analysis/HASH.json` (written on every save; a `.json` there
+  that is no longer kept is deleted on save).
+
+`HASH` is the SHA-256 of the page picture the analyser read: a picture source's own bytes, or a
+PDF page as rendered for reading (300 dpi). A new run of the same source page (same file and PDF
+page) replaces the older run. A run is kept as soon as it is made and the sheet then counts as
+changed (also in read-only mode), so it is written on the next save.
+
+```json
+{ "format": "retroschematic-page-analysis", "version": 1, "made": "2026-11-29T12:00:00+01:00",
+  "source": { "file": "sources/2A50-p64.png" },
+  "key": { "image": "SHA-256 of the picture", "models": ["det-L3.onnx:SHA-256", "det-A.onnx:...", "letters-A.onnx:..."],
+           "analyser": 1, "board": "nord-10", "threshold": 0.3, "findTurn": true, "catalogue": "SHA-256" },
+  "result": { "style": "hand", "detector": "det-L3", "turnCw": 0, "scale": 1, "letterSize": 19.5,
+              "pieces": 1234, "milliseconds": 4321, "finds": [ { "id": 1, "kind": "chip", "x": 2219, ... } ] } }
+```
+
+`key` is everything the finds depend on: the picture's hash (and `dpi` for a PDF page), the
+SHA-256 of each model file, the analyser's version (`StoredAnalysis.AnalyserVersion`, raised by
+hand when the analyser's steps change; a test keeps a hash of its source files and fails when they
+change without that decision), the board grid, the drawing style when one was asked for, the
+detector threshold, whether the page turn was looked for, and the SHA-256 of the catalogue's chip
+names (sorted, one per line; they decide the chip type matched). A kept run is used only when
+every value is the same as now. Otherwise it is refused, the window or the MCP tool says why
+(another model file, another analyser version, another grid, the catalogue changed), and the
+analyser runs again. A kept run of a source page that was later removed from the card stays in
+the file (it is never used, as no page has its picture).
 
 ## Converting an older file
 

@@ -1,0 +1,212 @@
+//
+// SPDX-License-Identifier: MIT
+// Copyright (c) 1985-2026 Ronny Hansen
+// RetroCore Labs — https://github.com/RetroCoreLabs
+//
+
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Runtime.CompilerServices;
+using System.Text;
+using NUnit.Framework;
+using RetroSchematic.Model;
+using RetroSchematic.Recognition;
+using RetroSchematic.Render;
+
+namespace RetroSchematic.Tests
+{
+    /// <summary>
+    /// Kept page analyses (docs/FORMAT.md, "Kept page analyses"): a run is kept in the sheet's
+    /// files, written with a .rsc (in SHEETNAME-files/analysis/) and a .rsx (zip entries), read back
+    /// on open, and refused - never reused - when the picture, a model file, the analyser version,
+    /// the board grid or the catalogue differ.
+    /// </summary>
+    [TestFixture]
+    public class StoredAnalysisTests
+    {
+        // the analyser's source files and the SHA-256 of their text (LF line ends) at
+        // StoredAnalysis.AnalyserVersion; a change to them must raise the version (or show that
+        // the finds stay the same) and then update this hash
+        private const string AnalyserSourceHash = "c80ad7dfbdf11a584c644e0016d8d7e837168ec42573ca71f91baf224ffa47a5";
+
+        private static readonly string[] AnalyserSources = { "PageAnalyser.cs", "Networks.cs", "ImageOps.cs", "GreyImage.cs", "PageFind.cs" };
+
+        private static readonly string Sheet2A50 = Path.Combine(TestContext.CurrentContext.TestDirectory,
+            "sheets", "nord-10", "2A50-sync-modem-buffer-1050.rsc");
+
+        private string _dir = "";
+
+        [SetUp]
+        public void MakeFolder()
+        {
+            _dir = Path.Combine(Path.GetTempPath(), "rsc-kept-" + Guid.NewGuid().ToString("N"));
+            Directory.CreateDirectory(_dir);
+        }
+
+        [TearDown]
+        public void RemoveFolder()
+        {
+            if (Directory.Exists(_dir))
+                Directory.Delete(_dir, true);
+        }
+
+        // this source file's path, as the compiler saw it
+        private static string ThisFile([CallerFilePath] string here = "") => here;
+
+        private static PageAnalysis Sample()
+        {
+            PageAnalysis a = new() { Style = PageStyle.Hand, Detector = "det-L3", TurnCw = 0, Scale = 1, LetterSize = 19.5, Pieces = 12, Milliseconds = 4321 };
+            a.Finds.Add(new PageFind { Id = 1, Kind = "chip", X = 2219, Y = 1081, Width = 92, Height = 418, Score = 0.909, Code = "15B", CodeScore = 0.8, TypeText = "157", TypeId = "74157" });
+            a.Finds.Add(new PageFind { Id = 2, Kind = "circle", X = 10, Y = 20, Width = 30, Height = 30, Score = 0.5 });
+            return a;
+        }
+
+        private static AnalysisKey Key(byte[] picture, string modelsDir, BoardGrid board = BoardGrid.Nord10, string[]? ids = null)
+            => StoredAnalysis.KeyFor(picture, null, board, null, ids ?? new[] { "74157", "7400" }, modelsDir, PageAnalyser.DefaultThreshold, true);
+
+        private string FakeModels(string tag)
+        {
+            string d = Path.Combine(_dir, "models-" + tag);
+            Directory.CreateDirectory(d);
+            for (int i = 0; i < StoredAnalysis.ModelFiles.Length; i++)
+                File.WriteAllText(Path.Combine(d, StoredAnalysis.ModelFiles[i]), StoredAnalysis.ModelFiles[i] + tag);
+            return d;
+        }
+
+        [Test]
+        public void AKeptRunComesBackWithEveryFind()
+        {
+            SheetAttachments files = new();
+            byte[] picture = Encoding.ASCII.GetBytes("a page");
+            AnalysisKey key = Key(picture, PageAnalyser.DefaultModelsDir);
+            string name = StoredAnalysis.Keep(files, key, Sample(), "sources/p.png", null, new DateTimeOffset(2026, 11, 29, 12, 0, 0, TimeSpan.Zero));
+            Assert.That(name, Is.EqualTo("analysis/" + StoredAnalysis.Hash(picture) + ".json"));
+            PageAnalysis? back = StoredAnalysis.Find(files, Key(picture, PageAnalyser.DefaultModelsDir), out string? why, out string? made);
+            Assert.That(why, Is.Null);
+            Assert.That(made, Is.EqualTo("2026-11-29T12:00:00+00:00"));
+            Assert.That(back, Is.Not.Null);
+            Assert.That(back!.Finds, Has.Count.EqualTo(2));
+            PageFind f = back.Finds[0];
+            Assert.That((f.Id, f.Kind, f.X, f.Y, f.Width, f.Height, f.Score, f.Code, f.TypeId, f.TypeText, f.IsSure),
+                Is.EqualTo((1, "chip", 2219, 1081, 92, 418, 0.909, "15B", "74157", "157", true)));
+            Assert.That((back.Detector, back.Pieces, back.Milliseconds, back.LetterSize), Is.EqualTo(("det-L3", 12, 4321L, 19.5)));
+        }
+
+        [Test]
+        public void AnotherPictureFindsNothingKept()
+        {
+            SheetAttachments files = new();
+            StoredAnalysis.Keep(files, Key(Encoding.ASCII.GetBytes("a page"), PageAnalyser.DefaultModelsDir), Sample(), "sources/p.png", null, DateTimeOffset.Now);
+            Assert.That(StoredAnalysis.Find(files, Key(Encoding.ASCII.GetBytes("another page"), PageAnalyser.DefaultModelsDir), out string? why, out _), Is.Null);
+            Assert.That(why, Is.Null, "no run is kept for that picture");
+        }
+
+        [Test]
+        public void AnotherModelFileIsRefused()
+        {
+            SheetAttachments files = new();
+            byte[] picture = Encoding.ASCII.GetBytes("a page");
+            StoredAnalysis.Keep(files, Key(picture, FakeModels("one")), Sample(), "sources/p.png", null, DateTimeOffset.Now);
+            string other = FakeModels("two");
+            Assert.That(StoredAnalysis.Find(files, Key(picture, other), out string? why, out _), Is.Null);
+            Assert.That(why, Does.Contain("det-L3.onnx"));
+        }
+
+        [Test]
+        public void AnotherGridOrCatalogueIsRefused()
+        {
+            SheetAttachments files = new();
+            byte[] picture = Encoding.ASCII.GetBytes("a page");
+            StoredAnalysis.Keep(files, Key(picture, PageAnalyser.DefaultModelsDir), Sample(), "sources/p.png", null, DateTimeOffset.Now);
+            Assert.That(StoredAnalysis.Find(files, Key(picture, PageAnalyser.DefaultModelsDir, BoardGrid.Nd100), out string? why, out _), Is.Null);
+            Assert.That(why, Does.Contain("nord-10 board grid"));
+            Assert.That(StoredAnalysis.Find(files, Key(picture, PageAnalyser.DefaultModelsDir, ids: new[] { "74157" }), out why, out _), Is.Null);
+            Assert.That(why, Does.Contain("catalogue"));
+        }
+
+        [Test]
+        public void AnotherAnalyserVersionIsRefused()
+        {
+            SheetAttachments files = new();
+            byte[] picture = Encoding.ASCII.GetBytes("a page");
+            AnalysisKey key = Key(picture, PageAnalyser.DefaultModelsDir);
+            string name = StoredAnalysis.Keep(files, key, Sample(), "sources/p.png", null, DateTimeOffset.Now);
+            // the file as an older program would have written it
+            string json = Encoding.UTF8.GetString(files.ReadAnalysis(name)!);
+            string old = "\"analyser\": " + StoredAnalysis.AnalyserVersion;
+            Assert.That(json, Does.Contain(old));
+            files.PutAnalysis(name, Encoding.UTF8.GetBytes(json.Replace(old, "\"analyser\": 0", StringComparison.Ordinal)));
+            Assert.That(StoredAnalysis.Find(files, key, out string? why, out _), Is.Null);
+            Assert.That(why, Does.Contain("analyser version 0"));
+        }
+
+        [Test]
+        public void ARunAgainReplacesTheOldRunOfThatPage()
+        {
+            SheetAttachments files = new();
+            StoredAnalysis.Keep(files, Key(Encoding.ASCII.GetBytes("old"), PageAnalyser.DefaultModelsDir), Sample(), "sources/p.png", null, DateTimeOffset.Now);
+            StoredAnalysis.Keep(files, Key(Encoding.ASCII.GetBytes("other page"), PageAnalyser.DefaultModelsDir), Sample(), "sources/q.png", null, DateTimeOffset.Now);
+            StoredAnalysis.Keep(files, Key(Encoding.ASCII.GetBytes("new"), PageAnalyser.DefaultModelsDir), Sample(), "sources/p.png", null, DateTimeOffset.Now);
+            List<string> names = new(files.AnalysisNames);
+            names.Sort(StringComparer.Ordinal);
+            List<string> want = new()
+            {
+                "analysis/" + StoredAnalysis.Hash(Encoding.ASCII.GetBytes("new")) + ".json",
+                "analysis/" + StoredAnalysis.Hash(Encoding.ASCII.GetBytes("other page")) + ".json",
+            };
+            want.Sort(StringComparer.Ordinal);
+            Assert.That(names, Is.EqualTo(want));
+        }
+
+        [TestCase(".rsc")]
+        [TestCase(".rsx")]
+        public void AKeptRunIsSavedWithTheSheetAndReadBack(string ending)
+        {
+            SheetEditor e = new(NetlistReader.ReadFile(Sheet2A50), null) { Files = SheetAttachments.Load(Sheet2A50) };
+            byte[] picture = e.SourcePicture(1, 300, out int? dpi);
+            AnalysisKey key = StoredAnalysis.KeyFor(picture, dpi, BoardGrid.Nord10, null, new[] { "74157" }, PageAnalyser.DefaultModelsDir, PageAnalyser.DefaultThreshold, true);
+            string name = StoredAnalysis.Keep(e.Files, key, Sample(), e.Root.Sources![0].File, null, DateTimeOffset.Now);
+            e.MarkAnalysisKept();
+            Assert.That(e.Modified, Is.True, "a kept run is something to save");
+            string path = Path.Combine(_dir, "card" + ending);
+            e.Save(path);
+            if (ending == ".rsc")
+                Assert.That(File.Exists(Path.Combine(_dir, "card-files", "analysis", name.Substring("analysis/".Length))), Is.True);
+
+            SheetAttachments back = SheetAttachments.Load(path);
+            Assert.That(new List<string>(back.AnalysisNames), Is.EqualTo(new List<string> { name }));
+            Assert.That(back.HeldNames, Has.No.Member(name), "a kept run is not a linked file");
+            SheetEditor again = new(NetlistReader.ReadFile(path), null) { Files = back };
+            byte[] picture2 = again.SourcePicture(1, 300, out int? dpi2);
+            AnalysisKey key2 = StoredAnalysis.KeyFor(picture2, dpi2, BoardGrid.Nord10, null, new[] { "74157" }, PageAnalyser.DefaultModelsDir, PageAnalyser.DefaultThreshold, true);
+            Assert.That(StoredAnalysis.Find(back, key2, out string? why, out _)!.Finds, Has.Count.EqualTo(2), why);
+
+            // a run removed is gone from disk too after the next save
+            back.RemoveAnalysis(name);
+            again.Save(path);
+            Assert.That(SheetAttachments.Load(path).AnalysisNames, Is.Empty);
+        }
+
+        [Test]
+        public void AKeptRunNamesOnlyTheAnalysisFolder()
+        {
+            SheetAttachments files = new();
+            Assert.Throws<ArgumentException>(() => files.PutAnalysis("sources/x.json", new byte[1]));
+            Assert.Throws<ArgumentException>(() => files.PutAnalysis("analysis/a/b.json", new byte[1]));
+        }
+
+        [Test]
+        public void TheAnalyserSourcesMatchTheVersion()
+        {
+            string dir = Path.GetFullPath(Path.Combine(Path.GetDirectoryName(ThisFile())!, "..", "..", "RetroSchematic.Recognition"));
+            StringBuilder all = new();
+            for (int i = 0; i < AnalyserSources.Length; i++)
+                all.Append(AnalyserSources[i]).Append('\n').Append(File.ReadAllText(Path.Combine(dir, AnalyserSources[i])).Replace("\r\n", "\n", StringComparison.Ordinal));
+            string hash = StoredAnalysis.Hash(Encoding.UTF8.GetBytes(all.ToString()));
+            Assert.That(hash, Is.EqualTo(AnalyserSourceHash),
+                "The analyser's source changed. If what it finds can change, raise StoredAnalysis.AnalyserVersion; then put this hash here.");
+            Assert.That(StoredAnalysis.AnalyserVersion, Is.EqualTo(1));
+        }
+    }
+}

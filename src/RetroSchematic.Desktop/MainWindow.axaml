@@ -261,6 +261,8 @@
                     ToolTip.Tip="Find the chips, gates, circled pins and dots on this page (offline). Every find is a guess until accepted"/>
             <CheckBox x:Name="WireAssist" Content="Wire assist" VerticalAlignment="Center" Click="OnWireAssist"
                       ToolTip.Tip="Click a wire end next to a part's box, pick the pin, and it goes on the signal named here"/>
+            <CheckBox x:Name="DrawBox" Content="Draw box" VerticalAlignment="Center" Click="OnDrawBox"
+                      ToolTip.Tip="Edit mode: drag a box round a symbol to store it as a symbol box. A drag inside a box moves it, at a corner sizes it"/>
             <TextBlock x:Name="ReadStatus" Classes="fluent-text" VerticalAlignment="Center" TextWrapping="Wrap"/>
           </StackPanel>
           <StackPanel x:Name="FindBar" Orientation="Horizontal" Spacing="6" IsVisible="False">
@@ -271,7 +273,27 @@
             <TextBox x:Name="FindType" MinWidth="90"/>
             <TextBlock Classes="fluent-text" Text="or link to" VerticalAlignment="Center"/>
             <ComboBox x:Name="FindLink" Classes="fluent-combobox" MinWidth="150"/>
+            <TextBlock Classes="fluent-text" Text="Pin or text" VerticalAlignment="Center"/>
+            <TextBox x:Name="FindPinText" MinWidth="70" ToolTip.Tip="A circle: the connector pin it names (P.32). A label: its text"/>
+            <TextBlock Classes="fluent-text" Text="Signal" VerticalAlignment="Center"/>
+            <TextBox x:Name="FindNet" MinWidth="90" ToolTip.Tip="A diamond: the signal it names (a signal on the card)"/>
             <Button x:Name="AcceptFindButton" Classes="fluent-button" Content="Accept" Click="OnAcceptFind"/>
+          </StackPanel>
+          <!-- a symbol box drawn or clicked: what it holds -->
+          <StackPanel x:Name="BoxBar" Orientation="Horizontal" Spacing="6" IsVisible="False">
+            <TextBlock x:Name="BoxBarText" Classes="fluent-text" VerticalAlignment="Center"/>
+            <TextBlock Classes="fluent-text" Text="Kind" VerticalAlignment="Center"/>
+            <ComboBox x:Name="BoxKind" Classes="fluent-combobox" MinWidth="100"/>
+            <TextBlock Classes="fluent-text" Text="Part" VerticalAlignment="Center"/>
+            <ComboBox x:Name="BoxPart" Classes="fluent-combobox" MinWidth="100"/>
+            <TextBlock Classes="fluent-text" Text="Gate" VerticalAlignment="Center"/>
+            <TextBox x:Name="BoxGate" MinWidth="40"/>
+            <TextBlock Classes="fluent-text" Text="Pin or text" VerticalAlignment="Center"/>
+            <TextBox x:Name="BoxPinText" MinWidth="70" ToolTip.Tip="A circle: the connector pin it names (P.32). A label: its text"/>
+            <TextBlock Classes="fluent-text" Text="Signal" VerticalAlignment="Center"/>
+            <TextBox x:Name="BoxNet" MinWidth="90" ToolTip.Tip="A diamond: the signal it names (a signal on the card)"/>
+            <Button x:Name="StoreBoxButton" Classes="fluent-button" Content="Store" Click="OnStoreBox"/>
+            <Button x:Name="RemoveBoxButton" Classes="fluent-button" Content="Remove" Click="OnRemoveBox"/>
           </StackPanel>
           <StackPanel x:Name="PinBar" Orientation="Horizontal" Spacing="6" IsVisible="False">
             <TextBlock x:Name="PinText" Classes="fluent-text" VerticalAlignment="Center"/>

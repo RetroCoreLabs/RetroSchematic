@@ -290,6 +290,15 @@ namespace RetroSchematic.Render
             return Pdf(data, s.PdfPage.Value, pdfDpi);
         }
 
+        /// <summary>
+        /// Notes that a page analysis was kept in <see cref="Files"/>: the sheet then has
+        /// something to save, though nothing in it changed (allowed read-only; no undo step).
+        /// </summary>
+        public void MarkAnalysisKept()
+        {
+            Modified = true;
+        }
+
         private void CheckBox(SymbolBox b)
         {
             int sources = Root.Sources?.Count ?? 0;
@@ -303,6 +312,12 @@ namespace RetroSchematic.Render
                 throw new SheetEditException($"There is no part {b.Ref} on the card.");
             if (b.By != "hand" && b.By != "tool")
                 throw new SheetEditException("A symbol box is drawn by hand or by the tool.");
+            if (b.Kind == "circle" && b.Text != null && !SymbolBoxes.IsConnectorPin(b.Text))
+                throw new SheetEditException($"\"{b.Text}\" is not a connector pin: write the connector, a dot and the pin (P.32, F.81).");
+            if (b.Net != null && b.Kind != "offpage")
+                throw new SheetEditException("Only a diamond (offpage) names a signal.");
+            if (b.Net != null && FindNet(b.Net) == null)
+                throw new SheetEditException($"There is no signal {b.Net} on the card.");
         }
 
         private int PutBox(SymbolBox b, int index)

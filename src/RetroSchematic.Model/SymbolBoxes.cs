@@ -77,6 +77,12 @@ namespace RetroSchematic.Model
         public string? Text { get; set; }
 
         /// <summary>
+        /// For a net-label diamond (<c>offpage</c>): the signal it names, a signal on the card.
+        /// Null otherwise.
+        /// </summary>
+        public string? Net { get; set; }
+
+        /// <summary>
         /// Who drew the box: <c>hand</c> (drawn by a person) or <c>tool</c> (found by the page
         /// analyser and accepted by a person or an agent).
         /// </summary>
@@ -147,6 +153,9 @@ namespace RetroSchematic.Model
             HashSet<string> parts = new(StringComparer.Ordinal);
             for (int i = 0; i < netlist.Parts.Count; i++)
                 parts.Add(netlist.Parts[i].Ref);
+            HashSet<string> nets = new(StringComparer.Ordinal);
+            for (int i = 0; i < netlist.Nets.Count; i++)
+                nets.Add(netlist.Nets[i].Name);
             for (int i = 0; i < boxes.Count; i++)
             {
                 SymbolBox b = boxes[i];
@@ -165,7 +174,67 @@ namespace RetroSchematic.Model
                     throw new NetlistException($"{what} was drawn by \"{b.By}\"; it must be hand or tool.");
                 if (b.Dpi != null && b.Dpi <= 0)
                     throw new NetlistException($"{what} has a dpi of {b.Dpi}.");
+                if (b.Kind == "circle" && b.Text != null && !IsConnectorPin(b.Text))
+                    throw new NetlistException($"{what} is a circled pin naming \"{b.Text}\", which is not a connector pin (P.32, F.81).");
+                if (b.Net != null && b.Kind != "offpage")
+                    throw new NetlistException($"{what} names signal {b.Net}, but only a diamond (offpage) names a signal.");
+                if (b.Net != null && !nets.Contains(b.Net))
+                    throw new NetlistException($"{what} names signal {b.Net}, which is not on the card.");
             }
+        }
+
+        /// <summary>
+        /// True when <paramref name="text"/> names a connector pin: a connector, a dot and the pin
+        /// (<c>P.32</c>, <c>P.C.a17</c>, <c>F.81</c>), see <see cref="ConnectorPins"/>.
+        /// </summary>
+        /// <param name="text">
+        /// The text.
+        /// </param>
+        /// <returns>
+        /// Whether it is a connector pin.
+        /// </returns>
+        public static bool IsConnectorPin(string text)
+        {
+            int dot = text.LastIndexOf('.');
+            return dot > 0 && ConnectorPins.IsConnector(text.Substring(0, dot)) && ConnectorPins.TryParsePin(text.AsSpan(dot + 1), out _);
+        }
+
+        /// <summary>
+        /// The box on a source page that holds a point, any kind (the smallest such box), as its
+        /// place in the list; -1 when none holds it.
+        /// </summary>
+        /// <param name="netlist">
+        /// The card.
+        /// </param>
+        /// <param name="source">
+        /// The source page, 1 = first.
+        /// </param>
+        /// <param name="x">
+        /// Point x in the page's pixels.
+        /// </param>
+        /// <param name="y">
+        /// Point y.
+        /// </param>
+        /// <returns>
+        /// The box's place, 0 first, or -1.
+        /// </returns>
+        public static int IndexAt(Netlist netlist, int source, double x, double y)
+        {
+            List<SymbolBox>? boxes = netlist.SymbolBoxes;
+            int best = -1;
+            double bestArea = double.MaxValue;
+            for (int i = 0; boxes != null && i < boxes.Count; i++)
+            {
+                SymbolBox b = boxes[i];
+                if (b.Source != source || x < b.X || x > b.X + b.Width || y < b.Y || y > b.Y + b.Height)
+                    continue;
+                if (b.Width * b.Height < bestArea)
+                {
+                    bestArea = b.Width * b.Height;
+                    best = i;
+                }
+            }
+            return best;
         }
 
         /// <summary>

@@ -58,8 +58,34 @@ namespace RetroSchematic.Tests
             Assert.That(t.AnalysePage(1), Does.Not.Contain("boxed as"));
 
             Assert.That(t.SetSymbolBox(1, 10, 10, 30, 30, "circle", text: "P.81"), Is.EqualTo("Symbol box 1 set."));
+            Assert.That(t.SetSymbolBox(1, 50, 10, 30, 20, "offpage", net: "SMN3"), Is.EqualTo("Symbol box 2 set."));
+            Assert.Throws<ModelContextProtocol.McpException>(() => t.SetSymbolBox(1, 90, 10, 30, 20, "offpage", net: "NOSUCH"));
             Assert.Throws<ModelContextProtocol.McpException>(() => t.AcceptFind(9999));
             Assert.Throws<ModelContextProtocol.McpException>(() => t.ConnectPinOnPage(1, 5, 3000, 1, "13D.1"));
+        }
+
+        [Test]
+        public void ASecondAnalysisUsesTheKeptOneAndACircleTakesItsPin()
+        {
+            SheetTools t = new(TestContext.CurrentContext.TestDirectory);
+            t.OpenSheet(Sheet2A50, true);
+            string first = t.AnalysePage(1);
+            Assert.That(first, Does.StartWith("Source page 1: "), "the first run is a real run");
+            string second = t.AnalysePage(1);
+            Assert.That(second, Does.StartWith("Kept analysis from "));
+            Assert.That(second.Substring(second.IndexOf('\n') + 1, 60), Is.EqualTo(first.Substring(0, 60)), "the same finds");
+            Assert.That(t.AnalysePage(1, again: true), Does.StartWith("Source page 1: "));
+
+            int circle = -1;
+            string[] lines = first.Split('\n');
+            for (int i = 1; i < lines.Length && circle < 0; i++)
+            {
+                if (lines[i].Contains(": circle at ", StringComparison.Ordinal))
+                    circle = int.Parse(lines[i].Substring(0, lines[i].IndexOf(':')), System.Globalization.CultureInfo.InvariantCulture);
+            }
+            Assert.That(circle, Is.GreaterThan(0), "the page has a circle find");
+            Assert.That(t.AcceptFind(circle, text: "P.32"), Does.Contain("without a part, text P.32"));
+            Assert.Throws<ModelContextProtocol.McpException>(() => t.AcceptFind(circle, text: "32"));
         }
 
         [Test]

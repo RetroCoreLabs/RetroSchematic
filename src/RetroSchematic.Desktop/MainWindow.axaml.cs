@@ -145,6 +145,11 @@ namespace RetroSchematic.Desktop
             _wirePart = null;
             FindBar.IsVisible = false;
             PinBar.IsVisible = false;
+            BoxBar.IsVisible = false;
+            _barBox = -1;
+            _newBox = null;
+            _boxDragMode = "";
+            _boxDragNow = null;
             // the Original view follows the drawn page again; a page picked by hand was for the old sheet
             PageByHand.IsChecked = false;
             // corners found in a photo are kept by file name, which another card may use too

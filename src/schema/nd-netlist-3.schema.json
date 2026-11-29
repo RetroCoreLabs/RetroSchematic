@@ -809,7 +809,11 @@
           },
           "text": {
             "type": "string",
-            "description": "A label's text, or the pin a circle names (P.81)."
+            "description": "A label's text, or the connector pin a circle names (P.81)."
+          },
+          "net": {
+            "type": "string",
+            "description": "For a net-label diamond (offpage): the signal it names, a signal on the card."
           },
           "by": {
             "enum": [

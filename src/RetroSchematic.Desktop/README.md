@@ -148,7 +148,19 @@ An accepted box is drawn in the accent colour with its part name and the find di
 **Wire assist**: click a wire end next to an accepted part's box; the pin bar lists the chip's pins
 (number and name) from the catalogue; pick the pin the wire ends on and name the signal (or
 another pin) it goes on; **Connect** puts the pin on it and keeps the signal's name in the bar, so
-the next wire end joins the same signal. Each accept and each connection is one undo step. The
+the next wire end joins the same signal. Each accept and each connection is one undo step.
+In the find bar, **Pin or text** ties an accepted circle to the connector pin it names (`P.32`)
+and **Signal** ties a diamond to the signal it names (a signal on the card).
+**Boxes by hand** (edit mode): with **Draw box** on, drag a box round a symbol; the box bar asks
+for its kind, part (the part picked in the drawing is offered), gate, pin or text, and signal;
+**Store** keeps it as a symbol box drawn by hand. A drag inside a stored box moves it, a drag at
+its corner sizes it (the far corner stays). Click a box to pick its part (as a click on the part
+in the drawing) and to change its fields in the box bar; **Remove** deletes it. Each store, move
+and size is one undo step.
+**Kept analysis**: every run is kept with the sheet (`docs/FORMAT.md`, "Kept page analyses") and
+shown again when the page is opened, without a new run; a kept run made from another picture,
+model file, analyser version, grid or catalogue is refused, the status line says why, and
+**Analyse page** runs it again. The
 analyser reads about half the position codes and does not read pin numbers, so wires are always
 connected this way, by a person (or by an agent through the MCP tools below).
 

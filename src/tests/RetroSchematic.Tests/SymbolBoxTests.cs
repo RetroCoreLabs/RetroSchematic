@@ -57,10 +57,28 @@ namespace RetroSchematic.Tests
         [TestCase("[{\"source\":1,\"x\":1,\"y\":1,\"width\":5,\"height\":5,\"kind\":\"chip\",\"ref\":\"99Z\",\"by\":\"hand\"}]", "99Z")]
         [TestCase("[{\"source\":1,\"x\":1,\"y\":1,\"width\":5,\"height\":5,\"kind\":\"gate\",\"gate\":1,\"by\":\"hand\"}]", "without a part")]
         [TestCase("[{\"source\":1,\"x\":1,\"y\":1,\"width\":5,\"height\":5,\"kind\":\"chip\",\"by\":\"robot\"}]", "robot")]
+        [TestCase("[{\"source\":1,\"x\":1,\"y\":1,\"width\":5,\"height\":5,\"kind\":\"circle\",\"text\":\"13D.5\",\"by\":\"hand\"}]", "not a connector pin")]
+        [TestCase("[{\"source\":1,\"x\":1,\"y\":1,\"width\":5,\"height\":5,\"kind\":\"offpage\",\"net\":\"NOSUCH\",\"by\":\"hand\"}]", "NOSUCH, which is not on the card")]
+        [TestCase("[{\"source\":1,\"x\":1,\"y\":1,\"width\":5,\"height\":5,\"kind\":\"circle\",\"net\":\"SMN3\",\"by\":\"hand\"}]", "only a diamond")]
         public void TheReaderRefusesABadBox(string boxes, string says)
         {
             NetlistException? ex = Assert.Throws<NetlistException>(() => NetlistReader.Parse(WithBoxes(boxes)));
             Assert.That(ex!.Message, Does.Contain(says));
+        }
+
+        [Test]
+        public void ACircleNamesItsConnectorPinAndADiamondItsSignal()
+        {
+            SheetEditor e = Open();
+            e.SetSymbolBox(new SymbolBox { Source = 1, X = 10, Y = 20, Width = 30, Height = 30, Kind = "circle", Text = "P.32", By = "hand" });
+            e.SetSymbolBox(new SymbolBox { Source = 1, X = 50, Y = 20, Width = 40, Height = 20, Kind = "offpage", Net = "SMN3", By = "hand" });
+            Netlist back = NetlistReader.Parse(NetlistReader.Write(e.Root));
+            Assert.That((back.SymbolBoxes![0].Text, back.SymbolBoxes[1].Net), Is.EqualTo(("P.32", "SMN3")));
+            Assert.That(NetlistReader.Write(e.Root), Does.Contain("\"net\": \"SMN3\""));
+            Assert.That(Assert.Throws<SheetEditException>(() => e.SetSymbolBox(new SymbolBox { Source = 1, X = 1, Y = 1, Width = 5, Height = 5, Kind = "circle", Text = "32", By = "hand" }))!.Message, Does.Contain("not a connector pin"));
+            Assert.That(Assert.Throws<SheetEditException>(() => e.SetSymbolBox(new SymbolBox { Source = 1, X = 1, Y = 1, Width = 5, Height = 5, Kind = "offpage", Net = "NOSUCH", By = "hand" }))!.Message, Does.Contain("no signal NOSUCH"));
+            Assert.That(Assert.Throws<SheetEditException>(() => e.SetSymbolBox(new SymbolBox { Source = 1, X = 1, Y = 1, Width = 5, Height = 5, Kind = "chip", Net = "SMN3", By = "hand" }))!.Message, Does.Contain("Only a diamond"));
+            Assert.That(e.Root.SymbolBoxes, Has.Count.EqualTo(2));
         }
 
         [Test]

@@ -88,8 +88,10 @@ How this was measured and what was learned so far: `RECOGNITION-LEARNINGS.md`.
 
 - Built: new card (format v3 pages), sources and photos, PCB catalogue import, rule checks in
   `retroschematic check` (part of round 1), and pre-analyse and assisted reading (steps 5-6):
-  Analyse page, Accept and the wire assist on the Original view, and the MCP tools
-  `analyse_page`, `accept_find`, `set_symbol_box` and `connect_pin_on_page`.
+  Analyse page, Accept and the wire assist on the Original view, boxes drawn, moved and sized
+  by hand there (a circle tied to its connector pin, a diamond to its signal), the analysis kept
+  with the sheet so reopening needs no new run, and the MCP tools `analyse_page`, `accept_find`,
+  `set_symbol_box` and `connect_pin_on_page`.
 - Not built: the "Import card" panel, page picking/turning/rendering in the app (steps 1-2),
   the review-round records, the "made by / checked in" fields, the finished states, the
   saved corrections and the retrain step.

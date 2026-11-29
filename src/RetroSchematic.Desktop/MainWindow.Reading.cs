@@ -27,6 +27,7 @@ namespace RetroSchematic.Desktop
     /// </summary>
     public partial class MainWindow
     {
+
         /// <summary>
         /// The dpi a PDF source page is rendered at for the analyser (boxes carry it).
         /// </summary>
@@ -69,12 +70,37 @@ namespace RetroSchematic.Desktop
         /// </summary>
         public void AnalyseShownPage()
         {
-            (GreyImage picture, BoardGrid grid, HashSet<string> ids, int source, int? dpi)? job = AnalysisJob();
+            AnalysisJob? job = MakeJob();
             if (job == null)
                 return;
             s_analyser ??= new PageAnalyser(PageAnalyser.DefaultModelsDir);
-            PageAnalysis a = s_analyser.Analyse(job.Value.picture, job.Value.grid, job.Value.ids);
-            TakeAnalysis(a, job.Value.source, job.Value.dpi);
+            PageAnalysis a = s_analyser.Analyse(GreyImage.FromEncoded(job.Picture), job.Grid, job.Ids);
+            TakeAnalysis(a, job, true);
+        }
+
+        /// <summary>
+        /// Shows the analysis kept in the sheet's files for the page shown, when there is one that
+        /// fits the page picture, the models and the analyser now (docs/FORMAT.md, "Kept page
+        /// analyses"). A kept one that does not fit is refused, and the status line says why.
+        /// </summary>
+        /// <returns>
+        /// True when a kept analysis is shown.
+        /// </returns>
+        public bool ShowKeptAnalysis()
+        {
+            AnalysisJob? job = MakeJob(quiet: true);
+            if (job == null)
+                return false;
+            PageAnalysis? a = StoredAnalysis.Find(_session!.Editor.Files, job.Key, out string? why, out string? made);
+            if (a == null)
+            {
+                if (why != null)
+                    ReadStatus.Text = "The kept analysis of this page is not used: " + why + ". Analyse page runs it again.";
+                return false;
+            }
+            TakeAnalysis(a, job, false);
+            ReadStatus.Text = "Kept analysis from " + made + ": " + ReadStatus.Text;
+            return true;
         }
 
         /// <summary>
@@ -111,6 +137,8 @@ namespace RetroSchematic.Desktop
             {
                 Source = _analysedSource, X = f.X, Y = f.Y, Width = f.Width, Height = f.Height, Dpi = _analysedDpi,
                 Kind = f.Kind, GateKind = f.GateKind, Score = f.Score, By = "tool",
+                // a circle's connector pin (P.32) or a label's text, and a diamond's signal
+                Text = Blank(FindPinText.Text), Net = Blank(FindNet.Text),
             };
             try
             {
@@ -204,17 +232,17 @@ namespace RetroSchematic.Desktop
             try
             {
                 // inside the try: a page picture that cannot be decoded is reported too
-                (GreyImage picture, BoardGrid grid, HashSet<string> ids, int source, int? dpi)? job = AnalysisJob();
+                AnalysisJob? job = MakeJob();
                 if (job == null)
                     return;
                 ReadStatus.Text = "Analysing the page...";
                 PageAnalysis a = await Task.Run(() =>
                 {
                     s_analyser ??= new PageAnalyser(PageAnalyser.DefaultModelsDir);
-                    return s_analyser.Analyse(job.Value.picture, job.Value.grid, job.Value.ids);
+                    return s_analyser.Analyse(GreyImage.FromEncoded(job.Picture), job.Grid, job.Ids);
                 });
-                if (_session == session && ShownSource == job.Value.source)
-                    TakeAnalysis(a, job.Value.source, job.Value.dpi);
+                if (_session == session && ShownSource == job.Source)
+                    TakeAnalysis(a, job, true);
             }
             catch (Exception ex) when (ex is InvalidOperationException || ex is System.IO.IOException || ex is Microsoft.ML.OnnxRuntime.OnnxRuntimeException)
             {
@@ -240,8 +268,9 @@ namespace RetroSchematic.Desktop
             ShowReading();
         }
 
-        // the picture, board grid and catalogue names for one run, or null with the reason shown
-        private (GreyImage, BoardGrid, HashSet<string>, int, int?)? AnalysisJob()
+        // the picture, board grid, catalogue names and key for one run, or null with the reason
+        // shown (quiet: no reason shown, for the look for a kept run when a page is shown)
+        private AnalysisJob? MakeJob(bool quiet = false)
         {
             if (_session == null)
                 return null;
@@ -254,21 +283,31 @@ namespace RetroSchematic.Desktop
             }
             catch (SheetEditException ex)
             {
-                ReadStatus.Text = ex.Message;
+                if (!quiet)
+                    ReadStatus.Text = ex.Message;
                 return null;
             }
             HashSet<string> ids = new(StringComparer.Ordinal);
             if (_session.Editor.Catalog != null)
                 ids.UnionWith(_session.Editor.Catalog.Types());
             BoardGrid grid = _session.Editor.Root.Sheet.Bus == MachineBus.Nd100 ? BoardGrid.Nd100 : BoardGrid.Nord10;
-            return (GreyImage.FromEncoded(bytes), grid, ids, source, dpi);
+            AnalysisKey key = StoredAnalysis.KeyFor(bytes, dpi, grid, null, ids, PageAnalyser.DefaultModelsDir, PageAnalyser.DefaultThreshold, true);
+            SourcePage page = _session.Editor.Root.Sources![source - 1];
+            return new AnalysisJob(bytes, grid, ids, source, dpi, key, page.File, page.PdfPage);
         }
 
-        private void TakeAnalysis(PageAnalysis a, int source, int? dpi)
+        // a new run is kept in the sheet's files (written on the next save)
+        private void TakeAnalysis(PageAnalysis a, AnalysisJob job, bool keep)
         {
+            if (keep && _session != null)
+            {
+                StoredAnalysis.Keep(_session.Editor.Files, job.Key, a, job.File, job.PdfPage, DateTimeOffset.Now);
+                _session.Editor.MarkAnalysisKept();
+                ShowEditState();
+            }
             _analysis = a;
-            _analysedSource = source;
-            _analysedDpi = dpi;
+            _analysedSource = job.Source;
+            _analysedDpi = job.Dpi;
             _pickedFind = null;
             FindBar.IsVisible = false;
             int chips = 0, gates = 0, sure = 0;
@@ -279,7 +318,7 @@ namespace RetroSchematic.Desktop
                 sure += a.Finds[i].IsSure ? 1 : 0;
             }
             ReadStatus.Text = string.Create(CultureInfo.InvariantCulture,
-                $"{a.Finds.Count} finds: {chips} chips, {gates} gates, {sure} sure (solid), the rest unsure (dashed). Guesses until accepted; click one. {a.Milliseconds / 1000.0:0.0} s.");
+                $"{a.Finds.Count} finds: {chips} chips, {gates} gates, {sure} sure (solid), the rest unsure (dashed). Guesses until accepted; click one. {a.Milliseconds / 1000.0:0.0} s{(keep ? ", kept in the sheet (saved with it)" : "")}.");
             ShowReading();
         }
 
@@ -292,16 +331,19 @@ namespace RetroSchematic.Desktop
             {
                 if (WireAssist.IsChecked == true)
                     PickWireEnd(p.X, p.Y);
-                else
-                    ClickFind(p.X, p.Y);
+                else if (!ClickFind(p.X, p.Y))
+                    ClickSymbolBox(p.X, p.Y);
             };
+            OriginalView.EditStart = StartBoxDrag;
+            OriginalView.EditMove = MoveBoxDrag;
+            OriginalView.EditEnd = EndBoxDrag;
         }
 
-        // a click on the picture: the smallest open find under it
-        private void ClickFind(double x, double y)
+        // a click on the picture: the smallest open find under it; false when there is none
+        private bool ClickFind(double x, double y)
         {
             if (_analysis == null)
-                return;
+                return false;
             double k = ViewScale(_analysedDpi);
             PageFind? best = null;
             for (int i = 0; i < _analysis.Finds.Count; i++)
@@ -312,8 +354,10 @@ namespace RetroSchematic.Desktop
                 if (best == null || (double)f.Width * f.Height < (double)best.Width * best.Height)
                     best = f;
             }
-            if (best != null)
-                ShowFind(best);
+            if (best == null)
+                return false;
+            ShowFind(best);
+            return true;
         }
 
         private void ShowFind(PageFind f)
@@ -324,6 +368,11 @@ namespace RetroSchematic.Desktop
             FindText.Text = string.Create(CultureInfo.InvariantCulture,
                 $"Find {f.Id}: {f.Kind}{(f.GateKind != null ? " " + f.GateKind : "")}, score {f.Score:0.00}{(f.IsSure ? ", sure" : ", unsure")}{(f.CodeFromColumn ? ", code from the column" : "")}{(f.TypeText.Length > 0 ? ", type read \"" + f.TypeText + "\"" : "")}.");
             FindCode.Text = f.Code ?? "";
+            FindPinText.Text = "";
+            FindNet.Text = "";
+            BoxBar.IsVisible = false;
+            _barBox = -1;
+            _newBox = null;
             Part? existing = f.Code == null ? null : _session.Editor.FindPart(f.Code);
             FindType.Text = existing?.Type ?? f.TypeId ?? "";
             List<string> parts = new() { NewPart };
@@ -377,13 +426,17 @@ namespace RetroSchematic.Desktop
             int source = ShownSource;
             List<PcbBox> boxes = new();
             List<SymbolBox>? stored = _session?.Editor.Root.SymbolBoxes;
-            for (int i = 0; stored != null && i < stored.Count; i++)
+            int count = stored?.Count ?? 0;
+            // a box being dragged is drawn where it is now: in place of its stored one, or (a new
+            // box being drawn, or one waiting in the box bar) after the stored ones
+            SymbolBox? extra = _boxDragNow != null && _boxDragIndex < 0 ? _boxDragNow : _barBox < 0 && BoxBar.IsVisible ? _newBox : null;
+            for (int i = 0; i < count + (extra != null ? 1 : 0); i++)
             {
-                SymbolBox b = stored[i];
-                if (b.Source != source)
+                SymbolBox b = i == count ? extra! : _boxDragNow != null && i == _boxDragIndex ? _boxDragNow : stored![i];
+                if (b.Source != source || !(b.Width > 0) || !(b.Height > 0))
                     continue;
                 double k = ViewScale(b.Dpi);
-                string name = b.Ref ?? b.Text ?? b.Kind;
+                string name = b.Ref ?? b.Text ?? b.Net ?? b.Kind;
                 if (b.Gate != null)
                     name += "/" + b.Gate.Value.ToString(CultureInfo.InvariantCulture);
                 boxes.Add(new PcbBox
@@ -421,5 +474,8 @@ namespace RetroSchematic.Desktop
         }
 
         private static string? Blank(string? s) => string.IsNullOrWhiteSpace(s) ? null : s.Trim();
+
+        // one run of the analyser on the page shown: what it reads and its key
+        private sealed record AnalysisJob(byte[] Picture, BoardGrid Grid, HashSet<string> Ids, int Source, int? Dpi, AnalysisKey Key, string File, int? PdfPage);
     }
 }
