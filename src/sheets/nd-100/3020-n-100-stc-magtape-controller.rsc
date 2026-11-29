@@ -293,6 +293,7 @@
   },
   "io": {
     "summary": "Card 3020 - STC magtape controller; Card 3006 - Pertec magtape controller",
+    "role": "device",
     "addresses": [
       {
         "range": "520-527",

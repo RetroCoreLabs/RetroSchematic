@@ -296,6 +296,7 @@
   },
   "io": {
     "summary": "Card 3101 - N-100 PIOC  /  Card 3108 - N-100 PIOC/256 and PIOC/64",
+    "role": "device",
     "addresses": [
       {
         "range": "140020",

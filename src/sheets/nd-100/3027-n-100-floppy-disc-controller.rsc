@@ -269,6 +269,7 @@
   },
   "io": {
     "summary": "Card 3027 - N-100 Floppy Disc Controller (DMA, predecessor of 3106/3112)",
+    "role": "device",
     "addresses": [
       {
         "range": "1560-1567",

@@ -25,7 +25,7 @@ number as one card stored twice (the bus use report knows a card by its card num
 | `sources` | the original schematic pages as pictures, beside the `.rsc` in `NAME-files/sources/` (no card is stored zipped: owner rule 2026-11-28; `retroschematic pack` makes a `.rsx` that holds them inside when one file is wanted) | the drawings PDF (NORD-10: `docs/sources/nord-10/NORD-10-drawings.pdf`) |
 | `photos` | board photos in `NAME-files/photos/` - **only for a card we have drawn** | the catalogue's photo folders |
 | `card` | every original page known (also those in documents outside the repository), photo links, web pages | the research notes, the catalogue |
-| `io` | IOX addresses, registers, bits, levels, ident, DMA, conflicts, emulator classes, documents | ND manuals, the card drawing, SINTRAN source, emulator code |
+| `io` | the card's role (`cpu` or `device`); for a device: IOX addresses, registers, bits, levels, ident, DMA; for a CPU: the bus signals it drives, the cycles it starts and the devices built onto it; conflicts, emulator classes, documents | ND manuals, the card drawing, the bus signal catalogue, SINTRAN source, emulator code |
 | `parts`, `gates`, `nets` | our drawing | [READING-A-CARD.md](READING-A-CARD.md) |
 
 What a card has is worked out from the file every time, never stored: component photo, solder
@@ -79,9 +79,33 @@ operator's panel manual, Tab 03 Logic Diagrams) is listed too, with document and
 "kept outside the repository". Read the title block on a rendered picture of the page; never
 use the OCR text of a drawing page.
 
+### 4a. First: is it the CPU or a device?
+
+Set `io.role` before anything else. **The CPU card is the originator of IOX.** It drives the
+bus: it puts the address and data on BD, gives BAPR and BIOXE, waits for BDRY or BINPUT, gives
+BINACK. It is the bus master and has **no IOX address of its own**. A CPU card is never "a
+device whose address is not proven yet"; writing it that way is wrong (owner, 2026-11-30, after
+the 3202 file called its console address "unproven, manual missing").
+
+- `role: "cpu"` (3002, 3033, 3095, 3202): fill `io.drives` with every signal the bus signal
+  catalogue (`catalog/signals/nd-bus-nd100.json`) gives with C (the CPU) as a source, and
+  `io.cycles` with the catalogue's cycles (`iox write`, `iox read`). On an ND-100 CPU these are
+  `proven` (the NORD-100 manual's own table); on ND-110 and ND-120 CPUs `inferred`, because
+  only NDInsight says they use the same plug C.
+- Devices that a source puts **physically on the CPU board** (the console terminal at 300-307,
+  the real-time clock at 10-13) go in `io.builtIn`, each with the source that puts it on the
+  board; their confidence is how sure that is. Their address comes with them. They are devices
+  built onto the card, not addresses of the card.
+- A register on a CPU card belongs to one of those devices: its `note` starts with the device's
+  name. IOX that the CPU *issues* to other cards (TRR ECCR becomes IOXT 100115, answered by the
+  memory cards) is a fact about what the CPU drives, never a register of the CPU card.
+- `retroschematic check` refuses a CPU card with `io.addresses`, a CPU register that names no
+  built-in device, and a device card with `drives` or `cycles`.
+- `role: "device"`: every other card. It answers IOX; fill in step 4.
+
 ### 4. The I/O description
 
-For every register the card answers:
+For every register a device card answers:
 
 - `io.addresses`: the IOX range at each setting, the ident code, the interrupt levels, DMA.
   NORD-10 standard device numbers are in ND-06.012.01 Appendix B; ND-100 ones in the ND-100 I/O

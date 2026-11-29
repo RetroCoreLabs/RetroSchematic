@@ -301,6 +301,7 @@
   },
   "io": {
     "summary": "Card 3041 - N-100 ST 506 Disk Control (5 1/4 inch Winchester / ST-506 disk controller)",
+    "role": "device",
     "addresses": [
       {
         "range": "500-507",

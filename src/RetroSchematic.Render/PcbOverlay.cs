@@ -78,10 +78,14 @@ namespace RetroSchematic.Render
         /// <param name="solder">
         /// True for a solder-side photo.
         /// </param>
+        /// <param name="scale">
+        /// The photo's measured scale (<see cref="BoardPhoto.Scale"/>), or null to stretch the
+        /// board between the corners.
+        /// </param>
         /// <returns>
         /// The boxes.
         /// </returns>
-        public static List<PcbBox> Build(Netlist root, BoardTemplate template, IReadOnlyList<GridPoint> corners, bool solder)
+        public static List<PcbBox> Build(Netlist root, BoardTemplate template, IReadOnlyList<GridPoint> corners, bool solder, PhotoScale? scale = null)
         {
             List<PcbBox> boxes = new();
             // a chip ref names one physical chip at one board position, even when the drawing
@@ -91,7 +95,7 @@ namespace RetroSchematic.Render
             {
                 Part p = root.Parts[i];
                 if (seen.Add(p.Ref))
-                    Add(boxes, root, template, corners, solder, p.Ref, "part:" + p.Ref, p.Type, p.Function);
+                    Add(boxes, root, template, corners, solder, scale, p.Ref, "part:" + p.Ref, p.Type, p.Function);
             }
             // the chips inside blocks (card 3207 has all its chips there), first block first
             for (int b = 0; root.Blocks != null && b < root.Blocks.Count; b++)
@@ -101,7 +105,7 @@ namespace RetroSchematic.Render
                 {
                     Part p = parts[i];
                     if (seen.Add(p.Ref))
-                        Add(boxes, root, template, corners, solder, p.Ref, "part:" + p.Ref, p.Type, p.Function);
+                        Add(boxes, root, template, corners, solder, scale, p.Ref, "part:" + p.Ref, p.Type, p.Function);
                 }
             }
             for (int i = 0; root.Switches != null && i < root.Switches.Count; i++)
@@ -111,7 +115,7 @@ namespace RetroSchematic.Render
                 // (docs/FORMAT.md): the part's box is already there
                 if (seen.Contains(s.Ref))
                     continue;
-                Add(boxes, root, template, corners, solder, s.Ref, "switch:" + s.Ref, "switch", s.Function);
+                Add(boxes, root, template, corners, solder, scale, s.Ref, "switch:" + s.Ref, "switch", s.Function);
             }
             return boxes;
         }
@@ -147,13 +151,13 @@ namespace RetroSchematic.Render
             return best;
         }
 
-        private static void Add(List<PcbBox> boxes, Netlist root, BoardTemplate template, IReadOnlyList<GridPoint> corners, bool solder, string reference, string owner, string? type, string? function)
+        private static void Add(List<PcbBox> boxes, Netlist root, BoardTemplate template, IReadOnlyList<GridPoint> corners, bool solder, PhotoScale? scale, string reference, string owner, string? type, string? function)
         {
             if (!PcbGrid.Area(template, root.Pcb, reference, out GridPoint[] mm, out bool byHand))
                 return;
             GridPoint[] px = new GridPoint[mm.Length];
             for (int i = 0; i < mm.Length; i++)
-                px[i] = PcbGrid.ToPhoto(corners, template.Size, solder, mm[i]);
+                px[i] = PcbGrid.ToPhoto(corners, template.Size, solder, scale, mm[i]);
             boxes.Add(new PcbBox { Ref = reference, Owner = owner, Type = type, Function = function, Corners = px, BoardCorners = mm, ByHand = byHand });
         }
     }

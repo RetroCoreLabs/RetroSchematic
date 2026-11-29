@@ -1,5 +1,6 @@
 # Card 3207, sheet 10 of 24: FLOPPY / LO_FLOPPY 1 ("LOGIC FLOPPY")
 # Read 2026-11-28 from the PDF at 330 and 450 dpi in tiles, four crossing areas at 600-800 dpi.
+# 2026-11-30: the inverter 30G (pins 11 -> 10) was first read 38G. The middle digit is a slashed zero, the same glyph as the 0 of "74LS04" and of pin "10" beside it (scan is 300 dpi, rendered at 1200); 30G is a 74LS04 on sheet 13 too (gates 5 -> 6 and 9 -> 8, so 11 -> 10 is free); the component photo shows an SN74LS04N at 30G (B39). ND-100 numbers end at 35.
 block LO_FLOPPY
 page 10
 
@@ -21,7 +22,7 @@ part 32A 7438
 part 33A 7438
 part 30A 7438
 part 31A 7438
-part 38G 74LS04
+part 30G 74LS04
 part 31C 74LS14
 part 16H 74S04
 part 23H 74LS51
@@ -56,7 +57,7 @@ gate 34A/11 nand 12,13>11
 gate 32A/3 nand 1,2>3
 gate 32A/6 nand 4,5>6
 gate 32A/8 nand 9,10>8
-gate 38G/10 not 11>10
+gate 30G/10 not 11>10
 gate 31C/4 not 3>4
 gate 31C/2 not 1>2
 gate 33A/11 nand 12,13>11
@@ -103,8 +104,8 @@ net PAM0: 32G.9
 net PAM1: 32G.12
 net ENPRE: 32G.15 33A.13
 net F5OPT: 32G.16 30A.4
-net EN5IF: 32G.19 34A.4 34A.2 34A.12 38G.11 32D.1 30A.5 30A.2
-net EN5IF~: 38G.10 32A.13 32D.19 33A.10
+net EN5IF: 32G.19 34A.4 34A.2 34A.12 30G.11 32D.1 30A.5 30A.2
+net EN5IF~: 30G.10 32A.13 32D.19 33A.10
 
 # floppy status read by the Z80 (FLSTS~, printed "(IN77)")
 net FLSTS~: 31F.3 32F.1 32F.19

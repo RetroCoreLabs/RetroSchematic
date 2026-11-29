@@ -537,6 +537,18 @@ from) and `note`.
 right and bottom left corners are, as the chip grid sees the board (finger edge at the top). It
 is set by hand; without it the viewer looks for the board against the light background and,
 when the shape it finds is not the board's, uses the whole picture.
+`scale` (added 2026-11-30, every format version) - the photo's own scale, measured from its
+holes: `{ alongPxPerMm, acrossPxPerMm, how }`. A photo can be scaled differently along and
+across the board, and its outline need not be the board edge (B39), so stretching the board
+between the four corners puts the grid off the chips. With `scale` the grid is placed from the
+plug-C corner of the backplane edge (where the numbers start) at the two measured scales; the
+corners give only that corner and the two directions (along = mean of the top and bottom edges,
+across = mean of the two ends), and the far corners need not fall on the saved outline. It is
+used only with saved corners. `retroschematic measure-photo <sheet> [photo] [--save]` measures
+it: across from the 0.1 inch pin pitch of the DIP chips (60 steps), along from the step of the
+chip rows, the grid's number pitch (30 steps; along the board there is no long row of 0.1 inch
+holes, the chips stand across it), each by an autocorrelation of lines of the picture inside
+the outline. `how` keeps the numbers measured.
 
 **`pcb`** - the chip grid on the board photos:
 
@@ -651,6 +663,10 @@ example a level read from a BINT12 signal name, or a value only the SINTRAN sour
 | Field | What it is |
 |---|---|
 | `summary` | what the card does on the bus, in words |
+| `role` | `cpu` (the card issues every IOX cycle and is the bus master: no IOX address of its own) or `device` (it answers IOX at its own addresses); added 2026-11-30 |
+| `drives[]` | for a CPU card: `signal` (as the bus signal catalogue names it), `what`, `source`, `confidence` - the bus signals it drives |
+| `cycles[]` | for a CPU card: `name` (a cycle of the catalogue, such as `iox read`), `what`, `source`, `confidence` |
+| `builtIn[]` | devices a source puts physically on the card (console terminal and clock on a CPU card): `name`, `range`, `setting`, `ident`, `levels`, `source`, `confidence` (how sure it is on the card), `status`, `note` |
 | `addresses[]` | `range` (IOX addresses, or `unknown`), `setting` (thumbwheel, strap), `ident`, `levels`, `dma`, `source`, `confidence`, `status`, `note` |
 | `registers[]` | `offset` (from the base), `iox` (at the default setting), `access` (`read`, `write`, `read-write`, `unknown`), `name`, `meaning`, `source`, `confidence`, `status`, `note` |
 | `bits[]` | `register` (its IOX address, offset or name), `bit` (`3`, `11-12`), `name`, `meaning`, `access`, `source`, `confidence`, `status` |
@@ -663,7 +679,9 @@ example a level read from a BINT12 signal name, or a value only the SINTRAN sour
 
 The reader checks that a page names a document and, when it gives one, a `source` place the
 file has; that every url is a web address; that each address, register, bit, fact and conflict
-has its key field; and that a conflict keeps at least one side.
+has its key field; that a conflict keeps at least one side; that a card with role `cpu` has no
+`addresses` and each of its `registers` has a `note` starting with the name of a `builtIn` device;
+and that a card with role `device` has no `drives` or `cycles`.
 
 What a card has is not stored but found from the file (`CardFacts`): a component and a
 solder photo (in the file, or linked), the original pages (in the file, or only named), our

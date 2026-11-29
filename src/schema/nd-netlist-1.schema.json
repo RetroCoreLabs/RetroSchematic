@@ -1015,6 +1015,28 @@
                 }
               }
             }
+          },
+          "scale": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "alongPxPerMm",
+              "acrossPxPerMm"
+            ],
+            "description": "The photo's own scale, measured from its holes (retroschematic measure-photo): pixels per mm along the board and across it. When set, the grid is placed with these two scales from the plug-C corner of the backplane edge; the corners give only that corner and the two directions.",
+            "properties": {
+              "alongPxPerMm": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "acrossPxPerMm": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "how": {
+                "type": "string"
+              }
+            }
           }
         }
       }
@@ -1221,6 +1243,118 @@
       "properties": {
         "summary": {
           "type": "string"
+        },
+        "role": {
+          "enum": [
+            "cpu",
+            "device"
+          ],
+          "description": "What the card is on the bus: cpu issues IOX cycles and is the bus master (no IOX addresses of its own), device answers IOX at its own addresses."
+        },
+        "drives": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "signal"
+            ],
+            "properties": {
+              "signal": {
+                "type": "string"
+              },
+              "what": {
+                "type": "string"
+              },
+              "source": {
+                "type": "string"
+              },
+              "confidence": {
+                "enum": [
+                  "proven",
+                  "inferred",
+                  "unknown",
+                  "emulator-only"
+                ]
+              }
+            }
+          },
+          "description": "For a CPU card: the bus signals it drives as the originator of bus cycles (from the bus signal catalogue)."
+        },
+        "cycles": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "name"
+            ],
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "what": {
+                "type": "string"
+              },
+              "source": {
+                "type": "string"
+              },
+              "confidence": {
+                "enum": [
+                  "proven",
+                  "inferred",
+                  "unknown",
+                  "emulator-only"
+                ]
+              }
+            }
+          },
+          "description": "For a CPU card: the bus cycles it starts (the catalogue's cycles)."
+        },
+        "builtIn": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "name"
+            ],
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "range": {
+                "type": "string"
+              },
+              "setting": {
+                "type": "string"
+              },
+              "ident": {
+                "type": "string"
+              },
+              "levels": {
+                "type": "string"
+              },
+              "source": {
+                "type": "string"
+              },
+              "confidence": {
+                "enum": [
+                  "proven",
+                  "inferred",
+                  "unknown",
+                  "emulator-only"
+                ]
+              },
+              "status": {
+                "type": "string"
+              },
+              "note": {
+                "type": "string"
+              }
+            }
+          },
+          "description": "Devices a source puts physically on this card (console terminal, real-time clock on a CPU card); they answer IOX, the card itself does not."
         },
         "addresses": {
           "type": "array",

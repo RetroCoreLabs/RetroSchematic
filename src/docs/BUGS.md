@@ -1097,42 +1097,34 @@ moved half a step (5.08 mm) fails: worked out while building, 20 of the 160 bodi
 **Open.**
 - 64 of the 224 chip codes of the sheet have no measured body (the strip measurement joined them with a
   neighbour or missed them: mostly 40-pin chips, 75176s in the C/D bands, PALs, 74LS461s), so
-  for them the grid is not checked. One of them, 38G (a 74LS04 on the drawing) is beyond number 35: misread
-  or a real code, not checked against the drawing.
+  for them the grid is not checked. The code 38G (sheet 10) was a misreading of 30G, corrected
+  2026-11-30: the middle digit is a slashed zero, the same glyph as the 0 of "74LS04" and of pin
+  "10" beside it; 30G is a 74LS04 on sheet 13 too with pins 11 -> 10 free; the component photo
+  shows an SN74LS04N at 30G (docs/3207-readings/p10.txt).
 - Codes 15CD-20CD and 16G2 are not in the number-then-letter form and get no cell.
-- The board length on the photo: at the photo's own hole pitch (18.3 pixels per 0.1 inch) the
-  board measures about 362 mm edge to edge, not 367 mm. With the corners mapped to 367 mm the
-  number cells drift by up to about 26 pixels (0.36 of a step) from the chip lines, from row 1
-  to row 35. Which is right is open (the catalogue size, or the photo).
-  Counted 2026-11-29 in the ND PCB catalogue (pcb.json, `specifications.size` of every board
-  with ndSystem 100): 75 boards are 367 x 280 mm, 2 are 336 x 120 mm (3401 N-110 PCX Butterfly
-  CPU and MMS, 3402 N-110 PCX Butterfly Local Bus 2MB). Those 2 are not ND-100 bus cards: the
-  catalogue's own text says both are boards mounted in a PC (3402 has a PC AT bus connector).
-  Owner decision 2026-11-29: they are a board type of their own,
-  catalog/boards/nd110-pcx-card.json (336 x 120 mm), so every ND-100 bus card in the catalogue
-  is 367 x 280 mm. The manual ND-06.016.01 gives the plug edge as 366.8 mm.
-  **Slant checked 2026-11-29, it is not a slant.** Measured on the 3207 component photo
-  (2204 x 2780 pixels, board long side upright):
-  - The 0.1 inch hole pitch along the long side (a spectrum of the picture, strips of
-    1300 rows): 18.38, 18.35 and 18.27 pixels in the half at the plug-A end, 18.25 and 18.23 in
-    the half at the plug-C end (one strip gave no clear value). The end difference is 0.5 % at
-    most.
-  - The chip step (the 160 measured bodies, one fit over all letters with a change of step
-    along the board): 72.72 pixels per number at the plug-A end, 72.83 in the middle, 72.95 at
-    the plug-C end: 0.3 %, and the other way round from the hole pitch. The two do not agree on
-    which end is smaller, so neither shows a slant.
-  - The saved board corners: the plug edge is 2606 pixels long, the far edge 2622; the plug-A
-    end 2023 pixels wide, the plug-C end 2020. A true perspective fitted to the four corners
-    puts every point within 3.2 pixels of the corner blend the grid uses now: it cannot remove
-    a 26-pixel drift. So the mapping is not changed (test
-    Nd100GridTests.ThePhotoCorners_ShowNoSlantThatMovesTheGrid).
-  - What the photo does show: the 0.1 inch pitch across the board (pins along the short side)
-    is 18.01 to 18.11 pixels, the same at both ends, but along the board it is 18.2 to 18.4.
-    At the across pitch the outline measures about 284 x 368 mm, at the along pitch about
-    280 x 363 mm. So the picture is scaled about 1.4 % more along the board than across it, or
-    the outline is not the board edge (the plug housings stand out past the board edge at the
-    plug side, which would add to the width only). Which one is not known. This stays open:
-    the catalogue size (367 mm) and the photo's own along-board scale do not agree.- Row 1's edge: on the 3207 photo the chip of number 1 is about 3.5 mm (at hole scale) from
+- **Photo scale: corrected 2026-11-30 (owner: "correct it").** Each photo now stores its own two
+  scales, measured from the photo (`photos[].scale`, FORMAT.md; `retroschematic measure-photo`),
+  and the grid is placed with them from the plug-C corner instead of being stretched between the
+  four corners. On the 3207 component photo: across 18.121 px per 0.1 inch (the DIP pin pitch,
+  60 steps, each peak within 1.6 px of the line) = 7.1342 px/mm; along 72.666 px per 10.16 mm
+  (the chip-row step, 30 steps, peaks within 11.2 px) = 7.1521 px/mm. The two differ by 0.25 %.
+  The earlier along value (18.3 px per 0.1 inch, 1.4 %) was wrong: along the board there is no
+  long row of 0.1 inch holes (the chips stand across it), and a 0.1 inch search there finds side
+  peaks of the 0.4 inch chip-row pattern (18.0, 18.16, 18.34 px, the strongest changing from
+  strip to strip). Result (Nd100GridTests.WithTheScale_TheCellsNoLongerDriftFromTheChipRows):
+  the mean offset of the measured chip centres from their cell centres, per five numbers, stays
+  between -8.1 and -1.2 px from number 1 to 35 (no drift; a constant offset of about 0.7 mm,
+  see row 1's edge below); with the corner stretch it ran from -3.2 to +11.6 px. All 160
+  measured bodies still land each on its own chip code. Largest single offset 30.4 px (one body),
+  inside its 72.7 px cell.
+  **Still open:** the saved outline is not 367 x 280 mm at the photo's own scale. The board
+  mapped at the measured scales ends 11 to 19 px (1.5 to 2.7 mm) past the saved plug-A corners along,
+  and the outline is 23 px (3.2 mm) wider across than 280 mm. Across, the plug housings
+  stand out past the board edge at the plug side; along, the cause is not known. The outline is
+  now used only for the plug-C corner and the two directions, so this no longer moves the grid.
+  The solder-side photo has no saved corners and is not measured.
+  The slant check of 2026-11-29 stands (test ThePhotoCorners_ShowNoSlantThatMovesTheGrid).
+- Row 1's edge: on the 3207 photo the chip of number 1 is about 3.5 mm (at hole scale) from
   the plug-C end edge, not 5.1 mm. Kept at 5.1 mm as measured over 14 boards; open.
 - The delay line VALOR DL2182 coded 17F lies in the cell of 18F on the photo, and the one coded
   8H at about 8.8: delay lines may be coded by another rule. Not checked.

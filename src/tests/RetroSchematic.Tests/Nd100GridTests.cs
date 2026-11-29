@@ -9,6 +9,7 @@ using System.IO;
 using System.Text.Json;
 using NUnit.Framework;
 using RetroSchematic.Model;
+using RetroSchematic.Recognition;
 
 namespace RetroSchematic.Tests
 {
@@ -151,6 +152,34 @@ namespace RetroSchematic.Tests
             Assert.That(back.Pcb.Rows!.Count, Is.EqualTo(9));
         }
 
+        // 2026-11-30: the inverter first read 38G on sheet 10 is 30G (a slashed zero on the
+        // drawing; the photo shows an SN74LS04N at 30G; docs/3207-readings/p10.txt). Every
+        // number-then-letter chip code of the card is now inside the board's 1-35.
+        [Test]
+        public void EveryChipCodeOf3207_IsInsideTheBoardNumbers_And30GHasTheSheet10Inverter()
+        {
+            Netlist n = NetlistReader.ReadFile(Sheet3207);
+            List<string> outside = new();
+            bool found = false;
+            for (int b = 0; b < n.Blocks!.Count; b++)
+            {
+                for (int p = 0; p < n.Blocks[b].Parts.Count; p++)
+                {
+                    string r = n.Blocks[b].Parts[p].Ref;
+                    System.Text.RegularExpressions.Match m = System.Text.RegularExpressions.Regex.Match(r, "^([0-9]+)([A-J])$");
+                    if (m.Success && int.Parse(m.Groups[1].Value, System.Globalization.CultureInfo.InvariantCulture) > 35)
+                        outside.Add(r);
+                }
+                for (int g = 0; g < n.Blocks[b].Gates.Count; g++)
+                {
+                    if (n.Blocks[b].Gates[g].Part == "30G" && n.Blocks[b].Gates[g].Output == 10)
+                        found = true;
+                }
+            }
+            Assert.That(outside, Is.Empty);
+            Assert.That(found, Is.True, "30G pin 11 -> 10 on sheet 10");
+        }
+
         // Every chip body measured on the 3207 photo (without the grid) lies in the cell of a
         // chip position code of the 3207 sheet, in its own letter band, and no two in one cell.
         [Test]
@@ -196,7 +225,7 @@ namespace RetroSchematic.Tests
                         continue;
                     GridPoint[] q = new GridPoint[4];
                     for (int k = 0; k < 4; k++)
-                        q[k] = PcbGrid.ToPhoto(corners, t.Size, false, mm[k]);
+                        q[k] = PcbGrid.ToPhoto(corners, t.Size, false, n.Photos[0].Scale, mm[k]);
                     if (PcbGrid.Inside(q, at))
                         found = code;
                 }
@@ -212,6 +241,135 @@ namespace RetroSchematic.Tests
             Assert.That(chips, Is.EqualTo(160), "the measured chip bodies in the data file");
             Assert.That(wrong, Is.Empty);
             Assert.That(taken.Count, Is.EqualTo(160), "each measured chip on its own code");
+        }
+
+        // B39, owner decision 2026-11-30 "correct it": the photo's own two scales, measured from
+        // its holes, are stored with the photo; measuring again gives the stored numbers
+        [Test]
+        public void ThePhotoScale_IsMeasuredFromThePhotoItself()
+        {
+            Netlist n = NetlistReader.ReadFile(Sheet3207);
+            BoardPhoto photo = n.Photos![0];
+            Assert.That(photo.Scale, Is.Not.Null, "the component photo has its measured scale");
+            GridPoint[] corners = Corners(photo);
+            GreyImage image = GreyImage.FromFile(Path.Combine(Path.GetDirectoryName(Sheet3207)!, photo.File));
+            PhotoScale s = PhotoPitch.MeasureScale(image, corners, Nd100().Size, 10.16, out PitchResult along, out PitchResult across);
+            Assert.That(s.AlongPxPerMm, Is.EqualTo(photo.Scale!.AlongPxPerMm).Within(1e-9));
+            Assert.That(s.AcrossPxPerMm, Is.EqualTo(photo.Scale.AcrossPxPerMm).Within(1e-9));
+            // measured 2026-11-30: 72.666 px per chip-row step, 18.121 px per 0.1 inch pin pitch;
+            // the pin pitch is the cleaner repeat (each peak within 1.6 px of the line)
+            Assert.That(along.Px, Is.EqualTo(72.666).Within(0.001));
+            Assert.That(across.Px, Is.EqualTo(18.121).Within(0.001));
+            Assert.That(across.WorstPx, Is.LessThan(2));
+            Assert.That(along.WorstPx, Is.LessThan(12));
+            // the two directions differ by 0.25 percent, not the 1.4 percent B39 first read
+            Assert.That(s.AlongPxPerMm / s.AcrossPxPerMm, Is.EqualTo(1.0025).Within(0.0005));
+        }
+
+        // With the measured scale the number cells keep step with the chip rows from number 1
+        // to 35. Mean offset of the measured chip centres from their cell centre along the
+        // board, pixels, per group of five numbers: with the scale it stays between -8.1 and
+        // -1.2 (no drift, a constant offset of about 0.7 mm); with the four-corner stretch it
+        // ran from -3.2 to +11.6.
+        [Test]
+        public void WithTheScale_TheCellsNoLongerDriftFromTheChipRows()
+        {
+            Netlist n = NetlistReader.ReadFile(Sheet3207);
+            BoardTemplate t = Nd100();
+            GridPoint[] corners = Corners(n.Photos![0]);
+            double[] scaled = GroupOffsets(corners, t, n.Photos[0].Scale, out double worstScaled);
+            double[] stretched = GroupOffsets(corners, t, null, out _);
+            double lo = double.MaxValue, hi = double.MinValue;
+            for (int g = 0; g < scaled.Length; g++)
+            {
+                lo = System.Math.Min(lo, scaled[g]);
+                hi = System.Math.Max(hi, scaled[g]);
+            }
+            Assert.That(lo, Is.EqualTo(-8.1).Within(0.05));
+            Assert.That(hi, Is.EqualTo(-1.2).Within(0.05));
+            Assert.That(stretched[0], Is.EqualTo(-3.2).Within(0.05));
+            Assert.That(stretched[6], Is.EqualTo(11.6).Within(0.05));
+            // the end-to-end change: 6 px with the scale against 14.8 with the stretch
+            Assert.That(scaled[6] - scaled[0], Is.EqualTo(6.0).Within(0.05));
+            // one body sits 30.4 px off its cell centre, still inside its cell (a cell is
+            // 72.7 px long)
+            Assert.That(worstScaled, Is.EqualTo(30.4).Within(0.05));
+        }
+
+        // a solder-side photo is the board turned over: the scale mapping mirrors it, and the
+        // reverse mapping gives the board point back on both sides
+        [Test]
+        public void TheScaleMapping_GoesBothWays_OnBothSides()
+        {
+            GridPoint[] c = { new(2090, 87), new(2087, 2693), new(67, 2696), new(67, 74) };
+            BoardSize size = new() { WidthMm = 367, HeightMm = 280 };
+            PhotoScale s = new() { AlongPxPerMm = 7.15, AcrossPxPerMm = 7.13 };
+            GridPoint plugC = PcbGrid.ToPhoto(c, size, false, s, new GridPoint(367, 0));
+            Assert.That((plugC.X, plugC.Y), Is.EqualTo((2087.0, 2693.0)), "component side: the plug-C corner is the saved top right");
+            GridPoint mirrored = PcbGrid.ToPhoto(c, size, true, s, new GridPoint(367, 0));
+            Assert.That((mirrored.X, mirrored.Y), Is.EqualTo((2090.0, 87.0)), "solder side: it is the saved top left");
+            for (int side = 0; side < 2; side++)
+            {
+                GridPoint p = new(123.4, 56.7);
+                GridPoint px = PcbGrid.ToPhoto(c, size, side == 1, s, p);
+                GridPoint back = PcbGrid.FromPhoto(c, size, side == 1, s, px);
+                Assert.That(back.X, Is.EqualTo(p.X).Within(1e-9));
+                Assert.That(back.Y, Is.EqualTo(p.Y).Within(1e-9));
+                GridPoint bpx = PcbGrid.ToPhoto(c, size, side == 1, null, p);
+                GridPoint bback = PcbGrid.FromPhoto(c, size, side == 1, null, bpx);
+                Assert.That(bback.X, Is.EqualTo(p.X).Within(1e-6), "the corner blend reverses too");
+                Assert.That(bback.Y, Is.EqualTo(p.Y).Within(1e-6));
+            }
+            // 100 mm along is 715 px at 7.15 px/mm, 100 mm across 713 px at 7.13
+            GridPoint a = PcbGrid.ToPhoto(c, size, false, s, new GridPoint(267, 0)), b = PcbGrid.ToPhoto(c, size, false, s, new GridPoint(367, 100));
+            Assert.That(System.Math.Sqrt(((a.X - plugC.X) * (a.X - plugC.X)) + ((a.Y - plugC.Y) * (a.Y - plugC.Y))), Is.EqualTo(715).Within(1e-9));
+            Assert.That(System.Math.Sqrt(((b.X - plugC.X) * (b.X - plugC.X)) + ((b.Y - plugC.Y) * (b.Y - plugC.Y))), Is.EqualTo(713).Within(1e-9));
+        }
+
+        private static GridPoint[] Corners(BoardPhoto photo)
+        {
+            GridPoint[] corners = new GridPoint[4];
+            for (int i = 0; i < 4; i++)
+                corners[i] = new GridPoint(photo.Corners![i].X, photo.Corners[i].Y);
+            return corners;
+        }
+
+        // the mean signed distance (cell centre minus body centre, photo y) of the measured
+        // bodies, per group of five numbers (1-5, 6-10, .. 31-35), each body taken to the
+        // nearest number centre; also the largest single distance
+        private static double[] GroupOffsets(GridPoint[] corners, BoardTemplate t, PhotoScale? scale, out double worst)
+        {
+            using JsonDocument doc = JsonDocument.Parse(File.ReadAllText(Bodies));
+            JsonElement bodies = doc.RootElement.GetProperty("bodies");
+            double[] sum = new double[7];
+            int[] count = new int[7];
+            worst = 0;
+            for (int i = 0; i < bodies.GetArrayLength(); i++)
+            {
+                JsonElement e = bodies[i];
+                if (e.TryGetProperty("what", out _))
+                    continue;
+                double y = (e.GetProperty("y0").GetDouble() + e.GetProperty("y1").GetDouble()) / 2;
+                int bestNum = 0;
+                double best = double.MaxValue;
+                for (int num = 1; num <= 35; num++)
+                {
+                    double u = t.Size.WidthMm - 5.1 - (10.16 * (num - 0.5));
+                    double d = PcbGrid.ToPhoto(corners, t.Size, false, scale, new GridPoint(u, 140)).Y - y;
+                    if (System.Math.Abs(d) < System.Math.Abs(best))
+                    {
+                        best = d;
+                        bestNum = num;
+                    }
+                }
+                worst = System.Math.Max(worst, System.Math.Abs(best));
+                sum[(bestNum - 1) / 5] += best;
+                count[(bestNum - 1) / 5]++;
+            }
+            for (int g = 0; g < 7; g++)
+                sum[g] = System.Math.Round(sum[g] / count[g], 1);
+            worst = System.Math.Round(worst, 1);
+            return sum;
         }
 
         // the eight numbers of the perspective that takes the board rectangle (mm, corners in

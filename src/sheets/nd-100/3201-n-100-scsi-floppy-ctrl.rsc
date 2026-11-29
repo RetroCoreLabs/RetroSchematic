@@ -294,6 +294,7 @@
   },
   "io": {
     "summary": "Card 3201 / 3204 / 3205 / 3206 / 3207 - N-100 SCSI/Floppy Controller",
+    "role": "device",
     "addresses": [
       {
         "range": "144300-144377",

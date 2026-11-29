@@ -444,61 +444,272 @@
     "note": "Card file made 2026-11-29 from the research on the ND-100 cards emulated in RetroCore and nd100x; no drawing of ours and no original schematic in the repository. The catalogue has 11 boards with card number 3202 (part numbers 350002, 350102, 350103, 350104, 350105, 350106, 350108, 350109, 350110, 350112, 350178); the board section is the first."
   },
   "io": {
-    "summary": "Card 3202 - ND-120 CX CPU and memory on one board: console UART (2661), real-time clock and panel processor on the CPU; their IOX addresses are not in any ND-120 manual we have",
-    "addresses": [
+    "summary": "Card 3202 - ND-120 CX CPU and memory on one board: issues every IOX cycle on the ND-100 bus (bus master, no IOX address of its own); built onto the board: console UART (2661), real-time clock and panel processor",
+    "role": "cpu",
+    "drives": [
       {
+        "signal": "BD1",
+        "what": "driven by the CPU (source and used both CMI (CPU, memory, I/O); seen from an I/O card: bidir)",
+        "source": "catalog/signals/nd-bus-nd100.json: ND-06.016.01 NORD-100 Input/Output System, Appendix F.2 NORD-100 Backplane Table, printed page F-2, PDF page 214 (read from the page image), source column names C (CPU). The table is the NORD-100 bus table; that ND-110 and ND-120 use the same plug C is stated in NDInsight only (catalogue machineNote), not in an ND manual here, so for this card it is inferred.",
+        "confidence": "inferred"
+      },
+      {
+        "signal": "BD3",
+        "what": "driven by the CPU (source and used both CMI (CPU, memory, I/O); seen from an I/O card: bidir)",
+        "source": "catalog/signals/nd-bus-nd100.json: ND-06.016.01 NORD-100 Input/Output System, Appendix F.2 NORD-100 Backplane Table, printed page F-2, PDF page 214 (read from the page image), source column names C (CPU). The table is the NORD-100 bus table; that ND-110 and ND-120 use the same plug C is stated in NDInsight only (catalogue machineNote), not in an ND manual here, so for this card it is inferred.",
+        "confidence": "inferred"
+      },
+      {
+        "signal": "BD5",
+        "what": "driven by the CPU (source and used both CMI (CPU, memory, I/O); seen from an I/O card: bidir)",
+        "source": "catalog/signals/nd-bus-nd100.json: ND-06.016.01 NORD-100 Input/Output System, Appendix F.2 NORD-100 Backplane Table, printed page F-2, PDF page 214 (read from the page image), source column names C (CPU). The table is the NORD-100 bus table; that ND-110 and ND-120 use the same plug C is stated in NDInsight only (catalogue machineNote), not in an ND manual here, so for this card it is inferred.",
+        "confidence": "inferred"
+      },
+      {
+        "signal": "BD7",
+        "what": "driven by the CPU (source and used both CMI (CPU, memory, I/O); seen from an I/O card: bidir)",
+        "source": "catalog/signals/nd-bus-nd100.json: ND-06.016.01 NORD-100 Input/Output System, Appendix F.2 NORD-100 Backplane Table, printed page F-2, PDF page 214 (read from the page image), source column names C (CPU). The table is the NORD-100 bus table; that ND-110 and ND-120 use the same plug C is stated in NDInsight only (catalogue machineNote), not in an ND manual here, so for this card it is inferred.",
+        "confidence": "inferred"
+      },
+      {
+        "signal": "BD9",
+        "what": "driven by the CPU (source and used both CMI (CPU, memory, I/O); seen from an I/O card: bidir)",
+        "source": "catalog/signals/nd-bus-nd100.json: ND-06.016.01 NORD-100 Input/Output System, Appendix F.2 NORD-100 Backplane Table, printed page F-2, PDF page 214 (read from the page image), source column names C (CPU). The table is the NORD-100 bus table; that ND-110 and ND-120 use the same plug C is stated in NDInsight only (catalogue machineNote), not in an ND manual here, so for this card it is inferred.",
+        "confidence": "inferred"
+      },
+      {
+        "signal": "BD11",
+        "what": "driven by the CPU (source and used both CMI (CPU, memory, I/O); seen from an I/O card: bidir)",
+        "source": "catalog/signals/nd-bus-nd100.json: ND-06.016.01 NORD-100 Input/Output System, Appendix F.2 NORD-100 Backplane Table, printed page F-2, PDF page 214 (read from the page image), source column names C (CPU). The table is the NORD-100 bus table; that ND-110 and ND-120 use the same plug C is stated in NDInsight only (catalogue machineNote), not in an ND manual here, so for this card it is inferred.",
+        "confidence": "inferred"
+      },
+      {
+        "signal": "BD13",
+        "what": "driven by the CPU (source and used both CMI (CPU, memory, I/O); seen from an I/O card: bidir)",
+        "source": "catalog/signals/nd-bus-nd100.json: ND-06.016.01 NORD-100 Input/Output System, Appendix F.2 NORD-100 Backplane Table, printed page F-2, PDF page 214 (read from the page image), source column names C (CPU). The table is the NORD-100 bus table; that ND-110 and ND-120 use the same plug C is stated in NDInsight only (catalogue machineNote), not in an ND manual here, so for this card it is inferred.",
+        "confidence": "inferred"
+      },
+      {
+        "signal": "BD15",
+        "what": "driven by the CPU (source and used both CMI (CPU, memory, I/O); seen from an I/O card: bidir)",
+        "source": "catalog/signals/nd-bus-nd100.json: ND-06.016.01 NORD-100 Input/Output System, Appendix F.2 NORD-100 Backplane Table, printed page F-2, PDF page 214 (read from the page image), source column names C (CPU). The table is the NORD-100 bus table; that ND-110 and ND-120 use the same plug C is stated in NDInsight only (catalogue machineNote), not in an ND manual here, so for this card it is inferred.",
+        "confidence": "inferred"
+      },
+      {
+        "signal": "BREF",
+        "what": "driven by the CPU (table: source C, used M; seen from an I/O card: not used by I/O cards)",
+        "source": "catalog/signals/nd-bus-nd100.json: ND-06.016.01 NORD-100 Input/Output System, Appendix F.2 NORD-100 Backplane Table, printed page F-2, PDF page 214 (read from the page image), source column names C (CPU). The table is the NORD-100 bus table; that ND-110 and ND-120 use the same plug C is stated in NDInsight only (catalogue machineNote), not in an ND manual here, so for this card it is inferred.",
+        "confidence": "inferred"
+      },
+      {
+        "signal": "BINPUT",
+        "what": "driven by the CPU (table: source CI, used CM; seen from an I/O card: out, wired OR (shared))",
+        "source": "catalog/signals/nd-bus-nd100.json: ND-06.016.01 NORD-100 Input/Output System, Appendix F.2 NORD-100 Backplane Table, printed page F-2, PDF page 214 (read from the page image), source column names C (CPU). The table is the NORD-100 bus table; that ND-110 and ND-120 use the same plug C is stated in NDInsight only (catalogue machineNote), not in an ND manual here, so for this card it is inferred.",
+        "confidence": "inferred"
+      },
+      {
+        "signal": "BDRY",
+        "what": "driven by the CPU (source and used both CMI (CPU, memory, I/O); seen from an I/O card: bidir)",
+        "source": "catalog/signals/nd-bus-nd100.json: ND-06.016.01 NORD-100 Input/Output System, Appendix F.2 NORD-100 Backplane Table, printed page F-2, PDF page 214 (read from the page image), source column names C (CPU). The table is the NORD-100 bus table; that ND-110 and ND-120 use the same plug C is stated in NDInsight only (catalogue machineNote), not in an ND manual here, so for this card it is inferred.",
+        "confidence": "inferred"
+      },
+      {
+        "signal": "BAPR",
+        "what": "driven by the CPU (table: source CI, used MI; seen from an I/O card: bidir, wired OR (shared))",
+        "source": "catalog/signals/nd-bus-nd100.json: ND-06.016.01 NORD-100 Input/Output System, Appendix F.2 NORD-100 Backplane Table, printed page F-2, PDF page 214 (read from the page image), source column names C (CPU). The table is the NORD-100 bus table; that ND-110 and ND-120 use the same plug C is stated in NDInsight only (catalogue machineNote), not in an ND manual here, so for this card it is inferred.",
+        "confidence": "inferred"
+      },
+      {
+        "signal": "INIDENT",
+        "what": "driven by the CPU (table: source CI, used I; the card receives IN... and gives OUT... (text F.2); seen from an I/O card: in)",
+        "source": "catalog/signals/nd-bus-nd100.json: ND-06.016.01 NORD-100 Input/Output System, Appendix F.2 NORD-100 Backplane Table, printed page F-2, PDF page 214 (read from the page image), source column names C (CPU). The table is the NORD-100 bus table; that ND-110 and ND-120 use the same plug C is stated in NDInsight only (catalogue machineNote), not in an ND manual here, so for this card it is inferred.",
+        "confidence": "inferred"
+      },
+      {
+        "signal": "INGRANT",
+        "what": "driven by the CPU (table: source CI, used I; the card receives IN... and gives OUT... (text F.2); seen from an I/O card: in)",
+        "source": "catalog/signals/nd-bus-nd100.json: ND-06.016.01 NORD-100 Input/Output System, Appendix F.2 NORD-100 Backplane Table, printed page F-2, PDF page 214 (read from the page image), source column names C (CPU). The table is the NORD-100 bus table; that ND-110 and ND-120 use the same plug C is stated in NDInsight only (catalogue machineNote), not in an ND manual here, so for this card it is inferred.",
+        "confidence": "inferred"
+      },
+      {
+        "signal": "BD16",
+        "what": "driven by the CPU (source and used both CMI (CPU, memory, I/O); seen from an I/O card: bidir)",
+        "source": "catalog/signals/nd-bus-nd100.json: ND-06.016.01 NORD-100 Input/Output System, Appendix F.2 NORD-100 Backplane Table, printed page F-2, PDF page 214 (read from the page image), source column names C (CPU). The table is the NORD-100 bus table; that ND-110 and ND-120 use the same plug C is stated in NDInsight only (catalogue machineNote), not in an ND manual here, so for this card it is inferred.",
+        "confidence": "inferred"
+      },
+      {
+        "signal": "BD17",
+        "what": "driven by the CPU (source and used both CMI (CPU, memory, I/O); seen from an I/O card: bidir)",
+        "source": "catalog/signals/nd-bus-nd100.json: ND-06.016.01 NORD-100 Input/Output System, Appendix F.2 NORD-100 Backplane Table, printed page F-2, PDF page 214 (read from the page image), source column names C (CPU). The table is the NORD-100 bus table; that ND-110 and ND-120 use the same plug C is stated in NDInsight only (catalogue machineNote), not in an ND manual here, so for this card it is inferred.",
+        "confidence": "inferred"
+      },
+      {
+        "signal": "BD18",
+        "what": "driven by the CPU (source and used both CMI (CPU, memory, I/O); seen from an I/O card: bidir)",
+        "source": "catalog/signals/nd-bus-nd100.json: ND-06.016.01 NORD-100 Input/Output System, Appendix F.2 NORD-100 Backplane Table, printed page F-2, PDF page 214 (read from the page image), source column names C (CPU). The table is the NORD-100 bus table; that ND-110 and ND-120 use the same plug C is stated in NDInsight only (catalogue machineNote), not in an ND manual here, so for this card it is inferred.",
+        "confidence": "inferred"
+      },
+      {
+        "signal": "BD19",
+        "what": "driven by the CPU (source and used both CMI (CPU, memory, I/O); seen from an I/O card: bidir)",
+        "source": "catalog/signals/nd-bus-nd100.json: ND-06.016.01 NORD-100 Input/Output System, Appendix F.2 NORD-100 Backplane Table, printed page F-2, PDF page 214 (read from the page image), source column names C (CPU). The table is the NORD-100 bus table; that ND-110 and ND-120 use the same plug C is stated in NDInsight only (catalogue machineNote), not in an ND manual here, so for this card it is inferred.",
+        "confidence": "inferred"
+      },
+      {
+        "signal": "BD20",
+        "what": "driven by the CPU (source and used both CMI (CPU, memory, I/O); seen from an I/O card: bidir)",
+        "source": "catalog/signals/nd-bus-nd100.json: ND-06.016.01 NORD-100 Input/Output System, Appendix F.2 NORD-100 Backplane Table, printed page F-2, PDF page 214 (read from the page image), source column names C (CPU). The table is the NORD-100 bus table; that ND-110 and ND-120 use the same plug C is stated in NDInsight only (catalogue machineNote), not in an ND manual here, so for this card it is inferred.",
+        "confidence": "inferred"
+      },
+      {
+        "signal": "BD21",
+        "what": "driven by the CPU (source and used both CMI (CPU, memory, I/O); seen from an I/O card: bidir)",
+        "source": "catalog/signals/nd-bus-nd100.json: ND-06.016.01 NORD-100 Input/Output System, Appendix F.2 NORD-100 Backplane Table, printed page F-2, PDF page 214 (read from the page image), source column names C (CPU). The table is the NORD-100 bus table; that ND-110 and ND-120 use the same plug C is stated in NDInsight only (catalogue machineNote), not in an ND manual here, so for this card it is inferred.",
+        "confidence": "inferred"
+      },
+      {
+        "signal": "BD22",
+        "what": "driven by the CPU (source and used both CMI (CPU, memory, I/O); seen from an I/O card: bidir)",
+        "source": "catalog/signals/nd-bus-nd100.json: ND-06.016.01 NORD-100 Input/Output System, Appendix F.2 NORD-100 Backplane Table, printed page F-2, PDF page 214 (read from the page image), source column names C (CPU). The table is the NORD-100 bus table; that ND-110 and ND-120 use the same plug C is stated in NDInsight only (catalogue machineNote), not in an ND manual here, so for this card it is inferred.",
+        "confidence": "inferred"
+      },
+      {
+        "signal": "BD23",
+        "what": "driven by the CPU (source and used both CMI (CPU, memory, I/O); seen from an I/O card: bidir)",
+        "source": "catalog/signals/nd-bus-nd100.json: ND-06.016.01 NORD-100 Input/Output System, Appendix F.2 NORD-100 Backplane Table, printed page F-2, PDF page 214 (read from the page image), source column names C (CPU). The table is the NORD-100 bus table; that ND-110 and ND-120 use the same plug C is stated in NDInsight only (catalogue machineNote), not in an ND manual here, so for this card it is inferred.",
+        "confidence": "inferred"
+      },
+      {
+        "signal": "RUN",
+        "what": "driven by the CPU (table: source C, used I; seen from an I/O card: in)",
+        "source": "catalog/signals/nd-bus-nd100.json: ND-06.016.01 NORD-100 Input/Output System, Appendix F.2 NORD-100 Backplane Table, printed page F-2, PDF page 214 (read from the page image), source column names C (CPU). The table is the NORD-100 bus table; that ND-110 and ND-120 use the same plug C is stated in NDInsight only (catalogue machineNote), not in an ND manual here, so for this card it is inferred.",
+        "confidence": "inferred"
+      },
+      {
+        "signal": "BINACK",
+        "what": "driven by the CPU (table: source C, used I; seen from an I/O card: in)",
+        "source": "catalog/signals/nd-bus-nd100.json: ND-06.016.01 NORD-100 Input/Output System, Appendix F.2 NORD-100 Backplane Table, printed page F-2, PDF page 214 (read from the page image), source column names C (CPU). The table is the NORD-100 bus table; that ND-110 and ND-120 use the same plug C is stated in NDInsight only (catalogue machineNote), not in an ND manual here, so for this card it is inferred.",
+        "confidence": "inferred"
+      },
+      {
+        "signal": "BMCL",
+        "what": "driven by the CPU (table: source CI, used CMI; seen from an I/O card: bidir, wired OR (shared))",
+        "source": "catalog/signals/nd-bus-nd100.json: ND-06.016.01 NORD-100 Input/Output System, Appendix F.2 NORD-100 Backplane Table, printed page F-2, PDF page 214 (read from the page image), source column names C (CPU). The table is the NORD-100 bus table; that ND-110 and ND-120 use the same plug C is stated in NDInsight only (catalogue machineNote), not in an ND manual here, so for this card it is inferred.",
+        "confidence": "inferred"
+      },
+      {
+        "signal": "BD0",
+        "what": "driven by the CPU (source and used both CMI (CPU, memory, I/O); seen from an I/O card: bidir)",
+        "source": "catalog/signals/nd-bus-nd100.json: ND-06.016.01 NORD-100 Input/Output System, Appendix F.2 NORD-100 Backplane Table, printed page F-2, PDF page 214 (read from the page image), source column names C (CPU). The table is the NORD-100 bus table; that ND-110 and ND-120 use the same plug C is stated in NDInsight only (catalogue machineNote), not in an ND manual here, so for this card it is inferred.",
+        "confidence": "inferred"
+      },
+      {
+        "signal": "BD2",
+        "what": "driven by the CPU (source and used both CMI (CPU, memory, I/O); seen from an I/O card: bidir)",
+        "source": "catalog/signals/nd-bus-nd100.json: ND-06.016.01 NORD-100 Input/Output System, Appendix F.2 NORD-100 Backplane Table, printed page F-2, PDF page 214 (read from the page image), source column names C (CPU). The table is the NORD-100 bus table; that ND-110 and ND-120 use the same plug C is stated in NDInsight only (catalogue machineNote), not in an ND manual here, so for this card it is inferred.",
+        "confidence": "inferred"
+      },
+      {
+        "signal": "BD4",
+        "what": "driven by the CPU (source and used both CMI (CPU, memory, I/O); seen from an I/O card: bidir)",
+        "source": "catalog/signals/nd-bus-nd100.json: ND-06.016.01 NORD-100 Input/Output System, Appendix F.2 NORD-100 Backplane Table, printed page F-2, PDF page 214 (read from the page image), source column names C (CPU). The table is the NORD-100 bus table; that ND-110 and ND-120 use the same plug C is stated in NDInsight only (catalogue machineNote), not in an ND manual here, so for this card it is inferred.",
+        "confidence": "inferred"
+      },
+      {
+        "signal": "BD6",
+        "what": "driven by the CPU (source and used both CMI (CPU, memory, I/O); seen from an I/O card: bidir)",
+        "source": "catalog/signals/nd-bus-nd100.json: ND-06.016.01 NORD-100 Input/Output System, Appendix F.2 NORD-100 Backplane Table, printed page F-2, PDF page 214 (read from the page image), source column names C (CPU). The table is the NORD-100 bus table; that ND-110 and ND-120 use the same plug C is stated in NDInsight only (catalogue machineNote), not in an ND manual here, so for this card it is inferred.",
+        "confidence": "inferred"
+      },
+      {
+        "signal": "BD8",
+        "what": "driven by the CPU (source and used both CMI (CPU, memory, I/O); seen from an I/O card: bidir)",
+        "source": "catalog/signals/nd-bus-nd100.json: ND-06.016.01 NORD-100 Input/Output System, Appendix F.2 NORD-100 Backplane Table, printed page F-2, PDF page 214 (read from the page image), source column names C (CPU). The table is the NORD-100 bus table; that ND-110 and ND-120 use the same plug C is stated in NDInsight only (catalogue machineNote), not in an ND manual here, so for this card it is inferred.",
+        "confidence": "inferred"
+      },
+      {
+        "signal": "BD10",
+        "what": "driven by the CPU (source and used both CMI (CPU, memory, I/O); seen from an I/O card: bidir)",
+        "source": "catalog/signals/nd-bus-nd100.json: ND-06.016.01 NORD-100 Input/Output System, Appendix F.2 NORD-100 Backplane Table, printed page F-2, PDF page 214 (read from the page image), source column names C (CPU). The table is the NORD-100 bus table; that ND-110 and ND-120 use the same plug C is stated in NDInsight only (catalogue machineNote), not in an ND manual here, so for this card it is inferred.",
+        "confidence": "inferred"
+      },
+      {
+        "signal": "BD12",
+        "what": "driven by the CPU (source and used both CMI (CPU, memory, I/O); seen from an I/O card: bidir)",
+        "source": "catalog/signals/nd-bus-nd100.json: ND-06.016.01 NORD-100 Input/Output System, Appendix F.2 NORD-100 Backplane Table, printed page F-2, PDF page 214 (read from the page image), source column names C (CPU). The table is the NORD-100 bus table; that ND-110 and ND-120 use the same plug C is stated in NDInsight only (catalogue machineNote), not in an ND manual here, so for this card it is inferred.",
+        "confidence": "inferred"
+      },
+      {
+        "signal": "BD14",
+        "what": "driven by the CPU (source and used both CMI (CPU, memory, I/O); seen from an I/O card: bidir)",
+        "source": "catalog/signals/nd-bus-nd100.json: ND-06.016.01 NORD-100 Input/Output System, Appendix F.2 NORD-100 Backplane Table, printed page F-2, PDF page 214 (read from the page image), source column names C (CPU). The table is the NORD-100 bus table; that ND-110 and ND-120 use the same plug C is stated in NDInsight only (catalogue machineNote), not in an ND manual here, so for this card it is inferred.",
+        "confidence": "inferred"
+      },
+      {
+        "signal": "BDAP",
+        "what": "driven by the CPU (source and used both CMI (CPU, memory, I/O); seen from an I/O card: bidir)",
+        "source": "catalog/signals/nd-bus-nd100.json: ND-06.016.01 NORD-100 Input/Output System, Appendix F.2 NORD-100 Backplane Table, printed page F-2, PDF page 214 (read from the page image), source column names C (CPU). The table is the NORD-100 bus table; that ND-110 and ND-120 use the same plug C is stated in NDInsight only (catalogue machineNote), not in an ND manual here, so for this card it is inferred.",
+        "confidence": "inferred"
+      },
+      {
+        "signal": "BIOXE",
+        "what": "driven by the CPU (table: source C, used I; seen from an I/O card: in)",
+        "source": "catalog/signals/nd-bus-nd100.json: ND-06.016.01 NORD-100 Input/Output System, Appendix F.2 NORD-100 Backplane Table, printed page F-2, PDF page 214 (read from the page image), source column names C (CPU). The table is the NORD-100 bus table; that ND-110 and ND-120 use the same plug C is stated in NDInsight only (catalogue machineNote), not in an ND manual here, so for this card it is inferred.",
+        "confidence": "inferred"
+      },
+      {
+        "signal": "BMEM",
+        "what": "driven by the CPU (table: source C, used MI; seen from an I/O card: in)",
+        "source": "catalog/signals/nd-bus-nd100.json: ND-06.016.01 NORD-100 Input/Output System, Appendix F.2 NORD-100 Backplane Table, printed page F-2, PDF page 214 (read from the page image), source column names C (CPU). The table is the NORD-100 bus table; that ND-110 and ND-120 use the same plug C is stated in NDInsight only (catalogue machineNote), not in an ND manual here, so for this card it is inferred.",
+        "confidence": "inferred"
+      },
+      {
+        "signal": "OUTIDENT",
+        "what": "driven by the CPU (table: source CI, used I; passed on to the next position (text F.2); seen from an I/O card: out)",
+        "source": "catalog/signals/nd-bus-nd100.json: ND-06.016.01 NORD-100 Input/Output System, Appendix F.2 NORD-100 Backplane Table, printed page F-2, PDF page 214 (read from the page image), source column names C (CPU). The table is the NORD-100 bus table; that ND-110 and ND-120 use the same plug C is stated in NDInsight only (catalogue machineNote), not in an ND manual here, so for this card it is inferred.",
+        "confidence": "inferred"
+      },
+      {
+        "signal": "OUTGRANT",
+        "what": "driven by the CPU (table: source CI, used I; passed on to the next position (text F.2); seen from an I/O card: out)",
+        "source": "catalog/signals/nd-bus-nd100.json: ND-06.016.01 NORD-100 Input/Output System, Appendix F.2 NORD-100 Backplane Table, printed page F-2, PDF page 214 (read from the page image), source column names C (CPU). The table is the NORD-100 bus table; that ND-110 and ND-120 use the same plug C is stated in NDInsight only (catalogue machineNote), not in an ND manual here, so for this card it is inferred.",
+        "confidence": "inferred"
+      }
+    ],
+    "cycles": [
+      {
+        "name": "iox write",
+        "what": "the CPU starts it: set BD = {address}; set BAPR 0; wait 50 ns; set BAPR 1; set BD = {value}; wait 40 ns; set BIOXE 0; await BDRY active max 8 us; set BIOXE 1; set BD = Z",
+        "source": "catalog/signals/nd-bus-nd100.json cycles: ND-06.016.01 printed pages III-2-7 to III-2-10, Fig. III.2.4. The table is the NORD-100 bus table; that ND-110 and ND-120 use the same plug C is stated in NDInsight only (catalogue machineNote), not in an ND manual here, so for this card it is inferred.",
+        "confidence": "inferred"
+      },
+      {
+        "name": "iox read",
+        "what": "the CPU starts it: set BD = {address}; set BAPR 0; wait 50 ns; set BAPR 1; set BD = {wda}; set BIOXE 0; await BINPUT active max 8 us; set BD = Z; wait 75 ns; set BINACK 0; await BDRY active max 8 us; read BD; set BIOXE 1; set BINACK 1",
+        "source": "catalog/signals/nd-bus-nd100.json cycles: ND-06.016.01 printed pages III-2-7 to III-2-10, Fig. III.2.5. The table is the NORD-100 bus table; that ND-110 and ND-120 use the same plug C is stated in NDInsight only (catalogue machineNote), not in an ND manual here, so for this card it is inferred.",
+        "confidence": "inferred"
+      }
+    ],
+    "builtIn": [
+      {
+        "name": "Console terminal 1 (2661 UART)",
         "range": "300-307",
         "setting": "unknown",
         "ident": "unknown",
         "levels": "10 output (read); 12 input not stated for the ND-120",
-        "dma": "no",
         "source": "NDInsight Reference-Manuals/ND-06.031.1 EN ND-110 and ND-120 Microprogrammer's Guide.md:919 ('In ND-120, enable the UART ... 2661 UART'), :941 ('Set terminal #1 in OPCOM (console)'), :945 (output interrupt on level 10 from terminal #1), :1140; SINTRAN NPL-SOURCE PH-P2-MEMTOF.NPL:252-258 and 373-380 (IOX 302, 300, 303, 306, 305 on the console); RetroCore Emulated.HW/ND/CPU/NDBUS/NDBusTerminal.cs:385 (address 300, ident 1), :476 (level 10, 12 for input); nd100x src/devices/terminal/device_terminal.c:48 (0300, ident 01), :647 (level 10). Both emulators put it on the bus, the same for every CPU card",
-        "confidence": "inferred",
-        "status": "UART on the CPU: PROVEN (MPG). Address 300-307: MATCHES-SINTRAN and the emulators only; the ND-120 functional description (ND-06.030) is not in NDInsight",
-        "note": "Console terminal 1"
+        "confidence": "proven",
+        "status": "On the card: PROVEN (Microprogrammer's Guide :919, the 2661 UART of the ND-120). Address 300-307 and level 10: the ND-100 console address SINTRAN uses; ident and strap: no ND-120 manual here gives them"
       },
       {
+        "name": "Real-time clock",
         "range": "10-13",
         "setting": "unknown",
         "ident": "unknown",
         "levels": "unknown (every 20 ms the clock gives a panel interrupt inside the CPU, MPG:995)",
-        "dma": "no",
         "source": "NDInsight Reference-Manuals/ND-06.031.1 EN ND-110 and ND-120 Microprogrammer's Guide.md:940 ('Reset real time clock'), :995 (CLRTC); pcb.json 350002 ('an onboard RTC (Real Time Clock) with battery backup'); SINTRAN NPL-SOURCE IP-P2-SCSI-DISK.NPL:457 ('IOX 12 % READ RT CLOCK STATUS'), :459 ('IOX 13 % REMOVE CLOCK INTERRUPT'); MP-P2-2.NPL:151 (ENT13, IOX DCONT RTCLD = IOX 13) and PH-P2-RESTART.NPL:600, 602; RTCLD = 000010 in SYMBOLS/J/FILSYS-SYMBOLS.SYMB.TXT:387; RetroCore NDBusRTC.cs:400-403 (address 010, 4 registers, ident 01, level 13); nd100x src/devices/rtc/device_rtc.c:376-379 (010-013, ident 01, level 13)",
-        "confidence": "inferred",
-        "status": "On the card: PROVEN (catalogue text, MPG). Address 10-13: MATCHES-SINTRAN and the emulators only",
-        "note": "Real-time clock"
-      }
-    ],
-    "registers": [
-      {
-        "offset": "unknown (IOX 100115)",
-        "iox": "100115",
-        "access": "write",
-        "name": "ECCR - error correction control register (physically on the memory cards)",
-        "source": "RetroCore: Instructions.SystemControlInstructions.cs:619-641 (UpdateMemoryIO, case 0x804D) -> Registers.MMS.cs:161-199; also reached by TRR ECCR (Registers.cs:478-479); nd100x: cpu_instr.c:810-829 (update_memory_io); manual: ND-06.015.02 5.8.1 (md 5270-5302) and 5.x \"TRR ECCR is converted to IOXT 100115\" (md 5842-5844); ND-06.016.01 md 1182-1186; device table md 10414",
         "confidence": "proven",
-        "status": "PROVEN",
-        "note": "CPU-side registers that answer IOX addresses"
-      },
-      {
-        "offset": "unknown (IOX 100000-100777 except 100115 and 100400-100437)",
-        "iox": "100000-100777 except 100115 and 100400-100437",
-        "access": "unknown",
-        "name": "\"system control registers via the ND-100 bus\"",
-        "source": "RetroCore: logged, then passed to the bus (:621-640); nd100x: passed to the bus; manual: ND-06.015.02 md 5842",
-        "confidence": "proven",
-        "status": "PROVEN range; no other register modelled",
-        "note": "CPU-side registers that answer IOX addresses"
-      },
-      {
-        "offset": "unknown (IOX 0, 2, 5)",
-        "iox": "0, 2, 5",
-        "access": "read-write",
-        "name": "none - RetroCore REDIRECTS IOX 0 -> 300, 2 -> 302, 5 -> 305 (console terminal) for \"some TPA programs\"",
-        "source": "RetroCore: Instructions.SystemControlInstructions.cs:642-662, marked \"HACK\"; nd100x: not present (searched cpu_instr.c for the remap)",
-        "confidence": "emulator-only",
-        "status": "EMULATOR-ONLY. Side effect: on the ND-10 model IOX 5 can never reach NDBusMemoryParity (IOX 4-7) and IOX 2 can never reach the rack controller (1-3)",
-        "note": "CPU-side registers that answer IOX addresses"
+        "status": "On the card: PROVEN (catalogue text, Microprogrammer's Guide :940, :995). Address 10-13 and level 13: the ND-100 clock address SINTRAN uses; ident: no ND-120 manual here gives it"
       }
     ],
     "facts": [
@@ -513,7 +724,7 @@
         "confidence": "unknown"
       },
       {
-        "text": "Not in NDInsight: ND-06.030 'ND-110 and ND-120 Functional Description' and ND-30.080 ND-120 Installation Guide (named in NDInsight Reference-Manuals/ND-06.031.1 EN ND-110 and ND-120 Microprogrammer's Guide.md:77-78; listed as wanted in NDInsight History/OCR-WANTED.md:148). So the ident codes and the console strap of the ND-120 are unknown.",
+        "text": "The ident codes and the console strap of the devices built onto the ND-120 board are in ND-06.030 'ND-110 and ND-120 Functional Description' and ND-30.080 ND-120 Installation Guide, which are not in NDInsight (named in the Microprogrammer's Guide :77-78; wanted in NDInsight History/OCR-WANTED.md:148).",
         "source": "NDInsight",
         "confidence": "unknown"
       },
@@ -523,7 +734,7 @@
         "confidence": "proven"
       },
       {
-        "text": "Research summary row: 3202 ND-120 CX CPU (tied by the CPU version code); IOX at the default setting no IOX of its own (ECCR at IOXT 100115, write only); ident -; level -; DMA -; RetroCore CpuND100; nd100x cpu",
+        "text": "Research summary row: 3202 ND-120 CX CPU (tied by the CPU version code); the CPU issues IOX and has no IOX address of its own (TRR ECCR becomes IOXT 100115, answered by the memory cards); RetroCore CpuND100; nd100x cpu",
         "source": "the detailed tables below",
         "confidence": "unknown"
       },
@@ -576,6 +787,21 @@
         "text": "CPU-side registers that answer IOX addresses: ECCR bits (write): 0 simulate error in bit 0; 1 simulate error in bit 15; 2 ANY - interrupt on every error (0 = only multiple-bit); 3 DIS - disable correction and parity interrupt (codes still generated on write); 4 simulate error in bit 6; 5-15 not assigned. ND-06.015.02 5.8.1, PROVEN. RetroCore Registers.MMS.cs:96-124; nd100x uses the same bit numbers (cpu_mms.c:1244-1347). Both say \"Test #5 in MEMORY D00 fails\" in the handler comment.",
         "source": "research notes (see the text)",
         "confidence": "proven"
+      },
+      {
+        "text": "IOX the CPU issues, not an address of the CPU card: IOX 100115 - ECCR - error correction control register (physically on the memory cards). PROVEN",
+        "source": "RetroCore: Instructions.SystemControlInstructions.cs:619-641 (UpdateMemoryIO, case 0x804D) -> Registers.MMS.cs:161-199; also reached by TRR ECCR (Registers.cs:478-479); nd100x: cpu_instr.c:810-829 (update_memory_io); manual: ND-06.015.02 5.8.1 (md 5270-5302) and 5.x \"TRR ECCR is converted to IOXT 100115\" (md 5842-5844); ND-06.016.01 md 1182-1186; device table md 10414",
+        "confidence": "proven"
+      },
+      {
+        "text": "IOX the CPU issues, not an address of the CPU card: IOX 100000-100777 except 100115 and 100400-100437 - \"system control registers via the ND-100 bus\". PROVEN range; no other register modelled",
+        "source": "RetroCore: logged, then passed to the bus (:621-640); nd100x: passed to the bus; manual: ND-06.015.02 md 5842",
+        "confidence": "proven"
+      },
+      {
+        "text": "IOX the CPU issues, not an address of the CPU card: IOX 0, 2, 5 - none - RetroCore REDIRECTS IOX 0 -> 300, 2 -> 302, 5 -> 305 (console terminal) for \"some TPA programs\". EMULATOR-ONLY. Side effect: on the ND-10 model IOX 5 can never reach NDBusMemoryParity (IOX 4-7) and IOX 2 can never reach the rack controller (1-3)",
+        "source": "RetroCore: Instructions.SystemControlInstructions.cs:642-662, marked \"HACK\"; nd100x: not present (searched cpu_instr.c for the remap)",
+        "confidence": "emulator-only"
       }
     ]
   }

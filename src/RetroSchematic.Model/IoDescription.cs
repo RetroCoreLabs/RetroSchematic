@@ -64,6 +64,23 @@ namespace RetroSchematic.Model
     }
 
     /// <summary>
+    /// What a card is on the bus (docs/CARD-LIBRARY.md, "CPU cards are not devices").
+    /// </summary>
+    public enum CardRole
+    {
+        /// <summary>
+        /// The CPU: it issues every IOX cycle and is the bus master. It has no IOX address of
+        /// its own; devices built onto the board are listed apart.
+        /// </summary>
+        Cpu,
+
+        /// <summary>
+        /// A device: it answers IOX cycles at its own addresses.
+        /// </summary>
+        Device,
+    }
+
+    /// <summary>
     /// The I/O description of a card (the optional "io" section): its IOX addresses, registers,
     /// bits, interrupt levels, ident codes and DMA use, each fact with its source and how sure
     /// it is. Sources that disagree are kept as a conflict, never settled in the file.
@@ -74,6 +91,32 @@ namespace RetroSchematic.Model
         /// What the card does on the bus, in a few words.
         /// </summary>
         public string? Summary { get; set; }
+
+        /// <summary>
+        /// What the card is on the bus: <c>cpu</c> issues IOX cycles, <c>device</c> answers
+        /// them; null when not set. A CPU card has no <see cref="Addresses"/> or
+        /// <see cref="Registers"/> of its own.
+        /// </summary>
+        public CardRole? Role { get; set; }
+
+        /// <summary>
+        /// For a CPU card: the bus signals it drives as the originator of bus cycles, from the
+        /// bus signal catalogue.
+        /// </summary>
+        public List<IoDrive>? Drives { get; set; }
+
+        /// <summary>
+        /// For a CPU card: the bus cycles it starts (the catalogue's <c>cycles</c>, such as
+        /// <c>iox read</c>).
+        /// </summary>
+        public List<IoCycle>? Cycles { get; set; }
+
+        /// <summary>
+        /// Devices that a source puts physically on this card (the console terminal and the
+        /// real-time clock on a CPU card). They answer IOX like any device; the card itself
+        /// does not.
+        /// </summary>
+        public List<IoBuiltIn>? BuiltIn { get; set; }
 
         /// <summary>
         /// The address ranges the card answers, one per setting (thumbwheel, strap, device).
@@ -333,5 +376,109 @@ namespace RetroSchematic.Model
         /// Whether the machine creates it, in words.
         /// </summary>
         public string? Wired { get; set; }
+    }
+
+    /// <summary>
+    /// One bus signal a CPU card drives (the "drives" list).
+    /// </summary>
+    public sealed class IoDrive
+    {
+        /// <summary>
+        /// The signal name as the bus signal catalogue writes it, such as <c>BIOXE</c>.
+        /// </summary>
+        public string Signal { get; set; } = "";
+
+        /// <summary>
+        /// What the card does with it, in words.
+        /// </summary>
+        public string? What { get; set; }
+
+        /// <summary>
+        /// Where it comes from.
+        /// </summary>
+        public string? Source { get; set; }
+
+        /// <summary>
+        /// How sure it is.
+        /// </summary>
+        public IoConfidence Confidence { get; set; } = IoConfidence.Unknown;
+    }
+
+    /// <summary>
+    /// One bus cycle a CPU card starts (the "cycles" list).
+    /// </summary>
+    public sealed class IoCycle
+    {
+        /// <summary>
+        /// The cycle's name in the bus signal catalogue, such as <c>iox write</c>.
+        /// </summary>
+        public string Name { get; set; } = "";
+
+        /// <summary>
+        /// What happens, in words.
+        /// </summary>
+        public string? What { get; set; }
+
+        /// <summary>
+        /// Where it comes from.
+        /// </summary>
+        public string? Source { get; set; }
+
+        /// <summary>
+        /// How sure it is.
+        /// </summary>
+        public IoConfidence Confidence { get; set; } = IoConfidence.Unknown;
+    }
+
+    /// <summary>
+    /// A device built onto the card (the "builtIn" list): its name and where it answers.
+    /// </summary>
+    public sealed class IoBuiltIn
+    {
+        /// <summary>
+        /// The device, such as "console terminal 1".
+        /// </summary>
+        public string Name { get; set; } = "";
+
+        /// <summary>
+        /// Its IOX addresses (octal), or <c>unknown</c>.
+        /// </summary>
+        public string? Range { get; set; }
+
+        /// <summary>
+        /// The strap or setting, if any.
+        /// </summary>
+        public string? Setting { get; set; }
+
+        /// <summary>
+        /// Its ident code.
+        /// </summary>
+        public string? Ident { get; set; }
+
+        /// <summary>
+        /// Its interrupt levels.
+        /// </summary>
+        public string? Levels { get; set; }
+
+        /// <summary>
+        /// Where the facts come from: the source that puts it on this card, and the sources of
+        /// its address.
+        /// </summary>
+        public string? Source { get; set; }
+
+        /// <summary>
+        /// How sure it is that the device is on this card.
+        /// </summary>
+        public IoConfidence Confidence { get; set; } = IoConfidence.Unknown;
+
+        /// <summary>
+        /// The research's own status words.
+        /// </summary>
+        public string? Status { get; set; }
+
+        /// <summary>
+        /// Free text.
+        /// </summary>
+        public string? Note { get; set; }
     }
 }

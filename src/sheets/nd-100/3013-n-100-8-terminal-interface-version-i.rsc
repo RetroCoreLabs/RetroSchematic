@@ -306,6 +306,7 @@
   },
   "io": {
     "summary": "Card 3013 - 8-Terminal Interface",
+    "role": "device",
     "facts": [
       {
         "text": "Research summary row: 3010 / 3013 extra terminals; IOX at the default setting thumbwheel table (52-entry table in both emulators); ident 5/6/7 (RetroCore) vs 121-123 (nd100x) for terminals 2-4: CONFLICT; level 10/12; DMA no; RetroCore NDBusTerminal; nd100x terminal",

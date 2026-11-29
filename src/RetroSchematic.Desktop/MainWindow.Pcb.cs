@@ -38,6 +38,9 @@ namespace RetroSchematic.Desktop
         private List<EdgeFinger> _frontFingers = new(), _backFingers = new();
         private ConnectorInfo? _fingerPins;
         private GridPoint[]? _frontCorners, _backCorners;
+
+        // per side: the shown photo's measured scale (photos[].scale), or null (B39)
+        private PhotoScale? _frontScale, _backScale;
         private string _frontCornersFrom = "", _backCornersFrom = "";
 
         // corners found in a photo, by file, so they are looked for once
@@ -384,11 +387,14 @@ namespace RetroSchematic.Desktop
                     from = "whole picture";
                 }
             }
+            // the photo's own two scales place the grid only from saved corners: found corners
+            // or the whole picture are not the board's measured outline
+            PhotoScale? scale = from == "saved" ? photo!.Scale : null;
             List<PcbBox> boxes = corners != null && _pcbTemplate?.ColumnsFor(n.Pcb?.Generation) != null
-                ? PcbOverlay.Build(n, _pcbTemplate, corners, side == BoardSide.Solder)
+                ? PcbOverlay.Build(n, _pcbTemplate, corners, side == BoardSide.Solder, scale)
                 : new List<PcbBox>();
             List<EdgeFinger> fingers = corners != null && _pcbTemplate?.EdgeFingers != null
-                ? EdgeFingerMap.Build(_pcbTemplate.EdgeFingers, n.Pcb?.Fingers, _pcbTemplate.Size, corners, side, PinNames(n), _fingerPins?.PinMap)
+                ? EdgeFingerMap.Build(_pcbTemplate.EdgeFingers, n.Pcb?.Fingers, _pcbTemplate.Size, corners, side, PinNames(n), _fingerPins?.PinMap, scale)
                 : new List<EdgeFinger>();
             view.Fingers = fingers;
             if (side == BoardSide.Component)
@@ -402,12 +408,14 @@ namespace RetroSchematic.Desktop
                 _frontBoxes = boxes;
                 _frontCorners = corners;
                 _frontCornersFrom = from;
+                _frontScale = scale;
             }
             else
             {
                 _backBoxes = boxes;
                 _backCorners = corners;
                 _backCornersFrom = from;
+                _backScale = scale;
             }
         }
 
@@ -579,7 +587,7 @@ namespace RetroSchematic.Desktop
             if (_dragMode == "fingers")
             {
                 _fingerShift = ToBoard(p).X - ToBoard(_dragFrom).X;
-                view.Fingers = EdgeFingerMap.Build(_pcbTemplate.EdgeFingers!, DraggedFingers(), _pcbTemplate.Size, BoardCorners(_dragSide)!, _dragSide, PinNames(_session!.Editor.Root), _fingerPins?.PinMap);
+                view.Fingers = EdgeFingerMap.Build(_pcbTemplate.EdgeFingers!, DraggedFingers(), _pcbTemplate.Size, BoardCorners(_dragSide)!, _dragSide, PinNames(_session!.Editor.Root), _fingerPins?.PinMap, ScaleOf(_dragSide));
                 view.InvalidateVisual();
                 return;
             }
@@ -626,7 +634,7 @@ namespace RetroSchematic.Desktop
                 GridPoint[] mm = PcbGrid.BoxCorners(box);
                 GridPoint[] px = new GridPoint[4];
                 for (int k = 0; k < 4; k++)
-                    px[k] = PcbGrid.ToPhoto(corners, _pcbTemplate.Size, _dragSide == BoardSide.Solder, mm[k]);
+                    px[k] = PcbGrid.ToPhoto(corners, _pcbTemplate.Size, _dragSide == BoardSide.Solder, ScaleOf(_dragSide), mm[k]);
                 list[i] = new PcbBox { Ref = list[i].Ref, Owner = list[i].Owner, Type = list[i].Type, Function = list[i].Function, Corners = px, BoardCorners = mm, ByHand = true };
             }
             view.Boxes = list;
@@ -707,18 +715,16 @@ namespace RetroSchematic.Desktop
             return new Model.ChipBox { Ref = b.Ref, XMm = (x0 + x1) / 2, YMm = (y0 + y1) / 2, WidthMm = x1 - x0, HeightMm = y1 - y0 };
         }
 
-        // a photo point as a board point in mm, using the outline's sides as the scale (the
-        // corners are close to a rectangle; a slanted photo is handled when drawing, and a
-        // drag only needs the size of a step)
+        // a photo point as a board point in mm: the reverse of the mapping the boxes are drawn
+        // with (the photo's two measured scales when it has them, else the corner blend), so a
+        // photo shown turned a quarter (3207: the long side upright) drags the right way
         private GridPoint ToBoard(GridPoint p)
         {
             GridPoint[] c = BoardCorners(_dragSide)!;
-            BoardSize s = _pcbTemplate!.Size;
-            double u = (p.X - c[0].X) / Math.Max(1e-9, c[1].X - c[0].X);
-            double v = (p.Y - c[0].Y) / Math.Max(1e-9, c[3].Y - c[0].Y);
-            if (_dragSide == BoardSide.Solder)
-                u = 1 - u;
-            return new GridPoint(u * s.WidthMm, v * s.HeightMm);
+            return PcbGrid.FromPhoto(c, _pcbTemplate!.Size, _dragSide == BoardSide.Solder, ScaleOf(_dragSide), p);
         }
+
+        // the measured scale used on a side's photo, or null
+        private PhotoScale? ScaleOf(BoardSide side) => side == BoardSide.Component ? _frontScale : _backScale;
     }
 }

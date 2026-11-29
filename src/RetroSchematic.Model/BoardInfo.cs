@@ -330,9 +330,41 @@ namespace RetroSchematic.Model
         public List<PhotoPoint>? Corners { get; set; }
 
         /// <summary>
+        /// The photo's own scale along and across the board, measured from its holes, or null.
+        /// When set, the grid is placed with these two scales from the plug-C corner of the
+        /// backplane edge instead of being stretched between the four corners (B39: a photo can
+        /// be scaled differently in its two directions, and its outline need not be the board
+        /// edge). The corners then give only that corner and the two directions.
+        /// </summary>
+        public PhotoScale? Scale { get; set; }
+
+        /// <summary>
         /// Free text: which board, which print version, anything seen on it.
         /// </summary>
         public string? Note { get; set; }
+    }
+
+    /// <summary>
+    /// A photo's measured scale in its two directions (the "scale" object of a photo): pixels
+    /// per mm along the board (the long side, the way the position numbers run) and across it
+    /// (the way the letters run), each measured on the photo itself.
+    /// </summary>
+    public sealed class PhotoScale
+    {
+        /// <summary>
+        /// Pixels per mm along the board (the backplane edge direction).
+        /// </summary>
+        public double AlongPxPerMm { get; set; }
+
+        /// <summary>
+        /// Pixels per mm across the board (from the backplane edge to the far edge).
+        /// </summary>
+        public double AcrossPxPerMm { get; set; }
+
+        /// <summary>
+        /// How and when it was measured, in words.
+        /// </summary>
+        public string? How { get; set; }
     }
 
     /// <summary>

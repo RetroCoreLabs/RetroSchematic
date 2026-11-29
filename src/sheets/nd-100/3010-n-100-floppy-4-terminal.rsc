@@ -332,6 +332,7 @@
   },
   "io": {
     "summary": "Card 3010 - Floppy and 4 Terminal Interface (terminal groups); Card 3010 - N-100 Floppy + 4-terminal (PIO floppy interface, link inferred)",
+    "role": "device",
     "addresses": [
       {
         "range": "300-307",

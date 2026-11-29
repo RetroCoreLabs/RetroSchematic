@@ -325,6 +325,7 @@
   },
   "io": {
     "summary": "Card 3094 - N-100 Ethernet If II  (ND-100 side only)",
+    "role": "device",
     "addresses": [
       {
         "range": "140360-140363",

@@ -28,6 +28,9 @@ namespace RetroSchematic.Cli
             "    --links: the photos are written as web links in the card section instead (a card without our drawing)\n" +
             "retroschematic card <sheet> <facts.json>                 write the card library facts (a JSON object with card and io\n" +
             "    sections, docs/CARD-LIBRARY.md) into the sheet and save it\n" +
+            "retroschematic measure-photo <sheet> [photo] [--save]       measure a board photo's scale along and across the board\n" +
+            "    from its own holes (photo: 1 = first, default every photo with saved corners); --save stores it\n" +
+            "    as photos[].scale (docs/FORMAT.md) and saves the sheet\n" +
             "retroschematic premark-boxes <sheet>                     run the chip finder on every original page and store the\n" +
             "    chip and gate boxes of each kind the page has none of yet, as not checked; boxes already there and\n" +
             "    their verdicts are kept (docs/CARD-LIBRARY.md, \"Checking the chip boxes\")\n" +
@@ -168,6 +171,9 @@ namespace RetroSchematic.Cli
 
                     case "premark-boxes":
                         return PremarkBoxes(args[1], netlist);
+
+                    case "measure-photo":
+                        return MeasurePhoto(args, netlist);
 
                     case "pack":
                         {
@@ -458,6 +464,67 @@ namespace RetroSchematic.Cli
         // runs the chip finder on every original page of a card that has no review boxes yet,
         // stores the chip boxes as not checked and saves the card (docs/CARD-LIBRARY.md,
         // "Checking the chip boxes"); 0 when it worked, 1 when a page could not be read
+        // measure-photo: the two scales of each board photo with saved corners (B39)
+        private static int MeasurePhoto(string[] args, Netlist netlist)
+        {
+            string path = args[1];
+            bool save = false;
+            int only = 0;
+            for (int i = 2; i < args.Length; i++)
+            {
+                if (args[i] == "--save")
+                    save = true;
+                else if (!int.TryParse(args[i], System.Globalization.NumberStyles.None, System.Globalization.CultureInfo.InvariantCulture, out only) || only < 1)
+                {
+                    Console.Error.Write(Help);
+                    return 2;
+                }
+            }
+            string? cat = ChipCatalog.FindForSheet(path);
+            BoardTemplate? template = BoardTemplate.Find(cat, BoardTemplate.IdFor(netlist));
+            GridColumns? columns = template?.ColumnsFor(netlist.Pcb?.Generation);
+            if (template == null || columns == null)
+            {
+                Console.Error.WriteLine($"{path}: no board type with a number grid; the along step is the grid's number pitch.");
+                return 1;
+            }
+            if (path.EndsWith(".rsx", StringComparison.OrdinalIgnoreCase))
+            {
+                Console.Error.WriteLine($"{path}: a .rsx holds its photos inside; measure the .rsc the photos sit beside.");
+                return 1;
+            }
+            string folder = Path.GetDirectoryName(Path.GetFullPath(path)) ?? ".";
+            int done = 0;
+            for (int i = 0; netlist.Photos != null && i < netlist.Photos.Count; i++)
+            {
+                BoardPhoto photo = netlist.Photos[i];
+                if (only != 0 && only != i + 1)
+                    continue;
+                if (photo.Corners == null || photo.Corners.Count != 4)
+                {
+                    Console.WriteLine($"{path}: photo {i + 1} ({photo.File}) has no saved corners; not measured.");
+                    continue;
+                }
+                GridPoint[] c = new GridPoint[4];
+                for (int k = 0; k < 4; k++)
+                    c[k] = new GridPoint(photo.Corners[k].X, photo.Corners[k].Y);
+                GreyImage image = GreyImage.FromFile(Path.Combine(folder, photo.File));
+                PhotoScale scale = PhotoPitch.MeasureScale(image, c, template.Size, columns.PitchMm, out PitchResult along, out PitchResult across);
+                Console.WriteLine(string.Create(System.Globalization.CultureInfo.InvariantCulture,
+                    $"{path}: photo {i + 1} ({photo.File}): along {along.Px:0.000} px per {columns.PitchMm} mm (worst peak {along.WorstPx:0.00} px) = {scale.AlongPxPerMm:0.0000} px/mm; across {across.Px:0.000} px per 2.54 mm (worst peak {across.WorstPx:0.00} px) = {scale.AcrossPxPerMm:0.0000} px/mm"));
+                if (save)
+                    photo.Scale = scale;
+                done++;
+            }
+            if (save && done > 0)
+            {
+                SheetEditor e = new(netlist, null) { Files = SheetAttachments.Load(path), ReadOnly = false };
+                e.Save(path);
+                Console.WriteLine($"Wrote {path}");
+            }
+            return 0;
+        }
+
         private static int PremarkBoxes(string path, Netlist netlist)
         {
             string? cat = ChipCatalog.FindForSheet(path);

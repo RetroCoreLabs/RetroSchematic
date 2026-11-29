@@ -35,6 +35,7 @@
   },
   "io": {
     "summary": "Card 3004 - 10M byte disk controller (fits nd100x CDC device); Card 3004 - 10 MB Disk Controller / Disk Module (ND-100), and its NORD-10 predecessor (cards 1036, 1039, 1107, 1013, 1037, 1014, 1022)",
+    "role": "device",
     "addresses": [
       {
         "range": "500-507",

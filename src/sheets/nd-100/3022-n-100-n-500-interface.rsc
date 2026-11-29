@@ -252,6 +252,7 @@
   },
   "io": {
     "summary": "Card 3022 - N-100 N-500 Interface",
+    "role": "device",
     "addresses": [
       {
         "range": "60-77",

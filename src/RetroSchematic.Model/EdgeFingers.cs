@@ -323,11 +323,14 @@ namespace RetroSchematic.Model
         /// <param name="pins">
         /// The catalogue's facts per pin, or null.
         /// </param>
+        /// <param name="scale">
+        /// The photo's measured scale, or null to stretch the board between the corners.
+        /// </param>
         /// <returns>
         /// The fingers, finger 0 first.
         /// </returns>
         public static List<EdgeFinger> Build(EdgeFingerLayout layout, FingerAdjust? adjust, BoardSize size, IReadOnlyList<GridPoint> corners, BoardSide side,
-            IReadOnlyDictionary<int, (string Name, string Owner)>? names, IReadOnlyDictionary<int, ConnectorPinInfo>? pins)
+            IReadOnlyDictionary<int, (string Name, string Owner)>? names, IReadOnlyDictionary<int, ConnectorPinInfo>? pins, PhotoScale? scale = null)
         {
             List<EdgeFinger> list = new(layout.PerSide);
             double hw = Math.Max(0.2, layout.WidthMm / 2), len = Math.Max(1, layout.LengthMm);
@@ -338,7 +341,7 @@ namespace RetroSchematic.Model
                 GridPoint[] mm = { new(cx - hw, 0), new(cx + hw, 0), new(cx + hw, len), new(cx - hw, len) };
                 GridPoint[] px = new GridPoint[4];
                 for (int i = 0; i < 4; i++)
-                    px[i] = PcbGrid.ToPhoto(corners, size, side == BoardSide.Solder, mm[i]);
+                    px[i] = PcbGrid.ToPhoto(corners, size, side == BoardSide.Solder, scale, mm[i]);
                 ConnectorPinInfo? info = null;
                 pins?.TryGetValue(pin, out info);
                 string signal;

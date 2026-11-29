@@ -289,6 +289,7 @@
   },
   "io": {
     "summary": "Card 3105 - 8-Telex interface; Card 3107 - 8-Terminal; Card 3111 - 8-Terminal with buffer (FIFO)",
+    "role": "device",
     "facts": [
       {
         "text": "card no: 3105; part no(s): 324005; pcb.json title: N-100 8-Term Telex If; ndSystem: 100; photos: 2/2; sourceUrl: http://norsk-data.com/hardware/nd-100/nd-324005.html",

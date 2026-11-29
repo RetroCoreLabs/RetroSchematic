@@ -178,6 +178,7 @@
   },
   "io": {
     "summary": "Card 3096 - N-100 Octobus/MPM Line Driver, and Card 3109 - N-100 MPM Line Driver / Octobus & MPM Line Driver",
+    "role": "device",
     "addresses": [
       {
         "range": "100400-100407",

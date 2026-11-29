@@ -308,6 +308,7 @@
   },
   "io": {
     "summary": "SMD / ECC disk controllers (one emulator class, three card families)",
+    "role": "device",
     "addresses": [
       {
         "range": "1540-1547",

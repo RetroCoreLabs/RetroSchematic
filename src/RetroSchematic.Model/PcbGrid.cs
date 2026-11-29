@@ -729,6 +729,105 @@ namespace RetroSchematic.Model
         }
 
         /// <summary>
+        /// A board point (mm on the component side) as a pixel in a photo, using the photo's own
+        /// measured scale when it has one (<see cref="BoardPhoto.Scale"/>), else the four-corner
+        /// blend of <see cref="ToPhoto(IReadOnlyList{GridPoint}, BoardSize, bool, GridPoint)"/>.
+        /// </summary>
+        /// <remarks>
+        /// <para>
+        /// With a scale the point is placed from the plug-C corner of the backplane edge (board
+        /// point: full width, 0 mm), where the position numbers start counting, at the measured
+        /// pixels per mm along and across. The corners give only that corner and the two
+        /// directions: along is the mean of the top and bottom edges, across the mean of the two
+        /// ends. So the far corners need not fall on the saved outline (B39).
+        /// </para>
+        /// <para>
+        /// On a solder-side photo the board is turned over: the plug-C corner is then the top
+        /// left corner as seen and the along direction runs the other way.
+        /// </para>
+        /// </remarks>
+        /// <param name="corners">
+        /// The board's corners in the photo, pixels (top left, top right, bottom right, bottom
+        /// left as seen, backplane edge at the top).
+        /// </param>
+        /// <param name="size">
+        /// The board size.
+        /// </param>
+        /// <param name="solder">
+        /// True for a solder-side photo (mirrored).
+        /// </param>
+        /// <param name="scale">
+        /// The photo's measured scale, or null.
+        /// </param>
+        /// <param name="p">
+        /// The board point, mm.
+        /// </param>
+        /// <returns>
+        /// The photo point, pixels.
+        /// </returns>
+        public static GridPoint ToPhoto(IReadOnlyList<GridPoint> corners, BoardSize size, bool solder, PhotoScale? scale, GridPoint p)
+        {
+            if (!Usable(scale))
+                return ToPhoto(corners, size, solder, p);
+            Axes(corners, solder, out GridPoint origin, out GridPoint along, out GridPoint across);
+            double a = (size.WidthMm - p.X) * scale!.AlongPxPerMm, c = p.Y * scale.AcrossPxPerMm;
+            return new GridPoint(origin.X + (a * along.X) + (c * across.X), origin.Y + (a * along.Y) + (c * across.Y));
+        }
+
+        /// <summary>
+        /// A photo pixel as a board point (mm on the component side): the reverse of
+        /// <see cref="ToPhoto(IReadOnlyList{GridPoint}, BoardSize, bool, PhotoScale, GridPoint)"/>.
+        /// </summary>
+        /// <param name="corners">
+        /// The board's corners in the photo, pixels.
+        /// </param>
+        /// <param name="size">
+        /// The board size.
+        /// </param>
+        /// <param name="solder">
+        /// True for a solder-side photo (mirrored).
+        /// </param>
+        /// <param name="scale">
+        /// The photo's measured scale, or null for the four-corner blend.
+        /// </param>
+        /// <param name="px">
+        /// The photo point, pixels.
+        /// </param>
+        /// <returns>
+        /// The board point, mm.
+        /// </returns>
+        public static GridPoint FromPhoto(IReadOnlyList<GridPoint> corners, BoardSize size, bool solder, PhotoScale? scale, GridPoint px)
+        {
+            if (Usable(scale))
+            {
+                Axes(corners, solder, out GridPoint origin, out GridPoint along, out GridPoint across);
+                double dx = px.X - origin.X, dy = px.Y - origin.Y;
+                double det = (along.X * across.Y) - (along.Y * across.X);
+                double a = ((dx * across.Y) - (dy * across.X)) / det, c = ((along.X * dy) - (along.Y * dx)) / det;
+                return new GridPoint(size.WidthMm - (a / scale!.AlongPxPerMm), c / scale.AcrossPxPerMm);
+            }
+            // the blend has no closed reverse: Newton steps from the middle of the board, with
+            // the slope taken from two small steps (the blend is smooth and close to straight)
+            GridPoint b = new(size.WidthMm / 2, size.HeightMm / 2);
+            for (int i = 0; i < 20; i++)
+            {
+                GridPoint at = ToPhoto(corners, size, solder, b);
+                GridPoint du = ToPhoto(corners, size, solder, new GridPoint(b.X + 1, b.Y));
+                GridPoint dv = ToPhoto(corners, size, solder, new GridPoint(b.X, b.Y + 1));
+                double ux = du.X - at.X, uy = du.Y - at.Y, vx = dv.X - at.X, vy = dv.Y - at.Y;
+                double det = (ux * vy) - (uy * vx);
+                if (Math.Abs(det) < 1e-12)
+                    break;
+                double ex = px.X - at.X, ey = px.Y - at.Y;
+                double su = ((ex * vy) - (ey * vx)) / det, sv = ((ux * ey) - (uy * ex)) / det;
+                b = new GridPoint(b.X + su, b.Y + sv);
+                if ((su * su) + (sv * sv) < 1e-12)
+                    break;
+            }
+            return b;
+        }
+
+        /// <summary>
         /// True when a point lies inside a four-cornered shape (either winding).
         /// </summary>
         /// <param name="quad">
@@ -852,6 +951,34 @@ namespace RetroSchematic.Model
                     return rows[i];
             }
             return null;
+        }
+
+        // a scale with both numbers above zero
+        private static bool Usable(PhotoScale? scale) => scale != null && scale.AlongPxPerMm > 0 && scale.AcrossPxPerMm > 0;
+
+        // the plug-C corner of the backplane edge as seen, the unit step along the board (away
+        // from plug C) and the unit step across it (away from the backplane edge)
+        private static void Axes(IReadOnlyList<GridPoint> corners, bool solder, out GridPoint origin, out GridPoint along, out GridPoint across)
+        {
+            GridPoint tl = corners[0], tr = corners[1], br = corners[2], bl = corners[3];
+            // seen left to right, mean of the top and bottom edges
+            double lx = (tr.X - tl.X) + (br.X - bl.X), ly = (tr.Y - tl.Y) + (br.Y - bl.Y);
+            double ll = Math.Sqrt((lx * lx) + (ly * ly));
+            // seen top to bottom, mean of the two ends
+            double dx = (bl.X - tl.X) + (br.X - tr.X), dy = (bl.Y - tl.Y) + (br.Y - tr.Y);
+            double dl = Math.Sqrt((dx * dx) + (dy * dy));
+            across = new GridPoint(dx / dl, dy / dl);
+            if (solder)
+            {
+                // turned over: plug C is at the seen left, and away from it is seen rightwards
+                origin = tl;
+                along = new GridPoint(lx / ll, ly / ll);
+            }
+            else
+            {
+                origin = tr;
+                along = new GridPoint(-lx / ll, -ly / ll);
+            }
         }
     }
 }

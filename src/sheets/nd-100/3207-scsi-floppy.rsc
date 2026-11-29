@@ -2,8 +2,8 @@
   "format": "nd-netlist",
   "formatVersion": 3,
   "file": {
-    "revision": 6,
-    "modified": "2026-11-29T19:05:19Z"
+    "revision": 8,
+    "modified": "2026-11-29T23:44:18Z"
   },
   "sheet": {
     "id": "3207",
@@ -2435,6 +2435,11 @@
           "y": 74
         }
       ],
+      "scale": {
+        "alongPxPerMm": 7.1521,
+        "acrossPxPerMm": 7.1342,
+        "how": "retroschematic measure-photo: along 72.666 px per 10.16 mm chip-row step (30 steps, worst peak 11.22 px), across 18.121 px per 2.54 mm pin pitch (60 steps, worst peak 1.57 px)"
+      },
       "note": "corners: where the white background ends round the board (measured 2026-11-29 by scanning pixel columns and rows for the first non-background pixel; top edge 75-85, bottom 2693-2696, plug edge 2089-2092, far edge 67), given with the plug edge at the top: the photo's top right is the board's top left (plug-A end)."
     },
     {
@@ -20391,6 +20396,12 @@
           "page": "11"
         },
         {
+          "ref": "30G",
+          "type": "74LS04",
+          "confidence": "read",
+          "page": "10"
+        },
+        {
           "ref": "31A",
           "type": "7438",
           "confidence": "read",
@@ -20551,12 +20562,6 @@
           "type": "TBP24S41",
           "confidence": "read",
           "page": "11"
-        },
-        {
-          "ref": "38G",
-          "type": "74LS04",
-          "confidence": "read",
-          "page": "10"
         },
         {
           "ref": "3C",
@@ -21011,8 +21016,8 @@
           "confidence": "read"
         },
         {
-          "id": "38G/10",
-          "part": "38G",
+          "id": "30G/10",
+          "part": "30G",
           "kind": "not",
           "inputs": [
             11
@@ -21860,7 +21865,7 @@
               "confidence": "read"
             },
             {
-              "at": "38G.11",
+              "at": "30G.11",
               "confidence": "read"
             },
             {
@@ -21883,7 +21888,7 @@
           "printed": "EN5IF~",
           "pins": [
             {
-              "at": "38G.10",
+              "at": "30G.10",
               "confidence": "read"
             },
             {
@@ -46753,6 +46758,7 @@
   },
   "io": {
     "summary": "Card 3201 / 3204 / 3205 / 3206 / 3207 - N-100 SCSI/Floppy Controller",
+    "role": "device",
     "addresses": [
       {
         "range": "144300-144377",

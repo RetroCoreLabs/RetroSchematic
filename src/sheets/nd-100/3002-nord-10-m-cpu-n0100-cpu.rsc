@@ -233,62 +233,272 @@
     "note": "Card file made 2026-11-29 from the research on the ND-100 cards emulated in RetroCore and nd100x; no drawing of ours and no original schematic in the repository."
   },
   "io": {
-    "summary": "Card 3002 - NORD-100 CPU (console terminal 1 and real-time clock 1)",
-    "addresses": [
+    "summary": "Card 3002 - NORD-100 CPU: issues every IOX cycle on the ND-100 bus (bus master, no IOX address of its own); built onto the board: console terminal 1 and real-time clock 1",
+    "role": "cpu",
+    "drives": [
       {
+        "signal": "BD1",
+        "what": "driven by the CPU (source and used both CMI (CPU, memory, I/O); seen from an I/O card: bidir)",
+        "source": "catalog/signals/nd-bus-nd100.json: ND-06.016.01 NORD-100 Input/Output System, Appendix F.2 NORD-100 Backplane Table, printed page F-2, PDF page 214 (read from the page image), source column names C (CPU)",
+        "confidence": "proven"
+      },
+      {
+        "signal": "BD3",
+        "what": "driven by the CPU (source and used both CMI (CPU, memory, I/O); seen from an I/O card: bidir)",
+        "source": "catalog/signals/nd-bus-nd100.json: ND-06.016.01 NORD-100 Input/Output System, Appendix F.2 NORD-100 Backplane Table, printed page F-2, PDF page 214 (read from the page image), source column names C (CPU)",
+        "confidence": "proven"
+      },
+      {
+        "signal": "BD5",
+        "what": "driven by the CPU (source and used both CMI (CPU, memory, I/O); seen from an I/O card: bidir)",
+        "source": "catalog/signals/nd-bus-nd100.json: ND-06.016.01 NORD-100 Input/Output System, Appendix F.2 NORD-100 Backplane Table, printed page F-2, PDF page 214 (read from the page image), source column names C (CPU)",
+        "confidence": "proven"
+      },
+      {
+        "signal": "BD7",
+        "what": "driven by the CPU (source and used both CMI (CPU, memory, I/O); seen from an I/O card: bidir)",
+        "source": "catalog/signals/nd-bus-nd100.json: ND-06.016.01 NORD-100 Input/Output System, Appendix F.2 NORD-100 Backplane Table, printed page F-2, PDF page 214 (read from the page image), source column names C (CPU)",
+        "confidence": "proven"
+      },
+      {
+        "signal": "BD9",
+        "what": "driven by the CPU (source and used both CMI (CPU, memory, I/O); seen from an I/O card: bidir)",
+        "source": "catalog/signals/nd-bus-nd100.json: ND-06.016.01 NORD-100 Input/Output System, Appendix F.2 NORD-100 Backplane Table, printed page F-2, PDF page 214 (read from the page image), source column names C (CPU)",
+        "confidence": "proven"
+      },
+      {
+        "signal": "BD11",
+        "what": "driven by the CPU (source and used both CMI (CPU, memory, I/O); seen from an I/O card: bidir)",
+        "source": "catalog/signals/nd-bus-nd100.json: ND-06.016.01 NORD-100 Input/Output System, Appendix F.2 NORD-100 Backplane Table, printed page F-2, PDF page 214 (read from the page image), source column names C (CPU)",
+        "confidence": "proven"
+      },
+      {
+        "signal": "BD13",
+        "what": "driven by the CPU (source and used both CMI (CPU, memory, I/O); seen from an I/O card: bidir)",
+        "source": "catalog/signals/nd-bus-nd100.json: ND-06.016.01 NORD-100 Input/Output System, Appendix F.2 NORD-100 Backplane Table, printed page F-2, PDF page 214 (read from the page image), source column names C (CPU)",
+        "confidence": "proven"
+      },
+      {
+        "signal": "BD15",
+        "what": "driven by the CPU (source and used both CMI (CPU, memory, I/O); seen from an I/O card: bidir)",
+        "source": "catalog/signals/nd-bus-nd100.json: ND-06.016.01 NORD-100 Input/Output System, Appendix F.2 NORD-100 Backplane Table, printed page F-2, PDF page 214 (read from the page image), source column names C (CPU)",
+        "confidence": "proven"
+      },
+      {
+        "signal": "BREF",
+        "what": "driven by the CPU (table: source C, used M; seen from an I/O card: not used by I/O cards)",
+        "source": "catalog/signals/nd-bus-nd100.json: ND-06.016.01 NORD-100 Input/Output System, Appendix F.2 NORD-100 Backplane Table, printed page F-2, PDF page 214 (read from the page image), source column names C (CPU)",
+        "confidence": "proven"
+      },
+      {
+        "signal": "BINPUT",
+        "what": "driven by the CPU (table: source CI, used CM; seen from an I/O card: out, wired OR (shared))",
+        "source": "catalog/signals/nd-bus-nd100.json: ND-06.016.01 NORD-100 Input/Output System, Appendix F.2 NORD-100 Backplane Table, printed page F-2, PDF page 214 (read from the page image), source column names C (CPU)",
+        "confidence": "proven"
+      },
+      {
+        "signal": "BDRY",
+        "what": "driven by the CPU (source and used both CMI (CPU, memory, I/O); seen from an I/O card: bidir)",
+        "source": "catalog/signals/nd-bus-nd100.json: ND-06.016.01 NORD-100 Input/Output System, Appendix F.2 NORD-100 Backplane Table, printed page F-2, PDF page 214 (read from the page image), source column names C (CPU)",
+        "confidence": "proven"
+      },
+      {
+        "signal": "BAPR",
+        "what": "driven by the CPU (table: source CI, used MI; seen from an I/O card: bidir, wired OR (shared))",
+        "source": "catalog/signals/nd-bus-nd100.json: ND-06.016.01 NORD-100 Input/Output System, Appendix F.2 NORD-100 Backplane Table, printed page F-2, PDF page 214 (read from the page image), source column names C (CPU)",
+        "confidence": "proven"
+      },
+      {
+        "signal": "INIDENT",
+        "what": "driven by the CPU (table: source CI, used I; the card receives IN... and gives OUT... (text F.2); seen from an I/O card: in)",
+        "source": "catalog/signals/nd-bus-nd100.json: ND-06.016.01 NORD-100 Input/Output System, Appendix F.2 NORD-100 Backplane Table, printed page F-2, PDF page 214 (read from the page image), source column names C (CPU)",
+        "confidence": "proven"
+      },
+      {
+        "signal": "INGRANT",
+        "what": "driven by the CPU (table: source CI, used I; the card receives IN... and gives OUT... (text F.2); seen from an I/O card: in)",
+        "source": "catalog/signals/nd-bus-nd100.json: ND-06.016.01 NORD-100 Input/Output System, Appendix F.2 NORD-100 Backplane Table, printed page F-2, PDF page 214 (read from the page image), source column names C (CPU)",
+        "confidence": "proven"
+      },
+      {
+        "signal": "BD16",
+        "what": "driven by the CPU (source and used both CMI (CPU, memory, I/O); seen from an I/O card: bidir)",
+        "source": "catalog/signals/nd-bus-nd100.json: ND-06.016.01 NORD-100 Input/Output System, Appendix F.2 NORD-100 Backplane Table, printed page F-2, PDF page 214 (read from the page image), source column names C (CPU)",
+        "confidence": "proven"
+      },
+      {
+        "signal": "BD17",
+        "what": "driven by the CPU (source and used both CMI (CPU, memory, I/O); seen from an I/O card: bidir)",
+        "source": "catalog/signals/nd-bus-nd100.json: ND-06.016.01 NORD-100 Input/Output System, Appendix F.2 NORD-100 Backplane Table, printed page F-2, PDF page 214 (read from the page image), source column names C (CPU)",
+        "confidence": "proven"
+      },
+      {
+        "signal": "BD18",
+        "what": "driven by the CPU (source and used both CMI (CPU, memory, I/O); seen from an I/O card: bidir)",
+        "source": "catalog/signals/nd-bus-nd100.json: ND-06.016.01 NORD-100 Input/Output System, Appendix F.2 NORD-100 Backplane Table, printed page F-2, PDF page 214 (read from the page image), source column names C (CPU)",
+        "confidence": "proven"
+      },
+      {
+        "signal": "BD19",
+        "what": "driven by the CPU (source and used both CMI (CPU, memory, I/O); seen from an I/O card: bidir)",
+        "source": "catalog/signals/nd-bus-nd100.json: ND-06.016.01 NORD-100 Input/Output System, Appendix F.2 NORD-100 Backplane Table, printed page F-2, PDF page 214 (read from the page image), source column names C (CPU)",
+        "confidence": "proven"
+      },
+      {
+        "signal": "BD20",
+        "what": "driven by the CPU (source and used both CMI (CPU, memory, I/O); seen from an I/O card: bidir)",
+        "source": "catalog/signals/nd-bus-nd100.json: ND-06.016.01 NORD-100 Input/Output System, Appendix F.2 NORD-100 Backplane Table, printed page F-2, PDF page 214 (read from the page image), source column names C (CPU)",
+        "confidence": "proven"
+      },
+      {
+        "signal": "BD21",
+        "what": "driven by the CPU (source and used both CMI (CPU, memory, I/O); seen from an I/O card: bidir)",
+        "source": "catalog/signals/nd-bus-nd100.json: ND-06.016.01 NORD-100 Input/Output System, Appendix F.2 NORD-100 Backplane Table, printed page F-2, PDF page 214 (read from the page image), source column names C (CPU)",
+        "confidence": "proven"
+      },
+      {
+        "signal": "BD22",
+        "what": "driven by the CPU (source and used both CMI (CPU, memory, I/O); seen from an I/O card: bidir)",
+        "source": "catalog/signals/nd-bus-nd100.json: ND-06.016.01 NORD-100 Input/Output System, Appendix F.2 NORD-100 Backplane Table, printed page F-2, PDF page 214 (read from the page image), source column names C (CPU)",
+        "confidence": "proven"
+      },
+      {
+        "signal": "BD23",
+        "what": "driven by the CPU (source and used both CMI (CPU, memory, I/O); seen from an I/O card: bidir)",
+        "source": "catalog/signals/nd-bus-nd100.json: ND-06.016.01 NORD-100 Input/Output System, Appendix F.2 NORD-100 Backplane Table, printed page F-2, PDF page 214 (read from the page image), source column names C (CPU)",
+        "confidence": "proven"
+      },
+      {
+        "signal": "RUN",
+        "what": "driven by the CPU (table: source C, used I; seen from an I/O card: in)",
+        "source": "catalog/signals/nd-bus-nd100.json: ND-06.016.01 NORD-100 Input/Output System, Appendix F.2 NORD-100 Backplane Table, printed page F-2, PDF page 214 (read from the page image), source column names C (CPU)",
+        "confidence": "proven"
+      },
+      {
+        "signal": "BINACK",
+        "what": "driven by the CPU (table: source C, used I; seen from an I/O card: in)",
+        "source": "catalog/signals/nd-bus-nd100.json: ND-06.016.01 NORD-100 Input/Output System, Appendix F.2 NORD-100 Backplane Table, printed page F-2, PDF page 214 (read from the page image), source column names C (CPU)",
+        "confidence": "proven"
+      },
+      {
+        "signal": "BMCL",
+        "what": "driven by the CPU (table: source CI, used CMI; seen from an I/O card: bidir, wired OR (shared))",
+        "source": "catalog/signals/nd-bus-nd100.json: ND-06.016.01 NORD-100 Input/Output System, Appendix F.2 NORD-100 Backplane Table, printed page F-2, PDF page 214 (read from the page image), source column names C (CPU)",
+        "confidence": "proven"
+      },
+      {
+        "signal": "BD0",
+        "what": "driven by the CPU (source and used both CMI (CPU, memory, I/O); seen from an I/O card: bidir)",
+        "source": "catalog/signals/nd-bus-nd100.json: ND-06.016.01 NORD-100 Input/Output System, Appendix F.2 NORD-100 Backplane Table, printed page F-2, PDF page 214 (read from the page image), source column names C (CPU)",
+        "confidence": "proven"
+      },
+      {
+        "signal": "BD2",
+        "what": "driven by the CPU (source and used both CMI (CPU, memory, I/O); seen from an I/O card: bidir)",
+        "source": "catalog/signals/nd-bus-nd100.json: ND-06.016.01 NORD-100 Input/Output System, Appendix F.2 NORD-100 Backplane Table, printed page F-2, PDF page 214 (read from the page image), source column names C (CPU)",
+        "confidence": "proven"
+      },
+      {
+        "signal": "BD4",
+        "what": "driven by the CPU (source and used both CMI (CPU, memory, I/O); seen from an I/O card: bidir)",
+        "source": "catalog/signals/nd-bus-nd100.json: ND-06.016.01 NORD-100 Input/Output System, Appendix F.2 NORD-100 Backplane Table, printed page F-2, PDF page 214 (read from the page image), source column names C (CPU)",
+        "confidence": "proven"
+      },
+      {
+        "signal": "BD6",
+        "what": "driven by the CPU (source and used both CMI (CPU, memory, I/O); seen from an I/O card: bidir)",
+        "source": "catalog/signals/nd-bus-nd100.json: ND-06.016.01 NORD-100 Input/Output System, Appendix F.2 NORD-100 Backplane Table, printed page F-2, PDF page 214 (read from the page image), source column names C (CPU)",
+        "confidence": "proven"
+      },
+      {
+        "signal": "BD8",
+        "what": "driven by the CPU (source and used both CMI (CPU, memory, I/O); seen from an I/O card: bidir)",
+        "source": "catalog/signals/nd-bus-nd100.json: ND-06.016.01 NORD-100 Input/Output System, Appendix F.2 NORD-100 Backplane Table, printed page F-2, PDF page 214 (read from the page image), source column names C (CPU)",
+        "confidence": "proven"
+      },
+      {
+        "signal": "BD10",
+        "what": "driven by the CPU (source and used both CMI (CPU, memory, I/O); seen from an I/O card: bidir)",
+        "source": "catalog/signals/nd-bus-nd100.json: ND-06.016.01 NORD-100 Input/Output System, Appendix F.2 NORD-100 Backplane Table, printed page F-2, PDF page 214 (read from the page image), source column names C (CPU)",
+        "confidence": "proven"
+      },
+      {
+        "signal": "BD12",
+        "what": "driven by the CPU (source and used both CMI (CPU, memory, I/O); seen from an I/O card: bidir)",
+        "source": "catalog/signals/nd-bus-nd100.json: ND-06.016.01 NORD-100 Input/Output System, Appendix F.2 NORD-100 Backplane Table, printed page F-2, PDF page 214 (read from the page image), source column names C (CPU)",
+        "confidence": "proven"
+      },
+      {
+        "signal": "BD14",
+        "what": "driven by the CPU (source and used both CMI (CPU, memory, I/O); seen from an I/O card: bidir)",
+        "source": "catalog/signals/nd-bus-nd100.json: ND-06.016.01 NORD-100 Input/Output System, Appendix F.2 NORD-100 Backplane Table, printed page F-2, PDF page 214 (read from the page image), source column names C (CPU)",
+        "confidence": "proven"
+      },
+      {
+        "signal": "BDAP",
+        "what": "driven by the CPU (source and used both CMI (CPU, memory, I/O); seen from an I/O card: bidir)",
+        "source": "catalog/signals/nd-bus-nd100.json: ND-06.016.01 NORD-100 Input/Output System, Appendix F.2 NORD-100 Backplane Table, printed page F-2, PDF page 214 (read from the page image), source column names C (CPU)",
+        "confidence": "proven"
+      },
+      {
+        "signal": "BIOXE",
+        "what": "driven by the CPU (table: source C, used I; seen from an I/O card: in)",
+        "source": "catalog/signals/nd-bus-nd100.json: ND-06.016.01 NORD-100 Input/Output System, Appendix F.2 NORD-100 Backplane Table, printed page F-2, PDF page 214 (read from the page image), source column names C (CPU)",
+        "confidence": "proven"
+      },
+      {
+        "signal": "BMEM",
+        "what": "driven by the CPU (table: source C, used MI; seen from an I/O card: in)",
+        "source": "catalog/signals/nd-bus-nd100.json: ND-06.016.01 NORD-100 Input/Output System, Appendix F.2 NORD-100 Backplane Table, printed page F-2, PDF page 214 (read from the page image), source column names C (CPU)",
+        "confidence": "proven"
+      },
+      {
+        "signal": "OUTIDENT",
+        "what": "driven by the CPU (table: source CI, used I; passed on to the next position (text F.2); seen from an I/O card: out)",
+        "source": "catalog/signals/nd-bus-nd100.json: ND-06.016.01 NORD-100 Input/Output System, Appendix F.2 NORD-100 Backplane Table, printed page F-2, PDF page 214 (read from the page image), source column names C (CPU)",
+        "confidence": "proven"
+      },
+      {
+        "signal": "OUTGRANT",
+        "what": "driven by the CPU (table: source CI, used I; passed on to the next position (text F.2); seen from an I/O card: out)",
+        "source": "catalog/signals/nd-bus-nd100.json: ND-06.016.01 NORD-100 Input/Output System, Appendix F.2 NORD-100 Backplane Table, printed page F-2, PDF page 214 (read from the page image), source column names C (CPU)",
+        "confidence": "proven"
+      }
+    ],
+    "cycles": [
+      {
+        "name": "iox write",
+        "what": "the CPU starts it: set BD = {address}; set BAPR 0; wait 50 ns; set BAPR 1; set BD = {value}; wait 40 ns; set BIOXE 0; await BDRY active max 8 us; set BIOXE 1; set BD = Z",
+        "source": "catalog/signals/nd-bus-nd100.json cycles: ND-06.016.01 printed pages III-2-7 to III-2-10, Fig. III.2.4",
+        "confidence": "proven"
+      },
+      {
+        "name": "iox read",
+        "what": "the CPU starts it: set BD = {address}; set BAPR 0; wait 50 ns; set BAPR 1; set BD = {wda}; set BIOXE 0; await BINPUT active max 8 us; set BD = Z; wait 75 ns; set BINACK 0; await BDRY active max 8 us; read BD; set BIOXE 1; set BINACK 1",
+        "source": "catalog/signals/nd-bus-nd100.json cycles: ND-06.016.01 printed pages III-2-7 to III-2-10, Fig. III.2.5",
+        "confidence": "proven"
+      }
+    ],
+    "builtIn": [
+      {
+        "name": "Console terminal 1",
         "range": "300-307",
         "setting": "none (fixed on CPU; strap removes it)",
         "ident": "1",
         "levels": "12 input, 10 output",
-        "dma": "no",
         "source": "IOS App. A (5202-5390); IOS B.1 (5477); FD 6.9 (6740); RC NDBusTerminal.cs:382-451 entry 1; NX device_terminal.c:46-113 entry 1",
         "confidence": "proven",
-        "status": "PROVEN, both emulators agree",
-        "note": "Console terminal 1 - addressing"
+        "status": "PROVEN, both emulators agree"
       },
       {
-        "range": "300-307 with CPU console strapped off and a 3010/3013 on group 0",
-        "setting": "card thumbwheel group 0",
-        "ident": "120 (terminal 1), 121, 122, 123 (terminals 2-4)",
-        "levels": "12 / 10",
-        "dma": "no",
-        "source": "IOS C.2.2; FD D.7 / D.9; RC NDBusTerminal.cs:19-47 (comment only)",
-        "confidence": "proven",
-        "status": "PROVEN in manual; NOT modelled by either emulator",
-        "note": "Console terminal 1 - addressing"
-      },
-      {
+        "name": "Real-time clock",
         "range": "10-13",
         "setting": "RTC1, on CPU",
         "ident": "1",
         "levels": "13",
-        "dma": "no",
         "source": "IOS App. A; FD 6.9.2 (6821); RC NDBusRTC.cs:395-423 thumbwheel 0; NX device_rtc.c thumbwheel 0",
         "confidence": "proven",
-        "status": "PROVEN, both agree",
-        "note": "Real-time clock - addressing"
-      },
-      {
-        "range": "14-17",
-        "setting": "RTC2",
-        "ident": "2",
-        "levels": "13",
-        "dma": "no",
-        "source": "IOS App. A; RC thumbwheel 1; NX thumbwheel 1",
-        "confidence": "proven",
-        "status": "PROVEN (address/ident); which card carries RTC2/RTC3 on an ND-100: not found",
-        "note": "Real-time clock - addressing"
-      },
-      {
-        "range": "20-23",
-        "setting": "RTC3",
-        "ident": "6",
-        "levels": "13",
-        "dma": "no",
-        "source": "IOS App. A; RC thumbwheel 2; NX thumbwheel 2",
-        "confidence": "proven",
-        "status": "PROVEN (address/ident)",
-        "note": "Real-time clock - addressing"
+        "status": "PROVEN, both agree"
       }
     ],
     "registers": [
@@ -859,6 +1069,21 @@
         "text": "Real-time clock - control (13) bits: IDENT (level 13): RC reloads the tick counter and clears status bit 0 (NDBusRTC.cs:745-768); NX clears interrupt-enable. Manual: IDENT is answered inside the CPU (IOS 4009-4011). Tick rate: RC TicksPer20Ms = 10150, NX TICKS_20MS = 10550 - the emulators differ (both EMULATOR-ONLY; wall-clock pacing at 20 ms in both).",
         "source": "research notes (see the text)",
         "confidence": "emulator-only"
+      },
+      {
+        "text": "Not on this card: Console terminal 1 at 300-307 with CPU console strapped off and a 3010/3013 on group 0 (card thumbwheel group 0), ident 120 (terminal 1), 121, 122, 123 (terminals 2-4), level 12 / 10. PROVEN in manual; NOT modelled by either emulator",
+        "source": "IOS C.2.2; FD D.7 / D.9; RC NDBusTerminal.cs:19-47 (comment only)",
+        "confidence": "proven"
+      },
+      {
+        "text": "Not on this card: Real-time clock at 14-17 (RTC2), ident 2, level 13. PROVEN (address/ident); which card carries RTC2/RTC3 on an ND-100: not found",
+        "source": "IOS App. A; RC thumbwheel 1; NX thumbwheel 1",
+        "confidence": "proven"
+      },
+      {
+        "text": "Not on this card: Real-time clock at 20-23 (RTC3), ident 6, level 13. PROVEN (address/ident)",
+        "source": "IOS App. A; RC thumbwheel 2; NX thumbwheel 2",
+        "confidence": "proven"
       }
     ],
     "conflicts": [

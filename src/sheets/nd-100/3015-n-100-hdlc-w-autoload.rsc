@@ -304,6 +304,7 @@
   },
   "io": {
     "summary": "Card 3015 - N-100 HDLC w/Autoload  (and Card 3023 - N-100 Megalink Interface, same register set)",
+    "role": "device",
     "addresses": [
       {
         "range": "1640-1657",
