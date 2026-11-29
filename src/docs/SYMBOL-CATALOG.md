@@ -7735,7 +7735,7 @@ The standard defines these marks for its rectangle-shaped symbols. Putting them 
 | 3 | A10 | input | text: address input A10: with the other eleven picks one of the 4096 bits (page 41) |
 | 4 | A11 | input | text: address input A11: with the other eleven picks one of the 4096 bits (page 41) |
 | 5 | CS | enable | active: low; whenInactive: float; text: chip select, latched at the rising edge of CE; low = this chip takes part in the cycle; controls: 7 |
-| 6 | DIN | input | text: data input: written into the addressed bit; enabled only while CS is low (page 41) |
+| 6 | DI | input | text: data input: written into the addressed bit; enabled only while CS is low (page 41) |
 | 7 | DO | output | outputType: three-state; enabledBy: /CS,CE; text: data output, three-state: the addressed bit when read; enabled only while CS is low (page 41) |
 | 8 | A0 | input | text: address input A0: with the other eleven picks one of the 4096 bits (page 41) |
 | 9 | A1 | input | text: address input A1: with the other eleven picks one of the 4096 bits (page 41) |
@@ -7759,7 +7759,7 @@ The standard defines these marks for its rectangle-shaped symbols. Putting them 
 | A0, A1, A2, A3, A4, A5, A6, A7, A8, A9, A10, A11 | /DO | access | - | - | 300 | CL 50 pF, tr(CE) 20 ns, 1 Series 74 load |
 | CE | /DO | PZL | - | - | 250 | CL 50 pF, 1 Series 74 load (column read as TMS4030 max) |
 
-- **Timing limits:** cycleTime CE minNs 470; cycleTime CE minNs 710; pulseWidth CE high minNs 300 maxNs 4000; pulseWidth CE low minNs 130; setup A to CE rising minNs 0; setup /CS to CE rising minNs 0; setup R/W (read) to CE rising minNs 0; hold A to CE rising minNs 150; hold /CS to CE rising minNs 150; hold R/W (read) to CE falling minNs 40; pulseWidth R/W low (write) minNs 200; setup R/W write pulse to CE falling minNs 240; setup DIN to R/W minNs 0; hold DIN to CE falling minNs 40; riseFallTime CE maxNs 40; refreshPeriod -
+- **Timing limits:** cycleTime CE minNs 470; cycleTime CE minNs 710; pulseWidth CE high minNs 300 maxNs 4000; pulseWidth CE low minNs 130; setup A to CE rising minNs 0; setup /CS to CE rising minNs 0; setup R/W (read) to CE rising minNs 0; hold A to CE rising minNs 150; hold /CS to CE rising minNs 150; hold R/W (read) to CE falling minNs 40; pulseWidth R/W low (write) minNs 200; setup R/W write pulse to CE falling minNs 240; setup DI to R/W minNs 0; hold DI to CE falling minNs 40; riseFallTime CE maxNs 40; refreshPeriod -
 - **Output current:** low 3.2 mA, high -2 mA
 - **Electrical notes:** Recommended: VCC 4.75..5.25 V, VDD 11.4..12.6 V, VBB -2.7..-3.3 V, VSS 0 V. CE high level VDD-0.6..VDD+1 V, other inputs VIH 2.2 V min, VIL 0.6 V max. VOL 0.4 V at 3.2 mA, VOH 2.4 V at -2 mA (two Series 74 loads).
 - **Not settled by the datasheet:** Output disable time tPHZ/tPLZ (30 ns) appears in the text layer under a MIN column heading; not recorded because min vs max is unclear.; tPZL value (250 ns for the base grade) read from a jumbled text layer.; The datasheet is marked "PRELIMINARY DATA SHEET".; Edge reference arrows in the timing tables were lost in the text layer; rising/falling CE references above follow the readable notes and waveform titles and should be checked against the page image.; CS must be held high as long as CE is high in a cycle where the chip is not selected (page 2); what happens if CS falls during such a cycle is not stated. The model uses CS as latched at the rise of CE.
