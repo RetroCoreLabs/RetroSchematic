@@ -622,6 +622,55 @@ A source (`source`, `moreSources`, `factSources`, a signal's `descriptionSource`
   "levers": [ { "number": 1, "signal": "SMN3", "bit": "BA9", "confidence": "read", "setting": "open" } ] } ]
 ```
 
+## Card library facts: `card` and `io` (2026-11-29)
+
+The sheet file is the card file: one file per card. A card with no drawing of ours is the same
+file with no parts, only facts. Both sections are optional, allowed in every format version, and
+never change what is connected. How to fill them in: [CARD-LIBRARY.md](CARD-LIBRARY.md).
+
+**`card`** - what is known about the card beyond its board facts:
+
+| Field | What it is |
+|---|---|
+| `originalPages[]` | every original schematic page known: `document` (a path under `src/` when in the repository, else its name and "kept outside the repository"), `pdfPage`, `sheetNumber`, `revision` and `title` as written in the title block, `source` (its place in `sources`, 1 = first, when the file holds the picture), `confidence`, `note` |
+| `photoLinks[]` | board photos kept on the web, not in the file: `url`, `side` (`component` or `solder`), `version`, `variant`, `caption`, `note` |
+| `links[]` | web pages about the card: `url`, `what` |
+| `note` | free text |
+
+A url starts with `http://` or `https://`. Photos are packed in the file (`photos`) only for a
+card with our drawing; every other card carries `photoLinks`. `retroschematic import-board
+<sheet> <pcb.json> [number] --links` fills `board` from the ND PCB catalogue and writes the
+catalogue's photos as links (the picture name taken relative to the board's catalogue page).
+
+**`io`** - the card's I/O description. All numbers are octal, written as text. Every entry has
+`confidence`: `proven` (an ND manual or the card drawing says it), `inferred` (worked out; for
+example a level read from a BINT12 signal name, or a value only the SINTRAN source uses),
+`unknown`, or `emulator-only` (only RetroCore or nd100x code says it); missing means `unknown`.
+`status` keeps the research's own words.
+
+| Field | What it is |
+|---|---|
+| `summary` | what the card does on the bus, in words |
+| `addresses[]` | `range` (IOX addresses, or `unknown`), `setting` (thumbwheel, strap), `ident`, `levels`, `dma`, `source`, `confidence`, `status`, `note` |
+| `registers[]` | `offset` (from the base), `iox` (at the default setting), `access` (`read`, `write`, `read-write`, `unknown`), `name`, `meaning`, `source`, `confidence`, `status`, `note` |
+| `bits[]` | `register` (its IOX address, offset or name), `bit` (`3`, `11-12`), `name`, `meaning`, `access`, `source`, `confidence`, `status` |
+| `dma` | one fact: `{ text, source, confidence, status }` |
+| `facts[]` | any other fact in the same form |
+| `conflicts[]` | `what` and `sides[]` (facts): sources that disagree. Every side is kept; the file never picks one |
+| `emulators[]` | `emulator`, `code` (class, file, lines), `wired` (whether the machine creates it) |
+| `documents[]` | the documents that describe the card, in words |
+| `note` | free text |
+
+The reader checks that a page names a document and, when it gives one, a `source` place the
+file has; that every url is a web address; that each address, register, bit, fact and conflict
+has its key field; and that a conflict keeps at least one side.
+
+What a card has is not stored but found from the file (`CardFacts`): a component and a
+solder photo (in the file, or linked), the original pages (in the file, or only named), our
+drawing (at least one part) and an I/O description. The card list in the window shows these.
+`retroschematic card <sheet> <facts.json>` writes a JSON object with `card` and `io` sections
+into a sheet and saves it.
+
 ## How a sheet is drawn
 
 The file holds connections only; the drawing is worked out from them every time. The rules, so

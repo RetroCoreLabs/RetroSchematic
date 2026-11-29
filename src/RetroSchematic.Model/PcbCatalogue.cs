@@ -118,7 +118,9 @@ namespace RetroSchematic.Model
         /// <summary>
         /// The boards whose part number or card number is the key. A part number is matched
         /// first ("ND-322049" and "322049" both match 322049); only when no part number
-        /// matches are card numbers tried, which several boards can share.
+        /// matches are card numbers tried, which several boards can share. When two boards
+        /// share the part number, the one whose photo folder is named exactly the key is taken
+        /// ("322610" picks the board in folder 322610, not its NEC CCIS edition in 322610NCCI).
         /// </summary>
         /// <param name="key">
         /// A part number or a card number.
@@ -138,6 +140,16 @@ namespace RetroSchematic.Model
             {
                 if (string.Equals(_entries[i].PartNumber, k, StringComparison.OrdinalIgnoreCase))
                     found.Add(_entries[i]);
+            }
+            // two boards can share a part number (322610 and its NEC CCIS edition 322610NCCI);
+            // then the board whose photo folder is named exactly the key is the one meant
+            if (found.Count > 1)
+            {
+                for (int i = 0; i < found.Count; i++)
+                {
+                    if (string.Equals(found[i].Folder, k, StringComparison.OrdinalIgnoreCase))
+                        return new List<CatalogueEntry> { found[i] };
+                }
             }
             if (found.Count > 0)
                 return found;

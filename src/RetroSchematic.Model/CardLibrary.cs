@@ -51,6 +51,12 @@ namespace RetroSchematic.Model
         /// The number of chips and other parts on the top level and in every block.
         /// </summary>
         public int Parts { get; init; }
+
+        /// <summary>
+        /// What the card file has: photos of both sides, original pages, our drawing, an I/O
+        /// description (<see cref="CardFacts.Detect"/>).
+        /// </summary>
+        public CardFacts Facts { get; init; } = new();
     }
 
     /// <summary>
@@ -125,6 +131,7 @@ namespace RetroSchematic.Model
                         ? UnknownFamily : n.Sheet.Machine!,
                     Pages = n.Pages == null || n.Pages.Count == 0 ? 1 : n.Pages.Count,
                     Parts = CountParts(n),
+                    Facts = CardFacts.Detect(n),
                 });
             }
             cards.Sort(Compare);
@@ -151,6 +158,18 @@ namespace RetroSchematic.Model
             names.Sort(StringComparer.OrdinalIgnoreCase);
             return names;
         }
+
+        /// <summary>
+        /// One mark for the card list: "file" when the file holds it, "link" when it is only
+        /// linked or named, "-" when there is none.
+        /// </summary>
+        /// <param name="has">
+        /// What the card has.
+        /// </param>
+        /// <returns>
+        /// The mark.
+        /// </returns>
+        public static string Mark(CardHas has) => has == CardHas.InFile ? "file" : has == CardHas.Linked ? "link" : "-";
 
         private static int Compare(CardEntry a, CardEntry b)
         {

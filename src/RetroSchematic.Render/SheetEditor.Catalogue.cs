@@ -48,9 +48,31 @@ namespace RetroSchematic.Render
         /// <returns>
         /// What was done, one line per change.
         /// </returns>
-        public string ImportFromCatalogue(CatalogueEntry entry, string? sheetPath)
+        public string ImportFromCatalogue(CatalogueEntry entry, string? sheetPath) => ImportFromCatalogue(entry, sheetPath, true);
+
+        /// <summary>
+        /// Fills the board section from a catalogue entry, as the other overload does; with
+        /// <paramref name="copyPhotos"/> false the photos are not copied but written as web links
+        /// in the card section (<c>card.photoLinks</c>), the way a card without our drawing keeps
+        /// them (docs/CARD-LIBRARY.md).
+        /// </summary>
+        /// <param name="entry">
+        /// The catalogue entry.
+        /// </param>
+        /// <param name="sheetPath">
+        /// The sheet file, or null for a sheet not saved yet.
+        /// </param>
+        /// <param name="copyPhotos">
+        /// True to copy the photos into the sheet, false to link them.
+        /// </param>
+        /// <returns>
+        /// What was done, one line per change.
+        /// </returns>
+        public string ImportFromCatalogue(CatalogueEntry entry, string? sheetPath, bool copyPhotos)
         {
             CheckWritable();
+            if (!copyPhotos)
+                return LinkFromCatalogue(entry);
             bool hold = sheetPath == null || SheetFile.IsZipPath(sheetPath);
             StringBuilder said = new();
 
@@ -193,6 +215,55 @@ namespace RetroSchematic.Render
             said.Insert(0, "Board facts imported from the catalogue entry " + (b.PartNumber ?? "?") + " (card " + (b.Number ?? "?") + ").\n");
             if (b.NdSystem == null && entry.CatalogueSystem != null)
                 said.Append("The catalogue's machine \"").Append(entry.CatalogueSystem).Append("\" is not NORD-10 or ND-100, so ndSystem is left empty.\n");
+            return said.ToString();
+        }
+
+        // the board facts and the catalogue's page and photos as web links; no file is copied.
+        // A picture's address is its name on the board's catalogue page, taken relative to that
+        // page (the page's img tags name "nd-322049-3.jpg" beside "nd-322049.html").
+        private string LinkFromCatalogue(CatalogueEntry entry)
+        {
+            StringBuilder said = new();
+            string? url = entry.Board.SourceUrl;
+            int slash = url == null ? -1 : url.LastIndexOf('/');
+            CardSection card = Root.Card == null ? new CardSection() : NetlistReader.Clone(Root.Card);
+            List<CardPhotoLink> links = new();
+            for (int i = 0; i < entry.Photos.Count; i++)
+            {
+                CataloguePhoto cp = entry.Photos[i];
+                if (cp.Original == null || slash < 0)
+                {
+                    said.Append("Photo ").Append(Path.GetFileName(cp.Path)).Append(": the catalogue gives no web picture for it; not linked.\n");
+                    continue;
+                }
+                links.Add(new CardPhotoLink
+                {
+                    Url = url!.Substring(0, slash + 1) + cp.Original,
+                    Side = cp.Side,
+                    Version = cp.Version,
+                    Variant = cp.Variant,
+                    Caption = cp.Caption,
+                    Note = File.Exists(cp.Path) ? null : "the catalogue lists it; the picture is not in the local copy of the catalogue",
+                });
+            }
+            card.PhotoLinks = links.Count == 0 ? null : links;
+            if (url != null)
+            {
+                card.Links ??= new List<CardLink>();
+                bool have = false;
+                for (int i = 0; i < card.Links.Count; i++)
+                    have |= string.Equals(card.Links[i].Url, url, StringComparison.OrdinalIgnoreCase);
+                if (!have)
+                    card.Links.Insert(0, new CardLink { Url = url, What = "ND PCB catalogue page (norsk-data.com)" });
+            }
+            Snapshot();
+            BoardSection b = NetlistReader.Clone(entry.Board);
+            b.Note = Root.Board?.Note;
+            Root.Board = b;
+            Root.Card = card;
+            Done();
+            said.Insert(0, "Board facts imported from the catalogue entry " + (b.PartNumber ?? "?") + " (card " + (b.Number ?? "?") + "); "
+                + links.Count.ToString(System.Globalization.CultureInfo.InvariantCulture) + " photo(s) linked, none copied.\n");
             return said.ToString();
         }
 

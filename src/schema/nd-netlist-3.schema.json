@@ -903,6 +903,394 @@
           }
         }
       }
+    },
+    "card": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [],
+      "properties": {
+        "originalPages": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "document"
+            ],
+            "properties": {
+              "document": {
+                "type": "string"
+              },
+              "pdfPage": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "sheetNumber": {
+                "type": "string"
+              },
+              "revision": {
+                "type": "string"
+              },
+              "title": {
+                "type": "string"
+              },
+              "source": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "confidence": {
+                "enum": [
+                  "proven",
+                  "inferred",
+                  "unknown",
+                  "emulator-only"
+                ]
+              },
+              "note": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "photoLinks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "url",
+              "side"
+            ],
+            "properties": {
+              "url": {
+                "type": "string"
+              },
+              "side": {
+                "enum": [
+                  "component",
+                  "solder"
+                ]
+              },
+              "version": {
+                "type": "string"
+              },
+              "variant": {
+                "type": "string"
+              },
+              "caption": {
+                "type": "string"
+              },
+              "note": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "links": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "url"
+            ],
+            "properties": {
+              "url": {
+                "type": "string"
+              },
+              "what": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "note": {
+          "type": "string"
+        }
+      },
+      "description": "Card library facts (docs/CARD-LIBRARY.md): original schematic pages known, board photos kept as web links, web pages about the card."
+    },
+    "io": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [],
+      "properties": {
+        "summary": {
+          "type": "string"
+        },
+        "addresses": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "range"
+            ],
+            "properties": {
+              "range": {
+                "type": "string"
+              },
+              "setting": {
+                "type": "string"
+              },
+              "ident": {
+                "type": "string"
+              },
+              "levels": {
+                "type": "string"
+              },
+              "dma": {
+                "type": "string"
+              },
+              "source": {
+                "type": "string"
+              },
+              "confidence": {
+                "enum": [
+                  "proven",
+                  "inferred",
+                  "unknown",
+                  "emulator-only"
+                ]
+              },
+              "status": {
+                "type": "string"
+              },
+              "note": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "registers": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "offset"
+            ],
+            "properties": {
+              "offset": {
+                "type": "string"
+              },
+              "iox": {
+                "type": "string"
+              },
+              "access": {
+                "enum": [
+                  "read",
+                  "write",
+                  "read-write",
+                  "unknown"
+                ]
+              },
+              "name": {
+                "type": "string"
+              },
+              "meaning": {
+                "type": "string"
+              },
+              "source": {
+                "type": "string"
+              },
+              "confidence": {
+                "enum": [
+                  "proven",
+                  "inferred",
+                  "unknown",
+                  "emulator-only"
+                ]
+              },
+              "status": {
+                "type": "string"
+              },
+              "note": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "bits": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "register",
+              "bit"
+            ],
+            "properties": {
+              "register": {
+                "type": "string"
+              },
+              "bit": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              },
+              "meaning": {
+                "type": "string"
+              },
+              "access": {
+                "enum": [
+                  "read",
+                  "write",
+                  "read-write",
+                  "unknown"
+                ]
+              },
+              "source": {
+                "type": "string"
+              },
+              "confidence": {
+                "enum": [
+                  "proven",
+                  "inferred",
+                  "unknown",
+                  "emulator-only"
+                ]
+              },
+              "status": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "dma": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "text"
+          ],
+          "properties": {
+            "text": {
+              "type": "string"
+            },
+            "source": {
+              "type": "string"
+            },
+            "confidence": {
+              "enum": [
+                "proven",
+                "inferred",
+                "unknown",
+                "emulator-only"
+              ]
+            },
+            "status": {
+              "type": "string"
+            }
+          }
+        },
+        "facts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "text"
+            ],
+            "properties": {
+              "text": {
+                "type": "string"
+              },
+              "source": {
+                "type": "string"
+              },
+              "confidence": {
+                "enum": [
+                  "proven",
+                  "inferred",
+                  "unknown",
+                  "emulator-only"
+                ]
+              },
+              "status": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "conflicts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "what",
+              "sides"
+            ],
+            "properties": {
+              "what": {
+                "type": "string"
+              },
+              "sides": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "text"
+                  ],
+                  "properties": {
+                    "text": {
+                      "type": "string"
+                    },
+                    "source": {
+                      "type": "string"
+                    },
+                    "confidence": {
+                      "enum": [
+                        "proven",
+                        "inferred",
+                        "unknown",
+                        "emulator-only"
+                      ]
+                    },
+                    "status": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "emulators": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "emulator"
+            ],
+            "properties": {
+              "emulator": {
+                "type": "string"
+              },
+              "code": {
+                "type": "string"
+              },
+              "wired": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "documents": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "note": {
+          "type": "string"
+        }
+      },
+      "description": "The card's I/O description: IOX addresses, registers, bits, levels, ident, DMA; every fact with its source and proven/inferred/unknown/emulator-only; conflicts kept as conflicts."
     }
   },
   "$defs": {

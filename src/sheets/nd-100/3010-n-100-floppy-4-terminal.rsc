@@ -1,0 +1,1055 @@
+{
+  "format": "nd-netlist",
+  "formatVersion": 1,
+  "file": {
+    "revision": 2,
+    "modified": "2026-11-29T19:05:46Z"
+  },
+  "sheet": {
+    "id": "3010",
+    "title": "N-100 FLOPPY + 4-TERMINAL",
+    "machine": "ND-100",
+    "bus": "nd-100",
+    "company": "Norsk Data A.S.",
+    "source": {
+      "document": "no original schematic in the repository; facts from the ND manuals, SINTRAN and the emulators named in the io section"
+    },
+    "note": "Card file: facts only, no drawing of ours yet (docs/CARD-LIBRARY.md)."
+  },
+  "parts": [],
+  "gates": [],
+  "nets": [],
+  "board": {
+    "number": "3010",
+    "partNumber": "322610",
+    "title": "N-100 Floppy + 4-terminal",
+    "ndSystem": "ND-100",
+    "group": "1E",
+    "description": "Floppy interface + 4 terminal lines. RS-232 or Current Loop. Using 1 piece of SRAM chip, 1024 x 4 bits x 4 piece (total 2 KB).",
+    "printVersion": "Q",
+    "ecoVersion": "U",
+    "printVersions": [
+      {
+        "print": "C",
+        "eco": "T"
+      },
+      {
+        "print": "D",
+        "eco": "T"
+      },
+      {
+        "print": "E",
+        "eco": "T"
+      },
+      {
+        "print": "M",
+        "eco": "T"
+      },
+      {
+        "print": "N",
+        "eco": "T"
+      },
+      {
+        "print": "Q",
+        "eco": "U"
+      }
+    ],
+    "specifications": {
+      "size": {
+        "widthMm": 367,
+        "heightMm": 280
+      },
+      "layers": 4
+    },
+    "releaseDate": "19. May. 1986",
+    "switches": [
+      {
+        "id": "TH1",
+        "text": "TH1 - Baud rate for terminals"
+      },
+      {
+        "id": "TH2",
+        "text": "TH2 - Device numbers for terminals"
+      },
+      {
+        "id": "TH3",
+        "text": "TH3 - Device number for floppy"
+      },
+      {
+        "id": "SW1",
+        "text": "SW1 - RS232/CL switch, channel 0, ON = RS232, OFF = Current Loop"
+      },
+      {
+        "id": "SW2",
+        "text": "SW2 - RS232/CL switch, channel 1, ON = RS232, OFF = Current Loop"
+      },
+      {
+        "id": "SW3",
+        "text": "SW3 - RS232/CL switch, channel 2, ON = RS232, OFF = Current Loop"
+      },
+      {
+        "id": "SW4",
+        "text": "SW4 - RS232/CL switch, channel 3, ON = RS232, OFF = Current Loop"
+      }
+    ],
+    "connectors": [
+      {
+        "id": "A",
+        "text": "(A) Floppy bus"
+      },
+      {
+        "id": "B",
+        "text": "(B) Terminals"
+      },
+      {
+        "id": "C",
+        "text": "(C) Standard ND-100 system bus"
+      }
+    ],
+    "chipset": [
+      {
+        "name": "00700A"
+      },
+      {
+        "name": "00800A"
+      },
+      {
+        "name": "00900A"
+      },
+      {
+        "name": "4702",
+        "description": "Programmable Bit Rate Generator",
+        "url": "http://sintran.com/library/libother/extern/4702.pdf"
+      },
+      {
+        "name": "IM6402",
+        "description": "UART x 4 pieces",
+        "url": "http://sintran.com/library/libother/extern/IM6402.pdf"
+      },
+      {
+        "name": "P2114",
+        "description": "SRAM x 4 pieces",
+        "url": "http://sintran.com/library/libother/extern/P2114.pdf"
+      },
+      {
+        "name": "S2114",
+        "description": "SRAM x 4 pieces",
+        "url": "http://sintran.com/library/libother/extern/S2114.pdf"
+      },
+      {
+        "name": "CNY17",
+        "description": "Optocoupler x 4 pieces",
+        "url": "http://sintran.com/library/libother/extern/CNY17.pdf"
+      },
+      {
+        "name": "SFH600",
+        "description": "Optocoupler x 4 pieces",
+        "url": "http://sintran.com/library/libother/extern/SFH600.pdf"
+      }
+    ],
+    "sourceUrl": "http://norsk-data.com/hardware/nd-100/nd-322610.html",
+    "factSources": {
+      "number": {
+        "kind": "catalogue",
+        "document": "ND PCB catalogue (pcb.json, scraped from norsk-data.com)",
+        "place": "http://norsk-data.com/hardware/nd-100/nd-322610.html",
+        "confidence": "read"
+      },
+      "partNumber": {
+        "kind": "catalogue",
+        "document": "ND PCB catalogue (pcb.json, scraped from norsk-data.com)",
+        "place": "http://norsk-data.com/hardware/nd-100/nd-322610.html",
+        "confidence": "read"
+      },
+      "title": {
+        "kind": "catalogue",
+        "document": "ND PCB catalogue (pcb.json, scraped from norsk-data.com)",
+        "place": "http://norsk-data.com/hardware/nd-100/nd-322610.html",
+        "confidence": "read"
+      },
+      "ndSystem": {
+        "kind": "catalogue",
+        "document": "ND PCB catalogue (pcb.json, scraped from norsk-data.com)",
+        "place": "http://norsk-data.com/hardware/nd-100/nd-322610.html",
+        "confidence": "read"
+      },
+      "group": {
+        "kind": "catalogue",
+        "document": "ND PCB catalogue (pcb.json, scraped from norsk-data.com)",
+        "place": "http://norsk-data.com/hardware/nd-100/nd-322610.html",
+        "confidence": "read"
+      },
+      "description": {
+        "kind": "catalogue",
+        "document": "ND PCB catalogue (pcb.json, scraped from norsk-data.com)",
+        "place": "http://norsk-data.com/hardware/nd-100/nd-322610.html",
+        "confidence": "read"
+      },
+      "printVersion": {
+        "kind": "catalogue",
+        "document": "ND PCB catalogue (pcb.json, scraped from norsk-data.com)",
+        "place": "http://norsk-data.com/hardware/nd-100/nd-322610.html",
+        "confidence": "read"
+      },
+      "ecoVersion": {
+        "kind": "catalogue",
+        "document": "ND PCB catalogue (pcb.json, scraped from norsk-data.com)",
+        "place": "http://norsk-data.com/hardware/nd-100/nd-322610.html",
+        "confidence": "read"
+      },
+      "releaseDate": {
+        "kind": "catalogue",
+        "document": "ND PCB catalogue (pcb.json, scraped from norsk-data.com)",
+        "place": "http://norsk-data.com/hardware/nd-100/nd-322610.html",
+        "confidence": "read"
+      },
+      "printVersions": {
+        "kind": "catalogue",
+        "document": "ND PCB catalogue (pcb.json, scraped from norsk-data.com)",
+        "place": "http://norsk-data.com/hardware/nd-100/nd-322610.html",
+        "confidence": "read"
+      },
+      "specifications": {
+        "kind": "catalogue",
+        "document": "ND PCB catalogue (pcb.json, scraped from norsk-data.com)",
+        "place": "http://norsk-data.com/hardware/nd-100/nd-322610.html",
+        "confidence": "read"
+      },
+      "switches": {
+        "kind": "catalogue",
+        "document": "ND PCB catalogue (pcb.json, scraped from norsk-data.com)",
+        "place": "http://norsk-data.com/hardware/nd-100/nd-322610.html",
+        "confidence": "read"
+      },
+      "connectors": {
+        "kind": "catalogue",
+        "document": "ND PCB catalogue (pcb.json, scraped from norsk-data.com)",
+        "place": "http://norsk-data.com/hardware/nd-100/nd-322610.html",
+        "confidence": "read"
+      },
+      "chipset": {
+        "kind": "catalogue",
+        "document": "ND PCB catalogue (pcb.json, scraped from norsk-data.com)",
+        "place": "http://norsk-data.com/hardware/nd-100/nd-322610.html",
+        "confidence": "read"
+      }
+    }
+  },
+  "card": {
+    "photoLinks": [
+      {
+        "url": "http://norsk-data.com/hardware/nd-100/nd-322610-C1.jpg",
+        "side": "component",
+        "version": "C",
+        "caption": "Component side, PCB version C",
+        "note": "the catalogue lists it; the picture is not in the local copy of the catalogue"
+      },
+      {
+        "url": "http://norsk-data.com/hardware/nd-100/nd-322610-C2.jpg",
+        "side": "solder",
+        "version": "C",
+        "caption": "Solder side, PCB version C",
+        "note": "the catalogue lists it; the picture is not in the local copy of the catalogue"
+      },
+      {
+        "url": "http://norsk-data.com/hardware/nd-100/nd-322610-D1.jpg",
+        "side": "component",
+        "version": "D",
+        "caption": "Component side, PCB version D",
+        "note": "the catalogue lists it; the picture is not in the local copy of the catalogue"
+      },
+      {
+        "url": "http://norsk-data.com/hardware/nd-100/nd-322610-D2.jpg",
+        "side": "solder",
+        "version": "D",
+        "caption": "Solder side, PCB version D",
+        "note": "the catalogue lists it; the picture is not in the local copy of the catalogue"
+      },
+      {
+        "url": "http://norsk-data.com/hardware/nd-100/nd-322610-E1.jpg",
+        "side": "component",
+        "version": "E",
+        "caption": "Component side, PCB version E"
+      },
+      {
+        "url": "http://norsk-data.com/hardware/nd-100/nd-322610-E2.jpg",
+        "side": "solder",
+        "version": "E",
+        "caption": "Solder side, PCB version E"
+      },
+      {
+        "url": "http://norsk-data.com/hardware/nd-100/nd-322610-M1.jpg",
+        "side": "component",
+        "version": "M",
+        "caption": "Component side, PCB version M",
+        "note": "the catalogue lists it; the picture is not in the local copy of the catalogue"
+      },
+      {
+        "url": "http://norsk-data.com/hardware/nd-100/nd-322610-M2.jpg",
+        "side": "solder",
+        "version": "M",
+        "caption": "Solder side, PCB version M",
+        "note": "the catalogue lists it; the picture is not in the local copy of the catalogue"
+      },
+      {
+        "url": "http://norsk-data.com/hardware/nd-100/nd-322610-N1.jpg",
+        "side": "component",
+        "version": "N",
+        "caption": "Component side, PCB version N"
+      },
+      {
+        "url": "http://norsk-data.com/hardware/nd-100/nd-322610-N2.jpg",
+        "side": "solder",
+        "version": "N",
+        "caption": "Solder side, PCB version N"
+      },
+      {
+        "url": "http://norsk-data.com/hardware/nd-100/nd-322610-Q1.jpg",
+        "side": "component",
+        "version": "Q",
+        "caption": "Component side, PCB version Q",
+        "note": "the catalogue lists it; the picture is not in the local copy of the catalogue"
+      },
+      {
+        "url": "http://norsk-data.com/hardware/nd-100/nd-322610-Q2.jpg",
+        "side": "solder",
+        "version": "Q",
+        "caption": "Solder side, PCB version Q",
+        "note": "the catalogue lists it; the picture is not in the local copy of the catalogue"
+      }
+    ],
+    "links": [
+      {
+        "url": "http://norsk-data.com/hardware/nd-100/nd-322610.html",
+        "what": "ND PCB catalogue page (norsk-data.com)"
+      },
+      {
+        "url": "http://norsk-data.com/",
+        "what": "norsk-data.com, the ND hardware pages"
+      }
+    ],
+    "note": "Card file made 2026-11-29 from the research on the ND-100 cards emulated in RetroCore and nd100x; no drawing of ours and no original schematic in the repository. The catalogue has 3 boards with card number 3010 (part numbers 322610, 322610, 322633); the board section is the first."
+  },
+  "io": {
+    "summary": "Card 3010 - Floppy and 4 Terminal Interface (terminal groups); Card 3010 - N-100 Floppy + 4-terminal (PIO floppy interface, link inferred)",
+    "addresses": [
+      {
+        "range": "300-307",
+        "ident": "1",
+        "source": "terminals: 1; RC: yes; NX: yes",
+        "confidence": "proven",
+        "status": "PROVEN"
+      },
+      {
+        "range": "310-337",
+        "ident": "5,6,7 (RC) / 121,122,123 (NX)",
+        "source": "terminals: 2-4; RC: yes; NX: yes",
+        "confidence": "proven",
+        "status": "PROVEN both (see differences above)"
+      },
+      {
+        "range": "340-377",
+        "ident": "44-47",
+        "source": "terminals: 5-8; RC: yes; NX: yes",
+        "confidence": "proven",
+        "status": "PROVEN (IOS App. A)"
+      },
+      {
+        "range": "1300-1377",
+        "ident": "50-57",
+        "source": "terminals: 9-16; RC: yes; NX: yes",
+        "confidence": "proven",
+        "status": "PROVEN"
+      },
+      {
+        "range": "200-277",
+        "ident": "60-67",
+        "source": "terminals: 17-24; RC: yes; NX: yes",
+        "confidence": "proven",
+        "status": "PROVEN"
+      },
+      {
+        "range": "1200-1277",
+        "ident": "70-77",
+        "source": "terminals: 25-32; RC: yes; NX: yes",
+        "confidence": "proven",
+        "status": "PROVEN"
+      },
+      {
+        "range": "640-677",
+        "ident": "124-127",
+        "source": "terminals: 33-36; RC: yes; NX: yes",
+        "confidence": "proven",
+        "status": "PROVEN"
+      },
+      {
+        "range": "1100-1177",
+        "ident": "130-137",
+        "source": "terminals: 37-44; RC: yes; NX: yes",
+        "confidence": "proven",
+        "status": "PROVEN"
+      },
+      {
+        "range": "1400-1437",
+        "ident": "140-143",
+        "source": "terminals: 45-48; RC: yes; NX: yes",
+        "confidence": "proven",
+        "status": "PROVEN"
+      },
+      {
+        "range": "1500-1537",
+        "ident": "144-147",
+        "source": "terminals: 49-52; RC: yes, but 52 unreachable; NX: yes, but 52 unreachable",
+        "confidence": "proven",
+        "status": "PROVEN address; emulator bug"
+      },
+      {
+        "range": "1640-1777",
+        "ident": "150-163",
+        "source": "terminals: 53-64; RC: NO; NX: NO",
+        "confidence": "proven",
+        "status": "PROVEN (IOS C.2.2 groups 9-11); same range as HDLC NORD-NET 1-6 in IOS App. A, so a choice of one or the other"
+      },
+      {
+        "range": "140400-141377",
+        "ident": "not found in OCR",
+        "source": "terminals: 65-128; RC: NO; NX: NO",
+        "confidence": "proven",
+        "status": "PROVEN for 3105/3111 only (FD D.30, D.34), reached only with IOXT"
+      },
+      {
+        "range": "300-337",
+        "ident": "120-123",
+        "source": "terminals: group 0 with console off; RC: NO; NX: NO",
+        "confidence": "proven",
+        "status": "PROVEN (IOS C.2.2)"
+      },
+      {
+        "range": "1560-1567",
+        "setting": "0",
+        "ident": "21",
+        "levels": "11",
+        "dma": "no",
+        "source": "ND-11.012.01 §I.4.1 page 16 (l.511-528); ND-06.015.02 B.4 page 286 and device list page 301 (l.10390); ND-06.015.02 D.7 (3010 thumbwheel, l.10727-10742); ND-06.016.01 C.2 (l.6338-6349); RetroCore l.393-419; nd100x create l.785-862",
+        "confidence": "proven",
+        "status": "PROVEN"
+      },
+      {
+        "range": "1570-1577",
+        "setting": "1",
+        "ident": "22",
+        "levels": "11",
+        "dma": "no",
+        "source": "same",
+        "confidence": "proven",
+        "status": "PROVEN"
+      },
+      {
+        "range": "none",
+        "setting": "2-15 unused",
+        "source": "ND-06.015.02 D.7",
+        "confidence": "proven",
+        "status": "PROVEN"
+      }
+    ],
+    "registers": [
+      {
+        "offset": "0",
+        "iox": "1560",
+        "access": "read",
+        "name": "RDAT",
+        "meaning": "read data buffer word, buffer address +1",
+        "source": "RetroCore: enum l.50-110, read l.439-527 (1K-word buffer, index mask 0x3FF); nd100x: .h l.40-49, read l.95-179; SINTRAN: PH-P2-MEMTOF.NPL FDRI1 3RDAT (+0), reads track ID; Manual: ND-11.012.01 §I.4.1 p.16; ND-06.015.02 B.4",
+        "confidence": "proven",
+        "status": "PROVEN"
+      },
+      {
+        "offset": "1",
+        "iox": "1561",
+        "access": "write",
+        "name": "WDAT",
+        "meaning": "write data buffer word, buffer address +1",
+        "source": "RetroCore: same; nd100x: write l.181-330; SINTRAN: FDRI1 3WDAT (+1); Manual: same",
+        "confidence": "proven",
+        "status": "PROVEN"
+      },
+      {
+        "offset": "2",
+        "iox": "1562",
+        "access": "read",
+        "name": "RSR1",
+        "meaning": "status register 1",
+        "source": "RetroCore: read l.439-527; nd100x: read; SINTRAN: FDRI1 3RSR1; MEMTOF *IOX 1562 (l.109-117); Manual: ND-11.012.01 l.548-581",
+        "confidence": "proven",
+        "status": "PROVEN"
+      },
+      {
+        "offset": "3",
+        "iox": "1563",
+        "access": "write",
+        "name": "WCWD",
+        "meaning": "control word",
+        "source": "RetroCore: write l.535-726; nd100x: write; SINTRAN: FDRI1 3WCWD; Manual: ND-11.012.01 l.583-608",
+        "confidence": "proven",
+        "status": "PROVEN (bit 2 and 6 CONFLICT, see bits)"
+      },
+      {
+        "offset": "4",
+        "iox": "1564",
+        "access": "read",
+        "name": "RSR2",
+        "meaning": "status register 2",
+        "source": "RetroCore: read; nd100x: read; SINTRAN: FDRI1 3RSR2, OR'd with RSR1 on error (l.604); Manual: ND-11.012.01 l.620-632",
+        "confidence": "proven",
+        "status": "PROVEN"
+      },
+      {
+        "offset": "5",
+        "iox": "1565",
+        "access": "write",
+        "name": "WDAD",
+        "meaning": "drive address / difference (seek)",
+        "source": "RetroCore: write; drive = (v>>8)&3 (l.647); nd100x: write; drive 3-bit field (.h l.154); SINTRAN: FDRI1 3WDAD; Manual: ND-11.012.01 l.634-705",
+        "confidence": "proven",
+        "status": "PROVEN (drive width CONFLICT)"
+      },
+      {
+        "offset": "6",
+        "iox": "1566",
+        "access": "read",
+        "name": "RTST",
+        "meaning": "read test byte",
+        "source": "RetroCore: read: packs test byte high then low; nd100x: read; SINTRAN: not used; Manual: ND-11.012.01 l.715-724; ND-06.015.02 B.4 (OCR prints \"Read Test IOX 1566 (IOX WDAD)\" - an OCR error)",
+        "confidence": "proven",
+        "status": "PROVEN"
+      },
+      {
+        "offset": "7",
+        "iox": "1567",
+        "access": "write",
+        "name": "WSCT",
+        "meaning": "sector / test byte",
+        "source": "RetroCore: write: sector bits 8-14, auto-increment bit 15, test byte bits 8-15; nd100x: write; SINTRAN: FDRI1 3WSCT, sector shifted left 8 (l.693); Manual: ND-11.012.01 l.726-778",
+        "confidence": "proven",
+        "status": "PROVEN"
+      }
+    ],
+    "bits": [
+      {
+        "register": "unknown",
+        "bit": "0",
+        "name": "not used",
+        "access": "unknown",
+        "source": "Sources: ND-11.012.01 l.548-581",
+        "confidence": "proven",
+        "status": "PROVEN"
+      },
+      {
+        "register": "unknown",
+        "bit": "1",
+        "name": "Interrupt enabled",
+        "meaning": "copy of WCWD bit 1",
+        "access": "unknown",
+        "source": "Sources: ND-11.012.01; RetroCore l.130-165; nd100x .h",
+        "confidence": "proven",
+        "status": "PROVEN"
+      },
+      {
+        "register": "unknown",
+        "bit": "2",
+        "name": "Busy",
+        "meaning": "controller busy",
+        "access": "unknown",
+        "source": "Sources: ND-11.012.01; FDRI1 3BUSY=20",
+        "confidence": "proven",
+        "status": "PROVEN, MATCHES-SINTRAN"
+      },
+      {
+        "register": "unknown",
+        "bit": "3",
+        "name": "Ready for transfer (RFT)",
+        "access": "unknown",
+        "source": "Sources: ND-11.012.01",
+        "confidence": "proven",
+        "status": "PROVEN"
+      },
+      {
+        "register": "unknown",
+        "bit": "4",
+        "name": "OR of RSR2 errors",
+        "access": "unknown",
+        "source": "Sources: ND-11.012.01; FDRI1 FMSK=360 tests bits 4-7 (l.621)",
+        "confidence": "proven",
+        "status": "PROVEN"
+      },
+      {
+        "register": "unknown",
+        "bit": "5",
+        "name": "Deleted record",
+        "access": "unknown",
+        "source": "Sources: ND-11.012.01",
+        "confidence": "proven",
+        "status": "PROVEN"
+      },
+      {
+        "register": "unknown",
+        "bit": "6",
+        "name": "Read/write complete",
+        "access": "unknown",
+        "source": "Sources: ND-11.012.01; FDRI1 expects 100",
+        "confidence": "proven",
+        "status": "PROVEN, MATCHES-SINTRAN"
+      },
+      {
+        "register": "unknown",
+        "bit": "7",
+        "name": "Seek complete",
+        "access": "unknown",
+        "source": "Sources: ND-11.012.01; FDRI1 expects 200",
+        "confidence": "proven",
+        "status": "PROVEN, MATCHES-SINTRAN"
+      },
+      {
+        "register": "unknown",
+        "bit": "8",
+        "name": "Timeout",
+        "access": "unknown",
+        "source": "Sources: ND-11.012.01",
+        "confidence": "proven",
+        "status": "PROVEN"
+      },
+      {
+        "register": "unknown",
+        "bit": "9-11",
+        "name": "(format only)",
+        "meaning": "used only when formatting; set from buffer address rule",
+        "access": "unknown",
+        "source": "Sources: ND-11.012.01; RetroCore l.459-463 (set when buffer pointer bit 1 and bit 6/7/8)",
+        "confidence": "proven",
+        "status": "PROVEN as \"used only for format\"; the exact rule is EMULATOR-ONLY"
+      },
+      {
+        "register": "unknown",
+        "bit": "12-15",
+        "name": "not used",
+        "access": "unknown",
+        "source": "Sources: ND-11.012.01",
+        "confidence": "proven",
+        "status": "PROVEN"
+      },
+      {
+        "register": "unknown",
+        "bit": "0",
+        "meaning": "not used",
+        "access": "unknown",
+        "source": "Sources: ND-11.012.01",
+        "confidence": "proven",
+        "status": "PROVEN"
+      },
+      {
+        "register": "unknown",
+        "bit": "1",
+        "name": "Enable interrupt",
+        "access": "unknown",
+        "source": "Sources: all",
+        "confidence": "proven",
+        "status": "PROVEN"
+      },
+      {
+        "register": "unknown",
+        "bit": "2",
+        "name": "Autoload (emulators) / not used (ND-11.012.01)",
+        "meaning": "RetroCore copies a floppy_boot ROM into the buffer; the code calls this \"HACK\" (l.570). ND-11.012.01 l.583-608 says \"Not used\", but l.3152 of the same manual says autoload is started by \"WCWD bit B02\". ND-06.015.02 B.4 says not used.",
+        "access": "unknown",
+        "source": "Sources: CONFLICT (manual text disagrees with itself; emulators use it)",
+        "confidence": "unknown"
+      },
+      {
+        "register": "unknown",
+        "bit": "3",
+        "name": "Test mode",
+        "access": "unknown",
+        "source": "Sources: ND-11.012.01",
+        "confidence": "proven",
+        "status": "PROVEN"
+      },
+      {
+        "register": "unknown",
+        "bit": "4",
+        "name": "Device clear",
+        "access": "unknown",
+        "source": "Sources: ND-11.012.01; FDRI1 SAA 60 -> WCWD (bits 4+5) (l.529-530)",
+        "confidence": "proven",
+        "status": "PROVEN, MATCHES-SINTRAN"
+      },
+      {
+        "register": "unknown",
+        "bit": "5",
+        "name": "Clear buffer address",
+        "access": "unknown",
+        "source": "Sources: ND-11.012.01; FDRI1 SAA 40 (l.582)",
+        "confidence": "proven",
+        "status": "PROVEN, MATCHES-SINTRAN"
+      },
+      {
+        "register": "unknown",
+        "bit": "6",
+        "name": "Enable timeout (ND-06.015.02 l.9837) / not used (ND-11.012.01)",
+        "access": "unknown",
+        "source": "Sources: CONFLICT between the two ND manuals; emulators follow ND-06.015.02",
+        "confidence": "unknown"
+      },
+      {
+        "register": "unknown",
+        "bit": "7",
+        "meaning": "not used",
+        "access": "unknown",
+        "confidence": "proven",
+        "status": "PROVEN"
+      },
+      {
+        "register": "unknown",
+        "bit": "8",
+        "name": "Format",
+        "access": "unknown",
+        "source": "Sources: ND-11.012.01",
+        "confidence": "proven",
+        "status": "PROVEN"
+      },
+      {
+        "register": "unknown",
+        "bit": "9",
+        "name": "Write data",
+        "access": "unknown",
+        "source": "Sources: ND-11.012.01; FDRI1 (1000 (l.694)",
+        "confidence": "proven",
+        "status": "PROVEN, MATCHES-SINTRAN"
+      },
+      {
+        "register": "unknown",
+        "bit": "10",
+        "name": "Write deleted data (OCR: \"Write Selected Data\")",
+        "access": "unknown",
+        "source": "Sources: ND-11.012.01 (doubtful OCR)",
+        "confidence": "proven",
+        "status": "PROVEN, name OCR doubtful"
+      },
+      {
+        "register": "unknown",
+        "bit": "11",
+        "name": "Read ID",
+        "access": "unknown",
+        "source": "Sources: ND-11.012.01; FDRI1 (4040 = read ID + clear buffer (l.565)",
+        "confidence": "proven",
+        "status": "PROVEN, MATCHES-SINTRAN"
+      },
+      {
+        "register": "unknown",
+        "bit": "12",
+        "name": "Read data",
+        "access": "unknown",
+        "source": "Sources: ND-11.012.01",
+        "confidence": "proven",
+        "status": "PROVEN"
+      },
+      {
+        "register": "unknown",
+        "bit": "13",
+        "name": "Seek",
+        "access": "unknown",
+        "source": "Sources: ND-11.012.01; FDRI1 (20000 (l.674)",
+        "confidence": "proven",
+        "status": "PROVEN, MATCHES-SINTRAN"
+      },
+      {
+        "register": "unknown",
+        "bit": "14",
+        "name": "Recalibrate",
+        "access": "unknown",
+        "source": "Sources: ND-11.012.01; FDRI1 (40000 (l.546)",
+        "confidence": "proven",
+        "status": "PROVEN, MATCHES-SINTRAN"
+      },
+      {
+        "register": "unknown",
+        "bit": "15",
+        "name": "Control reset",
+        "access": "unknown",
+        "source": "Sources: ND-11.012.01; RetroCore l.172-237",
+        "confidence": "proven",
+        "status": "PROVEN"
+      },
+      {
+        "register": "unknown",
+        "bit": "8",
+        "meaning": "Drive not ready",
+        "access": "unknown",
+        "source": "Sources: ND-11.012.01 l.620-632",
+        "confidence": "proven",
+        "status": "PROVEN"
+      },
+      {
+        "register": "unknown",
+        "bit": "9",
+        "meaning": "Write protect",
+        "access": "unknown",
+        "source": "Sources: same; RetroCore sets it (l.851); nd100x clears it at each command (l.461) and never sets it",
+        "confidence": "proven",
+        "status": "PROVEN; nd100x never reports it"
+      },
+      {
+        "register": "unknown",
+        "bit": "11",
+        "meaning": "Sector missing / no address mark",
+        "access": "unknown",
+        "source": "Sources: same",
+        "confidence": "proven",
+        "status": "PROVEN"
+      },
+      {
+        "register": "unknown",
+        "bit": "12",
+        "meaning": "CRC error",
+        "access": "unknown",
+        "source": "Sources: same",
+        "confidence": "proven",
+        "status": "PROVEN"
+      },
+      {
+        "register": "unknown",
+        "bit": "14",
+        "meaning": "Data overrun",
+        "access": "unknown",
+        "source": "Sources: same",
+        "confidence": "proven",
+        "status": "PROVEN"
+      },
+      {
+        "register": "unknown",
+        "bit": "others",
+        "meaning": "not listed",
+        "access": "unknown",
+        "source": "Sources: same",
+        "confidence": "unknown"
+      },
+      {
+        "register": "unknown",
+        "bit": "0-6 / 8-14",
+        "meaning": "difference (number of tracks to move)",
+        "access": "unknown",
+        "source": "Sources: emulators: bits 8-14; FDRI1 builds it with SHA 10 (l.671-673)",
+        "confidence": "proven",
+        "status": "PROVEN (ND-11.012.01 l.634-705)"
+      },
+      {
+        "register": "unknown",
+        "bit": "7 / 15",
+        "meaning": "direction (\"in\" when set)",
+        "access": "unknown",
+        "source": "Sources: FDRI1 BSET ONE 70 then SHA 10 -> bit 15 (l.671-673); emulators bit 15",
+        "confidence": "inferred",
+        "status": "MATCHES-SINTRAN"
+      },
+      {
+        "register": "unknown",
+        "bit": "8-10",
+        "meaning": "drive select",
+        "access": "unknown",
+        "source": "Sources: ND-11.012.01 (bits 8-10); nd100x 3 bits (.h l.154); RetroCore only bits 8-9 (l.647)",
+        "confidence": "unknown",
+        "status": "CONFLICT: RetroCore narrower than the manual"
+      },
+      {
+        "register": "unknown",
+        "bit": "14-15",
+        "meaning": "format: 0/1 = 128 bytes/sector, 26 sectors; 2 = 256 B/S, 15 sectors; 3 = 512 B/S, 8 sectors",
+        "access": "unknown",
+        "source": "Sources: RetroCore write handler; FDRI1 (140001 = drive 0, \"System 32\" (l.531-532)",
+        "confidence": "proven",
+        "status": "PROVEN; the manual's format names OCR as \"IBM 3330\" and \"System 32-1\" (doubtful OCR)"
+      },
+      {
+        "register": "unknown",
+        "bit": "8-14",
+        "meaning": "sector number",
+        "access": "unknown",
+        "source": "Sources: ND-11.012.01 l.726-778; FDRI1 l.693",
+        "confidence": "proven",
+        "status": "PROVEN, MATCHES-SINTRAN"
+      },
+      {
+        "register": "unknown",
+        "bit": "15",
+        "meaning": "auto-increment sector",
+        "access": "unknown",
+        "source": "Sources: ND-11.012.01; RetroCore",
+        "confidence": "proven",
+        "status": "PROVEN"
+      },
+      {
+        "register": "unknown",
+        "bit": "8-15",
+        "meaning": "test byte (in test mode)",
+        "access": "unknown",
+        "source": "Sources: ND-11.012.01 l.715-724",
+        "confidence": "proven",
+        "status": "PROVEN"
+      }
+    ],
+    "facts": [
+      {
+        "text": "Research summary row: 3010 (inferred, not proven) PIO floppy; IOX at the default setting 1560-1567 / 1570-1577; ident 21 / 22; level 11; DMA no; RetroCore NDBusFloppyPIO \"FD\"; nd100x file exists, never added",
+        "source": "the detailed tables below",
+        "confidence": "unknown"
+      },
+      {
+        "text": "Research summary row: 3010 / 3013 extra terminals; IOX at the default setting thumbwheel table (52-entry table in both emulators); ident 5/6/7 (RetroCore) vs 121-123 (nd100x) for terminals 2-4: CONFLICT; level 10/12; DMA no; RetroCore NDBusTerminal; nd100x terminal",
+        "source": "the detailed tables below",
+        "confidence": "unknown"
+      },
+      {
+        "text": "card no: 3010; part no(s): 322610; pcb.json title: N-100 Floppy + 4-terminal; ndSystem: 100; photos: 4/12; sourceUrl: http://norsk-data.com/hardware/nd-100/nd-322610.html",
+        "source": "the row itself names its sources",
+        "confidence": "unknown"
+      },
+      {
+        "text": "card no: 3010; part no(s): 322610 (NCCI variant); pcb.json title: N-100 Floppy + 4-terminal; ndSystem: 100; photos: 2/2; sourceUrl: http://norsk-data.com/hardware/nd-100/nd-322610NCCI.html",
+        "source": "the row itself names its sources",
+        "confidence": "unknown"
+      },
+      {
+        "text": "card no: 3010; part no(s): 322633; pcb.json title: N-100 4-terminal Interface; ndSystem: 100; photos: 2/12; sourceUrl: http://norsk-data.com/hardware/nd-100/nd-322633.html",
+        "source": "the row itself names its sources",
+        "confidence": "unknown"
+      },
+      {
+        "text": "RC ctor NDBusTerminal.cs:455-482: parameter 0 and 1 both give terminal 1; thumbwheel < 52 is checked before the decrement, so terminal 52 is unreachable and throws. EMULATOR-ONLY bug.",
+        "source": "research notes (see the text)",
+        "confidence": "emulator-only"
+      },
+      {
+        "text": "NX device_terminal.c: same index-with-decrement logic, terminal 52 unreachable, returns NULL out of range. EMULATOR-ONLY bug.",
+        "source": "research notes (see the text)",
+        "confidence": "emulator-only"
+      },
+      {
+        "text": "Card number: 3010; ND part number(s): 322610; pcb.json title: N-100 Floppy + 4-terminal; ndSystem: 100; Photos present/total: 4/12; sourceUrl: http://norsk-data.com/hardware/nd-100/nd-322610.html",
+        "source": "the row itself names its sources",
+        "confidence": "unknown"
+      },
+      {
+        "text": "Card number: 3010; ND part number(s): 322610; pcb.json title: N-100 Floppy + 4-terminal; ndSystem: 100; Photos present/total: 2/2; sourceUrl: http://norsk-data.com/hardware/nd-100/nd-322610NCCI.html",
+        "source": "the row itself names its sources",
+        "confidence": "unknown"
+      },
+      {
+        "text": "Card number: 3010; ND part number(s): 322633; pcb.json title: N-100 4-terminal Interface; ndSystem: 100; Photos present/total: 2/12; sourceUrl: http://norsk-data.com/hardware/nd-100/nd-322633.html",
+        "source": "the row itself names its sources",
+        "confidence": "unknown"
+      },
+      {
+        "text": "Card number: (NORD-10) 1111; ND part number(s): 322368; pcb.json title: Floppy Disc Control; ndSystem: 10; Photos present/total: 12/12; sourceUrl: http://norsk-data.com/hardware/nd-10/nd-322368.html",
+        "source": "the row itself names its sources",
+        "confidence": "unknown"
+      },
+      {
+        "text": "Card number: (NORD-10) 1118; ND part number(s): 322373; pcb.json title: Floppy Disc Data; ndSystem: 10; Photos present/total: 4/4; sourceUrl: http://norsk-data.com/hardware/nd-10/nd-322373.html",
+        "source": "the row itself names its sources",
+        "confidence": "unknown"
+      },
+      {
+        "text": "RetroCore: class NDBusFloppyPIO, Emulated.H (kept outside the repository)W\\ND\\CPU\\NDBUS\\NDBusFloppyPIO.cs;",
+        "source": "research notes (see the text)",
+        "confidence": "unknown"
+      },
+      {
+        "text": "nd100x: src/devices/floppy/device_floppy_pio.c (read l.95-179, write l.181-330, ident l.332-347,",
+        "source": "research notes (see the text)",
+        "confidence": "unknown"
+      },
+      {
+        "text": "WCWD bit 2 (Autoload) and bit 6 (Enable timeout): ND-11.012.01 says not used, ND-06.015.02 gives",
+        "source": "research notes (see the text)",
+        "confidence": "unknown"
+      },
+      {
+        "text": "WDAD drive field: RetroCore 2 bits (l.647), nd100x 3 bits (.h l.154), manual bits 8-10. RetroCore",
+        "source": "research notes (see the text)",
+        "confidence": "unknown"
+      },
+      {
+        "text": "Write protect: RetroCore reports RSR2 bit 9 (l.851); nd100x never does (l.461, file opened \"r\" at l.847,",
+        "source": "research notes (see the text)",
+        "confidence": "unknown"
+      },
+      {
+        "text": "Reset: nd100x sets selectedDrive = -1 (l.82); RetroCore does not deselect the drive.",
+        "source": "research notes (see the text)",
+        "confidence": "unknown"
+      },
+      {
+        "text": "IDENT clears interrupt-enabled in both (RetroCore l.~1103, nd100x l.332-347). EMULATOR-ONLY (no ND text",
+        "source": "research notes (see the text)",
+        "confidence": "emulator-only"
+      },
+      {
+        "text": "nd100x does not add the PIO card at all; RetroCore can add it as \"FD\".",
+        "source": "research notes (see the text)",
+        "confidence": "unknown"
+      },
+      {
+        "text": "ND-11.012.01 \"Floppy Disk System\" (10/76), §I.4.1 page 16 onwards: full register and bit description (NORD-10 interface).",
+        "source": "research notes (see the text)",
+        "confidence": "unknown"
+      },
+      {
+        "text": "ND-06.015.02 \"ND-100 Functional Description\": B.4 page 286 (registers), page 301 (device list), D.7 (3010 thumbwheel).",
+        "source": "research notes (see the text)",
+        "confidence": "unknown"
+      },
+      {
+        "text": "ND-06.016.01 \"NORD-100 Input/Output System\": C.2 (3010 thumbwheel).",
+        "source": "research notes (see the text)",
+        "confidence": "unknown"
+      },
+      {
+        "text": "ND-06.014.2A ND-100 Reference Manual l.9060 (1560/1570 listed).",
+        "source": "research notes (see the text)",
+        "confidence": "unknown"
+      }
+    ],
+    "conflicts": [
+      {
+        "what": "register 3 WCWD",
+        "sides": [
+          {
+            "text": "PROVEN (bit 2 and 6 CONFLICT, see bits); RetroCore: write l.535-726; nd100x: write; SINTRAN: FDRI1 3WCWD; Manual: ND-11.012.01 l.583-608",
+            "source": "RetroCore: write l.535-726; nd100x: write; SINTRAN: FDRI1 3WCWD; Manual: ND-11.012.01 l.583-608",
+            "confidence": "unknown"
+          }
+        ]
+      },
+      {
+        "what": "register 5 WDAD",
+        "sides": [
+          {
+            "text": "PROVEN (drive width CONFLICT); RetroCore: write; drive = (v>>8)&3 (l.647); nd100x: write; drive 3-bit field (.h l.154); SINTRAN: FDRI1 3WDAD; Manual: ND-11.012.01 l.634-705",
+            "source": "RetroCore: write; drive = (v>>8)&3 (l.647); nd100x: write; drive 3-bit field (.h l.154); SINTRAN: FDRI1 3WDAD; Manual: ND-11.012.01 l.634-705",
+            "confidence": "unknown"
+          }
+        ]
+      },
+      {
+        "what": "bit 8-10 of unknown",
+        "sides": [
+          {
+            "text": "CONFLICT: RetroCore narrower than the manual; Sources: ND-11.012.01 (bits 8-10); nd100x 3 bits (.h l.154); RetroCore only bits 8-9 (l.647)",
+            "source": "Sources: ND-11.012.01 (bits 8-10); nd100x 3 bits (.h l.154); RetroCore only bits 8-9 (l.647)",
+            "confidence": "unknown"
+          }
+        ]
+      }
+    ],
+    "note": "Some research sections cover several cards; their rows are copied into each card's file. Read the row's own note to see which card it is for."
+  }
+}

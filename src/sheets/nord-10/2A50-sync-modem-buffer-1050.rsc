@@ -1,7 +1,10 @@
 {
   "format": "nd-netlist",
   "formatVersion": 3,
-  "file": {"revision": 1, "modified": "2026-11-28T12:32:56Z"},
+  "file": {
+    "revision": 2,
+    "modified": "2026-11-29T19:08:44Z"
+  },
   "sheet": {
     "id": "2A50",
     "title": "SYNCHRONOUS MODEM BUFFER 1050",
@@ -5976,5 +5979,382 @@
       "source": 1,
       "sheetNumber": "2A50"
     }
-  ]
+  ],
+  "card": {
+    "originalPages": [
+      {
+        "document": "docs/sources/nord-10/NORD-10-drawings.pdf",
+        "pdfPage": 64,
+        "sheetNumber": "2A50",
+        "revision": "1050",
+        "title": "SYNCHRONOUS MODEM BUFFER",
+        "source": 1,
+        "confidence": "proven",
+        "note": "title block read on the rendered page (research 2026-11-29)"
+      },
+      {
+        "document": "Tab 03 Logic Diagrams.pdf (kept outside the repository)",
+        "pdfPage": 34,
+        "sheetNumber": "2A50",
+        "revision": "SYNCHRONOUS MODEM BUFFER 1050",
+        "confidence": "proven",
+        "note": "a copy of the drawing in another document; \"Oppdat. iflg ECO 10-630, 19/03/81\" - updated after the book"
+      }
+    ],
+    "links": [
+      {
+        "url": "http://norsk-data.com/",
+        "what": "norsk-data.com, the ND hardware pages"
+      }
+    ],
+    "note": "Card file made 2026-11-29 from the NORD-10 drawings book research; no drawing of ours yet."
+  },
+  "io": {
+    "summary": "Card 1050 - Synchronous Modem Buffer (NORD-10 card)",
+    "addresses": [
+      {
+        "range": "100-107",
+        "ident": "4",
+        "levels": "12 in, 10 out",
+        "source": "FD 10231; S4 7789 IOX 100 (input), S4 7801 IOX 104 (output), S4 63534 ITB12+3/IDMO1, S4 63438 ITB10+3/UDMO1",
+        "confidence": "proven",
+        "status": "PROVEN",
+        "note": "Addressing"
+      },
+      {
+        "range": "110-117",
+        "ident": "14",
+        "levels": "10/12",
+        "source": "FD 10232; S4 7812, 7824",
+        "confidence": "proven",
+        "status": "PROVEN",
+        "note": "Addressing"
+      },
+      {
+        "range": "120, 130, 140, 150",
+        "ident": "20, 24, 30, 34",
+        "levels": "10/12",
+        "source": "FD 10233-10236",
+        "confidence": "proven",
+        "status": "PROVEN",
+        "note": "Addressing"
+      },
+      {
+        "range": "160-167",
+        "ident": "40",
+        "levels": "10/12",
+        "source": "FD 10237; ND-830005.3 line 2579",
+        "confidence": "proven",
+        "status": "PROVEN (TPE lists it as overlapping line printer 3/4)",
+        "note": "Addressing"
+      },
+      {
+        "range": "170-177",
+        "ident": "10",
+        "levels": "10/12",
+        "source": "FD 10238; ND-830005.3 line 2582",
+        "confidence": "proven",
+        "status": "PROVEN",
+        "note": "Addressing"
+      },
+      {
+        "range": "1100-1170",
+        "ident": "70, 44, 50, 54, 60, 64, 74, (75 refused)",
+        "levels": "10/12",
+        "source": "RC :205-222 from NDInsight Installation\\Communication\\IBM-Mainframe\\HOW-SINTRAN-TALKED-TO-IBM.md 2.1b (its line 188: \"NOT CONFIRMED\")",
+        "confidence": "unknown",
+        "status": "CONFLICT: FD 10337-10344 gives 1100-1177 to Terminals 37-44. The address decoder reading (comparator 13E) allows 1100-1170 on the card; no ND manual lists sync modems there",
+        "note": "Addressing"
+      }
+    ],
+    "registers": [
+      {
+        "offset": "0",
+        "iox": "100",
+        "access": "read",
+        "name": "IDR",
+        "meaning": "received character, clears data-ready",
+        "source": "RC: :368; SINTRAN: MP-P2-HASP-ETC.NPL:42 HDEV+DDR on input half",
+        "confidence": "inferred",
+        "status": "MATCHES-SINTRAN (address)",
+        "note": "Registers (offset from the modem's device number; modem 1 = 100)"
+      },
+      {
+        "offset": "1",
+        "iox": "101",
+        "access": "write",
+        "name": "SCW",
+        "meaning": "sync characters; bit 8 = 0 loads receive sync, bit 9 = 0 loads transmit fill",
+        "source": "RC: :404, enum :981-992; SINTRAN: RP-P2-1.NPL:1035 HDEV-3 on output half \"UPDATE HARDWARE SYNCREGISTERS\"; values 777, 1026, 1062 (RP-P2-1.NPL:1028-1032)",
+        "confidence": "inferred",
+        "status": "MATCHES-SINTRAN (address; bit split fits)",
+        "note": "Registers (offset from the modem's device number; modem 1 = 100)"
+      },
+      {
+        "offset": "2",
+        "iox": "102",
+        "access": "read",
+        "name": "ISR",
+        "meaning": "input status",
+        "source": "RC: :375; SINTRAN: not read by SINTRAN",
+        "confidence": "emulator-only",
+        "status": "EMULATOR-ONLY (drawing reading) + ND-830005.3 bits",
+        "note": "Registers (offset from the modem's device number; modem 1 = 100)"
+      },
+      {
+        "offset": "3",
+        "iox": "103",
+        "access": "write",
+        "name": "ICW",
+        "meaning": "input control",
+        "source": "RC: :408; SINTRAN: MP-P2-HASP-ETC.NPL:60, 63 (2204), :318 (205)",
+        "confidence": "inferred",
+        "status": "MATCHES-SINTRAN",
+        "note": "Registers (offset from the modem's device number; modem 1 = 100)"
+      },
+      {
+        "offset": "4",
+        "iox": "104",
+        "access": "unknown",
+        "name": "none",
+        "meaning": "no decoder output; RC throws",
+        "source": "RC: :386, :426; SINTRAN: (104 is SINTRAN's output-half HDEV base, never used as a register)",
+        "confidence": "emulator-only",
+        "status": "EMULATOR-ONLY",
+        "note": "Registers (offset from the modem's device number; modem 1 = 100)"
+      },
+      {
+        "offset": "5",
+        "iox": "105",
+        "access": "write",
+        "name": "ODW",
+        "meaning": "character to send",
+        "source": "RC: :417; SINTRAN: MP-P2-HASP-ETC.NPL:325 HDEV+DDW on output half",
+        "confidence": "inferred",
+        "status": "MATCHES-SINTRAN",
+        "note": "Registers (offset from the modem's device number; modem 1 = 100)"
+      },
+      {
+        "offset": "6",
+        "iox": "106",
+        "access": "read",
+        "name": "OSR",
+        "meaning": "output status",
+        "source": "RC: :380; SINTRAN: not read",
+        "confidence": "emulator-only",
+        "status": "EMULATOR-ONLY",
+        "note": "Registers (offset from the modem's device number; modem 1 = 100)"
+      },
+      {
+        "offset": "7",
+        "iox": "107",
+        "access": "write",
+        "name": "OCW",
+        "meaning": "output control",
+        "source": "RC: :421; SINTRAN: MP-P2-HASP-ETC.NPL:328 HDEV+DCONT (5 = start, 0 = stop)",
+        "confidence": "inferred",
+        "status": "MATCHES-SINTRAN",
+        "note": "Registers (offset from the modem's device number; modem 1 = 100)"
+      }
+    ],
+    "facts": [
+      {
+        "text": "Cards with stated device number / ident: LEV12 pin 35, LEV10 pin 27; IDENT2-5 switches at 1E; SMN0-3 switches at 15E (inferred: sync-modem number)",
+        "source": "book p64",
+        "confidence": "inferred",
+        "status": "levels inferred; catalogue also says 10 and 12. Appendix B sync modem 1-6: 100-157 (card link inferred)"
+      },
+      {
+        "text": "Identity: card number: 1050; ND part number: 322049; pcb.json title: Synchronous Modem Buffer; ndSystem: 10; photos: 4/4; sourceUrl: http://norsk-data.com/hardware/nd-10/nd-322049.html",
+        "source": "the row itself names its sources",
+        "confidence": "unknown"
+      },
+      {
+        "text": "Identity: 1050 is a NORD-10 card number (pcb.json ndSystem 10). No ND-100 3xxx synchronous modem card found in",
+        "source": "research notes (see the text)",
+        "confidence": "unknown"
+      },
+      {
+        "text": "Identity: pcb.json (searched \"sync\", \"modem\": only 1046 Asynchronous Modem Buffer and 1050, both NORD-10). ND-830005.3",
+        "source": "research notes (see the text)",
+        "confidence": "unknown"
+      },
+      {
+        "text": "Identity: chapter 17 (line 7993-7995) still calls the card used with the ND-100/110 test program \"the 1050 buffer",
+        "source": "research notes (see the text)",
+        "confidence": "unknown"
+      },
+      {
+        "text": "Identity: card\" (switch 15E = device number, 1E = ident) - PROVEN that the 1050 card name is used for the ND-100 test.",
+        "source": "research notes (see the text)",
+        "confidence": "proven"
+      },
+      {
+        "text": "Emulator code: RetroCore: NDBusSyncModem, RC\\NDBusSyncModem.cs (device numbers 205-209, ident codes 218-222, ctor",
+        "source": "research notes (see the text)",
+        "confidence": "unknown"
+      },
+      {
+        "text": "Emulator code: 236-262, read 363-395, write 397-437, IDENT 477-512, bit enums 843-1150). Wired:",
+        "source": "research notes (see the text)",
+        "confidence": "unknown"
+      },
+      {
+        "text": "Emulator code: ND100Machine.cs:525-554 (SYNCMODEM or 1050, parameter 0-15). Built from the NORD-10 drawing",
+        "source": "research notes (see the text)",
+        "confidence": "unknown"
+      },
+      {
+        "text": "Emulator code: 2A50 (1973); reading notes RetroCore\\DOCS\\ND_SyncModem_1050_Schematic_Reading_2026-11-22.md; the sheet",
+        "source": "research notes (see the text)",
+        "confidence": "unknown"
+      },
+      {
+        "text": "Emulator code: is in this repository: src\\sheets\\nord-10\\2A50-sync-modem-buffer-1050.rsc.",
+        "source": "research notes (see the text)",
+        "confidence": "unknown"
+      },
+      {
+        "text": "Emulator code: nd100x: none (searched src for syncmodem, sync_modem, com2601, \"modem buffer\": no hits).",
+        "source": "research notes (see the text)",
+        "confidence": "unknown"
+      },
+      {
+        "text": "Addressing: Device number set by switches 15E, ident by switches 1E (ND-830005.3 line 7993-7995) - PROVEN. RC: ident",
+        "source": "research notes (see the text)",
+        "confidence": "proven"
+      },
+      {
+        "text": "Addressing: switches reach bits 2-5 only, so ident must be a multiple of 4 (RC :245-251) - from the drawing reading,",
+        "source": "research notes (see the text)",
+        "confidence": "unknown"
+      },
+      {
+        "text": "Addressing: not checked here against the drawing.",
+        "source": "research notes (see the text)",
+        "confidence": "unknown"
+      },
+      {
+        "text": "Bits: ICW (write, +3): 0 ready IE (level 12), 1 error IE, 2 connect data set to line (DTR) + \"active\", 3 test",
+        "source": "research notes (see the text)",
+        "confidence": "unknown"
+      },
+      {
+        "text": "Bits: mode (loop back at 19200 bit/s), 4 clear card (action), 7 timeout disable, 8 sync-character error enable,",
+        "source": "research notes (see the text)",
+        "confidence": "unknown"
+      },
+      {
+        "text": "Bits: 9 carrier error enable, 10 receiver reset (action), 11-12 character length, 13 even parity, 14 parity",
+        "source": "research notes (see the text)",
+        "confidence": "unknown"
+      },
+      {
+        "text": "Bits: enable, 15 half duplex. RC :860-946. SINTRAN writes 2204 (bits 2, 7, 10), 2205 (+ bit 0), 205 (bits 0, 2, 7):",
+        "source": "research notes (see the text)",
+        "confidence": "unknown"
+      },
+      {
+        "text": "Bits: those bits MATCHES-SINTRAN (fit only); bits 1, 3, 4, 8, 9, 11-15 EMULATOR-ONLY (drawing). Test mode at",
+        "source": "research notes (see the text)",
+        "confidence": "inferred"
+      },
+      {
+        "text": "Bits: 19200 bit/s: PROVEN (ND-830005.3 chapter 17, quoted in RC :26-29).",
+        "source": "research notes (see the text)",
+        "confidence": "proven"
+      },
+      {
+        "text": "Bits: OCW (write, +7): 0 ready IE (level 10), 1 error IE, 2 program request to send. RC :949-976. SINTRAN 5 = bits 0, 2:",
+        "source": "research notes (see the text)",
+        "confidence": "unknown"
+      },
+      {
+        "text": "Bits: MATCHES-SINTRAN (fit); bit 1 EMULATOR-ONLY.",
+        "source": "research notes (see the text)",
+        "confidence": "inferred"
+      },
+      {
+        "text": "Bits: ISR (read, +2): 0 ready IE on, 1 error IE on, 2 active, 3 character ready, 4 any error, 5 sync error, 6",
+        "source": "research notes (see the text)",
+        "confidence": "unknown"
+      },
+      {
+        "text": "Bits: parity error, 7 overrun, 8 carrier error, 9 carrier error enabled; 10-15 modem bits. RC :998-1066. Bit 7",
+        "source": "research notes (see the text)",
+        "confidence": "unknown"
+      },
+      {
+        "text": "Bits: overrun and bit 11 carrier missing: PROVEN by ND-830005.3 chapter 17 (status 004200 = \"CARRIER MISSING\" +",
+        "source": "research notes (see the text)",
+        "confidence": "proven"
+      },
+      {
+        "text": "Bits: \"OVERRUN\", quoted RC :26-29). Others EMULATOR-ONLY (drawing).",
+        "source": "research notes (see the text)",
+        "confidence": "emulator-only"
+      },
+      {
+        "text": "Bits: OSR (read, +6): 0 ready IE on, 1 error IE on, 2 active, 3 ready for a character, 4 error, 5 sync",
+        "source": "research notes (see the text)",
+        "confidence": "unknown"
+      },
+      {
+        "text": "Bits: transmitted (PROVEN, ND-830005.3 via RC :27). RC :1070-1113.",
+        "source": "research notes (see the text)",
+        "confidence": "proven"
+      },
+      {
+        "text": "Bits: Modem bits 10-15 of both status words: 10 RTS off, 11 carrier missing (PROVEN), 12 DTR off, 13 DSR off,",
+        "source": "research notes (see the text)",
+        "confidence": "proven"
+      },
+      {
+        "text": "Bits: 14 ready-for-sending off, 15 half duplex. RC :1117-1150. EMULATOR-ONLY except bit 11.",
+        "source": "research notes (see the text)",
+        "confidence": "emulator-only"
+      },
+      {
+        "text": "Bits: IDENT clears the interrupt enable whose condition is present (RC :477-512, drawing 1B/1C) - fits SINTRAN",
+        "source": "research notes (see the text)",
+        "confidence": "unknown"
+      },
+      {
+        "text": "Bits: rewriting 205 / 5 after every character: MATCHES-SINTRAN (behaviour fits).",
+        "source": "research notes (see the text)",
+        "confidence": "inferred"
+      },
+      {
+        "text": "Differences / documents: 10231-10238; ND-830005.3 chapter 17 (lines 7897-8070) and device table (2579-2582); SINTRAN MP-P2-HASP-ETC.NPL",
+        "source": "research notes (see the text)",
+        "confidence": "unknown"
+      },
+      {
+        "text": "Differences / documents: (MODIN/MODUT), RP-P2-1.NPL (MOSTI/MOSTO). No dedicated ND manual for the card found in NDInsight",
+        "source": "research notes (see the text)",
+        "confidence": "unknown"
+      },
+      {
+        "text": "Differences / documents: (searched Reference-Manuals for \"synchronous modem\", \"1050\").",
+        "source": "research notes (see the text)",
+        "confidence": "unknown"
+      }
+    ],
+    "conflicts": [
+      {
+        "what": "address 1100-1170",
+        "sides": [
+          {
+            "text": "CONFLICT: FD 10337-10344 gives 1100-1177 to Terminals 37-44. The address decoder reading (comparator 13E) allows 1100-1170 on the card; no ND manual lists sync modems there; RC :205-222 from NDInsight Installation\\Communication\\IBM-Mainframe\\HOW-SINTRAN-TALKED-TO-IBM.md 2.1b (its line 188: \"NOT CONFIRMED\")",
+            "source": "RC :205-222 from NDInsight Installation\\Communication\\IBM-Mainframe\\HOW-SINTRAN-TALKED-TO-IBM.md 2.1b (its line 188: \"NOT CONFIRMED\")",
+            "confidence": "unknown"
+          }
+        ]
+      }
+    ],
+    "documents": [
+      "Only RetroCore emulates it. Open items RC lists itself: register 4, timeout counter, sync search with parity (RC :43).",
+      "Documents: NORD-10 drawing 2A50 \"SYNCHRONOUS MODEM BUFFER 1050\" (in this repo, see above); FD device table"
+    ]
+  }
 }

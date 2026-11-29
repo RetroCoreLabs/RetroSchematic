@@ -1,0 +1,230 @@
+{
+  "format": "nd-netlist",
+  "formatVersion": 1,
+  "file": {
+    "revision": 3,
+    "modified": "2026-11-29T19:19:25Z"
+  },
+  "sheet": {
+    "id": "3B04",
+    "title": "NORDCOM-74 SGB",
+    "machine": "NORD-10",
+    "bus": "nord-10",
+    "company": "A/S Norsk Data-Elektronikk",
+    "source": {
+      "document": "docs/sources/nord-10/NORD-10-drawings.pdf",
+      "pdfPage": 248
+    },
+    "note": "Card file: original page(s) and facts only, no drawing of ours yet (docs/CARD-LIBRARY.md)."
+  },
+  "parts": [],
+  "gates": [],
+  "nets": [],
+  "board": {
+    "number": "1304",
+    "partNumber": "322229",
+    "title": "Nordcom-74 - SGB",
+    "ndSystem": "NORD-10",
+    "group": "1C",
+    "description": "SGB. Nordcom-74 card. Using 6 pieces of SRAM chips, 1024 x 1 bit x 6 pieces (total 768 bytes of memory). Using 12 pieces of DRAM chips, 4096 x 1 bit x 12 pieces (total 6 KB of memory).",
+    "printVersion": "III",
+    "ecoVersion": "0",
+    "printVersions": [
+      {
+        "print": "III",
+        "eco": "0"
+      }
+    ],
+    "specifications": {
+      "size": {
+        "widthMm": 156,
+        "heightMm": 149
+      },
+      "layers": 2
+    },
+    "releaseDate": "01. Jan. 1981",
+    "connectors": [
+      {
+        "text": "Standard NORD-10 bus"
+      }
+    ],
+    "chipset": [
+      {
+        "name": "F21021",
+        "description": "SRAM x 6 pieces",
+        "url": "http://sintran.com/library/libother/extern/F21021.pdf"
+      },
+      {
+        "name": "MM2102",
+        "description": "SRAM x 6 pieces",
+        "url": "http://sintran.com/library/libother/extern/MM2102.pdf"
+      },
+      {
+        "name": "B2107",
+        "description": "DRAM x 12 pieces",
+        "url": "http://sintran.com/library/libother/extern/B2107.pdf"
+      },
+      {
+        "name": "TMS4060",
+        "description": "DRAM x 12 pieces",
+        "url": "http://sintran.com/library/libother/extern/TMS4060.pdf"
+      }
+    ],
+    "sourceUrl": "http://norsk-data.com/hardware/nd-10/nd-322229.html",
+    "factSources": {
+      "number": {
+        "kind": "catalogue",
+        "document": "ND PCB catalogue (pcb.json, scraped from norsk-data.com)",
+        "place": "http://norsk-data.com/hardware/nd-10/nd-322229.html",
+        "confidence": "read"
+      },
+      "partNumber": {
+        "kind": "catalogue",
+        "document": "ND PCB catalogue (pcb.json, scraped from norsk-data.com)",
+        "place": "http://norsk-data.com/hardware/nd-10/nd-322229.html",
+        "confidence": "read"
+      },
+      "title": {
+        "kind": "catalogue",
+        "document": "ND PCB catalogue (pcb.json, scraped from norsk-data.com)",
+        "place": "http://norsk-data.com/hardware/nd-10/nd-322229.html",
+        "confidence": "read"
+      },
+      "ndSystem": {
+        "kind": "catalogue",
+        "document": "ND PCB catalogue (pcb.json, scraped from norsk-data.com)",
+        "place": "http://norsk-data.com/hardware/nd-10/nd-322229.html",
+        "confidence": "read"
+      },
+      "group": {
+        "kind": "catalogue",
+        "document": "ND PCB catalogue (pcb.json, scraped from norsk-data.com)",
+        "place": "http://norsk-data.com/hardware/nd-10/nd-322229.html",
+        "confidence": "read"
+      },
+      "description": {
+        "kind": "catalogue",
+        "document": "ND PCB catalogue (pcb.json, scraped from norsk-data.com)",
+        "place": "http://norsk-data.com/hardware/nd-10/nd-322229.html",
+        "confidence": "read"
+      },
+      "printVersion": {
+        "kind": "catalogue",
+        "document": "ND PCB catalogue (pcb.json, scraped from norsk-data.com)",
+        "place": "http://norsk-data.com/hardware/nd-10/nd-322229.html",
+        "confidence": "read"
+      },
+      "ecoVersion": {
+        "kind": "catalogue",
+        "document": "ND PCB catalogue (pcb.json, scraped from norsk-data.com)",
+        "place": "http://norsk-data.com/hardware/nd-10/nd-322229.html",
+        "confidence": "read"
+      },
+      "releaseDate": {
+        "kind": "catalogue",
+        "document": "ND PCB catalogue (pcb.json, scraped from norsk-data.com)",
+        "place": "http://norsk-data.com/hardware/nd-10/nd-322229.html",
+        "confidence": "read"
+      },
+      "printVersions": {
+        "kind": "catalogue",
+        "document": "ND PCB catalogue (pcb.json, scraped from norsk-data.com)",
+        "place": "http://norsk-data.com/hardware/nd-10/nd-322229.html",
+        "confidence": "read"
+      },
+      "specifications": {
+        "kind": "catalogue",
+        "document": "ND PCB catalogue (pcb.json, scraped from norsk-data.com)",
+        "place": "http://norsk-data.com/hardware/nd-10/nd-322229.html",
+        "confidence": "read"
+      },
+      "connectors": {
+        "kind": "catalogue",
+        "document": "ND PCB catalogue (pcb.json, scraped from norsk-data.com)",
+        "place": "http://norsk-data.com/hardware/nd-10/nd-322229.html",
+        "confidence": "read"
+      },
+      "chipset": {
+        "kind": "catalogue",
+        "document": "ND PCB catalogue (pcb.json, scraped from norsk-data.com)",
+        "place": "http://norsk-data.com/hardware/nd-10/nd-322229.html",
+        "confidence": "read"
+      }
+    }
+  },
+  "sources": [
+    {
+      "file": "3B04-nordcom-74-sgb-1304-files/sources/3B04-p248.png",
+      "title": "3B04 NORDCOM-74 SGB (book page 248)",
+      "original": {
+        "file": "../../docs/sources/nord-10/NORD-10-drawings.pdf",
+        "pdfPage": 248,
+        "dpi": 300
+      }
+    }
+  ],
+  "card": {
+    "originalPages": [
+      {
+        "document": "docs/sources/nord-10/NORD-10-drawings.pdf",
+        "pdfPage": 248,
+        "sheetNumber": "3B04",
+        "revision": "1304 & 1304/II",
+        "title": "NORDCOM-74 SGB",
+        "source": 1,
+        "confidence": "proven",
+        "note": "title block read on the rendered page (research 2026-11-29)"
+      }
+    ],
+    "photoLinks": [
+      {
+        "url": "http://norsk-data.com/hardware/nd-10/nd-322229-1.jpg",
+        "side": "component",
+        "version": "III",
+        "variant": "using B2107",
+        "caption": "Component side, PCB version III, using B2107"
+      },
+      {
+        "url": "http://norsk-data.com/hardware/nd-10/nd-322229-2.jpg",
+        "side": "solder",
+        "version": "III",
+        "variant": "using B2107",
+        "caption": "Solder side, PCB version III, using B2107"
+      },
+      {
+        "url": "http://norsk-data.com/hardware/nd-10/nd-322229-3.jpg",
+        "side": "component",
+        "version": "III",
+        "variant": "using TMS4060",
+        "caption": "Component side, PCB version III, using TMS4060"
+      },
+      {
+        "url": "http://norsk-data.com/hardware/nd-10/nd-322229-4.jpg",
+        "side": "solder",
+        "version": "III",
+        "variant": "using TMS4060",
+        "caption": "Solder side, PCB version III, using TMS4060"
+      }
+    ],
+    "links": [
+      {
+        "url": "http://norsk-data.com/hardware/nd-10/nd-322229.html",
+        "what": "ND PCB catalogue page (norsk-data.com)"
+      },
+      {
+        "url": "http://norsk-data.com/",
+        "what": "norsk-data.com, the ND hardware pages"
+      }
+    ],
+    "note": "Card file made 2026-11-29 from the NORD-10 drawings book research; no drawing of ours yet."
+  },
+  "io": {
+    "facts": [
+      {
+        "text": "Device address, IOX registers, interrupt level, ident and DMA: unknown from the sources read.",
+        "source": "NORD-10 drawings book research, section 8 'Everything else'",
+        "confidence": "unknown"
+      }
+    ]
+  }
+}

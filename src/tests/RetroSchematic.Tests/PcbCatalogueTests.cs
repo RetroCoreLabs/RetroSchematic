@@ -4,6 +4,7 @@
 // RetroCore Labs — https://github.com/RetroCoreLabs
 //
 
+using System.Collections.Generic;
 using System.IO;
 using System.Text;
 using NUnit.Framework;
@@ -182,6 +183,29 @@ namespace RetroSchematic.Tests
             Assert.That(e.Root.Board!.PartNumber, Is.Null);
             Assert.That(e.Root.Photos, Is.Null);
             Assert.That(e.Root.Switches![1].MoreSources, Is.Null);
+        }
+
+        /// <summary>
+        /// A card without our drawing links its photos instead of holding them: each link is
+        /// the picture's name on the board's catalogue page, taken relative to that page.
+        /// </summary>
+        [Test]
+        public void Import_WithLinks_CopiesNoPhoto_AndLinksEachOne()
+        {
+            SheetEditor e = new(SheetEditor.NewSheet("2A50", "test", MachineBus.Nord10), null) { ReadOnly = false };
+            CatalogueEntry entry = PcbCatalogue.Load(CatalogueFile).Find("322049")[0];
+            string said = e.ImportFromCatalogue(entry, null, false);
+            Assert.That(said, Does.Contain("3 photo(s) linked"));
+            Assert.That(e.Root.Photos, Is.Null);
+            Assert.That(e.Files.Holds("photos/322049-component-side-I-old.jpg"), Is.False);
+            Assert.That(e.Root.Board!.PartNumber, Is.EqualTo("322049"));
+            List<CardPhotoLink> links = e.Root.Card!.PhotoLinks!;
+            Assert.That(links, Has.Count.EqualTo(3));
+            Assert.That(links[0].Url, Is.EqualTo("http://norsk-data.com/hardware/nd-10/nd-322049-3.jpg"));
+            Assert.That(links[1].Side, Is.EqualTo(BoardSide.Solder));
+            Assert.That(links[0].Note, Is.Null, "the picture is in the local catalogue");
+            Assert.That(e.Root.Card.Links![0].Url, Is.EqualTo("http://norsk-data.com/hardware/nd-10/nd-322049.html"));
+            Assert.That(CardFacts.Detect(e.Root).ComponentPhoto, Is.EqualTo(CardHas.Linked));
         }
 
         [Test]

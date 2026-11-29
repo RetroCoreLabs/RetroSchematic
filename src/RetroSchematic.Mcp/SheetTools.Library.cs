@@ -34,7 +34,7 @@ namespace RetroSchematic.Mcp
         /// <returns>
         /// One card per line.
         /// </returns>
-        [McpServerTool(Name = "list_cards"), Description("List every card in the library (the sheets folder beside the chip catalogue), as File > Card library does: family (machine), sheet number, title (and the board's own name), pages, parts on every level, and the file to give to open_sheet. family: show only that machine family (NORD-10, ND-100 ...); empty for all. Files that could not be read are named.")]
+        [McpServerTool(Name = "list_cards"), Description("List every card in the library (the sheets folder beside the chip catalogue), as File > Card library does: family (machine), sheet number, title (and the board's own name), pages, parts on every level, what the card has (front and back photo, original pages: file = in the file, link = a web link or a named page, - = none; our drawing; I/O described), and the file to give to open_sheet. family: show only that machine family (NORD-10, ND-100 ...); empty for all. Files that could not be read are named.")]
         public string ListCards([Description("Machine family, e.g. ND-100; empty for all")] string? family = null)
         {
             string folder = LibraryFolder();
@@ -49,7 +49,8 @@ namespace RetroSchematic.Mcp
                     continue;
                 shown++;
                 string title = c.BoardTitle != null && c.BoardTitle != c.Title ? c.Title + " (" + c.BoardTitle + ")" : c.Title;
-                sb.Append(CultureInfo.InvariantCulture, $"{c.Family} {c.Id}: {title}; {c.Pages} page(s), {c.Parts} parts; {c.File}\n");
+                CardFacts f = c.Facts;
+                sb.Append(CultureInfo.InvariantCulture, $"{c.Family} {c.Id}: {title}; {c.Pages} page(s), {c.Parts} parts; front photo {CardLibrary.Mark(f.ComponentPhoto)}, back photo {CardLibrary.Mark(f.SolderPhoto)}, original pages {CardLibrary.Mark(f.OriginalPages)}, our drawing {(f.OurDrawing ? "yes" : "no")}, I/O {(f.IoDescribed ? "yes" : "no")}; {c.File}\n");
             }
             sb.Insert(0, folder + ": " + shown.ToString(CultureInfo.InvariantCulture) + " card file(s)" + (string.IsNullOrWhiteSpace(family) ? "" : " in " + family) + ".\n");
             for (int i = 0; i < problems.Count; i++)

@@ -145,8 +145,9 @@ namespace RetroSchematic.Tests
             // rename_layout, delete_layout; 2026-11-29) 114; + turn_part (2026-11-29) 115;
             // sim_bus (names the bus for the simulator, 2026-11-29) 116; the window tools
             // (window_list, window_topics, window_view, window_selection, window_problems,
-            // window_picture; 2026-11-29) 122
-            Assert.That(tools, Is.EqualTo(122));
+            // window_picture; 2026-11-29) 122; the card library facts (get_card_facts,
+            // set_card_facts; 2026-11-29) 124
+            Assert.That(tools, Is.EqualTo(124));
             Assert.That(typeof(SheetTools).GetCustomAttribute<McpServerToolTypeAttribute>(), Is.Not.Null);
         }
 

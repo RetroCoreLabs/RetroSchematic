@@ -42,7 +42,7 @@ namespace RetroSchematic.Desktop
             _main = main;
             Title = "Card library";
             Icon = new WindowIcon(Avalonia.Platform.AssetLoader.Open(new Uri("avares://RetroSchematic/Assets/RetroSchematic.ico")));
-            Width = 1000;
+            Width = 1350;
             Height = 600;
             this.Bind(BackgroundProperty, this.GetResourceObservable("FluentBackgroundPrimaryBrush"));
 
@@ -58,7 +58,7 @@ namespace RetroSchematic.Desktop
             bar.Children.Add(reload);
             _list.DoubleTapped += (s, e) => OpenPicked();
 
-            TextBlock head = new() { Text = "Family     Card    Title                                    Pages  Parts  File", FontFamily = new FontFamily("Consolas,Menlo,monospace"), Margin = new Avalonia.Thickness(4, 0, 0, 4) };
+            TextBlock head = new() { Text = "Family     Card    Title                                    Pages  Parts  Front Back  Original Ours I/O  File", FontFamily = new FontFamily("Consolas,Menlo,monospace"), Margin = new Avalonia.Thickness(4, 0, 0, 4) };
             Grid grid = new() { RowDefinitions = new RowDefinitions("Auto,Auto,*,Auto"), Margin = new Avalonia.Thickness(10) };
             Grid.SetRow(bar, 0);
             Grid.SetRow(head, 1);
@@ -135,6 +135,7 @@ namespace RetroSchematic.Desktop
             _family.SelectedIndex = at < 0 ? 0 : at;
             _status.Text = (Folder == null ? "No library folder found. " : Folder + ": ") + _all.Count + " card file(s) in "
                 + _families.Count + " famil" + (_families.Count == 1 ? "y" : "ies") + "."
+                + " Front/Back = board photos, Original = the original schematic pages (with how many), Ours = our drawing, I/O = I/O described; file = in the file, link = a web link or a page named in a document, - = none."
                 + (problems.Count == 0 ? "" : " Not read: " + string.Join("; ", problems));
             Fill();
         }
@@ -154,8 +155,11 @@ namespace RetroSchematic.Desktop
                 string title = c.BoardTitle != null && c.BoardTitle != c.Title ? c.Title + " (" + c.BoardTitle + ")" : c.Title;
                 if (title.Length > 40)
                     title = title.Substring(0, 39) + "~";
-                lines.Add(string.Format(CultureInfo.InvariantCulture, "{0,-10} {1,-7} {2,-40} {3,5}  {4,5}  {5}",
-                    c.Family, c.Id, title, c.Pages, c.Parts, Folder != null ? Path.GetRelativePath(Folder, c.File) : c.File));
+                CardFacts f = c.Facts;
+                string pages = f.OriginalPages == CardHas.No ? "-" : CardLibrary.Mark(f.OriginalPages) + " " + f.PagesKnown.ToString(CultureInfo.InvariantCulture);
+                lines.Add(string.Format(CultureInfo.InvariantCulture, "{0,-10} {1,-7} {2,-40} {3,5}  {4,5}  {5,-5} {6,-5} {7,-8} {8,-4} {9,-3}  {10}",
+                    c.Family, c.Id, title, c.Pages, c.Parts, CardLibrary.Mark(f.ComponentPhoto), CardLibrary.Mark(f.SolderPhoto), pages,
+                    f.OurDrawing ? "yes" : "-", f.IoDescribed ? "yes" : "-", Folder != null ? Path.GetRelativePath(Folder, c.File) : c.File));
             }
             _list.ItemsSource = lines;
         }

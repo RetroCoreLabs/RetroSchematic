@@ -55,7 +55,8 @@ same pins, and `ReadFrom` still says which file they come from.
 | File > Bus use, all cards (list, chips, Markdown report) | `bus_use`, `bus_use_report` |
 | File > Board info (board facts, connectors, sources, photos) | `get_board_info`, `set_board_info`, `set_connector`, `remove_connector`, `list_sources`, `add_source`, `remove_source`, `add_photo`, `remove_photo` |
 | Board info: switch blocks | `get_switches`, `set_switch`, `remove_switch` |
-| File > Import board info from the ND PCB catalogue | `import_board_from_catalogue` |
+| File > Import board info from the ND PCB catalogue | `import_board_from_catalogue` (`links` = true writes the photos as web links) |
+| Card library facts (card and io sections, docs/CARD-LIBRARY.md) | `get_card_facts`, `set_card_facts` |
 | File > Save as SVG | `export_svg` |
 | File > Export to KiCad | `export_kicad` |
 | File > Export to Logisim | `export_logisim` |
@@ -117,7 +118,8 @@ same pins, and `ReadFrom` still says which file they come from.
 | `check <sheet>` | `check_sheet` (same `SheetCheck`; the command now also fails on a problem) |
 | `stats <sheet>` | `page_stats` (wire length, pieces and crossings per drawn page) |
 | `pack <sheet.rsc> <sheet.rsx>` | `open_sheet`, then `save_sheet` with a `.rsx` path |
-| `import-board <sheet> <pcb.json> [number]` | `import_board_from_catalogue`, then `save_sheet` |
+| `import-board <sheet> <pcb.json> [number] [--links]` | `import_board_from_catalogue` (`links`), then `save_sheet` |
+| `card <sheet> <facts.json>` | `set_card_facts`, then `save_sheet` |
 | `render <sheet> <out.svg> ...` | `export_svg` (same `SheetRender`) |
 | `export <sheet> --kicad <out.net>` (new) | `export_kicad` (same `ExportDesign`, `KiCadExport`) |
 | `export <sheet> --logisim <out.circ>` (new) | `export_logisim` (same `LogisimExport`) |

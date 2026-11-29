@@ -2,8 +2,8 @@
   "format": "nd-netlist",
   "formatVersion": 3,
   "file": {
-    "revision": 5,
-    "modified": "2026-11-28T19:39:30Z"
+    "revision": 6,
+    "modified": "2026-11-29T19:05:19Z"
   },
   "sheet": {
     "id": "3207",
@@ -2103,60 +2103,13 @@
       }
     }
   },
-  "photos": [
-    {
-      "file": "3207-scsi-floppy-files/photos/350007-component-side-A.jpg",
-      "side": "component",
-      "version": "A",
-      "caption": "Component side, PCB version A",
-      "source": {
-        "kind": "catalogue",
-        "document": "ND PCB catalogue (pcb.json, scraped from norsk-data.com)",
-        "place": "http://norsk-data.com/hardware/nd-100/nd-350007.html",
-        "confidence": "read",
-        "quote": "picture nd-350007-A1.jpg on the board's page"
-      },
-      "corners": [
-        {
-          "x": 2090,
-          "y": 87
-        },
-        {
-          "x": 2087,
-          "y": 2693
-        },
-        {
-          "x": 67,
-          "y": 2696
-        },
-        {
-          "x": 67,
-          "y": 74
-        }
-      ],
-      "note": "corners: where the white background ends round the board (measured 2026-11-29 by scanning pixel columns and rows for the first non-background pixel; top edge 75-85, bottom 2693-2696, plug edge 2089-2092, far edge 67), given with the plug edge at the top: the photo's top right is the board's top left (plug-A end)."
-    },
-    {
-      "file": "3207-scsi-floppy-files/photos/350007-solder-side-A.jpg",
-      "side": "solder",
-      "version": "A",
-      "caption": "Solder side, PCB version A",
-      "source": {
-        "kind": "catalogue",
-        "document": "ND PCB catalogue (pcb.json, scraped from norsk-data.com)",
-        "place": "http://norsk-data.com/hardware/nd-100/nd-350007.html",
-        "confidence": "read",
-        "quote": "picture nd-350007-A2.jpg on the board's page"
-      }
-    }
-  ],
   "pcb": {
     "template": "nd100-card",
     "generation": "nd100-0.4in",
     "rows": [
       {
         "name": "A",
-        "fromMm": 0.0,
+        "fromMm": 0,
         "toMm": 44.2
       },
       {
@@ -2209,6 +2162,295 @@
     },
     "note": "3207 has its own letters (not the shared ND-100 bands). Each band edge is the midpoint between the last chip centre of one letter and the first of the next, times 2.54 mm; A starts at the plug edge and J ends at the far edge (no chip lies beyond, a choice). Numbers: generation nd100-0.4in, counted from the plug-C end."
   },
+  "sources": [
+    {
+      "file": "3207-scsi-floppy-files/sources/3207-p-01.png",
+      "title": "3207 sheet 1 of 24",
+      "note": "Margin path 1. Scan by Jonny Oddene for Sintran Data (2024); stored here with the owner's agreement (2026-11-28).",
+      "original": {
+        "file": "ND-350007-A1-EN Schematic Circuit Diagrams.pdf",
+        "pdfPage": 1,
+        "dpi": 300
+      }
+    },
+    {
+      "file": "3207-scsi-floppy-files/sources/3207-p-02.png",
+      "title": "3207 sheet 2 of 24",
+      "note": "Margin path 2. Scan by Jonny Oddene for Sintran Data (2024); stored here with the owner's agreement (2026-11-28).",
+      "original": {
+        "file": "ND-350007-A1-EN Schematic Circuit Diagrams.pdf",
+        "pdfPage": 2,
+        "dpi": 300
+      }
+    },
+    {
+      "file": "3207-scsi-floppy-files/sources/3207-p-03.png",
+      "title": "3207 sheet 3 of 24",
+      "note": "Margin path (margin cut off in the scan). Scan by Jonny Oddene for Sintran Data (2024); stored here with the owner's agreement (2026-11-28).",
+      "original": {
+        "file": "ND-350007-A1-EN Schematic Circuit Diagrams.pdf",
+        "pdfPage": 3,
+        "dpi": 300
+      }
+    },
+    {
+      "file": "3207-scsi-floppy-files/sources/3207-p-04.png",
+      "title": "3207 sheet 4 of 24",
+      "note": "Margin path BLOCKLEV 1. Scan by Jonny Oddene for Sintran Data (2024); stored here with the owner's agreement (2026-11-28).",
+      "original": {
+        "file": "ND-350007-A1-EN Schematic Circuit Diagrams.pdf",
+        "pdfPage": 4,
+        "dpi": 300
+      }
+    },
+    {
+      "file": "3207-scsi-floppy-files/sources/3207-p-05.png",
+      "title": "3207 sheet 5 of 24",
+      "note": "Margin path BLOCKLEV/FLOPPY 1. Scan by Jonny Oddene for Sintran Data (2024); stored here with the owner's agreement (2026-11-28).",
+      "original": {
+        "file": "ND-350007-A1-EN Schematic Circuit Diagrams.pdf",
+        "pdfPage": 5,
+        "dpi": 300
+      }
+    },
+    {
+      "file": "3207-scsi-floppy-files/sources/3207-p-06.png",
+      "title": "3207 sheet 6 of 24",
+      "note": "Margin path BLOCKLEV/FLOPPY/F_ND_INT 1. Scan by Jonny Oddene for Sintran Data (2024); stored here with the owner's agreement (2026-11-28).",
+      "original": {
+        "file": "ND-350007-A1-EN Schematic Circuit Diagrams.pdf",
+        "pdfPage": 6,
+        "dpi": 300
+      }
+    },
+    {
+      "file": "3207-scsi-floppy-files/sources/3207-p-07.png",
+      "title": "3207 sheet 7 of 24",
+      "note": "Margin path BLOCKLEV/FLOPPY/F_ND_INT 2. Scan by Jonny Oddene for Sintran Data (2024); stored here with the owner's agreement (2026-11-28).",
+      "original": {
+        "file": "ND-350007-A1-EN Schematic Circuit Diagrams.pdf",
+        "pdfPage": 7,
+        "dpi": 300
+      }
+    },
+    {
+      "file": "3207-scsi-floppy-files/sources/3207-p-08.png",
+      "title": "3207 sheet 8 of 24",
+      "note": "Margin path BLOCKLEV/FLOPPY/F_ND_INT 3. Scan by Jonny Oddene for Sintran Data (2024); stored here with the owner's agreement (2026-11-28).",
+      "original": {
+        "file": "ND-350007-A1-EN Schematic Circuit Diagrams.pdf",
+        "pdfPage": 8,
+        "dpi": 300
+      }
+    },
+    {
+      "file": "3207-scsi-floppy-files/sources/3207-p-09.png",
+      "title": "3207 sheet 9 of 24",
+      "note": "Margin path BLOCKLEV/FLOPPY/F_ND_INT 4. Scan by Jonny Oddene for Sintran Data (2024); stored here with the owner's agreement (2026-11-28).",
+      "original": {
+        "file": "ND-350007-A1-EN Schematic Circuit Diagrams.pdf",
+        "pdfPage": 9,
+        "dpi": 300
+      }
+    },
+    {
+      "file": "3207-scsi-floppy-files/sources/3207-p-10.png",
+      "title": "3207 sheet 10 of 24",
+      "note": "Margin path BLOCKLEV/FLOPPY/LO_FLOPPY 1. Scan by Jonny Oddene for Sintran Data (2024); stored here with the owner's agreement (2026-11-28).",
+      "original": {
+        "file": "ND-350007-A1-EN Schematic Circuit Diagrams.pdf",
+        "pdfPage": 10,
+        "dpi": 300
+      }
+    },
+    {
+      "file": "3207-scsi-floppy-files/sources/3207-p-11.png",
+      "title": "3207 sheet 11 of 24",
+      "note": "Margin path BLOCKLEV/FLOPPY/LO_FLOPPY 2. Scan by Jonny Oddene for Sintran Data (2024); stored here with the owner's agreement (2026-11-28).",
+      "original": {
+        "file": "ND-350007-A1-EN Schematic Circuit Diagrams.pdf",
+        "pdfPage": 11,
+        "dpi": 300
+      }
+    },
+    {
+      "file": "3207-scsi-floppy-files/sources/3207-p-12.png",
+      "title": "3207 sheet 12 of 24",
+      "note": "Margin path BLOCKLEV/FLOPPY/Z80_COMP 1. Scan by Jonny Oddene for Sintran Data (2024); stored here with the owner's agreement (2026-11-28).",
+      "original": {
+        "file": "ND-350007-A1-EN Schematic Circuit Diagrams.pdf",
+        "pdfPage": 12,
+        "dpi": 300
+      }
+    },
+    {
+      "file": "3207-scsi-floppy-files/sources/3207-p-13.png",
+      "title": "3207 sheet 13 of 24",
+      "note": "Margin path BLOCKLEV/FLOPPY/Z80_COMP 2. Scan by Jonny Oddene for Sintran Data (2024); stored here with the owner's agreement (2026-11-28).",
+      "original": {
+        "file": "ND-350007-A1-EN Schematic Circuit Diagrams.pdf",
+        "pdfPage": 13,
+        "dpi": 300
+      }
+    },
+    {
+      "file": "3207-scsi-floppy-files/sources/3207-p-14.png",
+      "title": "3207 sheet 14 of 24",
+      "note": "Margin path BLOCKLEV/FLOPPY/Z80_COMP 3. Scan by Jonny Oddene for Sintran Data (2024); stored here with the owner's agreement (2026-11-28).",
+      "original": {
+        "file": "ND-350007-A1-EN Schematic Circuit Diagrams.pdf",
+        "pdfPage": 14,
+        "dpi": 300
+      }
+    },
+    {
+      "file": "3207-scsi-floppy-files/sources/3207-p-15.png",
+      "title": "3207 sheet 15 of 24",
+      "note": "Margin path BLOCKLEV/SCSI 1. Scan by Jonny Oddene for Sintran Data (2024); stored here with the owner's agreement (2026-11-28).",
+      "original": {
+        "file": "ND-350007-A1-EN Schematic Circuit Diagrams.pdf",
+        "pdfPage": 15,
+        "dpi": 300
+      }
+    },
+    {
+      "file": "3207-scsi-floppy-files/sources/3207-p-16.png",
+      "title": "3207 sheet 16 of 24",
+      "note": "Margin path BLOCKLEV/SCSI/DIFF_SCSI 1. Scan by Jonny Oddene for Sintran Data (2024); stored here with the owner's agreement (2026-11-28).",
+      "original": {
+        "file": "ND-350007-A1-EN Schematic Circuit Diagrams.pdf",
+        "pdfPage": 16,
+        "dpi": 300
+      }
+    },
+    {
+      "file": "3207-scsi-floppy-files/sources/3207-p-17.png",
+      "title": "3207 sheet 17 of 24",
+      "note": "Margin path BLOCKLEV/SCSI/DIFF_SCSI 2. Scan by Jonny Oddene for Sintran Data (2024); stored here with the owner's agreement (2026-11-28).",
+      "original": {
+        "file": "ND-350007-A1-EN Schematic Circuit Diagrams.pdf",
+        "pdfPage": 17,
+        "dpi": 300
+      }
+    },
+    {
+      "file": "3207-scsi-floppy-files/sources/3207-p-18.png",
+      "title": "3207 sheet 18 of 24",
+      "note": "Margin path BLOCKLEV/SCSI/SING_DIFF_SW 1. Scan by Jonny Oddene for Sintran Data (2024); stored here with the owner's agreement (2026-11-28).",
+      "original": {
+        "file": "ND-350007-A1-EN Schematic Circuit Diagrams.pdf",
+        "pdfPage": 18,
+        "dpi": 300
+      }
+    },
+    {
+      "file": "3207-scsi-floppy-files/sources/3207-p-19.png",
+      "title": "3207 sheet 19 of 24",
+      "note": "Margin path BLOCKLEV/SCSI/S_INTERF 1. Scan by Jonny Oddene for Sintran Data (2024); stored here with the owner's agreement (2026-11-28).",
+      "original": {
+        "file": "ND-350007-A1-EN Schematic Circuit Diagrams.pdf",
+        "pdfPage": 19,
+        "dpi": 300
+      }
+    },
+    {
+      "file": "3207-scsi-floppy-files/sources/3207-p-20.png",
+      "title": "3207 sheet 20 of 24",
+      "note": "Margin path BLOCKLEV/SCSI/S_ND_INT 1. Scan by Jonny Oddene for Sintran Data (2024); stored here with the owner's agreement (2026-11-28).",
+      "original": {
+        "file": "ND-350007-A1-EN Schematic Circuit Diagrams.pdf",
+        "pdfPage": 20,
+        "dpi": 300
+      }
+    },
+    {
+      "file": "3207-scsi-floppy-files/sources/3207-p-21.png",
+      "title": "3207 sheet 21 of 24",
+      "note": "Margin path BLOCKLEV/SCSI/S_ND_INT 2. Scan by Jonny Oddene for Sintran Data (2024); stored here with the owner's agreement (2026-11-28).",
+      "original": {
+        "file": "ND-350007-A1-EN Schematic Circuit Diagrams.pdf",
+        "pdfPage": 21,
+        "dpi": 300
+      }
+    },
+    {
+      "file": "3207-scsi-floppy-files/sources/3207-p-22.png",
+      "title": "3207 sheet 22 of 24",
+      "note": "Margin path BLOCKLEV/SCSI/S_ND_INT 3. Scan by Jonny Oddene for Sintran Data (2024); stored here with the owner's agreement (2026-11-28).",
+      "original": {
+        "file": "ND-350007-A1-EN Schematic Circuit Diagrams.pdf",
+        "pdfPage": 22,
+        "dpi": 300
+      }
+    },
+    {
+      "file": "3207-scsi-floppy-files/sources/3207-p-23.png",
+      "title": "3207 sheet 23 of 24",
+      "note": "Margin path BLOCKLEV/SCSI/S_ND_INT 4. Scan by Jonny Oddene for Sintran Data (2024); stored here with the owner's agreement (2026-11-28).",
+      "original": {
+        "file": "ND-350007-A1-EN Schematic Circuit Diagrams.pdf",
+        "pdfPage": 23,
+        "dpi": 300
+      }
+    },
+    {
+      "file": "3207-scsi-floppy-files/sources/3207-p-24.png",
+      "title": "3207 sheet 24 of 24",
+      "note": "Margin path BLOCKLEV/SCSI/S_ND_INT 5. Scan by Jonny Oddene for Sintran Data (2024); stored here with the owner's agreement (2026-11-28).",
+      "original": {
+        "file": "ND-350007-A1-EN Schematic Circuit Diagrams.pdf",
+        "pdfPage": 24,
+        "dpi": 300
+      }
+    }
+  ],
+  "photos": [
+    {
+      "file": "3207-scsi-floppy-files/photos/350007-component-side-A.jpg",
+      "side": "component",
+      "version": "A",
+      "caption": "Component side, PCB version A",
+      "source": {
+        "kind": "catalogue",
+        "document": "ND PCB catalogue (pcb.json, scraped from norsk-data.com)",
+        "place": "http://norsk-data.com/hardware/nd-100/nd-350007.html",
+        "confidence": "read",
+        "quote": "picture nd-350007-A1.jpg on the board's page"
+      },
+      "corners": [
+        {
+          "x": 2090,
+          "y": 87
+        },
+        {
+          "x": 2087,
+          "y": 2693
+        },
+        {
+          "x": 67,
+          "y": 2696
+        },
+        {
+          "x": 67,
+          "y": 74
+        }
+      ],
+      "note": "corners: where the white background ends round the board (measured 2026-11-29 by scanning pixel columns and rows for the first non-background pixel; top edge 75-85, bottom 2693-2696, plug edge 2089-2092, far edge 67), given with the plug edge at the top: the photo's top right is the board's top left (plug-A end)."
+    },
+    {
+      "file": "3207-scsi-floppy-files/photos/350007-solder-side-A.jpg",
+      "side": "solder",
+      "version": "A",
+      "caption": "Solder side, PCB version A",
+      "source": {
+        "kind": "catalogue",
+        "document": "ND PCB catalogue (pcb.json, scraped from norsk-data.com)",
+        "place": "http://norsk-data.com/hardware/nd-100/nd-350007.html",
+        "confidence": "read",
+        "quote": "picture nd-350007-A2.jpg on the board's page"
+      }
+    }
+  ],
   "blocks": [
     {
       "name": "BLOCKLEV",
@@ -4397,9 +4639,9 @@
         {
           "id": "4",
           "title": "BLOCKLEV",
+          "source": 4,
           "sheetNumber": "4 of 24",
-          "note": "margin path BLOCKLEV 1.DRAW",
-          "source": 4
+          "note": "margin path BLOCKLEV 1.DRAW"
         }
       ],
       "note": "The whole card as one box (sheet 1). Its inside is sheet 4: boxes SCSI and FLOPPY."
@@ -5960,15 +6202,6 @@
           "pins": []
         }
       ],
-      "pages": [
-        {
-          "id": "15",
-          "sheetNumber": "15 of 24",
-          "note": "margin path BLOCKLEV/SCSI 1.DRAW",
-          "source": 15
-        }
-      ],
-      "note": "Box SCSI on sheet 4. Its inside is drawn on sheet 15 (the boxes S_ND_INT, S_INTERF, DIFF_SCSI and SING_DIFF_SW and the signals between them) and read from docs/3207-readings (sheets 15-24).",
       "instances": [
         {
           "name": "DIFF_SCSI",
@@ -8939,7 +9172,16 @@
             }
           ]
         }
-      ]
+      ],
+      "pages": [
+        {
+          "id": "15",
+          "source": 15,
+          "sheetNumber": "15 of 24",
+          "note": "margin path BLOCKLEV/SCSI 1.DRAW"
+        }
+      ],
+      "note": "Box SCSI on sheet 4. Its inside is drawn on sheet 15 (the boxes S_ND_INT, S_INTERF, DIFF_SCSI and SING_DIFF_SW and the signals between them) and read from docs/3207-readings (sheets 15-24)."
     },
     {
       "name": "FLOPPY",
@@ -10236,16 +10478,6 @@
           "pins": []
         }
       ],
-      "pages": [
-        {
-          "id": "5",
-          "title": "FLOPPY",
-          "sheetNumber": "5 of 24",
-          "note": "margin path BLOCKLEV/FLOPPY 1.DRAW",
-          "source": 5
-        }
-      ],
-      "note": "Box FLOPPY on sheet 4. Its inside is drawn on sheet 5 (the boxes Z80_COMP, LO_FLOPPY and F_ND_INT and the signals between them) and read from docs/3207-readings (sheets 5-14).",
       "instances": [
         {
           "name": "F_ND_INT",
@@ -11986,7 +12218,17 @@
             }
           ]
         }
-      ]
+      ],
+      "pages": [
+        {
+          "id": "5",
+          "title": "FLOPPY",
+          "source": 5,
+          "sheetNumber": "5 of 24",
+          "note": "margin path BLOCKLEV/FLOPPY 1.DRAW"
+        }
+      ],
+      "note": "Box FLOPPY on sheet 4. Its inside is drawn on sheet 5 (the boxes Z80_COMP, LO_FLOPPY and F_ND_INT and the signals between them) and read from docs/3207-readings (sheets 5-14)."
     },
     {
       "name": "F_ND_INT",
@@ -13156,64 +13398,64 @@
         {
           "ref": "C28",
           "type": "C",
-          "value": "1000PF",
           "confidence": "read",
+          "value": "1000PF",
           "page": "6"
         },
         {
           "ref": "C29",
           "type": "C",
-          "value": "100PF",
           "confidence": "read",
+          "value": "100PF",
           "page": "6"
         },
         {
           "ref": "C7",
           "type": "C",
-          "value": "470PF",
           "confidence": "read",
+          "value": "470PF",
           "page": "6"
         },
         {
           "ref": "C8",
           "type": "C",
-          "value": "220PF",
           "confidence": "read",
+          "value": "220PF",
           "page": "6"
         },
         {
           "ref": "C9",
           "type": "C",
-          "value": "100PF",
           "confidence": "read",
+          "value": "100PF",
           "page": "8"
         },
         {
           "ref": "R11",
           "type": "R",
-          "value": "10KOHM",
           "confidence": "read",
+          "value": "10KOHM",
           "page": "6"
         },
         {
           "ref": "R12",
           "type": "R",
-          "value": "1KOHM",
           "confidence": "read",
+          "value": "1KOHM",
           "page": "6"
         },
         {
           "ref": "R13",
           "type": "R",
-          "value": "1KOHM",
           "confidence": "read",
+          "value": "1KOHM",
           "page": "8"
         },
         {
           "ref": "R14",
           "type": "R",
-          "value": "1KOHM",
           "confidence": "read",
+          "value": "1KOHM",
           "page": "9"
         },
         {
@@ -19270,23 +19512,23 @@
       "pages": [
         {
           "id": "6",
-          "sheetNumber": "6 of 24",
-          "source": 6
+          "source": 6,
+          "sheetNumber": "6 of 24"
         },
         {
           "id": "7",
-          "sheetNumber": "7 of 24",
-          "source": 7
+          "source": 7,
+          "sheetNumber": "7 of 24"
         },
         {
           "id": "8",
-          "sheetNumber": "8 of 24",
-          "source": 8
+          "source": 8,
+          "sheetNumber": "8 of 24"
         },
         {
           "id": "9",
-          "sheetNumber": "9 of 24",
-          "source": 9
+          "source": 9,
+          "sheetNumber": "9 of 24"
         }
       ],
       "note": "sheet 6: RN10-RN15: pin 2 of each 10-pin pack is not drawn. RN10-12 (3.3 kohm) common pin 1 to +5 V, RN13-15 (4.7 kohm) common pin 1 to GND: every DOUT line has both, a divider.\nsheet 6: 25H half 1 (pins 1-7) is drawn with stub lines only: unused.\nsheet 6: 2D.9 is printed \"9RFT~\" at Q and 2D.8 \"8 RFT\" at Q-bar: the flip-flop's Q is RFT~.\nsheet 7: 4D: inputs 2A1 (pin 11) tied to GND, 2A2 and 2A3 (pins 13, 15) tied to +5 V, so the status word read with RSTAT~ has bit 0 = 0 and bits 14, 15 = 1.\nsheet 7: 3F and 3E both latch DIN00-07 onto MBD, with different clocks (LOPHI~, LODI) and enables (RPOH~, ENDLO~).\nsheet 7: The bracketed numbers \"(OUT50)\" ... \"(IN57)\" printed next to strobes look like Z80 I/O port numbers; checked on the Z80_COMP sheets.\nsheet 8: 4G pins 13-18 (A5-B7) all go to GND (checked at 600 dpi), so only DIN11-15 are compared there.\nsheet 8: TH3 is a 16-position switch (C common, outputs D1 D2 D4 D8); the board list calls TH3 the floppy device number.\nsheet 8: 4H is printed \"FLOPPY DEV LOW 009_00\", 3H \"FLOPPY DEV HIGH 058_00\": programmed PROMs, contents not read (see BUGS.md).\nsheet 8: 1B and 5C are 7438 open-collector NAND gates driving the ND-100 bus lines.\nsheet 9: 9E is printed \"345_00 PAL16L8, CONVERSION BYTE - WORD\"; pins 14 \"LATCH~\" and 15 \"LAST~\" end in a dot (used inside the PAL only). Contents not read (BUGS.md).\nsheet 9: 8H HY5010_100: 100 ns delay line, taps 10 ns ... 100 ns on pins 13 3 12 4 11 5 10 6 9 8 (each number printed above its tap). Used: 20 ns (pin 3), 30 ns (pin 12), 60 ns (pin 5).\nsheet 9: 11H 74S64 pins 12 and 3 are drawn tied to pins 11 and 2.\nsheet 9: 1D pins 6, 12, 19 (3Q, 5Q, 8Q) and inputs 13, 18 are drawn as stubs: unused."
@@ -20325,106 +20567,106 @@
         {
           "ref": "C10",
           "type": "C",
-          "value": "2.2UF",
           "confidence": "read",
+          "value": "2.2UF",
           "page": "10"
         },
         {
           "ref": "C11",
           "type": "C",
-          "value": "10UF",
           "confidence": "read",
+          "value": "10UF",
           "page": "10"
         },
         {
           "ref": "C12",
           "type": "C",
-          "value": "10NF",
           "confidence": "read",
+          "value": "10NF",
           "page": "10"
         },
         {
           "ref": "C13",
           "type": "C",
-          "value": "10NF",
           "confidence": "read",
+          "value": "10NF",
           "page": "10"
         },
         {
           "ref": "C14",
           "type": "C",
-          "value": "10UF",
           "confidence": "read",
+          "value": "10UF",
           "page": "10"
         },
         {
           "ref": "C15",
           "type": "C",
-          "value": "10UF",
           "confidence": "read",
+          "value": "10UF",
           "page": "10"
         },
         {
           "ref": "C16",
           "type": "C",
-          "value": "2.2UF",
           "confidence": "read",
+          "value": "2.2UF",
           "page": "10"
         },
         {
           "ref": "C17",
           "type": "C",
-          "value": "1500PF",
           "confidence": "read",
+          "value": "1500PF",
           "page": "11"
         },
         {
           "ref": "C18",
           "type": "C",
-          "value": "1000PF",
           "confidence": "read",
+          "value": "1000PF",
           "page": "11"
         },
         {
           "ref": "C19",
           "type": "C",
-          "value": "4700PF",
           "confidence": "read",
+          "value": "4700PF",
           "page": "11"
         },
         {
           "ref": "C20",
           "type": "C",
-          "value": "68PF",
           "confidence": "read",
+          "value": "68PF",
           "page": "11"
         },
         {
           "ref": "C21",
           "type": "C",
-          "value": "2.2UF",
           "confidence": "read",
+          "value": "2.2UF",
           "page": "11"
         },
         {
           "ref": "C22",
           "type": "C",
-          "value": "4700PF",
           "confidence": "read",
+          "value": "4700PF",
           "page": "11"
         },
         {
           "ref": "C24",
           "type": "C",
-          "value": "1500PF",
           "confidence": "read",
+          "value": "1500PF",
           "page": "11"
         },
         {
           "ref": "C25",
           "type": "C",
-          "value": "470PF",
           "confidence": "read",
+          "value": "470PF",
           "page": "11"
         },
         {
@@ -20454,204 +20696,204 @@
         {
           "ref": "R15",
           "type": "R",
-          "value": "27KOHM",
           "confidence": "read",
+          "value": "27KOHM",
           "page": "10"
         },
         {
           "ref": "R16",
           "type": "R",
-          "value": "270OHM",
           "confidence": "read",
+          "value": "270OHM",
           "page": "10"
         },
         {
           "ref": "R17",
           "type": "R",
-          "value": "8.2KOHM",
           "confidence": "read",
+          "value": "8.2KOHM",
           "page": "10"
         },
         {
           "ref": "R18",
           "type": "R",
-          "value": "150OHM",
           "confidence": "read",
+          "value": "150OHM",
           "page": "10"
         },
         {
           "ref": "R19",
           "type": "R",
-          "value": "150OHM",
           "confidence": "read",
+          "value": "150OHM",
           "page": "10"
         },
         {
           "ref": "R20",
           "type": "R",
-          "value": "1.5KOHM",
           "confidence": "read",
+          "value": "1.5KOHM",
           "page": "10"
         },
         {
           "ref": "R21",
           "type": "R",
-          "value": "1.5KOHM",
           "confidence": "read",
+          "value": "1.5KOHM",
           "page": "10"
         },
         {
           "ref": "R22",
           "type": "R",
-          "value": "10KOHM",
           "confidence": "read",
+          "value": "10KOHM",
           "page": "10"
         },
         {
           "ref": "R23",
           "type": "R",
-          "value": "10KOHM",
           "confidence": "read",
+          "value": "10KOHM",
           "page": "10"
         },
         {
           "ref": "R24",
           "type": "R",
-          "value": "150OHM",
           "confidence": "read",
+          "value": "150OHM",
           "page": "10"
         },
         {
           "ref": "R25",
           "type": "R",
-          "value": "470OHM",
           "confidence": "read",
+          "value": "470OHM",
           "page": "10"
         },
         {
           "ref": "R26",
           "type": "R",
-          "value": "470OHM",
           "confidence": "read",
+          "value": "470OHM",
           "page": "10"
         },
         {
           "ref": "R27",
           "type": "R",
-          "value": "10KOHM",
           "confidence": "read",
+          "value": "10KOHM",
           "page": "11"
         },
         {
           "ref": "R28",
           "type": "R",
-          "value": "56OHM",
           "confidence": "read",
+          "value": "56OHM",
           "page": "11"
         },
         {
           "ref": "R29",
           "type": "R",
-          "value": "1KOHM",
           "confidence": "read",
+          "value": "1KOHM",
           "page": "11"
         },
         {
           "ref": "R30",
           "type": "R",
-          "value": "1KOHM",
           "confidence": "read",
+          "value": "1KOHM",
           "page": "11"
         },
         {
           "ref": "R31",
           "type": "R",
-          "value": "10KOHM",
           "confidence": "read",
+          "value": "10KOHM",
           "page": "11"
         },
         {
           "ref": "R32",
           "type": "R",
-          "value": "1KOHM",
           "confidence": "read",
+          "value": "1KOHM",
           "page": "11"
         },
         {
           "ref": "R33",
           "type": "R",
-          "value": "1KOHM",
           "confidence": "read",
+          "value": "1KOHM",
           "page": "11"
         },
         {
           "ref": "R34",
           "type": "R",
-          "value": "10KOHM",
           "confidence": "read",
+          "value": "10KOHM",
           "page": "11"
         },
         {
           "ref": "R35",
           "type": "R",
-          "value": "1KOHM",
           "confidence": "read",
+          "value": "1KOHM",
           "page": "11"
         },
         {
           "ref": "R36",
           "type": "R",
-          "value": "15KOHM",
           "confidence": "read",
+          "value": "15KOHM",
           "page": "11"
         },
         {
           "ref": "R37",
           "type": "R",
-          "value": "47KOHM",
           "confidence": "read",
+          "value": "47KOHM",
           "page": "11"
         },
         {
           "ref": "R38",
           "type": "R",
-          "value": "680OHM",
           "confidence": "read",
+          "value": "680OHM",
           "page": "11"
         },
         {
           "ref": "R39",
           "type": "R",
-          "value": "1KOHM",
           "confidence": "read",
+          "value": "1KOHM",
           "page": "11"
         },
         {
           "ref": "R40",
           "type": "R",
-          "value": "47KOHM",
           "confidence": "read",
+          "value": "47KOHM",
           "page": "11"
         },
         {
           "ref": "R41",
           "type": "R",
-          "value": "15KOHM",
           "confidence": "read",
+          "value": "15KOHM",
           "page": "11"
         },
         {
           "ref": "R42",
           "type": "R",
-          "value": "220OHM",
           "confidence": "read",
+          "value": "220OHM",
           "page": "11"
         },
         {
           "ref": "R80",
           "type": "R",
-          "value": "1KOHM",
           "confidence": "read",
+          "value": "1KOHM",
           "page": "10"
         },
         {
@@ -24142,13 +24384,13 @@
       "pages": [
         {
           "id": "10",
-          "sheetNumber": "10 of 24",
-          "source": 10
+          "source": 10,
+          "sheetNumber": "10 of 24"
         },
         {
           "id": "11",
-          "sheetNumber": "11 of 24",
-          "source": 11
+          "source": 11,
+          "sheetNumber": "11 of 24"
         }
       ],
       "note": "sheet 10: 32F pins 2 and 8 (1A1, 1A4) are drawn as short stubs: no wire seen, so they are not in a net.\nsheet 10: 27F pin 12 (2Y0) is drawn in a closed box under pin 7's wire (ENDSR~); 27D pin 11 (3A) the same under pin 6's wire (BA01). Read literally both would be tied to the wire above, which joins two totem-pole outputs at 27F. OPEN: left out of the nets.\nsheet 10: 33A pins 1 and 2 are both on the SSEL wire (checked at 700 dpi), so F8SSEL~ = NOT SSEL with no EN5IF term; 30A gives F5SSEL~ = NAND(SSEL, EN5IF).\nsheet 10: 28F pin 13 (Q of the first one-shot) runs into the AVC flag symbol; whether it joins the AVC supply node is OPEN, left out.\nsheet 10: FD1797 pins 1, 20, 21 (NC, VSS, VCC) and 22 (TEST~, drawn as a stub) are not drawn connected; 28F half 2 Q (pin 5) is printed \"FLRESET\" in quotes and ends at a dot with no other pin.\nsheet 10: RN16 is a 4606X_101_151 pack (150 ohm); pins 2-5 are pull-ups on FWPRT~, F5INDEX~, FTROO~, F5READY~; pin 1 common to +5 V (drawn as a bar).\nsheet 10: The board positions of the 4606X pack printed beside pins 1-3 (top of the sheet, \"4606X_101_151\") have no reference; the RN16 label is the nearer one. OPEN which label belongs to which pack.\nsheet 10: 32E ICL7660 makes AVC~ (negative) from AVC, which is 12 V through R16 held at 5.6 V by D1.\nsheet 10: F5SSEL~ (5.25 inch side select) is printed so on sheet 5; on this sheet the S looks like a 6.\nsheet 11: OPEN 30F pins 7, 11, 14, 15 and 34F pins 2 (CK), 9 (LD~), 15 (RCO), and 29A pin 10: the wires cross the H5 line with dots at 30F 11/15 and run in parallel; not settled at 300 or 600 dpi. Left out of the nets.\nsheet 11: OPEN TL061 34E pins 1, 2, 3, 4, 5, 7; R31 pin 1, R34 pin 1, R36 pin 1, R37 pin 2, R40 pin 1, R41 pin 1, C18 pin 1, C23 (1000 pF, both pins): the loop filter round the op-amp has many crossing wires; to be read at 1200 dpi.\nsheet 11: OPEN 33F pin 3 (CK) and R28 pin 2: their wires leave the tiles read so far.\nsheet 11: OPEN the DAT line has a dot where the DDW wire comes down (35C pin 2/3 area); read here as 35C.2 = DAT and 35C.3 = DDW from the printed labels.\nsheet 11: 35F is printed \"357_00 TBP24S41\": a programmed PROM (write precompensation table), contents not read (BUGS.md).\nsheet 11: C24 is printed \"DELAY 40ns\" (the 17H/35B/C24 chain makes FCLR~).\nsheet 11: 31D and 34C, 33D: the 74LS153 select inputs are printed \"(14)\" and \"(2)\" on both halves (shared pins).\nsheet 11: 30F pins 3, 6, 10 and 3D (pin 12) are drawn as stubs; 32C pins 5 and 9, 33C 6 and 7, 33F 6, 34B 9, 34C 2, 3, 6, 7, 12, 35F 11-13 the same.\nOPEN, pins not settled from the drawing (left out of every net): 27D.11 27F.12 28F.13 29A.10 30F.11 30F.14 30F.15 30F.7 33F.3 34E.1 34E.2 34E.3 34E.4 34E.5 34E.7 34F.15 34F.2 34F.9 C18.1 R28.2 R31.1 R34.1 R36.1 R37.2 R40.1 R41.1"
@@ -25169,8 +25411,8 @@
         {
           "ref": "C26",
           "type": "C",
-          "value": "33PF",
           "confidence": "read",
+          "value": "33PF",
           "page": "13"
         },
         {
@@ -25188,85 +25430,85 @@
         {
           "ref": "R43",
           "type": "R",
-          "value": "1KOHM",
           "confidence": "read",
+          "value": "1KOHM",
           "page": "12"
         },
         {
           "ref": "R44",
           "type": "R",
-          "value": "1KOHM",
           "confidence": "read",
+          "value": "1KOHM",
           "page": "12"
         },
         {
           "ref": "R45",
           "type": "R",
-          "value": "1KOHM",
           "confidence": "read",
+          "value": "1KOHM",
           "page": "13"
         },
         {
           "ref": "R46",
           "type": "R",
-          "value": "1KOHM",
           "confidence": "read",
+          "value": "1KOHM",
           "page": "13"
         },
         {
           "ref": "R47",
           "type": "R",
-          "value": "220OHM",
           "confidence": "read",
+          "value": "220OHM",
           "page": "13"
         },
         {
           "ref": "R48",
           "type": "R",
-          "value": "220OHM",
           "confidence": "read",
+          "value": "220OHM",
           "page": "13"
         },
         {
           "ref": "R49",
           "type": "R",
-          "value": ".2KOHM",
           "confidence": "read",
+          "value": ".2KOHM",
           "page": "13"
         },
         {
           "ref": "R50",
           "type": "R",
-          "value": "220OHM",
           "confidence": "read",
+          "value": "220OHM",
           "page": "13"
         },
         {
           "ref": "R52",
           "type": "R",
-          "value": "1KOHM",
           "confidence": "read",
+          "value": "1KOHM",
           "page": "14"
         },
         {
           "ref": "R53",
           "type": "R",
-          "value": "1KOHM",
           "confidence": "read",
+          "value": "1KOHM",
           "page": "14"
         },
         {
           "ref": "R55",
           "type": "R",
-          "value": "2.7KOHM",
           "confidence": "read",
+          "value": "2.7KOHM",
           "page": "14"
         },
         {
           "ref": "R56",
           "type": "R",
-          "value": "2.7KOHM",
           "confidence": "read",
+          "value": "2.7KOHM",
           "page": "14"
         },
         {
@@ -29219,18 +29461,18 @@
       "pages": [
         {
           "id": "12",
-          "sheetNumber": "12 of 24",
-          "source": 12
+          "source": 12,
+          "sheetNumber": "12 of 24"
         },
         {
           "id": "13",
-          "sheetNumber": "13 of 24",
-          "source": 13
+          "source": 13,
+          "sheetNumber": "13 of 24"
         },
         {
           "id": "14",
-          "sheetNumber": "14 of 24",
-          "source": 14
+          "source": 14,
+          "sheetNumber": "14 of 24"
         }
       ],
       "note": "sheet 12: The port numbers printed on other sheets (\"(OUT50)\" ... \"(IN57)\", \"(OUT74)\", \"(IN77)\", \"(OUT40)\", \"(OUT41)\") are Z80 I/O port numbers in hexadecimal: 20E decodes BA7-BA4 with IORQ~ (Y5 = 50-5F gives N100EN~, Y7 = 70-7F FLOEN~, Y4 = 40-4F DISP~, Y2 = 20-2F ZDMAEN~, Y1 = 10-1F IREN~), and 11G (write) / 10G (read) decode BA2-BA0 inside 50-57. CHECKED: OUT50 = LADL~ (11G Y0), IN50 = RCW1~ (10G Y0), IN57 = RDMAH~ (10G Y7), all as printed on sheets 7 and 9.\nsheet 12: 23E is printed \"459_00 2764_2\" (Z80 program EPROM), 21E \"458_00 PAL16L8\" (memory map): contents not read (BUGS.md).\nsheet 12: 23E pin 23 (A11) and 24E pin 23 are not on the A bus: they come from PAL 21E pin 13, so the PAL banks the upper 2K.\nsheet 12: 12G pins 13, 14, 15 (2B, 2A, 2G~) are drawn as short stubs: the second half of the 74LS139 has its inputs unconnected on the drawing. Outputs 6, 7, 9-12 unused.\nsheet 12: OPEN RN18 right-hand pins to the 19J segment pins: seven wires cross between the pack and the display; 23E pin 1 (VPP) has a short wire with no end.\nsheet 12: 19J HP5082-7433 is a three-digit LED display; SIFF0~-SIFF2~ drive its digit commons C3, C2, C1.\nsheet 12: 20E outputs 15, 12, 9 and 15G outputs 5, 6, 12 and 17G pin 19 are unused stubs.\nsheet 13: 21G is printed \"216\" (74LS245, \"DIR=H A-B\"); the test key reads it as 21G, the G in this font looks like 6.\nsheet 13: RN19 is drawn twice (two groups of the same 4610X_101_472 pack), so it has two boxes on the page; the box above is the first group.\nsheet 13: 22F inputs 8, 11, 13 (A09, A08, A10) have their outputs 12, 9, 7 drawn as stubs: BA08-BA10 are not driven from the Z80 here.\nsheet 13: 21F and 22F enables (pins 1, 19) are tied to GND: always on.\nsheet 13: RN22 (to +5 V) and RN20 (to GND) both sit on every MBD line: a pull-up and a pull-down per line.\nsheet 13: OPEN 20F pin 18 (HALT~) has a short wire with no end; 16H pin 10 (HACK inverted) leaves the tiles read; 13H pin 12 wire runs up into the MBD bus area; 10J pin 9 drawn in a box beside the GND column.\nsheet 13: 10J MC14536 pins as printed on the drawing: 3 D, 9-12 A0-A3, 15 MONO, 2 RESET, 1 SET, 6 8BY, 14 OSC, 7 CLK, 13 Q, 4 Y, 5 Y~.\nsheet 13: \"ZRSFH~\" is printed in quotes and ends at a dot: the Z80 refresh output is not used.\nsheet 13: R47 is printed \"R4\" on this sheet (grid F2, checked at 1000 dpi). R4 is the 1 kohm H6 pull-up on sheet 22, confirmed by Ronny 2026-11-28; this 220 ohm LED resistor is renamed R47 (the one free number among this sheet's R45-R50), confidence inferred, by his ruling. Its top end is the flat bar = +5V, the same symbol that ties 5B pin 15 and 14C pins 4 and 10 high on sheet 23.\nsheet 14: 26F is printed \"AM9517_4PC\" (AMD 9517A-4 DMA controller). DRQ1 (pin 18) is tied to GND; DACK1 (pin 24) unused.\nsheet 14: 28E is addressed when IREN~ (ports 10-1F) and BA02 = 0 (CTCEN~, ports 10-13); 26E when BA02 = 1 (ports 14-17). 28E's interrupt chain output IEO feeds 26E's IEI (CTC1E).\nsheet 14: 26E pin 9 (ZC/TO2) is drawn tied to pin 20 (CLK/TRG3): channel 3 counts channel 2's zero-count pulses (PF1MHZ divided twice).\nsheet 14: R56's pin 1 goes to a bar drawn as +5 V; R56 pin 2 is on DMAINT~ (EOP~), R55 pin 1 on HREQ.\nsheet 14: The first CTC is printed 28E (checked at 800 dpi: an 8 with a cross-bar), not 20E, which is the 74LS138 on sheet 12 (a slashed zero).\nPins drawn as unconnected stubs: 21H.5 21H.9 26E.11 26E.7 26E.8 26F.24 28E.7 28E.8 28E.9\nOPEN, pins not settled from the drawing (left out of every net): 10J.9 13H.12 16H.10 19J.10 19J.11 19J.2 19J.3 19J.5 19J.6 19J.8 19J.9 20F.18 23E.1 RN18.10 RN18.11 RN18.12 RN18.13 RN18.14 RN18.15 RN18.16"
@@ -30221,15 +30463,15 @@
         {
           "ref": "R70",
           "type": "R",
-          "value": "1KOHM",
           "confidence": "read",
+          "value": "1KOHM",
           "page": "16"
         },
         {
           "ref": "R71",
           "type": "R",
-          "value": "1KOHM",
           "confidence": "read",
+          "value": "1KOHM",
           "page": "16"
         },
         {
@@ -31650,13 +31892,13 @@
       "pages": [
         {
           "id": "16",
-          "sheetNumber": "16 of 24",
-          "source": 16
+          "source": 16,
+          "sheetNumber": "16 of 24"
         },
         {
           "id": "17",
-          "sheetNumber": "17 of 24",
-          "source": 17
+          "source": 17,
+          "sheetNumber": "17 of 24"
         }
       ],
       "note": "sheet 16: RN30 (4610X_101_33, to DIFFPWR) pulls each DDB~ line up and RN32 (4610X_101_331, to GND) pulls each DDB line down; RN31 (4608X_102_151) and RN33 (4610X_102_151) put 150 ohm across each pair (pins 1-2, 3-4, 5-6, 7-8, 9-10).\nsheet 16: D10 is printed 1N3246 (as read at 330 dpi); its pin 1 goes to a bar drawn as +5 V. Checked full size 2026-11-28: pin 1 is the triangle (anode) on +5 V, pin 2 the bar (cathode) on DIFFPWR - numbered from the other end than D4 on sheet 19. S10 is a 2-pin strap (STR2) from DIFFPWR to DTERMPWR.\nsheet 16: The DIFFSCSI bus at the top carries DDB0-7, DDB~0-7, DDBP, DDBP~, DDIFFS, DTERMPWR and PDIFF~ to the SING_DIFF_SW sheet.\nsheet 16: Board positions as printed: 20CD 15C 16CD 17CD 18CD 16C 19CD 17C 15CD (two-letter positions are chips that sit across two rows).\nsheet 17: RN34 (4610X_101_331, to DIFFPWR) pulls each D...~ line up, RN35 (4610X_101_331, to GND) pulls each D... line down; RN36 (4608X_102_151) and RN37 (4610X_102_151) put 150 ohm across each pair.\nsheet 17: BSY, RST and SEL are driven with D = SMCL~ and enabled by BSYOUT, TRST, SELOUT; their receivers are enabled by DIFF~. ATN and ACK are enabled by DIGS/DDIGS (initiator), MSG, C/D, REQ, I/O by DTGS/DDTGS (target)."
@@ -34094,8 +34336,8 @@
       "pages": [
         {
           "id": "18",
-          "sheetNumber": "18 of 24",
-          "source": 18
+          "source": 18,
+          "sheetNumber": "18 of 24"
         }
       ],
       "note": "sheet 18: 18A is printed SING_DIFF_SW_P: a socket where the cable pins Y1-Y50 (E1-H7, the OSCSI bus to the SCSI connector) face both A1-A50 (A1-D7, single-ended side SINGSCSI) and B1-B50 (J1-M7, differential side DIFFSCSI). INFERRED: a plug in one of two positions joins Y to A or to B.\nsheet 18: The A side matches the standard single-ended SCSI pinout exactly (DB0 on pin 2 ... I/O on 50, TERMPWR on 26, odd pins and 20, 30, 34 to ground) and the B side the standard differential pinout (+DB0/-DB0 on 3/4, DIFFSENS 21, TERMPWR 25 and 26, ATN 29/30): CHECKED by comparing every column.\nsheet 18: The unnamed lines on the A and B sides go to one top line that ends at the ground symbol; K11 (B26) is joined to K10 DTERMPWR by a short wire. B10 (cable pin A25) has no dot on either line: OPEN (pin 25 is unused in single-ended SCSI).\nsheet 18: PSING (D8 = PSING~, H8 to ground) and PDIFF (M8 = PDIFF~) are the plug-position sense pins: the plug grounds PSING~ or PDIFF~. INFERRED from the drawing, the PDIFF lower pin is not drawn.\nsheet 18: 18A is a pin-field socket on the board (component-side photo: a small green board marked \"1887A2\" sits in it, the print beside it says \"SING ->\" above and \"<- DIFF\" below). The plug-in board is 350217, PCB 1887 print A2, \"SCSI Single/Differential adapter\" (norsk-data.com, nd-350217: used on 350004-350007, no chips). It is pushed towards SING or DIFF to choose the SCSI mode. Stored as board connector J.18A (owner's ruling 2026-11-28).\nPins drawn as unconnected stubs: 18A.D10 18A.D11 18A.D12 18A.D9 18A.H10 18A.H11 18A.H12 18A.H9 18A.M10 18A.M11 18A.M12 18A.M9\nOPEN, pins not settled from the drawing (left out of every net): 18A.B10"
@@ -35218,8 +35460,8 @@
         {
           "ref": "C1",
           "type": "C",
-          "value": "270PF",
           "confidence": "read",
+          "value": "270PF",
           "page": "19"
         },
         {
@@ -35249,29 +35491,29 @@
         {
           "ref": "R1",
           "type": "R",
-          "value": "220OHM",
           "confidence": "read",
+          "value": "220OHM",
           "page": "19"
         },
         {
           "ref": "R2",
           "type": "R",
-          "value": "220OHM",
           "confidence": "read",
+          "value": "220OHM",
           "page": "19"
         },
         {
           "ref": "R6",
           "type": "R",
-          "value": "1KOHM",
           "confidence": "read",
+          "value": "1KOHM",
           "page": "19"
         },
         {
           "ref": "R75",
           "type": "R",
-          "value": "1KOHM",
           "confidence": "read",
+          "value": "1KOHM",
           "page": "19"
         },
         {
@@ -37182,8 +37424,8 @@
       "pages": [
         {
           "id": "19",
-          "sheetNumber": "19 of 24",
-          "source": 19
+          "source": 19,
+          "sheetNumber": "19 of 24"
         }
       ],
       "note": "sheet 19: 25B pin 10 is printed \"SIGS\" (checked at 800 dpi: the S is the same glyph as in SIGS at 24A pin 1).\nsheet 19: 23A pin 15 (EB, drive enable) is on the STGS line from 21A pin 18; EY~ (pin 1) is RSTGS = STGS OR DIFF from 25B.\nsheet 19: RN1, RN3 (4608X104_221/331) and RN2 (4610X104_221/331) are 220/330 ohm terminator packs: each line pin has 220 ohm to the TERMS rail (pin 8 or 10) and 330 ohm to ground (pin 1). Read from the pin numbers drawn on both resistors of each line.\nsheet 19: D4 (1N3246) feeds the TERMS rail from +5 V (checked full size 2026-11-28: pin 2 the triangle (anode) on +5 V, pin 1 the bar (cathode) on TERMS - numbered from the other end than D10 on sheet 16); strap STR2 (at 20A) puts it on the cable as STERMPWR.\nsheet 19: TH2 (2170576F) is a hex switch: D8 = ESCSI (SCSI on), D4/D2/D1 = ID~2..ID~0 (the card's SCSI ID). C to ground, C~ through R6 to +5 V.\nsheet 19: 13C prints LDWC without ~ here; sheet 15 lists it at the S_ND_INT box as LDWC~: OPEN which is right.\nsheet 19: PAL contents (24B \"78200\", 21A \"42500\", 13C \"78300\") not read (BUGS.md).\nsheet 19: LD1 \"REQ\" and LD2 \"BUSY\" are front LEDs driven by 14D from REQ and BSYIN.\nPins drawn as unconnected stubs: 21A.11 21A.9 24B.11 24B.8 24B.9 25A.12 25A.15 25A.17 25A.3 25A.5 25A.8\nOPEN, pins not settled from the drawing (left out of every net): RN1.7 RN3.7"
@@ -38416,78 +38658,78 @@
         {
           "ref": "C2",
           "type": "C",
-          "value": "220PF",
           "confidence": "read",
+          "value": "220PF",
           "page": "22"
         },
         {
           "ref": "C27",
           "type": "C",
-          "value": "100PF",
           "confidence": "read",
+          "value": "100PF",
           "page": "22"
         },
         {
           "ref": "C3",
           "type": "C",
-          "value": "560PF",
           "confidence": "read",
+          "value": "560PF",
           "page": "22"
         },
         {
           "ref": "C30",
           "type": "C",
-          "value": "100NF",
           "confidence": "read",
+          "value": "100NF",
           "page": "21"
         },
         {
           "ref": "C4",
           "type": "C",
-          "value": "100PF",
           "confidence": "read",
+          "value": "100PF",
           "page": "23"
         },
         {
           "ref": "C6",
           "type": "C",
-          "value": "220PF",
           "confidence": "read",
+          "value": "220PF",
           "page": "23"
         },
         {
           "ref": "R4",
           "type": "R",
-          "value": "1KOHM",
           "confidence": "read",
+          "value": "1KOHM",
           "page": "22"
         },
         {
           "ref": "R5",
           "type": "R",
-          "value": "1KOHM",
           "confidence": "read",
+          "value": "1KOHM",
           "page": "22"
         },
         {
           "ref": "R60",
           "type": "R",
-          "value": "220OHM",
           "confidence": "read",
+          "value": "220OHM",
           "page": "22"
         },
         {
           "ref": "R7",
           "type": "R",
-          "value": "1KOHM",
           "confidence": "read",
+          "value": "1KOHM",
           "page": "22"
         },
         {
           "ref": "R9",
           "type": "R",
-          "value": "10KOHM",
           "confidence": "read",
+          "value": "10KOHM",
           "page": "23"
         },
         {
@@ -45715,28 +45957,28 @@
       "pages": [
         {
           "id": "20",
-          "sheetNumber": "20 of 24",
-          "source": 20
+          "source": 20,
+          "sheetNumber": "20 of 24"
         },
         {
           "id": "21",
-          "sheetNumber": "21 of 24",
-          "source": 21
+          "source": 21,
+          "sheetNumber": "21 of 24"
         },
         {
           "id": "22",
-          "sheetNumber": "22 of 24",
-          "source": 22
+          "source": 22,
+          "sheetNumber": "22 of 24"
         },
         {
           "id": "23",
-          "sheetNumber": "23 of 24",
-          "source": 23
+          "source": 23,
+          "sheetNumber": "23 of 24"
         },
         {
           "id": "24",
-          "sheetNumber": "24 of 24",
-          "source": 24
+          "source": 24,
+          "sheetNumber": "24 of 24"
         }
       ],
       "note": "sheet 20: 5A (bits 00-07) and 7A (16-23) are enabled by STRANS~, 6A (08-15) by UTRANS~; each SDOUT line has a 3.3k pull-up (RN4-RN6, pin 1 to a supply bar read as +5 V) and a 4.7k pull-down (RN7-RN9, pin 1 to ground).\nsheet 20: 5A pin 1 is printed \"6TRANS~\": it sits on the same wire as pin 19 STRANS~ (S and 6 look alike in this font), so it is STRANS~.\nsheet 20: 8A and 9A (receivers BD~ -> SDIN00-15) have both enables on one wire that ends at the ground symbol below 9A: always on. BD~16-23 are driven but not received.\nsheet 21: 8B, 9B, 11A (74LS461 8-bit counters) hold the 24-bit DMA memory address: loaded from SDIN with DLMARL~ (8B, 9B: bits 0-15) and DLMARU~ (11A: bits 16-23, D from SDIN00-07), counted by SADCK, carry chained 8B -> 9B -> 11A. 11B (enable RMARU~) reads bits 16-23 back onto SDOUT00-07.\nsheet 21: 12F, 14F, 12E (74LS469 8-bit up/down counters, U/D tied high) are the 24-bit word count: loaded with LDWC~, clocked by CKWL/CKWM/CKWH, read with RWCL~ (12F and 14F, onto SDOUT00-15) and RWCH~ (12E, onto SDOUT00-07); the last borrow out 12E pin 14 is WCZ~ (word count zero). The first borrow in 12F pin 23 is 20B pin 11 = NOT NCR~ OR TEST.\nsheet 21: 12B (enable SRSTAT~) reads the status word as printed: SDOUT01 = GND (1A1 pin 2 drawn to ground), SDOUT04 = STRERR, SDOUT03 = SRFT, SDOUT02 = SRFT~, SDOUT00 = SENI, SDOUT05 = 19H Q, SDOUT06 = ESCSI~, SDOUT07 = PSING. 13B gives SDOUT08-15 = DRQ SINT SDACK STRERR BSYIN REQ ACK PDIFF.\nsheet 21: 28C is printed with input pin 3 and output pin 12 (checked at 800 dpi; the test key reads the same). Read as 13->12: sheet 23 uses 28C 3->4, 5->6, 1->2 and 9->8, so 13->12 is the only gate left on the 74F04 and the printed \"3\" is a drawing error for 13. CHECKED by elimination.\nsheet 21: 19H (74LS74): D tied to ground, clocked by SRSTAT~, set by RRST (through 18H), cleared at power-up through C30 and by TRST (through 18H): Q is a flag that reads 1 after a SCSI reset until the status word is read. INFERRED from the wiring.\nsheet 21: LDWC~ is printed with ~ here (and on sheet 15); sheet 19 prints it without at 13C pin 17.\nsheet 22: 11F (\"42801\") and 10F (\"42200\") are TBP18S030 PROMs addressed by the thumbwheel TH1 (D1-D8 on A1-A4) and SLIDENT (A0): they give the ND device number SDEV00-15, read onto SDOUT by 11E/10B when SLIDENT~ is low. Contents not read (BUGS.md).\nsheet 22: 10C and 10E (25LS2521 8-bit comparators, cascaded through 10C pin 19 -> 10E pin 1, 10C enabled by SMEM) compare SDEV06-15 with SDIN06-15; 10C bits 0-3, 5 and 6 are tied to ground on both sides. The result is latched in 13A 7D when SDLDAPR clocks the address: 13A pin 16 -> 8C -> SEQUAL (device address equal).\nsheet 22: 13A latches SDIN00-05 as LADR0-5 and the term SDIN03 AND SINT11 (10A) in 8D; 13A 8Q decides whether this card passes IDENT on (1A: SOTIDENT~) or answers it (2A: SLIDENT). INFERRED from the gates.\nsheet 22: 14A (74LS138, enabled by SRIOXE, SIOEQ~ and LADR3 low) decodes LADR0-2 into the eight IOX register strobes: 0 RMARL~, 1 LMARL~, 2 SRDAT~, 3 LDAT~, 4 SRSTAT~, 5 SLOCW~, 6 RMARU~, 7 LMARU~. SIOEQ~ = NOT(26C AND LADR5 low AND SEQUAL), NCR~ = NOT(LADR5 AND SEQUAL AND 26C AND SRIOXE): LADR5 = 1 selects the NCR5386 registers.\nsheet 22: 26C pin 13 comes from an unnamed off-page arrow; 26D is a 74LS13 (Schmitt NAND, 4 inputs).\nsheet 22: The bus lines in (BAPR~ BDRY~ BINACK~ BMEM~ BMCL~ BERROR~ BIOXE~) pass the 74LS240 3B with both enables to ground; 3B input 15 is SMCL from its own output pin 9, so pin 5 gives SMCL~.\nsheet 22: R4 (1 kohm, H6 pull-up, grid D3) is the right R4: confirmed by Ronny 2026-11-28. The 220 ohm resistor printed \"R4\" on sheet 13 is stored as R47.\nsheet 23: 14B (\"78100\" PAL20L10, \"BYTE/WORD\") and 15F (\"78400\" PAL20L8B): contents not read (BUGS.md).\nsheet 23: 17F and 30C are HY5010-100 delay lines (10 taps, 10-100 ns). 17F is started by SDRY~ and gives DEL50 (50 ns) and tap 90 ns to 14B; 30C is started by 29B (ADDRESS AND SLGRANT) and gives SAPR (30 ns), SAPR~ (40 ns, inverted), SEDAP~ (70 ns) and DDAP (100 ns).\nsheet 23: The 74S08 gate (SINT AND 15F pin 15 -> 25C) has no position code printed next to it: it is kept as U74S08 here. OPEN: which chip it is. The diamond at 29B pin 12 is printed \"ADDRESS\" (not SADDRESS).\nsheet 23: 27A (74F74) samples SNREQ on SMEM; with 5B (74F112, J to ground, K = 27A Q, clocked by INGRANT~, preset by SMEM AND SDRY~) it makes SLGRANT, the card's own bus grant; SOTGRANT~ = 27A-Q~-term OR INGRANT~ passes the grant on. INFERRED from the wiring.\nsheet 23: 30B pin 13 (clear) is wired to SLGRANT: the wire from pin 13 runs down, left and up to the SLGRANT dot at pin 12, crossing SDLDAPR with no dot (checked at 600 dpi).\nsheet 23: 28A (74LS123) pins as drawn: the trigger from 4A pin 8 enters on pin 2 (B) and pin 1 (A~) goes to ground; the drawing prints the row names A~ and B the other way round but the pin numbers match the datasheet. Timing R9 10k, C6 220 pF. Q = SMC (SCSI master clear pulse).\nsheet 23: 15A (74LS273, clocked by SLOCW, cleared by SMC~) is the control register: SDIN03 TEST, SDIN05 SNDMAEN, SDIN06 TOMEM, SDIN08 FDIFF, SDIN09 FSING, SDIN10 TRST; SDIN07 and SDIN11 are latched to unused outputs.\nsheet 23: 28C here uses 3->4 (SDMARES), 5->6, 1->2 and 9->8; so on sheet 21 only 13->12 is left, which proves its printed input \"3\" is pin 13.\nsheet 24: Write path (ND to SCSI): ENILA1~ latches the ND word SDIN00-15 in 15B (low byte) and 13E (high byte); ENILA2~ moves both into 14E and 11D, which put the low byte (SENDLO~) or the high byte (SENDHI~) on SMBD00-07.\nsheet 24: Read path (SCSI to ND): SLODLO~ / SLODHI~ latch an SMBD byte in 15E / 16E; ENOLA~ moves them into 13F / 17E, which drive SDOUT00-07 / SDOUT08-15 when SDOEN~ is low.\nsheet 24: The latch inputs are wired in reverse bit order on the drawing (SDIN07 on 1D ... SDIN00 on 8D, and 1Q -> SMBD07 ... 8Q -> SMBD00), so the bit numbers match end to end.\nsheet 24: OPEN: the 74F04 position is printed \"1662\" (checked at 1200 dpi). Read as 16G2 because G and 6 look the same in this font and a position code needs a letter; 16G itself is the 74S08 on sheet 9.\nsheet 24: Drawn by ASU (the other SCSI sheets: HS).\nPins drawn as unconnected stubs: 14B.19 14B.20 15A.19 15A.9 15F.20 15F.21 17F.10 17F.12 17F.13 17F.3 17F.4 17F.5 17F.6 17F.8 19H.6 2B.6 30B.9 30C.11 30C.13 30C.3 30C.5 30C.6 30C.9 5B.5"
@@ -46336,265 +46578,1015 @@
     {
       "id": "1",
       "title": "Backplane A",
+      "source": 1,
       "sheetNumber": "1 of 24",
-      "note": "printed title: EXTERNAL CONNECTIONS; plug A rows a and b, the floppy lines",
-      "source": 1
+      "note": "printed title: EXTERNAL CONNECTIONS; plug A rows a and b, the floppy lines"
     },
     {
       "id": "2",
       "title": "Backplane C",
+      "source": 2,
       "sheetNumber": "2 of 24",
-      "note": "printed title: ND100 BUS CONNECTORS, POWER & GND CONNECTORS; plug C, the ND-100 bus, and plug A row c (ground)",
-      "source": 2
+      "note": "printed title: ND100 BUS CONNECTORS, POWER & GND CONNECTORS; plug C, the ND-100 bus, and plug A row c (ground)"
     },
     {
       "id": "3",
       "title": "Backplane B",
+      "source": 3,
       "sheetNumber": "3 of 24",
-      "note": "printed title not readable: the scan cuts off this sheet's margin; plug B, the SCSI lines",
-      "source": 3
+      "note": "printed title not readable: the scan cuts off this sheet's margin; plug B, the SCSI lines"
     }
   ],
-  "sources": [
-    {
-      "file": "3207-scsi-floppy-files/sources/3207-p-01.png",
-      "title": "3207 sheet 1 of 24",
-      "note": "Margin path 1. Scan by Jonny Oddene for Sintran Data (2024); stored here with the owner's agreement (2026-11-28).",
-      "original": {
-        "file": "ND-350007-A1-EN Schematic Circuit Diagrams.pdf",
-        "pdfPage": 1,
-        "dpi": 300
+  "card": {
+    "originalPages": [
+      {
+        "document": "ND-350007-A1-EN Schematic Circuit Diagrams.pdf (kept outside the repository)",
+        "sheetNumber": "1",
+        "source": 1,
+        "confidence": "proven"
+      },
+      {
+        "document": "ND-350007-A1-EN Schematic Circuit Diagrams.pdf (kept outside the repository)",
+        "sheetNumber": "2",
+        "source": 2,
+        "confidence": "proven"
+      },
+      {
+        "document": "ND-350007-A1-EN Schematic Circuit Diagrams.pdf (kept outside the repository)",
+        "sheetNumber": "3",
+        "source": 3,
+        "confidence": "proven"
+      },
+      {
+        "document": "ND-350007-A1-EN Schematic Circuit Diagrams.pdf (kept outside the repository)",
+        "sheetNumber": "4",
+        "source": 4,
+        "confidence": "proven"
+      },
+      {
+        "document": "ND-350007-A1-EN Schematic Circuit Diagrams.pdf (kept outside the repository)",
+        "sheetNumber": "5",
+        "source": 5,
+        "confidence": "proven"
+      },
+      {
+        "document": "ND-350007-A1-EN Schematic Circuit Diagrams.pdf (kept outside the repository)",
+        "sheetNumber": "6",
+        "source": 6,
+        "confidence": "proven"
+      },
+      {
+        "document": "ND-350007-A1-EN Schematic Circuit Diagrams.pdf (kept outside the repository)",
+        "sheetNumber": "7",
+        "source": 7,
+        "confidence": "proven"
+      },
+      {
+        "document": "ND-350007-A1-EN Schematic Circuit Diagrams.pdf (kept outside the repository)",
+        "sheetNumber": "8",
+        "source": 8,
+        "confidence": "proven"
+      },
+      {
+        "document": "ND-350007-A1-EN Schematic Circuit Diagrams.pdf (kept outside the repository)",
+        "sheetNumber": "9",
+        "source": 9,
+        "confidence": "proven"
+      },
+      {
+        "document": "ND-350007-A1-EN Schematic Circuit Diagrams.pdf (kept outside the repository)",
+        "sheetNumber": "10",
+        "source": 10,
+        "confidence": "proven"
+      },
+      {
+        "document": "ND-350007-A1-EN Schematic Circuit Diagrams.pdf (kept outside the repository)",
+        "sheetNumber": "11",
+        "source": 11,
+        "confidence": "proven"
+      },
+      {
+        "document": "ND-350007-A1-EN Schematic Circuit Diagrams.pdf (kept outside the repository)",
+        "sheetNumber": "12",
+        "source": 12,
+        "confidence": "proven"
+      },
+      {
+        "document": "ND-350007-A1-EN Schematic Circuit Diagrams.pdf (kept outside the repository)",
+        "sheetNumber": "13",
+        "source": 13,
+        "confidence": "proven"
+      },
+      {
+        "document": "ND-350007-A1-EN Schematic Circuit Diagrams.pdf (kept outside the repository)",
+        "sheetNumber": "14",
+        "source": 14,
+        "confidence": "proven"
+      },
+      {
+        "document": "ND-350007-A1-EN Schematic Circuit Diagrams.pdf (kept outside the repository)",
+        "sheetNumber": "15",
+        "source": 15,
+        "confidence": "proven"
+      },
+      {
+        "document": "ND-350007-A1-EN Schematic Circuit Diagrams.pdf (kept outside the repository)",
+        "sheetNumber": "16",
+        "source": 16,
+        "confidence": "proven"
+      },
+      {
+        "document": "ND-350007-A1-EN Schematic Circuit Diagrams.pdf (kept outside the repository)",
+        "sheetNumber": "17",
+        "source": 17,
+        "confidence": "proven"
+      },
+      {
+        "document": "ND-350007-A1-EN Schematic Circuit Diagrams.pdf (kept outside the repository)",
+        "sheetNumber": "18",
+        "source": 18,
+        "confidence": "proven"
+      },
+      {
+        "document": "ND-350007-A1-EN Schematic Circuit Diagrams.pdf (kept outside the repository)",
+        "sheetNumber": "19",
+        "source": 19,
+        "confidence": "proven"
+      },
+      {
+        "document": "ND-350007-A1-EN Schematic Circuit Diagrams.pdf (kept outside the repository)",
+        "sheetNumber": "20",
+        "source": 20,
+        "confidence": "proven"
+      },
+      {
+        "document": "ND-350007-A1-EN Schematic Circuit Diagrams.pdf (kept outside the repository)",
+        "sheetNumber": "21",
+        "source": 21,
+        "confidence": "proven"
+      },
+      {
+        "document": "ND-350007-A1-EN Schematic Circuit Diagrams.pdf (kept outside the repository)",
+        "sheetNumber": "22",
+        "source": 22,
+        "confidence": "proven"
+      },
+      {
+        "document": "ND-350007-A1-EN Schematic Circuit Diagrams.pdf (kept outside the repository)",
+        "sheetNumber": "23",
+        "source": 23,
+        "confidence": "proven"
+      },
+      {
+        "document": "ND-350007-A1-EN Schematic Circuit Diagrams.pdf (kept outside the repository)",
+        "sheetNumber": "24",
+        "source": 24,
+        "confidence": "proven"
       }
-    },
-    {
-      "file": "3207-scsi-floppy-files/sources/3207-p-02.png",
-      "title": "3207 sheet 2 of 24",
-      "note": "Margin path 2. Scan by Jonny Oddene for Sintran Data (2024); stored here with the owner's agreement (2026-11-28).",
-      "original": {
-        "file": "ND-350007-A1-EN Schematic Circuit Diagrams.pdf",
-        "pdfPage": 2,
-        "dpi": 300
+    ],
+    "links": [
+      {
+        "url": "http://norsk-data.com/",
+        "what": "norsk-data.com, the ND hardware pages"
       }
-    },
-    {
-      "file": "3207-scsi-floppy-files/sources/3207-p-03.png",
-      "title": "3207 sheet 3 of 24",
-      "note": "Margin path (margin cut off in the scan). Scan by Jonny Oddene for Sintran Data (2024); stored here with the owner's agreement (2026-11-28).",
-      "original": {
-        "file": "ND-350007-A1-EN Schematic Circuit Diagrams.pdf",
-        "pdfPage": 3,
-        "dpi": 300
+    ]
+  },
+  "io": {
+    "summary": "Card 3201 / 3204 / 3205 / 3206 / 3207 - N-100 SCSI/Floppy Controller",
+    "addresses": [
+      {
+        "range": "144300-144377",
+        "setting": "0, 4, 10, 14 (hex 0,4,8,C)",
+        "ident": "140440 (service manual: 140040)",
+        "levels": "11",
+        "dma": "yes (card is bus master)",
+        "source": "service manual l.5808-5819 (address, logical device 2202); RetroCore header l.66-76; nd100x create l.1008-1100; SINTRAN ITE11 \"8SCS1; 140440;SCSI1 % SCSI HOST ADAPTER 1 (s3vs-4.symb l.76818); SINTRAN USIOX/144300;144677 % SCSI DEVICE NUMBERS (PH-P2-RESTART.NPL l.1196, s3vs-4 l.19217); HDEV 144300 (s3vs-4 l.3765)",
+        "confidence": "proven",
+        "status": "address PROVEN; ident CONFLICT"
+      },
+      {
+        "range": "144400-144477",
+        "setting": "1, 5, 11, 15 (hex 1,5,9,D)",
+        "ident": "140441 (manual: 140041)",
+        "levels": "11",
+        "dma": "yes",
+        "source": "same; ITE11 8SCS2; 140441 (l.76819); HDEV 144400 (l.5286)",
+        "confidence": "unknown",
+        "status": "same"
+      },
+      {
+        "range": "144500-144577",
+        "setting": "2, 6, 12, 16 (hex 2,6,A,E)",
+        "ident": "140442 (manual: 140042)",
+        "levels": "11",
+        "dma": "yes",
+        "source": "same; ITE11 8SCS3; 140442 (l.76820)",
+        "confidence": "unknown",
+        "status": "same"
+      },
+      {
+        "range": "144600-144677",
+        "setting": "3, 7, 13, 17 (hex 3,7,B,F)",
+        "ident": "140443 (manual: 140043)",
+        "levels": "11",
+        "dma": "yes",
+        "source": "service manual; emulators. SINTRAN ITE11 has only three SCSI entries",
+        "confidence": "proven",
+        "status": "address PROVEN; ident EMULATOR-ONLY"
       }
-    },
-    {
-      "file": "3207-scsi-floppy-files/sources/3207-p-04.png",
-      "title": "3207 sheet 4 of 24",
-      "note": "Margin path BLOCKLEV 1. Scan by Jonny Oddene for Sintran Data (2024); stored here with the owner's agreement (2026-11-28).",
-      "original": {
-        "file": "ND-350007-A1-EN Schematic Circuit Diagrams.pdf",
-        "pdfPage": 4,
-        "dpi": 300
+    ],
+    "registers": [
+      {
+        "offset": "0",
+        "iox": "144300",
+        "access": "read",
+        "name": "RLMAR",
+        "meaning": "memory address low; in test mode the read forces the last byte to memory",
+        "source": "RetroCore: l.422; nd100x .h: l.76; SINTRAN IP-P2-SCSI-DRIV.NPL: l.25 \"BITS 14-0\"; l.679 \"FORCE LAST BYTE TO MEMORY\"; l.685",
+        "confidence": "inferred",
+        "status": "MATCHES-SINTRAN (bit split CONFLICT)"
+      },
+      {
+        "offset": "1",
+        "iox": "144301",
+        "access": "write",
+        "name": "WLMAR",
+        "meaning": "memory address low",
+        "source": "RetroCore: l.427; nd100x .h: l.77; SINTRAN IP-P2-SCSI-DRIV.NPL: l.26 \"BITS 14-0\"; l.731, 748, 801",
+        "confidence": "inferred",
+        "status": "MATCHES-SINTRAN"
+      },
+      {
+        "offset": "2",
+        "iox": "144302",
+        "access": "read",
+        "name": "REDAT",
+        "meaning": "data (IOX mode)",
+        "source": "RetroCore: l.433; nd100x .h: l.78; SINTRAN IP-P2-SCSI-DRIV.NPL: l.27",
+        "confidence": "inferred",
+        "status": "MATCHES-SINTRAN"
+      },
+      {
+        "offset": "3",
+        "iox": "144303",
+        "access": "write",
+        "name": "WRDAT",
+        "meaning": "data",
+        "source": "RetroCore: l.439; nd100x .h: l.79; SINTRAN IP-P2-SCSI-DRIV.NPL: l.28",
+        "confidence": "inferred",
+        "status": "MATCHES-SINTRAN"
+      },
+      {
+        "offset": "4",
+        "iox": "144304",
+        "access": "read",
+        "name": "RSTAU",
+        "meaning": "status",
+        "source": "RetroCore: l.444; nd100x .h: l.80; SINTRAN IP-P2-SCSI-DRIV.NPL: l.29; l.598",
+        "confidence": "inferred",
+        "status": "MATCHES-SINTRAN"
+      },
+      {
+        "offset": "5",
+        "iox": "144305",
+        "access": "write",
+        "name": "WCONT",
+        "meaning": "control",
+        "source": "RetroCore: l.449; nd100x .h: l.81; SINTRAN IP-P2-SCSI-DRIV.NPL: l.33; l.134, 187, 379, 395, 597, 602, 614, 631, 678, 680, 712, 746, 798",
+        "confidence": "inferred",
+        "status": "MATCHES-SINTRAN"
+      },
+      {
+        "offset": "6",
+        "iox": "144306",
+        "access": "read",
+        "name": "RHMAR",
+        "meaning": "memory address high",
+        "source": "RetroCore: l.454; nd100x .h: l.82; SINTRAN IP-P2-SCSI-DRIV.NPL: l.35 \"BITS 23-15\"; l.687",
+        "confidence": "inferred",
+        "status": "MATCHES-SINTRAN (bit split CONFLICT)"
+      },
+      {
+        "offset": "7",
+        "iox": "144307",
+        "access": "write",
+        "name": "WHMAR",
+        "meaning": "memory address high (RetroCore masks to 8 bits)",
+        "source": "RetroCore: l.459; nd100x .h: l.83; SINTRAN IP-P2-SCSI-DRIV.NPL: l.36; l.730, 747, 800",
+        "confidence": "inferred",
+        "status": "MATCHES-SINTRAN"
+      },
+      {
+        "offset": "10",
+        "iox": "144310",
+        "access": "read",
+        "name": "RXWC_HI",
+        "meaning": "external word count bits 16-23, \"3204 only\"; never driven (always 0)",
+        "source": "RetroCore: l.467, read l.1200; nd100x .h: l.84, read l.596; SINTRAN IP-P2-SCSI-DRIV.NPL: not used",
+        "confidence": "emulator-only",
+        "status": "EMULATOR-ONLY"
+      },
+      {
+        "offset": "12",
+        "iox": "144312",
+        "access": "read",
+        "name": "RXWC",
+        "meaning": "external word count bits 0-15, \"3204 only\"; never driven",
+        "source": "RetroCore: l.478, read l.1206; nd100x .h: l.85, read l.599; SINTRAN IP-P2-SCSI-DRIV.NPL: not used",
+        "confidence": "emulator-only",
+        "status": "EMULATOR-ONLY"
+      },
+      {
+        "offset": "40",
+        "iox": "144340",
+        "access": "read",
+        "name": "RNDAT",
+        "meaning": "NCR data (reg 0)",
+        "source": "RetroCore: l.488; nd100x .h: l.87; SINTRAN IP-P2-SCSI-DRIV.NPL: l.37; l.628, 881",
+        "confidence": "inferred",
+        "status": "MATCHES-SINTRAN"
+      },
+      {
+        "offset": "41",
+        "iox": "144341",
+        "access": "write",
+        "name": "WNDAT",
+        "meaning": "NCR data",
+        "source": "RetroCore: l.493; nd100x .h: l.88; SINTRAN IP-P2-SCSI-DRIV.NPL: l.38; l.613, 726, 808",
+        "confidence": "inferred",
+        "status": "MATCHES-SINTRAN"
+      },
+      {
+        "offset": "42",
+        "iox": "144342",
+        "access": "read",
+        "name": "RNCOM",
+        "meaning": "NCR command (reg 1)",
+        "source": "RetroCore: l.503; nd100x .h: l.89; SINTRAN IP-P2-SCSI-DRIV.NPL: l.39",
+        "confidence": "inferred",
+        "status": "MATCHES-SINTRAN"
+      },
+      {
+        "offset": "43",
+        "iox": "144343",
+        "access": "write",
+        "name": "WNCOM",
+        "meaning": "NCR command",
+        "source": "RetroCore: l.508; nd100x .h: l.90; SINTRAN IP-P2-SCSI-DRIV.NPL: l.40; see commands below",
+        "confidence": "inferred",
+        "status": "MATCHES-SINTRAN"
+      },
+      {
+        "offset": "44",
+        "iox": "144344",
+        "access": "read",
+        "name": "RNCNT",
+        "meaning": "NCR control (reg 2)",
+        "source": "RetroCore: l.522; nd100x .h: l.91; SINTRAN IP-P2-SCSI-DRIV.NPL: l.41",
+        "confidence": "inferred",
+        "status": "MATCHES-SINTRAN"
+      },
+      {
+        "offset": "45",
+        "iox": "144345",
+        "access": "write",
+        "name": "WNCNT",
+        "meaning": "NCR control; SINTRAN writes 16 \"SET NCR CONTROLL\" (l.629)",
+        "source": "RetroCore: l.527; nd100x .h: l.92; SINTRAN IP-P2-SCSI-DRIV.NPL: l.42",
+        "confidence": "inferred",
+        "status": "MATCHES-SINTRAN"
+      },
+      {
+        "offset": "46",
+        "iox": "144346",
+        "access": "read",
+        "name": "RDESI",
+        "meaning": "destination ID (reg 3)",
+        "source": "RetroCore: l.532; nd100x .h: l.93; SINTRAN IP-P2-SCSI-DRIV.NPL: l.43",
+        "confidence": "inferred",
+        "status": "MATCHES-SINTRAN"
+      },
+      {
+        "offset": "47",
+        "iox": "144347",
+        "access": "write",
+        "name": "WDESI",
+        "meaning": "destination ID",
+        "source": "RetroCore: l.537; nd100x .h: l.94; SINTRAN IP-P2-SCSI-DRIV.NPL: l.44; l.382",
+        "confidence": "inferred",
+        "status": "MATCHES-SINTRAN"
+      },
+      {
+        "offset": "50",
+        "iox": "144350",
+        "access": "read",
+        "name": "RAUXS",
+        "meaning": "auxiliary status (reg 4); SINTRAN tests bit 7 data register full (DARGF=07, l.627, 880)",
+        "source": "RetroCore: l.542; nd100x .h: l.95; SINTRAN IP-P2-SCSI-DRIV.NPL: l.45-46; l.135, 877",
+        "confidence": "inferred",
+        "status": "MATCHES-SINTRAN"
+      },
+      {
+        "offset": "51",
+        "iox": "144351",
+        "access": "write",
+        "name": "WAUXS",
+        "meaning": "auxiliary status write",
+        "source": "RetroCore: l.547; nd100x .h: l.96; SINTRAN IP-P2-SCSI-DRIV.NPL: l.47 (defined, no write seen)",
+        "confidence": "inferred",
+        "status": "MATCHES-SINTRAN (symbol only)"
+      },
+      {
+        "offset": "52",
+        "iox": "144352",
+        "access": "read",
+        "name": "ROIDN",
+        "meaning": "own ID (reg 5)",
+        "source": "RetroCore: l.552; nd100x .h: l.97; SINTRAN IP-P2-SCSI-DRIV.NPL: l.48",
+        "confidence": "inferred",
+        "status": "MATCHES-SINTRAN"
+      },
+      {
+        "offset": "53",
+        "iox": "144353",
+        "access": "write",
+        "name": "WOIDN",
+        "meaning": "own ID write",
+        "source": "RetroCore: l.567; nd100x .h: l.98; SINTRAN IP-P2-SCSI-DRIV.NPL: not defined",
+        "confidence": "emulator-only",
+        "status": "EMULATOR-ONLY"
+      },
+      {
+        "offset": "54",
+        "iox": "144354",
+        "access": "read",
+        "name": "RITRG",
+        "meaning": "interrupt register (reg 6); read clears the NCR interrupt",
+        "source": "RetroCore: l.572, read l.1242-1250; nd100x .h: l.99, read l.603-608; SINTRAN IP-P2-SCSI-DRIV.NPL: l.49",
+        "confidence": "inferred",
+        "status": "MATCHES-SINTRAN (clear-on-read is NCR datasheet behaviour; not checked against the datasheet here)"
+      },
+      {
+        "offset": "56",
+        "iox": "144356",
+        "access": "read",
+        "name": "RSOUI",
+        "meaning": "source ID (reg 7)",
+        "source": "RetroCore: l.580; nd100x .h: l.100; SINTRAN IP-P2-SCSI-DRIV.NPL: l.61; l.316",
+        "confidence": "inferred",
+        "status": "MATCHES-SINTRAN"
+      },
+      {
+        "offset": "60",
+        "iox": "144360",
+        "access": "unknown",
+        "name": "(NCR reg 8, data II)",
+        "meaning": "not mapped in either emulator, not used by SINTRAN",
+        "confidence": "unknown",
+        "status": "not found"
+      },
+      {
+        "offset": "62",
+        "iox": "144362",
+        "access": "read",
+        "name": "RDIST",
+        "meaning": "diagnostic status (reg 9); bit 7 self-test complete (SLFCO=07)",
+        "source": "RetroCore: l.589; nd100x .h: l.101; SINTRAN IP-P2-SCSI-DRIV.NPL: l.62-63; l.605",
+        "confidence": "inferred",
+        "status": "MATCHES-SINTRAN"
+      },
+      {
+        "offset": "70",
+        "iox": "144370",
+        "access": "read",
+        "name": "RTCM",
+        "meaning": "transfer counter most (reg 12)",
+        "source": "RetroCore: l.594; nd100x .h: l.102; SINTRAN IP-P2-SCSI-DRIV.NPL: l.64; l.668",
+        "confidence": "inferred",
+        "status": "MATCHES-SINTRAN"
+      },
+      {
+        "offset": "71",
+        "iox": "144371",
+        "access": "write",
+        "name": "WTCM",
+        "meaning": "transfer counter most",
+        "source": "RetroCore: l.599; nd100x .h: l.103; SINTRAN IP-P2-SCSI-DRIV.NPL: l.65; l.383, 733, 749, 802, 857",
+        "confidence": "inferred",
+        "status": "MATCHES-SINTRAN"
+      },
+      {
+        "offset": "72",
+        "iox": "144372",
+        "access": "read",
+        "name": "RTC2",
+        "meaning": "transfer counter middle (reg 13)",
+        "source": "RetroCore: l.604; nd100x .h: l.104; SINTRAN IP-P2-SCSI-DRIV.NPL: l.66; l.666",
+        "confidence": "inferred",
+        "status": "MATCHES-SINTRAN"
+      },
+      {
+        "offset": "73",
+        "iox": "144373",
+        "access": "write",
+        "name": "WTC2",
+        "meaning": "transfer counter middle",
+        "source": "RetroCore: l.609; nd100x .h: l.105; SINTRAN IP-P2-SCSI-DRIV.NPL: l.67; l.384, 734, 750, 803, 858",
+        "confidence": "inferred",
+        "status": "MATCHES-SINTRAN"
+      },
+      {
+        "offset": "74",
+        "iox": "144374",
+        "access": "read",
+        "name": "RTCL",
+        "meaning": "transfer counter least (reg 14)",
+        "source": "RetroCore: l.614; nd100x .h: l.106; SINTRAN IP-P2-SCSI-DRIV.NPL: l.68; l.664",
+        "confidence": "inferred",
+        "status": "MATCHES-SINTRAN"
+      },
+      {
+        "offset": "75",
+        "iox": "144375",
+        "access": "write",
+        "name": "WTCL",
+        "meaning": "transfer counter least",
+        "source": "RetroCore: l.619; nd100x .h: l.107; SINTRAN IP-P2-SCSI-DRIV.NPL: l.69; l.385, 735, 751, 804, 859",
+        "confidence": "inferred",
+        "status": "MATCHES-SINTRAN"
+      },
+      {
+        "offset": "others",
+        "access": "unknown",
+        "name": "unused",
+        "meaning": "RetroCore: connect error, undefined data",
+        "confidence": "emulator-only",
+        "status": "EMULATOR-ONLY"
       }
-    },
-    {
-      "file": "3207-scsi-floppy-files/sources/3207-p-05.png",
-      "title": "3207 sheet 5 of 24",
-      "note": "Margin path BLOCKLEV/FLOPPY 1. Scan by Jonny Oddene for Sintran Data (2024); stored here with the owner's agreement (2026-11-28).",
-      "original": {
-        "file": "ND-350007-A1-EN Schematic Circuit Diagrams.pdf",
-        "pdfPage": 5,
-        "dpi": 300
+    ],
+    "bits": [
+      {
+        "register": "unknown",
+        "bit": "0",
+        "name": "interrupt enabled",
+        "access": "unknown",
+        "source": "RetroCore: yes; nd100x: yes",
+        "confidence": "emulator-only",
+        "status": "EMULATOR-ONLY"
+      },
+      {
+        "register": "unknown",
+        "bit": "2",
+        "name": "active / controller busy",
+        "access": "unknown",
+        "source": "RetroCore: yes; nd100x: yes; SINTRAN symbol (octal bit number): CTBUS=02 (l.30, defined, not used in code)",
+        "confidence": "inferred",
+        "status": "MATCHES-SINTRAN"
+      },
+      {
+        "register": "unknown",
+        "bit": "3",
+        "name": "ready for transfer (RFT)",
+        "access": "unknown",
+        "source": "RetroCore: yes; nd100x: yes",
+        "confidence": "emulator-only",
+        "status": "EMULATOR-ONLY"
+      },
+      {
+        "register": "unknown",
+        "bit": "4",
+        "name": "OR of errors",
+        "access": "unknown",
+        "source": "RetroCore: never set",
+        "confidence": "emulator-only",
+        "status": "EMULATOR-ONLY"
+      },
+      {
+        "register": "unknown",
+        "bit": "5",
+        "name": "reset on SCSI bus",
+        "access": "unknown",
+        "source": "RetroCore: yes; nd100x: yes",
+        "confidence": "emulator-only",
+        "status": "EMULATOR-ONLY"
+      },
+      {
+        "register": "unknown",
+        "bit": "6",
+        "name": "NCR disabled",
+        "access": "unknown",
+        "source": "RetroCore: yes; nd100x: yes",
+        "confidence": "emulator-only",
+        "status": "EMULATOR-ONLY"
+      },
+      {
+        "register": "unknown",
+        "bit": "7",
+        "name": "single-ended",
+        "access": "unknown",
+        "source": "RetroCore: never set",
+        "confidence": "emulator-only",
+        "status": "EMULATOR-ONLY"
+      },
+      {
+        "register": "unknown",
+        "bit": "8",
+        "name": "data request from NCR",
+        "access": "unknown",
+        "source": "RetroCore: yes; nd100x: yes",
+        "confidence": "emulator-only",
+        "status": "EMULATOR-ONLY"
+      },
+      {
+        "register": "unknown",
+        "bit": "9",
+        "name": "interrupt from NCR",
+        "access": "unknown",
+        "source": "RetroCore: yes; nd100x: yes; SINTRAN symbol (octal bit number): NCRIT=11 octal = bit 9 (l.31, defined, not used)",
+        "confidence": "inferred",
+        "status": "MATCHES-SINTRAN"
+      },
+      {
+        "register": "unknown",
+        "bit": "10",
+        "name": "data acknowledge",
+        "access": "unknown",
+        "source": "RetroCore: yes; nd100x: yes",
+        "confidence": "emulator-only",
+        "status": "EMULATOR-ONLY"
+      },
+      {
+        "register": "unknown",
+        "bit": "11",
+        "name": "BERROR (bus error)",
+        "access": "unknown",
+        "source": "RetroCore: never set",
+        "confidence": "emulator-only",
+        "status": "EMULATOR-ONLY"
+      },
+      {
+        "register": "unknown",
+        "bit": "12",
+        "name": "SCSI BSY",
+        "access": "unknown",
+        "source": "RetroCore: yes; nd100x: yes",
+        "confidence": "emulator-only",
+        "status": "EMULATOR-ONLY"
+      },
+      {
+        "register": "unknown",
+        "bit": "13",
+        "name": "SCSI REQ",
+        "access": "unknown",
+        "source": "RetroCore: yes; nd100x: yes; SINTRAN symbol (octal bit number): SCREQ=15 octal = bit 13 (l.32, defined, not used)",
+        "confidence": "inferred",
+        "status": "MATCHES-SINTRAN"
+      },
+      {
+        "register": "unknown",
+        "bit": "14",
+        "name": "SCSI ACK",
+        "access": "unknown",
+        "source": "RetroCore: yes; nd100x: yes",
+        "confidence": "emulator-only",
+        "status": "EMULATOR-ONLY"
+      },
+      {
+        "register": "unknown",
+        "bit": "15",
+        "name": "differential receivers selected",
+        "access": "unknown",
+        "source": "RetroCore: never set",
+        "confidence": "emulator-only",
+        "status": "EMULATOR-ONLY"
+      },
+      {
+        "register": "unknown",
+        "bit": "0",
+        "name": "enable interrupt",
+        "access": "unknown",
+        "source": "Emulators: yes; SINTRAN use: 5 = bits 0+2 \"ACTIVATE+ENABLE INTERRUPT\" (l.187); also commented \"ENABLE INTERRUPT\" (l.395, 614, 631)",
+        "confidence": "inferred",
+        "status": "MATCHES-SINTRAN"
+      },
+      {
+        "register": "unknown",
+        "bit": "2",
+        "name": "activate",
+        "access": "unknown",
+        "source": "Emulators: yes; SINTRAN use: part of 5 (l.187)",
+        "confidence": "inferred",
+        "status": "MATCHES-SINTRAN"
+      },
+      {
+        "register": "unknown",
+        "bit": "3",
+        "name": "test mode",
+        "access": "unknown",
+        "source": "Emulators: yes; SINTRAN use: 150 = bits 3+5+6 \"SET TEST MODE\" (l.678)",
+        "confidence": "inferred",
+        "status": "MATCHES-SINTRAN"
+      },
+      {
+        "register": "unknown",
+        "bit": "4",
+        "name": "clear device",
+        "access": "unknown",
+        "source": "Emulators: zeroes MAR, resets the NCR; SINTRAN use: 20 \"CLEAR CONTROLLER\" (l.597)",
+        "confidence": "inferred",
+        "status": "MATCHES-SINTRAN"
+      },
+      {
+        "register": "unknown",
+        "bit": "5",
+        "name": "ND-100 DMA enable",
+        "access": "unknown",
+        "source": "Emulators: yes; SINTRAN use: ENDMA=05 (l.34); 40 = data out / command phase (l.706, 746, 798)",
+        "confidence": "inferred",
+        "status": "MATCHES-SINTRAN"
+      },
+      {
+        "register": "unknown",
+        "bit": "6",
+        "name": "write ND-100 memory (direction SCSI -> memory)",
+        "access": "unknown",
+        "source": "Emulators: yes; SINTRAN use: 140 = data in phase (l.710)",
+        "confidence": "inferred",
+        "status": "MATCHES-SINTRAN"
+      },
+      {
+        "register": "unknown",
+        "bit": "8-9",
+        "name": "must be zero",
+        "access": "unknown",
+        "source": "Emulators: yes",
+        "confidence": "emulator-only",
+        "status": "EMULATOR-ONLY"
+      },
+      {
+        "register": "unknown",
+        "bit": "10",
+        "name": "reset SCSI bus",
+        "access": "unknown",
+        "source": "Emulators: yes; SINTRAN use: 2000 \"SET RESET ON SCSI BUS\" (l.602), then 0 (l.604)",
+        "confidence": "inferred",
+        "status": "MATCHES-SINTRAN"
       }
-    },
-    {
-      "file": "3207-scsi-floppy-files/sources/3207-p-06.png",
-      "title": "3207 sheet 6 of 24",
-      "note": "Margin path BLOCKLEV/FLOPPY/F_ND_INT 1. Scan by Jonny Oddene for Sintran Data (2024); stored here with the owner's agreement (2026-11-28).",
-      "original": {
-        "file": "ND-350007-A1-EN Schematic Circuit Diagrams.pdf",
-        "pdfPage": 6,
-        "dpi": 300
+    ],
+    "facts": [
+      {
+        "text": "Research summary row: 3201, 3204-3207 SCSI/floppy; IOX at the default setting 144300 / 144400 / 144500 / 144600; ident 140440-140443 (the service manual prints 140040: CONFLICT); level 11; DMA yes; RetroCore NDBusDiscControllerSCSI; nd100x scsi",
+        "source": "the detailed tables below",
+        "confidence": "unknown"
+      },
+      {
+        "text": "Card number: 3201; ND part number(s): 350001; pcb.json title: N-100 SCSI/Floppy Ctrl; ndSystem: 100; Photos present/total: 4/4; sourceUrl: http://norsk-data.com/hardware/nd-100/nd-350001.html",
+        "source": "the row itself names its sources",
+        "confidence": "unknown"
+      },
+      {
+        "text": "Card number: 3204; ND part number(s): 350004; pcb.json title: N-100 SCSI/Floppy Ctrl I; ndSystem: 100; Photos present/total: 2/4; sourceUrl: http://norsk-data.com/hardware/nd-100/nd-350004.html",
+        "source": "the row itself names its sources",
+        "confidence": "unknown"
+      },
+      {
+        "text": "Card number: 3205; ND part number(s): 350005; pcb.json title: N-100 SCSI/Floppy Ctrl II; ndSystem: 100; Photos present/total: 2/2; sourceUrl: http://norsk-data.com/hardware/nd-100/nd-350005.html",
+        "source": "the row itself names its sources",
+        "confidence": "unknown"
+      },
+      {
+        "text": "Card number: 3206; ND part number(s): 350006; pcb.json title: N-100 SCSI/Floppy Ctrl III; ndSystem: 100; Photos present/total: 2/2; sourceUrl: http://norsk-data.com/hardware/nd-100/nd-350006.html",
+        "source": "the row itself names its sources",
+        "confidence": "unknown"
+      },
+      {
+        "text": "Card number: 3207; ND part number(s): 350007; pcb.json title: N-100 SCSI/Floppy Ctrl IV; ndSystem: 100; Photos present/total: 2/2; sourceUrl: http://norsk-data.com/hardware/nd-100/nd-350007.html",
+        "source": "the row itself names its sources",
+        "confidence": "unknown"
+      },
+      {
+        "text": "Edition: 3201; Fact: the TDC 3640 streamer \"must be connected to the 3201 SCSI/Floppy Adapter (part no 350001)\"; Source: service manual ND-NDSH02-03 l.8232; Status: PROVEN",
+        "source": "the row itself names its sources",
+        "confidence": "proven"
+      },
+      {
+        "text": "Edition: 3204/3205; Fact: the magtape \"must be connected to the 3204 or 3205 SCSI/Floppy Adapter\"; Source: same, l.8355; Status: PROVEN",
+        "source": "the row itself names its sources",
+        "confidence": "proven"
+      },
+      {
+        "text": "Edition: 3204; Fact: \"Implemented Floppy/SCSI card 3204\" (FLOPPY-STREA test program); Source: ND-210523G l.861; Status: PROVEN (does not say what changed)",
+        "source": "the row itself names its sources",
+        "confidence": "proven"
+      },
+      {
+        "text": "Edition: 3204; Fact: adds external word count registers +10/+12; Source: RetroCore l.460-478, nd100x .h l.84-85, AI notes nd-scsi-3201.md l.726-727; Status: EMULATOR-ONLY",
+        "source": "the row itself names its sources",
+        "confidence": "emulator-only"
+      },
+      {
+        "text": "Edition: 3201 vs 3204; Fact: 3201 single-ended, 3204 single-ended and differential; Source: RetroCore header l.21-140; Status: EMULATOR-ONLY",
+        "source": "the row itself names its sources",
+        "confidence": "emulator-only"
+      },
+      {
+        "text": "Edition: 3207; Fact: \"SCSI (DL or SE) and floppy interface\"; single-ended/differential switch part 18A SING_DIFF_SW on sheet 18 of the 3207 drawing; Source: pcb.json board list; ND-350007-A1 drawing as read in 3207-reading.md l.29, l.203-205; Status: the switch sheet is from an ND drawing (PROVEN that the card can switch); \"DL\" meaning open",
+        "source": "the row itself names its sources",
+        "confidence": "proven"
+      },
+      {
+        "text": "Edition: all; Fact: every edition holds the SCSI adapter and a floppy controller; Source: SCSI-STORAGE-UNDER-SINTRAN.md (AI note, citing the LD 1200 install note l.124) and pcb.json titles; Status: PROVEN by the pcb.json titles (\"SCSI/Floppy\")",
+        "source": "the row itself names its sources",
+        "confidence": "proven"
+      },
+      {
+        "text": "RetroCore: class NDBusDiscControllerSCSI, Emulated.H (kept outside the repository)W\\ND\\CPU\\NDBUS\\NDBusDiscControllerSCSI.cs;",
+        "source": "research notes (see the text)",
+        "confidence": "unknown"
+      },
+      {
+        "text": "nd100x: src/devices/scsi/device_scsi.c (step l.329-382, status l.478-526, read l.528-630, write",
+        "source": "research notes (see the text)",
+        "confidence": "unknown"
+      },
+      {
+        "text": "Floppy side of these cards: neither emulator models it. Its addresses are 1560/1570, ident 21/22",
+        "source": "research notes (see the text)",
+        "confidence": "unknown"
+      },
+      {
+        "text": "Value: 0; SINTRAN comment: \"DISCONNECT TO NCR\" (l.596); NCR meaning: 0 = chip reset; disconnect is 1; Status: CONFLICT (SINTRAN comment vs NCR list in RetroCore; NCR datasheet not read here)",
+        "source": "the row itself names its sources",
+        "confidence": "unknown"
+      },
+      {
+        "text": "Value: 3; SINTRAN comment: set ATN (l.437, 916); NCR meaning: set ATN; Status: MATCHES-SINTRAN",
+        "source": "the row itself names its sources",
+        "confidence": "inferred"
+      },
+      {
+        "text": "Value: 4; SINTRAN comment: message accepted (l.309, 833, 849); NCR meaning: message accepted; Status: MATCHES-SINTRAN",
+        "source": "the row itself names its sources",
+        "confidence": "inferred"
+      },
+      {
+        "text": "Value: 13; SINTRAN comment: diagnostic (l.612), then 376 to data register (l.613); NCR meaning: 0x0B diagnostic; Status: MATCHES-SINTRAN",
+        "source": "the row itself names its sources",
+        "confidence": "inferred"
+      },
+      {
+        "text": "Value: 24; SINTRAN comment: transfer info (l.860); NCR meaning: 0x14 transfer info; Status: MATCHES-SINTRAN",
+        "source": "the row itself names its sources",
+        "confidence": "inferred"
+      },
+      {
+        "text": "Value: 124; SINTRAN comment: \"Transfer info, single byte\" (l.719, 759, 807, 820, 840); NCR meaning: single byte (bit 6) + transfer info; Status: MATCHES-SINTRAN",
+        "source": "the row itself names its sources",
+        "confidence": "inferred"
+      },
+      {
+        "text": "Value: 224; SINTRAN comment: \"DMA MODE + TRANSFER INFO\" (l.736, 752, 805); NCR meaning: DMA mode (bit 7) + transfer info; Status: MATCHES-SINTRAN",
+        "source": "the row itself names its sources",
+        "confidence": "inferred"
+      },
+      {
+        "text": "Value: select; SINTRAN comment: WDESI, then timeout into WTCM/WTC2/WTCL, then select command (l.379-387); NCR meaning: 8/9 select with/without ATN; Status: MATCHES-SINTRAN",
+        "source": "the row itself names its sources",
+        "confidence": "inferred"
+      },
+      {
+        "text": "Command register: bit 6 single byte, bit 7 DMA mode.",
+        "source": "research notes (see the text)",
+        "confidence": "unknown"
+      },
+      {
+        "text": "Control register: bit 0 select enable, bit 1 reselect enable, bit 2 parity enable.",
+        "source": "research notes (see the text)",
+        "confidence": "unknown"
+      },
+      {
+        "text": "Aux status: bit 1 TC zero, 2 paused, 3 I/O, 4 C/D, 5 MSG, 6 parity error, 7 data register full (SINTRAN DARGF=07).",
+        "source": "research notes (see the text)",
+        "confidence": "unknown"
+      },
+      {
+        "text": "Interrupt register: bit 0 function complete, 1 bus service, 2 disconnected, 3 selected, 4 reselected,",
+        "source": "research notes (see the text)",
+        "confidence": "unknown"
+      },
+      {
+        "text": "Source ID: bit 7 ID valid. Diagnostic status: bits 0-2 self-test status, bit 7 complete (SINTRAN SLFCO=07).",
+        "source": "research notes (see the text)",
+        "confidence": "unknown"
+      },
+      {
+        "text": "SINTRAN also defines interrupt-reason codes ILCOM=16, RECON=14, CONEC=13, DISCO=12, BUSSI=11,",
+        "source": "research notes (see the text)",
+        "confidence": "unknown"
+      },
+      {
+        "text": "Test-mode DMA: RetroCore does the DMA cycle on the WCONT write (l.1374-1392), and RLMAR in test",
+        "source": "research notes (see the text)",
+        "confidence": "unknown"
+      },
+      {
+        "text": "RFT on WCONT write: RetroCore now sets RFT (l.1372). nd100x l.655 comment says RetroCore does",
+        "source": "research notes (see the text)",
+        "confidence": "unknown"
+      },
+      {
+        "text": "Decoded range: RetroCore 63 offsets, nd100x 64.",
+        "source": "research notes (see the text)",
+        "confidence": "unknown"
+      },
+      {
+        "text": "MAR split: SINTRAN comments say low = bits 14-0, high = bits 23-15; both emulators split at",
+        "source": "research notes (see the text)",
+        "confidence": "unknown"
+      },
+      {
+        "text": "Ident: service manual 140040-140043 vs SINTRAN and emulators 140440-140442(3).",
+        "source": "research notes (see the text)",
+        "confidence": "unknown"
+      },
+      {
+        "text": "WOIDN (+53): in both emulators, not in SINTRAN.",
+        "source": "research notes (see the text)",
+        "confidence": "unknown"
+      },
+      {
+        "text": "RXWC (+10/+12): both emulators return a never-driven value; the RetroCore #region comment",
+        "source": "research notes (see the text)",
+        "confidence": "unknown"
+      },
+      {
+        "text": "Boot: nd100x plants the 45900E ROM driver at 6000 and JMP I *+1 / 6035 at 0 (device_scsi.c",
+        "source": "research notes (see the text)",
+        "confidence": "unknown"
+      },
+      {
+        "text": "Service manual ND-NDSH02-03-EN: l.5808-5819 (addresses, idents, logical devices), l.8232 (3201 + TDC",
+        "source": "research notes (see the text)",
+        "confidence": "unknown"
+      },
+      {
+        "text": "ND-210523G test program notes l.861 (3204).",
+        "source": "research notes (see the text)",
+        "confidence": "unknown"
+      },
+      {
+        "text": "ND-899159 l.203 (adapter addresses), ND-860228 Monitor Calls l.23963, l.28031 (logical devices 2202-2205).",
+        "source": "research notes (see the text)",
+        "confidence": "unknown"
+      },
+      {
+        "text": "ND-350007-A1-EN \"Schematic Circuit Diagrams\" for 3207, 24 sheets (scan outside NDInsight; reading",
+        "source": "research notes (see the text)",
+        "confidence": "unknown"
+      },
+      {
+        "text": "NDInsight SINTRAN\\Devices\\SCSI\\nd-scsi-3201.md, SCSI-controller.md, SCSI-STORAGE-UNDER-SINTRAN.md:",
+        "source": "research notes (see the text)",
+        "confidence": "unknown"
+      },
+      {
+        "text": "ND-12.048 \"SCSI Reference Guide\": cited by RetroCore, not found.",
+        "source": "research notes (see the text)",
+        "confidence": "unknown"
       }
-    },
-    {
-      "file": "3207-scsi-floppy-files/sources/3207-p-07.png",
-      "title": "3207 sheet 7 of 24",
-      "note": "Margin path BLOCKLEV/FLOPPY/F_ND_INT 2. Scan by Jonny Oddene for Sintran Data (2024); stored here with the owner's agreement (2026-11-28).",
-      "original": {
-        "file": "ND-350007-A1-EN Schematic Circuit Diagrams.pdf",
-        "pdfPage": 7,
-        "dpi": 300
+    ],
+    "conflicts": [
+      {
+        "what": "address 144300-144377",
+        "sides": [
+          {
+            "text": "address PROVEN; ident CONFLICT; service manual l.5808-5819 (address, logical device 2202); RetroCore header l.66-76; nd100x create l.1008-1100; SINTRAN ITE11 \"8SCS1; 140440;SCSI1 % SCSI HOST ADAPTER 1 (s3vs-4.symb l.76818); SINTRAN USIOX/144300;144677 % SCSI DEVICE NUMBERS (PH-P2-RESTART.NPL l.1196, s3vs-4 l.19217); HDEV 144300 (s3vs-4 l.3765)",
+            "source": "service manual l.5808-5819 (address, logical device 2202); RetroCore header l.66-76; nd100x create l.1008-1100; SINTRAN ITE11 \"8SCS1; 140440;SCSI1 % SCSI HOST ADAPTER 1 (s3vs-4.symb l.76818); SINTRAN USIOX/144300;144677 % SCSI DEVICE NUMBERS (PH-P2-RESTART.NPL l.1196, s3vs-4 l.19217); HDEV 144300 (s3vs-4 l.3765)",
+            "confidence": "unknown"
+          }
+        ]
+      },
+      {
+        "what": "register 0 RLMAR",
+        "sides": [
+          {
+            "text": "MATCHES-SINTRAN (bit split CONFLICT); RetroCore: l.422; nd100x .h: l.76; SINTRAN IP-P2-SCSI-DRIV.NPL: l.25 \"BITS 14-0\"; l.679 \"FORCE LAST BYTE TO MEMORY\"; l.685",
+            "source": "RetroCore: l.422; nd100x .h: l.76; SINTRAN IP-P2-SCSI-DRIV.NPL: l.25 \"BITS 14-0\"; l.679 \"FORCE LAST BYTE TO MEMORY\"; l.685",
+            "confidence": "unknown"
+          }
+        ]
+      },
+      {
+        "what": "register 6 RHMAR",
+        "sides": [
+          {
+            "text": "MATCHES-SINTRAN (bit split CONFLICT); RetroCore: l.454; nd100x .h: l.82; SINTRAN IP-P2-SCSI-DRIV.NPL: l.35 \"BITS 23-15\"; l.687",
+            "source": "RetroCore: l.454; nd100x .h: l.82; SINTRAN IP-P2-SCSI-DRIV.NPL: l.35 \"BITS 23-15\"; l.687",
+            "confidence": "unknown"
+          }
+        ]
       }
-    },
-    {
-      "file": "3207-scsi-floppy-files/sources/3207-p-08.png",
-      "title": "3207 sheet 8 of 24",
-      "note": "Margin path BLOCKLEV/FLOPPY/F_ND_INT 3. Scan by Jonny Oddene for Sintran Data (2024); stored here with the owner's agreement (2026-11-28).",
-      "original": {
-        "file": "ND-350007-A1-EN Schematic Circuit Diagrams.pdf",
-        "pdfPage": 8,
-        "dpi": 300
-      }
-    },
-    {
-      "file": "3207-scsi-floppy-files/sources/3207-p-09.png",
-      "title": "3207 sheet 9 of 24",
-      "note": "Margin path BLOCKLEV/FLOPPY/F_ND_INT 4. Scan by Jonny Oddene for Sintran Data (2024); stored here with the owner's agreement (2026-11-28).",
-      "original": {
-        "file": "ND-350007-A1-EN Schematic Circuit Diagrams.pdf",
-        "pdfPage": 9,
-        "dpi": 300
-      }
-    },
-    {
-      "file": "3207-scsi-floppy-files/sources/3207-p-10.png",
-      "title": "3207 sheet 10 of 24",
-      "note": "Margin path BLOCKLEV/FLOPPY/LO_FLOPPY 1. Scan by Jonny Oddene for Sintran Data (2024); stored here with the owner's agreement (2026-11-28).",
-      "original": {
-        "file": "ND-350007-A1-EN Schematic Circuit Diagrams.pdf",
-        "pdfPage": 10,
-        "dpi": 300
-      }
-    },
-    {
-      "file": "3207-scsi-floppy-files/sources/3207-p-11.png",
-      "title": "3207 sheet 11 of 24",
-      "note": "Margin path BLOCKLEV/FLOPPY/LO_FLOPPY 2. Scan by Jonny Oddene for Sintran Data (2024); stored here with the owner's agreement (2026-11-28).",
-      "original": {
-        "file": "ND-350007-A1-EN Schematic Circuit Diagrams.pdf",
-        "pdfPage": 11,
-        "dpi": 300
-      }
-    },
-    {
-      "file": "3207-scsi-floppy-files/sources/3207-p-12.png",
-      "title": "3207 sheet 12 of 24",
-      "note": "Margin path BLOCKLEV/FLOPPY/Z80_COMP 1. Scan by Jonny Oddene for Sintran Data (2024); stored here with the owner's agreement (2026-11-28).",
-      "original": {
-        "file": "ND-350007-A1-EN Schematic Circuit Diagrams.pdf",
-        "pdfPage": 12,
-        "dpi": 300
-      }
-    },
-    {
-      "file": "3207-scsi-floppy-files/sources/3207-p-13.png",
-      "title": "3207 sheet 13 of 24",
-      "note": "Margin path BLOCKLEV/FLOPPY/Z80_COMP 2. Scan by Jonny Oddene for Sintran Data (2024); stored here with the owner's agreement (2026-11-28).",
-      "original": {
-        "file": "ND-350007-A1-EN Schematic Circuit Diagrams.pdf",
-        "pdfPage": 13,
-        "dpi": 300
-      }
-    },
-    {
-      "file": "3207-scsi-floppy-files/sources/3207-p-14.png",
-      "title": "3207 sheet 14 of 24",
-      "note": "Margin path BLOCKLEV/FLOPPY/Z80_COMP 3. Scan by Jonny Oddene for Sintran Data (2024); stored here with the owner's agreement (2026-11-28).",
-      "original": {
-        "file": "ND-350007-A1-EN Schematic Circuit Diagrams.pdf",
-        "pdfPage": 14,
-        "dpi": 300
-      }
-    },
-    {
-      "file": "3207-scsi-floppy-files/sources/3207-p-15.png",
-      "title": "3207 sheet 15 of 24",
-      "note": "Margin path BLOCKLEV/SCSI 1. Scan by Jonny Oddene for Sintran Data (2024); stored here with the owner's agreement (2026-11-28).",
-      "original": {
-        "file": "ND-350007-A1-EN Schematic Circuit Diagrams.pdf",
-        "pdfPage": 15,
-        "dpi": 300
-      }
-    },
-    {
-      "file": "3207-scsi-floppy-files/sources/3207-p-16.png",
-      "title": "3207 sheet 16 of 24",
-      "note": "Margin path BLOCKLEV/SCSI/DIFF_SCSI 1. Scan by Jonny Oddene for Sintran Data (2024); stored here with the owner's agreement (2026-11-28).",
-      "original": {
-        "file": "ND-350007-A1-EN Schematic Circuit Diagrams.pdf",
-        "pdfPage": 16,
-        "dpi": 300
-      }
-    },
-    {
-      "file": "3207-scsi-floppy-files/sources/3207-p-17.png",
-      "title": "3207 sheet 17 of 24",
-      "note": "Margin path BLOCKLEV/SCSI/DIFF_SCSI 2. Scan by Jonny Oddene for Sintran Data (2024); stored here with the owner's agreement (2026-11-28).",
-      "original": {
-        "file": "ND-350007-A1-EN Schematic Circuit Diagrams.pdf",
-        "pdfPage": 17,
-        "dpi": 300
-      }
-    },
-    {
-      "file": "3207-scsi-floppy-files/sources/3207-p-18.png",
-      "title": "3207 sheet 18 of 24",
-      "note": "Margin path BLOCKLEV/SCSI/SING_DIFF_SW 1. Scan by Jonny Oddene for Sintran Data (2024); stored here with the owner's agreement (2026-11-28).",
-      "original": {
-        "file": "ND-350007-A1-EN Schematic Circuit Diagrams.pdf",
-        "pdfPage": 18,
-        "dpi": 300
-      }
-    },
-    {
-      "file": "3207-scsi-floppy-files/sources/3207-p-19.png",
-      "title": "3207 sheet 19 of 24",
-      "note": "Margin path BLOCKLEV/SCSI/S_INTERF 1. Scan by Jonny Oddene for Sintran Data (2024); stored here with the owner's agreement (2026-11-28).",
-      "original": {
-        "file": "ND-350007-A1-EN Schematic Circuit Diagrams.pdf",
-        "pdfPage": 19,
-        "dpi": 300
-      }
-    },
-    {
-      "file": "3207-scsi-floppy-files/sources/3207-p-20.png",
-      "title": "3207 sheet 20 of 24",
-      "note": "Margin path BLOCKLEV/SCSI/S_ND_INT 1. Scan by Jonny Oddene for Sintran Data (2024); stored here with the owner's agreement (2026-11-28).",
-      "original": {
-        "file": "ND-350007-A1-EN Schematic Circuit Diagrams.pdf",
-        "pdfPage": 20,
-        "dpi": 300
-      }
-    },
-    {
-      "file": "3207-scsi-floppy-files/sources/3207-p-21.png",
-      "title": "3207 sheet 21 of 24",
-      "note": "Margin path BLOCKLEV/SCSI/S_ND_INT 2. Scan by Jonny Oddene for Sintran Data (2024); stored here with the owner's agreement (2026-11-28).",
-      "original": {
-        "file": "ND-350007-A1-EN Schematic Circuit Diagrams.pdf",
-        "pdfPage": 21,
-        "dpi": 300
-      }
-    },
-    {
-      "file": "3207-scsi-floppy-files/sources/3207-p-22.png",
-      "title": "3207 sheet 22 of 24",
-      "note": "Margin path BLOCKLEV/SCSI/S_ND_INT 3. Scan by Jonny Oddene for Sintran Data (2024); stored here with the owner's agreement (2026-11-28).",
-      "original": {
-        "file": "ND-350007-A1-EN Schematic Circuit Diagrams.pdf",
-        "pdfPage": 22,
-        "dpi": 300
-      }
-    },
-    {
-      "file": "3207-scsi-floppy-files/sources/3207-p-23.png",
-      "title": "3207 sheet 23 of 24",
-      "note": "Margin path BLOCKLEV/SCSI/S_ND_INT 4. Scan by Jonny Oddene for Sintran Data (2024); stored here with the owner's agreement (2026-11-28).",
-      "original": {
-        "file": "ND-350007-A1-EN Schematic Circuit Diagrams.pdf",
-        "pdfPage": 23,
-        "dpi": 300
-      }
-    },
-    {
-      "file": "3207-scsi-floppy-files/sources/3207-p-24.png",
-      "title": "3207 sheet 24 of 24",
-      "note": "Margin path BLOCKLEV/SCSI/S_ND_INT 5. Scan by Jonny Oddene for Sintran Data (2024); stored here with the owner's agreement (2026-11-28).",
-      "original": {
-        "file": "ND-350007-A1-EN Schematic Circuit Diagrams.pdf",
-        "pdfPage": 24,
-        "dpi": 300
-      }
-    }
-  ]
+    ],
+    "note": "Some research sections cover several cards; their rows are copied into each card's file. Read the row's own note to see which card it is for."
+  }
 }

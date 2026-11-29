@@ -22,8 +22,11 @@ namespace RetroSchematic.Cli
             "retroschematic check <sheet.rsc>                          check a netlist file\n" +
             "retroschematic stats <sheet.rsc>                          measure the drawing: wire length, pieces and crossings\n" +
             "retroschematic pack <sheet.rsc> <sheet.rsx>                save as one zipped file with every source page and photo inside\n" +
-            "retroschematic import-board <sheet> <pcb.json> [number]     fill the board info from the ND PCB catalogue (part or card number;\n" +
-            "    default the sheet's own) and save the sheet; the photos are copied in\n" +
+            "retroschematic import-board <sheet> <pcb.json> [number] [--links] fill the board info from the ND PCB catalogue (part or card number;\n" +
+            "    default the sheet's own) and save the sheet; the photos are copied in;\n" +
+            "    --links: the photos are written as web links in the card section instead (a card without our drawing)\n" +
+            "retroschematic card <sheet> <facts.json>                 write the card library facts (a JSON object with card and io\n" +
+            "    sections, docs/CARD-LIBRARY.md) into the sheet and save it\n" +
             "retroschematic render <sheet.rsc> <out.svg> [nd|modern] [--theme <name>] [--no-buses] [--names slash|tilde|subscript]\n" +
             "    [--page <id>|all] [--split] [--as-original]\n" +
             "    draw it as SVG (default: nd symbols, the Light theme, buses drawn, /NAME for active low; a card with\n" +
@@ -142,6 +145,23 @@ namespace RetroSchematic.Cli
                         return 0;
                     }
 
+                    case "card":
+                    {
+                        if (args.Length < 3)
+                        {
+                            Console.Error.Write(Help);
+                            return 2;
+                        }
+                        // the card library facts (docs/CARD-LIBRARY.md) from a JSON file with a
+                        // card and an io section, written into the sheet and saved
+                        CardFactsFile facts = NetlistReader.FromJson<CardFactsFile>(File.ReadAllText(args[2]));
+                        SheetEditor cardEditor = new(netlist, null) { Files = SheetAttachments.Load(args[1]), ReadOnly = false };
+                        Console.WriteLine(cardEditor.SetCardFacts(facts));
+                        cardEditor.Save(args[1]);
+                        Console.WriteLine($"Wrote {args[1]}");
+                        return 0;
+                    }
+
                     case "pack":
                     {
                         if (args.Length < 3)
@@ -167,7 +187,16 @@ namespace RetroSchematic.Cli
                         // the same import as File > Import board info from the ND PCB
                         // catalogue... in the window, saved back into the same sheet file
                         PcbCatalogue catalogue = PcbCatalogue.Load(args[2]);
-                        string key = args.Length > 3 ? args[3] : netlist.Board?.PartNumber ?? netlist.Board?.Number ?? "";
+                        bool linkOnly = false;
+                        string? given = null;
+                        for (int a = 3; a < args.Length; a++)
+                        {
+                            if (args[a] == "--links")
+                                linkOnly = true;
+                            else
+                                given = args[a];
+                        }
+                        string key = given ?? netlist.Board?.PartNumber ?? netlist.Board?.Number ?? "";
                         System.Collections.Generic.List<CatalogueEntry> found = catalogue.Find(key);
                         if (found.Count != 1)
                         {
@@ -175,7 +204,7 @@ namespace RetroSchematic.Cli
                             return 1;
                         }
                         SheetEditor importer = new(netlist, null) { Files = SheetAttachments.Load(args[1]), ReadOnly = false };
-                        Console.Write(importer.ImportFromCatalogue(found[0], args[1]));
+                        Console.Write(importer.ImportFromCatalogue(found[0], args[1], !linkOnly));
                         importer.Save(args[1]);
                         Console.WriteLine($"Wrote {args[1]}");
                         return 0;

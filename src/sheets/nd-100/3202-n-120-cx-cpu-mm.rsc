@@ -1,0 +1,538 @@
+{
+  "format": "nd-netlist",
+  "formatVersion": 1,
+  "file": {
+    "revision": 2,
+    "modified": "2026-11-29T19:05:17Z"
+  },
+  "sheet": {
+    "id": "3202",
+    "title": "N-120 CX CPU & MM",
+    "machine": "ND-100",
+    "bus": "nd-100",
+    "company": "Norsk Data A.S.",
+    "source": {
+      "document": "no original schematic in the repository; facts from the ND manuals, SINTRAN and the emulators named in the io section"
+    },
+    "note": "Card file: facts only, no drawing of ours yet (docs/CARD-LIBRARY.md)."
+  },
+  "parts": [],
+  "gates": [],
+  "nets": [],
+  "board": {
+    "number": "3202",
+    "partNumber": "350002",
+    "title": "N-120 CX CPU & MM 32 Bit 6 MB",
+    "ndSystem": "ND-100",
+    "group": "1E",
+    "description": "ND-120 CX CPU with 32 bit floating point and 6MB on board memory. One of the PCBs (version D) have its THM91070 RAM modules in sockets, but also a very lousy executed ECO. Using 6 pieces of the 9 bits DRAM modules, 1048576 x 9 bits x 6 pieces (total 6.75 MB). Using 10 pieces of the SRAM modules for internal memory, 2048 x 8 bits x 10 pieces (total 20 KB). Using 32 pieces of SRAM chips for the cache, 4096 x 4 bits x 32 pieces (total 64 KB). Using an onboard RTC (Real Time Clock) with battery backup.",
+    "printVersion": "D",
+    "ecoVersion": "P",
+    "printVersions": [
+      {
+        "print": "C",
+        "eco": "P"
+      },
+      {
+        "print": "D",
+        "eco": "P"
+      }
+    ],
+    "specifications": {
+      "size": {
+        "widthMm": 367,
+        "heightMm": 280
+      },
+      "layers": 10
+    },
+    "releaseDate": "05. Mar. 1990",
+    "leds": [
+      {
+        "id": "LED3",
+        "color": "green",
+        "text": "LED3 (green) - Selftest passed"
+      },
+      {
+        "id": "LED2",
+        "color": "red",
+        "text": "LED2 (red) - Selftest failed"
+      },
+      {
+        "id": "LED1",
+        "color": "red",
+        "text": "LED1 (red) - Cache disabled"
+      },
+      {
+        "id": "LED6",
+        "color": "green",
+        "text": "LED6 (green) - CPU grant"
+      },
+      {
+        "id": "LED7",
+        "color": "yellow",
+        "text": "LED7 (yellow) - Bus grant"
+      },
+      {
+        "id": "LED4",
+        "color": "red",
+        "text": "LED4 (red) - Parity error detected"
+      },
+      {
+        "id": "LED5",
+        "color": "red",
+        "text": "LED5 (red) - Parity error disabled"
+      },
+      {
+        "text": "Memory upper limit display"
+      }
+    ],
+    "straps": [
+      {
+        "id": "STR1, STR16",
+        "text": "STR1, STR16-18 (H29) - Internal data bus to B connector"
+      },
+      {
+        "id": "STR5",
+        "text": "STR5-9 (A30) - ECO level"
+      },
+      {
+        "id": "STR13",
+        "text": "STR13-15 (G26) -"
+      },
+      {
+        "id": "STR19 (F10)",
+        "text": "STR19 (F10) -"
+      },
+      {
+        "id": "STR20 (B30)",
+        "text": "STR20 (B30) - Chargeable clock battery installed"
+      }
+    ],
+    "switches": [
+      {
+        "id": "SW3",
+        "text": "SW3 - Master clear"
+      },
+      {
+        "id": "TH1",
+        "text": "TH1 - ALD selector"
+      },
+      {
+        "id": "TH2",
+        "text": "TH2 - Console baudrate selector"
+      },
+      {
+        "id": "SW1",
+        "text": "SW1 - Cache disable switch"
+      },
+      {
+        "id": "SW2",
+        "text": "SW2 - Local memory disable switch"
+      },
+      {
+        "id": "SW4",
+        "text": "SW4 - Parity error detection disable switch"
+      }
+    ],
+    "connectors": [
+      {
+        "id": "G27",
+        "text": "(G27) TP1-6 - Test pins"
+      },
+      {
+        "id": "A33",
+        "text": "(A33) TP7 - Test pin"
+      },
+      {
+        "id": "A",
+        "text": "(A) Console and panel"
+      },
+      {
+        "id": "B",
+        "text": "(B) Trace bus"
+      },
+      {
+        "id": "C",
+        "text": "(C) Standard ND-100 system bus"
+      }
+    ],
+    "chipset": [
+      {
+        "name": "44100A"
+      },
+      {
+        "name": "44302B"
+      },
+      {
+        "name": "44303B"
+      },
+      {
+        "name": "44304F"
+      },
+      {
+        "name": "44305D"
+      },
+      {
+        "name": "44306A"
+      },
+      {
+        "name": "44307C"
+      },
+      {
+        "name": "44310D"
+      },
+      {
+        "name": "44401B"
+      },
+      {
+        "name": "44402D"
+      },
+      {
+        "name": "44403D"
+      },
+      {
+        "name": "44404D"
+      },
+      {
+        "name": "44407A"
+      },
+      {
+        "name": "44465B"
+      },
+      {
+        "name": "44466B"
+      },
+      {
+        "name": "44511A"
+      },
+      {
+        "name": "44601B"
+      },
+      {
+        "name": "44608A"
+      },
+      {
+        "name": "44801A"
+      },
+      {
+        "name": "44803A"
+      },
+      {
+        "name": "44902B"
+      },
+      {
+        "name": "44904B"
+      },
+      {
+        "name": "45001C"
+      },
+      {
+        "name": "45008B"
+      },
+      {
+        "name": "45009B"
+      },
+      {
+        "name": "45132L"
+      },
+      {
+        "name": "45133L"
+      },
+      {
+        "name": "DEL CGA",
+        "description": "the main CPU, Delilah customer gate array"
+      },
+      {
+        "name": "ND-DGA"
+      },
+      {
+        "name": "THM91020",
+        "description": "DRAM x 6 pieces",
+        "url": "http://sintran.com/library/libother/extern/THM91020.pdf"
+      },
+      {
+        "name": "THM91070",
+        "description": "DRAM x 6 pieces",
+        "url": "http://sintran.com/library/libother/extern/THM91070.pdf"
+      },
+      {
+        "name": "SCN2661",
+        "description": "EPCI",
+        "url": "http://sintran.com/library/libother/extern/SCN2661.pdf"
+      },
+      {
+        "name": "HM65768",
+        "description": "SRAM x 32 pieces",
+        "url": "http://sintran.com/library/libother/extern/IMS1423.pdf"
+      },
+      {
+        "name": "IDT6168",
+        "description": "SRAM x 32 pieces",
+        "url": "http://sintran.com/library/libother/extern/IDT6168.pdf"
+      },
+      {
+        "name": "IMS1423",
+        "description": "SRAM x 32 pieces",
+        "url": "http://sintran.com/library/libother/extern/IMS1423.pdf"
+      },
+      {
+        "name": "MM58274",
+        "description": "RTC",
+        "url": "http://sintran.com/library/libother/extern/MM58274.pdf"
+      },
+      {
+        "name": "TMM2018",
+        "description": "SRAM x 10 pieces",
+        "url": "http://sintran.com/library/libother/extern/TMM2018.pdf"
+      }
+    ],
+    "sourceUrl": "http://norsk-data.com/hardware/nd-100/nd-350002.html",
+    "factSources": {
+      "number": {
+        "kind": "catalogue",
+        "document": "ND PCB catalogue (pcb.json, scraped from norsk-data.com)",
+        "place": "http://norsk-data.com/hardware/nd-100/nd-350002.html",
+        "confidence": "read"
+      },
+      "partNumber": {
+        "kind": "catalogue",
+        "document": "ND PCB catalogue (pcb.json, scraped from norsk-data.com)",
+        "place": "http://norsk-data.com/hardware/nd-100/nd-350002.html",
+        "confidence": "read"
+      },
+      "title": {
+        "kind": "catalogue",
+        "document": "ND PCB catalogue (pcb.json, scraped from norsk-data.com)",
+        "place": "http://norsk-data.com/hardware/nd-100/nd-350002.html",
+        "confidence": "read"
+      },
+      "ndSystem": {
+        "kind": "catalogue",
+        "document": "ND PCB catalogue (pcb.json, scraped from norsk-data.com)",
+        "place": "http://norsk-data.com/hardware/nd-100/nd-350002.html",
+        "confidence": "read"
+      },
+      "group": {
+        "kind": "catalogue",
+        "document": "ND PCB catalogue (pcb.json, scraped from norsk-data.com)",
+        "place": "http://norsk-data.com/hardware/nd-100/nd-350002.html",
+        "confidence": "read"
+      },
+      "description": {
+        "kind": "catalogue",
+        "document": "ND PCB catalogue (pcb.json, scraped from norsk-data.com)",
+        "place": "http://norsk-data.com/hardware/nd-100/nd-350002.html",
+        "confidence": "read"
+      },
+      "printVersion": {
+        "kind": "catalogue",
+        "document": "ND PCB catalogue (pcb.json, scraped from norsk-data.com)",
+        "place": "http://norsk-data.com/hardware/nd-100/nd-350002.html",
+        "confidence": "read"
+      },
+      "ecoVersion": {
+        "kind": "catalogue",
+        "document": "ND PCB catalogue (pcb.json, scraped from norsk-data.com)",
+        "place": "http://norsk-data.com/hardware/nd-100/nd-350002.html",
+        "confidence": "read"
+      },
+      "releaseDate": {
+        "kind": "catalogue",
+        "document": "ND PCB catalogue (pcb.json, scraped from norsk-data.com)",
+        "place": "http://norsk-data.com/hardware/nd-100/nd-350002.html",
+        "confidence": "read"
+      },
+      "printVersions": {
+        "kind": "catalogue",
+        "document": "ND PCB catalogue (pcb.json, scraped from norsk-data.com)",
+        "place": "http://norsk-data.com/hardware/nd-100/nd-350002.html",
+        "confidence": "read"
+      },
+      "specifications": {
+        "kind": "catalogue",
+        "document": "ND PCB catalogue (pcb.json, scraped from norsk-data.com)",
+        "place": "http://norsk-data.com/hardware/nd-100/nd-350002.html",
+        "confidence": "read"
+      },
+      "leds": {
+        "kind": "catalogue",
+        "document": "ND PCB catalogue (pcb.json, scraped from norsk-data.com)",
+        "place": "http://norsk-data.com/hardware/nd-100/nd-350002.html",
+        "confidence": "read"
+      },
+      "straps": {
+        "kind": "catalogue",
+        "document": "ND PCB catalogue (pcb.json, scraped from norsk-data.com)",
+        "place": "http://norsk-data.com/hardware/nd-100/nd-350002.html",
+        "confidence": "read"
+      },
+      "switches": {
+        "kind": "catalogue",
+        "document": "ND PCB catalogue (pcb.json, scraped from norsk-data.com)",
+        "place": "http://norsk-data.com/hardware/nd-100/nd-350002.html",
+        "confidence": "read"
+      },
+      "connectors": {
+        "kind": "catalogue",
+        "document": "ND PCB catalogue (pcb.json, scraped from norsk-data.com)",
+        "place": "http://norsk-data.com/hardware/nd-100/nd-350002.html",
+        "confidence": "read"
+      },
+      "chipset": {
+        "kind": "catalogue",
+        "document": "ND PCB catalogue (pcb.json, scraped from norsk-data.com)",
+        "place": "http://norsk-data.com/hardware/nd-100/nd-350002.html",
+        "confidence": "read"
+      }
+    }
+  },
+  "card": {
+    "photoLinks": [
+      {
+        "url": "http://norsk-data.com/hardware/nd-100/nd-350002-C1.jpg",
+        "side": "component",
+        "version": "C",
+        "caption": "Component side, PCB version C",
+        "note": "the catalogue lists it; the picture is not in the local copy of the catalogue"
+      },
+      {
+        "url": "http://norsk-data.com/hardware/nd-100/nd-350002-C2.jpg",
+        "side": "solder",
+        "version": "C",
+        "caption": "Solder side, PCB version C",
+        "note": "the catalogue lists it; the picture is not in the local copy of the catalogue"
+      },
+      {
+        "url": "http://norsk-data.com/hardware/nd-100/nd-350002-D1.jpg",
+        "side": "component",
+        "version": "D",
+        "variant": "THM91020",
+        "caption": "Component side, PCB version D, THM91020"
+      },
+      {
+        "url": "http://norsk-data.com/hardware/nd-100/nd-350002-D2.jpg",
+        "side": "solder",
+        "version": "D",
+        "variant": "THM91020",
+        "caption": "Solder side, PCB version D, THM91020"
+      },
+      {
+        "url": "http://norsk-data.com/hardware/nd-100/nd-350002-D3.jpg",
+        "side": "component",
+        "version": "D",
+        "variant": "THM91070",
+        "caption": "Component side, PCB version D, THM91070"
+      },
+      {
+        "url": "http://norsk-data.com/hardware/nd-100/nd-350002-D4.jpg",
+        "side": "solder",
+        "version": "D",
+        "variant": "THM91070",
+        "caption": "Solder side, PCB version D, THM91070"
+      }
+    ],
+    "links": [
+      {
+        "url": "http://norsk-data.com/hardware/nd-100/nd-350002.html",
+        "what": "ND PCB catalogue page (norsk-data.com)"
+      },
+      {
+        "url": "http://norsk-data.com/",
+        "what": "norsk-data.com, the ND hardware pages"
+      }
+    ],
+    "note": "Card file made 2026-11-29 from the research on the ND-100 cards emulated in RetroCore and nd100x; no drawing of ours and no original schematic in the repository. The catalogue has 11 boards with card number 3202 (part numbers 350002, 350102, 350103, 350104, 350105, 350106, 350108, 350109, 350110, 350112, 350178); the board section is the first."
+  },
+  "io": {
+    "summary": "CPU cards - which ND-100 CPU card each emulator claims to be",
+    "registers": [
+      {
+        "offset": "unknown (IOX 100115)",
+        "iox": "100115",
+        "access": "write",
+        "name": "ECCR - error correction control register (physically on the memory cards)",
+        "source": "RetroCore: Instructions.SystemControlInstructions.cs:619-641 (UpdateMemoryIO, case 0x804D) -> Registers.MMS.cs:161-199; also reached by TRR ECCR (Registers.cs:478-479); nd100x: cpu_instr.c:810-829 (update_memory_io); manual: ND-06.015.02 5.8.1 (md 5270-5302) and 5.x \"TRR ECCR is converted to IOXT 100115\" (md 5842-5844); ND-06.016.01 md 1182-1186; device table md 10414",
+        "confidence": "proven",
+        "status": "PROVEN",
+        "note": "CPU-side registers that answer IOX addresses"
+      },
+      {
+        "offset": "unknown (IOX 100000-100777 except 100115 and 100400-100437)",
+        "iox": "100000-100777 except 100115 and 100400-100437",
+        "access": "unknown",
+        "name": "\"system control registers via the ND-100 bus\"",
+        "source": "RetroCore: logged, then passed to the bus (:621-640); nd100x: passed to the bus; manual: ND-06.015.02 md 5842",
+        "confidence": "proven",
+        "status": "PROVEN range; no other register modelled",
+        "note": "CPU-side registers that answer IOX addresses"
+      },
+      {
+        "offset": "unknown (IOX 0, 2, 5)",
+        "iox": "0, 2, 5",
+        "access": "read-write",
+        "name": "none - RetroCore REDIRECTS IOX 0 -> 300, 2 -> 302, 5 -> 305 (console terminal) for \"some TPA programs\"",
+        "source": "RetroCore: Instructions.SystemControlInstructions.cs:642-662, marked \"HACK\"; nd100x: not present (searched cpu_instr.c for the remap)",
+        "confidence": "emulator-only",
+        "status": "EMULATOR-ONLY. Side effect: on the ND-10 model IOX 5 can never reach NDBusMemoryParity (IOX 4-7) and IOX 2 can never reach the rack controller (1-3)",
+        "note": "CPU-side registers that answer IOX addresses"
+      }
+    ],
+    "facts": [
+      {
+        "text": "Research summary row: 3202 ND-120 CX CPU (tied by the CPU version code); IOX at the default setting no IOX of its own (ECCR at IOXT 100115, write only); ident -; level -; DMA -; RetroCore CpuND100; nd100x cpu",
+        "source": "the detailed tables below",
+        "confidence": "unknown"
+      },
+      {
+        "text": "emulator CPU model: ND-1, ND-4; nd100x: cpu_types.h:576-577, cpu_model.c:31-32; card it matches: not ND-100 cards",
+        "source": "the row itself names its sources",
+        "confidence": "unknown"
+      },
+      {
+        "text": "emulator CPU model: ND-10; RetroCore: CpuND100.cs:57 (adds NORD-50 regs, memory parity, rack controller - ND100Memory.cs:158-167); nd100x: cpu_types.h:578; card it matches: NORD-10 CPU; the catalogue's 3002 \"NORD 10/M CPU (N0100 CPU)\" is the only NORD-10 CPU row in the ND-100 list; how sure: title only, code names no card - EMULATOR-ONLY",
+        "source": "the row itself names its sources",
+        "confidence": "emulator-only"
+      },
+      {
+        "text": "emulator CPU model: ND-100, ND-100/CE; RetroCore: CpuND100.cs:58-59; nd100x: cpu_types.h:579-580; card it matches: no card number in code; 3033 is the CX card only; how sure: not tied",
+        "source": "the row itself names its sources",
+        "confidence": "unknown"
+      },
+      {
+        "text": "emulator CPU model: ND-100/CX; RetroCore: CpuND100.cs:60 - RetroCore machine DEFAULT (ND100Machine.cs:70); nd100x: cpu_types.h:581; card it matches: 3033 by title (\"N-100 CPU ... CX Version\"); how sure: title only, not in code",
+        "source": "the row itself names its sources",
+        "confidence": "unknown"
+      },
+      {
+        "text": "emulator CPU model: ND-110, ND-110/CE (nd100x only), ND-110/CX; RetroCore: CpuND100.cs:61-62; nd100x: cpu_types.h:582-584; nd100x DEFAULT ND-110/CX (cpu.c:188); card it matches: 3095 by title (\"N-110 CX/II CPU & MM\"); how sure: title only. Both codes say the ND-110 board's print number / straps are UNKNOWN (CpuND100.cs:402-405, 498-503, 521-522)",
+        "source": "the row itself names its sources",
+        "confidence": "unknown"
+      },
+      {
+        "text": "emulator CPU model: ND-110/PCX; nd100x: cpu_types.h:585, used cpu_instr.c:7533-7698; card it matches: 3401 (+3402 local bus) by title; how sure: title only",
+        "source": "the row itself names its sources",
+        "confidence": "unknown"
+      },
+      {
+        "text": "emulator CPU model: ND-120/CX; RetroCore: CpuND100.cs:63; nd100x: cpu_types.h:586; card it matches: 3202 - VERSN returns print number 5 = \"3202\", release D, ECO 20 (CpuND100.cs:526-531, 552-555; nd100x cpu_instr.c:6772-6787); how sure: the code cites the ND-120 DELILAH-L microcode listing line 129 \"BIT 15-13=101 => 3202\" and a 3202 Verilog file; I did not open those - EMULATOR-ONLY as far as this check goes",
+        "source": "the row itself names its sources",
+        "confidence": "emulator-only"
+      },
+      {
+        "text": "emulator CPU model: MMS; RetroCore: MMSType MMS1 / MMS2 (CpuND100.cs:72-84); default MMS2 (ND100Machine.cs:71); nd100x: mms 1 / 2 (machine_config.h MC_Runtime); card it matches: 3104 \"MMS and Cache II\" by title only; how sure: not tied",
+        "source": "the row itself names its sources",
+        "confidence": "unknown"
+      },
+      {
+        "text": "emulator CPU model: Trace adapter 3116; RetroCore: not found (searched card number and \"trace adapter\" in Emulated.HW\\ND, Emulated.Machines\\ND); nd100x: not found (searched src/); how sure: no emulation",
+        "source": "the row itself names its sources",
+        "confidence": "unknown"
+      },
+      {
+        "text": "CPU-side registers that answer IOX addresses: ECCR bits (write): 0 simulate error in bit 0; 1 simulate error in bit 15; 2 ANY - interrupt on every error (0 = only multiple-bit); 3 DIS - disable correction and parity interrupt (codes still generated on write); 4 simulate error in bit 6; 5-15 not assigned. ND-06.015.02 5.8.1, PROVEN. RetroCore Registers.MMS.cs:96-124; nd100x uses the same bit numbers (cpu_mms.c:1244-1347). Both say \"Test #5 in MEMORY D00 fails\" in the handler comment.",
+        "source": "research notes (see the text)",
+        "confidence": "proven"
+      }
+    ]
+  }
+}

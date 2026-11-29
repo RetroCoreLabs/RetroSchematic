@@ -33,17 +33,25 @@ namespace RetroSchematic.Desktop.Tests
             Assert.That(lib.Families, Does.Contain("NORD-10").And.Contain("ND-100"), lib.Status);
 
             lib.PickFamily("ND-100");
-            Assert.That(lib.Shown.Count, Is.EqualTo(1));
-            Assert.That(lib.Shown[0].Id, Is.EqualTo("3207"));
-            Assert.That(lib.Shown[0].Pages, Is.EqualTo(3));
+            // the card library of 2026-11-29: 31 ND-100 card files, sorted by sheet number
+            Assert.That(lib.Shown.Count, Is.EqualTo(31));
+            int at3207 = -1;
+            for (int i = 0; i < lib.Shown.Count; i++)
+            {
+                if (lib.Shown[i].Id == "3207")
+                    at3207 = i;
+            }
+            Assert.That(at3207, Is.GreaterThanOrEqualTo(0));
+            Assert.That(lib.Shown[at3207].Pages, Is.EqualTo(3));
+            Assert.That(lib.Shown[at3207].Facts.OurDrawing, Is.True);
 
             lib.PickFamily("NORD-10");
-            Assert.That(lib.Shown.Count, Is.EqualTo(1), "the NORD-10 cards in the library");
+            Assert.That(lib.Shown.Count, Is.EqualTo(166), "the NORD-10 cards in the library");
             for (int i = 0; i < lib.Shown.Count; i++)
-                Assert.That(lib.Shown[i].Id, Is.EqualTo("2A50"));
+                Assert.That(lib.Shown[i].Family, Is.EqualTo("NORD-10"));
 
             lib.PickFamily("ND-100");
-            lib.Pick(0);
+            lib.Pick(at3207);
             lib.OpenPicked();
             Assert.That(w.Session!.Editor.Root.Sheet.Id, Is.EqualTo("3207"));
             lib.Close();

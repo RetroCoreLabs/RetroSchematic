@@ -65,13 +65,17 @@ namespace RetroSchematic.Mcp
         /// <param name="key">
         /// A part number or card number, or empty for the sheet's own.
         /// </param>
+        /// <param name="links">
+        /// True to write the photos as web links instead of copying them.
+        /// </param>
         /// <returns>
         /// What was done.
         /// </returns>
-        [McpServerTool(Name = "import_board_from_catalogue"), Description("Fill the board facts from the ND PCB catalogue (pcb.json, scraped from norsk-data.com; read only) (edit mode; one undo step). The board is found by part number (322049) or card number (1050); empty key uses the sheet's own partNumber, else number. Every fact filled records the catalogue and the board's web page as its source. The component- and solder-side photos are copied into the sheet (a .rsc: beside its photos, else SHEETNAME-files/photos/; a .rsx holds them) with version, variant (old/new) and caption; a photo the sheet already has is kept. The catalogue's switch text is added as a further source on the switch block it names (its 'position E1' is our 1E).")]
+        [McpServerTool(Name = "import_board_from_catalogue"), Description("Fill the board facts from the ND PCB catalogue (pcb.json, scraped from norsk-data.com; read only) (edit mode; one undo step). The board is found by part number (322049) or card number (1050); empty key uses the sheet's own partNumber, else number. Every fact filled records the catalogue and the board's web page as its source. The component- and solder-side photos are copied into the sheet (a .rsc: beside its photos, else SHEETNAME-files/photos/; a .rsx holds them) with version, variant (old/new) and caption; a photo the sheet already has is kept. The catalogue's switch text is added as a further source on the switch block it names (its 'position E1' is our 1E). links=true: no photo is copied; each is written as a web link in card.photoLinks instead (a card without our drawing, docs/CARD-LIBRARY.md).")]
         public string ImportBoardFromCatalogue(
             [Description("Full path of pcb.json")] string catalogue,
-            [Description("Part number or card number; empty = the sheet's own")] string? key = null)
+            [Description("Part number or card number; empty = the sheet's own")] string? key = null,
+            [Description("true: link the photos instead of copying them")] bool links = false)
             => Run(e =>
             {
                 PcbCatalogue c;
@@ -96,7 +100,7 @@ namespace RetroSchematic.Mcp
                         sb.Append(i == 0 ? "" : ", ").Append(found[i].PartNumber).Append(" (").Append(found[i].Board.Title).Append(')');
                     throw new McpException("Card number " + k + " is used by " + found.Count.ToString(CultureInfo.InvariantCulture) + " boards: " + sb + ". Give the part number.");
                 }
-                return e.ImportFromCatalogue(found[0], _path);
+                return e.ImportFromCatalogue(found[0], _path, !links);
             });
 
         /// <summary>

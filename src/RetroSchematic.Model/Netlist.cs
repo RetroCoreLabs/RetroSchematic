@@ -259,6 +259,18 @@ namespace RetroSchematic.Model
         /// They never change what is connected. See <see cref="SymbolBox"/>.
         /// </summary>
         public List<SymbolBox>? SymbolBoxes { get; set; }
+
+        /// <summary>
+        /// The card library facts (original pages, photo links, web pages), or null. See
+        /// <see cref="CardSection"/> and docs/CARD-LIBRARY.md.
+        /// </summary>
+        public CardSection? Card { get; set; }
+
+        /// <summary>
+        /// The card's I/O description (IOX registers, bits, levels, ident, DMA), or null. See
+        /// <see cref="IoSection"/>.
+        /// </summary>
+        public IoSection? Io { get; set; }
     }
 
     /// <summary>
