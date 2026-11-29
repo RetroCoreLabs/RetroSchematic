@@ -289,7 +289,7 @@ namespace RetroSchematic.Mcp
         /// The file written, which parts came from the TTL library, and the notes, or why the
         /// export was refused.
         /// </returns>
-        [McpServerTool(Name = "export_logisim"), Description("Write the whole design as a Logisim-evolution 3.8 .circ file, as the command line's export --logisim and File > Export to Logisim do: parts the TTL library has (same pin count, output pins and unused pins as the chip file) are that part; every other part is an empty subcircuit named TYPE_no_model with the right pins and nothing inside. Signals are joined by tunnels; connector pins are Logisim pins. Every block is flattened. An OPEN connection refuses the export and every one is listed. Allowed read-only (writes only the file).")]
+        [McpServerTool(Name = "export_logisim"), Description("Write the whole design as a Logisim-evolution 3.8 .circ file, as the command line's export --logisim and File > Export to Logisim do: parts the TTL library has (same pin count, output pins and unused pins as the chip file) are that part; every other part is a subcircuit built from its chip file's behaviour (2-input gates, NOT gates, D flip-flops, controlled buffers, joined by tunnels), or, when it cannot be built (no behaviour, a one-shot, a memory, an analog condition, logic that reads its own output pin), an empty subcircuit named TYPE_no_model with the right pins, and the reason is listed. Signals are joined by tunnels; connector pins are Logisim pins. Every block is flattened. An OPEN connection refuses the export and every one is listed. Allowed read-only (writes only the file).")]
         public string ExportLogisim([Description("Full path of the .circ file to write")] string path)
         {
             SheetEditor e = Open();
@@ -309,12 +309,72 @@ namespace RetroSchematic.Mcp
             sb.Append("Wrote ").Append(path).Append(": ").Append(design.Parts.Count).Append(" parts, ").Append(design.Nets.Count).Append(" signals\n");
             for (int i = 0; i < result.Mapped.Count; i++)
                 sb.Append(result.Mapped[i]).Append('\n');
+            for (int i = 0; i < result.Built.Count; i++)
+                sb.Append("Built subcircuit: ").Append(result.Built[i]).Append('\n');
             for (int i = 0; i < result.Subcircuits.Count; i++)
                 sb.Append("Empty subcircuit: ").Append(result.Subcircuits[i]).Append('\n');
             for (int i = 0; i < result.Notes.Count; i++)
                 sb.Append(result.Notes[i]).Append('\n');
             for (int i = 0; i < design.Notes.Count; i++)
                 sb.Append(design.Notes[i]).Append('\n');
+            return sb.ToString();
+        }
+
+        /// <summary>
+        /// Writes the Verilog of the whole design, and with a simulator script a test bench.
+        /// </summary>
+        /// <param name="path">
+        /// The .v file.
+        /// </param>
+        /// <param name="script">
+        /// A simulator script (the sim_script steps), or empty for no test bench.
+        /// </param>
+        /// <returns>
+        /// The files written and what is not modelled, or why the export was refused.
+        /// </returns>
+        [McpServerTool(Name = "export_verilog"), Description("Write the whole design as Verilog, as the command line's export --verilog and File > Export to Verilog do: one module per chip type built from the chip files' behaviour (formulas, stored bits with clock, set, clear and at-once rules, output enables, timing entries), run exactly as the simulator runs it with 0, 1, x and z (for Icarus Verilog, iverilog -g2012); one top module per sheet with a wire per line, open-collector lines resolved as a wired AND with the pull-up, three-state outputs z when disabled. A chip with no model is a module with the right pins and x outputs, listed. With a script (the sim_script steps, switch steps first) a test bench is written beside it (NAME_tb.v) that drives the same pins at the same times and checks the same expected values. An OPEN connection refuses the export. Allowed read-only (writes only the files).")]
+        public string ExportVerilog([Description("Full path of the .v file to write")] string path, [Description("Simulator script for a test bench, or empty")] string script = "")
+        {
+            SheetEditor e = Open();
+            ExportDesign design = ExportDesign.Build(e.Root, e.Catalog);
+            if (!design.Ok)
+                return Refused(design);
+            StringBuilder sb = new();
+            VerilogResult result;
+            try
+            {
+                if (script.Length > 0)
+                {
+                    VerilogTestBenchResult bench = VerilogTestBench.Write(e.Root, e.Catalog, script);
+                    result = bench.Design;
+                    string tb = Path.Combine(Path.GetDirectoryName(Path.GetFullPath(path))!, Path.GetFileNameWithoutExtension(path) + "_tb.v");
+                    File.WriteAllText(path, result.Text);
+                    File.WriteAllText(tb, bench.Text);
+                    sb.Append("Wrote ").Append(path).Append(" and ").Append(tb).Append(": ").Append(bench.Checks).Append(" checks\n");
+                    for (int i = 0; i < bench.SimFailures.Count; i++)
+                        sb.Append("The simulator itself fails: ").Append(bench.SimFailures[i]).Append('\n');
+                }
+                else
+                {
+                    result = VerilogExport.Write(e.Root, e.Catalog);
+                    File.WriteAllText(path, result.Text);
+                    sb.Append("Wrote ").Append(path).Append(": top module ").Append(result.TopModule).Append('\n');
+                }
+            }
+            catch (ArgumentException ex)
+            {
+                throw new McpException(ex.Message, ex);
+            }
+            catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException)
+            {
+                throw new McpException("Could not write " + path + ": " + ex.Message, ex);
+            }
+            for (int i = 0; i < result.Stubs.Count; i++)
+                sb.Append("Not modelled: ").Append(result.Stubs[i]).Append('\n');
+            for (int i = 0; i < result.XLines.Count; i++)
+                sb.Append("Line held at x: ").Append(result.XLines[i]).Append('\n');
+            for (int i = 0; i < result.Warnings.Count; i++)
+                sb.Append("Warning: ").Append(result.Warnings[i]).Append('\n');
             return sb.ToString();
         }
 

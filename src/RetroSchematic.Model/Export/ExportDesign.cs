@@ -57,6 +57,9 @@ namespace RetroSchematic.Model
         /// </summary>
         public bool Ok => Open.Count == 0 && Problems.Count == 0;
 
+        // the chip catalogue the design was built with (the Logisim export builds subcircuits from it)
+        internal ChipCatalog? Catalog { get; private set; }
+
         /// <summary>
         /// The part with this reference, or null.
         /// </summary>
@@ -109,7 +112,7 @@ namespace RetroSchematic.Model
         public static ExportDesign Build(Netlist root, ChipCatalog? catalog)
         {
             Netlist flat = Hierarchy.Flatten(root);
-            ExportDesign d = new() { SheetId = root.Sheet.Id, Title = root.Sheet.Title };
+            ExportDesign d = new() { SheetId = root.Sheet.Id, Title = root.Sheet.Title, Catalog = catalog };
             Dictionary<string, ExportPart> byRef = new(StringComparer.Ordinal);
             for (int i = 0; i < flat.Parts.Count; i++)
             {

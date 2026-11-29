@@ -24,7 +24,8 @@ does the same through the server (`RetroSchematic.Mcp`). Written 2026-11-28.
 | `Render/SheetEditor.Readings.cs` (`ApplyReadings`) | a checked reading set written into the sheet as one undo step | MCP `import_readings`; CLI `readings sheet` |
 | `Model/SheetCheck.cs` | checks a whole sheet: the reader, chip pins against the catalogue, supply pins, missing chip files, gate pins on no signal | MCP `check_sheet`, `missing_chips`; CLI `check` |
 | `Render/SheetRender.cs` | draws a level as SVG in the card's page layout | MCP `export_svg`; CLI `render` |
-| `Model/Export/ExportDesign.cs`, `KiCadExport.cs`, `LogisimExport.cs` | the whole design flattened, with every part's pins from the chip catalogue; refused on an OPEN connection; written as a KiCad 9 netlist and schematic, or a Logisim-evolution .circ | File > Export to KiCad / Logisim, MCP `export_kicad`, `export_logisim`; CLI `export --kicad`, `export --logisim` |
+| `Model/Export/ExportDesign.cs`, `KiCadExport.cs`, `LogisimExport.cs`, `LogisimGates.cs` | the whole design flattened, with every part's pins from the chip catalogue; refused on an OPEN connection; written as a KiCad 9 netlist and schematic, or a Logisim-evolution .circ (parts outside the TTL library built from the chip files' behaviour) | File > Export to KiCad / Logisim, MCP `export_kicad`, `export_logisim`; CLI `export --kicad`, `export --logisim` |
+| `Model/Export/VerilogExport.cs`, `VerilogTestBench.cs` | Verilog of the whole design from the simulator's own lines and the chip files' behaviour (a module per chip type, run as the simulator runs it with 0, 1, x, z); a test bench from a simulator script | File > Export to Verilog, MCP `export_verilog` (`script` for the test bench); CLI `export --verilog OUT.v [script]` |
 | `Render/PageStats.cs` (`ReportBoth`) | measures both page layouts, a card without pages on a copy | MCP `page_stats`; CLI `pages` |
 | `Model/CardLibrary.cs` (`FolderBeside`) | the library folder beside the chip catalogue | Card library window, Bus use window, MCP `list_cards`, `list_families`, `bus_use` |
 | `Model/BusUse.cs` (`OfLibrary`) | the backplane signals of every card, the open sheet standing in for its file | Bus use window, MCP `bus_use`, `bus_use_report` |
@@ -58,6 +59,7 @@ same pins, and `ReadFrom` still says which file they come from.
 | File > Save as SVG | `export_svg` |
 | File > Export to KiCad | `export_kicad` |
 | File > Export to Logisim | `export_logisim` |
+| File > Export to Verilog | `export_verilog` (the window writes no test bench; the tool does with `script`) |
 | File > Export PNG | MISSING: the PNG is drawn by the window's own drawing engine, which the server does not have. `export_svg` gives the same drawing |
 | File > Open .rsc/.rsx files with RetroSchematic (and stop) | not a tool: a Windows setting for the desktop program |
 | Edit > Edit mode | `set_edit_mode` |
@@ -116,6 +118,7 @@ same pins, and `ReadFrom` still says which file they come from.
 | `render <sheet> <out.svg> ...` | `export_svg` (same `SheetRender`) |
 | `export <sheet> --kicad <out.net>` (new) | `export_kicad` (same `ExportDesign`, `KiCadExport`) |
 | `export <sheet> --logisim <out.circ>` (new) | `export_logisim` (same `LogisimExport`) |
+| `export <sheet> --verilog <out.v> [script]` (new) | `export_verilog` (same `VerilogExport`, `VerilogTestBench`) |
 | `to-pages <sheet> [out]` | `convert_to_pages`, then `save_sheet` |
 | `pages <sheet> [--limit n]` | `page_stats` (same `PageStats.ReportBoth`) |
 | `readings check <folder>` (new) | `check_readings` |

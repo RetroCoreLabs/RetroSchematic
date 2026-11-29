@@ -184,6 +184,7 @@ namespace RetroSchematic.Desktop
             ExportPngItem.IsEnabled = true;
             ExportKiCadItem.IsEnabled = true;
             ExportLogisimItem.IsEnabled = true;
+            ExportVerilogItem.IsEnabled = true;
             EditModeItem.IsEnabled = true;
             TbExportPng.IsEnabled = true;
             TbExportSvg.IsEnabled = true;
@@ -1064,7 +1065,37 @@ namespace RetroSchematic.Desktop
             {
                 LogisimResult result = LogisimExport.Write(design);
                 File.WriteAllText(path, result.Text);
-                StatusText.Text = "Exported " + path + ": " + result.Mapped.Count + " TTL library parts, " + result.Subcircuits.Count + " empty subcircuits";
+                StatusText.Text = "Exported " + path + ": " + result.Mapped.Count + " TTL library parts, " + result.Built.Count + " subcircuits built from chip files, " + result.Subcircuits.Count + " empty subcircuits";
+            }
+            catch (ExportException ex)
+            {
+                StatusText.Text = "Not exported (" + ex.Lines.Count + "): " + string.Join("; ", ex.Lines);
+            }
+            catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException)
+            {
+                StatusText.Text = "Could not export " + path + ": " + ex.Message;
+            }
+        }
+
+        private async void OnExportVerilog(object? sender, RoutedEventArgs e)
+        {
+            if (_session == null)
+                return;
+            IStorageFile? file = await StorageProvider.SaveFilePickerAsync(new FilePickerSaveOptions
+            {
+                Title = "Export to Verilog",
+                DefaultExtension = "v",
+                SuggestedFileName = _session.Netlist.Sheet.Id + ".v",
+            });
+            string? path = file?.TryGetLocalPath();
+            if (path == null)
+                return;
+            // the same export as the command line's export --verilog and the MCP tool export_verilog
+            try
+            {
+                VerilogResult result = VerilogExport.Write(_session.Editor.Root, _session.Editor.Catalog);
+                File.WriteAllText(path, result.Text);
+                StatusText.Text = "Exported " + path + ": " + result.Stubs.Count + " chip types or parts not fully modelled, " + result.Warnings.Count + " warnings";
             }
             catch (ExportException ex)
             {

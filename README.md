@@ -293,21 +293,34 @@ dotnet run --project RetroSchematic.Cli -- export sheets
 ord-10A50-sync-modem-buffer-1050.rsc --kicad 2A50.net
 dotnet run --project RetroSchematic.Cli -- export sheets
 ord-10A50-sync-modem-buffer-1050.rsc --logisim 2A50.circ
+dotnet run --project RetroSchematic.Cli -- export sheets\nord-10\2A50-sync-modem-buffer-1050.rsc --verilog 2A50.v
 dotnet run --project RetroSchematic.Desktop -- sheets\nord-10\2A50-sync-modem-buffer-1050.rsc
 ```
 
 Use `modern` instead of `nd` for modern gate symbols. `export --kicad` writes `2A50.net` and
-`2A50.kicad_sch` (KiCad 9); `export --logisim` writes a Logisim-evolution 3.8 file. Both
-refuse a sheet with an OPEN connection and list every one. The window has the same two
+`2A50.kicad_sch` (KiCad 9); `export --logisim` writes a Logisim-evolution 3.8 file;
+`export --verilog` writes Verilog, and with a simulator script after the file name also a test
+bench (`2A50_tb.v`) that drives the same pins at the same times and checks the same values.
+All three refuse a sheet with an OPEN connection and list every one. The window has the same
 exports in the File menu.
+
+The Verilog is made from the chip files' behaviour, the same data the simulator runs: one
+module per chip type, one top module per sheet. It runs as the simulator does, with four values
+(0, 1, x = not known, z = not driven), so run it with Icarus Verilog (`iverilog -g2012`);
+Verilator runs only 0 and 1 and is used to check the code (lint). Open-collector lines are a
+wired AND with the pull-up giving the 1; three-state outputs give z while disabled; a chip with
+no model is a module with the right pins and x on every output, and is listed. It is not yet a
+form for an FPGA (src/docs/BUGS.md B30).
 
 ## Current limitations
 
 - **Only one card is read so far.** A library of NORD-1, NORD-10 and ND-100 cards is planned.
-- **No simulator yet** - the run/step buttons and value colours exist, but nothing simulates.
-- **KiCad and Logisim exports are connection-only.** The KiCad netlist has no footprints
-  and the schematic has labels, not wires; in Logisim only parts its TTL library has work,
-  every other part is an empty subcircuit. No Verilog export yet.
+- **KiCad export is connection-only.** The KiCad netlist has no footprints and the schematic
+  has labels, not wires.
+- **Logisim:** parts outside its TTL library are built from the chip files with gates and
+  flip-flops; one-shots, memories, analog parts and chips whose logic reads their own output
+  pins stay empty subcircuits, named with the reason (src/docs/BUGS.md B31).
+- **Verilog** is for simulation, not yet for an FPGA (src/docs/BUGS.md B30).
 - **Busy sheets still have long wires** - a large card like 2A50 draws correctly but is
   crowded; connector boxes and chips can be moved by hand.
 

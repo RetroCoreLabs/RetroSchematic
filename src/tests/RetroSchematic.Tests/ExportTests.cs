@@ -128,6 +128,9 @@ namespace RetroSchematic.Tests
                 List<XElement> comps = new(circuits[i].Elements("comp"));
                 for (int k = 0; k < comps.Count; k++)
                 {
+                    // the subcircuit's own pins; a built one also holds gates and tunnels (B28)
+                    if (comps[k].Attribute("name")!.Value != "Pin")
+                        continue;
                     string label = Attr(comps[k], "label")!;
                     pinLabel[comps[k].Attribute("loc")!.Value] = label.Substring(label.LastIndexOf('(') + 1).TrimEnd(')');
                 }

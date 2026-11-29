@@ -143,10 +143,23 @@ namespace RetroSchematic.Model
                     string key = SubKey(p);
                     if (!subOf.TryGetValue(key, out SubCircuit? sub))
                     {
-                        sub = MakeSub(p, subNames);
+                        ChipInfo? info = p.PinsKnown ? design.Catalog?.Get(p.Type) : null;
+                        string buildWhy = "it has no chip file";
+                        List<XElement>? inside = info == null ? null : LogisimGates.Build(info, out buildWhy);
+                        sub = MakeSub(p, subNames, inside != null);
                         subOf[key] = sub;
                         subs.Add(sub.Element);
-                        result.Subcircuits.Add(sub.Name);
+                        if (inside != null)
+                        {
+                            for (int c = 0; c < inside.Count; c++)
+                                sub.Element.Add(inside[c]);
+                            result.Built.Add(sub.Name + ": " + p.Type + (buildWhy.Length > 0 ? " (" + buildWhy + ")" : ""));
+                        }
+                        else
+                        {
+                            result.Subcircuits.Add(sub.Name);
+                            result.Notes.Add(sub.Name + " is empty: " + buildWhy + ".");
+                        }
                     }
                     int lx = x, ly = y + 20;
                     main.Add(new XElement("comp", new XAttribute("loc", Loc(lx, ly)), new XAttribute("name", sub.Name), A("label", p.Ref)));
@@ -198,6 +211,9 @@ namespace RetroSchematic.Model
             XElement project = new("project", new XAttribute("source", "3.8.0"), new XAttribute("version", "1.0"),
                 new XElement("lib", new XAttribute("desc", "#Wiring"), new XAttribute("name", "0")),
                 new XElement("lib", new XAttribute("desc", "#TTL"), new XAttribute("name", "1")),
+                // gates and flip-flops inside the subcircuits built from the chip files (LogisimGates)
+                new XElement("lib", new XAttribute("desc", "#Gates"), new XAttribute("name", "2")),
+                new XElement("lib", new XAttribute("desc", "#Memory"), new XAttribute("name", "3")),
                 new XElement("main", new XAttribute("name", mainName)),
                 main);
             for (int i = 0; i < subs.Count; i++)
@@ -226,9 +242,9 @@ namespace RetroSchematic.Model
             return sb.ToString();
         }
 
-        private static SubCircuit MakeSub(ExportPart p, HashSet<string> names)
+        private static SubCircuit MakeSub(ExportPart p, HashSet<string> names, bool built)
         {
-            string name = NoModelName(p.Type);
+            string name = built ? CircuitName(p.Type) : NoModelName(p.Type);
             string tryName = name;
             for (int n = 2; !names.Add(tryName); n++)
                 tryName = name + "_" + n.ToString(CultureInfo.InvariantCulture);
@@ -259,6 +275,8 @@ namespace RetroSchematic.Model
             {
                 int py = 100 + (k * 20);
                 circuit.Add(new XElement("comp", new XAttribute("lib", "0"), new XAttribute("loc", Loc(100, py)), new XAttribute("name", "Pin"), A("label", left[k].Name + " (" + left[k].Number + ")")));
+                if (built)
+                    circuit.Add(PinTunnel(left[k], 100, py));
                 appear.Add(new XElement("circ-port", new XAttribute("dir", "in"), new XAttribute("pin", "100," + py.ToString(CultureInfo.InvariantCulture)), new XAttribute("x", "50"), new XAttribute("y", (70 + (k * 20)).ToString(CultureInfo.InvariantCulture))));
                 sub.Offsets.Add((left[k].Number, 0, 20 + (k * 20)));
             }
@@ -267,6 +285,8 @@ namespace RetroSchematic.Model
                 int py = 100 + (k * 20);
                 circuit.Add(new XElement("comp", new XAttribute("lib", "0"), new XAttribute("loc", Loc(400, py)), new XAttribute("name", "Pin"),
                     A("facing", "west"), A("output", "true"), A("label", right[k].Name + " (" + right[k].Number + ")")));
+                if (built)
+                    circuit.Add(PinTunnel(right[k], 400, py));
                 appear.Add(new XElement("circ-port", new XAttribute("dir", "out"), new XAttribute("pin", "400," + py.ToString(CultureInfo.InvariantCulture)), new XAttribute("x", "150"), new XAttribute("y", (70 + (k * 20)).ToString(CultureInfo.InvariantCulture))));
                 sub.Offsets.Add((right[k].Number, 100, 20 + (k * 20)));
             }
@@ -277,6 +297,11 @@ namespace RetroSchematic.Model
         /// <summary>
         /// A StringWriter that says UTF-8, so the XML declaration does too.
         /// </summary>
+        // the tunnel that joins a subcircuit pin to the gates built inside (LogisimGates)
+        private static XElement PinTunnel(ExportPin pin, int x, int y)
+            => new("comp", new XAttribute("lib", "0"), new XAttribute("loc", Loc(x, y)), new XAttribute("name", "Tunnel"),
+                A("label", LogisimGates.PinLabelOf(int.Parse(pin.Number, CultureInfo.InvariantCulture))));
+
         private sealed class Utf8Writer : System.IO.StringWriter
         {
             public Utf8Writer(StringBuilder sb)

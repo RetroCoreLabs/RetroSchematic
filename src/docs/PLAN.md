@@ -219,25 +219,21 @@ command-line tool and an MCP tool can do the same.
 
 ## 5. Verilog export
 
-- One module per chip type, built from the same formulas as item 2, so the simulator and the
-  Verilog cannot drift apart.
-- One top module per sheet: one instance per chip, one wire per signal, the card edge pins
-  (P., F.) as ports.
-- Open-collector lines become an AND of the outputs with the pull-up giving the 1, written out
-  explicitly.
-- Three-state bus lines become a multiplexer inside the FPGA.
-- 7474 becomes a clocked register; every clock from a gate output and every async set/reset is
-  listed as a warning.
-- A chip with no model (COM2601 until one is written) becomes a module with the right pins and
-  an empty body: a comment at the top says no model exists, its outputs are left undriven
-  (never tied to 0 or 1), and the export log lists it as a warning. The export still finishes.
-- An OPEN connection fails the export and is listed.
-- A test bench from the same input patterns the simulator runs.
-- Checking, in order: (1) build and run with Verilator under WSL and compare against the
-  tool's own simulation; (2) `verilator --lint-only` with all warnings, failing on double
-  drivers, undriven signals and timing loops; (3) synthesis with Yosys. A real FPGA board only
-  after that. Installed in WSL (checked 2026-11-23): Verilator 5.025, Yosys 0.9 (2019 - old;
-  stay with plain Verilog or update it), Icarus Verilog.
+Written: `Model/Export/VerilogExport.cs` and `VerilogTestBench.cs` (CLI `export --verilog`, MCP
+`export_verilog`, File > Export to Verilog); the 2A50 IOX write runs in Icarus with the
+simulator's values on every line, and both cards pass Verilator lint. Still open:
+
+- a form for an FPGA (BUGS.md B30): stored bits as plain clocked registers, three-state buses
+  as multiplexers, no x or z, no delays; then synthesis with Yosys (Yosys 0.9 in WSL is from
+  2019: stay with plain Verilog or update it), then a real FPGA board;
+- test benches for more scripts: every script of LogicSim2A50Tests (today two), and 3207 once it
+  has scripts.
+
+The checks marked `VerilogTools` (VerilogExportTests) need Icarus Verilog and Verilator in WSL
+(Ubuntu: `sudo apt install iverilog verilator`); they are skipped only when the tool is not
+there. Installed here (checked 2026-11-29): Verilator 5.025, Icarus Verilog 11.0, Yosys 0.9.
+The `LogisimTools` check (LogisimBuildTests) needs Logisim-evolution 3.8.0 at its installer's
+place and Java on the PATH.
 
 ## 6. Renderer
 

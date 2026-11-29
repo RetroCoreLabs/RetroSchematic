@@ -25,7 +25,13 @@ namespace RetroSchematic.Model
         public List<string> Mapped { get; } = new();
 
         /// <summary>
-        /// The names of the empty subcircuits (L_74153_no_model).
+        /// The subcircuits built from their chip files' behaviour (gates and flip-flops), one
+        /// line each ("L_74153: 74153").
+        /// </summary>
+        public List<string> Built { get; } = new();
+
+        /// <summary>
+        /// The names of the empty subcircuits (L_74153_no_model), for parts that cannot be built.
         /// </summary>
         public List<string> Subcircuits { get; } = new();
 

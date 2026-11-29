@@ -34,7 +34,11 @@ namespace RetroSchematic.Cli
             "retroschematic export <sheet> --kicad <out.net>            KiCad 9: the netlist (out.net) and a schematic beside it\n" +
             "    (out.kicad_sch); every block flattened; an OPEN connection stops it and is listed\n" +
             "retroschematic export <sheet> --logisim <out.circ>         Logisim-evolution 3.8: TTL parts from its TTL library, every\n" +
-            "    other part an empty subcircuit named as such; an OPEN connection stops it and is listed\n" +
+            "    other part a subcircuit built from its chip file (gates, flip-flops), or empty and named with\n" +
+            "    the reason when it cannot be built; an OPEN connection stops it and is listed\n" +
+            "retroschematic export <sheet> --verilog <out.v> [script]   Verilog: a module per chip type from the chip files' behaviour,\n" +
+            "    run as the simulator runs it (0, 1, x, z); with a simulator script also out_tb.v, a test bench\n" +
+            "    with the script's pin changes, times and checks (iverilog -g2012 out.v out_tb.v)\n" +
             "retroschematic readings check <folder>                    check a card's reading files (pNN.txt; docs/3207-readings/README.md)\n" +
             "retroschematic readings sheet <folder> <sheet>            check them and write every read block into the sheet (saved,\n" +
             "    file stamp raised); the same as tools/card-readings.py check / sheet\n";
@@ -324,6 +328,8 @@ namespace RetroSchematic.Cli
         /// </returns>
         private static int Export(string[] args, Netlist netlist)
         {
+            if (args.Length >= 4 && args[2] == "--verilog")
+                return ExportVerilog(args, netlist);
             if (args.Length != 4 || (args[2] != "--kicad" && args[2] != "--logisim"))
             {
                 Console.Error.Write(Help);
@@ -344,7 +350,7 @@ namespace RetroSchematic.Cli
                 {
                     LogisimResult result = LogisimExport.Write(design);
                     File.WriteAllText(args[3], result.Text);
-                    Console.WriteLine($"Wrote {args[3]}: {design.Parts.Count} parts ({result.Mapped.Count} from the TTL library), {design.Nets.Count} signals");
+                    Console.WriteLine($"Wrote {args[3]}: {design.Parts.Count} parts ({result.Mapped.Count} from the TTL library, {result.Built.Count} subcircuits built from chip files), {design.Nets.Count} signals");
                     for (int i = 0; i < result.Notes.Count; i++)
                         Console.WriteLine(result.Notes[i]);
                 }
@@ -357,6 +363,68 @@ namespace RetroSchematic.Cli
             for (int i = 0; i < design.Notes.Count; i++)
                 Console.WriteLine(design.Notes[i]);
             return 0;
+        }
+
+        /// <summary>
+        /// export SHEET --verilog OUT.v [SCRIPT]: the Verilog of the sheet, and with a simulator
+        /// script a test bench beside it (OUT_tb.v); the same as the MCP tool export_verilog.
+        /// </summary>
+        /// <param name="args">
+        /// The command line.
+        /// </param>
+        /// <param name="netlist">
+        /// The sheet.
+        /// </param>
+        /// <returns>
+        /// 0 when written, 1 when refused, 2 for a wrong command line.
+        /// </returns>
+        private static int ExportVerilog(string[] args, Netlist netlist)
+        {
+            if (args.Length > 5)
+            {
+                Console.Error.Write(Help);
+                return 2;
+            }
+            string? cat = ChipCatalog.FindForSheet(args[1]);
+            ChipCatalog? catalog = cat == null ? null : new ChipCatalog(cat);
+            try
+            {
+                VerilogResult design;
+                if (args.Length == 5)
+                {
+                    VerilogTestBenchResult bench = VerilogTestBench.Write(netlist, catalog, File.ReadAllText(args[4]));
+                    design = bench.Design;
+                    string tb = Path.Combine(Path.GetDirectoryName(Path.GetFullPath(args[3]))!, Path.GetFileNameWithoutExtension(args[3]) + "_tb.v");
+                    File.WriteAllText(args[3], design.Text);
+                    File.WriteAllText(tb, bench.Text);
+                    Console.WriteLine($"Wrote {args[3]} and {tb}: {bench.Checks} checks");
+                    for (int i = 0; i < bench.SimFailures.Count; i++)
+                        Console.WriteLine("The simulator itself fails: " + bench.SimFailures[i]);
+                }
+                else
+                {
+                    design = VerilogExport.Write(netlist, catalog);
+                    File.WriteAllText(args[3], design.Text);
+                    Console.WriteLine($"Wrote {args[3]}: top module {design.TopModule}");
+                }
+                for (int i = 0; i < design.Stubs.Count; i++)
+                    Console.WriteLine("Not modelled: " + design.Stubs[i]);
+                for (int i = 0; i < design.XLines.Count; i++)
+                    Console.WriteLine("Line held at x: " + design.XLines[i]);
+                for (int i = 0; i < design.Warnings.Count; i++)
+                    Console.WriteLine("Warning: " + design.Warnings[i]);
+                return 0;
+            }
+            catch (ExportException e)
+            {
+                Console.Error.WriteLine(e.Message);
+                return 1;
+            }
+            catch (Exception e) when (e is ArgumentException or IOException or UnauthorizedAccessException)
+            {
+                Console.Error.WriteLine(e.Message);
+                return 1;
+            }
         }
 
         /// <summary>

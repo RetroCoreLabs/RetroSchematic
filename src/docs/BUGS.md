@@ -710,23 +710,63 @@ between 74 and the first digit of the id. The three files were changed; 74200.js
 (its figures moved to 74S200.json: B27). `ChipFileTests.EveryFile_WithA74Id_NamesTheFamilyOfItsId` checks
 every file.
 
-## B28 - Logisim export: parts outside the TTL library are empty subcircuits (opened 2026-11-29)
+## B28 - Logisim export: parts outside the TTL library are empty subcircuits (opened 2026-11-29, fixed 2026-11-29 for the parts that can be built; the rest is B31)
 
-**What happens.** `LogisimExport` maps a part to Logisim-evolution's TTL library only when the
-library has the same part (the type, or the plain type of a family part) with the same pin
-count, output pins and unused pins as the chip file (`LogisimTtl.For`). On 2A50 that is 20 of
-63 parts, on 3207 152 of 399. Every other part (74153, 74174, 7497, 8097, 8098, COM2601,
-74LS51, 74LS629, PALs, memories, resistors, ...) becomes a subcircuit named
-`TYPE_no_model` (`L_` in front of a leading digit) with the right pins and nothing inside, so
-its outputs are not driven and the circuit does not run past it.
+**What happened.** Every part Logisim's TTL library does not have became an empty subcircuit
+with the right pins and nothing inside, so the circuit did not run past it.
 
-**What a fix needs.** The inside of each such subcircuit built from the chip file's
-`behaviour` (formulas to Logisim gates, stored bits to flip-flops, three-state outputs to
-controlled buffers), checked by running it with `logisim-evolution -tty table` against the
-chip's truth table. Not started.
+**Fix.** `LogisimGates` builds the inside from the chip file's `behaviour`: every formula step a
+2-input AND, OR or XOR gate or a NOT gate, every stored bit a Logisim D flip-flop (clock pin or
+clock expression, trigger rising, falling, high or low; preset and reset from the set and clear
+pins and the at-once rules, in the simulator's order), three-state, open-collector and
+open-emitter outputs as controlled buffers. Parts are joined by tunnels. The port places were
+measured with Logisim 3.8.0 (`-tty table` on small circuits) and read from its class files.
+Built on 2A50 (7): DM8160, 74153, 8097, 8098, 74174, 7438, 75150; on 3207 (17): 7438,
+25LS2521, 74LS461, 74LS373, 74LS469, 74F260, 74F112, 74LS374, 74S374, 74LS51, 74LS153, 74S112,
+74LS112, 74F191, 74LS393, 74S132, 74LS95B. `LogisimBuildTests.EveryBuiltGateSubcircuit_GivesTheFormulasTruthTable_InLogisim` runs
+Logisim headless on every built subcircuit with no stored bits and at most 14 inputs (5 on 2A50,
+6 on 3207) and checks every row against the formulas; it fails when a gate's port place is
+wrong (checked by moving the AND input by 10).
 
-Also: the supply pins of TTL library parts have no port in Logisim (its VccGndPorts
-attribute is left off), so the supply nets reach only the other parts.
+Still: the supply pins of TTL library parts have no port in Logisim (VccGndPorts is left off).
+
+## B30 - Verilog export: written for simulation, not for an FPGA (opened 2026-11-29)
+
+**What it is.** `VerilogExport` writes each chip as the simulator runs it: values 0, 1, x and z,
+each chip worked out 1 fs after its lines change, stored bits moved by the simulator's own
+edge rules (an edge to or from x gives x unless the value stays), each output delayed by the
+simulator's delay rule and keeping only the newest value. Lines are resolved by a function with
+`===`. That is what makes the Icarus run give the simulator's values on every line, but it is
+not code an FPGA tool can build: delays, x, z and `===` do not synthesise, and Verilator (two
+values) can only lint it.
+
+**What a fix needs.** A second form written from the same behaviour data: each stored bit an
+`always @(posedge ...)` register with its at-once set and clear, each three-state line a
+multiplexer of its enabled drivers, each open-collector line an AND, no delays; the gate clocks
+and at-once set/clear (already listed in `VerilogResult.Warnings`) reviewed by the owner;
+checked with Verilator (two values) against the simulator on scripts whose lines never hold x,
+then Yosys. Not started.
+
+## B31 - Logisim export: parts that still stay empty, and what a built part does differently (opened 2026-11-29)
+
+**Empty, named with the reason in the export notes:**
+
+- one-shots (74221, 74LS123, 74LS221): Logisim has no part with a time constant;
+- memories (2764, ...): the contents are not known;
+- analog conditions (75154, 75176, 74LS629): no level;
+- logic that reads its own output pin (7497, 74LS642-1, AM29864, MC14536, MC8T26A): a Logisim
+  subcircuit's output pin does not give the line's value back inside;
+- no behaviour (COM2601, FD1797, NCR5386, AM9517, ...) and parts with no chip file.
+
+**Different from the simulator:** where preset and clear both act and the chip file says neither
+wins (74F112, 74LS112, 74S112), the Logisim flip-flop's reset wins, so its stored bit is 0 there
+(named in the export's list of built parts). Logisim has no x for a stored bit: a flip-flop
+starts at 0, the simulator's at X.
+
+**Not checked:** subcircuits with stored bits load and run in Logisim but are not checked
+against a sequence of clock edges: `-tty table` starts every row from a fresh state, so an edge
+never shows. A check needs Logisim's test-vector run (`-w`) with sequential rows, or a clock
+part and `-tty` halt; not started.
 
 ## B29 - KiCad export: references with a block path fail KiCad's annotation check (opened 2026-11-29)
 

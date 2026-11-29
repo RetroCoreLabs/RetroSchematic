@@ -44,7 +44,13 @@ namespace RetroSchematic.Model
         /// <exception cref="ArgumentException">
         /// A step cannot be read; the message names the line.
         /// </exception>
-        public static SimScriptResult Run(LogicSim sim, string script)
+        public static SimScriptResult Run(LogicSim sim, string script) => Run(sim, script, null);
+
+        /// <summary>
+        /// Runs a script and records each pin change, each moment the simulator works things out,
+        /// and each check, with its time, for the Verilog test bench (VerilogTestBench).
+        /// </summary>
+        internal static SimScriptResult Run(LogicSim sim, string script, List<SimScriptStep>? record)
         {
             SimScriptResult result = new();
             StringBuilder sb = new();
@@ -70,16 +76,19 @@ namespace RetroSchematic.Model
                     {
                         case "set":
                             Need(w, 3, where);
+                            record?.Add(new SimScriptStep(SimStepKind.Set, sim.NowPs, w[1], Value(w[2], where)));
                             sb.Append(sim.Set(w[1], Value(w[2], where)));
                             break;
                         case "wait":
                             Need(w, 3, where);
+                            record?.Add(new SimScriptStep(SimStepKind.Settle, sim.NowPs, "", SimValue.NotDriven));
                             sim.RunFor(Time(w[1], w[2], where));
                             sb.Append("now ").Append(LogicSim.TimeText(sim.NowPs));
                             break;
                         case "stable":
                         {
                             long max = w.Length >= 3 ? Time(w[1], w[2], where) : 1_000_000_000;
+                            record?.Add(new SimScriptStep(SimStepKind.Settle, sim.NowPs, "", SimValue.NotDriven));
                             bool stable = sim.RunUntilStable(max);
                             sb.Append(stable ? "stable at " + LogicSim.TimeText(sim.NowPs) : "NOT stable after " + LogicSim.TimeText(max) + "; still changing");
                             break;
@@ -89,8 +98,11 @@ namespace RetroSchematic.Model
                             Need(w, 5, where);
                             // what the script set it to before (Z: not driven, or no force)
                             SimValue before = sim.SetValueOf(w[1]);
+                            record?.Add(new SimScriptStep(SimStepKind.Set, sim.NowPs, w[1], Value(w[2], where)));
                             sim.Set(w[1], Value(w[2], where));
+                            record?.Add(new SimScriptStep(SimStepKind.Settle, sim.NowPs, "", SimValue.NotDriven));
                             sim.RunFor(Time(w[3], w[4], where));
+                            record?.Add(new SimScriptStep(SimStepKind.Set, sim.NowPs, w[1], before));
                             sim.Set(w[1], before);
                             sb.Append(w[1]).Append(' ').Append(w[2]).Append(" for ").Append(w[3]).Append(' ').Append(w[4])
                                 .Append(", back to ").Append(SimValues.Letter(before));
@@ -101,8 +113,10 @@ namespace RetroSchematic.Model
                             Need(w, 3, where);
                             SimValue want = Value(w[2], where);
                             // what was set just before happens now
+                            record?.Add(new SimScriptStep(SimStepKind.Settle, sim.NowPs, "", SimValue.NotDriven));
                             sim.RunFor(0);
                             SimValue got = sim.Read(w[1]);
+                            record?.Add(new SimScriptStep(SimStepKind.Check, sim.NowPs, w[1], want));
                             if (got == want)
                             {
                                 sb.Append("ok, ").Append(SimValues.Letter(got));
@@ -117,6 +131,7 @@ namespace RetroSchematic.Model
                         }
                         case "read":
                             Need(w, 2, where);
+                            record?.Add(new SimScriptStep(SimStepKind.Settle, sim.NowPs, "", SimValue.NotDriven));
                             sim.RunFor(0);
                             sb.Append(sim.Explain(w[1]));
                             break;
@@ -128,6 +143,16 @@ namespace RetroSchematic.Model
                             bool on = w[3].Equals("on", StringComparison.OrdinalIgnoreCase) ? true
                                 : w[3].Equals("off", StringComparison.OrdinalIgnoreCase) ? false
                                 : throw new ArgumentException(where + ": a lever is on or off.");
+                            if (record != null)
+                            {
+                                // a lever is set before the card is powered: in Verilog it is part of the design
+                                for (int k = 0; k < record.Count; k++)
+                                {
+                                    if (record[k].Kind != SimStepKind.Switch)
+                                        throw new ArgumentException(where + ": for a test bench every switch step comes before the other steps.");
+                                }
+                                record.Add(new SimScriptStep(SimStepKind.Switch, 0, w[1] + "#" + w[2], on ? SimValue.High : SimValue.Low));
+                            }
                             sim.SetSwitch(w[1], lever, on);
                             startChange = 0;
                             sb.Append("switch ").Append(w[1]).Append(" lever ").Append(w[2]).Append(' ').Append(w[3]).Append("; simulation started again at 0");
