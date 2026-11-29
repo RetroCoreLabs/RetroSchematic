@@ -833,6 +833,10 @@
           "type": "string",
           "description": "The board type, such as nord10-card."
         },
+        "generation": {
+          "type": "string",
+          "description": "Which of the board type's grid generations the board uses (its generations[].id), such as nd100-0.4in for an ND-100 card with chip numbers 0.4 inch apart. Left out when the board type has one grid."
+        },
         "rows": {
           "type": "array",
           "description": "This board's rows, mm from the top (finger) edge.",

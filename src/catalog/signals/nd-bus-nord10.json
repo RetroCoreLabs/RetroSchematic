@@ -2991,10 +2991,14 @@
       "bits": "0-15",
       "rule": "off while BINPUT active",
       "offWhile": "BINPUT",
+      "path": [
+        { "chip": "74132", "from": "*A, *B", "to": "*Y" },
+        { "chip": "8831", "from": "A_DIS1, A_DIS2", "to": "OUT_A1, OUT_A2" }
+      ],
       "source": "DRW",
-      "page": "sheet 2A11 I/O DATA 1011/II, PDF page 14",
+      "page": "sheet 2A11 I/O DATA 1011/II, PDF page 14; sheet 2A27 I/O CONTROL 1027/VII, PDF page 34",
       "confidence": "read",
-      "note": "BD0-BD15 come from DM8831 drivers 2A, 4A, 6A, 8A whose disable inputs (pins 1 and 15) are on LINPUT1, written '(BINPUT)1' on the sheet: BINPUT in its active-high form. A DM8831 output is high impedance while a disable input is high (catalog/chips/8831.json, truth table page 3-37). So the CPU drives BD at all times except while a device holds BINPUT. The simulator turns the CPU's BD drivers off at the moment BINPUT goes active and on when it goes not active; the delay of the CPU's inverter and DM8831 is not on the sheet and is not modelled (0 ns). While BINPUT is X the drivers give X."
+      "note": "BD0-BD15 come from DM8831 drivers 2A, 4A, 6A, 8A whose disable inputs (pins 1 and 15) are on LINPUT1, written '(BINPUT)1' on the sheet, which enters the 1011 card on its pin 37. A DM8831 output is high impedance while a disable input is high (catalog/chips/8831.json, truth table page 3-37). So the CPU drives BD at all times except while a device holds BINPUT. The inverter is on sheet 2A27: BINPUT0 (card pin 24, 1K pull-up) goes to both inputs 12 and 13 of gate 7E, a NAND whose output 11 is BINPUT1 on card pin 35. 7E was a 7400 and was changed to a 74132 (title block: '7400 i 7E forandr. til 74132', 25.9.73; the parts list counts 1 x 74132). That 2A27 pin 35 BINPUT1 is the wire to 2A11 pin 37 LINPUT1 is inferred from the names, not traced in the backwiring list. The simulator adds the chip-file typical times on this path: 74132 15 ns (both edges), then DM8831 disable 6 ns (high to Z) or 14 ns (low to Z), enable 14 ns (Z to high) or 18 ns (Z to low). So BD lets go 21-29 ns after BINPUT goes active and is driven again 29-33 ns after it goes not active. Wire and backplane delays are not counted. While BINPUT is X the drivers give X."
     }
   ]
 }

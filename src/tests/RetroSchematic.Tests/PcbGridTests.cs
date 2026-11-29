@@ -47,7 +47,7 @@ namespace RetroSchematic.Tests
             Assert.That(t.Confidence, Is.EqualTo(Confidence.Inferred));
             Assert.That(t.Rows, Is.Null, "the rows differ per board, so each sheet gives its own");
             BoardTemplate nd100 = BoardTemplate.Find(Catalog, "nd100-card")!;
-            Assert.That(nd100.Columns, Is.Null, "no ND-100 sheet yet: the columns are open");
+            Assert.That(nd100.Columns, Is.Null, "ND-100 cards come in three grids: each sheet names its generation");
             // the plug edge facts from ND-06.016.01 are read
             Assert.That(nd100.PlugEdge!["notation"], Does.Contain("Ca.23"));
             Assert.That(BoardTemplate.Find(Catalog, "no-such-card"), Is.Null);

@@ -337,8 +337,10 @@ namespace RetroSchematic.Desktop
             }
             if (_pcbTemplate == null && _pcbProblem.Length == 0)
                 _pcbProblem = id == null ? "The sheet names no board type (pcb.template, or the board's ND machine)." : "There is no board type file catalog/boards/" + id + ".json.";
-            else if (_pcbTemplate != null && _pcbTemplate.Columns == null)
-                _pcbProblem = "The board type " + _pcbTemplate.Id + " has no columns yet (open).";
+            else if (_pcbTemplate != null && _pcbTemplate.ColumnsFor(n.Pcb?.Generation) == null)
+                _pcbProblem = n.Pcb?.Generation == null && _pcbTemplate.Generations != null
+                    ? "The board type " + _pcbTemplate.Id + " has several grids: the sheet names none (pcb.generation)."
+                    : "The board type " + _pcbTemplate.Id + " has no columns" + (n.Pcb?.Generation == null ? "" : " for generation " + n.Pcb.Generation) + " (open).";
             Side(BoardSide.Component);
             Side(BoardSide.Solder);
             // a pick on the whole-card plane carries its block; the photo knows only the position
@@ -382,7 +384,7 @@ namespace RetroSchematic.Desktop
                     from = "whole picture";
                 }
             }
-            List<PcbBox> boxes = corners != null && _pcbTemplate?.Columns != null
+            List<PcbBox> boxes = corners != null && _pcbTemplate?.ColumnsFor(n.Pcb?.Generation) != null
                 ? PcbOverlay.Build(n, _pcbTemplate, corners, side == BoardSide.Solder)
                 : new List<PcbBox>();
             List<EdgeFinger> fingers = corners != null && _pcbTemplate?.EdgeFingers != null

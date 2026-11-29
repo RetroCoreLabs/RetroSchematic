@@ -52,10 +52,23 @@ namespace RetroSchematic.Model
         public GridColumns? Columns { get; set; }
 
         /// <summary>
+        /// The column grids when boards of the type come in more than one: each sheet names its
+        /// one in <see cref="PcbLayout.Generation"/>. Null when the type has one grid
+        /// (<see cref="Columns"/>).
+        /// </summary>
+        public List<GridGeneration>? Generations { get; set; }
+
+        /// <summary>
         /// The rows when every board of the type shares them, else null (each sheet gives its
-        /// own in its "pcb" section).
+        /// own in its "pcb" section). A sheet's own rows win over these.
         /// </summary>
         public List<GridRow>? Rows { get; set; }
+
+        /// <summary>
+        /// The row letters a position code may use, in order (such as "ABCDE"), for a type whose
+        /// rows are not given here; null when <see cref="Rows"/> gives them.
+        /// </summary>
+        public string? CodeLetters { get; set; }
 
         /// <summary>
         /// What is known about the rows, in words.
@@ -113,9 +126,119 @@ namespace RetroSchematic.Model
                 throw new NetlistException(path + ": the board size is missing.");
             if (t.Columns != null && t.Columns.PitchMm <= 0)
                 throw new NetlistException(path + ": the column pitch must be more than 0.");
+            for (int i = 0; t.Generations != null && i < t.Generations.Count; i++)
+            {
+                GridGeneration g = t.Generations[i];
+                if (string.IsNullOrWhiteSpace(g.Id) || g.Columns == null || g.Columns.PitchMm <= 0)
+                    throw new NetlistException(path + ": generation " + (i + 1).ToString(CultureInfo.InvariantCulture) + " needs an id and columns with a pitch above 0.");
+            }
             if (t.EdgeFingers != null && (t.EdgeFingers.PerSide <= 0 || t.EdgeFingers.PitchMm <= 0))
                 throw new NetlistException(path + ": edgeFingers needs perSide and pitchMm above 0.");
             return t;
+        }
+
+        /// <summary>
+        /// The columns of one generation, or the type's own columns when no generation is named.
+        /// </summary>
+        /// <param name="generation">
+        /// The generation id from the sheet, or null.
+        /// </param>
+        /// <returns>
+        /// The columns, or null when the type has none or has no such generation.
+        /// </returns>
+        public GridColumns? ColumnsFor(string? generation)
+        {
+            if (string.IsNullOrEmpty(generation))
+                return Columns;
+            for (int i = 0; Generations != null && i < Generations.Count; i++)
+            {
+                if (string.Equals(Generations[i].Id, generation, StringComparison.Ordinal))
+                    return Generations[i].Columns;
+            }
+            return null;
+        }
+
+        /// <summary>
+        /// The numbers and letters a position code may use on a board of this type: the column
+        /// numbers of the generation (all generations together when none is named), and the
+        /// row letters of the given rows, else the type's rows, else <see cref="CodeLetters"/>.
+        /// </summary>
+        /// <param name="generation">
+        /// The generation id from the sheet, or null.
+        /// </param>
+        /// <param name="rows">
+        /// The sheet's own rows, or null.
+        /// </param>
+        /// <returns>
+        /// The range, or null when the type gives no numbers or no letters.
+        /// </returns>
+        public CodeRange? CodeRangeFor(string? generation, List<GridRow>? rows)
+        {
+            int first = int.MaxValue, last = int.MinValue;
+            GridColumns? c = ColumnsFor(generation);
+            if (c != null)
+            {
+                first = c.First;
+                last = c.Last;
+            }
+            else if (string.IsNullOrEmpty(generation))
+            {
+                for (int i = 0; Generations != null && i < Generations.Count; i++)
+                {
+                    first = Math.Min(first, Generations[i].Columns!.First);
+                    last = Math.Max(last, Generations[i].Columns!.Last);
+                }
+            }
+            List<GridRow>? r = rows ?? Rows;
+            string letters = "";
+            for (int i = 0; r != null && i < r.Count; i++)
+                letters += r[i].Name;
+            if (letters.Length == 0)
+                letters = CodeLetters ?? "";
+            if (first > last || letters.Length == 0)
+                return null;
+            return new CodeRange(first, last, letters);
+        }
+
+        /// <summary>
+        /// The board type id a sheet uses: its pcb section's template, else the one for its
+        /// board's ND machine, else the one for its bus.
+        /// </summary>
+        /// <param name="n">
+        /// The sheet.
+        /// </param>
+        /// <returns>
+        /// The id, such as "nd100-card", or null.
+        /// </returns>
+        public static string? IdFor(Netlist n)
+        {
+            ArgumentNullException.ThrowIfNull(n);
+            if (n.Pcb?.Template != null)
+                return n.Pcb.Template;
+            if (n.Board?.NdSystem == "NORD-10")
+                return "nord10-card";
+            if (n.Board?.NdSystem == "ND-100")
+                return "nd100-card";
+            return n.Sheet.Bus == MachineBus.Nd100 ? "nd100-card" : n.Sheet.Bus == MachineBus.Nord10 ? "nord10-card" : null;
+        }
+
+        /// <summary>
+        /// The position-code range of a sheet, from its board type file, its grid generation
+        /// and its own rows.
+        /// </summary>
+        /// <param name="catalog">
+        /// The catalogue folder, or null.
+        /// </param>
+        /// <param name="n">
+        /// The sheet.
+        /// </param>
+        /// <returns>
+        /// The range, or null when no board type file gives one.
+        /// </returns>
+        public static CodeRange? CodeRangeOf(string? catalog, Netlist n)
+        {
+            BoardTemplate? t = Find(catalog, IdFor(n));
+            return t?.CodeRangeFor(n.Pcb?.Generation, n.Pcb?.Rows);
         }
 
         /// <summary>
@@ -165,6 +288,87 @@ namespace RetroSchematic.Model
         /// The step from one column number to the next, mm.
         /// </summary>
         public double PitchMm { get; set; }
+
+        /// <summary>
+        /// The edge the columns are counted from, with the backplane edge at the top: "left"
+        /// (the default) or "right". <see cref="FirstCentreMm"/> is measured from that edge.
+        /// An ND-100 card counts from the plug-C corner, which is on the right.
+        /// </summary>
+        public string? CountFrom { get; set; }
+
+        /// <summary>
+        /// The centre of a column number, mm from the left edge.
+        /// </summary>
+        /// <param name="column">
+        /// The column number.
+        /// </param>
+        /// <param name="widthMm">
+        /// The board width, mm (used when counting from the right).
+        /// </param>
+        /// <returns>
+        /// The centre, mm from the left edge.
+        /// </returns>
+        public double CentreMm(int column, double widthMm)
+        {
+            double fromEdge = FirstCentreMm + ((column - First) * PitchMm);
+            return string.Equals(CountFrom, "right", StringComparison.Ordinal) ? widthMm - fromEdge : fromEdge;
+        }
+    }
+
+    /// <summary>
+    /// One of a board type's column grids, when boards of the type were made with more than one
+    /// (the ND-100 cards: chip numbers 0.5, 0.45 or 0.4 inch apart).
+    /// </summary>
+    public sealed class GridGeneration
+    {
+        /// <summary>
+        /// The id a sheet names in its pcb section, such as "nd100-0.4in".
+        /// </summary>
+        public string Id { get; set; } = "";
+
+        /// <summary>
+        /// A title, such as "35 numbers, 0.4 inch apart".
+        /// </summary>
+        public string? Title { get; set; }
+
+        /// <summary>
+        /// Where the numbered columns lie.
+        /// </summary>
+        public GridColumns? Columns { get; set; }
+
+        /// <summary>
+        /// The card numbers seen with this grid.
+        /// </summary>
+        public List<string>? Cards { get; set; }
+
+        /// <summary>
+        /// How it was measured.
+        /// </summary>
+        public string? Measured { get; set; }
+    }
+
+    /// <summary>
+    /// The numbers and letters a position code may use on one board type (the page reader reads
+    /// codes only in this range).
+    /// </summary>
+    /// <param name="FirstNumber">
+    /// The first number, normally 1.
+    /// </param>
+    /// <param name="LastNumber">
+    /// The last number.
+    /// </param>
+    /// <param name="Letters">
+    /// The letters in order, such as "ABCDEFGHJ".
+    /// </param>
+    public sealed record CodeRange(int FirstNumber, int LastNumber, string Letters)
+    {
+        /// <summary>
+        /// The range as text, such as "1-35 ABCDEFGHJ".
+        /// </summary>
+        /// <returns>
+        /// The text.
+        /// </returns>
+        public override string ToString() => string.Create(CultureInfo.InvariantCulture, $"{FirstNumber}-{LastNumber} {Letters}");
     }
 
     /// <summary>
@@ -200,7 +404,14 @@ namespace RetroSchematic.Model
         public string? Template { get; set; }
 
         /// <summary>
-        /// This board's rows (they differ between boards of one type).
+        /// The board type's grid generation this board uses (see
+        /// <see cref="BoardTemplate.Generations"/>), or null when the type has one grid.
+        /// </summary>
+        public string? Generation { get; set; }
+
+        /// <summary>
+        /// This board's rows (they differ between boards of one type); they win over the board
+        /// type's shared rows.
         /// </summary>
         public List<GridRow>? Rows { get; set; }
 
@@ -368,9 +579,43 @@ namespace RetroSchematic.Model
         /// False when the code is not a position code, or a column or row is not on the grid.
         /// </returns>
         public static bool Cell(BoardTemplate template, List<GridRow>? rows, string code, out double x, out double y, out double width, out double height)
+            => Cell(template, null, rows, code, out x, out y, out width, out height);
+
+        /// <summary>
+        /// The cell(s) a position code names on one grid generation of the board type, as a
+        /// rectangle in mm on the component side (see the overload without a generation).
+        /// </summary>
+        /// <param name="template">
+        /// The board type.
+        /// </param>
+        /// <param name="generation">
+        /// The generation id, or null for the type's own columns.
+        /// </param>
+        /// <param name="rows">
+        /// The rows (the sheet's own, else the template's).
+        /// </param>
+        /// <param name="code">
+        /// The position code.
+        /// </param>
+        /// <param name="x">
+        /// Left, mm.
+        /// </param>
+        /// <param name="y">
+        /// Top, mm.
+        /// </param>
+        /// <param name="width">
+        /// Width, mm.
+        /// </param>
+        /// <param name="height">
+        /// Height, mm.
+        /// </param>
+        /// <returns>
+        /// False when the code is not a position code, or a column or row is not on the grid.
+        /// </returns>
+        public static bool Cell(BoardTemplate template, string? generation, List<GridRow>? rows, string code, out double x, out double y, out double width, out double height)
         {
             x = y = width = height = 0;
-            GridColumns? c = template.Columns;
+            GridColumns? c = template.ColumnsFor(generation);
             if (c == null || rows == null || !ParseCode(code, out int c0, out int c1, out char r0, out char r1))
                 return false;
             if (c0 < c.First || c1 > c.Last)
@@ -378,7 +623,9 @@ namespace RetroSchematic.Model
             GridRow? top = RowOf(rows, r0), bottom = RowOf(rows, r1);
             if (top == null || bottom == null)
                 return false;
-            x = c.FirstCentreMm + ((c0 - c.First) * c.PitchMm) - (c.PitchMm / 2);
+            // the outer edges of the first and last column, whichever edge they are counted from
+            double a = c.CentreMm(c0, template.Size.WidthMm), b = c.CentreMm(c1, template.Size.WidthMm);
+            x = Math.Min(a, b) - (c.PitchMm / 2);
             width = (c1 - c0 + 1) * c.PitchMm;
             y = top.FromMm;
             height = bottom.ToMm - top.FromMm;
@@ -420,7 +667,7 @@ namespace RetroSchematic.Model
                     return true;
                 }
             }
-            if (!Cell(template, layout?.Rows ?? template.Rows, reference, out double x, out double y, out double w, out double h))
+            if (!Cell(template, layout?.Generation, layout?.Rows ?? template.Rows, reference, out double x, out double y, out double w, out double h))
                 return false;
             corners = new[] { new GridPoint(x, y), new GridPoint(x + w, y), new GridPoint(x + w, y + h), new GridPoint(x, y + h) };
             return true;

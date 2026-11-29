@@ -154,11 +154,41 @@ namespace RetroSchematic.Tests
             SimBusValue after = s2.Bus.ReadGroup(s2, "BD");
             Assert.That(after.Value, Is.EqualTo(0xFFFF), after.ToString());
             Assert.That(after.Unknown | after.NotDriven, Is.EqualTo(0), after.ToString());
-            // not checked here: at the end of the read the card drops BINPUT about 60 ns after
-            // IOXE drops while some of its own BD drivers are still on, and the CPU's drivers
-            // come back at once (their delay is not on sheet 2A11), so the simulator shows a short
-            // fight on four BD lines (docs/BUGS.md B36)
             Assert.That(s.Read(s.Bus!.PinOrName("BINPUT")), Is.Not.EqualTo(SimValue.Unknown));
+        }
+
+        [Test]
+        public void IoxRead_TheCpuDriversComeBackAfterTheGateAndDriverDelays()
+        {
+            // the path BINPUT -> 74132 (sheet 2A27, 7E) -> DM8831 disable (sheet 2A11) with the
+            // chip files' typical times: on again 15 + 14 ns (to high) or 15 + 18 ns (to low)
+            (LogicSim s, SimScriptResult r) = Run(Start + "iox write 0o107 0o5\nstable\nset BD = 0o177777\nstable\niox read 0o106\nstable");
+            Assert.That(r.Failures, Is.Empty, string.Join("\n", r.Failures));
+            bool noted = false;
+            for (int i = 0; i < s.Notes.Count; i++)
+                noted |= s.Notes[i].Contains("switch off 21-29 ns and on 29-33 ns after BINPUT", System.StringComparison.Ordinal);
+            Assert.That(noted, Is.True, string.Join("\n", s.Notes));
+            // what the simulator shows, written to the test output (docs/BUGS.md B36): with the
+            // path delays there is no fight at the end of the read any more (the CPU comes back
+            // 29-33 ns after the card drops BINPUT); at the start the card turns its BD drivers
+            // on 18 ns after its own BINPUT while the CPU's take 21-29 ns to let go, so lines the
+            // two drive to different values fight for a few ns. That is what these delays give;
+            // wire and backplane delays are not counted.
+            long ioxeEnd = -1, binputOn = -1;
+            for (int i = 0; i < s.Changes.Count; i++)
+            {
+                SimChange c = s.Changes[i];
+                if (c.Net == "IOXE_0" && c.Value == SimValue.High)
+                    ioxeEnd = c.TimePs;
+                if (c.Net == "INPUT_0" && c.Value == SimValue.Low)
+                    binputOn = c.TimePs;
+            }
+            Assert.That(ioxeEnd, Is.GreaterThan(0));
+            for (int i = 0; i < s.Conflicts.Count; i++)
+            {
+                TestContext.Out.WriteLine(s.Conflicts[i].ToString());
+                Assert.That(s.Conflicts[i].TimePs, Is.GreaterThan(binputOn).And.LessThan(binputOn + 29_000), "only while the CPU's drivers are letting go: " + s.Conflicts[i]);
+            }
         }
 
         [Test]

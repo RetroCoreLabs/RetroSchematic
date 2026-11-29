@@ -8,6 +8,7 @@ using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
+using RetroSchematic.Model;
 
 namespace RetroSchematic.Recognition;
 
@@ -104,7 +105,43 @@ public sealed class PageAnalyser : IDisposable
     /// The finds, in source page pixels.
     /// </returns>
     public PageAnalysis Analyse(GreyImage source, BoardGrid board, IReadOnlyCollection<string> chipIds, PageStyle? style = null)
+        => Analyse(source, RangeOf(board), chipIds, style);
+
+    /// <summary>
+    /// The position-code range the analyser has always used for a board grid, when no board type
+    /// file is at hand: NORD-10 1-19 A-E, ND-100 1-29 A-H and J.
+    /// </summary>
+    /// <param name="board">
+    /// The board grid.
+    /// </param>
+    /// <returns>
+    /// The range.
+    /// </returns>
+    public static CodeRange RangeOf(BoardGrid board)
+        => board == BoardGrid.Nd100 ? new CodeRange(1, 29, "ABCDEFGHJ") : new CodeRange(1, 19, "ABCDE");
+
+    /// <summary>
+    /// Analyses one page, reading position codes only in <paramref name="range"/> (the board
+    /// type's numbers and letters, <see cref="BoardTemplate.CodeRangeFor"/>).
+    /// </summary>
+    /// <param name="source">
+    /// The page.
+    /// </param>
+    /// <param name="range">
+    /// The numbers and letters a position code may use.
+    /// </param>
+    /// <param name="chipIds">
+    /// Catalogue chip ids (<c>74157</c>, ...) for the type text; may be empty.
+    /// </param>
+    /// <param name="style">
+    /// The page style, or null to let the page-style rule decide.
+    /// </param>
+    /// <returns>
+    /// The finds, in source page pixels.
+    /// </returns>
+    public PageAnalysis Analyse(GreyImage source, CodeRange range, IReadOnlyCollection<string> chipIds, PageStyle? style = null)
     {
+        ArgumentNullException.ThrowIfNull(range);
         ArgumentNullException.ThrowIfNull(source);
         ArgumentNullException.ThrowIfNull(chipIds);
         Stopwatch sw = Stopwatch.StartNew();
@@ -140,7 +177,7 @@ public sealed class PageAnalyser : IDisposable
         GreyImage page = g.Rotate(turn);
 
         t0 = sw.ElapsedMilliseconds;
-        PageWork w = new PageWork(page, letters, board);
+        PageWork w = new PageWork(page, letters, range);
         result.PiecesMs = sw.ElapsedMilliseconds - t0;
         PageStyle st = style ?? StyleOf(w);
         result.Style = st;
@@ -540,21 +577,18 @@ public sealed class PageAnalyser : IDisposable
         private List<Word>? words;
 
         public PageWork(GreyImage page, LetterNet net, BoardGrid board)
+            : this(page, net, RangeOf(board))
+        {
+        }
+
+        public PageWork(GreyImage page, LetterNet net, CodeRange range)
         {
             this.page = page;
             this.net = net;
 
-            // FIX9: the board grid of this board type
-            if (board == BoardGrid.Nd100)
-            {
-                gridN = Range(1, 29);
-                gridL = "ABCDEFGHJ";
-            }
-            else
-            {
-                gridN = Range(1, 19);
-                gridL = "ABCDE";
-            }
+            // FIX9: the board grid of this board type (numbers and letters from its board type file)
+            gridN = Range(range.FirstNumber, range.LastNumber);
+            gridL = range.Letters;
 
             int w = page.Width;
             int h = page.Height;

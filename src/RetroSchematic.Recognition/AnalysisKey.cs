@@ -9,7 +9,7 @@ using System;
 namespace RetroSchematic.Recognition
 {
     /// <summary>
-    /// What a page analysis depends on (<see cref="StoredAnalysis.KeyFor"/>): two runs with the same
+    /// What a page analysis depends on (<c>StoredAnalysis.KeyFor</c>): two runs with the same
     /// key give the same finds.
     /// </summary>
     public sealed class AnalysisKey

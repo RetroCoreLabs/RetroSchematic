@@ -290,7 +290,9 @@ namespace RetroSchematic.Desktop
             HashSet<string> ids = new(StringComparer.Ordinal);
             if (_session.Editor.Catalog != null)
                 ids.UnionWith(_session.Editor.Catalog.Types());
-            BoardGrid grid = _session.Editor.Root.Sheet.Bus == MachineBus.Nd100 ? BoardGrid.Nd100 : BoardGrid.Nord10;
+            // the code range from the sheet's board type file, else the analyser's own for the bus
+            CodeRange grid = BoardTemplate.CodeRangeOf(_session.Editor.Catalog?.Folder, _session.Editor.Root)
+                ?? PageAnalyser.RangeOf(_session.Editor.Root.Sheet.Bus == MachineBus.Nd100 ? BoardGrid.Nd100 : BoardGrid.Nord10);
             AnalysisKey key = StoredAnalysis.KeyFor(bytes, dpi, grid, null, ids, PageAnalyser.DefaultModelsDir, PageAnalyser.DefaultThreshold, true);
             SourcePage page = _session.Editor.Root.Sources![source - 1];
             return new AnalysisJob(bytes, grid, ids, source, dpi, key, page.File, page.PdfPage);
@@ -476,6 +478,6 @@ namespace RetroSchematic.Desktop
         private static string? Blank(string? s) => string.IsNullOrWhiteSpace(s) ? null : s.Trim();
 
         // one run of the analyser on the page shown: what it reads and its key
-        private sealed record AnalysisJob(byte[] Picture, BoardGrid Grid, HashSet<string> Ids, int Source, int? Dpi, AnalysisKey Key, string File, int? PdfPage);
+        private sealed record AnalysisJob(byte[] Picture, CodeRange Grid, HashSet<string> Ids, int Source, int? Dpi, AnalysisKey Key, string File, int? PdfPage);
     }
 }

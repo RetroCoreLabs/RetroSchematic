@@ -347,8 +347,9 @@ namespace RetroSchematic.Mcp
             }
             StringBuilder sb = new();
             sb.Append("Board type: ").Append(t == null ? "none (" + (id ?? "no template and no ND machine") + ")" : t.Id + ", " + t.Title + ", confidence " + t.Confidence).Append('\n');
-            if (t?.Columns != null)
-                sb.Append(CultureInfo.InvariantCulture, $"Columns {t.Columns.First}-{t.Columns.Last}: centre of column {t.Columns.First} at {t.Columns.FirstCentreMm} mm, {t.Columns.PitchMm} mm apart\n");
+            GridColumns? cols = t?.ColumnsFor(n.Pcb?.Generation);
+            if (cols != null)
+                sb.Append(CultureInfo.InvariantCulture, $"Columns {cols.First}-{cols.Last}{(n.Pcb?.Generation == null ? "" : " (generation " + n.Pcb.Generation + ")")}: centre of column {cols.First} at {cols.FirstCentreMm} mm from the {cols.CountFrom ?? "left"} edge, {cols.PitchMm} mm apart\n");
             sb.Append("pcb section: ").Append(n.Pcb == null ? "none" : NetlistReader.ToJson(n.Pcb)).Append('\n');
             if (t != null)
             {

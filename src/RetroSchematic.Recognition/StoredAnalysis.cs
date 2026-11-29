@@ -32,7 +32,7 @@ namespace RetroSchematic.Recognition
         /// code it runs changes what it finds; the test <c>StoredAnalysisTests</c> keeps a hash of
         /// those source files beside this number and fails when they change without a decision.
         /// </summary>
-        public const int AnalyserVersion = 1;
+        public const int AnalyserVersion = 2;
 
         /// <summary>
         /// The format name written in every kept analysis file.
@@ -96,6 +96,45 @@ namespace RetroSchematic.Recognition
         /// A model file cannot be read.
         /// </exception>
         public static AnalysisKey KeyFor(byte[] picture, int? dpi, BoardGrid board, PageStyle? style, IReadOnlyCollection<string> chipIds, string modelsDir, double threshold, bool findTurn)
+            => KeyFor(picture, dpi, board == BoardGrid.Nd100 ? "nd-100" : "nord-10", style, chipIds, modelsDir, threshold, findTurn);
+
+        /// <summary>
+        /// The key of a run that reads codes in a range from a board type file.
+        /// </summary>
+        /// <param name="picture">
+        /// The page picture's bytes.
+        /// </param>
+        /// <param name="dpi">
+        /// The picture's dpi, or null.
+        /// </param>
+        /// <param name="range">
+        /// The position-code range read.
+        /// </param>
+        /// <param name="style">
+        /// The page style asked for, or null.
+        /// </param>
+        /// <param name="chipIds">
+        /// The catalogue chip ids.
+        /// </param>
+        /// <param name="modelsDir">
+        /// The model folder.
+        /// </param>
+        /// <param name="threshold">
+        /// The detector threshold.
+        /// </param>
+        /// <param name="findTurn">
+        /// Whether the page turn is looked for.
+        /// </param>
+        /// <returns>
+        /// The key; its board text is the range, such as <c>1-35 ABCDEFGHJ</c>.
+        /// </returns>
+        public static AnalysisKey KeyFor(byte[] picture, int? dpi, CodeRange range, PageStyle? style, IReadOnlyCollection<string> chipIds, string modelsDir, double threshold, bool findTurn)
+        {
+            ArgumentNullException.ThrowIfNull(range);
+            return KeyFor(picture, dpi, range.ToString(), style, chipIds, modelsDir, threshold, findTurn);
+        }
+
+        private static AnalysisKey KeyFor(byte[] picture, int? dpi, string board, PageStyle? style, IReadOnlyCollection<string> chipIds, string modelsDir, double threshold, bool findTurn)
         {
             ArgumentNullException.ThrowIfNull(picture);
             ArgumentNullException.ThrowIfNull(chipIds);
@@ -107,7 +146,7 @@ namespace RetroSchematic.Recognition
                 Dpi = dpi,
                 Models = ModelHashes(modelsDir),
                 Analyser = AnalyserVersion,
-                Board = board == BoardGrid.Nd100 ? "nd-100" : "nord-10",
+                Board = board,
                 Style = style == null ? null : style == PageStyle.Cad ? "cad" : "hand",
                 Threshold = threshold,
                 FindTurn = findTurn,

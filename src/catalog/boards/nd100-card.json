@@ -2,11 +2,84 @@
   "id": "nd100-card",
   "title": "ND-100 card, 367 x 280 mm",
   "ndSystem": "ND-100",
-  "size": { "widthMm": 367, "heightMm": 280 },
-  "orientation": "The plug edge is a 366.8 mm side (plugEdge below). Open: which edge it is in the catalogue photos is not worked out. In the photos the board is turned so the 280 mm side runs across (portrait, width to height 0.76, matching 280 / 367).",
-  "rowsNote": "Open. In the photos (portrait) the 14- and 16-pin chips lie with their long side across, at steps of 12.7 mm (0.5 inch) down the 367 mm side (agreement 0.73 over 255 chips; centres near 12.4 mm from the top edge of the photo plus whole steps), and in columns about 29 mm apart across the 280 mm side (weaker: agreement 0.60). No ND-100 sheet has been read yet, so how ND's position codes (letter and number) map onto these steps is not known.",
-  "measured": "From the component-side photos of 14 ND-100 boards of 367 x 280 mm in the ND PCB catalogue (2026-11-23), the same way as the NORD-10 grid (catalog/boards/nord10-card.json): board outline against the light background, dark chip bodies placed in mm from the board edges.",
-  "boardsMeasured": [ "322602", "322606", "322609", "322610", "322613", "322615", "322618", "322619", "322620", "322622", "322623", "322624", "322626", "322627" ],
+  "size": {
+    "widthMm": 367,
+    "heightMm": 280
+  },
+  "generations": [
+    {
+      "id": "nd100-0.5in",
+      "title": "28 numbers, 12.70 mm (0.5 inch) apart",
+      "columns": {
+        "first": 1,
+        "last": 28,
+        "firstCentreMm": 11.45,
+        "pitchMm": 12.7,
+        "countFrom": "right"
+      },
+      "cards": [
+        "3010",
+        "3013",
+        "3015",
+        "3018",
+        "3020",
+        "3037"
+      ],
+      "measured": "About 1979-82. Owner's measurement 2026-11-29 on the component-side photos of the ND PCB catalogue: the numbered rows fill a 355.6 mm zone whose number-1 edge is about 5.1 mm from the plug-C end edge, so number n runs 5.1 + 12.70 x (n-1) to 5.1 + 12.70 x n mm from the plug-C end (centre of 1 at 11.45 mm)."
+    },
+    {
+      "id": "nd100-0.45in",
+      "title": "31 numbers, 11.43 mm (0.45 inch) apart",
+      "columns": {
+        "first": 1,
+        "last": 31,
+        "firstCentreMm": 10.815,
+        "pitchMm": 11.43,
+        "countFrom": "right"
+      },
+      "cards": [
+        "3101",
+        "3108",
+        "3094"
+      ],
+      "measured": "Owner's measurement 2026-11-29, as for nd100-0.5in: number n runs 5.1 + 11.43 x (n-1) to 5.1 + 11.43 x n mm from the plug-C end (centre of 1 at 10.815 mm). Proof points: the thumbwheels of 3101 and 3108 at 12J, 9J and 7J (ND-06.015.02, D.28 and D.33)."
+    },
+    {
+      "id": "nd100-0.4in",
+      "title": "35 numbers, 10.16 mm (0.4 inch) apart",
+      "columns": {
+        "first": 1,
+        "last": 35,
+        "firstCentreMm": 10.18,
+        "pitchMm": 10.16,
+        "countFrom": "right"
+      },
+      "cards": [
+        "3095",
+        "3202",
+        "3207"
+      ],
+      "measured": "Owner's measurement 2026-11-29, as for nd100-0.5in: number n runs 5.1 + 10.16 x (n-1) to 5.1 + 10.16 x n mm from the plug-C end (centre of 1 at 10.18 mm). Proof points: 3202 has 74FCT245 at 33F and 32F, TMM2018 at 35F and 34F and the UART at 32H (the nd-120 Verilog). On the 3207 photo the chips of numbers 1 and 35 are found 73.2 pixels apart per number, which is exactly 4 of the board's 0.1 inch holes (18.3 pixels): 0.4 inch is read, not fitted. A row-29 'shift' once seen on 3207 is not real: the printed number labels were placed by hand up to 17 pixels off, the chip rows are even."
+    }
+  ],
+  "orientation": "The plug edge (366.8 mm side) at the top, component side up. x is mm from the left edge, y is mm from the plug edge. Seen this way, plug A is at the left end and plug C at the right end (on the 3207 photo the plugs are on the right with C at the bottom; turning that photo a quarter turn anticlockwise puts the plugs at the top and C on the right). The catalogue photos show the board turned a quarter turn (plugs to one side).",
+  "measured": "Board size and plug facts as before (14 boards of 367 x 280 mm in the ND PCB catalogue, 2026-11-23). The grid: owner's measurement 2026-11-29 on 14 component-side photos of the ND PCB catalogue, 'bands as printed' (the letters and numbers printed on the boards), numbers ending at 1 at the plug-C end. Numbers are counted from the plug-C corner (ND-06.016.01, page E-1), so countFrom is right. The letters (rows here) are the same on about 10 cards of 1980-87; the label centres are A 35, B 63.5, C 94, D 122, E 153, F 182, G 212, H 241, J about 277 mm from the plug edge. Band edges are the midpoints between label centres (inferred): A|B 49, B|C 79, C|D 108, D|E 138, E|F 168, F|G 197, G|H 227, H|J 259 (the owner's reading gave about 250-260). A's plug-side edge was not found and J's far edge is not measured: the bands are closed at the plug edge (0 mm) and the far edge (280 mm), which is a choice, not a measurement. ND-06.016.01 page E-1 names the letters A-H; J is used on 3013, 3095, PIOC (3101) and 3207; there is no I. Proof points: the thumbwheels of 3013 at J21, J9, J6, J3 (ND-06.026, appendix C.3) and its E-7 drawing; 3101/3108 thumbwheels at 12J, 9J, 7J (ND-06.015.02, D.28 and D.33); 3202 74FCT245 at 33F/32F, TMM2018 at 35F/34F, UART at 32H (the nd-120 Verilog). Possible further proof: the 3094 schematic (ND-324534-G1-EN), 3023 switches at 26G, 17G, 13A, 3043 switch at 7E. Per-card letters were seen on 3010, 3202 and 3207: such a sheet gives its own rows.",
+  "boardsMeasured": [
+    "322602",
+    "322606",
+    "322609",
+    "322610",
+    "322613",
+    "322615",
+    "322618",
+    "322619",
+    "322620",
+    "322622",
+    "322623",
+    "322624",
+    "322626",
+    "322627"
+  ],
   "plugEdge": {
     "edge": "the 366.8 mm side (ND-06.016.01, figures I-2-8 and I-2-9)",
     "order": "plugs A, B and C along that edge, C at the corner next to chip column 1 (ND-06.016.01, pages E-1, E-3, E-8)",
@@ -19,6 +92,54 @@
     "confidence": "read, except pinOne (inferred)",
     "drawn": "No positions in mm along the edge are measured yet (where each plug starts, the pin pitch), so the board edge view cannot draw the ND-100 plug pins from this."
   },
-  "confidence": "open",
-  "note": "No columns or rows are given: the steps are measured, but without an ND-100 drawing to match they cannot be named. To be filled when the first ND-100 card is read."
+  "rows": [
+    {
+      "name": "A",
+      "fromMm": 0,
+      "toMm": 49
+    },
+    {
+      "name": "B",
+      "fromMm": 49,
+      "toMm": 79
+    },
+    {
+      "name": "C",
+      "fromMm": 79,
+      "toMm": 108
+    },
+    {
+      "name": "D",
+      "fromMm": 108,
+      "toMm": 138
+    },
+    {
+      "name": "E",
+      "fromMm": 138,
+      "toMm": 168
+    },
+    {
+      "name": "F",
+      "fromMm": 168,
+      "toMm": 197
+    },
+    {
+      "name": "G",
+      "fromMm": 197,
+      "toMm": 227
+    },
+    {
+      "name": "H",
+      "fromMm": 227,
+      "toMm": 259
+    },
+    {
+      "name": "J",
+      "fromMm": 259,
+      "toMm": 280
+    }
+  ],
+  "rowsNote": "The shared letter bands (see measured). A sheet whose card has its own letters gives them in its pcb rows; those win.",
+  "confidence": "inferred",
+  "note": "Each ND-100 sheet names its generation in pcb.generation. ND writes a position code as number then letter (33F): the number is the column here, counted from the plug-C corner, the letter the row (band) counted from the plug edge."
 }

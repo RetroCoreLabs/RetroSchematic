@@ -28,7 +28,7 @@ namespace RetroSchematic.Tests
         // the analyser's source files and the SHA-256 of their text (LF line ends) at
         // StoredAnalysis.AnalyserVersion; a change to them must raise the version (or show that
         // the finds stay the same) and then update this hash
-        private const string AnalyserSourceHash = "c80ad7dfbdf11a584c644e0016d8d7e837168ec42573ca71f91baf224ffa47a5";
+        private const string AnalyserSourceHash = "68b6a8c481d327466e956db6930877582f753731197a9d2cd692bd879a251366";
 
         private static readonly string[] AnalyserSources = { "PageAnalyser.cs", "Networks.cs", "ImageOps.cs", "GreyImage.cs", "PageFind.cs" };
 
@@ -206,7 +206,7 @@ namespace RetroSchematic.Tests
             string hash = StoredAnalysis.Hash(Encoding.UTF8.GetBytes(all.ToString()));
             Assert.That(hash, Is.EqualTo(AnalyserSourceHash),
                 "The analyser's source changed. If what it finds can change, raise StoredAnalysis.AnalyserVersion; then put this hash here.");
-            Assert.That(StoredAnalysis.AnalyserVersion, Is.EqualTo(1));
+            Assert.That(StoredAnalysis.AnalyserVersion, Is.EqualTo(2));
         }
     }
 }

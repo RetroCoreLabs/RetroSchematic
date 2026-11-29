@@ -1024,10 +1024,22 @@ III-2-10 (Fig. III.2.4, III.2.5) gives the ND-100 one. Both are read into the ca
 **Still open.**
 - When the card drops BCON/BINPUT (NORD-10) or BDRY/BINPUT (ND-100) after the strobe: no time
   given, so the cycles do not wait for it.
-- NORD-10: the delay of the CPU's BD driver enable (the inverter to LINPUT1 and the DM8831) is
-  not on sheet 2A11 and is 0 ns. So at the end of an IOX read, when 2A50 drops BINPUT about 60 ns
-  after IOXE drops while some of its BD drivers are still on, the simulator shows a short fight
-  on BD1, BD6, BD7 and BD15. Not hidden; it needs the CPU card's real enable delay.
+- NORD-10 CPU BD driver delay: **built 2026-11-29.** The inverter is gate 7E on sheet 2A27 (PDF
+  page 34), a 74132 NAND with both inputs on BINPUT0 (card pin 24), output BINPUT1 on card pin 35
+  (7E changed from 7400 to 74132 on 25.9.73, title block). Sheet 2A11 takes LINPUT1 "(BINPUT)1"
+  on pin 37 to the DM8831 disables. The pin 35 -> pin 37 wire is inferred from the names. The
+  cpuDrivers entry now names the path and the simulator adds the chip files' typical times:
+  off 21-29 ns, on 29-33 ns after BINPUT changes. Re-run of the 2A50 OSR read
+  (LogicSimIoxCycleTests): the fight at the END of the read is gone (the card's BD drivers are
+  off before the CPU's come back). A new, short fight shows at the START: the card turns its BD
+  drivers on 18 ns after its own BINPUT (INPUT_0 low at 2539.82 ns, BD on at 2557.82 ns) while
+  the CPU's take 21-29 ns to let go, so BD0, BD1, BD6 and BD7 (CPU 1, card 0) fight from
+  2557.82 to 2568.82 ns. That is what the datasheet typical times give; it may be the real
+  hardware. Not hidden; wire and backplane delays are not counted.
+- NORD-10 what BD holds between cycles (sheet 2A11): the DM8831 inputs come from 74175 latches
+  2D, 4D, 6D, 8D clocked by IBS1, so the CPU drives the last value latched on BD. Where IBS1
+  comes from and when it pulses was not traced, so "the value of the last IOX write" is inferred.
+  The model already keeps the CPU's BD value (wdaNotGiven keep); not changed.
 - NORD-10 BA12-BA17: no driver or resistor found on the CPU's I/O cards; they stay Z when not set.
 - **ND-100 bus termination: open, not modelled.** The termination is on the backplane at both
   ends (ND-80.001.2 printed page 40: crate positions 0 and 23 are bus terminations). Photos of
@@ -1070,3 +1082,30 @@ Values not tested because no document gives them; none was taken from the simula
   the pulse uses the 1 ns unit delay (B23). Master clear also starts the pulse on this netlist;
   no document says so.
 - **3207 register reads and writes**: the ND-100 cycle is built (B36), but 3207's register map is not in any repository document, so nothing is tested.
+
+## B39 - ND-100 board grid: what the 3207 photo check does not settle (opened 2026-11-29)
+
+**Built.** catalog/boards/nd100-card.json holds the three number generations (28 x 12.70 mm,
+31 x 11.43 mm, 35 x 10.16 mm, counted from the plug-C corner, number 1 from 5.1 mm) and the
+shared letter bands; a sheet names its generation in pcb.generation and may give its own
+letters (3207 does, from the chip centres). The page reader takes its code range from the
+board type. Test Nd100GridTests: 160 chip bodies measured on the 3207 component photo without
+the grid (tests/RetroSchematic.Tests/Data/3207-chip-bodies.json says how) each land in the
+cell of a chip code of the 3207 sheet, none two in one cell. The same check with the numbers
+moved half a step (5.08 mm) fails: worked out while building, 20 of the 160 bodies then land on a cell with no chip code and 5 cells get two.
+
+**Open.**
+- 64 of the 224 chip codes of the sheet have no measured body (the strip measurement joined them with a
+  neighbour or missed them: mostly 40-pin chips, 75176s in the C/D bands, PALs, 74LS461s), so
+  for them the grid is not checked. One of them, 38G (a 74LS04 on the drawing) is beyond number 35: misread
+  or a real code, not checked against the drawing.
+- Codes 15CD-20CD and 16G2 are not in the number-then-letter form and get no cell.
+- The board length on the photo: at the photo's own hole pitch (18.3 pixels per 0.1 inch) the
+  board measures about 362 mm edge to edge, not 367 mm. With the corners mapped to 367 mm the
+  number cells drift by up to about 26 pixels (0.36 of a step) from the chip lines, from row 1
+  to row 35. Which is right is open (the catalogue size, or the photo).
+- Row 1's edge: on the 3207 photo the chip of number 1 is about 3.5 mm (at hole scale) from
+  the plug-C end edge, not 5.1 mm. Kept at 5.1 mm as measured over 14 boards; open.
+- The delay line VALOR DL2182 coded 17F lies in the cell of 18F on the photo, and the one coded
+  8H at about 8.8: delay lines may be coded by another rule. Not checked.
+- The solder-side photo has no saved corners.

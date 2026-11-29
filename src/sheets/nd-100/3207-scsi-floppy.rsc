@@ -2115,7 +2115,26 @@
         "place": "http://norsk-data.com/hardware/nd-100/nd-350007.html",
         "confidence": "read",
         "quote": "picture nd-350007-A1.jpg on the board's page"
-      }
+      },
+      "corners": [
+        {
+          "x": 2090,
+          "y": 87
+        },
+        {
+          "x": 2087,
+          "y": 2693
+        },
+        {
+          "x": 67,
+          "y": 2696
+        },
+        {
+          "x": 67,
+          "y": 74
+        }
+      ],
+      "note": "corners: where the white background ends round the board (measured 2026-11-29 by scanning pixel columns and rows for the first non-background pixel; top edge 75-85, bottom 2693-2696, plug edge 2089-2092, far edge 67), given with the plug edge at the top: the photo's top right is the board's top left (plug-A end)."
     },
     {
       "file": "3207-scsi-floppy-files/photos/350007-solder-side-A.jpg",
@@ -2131,6 +2150,65 @@
       }
     }
   ],
+  "pcb": {
+    "template": "nd100-card",
+    "generation": "nd100-0.4in",
+    "rows": [
+      {
+        "name": "A",
+        "fromMm": 0.0,
+        "toMm": 44.2
+      },
+      {
+        "name": "B",
+        "fromMm": 44.2,
+        "toMm": 74.42
+      },
+      {
+        "name": "C",
+        "fromMm": 74.42,
+        "toMm": 103.76
+      },
+      {
+        "name": "D",
+        "fromMm": 103.76,
+        "toMm": 132.46
+      },
+      {
+        "name": "E",
+        "fromMm": 132.46,
+        "toMm": 163.58
+      },
+      {
+        "name": "F",
+        "fromMm": 163.58,
+        "toMm": 189.36
+      },
+      {
+        "name": "G",
+        "fromMm": 189.36,
+        "toMm": 216.79
+      },
+      {
+        "name": "H",
+        "fromMm": 216.79,
+        "toMm": 242.82
+      },
+      {
+        "name": "J",
+        "fromMm": 242.82,
+        "toMm": 280
+      }
+    ],
+    "rowsSource": {
+      "kind": "inferred",
+      "document": "ND PCB catalogue, photo of 350007 component side, version A",
+      "place": "350007-component-side-A.jpg",
+      "confidence": "inferred",
+      "quote": "chip centres in 0.1 inch holes from the plug edge: A 10.2-12.1, B 22.7-24.4, C 34.2-35.8, D 45.9-46.5, E 57.8-60.4, F 68.4-69.9, G 79.2-80.5, H 90.2-90.8, J 100.4-100.6 (about 40 chips matched by type to the 3207 parts list)"
+    },
+    "note": "3207 has its own letters (not the shared ND-100 bands). Each band edge is the midpoint between the last chip centre of one letter and the first of the next, times 2.54 mm; A starts at the plug edge and J ends at the far edge (no chip lies beyond, a choice). Numbers: generation nd100-0.4in, counted from the plug-C end."
+  },
   "blocks": [
     {
       "name": "BLOCKLEV",

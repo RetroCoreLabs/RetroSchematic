@@ -63,16 +63,32 @@ A signal may hold `idle`: the resistor that holds the line when nobody drives it
 (`{ pull, resistor, to }`, or `open`), with source and page. The simulator puts it on the card's
 bus pin when the bus is named (the card sees the CPU card's resistor through the backplane). A
 file may hold `cpuDrivers`: how the CPU drives a line group - always, or off while a signal is
-active (`offWhile`). The simulator switches the CPU's drivers on that group off at the moment the
-signal goes active and on again when it goes not active; the CPU's own gate delay is not on the
-drawing and is 0 ns.
+active (`offWhile`), and the parts between that signal and the drivers (`path`: the chip type
+and the pin names of its timing entries, the switching gate first, then the driver). The
+simulator switches the CPU's drivers off after the gate's output-rise time plus the driver's
+disable time (high to Z or low to Z), and on again after the gate's output-fall time plus the
+driver's enable time (Z to high or Z to low), all typical times from the chip files. Without a
+`path` (or in logic-only mode) they switch at once.
 
 NORD-10 (2026-11-29, read from the page images of the NORD-10 drawings): 1K to +5 V on BINPUT,
 BCON, BINT10/11/12/13/15, BSKIP and RESTART (sheet 2A27 I/O CONTROL 1027/VII, PDF page 34) and on
 every BD line (sheet 2A11 I/O DATA 1011/II, PDF page 14; BD0 and BD12 drawn in full, the others
 inferred from the fork mark and the count of 16 in the title block). +5 V = logical 0 (figure
 7.4). BA0-BA11 always driven (sheet 2A10 I/O ADDRESS 1010/VI, PDF page 13); BD driven by the CPU
-except while BINPUT is active (sheet 2A11). BA12-BA17: open. ND-100: no `idle` (termination open,
+except while BINPUT is active (sheet 2A11). The path from BINPUT to the BD drivers: the bus
+BINPUT enters the I/O CONTROL card on its pin 24 (1K pull-up) and goes to both inputs (12, 13) of
+gate 7E, a 74132 NAND (changed from a 7400 on 25.9.73, title block of sheet 2A27); its output 11
+is BINPUT1 on card pin 35. The I/O DATA card takes LINPUT1, written "(BINPUT)1", on its pin 37 to
+the disable pins 1 and 15 of the DM8831s 2A, 4A, 6A, 8A. That pin 35 of one card is wired to pin
+37 of the other is inferred from the names (the backwiring list was not checked). With the chip
+files' typical times: 74132 15 ns, DM8831 disable 6/14 ns, enable 14/18 ns, so BD lets go 21-29 ns
+after BINPUT goes active and is driven again 29-33 ns after it goes not active.
+What BD holds between cycles (sheet 2A11): each DM8831 input comes from a 74175 latch (2D, 4D,
+6D, 8D; Q outputs 2, 7, 10, 15) clocked by IBS1 on pin 9, clear pin 1 tied to "1". A 74175 keeps
+its outputs until the next rising clock, so the CPU keeps driving the last value latched by IBS1
+on BD between cycles. Where IBS1 comes from and when it pulses is not on this sheet and was not traced: so "the last value the CPU wrote" is inferred, not proven
+for every instruction. This matches what the catalogue already does (`wdaNotGiven: keep`).
+BA12-BA17: open. ND-100: no `idle` (termination open,
 docs/BUGS.md B36).
 
 Both files hold iox write and iox read (2026-11-29). The handshake is the script step

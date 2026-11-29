@@ -54,7 +54,7 @@ namespace RetroSchematic.Mcp
         /// </returns>
         [McpServerTool(Name = "analyse_page"), Description("Run the page analyser (offline symbol finder, models/README.md) on an original page: finds chips and gates with the position code and chip type read for each, passive parts, circled backplane pins (circle), net-label diamonds (offpage) and wire dots. Every find is a guess (inferred); 'sure' = the detector at least 0.6 and a code read at the symbol. Boxes are in the page's pixels (a PDF page: rendered at 300 dpi). A find that already has a symbol box says which part. The result is kept in the sheet's files (analysis/HASH.json, written on the next save_sheet) with the page picture's hash, the model files' hashes and the analyser version; the next call on the same page uses the kept one when all of these still fit (the report says so), else runs again. again=true always runs. Then accept_find, set_symbol_box and connect_pin_on_page. Allowed read-only (changes no part, pin or signal).")]
         public string AnalysePage([Description("The source page: its number in list_sources")] int source = 1,
-            [Description("Board grid for position codes: empty = from the sheet's bus, or nord-10 (1-19, A-E) or nd-100 (1-29, A-H, J)")] string? board = null,
+            [Description("Board grid for position codes: empty = from the sheet's board type file (its numbers, generation and letters; else from the sheet's bus), or nord-10 (1-19, A-E) or nd-100 (1-29, A-H, J)")] string? board = null,
             [Description("Drawing style: empty = the page-style rule decides, or hand or cad")] string? style = null,
             [Description("true = run the analyser even when a kept analysis fits")] bool again = false)
         {
@@ -70,7 +70,10 @@ namespace RetroSchematic.Mcp
                 throw new McpException("Refused: " + ex.Message, ex);
             }
 
-            BoardGrid grid = GridOf(e.Root, board);
+            // the code range comes from the sheet's board type file; a board asked for by name,
+            // or a sheet without a board type file, uses the analyser's own range for that grid
+            CodeRange range = (string.IsNullOrEmpty(board) ? BoardTemplate.CodeRangeOf(e.Catalog?.Folder, e.Root) : null)
+                ?? PageAnalyser.RangeOf(GridOf(e.Root, board));
             PageStyle? st = string.IsNullOrEmpty(style) ? null
                 : style == "hand" ? PageStyle.Hand
                 : style == "cad" ? PageStyle.Cad
@@ -79,7 +82,7 @@ namespace RetroSchematic.Mcp
             if (e.Catalog != null)
                 ids.UnionWith(e.Catalog.Types());
             SourcePage page = e.Root.Sources![source - 1];
-            AnalysisKey key = StoredAnalysis.KeyFor(picture, dpi, grid, st, ids, PageAnalyser.DefaultModelsDir, PageAnalyser.DefaultThreshold, true);
+            AnalysisKey key = StoredAnalysis.KeyFor(picture, dpi, range, st, ids, PageAnalyser.DefaultModelsDir, PageAnalyser.DefaultThreshold, true);
             string? why = null, made = null;
             PageAnalysis? a = again ? null : StoredAnalysis.Find(e.Files, key, out why, out made);
             string head = "";
@@ -90,7 +93,7 @@ namespace RetroSchematic.Mcp
             else
             {
                 _analyser ??= new PageAnalyser(PageAnalyser.DefaultModelsDir);
-                a = _analyser.Analyse(GreyImage.FromEncoded(picture), grid, ids, st);
+                a = _analyser.Analyse(GreyImage.FromEncoded(picture), range, ids, st);
                 StoredAnalysis.Keep(e.Files, key, a, page.File, page.PdfPage, DateTimeOffset.Now);
                 e.MarkAnalysisKept();
                 if (why != null)

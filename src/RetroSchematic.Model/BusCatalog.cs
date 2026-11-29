@@ -271,7 +271,13 @@ namespace RetroSchematic.Model
                     JsonElement e = drivers[i];
                     string? sid = Str(e, "source");
                     string driverSrc = sid != null && sources.TryGetValue(sid, out string? driverDoc) ? driverDoc : sid ?? "";
-                    CpuDrivers.Add(new BusCpuDriver { Group = Str(e, "group") ?? "", OffWhile = Str(e, "offWhile"), Source = driverSrc + ", " + (Str(e, "page") ?? "") });
+                    BusCpuDriver cd = new() { Group = Str(e, "group") ?? "", OffWhile = Str(e, "offWhile"), Source = driverSrc + ", " + (Str(e, "page") ?? "") };
+                    if (e.TryGetProperty("path", out JsonElement path) && path.ValueKind == JsonValueKind.Array)
+                    {
+                        for (int j = 0; j < path.GetArrayLength(); j++)
+                            cd.Path.Add(new BusCpuDriverStage { Chip = Str(path[j], "chip") ?? "", From = Str(path[j], "from") ?? "", To = Str(path[j], "to") ?? "" });
+                    }
+                    CpuDrivers.Add(cd);
                 }
             }
             for (int i = 0; i < list.GetArrayLength(); i++)

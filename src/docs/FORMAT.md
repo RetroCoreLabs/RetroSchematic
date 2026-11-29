@@ -543,6 +543,7 @@ when the shape it finds is not the board's, uses the whole picture.
 | Field | What it is |
 |---|---|
 | `template` | the board type: `catalog/boards/TEMPLATE.json` gives the board size and where the numbered columns lie (`nord10-card`: 156 x 149 mm, column n centred at 9.99 + (n-1) x 7.62 mm). Without it the board's `ndSystem` picks one. |
+| `generation` | the board type's grid generation this board uses (`generations[].id`), such as `nd100-0.4in`; left out when the type has one grid |
 | `rows` | this board's rows: `[{ name, fromMm, toMm }]`, mm from the finger edge. The rows differ between boards of one type, so each sheet has its own. |
 | `rowsSource` | where the rows came from, as any source |
 | `boxes` | chip boxes set by hand: `[{ ref, xMm, yMm, widthMm, heightMm, rotationDeg }]`, the centre in mm on the component side. A box wins over the grid cell. |
@@ -559,8 +560,23 @@ pin 2k and the one behind it on the solder side pin 2k+1 (see
 A chip's area is the whole cell or cells its position code names: `13D` is column 13, row D;
 `7-8C-D` spans columns 7 to 8 and rows C to D. The solder side is the same grid mirrored left to
 right. The board type files say how they were measured, on which boards, and how sure that is;
-`nd100-card` has no columns yet (no ND-100 chip page has been matched against the photos, so how
-its codes name the places is open).
+`nd100-card` has three grids, one per generation of ND-100 cards (see below).
+
+**Generations and counting from the right (2026-11-29).** A board type may hold
+`generations`: `[{ id, title, columns, cards, measured }]`, each with its own `columns`, instead
+of one `columns`; a sheet names its one in `pcb.generation` (such as `nd100-0.4in`). `columns`
+may say `countFrom`: `left` (the default) or `right`; `firstCentreMm` is then measured from that
+edge. ND-100 cards count from the plug-C corner, which is on the right with the plug edge at
+the top, so `33F` is number 33 from the plug-C end and letter F down from the plug edge. A board
+type may give shared `rows` (the ND-100 letter bands A-H and J); a sheet's own `rows` win. The
+numbers and letters a position code may use (the page reader reads codes only in this range)
+come from the board type: the generation's numbers (all generations together when none is
+named) and the letters of the sheet's rows, else the type's rows, else its `codeLetters`.
+
+```json
+"pcb": { "template": "nd100-card", "generation": "nd100-0.4in",
+  "rows": [ { "name": "A", "fromMm": 0, "toMm": 44.2 }, { "name": "B", "fromMm": 44.2, "toMm": 74.42 } ] }
+```
 
 ```json
 "pcb": { "template": "nord10-card",
