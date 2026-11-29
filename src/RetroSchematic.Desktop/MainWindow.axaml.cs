@@ -189,6 +189,7 @@ namespace RetroSchematic.Desktop
             ExportKiCadItem.IsEnabled = true;
             ExportLogisimItem.IsEnabled = true;
             ExportVerilogItem.IsEnabled = true;
+            ExportVerilogSynthesisItem.IsEnabled = true;
             EditModeItem.IsEnabled = true;
             TbExportPng.IsEnabled = true;
             TbExportSvg.IsEnabled = true;
@@ -1120,13 +1121,17 @@ namespace RetroSchematic.Desktop
             }
         }
 
-        private async void OnExportVerilog(object? sender, RoutedEventArgs e)
+        private void OnExportVerilog(object? sender, RoutedEventArgs e) => ExportVerilog(VerilogForm.Simulation);
+
+        private void OnExportVerilogSynthesis(object? sender, RoutedEventArgs e) => ExportVerilog(VerilogForm.Synthesis);
+
+        private async void ExportVerilog(VerilogForm form)
         {
             if (_session == null)
                 return;
             IStorageFile? file = await StorageProvider.SaveFilePickerAsync(new FilePickerSaveOptions
             {
-                Title = "Export to Verilog",
+                Title = form == VerilogForm.Synthesis ? "Export to Verilog for an FPGA" : "Export to Verilog",
                 DefaultExtension = "v",
                 SuggestedFileName = _session.Netlist.Sheet.Id + ".v",
             });
@@ -1136,9 +1141,9 @@ namespace RetroSchematic.Desktop
             // the same export as the command line's export --verilog and the MCP tool export_verilog
             try
             {
-                VerilogResult result = VerilogExport.Write(_session.Editor.Root, _session.Editor.Catalog);
+                VerilogResult result = VerilogExport.Write(_session.Editor.Root, _session.Editor.Catalog, form);
                 File.WriteAllText(path, result.Text);
-                StatusText.Text = "Exported " + path + ": " + result.Stubs.Count + " chip types or parts not fully modelled, " + result.Warnings.Count + " warnings";
+                StatusText.Text = "Exported " + path + ": " + result.Stubs.Count + " chip types or parts not fully modelled, " + result.Warnings.Count + " warnings" + (form == VerilogForm.Synthesis ? ", " + result.Inputs.Count + " extra inputs of the top module" : "");
             }
             catch (ExportException ex)
             {

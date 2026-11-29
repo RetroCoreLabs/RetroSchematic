@@ -36,9 +36,10 @@ namespace RetroSchematic.Cli
             "retroschematic export <sheet> --logisim <out.circ>         Logisim-evolution 3.8: TTL parts from its TTL library, every\n" +
             "    other part a subcircuit built from its chip file (gates, flip-flops), or empty and named with\n" +
             "    the reason when it cannot be built; an OPEN connection stops it and is listed\n" +
-            "retroschematic export <sheet> --verilog <out.v> [script]   Verilog: a module per chip type from the chip files' behaviour,\n" +
+            "retroschematic export <sheet> --verilog <out.v> [script] [--synthesis]   Verilog: a module per chip type from the chip files' behaviour,\n" +
             "    run as the simulator runs it (0, 1, x, z); with a simulator script also out_tb.v, a test bench\n" +
-            "    with the script's pin changes, times and checks (iverilog -g2012 out.v out_tb.v)\n" +
+            "    with the script's pin changes, times and checks (iverilog -g2012 out.v out_tb.v); --synthesis writes\n" +
+            "    the form for an FPGA tool instead: two values, no delays, clocked registers, buses as multiplexers\n" +
             "retroschematic simulate <sheet> <script> <out.json> [--vcd <out.vcd>] [--mode delays|logic-only]\n" +
             "    run a simulator script (docs/MCP-COVERAGE.md, sim_run_script) on the sheet; writes every step with its time\n" +
             "    and what it did as JSON, and the watched signals as a VCD file; exit 1 when an expect step fails\n" +
@@ -440,10 +441,11 @@ namespace RetroSchematic.Cli
         }
 
         /// <summary>
-        /// export SHEET --verilog OUT.v [SCRIPT]: the Verilog of the sheet, and with a simulator
-        /// script a test bench beside it (OUT_tb.v); the same as the MCP tool export_verilog.
+        /// export SHEET --verilog OUT.v [SCRIPT] [--synthesis]: the Verilog of the sheet, and with a
+        /// simulator script a test bench beside it (OUT_tb.v); --synthesis writes the form for an
+        /// FPGA tool; the same as the MCP tool export_verilog.
         /// </summary>
-        /// <param name="args">
+        /// <param name="commandLine">
         /// The command line.
         /// </param>
         /// <param name="netlist">
@@ -452,8 +454,20 @@ namespace RetroSchematic.Cli
         /// <returns>
         /// 0 when written, 1 when refused, 2 for a wrong command line.
         /// </returns>
-        private static int ExportVerilog(string[] args, Netlist netlist)
+        private static int ExportVerilog(string[] commandLine, Netlist netlist)
         {
+            // --synthesis may stand anywhere after the output file
+            VerilogForm form = VerilogForm.Simulation;
+            int keep = 0;
+            string[] args = new string[commandLine.Length];
+            for (int i = 0; i < commandLine.Length; i++)
+            {
+                if (i >= 4 && commandLine[i] == "--synthesis")
+                    form = VerilogForm.Synthesis;
+                else
+                    args[keep++] = commandLine[i];
+            }
+            Array.Resize(ref args, keep);
             if (args.Length > 5)
             {
                 Console.Error.Write(Help);
@@ -466,7 +480,7 @@ namespace RetroSchematic.Cli
                 VerilogResult design;
                 if (args.Length == 5)
                 {
-                    VerilogTestBenchResult bench = VerilogTestBench.Write(netlist, catalog, File.ReadAllText(args[4]));
+                    VerilogTestBenchResult bench = VerilogTestBench.Write(netlist, catalog, File.ReadAllText(args[4]), form);
                     design = bench.Design;
                     string tb = Path.Combine(Path.GetDirectoryName(Path.GetFullPath(args[3]))!, Path.GetFileNameWithoutExtension(args[3]) + "_tb.v");
                     File.WriteAllText(args[3], design.Text);
@@ -477,7 +491,7 @@ namespace RetroSchematic.Cli
                 }
                 else
                 {
-                    design = VerilogExport.Write(netlist, catalog);
+                    design = VerilogExport.Write(netlist, catalog, form);
                     File.WriteAllText(args[3], design.Text);
                     Console.WriteLine($"Wrote {args[3]}: top module {design.TopModule}");
                 }
@@ -487,6 +501,8 @@ namespace RetroSchematic.Cli
                     Console.WriteLine("Line held at x: " + design.XLines[i]);
                 for (int i = 0; i < design.Warnings.Count; i++)
                     Console.WriteLine("Warning: " + design.Warnings[i]);
+                for (int i = 0; i < design.Inputs.Count; i++)
+                    Console.WriteLine("Input of the top module: " + design.Inputs[i]);
                 return 0;
             }
             catch (ExportException e)

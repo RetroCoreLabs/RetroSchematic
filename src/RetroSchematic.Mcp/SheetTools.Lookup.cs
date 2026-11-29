@@ -329,23 +329,27 @@ namespace RetroSchematic.Mcp
         /// <param name="script">
         /// A simulator script (the sim_script steps), or empty for no test bench.
         /// </param>
+        /// <param name="synthesis">
+        /// True for the form for an FPGA tool (two values, no delays), false for the simulation form.
+        /// </param>
         /// <returns>
         /// The files written and what is not modelled, or why the export was refused.
         /// </returns>
-        [McpServerTool(Name = "export_verilog"), Description("Write the whole design as Verilog, as the command line's export --verilog and File > Export to Verilog do: one module per chip type built from the chip files' behaviour (formulas, stored bits with clock, set, clear and at-once rules, output enables, timing entries), run exactly as the simulator runs it with 0, 1, x and z (for Icarus Verilog, iverilog -g2012); one top module per sheet with a wire per line, open-collector lines resolved as a wired AND with the pull-up, three-state outputs z when disabled. A chip with no model is a module with the right pins and x outputs, listed. With a script (the sim_script steps, switch steps first) a test bench is written beside it (NAME_tb.v) that drives the same pins at the same times and checks the same expected values. An OPEN connection refuses the export. Allowed read-only (writes only the files).")]
-        public string ExportVerilog([Description("Full path of the .v file to write")] string path, [Description("Simulator script for a test bench, or empty")] string script = "")
+        [McpServerTool(Name = "export_verilog"), Description("Write the whole design as Verilog, as the command line's export --verilog and File > Export to Verilog do: one module per chip type built from the chip files' behaviour (formulas, stored bits with clock, set, clear and at-once rules, output enables, timing entries), run exactly as the simulator runs it with 0, 1, x and z (for Icarus Verilog, iverilog -g2012); one top module per sheet with a wire per line, open-collector lines resolved as a wired AND with the pull-up, three-state outputs z when disabled. A chip with no model is a module with the right pins and x outputs, listed. With synthesis true it writes the form for an FPGA tool instead (Verilator, Yosys): two values, no delays, no x or z; each stored bit an always @(posedge ...) register with its at-once set and clear, each line a multiplexer of its enabled drivers (open-collector lines an AND with the pull-up); a level the sheet does not give is an input of the top module, and parts with no synthesisable model (one-shots, analog, memories, no behaviour) are empty modules, all listed. With a script (the sim_script steps, switch steps first) a test bench is written beside it (NAME_tb.v) that drives the same pins at the same times and checks the same expected values. An OPEN connection refuses the export. Allowed read-only (writes only the files).")]
+        public string ExportVerilog([Description("Full path of the .v file to write")] string path, [Description("Simulator script for a test bench, or empty")] string script = "", [Description("True: the form for an FPGA tool (two values, no delays); false: the simulation form")] bool synthesis = false)
         {
             SheetEditor e = Open();
             ExportDesign design = ExportDesign.Build(e.Root, e.Catalog);
             if (!design.Ok)
                 return Refused(design);
             StringBuilder sb = new();
+            VerilogForm form = synthesis ? VerilogForm.Synthesis : VerilogForm.Simulation;
             VerilogResult result;
             try
             {
                 if (script.Length > 0)
                 {
-                    VerilogTestBenchResult bench = VerilogTestBench.Write(e.Root, e.Catalog, script);
+                    VerilogTestBenchResult bench = VerilogTestBench.Write(e.Root, e.Catalog, script, form);
                     result = bench.Design;
                     string tb = Path.Combine(Path.GetDirectoryName(Path.GetFullPath(path))!, Path.GetFileNameWithoutExtension(path) + "_tb.v");
                     File.WriteAllText(path, result.Text);
@@ -356,7 +360,7 @@ namespace RetroSchematic.Mcp
                 }
                 else
                 {
-                    result = VerilogExport.Write(e.Root, e.Catalog);
+                    result = VerilogExport.Write(e.Root, e.Catalog, form);
                     File.WriteAllText(path, result.Text);
                     sb.Append("Wrote ").Append(path).Append(": top module ").Append(result.TopModule).Append('\n');
                 }
@@ -375,6 +379,8 @@ namespace RetroSchematic.Mcp
                 sb.Append("Line held at x: ").Append(result.XLines[i]).Append('\n');
             for (int i = 0; i < result.Warnings.Count; i++)
                 sb.Append("Warning: ").Append(result.Warnings[i]).Append('\n');
+            for (int i = 0; i < result.Inputs.Count; i++)
+                sb.Append("Input of the top module: ").Append(result.Inputs[i]).Append('\n');
             return sb.ToString();
         }
 

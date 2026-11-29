@@ -41,6 +41,24 @@ namespace RetroSchematic.Model
         /// </summary>
         public List<string> Warnings { get; } = new();
 
+        /// <summary>
+        /// Which form was written.
+        /// </summary>
+        public VerilogForm Form { get; set; } = VerilogForm.Simulation;
+
+        /// <summary>
+        /// The synthesisable form only: every extra input of the top module, one line each with
+        /// why it is there (a level the sheet does not give: a line nothing drives, an output of
+        /// a part with no synthesisable model, an open pin).
+        /// </summary>
+        public List<string> Inputs { get; } = new();
+
+        // the synthesisable form: the extra input ports in order, and the output that is 1 while
+        // two enabled drivers of one line drive 0 and 1
+        internal List<string> InputPorts { get; } = new();
+
+        internal string ClashPort { get; set; } = "";
+
         // the Verilog wire of each simulator line and driver, the input port of each connector
         // pin and the instance of each chip, for the test bench
         internal string[] NetWires { get; set; } = System.Array.Empty<string>();

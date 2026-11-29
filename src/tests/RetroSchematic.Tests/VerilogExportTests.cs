@@ -134,6 +134,179 @@ namespace RetroSchematic.Tests
             }
         }
 
+        [TestCase("nord-10/2A50-sync-modem-buffer-1050.rsc")]
+        [TestCase("nd-100/3207-scsi-floppy.rsc")]
+        public void TheSynthesisableForm_HasNoDelaysNoXNoZ(string sheet)
+        {
+            VerilogResult r = VerilogExport.Write(NetlistReader.ReadFile(Path.Combine(TestContext.CurrentContext.TestDirectory, "sheets", sheet)), new ChipCatalog(CatalogFolder), VerilogForm.Synthesis);
+            Assert.That(r.Form, Is.EqualTo(VerilogForm.Synthesis));
+            Assert.That(r.Text, Does.Not.Contain("1'bx").And.Not.Contain("1'bz").And.Not.Contain("===").And.Not.Contain("!==")
+                .And.Not.Contain("#").And.Not.Contain("$time").And.Not.Contain("$realtime").And.Not.Contain("timescale").And.Not.Contain("initial"));
+            Assert.That(r.Text, Does.Contain("always @(posedge").Or.Contain("always @(negedge"));
+            Assert.That(r.Text, Does.Contain("module " + r.TopModule + " ("));
+            Assert.That(r.Text, Does.EndWith("endmodule\n"));
+            // the gate clocks and the at-once set and clear are in the notes
+            Assert.That(string.Join("\n", r.Warnings), Does.Contain("at-once clear:"));
+        }
+
+        [Test]
+        public void TheSynthesisableForm_OfTwoA50_NamesWhatItLeavesOutAndWhy()
+        {
+            VerilogResult r = VerilogExport.Write(NetlistReader.ReadFile(Sheet2A50), new ChipCatalog(CatalogFolder), VerilogForm.Synthesis);
+            string stubs = string.Join("\n", r.Stubs);
+            // the UART has no behaviour, the one-shot has a time: both are empty modules, named
+            Assert.That(stubs, Does.Contain("COM2601: no synthesisable model"));
+            Assert.That(stubs, Does.Contain("is a one-shot"));
+            Assert.That(r.Text, Does.Contain("module rs_COM2601 ("));
+            // their outputs, and the lever whose position is not known, are inputs of the top module
+            Assert.That(string.Join("\n", r.Inputs), Does.Contain("has no synthesisable model"));
+            Assert.That(string.Join("\n", r.Inputs), Does.Contain("lever 1 of switch 15E: its position is not known"));
+            Assert.That(string.Join("\n", r.Warnings), Does.Contain("clock from a gate: 3C (7474)"));
+            // 7474 set and clear together: set wins on the stored bit, named
+            Assert.That(string.Join("\n", r.Warnings), Does.Contain("set and clear together:"));
+            // open-collector lines are a wired AND
+            Assert.That(r.Text, Does.Contain("wired AND of open-collector outputs"));
+        }
+
+        [Test]
+        public void ASynthesisTestBench_RefusesAnXOnAPin()
+        {
+            Netlist sheet = NetlistReader.ReadFile(Sheet2A50);
+            string script = "switch 15E 1 off\nswitch 15E 2 off\nswitch 15E 3 off\nswitch 15E 4 off\nset P.11 X\n";
+            Assert.Throws<ArgumentException>(() => VerilogTestBench.Write(sheet, new ChipCatalog(CatalogFolder), script, VerilogForm.Synthesis));
+        }
+
+        [TestCase("nord-10/2A50-sync-modem-buffer-1050.rsc")]
+        [TestCase("nd-100/3207-scsi-floppy.rsc")]
+        [Category("VerilogTools")]
+        public void TheSynthesisableForm_PassesVerilatorLint(string sheet)
+        {
+            RequireTool("verilator");
+            VerilogResult r = VerilogExport.Write(NetlistReader.ReadFile(Path.Combine(TestContext.CurrentContext.TestDirectory, "sheets", sheet)), new ChipCatalog(CatalogFolder), VerilogForm.Synthesis);
+            string dir = TempDir();
+            try
+            {
+                File.WriteAllText(Path.Combine(dir, "sheet.v"), r.Text);
+                // no --timing: there are no delays to time
+                (int code, string output) = Wsl(dir, "verilator --lint-only -Wno-fatal -Wno-DECLFILENAME -Wno-UNUSEDSIGNAL -Wno-PINCONNECTEMPTY --top-module " + r.TopModule + " sheet.v 2>&1");
+                TestContext.Out.WriteLine(output);
+                Assert.That(code, Is.EqualTo(0), output);
+                Assert.That(output, Does.Not.Contain("MULTIDRIVEN").And.Not.Contain("UNDRIVEN").And.Not.Contain("%Error"), output);
+            }
+            finally
+            {
+                Directory.Delete(dir, true);
+            }
+        }
+
+        // the scripts whose lines the Verilog runs are compared on: the 2A50 IOX writes of
+        // LogicSim2A50Tests (every lever set; lines the simulator leaves at x or z are not compared)
+        private static string[] SynthScripts() => new[]
+        {
+            LogicSim2A50Tests.IoxWrite(0x43, Convert.ToInt32("2215", 8))
+                + "expect IRFTIE_1 1\nexpect IERRIE_1 0\nexpect IACTIVE_1 1\nexpect TEST_1 1\nexpect SCEE_1 0\nexpect CARREN_1 0\nexpect HALF_1 0\n",
+            LogicSim2A50Tests.IoxWrite(0x4B, Convert.ToInt32("2215", 8)) + "expect DEQL_1 0\n",
+        };
+
+        [TestCase(0)]
+        [TestCase(1)]
+        [Category("VerilogTools")]
+        public void TheSynthesisableForm_RunInIcarus_GivesTheSimulatorsValues(int script)
+        {
+            RequireTool("iverilog");
+            VerilogTestBenchResult r = VerilogTestBench.Write(NetlistReader.ReadFile(Sheet2A50), new ChipCatalog(CatalogFolder), SynthScripts()[script], VerilogForm.Synthesis);
+            Assert.That(r.SimFailures, Is.Empty, "the simulator itself");
+            CompareKnownLines(r, RunIcarus(r.Design.Text, r.Text));
+        }
+
+        [TestCase(0)]
+        [TestCase(1)]
+        [Category("VerilogTools")]
+        public void TheSynthesisableForm_RunInVerilator_GivesTheSimulatorsValues(int script)
+        {
+            RequireTool("verilator");
+            VerilogTestBenchResult r = VerilogTestBench.Write(NetlistReader.ReadFile(Sheet2A50), new ChipCatalog(CatalogFolder), SynthScripts()[script], VerilogForm.Synthesis);
+            Assert.That(r.SimFailures, Is.Empty, "the simulator itself");
+            string dir = TempDir();
+            try
+            {
+                File.WriteAllText(Path.Combine(dir, "sheet.v"), r.Design.Text);
+                File.WriteAllText(Path.Combine(dir, "tb.v"), r.Text);
+                (int code, string output) = Wsl(dir, "verilator --binary --timing -CFLAGS -fcoroutines --timescale 1ps/1fs -Wno-fatal -Wno-lint -Wno-style -Wno-TIMESCALEMOD --top-module tb -o tb sheet.v tb.v >build.log 2>&1 && ./obj_dir/tb 2>&1 || cat build.log");
+                Assert.That(code, Is.EqualTo(0), output);
+                CompareKnownLines(r, output);
+            }
+            finally
+            {
+                Directory.Delete(dir, true);
+            }
+        }
+
+        [TestCase("nord-10/2A50-sync-modem-buffer-1050.rsc")]
+        [TestCase("nd-100/3207-scsi-floppy.rsc")]
+        [Category("VerilogTools")]
+        public void TheSynthesisableForm_IsBuiltByYosys(string sheet)
+        {
+            RequireTool("yosys");
+            VerilogResult r = VerilogExport.Write(NetlistReader.ReadFile(Path.Combine(TestContext.CurrentContext.TestDirectory, "sheets", sheet)), new ChipCatalog(CatalogFolder), VerilogForm.Synthesis);
+            string dir = TempDir();
+            try
+            {
+                File.WriteAllText(Path.Combine(dir, "sheet.v"), r.Text);
+                (int code, string output) = Wsl(dir, "yosys -q -p 'read_verilog sheet.v; synth -top " + r.TopModule + "; stat' 2>&1");
+                TestContext.Out.WriteLine(output);
+                Assert.That(code, Is.EqualTo(0), output);
+                Assert.That(output, Does.Not.Contain("ERROR"), output);
+            }
+            finally
+            {
+                Directory.Delete(dir, true);
+            }
+        }
+
+        // compares the lines the simulator knows (0 or 1); x and z lines have no two-value form
+        private static void CompareKnownLines(VerilogTestBenchResult r, string output)
+        {
+            string[] lines = output.Replace("\r", "", StringComparison.Ordinal).Split('\n');
+            int checks = 0;
+            int compared = 0;
+            List<string> differ = new();
+            bool result = false;
+            for (int i = 0; i < lines.Length; i++)
+            {
+                string[] w = lines[i].Split(' ', StringSplitOptions.RemoveEmptyEntries);
+                if (w.Length == 0)
+                    continue;
+                Assert.That(w[0], Is.Not.EqualTo("CLASH"), lines[i]);
+                if (w[0] == "CHECK")
+                {
+                    checks++;
+                    Assert.That(w[5], Is.EqualTo("ok"), lines[i]);
+                }
+                else if (w[0] == "LINE")
+                {
+                    int index = int.Parse(w[1], CultureInfo.InvariantCulture);
+                    SimValue v = r.LineValues[index];
+                    if (v != SimValue.Low && v != SimValue.High)
+                        continue;
+                    string want = v == SimValue.High ? "1" : "0";
+                    if (w[2] != want)
+                        differ.Add(r.LineKeys[index] + ": Verilog " + w[2] + ", simulator " + want);
+                    compared++;
+                }
+                else if (w[0] == "RESULT")
+                {
+                    result = true;
+                    Assert.That(w[2], Is.EqualTo("0"), lines[i]);
+                }
+            }
+            Assert.That(result, Is.True, "the test bench did not finish:\n" + output);
+            Assert.That(checks, Is.EqualTo(r.Checks));
+            Assert.That(compared, Is.GreaterThan(0));
+            TestContext.Out.WriteLine(compared + " of " + r.LineKeys.Count + " lines compared (the others x or z in the simulator), " + r.Checks + " checks, " + r.Skipped + " left out");
+            Assert.That(differ, Is.Empty, string.Join("\n", differ));
+        }
+
         private static void CompareWithSimulator(VerilogTestBenchResult r, string output)
         {
             string[] lines = output.Replace("\r", "", StringComparison.Ordinal).Split('\n');

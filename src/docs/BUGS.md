@@ -788,7 +788,7 @@ wrong (checked by moving the AND input by 10).
 
 Still: the supply pins of TTL library parts have no port in Logisim (VccGndPorts is left off).
 
-## B30 - Verilog export: written for simulation, not for an FPGA (opened 2026-11-29)
+## B30 - Verilog export: written for simulation, not for an FPGA (opened 2026-11-29, synthesisable form written 2026-11-29; parts stay open)
 
 **What it is.** `VerilogExport` writes each chip as the simulator runs it: values 0, 1, x and z,
 each chip worked out 1 fs after its lines change, stored bits moved by the simulator's own
@@ -803,7 +803,40 @@ values) can only lint it.
 multiplexer of its enabled drivers, each open-collector line an AND, no delays; the gate clocks
 and at-once set/clear (already listed in `VerilogResult.Warnings`) reviewed by the owner;
 checked with Verilator (two values) against the simulator on scripts whose lines never hold x,
-then Yosys. Not started.
+then Yosys.
+
+**Fixed (2026-11-29).** `VerilogForm.Synthesis` (`Model/Export/VerilogExport.Synth.cs`; CLI
+`export --verilog OUT.v [script] --synthesis`, MCP `export_verilog` with `synthesis` true, File >
+Export to Verilog for an FPGA) writes it from the same built simulation: two values, no delays, no
+x, z or `===`. Each driver is a value and an enable; a line is a multiplexer of its enabled
+drivers, an open-collector line an AND with the pull-up. A clocked bit is an
+`always @(posedge ...)` register; a bit with at-once inputs also has a latch that holds the forced
+value and a register that says which of the two is the bit, so it follows the at-once inputs as
+long as they act, as the simulator does (a plain `posedge set` register would not, when one
+at-once input lets go while another still acts). Gate clocks and at-once set, clear and rules are
+in the export notes. Checked (tests marked `VerilogTools`): Verilator lint passes on 2A50 and
+3207; Yosys 0.9 `synth` builds both; the two 2A50 IOX-write scripts of LogicSim2A50Tests (modem 1
+address 103 with data 2215, modem 2 address 113) run in Icarus and in Verilator give the
+simulator's value on every line it knows and pass every expect.
+
+**Still open:**
+
+- not every line is compared: in those two scripts 73 and 93 of the 194 lines of 2A50 are x or z
+  in the simulator (parts with no model, lines nothing drives), so two values cannot be checked
+  there. No script runs with every line known; 3207 has no scripts yet;
+- parts with no synthesisable model are empty modules, and what their outputs drive comes in as
+  inputs of the top module (named with the reason): one-shots (74221 on 2A50), analog conditions
+  (75154), memories, parts with no behaviour (COM2601), parts with no chip file (VP12/12). Every
+  level the sheet does not give (a line nothing drives and nothing pulls, a supply that is not a
+  logic level, an open pin) is such an input too: 255 on 2A50;
+- where set and clear act together and the chip file says neither wins (7474), set wins on the
+  stored bit (as the Logisim export, owner decision in B31); the simulator gives x there;
+- two enabled drivers on one line: the first one wins; output `rs_clash` is 1 while two drive 0
+  and 1 (the simulator gives x). No test drives a clash;
+- Verilator lint warns of latches (LATCH) and of loops through gates (UNOPTFLAT, for instance
+  TINT_1 on 2A50): these are the card's own loops and level latches, not checked on hardware;
+- the stored bits start at whatever the tool gives (the simulator starts them at x);
+- not tried on a real FPGA board.
 
 ## B31 - Logisim export: parts that still stay empty, and what a built part does differently (opened 2026-11-29)
 

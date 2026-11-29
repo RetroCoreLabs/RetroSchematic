@@ -30,6 +30,12 @@ namespace RetroSchematic.Model
         public int Checks { get; set; }
 
         /// <summary>
+        /// The synthesisable form only: the expect steps left out because two values cannot show
+        /// them (an expect of x, or of z on a line).
+        /// </summary>
+        public int Skipped { get; set; }
+
+        /// <summary>
         /// The expect steps that failed in the simulator.
         /// </summary>
         public List<string> SimFailures { get; set; } = new();

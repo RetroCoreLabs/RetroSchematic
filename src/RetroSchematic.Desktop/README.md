@@ -63,6 +63,8 @@ reading of a real drawing) with every kind of connection in it.
 | File > Save sheet / Save sheet as | write the sheet as nd-netlist JSON, with every position |
 | File > Save as SVG | the drawing as shown, as an SVG file |
 | File > Export PNG | the whole sheet as a picture, twice the drawing size |
+| File > Export to Verilog | the whole design as Verilog that runs as the simulator runs it (0, 1, x, z and the delays; for Icarus Verilog) |
+| File > Export to Verilog for an FPGA | the synthesisable form for an FPGA tool (Verilator, Yosys): two values, no delays, stored bits as clocked registers, each line a multiplexer of its enabled drivers. Parts that cannot be built this way (one-shots, analog parts, parts with no behaviour) are empty modules, and every level the sheet does not give is an input of the top module; the command line prints both lists (`export --verilog OUT.v --synthesis`) |
 | Edit > Edit mode | switch between read-only (every change refused) and edit mode |
 | Edit > Undo / Redo | step back and forward through changes |
 | View > Show pin numbers / Show board positions / Show port arrows | hide or show them (the toolbar buttons too) |

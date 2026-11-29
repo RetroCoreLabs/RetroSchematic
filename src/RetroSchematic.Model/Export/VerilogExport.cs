@@ -29,8 +29,8 @@ namespace RetroSchematic.Model
     /// simulator takes (the largest typical delay of the entries whose input changed, 1 ns where
     /// none matches), keeping only the newest value when it changes again before then. So the
     /// modules are for simulation (Icarus Verilog, 4 values); Verilator runs only 2 values and
-    /// is used for the lint check. A form for an FPGA (plain clocked registers, buses as
-    /// multiplexers) is not written yet (docs/BUGS.md B30).
+    /// is used for the lint check. The form for an FPGA (two values, plain clocked registers, buses as
+    /// multiplexers) is <see cref="VerilogForm.Synthesis"/>, written by VerilogExport.Synth.cs.
     /// </para>
     /// <para>
     /// Lines: each chip output is a driver wire. An open-collector output gives 0 or z (lets go),
@@ -47,7 +47,7 @@ namespace RetroSchematic.Model
     /// 1 fs later, so every change of one moment is seen at once, as in the simulator.
     /// </para>
     /// </remarks>
-    public static class VerilogExport
+    public static partial class VerilogExport
     {
         // the helper functions every chip module holds (Verilog-2001 has no shared functions)
         private const string Helpers =
@@ -143,14 +143,64 @@ namespace RetroSchematic.Model
         public static VerilogResult Write(Netlist sheet, ChipCatalog? catalog, IReadOnlyList<VerilogLever> levers)
             => Write(sheet, catalog, levers, out _);
 
+        /// <summary>
+        /// Writes the Verilog of a sheet in the form asked for, with the switch levers as the
+        /// sheet sets them.
+        /// </summary>
+        /// <param name="sheet">
+        /// The sheet; a sheet with blocks is flattened.
+        /// </param>
+        /// <param name="catalog">
+        /// The chip catalogue.
+        /// </param>
+        /// <param name="form">
+        /// For simulation (four values, delays) or for an FPGA tool (two values, no delays).
+        /// </param>
+        /// <returns>
+        /// The text and what it could not model.
+        /// </returns>
+        /// <exception cref="ExportException">
+        /// The sheet has an OPEN connection or another export problem; every one is listed.
+        /// </exception>
+        public static VerilogResult Write(Netlist sheet, ChipCatalog? catalog, VerilogForm form)
+            => Write(sheet, catalog, Array.Empty<VerilogLever>(), form, out _);
+
+        /// <summary>
+        /// Writes the Verilog of a sheet in the form asked for, with some switch levers set.
+        /// </summary>
+        /// <param name="sheet">
+        /// The sheet; a sheet with blocks is flattened.
+        /// </param>
+        /// <param name="catalog">
+        /// The chip catalogue.
+        /// </param>
+        /// <param name="levers">
+        /// The levers to set.
+        /// </param>
+        /// <param name="form">
+        /// For simulation (four values, delays) or for an FPGA tool (two values, no delays).
+        /// </param>
+        /// <returns>
+        /// The text and what it could not model.
+        /// </returns>
+        /// <exception cref="ExportException">
+        /// The sheet has an OPEN connection or another export problem; every one is listed.
+        /// </exception>
+        public static VerilogResult Write(Netlist sheet, ChipCatalog? catalog, IReadOnlyList<VerilogLever> levers, VerilogForm form)
+            => Write(sheet, catalog, levers, form, out _);
+
         internal static VerilogResult Write(Netlist sheet, ChipCatalog? catalog, IReadOnlyList<VerilogLever> levers, out LogicSim sim)
+            => Write(sheet, catalog, levers, VerilogForm.Simulation, out sim);
+
+        internal static VerilogResult Write(Netlist sheet, ChipCatalog? catalog, IReadOnlyList<VerilogLever> levers, VerilogForm form, out LogicSim sim)
         {
             ExportDesign design = ExportDesign.Build(sheet, catalog);
             design.ThrowIfNotOk();
             sim = new LogicSim(sheet, catalog);
             for (int i = 0; i < levers.Count; i++)
                 sim.SetSwitch(levers[i].Ref, levers[i].Lever, levers[i].On);
-            return Write(sim, string.IsNullOrEmpty(sheet.Sheet.Id) ? "sheet" : sheet.Sheet.Id);
+            string id = string.IsNullOrEmpty(sheet.Sheet.Id) ? "sheet" : sheet.Sheet.Id;
+            return form == VerilogForm.Synthesis ? WriteSynthesis(sim, id) : Write(sim, id);
         }
 
         /// <summary>

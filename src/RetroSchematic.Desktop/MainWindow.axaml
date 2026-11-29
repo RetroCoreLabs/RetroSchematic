@@ -43,6 +43,8 @@
                   ToolTip.Tip="Logisim-evolution 3.8 (.circ): TTL library parts where Logisim has the same part, every other part a subcircuit built from its chip file (gates and flip-flops), or empty when it cannot be built; refused, with the list, when a connection is OPEN"/>
         <MenuItem Header="Export to _Verilog..." Click="OnExportVerilog" x:Name="ExportVerilogItem" IsEnabled="False"
                   ToolTip.Tip="Verilog (.v): a module per chip type made from the chip files' behaviour, run as the simulator runs it (0, 1, x, z; for Icarus Verilog); chips with no model are listed; refused, with the list, when a connection is OPEN"/>
+        <MenuItem Header="Export to Verilog for an _FPGA..." Click="OnExportVerilogSynthesis" x:Name="ExportVerilogSynthesisItem" IsEnabled="False"
+                  ToolTip.Tip="Verilog (.v) for an FPGA tool (Verilator, Yosys): two values, no delays; stored bits as clocked registers, each line a multiplexer of its enabled drivers; parts with no synthesisable model (one-shots, analog, no behaviour) are empty modules and levels the sheet does not give are inputs, all listed"/>
         <Separator/>
         <!-- per-user Windows file association (HKEY_CURRENT_USER only, no administrator rights) -->
         <MenuItem Header="Open .rsc/.rsx files with RetroSchematic" Click="OnAssociate" x:Name="AssociateItem"/>

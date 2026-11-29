@@ -203,11 +203,14 @@ command-line tool and an MCP tool can do the same.
 
 Written: `Model/Export/VerilogExport.cs` and `VerilogTestBench.cs` (CLI `export --verilog`, MCP
 `export_verilog`, File > Export to Verilog); the 2A50 IOX write runs in Icarus with the
-simulator's values on every line, and both cards pass Verilator lint. Still open:
+simulator's values on every line, and both cards pass Verilator lint. The synthesisable form
+(`VerilogExport.Synth.cs`, `--synthesis`, MCP `synthesis`, File > Export to Verilog for an FPGA)
+passes Verilator lint and Yosys 0.9 `synth` on both cards, and the two 2A50 IOX writes run in
+Icarus and Verilator with the simulator's value on every line it knows. Still open:
 
-- a form for an FPGA (BUGS.md B30): stored bits as plain clocked registers, three-state buses
-  as multiplexers, no x or z, no delays; then synthesis with Yosys (Yosys 0.9 in WSL is from
-  2019: stay with plain Verilog or update it), then a real FPGA board;
+- the synthesisable form (BUGS.md B30): lines the simulator leaves at x are not compared (73 and
+  93 of 194 on 2A50), set wins where set and clear act together on a 7474, two drivers at once
+  only raise `rs_clash`; then a real FPGA board;
 - test benches for more scripts: every script of LogicSim2A50Tests (today two), and 3207 once it
   has scripts.
 
