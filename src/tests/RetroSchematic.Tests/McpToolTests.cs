@@ -143,8 +143,10 @@ namespace RetroSchematic.Tests
             // export_kicad and export_logisim (PLAN section 4, 2026-11-29) 107; export_verilog 108;
             // the named layouts (list_layouts, choose_layout, add_layout, copy_layout,
             // rename_layout, delete_layout; 2026-11-29) 114; + turn_part (2026-11-29) 115;
-            // sim_bus (names the bus for the simulator, 2026-11-29) 116
-            Assert.That(tools, Is.EqualTo(116));
+            // sim_bus (names the bus for the simulator, 2026-11-29) 116; the window tools
+            // (window_list, window_topics, window_view, window_selection, window_problems,
+            // window_picture; 2026-11-29) 122
+            Assert.That(tools, Is.EqualTo(122));
             Assert.That(typeof(SheetTools).GetCustomAttribute<McpServerToolTypeAttribute>(), Is.Not.Null);
         }
 

@@ -335,7 +335,8 @@
           </StackPanel>
         </StackPanel>
         <Border Classes="panel-border" Margin="0,6" ClipToBounds="True">
-          <Grid>
+          <!-- the drawing area; the window link's picture topic draws this (MainWindow.Link.cs) -->
+          <Grid x:Name="DrawingArea">
             <c:SchematicCanvas x:Name="Canvas"/>
             <!-- the original page and the board photos, each with its own zoom -->
             <c:ImageView x:Name="OriginalView" IsVisible="False" EmptyText="This sheet has no original page"/>

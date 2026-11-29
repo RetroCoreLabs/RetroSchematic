@@ -378,6 +378,12 @@ standard input and output: `new_sheet` (with the machine bus: nord-10, nd-100 or
 [MCP coverage](../docs/MCP-COVERAGE.md). It uses the same `SheetEditor`, so the
 rules are the same as in the window.
 
+The server can also ask this window what it shows: while the window runs it keeps a record of
+the view, the pick, the Details and status text and the problems on screen, and answers the
+server's `window_*` tools over a local pipe only you can open (nothing goes on the network and
+nothing is written to a file). `window_picture` gets a PNG of the drawing area drawn by the window
+itself, never a screen capture. See [MCP coverage](../docs/MCP-COVERAGE.md), the window tools.
+
 ## Themes
 
 The themes and their colours are RetroCommander's, so both programs look the same under one

@@ -202,3 +202,26 @@ The CLI: `retroschematic simulate <sheet> <script> <out.json> [--vcd <out.vcd>] 
 writes every step with its time, what it said and any value read as JSON, and the watched
 signals as a VCD file; exit 1 when an expect fails. `tools/sim-bus-example.py` drives the same
 steps one call at a time through this MCP server with the official MCP Python package.
+
+### The window tools (added 2026-11-29)
+
+The MCP server can ask the running window what it shows, so "what is on screen, what is wrong
+here" needs no description. The window keeps an in-memory record of what it shows
+(`Model/WindowLink/ShownState.cs`, filled by `Desktop/MainWindow.Link.cs` after every click, key,
+wheel turn, list pick and status bar change, once a second while a simulation runs, and again for
+every question). While it runs it serves a named pipe, `retroschematic-window-<process number>`
+(`Model/WindowLink/WindowLinkServer.cs`): only this user can open it, and callers over the network
+are refused in its access list. Nothing is written to a file. Each question is one small answer;
+the tools only read, they never change the window or the sheet open in the server.
+
+| Tool | What it does |
+|---|---|
+| `window_list` | the windows running for this user, each with its process number and card file |
+| `window_topics` | the list of things the window can tell |
+| `window_view` | card file, view (our drawing, original page N, PCB component or solder side, whole card, overview), level and drawn page, layout, symbol style, zoom, edit mode and tool, simulation on/off and time, every View toggle, the active settings |
+| `window_selection` | the pick (chip, pin, signal) and its signal, the trace, the chip picked on a photo, hover text, status bar text, warnings shown, the whole Details panel text |
+| `window_problems` | the sheet check of the window's sheet as it is in its memory, and the drawing warnings of what is shown (buses not drawn, rerouted wires, label notes, bus and photo warnings) |
+| `window_picture` | a PNG of the drawing area, drawn by the window into a bitmap (never a screen capture); `maxWidth` scales it down |
+
+With no window running each tool says so. With several, a tool refuses to guess and names them;
+pass `window=<process number>` (from `window_list`).

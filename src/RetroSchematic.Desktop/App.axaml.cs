@@ -40,6 +40,9 @@ namespace RetroSchematic.Desktop
                 if (!string.IsNullOrEmpty(path) && File.Exists(path))
                     window.TryOpen(path);
                 desktop.MainWindow = window;
+                // the local pipe the MCP server's window_* tools ask what is shown (current user
+                // only, nothing on the network); the headless tests start it themselves
+                window.StartLink();
             }
             base.OnFrameworkInitializationCompleted();
         }
