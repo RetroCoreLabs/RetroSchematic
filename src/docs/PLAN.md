@@ -304,26 +304,19 @@ Blocks follow FORMAT.md, "Format version 2". Buses follow FORMAT.md, `layout.bus
 
 ## 9. Logic simulator and its MCP tools
 
-Built after the chip behaviour data in section 2, because it runs on it.
+The engine and its MCP tools are in `Model/Sim/` and docs/MCP-COVERAGE.md. Still open:
 
-- An event-driven engine in the library, run from the chip behaviour fields: the formulas, clock
-  edges, set and clear pins, output enable, and open-collector lines pulled up as wired AND.
-  It uses X for unknown values and for conflicts. The datasheet delays are optional. The
-  window's run and step buttons use the same engine.
-- MCP tools:
-  - `sim_reset`, `sim_set_pin`: set a connector pin (`P.n`, `F.n`, later ND-100 rows) or any
-    signal to 0, 1 or not driven;
-  - `sim_read`: one signal, one chip pin, or every signal and chip at once, each with its value
-    and what drives it;
-  - `sim_run_script`: steps that set pins, wait a time or "until stable", pulse a pin (a strobe
-    low for 100 ns), and read or expect values. It returns a table per step and a timing record
-    of chosen signals, with a VCD file for a waveform viewer;
-  - `sim_expect`: fails loudly when a value is wrong.
-- A part with no model (COM2601) has unknown outputs unless the script sets them as test
-  inputs, and the result says so.
-- Test: an IOX write on 2A50. Set BA0-9 to the device address and BD0-15 to 2215 octal, pulse
-  IOXE low, then read the IRFTIE, IERRIE and TEST flip-flops and LEV12. They must come out as
-  `docs/2A50-reading.md` says.
+- the window's run and step buttons, on the same engine;
+- setup, hold and pulse-width limits (`timingLimits`) are not checked; a run should report each
+  one broken (their pin names have the same loose words as B23);
+- timing entries with pin names (BUGS.md B23), so the datasheet delays are used everywhere;
+- memory contents: a PROM's or PAL's fuse map, when one is found, given to the simulator; and a
+  RAM's written words held (today every memory data output is X while it drives);
+- a 74123 retrigger lockout (retrigger before 0.22 Cext ns after the first trigger is ignored,
+  SN54122 datasheet) is not run;
+- analog conditions (75154 line receiver thresholds) have no level, so the modem side of 2A50 is
+  X; a way to give a line receiver's input as "on" or "off" in a script;
+- ICW bit 7 on 2A50 (BUGS.md B24).
 
 ## 10. Web version (low priority - last)
 

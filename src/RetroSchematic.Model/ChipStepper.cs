@@ -24,7 +24,7 @@ namespace RetroSchematic.Model
     /// </para>
     /// <para>
     /// One-shots (a pulse of a measured length) and memory arrays are not run; the constructor
-    /// refuses such a chip (docs/BUGS.md B19).
+    /// refuses such a chip: they need time, and the timed simulator <see cref="LogicSim"/> runs them (docs/BUGS.md B21).
     /// </para>
     /// </remarks>
     public sealed class ChipStepper
@@ -57,7 +57,7 @@ namespace RetroSchematic.Model
         /// The chip has no runnable behaviour.
         /// </exception>
         /// <exception cref="NotSupportedException">
-        /// The chip has a one-shot or a memory array (BUGS.md B19).
+        /// The chip has a one-shot or a memory array (BUGS.md B21; use LogicSim).
         /// </exception>
         public ChipStepper(ChipInfo chip)
         {
@@ -65,7 +65,7 @@ namespace RetroSchematic.Model
             if (_b.Kind != "logic")
                 throw new ArgumentException("Chip " + chip.Id + " has no logic behaviour: " + _b.Reason, nameof(chip));
             if (_b.Memory != null)
-                throw new NotSupportedException("Chip " + chip.Id + ": the stepper does not run memory arrays (BUGS.md B19).");
+                throw new NotSupportedException("Chip " + chip.Id + ": the stepper does not run memory arrays (BUGS.md B21; use LogicSim).");
             List<string> keys = ChipTruthTables.PinKeys(chip);
             _names = _b.Names(keys);
             _internals = ChipTruthTables.Internals(_b, _names);
@@ -78,7 +78,7 @@ namespace RetroSchematic.Model
             {
                 StoredBit s = _b.Stored[i];
                 if (s.Kind == "one-shot")
-                    throw new NotSupportedException("Chip " + chip.Id + ": the stepper does not run one-shots (BUGS.md B19).");
+                    throw new NotSupportedException("Chip " + chip.Id + ": the stepper does not run one-shots (BUGS.md B21; use LogicSim).");
                 _stored[s.Name] = X;
                 _next[i] = Read(s.Next);
                 _clockWhen[i] = s.Clock != null && s.Clock.When.Length > 0 ? ReadExpression(s.Clock.When) : null;

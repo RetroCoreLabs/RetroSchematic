@@ -1,0 +1,359 @@
+//
+// SPDX-License-Identifier: MIT
+// Copyright (c) 1985-2026 Ronny Hansen
+// RetroCore Labs — https://github.com/RetroCoreLabs
+//
+
+using System;
+using System.Collections.Generic;
+using System.IO;
+using NUnit.Framework;
+using RetroSchematic.Model;
+
+namespace RetroSchematic.Tests
+{
+    /// <summary>
+    /// The logic simulator (Model/Sim/LogicSim) on small sheets made here: a 7474 and a 74161
+    /// against their datasheet function tables, a 74221 one-shot timed from its R and C, and
+    /// the line rules (wired AND, conflicts, open connections, parts with no model).
+    /// </summary>
+    [TestFixture]
+    public class LogicSimTests
+    {
+        private static readonly string CatalogFolder = Path.Combine(TestContext.CurrentContext.TestDirectory, "catalog");
+
+        /// <summary>
+        /// A sheet with the given parts and signals; each signal is "NAME:REF.PIN REF.PIN ...",
+        /// a pin with a trailing ? has an open connection.
+        /// </summary>
+        private static Netlist Sheet(string[] parts, string[] nets)
+        {
+            Netlist n = new() { Format = "nd-netlist", FormatVersion = 1 };
+            for (int i = 0; i < parts.Length; i++)
+            {
+                string[] w = parts[i].Split(' ');
+                n.Parts.Add(new Part { Ref = w[0], Type = w[1], Value = w.Length > 2 ? w[2] : null });
+            }
+            for (int i = 0; i < nets.Length; i++)
+            {
+                int colon = nets[i].IndexOf(':');
+                Net net = new() { Name = nets[i].Substring(0, colon), Active = ActiveLevel.None };
+                string[] pins = nets[i].Substring(colon + 1).Split(' ', StringSplitOptions.RemoveEmptyEntries);
+                for (int k = 0; k < pins.Length; k++)
+                {
+                    bool open = pins[k].EndsWith('?');
+                    net.Pins.Add(new PinReference { At = open ? pins[k].TrimEnd('?') : pins[k], Confidence = open ? Confidence.Open : Confidence.Read });
+                }
+                n.Nets.Add(net);
+            }
+            return n;
+        }
+
+        private static LogicSim Sim(string[] parts, string[] nets) => new(Sheet(parts, nets), new ChipCatalog(CatalogFolder));
+
+        private static LogicSim A7474()
+            => Sim(new[] { "U1 7474" }, new[]
+            {
+                "CLR:U1.1 P.1", "D:U1.2 P.2", "CK:U1.3 P.3", "PR:U1.4 P.4", "Q:U1.5", "QN:U1.6",
+                "VCC:U1.14", "GND:U1.7",
+            });
+
+        private static void Set(LogicSim s, string pin, int v)
+        {
+            s.Set(pin, v == 1 ? SimValue.High : SimValue.Low);
+            Assert.That(s.RunUntilStable(1_000_000), Is.True);
+        }
+
+        // ---- 7474: TI TTL Data Book, function table (chip file 7474.json, 5-22) ----
+
+        [Test]
+        public void A7474_FollowsItsFunctionTable()
+        {
+            LogicSim s = A7474();
+            // power-up: the stored bit is X, as a real chip's is
+            Assert.That(s.Read("Q"), Is.EqualTo(SimValue.Unknown));
+            Set(s, "P.3", 0);
+            Set(s, "P.2", 0);
+            // PR low, CLR high: Q = H, Q' = L
+            Set(s, "P.1", 1);
+            Set(s, "P.4", 0);
+            Assert.That((s.Read("Q"), s.Read("QN")), Is.EqualTo((SimValue.High, SimValue.Low)));
+            // PR high, CLR low: Q = L, Q' = H
+            Set(s, "P.4", 1);
+            Set(s, "P.1", 0);
+            Assert.That((s.Read("Q"), s.Read("QN")), Is.EqualTo((SimValue.Low, SimValue.High)));
+            // PR low, CLR low: Q = H and Q' = H
+            Set(s, "P.4", 0);
+            Assert.That((s.Read("Q"), s.Read("QN")), Is.EqualTo((SimValue.High, SimValue.High)));
+            // both high again at the same moment: the bit left is not given by the datasheet, so X
+            s.Set("P.4", SimValue.High);
+            s.Set("P.1", SimValue.High);
+            Assert.That(s.RunUntilStable(1_000_000), Is.True);
+            Assert.That(s.Read("Q"), Is.EqualTo(SimValue.Unknown));
+            // rising CK with D high: Q = H; with D low: Q = L
+            Set(s, "P.2", 1);
+            Set(s, "P.3", 1);
+            Assert.That((s.Read("Q"), s.Read("QN")), Is.EqualTo((SimValue.High, SimValue.Low)));
+            Set(s, "P.3", 0);
+            Set(s, "P.2", 0);
+            // CK low, D changes: hold
+            Assert.That(s.Read("Q"), Is.EqualTo(SimValue.High));
+            Set(s, "P.3", 1);
+            Assert.That((s.Read("Q"), s.Read("QN")), Is.EqualTo((SimValue.Low, SimValue.High)));
+            // CK falls: hold
+            Set(s, "P.2", 1);
+            Set(s, "P.3", 0);
+            Assert.That(s.Read("Q"), Is.EqualTo(SimValue.Low));
+            Assert.That(s.Conflicts, Is.Empty);
+        }
+
+        [Test]
+        public void A7474_ClockToQ_TakesTheDatasheetsTypicalDelay()
+        {
+            LogicSim s = A7474();
+            Set(s, "P.1", 1);
+            Set(s, "P.4", 1);
+            Set(s, "P.3", 0);
+            Set(s, "P.2", 0);
+            Set(s, "P.3", 1);
+            Set(s, "P.3", 0);
+            Set(s, "P.2", 1);
+            Assert.That(s.Read("Q"), Is.EqualTo(SimValue.Low));
+            // 1CK -> 1Q tPLH typical 14 ns (7474.json timing)
+            s.Set("P.3", SimValue.High);
+            s.RunFor(13_999);
+            Assert.That(s.Read("Q"), Is.EqualTo(SimValue.Low));
+            s.RunFor(1);
+            Assert.That(s.Read("Q"), Is.EqualTo(SimValue.High));
+            // and tPHL typical 20 ns
+            Set(s, "P.3", 0);
+            Set(s, "P.2", 0);
+            s.Set("P.3", SimValue.High);
+            s.RunFor(19_999);
+            Assert.That(s.Read("Q"), Is.EqualTo(SimValue.High));
+            s.RunFor(1);
+            Assert.That(s.Read("Q"), Is.EqualTo(SimValue.Low));
+        }
+
+        // ---- 74161: TI TTL Data Book, function description and typical sequence (7-190) ----
+
+        private static LogicSim A74161()
+            => Sim(new[] { "U1 74161" }, new[]
+            {
+                "CLR:U1.1 P.1", "CK:U1.2 P.2", "A:U1.3 P.3", "B:U1.4 P.4", "C:U1.5 P.5", "D:U1.6 P.6",
+                "ENP:U1.7 P.7", "ENT:U1.10 P.10", "LOAD:U1.9 P.9",
+                "QA:U1.14", "QB:U1.13", "QC:U1.12", "QD:U1.11", "RCO:U1.15", "VCC:U1.16", "GND:U1.8",
+            });
+
+        private static int Count(LogicSim s)
+        {
+            string[] q = { "QA", "QB", "QC", "QD" };
+            int v = 0;
+            for (int i = 0; i < 4; i++)
+            {
+                SimValue b = s.Read(q[i]);
+                Assert.That(b, Is.Not.EqualTo(SimValue.Unknown), q[i] + " is X: " + s.Explain(q[i]));
+                v |= (b == SimValue.High ? 1 : 0) << i;
+            }
+            return v;
+        }
+
+        private static void Clock(LogicSim s)
+        {
+            Set(s, "P.2", 1);
+            Set(s, "P.2", 0);
+        }
+
+        [Test]
+        public void A74161_ClearsLoadsCountsAndHolds_AsItsFunctionTableSays()
+        {
+            LogicSim s = A74161();
+            Set(s, "P.2", 0);
+            Set(s, "P.9", 1);
+            Set(s, "P.7", 1);
+            Set(s, "P.10", 1);
+            // CLEAR low: all outputs low at once, without a clock
+            Set(s, "P.1", 0);
+            Assert.That(Count(s), Is.EqualTo(0));
+            Set(s, "P.1", 1);
+            // LOAD low: D,C,B,A = 1,1,0,0 taken at the clock edge (the sequence's preset to 12)
+            Set(s, "P.3", 0);
+            Set(s, "P.4", 0);
+            Set(s, "P.5", 1);
+            Set(s, "P.6", 1);
+            Set(s, "P.9", 0);
+            Assert.That(Count(s), Is.EqualTo(0), "LOAD acts only at the clock edge");
+            Clock(s);
+            Assert.That(Count(s), Is.EqualTo(12));
+            Set(s, "P.9", 1);
+            // counts 13, 14, 15; at 15 with ENABLE T high the ripple carry is high; then 0, 1, 2
+            int[] want = { 13, 14, 15, 0, 1, 2 };
+            for (int i = 0; i < want.Length; i++)
+            {
+                Clock(s);
+                Assert.That(Count(s), Is.EqualTo(want[i]));
+                Assert.That(s.Read("RCO"), Is.EqualTo(want[i] == 15 ? SimValue.High : SimValue.Low), "ripple carry at " + want[i]);
+            }
+            // ENABLE P low: hold
+            Set(s, "P.7", 0);
+            Clock(s);
+            Assert.That(Count(s), Is.EqualTo(2));
+            // ENABLE T low: hold
+            Set(s, "P.7", 1);
+            Set(s, "P.10", 0);
+            Clock(s);
+            Assert.That(Count(s), Is.EqualTo(2));
+            Set(s, "P.10", 1);
+            Clock(s);
+            Assert.That(Count(s), Is.EqualTo(3));
+        }
+
+        // ---- 74221: pulse width from Rext and Cext (TI 6-68: tw = Cext Rext ln2) ----
+
+        [Test]
+        public void A74221_PulseIsCextRextLn2_FromTheSheetsPassives()
+        {
+            // datasheet table: Cext 100 pF, Rext 10 kohm give 650/700/750 ns; the formula gives 693 ns
+            LogicSim s = Sim(new[] { "U1 74221", "R1 R 10k", "C1 C 100pF" }, new[]
+            {
+                "A:U1.1 P.1", "B:U1.2 P.2", "CLR:U1.3 P.3", "Q:U1.13", "QN:U1.4",
+                "CX:U1.14 C1.1", "RCX:U1.15 C1.2 R1.2", "VCC:U1.16 R1.1", "GND:U1.8",
+            });
+            // at power-up the one-shot is X, as nothing says where it starts; CLR low makes it 0
+            Assert.That(s.Read("Q"), Is.EqualTo(SimValue.Unknown));
+            Set(s, "P.1", 1);
+            Set(s, "P.2", 1);
+            Set(s, "P.3", 0);
+            Assert.That(s.Read("Q"), Is.EqualTo(SimValue.Low));
+            Set(s, "P.3", 1);
+            Assert.That(s.Read("Q"), Is.EqualTo(SimValue.Low), "clear rising with A high gives no pulse");
+            s.Set("P.1", SimValue.Low);
+            s.RunFor(200_000);
+            Assert.That(s.Read("Q"), Is.EqualTo(SimValue.High));
+            s.RunFor(400_000);
+            Assert.That(s.Read("Q"), Is.EqualTo(SimValue.High));
+            Assert.That(s.RunUntilStable(10_000_000), Is.True);
+            Assert.That(s.Read("Q"), Is.EqualTo(SimValue.Low), s.Explain("Q"));
+            // the pulse began at 0 ns of this trigger, so it ended after 693 ns plus the output delay
+            long rise = -1;
+            long fall = -1;
+            for (int i = 0; i < s.Changes.Count; i++)
+            {
+                if (s.Changes[i].Net != "Q")
+                    continue;
+                if (s.Changes[i].Value == SimValue.High)
+                    rise = s.Changes[i].TimePs;
+                else if (s.Changes[i].Value == SimValue.Low && rise >= 0)
+                    fall = s.Changes[i].TimePs;
+            }
+            Assert.That(fall - rise, Is.InRange(693_000 - 100_000, 693_000 + 100_000), "pulse from rise to fall");
+            Assert.That(string.Join("\n", s.Notes), Does.Contain("693.1 ns = 0.6931 x C1 100 pF x (R1 10000 ohm"));
+        }
+
+        [Test]
+        public void A74221_WithNoCapacitor_GivesAnUnknownPulse_AndSaysWhy()
+        {
+            LogicSim s = Sim(new[] { "U1 74221", "R1 R 10k" }, new[]
+            {
+                "A:U1.1 P.1", "B:U1.2 P.2", "CLR:U1.3 P.3", "Q:U1.13",
+                "RCX:U1.15 R1.2", "VCC:U1.16 R1.1", "GND:U1.8",
+            });
+            Set(s, "P.1", 1);
+            Set(s, "P.2", 1);
+            Set(s, "P.3", 0);
+            Set(s, "P.3", 1);
+            Assert.That(s.Read("Q"), Is.EqualTo(SimValue.Low));
+            Set(s, "P.1", 0);
+            Assert.That(s.Read("Q"), Is.EqualTo(SimValue.Unknown));
+            Assert.That(s.Explain("Q"), Does.Contain("found 0 capacitors between 1Cext and 1Rext/Cext"));
+        }
+
+        [Test]
+        public void A74123_Pulse_UsesKRtCext_WithTheDatasheetsTerm()
+        {
+            // SN54122 datasheet: Cext 1000 pF... the formula holds only above 1000 pF; 2200 pF, 10 kohm:
+            // tw = 0.28 x 2200 x (10 + 0.7) ns = 6591.2 ns
+            LogicSim s = Sim(new[] { "U1 74123", "R1 R 10k", "C1 C 2200pF" }, new[]
+            {
+                "A:U1.1 P.1", "B:U1.2 P.2", "CLR:U1.3 P.3", "Q:U1.13",
+                "CX:U1.14 C1.1", "RCX:U1.15 C1.2 R1.2", "VCC:U1.16 R1.1", "GND:U1.8",
+            });
+            Assert.That(string.Join("\n", s.Notes), Does.Contain("pulse 6591.2 ns"));
+        }
+
+        // ---- the line rules ----
+
+        [Test]
+        public void OpenCollectors_AreWiredAnd_WithTheirPullUp_AndLetGoIsZWithoutOne()
+        {
+            LogicSim s = Sim(new[] { "U1 7438", "R1 R 1k" }, new[]
+            {
+                "A1:U1.1 P.1", "B1:U1.2 P.2", "A2:U1.4 P.4", "B2:U1.5 P.5",
+                "W:U1.3 U1.6 R1.2", "VCC:U1.14 R1.1", "GND:U1.7",
+            });
+            Set(s, "P.1", 0);
+            Set(s, "P.2", 0);
+            Set(s, "P.4", 0);
+            Set(s, "P.5", 0);
+            // both let go: the pull-up makes it 1; no conflict although both "drive" a 1
+            Assert.That(s.Read("W"), Is.EqualTo(SimValue.High));
+            Set(s, "P.4", 1);
+            Set(s, "P.5", 1);
+            Assert.That(s.Read("W"), Is.EqualTo(SimValue.Low));
+            Assert.That(s.Conflicts, Is.Empty);
+            // without the pull-up the line floats
+            LogicSim f = Sim(new[] { "U1 7438" }, new[] { "A1:U1.1 P.1", "B1:U1.2 P.2", "W:U1.3", "VCC:U1.14", "GND:U1.7" });
+            Set(f, "P.1", 0);
+            Set(f, "P.2", 0);
+            Assert.That(f.Read("W"), Is.EqualTo(SimValue.NotDriven));
+            Assert.That(f.Explain("W"), Does.Contain("nothing drives it"));
+        }
+
+        [Test]
+        public void TwoTotemPoleOutputs_Fighting_GiveXAndAConflict()
+        {
+            LogicSim s = Sim(new[] { "U1 7404" }, new[] { "A1:U1.1 P.1", "A2:U1.3 P.3", "Y:U1.2 U1.4", "VCC:U1.14", "GND:U1.7" });
+            Set(s, "P.1", 0);
+            Set(s, "P.3", 0);
+            Assert.That(s.Read("Y"), Is.EqualTo(SimValue.High));
+            Assert.That(s.Conflicts, Is.Empty);
+            Set(s, "P.3", 1);
+            Assert.That(s.Read("Y"), Is.EqualTo(SimValue.Unknown));
+            Assert.That(s.Conflicts.Count, Is.EqualTo(1));
+            Assert.That(s.Conflicts[0].ToString(), Does.Contain("Conflict on Y").And.Contain("U1.2 (1Y) 1").And.Contain("U1.4 (2Y) 0"));
+        }
+
+        [Test]
+        public void AnOpenConnection_AFloatingInput_AndAPartWithNoFile_AllGiveX()
+        {
+            LogicSim s = Sim(new[] { "U1 7404", "U2 NOSUCHCHIP" }, new[]
+            {
+                "A1:U1.1? P.1", "Y1:U1.2", "A2:U1.3", "Y2:U1.4", "A3:U1.5 U2.3", "Y3:U1.6", "VCC:U1.14", "GND:U1.7",
+            });
+            Set(s, "P.1", 0);
+            Assert.That(s.Read("Y1"), Is.EqualTo(SimValue.Unknown), "the input's connection is open");
+            Assert.That(s.Read("Y2"), Is.EqualTo(SimValue.Unknown), "the input floats");
+            Assert.That(s.Read("Y3"), Is.EqualTo(SimValue.Unknown), "an unknown part sits on the input");
+            Assert.That(s.Explain("A3"), Does.Contain("NOSUCHCHIP) has no chip file"));
+            Assert.That(s.Explain("U1.2"), Does.Contain("connection open"));
+        }
+
+        [Test]
+        public void AMemoryChip_DrivesXWhileEnabled_AndZWhileNot()
+        {
+            // TBP18S030 PROM: Q0 (pin 1) drives while /G (pin 15) is low; its contents are not known
+            LogicSim s = Sim(new[] { "U1 TBP18S030" }, new[]
+            {
+                "A0:U1.10 P.10", "A1:U1.11 P.11", "A2:U1.12 P.12", "A3:U1.13 P.13", "A4:U1.14 P.14",
+                "G:U1.15 P.15", "Q0:U1.1", "VCC:U1.16", "GND:U1.8",
+            });
+            for (int pin = 10; pin <= 14; pin++)
+                Set(s, "P." + pin, 0);
+            Set(s, "P.15", 1);
+            Assert.That(s.Read("Q0"), Is.EqualTo(SimValue.NotDriven));
+            Set(s, "P.15", 0);
+            Assert.That(s.Read("Q0"), Is.EqualTo(SimValue.Unknown));
+            Assert.That(s.Explain("Q0"), Does.Contain("the contents of memory U1 (TBP18S030) are not known"));
+        }
+    }
+}

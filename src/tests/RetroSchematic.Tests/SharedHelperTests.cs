@@ -32,7 +32,8 @@ namespace RetroSchematic.Tests
             Assert.That(a.Levels, Is.EqualTo(1));
             Assert.That(a.Parts, Is.EqualTo(62));
             Assert.That(a.Pins, Is.EqualTo(612));
-            Assert.That(a.Missing, Is.EqualTo(new List<string> { "DM8160", "VP12/12" }));
+            // DM8160 reads 8160.json, the file read from the DM8160 datasheet (ChipCatalog.Get, 2026-11-29)
+            Assert.That(a.Missing, Is.EqualTo(new List<string> { "VP12/12" }));
             SheetCheckResult b = SheetCheck.Run(NetlistReader.ReadFile(CardReadingsTests.Sheet3207), Catalog());
             Assert.That(b.Ok, Is.True, SheetCheck.Report(b));
             Assert.That(b.Levels, Is.EqualTo(11), "the top level and ten blocks");

@@ -265,8 +265,39 @@ namespace RetroSchematic.Model
                         info.ReadFrom = schottky;
                 }
             }
+            // a National part named with its maker prefix (DM8160) whose file is kept under the
+            // bare number (8160.json): used only when that file says it was read from that very
+            // part (a source with familyUsed DM8160), so no other maker's part is taken for it
+            if (info == null && type.Length > 2 && type.StartsWith("DM", StringComparison.Ordinal) && char.IsAsciiDigit(type[2]))
+            {
+                string bare = type.Substring(2);
+                string barePath = Path.Combine(Folder, "chips", bare + ".json");
+                if (File.Exists(barePath))
+                {
+                    string json = File.ReadAllText(barePath);
+                    if (NamesFamily(json, type))
+                    {
+                        info = Parse(json);
+                        if (info != null)
+                            info.ReadFrom = bare;
+                    }
+                }
+            }
             _cache[type] = info;
             return info;
+        }
+
+        private static bool NamesFamily(string json, string type)
+        {
+            using System.Text.Json.JsonDocument doc = System.Text.Json.JsonDocument.Parse(json);
+            if (!doc.RootElement.TryGetProperty("sources", out System.Text.Json.JsonElement s) || s.ValueKind != System.Text.Json.JsonValueKind.Array)
+                return false;
+            for (int i = 0; i < s.GetArrayLength(); i++)
+            {
+                if (s[i].TryGetProperty("familyUsed", out System.Text.Json.JsonElement f) && f.ValueKind == System.Text.Json.JsonValueKind.String && f.GetString() == type)
+                    return true;
+            }
+            return false;
         }
 
         /// <summary>

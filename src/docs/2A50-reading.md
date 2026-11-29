@@ -245,3 +245,11 @@ and the ODW₀ wire's junction loops round the 12 box into the gate, so both inp
 are ODW₀ (the same pattern as IDR at 11D pins 8 and 9). With the old reading the transmit
 data strobe (COM 2601 pin 20, TDS) could never fire. Output status bits 4 and 5 were also
 confirmed: both are a live copy of the COM 2601 SCT pin (pin 5), not latched.
+
+## Checked by the logic simulator (2026-11-29)
+
+`tests/RetroSchematic.Tests/LogicSim2A50Tests.cs` runs an IOX write of 2215 octal to address 103
+(modem 1, ICW) through the sheet's own chips (`Model/Sim/LogicSim.cs`). IRFTIE = 1, IERRIE = 0,
+IACTIVE = 1, TEST = 1, SCEE = 0, CARREN = 0 and HALF = 0 come out as the ICW table above says,
+and LEV12 follows IRFTIE and IRFT. A write to modem 2's address leaves the latches untouched.
+Bit 7 does not agree: the latch gives TIMEOUTEN_0 high, its not-active level (docs/BUGS.md B24).

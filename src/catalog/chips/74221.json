@@ -259,6 +259,7 @@
           "active": "low"
         },
         "retriggerable": false,
+        "pulseFormula": {"k": 0.6931, "addOhm": 0, "rPin": "1Rext/Cext", "cPins": ["1Cext", "1Rext/Cext"], "source": "6-68 to 6-70 - TI The TTL Data Book 2nd ed. 1976: tw(out) = Cext Rext ln2"},
         "pulseWidth": "tw = Cext Rext ln2, about 0.7 Cext Rext; Cext 0 and Rext 2 kohm give typically 30 ns",
         "source": "6-68 to 6-70 (PDF pages 68-70) - TI The TTL Data Book 2nd ed. 1976 (function table: trigger on A falling with B high, B rising with A low, or clear rising with A low and B high)"
       },
@@ -274,6 +275,7 @@
           "active": "low"
         },
         "retriggerable": false,
+        "pulseFormula": {"k": 0.6931, "addOhm": 0, "rPin": "2Rext/Cext", "cPins": ["2Cext", "2Rext/Cext"], "source": "6-68 to 6-70 - TI The TTL Data Book 2nd ed. 1976: tw(out) = Cext Rext ln2"},
         "pulseWidth": "tw = Cext Rext ln2, about 0.7 Cext Rext; Cext 0 and Rext 2 kohm give typically 30 ns",
         "source": "6-68 to 6-70 (PDF pages 68-70) - TI The TTL Data Book 2nd ed. 1976 (function table: trigger on A falling with B high, B rising with A low, or clear rising with A low and B high)"
       }

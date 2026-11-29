@@ -127,7 +127,58 @@ namespace RetroSchematic.Model
         public bool Retriggerable { get; init; }
 
         /// <summary>
+        /// For a one-shot: the datasheet's pulse width formula as data, so the simulator can work
+        /// the width out from the sheet's resistor and capacitor; null when the file gives the
+        /// width only in words.
+        /// </summary>
+        public PulseFormula? PulseFormula { get; init; }
+
+        /// <summary>
         /// Where in the datasheet this is stated.
+        /// </summary>
+        public string Source { get; init; } = "";
+    }
+
+    /// <summary>
+    /// A one-shot's pulse width formula: width in seconds = K times Cext (farads) times
+    /// (Rext (ohms) + AddOhm). Rext is the resistor from <see cref="RPin"/> to a high supply,
+    /// Cext the capacitor between the two <see cref="CPins"/>.
+    /// </summary>
+    public sealed class PulseFormula
+    {
+        /// <summary>
+        /// The factor K (0.693 for ln 2).
+        /// </summary>
+        public double K { get; init; }
+
+        /// <summary>
+        /// Ohms added to Rext before multiplying (the 74123's 0.7 kohm term); 0 when none.
+        /// </summary>
+        public double AddOhm { get; init; }
+
+        /// <summary>
+        /// The pin the timing resistor goes to (its other end on the high supply).
+        /// </summary>
+        public string RPin { get; init; } = "";
+
+        /// <summary>
+        /// The two pins the timing capacitor sits between.
+        /// </summary>
+        public List<string> CPins { get; } = new();
+
+        /// <summary>
+        /// The formula holds only for a capacitor above this many pF; null when it always holds.
+        /// </summary>
+        public double? MinCextPf { get; init; }
+
+        /// <summary>
+        /// True when the formula is for a circuit with no diode on the resistor pin (the 74123
+        /// datasheet gives another factor when its protection diode is fitted).
+        /// </summary>
+        public bool WithoutDiode { get; init; }
+
+        /// <summary>
+        /// Where in the datasheet the formula is printed.
         /// </summary>
         public string Source { get; init; } = "";
     }
@@ -359,6 +410,7 @@ namespace RetroSchematic.Model
                         WhenSetAndClear = Str(s, "whenSetAndClear"),
                         PulseWidth = Str(s, "pulseWidth"),
                         Retriggerable = s.TryGetProperty("retriggerable", out JsonElement r) && r.ValueKind == JsonValueKind.True,
+                        PulseFormula = s.TryGetProperty("pulseFormula", out JsonElement pf) && pf.ValueKind == JsonValueKind.Object ? ParsePulse(pf) : null,
                         Source = Str(s, "source"),
                     };
                     if (s.TryGetProperty("async", out JsonElement asy) && asy.ValueKind == JsonValueKind.Array)
@@ -489,6 +541,19 @@ namespace RetroSchematic.Model
                 {
                     if (s.PulseWidth.Length == 0)
                         errors.Add(s.Name + ": a one-shot without a pulse width");
+                    if (s.PulseFormula != null)
+                    {
+                        PulseFormula p = s.PulseFormula;
+                        if (p.K <= 0 || p.CPins.Count != 2 || p.Source.Length == 0)
+                            errors.Add(s.Name + ": pulseFormula needs k above 0, two cPins and a source");
+                        List<string> rp = new() { p.RPin };
+                        CheckPins(s.Name + " pulseFormula rPin", rp, pinNames, errors);
+                        CheckPins(s.Name + " pulseFormula cPins", p.CPins, pinNames, errors);
+                    }
+                }
+                else if (s.PulseFormula != null)
+                {
+                    errors.Add(s.Name + ": pulseFormula on a bit that is not a one-shot");
                 }
                 else
                 {
@@ -648,6 +713,24 @@ namespace RetroSchematic.Model
             StrList(m, "dataIn", a.DataIn);
             return a;
         }
+
+        private static PulseFormula ParsePulse(JsonElement p)
+        {
+            PulseFormula f = new()
+            {
+                K = Num(p, "k") ?? 0,
+                AddOhm = Num(p, "addOhm") ?? 0,
+                RPin = Str(p, "rPin"),
+                MinCextPf = Num(p, "minCextPf"),
+                WithoutDiode = p.TryGetProperty("withoutDiode", out JsonElement d) && d.ValueKind == JsonValueKind.True,
+                Source = Str(p, "source"),
+            };
+            StrList(p, "cPins", f.CPins);
+            return f;
+        }
+
+        private static double? Num(JsonElement e, string name) =>
+            e.TryGetProperty(name, out JsonElement v) && v.ValueKind == JsonValueKind.Number ? v.GetDouble() : null;
 
         private static ClockRule ParseClock(JsonElement c) => new() { Pin = Str(c, "pin"), When = Str(c, "when"), Edge = Str(c, "edge") };
 

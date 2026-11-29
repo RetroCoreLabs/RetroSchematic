@@ -73,6 +73,8 @@ namespace RetroSchematic.Mcp
             _path = null;
             // the page analyses belong to the sheet that was open before
             _analyses.Clear();
+            // a simulation belongs to the sheet it was built from
+            _sim = null;
             return "New sheet " + id + " for the " + SheetSession.BusText(b) + " in edit mode."
                 + (b == MachineBus.Unknown ? " Warning: the bus is not known, so no bus catalogue is used." : "")
                 + (_editor.Catalog == null ? " No chip catalogue was found, so no chip can be placed." : "");
@@ -107,6 +109,8 @@ namespace RetroSchematic.Mcp
             _path = path;
             // the page analyses belong to the sheet that was open before
             _analyses.Clear();
+            // a simulation belongs to the sheet it was built from
+            _sim = null;
             return string.Create(CultureInfo.InvariantCulture,
                 $"Opened {n.Sheet.Id} {n.Sheet.Title}: {n.Parts.Count} parts, {n.Gates.Count} gates, {n.Nets.Count} signals, {(edit ? "edit mode" : "read-only")}.");
         }

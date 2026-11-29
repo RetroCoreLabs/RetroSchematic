@@ -175,6 +175,7 @@ every pin it names exists, every output pin has an entry, every fact has a `sour
 | `outputs[]` | one per output pin: `formula` (its value while it drives), `type` (`totem-pole`, `open-collector`, `open-collector-high-voltage`, `three-state`, `open-emitter`), `outputEnable` |
 | `outputEnable` | `pins`: every pin that must be at its `active` level (`high`/`low`) for the output to drive; `when` (optional): a formula expression that must also be 1, for an enable made from stored bits (a RAM drives only while `CE AND NOT LCS`, LCS being chip select latched at the rise of CE); at least one of the two; `disabled`: `Z` (floats), `0` or `1` while it does not |
 | `stored[]` | one per stored bit. `kind`: `flip-flop`, `latch`, `counter`, `one-shot`. `next`: the value it takes, as a formula with the bit's name as target. `clock`: `pin` or `when` (an expression, for a clock made of several pins or a ripple stage) and `edge`: `rising` (L->H), `falling` (H->L), `level-high`, `level-low` (a latch follows while the level holds). `set`/`clear`: a pin that forces 1/0 at once, with `whenSetAndClear` saying which wins. `async`: a list of `{when, value}` rules for an at-once load that needs more than one pin; the first that acts wins. A one-shot has `pulseWidth` (datasheet words) and `retriggerable` instead of `next`. |
+| `pulseFormula` | one-shot only, optional: the datasheet's width formula as data, width in seconds = `k` x Cext (F) x (Rext (ohm) + `addOhm`). Rext is the one resistor from `rPin` to a high supply on the sheet, Cext the one capacitor between the two `cPins`; `minCextPf`: the formula holds only above this capacitor value; `withoutDiode: true`: it is for the circuit with no diode on `rPin`; `source`. 74221: `k` 0.6931 (ln 2); 74123: `k` 0.28, `addOhm` 700, `minCextPf` 1000. Without it the simulator gives the pulse as X |
 | `internal[]` | named steps (`formula` with the step's name as target), such as an adder's carries |
 | `conditions[]` | logic values made from analog levels (`name`, `meaning` with the datasheet's thresholds), such as a line receiver's input threshold |
 | `memory` | `name`, `words`, `width`, `address` (least significant first; pins, or stored bits when the chip latches its address: the 2107B takes A0..A11 into LA0..LA11 at the rise of CE, the MK4096 takes A0..A5 into ROW0..ROW5 at the fall of RAS and into COL0..COL5 at the fall of CAS, and `address` lists those bits), `writeAddress` when it differs, `dataIn`, `write` (`when` + `edge`); formulas read the addressed word's bit n as name + n (`M1`) |
@@ -196,3 +197,15 @@ function tables (7486, 74153, 74157, 74S157) and runs a 7474 through clock, pres
 So an output formula must give the datasheet's level in every row of its function table,
 including the rows where preset and clear act together (the 7474's Q is
 `FF1 OR (1PR' AND 1CLR')`: both outputs are high then).
+
+### What the simulator makes from it
+
+`RetroSchematic.Model/Sim/LogicSim.cs` (PLAN.md section 9) runs `behaviour` on a whole sheet,
+with 0, 1, X and Z, and the `timing` list for delays: an output changes after the largest
+typical delay (the maximum when no typical is printed) of the entries whose `from` is the input
+that changed (or `any`) and whose `to` is the output (or `any`, or `Y` for every output of
+identical gates when the chip has no pin Y), for the output's edge (`PLH`, `PHL`, `PZH`, `PZL`,
+`PHZ`, `PLZ`, `PZX`, `PXZ`). When no entry matches it uses 1 ns and names the output in its
+notes (docs/BUGS.md B23). A one-shot's width comes from `pulseFormula`; a memory's data outputs
+are X while they drive, as the contents are not known; an analog condition is X.
+

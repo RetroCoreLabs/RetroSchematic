@@ -432,7 +432,7 @@ were set again, each with this entry named at the assert: wire pieces 850 -> 876
 25 -> 28 (`StyleTests`), signals drawn with wires 66 -> 69 (`SavedLayoutTests`: SMN3, IDENT2 and
 IDENT3 now get wires; the lists before and after were compared).
 
-## B21 - the step model does not run one-shots or memory arrays (opened 2026-11-29)
+## B21 - the step model does not run one-shots or memory arrays (fixed 2026-11-29)
 
 **What happens.** `ChipStepper` (Model) runs flip-flops, latches and counters from the chip
 files' behaviour data. A chip with a one-shot (74121, 74123, 74221) or a memory array (RAMs,
@@ -443,6 +443,17 @@ PROMs) is refused with `NotSupportedException` naming this entry
 capacitor, in the datasheet's words in `pulseWidth`), so it belongs in the timed logic
 simulator of PLAN.md section 9. A memory needs the array's words held and the address and write
 rules of `memory` run.
+
+**Fix.** The timed simulator `Model/Sim/LogicSim.cs` (PLAN.md section 9) runs both. A one-shot
+takes its width from the new `pulseFormula` of its chip file (FORMAT.md, Behaviour) and the
+sheet's own resistor and capacitor on the timing pins: 74221 `tw = 0.6931 Cext Rext`, 74123
+`tw = 0.28 Cext (Rext + 700 ohm)` above 1000 pF and without the protection diode. With R or C
+missing, a value with no unit, or a capacitor outside the formula's range, the pulse is X and
+the reason is named (`LogicSimTests.A74221_WithNoCapacitor_GivesAnUnknownPulse_AndSaysWhy`). A
+memory runs its address, enable and output rules, and its data outputs are X while they drive,
+because no contents are known (`AMemoryChip_DrivesXWhileEnabled_AndZWhileNot`). `ChipStepper`
+still refuses both on purpose: it is the level-only model of the "How it works" card, and its
+message now points at `LogicSim`.
 
 ## B22 - pins the datasheet draws with a bar were stored without `inverted` (fixed 2026-11-29)
 
@@ -489,3 +500,35 @@ The 8097/8098 `enabledBy` names were changed to `/G1`, `/G2` too. Only the 8160 
 chip files may have the same fault; check each when its datasheet is read. On the 74123 page 1
 scan there is a line over 1B (pin 2) but not over 2B or 2A; it is not clear enough to act on,
 so 1A and 1B were left as they were.
+
+## B23 - most chip timing entries name pins in loose words, so the simulator uses a unit delay (opened 2026-11-29)
+
+**What happens.** The simulator takes an output's delay from the chip file's `timing` entries
+whose `from` is the input that changed (or `any`) and whose `to` is the output (or `any`, or `Y`
+for every output of identical gates when the chip has no pin Y), as FORMAT.md says. On
+2026-11-29, 635 of the 904 timing entries in 138 of the 168 chip files name pins in words that
+are not pin names: `A` (39), `any Q` (67), `A or B` (28), `any Y` (26), `any output` (22), `Q'`
+and `CLR'` (old names from before the 2026-11-23 rename), `QA..QD`, `0 thru 7`, and others. For
+those the simulator uses a 1 ns unit delay and names every such output in its notes ("Unit delay
+1 ns: no timing entry of 7400 ..."). On sheet 2A50 this covers nearly every gate.
+
+**What a fix needs.** Each entry rewritten with the chip's pin names (or `any`), one entry per
+path where the datasheet's words cover several pins, checked against the datasheet named in
+`sources`. A test that every `from` and `to` is a pin name or `any` should come with it.
+No test is red for this: the unit delay is a stated model choice, not a wrong value.
+
+## B24 - 2A50: the reading says ICW bit 7 enables the timeout, the netlist gives the opposite level (opened 2026-11-29)
+
+**What happens.** `docs/2A50-reading.md` ("ICW, offset 3") says bit 7 is TIMEOUTEN, "enable the
+timeout counter (7497 19C)". In the sheet, bit 7 comes in on BD7 (active low), through inverter
+7B to BD7_1, into 74174 11B pin 11 (4D); 4Q (pin 10) is the signal TIMEOUTEN_0, active low, into
+7497 19C pin 10 (STROBE). The simulator writes 2215 octal (bit 7 set) and gets TIMEOUTEN_0 = 1,
+which is the NOT active level, and a high STROBE on the 7497 holds its Z output high (rate gates
+inhibited, 7497.json state rules). So either the reading's "1 = enable" or the drawn subscript
+or polarity on that path is wrong. The sheet's other ICW bits come out as the reading says
+(`LogicSim2A50Tests.IoxWrite2215ToIcw_LatchesWhat2A50ReadingSays`).
+
+**What a fix needs.** The scan of sheet 2A50 (PDF page 64) read again at 11B pin 10, the
+TIMEOUTEN label and 19C pin 10, and the driver's use of bit 7 compared. No test asserts bit 7
+until that is settled.
+

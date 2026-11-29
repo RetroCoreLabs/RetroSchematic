@@ -149,3 +149,21 @@ The window shows these by pointing; the server needs them as words or as single 
 | `create_block`, `set_block_port`, `remove_block_port` | a block built by hand, as a reading gives it |
 | `add_instance`, `remove_instance`, `connect_port` | instances and what their ports are connected to |
 | `missing_chips` | the part types with no chip file, with the parts that use them |
+| `sim_reset`, `sim_set_pin`, `sim_set_switch`, `sim_read`, `sim_run_script`, `sim_expect` | the logic simulator (PLAN.md section 9); the window has no run or step buttons yet |
+
+### The logic simulator tools (added 2026-11-29)
+
+All six call one shared helper, `Model/Sim/LogicSim.cs` (the engine) and `Model/Sim/SimScript.cs`
+(the script steps); the tools only read their arguments and turn the answer into text. The
+simulation is built from the open sheet when a sim tool is first used, or again by `sim_reset`;
+opening or starting another sheet throws it away. A change made to the sheet after that is not
+seen until `sim_reset`.
+
+| Tool | What it does |
+|---|---|
+| `sim_reset` | build the simulation again at time 0; returns the model rules and every part it cannot run |
+| `sim_set_pin` | a connector pin (`P.11`) to 0, 1, X or Z, as the bus would drive it, or a signal (`IOXE_0`) forced as a test input; then runs until stable |
+| `sim_set_switch` | one switch lever on or off; starts again at 0 |
+| `sim_read` | one signal, connector pin or chip pin with value, drivers and, for X, the first causes; empty for every signal and every stored bit |
+| `sim_run_script` | steps `set`, `wait`, `stable`, `pulse`, `expect`, `read`, `switch`, `watch`; a table per step, a timing record and a VCD file; a failed `expect` fails the tool |
+| `sim_expect` | one check; a wrong value fails the tool, with the value found and why |
