@@ -124,7 +124,10 @@ The tests read every file in `sheets/` against its schema and run the same check
 
 The chip finder (the page analyser, `models/README.md`) has marked every chip it found on the
 stored NORD-10 pages (2026-11-29, `retroschematic premark-boxes`): 3371 boxes on the 245 pages
-of the 166 cards; on 13 pages it found no chip. Each mark is a **review box**
+of the 166 cards; on 13 pages it found no chip. On 2026-11-30 the same finder added its single
+gate symbols beside them: 10513 gate boxes, at least one on every one of the 245 pages (3699 not,
+2668 nand, 1111 buffer, 818 nor, 799 and, 583 or, 545 other, 290 and-or-invert). The 3371 chip
+boxes were left exactly as they were. Each mark is a **review box**
 in the card file (`reviewBoxes`, [FORMAT.md](FORMAT.md)), state `not-checked`. A review box names
 no part and changes nothing on the card. Nothing is learned from them yet: the finder is trained
 again only after the boxes have been checked.
@@ -133,8 +136,9 @@ In the window:
 
 1. Open a card (File > Card library) and press F6 for the Original view.
 2. Tick **Check chip boxes**. The list on the right shows every box of the card, page by page:
-   number, page, the code and chip type the finder read, its score, the state, and `*` when
-   there is a comment. **Show** limits the list to one state.
+   number, page, the kind (`chip` for a whole chip, `gate` and the gate symbol for one gate
+   symbol), the code and chip type the finder read, its score, the state, and `*` when there
+   is a comment. **Show** limits the list to one state, and the box beside it to one kind.
 3. Click a box in the list (or on the page). The page zooms to it and draws it in the pick
    colour; the other boxes are dashed while not checked and solid once checked.
 4. Write what is wrong in **Comment** if anything, then press:
@@ -151,14 +155,16 @@ In the window:
 A verdict is allowed when the card is open read-only: it changes no part, pin or signal.
 A chip the finder missed is not in the list; write it in the comment of a box near it.
 
-From an agent: the MCP tools `list_review_boxes` (all, one page, or one state) and
+From an agent: the MCP tools `list_review_boxes` (all, one page, one state, or one kind) and
 `set_review_box` (state, comment, and for a fix the box in page pixels), then `save_sheet`.
-`premark_review_boxes` (and `retroschematic premark-boxes <sheet>`) marks the pages of a card
-that have no review boxes yet; a page that has some is never marked again, so no verdict is
-replaced.
+`premark_review_boxes` (and `retroschematic premark-boxes <sheet>`) marks, on each page, the
+kinds (chip, gate) the page has no review boxes of yet; boxes already there are never marked
+again or changed, so no verdict is replaced.
 
-The boxes are in the pixels of the stored page picture. Only chips (finder kind `chip`) are
-marked; gates, passive parts, circled pins and dots are not in the review.
+The boxes are in the pixels of the stored page picture. Whole chips (finder kind `chip`) and
+single gate symbols (finder kind `gate`: NAND, NOR, inverter, AND, OR, and-or-invert, buffer,
+other) are marked; passive parts, circled pins and dots are not in the review. For a gate box,
+**Accept** means the box holds one gate symbol, edge to edge.
 
 ## Sizes
 

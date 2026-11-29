@@ -2,8 +2,8 @@
   "format": "nd-netlist",
   "formatVersion": 1,
   "file": {
-    "revision": 4,
-    "modified": "2026-11-29T21:09:59Z"
+    "revision": 5,
+    "modified": "2026-11-29T22:39:51Z"
   },
   "sheet": {
     "id": "2A13",
@@ -1760,6 +1760,97 @@
       "kind": "chip",
       "code": "18A",
       "score": 0.839,
+      "finder": "det-L3, 2026-11-29",
+      "state": "not-checked"
+    },
+    {
+      "source": 1,
+      "x": 309,
+      "y": 543,
+      "width": 35,
+      "height": 71,
+      "kind": "gate",
+      "gate": "nand",
+      "code": "8C",
+      "score": 0.528,
+      "finder": "det-L3, 2026-11-29",
+      "state": "not-checked"
+    },
+    {
+      "source": 1,
+      "x": 309,
+      "y": 750,
+      "width": 34,
+      "height": 73,
+      "kind": "gate",
+      "gate": "nor",
+      "code": "18C",
+      "score": 0.505,
+      "finder": "det-L3, 2026-11-29",
+      "state": "not-checked"
+    },
+    {
+      "source": 1,
+      "x": 1620,
+      "y": 1477,
+      "width": 37,
+      "height": 58,
+      "kind": "gate",
+      "gate": "not",
+      "code": "8A",
+      "score": 0.64,
+      "finder": "det-L3, 2026-11-29",
+      "state": "not-checked"
+    },
+    {
+      "source": 1,
+      "x": 2482,
+      "y": 999,
+      "width": 39,
+      "height": 47,
+      "kind": "gate",
+      "gate": "not",
+      "code": "8A",
+      "score": 0.573,
+      "finder": "det-L3, 2026-11-29",
+      "state": "not-checked"
+    },
+    {
+      "source": 1,
+      "x": 402,
+      "y": 758,
+      "width": 32,
+      "height": 57,
+      "kind": "gate",
+      "gate": "not",
+      "code": "8A",
+      "score": 0.648,
+      "finder": "det-L3, 2026-11-29",
+      "state": "not-checked"
+    },
+    {
+      "source": 1,
+      "x": 2634,
+      "y": 940,
+      "width": 33,
+      "height": 52,
+      "kind": "gate",
+      "gate": "not",
+      "code": "8A",
+      "score": 0.711,
+      "finder": "det-L3, 2026-11-29",
+      "state": "not-checked"
+    },
+    {
+      "source": 1,
+      "x": 284,
+      "y": 349,
+      "width": 35,
+      "height": 49,
+      "kind": "gate",
+      "gate": "not",
+      "code": "8A",
+      "score": 0.717,
       "finder": "det-L3, 2026-11-29",
       "state": "not-checked"
     }

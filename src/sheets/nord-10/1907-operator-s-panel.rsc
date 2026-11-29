@@ -2,8 +2,8 @@
   "format": "nd-netlist",
   "formatVersion": 1,
   "file": {
-    "revision": 3,
-    "modified": "2026-11-29T21:40:19Z"
+    "revision": 4,
+    "modified": "2026-11-29T23:04:49Z"
   },
   "sheet": {
     "id": "7B16",
@@ -156,6 +156,155 @@
       "type": "7474",
       "score": 0.353,
       "finder": "det-L3, 2026-11-29",
+      "state": "not-checked"
+    },
+    {
+      "source": 1,
+      "x": 576,
+      "y": 1823,
+      "width": 83,
+      "height": 142,
+      "kind": "gate",
+      "gate": "other",
+      "score": 0.37,
+      "finder": "det-L3, 2026-11-30",
+      "state": "not-checked"
+    },
+    {
+      "source": 1,
+      "x": 997,
+      "y": 204,
+      "width": 66,
+      "height": 75,
+      "kind": "gate",
+      "gate": "buffer",
+      "score": 0.335,
+      "finder": "det-L3, 2026-11-30",
+      "state": "not-checked"
+    },
+    {
+      "source": 1,
+      "x": 2668,
+      "y": 1825,
+      "width": 60,
+      "height": 58,
+      "kind": "gate",
+      "gate": "or",
+      "code": "4D",
+      "score": 0.371,
+      "finder": "det-L3, 2026-11-30",
+      "state": "not-checked"
+    },
+    {
+      "source": 1,
+      "x": 1398,
+      "y": 2197,
+      "width": 55,
+      "height": 58,
+      "kind": "gate",
+      "gate": "or",
+      "score": 0.497,
+      "finder": "det-L3, 2026-11-30",
+      "state": "not-checked"
+    },
+    {
+      "source": 1,
+      "x": 595,
+      "y": 414,
+      "width": 47,
+      "height": 65,
+      "kind": "gate",
+      "gate": "nand",
+      "score": 0.318,
+      "finder": "det-L3, 2026-11-30",
+      "state": "not-checked"
+    },
+    {
+      "source": 1,
+      "x": 1393,
+      "y": 2052,
+      "width": 35,
+      "height": 60,
+      "kind": "gate",
+      "gate": "not",
+      "score": 0.552,
+      "finder": "det-L3, 2026-11-30",
+      "state": "not-checked"
+    },
+    {
+      "source": 1,
+      "x": 466,
+      "y": 417,
+      "width": 33,
+      "height": 57,
+      "kind": "gate",
+      "gate": "not",
+      "code": "6C",
+      "score": 0.704,
+      "finder": "det-L3, 2026-11-30",
+      "state": "not-checked"
+    },
+    {
+      "source": 1,
+      "x": 584,
+      "y": 597,
+      "width": 36,
+      "height": 51,
+      "kind": "gate",
+      "gate": "not",
+      "code": "6C",
+      "score": 0.524,
+      "finder": "det-L3, 2026-11-30",
+      "state": "not-checked"
+    },
+    {
+      "source": 1,
+      "x": 557,
+      "y": 217,
+      "width": 40,
+      "height": 44,
+      "kind": "gate",
+      "gate": "not",
+      "score": 0.593,
+      "finder": "det-L3, 2026-11-30",
+      "state": "not-checked"
+    },
+    {
+      "source": 1,
+      "x": 466,
+      "y": 596,
+      "width": 33,
+      "height": 53,
+      "kind": "gate",
+      "gate": "not",
+      "code": "6C",
+      "score": 0.58,
+      "finder": "det-L3, 2026-11-30",
+      "state": "not-checked"
+    },
+    {
+      "source": 1,
+      "x": 561,
+      "y": 596,
+      "width": 26,
+      "height": 59,
+      "kind": "gate",
+      "gate": "not",
+      "code": "6C",
+      "score": 0.324,
+      "finder": "det-L3, 2026-11-30",
+      "state": "not-checked"
+    },
+    {
+      "source": 1,
+      "x": 2418,
+      "y": 245,
+      "width": 31,
+      "height": 42,
+      "kind": "gate",
+      "gate": "nand",
+      "score": 0.352,
+      "finder": "det-L3, 2026-11-30",
       "state": "not-checked"
     }
   ]

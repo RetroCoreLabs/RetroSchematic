@@ -97,11 +97,11 @@ namespace RetroSchematic.Tests
             Assert.That(cards, Does.Contain("NORD-10 3A11: card 1111, "));
             Assert.That(cards, Does.Contain("NORD-10 3A11: card 1211, "));
             Assert.That(t.ListCards("ND-100"), Does.Not.Contain("2A50"));
-            Assert.That(t.ListFamilies(), Does.Contain("ND-100: 31 card file(s)"), "the card library of 2026-11-29: 31 ND-100 cards, 166 NORD-10 cards");
+            Assert.That(t.ListFamilies(), Does.Contain("ND-100: 33 card file(s)"), "the card library of 2026-11-29: 33 ND-100 cards, 166 NORD-10 cards");
             Assert.That(t.ListFamilies(), Does.Contain("NORD-10: 166 card file(s)"));
 
             string use = t.BusUseOf(null, "2A50");
-            Assert.That(use, Does.StartWith("197 card(s), "));
+            Assert.That(use, Does.StartWith("199 card(s), "));
             Assert.That(use, Does.Contain("\n2A50 "));
             Assert.That(use, Does.Not.Contain("\n3207 "));
             Assert.Throws<McpException>(() => t.BusUseOf(null, null, "vme"));

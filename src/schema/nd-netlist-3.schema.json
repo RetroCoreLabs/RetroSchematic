@@ -1328,8 +1328,15 @@
             "exclusiveMinimum": 0
           },
           "kind": {
+            "enum": [
+              "chip",
+              "gate"
+            ],
+            "description": "chip: a box round a whole chip; gate: a box round one gate symbol."
+          },
+          "gate": {
             "type": "string",
-            "minLength": 1
+            "description": "For a gate box: the gate symbol the finder says it is (nand, nor, not, and, or, and-or-invert, buffer, other)."
           },
           "code": {
             "type": "string"

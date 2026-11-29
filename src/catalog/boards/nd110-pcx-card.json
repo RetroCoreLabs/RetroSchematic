@@ -1,0 +1,14 @@
+{
+  "id": "nd110-pcx-card",
+  "title": "ND-110 PCX board mounted in a PC, 336 x 120 mm",
+  "ndSystem": "ND-100",
+  "size": {
+    "widthMm": 336,
+    "heightMm": 120
+  },
+  "measured": "Board size as given in the ND PCB catalogue (pcb.json, specifications.size '336 x 120 mm') for the two boards of the ND-110 PCX: 3401 (ND-324051, N-110 PCX, Butterfly CPU & MMS) and 3402 (ND-324143, N-110 PCX, Butterfly Local Bus 2MB). Counted 2026-11-29: they are the only 2 of the 77 boards with ndSystem 100 that are not 367 x 280 mm. They are not ND-100 bus cards: the catalogue text says 3401 'can be mounted in a PC, OWS-12 (Ericsson WS-286)' and 'is piggybacked to one of the PCB 3402 - Bus and Memory cards', and 3402 has a 'PC AT bus' connector and carries 'all the I/O; console, panel and the PC bus'. So they are a board type of their own (owner decision 2026-11-29), not wrong ND-100 cards. Not measured on their photos.",
+  "boardsMeasured": [],
+  "rowsNote": "No position-code grid is known for these boards: none of their drawings or photos has been read.",
+  "confidence": "read",
+  "note": "Cards of this type: 3401, 3402. No card file exists for either yet. A sheet for one of them names this type in pcb.template (catalog/boards/nd100-card.json is for the 367 x 280 mm ND-100 bus cards)."
+}

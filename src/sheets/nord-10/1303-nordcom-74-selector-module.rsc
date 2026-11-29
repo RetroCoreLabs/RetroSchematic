@@ -2,8 +2,8 @@
   "format": "nd-netlist",
   "formatVersion": 1,
   "file": {
-    "revision": 4,
-    "modified": "2026-11-29T21:39:08Z"
+    "revision": 5,
+    "modified": "2026-11-29T23:03:46Z"
   },
   "sheet": {
     "id": "3B0?",
@@ -229,6 +229,150 @@
       "kind": "chip",
       "score": 0.457,
       "finder": "det-L3, 2026-11-29",
+      "state": "not-checked"
+    },
+    {
+      "source": 1,
+      "x": 1461,
+      "y": 2213,
+      "width": 25,
+      "height": 22,
+      "kind": "gate",
+      "gate": "not",
+      "score": 0.355,
+      "finder": "det-L3, 2026-11-30",
+      "state": "not-checked"
+    },
+    {
+      "source": 1,
+      "x": 1761,
+      "y": 2359,
+      "width": 21,
+      "height": 24,
+      "kind": "gate",
+      "gate": "not",
+      "score": 0.348,
+      "finder": "det-L3, 2026-11-30",
+      "state": "not-checked"
+    },
+    {
+      "source": 1,
+      "x": 701,
+      "y": 2193,
+      "width": 22,
+      "height": 23,
+      "kind": "gate",
+      "gate": "not",
+      "score": 0.414,
+      "finder": "det-L3, 2026-11-30",
+      "state": "not-checked"
+    },
+    {
+      "source": 1,
+      "x": 691,
+      "y": 655,
+      "width": 24,
+      "height": 19,
+      "kind": "gate",
+      "gate": "not",
+      "score": 0.392,
+      "finder": "det-L3, 2026-11-30",
+      "state": "not-checked"
+    },
+    {
+      "source": 1,
+      "x": 481,
+      "y": 1207,
+      "width": 18,
+      "height": 23,
+      "kind": "gate",
+      "gate": "not",
+      "score": 0.311,
+      "finder": "det-L3, 2026-11-30",
+      "state": "not-checked"
+    },
+    {
+      "source": 1,
+      "x": 736,
+      "y": 2196,
+      "width": 24,
+      "height": 17,
+      "kind": "gate",
+      "gate": "nand",
+      "score": 0.363,
+      "finder": "det-L3, 2026-11-30",
+      "state": "not-checked"
+    },
+    {
+      "source": 1,
+      "x": 2086,
+      "y": 1766,
+      "width": 21,
+      "height": 19,
+      "kind": "gate",
+      "gate": "not",
+      "score": 0.372,
+      "finder": "det-L3, 2026-11-30",
+      "state": "not-checked"
+    },
+    {
+      "source": 1,
+      "x": 1464,
+      "y": 1916,
+      "width": 16,
+      "height": 21,
+      "kind": "gate",
+      "gate": "not",
+      "score": 0.403,
+      "finder": "det-L3, 2026-11-30",
+      "state": "not-checked"
+    },
+    {
+      "source": 1,
+      "x": 1018,
+      "y": 1586,
+      "width": 16,
+      "height": 16,
+      "kind": "gate",
+      "gate": "not",
+      "score": 0.373,
+      "finder": "det-L3, 2026-11-30",
+      "state": "not-checked"
+    },
+    {
+      "source": 1,
+      "x": 1804,
+      "y": 1616,
+      "width": 16,
+      "height": 15,
+      "kind": "gate",
+      "gate": "not",
+      "score": 0.338,
+      "finder": "det-L3, 2026-11-30",
+      "state": "not-checked"
+    },
+    {
+      "source": 1,
+      "x": 3032,
+      "y": 437,
+      "width": 13,
+      "height": 18,
+      "kind": "gate",
+      "gate": "nor",
+      "score": 0.368,
+      "finder": "det-L3, 2026-11-30",
+      "state": "not-checked"
+    },
+    {
+      "source": 1,
+      "x": 3086,
+      "y": 1064,
+      "width": 15,
+      "height": 15,
+      "kind": "gate",
+      "gate": "nand",
+      "score": 0.311,
+      "finder": "det-L3, 2026-11-30",
       "state": "not-checked"
     }
   ]

@@ -54,10 +54,34 @@ namespace RetroSchematic.Tests
                 Assert.That(cards[i].Facts.IoDescribed, Is.True, cards[i].File + " has an I/O section");
             }
             Assert.That(failed.ToString(), Is.Empty);
-            // 31 ND-100 cards from the emulated-cards research (3207 among them), 166 NORD-10
+            // 33 ND-100 cards: 31 from the emulated-cards research (3207 among them) and the CPU cards 3033 and 3095; 166 NORD-10
             // cards from the drawings book (2A50 among them)
-            Assert.That(nd100, Is.EqualTo(31));
+            Assert.That(nd100, Is.EqualTo(33));
             Assert.That(nord10, Is.EqualTo(166));
+        }
+
+        // the CPU cards carry the console terminal (300-307) and the real-time clock (10-13);
+        // 3033 and 3095 from the ND-100 and ND-110 manuals, 3202 from SINTRAN and the emulators
+        // only (no ND-120 hardware manual is in NDInsight)
+        [TestCase("3033-n-100-cpu-cx-version.rsc", "322663(91)", IoConfidence.Proven)]
+        [TestCase("3095-n-110-cpu-mm.rsc", "324139", IoConfidence.Proven)]
+        [TestCase("3202-n-120-cx-cpu-mm.rsc", "350002", IoConfidence.Inferred)]
+        public void TheCpuCards_CarryTheConsoleAndTheClock_WithSources(string file, string part, IoConfidence confidence)
+        {
+            Netlist n = NetlistReader.ReadFile(Path.Combine(Sheets, "nd-100", file));
+            Assert.That(n.Board!.PartNumber, Is.EqualTo(part));
+            Assert.That(n.Card!.PhotoLinks!.Count, Is.GreaterThan(0), "photo links from the catalogue");
+            Assert.That(n.Io!.Addresses!.Count, Is.EqualTo(2));
+            Assert.That((n.Io.Addresses[0].Range, n.Io.Addresses[1].Range), Is.EqualTo(("300-307", "10-13")));
+            for (int i = 0; i < 2; i++)
+            {
+                Assert.That(n.Io.Addresses[i].Source, Is.Not.Empty);
+                Assert.That(n.Io.Addresses[i].Confidence, Is.EqualTo(confidence), file);
+            }
+            bool panel = false;
+            for (int i = 0; i < n.Io.Facts!.Count; i++)
+                panel |= n.Io.Facts[i].Text.Contains("PANS");
+            Assert.That(panel, Is.True, "the panel registers are named");
         }
 
         [Test]

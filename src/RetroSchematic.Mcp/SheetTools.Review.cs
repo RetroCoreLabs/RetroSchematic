@@ -33,19 +33,26 @@ namespace RetroSchematic.Mcp
         /// <param name="state">
         /// Only this state, empty for all.
         /// </param>
+        /// <param name="kind">
+        /// Only this kind (chip or gate), empty for all.
+        /// </param>
         /// <returns>
         /// One line per box, after a count.
         /// </returns>
-        [McpServerTool(Name = "list_review_boxes"), Description("List the chip boxes the chip finder marked on the open card's original pages, with what a person said about each: not-checked, accepted, rejected or fixed, and a comment. Each line: the box number (for set_review_box), source page, box in page pixels, the code and chip type the finder read, its score, state and comment; a fixed box also gives the finder's own box. Read-only.")]
+        [McpServerTool(Name = "list_review_boxes"), Description("List the boxes the chip finder marked on the open card's original pages: kind chip (a whole chip) or gate (one gate symbol, with the gate it is: nand, not ...), with what a person said about each: not-checked, accepted, rejected or fixed, and a comment. Each line: the box number (for set_review_box), source page, box in page pixels, kind, the code and chip type the finder read, its score, state and comment; a fixed box also gives the finder's own box. Read-only.")]
         public string ListReviewBoxes([Description("Only this source page (its number in list_sources); 0 = all")] int source = 0,
-            [Description("Only this state: not-checked, accepted, rejected or fixed; empty = all")] string? state = null)
+            [Description("Only this state: not-checked, accepted, rejected or fixed; empty = all")] string? state = null,
+            [Description("Only this kind: chip or gate; empty = all")] string? kind = null)
         {
             SheetEditor e = Open();
             ReviewState want = ReviewState.NotChecked;
             bool byState = !string.IsNullOrWhiteSpace(state);
             if (byState && !ReviewBoxes.TryParse(state, out want))
                 throw new McpException("state is not-checked, accepted, rejected, fixed or empty.");
-            return ReviewText(e.Root, source, byState, want);
+            string? k = string.IsNullOrWhiteSpace(kind) ? null : kind.Trim().ToLowerInvariant();
+            if (k != null && k != ReviewBoxes.KindChip && k != ReviewBoxes.KindGate)
+                throw new McpException("kind is chip, gate or empty.");
+            return ReviewText(e.Root, source, byState, want, k);
         }
 
         /// <summary>
@@ -93,12 +100,13 @@ namespace RetroSchematic.Mcp
             });
 
         /// <summary>
-        /// Pre-marks the chip boxes of every original page of the open card that has none.
+        /// Pre-marks the chip and gate boxes of every original page of the open card, for each
+        /// kind the page has none of yet.
         /// </summary>
         /// <returns>
         /// The count per page.
         /// </returns>
-        [McpServerTool(Name = "premark_review_boxes"), Description("Run the chip finder (the page analyser, models/README.md) on every original page of the open card that has no review boxes yet, and store each chip it finds as a review box, not checked. A page that already has review boxes is left as it is, so no verdict is ever replaced. Nothing is learned. Written on the next save_sheet.")]
+        [McpServerTool(Name = "premark_review_boxes"), Description("Run the chip finder (the page analyser, models/README.md) on every original page of the open card and store each chip and each gate symbol it finds as a review box, not checked, for each kind (chip, gate) the page has no boxes of yet. Boxes already on a page are left as they are, so no verdict is ever replaced. Nothing is learned. Written on the next save_sheet.")]
         public string PremarkReviewBoxes()
             => Run(e =>
             {
@@ -110,9 +118,10 @@ namespace RetroSchematic.Mcp
                 StringBuilder sb = new();
                 for (int s = 1; s <= sources; s++)
                 {
-                    if (e.HasReviewBoxes(s))
+                    List<string> kinds = e.MissingReviewKinds(s);
+                    if (kinds.Count == 0)
                     {
-                        sb.Append("Source ").Append(s).Append(": has review boxes; kept.\n");
+                        sb.Append("Source ").Append(s).Append(": has chip and gate review boxes; kept.\n");
                         continue;
                     }
                     byte[] picture = e.SourcePicture(s, ReadDpi, out int? dpi);
@@ -122,10 +131,10 @@ namespace RetroSchematic.Mcp
                         continue;
                     }
                     _analyser ??= new PageAnalyser(PageAnalyser.DefaultModelsDir);
-                    List<ReviewBox> boxes = BoxPremark.Run(_analyser, picture, range, ids, s, DateTimeOffset.Now);
+                    List<ReviewBox> boxes = BoxPremark.Run(_analyser, picture, range, ids, s, DateTimeOffset.Now, kinds);
                     if (boxes.Count > 0)
                         e.AddReviewBoxes(s, boxes);
-                    sb.Append("Source ").Append(s).Append(": ").Append(boxes.Count).Append(" chip box(es).\n");
+                    sb.Append("Source ").Append(s).Append(": ").Append(boxes.Count).Append(' ').Append(string.Join("/", kinds)).Append(" box(es).\n");
                 }
                 return sb.Append(ReviewBoxes.Summary(e.Root)).Append('.').ToString();
             });
@@ -145,20 +154,23 @@ namespace RetroSchematic.Mcp
         /// <param name="state">
         /// The state to list.
         /// </param>
+        /// <param name="kind">
+        /// Only this kind, or null for all.
+        /// </param>
         /// <returns>
         /// The text.
         /// </returns>
-        internal static string ReviewText(Netlist n, int source, bool byState, ReviewState state)
+        internal static string ReviewText(Netlist n, int source, bool byState, ReviewState state, string? kind = null)
         {
             StringBuilder sb = new();
-            sb.Append(ReviewBoxes.Summary(n)).Append(".\n");
+            sb.Append(ReviewBoxes.Summary(n, kind)).Append(".\n");
             for (int i = 0; n.ReviewBoxes != null && i < n.ReviewBoxes.Count; i++)
             {
                 ReviewBox b = n.ReviewBoxes[i];
-                if ((source > 0 && b.Source != source) || (byState && b.State != state))
+                if ((source > 0 && b.Source != source) || (byState && b.State != state) || (kind != null && b.Kind != kind))
                     continue;
                 sb.Append(string.Create(CultureInfo.InvariantCulture,
-                    $"{i + 1}: source {b.Source}, box {b.X:0},{b.Y:0} {b.Width:0}x{b.Height:0}, {b.Kind} {b.Code ?? "(no code read)"} {b.Type ?? "(no type)"}, score {b.Score:0.000}, {ReviewBoxes.Word(b.State)}"));
+                    $"{i + 1}: source {b.Source}, box {b.X:0},{b.Y:0} {b.Width:0}x{b.Height:0}, {b.Kind}{(b.Gate != null ? " " + b.Gate : "")} {b.Code ?? "(no code read)"} {b.Type ?? "(no type)"}, score {b.Score:0.000}, {ReviewBoxes.Word(b.State)}"));
                 if (b.Found != null)
                     sb.Append(string.Create(CultureInfo.InvariantCulture, $", finder's box {b.Found.X:0},{b.Found.Y:0} {b.Found.Width:0}x{b.Found.Height:0}"));
                 if (b.Comment != null)

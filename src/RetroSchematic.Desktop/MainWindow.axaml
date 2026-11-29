@@ -343,7 +343,10 @@
             <TextBlock x:Name="ReviewSummary" DockPanel.Dock="Top" Classes="fluent-text" TextWrapping="Wrap" Margin="0,0,0,4"/>
             <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Spacing="6" Margin="0,0,0,4">
               <TextBlock Classes="fluent-text" Text="Show" VerticalAlignment="Center"/>
-              <ComboBox x:Name="ReviewFilter" Classes="fluent-combobox" MinWidth="150" SelectionChanged="OnReviewFilter"/>
+              <ComboBox x:Name="ReviewFilter" Classes="fluent-combobox" MinWidth="110" SelectionChanged="OnReviewFilter"
+                        ToolTip.Tip="Show the boxes of one state"/>
+              <ComboBox x:Name="ReviewKindFilter" Classes="fluent-combobox" MinWidth="90" SelectionChanged="OnReviewFilter"
+                        ToolTip.Tip="Show the boxes round whole chips, round single gate symbols, or both"/>
             </StackPanel>
             <StackPanel DockPanel.Dock="Bottom" Spacing="4" Margin="0,4,0,0">
               <TextBlock x:Name="ReviewPicked" Classes="fluent-text" TextWrapping="Wrap"/>

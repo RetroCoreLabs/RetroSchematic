@@ -14,18 +14,13 @@ namespace RetroSchematic.Recognition;
 /// <summary>
 /// Pre-marks the chip boxes of an original page for a person to check (docs/CARD-LIBRARY.md,
 /// "Checking the chip boxes"): the page analyser runs on the page, and every find of kind
-/// <c>chip</c> becomes a review box, not checked. Nothing is learned here; training waits for
-/// the checked boxes.
+/// <c>chip</c> (a whole chip) or <c>gate</c> (one gate symbol) becomes a review box, not
+/// checked. Nothing is learned here; training waits for the checked boxes.
 /// </summary>
 public static class BoxPremark
 {
     /// <summary>
-    /// The finds of one kind the review takes from an analysis.
-    /// </summary>
-    public const string ReviewKind = "chip";
-
-    /// <summary>
-    /// Turns the chip finds of an analysis into review boxes, not checked, in the order found.
+    /// Turns the chip and gate finds of an analysis into review boxes, not checked, in the order found.
     /// </summary>
     /// <param name="analysis">
     /// The page analysis.
@@ -36,17 +31,23 @@ public static class BoxPremark
     /// <param name="made">
     /// When the analysis was made (written into each box's finder text).
     /// </param>
+    /// <param name="kinds">
+    /// The kinds to take (<c>chip</c>, <c>gate</c>), or null for both.
+    /// </param>
     /// <returns>
     /// The boxes.
     /// </returns>
-    public static List<ReviewBox> FromAnalysis(PageAnalysis analysis, int source, DateTimeOffset made)
+    public static List<ReviewBox> FromAnalysis(PageAnalysis analysis, int source, DateTimeOffset made, IReadOnlyList<string>? kinds = null)
     {
         List<ReviewBox> boxes = new List<ReviewBox>();
         string finder = analysis.Detector + ", " + made.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
         for (int i = 0; i < analysis.Finds.Count; i++)
         {
             PageFind f = analysis.Finds[i];
-            if (f.Kind != ReviewKind || f.Width <= 0 || f.Height <= 0)
+            bool chip = f.Kind == ReviewBoxes.KindChip, gate = f.Kind == ReviewBoxes.KindGate;
+            if ((!chip && !gate) || f.Width <= 0 || f.Height <= 0)
+                continue;
+            if (kinds != null && !Contains(kinds, f.Kind))
                 continue;
             boxes.Add(new ReviewBox
             {
@@ -58,6 +59,7 @@ public static class BoxPremark
                 Kind = f.Kind,
                 Code = f.Code,
                 Type = f.TypeId,
+                Gate = gate ? f.GateKind : null,
                 // the detector's score is 0..1; rounded so the file stays readable
                 Score = Math.Round(Math.Clamp(f.Score, 0, 1), 3),
                 Finder = finder,
@@ -68,7 +70,7 @@ public static class BoxPremark
     }
 
     /// <summary>
-    /// Runs the analyser on a page picture and returns its chip boxes, not checked.
+    /// Runs the analyser on a page picture and returns its chip and gate boxes, not checked.
     /// </summary>
     /// <param name="analyser">
     /// The page analyser.
@@ -88,9 +90,23 @@ public static class BoxPremark
     /// <param name="made">
     /// When it runs.
     /// </param>
+    /// <param name="kinds">
+    /// The kinds to take, or null for both.
+    /// </param>
     /// <returns>
     /// The boxes.
     /// </returns>
-    public static List<ReviewBox> Run(PageAnalyser analyser, byte[] picture, CodeRange range, IReadOnlyCollection<string> chipIds, int source, DateTimeOffset made)
-        => FromAnalysis(analyser.Analyse(GreyImage.FromEncoded(picture), range, chipIds), source, made);
+    public static List<ReviewBox> Run(PageAnalyser analyser, byte[] picture, CodeRange range, IReadOnlyCollection<string> chipIds, int source, DateTimeOffset made, IReadOnlyList<string>? kinds = null)
+        => FromAnalysis(analyser.Analyse(GreyImage.FromEncoded(picture), range, chipIds), source, made, kinds);
+
+    // a plain search (no LINQ)
+    private static bool Contains(IReadOnlyList<string> kinds, string kind)
+    {
+        for (int i = 0; i < kinds.Count; i++)
+        {
+            if (kinds[i] == kind)
+                return true;
+        }
+        return false;
+    }
 }

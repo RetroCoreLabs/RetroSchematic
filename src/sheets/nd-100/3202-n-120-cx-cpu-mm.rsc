@@ -2,8 +2,8 @@
   "format": "nd-netlist",
   "formatVersion": 1,
   "file": {
-    "revision": 2,
-    "modified": "2026-11-29T19:05:17Z"
+    "revision": 3,
+    "modified": "2026-11-29T22:47:28Z"
   },
   "sheet": {
     "id": "3202",
@@ -444,7 +444,31 @@
     "note": "Card file made 2026-11-29 from the research on the ND-100 cards emulated in RetroCore and nd100x; no drawing of ours and no original schematic in the repository. The catalogue has 11 boards with card number 3202 (part numbers 350002, 350102, 350103, 350104, 350105, 350106, 350108, 350109, 350110, 350112, 350178); the board section is the first."
   },
   "io": {
-    "summary": "CPU cards - which ND-100 CPU card each emulator claims to be",
+    "summary": "Card 3202 - ND-120 CX CPU and memory on one board: console UART (2661), real-time clock and panel processor on the CPU; their IOX addresses are not in any ND-120 manual we have",
+    "addresses": [
+      {
+        "range": "300-307",
+        "setting": "unknown",
+        "ident": "unknown",
+        "levels": "10 output (read); 12 input not stated for the ND-120",
+        "dma": "no",
+        "source": "NDInsight Reference-Manuals/ND-06.031.1 EN ND-110 and ND-120 Microprogrammer's Guide.md:919 ('In ND-120, enable the UART ... 2661 UART'), :941 ('Set terminal #1 in OPCOM (console)'), :945 (output interrupt on level 10 from terminal #1), :1140; SINTRAN NPL-SOURCE PH-P2-MEMTOF.NPL:252-258 and 373-380 (IOX 302, 300, 303, 306, 305 on the console); RetroCore Emulated.HW/ND/CPU/NDBUS/NDBusTerminal.cs:385 (address 300, ident 1), :476 (level 10, 12 for input); nd100x src/devices/terminal/device_terminal.c:48 (0300, ident 01), :647 (level 10). Both emulators put it on the bus, the same for every CPU card",
+        "confidence": "inferred",
+        "status": "UART on the CPU: PROVEN (MPG). Address 300-307: MATCHES-SINTRAN and the emulators only; the ND-120 functional description (ND-06.030) is not in NDInsight",
+        "note": "Console terminal 1"
+      },
+      {
+        "range": "10-13",
+        "setting": "unknown",
+        "ident": "unknown",
+        "levels": "unknown (every 20 ms the clock gives a panel interrupt inside the CPU, MPG:995)",
+        "dma": "no",
+        "source": "NDInsight Reference-Manuals/ND-06.031.1 EN ND-110 and ND-120 Microprogrammer's Guide.md:940 ('Reset real time clock'), :995 (CLRTC); pcb.json 350002 ('an onboard RTC (Real Time Clock) with battery backup'); SINTRAN NPL-SOURCE IP-P2-SCSI-DISK.NPL:457 ('IOX 12 % READ RT CLOCK STATUS'), :459 ('IOX 13 % REMOVE CLOCK INTERRUPT'); MP-P2-2.NPL:151 (ENT13, IOX DCONT RTCLD = IOX 13) and PH-P2-RESTART.NPL:600, 602; RTCLD = 000010 in SYMBOLS/J/FILSYS-SYMBOLS.SYMB.TXT:387; RetroCore NDBusRTC.cs:400-403 (address 010, 4 registers, ident 01, level 13); nd100x src/devices/rtc/device_rtc.c:376-379 (010-013, ident 01, level 13)",
+        "confidence": "inferred",
+        "status": "On the card: PROVEN (catalogue text, MPG). Address 10-13: MATCHES-SINTRAN and the emulators only",
+        "note": "Real-time clock"
+      }
+    ],
     "registers": [
       {
         "offset": "unknown (IOX 100115)",
@@ -478,6 +502,26 @@
       }
     ],
     "facts": [
+      {
+        "text": "Panel processor: internal registers PANS (TRA PANS, read) and PANC (TRR PANC, write); no IOX address; LDPANC loads the panel processor FIFO.",
+        "source": "NDInsight Reference-Manuals/ND-06.031.1 EN ND-110 and ND-120 Microprogrammer's Guide.md:923, :1122-1123 (panel status), :1129 (panel interrupt vector)",
+        "confidence": "proven"
+      },
+      {
+        "text": "The MPG lines on terminal #1 and the clock (:934-945) are not marked ND-120 only; the manual shows ND-110/ND-120 differences in italics (:778), which the OCR text lost, so which CPU they are for cannot be told from the text.",
+        "source": "NDInsight Reference-Manuals/ND-06.031.1 EN ND-110 and ND-120 Microprogrammer's Guide.md:778, :934-945",
+        "confidence": "unknown"
+      },
+      {
+        "text": "Not in NDInsight: ND-06.030 'ND-110 and ND-120 Functional Description' and ND-30.080 ND-120 Installation Guide (named in NDInsight Reference-Manuals/ND-06.031.1 EN ND-110 and ND-120 Microprogrammer's Guide.md:77-78; listed as wanted in NDInsight History/OCR-WANTED.md:148). So the ident codes and the console strap of the ND-120 are unknown.",
+        "source": "NDInsight",
+        "confidence": "unknown"
+      },
+      {
+        "text": "The catalogue has 11 boards with card number 3202; one of them, 350178, is titled 'N-125 CX CPU & MM 32 Bit 16 MB' (an ND-125 filed under 3202).",
+        "source": "pcb.json (the ND PCB catalogue)",
+        "confidence": "proven"
+      },
       {
         "text": "Research summary row: 3202 ND-120 CX CPU (tied by the CPU version code); IOX at the default setting no IOX of its own (ECCR at IOXT 100115, write only); ident -; level -; DMA -; RetroCore CpuND100; nd100x cpu",
         "source": "the detailed tables below",

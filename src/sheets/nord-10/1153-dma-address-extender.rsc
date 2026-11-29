@@ -2,8 +2,8 @@
   "format": "nd-netlist",
   "formatVersion": 1,
   "file": {
-    "revision": 4,
-    "modified": "2026-11-29T21:32:18Z"
+    "revision": 5,
+    "modified": "2026-11-29T22:57:23Z"
   },
   "sheet": {
     "id": "4A53",
@@ -336,6 +336,19 @@
       "kind": "chip",
       "code": "3A",
       "score": 0.48,
+      "finder": "det-L3, 2026-11-29",
+      "state": "not-checked"
+    },
+    {
+      "source": 1,
+      "x": 1063,
+      "y": 280,
+      "width": 38,
+      "height": 54,
+      "kind": "gate",
+      "gate": "not",
+      "code": "2C",
+      "score": 0.536,
       "finder": "det-L3, 2026-11-29",
       "state": "not-checked"
     }

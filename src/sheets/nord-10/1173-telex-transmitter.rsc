@@ -2,8 +2,8 @@
   "format": "nd-netlist",
   "formatVersion": 1,
   "file": {
-    "revision": 4,
-    "modified": "2026-11-29T21:36:57Z"
+    "revision": 5,
+    "modified": "2026-11-29T23:01:42Z"
   },
   "sheet": {
     "id": "4A73",
@@ -211,5 +211,139 @@
         "confidence": "unknown"
       }
     ]
-  }
+  },
+  "reviewBoxes": [
+    {
+      "source": 1,
+      "x": 1685,
+      "y": 271,
+      "width": 25,
+      "height": 29,
+      "kind": "gate",
+      "gate": "not",
+      "score": 0.527,
+      "finder": "det-L3, 2026-11-30",
+      "state": "not-checked"
+    },
+    {
+      "source": 1,
+      "x": 2127,
+      "y": 619,
+      "width": 21,
+      "height": 22,
+      "kind": "gate",
+      "gate": "not",
+      "score": 0.414,
+      "finder": "det-L3, 2026-11-30",
+      "state": "not-checked"
+    },
+    {
+      "source": 1,
+      "x": 1082,
+      "y": 271,
+      "width": 18,
+      "height": 24,
+      "kind": "gate",
+      "gate": "not",
+      "score": 0.546,
+      "finder": "det-L3, 2026-11-30",
+      "state": "not-checked"
+    },
+    {
+      "source": 1,
+      "x": 2150,
+      "y": 1263,
+      "width": 24,
+      "height": 18,
+      "kind": "gate",
+      "gate": "and-or-invert",
+      "score": 0.389,
+      "finder": "det-L3, 2026-11-30",
+      "state": "not-checked"
+    },
+    {
+      "source": 1,
+      "x": 280,
+      "y": 1251,
+      "width": 26,
+      "height": 16,
+      "kind": "gate",
+      "gate": "nand",
+      "score": 0.5,
+      "finder": "det-L3, 2026-11-30",
+      "state": "not-checked"
+    },
+    {
+      "source": 1,
+      "x": 2620,
+      "y": 1268,
+      "width": 25,
+      "height": 16,
+      "kind": "gate",
+      "gate": "nand",
+      "score": 0.348,
+      "finder": "det-L3, 2026-11-30",
+      "state": "not-checked"
+    },
+    {
+      "source": 1,
+      "x": 1325,
+      "y": 1258,
+      "width": 23,
+      "height": 16,
+      "kind": "gate",
+      "gate": "nand",
+      "score": 0.33,
+      "finder": "det-L3, 2026-11-30",
+      "state": "not-checked"
+    },
+    {
+      "source": 1,
+      "x": 511,
+      "y": 408,
+      "width": 18,
+      "height": 14,
+      "kind": "gate",
+      "gate": "nand",
+      "score": 0.396,
+      "finder": "det-L3, 2026-11-30",
+      "state": "not-checked"
+    },
+    {
+      "source": 1,
+      "x": 2474,
+      "y": 1296,
+      "width": 14,
+      "height": 19,
+      "kind": "gate",
+      "gate": "nor",
+      "score": 0.361,
+      "finder": "det-L3, 2026-11-30",
+      "state": "not-checked"
+    },
+    {
+      "source": 1,
+      "x": 444,
+      "y": 2146,
+      "width": 15,
+      "height": 10,
+      "kind": "gate",
+      "gate": "nor",
+      "score": 0.348,
+      "finder": "det-L3, 2026-11-30",
+      "state": "not-checked"
+    },
+    {
+      "source": 1,
+      "x": 1399,
+      "y": 270,
+      "width": 15,
+      "height": 10,
+      "kind": "gate",
+      "gate": "not",
+      "score": 0.342,
+      "finder": "det-L3, 2026-11-30",
+      "state": "not-checked"
+    }
+  ]
 }

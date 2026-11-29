@@ -879,7 +879,8 @@ part and never changes what is connected. Once checked they are training data fo
 |---|---|
 | `source` | the original page: its place in `sources`, 1 = first |
 | `x`, `y`, `width`, `height` | the box now, in pixels of the source picture (the fixed box when `state` is `fixed`) |
-| `kind` | what the finder says is in it (`chip`) |
+| `kind` | what the finder says is in it: `chip` (a whole chip drawn as one box) or `gate` (one gate symbol) |
+| `gate` | for a `gate` box only: the gate symbol the finder says it is (`nand`, `nor`, `not`, `and`, `or`, `and-or-invert`, `buffer`, `other`) |
 | `code`, `type` | the position code and the catalogue chip type the finder read, when it read one |
 | `score` | how sure the finder was, 0..1 |
 | `finder` | which finder made it and when (`det-L3, 2026-11-29`) |
@@ -893,7 +894,7 @@ part and never changes what is connected. Once checked they are training data fo
 ```
 
 A reader checks that each box names a source page the card has, has a width and height above 0,
-a kind, a score from 0 to 1 and one of the four states, and that `found` is there exactly when
+a kind of `chip` or `gate` (and `gate` only on a gate box), a score from 0 to 1 and one of the four states, and that `found` is there exactly when
 the state is `fixed`. Accepting, rejecting or un-checking a fixed box puts the finder's box back.
 
 ## Kept page analyses

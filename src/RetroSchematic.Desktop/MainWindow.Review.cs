@@ -26,6 +26,7 @@ namespace RetroSchematic.Desktop
     public partial class MainWindow
     {
         private const string FilterAll = "All boxes";
+        private const string KindAll = "All kinds";
 
         // the list's lines, each the box number (1 = first) it shows
         private readonly List<int> _reviewRows = new();
@@ -64,6 +65,20 @@ namespace RetroSchematic.Desktop
                 }
                 return lines;
             }
+        }
+
+
+        /// <summary>
+        /// Shows only the review boxes of one kind in the list, as the kind box does.
+        /// </summary>
+        /// <param name="kind">
+        /// <c>chip</c>, <c>gate</c>, or null for both.
+        /// </param>
+        public void FilterReviewKind(string? kind)
+        {
+            FillReviewList();
+            ReviewKindFilter.SelectedItem = kind ?? KindAll;
+            FillReviewList();
         }
 
         /// <summary>
@@ -336,18 +351,25 @@ namespace RetroSchematic.Desktop
                     ReviewFilter.ItemsSource = new[] { FilterAll, "not-checked", "accepted", "rejected", "fixed" };
                     ReviewFilter.SelectedIndex = 0;
                 }
+                if (ReviewKindFilter.ItemCount == 0)
+                {
+                    ReviewKindFilter.ItemsSource = new[] { KindAll, ReviewBoxes.KindChip, ReviewBoxes.KindGate };
+                    ReviewKindFilter.SelectedIndex = 0;
+                }
                 _reviewRows.Clear();
                 List<string> lines = new();
                 Netlist? n = _session?.Editor.Root;
                 List<ReviewBox>? boxes = n?.ReviewBoxes;
                 string filter = ReviewFilter.SelectedItem as string ?? FilterAll;
                 bool byState = ReviewBoxes.TryParse(filter, out ReviewState want);
+                string kindPicked = ReviewKindFilter.SelectedItem as string ?? KindAll;
+                string? kind = kindPicked == KindAll ? null : kindPicked;
                 for (int s = 1; boxes != null && s <= (n!.Sources?.Count ?? 0); s++)
                 {
                     for (int i = 0; i < boxes.Count; i++)
                     {
                         ReviewBox b = boxes[i];
-                        if (b.Source != s || (byState && b.State != want))
+                        if (b.Source != s || (byState && b.State != want) || (kind != null && b.Kind != kind))
                             continue;
                         _reviewRows.Add(i + 1);
                         lines.Add(Line(i + 1, b));
@@ -357,7 +379,7 @@ namespace RetroSchematic.Desktop
                 ReviewList.SelectedIndex = _reviewRows.IndexOf(_reviewPicked);
                 ReviewSummary.Text = n == null ? "" : boxes == null || boxes.Count == 0
                     ? "This card has no chip boxes to check (retroschematic premark-boxes, or the MCP tool premark_review_boxes, makes them)."
-                    : ReviewBoxes.Summary(n) + ".";
+                    : ReviewBoxes.Summary(n, kind) + ".";
                 if (_reviewPicked > (boxes?.Count ?? 0))
                     _reviewPicked = 0;
                 if (_reviewPicked == 0)
@@ -402,7 +424,11 @@ namespace RetroSchematic.Desktop
                 }
                 marks.Add(new FindMark
                 {
-                    Id = i + 1, X = x, Y = y, Width = w, Height = h,
+                    Id = i + 1,
+                    X = x,
+                    Y = y,
+                    Width = w,
+                    Height = h,
                     Label = (i + 1).ToString(CultureInfo.InvariantCulture) + " " + (b.Code ?? "?") + " " + ShortState(b.State),
                     Sure = b.State != ReviewState.NotChecked,
                     Picked = picked,
@@ -442,10 +468,10 @@ namespace RetroSchematic.Desktop
 
         private static string Line(int index, ReviewBox b)
             => string.Create(CultureInfo.InvariantCulture,
-                $"{index}  page {b.Source}  {b.Code ?? "(no code)"} {b.Type ?? ""}  {b.Score:0.00}  {ReviewBoxes.Word(b.State)}{(b.Comment != null ? "  *" : "")}");
+                $"{index}  page {b.Source}  {b.Kind}{(b.Gate != null ? " " + b.Gate : "")}  {b.Code ?? "(no code)"} {b.Type ?? ""}  {b.Score:0.00}  {ReviewBoxes.Word(b.State)}{(b.Comment != null ? "  *" : "")}");
 
         private static string Describe(int index, ReviewBox b)
             => string.Create(CultureInfo.InvariantCulture,
-                $"Box {index} on page {b.Source}: {b.Kind}, code read {b.Code ?? "none"}, type read {b.Type ?? "none"}, finder score {b.Score:0.00}, {ReviewBoxes.Word(b.State)}.{(b.Found != null ? " The finder's own box is kept." : "")}");
+                $"Box {index} on page {b.Source}: {b.Kind}{(b.Gate != null ? " (" + b.Gate + ")" : "")}, code read {b.Code ?? "none"}, type read {b.Type ?? "none"}, finder score {b.Score:0.00}, {ReviewBoxes.Word(b.State)}.{(b.Found != null ? " The finder's own box is kept." : "")}");
     }
 }

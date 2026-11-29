@@ -48,8 +48,9 @@ namespace RetroSchematic.Tests
         [Test]
         public void TheBoardSize_Is367By280_AndEveryNd100CardFileAgrees()
         {
-            // owner rule 2026-11-29: all ND-100 cards are one size. 75 of the 77 ND-100 boards
-            // in the ND PCB catalogue are 367 x 280 mm; 3401 and 3402 are the outliers (B39)
+            // owner rule 2026-11-29: all ND-100 bus cards are one size. 75 of the 77 ND-100
+            // boards in the ND PCB catalogue are 367 x 280 mm; 3401 and 3402 are boards mounted
+            // in a PC with their own type (catalog/boards/nd110-pcx-card.json, B39)
             BoardTemplate t = Nd100();
             Assert.That((t.Size.WidthMm, t.Size.HeightMm), Is.EqualTo((367.0, 280.0)));
             string[] files = Directory.GetFiles(Path.Combine(TestContext.CurrentContext.TestDirectory, "sheets", "nd-100"), "*.rsc");
@@ -62,7 +63,48 @@ namespace RetroSchematic.Tests
                 withSize++;
                 Assert.That((s.WidthMm, s.HeightMm), Is.EqualTo((t.Size.WidthMm, t.Size.HeightMm)), files[i]);
             }
-            Assert.That(withSize, Is.EqualTo(29), "3004 and 3107 have no size in the catalogue");
+            Assert.That(withSize, Is.EqualTo(31), "3004 and 3107 have no size in the catalogue");
+        }
+
+        [Test]
+        public void ThePcBoards3401And3402_AreTheirOwnBoardType()
+        {
+            // pcb.json: both '336 x 120 mm', and its text says they are mounted in a PC
+            BoardTemplate pc = BoardTemplate.Find(Catalog, "nd110-pcx-card")!;
+            Assert.That((pc.Size.WidthMm, pc.Size.HeightMm), Is.EqualTo((336.0, 120.0)));
+            Assert.That(pc.Note, Does.Contain("3401").And.Contain("3402"));
+            Assert.That(pc.Confidence, Is.EqualTo(Confidence.Read));
+            Assert.That(pc.Generations, Is.Null, "no position-code grid is known for them");
+            Assert.That(Nd100().Measured, Does.Contain("nd110-pcx-card").And.Not.Contain("taken as wrong"));
+        }
+
+        // B39: a true perspective fitted to the four saved corners of the 3207 component photo
+        // against the corner blend PcbGrid.ToPhoto uses. If the photo were taken at a slant
+        // strong enough to explain the 26-pixel drift, the two would differ by that much.
+        [Test]
+        public void ThePhotoCorners_ShowNoSlantThatMovesTheGrid()
+        {
+            Netlist n = NetlistReader.ReadFile(Sheet3207);
+            BoardTemplate t = Nd100();
+            List<PhotoPoint> pc = n.Photos![0].Corners!;
+            GridPoint[] corners = new GridPoint[4];
+            for (int i = 0; i < 4; i++)
+                corners[i] = new GridPoint(pc[i].X, pc[i].Y);
+            double[] h = Homography(corners, t.Size.WidthMm, t.Size.HeightMm);
+            double most = 0;
+            for (int i = 0; i <= 40; i++)
+            {
+                for (int j = 0; j <= 40; j++)
+                {
+                    double u = t.Size.WidthMm * i / 40, v = t.Size.HeightMm * j / 40;
+                    GridPoint blend = PcbGrid.ToPhoto(corners, t.Size, false, new GridPoint(u, v));
+                    double w = (h[6] * u) + (h[7] * v) + 1;
+                    double x = ((h[0] * u) + (h[1] * v) + h[2]) / w, y = ((h[3] * u) + (h[4] * v) + h[5]) / w;
+                    most = System.Math.Max(most, System.Math.Sqrt(((x - blend.X) * (x - blend.X)) + ((y - blend.Y) * (y - blend.Y))));
+                }
+            }
+            // measured 2026-11-29: 3.24 pixels at most; the drift B39 is about is 26 pixels
+            Assert.That(most, Is.EqualTo(3.24).Within(0.01));
         }
 
         [Test]
@@ -170,6 +212,49 @@ namespace RetroSchematic.Tests
             Assert.That(chips, Is.EqualTo(160), "the measured chip bodies in the data file");
             Assert.That(wrong, Is.Empty);
             Assert.That(taken.Count, Is.EqualTo(160), "each measured chip on its own code");
+        }
+
+        // the eight numbers of the perspective that takes the board rectangle (mm, corners in
+        // the order top left, top right, bottom right, bottom left) to the photo corners
+        private static double[] Homography(GridPoint[] photo, double width, double height)
+        {
+            double[] us = { 0, width, width, 0 }, vs = { 0, 0, height, height };
+            double[,] a = new double[8, 9];
+            for (int k = 0; k < 4; k++)
+            {
+                double u = us[k], v = vs[k], x = photo[k].X, y = photo[k].Y;
+                double[] r1 = { u, v, 1, 0, 0, 0, -u * x, -v * x, x };
+                double[] r2 = { 0, 0, 0, u, v, 1, -u * y, -v * y, y };
+                for (int c = 0; c < 9; c++)
+                {
+                    a[2 * k, c] = r1[c];
+                    a[(2 * k) + 1, c] = r2[c];
+                }
+            }
+            // Gauss elimination with the largest pivot
+            for (int c = 0; c < 8; c++)
+            {
+                int best = c;
+                for (int r = c + 1; r < 8; r++)
+                {
+                    if (System.Math.Abs(a[r, c]) > System.Math.Abs(a[best, c]))
+                        best = r;
+                }
+                for (int k = 0; k < 9; k++)
+                    (a[c, k], a[best, k]) = (a[best, k], a[c, k]);
+                for (int r = 0; r < 8; r++)
+                {
+                    if (r == c)
+                        continue;
+                    double f = a[r, c] / a[c, c];
+                    for (int k = c; k < 9; k++)
+                        a[r, k] -= f * a[c, k];
+                }
+            }
+            double[] h = new double[8];
+            for (int c = 0; c < 8; c++)
+                h[c] = a[c, 8] / a[c, c];
+            return h;
         }
     }
 }

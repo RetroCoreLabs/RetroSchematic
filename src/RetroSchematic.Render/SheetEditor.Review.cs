@@ -60,7 +60,9 @@ namespace RetroSchematic.Render
 
         /// <summary>
         /// Adds boxes made by the chip finder for one source page, as not checked. A page that
-        /// already has review boxes is refused, so a person's verdicts are never replaced.
+        /// already has review boxes of a kind being added (chip or gate) is refused, so a
+        /// person's verdicts are never replaced; boxes of another kind on the page are kept as
+        /// they are.
         /// </summary>
         /// <param name="source">
         /// The source page, 1 = first.
@@ -69,12 +71,17 @@ namespace RetroSchematic.Render
         /// The new boxes (their source is set to <paramref name="source"/>).
         /// </param>
         /// <exception cref="SheetEditException">
-        /// The page does not exist or already has review boxes, or a box breaks a rule.
+        /// The page does not exist or already has review boxes of that kind, or a box breaks a rule.
         /// </exception>
         public void AddReviewBoxes(int source, List<ReviewBox> boxes)
         {
-            if (HasReviewBoxes(source))
+            if (boxes.Count == 0 && HasReviewBoxes(source))
                 throw new SheetEditException("Source " + source + " already has review boxes; they are kept.");
+            for (int i = 0; i < boxes.Count; i++)
+            {
+                if (HasReviewBoxes(source, boxes[i].Kind))
+                    throw new SheetEditException("Source " + source + " already has " + boxes[i].Kind + " review boxes; they are kept.");
+            }
             Netlist test = NetlistReader.Clone(Root);
             test.ReviewBoxes ??= new List<ReviewBox>();
             for (int i = 0; i < boxes.Count; i++)
@@ -105,14 +112,48 @@ namespace RetroSchematic.Render
         /// <returns>
         /// True when at least one review box is on that page.
         /// </returns>
-        public bool HasReviewBoxes(int source)
+        public bool HasReviewBoxes(int source) => HasReviewBoxes(source, null);
+
+        /// <summary>
+        /// True when a source page has review boxes of a kind.
+        /// </summary>
+        /// <param name="source">
+        /// The source page, 1 = first.
+        /// </param>
+        /// <param name="kind">
+        /// <c>chip</c> or <c>gate</c>, or null for any kind.
+        /// </param>
+        /// <returns>
+        /// True when at least one such box is on that page.
+        /// </returns>
+        public bool HasReviewBoxes(int source, string? kind)
         {
             for (int i = 0; Root.ReviewBoxes != null && i < Root.ReviewBoxes.Count; i++)
             {
-                if (Root.ReviewBoxes[i].Source == source)
+                if (Root.ReviewBoxes[i].Source == source && (kind == null || Root.ReviewBoxes[i].Kind == kind))
                     return true;
             }
             return false;
+        }
+
+        /// <summary>
+        /// The box kinds (chip, gate) a source page has no review boxes of yet: the ones a
+        /// pre-marking run may still add without touching a verdict.
+        /// </summary>
+        /// <param name="source">
+        /// The source page, 1 = first.
+        /// </param>
+        /// <returns>
+        /// The kinds missing, in the order chip, gate; empty when the page has both.
+        /// </returns>
+        public List<string> MissingReviewKinds(int source)
+        {
+            List<string> missing = new();
+            if (!HasReviewBoxes(source, ReviewBoxes.KindChip))
+                missing.Add(ReviewBoxes.KindChip);
+            if (!HasReviewBoxes(source, ReviewBoxes.KindGate))
+                missing.Add(ReviewBoxes.KindGate);
+            return missing;
         }
     }
 }

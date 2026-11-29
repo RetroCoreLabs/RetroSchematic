@@ -2,8 +2,8 @@
   "format": "nd-netlist",
   "formatVersion": 1,
   "file": {
-    "revision": 3,
-    "modified": "2026-11-29T21:40:13Z"
+    "revision": 4,
+    "modified": "2026-11-29T23:04:44Z"
   },
   "sheet": {
     "id": "1314",
@@ -65,5 +65,19 @@
         "confidence": "unknown"
       }
     ]
-  }
+  },
+  "reviewBoxes": [
+    {
+      "source": 1,
+      "x": 523,
+      "y": 3324,
+      "width": 21,
+      "height": 20,
+      "kind": "gate",
+      "gate": "buffer",
+      "score": 0.306,
+      "finder": "det-L3, 2026-11-30",
+      "state": "not-checked"
+    }
+  ]
 }

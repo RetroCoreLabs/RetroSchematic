@@ -2,8 +2,8 @@
   "format": "nd-netlist",
   "formatVersion": 1,
   "file": {
-    "revision": 4,
-    "modified": "2026-11-29T21:12:04Z"
+    "revision": 5,
+    "modified": "2026-11-29T22:41:31Z"
   },
   "sheet": {
     "id": "2A32",
@@ -516,6 +516,117 @@
       "kind": "chip",
       "code": "10A",
       "score": 0.344,
+      "finder": "det-L3, 2026-11-29",
+      "state": "not-checked"
+    },
+    {
+      "source": 1,
+      "x": 2623,
+      "y": 1190,
+      "width": 37,
+      "height": 87,
+      "kind": "gate",
+      "gate": "nand",
+      "score": 0.51,
+      "finder": "det-L3, 2026-11-29",
+      "state": "not-checked"
+    },
+    {
+      "source": 1,
+      "x": 2623,
+      "y": 1013,
+      "width": 36,
+      "height": 89,
+      "kind": "gate",
+      "gate": "nand",
+      "score": 0.568,
+      "finder": "det-L3, 2026-11-29",
+      "state": "not-checked"
+    },
+    {
+      "source": 1,
+      "x": 225,
+      "y": 2307,
+      "width": 50,
+      "height": 64,
+      "kind": "gate",
+      "gate": "nand",
+      "score": 0.366,
+      "finder": "det-L3, 2026-11-29",
+      "state": "not-checked"
+    },
+    {
+      "source": 1,
+      "x": 2037,
+      "y": 1373,
+      "width": 42,
+      "height": 67,
+      "kind": "gate",
+      "gate": "nor",
+      "code": "2C",
+      "score": 0.332,
+      "finder": "det-L3, 2026-11-29",
+      "state": "not-checked"
+    },
+    {
+      "source": 1,
+      "x": 500,
+      "y": 2189,
+      "width": 42,
+      "height": 67,
+      "kind": "gate",
+      "gate": "nand",
+      "score": 0.367,
+      "finder": "det-L3, 2026-11-29",
+      "state": "not-checked"
+    },
+    {
+      "source": 1,
+      "x": 502,
+      "y": 2299,
+      "width": 39,
+      "height": 70,
+      "kind": "gate",
+      "gate": "nand",
+      "score": 0.38,
+      "finder": "det-L3, 2026-11-29",
+      "state": "not-checked"
+    },
+    {
+      "source": 1,
+      "x": 654,
+      "y": 2154,
+      "width": 32,
+      "height": 66,
+      "kind": "gate",
+      "gate": "nor",
+      "code": "2C",
+      "score": 0.585,
+      "finder": "det-L3, 2026-11-29",
+      "state": "not-checked"
+    },
+    {
+      "source": 1,
+      "x": 656,
+      "y": 2066,
+      "width": 28,
+      "height": 64,
+      "kind": "gate",
+      "gate": "nor",
+      "code": "2C",
+      "score": 0.641,
+      "finder": "det-L3, 2026-11-29",
+      "state": "not-checked"
+    },
+    {
+      "source": 1,
+      "x": 502,
+      "y": 2012,
+      "width": 32,
+      "height": 45,
+      "kind": "gate",
+      "gate": "nand",
+      "score": 0.318,
       "finder": "det-L3, 2026-11-29",
       "state": "not-checked"
     }

@@ -2,8 +2,8 @@
   "format": "nd-netlist",
   "formatVersion": 1,
   "file": {
-    "revision": 4,
-    "modified": "2026-11-29T21:39:41Z"
+    "revision": 5,
+    "modified": "2026-11-29T23:04:16Z"
   },
   "sheet": {
     "id": "3B04",
@@ -282,6 +282,114 @@
       "kind": "chip",
       "score": 0.345,
       "finder": "det-L3, 2026-11-29",
+      "state": "not-checked"
+    },
+    {
+      "source": 1,
+      "x": 2891,
+      "y": 925,
+      "width": 26,
+      "height": 24,
+      "kind": "gate",
+      "gate": "not",
+      "score": 0.375,
+      "finder": "det-L3, 2026-11-30",
+      "state": "not-checked"
+    },
+    {
+      "source": 1,
+      "x": 2894,
+      "y": 805,
+      "width": 20,
+      "height": 22,
+      "kind": "gate",
+      "gate": "not",
+      "score": 0.497,
+      "finder": "det-L3, 2026-11-30",
+      "state": "not-checked"
+    },
+    {
+      "source": 1,
+      "x": 3071,
+      "y": 1037,
+      "width": 23,
+      "height": 15,
+      "kind": "gate",
+      "gate": "not",
+      "score": 0.429,
+      "finder": "det-L3, 2026-11-30",
+      "state": "not-checked"
+    },
+    {
+      "source": 1,
+      "x": 2750,
+      "y": 1451,
+      "width": 17,
+      "height": 19,
+      "kind": "gate",
+      "gate": "nand",
+      "score": 0.345,
+      "finder": "det-L3, 2026-11-30",
+      "state": "not-checked"
+    },
+    {
+      "source": 1,
+      "x": 2145,
+      "y": 363,
+      "width": 13,
+      "height": 19,
+      "kind": "gate",
+      "gate": "nor",
+      "score": 0.315,
+      "finder": "det-L3, 2026-11-30",
+      "state": "not-checked"
+    },
+    {
+      "source": 1,
+      "x": 176,
+      "y": 473,
+      "width": 14,
+      "height": 18,
+      "kind": "gate",
+      "gate": "nand",
+      "score": 0.414,
+      "finder": "det-L3, 2026-11-30",
+      "state": "not-checked"
+    },
+    {
+      "source": 1,
+      "x": 1223,
+      "y": 489,
+      "width": 14,
+      "height": 17,
+      "kind": "gate",
+      "gate": "buffer",
+      "score": 0.336,
+      "finder": "det-L3, 2026-11-30",
+      "state": "not-checked"
+    },
+    {
+      "source": 1,
+      "x": 1814,
+      "y": 611,
+      "width": 11,
+      "height": 19,
+      "kind": "gate",
+      "gate": "not",
+      "score": 0.307,
+      "finder": "det-L3, 2026-11-30",
+      "state": "not-checked"
+    },
+    {
+      "source": 1,
+      "x": 3344,
+      "y": 1995,
+      "width": 11,
+      "height": 15,
+      "kind": "gate",
+      "gate": "buffer",
+      "score": 0.517,
+      "finder": "det-L3, 2026-11-30",
       "state": "not-checked"
     }
   ]

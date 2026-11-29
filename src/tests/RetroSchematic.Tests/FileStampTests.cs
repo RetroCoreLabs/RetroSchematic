@@ -39,7 +39,7 @@ namespace RetroSchematic.Tests
                 Assert.That(n.File!.Revision, Is.GreaterThanOrEqualTo(1), files[i]);
                 Assert.That(DateTime.TryParseExact(n.File.Modified, "yyyy-MM-ddTHH:mm:ssZ", CultureInfo.InvariantCulture, DateTimeStyles.AdjustToUniversal, out _), Is.True, files[i] + ": " + n.File.Modified);
             }
-            Assert.That(sheets, Is.EqualTo(198), "the demo sheet and the card library of 2026-11-29 (31 ND-100, 166 NORD-10)");
+            Assert.That(sheets, Is.EqualTo(200), "the demo sheet and the card library of 2026-11-29 (33 ND-100, 166 NORD-10)");
         }
 
         [TestCase(".rsc")]

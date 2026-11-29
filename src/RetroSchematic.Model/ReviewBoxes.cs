@@ -99,9 +99,16 @@ namespace RetroSchematic.Model
         public double Height { get; set; }
 
         /// <summary>
-        /// What the finder says is in the box (<c>chip</c>).
+        /// What the finder says is in the box: <c>chip</c> (a whole chip drawn as one box) or
+        /// <c>gate</c> (one gate symbol, such as a NAND or an inverter).
         /// </summary>
         public string Kind { get; set; } = "";
+
+        /// <summary>
+        /// For a <c>gate</c> box: the gate symbol the finder says it is (<c>nand</c>, <c>not</c>,
+        /// <c>and-or-invert</c> ...), or null. Always null for a chip box.
+        /// </summary>
+        public string? Gate { get; set; }
 
         /// <summary>
         /// The position code the finder read beside the box (<c>13D</c>), or null when none was read.
@@ -144,6 +151,16 @@ namespace RetroSchematic.Model
     /// </summary>
     public static class ReviewBoxes
     {
+        /// <summary>
+        /// The kind of a box round a whole chip.
+        /// </summary>
+        public const string KindChip = "chip";
+
+        /// <summary>
+        /// The kind of a box round one gate symbol.
+        /// </summary>
+        public const string KindGate = "gate";
+
         /// <summary>
         /// The file word for a state (<c>not-checked</c>, <c>accepted</c>, <c>rejected</c>,
         /// <c>fixed</c>).
@@ -220,8 +237,10 @@ namespace RetroSchematic.Model
                     throw new NetlistException($"{where}: source {b.Source} does not exist; the card has {sources} source page(s).");
                 if (!(b.Width > 0) || !(b.Height > 0))
                     throw new NetlistException(where + " needs a width and a height above 0.");
-                if (string.IsNullOrWhiteSpace(b.Kind))
-                    throw new NetlistException(where + " has no kind.");
+                if (b.Kind != KindChip && b.Kind != KindGate)
+                    throw new NetlistException(where + ": the kind is chip or gate, not '" + b.Kind + "'.");
+                if (b.Gate != null && b.Kind != KindGate)
+                    throw new NetlistException(where + " names a gate symbol but is not a gate box.");
                 if (b.Score < 0 || b.Score > 1)
                     throw new NetlistException(where + ": the score is from 0 to 1.");
                 if (b.State == ReviewState.Fixed && b.Found == null)
@@ -291,15 +310,26 @@ namespace RetroSchematic.Model
         /// <param name="n">
         /// The card.
         /// </param>
+        /// <param name="kind">
+        /// Only boxes of this kind (<c>chip</c> or <c>gate</c>), or null for all.
+        /// </param>
         /// <returns>
-        /// One line: <c>12 boxes: 9 not checked, 2 accepted, 1 rejected, 0 fixed</c>.
+        /// One line: <c>12 boxes (10 chip, 2 gate): 9 not checked, 2 accepted, 1 rejected, 0 fixed</c>;
+        /// with a kind, <c>10 chip boxes: ...</c>.
         /// </returns>
-        public static string Summary(Netlist n)
+        public static string Summary(Netlist n, string? kind = null)
         {
-            int nc = 0, ac = 0, rj = 0, fx = 0;
+            int nc = 0, ac = 0, rj = 0, fx = 0, chips = 0, gates = 0, count = 0;
             List<ReviewBox> list = n.ReviewBoxes ?? new List<ReviewBox>();
             for (int i = 0; i < list.Count; i++)
             {
+                if (kind != null && list[i].Kind != kind)
+                    continue;
+                count++;
+                if (list[i].Kind == KindGate)
+                    gates++;
+                else
+                    chips++;
                 switch (list[i].State)
                 {
                     case ReviewState.Accepted:
@@ -316,7 +346,10 @@ namespace RetroSchematic.Model
                         break;
                 }
             }
-            return string.Create(CultureInfo.InvariantCulture, $"{list.Count} boxes: {nc} not checked, {ac} accepted, {rj} rejected, {fx} fixed");
+            string head = kind != null
+                ? string.Create(CultureInfo.InvariantCulture, $"{count} {kind} boxes")
+                : string.Create(CultureInfo.InvariantCulture, $"{count} boxes ({chips} chip, {gates} gate)");
+            return string.Create(CultureInfo.InvariantCulture, $"{head}: {nc} not checked, {ac} accepted, {rj} rejected, {fx} fixed");
         }
     }
 }

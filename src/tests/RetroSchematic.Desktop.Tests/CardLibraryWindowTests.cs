@@ -33,8 +33,8 @@ namespace RetroSchematic.Desktop.Tests
             Assert.That(lib.Families, Does.Contain("NORD-10").And.Contain("ND-100"), lib.Status);
 
             lib.PickFamily("ND-100");
-            // the card library of 2026-11-29: 31 ND-100 card files, sorted by sheet number
-            Assert.That(lib.Shown.Count, Is.EqualTo(31));
+            // the card library of 2026-11-29: 33 ND-100 card files (3033 and 3095 added), sorted by sheet number
+            Assert.That(lib.Shown.Count, Is.EqualTo(33));
             int at3207 = -1;
             for (int i = 0; i < lib.Shown.Count; i++)
             {

@@ -1106,14 +1106,33 @@ moved half a step (5.08 mm) fails: worked out while building, 20 of the 160 bodi
   to row 35. Which is right is open (the catalogue size, or the photo).
   Counted 2026-11-29 in the ND PCB catalogue (pcb.json, `specifications.size` of every board
   with ndSystem 100): 75 boards are 367 x 280 mm, 2 are 336 x 120 mm (3401 N-110 PCX Butterfly
-  CPU and MMS, 3402 N-110 PCX Butterfly Local Bus 2MB). Owner rule 2026-11-29: all ND-100 cards
-  are the same size, so the 2 are outliers and are taken as wrong (pcb.json is not ours and is
-  not changed; note that its own text says both are boards mounted in a PC). The manual
-  ND-06.016.01 gives the plug edge as 366.8 mm. So catalog/boards/nd100-card.json keeps
-  367 x 280 mm. The 3207 photo still measures about 362 mm: the photo and the catalogue do NOT
-  agree, about 5 mm (1.4 %), and this stays open. Not checked yet: whether the photo's hole
-  pitch is really 0.1 inch over the whole board (a photo taken at a slant would shrink one end).
-- Row 1's edge: on the 3207 photo the chip of number 1 is about 3.5 mm (at hole scale) from
+  CPU and MMS, 3402 N-110 PCX Butterfly Local Bus 2MB). Those 2 are not ND-100 bus cards: the
+  catalogue's own text says both are boards mounted in a PC (3402 has a PC AT bus connector).
+  Owner decision 2026-11-29: they are a board type of their own,
+  catalog/boards/nd110-pcx-card.json (336 x 120 mm), so every ND-100 bus card in the catalogue
+  is 367 x 280 mm. The manual ND-06.016.01 gives the plug edge as 366.8 mm.
+  **Slant checked 2026-11-29, it is not a slant.** Measured on the 3207 component photo
+  (2204 x 2780 pixels, board long side upright):
+  - The 0.1 inch hole pitch along the long side (a spectrum of the picture, strips of
+    1300 rows): 18.38, 18.35 and 18.27 pixels in the half at the plug-A end, 18.25 and 18.23 in
+    the half at the plug-C end (one strip gave no clear value). The end difference is 0.5 % at
+    most.
+  - The chip step (the 160 measured bodies, one fit over all letters with a change of step
+    along the board): 72.72 pixels per number at the plug-A end, 72.83 in the middle, 72.95 at
+    the plug-C end: 0.3 %, and the other way round from the hole pitch. The two do not agree on
+    which end is smaller, so neither shows a slant.
+  - The saved board corners: the plug edge is 2606 pixels long, the far edge 2622; the plug-A
+    end 2023 pixels wide, the plug-C end 2020. A true perspective fitted to the four corners
+    puts every point within 3.2 pixels of the corner blend the grid uses now: it cannot remove
+    a 26-pixel drift. So the mapping is not changed (test
+    Nd100GridTests.ThePhotoCorners_ShowNoSlantThatMovesTheGrid).
+  - What the photo does show: the 0.1 inch pitch across the board (pins along the short side)
+    is 18.01 to 18.11 pixels, the same at both ends, but along the board it is 18.2 to 18.4.
+    At the across pitch the outline measures about 284 x 368 mm, at the along pitch about
+    280 x 363 mm. So the picture is scaled about 1.4 % more along the board than across it, or
+    the outline is not the board edge (the plug housings stand out past the board edge at the
+    plug side, which would add to the width only). Which one is not known. This stays open:
+    the catalogue size (367 mm) and the photo's own along-board scale do not agree.- Row 1's edge: on the 3207 photo the chip of number 1 is about 3.5 mm (at hole scale) from
   the plug-C end edge, not 5.1 mm. Kept at 5.1 mm as measured over 14 boards; open.
 - The delay line VALOR DL2182 coded 17F lies in the cell of 18F on the photo, and the one coded
   8H at about 8.8: delay lines may be coded by another rule. Not checked.

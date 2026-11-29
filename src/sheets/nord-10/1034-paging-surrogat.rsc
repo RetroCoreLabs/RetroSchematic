@@ -2,8 +2,8 @@
   "format": "nd-netlist",
   "formatVersion": 1,
   "file": {
-    "revision": 3,
-    "modified": "2026-11-29T21:12:17Z"
+    "revision": 4,
+    "modified": "2026-11-29T22:41:43Z"
   },
   "sheet": {
     "id": "1034",
@@ -65,5 +65,70 @@
         "confidence": "unknown"
       }
     ]
-  }
+  },
+  "reviewBoxes": [
+    {
+      "source": 1,
+      "x": 1726,
+      "y": 2113,
+      "width": 95,
+      "height": 151,
+      "kind": "gate",
+      "gate": "nand",
+      "code": "15C",
+      "score": 0.361,
+      "finder": "det-A, 2026-11-29",
+      "state": "not-checked"
+    },
+    {
+      "source": 1,
+      "x": 1933,
+      "y": 2169,
+      "width": 99,
+      "height": 125,
+      "kind": "gate",
+      "gate": "and-or-invert",
+      "code": "14B",
+      "score": 0.43,
+      "finder": "det-A, 2026-11-29",
+      "state": "not-checked"
+    },
+    {
+      "source": 1,
+      "x": 1638,
+      "y": 2184,
+      "width": 99,
+      "height": 110,
+      "kind": "gate",
+      "gate": "and-or-invert",
+      "code": "4B",
+      "score": 0.314,
+      "finder": "det-A, 2026-11-29",
+      "state": "not-checked"
+    },
+    {
+      "source": 1,
+      "x": 1763,
+      "y": 1241,
+      "width": 88,
+      "height": 109,
+      "kind": "gate",
+      "gate": "nand",
+      "score": 0.374,
+      "finder": "det-A, 2026-11-29",
+      "state": "not-checked"
+    },
+    {
+      "source": 1,
+      "x": 1180,
+      "y": 1226,
+      "width": 69,
+      "height": 88,
+      "kind": "gate",
+      "gate": "nand",
+      "score": 0.641,
+      "finder": "det-A, 2026-11-29",
+      "state": "not-checked"
+    }
+  ]
 }

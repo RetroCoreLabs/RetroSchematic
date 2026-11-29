@@ -2,8 +2,8 @@
   "format": "nd-netlist",
   "formatVersion": 1,
   "file": {
-    "revision": 4,
-    "modified": "2026-11-29T21:12:00Z"
+    "revision": 5,
+    "modified": "2026-11-29T22:41:27Z"
   },
   "sheet": {
     "id": "2A31",
@@ -491,6 +491,69 @@
       "kind": "chip",
       "code": "16B",
       "score": 0.525,
+      "finder": "det-L3, 2026-11-29",
+      "state": "not-checked"
+    },
+    {
+      "source": 1,
+      "x": 1932,
+      "y": 649,
+      "width": 58,
+      "height": 73,
+      "kind": "gate",
+      "gate": "buffer",
+      "score": 0.327,
+      "finder": "det-L3, 2026-11-29",
+      "state": "not-checked"
+    },
+    {
+      "source": 1,
+      "x": 362,
+      "y": 2323,
+      "width": 48,
+      "height": 55,
+      "kind": "gate",
+      "gate": "nor",
+      "score": 0.363,
+      "finder": "det-L3, 2026-11-29",
+      "state": "not-checked"
+    },
+    {
+      "source": 1,
+      "x": 262,
+      "y": 2312,
+      "width": 31,
+      "height": 60,
+      "kind": "gate",
+      "gate": "nor",
+      "code": "12B",
+      "score": 0.523,
+      "finder": "det-L3, 2026-11-29",
+      "state": "not-checked"
+    },
+    {
+      "source": 1,
+      "x": 1432,
+      "y": 2303,
+      "width": 29,
+      "height": 63,
+      "kind": "gate",
+      "gate": "nor",
+      "code": "12B",
+      "score": 0.626,
+      "finder": "det-L3, 2026-11-29",
+      "state": "not-checked"
+    },
+    {
+      "source": 1,
+      "x": 1313,
+      "y": 2319,
+      "width": 28,
+      "height": 63,
+      "kind": "gate",
+      "gate": "nor",
+      "code": "12B",
+      "score": 0.631,
       "finder": "det-L3, 2026-11-29",
       "state": "not-checked"
     }

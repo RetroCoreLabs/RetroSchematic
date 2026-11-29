@@ -2,8 +2,8 @@
   "format": "nd-netlist",
   "formatVersion": 1,
   "file": {
-    "revision": 4,
-    "modified": "2026-11-29T21:18:01Z"
+    "revision": 5,
+    "modified": "2026-11-29T22:46:00Z"
   },
   "sheet": {
     "id": "2A74",
@@ -186,6 +186,90 @@
       "kind": "chip",
       "type": "7411",
       "score": 0.406,
+      "finder": "det-L3, 2026-11-29",
+      "state": "not-checked"
+    },
+    {
+      "source": 1,
+      "x": 2392,
+      "y": 880,
+      "width": 20,
+      "height": 24,
+      "kind": "gate",
+      "gate": "not",
+      "score": 0.357,
+      "finder": "det-L3, 2026-11-29",
+      "state": "not-checked"
+    },
+    {
+      "source": 1,
+      "x": 1256,
+      "y": 615,
+      "width": 14,
+      "height": 24,
+      "kind": "gate",
+      "gate": "buffer",
+      "score": 0.351,
+      "finder": "det-L3, 2026-11-29",
+      "state": "not-checked"
+    },
+    {
+      "source": 1,
+      "x": 558,
+      "y": 1726,
+      "width": 16,
+      "height": 16,
+      "kind": "gate",
+      "gate": "not",
+      "score": 0.333,
+      "finder": "det-L3, 2026-11-29",
+      "state": "not-checked"
+    },
+    {
+      "source": 1,
+      "x": 1377,
+      "y": 857,
+      "width": 17,
+      "height": 15,
+      "kind": "gate",
+      "gate": "not",
+      "score": 0.397,
+      "finder": "det-L3, 2026-11-29",
+      "state": "not-checked"
+    },
+    {
+      "source": 1,
+      "x": 1868,
+      "y": 1657,
+      "width": 12,
+      "height": 19,
+      "kind": "gate",
+      "gate": "buffer",
+      "score": 0.311,
+      "finder": "det-L3, 2026-11-29",
+      "state": "not-checked"
+    },
+    {
+      "source": 1,
+      "x": 1159,
+      "y": 683,
+      "width": 12,
+      "height": 18,
+      "kind": "gate",
+      "gate": "buffer",
+      "score": 0.402,
+      "finder": "det-L3, 2026-11-29",
+      "state": "not-checked"
+    },
+    {
+      "source": 1,
+      "x": 1650,
+      "y": 464,
+      "width": 11,
+      "height": 17,
+      "kind": "gate",
+      "gate": "buffer",
+      "score": 0.326,
       "finder": "det-L3, 2026-11-29",
       "state": "not-checked"
     }

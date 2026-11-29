@@ -100,7 +100,7 @@ namespace RetroSchematic.Tests
             Assert.That(n.ReviewBoxes[0].Comment, Is.Null, "an empty comment removes it");
             Assert.Throws<ArgumentException>(() => ReviewBoxes.Set(n, 3, ReviewState.Accepted, null, null));
             Assert.Throws<ArgumentException>(() => ReviewBoxes.Set(n, 1, ReviewState.Fixed, null, null));
-            Assert.That(ReviewBoxes.Summary(n), Is.EqualTo("2 boxes: 2 not checked, 0 accepted, 0 rejected, 0 fixed"));
+            Assert.That(ReviewBoxes.Summary(n), Is.EqualTo("2 boxes (2 chip, 0 gate): 2 not checked, 0 accepted, 0 rejected, 0 fixed"));
         }
 
         [Test]
@@ -117,19 +117,55 @@ namespace RetroSchematic.Tests
         }
 
         [Test]
-        public void FromAnalysis_TakesTheChipFinds_NotChecked()
+        public void FromAnalysis_TakesTheChipAndGateFinds_NotChecked()
         {
             PageAnalysis a = new() { Detector = "det-L3" };
             a.Finds.Add(new PageFind { Id = 1, Kind = "chip", X = 5, Y = 6, Width = 40, Height = 200, Score = 0.71234, Code = "9E", TypeId = "74175" });
-            a.Finds.Add(new PageFind { Id = 2, Kind = "gate", X = 50, Y = 6, Width = 20, Height = 20, Score = 0.9 });
+            a.Finds.Add(new PageFind { Id = 2, Kind = "gate", X = 50, Y = 6, Width = 20, Height = 20, Score = 0.9, GateKind = "nand", Code = "4C" });
             a.Finds.Add(new PageFind { Id = 3, Kind = "resistor", X = 90, Y = 6, Width = 8, Height = 30, Score = 0.9 });
             a.Finds.Add(new PageFind { Id = 4, Kind = "chip", X = 300, Y = 6, Width = 40, Height = 180, Score = 0.35 });
-            List<ReviewBox> boxes = BoxPremark.FromAnalysis(a, 2, new DateTimeOffset(2026, 11, 29, 12, 0, 0, TimeSpan.Zero));
-            Assert.That(boxes, Has.Count.EqualTo(2));
+            DateTimeOffset made = new(2026, 11, 29, 12, 0, 0, TimeSpan.Zero);
+            List<ReviewBox> boxes = BoxPremark.FromAnalysis(a, 2, made);
+            Assert.That(boxes, Has.Count.EqualTo(3), "two chips and one gate; the resistor is not in the review");
             Assert.That((boxes[0].Source, boxes[0].X, boxes[0].Height, boxes[0].Code, boxes[0].Type, boxes[0].Score), Is.EqualTo((2, 5.0, 200.0, "9E", "74175", 0.712)));
             Assert.That(boxes[0].Finder, Is.EqualTo("det-L3, 2026-11-29"));
-            Assert.That(boxes[1].State, Is.EqualTo(ReviewState.NotChecked));
-            Assert.That(boxes[1].Code, Is.Null);
+            Assert.That((boxes[0].Kind, boxes[0].Gate), Is.EqualTo(("chip", (string?)null)));
+            Assert.That((boxes[1].Kind, boxes[1].Gate, boxes[1].Code), Is.EqualTo(("gate", "nand", "4C")));
+            Assert.That(boxes[2].State, Is.EqualTo(ReviewState.NotChecked));
+            Assert.That(boxes[2].Code, Is.Null);
+            // one kind only
+            List<ReviewBox> gates = BoxPremark.FromAnalysis(a, 2, made, new[] { "gate" });
+            Assert.That(gates, Has.Count.EqualTo(1));
+            Assert.That(gates[0].Gate, Is.EqualTo("nand"));
+        }
+
+        [Test]
+        public void GateBoxes_AreAddedBesideTheChipBoxes_AndNoVerdictIsTouched()
+        {
+            SheetEditor e = new(Card(), null);
+            e.SetReviewBox(1, ReviewState.Accepted, "right", null);
+            Assert.That(e.MissingReviewKinds(1), Is.EqualTo(new[] { "gate" }));
+            List<ReviewBox> gates = new() { new ReviewBox { X = 400, Y = 30, Width = 20, Height = 20, Kind = "gate", Gate = "not", Score = 0.8 } };
+            e.AddReviewBoxes(1, gates);
+            Assert.That(e.Root.ReviewBoxes, Has.Count.EqualTo(3));
+            Assert.That((e.Root.ReviewBoxes![0].State, e.Root.ReviewBoxes[0].Comment), Is.EqualTo((ReviewState.Accepted, "right")));
+            Assert.That(e.MissingReviewKinds(1), Is.Empty);
+            Assert.Throws<SheetEditException>(() => e.AddReviewBoxes(1, new List<ReviewBox> { new ReviewBox { X = 1, Y = 1, Width = 5, Height = 5, Kind = "chip", Score = 0.5 } }), "the page already has chip boxes");
+            Assert.That(ReviewBoxes.Summary(e.Root), Is.EqualTo("3 boxes (2 chip, 1 gate): 2 not checked, 1 accepted, 0 rejected, 0 fixed"));
+            Assert.That(ReviewBoxes.Summary(e.Root, "gate"), Is.EqualTo("1 gate boxes: 1 not checked, 0 accepted, 0 rejected, 0 fixed"));
+            Netlist back = NetlistReader.Parse(NetlistReader.ToJson(e.Root));
+            Assert.That(back.ReviewBoxes![2].Gate, Is.EqualTo("not"));
+        }
+
+        [Test]
+        public void TheReader_RefusesAnUnknownKind_OrAGateNameOnAChipBox()
+        {
+            Netlist n = Card();
+            n.ReviewBoxes![0].Kind = "resistor";
+            Assert.Throws<NetlistException>(() => NetlistReader.Parse(NetlistReader.ToJson(n)));
+            n = Card();
+            n.ReviewBoxes![0].Gate = "nand";
+            Assert.Throws<NetlistException>(() => NetlistReader.Parse(NetlistReader.ToJson(n)));
         }
 
         [Test]
@@ -140,7 +176,7 @@ namespace RetroSchematic.Tests
             t.OpenSheet(path);
             int count = NetlistReader.ReadFile(path).ReviewBoxes!.Count;
             string all = t.ListReviewBoxes();
-            Assert.That(all, Does.StartWith(count + " boxes: "));
+            Assert.That(all, Does.StartWith(count + " boxes ("));
             Assert.That(all.Split('\n', StringSplitOptions.RemoveEmptyEntries), Has.Length.EqualTo(count + 1));
             // read-only is enough: a verdict changes no part, pin or signal
             Assert.That(t.SetReviewBox(1, "accepted", "right"), Does.StartWith("Review box 1 is accepted (right)."));
@@ -152,8 +188,13 @@ namespace RetroSchematic.Tests
             Assert.Throws<ModelContextProtocol.McpException>(() => t.SetReviewBox(1, "maybe"));
             Assert.Throws<ModelContextProtocol.McpException>(() => t.SetReviewBox(2, "fixed"), "a fix needs the box");
             Assert.Throws<ModelContextProtocol.McpException>(() => t.ListReviewBoxes(state: "maybe"));
-            // the page has boxes: pre-marking keeps them and runs nothing
-            Assert.That(t.PremarkReviewBoxes(), Does.StartWith("Source 1: has review boxes; kept."));
+            Assert.Throws<ModelContextProtocol.McpException>(() => t.ListReviewBoxes(kind: "resistor"));
+            string chips = t.ListReviewBoxes(kind: "chip"), gates = t.ListReviewBoxes(kind: "gate");
+            Assert.That(chips, Does.Not.Contain(", gate "));
+            Assert.That(gates, Does.Not.Contain(", chip "));
+            Assert.That(chips.Split('\n', StringSplitOptions.RemoveEmptyEntries).Length + gates.Split('\n', StringSplitOptions.RemoveEmptyEntries).Length, Is.EqualTo(count + 2), "each box in one of the two lists");
+            // the page has chip and gate boxes: pre-marking keeps them and runs nothing
+            Assert.That(t.PremarkReviewBoxes(), Does.StartWith("Source 1: has chip and gate review boxes; kept."));
         }
 
         [Test]
@@ -162,33 +203,50 @@ namespace RetroSchematic.Tests
             // the chip finder (det-L3) ran over every stored NORD-10 page on 2026-11-29
             // (retroschematic premark-boxes); nothing is learned until the owner has checked them
             string[] files = Directory.GetFiles(Path.Combine(Sheets, "nord-10"), "*.rsc");
-            int cards = 0, boxes = 0, pagesWithout = 0, pages = 0;
+            int cards = 0, boxes = 0, pagesWithout = 0, pages = 0, gates = 0, pagesWithoutGate = 0;
             for (int i = 0; i < files.Length; i++)
             {
                 Netlist n = NetlistReader.ReadFile(files[i]);
                 cards++;
                 int sources = n.Sources?.Count ?? 0;
                 pages += sources;
-                boxes += n.ReviewBoxes?.Count ?? 0;
                 for (int s = 1; s <= sources; s++)
                 {
-                    bool has = false;
+                    bool has = false, hasGate = false;
                     for (int b = 0; n.ReviewBoxes != null && b < n.ReviewBoxes.Count; b++)
-                        has |= n.ReviewBoxes[b].Source == s;
+                    {
+                        has |= n.ReviewBoxes[b].Source == s && n.ReviewBoxes[b].Kind == "chip";
+                        hasGate |= n.ReviewBoxes[b].Source == s && n.ReviewBoxes[b].Kind == "gate";
+                    }
                     pagesWithout += has ? 0 : 1;
+                    pagesWithoutGate += hasGate ? 0 : 1;
                 }
                 for (int b = 0; n.ReviewBoxes != null && b < n.ReviewBoxes.Count; b++)
-                    Assert.That(n.ReviewBoxes[b].Kind, Is.EqualTo("chip"), files[i]);
+                {
+                    ReviewBox r = n.ReviewBoxes[b];
+                    if (r.Kind == "gate")
+                    {
+                        gates++;
+                        Assert.That(r.Gate, Is.Not.Null, files[i] + ": a gate box names its gate symbol");
+                        continue;
+                    }
+                    Assert.That(r.Kind, Is.EqualTo("chip"), files[i]);
+                    boxes++;
+                }
             }
             Assert.That(cards, Is.EqualTo(166));
             Assert.That(pages, Is.EqualTo(PremarkedPages));
             Assert.That(boxes, Is.EqualTo(PremarkedBoxes));
             Assert.That(pagesWithout, Is.EqualTo(PagesWithNoChipFound), "pages where the finder found no chip");
+            Assert.That(gates, Is.EqualTo(PremarkedGateBoxes));
+            Assert.That(pagesWithoutGate, Is.EqualTo(0), "the finder found gate symbols on every page");
         }
 
-        // measured from the pre-marking run of 2026-11-29 (CARD-LIBRARY.md)
+        // measured from the pre-marking runs of 2026-11-29 (chips) and 2026-11-30 (gates,
+        // added beside the chip boxes, which stayed as they were; CARD-LIBRARY.md)
         private const int PremarkedPages = 245;
         private const int PremarkedBoxes = 3371;
+        private const int PremarkedGateBoxes = 10513;
         private const int PagesWithNoChipFound = 13;
     }
 }
