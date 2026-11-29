@@ -144,10 +144,13 @@ namespace RetroSchematic.Render
         /// <param name="shift">
         /// The room added on the left so far (0 on the first pass).
         /// </param>
+        /// <param name="style">
+        /// How signal names are written (for the width of a box with its pins on an edge).
+        /// </param>
         /// <returns>
         /// True when any box goes left of the chips.
         /// </returns>
-        private static bool ChooseConnectorSides(List<ConnectorPlan> connectors, PartPlan[] plans, double shift)
+        private static bool ChooseConnectorSides(List<ConnectorPlan> connectors, PartPlan[] plans, double shift, SignalNameStyle style)
         {
             double minX = double.MaxValue, maxX = double.MinValue;
             Dictionary<string, double> pinX = new(StringComparer.Ordinal);
@@ -164,6 +167,16 @@ namespace RetroSchematic.Render
             {
                 ConnectorPlan plan = connectors[c];
                 string? stored = plan.Use?.PinSide;
+                // a box placed by hand may have its pins on its top or bottom edge: a row of
+                // columns, the wires leaving up or down (an automatic box keeps them on a side)
+                if (plan.Use?.Position != null && (stored == "top" || stored == "bottom"))
+                {
+                    plan.PinSide = stored == "top" ? -2 : 2;
+                    plan.Left = MeanOf(plan, pinX, middle) < middle;
+                    anyLeft |= plan.Left;
+                    EdgeShape(plan, style);
+                    continue;
+                }
                 // the side is chosen from the chips even for a box moved by hand, so moving the box
                 // never changes the room on the left and so never moves the chips
                 plan.Left = MeanOf(plan, pinX, middle) < middle;
@@ -177,6 +190,39 @@ namespace RetroSchematic.Render
                 plan.PinSide = stored == "left" ? -1 : stored == "right" ? 1 : (plan.Left ? 1 : -1);
             }
             return anyLeft;
+        }
+
+        /// <summary>
+        /// Measures a box whose pins are on its top or bottom edge: one column per pin, in pin
+        /// order, each as wide as the widest of its pin number, signal name, catalogue name and
+        /// half the room a net label at its pin needs; under the header, three lines (number,
+        /// name, catalogue name) written in the middle of each column.
+        /// </summary>
+        /// <param name="plan">
+        /// The connector box, measured as a side box.
+        /// </param>
+        /// <param name="style">
+        /// How signal names are written.
+        /// </param>
+        private static void EdgeShape(ConnectorPlan plan, SignalNameStyle style)
+        {
+            plan.Columns.Clear();
+            double x = 0;
+            for (int i = 0; i < plan.Rows.Count; i++)
+            {
+                ConnectorRow row = plan.Rows[i];
+                double w = Math.Max(TextWidth(row.Number, "", PinFont), NameWidth(row.Net, style) * PinFont / SignalFont);
+                if (row.Other != null)
+                    w = Math.Max(w, TextWidth(OtherText(row.Other), "", PinFont));
+                // a net label at a top or bottom pin is written to the right of its pin end
+                w = Math.Max(w, LabelWidth(row.Net, style) / 2);
+                w = Snap(Math.Max(w + 8, 2 * PinPitch));
+                // the pin stands in the middle of its column, on the router's grid
+                plan.Columns.Add(Snap(x + (w / 2)));
+                x += w;
+            }
+            plan.Width = Snap(Math.Max(x + 6, TextWidth(plan.Title, "", LabelFont) + 16));
+            plan.Height = Snap(HeaderHeight + 8 + (3 * (PinFont + 4)) + 6);
         }
 
         /// <summary>
@@ -214,6 +260,99 @@ namespace RetroSchematic.Render
                 }
             }
             return count == 0 ? none : sum / count;
+        }
+
+        /// <summary>
+        /// Turns round (mirrors) every chip whose line pins face away from their connector box.
+        /// A line pin is a chip pin whose signal also goes to a connector pin and has at most
+        /// <see cref="MaxWiredPins"/> chip pins, so it is drawn as a wire to the box. When all of
+        /// a chip's line pins are on one side of it (a line receiver's inputs, a line driver's
+        /// outputs) and every box they go to stands on the other side, the chip is drawn turned
+        /// round: its pins and symbols mirrored left to right, so the wires leave towards the box
+        /// instead of looping round the chip. A chip placed by hand, a passive part, and a box
+        /// with its pins on its top or bottom edge are left as they are.
+        /// </summary>
+        /// <param name="plans">
+        /// The chips, placed once (their X is used to tell which side a box is on).
+        /// </param>
+        /// <param name="connectors">
+        /// The measured boxes, sides chosen.
+        /// </param>
+        /// <param name="shift">
+        /// The room added on the left for connector boxes.
+        /// </param>
+        /// <returns>
+        /// True when any chip was turned round (the chips must then be placed again).
+        /// </returns>
+        private static bool FaceConnectors(PartPlan[] plans, List<ConnectorPlan> connectors, double shift)
+        {
+            // which box holds each connector pin
+            Dictionary<string, ConnectorPlan> boxOf = new(StringComparer.Ordinal);
+            for (int c = 0; c < connectors.Count; c++)
+            {
+                ConnectorPlan plan = connectors[c];
+                for (int r = 0; r < plan.Rows.Count; r++)
+                    boxOf[plan.Ref + "." + ConnectorPins.PinText(plan.Numbers[r])] = plan;
+            }
+            bool any = false;
+            for (int i = 0; i < plans.Length; i++)
+            {
+                PartPlan chip = plans[i];
+                if (chip.Mirrored || PassiveParts.IsPassive(chip.Part.Type) || chip.Part.Position != null)
+                    continue;
+                int side = 0;
+                bool mixed = false, awayAll = true;
+                double centre = chip.X + (chip.Width / 2) + shift;
+                for (int j = 0; j < chip.Pins.Count && !mixed; j++)
+                {
+                    PinPlan p = chip.Pins[j];
+                    if (p.Net == null || ChipPinCount(p.Net) > MaxWiredPins)
+                        continue;
+                    for (int k = 0; k < p.Net.Pins.Count; k++)
+                    {
+                        if (!boxOf.TryGetValue(p.Net.Pins[k].At, out ConnectorPlan? box))
+                            continue;
+                        if (side == 0)
+                            side = p.Side;
+                        else if (side != p.Side)
+                            mixed = true;
+                        if (box.PinSide == -2 || box.PinSide == 2)
+                        {
+                            awayAll = false;
+                            continue;
+                        }
+                        // the box's middle: at its stored place, or left of the chips or right of them
+                        bool boxLeft = box.Use?.Position != null
+                            ? FromMm(box.Use.Position.X) + shift + (box.Width / 2) < centre
+                            : box.Left;
+                        if ((boxLeft ? -1 : 1) == p.Side)
+                            awayAll = false;
+                    }
+                }
+                if (side == 0 || mixed || !awayAll)
+                    continue;
+                Mirror(chip);
+                any = true;
+            }
+            return any;
+        }
+
+        /// <summary>
+        /// Turns a measured chip round: every pin goes to the other side of the frame at the
+        /// same height, and the room kept for labels on each side swaps.
+        /// </summary>
+        /// <param name="chip">
+        /// The chip, measured (pin X relative to its frame).
+        /// </param>
+        private static void Mirror(PartPlan chip)
+        {
+            chip.Mirrored = true;
+            for (int j = 0; j < chip.Pins.Count; j++)
+            {
+                chip.Pins[j].X = chip.Width - chip.Pins[j].X;
+                chip.Pins[j].Side = -chip.Pins[j].Side;
+            }
+            (chip.LeftReach, chip.RightReach) = (chip.RightReach, chip.LeftReach);
         }
 
         /// <summary>
@@ -305,6 +444,23 @@ namespace RetroSchematic.Render
         /// </param>
         private static void MakeConnectorPins(ConnectorPlan plan)
         {
+            if (plan.PinSide == -2 || plan.PinSide == 2)
+            {
+                // a row of pins on the top or bottom edge; the wire leaves up or down, and a net
+                // label is written to the right of the pin end, as at a block box's top port
+                for (int i = 0; i < plan.Rows.Count; i++)
+                {
+                    string at = plan.Ref + "." + ConnectorPins.PinText(plan.Numbers[i]);
+                    plan.Pins.Add(new PinPlan
+                    {
+                        At = at, Number = plan.Numbers[i], Side = 1, Outward = plan.PinSide,
+                        X = plan.X + plan.Columns[i],
+                        Y = plan.PinSide < 0 ? plan.Y - PinOut : plan.Y + plan.Height + PinOut,
+                        Owner = "pin:" + at, Name = "", Net = plan.Rows[i].Net, Confidence = Confidence.Read,
+                    });
+                }
+                return;
+            }
             for (int i = 0; i < plan.Rows.Count; i++)
             {
                 string at = plan.Ref + "." + ConnectorPins.PinText(plan.Numbers[i]);
@@ -445,6 +601,13 @@ namespace RetroSchematic.Render
             title.Bold = true;
             if (plan.TypeTitle != null)
                 Text(d, DrawRole.Note, Confidence.Read, owner, plan.X, plan.Y - 5, plan.TypeTitle, PinFont, TextAnchor.Start);
+            if (plan.PinSide == -2 || plan.PinSide == 2)
+            {
+                DrawEdgePins(d, plan, options);
+                d.ConnectorFrames[plan.Ref] = new PartFrame(plan.X, plan.Y, plan.Width, plan.Height);
+                d.Items.Add(new DrawItem { Kind = DrawKind.GroupEnd, Owner = owner });
+                return;
+            }
             bool right = plan.PinSide > 0;
             double edge = right ? plan.X + plan.Width : plan.X;
             TextAnchor anchor = right ? TextAnchor.End : TextAnchor.Start;
@@ -468,6 +631,30 @@ namespace RetroSchematic.Render
         }
 
         /// <summary>
+        /// The pins of a box with its pins on the top or bottom edge: per column the pin line out
+        /// of the edge, and under the header the pin number, the signal name and the catalogue's
+        /// name, each in the middle of the column.
+        /// </summary>
+        private static void DrawEdgePins(SchematicDrawing d, ConnectorPlan plan, LayoutOptions options)
+        {
+            double edge = plan.PinSide < 0 ? plan.Y : plan.Y + plan.Height;
+            double line = PinFont + 4;
+            double first = plan.Y + HeaderHeight + 4 + PinFont;
+            for (int i = 0; i < plan.Pins.Count; i++)
+            {
+                PinPlan p = plan.Pins[i];
+                ConnectorRow row = plan.Rows[i];
+                Line(d, DrawRole.PinLine, Confidence.Read, p.Owner, p.X, edge, p.X, p.Y);
+                Text(d, DrawRole.PinName, Confidence.Read, p.Owner, p.X, first, row.Number, PinFont, TextAnchor.Middle);
+                DrawItem name = Text(d, DrawRole.PinName, Confidence.Read, "pin:" + p.At, p.X, first + line, row.Net.Name, PinFont, TextAnchor.Middle);
+                SetName(name, row.Net, options.NameStyle);
+                if (row.Other != null)
+                    Text(d, DrawRole.Note, Confidence.Read, "pin:" + p.At, p.X, first + (2 * line), OtherText(row.Other), PinFont, TextAnchor.Middle);
+                PinDot(d, p.At, p.X, p.Y);
+            }
+        }
+
+        /// <summary>
         /// One connector box as measured and placed.
         /// </summary>
         private sealed class ConnectorPlan
@@ -478,8 +665,11 @@ namespace RetroSchematic.Render
             public List<PinPlan> Pins = new();
             public List<ConnectorRow> Rows = new();
             public List<int> Numbers = new();
+            // for pins on the top or bottom edge: each pin's X from the box's left edge
+            public List<double> Columns = new();
             public ConnectorUse? Use;
             public bool Left;
+            // -1 pins on the left, 1 on the right, -2 on the top edge, 2 on the bottom edge
             public int PinSide = -1;
             public double X, Y, Width, Height, NameX, OtherX;
         }

@@ -153,9 +153,11 @@
           "pinSide": {
             "enum": [
               "left",
-              "right"
+              "right",
+              "top",
+              "bottom"
             ],
-            "description": "Which side of the box the pins are on. Missing: the side facing the chips."
+            "description": "Which side of the box the pins are on. Top and bottom only for a box placed by hand (position set). Missing: the side facing the chips."
           },
           "use": {
             "type": "string",
@@ -1030,6 +1032,14 @@
                   "none"
                 ],
                 "description": "The signal's active level; tells apart two signals of the same name."
+              },
+              "join": {
+                "type": "array",
+                "description": "Pins of the signal the branches do not reach (a block port added by Make block); the layout routes each onto the kept wire. Absent when the branches reach every pin.",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
               },
               "branches": {
                 "type": "array",

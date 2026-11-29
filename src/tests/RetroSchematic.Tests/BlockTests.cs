@@ -441,7 +441,7 @@ namespace RetroSchematic.Tests
             string key = SheetLayout.NetKey(pick);
             Assert.That(e.WirePathOf(pick.Name, pick.Active), Is.Null, "the outside part is dropped");
             Assert.That(e.MakeBlockWireNotes.Count, Is.EqualTo(1));
-            Assert.That(e.MakeBlockWireNotes[0], Does.StartWith(key + ":").And.Contain("B33"));
+            Assert.That(e.MakeBlockWireNotes[0], Does.StartWith(key + ":").And.Contain("outside"));
             if (bothEnds)
             {
                 Assert.That(block.Layout, Is.Not.Null);
@@ -458,6 +458,107 @@ namespace RetroSchematic.Tests
                 Assert.That(block.Layout == null || block.Layout.Wires.Count == 0, Is.True);
                 Assert.That(e.MakeBlockWireNotes[0], Does.Contain("only one of its pins is inside"));
             }
+        }
+
+        /// <summary>
+        /// Make block keeps the outside part of a fixed wire path that crosses the new edge: the
+        /// branches between pins left outside stay on the level, the new block port is named in
+        /// the path's join list, and when the level is drawn the path is kept with only the port
+        /// end routed onto it (BUGS.md B33; before, the outside part was dropped and routed again).
+        /// </summary>
+        [Test]
+        public void MakeBlock_KeepsTheOutsidePart_AndJoinsThePortToIt()
+        {
+            SheetEditor e = Open();
+            SchematicDrawing d = SheetLayout.Build(e.Netlist, SymbolStyle.NorskData, e.LayoutForPage());
+            // a routed signal of three or more branches whose last branch starts at the only pin
+            // of its chip on that signal
+            Net? pick = null;
+            string part = "";
+            List<List<DrawPoint>>? branches = null;
+            for (int i = 0; pick == null && i < e.Netlist.Nets.Count; i++)
+            {
+                Net n = e.Netlist.Nets[i];
+                if (!d.WireBranches.TryGetValue(SheetLayout.NetKey(n), out List<List<DrawPoint>>? br) || br.Count < 3)
+                    continue;
+                string a = PinAtPoint(d, n, br[^1][0]);
+                if (a.Length == 0)
+                    continue;
+                a = a.Substring(0, a.LastIndexOf('.'));
+                int onA = 0;
+                for (int j = 0; j < n.Pins.Count; j++)
+                {
+                    if (n.Pins[j].PartRef == a)
+                        onA++;
+                }
+                if (onA != 1 || e.FindPart(a) == null)
+                    continue;
+                pick = n;
+                part = a;
+                branches = br;
+            }
+            Assert.That(pick, Is.Not.Null, "2A50 has such a signal");
+            List<List<Point>> mm = new();
+            for (int k = 0; k < branches!.Count; k++)
+            {
+                List<Point> one = new();
+                for (int q = 0; q < branches[k].Count; q++)
+                    one.Add(new Point { X = SheetLayout.XToMm(d, branches[k][q].X), Y = SheetLayout.ToMm(branches[k][q].Y) });
+                mm.Add(one);
+            }
+            e.SetWirePath(pick!.Name, mm, pick.Active);
+            string inst = e.MakeBlock("b", null, new List<string> { part }, null);
+            string key = SheetLayout.NetKey(pick);
+            WirePath? outer = e.WirePathOf(pick.Name, pick.Active);
+            Assert.That(outer, Is.Not.Null, "the outside part is kept");
+            Assert.That(outer!.Branches.Count, Is.EqualTo(branches.Count - 1), "every branch but the one to the pin now in the block");
+            Assert.That(outer.Join, Is.Not.Null);
+            Assert.That(outer.Join!.Count, Is.EqualTo(1));
+            Assert.That(outer.Join[0], Does.StartWith(inst + ":"), "the new instance's port end");
+            Assert.That(e.MakeBlockWireNotes[0], Does.Contain("outside is kept"));
+            // drawn: the stored branches are used as they are, and one more branch reaches the port
+            SchematicDrawing above = SheetLayout.Build(e.Netlist, SymbolStyle.NorskData, e.LayoutForPage());
+            Assert.That(above.KeptWires, Does.Contain(key), string.Join("; ", above.RerouteReasons));
+            List<List<DrawPoint>> laid = above.WireBranches[key];
+            Assert.That(laid.Count, Is.EqualTo(branches.Count));
+            for (int k = 0; k < branches.Count - 1; k++)
+            {
+                Assert.That(SheetLayout.ToMm(laid[k][0].Y), Is.EqualTo(outer.Branches[k][0].Y), "stored branch " + k + " kept");
+                Assert.That(SheetLayout.XToMm(above, laid[k][0].X), Is.EqualTo(outer.Branches[k][0].X), "stored branch " + k + " kept");
+            }
+            DrawPoint port = above.Pins[outer.Join[0]];
+            DrawPoint start = laid[^1][0];
+            // a pin end off the grid is taken to its nearest grid point, as Route does
+            Assert.That(System.Math.Abs(start.X - port.X) <= WireRouter.Step / 2 && System.Math.Abs(start.Y - port.Y) <= WireRouter.Step / 2, Is.True, "the last branch starts at the port end: " + start.X + "," + start.Y + " / " + laid[^1][^1].X + "," + laid[^1][^1].Y + " port " + port.X + "," + port.Y);
+        }
+
+        /// <summary>
+        /// A kept path that misses a pin not named in its join list is still refused, and a
+        /// named pin the router cannot reach makes the whole path refused (routed again).
+        /// </summary>
+        [Test]
+        public void TheRouter_JoinsOnlyNamedMissingPins()
+        {
+            List<DrawPoint> pins = new() { new DrawPoint(6, 6), new DrawPoint(48, 6), new DrawPoint(24, 48) };
+            List<List<DrawPoint>> stored = new() { new List<DrawPoint> { new(6, 6), new(48, 6) } };
+            List<int> outward = new() { 1, -1, -2 };
+            List<double[]> segments = new();
+            List<DrawPoint> junctions = new();
+            WireRouter r = new(100, 100);
+            Assert.That(r.KeepAndJoin(1, pins, outward, new List<bool> { false, false, false }, stored, segments, junctions), Is.False);
+            Assert.That(r.Refusal, Does.Contain("2 of the 3"));
+            r = new WireRouter(100, 100);
+            Assert.That(r.KeepAndJoin(1, pins, outward, new List<bool> { false, false, true }, stored, segments, junctions), Is.True, r.Refusal);
+            Assert.That(WireRouter.Branches(segments).Count, Is.EqualTo(2));
+            Assert.That(junctions.Count, Is.EqualTo(1), "the joined pin meets the middle of the kept wire");
+            // the joined pin boxed in by a chip all round: refused, nothing laid
+            r = new WireRouter(100, 100);
+            r.Block(12, 36, 36, 36);
+            r.Block(12, 60, 36, 60);
+            r.Block(12, 36, 12, 60);
+            r.Block(36, 36, 36, 60);
+            Assert.That(r.KeepAndJoin(1, pins, outward, new List<bool> { false, false, true }, stored, segments, junctions), Is.False);
+            Assert.That(r.Refusal, Does.Contain("cannot be joined"));
         }
 
         // the pin of signal n whose end is at point p, or empty

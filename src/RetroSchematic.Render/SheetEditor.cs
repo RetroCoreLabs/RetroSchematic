@@ -403,15 +403,15 @@ namespace RetroSchematic.Render
         /// New top edge in millimetres.
         /// </param>
         /// <param name="pinSide">
-        /// "left" or "right" to set the pin side, null to keep it.
+        /// "left", "right", "top" or "bottom" to set the pin side, null to keep it.
         /// </param>
         public void MoveConnector(string reference, double xMm, double yMm, string? pinSide = null)
         {
             CheckWritable();
             if (!ConnectorPins.IsConnector(reference))
                 throw new SheetEditException($"{reference} is not a connector (P, F, P.A ...).");
-            if (pinSide != null && pinSide != "left" && pinSide != "right")
-                throw new SheetEditException("The pin side is left or right.");
+            if (pinSide != null && pinSide != "left" && pinSide != "right" && pinSide != "top" && pinSide != "bottom")
+                throw new SheetEditException("The pin side is left, right, top or bottom.");
             LayoutOptions options = LayoutForPage();
             SchematicDrawing? before = DrawingForWires(options);
             Snapshot();
@@ -564,7 +564,11 @@ namespace RetroSchematic.Render
         /// The signal's active level, when two signals share the name; null for the first of
         /// that name.
         /// </param>
-        public void SetWirePath(string name, List<List<Point>> branches, ActiveLevel? active = null)
+        /// <param name="join">
+        /// Pins of the signal the branches do not reach, which the layout routes onto them
+        /// (<see cref="WirePath.Join"/>); null when the branches reach every pin.
+        /// </param>
+        public void SetWirePath(string name, List<List<Point>> branches, ActiveLevel? active = null, List<string>? join = null)
         {
             CheckWritable();
             if (FindNet(name, active) == null)
@@ -587,7 +591,7 @@ namespace RetroSchematic.Render
             string? page = WirePage();
             RemoveWirePath(name, active);
             Netlist.Layout ??= new SheetLayoutSection();
-            Netlist.Layout.Wires.Add(new WirePath { Net = name, Active = active, Branches = branches, Page = page });
+            Netlist.Layout.Wires.Add(new WirePath { Net = name, Active = active, Branches = branches, Page = page, Join = join != null && join.Count > 0 ? join : null });
             Done();
         }
 

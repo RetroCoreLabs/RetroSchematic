@@ -475,6 +475,15 @@ namespace RetroSchematic.Desktop.Controls
                 if (pts.Count > 0)
                     context.DrawLine(preview, new Point(pts[^1].X, pts[^1].Y), new Point(_tool.Current.X, _tool.Current.Y));
             }
+            else if (_tool.Gesture == EditGesture.HandWire)
+            {
+                // the wire clicked out by hand so far, and a line on to the pointer
+                System.Collections.Generic.IReadOnlyList<DrawPoint> pts = _tool.HandWirePoints;
+                for (int i = 1; i < pts.Count; i++)
+                    context.DrawLine(preview, new Point(pts[i - 1].X, pts[i - 1].Y), new Point(pts[i].X, pts[i].Y));
+                if (pts.Count > 0)
+                    context.DrawLine(preview, new Point(pts[^1].X, pts[^1].Y), new Point(_tool.Current.X, _tool.Current.Y));
+            }
             else if (_tool.Gesture == EditGesture.Wire)
                 context.DrawLine(preview, new Point(_tool.Start.X, _tool.Start.Y), new Point(_tool.Current.X, _tool.Current.Y));
             else if (_tool.Gesture == EditGesture.Band)
@@ -760,6 +769,9 @@ namespace RetroSchematic.Desktop.Controls
                         break;
                     case PathOp.ArcClockwiseTo:
                         c.ArcTo(new Point(s.X, s.Y), new Size(s.CX, s.CX), 0, false, SweepDirection.Clockwise);
+                        break;
+                    case PathOp.ArcAnticlockwiseTo:
+                        c.ArcTo(new Point(s.X, s.Y), new Size(s.CX, s.CX), 0, false, SweepDirection.CounterClockwise);
                         break;
                     case PathOp.Close:
                         c.EndFigure(true);

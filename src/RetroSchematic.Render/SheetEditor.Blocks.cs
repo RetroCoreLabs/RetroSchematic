@@ -268,6 +268,8 @@ namespace RetroSchematic.Render
             MakeBlockWireNotes.Clear();
             _splitPaths.Clear();
             _splitPins.Clear();
+            _outerPaths.Clear();
+            _outerNets.Clear();
 
             Snapshot();
             BlockDefinition b = new() { Name = blockName };
@@ -350,6 +352,8 @@ namespace RetroSchematic.Render
             Netlist.Instances.Add(inst);
             if (_path.Count == 0)
                 Root.Instances = Netlist.Instances;
+            // the outside parts of split wire paths join the new instance's port ends
+            JoinOuterWires(inst);
             // the inside parts of split wire paths follow their pins to where the block's own
             // level draws them
             FitInnerWires(b);

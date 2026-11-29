@@ -126,8 +126,13 @@ namespace RetroSchematic.Desktop
             BackView.ShowFingers = on;
             FrontView.InvalidateVisual();
             BackView.InvalidateVisual();
+            int rowPins = _session == null ? 0 : ConnectorPins.CountRowPins(_session.Editor.Root);
             if (on && _pcbTemplate?.EdgeFingers == null)
                 StatusText.Text = "The board type has no gold-finger layout (edgeFingers in catalog/boards).";
+            // an ND-100 card's plugs have rows (P.C.a17); where the plugs and their rows sit on the
+            // board edge is not known yet (catalog/boards/nd100-card.json), so they are not drawn
+            if (on && rowPins > 0)
+                StatusText.Text += " " + rowPins + " plug row pins (such as P.C.a17) are not shown: where an ND-100 card's plugs and rows sit on its edge is not known yet.";
         }
 
         /// <summary>

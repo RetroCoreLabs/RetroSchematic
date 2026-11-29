@@ -14,10 +14,10 @@ namespace RetroSchematic.Render
     /// What Make block does with the fixed wire path of a signal that crosses the new block's
     /// edge: the path joined pins that are now on two levels, so it is split at the edge. The
     /// branches that join only pins inside the block, and form a whole tree among them, go into
-    /// the block. The part outside is dropped, with a note naming the signal: the level above
-    /// now has one more pin on that signal (the new instance's port end), which has no place
-    /// until that level is drawn, and a fixed path is kept only when it reaches every pin of
-    /// its signal (BUGS.md B33).
+    /// the block. The branches that join only pins outside the block stay on the level above,
+    /// with the pins they no longer reach (the new instance's port end, and any outside pin
+    /// that hung on a dropped branch) named in <see cref="WirePath.Join"/>: when that level is
+    /// drawn, the layout routes only those pins onto the kept part (BUGS.md B33, fixed).
     /// </summary>
     public sealed partial class SheetEditor
     {
@@ -32,6 +32,11 @@ namespace RetroSchematic.Render
         // were on the level the block was made from (pin, mm)
         private readonly List<WirePath> _splitPaths = new();
         private readonly List<Dictionary<string, Point>> _splitPins = new();
+
+        // the outside parts kept by the Make block running now, with their signal on the level
+        // above; their port end is added to Join once the ports are made (JoinOuterWires)
+        private readonly List<WirePath> _outerPaths = new();
+        private readonly List<Net> _outerNets = new();
 
         // Splits the fixed path of signal n (still with all its pins, before the inside pins
         // move to the inner signal) at the new block's edge. "before" is the drawing of the level
@@ -64,6 +69,9 @@ namespace RetroSchematic.Render
             // one runs from a pin not yet wired to the wire laid before it
             List<HashSet<long>> cellsOf = new();
             List<bool> keep = new();
+            // each branch's own pin and the cell of its far end, for the outside walk below
+            List<string> ownOf = new();
+            List<long> otherOf = new();
             HashSet<string> reached = new(StringComparer.Ordinal);
             HashSet<string> insideReached = new(StringComparer.Ordinal);
             string why = "";
@@ -86,6 +94,8 @@ namespace RetroSchematic.Render
                     break;
                 }
                 long other = own == firstPin && first != last ? last : first;
+                ownOf.Add(own);
+                otherOf.Add(other);
                 bool ownInside = parts.Contains(PinPart(own));
                 bool kept;
                 if (k == 0)
@@ -121,7 +131,7 @@ namespace RetroSchematic.Render
                 if (keep[k])
                     inside.Add(w.Branches[k]);
             }
-            string outsideNote = "the part outside the block is dropped and routed again: the new instance's port end on this level has no place until the level is drawn, and a fixed path is kept only when it reaches every pin (BUGS.md B33)";
+            string outsideNote = KeepOuterPart(n, w, parts, pinAt, ownOf, otherOf, cellsOf);
             if (insidePins >= 2 && insideReached.Count == insidePins && inside.Count > 0)
             {
                 b.Layout ??= new SheetLayoutSection();
@@ -143,6 +153,83 @@ namespace RetroSchematic.Render
                 ? "only one of its pins is inside, so there is no wire inside to keep"
                 : "its branches inside the block do not join all " + insidePins.ToString(System.Globalization.CultureInfo.InvariantCulture) + " inside pins by themselves (they meet through the part outside)";
             MakeBlockWireNotes.Add(key + ": the part inside the block is dropped and routed again: " + insideWhy + "; " + outsideNote + ".");
+        }
+
+        // Keeps the branches of path w that join only pins outside the block, walked as the
+        // router lays them: the first kept one joins two outside pins, each later one runs from
+        // an outside pin to a branch already kept. The pins they do not reach go into Join, and
+        // the part goes back on the level (JoinOuterWires adds the port end). Returns the words
+        // for the note.
+        private string KeepOuterPart(Net n, WirePath w, HashSet<string> parts, Dictionary<long, string> pinAt,
+            List<string> ownOf, List<long> otherOf, List<HashSet<long>> cellsOf)
+        {
+            List<bool> outKeep = new();
+            List<List<Point>> outside = new();
+            HashSet<string> reached = new(StringComparer.Ordinal);
+            for (int k = 0; k < ownOf.Count; k++)
+            {
+                bool kept = false;
+                if (!parts.Contains(PinPart(ownOf[k])))
+                {
+                    if (outside.Count == 0)
+                    {
+                        // the first kept branch joins two outside pins
+                        kept = pinAt.TryGetValue(otherOf[k], out string? otherPin) && otherPin != ownOf[k] && !parts.Contains(PinPart(otherPin));
+                        if (kept)
+                            reached.Add(otherPin!);
+                    }
+                    else
+                    {
+                        for (int q = 0; q < k && !kept; q++)
+                            kept = outKeep[q] && cellsOf[q].Contains(otherOf[k]);
+                    }
+                }
+                outKeep.Add(kept);
+                if (kept)
+                {
+                    outside.Add(w.Branches[k]);
+                    reached.Add(ownOf[k]);
+                }
+            }
+            if (outside.Count == 0)
+                return "no branch joins only pins outside the block, so the part outside is routed again";
+            List<string> join = new();
+            for (int i = 0; i < n.Pins.Count; i++)
+            {
+                if (!parts.Contains(n.Pins[i].PartRef) && !reached.Contains(n.Pins[i].At))
+                    join.Add(n.Pins[i].At);
+            }
+            WirePath outer = new() { Net = w.Net, Active = w.Active, Branches = outside, Page = w.Page, Join = join };
+            Netlist.Layout ??= new SheetLayoutSection();
+            Netlist.Layout.Wires.Add(outer);
+            _outerPaths.Add(outer);
+            _outerNets.Add(n);
+            return "the part outside is kept (" + outside.Count.ToString(System.Globalization.CultureInfo.InvariantCulture)
+                + " branches); the new block port, and any pin it does not reach, is routed onto it when the level is drawn, and the path is routed again only if that cannot be done";
+        }
+
+        // Names each kept outside part's port end (the new instance's port that carries its
+        // signal) in its Join list. A signal no port carries keeps the list as it is.
+        private void JoinOuterWires(BlockInstance inst)
+        {
+            for (int i = 0; i < _outerPaths.Count; i++)
+            {
+                Net n = _outerNets[i];
+                ActiveLevel? active = n.Active == ActiveLevel.None ? null : n.Active;
+                for (int c = 0; inst.Connections != null && c < inst.Connections.Count; c++)
+                {
+                    List<SignalRef> nets = inst.Connections[c].Nets;
+                    for (int k = 0; k < nets.Count; k++)
+                    {
+                        if (nets[k].Net == n.Name && nets[k].Active == active)
+                            _outerPaths[i].Join!.Add(SheetLayout.PortEnd(inst.Name, inst.Connections[c].Port));
+                    }
+                }
+                if (_outerPaths[i].Join!.Count == 0)
+                    _outerPaths[i].Join = null;
+            }
+            _outerPaths.Clear();
+            _outerNets.Clear();
         }
 
         // Draws the new block's own level and moves each inside part kept by SplitWirePath to

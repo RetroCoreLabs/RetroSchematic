@@ -264,7 +264,9 @@ namespace RetroSchematic.Tests
         /// by a wire or a bus entry that starts at the pin, or, where no wire could be routed, by
         /// a tag (diamond) beside it. Never neither, and never both a wire and a tag.
         /// </summary>
-        [TestCase("nord-10/2A50-sync-modem-buffer-1050.rsc", SymbolStyle.NorskData, true, 43)]
+        // 2A50 ND symbols with buses: 44 since 2026-11-29 (was 43): with the 75150 drivers turned round
+        // to face the box, READY FOR SENDING (P.89) gets a wire instead of a tag
+        [TestCase("nord-10/2A50-sync-modem-buffer-1050.rsc", SymbolStyle.NorskData, true, 44)]
         [TestCase("nord-10/2A50-sync-modem-buffer-1050.rsc", SymbolStyle.Modern, true, 47)]
         [TestCase("nord-10/2A50-sync-modem-buffer-1050.rsc", SymbolStyle.NorskData, false, 45)]
         [TestCase(TestCards.Blocks2A50Case, SymbolStyle.NorskData, true, 20)]
@@ -422,7 +424,86 @@ namespace RetroSchematic.Tests
             Assert.That(d.Pins["P.11"].X, Is.LessThan(p.X));
             Assert.That(p.Y, Is.EqualTo(SheetLayout.FromMm(200)));
             Assert.Throws<SheetEditException>(() => e.MoveConnector("13C", 0, 0));
-            Assert.Throws<SheetEditException>(() => e.MoveConnector("P", 0, 0, "top"));
+            Assert.Throws<SheetEditException>(() => e.MoveConnector("P", 0, 0, "middle"));
+        }
+
+        /// <summary>
+        /// A connector box placed by hand can have its pins on its top or bottom edge (PLAN
+        /// section 8): the pins stand in a row outside that edge, and a wire to one leaves it up
+        /// or down. Before, only left and right were taken.
+        /// </summary>
+        [TestCase("top")]
+        [TestCase("bottom")]
+        public void APinSideOnTheTopOrBottom_PutsThePinsInARowThere(string side)
+        {
+            SheetEditor e = new(NetlistReader.ReadFile(Sheet2A50), new ChipCatalog(Catalog)) { ReadOnly = false };
+            SchematicDrawing first = SheetLayout.Build(e.Netlist, SymbolStyle.NorskData, new LayoutOptions { Catalog = e.Catalog });
+            // below everything drawn, so a wire has room to leave either way
+            double below = SheetLayout.ToMm(first.Height) + 40;
+            e.MoveConnector("P", 20, below, side);
+            SchematicDrawing d = SheetLayout.Build(e.Netlist, SymbolStyle.NorskData, new LayoutOptions { Catalog = e.Catalog });
+            PartFrame p = d.ConnectorFrames["P"];
+            int pins = 0, wired = 0;
+            double lastX = double.MinValue;
+            // a dictionary has no index, so foreach walks it
+            foreach (KeyValuePair<string, DrawPoint> kv in d.Pins)
+            {
+                if (!kv.Key.StartsWith("P.", System.StringComparison.Ordinal))
+                    continue;
+                pins++;
+                DrawPoint at = kv.Value;
+                Assert.That(at.X, Is.GreaterThan(p.X).And.LessThan(p.X + p.Width), kv.Key + " stands over the box");
+                if (side == "top")
+                    Assert.That(at.Y, Is.LessThan(p.Y), kv.Key + " is above the box");
+                else
+                    Assert.That(at.Y, Is.GreaterThan(p.Y + p.Height), kv.Key + " is below the box");
+                Assert.That(at.X, Is.Not.EqualTo(lastX), "one column per pin");
+                lastX = at.X;
+            }
+            Assert.That(pins, Is.GreaterThan(10));
+            // a wire to a connector pin leaves it upright
+            // a dictionary has no index, so foreach walks it
+            foreach (KeyValuePair<string, List<List<DrawPoint>>> kv in d.WireBranches)
+            {
+                for (int b = 0; b < kv.Value.Count; b++)
+                {
+                    List<DrawPoint> br = kv.Value[b];
+                    for (int end = 0; end < 2; end++)
+                    {
+                        DrawPoint q = end == 0 ? br[0] : br[^1], next = end == 0 ? br[1] : br[^2];
+                        if (!OnConnectorPin(d, q))
+                            continue;
+                        wired++;
+                        Assert.That(next.X, Is.EqualTo(q.X), kv.Key + " leaves its connector pin upright");
+                        Assert.That(side == "top" ? next.Y < q.Y : next.Y > q.Y, Is.True, kv.Key + " leaves " + (side == "top" ? "up" : "down"));
+                    }
+                }
+            }
+            Assert.That(wired, Is.GreaterThan(0), "some connector pin is wired");
+        }
+
+        /// <summary>
+        /// The board edge view knows only the one-row NORD-10 card edge; the ND-100 plug row pins
+        /// of a sheet (P.C.a17) are counted so the view can say they are not shown.
+        /// </summary>
+        [Test]
+        public void RowPinsOfAnNd100Plug_AreCounted_ForTheEdgeView()
+        {
+            Netlist nd100 = NetlistReader.ReadFile(Path.Combine(TestContext.CurrentContext.TestDirectory, "sheets", "nd-100", "3207-scsi-floppy.rsc"));
+            Assert.That(ConnectorPins.CountRowPins(nd100), Is.GreaterThan(100), "3207 uses rows a, b and c of plugs A, B and C");
+            Assert.That(ConnectorPins.CountRowPins(NetlistReader.ReadFile(Sheet2A50)), Is.EqualTo(0), "a NORD-10 card has one row");
+        }
+
+        // true when a point is a connector pin end
+        private static bool OnConnectorPin(SchematicDrawing d, DrawPoint q)
+        {
+            // a dictionary has no index, so foreach walks it
+            foreach (KeyValuePair<string, DrawPoint> kv in d.Pins)
+            {
+                if (kv.Key.StartsWith("P.", System.StringComparison.Ordinal) && System.Math.Abs(kv.Value.X - q.X) < 1 && System.Math.Abs(kv.Value.Y - q.Y) < 1)
+                    return true;
+            }
+            return false;
         }
 
         private static List<string> Texts(SchematicDrawing d)

@@ -250,6 +250,12 @@ namespace RetroSchematic.Render
         /// Close the figure back to its start.
         /// </summary>
         Close,
+
+        /// <summary>
+        /// Circular arc of radius R ending at (X,Y), turning anticlockwise: a clockwise arc
+        /// seen in a mirror (a gate symbol of a chip drawn turned round).
+        /// </summary>
+        ArcAnticlockwiseTo,
     }
 
     /// <summary>
@@ -827,6 +833,11 @@ namespace RetroSchematic.Render
                             // circle's left, right, top and bottom points on that side widen the box
                             // (an AND gate's round front)
                             ArcBox(lastX, lastY, p[i].X, p[i].Y, p[i].CX, ref left, ref top, ref right, ref bottom);
+                        }
+                        else if (p[i].Op == PathOp.ArcAnticlockwiseTo)
+                        {
+                            // the anticlockwise arc from A to B is the clockwise arc from B to A
+                            ArcBox(p[i].X, p[i].Y, lastX, lastY, p[i].CX, ref left, ref top, ref right, ref bottom);
                         }
                         lastX = p[i].X;
                         lastY = p[i].Y;

@@ -75,6 +75,12 @@ namespace RetroSchematic.Render
         /// On the whole-card plane: dragging a chip inside a block's frame.
         /// </summary>
         MovePlaneChip,
+
+        /// <summary>
+        /// Clicking out a wire by hand: the first click on a pin, each later click a bend point
+        /// (square corners), a click on another pin of the signal or on its wire finishes it.
+        /// </summary>
+        HandWire,
     }
 
     /// <summary>
@@ -257,6 +263,11 @@ namespace RetroSchematic.Render
                 AddBusPoint(x, y);
                 return;
             }
+            if (Gesture == EditGesture.HandWire)
+            {
+                AddHandWirePoint(x, y);
+                return;
+            }
             Gesture = EditGesture.None;
             if (TraceMode)
             {
@@ -398,7 +409,7 @@ namespace RetroSchematic.Render
         public void PointerUp(double x, double y)
         {
             EditGesture g = Gesture;
-            if (g == EditGesture.BusPath)
+            if (g == EditGesture.BusPath || g == EditGesture.HandWire)
                 return;
             Gesture = EditGesture.None;
             if (g == EditGesture.Band)
@@ -599,6 +610,7 @@ namespace RetroSchematic.Render
             PlaceType = null;
             BusPathFor = null;
             _busPoints.Clear();
+            StopHandWire();
             _session.Trace("");
             Gesture = EditGesture.None;
             Message = "";

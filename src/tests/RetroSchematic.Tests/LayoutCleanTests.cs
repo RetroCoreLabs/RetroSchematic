@@ -144,7 +144,9 @@ namespace RetroSchematic.Tests
         {
             SchematicDrawing d = Draw(Real, SymbolStyle.NorskData);
             // re-measured 2026-11-29 (BUGS.md B20): the pull-ups R-15E-n now stand under switch 15E
-            Assert.That(Wires(d).Count, Is.EqualTo(876));
+            // re-measured 2026-11-29: the 75150 drivers turned round to face the connector box; their
+            // wires no longer loop round them, and READY FOR SENDING gets a wire (one piece fewer in all)
+            Assert.That(Wires(d).Count, Is.EqualTo(875));
             int diamonds = 0;
             for (int i = 0; i < d.Items.Count; i++)
             {
@@ -152,7 +154,9 @@ namespace RetroSchematic.Tests
                     diamonds++;
             }
             // re-measured 2026-11-29 (BUGS.md B20): more signals get wires, fewer get labels
-            Assert.That(diamonds, Is.EqualTo(342));
+            // 340 since 2026-11-29 (was 342): READY FOR SENDING gets a wire now that the 75150 drivers
+            // face the connector box, so its two tags (at P.89 and 15A.6) go
+            Assert.That(diamonds, Is.EqualTo(340));
         }
 
         [Test]

@@ -214,6 +214,7 @@ namespace RetroSchematic.Desktop
             bool netPicked = editing && _session!.Selected.StartsWith("net:", StringComparison.Ordinal);
             FixWireItem.IsEnabled = netPicked;
             FreeWireItem.IsEnabled = netPicked;
+            DrawWireItem.IsEnabled = editing && !_session!.WholeCard;
             TbUndo.IsEnabled = UndoItem.IsEnabled;
             TbRedo.IsEnabled = RedoItem.IsEnabled;
             TbEditMode.IsChecked = editing;
@@ -1152,6 +1153,16 @@ namespace RetroSchematic.Desktop
         private void OnFixWire(object? sender, RoutedEventArgs e) => WireCommand(true);
 
         private void OnFreeWire(object? sender, RoutedEventArgs e) => WireCommand(false);
+
+        // starts drawing a wire path by hand on the canvas; the status line follows the tool
+        private void OnDrawWire(object? sender, RoutedEventArgs e)
+        {
+            if (Canvas.Tool == null)
+                return;
+            Canvas.Tool.StartHandWire();
+            StatusText.Text = Canvas.Tool.Message;
+            Canvas.Focus();
+        }
 
         private void WireCommand(bool fix)
         {

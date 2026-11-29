@@ -294,7 +294,7 @@ namespace RetroSchematic.Mcp
         /// </returns>
         [McpServerTool(Name = "move_connector"), Description("Move a connector box (P backplane, F front, P.A ...) to a place of its own (mm), kept in the sheet. Without this a box goes where its wires are shortest.")]
         public string MoveConnector([Description("Connector, e.g. P")] string reference, [Description("New left edge in mm")] double xMm, [Description("New top edge in mm")] double yMm,
-            [Description("Pins on the left or right side of the box; empty to keep")] string? pinSide = null,
+            [Description("Pins on the left, right, top or bottom edge of the box; empty to keep")] string? pinSide = null,
             [Description("Card page to draw the box on (a card with pages); empty to keep")] string? page = null)
             => Run(e =>
             {

@@ -157,6 +157,9 @@ namespace RetroSchematic.Render
                 case PathOp.ArcClockwiseTo:
                     svg.Append(CultureInfo.InvariantCulture, $"A{s.CX:0.#},{s.CX:0.#} 0 0 1 {s.X:0.#},{s.Y:0.#} ");
                     break;
+                case PathOp.ArcAnticlockwiseTo:
+                    svg.Append(CultureInfo.InvariantCulture, $"A{s.CX:0.#},{s.CX:0.#} 0 0 0 {s.X:0.#},{s.Y:0.#} ");
+                    break;
                 case PathOp.Close:
                     svg.Append('Z');
                     break;

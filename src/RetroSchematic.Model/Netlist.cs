@@ -669,6 +669,13 @@ namespace RetroSchematic.Model
         /// signal on several pages may have one path per page.
         /// </summary>
         public string? Page { get; set; }
+
+        /// <summary>
+        /// Pins of the signal the stored branches do not reach, which the layout routes onto the
+        /// kept wire when the level is drawn (a new block port after Make block split the path at
+        /// the block's edge). Null when the branches reach every pin.
+        /// </summary>
+        public List<string>? Join { get; set; }
     }
 
     /// <summary>

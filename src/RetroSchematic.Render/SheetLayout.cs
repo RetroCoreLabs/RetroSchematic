@@ -248,11 +248,14 @@ namespace RetroSchematic.Render
             List<ConnectorPlan> connectors = MeasureConnectors(netlist, netByPin, options);
             Place(netlist, plans, 0);
             double shift = 0;
-            if (ChooseConnectorSides(connectors, plans, 0))
-            {
+            bool anyLeft = ChooseConnectorSides(connectors, plans, 0, options.NameStyle);
+            if (anyLeft)
                 shift = LeftConnectorRoom(connectors);
+            // a chip whose line pins face away from their connector box is drawn turned round
+            // (mirrored), so its wires to the box do not loop round it (2A50's 75150 drivers)
+            bool turned = FaceConnectors(plans, connectors, shift);
+            if (anyLeft || turned)
                 Place(netlist, plans, shift);
-            }
             double right = 400, bottom = 200;
             for (int i = 0; i < plans.Length; i++)
             {
@@ -1020,7 +1023,21 @@ namespace RetroSchematic.Render
                         points.Add(new DrawPoint(FromMm(w.Branches[b][k].X) + d.ShiftX, FromMm(w.Branches[b][k].Y)));
                     branches.Add(points);
                 }
-                if (all && router.Keep(netNumber[net], ends, branches, segments, junctions))
+                // a path kept outside a new block names the pins it does not reach (the block's
+                // port end): those are routed onto it, not refused (BUGS.md B33)
+                List<int>? leave = null;
+                List<bool>? join = null;
+                if (all && w.Join != null && w.Join.Count > 0)
+                {
+                    leave = new List<int>();
+                    join = new List<bool>();
+                    for (int j = 0; j < pins.Count; j++)
+                    {
+                        leave.Add(pins[j].Outward != 0 ? pins[j].Outward : pins[j].Side);
+                        join.Add(w.Join.Contains(pins[j].At));
+                    }
+                }
+                if (all && router.KeepAndJoin(netNumber[net], ends, leave, join, branches, segments, junctions))
                 {
                     wired.Add(NetKey(net));
                     d.KeptWires.Add(NetKey(net));
@@ -1177,10 +1194,14 @@ namespace RetroSchematic.Render
                 string gateOwner = "gate:" + g.Id;
                 double gx = plan.X + FramePad, gy = plan.Y + plan.GateY[i], h = GateHeight(g);
                 d.Items.Add(new DrawItem { Kind = DrawKind.GroupStart, Owner = gateOwner });
+                int firstItem = d.Items.Count;
                 if (style == SymbolStyle.NorskData)
                     NorskDataSymbol(d, g, gateOwner, gx, gy, h, GateOutputType(options.Catalog, part.Type, g.Output));
                 else
                     ModernSymbol(d, g, gateOwner, gx, gy, h);
+                // a chip drawn turned round: its symbols mirrored about the middle of its frame
+                if (plan.Mirrored)
+                    MirrorItems(d, firstItem, plan.X + (plan.Width / 2));
                 d.Items.Add(new DrawItem { Kind = DrawKind.GroupEnd, Owner = gateOwner });
             }
 
@@ -1192,7 +1213,11 @@ namespace RetroSchematic.Render
                 if (p.Owner.StartsWith("gate:", StringComparison.Ordinal))
                 {
                     Gate g = FindGate(plan, p.Owner.Substring(5));
-                    inner = p.Side < 0 ? plan.X + FramePad : plan.X + FramePad + SymbolWidth(g, style);
+                    // turned round, the symbol's input edge is at the right of the frame
+                    if (plan.Mirrored)
+                        inner = p.Side > 0 ? plan.X + plan.Width - FramePad : plan.X + plan.Width - FramePad - SymbolWidth(g, style);
+                    else
+                        inner = p.Side < 0 ? plan.X + FramePad : plan.X + FramePad + SymbolWidth(g, style);
                 }
                 else
                     inner = p.Side < 0 ? plan.X : plan.X + plan.Width;
@@ -1214,6 +1239,64 @@ namespace RetroSchematic.Render
                 PinDot(d, p.At, p.X, p.Y);
             }
             d.Items.Add(new DrawItem { Kind = DrawKind.GroupEnd, Owner = owner });
+        }
+
+        /// <summary>
+        /// Mirrors the drawing items from <paramref name="first"/> to the end left to right about
+        /// an upright line: X positions are reflected, a box keeps its width, a text's start and
+        /// end anchors swap, and an arc turns the other way.
+        /// </summary>
+        /// <param name="d">
+        /// The drawing.
+        /// </param>
+        /// <param name="first">
+        /// The index of the first item to mirror.
+        /// </param>
+        /// <param name="centre">
+        /// The X of the mirror line.
+        /// </param>
+        private static void MirrorItems(SchematicDrawing d, int first, double centre)
+        {
+            double c2 = 2 * centre;
+            for (int i = first; i < d.Items.Count; i++)
+            {
+                DrawItem it = d.Items[i];
+                switch (it.Kind)
+                {
+                    case DrawKind.Line:
+                        it.X1 = c2 - it.X1;
+                        it.X2 = c2 - it.X2;
+                        break;
+                    case DrawKind.Rect:
+                        // X2 is the width
+                        it.X1 = c2 - it.X1 - it.X2;
+                        break;
+                    case DrawKind.Circle:
+                        it.X1 = c2 - it.X1;
+                        break;
+                    case DrawKind.Text:
+                        it.X1 = c2 - it.X1;
+                        it.Anchor = it.Anchor == TextAnchor.Start ? TextAnchor.End : it.Anchor == TextAnchor.End ? TextAnchor.Start : it.Anchor;
+                        break;
+                    case DrawKind.Path:
+                        PathSegment[] p = it.Path!;
+                        PathSegment[] m = new PathSegment[p.Length];
+                        for (int k = 0; k < p.Length; k++)
+                        {
+                            PathSegment s = p[k];
+                            if (s.Op == PathOp.QuadTo)
+                                m[k] = new PathSegment(s.Op, c2 - s.X, s.Y, c2 - s.CX, s.CY);
+                            else if (s.Op == PathOp.ArcClockwiseTo)
+                                m[k] = new PathSegment(PathOp.ArcAnticlockwiseTo, c2 - s.X, s.Y, s.CX, s.CY);
+                            else if (s.Op == PathOp.ArcAnticlockwiseTo)
+                                m[k] = new PathSegment(PathOp.ArcClockwiseTo, c2 - s.X, s.Y, s.CX, s.CY);
+                            else
+                                m[k] = new PathSegment(s.Op, c2 - s.X, s.Y, s.CX, s.CY);
+                        }
+                        it.Path = m;
+                        break;
+                }
+            }
         }
 
         private static Gate FindGate(PartPlan plan, string id)
@@ -1561,6 +1644,8 @@ namespace RetroSchematic.Render
             public List<double> GateY = new();
             public List<PinPlan> Pins = new();
             public double X, Y, Width, Height, LeftReach, RightReach;
+            // drawn turned round: inputs on the right, outputs on the left (FaceConnectors)
+            public bool Mirrored;
         }
 
         /// <summary>

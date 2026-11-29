@@ -115,6 +115,11 @@ version). A new program that writes sheet files must raise the stamp too.
   share a name, as BD15 with subscript 0 and with 1 do on 2A50), and `branches`. Each branch is a
   list of points in whole mm from the top left, every piece level or upright. The first branch
   joins two of the signal's pins; each later one runs from one more pin to the wire before it.
+  An optional `join` (2026-11-29, format versions 2 and 3) lists pins of the signal (such as
+  `U1:DATA.0`, a block port end) that the branches do not reach: the program keeps the branches
+  and routes only those pins onto them. Make block writes it when it keeps the outside part of a
+  path that crossed the new block's edge. A pin missing from the branches and not in `join`
+  makes the path unused, as before.
 
   ```json
   "layout": { "wires": [ { "net": "CLK", "active": "high",
@@ -193,7 +198,11 @@ version). A new program that writes sheet files must raise the stamp too.
   in `catalog/connectors`, and only an entry for the sheet's `bus` is used. Optional: every
   connector the signals use is drawn whether or not it has an entry. `position` (top-left corner
   in mm, like a chip's) is set when the box is moved by hand, and `pinSide` (`left` or `right`)
-  says which side of the box the pins are on; both are optional. Both format versions accept it.
+  says which side of the box the pins are on; both are optional. A box with a `position` may
+  also have `pinSide` `top` or `bottom` (2026-11-29): its pins then stand in a row outside that
+  edge, one column per pin in pin order (number, signal name and catalogue name written under
+  the header), and their wires leave up or down. Without a `position`, `top` and `bottom` are
+  read as no side (the side facing the chips). Both format versions accept it.
 
   **Where a connector box goes.** Without a `position`, a box goes on the side of the chips
   that its signals' chip pins are nearer to (by the mean X of those pins; supply lines and

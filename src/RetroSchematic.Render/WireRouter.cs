@@ -236,6 +236,42 @@ namespace RetroSchematic.Render
         /// True when the path was kept.
         /// </returns>
         public bool Keep(int net, List<DrawPoint> pins, List<List<DrawPoint>> branches, List<double[]> segments, List<DrawPoint> junctions)
+            => KeepAndJoin(net, pins, null, null, branches, segments, junctions);
+
+        /// <summary>
+        /// Lays a stored wire path as <see cref="Keep"/>
+        /// does, and then routes each pin the stored branches do not reach, when that pin is
+        /// marked in <paramref name="join"/>, onto the kept wire (the part of a path kept outside
+        /// a new block, joined to the block's port). Nothing is kept when a pin not marked is
+        /// missing or a marked one cannot be joined.
+        /// </summary>
+        /// <param name="net">
+        /// The signal's number, as given to <see cref="Reserve"/>.
+        /// </param>
+        /// <param name="pins">
+        /// The signal's pin ends.
+        /// </param>
+        /// <param name="outward">
+        /// For each pin, the direction a wire leaves it, as for <see cref="Route"/>; null when
+        /// <paramref name="join"/> is null.
+        /// </param>
+        /// <param name="join">
+        /// For each pin, true when it may be missing from the stored branches and is routed onto
+        /// the kept wire; null when every pin must be on the stored branches.
+        /// </param>
+        /// <param name="branches">
+        /// The stored branches, each a list of bend points in drawing units.
+        /// </param>
+        /// <param name="segments">
+        /// Filled as by <see cref="Route"/>: (x1, y1, x2, y2, p), p the pin the branch starts at.
+        /// </param>
+        /// <param name="junctions">
+        /// Filled with the points where a branch joins the middle of a wire.
+        /// </param>
+        /// <returns>
+        /// True when the path was kept and every pin is on the wire.
+        /// </returns>
+        public bool KeepAndJoin(int net, List<DrawPoint> pins, List<int>? outward, List<bool>? join, List<List<DrawPoint>> branches, List<double[]> segments, List<DrawPoint> junctions)
         {
             Refusal = "";
             segments.Clear();
@@ -300,9 +336,46 @@ namespace RetroSchematic.Render
                 if (b == 0)
                     reachedPins.Add(cells[^1]);
             }
-            // every pin must be on the wire
-            if (reachedPins.Count != pinIndex.Count)
+            // every pin must be on the wire, or be one the caller lets the router join to it
+            if (reachedPins.Count == pinIndex.Count)
+                return true;
+            if (join == null || outward == null || branches.Count == 0)
                 return Fail(marked, segments, junctions, $"only {reachedPins.Count} of the {pinIndex.Count} pins are on the wire");
+            int minX = int.MaxValue, minY = int.MaxValue, maxX = int.MinValue, maxY = int.MinValue;
+            int[] pinCell = new int[pins.Count];
+            Dictionary<int, int> treePins = new();
+            for (int i = 0; i < pins.Count; i++)
+            {
+                int cx = (int)Math.Round(pins[i].X / Step), cy = (int)Math.Round(pins[i].Y / Step);
+                pinCell[i] = (cy * _width) + cx;
+                minX = Math.Min(minX, cx); maxX = Math.Max(maxX, cx);
+                minY = Math.Min(minY, cy); maxY = Math.Max(maxY, cy);
+                if (reachedPins.Contains(pinCell[i]))
+                    treePins[pinCell[i]] = outward[i];
+            }
+            // the same room round the pins as Route gives (reach 120)
+            int pad = (int)Math.Ceiling(120 / Step);
+            minX = Math.Max(0, minX - pad); minY = Math.Max(0, minY - pad);
+            maxX = Math.Min(_width - 1, maxX + pad); maxY = Math.Min(_height - 1, maxY + pad);
+            List<int> path = new();
+            for (int i = 0; i < pins.Count; i++)
+            {
+                if (reachedPins.Contains(pinCell[i]))
+                    continue;
+                if (!join[i])
+                    return Fail(marked, segments, junctions, $"only {reachedPins.Count} of the {pinIndex.Count} pins are on the wire");
+                if (!Search(net, pinCell[i], outward[i], tree, treePins, minX, minY, maxX, maxY, path))
+                    return Fail(marked, segments, junctions, $"pin {i + 1} cannot be joined to the kept wire");
+                int end = path[^1];
+                if (!treePins.ContainsKey(end))
+                    junctions.Add(new DrawPoint((end % _width) * Step, (end / _width) * Step));
+                Lay(path, marked);
+                AddSegments(path, segments, i);
+                for (int k = 0; k < path.Count; k++)
+                    tree.Add(path[k]);
+                treePins[pinCell[i]] = outward[i];
+                reachedPins.Add(pinCell[i]);
+            }
             return true;
         }
 

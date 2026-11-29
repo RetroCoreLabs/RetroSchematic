@@ -171,8 +171,6 @@ reasoning - about 6-8 workers.
 - Layout: chip positions and fixed wire paths are saved (`parts[].position`, `layout.wires`).
   Still missing: label positions, several layouts for one netlist (the original sheet, a tidied
   one), and keeping the layout as on the scan so the scan can be shown behind the drawing.
-- Drawing a wire path by hand with the mouse (today a path is fixed from the current route, or
-  given as points through the MCP server).
 
 ## 2. Logic description of each part
 
@@ -239,9 +237,11 @@ place and Java on the PATH.
 
 - Wires are routed again from scratch after every change; hand-placed bend points are not kept
   yet (see section 1b). A wire can still take a long way round a busy corner of a sheet.
-- Connector boxes go left or right of the chips. On 2A50 the front connector's wires still loop
-  round the 75154 receivers, whose inputs are on their left side; the 75150/75154 chips would
-  need to be turned round (a mirrored chip) to fix that.
+- A chip turned round to face its connector box is decided by the layout only; there is no
+  field to turn a chip round by hand, and a chip placed by hand is never turned. On 2A50 the box
+  with the modem pins stands left of the chips, so the 75150 drivers turn round and the 75154
+  receivers already face it; ND's own drawing has the modem pins on its right edge, which would
+  need the modem pins in a box of their own on the right.
 
 ## 7. Virtual buses and blocks - what is still open
 
@@ -274,11 +274,11 @@ Blocks follow FORMAT.md, "Format version 2". Buses follow FORMAT.md, `layout.bus
   listed as not available in the sintran.com library mirror (checked 2026-11-27).
 - The ND-120 CPU plug files (`nd120-cpu-a-plug`, `nd120-cpu-b-plug`) say `"machine": "ND-120
   ..."`, which the bus filter does not take as ND-100, so an ND-100 sheet never sees them.
-- The board edge view (finger positions) knows only the one-row NORD-10 card edge; ND-100 row
-  pins (`P.C.a17`) are skipped there.
-- A connector box can be placed by hand anywhere and its pins put on its left or right side,
-  but not on its top or bottom edge (a box above or below the chips still has its pins on a
-  side).
+- The board edge view (finger positions) knows only the one-row NORD-10 card edge. ND-100 row
+  pins (`P.C.a17`) are read by the format and counted (the view says how many it does not show),
+  but they cannot be drawn: which edge of an ND-100 card is the backplane edge, where plugs A, B
+  and C sit along it, and which row is nearest the board are not known (catalog/boards/
+  nd100-card.json has no edge layout), and the row count of plugs A and B waits for ND-06.017.01.
 - Inside a block, a signal that reaches a connector only on the top level shows the connector
   box there; the block's own port is the way in.
 - 2A50 signals the reading document does not explain (DEQL, OSC, the SMN switch lines, the

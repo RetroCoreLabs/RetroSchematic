@@ -61,6 +61,8 @@
         <MenuItem Header="_Fix the picked signal's wire path" Click="OnFixWire" x:Name="FixWireItem" IsEnabled="False"
                   ToolTip.Tip="Keep this wire exactly where it is now; it is saved with the sheet"/>
         <MenuItem Header="Route the picked signal _automatically again" Click="OnFreeWire" x:Name="FreeWireItem" IsEnabled="False"/>
+        <MenuItem Header="Draw a _wire path by hand" Click="OnDrawWire" x:Name="DrawWireItem" IsEnabled="False"
+                  ToolTip.Tip="Click a pin, then each corner, then a pin or the wire of the same signal; Esc stops. The path is kept with the sheet"/>
         <Separator/>
         <MenuItem Header="Add _passive part..." Click="OnAddPassive" x:Name="AddPassiveItem" IsEnabled="False"
                   ToolTip.Tip="Add a resistor, capacitor, diode, strap, resistor network or switch block (edit mode)"/>

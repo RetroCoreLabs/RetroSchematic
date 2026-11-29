@@ -117,6 +117,36 @@ namespace RetroSchematic.Model
         public static string PinText(int key) => (RowOf(key) ?? "") + NumberOf(key).ToString(System.Globalization.CultureInfo.InvariantCulture);
 
         /// <summary>
+        /// Counts the pins of a sheet's signals that are row pins of a plug with rows (an ND-100
+        /// plug pin such as <c>P.C.a17</c>). The board edge view knows only the one-row NORD-10
+        /// card edge, so these pins are not shown there; the count lets the view say so.
+        /// </summary>
+        /// <param name="netlist">
+        /// The sheet.
+        /// </param>
+        /// <returns>
+        /// How many such pins its signals have.
+        /// </returns>
+        public static int CountRowPins(Netlist netlist)
+        {
+            int count = 0;
+            for (int i = 0; i < netlist.Nets.Count; i++)
+            {
+                List<PinReference> pins = netlist.Nets[i].Pins;
+                for (int j = 0; j < pins.Count; j++)
+                {
+                    string at = pins[j].At;
+                    int dot = at.LastIndexOf('.');
+                    if (dot <= 0 || !IsConnector(at.Substring(0, dot)))
+                        continue;
+                    if (TryParsePin(at.AsSpan(dot + 1), out int key) && RowOf(key) != null)
+                        count++;
+                }
+            }
+            return count;
+        }
+
+        /// <summary>
         /// True when the part of a pin reference before its last dot is a connector: P, F, or
         /// P.x / F.x with a connector letter, or J.x: a socket or header on the board itself, x its
         /// board position (card 3207: J.18A, the socket a small plug-in board sits in to choose
@@ -285,8 +315,10 @@ namespace RetroSchematic.Model
         public Point? Position { get; set; }
 
         /// <summary>
-        /// Which side of the box the pins are on: "left" or "right". Null picks the side that
-        /// faces the chips (pins on the right for a box left of the chips).
+        /// Which side of the box the pins are on: "left", "right", or for a box placed by hand
+        /// (<see cref="Position"/> set) also "top" or "bottom", where the pins stand in a row
+        /// and their wires leave up or down. Null picks the side that faces the chips (pins on
+        /// the right for a box left of the chips).
         /// </summary>
         public string? PinSide { get; set; }
 

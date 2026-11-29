@@ -497,9 +497,11 @@
           "pinSide": {
             "enum": [
               "left",
-              "right"
+              "right",
+              "top",
+              "bottom"
             ],
-            "description": "Which side of the box the pins are on. Missing: the side facing the chips."
+            "description": "Which side of the box the pins are on. Top and bottom only for a box placed by hand (position set). Missing: the side facing the chips."
           },
           "use": {
             "type": "string",

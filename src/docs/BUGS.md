@@ -793,17 +793,22 @@ is wrong. So that gate still shows a box with BUFFER written in it.
 or a later issue of the symbol manual), cut out and added the way ADDING-A-SYMBOL.md says. Not
 found yet.
 
-## B33 - Make block: the outside part of a split wire path is dropped (opened 2026-11-29)
+## B33 - Make block: the outside part of a split wire path was dropped (fixed 2026-11-29)
 
-**What happens.** When Make block splits the fixed wire path of a signal that crosses the new
-edge, the part inside the block is kept there when its branches join all the inside pins by
-themselves (moved with its pins to where the block's level draws them). The part outside is
-always dropped and routed again, and `SheetEditor.MakeBlockWireNotes` (also in the MCP
-make_block reply) names the signal and says why. The reason: on the level above, the signal now
-has one more pin end, the new instance's port, which has no place until that level is drawn,
-and the router keeps a fixed path only when it reaches every pin of its signal
-(`WireRouter.Keep`). An inside part whose branches meet only through the outside part is
-dropped too, with its own note.
+**What happened.** When Make block split the fixed wire path of a signal that crosses the new
+edge, the part outside the block was always dropped and routed again, because the level above
+gets one more pin on that signal (the new instance's port end) and a fixed path was kept only
+when it reached every pin of its signal.
 
-**What a fix needs.** A way for the layout to keep part of a fixed path and route only the
-missing pins onto it (the port end, or the pins the inside part does not reach). Not started.
+**The fix.** The branches that join only pins left outside now stay on the level above. The
+pins they no longer reach (the port end, and any outside pin that hung on a dropped branch)
+are written in the path's `join` list (FORMAT.md, `layout.wires`). When the level is drawn the
+layout keeps the stored branches as they are and routes only the listed pins onto them
+(`WireRouter.KeepAndJoin`); when one cannot be joined the whole path is routed again and the
+drawing says why. Tests: `BlockTests.MakeBlock_KeepsTheOutsidePart_AndJoinsThePortToIt`,
+`BlockTests.TheRouter_JoinsOnlyNamedMissingPins`.
+
+**Left.** The joined branch is routed afresh on every draw; it is not written back into the
+stored path. When no branch joins only outside pins (the first branch crossed the edge) the
+outside part is still routed again, and the note says so. An inside part whose branches meet
+only through the outside part is dropped, with its own note.
