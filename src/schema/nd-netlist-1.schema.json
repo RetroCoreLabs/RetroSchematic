@@ -340,6 +340,46 @@
       "description": "Drawing only, never connections: wire paths fixed by hand. Optional (added within version 1).",
       "additionalProperties": false,
       "properties": {
+        "labels": {
+          "type": "array",
+          "description": "Name labels placed by hand, one per pin: where the label starts, in whole mm; a line runs level from the pin end to x, then upright to y. Used when the place is free, else the label is drawn at its pin. Drawing only. Optional (added within version 1, 2026-11-29).",
+          "items": {
+            "type": "object",
+            "required": [
+              "net",
+              "pin",
+              "x",
+              "y"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "net": {
+                "type": "string",
+                "minLength": 1,
+                "description": "The signal's name."
+              },
+              "active": {
+                "enum": [
+                  "high",
+                  "low",
+                  "none"
+                ],
+                "description": "The signal's active level; tells apart two signals of the same name."
+              },
+              "pin": {
+                "type": "string",
+                "minLength": 1,
+                "description": "The pin whose label this is, such as 11D.3 or P.12; each pin at most once on a level."
+              },
+              "x": {
+                "type": "integer"
+              },
+              "y": {
+                "type": "integer"
+              }
+            }
+          }
+        },
         "wires": {
           "type": "array",
           "items": {

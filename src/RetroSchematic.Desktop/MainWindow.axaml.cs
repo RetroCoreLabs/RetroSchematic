@@ -118,7 +118,8 @@ namespace RetroSchematic.Desktop
         {
             if (_session == null)
                 return;
-            _session.Editor.ReadOnly = !on;
+            // on the whole-card view the plane stays read-only and only takes its moves
+            _session.SetEditMode(on);
             if (!on && Canvas.Tool != null)
                 Canvas.Tool.Cancel();
             ShowEditState();
@@ -989,7 +990,7 @@ namespace RetroSchematic.Desktop
             }
         }
 
-        private void OnToggleEditMode(object? sender, RoutedEventArgs e) => SetEditMode(_session != null && _session.Editor.ReadOnly);
+        private void OnToggleEditMode(object? sender, RoutedEventArgs e) => SetEditMode(_session != null && !_session.EditMode);
 
         private void OnUndo(object? sender, RoutedEventArgs e)
         {

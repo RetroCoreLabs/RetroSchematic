@@ -408,8 +408,9 @@ namespace RetroSchematic.Desktop
                 return;
             try
             {
-                _session.Editor.SetPartPage(reference, page);
-                StatusText.Text = reference + " is on page " + page + " now.";
+                System.Collections.Generic.List<string> dropped = _session.Editor.SetPartPage(reference, page);
+                StatusText.Text = reference + " is on page " + page + " now."
+                    + (dropped.Count == 0 ? "" : " Fixed wire paths dropped (they ended on the old page): " + string.Join(", ", dropped) + ".");
             }
             catch (SheetEditException ex)
             {

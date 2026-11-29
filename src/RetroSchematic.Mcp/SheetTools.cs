@@ -551,6 +551,45 @@ namespace RetroSchematic.Mcp
             return list;
         }
 
+        /// <summary>
+        /// Places a pin's name label by hand, or lets it be drawn at its pin again.
+        /// </summary>
+        /// <param name="pin">
+        /// The pin, such as 11D.3 or P.12.
+        /// </param>
+        /// <param name="xMm">
+        /// Where the label starts, X, in whole mm.
+        /// </param>
+        /// <param name="yMm">
+        /// Where the label starts, Y, in whole mm.
+        /// </param>
+        /// <param name="clear">
+        /// True to drop the place (x and y are then not used).
+        /// </param>
+        /// <returns>
+        /// What was done, and whether the drawing uses the place.
+        /// </returns>
+        [McpServerTool(Name = "set_label_place"), Description("Put a pin's signal name label at a place of its own (drawing only, saved in layout.labels): x,y in whole mm is where the label starts; a line runs level from the pin end to x, then upright to y. The place is used when it is free (no chip, box, text, other pin or label on it, and outwards from the pin); else the label stays at its pin and the reason is given. clear=true draws it at its pin again. Edit mode; undoable.")]
+        public string SetLabelPlace([Description("The pin, e.g. 11D.3 or P.12")] string pin, [Description("Label start X in mm")] double xMm = 0, [Description("Label start Y in mm")] double yMm = 0,
+            [Description("True to drop the place")] bool clear = false)
+            => Run(e =>
+            {
+                if (clear)
+                {
+                    e.ClearLabelPlace(pin);
+                    return "The label of " + pin + " is drawn at its pin again.";
+                }
+                e.SetLabelPlace(pin, xMm, yMm);
+                SchematicDrawing d = SheetLayout.Build(e.Netlist, SymbolStyle.NorskData, e.LayoutForPage());
+                for (int i = 0; i < d.LabelNotes.Count; i++)
+                {
+                    if (d.LabelNotes[i].StartsWith(pin + ":", StringComparison.Ordinal))
+                        return "Stored the label place of " + pin + ", but it is NOT used: " + d.LabelNotes[i] + ".";
+                }
+                LabelPlace l = e.LabelPlaceOf(pin)!;
+                return "The label of " + pin + " starts at " + l.X.ToString(CultureInfo.InvariantCulture) + ", " + l.Y.ToString(CultureInfo.InvariantCulture) + " mm.";
+            });
+
         private static string LayoutReport(SheetEditor e, string net, ActiveLevel? active)
         {
             Net? n = e.FindNet(net, active);

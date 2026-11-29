@@ -2,8 +2,8 @@
 
 Outstanding work only. Finished items are deleted.
 
-**Next:** whole-card view step 5 (drag ports, label positions, moves on the plane, keeping wire
-paths on a rename or page change), after the owner has looked at the wire limit below.
+**Next:** whole-card view: the owner picks the wire limit (`CardPlane.LongHop`, below); then the
+kept wire's side branch (docs/BUGS.md B16).
 
 ## Full review: what is left (review done 2026-11-28)
 
@@ -35,8 +35,15 @@ Steps, smallest useful first:
   its partner is not done.
 - Hand moving: a kept wire's side branch that joins a stretched end piece is not taken along
   (docs/BUGS.md B16).
-5. Later: drag ports, label positions (format change), moves on the plane, and keeping wire
-   paths when a signal is renamed or a part changes page.
+- A chip moved on the plane takes 0.56-0.60 s on 3207 (measured 2026-11-29; on the block's own
+  page 0.22-0.29 s). 0.43-0.45 s of it is drawing the whole plane again (every block laid out and
+  every wire between the frames routed afresh). Drawing again only the block that changed, and
+  keeping the others, would remove most of it. Not done.
+- Ports: a port pin can be dragged on an instance box (on the level above the block). A block's
+  own page draws no block edge with port pins (its port signals are drawn as ordinary labels),
+  so there is nothing to drag there. On the plane the port rows follow a fixed rule (inputs
+  left, the rest right, in port order) and do not use a port's side and place; whether they
+  should is the owner's call, together with the wire limit above.
 
 ## Release downloads: open items
 

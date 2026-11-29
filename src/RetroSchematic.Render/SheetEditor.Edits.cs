@@ -73,6 +73,7 @@ namespace RetroSchematic.Render
                         pins[j].At = to + pins[j].At.Substring(reference.Length);
                 }
             }
+            RenameLabelPins(reference, to);
             // the symbol boxes and the board boxes belong to the top level's parts
             if (_path.Count == 0)
             {
@@ -400,17 +401,30 @@ namespace RetroSchematic.Render
 
         private static string? Optional(string text) => text.Trim().Length == 0 ? null : text.Trim();
 
-        // every place on this level that names the signal follows a rename: its fixed wire path,
-        // a bus member, an instance port connection and, inside a block, the block's own ports
+        // every place on this level that names the signal follows a rename: its fixed wire paths
+        // (one per page on a card with pages), its label places, a bus member, an instance port
+        // connection and, inside a block, the block's own ports. A stored entry is matched the
+        // way the reader matches it (no level: the first signal of that name), and it gets the
+        // new level written out, so after the rename it cannot be taken for another signal of
+        // the same name.
         private void RenameReferences(Net n, string name, ActiveLevel level)
         {
             List<WirePath>? wires = Netlist.Layout?.Wires;
             for (int i = 0; wires != null && i < wires.Count; i++)
             {
-                if (wires[i].Net == n.Name && (wires[i].Active == null || wires[i].Active == n.Active))
+                if (Names(wires[i].Net, wires[i].Active, n))
                 {
                     wires[i].Net = name;
-                    wires[i].Active = wires[i].Active == null ? null : level;
+                    wires[i].Active = level;
+                }
+            }
+            List<LabelPlace>? labels = Netlist.Layout?.Labels;
+            for (int i = 0; labels != null && i < labels.Count; i++)
+            {
+                if (Names(labels[i].Net, labels[i].Active, n))
+                {
+                    labels[i].Net = name;
+                    labels[i].Active = level;
                 }
             }
             List<BusLine>? buses = Netlist.Layout?.Buses;
@@ -419,10 +433,10 @@ namespace RetroSchematic.Render
                 for (int k = 0; k < buses[i].Members.Count; k++)
                 {
                     BusMember m = buses[i].Members[k];
-                    if (m.Net == n.Name && (m.Active == null || m.Active == n.Active))
+                    if (Names(m.Net, m.Active, n))
                     {
                         m.Net = name;
-                        m.Active = m.Active == null ? null : level;
+                        m.Active = level;
                     }
                 }
             }

@@ -249,6 +249,43 @@ namespace RetroSchematic.Mcp
                 return "Port " + port + " of " + block + " is on the " + s.ToString().ToLowerInvariant() + " edge.";
             });
 
+        /// <summary>
+        /// Puts a port pin on an edge at a place among the ports already there, as a drag of the
+        /// port in the window does.
+        /// </summary>
+        /// <param name="block">
+        /// The block.
+        /// </param>
+        /// <param name="port">
+        /// The port.
+        /// </param>
+        /// <param name="side">
+        /// left, right, top or bottom.
+        /// </param>
+        /// <param name="index">
+        /// Its place among the other ports on that edge, 0 first.
+        /// </param>
+        /// <returns>
+        /// What was done.
+        /// </returns>
+        [McpServerTool(Name = "place_port"), Description("Put a block's port pin on an edge of its instance boxes (left, right, top or bottom) at a place among the ports already on that edge (0 first, from the top or left), as dragging the port in the window does: every port on that edge then gets a fixed place, the ones on the old edge keep theirs, and wire paths and label places fixed by hand follow the moved pins. Drawing only (edit mode; undoable).")]
+        public string PlacePort([Description("Block name")] string block, [Description("Port name")] string port,
+            [Description("left, right, top or bottom")] string side, [Description("Place among the ports on that edge, 0 first")] int index = 0)
+            => Run(e =>
+            {
+                // the four names only, as set_port_position takes them
+                PortSide s = side.Trim().ToLowerInvariant() switch
+                {
+                    "left" => PortSide.Left,
+                    "right" => PortSide.Right,
+                    "top" => PortSide.Top,
+                    "bottom" => PortSide.Bottom,
+                    _ => throw new SheetEditException("The edge is left, right, top or bottom, not " + side + "."),
+                };
+                e.PlacePort(block, port, s, index);
+                return "Port " + port + " of " + block + " is on the " + s.ToString().ToLowerInvariant() + " edge, place " + (index + 1).ToString(CultureInfo.InvariantCulture) + " (or last).";
+            });
+
         private static string LevelReport(SheetEditor e)
             => e.LevelPath.Count == 0 ? "At the top level." : "Inside " + string.Join("/", e.LevelPath) + " (block " + e.CurrentBlock()!.Name + ").";
 

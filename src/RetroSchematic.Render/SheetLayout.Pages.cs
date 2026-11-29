@@ -72,6 +72,16 @@ namespace RetroSchematic.Render
                     if ((netlist.Layout.Buses[i].Page ?? first) == page.CardPage)
                         (layout.Buses ??= new List<BusLine>()).Add(netlist.Layout.Buses[i]);
                 }
+                // a label place belongs to its pin, and a pin is drawn on its part's page: only
+                // the places of pins drawn on this page
+                for (int i = 0; netlist.Layout.Labels != null && i < netlist.Layout.Labels.Count; i++)
+                {
+                    LabelPlace l = netlist.Layout.Labels[i];
+                    int dot = l.Pin.LastIndexOf('.');
+                    string owner = dot < 0 ? l.Pin : l.Pin.Substring(0, dot);
+                    if (page.Parts.Contains(owner) || page.Connectors.Contains(owner) || page.Instances.Contains(owner.Split(':')[0]))
+                        (layout.Labels ??= new List<LabelPlace>()).Add(l);
+                }
             }
             return new Netlist
             {

@@ -67,9 +67,12 @@ same pins, and `ReadFrom` still says which file they come from.
 | Edit > Up one level; double-click an instance | `leave_block`; `enter_block` |
 | Block menu: dissolve an instance | `dissolve_block` |
 | Block menu: put a port on an edge, move a port earlier or later | `set_port_position` |
+| Drag a port pin of an instance box along its edge or to another edge | `place_port` |
+| Drag a signal's name label at a pin to a place of its own (`layout.labels`) | `set_label_place` (`clear` draws it at its pin again) |
 | Drag an instance; drag parts onto an instance | `move_instance`; `move_into_block` |
 | Drag a chip; drag a connector box | `move_part`; `move_connector` |
-| View > Whole card: a block's place on the plane (`layout.blocks`; dragging a frame is not built yet) | `set_block_offset` |
+| View > Whole card: drag a frame by its header (its place on the plane, `layout.blocks`) | `set_block_offset` |
+| View > Whole card: drag a chip inside a frame (the same position as on the block's own page) | `enter_block` down to the block, then `move_part` |
 | View > Back, Forward | not a tool: the window's own history of where the user looked. `enter_block`, `leave_block` and `set_page` say where the tools work |
 | View > ND 1976 symbols, Modern symbols | `export_svg` (`symbols`), `set_display` (`symbols`, saved with the sheet) |
 | View > Show pin numbers, board positions, port arrows, buses | `set_display` (saved with the sheet); `export_svg` (`buses`) |

@@ -147,8 +147,8 @@ namespace RetroSchematic.Render
             Netlist.Layout!.Buses!.Remove(bus);
             if (Netlist.Layout.Buses.Count == 0)
                 Netlist.Layout.Buses = null;
-            if (Netlist.Layout.Wires.Count == 0 && Netlist.Layout.Buses == null)
-                Netlist.Layout = null;
+            // the section goes only when nothing else is in it (wires, block places, labels)
+            TidyLayout();
             Done();
         }
 

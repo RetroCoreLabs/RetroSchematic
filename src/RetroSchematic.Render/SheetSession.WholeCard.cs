@@ -67,13 +67,101 @@ namespace RetroSchematic.Render
             {
                 _readOnlyBefore = Editor.ReadOnly;
                 Editor.ReadOnly = true;
+                // opened from edit mode: the moves the plane allows (a frame by its header, a
+                // chip by its body) and undo and redo still work
+                Editor.MovesAllowed = !_readOnlyBefore;
             }
             else
             {
                 Editor.ReadOnly = _readOnlyBefore;
+                Editor.MovesAllowed = false;
             }
             WholeCard = on;
             Relayout();
+        }
+
+        /// <summary>
+        /// True when edit mode is on: the editor takes changes, or, on the whole-card view, it
+        /// was on when the view was opened (or switched on since) and the plane takes its moves.
+        /// </summary>
+        public bool EditMode => WholeCard ? !_readOnlyBefore : !Editor.ReadOnly;
+
+        /// <summary>
+        /// Switches edit mode on or off. On the whole-card view the plane stays read-only: edit
+        /// mode only lets its moves through, and comes back in full when the view is left.
+        /// </summary>
+        /// <param name="on">
+        /// True for edit mode.
+        /// </param>
+        public void SetEditMode(bool on)
+        {
+            if (WholeCard)
+            {
+                _readOnlyBefore = !on;
+                Editor.MovesAllowed = on;
+                return;
+            }
+            Editor.ReadOnly = !on;
+        }
+
+        /// <summary>
+        /// On the whole-card plane: puts a block's frame with its top left corner at a point
+        /// (drawing units of the plane), stored in whole mm as the block's place
+        /// (<c>layout.blocks</c>). One undo step.
+        /// </summary>
+        /// <param name="block">
+        /// The block.
+        /// </param>
+        /// <param name="x">
+        /// The new left edge, drawing units; below 0 counts as 0.
+        /// </param>
+        /// <param name="y">
+        /// The new top edge, drawing units; below 0 counts as 0.
+        /// </param>
+        /// <exception cref="SheetEditException">
+        /// Not on the plane, moves are not allowed, or no such block on it.
+        /// </exception>
+        public void MoveBlockOnPlane(string block, double x, double y)
+        {
+            if (!WholeCard)
+                throw new SheetEditException("A block's frame is moved on the whole-card view.");
+            double mx = Math.Max(0, Math.Round(x / SheetLayout.UnitsPerMm, MidpointRounding.AwayFromZero));
+            double my = Math.Max(0, Math.Round(y / SheetLayout.UnitsPerMm, MidpointRounding.AwayFromZero));
+            Editor.SetBlockOffset(block, mx, my);
+        }
+
+        /// <summary>
+        /// On the whole-card plane: moves a chip of a block by a distance (drawing units), in
+        /// whole mm. It writes the same position the block's own page uses, so the chip is moved
+        /// there too. One undo step.
+        /// </summary>
+        /// <param name="owner">
+        /// The chip as the plane names it, <c>part:BLOCK/REF</c> (a gate, <c>gate:BLOCK/REF/n</c>,
+        /// stands for its chip).
+        /// </param>
+        /// <param name="dx">
+        /// How far right, drawing units.
+        /// </param>
+        /// <param name="dy">
+        /// How far down, drawing units.
+        /// </param>
+        /// <exception cref="SheetEditException">
+        /// Not on the plane, moves are not allowed, or the owner is not a chip of a block.
+        /// </exception>
+        public void MoveChipOnPlane(string owner, double dx, double dy)
+        {
+            if (!WholeCard)
+                throw new SheetEditException("This move is for the whole-card view.");
+            string whole = WholeOf(owner);
+            LevelOf(whole, out string local, out string prefix);
+            if (prefix.Length == 0 || !local.StartsWith("part:", StringComparison.Ordinal))
+                throw new SheetEditException("Only a chip inside a block can be moved on the whole-card view.");
+            string block = prefix.Substring(0, prefix.Length - 1);
+            List<string> path = CardPlane.PathTo(Editor.Root, block)
+                ?? throw new SheetEditException($"Block {block} is not reached from the top level.");
+            Editor.MovePartIn(path, local.Substring(5),
+                Math.Round(dx / SheetLayout.UnitsPerMm, MidpointRounding.AwayFromZero),
+                Math.Round(dy / SheetLayout.UnitsPerMm, MidpointRounding.AwayFromZero));
         }
 
         /// <summary>

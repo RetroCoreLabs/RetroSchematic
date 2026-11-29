@@ -144,6 +144,28 @@ version). A new program that writes sheet files must raise the stamp too.
   is routed afresh between its two ends and the program says why. A pin that cannot reach its
   bus keeps its ordinary net label, and that is reported too.
 
+- `layout.labels` (2026-11-29): name labels placed by hand. Drawing only - it never changes what
+  is connected. A signal's name label is drawn at each of its pins that has no wire (a chip pin,
+  a connector pin, a block box's port end), so a place belongs to one pin. One entry per pin:
+  `net` (the signal's name), `active` (its level, as in `layout.wires`), `pin` (such as `11D.3` or
+  `P.12`), and `x`, `y`: where the label starts, in whole mm from the top left. A line runs level
+  from the pin end to `x`, then upright to `y`; the diamond and the name follow outwards. On every
+  level (the top and each block's `layout`); on a card with pages the place is on the page its
+  pin is drawn on, so it needs no page of its own.
+
+  ```json
+  "layout": { "wires": [], "labels": [ { "net": "CLK", "active": "low", "pin": "11D.3", "x": 96, "y": 42 } ] }
+  ```
+
+  A program reading the file uses a stored place when it is free: it lies outwards from the pin
+  (not on the chip's side of the pin end), on the sheet, and the label and its line cross no chip,
+  block box or connector box, no text, no other pin end and no other label's room. Otherwise the
+  label is drawn at its pin as usual and the program says why. A place whose pin is no longer on
+  that signal, or whose signal now has a wire there, is not used either (and the program says
+  so); like a stored wire path, the entry stays in the file until it is changed or cleared. The
+  reader checks that each entry names a signal and a pin, that a pin is placed once at most on a
+  level, and that `x` and `y` are whole numbers.
+
 - `nets[].description`, `nets[].descriptionSource`, `nets[].function` (2026-11-23): what the
   signal does, in plain words, and where that came from. A description is only ever what a
   source says; a signal no source explains has none. `descriptionSource` holds `kind`
@@ -544,7 +566,7 @@ exactly as in version 1. Two lists are added:
 | `blocks[].ports[].signals[]` | the signals inside the block this port carries, as `{net, active}`. One entry is a single port; more than one is a bus port, its width the number of entries, entry 0 the lowest bit |
 | `blocks[].ports[].directionConfidence`, `.note` | optional (2026-11-27): how sure the direction is (`read`, `inferred`, `open`) and why. A block read from a drawing whose boxes do not state each pin's direction gets `inferred` with the reason (card 3207: the shape of the plug port the line runs to) or `open` |
 | `blocks[].note` | optional (2026-11-27): free text about the block |
-| `blocks[].ports[].side`, `.order` | where the port pin is drawn on an instance box: `left`, `right`, `top` or `bottom`, and its place along that side from the top or left (0 first). Drawing only. Absent: inputs left, outputs right, bus ports top (inputs) or bottom (outputs and inout), in port order |
+| `blocks[].ports[].side`, `.order` | where the port pin is drawn on an instance box: `left`, `right`, `top` or `bottom`, and its place along that side from the top or left (0 first). Drawing only. Absent: inputs left, outputs right, bus ports top (inputs) or bottom (outputs and inout), in port order. Dragging a port pin of an instance box sets both, and numbers every port on the edge it is dropped on |
 | `blocks[].parts`, `.gates`, `.nets`, `.layout` | the inside of the block, exactly as at the top level |
 | `blocks[].instances[]` | instances of other blocks inside this block |
 | `instances[]` | instances of blocks at the top level |
@@ -552,7 +574,7 @@ exactly as in version 1. Two lists are added:
 | `instances[].block` | the block it is an instance of |
 | `instances[].position` | where the top left of the instance box is drawn, mm. Drawing only |
 | `instances[].connections[]` | one per port: `port` (its name) and `nets[]`, the signals on this level it joins, as `{net, active}`, as many as the port is wide, in the same bit order |
-| `layout.blocks[]` | optional (2026-11-29), top level only: where a block's frame stands on the whole-card plane, `{block, x, y}`, its top left corner in mm, 0 or more. Only blocks with chips are frames on the plane; a block without an entry is packed in rows round the placed ones. Drawing only |
+| `layout.blocks[]` | optional (2026-11-29), top level only: where a block's frame stands on the whole-card plane, `{block, x, y}`, its top left corner in mm (6 drawing units to the mm, as everywhere) from the plane's top left, 0 or more. Only blocks with chips are frames on the plane; a block without an entry is packed in rows round the placed ones. Dragging a frame by its header in the whole-card view writes it. Drawing only |
 
 A signal on a level may have no pins of its own, only instance connections.
 

@@ -321,9 +321,11 @@ namespace RetroSchematic.Render
             for (int i = 0; i < connectors.Count; i++)
                 DrawConnector(d, connectors[i], options);
 
-            // 5. route the short signals round everything drawn so far and every label's room
+            // 5. route the short signals round everything drawn so far and every label's room;
+            // a label placed by hand keeps its place when that place is free
+            Dictionary<string, DrawPoint> placedLabels = PlaceLabels(d, netlist, pinPlans);
             HashSet<string> busPins = new(StringComparer.Ordinal);
-            HashSet<string> wired = Route(d, netlist, candidates, pinPlans, busPins, options.ShowBuses);
+            HashSet<string> wired = Route(d, netlist, candidates, pinPlans, busPins, options.ShowBuses, placedLabels);
 
             // 6. labels for the rest
             // a dictionary has no index, so foreach walks it
@@ -331,12 +333,16 @@ namespace RetroSchematic.Render
             {
                 PinPlan p = kv.Value;
                 if (p.Net == null || wired.Contains(NetKey(p.Net)) || busPins.Contains(p.At))
+                {
+                    if (placedLabels.ContainsKey(p.At))
+                        d.LabelNotes.Add(p.At + ": the signal is drawn as a wire or joins a bus here, so its label place is not used");
                     continue;
+                }
                 if (p.Passive && SupplyNets.IsSupply(p.Net.Name))
                     DrawSupply(d, p, pinRef[p.At].Confidence);
                 else
                 {
-                    DrawLabel(d, p, pinRef[p.At].Confidence);
+                    DrawLabel(d, p, pinRef[p.At].Confidence, placedLabels.TryGetValue(p.At, out DrawPoint start) ? start : new DrawPoint(p.X, p.Y));
                     if (paged && !SupplyNets.IsSupply(p.Net.Name))
                         DrawOffPage(d, p, pages!, pageNo);
                 }
@@ -897,7 +903,11 @@ namespace RetroSchematic.Render
         /// <returns>
         /// The keys of the signals that got a wire.
         /// </returns>
-        private static HashSet<string> Route(SchematicDrawing d, Netlist netlist, List<Net> candidates, Dictionary<string, PinPlan> pinPlans, HashSet<string> busPins, bool showBuses)
+        /// <param name="placedLabels">
+        /// The labels placed by hand that are used, by pin: where each starts.
+        /// </param>
+        private static HashSet<string> Route(SchematicDrawing d, Netlist netlist, List<Net> candidates, Dictionary<string, PinPlan> pinPlans, HashSet<string> busPins, bool showBuses,
+            Dictionary<string, DrawPoint> placedLabels)
         {
             HashSet<string> wired = new(StringComparer.Ordinal);
             if (candidates.Count == 0 && (!showBuses || netlist.Layout?.Buses == null || netlist.Layout.Buses.Count == 0))
@@ -928,6 +938,11 @@ namespace RetroSchematic.Render
                 if (p.Net == null)
                 {
                     router.Block(p.X - 1, p.Y - 1, p.X + 1, p.Y + 1);
+                    continue;
+                }
+                if (placedLabels.TryGetValue(p.At, out DrawPoint start))
+                {
+                    ReservePlacedLabel(router, d, p, start, netNumber[p.Net]);
                     continue;
                 }
                 LabelBox(p, d.NameStyle, out double l, out double t, out double r, out double b);
@@ -1093,13 +1108,7 @@ namespace RetroSchematic.Render
         /// Bottom edge.
         /// </param>
         private static void LabelBox(PinPlan p, SignalNameStyle style, out double left, out double top, out double right, out double bottom)
-        {
-            double w = LabelWidth(p.Net!, style);
-            left = p.Side < 0 ? p.X - w : p.X;
-            right = p.Side < 0 ? p.X : p.X + w;
-            top = p.Y - SignalFont + 3;
-            bottom = p.Y + 3 + (0.3 * SignalFont);
-        }
+            => LabelBoxAt(p.Net!, p.Side, p.X, p.Y, style, out left, out top, out right, out bottom);
 
         private static void DrawPart(SchematicDrawing d, PartPlan plan, SymbolStyle style, LayoutOptions options)
         {
@@ -1205,12 +1214,22 @@ namespace RetroSchematic.Render
         /// <param name="c">
         /// How sure the pin's connection is.
         /// </param>
-        private static void DrawLabel(SchematicDrawing d, PinPlan p, Confidence c)
+        /// <param name="start">
+        /// Where the label starts: the pin end, or a place set by hand, joined to the pin end by a
+        /// level line and then an upright one.
+        /// </param>
+        private static void DrawLabel(SchematicDrawing d, PinPlan p, Confidence c, DrawPoint start)
         {
             Net net = p.Net!;
             string owner = "net:" + NetKey(net);
-            // the diamond starts a little past the pin end, so the pin dot stays clear of it
-            double s = p.Side, x = p.X + (p.Side * LabelOffset), y = p.Y, half = Diamond / 2;
+            if (start.X != p.X)
+                Line(d, DrawRole.PinLine, c, owner, p.X, p.Y, start.X, p.Y);
+            if (start.Y != p.Y)
+                Line(d, DrawRole.PinLine, c, owner, start.X, p.Y, start.X, start.Y);
+            LabelBoxAt(net, p.Side, start.X, start.Y, d.NameStyle, out double bl, out double bt, out double br, out double bb);
+            d.Labels[p.At] = new LabelSpot(NetKey(net), start, new PartFrame(bl, bt, br - bl, bb - bt));
+            // the diamond starts a little past the label start, so the pin dot stays clear of it
+            double s = p.Side, x = start.X + (p.Side * LabelOffset), y = start.Y, half = Diamond / 2;
             d.Items.Add(new DrawItem
             {
                 Kind = DrawKind.Path,
@@ -1226,7 +1245,7 @@ namespace RetroSchematic.Render
                     new PathSegment(PathOp.Close, x, y),
                 },
             });
-            Line(d, DrawRole.PinLine, c, owner, p.X, y, x, y);
+            Line(d, DrawRole.PinLine, c, owner, start.X, y, x, y);
             // A label left of its pin is written from its left edge (the estimated width back from
             // the diamond), never right-aligned: a renderer whose font is narrower than the
             // estimate then leaves a gap, where right alignment without the subscript would run

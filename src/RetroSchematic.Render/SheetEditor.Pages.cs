@@ -113,7 +113,19 @@ namespace RetroSchematic.Render
         /// <param name="page">
         /// The page's id.
         /// </param>
-        public void SetPartPage(string reference, string page)
+        /// <returns>
+        /// The signals whose wire path, fixed by hand on the part's old page, was dropped because
+        /// one of its ends was a pin of the part (see remarks); empty when none was.
+        /// </returns>
+        /// <remarks>
+        /// A fixed wire path belongs to one page and joins pins drawn on that page. When a part
+        /// goes to another page, a path that ends on one of its pins can no longer be drawn: its
+        /// other ends stay on the old page, and its points are places on that page only. Such a
+        /// path is not moved to the new page (it would join pins that are not there); it is
+        /// dropped, and the caller is told which ones, so the signals are routed afresh. Paths
+        /// of other signals stay.
+        /// </remarks>
+        public List<string> SetPartPage(string reference, string page)
         {
             CheckWritable();
             CheckTopLevel();
@@ -121,11 +133,40 @@ namespace RetroSchematic.Render
                 throw new SheetEditException("The card has no pages list (format version 3); convert it first.");
             if (CardPages.Find(Root, page) == null)
                 throw new SheetEditException($"There is no page \"{page}\".");
-            if (FindPart(reference) == null)
-                throw new SheetEditException($"There is no part {reference} on the card.");
+            Part? part = FindPart(reference) ?? throw new SheetEditException($"There is no part {reference} on the card.");
+            string old = CardPages.PageOrFirst(Root, part.Page)!;
+            List<string> dropped = new();
+            if (old == page)
+                return dropped;
             Snapshot();
+            List<WirePath>? wires = Root.Layout?.Wires;
+            for (int i = wires == null ? -1 : wires.Count - 1; i >= 0; i--)
+            {
+                WirePath w = wires![i];
+                if ((w.Page ?? CardPages.FirstPage(Root)) != old)
+                    continue;
+                Net? net = NetlistReader.FindNet(Root.Nets, new SignalRef { Net = w.Net, Active = w.Active });
+                if (net == null || !HasPinOf(net, reference))
+                    continue;
+                dropped.Add(SheetLayout.NetKey(net));
+                wires.RemoveAt(i);
+            }
+            dropped.Reverse();
             FindPart(reference)!.Page = page;
+            TidyLayout();
             Done();
+            return dropped;
+        }
+
+        // true when one of the signal's pins belongs to the part
+        private static bool HasPinOf(Net net, string reference)
+        {
+            for (int i = 0; i < net.Pins.Count; i++)
+            {
+                if (net.Pins[i].PartRef == reference)
+                    return true;
+            }
+            return false;
         }
 
         /// <summary>

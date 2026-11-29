@@ -373,3 +373,16 @@ afresh, as before this change. The stored path stays in the file.
 the old pieces and is not on the new ones, and take that end along the way
 `WireStretch.MovePiece` already does for a slid piece. Which point of the new piece it should
 join (same distance from the pin, or same place on the sheet) is not decided.
+
+## B17 - a block's place on the plane was read as drawing units, not mm; a layout section was dropped with block places in it (fixed 2026-11-29)
+
+**What happened.** `layout.blocks` is written in mm (FORMAT.md, the MCP tool `set_block_offset`
+says "mm"), but `CardPlane.Place` put the frame at that number in drawing units: a block placed
+at 600 mm stood at 100 mm. The test `AStoredPlace_PutsTheFrameThere...` checked the frame at
+600 drawing units, so it passed on the wrong rule. Separately, deleting the last fixed wire path
+(`RemoveWirePath`) or the last bus (`DeleteBus`) on the top level removed the whole layout
+section when it had no wires and no buses left, so the block places in it were lost.
+
+**Fix.** The plane multiplies the stored place by `SheetLayout.UnitsPerMm` (6), and the test now
+expects 600 mm at 3600 drawing units. Both deletes now drop the section only when nothing at all
+is left in it (wires, buses, block places, label places: `SheetEditor.TidyLayout`).

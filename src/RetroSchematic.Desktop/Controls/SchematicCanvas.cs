@@ -500,6 +500,11 @@ namespace RetroSchematic.Desktop.Controls
                     context.DrawRectangle(null, preview, new Rect(f.X + dx, f.Y + dy, f.Width, f.Height));
                 }
             }
+            else if (_tool.DragBox(out PartFrame dragged))
+            {
+                // a label, a port, or a frame or chip on the whole-card plane, where it would go
+                context.DrawRectangle(null, preview, new Rect(dragged.X, dragged.Y, dragged.Width, dragged.Height));
+            }
         }
 
         /// <inheritdoc/>

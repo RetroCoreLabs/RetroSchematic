@@ -270,6 +270,32 @@ namespace RetroSchematic.Model
                 CheckNoLoop(blocks[i], byName, new List<string>());
             CheckSwitches(netlist);
             CheckBlockOffsets(netlist, byName);
+            CheckLabels("the top level", netlist.Layout?.Labels);
+            for (int i = 0; blocks != null && i < blocks.Count; i++)
+                CheckLabels("block " + blocks[i].Name, blocks[i].Layout?.Labels);
+        }
+
+        /// <summary>
+        /// The label places of one level (<c>layout.labels</c>, docs/FORMAT.md): each names a
+        /// signal and a pin, a pin at most once, at whole mm. Whether the pin is still on that
+        /// signal is not checked here: like a stored wire path, a label place that no longer
+        /// fits is not used by the drawing and stays in the file.
+        /// </summary>
+        private static void CheckLabels(string where, List<LabelPlace>? labels)
+        {
+            if (labels == null)
+                return;
+            HashSet<string> seen = new(StringComparer.Ordinal);
+            for (int i = 0; i < labels.Count; i++)
+            {
+                LabelPlace l = labels[i];
+                if (string.IsNullOrWhiteSpace(l.Net) || string.IsNullOrWhiteSpace(l.Pin))
+                    throw new NetlistException($"{where}: every layout.labels entry needs a net and a pin.");
+                if (!seen.Add(l.Pin))
+                    throw new NetlistException($"{where}: layout.labels places the label of pin {l.Pin} twice.");
+                if (!double.IsFinite(l.X) || !double.IsFinite(l.Y) || l.X != Math.Round(l.X) || l.Y != Math.Round(l.Y))
+                    throw new NetlistException($"{where}: layout.labels: the label of pin {l.Pin} must be at whole mm.");
+            }
         }
 
         /// <summary>

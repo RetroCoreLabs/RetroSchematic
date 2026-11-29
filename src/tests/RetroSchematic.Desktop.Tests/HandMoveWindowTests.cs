@@ -25,6 +25,7 @@ namespace RetroSchematic.Desktop.Tests
     public class HandMoveWindowTests
     {
         private static readonly string Demo = Path.Combine(TestContext.CurrentContext.TestDirectory, "sheets", "demo", "demo-gates.rsc");
+        private static readonly string Sheet3207 = Path.Combine(TestContext.CurrentContext.TestDirectory, "sheets", "nd-100", "3207-scsi-floppy.rsc");
 
         [AvaloniaTest]
         public void DraggingAPieceOfWire_DrawsAnOutline_ThenKeepsThePath()
@@ -81,6 +82,51 @@ namespace RetroSchematic.Desktop.Tests
 
             tool.PointerUp(x + (3 * SheetLayout.UnitsPerMm), y);
             Assert.That(s.Editor.WirePathOf("CLK"), Is.Not.Null, tool.Message);
+            w.Close();
+        }
+
+        [AvaloniaTest]
+        public void OnTheWholeCardView_DraggingAFrameByItsHeader_DrawsAnOutline_StoresThePlace_AndUndoes()
+        {
+            MainWindow w = new();
+            w.Show();
+            w.OpenSheet(Sheet3207);
+            w.SetEditMode(true);
+            w.ShowView(MainWindow.ViewCard);
+            SheetSession s = w.Session!;
+            Assert.That(s.Editor.ReadOnly, Is.True, "the plane stays read-only");
+            Controls.SchematicCanvas canvas = w.FindControl<Controls.SchematicCanvas>("Canvas")!;
+            canvas.TracePulse = false;
+            EditTool tool = canvas.Tool!;
+            string block = s.CardBlocks()[0];
+            PartFrame f = s.Drawing.InstanceFrames[block];
+
+            tool.PointerDown(f.X + 30, f.Y + 8);
+            Assert.That(tool.Gesture, Is.EqualTo(EditGesture.MoveBlockFrame));
+            canvas.InvalidateVisual();
+            byte[] still = Frame(w);
+            tool.PointerMove(f.X + 30 + (40 * SheetLayout.UnitsPerMm), f.Y + 8);
+            canvas.InvalidateVisual();
+            byte[] dragging = Frame(w);
+            int changed = 0;
+            for (int i = 0; i < still.Length && i < dragging.Length; i++)
+            {
+                if (still[i] != dragging[i])
+                    changed++;
+            }
+            Assert.That(changed, Is.GreaterThan(0), "the outline of the dragged frame is drawn");
+            tool.PointerUp(f.X + 30 + (40 * SheetLayout.UnitsPerMm), f.Y + 8);
+            Assert.That(s.Editor.FindBlockOffset(block), Is.Not.Null, tool.Message);
+            Assert.That(s.Drawing.InstanceFrames[block].X, Is.EqualTo(s.Editor.FindBlockOffset(block)!.X * SheetLayout.UnitsPerMm));
+
+            // edit mode switched off on the plane: no more moves; back on, and undo works
+            w.SetEditMode(false);
+            Assert.That(s.Editor.MovesAllowed, Is.False);
+            w.SetEditMode(true);
+            tool.Undo();
+            Assert.That(s.Editor.FindBlockOffset(block), Is.Null, tool.Message);
+            w.ShowView(MainWindow.ViewDrawing);
+            Assert.That(s.Editor.ReadOnly, Is.False, "edit mode is back in full off the plane");
             w.Close();
         }
 

@@ -490,8 +490,9 @@ namespace RetroSchematic.Render
                 {
                     if (offsets[k].Block == areas[i].Name)
                     {
-                        xs[i] = offsets[k].X;
-                        ys[i] = offsets[k].Y;
+                        // the stored place is in mm from the plane's top left (docs/FORMAT.md)
+                        xs[i] = offsets[k].X * SheetLayout.UnitsPerMm;
+                        ys[i] = offsets[k].Y * SheetLayout.UnitsPerMm;
                         fixedHere[i] = true;
                     }
                 }

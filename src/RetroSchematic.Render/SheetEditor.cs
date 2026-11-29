@@ -86,6 +86,14 @@ namespace RetroSchematic.Render
         public bool ReadOnly { get; set; } = true;
 
         /// <summary>
+        /// True lets moves through while <see cref="ReadOnly"/> is set: a chip moved on the
+        /// whole-card plane (<see cref="MovePartIn"/>), a block frame placed there
+        /// (<see cref="SetBlockOffset"/>, <see cref="ClearBlockOffset"/>), and undo and redo.
+        /// Every other change is still refused. The whole-card view sets it when edit mode was on.
+        /// </summary>
+        public bool MovesAllowed { get; set; }
+
+        /// <summary>
         /// True when there is a change to undo.
         /// </summary>
         public bool CanUndo => _undo.Count > 0;
@@ -290,9 +298,72 @@ namespace RetroSchematic.Render
             // drawn on its own page (a card with pages), where the frame is measured
             SchematicDrawing now = SheetLayout.Build(Netlist, SymbolStyle.NorskData, LayoutFor(reference));
             PartFrame f = now.Frames[reference];
-            double dx = xMm - SheetLayout.XToMm(now, f.X), dy = yMm - SheetLayout.ToMm(f.Y);
+            if (MovePartFrom(part, now, xMm - SheetLayout.XToMm(now, f.X), yMm - SheetLayout.ToMm(f.Y)))
+                Done();
+        }
+
+        /// <summary>
+        /// Moves a chip of a block by a distance, as a drag on the whole-card plane does. The
+        /// chip's stored position is the same one its block's own page uses (one shared set of
+        /// positions), so the move shows on both. Allowed in edit mode and while
+        /// <see cref="MovesAllowed"/> is set; one undo step. The level shown stays as it is.
+        /// </summary>
+        /// <param name="path">
+        /// The instance names from the top level down to the block (see
+        /// <see cref="CardPlane.PathTo"/>).
+        /// </param>
+        /// <param name="reference">
+        /// The chip inside the block.
+        /// </param>
+        /// <param name="dxMm">
+        /// How far to the right, in whole mm.
+        /// </param>
+        /// <param name="dyMm">
+        /// How far down, in whole mm.
+        /// </param>
+        /// <exception cref="SheetEditException">
+        /// Moves are not allowed, the path is wrong, or the block has no such chip.
+        /// </exception>
+        public void MovePartIn(IReadOnlyList<string> path, string reference, double dxMm, double dyMm)
+        {
+            CheckMovable();
+            SyncBack();
+            List<string> keep = new(_path);
+            bool moved = false;
+            try
+            {
+                _path.Clear();
+                _path.AddRange(path);
+                ShowLevel();
+                if (_path.Count != path.Count)
+                    throw new SheetEditException("There is no block at " + string.Join("/", path) + ".");
+                Part part = FindPart(reference) ?? throw new SheetEditException($"There is no part {reference} in that block.");
+                SchematicDrawing now = SheetLayout.Build(Netlist, SymbolStyle.NorskData, LayoutFor(reference));
+                moved = MovePartFrom(part, now, Math.Round(dxMm), Math.Round(dyMm));
+                SyncBack();
+            }
+            finally
+            {
+                _path.Clear();
+                _path.AddRange(keep);
+                ShowLevel();
+            }
+            if (moved)
+            {
+                Modified = true;
+                Changed?.Invoke(this);
+            }
+        }
+
+        // moves a chip measured on a drawing by a distance in mm, and stretches the fixed wires
+        // and labels on that drawing; false when it does not move. Not finished with Done.
+        private bool MovePartFrom(Part part, SchematicDrawing now, double dx, double dy)
+        {
+            string reference = part.Ref;
+            PartFrame f = now.Frames[reference];
+            double xMm = SheetLayout.XToMm(now, f.X) + dx, yMm = SheetLayout.ToMm(f.Y) + dy;
             if (dx == 0 && dy == 0)
-                return;
+                return false;
 
             Snapshot();
             bool allGatesMeasured = part.Position == null;
@@ -314,7 +385,7 @@ namespace RetroSchematic.Render
             if (!(allGatesMeasured && hasGates))
                 part.Position = new Point { X = xMm, Y = yMm };
             FollowWires(now, LayoutFor(reference));
-            Done();
+            return true;
         }
 
         /// <summary>
@@ -441,6 +512,8 @@ namespace RetroSchematic.Render
             // a signal a block port still carries stays, with no pins, like one made by AddNet
             if (net.Pins.Count == 0 && !IsCarried(net))
                 Netlist.Nets.Remove(net);
+            // the pin has no label any more
+            RemoveLabel(pin);
             Done();
         }
 
@@ -468,6 +541,8 @@ namespace RetroSchematic.Render
                 if (Netlist.Layout!.Buses!.Count == 0)
                     Netlist.Layout.Buses = null;
             }
+            // the labels first: Names looks the signal up among those still on the level
+            RemoveLabelsOfNet(net);
             Netlist.Nets.Remove(net);
             RemoveWirePath(net.Name, net.Active);
             Done();
@@ -570,19 +645,25 @@ namespace RetroSchematic.Render
             return shown == null || (page ?? CardPages.FirstPage(Netlist)) == shown;
         }
 
-        // the drawing as it is now, for FollowWires; null when no wire path is fixed (then there
-        // is nothing to follow and the layout is not built)
+        // the drawing as it is now, for FollowWires; null when no wire path and no label place
+        // is fixed (then there is nothing to follow and the layout is not built)
         private SchematicDrawing? DrawingForWires(LayoutOptions options)
-            => Netlist.Layout == null || Netlist.Layout.Wires.Count == 0 ? null : SheetLayout.Build(Netlist, SymbolStyle.NorskData, options);
+            => !HasFollowers() ? null : SheetLayout.Build(Netlist, SymbolStyle.NorskData, options);
+
+        // true when the level shown has a fixed wire path or a label placed by hand
+        private bool HasFollowers()
+            => Netlist.Layout != null && (Netlist.Layout.Wires.Count > 0 || (Netlist.Layout.Labels != null && Netlist.Layout.Labels.Count > 0));
 
         // after a move: every fixed wire path on the page drawn with these options whose end sat
-        // on a pin that moved is stretched to the pin's new place (WireStretch.Follow)
+        // on a pin that moved is stretched to the pin's new place (WireStretch.Follow), and a
+        // label placed by hand at a pin that moved moves by as much as its pin
         private void FollowWires(SchematicDrawing? before, LayoutOptions options)
         {
-            if (before == null || Netlist.Layout == null || Netlist.Layout.Wires.Count == 0)
+            if (before == null || !HasFollowers())
                 return;
             SchematicDrawing after = SheetLayout.Build(Netlist, SymbolStyle.NorskData, options);
             List<Point> from = new(), to = new();
+            List<LabelPlace>? labels = Netlist.Layout!.Labels;
             // a dictionary has no index, so foreach walks it
             foreach (KeyValuePair<string, DrawPoint> kv in before.Pins)
             {
@@ -594,6 +675,13 @@ namespace RetroSchematic.Render
                 {
                     from.Add(a);
                     to.Add(b);
+                    for (int i = 0; labels != null && i < labels.Count; i++)
+                    {
+                        if (labels[i].Pin != kv.Key)
+                            continue;
+                        labels[i].X += b.X - a.X;
+                        labels[i].Y += b.Y - a.Y;
+                    }
                 }
             }
             if (from.Count == 0)
@@ -618,8 +706,8 @@ namespace RetroSchematic.Render
                 if (wires![i].Net == name && (active == null || wires[i].Active == null || wires[i].Active == active) && OnWirePage(wires[i].Page))
                     wires.RemoveAt(i);
             }
-            if (Netlist.Layout != null && Netlist.Layout.Wires.Count == 0 && Netlist.Layout.Buses == null)
-                Netlist.Layout = null;
+            // the section goes only when nothing else is in it (buses, block places, labels)
+            TidyLayout();
         }
 
         /// <summary>
@@ -658,6 +746,7 @@ namespace RetroSchematic.Render
                 if (Netlist.Parts[i].Serves == reference)
                     Netlist.Parts[i].Serves = null;
             }
+            RemoveLabelsOfPart(reference);
             Done();
         }
 
@@ -666,7 +755,7 @@ namespace RetroSchematic.Render
         /// </summary>
         public void Undo()
         {
-            CheckWritable();
+            CheckMovable();
             if (_undo.Count == 0)
                 throw new SheetEditException("There is nothing to undo.");
             SyncBack();
@@ -696,7 +785,7 @@ namespace RetroSchematic.Render
         /// </summary>
         public void Redo()
         {
-            CheckWritable();
+            CheckMovable();
             if (_redo.Count == 0)
                 throw new SheetEditException("There is nothing to redo.");
             SyncBack();
@@ -913,7 +1002,17 @@ namespace RetroSchematic.Render
 
         private void CheckWritable()
         {
+            if (ReadOnly && MovesAllowed)
+                throw new SheetEditException("On the whole-card view only moves are allowed: a block by its header, a chip by its body. Open the block's own page for other changes.");
             if (ReadOnly)
+                throw new SheetEditException("The sheet is open read-only; switch to edit mode first.");
+        }
+
+        // a move (or undo and redo) is allowed in edit mode, and on the whole-card view when it
+        // was opened from edit mode
+        private void CheckMovable()
+        {
+            if (ReadOnly && !MovesAllowed)
                 throw new SheetEditException("The sheet is open read-only; switch to edit mode first.");
         }
 

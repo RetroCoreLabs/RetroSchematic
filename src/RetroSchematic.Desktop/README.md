@@ -105,7 +105,7 @@ The toolbar has four view buttons (also View menu, F5-F8):
 | F6 | Original | the original schematic page the sheet was read from; a page picker appears when there are several |
 | F7 | PCB front | the photo of the component side |
 | F8 | PCB back | the photo of the solder side |
-| Shift+F5 | Whole card | every block on one plane, read-only; a block's corner switch folds it, the Blocks list ticks blocks on and off (remembered per card), the arrows step between the shown blocks. Input ports are listed on a frame's left edge, the others on its right; wires join the ports that carry the same signal, and a signal whose ends lie far apart (or that has no clean path) gets a name tag at each end instead. A click on a wire, tag or port name traces the signal in every block. The search box finds parts, signals and pins in every block. A block's place can be fixed with the MCP tool `set_block_offset` |
+| Shift+F5 | Whole card | every block on one plane, read-only; a block's corner switch folds it, the Blocks list ticks blocks on and off (remembered per card), the arrows step between the shown blocks. Input ports are listed on a frame's left edge, the others on its right; wires join the ports that carry the same signal, and a signal whose ends lie far apart (or that has no clean path) gets a name tag at each end instead. A click on a wire, tag or port name traces the signal in every block. The search box finds parts, signals and pins in every block. Opened in edit mode, the plane takes two moves and nothing else: drag a frame by its header to put the block there (saved in the sheet, `layout.blocks`; the MCP tool `set_block_offset` does the same), or drag a chip inside a frame (it moves on the block's own page too: one set of positions). Undo and redo work; every other change is refused until you leave the view |
 
 Every view zooms with the wheel, moves with a drag and fits with Ctrl+Enter or the Fit button,
 and keeps its own zoom when you switch away and back. The pages and photos are the sheet's
@@ -221,6 +221,8 @@ both ways for an inout; the choice is remembered.
 | Edit > Make block, the Make block button, or right-click > Make block | asks a name and shows the ports it will get (every signal that crosses the edge; numbered ones become one bus port), each name editable; the picked parts become one instance box. Connections never change |
 | Drag a picked chip onto an instance box | moves it (and the rest of the group picked) inside that block; one undo step |
 | Drag an instance box, or a connector box by its body | moves it (dashed outline while dragging); kept wires on its pins stretch to follow |
+| Drag a port pin of an instance box | drop it on any edge of the box: the port goes to the edge nearest the drop point, between the ports drawn before and after that point (a small dashed square shows where while you drag). Every port on that edge then keeps its place; kept wires and placed labels on the moved pins follow. A click without a drag only shows a hint in the status bar; open the instance to connect inside it |
+| Drag a signal's name label (the diamond and name at a pin) | puts that label somewhere else, saved in the sheet (`layout.labels`): a line runs level from the pin, then upright to the label. A dashed outline shows where it goes. A place on a chip, a box, a text, another pin or another label is not used: the label stays at its pin and the status bar says why. A placed label moves with its chip |
 | Right-click a port pin of an instance | put the port on another edge of the box, or one place earlier or later along its edge (drawing only) |
 | Right-click an instance > Dissolve into this level | puts its inside back on this level |
 
@@ -237,7 +239,7 @@ All of this is done by `RetroSchematic.Render/SheetEditor.cs` (the changes) and 
 standard input and output: `new_sheet` (with the machine bus: nord-10, nd-100 or unknown), `open_sheet` (read-only unless `edit` is true),
 `set_edit_mode`, `list_parts`, `list_nets`, `place_part`, `move_part`, `connect_pins`,
 `disconnect_pin`, `delete`, `create_bus`, `set_bus_path`, `add_bus_member`, `remove_bus_member`, `delete_bus`, `list_buses`, `make_block`, `dissolve_block`, `enter_block`, `leave_block`,
-`list_blocks`, `list_instances`, `set_port_position`, `get_signal_info`, `set_signal_description`, `undo`, `redo`, `save_sheet`, and for assisted reading `analyse_page`,
+`list_blocks`, `list_instances`, `set_port_position`, `place_port`, `set_label_place`, `get_signal_info`, `set_signal_description`, `undo`, `redo`, `save_sheet`, and for assisted reading `analyse_page`,
 `accept_find`, `set_symbol_box` and `connect_pin_on_page`. These are the main ones; the server has many more
 (board facts, pages, photos, passives, lookups, checks), listed in
 [MCP coverage](../docs/MCP-COVERAGE.md). It uses the same `SheetEditor`, so the

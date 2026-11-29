@@ -677,6 +677,61 @@ namespace RetroSchematic.Render
         }
 
         /// <summary>
+        /// Puts a port pin on an edge of its block's boxes at a place among the ports already on
+        /// that edge, as a drag of the port does. Every port on that edge then has a fixed place
+        /// (its order, 0 first), in the order they are drawn; the ports left on the old edge keep
+        /// theirs. Fixed wire paths and label places on the level shown follow the moved pins.
+        /// Drawing only; one undo step.
+        /// </summary>
+        /// <param name="block">
+        /// The block.
+        /// </param>
+        /// <param name="port">
+        /// The port name.
+        /// </param>
+        /// <param name="side">
+        /// The edge.
+        /// </param>
+        /// <param name="index">
+        /// Its place among the other ports on that edge, 0 first; past the end means last.
+        /// </param>
+        /// <exception cref="SheetEditException">
+        /// Read-only, no such block or port, or a place below 0.
+        /// </exception>
+        public void PlacePort(string block, string port, PortSide side, int index)
+        {
+            CheckWritable();
+            BlockDefinition b = Hierarchy.FindBlock(Root, block) ?? throw new SheetEditException($"There is no block {block}.");
+            BlockPort p = PortOf(b, port) ?? throw new SheetEditException($"Block {block} has no port {port}.");
+            if (index < 0)
+                throw new SheetEditException("A port's place along the edge is 0 or more.");
+            // the other ports on that edge in drawing order: their own place first, then port order
+            List<BlockPort> edge = new();
+            for (int i = 0; i < b.Ports.Count; i++)
+            {
+                if (b.Ports[i] != p && SheetLayout.SideOf(b.Ports[i]) == side)
+                    edge.Add(b.Ports[i]);
+            }
+            List<BlockPort> sorted = new(edge);
+            sorted.Sort((x, y) =>
+            {
+                int c = (x.Order ?? int.MaxValue).CompareTo(y.Order ?? int.MaxValue);
+                return c != 0 ? c : edge.IndexOf(x).CompareTo(edge.IndexOf(y));
+            });
+            sorted.Insert(Math.Min(index, sorted.Count), p);
+            LayoutOptions options = LayoutForPage();
+            SchematicDrawing? before = DrawingForWires(options);
+            Snapshot();
+            for (int i = 0; i < sorted.Count; i++)
+            {
+                sorted[i].Side = side;
+                sorted[i].Order = i;
+            }
+            FollowWires(before, options);
+            Done();
+        }
+
+        /// <summary>
         /// Moves an instance box. Drawing only.
         /// </summary>
         /// <param name="instance">
@@ -720,7 +775,7 @@ namespace RetroSchematic.Render
         /// </exception>
         public void SetBlockOffset(string block, double x, double y)
         {
-            CheckWritable();
+            CheckMovable();
             CheckPlaneBlock(block);
             if (!double.IsFinite(x) || !double.IsFinite(y) || x < 0 || y < 0)
                 throw new SheetEditException("A block's place on the plane is 0 or more on both axes.");
@@ -750,7 +805,7 @@ namespace RetroSchematic.Render
         /// </exception>
         public void ClearBlockOffset(string block)
         {
-            CheckWritable();
+            CheckMovable();
             BlockOffset o = FindBlockOffset(block)
                 ?? throw new SheetEditException($"Block {block} has no fixed place on the plane.");
             Snapshot();

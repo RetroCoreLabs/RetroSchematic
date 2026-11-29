@@ -55,6 +55,26 @@ namespace RetroSchematic.Render
         /// the result is kept as the signal's fixed path.
         /// </summary>
         MoveWire,
+
+        /// <summary>
+        /// Dragging a signal's name label at a pin to a place of its own.
+        /// </summary>
+        MoveLabel,
+
+        /// <summary>
+        /// Dragging a port pin of a block box to another place on its edge, or to another edge.
+        /// </summary>
+        MovePort,
+
+        /// <summary>
+        /// On the whole-card plane: dragging a block's frame by its header.
+        /// </summary>
+        MoveBlockFrame,
+
+        /// <summary>
+        /// On the whole-card plane: dragging a chip inside a block's frame.
+        /// </summary>
+        MovePlaneChip,
     }
 
     /// <summary>
@@ -271,6 +291,15 @@ namespace RetroSchematic.Render
                 Gesture = EditGesture.Band;
                 return;
             }
+            if (_session.WholeCard)
+            {
+                // the plane is read-only; opened from edit mode, a frame moves by its header
+                // and a chip by its body
+                _session.Select(hit);
+                if (_session.Editor.MovesAllowed && PlaceType == null)
+                    StartPlaneMove(hit, x, y);
+                return;
+            }
             if (_session.Editor.ReadOnly)
             {
                 _session.Select(hit);
@@ -289,7 +318,21 @@ namespace RetroSchematic.Render
             _session.Select(hit);
             Start = new DrawPoint(x, y);
             Current = Start;
-            if (hit.StartsWith("net:", StringComparison.Ordinal)
+            string label = hit.StartsWith("net:", StringComparison.Ordinal) ? LabelAt(hit.Substring(4), x, y) : "";
+            string port = PortOf(hit);
+            if (label.Length > 0)
+            {
+                // a name label at a pin: drag it to a place of its own
+                _from = label;
+                Gesture = EditGesture.MoveLabel;
+            }
+            else if (port.Length > 0)
+            {
+                // a port pin of a block box: drag it along its edge or to another edge
+                _from = port;
+                Gesture = EditGesture.MovePort;
+            }
+            else if (hit.StartsWith("net:", StringComparison.Ordinal)
                 && _session.Drawing.WireBranches.TryGetValue(hit.Substring(4), out List<List<DrawPoint>>? wire)
                 && WireStretch.FindPiece(wire, x, y, WireReach, out _wireBranch, out _wirePiece))
             {
@@ -364,6 +407,47 @@ namespace RetroSchematic.Render
                     return;
                 _session.PickInBox(Start.X, Start.Y, x, y);
                 Message = _session.Picked.Count + " picked.";
+                return;
+            }
+            bool dragged = Math.Abs(x - Start.X) >= MoveThreshold || Math.Abs(y - Start.Y) >= MoveThreshold;
+            if (g == EditGesture.MoveLabel)
+            {
+                if (dragged)
+                    DropLabel(x, y);
+                return;
+            }
+            if (g == EditGesture.MovePort)
+            {
+                if (dragged)
+                    DropPort(x, y);
+                else
+                    Message = "That is a port of an instance; drag it to move it along the box's edge, or open the instance to connect inside it.";
+                return;
+            }
+            if (g == EditGesture.MoveBlockFrame)
+            {
+                if (dragged && _session.Drawing.InstanceFrames.TryGetValue(_from, out PartFrame frame))
+                {
+                    string block = _from;
+                    Try(() =>
+                    {
+                        _session.MoveBlockOnPlane(block, frame.X + (x - Start.X), frame.Y + (y - Start.Y));
+                        Message = "Moved block " + block + " on the whole card.";
+                    });
+                }
+                return;
+            }
+            if (g == EditGesture.MovePlaneChip)
+            {
+                if (dragged)
+                {
+                    string chip = _from;
+                    Try(() =>
+                    {
+                        _session.MoveChipOnPlane(chip, x - Start.X, y - Start.Y);
+                        Message = "Moved " + chip.Substring(chip.IndexOf(':') + 1) + "; its block's own page shows the same place.";
+                    });
+                }
                 return;
             }
             if (g == EditGesture.MoveWire)

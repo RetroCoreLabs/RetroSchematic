@@ -214,14 +214,15 @@ namespace RetroSchematic.Tests
             SheetEditor ed = new(NetlistReader.ReadFile(Sheet3207), new ChipCatalog(Catalog)) { ReadOnly = false };
             LayoutOptions options = new() { Catalog = new ChipCatalog(Catalog) };
             SchematicDrawing packed = CardPlane.Build(ed.Root, SymbolStyle.NorskData, options, null);
-            Assert.That(packed.InstanceFrames["LO_FLOPPY"].X, Is.Not.EqualTo(600.0));
+            Assert.That(packed.InstanceFrames["LO_FLOPPY"].X, Is.Not.EqualTo(600 * SheetLayout.UnitsPerMm));
 
             // LO_FLOPPY at the top left, where DIFF_SCSI was packed
             ed.SetBlockOffset("LO_FLOPPY", 600, 300);
             Assert.That(ed.FindBlockOffset("LO_FLOPPY"), Is.Not.Null);
             SchematicDrawing placed = CardPlane.Build(ed.Root, SymbolStyle.NorskData, options, null);
-            Assert.That(placed.InstanceFrames["LO_FLOPPY"].X, Is.EqualTo(600));
-            Assert.That(placed.InstanceFrames["LO_FLOPPY"].Y, Is.EqualTo(300));
+            // the place is stored in mm; the plane is in drawing units (UnitsPerMm to the mm)
+            Assert.That(placed.InstanceFrames["LO_FLOPPY"].X, Is.EqualTo(600 * SheetLayout.UnitsPerMm));
+            Assert.That(placed.InstanceFrames["LO_FLOPPY"].Y, Is.EqualTo(300 * SheetLayout.UnitsPerMm));
             List<string> names = new(placed.InstanceFrames.Keys);
             for (int i = 0; i < names.Count; i++)
             {

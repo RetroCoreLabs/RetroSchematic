@@ -595,6 +595,18 @@ namespace RetroSchematic.Render
         public List<string> RerouteReasons { get; } = new();
 
         /// <summary>
+        /// Every drawn name label at a pin, by pin ("11D.3"): its signal, where it starts and the
+        /// box it takes, so a label can be picked and dragged.
+        /// </summary>
+        public Dictionary<string, LabelSpot> Labels { get; } = new(StringComparer.Ordinal);
+
+        /// <summary>
+        /// Why a label place set by hand (<c>layout.labels</c>) was not used, one line per label
+        /// ("11D.3: the place lies on chip 12D; the label is drawn at its pin").
+        /// </summary>
+        public List<string> LabelNotes { get; } = new();
+
+        /// <summary>
         /// Every drawn bus's path as laid (bend points in drawing units), by bus name.
         /// </summary>
         public Dictionary<string, List<DrawPoint>> BusPaths { get; } = new(StringComparer.Ordinal);

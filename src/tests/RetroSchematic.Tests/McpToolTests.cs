@@ -137,8 +137,9 @@ namespace RetroSchematic.Tests
             // set_display, convert_to_pages, set_page_info), structure (create_block,
             // set_block_port, remove_block_port, add_instance, remove_instance, connect_port,
             // move_instance, move_into_block), validate (check_sheet, missing_chips,
-            // check_readings, import_readings); set_block_offset (the whole-card plane) 97
-            Assert.That(tools, Is.EqualTo(97));
+            // check_readings, import_readings); set_block_offset (the whole-card plane) 97;
+            // place_port and set_label_place (hand moving, PLAN step 5) 99
+            Assert.That(tools, Is.EqualTo(99));
             Assert.That(typeof(SheetTools).GetCustomAttribute<McpServerToolTypeAttribute>(), Is.Not.Null);
         }
 

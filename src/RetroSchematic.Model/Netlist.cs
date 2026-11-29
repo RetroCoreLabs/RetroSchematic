@@ -531,6 +531,47 @@ namespace RetroSchematic.Model
         /// hand, or null for none. Top level only; drawing only (docs/FORMAT.md).
         /// </summary>
         public List<BlockOffset>? Blocks { get; set; }
+
+        /// <summary>
+        /// Name labels placed by hand, one entry per pin whose label was moved, or null for none.
+        /// Drawing only (docs/FORMAT.md, <c>layout.labels</c>).
+        /// </summary>
+        public List<LabelPlace>? Labels { get; set; }
+    }
+
+    /// <summary>
+    /// Where a signal's name label at one pin is drawn, as placed by hand: the point where the
+    /// label starts (the end of the short line from the pin), in whole mm from the top left. The
+    /// line from the pin runs level to the label's X, then upright to its Y. A label whose pin
+    /// end is that point is drawn in the usual place.
+    /// </summary>
+    public sealed class LabelPlace
+    {
+        /// <summary>
+        /// The signal's name.
+        /// </summary>
+        public string Net { get; set; } = "";
+
+        /// <summary>
+        /// The signal's active level, when two signals share the name; null matches the first
+        /// signal of that name.
+        /// </summary>
+        public ActiveLevel? Active { get; set; }
+
+        /// <summary>
+        /// The pin whose label this is, such as 11D.3 or P.12.
+        /// </summary>
+        public string Pin { get; set; } = "";
+
+        /// <summary>
+        /// Where the label starts, X, in whole mm.
+        /// </summary>
+        public double X { get; set; }
+
+        /// <summary>
+        /// Where the label starts, Y, in whole mm.
+        /// </summary>
+        public double Y { get; set; }
     }
 
     /// <summary>

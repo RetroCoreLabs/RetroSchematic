@@ -107,21 +107,23 @@ namespace RetroSchematic.Mcp
         /// <returns>
         /// What was done.
         /// </returns>
-        [McpServerTool(Name = "set_part_page"), Description("Put a part (chip or passive, by board position or name) or a connector box (P, F, P.A ...) on a page (edit mode; undoable). Signals stay as they are: a signal that now crosses pages is drawn with off-page markers. Several parts: separate them with commas or spaces.")]
+        [McpServerTool(Name = "set_part_page"), Description("Put a part (chip or passive, by board position or name) or a connector box (P, F, P.A ...) on a page (edit mode; undoable). Signals stay as they are: a signal that now crosses pages is drawn with off-page markers. A wire path fixed by hand on the old page that ends on a pin of the part is dropped (its other ends stay on the old page) and named in the answer; the signal is routed afresh. Several parts: separate them with commas or spaces.")]
         public string SetPartPage([Description("Part(s) or connector, e.g. 13D or \"13D, 13E\" or P")] string reference, [Description("The page's id")] string page)
             => Run(e =>
             {
                 string[] refs = reference.Split(new[] { ',', ' ' }, StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
                 if (refs.Length == 0)
                     throw new SheetEditException("Give a part or a connector.");
+                List<string> dropped = new();
                 for (int i = 0; i < refs.Length; i++)
                 {
                     if (ConnectorPins.IsConnector(refs[i]))
                         e.SetConnectorPage(refs[i], page);
                     else
-                        e.SetPartPage(refs[i], page);
+                        dropped.AddRange(e.SetPartPage(refs[i], page));
                 }
-                return "Put " + string.Join(", ", refs) + " on page " + page + ".";
+                return "Put " + string.Join(", ", refs) + " on page " + page + "."
+                    + (dropped.Count == 0 ? "" : " Fixed wire paths dropped (they ended on the old page): " + string.Join(", ", dropped) + ".");
             });
 
         /// <summary>
