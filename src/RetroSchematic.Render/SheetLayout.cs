@@ -246,7 +246,7 @@ namespace RetroSchematic.Render
             // right by its room (chips placed by hand stay where they are)
             LoadBusCatalogues(netlist, options);
             List<ConnectorPlan> connectors = MeasureConnectors(netlist, netByPin, options);
-            Place(netlist, plans, 0);
+            Place(netlist, plans, 0, style);
             double shift = 0;
             bool anyLeft = ChooseConnectorSides(connectors, plans, 0, options.NameStyle);
             if (anyLeft)
@@ -255,7 +255,7 @@ namespace RetroSchematic.Render
             // (mirrored), so its wires to the box do not loop round it (2A50's 75150 drivers)
             bool turned = FaceConnectors(plans, connectors, shift);
             if (anyLeft || turned)
-                Place(netlist, plans, shift);
+                Place(netlist, plans, shift, style);
             double right = 400, bottom = 200;
             for (int i = 0; i < plans.Length; i++)
             {
@@ -724,7 +724,15 @@ namespace RetroSchematic.Render
         /// <param name="left">
         /// Extra room left of the board grid, for connector boxes placed left of the chips.
         /// </param>
-        private static void Place(Netlist netlist, PartPlan[] plans, double left)
+        /// <param name="style">
+        /// The symbol style (the width of a gate drawn on its own).
+        /// </param>
+        /// <remarks>
+        /// A gate drawn on its own (<see cref="Gate.Place"/>) stays at its stored place, and no
+        /// chip lands on it (docs/BUGS.md B34): a chip of the board grid that would cover one is
+        /// moved down past everything placed, as a chip placed by hand is.
+        /// </remarks>
+        private static void Place(Netlist netlist, PartPlan[] plans, double left, SymbolStyle style)
         {
             int columns = 0, rows = 0;
             BoardPosition[] pos = new BoardPosition[plans.Length];
@@ -783,7 +791,10 @@ namespace RetroSchematic.Render
             for (int r = 0; r < rows; r++)
                 rowY[r + 1] = rowY[r] + rowHeight[r];
 
-            List<PartPlan> placed = new();
+            // the gates drawn on their own, each as a box that is there before any chip: the
+            // symbol, its pin lines on both sides, and its chip's label room on the right
+            List<PartPlan> placed = ApartBoxes(plans, left, style);
+            int gateBoxes = placed.Count;
             for (int i = 0; i < plans.Length; i++)
             {
                 if (byHand[i] || nearChip[i])
@@ -793,6 +804,21 @@ namespace RetroSchematic.Render
                 plans[i].X = Snap(colX[pos[i].FirstColumn] + plans[i].LeftReach);
                 plans[i].Y = Snap(rowY[pos[i].FirstRow] + 18);
                 placed.Add(plans[i]);
+            }
+            // a grid chip on a gate drawn on its own is taken off the grid and pushed down past
+            // everything placed (the grid's chips never cover each other, so only these move)
+            for (int i = gateBoxes; i < placed.Count; i++)
+            {
+                PartPlan chip = placed[i];
+                bool onGate = false;
+                for (int j = 0; j < gateBoxes && !onGate; j++)
+                    onGate = Covers(chip, placed[j]);
+                if (!onGate)
+                    continue;
+                placed.RemoveAt(i);
+                i--;
+                PushDown(chip, placed);
+                placed.Add(chip);
             }
             for (int i = 0; i < plans.Length; i++)
             {
@@ -804,21 +830,52 @@ namespace RetroSchematic.Render
                 plans[i].X = Math.Max(Snap(x + left), Snap(Margin + plans[i].LeftReach));
                 plans[i].Y = Math.Max(Snap(y), Snap(Margin + 42));
                 // pushed down past anything it would cover
-                for (bool moved = true; moved;)
-                {
-                    moved = false;
-                    for (int j = 0; j < placed.Count; j++)
-                    {
-                        if (Covers(plans[i], placed[j]))
-                        {
-                            plans[i].Y = Snap(placed[j].Y + placed[j].Height + PartGap + 18);
-                            moved = true;
-                        }
-                    }
-                }
+                PushDown(plans[i], placed);
                 placed.Add(plans[i]);
             }
             PlaceNearChips(netlist, plans, nearChip, placed, left);
+        }
+
+        // moves a chip down until it covers nothing in the list
+        private static void PushDown(PartPlan chip, List<PartPlan> placed)
+        {
+            for (bool moved = true; moved;)
+            {
+                moved = false;
+                for (int j = 0; j < placed.Count; j++)
+                {
+                    if (Covers(chip, placed[j]))
+                    {
+                        chip.Y = Snap(placed[j].Y + placed[j].Height + PartGap + 18);
+                        moved = true;
+                    }
+                }
+            }
+        }
+
+        // one box per gate drawn on its own, at its stored place moved right by the room on the
+        // left (where step 3 draws it); the boxes are only for the covering test
+        private static List<PartPlan> ApartBoxes(PartPlan[] plans, double left, SymbolStyle style)
+        {
+            List<PartPlan> boxes = new();
+            for (int i = 0; i < plans.Length; i++)
+            {
+                for (int k = 0; k < plans[i].Apart.Count; k++)
+                {
+                    Gate g = plans[i].Apart[k];
+                    boxes.Add(new PartPlan
+                    {
+                        Part = plans[i].Part,
+                        X = FromMm(g.Place!.X) + left,
+                        Y = FromMm(g.Place.Y),
+                        Width = SymbolWidth(g, style),
+                        Height = GateHeight(g),
+                        LeftReach = PinOut,
+                        RightReach = PinOut + plans[i].RightReach,
+                    });
+                }
+            }
+            return boxes;
         }
 
         /// <summary>

@@ -34,6 +34,10 @@ namespace RetroSchematic.Render
         /// Read-only, no such part, the new name is taken, or it is not a usable name.
         /// </exception>
         public void RenamePart(string reference, string newReference)
+            => Carried(e => e.RenamePartHere(reference, newReference));
+
+        // the edit itself, made on the layout shown (Carried makes it in the other layouts)
+        private void RenamePartHere(string reference, string newReference)
         {
             CheckWritable();
             string to = newReference.Trim();
@@ -74,8 +78,8 @@ namespace RetroSchematic.Render
                 }
             }
             RenameLabelPins(reference, to);
-            // the part's place in every other named layout follows the new name
-            SheetLayouts.RenamePart(Root, CurrentBlock()?.Name, reference, to);
+            // the part's places in every other named layout follow the new name: Carried makes
+            // this same rename there
             // the symbol boxes and the board boxes belong to the top level's parts
             if (_path.Count == 0)
             {
@@ -231,6 +235,10 @@ namespace RetroSchematic.Render
         /// Read-only, or no such gate.
         /// </exception>
         public void RemoveGate(string id)
+            => Carried(e => e.RemoveGateHere(id));
+
+        // the edit itself, made on the layout shown (Carried makes it in the other layouts)
+        private void RemoveGateHere(string id)
         {
             CheckWritable();
             int at = -1;
@@ -308,6 +316,19 @@ namespace RetroSchematic.Render
         /// Read-only, no such signal, or the new name and level are taken.
         /// </exception>
         public string SetNet(string key, string? newName, ActiveLevel? active, string? printed, string? note, string? pullUp)
+        {
+            string result = "";
+            Carried(e =>
+            {
+                string r = e.SetNetHere(key, newName, active, printed, note, pullUp);
+                if (e == this)
+                    result = r;
+            });
+            return result;
+        }
+
+        // the edit itself, made on the layout shown (Carried makes it in the other layouts)
+        private string SetNetHere(string key, string? newName, ActiveLevel? active, string? printed, string? note, string? pullUp)
         {
             CheckWritable();
             Net n = FindNetByKey(key) ?? FindNet(key) ?? throw new SheetEditException("There is no signal " + key + " on this level.");

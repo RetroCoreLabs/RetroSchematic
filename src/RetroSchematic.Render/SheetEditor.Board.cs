@@ -70,6 +70,10 @@ namespace RetroSchematic.Render
         /// The connector, such as P.C.
         /// </param>
         public void RemoveConnector(string reference)
+            => Carried(e => e.RemoveConnectorHere(reference));
+
+        // the edit itself, made on the layout shown (Carried makes it in the other layouts)
+        private void RemoveConnectorHere(string reference)
         {
             CheckWritable();
             if (IndexOfConnector(reference) < 0)

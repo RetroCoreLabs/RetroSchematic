@@ -323,41 +323,74 @@ namespace RetroSchematic.Model
         }
 
         /// <summary>
-        /// Carries a part's new name into every stored layout: its place and its gates' places.
+        /// Puts back into a layout made again after an edit (docs/BUGS.md B35) the places of the
+        /// layout before that named nothing in the sheet even then: a place that was kept and not
+        /// used stays kept. A place the new layout holds for the same name wins.
         /// </summary>
-        /// <param name="root">
-        /// The whole sheet.
+        /// <param name="was">
+        /// The whole sheet before the edit.
         /// </param>
-        /// <param name="block">
-        /// The block the part is in, or null for the top level.
+        /// <param name="old">
+        /// The layout before the edit.
         /// </param>
-        /// <param name="reference">
-        /// The old name.
+        /// <param name="fresh">
+        /// The layout after the edit; the unused places are added to it.
         /// </param>
-        /// <param name="newReference">
-        /// The new name.
-        /// </param>
-        public static void RenamePart(Netlist root, string? block, string reference, string newReference)
+        public static void KeepUnused(Netlist was, NamedLayout old, NamedLayout fresh)
         {
-            for (int i = 0; root.Layouts != null && i < root.Layouts.Count; i++)
+            fresh.Parts = KeepParts(was.Parts, old.Parts, fresh.Parts);
+            fresh.Gates = KeepGates(was.Gates, old.Gates, fresh.Gates);
+            fresh.Instances = KeepInstances(was.Instances, old.Instances, fresh.Instances);
+            for (int k = 0; old.Ports != null && k < old.Ports.Count; k++)
             {
-                NamedLayout l = root.Layouts[i];
-                if (block == null)
+                PortPlace place = old.Ports[k];
+                BlockDefinition? b = FindBlock(was, place.Block);
+                bool found = false;
+                for (int q = 0; b != null && q < b.Ports.Count && !found; q++)
+                    found = b.Ports[q].Name == place.Port;
+                for (int q = 0; fresh.Ports != null && q < fresh.Ports.Count && !found; q++)
+                    found = fresh.Ports[q].Block == place.Block && fresh.Ports[q].Port == place.Port;
+                if (found)
+                    continue;
+                fresh.Ports ??= new List<PortPlace>();
+                fresh.Ports.Add(place);
+            }
+            for (int k = 0; old.Blocks != null && k < old.Blocks.Count; k++)
+            {
+                BlockLayout inside = old.Blocks[k];
+                BlockLayout? now = null;
+                for (int q = 0; fresh.Blocks != null && q < fresh.Blocks.Count && now == null; q++)
                 {
-                    RenameIn(l.Parts, l.Gates, reference, newReference);
+                    if (fresh.Blocks[q].Block == inside.Block)
+                        now = fresh.Blocks[q];
+                }
+                BlockDefinition? b = FindBlock(was, inside.Block);
+                if (b == null)
+                {
+                    // the whole entry named a block not in the sheet
+                    if (now == null)
+                    {
+                        fresh.Blocks ??= new List<BlockLayout>();
+                        fresh.Blocks.Add(inside);
+                    }
                     continue;
                 }
-                for (int b = 0; l.Blocks != null && b < l.Blocks.Count; b++)
+                BlockLayout target = now ?? new BlockLayout { Block = inside.Block };
+                target.Parts = KeepParts(b.Parts, inside.Parts, target.Parts);
+                target.Gates = KeepGates(b.Gates, inside.Gates, target.Gates);
+                target.Instances = KeepInstances(b.Instances, inside.Instances, target.Instances);
+                if (now == null && (target.Parts != null || target.Gates != null || target.Instances != null))
                 {
-                    if (l.Blocks[b].Block == block)
-                        RenameIn(l.Blocks[b].Parts, l.Blocks[b].Gates, reference, newReference);
+                    fresh.Blocks ??= new List<BlockLayout>();
+                    fresh.Blocks.Add(target);
                 }
             }
         }
 
         /// <summary>
         /// The stored places that name something no longer in the sheet (a part, gate, instance,
-        /// connector entry, block or port), one line each. They are kept in the file and not used.
+        /// connector entry, block or port; a signal or pin named by a wire path, a label place
+        /// or a bus member; a block frame), one line each. They are kept in the file and not used.
         /// </summary>
         /// <param name="root">
         /// The whole sheet.
@@ -373,6 +406,12 @@ namespace RetroSchematic.Model
                 NamedLayout l = root.Layouts[i];
                 string where = "layout \"" + l.Name + "\"";
                 StaleLevel(lines, where, root.Parts, root.Gates, root.Instances, l.Parts, l.Gates, l.Instances);
+                StaleDrawing(lines, where, root.Nets, l.Layout);
+                for (int k = 0; l.Layout?.Blocks != null && k < l.Layout.Blocks.Count; k++)
+                {
+                    if (FindBlock(root, l.Layout.Blocks[k].Block) == null)
+                        lines.Add(where + " places the frame of block " + l.Layout.Blocks[k].Block + ", which is not in the sheet");
+                }
                 for (int p = 0; l.Ports != null && p < l.Ports.Count; p++)
                 {
                     BlockDefinition? b = FindBlock(root, l.Ports[p].Block);
@@ -392,6 +431,7 @@ namespace RetroSchematic.Model
                         continue;
                     }
                     StaleLevel(lines, where + ", block " + b.Name, b.Parts, b.Gates, b.Instances, inside.Parts, inside.Gates, inside.Instances);
+                    StaleDrawing(lines, where + ", block " + b.Name, b.Nets, inside.Layout);
                 }
             }
             return lines;
@@ -584,19 +624,110 @@ namespace RetroSchematic.Model
             }
         }
 
-        private static void RenameIn(List<PartPlace>? parts, List<GatePlace>? gates, string reference, string to)
+        // a stored layout section's wire paths, label places and bus members that name a signal
+        // or a pin not on the level (a level given: that signal; none: any signal of the name)
+        private static void StaleDrawing(List<string> lines, string where, List<Net> nets, SheetLayoutSection? layout)
         {
-            for (int k = 0; parts != null && k < parts.Count; k++)
+            if (layout == null)
+                return;
+            HashSet<string> pins = new(StringComparer.Ordinal);
+            for (int i = 0; i < nets.Count; i++)
             {
-                if (parts[k].Ref == reference)
-                    parts[k].Ref = to;
+                for (int j = 0; j < nets[i].Pins.Count; j++)
+                    pins.Add(nets[i].Pins[j].At);
             }
-            string prefix = reference + "/";
-            for (int k = 0; gates != null && k < gates.Count; k++)
+            for (int k = 0; k < layout.Wires.Count; k++)
             {
-                if (gates[k].Id.StartsWith(prefix, StringComparison.Ordinal))
-                    gates[k].Id = to + gates[k].Id.Substring(reference.Length);
+                WirePath w = layout.Wires[k];
+                if (!HasNet(nets, w.Net, w.Active))
+                    lines.Add(where + " has a wire path for signal " + Signal(w.Net, w.Active) + ", which is not in the sheet");
+                for (int j = 0; w.Join != null && j < w.Join.Count; j++)
+                {
+                    if (!pins.Contains(w.Join[j]))
+                        lines.Add(where + " has a wire path for signal " + Signal(w.Net, w.Active) + " that joins pin " + w.Join[j] + ", which is on no signal");
+                }
             }
+            for (int k = 0; layout.Labels != null && k < layout.Labels.Count; k++)
+            {
+                LabelPlace label = layout.Labels[k];
+                if (!HasNet(nets, label.Net, label.Active))
+                    lines.Add(where + " places a label of signal " + Signal(label.Net, label.Active) + ", which is not in the sheet");
+                else if (!pins.Contains(label.Pin))
+                    lines.Add(where + " places a label at pin " + label.Pin + ", which is on no signal");
+            }
+            for (int k = 0; layout.Buses != null && k < layout.Buses.Count; k++)
+            {
+                BusLine bus = layout.Buses[k];
+                for (int m = 0; m < bus.Members.Count; m++)
+                {
+                    if (!HasNet(nets, bus.Members[m].Net, bus.Members[m].Active))
+                        lines.Add(where + " has bus " + bus.Name + " carry signal " + Signal(bus.Members[m].Net, bus.Members[m].Active) + ", which is not in the sheet");
+                }
+            }
+        }
+
+        private static bool HasNet(List<Net> nets, string name, ActiveLevel? active)
+        {
+            for (int i = 0; i < nets.Count; i++)
+            {
+                if (nets[i].Name == name && (active == null || nets[i].Active == active))
+                    return true;
+            }
+            return false;
+        }
+
+        private static string Signal(string name, ActiveLevel? active)
+            => active == null ? name : name + " (level " + active.Value.ToString() + ")";
+
+        private static List<PartPlace>? KeepParts(List<Part> parts, List<PartPlace>? old, List<PartPlace>? fresh)
+        {
+            for (int k = 0; old != null && k < old.Count; k++)
+            {
+                bool found = false;
+                for (int i = 0; i < parts.Count && !found; i++)
+                    found = parts[i].Ref == old[k].Ref;
+                for (int i = 0; fresh != null && i < fresh.Count && !found; i++)
+                    found = fresh[i].Ref == old[k].Ref;
+                if (found)
+                    continue;
+                fresh ??= new List<PartPlace>();
+                fresh.Add(old[k]);
+            }
+            return fresh;
+        }
+
+        private static List<GatePlace>? KeepGates(List<Gate> gates, List<GatePlace>? old, List<GatePlace>? fresh)
+        {
+            for (int k = 0; old != null && k < old.Count; k++)
+            {
+                bool found = false;
+                for (int i = 0; i < gates.Count && !found; i++)
+                    found = gates[i].Id == old[k].Id;
+                for (int i = 0; fresh != null && i < fresh.Count && !found; i++)
+                    found = fresh[i].Id == old[k].Id;
+                if (found)
+                    continue;
+                fresh ??= new List<GatePlace>();
+                fresh.Add(old[k]);
+            }
+            return fresh;
+        }
+
+        private static List<InstancePlace>? KeepInstances(List<BlockInstance>? instances, List<InstancePlace>? old, List<InstancePlace>? fresh)
+        {
+            for (int k = 0; old != null && k < old.Count; k++)
+            {
+                bool found = false;
+                for (int i = 0; instances != null && i < instances.Count && !found; i++)
+                    found = instances[i].Name == old[k].Name;
+                for (int i = 0; fresh != null && i < fresh.Count && !found; i++)
+                    found = fresh[i].Name == old[k].Name;
+                if (found)
+                    continue;
+                fresh ??= new List<InstancePlace>();
+                fresh.Add(old[k]);
+            }
+            return fresh;
         }
 
         private static void StaleLevel(List<string> lines, string where, List<Part> parts, List<Gate> gates, List<BlockInstance>? instances,

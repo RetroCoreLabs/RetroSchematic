@@ -553,6 +553,10 @@ namespace RetroSchematic.Render
         /// The pin, such as 11D.3.
         /// </param>
         public void Disconnect(string pin)
+            => Carried(e => e.DisconnectHere(pin));
+
+        // the edit itself, made on the layout shown (Carried makes it in the other layouts)
+        private void DisconnectHere(string pin)
         {
             CheckWritable();
             Net net = NetOf(pin) ?? throw new SheetEditException($"Pin {pin} is not on any signal.");
@@ -580,6 +584,10 @@ namespace RetroSchematic.Render
         /// The signal's name.
         /// </param>
         public void DeleteNet(string name)
+            => Carried(e => e.DeleteNetHere(name));
+
+        // the edit itself, made on the layout shown (Carried makes it in the other layouts)
+        private void DeleteNetHere(string name)
         {
             CheckWritable();
             Net net = FindNetByKey(name) ?? throw new SheetEditException($"There is no signal {name}.");
@@ -779,6 +787,10 @@ namespace RetroSchematic.Render
         /// The part, such as 13D.
         /// </param>
         public void DeletePart(string reference)
+            => Carried(e => e.DeletePartHere(reference));
+
+        // the edit itself, made on the layout shown (Carried makes it in the other layouts)
+        private void DeletePartHere(string reference)
         {
             CheckWritable();
             Part part = FindPart(reference) ?? throw new SheetEditException($"There is no part {reference} on the sheet.");

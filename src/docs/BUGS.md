@@ -867,36 +867,55 @@ stored path. When no branch joins only outside pins (the first branch crossed th
 outside part is still routed again, and the note says so. An inside part whose branches meet
 only through the outside part is dropped, with its own note.
 
-## B34 - A gate on its own is not counted when chips and connector boxes are placed (opened 2026-11-29)
+## B34 - A gate on its own was not counted when chips and connector boxes were placed (fixed 2026-11-29)
 
-**What happens.** A gate moved away from its chip (`gates[].place`) is drawn at its stored place
-after the chips and connector boxes are placed. The placing step does not know it is there: a
-chip laid out by the board grid (no `position` of its own) can land on top of it, and a
-connector box is lined up only with the pins inside chip frames, not with the gate's pins. The
-wires route round it, since its symbol is drawn before routing.
+**What happened.** A gate moved away from its chip (`gates[].place`) was drawn at its stored
+place after the chips and connector boxes were placed, and the placing step did not know it
+was there: a chip laid out by the board grid could land on top of it, a chip placed by hand
+was not pushed past it, and a connector box was lined up only with the pins inside chip
+frames.
 
-**What a fix needs.** The gate's box taken into the "pushed down past anything it would cover"
-check in `SheetLayout.Place` and its pins into the connector lining up
-(`SheetLayout.Connectors`). Not done.
+**Fix.** `SheetLayout.Place` starts from one box per gate on its own (the symbol, its pin lines
+and its chip's label room). A chip of the board grid that covers one is taken off the grid and
+pushed down past everything placed; a chip placed by hand and a passive part are pushed past
+them as past any chip. `SheetLayout.Connectors` counts the gate's pins where it stands, both for
+the side a box goes on and for its height. Tests: `GateApartPlacingTests` (each fails with the
+change switched off: chip 3A drawn over gate 1A/2, and box P at 396 instead of 636).
 
-## B35 - Named layouts: changes to the connections are not carried into the other layouts (opened 2026-11-29)
+**Still open.** An instance box (`SheetLayout.PlaceInstances`) is pushed down past chips only,
+not past a gate on its own, so it can still land on one.
 
-**What happens.** A sheet can hold several named layouts (docs/FORMAT.md, "Several layouts");
-edits go to the layout shown. Renaming a part is carried into every layout. Nothing else is:
+## B35 - Named layouts: edits of the connections were not carried into the other layouts (fixed 2026-11-29)
 
-- renaming a signal, an instance, a block, a port or a connector leaves the other layouts'
-  places under the old name;
-- making a block, moving parts into a block, or dissolving an instance moves parts between
-  levels, but in the other layouts their places stay on the old level;
-- deleting a part, gate, instance or block leaves its places in the other layouts.
+**What happened.** A sheet can hold several named layouts (docs/FORMAT.md, "Several layouts");
+edits go to the layout shown. Only renaming a part was carried into the other layouts, and only
+its chip and gate places (not its label places). Renaming a signal, making a block, moving parts
+into a block, dissolving an instance and deleting a part, gate, instance or block left the other
+layouts' places under old names or on the old level. The sheet check did not list wire paths,
+labels or buses of another layout that named a signal or pin no longer there.
 
-Such a place is kept and not used (the thing is then drawn automatically in that layout).
-Chip, gate, instance, block and port places are listed by the sheet check
-(`SheetLayouts.Stale`, `check_sheet`). Wire paths, labels and buses of another layout that name
-a signal or pin no longer there are not listed (the reader keeps such entries in the shown
-layout too, see `layout.labels`).
+**Fix.** These edits now run through `SheetEditor.Carried` (`SheetEditor.Carry.cs`): the edit is
+made on the layout shown, then made again, by the same code, on a copy of the sheet as it was
+before with each other layout shown, and the places that copy is left with are stored under that
+layout's name. Every change to places that the edit makes in the shown layout (wire paths split
+at a block edge, labels, buses, gate places moved into a block) so happens in each layout from
+that layout's own places. The connections the copy ends with must be the same as the sheet's,
+and the edit must not be refused there; otherwise nothing is changed and the edit is refused
+with the layout's name. A place that already named nothing before the edit is kept
+(`SheetLayouts.KeepUnused`). Carried: rename part, set or rename a signal, remove a gate, delete
+a part, delete a signal, disconnect a pin, make a block, dissolve an instance, move parts into an
+instance, remove an instance, remove a block port, remove a connector entry. `SheetLayouts.Stale`
+now also lists, per layout and per block, wire paths, label places and bus members whose signal
+is not on that level, a wire path's join pin or a label's pin that is on no signal, and a block
+frame place for a block not in the sheet. Tests: `LayoutCarryTests` (six of seven fail with the
+carrying switched off; the seventh, the check, fails on the old `Stale`, which listed none).
 
-**What a fix needs.** Each of those edits doing to every stored layout what it does to the
-shown one (as `SheetLayouts.RenamePart` does for a part), and the stale list covering wire
-paths, labels and buses. A part's page (`parts[].page`) is the same in every layout on purpose:
-it says which original page the part was read from.
+**Still open.**
+- There is no edit that renames an instance, a block, a port or a connector (a port is named
+  only when its block is made), so there is nothing of these to carry. A rename edit added later
+  must go through `Carried` like the others.
+- The sheet check does not list wire paths, labels or buses of the layout SHOWN that name a
+  signal or pin no longer there; only the other layouts' are listed.
+
+A part's page (`parts[].page`) is the same in every layout on purpose: it says which original
+page the part was read from.

@@ -226,6 +226,19 @@ namespace RetroSchematic.Render
         /// </returns>
         public string MakeBlock(string blockName, string? instanceName, List<string> members, List<PlannedPort>? ports)
         {
+            string result = "";
+            Carried(e =>
+            {
+                string r = e.MakeBlockHere(blockName, instanceName, members, ports);
+                if (e == this)
+                    result = r;
+            });
+            return result;
+        }
+
+        // the edit itself, made on the layout shown (Carried makes it in the other layouts)
+        private string MakeBlockHere(string blockName, string? instanceName, List<string> members, List<PlannedPort>? ports)
+        {
             CheckWritable();
             if (blockName.Trim().Length == 0)
                 throw new SheetEditException("A block needs a name.");
@@ -372,6 +385,10 @@ namespace RetroSchematic.Render
         /// The instance name.
         /// </param>
         public void DissolveInstance(string instance)
+            => Carried(e => e.DissolveInstanceHere(instance));
+
+        // the edit itself, made on the layout shown (Carried makes it in the other layouts)
+        private void DissolveInstanceHere(string instance)
         {
             CheckWritable();
             BlockInstance inst = Hierarchy.FindInstance(Netlist.Instances, instance)
@@ -521,6 +538,10 @@ namespace RetroSchematic.Render
         /// The instance that takes them in.
         /// </param>
         public void MoveIntoInstance(List<string> members, string instance)
+            => Carried(e => e.MoveIntoInstanceHere(members, instance));
+
+        // the edit itself, made on the layout shown (Carried makes it in the other layouts)
+        private void MoveIntoInstanceHere(List<string> members, string instance)
         {
             CheckWritable();
             BlockInstance inst = Hierarchy.FindInstance(Netlist.Instances, instance)

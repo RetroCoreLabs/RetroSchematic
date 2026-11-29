@@ -162,7 +162,10 @@ reasoning - about 6-8 workers.
 - The driving output and the line type (normal, open-collector shared, three-state bus) are marked.
 - Layout: chip positions, gates on their own, fixed wire paths and label places are saved
   (`parts[].position`, `gates[].place`, `layout.wires`, `layout.labels`), in one or several named
-  layouts (what the other layouts do not follow yet: docs/BUGS.md B35). Still missing:
+  layouts; edits of the connections are made in every layout (docs/BUGS.md B35). Still missing:
+  - an instance box placed automatically can land on a gate drawn on its own (docs/BUGS.md B34);
+  - the sheet check does not list the shown layout's wire paths, labels and buses that name a
+    signal or pin no longer there (docs/BUGS.md B35);
   - keeping the layout as on the scan. The scan can be shown behind the drawing (View menu), but
     the sheet stores no corners or scale for its pages, so it is only fitted to the drawing's
     frame and does not line up with the chips.

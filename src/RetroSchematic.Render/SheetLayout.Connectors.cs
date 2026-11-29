@@ -160,6 +160,13 @@ namespace RetroSchematic.Render
                 maxX = Math.Max(maxX, plans[i].X + plans[i].Width);
                 for (int j = 0; j < plans[i].Pins.Count; j++)
                     pinX[plans[i].Pins[j].At] = plans[i].X + plans[i].Pins[j].X;
+                // a gate drawn on its own: its pins are where it stands (docs/BUGS.md B34)
+                for (int k = 0; k < plans[i].Apart.Count; k++)
+                {
+                    List<PinPlan> pins = plans[i].ApartPins[k];
+                    for (int j = 0; j < pins.Count; j++)
+                        pinX[pins[j].At] = FromMm(plans[i].Apart[k].Place!.X) + shift + pins[j].X;
+                }
             }
             double middle = plans.Length == 0 ? 0 : (minX + maxX) / 2;
             bool anyLeft = false;
@@ -401,6 +408,13 @@ namespace RetroSchematic.Render
             {
                 for (int j = 0; j < plans[i].Pins.Count; j++)
                     pinY[plans[i].Pins[j].At] = plans[i].Y + plans[i].Pins[j].Y;
+                // a gate drawn on its own: its pins are where it stands (docs/BUGS.md B34)
+                for (int k = 0; k < plans[i].Apart.Count; k++)
+                {
+                    List<PinPlan> pins = plans[i].ApartPins[k];
+                    for (int j = 0; j < pins.Count; j++)
+                        pinY[pins[j].At] = FromMm(plans[i].Apart[k].Place!.Y) + pins[j].Y;
+                }
             }
             double top = Margin + 42;
             List<ConnectorPlan> auto = new();

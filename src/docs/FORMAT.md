@@ -309,7 +309,9 @@ shown name, and it holds no place; no list of a layout names the same thing twic
 stored layout, put into a copy of the sheet, passes every check the sheet's own fields pass
 (such as "a chip keeps at least one gate in its frame"). A place that names a part, gate,
 instance, block or port no longer in the sheet is kept and not used; the sheet check
-(`check_sheet`) lists it as a problem. Renaming a part carries its places into every layout.
+(`check_sheet`) lists it as a problem, as it does a wire path, label place or bus member of a
+stored layout that names a signal or pin no longer there. An edit of the connections (a rename,
+a new block, a dissolve, a delete) is made in every layout, each from its own places.
 
 ## Passive parts
 

@@ -115,6 +115,10 @@ namespace RetroSchematic.Render
         /// Read-only, or no such block or port.
         /// </exception>
         public void RemoveBlockPort(string block, string port)
+            => Carried(e => e.RemoveBlockPortHere(block, port));
+
+        // the edit itself, made on the layout shown (Carried makes it in the other layouts)
+        private void RemoveBlockPortHere(string block, string port)
         {
             CheckWritable();
             BlockDefinition b = Hierarchy.FindBlock(Root, block) ?? throw new SheetEditException("There is no block " + block + ".");
@@ -185,6 +189,10 @@ namespace RetroSchematic.Render
         /// Read-only, or no such instance on this level.
         /// </exception>
         public void RemoveInstance(string name)
+            => Carried(e => e.RemoveInstanceHere(name));
+
+        // the edit itself, made on the layout shown (Carried makes it in the other layouts)
+        private void RemoveInstanceHere(string name)
         {
             CheckWritable();
             if (Hierarchy.FindInstance(Netlist.Instances, name) == null)
