@@ -2,7 +2,7 @@
   "catalogFormat": "nd-chip",
   "catalogFormatVersion": 1,
   "id": "74LS642_1",
-  "family": "74",
+  "family": "74LS",
   "title": "Octal bus transceiver, inverting, open-collector outputs, 48 mA version (-1)",
   "package": "DIP-20",
   "sources": [

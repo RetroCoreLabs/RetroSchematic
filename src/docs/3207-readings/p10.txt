@@ -96,7 +96,7 @@ net DDEN~: 31G.16 FD1797.37
 net SVCOU: 31G.19 34D.12
 # second register (FMOD2~)
 net FMOD2~: 32G.11 31F.11
-net EN5CLK: 32G.2 16H.1 23H.4
+net EN5CLK: 32G.2 16H.1 23H.5
 net MOTORON: 32G.5 34A.13
 net T6X: 32G.6
 net PAM0: 32G.9
@@ -191,7 +191,7 @@ net HLT: FD1797.23 28F.4
 # floppy clock: 2 MHz or 1 MHz picked by EN5CLK
 net 2MHZ~: 23H.2
 net 16H_2: 16H.2 23H.3
-net 1MHZ~: 23H.5
+net 1MHZ~: 23H.4
 
 # register address decode (FLOEN~)
 net BA02: 27F.2

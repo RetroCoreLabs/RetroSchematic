@@ -10,7 +10,7 @@
       "document": "TI SN54125/SN54126/SN54LS125A/SN54LS126A/SN74125/SN74126/SN74LS125A/SN74LS126A datasheet SDLS044A (December 1983, revised March 2002)",
       "url": "https://www.ti.com/lit/ds/symlink/sn74ls125a.pdf",
       "pages": "1, 2, 5, 6",
-      "familyUsed": "SN74LS125A"
+      "familyUsed": "SN74125"
     }
   ],
   "pins": [
@@ -162,11 +162,11 @@
   ],
   "state": null,
   "electrical": {
-    "outputLowMaxCurrentMa": 24,
-    "outputHighMaxCurrentMa": -2.6,
+    "outputLowMaxCurrentMa": 16,
+    "outputHighMaxCurrentMa": -5.2,
     "outputMaxVoltageV": null,
     "inputSchmitt": false,
-    "notes": "SN74LS125A figures (page 6); off-state current +/-20 uA. SN74125: IOL 16 mA, IOH -5.2 mA (page 5)."
+    "notes": "SN74125 figures (page 5): IOL 16 mA, IOH -5.2 mA; off-state output current 40 uA at VO 2.4 V, -40 uA at VO 0.4 V."
   },
   "timing": [
     {
@@ -174,61 +174,61 @@
       "to": "*Y",
       "edge": "PLH",
       "minNs": null,
-      "typNs": 9,
-      "maxNs": 15,
-      "conditions": "VCC 5 V, TA 25 C, RL 667 ohm, CL 45 pF"
+      "typNs": 8,
+      "maxNs": 13,
+      "conditions": "VCC 5 V, TA 25 C, RL 400 ohm, CL 50 pF"
     },
     {
       "from": "*A",
       "to": "*Y",
       "edge": "PHL",
       "minNs": null,
-      "typNs": 7,
+      "typNs": 12,
       "maxNs": 18,
-      "conditions": "VCC 5 V, TA 25 C, RL 667 ohm, CL 45 pF"
+      "conditions": "VCC 5 V, TA 25 C, RL 400 ohm, CL 50 pF"
     },
     {
       "from": "/*G",
       "to": "*Y",
       "edge": "PZH",
       "minNs": null,
-      "typNs": 12,
-      "maxNs": 20,
-      "conditions": "VCC 5 V, TA 25 C, RL 667 ohm, CL 45 pF"
+      "typNs": 11,
+      "maxNs": 17,
+      "conditions": "VCC 5 V, TA 25 C, RL 400 ohm, CL 50 pF"
     },
     {
       "from": "/*G",
       "to": "*Y",
       "edge": "PZL",
       "minNs": null,
-      "typNs": 15,
+      "typNs": 16,
       "maxNs": 25,
-      "conditions": "VCC 5 V, TA 25 C, RL 667 ohm, CL 45 pF"
+      "conditions": "VCC 5 V, TA 25 C, RL 400 ohm, CL 50 pF"
     },
     {
       "from": "/*G",
       "to": "*Y",
       "edge": "PHZ",
       "minNs": null,
-      "typNs": null,
-      "maxNs": 20,
-      "conditions": "VCC 5 V, TA 25 C, RL 667 ohm, CL 5 pF"
+      "typNs": 5,
+      "maxNs": 8,
+      "conditions": "VCC 5 V, TA 25 C, RL 400 ohm, CL 5 pF"
     },
     {
       "from": "/*G",
       "to": "*Y",
       "edge": "PLZ",
       "minNs": null,
-      "typNs": null,
-      "maxNs": 20,
-      "conditions": "VCC 5 V, TA 25 C, RL 667 ohm, CL 5 pF"
+      "typNs": 7,
+      "maxNs": 12,
+      "conditions": "VCC 5 V, TA 25 C, RL 400 ohm, CL 5 pF"
     }
   ],
   "timingLimits": [],
   "unknown": [
     "The switching table does not name the input pins for each figure; A for tPLH/tPHL and G for the enable/disable times are taken from what those times mean."
   ],
-  "notes": "Timing is the SN74LS125A table (page 6). SN74125 (page 5, RL 400 ohm, CL 50 pF): tPLH 8/13, tPHL 12/18, tPZH 11/17, tPZL 16/25, tPHZ 5/8 (CL 5 pF), tPLZ 7/12 ns typ/max. Plain file: the lookup uses it for 74LS125 too. The datasheet's 'LS125A is the A version; the card drawing says 74LS125.",
+  "notes": "Timing is the SN74125 table (SDLS044A page 5, RL 400 ohm): tPLH 8/13, tPHL 12/18, tPZH 11/17, tPZL 16/25 ns typ/max at CL 50 pF; tPHZ 5/8, tPLZ 7/12 at CL 5 pF. The SN74LS125A figures (page 6) are not used here; the LS125 has its own file, 74LS125.json. The page marks the SN74125 obsolete.",
   "behaviour": {
     "kind": "logic",
     "source": "pages 1, 2 - TI SN54125/SN54126/SN54LS125A/SN54LS126A/SN74125/SN74126/SN74LS125A/SN74LS126A datasheet SDLS044A (December 1983, revised March 2002)",

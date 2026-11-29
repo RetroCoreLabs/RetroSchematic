@@ -200,91 +200,18 @@
   ],
   "state": null,
   "electrical": {
-    "outputLowMaxCurrentMa": 8,
-    "outputHighMaxCurrentMa": -0.4,
+    "outputLowMaxCurrentMa": null,
+    "outputHighMaxCurrentMa": null,
     "outputMaxVoltageV": null,
     "inputSchmitt": false,
-    "notes": "SN74LS138 figures (page 4). SN74S138A: IOL 20 mA, IOH -1 mA (page 5)."
+    "notes": "No figures: TI makes no plain SN74138 (see notes)."
   },
-  "timing": [
-    {
-      "from": "A, B, C",
-      "to": "any",
-      "edge": "PLH",
-      "minNs": null,
-      "typNs": 11,
-      "maxNs": 20,
-      "conditions": "VCC 5 V, TA 25 C, RL 2 kohm, CL 15 pF; 2 levels of delay"
-    },
-    {
-      "from": "A, B, C",
-      "to": "any",
-      "edge": "PHL",
-      "minNs": null,
-      "typNs": 18,
-      "maxNs": 41,
-      "conditions": "VCC 5 V, TA 25 C, RL 2 kohm, CL 15 pF; 2 levels of delay"
-    },
-    {
-      "from": "A, B, C",
-      "to": "any",
-      "edge": "PLH",
-      "minNs": null,
-      "typNs": 21,
-      "maxNs": 27,
-      "conditions": "VCC 5 V, TA 25 C, RL 2 kohm, CL 15 pF; 3 levels of delay"
-    },
-    {
-      "from": "A, B, C",
-      "to": "any",
-      "edge": "PHL",
-      "minNs": null,
-      "typNs": 20,
-      "maxNs": 39,
-      "conditions": "VCC 5 V, TA 25 C, RL 2 kohm, CL 15 pF; 3 levels of delay"
-    },
-    {
-      "from": "G1, /G2A, /G2B",
-      "to": "any",
-      "edge": "PLH",
-      "minNs": null,
-      "typNs": 12,
-      "maxNs": 18,
-      "conditions": "VCC 5 V, TA 25 C, RL 2 kohm, CL 15 pF; 2 levels of delay"
-    },
-    {
-      "from": "G1, /G2A, /G2B",
-      "to": "any",
-      "edge": "PHL",
-      "minNs": null,
-      "typNs": 20,
-      "maxNs": 32,
-      "conditions": "VCC 5 V, TA 25 C, RL 2 kohm, CL 15 pF; 2 levels of delay"
-    },
-    {
-      "from": "G1, /G2A, /G2B",
-      "to": "any",
-      "edge": "PLH",
-      "minNs": null,
-      "typNs": 14,
-      "maxNs": 26,
-      "conditions": "VCC 5 V, TA 25 C, RL 2 kohm, CL 15 pF; 3 levels of delay"
-    },
-    {
-      "from": "G1, /G2A, /G2B",
-      "to": "any",
-      "edge": "PHL",
-      "minNs": null,
-      "typNs": 13,
-      "maxNs": 38,
-      "conditions": "VCC 5 V, TA 25 C, RL 2 kohm, CL 15 pF; 3 levels of delay"
-    }
-  ],
+  "timing": [],
   "timingLimits": [],
   "unknown": [
-    "The datasheet does not say which input-to-output paths have 2 and which have 3 levels of delay."
+    "Delays and output currents of a plain 74138: no TI datasheet gives them. The 1976 TTL Data Book page 7-134 has only the SN54LS138/SN74LS138 and SN54S138/SN74S138; SDLS014 only the LS138 and S138A. The simulator uses the 1 ns unit delay and names it."
   ],
-  "notes": "Timing is the SN74LS138 table (page 4). SN74S138A (page 6, RL 280 ohm, CL 15 pF): select 2 levels tPLH 4.5/7, tPHL 7/10.5; 3 levels tPLH 7.5/12, tPHL 8/12; enable 2 levels tPLH 5/8, tPHL 7/11; 3 levels tPLH 7/11, tPHL 7/11 ns typ/max. Plain file: the lookup uses it for 74LS138 and 74S138.",
+  "notes": "Pins and logic from SDLS014 (pages 1, 2), the same for the LS138 and S138 (1976 book page 7-134). This file holds no timing: TI makes no plain SN74138, so there are no plain figures, and another family's are not used (the LS138 figures are in 74LS138.json).",
   "behaviour": {
     "kind": "logic",
     "source": "pages 1, 2 - TI SN54LS138/SN54S138/SN74LS138/SN74S138A datasheet SDLS014 (December 1972, revised March 1988)",

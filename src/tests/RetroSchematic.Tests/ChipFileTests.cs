@@ -29,6 +29,32 @@ namespace RetroSchematic.Tests
         };
 
         [Test]
+        public void EveryFile_WithA74Id_NamesTheFamilyOfItsId()
+        {
+            // FORMAT.md "Family": 74 + the letters between 74 and the first digit (7400 -> 74,
+            // 74LS95B -> 74LS); 74LS95B.json and 74LS642_1.json said "74", 74200.json "74S"
+            string[] files = Directory.GetFiles(ChipRoot, "*.json");
+            List<string> wrong = new();
+            for (int f = 0; f < files.Length; f++)
+            {
+                using JsonDocument doc = JsonDocument.Parse(File.ReadAllText(files[f]));
+                string id = doc.RootElement.GetProperty("id").GetString() ?? "";
+                if (id.Length < 3 || id[0] != '7' || id[1] != '4')
+                    continue;
+                int end = 2;
+                while (end < id.Length && char.IsAsciiLetterUpper(id[end]))
+                    end++;
+                if (end >= id.Length || !char.IsAsciiDigit(id[end]))
+                    continue;
+                string want = id.Substring(0, end);
+                string family = doc.RootElement.TryGetProperty("family", out JsonElement fe) ? fe.GetString() ?? "" : "";
+                if (family != want)
+                    wrong.Add(Path.GetFileName(files[f]) + ": family '" + family + "', the id says '" + want + "'");
+            }
+            Assert.That(wrong, Is.Empty, string.Join(System.Environment.NewLine, wrong));
+        }
+
+        [Test]
         public void EveryChipFile_TimingReads()
         {
             string[] files = Directory.GetFiles(ChipRoot, "*.json");

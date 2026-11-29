@@ -2,7 +2,7 @@
   "catalogFormat": "nd-chip",
   "catalogFormatVersion": 1,
   "id": "74LS95B",
-  "family": "74",
+  "family": "74LS",
   "title": "4-bit parallel-access shift register",
   "package": "DIP-14",
   "sources": [

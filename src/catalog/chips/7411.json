@@ -120,35 +120,18 @@
   ],
   "state": null,
   "electrical": {
-    "outputLowMaxCurrentMa": 8,
-    "outputHighMaxCurrentMa": -0.4,
+    "outputLowMaxCurrentMa": null,
+    "outputHighMaxCurrentMa": null,
     "outputMaxVoltageV": null,
     "inputSchmitt": false,
-    "notes": "SN74LS11 figures (page 3). SN74S11: IOL 20 mA, IOH -1 mA (page 4)."
+    "notes": "No figures: TI makes no plain SN7411 (see notes)."
   },
-  "timing": [
-    {
-      "from": "*A, *B, *C",
-      "to": "*Y",
-      "edge": "PLH",
-      "minNs": null,
-      "typNs": 8,
-      "maxNs": 15,
-      "conditions": "VCC 5 V, TA 25 C, RL 2 kohm, CL 15 pF"
-    },
-    {
-      "from": "*A, *B, *C",
-      "to": "*Y",
-      "edge": "PHL",
-      "minNs": null,
-      "typNs": 10,
-      "maxNs": 20,
-      "conditions": "VCC 5 V, TA 25 C, RL 2 kohm, CL 15 pF"
-    }
-  ],
+  "timing": [],
   "timingLimits": [],
-  "unknown": [],
-  "notes": "Timing is the SN74LS11 table (page 3). SN74S11 (page 4, RL 280 ohm, CL 15 pF): tPLH 4.5/7 ns, tPHL 5/7.5 ns typ/max. Plain file: the lookup uses it for 74LS11 and 74S11 too.",
+  "unknown": [
+    "Delays and output currents of a plain 7411: no TI datasheet gives them. The 1976 TTL Data Book page 5-9 lists the '11 only as SN54H11/SN74H11, SN54LS11/SN74LS11 and SN54S11/SN74S11; SDLS131 covers only the LS11 and S11. The simulator uses the 1 ns unit delay and names it."
+  ],
+  "notes": "Pins and logic from SDLS131 (pages 1, 3), the same for every '11 (1976 book page 5-9). This file holds no timing: TI makes no plain SN7411, so there are no plain figures, and another family's are not used (the LS11 figures are in 74LS11.json).",
   "behaviour": {
     "kind": "logic",
     "source": "pages 1, 3 - TI SN54LS11/SN54S11/SN74LS11/SN74S11 datasheet SDLS131 (April 1985, revised March 1988)",

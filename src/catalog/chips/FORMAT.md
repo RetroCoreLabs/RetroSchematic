@@ -40,6 +40,15 @@ and the electrical figures. Every fact comes from a datasheet that was actually 
 }
 ```
 
+## Family
+
+`family` names the logic family of the part the file is for, read from its `id`. For an id that
+is 74, then letters or none, then a digit, `family` is 74 followed by those same letters: `7400`
+-> `74`, `74LS95B` -> `74LS`, `74S51` -> `74S`, `74F161` -> `74F`, `74H11` -> `74H`. So a file
+for a family part never says only `74`, and a plain file never names a family. Other ids keep
+their own words (`8000`, `MOS LSI`). `ChipFileTests.EveryFile_WithA74Id_NamesTheFamilyOfItsId`
+checks it.
+
 ## Pins
 
 `role` is one of:

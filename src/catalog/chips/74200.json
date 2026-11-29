@@ -2,7 +2,7 @@
   "catalogFormat": "nd-chip",
   "catalogFormatVersion": 1,
   "id": "74200",
-  "family": "74S",
+  "family": "74",
   "title": "256 bit RAM",
   "package": "DIP-16",
   "sources": [

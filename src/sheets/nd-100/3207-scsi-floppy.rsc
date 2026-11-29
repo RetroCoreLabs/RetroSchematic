@@ -21422,7 +21422,7 @@
               "confidence": "read"
             },
             {
-              "at": "23H.4",
+              "at": "23H.5",
               "confidence": "read"
             },
             {
@@ -22660,7 +22660,7 @@
           "printed": "1MHZ~",
           "pins": [
             {
-              "at": "23H.5",
+              "at": "23H.4",
               "confidence": "read"
             }
           ]

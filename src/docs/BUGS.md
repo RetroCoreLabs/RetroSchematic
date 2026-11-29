@@ -573,9 +573,15 @@ figure (min, typ, max) was wrong; the errors were pins, edges and missing paths:
 403 Forbidden on this day; the mirror tried answered 404. They stay as converted from their own words.
 
 Found while checking, not changed:
-- 74125.json, 7411.json, 74138.json, 74139.json are plain "74" files that hold LS (or LS...A)
-  figures, as their familyUsed says. A card that uses a plain 74125 would run with LS125A delays;
-  no card does today.
+- 74125.json, 7411.json, 74138.json, 74139.json were plain "74" files that held LS (or LS...A)
+  figures. Fixed 2026-11-29: 74125.json now holds the SN74125 figures (SDLS044A page 5: tPLH
+  8/13, tPHL 12/18, tPZH 11/17, tPZL 16/25 at CL 50 pF, tPHZ 5/8, tPLZ 7/12 at CL 5 pF, RL 400 ohm;
+  IOL 16 mA, IOH -5.2 mA). TI makes no plain SN7411, SN74138 or SN74139 (1976 book page 5-9 lists
+  only H11, LS11, S11; page 7-134 only LS138/S138 and LS139/S139), so those three files hold no
+  timing and no output currents, and the simulator names the unit delay. The LS figures went to
+  74LS11.json (SDLS131 page 3) and 74LS138.json (SDLS014 page 4), both read again on the page;
+  74LS125.json and 74LS139.json already had them. Tests in `ChipFamilyFileTests`. Other plain
+  files with the same fault are B27.
 - 74260.json holds the SN74F260's 25 C column; the full-range column (tPLH 1.2/6.5, tPHL 1/4.5) is
   not in the file.
 - MC14536BCP has a switching table (page 4, clock to Q1, Q16, reset to Qn at VDD 5/10/15 V); it
@@ -583,15 +589,25 @@ Found while checking, not changed:
 - 74S files give a second row at CL 50 pF with typical only; the simulator takes the larger
   typical of the two (the 50 pF row).
 
-## B26 - 74LS51 is read with the 7451's pins, and the 74LS51 has other pins (opened 2026-11-29)
+## B26 - 74LS51 is read with the 7451's pins, and the 74LS51 has other pins (fixed 2026-11-29)
 
-**What happens.** A 74LS51 on a card has no file and is read from 7451.json. TI's 1976 TTL Data
-Book page 5-16 draws the 'L51/'LS51 on its own pin drawing: one 2-wide 3-input AND-OR-INVERT gate
-(1Y = NOT(1A 1B 1C + 1D 1E 1F)) and one 2-wide 2-input, not the 7451's two 2-wide 2-input gates.
-So the card's 74LS51 pins are read wrong, not only its delays.
+**Fixed (2026-11-29).** `catalog/chips/74LS51.json` made from the TI 1976 TTL Data Book: pins
+from page 5-16 ('L51/'LS51, J and N package): 1A 1, 2A 2, 2B 3, 2C 4, 2D 5, 2Y 6, GND 7, 1Y 8, 1D 9,
+1E 10, 1F 11, 1B 12, 1C 13, VCC 14; 1Y = NOT(1A 1B 1C + 1D 1E 1F), 2Y = NOT(2A 2B + 2C 2D). Timing
+page 6-31 ('LS51): tPLH 12/20, tPHL 12.5/20 ns typ/max at CL 15 pF, RL 2 kohm; IOL 8 mA, IOH
+-400 uA page 6-30. Gate 2 sits on pins 2-6 on both parts; gate 1 does not.
 
-**What a fix needs.** A 74LS51.json from that page (pins, behaviour, the LS timing on page 6-31),
-then the card's 74LS51 wiring checked against it. Not done in this session.
+**The one card that uses it: 3207, 23H** (page 10, block with 16H/21D/27D). The sheet used pins
+2, 3, 4, 5, 6 only - gate 2, the same on the 7451 and the 74LS51, so the chip type stands. The
+drawing (ND-350007-A1 PDF page 10, 23H left of the FD1797, about x 285-360 pt, y 338-396 pt from
+the top left, read at 1200 dpi) shows: 2MHZ~ on pin 2, 16H pin 2 (EN5CLK inverted) on pin 3,
+**1MHZ~ on pin 4, EN5CLK on pin 5** (the EN5CLK line runs straight to pin 5; the 1MHZ~ line
+turns up and crosses it without a dot into pin 4), FCLK on pin 6. The sheet had 4 and 5 the
+other way round; fixed in `sheets/nd-100/3207-scsi-floppy.rsc` and in `docs/3207-readings/p10.txt` (the reading the sheet is written from; the sheet must match it, so the pins carry no note). The logic
+is the same (the two inputs of one AND), only the pin numbers changed.
+
+Tests: `ChipFamilyFileTests.A74LS51_HasItsOwnPins`, `A74LS51_Gate1_NeedsAllThreeInputs_AndTakesTheLSDelay`,
+`Card3207_23H_HasTheDrawingsPinNumbers`.
 
 ## B24 - 2A50: the reading says ICW bit 7 enables the timeout, the netlist gives the opposite level (opened 2026-11-29)
 
@@ -657,3 +673,23 @@ right; the delays are another family's.
 a file per family), read from the datasheet each file already cites (most TI sheets list 74, 74LS
 and 74S side by side), and LogicSim choosing by the part's type. No test is red for this.
 
+## B27 - more plain chip files hold another family's figures (opened 2026-11-29)
+
+**What happens.** A plain part (74245 on a card) found under its own id takes that file's
+timing as its own. These plain files were read from another family's datasheet (their
+`familyUsed`): 74240 and 74244 (SN74S240/SN74S244), 74245, 74373, 74374, 74461, 74469
+(SN74LS...), 74260 (SN74F260), 74200 (DM74S200; no plain 74200 datasheet was found, notes). So a
+plain part on a card would run with LS, S or F delays. Found while fixing the four files above;
+not changed in that session.
+
+**What a fix needs.** The same as for 74125/7411/74138/74139: each plain file gets the plain
+part's own TI figures, or no timing where TI makes no plain part, and the family figures move to a
+file named for that part (74LS245.json, ...) with page citations.
+
+## Family field: one rule (2026-11-29)
+
+`family` was written "74" in 74LS95B.json and 74LS642_1.json, and "74S" in 74200.json, while other
+files wrote the family of their id. FORMAT.md ("Family") now states the rule: 74 plus the letters
+between 74 and the first digit of the id. The three files were changed; 74200.json says "74" now
+(its figures are 74S: B27). `ChipFileTests.EveryFile_WithA74Id_NamesTheFamilyOfItsId` checks
+every file.

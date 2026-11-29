@@ -180,73 +180,18 @@
   ],
   "state": null,
   "electrical": {
-    "outputLowMaxCurrentMa": 8,
-    "outputHighMaxCurrentMa": -0.4,
+    "outputLowMaxCurrentMa": null,
+    "outputHighMaxCurrentMa": null,
     "outputMaxVoltageV": null,
     "inputSchmitt": false,
-    "notes": "SN74LS139A figures (page 3). SN74S139A: IOL 20 mA, IOH -1 mA (page 4)."
+    "notes": "No figures: TI makes no plain SN74139 (see notes)."
   },
-  "timing": [
-    {
-      "from": "*A, *B",
-      "to": "*Y0, *Y1, *Y2, *Y3",
-      "edge": "PLH",
-      "minNs": null,
-      "typNs": 13,
-      "maxNs": 20,
-      "conditions": "VCC 5 V, TA 25 C, RL 2 kohm, CL 15 pF; 2 levels of delay"
-    },
-    {
-      "from": "*A, *B",
-      "to": "*Y0, *Y1, *Y2, *Y3",
-      "edge": "PHL",
-      "minNs": null,
-      "typNs": 22,
-      "maxNs": 33,
-      "conditions": "VCC 5 V, TA 25 C, RL 2 kohm, CL 15 pF; 2 levels of delay"
-    },
-    {
-      "from": "*A, *B",
-      "to": "*Y0, *Y1, *Y2, *Y3",
-      "edge": "PLH",
-      "minNs": null,
-      "typNs": 18,
-      "maxNs": 29,
-      "conditions": "VCC 5 V, TA 25 C, RL 2 kohm, CL 15 pF; 3 levels of delay"
-    },
-    {
-      "from": "*A, *B",
-      "to": "*Y0, *Y1, *Y2, *Y3",
-      "edge": "PHL",
-      "minNs": null,
-      "typNs": 25,
-      "maxNs": 38,
-      "conditions": "VCC 5 V, TA 25 C, RL 2 kohm, CL 15 pF; 3 levels of delay"
-    },
-    {
-      "from": "/*G",
-      "to": "*Y0, *Y1, *Y2, *Y3",
-      "edge": "PLH",
-      "minNs": null,
-      "typNs": 16,
-      "maxNs": 24,
-      "conditions": "VCC 5 V, TA 25 C, RL 2 kohm, CL 15 pF; 2 levels of delay"
-    },
-    {
-      "from": "/*G",
-      "to": "*Y0, *Y1, *Y2, *Y3",
-      "edge": "PHL",
-      "minNs": null,
-      "typNs": 21,
-      "maxNs": 32,
-      "conditions": "VCC 5 V, TA 25 C, RL 2 kohm, CL 15 pF; 2 levels of delay"
-    }
-  ],
+  "timing": [],
   "timingLimits": [],
   "unknown": [
-    "The datasheet does not say which select-to-output paths have 2 and which have 3 levels of delay."
+    "Delays and output currents of a plain 74139: no TI datasheet gives them. The 1976 TTL Data Book page 7-134 has only the SN54LS139/SN74LS139 and SN54S139/SN74S139; SDLS013A only the LS139A and S139A. The simulator uses the 1 ns unit delay and names it."
   ],
-  "notes": "Timing is the SN74LS139A table (page 3). SN74S139A (page 4, RL 280 ohm, CL 15 pF): select 2 levels tPLH 5/7.5, tPHL 6.5/10; 3 levels tPLH 7/12, tPHL 8/12; enable tPLH 5/8, tPHL 6.5/10 ns typ/max. Plain file: the lookup uses it for 74LS139 and 74S139.",
+  "notes": "Pins and logic from SDLS013A (pages 1, 2), the same for the LS139 and S139 (1976 book page 7-134). This file holds no timing: TI makes no plain SN74139, so there are no plain figures, and another family's are not used (the LS139 figures are in 74LS139.json).",
   "behaviour": {
     "kind": "logic",
     "source": "pages 1, 2 - TI SN54LS139A/SN54S139/SN74LS139A/SN74S139A datasheet SDLS013A (December 1972, revised March 1988)",

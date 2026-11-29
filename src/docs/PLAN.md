@@ -307,8 +307,11 @@ The engine and its MCP tools are in `Model/Sim/` and docs/MCP-COVERAGE.md. Still
   one broken (their pin names have the same loose words as B23);
 - the 165 timing entries still in loose words, in 26 chip files no card uses (BUGS.md B23), each
   from its datasheet page;
-- a 74LS51.json (other pins than the 7451, BUGS.md B26) and a 74LS123.json (other pulse-width
-  law, B25), each from its datasheet; until then both run with "family delays not known";
+- a 74LS123.json (other pulse-width law, B25) from its datasheet; until then it runs with
+  "family delays not known";
+- plain chip files that still hold another family's figures (BUGS.md B27): 74240, 74244, 74245,
+  74260, 74373, 74374, 74461, 74469, 74200 - each given the plain part's own figures or none,
+  and the family figures moved to a file named for that part;
 - the three card chip files whose datasheets could not be fetched (74LS95B, 74461, 74469, B23)
   read against their pages;
 - which load row a 74S part's delay comes from (15 pF or 50 pF; today the larger typical);
