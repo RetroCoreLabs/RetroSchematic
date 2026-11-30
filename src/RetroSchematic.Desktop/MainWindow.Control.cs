@@ -19,7 +19,7 @@ using RetroSchematic.Render;
 namespace RetroSchematic.Desktop
 {
     /// <summary>
-    /// The window link topics that change the window (docs/manual-verify.md): open a card file,
+    /// The window topics that change the window (docs/manual-verify.md): open a card file,
     /// show the Original view at a page, turn the box review on, pick a box, set the kind shown,
     /// set a verdict and save. Each does what the person's own clicks do. The window owns the
     /// card it has open: verdicts sent here go into the window's memory, and only the window's
@@ -108,7 +108,7 @@ namespace RetroSchematic.Desktop
         }
 
         // the control topics; null for a topic that is not one of them
-        private WindowLinkReply? AnswerControl(string topic, string argument)
+        private WindowReply? AnswerControl(string topic, string argument)
         {
             switch (topic)
             {
@@ -125,55 +125,55 @@ namespace RetroSchematic.Desktop
                 case WindowTopics.ReviewSet:
                     return ControlSet(argument);
                 case WindowTopics.ReviewState:
-                    return WindowLinkReply.FromText(ReviewStateText());
+                    return WindowReply.FromText(ReviewStateText());
                 case WindowTopics.Save:
                     {
                         string? why = SaveCard();
-                        return why == null ? WindowLinkReply.FromText("Saved " + _session!.SheetPath + ".\n" + ReviewStateText()) : WindowLinkReply.FromError(why);
+                        return why == null ? WindowReply.FromText("Saved " + _session!.SheetPath + ".\n" + ReviewStateText()) : WindowReply.FromError(why);
                     }
                 default:
                     return null;
             }
         }
 
-        private WindowLinkReply ControlOpen(string path)
+        private WindowReply ControlOpen(string path)
         {
             if (path.Length == 0)
-                return WindowLinkReply.FromError("open needs the card file's path.");
+                return WindowReply.FromError("open needs the card file's path.");
             if (!File.Exists(path))
-                return WindowLinkReply.FromError("There is no file " + path + ".");
+                return WindowReply.FromError("There is no file " + path + ".");
             if (_session != null && _session.Editor.Modified)
-                return WindowLinkReply.FromError("The window has unsaved changes in " + (_session.SheetPath ?? "a new sheet") + ". Save them first (window_save), or close them in the window.");
+                return WindowReply.FromError("The window has unsaved changes in " + (_session.SheetPath ?? "a new sheet") + ". Save them first (window_save), or close them in the window.");
             try
             {
                 OpenSheet(path);
             }
             catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException || ex is NetlistException || ex is System.Text.Json.JsonException)
             {
-                return WindowLinkReply.FromError("Could not open " + path + ": " + ex.Message);
+                return WindowReply.FromError("Could not open " + path + ": " + ex.Message);
             }
-            return WindowLinkReply.FromText("Opened " + path + ".\n" + ReviewStateText());
+            return WindowReply.FromText("Opened " + path + ".\n" + ReviewStateText());
         }
 
-        private WindowLinkReply ControlOriginal(string argument)
+        private WindowReply ControlOriginal(string argument)
         {
             if (_session == null)
-                return WindowLinkReply.FromError("No card is open.");
+                return WindowReply.FromError("No card is open.");
             ShowView(ViewOriginal);
             if (argument.Length > 0)
             {
                 if (!int.TryParse(argument, NumberStyles.Integer, CultureInfo.InvariantCulture, out int page) || page < 1 || page > PagePicker.ItemCount)
-                    return WindowLinkReply.FromError("The page is a number from 1 to " + PagePicker.ItemCount.ToString(CultureInfo.InvariantCulture) + ", not '" + argument + "'.");
+                    return WindowReply.FromError("The page is a number from 1 to " + PagePicker.ItemCount.ToString(CultureInfo.InvariantCulture) + ", not '" + argument + "'.");
                 PagePicker.SelectedIndex = page - 1;
             }
             RefreshState();
-            return WindowLinkReply.FromText("Showing " + State.ViewText + ".\n");
+            return WindowReply.FromText("Showing " + State.ViewText + ".\n");
         }
 
-        private WindowLinkReply ControlReview(string argument)
+        private WindowReply ControlReview(string argument)
         {
             if (_session == null)
-                return WindowLinkReply.FromError("No card is open.");
+                return WindowReply.FromError("No card is open.");
             bool on = argument.Trim().ToLowerInvariant() switch
             {
                 "on" or "" => true,
@@ -183,41 +183,41 @@ namespace RetroSchematic.Desktop
             if (on)
                 ShowView(ViewOriginal);
             ShowReview(on);
-            return WindowLinkReply.FromText(ReviewStateText());
+            return WindowReply.FromText(ReviewStateText());
         }
 
-        private WindowLinkReply ControlKind(string argument)
+        private WindowReply ControlKind(string argument)
         {
             string k = argument.Trim().ToLowerInvariant();
             if (k != ReviewBoxes.KindChip && k != ReviewBoxes.KindGate && k != "all" && k.Length > 0)
-                return WindowLinkReply.FromError("The kind is chip, gate or all, not '" + argument + "'.");
+                return WindowReply.FromError("The kind is chip, gate or all, not '" + argument + "'.");
             FilterReviewKind(k == ReviewBoxes.KindChip || k == ReviewBoxes.KindGate ? k : null);
-            return WindowLinkReply.FromText(ReviewStateText());
+            return WindowReply.FromText(ReviewStateText());
         }
 
-        private WindowLinkReply ControlPick(string argument)
+        private WindowReply ControlPick(string argument)
         {
             if (!ReviewOn)
-                return WindowLinkReply.FromError("The box review is not on (review on first).");
+                return WindowReply.FromError("The box review is not on (review on first).");
             string a = argument.Trim().ToLowerInvariant();
             if (a == "next" || a.Length == 0)
             {
                 if (PickNextUnchecked() == 0)
-                    return WindowLinkReply.FromText("Every box in the list is checked.\n" + ReviewStateText());
-                return WindowLinkReply.FromText(ReviewStateText());
+                    return WindowReply.FromText("Every box in the list is checked.\n" + ReviewStateText());
+                return WindowReply.FromText(ReviewStateText());
             }
             int count = _session!.Editor.Root.ReviewBoxes?.Count ?? 0;
             if (!int.TryParse(a, NumberStyles.Integer, CultureInfo.InvariantCulture, out int index) || index < 1 || index > count)
-                return WindowLinkReply.FromError("The box is a number from 1 to " + count.ToString(CultureInfo.InvariantCulture) + ", or next; not '" + argument + "'.");
+                return WindowReply.FromError("The box is a number from 1 to " + count.ToString(CultureInfo.InvariantCulture) + ", or next; not '" + argument + "'.");
             PickReviewBox(index);
-            return WindowLinkReply.FromText(ReviewStateText());
+            return WindowReply.FromText(ReviewStateText());
         }
 
         // lines key=value: box, state, comment (empty or missing keeps, '-' removes), x, y, width, height
-        private WindowLinkReply ControlSet(string argument)
+        private WindowReply ControlSet(string argument)
         {
             if (_session == null)
-                return WindowLinkReply.FromError("No card is open.");
+                return WindowReply.FromError("No card is open.");
             Dictionary<string, string> v = new(StringComparer.Ordinal);
             string[] lines = argument.Split('\n');
             for (int i = 0; i < lines.Length; i++)
@@ -228,15 +228,15 @@ namespace RetroSchematic.Desktop
             }
             int count = _session.Editor.Root.ReviewBoxes?.Count ?? 0;
             if (!v.TryGetValue("box", out string? bt) || !int.TryParse(bt, NumberStyles.Integer, CultureInfo.InvariantCulture, out int index) || index < 1 || index > count)
-                return WindowLinkReply.FromError("box= is a number from 1 to " + count.ToString(CultureInfo.InvariantCulture) + ".");
+                return WindowReply.FromError("box= is a number from 1 to " + count.ToString(CultureInfo.InvariantCulture) + ".");
             if (!v.TryGetValue("state", out string? st) || !ReviewBoxes.TryParse(st, out ReviewState state))
-                return WindowLinkReply.FromError("state= is accepted, rejected, fixed or not-checked.");
+                return WindowReply.FromError("state= is accepted, rejected, fixed or not-checked.");
             ReviewRect? box = null;
             if (state == ReviewState.Fixed)
             {
                 box = new ReviewRect { X = Num(v, "x"), Y = Num(v, "y"), Width = Num(v, "width"), Height = Num(v, "height") };
                 if (!(box.Width > 0) || !(box.Height > 0))
-                    return WindowLinkReply.FromError("A fixed box needs x=, y=, width= and height= in page pixels, width and height above 0.");
+                    return WindowReply.FromError("A fixed box needs x=, y=, width= and height= in page pixels, width and height above 0.");
             }
             // the verdict goes in through the window's own steps, with the comment field set
             ShowView(ViewOriginal);
@@ -247,8 +247,8 @@ namespace RetroSchematic.Desktop
                 ReviewComment.Text = c == "-" ? "" : c;
             bool done = box != null ? FixPickedReviewBox(box) : SetPickedReview(state);
             if (!done)
-                return WindowLinkReply.FromError(ReadStatus.Text ?? "The verdict was not stored.");
-            return WindowLinkReply.FromText(string.Create(CultureInfo.InvariantCulture, $"Box {index} is {ReviewBoxes.Word(state)} in the window (not saved yet: window_save).\n") + ReviewStateText());
+                return WindowReply.FromError(ReadStatus.Text ?? "The verdict was not stored.");
+            return WindowReply.FromText(string.Create(CultureInfo.InvariantCulture, $"Box {index} is {ReviewBoxes.Word(state)} in the window (not saved yet: window_save).\n") + ReviewStateText());
         }
 
         private static double Num(Dictionary<string, string> v, string key)

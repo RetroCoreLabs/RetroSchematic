@@ -9,7 +9,7 @@ using System.Text;
 namespace RetroSchematic.Model
 {
     /// <summary>
-    /// The names of the things a caller can ask the running window for over the window link,
+    /// The names of the things a caller can ask the window for (the MCP window tools),
     /// each a small answer of its own (not one big dump), and a line on each.
     /// </summary>
     public static class WindowTopics

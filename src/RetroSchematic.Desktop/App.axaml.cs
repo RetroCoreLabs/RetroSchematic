@@ -10,6 +10,7 @@ using Avalonia;
 using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Markup.Xaml;
 using RetroSchematic.Desktop.Themes;
+using RetroSchematic.Model;
 
 namespace RetroSchematic.Desktop
 {
@@ -40,9 +41,10 @@ namespace RetroSchematic.Desktop
                 if (!string.IsNullOrEmpty(path) && File.Exists(path))
                     window.TryOpen(path);
                 desktop.MainWindow = window;
-                // the local pipe the MCP server's window_* tools ask what is shown (current user
-                // only, nothing on the network); the headless tests start it themselves
-                window.StartLink();
+                // the MCP server is part of this program: it serves on 127.0.0.1:mcp.port while
+                // the window is open; a port already taken is said in the status bar (no other
+                // port is tried). The headless tests start it themselves on a free port.
+                window.StartMcp(ToolSettings.Current.McpPort);
             }
             base.OnFrameworkInitializationCompleted();
         }

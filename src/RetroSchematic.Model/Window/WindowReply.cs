@@ -10,9 +10,9 @@ using System.Text;
 namespace RetroSchematic.Model
 {
     /// <summary>
-    /// What a window link answer holds: text, a PNG picture, or a refusal.
+    /// What a window answer holds: text, a PNG picture, or a refusal.
     /// </summary>
-    public enum WindowLinkReplyKind : byte
+    public enum WindowReplyKind : byte
     {
         /// <summary>
         /// Plain text in UTF-8.
@@ -31,9 +31,9 @@ namespace RetroSchematic.Model
     }
 
     /// <summary>
-    /// One answer from the running window over the window link (<see cref="WindowLinkServer"/>).
+    /// One answer from the running window (the MCP window tools, which the window program answers in its own process).
     /// </summary>
-    public sealed class WindowLinkReply
+    public sealed class WindowReply
     {
         /// <summary>
         /// Creates an answer.
@@ -42,10 +42,10 @@ namespace RetroSchematic.Model
         /// What the bytes are.
         /// </param>
         /// <param name="data">
-        /// The bytes: UTF-8 text for <see cref="WindowLinkReplyKind.Text"/> and
-        /// <see cref="WindowLinkReplyKind.Error"/>, the PNG file for <see cref="WindowLinkReplyKind.Png"/>.
+        /// The bytes: UTF-8 text for <see cref="WindowReplyKind.Text"/> and
+        /// <see cref="WindowReplyKind.Error"/>, the PNG file for <see cref="WindowReplyKind.Png"/>.
         /// </param>
-        public WindowLinkReply(WindowLinkReplyKind kind, byte[] data)
+        public WindowReply(WindowReplyKind kind, byte[] data)
         {
             Kind = kind;
             Data = data ?? throw new ArgumentNullException(nameof(data));
@@ -54,7 +54,7 @@ namespace RetroSchematic.Model
         /// <summary>
         /// What the bytes are.
         /// </summary>
-        public WindowLinkReplyKind Kind { get; }
+        public WindowReplyKind Kind { get; }
 
         /// <summary>
         /// The bytes of the answer.
@@ -64,7 +64,7 @@ namespace RetroSchematic.Model
         /// <summary>
         /// The bytes read as UTF-8 text (empty for a picture).
         /// </summary>
-        public string Text => Kind == WindowLinkReplyKind.Png ? "" : Encoding.UTF8.GetString(Data);
+        public string Text => Kind == WindowReplyKind.Png ? "" : Encoding.UTF8.GetString(Data);
 
         /// <summary>
         /// Makes a text answer.
@@ -75,7 +75,7 @@ namespace RetroSchematic.Model
         /// <returns>
         /// The answer.
         /// </returns>
-        public static WindowLinkReply FromText(string text) => new(WindowLinkReplyKind.Text, Encoding.UTF8.GetBytes(text));
+        public static WindowReply FromText(string text) => new(WindowReplyKind.Text, Encoding.UTF8.GetBytes(text));
 
         /// <summary>
         /// Makes a refusal.
@@ -86,7 +86,7 @@ namespace RetroSchematic.Model
         /// <returns>
         /// The answer.
         /// </returns>
-        public static WindowLinkReply FromError(string why) => new(WindowLinkReplyKind.Error, Encoding.UTF8.GetBytes(why));
+        public static WindowReply FromError(string why) => new(WindowReplyKind.Error, Encoding.UTF8.GetBytes(why));
 
         /// <summary>
         /// Makes a picture answer.
@@ -97,6 +97,6 @@ namespace RetroSchematic.Model
         /// <returns>
         /// The answer.
         /// </returns>
-        public static WindowLinkReply FromPng(byte[] png) => new(WindowLinkReplyKind.Png, png);
+        public static WindowReply FromPng(byte[] png) => new(WindowReplyKind.Png, png);
     }
 }

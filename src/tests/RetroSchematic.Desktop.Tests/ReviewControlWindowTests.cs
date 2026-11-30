@@ -21,9 +21,9 @@ namespace RetroSchematic.Desktop.Tests
 {
     /// <summary>
     /// The whole review step of docs/manual-verify.md against a real (headless) window: the MCP
-    /// tools open the next card in the window and start the review over the window link, the
-    /// person's keys set verdicts, an MCP verdict for the same card goes into the window, the MCP
-    /// server cannot save the window's card, the window saves, and review_finish exports and
+    /// tools (as the window program serves them) open the next card in the window and start the
+    /// review, the person's keys set verdicts, an MCP verdict for the same card goes into the
+    /// window, the window saves, and review_finish exports and
     /// names the next card.
     /// </summary>
     [TestFixture]
@@ -68,23 +68,22 @@ namespace RetroSchematic.Desktop.Tests
         [AvaloniaTest]
         public void ReviewStep_FromOpenToFinish_ThroughTheWindow()
         {
-            string prefix = "retroschematic-test-" + Guid.NewGuid().ToString("N") + "-";
             string card = Path.Combine(_root, "src", "sheets", "nord-10", "1001-main-arithmetic.rsc");
             MainWindow w = new() { Width = 1400, Height = 900 };
             w.Show();
-            w.StartLink(prefix + "1");
+            // the tools as the window program serves them: on the window's own sheet
             SheetTools t = new(TestContext.CurrentContext.TestDirectory)
             {
-                WindowClient = new WindowLinkClient(prefix),
+                Window = w,
                 ReviewSrcFolder = Path.Combine(_root, "src"),
                 ReviewWorkFolder = Path.Combine(_root, "work"),
             };
             try
             {
                 // prompt 1: the next card opens in the window with the chip review on
-                string progress = Wait(Task.Run(() => t.ReviewProgressTool()));
+                string progress = Wait(t.ReviewProgressTool());
                 Assert.That(progress, Does.Contain("next card: nord-10/1001-main-arithmetic.rsc"));
-                string opened = Wait(Task.Run(() => t.ReviewOpenNext("chip")));
+                string opened = Wait(t.ReviewOpenNext("chip"));
                 Assert.That(opened, Does.Contain("Next card: nord-10/1001-main-arithmetic.rsc"));
                 Assert.That(w.Session!.SheetPath, Is.EqualTo(card));
                 Assert.That(w.ReviewOn, Is.True);
@@ -103,20 +102,20 @@ namespace RetroSchematic.Desktop.Tests
                 Dispatcher.UIThread.RunJobs();
                 Assert.That(w.Session.Editor.Root.ReviewBoxes[second - 1].State, Is.EqualTo(ReviewState.Rejected));
 
-                // an MCP verdict on the same card goes into the window, not into a second copy
-                t.OpenSheet(card);
-                string set = Wait(Task.Run(() => t.SetReviewBox(3, "fixed", "too narrow", 10, 20, 100, 200)));
+                // an MCP verdict on the same card goes into the window: the tools work on the
+                // window's sheet (picked up before each call, as the server does)
+                t.BeforeToolCall();
+                Assert.That(ReferenceEquals(t.Editor, w.Session.Editor), Is.True);
+                string set = t.SetReviewBox(3, "fixed", "too narrow", 10, 20, 100, 200);
                 Assert.That(set, Does.Contain("verdict was made there"));
                 Assert.That(w.Session.Editor.Root.ReviewBoxes[2].State, Is.EqualTo(ReviewState.Fixed));
                 Assert.That(w.Session.Editor.Root.ReviewBoxes[2].Comment, Is.EqualTo("too narrow"));
-                // and the MCP server may not save the window's card
-                McpException refused = Assert.Throws<McpException>(() => Wait(Task.Run(() => t.SaveSheet())))!;
-                Assert.That(refused.Message, Does.Contain("use window_save"));
-                // nor may another card be opened over the unsaved verdicts
-                Assert.That(Assert.Throws<McpException>(() => Wait(Task.Run(() => t.WindowOpenCard(card))))!.Message, Does.Contain("unsaved changes"));
+                // another card may not be opened over the unsaved verdicts, by either open tool
+                Assert.That(Assert.Throws<McpException>(() => Wait(t.WindowOpenCard(card)))!.Message, Does.Contain("unsaved changes"));
+                Assert.That(Assert.Throws<McpException>(() => t.OpenSheet(card))!.Message, Does.Contain("unsaved changes"));
 
                 // prompt 2: finish saves through the window, exports and names the next card
-                string done = Wait(Task.Run(() => t.ReviewFinish(null, 0)));
+                string done = Wait(t.ReviewFinish(null, 0));
                 Assert.That(done, Does.Contain("Saved " + card + " in the window."));
                 Assert.That(done, Does.Contain("No training (iterations 0)."));
                 Assert.That(done, Does.Contain("Next card: nord-10/1001-main-arithmetic.rsc"));
@@ -128,17 +127,17 @@ namespace RetroSchematic.Desktop.Tests
                 Assert.That(onDisk.ReviewBoxes[2].Width, Is.EqualTo(100));
 
                 // the state answer and the other control topics
-                string state = Wait(Task.Run(() => t.WindowReviewState()));
+                string state = Wait(t.WindowReviewState());
                 Assert.That(state, Does.Contain("unsaved changes: no"));
                 Assert.That(state, Does.Contain("review: on"));
-                string gates = Wait(Task.Run(() => t.WindowReviewKind("gate")));
+                string gates = Wait(t.WindowReviewKind("gate"));
                 Assert.That(gates, Does.Contain("kind shown: gate"));
-                string picked = Wait(Task.Run(() => t.WindowReviewPick("5")));
+                string picked = Wait(t.WindowReviewPick("5"));
                 Assert.That(w.ReviewPickedBox, Is.EqualTo(5));
                 Assert.That(picked, Does.Contain("Box 5"));
-                string page = Wait(Task.Run(() => t.WindowShowOriginal(1)));
+                string page = Wait(t.WindowShowOriginal(1));
                 Assert.That(page, Does.Contain("original page 1"));
-                Assert.That(Assert.Throws<McpException>(() => Wait(Task.Run(() => t.WindowShowOriginal(9))))!.Message, Does.Contain("from 1 to"));
+                Assert.That(Assert.Throws<McpException>(() => Wait(t.WindowShowOriginal(9)))!.Message, Does.Contain("from 1 to"));
             }
             finally
             {

@@ -69,7 +69,16 @@ namespace RetroSchematic.Mcp
             [Description("Which machine bus the card is for: nord-10, nd-100 or unknown. It picks the bus-signal and connector catalogues; unknown gives a warning.")] string bus = "unknown")
         {
             MachineBus b = ParseBus(bus);
-            _editor = new SheetEditor(SheetEditor.NewSheet(id, title, b), Catalog(null)) { ReadOnly = false };
+            if (Window != null)
+            {
+                // the window shows the new sheet, and its editor is the one the tools change
+                RefuseOverUnsaved("start a new sheet");
+                _editor = Window.NewSheet(SheetEditor.NewSheet(id, title, b));
+            }
+            else
+            {
+                _editor = new SheetEditor(SheetEditor.NewSheet(id, title, b), Catalog(null)) { ReadOnly = false };
+            }
             _path = null;
             // the page analyses belong to the sheet that was open before
             _analyses.Clear();
@@ -96,16 +105,33 @@ namespace RetroSchematic.Mcp
         public string OpenSheet([Description("Path of the sheet file (.rsc, .rsx, or an old .json)")] string path, [Description("True to open in edit mode")] bool edit = false)
         {
             Netlist n;
-            try
+            if (Window != null)
             {
-                n = NetlistReader.ReadFile(path);
+                // the sheet opens in the window; the window's editor is the one the tools use
+                RefuseOverUnsaved("open " + path);
+                try
+                {
+                    _editor = Window.OpenSheet(path, edit);
+                }
+                catch (Exception e) when (e is IOException || e is UnauthorizedAccessException || e is NetlistException || e is System.Text.Json.JsonException)
+                {
+                    throw new McpException("Could not open " + path + ": " + e.Message, e);
+                }
+                n = _editor.Root;
             }
-            catch (Exception e) when (e is IOException || e is UnauthorizedAccessException || e is NetlistException || e is System.Text.Json.JsonException)
+            else
             {
-                throw new McpException("Could not open " + path + ": " + e.Message, e);
+                try
+                {
+                    n = NetlistReader.ReadFile(path);
+                }
+                catch (Exception e) when (e is IOException || e is UnauthorizedAccessException || e is NetlistException || e is System.Text.Json.JsonException)
+                {
+                    throw new McpException("Could not open " + path + ": " + e.Message, e);
+                }
+                // the source pages and photos: inside the zip of a .rsx, linked from a .rsc
+                _editor = new SheetEditor(n, Catalog(path)) { ReadOnly = !edit, Files = SheetAttachments.Load(path), OpenedFile = path };
             }
-            // the source pages and photos: inside the zip of a .rsx, linked from a .rsc
-            _editor = new SheetEditor(n, Catalog(path)) { ReadOnly = !edit, Files = SheetAttachments.Load(path), OpenedFile = path };
             _path = path;
             // the page analyses belong to the sheet that was open before
             _analyses.Clear();
@@ -523,16 +549,14 @@ namespace RetroSchematic.Mcp
         {
             SheetEditor e = Open();
             string target = string.IsNullOrEmpty(path) ? _path ?? throw new McpException("This sheet has never been saved; give a path.") : path;
-            // the window owns a card it has open: it saves it (window_save), never this copy
-            if (File.Exists(target) && WindowClient.ListWindows().Count > 0)
-            {
-                string? pipe = WindowWithFile(target).GetAwaiter().GetResult();
-                if (pipe != null)
-                    throw new McpException("The window " + pipe + " has " + target + " open, so only the window saves it: use window_save. This copy was not written.");
-            }
             try
             {
-                e.Save(target);
+                // the tools' sheet is the window's sheet: the window saves it, so its title,
+                // file name and "changed" mark follow
+                if (Window != null)
+                    Window.SaveAs(target);
+                else
+                    e.Save(target);
             }
             catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException || ex is SheetEditException)
             {
@@ -650,6 +674,14 @@ namespace RetroSchematic.Mcp
             LayoutOptions o = e.LayoutForPage();
             o.Catalog = null;
             return o;
+        }
+
+        // the window's sheet would be replaced: refused while it holds unsaved changes, so the
+        // person's work is never thrown away by a tool call
+        private void RefuseOverUnsaved(string what)
+        {
+            if (_editor != null && _editor.Modified)
+                throw new McpException("Cannot " + what + ": the sheet open in the window (" + (_path ?? "a new sheet, never saved") + ") has unsaved changes. Save it first (save_sheet), or undo the changes in the window.");
         }
 
         private SheetEditor Open() => _editor ?? throw new McpException("No sheet is open; use open_sheet or new_sheet first.");

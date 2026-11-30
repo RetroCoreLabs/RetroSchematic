@@ -368,9 +368,13 @@ All of this is done by `RetroSchematic.Render/SheetEditor.cs` (the changes) and 
 
 ## MCP server
 
-`RetroSchematic.Mcp` (`retroschematic-mcp.exe`) offers the same changes to MCP clients over a TCP port (`http://127.0.0.1:5720/mcp`, 127.0.0.1 only;
-`--port` or `mcp.port` in the settings file picks another; see the main README, section 6). All
-clients share one server state: one open sheet, the same window link. Tools: `new_sheet` (with the machine bus: nord-10, nd-100 or unknown), `open_sheet` (read-only unless `edit` is true),
+The MCP server is part of this program: **start the window and the server is on**, at
+`http://127.0.0.1:5720/mcp` (127.0.0.1 only; `mcp.port` in the settings file picks another; see
+the main README, section 6). It stops when the window closes. If the port is taken (a second
+window, or another program), the window says so in its status bar and does not serve. The tools
+work on the window's own open sheet: `open_sheet` opens it in the window, an edit shows at once
+and undoes with the window's Undo, and every client sees the same sheet (tool calls one at a
+time, on the window's UI thread; `MainWindow.Mcp.cs`, the tools in `RetroSchematic.Mcp`). Tools: `new_sheet` (with the machine bus: nord-10, nd-100 or unknown), `open_sheet` (read-only unless `edit` is true),
 `set_edit_mode`, `list_parts`, `list_nets`, `place_part`, `move_part`, `connect_pins`,
 `disconnect_pin`, `delete`, `create_bus`, `set_bus_path`, `add_bus_member`, `remove_bus_member`, `delete_bus`, `list_buses`, `make_block`, `dissolve_block`, `enter_block`, `leave_block`,
 `list_blocks`, `list_instances`, `set_port_position`, `place_port`, `set_label_place`, `get_signal_info`, `set_signal_description`, `undo`, `redo`, `save_sheet`, and for assisted reading `analyse_page`,
@@ -379,10 +383,9 @@ clients share one server state: one open sheet, the same window link. Tools: `ne
 [MCP coverage](../docs/MCP-COVERAGE.md). It uses the same `SheetEditor`, so the
 rules are the same as in the window.
 
-The server can also ask this window what it shows: while the window runs it keeps a record of
-the view, the pick, the Details and status text and the problems on screen, and answers the
-server's `window_*` tools over a local pipe only you can open (nothing goes on the network and
-nothing is written to a file). `window_picture` gets a PNG of the drawing area drawn by the window
+The `window_*` tools ask this window what it shows: the window keeps a record of the view, the
+pick, the Details and status text and the problems on screen, and answers them directly in the
+same program (nothing is written to a file). `window_picture` gets a PNG of the drawing area drawn by the window
 itself, never a screen capture. See [MCP coverage](../docs/MCP-COVERAGE.md), the window tools.
 
 ## Themes

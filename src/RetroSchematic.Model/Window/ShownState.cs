@@ -12,8 +12,8 @@ using System.Text;
 namespace RetroSchematic.Model
 {
     /// <summary>
-    /// What the running window shows now, kept in memory by the window and read by the window
-    /// link (<see cref="WindowLinkServer"/>). The window fills it each time the view, the pick
+    /// What the running window shows now, kept in memory by the window and read by the MCP
+    /// window tools (the server runs in the window program). The window fills it each time the view, the pick
     /// or the status bar changes; the text of each topic is built here.
     /// </summary>
     public sealed class ShownState

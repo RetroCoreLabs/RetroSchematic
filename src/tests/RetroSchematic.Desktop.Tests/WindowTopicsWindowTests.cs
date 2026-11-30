@@ -5,9 +5,7 @@
 //
 
 using System;
-using System.Diagnostics;
 using System.IO;
-using System.Threading.Tasks;
 using Avalonia.Headless.NUnit;
 using Avalonia.Threading;
 using NUnit.Framework;
@@ -16,32 +14,22 @@ using RetroSchematic.Model;
 namespace RetroSchematic.Desktop.Tests
 {
     /// <summary>
-    /// The window link with a real (headless) window: the state follows the view, each topic
-    /// answers from what is shown, and a request over the pipe gets the window's answer.
+    /// The window topics with a real (headless) window: the state follows the view and each topic
+    /// answers from what is shown (the MCP window tools ask these, see McpInWindowTests).
     /// </summary>
     [TestFixture]
-    public class WindowLinkWindowTests
+    public class WindowTopicsWindowTests
     {
         private static readonly string Sheet = Path.Combine(TestContext.CurrentContext.TestDirectory,
             "sheets", "nord-10", "1050-sync-modem-buffer.rsc");
-
-        // the answer comes from the UI thread, which is this test's thread: run its queued jobs
-        // until the answer is there (or the deadline passes)
-        private static T Wait<T>(Task<T> task)
-        {
-            Stopwatch sw = Stopwatch.StartNew();
-            while (!task.IsCompleted && sw.ElapsedMilliseconds < 10000)
-                Dispatcher.UIThread.RunJobs();
-            Assert.That(task.IsCompleted, Is.True, "no answer within 10 s");
-            return task.Result;
-        }
 
         [AvaloniaTest]
         public void State_FollowsTheView_WithoutBeingAsked()
         {
             MainWindow w = new() { Width = 1400, Height = 900 };
             w.Show();
-            w.StartLink("retroschematic-test-" + Guid.NewGuid().ToString("N"));
+            // the MCP server hooks the state; port 0: a free port, never a running window's
+            Assert.That(w.StartMcp(0), Is.Null);
             try
             {
                 Assert.That(w.State.CardFile, Is.EqualTo(""));
@@ -60,7 +48,7 @@ namespace RetroSchematic.Desktop.Tests
             }
             finally
             {
-                w.StopLink();
+                w.StopMcp();
                 w.Close();
             }
         }
@@ -88,8 +76,8 @@ namespace RetroSchematic.Desktop.Tests
             Assert.That(problems, Does.Contain("sheet check"));
             Assert.That(problems, Does.Contain("drawing warnings for what is shown"));
 
-            WindowLinkReply unknown = w.Answer("nonsense", "");
-            Assert.That(unknown.Kind, Is.EqualTo(WindowLinkReplyKind.Error));
+            WindowReply unknown = w.Answer("nonsense", "");
+            Assert.That(unknown.Kind, Is.EqualTo(WindowReplyKind.Error));
             w.Close();
         }
 
@@ -100,47 +88,18 @@ namespace RetroSchematic.Desktop.Tests
             w.Show();
             w.OpenSheet(Sheet);
             Dispatcher.UIThread.RunJobs();
-            WindowLinkReply full = w.Answer(WindowTopics.Picture, "");
-            Assert.That(full.Kind, Is.EqualTo(WindowLinkReplyKind.Png), full.Text);
+            WindowReply full = w.Answer(WindowTopics.Picture, "");
+            Assert.That(full.Kind, Is.EqualTo(WindowReplyKind.Png), full.Text);
             Assert.That(full.Data[0], Is.EqualTo(0x89));
             Assert.That(full.Data[1], Is.EqualTo((byte)'P'));
             // the width from the PNG header (bytes 16-19, high byte first)
             int width = (full.Data[16] << 24) | (full.Data[17] << 16) | (full.Data[18] << 8) | full.Data[19];
             Assert.That(width, Is.GreaterThan(300).And.LessThan(1400));
-            WindowLinkReply small = w.Answer(WindowTopics.Picture, "200");
+            WindowReply small = w.Answer(WindowTopics.Picture, "200");
             int smallWidth = (small.Data[16] << 24) | (small.Data[17] << 16) | (small.Data[18] << 8) | small.Data[19];
             Assert.That(smallWidth, Is.LessThanOrEqualTo(200).And.GreaterThan(150));
-            Assert.That(w.Answer(WindowTopics.Picture, "abc").Kind, Is.EqualTo(WindowLinkReplyKind.Error));
+            Assert.That(w.Answer(WindowTopics.Picture, "abc").Kind, Is.EqualTo(WindowReplyKind.Error));
             w.Close();
-        }
-
-        [AvaloniaTest]
-        public void Pipe_RoundTrip_GetsTheWindowsAnswer()
-        {
-            string prefix = "retroschematic-test-" + Guid.NewGuid().ToString("N") + "-";
-            MainWindow w = new() { Width = 1400, Height = 900 };
-            w.Show();
-            w.OpenSheet(Sheet);
-            w.StartLink(prefix + "1");
-            try
-            {
-                WindowLinkClient client = new(prefix);
-                Assert.That(client.ListWindows(), Is.EqualTo(new[] { prefix + "1" }));
-                WindowLinkReply view = Wait(Task.Run(() => client.AskAsync(prefix + "1", WindowTopics.View, "", 10000)));
-                Assert.That(view.Text, Does.Contain("card file: " + Sheet));
-                w.ShowView(MainWindow.ViewFront);
-                WindowLinkReply after = Wait(Task.Run(() => client.AskAsync(prefix + "1", WindowTopics.View, "", 10000)));
-                Assert.That(after.Text, Does.Contain("view: front - PCB photo, component side"));
-                WindowLinkReply pic = Wait(Task.Run(() => client.AskAsync(prefix + "1", WindowTopics.Picture, "100", 10000)));
-                Assert.That(pic.Kind, Is.EqualTo(WindowLinkReplyKind.Png), pic.Text);
-            }
-            finally
-            {
-                w.Close();
-            }
-            // closing the window stops the link
-            Assert.That(w.Link, Is.Null);
-            Assert.That(new WindowLinkClient(prefix).ListWindows(), Is.Empty);
         }
     }
 }

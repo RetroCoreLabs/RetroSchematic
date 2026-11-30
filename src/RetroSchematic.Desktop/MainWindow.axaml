@@ -367,7 +367,7 @@
           </DockPanel>
         </Border>
         <Border Classes="panel-border" Margin="0,6" ClipToBounds="True">
-          <!-- the drawing area; the window link's picture topic draws this (MainWindow.Link.cs) -->
+          <!-- the drawing area; the window_picture tool draws this (MainWindow.Shown.cs) -->
           <Grid x:Name="DrawingArea">
             <c:SchematicCanvas x:Name="Canvas"/>
             <!-- the original page and the board photos, each with its own zoom -->

@@ -1,8 +1,10 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <OutputType>Exe</OutputType>
+    <!-- a library: the MCP server runs inside the RetroSchematic window program (it hosts the
+         server on 127.0.0.1:mcp.port while it runs); there is no separate server program -->
+    <OutputType>Library</OutputType>
     <RootNamespace>RetroSchematic.Mcp</RootNamespace>
-    <AssemblyName>retroschematic-mcp</AssemblyName>
+    <AssemblyName>RetroSchematic.Mcp</AssemblyName>
   </PropertyGroup>
   <ItemGroup>
     <!-- the official MCP C# SDK with its HTTP transport: the server is a TCP server on a port
@@ -18,6 +20,9 @@
   </ItemGroup>
   <ItemGroup>
     <InternalsVisibleTo Include="RetroSchematic.Tests" />
-    <!-- the window tests drive the MCP window and review tools against a real headless window -->
-    <InternalsVisibleTo Include="RetroSchematic.Desktop.Tests" />  </ItemGroup>
+    <!-- the window tests drive the MCP tools against a real headless window -->
+    <InternalsVisibleTo Include="RetroSchematic.Desktop.Tests" />
+    <!-- the window hosts the server and sets the tools' window -->
+    <InternalsVisibleTo Include="RetroSchematic" />
+  </ItemGroup>
 </Project>

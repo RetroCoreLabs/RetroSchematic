@@ -12,16 +12,18 @@
 #   publish  One download per platform, each built ON ITS OWN operating system's runner (as
 #            RetroTerm does), so the native libraries (Avalonia's SkiaSharp and HarfBuzzSharp,
 #            ONNX Runtime, PDFium) are the ones for that system and macOS binaries can be signed
-#            there. Every program is self-contained (no .NET install needed). The viewer and the
-#            MCP server share one folder and one copy of the runtime; the command-line tool is
-#            one file in cli/.
+#            there. Every program is self-contained (no .NET install needed). The viewer (which
+#            also is the MCP server, on 127.0.0.1:5720 while it runs) is one folder with its
+#            runtime; the command-line tool is one file in cli/.
 #
 #   release  Downloads the archives, writes SHA256SUMS.txt and creates the GitHub release.
 #
 # WHAT ONE DOWNLOAD HOLDS (the folder RetroSchematic-<version>-<rid>/):
 #   RetroSchematic(.exe)       the viewer and editor (Desktop), with its runtime files beside it
-#   retroschematic-mcp(.exe)   the MCP server (stdio), in the same folder
-#                              (on macOS both are in RetroSchematic.app/Contents/MacOS/, with
+#                              it is also the MCP server: while it runs it serves MCP on
+#                              http://127.0.0.1:5720/mcp (mcp.port); there is no separate
+#                              server program
+#                              (on macOS it is in RetroSchematic.app/Contents/MacOS/, with
 #                              models/ and a catalog/ copy; Info.plist and the .icns icon in
 #                              Contents/)
 #   cli/retroschematic(.exe)   the command-line tool. In its own folder because on Windows and
@@ -33,11 +35,11 @@
 #   sheets/                    every sample sheet from src/sheets, the 2A50 card included
 #   README.md, LICENSE
 # Every program finds catalog/ by walking up from the sheet, then up from its own folder
-# (ChipCatalog.FindForSheet), and models/ beside the Desktop program and the MCP server
+# (ChipCatalog.FindForSheet), and models/ beside the Desktop program
 # (PageAnalyser.DefaultModelsDir) - so this layout works from wherever the folder is unpacked.
 #
 # The version comes from the tag: v0.2.0 builds as 0.2.0 (-p:Version), which is what the About
-# box, `retroschematic --version` and the MCP server report, next to the git commit
+# box, `retroschematic --version` and the MCP server (in the window program) report, next to the git commit
 # (BuildIdentity, Directory.Build.props).
 #
 # Action versions checked 24 November 2026 with `gh api repos/actions/<name>/releases/latest`:
@@ -116,8 +118,8 @@ jobs:
           pkg="out/pkg/RetroSchematic-${version}-${{ matrix.rid }}"
           echo "PKG=$pkg" >> "$GITHUB_ENV"
           echo "VERSION=$version" >> "$GITHUB_ENV"
-          # The viewer and the MCP server go into ONE folder as plain (not single-file) programs,
-          # so they share one copy of the .NET runtime and the native libraries. Measured on
+          # The viewer (which hosts the MCP server) goes into ONE folder as a plain (not single-file)
+          # program with the .NET runtime and the native libraries beside it. Measured on
           # win-x64, 29 November 2026: three single-file programs = 314 MB unpacked, 142.5 MB
           # zipped (programs only). On macOS that folder is
           # RetroSchematic.app/Contents/MacOS. The files both publishes write are the same
@@ -135,7 +137,6 @@ jobs:
           echo "BIN=$bin" >> "$GITHUB_ENV"
           common="-c Release -r ${{ matrix.rid }} --self-contained true -p:DebugType=none -p:PublishDocumentationFile=false -p:PublishReferencesDocumentationFiles=false -p:Version=$version -nodeReuse:false"
           dotnet publish RetroSchematic.Desktop/RetroSchematic.Desktop.csproj $common -o "$bin"
-          dotnet publish RetroSchematic.Mcp/RetroSchematic.Mcp.csproj $common -o "$bin"
           dotnet publish RetroSchematic.Cli/RetroSchematic.Cli.csproj $common -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -o "$pkg/cli"
 
       - name: Add the catalogues, models and sample sheets
@@ -158,7 +159,7 @@ jobs:
           rm -rf "$PKG/sheets"
           cp -R sheets "$PKG/sheets"
           cp ../README.md ../LICENSE "$PKG/"
-          chmod +x "$BIN/RetroSchematic${{ matrix.exe }}" "$BIN/retroschematic-mcp${{ matrix.exe }}" "$PKG/cli/retroschematic${{ matrix.exe }}"
+          chmod +x "$BIN/RetroSchematic${{ matrix.exe }}" "$PKG/cli/retroschematic${{ matrix.exe }}"
           ls -la "$PKG" "$PKG/cli" "$BIN/models"
 
       # macOS only shows an icon for a .app bundle (RetroTerm does the same): Info.plist from
@@ -202,16 +203,6 @@ jobs:
           set -e
           "$PKG/cli/retroschematic${{ matrix.exe }}" --version
           "$PKG/cli/retroschematic${{ matrix.exe }}" check "$PKG/sheets/nord-10/1050-sync-modem-buffer.rsc"
-      # The MCP server from the shared folder answers an initialize request. Its input is held
-      # open by the sleep: on end of input the server stops before it replies. The sleep only
-      # bounds the wait, the check is the reply itself.
-      - name: Start the published MCP server
-        run: |
-          set -e
-          { printf '%s\n' '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-06-18","capabilities":{},"clientInfo":{"name":"smoke","version":"1"}}}'; sleep 30; } \
-            | "$BIN/retroschematic-mcp${{ matrix.exe }}" 2>/dev/null > out/mcp-reply.txt
-          grep '"serverInfo"' out/mcp-reply.txt
-
       # Windows gets a zip; Linux and macOS get a tar.gz, which keeps the executable bits.
       - name: Windows - build the zip
         if: runner.os == 'Windows'
@@ -259,7 +250,7 @@ jobs:
           v="${GITHUB_REF_NAME#v}"
           cat > notes.md <<EOF
           Self-contained builds: no .NET install is needed. Each download is one folder holding the
-          viewer (RetroSchematic), the MCP server (retroschematic-mcp), the command-line tool
+          viewer (RetroSchematic, which is also the MCP server on http://127.0.0.1:5720/mcp while it runs), the command-line tool
           (cli/retroschematic), the chip and signal catalogues, the page-reading models and the
           sample sheets (sheets/, the 2A50 card included). The README's Getting started section
           explains each step.
@@ -267,8 +258,8 @@ jobs:
           - Windows x64: RetroSchematic-${v}-win-x64.zip - unzip, run RetroSchematic.exe.
           - Linux x64: RetroSchematic-${v}-linux-x64.tar.gz - tar -xzf it, run ./RetroSchematic.
           - macOS Apple silicon: RetroSchematic-${v}-osx-arm64.tar.gz; macOS Intel: RetroSchematic-${v}-osx-x64.tar.gz.
-            Open RetroSchematic.app (it may be dragged into Applications). The MCP server is
-            RetroSchematic.app/Contents/MacOS/retroschematic-mcp. Signed ad hoc, not notarised:
+            Open RetroSchematic.app (it may be dragged into Applications); while it runs it serves
+            MCP on http://127.0.0.1:5720/mcp. Signed ad hoc, not notarised:
             after unpacking run xattr -dr com.apple.quarantine RetroSchematic-${v}-osx-arm64
             (or -osx-x64) once.
 

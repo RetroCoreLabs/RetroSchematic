@@ -6,15 +6,16 @@
 #
 """Drive the RetroSchematic logic simulator step by step from Python through its MCP server.
 
-It uses the official MCP Python package (pip install mcp) and the server built from
-RetroSchematic.Mcp (retroschematic-mcp). Each call below is one MCP tool; the simulation
+It uses the official MCP Python package (pip install mcp) and the MCP server inside the
+RetroSchematic window program: start the window, and the server is on at
+http://127.0.0.1:5720/mcp (streamable HTTP). Each call below is one MCP tool; the simulation
 stays alive between calls, so a program can set lines, look at the result and decide the
 next step.
 
-Run from src/, after dotnet build RetroSchematic.slnx:
+Run from src/, with the RetroSchematic window running (the sheet opens in that window):
 
     python tools/sim-bus-example.py
-    python tools/sim-bus-example.py --server RetroSchematic.Mcp/bin/Debug/net10.0/retroschematic-mcp.exe \
+    python tools/sim-bus-example.py --url http://127.0.0.1:5720/mcp \
         --sheet sheets/nord-10/1050-sync-modem-buffer.rsc
 
 What it does on card 2A50 (NORD-10 synchronous modem): logic-only mode, names the NORD-10 bus,
@@ -29,8 +30,8 @@ import os
 import sys
 
 try:
-    from mcp import ClientSession, StdioServerParameters
-    from mcp.client.stdio import stdio_client
+    from mcp import ClientSession
+    from mcp.client.streamable_http import streamablehttp_client
 except ImportError:
     sys.exit("The MCP Python package is not installed: pip install mcp")
 
@@ -47,9 +48,8 @@ def text_of(result):
     return text
 
 
-async def main(server, sheet):
-    params = StdioServerParameters(command=server, args=[])
-    async with stdio_client(params) as (read, write):
+async def main(url, sheet):
+    async with streamablehttp_client(url) as (read, write, _):
         async with ClientSession(read, write) as session:
             await session.initialize()
 
@@ -75,8 +75,7 @@ async def main(server, sheet):
 if __name__ == "__main__":
     here = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    p.add_argument("--server", default=os.path.join(here, "RetroSchematic.Mcp", "bin", "Debug", "net10.0",
-                                                     "retroschematic-mcp.exe" if os.name == "nt" else "retroschematic-mcp"))
+    p.add_argument("--url", default="http://127.0.0.1:5720/mcp")
     p.add_argument("--sheet", default=os.path.join(here, "sheets", "nord-10", "1050-sync-modem-buffer.rsc"))
     a = p.parse_args()
-    asyncio.run(main(a.server, a.sheet))
+    asyncio.run(main(a.url, a.sheet))

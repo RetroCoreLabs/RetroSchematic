@@ -18,15 +18,13 @@ all not checked.
 ## Before the first card
 
 1. **Build** from `src`: `dotnet build RetroSchematic.slnx -nodeReuse:false`.
-2. **Start the window** (RetroSchematic). The window opens its link to the MCP server by
-   itself. Keep exactly one window open; with two open, every tool needs `window=` (the process
-   number shown by `window_list`).
-3. **The LLM needs the MCP server** `retroschematic-mcp` (README, "The MCP server"). It is a TCP
-   server: start `retroschematic-mcp.exe` (in `src/RetroSchematic.Mcp/bin/Debug/net10.0` after the
-   build) and leave it running; it listens at `http://127.0.0.1:5720/mcp` (another port with
-   `--port N` or `mcp.port` in the settings file). Register it once with Claude Code:
+2. **Start the window** (RetroSchematic). **Starting the window starts the MCP server**; there
+   is nothing else to start. It listens at `http://127.0.0.1:5720/mcp` (another port with
+   `mcp.port` in the settings file) and stops when the window closes. Keep exactly one window
+   open: a second window finds the port taken, says so in its status bar and does not serve.
+3. **Register the server once** with Claude Code (README, "The MCP server"):
    `claude mcp add -s user --transport http retroschematic http://127.0.0.1:5720/mcp`.
-   Several LLM sessions may use it at once; they share one open sheet and one window link.
+   Several LLM sessions may use it at once; they all work on the sheet open in your window.
    Check it with this prompt:
    `Call the retroschematic tool window_list.`
    It must answer with one line, `window=<number>: ...`.
@@ -245,13 +243,13 @@ verdicts.
 
 ## Every tool used here
 
-All are tools of the `retroschematic-mcp` server, tested against a real window
+All are tools of the MCP server inside the RetroSchematic window, tested against a real window
 (`tests/RetroSchematic.Desktop.Tests/ReviewControlWindowTests.cs`) or on files
 (`tests/RetroSchematic.Tests/ReviewRoundTests.cs`):
 
 | Tool | What it does |
 |---|---|
-| `window_list` | the windows running, with their card |
+| `window_list` | the window the server runs in, with its card |
 | `review_open_next` | prompt 1: next card opened in the window, review on, first box picked |
 | `window_review_start` | review on in the window for a kind (chip, gate, all), first box not checked picked |
 | `window_open_card` | open a given card file in the window |

@@ -93,13 +93,13 @@ namespace RetroSchematic.Mcp
         {
             // the window owns a card it has open: the verdict goes into the window's memory, so
             // the two never hold different verdicts for the same file
-            string? pipe = _path == null || WindowClient.ListWindows().Count == 0 ? null : WindowWithFile(_path).GetAwaiter().GetResult();
-            if (pipe != null)
+            string? win = _path == null || Window == null ? null : WindowWithFile(_path).GetAwaiter().GetResult();
+            if (win != null)
             {
                 if (!ReviewBoxes.TryParse(state, out ReviewState ws))
                     throw new McpException("state is accepted, rejected, fixed or not-checked.");
                 string arg = string.Create(CultureInfo.InvariantCulture, $"box={index}\nstate={ReviewBoxes.Word(ws)}\ncomment={(comment ?? "").Replace('\n', ' ')}\nx={x}\ny={y}\nwidth={width}\nheight={height}");
-                return "The window " + pipe + " has this card open, so the verdict was made there: " + AskOk(pipe, WindowTopics.ReviewSet, arg).GetAwaiter().GetResult();
+                return "The " + win + " has this card open, so the verdict was made there: " + AskOk(win, WindowTopics.ReviewSet, arg).GetAwaiter().GetResult();
             }
             return Run(e =>
             {

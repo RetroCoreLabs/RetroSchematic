@@ -50,7 +50,7 @@ namespace RetroSchematic.Model
             new("edit.wireReach", 3, "drawing units",
                 "How near a piece of wire a press must be to grab it (EditTool)."),
             new("mcp.port", 5720, "TCP port",
-                "The MCP server (retroschematic-mcp) listens on this port on 127.0.0.1 only, at http://127.0.0.1:PORT/mcp; its --port option overrides it for one run (McpHttpServer)."),
+                "The RetroSchematic window program serves MCP on this port on 127.0.0.1 only, at http://127.0.0.1:PORT/mcp, while it runs (McpHttpServer). A second window finds the port taken, says so in its status bar and does not serve."),
         };
 
         private static ToolSettings s_current = new();

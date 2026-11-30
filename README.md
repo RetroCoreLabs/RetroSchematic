@@ -94,8 +94,8 @@ double-click (File menu, current Windows user only).
 | Program | What it is |
 |---|---|
 | `RetroSchematic.Cli` (`retroschematic`) | command line: check a sheet, write it as SVG, wire statistics |
-| [`RetroSchematic.Desktop`](src/RetroSchematic.Desktop/README.md) (`RetroSchematic`) | the viewer and editor window |
-| `RetroSchematic.Mcp` (`retroschematic-mcp`) | MCP server on a TCP port (127.0.0.1:5720, many clients at once): read, trace and change sheets with the same rules as the window (see [the viewer](src/RetroSchematic.Desktop/README.md#mcp-server)) |
+| [`RetroSchematic.Desktop`](src/RetroSchematic.Desktop/README.md) (`RetroSchematic`) | the viewer and editor window; while it runs it is also the MCP server on `http://127.0.0.1:5720/mcp` (many clients at once, all on the window's open sheet) |
+| `RetroSchematic.Mcp` (a library, no program of its own) | the MCP tools and the HTTP server code the window program runs: read, trace and change sheets with the same rules as the window (see [the viewer](src/RetroSchematic.Desktop/README.md#mcp-server)) |
 
 ## Status
 
@@ -166,7 +166,7 @@ More info, Run anyway.
 ```sh
 tar -xzf RetroSchematic-<version>-linux-x64.tar.gz
 cd RetroSchematic-<version>-linux-x64
-chmod +x RetroSchematic retroschematic-mcp cli/retroschematic
+chmod +x RetroSchematic cli/retroschematic
 ./cli/retroschematic --version
 ```
 
@@ -191,8 +191,7 @@ Mac by us yet.
 
 | Path | What it is |
 |---|---|
-| `RetroSchematic` (`.exe` on Windows) | the viewer and editor window |
-| `retroschematic-mcp` (`.exe`) | the MCP server, for an AI assistant |
+| `RetroSchematic` (`.exe` on Windows) | the viewer and editor window; while it runs it is also the MCP server for an AI assistant (section 6) |
 | `cli/retroschematic` (`.exe`) | the command-line tool (in its own folder because on Windows and macOS its name would clash with the window program's) |
 | `catalog/` | the chip, bus signal, connector, board and passive-part files the programs read |
 | `models/` | the three small trained networks for reading a scanned page |
@@ -248,22 +247,22 @@ From the unpacked folder (Windows shown; on Linux and macOS use `./cli/retrosche
 
 ### 6. The MCP server
 
-`retroschematic-mcp` is an MCP server on a TCP port: it listens on 127.0.0.1 only (nothing from
-the network can reach it), at `http://127.0.0.1:5720/mcp`, with the MCP streamable HTTP
-transport. Start it yourself and leave it running:
-
-```
-<unpacked folder>/retroschematic-mcp            (retroschematic-mcp.exe on Windows)
-<unpacked folder>/retroschematic-mcp --port 5731   (another port for this run)
-```
+The MCP server is part of the window program. **Start `RetroSchematic` and the server is on;
+there is nothing else to start.** It listens on 127.0.0.1 only (nothing from the network can
+reach it), at `http://127.0.0.1:5720/mcp`, with the MCP streamable HTTP transport, and it stops
+when the window closes.
 
 The port is `mcp.port` in the settings file `%APPDATA%\RetroSchematic\settings.json` (the same
-file the window's Settings page edits; default 5720); `--port` overrides it for one run. The
-server prints its build and its URL when it starts and runs until it is stopped (Ctrl+C).
+file the window's Settings page edits; default 5720). If the port is already taken - a second
+RetroSchematic window, or another program - that window says so in its status bar and does not
+serve; it never picks another port on its own. The first window keeps serving.
 
-Many clients can connect at once, and they all share ONE server state: one open sheet, one
-page analysis, one simulation, the same link to the window. A sheet one client opens is the
-sheet every other client sees. Tool calls run one at a time, in the order they arrive.
+The tools work on the window's own state: the sheet open in the window IS the MCP open sheet.
+`open_sheet` and `new_sheet` open the sheet in the window, an edit from a client shows in the
+window at once and goes through the window's Undo, and the `window_*` tools answer from what the
+window shows. `open_sheet` and `new_sheet` are refused while the window's sheet has unsaved
+changes. Many clients can connect at once and they all share this one state (also one page
+analysis and one simulation); tool calls run one at a time, in the order they arrive.
 
 Register it with Claude Code (once, for every project):
 
@@ -271,10 +270,11 @@ Register it with Claude Code (once, for every project):
 claude mcp add -s user --transport http retroschematic http://127.0.0.1:5720/mcp
 ```
 
-Other clients take the same URL as an HTTP (streamable HTTP) MCP server. The server is tested
-with two clients on one server (one opens a sheet, the other lists its parts) and with the tool
-list over HTTP; the registration line above has not been tried with each client. Give
-`open_sheet` a full path to the sheet. The tools are listed in
+Other clients take the same URL as an HTTP (streamable HTTP) MCP server. Tested with a headless
+window serving on a free port: two clients, one opens a sheet and the other and the window both
+see it; an MCP edit shows in the window and is undone there; a second window on a taken port
+says so and does not serve. The registration line above has not been tried with each client.
+Give `open_sheet` a full path to the sheet. The tools are listed in
 [the viewer's README](src/RetroSchematic.Desktop/README.md#mcp-server).
 
 ### Building from source instead

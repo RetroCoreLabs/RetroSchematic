@@ -87,10 +87,10 @@ namespace RetroSchematic.Mcp
         public async Task<string> WindowReviewStart([Description("chip, gate or all")] string kind = "chip",
             [Description("The window's process number from window_list; empty when only one window runs")] string? window = null)
         {
-            string pipe = PickWindow(window);
-            await AskOk(pipe, WindowTopics.Review, "on").ConfigureAwait(false);
-            await AskOk(pipe, WindowTopics.ReviewKind, kind ?? "all").ConfigureAwait(false);
-            return await AskOk(pipe, WindowTopics.ReviewPick, "next").ConfigureAwait(false);
+            string win = PickWindow(window);
+            await AskOk(win, WindowTopics.Review, "on").ConfigureAwait(false);
+            await AskOk(win, WindowTopics.ReviewKind, kind ?? "all").ConfigureAwait(false);
+            return await AskOk(win, WindowTopics.ReviewPick, "next").ConfigureAwait(false);
         }
 
         /// <summary>
@@ -195,8 +195,8 @@ namespace RetroSchematic.Mcp
             ReviewCardCount? next = ReviewProgress.Next(cards);
             if (next == null)
                 return "Every card is finished; there is nothing left to check.";
-            string pipe = PickWindow(window);
-            await AskOk(pipe, WindowTopics.Open, next.File).ConfigureAwait(false);
+            string win = PickWindow(window);
+            await AskOk(win, WindowTopics.Open, next.File).ConfigureAwait(false);
             string state = await WindowReviewStart(kind, window).ConfigureAwait(false);
             return "Next card: " + next.Line() + "\n" + state;
         }
@@ -224,25 +224,25 @@ namespace RetroSchematic.Mcp
         {
             StringBuilder sb = new();
             ReviewTraining t = Training();
-            string? pipe = null;
+            string? win = null;
             string? file = string.IsNullOrWhiteSpace(card) ? null : Path.GetFullPath(card);
-            if (file == null && WindowClient.ListWindows().Count > 0)
+            if (file == null && Window != null)
             {
-                pipe = PickWindow(window);
-                file = CardOf(await AskOk(pipe, WindowTopics.ReviewState, "").ConfigureAwait(false));
+                win = PickWindow(window);
+                file = CardOf(await AskOk(win, WindowTopics.ReviewState, "").ConfigureAwait(false));
             }
             file ??= _path == null ? null : Path.GetFullPath(_path);
             if (string.IsNullOrEmpty(file))
                 throw new McpException("No card: give card=, or open the card in the window.");
-            pipe ??= await WindowWithFile(file).ConfigureAwait(false);
+            win ??= await WindowWithFile(file).ConfigureAwait(false);
 
             // 1) save, by whoever holds the card
-            if (pipe != null)
+            if (win != null)
             {
-                string st = await AskOk(pipe, WindowTopics.ReviewState, "").ConfigureAwait(false);
+                string st = await AskOk(win, WindowTopics.ReviewState, "").ConfigureAwait(false);
                 if (st.Contains("unsaved changes: yes", StringComparison.Ordinal))
                 {
-                    await AskOk(pipe, WindowTopics.Save, "").ConfigureAwait(false);
+                    await AskOk(win, WindowTopics.Save, "").ConfigureAwait(false);
                     sb.Append("Saved ").Append(file).Append(" in the window.\n");
                 }
                 else
@@ -346,26 +346,15 @@ namespace RetroSchematic.Mcp
         /// The card file.
         /// </param>
         /// <returns>
-        /// The window's pipe name, or null when no window has it open.
+        /// The window's name, or null when the window does not have it open (or there is no window).
         /// </returns>
-        internal async Task<string?> WindowWithFile(string file)
+        internal Task<string?> WindowWithFile(string file)
         {
-            List<string> names = WindowClient.ListWindows();
-            for (int i = 0; i < names.Count; i++)
-            {
-                try
-                {
-                    WindowLinkReply r = await WindowClient.AskAsync(names[i], WindowTopics.ReviewState, "", WindowTimeoutMs).ConfigureAwait(false);
-                    string? open = r.Kind == WindowLinkReplyKind.Text ? CardOf(r.Text) : null;
-                    if (open != null && SamePath(open, file))
-                        return names[i];
-                }
-                catch (Exception ex) when (ex is IOException || ex is TimeoutException || ex is UnauthorizedAccessException)
-                {
-                    // a window that does not answer holds nothing we can reach; it is left out
-                }
-            }
-            return null;
+            IWindowHost? w = Window;
+            string? open = w?.SheetPath;
+            if (w == null || open == null || !SamePath(open, file))
+                return Task.FromResult<string?>(null);
+            return Task.FromResult<string?>(PickWindow(null));
         }
 
         private static string? CardOf(string reviewState)
@@ -390,31 +379,22 @@ namespace RetroSchematic.Mcp
 
         private async Task<string> UnsavedNote()
         {
-            StringBuilder sb = new();
-            List<string> names = WindowClient.ListWindows();
-            for (int i = 0; i < names.Count; i++)
-            {
-                try
-                {
-                    WindowLinkReply r = await WindowClient.AskAsync(names[i], WindowTopics.ReviewState, "", WindowTimeoutMs).ConfigureAwait(false);
-                    if (r.Kind == WindowLinkReplyKind.Text && r.Text.Contains("unsaved changes: yes", StringComparison.Ordinal))
-                        sb.Append("Note: the window ").Append(names[i]).Append(" has unsaved verdicts on ").Append(CardOf(r.Text) ?? "its sheet").Append("; they are not in these counts until saved (window_save).\n");
-                }
-                catch (Exception ex) when (ex is IOException || ex is TimeoutException || ex is UnauthorizedAccessException)
-                {
-                    sb.Append("Note: the window ").Append(names[i]).Append(" did not answer: ").Append(ex.Message).Append('\n');
-                }
-            }
-            return sb.ToString();
+            if (Window == null)
+                return "";
+            string name = PickWindow(null);
+            WindowReply r = await Ask(name, WindowTopics.ReviewState, "").ConfigureAwait(false);
+            if (r.Kind == WindowReplyKind.Text && r.Text.Contains("unsaved changes: yes", StringComparison.Ordinal))
+                return "Note: the " + name + " has unsaved verdicts on " + (CardOf(r.Text) ?? "its sheet") + "; they are not in these counts until saved (window_save).\n";
+            return "";
         }
 
         private async Task<string> AskControl(string? window, string topic, string argument)
             => await AskOk(PickWindow(window), topic, argument).ConfigureAwait(false);
 
-        private async Task<string> AskOk(string pipe, string topic, string argument)
+        private async Task<string> AskOk(string win, string topic, string argument)
         {
-            WindowLinkReply r = await Ask(pipe, topic, argument).ConfigureAwait(false);
-            if (r.Kind == WindowLinkReplyKind.Error)
+            WindowReply r = await Ask(win, topic, argument).ConfigureAwait(false);
+            if (r.Kind == WindowReplyKind.Error)
                 throw new McpException(r.Text);
             return r.Text;
         }

@@ -7,107 +7,130 @@
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
-using System.IO;
-using System.Text;
+using System.Globalization;
 using System.Threading.Tasks;
 using ModelContextProtocol;
 using ModelContextProtocol.Protocol;
 using ModelContextProtocol.Server;
 using RetroSchematic.Model;
+using RetroSchematic.Render;
 
 namespace RetroSchematic.Mcp
 {
     /// <summary>
-    /// The window tools: ask the running RetroSchematic window what it shows, over the local
-    /// window link (a named pipe only this user can open, see <see cref="WindowLinkServer"/>).
-    /// These read the window; the control tools (SheetTools.ReviewRound.cs) open a card, show a
-    /// view, drive the box review and save, as the person's own clicks would.
+    /// The window tools: ask the RetroSchematic window that hosts this server what it shows.
+    /// The server runs inside the window program, so the tools ask the window directly
+    /// (<see cref="IWindowHost"/>), on its UI thread. These read the window; the control tools
+    /// (SheetTools.ReviewRound.cs) open a card, show a view, drive the box review and save, as
+    /// the person's own clicks would.
     /// </summary>
     public sealed partial class SheetTools
     {
-        // how long one question to the window may take
-        private const int WindowTimeoutMs = 10000;
-
         /// <summary>
-        /// Finds the running windows; a test puts in a client with its own pipe names.
+        /// The window that hosts this server, or null when the tools run without one (tests of
+        /// the tools alone). With a window, the window's open sheet is the tools' open sheet.
         /// </summary>
-        internal WindowLinkClient WindowClient { get; set; } = new();
+        internal IWindowHost? Window { get; set; }
 
         /// <summary>
-        /// Lists the running windows.
+        /// Picks up the window's open sheet before a tool call: when the person opened another
+        /// sheet in the window, the tools work on that one from now on. Runs on the UI thread.
+        /// </summary>
+        internal void BeforeToolCall()
+        {
+            IWindowHost? w = Window;
+            if (w == null)
+                return;
+            SheetEditor? shown = w.Editor;
+            if (!ReferenceEquals(shown, _editor))
+            {
+                _editor = shown;
+                // the page analyses and a simulation belong to the sheet that was open before
+                _analyses.Clear();
+                _sim = null;
+            }
+            _path = w.SheetPath;
+        }
+
+        /// <summary>
+        /// Brings the window up to date after a tool call (menus, lists, title, edit state).
+        /// Runs on the UI thread.
+        /// </summary>
+        internal void AfterToolCall() => Window?.AfterToolCall();
+
+        /// <summary>
+        /// Lists the window.
         /// </summary>
         /// <returns>
-        /// One line per window.
+        /// One line for the window that hosts this server.
         /// </returns>
-        [McpServerTool(Name = "window_list"), Description("List the RetroSchematic windows running on this computer for this user, each with its process number and the card file it shows. Pass the process number as window= to the other window_* tools when more than one runs.")]
-        public async Task<string> WindowList()
+        [McpServerTool(Name = "window_list"), Description("The RetroSchematic window this MCP server runs in (the server is part of the window program), with its process number and the card file it shows. There is one window per server; window= on the other window_* tools may be left empty.")]
+        public Task<string> WindowList()
         {
-            List<string> names = WindowClient.ListWindows();
-            if (names.Count == 0)
-                return NoWindow();
-            StringBuilder sb = new();
-            for (int i = 0; i < names.Count; i++)
-                sb.Append(await HelloOf(names[i]).ConfigureAwait(false)).Append('\n');
-            return sb.ToString();
+            IWindowHost? w = Window;
+            if (w == null)
+                return Task.FromResult(NoWindow());
+            WindowReply r = w.Answer(WindowTopics.Hello, "");
+            return Task.FromResult("window=" + w.ProcessId.ToString(CultureInfo.InvariantCulture) + ": " + r.Text + "\n");
         }
 
         /// <summary>
         /// The topics the window answers.
         /// </summary>
         /// <param name="window">
-        /// The window's process number, or empty when only one runs.
+        /// The window's process number, or empty.
         /// </param>
         /// <returns>
         /// One line per topic.
         /// </returns>
-        [McpServerTool(Name = "window_topics"), Description("The things the running window can tell, one line each (each is its own small answer; ask for more with the matching window_* tool).")]
-        public Task<string> WindowTopicsTool([Description("The window's process number from window_list; empty when only one window runs")] string? window = null)
+        [McpServerTool(Name = "window_topics"), Description("The things the window can tell, one line each (each is its own small answer; ask for more with the matching window_* tool).")]
+        public Task<string> WindowTopicsTool([Description("The window's process number from window_list; may be left empty")] string? window = null)
             => AskText(window, WindowTopics.Topics);
 
         /// <summary>
         /// What the window shows and how.
         /// </summary>
         /// <param name="window">
-        /// The window's process number, or empty when only one runs.
+        /// The window's process number, or empty.
         /// </param>
         /// <returns>
         /// One fact per line.
         /// </returns>
-        [McpServerTool(Name = "window_view"), Description("What the running window shows and how: card file, view (our drawing, original page N, PCB component or solder side, whole card, overview), level (block) and drawn page, layout, symbol style, zoom, edit mode and tool, simulation on/off with its time, every View toggle and the active settings.")]
-        public Task<string> WindowView([Description("The window's process number from window_list; empty when only one window runs")] string? window = null)
+        [McpServerTool(Name = "window_view"), Description("What the window shows and how: card file, view (our drawing, original page N, PCB component or solder side, whole card, overview), level (block) and drawn page, layout, symbol style, zoom, edit mode and tool, simulation on/off with its time, every View toggle and the active settings.")]
+        public Task<string> WindowView([Description("The window's process number from window_list; may be left empty")] string? window = null)
             => AskText(window, WindowTopics.View);
 
         /// <summary>
         /// What is picked in the window.
         /// </summary>
         /// <param name="window">
-        /// The window's process number, or empty when only one runs.
+        /// The window's process number, or empty.
         /// </param>
         /// <returns>
         /// The pick, the Details text, the status bar and the warnings.
         /// </returns>
-        [McpServerTool(Name = "window_selection"), Description("What is picked in the running window: the chip, pin or signal (and its signal), the traced signal, the chip picked on a photo, the hover text, the status bar text, the warnings shown, and the whole Details panel text.")]
-        public Task<string> WindowSelection([Description("The window's process number from window_list; empty when only one window runs")] string? window = null)
+        [McpServerTool(Name = "window_selection"), Description("What is picked in the window: the chip, pin or signal (and its signal), the traced signal, the chip picked on a photo, the hover text, the status bar text, the warnings shown, and the whole Details panel text.")]
+        public Task<string> WindowSelection([Description("The window's process number from window_list; may be left empty")] string? window = null)
             => AskText(window, WindowTopics.Selection);
 
         /// <summary>
         /// The problems for what the window shows.
         /// </summary>
         /// <param name="window">
-        /// The window's process number, or empty when only one runs.
+        /// The window's process number, or empty.
         /// </param>
         /// <returns>
         /// The sheet check and the drawing warnings.
         /// </returns>
-        [McpServerTool(Name = "window_problems"), Description("Problems for what the running window shows: the sheet check of its open sheet as it is in its memory (the same check as check_sheet), and the warnings of the drawing on screen (buses not drawn, rerouted wires, label notes, the bus and photo warnings).")]
-        public Task<string> WindowProblems([Description("The window's process number from window_list; empty when only one window runs")] string? window = null)
+        [McpServerTool(Name = "window_problems"), Description("Problems for what the window shows: the sheet check of its open sheet (the same check as check_sheet), and the warnings of the drawing on screen (buses not drawn, rerouted wires, label notes, the bus and photo warnings).")]
+        public Task<string> WindowProblems([Description("The window's process number from window_list; may be left empty")] string? window = null)
             => AskText(window, WindowTopics.Problems);
 
         /// <summary>
         /// A picture of the window's drawing area.
         /// </summary>
         /// <param name="window">
-        /// The window's process number, or empty when only one runs.
+        /// The window's process number, or empty.
         /// </param>
         /// <param name="maxWidth">
         /// The largest width in pixels, or 0 for the size on screen.
@@ -115,90 +138,59 @@ namespace RetroSchematic.Mcp
         /// <returns>
         /// A line of text and the PNG.
         /// </returns>
-        [McpServerTool(Name = "window_picture"), Description("A PNG picture of the running window's drawing area (the drawing, original page, photo or overview shown), drawn by the window itself into a bitmap - never a screen capture, so other windows on the desktop are never in it.")]
+        [McpServerTool(Name = "window_picture"), Description("A PNG picture of the window's drawing area (the drawing, original page, photo or overview shown), drawn by the window itself into a bitmap - never a screen capture, so other windows on the desktop are never in it.")]
         public async Task<CallToolResult> WindowPicture(
-            [Description("The window's process number from window_list; empty when only one window runs")] string? window = null,
+            [Description("The window's process number from window_list; may be left empty")] string? window = null,
             [Description("The largest width in pixels (the picture is scaled down to it); 0 for the size on screen")] int maxWidth = 0)
         {
-            string pipe = PickWindow(window);
-            WindowLinkReply r = await Ask(pipe, WindowTopics.Picture, maxWidth > 0 ? maxWidth.ToString(System.Globalization.CultureInfo.InvariantCulture) : "").ConfigureAwait(false);
-            if (r.Kind != WindowLinkReplyKind.Png)
+            string name = PickWindow(window);
+            WindowReply r = await Ask(name, WindowTopics.Picture, maxWidth > 0 ? maxWidth.ToString(CultureInfo.InvariantCulture) : "").ConfigureAwait(false);
+            if (r.Kind != WindowReplyKind.Png)
                 throw new McpException("The window did not give a picture: " + r.Text);
             return new CallToolResult
             {
                 Content = new List<ContentBlock>
                 {
-                    new TextContentBlock { Text = "The drawing area of " + pipe + ", " + r.Data.Length + " bytes of PNG." },
+                    new TextContentBlock { Text = "The drawing area of " + name + ", " + r.Data.Length + " bytes of PNG." },
                     ImageContentBlock.FromBytes(r.Data, "image/png"),
                 },
             };
         }
 
         private static string NoWindow()
-            => "No RetroSchematic window is running on this computer for this user, so there is nothing to ask. Start the window (RetroSchematic) and ask again.";
+            => "These tools run without a RetroSchematic window, so there is no window to ask. The MCP server is part of the window program: start RetroSchematic and connect to it.";
 
         private async Task<string> AskText(string? window, string topic)
         {
-            WindowLinkReply r = await Ask(PickWindow(window), topic, "").ConfigureAwait(false);
-            if (r.Kind == WindowLinkReplyKind.Error)
+            WindowReply r = await Ask(PickWindow(window), topic, "").ConfigureAwait(false);
+            if (r.Kind == WindowReplyKind.Error)
                 throw new McpException(r.Text);
             return r.Text;
         }
 
-        private async Task<WindowLinkReply> Ask(string pipe, string topic, string argument)
+        // the window answers at once: the call already runs on its UI thread
+        private Task<WindowReply> Ask(string name, string topic, string argument)
         {
+            IWindowHost w = Window ?? throw new McpException(NoWindow());
             try
             {
-                return await WindowClient.AskAsync(pipe, topic, argument, WindowTimeoutMs).ConfigureAwait(false);
+                return Task.FromResult(w.Answer(topic, argument));
             }
-            catch (Exception ex) when (ex is IOException || ex is TimeoutException || ex is UnauthorizedAccessException)
+            catch (ArgumentException ex)
             {
-                throw new McpException("Could not ask the window " + pipe + " for " + topic + ": " + ex.Message, ex);
+                // a control topic refuses a bad argument this way
+                throw new McpException(ex.Message, ex);
             }
         }
 
-        private async Task<string> HelloOf(string pipe)
-        {
-            string number = pipe.Substring(Math.Min(pipe.Length, WindowClient.Prefix.Length));
-            try
-            {
-                WindowLinkReply r = await WindowClient.AskAsync(pipe, WindowTopics.Hello, "", WindowTimeoutMs).ConfigureAwait(false);
-                return "window=" + number + ": " + r.Text;
-            }
-            catch (Exception ex) when (ex is IOException || ex is TimeoutException || ex is UnauthorizedAccessException)
-            {
-                // listed but not answering: said, not left out
-                return "window=" + number + ": does not answer (" + ex.Message + ")";
-            }
-        }
-
-        // the pipe of the window asked for; a clear refusal when none or several run
+        // the name of the window asked for; a clear refusal when there is none or another is named
         private string PickWindow(string? window)
         {
-            List<string> names = WindowClient.ListWindows();
-            if (names.Count == 0)
-                throw new McpException(NoWindow());
-            if (!string.IsNullOrWhiteSpace(window))
-            {
-                string w = window.Trim();
-                for (int i = 0; i < names.Count; i++)
-                {
-                    if (names[i] == w || names[i] == WindowClient.Prefix + w)
-                        return names[i];
-                }
-                throw new McpException("No window " + w + " is running. Running: " + Numbers(names) + ".");
-            }
-            if (names.Count > 1)
-                throw new McpException(names.Count + " windows are running: " + Numbers(names) + ". Say which with window= (window_list shows the card each one has open).");
-            return names[0];
-        }
-
-        private string Numbers(List<string> names)
-        {
-            StringBuilder sb = new();
-            for (int i = 0; i < names.Count; i++)
-                sb.Append(i > 0 ? ", " : "").Append(names[i].Substring(Math.Min(names[i].Length, WindowClient.Prefix.Length)));
-            return sb.ToString();
+            IWindowHost w = Window ?? throw new McpException(NoWindow());
+            string number = w.ProcessId.ToString(CultureInfo.InvariantCulture);
+            if (!string.IsNullOrWhiteSpace(window) && window.Trim() != number)
+                throw new McpException("No window " + window.Trim() + " here: this MCP server runs in window " + number + " (each window program has its own server).");
+            return "window " + number;
         }
     }
 }

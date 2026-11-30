@@ -25,58 +25,21 @@ using RetroSchematic.Render;
 namespace RetroSchematic.Desktop
 {
     /// <summary>
-    /// The window link: an in-memory record of what the window shows (<see cref="State"/>),
-    /// kept current as the view changes, and the local pipe that answers questions about it
-    /// (<see cref="WindowLinkServer"/>; the MCP server's <c>window_*</c> tools ask it).
+    /// What the window shows, for the MCP window tools: an in-memory record of what the window
+    /// shows (<see cref="State"/>), kept current as the view changes, and the answers to the
+    /// window topics (<see cref="Answer"/>), which the MCP server in this program asks directly.
     /// </summary>
     public partial class MainWindow
     {
-        private WindowLinkServer? _link;
         private bool _statePending;
         private bool _stateHooked;
         private DispatcherTimer? _stateTimer;
 
         /// <summary>
         /// What the window shows now. Filled on the UI thread each time the view, the pick or the
-        /// status bar may have changed, and again for every window link request.
+        /// status bar may have changed, and again for every MCP window tool call.
         /// </summary>
         public ShownState State { get; } = new();
-
-        /// <summary>
-        /// The window link served, or null when it is not started.
-        /// </summary>
-        public WindowLinkServer? Link => _link;
-
-        /// <summary>
-        /// Starts the window link: the pipe answers until the window closes.
-        /// </summary>
-        /// <param name="pipeName">
-        /// The pipe name; null for <see cref="WindowLinkServer.NameForThisProcess"/>.
-        /// </param>
-        /// <returns>
-        /// The server.
-        /// </returns>
-        public WindowLinkServer StartLink(string? pipeName = null)
-        {
-            if (_link != null)
-                return _link;
-            HookState();
-            RefreshState();
-            _link = new WindowLinkServer(pipeName ?? WindowLinkServer.NameForThisProcess(), AnswerOnUiThreadAsync);
-            _link.Start();
-            Closed += OnLinkWindowClosed;
-            return _link;
-        }
-
-        /// <summary>
-        /// Stops the window link, if it runs.
-        /// </summary>
-        public void StopLink()
-        {
-            _link?.Dispose();
-            _link = null;
-            _stateTimer?.Stop();
-        }
 
         /// <summary>
         /// Fills <see cref="State"/> from what the window shows now. Must run on the UI thread.
@@ -148,13 +111,13 @@ namespace RetroSchematic.Desktop
                 s.Warnings.Add(u.LoadProblem);
             if (ReadBar.IsVisible && !string.IsNullOrEmpty(ReadStatus.Text))
                 s.Warnings.Add("reading bar: " + ReadStatus.Text);
-            if (_link?.LastProblem != null)
-                s.Warnings.Add("window link: " + _link.LastProblem);
+            if (_mcpProblem.Length > 0)
+                s.Warnings.Add(_mcpProblem);
             s.EndFill();
         }
 
         /// <summary>
-        /// Answers one window link request. Must run on the UI thread.
+        /// Answers one window topic (an MCP window tool). Must run on the UI thread.
         /// </summary>
         /// <param name="topic">
         /// The topic (<see cref="WindowTopics"/>).
@@ -166,30 +129,30 @@ namespace RetroSchematic.Desktop
         /// <returns>
         /// The answer.
         /// </returns>
-        public WindowLinkReply Answer(string topic, string argument)
+        public WindowReply Answer(string topic, string argument)
         {
             // every answer reads the window as it is at this moment
             RefreshState();
             switch (topic)
             {
                 case WindowTopics.Topics:
-                    return WindowLinkReply.FromText(WindowTopics.Describe());
+                    return WindowReply.FromText(WindowTopics.Describe());
                 case WindowTopics.Hello:
-                    return WindowLinkReply.FromText(State.HelloText());
+                    return WindowReply.FromText(State.HelloText());
                 case WindowTopics.View:
-                    return WindowLinkReply.FromText(State.ViewAnswer());
+                    return WindowReply.FromText(State.ViewAnswer());
                 case WindowTopics.Selection:
-                    return WindowLinkReply.FromText(State.SelectionAnswer());
+                    return WindowReply.FromText(State.SelectionAnswer());
                 case WindowTopics.Problems:
-                    return WindowLinkReply.FromText(ProblemsText());
+                    return WindowReply.FromText(ProblemsText());
                 case WindowTopics.Picture:
                     return Picture(argument);
                 default:
                     // the topics that change what the window shows or holds (MainWindow.Control.cs)
-                    WindowLinkReply? done = AnswerControl(topic, argument);
+                    WindowReply? done = AnswerControl(topic, argument);
                     if (done != null)
                         return done;
-                    return WindowLinkReply.FromError("No topic called '" + topic + "'. The topics are:\n" + WindowTopics.Describe());
+                    return WindowReply.FromError("No topic called '" + topic + "'. The topics are:\n" + WindowTopics.Describe());
             }
         }
 
@@ -232,21 +195,17 @@ namespace RetroSchematic.Desktop
             return sb.ToString();
         }
 
-        // the link's requests come on a pool thread; the window is read on its own thread
-        private Task<WindowLinkReply> AnswerOnUiThreadAsync(string topic, string argument)
-            => Dispatcher.UIThread.InvokeAsync(() => Answer(topic, argument)).GetTask();
-
-        private WindowLinkReply Picture(string argument)
+        private WindowReply Picture(string argument)
         {
             Control area = DrawingArea;
             int w = (int)Math.Ceiling(area.Bounds.Width), h = (int)Math.Ceiling(area.Bounds.Height);
             if (w <= 0 || h <= 0)
-                return WindowLinkReply.FromError("The drawing area has no size yet (the window is not shown or is minimised).");
+                return WindowReply.FromError("The drawing area has no size yet (the window is not shown or is minimised).");
             double scale = 1;
             if (argument.Length > 0)
             {
                 if (!int.TryParse(argument, NumberStyles.Integer, CultureInfo.InvariantCulture, out int most) || most < 16)
-                    return WindowLinkReply.FromError("The picture argument is the largest width in pixels (16 or more), or empty; '" + argument + "' is not.");
+                    return WindowReply.FromError("The picture argument is the largest width in pixels (16 or more), or empty; '" + argument + "' is not.");
                 if (w > most)
                     scale = (double)most / w;
             }
@@ -256,7 +215,7 @@ namespace RetroSchematic.Desktop
             bmp.Render(area);
             using MemoryStream ms = new();
             bmp.Save(ms);
-            return WindowLinkReply.FromPng(ms.ToArray());
+            return WindowReply.FromPng(ms.ToArray());
         }
 
         private string ViewInWords()
@@ -340,6 +299,5 @@ namespace RetroSchematic.Desktop
             Dispatcher.UIThread.Post(RefreshState, DispatcherPriority.Background);
         }
 
-        private void OnLinkWindowClosed(object? sender, EventArgs e) => StopLink();
     }
 }
