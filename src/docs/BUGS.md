@@ -1055,19 +1055,34 @@ III-2-10 (Fig. III.2.4, III.2.5) gives the ND-100 one. Both are read into the ca
   (folder 322650): "PCB 6027 - ND-100 backwiring 20 Pos", 21 card positions (the title says 20),
   position 1 only for the CPU card, 4 layers, 105 x 435 mm, print A, ECO B; power -15, +15, +12,
   +5, +5 standby, ground, plus power-fail sense, memory inhibit and an.ret. The back holds no
-  parts. Which end of each pair goes to +5 V is not proven, and which
-  lines each pack terminates is open, so no level is set; an ND-100 let-go line reads Z.
-  ND-06.016.01 Figure II.4.2 "Bus Termination Circuitry" is about ending a bus cycle (the
-  timeout), not the resistors, so it is not a source for this. The source needed is
-  ND-06.017.01 (not found) or a measurement.
+  parts.
+  **Settled 2026-11-30 by ND's own document** "ND-100 / General Product Information,
+  ND-100-BUS termination", dated 880630, 2 pages (owner's scans; stored per signal as
+  `termination` in catalog/signals/nd-bus-nd100.json, source NDT): BD0-23 220/330 ohm to
+  +5V/GND (3.0 V), the control lines 180/390 ohm to +5V/GND (3.4 V), BREF, BDRY, BINACK, BMCL,
+  BMEM and BMINH 180/390 ohm to +5V standby/GND, both ends alike ("2X"); PA0-3 and the IDENT,
+  GRANT and CONTR chains not terminated. The 180 or 220 ohm resistor goes to +5V, the 390 or 330
+  ohm to ground. So polarity, values and which lines are READ now. Still open: which pack
+  and pack pin carries which line on a real board, and the meaning of the red wires. Its
+  disagreements with the 1980 table (a17 SEMRQ vs PANREQ, b18 BPARERR vs BPERR, source/used
+  codes) are listed in that file's `disagreementsTermination`, not settled.
+  **Not modelled yet:** the simulator still leaves an ND-100 let-go line at Z; the signals carry
+  `termination` but no `idle`, because giving them `idle` changes what the simulator reads and
+  that is the owner's decision. ND-06.016.01 Figure II.4.2 "Bus Termination Circuitry" is about
+  ending a bus cycle (the timeout), not the resistors.
   The ND-100 Compact backwiring 324409 (PCB 6036, 12 slots; photos in the ND PCB catalogue,
   folder 324409) has the same layout at both ends: six standing packs between the first two
   slots and one flat pack at the end, red on one board and yellow on the other. Read on the red
   board: the flat pack "M08B 8502 / R180/390" (8 pins), the standing packs "M10-5" with a blurred
   "...180/390..." (10 pins), Bourns logo on both; so 180/390 ohm there, not 220/330 (inferred,
-  the print is blurred). The yellow packs show no readable value. The 4-slot design sheet
-  `sheets/nd-100/324409-nd-100-backwiring-4-slot.rsc` fits these packs by owner decision, with
-  every line assignment and the +5V/ground end open (docs/324409-4-slot-reading.md).
+  the print is blurred). The yellow packs show no readable value. CONFLICT, left open: the
+  880630 document asks for 220/330 on BD, and DIL packs (not SIL) on the +5V lines; the Compact
+  photos show only SIL packs and read only 180/390. Whether the Compact differs or the blurred
+  print was misread is not known. The 4-slot design sheet
+  `sheets/nd-100/324409-nd-100-backwiring-4-slot.rsc` is wired from the 880630 document (three
+  220/330 packs on BD, three 180/390 on the control lines, the 8-pin 180/390 pack on the six
+  +5V standby lines, which it holds exactly); the pack pin order is a layout choice
+  (docs/324409-4-slot-reading.md).
 - ND-100 gaps no manual gives (data 40 ns before BIOXE and BINACK 75 ns after BINPUT come from
   the ND-120 Verilog/PAL; the others are 0 ns).
 - No ND-100 card is tested with a cycle. 3207's SCSI register map is now in

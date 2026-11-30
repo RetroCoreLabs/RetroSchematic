@@ -88,8 +88,13 @@ What BD holds between cycles (sheet 2A11): each DM8831 input comes from a 74175 
 its outputs until the next rising clock, so the CPU keeps driving the last value latched by IBS1
 on BD between cycles. Where IBS1 comes from and when it pulses is not on this sheet and was not traced: so "the last value the CPU wrote" is inferred, not proven
 for every instruction. This matches what the catalogue already does (`wdaNotGiven: keep`).
-BA12-BA17: open. ND-100: no `idle` (termination open,
-docs/BUGS.md B36).
+BA12-BA17: open. ND-100: no `idle` yet. The termination itself is now read (2026-11-30): each
+ND-100 signal holds `termination` (`value` such as `220/330 ohm to +5V/GND`, `180/390 ohm to +5V
+standby/GND` or `none`), from source NDT, "ND-100 / General Product Information, ND-100-BUS
+termination", dated 880630, 2 pages; its note gives the rest level (3.0 V on BD, 3.4 V on the
+control lines), the pack kind and that table's source/used codes. `disagreementsTermination`
+lists where that table differs from the 1980 one. The simulator does not read `termination`;
+turning it into `idle` is an owner decision (docs/BUGS.md B36).
 
 Both files hold iox write and iox read (2026-11-29). The handshake is the script step
 wait SIGNAL active max T, which fails at the bus timeout when no card answers.
@@ -114,7 +119,7 @@ Both files hold iox write and iox read (2026-11-29). The handshake is the script
 - Bus release (2026-11-29, read from the page images): the ND-100 write lets BD go when BIOXE
   drops (Fig. III.2.4, printed III-2-8; printed III-2-9 "the NORD-100 bus is released"); the
   read lets it go at BINPUT (Fig. III.2.5). On ND-100 a let-go line reads Z: the termination
-  level is open (docs/BUGS.md B36). NORD-10: see `cpuDrivers` and `idle` above; Figs. 3 and 4 end
+  is read (`termination`) but not yet modelled (docs/BUGS.md B36). NORD-10: see `cpuDrivers` and `idle` above; Figs. 3 and 4 end
   only the VALID window, and the CPU's drawings show its drivers stay on.
 
 ## Sources

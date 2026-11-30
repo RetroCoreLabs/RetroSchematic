@@ -189,7 +189,7 @@ Blocks follow FORMAT.md, "Format version 2". Buses follow FORMAT.md, `layout.bus
 The engine and its MCP tools are in `Model/Sim/` and docs/MCP-COVERAGE.md. Still open:
 
 - IOX cycles: when the card drops its answer is in no document; the ND-100 bus termination
-  level is open; the NORD-10 CPU's BD driver enable delay is not on sheet 2A11 (BUGS.md B36); register read and write need a card's register list (B37); whole-card
+  is read (880630 document) but not modelled as `idle` (owner decision); the NORD-10 CPU's BD driver enable delay is not on sheet 2A11 (BUGS.md B36); register read and write need a card's register list (B37); whole-card
   values the reading does not give (B38);
 - 3207 (SCSI/floppy) register reads and writes: the ND-100 cycle is built and the register map
   is in docs/3207-reading.md (memory address register settled 2026-11-30); the address decode

@@ -2,8 +2,8 @@
   "format": "nd-netlist",
   "formatVersion": 1,
   "file": {
-    "revision": 2,
-    "modified": "2026-11-30T15:28:47Z"
+    "revision": 3,
+    "modified": "2026-11-30T15:58:29Z"
   },
   "sheet": {
     "id": "324409-4",
@@ -14,92 +14,92 @@
     "source": {
       "document": ""
     },
-    "note": "A design sheet, not a reading of an ND drawing: no ND drawing of 324409 is known. It cuts the 12-slot ND-100 Compact backwiring (PCB 6036, part 324409) down to 4 slots, for a later KiCad board. Bus pins come from the ND-100 C plug table; chains, position codes, power and termination are inferred or open, see docs/324409-4-slot-reading.md."
+    "note": "A design sheet, not a reading of an ND drawing: no ND drawing of 324409 is known. It cuts the 12-slot ND-100 Compact backwiring (PCB 6036, part 324409) down to 4 slots, for a later KiCad board. Bus pins come from the ND-100 C plug table; termination lines, values and rails from ND-100 / General Product Information, ND-100-BUS termination, dated 880630, 2 pages; chains, position codes and the pack pin order are inferred or open, see docs/324409-4-slot-reading.md."
   },
   "parts": [
     {
       "ref": "RN-L1",
-      "type": "4610X104_181/391",
-      "confidence": "inferred",
-      "note": "Value 180/390 ohm (the 181/391 in the type), inferred from the marking. Bus termination pack at the slot 1 (PL1) end (the real 12-slot board has six standing packs between its first two slots and one flat pack at the end, at both ends). Marking \"M10-5\" and \"...180/390... 8104\" (Bourns logo), read on the red board, a standing pack; the value line is blurred. 10 pins seen. The type 46nnX104 is used for its dual terminator pin rule (pins 1 and 10 common, each other pin one line); that this part follows that rule is inferred from the two values, not from a datasheet of the M-marked part. Fitted by owner decision 2026-11-30; which common pin goes to +5V and which lines it terminates are open. The yellow packs on the other photo board show no readable value."
+      "type": "4610X104_221/331",
+      "confidence": "read",
+      "note": "Bus termination pack at the slot 1 (PL1) end. Value 220/330 ohm and rail (+5V and ground) READ from ND-100 / General Product Information, ND-100-BUS termination, dated 880630, 2 pages: the 24 BD lines are terminated 220/330 ohm, the same at both ends. Pin rule of the Bourns 4600X dual terminator (catalog/passives/bourns-4600x-104.json): pin 1 common for R2, pin 10 common for R1, so pin 1 goes to GND (330 ohm) and pin 10 to +5V (220 ohm). The document asks for DIL packs on the +5V lines and SIL packs on the +5V standby lines; this design uses SIL packs throughout, as on the Compact photos. Which pack and pack pin carries which line is a layout choice of this design (lines in pin-table order); on the real 324409 board it is OPEN. Photo reading of the real board: standing packs \"M10-5 ...180/390... 8104\", flat 8-pin pack \"M08B 8502 R180/390\" (Bourns), both blurred; that the Compact fits 220/330 packs on BD as the document asks is OPEN (the photos saw only 180/390), see docs/324409-4-slot-reading.md."
     },
     {
       "ref": "RN-L2",
-      "type": "4610X104_181/391",
-      "confidence": "inferred",
-      "note": "Value 180/390 ohm (the 181/391 in the type), inferred from the marking. Bus termination pack at the slot 1 (PL1) end (the real 12-slot board has six standing packs between its first two slots and one flat pack at the end, at both ends). Marking \"M10-5\" and \"...180/390... 8104\" (Bourns logo), read on the red board, a standing pack; the value line is blurred. 10 pins seen. The type 46nnX104 is used for its dual terminator pin rule (pins 1 and 10 common, each other pin one line); that this part follows that rule is inferred from the two values, not from a datasheet of the M-marked part. Fitted by owner decision 2026-11-30; which common pin goes to +5V and which lines it terminates are open. The yellow packs on the other photo board show no readable value."
+      "type": "4610X104_221/331",
+      "confidence": "read",
+      "note": "Bus termination pack at the slot 1 (PL1) end. Value 220/330 ohm and rail (+5V and ground) READ from ND-100 / General Product Information, ND-100-BUS termination, dated 880630, 2 pages: the 24 BD lines are terminated 220/330 ohm, the same at both ends. Pin rule of the Bourns 4600X dual terminator (catalog/passives/bourns-4600x-104.json): pin 1 common for R2, pin 10 common for R1, so pin 1 goes to GND (330 ohm) and pin 10 to +5V (220 ohm). The document asks for DIL packs on the +5V lines and SIL packs on the +5V standby lines; this design uses SIL packs throughout, as on the Compact photos. Which pack and pack pin carries which line is a layout choice of this design (lines in pin-table order); on the real 324409 board it is OPEN. Photo reading of the real board: standing packs \"M10-5 ...180/390... 8104\", flat 8-pin pack \"M08B 8502 R180/390\" (Bourns), both blurred; that the Compact fits 220/330 packs on BD as the document asks is OPEN (the photos saw only 180/390), see docs/324409-4-slot-reading.md."
     },
     {
       "ref": "RN-L3",
-      "type": "4610X104_181/391",
-      "confidence": "inferred",
-      "note": "Value 180/390 ohm (the 181/391 in the type), inferred from the marking. Bus termination pack at the slot 1 (PL1) end (the real 12-slot board has six standing packs between its first two slots and one flat pack at the end, at both ends). Marking \"M10-5\" and \"...180/390... 8104\" (Bourns logo), read on the red board, a standing pack; the value line is blurred. 10 pins seen. The type 46nnX104 is used for its dual terminator pin rule (pins 1 and 10 common, each other pin one line); that this part follows that rule is inferred from the two values, not from a datasheet of the M-marked part. Fitted by owner decision 2026-11-30; which common pin goes to +5V and which lines it terminates are open. The yellow packs on the other photo board show no readable value."
+      "type": "4610X104_221/331",
+      "confidence": "read",
+      "note": "Bus termination pack at the slot 1 (PL1) end. Value 220/330 ohm and rail (+5V and ground) READ from ND-100 / General Product Information, ND-100-BUS termination, dated 880630, 2 pages: the 24 BD lines are terminated 220/330 ohm, the same at both ends. Pin rule of the Bourns 4600X dual terminator (catalog/passives/bourns-4600x-104.json): pin 1 common for R2, pin 10 common for R1, so pin 1 goes to GND (330 ohm) and pin 10 to +5V (220 ohm). The document asks for DIL packs on the +5V lines and SIL packs on the +5V standby lines; this design uses SIL packs throughout, as on the Compact photos. Which pack and pack pin carries which line is a layout choice of this design (lines in pin-table order); on the real 324409 board it is OPEN. Photo reading of the real board: standing packs \"M10-5 ...180/390... 8104\", flat 8-pin pack \"M08B 8502 R180/390\" (Bourns), both blurred; that the Compact fits 220/330 packs on BD as the document asks is OPEN (the photos saw only 180/390), see docs/324409-4-slot-reading.md."
     },
     {
       "ref": "RN-L4",
       "type": "4610X104_181/391",
-      "confidence": "inferred",
-      "note": "Value 180/390 ohm (the 181/391 in the type), inferred from the marking. Bus termination pack at the slot 1 (PL1) end (the real 12-slot board has six standing packs between its first two slots and one flat pack at the end, at both ends). Marking \"M10-5\" and \"...180/390... 8104\" (Bourns logo), read on the red board, a standing pack; the value line is blurred. 10 pins seen. The type 46nnX104 is used for its dual terminator pin rule (pins 1 and 10 common, each other pin one line); that this part follows that rule is inferred from the two values, not from a datasheet of the M-marked part. Fitted by owner decision 2026-11-30; which common pin goes to +5V and which lines it terminates are open. The yellow packs on the other photo board show no readable value."
+      "confidence": "read",
+      "note": "Bus termination pack at the slot 1 (PL1) end. Value 180/390 ohm and rail (+5V and ground) READ from ND-100 / General Product Information, ND-100-BUS termination, dated 880630, 2 pages: the control lines are terminated 180/390 ohm, the same at both ends. Pin rule of the Bourns 4600X dual terminator (catalog/passives/bourns-4600x-104.json): pin 1 common for R2, pin 10 common for R1, so pin 1 goes to GND (390 ohm) and pin 10 to +5V (180 ohm). The document asks for DIL packs on the +5V lines and SIL packs on the +5V standby lines; this design uses SIL packs throughout, as on the Compact photos. Which pack and pack pin carries which line is a layout choice of this design (lines in pin-table order); on the real 324409 board it is OPEN. Photo reading of the real board: standing packs \"M10-5 ...180/390... 8104\", flat 8-pin pack \"M08B 8502 R180/390\" (Bourns), both blurred; that the Compact fits 220/330 packs on BD as the document asks is OPEN (the photos saw only 180/390), see docs/324409-4-slot-reading.md."
     },
     {
       "ref": "RN-L5",
       "type": "4610X104_181/391",
-      "confidence": "inferred",
-      "note": "Value 180/390 ohm (the 181/391 in the type), inferred from the marking. Bus termination pack at the slot 1 (PL1) end (the real 12-slot board has six standing packs between its first two slots and one flat pack at the end, at both ends). Marking \"M10-5\" and \"...180/390... 8104\" (Bourns logo), read on the red board, a standing pack; the value line is blurred. 10 pins seen. The type 46nnX104 is used for its dual terminator pin rule (pins 1 and 10 common, each other pin one line); that this part follows that rule is inferred from the two values, not from a datasheet of the M-marked part. Fitted by owner decision 2026-11-30; which common pin goes to +5V and which lines it terminates are open. The yellow packs on the other photo board show no readable value."
+      "confidence": "read",
+      "note": "Bus termination pack at the slot 1 (PL1) end. Value 180/390 ohm and rail (+5V and ground) READ from ND-100 / General Product Information, ND-100-BUS termination, dated 880630, 2 pages: the control lines are terminated 180/390 ohm, the same at both ends. Pin rule of the Bourns 4600X dual terminator (catalog/passives/bourns-4600x-104.json): pin 1 common for R2, pin 10 common for R1, so pin 1 goes to GND (390 ohm) and pin 10 to +5V (180 ohm). The document asks for DIL packs on the +5V lines and SIL packs on the +5V standby lines; this design uses SIL packs throughout, as on the Compact photos. Which pack and pack pin carries which line is a layout choice of this design (lines in pin-table order); on the real 324409 board it is OPEN. Photo reading of the real board: standing packs \"M10-5 ...180/390... 8104\", flat 8-pin pack \"M08B 8502 R180/390\" (Bourns), both blurred; that the Compact fits 220/330 packs on BD as the document asks is OPEN (the photos saw only 180/390), see docs/324409-4-slot-reading.md."
     },
     {
       "ref": "RN-L6",
       "type": "4610X104_181/391",
-      "confidence": "inferred",
-      "note": "Value 180/390 ohm (the 181/391 in the type), inferred from the marking. Bus termination pack at the slot 1 (PL1) end (the real 12-slot board has six standing packs between its first two slots and one flat pack at the end, at both ends). Marking \"M10-5\" and \"...180/390... 8104\" (Bourns logo), read on the red board, a standing pack; the value line is blurred. 10 pins seen. The type 46nnX104 is used for its dual terminator pin rule (pins 1 and 10 common, each other pin one line); that this part follows that rule is inferred from the two values, not from a datasheet of the M-marked part. Fitted by owner decision 2026-11-30; which common pin goes to +5V and which lines it terminates are open. The yellow packs on the other photo board show no readable value."
+      "confidence": "read",
+      "note": "Bus termination pack at the slot 1 (PL1) end. Value 180/390 ohm and rail (+5V and ground) READ from ND-100 / General Product Information, ND-100-BUS termination, dated 880630, 2 pages: the control lines are terminated 180/390 ohm, the same at both ends. Pin rule of the Bourns 4600X dual terminator (catalog/passives/bourns-4600x-104.json): pin 1 common for R2, pin 10 common for R1, so pin 1 goes to GND (390 ohm) and pin 10 to +5V (180 ohm). The document asks for DIL packs on the +5V lines and SIL packs on the +5V standby lines; this design uses SIL packs throughout, as on the Compact photos. Which pack and pack pin carries which line is a layout choice of this design (lines in pin-table order); on the real 324409 board it is OPEN. Photo reading of the real board: standing packs \"M10-5 ...180/390... 8104\", flat 8-pin pack \"M08B 8502 R180/390\" (Bourns), both blurred; that the Compact fits 220/330 packs on BD as the document asks is OPEN (the photos saw only 180/390), see docs/324409-4-slot-reading.md."
     },
     {
       "ref": "RN-L7",
       "type": "4608X104_181/391",
-      "confidence": "inferred",
-      "note": "Value 180/390 ohm (the 181/391 in the type), inferred from the marking. Bus termination pack at the slot 1 (PL1) end (the real 12-slot board has six standing packs between its first two slots and one flat pack at the end, at both ends). Marking \"M08B 8502 / R180/390\" (Bourns logo), read on the red board, the flat pack by the power terminals; the value line is readable but blurred. 8 pins seen. The type 46nnX104 is used for its dual terminator pin rule (pins 1 and 8 common, each other pin one line); that this part follows that rule is inferred from the two values, not from a datasheet of the M-marked part. Fitted by owner decision 2026-11-30; which common pin goes to +5V and which lines it terminates are open. The yellow packs on the other photo board show no readable value."
+      "confidence": "read",
+      "note": "Bus termination pack at the slot 1 (PL1) end. Value 180/390 ohm and rail (+5V standby and ground) READ from ND-100 / General Product Information, ND-100-BUS termination, dated 880630, 2 pages: the six lines that ND-100-BUS termination (880630) puts on +5V standby are terminated 180/390 ohm, the same at both ends. Pin rule of the Bourns 4600X dual terminator (catalog/passives/bourns-4600x-104.json): pin 1 common for R2, pin 8 common for R1, so pin 1 goes to GND (390 ohm) and pin 8 to +5V standby (180 ohm). The document asks for DIL packs on the +5V lines and SIL packs on the +5V standby lines; this design uses SIL packs throughout, as on the Compact photos. Which pack and pack pin carries which line is a layout choice of this design (lines in pin-table order); on the real 324409 board it is OPEN. Photo reading of the real board: standing packs \"M10-5 ...180/390... 8104\", flat 8-pin pack \"M08B 8502 R180/390\" (Bourns), both blurred; that the Compact fits 220/330 packs on BD as the document asks is OPEN (the photos saw only 180/390), see docs/324409-4-slot-reading.md."
     },
     {
       "ref": "RN-R1",
-      "type": "4610X104_181/391",
-      "confidence": "inferred",
-      "note": "Value 180/390 ohm (the 181/391 in the type), inferred from the marking. Bus termination pack at the slot 4 end (the real 12-slot board has six standing packs between its first two slots and one flat pack at the end, at both ends). Marking \"M10-5\" and \"...180/390... 8104\" (Bourns logo), read on the red board, a standing pack; the value line is blurred. 10 pins seen. The type 46nnX104 is used for its dual terminator pin rule (pins 1 and 10 common, each other pin one line); that this part follows that rule is inferred from the two values, not from a datasheet of the M-marked part. Fitted by owner decision 2026-11-30; which common pin goes to +5V and which lines it terminates are open. The yellow packs on the other photo board show no readable value."
+      "type": "4610X104_221/331",
+      "confidence": "read",
+      "note": "Bus termination pack at the slot 4 end. Value 220/330 ohm and rail (+5V and ground) READ from ND-100 / General Product Information, ND-100-BUS termination, dated 880630, 2 pages: the 24 BD lines are terminated 220/330 ohm, the same at both ends. Pin rule of the Bourns 4600X dual terminator (catalog/passives/bourns-4600x-104.json): pin 1 common for R2, pin 10 common for R1, so pin 1 goes to GND (330 ohm) and pin 10 to +5V (220 ohm). The document asks for DIL packs on the +5V lines and SIL packs on the +5V standby lines; this design uses SIL packs throughout, as on the Compact photos. Which pack and pack pin carries which line is a layout choice of this design (lines in pin-table order); on the real 324409 board it is OPEN. Photo reading of the real board: standing packs \"M10-5 ...180/390... 8104\", flat 8-pin pack \"M08B 8502 R180/390\" (Bourns), both blurred; that the Compact fits 220/330 packs on BD as the document asks is OPEN (the photos saw only 180/390), see docs/324409-4-slot-reading.md."
     },
     {
       "ref": "RN-R2",
-      "type": "4610X104_181/391",
-      "confidence": "inferred",
-      "note": "Value 180/390 ohm (the 181/391 in the type), inferred from the marking. Bus termination pack at the slot 4 end (the real 12-slot board has six standing packs between its first two slots and one flat pack at the end, at both ends). Marking \"M10-5\" and \"...180/390... 8104\" (Bourns logo), read on the red board, a standing pack; the value line is blurred. 10 pins seen. The type 46nnX104 is used for its dual terminator pin rule (pins 1 and 10 common, each other pin one line); that this part follows that rule is inferred from the two values, not from a datasheet of the M-marked part. Fitted by owner decision 2026-11-30; which common pin goes to +5V and which lines it terminates are open. The yellow packs on the other photo board show no readable value."
+      "type": "4610X104_221/331",
+      "confidence": "read",
+      "note": "Bus termination pack at the slot 4 end. Value 220/330 ohm and rail (+5V and ground) READ from ND-100 / General Product Information, ND-100-BUS termination, dated 880630, 2 pages: the 24 BD lines are terminated 220/330 ohm, the same at both ends. Pin rule of the Bourns 4600X dual terminator (catalog/passives/bourns-4600x-104.json): pin 1 common for R2, pin 10 common for R1, so pin 1 goes to GND (330 ohm) and pin 10 to +5V (220 ohm). The document asks for DIL packs on the +5V lines and SIL packs on the +5V standby lines; this design uses SIL packs throughout, as on the Compact photos. Which pack and pack pin carries which line is a layout choice of this design (lines in pin-table order); on the real 324409 board it is OPEN. Photo reading of the real board: standing packs \"M10-5 ...180/390... 8104\", flat 8-pin pack \"M08B 8502 R180/390\" (Bourns), both blurred; that the Compact fits 220/330 packs on BD as the document asks is OPEN (the photos saw only 180/390), see docs/324409-4-slot-reading.md."
     },
     {
       "ref": "RN-R3",
-      "type": "4610X104_181/391",
-      "confidence": "inferred",
-      "note": "Value 180/390 ohm (the 181/391 in the type), inferred from the marking. Bus termination pack at the slot 4 end (the real 12-slot board has six standing packs between its first two slots and one flat pack at the end, at both ends). Marking \"M10-5\" and \"...180/390... 8104\" (Bourns logo), read on the red board, a standing pack; the value line is blurred. 10 pins seen. The type 46nnX104 is used for its dual terminator pin rule (pins 1 and 10 common, each other pin one line); that this part follows that rule is inferred from the two values, not from a datasheet of the M-marked part. Fitted by owner decision 2026-11-30; which common pin goes to +5V and which lines it terminates are open. The yellow packs on the other photo board show no readable value."
+      "type": "4610X104_221/331",
+      "confidence": "read",
+      "note": "Bus termination pack at the slot 4 end. Value 220/330 ohm and rail (+5V and ground) READ from ND-100 / General Product Information, ND-100-BUS termination, dated 880630, 2 pages: the 24 BD lines are terminated 220/330 ohm, the same at both ends. Pin rule of the Bourns 4600X dual terminator (catalog/passives/bourns-4600x-104.json): pin 1 common for R2, pin 10 common for R1, so pin 1 goes to GND (330 ohm) and pin 10 to +5V (220 ohm). The document asks for DIL packs on the +5V lines and SIL packs on the +5V standby lines; this design uses SIL packs throughout, as on the Compact photos. Which pack and pack pin carries which line is a layout choice of this design (lines in pin-table order); on the real 324409 board it is OPEN. Photo reading of the real board: standing packs \"M10-5 ...180/390... 8104\", flat 8-pin pack \"M08B 8502 R180/390\" (Bourns), both blurred; that the Compact fits 220/330 packs on BD as the document asks is OPEN (the photos saw only 180/390), see docs/324409-4-slot-reading.md."
     },
     {
       "ref": "RN-R4",
       "type": "4610X104_181/391",
-      "confidence": "inferred",
-      "note": "Value 180/390 ohm (the 181/391 in the type), inferred from the marking. Bus termination pack at the slot 4 end (the real 12-slot board has six standing packs between its first two slots and one flat pack at the end, at both ends). Marking \"M10-5\" and \"...180/390... 8104\" (Bourns logo), read on the red board, a standing pack; the value line is blurred. 10 pins seen. The type 46nnX104 is used for its dual terminator pin rule (pins 1 and 10 common, each other pin one line); that this part follows that rule is inferred from the two values, not from a datasheet of the M-marked part. Fitted by owner decision 2026-11-30; which common pin goes to +5V and which lines it terminates are open. The yellow packs on the other photo board show no readable value."
+      "confidence": "read",
+      "note": "Bus termination pack at the slot 4 end. Value 180/390 ohm and rail (+5V and ground) READ from ND-100 / General Product Information, ND-100-BUS termination, dated 880630, 2 pages: the control lines are terminated 180/390 ohm, the same at both ends. Pin rule of the Bourns 4600X dual terminator (catalog/passives/bourns-4600x-104.json): pin 1 common for R2, pin 10 common for R1, so pin 1 goes to GND (390 ohm) and pin 10 to +5V (180 ohm). The document asks for DIL packs on the +5V lines and SIL packs on the +5V standby lines; this design uses SIL packs throughout, as on the Compact photos. Which pack and pack pin carries which line is a layout choice of this design (lines in pin-table order); on the real 324409 board it is OPEN. Photo reading of the real board: standing packs \"M10-5 ...180/390... 8104\", flat 8-pin pack \"M08B 8502 R180/390\" (Bourns), both blurred; that the Compact fits 220/330 packs on BD as the document asks is OPEN (the photos saw only 180/390), see docs/324409-4-slot-reading.md."
     },
     {
       "ref": "RN-R5",
       "type": "4610X104_181/391",
-      "confidence": "inferred",
-      "note": "Value 180/390 ohm (the 181/391 in the type), inferred from the marking. Bus termination pack at the slot 4 end (the real 12-slot board has six standing packs between its first two slots and one flat pack at the end, at both ends). Marking \"M10-5\" and \"...180/390... 8104\" (Bourns logo), read on the red board, a standing pack; the value line is blurred. 10 pins seen. The type 46nnX104 is used for its dual terminator pin rule (pins 1 and 10 common, each other pin one line); that this part follows that rule is inferred from the two values, not from a datasheet of the M-marked part. Fitted by owner decision 2026-11-30; which common pin goes to +5V and which lines it terminates are open. The yellow packs on the other photo board show no readable value."
+      "confidence": "read",
+      "note": "Bus termination pack at the slot 4 end. Value 180/390 ohm and rail (+5V and ground) READ from ND-100 / General Product Information, ND-100-BUS termination, dated 880630, 2 pages: the control lines are terminated 180/390 ohm, the same at both ends. Pin rule of the Bourns 4600X dual terminator (catalog/passives/bourns-4600x-104.json): pin 1 common for R2, pin 10 common for R1, so pin 1 goes to GND (390 ohm) and pin 10 to +5V (180 ohm). The document asks for DIL packs on the +5V lines and SIL packs on the +5V standby lines; this design uses SIL packs throughout, as on the Compact photos. Which pack and pack pin carries which line is a layout choice of this design (lines in pin-table order); on the real 324409 board it is OPEN. Photo reading of the real board: standing packs \"M10-5 ...180/390... 8104\", flat 8-pin pack \"M08B 8502 R180/390\" (Bourns), both blurred; that the Compact fits 220/330 packs on BD as the document asks is OPEN (the photos saw only 180/390), see docs/324409-4-slot-reading.md."
     },
     {
       "ref": "RN-R6",
       "type": "4610X104_181/391",
-      "confidence": "inferred",
-      "note": "Value 180/390 ohm (the 181/391 in the type), inferred from the marking. Bus termination pack at the slot 4 end (the real 12-slot board has six standing packs between its first two slots and one flat pack at the end, at both ends). Marking \"M10-5\" and \"...180/390... 8104\" (Bourns logo), read on the red board, a standing pack; the value line is blurred. 10 pins seen. The type 46nnX104 is used for its dual terminator pin rule (pins 1 and 10 common, each other pin one line); that this part follows that rule is inferred from the two values, not from a datasheet of the M-marked part. Fitted by owner decision 2026-11-30; which common pin goes to +5V and which lines it terminates are open. The yellow packs on the other photo board show no readable value."
+      "confidence": "read",
+      "note": "Bus termination pack at the slot 4 end. Value 180/390 ohm and rail (+5V and ground) READ from ND-100 / General Product Information, ND-100-BUS termination, dated 880630, 2 pages: the control lines are terminated 180/390 ohm, the same at both ends. Pin rule of the Bourns 4600X dual terminator (catalog/passives/bourns-4600x-104.json): pin 1 common for R2, pin 10 common for R1, so pin 1 goes to GND (390 ohm) and pin 10 to +5V (180 ohm). The document asks for DIL packs on the +5V lines and SIL packs on the +5V standby lines; this design uses SIL packs throughout, as on the Compact photos. Which pack and pack pin carries which line is a layout choice of this design (lines in pin-table order); on the real 324409 board it is OPEN. Photo reading of the real board: standing packs \"M10-5 ...180/390... 8104\", flat 8-pin pack \"M08B 8502 R180/390\" (Bourns), both blurred; that the Compact fits 220/330 packs on BD as the document asks is OPEN (the photos saw only 180/390), see docs/324409-4-slot-reading.md."
     },
     {
       "ref": "RN-R7",
       "type": "4608X104_181/391",
-      "confidence": "inferred",
-      "note": "Value 180/390 ohm (the 181/391 in the type), inferred from the marking. Bus termination pack at the slot 4 end (the real 12-slot board has six standing packs between its first two slots and one flat pack at the end, at both ends). Marking \"M08B 8502 / R180/390\" (Bourns logo), read on the red board, the flat pack by the power terminals; the value line is readable but blurred. 8 pins seen. The type 46nnX104 is used for its dual terminator pin rule (pins 1 and 8 common, each other pin one line); that this part follows that rule is inferred from the two values, not from a datasheet of the M-marked part. Fitted by owner decision 2026-11-30; which common pin goes to +5V and which lines it terminates are open. The yellow packs on the other photo board show no readable value."
+      "confidence": "read",
+      "note": "Bus termination pack at the slot 4 end. Value 180/390 ohm and rail (+5V standby and ground) READ from ND-100 / General Product Information, ND-100-BUS termination, dated 880630, 2 pages: the six lines that ND-100-BUS termination (880630) puts on +5V standby are terminated 180/390 ohm, the same at both ends. Pin rule of the Bourns 4600X dual terminator (catalog/passives/bourns-4600x-104.json): pin 1 common for R2, pin 8 common for R1, so pin 1 goes to GND (390 ohm) and pin 8 to +5V standby (180 ohm). The document asks for DIL packs on the +5V lines and SIL packs on the +5V standby lines; this design uses SIL packs throughout, as on the Compact photos. Which pack and pack pin carries which line is a layout choice of this design (lines in pin-table order); on the real 324409 board it is OPEN. Photo reading of the real board: standing packs \"M10-5 ...180/390... 8104\", flat 8-pin pack \"M08B 8502 R180/390\" (Bourns), both blurred; that the Compact fits 220/330 packs on BD as the document asks is OPEN (the photos saw only 180/390), see docs/324409-4-slot-reading.md."
     }
   ],
   "gates": [],
@@ -350,73 +350,73 @@
         },
         {
           "at": "RN-L1.1",
-          "confidence": "open",
-          "note": "which common pin goes to ground is not known"
+          "confidence": "read",
+          "note": "pull-down common of the pack (pin 1, R2) to ground: ND-100-BUS termination (880630)"
         },
         {
           "at": "RN-L2.1",
-          "confidence": "open",
-          "note": "which common pin goes to ground is not known"
+          "confidence": "read",
+          "note": "pull-down common of the pack (pin 1, R2) to ground: ND-100-BUS termination (880630)"
         },
         {
           "at": "RN-L3.1",
-          "confidence": "open",
-          "note": "which common pin goes to ground is not known"
+          "confidence": "read",
+          "note": "pull-down common of the pack (pin 1, R2) to ground: ND-100-BUS termination (880630)"
         },
         {
           "at": "RN-L4.1",
-          "confidence": "open",
-          "note": "which common pin goes to ground is not known"
+          "confidence": "read",
+          "note": "pull-down common of the pack (pin 1, R2) to ground: ND-100-BUS termination (880630)"
         },
         {
           "at": "RN-L5.1",
-          "confidence": "open",
-          "note": "which common pin goes to ground is not known"
+          "confidence": "read",
+          "note": "pull-down common of the pack (pin 1, R2) to ground: ND-100-BUS termination (880630)"
         },
         {
           "at": "RN-L6.1",
-          "confidence": "open",
-          "note": "which common pin goes to ground is not known"
+          "confidence": "read",
+          "note": "pull-down common of the pack (pin 1, R2) to ground: ND-100-BUS termination (880630)"
         },
         {
           "at": "RN-L7.1",
-          "confidence": "open",
-          "note": "which common pin goes to ground is not known"
+          "confidence": "read",
+          "note": "pull-down common of the pack (pin 1, R2) to ground: ND-100-BUS termination (880630)"
         },
         {
           "at": "RN-R1.1",
-          "confidence": "open",
-          "note": "which common pin goes to ground is not known"
+          "confidence": "read",
+          "note": "pull-down common of the pack (pin 1, R2) to ground: ND-100-BUS termination (880630)"
         },
         {
           "at": "RN-R2.1",
-          "confidence": "open",
-          "note": "which common pin goes to ground is not known"
+          "confidence": "read",
+          "note": "pull-down common of the pack (pin 1, R2) to ground: ND-100-BUS termination (880630)"
         },
         {
           "at": "RN-R3.1",
-          "confidence": "open",
-          "note": "which common pin goes to ground is not known"
+          "confidence": "read",
+          "note": "pull-down common of the pack (pin 1, R2) to ground: ND-100-BUS termination (880630)"
         },
         {
           "at": "RN-R4.1",
-          "confidence": "open",
-          "note": "which common pin goes to ground is not known"
+          "confidence": "read",
+          "note": "pull-down common of the pack (pin 1, R2) to ground: ND-100-BUS termination (880630)"
         },
         {
           "at": "RN-R5.1",
-          "confidence": "open",
-          "note": "which common pin goes to ground is not known"
+          "confidence": "read",
+          "note": "pull-down common of the pack (pin 1, R2) to ground: ND-100-BUS termination (880630)"
         },
         {
           "at": "RN-R6.1",
-          "confidence": "open",
-          "note": "which common pin goes to ground is not known"
+          "confidence": "read",
+          "note": "pull-down common of the pack (pin 1, R2) to ground: ND-100-BUS termination (880630)"
         },
         {
           "at": "RN-R7.1",
-          "confidence": "open",
-          "note": "which common pin goes to ground is not known"
+          "confidence": "read",
+          "note": "pull-down common of the pack (pin 1, R2) to ground: ND-100-BUS termination (880630)"
         }
       ],
       "note": "ND-100 bus line, ND-06.016.01 Appendix F.2 (catalog/signals/nd-bus-nd100.json). the same C pins joined in every slot; the 324409 catalogue page names this supply, the photos do not trace it."
@@ -547,73 +547,63 @@
         },
         {
           "at": "RN-L1.10",
-          "confidence": "open",
-          "note": "which common pin goes to +5V is not known"
+          "confidence": "read",
+          "note": "pull-up common of the pack (pin 10, R1) to +5V: ND-100-BUS termination (880630)"
         },
         {
           "at": "RN-L2.10",
-          "confidence": "open",
-          "note": "which common pin goes to +5V is not known"
+          "confidence": "read",
+          "note": "pull-up common of the pack (pin 10, R1) to +5V: ND-100-BUS termination (880630)"
         },
         {
           "at": "RN-L3.10",
-          "confidence": "open",
-          "note": "which common pin goes to +5V is not known"
+          "confidence": "read",
+          "note": "pull-up common of the pack (pin 10, R1) to +5V: ND-100-BUS termination (880630)"
         },
         {
           "at": "RN-L4.10",
-          "confidence": "open",
-          "note": "which common pin goes to +5V is not known"
+          "confidence": "read",
+          "note": "pull-up common of the pack (pin 10, R1) to +5V: ND-100-BUS termination (880630)"
         },
         {
           "at": "RN-L5.10",
-          "confidence": "open",
-          "note": "which common pin goes to +5V is not known"
+          "confidence": "read",
+          "note": "pull-up common of the pack (pin 10, R1) to +5V: ND-100-BUS termination (880630)"
         },
         {
           "at": "RN-L6.10",
-          "confidence": "open",
-          "note": "which common pin goes to +5V is not known"
-        },
-        {
-          "at": "RN-L7.8",
-          "confidence": "open",
-          "note": "which common pin goes to +5V is not known"
+          "confidence": "read",
+          "note": "pull-up common of the pack (pin 10, R1) to +5V: ND-100-BUS termination (880630)"
         },
         {
           "at": "RN-R1.10",
-          "confidence": "open",
-          "note": "which common pin goes to +5V is not known"
+          "confidence": "read",
+          "note": "pull-up common of the pack (pin 10, R1) to +5V: ND-100-BUS termination (880630)"
         },
         {
           "at": "RN-R2.10",
-          "confidence": "open",
-          "note": "which common pin goes to +5V is not known"
+          "confidence": "read",
+          "note": "pull-up common of the pack (pin 10, R1) to +5V: ND-100-BUS termination (880630)"
         },
         {
           "at": "RN-R3.10",
-          "confidence": "open",
-          "note": "which common pin goes to +5V is not known"
+          "confidence": "read",
+          "note": "pull-up common of the pack (pin 10, R1) to +5V: ND-100-BUS termination (880630)"
         },
         {
           "at": "RN-R4.10",
-          "confidence": "open",
-          "note": "which common pin goes to +5V is not known"
+          "confidence": "read",
+          "note": "pull-up common of the pack (pin 10, R1) to +5V: ND-100-BUS termination (880630)"
         },
         {
           "at": "RN-R5.10",
-          "confidence": "open",
-          "note": "which common pin goes to +5V is not known"
+          "confidence": "read",
+          "note": "pull-up common of the pack (pin 10, R1) to +5V: ND-100-BUS termination (880630)"
         },
         {
           "at": "RN-R6.10",
-          "confidence": "open",
-          "note": "which common pin goes to +5V is not known"
-        },
-        {
-          "at": "RN-R7.8",
-          "confidence": "open",
-          "note": "which common pin goes to +5V is not known"
+          "confidence": "read",
+          "note": "pull-up common of the pack (pin 10, R1) to +5V: ND-100-BUS termination (880630)"
         }
       ],
       "note": "ND-100 bus line, ND-06.016.01 Appendix F.2 (catalog/signals/nd-bus-nd100.json). the same C pins joined in every slot; the 324409 catalogue page names this supply, the photos do not trace it."
@@ -643,17 +633,17 @@
           "note": "bused: the same C pin joined in every slot, from the ND-100 backplane table; not traced on the 324409 photos"
         },
         {
-          "at": "RN-L1.2",
-          "confidence": "open",
-          "note": "which bus line this pack pin terminates is not known; given in catalogue order only"
+          "at": "RN-L1.3",
+          "confidence": "inferred",
+          "note": "BD1 is terminated 220/330 ohm to +5V and ground at both ends (READ, ND-100-BUS termination (880630)); this pack pin is a layout choice of this design, the real board's pin is OPEN"
         },
         {
-          "at": "RN-R1.2",
-          "confidence": "open",
-          "note": "which bus line this pack pin terminates is not known; given in catalogue order only"
+          "at": "RN-R1.3",
+          "confidence": "inferred",
+          "note": "BD1 is terminated 220/330 ohm to +5V and ground at both ends (READ, ND-100-BUS termination (880630)); this pack pin is a layout choice of this design, the real board's pin is OPEN"
         }
       ],
-      "note": "ND-100 bus line, ND-06.016.01 Appendix F.2 (catalog/signals/nd-bus-nd100.json). bused: the same C pin joined in every slot, from the ND-100 backplane table; not traced on the 324409 photos."
+      "note": "ND-100 bus line, ND-06.016.01 Appendix F.2 (catalog/signals/nd-bus-nd100.json). bused: the same C pin joined in every slot, from the ND-100 backplane table; not traced on the 324409 photos. Termination: 220/330 ohm to +5V/GND, 3.0 V at each end (ND-100-BUS termination (880630))."
     },
     {
       "name": "BD3",
@@ -680,17 +670,17 @@
           "note": "bused: the same C pin joined in every slot, from the ND-100 backplane table; not traced on the 324409 photos"
         },
         {
-          "at": "RN-L1.3",
-          "confidence": "open",
-          "note": "which bus line this pack pin terminates is not known; given in catalogue order only"
+          "at": "RN-L1.5",
+          "confidence": "inferred",
+          "note": "BD3 is terminated 220/330 ohm to +5V and ground at both ends (READ, ND-100-BUS termination (880630)); this pack pin is a layout choice of this design, the real board's pin is OPEN"
         },
         {
-          "at": "RN-R1.3",
-          "confidence": "open",
-          "note": "which bus line this pack pin terminates is not known; given in catalogue order only"
+          "at": "RN-R1.5",
+          "confidence": "inferred",
+          "note": "BD3 is terminated 220/330 ohm to +5V and ground at both ends (READ, ND-100-BUS termination (880630)); this pack pin is a layout choice of this design, the real board's pin is OPEN"
         }
       ],
-      "note": "ND-100 bus line, ND-06.016.01 Appendix F.2 (catalog/signals/nd-bus-nd100.json). bused: the same C pin joined in every slot, from the ND-100 backplane table; not traced on the 324409 photos."
+      "note": "ND-100 bus line, ND-06.016.01 Appendix F.2 (catalog/signals/nd-bus-nd100.json). bused: the same C pin joined in every slot, from the ND-100 backplane table; not traced on the 324409 photos. Termination: 220/330 ohm to +5V/GND, 3.0 V at each end (ND-100-BUS termination (880630))."
     },
     {
       "name": "BD5",
@@ -717,17 +707,17 @@
           "note": "bused: the same C pin joined in every slot, from the ND-100 backplane table; not traced on the 324409 photos"
         },
         {
-          "at": "RN-L1.4",
-          "confidence": "open",
-          "note": "which bus line this pack pin terminates is not known; given in catalogue order only"
+          "at": "RN-L1.7",
+          "confidence": "inferred",
+          "note": "BD5 is terminated 220/330 ohm to +5V and ground at both ends (READ, ND-100-BUS termination (880630)); this pack pin is a layout choice of this design, the real board's pin is OPEN"
         },
         {
-          "at": "RN-R1.4",
-          "confidence": "open",
-          "note": "which bus line this pack pin terminates is not known; given in catalogue order only"
+          "at": "RN-R1.7",
+          "confidence": "inferred",
+          "note": "BD5 is terminated 220/330 ohm to +5V and ground at both ends (READ, ND-100-BUS termination (880630)); this pack pin is a layout choice of this design, the real board's pin is OPEN"
         }
       ],
-      "note": "ND-100 bus line, ND-06.016.01 Appendix F.2 (catalog/signals/nd-bus-nd100.json). bused: the same C pin joined in every slot, from the ND-100 backplane table; not traced on the 324409 photos."
+      "note": "ND-100 bus line, ND-06.016.01 Appendix F.2 (catalog/signals/nd-bus-nd100.json). bused: the same C pin joined in every slot, from the ND-100 backplane table; not traced on the 324409 photos. Termination: 220/330 ohm to +5V/GND, 3.0 V at each end (ND-100-BUS termination (880630))."
     },
     {
       "name": "BD7",
@@ -754,17 +744,17 @@
           "note": "bused: the same C pin joined in every slot, from the ND-100 backplane table; not traced on the 324409 photos"
         },
         {
-          "at": "RN-L1.5",
-          "confidence": "open",
-          "note": "which bus line this pack pin terminates is not known; given in catalogue order only"
+          "at": "RN-L1.9",
+          "confidence": "inferred",
+          "note": "BD7 is terminated 220/330 ohm to +5V and ground at both ends (READ, ND-100-BUS termination (880630)); this pack pin is a layout choice of this design, the real board's pin is OPEN"
         },
         {
-          "at": "RN-R1.5",
-          "confidence": "open",
-          "note": "which bus line this pack pin terminates is not known; given in catalogue order only"
+          "at": "RN-R1.9",
+          "confidence": "inferred",
+          "note": "BD7 is terminated 220/330 ohm to +5V and ground at both ends (READ, ND-100-BUS termination (880630)); this pack pin is a layout choice of this design, the real board's pin is OPEN"
         }
       ],
-      "note": "ND-100 bus line, ND-06.016.01 Appendix F.2 (catalog/signals/nd-bus-nd100.json). bused: the same C pin joined in every slot, from the ND-100 backplane table; not traced on the 324409 photos."
+      "note": "ND-100 bus line, ND-06.016.01 Appendix F.2 (catalog/signals/nd-bus-nd100.json). bused: the same C pin joined in every slot, from the ND-100 backplane table; not traced on the 324409 photos. Termination: 220/330 ohm to +5V/GND, 3.0 V at each end (ND-100-BUS termination (880630))."
     },
     {
       "name": "BD9",
@@ -791,17 +781,17 @@
           "note": "bused: the same C pin joined in every slot, from the ND-100 backplane table; not traced on the 324409 photos"
         },
         {
-          "at": "RN-L1.6",
-          "confidence": "open",
-          "note": "which bus line this pack pin terminates is not known; given in catalogue order only"
+          "at": "RN-L2.3",
+          "confidence": "inferred",
+          "note": "BD9 is terminated 220/330 ohm to +5V and ground at both ends (READ, ND-100-BUS termination (880630)); this pack pin is a layout choice of this design, the real board's pin is OPEN"
         },
         {
-          "at": "RN-R1.6",
-          "confidence": "open",
-          "note": "which bus line this pack pin terminates is not known; given in catalogue order only"
+          "at": "RN-R2.3",
+          "confidence": "inferred",
+          "note": "BD9 is terminated 220/330 ohm to +5V and ground at both ends (READ, ND-100-BUS termination (880630)); this pack pin is a layout choice of this design, the real board's pin is OPEN"
         }
       ],
-      "note": "ND-100 bus line, ND-06.016.01 Appendix F.2 (catalog/signals/nd-bus-nd100.json). bused: the same C pin joined in every slot, from the ND-100 backplane table; not traced on the 324409 photos."
+      "note": "ND-100 bus line, ND-06.016.01 Appendix F.2 (catalog/signals/nd-bus-nd100.json). bused: the same C pin joined in every slot, from the ND-100 backplane table; not traced on the 324409 photos. Termination: 220/330 ohm to +5V/GND, 3.0 V at each end (ND-100-BUS termination (880630))."
     },
     {
       "name": "BD11",
@@ -828,17 +818,17 @@
           "note": "bused: the same C pin joined in every slot, from the ND-100 backplane table; not traced on the 324409 photos"
         },
         {
-          "at": "RN-L1.7",
-          "confidence": "open",
-          "note": "which bus line this pack pin terminates is not known; given in catalogue order only"
+          "at": "RN-L2.5",
+          "confidence": "inferred",
+          "note": "BD11 is terminated 220/330 ohm to +5V and ground at both ends (READ, ND-100-BUS termination (880630)); this pack pin is a layout choice of this design, the real board's pin is OPEN"
         },
         {
-          "at": "RN-R1.7",
-          "confidence": "open",
-          "note": "which bus line this pack pin terminates is not known; given in catalogue order only"
+          "at": "RN-R2.5",
+          "confidence": "inferred",
+          "note": "BD11 is terminated 220/330 ohm to +5V and ground at both ends (READ, ND-100-BUS termination (880630)); this pack pin is a layout choice of this design, the real board's pin is OPEN"
         }
       ],
-      "note": "ND-100 bus line, ND-06.016.01 Appendix F.2 (catalog/signals/nd-bus-nd100.json). bused: the same C pin joined in every slot, from the ND-100 backplane table; not traced on the 324409 photos."
+      "note": "ND-100 bus line, ND-06.016.01 Appendix F.2 (catalog/signals/nd-bus-nd100.json). bused: the same C pin joined in every slot, from the ND-100 backplane table; not traced on the 324409 photos. Termination: 220/330 ohm to +5V/GND, 3.0 V at each end (ND-100-BUS termination (880630))."
     },
     {
       "name": "BD13",
@@ -865,17 +855,17 @@
           "note": "bused: the same C pin joined in every slot, from the ND-100 backplane table; not traced on the 324409 photos"
         },
         {
-          "at": "RN-L1.8",
-          "confidence": "open",
-          "note": "which bus line this pack pin terminates is not known; given in catalogue order only"
+          "at": "RN-L2.7",
+          "confidence": "inferred",
+          "note": "BD13 is terminated 220/330 ohm to +5V and ground at both ends (READ, ND-100-BUS termination (880630)); this pack pin is a layout choice of this design, the real board's pin is OPEN"
         },
         {
-          "at": "RN-R1.8",
-          "confidence": "open",
-          "note": "which bus line this pack pin terminates is not known; given in catalogue order only"
+          "at": "RN-R2.7",
+          "confidence": "inferred",
+          "note": "BD13 is terminated 220/330 ohm to +5V and ground at both ends (READ, ND-100-BUS termination (880630)); this pack pin is a layout choice of this design, the real board's pin is OPEN"
         }
       ],
-      "note": "ND-100 bus line, ND-06.016.01 Appendix F.2 (catalog/signals/nd-bus-nd100.json). bused: the same C pin joined in every slot, from the ND-100 backplane table; not traced on the 324409 photos."
+      "note": "ND-100 bus line, ND-06.016.01 Appendix F.2 (catalog/signals/nd-bus-nd100.json). bused: the same C pin joined in every slot, from the ND-100 backplane table; not traced on the 324409 photos. Termination: 220/330 ohm to +5V/GND, 3.0 V at each end (ND-100-BUS termination (880630))."
     },
     {
       "name": "BD15",
@@ -902,17 +892,17 @@
           "note": "bused: the same C pin joined in every slot, from the ND-100 backplane table; not traced on the 324409 photos"
         },
         {
-          "at": "RN-L1.9",
-          "confidence": "open",
-          "note": "which bus line this pack pin terminates is not known; given in catalogue order only"
+          "at": "RN-L2.9",
+          "confidence": "inferred",
+          "note": "BD15 is terminated 220/330 ohm to +5V and ground at both ends (READ, ND-100-BUS termination (880630)); this pack pin is a layout choice of this design, the real board's pin is OPEN"
         },
         {
-          "at": "RN-R1.9",
-          "confidence": "open",
-          "note": "which bus line this pack pin terminates is not known; given in catalogue order only"
+          "at": "RN-R2.9",
+          "confidence": "inferred",
+          "note": "BD15 is terminated 220/330 ohm to +5V and ground at both ends (READ, ND-100-BUS termination (880630)); this pack pin is a layout choice of this design, the real board's pin is OPEN"
         }
       ],
-      "note": "ND-100 bus line, ND-06.016.01 Appendix F.2 (catalog/signals/nd-bus-nd100.json). bused: the same C pin joined in every slot, from the ND-100 backplane table; not traced on the 324409 photos."
+      "note": "ND-100 bus line, ND-06.016.01 Appendix F.2 (catalog/signals/nd-bus-nd100.json). bused: the same C pin joined in every slot, from the ND-100 backplane table; not traced on the 324409 photos. Termination: 220/330 ohm to +5V/GND, 3.0 V at each end (ND-100-BUS termination (880630))."
     },
     {
       "name": "BREF",
@@ -939,17 +929,17 @@
           "note": "bused: the same C pin joined in every slot, from the ND-100 backplane table; not traced on the 324409 photos"
         },
         {
-          "at": "RN-L2.2",
-          "confidence": "open",
-          "note": "which bus line this pack pin terminates is not known; given in catalogue order only"
+          "at": "RN-L7.2",
+          "confidence": "inferred",
+          "note": "BREF is terminated 180/390 ohm to +5V standby and ground at both ends (READ, ND-100-BUS termination (880630)); this pack pin is a layout choice of this design, the real board's pin is OPEN"
         },
         {
-          "at": "RN-R2.2",
-          "confidence": "open",
-          "note": "which bus line this pack pin terminates is not known; given in catalogue order only"
+          "at": "RN-R7.2",
+          "confidence": "inferred",
+          "note": "BREF is terminated 180/390 ohm to +5V standby and ground at both ends (READ, ND-100-BUS termination (880630)); this pack pin is a layout choice of this design, the real board's pin is OPEN"
         }
       ],
-      "note": "ND-100 bus line, ND-06.016.01 Appendix F.2 (catalog/signals/nd-bus-nd100.json). bused: the same C pin joined in every slot, from the ND-100 backplane table; not traced on the 324409 photos."
+      "note": "ND-100 bus line, ND-06.016.01 Appendix F.2 (catalog/signals/nd-bus-nd100.json). bused: the same C pin joined in every slot, from the ND-100 backplane table; not traced on the 324409 photos. Termination: 180/390 ohm to +5V standby/GND, 3.4 V at each end (ND-100-BUS termination (880630))."
     },
     {
       "name": "BINT10",
@@ -976,17 +966,17 @@
           "note": "bused: the same C pin joined in every slot, from the ND-100 backplane table; not traced on the 324409 photos"
         },
         {
-          "at": "RN-L2.3",
-          "confidence": "open",
-          "note": "which bus line this pack pin terminates is not known; given in catalogue order only"
+          "at": "RN-L4.6",
+          "confidence": "inferred",
+          "note": "BINT10 is terminated 180/390 ohm to +5V and ground at both ends (READ, ND-100-BUS termination (880630)); this pack pin is a layout choice of this design, the real board's pin is OPEN"
         },
         {
-          "at": "RN-R2.3",
-          "confidence": "open",
-          "note": "which bus line this pack pin terminates is not known; given in catalogue order only"
+          "at": "RN-R4.6",
+          "confidence": "inferred",
+          "note": "BINT10 is terminated 180/390 ohm to +5V and ground at both ends (READ, ND-100-BUS termination (880630)); this pack pin is a layout choice of this design, the real board's pin is OPEN"
         }
       ],
-      "note": "ND-100 bus line, ND-06.016.01 Appendix F.2 (catalog/signals/nd-bus-nd100.json). bused: the same C pin joined in every slot, from the ND-100 backplane table; not traced on the 324409 photos."
+      "note": "ND-100 bus line, ND-06.016.01 Appendix F.2 (catalog/signals/nd-bus-nd100.json). bused: the same C pin joined in every slot, from the ND-100 backplane table; not traced on the 324409 photos. Termination: 180/390 ohm to +5V/GND, 3.4 V at each end (ND-100-BUS termination (880630))."
     },
     {
       "name": "BINT12",
@@ -1013,17 +1003,17 @@
           "note": "bused: the same C pin joined in every slot, from the ND-100 backplane table; not traced on the 324409 photos"
         },
         {
-          "at": "RN-L2.4",
-          "confidence": "open",
-          "note": "which bus line this pack pin terminates is not known; given in catalogue order only"
+          "at": "RN-L4.9",
+          "confidence": "inferred",
+          "note": "BINT12 is terminated 180/390 ohm to +5V and ground at both ends (READ, ND-100-BUS termination (880630)); this pack pin is a layout choice of this design, the real board's pin is OPEN"
         },
         {
-          "at": "RN-R2.4",
-          "confidence": "open",
-          "note": "which bus line this pack pin terminates is not known; given in catalogue order only"
+          "at": "RN-R4.9",
+          "confidence": "inferred",
+          "note": "BINT12 is terminated 180/390 ohm to +5V and ground at both ends (READ, ND-100-BUS termination (880630)); this pack pin is a layout choice of this design, the real board's pin is OPEN"
         }
       ],
-      "note": "ND-100 bus line, ND-06.016.01 Appendix F.2 (catalog/signals/nd-bus-nd100.json). bused: the same C pin joined in every slot, from the ND-100 backplane table; not traced on the 324409 photos."
+      "note": "ND-100 bus line, ND-06.016.01 Appendix F.2 (catalog/signals/nd-bus-nd100.json). bused: the same C pin joined in every slot, from the ND-100 backplane table; not traced on the 324409 photos. Termination: 180/390 ohm to +5V/GND, 3.4 V at each end (ND-100-BUS termination (880630))."
     },
     {
       "name": "BINPUT",
@@ -1050,17 +1040,17 @@
           "note": "bused: the same C pin joined in every slot, from the ND-100 backplane table; not traced on the 324409 photos"
         },
         {
-          "at": "RN-L2.5",
-          "confidence": "open",
-          "note": "which bus line this pack pin terminates is not known; given in catalogue order only"
+          "at": "RN-L5.7",
+          "confidence": "inferred",
+          "note": "BINPUT is terminated 180/390 ohm to +5V and ground at both ends (READ, ND-100-BUS termination (880630)); this pack pin is a layout choice of this design, the real board's pin is OPEN"
         },
         {
-          "at": "RN-R2.5",
-          "confidence": "open",
-          "note": "which bus line this pack pin terminates is not known; given in catalogue order only"
+          "at": "RN-R5.7",
+          "confidence": "inferred",
+          "note": "BINPUT is terminated 180/390 ohm to +5V and ground at both ends (READ, ND-100-BUS termination (880630)); this pack pin is a layout choice of this design, the real board's pin is OPEN"
         }
       ],
-      "note": "ND-100 bus line, ND-06.016.01 Appendix F.2 (catalog/signals/nd-bus-nd100.json). bused: the same C pin joined in every slot, from the ND-100 backplane table; not traced on the 324409 photos."
+      "note": "ND-100 bus line, ND-06.016.01 Appendix F.2 (catalog/signals/nd-bus-nd100.json). bused: the same C pin joined in every slot, from the ND-100 backplane table; not traced on the 324409 photos. Termination: 180/390 ohm to +5V/GND, 3.4 V at each end (ND-100-BUS termination (880630))."
     },
     {
       "name": "BDRY",
@@ -1087,17 +1077,17 @@
           "note": "bused: the same C pin joined in every slot, from the ND-100 backplane table; not traced on the 324409 photos"
         },
         {
-          "at": "RN-L2.6",
-          "confidence": "open",
-          "note": "which bus line this pack pin terminates is not known; given in catalogue order only"
+          "at": "RN-L7.3",
+          "confidence": "inferred",
+          "note": "BDRY is terminated 180/390 ohm to +5V standby and ground at both ends (READ, ND-100-BUS termination (880630)); this pack pin is a layout choice of this design, the real board's pin is OPEN"
         },
         {
-          "at": "RN-R2.6",
-          "confidence": "open",
-          "note": "which bus line this pack pin terminates is not known; given in catalogue order only"
+          "at": "RN-R7.3",
+          "confidence": "inferred",
+          "note": "BDRY is terminated 180/390 ohm to +5V standby and ground at both ends (READ, ND-100-BUS termination (880630)); this pack pin is a layout choice of this design, the real board's pin is OPEN"
         }
       ],
-      "note": "ND-100 bus line, ND-06.016.01 Appendix F.2 (catalog/signals/nd-bus-nd100.json). bused: the same C pin joined in every slot, from the ND-100 backplane table; not traced on the 324409 photos."
+      "note": "ND-100 bus line, ND-06.016.01 Appendix F.2 (catalog/signals/nd-bus-nd100.json). bused: the same C pin joined in every slot, from the ND-100 backplane table; not traced on the 324409 photos. Termination: 180/390 ohm to +5V standby/GND, 3.4 V at each end (ND-100-BUS termination (880630))."
     },
     {
       "name": "BAPR",
@@ -1124,17 +1114,17 @@
           "note": "bused: the same C pin joined in every slot, from the ND-100 backplane table; not traced on the 324409 photos"
         },
         {
-          "at": "RN-L2.7",
-          "confidence": "open",
-          "note": "which bus line this pack pin terminates is not known; given in catalogue order only"
+          "at": "RN-L6.3",
+          "confidence": "inferred",
+          "note": "BAPR is terminated 180/390 ohm to +5V and ground at both ends (READ, ND-100-BUS termination (880630)); this pack pin is a layout choice of this design, the real board's pin is OPEN"
         },
         {
-          "at": "RN-R2.7",
-          "confidence": "open",
-          "note": "which bus line this pack pin terminates is not known; given in catalogue order only"
+          "at": "RN-R6.3",
+          "confidence": "inferred",
+          "note": "BAPR is terminated 180/390 ohm to +5V and ground at both ends (READ, ND-100-BUS termination (880630)); this pack pin is a layout choice of this design, the real board's pin is OPEN"
         }
       ],
-      "note": "ND-100 bus line, ND-06.016.01 Appendix F.2 (catalog/signals/nd-bus-nd100.json). bused: the same C pin joined in every slot, from the ND-100 backplane table; not traced on the 324409 photos."
+      "note": "ND-100 bus line, ND-06.016.01 Appendix F.2 (catalog/signals/nd-bus-nd100.json). bused: the same C pin joined in every slot, from the ND-100 backplane table; not traced on the 324409 photos. Termination: 180/390 ohm to +5V/GND, 3.4 V at each end (ND-100-BUS termination (880630))."
     },
     {
       "name": "+15V",
@@ -1144,65 +1134,65 @@
         {
           "at": "J.PL1.a25",
           "confidence": "open",
-          "note": "ND-100 C plug pin for this supply; the 324409 catalogue page names only +5V, +5V standby and +12V, so whether the Compact backwiring carries it at all is not known"
+          "note": "+15V pin of the ND-100 C plug; ND-100-BUS termination (880630) marks it \"Not Used\" on the bus; whether the Compact backwiring carries it at all is not known"
         },
         {
           "at": "J.PL1.b25",
           "confidence": "open",
-          "note": "ND-100 C plug pin for this supply; the 324409 catalogue page names only +5V, +5V standby and +12V, so whether the Compact backwiring carries it at all is not known"
+          "note": "+15V pin of the ND-100 C plug; ND-100-BUS termination (880630) marks it \"Not Used\" on the bus; whether the Compact backwiring carries it at all is not known"
         },
         {
           "at": "J.PL1.c25",
           "confidence": "open",
-          "note": "ND-100 C plug pin for this supply; the 324409 catalogue page names only +5V, +5V standby and +12V, so whether the Compact backwiring carries it at all is not known"
+          "note": "+15V pin of the ND-100 C plug; ND-100-BUS termination (880630) marks it \"Not Used\" on the bus; whether the Compact backwiring carries it at all is not known"
         },
         {
           "at": "J.PL2.a25",
           "confidence": "open",
-          "note": "ND-100 C plug pin for this supply; the 324409 catalogue page names only +5V, +5V standby and +12V, so whether the Compact backwiring carries it at all is not known"
+          "note": "+15V pin of the ND-100 C plug; ND-100-BUS termination (880630) marks it \"Not Used\" on the bus; whether the Compact backwiring carries it at all is not known"
         },
         {
           "at": "J.PL2.b25",
           "confidence": "open",
-          "note": "ND-100 C plug pin for this supply; the 324409 catalogue page names only +5V, +5V standby and +12V, so whether the Compact backwiring carries it at all is not known"
+          "note": "+15V pin of the ND-100 C plug; ND-100-BUS termination (880630) marks it \"Not Used\" on the bus; whether the Compact backwiring carries it at all is not known"
         },
         {
           "at": "J.PL2.c25",
           "confidence": "open",
-          "note": "ND-100 C plug pin for this supply; the 324409 catalogue page names only +5V, +5V standby and +12V, so whether the Compact backwiring carries it at all is not known"
+          "note": "+15V pin of the ND-100 C plug; ND-100-BUS termination (880630) marks it \"Not Used\" on the bus; whether the Compact backwiring carries it at all is not known"
         },
         {
           "at": "J.PL3.a25",
           "confidence": "open",
-          "note": "ND-100 C plug pin for this supply; the 324409 catalogue page names only +5V, +5V standby and +12V, so whether the Compact backwiring carries it at all is not known"
+          "note": "+15V pin of the ND-100 C plug; ND-100-BUS termination (880630) marks it \"Not Used\" on the bus; whether the Compact backwiring carries it at all is not known"
         },
         {
           "at": "J.PL3.b25",
           "confidence": "open",
-          "note": "ND-100 C plug pin for this supply; the 324409 catalogue page names only +5V, +5V standby and +12V, so whether the Compact backwiring carries it at all is not known"
+          "note": "+15V pin of the ND-100 C plug; ND-100-BUS termination (880630) marks it \"Not Used\" on the bus; whether the Compact backwiring carries it at all is not known"
         },
         {
           "at": "J.PL3.c25",
           "confidence": "open",
-          "note": "ND-100 C plug pin for this supply; the 324409 catalogue page names only +5V, +5V standby and +12V, so whether the Compact backwiring carries it at all is not known"
+          "note": "+15V pin of the ND-100 C plug; ND-100-BUS termination (880630) marks it \"Not Used\" on the bus; whether the Compact backwiring carries it at all is not known"
         },
         {
           "at": "J.PL4.a25",
           "confidence": "open",
-          "note": "ND-100 C plug pin for this supply; the 324409 catalogue page names only +5V, +5V standby and +12V, so whether the Compact backwiring carries it at all is not known"
+          "note": "+15V pin of the ND-100 C plug; ND-100-BUS termination (880630) marks it \"Not Used\" on the bus; whether the Compact backwiring carries it at all is not known"
         },
         {
           "at": "J.PL4.b25",
           "confidence": "open",
-          "note": "ND-100 C plug pin for this supply; the 324409 catalogue page names only +5V, +5V standby and +12V, so whether the Compact backwiring carries it at all is not known"
+          "note": "+15V pin of the ND-100 C plug; ND-100-BUS termination (880630) marks it \"Not Used\" on the bus; whether the Compact backwiring carries it at all is not known"
         },
         {
           "at": "J.PL4.c25",
           "confidence": "open",
-          "note": "ND-100 C plug pin for this supply; the 324409 catalogue page names only +5V, +5V standby and +12V, so whether the Compact backwiring carries it at all is not known"
+          "note": "+15V pin of the ND-100 C plug; ND-100-BUS termination (880630) marks it \"Not Used\" on the bus; whether the Compact backwiring carries it at all is not known"
         }
       ],
-      "note": "ND-100 bus line, ND-06.016.01 Appendix F.2 (catalog/signals/nd-bus-nd100.json). ND-100 C plug pin for this supply; the 324409 catalogue page names only +5V, +5V standby and +12V, so whether the Compact backwiring carries it at all is not known."
+      "note": "ND-100 bus line, ND-06.016.01 Appendix F.2 (catalog/signals/nd-bus-nd100.json). +15V on a/b/c 25. ND-100 / General Product Information, ND-100-BUS termination, dated 880630, 2 pages marks it \"Not Used\". Kept on the sheet as one net per supply so the pins are named; whether the real 324409 joins them is OPEN."
     },
     {
       "name": "AN.RETURN",
@@ -1212,65 +1202,65 @@
         {
           "at": "J.PL1.a26",
           "confidence": "open",
-          "note": "ND-100 C plug pin for this supply; the 324409 catalogue page names only +5V, +5V standby and +12V, so whether the Compact backwiring carries it at all is not known"
+          "note": "An. Return pin of the ND-100 C plug; ND-100-BUS termination (880630) marks it \"Not Used\" on the bus; whether the Compact backwiring carries it at all is not known"
         },
         {
           "at": "J.PL1.b26",
           "confidence": "open",
-          "note": "ND-100 C plug pin for this supply; the 324409 catalogue page names only +5V, +5V standby and +12V, so whether the Compact backwiring carries it at all is not known"
+          "note": "An. Return pin of the ND-100 C plug; ND-100-BUS termination (880630) marks it \"Not Used\" on the bus; whether the Compact backwiring carries it at all is not known"
         },
         {
           "at": "J.PL1.c26",
           "confidence": "open",
-          "note": "ND-100 C plug pin for this supply; the 324409 catalogue page names only +5V, +5V standby and +12V, so whether the Compact backwiring carries it at all is not known"
+          "note": "An. Return pin of the ND-100 C plug; ND-100-BUS termination (880630) marks it \"Not Used\" on the bus; whether the Compact backwiring carries it at all is not known"
         },
         {
           "at": "J.PL2.a26",
           "confidence": "open",
-          "note": "ND-100 C plug pin for this supply; the 324409 catalogue page names only +5V, +5V standby and +12V, so whether the Compact backwiring carries it at all is not known"
+          "note": "An. Return pin of the ND-100 C plug; ND-100-BUS termination (880630) marks it \"Not Used\" on the bus; whether the Compact backwiring carries it at all is not known"
         },
         {
           "at": "J.PL2.b26",
           "confidence": "open",
-          "note": "ND-100 C plug pin for this supply; the 324409 catalogue page names only +5V, +5V standby and +12V, so whether the Compact backwiring carries it at all is not known"
+          "note": "An. Return pin of the ND-100 C plug; ND-100-BUS termination (880630) marks it \"Not Used\" on the bus; whether the Compact backwiring carries it at all is not known"
         },
         {
           "at": "J.PL2.c26",
           "confidence": "open",
-          "note": "ND-100 C plug pin for this supply; the 324409 catalogue page names only +5V, +5V standby and +12V, so whether the Compact backwiring carries it at all is not known"
+          "note": "An. Return pin of the ND-100 C plug; ND-100-BUS termination (880630) marks it \"Not Used\" on the bus; whether the Compact backwiring carries it at all is not known"
         },
         {
           "at": "J.PL3.a26",
           "confidence": "open",
-          "note": "ND-100 C plug pin for this supply; the 324409 catalogue page names only +5V, +5V standby and +12V, so whether the Compact backwiring carries it at all is not known"
+          "note": "An. Return pin of the ND-100 C plug; ND-100-BUS termination (880630) marks it \"Not Used\" on the bus; whether the Compact backwiring carries it at all is not known"
         },
         {
           "at": "J.PL3.b26",
           "confidence": "open",
-          "note": "ND-100 C plug pin for this supply; the 324409 catalogue page names only +5V, +5V standby and +12V, so whether the Compact backwiring carries it at all is not known"
+          "note": "An. Return pin of the ND-100 C plug; ND-100-BUS termination (880630) marks it \"Not Used\" on the bus; whether the Compact backwiring carries it at all is not known"
         },
         {
           "at": "J.PL3.c26",
           "confidence": "open",
-          "note": "ND-100 C plug pin for this supply; the 324409 catalogue page names only +5V, +5V standby and +12V, so whether the Compact backwiring carries it at all is not known"
+          "note": "An. Return pin of the ND-100 C plug; ND-100-BUS termination (880630) marks it \"Not Used\" on the bus; whether the Compact backwiring carries it at all is not known"
         },
         {
           "at": "J.PL4.a26",
           "confidence": "open",
-          "note": "ND-100 C plug pin for this supply; the 324409 catalogue page names only +5V, +5V standby and +12V, so whether the Compact backwiring carries it at all is not known"
+          "note": "An. Return pin of the ND-100 C plug; ND-100-BUS termination (880630) marks it \"Not Used\" on the bus; whether the Compact backwiring carries it at all is not known"
         },
         {
           "at": "J.PL4.b26",
           "confidence": "open",
-          "note": "ND-100 C plug pin for this supply; the 324409 catalogue page names only +5V, +5V standby and +12V, so whether the Compact backwiring carries it at all is not known"
+          "note": "An. Return pin of the ND-100 C plug; ND-100-BUS termination (880630) marks it \"Not Used\" on the bus; whether the Compact backwiring carries it at all is not known"
         },
         {
           "at": "J.PL4.c26",
           "confidence": "open",
-          "note": "ND-100 C plug pin for this supply; the 324409 catalogue page names only +5V, +5V standby and +12V, so whether the Compact backwiring carries it at all is not known"
+          "note": "An. Return pin of the ND-100 C plug; ND-100-BUS termination (880630) marks it \"Not Used\" on the bus; whether the Compact backwiring carries it at all is not known"
         }
       ],
-      "note": "ND-100 bus line, ND-06.016.01 Appendix F.2 (catalog/signals/nd-bus-nd100.json). ND-100 C plug pin for this supply; the 324409 catalogue page names only +5V, +5V standby and +12V, so whether the Compact backwiring carries it at all is not known."
+      "note": "ND-100 bus line, ND-06.016.01 Appendix F.2 (catalog/signals/nd-bus-nd100.json). An. Return on a/b/c 26. ND-100 / General Product Information, ND-100-BUS termination, dated 880630, 2 pages marks it \"Not Used\". Kept on the sheet as one net per supply so the pins are named; whether the real 324409 joins them is OPEN."
     },
     {
       "name": "-15V",
@@ -1280,65 +1270,65 @@
         {
           "at": "J.PL1.a27",
           "confidence": "open",
-          "note": "ND-100 C plug pin for this supply; the 324409 catalogue page names only +5V, +5V standby and +12V, so whether the Compact backwiring carries it at all is not known"
+          "note": "-15V pin of the ND-100 C plug; ND-100-BUS termination (880630) marks it \"Not Used\" on the bus; whether the Compact backwiring carries it at all is not known"
         },
         {
           "at": "J.PL1.b27",
           "confidence": "open",
-          "note": "ND-100 C plug pin for this supply; the 324409 catalogue page names only +5V, +5V standby and +12V, so whether the Compact backwiring carries it at all is not known"
+          "note": "-15V pin of the ND-100 C plug; ND-100-BUS termination (880630) marks it \"Not Used\" on the bus; whether the Compact backwiring carries it at all is not known"
         },
         {
           "at": "J.PL1.c27",
           "confidence": "open",
-          "note": "ND-100 C plug pin for this supply; the 324409 catalogue page names only +5V, +5V standby and +12V, so whether the Compact backwiring carries it at all is not known"
+          "note": "-15V pin of the ND-100 C plug; ND-100-BUS termination (880630) marks it \"Not Used\" on the bus; whether the Compact backwiring carries it at all is not known"
         },
         {
           "at": "J.PL2.a27",
           "confidence": "open",
-          "note": "ND-100 C plug pin for this supply; the 324409 catalogue page names only +5V, +5V standby and +12V, so whether the Compact backwiring carries it at all is not known"
+          "note": "-15V pin of the ND-100 C plug; ND-100-BUS termination (880630) marks it \"Not Used\" on the bus; whether the Compact backwiring carries it at all is not known"
         },
         {
           "at": "J.PL2.b27",
           "confidence": "open",
-          "note": "ND-100 C plug pin for this supply; the 324409 catalogue page names only +5V, +5V standby and +12V, so whether the Compact backwiring carries it at all is not known"
+          "note": "-15V pin of the ND-100 C plug; ND-100-BUS termination (880630) marks it \"Not Used\" on the bus; whether the Compact backwiring carries it at all is not known"
         },
         {
           "at": "J.PL2.c27",
           "confidence": "open",
-          "note": "ND-100 C plug pin for this supply; the 324409 catalogue page names only +5V, +5V standby and +12V, so whether the Compact backwiring carries it at all is not known"
+          "note": "-15V pin of the ND-100 C plug; ND-100-BUS termination (880630) marks it \"Not Used\" on the bus; whether the Compact backwiring carries it at all is not known"
         },
         {
           "at": "J.PL3.a27",
           "confidence": "open",
-          "note": "ND-100 C plug pin for this supply; the 324409 catalogue page names only +5V, +5V standby and +12V, so whether the Compact backwiring carries it at all is not known"
+          "note": "-15V pin of the ND-100 C plug; ND-100-BUS termination (880630) marks it \"Not Used\" on the bus; whether the Compact backwiring carries it at all is not known"
         },
         {
           "at": "J.PL3.b27",
           "confidence": "open",
-          "note": "ND-100 C plug pin for this supply; the 324409 catalogue page names only +5V, +5V standby and +12V, so whether the Compact backwiring carries it at all is not known"
+          "note": "-15V pin of the ND-100 C plug; ND-100-BUS termination (880630) marks it \"Not Used\" on the bus; whether the Compact backwiring carries it at all is not known"
         },
         {
           "at": "J.PL3.c27",
           "confidence": "open",
-          "note": "ND-100 C plug pin for this supply; the 324409 catalogue page names only +5V, +5V standby and +12V, so whether the Compact backwiring carries it at all is not known"
+          "note": "-15V pin of the ND-100 C plug; ND-100-BUS termination (880630) marks it \"Not Used\" on the bus; whether the Compact backwiring carries it at all is not known"
         },
         {
           "at": "J.PL4.a27",
           "confidence": "open",
-          "note": "ND-100 C plug pin for this supply; the 324409 catalogue page names only +5V, +5V standby and +12V, so whether the Compact backwiring carries it at all is not known"
+          "note": "-15V pin of the ND-100 C plug; ND-100-BUS termination (880630) marks it \"Not Used\" on the bus; whether the Compact backwiring carries it at all is not known"
         },
         {
           "at": "J.PL4.b27",
           "confidence": "open",
-          "note": "ND-100 C plug pin for this supply; the 324409 catalogue page names only +5V, +5V standby and +12V, so whether the Compact backwiring carries it at all is not known"
+          "note": "-15V pin of the ND-100 C plug; ND-100-BUS termination (880630) marks it \"Not Used\" on the bus; whether the Compact backwiring carries it at all is not known"
         },
         {
           "at": "J.PL4.c27",
           "confidence": "open",
-          "note": "ND-100 C plug pin for this supply; the 324409 catalogue page names only +5V, +5V standby and +12V, so whether the Compact backwiring carries it at all is not known"
+          "note": "-15V pin of the ND-100 C plug; ND-100-BUS termination (880630) marks it \"Not Used\" on the bus; whether the Compact backwiring carries it at all is not known"
         }
       ],
-      "note": "ND-100 bus line, ND-06.016.01 Appendix F.2 (catalog/signals/nd-bus-nd100.json). ND-100 C plug pin for this supply; the 324409 catalogue page names only +5V, +5V standby and +12V, so whether the Compact backwiring carries it at all is not known."
+      "note": "ND-100 bus line, ND-06.016.01 Appendix F.2 (catalog/signals/nd-bus-nd100.json). -15V on a/b/c 27. ND-100 / General Product Information, ND-100-BUS termination, dated 880630, 2 pages marks it \"Not Used\". Kept on the sheet as one net per supply so the pins are named; whether the real 324409 joins them is OPEN."
     },
     {
       "name": "+12V",
@@ -1347,65 +1337,65 @@
         {
           "at": "J.PL1.a28",
           "confidence": "inferred",
-          "note": "the same C pins joined in every slot; the 324409 catalogue page names this supply, the photos do not trace it"
+          "note": "the same C pins joined in every slot; the 324409 catalogue page names +12V and ND-100-BUS termination (880630) lists it used by CPU, DMA and I/O cards; the photos do not trace it"
         },
         {
           "at": "J.PL1.b28",
           "confidence": "inferred",
-          "note": "the same C pins joined in every slot; the 324409 catalogue page names this supply, the photos do not trace it"
+          "note": "the same C pins joined in every slot; the 324409 catalogue page names +12V and ND-100-BUS termination (880630) lists it used by CPU, DMA and I/O cards; the photos do not trace it"
         },
         {
           "at": "J.PL1.c28",
           "confidence": "inferred",
-          "note": "the same C pins joined in every slot; the 324409 catalogue page names this supply, the photos do not trace it"
+          "note": "the same C pins joined in every slot; the 324409 catalogue page names +12V and ND-100-BUS termination (880630) lists it used by CPU, DMA and I/O cards; the photos do not trace it"
         },
         {
           "at": "J.PL2.a28",
           "confidence": "inferred",
-          "note": "the same C pins joined in every slot; the 324409 catalogue page names this supply, the photos do not trace it"
+          "note": "the same C pins joined in every slot; the 324409 catalogue page names +12V and ND-100-BUS termination (880630) lists it used by CPU, DMA and I/O cards; the photos do not trace it"
         },
         {
           "at": "J.PL2.b28",
           "confidence": "inferred",
-          "note": "the same C pins joined in every slot; the 324409 catalogue page names this supply, the photos do not trace it"
+          "note": "the same C pins joined in every slot; the 324409 catalogue page names +12V and ND-100-BUS termination (880630) lists it used by CPU, DMA and I/O cards; the photos do not trace it"
         },
         {
           "at": "J.PL2.c28",
           "confidence": "inferred",
-          "note": "the same C pins joined in every slot; the 324409 catalogue page names this supply, the photos do not trace it"
+          "note": "the same C pins joined in every slot; the 324409 catalogue page names +12V and ND-100-BUS termination (880630) lists it used by CPU, DMA and I/O cards; the photos do not trace it"
         },
         {
           "at": "J.PL3.a28",
           "confidence": "inferred",
-          "note": "the same C pins joined in every slot; the 324409 catalogue page names this supply, the photos do not trace it"
+          "note": "the same C pins joined in every slot; the 324409 catalogue page names +12V and ND-100-BUS termination (880630) lists it used by CPU, DMA and I/O cards; the photos do not trace it"
         },
         {
           "at": "J.PL3.b28",
           "confidence": "inferred",
-          "note": "the same C pins joined in every slot; the 324409 catalogue page names this supply, the photos do not trace it"
+          "note": "the same C pins joined in every slot; the 324409 catalogue page names +12V and ND-100-BUS termination (880630) lists it used by CPU, DMA and I/O cards; the photos do not trace it"
         },
         {
           "at": "J.PL3.c28",
           "confidence": "inferred",
-          "note": "the same C pins joined in every slot; the 324409 catalogue page names this supply, the photos do not trace it"
+          "note": "the same C pins joined in every slot; the 324409 catalogue page names +12V and ND-100-BUS termination (880630) lists it used by CPU, DMA and I/O cards; the photos do not trace it"
         },
         {
           "at": "J.PL4.a28",
           "confidence": "inferred",
-          "note": "the same C pins joined in every slot; the 324409 catalogue page names this supply, the photos do not trace it"
+          "note": "the same C pins joined in every slot; the 324409 catalogue page names +12V and ND-100-BUS termination (880630) lists it used by CPU, DMA and I/O cards; the photos do not trace it"
         },
         {
           "at": "J.PL4.b28",
           "confidence": "inferred",
-          "note": "the same C pins joined in every slot; the 324409 catalogue page names this supply, the photos do not trace it"
+          "note": "the same C pins joined in every slot; the 324409 catalogue page names +12V and ND-100-BUS termination (880630) lists it used by CPU, DMA and I/O cards; the photos do not trace it"
         },
         {
           "at": "J.PL4.c28",
           "confidence": "inferred",
-          "note": "the same C pins joined in every slot; the 324409 catalogue page names this supply, the photos do not trace it"
+          "note": "the same C pins joined in every slot; the 324409 catalogue page names +12V and ND-100-BUS termination (880630) lists it used by CPU, DMA and I/O cards; the photos do not trace it"
         }
       ],
-      "note": "ND-100 bus line, ND-06.016.01 Appendix F.2 (catalog/signals/nd-bus-nd100.json). the same C pins joined in every slot; the 324409 catalogue page names this supply, the photos do not trace it."
+      "note": "ND-100 bus line, ND-06.016.01 Appendix F.2 (catalog/signals/nd-bus-nd100.json). +12V on a/b/c 28: named on the 324409 catalogue page; ND-100 / General Product Information, ND-100-BUS termination, dated 880630, 2 pages lists it used by CPU, DMA and I/O (C, D, I). Joined in every slot: inferred."
     },
     {
       "name": "POW.SENSE",
@@ -1413,66 +1403,66 @@
       "pins": [
         {
           "at": "J.PL1.a29",
-          "confidence": "open",
-          "note": "ND-100 C plug pin for this supply; the 324409 catalogue page names only +5V, +5V standby and +12V, so whether the Compact backwiring carries it at all is not known"
+          "confidence": "inferred",
+          "note": "the same C pins joined in every slot; ND-100-BUS termination (880630) lists POW. SENSE used by the CPU and the panel, so the backwiring must carry it to the CPU slot; joined in every slot is inferred, the photos do not trace it"
         },
         {
           "at": "J.PL1.b29",
-          "confidence": "open",
-          "note": "ND-100 C plug pin for this supply; the 324409 catalogue page names only +5V, +5V standby and +12V, so whether the Compact backwiring carries it at all is not known"
+          "confidence": "inferred",
+          "note": "the same C pins joined in every slot; ND-100-BUS termination (880630) lists POW. SENSE used by the CPU and the panel, so the backwiring must carry it to the CPU slot; joined in every slot is inferred, the photos do not trace it"
         },
         {
           "at": "J.PL1.c29",
-          "confidence": "open",
-          "note": "ND-100 C plug pin for this supply; the 324409 catalogue page names only +5V, +5V standby and +12V, so whether the Compact backwiring carries it at all is not known"
+          "confidence": "inferred",
+          "note": "the same C pins joined in every slot; ND-100-BUS termination (880630) lists POW. SENSE used by the CPU and the panel, so the backwiring must carry it to the CPU slot; joined in every slot is inferred, the photos do not trace it"
         },
         {
           "at": "J.PL2.a29",
-          "confidence": "open",
-          "note": "ND-100 C plug pin for this supply; the 324409 catalogue page names only +5V, +5V standby and +12V, so whether the Compact backwiring carries it at all is not known"
+          "confidence": "inferred",
+          "note": "the same C pins joined in every slot; ND-100-BUS termination (880630) lists POW. SENSE used by the CPU and the panel, so the backwiring must carry it to the CPU slot; joined in every slot is inferred, the photos do not trace it"
         },
         {
           "at": "J.PL2.b29",
-          "confidence": "open",
-          "note": "ND-100 C plug pin for this supply; the 324409 catalogue page names only +5V, +5V standby and +12V, so whether the Compact backwiring carries it at all is not known"
+          "confidence": "inferred",
+          "note": "the same C pins joined in every slot; ND-100-BUS termination (880630) lists POW. SENSE used by the CPU and the panel, so the backwiring must carry it to the CPU slot; joined in every slot is inferred, the photos do not trace it"
         },
         {
           "at": "J.PL2.c29",
-          "confidence": "open",
-          "note": "ND-100 C plug pin for this supply; the 324409 catalogue page names only +5V, +5V standby and +12V, so whether the Compact backwiring carries it at all is not known"
+          "confidence": "inferred",
+          "note": "the same C pins joined in every slot; ND-100-BUS termination (880630) lists POW. SENSE used by the CPU and the panel, so the backwiring must carry it to the CPU slot; joined in every slot is inferred, the photos do not trace it"
         },
         {
           "at": "J.PL3.a29",
-          "confidence": "open",
-          "note": "ND-100 C plug pin for this supply; the 324409 catalogue page names only +5V, +5V standby and +12V, so whether the Compact backwiring carries it at all is not known"
+          "confidence": "inferred",
+          "note": "the same C pins joined in every slot; ND-100-BUS termination (880630) lists POW. SENSE used by the CPU and the panel, so the backwiring must carry it to the CPU slot; joined in every slot is inferred, the photos do not trace it"
         },
         {
           "at": "J.PL3.b29",
-          "confidence": "open",
-          "note": "ND-100 C plug pin for this supply; the 324409 catalogue page names only +5V, +5V standby and +12V, so whether the Compact backwiring carries it at all is not known"
+          "confidence": "inferred",
+          "note": "the same C pins joined in every slot; ND-100-BUS termination (880630) lists POW. SENSE used by the CPU and the panel, so the backwiring must carry it to the CPU slot; joined in every slot is inferred, the photos do not trace it"
         },
         {
           "at": "J.PL3.c29",
-          "confidence": "open",
-          "note": "ND-100 C plug pin for this supply; the 324409 catalogue page names only +5V, +5V standby and +12V, so whether the Compact backwiring carries it at all is not known"
+          "confidence": "inferred",
+          "note": "the same C pins joined in every slot; ND-100-BUS termination (880630) lists POW. SENSE used by the CPU and the panel, so the backwiring must carry it to the CPU slot; joined in every slot is inferred, the photos do not trace it"
         },
         {
           "at": "J.PL4.a29",
-          "confidence": "open",
-          "note": "ND-100 C plug pin for this supply; the 324409 catalogue page names only +5V, +5V standby and +12V, so whether the Compact backwiring carries it at all is not known"
+          "confidence": "inferred",
+          "note": "the same C pins joined in every slot; ND-100-BUS termination (880630) lists POW. SENSE used by the CPU and the panel, so the backwiring must carry it to the CPU slot; joined in every slot is inferred, the photos do not trace it"
         },
         {
           "at": "J.PL4.b29",
-          "confidence": "open",
-          "note": "ND-100 C plug pin for this supply; the 324409 catalogue page names only +5V, +5V standby and +12V, so whether the Compact backwiring carries it at all is not known"
+          "confidence": "inferred",
+          "note": "the same C pins joined in every slot; ND-100-BUS termination (880630) lists POW. SENSE used by the CPU and the panel, so the backwiring must carry it to the CPU slot; joined in every slot is inferred, the photos do not trace it"
         },
         {
           "at": "J.PL4.c29",
-          "confidence": "open",
-          "note": "ND-100 C plug pin for this supply; the 324409 catalogue page names only +5V, +5V standby and +12V, so whether the Compact backwiring carries it at all is not known"
+          "confidence": "inferred",
+          "note": "the same C pins joined in every slot; ND-100-BUS termination (880630) lists POW. SENSE used by the CPU and the panel, so the backwiring must carry it to the CPU slot; joined in every slot is inferred, the photos do not trace it"
         }
       ],
-      "note": "ND-100 bus line, ND-06.016.01 Appendix F.2 (catalog/signals/nd-bus-nd100.json). ND-100 C plug pin for this supply; the 324409 catalogue page names only +5V, +5V standby and +12V, so whether the Compact backwiring carries it at all is not known."
+      "note": "ND-100 bus line, ND-06.016.01 Appendix F.2 (catalog/signals/nd-bus-nd100.json). POW. SENSE on a/b/c 29: ND-100 / General Product Information, ND-100-BUS termination, dated 880630, 2 pages lists it used by the CPU and the panel (C + Panel). Not named on the 324409 catalogue page; carried to every slot is inferred, how it reaches the panel is OPEN."
     },
     {
       "name": "5VSTBY",
@@ -1481,65 +1471,75 @@
         {
           "at": "J.PL1.a30",
           "confidence": "inferred",
-          "note": "the same C pins joined in every slot; the 324409 catalogue page names this supply, the photos do not trace it"
+          "note": "the same C pins joined in every slot; the 324409 catalogue page names +5V standby and ND-100-BUS termination (880630) terminates six lines to it; the photos do not trace it"
         },
         {
           "at": "J.PL1.b30",
           "confidence": "inferred",
-          "note": "the same C pins joined in every slot; the 324409 catalogue page names this supply, the photos do not trace it"
+          "note": "the same C pins joined in every slot; the 324409 catalogue page names +5V standby and ND-100-BUS termination (880630) terminates six lines to it; the photos do not trace it"
         },
         {
           "at": "J.PL1.c30",
           "confidence": "inferred",
-          "note": "the same C pins joined in every slot; the 324409 catalogue page names this supply, the photos do not trace it"
+          "note": "the same C pins joined in every slot; the 324409 catalogue page names +5V standby and ND-100-BUS termination (880630) terminates six lines to it; the photos do not trace it"
         },
         {
           "at": "J.PL2.a30",
           "confidence": "inferred",
-          "note": "the same C pins joined in every slot; the 324409 catalogue page names this supply, the photos do not trace it"
+          "note": "the same C pins joined in every slot; the 324409 catalogue page names +5V standby and ND-100-BUS termination (880630) terminates six lines to it; the photos do not trace it"
         },
         {
           "at": "J.PL2.b30",
           "confidence": "inferred",
-          "note": "the same C pins joined in every slot; the 324409 catalogue page names this supply, the photos do not trace it"
+          "note": "the same C pins joined in every slot; the 324409 catalogue page names +5V standby and ND-100-BUS termination (880630) terminates six lines to it; the photos do not trace it"
         },
         {
           "at": "J.PL2.c30",
           "confidence": "inferred",
-          "note": "the same C pins joined in every slot; the 324409 catalogue page names this supply, the photos do not trace it"
+          "note": "the same C pins joined in every slot; the 324409 catalogue page names +5V standby and ND-100-BUS termination (880630) terminates six lines to it; the photos do not trace it"
         },
         {
           "at": "J.PL3.a30",
           "confidence": "inferred",
-          "note": "the same C pins joined in every slot; the 324409 catalogue page names this supply, the photos do not trace it"
+          "note": "the same C pins joined in every slot; the 324409 catalogue page names +5V standby and ND-100-BUS termination (880630) terminates six lines to it; the photos do not trace it"
         },
         {
           "at": "J.PL3.b30",
           "confidence": "inferred",
-          "note": "the same C pins joined in every slot; the 324409 catalogue page names this supply, the photos do not trace it"
+          "note": "the same C pins joined in every slot; the 324409 catalogue page names +5V standby and ND-100-BUS termination (880630) terminates six lines to it; the photos do not trace it"
         },
         {
           "at": "J.PL3.c30",
           "confidence": "inferred",
-          "note": "the same C pins joined in every slot; the 324409 catalogue page names this supply, the photos do not trace it"
+          "note": "the same C pins joined in every slot; the 324409 catalogue page names +5V standby and ND-100-BUS termination (880630) terminates six lines to it; the photos do not trace it"
         },
         {
           "at": "J.PL4.a30",
           "confidence": "inferred",
-          "note": "the same C pins joined in every slot; the 324409 catalogue page names this supply, the photos do not trace it"
+          "note": "the same C pins joined in every slot; the 324409 catalogue page names +5V standby and ND-100-BUS termination (880630) terminates six lines to it; the photos do not trace it"
         },
         {
           "at": "J.PL4.b30",
           "confidence": "inferred",
-          "note": "the same C pins joined in every slot; the 324409 catalogue page names this supply, the photos do not trace it"
+          "note": "the same C pins joined in every slot; the 324409 catalogue page names +5V standby and ND-100-BUS termination (880630) terminates six lines to it; the photos do not trace it"
         },
         {
           "at": "J.PL4.c30",
           "confidence": "inferred",
-          "note": "the same C pins joined in every slot; the 324409 catalogue page names this supply, the photos do not trace it"
+          "note": "the same C pins joined in every slot; the 324409 catalogue page names +5V standby and ND-100-BUS termination (880630) terminates six lines to it; the photos do not trace it"
+        },
+        {
+          "at": "RN-L7.8",
+          "confidence": "read",
+          "note": "pull-up common of the pack (pin 8, R1) to +5V standby: ND-100-BUS termination (880630)"
+        },
+        {
+          "at": "RN-R7.8",
+          "confidence": "read",
+          "note": "pull-up common of the pack (pin 8, R1) to +5V standby: ND-100-BUS termination (880630)"
         }
       ],
-      "note": "ND-100 bus line, ND-06.016.01 Appendix F.2 (catalog/signals/nd-bus-nd100.json). the same C pins joined in every slot; the 324409 catalogue page names this supply, the photos do not trace it."
+      "note": "ND-100 bus line, ND-06.016.01 Appendix F.2 (catalog/signals/nd-bus-nd100.json). +5V standby on a/b/c 30: named on the 324409 catalogue page; ND-100 / General Product Information, ND-100-BUS termination, dated 880630, 2 pages uses it as the pull-up rail of the SIL packs that terminate BREF, BDRY, BINACK, BMCL, BMEM and BMINH. Joined in every slot: inferred."
     },
     {
       "name": "BD16",
@@ -1566,17 +1566,17 @@
           "note": "bused: the same C pin joined in every slot, from the ND-100 backplane table; not traced on the 324409 photos"
         },
         {
-          "at": "RN-L2.8",
-          "confidence": "open",
-          "note": "which bus line this pack pin terminates is not known; given in catalogue order only"
+          "at": "RN-L3.2",
+          "confidence": "inferred",
+          "note": "BD16 is terminated 220/330 ohm to +5V and ground at both ends (READ, ND-100-BUS termination (880630)); this pack pin is a layout choice of this design, the real board's pin is OPEN"
         },
         {
-          "at": "RN-R2.8",
-          "confidence": "open",
-          "note": "which bus line this pack pin terminates is not known; given in catalogue order only"
+          "at": "RN-R3.2",
+          "confidence": "inferred",
+          "note": "BD16 is terminated 220/330 ohm to +5V and ground at both ends (READ, ND-100-BUS termination (880630)); this pack pin is a layout choice of this design, the real board's pin is OPEN"
         }
       ],
-      "note": "ND-100 bus line, ND-06.016.01 Appendix F.2 (catalog/signals/nd-bus-nd100.json). bused: the same C pin joined in every slot, from the ND-100 backplane table; not traced on the 324409 photos."
+      "note": "ND-100 bus line, ND-06.016.01 Appendix F.2 (catalog/signals/nd-bus-nd100.json). bused: the same C pin joined in every slot, from the ND-100 backplane table; not traced on the 324409 photos. Termination: 220/330 ohm to +5V/GND, 3.0 V at each end (ND-100-BUS termination (880630))."
     },
     {
       "name": "BD17",
@@ -1603,17 +1603,17 @@
           "note": "bused: the same C pin joined in every slot, from the ND-100 backplane table; not traced on the 324409 photos"
         },
         {
-          "at": "RN-L2.9",
-          "confidence": "open",
-          "note": "which bus line this pack pin terminates is not known; given in catalogue order only"
+          "at": "RN-L3.3",
+          "confidence": "inferred",
+          "note": "BD17 is terminated 220/330 ohm to +5V and ground at both ends (READ, ND-100-BUS termination (880630)); this pack pin is a layout choice of this design, the real board's pin is OPEN"
         },
         {
-          "at": "RN-R2.9",
-          "confidence": "open",
-          "note": "which bus line this pack pin terminates is not known; given in catalogue order only"
+          "at": "RN-R3.3",
+          "confidence": "inferred",
+          "note": "BD17 is terminated 220/330 ohm to +5V and ground at both ends (READ, ND-100-BUS termination (880630)); this pack pin is a layout choice of this design, the real board's pin is OPEN"
         }
       ],
-      "note": "ND-100 bus line, ND-06.016.01 Appendix F.2 (catalog/signals/nd-bus-nd100.json). bused: the same C pin joined in every slot, from the ND-100 backplane table; not traced on the 324409 photos."
+      "note": "ND-100 bus line, ND-06.016.01 Appendix F.2 (catalog/signals/nd-bus-nd100.json). bused: the same C pin joined in every slot, from the ND-100 backplane table; not traced on the 324409 photos. Termination: 220/330 ohm to +5V/GND, 3.0 V at each end (ND-100-BUS termination (880630))."
     },
     {
       "name": "BD18",
@@ -1640,17 +1640,17 @@
           "note": "bused: the same C pin joined in every slot, from the ND-100 backplane table; not traced on the 324409 photos"
         },
         {
-          "at": "RN-L3.2",
-          "confidence": "open",
-          "note": "which bus line this pack pin terminates is not known; given in catalogue order only"
+          "at": "RN-L3.4",
+          "confidence": "inferred",
+          "note": "BD18 is terminated 220/330 ohm to +5V and ground at both ends (READ, ND-100-BUS termination (880630)); this pack pin is a layout choice of this design, the real board's pin is OPEN"
         },
         {
-          "at": "RN-R3.2",
-          "confidence": "open",
-          "note": "which bus line this pack pin terminates is not known; given in catalogue order only"
+          "at": "RN-R3.4",
+          "confidence": "inferred",
+          "note": "BD18 is terminated 220/330 ohm to +5V and ground at both ends (READ, ND-100-BUS termination (880630)); this pack pin is a layout choice of this design, the real board's pin is OPEN"
         }
       ],
-      "note": "ND-100 bus line, ND-06.016.01 Appendix F.2 (catalog/signals/nd-bus-nd100.json). bused: the same C pin joined in every slot, from the ND-100 backplane table; not traced on the 324409 photos."
+      "note": "ND-100 bus line, ND-06.016.01 Appendix F.2 (catalog/signals/nd-bus-nd100.json). bused: the same C pin joined in every slot, from the ND-100 backplane table; not traced on the 324409 photos. Termination: 220/330 ohm to +5V/GND, 3.0 V at each end (ND-100-BUS termination (880630))."
     },
     {
       "name": "BD19",
@@ -1677,17 +1677,17 @@
           "note": "bused: the same C pin joined in every slot, from the ND-100 backplane table; not traced on the 324409 photos"
         },
         {
-          "at": "RN-L3.3",
-          "confidence": "open",
-          "note": "which bus line this pack pin terminates is not known; given in catalogue order only"
+          "at": "RN-L3.5",
+          "confidence": "inferred",
+          "note": "BD19 is terminated 220/330 ohm to +5V and ground at both ends (READ, ND-100-BUS termination (880630)); this pack pin is a layout choice of this design, the real board's pin is OPEN"
         },
         {
-          "at": "RN-R3.3",
-          "confidence": "open",
-          "note": "which bus line this pack pin terminates is not known; given in catalogue order only"
+          "at": "RN-R3.5",
+          "confidence": "inferred",
+          "note": "BD19 is terminated 220/330 ohm to +5V and ground at both ends (READ, ND-100-BUS termination (880630)); this pack pin is a layout choice of this design, the real board's pin is OPEN"
         }
       ],
-      "note": "ND-100 bus line, ND-06.016.01 Appendix F.2 (catalog/signals/nd-bus-nd100.json). bused: the same C pin joined in every slot, from the ND-100 backplane table; not traced on the 324409 photos."
+      "note": "ND-100 bus line, ND-06.016.01 Appendix F.2 (catalog/signals/nd-bus-nd100.json). bused: the same C pin joined in every slot, from the ND-100 backplane table; not traced on the 324409 photos. Termination: 220/330 ohm to +5V/GND, 3.0 V at each end (ND-100-BUS termination (880630))."
     },
     {
       "name": "BD20",
@@ -1714,17 +1714,17 @@
           "note": "bused: the same C pin joined in every slot, from the ND-100 backplane table; not traced on the 324409 photos"
         },
         {
-          "at": "RN-L3.4",
-          "confidence": "open",
-          "note": "which bus line this pack pin terminates is not known; given in catalogue order only"
+          "at": "RN-L3.6",
+          "confidence": "inferred",
+          "note": "BD20 is terminated 220/330 ohm to +5V and ground at both ends (READ, ND-100-BUS termination (880630)); this pack pin is a layout choice of this design, the real board's pin is OPEN"
         },
         {
-          "at": "RN-R3.4",
-          "confidence": "open",
-          "note": "which bus line this pack pin terminates is not known; given in catalogue order only"
+          "at": "RN-R3.6",
+          "confidence": "inferred",
+          "note": "BD20 is terminated 220/330 ohm to +5V and ground at both ends (READ, ND-100-BUS termination (880630)); this pack pin is a layout choice of this design, the real board's pin is OPEN"
         }
       ],
-      "note": "ND-100 bus line, ND-06.016.01 Appendix F.2 (catalog/signals/nd-bus-nd100.json). bused: the same C pin joined in every slot, from the ND-100 backplane table; not traced on the 324409 photos."
+      "note": "ND-100 bus line, ND-06.016.01 Appendix F.2 (catalog/signals/nd-bus-nd100.json). bused: the same C pin joined in every slot, from the ND-100 backplane table; not traced on the 324409 photos. Termination: 220/330 ohm to +5V/GND, 3.0 V at each end (ND-100-BUS termination (880630))."
     },
     {
       "name": "BD21",
@@ -1751,17 +1751,17 @@
           "note": "bused: the same C pin joined in every slot, from the ND-100 backplane table; not traced on the 324409 photos"
         },
         {
-          "at": "RN-L3.5",
-          "confidence": "open",
-          "note": "which bus line this pack pin terminates is not known; given in catalogue order only"
+          "at": "RN-L3.7",
+          "confidence": "inferred",
+          "note": "BD21 is terminated 220/330 ohm to +5V and ground at both ends (READ, ND-100-BUS termination (880630)); this pack pin is a layout choice of this design, the real board's pin is OPEN"
         },
         {
-          "at": "RN-R3.5",
-          "confidence": "open",
-          "note": "which bus line this pack pin terminates is not known; given in catalogue order only"
+          "at": "RN-R3.7",
+          "confidence": "inferred",
+          "note": "BD21 is terminated 220/330 ohm to +5V and ground at both ends (READ, ND-100-BUS termination (880630)); this pack pin is a layout choice of this design, the real board's pin is OPEN"
         }
       ],
-      "note": "ND-100 bus line, ND-06.016.01 Appendix F.2 (catalog/signals/nd-bus-nd100.json). bused: the same C pin joined in every slot, from the ND-100 backplane table; not traced on the 324409 photos."
+      "note": "ND-100 bus line, ND-06.016.01 Appendix F.2 (catalog/signals/nd-bus-nd100.json). bused: the same C pin joined in every slot, from the ND-100 backplane table; not traced on the 324409 photos. Termination: 220/330 ohm to +5V/GND, 3.0 V at each end (ND-100-BUS termination (880630))."
     },
     {
       "name": "BD22",
@@ -1788,17 +1788,17 @@
           "note": "bused: the same C pin joined in every slot, from the ND-100 backplane table; not traced on the 324409 photos"
         },
         {
-          "at": "RN-L3.6",
-          "confidence": "open",
-          "note": "which bus line this pack pin terminates is not known; given in catalogue order only"
+          "at": "RN-L3.8",
+          "confidence": "inferred",
+          "note": "BD22 is terminated 220/330 ohm to +5V and ground at both ends (READ, ND-100-BUS termination (880630)); this pack pin is a layout choice of this design, the real board's pin is OPEN"
         },
         {
-          "at": "RN-R3.6",
-          "confidence": "open",
-          "note": "which bus line this pack pin terminates is not known; given in catalogue order only"
+          "at": "RN-R3.8",
+          "confidence": "inferred",
+          "note": "BD22 is terminated 220/330 ohm to +5V and ground at both ends (READ, ND-100-BUS termination (880630)); this pack pin is a layout choice of this design, the real board's pin is OPEN"
         }
       ],
-      "note": "ND-100 bus line, ND-06.016.01 Appendix F.2 (catalog/signals/nd-bus-nd100.json). bused: the same C pin joined in every slot, from the ND-100 backplane table; not traced on the 324409 photos."
+      "note": "ND-100 bus line, ND-06.016.01 Appendix F.2 (catalog/signals/nd-bus-nd100.json). bused: the same C pin joined in every slot, from the ND-100 backplane table; not traced on the 324409 photos. Termination: 220/330 ohm to +5V/GND, 3.0 V at each end (ND-100-BUS termination (880630)). The document notes ECO-100-653 against BD22."
     },
     {
       "name": "BD23",
@@ -1825,17 +1825,17 @@
           "note": "bused: the same C pin joined in every slot, from the ND-100 backplane table; not traced on the 324409 photos"
         },
         {
-          "at": "RN-L3.7",
-          "confidence": "open",
-          "note": "which bus line this pack pin terminates is not known; given in catalogue order only"
+          "at": "RN-L3.9",
+          "confidence": "inferred",
+          "note": "BD23 is terminated 220/330 ohm to +5V and ground at both ends (READ, ND-100-BUS termination (880630)); this pack pin is a layout choice of this design, the real board's pin is OPEN"
         },
         {
-          "at": "RN-R3.7",
-          "confidence": "open",
-          "note": "which bus line this pack pin terminates is not known; given in catalogue order only"
+          "at": "RN-R3.9",
+          "confidence": "inferred",
+          "note": "BD23 is terminated 220/330 ohm to +5V and ground at both ends (READ, ND-100-BUS termination (880630)); this pack pin is a layout choice of this design, the real board's pin is OPEN"
         }
       ],
-      "note": "ND-100 bus line, ND-06.016.01 Appendix F.2 (catalog/signals/nd-bus-nd100.json). bused: the same C pin joined in every slot, from the ND-100 backplane table; not traced on the 324409 photos."
+      "note": "ND-100 bus line, ND-06.016.01 Appendix F.2 (catalog/signals/nd-bus-nd100.json). bused: the same C pin joined in every slot, from the ND-100 backplane table; not traced on the 324409 photos. Termination: 220/330 ohm to +5V/GND, 3.0 V at each end (ND-100-BUS termination (880630))."
     },
     {
       "name": "LOAD",
@@ -1862,17 +1862,17 @@
           "note": "bused: the same C pin joined in every slot, from the ND-100 backplane table; not traced on the 324409 photos"
         },
         {
-          "at": "RN-L3.8",
-          "confidence": "open",
-          "note": "which bus line this pack pin terminates is not known; given in catalogue order only"
+          "at": "RN-L4.2",
+          "confidence": "inferred",
+          "note": "LOAD is terminated 180/390 ohm to +5V and ground at both ends (READ, ND-100-BUS termination (880630)); this pack pin is a layout choice of this design, the real board's pin is OPEN"
         },
         {
-          "at": "RN-R3.8",
-          "confidence": "open",
-          "note": "which bus line this pack pin terminates is not known; given in catalogue order only"
+          "at": "RN-R4.2",
+          "confidence": "inferred",
+          "note": "LOAD is terminated 180/390 ohm to +5V and ground at both ends (READ, ND-100-BUS termination (880630)); this pack pin is a layout choice of this design, the real board's pin is OPEN"
         }
       ],
-      "note": "ND-100 bus line, ND-06.016.01 Appendix F.2 (catalog/signals/nd-bus-nd100.json). bused: the same C pin joined in every slot, from the ND-100 backplane table; not traced on the 324409 photos."
+      "note": "ND-100 bus line, ND-06.016.01 Appendix F.2 (catalog/signals/nd-bus-nd100.json). bused: the same C pin joined in every slot, from the ND-100 backplane table; not traced on the 324409 photos. Termination: 180/390 ohm to +5V/GND, 3.4 V at each end (ND-100-BUS termination (880630))."
     },
     {
       "name": "RESTART",
@@ -1899,17 +1899,17 @@
           "note": "bused: the same C pin joined in every slot, from the ND-100 backplane table; not traced on the 324409 photos"
         },
         {
-          "at": "RN-L3.9",
-          "confidence": "open",
-          "note": "which bus line this pack pin terminates is not known; given in catalogue order only"
+          "at": "RN-L4.4",
+          "confidence": "inferred",
+          "note": "RESTART is terminated 180/390 ohm to +5V and ground at both ends (READ, ND-100-BUS termination (880630)); this pack pin is a layout choice of this design, the real board's pin is OPEN"
         },
         {
-          "at": "RN-R3.9",
-          "confidence": "open",
-          "note": "which bus line this pack pin terminates is not known; given in catalogue order only"
+          "at": "RN-R4.4",
+          "confidence": "inferred",
+          "note": "RESTART is terminated 180/390 ohm to +5V and ground at both ends (READ, ND-100-BUS termination (880630)); this pack pin is a layout choice of this design, the real board's pin is OPEN"
         }
       ],
-      "note": "ND-100 bus line, ND-06.016.01 Appendix F.2 (catalog/signals/nd-bus-nd100.json). bused: the same C pin joined in every slot, from the ND-100 backplane table; not traced on the 324409 photos."
+      "note": "ND-100 bus line, ND-06.016.01 Appendix F.2 (catalog/signals/nd-bus-nd100.json). bused: the same C pin joined in every slot, from the ND-100 backplane table; not traced on the 324409 photos. Termination: 180/390 ohm to +5V/GND, 3.4 V at each end (ND-100-BUS termination (880630))."
     },
     {
       "name": "RUN",
@@ -1936,17 +1936,17 @@
           "note": "bused: the same C pin joined in every slot, from the ND-100 backplane table; not traced on the 324409 photos"
         },
         {
-          "at": "RN-L4.2",
-          "confidence": "open",
-          "note": "which bus line this pack pin terminates is not known; given in catalogue order only"
+          "at": "RN-L4.5",
+          "confidence": "inferred",
+          "note": "RUN is terminated 180/390 ohm to +5V and ground at both ends (READ, ND-100-BUS termination (880630)); this pack pin is a layout choice of this design, the real board's pin is OPEN"
         },
         {
-          "at": "RN-R4.2",
-          "confidence": "open",
-          "note": "which bus line this pack pin terminates is not known; given in catalogue order only"
+          "at": "RN-R4.5",
+          "confidence": "inferred",
+          "note": "RUN is terminated 180/390 ohm to +5V and ground at both ends (READ, ND-100-BUS termination (880630)); this pack pin is a layout choice of this design, the real board's pin is OPEN"
         }
       ],
-      "note": "ND-100 bus line, ND-06.016.01 Appendix F.2 (catalog/signals/nd-bus-nd100.json). bused: the same C pin joined in every slot, from the ND-100 backplane table; not traced on the 324409 photos."
+      "note": "ND-100 bus line, ND-06.016.01 Appendix F.2 (catalog/signals/nd-bus-nd100.json). bused: the same C pin joined in every slot, from the ND-100 backplane table; not traced on the 324409 photos. Termination: 180/390 ohm to +5V/GND, 3.4 V at each end (ND-100-BUS termination (880630))."
     },
     {
       "name": "CONTINUE",
@@ -1973,17 +1973,17 @@
           "note": "bused: the same C pin joined in every slot, from the ND-100 backplane table; not traced on the 324409 photos"
         },
         {
-          "at": "RN-L4.3",
-          "confidence": "open",
-          "note": "which bus line this pack pin terminates is not known; given in catalogue order only"
+          "at": "RN-L4.7",
+          "confidence": "inferred",
+          "note": "CONTINUE is terminated 180/390 ohm to +5V and ground at both ends (READ, ND-100-BUS termination (880630)); this pack pin is a layout choice of this design, the real board's pin is OPEN"
         },
         {
-          "at": "RN-R4.3",
-          "confidence": "open",
-          "note": "which bus line this pack pin terminates is not known; given in catalogue order only"
+          "at": "RN-R4.7",
+          "confidence": "inferred",
+          "note": "CONTINUE is terminated 180/390 ohm to +5V and ground at both ends (READ, ND-100-BUS termination (880630)); this pack pin is a layout choice of this design, the real board's pin is OPEN"
         }
       ],
-      "note": "ND-100 bus line, ND-06.016.01 Appendix F.2 (catalog/signals/nd-bus-nd100.json). bused: the same C pin joined in every slot, from the ND-100 backplane table; not traced on the 324409 photos."
+      "note": "ND-100 bus line, ND-06.016.01 Appendix F.2 (catalog/signals/nd-bus-nd100.json). bused: the same C pin joined in every slot, from the ND-100 backplane table; not traced on the 324409 photos. Termination: 180/390 ohm to +5V/GND, 3.4 V at each end (ND-100-BUS termination (880630))."
     },
     {
       "name": "STOP",
@@ -2010,17 +2010,17 @@
           "note": "bused: the same C pin joined in every slot, from the ND-100 backplane table; not traced on the 324409 photos"
         },
         {
-          "at": "RN-L4.4",
-          "confidence": "open",
-          "note": "which bus line this pack pin terminates is not known; given in catalogue order only"
+          "at": "RN-L5.2",
+          "confidence": "inferred",
+          "note": "STOP is terminated 180/390 ohm to +5V and ground at both ends (READ, ND-100-BUS termination (880630)); this pack pin is a layout choice of this design, the real board's pin is OPEN"
         },
         {
-          "at": "RN-R4.4",
-          "confidence": "open",
-          "note": "which bus line this pack pin terminates is not known; given in catalogue order only"
+          "at": "RN-R5.2",
+          "confidence": "inferred",
+          "note": "STOP is terminated 180/390 ohm to +5V and ground at both ends (READ, ND-100-BUS termination (880630)); this pack pin is a layout choice of this design, the real board's pin is OPEN"
         }
       ],
-      "note": "ND-100 bus line, ND-06.016.01 Appendix F.2 (catalog/signals/nd-bus-nd100.json). bused: the same C pin joined in every slot, from the ND-100 backplane table; not traced on the 324409 photos."
+      "note": "ND-100 bus line, ND-06.016.01 Appendix F.2 (catalog/signals/nd-bus-nd100.json). bused: the same C pin joined in every slot, from the ND-100 backplane table; not traced on the 324409 photos. Termination: 180/390 ohm to +5V/GND, 3.4 V at each end (ND-100-BUS termination (880630))."
     },
     {
       "name": "BLANK",
@@ -2047,17 +2047,17 @@
           "note": "bused: the same C pin joined in every slot, from the ND-100 backplane table; not traced on the 324409 photos"
         },
         {
-          "at": "RN-L4.5",
-          "confidence": "open",
-          "note": "which bus line this pack pin terminates is not known; given in catalogue order only"
+          "at": "RN-L5.5",
+          "confidence": "inferred",
+          "note": "BLANK is terminated 180/390 ohm to +5V and ground at both ends (READ, ND-100-BUS termination (880630)); this pack pin is a layout choice of this design, the real board's pin is OPEN"
         },
         {
-          "at": "RN-R4.5",
-          "confidence": "open",
-          "note": "which bus line this pack pin terminates is not known; given in catalogue order only"
+          "at": "RN-R5.5",
+          "confidence": "inferred",
+          "note": "BLANK is terminated 180/390 ohm to +5V and ground at both ends (READ, ND-100-BUS termination (880630)); this pack pin is a layout choice of this design, the real board's pin is OPEN"
         }
       ],
-      "note": "ND-100 bus line, ND-06.016.01 Appendix F.2 (catalog/signals/nd-bus-nd100.json). bused: the same C pin joined in every slot, from the ND-100 backplane table; not traced on the 324409 photos."
+      "note": "ND-100 bus line, ND-06.016.01 Appendix F.2 (catalog/signals/nd-bus-nd100.json). bused: the same C pin joined in every slot, from the ND-100 backplane table; not traced on the 324409 photos. Termination: 180/390 ohm to +5V/GND, 3.4 V at each end (ND-100-BUS termination (880630))."
     },
     {
       "name": "BPERR",
@@ -2084,17 +2084,17 @@
           "note": "bused: the same C pin joined in every slot, from the ND-100 backplane table; not traced on the 324409 photos"
         },
         {
-          "at": "RN-L4.6",
-          "confidence": "open",
-          "note": "which bus line this pack pin terminates is not known; given in catalogue order only"
+          "at": "RN-L5.8",
+          "confidence": "inferred",
+          "note": "BPARERR is terminated 180/390 ohm to +5V and ground at both ends (READ, ND-100-BUS termination (880630)); this pack pin is a layout choice of this design, the real board's pin is OPEN"
         },
         {
-          "at": "RN-R4.6",
-          "confidence": "open",
-          "note": "which bus line this pack pin terminates is not known; given in catalogue order only"
+          "at": "RN-R5.8",
+          "confidence": "inferred",
+          "note": "BPARERR is terminated 180/390 ohm to +5V and ground at both ends (READ, ND-100-BUS termination (880630)); this pack pin is a layout choice of this design, the real board's pin is OPEN"
         }
       ],
-      "note": "ND-100 bus line, ND-06.016.01 Appendix F.2 (catalog/signals/nd-bus-nd100.json). bused: the same C pin joined in every slot, from the ND-100 backplane table; not traced on the 324409 photos."
+      "note": "ND-100 bus line, ND-06.016.01 Appendix F.2 (catalog/signals/nd-bus-nd100.json). bused: the same C pin joined in every slot, from the ND-100 backplane table; not traced on the 324409 photos. Termination: 180/390 ohm to +5V/GND, 3.4 V at each end (ND-100-BUS termination (880630)). The termination document names this pin BPARERR."
     },
     {
       "name": "BINACK",
@@ -2121,17 +2121,17 @@
           "note": "bused: the same C pin joined in every slot, from the ND-100 backplane table; not traced on the 324409 photos"
         },
         {
-          "at": "RN-L4.7",
-          "confidence": "open",
-          "note": "which bus line this pack pin terminates is not known; given in catalogue order only"
+          "at": "RN-L7.4",
+          "confidence": "inferred",
+          "note": "BINACK is terminated 180/390 ohm to +5V standby and ground at both ends (READ, ND-100-BUS termination (880630)); this pack pin is a layout choice of this design, the real board's pin is OPEN"
         },
         {
-          "at": "RN-R4.7",
-          "confidence": "open",
-          "note": "which bus line this pack pin terminates is not known; given in catalogue order only"
+          "at": "RN-R7.4",
+          "confidence": "inferred",
+          "note": "BINACK is terminated 180/390 ohm to +5V standby and ground at both ends (READ, ND-100-BUS termination (880630)); this pack pin is a layout choice of this design, the real board's pin is OPEN"
         }
       ],
-      "note": "ND-100 bus line, ND-06.016.01 Appendix F.2 (catalog/signals/nd-bus-nd100.json). bused: the same C pin joined in every slot, from the ND-100 backplane table; not traced on the 324409 photos."
+      "note": "ND-100 bus line, ND-06.016.01 Appendix F.2 (catalog/signals/nd-bus-nd100.json). bused: the same C pin joined in every slot, from the ND-100 backplane table; not traced on the 324409 photos. Termination: 180/390 ohm to +5V standby/GND, 3.4 V at each end (ND-100-BUS termination (880630))."
     },
     {
       "name": "BMCL",
@@ -2158,17 +2158,17 @@
           "note": "bused: the same C pin joined in every slot, from the ND-100 backplane table; not traced on the 324409 photos"
         },
         {
-          "at": "RN-L4.8",
-          "confidence": "open",
-          "note": "which bus line this pack pin terminates is not known; given in catalogue order only"
+          "at": "RN-L7.5",
+          "confidence": "inferred",
+          "note": "BMCL is terminated 180/390 ohm to +5V standby and ground at both ends (READ, ND-100-BUS termination (880630)); this pack pin is a layout choice of this design, the real board's pin is OPEN"
         },
         {
-          "at": "RN-R4.8",
-          "confidence": "open",
-          "note": "which bus line this pack pin terminates is not known; given in catalogue order only"
+          "at": "RN-R7.5",
+          "confidence": "inferred",
+          "note": "BMCL is terminated 180/390 ohm to +5V standby and ground at both ends (READ, ND-100-BUS termination (880630)); this pack pin is a layout choice of this design, the real board's pin is OPEN"
         }
       ],
-      "note": "ND-100 bus line, ND-06.016.01 Appendix F.2 (catalog/signals/nd-bus-nd100.json). bused: the same C pin joined in every slot, from the ND-100 backplane table; not traced on the 324409 photos."
+      "note": "ND-100 bus line, ND-06.016.01 Appendix F.2 (catalog/signals/nd-bus-nd100.json). bused: the same C pin joined in every slot, from the ND-100 backplane table; not traced on the 324409 photos. Termination: 180/390 ohm to +5V standby/GND, 3.4 V at each end (ND-100-BUS termination (880630))."
     },
     {
       "name": "BERROR",
@@ -2195,17 +2195,17 @@
           "note": "bused: the same C pin joined in every slot, from the ND-100 backplane table; not traced on the 324409 photos"
         },
         {
-          "at": "RN-L4.9",
-          "confidence": "open",
-          "note": "which bus line this pack pin terminates is not known; given in catalogue order only"
+          "at": "RN-L6.4",
+          "confidence": "inferred",
+          "note": "BERROR is terminated 180/390 ohm to +5V and ground at both ends (READ, ND-100-BUS termination (880630)); this pack pin is a layout choice of this design, the real board's pin is OPEN"
         },
         {
-          "at": "RN-R4.9",
-          "confidence": "open",
-          "note": "which bus line this pack pin terminates is not known; given in catalogue order only"
+          "at": "RN-R6.4",
+          "confidence": "inferred",
+          "note": "BERROR is terminated 180/390 ohm to +5V and ground at both ends (READ, ND-100-BUS termination (880630)); this pack pin is a layout choice of this design, the real board's pin is OPEN"
         }
       ],
-      "note": "ND-100 bus line, ND-06.016.01 Appendix F.2 (catalog/signals/nd-bus-nd100.json). bused: the same C pin joined in every slot, from the ND-100 backplane table; not traced on the 324409 photos."
+      "note": "ND-100 bus line, ND-06.016.01 Appendix F.2 (catalog/signals/nd-bus-nd100.json). bused: the same C pin joined in every slot, from the ND-100 backplane table; not traced on the 324409 photos. Termination: 180/390 ohm to +5V/GND, 3.4 V at each end (ND-100-BUS termination (880630))."
     },
     {
       "name": "BCRQ",
@@ -2232,17 +2232,17 @@
           "note": "bused: the same C pin joined in every slot, from the ND-100 backplane table; not traced on the 324409 photos"
         },
         {
-          "at": "RN-L5.2",
-          "confidence": "open",
-          "note": "which bus line this pack pin terminates is not known; given in catalogue order only"
+          "at": "RN-L6.5",
+          "confidence": "inferred",
+          "note": "BCRQ is terminated 180/390 ohm to +5V and ground at both ends (READ, ND-100-BUS termination (880630)); this pack pin is a layout choice of this design, the real board's pin is OPEN"
         },
         {
-          "at": "RN-R5.2",
-          "confidence": "open",
-          "note": "which bus line this pack pin terminates is not known; given in catalogue order only"
+          "at": "RN-R6.5",
+          "confidence": "inferred",
+          "note": "BCRQ is terminated 180/390 ohm to +5V and ground at both ends (READ, ND-100-BUS termination (880630)); this pack pin is a layout choice of this design, the real board's pin is OPEN"
         }
       ],
-      "note": "ND-100 bus line, ND-06.016.01 Appendix F.2 (catalog/signals/nd-bus-nd100.json). bused: the same C pin joined in every slot, from the ND-100 backplane table; not traced on the 324409 photos."
+      "note": "ND-100 bus line, ND-06.016.01 Appendix F.2 (catalog/signals/nd-bus-nd100.json). bused: the same C pin joined in every slot, from the ND-100 backplane table; not traced on the 324409 photos. Termination: 180/390 ohm to +5V/GND, 3.4 V at each end (ND-100-BUS termination (880630)). The document marks BCRQ \"Not Used\" but still terminates it."
     },
     {
       "name": "BMINH",
@@ -2269,17 +2269,17 @@
           "note": "bused: the same C pin joined in every slot, from the ND-100 backplane table; not traced on the 324409 photos"
         },
         {
-          "at": "RN-L5.3",
-          "confidence": "open",
-          "note": "which bus line this pack pin terminates is not known; given in catalogue order only"
+          "at": "RN-L7.7",
+          "confidence": "inferred",
+          "note": "BMINH is terminated 180/390 ohm to +5V standby and ground at both ends (READ, ND-100-BUS termination (880630)); this pack pin is a layout choice of this design, the real board's pin is OPEN"
         },
         {
-          "at": "RN-R5.3",
-          "confidence": "open",
-          "note": "which bus line this pack pin terminates is not known; given in catalogue order only"
+          "at": "RN-R7.7",
+          "confidence": "inferred",
+          "note": "BMINH is terminated 180/390 ohm to +5V standby and ground at both ends (READ, ND-100-BUS termination (880630)); this pack pin is a layout choice of this design, the real board's pin is OPEN"
         }
       ],
-      "note": "ND-100 bus line, ND-06.016.01 Appendix F.2 (catalog/signals/nd-bus-nd100.json). bused: the same C pin joined in every slot, from the ND-100 backplane table; not traced on the 324409 photos."
+      "note": "ND-100 bus line, ND-06.016.01 Appendix F.2 (catalog/signals/nd-bus-nd100.json). bused: the same C pin joined in every slot, from the ND-100 backplane table; not traced on the 324409 photos. Termination: 180/390 ohm to +5V standby/GND, 3.4 V at each end (ND-100-BUS termination (880630))."
     },
     {
       "name": "BD0",
@@ -2306,17 +2306,17 @@
           "note": "bused: the same C pin joined in every slot, from the ND-100 backplane table; not traced on the 324409 photos"
         },
         {
-          "at": "RN-L5.4",
-          "confidence": "open",
-          "note": "which bus line this pack pin terminates is not known; given in catalogue order only"
+          "at": "RN-L1.2",
+          "confidence": "inferred",
+          "note": "BD0 is terminated 220/330 ohm to +5V and ground at both ends (READ, ND-100-BUS termination (880630)); this pack pin is a layout choice of this design, the real board's pin is OPEN"
         },
         {
-          "at": "RN-R5.4",
-          "confidence": "open",
-          "note": "which bus line this pack pin terminates is not known; given in catalogue order only"
+          "at": "RN-R1.2",
+          "confidence": "inferred",
+          "note": "BD0 is terminated 220/330 ohm to +5V and ground at both ends (READ, ND-100-BUS termination (880630)); this pack pin is a layout choice of this design, the real board's pin is OPEN"
         }
       ],
-      "note": "ND-100 bus line, ND-06.016.01 Appendix F.2 (catalog/signals/nd-bus-nd100.json). bused: the same C pin joined in every slot, from the ND-100 backplane table; not traced on the 324409 photos."
+      "note": "ND-100 bus line, ND-06.016.01 Appendix F.2 (catalog/signals/nd-bus-nd100.json). bused: the same C pin joined in every slot, from the ND-100 backplane table; not traced on the 324409 photos. Termination: 220/330 ohm to +5V/GND, 3.0 V at each end (ND-100-BUS termination (880630))."
     },
     {
       "name": "BD2",
@@ -2343,17 +2343,17 @@
           "note": "bused: the same C pin joined in every slot, from the ND-100 backplane table; not traced on the 324409 photos"
         },
         {
-          "at": "RN-L5.5",
-          "confidence": "open",
-          "note": "which bus line this pack pin terminates is not known; given in catalogue order only"
+          "at": "RN-L1.4",
+          "confidence": "inferred",
+          "note": "BD2 is terminated 220/330 ohm to +5V and ground at both ends (READ, ND-100-BUS termination (880630)); this pack pin is a layout choice of this design, the real board's pin is OPEN"
         },
         {
-          "at": "RN-R5.5",
-          "confidence": "open",
-          "note": "which bus line this pack pin terminates is not known; given in catalogue order only"
+          "at": "RN-R1.4",
+          "confidence": "inferred",
+          "note": "BD2 is terminated 220/330 ohm to +5V and ground at both ends (READ, ND-100-BUS termination (880630)); this pack pin is a layout choice of this design, the real board's pin is OPEN"
         }
       ],
-      "note": "ND-100 bus line, ND-06.016.01 Appendix F.2 (catalog/signals/nd-bus-nd100.json). bused: the same C pin joined in every slot, from the ND-100 backplane table; not traced on the 324409 photos."
+      "note": "ND-100 bus line, ND-06.016.01 Appendix F.2 (catalog/signals/nd-bus-nd100.json). bused: the same C pin joined in every slot, from the ND-100 backplane table; not traced on the 324409 photos. Termination: 220/330 ohm to +5V/GND, 3.0 V at each end (ND-100-BUS termination (880630))."
     },
     {
       "name": "BD4",
@@ -2380,17 +2380,17 @@
           "note": "bused: the same C pin joined in every slot, from the ND-100 backplane table; not traced on the 324409 photos"
         },
         {
-          "at": "RN-L5.6",
-          "confidence": "open",
-          "note": "which bus line this pack pin terminates is not known; given in catalogue order only"
+          "at": "RN-L1.6",
+          "confidence": "inferred",
+          "note": "BD4 is terminated 220/330 ohm to +5V and ground at both ends (READ, ND-100-BUS termination (880630)); this pack pin is a layout choice of this design, the real board's pin is OPEN"
         },
         {
-          "at": "RN-R5.6",
-          "confidence": "open",
-          "note": "which bus line this pack pin terminates is not known; given in catalogue order only"
+          "at": "RN-R1.6",
+          "confidence": "inferred",
+          "note": "BD4 is terminated 220/330 ohm to +5V and ground at both ends (READ, ND-100-BUS termination (880630)); this pack pin is a layout choice of this design, the real board's pin is OPEN"
         }
       ],
-      "note": "ND-100 bus line, ND-06.016.01 Appendix F.2 (catalog/signals/nd-bus-nd100.json). bused: the same C pin joined in every slot, from the ND-100 backplane table; not traced on the 324409 photos."
+      "note": "ND-100 bus line, ND-06.016.01 Appendix F.2 (catalog/signals/nd-bus-nd100.json). bused: the same C pin joined in every slot, from the ND-100 backplane table; not traced on the 324409 photos. Termination: 220/330 ohm to +5V/GND, 3.0 V at each end (ND-100-BUS termination (880630))."
     },
     {
       "name": "BD6",
@@ -2417,17 +2417,17 @@
           "note": "bused: the same C pin joined in every slot, from the ND-100 backplane table; not traced on the 324409 photos"
         },
         {
-          "at": "RN-L5.7",
-          "confidence": "open",
-          "note": "which bus line this pack pin terminates is not known; given in catalogue order only"
+          "at": "RN-L1.8",
+          "confidence": "inferred",
+          "note": "BD6 is terminated 220/330 ohm to +5V and ground at both ends (READ, ND-100-BUS termination (880630)); this pack pin is a layout choice of this design, the real board's pin is OPEN"
         },
         {
-          "at": "RN-R5.7",
-          "confidence": "open",
-          "note": "which bus line this pack pin terminates is not known; given in catalogue order only"
+          "at": "RN-R1.8",
+          "confidence": "inferred",
+          "note": "BD6 is terminated 220/330 ohm to +5V and ground at both ends (READ, ND-100-BUS termination (880630)); this pack pin is a layout choice of this design, the real board's pin is OPEN"
         }
       ],
-      "note": "ND-100 bus line, ND-06.016.01 Appendix F.2 (catalog/signals/nd-bus-nd100.json). bused: the same C pin joined in every slot, from the ND-100 backplane table; not traced on the 324409 photos."
+      "note": "ND-100 bus line, ND-06.016.01 Appendix F.2 (catalog/signals/nd-bus-nd100.json). bused: the same C pin joined in every slot, from the ND-100 backplane table; not traced on the 324409 photos. Termination: 220/330 ohm to +5V/GND, 3.0 V at each end (ND-100-BUS termination (880630))."
     },
     {
       "name": "BD8",
@@ -2454,17 +2454,17 @@
           "note": "bused: the same C pin joined in every slot, from the ND-100 backplane table; not traced on the 324409 photos"
         },
         {
-          "at": "RN-L5.8",
-          "confidence": "open",
-          "note": "which bus line this pack pin terminates is not known; given in catalogue order only"
+          "at": "RN-L2.2",
+          "confidence": "inferred",
+          "note": "BD8 is terminated 220/330 ohm to +5V and ground at both ends (READ, ND-100-BUS termination (880630)); this pack pin is a layout choice of this design, the real board's pin is OPEN"
         },
         {
-          "at": "RN-R5.8",
-          "confidence": "open",
-          "note": "which bus line this pack pin terminates is not known; given in catalogue order only"
+          "at": "RN-R2.2",
+          "confidence": "inferred",
+          "note": "BD8 is terminated 220/330 ohm to +5V and ground at both ends (READ, ND-100-BUS termination (880630)); this pack pin is a layout choice of this design, the real board's pin is OPEN"
         }
       ],
-      "note": "ND-100 bus line, ND-06.016.01 Appendix F.2 (catalog/signals/nd-bus-nd100.json). bused: the same C pin joined in every slot, from the ND-100 backplane table; not traced on the 324409 photos."
+      "note": "ND-100 bus line, ND-06.016.01 Appendix F.2 (catalog/signals/nd-bus-nd100.json). bused: the same C pin joined in every slot, from the ND-100 backplane table; not traced on the 324409 photos. Termination: 220/330 ohm to +5V/GND, 3.0 V at each end (ND-100-BUS termination (880630))."
     },
     {
       "name": "BD10",
@@ -2491,17 +2491,17 @@
           "note": "bused: the same C pin joined in every slot, from the ND-100 backplane table; not traced on the 324409 photos"
         },
         {
-          "at": "RN-L5.9",
-          "confidence": "open",
-          "note": "which bus line this pack pin terminates is not known; given in catalogue order only"
+          "at": "RN-L2.4",
+          "confidence": "inferred",
+          "note": "BD10 is terminated 220/330 ohm to +5V and ground at both ends (READ, ND-100-BUS termination (880630)); this pack pin is a layout choice of this design, the real board's pin is OPEN"
         },
         {
-          "at": "RN-R5.9",
-          "confidence": "open",
-          "note": "which bus line this pack pin terminates is not known; given in catalogue order only"
+          "at": "RN-R2.4",
+          "confidence": "inferred",
+          "note": "BD10 is terminated 220/330 ohm to +5V and ground at both ends (READ, ND-100-BUS termination (880630)); this pack pin is a layout choice of this design, the real board's pin is OPEN"
         }
       ],
-      "note": "ND-100 bus line, ND-06.016.01 Appendix F.2 (catalog/signals/nd-bus-nd100.json). bused: the same C pin joined in every slot, from the ND-100 backplane table; not traced on the 324409 photos."
+      "note": "ND-100 bus line, ND-06.016.01 Appendix F.2 (catalog/signals/nd-bus-nd100.json). bused: the same C pin joined in every slot, from the ND-100 backplane table; not traced on the 324409 photos. Termination: 220/330 ohm to +5V/GND, 3.0 V at each end (ND-100-BUS termination (880630))."
     },
     {
       "name": "BD12",
@@ -2528,17 +2528,17 @@
           "note": "bused: the same C pin joined in every slot, from the ND-100 backplane table; not traced on the 324409 photos"
         },
         {
-          "at": "RN-L6.2",
-          "confidence": "open",
-          "note": "which bus line this pack pin terminates is not known; given in catalogue order only"
+          "at": "RN-L2.6",
+          "confidence": "inferred",
+          "note": "BD12 is terminated 220/330 ohm to +5V and ground at both ends (READ, ND-100-BUS termination (880630)); this pack pin is a layout choice of this design, the real board's pin is OPEN"
         },
         {
-          "at": "RN-R6.2",
-          "confidence": "open",
-          "note": "which bus line this pack pin terminates is not known; given in catalogue order only"
+          "at": "RN-R2.6",
+          "confidence": "inferred",
+          "note": "BD12 is terminated 220/330 ohm to +5V and ground at both ends (READ, ND-100-BUS termination (880630)); this pack pin is a layout choice of this design, the real board's pin is OPEN"
         }
       ],
-      "note": "ND-100 bus line, ND-06.016.01 Appendix F.2 (catalog/signals/nd-bus-nd100.json). bused: the same C pin joined in every slot, from the ND-100 backplane table; not traced on the 324409 photos."
+      "note": "ND-100 bus line, ND-06.016.01 Appendix F.2 (catalog/signals/nd-bus-nd100.json). bused: the same C pin joined in every slot, from the ND-100 backplane table; not traced on the 324409 photos. Termination: 220/330 ohm to +5V/GND, 3.0 V at each end (ND-100-BUS termination (880630))."
     },
     {
       "name": "BD14",
@@ -2565,17 +2565,17 @@
           "note": "bused: the same C pin joined in every slot, from the ND-100 backplane table; not traced on the 324409 photos"
         },
         {
-          "at": "RN-L6.3",
-          "confidence": "open",
-          "note": "which bus line this pack pin terminates is not known; given in catalogue order only"
+          "at": "RN-L2.8",
+          "confidence": "inferred",
+          "note": "BD14 is terminated 220/330 ohm to +5V and ground at both ends (READ, ND-100-BUS termination (880630)); this pack pin is a layout choice of this design, the real board's pin is OPEN"
         },
         {
-          "at": "RN-R6.3",
-          "confidence": "open",
-          "note": "which bus line this pack pin terminates is not known; given in catalogue order only"
+          "at": "RN-R2.8",
+          "confidence": "inferred",
+          "note": "BD14 is terminated 220/330 ohm to +5V and ground at both ends (READ, ND-100-BUS termination (880630)); this pack pin is a layout choice of this design, the real board's pin is OPEN"
         }
       ],
-      "note": "ND-100 bus line, ND-06.016.01 Appendix F.2 (catalog/signals/nd-bus-nd100.json). bused: the same C pin joined in every slot, from the ND-100 backplane table; not traced on the 324409 photos."
+      "note": "ND-100 bus line, ND-06.016.01 Appendix F.2 (catalog/signals/nd-bus-nd100.json). bused: the same C pin joined in every slot, from the ND-100 backplane table; not traced on the 324409 photos. Termination: 220/330 ohm to +5V/GND, 3.0 V at each end (ND-100-BUS termination (880630))."
     },
     {
       "name": "BREQ",
@@ -2602,17 +2602,17 @@
           "note": "bused: the same C pin joined in every slot, from the ND-100 backplane table; not traced on the 324409 photos"
         },
         {
-          "at": "RN-L6.4",
-          "confidence": "open",
-          "note": "which bus line this pack pin terminates is not known; given in catalogue order only"
+          "at": "RN-L4.3",
+          "confidence": "inferred",
+          "note": "BREQ is terminated 180/390 ohm to +5V and ground at both ends (READ, ND-100-BUS termination (880630)); this pack pin is a layout choice of this design, the real board's pin is OPEN"
         },
         {
-          "at": "RN-R6.4",
-          "confidence": "open",
-          "note": "which bus line this pack pin terminates is not known; given in catalogue order only"
+          "at": "RN-R4.3",
+          "confidence": "inferred",
+          "note": "BREQ is terminated 180/390 ohm to +5V and ground at both ends (READ, ND-100-BUS termination (880630)); this pack pin is a layout choice of this design, the real board's pin is OPEN"
         }
       ],
-      "note": "ND-100 bus line, ND-06.016.01 Appendix F.2 (catalog/signals/nd-bus-nd100.json). bused: the same C pin joined in every slot, from the ND-100 backplane table; not traced on the 324409 photos."
+      "note": "ND-100 bus line, ND-06.016.01 Appendix F.2 (catalog/signals/nd-bus-nd100.json). bused: the same C pin joined in every slot, from the ND-100 backplane table; not traced on the 324409 photos. Termination: 180/390 ohm to +5V/GND, 3.4 V at each end (ND-100-BUS termination (880630))."
     },
     {
       "name": "BINT11",
@@ -2639,17 +2639,17 @@
           "note": "bused: the same C pin joined in every slot, from the ND-100 backplane table; not traced on the 324409 photos"
         },
         {
-          "at": "RN-L6.5",
-          "confidence": "open",
-          "note": "which bus line this pack pin terminates is not known; given in catalogue order only"
+          "at": "RN-L4.8",
+          "confidence": "inferred",
+          "note": "BINT11 is terminated 180/390 ohm to +5V and ground at both ends (READ, ND-100-BUS termination (880630)); this pack pin is a layout choice of this design, the real board's pin is OPEN"
         },
         {
-          "at": "RN-R6.5",
-          "confidence": "open",
-          "note": "which bus line this pack pin terminates is not known; given in catalogue order only"
+          "at": "RN-R4.8",
+          "confidence": "inferred",
+          "note": "BINT11 is terminated 180/390 ohm to +5V and ground at both ends (READ, ND-100-BUS termination (880630)); this pack pin is a layout choice of this design, the real board's pin is OPEN"
         }
       ],
-      "note": "ND-100 bus line, ND-06.016.01 Appendix F.2 (catalog/signals/nd-bus-nd100.json). bused: the same C pin joined in every slot, from the ND-100 backplane table; not traced on the 324409 photos."
+      "note": "ND-100 bus line, ND-06.016.01 Appendix F.2 (catalog/signals/nd-bus-nd100.json). bused: the same C pin joined in every slot, from the ND-100 backplane table; not traced on the 324409 photos. Termination: 180/390 ohm to +5V/GND, 3.4 V at each end (ND-100-BUS termination (880630))."
     },
     {
       "name": "BINT13",
@@ -2676,17 +2676,17 @@
           "note": "bused: the same C pin joined in every slot, from the ND-100 backplane table; not traced on the 324409 photos"
         },
         {
-          "at": "RN-L6.6",
-          "confidence": "open",
-          "note": "which bus line this pack pin terminates is not known; given in catalogue order only"
+          "at": "RN-L5.3",
+          "confidence": "inferred",
+          "note": "BINT13 is terminated 180/390 ohm to +5V and ground at both ends (READ, ND-100-BUS termination (880630)); this pack pin is a layout choice of this design, the real board's pin is OPEN"
         },
         {
-          "at": "RN-R6.6",
-          "confidence": "open",
-          "note": "which bus line this pack pin terminates is not known; given in catalogue order only"
+          "at": "RN-R5.3",
+          "confidence": "inferred",
+          "note": "BINT13 is terminated 180/390 ohm to +5V and ground at both ends (READ, ND-100-BUS termination (880630)); this pack pin is a layout choice of this design, the real board's pin is OPEN"
         }
       ],
-      "note": "ND-100 bus line, ND-06.016.01 Appendix F.2 (catalog/signals/nd-bus-nd100.json). bused: the same C pin joined in every slot, from the ND-100 backplane table; not traced on the 324409 photos."
+      "note": "ND-100 bus line, ND-06.016.01 Appendix F.2 (catalog/signals/nd-bus-nd100.json). bused: the same C pin joined in every slot, from the ND-100 backplane table; not traced on the 324409 photos. Termination: 180/390 ohm to +5V/GND, 3.4 V at each end (ND-100-BUS termination (880630))."
     },
     {
       "name": "BINT15",
@@ -2713,17 +2713,17 @@
           "note": "bused: the same C pin joined in every slot, from the ND-100 backplane table; not traced on the 324409 photos"
         },
         {
-          "at": "RN-L6.7",
-          "confidence": "open",
-          "note": "which bus line this pack pin terminates is not known; given in catalogue order only"
+          "at": "RN-L5.6",
+          "confidence": "inferred",
+          "note": "BINT15 is terminated 180/390 ohm to +5V and ground at both ends (READ, ND-100-BUS termination (880630)); this pack pin is a layout choice of this design, the real board's pin is OPEN"
         },
         {
-          "at": "RN-R6.7",
-          "confidence": "open",
-          "note": "which bus line this pack pin terminates is not known; given in catalogue order only"
+          "at": "RN-R5.6",
+          "confidence": "inferred",
+          "note": "BINT15 is terminated 180/390 ohm to +5V and ground at both ends (READ, ND-100-BUS termination (880630)); this pack pin is a layout choice of this design, the real board's pin is OPEN"
         }
       ],
-      "note": "ND-100 bus line, ND-06.016.01 Appendix F.2 (catalog/signals/nd-bus-nd100.json). bused: the same C pin joined in every slot, from the ND-100 backplane table; not traced on the 324409 photos."
+      "note": "ND-100 bus line, ND-06.016.01 Appendix F.2 (catalog/signals/nd-bus-nd100.json). bused: the same C pin joined in every slot, from the ND-100 backplane table; not traced on the 324409 photos. Termination: 180/390 ohm to +5V/GND, 3.4 V at each end (ND-100-BUS termination (880630))."
     },
     {
       "name": "BDAP",
@@ -2750,17 +2750,17 @@
           "note": "bused: the same C pin joined in every slot, from the ND-100 backplane table; not traced on the 324409 photos"
         },
         {
-          "at": "RN-L6.8",
-          "confidence": "open",
-          "note": "which bus line this pack pin terminates is not known; given in catalogue order only"
+          "at": "RN-L5.9",
+          "confidence": "inferred",
+          "note": "BDAP is terminated 180/390 ohm to +5V and ground at both ends (READ, ND-100-BUS termination (880630)); this pack pin is a layout choice of this design, the real board's pin is OPEN"
         },
         {
-          "at": "RN-R6.8",
-          "confidence": "open",
-          "note": "which bus line this pack pin terminates is not known; given in catalogue order only"
+          "at": "RN-R5.9",
+          "confidence": "inferred",
+          "note": "BDAP is terminated 180/390 ohm to +5V and ground at both ends (READ, ND-100-BUS termination (880630)); this pack pin is a layout choice of this design, the real board's pin is OPEN"
         }
       ],
-      "note": "ND-100 bus line, ND-06.016.01 Appendix F.2 (catalog/signals/nd-bus-nd100.json). bused: the same C pin joined in every slot, from the ND-100 backplane table; not traced on the 324409 photos."
+      "note": "ND-100 bus line, ND-06.016.01 Appendix F.2 (catalog/signals/nd-bus-nd100.json). bused: the same C pin joined in every slot, from the ND-100 backplane table; not traced on the 324409 photos. Termination: 180/390 ohm to +5V/GND, 3.4 V at each end (ND-100-BUS termination (880630))."
     },
     {
       "name": "BIOXE",
@@ -2787,17 +2787,17 @@
           "note": "bused: the same C pin joined in every slot, from the ND-100 backplane table; not traced on the 324409 photos"
         },
         {
-          "at": "RN-L6.9",
-          "confidence": "open",
-          "note": "which bus line this pack pin terminates is not known; given in catalogue order only"
+          "at": "RN-L6.2",
+          "confidence": "inferred",
+          "note": "BIOXE is terminated 180/390 ohm to +5V and ground at both ends (READ, ND-100-BUS termination (880630)); this pack pin is a layout choice of this design, the real board's pin is OPEN"
         },
         {
-          "at": "RN-R6.9",
-          "confidence": "open",
-          "note": "which bus line this pack pin terminates is not known; given in catalogue order only"
+          "at": "RN-R6.2",
+          "confidence": "inferred",
+          "note": "BIOXE is terminated 180/390 ohm to +5V and ground at both ends (READ, ND-100-BUS termination (880630)); this pack pin is a layout choice of this design, the real board's pin is OPEN"
         }
       ],
-      "note": "ND-100 bus line, ND-06.016.01 Appendix F.2 (catalog/signals/nd-bus-nd100.json). bused: the same C pin joined in every slot, from the ND-100 backplane table; not traced on the 324409 photos."
+      "note": "ND-100 bus line, ND-06.016.01 Appendix F.2 (catalog/signals/nd-bus-nd100.json). bused: the same C pin joined in every slot, from the ND-100 backplane table; not traced on the 324409 photos. Termination: 180/390 ohm to +5V/GND, 3.4 V at each end (ND-100-BUS termination (880630))."
     },
     {
       "name": "BMEM",
@@ -2824,17 +2824,17 @@
           "note": "bused: the same C pin joined in every slot, from the ND-100 backplane table; not traced on the 324409 photos"
         },
         {
-          "at": "RN-L7.2",
-          "confidence": "open",
-          "note": "which bus line this pack pin terminates is not known; given in catalogue order only"
+          "at": "RN-L7.6",
+          "confidence": "inferred",
+          "note": "BMEM is terminated 180/390 ohm to +5V standby and ground at both ends (READ, ND-100-BUS termination (880630)); this pack pin is a layout choice of this design, the real board's pin is OPEN"
         },
         {
-          "at": "RN-R7.2",
-          "confidence": "open",
-          "note": "which bus line this pack pin terminates is not known; given in catalogue order only"
+          "at": "RN-R7.6",
+          "confidence": "inferred",
+          "note": "BMEM is terminated 180/390 ohm to +5V standby and ground at both ends (READ, ND-100-BUS termination (880630)); this pack pin is a layout choice of this design, the real board's pin is OPEN"
         }
       ],
-      "note": "ND-100 bus line, ND-06.016.01 Appendix F.2 (catalog/signals/nd-bus-nd100.json). bused: the same C pin joined in every slot, from the ND-100 backplane table; not traced on the 324409 photos."
+      "note": "ND-100 bus line, ND-06.016.01 Appendix F.2 (catalog/signals/nd-bus-nd100.json). bused: the same C pin joined in every slot, from the ND-100 backplane table; not traced on the 324409 photos. Termination: 180/390 ohm to +5V standby/GND, 3.4 V at each end (ND-100-BUS termination (880630))."
     },
     {
       "name": "IDENT-IN-PL1",
@@ -2846,7 +2846,7 @@
           "note": "slot 1 is the CPU slot; what the backwiring puts on its INIDENT (nothing, a pull-up or ground) is not known"
         }
       ],
-      "note": "Start of the IDENT chain. Open."
+      "note": "Start of the IDENT chain. Open. Not terminated (ND-100-BUS termination (880630): no resistors on PA0-3, IN/OUT CONTR, IN/OUT IDENT, IN/OUT GRANT)."
     },
     {
       "name": "IDENT-PL1-PL2",
@@ -2863,7 +2863,7 @@
           "note": "INIDENT"
         }
       ],
-      "note": "Chain link, not bused: OUTIDENT of slot 1 to INIDENT of slot 2. Inferred from ND-06.016.01 Appendix F.2 (\"passed on to INIDENT of the next position\") and the NORD-10 backwiring list (docs/NORD10-BACKPLANE.md); not traced on the 324409 photos."
+      "note": "Chain link, not bused: OUTIDENT of slot 1 to INIDENT of slot 2. Inferred from ND-06.016.01 Appendix F.2 (\"passed on to INIDENT of the next position\") and the NORD-10 backwiring list (docs/NORD10-BACKPLANE.md); not traced on the 324409 photos. Not terminated (ND-100-BUS termination (880630): no resistors on PA0-3, IN/OUT CONTR, IN/OUT IDENT, IN/OUT GRANT)."
     },
     {
       "name": "IDENT-PL2-PL3",
@@ -2880,7 +2880,7 @@
           "note": "INIDENT"
         }
       ],
-      "note": "Chain link, not bused: OUTIDENT of slot 2 to INIDENT of slot 3. Inferred from ND-06.016.01 Appendix F.2 (\"passed on to INIDENT of the next position\") and the NORD-10 backwiring list (docs/NORD10-BACKPLANE.md); not traced on the 324409 photos."
+      "note": "Chain link, not bused: OUTIDENT of slot 2 to INIDENT of slot 3. Inferred from ND-06.016.01 Appendix F.2 (\"passed on to INIDENT of the next position\") and the NORD-10 backwiring list (docs/NORD10-BACKPLANE.md); not traced on the 324409 photos. Not terminated (ND-100-BUS termination (880630): no resistors on PA0-3, IN/OUT CONTR, IN/OUT IDENT, IN/OUT GRANT)."
     },
     {
       "name": "IDENT-PL3-PL4",
@@ -2897,7 +2897,7 @@
           "note": "INIDENT"
         }
       ],
-      "note": "Chain link, not bused: OUTIDENT of slot 3 to INIDENT of slot 4. Inferred from ND-06.016.01 Appendix F.2 (\"passed on to INIDENT of the next position\") and the NORD-10 backwiring list (docs/NORD10-BACKPLANE.md); not traced on the 324409 photos."
+      "note": "Chain link, not bused: OUTIDENT of slot 3 to INIDENT of slot 4. Inferred from ND-06.016.01 Appendix F.2 (\"passed on to INIDENT of the next position\") and the NORD-10 backwiring list (docs/NORD10-BACKPLANE.md); not traced on the 324409 photos. Not terminated (ND-100-BUS termination (880630): no resistors on PA0-3, IN/OUT CONTR, IN/OUT IDENT, IN/OUT GRANT)."
     },
     {
       "name": "IDENT-OUT-PL4",
@@ -2909,7 +2909,7 @@
           "note": "end of the chain; on the 12-slot board this goes on to slot 5"
         }
       ],
-      "note": "End of the IDENT chain at the last slot. Open: not known whether the real board ends it on anything."
+      "note": "End of the IDENT chain at the last slot. Open: not known whether the real board ends it on anything. Not terminated (ND-100-BUS termination (880630): no resistors on PA0-3, IN/OUT CONTR, IN/OUT IDENT, IN/OUT GRANT)."
     },
     {
       "name": "GRANT-IN-PL1",
@@ -2921,7 +2921,7 @@
           "note": "slot 1 is the CPU slot; what the backwiring puts on its INGRANT (nothing, a pull-up or ground) is not known"
         }
       ],
-      "note": "Start of the GRANT chain. Open."
+      "note": "Start of the GRANT chain. Open. Not terminated (ND-100-BUS termination (880630): no resistors on PA0-3, IN/OUT CONTR, IN/OUT IDENT, IN/OUT GRANT)."
     },
     {
       "name": "GRANT-PL1-PL2",
@@ -2938,7 +2938,7 @@
           "note": "INGRANT"
         }
       ],
-      "note": "Chain link, not bused: OUTGRANT of slot 1 to INGRANT of slot 2. Inferred from ND-06.016.01 Appendix F.2 (\"passed on to INGRANT of the next position\") and the NORD-10 backwiring list (docs/NORD10-BACKPLANE.md); not traced on the 324409 photos."
+      "note": "Chain link, not bused: OUTGRANT of slot 1 to INGRANT of slot 2. Inferred from ND-06.016.01 Appendix F.2 (\"passed on to INGRANT of the next position\") and the NORD-10 backwiring list (docs/NORD10-BACKPLANE.md); not traced on the 324409 photos. Not terminated (ND-100-BUS termination (880630): no resistors on PA0-3, IN/OUT CONTR, IN/OUT IDENT, IN/OUT GRANT)."
     },
     {
       "name": "GRANT-PL2-PL3",
@@ -2955,7 +2955,7 @@
           "note": "INGRANT"
         }
       ],
-      "note": "Chain link, not bused: OUTGRANT of slot 2 to INGRANT of slot 3. Inferred from ND-06.016.01 Appendix F.2 (\"passed on to INGRANT of the next position\") and the NORD-10 backwiring list (docs/NORD10-BACKPLANE.md); not traced on the 324409 photos."
+      "note": "Chain link, not bused: OUTGRANT of slot 2 to INGRANT of slot 3. Inferred from ND-06.016.01 Appendix F.2 (\"passed on to INGRANT of the next position\") and the NORD-10 backwiring list (docs/NORD10-BACKPLANE.md); not traced on the 324409 photos. Not terminated (ND-100-BUS termination (880630): no resistors on PA0-3, IN/OUT CONTR, IN/OUT IDENT, IN/OUT GRANT)."
     },
     {
       "name": "GRANT-PL3-PL4",
@@ -2972,7 +2972,7 @@
           "note": "INGRANT"
         }
       ],
-      "note": "Chain link, not bused: OUTGRANT of slot 3 to INGRANT of slot 4. Inferred from ND-06.016.01 Appendix F.2 (\"passed on to INGRANT of the next position\") and the NORD-10 backwiring list (docs/NORD10-BACKPLANE.md); not traced on the 324409 photos."
+      "note": "Chain link, not bused: OUTGRANT of slot 3 to INGRANT of slot 4. Inferred from ND-06.016.01 Appendix F.2 (\"passed on to INGRANT of the next position\") and the NORD-10 backwiring list (docs/NORD10-BACKPLANE.md); not traced on the 324409 photos. Not terminated (ND-100-BUS termination (880630): no resistors on PA0-3, IN/OUT CONTR, IN/OUT IDENT, IN/OUT GRANT)."
     },
     {
       "name": "GRANT-OUT-PL4",
@@ -2984,7 +2984,7 @@
           "note": "end of the chain; on the 12-slot board this goes on to slot 5"
         }
       ],
-      "note": "End of the GRANT chain at the last slot. Open: not known whether the real board ends it on anything."
+      "note": "End of the GRANT chain at the last slot. Open: not known whether the real board ends it on anything. Not terminated (ND-100-BUS termination (880630): no resistors on PA0-3, IN/OUT CONTR, IN/OUT IDENT, IN/OUT GRANT)."
     },
     {
       "name": "CONTR-IN-PL1",
@@ -2996,7 +2996,7 @@
           "note": "slot 1 is the CPU slot; what the backwiring puts on its INCONTR (nothing, a pull-up or ground) is not known"
         }
       ],
-      "note": "Start of the CONTR chain. Open."
+      "note": "Start of the CONTR chain. Open. Not terminated (ND-100-BUS termination (880630): no resistors on PA0-3, IN/OUT CONTR, IN/OUT IDENT, IN/OUT GRANT)."
     },
     {
       "name": "CONTR-PL1-PL2",
@@ -3013,7 +3013,7 @@
           "note": "INCONTR"
         }
       ],
-      "note": "Chain link, not bused: OUTCONTR of slot 1 to INCONTR of slot 2. Inferred from ND-06.016.01 Appendix F.2 (\"passed on to INCONTR of the next position\") and the NORD-10 backwiring list (docs/NORD10-BACKPLANE.md); not traced on the 324409 photos."
+      "note": "Chain link, not bused: OUTCONTR of slot 1 to INCONTR of slot 2. Inferred from ND-06.016.01 Appendix F.2 (\"passed on to INCONTR of the next position\") and the NORD-10 backwiring list (docs/NORD10-BACKPLANE.md); not traced on the 324409 photos. Not terminated (ND-100-BUS termination (880630): no resistors on PA0-3, IN/OUT CONTR, IN/OUT IDENT, IN/OUT GRANT)."
     },
     {
       "name": "CONTR-PL2-PL3",
@@ -3030,7 +3030,7 @@
           "note": "INCONTR"
         }
       ],
-      "note": "Chain link, not bused: OUTCONTR of slot 2 to INCONTR of slot 3. Inferred from ND-06.016.01 Appendix F.2 (\"passed on to INCONTR of the next position\") and the NORD-10 backwiring list (docs/NORD10-BACKPLANE.md); not traced on the 324409 photos."
+      "note": "Chain link, not bused: OUTCONTR of slot 2 to INCONTR of slot 3. Inferred from ND-06.016.01 Appendix F.2 (\"passed on to INCONTR of the next position\") and the NORD-10 backwiring list (docs/NORD10-BACKPLANE.md); not traced on the 324409 photos. Not terminated (ND-100-BUS termination (880630): no resistors on PA0-3, IN/OUT CONTR, IN/OUT IDENT, IN/OUT GRANT)."
     },
     {
       "name": "CONTR-PL3-PL4",
@@ -3047,7 +3047,7 @@
           "note": "INCONTR"
         }
       ],
-      "note": "Chain link, not bused: OUTCONTR of slot 3 to INCONTR of slot 4. Inferred from ND-06.016.01 Appendix F.2 (\"passed on to INCONTR of the next position\") and the NORD-10 backwiring list (docs/NORD10-BACKPLANE.md); not traced on the 324409 photos."
+      "note": "Chain link, not bused: OUTCONTR of slot 3 to INCONTR of slot 4. Inferred from ND-06.016.01 Appendix F.2 (\"passed on to INCONTR of the next position\") and the NORD-10 backwiring list (docs/NORD10-BACKPLANE.md); not traced on the 324409 photos. Not terminated (ND-100-BUS termination (880630): no resistors on PA0-3, IN/OUT CONTR, IN/OUT IDENT, IN/OUT GRANT)."
     },
     {
       "name": "CONTR-OUT-PL4",
@@ -3059,7 +3059,7 @@
           "note": "end of the chain; on the 12-slot board this goes on to slot 5"
         }
       ],
-      "note": "End of the CONTR chain at the last slot. Open: not known whether the real board ends it on anything."
+      "note": "End of the CONTR chain at the last slot. Open: not known whether the real board ends it on anything. Not terminated (ND-100-BUS termination (880630): no resistors on PA0-3, IN/OUT CONTR, IN/OUT IDENT, IN/OUT GRANT)."
     },
     {
       "name": "PA0-PL1",
@@ -3071,7 +3071,7 @@
           "note": "card position code pin of this slot"
         }
       ],
-      "note": "Card position code, one per slot (ND-06.016.01 Appendix F.2). Not bused (inferred: a position code must differ from slot to slot). How the 324409 backwiring sets it (tied to ground, +5V or left open) is not known: open."
+      "note": "Card position code, one per slot (ND-06.016.01 Appendix F.2). Not bused (inferred: a position code must differ from slot to slot). How the 324409 backwiring sets it (tied to ground, +5V or left open) is not known: open. Not terminated (ND-100-BUS termination (880630): no resistors on PA0-3, IN/OUT CONTR, IN/OUT IDENT, IN/OUT GRANT)."
     },
     {
       "name": "PA0-PL2",
@@ -3083,7 +3083,7 @@
           "note": "card position code pin of this slot"
         }
       ],
-      "note": "Card position code, one per slot (ND-06.016.01 Appendix F.2). Not bused (inferred: a position code must differ from slot to slot). How the 324409 backwiring sets it (tied to ground, +5V or left open) is not known: open."
+      "note": "Card position code, one per slot (ND-06.016.01 Appendix F.2). Not bused (inferred: a position code must differ from slot to slot). How the 324409 backwiring sets it (tied to ground, +5V or left open) is not known: open. Not terminated (ND-100-BUS termination (880630): no resistors on PA0-3, IN/OUT CONTR, IN/OUT IDENT, IN/OUT GRANT)."
     },
     {
       "name": "PA0-PL3",
@@ -3095,7 +3095,7 @@
           "note": "card position code pin of this slot"
         }
       ],
-      "note": "Card position code, one per slot (ND-06.016.01 Appendix F.2). Not bused (inferred: a position code must differ from slot to slot). How the 324409 backwiring sets it (tied to ground, +5V or left open) is not known: open."
+      "note": "Card position code, one per slot (ND-06.016.01 Appendix F.2). Not bused (inferred: a position code must differ from slot to slot). How the 324409 backwiring sets it (tied to ground, +5V or left open) is not known: open. Not terminated (ND-100-BUS termination (880630): no resistors on PA0-3, IN/OUT CONTR, IN/OUT IDENT, IN/OUT GRANT)."
     },
     {
       "name": "PA0-PL4",
@@ -3107,7 +3107,7 @@
           "note": "card position code pin of this slot"
         }
       ],
-      "note": "Card position code, one per slot (ND-06.016.01 Appendix F.2). Not bused (inferred: a position code must differ from slot to slot). How the 324409 backwiring sets it (tied to ground, +5V or left open) is not known: open."
+      "note": "Card position code, one per slot (ND-06.016.01 Appendix F.2). Not bused (inferred: a position code must differ from slot to slot). How the 324409 backwiring sets it (tied to ground, +5V or left open) is not known: open. Not terminated (ND-100-BUS termination (880630): no resistors on PA0-3, IN/OUT CONTR, IN/OUT IDENT, IN/OUT GRANT)."
     },
     {
       "name": "PA1-PL1",
@@ -3119,7 +3119,7 @@
           "note": "card position code pin of this slot"
         }
       ],
-      "note": "Card position code, one per slot (ND-06.016.01 Appendix F.2). Not bused (inferred: a position code must differ from slot to slot). How the 324409 backwiring sets it (tied to ground, +5V or left open) is not known: open."
+      "note": "Card position code, one per slot (ND-06.016.01 Appendix F.2). Not bused (inferred: a position code must differ from slot to slot). How the 324409 backwiring sets it (tied to ground, +5V or left open) is not known: open. Not terminated (ND-100-BUS termination (880630): no resistors on PA0-3, IN/OUT CONTR, IN/OUT IDENT, IN/OUT GRANT)."
     },
     {
       "name": "PA1-PL2",
@@ -3131,7 +3131,7 @@
           "note": "card position code pin of this slot"
         }
       ],
-      "note": "Card position code, one per slot (ND-06.016.01 Appendix F.2). Not bused (inferred: a position code must differ from slot to slot). How the 324409 backwiring sets it (tied to ground, +5V or left open) is not known: open."
+      "note": "Card position code, one per slot (ND-06.016.01 Appendix F.2). Not bused (inferred: a position code must differ from slot to slot). How the 324409 backwiring sets it (tied to ground, +5V or left open) is not known: open. Not terminated (ND-100-BUS termination (880630): no resistors on PA0-3, IN/OUT CONTR, IN/OUT IDENT, IN/OUT GRANT)."
     },
     {
       "name": "PA1-PL3",
@@ -3143,7 +3143,7 @@
           "note": "card position code pin of this slot"
         }
       ],
-      "note": "Card position code, one per slot (ND-06.016.01 Appendix F.2). Not bused (inferred: a position code must differ from slot to slot). How the 324409 backwiring sets it (tied to ground, +5V or left open) is not known: open."
+      "note": "Card position code, one per slot (ND-06.016.01 Appendix F.2). Not bused (inferred: a position code must differ from slot to slot). How the 324409 backwiring sets it (tied to ground, +5V or left open) is not known: open. Not terminated (ND-100-BUS termination (880630): no resistors on PA0-3, IN/OUT CONTR, IN/OUT IDENT, IN/OUT GRANT)."
     },
     {
       "name": "PA1-PL4",
@@ -3155,7 +3155,7 @@
           "note": "card position code pin of this slot"
         }
       ],
-      "note": "Card position code, one per slot (ND-06.016.01 Appendix F.2). Not bused (inferred: a position code must differ from slot to slot). How the 324409 backwiring sets it (tied to ground, +5V or left open) is not known: open."
+      "note": "Card position code, one per slot (ND-06.016.01 Appendix F.2). Not bused (inferred: a position code must differ from slot to slot). How the 324409 backwiring sets it (tied to ground, +5V or left open) is not known: open. Not terminated (ND-100-BUS termination (880630): no resistors on PA0-3, IN/OUT CONTR, IN/OUT IDENT, IN/OUT GRANT)."
     },
     {
       "name": "PA2-PL1",
@@ -3167,7 +3167,7 @@
           "note": "card position code pin of this slot"
         }
       ],
-      "note": "Card position code, one per slot (ND-06.016.01 Appendix F.2). Not bused (inferred: a position code must differ from slot to slot). How the 324409 backwiring sets it (tied to ground, +5V or left open) is not known: open."
+      "note": "Card position code, one per slot (ND-06.016.01 Appendix F.2). Not bused (inferred: a position code must differ from slot to slot). How the 324409 backwiring sets it (tied to ground, +5V or left open) is not known: open. Not terminated (ND-100-BUS termination (880630): no resistors on PA0-3, IN/OUT CONTR, IN/OUT IDENT, IN/OUT GRANT)."
     },
     {
       "name": "PA2-PL2",
@@ -3179,7 +3179,7 @@
           "note": "card position code pin of this slot"
         }
       ],
-      "note": "Card position code, one per slot (ND-06.016.01 Appendix F.2). Not bused (inferred: a position code must differ from slot to slot). How the 324409 backwiring sets it (tied to ground, +5V or left open) is not known: open."
+      "note": "Card position code, one per slot (ND-06.016.01 Appendix F.2). Not bused (inferred: a position code must differ from slot to slot). How the 324409 backwiring sets it (tied to ground, +5V or left open) is not known: open. Not terminated (ND-100-BUS termination (880630): no resistors on PA0-3, IN/OUT CONTR, IN/OUT IDENT, IN/OUT GRANT)."
     },
     {
       "name": "PA2-PL3",
@@ -3191,7 +3191,7 @@
           "note": "card position code pin of this slot"
         }
       ],
-      "note": "Card position code, one per slot (ND-06.016.01 Appendix F.2). Not bused (inferred: a position code must differ from slot to slot). How the 324409 backwiring sets it (tied to ground, +5V or left open) is not known: open."
+      "note": "Card position code, one per slot (ND-06.016.01 Appendix F.2). Not bused (inferred: a position code must differ from slot to slot). How the 324409 backwiring sets it (tied to ground, +5V or left open) is not known: open. Not terminated (ND-100-BUS termination (880630): no resistors on PA0-3, IN/OUT CONTR, IN/OUT IDENT, IN/OUT GRANT)."
     },
     {
       "name": "PA2-PL4",
@@ -3203,7 +3203,7 @@
           "note": "card position code pin of this slot"
         }
       ],
-      "note": "Card position code, one per slot (ND-06.016.01 Appendix F.2). Not bused (inferred: a position code must differ from slot to slot). How the 324409 backwiring sets it (tied to ground, +5V or left open) is not known: open."
+      "note": "Card position code, one per slot (ND-06.016.01 Appendix F.2). Not bused (inferred: a position code must differ from slot to slot). How the 324409 backwiring sets it (tied to ground, +5V or left open) is not known: open. Not terminated (ND-100-BUS termination (880630): no resistors on PA0-3, IN/OUT CONTR, IN/OUT IDENT, IN/OUT GRANT)."
     },
     {
       "name": "PA3-PL1",
@@ -3215,7 +3215,7 @@
           "note": "card position code pin of this slot"
         }
       ],
-      "note": "Card position code, one per slot (ND-06.016.01 Appendix F.2). Not bused (inferred: a position code must differ from slot to slot). How the 324409 backwiring sets it (tied to ground, +5V or left open) is not known: open."
+      "note": "Card position code, one per slot (ND-06.016.01 Appendix F.2). Not bused (inferred: a position code must differ from slot to slot). How the 324409 backwiring sets it (tied to ground, +5V or left open) is not known: open. Not terminated (ND-100-BUS termination (880630): no resistors on PA0-3, IN/OUT CONTR, IN/OUT IDENT, IN/OUT GRANT)."
     },
     {
       "name": "PA3-PL2",
@@ -3227,7 +3227,7 @@
           "note": "card position code pin of this slot"
         }
       ],
-      "note": "Card position code, one per slot (ND-06.016.01 Appendix F.2). Not bused (inferred: a position code must differ from slot to slot). How the 324409 backwiring sets it (tied to ground, +5V or left open) is not known: open."
+      "note": "Card position code, one per slot (ND-06.016.01 Appendix F.2). Not bused (inferred: a position code must differ from slot to slot). How the 324409 backwiring sets it (tied to ground, +5V or left open) is not known: open. Not terminated (ND-100-BUS termination (880630): no resistors on PA0-3, IN/OUT CONTR, IN/OUT IDENT, IN/OUT GRANT)."
     },
     {
       "name": "PA3-PL3",
@@ -3239,7 +3239,7 @@
           "note": "card position code pin of this slot"
         }
       ],
-      "note": "Card position code, one per slot (ND-06.016.01 Appendix F.2). Not bused (inferred: a position code must differ from slot to slot). How the 324409 backwiring sets it (tied to ground, +5V or left open) is not known: open."
+      "note": "Card position code, one per slot (ND-06.016.01 Appendix F.2). Not bused (inferred: a position code must differ from slot to slot). How the 324409 backwiring sets it (tied to ground, +5V or left open) is not known: open. Not terminated (ND-100-BUS termination (880630): no resistors on PA0-3, IN/OUT CONTR, IN/OUT IDENT, IN/OUT GRANT)."
     },
     {
       "name": "PA3-PL4",
@@ -3251,55 +3251,44 @@
           "note": "card position code pin of this slot"
         }
       ],
-      "note": "Card position code, one per slot (ND-06.016.01 Appendix F.2). Not bused (inferred: a position code must differ from slot to slot). How the 324409 backwiring sets it (tied to ground, +5V or left open) is not known: open."
+      "note": "Card position code, one per slot (ND-06.016.01 Appendix F.2). Not bused (inferred: a position code must differ from slot to slot). How the 324409 backwiring sets it (tied to ground, +5V or left open) is not known: open. Not terminated (ND-100-BUS termination (880630): no resistors on PA0-3, IN/OUT CONTR, IN/OUT IDENT, IN/OUT GRANT)."
     },
     {
-      "name": "PANREQ-PL1",
+      "name": "PANREQ",
       "active": "low",
       "pins": [
         {
           "at": "J.PL1.a17",
-          "confidence": "open",
-          "note": "card position code pin of this slot"
-        }
-      ],
-      "note": "Card position code, one per slot (ND-06.016.01 Appendix F.2). Not bused (inferred: a position code must differ from slot to slot). How the 324409 backwiring sets it (tied to ground, +5V or left open) is not known: open."
-    },
-    {
-      "name": "PANREQ-PL2",
-      "active": "low",
-      "pins": [
+          "confidence": "inferred",
+          "note": "bused: the same C pin joined in every slot; ND-100-BUS termination (880630) terminates a17 at both ends like every other control line, so it is one bus line, not a position code"
+        },
         {
           "at": "J.PL2.a17",
-          "confidence": "open",
-          "note": "card position code pin of this slot"
-        }
-      ],
-      "note": "Card position code, one per slot (ND-06.016.01 Appendix F.2). Not bused (inferred: a position code must differ from slot to slot). How the 324409 backwiring sets it (tied to ground, +5V or left open) is not known: open."
-    },
-    {
-      "name": "PANREQ-PL3",
-      "active": "low",
-      "pins": [
+          "confidence": "inferred",
+          "note": "bused: the same C pin joined in every slot; ND-100-BUS termination (880630) terminates a17 at both ends like every other control line, so it is one bus line, not a position code"
+        },
         {
           "at": "J.PL3.a17",
-          "confidence": "open",
-          "note": "card position code pin of this slot"
-        }
-      ],
-      "note": "Card position code, one per slot (ND-06.016.01 Appendix F.2). Not bused (inferred: a position code must differ from slot to slot). How the 324409 backwiring sets it (tied to ground, +5V or left open) is not known: open."
-    },
-    {
-      "name": "PANREQ-PL4",
-      "active": "low",
-      "pins": [
+          "confidence": "inferred",
+          "note": "bused: the same C pin joined in every slot; ND-100-BUS termination (880630) terminates a17 at both ends like every other control line, so it is one bus line, not a position code"
+        },
         {
           "at": "J.PL4.a17",
-          "confidence": "open",
-          "note": "card position code pin of this slot"
+          "confidence": "inferred",
+          "note": "bused: the same C pin joined in every slot; ND-100-BUS termination (880630) terminates a17 at both ends like every other control line, so it is one bus line, not a position code"
+        },
+        {
+          "at": "RN-L5.4",
+          "confidence": "inferred",
+          "note": "SEMRQ is terminated 180/390 ohm to +5V and ground at both ends (READ, ND-100-BUS termination (880630)); this pack pin is a layout choice of this design, the real board's pin is OPEN"
+        },
+        {
+          "at": "RN-R5.4",
+          "confidence": "inferred",
+          "note": "SEMRQ is terminated 180/390 ohm to +5V and ground at both ends (READ, ND-100-BUS termination (880630)); this pack pin is a layout choice of this design, the real board's pin is OPEN"
         }
       ],
-      "note": "Card position code, one per slot (ND-06.016.01 Appendix F.2). Not bused (inferred: a position code must differ from slot to slot). How the 324409 backwiring sets it (tied to ground, +5V or left open) is not known: open."
+      "note": "ND-100 bus line a17. Named PANREQ in ND-06.016.01 Appendix F.2 (catalog/signals/nd-bus-nd100.json), SEMRQ in ND-100 / General Product Information, ND-100-BUS termination, dated 880630, 2 pages (source CPU, used by memory, 180/390 ohm to +5V). The earlier sheet took it as a per-slot position code; the termination document makes it a bused, terminated line. Termination: 180/390 ohm to +5V/GND, 3.4 V at each end (ND-100-BUS termination (880630))."
     }
   ],
   "layout": {
@@ -3542,7 +3531,12 @@
         "confidence": "inferred"
       },
       {
-        "text": "Bus termination packs at both ends, 180/390 ohm; which lines and which end goes to +5V not known",
+        "text": "Termination at both ends: BD0-23 220/330 ohm to +5V/GND (3.0 V); the control lines 180/390 ohm to +5V/GND (3.4 V); BREF, BDRY, BINACK, BMCL, BMEM, BMINH 180/390 ohm to +5V standby/GND; PA0-3 and the IDENT, GRANT and CONTR chains not terminated",
+        "source": "ND-100 / General Product Information, ND-100-BUS termination, dated 880630, 2 pages",
+        "confidence": "proven"
+      },
+      {
+        "text": "Which pack and pack pin carries which line on the real 324409 board; whether its BD packs are 220/330 (the photos read only 180/390)",
         "source": "photos of 324409 (red board); docs/324409-4-slot-reading.md",
         "confidence": "unknown"
       }

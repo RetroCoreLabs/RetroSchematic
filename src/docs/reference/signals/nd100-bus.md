@@ -130,6 +130,7 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | names / spreadsheetCPlug | GND | XL | sheet C-BUS A1 | inferred |  |
 | names / spreadsheetCPlugSheet | GND | XL | sheet C-PLUG (ND-BUS) A1 | inferred |  |
 | descriptionSpreadsheet | Logical ground return. | XL | sheet Signal Names, row A1 | inferred | second-hand; the ND manual fact in 'description' stays the authority |
+| termination | none | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | power pin: supply; pull-down rail of every pack |
 
 ### +5V
 
@@ -145,6 +146,7 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | names / spreadsheetCPlug | +5V | XL | sheet C-BUS A2 | inferred |  |
 | names / spreadsheetCPlugSheet | POWER 5V | XL | sheet C-PLUG (ND-BUS) A2 | inferred |  |
 | descriptionSpreadsheet | Main logic supply voltage. | XL | sheet Signal Names, row A2 | inferred | second-hand; the ND manual fact in 'description' stays the authority |
+| termination | none | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | power pin: supply; pull-up rail of the DIL packs |
 
 ### BD1
 
@@ -161,6 +163,7 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | names / spreadsheetCPlug | BD 1 | XL | sheet C-BUS A3 | inferred |  |
 | names / spreadsheetCPlugSheet | BD1 | XL | sheet C-PLUG (ND-BUS) A3 | inferred |  |
 | descriptionSpreadsheet | Multiplexed data and address bus. | XL | sheet Signal Names, row A3 | inferred | second-hand; the ND manual fact in 'description' stays the authority |
+| termination | 220/330 ohm to +5V/GND | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | one 220 ohm pull-up and one 330 ohm pull-down at EACH end of the bus (four resistors per line, "2X" in the table); the line rests at 3.0 V (drawing on page 1); DIL resistor packs |
 
 ### BD3
 
@@ -177,6 +180,7 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | names / spreadsheetCPlug | BD 3 | XL | sheet C-BUS A4 | inferred |  |
 | names / spreadsheetCPlugSheet | BD3 | XL | sheet C-PLUG (ND-BUS) A4 | inferred |  |
 | descriptionSpreadsheet | Multiplexed data and address bus. | XL | sheet Signal Names, row A4 | inferred | second-hand; the ND manual fact in 'description' stays the authority |
+| termination | 220/330 ohm to +5V/GND | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | one 220 ohm pull-up and one 330 ohm pull-down at EACH end of the bus (four resistors per line, "2X" in the table); the line rests at 3.0 V (drawing on page 1); DIL resistor packs |
 
 ### BD5
 
@@ -193,6 +197,7 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | names / spreadsheetCPlug | BD 5 | XL | sheet C-BUS A5 | inferred |  |
 | names / spreadsheetCPlugSheet | BD5 | XL | sheet C-PLUG (ND-BUS) A5 | inferred |  |
 | descriptionSpreadsheet | Multiplexed data and address bus. | XL | sheet Signal Names, row A5 | inferred | second-hand; the ND manual fact in 'description' stays the authority |
+| termination | 220/330 ohm to +5V/GND | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | one 220 ohm pull-up and one 330 ohm pull-down at EACH end of the bus (four resistors per line, "2X" in the table); the line rests at 3.0 V (drawing on page 1); DIL resistor packs |
 
 ### BD7
 
@@ -209,6 +214,7 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | names / spreadsheetCPlug | BD 7 | XL | sheet C-BUS A6 | inferred |  |
 | names / spreadsheetCPlugSheet | BD7 | XL | sheet C-PLUG (ND-BUS) A6 | inferred |  |
 | descriptionSpreadsheet | Multiplexed data and address bus. | XL | sheet Signal Names, row A6 | inferred | second-hand; the ND manual fact in 'description' stays the authority |
+| termination | 220/330 ohm to +5V/GND | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | one 220 ohm pull-up and one 330 ohm pull-down at EACH end of the bus (four resistors per line, "2X" in the table); the line rests at 3.0 V (drawing on page 1); DIL resistor packs |
 
 ### BD9
 
@@ -225,6 +231,7 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | names / spreadsheetCPlug | BD 9 | XL | sheet C-BUS A7 | inferred |  |
 | names / spreadsheetCPlugSheet | BD9 | XL | sheet C-PLUG (ND-BUS) A7 | inferred |  |
 | descriptionSpreadsheet | Multiplexed data and address bus. | XL | sheet Signal Names, row A7 | inferred | second-hand; the ND manual fact in 'description' stays the authority |
+| termination | 220/330 ohm to +5V/GND | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | one 220 ohm pull-up and one 330 ohm pull-down at EACH end of the bus (four resistors per line, "2X" in the table); the line rests at 3.0 V (drawing on page 1); DIL resistor packs |
 
 ### BD11
 
@@ -241,6 +248,7 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | names / spreadsheetCPlug | BD 11 | XL | sheet C-BUS A8 | inferred |  |
 | names / spreadsheetCPlugSheet | BD11 | XL | sheet C-PLUG (ND-BUS) A8 | inferred |  |
 | descriptionSpreadsheet | Multiplexed data and address bus. | XL | sheet Signal Names, row A8 | inferred | second-hand; the ND manual fact in 'description' stays the authority |
+| termination | 220/330 ohm to +5V/GND | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | one 220 ohm pull-up and one 330 ohm pull-down at EACH end of the bus (four resistors per line, "2X" in the table); the line rests at 3.0 V (drawing on page 1); DIL resistor packs |
 
 ### BD13
 
@@ -257,6 +265,7 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | names / spreadsheetCPlug | BD 13 | XL | sheet C-BUS A9 | inferred |  |
 | names / spreadsheetCPlugSheet | BD13 | XL | sheet C-PLUG (ND-BUS) A9 | inferred |  |
 | descriptionSpreadsheet | Multiplexed data and address bus. | XL | sheet Signal Names, row A9 | inferred | second-hand; the ND manual fact in 'description' stays the authority |
+| termination | 220/330 ohm to +5V/GND | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | one 220 ohm pull-up and one 330 ohm pull-down at EACH end of the bus (four resistors per line, "2X" in the table); the line rests at 3.0 V (drawing on page 1); DIL resistor packs |
 
 ### BD15
 
@@ -273,6 +282,7 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | names / spreadsheetCPlug | BD 15 | XL | sheet C-BUS A10 | inferred |  |
 | names / spreadsheetCPlugSheet | BD15 | XL | sheet C-PLUG (ND-BUS) A10 | inferred |  |
 | descriptionSpreadsheet | Multiplexed data and address bus. | XL | sheet Signal Names, row A10 | inferred | second-hand; the ND manual fact in 'description' stays the authority |
+| termination | 220/330 ohm to +5V/GND | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | one 220 ohm pull-up and one 330 ohm pull-down at EACH end of the bus (four resistors per line, "2X" in the table); the line rests at 3.0 V (drawing on page 1); DIL resistor packs |
 
 ### BREF
 
@@ -288,6 +298,7 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | names / kicadNet | BREF | KC | SystemBusC.kicad_sch, J1 | read |  |
 | names / spreadsheetCPlug | BREF | XL | sheet C-BUS A12 | inferred |  |
 | names / spreadsheetCPlugSheet | BREF | XL | sheet C-PLUG (ND-BUS) A12 | inferred |  |
+| termination | 180/390 ohm to +5V standby/GND | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | one 180 ohm pull-up and one 390 ohm pull-down at EACH end of the bus (four resistors per line, "2X" in the table); the line rests at 3.4 V (drawing on page 1); SIL resistor packs; 880630 table source C, used M |
 
 ### PA1
 
@@ -303,6 +314,7 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | names / spreadsheetCPlug | PA 1 | XL | sheet C-BUS A13 | inferred |  |
 | names / spreadsheetCPlugSheet | PA 1 | XL | sheet C-PLUG (ND-BUS) A13 | inferred |  |
 | descriptionSpreadsheet | Card position code and defines device numbers of analogue and digital process interfaces. | XL | sheet Signal Names, row A13 | inferred | second-hand; the ND manual fact in 'description' stays the authority |
+| termination | none | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | 880630 table source (blank), used M |
 
 ### PA3
 
@@ -318,6 +330,7 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | names / spreadsheetCPlug | PA 3 | XL | sheet C-BUS A14 | inferred |  |
 | names / spreadsheetCPlugSheet | PA 3 | XL | sheet C-PLUG (ND-BUS) A14 | inferred |  |
 | descriptionSpreadsheet | Card position code and defines device numbers of analogue and digital process interfaces. | XL | sheet Signal Names, row A14 | inferred | second-hand; the ND manual fact in 'description' stays the authority |
+| termination | none | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | 880630 table source (blank), used M |
 
 ### BINT10
 
@@ -334,6 +347,7 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | names / spreadsheetCPlug | BINT 10 | XL | sheet C-BUS A15 | inferred |  |
 | names / spreadsheetCPlugSheet | INT 10 | XL | sheet C-PLUG (ND-BUS) A15 | inferred |  |
 | descriptionSpreadsheet | Interrupt lines. BINT10 has lowest priority. Wired OR lines. | XL | sheet Signal Names, row A15 | inferred | second-hand; the ND manual fact in 'description' stays the authority |
+| termination | 180/390 ohm to +5V/GND | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | one 180 ohm pull-up and one 390 ohm pull-down at EACH end of the bus (four resistors per line, "2X" in the table); the line rests at 3.4 V (drawing on page 1); DIL resistor packs; 880630 table source I, used C |
 
 ### BINT12
 
@@ -350,6 +364,7 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | names / spreadsheetCPlug | BINT 12 | XL | sheet C-BUS A16 | inferred |  |
 | names / spreadsheetCPlugSheet | INT 12 | XL | sheet C-PLUG (ND-BUS) A16 | inferred |  |
 | descriptionSpreadsheet | Interrupt lines. BINT10 has lowest priority. Wired OR lines. | XL | sheet Signal Names, row A16 | inferred | second-hand; the ND manual fact in 'description' stays the authority |
+| termination | 180/390 ohm to +5V/GND | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | one 180 ohm pull-up and one 390 ohm pull-down at EACH end of the bus (four resistors per line, "2X" in the table); the line rests at 3.4 V (drawing on page 1); DIL resistor packs; 880630 table source DI, used C |
 
 ### PANREQ
 
@@ -366,6 +381,7 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | names / spreadsheetCPlug | PANREQ | XL | sheet C-BUS A17 | inferred |  |
 | names / spreadsheetCPlugSheet | SEMRQ | XL | sheet C-PLUG (ND-BUS) A17 | inferred |  |
 | descriptionSpreadsheet | Signal indicating that the control panel wants to communicate with the CPU | XL | sheet Signal Names, row A17 | inferred | second-hand; the ND manual fact in 'description' stays the authority |
+| termination | 180/390 ohm to +5V/GND | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | one 180 ohm pull-up and one 390 ohm pull-down at EACH end of the bus (four resistors per line, "2X" in the table); the line rests at 3.4 V (drawing on page 1); DIL resistor packs; the 880630 table names this pin SEMRQ; 880630 table source C, used M |
 
 ### BINPUT
 
@@ -382,6 +398,7 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | names / spreadsheetCPlug | BINPUT | XL | sheet C-BUS A18 | inferred |  |
 | names / spreadsheetCPlugSheet | BINPUT | XL | sheet C-PLUG (ND-BUS) A18 | inferred |  |
 | descriptionSpreadsheet | Bus Input signalled by a unit which will transmit data. l/O interfaces must wait for BINACK before enabling data and BDRY. Wired OR line. | XL | sheet Signal Names, row A18 | inferred | second-hand; the ND manual fact in 'description' stays the authority |
+| termination | 180/390 ohm to +5V/GND | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | one 180 ohm pull-up and one 390 ohm pull-down at EACH end of the bus (four resistors per line, "2X" in the table); the line rests at 3.4 V (drawing on page 1); DIL resistor packs; 880630 table source CDI, used CM |
 
 ### BDRY
 
@@ -398,6 +415,7 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | names / spreadsheetCPlug | BDRY | XL | sheet C-BUS A19 | inferred |  |
 | names / spreadsheetCPlugSheet | BDRY | XL | sheet C-PLUG (ND-BUS) A19 | inferred |  |
 | descriptionSpreadsheet | Bus Data Ready signals that data are ready or have been accepted, given by answering device. Wired OR line. | XL | sheet Signal Names, row A19 | inferred | second-hand; the ND manual fact in 'description' stays the authority |
+| termination | 180/390 ohm to +5V standby/GND | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | one 180 ohm pull-up and one 390 ohm pull-down at EACH end of the bus (four resistors per line, "2X" in the table); the line rests at 3.4 V (drawing on page 1); SIL resistor packs; 880630 table source CIM, used CDI |
 
 ### BAPR
 
@@ -414,6 +432,7 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | names / spreadsheetCPlug | BAPR | XL | sheet C-BUS A20 | inferred |  |
 | names / spreadsheetCPlugSheet | BAPR | XL | sheet C-PLUG (ND-BUS) A20 | inferred |  |
 | descriptionSpreadsheet | Bus Address Present on multiplexed data and address bus. Wired OR line. | XL | sheet Signal Names, row A20 | inferred | second-hand; the ND manual fact in 'description' stays the authority |
+| termination | 180/390 ohm to +5V/GND | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | one 180 ohm pull-up and one 390 ohm pull-down at EACH end of the bus (four resistors per line, "2X" in the table); the line rests at 3.4 V (drawing on page 1); DIL resistor packs; 880630 table source CDI, used DIM |
 
 ### INCONTR
 
@@ -429,6 +448,7 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | names / spreadsheetCPlug | INCONTR | XL | sheet C-BUS A21 | inferred |  |
 | names / spreadsheetCPlugSheet | INCONTR | XL | sheet C-PLUG (ND-BUS) A21 | inferred |  |
 | descriptionSpreadsheet | Response to BCRQ indicating that a control over the bus is available. A unit which does not want to control the bus must issue OUTCONTR is response to INCONTR. INCONTR is generated as OUTCONTR by nearest unit in a less significant board position. | XL | sheet Signal Names, row A21 | inferred | second-hand; the ND manual fact in 'description' stays the authority |
+| termination | none | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read |  |
 
 ### INIDENT
 
@@ -444,6 +464,7 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | names / spreadsheetCPlug | INIDENT | XL | sheet C-BUS A22 | inferred |  |
 | names / spreadsheetCPlugSheet | INIDENT | XL | sheet C-PLUG (ND-BUS) A22 | inferred |  |
 | descriptionSpreadsheet | Response to BlNT10-13, together with address bits 0-5 which specify BINT number. An interface which issued BINT on the specified level prior to the last leading edge of BAPR shall respond by enabling its IDENT CODE onto the BD bus. Otherwise, INIDENT is passed on to OUTIDENT which is connected to INIDENT of the next lower priority card position (further removed from controlling unit). INIDENT originates in the OUTIDENT from controlling unit. | XL | sheet Signal Names, row A22 | inferred | second-hand; the ND manual fact in 'description' stays the authority |
+| termination | none | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | 880630 table source CDI, used DI |
 
 ### INGRANT
 
@@ -459,6 +480,7 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | names / spreadsheetCPlug | INGRANT | XL | sheet C-BUS A23 | inferred |  |
 | names / spreadsheetCPlugSheet | INGRANT (DMA) | XL | sheet C-PLUG (ND-BUS) A23 | inferred |  |
 | descriptionSpreadsheet | Response to BREQ, indicating that the bus is available for a DMA cycle. An interface which issued BREQ prior to the last leading edge of BMEM may use the bus for a single memory read or write cycle. Otherwise, INGRANT is passed onto OUTGRANT which is connected to INGRANT of the next lower priority card position (further removed from controlling unit). INGRANT originates as OUTGRANT from controlling unit. | XL | sheet Signal Names, row A23 | inferred | second-hand; the ND manual fact in 'description' stays the authority |
+| termination | none | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | 880630 table source CD, used D |
 
 ### +15V
 
@@ -474,6 +496,7 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | names / spreadsheetCPlug | +15V | XL | sheet C-BUS A25 | inferred |  |
 | names / spreadsheetCPlugSheet | POWER +15V | XL | sheet C-PLUG (ND-BUS) A25 | inferred |  |
 | descriptionSpreadsheet | Supply voltage for analogue interface circuits. For customer use. | XL | sheet Signal Names, row A25 | inferred | second-hand; the ND manual fact in 'description' stays the authority |
+| termination | none | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | power pin: not terminated; marked "Not Used" |
 
 ### An. Return
 
@@ -489,6 +512,7 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | names / spreadsheetCPlug | An. Return | XL | sheet C-BUS A26 | inferred |  |
 | names / spreadsheetCPlugSheet | Analog return (GND) | XL | sheet C-PLUG (ND-BUS) A26 | inferred |  |
 | descriptionSpreadsheet | Separate ground line for analogue circuits. Connected to logic ground return (GND) in power supply end. (i 15V Power Supply). | XL | sheet Signal Names, row A26 | inferred | second-hand; the ND manual fact in 'description' stays the authority |
+| termination | none | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | power pin: not terminated; marked "Not Used" |
 
 ### -15V
 
@@ -504,6 +528,7 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | names / spreadsheetCPlug | -15V | XL | sheet C-BUS A27 | inferred |  |
 | names / spreadsheetCPlugSheet | POWER -15V | XL | sheet C-PLUG (ND-BUS) A27 | inferred |  |
 | descriptionSpreadsheet | Supply voltage for analogue interface circuits. For customer use. | XL | sheet Signal Names, row A27 | inferred | second-hand; the ND manual fact in 'description' stays the authority |
+| termination | none | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | power pin: not terminated; marked "Not Used" |
 
 ### +12V
 
@@ -519,6 +544,7 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | names / spreadsheetCPlug | +12V | XL | sheet C-BUS A28 | inferred |  |
 | names / spreadsheetCPlugSheet | POWER 12V | XL | sheet C-PLUG (ND-BUS) A28 | inferred |  |
 | descriptionSpreadsheet | Supply voltage for memory. Requires battery backup. | XL | sheet Signal Names, row A28 | inferred | second-hand; the ND manual fact in 'description' stays the authority |
+| termination | none | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | power pin: supply, used by C, D and I |
 
 ### POW. SENSE
 
@@ -533,6 +559,7 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | names / kicadNet | ["unconnected-(J1-PadA29)", "unconnected-(J1-PadB29)", "unconnected-(J1-PadC29)"] | KC | SystemBusC.kicad_sch, J1 | read |  |
 | names / spreadsheetCPlug | POW. SENSE | XL | sheet C-BUS A29 | inferred |  |
 | names / spreadsheetCPlugSheet | Power Sense | XL | sheet C-PLUG (ND-BUS) A29 | inferred |  |
+| termination | none | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | power pin: used by the CPU and the panel (C + Panel) |
 
 ### 5V St.by
 
@@ -548,6 +575,7 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | names / spreadsheetCPlug | 5V St. by | XL | sheet C-BUS A30 | inferred |  |
 | names / spreadsheetCPlugSheet | POWER 5V (standby) | XL | sheet C-PLUG (ND-BUS) A30 | inferred |  |
 | descriptionSpreadsheet | Logic supply voltage for memory retention during power fail | XL | sheet Signal Names, row A30 | inferred | second-hand; the ND manual fact in 'description' stays the authority |
+| termination | none | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | power pin: supply; pull-up rail of the SIL packs on BREF, BDRY, BINACK, BMCL, BMEM, BMINH |
 
 ### BD16
 
@@ -564,6 +592,7 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | names / spreadsheetCPlug | BD 16 | XL | sheet C-BUS B3 | inferred |  |
 | names / spreadsheetCPlugSheet | BD16 | XL | sheet C-PLUG (ND-BUS) B3 | inferred |  |
 | descriptionSpreadsheet | Multiplexed data and address bus. | XL | sheet Signal Names, row B3 | inferred | second-hand; the ND manual fact in 'description' stays the authority |
+| termination | 220/330 ohm to +5V/GND | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | one 220 ohm pull-up and one 330 ohm pull-down at EACH end of the bus (four resistors per line, "2X" in the table); the line rests at 3.0 V (drawing on page 1); DIL resistor packs |
 
 ### BD17
 
@@ -580,6 +609,7 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | names / spreadsheetCPlug | BD 17 | XL | sheet C-BUS B4 | inferred |  |
 | names / spreadsheetCPlugSheet | BD17 | XL | sheet C-PLUG (ND-BUS) B4 | inferred |  |
 | descriptionSpreadsheet | Multiplexed data and address bus. | XL | sheet Signal Names, row B4 | inferred | second-hand; the ND manual fact in 'description' stays the authority |
+| termination | 220/330 ohm to +5V/GND | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | one 220 ohm pull-up and one 330 ohm pull-down at EACH end of the bus (four resistors per line, "2X" in the table); the line rests at 3.0 V (drawing on page 1); DIL resistor packs |
 
 ### BD18
 
@@ -596,6 +626,7 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | names / spreadsheetCPlug | BD 18 | XL | sheet C-BUS B5 | inferred |  |
 | names / spreadsheetCPlugSheet | BD18 | XL | sheet C-PLUG (ND-BUS) B5 | inferred |  |
 | descriptionSpreadsheet | Multiplexed data and address bus. | XL | sheet Signal Names, row B5 | inferred | second-hand; the ND manual fact in 'description' stays the authority |
+| termination | 220/330 ohm to +5V/GND | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | one 220 ohm pull-up and one 330 ohm pull-down at EACH end of the bus (four resistors per line, "2X" in the table); the line rests at 3.0 V (drawing on page 1); DIL resistor packs |
 
 ### BD19
 
@@ -612,6 +643,7 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | names / spreadsheetCPlug | BD 19 | XL | sheet C-BUS B6 | inferred |  |
 | names / spreadsheetCPlugSheet | BD19 | XL | sheet C-PLUG (ND-BUS) B6 | inferred |  |
 | descriptionSpreadsheet | Multiplexed data and address bus. | XL | sheet Signal Names, row B6 | inferred | second-hand; the ND manual fact in 'description' stays the authority |
+| termination | 220/330 ohm to +5V/GND | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | one 220 ohm pull-up and one 330 ohm pull-down at EACH end of the bus (four resistors per line, "2X" in the table); the line rests at 3.0 V (drawing on page 1); DIL resistor packs |
 
 ### BD20
 
@@ -628,6 +660,7 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | names / spreadsheetCPlug | BD 20 | XL | sheet C-BUS B7 | inferred |  |
 | names / spreadsheetCPlugSheet | BD20 | XL | sheet C-PLUG (ND-BUS) B7 | inferred |  |
 | descriptionSpreadsheet | Multiplexed data and address bus. | XL | sheet Signal Names, row B7 | inferred | second-hand; the ND manual fact in 'description' stays the authority |
+| termination | 220/330 ohm to +5V/GND | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | one 220 ohm pull-up and one 330 ohm pull-down at EACH end of the bus (four resistors per line, "2X" in the table); the line rests at 3.0 V (drawing on page 1); DIL resistor packs |
 
 ### BD21
 
@@ -644,6 +677,7 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | names / spreadsheetCPlug | BD 21 | XL | sheet C-BUS B8 | inferred |  |
 | names / spreadsheetCPlugSheet | BD21 | XL | sheet C-PLUG (ND-BUS) B8 | inferred |  |
 | descriptionSpreadsheet | Multiplexed data and address bus. | XL | sheet Signal Names, row B8 | inferred | second-hand; the ND manual fact in 'description' stays the authority |
+| termination | 220/330 ohm to +5V/GND | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | one 220 ohm pull-up and one 330 ohm pull-down at EACH end of the bus (four resistors per line, "2X" in the table); the line rests at 3.0 V (drawing on page 1); DIL resistor packs |
 
 ### BD22
 
@@ -660,6 +694,7 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | names / spreadsheetCPlug | BD 22 | XL | sheet C-BUS B9 | inferred |  |
 | names / spreadsheetCPlugSheet | BD22 | XL | sheet C-PLUG (ND-BUS) B9 | inferred |  |
 | descriptionSpreadsheet | Multiplexed data and address bus. | XL | sheet Signal Names, row B9 | inferred | second-hand; the ND manual fact in 'description' stays the authority |
+| termination | 220/330 ohm to +5V/GND | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | one 220 ohm pull-up and one 330 ohm pull-down at EACH end of the bus (four resistors per line, "2X" in the table); the line rests at 3.0 V (drawing on page 1); DIL resistor packs; comment "ECO-100-653" |
 
 ### BD23
 
@@ -676,6 +711,7 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | names / spreadsheetCPlug | BD 23 | XL | sheet C-BUS B10 | inferred |  |
 | names / spreadsheetCPlugSheet | BD23 | XL | sheet C-PLUG (ND-BUS) B10 | inferred |  |
 | descriptionSpreadsheet | Multiplexed data and address bus. | XL | sheet Signal Names, row B10 | inferred | second-hand; the ND manual fact in 'description' stays the authority |
+| termination | 220/330 ohm to +5V/GND | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | one 220 ohm pull-up and one 330 ohm pull-down at EACH end of the bus (four resistors per line, "2X" in the table); the line rests at 3.0 V (drawing on page 1); DIL resistor packs |
 
 ### LOAD
 
@@ -692,6 +728,7 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | names / spreadsheetCPlug | LOAD | XL | sheet C-BUS B12 | inferred |  |
 | names / spreadsheetCPlugSheet | LOAD | XL | sheet C-PLUG (ND-BUS) B12 | inferred |  |
 | descriptionSpreadsheet | Activates the load microprogram if the CPU is in STOP mode. Wired OR line (only in CPU crate). | XL | sheet Signal Names, row B12 | inferred | second-hand; the ND manual fact in 'description' stays the authority |
+| termination | 180/390 ohm to +5V/GND | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | one 180 ohm pull-up and one 390 ohm pull-down at EACH end of the bus (four resistors per line, "2X" in the table); the line rests at 3.4 V (drawing on page 1); DIL resistor packs; 880630 table source DI, used C |
 
 ### RESTART
 
@@ -708,6 +745,7 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | names / spreadsheetCPlug | RESTART | XL | sheet C-BUS B13 | inferred |  |
 | names / spreadsheetCPlugSheet | RESTART | XL | sheet C-PLUG (ND-BUS) B13 | inferred |  |
 | descriptionSpreadsheet | Starts program execution in location 20 (octal) if the CPU is in STOP mode. Wired OR line (only in CPU crate). | XL | sheet Signal Names, row B13 | inferred | second-hand; the ND manual fact in 'description' stays the authority |
+| termination | 180/390 ohm to +5V/GND | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | one 180 ohm pull-up and one 390 ohm pull-down at EACH end of the bus (four resistors per line, "2X" in the table); the line rests at 3.4 V (drawing on page 1); DIL resistor packs; 880630 table source DI, used C |
 
 ### RUN
 
@@ -724,6 +762,7 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | names / spreadsheetCPlug | RUN | XL | sheet C-BUS B14 | inferred |  |
 | names / spreadsheetCPlugSheet | RUN | XL | sheet C-PLUG (ND-BUS) B14 | inferred |  |
 | descriptionSpreadsheet | Indicates that the CPU is active executing a program, i.e., not in STOP mode. Generated by CPU (only in CPU crate). | XL | sheet Signal Names, row B14 | inferred | second-hand; the ND manual fact in 'description' stays the authority |
+| termination | 180/390 ohm to +5V/GND | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | one 180 ohm pull-up and one 390 ohm pull-down at EACH end of the bus (four resistors per line, "2X" in the table); the line rests at 3.4 V (drawing on page 1); DIL resistor packs; 880630 table source C, used I |
 
 ### CONTINUE
 
@@ -740,6 +779,7 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | names / spreadsheetCPlug | CONTINUE | XL | sheet C-BUS B15 | inferred |  |
 | names / spreadsheetCPlugSheet | CONTINUE | XL | sheet C-PLUG (ND-BUS) B15 | inferred |  |
 | descriptionSpreadsheet | May be used to start a CPU that is in STOP mode. Wired OR line. (Only in CPU crate.) | XL | sheet Signal Names, row B15 | inferred | second-hand; the ND manual fact in 'description' stays the authority |
+| termination | 180/390 ohm to +5V/GND | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | one 180 ohm pull-up and one 390 ohm pull-down at EACH end of the bus (four resistors per line, "2X" in the table); the line rests at 3.4 V (drawing on page 1); DIL resistor packs; 880630 table source I, used C |
 
 ### STOP
 
@@ -756,6 +796,7 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | names / spreadsheetCPlug | STOP | XL | sheet C-BUS B16 | inferred |  |
 | names / spreadsheetCPlugSheet | STOP | XL | sheet C-PLUG (ND-BUS) B16 | inferred |  |
 | descriptionSpreadsheet | Forces the CPU to enter STOP mode after completion of the current instruction. Wired OR line (only in CPU crate). | XL | sheet Signal Names, row B16 | inferred | second-hand; the ND manual fact in 'description' stays the authority |
+| termination | 180/390 ohm to +5V/GND | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | one 180 ohm pull-up and one 390 ohm pull-down at EACH end of the bus (four resistors per line, "2X" in the table); the line rests at 3.4 V (drawing on page 1); DIL resistor packs; 880630 table source I, used C |
 
 ### BLANK
 
@@ -771,6 +812,7 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | names / spreadsheetCPlug | BLANK | XL | sheet C-BUS B17 | inferred |  |
 | names / spreadsheetCPlugSheet | BLANK | XL | sheet C-PLUG (ND-BUS) B17 | inferred |  |
 | descriptionSpreadsheet | Output Blanking signal for process interface. Wired OR signal generated by monitoring device. | XL | sheet Signal Names, row B17 | inferred | second-hand; the ND manual fact in 'description' stays the authority |
+| termination | 180/390 ohm to +5V/GND | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | one 180 ohm pull-up and one 390 ohm pull-down at EACH end of the bus (four resistors per line, "2X" in the table); the line rests at 3.4 V (drawing on page 1); DIL resistor packs; 880630 table source I, used I |
 
 ### BPERR
 
@@ -787,6 +829,7 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | names / spreadsheetCPlug | BPERR | XL | sheet C-BUS B18 | inferred |  |
 | names / spreadsheetCPlugSheet | BPERR | XL | sheet C-PLUG (ND-BUS) B18 | inferred |  |
 | descriptionSpreadsheet | Bus Parity error. Fatal or correctable error from memory, according to the ECC register. | XL | sheet Signal Names, row B18 | inferred | second-hand; the ND manual fact in 'description' stays the authority |
+| termination | 180/390 ohm to +5V/GND | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | one 180 ohm pull-up and one 390 ohm pull-down at EACH end of the bus (four resistors per line, "2X" in the table); the line rests at 3.4 V (drawing on page 1); DIL resistor packs; the 880630 table names this pin BPARERR; 880630 table source M, used C |
 
 ### BINACK
 
@@ -803,6 +846,7 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | names / spreadsheetCPlug | BINACK | XL | sheet C-BUS B19 | inferred |  |
 | names / spreadsheetCPlugSheet | BINACK | XL | sheet C-PLUG (ND-BUS) B19 | inferred |  |
 | descriptionSpreadsheet | Bus Input Acknowledge signals that an interface requesting an input operation may enable data. Generated by controlling unit. | XL | sheet Signal Names, row B19 | inferred | second-hand; the ND manual fact in 'description' stays the authority |
+| termination | 180/390 ohm to +5V standby/GND | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | one 180 ohm pull-up and one 390 ohm pull-down at EACH end of the bus (four resistors per line, "2X" in the table); the line rests at 3.4 V (drawing on page 1); SIL resistor packs; 880630 table source C, used DI |
 
 ### BMCL
 
@@ -819,6 +863,7 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | names / spreadsheetCPlug | BMCL | XL | sheet C-BUS B20 | inferred |  |
 | names / spreadsheetCPlugSheet | BMCL | XL | sheet C-PLUG (ND-BUS) B20 | inferred |  |
 | descriptionSpreadsheet | Bus Master Clear for logic initialization at power up and when Master Clear button is pushed. Wired OR line. | XL | sheet Signal Names, row B20 | inferred | second-hand; the ND manual fact in 'description' stays the authority |
+| termination | 180/390 ohm to +5V standby/GND | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | one 180 ohm pull-up and one 390 ohm pull-down at EACH end of the bus (four resistors per line, "2X" in the table); the line rests at 3.4 V (drawing on page 1); SIL resistor packs; 880630 table source CDI, used CDMI |
 
 ### BERROR
 
@@ -835,6 +880,7 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | names / spreadsheetCPlug | BERROR | XL | sheet C-BUS B21 | inferred |  |
 | names / spreadsheetCPlugSheet | BERROR | XL | sheet C-PLUG (ND-BUS) B21 | inferred |  |
 | descriptionSpreadsheet | Bus Error signals that an error was detected during a bus cycle, e.g., fatal memory error. Wired OR line. | XL | sheet Signal Names, row B21 | inferred | second-hand; the ND manual fact in 'description' stays the authority |
+| termination | 180/390 ohm to +5V/GND | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | one 180 ohm pull-up and one 390 ohm pull-down at EACH end of the bus (four resistors per line, "2X" in the table); the line rests at 3.4 V (drawing on page 1); DIL resistor packs; 880630 table source CM, used DI |
 
 ### BCRQ
 
@@ -850,6 +896,7 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | names / spreadsheetCPlug | BCRQ | XL | sheet C-BUS B22 | inferred |  |
 | names / spreadsheetCPlugSheet | BCRQ | XL | sheet C-PLUG (ND-BUS) B22 | inferred |  |
 | descriptionSpreadsheet | Bus Control Request from source wanting full control over bus (for future extensions). Wired OR line | XL | sheet Signal Names, row B22 | inferred | second-hand; the ND manual fact in 'description' stays the authority |
+| termination | 180/390 ohm to +5V/GND | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | one 180 ohm pull-up and one 390 ohm pull-down at EACH end of the bus (four resistors per line, "2X" in the table); the line rests at 3.4 V (drawing on page 1); DIL resistor packs; comment "Not Used" |
 
 ### BMINH
 
@@ -866,6 +913,7 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | names / spreadsheetCPlug | 3MINH | XL | sheet C-BUS B23 | inferred |  |
 | names / spreadsheetCPlugSheet | BMINH | XL | sheet C-PLUG (ND-BUS) B23 | inferred |  |
 | descriptionSpreadsheet | Bus Memory Inhibit used to inhibit memory accesses during power down and power up sequence in systems which have battery backup for memory only. Generated by controlling unit. | XL | sheet Signal Names, row B23 | inferred | second-hand; the ND manual fact in 'description' stays the authority |
+| termination | 180/390 ohm to +5V standby/GND | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | one 180 ohm pull-up and one 390 ohm pull-down at EACH end of the bus (four resistors per line, "2X" in the table); the line rests at 3.4 V (drawing on page 1); SIL resistor packs; 880630 table source C, used DM |
 
 ### BD0
 
@@ -882,6 +930,7 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | names / spreadsheetCPlug | BD 0 | XL | sheet C-BUS C3 | inferred |  |
 | names / spreadsheetCPlugSheet | BD0 | XL | sheet C-PLUG (ND-BUS) C3 | inferred |  |
 | descriptionSpreadsheet | Multiplexed data and address bus. | XL | sheet Signal Names, row C3 | inferred | second-hand; the ND manual fact in 'description' stays the authority |
+| termination | 220/330 ohm to +5V/GND | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | one 220 ohm pull-up and one 330 ohm pull-down at EACH end of the bus (four resistors per line, "2X" in the table); the line rests at 3.0 V (drawing on page 1); DIL resistor packs |
 
 ### BD2
 
@@ -898,6 +947,7 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | names / spreadsheetCPlug | BD 2 | XL | sheet C-BUS C4 | inferred |  |
 | names / spreadsheetCPlugSheet | BD2 | XL | sheet C-PLUG (ND-BUS) C4 | inferred |  |
 | descriptionSpreadsheet | Multiplexed data and address bus. | XL | sheet Signal Names, row C4 | inferred | second-hand; the ND manual fact in 'description' stays the authority |
+| termination | 220/330 ohm to +5V/GND | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | one 220 ohm pull-up and one 330 ohm pull-down at EACH end of the bus (four resistors per line, "2X" in the table); the line rests at 3.0 V (drawing on page 1); DIL resistor packs |
 
 ### BD4
 
@@ -914,6 +964,7 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | names / spreadsheetCPlug | BD 4 | XL | sheet C-BUS C5 | inferred |  |
 | names / spreadsheetCPlugSheet | BD4 | XL | sheet C-PLUG (ND-BUS) C5 | inferred |  |
 | descriptionSpreadsheet | Multiplexed data and address bus. | XL | sheet Signal Names, row C5 | inferred | second-hand; the ND manual fact in 'description' stays the authority |
+| termination | 220/330 ohm to +5V/GND | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | one 220 ohm pull-up and one 330 ohm pull-down at EACH end of the bus (four resistors per line, "2X" in the table); the line rests at 3.0 V (drawing on page 1); DIL resistor packs |
 
 ### BD6
 
@@ -930,6 +981,7 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | names / spreadsheetCPlug | BD 6 | XL | sheet C-BUS C6 | inferred |  |
 | names / spreadsheetCPlugSheet | BD6 | XL | sheet C-PLUG (ND-BUS) C6 | inferred |  |
 | descriptionSpreadsheet | Multiplexed data and address bus. | XL | sheet Signal Names, row C6 | inferred | second-hand; the ND manual fact in 'description' stays the authority |
+| termination | 220/330 ohm to +5V/GND | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | one 220 ohm pull-up and one 330 ohm pull-down at EACH end of the bus (four resistors per line, "2X" in the table); the line rests at 3.0 V (drawing on page 1); DIL resistor packs |
 
 ### BD8
 
@@ -946,6 +998,7 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | names / spreadsheetCPlug | BD 8 | XL | sheet C-BUS C7 | inferred |  |
 | names / spreadsheetCPlugSheet | BD8 | XL | sheet C-PLUG (ND-BUS) C7 | inferred |  |
 | descriptionSpreadsheet | Multiplexed data and address bus. | XL | sheet Signal Names, row C7 | inferred | second-hand; the ND manual fact in 'description' stays the authority |
+| termination | 220/330 ohm to +5V/GND | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | one 220 ohm pull-up and one 330 ohm pull-down at EACH end of the bus (four resistors per line, "2X" in the table); the line rests at 3.0 V (drawing on page 1); DIL resistor packs |
 
 ### BD10
 
@@ -962,6 +1015,7 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | names / spreadsheetCPlug | BD 10 | XL | sheet C-BUS C8 | inferred |  |
 | names / spreadsheetCPlugSheet | BD10 | XL | sheet C-PLUG (ND-BUS) C8 | inferred |  |
 | descriptionSpreadsheet | Multiplexed data and address bus. | XL | sheet Signal Names, row C8 | inferred | second-hand; the ND manual fact in 'description' stays the authority |
+| termination | 220/330 ohm to +5V/GND | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | one 220 ohm pull-up and one 330 ohm pull-down at EACH end of the bus (four resistors per line, "2X" in the table); the line rests at 3.0 V (drawing on page 1); DIL resistor packs |
 
 ### BD12
 
@@ -978,6 +1032,7 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | names / spreadsheetCPlug | BD 12 | XL | sheet C-BUS C9 | inferred |  |
 | names / spreadsheetCPlugSheet | BD12 | XL | sheet C-PLUG (ND-BUS) C9 | inferred |  |
 | descriptionSpreadsheet | Multiplexed data and address bus. | XL | sheet Signal Names, row C9 | inferred | second-hand; the ND manual fact in 'description' stays the authority |
+| termination | 220/330 ohm to +5V/GND | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | one 220 ohm pull-up and one 330 ohm pull-down at EACH end of the bus (four resistors per line, "2X" in the table); the line rests at 3.0 V (drawing on page 1); DIL resistor packs |
 
 ### BD14
 
@@ -994,6 +1049,7 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | names / spreadsheetCPlug | BD 14 | XL | sheet C-BUS C10 | inferred |  |
 | names / spreadsheetCPlugSheet | BD14 | XL | sheet C-PLUG (ND-BUS) C10 | inferred |  |
 | descriptionSpreadsheet | Multiplexed data and address bus. | XL | sheet Signal Names, row C10 | inferred | second-hand; the ND manual fact in 'description' stays the authority |
+| termination | 220/330 ohm to +5V/GND | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | one 220 ohm pull-up and one 330 ohm pull-down at EACH end of the bus (four resistors per line, "2X" in the table); the line rests at 3.0 V (drawing on page 1); DIL resistor packs |
 
 ### BREQ
 
@@ -1010,6 +1066,7 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | names / spreadsheetCPlug | BREQ | XL | sheet C-BUS C12 | inferred |  |
 | names / spreadsheetCPlugSheet | BREQ | XL | sheet C-PLUG (ND-BUS) C12 | inferred |  |
 | descriptionSpreadsheet | Request for a DMA cycle. Wired OR line | XL | sheet Signal Names, row C12 | inferred | second-hand; the ND manual fact in 'description' stays the authority |
+| termination | 180/390 ohm to +5V/GND | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | one 180 ohm pull-up and one 390 ohm pull-down at EACH end of the bus (four resistors per line, "2X" in the table); the line rests at 3.4 V (drawing on page 1); DIL resistor packs; 880630 table source D, used C |
 
 ### PA0
 
@@ -1025,6 +1082,7 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | names / spreadsheetCPlug | PA 0 | XL | sheet C-BUS C13 | inferred |  |
 | names / spreadsheetCPlugSheet | PA 0 | XL | sheet C-PLUG (ND-BUS) C13 | inferred |  |
 | descriptionSpreadsheet | Card position code and defines device numbers of analogue and digital process interfaces. | XL | sheet Signal Names, row C13 | inferred | second-hand; the ND manual fact in 'description' stays the authority |
+| termination | none | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | 880630 table source (blank), used M |
 
 ### PA2
 
@@ -1040,6 +1098,7 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | names / spreadsheetCPlug | PA 2 | XL | sheet C-BUS C14 | inferred |  |
 | names / spreadsheetCPlugSheet | PA 2 | XL | sheet C-PLUG (ND-BUS) C14 | inferred |  |
 | descriptionSpreadsheet | Card position code and defines device numbers of analogue and digital process interfaces. | XL | sheet Signal Names, row C14 | inferred | second-hand; the ND manual fact in 'description' stays the authority |
+| termination | none | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | 880630 table source (blank), used M |
 
 ### BINT11
 
@@ -1056,6 +1115,7 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | names / spreadsheetCPlug | BINT 11 | XL | sheet C-BUS C15 | inferred |  |
 | names / spreadsheetCPlugSheet | INT 11 | XL | sheet C-PLUG (ND-BUS) C15 | inferred |  |
 | descriptionSpreadsheet | Interrupt lines. BINT10 has lowest priority. Wired OR lines. | XL | sheet Signal Names, row C15 | inferred | second-hand; the ND manual fact in 'description' stays the authority |
+| termination | 180/390 ohm to +5V/GND | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | one 180 ohm pull-up and one 390 ohm pull-down at EACH end of the bus (four resistors per line, "2X" in the table); the line rests at 3.4 V (drawing on page 1); DIL resistor packs; 880630 table source DI, used C |
 
 ### BINT13
 
@@ -1072,6 +1132,7 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | names / spreadsheetCPlug | BINT 13 | XL | sheet C-BUS C16 | inferred |  |
 | names / spreadsheetCPlugSheet | INT 13 | XL | sheet C-PLUG (ND-BUS) C16 | inferred |  |
 | descriptionSpreadsheet | Interrupt lines. BINT10 has lowest priority. Wired OR lines. | XL | sheet Signal Names, row C16 | inferred | second-hand; the ND manual fact in 'description' stays the authority |
+| termination | 180/390 ohm to +5V/GND | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | one 180 ohm pull-up and one 390 ohm pull-down at EACH end of the bus (four resistors per line, "2X" in the table); the line rests at 3.4 V (drawing on page 1); DIL resistor packs; 880630 table source DI, used C |
 
 ### BINT15
 
@@ -1088,6 +1149,7 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | names / spreadsheetCPlug | BINT 15 | XL | sheet C-BUS C17 | inferred |  |
 | names / spreadsheetCPlugSheet | INT 15 | XL | sheet C-PLUG (ND-BUS) C17 | inferred |  |
 | descriptionSpreadsheet | Interrupt lines. BINT10 has lowest priority. Wired OR lines. | XL | sheet Signal Names, row C17 | inferred | second-hand; the ND manual fact in 'description' stays the authority |
+| termination | 180/390 ohm to +5V/GND | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | one 180 ohm pull-up and one 390 ohm pull-down at EACH end of the bus (four resistors per line, "2X" in the table); the line rests at 3.4 V (drawing on page 1); DIL resistor packs; 880630 table source I, used C |
 
 ### BDAP
 
@@ -1104,6 +1166,7 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | names / spreadsheetCPlug | BDAP | XL | sheet C-BUS C18 | inferred |  |
 | names / spreadsheetCPlugSheet | BDAP | XL | sheet C-PLUG (ND-BUS) C18 | inferred |  |
 | descriptionSpreadsheet | Bus Data Present signals that data is present during DMA or memory cycles. | XL | sheet Signal Names, row C18 | inferred | second-hand; the ND manual fact in 'description' stays the authority |
+| termination | 180/390 ohm to +5V/GND | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | one 180 ohm pull-up and one 390 ohm pull-down at EACH end of the bus (four resistors per line, "2X" in the table); the line rests at 3.4 V (drawing on page 1); DIL resistor packs; 880630 table source CDI, used DIM |
 
 ### BIOXE
 
@@ -1120,6 +1183,7 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | names / spreadsheetCPlug | BIOXE | XL | sheet C-BUS C19 | inferred |  |
 | names / spreadsheetCPlugSheet | BIOXE | XL | sheet C-PLUG (ND-BUS) C19 | inferred |  |
 | descriptionSpreadsheet | Input/Output Enable. A strobe to enable data transfer to or from an I/O interface. Generated by controlling unit. | XL | sheet Signal Names, row C19 | inferred | second-hand; the ND manual fact in 'description' stays the authority |
+| termination | 180/390 ohm to +5V/GND | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | one 180 ohm pull-up and one 390 ohm pull-down at EACH end of the bus (four resistors per line, "2X" in the table); the line rests at 3.4 V (drawing on page 1); DIL resistor packs; 880630 table source C, used DI |
 
 ### BMEM
 
@@ -1136,6 +1200,7 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | names / spreadsheetCPlug | BMEM | XL | sheet C-BUS C20 | inferred |  |
 | names / spreadsheetCPlugSheet | BMEM | XL | sheet C-PLUG (ND-BUS) C20 | inferred |  |
 | descriptionSpreadsheet | Bus Memory Cycle signals that a bus cycle accesses memory. Generated by controlling unit. | XL | sheet Signal Names, row C20 | inferred | second-hand; the ND manual fact in 'description' stays the authority |
+| termination | 180/390 ohm to +5V standby/GND | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | one 180 ohm pull-up and one 390 ohm pull-down at EACH end of the bus (four resistors per line, "2X" in the table); the line rests at 3.4 V (drawing on page 1); SIL resistor packs; 880630 table source C, used DM |
 
 ### OUTCONTR
 
@@ -1151,6 +1216,7 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | names / spreadsheetCPlug | OUTCONTR | XL | sheet C-BUS C21 | inferred |  |
 | names / spreadsheetCPlugSheet | OUTCONTR | XL | sheet C-PLUG (ND-BUS) C21 | inferred |  |
 | descriptionSpreadsheet | See INCONTR | XL | sheet Signal Names, row C21 | inferred | second-hand; the ND manual fact in 'description' stays the authority |
+| termination | none | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read |  |
 
 ### OUTIDENT
 
@@ -1167,6 +1233,7 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | names / spreadsheetCPlug | OUTIDENT | XL | sheet C-BUS C22 | inferred |  |
 | names / spreadsheetCPlugSheet | OUTIDENT | XL | sheet C-PLUG (ND-BUS) C22 | inferred |  |
 | descriptionSpreadsheet | See INIDENT | XL | sheet Signal Names, row C22 | inferred | second-hand; the ND manual fact in 'description' stays the authority |
+| termination | none | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | 880630 table source CDI, used DI |
 
 ### OUTGRANT
 
@@ -1183,6 +1250,7 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | names / spreadsheetCPlug | OUTGRANT | XL | sheet C-BUS C23 | inferred |  |
 | names / spreadsheetCPlugSheet | OUTGRANT (DMA) | XL | sheet C-PLUG (ND-BUS) C23 | inferred |  |
 | descriptionSpreadsheet | See INGRANT | XL | sheet Signal Names, row C23 | inferred | second-hand; the ND manual fact in 'description' stays the authority |
+| termination | none | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | 880630 table source CD, used D |
 
 ## Sources
 
@@ -1193,6 +1261,11 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | V120 | nd-120 repository, Verilog/CPU-BOARD-3202/circuit/ND3202D.v (module ND3202D, the ND-120 3202D CPU board in Verilog, port list 'BACKPLANE C-PLUG') | A re-creation of the CPU card, not an ND document. Port names and the C-plug positions in its comments are recorded; the ND manual stays the authority. |
 | KC | KiCad project NDModulE-v3-reduced (kept outside this repository), sheet SystemBusC.kicad_sch, connector J1 'BUS-C' (DIN 41612 3x32, footprint DIN41612_R_3x32_Male_Horizontal_THT) | A modern ND-bus card design, not an ND document. Net names were taken from a netlist exported with kicad-cli 9.0 from the root sheet NDModuleE-v3-reduced.kicad_sch. |
 | XL | Owner's spreadsheet 'ND-120 Commands' (kept outside this repository): sheets A-PLUG, B-PLUG, C-PLUG (ND-BUS), C-BUS, Signal Names | Second-hand: the owner's notes, partly typed from ND-06.016.01 Appendix F and partly from the ND-120 3202D CPU schematics ('ND-120 schematics' is written under the A-PLUG sheet). The NDInsight C-connector note appears to be made from this spreadsheet (it names the same sheets as its source). Confidence of its facts is 'inferred'; ND manual facts are never replaced. |
+| IO16 | ND-06.016.01 NORD-100 Input/Output System (1980), the IOX transfer | Read from the page images: printed pages III-2-7 to III-2-10 (Fig. III.2.4 and III.2.5), the pages with Fig. III.2.7, F-3/F-4, and II-4-6 (the 8 us timeout). Same manual as source N100. |
+| IO15 | ND manual ND-06.015.02 (title not recorded here) | Gives other IOX timeouts: 10 us (printed page 6-25) and 15 us (6-5). Not used for the cycle; the owner chose ND-06.016.01's 8 us (2026-11-29). |
+| IO26 | ND-06.026 ND-110 Functional Description | Second source for the ND-100 bus IOX cycle: Figs. 52 and 53 (PDF pages 163-164). |
+| V120P | nd-120 repository, ND-120 Verilog and PAL equations (PAL 44401B note; BIF_BCTL_BDRV_7) | A re-creation of the ND-120 CPU, not an ND document. Gives two gaps no manual gives: data on BD 40 ns before BIOXE, and BINACK 75 ns after BINPUT. Used by the owner's decision of 2026-11-29, marked in each cycle. |
+| NDT | ND-100 / General Product Information, ND-100-BUS termination, dated 880630, 2 pages | An ND document: text, a drawing of one terminated line, and a table of every C plug pin with source, used-by (C CPU, D DMA, I I/O, M memory, P power), ohms to GND, ohms to +5V standby, ohms to +5V, volts and a comment. Every value is marked "2X" (one at each end of the bus). A handwritten "BL;" mark on page 1 is not understood. Its source/used codes include D (DMA), which the 1980 table does not use; they are recorded in each signal's termination note and in disagreementsTermination, not merged into direction. |
 
 ??? abstract "The catalogue file, nd-bus-nd100.json"
 
@@ -1251,6 +1324,73 @@ Each fact with the document it came from, the page, and how sure it is (read, in
           "id": "XL",
           "document": "Owner's spreadsheet 'ND-120 Commands' (kept outside this repository): sheets A-PLUG, B-PLUG, C-PLUG (ND-BUS), C-BUS, Signal Names",
           "note": "Second-hand: the owner's notes, partly typed from ND-06.016.01 Appendix F and partly from the ND-120 3202D CPU schematics ('ND-120 schematics' is written under the A-PLUG sheet). The NDInsight C-connector note appears to be made from this spreadsheet (it names the same sheets as its source). Confidence of its facts is 'inferred'; ND manual facts are never replaced."
+        },
+        {
+          "id": "IO16",
+          "document": "ND-06.016.01 NORD-100 Input/Output System (1980), the IOX transfer",
+          "note": "Read from the page images: printed pages III-2-7 to III-2-10 (Fig. III.2.4 and III.2.5), the pages with Fig. III.2.7, F-3/F-4, and II-4-6 (the 8 us timeout). Same manual as source N100."
+        },
+        {
+          "id": "IO15",
+          "document": "ND manual ND-06.015.02 (title not recorded here)",
+          "note": "Gives other IOX timeouts: 10 us (printed page 6-25) and 15 us (6-5). Not used for the cycle; the owner chose ND-06.016.01's 8 us (2026-11-29)."
+        },
+        {
+          "id": "IO26",
+          "document": "ND-06.026 ND-110 Functional Description",
+          "note": "Second source for the ND-100 bus IOX cycle: Figs. 52 and 53 (PDF pages 163-164)."
+        },
+        {
+          "id": "V120P",
+          "document": "nd-120 repository, ND-120 Verilog and PAL equations (PAL 44401B note; BIF_BCTL_BDRV_7)",
+          "note": "A re-creation of the ND-120 CPU, not an ND document. Gives two gaps no manual gives: data on BD 40 ns before BIOXE, and BINACK 75 ns after BINPUT. Used by the owner's decision of 2026-11-29, marked in each cycle."
+        },
+        {
+          "id": "NDT",
+          "document": "ND-100 / General Product Information, ND-100-BUS termination, dated 880630, 2 pages",
+          "note": "An ND document: text, a drawing of one terminated line, and a table of every C plug pin with source, used-by (C CPU, D DMA, I I/O, M memory, P power), ohms to GND, ohms to +5V standby, ohms to +5V, volts and a comment. Every value is marked \"2X\" (one at each end of the bus). A handwritten \"BL;\" mark on page 1 is not understood. Its source/used codes include D (DMA), which the 1980 table does not use; they are recorded in each signal's termination note and in disagreementsTermination, not merged into direction."
+        }
+      ],
+      "cycles": [
+        {
+          "name": "iox write",
+          "source": "IO16",
+          "page": "printed pages III-2-7 to III-2-10, Fig. III.2.4",
+          "steps": [
+            "set BD = {address}",
+            "set BAPR 0",
+            "wait 50 ns",
+            "set BAPR 1",
+            "set BD = {value}",
+            "wait 40 ns",
+            "set BIOXE 0",
+            "await BDRY active max 8 us",
+            "set BIOXE 1",
+            "set BD = Z"
+          ],
+          "note": "From ND-06.016.01: the address on BD with BAPR active (cards latch the address on the leading edge of BAPR), the address held about 50 ns after; then the data on BD; BIOXE active; the card that matches answers BDRY; the CPU takes BDRY and drops BIOXE; the card drops BDRY when BIOXE goes. Timeout 8 us (ND-06.016.01 printed II-4-6; ND-06.015.02 says 10 us on 6-25 and 15 us on 6-5). Data on BD 40 ns before BIOXE: from the ND-120 Verilog/PAL (PAL 44401B note; BIF_BCTL_BDRV_7), not the manual. 0 ns, not in any document: the address before BAPR; BAPR's end and the data going on BD (both at the end of the 50 ns); BIOXE dropping after BDRY. Bus release (owner's decision 2026-11-29, read from the page images): Fig. III.2.4 (printed III-2-8) ends the A-register window on BD 0-23 at the trailing edge of BIOXE, and printed III-2-9 says 'BIOXE off implies that the accessed I/O interface turns BDRY off. That is, the NORD-100 bus is released'; so the CPU lets BD go (Z) when BIOXE drops, 0 ns after it (no time given). Outside a data window the figures draw a centre line, which Appendix F.3 (printed F-8) calls 'no information', not a level. What a let-go BD line reads is the bus termination (crate positions 0 and 23, ND-80.001.2); no ND document found gives its level or values, so the line stays Z (docs/BUGS.md B36). Inferred: BAPR not active is driven high here, standing for the bus pull-up of a wired-OR line. The cycle does not wait for BDRY to drop: no document gives a time for it."
+        },
+        {
+          "name": "iox read",
+          "source": "IO16",
+          "page": "printed pages III-2-7 to III-2-10, Fig. III.2.5",
+          "steps": [
+            "set BD = {address}",
+            "set BAPR 0",
+            "wait 50 ns",
+            "set BAPR 1",
+            "set BD = {wda}",
+            "set BIOXE 0",
+            "await BINPUT active max 8 us",
+            "set BD = Z",
+            "wait 75 ns",
+            "set BINACK 0",
+            "await BDRY active max 8 us",
+            "read BD",
+            "set BIOXE 1",
+            "set BINACK 1"
+          ],
+          "note": "From ND-06.016.01: the address cycle as for a write; BIOXE active; the card answers BINPUT; the CPU stops driving BD and makes BINACK active; the card puts its data on BD and gives BDRY; the CPU takes the data on BDRY and drops BIOXE and BINACK; the card drops BINPUT and BDRY. iox read ADDRESS wda=VALUE: the CPU's WDA buffer drives BD from BIOXE until BINPUT, then lets go; without it BD floats (Z) (owner's decision, 2026-11-29). Timeout 8 us for each answer (ND-06.016.01 printed II-4-6; ND-06.015.02 says 10 us on 6-25 and 15 us on 6-5). BINACK 75 ns after BINPUT: from the ND-120 Verilog/PAL (PAL 44401B note; BIF_BCTL_BDRV_7), not the manual. 0 ns, not in any document: the address before BAPR; BAPR's end and the WDA value going on BD; BIOXE after that; the CPU letting BD go at BINPUT; the data read at BDRY; BIOXE and BINACK dropping after it. Bus release: Fig. III.2.5 (printed III-2-10) and printed III-2-9 ('closing the output from the WDA buffer and then activating the signal BINACK') put the CPU's release of BD at BINPUT; after that only the card drives BD, so the CPU has nothing more to let go at the end. Inferred: not active is driven high here for BAPR and BINACK, standing for the bus pull-up. The cycle does not wait for BINPUT and BDRY to drop: no document gives a time for it."
         }
       ],
       "signals": [
@@ -1441,6 +1581,13 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "confidence": "inferred",
             "note": "second-hand; the ND manual fact in 'description' stays the authority",
             "value": "Logical ground return."
+          },
+          "termination": {
+            "value": "none",
+            "source": "NDT",
+            "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
+            "confidence": "read",
+            "note": "power pin: supply; pull-down rail of every pack"
           }
         },
         {
@@ -1572,6 +1719,13 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "confidence": "inferred",
             "note": "second-hand; the ND manual fact in 'description' stays the authority",
             "value": "Main logic supply voltage."
+          },
+          "termination": {
+            "value": "none",
+            "source": "NDT",
+            "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
+            "confidence": "read",
+            "note": "power pin: supply; pull-up rail of the DIL packs"
           }
         },
         {
@@ -1656,6 +1810,13 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "confidence": "inferred",
             "note": "second-hand; the ND manual fact in 'description' stays the authority",
             "value": "Multiplexed data and address bus."
+          },
+          "termination": {
+            "value": "220/330 ohm to +5V/GND",
+            "source": "NDT",
+            "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
+            "confidence": "read",
+            "note": "one 220 ohm pull-up and one 330 ohm pull-down at EACH end of the bus (four resistors per line, \"2X\" in the table); the line rests at 3.0 V (drawing on page 1); DIL resistor packs"
           }
         },
         {
@@ -1740,6 +1901,13 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "confidence": "inferred",
             "note": "second-hand; the ND manual fact in 'description' stays the authority",
             "value": "Multiplexed data and address bus."
+          },
+          "termination": {
+            "value": "220/330 ohm to +5V/GND",
+            "source": "NDT",
+            "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
+            "confidence": "read",
+            "note": "one 220 ohm pull-up and one 330 ohm pull-down at EACH end of the bus (four resistors per line, \"2X\" in the table); the line rests at 3.0 V (drawing on page 1); DIL resistor packs"
           }
         },
         {
@@ -1824,6 +1992,13 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "confidence": "inferred",
             "note": "second-hand; the ND manual fact in 'description' stays the authority",
             "value": "Multiplexed data and address bus."
+          },
+          "termination": {
+            "value": "220/330 ohm to +5V/GND",
+            "source": "NDT",
+            "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
+            "confidence": "read",
+            "note": "one 220 ohm pull-up and one 330 ohm pull-down at EACH end of the bus (four resistors per line, \"2X\" in the table); the line rests at 3.0 V (drawing on page 1); DIL resistor packs"
           }
         },
         {
@@ -1908,6 +2083,13 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "confidence": "inferred",
             "note": "second-hand; the ND manual fact in 'description' stays the authority",
             "value": "Multiplexed data and address bus."
+          },
+          "termination": {
+            "value": "220/330 ohm to +5V/GND",
+            "source": "NDT",
+            "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
+            "confidence": "read",
+            "note": "one 220 ohm pull-up and one 330 ohm pull-down at EACH end of the bus (four resistors per line, \"2X\" in the table); the line rests at 3.0 V (drawing on page 1); DIL resistor packs"
           }
         },
         {
@@ -1992,6 +2174,13 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "confidence": "inferred",
             "note": "second-hand; the ND manual fact in 'description' stays the authority",
             "value": "Multiplexed data and address bus."
+          },
+          "termination": {
+            "value": "220/330 ohm to +5V/GND",
+            "source": "NDT",
+            "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
+            "confidence": "read",
+            "note": "one 220 ohm pull-up and one 330 ohm pull-down at EACH end of the bus (four resistors per line, \"2X\" in the table); the line rests at 3.0 V (drawing on page 1); DIL resistor packs"
           }
         },
         {
@@ -2076,6 +2265,13 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "confidence": "inferred",
             "note": "second-hand; the ND manual fact in 'description' stays the authority",
             "value": "Multiplexed data and address bus."
+          },
+          "termination": {
+            "value": "220/330 ohm to +5V/GND",
+            "source": "NDT",
+            "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
+            "confidence": "read",
+            "note": "one 220 ohm pull-up and one 330 ohm pull-down at EACH end of the bus (four resistors per line, \"2X\" in the table); the line rests at 3.0 V (drawing on page 1); DIL resistor packs"
           }
         },
         {
@@ -2160,6 +2356,13 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "confidence": "inferred",
             "note": "second-hand; the ND manual fact in 'description' stays the authority",
             "value": "Multiplexed data and address bus."
+          },
+          "termination": {
+            "value": "220/330 ohm to +5V/GND",
+            "source": "NDT",
+            "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
+            "confidence": "read",
+            "note": "one 220 ohm pull-up and one 330 ohm pull-down at EACH end of the bus (four resistors per line, \"2X\" in the table); the line rests at 3.0 V (drawing on page 1); DIL resistor packs"
           }
         },
         {
@@ -2244,6 +2447,13 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "confidence": "inferred",
             "note": "second-hand; the ND manual fact in 'description' stays the authority",
             "value": "Multiplexed data and address bus."
+          },
+          "termination": {
+            "value": "220/330 ohm to +5V/GND",
+            "source": "NDT",
+            "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
+            "confidence": "read",
+            "note": "one 220 ohm pull-up and one 330 ohm pull-down at EACH end of the bus (four resistors per line, \"2X\" in the table); the line rests at 3.0 V (drawing on page 1); DIL resistor packs"
           }
         },
         {
@@ -2320,6 +2530,13 @@ Each fact with the document it came from, the page, and how sure it is (read, in
               "page": "sheet C-PLUG (ND-BUS) A12",
               "confidence": "inferred"
             }
+          },
+          "termination": {
+            "value": "180/390 ohm to +5V standby/GND",
+            "source": "NDT",
+            "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
+            "confidence": "read",
+            "note": "one 180 ohm pull-up and one 390 ohm pull-down at EACH end of the bus (four resistors per line, \"2X\" in the table); the line rests at 3.4 V (drawing on page 1); SIL resistor packs; 880630 table source C, used M"
           }
         },
         {
@@ -2398,6 +2615,13 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "note": "second-hand; the ND manual fact in 'description' stays the authority",
             "name": "Position Address 1",
             "value": "Card position code and defines device numbers of analogue and digital process interfaces."
+          },
+          "termination": {
+            "value": "none",
+            "source": "NDT",
+            "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
+            "confidence": "read",
+            "note": "880630 table source (blank), used M"
           }
         },
         {
@@ -2476,6 +2700,13 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "note": "second-hand; the ND manual fact in 'description' stays the authority",
             "name": "Position Address 3",
             "value": "Card position code and defines device numbers of analogue and digital process interfaces."
+          },
+          "termination": {
+            "value": "none",
+            "source": "NDT",
+            "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
+            "confidence": "read",
+            "note": "880630 table source (blank), used M"
           }
         },
         {
@@ -2561,6 +2792,13 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "note": "second-hand; the ND manual fact in 'description' stays the authority",
             "name": "INT 10",
             "value": "Interrupt lines. BINT10 has lowest priority. Wired OR lines."
+          },
+          "termination": {
+            "value": "180/390 ohm to +5V/GND",
+            "source": "NDT",
+            "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
+            "confidence": "read",
+            "note": "one 180 ohm pull-up and one 390 ohm pull-down at EACH end of the bus (four resistors per line, \"2X\" in the table); the line rests at 3.4 V (drawing on page 1); DIL resistor packs; 880630 table source I, used C"
           }
         },
         {
@@ -2646,6 +2884,13 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "note": "second-hand; the ND manual fact in 'description' stays the authority",
             "name": "INT 12",
             "value": "Interrupt lines. BINT10 has lowest priority. Wired OR lines."
+          },
+          "termination": {
+            "value": "180/390 ohm to +5V/GND",
+            "source": "NDT",
+            "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
+            "confidence": "read",
+            "note": "one 180 ohm pull-up and one 390 ohm pull-down at EACH end of the bus (four resistors per line, \"2X\" in the table); the line rests at 3.4 V (drawing on page 1); DIL resistor packs; 880630 table source DI, used C"
           }
         },
         {
@@ -2731,6 +2976,13 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "note": "second-hand; the ND manual fact in 'description' stays the authority",
             "name": "Panel Request",
             "value": "Signal indicating that the control panel wants to communicate with the CPU"
+          },
+          "termination": {
+            "value": "180/390 ohm to +5V/GND",
+            "source": "NDT",
+            "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
+            "confidence": "read",
+            "note": "one 180 ohm pull-up and one 390 ohm pull-down at EACH end of the bus (four resistors per line, \"2X\" in the table); the line rests at 3.4 V (drawing on page 1); DIL resistor packs; the 880630 table names this pin SEMRQ; 880630 table source C, used M"
           }
         },
         {
@@ -2816,6 +3068,13 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "note": "second-hand; the ND manual fact in 'description' stays the authority",
             "name": "Bus Input",
             "value": "Bus Input signalled by a unit which will transmit data. l/O interfaces must wait for BINACK before enabling data and BDRY. Wired OR line."
+          },
+          "termination": {
+            "value": "180/390 ohm to +5V/GND",
+            "source": "NDT",
+            "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
+            "confidence": "read",
+            "note": "one 180 ohm pull-up and one 390 ohm pull-down at EACH end of the bus (four resistors per line, \"2X\" in the table); the line rests at 3.4 V (drawing on page 1); DIL resistor packs; 880630 table source CDI, used CM"
           }
         },
         {
@@ -2901,6 +3160,13 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "note": "second-hand; the ND manual fact in 'description' stays the authority",
             "name": "Bus Data Read",
             "value": "Bus Data Ready signals that data are ready or have been accepted, given by answering device. Wired OR line."
+          },
+          "termination": {
+            "value": "180/390 ohm to +5V standby/GND",
+            "source": "NDT",
+            "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
+            "confidence": "read",
+            "note": "one 180 ohm pull-up and one 390 ohm pull-down at EACH end of the bus (four resistors per line, \"2X\" in the table); the line rests at 3.4 V (drawing on page 1); SIL resistor packs; 880630 table source CIM, used CDI"
           }
         },
         {
@@ -2986,6 +3252,13 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "note": "second-hand; the ND manual fact in 'description' stays the authority",
             "name": "Bus Address Present (Address strobe)",
             "value": "Bus Address Present on multiplexed data and address bus. Wired OR line."
+          },
+          "termination": {
+            "value": "180/390 ohm to +5V/GND",
+            "source": "NDT",
+            "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
+            "confidence": "read",
+            "note": "one 180 ohm pull-up and one 390 ohm pull-down at EACH end of the bus (four resistors per line, \"2X\" in the table); the line rests at 3.4 V (drawing on page 1); DIL resistor packs; 880630 table source CDI, used DIM"
           }
         },
         {
@@ -3064,6 +3337,13 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "note": "second-hand; the ND manual fact in 'description' stays the authority",
             "name": "Input CONTROL",
             "value": "Response to BCRQ indicating that a control over the bus is available. A unit which does not want to control the bus must issue OUTCONTR is response to INCONTR. INCONTR is generated as OUTCONTR by nearest unit in a less significant board position."
+          },
+          "termination": {
+            "value": "none",
+            "source": "NDT",
+            "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
+            "confidence": "read",
+            "note": ""
           }
         },
         {
@@ -3142,6 +3422,13 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "note": "second-hand; the ND manual fact in 'description' stays the authority",
             "name": "Input IDENT",
             "value": "Response to BlNT10-13, together with address bits 0-5 which specify BINT number. An interface which issued BINT on the specified level prior to the last leading edge of BAPR shall respond by enabling its IDENT CODE onto the BD bus. Otherwise, INIDENT is passed on to OUTIDENT which is connected to INIDENT of the next lower priority card position (further removed from controlling unit). INIDENT originates in the OUTIDENT from controlling unit."
+          },
+          "termination": {
+            "value": "none",
+            "source": "NDT",
+            "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
+            "confidence": "read",
+            "note": "880630 table source CDI, used DI"
           }
         },
         {
@@ -3220,6 +3507,13 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "note": "second-hand; the ND manual fact in 'description' stays the authority",
             "name": "Input GRANT",
             "value": "Response to BREQ, indicating that the bus is available for a DMA cycle. An interface which issued BREQ prior to the last leading edge of BMEM may use the bus for a single memory read or write cycle. Otherwise, INGRANT is passed onto OUTGRANT which is connected to INGRANT of the next lower priority card position (further removed from controlling unit). INGRANT originates as OUTGRANT from controlling unit."
+          },
+          "termination": {
+            "value": "none",
+            "source": "NDT",
+            "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
+            "confidence": "read",
+            "note": "880630 table source CD, used D"
           }
         },
         {
@@ -3320,6 +3614,13 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "confidence": "inferred",
             "note": "second-hand; the ND manual fact in 'description' stays the authority",
             "value": "Supply voltage for analogue interface circuits. For customer use."
+          },
+          "termination": {
+            "value": "none",
+            "source": "NDT",
+            "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
+            "confidence": "read",
+            "note": "power pin: not terminated; marked \"Not Used\""
           }
         },
         {
@@ -3421,6 +3722,13 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "note": "second-hand; the ND manual fact in 'description' stays the authority",
             "name": "Analog Return (GND)",
             "value": "Separate ground line for analogue circuits. Connected to logic ground return (GND) in power supply end. (i 15V Power Supply)."
+          },
+          "termination": {
+            "value": "none",
+            "source": "NDT",
+            "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
+            "confidence": "read",
+            "note": "power pin: not terminated; marked \"Not Used\""
           }
         },
         {
@@ -3521,6 +3829,13 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "confidence": "inferred",
             "note": "second-hand; the ND manual fact in 'description' stays the authority",
             "value": "Supply voltage for analogue interface circuits. For customer use."
+          },
+          "termination": {
+            "value": "none",
+            "source": "NDT",
+            "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
+            "confidence": "read",
+            "note": "power pin: not terminated; marked \"Not Used\""
           }
         },
         {
@@ -3621,6 +3936,13 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "confidence": "inferred",
             "note": "second-hand; the ND manual fact in 'description' stays the authority",
             "value": "Supply voltage for memory. Requires battery backup."
+          },
+          "termination": {
+            "value": "none",
+            "source": "NDT",
+            "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
+            "confidence": "read",
+            "note": "power pin: supply, used by C, D and I"
           }
         },
         {
@@ -3713,6 +4035,13 @@ Each fact with the document it came from, the page, and how sure it is (read, in
               "page": "sheet C-PLUG (ND-BUS) A29",
               "confidence": "inferred"
             }
+          },
+          "termination": {
+            "value": "none",
+            "source": "NDT",
+            "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
+            "confidence": "read",
+            "note": "power pin: used by the CPU and the panel (C + Panel)"
           }
         },
         {
@@ -3813,6 +4142,13 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "confidence": "inferred",
             "note": "second-hand; the ND manual fact in 'description' stays the authority",
             "value": "Logic supply voltage for memory retention during power fail"
+          },
+          "termination": {
+            "value": "none",
+            "source": "NDT",
+            "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
+            "confidence": "read",
+            "note": "power pin: supply; pull-up rail of the SIL packs on BREF, BDRY, BINACK, BMCL, BMEM, BMINH"
           }
         },
         {
@@ -3897,6 +4233,13 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "confidence": "inferred",
             "note": "second-hand; the ND manual fact in 'description' stays the authority",
             "value": "Multiplexed data and address bus."
+          },
+          "termination": {
+            "value": "220/330 ohm to +5V/GND",
+            "source": "NDT",
+            "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
+            "confidence": "read",
+            "note": "one 220 ohm pull-up and one 330 ohm pull-down at EACH end of the bus (four resistors per line, \"2X\" in the table); the line rests at 3.0 V (drawing on page 1); DIL resistor packs"
           }
         },
         {
@@ -3981,6 +4324,13 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "confidence": "inferred",
             "note": "second-hand; the ND manual fact in 'description' stays the authority",
             "value": "Multiplexed data and address bus."
+          },
+          "termination": {
+            "value": "220/330 ohm to +5V/GND",
+            "source": "NDT",
+            "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
+            "confidence": "read",
+            "note": "one 220 ohm pull-up and one 330 ohm pull-down at EACH end of the bus (four resistors per line, \"2X\" in the table); the line rests at 3.0 V (drawing on page 1); DIL resistor packs"
           }
         },
         {
@@ -4065,6 +4415,13 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "confidence": "inferred",
             "note": "second-hand; the ND manual fact in 'description' stays the authority",
             "value": "Multiplexed data and address bus."
+          },
+          "termination": {
+            "value": "220/330 ohm to +5V/GND",
+            "source": "NDT",
+            "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
+            "confidence": "read",
+            "note": "one 220 ohm pull-up and one 330 ohm pull-down at EACH end of the bus (four resistors per line, \"2X\" in the table); the line rests at 3.0 V (drawing on page 1); DIL resistor packs"
           }
         },
         {
@@ -4149,6 +4506,13 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "confidence": "inferred",
             "note": "second-hand; the ND manual fact in 'description' stays the authority",
             "value": "Multiplexed data and address bus."
+          },
+          "termination": {
+            "value": "220/330 ohm to +5V/GND",
+            "source": "NDT",
+            "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
+            "confidence": "read",
+            "note": "one 220 ohm pull-up and one 330 ohm pull-down at EACH end of the bus (four resistors per line, \"2X\" in the table); the line rests at 3.0 V (drawing on page 1); DIL resistor packs"
           }
         },
         {
@@ -4233,6 +4597,13 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "confidence": "inferred",
             "note": "second-hand; the ND manual fact in 'description' stays the authority",
             "value": "Multiplexed data and address bus."
+          },
+          "termination": {
+            "value": "220/330 ohm to +5V/GND",
+            "source": "NDT",
+            "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
+            "confidence": "read",
+            "note": "one 220 ohm pull-up and one 330 ohm pull-down at EACH end of the bus (four resistors per line, \"2X\" in the table); the line rests at 3.0 V (drawing on page 1); DIL resistor packs"
           }
         },
         {
@@ -4317,6 +4688,13 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "confidence": "inferred",
             "note": "second-hand; the ND manual fact in 'description' stays the authority",
             "value": "Multiplexed data and address bus."
+          },
+          "termination": {
+            "value": "220/330 ohm to +5V/GND",
+            "source": "NDT",
+            "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
+            "confidence": "read",
+            "note": "one 220 ohm pull-up and one 330 ohm pull-down at EACH end of the bus (four resistors per line, \"2X\" in the table); the line rests at 3.0 V (drawing on page 1); DIL resistor packs"
           }
         },
         {
@@ -4401,6 +4779,13 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "confidence": "inferred",
             "note": "second-hand; the ND manual fact in 'description' stays the authority",
             "value": "Multiplexed data and address bus."
+          },
+          "termination": {
+            "value": "220/330 ohm to +5V/GND",
+            "source": "NDT",
+            "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
+            "confidence": "read",
+            "note": "one 220 ohm pull-up and one 330 ohm pull-down at EACH end of the bus (four resistors per line, \"2X\" in the table); the line rests at 3.0 V (drawing on page 1); DIL resistor packs; comment \"ECO-100-653\""
           }
         },
         {
@@ -4485,6 +4870,13 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "confidence": "inferred",
             "note": "second-hand; the ND manual fact in 'description' stays the authority",
             "value": "Multiplexed data and address bus."
+          },
+          "termination": {
+            "value": "220/330 ohm to +5V/GND",
+            "source": "NDT",
+            "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
+            "confidence": "read",
+            "note": "one 220 ohm pull-up and one 330 ohm pull-down at EACH end of the bus (four resistors per line, \"2X\" in the table); the line rests at 3.0 V (drawing on page 1); DIL resistor packs"
           }
         },
         {
@@ -4570,6 +4962,13 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "note": "second-hand; the ND manual fact in 'description' stays the authority",
             "name": "Load",
             "value": "Activates the load microprogram if the CPU is in STOP mode. Wired OR line (only in CPU crate)."
+          },
+          "termination": {
+            "value": "180/390 ohm to +5V/GND",
+            "source": "NDT",
+            "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
+            "confidence": "read",
+            "note": "one 180 ohm pull-up and one 390 ohm pull-down at EACH end of the bus (four resistors per line, \"2X\" in the table); the line rests at 3.4 V (drawing on page 1); DIL resistor packs; 880630 table source DI, used C"
           }
         },
         {
@@ -4655,6 +5054,13 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "note": "second-hand; the ND manual fact in 'description' stays the authority",
             "name": "Restart",
             "value": "Starts program execution in location 20 (octal) if the CPU is in STOP mode. Wired OR line (only in CPU crate)."
+          },
+          "termination": {
+            "value": "180/390 ohm to +5V/GND",
+            "source": "NDT",
+            "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
+            "confidence": "read",
+            "note": "one 180 ohm pull-up and one 390 ohm pull-down at EACH end of the bus (four resistors per line, \"2X\" in the table); the line rests at 3.4 V (drawing on page 1); DIL resistor packs; 880630 table source DI, used C"
           }
         },
         {
@@ -4740,6 +5146,13 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "note": "second-hand; the ND manual fact in 'description' stays the authority",
             "name": "Running",
             "value": "Indicates that the CPU is active executing a program, i.e., not in STOP mode. Generated by CPU (only in CPU crate)."
+          },
+          "termination": {
+            "value": "180/390 ohm to +5V/GND",
+            "source": "NDT",
+            "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
+            "confidence": "read",
+            "note": "one 180 ohm pull-up and one 390 ohm pull-down at EACH end of the bus (four resistors per line, \"2X\" in the table); the line rests at 3.4 V (drawing on page 1); DIL resistor packs; 880630 table source C, used I"
           }
         },
         {
@@ -4825,6 +5238,13 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "note": "second-hand; the ND manual fact in 'description' stays the authority",
             "name": "Continue",
             "value": "May be used to start a CPU that is in STOP mode. Wired OR line. (Only in CPU crate.)"
+          },
+          "termination": {
+            "value": "180/390 ohm to +5V/GND",
+            "source": "NDT",
+            "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
+            "confidence": "read",
+            "note": "one 180 ohm pull-up and one 390 ohm pull-down at EACH end of the bus (four resistors per line, \"2X\" in the table); the line rests at 3.4 V (drawing on page 1); DIL resistor packs; 880630 table source I, used C"
           }
         },
         {
@@ -4910,6 +5330,13 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "note": "second-hand; the ND manual fact in 'description' stays the authority",
             "name": "Stop",
             "value": "Forces the CPU to enter STOP mode after completion of the current instruction. Wired OR line (only in CPU crate)."
+          },
+          "termination": {
+            "value": "180/390 ohm to +5V/GND",
+            "source": "NDT",
+            "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
+            "confidence": "read",
+            "note": "one 180 ohm pull-up and one 390 ohm pull-down at EACH end of the bus (four resistors per line, \"2X\" in the table); the line rests at 3.4 V (drawing on page 1); DIL resistor packs; 880630 table source I, used C"
           }
         },
         {
@@ -4988,6 +5415,13 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "note": "second-hand; the ND manual fact in 'description' stays the authority",
             "name": "Output Blanking",
             "value": "Output Blanking signal for process interface. Wired OR signal generated by monitoring device."
+          },
+          "termination": {
+            "value": "180/390 ohm to +5V/GND",
+            "source": "NDT",
+            "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
+            "confidence": "read",
+            "note": "one 180 ohm pull-up and one 390 ohm pull-down at EACH end of the bus (four resistors per line, \"2X\" in the table); the line rests at 3.4 V (drawing on page 1); DIL resistor packs; 880630 table source I, used I"
           }
         },
         {
@@ -5073,6 +5507,13 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "note": "second-hand; the ND manual fact in 'description' stays the authority",
             "name": "Bus Parity error",
             "value": "Bus Parity error. Fatal or correctable error from memory, according to the ECC register."
+          },
+          "termination": {
+            "value": "180/390 ohm to +5V/GND",
+            "source": "NDT",
+            "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
+            "confidence": "read",
+            "note": "one 180 ohm pull-up and one 390 ohm pull-down at EACH end of the bus (four resistors per line, \"2X\" in the table); the line rests at 3.4 V (drawing on page 1); DIL resistor packs; the 880630 table names this pin BPARERR; 880630 table source M, used C"
           }
         },
         {
@@ -5158,6 +5599,13 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "note": "second-hand; the ND manual fact in 'description' stays the authority",
             "name": "Bus Input Acknowled",
             "value": "Bus Input Acknowledge signals that an interface requesting an input operation may enable data. Generated by controlling unit."
+          },
+          "termination": {
+            "value": "180/390 ohm to +5V standby/GND",
+            "source": "NDT",
+            "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
+            "confidence": "read",
+            "note": "one 180 ohm pull-up and one 390 ohm pull-down at EACH end of the bus (four resistors per line, \"2X\" in the table); the line rests at 3.4 V (drawing on page 1); SIL resistor packs; 880630 table source C, used DI"
           }
         },
         {
@@ -5243,6 +5691,13 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "note": "second-hand; the ND manual fact in 'description' stays the authority",
             "name": "Bus Master Clear",
             "value": "Bus Master Clear for logic initialization at power up and when Master Clear button is pushed. Wired OR line."
+          },
+          "termination": {
+            "value": "180/390 ohm to +5V standby/GND",
+            "source": "NDT",
+            "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
+            "confidence": "read",
+            "note": "one 180 ohm pull-up and one 390 ohm pull-down at EACH end of the bus (four resistors per line, \"2X\" in the table); the line rests at 3.4 V (drawing on page 1); SIL resistor packs; 880630 table source CDI, used CDMI"
           }
         },
         {
@@ -5328,6 +5783,13 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "note": "second-hand; the ND manual fact in 'description' stays the authority",
             "name": "Bus Error",
             "value": "Bus Error signals that an error was detected during a bus cycle, e.g., fatal memory error. Wired OR line."
+          },
+          "termination": {
+            "value": "180/390 ohm to +5V/GND",
+            "source": "NDT",
+            "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
+            "confidence": "read",
+            "note": "one 180 ohm pull-up and one 390 ohm pull-down at EACH end of the bus (four resistors per line, \"2X\" in the table); the line rests at 3.4 V (drawing on page 1); DIL resistor packs; 880630 table source CM, used DI"
           }
         },
         {
@@ -5406,6 +5868,13 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "note": "second-hand; the ND manual fact in 'description' stays the authority",
             "name": "Bus Control Request",
             "value": "Bus Control Request from source wanting full control over bus (for future extensions). Wired OR line"
+          },
+          "termination": {
+            "value": "180/390 ohm to +5V/GND",
+            "source": "NDT",
+            "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
+            "confidence": "read",
+            "note": "one 180 ohm pull-up and one 390 ohm pull-down at EACH end of the bus (four resistors per line, \"2X\" in the table); the line rests at 3.4 V (drawing on page 1); DIL resistor packs; comment \"Not Used\""
           }
         },
         {
@@ -5491,6 +5960,13 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "note": "second-hand; the ND manual fact in 'description' stays the authority",
             "name": "Bus Memory Inhibit",
             "value": "Bus Memory Inhibit used to inhibit memory accesses during power down and power up sequence in systems which have battery backup for memory only. Generated by controlling unit."
+          },
+          "termination": {
+            "value": "180/390 ohm to +5V standby/GND",
+            "source": "NDT",
+            "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
+            "confidence": "read",
+            "note": "one 180 ohm pull-up and one 390 ohm pull-down at EACH end of the bus (four resistors per line, \"2X\" in the table); the line rests at 3.4 V (drawing on page 1); SIL resistor packs; 880630 table source C, used DM"
           }
         },
         {
@@ -5575,6 +6051,13 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "confidence": "inferred",
             "note": "second-hand; the ND manual fact in 'description' stays the authority",
             "value": "Multiplexed data and address bus."
+          },
+          "termination": {
+            "value": "220/330 ohm to +5V/GND",
+            "source": "NDT",
+            "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
+            "confidence": "read",
+            "note": "one 220 ohm pull-up and one 330 ohm pull-down at EACH end of the bus (four resistors per line, \"2X\" in the table); the line rests at 3.0 V (drawing on page 1); DIL resistor packs"
           }
         },
         {
@@ -5659,6 +6142,13 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "confidence": "inferred",
             "note": "second-hand; the ND manual fact in 'description' stays the authority",
             "value": "Multiplexed data and address bus."
+          },
+          "termination": {
+            "value": "220/330 ohm to +5V/GND",
+            "source": "NDT",
+            "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
+            "confidence": "read",
+            "note": "one 220 ohm pull-up and one 330 ohm pull-down at EACH end of the bus (four resistors per line, \"2X\" in the table); the line rests at 3.0 V (drawing on page 1); DIL resistor packs"
           }
         },
         {
@@ -5743,6 +6233,13 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "confidence": "inferred",
             "note": "second-hand; the ND manual fact in 'description' stays the authority",
             "value": "Multiplexed data and address bus."
+          },
+          "termination": {
+            "value": "220/330 ohm to +5V/GND",
+            "source": "NDT",
+            "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
+            "confidence": "read",
+            "note": "one 220 ohm pull-up and one 330 ohm pull-down at EACH end of the bus (four resistors per line, \"2X\" in the table); the line rests at 3.0 V (drawing on page 1); DIL resistor packs"
           }
         },
         {
@@ -5827,6 +6324,13 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "confidence": "inferred",
             "note": "second-hand; the ND manual fact in 'description' stays the authority",
             "value": "Multiplexed data and address bus."
+          },
+          "termination": {
+            "value": "220/330 ohm to +5V/GND",
+            "source": "NDT",
+            "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
+            "confidence": "read",
+            "note": "one 220 ohm pull-up and one 330 ohm pull-down at EACH end of the bus (four resistors per line, \"2X\" in the table); the line rests at 3.0 V (drawing on page 1); DIL resistor packs"
           }
         },
         {
@@ -5911,6 +6415,13 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "confidence": "inferred",
             "note": "second-hand; the ND manual fact in 'description' stays the authority",
             "value": "Multiplexed data and address bus."
+          },
+          "termination": {
+            "value": "220/330 ohm to +5V/GND",
+            "source": "NDT",
+            "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
+            "confidence": "read",
+            "note": "one 220 ohm pull-up and one 330 ohm pull-down at EACH end of the bus (four resistors per line, \"2X\" in the table); the line rests at 3.0 V (drawing on page 1); DIL resistor packs"
           }
         },
         {
@@ -5995,6 +6506,13 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "confidence": "inferred",
             "note": "second-hand; the ND manual fact in 'description' stays the authority",
             "value": "Multiplexed data and address bus."
+          },
+          "termination": {
+            "value": "220/330 ohm to +5V/GND",
+            "source": "NDT",
+            "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
+            "confidence": "read",
+            "note": "one 220 ohm pull-up and one 330 ohm pull-down at EACH end of the bus (four resistors per line, \"2X\" in the table); the line rests at 3.0 V (drawing on page 1); DIL resistor packs"
           }
         },
         {
@@ -6079,6 +6597,13 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "confidence": "inferred",
             "note": "second-hand; the ND manual fact in 'description' stays the authority",
             "value": "Multiplexed data and address bus."
+          },
+          "termination": {
+            "value": "220/330 ohm to +5V/GND",
+            "source": "NDT",
+            "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
+            "confidence": "read",
+            "note": "one 220 ohm pull-up and one 330 ohm pull-down at EACH end of the bus (four resistors per line, \"2X\" in the table); the line rests at 3.0 V (drawing on page 1); DIL resistor packs"
           }
         },
         {
@@ -6163,6 +6688,13 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "confidence": "inferred",
             "note": "second-hand; the ND manual fact in 'description' stays the authority",
             "value": "Multiplexed data and address bus."
+          },
+          "termination": {
+            "value": "220/330 ohm to +5V/GND",
+            "source": "NDT",
+            "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
+            "confidence": "read",
+            "note": "one 220 ohm pull-up and one 330 ohm pull-down at EACH end of the bus (four resistors per line, \"2X\" in the table); the line rests at 3.0 V (drawing on page 1); DIL resistor packs"
           }
         },
         {
@@ -6248,6 +6780,13 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "note": "second-hand; the ND manual fact in 'description' stays the authority",
             "name": "Bus Request",
             "value": "Request for a DMA cycle. Wired OR line"
+          },
+          "termination": {
+            "value": "180/390 ohm to +5V/GND",
+            "source": "NDT",
+            "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
+            "confidence": "read",
+            "note": "one 180 ohm pull-up and one 390 ohm pull-down at EACH end of the bus (four resistors per line, \"2X\" in the table); the line rests at 3.4 V (drawing on page 1); DIL resistor packs; 880630 table source D, used C"
           }
         },
         {
@@ -6326,6 +6865,13 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "note": "second-hand; the ND manual fact in 'description' stays the authority",
             "name": "Position Address 0",
             "value": "Card position code and defines device numbers of analogue and digital process interfaces."
+          },
+          "termination": {
+            "value": "none",
+            "source": "NDT",
+            "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
+            "confidence": "read",
+            "note": "880630 table source (blank), used M"
           }
         },
         {
@@ -6404,6 +6950,13 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "note": "second-hand; the ND manual fact in 'description' stays the authority",
             "name": "Position Address 2",
             "value": "Card position code and defines device numbers of analogue and digital process interfaces."
+          },
+          "termination": {
+            "value": "none",
+            "source": "NDT",
+            "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
+            "confidence": "read",
+            "note": "880630 table source (blank), used M"
           }
         },
         {
@@ -6489,6 +7042,13 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "note": "second-hand; the ND manual fact in 'description' stays the authority",
             "name": "INT 11",
             "value": "Interrupt lines. BINT10 has lowest priority. Wired OR lines."
+          },
+          "termination": {
+            "value": "180/390 ohm to +5V/GND",
+            "source": "NDT",
+            "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
+            "confidence": "read",
+            "note": "one 180 ohm pull-up and one 390 ohm pull-down at EACH end of the bus (four resistors per line, \"2X\" in the table); the line rests at 3.4 V (drawing on page 1); DIL resistor packs; 880630 table source DI, used C"
           }
         },
         {
@@ -6574,6 +7134,13 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "note": "second-hand; the ND manual fact in 'description' stays the authority",
             "name": "INT 13",
             "value": "Interrupt lines. BINT10 has lowest priority. Wired OR lines."
+          },
+          "termination": {
+            "value": "180/390 ohm to +5V/GND",
+            "source": "NDT",
+            "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
+            "confidence": "read",
+            "note": "one 180 ohm pull-up and one 390 ohm pull-down at EACH end of the bus (four resistors per line, \"2X\" in the table); the line rests at 3.4 V (drawing on page 1); DIL resistor packs; 880630 table source DI, used C"
           }
         },
         {
@@ -6659,6 +7226,13 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "note": "second-hand; the ND manual fact in 'description' stays the authority",
             "name": "INT 15",
             "value": "Interrupt lines. BINT10 has lowest priority. Wired OR lines."
+          },
+          "termination": {
+            "value": "180/390 ohm to +5V/GND",
+            "source": "NDT",
+            "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
+            "confidence": "read",
+            "note": "one 180 ohm pull-up and one 390 ohm pull-down at EACH end of the bus (four resistors per line, \"2X\" in the table); the line rests at 3.4 V (drawing on page 1); DIL resistor packs; 880630 table source I, used C"
           }
         },
         {
@@ -6744,6 +7318,13 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "note": "second-hand; the ND manual fact in 'description' stays the authority",
             "name": "Bus Data Present",
             "value": "Bus Data Present signals that data is present during DMA or memory cycles."
+          },
+          "termination": {
+            "value": "180/390 ohm to +5V/GND",
+            "source": "NDT",
+            "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
+            "confidence": "read",
+            "note": "one 180 ohm pull-up and one 390 ohm pull-down at EACH end of the bus (four resistors per line, \"2X\" in the table); the line rests at 3.4 V (drawing on page 1); DIL resistor packs; 880630 table source CDI, used DIM"
           }
         },
         {
@@ -6829,6 +7410,13 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "note": "second-hand; the ND manual fact in 'description' stays the authority",
             "name": "Input/Output Enable",
             "value": "Input/Output Enable. A strobe to enable data transfer to or from an I/O interface. Generated by controlling unit."
+          },
+          "termination": {
+            "value": "180/390 ohm to +5V/GND",
+            "source": "NDT",
+            "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
+            "confidence": "read",
+            "note": "one 180 ohm pull-up and one 390 ohm pull-down at EACH end of the bus (four resistors per line, \"2X\" in the table); the line rests at 3.4 V (drawing on page 1); DIL resistor packs; 880630 table source C, used DI"
           }
         },
         {
@@ -6914,6 +7502,13 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "note": "second-hand; the ND manual fact in 'description' stays the authority",
             "name": "Bus Memory",
             "value": "Bus Memory Cycle signals that a bus cycle accesses memory. Generated by controlling unit."
+          },
+          "termination": {
+            "value": "180/390 ohm to +5V standby/GND",
+            "source": "NDT",
+            "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
+            "confidence": "read",
+            "note": "one 180 ohm pull-up and one 390 ohm pull-down at EACH end of the bus (four resistors per line, \"2X\" in the table); the line rests at 3.4 V (drawing on page 1); SIL resistor packs; 880630 table source C, used DM"
           }
         },
         {
@@ -6992,6 +7587,13 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "note": "second-hand; the ND manual fact in 'description' stays the authority",
             "name": "Out CONTROL",
             "value": "See INCONTR"
+          },
+          "termination": {
+            "value": "none",
+            "source": "NDT",
+            "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
+            "confidence": "read",
+            "note": ""
           }
         },
         {
@@ -7077,6 +7679,13 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "note": "second-hand; the ND manual fact in 'description' stays the authority",
             "name": "Out IDENT",
             "value": "See INIDENT"
+          },
+          "termination": {
+            "value": "none",
+            "source": "NDT",
+            "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
+            "confidence": "read",
+            "note": "880630 table source CDI, used DI"
           }
         },
         {
@@ -7162,6 +7771,13 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "note": "second-hand; the ND manual fact in 'description' stays the authority",
             "name": "Out GRANT",
             "value": "See INGRANT"
+          },
+          "termination": {
+            "value": "none",
+            "source": "NDT",
+            "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
+            "confidence": "read",
+            "note": "880630 table source CD, used D"
           }
         }
       ],
@@ -7253,6 +7869,23 @@ Each fact with the document it came from, the page, and how sure it is (read, in
         "source": "XL",
         "page": "sheets C-BUS and C-PLUG (ND-BUS), side notes",
         "confidence": "inferred"
+      },
+      "disagreementsTermination": {
+        "value": [
+          "a17: the 1980 table names it PANREQ (source I, used C) and this catalogue files it as a position code; the 880630 table names it SEMRQ (source C, used M) and terminates it 180/390 to +5V like a bus control line. The NDInsight spreadsheet, the ND-120 Verilog (SEMRQ_n) and the KiCad card (SEMREQ) side with SEMRQ.",
+          "b18: 1980 BPERR, used CX; 880630 BPARERR, used C.",
+          "PA0-PA3 (c13, a13, c14, a14): 1980 used I; 880630 used M.",
+          "BMINH b23: 1980 source P, used CM; 880630 source C, used DM.",
+          "BERROR b21: 1980 source and used E (future extensions); 880630 source CM, used DI, terminated.",
+          "BINT14: no pin in either table (agree).",
+          "Source/used codes with D (DMA) added and otherwise the same: LOAD, BREQ (1980 source I, 880630 D), RESTART, BINT11, BINT12, BINT13, BINPUT, BINACK, BIOXE, BMEM (1980 used MI, 880630 DM).",
+          "Other source/used differences: BDAP 1980 CMI/CMI, 880630 CDI/DIM; BDRY 1980 CMI/CMI (direction note; the disagreements list writes MI/CI), 880630 CIM/CDI; BAPR 1980 CI/MI, 880630 CDI/DIM; BMCL 1980 CI/CMI, 880630 CDI/CDMI; INIDENT/OUTIDENT 1980 CI/I, 880630 CDI/DI; INGRANT/OUTGRANT 1980 CI/I, 880630 CD/D; INCONTR/OUTCONTR/BCRQ 1980 E/E, 880630 blank (BCRQ \"Not Used\", terminated).",
+          "Power pins and every signal position agree."
+        ],
+        "source": "NDT",
+        "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
+        "confidence": "read",
+        "note": "Recorded, not settled: neither table was changed. The 880630 document is eight years later than the 1980 manual and may describe a later bus."
       }
     }
     ```
