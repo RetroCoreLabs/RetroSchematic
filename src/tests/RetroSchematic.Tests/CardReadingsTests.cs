@@ -35,7 +35,8 @@ namespace RetroSchematic.Tests
             Assert.That(report, Does.Contain("block F_ND_INT: sheets 6,7,8,9, 88 parts, 264 nets, 919 pins, 58 gates\n"));
             Assert.That(report, Does.Contain("block LO_FLOPPY: sheets 10,11, 93 parts, 174 nets, 487 pins, 38 gates\n"));
             Assert.That(report, Does.Contain("block Z80_COMP: sheets 12,13,14, 64 parts, 184 nets, 599 pins, 30 gates\n"));
-            Assert.That(report, Does.Contain("block S_ND_INT: sheets 20,21,22,23,24, 91 parts, 308 nets, 1046 pins, 94 gates\n"));
+            // 307 nets: on sheet 23, 28C pin 5 is on TOMEM and 28C pin 6 is TOMEM~ (two unnamed nets became one named net)
+            Assert.That(report, Does.Contain("block S_ND_INT: sheets 20,21,22,23,24, 91 parts, 307 nets, 1046 pins, 94 gates\n"));
             Assert.That(report, Does.EndWith("0 problem(s)\n"));
             // chips with no file are listed, never guessed; a 74LS112 reads the 74S112 file
             Assert.That(set.Missing, Does.Contain("HY5010_100"));
