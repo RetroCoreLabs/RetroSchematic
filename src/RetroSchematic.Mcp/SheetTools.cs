@@ -544,7 +544,7 @@ namespace RetroSchematic.Mcp
         /// <returns>
         /// Where it was saved.
         /// </returns>
-        [McpServerTool(Name = "save_sheet"), Description("Save the open sheet as nd-netlist JSON, with every position: plain text for a .rsc path, zipped for a .rsx path. Without a path it saves to the file it was opened from.")]
+        [McpServerTool(Name = "save_sheet"), Description("Save the open sheet as nd-netlist JSON, with every position: plain text for a .rsc path, zipped for a .rsx path. Without a path it saves to the file it was opened from: the window's own File > Save, with every review verdict made there. Refused if another program saved the file since the window read it.")]
         public string SaveSheet([Description("File to write; empty for the file it was opened from")] string? path = null)
         {
             SheetEditor e = Open();

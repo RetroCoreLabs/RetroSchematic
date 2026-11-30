@@ -49,7 +49,7 @@ namespace RetroSchematic.Mcp
         /// <returns>
         /// The window's answer.
         /// </returns>
-        [McpServerTool(Name = "window_open_card"), Description("Open a card file in the running RetroSchematic window (as File > Open). Refused while the window has unsaved changes: save them first with window_save.")]
+        [McpServerTool(Name = "window_open_card"), Description("Open a card file in the running RetroSchematic window (as File > Open). Refused while the window has unsaved changes: save them first with save_sheet.")]
         public Task<string> WindowOpenCard([Description("The card file (.rsc), full path")] string path,
             [Description("The window's process number from window_list; empty when only one window runs")] string? window = null)
             => AskControl(window, WindowTopics.Open, Path.GetFullPath(path));
@@ -139,19 +139,6 @@ namespace RetroSchematic.Mcp
         [McpServerTool(Name = "window_review_state"), Description("The box review as the running window has it in memory: card file, unsaved changes yes/no, review on/off, kind shown, the box picked, and the counts (not checked, accepted, rejected, fixed) for all, chip and gate.")]
         public Task<string> WindowReviewState([Description("The window's process number from window_list; empty when only one window runs")] string? window = null)
             => AskControl(window, WindowTopics.ReviewState, "");
-
-        /// <summary>
-        /// Saves the running window's card file.
-        /// </summary>
-        /// <param name="window">
-        /// The window's process number, or empty when only one runs.
-        /// </param>
-        /// <returns>
-        /// The window's answer.
-        /// </returns>
-        [McpServerTool(Name = "window_save"), Description("Save the card file open in the running window (its own File > Save), with every verdict made there. Refused if another program saved the file since the window read it.")]
-        public Task<string> WindowSave([Description("The window's process number from window_list; empty when only one window runs")] string? window = null)
-            => AskControl(window, WindowTopics.Save, "");
 
         /// <summary>
         /// How far the box review has come.
@@ -384,7 +371,7 @@ namespace RetroSchematic.Mcp
             string name = PickWindow(null);
             WindowReply r = await Ask(name, WindowTopics.ReviewState, "").ConfigureAwait(false);
             if (r.Kind == WindowReplyKind.Text && r.Text.Contains("unsaved changes: yes", StringComparison.Ordinal))
-                return "Note: the " + name + " has unsaved verdicts on " + (CardOf(r.Text) ?? "its sheet") + "; they are not in these counts until saved (window_save).\n";
+                return "Note: the " + name + " has unsaved verdicts on " + (CardOf(r.Text) ?? "its sheet") + "; they are not in these counts until saved (save_sheet).\n";
             return "";
         }
 

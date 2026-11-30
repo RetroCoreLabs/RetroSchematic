@@ -61,7 +61,7 @@ Show me its answer exactly as it came.
 `kind=all` shows both kinds at once.
 
 If the answer says the window has unsaved changes, save first (Ctrl+S in the window, or ask the
-LLM to call `window_save`).
+LLM to call `save_sheet`).
 
 ## In the window: box by box
 
@@ -234,8 +234,8 @@ verdicts.
 ## How the window and the LLM keep out of each other's way
 
 - While the window has a card open, the window owns it. A verdict the LLM makes with
-  `set_review_box` on that card goes into the window (you see it at once), and the LLM's
-  `save_sheet` is refused for it ("use window_save").
+  `set_review_box` on that card goes into the window (you see it at once), and `save_sheet`
+  saves the window's own sheet (the same as Ctrl+S).
 - Every save checks the file's revision on disk. If another program saved the file since this
   one read it, the save is refused and nothing is written, so neither side writes over the
   other's verdicts. Open the file again to go on.
@@ -257,7 +257,7 @@ All are tools of the MCP server inside the RetroSchematic window, tested against
 | `window_review_kind` | show only chip, gate or all boxes in the list |
 | `window_review_pick` | pick a box by number, or `next` |
 | `window_review_state` | card, unsaved changes, review on, kind, box picked, counts |
-| `window_save` | the window saves its card |
+| `save_sheet` | the window saves its card (as Ctrl+S; with a path, save as) |
 | `review_progress` | how far the review has come, and the next card |
 | `review_finish` | prompt 2: save, export, train in the background, next card |
 | `review_training_status` | how a round goes, and old against new on the held-out pages |

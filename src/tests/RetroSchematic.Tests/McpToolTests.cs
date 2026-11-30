@@ -149,10 +149,11 @@ namespace RetroSchematic.Tests
             // set_card_facts; 2026-11-29) 124; the chip-box review (list_review_boxes,
             // set_review_box, premark_review_boxes; 2026-11-29) 127; the review round of
             // docs/manual-verify.md (window_open_card, window_show_original, window_review_start,
-            // window_review_pick, window_review_kind, window_review_state, window_save,
+            // window_review_pick, window_review_kind, window_review_state,
             // review_progress, review_open_next, review_finish, review_training_status,
-            // review_use_model; 2026-11-30) 139
-            Assert.That(tools, Is.EqualTo(139));
+            // review_use_model; 2026-11-30) 139; window_save removed, save_sheet is the one save
+            // (2026-11-30) 138
+            Assert.That(tools, Is.EqualTo(138));
             Assert.That(typeof(SheetTools).GetCustomAttribute<McpServerToolTypeAttribute>(), Is.Not.Null);
         }
 

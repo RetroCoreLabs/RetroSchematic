@@ -82,7 +82,7 @@ namespace RetroSchematic.Mcp
         /// <returns>
         /// What was done.
         /// </returns>
-        [McpServerTool(Name = "set_review_box"), Description("Set what a person said about one chip box of the review (list_review_boxes): accepted (the box holds one chip, edge to edge), rejected (no chip there, or not one chip), fixed (there is a chip but the box is wrong: give the right box in page pixels; the finder's own box is kept) or not-checked, and a comment (empty keeps the one there, a single '-' removes it). Allowed read-only: it changes no part, pin or signal. One undo step; written on the next save_sheet. When the running window has the same card open, the verdict is made in the window instead (save it with window_save).")]
+        [McpServerTool(Name = "set_review_box"), Description("Set what a person said about one chip box of the review (list_review_boxes): accepted (the box holds one chip, edge to edge), rejected (no chip there, or not one chip), fixed (there is a chip but the box is wrong: give the right box in page pixels; the finder's own box is kept) or not-checked, and a comment (empty keeps the one there, a single '-' removes it). Allowed read-only: it changes no part, pin or signal. One undo step; written on the next save_sheet. When the running window has the same card open, the verdict is made in the window instead (save it with save_sheet).")]
         public string SetReviewBox([Description("The box number from list_review_boxes")] int index,
             [Description("accepted, rejected, fixed or not-checked")] string state,
             [Description("A comment on what is wrong; empty = keep, '-' = remove")] string? comment = null,

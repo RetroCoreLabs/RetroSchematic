@@ -143,7 +143,7 @@ namespace RetroSchematic.Desktop
             if (!File.Exists(path))
                 return WindowReply.FromError("There is no file " + path + ".");
             if (_session != null && _session.Editor.Modified)
-                return WindowReply.FromError("The window has unsaved changes in " + (_session.SheetPath ?? "a new sheet") + ". Save them first (window_save), or close them in the window.");
+                return WindowReply.FromError("The window has unsaved changes in " + (_session.SheetPath ?? "a new sheet") + ". Save them first (save_sheet), or close them in the window.");
             try
             {
                 OpenSheet(path);
@@ -248,7 +248,7 @@ namespace RetroSchematic.Desktop
             bool done = box != null ? FixPickedReviewBox(box) : SetPickedReview(state);
             if (!done)
                 return WindowReply.FromError(ReadStatus.Text ?? "The verdict was not stored.");
-            return WindowReply.FromText(string.Create(CultureInfo.InvariantCulture, $"Box {index} is {ReviewBoxes.Word(state)} in the window (not saved yet: window_save).\n") + ReviewStateText());
+            return WindowReply.FromText(string.Create(CultureInfo.InvariantCulture, $"Box {index} is {ReviewBoxes.Word(state)} in the window (not saved yet: save_sheet).\n") + ReviewStateText());
         }
 
         private static double Num(Dictionary<string, string> v, string key)

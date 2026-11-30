@@ -73,7 +73,7 @@ namespace RetroSchematic.Desktop.Tests
             try
             {
                 IList<McpClientTool> list = Wait(Task.Run(async () => await b.ListToolsAsync()));
-                Assert.That(list.Count, Is.EqualTo(139));
+                Assert.That(list.Count, Is.EqualTo(138));
 
                 // client A opens a sheet: the window shows it
                 CallToolResult opened = Call(a, "open_sheet", new Dictionary<string, object?> { ["path"] = Sheet, ["edit"] = true });
