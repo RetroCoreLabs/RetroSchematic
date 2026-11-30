@@ -676,9 +676,9 @@
         "register": "0 = 512, 1 = 256, 2 = 128, 3 = 1024",
         "bit": "8-9",
         "access": "unknown",
-        "source": "Manual 3106 (l.871-942): bytes/sector: 00 = 512, 01 = 256, 10 = 128, 11 = 1024; Manual 3112 (l.944-1010): format bits 8-13; Emulators: case 2 = 123 in both (RetroCore l.1622-1628, nd100x l.1197)",
+        "source": "Manual 3106 (l.871-942): bytes/sector: 00 = 512, 01 = 256, 10 = 128, 11 = 1024; Manual 3112 (l.944-1010): format bits 8-13; Emulators: case 2 was 123 in both, fixed to 128 on 2026-11-30 (RetroCore f4ea59bd3, nd100x fb688e0)",
         "confidence": "proven",
-        "status": "PROVEN 128; both emulators wrong (123)"
+        "status": "PROVEN 128; both emulators fixed to 128 (were 123)"
       },
       {
         "register": "DS",
@@ -769,7 +769,7 @@
         "confidence": "emulator-only"
       },
       {
-        "text": "Bytes/sector code 2 = 123 in both emulators; manual and SINTRAN say 128. Bug in both.",
+        "text": "Bytes/sector code 2 was 123 in both emulators; manual and SINTRAN say 128. Fixed to 128 in both on 2026-11-30 (RetroCore f4ea59bd3, nd100x fb688e0).",
         "source": "research notes (see the text)",
         "confidence": "unknown"
       },
