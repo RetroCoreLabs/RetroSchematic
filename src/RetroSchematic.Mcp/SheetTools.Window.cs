@@ -96,7 +96,7 @@ namespace RetroSchematic.Mcp
         /// <returns>
         /// One fact per line.
         /// </returns>
-        [McpServerTool(Name = "window_view"), Description("What the window shows and how: card file, view (our drawing, original page N, PCB component or solder side, whole card, overview), level (block) and drawn page, layout, symbol style, zoom, edit mode and tool, simulation on/off with its time, every View toggle and the active settings.")]
+        [McpServerTool(Name = "window_view"), Description("What the window shows and how: card file, view (our drawing, original page N, PCB component or solder side, whole card, overview), level (block) and drawn page, layout, symbol style, zoom, edit mode, unsaved changes yes/no, tool, simulation on/off with its time, every View toggle and the active settings.")]
         public Task<string> WindowView([Description("The window's process number from window_list; may be left empty")] string? window = null)
             => AskText(window, WindowTopics.View);
 

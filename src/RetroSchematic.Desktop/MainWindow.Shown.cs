@@ -64,6 +64,7 @@ namespace RetroSchematic.Desktop
                 : session.Style == SymbolStyle.NorskData ? "ND 1976" : "modern";
             s.Zoom = ZoomShown();
             s.EditMode = session != null && session.EditMode;
+            s.Unsaved = session != null && session.Editor.Modified;
             s.Tool = TbSelect.IsChecked == true ? "select" : TbPlace.IsChecked == true ? "place chip" + (ChipBox.SelectedItem is string chip ? " " + chip : "")
                 : TbWire.IsChecked == true ? "wire" : TbTrace.IsChecked == true ? "trace" : "none";
             s.Simulation = _simulation == null ? "off" : (SimRunning ? "running" : "paused") + ", " + _simulation.Status().Replace('\n', ' ');
@@ -92,7 +93,6 @@ namespace RetroSchematic.Desktop
             s.Settings.Add(new("simulation mode", SimModeChoice.ToString()));
             s.Settings.Add(new("bus", session == null ? "(no sheet)" : SheetSession.BusText(session.Bus)));
             s.Settings.Add(new("chip catalogue", session?.Editor.Catalog == null ? "(none found)" : "found"));
-            s.Settings.Add(new("unsaved changes", session != null && session.Editor.Modified ? "yes" : "no"));
 
             string picked = session?.Selected ?? "";
             s.Picked = picked;

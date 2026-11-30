@@ -94,6 +94,11 @@ namespace RetroSchematic.Model
         public bool EditMode { get; set; }
 
         /// <summary>
+        /// True when the sheet open in the window has changes that are not saved to its file.
+        /// </summary>
+        public bool Unsaved { get; set; }
+
+        /// <summary>
         /// The edit tool picked on the toolbar (select, place, wire, trace).
         /// </summary>
         public string Tool { get; set; } = "";
@@ -191,6 +196,7 @@ namespace RetroSchematic.Model
             Line(sb, "symbols", Symbols);
             Line(sb, "zoom", Zoom.ToString("0.###", CultureInfo.InvariantCulture));
             Line(sb, "edit mode", EditMode ? "on" : "off (read-only)");
+            Line(sb, "unsaved changes", Unsaved ? "yes" : "no");
             Line(sb, "tool", Tool);
             Line(sb, "simulation", Simulation);
             sb.Append("view toggles:\n");

@@ -24,6 +24,20 @@ namespace RetroSchematic.Tests
     public class WindowToolsTests
     {
         private static readonly byte[] Png = { 0x89, (byte)'P', (byte)'N', (byte)'G', 13, 10, 26, 10, 1, 2, 3 };
+
+        /// <summary>
+        /// The view answer has its own line for unsaved changes, and it follows the state both ways.
+        /// </summary>
+        [Test]
+        public void ShownState_ViewAnswer_SaysWhetherThereAreUnsavedChanges()
+        {
+            ShownState s = new();
+            Assert.That(s.ViewAnswer(), Does.Contain("unsaved changes: no\n"));
+            s.Unsaved = true;
+            Assert.That(s.ViewAnswer(), Does.Contain("unsaved changes: yes\n"));
+            Assert.That(s.ViewAnswer(), Does.Not.Contain("settings:\n  unsaved"));
+        }
+
         [Test]
         public void ShownState_Text_HasEveryFact()
         {

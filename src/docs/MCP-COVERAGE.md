@@ -232,7 +232,7 @@ file. Each question is one small answer; these tools only read.
 |---|---|
 | `window_list` | the window this server runs in, with its process number and card file |
 | `window_topics` | the list of things the window can tell |
-| `window_view` | card file, view (our drawing, original page N, PCB component or solder side, whole card, overview), level and drawn page, layout, symbol style, zoom, edit mode and tool, simulation on/off and time, every View toggle, the active settings |
+| `window_view` | card file, view (our drawing, original page N, PCB component or solder side, whole card, overview), level and drawn page, layout, symbol style, zoom, edit mode, unsaved changes yes/no, tool, simulation on/off and time, every View toggle, the active settings |
 | `window_selection` | the pick (chip, pin, signal) and its signal, the trace, the chip picked on a photo, hover text, status bar text, warnings shown, the whole Details panel text |
 | `window_problems` | the sheet check of the window's sheet as it is in its memory, and the drawing warnings of what is shown (buses not drawn, rerouted wires, label notes, bus and photo warnings) |
 | `window_picture` | a PNG of the drawing area, drawn by the window into a bitmap (never a screen capture); `maxWidth` scales it down |
