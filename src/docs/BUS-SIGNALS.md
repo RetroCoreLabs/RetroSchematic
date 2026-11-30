@@ -481,3 +481,48 @@ was found):
 | 28 | ND3202D.v:93, 97 | PIL0 B9, PIL1 B10, PIL2 B12; MIS0 A14, MIS1 C14 | same | correct |
 | 29 | ND3202D.v:120 | LOAD_n from the A plug "to consider" (SWLD_n); not a port | A15 SWLD, C15 LOAD_n; also STOP_n C17 and RUN_n C10 on the A plug | not modelled on the A plug (only on the C plug) |
 | 30 | ND3202D.v:87, 89 | INR_7_0 and SEL5MS_n without pin numbers | INR0-7 on row B; SELM5MS_n at B14 | cannot tell (no pins in the Verilog); the spelling differs (SEL5MS / SELM5MS) |
+
+### What each signal does on the ND-120 CPU board (nd-120 Verilog, 2026-11-30)
+
+Read from the nd-120 Verilog working copy of 2026-11-30 (uncommitted changes on top of commit
+4b6d27fe), so some rows of the check above (for example 19 and 20, the 74F241 driving high) were
+made against an older version. Every file and line was re-read before writing; the full text with
+file and line for each fact is in the catalogue (`catalog/signals/nd-bus-nd100.json`, keys
+starting with `nd120`, sources V120S, V120PR, V120D). Marks: **read** = from the Verilog;
+**probe** = a Verilator run of the re-creation by the nd-120 session (1 tick = 25.43 ns,
+uncommitted script, no log kept; not re-run here, and not a measurement of a real machine);
+**doc** = driver chip type from the nd-120 note on the 3202D drawing, not in the Verilog.
+
+- **SEMRQ~ (a17)** - bus lock for an indivisible read-then-write. The CPU pulls it low on the
+  read half when SSEMA is set (read). The bus arbiter PAL 44801A keeps the bus with the same
+  master for its next cycle and holds off refresh and other requesters; the memory arbiter PAL
+  44803A keeps the board memory with it (read). Which instruction sets SSEMA, and whether any
+  other card drives SEMRQ~: open.
+- **BAPR~** - address valid on BD; from PAL 44401B (read), 7407 (doc). Probe: low 2 ticks,
+  address hold 1 tick (25 ns) - differs from "about 50 ns" in the cycle notes; both kept.
+- **BDAP~** - data valid on BD; NAND(DAP, BDRY50~) (read), 7438 (doc).
+- **BINPUT~** - direction: low = data into the target; = CBWRITE~ for the whole cycle (read).
+- **BINACK~** - probe: 2 ticks (51 ns) after BINPUT75; the 75 ns already in the catalogue is
+  the design delay to BINPUT75. Both kept.
+- **BIOXE~** - IOX strobe; 74F241 3A, 3-state, no pull-up (read). Probe: data on BD 2 ticks
+  before it falls.
+- **BREQ~** - DMA request; read only, into the arbiter GNT terms (read).
+- **BMEM~** - memory cycle: refresh, CPU memory and DMA cycles, and while a DMA request waits
+  (read); 7438 (doc).
+- **BMCL~** - master clear from IOC bit 5 or CLEAR (read); 7406 (doc). Not read back.
+- **BREF~ (a12)** - refresh grant, highest priority, low during master reset (read); 7407 (doc).
+- **BMINH~** - not in the Verilog (open); the doc note says 7406/7407.
+- **BPERR~** - receiving switched off in the Verilog (read).
+- **LOAD~, CONTINUE~, STOP~** - panel inputs into latches in the decode gate array (read).
+  **RESTART~** - not connected to any logic (read). **RUN~** - low while running (read).
+- **BINT10-13, 15** - read only, into the interrupt logic (read; request bits 0-3 and 15 as given by the nd-120 session, not followed here). There is no
+  BINT14: level 14 comes from microcode only.
+- **OUTIDENT~ / OUTGRANT~** - the CPU is the head of every chain (no IN pins) (read). How the
+  IDENT number travels on BD: not found (open).
+- **POW.SENSE~** - read in but not used ("powerfail removed") (read). **+5V standby** - not in
+  the Verilog (open).
+- **BD0-23** - three 74AS648 at 4A/5A/6A (read). Probe: on an IOX read the CPU lets go of BD 2
+  ticks after BIOXE~.
+- **Not found** (open): BCRQ, BLANK, PA0-3 (nothing reads the crate position).
+- Probe, whole bus: minimum gap between cycles 3 ticks (76 ns); BERROR~ pulse 3 ticks (76 ns);
+  a DMA grant has no time limit except the refresh watchdog (19.5-32.5 us).

@@ -165,6 +165,8 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | descriptionSpreadsheet | Multiplexed data and address bus. | XL | sheet Signal Names, row A3 | inferred | second-hand; the ND manual fact in 'description' stays the authority |
 | termination | 220/330 ohm to +5V/GND | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | one 220 ohm pull-up and one 330 ohm pull-down at EACH end of the bus (four resistors per line, "2X" in the table); the line rests at 3.0 V (drawing on page 1); DIL resistor packs |
 | idle | {"pull": "up", "resistor": "220 ohm", "to": "+5V", "down": {"resistor": "330 ohm", "to": "GND"}, "ends": 2, "effective": {"up": "110 ohm", "down": "165 ohm", "rest": "3.0 V"}} | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | From the termination fact (ND-100-BUS termination, 880630): a 220 ohm resistor to +5V and a 330 ohm resistor to GND at each end of the bus. The two ends in parallel give 110 ohm up and 165 ohm down, a divider that rests at 5 x 165/275 = 3.0 V (Thevenin 66 ohm), which is above the 2.4 V logical-0 limit (Appendix F): with nobody driving, the line is high, not active (lines are active low). The simulator does not use resistance: it puts a pull-up (H) on the line (owner's decision 2026-11-30, docs/BUGS.md B36). |
+| nd120Transceiver | 74AS648 at 4A (BD23-16), 5A (BD15-8), 6A (BD7-0); shared DIR = WBD~, OE~ = EBD~. WBD = EADR (address phase) OR CBWRITE OR (IOD AND MIS0 AND /BINPUT50, IOX out) OR BACT (DMA read from board memory). EBD = (EBUS AND /CGNT AND /GNT) OR (EBUS AND BGNT) OR (EBUS AND BACT). In the address phase the CPU drives {PPN 23:10, CA 9:0}. The 648 logic family and supply are not in the Verilog. | V120S | CPU-BOARD-3202/circuit/BIF_DPATH_BDLBD_10.v lines 96-153; PAL/PAL_44303B.v lines 91-95; PAL/PAL_44304E.v lines 107-112; CPU-BOARD-3202/circuit/BIF_DPATH_PPNLBD_14.v lines 28-40 | read |  |
+| nd120Timing | IOX read: the CPU drives the A register on BD until BINPUT~ arrives and lets go 2 ticks after BIOXE~. BD16-23 on IOX are driven (shared enables): PPN bits in the address phase, 0 (lines high) in the data phase - worked out, not measured. | V120PR | loki_bus_timing_probe.py (uncommitted) | inferred |  |
 
 ### BD3
 
@@ -183,6 +185,8 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | descriptionSpreadsheet | Multiplexed data and address bus. | XL | sheet Signal Names, row A4 | inferred | second-hand; the ND manual fact in 'description' stays the authority |
 | termination | 220/330 ohm to +5V/GND | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | one 220 ohm pull-up and one 330 ohm pull-down at EACH end of the bus (four resistors per line, "2X" in the table); the line rests at 3.0 V (drawing on page 1); DIL resistor packs |
 | idle | {"pull": "up", "resistor": "220 ohm", "to": "+5V", "down": {"resistor": "330 ohm", "to": "GND"}, "ends": 2, "effective": {"up": "110 ohm", "down": "165 ohm", "rest": "3.0 V"}} | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | From the termination fact (ND-100-BUS termination, 880630): a 220 ohm resistor to +5V and a 330 ohm resistor to GND at each end of the bus. The two ends in parallel give 110 ohm up and 165 ohm down, a divider that rests at 5 x 165/275 = 3.0 V (Thevenin 66 ohm), which is above the 2.4 V logical-0 limit (Appendix F): with nobody driving, the line is high, not active (lines are active low). The simulator does not use resistance: it puts a pull-up (H) on the line (owner's decision 2026-11-30, docs/BUGS.md B36). |
+| nd120Transceiver | 74AS648 at 4A (BD23-16), 5A (BD15-8), 6A (BD7-0); shared DIR = WBD~, OE~ = EBD~. WBD = EADR (address phase) OR CBWRITE OR (IOD AND MIS0 AND /BINPUT50, IOX out) OR BACT (DMA read from board memory). EBD = (EBUS AND /CGNT AND /GNT) OR (EBUS AND BGNT) OR (EBUS AND BACT). In the address phase the CPU drives {PPN 23:10, CA 9:0}. The 648 logic family and supply are not in the Verilog. | V120S | CPU-BOARD-3202/circuit/BIF_DPATH_BDLBD_10.v lines 96-153; PAL/PAL_44303B.v lines 91-95; PAL/PAL_44304E.v lines 107-112; CPU-BOARD-3202/circuit/BIF_DPATH_PPNLBD_14.v lines 28-40 | read |  |
+| nd120Timing | IOX read: the CPU drives the A register on BD until BINPUT~ arrives and lets go 2 ticks after BIOXE~. BD16-23 on IOX are driven (shared enables): PPN bits in the address phase, 0 (lines high) in the data phase - worked out, not measured. | V120PR | loki_bus_timing_probe.py (uncommitted) | inferred |  |
 
 ### BD5
 
@@ -201,6 +205,8 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | descriptionSpreadsheet | Multiplexed data and address bus. | XL | sheet Signal Names, row A5 | inferred | second-hand; the ND manual fact in 'description' stays the authority |
 | termination | 220/330 ohm to +5V/GND | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | one 220 ohm pull-up and one 330 ohm pull-down at EACH end of the bus (four resistors per line, "2X" in the table); the line rests at 3.0 V (drawing on page 1); DIL resistor packs |
 | idle | {"pull": "up", "resistor": "220 ohm", "to": "+5V", "down": {"resistor": "330 ohm", "to": "GND"}, "ends": 2, "effective": {"up": "110 ohm", "down": "165 ohm", "rest": "3.0 V"}} | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | From the termination fact (ND-100-BUS termination, 880630): a 220 ohm resistor to +5V and a 330 ohm resistor to GND at each end of the bus. The two ends in parallel give 110 ohm up and 165 ohm down, a divider that rests at 5 x 165/275 = 3.0 V (Thevenin 66 ohm), which is above the 2.4 V logical-0 limit (Appendix F): with nobody driving, the line is high, not active (lines are active low). The simulator does not use resistance: it puts a pull-up (H) on the line (owner's decision 2026-11-30, docs/BUGS.md B36). |
+| nd120Transceiver | 74AS648 at 4A (BD23-16), 5A (BD15-8), 6A (BD7-0); shared DIR = WBD~, OE~ = EBD~. WBD = EADR (address phase) OR CBWRITE OR (IOD AND MIS0 AND /BINPUT50, IOX out) OR BACT (DMA read from board memory). EBD = (EBUS AND /CGNT AND /GNT) OR (EBUS AND BGNT) OR (EBUS AND BACT). In the address phase the CPU drives {PPN 23:10, CA 9:0}. The 648 logic family and supply are not in the Verilog. | V120S | CPU-BOARD-3202/circuit/BIF_DPATH_BDLBD_10.v lines 96-153; PAL/PAL_44303B.v lines 91-95; PAL/PAL_44304E.v lines 107-112; CPU-BOARD-3202/circuit/BIF_DPATH_PPNLBD_14.v lines 28-40 | read |  |
+| nd120Timing | IOX read: the CPU drives the A register on BD until BINPUT~ arrives and lets go 2 ticks after BIOXE~. BD16-23 on IOX are driven (shared enables): PPN bits in the address phase, 0 (lines high) in the data phase - worked out, not measured. | V120PR | loki_bus_timing_probe.py (uncommitted) | inferred |  |
 
 ### BD7
 
@@ -219,6 +225,8 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | descriptionSpreadsheet | Multiplexed data and address bus. | XL | sheet Signal Names, row A6 | inferred | second-hand; the ND manual fact in 'description' stays the authority |
 | termination | 220/330 ohm to +5V/GND | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | one 220 ohm pull-up and one 330 ohm pull-down at EACH end of the bus (four resistors per line, "2X" in the table); the line rests at 3.0 V (drawing on page 1); DIL resistor packs |
 | idle | {"pull": "up", "resistor": "220 ohm", "to": "+5V", "down": {"resistor": "330 ohm", "to": "GND"}, "ends": 2, "effective": {"up": "110 ohm", "down": "165 ohm", "rest": "3.0 V"}} | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | From the termination fact (ND-100-BUS termination, 880630): a 220 ohm resistor to +5V and a 330 ohm resistor to GND at each end of the bus. The two ends in parallel give 110 ohm up and 165 ohm down, a divider that rests at 5 x 165/275 = 3.0 V (Thevenin 66 ohm), which is above the 2.4 V logical-0 limit (Appendix F): with nobody driving, the line is high, not active (lines are active low). The simulator does not use resistance: it puts a pull-up (H) on the line (owner's decision 2026-11-30, docs/BUGS.md B36). |
+| nd120Transceiver | 74AS648 at 4A (BD23-16), 5A (BD15-8), 6A (BD7-0); shared DIR = WBD~, OE~ = EBD~. WBD = EADR (address phase) OR CBWRITE OR (IOD AND MIS0 AND /BINPUT50, IOX out) OR BACT (DMA read from board memory). EBD = (EBUS AND /CGNT AND /GNT) OR (EBUS AND BGNT) OR (EBUS AND BACT). In the address phase the CPU drives {PPN 23:10, CA 9:0}. The 648 logic family and supply are not in the Verilog. | V120S | CPU-BOARD-3202/circuit/BIF_DPATH_BDLBD_10.v lines 96-153; PAL/PAL_44303B.v lines 91-95; PAL/PAL_44304E.v lines 107-112; CPU-BOARD-3202/circuit/BIF_DPATH_PPNLBD_14.v lines 28-40 | read |  |
+| nd120Timing | IOX read: the CPU drives the A register on BD until BINPUT~ arrives and lets go 2 ticks after BIOXE~. BD16-23 on IOX are driven (shared enables): PPN bits in the address phase, 0 (lines high) in the data phase - worked out, not measured. | V120PR | loki_bus_timing_probe.py (uncommitted) | inferred |  |
 
 ### BD9
 
@@ -237,6 +245,8 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | descriptionSpreadsheet | Multiplexed data and address bus. | XL | sheet Signal Names, row A7 | inferred | second-hand; the ND manual fact in 'description' stays the authority |
 | termination | 220/330 ohm to +5V/GND | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | one 220 ohm pull-up and one 330 ohm pull-down at EACH end of the bus (four resistors per line, "2X" in the table); the line rests at 3.0 V (drawing on page 1); DIL resistor packs |
 | idle | {"pull": "up", "resistor": "220 ohm", "to": "+5V", "down": {"resistor": "330 ohm", "to": "GND"}, "ends": 2, "effective": {"up": "110 ohm", "down": "165 ohm", "rest": "3.0 V"}} | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | From the termination fact (ND-100-BUS termination, 880630): a 220 ohm resistor to +5V and a 330 ohm resistor to GND at each end of the bus. The two ends in parallel give 110 ohm up and 165 ohm down, a divider that rests at 5 x 165/275 = 3.0 V (Thevenin 66 ohm), which is above the 2.4 V logical-0 limit (Appendix F): with nobody driving, the line is high, not active (lines are active low). The simulator does not use resistance: it puts a pull-up (H) on the line (owner's decision 2026-11-30, docs/BUGS.md B36). |
+| nd120Transceiver | 74AS648 at 4A (BD23-16), 5A (BD15-8), 6A (BD7-0); shared DIR = WBD~, OE~ = EBD~. WBD = EADR (address phase) OR CBWRITE OR (IOD AND MIS0 AND /BINPUT50, IOX out) OR BACT (DMA read from board memory). EBD = (EBUS AND /CGNT AND /GNT) OR (EBUS AND BGNT) OR (EBUS AND BACT). In the address phase the CPU drives {PPN 23:10, CA 9:0}. The 648 logic family and supply are not in the Verilog. | V120S | CPU-BOARD-3202/circuit/BIF_DPATH_BDLBD_10.v lines 96-153; PAL/PAL_44303B.v lines 91-95; PAL/PAL_44304E.v lines 107-112; CPU-BOARD-3202/circuit/BIF_DPATH_PPNLBD_14.v lines 28-40 | read |  |
+| nd120Timing | IOX read: the CPU drives the A register on BD until BINPUT~ arrives and lets go 2 ticks after BIOXE~. BD16-23 on IOX are driven (shared enables): PPN bits in the address phase, 0 (lines high) in the data phase - worked out, not measured. | V120PR | loki_bus_timing_probe.py (uncommitted) | inferred |  |
 
 ### BD11
 
@@ -255,6 +265,8 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | descriptionSpreadsheet | Multiplexed data and address bus. | XL | sheet Signal Names, row A8 | inferred | second-hand; the ND manual fact in 'description' stays the authority |
 | termination | 220/330 ohm to +5V/GND | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | one 220 ohm pull-up and one 330 ohm pull-down at EACH end of the bus (four resistors per line, "2X" in the table); the line rests at 3.0 V (drawing on page 1); DIL resistor packs |
 | idle | {"pull": "up", "resistor": "220 ohm", "to": "+5V", "down": {"resistor": "330 ohm", "to": "GND"}, "ends": 2, "effective": {"up": "110 ohm", "down": "165 ohm", "rest": "3.0 V"}} | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | From the termination fact (ND-100-BUS termination, 880630): a 220 ohm resistor to +5V and a 330 ohm resistor to GND at each end of the bus. The two ends in parallel give 110 ohm up and 165 ohm down, a divider that rests at 5 x 165/275 = 3.0 V (Thevenin 66 ohm), which is above the 2.4 V logical-0 limit (Appendix F): with nobody driving, the line is high, not active (lines are active low). The simulator does not use resistance: it puts a pull-up (H) on the line (owner's decision 2026-11-30, docs/BUGS.md B36). |
+| nd120Transceiver | 74AS648 at 4A (BD23-16), 5A (BD15-8), 6A (BD7-0); shared DIR = WBD~, OE~ = EBD~. WBD = EADR (address phase) OR CBWRITE OR (IOD AND MIS0 AND /BINPUT50, IOX out) OR BACT (DMA read from board memory). EBD = (EBUS AND /CGNT AND /GNT) OR (EBUS AND BGNT) OR (EBUS AND BACT). In the address phase the CPU drives {PPN 23:10, CA 9:0}. The 648 logic family and supply are not in the Verilog. | V120S | CPU-BOARD-3202/circuit/BIF_DPATH_BDLBD_10.v lines 96-153; PAL/PAL_44303B.v lines 91-95; PAL/PAL_44304E.v lines 107-112; CPU-BOARD-3202/circuit/BIF_DPATH_PPNLBD_14.v lines 28-40 | read |  |
+| nd120Timing | IOX read: the CPU drives the A register on BD until BINPUT~ arrives and lets go 2 ticks after BIOXE~. BD16-23 on IOX are driven (shared enables): PPN bits in the address phase, 0 (lines high) in the data phase - worked out, not measured. | V120PR | loki_bus_timing_probe.py (uncommitted) | inferred |  |
 
 ### BD13
 
@@ -273,6 +285,8 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | descriptionSpreadsheet | Multiplexed data and address bus. | XL | sheet Signal Names, row A9 | inferred | second-hand; the ND manual fact in 'description' stays the authority |
 | termination | 220/330 ohm to +5V/GND | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | one 220 ohm pull-up and one 330 ohm pull-down at EACH end of the bus (four resistors per line, "2X" in the table); the line rests at 3.0 V (drawing on page 1); DIL resistor packs |
 | idle | {"pull": "up", "resistor": "220 ohm", "to": "+5V", "down": {"resistor": "330 ohm", "to": "GND"}, "ends": 2, "effective": {"up": "110 ohm", "down": "165 ohm", "rest": "3.0 V"}} | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | From the termination fact (ND-100-BUS termination, 880630): a 220 ohm resistor to +5V and a 330 ohm resistor to GND at each end of the bus. The two ends in parallel give 110 ohm up and 165 ohm down, a divider that rests at 5 x 165/275 = 3.0 V (Thevenin 66 ohm), which is above the 2.4 V logical-0 limit (Appendix F): with nobody driving, the line is high, not active (lines are active low). The simulator does not use resistance: it puts a pull-up (H) on the line (owner's decision 2026-11-30, docs/BUGS.md B36). |
+| nd120Transceiver | 74AS648 at 4A (BD23-16), 5A (BD15-8), 6A (BD7-0); shared DIR = WBD~, OE~ = EBD~. WBD = EADR (address phase) OR CBWRITE OR (IOD AND MIS0 AND /BINPUT50, IOX out) OR BACT (DMA read from board memory). EBD = (EBUS AND /CGNT AND /GNT) OR (EBUS AND BGNT) OR (EBUS AND BACT). In the address phase the CPU drives {PPN 23:10, CA 9:0}. The 648 logic family and supply are not in the Verilog. | V120S | CPU-BOARD-3202/circuit/BIF_DPATH_BDLBD_10.v lines 96-153; PAL/PAL_44303B.v lines 91-95; PAL/PAL_44304E.v lines 107-112; CPU-BOARD-3202/circuit/BIF_DPATH_PPNLBD_14.v lines 28-40 | read |  |
+| nd120Timing | IOX read: the CPU drives the A register on BD until BINPUT~ arrives and lets go 2 ticks after BIOXE~. BD16-23 on IOX are driven (shared enables): PPN bits in the address phase, 0 (lines high) in the data phase - worked out, not measured. | V120PR | loki_bus_timing_probe.py (uncommitted) | inferred |  |
 
 ### BD15
 
@@ -291,6 +305,8 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | descriptionSpreadsheet | Multiplexed data and address bus. | XL | sheet Signal Names, row A10 | inferred | second-hand; the ND manual fact in 'description' stays the authority |
 | termination | 220/330 ohm to +5V/GND | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | one 220 ohm pull-up and one 330 ohm pull-down at EACH end of the bus (four resistors per line, "2X" in the table); the line rests at 3.0 V (drawing on page 1); DIL resistor packs |
 | idle | {"pull": "up", "resistor": "220 ohm", "to": "+5V", "down": {"resistor": "330 ohm", "to": "GND"}, "ends": 2, "effective": {"up": "110 ohm", "down": "165 ohm", "rest": "3.0 V"}} | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | From the termination fact (ND-100-BUS termination, 880630): a 220 ohm resistor to +5V and a 330 ohm resistor to GND at each end of the bus. The two ends in parallel give 110 ohm up and 165 ohm down, a divider that rests at 5 x 165/275 = 3.0 V (Thevenin 66 ohm), which is above the 2.4 V logical-0 limit (Appendix F): with nobody driving, the line is high, not active (lines are active low). The simulator does not use resistance: it puts a pull-up (H) on the line (owner's decision 2026-11-30, docs/BUGS.md B36). |
+| nd120Transceiver | 74AS648 at 4A (BD23-16), 5A (BD15-8), 6A (BD7-0); shared DIR = WBD~, OE~ = EBD~. WBD = EADR (address phase) OR CBWRITE OR (IOD AND MIS0 AND /BINPUT50, IOX out) OR BACT (DMA read from board memory). EBD = (EBUS AND /CGNT AND /GNT) OR (EBUS AND BGNT) OR (EBUS AND BACT). In the address phase the CPU drives {PPN 23:10, CA 9:0}. The 648 logic family and supply are not in the Verilog. | V120S | CPU-BOARD-3202/circuit/BIF_DPATH_BDLBD_10.v lines 96-153; PAL/PAL_44303B.v lines 91-95; PAL/PAL_44304E.v lines 107-112; CPU-BOARD-3202/circuit/BIF_DPATH_PPNLBD_14.v lines 28-40 | read |  |
+| nd120Timing | IOX read: the CPU drives the A register on BD until BINPUT~ arrives and lets go 2 ticks after BIOXE~. BD16-23 on IOX are driven (shared enables): PPN bits in the address phase, 0 (lines high) in the data phase - worked out, not measured. | V120PR | loki_bus_timing_probe.py (uncommitted) | inferred |  |
 
 ### BREF
 
@@ -308,6 +324,8 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | names / spreadsheetCPlugSheet | BREF | XL | sheet C-PLUG (ND-BUS) A12 | inferred |  |
 | termination | 180/390 ohm to +5V standby/GND | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | one 180 ohm pull-up and one 390 ohm pull-down at EACH end of the bus (four resistors per line, "2X" in the table); the line rests at 3.4 V (drawing on page 1); SIL resistor packs; 880630 table source C, used M |
 | idle | {"pull": "up", "resistor": "180 ohm", "to": "+5V standby", "down": {"resistor": "390 ohm", "to": "GND"}, "ends": 2, "effective": {"up": "90 ohm", "down": "195 ohm", "rest": "3.42 V"}} | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | From the termination fact (ND-100-BUS termination, 880630): a 180 ohm resistor to +5V standby and a 390 ohm resistor to GND at each end of the bus. The two ends in parallel give 90 ohm up and 195 ohm down, a divider that rests at 5 x 195/285 = 3.42 V (Thevenin 61.6 ohm), which is above the 2.4 V logical-0 limit (Appendix F): with nobody driving, the line is high, not active (lines are active low). The simulator does not use resistance: it puts a pull-up (H) on the line (owner's decision 2026-11-30, docs/BUGS.md B36). |
+| nd120Drive | Arbiter output Q4 REF~. Set by REFRQ50 AND /CACT AND /GNT AND /SEM AND /BDRY25, held until BDRY25; always granted in master reset, so low during reset. Highest priority. Not read back. | V120S | CPU-BOARD-3202/circuit/BIF_BCTL_BDRV_7.v line 146; PAL/PAL_44801A.v lines 104-106 | read |  |
+| nd120Driver | 7407 open collector | V120D | driver list | inferred |  |
 
 ### PA1
 
@@ -324,6 +342,7 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | names / spreadsheetCPlugSheet | PA 1 | XL | sheet C-PLUG (ND-BUS) A13 | inferred |  |
 | descriptionSpreadsheet | Card position code and defines device numbers of analogue and digital process interfaces. | XL | sheet Signal Names, row A13 | inferred | second-hand; the ND manual fact in 'description' stays the authority |
 | termination | none | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | 880630 table source (blank), used M |
+| nd120 | Nothing in the ND-120 Verilog reads the crate position. | V120S | searched by the nd-120 session, not found | open |  |
 
 ### PA3
 
@@ -340,6 +359,7 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | names / spreadsheetCPlugSheet | PA 3 | XL | sheet C-PLUG (ND-BUS) A14 | inferred |  |
 | descriptionSpreadsheet | Card position code and defines device numbers of analogue and digital process interfaces. | XL | sheet Signal Names, row A14 | inferred | second-hand; the ND manual fact in 'description' stays the authority |
 | termination | none | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | 880630 table source (blank), used M |
+| nd120 | Nothing in the ND-120 Verilog reads the crate position. | V120S | searched by the nd-120 session, not found | open |  |
 
 ### BINT10
 
@@ -358,6 +378,7 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | descriptionSpreadsheet | Interrupt lines. BINT10 has lowest priority. Wired OR lines. | XL | sheet Signal Names, row A15 | inferred | second-hand; the ND manual fact in 'description' stays the authority |
 | termination | 180/390 ohm to +5V/GND | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | one 180 ohm pull-up and one 390 ohm pull-down at EACH end of the bus (four resistors per line, "2X" in the table); the line rests at 3.4 V (drawing on page 1); DIL resistor packs; 880630 table source I, used C |
 | idle | {"pull": "up", "resistor": "180 ohm", "to": "+5V", "down": {"resistor": "390 ohm", "to": "GND"}, "ends": 2, "effective": {"up": "90 ohm", "down": "195 ohm", "rest": "3.42 V"}} | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | From the termination fact (ND-100-BUS termination, 880630): a 180 ohm resistor to +5V and a 390 ohm resistor to GND at each end of the bus. The two ends in parallel give 90 ohm up and 195 ohm down, a divider that rests at 5 x 195/285 = 3.42 V (Thevenin 61.6 ohm), which is above the 2.4 V logical-0 limit (Appendix F): with nobody driving, the line is high, not active (lines are active low). The simulator does not use resistance: it puts a pull-up (H) on the line (owner's decision 2026-11-30, docs/BUGS.md B36). |
+| nd120Receive | Not driven onto the plug. RN3 pull-up. Read through 5C, not synchronised, into CGA_INTR_IRSRC as request bit 0. On-board I/O is ANDed into the internal copy. | V120S | CPU-BOARD-3202/circuit/ND3202D.v lines 40-44, 561-565, 982, 1117 | read | The request bit number is from the nd-120 session; the line into CGA_INTR_IRSRC was not followed here. |
 
 ### BINT12
 
@@ -376,6 +397,7 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | descriptionSpreadsheet | Interrupt lines. BINT10 has lowest priority. Wired OR lines. | XL | sheet Signal Names, row A16 | inferred | second-hand; the ND manual fact in 'description' stays the authority |
 | termination | 180/390 ohm to +5V/GND | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | one 180 ohm pull-up and one 390 ohm pull-down at EACH end of the bus (four resistors per line, "2X" in the table); the line rests at 3.4 V (drawing on page 1); DIL resistor packs; 880630 table source DI, used C |
 | idle | {"pull": "up", "resistor": "180 ohm", "to": "+5V", "down": {"resistor": "390 ohm", "to": "GND"}, "ends": 2, "effective": {"up": "90 ohm", "down": "195 ohm", "rest": "3.42 V"}} | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | From the termination fact (ND-100-BUS termination, 880630): a 180 ohm resistor to +5V and a 390 ohm resistor to GND at each end of the bus. The two ends in parallel give 90 ohm up and 195 ohm down, a divider that rests at 5 x 195/285 = 3.42 V (Thevenin 61.6 ohm), which is above the 2.4 V logical-0 limit (Appendix F): with nobody driving, the line is high, not active (lines are active low). The simulator does not use resistance: it puts a pull-up (H) on the line (owner's decision 2026-11-30, docs/BUGS.md B36). |
+| nd120Receive | Not driven onto the plug. RN3 pull-up. Read through 33C, not synchronised, into CGA_INTR_IRSRC as request bit 2. On-board I/O is ANDed into the internal copy. | V120S | CPU-BOARD-3202/circuit/ND3202D.v lines 40-44, 561-565, 982, 1117 | read | The request bit number is from the nd-120 session; the line into CGA_INTR_IRSRC was not followed here. |
 
 ### SEMRQ
 
@@ -420,6 +442,9 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | descriptionSpreadsheet | Bus Input signalled by a unit which will transmit data. l/O interfaces must wait for BINACK before enabling data and BDRY. Wired OR line. | XL | sheet Signal Names, row A18 | inferred | second-hand; the ND manual fact in 'description' stays the authority |
 | termination | 180/390 ohm to +5V/GND | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | one 180 ohm pull-up and one 390 ohm pull-down at EACH end of the bus (four resistors per line, "2X" in the table); the line rests at 3.4 V (drawing on page 1); DIL resistor packs; 880630 table source CDI, used CM |
 | idle | {"pull": "up", "resistor": "180 ohm", "to": "+5V", "down": {"resistor": "390 ohm", "to": "GND"}, "ends": 2, "effective": {"up": "90 ohm", "down": "195 ohm", "rest": "3.42 V"}} | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | From the termination fact (ND-100-BUS termination, 880630): a 180 ohm resistor to +5V and a 390 ohm resistor to GND at each end of the bus. The two ends in parallel give 90 ohm up and 195 ohm down, a divider that rests at 5 x 195/285 = 3.42 V (Thevenin 61.6 ohm), which is above the 2.4 V logical-0 limit (Appendix F): with nobody driving, the line is high, not active (lines are active low). The simulator does not use resistance: it puts a pull-up (H) on the line (owner's decision 2026-11-30, docs/BUGS.md B36). |
+| nd120Drive | BINPUT~ = CBWRITE~; CBWRITE = WRITE AND CACT, held for the whole cycle. Low = data goes into the target (write, IOX out). | V120S | CPU-BOARD-3202/circuit/BIF_BCTL_BDRV_7.v line 139; PAL/PAL_44303B.v lines 77-78 | read |  |
+| nd120Receive | Read back through 5C: BINPUT50 sets the BD transceiver direction (WBD), BINPUT75 makes BINACK~; a raw copy goes to the memory. | V120S | PAL/PAL_44303B.v lines 91-95; CPU-BOARD-3202/circuit/ND3202D.v line 1210 | read |  |
+| nd120Driver | 7407 open collector | V120D | driver list | inferred |  |
 
 ### BDRY
 
@@ -456,6 +481,10 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | descriptionSpreadsheet | Bus Address Present on multiplexed data and address bus. Wired OR line. | XL | sheet Signal Names, row A20 | inferred | second-hand; the ND manual fact in 'description' stays the authority |
 | termination | 180/390 ohm to +5V/GND | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | one 180 ohm pull-up and one 390 ohm pull-down at EACH end of the bus (four resistors per line, "2X" in the table); the line rests at 3.4 V (drawing on page 1); DIL resistor packs; 880630 table source CDI, used DIM |
 | idle | {"pull": "up", "resistor": "180 ohm", "to": "+5V", "down": {"resistor": "390 ohm", "to": "GND"}, "ends": 2, "effective": {"up": "90 ohm", "down": "195 ohm", "rest": "3.42 V"}} | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | From the termination fact (ND-100-BUS termination, 880630): a 180 ohm resistor to +5V and a 390 ohm resistor to GND at each end of the bus. The two ends in parallel give 90 ohm up and 195 ohm down, a divider that rests at 5 x 195/285 = 3.42 V (Thevenin 61.6 ohm), which is above the 2.4 V logical-0 limit (Appendix F): with nobody driving, the line is high, not active (lines are active low). The simulator does not use resistance: it puts a pull-up (H) on the line (owner's decision 2026-11-30, docs/BUGS.md B36). |
+| nd120Drive | CPU drives APR~ from PAL 44401B (5D): APR = /Q2 AND Q1 AND CACT (states u/v). | V120S | CPU-BOARD-3202/circuit/BIF_BCTL_BDRV_7.v line 134; PAL/PAL_44401B.v line 99 | read |  |
+| nd120Receive | Read back through 74F244 at 5C (own output AND bus line) into PAL 44304E: DBAPR, EBADR (latches the address into the 74AS648s on a DMA grant), CLKBD. Not synchronised to the clock. | V120S | CPU-BOARD-3202/circuit/ND3202D.v line 985; PAL/PAL_44304E.v lines 87-128 | read |  |
+| nd120Driver | 7407 open collector | V120D | driver list | inferred |  |
+| nd120Timing | BAPR~ low 2 ticks; address setup 2 ticks, hold 1 tick (25 ns). | V120PR | loki_bus_timing_probe.py (uncommitted) | inferred | Disagrees with the cycle note 'address held about 50 ns after' (ND-06.016.01); both kept. |
 
 ### INCONTR
 
@@ -472,6 +501,7 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | names / spreadsheetCPlugSheet | INCONTR | XL | sheet C-PLUG (ND-BUS) A21 | inferred |  |
 | descriptionSpreadsheet | Response to BCRQ indicating that a control over the bus is available. A unit which does not want to control the bus must issue OUTCONTR is response to INCONTR. INCONTR is generated as OUTCONTR by nearest unit in a less significant board position. | XL | sheet Signal Names, row A21 | inferred | second-hand; the ND manual fact in 'description' stays the authority |
 | termination | none | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read |  |
+| nd120 | The ND-120 CPU has no INIDENT/INGRANT/INCONTR/OUTCONTR pins: it is the head of every chain. | V120S | CPU-BOARD-3202/circuit/ND3202D.v lines 33-85 (port list) | read |  |
 
 ### INIDENT
 
@@ -488,6 +518,7 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | names / spreadsheetCPlugSheet | INIDENT | XL | sheet C-PLUG (ND-BUS) A22 | inferred |  |
 | descriptionSpreadsheet | Response to BlNT10-13, together with address bits 0-5 which specify BINT number. An interface which issued BINT on the specified level prior to the last leading edge of BAPR shall respond by enabling its IDENT CODE onto the BD bus. Otherwise, INIDENT is passed on to OUTIDENT which is connected to INIDENT of the next lower priority card position (further removed from controlling unit). INIDENT originates in the OUTIDENT from controlling unit. | XL | sheet Signal Names, row A22 | inferred | second-hand; the ND manual fact in 'description' stays the authority |
 | termination | none | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | 880630 table source CDI, used DI |
+| nd120 | The ND-120 CPU has no INIDENT/INGRANT/INCONTR/OUTCONTR pins: it is the head of every chain. | V120S | CPU-BOARD-3202/circuit/ND3202D.v lines 33-85 (port list) | read |  |
 
 ### INGRANT
 
@@ -504,6 +535,7 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | names / spreadsheetCPlugSheet | INGRANT (DMA) | XL | sheet C-PLUG (ND-BUS) A23 | inferred |  |
 | descriptionSpreadsheet | Response to BREQ, indicating that the bus is available for a DMA cycle. An interface which issued BREQ prior to the last leading edge of BMEM may use the bus for a single memory read or write cycle. Otherwise, INGRANT is passed onto OUTGRANT which is connected to INGRANT of the next lower priority card position (further removed from controlling unit). INGRANT originates as OUTGRANT from controlling unit. | XL | sheet Signal Names, row A23 | inferred | second-hand; the ND manual fact in 'description' stays the authority |
 | termination | none | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | 880630 table source CD, used D |
+| nd120 | The ND-120 CPU has no INIDENT/INGRANT/INCONTR/OUTCONTR pins: it is the head of every chain. | V120S | CPU-BOARD-3202/circuit/ND3202D.v lines 33-85 (port list) | read |  |
 
 ### +15V
 
@@ -583,6 +615,7 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | names / spreadsheetCPlug | POW. SENSE | XL | sheet C-BUS A29 | inferred |  |
 | names / spreadsheetCPlugSheet | Power Sense | XL | sheet C-PLUG (ND-BUS) A29 | inferred |  |
 | termination | none | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | power pin: used by the CPU and the panel (C + Panel) |
+| nd120Receive | Read into the decode gate array, but 'not used in FPGA version - powerfail removed'; POWFAIL~ tied to 1. The real behaviour is not modelled. | V120S | DECODE_DGA_POW.v lines 40, 155, 177 | read |  |
 
 ### 5V St.by
 
@@ -599,6 +632,7 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | names / spreadsheetCPlugSheet | POWER 5V (standby) | XL | sheet C-PLUG (ND-BUS) A30 | inferred |  |
 | descriptionSpreadsheet | Logic supply voltage for memory retention during power fail | XL | sheet Signal Names, row A30 | inferred | second-hand; the ND manual fact in 'description' stays the authority |
 | termination | none | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | power pin: supply; pull-up rail of the SIL packs on BREF, BDRY, BINACK, BMCL, BMEM, BMINH |
+| nd120 | Not in the Verilog (only a comment, IO_REG_41.v line 332). | V120S | searched by the nd-120 session, not found | open | The nd-120 session reports a 7407 at 7A on 5VSTBY on sheet 48 of the 3202 drawing; not checked here. |
 
 ### BD16
 
@@ -617,6 +651,8 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | descriptionSpreadsheet | Multiplexed data and address bus. | XL | sheet Signal Names, row B3 | inferred | second-hand; the ND manual fact in 'description' stays the authority |
 | termination | 220/330 ohm to +5V/GND | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | one 220 ohm pull-up and one 330 ohm pull-down at EACH end of the bus (four resistors per line, "2X" in the table); the line rests at 3.0 V (drawing on page 1); DIL resistor packs |
 | idle | {"pull": "up", "resistor": "220 ohm", "to": "+5V", "down": {"resistor": "330 ohm", "to": "GND"}, "ends": 2, "effective": {"up": "110 ohm", "down": "165 ohm", "rest": "3.0 V"}} | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | From the termination fact (ND-100-BUS termination, 880630): a 220 ohm resistor to +5V and a 330 ohm resistor to GND at each end of the bus. The two ends in parallel give 110 ohm up and 165 ohm down, a divider that rests at 5 x 165/275 = 3.0 V (Thevenin 66 ohm), which is above the 2.4 V logical-0 limit (Appendix F): with nobody driving, the line is high, not active (lines are active low). The simulator does not use resistance: it puts a pull-up (H) on the line (owner's decision 2026-11-30, docs/BUGS.md B36). |
+| nd120Transceiver | 74AS648 at 4A (BD23-16), 5A (BD15-8), 6A (BD7-0); shared DIR = WBD~, OE~ = EBD~. WBD = EADR (address phase) OR CBWRITE OR (IOD AND MIS0 AND /BINPUT50, IOX out) OR BACT (DMA read from board memory). EBD = (EBUS AND /CGNT AND /GNT) OR (EBUS AND BGNT) OR (EBUS AND BACT). In the address phase the CPU drives {PPN 23:10, CA 9:0}. The 648 logic family and supply are not in the Verilog. | V120S | CPU-BOARD-3202/circuit/BIF_DPATH_BDLBD_10.v lines 96-153; PAL/PAL_44303B.v lines 91-95; PAL/PAL_44304E.v lines 107-112; CPU-BOARD-3202/circuit/BIF_DPATH_PPNLBD_14.v lines 28-40 | read |  |
+| nd120Timing | IOX read: the CPU drives the A register on BD until BINPUT~ arrives and lets go 2 ticks after BIOXE~. BD16-23 on IOX are driven (shared enables): PPN bits in the address phase, 0 (lines high) in the data phase - worked out, not measured. | V120PR | loki_bus_timing_probe.py (uncommitted) | inferred |  |
 
 ### BD17
 
@@ -635,6 +671,8 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | descriptionSpreadsheet | Multiplexed data and address bus. | XL | sheet Signal Names, row B4 | inferred | second-hand; the ND manual fact in 'description' stays the authority |
 | termination | 220/330 ohm to +5V/GND | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | one 220 ohm pull-up and one 330 ohm pull-down at EACH end of the bus (four resistors per line, "2X" in the table); the line rests at 3.0 V (drawing on page 1); DIL resistor packs |
 | idle | {"pull": "up", "resistor": "220 ohm", "to": "+5V", "down": {"resistor": "330 ohm", "to": "GND"}, "ends": 2, "effective": {"up": "110 ohm", "down": "165 ohm", "rest": "3.0 V"}} | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | From the termination fact (ND-100-BUS termination, 880630): a 220 ohm resistor to +5V and a 330 ohm resistor to GND at each end of the bus. The two ends in parallel give 110 ohm up and 165 ohm down, a divider that rests at 5 x 165/275 = 3.0 V (Thevenin 66 ohm), which is above the 2.4 V logical-0 limit (Appendix F): with nobody driving, the line is high, not active (lines are active low). The simulator does not use resistance: it puts a pull-up (H) on the line (owner's decision 2026-11-30, docs/BUGS.md B36). |
+| nd120Transceiver | 74AS648 at 4A (BD23-16), 5A (BD15-8), 6A (BD7-0); shared DIR = WBD~, OE~ = EBD~. WBD = EADR (address phase) OR CBWRITE OR (IOD AND MIS0 AND /BINPUT50, IOX out) OR BACT (DMA read from board memory). EBD = (EBUS AND /CGNT AND /GNT) OR (EBUS AND BGNT) OR (EBUS AND BACT). In the address phase the CPU drives {PPN 23:10, CA 9:0}. The 648 logic family and supply are not in the Verilog. | V120S | CPU-BOARD-3202/circuit/BIF_DPATH_BDLBD_10.v lines 96-153; PAL/PAL_44303B.v lines 91-95; PAL/PAL_44304E.v lines 107-112; CPU-BOARD-3202/circuit/BIF_DPATH_PPNLBD_14.v lines 28-40 | read |  |
+| nd120Timing | IOX read: the CPU drives the A register on BD until BINPUT~ arrives and lets go 2 ticks after BIOXE~. BD16-23 on IOX are driven (shared enables): PPN bits in the address phase, 0 (lines high) in the data phase - worked out, not measured. | V120PR | loki_bus_timing_probe.py (uncommitted) | inferred |  |
 
 ### BD18
 
@@ -653,6 +691,8 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | descriptionSpreadsheet | Multiplexed data and address bus. | XL | sheet Signal Names, row B5 | inferred | second-hand; the ND manual fact in 'description' stays the authority |
 | termination | 220/330 ohm to +5V/GND | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | one 220 ohm pull-up and one 330 ohm pull-down at EACH end of the bus (four resistors per line, "2X" in the table); the line rests at 3.0 V (drawing on page 1); DIL resistor packs |
 | idle | {"pull": "up", "resistor": "220 ohm", "to": "+5V", "down": {"resistor": "330 ohm", "to": "GND"}, "ends": 2, "effective": {"up": "110 ohm", "down": "165 ohm", "rest": "3.0 V"}} | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | From the termination fact (ND-100-BUS termination, 880630): a 220 ohm resistor to +5V and a 330 ohm resistor to GND at each end of the bus. The two ends in parallel give 110 ohm up and 165 ohm down, a divider that rests at 5 x 165/275 = 3.0 V (Thevenin 66 ohm), which is above the 2.4 V logical-0 limit (Appendix F): with nobody driving, the line is high, not active (lines are active low). The simulator does not use resistance: it puts a pull-up (H) on the line (owner's decision 2026-11-30, docs/BUGS.md B36). |
+| nd120Transceiver | 74AS648 at 4A (BD23-16), 5A (BD15-8), 6A (BD7-0); shared DIR = WBD~, OE~ = EBD~. WBD = EADR (address phase) OR CBWRITE OR (IOD AND MIS0 AND /BINPUT50, IOX out) OR BACT (DMA read from board memory). EBD = (EBUS AND /CGNT AND /GNT) OR (EBUS AND BGNT) OR (EBUS AND BACT). In the address phase the CPU drives {PPN 23:10, CA 9:0}. The 648 logic family and supply are not in the Verilog. | V120S | CPU-BOARD-3202/circuit/BIF_DPATH_BDLBD_10.v lines 96-153; PAL/PAL_44303B.v lines 91-95; PAL/PAL_44304E.v lines 107-112; CPU-BOARD-3202/circuit/BIF_DPATH_PPNLBD_14.v lines 28-40 | read |  |
+| nd120Timing | IOX read: the CPU drives the A register on BD until BINPUT~ arrives and lets go 2 ticks after BIOXE~. BD16-23 on IOX are driven (shared enables): PPN bits in the address phase, 0 (lines high) in the data phase - worked out, not measured. | V120PR | loki_bus_timing_probe.py (uncommitted) | inferred |  |
 
 ### BD19
 
@@ -671,6 +711,8 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | descriptionSpreadsheet | Multiplexed data and address bus. | XL | sheet Signal Names, row B6 | inferred | second-hand; the ND manual fact in 'description' stays the authority |
 | termination | 220/330 ohm to +5V/GND | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | one 220 ohm pull-up and one 330 ohm pull-down at EACH end of the bus (four resistors per line, "2X" in the table); the line rests at 3.0 V (drawing on page 1); DIL resistor packs |
 | idle | {"pull": "up", "resistor": "220 ohm", "to": "+5V", "down": {"resistor": "330 ohm", "to": "GND"}, "ends": 2, "effective": {"up": "110 ohm", "down": "165 ohm", "rest": "3.0 V"}} | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | From the termination fact (ND-100-BUS termination, 880630): a 220 ohm resistor to +5V and a 330 ohm resistor to GND at each end of the bus. The two ends in parallel give 110 ohm up and 165 ohm down, a divider that rests at 5 x 165/275 = 3.0 V (Thevenin 66 ohm), which is above the 2.4 V logical-0 limit (Appendix F): with nobody driving, the line is high, not active (lines are active low). The simulator does not use resistance: it puts a pull-up (H) on the line (owner's decision 2026-11-30, docs/BUGS.md B36). |
+| nd120Transceiver | 74AS648 at 4A (BD23-16), 5A (BD15-8), 6A (BD7-0); shared DIR = WBD~, OE~ = EBD~. WBD = EADR (address phase) OR CBWRITE OR (IOD AND MIS0 AND /BINPUT50, IOX out) OR BACT (DMA read from board memory). EBD = (EBUS AND /CGNT AND /GNT) OR (EBUS AND BGNT) OR (EBUS AND BACT). In the address phase the CPU drives {PPN 23:10, CA 9:0}. The 648 logic family and supply are not in the Verilog. | V120S | CPU-BOARD-3202/circuit/BIF_DPATH_BDLBD_10.v lines 96-153; PAL/PAL_44303B.v lines 91-95; PAL/PAL_44304E.v lines 107-112; CPU-BOARD-3202/circuit/BIF_DPATH_PPNLBD_14.v lines 28-40 | read |  |
+| nd120Timing | IOX read: the CPU drives the A register on BD until BINPUT~ arrives and lets go 2 ticks after BIOXE~. BD16-23 on IOX are driven (shared enables): PPN bits in the address phase, 0 (lines high) in the data phase - worked out, not measured. | V120PR | loki_bus_timing_probe.py (uncommitted) | inferred |  |
 
 ### BD20
 
@@ -689,6 +731,8 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | descriptionSpreadsheet | Multiplexed data and address bus. | XL | sheet Signal Names, row B7 | inferred | second-hand; the ND manual fact in 'description' stays the authority |
 | termination | 220/330 ohm to +5V/GND | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | one 220 ohm pull-up and one 330 ohm pull-down at EACH end of the bus (four resistors per line, "2X" in the table); the line rests at 3.0 V (drawing on page 1); DIL resistor packs |
 | idle | {"pull": "up", "resistor": "220 ohm", "to": "+5V", "down": {"resistor": "330 ohm", "to": "GND"}, "ends": 2, "effective": {"up": "110 ohm", "down": "165 ohm", "rest": "3.0 V"}} | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | From the termination fact (ND-100-BUS termination, 880630): a 220 ohm resistor to +5V and a 330 ohm resistor to GND at each end of the bus. The two ends in parallel give 110 ohm up and 165 ohm down, a divider that rests at 5 x 165/275 = 3.0 V (Thevenin 66 ohm), which is above the 2.4 V logical-0 limit (Appendix F): with nobody driving, the line is high, not active (lines are active low). The simulator does not use resistance: it puts a pull-up (H) on the line (owner's decision 2026-11-30, docs/BUGS.md B36). |
+| nd120Transceiver | 74AS648 at 4A (BD23-16), 5A (BD15-8), 6A (BD7-0); shared DIR = WBD~, OE~ = EBD~. WBD = EADR (address phase) OR CBWRITE OR (IOD AND MIS0 AND /BINPUT50, IOX out) OR BACT (DMA read from board memory). EBD = (EBUS AND /CGNT AND /GNT) OR (EBUS AND BGNT) OR (EBUS AND BACT). In the address phase the CPU drives {PPN 23:10, CA 9:0}. The 648 logic family and supply are not in the Verilog. | V120S | CPU-BOARD-3202/circuit/BIF_DPATH_BDLBD_10.v lines 96-153; PAL/PAL_44303B.v lines 91-95; PAL/PAL_44304E.v lines 107-112; CPU-BOARD-3202/circuit/BIF_DPATH_PPNLBD_14.v lines 28-40 | read |  |
+| nd120Timing | IOX read: the CPU drives the A register on BD until BINPUT~ arrives and lets go 2 ticks after BIOXE~. BD16-23 on IOX are driven (shared enables): PPN bits in the address phase, 0 (lines high) in the data phase - worked out, not measured. | V120PR | loki_bus_timing_probe.py (uncommitted) | inferred |  |
 
 ### BD21
 
@@ -707,6 +751,8 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | descriptionSpreadsheet | Multiplexed data and address bus. | XL | sheet Signal Names, row B8 | inferred | second-hand; the ND manual fact in 'description' stays the authority |
 | termination | 220/330 ohm to +5V/GND | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | one 220 ohm pull-up and one 330 ohm pull-down at EACH end of the bus (four resistors per line, "2X" in the table); the line rests at 3.0 V (drawing on page 1); DIL resistor packs |
 | idle | {"pull": "up", "resistor": "220 ohm", "to": "+5V", "down": {"resistor": "330 ohm", "to": "GND"}, "ends": 2, "effective": {"up": "110 ohm", "down": "165 ohm", "rest": "3.0 V"}} | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | From the termination fact (ND-100-BUS termination, 880630): a 220 ohm resistor to +5V and a 330 ohm resistor to GND at each end of the bus. The two ends in parallel give 110 ohm up and 165 ohm down, a divider that rests at 5 x 165/275 = 3.0 V (Thevenin 66 ohm), which is above the 2.4 V logical-0 limit (Appendix F): with nobody driving, the line is high, not active (lines are active low). The simulator does not use resistance: it puts a pull-up (H) on the line (owner's decision 2026-11-30, docs/BUGS.md B36). |
+| nd120Transceiver | 74AS648 at 4A (BD23-16), 5A (BD15-8), 6A (BD7-0); shared DIR = WBD~, OE~ = EBD~. WBD = EADR (address phase) OR CBWRITE OR (IOD AND MIS0 AND /BINPUT50, IOX out) OR BACT (DMA read from board memory). EBD = (EBUS AND /CGNT AND /GNT) OR (EBUS AND BGNT) OR (EBUS AND BACT). In the address phase the CPU drives {PPN 23:10, CA 9:0}. The 648 logic family and supply are not in the Verilog. | V120S | CPU-BOARD-3202/circuit/BIF_DPATH_BDLBD_10.v lines 96-153; PAL/PAL_44303B.v lines 91-95; PAL/PAL_44304E.v lines 107-112; CPU-BOARD-3202/circuit/BIF_DPATH_PPNLBD_14.v lines 28-40 | read |  |
+| nd120Timing | IOX read: the CPU drives the A register on BD until BINPUT~ arrives and lets go 2 ticks after BIOXE~. BD16-23 on IOX are driven (shared enables): PPN bits in the address phase, 0 (lines high) in the data phase - worked out, not measured. | V120PR | loki_bus_timing_probe.py (uncommitted) | inferred |  |
 
 ### BD22
 
@@ -725,6 +771,8 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | descriptionSpreadsheet | Multiplexed data and address bus. | XL | sheet Signal Names, row B9 | inferred | second-hand; the ND manual fact in 'description' stays the authority |
 | termination | 220/330 ohm to +5V/GND | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | one 220 ohm pull-up and one 330 ohm pull-down at EACH end of the bus (four resistors per line, "2X" in the table); the line rests at 3.0 V (drawing on page 1); DIL resistor packs; comment "ECO-100-653" |
 | idle | {"pull": "up", "resistor": "220 ohm", "to": "+5V", "down": {"resistor": "330 ohm", "to": "GND"}, "ends": 2, "effective": {"up": "110 ohm", "down": "165 ohm", "rest": "3.0 V"}} | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | From the termination fact (ND-100-BUS termination, 880630): a 220 ohm resistor to +5V and a 330 ohm resistor to GND at each end of the bus. The two ends in parallel give 110 ohm up and 165 ohm down, a divider that rests at 5 x 165/275 = 3.0 V (Thevenin 66 ohm), which is above the 2.4 V logical-0 limit (Appendix F): with nobody driving, the line is high, not active (lines are active low). The simulator does not use resistance: it puts a pull-up (H) on the line (owner's decision 2026-11-30, docs/BUGS.md B36). |
+| nd120Transceiver | 74AS648 at 4A (BD23-16), 5A (BD15-8), 6A (BD7-0); shared DIR = WBD~, OE~ = EBD~. WBD = EADR (address phase) OR CBWRITE OR (IOD AND MIS0 AND /BINPUT50, IOX out) OR BACT (DMA read from board memory). EBD = (EBUS AND /CGNT AND /GNT) OR (EBUS AND BGNT) OR (EBUS AND BACT). In the address phase the CPU drives {PPN 23:10, CA 9:0}. The 648 logic family and supply are not in the Verilog. | V120S | CPU-BOARD-3202/circuit/BIF_DPATH_BDLBD_10.v lines 96-153; PAL/PAL_44303B.v lines 91-95; PAL/PAL_44304E.v lines 107-112; CPU-BOARD-3202/circuit/BIF_DPATH_PPNLBD_14.v lines 28-40 | read |  |
+| nd120Timing | IOX read: the CPU drives the A register on BD until BINPUT~ arrives and lets go 2 ticks after BIOXE~. BD16-23 on IOX are driven (shared enables): PPN bits in the address phase, 0 (lines high) in the data phase - worked out, not measured. | V120PR | loki_bus_timing_probe.py (uncommitted) | inferred |  |
 
 ### BD23
 
@@ -743,6 +791,8 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | descriptionSpreadsheet | Multiplexed data and address bus. | XL | sheet Signal Names, row B10 | inferred | second-hand; the ND manual fact in 'description' stays the authority |
 | termination | 220/330 ohm to +5V/GND | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | one 220 ohm pull-up and one 330 ohm pull-down at EACH end of the bus (four resistors per line, "2X" in the table); the line rests at 3.0 V (drawing on page 1); DIL resistor packs |
 | idle | {"pull": "up", "resistor": "220 ohm", "to": "+5V", "down": {"resistor": "330 ohm", "to": "GND"}, "ends": 2, "effective": {"up": "110 ohm", "down": "165 ohm", "rest": "3.0 V"}} | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | From the termination fact (ND-100-BUS termination, 880630): a 220 ohm resistor to +5V and a 330 ohm resistor to GND at each end of the bus. The two ends in parallel give 110 ohm up and 165 ohm down, a divider that rests at 5 x 165/275 = 3.0 V (Thevenin 66 ohm), which is above the 2.4 V logical-0 limit (Appendix F): with nobody driving, the line is high, not active (lines are active low). The simulator does not use resistance: it puts a pull-up (H) on the line (owner's decision 2026-11-30, docs/BUGS.md B36). |
+| nd120Transceiver | 74AS648 at 4A (BD23-16), 5A (BD15-8), 6A (BD7-0); shared DIR = WBD~, OE~ = EBD~. WBD = EADR (address phase) OR CBWRITE OR (IOD AND MIS0 AND /BINPUT50, IOX out) OR BACT (DMA read from board memory). EBD = (EBUS AND /CGNT AND /GNT) OR (EBUS AND BGNT) OR (EBUS AND BACT). In the address phase the CPU drives {PPN 23:10, CA 9:0}. The 648 logic family and supply are not in the Verilog. | V120S | CPU-BOARD-3202/circuit/BIF_DPATH_BDLBD_10.v lines 96-153; PAL/PAL_44303B.v lines 91-95; PAL/PAL_44304E.v lines 107-112; CPU-BOARD-3202/circuit/BIF_DPATH_PPNLBD_14.v lines 28-40 | read |  |
+| nd120Timing | IOX read: the CPU drives the A register on BD until BINPUT~ arrives and lets go 2 ticks after BIOXE~. BD16-23 on IOX are driven (shared enables): PPN bits in the address phase, 0 (lines high) in the data phase - worked out, not measured. | V120PR | loki_bus_timing_probe.py (uncommitted) | inferred |  |
 
 ### LOAD
 
@@ -761,6 +811,7 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | descriptionSpreadsheet | Activates the load microprogram if the CPU is in STOP mode. Wired OR line (only in CPU crate). | XL | sheet Signal Names, row B12 | inferred | second-hand; the ND manual fact in 'description' stays the authority |
 | termination | 180/390 ohm to +5V/GND | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | one 180 ohm pull-up and one 390 ohm pull-down at EACH end of the bus (four resistors per line, "2X" in the table); the line rests at 3.4 V (drawing on page 1); DIL resistor packs; 880630 table source DI, used C |
 | idle | {"pull": "up", "resistor": "180 ohm", "to": "+5V", "down": {"resistor": "390 ohm", "to": "GND"}, "ends": 2, "effective": {"up": "90 ohm", "down": "195 ohm", "rest": "3.42 V"}} | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | From the termination fact (ND-100-BUS termination, 880630): a 180 ohm resistor to +5V and a 390 ohm resistor to GND at each end of the bus. The two ends in parallel give 90 ohm up and 195 ohm down, a divider that rests at 5 x 195/285 = 3.42 V (Thevenin 61.6 ohm), which is above the 2.4 V logical-0 limit (Appendix F): with nobody driving, the line is high, not active (lines are active low). The simulator does not use resistance: it puts a pull-up (H) on the line (owner's decision 2026-11-30, docs/BUGS.md B36). |
+| nd120Receive | Not driven. RN3 pull-up. Through 33C to the decode gate array: LOAD sets latch A576 (LOD~), reset by A579 = NAND(/MCL, /CLRTI, STP). F595 latches, not synchronised to the clock. | V120S | CPU-BOARD-3202/circuit/ND3202D.v lines 34, 1114; DECODE_DGA_POW.v lines 227-262, 630 | read |  |
 
 ### RESTART
 
@@ -779,6 +830,7 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | descriptionSpreadsheet | Starts program execution in location 20 (octal) if the CPU is in STOP mode. Wired OR line (only in CPU crate). | XL | sheet Signal Names, row B13 | inferred | second-hand; the ND manual fact in 'description' stays the authority |
 | termination | 180/390 ohm to +5V/GND | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | one 180 ohm pull-up and one 390 ohm pull-down at EACH end of the bus (four resistors per line, "2X" in the table); the line rests at 3.4 V (drawing on page 1); DIL resistor packs; 880630 table source DI, used C |
 | idle | {"pull": "up", "resistor": "180 ohm", "to": "+5V", "down": {"resistor": "390 ohm", "to": "GND"}, "ends": 2, "effective": {"up": "90 ohm", "down": "195 ohm", "rest": "3.42 V"}} | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | From the termination fact (ND-100-BUS termination, 880630): a 180 ohm resistor to +5V and a 390 ohm resistor to GND at each end of the bus. The two ends in parallel give 90 ohm up and 195 ohm down, a divider that rests at 5 x 195/285 = 3.42 V (Thevenin 61.6 ohm), which is above the 2.4 V logical-0 limit (Appendix F): with nobody driving, the line is high, not active (lines are active low). The simulator does not use resistance: it puts a pull-up (H) on the line (owner's decision 2026-11-30, docs/BUGS.md B36). |
+| nd120Receive | 'pulled high on the panel side, NOT CONNECTED to any logic on this board'; RN3 pull-up. | V120S | CPU-BOARD-3202/circuit/ND3202D.v line 36 | read |  |
 
 ### RUN
 
@@ -797,6 +849,8 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | descriptionSpreadsheet | Indicates that the CPU is active executing a program, i.e., not in STOP mode. Generated by CPU (only in CPU crate). | XL | sheet Signal Names, row B14 | inferred | second-hand; the ND manual fact in 'description' stays the authority |
 | termination | 180/390 ohm to +5V/GND | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | one 180 ohm pull-up and one 390 ohm pull-down at EACH end of the bus (four resistors per line, "2X" in the table); the line rests at 3.4 V (drawing on page 1); DIL resistor packs; 880630 table source C, used I |
 | idle | {"pull": "up", "resistor": "180 ohm", "to": "+5V", "down": {"resistor": "390 ohm", "to": "GND"}, "ends": 2, "effective": {"up": "90 ohm", "down": "195 ohm", "rest": "3.42 V"}} | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | From the termination fact (ND-100-BUS termination, 880630): a 180 ohm resistor to +5V and a 390 ohm resistor to GND at each end of the bus. The two ends in parallel give 90 ohm up and 195 ohm down, a divider that rests at 5 x 195/285 = 3.42 V (Thevenin 61.6 ohm), which is above the 2.4 V logical-0 limit (Appendix F): with nobody driving, the line is high, not active (lines are active low). The simulator does not use resistance: it puts a pull-up (H) on the line (owner's decision 2026-11-30, docs/BUGS.md B36). |
+| nd120Drive | From the stop latch A571 (STP): s_run_n = STP, low while running. Not read back. | V120S | DECODE_DGA_POW.v lines 450-457; CPU-BOARD-3202/circuit/ND3202D.v line 650 | read |  |
+| nd120Driver | 7407 open collector | V120D | driver list | inferred |  |
 
 ### CONTINUE
 
@@ -815,6 +869,7 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | descriptionSpreadsheet | May be used to start a CPU that is in STOP mode. Wired OR line. (Only in CPU crate.) | XL | sheet Signal Names, row B15 | inferred | second-hand; the ND manual fact in 'description' stays the authority |
 | termination | 180/390 ohm to +5V/GND | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | one 180 ohm pull-up and one 390 ohm pull-down at EACH end of the bus (four resistors per line, "2X" in the table); the line rests at 3.4 V (drawing on page 1); DIL resistor packs; 880630 table source I, used C |
 | idle | {"pull": "up", "resistor": "180 ohm", "to": "+5V", "down": {"resistor": "390 ohm", "to": "GND"}, "ends": 2, "effective": {"up": "90 ohm", "down": "195 ohm", "rest": "3.42 V"}} | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | From the termination fact (ND-100-BUS termination, 880630): a 180 ohm resistor to +5V and a 390 ohm resistor to GND at each end of the bus. The two ends in parallel give 90 ohm up and 195 ohm down, a divider that rests at 5 x 195/285 = 3.42 V (Thevenin 61.6 ohm), which is above the 2.4 V logical-0 limit (Appendix F): with nobody driving, the line is high, not active (lines are active low). The simulator does not use resistance: it puts a pull-up (H) on the line (owner's decision 2026-11-30, docs/BUGS.md B36). |
+| nd120Receive | Not driven. RN3 pull-up. Through 33C to the decode gate array: CONTINUE sets latch A575 (CONN~), reset by A579. | V120S | CPU-BOARD-3202/circuit/ND3202D.v lines 37, 1114; DECODE_DGA_POW.v lines 261, 651 | read |  |
 
 ### STOP
 
@@ -833,6 +888,7 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | descriptionSpreadsheet | Forces the CPU to enter STOP mode after completion of the current instruction. Wired OR line (only in CPU crate). | XL | sheet Signal Names, row B16 | inferred | second-hand; the ND manual fact in 'description' stays the authority |
 | termination | 180/390 ohm to +5V/GND | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | one 180 ohm pull-up and one 390 ohm pull-down at EACH end of the bus (four resistors per line, "2X" in the table); the line rests at 3.4 V (drawing on page 1); DIL resistor packs; 880630 table source I, used C |
 | idle | {"pull": "up", "resistor": "180 ohm", "to": "+5V", "down": {"resistor": "390 ohm", "to": "GND"}, "ends": 2, "effective": {"up": "90 ohm", "down": "195 ohm", "rest": "3.42 V"}} | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | From the termination fact (ND-100-BUS termination, 880630): a 180 ohm resistor to +5V and a 390 ohm resistor to GND at each end of the bus. The two ends in parallel give 90 ohm up and 195 ohm down, a divider that rests at 5 x 195/285 = 3.42 V (Thevenin 61.6 ohm), which is above the 2.4 V logical-0 limit (Appendix F): with nobody driving, the line is high, not active (lines are active low). The simulator does not use resistance: it puts a pull-up (H) on the line (owner's decision 2026-11-30, docs/BUGS.md B36). |
+| nd120Receive | Not driven, no pull-up. Through 33C to gate A580 and the stop latch A571. | V120S | CPU-BOARD-3202/circuit/ND3202D.v lines 38, 1114; DECODE_DGA_POW.v lines 227, 450-458 | read |  |
 
 ### BLANK
 
@@ -850,6 +906,7 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | descriptionSpreadsheet | Output Blanking signal for process interface. Wired OR signal generated by monitoring device. | XL | sheet Signal Names, row B17 | inferred | second-hand; the ND manual fact in 'description' stays the authority |
 | termination | 180/390 ohm to +5V/GND | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | one 180 ohm pull-up and one 390 ohm pull-down at EACH end of the bus (four resistors per line, "2X" in the table); the line rests at 3.4 V (drawing on page 1); DIL resistor packs; 880630 table source I, used I |
 | idle | {"pull": "up", "resistor": "180 ohm", "to": "+5V", "down": {"resistor": "390 ohm", "to": "GND"}, "ends": 2, "effective": {"up": "90 ohm", "down": "195 ohm", "rest": "3.42 V"}} | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | From the termination fact (ND-100-BUS termination, 880630): a 180 ohm resistor to +5V and a 390 ohm resistor to GND at each end of the bus. The two ends in parallel give 90 ohm up and 195 ohm down, a divider that rests at 5 x 195/285 = 3.42 V (Thevenin 61.6 ohm), which is above the 2.4 V logical-0 limit (Appendix F): with nobody driving, the line is high, not active (lines are active low). The simulator does not use resistance: it puts a pull-up (H) on the line (owner's decision 2026-11-30, docs/BUGS.md B36). |
+| nd120 | Not found in the ND-120 Verilog. | V120S | searched by the nd-120 session, not found | open |  |
 
 ### BPERR
 
@@ -868,6 +925,7 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | descriptionSpreadsheet | Bus Parity error. Fatal or correctable error from memory, according to the ECC register. | XL | sheet Signal Names, row B18 | inferred | second-hand; the ND manual fact in 'description' stays the authority |
 | termination | 180/390 ohm to +5V/GND | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | one 180 ohm pull-up and one 390 ohm pull-down at EACH end of the bus (four resistors per line, "2X" in the table); the line rests at 3.4 V (drawing on page 1); DIL resistor packs; the 880630 table names this pin BPARERR; 880630 table source M, used C |
 | idle | {"pull": "up", "resistor": "180 ohm", "to": "+5V", "down": {"resistor": "390 ohm", "to": "GND"}, "ends": 2, "effective": {"up": "90 ohm", "down": "195 ohm", "rest": "3.42 V"}} | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | From the termination fact (ND-100-BUS termination, 880630): a 180 ohm resistor to +5V and a 390 ohm resistor to GND at each end of the bus. The two ends in parallel give 90 ohm up and 195 ohm down, a divider that rests at 5 x 195/285 = 3.42 V (Thevenin 61.6 ohm), which is above the 2.4 V logical-0 limit (Appendix F): with nobody driving, the line is high, not active (lines are active low). The simulator does not use resistance: it puts a pull-up (H) on the line (owner's decision 2026-11-30, docs/BUGS.md B36). |
+| nd120Receive | Not driven. Receiving is switched off in the Verilog: s_ibperr_n = 1 ('DISABLE BUS PARITY ERROR'). The path would be 3D/4D -&gt; BPERR50 -&gt; PAL 45001B PARERR = BDRY50 AND /BDRY75 AND BPERR50 AND /MR -&gt; interrupt request bit 11 (that bit not checked here). | V120S | CPU-BOARD-3202/circuit/ND3202D.v line 978; PAL/PAL_45001B.v line 92 | read |  |
 
 ### BINACK
 
@@ -886,6 +944,7 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | descriptionSpreadsheet | Bus Input Acknowledge signals that an interface requesting an input operation may enable data. Generated by controlling unit. | XL | sheet Signal Names, row B19 | inferred | second-hand; the ND manual fact in 'description' stays the authority |
 | termination | 180/390 ohm to +5V standby/GND | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | one 180 ohm pull-up and one 390 ohm pull-down at EACH end of the bus (four resistors per line, "2X" in the table); the line rests at 3.4 V (drawing on page 1); SIL resistor packs; 880630 table source C, used DI |
 | idle | {"pull": "up", "resistor": "180 ohm", "to": "+5V standby", "down": {"resistor": "390 ohm", "to": "GND"}, "ends": 2, "effective": {"up": "90 ohm", "down": "195 ohm", "rest": "3.42 V"}} | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | From the termination fact (ND-100-BUS termination, 880630): a 180 ohm resistor to +5V standby and a 390 ohm resistor to GND at each end of the bus. The two ends in parallel give 90 ohm up and 195 ohm down, a divider that rests at 5 x 195/285 = 3.42 V (Thevenin 61.6 ohm), which is above the 2.4 V logical-0 limit (Appendix F): with nobody driving, the line is high, not active (lines are active low). The simulator does not use resistance: it puts a pull-up (H) on the line (owner's decision 2026-11-30, docs/BUGS.md B36). |
+| nd120Timing | BINACK~ 2 ticks (51 ns) after BINPUT75 in the probe; the 75 ns is the design delay to BINPUT75. | V120PR | loki_bus_timing_probe.py (uncommitted) | inferred | Recorded beside the existing 'BINACK 75 ns after BINPUT' (source V120P); not overwritten. |
 
 ### BMCL
 
@@ -904,6 +963,8 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | descriptionSpreadsheet | Bus Master Clear for logic initialization at power up and when Master Clear button is pushed. Wired OR line. | XL | sheet Signal Names, row B20 | inferred | second-hand; the ND manual fact in 'description' stays the authority |
 | termination | 180/390 ohm to +5V standby/GND | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | one 180 ohm pull-up and one 390 ohm pull-down at EACH end of the bus (four resistors per line, "2X" in the table); the line rests at 3.4 V (drawing on page 1); SIL resistor packs; 880630 table source CDI, used CDMI |
 | idle | {"pull": "up", "resistor": "180 ohm", "to": "+5V standby", "down": {"resistor": "390 ohm", "to": "GND"}, "ends": 2, "effective": {"up": "90 ohm", "down": "195 ohm", "rest": "3.42 V"}} | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | From the termination fact (ND-100-BUS termination, 880630): a 180 ohm resistor to +5V standby and a 390 ohm resistor to GND at each end of the bus. The two ends in parallel give 90 ohm up and 195 ohm down, a divider that rests at 5 x 195/285 = 3.42 V (Thevenin 61.6 ohm), which is above the 2.4 V logical-0 limit (Appendix F): with nobody driving, the line is high, not active (lines are active low). The simulator does not use resistance: it puts a pull-up (H) on the line (owner's decision 2026-11-30, docs/BUGS.md B36). |
+| nd120Drive | MCL = NOT(EMCL~ AND CLEAR~); EMCL~ is IOC bit 5 (that bit not checked here). Not read back. | V120S | DECODE-GateArray/DGA/circuit/DECODE_DGA_POW.v line 253; CPU-BOARD-3202/circuit/ND3202D.v line 790 | read |  |
+| nd120Driver | 7406 open collector (the Verilog has a plain output) | V120D | driver list | inferred |  |
 
 ### BERROR
 
@@ -939,6 +1000,7 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | descriptionSpreadsheet | Bus Control Request from source wanting full control over bus (for future extensions). Wired OR line | XL | sheet Signal Names, row B22 | inferred | second-hand; the ND manual fact in 'description' stays the authority |
 | termination | 180/390 ohm to +5V/GND | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | one 180 ohm pull-up and one 390 ohm pull-down at EACH end of the bus (four resistors per line, "2X" in the table); the line rests at 3.4 V (drawing on page 1); DIL resistor packs; comment "Not Used" |
 | idle | {"pull": "up", "resistor": "180 ohm", "to": "+5V", "down": {"resistor": "390 ohm", "to": "GND"}, "ends": 2, "effective": {"up": "90 ohm", "down": "195 ohm", "rest": "3.42 V"}} | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | From the termination fact (ND-100-BUS termination, 880630): a 180 ohm resistor to +5V and a 390 ohm resistor to GND at each end of the bus. The two ends in parallel give 90 ohm up and 195 ohm down, a divider that rests at 5 x 195/285 = 3.42 V (Thevenin 61.6 ohm), which is above the 2.4 V logical-0 limit (Appendix F): with nobody driving, the line is high, not active (lines are active low). The simulator does not use resistance: it puts a pull-up (H) on the line (owner's decision 2026-11-30, docs/BUGS.md B36). |
+| nd120 | Not found in the ND-120 Verilog. | V120S | searched by the nd-120 session, not found | open |  |
 
 ### BMINH
 
@@ -957,6 +1019,7 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | descriptionSpreadsheet | Bus Memory Inhibit used to inhibit memory accesses during power down and power up sequence in systems which have battery backup for memory only. Generated by controlling unit. | XL | sheet Signal Names, row B23 | inferred | second-hand; the ND manual fact in 'description' stays the authority |
 | termination | 180/390 ohm to +5V standby/GND | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | one 180 ohm pull-up and one 390 ohm pull-down at EACH end of the bus (four resistors per line, "2X" in the table); the line rests at 3.4 V (drawing on page 1); SIL resistor packs; 880630 table source C, used DM |
 | idle | {"pull": "up", "resistor": "180 ohm", "to": "+5V standby", "down": {"resistor": "390 ohm", "to": "GND"}, "ends": 2, "effective": {"up": "90 ohm", "down": "195 ohm", "rest": "3.42 V"}} | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | From the termination fact (ND-100-BUS termination, 880630): a 180 ohm resistor to +5V standby and a 390 ohm resistor to GND at each end of the bus. The two ends in parallel give 90 ohm up and 195 ohm down, a divider that rests at 5 x 195/285 = 3.42 V (Thevenin 61.6 ohm), which is above the 2.4 V logical-0 limit (Appendix F): with nobody driving, the line is high, not active (lines are active low). The simulator does not use resistance: it puts a pull-up (H) on the line (owner's decision 2026-11-30, docs/BUGS.md B36). |
+| nd120Drive | Not in the ND-120 Verilog. | V120S | searched by the nd-120 session, not found | open | Verilog/docs/nd-bus-termination.md (DOC) lists BMINH~ as driven by a 7406/7407 open collector (sheet 4 of the drawing, not checked here). |
 
 ### BD0
 
@@ -975,6 +1038,8 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | descriptionSpreadsheet | Multiplexed data and address bus. | XL | sheet Signal Names, row C3 | inferred | second-hand; the ND manual fact in 'description' stays the authority |
 | termination | 220/330 ohm to +5V/GND | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | one 220 ohm pull-up and one 330 ohm pull-down at EACH end of the bus (four resistors per line, "2X" in the table); the line rests at 3.0 V (drawing on page 1); DIL resistor packs |
 | idle | {"pull": "up", "resistor": "220 ohm", "to": "+5V", "down": {"resistor": "330 ohm", "to": "GND"}, "ends": 2, "effective": {"up": "110 ohm", "down": "165 ohm", "rest": "3.0 V"}} | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | From the termination fact (ND-100-BUS termination, 880630): a 220 ohm resistor to +5V and a 330 ohm resistor to GND at each end of the bus. The two ends in parallel give 110 ohm up and 165 ohm down, a divider that rests at 5 x 165/275 = 3.0 V (Thevenin 66 ohm), which is above the 2.4 V logical-0 limit (Appendix F): with nobody driving, the line is high, not active (lines are active low). The simulator does not use resistance: it puts a pull-up (H) on the line (owner's decision 2026-11-30, docs/BUGS.md B36). |
+| nd120Transceiver | 74AS648 at 4A (BD23-16), 5A (BD15-8), 6A (BD7-0); shared DIR = WBD~, OE~ = EBD~. WBD = EADR (address phase) OR CBWRITE OR (IOD AND MIS0 AND /BINPUT50, IOX out) OR BACT (DMA read from board memory). EBD = (EBUS AND /CGNT AND /GNT) OR (EBUS AND BGNT) OR (EBUS AND BACT). In the address phase the CPU drives {PPN 23:10, CA 9:0}. The 648 logic family and supply are not in the Verilog. | V120S | CPU-BOARD-3202/circuit/BIF_DPATH_BDLBD_10.v lines 96-153; PAL/PAL_44303B.v lines 91-95; PAL/PAL_44304E.v lines 107-112; CPU-BOARD-3202/circuit/BIF_DPATH_PPNLBD_14.v lines 28-40 | read |  |
+| nd120Timing | IOX read: the CPU drives the A register on BD until BINPUT~ arrives and lets go 2 ticks after BIOXE~. BD16-23 on IOX are driven (shared enables): PPN bits in the address phase, 0 (lines high) in the data phase - worked out, not measured. | V120PR | loki_bus_timing_probe.py (uncommitted) | inferred |  |
 
 ### BD2
 
@@ -993,6 +1058,8 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | descriptionSpreadsheet | Multiplexed data and address bus. | XL | sheet Signal Names, row C4 | inferred | second-hand; the ND manual fact in 'description' stays the authority |
 | termination | 220/330 ohm to +5V/GND | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | one 220 ohm pull-up and one 330 ohm pull-down at EACH end of the bus (four resistors per line, "2X" in the table); the line rests at 3.0 V (drawing on page 1); DIL resistor packs |
 | idle | {"pull": "up", "resistor": "220 ohm", "to": "+5V", "down": {"resistor": "330 ohm", "to": "GND"}, "ends": 2, "effective": {"up": "110 ohm", "down": "165 ohm", "rest": "3.0 V"}} | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | From the termination fact (ND-100-BUS termination, 880630): a 220 ohm resistor to +5V and a 330 ohm resistor to GND at each end of the bus. The two ends in parallel give 110 ohm up and 165 ohm down, a divider that rests at 5 x 165/275 = 3.0 V (Thevenin 66 ohm), which is above the 2.4 V logical-0 limit (Appendix F): with nobody driving, the line is high, not active (lines are active low). The simulator does not use resistance: it puts a pull-up (H) on the line (owner's decision 2026-11-30, docs/BUGS.md B36). |
+| nd120Transceiver | 74AS648 at 4A (BD23-16), 5A (BD15-8), 6A (BD7-0); shared DIR = WBD~, OE~ = EBD~. WBD = EADR (address phase) OR CBWRITE OR (IOD AND MIS0 AND /BINPUT50, IOX out) OR BACT (DMA read from board memory). EBD = (EBUS AND /CGNT AND /GNT) OR (EBUS AND BGNT) OR (EBUS AND BACT). In the address phase the CPU drives {PPN 23:10, CA 9:0}. The 648 logic family and supply are not in the Verilog. | V120S | CPU-BOARD-3202/circuit/BIF_DPATH_BDLBD_10.v lines 96-153; PAL/PAL_44303B.v lines 91-95; PAL/PAL_44304E.v lines 107-112; CPU-BOARD-3202/circuit/BIF_DPATH_PPNLBD_14.v lines 28-40 | read |  |
+| nd120Timing | IOX read: the CPU drives the A register on BD until BINPUT~ arrives and lets go 2 ticks after BIOXE~. BD16-23 on IOX are driven (shared enables): PPN bits in the address phase, 0 (lines high) in the data phase - worked out, not measured. | V120PR | loki_bus_timing_probe.py (uncommitted) | inferred |  |
 
 ### BD4
 
@@ -1011,6 +1078,8 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | descriptionSpreadsheet | Multiplexed data and address bus. | XL | sheet Signal Names, row C5 | inferred | second-hand; the ND manual fact in 'description' stays the authority |
 | termination | 220/330 ohm to +5V/GND | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | one 220 ohm pull-up and one 330 ohm pull-down at EACH end of the bus (four resistors per line, "2X" in the table); the line rests at 3.0 V (drawing on page 1); DIL resistor packs |
 | idle | {"pull": "up", "resistor": "220 ohm", "to": "+5V", "down": {"resistor": "330 ohm", "to": "GND"}, "ends": 2, "effective": {"up": "110 ohm", "down": "165 ohm", "rest": "3.0 V"}} | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | From the termination fact (ND-100-BUS termination, 880630): a 220 ohm resistor to +5V and a 330 ohm resistor to GND at each end of the bus. The two ends in parallel give 110 ohm up and 165 ohm down, a divider that rests at 5 x 165/275 = 3.0 V (Thevenin 66 ohm), which is above the 2.4 V logical-0 limit (Appendix F): with nobody driving, the line is high, not active (lines are active low). The simulator does not use resistance: it puts a pull-up (H) on the line (owner's decision 2026-11-30, docs/BUGS.md B36). |
+| nd120Transceiver | 74AS648 at 4A (BD23-16), 5A (BD15-8), 6A (BD7-0); shared DIR = WBD~, OE~ = EBD~. WBD = EADR (address phase) OR CBWRITE OR (IOD AND MIS0 AND /BINPUT50, IOX out) OR BACT (DMA read from board memory). EBD = (EBUS AND /CGNT AND /GNT) OR (EBUS AND BGNT) OR (EBUS AND BACT). In the address phase the CPU drives {PPN 23:10, CA 9:0}. The 648 logic family and supply are not in the Verilog. | V120S | CPU-BOARD-3202/circuit/BIF_DPATH_BDLBD_10.v lines 96-153; PAL/PAL_44303B.v lines 91-95; PAL/PAL_44304E.v lines 107-112; CPU-BOARD-3202/circuit/BIF_DPATH_PPNLBD_14.v lines 28-40 | read |  |
+| nd120Timing | IOX read: the CPU drives the A register on BD until BINPUT~ arrives and lets go 2 ticks after BIOXE~. BD16-23 on IOX are driven (shared enables): PPN bits in the address phase, 0 (lines high) in the data phase - worked out, not measured. | V120PR | loki_bus_timing_probe.py (uncommitted) | inferred |  |
 
 ### BD6
 
@@ -1029,6 +1098,8 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | descriptionSpreadsheet | Multiplexed data and address bus. | XL | sheet Signal Names, row C6 | inferred | second-hand; the ND manual fact in 'description' stays the authority |
 | termination | 220/330 ohm to +5V/GND | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | one 220 ohm pull-up and one 330 ohm pull-down at EACH end of the bus (four resistors per line, "2X" in the table); the line rests at 3.0 V (drawing on page 1); DIL resistor packs |
 | idle | {"pull": "up", "resistor": "220 ohm", "to": "+5V", "down": {"resistor": "330 ohm", "to": "GND"}, "ends": 2, "effective": {"up": "110 ohm", "down": "165 ohm", "rest": "3.0 V"}} | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | From the termination fact (ND-100-BUS termination, 880630): a 220 ohm resistor to +5V and a 330 ohm resistor to GND at each end of the bus. The two ends in parallel give 110 ohm up and 165 ohm down, a divider that rests at 5 x 165/275 = 3.0 V (Thevenin 66 ohm), which is above the 2.4 V logical-0 limit (Appendix F): with nobody driving, the line is high, not active (lines are active low). The simulator does not use resistance: it puts a pull-up (H) on the line (owner's decision 2026-11-30, docs/BUGS.md B36). |
+| nd120Transceiver | 74AS648 at 4A (BD23-16), 5A (BD15-8), 6A (BD7-0); shared DIR = WBD~, OE~ = EBD~. WBD = EADR (address phase) OR CBWRITE OR (IOD AND MIS0 AND /BINPUT50, IOX out) OR BACT (DMA read from board memory). EBD = (EBUS AND /CGNT AND /GNT) OR (EBUS AND BGNT) OR (EBUS AND BACT). In the address phase the CPU drives {PPN 23:10, CA 9:0}. The 648 logic family and supply are not in the Verilog. | V120S | CPU-BOARD-3202/circuit/BIF_DPATH_BDLBD_10.v lines 96-153; PAL/PAL_44303B.v lines 91-95; PAL/PAL_44304E.v lines 107-112; CPU-BOARD-3202/circuit/BIF_DPATH_PPNLBD_14.v lines 28-40 | read |  |
+| nd120Timing | IOX read: the CPU drives the A register on BD until BINPUT~ arrives and lets go 2 ticks after BIOXE~. BD16-23 on IOX are driven (shared enables): PPN bits in the address phase, 0 (lines high) in the data phase - worked out, not measured. | V120PR | loki_bus_timing_probe.py (uncommitted) | inferred |  |
 
 ### BD8
 
@@ -1047,6 +1118,8 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | descriptionSpreadsheet | Multiplexed data and address bus. | XL | sheet Signal Names, row C7 | inferred | second-hand; the ND manual fact in 'description' stays the authority |
 | termination | 220/330 ohm to +5V/GND | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | one 220 ohm pull-up and one 330 ohm pull-down at EACH end of the bus (four resistors per line, "2X" in the table); the line rests at 3.0 V (drawing on page 1); DIL resistor packs |
 | idle | {"pull": "up", "resistor": "220 ohm", "to": "+5V", "down": {"resistor": "330 ohm", "to": "GND"}, "ends": 2, "effective": {"up": "110 ohm", "down": "165 ohm", "rest": "3.0 V"}} | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | From the termination fact (ND-100-BUS termination, 880630): a 220 ohm resistor to +5V and a 330 ohm resistor to GND at each end of the bus. The two ends in parallel give 110 ohm up and 165 ohm down, a divider that rests at 5 x 165/275 = 3.0 V (Thevenin 66 ohm), which is above the 2.4 V logical-0 limit (Appendix F): with nobody driving, the line is high, not active (lines are active low). The simulator does not use resistance: it puts a pull-up (H) on the line (owner's decision 2026-11-30, docs/BUGS.md B36). |
+| nd120Transceiver | 74AS648 at 4A (BD23-16), 5A (BD15-8), 6A (BD7-0); shared DIR = WBD~, OE~ = EBD~. WBD = EADR (address phase) OR CBWRITE OR (IOD AND MIS0 AND /BINPUT50, IOX out) OR BACT (DMA read from board memory). EBD = (EBUS AND /CGNT AND /GNT) OR (EBUS AND BGNT) OR (EBUS AND BACT). In the address phase the CPU drives {PPN 23:10, CA 9:0}. The 648 logic family and supply are not in the Verilog. | V120S | CPU-BOARD-3202/circuit/BIF_DPATH_BDLBD_10.v lines 96-153; PAL/PAL_44303B.v lines 91-95; PAL/PAL_44304E.v lines 107-112; CPU-BOARD-3202/circuit/BIF_DPATH_PPNLBD_14.v lines 28-40 | read |  |
+| nd120Timing | IOX read: the CPU drives the A register on BD until BINPUT~ arrives and lets go 2 ticks after BIOXE~. BD16-23 on IOX are driven (shared enables): PPN bits in the address phase, 0 (lines high) in the data phase - worked out, not measured. | V120PR | loki_bus_timing_probe.py (uncommitted) | inferred |  |
 
 ### BD10
 
@@ -1065,6 +1138,8 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | descriptionSpreadsheet | Multiplexed data and address bus. | XL | sheet Signal Names, row C8 | inferred | second-hand; the ND manual fact in 'description' stays the authority |
 | termination | 220/330 ohm to +5V/GND | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | one 220 ohm pull-up and one 330 ohm pull-down at EACH end of the bus (four resistors per line, "2X" in the table); the line rests at 3.0 V (drawing on page 1); DIL resistor packs |
 | idle | {"pull": "up", "resistor": "220 ohm", "to": "+5V", "down": {"resistor": "330 ohm", "to": "GND"}, "ends": 2, "effective": {"up": "110 ohm", "down": "165 ohm", "rest": "3.0 V"}} | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | From the termination fact (ND-100-BUS termination, 880630): a 220 ohm resistor to +5V and a 330 ohm resistor to GND at each end of the bus. The two ends in parallel give 110 ohm up and 165 ohm down, a divider that rests at 5 x 165/275 = 3.0 V (Thevenin 66 ohm), which is above the 2.4 V logical-0 limit (Appendix F): with nobody driving, the line is high, not active (lines are active low). The simulator does not use resistance: it puts a pull-up (H) on the line (owner's decision 2026-11-30, docs/BUGS.md B36). |
+| nd120Transceiver | 74AS648 at 4A (BD23-16), 5A (BD15-8), 6A (BD7-0); shared DIR = WBD~, OE~ = EBD~. WBD = EADR (address phase) OR CBWRITE OR (IOD AND MIS0 AND /BINPUT50, IOX out) OR BACT (DMA read from board memory). EBD = (EBUS AND /CGNT AND /GNT) OR (EBUS AND BGNT) OR (EBUS AND BACT). In the address phase the CPU drives {PPN 23:10, CA 9:0}. The 648 logic family and supply are not in the Verilog. | V120S | CPU-BOARD-3202/circuit/BIF_DPATH_BDLBD_10.v lines 96-153; PAL/PAL_44303B.v lines 91-95; PAL/PAL_44304E.v lines 107-112; CPU-BOARD-3202/circuit/BIF_DPATH_PPNLBD_14.v lines 28-40 | read |  |
+| nd120Timing | IOX read: the CPU drives the A register on BD until BINPUT~ arrives and lets go 2 ticks after BIOXE~. BD16-23 on IOX are driven (shared enables): PPN bits in the address phase, 0 (lines high) in the data phase - worked out, not measured. | V120PR | loki_bus_timing_probe.py (uncommitted) | inferred |  |
 
 ### BD12
 
@@ -1083,6 +1158,8 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | descriptionSpreadsheet | Multiplexed data and address bus. | XL | sheet Signal Names, row C9 | inferred | second-hand; the ND manual fact in 'description' stays the authority |
 | termination | 220/330 ohm to +5V/GND | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | one 220 ohm pull-up and one 330 ohm pull-down at EACH end of the bus (four resistors per line, "2X" in the table); the line rests at 3.0 V (drawing on page 1); DIL resistor packs |
 | idle | {"pull": "up", "resistor": "220 ohm", "to": "+5V", "down": {"resistor": "330 ohm", "to": "GND"}, "ends": 2, "effective": {"up": "110 ohm", "down": "165 ohm", "rest": "3.0 V"}} | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | From the termination fact (ND-100-BUS termination, 880630): a 220 ohm resistor to +5V and a 330 ohm resistor to GND at each end of the bus. The two ends in parallel give 110 ohm up and 165 ohm down, a divider that rests at 5 x 165/275 = 3.0 V (Thevenin 66 ohm), which is above the 2.4 V logical-0 limit (Appendix F): with nobody driving, the line is high, not active (lines are active low). The simulator does not use resistance: it puts a pull-up (H) on the line (owner's decision 2026-11-30, docs/BUGS.md B36). |
+| nd120Transceiver | 74AS648 at 4A (BD23-16), 5A (BD15-8), 6A (BD7-0); shared DIR = WBD~, OE~ = EBD~. WBD = EADR (address phase) OR CBWRITE OR (IOD AND MIS0 AND /BINPUT50, IOX out) OR BACT (DMA read from board memory). EBD = (EBUS AND /CGNT AND /GNT) OR (EBUS AND BGNT) OR (EBUS AND BACT). In the address phase the CPU drives {PPN 23:10, CA 9:0}. The 648 logic family and supply are not in the Verilog. | V120S | CPU-BOARD-3202/circuit/BIF_DPATH_BDLBD_10.v lines 96-153; PAL/PAL_44303B.v lines 91-95; PAL/PAL_44304E.v lines 107-112; CPU-BOARD-3202/circuit/BIF_DPATH_PPNLBD_14.v lines 28-40 | read |  |
+| nd120Timing | IOX read: the CPU drives the A register on BD until BINPUT~ arrives and lets go 2 ticks after BIOXE~. BD16-23 on IOX are driven (shared enables): PPN bits in the address phase, 0 (lines high) in the data phase - worked out, not measured. | V120PR | loki_bus_timing_probe.py (uncommitted) | inferred |  |
 
 ### BD14
 
@@ -1101,6 +1178,8 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | descriptionSpreadsheet | Multiplexed data and address bus. | XL | sheet Signal Names, row C10 | inferred | second-hand; the ND manual fact in 'description' stays the authority |
 | termination | 220/330 ohm to +5V/GND | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | one 220 ohm pull-up and one 330 ohm pull-down at EACH end of the bus (four resistors per line, "2X" in the table); the line rests at 3.0 V (drawing on page 1); DIL resistor packs |
 | idle | {"pull": "up", "resistor": "220 ohm", "to": "+5V", "down": {"resistor": "330 ohm", "to": "GND"}, "ends": 2, "effective": {"up": "110 ohm", "down": "165 ohm", "rest": "3.0 V"}} | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | From the termination fact (ND-100-BUS termination, 880630): a 220 ohm resistor to +5V and a 330 ohm resistor to GND at each end of the bus. The two ends in parallel give 110 ohm up and 165 ohm down, a divider that rests at 5 x 165/275 = 3.0 V (Thevenin 66 ohm), which is above the 2.4 V logical-0 limit (Appendix F): with nobody driving, the line is high, not active (lines are active low). The simulator does not use resistance: it puts a pull-up (H) on the line (owner's decision 2026-11-30, docs/BUGS.md B36). |
+| nd120Transceiver | 74AS648 at 4A (BD23-16), 5A (BD15-8), 6A (BD7-0); shared DIR = WBD~, OE~ = EBD~. WBD = EADR (address phase) OR CBWRITE OR (IOD AND MIS0 AND /BINPUT50, IOX out) OR BACT (DMA read from board memory). EBD = (EBUS AND /CGNT AND /GNT) OR (EBUS AND BGNT) OR (EBUS AND BACT). In the address phase the CPU drives {PPN 23:10, CA 9:0}. The 648 logic family and supply are not in the Verilog. | V120S | CPU-BOARD-3202/circuit/BIF_DPATH_BDLBD_10.v lines 96-153; PAL/PAL_44303B.v lines 91-95; PAL/PAL_44304E.v lines 107-112; CPU-BOARD-3202/circuit/BIF_DPATH_PPNLBD_14.v lines 28-40 | read |  |
+| nd120Timing | IOX read: the CPU drives the A register on BD until BINPUT~ arrives and lets go 2 ticks after BIOXE~. BD16-23 on IOX are driven (shared enables): PPN bits in the address phase, 0 (lines high) in the data phase - worked out, not measured. | V120PR | loki_bus_timing_probe.py (uncommitted) | inferred |  |
 
 ### BREQ
 
@@ -1119,6 +1198,8 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | descriptionSpreadsheet | Request for a DMA cycle. Wired OR line | XL | sheet Signal Names, row C12 | inferred | second-hand; the ND manual fact in 'description' stays the authority |
 | termination | 180/390 ohm to +5V/GND | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | one 180 ohm pull-up and one 390 ohm pull-down at EACH end of the bus (four resistors per line, "2X" in the table); the line rests at 3.4 V (drawing on page 1); DIL resistor packs; 880630 table source D, used C |
 | idle | {"pull": "up", "resistor": "180 ohm", "to": "+5V", "down": {"resistor": "390 ohm", "to": "GND"}, "ends": 2, "effective": {"up": "90 ohm", "down": "195 ohm", "rest": "3.42 V"}} | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | From the termination fact (ND-100-BUS termination, 880630): a 180 ohm resistor to +5V and a 390 ohm resistor to GND at each end of the bus. The two ends in parallel give 90 ohm up and 195 ohm down, a divider that rests at 5 x 195/285 = 3.42 V (Thevenin 61.6 ohm), which is above the 2.4 V logical-0 limit (Appendix F): with nobody driving, the line is high, not active (lines are active low). The simulator does not use resistance: it puts a pull-up (H) on the line (owner's decision 2026-11-30, docs/BUGS.md B36). |
+| nd120Drive | Not driven by the CPU. | V120S | CPU-BOARD-3202/circuit/ND3202D.v line 35 | read |  |
+| nd120Receive | Read through 74244 at 33C, two register stages (3D, 4D) to BREQ50, into the GNT terms of the bus arbiter PAL 44801A; a raw copy feeds the BMEM~ gate. | V120S | CPU-BOARD-3202/circuit/ND3202D.v line 1114; PAL/PAL_44801A.v lines 109-112 | read |  |
 
 ### PA0
 
@@ -1135,6 +1216,7 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | names / spreadsheetCPlugSheet | PA 0 | XL | sheet C-PLUG (ND-BUS) C13 | inferred |  |
 | descriptionSpreadsheet | Card position code and defines device numbers of analogue and digital process interfaces. | XL | sheet Signal Names, row C13 | inferred | second-hand; the ND manual fact in 'description' stays the authority |
 | termination | none | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | 880630 table source (blank), used M |
+| nd120 | Nothing in the ND-120 Verilog reads the crate position. | V120S | searched by the nd-120 session, not found | open |  |
 
 ### PA2
 
@@ -1151,6 +1233,7 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | names / spreadsheetCPlugSheet | PA 2 | XL | sheet C-PLUG (ND-BUS) C14 | inferred |  |
 | descriptionSpreadsheet | Card position code and defines device numbers of analogue and digital process interfaces. | XL | sheet Signal Names, row C14 | inferred | second-hand; the ND manual fact in 'description' stays the authority |
 | termination | none | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | 880630 table source (blank), used M |
+| nd120 | Nothing in the ND-120 Verilog reads the crate position. | V120S | searched by the nd-120 session, not found | open |  |
 
 ### BINT11
 
@@ -1169,6 +1252,7 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | descriptionSpreadsheet | Interrupt lines. BINT10 has lowest priority. Wired OR lines. | XL | sheet Signal Names, row C15 | inferred | second-hand; the ND manual fact in 'description' stays the authority |
 | termination | 180/390 ohm to +5V/GND | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | one 180 ohm pull-up and one 390 ohm pull-down at EACH end of the bus (four resistors per line, "2X" in the table); the line rests at 3.4 V (drawing on page 1); DIL resistor packs; 880630 table source DI, used C |
 | idle | {"pull": "up", "resistor": "180 ohm", "to": "+5V", "down": {"resistor": "390 ohm", "to": "GND"}, "ends": 2, "effective": {"up": "90 ohm", "down": "195 ohm", "rest": "3.42 V"}} | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | From the termination fact (ND-100-BUS termination, 880630): a 180 ohm resistor to +5V and a 390 ohm resistor to GND at each end of the bus. The two ends in parallel give 90 ohm up and 195 ohm down, a divider that rests at 5 x 195/285 = 3.42 V (Thevenin 61.6 ohm), which is above the 2.4 V logical-0 limit (Appendix F): with nobody driving, the line is high, not active (lines are active low). The simulator does not use resistance: it puts a pull-up (H) on the line (owner's decision 2026-11-30, docs/BUGS.md B36). |
+| nd120Receive | Not driven onto the plug. RN3 pull-up. Read through 33C, not synchronised, into CGA_INTR_IRSRC as request bit 1. | V120S | CPU-BOARD-3202/circuit/ND3202D.v lines 40-44, 561-565, 982, 1117 | read | The request bit number is from the nd-120 session; the line into CGA_INTR_IRSRC was not followed here. |
 
 ### BINT13
 
@@ -1187,6 +1271,7 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | descriptionSpreadsheet | Interrupt lines. BINT10 has lowest priority. Wired OR lines. | XL | sheet Signal Names, row C16 | inferred | second-hand; the ND manual fact in 'description' stays the authority |
 | termination | 180/390 ohm to +5V/GND | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | one 180 ohm pull-up and one 390 ohm pull-down at EACH end of the bus (four resistors per line, "2X" in the table); the line rests at 3.4 V (drawing on page 1); DIL resistor packs; 880630 table source DI, used C |
 | idle | {"pull": "up", "resistor": "180 ohm", "to": "+5V", "down": {"resistor": "390 ohm", "to": "GND"}, "ends": 2, "effective": {"up": "90 ohm", "down": "195 ohm", "rest": "3.42 V"}} | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | From the termination fact (ND-100-BUS termination, 880630): a 180 ohm resistor to +5V and a 390 ohm resistor to GND at each end of the bus. The two ends in parallel give 90 ohm up and 195 ohm down, a divider that rests at 5 x 195/285 = 3.42 V (Thevenin 61.6 ohm), which is above the 2.4 V logical-0 limit (Appendix F): with nobody driving, the line is high, not active (lines are active low). The simulator does not use resistance: it puts a pull-up (H) on the line (owner's decision 2026-11-30, docs/BUGS.md B36). |
+| nd120Receive | Not driven onto the plug. RN3 pull-up. Read through 33C, not synchronised, into CGA_INTR_IRSRC as request bit 3. On-board I/O is ANDed into the internal copy. | V120S | CPU-BOARD-3202/circuit/ND3202D.v lines 40-44, 561-565, 982, 1117 | read | The request bit number is from the nd-120 session; the line into CGA_INTR_IRSRC was not followed here. |
 
 ### BINT15
 
@@ -1205,6 +1290,7 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | descriptionSpreadsheet | Interrupt lines. BINT10 has lowest priority. Wired OR lines. | XL | sheet Signal Names, row C17 | inferred | second-hand; the ND manual fact in 'description' stays the authority |
 | termination | 180/390 ohm to +5V/GND | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | one 180 ohm pull-up and one 390 ohm pull-down at EACH end of the bus (four resistors per line, "2X" in the table); the line rests at 3.4 V (drawing on page 1); DIL resistor packs; 880630 table source I, used C |
 | idle | {"pull": "up", "resistor": "180 ohm", "to": "+5V", "down": {"resistor": "390 ohm", "to": "GND"}, "ends": 2, "effective": {"up": "90 ohm", "down": "195 ohm", "rest": "3.42 V"}} | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | From the termination fact (ND-100-BUS termination, 880630): a 180 ohm resistor to +5V and a 390 ohm resistor to GND at each end of the bus. The two ends in parallel give 90 ohm up and 195 ohm down, a divider that rests at 5 x 195/285 = 3.42 V (Thevenin 61.6 ohm), which is above the 2.4 V logical-0 limit (Appendix F): with nobody driving, the line is high, not active (lines are active low). The simulator does not use resistance: it puts a pull-up (H) on the line (owner's decision 2026-11-30, docs/BUGS.md B36). |
+| nd120Receive | Not driven onto the plug. RN3 pull-up. Read through 33C, not synchronised, into CGA_INTR_IRSRC as request bit 15. | V120S | CPU-BOARD-3202/circuit/ND3202D.v lines 40-44, 561-565, 982, 1117 | read | The request bit number is from the nd-120 session; the line into CGA_INTR_IRSRC was not followed here. |
 
 ### BDAP
 
@@ -1223,6 +1309,10 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | descriptionSpreadsheet | Bus Data Present signals that data is present during DMA or memory cycles. | XL | sheet Signal Names, row C18 | inferred | second-hand; the ND manual fact in 'description' stays the authority |
 | termination | 180/390 ohm to +5V/GND | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | one 180 ohm pull-up and one 390 ohm pull-down at EACH end of the bus (four resistors per line, "2X" in the table); the line rests at 3.4 V (drawing on page 1); DIL resistor packs; 880630 table source CDI, used DIM |
 | idle | {"pull": "up", "resistor": "180 ohm", "to": "+5V", "down": {"resistor": "390 ohm", "to": "GND"}, "ends": 2, "effective": {"up": "90 ohm", "down": "195 ohm", "rest": "3.42 V"}} | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | From the termination fact (ND-100-BUS termination, 880630): a 180 ohm resistor to +5V and a 390 ohm resistor to GND at each end of the bus. The two ends in parallel give 90 ohm up and 195 ohm down, a divider that rests at 5 x 195/285 = 3.42 V (Thevenin 61.6 ohm), which is above the 2.4 V logical-0 limit (Appendix F): with nobody driving, the line is high, not active (lines are active low). The simulator does not use resistance: it puts a pull-up (H) on the line (owner's decision 2026-11-30, docs/BUGS.md B36). |
+| nd120Drive | BDAP~ = NAND(DAP, BDRY50~). DAP is set in PAL 44401B state s by CACT AND CACT25. | V120S | CPU-BOARD-3202/circuit/BIF_BCTL_BDRV_7.v lines 217-223 (GATES_7); PAL/PAL_44401B.v lines 125-133 | read |  |
+| nd120Receive | Read back through 5C as BDAP50 into PAL 44304E (BACT, CLKBD) and the BDRY terms of the memory PAL 44310D. | V120S | PAL/PAL_44310D.v lines 79-88 | read |  |
+| nd120Driver | 7438 open collector | V120D | driver list | inferred |  |
+| nd120Timing | Goes high again 2 ticks after BDRY~ at the end of an IOX. | V120PR | loki_bus_timing_probe.py (uncommitted) | inferred |  |
 
 ### BIOXE
 
@@ -1241,6 +1331,9 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | descriptionSpreadsheet | Input/Output Enable. A strobe to enable data transfer to or from an I/O interface. Generated by controlling unit. | XL | sheet Signal Names, row C19 | inferred | second-hand; the ND manual fact in 'description' stays the authority |
 | termination | 180/390 ohm to +5V/GND | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | one 180 ohm pull-up and one 390 ohm pull-down at EACH end of the bus (four resistors per line, "2X" in the table); the line rests at 3.4 V (drawing on page 1); DIL resistor packs; 880630 table source C, used DI |
 | idle | {"pull": "up", "resistor": "180 ohm", "to": "+5V", "down": {"resistor": "390 ohm", "to": "GND"}, "ends": 2, "effective": {"up": "90 ohm", "down": "195 ohm", "rest": "3.42 V"}} | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | From the termination fact (ND-100-BUS termination, 880630): a 180 ohm resistor to +5V and a 390 ohm resistor to GND at each end of the bus. The two ends in parallel give 90 ohm up and 195 ohm down, a divider that rests at 5 x 195/285 = 3.42 V (Thevenin 61.6 ohm), which is above the 2.4 V logical-0 limit (Appendix F): with nobody driving, the line is high, not active (lines are active low). The simulator does not use resistance: it puts a pull-up (H) on the line (owner's decision 2026-11-30, docs/BUGS.md B36). |
+| nd120Drive | 74F241 at 3A, output 1Y2 = NOT MIS0 while EIOD~ is low; 3-state, no pull-up on the board. EIOD = IORQ AND state s AND CACT AND CACT25 AND /BDRY50 AND CC2. | V120S | CPU-BOARD-3202/circuit/BIF_BCTL_BDRV_7.v lines 254-270; PAL/PAL_44401B.v line 139 | read |  |
+| nd120Receive | Read as BIOXE_n_IN by PAL 44310D: BDRY hold and the ECCR IOX decode. | V120S | CPU-BOARD-3202/circuit/ND3202D.v lines 81, 774; PAL/PAL_44310D.v lines 82-112 | read |  |
+| nd120Timing | Data on BD 2 ticks before BIOXE~ falls; BIOXE~ goes high 2 ticks after BDRY~. | V120PR | loki_bus_timing_probe.py (uncommitted) | inferred |  |
 
 ### BMEM
 
@@ -1259,6 +1352,8 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | descriptionSpreadsheet | Bus Memory Cycle signals that a bus cycle accesses memory. Generated by controlling unit. | XL | sheet Signal Names, row C20 | inferred | second-hand; the ND manual fact in 'description' stays the authority |
 | termination | 180/390 ohm to +5V standby/GND | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | one 180 ohm pull-up and one 390 ohm pull-down at EACH end of the bus (four resistors per line, "2X" in the table); the line rests at 3.4 V (drawing on page 1); SIL resistor packs; 880630 table source C, used DM |
 | idle | {"pull": "up", "resistor": "180 ohm", "to": "+5V standby", "down": {"resistor": "390 ohm", "to": "GND"}, "ends": 2, "effective": {"up": "90 ohm", "down": "195 ohm", "rest": "3.42 V"}} | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | From the termination fact (ND-100-BUS termination, 880630): a 180 ohm resistor to +5V standby and a 390 ohm resistor to GND at each end of the bus. The two ends in parallel give 90 ohm up and 195 ohm down, a divider that rests at 5 x 195/285 = 3.42 V (Thevenin 61.6 ohm), which is above the 2.4 V logical-0 limit (Appendix F): with nobody driving, the line is high, not active (lines are active low). The simulator does not use resistance: it puts a pull-up (H) on the line (owner's decision 2026-11-30, docs/BUGS.md B36). |
+| nd120Drive | BMEM~ = NAND(IBDRY~, MEM OR (IBREQ AND /IOD)). MEM is arbiter output Q3: refresh, CPU memory and DMA cycles, forced on in master reset. Also low while a DMA request waits outside an IOD cycle (the Verilog comment says this 'freezes' the DMA request status, citing ND-06.016.01 p.140 - that page not checked here). Ends on the raw BDRY~. No bus receiver on the CPU. | V120S | CPU-BOARD-3202/circuit/BIF_BCTL_BDRV_7.v line 55, lines 193-231 (GATES_4, 5, 8); PAL/PAL_44801A.v lines 130-137 | read |  |
+| nd120Driver | 7438 open collector | V120D | driver list | inferred |  |
 
 ### OUTCONTR
 
@@ -1275,6 +1370,7 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | names / spreadsheetCPlugSheet | OUTCONTR | XL | sheet C-PLUG (ND-BUS) C21 | inferred |  |
 | descriptionSpreadsheet | See INCONTR | XL | sheet Signal Names, row C21 | inferred | second-hand; the ND manual fact in 'description' stays the authority |
 | termination | none | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read |  |
+| nd120 | The ND-120 CPU has no INIDENT/INGRANT/INCONTR/OUTCONTR pins: it is the head of every chain. | V120S | CPU-BOARD-3202/circuit/ND3202D.v lines 33-85 (port list) | read |  |
 
 ### OUTIDENT
 
@@ -1292,6 +1388,8 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | names / spreadsheetCPlugSheet | OUTIDENT | XL | sheet C-PLUG (ND-BUS) C22 | inferred |  |
 | descriptionSpreadsheet | See INIDENT | XL | sheet Signal Names, row C22 | inferred | second-hand; the ND manual fact in 'description' stays the authority |
 | termination | none | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | 880630 table source CDI, used DI |
+| nd120Drive | 74F241 at 3A, output 1Y1 = MIS0 while EIOD~ is low, else the RN3 pin 10 pull-up. MIS0 = 0 -&gt; IDENT (OUTIDENT~ low, BIOXE~ high); MIS0 = 1 -&gt; IOX. MIS0 comes from the 74LS374 at 21A. Same window as BIOXE~. | V120S | CPU-BOARD-3202/circuit/BIF_BCTL_BDRV_7.v lines 254-262; ND3202D.v lines 722-740 | read |  |
+| nd120IdentNumber | Where the IDENT number travels on BD: not found in the ND-120 Verilog. | V120S | searched by the nd-120 session, not found | open |  |
 
 ### OUTGRANT
 
@@ -1309,6 +1407,8 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | names / spreadsheetCPlugSheet | OUTGRANT (DMA) | XL | sheet C-PLUG (ND-BUS) C23 | inferred |  |
 | descriptionSpreadsheet | See INGRANT | XL | sheet Signal Names, row C23 | inferred | second-hand; the ND manual fact in 'description' stays the authority |
 | termination | none | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | 880630 table source CD, used D |
+| nd120Drive | OUTGRANT~ = NAND(GNT50, NOT(BDRY25 OR BDRY50) OR SEM), gate 2B pin 8; chip type not in the Verilog. Low on a DMA grant, let go at the first BDRY unless a semaphore holds it. | V120S | CPU-BOARD-3202/circuit/BIF_BCTL_BDRV_7.v lines 169-191, 233-239 (GATES_1, 3, 9) | read |  |
+| nd120Order | Order against BAPR~/BMEM~ not measured; from the logic BMEM~ is already low (request waiting) before the grant. | V120S | searched by the nd-120 session, not found | open |  |
 
 ## Sources
 
@@ -1326,6 +1426,8 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | V120S | nd-120 repository, working copy of 2026-11-30 (uncommitted changes on top of commit 4b6d27fe; line numbers are from that working copy and will move when nd-120 commits), Verilog: CPU-BOARD-3202/circuit/BIF_BCTL_BDRV_7.v and BIF_BCTL_SYNC_8.v, DECODE-GateArray/DGA/circuit/DECODE_DGA_COMM.v, PAL/PAL_44801A.v, PAL/PAL_44803A.v | A re-creation of the ND-120 CPU board, its decode gate array and its PALs, not an ND document. Used for the SEMRQ semaphore facts; read from the source text, not measured or simulated. |
 | NDT | ND-100 / General Product Information, ND-100-BUS termination, dated 880630, 2 pages | An ND document: text, a drawing of one terminated line, and a table of every C plug pin with source, used-by (C CPU, D DMA, I I/O, M memory, P power), ohms to GND, ohms to +5V standby, ohms to +5V, volts and a comment. Every value is marked "2X" (one at each end of the bus). A handwritten "BL;" mark on page 1 is not understood. Its source/used codes include D (DMA), which the 1980 table does not use; they are recorded in each signal's termination note and in disagreementsTermination, not merged into direction. |
 | S3202 | ND-120 CPU board 3202D schematic, ID no. 350002DD, print 3202D, 'ND120 CPU,MMU,M', Delilah top level, dated 5/10/87 (nd-120 repository, DesignDocuments/CPU-BOARD-3202/3202-REV-D-OCT-87-600DPI.pdf) | An ND document. Sheet 4 of 50 is the C PLUG: every C pin with its signal name as drawn on the CPU board. |
+| V120PR | nd-120 repository: Verilator simulation of the ND-120 CPU (FF mode, 1 tick = 25.43 ns), script Verilog/sim/examples/loki_bus_timing_probe.py, run by the nd-120 session 2026-11-30 | PROBE: a simulation of a re-creation, not a measurement of real hardware. The script is uncommitted in nd-120 and no log was kept; not re-run here. |
+| V120D | nd-120 repository, Verilog/docs/nd-bus-termination.md | DOC: driver chip types (7406/7407/7438) read by the nd-120 session from the 3202D drawing; they are not in the Verilog itself. |
 
 ??? abstract "The catalogue file, nd-bus-nd100.json"
 
@@ -1419,6 +1521,16 @@ Each fact with the document it came from, the page, and how sure it is (read, in
           "id": "S3202",
           "document": "ND-120 CPU board 3202D schematic, ID no. 350002DD, print 3202D, 'ND120 CPU,MMU,M', Delilah top level, dated 5/10/87 (nd-120 repository, DesignDocuments/CPU-BOARD-3202/3202-REV-D-OCT-87-600DPI.pdf)",
           "note": "An ND document. Sheet 4 of 50 is the C PLUG: every C pin with its signal name as drawn on the CPU board."
+        },
+        {
+          "id": "V120PR",
+          "document": "nd-120 repository: Verilator simulation of the ND-120 CPU (FF mode, 1 tick = 25.43 ns), script Verilog/sim/examples/loki_bus_timing_probe.py, run by the nd-120 session 2026-11-30",
+          "note": "PROBE: a simulation of a re-creation, not a measurement of real hardware. The script is uncommitted in nd-120 and no log was kept; not re-run here."
+        },
+        {
+          "id": "V120D",
+          "document": "nd-120 repository, Verilog/docs/nd-bus-termination.md",
+          "note": "DOC: driver chip types (7406/7407/7438) read by the nd-120 session from the 3202D drawing; they are not in the Verilog itself."
         }
       ],
       "cycles": [
@@ -1908,6 +2020,18 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
             "confidence": "read",
             "note": "From the termination fact (ND-100-BUS termination, 880630): a 220 ohm resistor to +5V and a 330 ohm resistor to GND at each end of the bus. The two ends in parallel give 110 ohm up and 165 ohm down, a divider that rests at 5 x 165/275 = 3.0 V (Thevenin 66 ohm), which is above the 2.4 V logical-0 limit (Appendix F): with nobody driving, the line is high, not active (lines are active low). The simulator does not use resistance: it puts a pull-up (H) on the line (owner's decision 2026-11-30, docs/BUGS.md B36)."
+          },
+          "nd120Transceiver": {
+            "value": "74AS648 at 4A (BD23-16), 5A (BD15-8), 6A (BD7-0); shared DIR = WBD~, OE~ = EBD~. WBD = EADR (address phase) OR CBWRITE OR (IOD AND MIS0 AND /BINPUT50, IOX out) OR BACT (DMA read from board memory). EBD = (EBUS AND /CGNT AND /GNT) OR (EBUS AND BGNT) OR (EBUS AND BACT). In the address phase the CPU drives {PPN 23:10, CA 9:0}. The 648 logic family and supply are not in the Verilog.",
+            "source": "V120S",
+            "page": "CPU-BOARD-3202/circuit/BIF_DPATH_BDLBD_10.v lines 96-153; PAL/PAL_44303B.v lines 91-95; PAL/PAL_44304E.v lines 107-112; CPU-BOARD-3202/circuit/BIF_DPATH_PPNLBD_14.v lines 28-40",
+            "confidence": "read"
+          },
+          "nd120Timing": {
+            "value": "IOX read: the CPU drives the A register on BD until BINPUT~ arrives and lets go 2 ticks after BIOXE~. BD16-23 on IOX are driven (shared enables): PPN bits in the address phase, 0 (lines high) in the data phase - worked out, not measured.",
+            "source": "V120PR",
+            "page": "loki_bus_timing_probe.py (uncommitted)",
+            "confidence": "inferred"
           }
         },
         {
@@ -2020,6 +2144,18 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
             "confidence": "read",
             "note": "From the termination fact (ND-100-BUS termination, 880630): a 220 ohm resistor to +5V and a 330 ohm resistor to GND at each end of the bus. The two ends in parallel give 110 ohm up and 165 ohm down, a divider that rests at 5 x 165/275 = 3.0 V (Thevenin 66 ohm), which is above the 2.4 V logical-0 limit (Appendix F): with nobody driving, the line is high, not active (lines are active low). The simulator does not use resistance: it puts a pull-up (H) on the line (owner's decision 2026-11-30, docs/BUGS.md B36)."
+          },
+          "nd120Transceiver": {
+            "value": "74AS648 at 4A (BD23-16), 5A (BD15-8), 6A (BD7-0); shared DIR = WBD~, OE~ = EBD~. WBD = EADR (address phase) OR CBWRITE OR (IOD AND MIS0 AND /BINPUT50, IOX out) OR BACT (DMA read from board memory). EBD = (EBUS AND /CGNT AND /GNT) OR (EBUS AND BGNT) OR (EBUS AND BACT). In the address phase the CPU drives {PPN 23:10, CA 9:0}. The 648 logic family and supply are not in the Verilog.",
+            "source": "V120S",
+            "page": "CPU-BOARD-3202/circuit/BIF_DPATH_BDLBD_10.v lines 96-153; PAL/PAL_44303B.v lines 91-95; PAL/PAL_44304E.v lines 107-112; CPU-BOARD-3202/circuit/BIF_DPATH_PPNLBD_14.v lines 28-40",
+            "confidence": "read"
+          },
+          "nd120Timing": {
+            "value": "IOX read: the CPU drives the A register on BD until BINPUT~ arrives and lets go 2 ticks after BIOXE~. BD16-23 on IOX are driven (shared enables): PPN bits in the address phase, 0 (lines high) in the data phase - worked out, not measured.",
+            "source": "V120PR",
+            "page": "loki_bus_timing_probe.py (uncommitted)",
+            "confidence": "inferred"
           }
         },
         {
@@ -2132,6 +2268,18 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
             "confidence": "read",
             "note": "From the termination fact (ND-100-BUS termination, 880630): a 220 ohm resistor to +5V and a 330 ohm resistor to GND at each end of the bus. The two ends in parallel give 110 ohm up and 165 ohm down, a divider that rests at 5 x 165/275 = 3.0 V (Thevenin 66 ohm), which is above the 2.4 V logical-0 limit (Appendix F): with nobody driving, the line is high, not active (lines are active low). The simulator does not use resistance: it puts a pull-up (H) on the line (owner's decision 2026-11-30, docs/BUGS.md B36)."
+          },
+          "nd120Transceiver": {
+            "value": "74AS648 at 4A (BD23-16), 5A (BD15-8), 6A (BD7-0); shared DIR = WBD~, OE~ = EBD~. WBD = EADR (address phase) OR CBWRITE OR (IOD AND MIS0 AND /BINPUT50, IOX out) OR BACT (DMA read from board memory). EBD = (EBUS AND /CGNT AND /GNT) OR (EBUS AND BGNT) OR (EBUS AND BACT). In the address phase the CPU drives {PPN 23:10, CA 9:0}. The 648 logic family and supply are not in the Verilog.",
+            "source": "V120S",
+            "page": "CPU-BOARD-3202/circuit/BIF_DPATH_BDLBD_10.v lines 96-153; PAL/PAL_44303B.v lines 91-95; PAL/PAL_44304E.v lines 107-112; CPU-BOARD-3202/circuit/BIF_DPATH_PPNLBD_14.v lines 28-40",
+            "confidence": "read"
+          },
+          "nd120Timing": {
+            "value": "IOX read: the CPU drives the A register on BD until BINPUT~ arrives and lets go 2 ticks after BIOXE~. BD16-23 on IOX are driven (shared enables): PPN bits in the address phase, 0 (lines high) in the data phase - worked out, not measured.",
+            "source": "V120PR",
+            "page": "loki_bus_timing_probe.py (uncommitted)",
+            "confidence": "inferred"
           }
         },
         {
@@ -2244,6 +2392,18 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
             "confidence": "read",
             "note": "From the termination fact (ND-100-BUS termination, 880630): a 220 ohm resistor to +5V and a 330 ohm resistor to GND at each end of the bus. The two ends in parallel give 110 ohm up and 165 ohm down, a divider that rests at 5 x 165/275 = 3.0 V (Thevenin 66 ohm), which is above the 2.4 V logical-0 limit (Appendix F): with nobody driving, the line is high, not active (lines are active low). The simulator does not use resistance: it puts a pull-up (H) on the line (owner's decision 2026-11-30, docs/BUGS.md B36)."
+          },
+          "nd120Transceiver": {
+            "value": "74AS648 at 4A (BD23-16), 5A (BD15-8), 6A (BD7-0); shared DIR = WBD~, OE~ = EBD~. WBD = EADR (address phase) OR CBWRITE OR (IOD AND MIS0 AND /BINPUT50, IOX out) OR BACT (DMA read from board memory). EBD = (EBUS AND /CGNT AND /GNT) OR (EBUS AND BGNT) OR (EBUS AND BACT). In the address phase the CPU drives {PPN 23:10, CA 9:0}. The 648 logic family and supply are not in the Verilog.",
+            "source": "V120S",
+            "page": "CPU-BOARD-3202/circuit/BIF_DPATH_BDLBD_10.v lines 96-153; PAL/PAL_44303B.v lines 91-95; PAL/PAL_44304E.v lines 107-112; CPU-BOARD-3202/circuit/BIF_DPATH_PPNLBD_14.v lines 28-40",
+            "confidence": "read"
+          },
+          "nd120Timing": {
+            "value": "IOX read: the CPU drives the A register on BD until BINPUT~ arrives and lets go 2 ticks after BIOXE~. BD16-23 on IOX are driven (shared enables): PPN bits in the address phase, 0 (lines high) in the data phase - worked out, not measured.",
+            "source": "V120PR",
+            "page": "loki_bus_timing_probe.py (uncommitted)",
+            "confidence": "inferred"
           }
         },
         {
@@ -2356,6 +2516,18 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
             "confidence": "read",
             "note": "From the termination fact (ND-100-BUS termination, 880630): a 220 ohm resistor to +5V and a 330 ohm resistor to GND at each end of the bus. The two ends in parallel give 110 ohm up and 165 ohm down, a divider that rests at 5 x 165/275 = 3.0 V (Thevenin 66 ohm), which is above the 2.4 V logical-0 limit (Appendix F): with nobody driving, the line is high, not active (lines are active low). The simulator does not use resistance: it puts a pull-up (H) on the line (owner's decision 2026-11-30, docs/BUGS.md B36)."
+          },
+          "nd120Transceiver": {
+            "value": "74AS648 at 4A (BD23-16), 5A (BD15-8), 6A (BD7-0); shared DIR = WBD~, OE~ = EBD~. WBD = EADR (address phase) OR CBWRITE OR (IOD AND MIS0 AND /BINPUT50, IOX out) OR BACT (DMA read from board memory). EBD = (EBUS AND /CGNT AND /GNT) OR (EBUS AND BGNT) OR (EBUS AND BACT). In the address phase the CPU drives {PPN 23:10, CA 9:0}. The 648 logic family and supply are not in the Verilog.",
+            "source": "V120S",
+            "page": "CPU-BOARD-3202/circuit/BIF_DPATH_BDLBD_10.v lines 96-153; PAL/PAL_44303B.v lines 91-95; PAL/PAL_44304E.v lines 107-112; CPU-BOARD-3202/circuit/BIF_DPATH_PPNLBD_14.v lines 28-40",
+            "confidence": "read"
+          },
+          "nd120Timing": {
+            "value": "IOX read: the CPU drives the A register on BD until BINPUT~ arrives and lets go 2 ticks after BIOXE~. BD16-23 on IOX are driven (shared enables): PPN bits in the address phase, 0 (lines high) in the data phase - worked out, not measured.",
+            "source": "V120PR",
+            "page": "loki_bus_timing_probe.py (uncommitted)",
+            "confidence": "inferred"
           }
         },
         {
@@ -2468,6 +2640,18 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
             "confidence": "read",
             "note": "From the termination fact (ND-100-BUS termination, 880630): a 220 ohm resistor to +5V and a 330 ohm resistor to GND at each end of the bus. The two ends in parallel give 110 ohm up and 165 ohm down, a divider that rests at 5 x 165/275 = 3.0 V (Thevenin 66 ohm), which is above the 2.4 V logical-0 limit (Appendix F): with nobody driving, the line is high, not active (lines are active low). The simulator does not use resistance: it puts a pull-up (H) on the line (owner's decision 2026-11-30, docs/BUGS.md B36)."
+          },
+          "nd120Transceiver": {
+            "value": "74AS648 at 4A (BD23-16), 5A (BD15-8), 6A (BD7-0); shared DIR = WBD~, OE~ = EBD~. WBD = EADR (address phase) OR CBWRITE OR (IOD AND MIS0 AND /BINPUT50, IOX out) OR BACT (DMA read from board memory). EBD = (EBUS AND /CGNT AND /GNT) OR (EBUS AND BGNT) OR (EBUS AND BACT). In the address phase the CPU drives {PPN 23:10, CA 9:0}. The 648 logic family and supply are not in the Verilog.",
+            "source": "V120S",
+            "page": "CPU-BOARD-3202/circuit/BIF_DPATH_BDLBD_10.v lines 96-153; PAL/PAL_44303B.v lines 91-95; PAL/PAL_44304E.v lines 107-112; CPU-BOARD-3202/circuit/BIF_DPATH_PPNLBD_14.v lines 28-40",
+            "confidence": "read"
+          },
+          "nd120Timing": {
+            "value": "IOX read: the CPU drives the A register on BD until BINPUT~ arrives and lets go 2 ticks after BIOXE~. BD16-23 on IOX are driven (shared enables): PPN bits in the address phase, 0 (lines high) in the data phase - worked out, not measured.",
+            "source": "V120PR",
+            "page": "loki_bus_timing_probe.py (uncommitted)",
+            "confidence": "inferred"
           }
         },
         {
@@ -2580,6 +2764,18 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
             "confidence": "read",
             "note": "From the termination fact (ND-100-BUS termination, 880630): a 220 ohm resistor to +5V and a 330 ohm resistor to GND at each end of the bus. The two ends in parallel give 110 ohm up and 165 ohm down, a divider that rests at 5 x 165/275 = 3.0 V (Thevenin 66 ohm), which is above the 2.4 V logical-0 limit (Appendix F): with nobody driving, the line is high, not active (lines are active low). The simulator does not use resistance: it puts a pull-up (H) on the line (owner's decision 2026-11-30, docs/BUGS.md B36)."
+          },
+          "nd120Transceiver": {
+            "value": "74AS648 at 4A (BD23-16), 5A (BD15-8), 6A (BD7-0); shared DIR = WBD~, OE~ = EBD~. WBD = EADR (address phase) OR CBWRITE OR (IOD AND MIS0 AND /BINPUT50, IOX out) OR BACT (DMA read from board memory). EBD = (EBUS AND /CGNT AND /GNT) OR (EBUS AND BGNT) OR (EBUS AND BACT). In the address phase the CPU drives {PPN 23:10, CA 9:0}. The 648 logic family and supply are not in the Verilog.",
+            "source": "V120S",
+            "page": "CPU-BOARD-3202/circuit/BIF_DPATH_BDLBD_10.v lines 96-153; PAL/PAL_44303B.v lines 91-95; PAL/PAL_44304E.v lines 107-112; CPU-BOARD-3202/circuit/BIF_DPATH_PPNLBD_14.v lines 28-40",
+            "confidence": "read"
+          },
+          "nd120Timing": {
+            "value": "IOX read: the CPU drives the A register on BD until BINPUT~ arrives and lets go 2 ticks after BIOXE~. BD16-23 on IOX are driven (shared enables): PPN bits in the address phase, 0 (lines high) in the data phase - worked out, not measured.",
+            "source": "V120PR",
+            "page": "loki_bus_timing_probe.py (uncommitted)",
+            "confidence": "inferred"
           }
         },
         {
@@ -2692,6 +2888,18 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
             "confidence": "read",
             "note": "From the termination fact (ND-100-BUS termination, 880630): a 220 ohm resistor to +5V and a 330 ohm resistor to GND at each end of the bus. The two ends in parallel give 110 ohm up and 165 ohm down, a divider that rests at 5 x 165/275 = 3.0 V (Thevenin 66 ohm), which is above the 2.4 V logical-0 limit (Appendix F): with nobody driving, the line is high, not active (lines are active low). The simulator does not use resistance: it puts a pull-up (H) on the line (owner's decision 2026-11-30, docs/BUGS.md B36)."
+          },
+          "nd120Transceiver": {
+            "value": "74AS648 at 4A (BD23-16), 5A (BD15-8), 6A (BD7-0); shared DIR = WBD~, OE~ = EBD~. WBD = EADR (address phase) OR CBWRITE OR (IOD AND MIS0 AND /BINPUT50, IOX out) OR BACT (DMA read from board memory). EBD = (EBUS AND /CGNT AND /GNT) OR (EBUS AND BGNT) OR (EBUS AND BACT). In the address phase the CPU drives {PPN 23:10, CA 9:0}. The 648 logic family and supply are not in the Verilog.",
+            "source": "V120S",
+            "page": "CPU-BOARD-3202/circuit/BIF_DPATH_BDLBD_10.v lines 96-153; PAL/PAL_44303B.v lines 91-95; PAL/PAL_44304E.v lines 107-112; CPU-BOARD-3202/circuit/BIF_DPATH_PPNLBD_14.v lines 28-40",
+            "confidence": "read"
+          },
+          "nd120Timing": {
+            "value": "IOX read: the CPU drives the A register on BD until BINPUT~ arrives and lets go 2 ticks after BIOXE~. BD16-23 on IOX are driven (shared enables): PPN bits in the address phase, 0 (lines high) in the data phase - worked out, not measured.",
+            "source": "V120PR",
+            "page": "loki_bus_timing_probe.py (uncommitted)",
+            "confidence": "inferred"
           }
         },
         {
@@ -2796,6 +3004,18 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
             "confidence": "read",
             "note": "From the termination fact (ND-100-BUS termination, 880630): a 180 ohm resistor to +5V standby and a 390 ohm resistor to GND at each end of the bus. The two ends in parallel give 90 ohm up and 195 ohm down, a divider that rests at 5 x 195/285 = 3.42 V (Thevenin 61.6 ohm), which is above the 2.4 V logical-0 limit (Appendix F): with nobody driving, the line is high, not active (lines are active low). The simulator does not use resistance: it puts a pull-up (H) on the line (owner's decision 2026-11-30, docs/BUGS.md B36)."
+          },
+          "nd120Drive": {
+            "value": "Arbiter output Q4 REF~. Set by REFRQ50 AND /CACT AND /GNT AND /SEM AND /BDRY25, held until BDRY25; always granted in master reset, so low during reset. Highest priority. Not read back.",
+            "source": "V120S",
+            "page": "CPU-BOARD-3202/circuit/BIF_BCTL_BDRV_7.v line 146; PAL/PAL_44801A.v lines 104-106",
+            "confidence": "read"
+          },
+          "nd120Driver": {
+            "value": "7407 open collector",
+            "source": "V120D",
+            "page": "driver list",
+            "confidence": "inferred"
           }
         },
         {
@@ -2881,6 +3101,12 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
             "confidence": "read",
             "note": "880630 table source (blank), used M"
+          },
+          "nd120": {
+            "value": "Nothing in the ND-120 Verilog reads the crate position.",
+            "source": "V120S",
+            "page": "searched by the nd-120 session, not found",
+            "confidence": "open"
           }
         },
         {
@@ -2966,6 +3192,12 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
             "confidence": "read",
             "note": "880630 table source (blank), used M"
+          },
+          "nd120": {
+            "value": "Nothing in the ND-120 Verilog reads the crate position.",
+            "source": "V120S",
+            "page": "searched by the nd-120 session, not found",
+            "confidence": "open"
           }
         },
         {
@@ -3079,6 +3311,13 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
             "confidence": "read",
             "note": "From the termination fact (ND-100-BUS termination, 880630): a 180 ohm resistor to +5V and a 390 ohm resistor to GND at each end of the bus. The two ends in parallel give 90 ohm up and 195 ohm down, a divider that rests at 5 x 195/285 = 3.42 V (Thevenin 61.6 ohm), which is above the 2.4 V logical-0 limit (Appendix F): with nobody driving, the line is high, not active (lines are active low). The simulator does not use resistance: it puts a pull-up (H) on the line (owner's decision 2026-11-30, docs/BUGS.md B36)."
+          },
+          "nd120Receive": {
+            "value": "Not driven onto the plug. RN3 pull-up. Read through 5C, not synchronised, into CGA_INTR_IRSRC as request bit 0. On-board I/O is ANDed into the internal copy.",
+            "source": "V120S",
+            "page": "CPU-BOARD-3202/circuit/ND3202D.v lines 40-44, 561-565, 982, 1117",
+            "confidence": "read",
+            "note": "The request bit number is from the nd-120 session; the line into CGA_INTR_IRSRC was not followed here."
           }
         },
         {
@@ -3192,6 +3431,13 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
             "confidence": "read",
             "note": "From the termination fact (ND-100-BUS termination, 880630): a 180 ohm resistor to +5V and a 390 ohm resistor to GND at each end of the bus. The two ends in parallel give 90 ohm up and 195 ohm down, a divider that rests at 5 x 195/285 = 3.42 V (Thevenin 61.6 ohm), which is above the 2.4 V logical-0 limit (Appendix F): with nobody driving, the line is high, not active (lines are active low). The simulator does not use resistance: it puts a pull-up (H) on the line (owner's decision 2026-11-30, docs/BUGS.md B36)."
+          },
+          "nd120Receive": {
+            "value": "Not driven onto the plug. RN3 pull-up. Read through 33C, not synchronised, into CGA_INTR_IRSRC as request bit 2. On-board I/O is ANDed into the internal copy.",
+            "source": "V120S",
+            "page": "CPU-BOARD-3202/circuit/ND3202D.v lines 40-44, 561-565, 982, 1117",
+            "confidence": "read",
+            "note": "The request bit number is from the nd-120 session; the line into CGA_INTR_IRSRC was not followed here."
           }
         },
         {
@@ -3473,6 +3719,24 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
             "confidence": "read",
             "note": "From the termination fact (ND-100-BUS termination, 880630): a 180 ohm resistor to +5V and a 390 ohm resistor to GND at each end of the bus. The two ends in parallel give 90 ohm up and 195 ohm down, a divider that rests at 5 x 195/285 = 3.42 V (Thevenin 61.6 ohm), which is above the 2.4 V logical-0 limit (Appendix F): with nobody driving, the line is high, not active (lines are active low). The simulator does not use resistance: it puts a pull-up (H) on the line (owner's decision 2026-11-30, docs/BUGS.md B36)."
+          },
+          "nd120Drive": {
+            "value": "BINPUT~ = CBWRITE~; CBWRITE = WRITE AND CACT, held for the whole cycle. Low = data goes into the target (write, IOX out).",
+            "source": "V120S",
+            "page": "CPU-BOARD-3202/circuit/BIF_BCTL_BDRV_7.v line 139; PAL/PAL_44303B.v lines 77-78",
+            "confidence": "read"
+          },
+          "nd120Receive": {
+            "value": "Read back through 5C: BINPUT50 sets the BD transceiver direction (WBD), BINPUT75 makes BINACK~; a raw copy goes to the memory.",
+            "source": "V120S",
+            "page": "PAL/PAL_44303B.v lines 91-95; CPU-BOARD-3202/circuit/ND3202D.v line 1210",
+            "confidence": "read"
+          },
+          "nd120Driver": {
+            "value": "7407 open collector",
+            "source": "V120D",
+            "page": "driver list",
+            "confidence": "inferred"
           }
         },
         {
@@ -3699,6 +3963,31 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
             "confidence": "read",
             "note": "From the termination fact (ND-100-BUS termination, 880630): a 180 ohm resistor to +5V and a 390 ohm resistor to GND at each end of the bus. The two ends in parallel give 90 ohm up and 195 ohm down, a divider that rests at 5 x 195/285 = 3.42 V (Thevenin 61.6 ohm), which is above the 2.4 V logical-0 limit (Appendix F): with nobody driving, the line is high, not active (lines are active low). The simulator does not use resistance: it puts a pull-up (H) on the line (owner's decision 2026-11-30, docs/BUGS.md B36)."
+          },
+          "nd120Drive": {
+            "value": "CPU drives APR~ from PAL 44401B (5D): APR = /Q2 AND Q1 AND CACT (states u/v).",
+            "source": "V120S",
+            "page": "CPU-BOARD-3202/circuit/BIF_BCTL_BDRV_7.v line 134; PAL/PAL_44401B.v line 99",
+            "confidence": "read"
+          },
+          "nd120Receive": {
+            "value": "Read back through 74F244 at 5C (own output AND bus line) into PAL 44304E: DBAPR, EBADR (latches the address into the 74AS648s on a DMA grant), CLKBD. Not synchronised to the clock.",
+            "source": "V120S",
+            "page": "CPU-BOARD-3202/circuit/ND3202D.v line 985; PAL/PAL_44304E.v lines 87-128",
+            "confidence": "read"
+          },
+          "nd120Driver": {
+            "value": "7407 open collector",
+            "source": "V120D",
+            "page": "driver list",
+            "confidence": "inferred"
+          },
+          "nd120Timing": {
+            "value": "BAPR~ low 2 ticks; address setup 2 ticks, hold 1 tick (25 ns).",
+            "source": "V120PR",
+            "page": "loki_bus_timing_probe.py (uncommitted)",
+            "confidence": "inferred",
+            "note": "Disagrees with the cycle note 'address held about 50 ns after' (ND-06.016.01); both kept."
           }
         },
         {
@@ -3784,6 +4073,12 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
             "confidence": "read",
             "note": ""
+          },
+          "nd120": {
+            "value": "The ND-120 CPU has no INIDENT/INGRANT/INCONTR/OUTCONTR pins: it is the head of every chain.",
+            "source": "V120S",
+            "page": "CPU-BOARD-3202/circuit/ND3202D.v lines 33-85 (port list)",
+            "confidence": "read"
           }
         },
         {
@@ -3869,6 +4164,12 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
             "confidence": "read",
             "note": "880630 table source CDI, used DI"
+          },
+          "nd120": {
+            "value": "The ND-120 CPU has no INIDENT/INGRANT/INCONTR/OUTCONTR pins: it is the head of every chain.",
+            "source": "V120S",
+            "page": "CPU-BOARD-3202/circuit/ND3202D.v lines 33-85 (port list)",
+            "confidence": "read"
           }
         },
         {
@@ -3954,6 +4255,12 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
             "confidence": "read",
             "note": "880630 table source CD, used D"
+          },
+          "nd120": {
+            "value": "The ND-120 CPU has no INIDENT/INGRANT/INCONTR/OUTCONTR pins: it is the head of every chain.",
+            "source": "V120S",
+            "page": "CPU-BOARD-3202/circuit/ND3202D.v lines 33-85 (port list)",
+            "confidence": "read"
           }
         },
         {
@@ -4482,6 +4789,12 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
             "confidence": "read",
             "note": "power pin: used by the CPU and the panel (C + Panel)"
+          },
+          "nd120Receive": {
+            "value": "Read into the decode gate array, but 'not used in FPGA version - powerfail removed'; POWFAIL~ tied to 1. The real behaviour is not modelled.",
+            "source": "V120S",
+            "page": "DECODE_DGA_POW.v lines 40, 155, 177",
+            "confidence": "read"
           }
         },
         {
@@ -4589,6 +4902,13 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
             "confidence": "read",
             "note": "power pin: supply; pull-up rail of the SIL packs on BREF, BDRY, BINACK, BMCL, BMEM, BMINH"
+          },
+          "nd120": {
+            "value": "Not in the Verilog (only a comment, IO_REG_41.v line 332).",
+            "source": "V120S",
+            "page": "searched by the nd-120 session, not found",
+            "confidence": "open",
+            "note": "The nd-120 session reports a 7407 at 7A on 5VSTBY on sheet 48 of the 3202 drawing; not checked here."
           }
         },
         {
@@ -4701,6 +5021,18 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
             "confidence": "read",
             "note": "From the termination fact (ND-100-BUS termination, 880630): a 220 ohm resistor to +5V and a 330 ohm resistor to GND at each end of the bus. The two ends in parallel give 110 ohm up and 165 ohm down, a divider that rests at 5 x 165/275 = 3.0 V (Thevenin 66 ohm), which is above the 2.4 V logical-0 limit (Appendix F): with nobody driving, the line is high, not active (lines are active low). The simulator does not use resistance: it puts a pull-up (H) on the line (owner's decision 2026-11-30, docs/BUGS.md B36)."
+          },
+          "nd120Transceiver": {
+            "value": "74AS648 at 4A (BD23-16), 5A (BD15-8), 6A (BD7-0); shared DIR = WBD~, OE~ = EBD~. WBD = EADR (address phase) OR CBWRITE OR (IOD AND MIS0 AND /BINPUT50, IOX out) OR BACT (DMA read from board memory). EBD = (EBUS AND /CGNT AND /GNT) OR (EBUS AND BGNT) OR (EBUS AND BACT). In the address phase the CPU drives {PPN 23:10, CA 9:0}. The 648 logic family and supply are not in the Verilog.",
+            "source": "V120S",
+            "page": "CPU-BOARD-3202/circuit/BIF_DPATH_BDLBD_10.v lines 96-153; PAL/PAL_44303B.v lines 91-95; PAL/PAL_44304E.v lines 107-112; CPU-BOARD-3202/circuit/BIF_DPATH_PPNLBD_14.v lines 28-40",
+            "confidence": "read"
+          },
+          "nd120Timing": {
+            "value": "IOX read: the CPU drives the A register on BD until BINPUT~ arrives and lets go 2 ticks after BIOXE~. BD16-23 on IOX are driven (shared enables): PPN bits in the address phase, 0 (lines high) in the data phase - worked out, not measured.",
+            "source": "V120PR",
+            "page": "loki_bus_timing_probe.py (uncommitted)",
+            "confidence": "inferred"
           }
         },
         {
@@ -4813,6 +5145,18 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
             "confidence": "read",
             "note": "From the termination fact (ND-100-BUS termination, 880630): a 220 ohm resistor to +5V and a 330 ohm resistor to GND at each end of the bus. The two ends in parallel give 110 ohm up and 165 ohm down, a divider that rests at 5 x 165/275 = 3.0 V (Thevenin 66 ohm), which is above the 2.4 V logical-0 limit (Appendix F): with nobody driving, the line is high, not active (lines are active low). The simulator does not use resistance: it puts a pull-up (H) on the line (owner's decision 2026-11-30, docs/BUGS.md B36)."
+          },
+          "nd120Transceiver": {
+            "value": "74AS648 at 4A (BD23-16), 5A (BD15-8), 6A (BD7-0); shared DIR = WBD~, OE~ = EBD~. WBD = EADR (address phase) OR CBWRITE OR (IOD AND MIS0 AND /BINPUT50, IOX out) OR BACT (DMA read from board memory). EBD = (EBUS AND /CGNT AND /GNT) OR (EBUS AND BGNT) OR (EBUS AND BACT). In the address phase the CPU drives {PPN 23:10, CA 9:0}. The 648 logic family and supply are not in the Verilog.",
+            "source": "V120S",
+            "page": "CPU-BOARD-3202/circuit/BIF_DPATH_BDLBD_10.v lines 96-153; PAL/PAL_44303B.v lines 91-95; PAL/PAL_44304E.v lines 107-112; CPU-BOARD-3202/circuit/BIF_DPATH_PPNLBD_14.v lines 28-40",
+            "confidence": "read"
+          },
+          "nd120Timing": {
+            "value": "IOX read: the CPU drives the A register on BD until BINPUT~ arrives and lets go 2 ticks after BIOXE~. BD16-23 on IOX are driven (shared enables): PPN bits in the address phase, 0 (lines high) in the data phase - worked out, not measured.",
+            "source": "V120PR",
+            "page": "loki_bus_timing_probe.py (uncommitted)",
+            "confidence": "inferred"
           }
         },
         {
@@ -4925,6 +5269,18 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
             "confidence": "read",
             "note": "From the termination fact (ND-100-BUS termination, 880630): a 220 ohm resistor to +5V and a 330 ohm resistor to GND at each end of the bus. The two ends in parallel give 110 ohm up and 165 ohm down, a divider that rests at 5 x 165/275 = 3.0 V (Thevenin 66 ohm), which is above the 2.4 V logical-0 limit (Appendix F): with nobody driving, the line is high, not active (lines are active low). The simulator does not use resistance: it puts a pull-up (H) on the line (owner's decision 2026-11-30, docs/BUGS.md B36)."
+          },
+          "nd120Transceiver": {
+            "value": "74AS648 at 4A (BD23-16), 5A (BD15-8), 6A (BD7-0); shared DIR = WBD~, OE~ = EBD~. WBD = EADR (address phase) OR CBWRITE OR (IOD AND MIS0 AND /BINPUT50, IOX out) OR BACT (DMA read from board memory). EBD = (EBUS AND /CGNT AND /GNT) OR (EBUS AND BGNT) OR (EBUS AND BACT). In the address phase the CPU drives {PPN 23:10, CA 9:0}. The 648 logic family and supply are not in the Verilog.",
+            "source": "V120S",
+            "page": "CPU-BOARD-3202/circuit/BIF_DPATH_BDLBD_10.v lines 96-153; PAL/PAL_44303B.v lines 91-95; PAL/PAL_44304E.v lines 107-112; CPU-BOARD-3202/circuit/BIF_DPATH_PPNLBD_14.v lines 28-40",
+            "confidence": "read"
+          },
+          "nd120Timing": {
+            "value": "IOX read: the CPU drives the A register on BD until BINPUT~ arrives and lets go 2 ticks after BIOXE~. BD16-23 on IOX are driven (shared enables): PPN bits in the address phase, 0 (lines high) in the data phase - worked out, not measured.",
+            "source": "V120PR",
+            "page": "loki_bus_timing_probe.py (uncommitted)",
+            "confidence": "inferred"
           }
         },
         {
@@ -5037,6 +5393,18 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
             "confidence": "read",
             "note": "From the termination fact (ND-100-BUS termination, 880630): a 220 ohm resistor to +5V and a 330 ohm resistor to GND at each end of the bus. The two ends in parallel give 110 ohm up and 165 ohm down, a divider that rests at 5 x 165/275 = 3.0 V (Thevenin 66 ohm), which is above the 2.4 V logical-0 limit (Appendix F): with nobody driving, the line is high, not active (lines are active low). The simulator does not use resistance: it puts a pull-up (H) on the line (owner's decision 2026-11-30, docs/BUGS.md B36)."
+          },
+          "nd120Transceiver": {
+            "value": "74AS648 at 4A (BD23-16), 5A (BD15-8), 6A (BD7-0); shared DIR = WBD~, OE~ = EBD~. WBD = EADR (address phase) OR CBWRITE OR (IOD AND MIS0 AND /BINPUT50, IOX out) OR BACT (DMA read from board memory). EBD = (EBUS AND /CGNT AND /GNT) OR (EBUS AND BGNT) OR (EBUS AND BACT). In the address phase the CPU drives {PPN 23:10, CA 9:0}. The 648 logic family and supply are not in the Verilog.",
+            "source": "V120S",
+            "page": "CPU-BOARD-3202/circuit/BIF_DPATH_BDLBD_10.v lines 96-153; PAL/PAL_44303B.v lines 91-95; PAL/PAL_44304E.v lines 107-112; CPU-BOARD-3202/circuit/BIF_DPATH_PPNLBD_14.v lines 28-40",
+            "confidence": "read"
+          },
+          "nd120Timing": {
+            "value": "IOX read: the CPU drives the A register on BD until BINPUT~ arrives and lets go 2 ticks after BIOXE~. BD16-23 on IOX are driven (shared enables): PPN bits in the address phase, 0 (lines high) in the data phase - worked out, not measured.",
+            "source": "V120PR",
+            "page": "loki_bus_timing_probe.py (uncommitted)",
+            "confidence": "inferred"
           }
         },
         {
@@ -5149,6 +5517,18 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
             "confidence": "read",
             "note": "From the termination fact (ND-100-BUS termination, 880630): a 220 ohm resistor to +5V and a 330 ohm resistor to GND at each end of the bus. The two ends in parallel give 110 ohm up and 165 ohm down, a divider that rests at 5 x 165/275 = 3.0 V (Thevenin 66 ohm), which is above the 2.4 V logical-0 limit (Appendix F): with nobody driving, the line is high, not active (lines are active low). The simulator does not use resistance: it puts a pull-up (H) on the line (owner's decision 2026-11-30, docs/BUGS.md B36)."
+          },
+          "nd120Transceiver": {
+            "value": "74AS648 at 4A (BD23-16), 5A (BD15-8), 6A (BD7-0); shared DIR = WBD~, OE~ = EBD~. WBD = EADR (address phase) OR CBWRITE OR (IOD AND MIS0 AND /BINPUT50, IOX out) OR BACT (DMA read from board memory). EBD = (EBUS AND /CGNT AND /GNT) OR (EBUS AND BGNT) OR (EBUS AND BACT). In the address phase the CPU drives {PPN 23:10, CA 9:0}. The 648 logic family and supply are not in the Verilog.",
+            "source": "V120S",
+            "page": "CPU-BOARD-3202/circuit/BIF_DPATH_BDLBD_10.v lines 96-153; PAL/PAL_44303B.v lines 91-95; PAL/PAL_44304E.v lines 107-112; CPU-BOARD-3202/circuit/BIF_DPATH_PPNLBD_14.v lines 28-40",
+            "confidence": "read"
+          },
+          "nd120Timing": {
+            "value": "IOX read: the CPU drives the A register on BD until BINPUT~ arrives and lets go 2 ticks after BIOXE~. BD16-23 on IOX are driven (shared enables): PPN bits in the address phase, 0 (lines high) in the data phase - worked out, not measured.",
+            "source": "V120PR",
+            "page": "loki_bus_timing_probe.py (uncommitted)",
+            "confidence": "inferred"
           }
         },
         {
@@ -5261,6 +5641,18 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
             "confidence": "read",
             "note": "From the termination fact (ND-100-BUS termination, 880630): a 220 ohm resistor to +5V and a 330 ohm resistor to GND at each end of the bus. The two ends in parallel give 110 ohm up and 165 ohm down, a divider that rests at 5 x 165/275 = 3.0 V (Thevenin 66 ohm), which is above the 2.4 V logical-0 limit (Appendix F): with nobody driving, the line is high, not active (lines are active low). The simulator does not use resistance: it puts a pull-up (H) on the line (owner's decision 2026-11-30, docs/BUGS.md B36)."
+          },
+          "nd120Transceiver": {
+            "value": "74AS648 at 4A (BD23-16), 5A (BD15-8), 6A (BD7-0); shared DIR = WBD~, OE~ = EBD~. WBD = EADR (address phase) OR CBWRITE OR (IOD AND MIS0 AND /BINPUT50, IOX out) OR BACT (DMA read from board memory). EBD = (EBUS AND /CGNT AND /GNT) OR (EBUS AND BGNT) OR (EBUS AND BACT). In the address phase the CPU drives {PPN 23:10, CA 9:0}. The 648 logic family and supply are not in the Verilog.",
+            "source": "V120S",
+            "page": "CPU-BOARD-3202/circuit/BIF_DPATH_BDLBD_10.v lines 96-153; PAL/PAL_44303B.v lines 91-95; PAL/PAL_44304E.v lines 107-112; CPU-BOARD-3202/circuit/BIF_DPATH_PPNLBD_14.v lines 28-40",
+            "confidence": "read"
+          },
+          "nd120Timing": {
+            "value": "IOX read: the CPU drives the A register on BD until BINPUT~ arrives and lets go 2 ticks after BIOXE~. BD16-23 on IOX are driven (shared enables): PPN bits in the address phase, 0 (lines high) in the data phase - worked out, not measured.",
+            "source": "V120PR",
+            "page": "loki_bus_timing_probe.py (uncommitted)",
+            "confidence": "inferred"
           }
         },
         {
@@ -5373,6 +5765,18 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
             "confidence": "read",
             "note": "From the termination fact (ND-100-BUS termination, 880630): a 220 ohm resistor to +5V and a 330 ohm resistor to GND at each end of the bus. The two ends in parallel give 110 ohm up and 165 ohm down, a divider that rests at 5 x 165/275 = 3.0 V (Thevenin 66 ohm), which is above the 2.4 V logical-0 limit (Appendix F): with nobody driving, the line is high, not active (lines are active low). The simulator does not use resistance: it puts a pull-up (H) on the line (owner's decision 2026-11-30, docs/BUGS.md B36)."
+          },
+          "nd120Transceiver": {
+            "value": "74AS648 at 4A (BD23-16), 5A (BD15-8), 6A (BD7-0); shared DIR = WBD~, OE~ = EBD~. WBD = EADR (address phase) OR CBWRITE OR (IOD AND MIS0 AND /BINPUT50, IOX out) OR BACT (DMA read from board memory). EBD = (EBUS AND /CGNT AND /GNT) OR (EBUS AND BGNT) OR (EBUS AND BACT). In the address phase the CPU drives {PPN 23:10, CA 9:0}. The 648 logic family and supply are not in the Verilog.",
+            "source": "V120S",
+            "page": "CPU-BOARD-3202/circuit/BIF_DPATH_BDLBD_10.v lines 96-153; PAL/PAL_44303B.v lines 91-95; PAL/PAL_44304E.v lines 107-112; CPU-BOARD-3202/circuit/BIF_DPATH_PPNLBD_14.v lines 28-40",
+            "confidence": "read"
+          },
+          "nd120Timing": {
+            "value": "IOX read: the CPU drives the A register on BD until BINPUT~ arrives and lets go 2 ticks after BIOXE~. BD16-23 on IOX are driven (shared enables): PPN bits in the address phase, 0 (lines high) in the data phase - worked out, not measured.",
+            "source": "V120PR",
+            "page": "loki_bus_timing_probe.py (uncommitted)",
+            "confidence": "inferred"
           }
         },
         {
@@ -5485,6 +5889,18 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
             "confidence": "read",
             "note": "From the termination fact (ND-100-BUS termination, 880630): a 220 ohm resistor to +5V and a 330 ohm resistor to GND at each end of the bus. The two ends in parallel give 110 ohm up and 165 ohm down, a divider that rests at 5 x 165/275 = 3.0 V (Thevenin 66 ohm), which is above the 2.4 V logical-0 limit (Appendix F): with nobody driving, the line is high, not active (lines are active low). The simulator does not use resistance: it puts a pull-up (H) on the line (owner's decision 2026-11-30, docs/BUGS.md B36)."
+          },
+          "nd120Transceiver": {
+            "value": "74AS648 at 4A (BD23-16), 5A (BD15-8), 6A (BD7-0); shared DIR = WBD~, OE~ = EBD~. WBD = EADR (address phase) OR CBWRITE OR (IOD AND MIS0 AND /BINPUT50, IOX out) OR BACT (DMA read from board memory). EBD = (EBUS AND /CGNT AND /GNT) OR (EBUS AND BGNT) OR (EBUS AND BACT). In the address phase the CPU drives {PPN 23:10, CA 9:0}. The 648 logic family and supply are not in the Verilog.",
+            "source": "V120S",
+            "page": "CPU-BOARD-3202/circuit/BIF_DPATH_BDLBD_10.v lines 96-153; PAL/PAL_44303B.v lines 91-95; PAL/PAL_44304E.v lines 107-112; CPU-BOARD-3202/circuit/BIF_DPATH_PPNLBD_14.v lines 28-40",
+            "confidence": "read"
+          },
+          "nd120Timing": {
+            "value": "IOX read: the CPU drives the A register on BD until BINPUT~ arrives and lets go 2 ticks after BIOXE~. BD16-23 on IOX are driven (shared enables): PPN bits in the address phase, 0 (lines high) in the data phase - worked out, not measured.",
+            "source": "V120PR",
+            "page": "loki_bus_timing_probe.py (uncommitted)",
+            "confidence": "inferred"
           }
         },
         {
@@ -5598,6 +6014,12 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
             "confidence": "read",
             "note": "From the termination fact (ND-100-BUS termination, 880630): a 180 ohm resistor to +5V and a 390 ohm resistor to GND at each end of the bus. The two ends in parallel give 90 ohm up and 195 ohm down, a divider that rests at 5 x 195/285 = 3.42 V (Thevenin 61.6 ohm), which is above the 2.4 V logical-0 limit (Appendix F): with nobody driving, the line is high, not active (lines are active low). The simulator does not use resistance: it puts a pull-up (H) on the line (owner's decision 2026-11-30, docs/BUGS.md B36)."
+          },
+          "nd120Receive": {
+            "value": "Not driven. RN3 pull-up. Through 33C to the decode gate array: LOAD sets latch A576 (LOD~), reset by A579 = NAND(/MCL, /CLRTI, STP). F595 latches, not synchronised to the clock.",
+            "source": "V120S",
+            "page": "CPU-BOARD-3202/circuit/ND3202D.v lines 34, 1114; DECODE_DGA_POW.v lines 227-262, 630",
+            "confidence": "read"
           }
         },
         {
@@ -5711,6 +6133,12 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
             "confidence": "read",
             "note": "From the termination fact (ND-100-BUS termination, 880630): a 180 ohm resistor to +5V and a 390 ohm resistor to GND at each end of the bus. The two ends in parallel give 90 ohm up and 195 ohm down, a divider that rests at 5 x 195/285 = 3.42 V (Thevenin 61.6 ohm), which is above the 2.4 V logical-0 limit (Appendix F): with nobody driving, the line is high, not active (lines are active low). The simulator does not use resistance: it puts a pull-up (H) on the line (owner's decision 2026-11-30, docs/BUGS.md B36)."
+          },
+          "nd120Receive": {
+            "value": "'pulled high on the panel side, NOT CONNECTED to any logic on this board'; RN3 pull-up.",
+            "source": "V120S",
+            "page": "CPU-BOARD-3202/circuit/ND3202D.v line 36",
+            "confidence": "read"
           }
         },
         {
@@ -5824,6 +6252,18 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
             "confidence": "read",
             "note": "From the termination fact (ND-100-BUS termination, 880630): a 180 ohm resistor to +5V and a 390 ohm resistor to GND at each end of the bus. The two ends in parallel give 90 ohm up and 195 ohm down, a divider that rests at 5 x 195/285 = 3.42 V (Thevenin 61.6 ohm), which is above the 2.4 V logical-0 limit (Appendix F): with nobody driving, the line is high, not active (lines are active low). The simulator does not use resistance: it puts a pull-up (H) on the line (owner's decision 2026-11-30, docs/BUGS.md B36)."
+          },
+          "nd120Drive": {
+            "value": "From the stop latch A571 (STP): s_run_n = STP, low while running. Not read back.",
+            "source": "V120S",
+            "page": "DECODE_DGA_POW.v lines 450-457; CPU-BOARD-3202/circuit/ND3202D.v line 650",
+            "confidence": "read"
+          },
+          "nd120Driver": {
+            "value": "7407 open collector",
+            "source": "V120D",
+            "page": "driver list",
+            "confidence": "inferred"
           }
         },
         {
@@ -5937,6 +6377,12 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
             "confidence": "read",
             "note": "From the termination fact (ND-100-BUS termination, 880630): a 180 ohm resistor to +5V and a 390 ohm resistor to GND at each end of the bus. The two ends in parallel give 90 ohm up and 195 ohm down, a divider that rests at 5 x 195/285 = 3.42 V (Thevenin 61.6 ohm), which is above the 2.4 V logical-0 limit (Appendix F): with nobody driving, the line is high, not active (lines are active low). The simulator does not use resistance: it puts a pull-up (H) on the line (owner's decision 2026-11-30, docs/BUGS.md B36)."
+          },
+          "nd120Receive": {
+            "value": "Not driven. RN3 pull-up. Through 33C to the decode gate array: CONTINUE sets latch A575 (CONN~), reset by A579.",
+            "source": "V120S",
+            "page": "CPU-BOARD-3202/circuit/ND3202D.v lines 37, 1114; DECODE_DGA_POW.v lines 261, 651",
+            "confidence": "read"
           }
         },
         {
@@ -6050,6 +6496,12 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
             "confidence": "read",
             "note": "From the termination fact (ND-100-BUS termination, 880630): a 180 ohm resistor to +5V and a 390 ohm resistor to GND at each end of the bus. The two ends in parallel give 90 ohm up and 195 ohm down, a divider that rests at 5 x 195/285 = 3.42 V (Thevenin 61.6 ohm), which is above the 2.4 V logical-0 limit (Appendix F): with nobody driving, the line is high, not active (lines are active low). The simulator does not use resistance: it puts a pull-up (H) on the line (owner's decision 2026-11-30, docs/BUGS.md B36)."
+          },
+          "nd120Receive": {
+            "value": "Not driven, no pull-up. Through 33C to gate A580 and the stop latch A571.",
+            "source": "V120S",
+            "page": "CPU-BOARD-3202/circuit/ND3202D.v lines 38, 1114; DECODE_DGA_POW.v lines 227, 450-458",
+            "confidence": "read"
           }
         },
         {
@@ -6156,6 +6608,12 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
             "confidence": "read",
             "note": "From the termination fact (ND-100-BUS termination, 880630): a 180 ohm resistor to +5V and a 390 ohm resistor to GND at each end of the bus. The two ends in parallel give 90 ohm up and 195 ohm down, a divider that rests at 5 x 195/285 = 3.42 V (Thevenin 61.6 ohm), which is above the 2.4 V logical-0 limit (Appendix F): with nobody driving, the line is high, not active (lines are active low). The simulator does not use resistance: it puts a pull-up (H) on the line (owner's decision 2026-11-30, docs/BUGS.md B36)."
+          },
+          "nd120": {
+            "value": "Not found in the ND-120 Verilog.",
+            "source": "V120S",
+            "page": "searched by the nd-120 session, not found",
+            "confidence": "open"
           }
         },
         {
@@ -6269,6 +6727,12 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
             "confidence": "read",
             "note": "From the termination fact (ND-100-BUS termination, 880630): a 180 ohm resistor to +5V and a 390 ohm resistor to GND at each end of the bus. The two ends in parallel give 90 ohm up and 195 ohm down, a divider that rests at 5 x 195/285 = 3.42 V (Thevenin 61.6 ohm), which is above the 2.4 V logical-0 limit (Appendix F): with nobody driving, the line is high, not active (lines are active low). The simulator does not use resistance: it puts a pull-up (H) on the line (owner's decision 2026-11-30, docs/BUGS.md B36)."
+          },
+          "nd120Receive": {
+            "value": "Not driven. Receiving is switched off in the Verilog: s_ibperr_n = 1 ('DISABLE BUS PARITY ERROR'). The path would be 3D/4D -> BPERR50 -> PAL 45001B PARERR = BDRY50 AND /BDRY75 AND BPERR50 AND /MR -> interrupt request bit 11 (that bit not checked here).",
+            "source": "V120S",
+            "page": "CPU-BOARD-3202/circuit/ND3202D.v line 978; PAL/PAL_45001B.v line 92",
+            "confidence": "read"
           }
         },
         {
@@ -6382,6 +6846,13 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
             "confidence": "read",
             "note": "From the termination fact (ND-100-BUS termination, 880630): a 180 ohm resistor to +5V standby and a 390 ohm resistor to GND at each end of the bus. The two ends in parallel give 90 ohm up and 195 ohm down, a divider that rests at 5 x 195/285 = 3.42 V (Thevenin 61.6 ohm), which is above the 2.4 V logical-0 limit (Appendix F): with nobody driving, the line is high, not active (lines are active low). The simulator does not use resistance: it puts a pull-up (H) on the line (owner's decision 2026-11-30, docs/BUGS.md B36)."
+          },
+          "nd120Timing": {
+            "value": "BINACK~ 2 ticks (51 ns) after BINPUT75 in the probe; the 75 ns is the design delay to BINPUT75.",
+            "source": "V120PR",
+            "page": "loki_bus_timing_probe.py (uncommitted)",
+            "confidence": "inferred",
+            "note": "Recorded beside the existing 'BINACK 75 ns after BINPUT' (source V120P); not overwritten."
           }
         },
         {
@@ -6495,6 +6966,18 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
             "confidence": "read",
             "note": "From the termination fact (ND-100-BUS termination, 880630): a 180 ohm resistor to +5V standby and a 390 ohm resistor to GND at each end of the bus. The two ends in parallel give 90 ohm up and 195 ohm down, a divider that rests at 5 x 195/285 = 3.42 V (Thevenin 61.6 ohm), which is above the 2.4 V logical-0 limit (Appendix F): with nobody driving, the line is high, not active (lines are active low). The simulator does not use resistance: it puts a pull-up (H) on the line (owner's decision 2026-11-30, docs/BUGS.md B36)."
+          },
+          "nd120Drive": {
+            "value": "MCL = NOT(EMCL~ AND CLEAR~); EMCL~ is IOC bit 5 (that bit not checked here). Not read back.",
+            "source": "V120S",
+            "page": "DECODE-GateArray/DGA/circuit/DECODE_DGA_POW.v line 253; CPU-BOARD-3202/circuit/ND3202D.v line 790",
+            "confidence": "read"
+          },
+          "nd120Driver": {
+            "value": "7406 open collector (the Verilog has a plain output)",
+            "source": "V120D",
+            "page": "driver list",
+            "confidence": "inferred"
           }
         },
         {
@@ -6714,6 +7197,12 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
             "confidence": "read",
             "note": "From the termination fact (ND-100-BUS termination, 880630): a 180 ohm resistor to +5V and a 390 ohm resistor to GND at each end of the bus. The two ends in parallel give 90 ohm up and 195 ohm down, a divider that rests at 5 x 195/285 = 3.42 V (Thevenin 61.6 ohm), which is above the 2.4 V logical-0 limit (Appendix F): with nobody driving, the line is high, not active (lines are active low). The simulator does not use resistance: it puts a pull-up (H) on the line (owner's decision 2026-11-30, docs/BUGS.md B36)."
+          },
+          "nd120": {
+            "value": "Not found in the ND-120 Verilog.",
+            "source": "V120S",
+            "page": "searched by the nd-120 session, not found",
+            "confidence": "open"
           }
         },
         {
@@ -6827,6 +7316,13 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
             "confidence": "read",
             "note": "From the termination fact (ND-100-BUS termination, 880630): a 180 ohm resistor to +5V standby and a 390 ohm resistor to GND at each end of the bus. The two ends in parallel give 90 ohm up and 195 ohm down, a divider that rests at 5 x 195/285 = 3.42 V (Thevenin 61.6 ohm), which is above the 2.4 V logical-0 limit (Appendix F): with nobody driving, the line is high, not active (lines are active low). The simulator does not use resistance: it puts a pull-up (H) on the line (owner's decision 2026-11-30, docs/BUGS.md B36)."
+          },
+          "nd120Drive": {
+            "value": "Not in the ND-120 Verilog.",
+            "source": "V120S",
+            "page": "searched by the nd-120 session, not found",
+            "confidence": "open",
+            "note": "Verilog/docs/nd-bus-termination.md (DOC) lists BMINH~ as driven by a 7406/7407 open collector (sheet 4 of the drawing, not checked here)."
           }
         },
         {
@@ -6939,6 +7435,18 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
             "confidence": "read",
             "note": "From the termination fact (ND-100-BUS termination, 880630): a 220 ohm resistor to +5V and a 330 ohm resistor to GND at each end of the bus. The two ends in parallel give 110 ohm up and 165 ohm down, a divider that rests at 5 x 165/275 = 3.0 V (Thevenin 66 ohm), which is above the 2.4 V logical-0 limit (Appendix F): with nobody driving, the line is high, not active (lines are active low). The simulator does not use resistance: it puts a pull-up (H) on the line (owner's decision 2026-11-30, docs/BUGS.md B36)."
+          },
+          "nd120Transceiver": {
+            "value": "74AS648 at 4A (BD23-16), 5A (BD15-8), 6A (BD7-0); shared DIR = WBD~, OE~ = EBD~. WBD = EADR (address phase) OR CBWRITE OR (IOD AND MIS0 AND /BINPUT50, IOX out) OR BACT (DMA read from board memory). EBD = (EBUS AND /CGNT AND /GNT) OR (EBUS AND BGNT) OR (EBUS AND BACT). In the address phase the CPU drives {PPN 23:10, CA 9:0}. The 648 logic family and supply are not in the Verilog.",
+            "source": "V120S",
+            "page": "CPU-BOARD-3202/circuit/BIF_DPATH_BDLBD_10.v lines 96-153; PAL/PAL_44303B.v lines 91-95; PAL/PAL_44304E.v lines 107-112; CPU-BOARD-3202/circuit/BIF_DPATH_PPNLBD_14.v lines 28-40",
+            "confidence": "read"
+          },
+          "nd120Timing": {
+            "value": "IOX read: the CPU drives the A register on BD until BINPUT~ arrives and lets go 2 ticks after BIOXE~. BD16-23 on IOX are driven (shared enables): PPN bits in the address phase, 0 (lines high) in the data phase - worked out, not measured.",
+            "source": "V120PR",
+            "page": "loki_bus_timing_probe.py (uncommitted)",
+            "confidence": "inferred"
           }
         },
         {
@@ -7051,6 +7559,18 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
             "confidence": "read",
             "note": "From the termination fact (ND-100-BUS termination, 880630): a 220 ohm resistor to +5V and a 330 ohm resistor to GND at each end of the bus. The two ends in parallel give 110 ohm up and 165 ohm down, a divider that rests at 5 x 165/275 = 3.0 V (Thevenin 66 ohm), which is above the 2.4 V logical-0 limit (Appendix F): with nobody driving, the line is high, not active (lines are active low). The simulator does not use resistance: it puts a pull-up (H) on the line (owner's decision 2026-11-30, docs/BUGS.md B36)."
+          },
+          "nd120Transceiver": {
+            "value": "74AS648 at 4A (BD23-16), 5A (BD15-8), 6A (BD7-0); shared DIR = WBD~, OE~ = EBD~. WBD = EADR (address phase) OR CBWRITE OR (IOD AND MIS0 AND /BINPUT50, IOX out) OR BACT (DMA read from board memory). EBD = (EBUS AND /CGNT AND /GNT) OR (EBUS AND BGNT) OR (EBUS AND BACT). In the address phase the CPU drives {PPN 23:10, CA 9:0}. The 648 logic family and supply are not in the Verilog.",
+            "source": "V120S",
+            "page": "CPU-BOARD-3202/circuit/BIF_DPATH_BDLBD_10.v lines 96-153; PAL/PAL_44303B.v lines 91-95; PAL/PAL_44304E.v lines 107-112; CPU-BOARD-3202/circuit/BIF_DPATH_PPNLBD_14.v lines 28-40",
+            "confidence": "read"
+          },
+          "nd120Timing": {
+            "value": "IOX read: the CPU drives the A register on BD until BINPUT~ arrives and lets go 2 ticks after BIOXE~. BD16-23 on IOX are driven (shared enables): PPN bits in the address phase, 0 (lines high) in the data phase - worked out, not measured.",
+            "source": "V120PR",
+            "page": "loki_bus_timing_probe.py (uncommitted)",
+            "confidence": "inferred"
           }
         },
         {
@@ -7163,6 +7683,18 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
             "confidence": "read",
             "note": "From the termination fact (ND-100-BUS termination, 880630): a 220 ohm resistor to +5V and a 330 ohm resistor to GND at each end of the bus. The two ends in parallel give 110 ohm up and 165 ohm down, a divider that rests at 5 x 165/275 = 3.0 V (Thevenin 66 ohm), which is above the 2.4 V logical-0 limit (Appendix F): with nobody driving, the line is high, not active (lines are active low). The simulator does not use resistance: it puts a pull-up (H) on the line (owner's decision 2026-11-30, docs/BUGS.md B36)."
+          },
+          "nd120Transceiver": {
+            "value": "74AS648 at 4A (BD23-16), 5A (BD15-8), 6A (BD7-0); shared DIR = WBD~, OE~ = EBD~. WBD = EADR (address phase) OR CBWRITE OR (IOD AND MIS0 AND /BINPUT50, IOX out) OR BACT (DMA read from board memory). EBD = (EBUS AND /CGNT AND /GNT) OR (EBUS AND BGNT) OR (EBUS AND BACT). In the address phase the CPU drives {PPN 23:10, CA 9:0}. The 648 logic family and supply are not in the Verilog.",
+            "source": "V120S",
+            "page": "CPU-BOARD-3202/circuit/BIF_DPATH_BDLBD_10.v lines 96-153; PAL/PAL_44303B.v lines 91-95; PAL/PAL_44304E.v lines 107-112; CPU-BOARD-3202/circuit/BIF_DPATH_PPNLBD_14.v lines 28-40",
+            "confidence": "read"
+          },
+          "nd120Timing": {
+            "value": "IOX read: the CPU drives the A register on BD until BINPUT~ arrives and lets go 2 ticks after BIOXE~. BD16-23 on IOX are driven (shared enables): PPN bits in the address phase, 0 (lines high) in the data phase - worked out, not measured.",
+            "source": "V120PR",
+            "page": "loki_bus_timing_probe.py (uncommitted)",
+            "confidence": "inferred"
           }
         },
         {
@@ -7275,6 +7807,18 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
             "confidence": "read",
             "note": "From the termination fact (ND-100-BUS termination, 880630): a 220 ohm resistor to +5V and a 330 ohm resistor to GND at each end of the bus. The two ends in parallel give 110 ohm up and 165 ohm down, a divider that rests at 5 x 165/275 = 3.0 V (Thevenin 66 ohm), which is above the 2.4 V logical-0 limit (Appendix F): with nobody driving, the line is high, not active (lines are active low). The simulator does not use resistance: it puts a pull-up (H) on the line (owner's decision 2026-11-30, docs/BUGS.md B36)."
+          },
+          "nd120Transceiver": {
+            "value": "74AS648 at 4A (BD23-16), 5A (BD15-8), 6A (BD7-0); shared DIR = WBD~, OE~ = EBD~. WBD = EADR (address phase) OR CBWRITE OR (IOD AND MIS0 AND /BINPUT50, IOX out) OR BACT (DMA read from board memory). EBD = (EBUS AND /CGNT AND /GNT) OR (EBUS AND BGNT) OR (EBUS AND BACT). In the address phase the CPU drives {PPN 23:10, CA 9:0}. The 648 logic family and supply are not in the Verilog.",
+            "source": "V120S",
+            "page": "CPU-BOARD-3202/circuit/BIF_DPATH_BDLBD_10.v lines 96-153; PAL/PAL_44303B.v lines 91-95; PAL/PAL_44304E.v lines 107-112; CPU-BOARD-3202/circuit/BIF_DPATH_PPNLBD_14.v lines 28-40",
+            "confidence": "read"
+          },
+          "nd120Timing": {
+            "value": "IOX read: the CPU drives the A register on BD until BINPUT~ arrives and lets go 2 ticks after BIOXE~. BD16-23 on IOX are driven (shared enables): PPN bits in the address phase, 0 (lines high) in the data phase - worked out, not measured.",
+            "source": "V120PR",
+            "page": "loki_bus_timing_probe.py (uncommitted)",
+            "confidence": "inferred"
           }
         },
         {
@@ -7387,6 +7931,18 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
             "confidence": "read",
             "note": "From the termination fact (ND-100-BUS termination, 880630): a 220 ohm resistor to +5V and a 330 ohm resistor to GND at each end of the bus. The two ends in parallel give 110 ohm up and 165 ohm down, a divider that rests at 5 x 165/275 = 3.0 V (Thevenin 66 ohm), which is above the 2.4 V logical-0 limit (Appendix F): with nobody driving, the line is high, not active (lines are active low). The simulator does not use resistance: it puts a pull-up (H) on the line (owner's decision 2026-11-30, docs/BUGS.md B36)."
+          },
+          "nd120Transceiver": {
+            "value": "74AS648 at 4A (BD23-16), 5A (BD15-8), 6A (BD7-0); shared DIR = WBD~, OE~ = EBD~. WBD = EADR (address phase) OR CBWRITE OR (IOD AND MIS0 AND /BINPUT50, IOX out) OR BACT (DMA read from board memory). EBD = (EBUS AND /CGNT AND /GNT) OR (EBUS AND BGNT) OR (EBUS AND BACT). In the address phase the CPU drives {PPN 23:10, CA 9:0}. The 648 logic family and supply are not in the Verilog.",
+            "source": "V120S",
+            "page": "CPU-BOARD-3202/circuit/BIF_DPATH_BDLBD_10.v lines 96-153; PAL/PAL_44303B.v lines 91-95; PAL/PAL_44304E.v lines 107-112; CPU-BOARD-3202/circuit/BIF_DPATH_PPNLBD_14.v lines 28-40",
+            "confidence": "read"
+          },
+          "nd120Timing": {
+            "value": "IOX read: the CPU drives the A register on BD until BINPUT~ arrives and lets go 2 ticks after BIOXE~. BD16-23 on IOX are driven (shared enables): PPN bits in the address phase, 0 (lines high) in the data phase - worked out, not measured.",
+            "source": "V120PR",
+            "page": "loki_bus_timing_probe.py (uncommitted)",
+            "confidence": "inferred"
           }
         },
         {
@@ -7499,6 +8055,18 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
             "confidence": "read",
             "note": "From the termination fact (ND-100-BUS termination, 880630): a 220 ohm resistor to +5V and a 330 ohm resistor to GND at each end of the bus. The two ends in parallel give 110 ohm up and 165 ohm down, a divider that rests at 5 x 165/275 = 3.0 V (Thevenin 66 ohm), which is above the 2.4 V logical-0 limit (Appendix F): with nobody driving, the line is high, not active (lines are active low). The simulator does not use resistance: it puts a pull-up (H) on the line (owner's decision 2026-11-30, docs/BUGS.md B36)."
+          },
+          "nd120Transceiver": {
+            "value": "74AS648 at 4A (BD23-16), 5A (BD15-8), 6A (BD7-0); shared DIR = WBD~, OE~ = EBD~. WBD = EADR (address phase) OR CBWRITE OR (IOD AND MIS0 AND /BINPUT50, IOX out) OR BACT (DMA read from board memory). EBD = (EBUS AND /CGNT AND /GNT) OR (EBUS AND BGNT) OR (EBUS AND BACT). In the address phase the CPU drives {PPN 23:10, CA 9:0}. The 648 logic family and supply are not in the Verilog.",
+            "source": "V120S",
+            "page": "CPU-BOARD-3202/circuit/BIF_DPATH_BDLBD_10.v lines 96-153; PAL/PAL_44303B.v lines 91-95; PAL/PAL_44304E.v lines 107-112; CPU-BOARD-3202/circuit/BIF_DPATH_PPNLBD_14.v lines 28-40",
+            "confidence": "read"
+          },
+          "nd120Timing": {
+            "value": "IOX read: the CPU drives the A register on BD until BINPUT~ arrives and lets go 2 ticks after BIOXE~. BD16-23 on IOX are driven (shared enables): PPN bits in the address phase, 0 (lines high) in the data phase - worked out, not measured.",
+            "source": "V120PR",
+            "page": "loki_bus_timing_probe.py (uncommitted)",
+            "confidence": "inferred"
           }
         },
         {
@@ -7611,6 +8179,18 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
             "confidence": "read",
             "note": "From the termination fact (ND-100-BUS termination, 880630): a 220 ohm resistor to +5V and a 330 ohm resistor to GND at each end of the bus. The two ends in parallel give 110 ohm up and 165 ohm down, a divider that rests at 5 x 165/275 = 3.0 V (Thevenin 66 ohm), which is above the 2.4 V logical-0 limit (Appendix F): with nobody driving, the line is high, not active (lines are active low). The simulator does not use resistance: it puts a pull-up (H) on the line (owner's decision 2026-11-30, docs/BUGS.md B36)."
+          },
+          "nd120Transceiver": {
+            "value": "74AS648 at 4A (BD23-16), 5A (BD15-8), 6A (BD7-0); shared DIR = WBD~, OE~ = EBD~. WBD = EADR (address phase) OR CBWRITE OR (IOD AND MIS0 AND /BINPUT50, IOX out) OR BACT (DMA read from board memory). EBD = (EBUS AND /CGNT AND /GNT) OR (EBUS AND BGNT) OR (EBUS AND BACT). In the address phase the CPU drives {PPN 23:10, CA 9:0}. The 648 logic family and supply are not in the Verilog.",
+            "source": "V120S",
+            "page": "CPU-BOARD-3202/circuit/BIF_DPATH_BDLBD_10.v lines 96-153; PAL/PAL_44303B.v lines 91-95; PAL/PAL_44304E.v lines 107-112; CPU-BOARD-3202/circuit/BIF_DPATH_PPNLBD_14.v lines 28-40",
+            "confidence": "read"
+          },
+          "nd120Timing": {
+            "value": "IOX read: the CPU drives the A register on BD until BINPUT~ arrives and lets go 2 ticks after BIOXE~. BD16-23 on IOX are driven (shared enables): PPN bits in the address phase, 0 (lines high) in the data phase - worked out, not measured.",
+            "source": "V120PR",
+            "page": "loki_bus_timing_probe.py (uncommitted)",
+            "confidence": "inferred"
           }
         },
         {
@@ -7723,6 +8303,18 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
             "confidence": "read",
             "note": "From the termination fact (ND-100-BUS termination, 880630): a 220 ohm resistor to +5V and a 330 ohm resistor to GND at each end of the bus. The two ends in parallel give 110 ohm up and 165 ohm down, a divider that rests at 5 x 165/275 = 3.0 V (Thevenin 66 ohm), which is above the 2.4 V logical-0 limit (Appendix F): with nobody driving, the line is high, not active (lines are active low). The simulator does not use resistance: it puts a pull-up (H) on the line (owner's decision 2026-11-30, docs/BUGS.md B36)."
+          },
+          "nd120Transceiver": {
+            "value": "74AS648 at 4A (BD23-16), 5A (BD15-8), 6A (BD7-0); shared DIR = WBD~, OE~ = EBD~. WBD = EADR (address phase) OR CBWRITE OR (IOD AND MIS0 AND /BINPUT50, IOX out) OR BACT (DMA read from board memory). EBD = (EBUS AND /CGNT AND /GNT) OR (EBUS AND BGNT) OR (EBUS AND BACT). In the address phase the CPU drives {PPN 23:10, CA 9:0}. The 648 logic family and supply are not in the Verilog.",
+            "source": "V120S",
+            "page": "CPU-BOARD-3202/circuit/BIF_DPATH_BDLBD_10.v lines 96-153; PAL/PAL_44303B.v lines 91-95; PAL/PAL_44304E.v lines 107-112; CPU-BOARD-3202/circuit/BIF_DPATH_PPNLBD_14.v lines 28-40",
+            "confidence": "read"
+          },
+          "nd120Timing": {
+            "value": "IOX read: the CPU drives the A register on BD until BINPUT~ arrives and lets go 2 ticks after BIOXE~. BD16-23 on IOX are driven (shared enables): PPN bits in the address phase, 0 (lines high) in the data phase - worked out, not measured.",
+            "source": "V120PR",
+            "page": "loki_bus_timing_probe.py (uncommitted)",
+            "confidence": "inferred"
           }
         },
         {
@@ -7836,6 +8428,18 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
             "confidence": "read",
             "note": "From the termination fact (ND-100-BUS termination, 880630): a 180 ohm resistor to +5V and a 390 ohm resistor to GND at each end of the bus. The two ends in parallel give 90 ohm up and 195 ohm down, a divider that rests at 5 x 195/285 = 3.42 V (Thevenin 61.6 ohm), which is above the 2.4 V logical-0 limit (Appendix F): with nobody driving, the line is high, not active (lines are active low). The simulator does not use resistance: it puts a pull-up (H) on the line (owner's decision 2026-11-30, docs/BUGS.md B36)."
+          },
+          "nd120Drive": {
+            "value": "Not driven by the CPU.",
+            "source": "V120S",
+            "page": "CPU-BOARD-3202/circuit/ND3202D.v line 35",
+            "confidence": "read"
+          },
+          "nd120Receive": {
+            "value": "Read through 74244 at 33C, two register stages (3D, 4D) to BREQ50, into the GNT terms of the bus arbiter PAL 44801A; a raw copy feeds the BMEM~ gate.",
+            "source": "V120S",
+            "page": "CPU-BOARD-3202/circuit/ND3202D.v line 1114; PAL/PAL_44801A.v lines 109-112",
+            "confidence": "read"
           }
         },
         {
@@ -7921,6 +8525,12 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
             "confidence": "read",
             "note": "880630 table source (blank), used M"
+          },
+          "nd120": {
+            "value": "Nothing in the ND-120 Verilog reads the crate position.",
+            "source": "V120S",
+            "page": "searched by the nd-120 session, not found",
+            "confidence": "open"
           }
         },
         {
@@ -8006,6 +8616,12 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
             "confidence": "read",
             "note": "880630 table source (blank), used M"
+          },
+          "nd120": {
+            "value": "Nothing in the ND-120 Verilog reads the crate position.",
+            "source": "V120S",
+            "page": "searched by the nd-120 session, not found",
+            "confidence": "open"
           }
         },
         {
@@ -8119,6 +8735,13 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
             "confidence": "read",
             "note": "From the termination fact (ND-100-BUS termination, 880630): a 180 ohm resistor to +5V and a 390 ohm resistor to GND at each end of the bus. The two ends in parallel give 90 ohm up and 195 ohm down, a divider that rests at 5 x 195/285 = 3.42 V (Thevenin 61.6 ohm), which is above the 2.4 V logical-0 limit (Appendix F): with nobody driving, the line is high, not active (lines are active low). The simulator does not use resistance: it puts a pull-up (H) on the line (owner's decision 2026-11-30, docs/BUGS.md B36)."
+          },
+          "nd120Receive": {
+            "value": "Not driven onto the plug. RN3 pull-up. Read through 33C, not synchronised, into CGA_INTR_IRSRC as request bit 1.",
+            "source": "V120S",
+            "page": "CPU-BOARD-3202/circuit/ND3202D.v lines 40-44, 561-565, 982, 1117",
+            "confidence": "read",
+            "note": "The request bit number is from the nd-120 session; the line into CGA_INTR_IRSRC was not followed here."
           }
         },
         {
@@ -8232,6 +8855,13 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
             "confidence": "read",
             "note": "From the termination fact (ND-100-BUS termination, 880630): a 180 ohm resistor to +5V and a 390 ohm resistor to GND at each end of the bus. The two ends in parallel give 90 ohm up and 195 ohm down, a divider that rests at 5 x 195/285 = 3.42 V (Thevenin 61.6 ohm), which is above the 2.4 V logical-0 limit (Appendix F): with nobody driving, the line is high, not active (lines are active low). The simulator does not use resistance: it puts a pull-up (H) on the line (owner's decision 2026-11-30, docs/BUGS.md B36)."
+          },
+          "nd120Receive": {
+            "value": "Not driven onto the plug. RN3 pull-up. Read through 33C, not synchronised, into CGA_INTR_IRSRC as request bit 3. On-board I/O is ANDed into the internal copy.",
+            "source": "V120S",
+            "page": "CPU-BOARD-3202/circuit/ND3202D.v lines 40-44, 561-565, 982, 1117",
+            "confidence": "read",
+            "note": "The request bit number is from the nd-120 session; the line into CGA_INTR_IRSRC was not followed here."
           }
         },
         {
@@ -8345,6 +8975,13 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
             "confidence": "read",
             "note": "From the termination fact (ND-100-BUS termination, 880630): a 180 ohm resistor to +5V and a 390 ohm resistor to GND at each end of the bus. The two ends in parallel give 90 ohm up and 195 ohm down, a divider that rests at 5 x 195/285 = 3.42 V (Thevenin 61.6 ohm), which is above the 2.4 V logical-0 limit (Appendix F): with nobody driving, the line is high, not active (lines are active low). The simulator does not use resistance: it puts a pull-up (H) on the line (owner's decision 2026-11-30, docs/BUGS.md B36)."
+          },
+          "nd120Receive": {
+            "value": "Not driven onto the plug. RN3 pull-up. Read through 33C, not synchronised, into CGA_INTR_IRSRC as request bit 15.",
+            "source": "V120S",
+            "page": "CPU-BOARD-3202/circuit/ND3202D.v lines 40-44, 561-565, 982, 1117",
+            "confidence": "read",
+            "note": "The request bit number is from the nd-120 session; the line into CGA_INTR_IRSRC was not followed here."
           }
         },
         {
@@ -8458,6 +9095,30 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
             "confidence": "read",
             "note": "From the termination fact (ND-100-BUS termination, 880630): a 180 ohm resistor to +5V and a 390 ohm resistor to GND at each end of the bus. The two ends in parallel give 90 ohm up and 195 ohm down, a divider that rests at 5 x 195/285 = 3.42 V (Thevenin 61.6 ohm), which is above the 2.4 V logical-0 limit (Appendix F): with nobody driving, the line is high, not active (lines are active low). The simulator does not use resistance: it puts a pull-up (H) on the line (owner's decision 2026-11-30, docs/BUGS.md B36)."
+          },
+          "nd120Drive": {
+            "value": "BDAP~ = NAND(DAP, BDRY50~). DAP is set in PAL 44401B state s by CACT AND CACT25.",
+            "source": "V120S",
+            "page": "CPU-BOARD-3202/circuit/BIF_BCTL_BDRV_7.v lines 217-223 (GATES_7); PAL/PAL_44401B.v lines 125-133",
+            "confidence": "read"
+          },
+          "nd120Receive": {
+            "value": "Read back through 5C as BDAP50 into PAL 44304E (BACT, CLKBD) and the BDRY terms of the memory PAL 44310D.",
+            "source": "V120S",
+            "page": "PAL/PAL_44310D.v lines 79-88",
+            "confidence": "read"
+          },
+          "nd120Driver": {
+            "value": "7438 open collector",
+            "source": "V120D",
+            "page": "driver list",
+            "confidence": "inferred"
+          },
+          "nd120Timing": {
+            "value": "Goes high again 2 ticks after BDRY~ at the end of an IOX.",
+            "source": "V120PR",
+            "page": "loki_bus_timing_probe.py (uncommitted)",
+            "confidence": "inferred"
           }
         },
         {
@@ -8571,6 +9232,24 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
             "confidence": "read",
             "note": "From the termination fact (ND-100-BUS termination, 880630): a 180 ohm resistor to +5V and a 390 ohm resistor to GND at each end of the bus. The two ends in parallel give 90 ohm up and 195 ohm down, a divider that rests at 5 x 195/285 = 3.42 V (Thevenin 61.6 ohm), which is above the 2.4 V logical-0 limit (Appendix F): with nobody driving, the line is high, not active (lines are active low). The simulator does not use resistance: it puts a pull-up (H) on the line (owner's decision 2026-11-30, docs/BUGS.md B36)."
+          },
+          "nd120Drive": {
+            "value": "74F241 at 3A, output 1Y2 = NOT MIS0 while EIOD~ is low; 3-state, no pull-up on the board. EIOD = IORQ AND state s AND CACT AND CACT25 AND /BDRY50 AND CC2.",
+            "source": "V120S",
+            "page": "CPU-BOARD-3202/circuit/BIF_BCTL_BDRV_7.v lines 254-270; PAL/PAL_44401B.v line 139",
+            "confidence": "read"
+          },
+          "nd120Receive": {
+            "value": "Read as BIOXE_n_IN by PAL 44310D: BDRY hold and the ECCR IOX decode.",
+            "source": "V120S",
+            "page": "CPU-BOARD-3202/circuit/ND3202D.v lines 81, 774; PAL/PAL_44310D.v lines 82-112",
+            "confidence": "read"
+          },
+          "nd120Timing": {
+            "value": "Data on BD 2 ticks before BIOXE~ falls; BIOXE~ goes high 2 ticks after BDRY~.",
+            "source": "V120PR",
+            "page": "loki_bus_timing_probe.py (uncommitted)",
+            "confidence": "inferred"
           }
         },
         {
@@ -8684,6 +9363,18 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
             "confidence": "read",
             "note": "From the termination fact (ND-100-BUS termination, 880630): a 180 ohm resistor to +5V standby and a 390 ohm resistor to GND at each end of the bus. The two ends in parallel give 90 ohm up and 195 ohm down, a divider that rests at 5 x 195/285 = 3.42 V (Thevenin 61.6 ohm), which is above the 2.4 V logical-0 limit (Appendix F): with nobody driving, the line is high, not active (lines are active low). The simulator does not use resistance: it puts a pull-up (H) on the line (owner's decision 2026-11-30, docs/BUGS.md B36)."
+          },
+          "nd120Drive": {
+            "value": "BMEM~ = NAND(IBDRY~, MEM OR (IBREQ AND /IOD)). MEM is arbiter output Q3: refresh, CPU memory and DMA cycles, forced on in master reset. Also low while a DMA request waits outside an IOD cycle (the Verilog comment says this 'freezes' the DMA request status, citing ND-06.016.01 p.140 - that page not checked here). Ends on the raw BDRY~. No bus receiver on the CPU.",
+            "source": "V120S",
+            "page": "CPU-BOARD-3202/circuit/BIF_BCTL_BDRV_7.v line 55, lines 193-231 (GATES_4, 5, 8); PAL/PAL_44801A.v lines 130-137",
+            "confidence": "read"
+          },
+          "nd120Driver": {
+            "value": "7438 open collector",
+            "source": "V120D",
+            "page": "driver list",
+            "confidence": "inferred"
           }
         },
         {
@@ -8769,6 +9460,12 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
             "confidence": "read",
             "note": ""
+          },
+          "nd120": {
+            "value": "The ND-120 CPU has no INIDENT/INGRANT/INCONTR/OUTCONTR pins: it is the head of every chain.",
+            "source": "V120S",
+            "page": "CPU-BOARD-3202/circuit/ND3202D.v lines 33-85 (port list)",
+            "confidence": "read"
           }
         },
         {
@@ -8861,6 +9558,18 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
             "confidence": "read",
             "note": "880630 table source CDI, used DI"
+          },
+          "nd120Drive": {
+            "value": "74F241 at 3A, output 1Y1 = MIS0 while EIOD~ is low, else the RN3 pin 10 pull-up. MIS0 = 0 -> IDENT (OUTIDENT~ low, BIOXE~ high); MIS0 = 1 -> IOX. MIS0 comes from the 74LS374 at 21A. Same window as BIOXE~.",
+            "source": "V120S",
+            "page": "CPU-BOARD-3202/circuit/BIF_BCTL_BDRV_7.v lines 254-262; ND3202D.v lines 722-740",
+            "confidence": "read"
+          },
+          "nd120IdentNumber": {
+            "value": "Where the IDENT number travels on BD: not found in the ND-120 Verilog.",
+            "source": "V120S",
+            "page": "searched by the nd-120 session, not found",
+            "confidence": "open"
           }
         },
         {
@@ -8953,6 +9662,18 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
             "confidence": "read",
             "note": "880630 table source CD, used D"
+          },
+          "nd120Drive": {
+            "value": "OUTGRANT~ = NAND(GNT50, NOT(BDRY25 OR BDRY50) OR SEM), gate 2B pin 8; chip type not in the Verilog. Low on a DMA grant, let go at the first BDRY unless a semaphore holds it.",
+            "source": "V120S",
+            "page": "CPU-BOARD-3202/circuit/BIF_BCTL_BDRV_7.v lines 169-191, 233-239 (GATES_1, 3, 9)",
+            "confidence": "read"
+          },
+          "nd120Order": {
+            "value": "Order against BAPR~/BMEM~ not measured; from the logic BMEM~ is already low (request waiting) before the grant.",
+            "source": "V120S",
+            "page": "searched by the nd-120 session, not found",
+            "confidence": "open"
           }
         }
       ],
@@ -9061,6 +9782,18 @@ Each fact with the document it came from, the page, and how sure it is (read, in
         "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
         "confidence": "read",
         "note": "Recorded, not settled: neither table was changed. The 880630 document is eight years later than the 1980 manual and may describe a later bus. Exception: a17 was settled by the owner on 2026-11-30 (see the first entry)."
+      },
+      "nd120Notes": {
+        "source": "V120S",
+        "note": "Facts about the ND-120 CPU board as a whole, from the nd-120 Verilog working copy of 2026-11-30.",
+        "items": [
+          "Each bus line the CPU drives is read back as own output AND bus line (ND3202D.v lines 980-987).",
+          "Synchronising: two Am29C821 registers, 3D then 4D, on OSC give the 25/50/75 ns copies (BIF_BCTL_SYNC_8.v lines 129-200).",
+          "BINT14 does not exist on the bus: level 14 comes only from microcode, request bit 14 = NAND(FIDBO14, EMPID) (CGA_INTR_IRSRC.v lines 109-114). Which microcode sets it: not traced (open).",
+          "PROBE (V120PR): minimum gap between bus cycles 3 ticks = 76 ns; the grant is held until BDRY25, the next arbitration is on the next OSC edge.",
+          "DMA hold: no timer in the arbiter PAL; the grant lasts one cycle unless BRQ50 AND SEM AND GNT (PAL_44801A.v lines 111-112). The only limit is the refresh watchdog A631/TOUT (DECODE_DGA_POW.v lines 256, 468-496), giving BERROR~ + BDRY~ after 19.5-32.5 us (PROBE).",
+          "PROBE (V120PR): BERROR~ pulse 3 ticks = 76 ns. The nd-120 session calls this a correction of an earlier ~50 ns figure; no ~50 ns BERROR figure was found in this catalogue, so nothing was replaced."
+        ]
       }
     }
     ```
