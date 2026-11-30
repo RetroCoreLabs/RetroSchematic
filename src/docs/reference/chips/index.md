@@ -208,7 +208,7 @@ symbol drawings, and the sheets that use the chip. The file format is in
 | [AM29864](AM29864.md) | 9-bit bus transceiver, inverting, 3-state | DIP-24 |  |
 | [AM9517_4PC](AM9517_4PC.md) | Am9517A-4 multimode DMA controller, four channels, 4 MHz grade, molded (plastic) DIP | DIP-40 |  |
 | [COM2601](COM2601.md) | Universal synchronous receiver/transmitter (USRT) | DIP-40 | 1 |
-| [DC1035T](DC1035T.md) | 100 ns delay line with 10 ns taps |  |  |
+| [DC1035T](DC1035T.md) | 100 ns delay line with 10 ns taps | 14 pins (pins 1-14 as numbered on the ND drawings; case not known) |  |
 | [FD1797_02](FD1797_02.md) | Floppy disk formatter/controller, single and double density, true data bus, side select output (FD1797-02) | DIP-40 |  |
 | [HP5082_7433](HP5082_7433.md) | Three-digit seven-segment red LED display, one common cathode per digit | DIP-12 |  |
 | [ICL7660](ICL7660.md) | CMOS voltage converter (charge pump: positive supply to negative) | DIP-8 |  |

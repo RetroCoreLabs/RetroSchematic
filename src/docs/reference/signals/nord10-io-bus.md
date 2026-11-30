@@ -270,6 +270,7 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | description | Bus address bit 12. Use on I/O cards not documented in the sources found. | N10S | section 3.3 IOX | inferred | BA11-BA17 are wired to every I/O position but their I/O meaning is open. |
 | nameInF612 | BA12 |  |  |  |  |
 | level | tri-state TTL | F612 | figure 7.4 'Signal distribution I/O bus B and C rack', section 7.4 | read |  |
+| idle | open | DRW | sheet 2A10 I/O ADDRESS 1010/VI, PDF page 13 | open | Sheet 2A10 drives BA0-BA11 only; no driver or resistor for this line was found on the CPU's I/O cards, so what it reads when nobody drives it is not known and the simulator leaves it Z. |
 
 ### BA13
 
@@ -282,6 +283,7 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | description | Bus address bit 13. Use on I/O cards not documented in the sources found. | N10S | section 3.3 IOX | inferred | BA11-BA17 are wired to every I/O position but their I/O meaning is open. |
 | nameInF612 | BA13 |  |  |  |  |
 | level | tri-state TTL | F612 | figure 7.4 'Signal distribution I/O bus B and C rack', section 7.4 | read |  |
+| idle | open | DRW | sheet 2A10 I/O ADDRESS 1010/VI, PDF page 13 | open | Sheet 2A10 drives BA0-BA11 only; no driver or resistor for this line was found on the CPU's I/O cards, so what it reads when nobody drives it is not known and the simulator leaves it Z. |
 
 ### BA14
 
@@ -294,6 +296,7 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | description | Bus address bit 14. Use on I/O cards not documented in the sources found. | N10S | section 3.3 IOX | inferred | BA11-BA17 are wired to every I/O position but their I/O meaning is open. |
 | nameInF612 | BA14 |  |  |  |  |
 | level | tri-state TTL | F612 | figure 7.4 'Signal distribution I/O bus B and C rack', section 7.4 | read |  |
+| idle | open | DRW | sheet 2A10 I/O ADDRESS 1010/VI, PDF page 13 | open | Sheet 2A10 drives BA0-BA11 only; no driver or resistor for this line was found on the CPU's I/O cards, so what it reads when nobody drives it is not known and the simulator leaves it Z. |
 
 ### BA15
 
@@ -306,6 +309,7 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | description | Bus address bit 15. Use on I/O cards not documented in the sources found. | N10S | section 3.3 IOX | inferred | BA11-BA17 are wired to every I/O position but their I/O meaning is open. |
 | nameInF612 | BA15 |  |  |  |  |
 | level | tri-state TTL | F612 | figure 7.4 'Signal distribution I/O bus B and C rack', section 7.4 | read |  |
+| idle | open | DRW | sheet 2A10 I/O ADDRESS 1010/VI, PDF page 13 | open | Sheet 2A10 drives BA0-BA11 only; no driver or resistor for this line was found on the CPU's I/O cards, so what it reads when nobody drives it is not known and the simulator leaves it Z. |
 
 ### BA16
 
@@ -318,6 +322,7 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | description | Bus address bit 16. Use on I/O cards not documented in the sources found. | N10S | section 3.3 IOX | inferred | BA11-BA17 are wired to every I/O position but their I/O meaning is open. |
 | nameInF612 | BA16 |  |  |  |  |
 | level | tri-state TTL | F612 | figure 7.4 'Signal distribution I/O bus B and C rack', section 7.4 | read |  |
+| idle | open | DRW | sheet 2A10 I/O ADDRESS 1010/VI, PDF page 13 | open | Sheet 2A10 drives BA0-BA11 only; no driver or resistor for this line was found on the CPU's I/O cards, so what it reads when nobody drives it is not known and the simulator leaves it Z. |
 
 ### BA17
 
@@ -330,6 +335,7 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | description | Bus address bit 17. Use on I/O cards not documented in the sources found. | N10S | section 3.3 IOX | inferred | BA11-BA17 are wired to every I/O position but their I/O meaning is open. |
 | nameInF612 | BA17 |  |  |  |  |
 | level | tri-state TTL | F612 | figure 7.4 'Signal distribution I/O bus B and C rack', section 7.4 | read |  |
+| idle | open | DRW | sheet 2A10 I/O ADDRESS 1010/VI, PDF page 13 | open | Sheet 2A10 drives BA0-BA11 only; no driver or resistor for this line was found on the CPU's I/O cards, so what it reads when nobody drives it is not known and the simulator leaves it Z. |
 
 ### BD0
 
@@ -343,6 +349,7 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | description | Bus data bit 0 (16-bit data word between the CPU A register and the card). | N10S | section 3.3 IOX | inferred | From the IOX description (A register to/from device) and the name. |
 | nameInF612 | BD0 |  |  |  |  |
 | level | tri-state TTL | F612 | figure 7.4 'Signal distribution I/O bus B and C rack', section 7.4 | read |  |
+| idle | {"pull": "up", "resistor": "1 kohm", "to": "+5V"} | DRW | sheet 2A11 I/O DATA 1011/II, PDF page 14: pin 4 of the A24 card | read | The 1K resistor to +5 V is drawn in full on this line. Not active level: +5 V = logical 0 (ND-06.012.01 figure 7.4). |
 
 ### BD1
 
@@ -356,6 +363,7 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | description | Bus data bit 1 (16-bit data word between the CPU A register and the card). | N10S | section 3.3 IOX | inferred | From the IOX description (A register to/from device) and the name. |
 | nameInF612 | BD1 |  |  |  |  |
 | level | tri-state TTL | F612 | figure 7.4 'Signal distribution I/O bus B and C rack', section 7.4 | read |  |
+| idle | {"pull": "up", "resistor": "1 kohm", "to": "+5V"} | DRW | sheet 2A11 I/O DATA 1011/II, PDF page 14: pin 6 of the A24 card | inferred | This line carries the short fork mark that BD0 and BD12 have where their 1K to +5 V is drawn in full; that the mark means the same 1K is inferred from the title block 'Ajourfort: 16 motstander a 1K inntegnet 13.7.73' (16 resistors of 1K drawn in), one per BD line. Not active level: +5 V = logical 0 (ND-06.012.01 figure 7.4). |
 
 ### BD2
 
@@ -369,6 +377,7 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | description | Bus data bit 2 (16-bit data word between the CPU A register and the card). | N10S | section 3.3 IOX | inferred | From the IOX description (A register to/from device) and the name. |
 | nameInF612 | BD2 |  |  |  |  |
 | level | tri-state TTL | F612 | figure 7.4 'Signal distribution I/O bus B and C rack', section 7.4 | read |  |
+| idle | {"pull": "up", "resistor": "1 kohm", "to": "+5V"} | DRW | sheet 2A11 I/O DATA 1011/II, PDF page 14: pin 8 of the A24 card | inferred | This line carries the short fork mark that BD0 and BD12 have where their 1K to +5 V is drawn in full; that the mark means the same 1K is inferred from the title block 'Ajourfort: 16 motstander a 1K inntegnet 13.7.73' (16 resistors of 1K drawn in), one per BD line. Not active level: +5 V = logical 0 (ND-06.012.01 figure 7.4). |
 
 ### BD3
 
@@ -382,6 +391,7 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | description | Bus data bit 3 (16-bit data word between the CPU A register and the card). | N10S | section 3.3 IOX | inferred | From the IOX description (A register to/from device) and the name. |
 | nameInF612 | BD3 |  |  |  |  |
 | level | tri-state TTL | F612 | figure 7.4 'Signal distribution I/O bus B and C rack', section 7.4 | read |  |
+| idle | {"pull": "up", "resistor": "1 kohm", "to": "+5V"} | DRW | sheet 2A11 I/O DATA 1011/II, PDF page 14: pin 10 of the A24 card | inferred | This line carries the short fork mark that BD0 and BD12 have where their 1K to +5 V is drawn in full; that the mark means the same 1K is inferred from the title block 'Ajourfort: 16 motstander a 1K inntegnet 13.7.73' (16 resistors of 1K drawn in), one per BD line. Not active level: +5 V = logical 0 (ND-06.012.01 figure 7.4). |
 
 ### BD4
 
@@ -395,6 +405,7 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | description | Bus data bit 4 (16-bit data word between the CPU A register and the card). | N10S | section 3.3 IOX | inferred | From the IOX description (A register to/from device) and the name. |
 | nameInF612 | BD4 |  |  |  |  |
 | level | tri-state TTL | F612 | figure 7.4 'Signal distribution I/O bus B and C rack', section 7.4 | read |  |
+| idle | {"pull": "up", "resistor": "1 kohm", "to": "+5V"} | DRW | sheet 2A11 I/O DATA 1011/II, PDF page 14: pin 12 of the A24 card | inferred | This line carries the short fork mark that BD0 and BD12 have where their 1K to +5 V is drawn in full; that the mark means the same 1K is inferred from the title block 'Ajourfort: 16 motstander a 1K inntegnet 13.7.73' (16 resistors of 1K drawn in), one per BD line. Not active level: +5 V = logical 0 (ND-06.012.01 figure 7.4). |
 
 ### BD5
 
@@ -408,6 +419,7 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | description | Bus data bit 5 (16-bit data word between the CPU A register and the card). | N10S | section 3.3 IOX | inferred | From the IOX description (A register to/from device) and the name. |
 | nameInF612 | BD5 |  |  |  |  |
 | level | tri-state TTL | F612 | figure 7.4 'Signal distribution I/O bus B and C rack', section 7.4 | read |  |
+| idle | {"pull": "up", "resistor": "1 kohm", "to": "+5V"} | DRW | sheet 2A11 I/O DATA 1011/II, PDF page 14: pin 14 of the A24 card | inferred | This line carries the short fork mark that BD0 and BD12 have where their 1K to +5 V is drawn in full; that the mark means the same 1K is inferred from the title block 'Ajourfort: 16 motstander a 1K inntegnet 13.7.73' (16 resistors of 1K drawn in), one per BD line. Not active level: +5 V = logical 0 (ND-06.012.01 figure 7.4). |
 
 ### BD6
 
@@ -421,6 +433,7 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | description | Bus data bit 6 (16-bit data word between the CPU A register and the card). | N10S | section 3.3 IOX | inferred | From the IOX description (A register to/from device) and the name. |
 | nameInF612 | BD6 |  |  |  |  |
 | level | tri-state TTL | F612 | figure 7.4 'Signal distribution I/O bus B and C rack', section 7.4 | read |  |
+| idle | {"pull": "up", "resistor": "1 kohm", "to": "+5V"} | DRW | sheet 2A11 I/O DATA 1011/II, PDF page 14: pin 16 of the A24 card | inferred | This line carries the short fork mark that BD0 and BD12 have where their 1K to +5 V is drawn in full; that the mark means the same 1K is inferred from the title block 'Ajourfort: 16 motstander a 1K inntegnet 13.7.73' (16 resistors of 1K drawn in), one per BD line. Not active level: +5 V = logical 0 (ND-06.012.01 figure 7.4). |
 
 ### BD7
 
@@ -434,6 +447,7 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | description | Bus data bit 7 (16-bit data word between the CPU A register and the card). | N10S | section 3.3 IOX | inferred | From the IOX description (A register to/from device) and the name. |
 | nameInF612 | BD7 |  |  |  |  |
 | level | tri-state TTL | F612 | figure 7.4 'Signal distribution I/O bus B and C rack', section 7.4 | read |  |
+| idle | {"pull": "up", "resistor": "1 kohm", "to": "+5V"} | DRW | sheet 2A11 I/O DATA 1011/II, PDF page 14: pin 18 of the A24 card | inferred | This line carries the short fork mark that BD0 and BD12 have where their 1K to +5 V is drawn in full; that the mark means the same 1K is inferred from the title block 'Ajourfort: 16 motstander a 1K inntegnet 13.7.73' (16 resistors of 1K drawn in), one per BD line. Not active level: +5 V = logical 0 (ND-06.012.01 figure 7.4). |
 
 ### BD8
 
@@ -447,6 +461,7 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | description | Bus data bit 8 (16-bit data word between the CPU A register and the card). | N10S | section 3.3 IOX | inferred | From the IOX description (A register to/from device) and the name. |
 | nameInF612 | BD8 |  |  |  |  |
 | level | tri-state TTL | F612 | figure 7.4 'Signal distribution I/O bus B and C rack', section 7.4 | read |  |
+| idle | {"pull": "up", "resistor": "1 kohm", "to": "+5V"} | DRW | sheet 2A11 I/O DATA 1011/II, PDF page 14: pin 20 of the A24 card | inferred | This line carries the short fork mark that BD0 and BD12 have where their 1K to +5 V is drawn in full; that the mark means the same 1K is inferred from the title block 'Ajourfort: 16 motstander a 1K inntegnet 13.7.73' (16 resistors of 1K drawn in), one per BD line. Not active level: +5 V = logical 0 (ND-06.012.01 figure 7.4). |
 
 ### BD9
 
@@ -460,6 +475,7 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | description | Bus data bit 9 (16-bit data word between the CPU A register and the card). | N10S | section 3.3 IOX | inferred | From the IOX description (A register to/from device) and the name. |
 | nameInF612 | BD9 |  |  |  |  |
 | level | tri-state TTL | F612 | figure 7.4 'Signal distribution I/O bus B and C rack', section 7.4 | read |  |
+| idle | {"pull": "up", "resistor": "1 kohm", "to": "+5V"} | DRW | sheet 2A11 I/O DATA 1011/II, PDF page 14: pin 22 of the A24 card | inferred | This line carries the short fork mark that BD0 and BD12 have where their 1K to +5 V is drawn in full; that the mark means the same 1K is inferred from the title block 'Ajourfort: 16 motstander a 1K inntegnet 13.7.73' (16 resistors of 1K drawn in), one per BD line. Not active level: +5 V = logical 0 (ND-06.012.01 figure 7.4). |
 
 ### BD10
 
@@ -473,6 +489,7 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | description | Bus data bit 10 (16-bit data word between the CPU A register and the card). | N10S | section 3.3 IOX | inferred | From the IOX description (A register to/from device) and the name. |
 | nameInF612 | BD10 |  |  |  |  |
 | level | tri-state TTL | F612 | figure 7.4 'Signal distribution I/O bus B and C rack', section 7.4 | read |  |
+| idle | {"pull": "up", "resistor": "1 kohm", "to": "+5V"} | DRW | sheet 2A11 I/O DATA 1011/II, PDF page 14: pin 24 of the A24 card | inferred | This line carries the short fork mark that BD0 and BD12 have where their 1K to +5 V is drawn in full; that the mark means the same 1K is inferred from the title block 'Ajourfort: 16 motstander a 1K inntegnet 13.7.73' (16 resistors of 1K drawn in), one per BD line. Not active level: +5 V = logical 0 (ND-06.012.01 figure 7.4). |
 
 ### BD11
 
@@ -486,6 +503,7 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | description | Bus data bit 11 (16-bit data word between the CPU A register and the card). | N10S | section 3.3 IOX | inferred | From the IOX description (A register to/from device) and the name. |
 | nameInF612 | BD11 |  |  |  |  |
 | level | tri-state TTL | F612 | figure 7.4 'Signal distribution I/O bus B and C rack', section 7.4 | read |  |
+| idle | {"pull": "up", "resistor": "1 kohm", "to": "+5V"} | DRW | sheet 2A11 I/O DATA 1011/II, PDF page 14: pin 26 of the A24 card | inferred | This line carries the short fork mark that BD0 and BD12 have where their 1K to +5 V is drawn in full; that the mark means the same 1K is inferred from the title block 'Ajourfort: 16 motstander a 1K inntegnet 13.7.73' (16 resistors of 1K drawn in), one per BD line. Not active level: +5 V = logical 0 (ND-06.012.01 figure 7.4). |
 
 ### BD12
 
@@ -499,6 +517,7 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | description | Bus data bit 12 (16-bit data word between the CPU A register and the card). | N10S | section 3.3 IOX | inferred | From the IOX description (A register to/from device) and the name. |
 | nameInF612 | BD12 |  |  |  |  |
 | level | tri-state TTL | F612 | figure 7.4 'Signal distribution I/O bus B and C rack', section 7.4 | read |  |
+| idle | {"pull": "up", "resistor": "1 kohm", "to": "+5V"} | DRW | sheet 2A11 I/O DATA 1011/II, PDF page 14: pin 28 of the A24 card | read | The 1K resistor to +5 V is drawn in full on this line. Not active level: +5 V = logical 0 (ND-06.012.01 figure 7.4). |
 
 ### BD13
 
@@ -512,6 +531,7 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | description | Bus data bit 13 (16-bit data word between the CPU A register and the card). | N10S | section 3.3 IOX | inferred | From the IOX description (A register to/from device) and the name. |
 | nameInF612 | BD13 |  |  |  |  |
 | level | tri-state TTL | F612 | figure 7.4 'Signal distribution I/O bus B and C rack', section 7.4 | read |  |
+| idle | {"pull": "up", "resistor": "1 kohm", "to": "+5V"} | DRW | sheet 2A11 I/O DATA 1011/II, PDF page 14: pin 30 of the A24 card | inferred | This line carries the short fork mark that BD0 and BD12 have where their 1K to +5 V is drawn in full; that the mark means the same 1K is inferred from the title block 'Ajourfort: 16 motstander a 1K inntegnet 13.7.73' (16 resistors of 1K drawn in), one per BD line. Not active level: +5 V = logical 0 (ND-06.012.01 figure 7.4). |
 
 ### BD14
 
@@ -525,6 +545,7 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | description | Bus data bit 14 (16-bit data word between the CPU A register and the card). | N10S | section 3.3 IOX | inferred | From the IOX description (A register to/from device) and the name. |
 | nameInF612 | BD14 |  |  |  |  |
 | level | tri-state TTL | F612 | figure 7.4 'Signal distribution I/O bus B and C rack', section 7.4 | read |  |
+| idle | {"pull": "up", "resistor": "1 kohm", "to": "+5V"} | DRW | sheet 2A11 I/O DATA 1011/II, PDF page 14: pin 32 of the A24 card | inferred | This line carries the short fork mark that BD0 and BD12 have where their 1K to +5 V is drawn in full; that the mark means the same 1K is inferred from the title block 'Ajourfort: 16 motstander a 1K inntegnet 13.7.73' (16 resistors of 1K drawn in), one per BD line. Not active level: +5 V = logical 0 (ND-06.012.01 figure 7.4). |
 
 ### BD15
 
@@ -538,6 +559,7 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | description | Bus data bit 15 (16-bit data word between the CPU A register and the card). | N10S | section 3.3 IOX | inferred | From the IOX description (A register to/from device) and the name. |
 | nameInF612 | BD15 |  |  |  |  |
 | level | tri-state TTL | F612 | figure 7.4 'Signal distribution I/O bus B and C rack', section 7.4 | read |  |
+| idle | {"pull": "up", "resistor": "1 kohm", "to": "+5V"} | DRW | sheet 2A11 I/O DATA 1011/II, PDF page 14: pin 34 of the A24 card | inferred | This line carries the short fork mark that BD0 and BD12 have where their 1K to +5 V is drawn in full; that the mark means the same 1K is inferred from the title block 'Ajourfort: 16 motstander a 1K inntegnet 13.7.73' (16 resistors of 1K drawn in), one per BD line. Not active level: +5 V = logical 0 (ND-06.012.01 figure 7.4). |
 
 ### BIOXE
 
@@ -564,6 +586,7 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | description | The addressed card says the transfer is an input (card to CPU). | S2A50 | 13C DINPUT from DEQL, 1A, 5A | inferred | On 2A50 INPUT is driven when the card is addressed and the register is a read register. The exact meaning in the NORD-10 bus protocol is not in any document found. |
 | nameInF612 | BINPUT |  |  |  |  |
 | level | tri-state TTL | F612 | figure 7.4 'Signal distribution I/O bus B and C rack', section 7.4 | read | Figure 7.4 counts this line as tri-state, but 2A50 drives it with a 7438 open-collector gate (read on the drawing). The sources DISAGREE. |
+| idle | {"pull": "up", "resistor": "1 kohm", "to": "+5V"} | DRW | sheet 2A27 I/O CONTROL 1027/VII, PDF page 34: pin 24 of the A22 card | read | A 1K resistor to +5 V is drawn on the A22 pin (the CPU's I/O control card). A22 pin 24 is BINPUT in the A22 connector list (Backwiring til NORD-10, PDF page 25, printed 23). Not active level: +5 V = logical 0 (ND-06.012.01 figure 7.4). |
 
 ### BCON
 
@@ -577,6 +600,7 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | description | The card answers that it recognised its address (connected). | S2A50 | 1A TCONNECT, 5A | inferred | From the 2A50 wiring (TCONNECT from the ident/address answer multiplexer). Exact protocol meaning open. Note: BCON in the backwiring list goes to positions A25-A31 only; its CPU-side end (A22 pin 28, unmarked) is read from the A22 page image. |
 | nameInF612 | BCONNECT |  |  |  |  |
 | level | tri-state TTL | F612 | figure 7.4 'Signal distribution I/O bus B and C rack', section 7.4 | read | Figure 7.4 counts this line as tri-state, but 2A50 drives it with a 7438 open-collector gate (read on the drawing). The sources DISAGREE. |
+| idle | {"pull": "up", "resistor": "1 kohm", "to": "+5V"} | DRW | sheet 2A27 I/O CONTROL 1027/VII, PDF page 34: pin 28 of the A22 card | read | A 1K resistor to +5 V is drawn on the A22 pin (the CPU's I/O control card). A22 pin 28 is BCON in the A22 connector list (Backwiring til NORD-10, PDF page 25, printed 23). Not active level: +5 V = logical 0 (ND-06.012.01 figure 7.4). |
 
 ### BINT10
 
@@ -590,6 +614,7 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | description | Interrupt request on program level 10. Levels 15, 13, 12, 11 and 10 are the ones available to external devices. | N10S | section 4.1.3 Vectored interrupt identification | inferred | The list of external levels is read; that this line is the request for that level is inferred from the name (and from 2A50, which drives LEV10/LEV12 on pins 27/35). |
 | nameInF612 | INT10 |  |  |  |  |
 | level | open collector | F612 | figure 7.4 'Signal distribution I/O bus B and C rack', section 7.4 | read |  |
+| idle | {"pull": "up", "resistor": "1 kohm", "to": "+5V"} | DRW | sheet 2A27 I/O CONTROL 1027/VII, PDF page 34: pin 30 of the A22 card | read | A 1K resistor to +5 V is drawn on the A22 pin (the CPU's I/O control card). A22 pin 30 is BINT10 in the A22 connector list (Backwiring til NORD-10, PDF page 25, printed 23). Not active level: +5 V = logical 0 (ND-06.012.01 figure 7.4). |
 
 ### BINT11
 
@@ -602,6 +627,7 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | description | Interrupt request on program level 11. Levels 15, 13, 12, 11 and 10 are the ones available to external devices. | N10S | section 4.1.3 Vectored interrupt identification | inferred | The list of external levels is read; that this line is the request for that level is inferred from the name (and from 2A50, which drives LEV10/LEV12 on pins 27/35). |
 | nameInF612 | INT11 |  |  |  |  |
 | level | open collector | F612 | figure 7.4 'Signal distribution I/O bus B and C rack', section 7.4 | read |  |
+| idle | {"pull": "up", "resistor": "1 kohm", "to": "+5V"} | DRW | sheet 2A27 I/O CONTROL 1027/VII, PDF page 34: pin 32 of the A22 card | read | A 1K resistor to +5 V is drawn on the A22 pin (the CPU's I/O control card). A22 pin 32 is BINT11 in the A22 connector list (Backwiring til NORD-10, PDF page 25, printed 23). Not active level: +5 V = logical 0 (ND-06.012.01 figure 7.4). |
 
 ### BINT12
 
@@ -615,6 +641,7 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | description | Interrupt request on program level 12. Levels 15, 13, 12, 11 and 10 are the ones available to external devices. | N10S | section 4.1.3 Vectored interrupt identification | inferred | The list of external levels is read; that this line is the request for that level is inferred from the name (and from 2A50, which drives LEV10/LEV12 on pins 27/35). |
 | nameInF612 | INT12 |  |  |  |  |
 | level | open collector | F612 | figure 7.4 'Signal distribution I/O bus B and C rack', section 7.4 | read |  |
+| idle | {"pull": "up", "resistor": "1 kohm", "to": "+5V"} | DRW | sheet 2A27 I/O CONTROL 1027/VII, PDF page 34: pin 34 of the A22 card | read | A 1K resistor to +5 V is drawn on the A22 pin (the CPU's I/O control card). A22 pin 34 is BINT12 in the A22 connector list (Backwiring til NORD-10, PDF page 25, printed 23). Not active level: +5 V = logical 0 (ND-06.012.01 figure 7.4). |
 
 ### BINT13
 
@@ -627,6 +654,7 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | description | Interrupt request on program level 13. Levels 15, 13, 12, 11 and 10 are the ones available to external devices. | N10S | section 4.1.3 Vectored interrupt identification | inferred | The list of external levels is read; that this line is the request for that level is inferred from the name (and from 2A50, which drives LEV10/LEV12 on pins 27/35). |
 | nameInF612 | INT13 |  |  |  |  |
 | level | open collector | F612 | figure 7.4 'Signal distribution I/O bus B and C rack', section 7.4 | read |  |
+| idle | {"pull": "up", "resistor": "1 kohm", "to": "+5V"} | DRW | sheet 2A27 I/O CONTROL 1027/VII, PDF page 34: pin 36 of the A22 card | read | A 1K resistor to +5 V is drawn on the A22 pin (the CPU's I/O control card). A22 pin 36 is BINT13 in the A22 connector list (Backwiring til NORD-10, PDF page 25, printed 23). Not active level: +5 V = logical 0 (ND-06.012.01 figure 7.4). |
 
 ### BINT15
 
@@ -639,6 +667,7 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | description | Interrupt request on program level 15. Levels 15, 13, 12, 11 and 10 are the ones available to external devices. | N10S | section 4.1.3 Vectored interrupt identification | inferred | The list of external levels is read; that this line is the request for that level is inferred from the name (and from 2A50, which drives LEV10/LEV12 on pins 27/35). |
 | nameInF612 | INT15 |  |  |  |  |
 | level | open collector | F612 | figure 7.4 'Signal distribution I/O bus B and C rack', section 7.4 | read |  |
+| idle | {"pull": "up", "resistor": "1 kohm", "to": "+5V"} | DRW | sheet 2A27 I/O CONTROL 1027/VII, PDF page 34: pin 40 of the A22 card | read | A 1K resistor to +5 V is drawn on the A22 pin (the CPU's I/O control card). A22 pin 40 is BINT15 in the A22 connector list (Backwiring til NORD-10, PDF page 25, printed 23). Not active level: +5 V = logical 0 (ND-06.012.01 figure 7.4). |
 
 ### BIDENT / IDENTn (chain in)
 
@@ -716,6 +745,7 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | description | open |  |  | open | Figure 7.4 has MPX ADDRESS on this pin; the backwiring list has RESTART. Which is right for which rack is OPEN. |
 | nameInF612 | MPX ADDRESS |  |  |  |  |
 | level | tri-state TTL | F612 | figure 7.4 'Signal distribution I/O bus B and C rack', section 7.4 | read |  |
+| idle | {"pull": "up", "resistor": "1 kohm", "to": "+5V"} | DRW | sheet 2A27 I/O CONTROL 1027/VII, PDF page 34: pin 26 of the A22 card | read | A 1K resistor to +5 V is drawn on the A22 pin (the CPU's I/O control card). A22 pin 26 is RESTART in the A22 connector list (Backwiring til NORD-10, PDF page 25, printed 23). Not active level: +5 V = logical 0 (ND-06.012.01 figure 7.4). |
 
 ### IOTE
 
@@ -740,6 +770,7 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | description | open |  |  | open | Figure 7.4 has DMA DATA READY on this pin; the backwiring list has BSKIP. Which is right for which rack is OPEN. |
 | nameInF612 | DMA DATA READY |  |  |  |  |
 | level | tri-state TTL | F612 | figure 7.4 'Signal distribution I/O bus B and C rack', section 7.4 | read |  |
+| idle | {"pull": "up", "resistor": "1 kohm", "to": "+5V"} | DRW | sheet 2A27 I/O CONTROL 1027/VII, PDF page 34: pin 48 of the A22 card | read | A 1K resistor to +5 V is drawn on the A22 pin (the CPU's I/O control card). A22 pin 48 is BSKIP in the A22 connector list (Backwiring til NORD-10, PDF page 25, printed 23). Not active level: +5 V = logical 0 (ND-06.012.01 figure 7.4). |
 
 ### BFQ1
 
@@ -812,8 +843,11 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 |---|---|---|
 | BW | Backwiring til NORD-10 (A/S Norsk Data-Elektronikk): connector specification list, connector lists per card position, signal code list | Typed wiring list of the NORD-10 CPU crate. The connector lists of A22 and A25 were checked against the page images; the OCR of the other slot pages agrees with them pin for pin. |
 | S2A50 | NORD-10 drawings, sheet 2A50 SYNCHRONOUS MODEM BUFFER 1050 (1973), as read pin by pin in this repository (sheets/nord-10/1050-sync-modem-buffer.rsc, docs/2A50-reading.md) | The names the card drawing uses (LEV10, IOXE, MC ...) differ from the backplane names (BINT10, BIOXE, BMCL ...); the pin numbers match. |
-| N10S | ND-06.008.01 NORD-10/S Reference Manual, Revision A | Sections 3.3 (IOX), IDENT instruction, 4.1 (Input/Output hardware) and 4.1.3 (vectored interrupt identification). It refers to the NORD-10 Input/Output manual ND-06.004 for signal levels, definitions and timing; that manual was NOT found on this machine. |
+| N10S | ND-06.008.01 NORD-10/S Reference Manual, Revision A | Sections 3.3 (IOX), IDENT instruction, 4.1 (Input/Output hardware) and 4.1.3 (vectored interrupt identification). It refers to the NORD-10 Input/Output manual ND-06.004 for signal levels, definitions and timing; that manual was found later and is source IO04. |
 | F612 | ND manual ND-06.012.01: figure 3.1 'I/O slot/plug layout' (page 3-3) and figure 7.4 'Signal distribution I/O bus B and C rack' (section 7.4) | Read from the owner's screenshots of the two figures (2026-11-24); the rest of the manual has not been read here. Figure 7.4 is drawn for the 'I/O bus B and C rack'; whether that rack is wired exactly like the I/O positions A25-A32 of the CPU crate in Backwiring til NORD-10 is OPEN - where the two disagree (pins 6-9, 19, 47, 51) both readings are kept and named. |
+| IO04 | ND-06.004.01 NORD-10 Input/Output System (April 1974) | Read from the page images: printed pages 6-1 to 6-3 (the IOX transfer, Fig. 3 input and Fig. 4 output) and 9-1/9-2 (electrical). Logic 1 is the low level. |
+| IO12 | ND-06.012.01 NORD-10/S Input/Output System | Second source for the IOX cycle: Fig. 2.3, the page after it and Fig. 2.5 (PDF pages 25, 28 and 29). It gives the timeout as 5-6 us. |
+| DRW | NORD-10 drawings (A/S Norsk Data-Elektronikk): sheet 2A10 I/O ADDRESS 1010/VI (PDF page 13), sheet 2A11 I/O DATA 1011/II (PDF page 14), sheet 2A27 I/O CONTROL 1027/VII (PDF page 34) | The CPU's own I/O cards: 1010 sits at A23, 1011 at A24, 1027 at A22 (Backwiring til NORD-10 connector lists, PDF pages 25-27). Read from the page images 2026-11-29. |
 
 ??? abstract "The catalogue file, nd-bus-nord10.json"
 
@@ -848,12 +882,63 @@ Each fact with the document it came from, the page, and how sure it is (read, in
         {
           "id": "N10S",
           "document": "ND-06.008.01 NORD-10/S Reference Manual, Revision A",
-          "note": "Sections 3.3 (IOX), IDENT instruction, 4.1 (Input/Output hardware) and 4.1.3 (vectored interrupt identification). It refers to the NORD-10 Input/Output manual ND-06.004 for signal levels, definitions and timing; that manual was NOT found on this machine."
+          "note": "Sections 3.3 (IOX), IDENT instruction, 4.1 (Input/Output hardware) and 4.1.3 (vectored interrupt identification). It refers to the NORD-10 Input/Output manual ND-06.004 for signal levels, definitions and timing; that manual was found later and is source IO04."
         },
         {
           "id": "F612",
           "document": "ND manual ND-06.012.01: figure 3.1 'I/O slot/plug layout' (page 3-3) and figure 7.4 'Signal distribution I/O bus B and C rack' (section 7.4)",
           "note": "Read from the owner's screenshots of the two figures (2026-11-24); the rest of the manual has not been read here. Figure 7.4 is drawn for the 'I/O bus B and C rack'; whether that rack is wired exactly like the I/O positions A25-A32 of the CPU crate in Backwiring til NORD-10 is OPEN - where the two disagree (pins 6-9, 19, 47, 51) both readings are kept and named."
+        },
+        {
+          "id": "IO04",
+          "document": "ND-06.004.01 NORD-10 Input/Output System (April 1974)",
+          "note": "Read from the page images: printed pages 6-1 to 6-3 (the IOX transfer, Fig. 3 input and Fig. 4 output) and 9-1/9-2 (electrical). Logic 1 is the low level."
+        },
+        {
+          "id": "IO12",
+          "document": "ND-06.012.01 NORD-10/S Input/Output System",
+          "note": "Second source for the IOX cycle: Fig. 2.3, the page after it and Fig. 2.5 (PDF pages 25, 28 and 29). It gives the timeout as 5-6 us."
+        },
+        {
+          "id": "DRW",
+          "document": "NORD-10 drawings (A/S Norsk Data-Elektronikk): sheet 2A10 I/O ADDRESS 1010/VI (PDF page 13), sheet 2A11 I/O DATA 1011/II (PDF page 14), sheet 2A27 I/O CONTROL 1027/VII (PDF page 34)",
+          "note": "The CPU's own I/O cards: 1010 sits at A23, 1011 at A24, 1027 at A22 (Backwiring til NORD-10 connector lists, PDF pages 25-27). Read from the page images 2026-11-29."
+        }
+      ],
+      "cycles": [
+        {
+          "name": "iox write",
+          "source": "IO04",
+          "page": "printed pages 6-1 to 6-3, Fig. 4 (output)",
+          "steps": [
+            "set BA = {address}",
+            "set BD = {value}",
+            "wait 200 ns",
+            "set BIOXE 0",
+            "await BCON active max 5 us",
+            "wait 200 ns",
+            "set BIOXE 1",
+            "wait 200 ns"
+          ],
+          "note": "From ND-06.004.01 Fig. 4: BA and BD valid at least 200 ns (t0) before IOXE; IOXE active; the card answers CONNECT (BCON) within 0 to 5 us, or the CPU gives a level-14 timeout (ND-06.004.01 6-1: 5 us; ND-06.012.01 says 5-6 us); IOXE drops about 200 ns (t2) after BCON; BA and BD held at least 200 ns (t3) after. The card drops BCON when IOXE drops; no document gives a time for that, so the cycle does not wait for it. The times used are the minimums the document gives. The CPU does not let BA or BD go at the end (NORD-10 drawings, read 2026-11-29): BA0-BA11 come from DM8831 drivers with their disables tied to GND (sheet 2A10 I/O ADDRESS 1010/VI, PDF page 13), so the latched address stays on the bus; BD comes from DM8831 drivers disabled only while BINPUT is active (sheet 2A11 I/O DATA 1011/II, PDF page 14), so the written value stays on BD (see cpuDrivers). Fig. 4's end of the VALID window says only that the value may change after t3, not that the lines are let go. BA12-BA17 have no driver on those sheets and stay as they are."
+        },
+        {
+          "name": "iox read",
+          "source": "IO04",
+          "page": "printed pages 6-1 to 6-3, Fig. 3 (input)",
+          "steps": [
+            "set BA = {address}",
+            "set BD = {wda}",
+            "wait 200 ns",
+            "set BIOXE 0",
+            "await BCON active max 5 us",
+            "wait 200 ns",
+            "read BD",
+            "set BIOXE 1",
+            "wait 200 ns"
+          ],
+          "note": "From ND-06.004.01 Fig. 3: as the write, and the card gives BCON and BINPUT together with its data on BD, stable until IOXE ends. iox read ADDRESS wda=VALUE: the CPU drives that value on BD at the start; without it the CPU's BD drivers keep the value they hold (they are always on, sheet 2A11 I/O DATA 1011/II, PDF page 14), so the step is left out. The CPU's BD drivers are switched off by BINPUT, not by a fixed time: their DM8831 disable inputs are on LINPUT1 = (BINPUT)1 (sheet 2A11, PDF page 14), so BD is the card's while the card holds BINPUT and the CPU's again when BINPUT drops (cpuDrivers in this file). A BD line the card does not drive then reads the bus pull-up: 1K to +5 V on the A24 I/O DATA card = logical 0. Timeout 5 us (ND-06.004.01 6-1; ND-06.012.01 says 5-6 us). Inferred: the moment the data is read (at the end of t2, just before IOXE drops). BA stays driven (sheet 2A10, PDF page 13). The card drops BCON and BINPUT when IOXE drops, with no time given, so the cycle does not wait for that.",
+          "wdaNotGiven": "keep"
         }
       ],
       "signals": [
@@ -1457,6 +1542,13 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "source": "F612",
             "page": "figure 7.4 'Signal distribution I/O bus B and C rack', section 7.4",
             "confidence": "read"
+          },
+          "idle": {
+            "value": "open",
+            "source": "DRW",
+            "page": "sheet 2A10 I/O ADDRESS 1010/VI, PDF page 13",
+            "confidence": "open",
+            "note": "Sheet 2A10 drives BA0-BA11 only; no driver or resistor for this line was found on the CPU's I/O cards, so what it reads when nobody drives it is not known and the simulator leaves it Z."
           }
         },
         {
@@ -1501,6 +1593,13 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "source": "F612",
             "page": "figure 7.4 'Signal distribution I/O bus B and C rack', section 7.4",
             "confidence": "read"
+          },
+          "idle": {
+            "value": "open",
+            "source": "DRW",
+            "page": "sheet 2A10 I/O ADDRESS 1010/VI, PDF page 13",
+            "confidence": "open",
+            "note": "Sheet 2A10 drives BA0-BA11 only; no driver or resistor for this line was found on the CPU's I/O cards, so what it reads when nobody drives it is not known and the simulator leaves it Z."
           }
         },
         {
@@ -1545,6 +1644,13 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "source": "F612",
             "page": "figure 7.4 'Signal distribution I/O bus B and C rack', section 7.4",
             "confidence": "read"
+          },
+          "idle": {
+            "value": "open",
+            "source": "DRW",
+            "page": "sheet 2A10 I/O ADDRESS 1010/VI, PDF page 13",
+            "confidence": "open",
+            "note": "Sheet 2A10 drives BA0-BA11 only; no driver or resistor for this line was found on the CPU's I/O cards, so what it reads when nobody drives it is not known and the simulator leaves it Z."
           }
         },
         {
@@ -1589,6 +1695,13 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "source": "F612",
             "page": "figure 7.4 'Signal distribution I/O bus B and C rack', section 7.4",
             "confidence": "read"
+          },
+          "idle": {
+            "value": "open",
+            "source": "DRW",
+            "page": "sheet 2A10 I/O ADDRESS 1010/VI, PDF page 13",
+            "confidence": "open",
+            "note": "Sheet 2A10 drives BA0-BA11 only; no driver or resistor for this line was found on the CPU's I/O cards, so what it reads when nobody drives it is not known and the simulator leaves it Z."
           }
         },
         {
@@ -1633,6 +1746,13 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "source": "F612",
             "page": "figure 7.4 'Signal distribution I/O bus B and C rack', section 7.4",
             "confidence": "read"
+          },
+          "idle": {
+            "value": "open",
+            "source": "DRW",
+            "page": "sheet 2A10 I/O ADDRESS 1010/VI, PDF page 13",
+            "confidence": "open",
+            "note": "Sheet 2A10 drives BA0-BA11 only; no driver or resistor for this line was found on the CPU's I/O cards, so what it reads when nobody drives it is not known and the simulator leaves it Z."
           }
         },
         {
@@ -1677,6 +1797,13 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "source": "F612",
             "page": "figure 7.4 'Signal distribution I/O bus B and C rack', section 7.4",
             "confidence": "read"
+          },
+          "idle": {
+            "value": "open",
+            "source": "DRW",
+            "page": "sheet 2A10 I/O ADDRESS 1010/VI, PDF page 13",
+            "confidence": "open",
+            "note": "Sheet 2A10 drives BA0-BA11 only; no driver or resistor for this line was found on the CPU's I/O cards, so what it reads when nobody drives it is not known and the simulator leaves it Z."
           }
         },
         {
@@ -1724,6 +1851,17 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "source": "F612",
             "page": "figure 7.4 'Signal distribution I/O bus B and C rack', section 7.4",
             "confidence": "read"
+          },
+          "idle": {
+            "value": {
+              "pull": "up",
+              "resistor": "1 kohm",
+              "to": "+5V"
+            },
+            "source": "DRW",
+            "page": "sheet 2A11 I/O DATA 1011/II, PDF page 14: pin 4 of the A24 card",
+            "confidence": "read",
+            "note": "The 1K resistor to +5 V is drawn in full on this line. Not active level: +5 V = logical 0 (ND-06.012.01 figure 7.4)."
           }
         },
         {
@@ -1771,6 +1909,17 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "source": "F612",
             "page": "figure 7.4 'Signal distribution I/O bus B and C rack', section 7.4",
             "confidence": "read"
+          },
+          "idle": {
+            "value": {
+              "pull": "up",
+              "resistor": "1 kohm",
+              "to": "+5V"
+            },
+            "source": "DRW",
+            "page": "sheet 2A11 I/O DATA 1011/II, PDF page 14: pin 6 of the A24 card",
+            "confidence": "inferred",
+            "note": "This line carries the short fork mark that BD0 and BD12 have where their 1K to +5 V is drawn in full; that the mark means the same 1K is inferred from the title block 'Ajourfort: 16 motstander a 1K inntegnet 13.7.73' (16 resistors of 1K drawn in), one per BD line. Not active level: +5 V = logical 0 (ND-06.012.01 figure 7.4)."
           }
         },
         {
@@ -1818,6 +1967,17 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "source": "F612",
             "page": "figure 7.4 'Signal distribution I/O bus B and C rack', section 7.4",
             "confidence": "read"
+          },
+          "idle": {
+            "value": {
+              "pull": "up",
+              "resistor": "1 kohm",
+              "to": "+5V"
+            },
+            "source": "DRW",
+            "page": "sheet 2A11 I/O DATA 1011/II, PDF page 14: pin 8 of the A24 card",
+            "confidence": "inferred",
+            "note": "This line carries the short fork mark that BD0 and BD12 have where their 1K to +5 V is drawn in full; that the mark means the same 1K is inferred from the title block 'Ajourfort: 16 motstander a 1K inntegnet 13.7.73' (16 resistors of 1K drawn in), one per BD line. Not active level: +5 V = logical 0 (ND-06.012.01 figure 7.4)."
           }
         },
         {
@@ -1865,6 +2025,17 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "source": "F612",
             "page": "figure 7.4 'Signal distribution I/O bus B and C rack', section 7.4",
             "confidence": "read"
+          },
+          "idle": {
+            "value": {
+              "pull": "up",
+              "resistor": "1 kohm",
+              "to": "+5V"
+            },
+            "source": "DRW",
+            "page": "sheet 2A11 I/O DATA 1011/II, PDF page 14: pin 10 of the A24 card",
+            "confidence": "inferred",
+            "note": "This line carries the short fork mark that BD0 and BD12 have where their 1K to +5 V is drawn in full; that the mark means the same 1K is inferred from the title block 'Ajourfort: 16 motstander a 1K inntegnet 13.7.73' (16 resistors of 1K drawn in), one per BD line. Not active level: +5 V = logical 0 (ND-06.012.01 figure 7.4)."
           }
         },
         {
@@ -1912,6 +2083,17 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "source": "F612",
             "page": "figure 7.4 'Signal distribution I/O bus B and C rack', section 7.4",
             "confidence": "read"
+          },
+          "idle": {
+            "value": {
+              "pull": "up",
+              "resistor": "1 kohm",
+              "to": "+5V"
+            },
+            "source": "DRW",
+            "page": "sheet 2A11 I/O DATA 1011/II, PDF page 14: pin 12 of the A24 card",
+            "confidence": "inferred",
+            "note": "This line carries the short fork mark that BD0 and BD12 have where their 1K to +5 V is drawn in full; that the mark means the same 1K is inferred from the title block 'Ajourfort: 16 motstander a 1K inntegnet 13.7.73' (16 resistors of 1K drawn in), one per BD line. Not active level: +5 V = logical 0 (ND-06.012.01 figure 7.4)."
           }
         },
         {
@@ -1959,6 +2141,17 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "source": "F612",
             "page": "figure 7.4 'Signal distribution I/O bus B and C rack', section 7.4",
             "confidence": "read"
+          },
+          "idle": {
+            "value": {
+              "pull": "up",
+              "resistor": "1 kohm",
+              "to": "+5V"
+            },
+            "source": "DRW",
+            "page": "sheet 2A11 I/O DATA 1011/II, PDF page 14: pin 14 of the A24 card",
+            "confidence": "inferred",
+            "note": "This line carries the short fork mark that BD0 and BD12 have where their 1K to +5 V is drawn in full; that the mark means the same 1K is inferred from the title block 'Ajourfort: 16 motstander a 1K inntegnet 13.7.73' (16 resistors of 1K drawn in), one per BD line. Not active level: +5 V = logical 0 (ND-06.012.01 figure 7.4)."
           }
         },
         {
@@ -2006,6 +2199,17 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "source": "F612",
             "page": "figure 7.4 'Signal distribution I/O bus B and C rack', section 7.4",
             "confidence": "read"
+          },
+          "idle": {
+            "value": {
+              "pull": "up",
+              "resistor": "1 kohm",
+              "to": "+5V"
+            },
+            "source": "DRW",
+            "page": "sheet 2A11 I/O DATA 1011/II, PDF page 14: pin 16 of the A24 card",
+            "confidence": "inferred",
+            "note": "This line carries the short fork mark that BD0 and BD12 have where their 1K to +5 V is drawn in full; that the mark means the same 1K is inferred from the title block 'Ajourfort: 16 motstander a 1K inntegnet 13.7.73' (16 resistors of 1K drawn in), one per BD line. Not active level: +5 V = logical 0 (ND-06.012.01 figure 7.4)."
           }
         },
         {
@@ -2053,6 +2257,17 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "source": "F612",
             "page": "figure 7.4 'Signal distribution I/O bus B and C rack', section 7.4",
             "confidence": "read"
+          },
+          "idle": {
+            "value": {
+              "pull": "up",
+              "resistor": "1 kohm",
+              "to": "+5V"
+            },
+            "source": "DRW",
+            "page": "sheet 2A11 I/O DATA 1011/II, PDF page 14: pin 18 of the A24 card",
+            "confidence": "inferred",
+            "note": "This line carries the short fork mark that BD0 and BD12 have where their 1K to +5 V is drawn in full; that the mark means the same 1K is inferred from the title block 'Ajourfort: 16 motstander a 1K inntegnet 13.7.73' (16 resistors of 1K drawn in), one per BD line. Not active level: +5 V = logical 0 (ND-06.012.01 figure 7.4)."
           }
         },
         {
@@ -2100,6 +2315,17 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "source": "F612",
             "page": "figure 7.4 'Signal distribution I/O bus B and C rack', section 7.4",
             "confidence": "read"
+          },
+          "idle": {
+            "value": {
+              "pull": "up",
+              "resistor": "1 kohm",
+              "to": "+5V"
+            },
+            "source": "DRW",
+            "page": "sheet 2A11 I/O DATA 1011/II, PDF page 14: pin 20 of the A24 card",
+            "confidence": "inferred",
+            "note": "This line carries the short fork mark that BD0 and BD12 have where their 1K to +5 V is drawn in full; that the mark means the same 1K is inferred from the title block 'Ajourfort: 16 motstander a 1K inntegnet 13.7.73' (16 resistors of 1K drawn in), one per BD line. Not active level: +5 V = logical 0 (ND-06.012.01 figure 7.4)."
           }
         },
         {
@@ -2147,6 +2373,17 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "source": "F612",
             "page": "figure 7.4 'Signal distribution I/O bus B and C rack', section 7.4",
             "confidence": "read"
+          },
+          "idle": {
+            "value": {
+              "pull": "up",
+              "resistor": "1 kohm",
+              "to": "+5V"
+            },
+            "source": "DRW",
+            "page": "sheet 2A11 I/O DATA 1011/II, PDF page 14: pin 22 of the A24 card",
+            "confidence": "inferred",
+            "note": "This line carries the short fork mark that BD0 and BD12 have where their 1K to +5 V is drawn in full; that the mark means the same 1K is inferred from the title block 'Ajourfort: 16 motstander a 1K inntegnet 13.7.73' (16 resistors of 1K drawn in), one per BD line. Not active level: +5 V = logical 0 (ND-06.012.01 figure 7.4)."
           }
         },
         {
@@ -2194,6 +2431,17 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "source": "F612",
             "page": "figure 7.4 'Signal distribution I/O bus B and C rack', section 7.4",
             "confidence": "read"
+          },
+          "idle": {
+            "value": {
+              "pull": "up",
+              "resistor": "1 kohm",
+              "to": "+5V"
+            },
+            "source": "DRW",
+            "page": "sheet 2A11 I/O DATA 1011/II, PDF page 14: pin 24 of the A24 card",
+            "confidence": "inferred",
+            "note": "This line carries the short fork mark that BD0 and BD12 have where their 1K to +5 V is drawn in full; that the mark means the same 1K is inferred from the title block 'Ajourfort: 16 motstander a 1K inntegnet 13.7.73' (16 resistors of 1K drawn in), one per BD line. Not active level: +5 V = logical 0 (ND-06.012.01 figure 7.4)."
           }
         },
         {
@@ -2241,6 +2489,17 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "source": "F612",
             "page": "figure 7.4 'Signal distribution I/O bus B and C rack', section 7.4",
             "confidence": "read"
+          },
+          "idle": {
+            "value": {
+              "pull": "up",
+              "resistor": "1 kohm",
+              "to": "+5V"
+            },
+            "source": "DRW",
+            "page": "sheet 2A11 I/O DATA 1011/II, PDF page 14: pin 26 of the A24 card",
+            "confidence": "inferred",
+            "note": "This line carries the short fork mark that BD0 and BD12 have where their 1K to +5 V is drawn in full; that the mark means the same 1K is inferred from the title block 'Ajourfort: 16 motstander a 1K inntegnet 13.7.73' (16 resistors of 1K drawn in), one per BD line. Not active level: +5 V = logical 0 (ND-06.012.01 figure 7.4)."
           }
         },
         {
@@ -2288,6 +2547,17 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "source": "F612",
             "page": "figure 7.4 'Signal distribution I/O bus B and C rack', section 7.4",
             "confidence": "read"
+          },
+          "idle": {
+            "value": {
+              "pull": "up",
+              "resistor": "1 kohm",
+              "to": "+5V"
+            },
+            "source": "DRW",
+            "page": "sheet 2A11 I/O DATA 1011/II, PDF page 14: pin 28 of the A24 card",
+            "confidence": "read",
+            "note": "The 1K resistor to +5 V is drawn in full on this line. Not active level: +5 V = logical 0 (ND-06.012.01 figure 7.4)."
           }
         },
         {
@@ -2335,6 +2605,17 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "source": "F612",
             "page": "figure 7.4 'Signal distribution I/O bus B and C rack', section 7.4",
             "confidence": "read"
+          },
+          "idle": {
+            "value": {
+              "pull": "up",
+              "resistor": "1 kohm",
+              "to": "+5V"
+            },
+            "source": "DRW",
+            "page": "sheet 2A11 I/O DATA 1011/II, PDF page 14: pin 30 of the A24 card",
+            "confidence": "inferred",
+            "note": "This line carries the short fork mark that BD0 and BD12 have where their 1K to +5 V is drawn in full; that the mark means the same 1K is inferred from the title block 'Ajourfort: 16 motstander a 1K inntegnet 13.7.73' (16 resistors of 1K drawn in), one per BD line. Not active level: +5 V = logical 0 (ND-06.012.01 figure 7.4)."
           }
         },
         {
@@ -2382,6 +2663,17 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "source": "F612",
             "page": "figure 7.4 'Signal distribution I/O bus B and C rack', section 7.4",
             "confidence": "read"
+          },
+          "idle": {
+            "value": {
+              "pull": "up",
+              "resistor": "1 kohm",
+              "to": "+5V"
+            },
+            "source": "DRW",
+            "page": "sheet 2A11 I/O DATA 1011/II, PDF page 14: pin 32 of the A24 card",
+            "confidence": "inferred",
+            "note": "This line carries the short fork mark that BD0 and BD12 have where their 1K to +5 V is drawn in full; that the mark means the same 1K is inferred from the title block 'Ajourfort: 16 motstander a 1K inntegnet 13.7.73' (16 resistors of 1K drawn in), one per BD line. Not active level: +5 V = logical 0 (ND-06.012.01 figure 7.4)."
           }
         },
         {
@@ -2429,6 +2721,17 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "source": "F612",
             "page": "figure 7.4 'Signal distribution I/O bus B and C rack', section 7.4",
             "confidence": "read"
+          },
+          "idle": {
+            "value": {
+              "pull": "up",
+              "resistor": "1 kohm",
+              "to": "+5V"
+            },
+            "source": "DRW",
+            "page": "sheet 2A11 I/O DATA 1011/II, PDF page 14: pin 34 of the A24 card",
+            "confidence": "inferred",
+            "note": "This line carries the short fork mark that BD0 and BD12 have where their 1K to +5 V is drawn in full; that the mark means the same 1K is inferred from the title block 'Ajourfort: 16 motstander a 1K inntegnet 13.7.73' (16 resistors of 1K drawn in), one per BD line. Not active level: +5 V = logical 0 (ND-06.012.01 figure 7.4)."
           }
         },
         {
@@ -2524,6 +2827,17 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "page": "figure 7.4 'Signal distribution I/O bus B and C rack', section 7.4",
             "confidence": "read",
             "note": "Figure 7.4 counts this line as tri-state, but 2A50 drives it with a 7438 open-collector gate (read on the drawing). The sources DISAGREE."
+          },
+          "idle": {
+            "value": {
+              "pull": "up",
+              "resistor": "1 kohm",
+              "to": "+5V"
+            },
+            "source": "DRW",
+            "page": "sheet 2A27 I/O CONTROL 1027/VII, PDF page 34: pin 24 of the A22 card",
+            "confidence": "read",
+            "note": "A 1K resistor to +5 V is drawn on the A22 pin (the CPU's I/O control card). A22 pin 24 is BINPUT in the A22 connector list (Backwiring til NORD-10, PDF page 25, printed 23). Not active level: +5 V = logical 0 (ND-06.012.01 figure 7.4)."
           }
         },
         {
@@ -2572,6 +2886,17 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "page": "figure 7.4 'Signal distribution I/O bus B and C rack', section 7.4",
             "confidence": "read",
             "note": "Figure 7.4 counts this line as tri-state, but 2A50 drives it with a 7438 open-collector gate (read on the drawing). The sources DISAGREE."
+          },
+          "idle": {
+            "value": {
+              "pull": "up",
+              "resistor": "1 kohm",
+              "to": "+5V"
+            },
+            "source": "DRW",
+            "page": "sheet 2A27 I/O CONTROL 1027/VII, PDF page 34: pin 28 of the A22 card",
+            "confidence": "read",
+            "note": "A 1K resistor to +5 V is drawn on the A22 pin (the CPU's I/O control card). A22 pin 28 is BCON in the A22 connector list (Backwiring til NORD-10, PDF page 25, printed 23). Not active level: +5 V = logical 0 (ND-06.012.01 figure 7.4)."
           }
         },
         {
@@ -2618,6 +2943,17 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "source": "F612",
             "page": "figure 7.4 'Signal distribution I/O bus B and C rack', section 7.4",
             "confidence": "read"
+          },
+          "idle": {
+            "value": {
+              "pull": "up",
+              "resistor": "1 kohm",
+              "to": "+5V"
+            },
+            "source": "DRW",
+            "page": "sheet 2A27 I/O CONTROL 1027/VII, PDF page 34: pin 30 of the A22 card",
+            "confidence": "read",
+            "note": "A 1K resistor to +5 V is drawn on the A22 pin (the CPU's I/O control card). A22 pin 30 is BINT10 in the A22 connector list (Backwiring til NORD-10, PDF page 25, printed 23). Not active level: +5 V = logical 0 (ND-06.012.01 figure 7.4)."
           }
         },
         {
@@ -2662,6 +2998,17 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "source": "F612",
             "page": "figure 7.4 'Signal distribution I/O bus B and C rack', section 7.4",
             "confidence": "read"
+          },
+          "idle": {
+            "value": {
+              "pull": "up",
+              "resistor": "1 kohm",
+              "to": "+5V"
+            },
+            "source": "DRW",
+            "page": "sheet 2A27 I/O CONTROL 1027/VII, PDF page 34: pin 32 of the A22 card",
+            "confidence": "read",
+            "note": "A 1K resistor to +5 V is drawn on the A22 pin (the CPU's I/O control card). A22 pin 32 is BINT11 in the A22 connector list (Backwiring til NORD-10, PDF page 25, printed 23). Not active level: +5 V = logical 0 (ND-06.012.01 figure 7.4)."
           }
         },
         {
@@ -2708,6 +3055,17 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "source": "F612",
             "page": "figure 7.4 'Signal distribution I/O bus B and C rack', section 7.4",
             "confidence": "read"
+          },
+          "idle": {
+            "value": {
+              "pull": "up",
+              "resistor": "1 kohm",
+              "to": "+5V"
+            },
+            "source": "DRW",
+            "page": "sheet 2A27 I/O CONTROL 1027/VII, PDF page 34: pin 34 of the A22 card",
+            "confidence": "read",
+            "note": "A 1K resistor to +5 V is drawn on the A22 pin (the CPU's I/O control card). A22 pin 34 is BINT12 in the A22 connector list (Backwiring til NORD-10, PDF page 25, printed 23). Not active level: +5 V = logical 0 (ND-06.012.01 figure 7.4)."
           }
         },
         {
@@ -2752,6 +3110,17 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "source": "F612",
             "page": "figure 7.4 'Signal distribution I/O bus B and C rack', section 7.4",
             "confidence": "read"
+          },
+          "idle": {
+            "value": {
+              "pull": "up",
+              "resistor": "1 kohm",
+              "to": "+5V"
+            },
+            "source": "DRW",
+            "page": "sheet 2A27 I/O CONTROL 1027/VII, PDF page 34: pin 36 of the A22 card",
+            "confidence": "read",
+            "note": "A 1K resistor to +5 V is drawn on the A22 pin (the CPU's I/O control card). A22 pin 36 is BINT13 in the A22 connector list (Backwiring til NORD-10, PDF page 25, printed 23). Not active level: +5 V = logical 0 (ND-06.012.01 figure 7.4)."
           }
         },
         {
@@ -2796,6 +3165,17 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "source": "F612",
             "page": "figure 7.4 'Signal distribution I/O bus B and C rack', section 7.4",
             "confidence": "read"
+          },
+          "idle": {
+            "value": {
+              "pull": "up",
+              "resistor": "1 kohm",
+              "to": "+5V"
+            },
+            "source": "DRW",
+            "page": "sheet 2A27 I/O CONTROL 1027/VII, PDF page 34: pin 40 of the A22 card",
+            "confidence": "read",
+            "note": "A 1K resistor to +5 V is drawn on the A22 pin (the CPU's I/O control card). A22 pin 40 is BINT15 in the A22 connector list (Backwiring til NORD-10, PDF page 25, printed 23). Not active level: +5 V = logical 0 (ND-06.012.01 figure 7.4)."
           }
         },
         {
@@ -3067,6 +3447,17 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "source": "F612",
             "page": "figure 7.4 'Signal distribution I/O bus B and C rack', section 7.4",
             "confidence": "read"
+          },
+          "idle": {
+            "value": {
+              "pull": "up",
+              "resistor": "1 kohm",
+              "to": "+5V"
+            },
+            "source": "DRW",
+            "page": "sheet 2A27 I/O CONTROL 1027/VII, PDF page 34: pin 26 of the A22 card",
+            "confidence": "read",
+            "note": "A 1K resistor to +5 V is drawn on the A22 pin (the CPU's I/O control card). A22 pin 26 is RESTART in the A22 connector list (Backwiring til NORD-10, PDF page 25, printed 23). Not active level: +5 V = logical 0 (ND-06.012.01 figure 7.4)."
           }
         },
         {
@@ -3151,6 +3542,17 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "source": "F612",
             "page": "figure 7.4 'Signal distribution I/O bus B and C rack', section 7.4",
             "confidence": "read"
+          },
+          "idle": {
+            "value": {
+              "pull": "up",
+              "resistor": "1 kohm",
+              "to": "+5V"
+            },
+            "source": "DRW",
+            "page": "sheet 2A27 I/O CONTROL 1027/VII, PDF page 34: pin 48 of the A22 card",
+            "confidence": "read",
+            "note": "A 1K resistor to +5 V is drawn on the A22 pin (the CPU's I/O control card). A22 pin 48 is BSKIP in the A22 connector list (Backwiring til NORD-10, PDF page 25, printed 23). Not active level: +5 V = logical 0 (ND-06.012.01 figure 7.4)."
           }
         },
         {
@@ -3428,6 +3830,39 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "page": "COM 2601 supply note",
             "confidence": "read"
           }
+        }
+      ],
+      "cpuDrivers": [
+        {
+          "group": "BA",
+          "bits": "0-11",
+          "rule": "always",
+          "source": "DRW",
+          "page": "sheet 2A10 I/O ADDRESS 1010/VI, PDF page 13",
+          "confidence": "read",
+          "note": "BA0-BA11 come from DM8831 drivers 4A, 4B and 4C whose disable inputs (pins 1 and 15) are tied to GND, fed by 74175 latches 2A, 2B, 2C clocked by CIKL: the CPU drives the latched address at all times, so the IOX cycles never let BA go."
+        },
+        {
+          "group": "BD",
+          "bits": "0-15",
+          "rule": "off while BINPUT active",
+          "offWhile": "BINPUT",
+          "path": [
+            {
+              "chip": "74132",
+              "from": "*A, *B",
+              "to": "*Y"
+            },
+            {
+              "chip": "8831",
+              "from": "A_DIS1, A_DIS2",
+              "to": "OUT_A1, OUT_A2"
+            }
+          ],
+          "source": "DRW",
+          "page": "sheet 2A11 I/O DATA 1011/II, PDF page 14; sheet 2A27 I/O CONTROL 1027/VII, PDF page 34",
+          "confidence": "read",
+          "note": "BD0-BD15 come from DM8831 drivers 2A, 4A, 6A, 8A whose disable inputs (pins 1 and 15) are on LINPUT1, written '(BINPUT)1' on the sheet, which enters the 1011 card on its pin 37. A DM8831 output is high impedance while a disable input is high (catalog/chips/8831.json, truth table page 3-37). So the CPU drives BD at all times except while a device holds BINPUT. The inverter is on sheet 2A27: BINPUT0 (card pin 24, 1K pull-up) goes to both inputs 12 and 13 of gate 7E, a NAND whose output 11 is BINPUT1 on card pin 35. 7E was a 7400 and was changed to a 74132 (title block: '7400 i 7E forandr. til 74132', 25.9.73; the parts list counts 1 x 74132). That 2A27 pin 35 BINPUT1 is the wire to 2A11 pin 37 LINPUT1 is inferred from the names, not traced in the backwiring list. The simulator adds the chip-file typical times on this path: 74132 15 ns (both edges), then DM8831 disable 6 ns (high to Z) or 14 ns (low to Z), enable 14 ns (Z to high) or 18 ns (Z to low). So BD lets go 21-29 ns after BINPUT goes active and is driven again 29-33 ns after it goes not active. Wire and backplane delays are not counted. While BINPUT is X the drivers give X."
         }
       ]
     }
