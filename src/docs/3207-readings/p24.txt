@@ -111,3 +111,4 @@ note Read path (SCSI to ND): SLODLO~ / SLODHI~ latch an SMBD byte in 15E / 16E; 
 note The latch inputs are wired in reverse bit order on the drawing (SDIN07 on 1D ... SDIN00 on 8D, and 1Q -> SMBD07 ... 8Q -> SMBD00), so the bit numbers match end to end.
 note OPEN: the 74F04 position is printed "1662" (checked at 1200 dpi). Read as 16G2 because G and 6 look the same in this font and a position code needs a letter; 16G itself is the 74S08 on sheet 9.
 note Drawn by ASU (the other SCSI sheets: HS).
+note 16E photo check 2026-11-30 (350007-component-side-A.jpg, cell from the sheet's pcb grid): READ: the chip there is marked SN74LS373N; it matches the drawing's type.

@@ -128,14 +128,14 @@ driver), **proven-by-drawing** (none yet).
 
 | Offset | Name | Direction | What it is (driver comment) | Status |
 |---|---|---|---|---|
-| 0 | RLMAR | read | memory address register, low part | matches-SINTRAN (bit range differs, see below) |
-| 1 | WLMAR | write | memory address register, low part | matches-SINTRAN (bit range differs) |
+| 0 | RLMAR | read | memory address register, low part | matches-SINTRAN (bits settled, see below) |
+| 1 | WLMAR | write | memory address register, low part | matches-SINTRAN (bits settled, see below) |
 | 2 | REDAT | read | data | matches-SINTRAN |
 | 3 | WRDAT | write | data | matches-SINTRAN |
 | 4 | RSTAU | read | status; driver bits: 2 controller busy, 11 interrupt from NCR, 15 REQ from SCSI bus | matches-SINTRAN |
 | 5 | WCONT | write | control; driver bit 5 enable DMA | matches-SINTRAN |
-| 6 | RHMAR | read | memory address register, high part | matches-SINTRAN (bit range differs) |
-| 7 | WHMAR | write | memory address register, high part | matches-SINTRAN (bit range differs) |
+| 6 | RHMAR | read | memory address register, high part | matches-SINTRAN (bits settled, see below) |
+| 7 | WHMAR | write | memory address register, high part | matches-SINTRAN (bits settled, see below) |
 | 10 | RXWC_HI | read | external word count bits 16-23 (emulator: "only used with the ND-3204") | emulator-only |
 | 12 | RXWC | read | external word count bits 0-15 (same note) | emulator-only |
 | 40 | RNDAT | read | NCR 5386 data register | matches-SINTRAN |
@@ -162,9 +162,27 @@ driver), **proven-by-drawing** (none yet).
 
 Where the two sources disagree, or only one speaks:
 
-- **Memory address register split.** The driver comments say the low register holds bits
-  14-0 and the high one bits 23-15; the emulator splits at 15-0 and 23-16. Not settled: the
-  drawing (S_ND_INT) decides.
+- **Memory address register split: settled 2026-11-30.** The register is a 24-bit WORD
+  address. The low register (offset 0 read, 1 write) holds bits 0-15; the high register (6 read,
+  7 write) holds bits 16-23. Proof:
+  - SINTRAN driver `IP-P2-SCSI-DRIV.NPL` (NDInsight, SINTRAN/NPL-SOURCE/NPL): line 713
+    (`SCCDP SHZ -1` turns the byte address into a word address), lines 730-731 (A, the upper
+    bits, is written to WHMAR; D, the lower 16 bits, to WLMAR), and lines 675 and 685-688 (the
+    read-back check does the same).
+  - The drawing reading agrees: docs/3207-readings/p21.txt lines 31-71, 99-100 and 126 (the
+    three 74LS461 counters 8B and 9B for bits 0-15, 11A for bits 16-23) and p22.txt line 203
+    (the 74LS138 at 14A gives the strobes for offsets 0, 1, 6 and 7).
+  - The driver's own SYMBOL comments (lines 25-26 and 35-36) say "BITS 14-0" and "BITS 23-15".
+    That does not match the driver's code; the code and the drawing win. The emulator's split
+    (15-0 / 23-16) matches.
+  - A write to the high register (DLMARU~ low): on 8B and 9B DLMARU~ is pin 11 (I1) and
+    DLMARL~ pin 2 (I0); on 11A DLMARU~ is pin 2 (I0) and pin 11 (I1) is tied to +5 V
+    (p21.txt lines 72, 99, 100). The 74LS461 instruction from the chip file's formulas
+    (catalog/chips/74LS461.json, MMI LSI Databook 1985 pages 6-4 to 6-6): I1 I0 = 00 clear,
+    01 hold, 10 load, 11 count. So the high write gives 8B/9B I1=0, I0=1 (hold) and 11A
+    I1=1, I0=0 (load): only bits 16-23 are loaded. A low write gives 8B/9B 1,0 (load) while
+    11A sees I0=1, I1=1 (count, which moves only when its carry in is active). Taken from the
+    chip file's formulas; the databook page was not read again for this.
 - **Unused offsets.** The emulator's comment says an unused IOX gives no IOX error but a
   connect error and undefined data. No ND document seen says so: emulator-only.
 - **Base address.** The emulator header gives four thumbwheel (TH2) settings: 144300-144377

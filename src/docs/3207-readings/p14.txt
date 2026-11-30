@@ -109,3 +109,6 @@ note 28E is addressed when IREN~ (ports 10-1F) and BA02 = 0 (CTCEN~, ports 10-13
 note 26E pin 9 (ZC/TO2) is drawn tied to pin 20 (CLK/TRG3): channel 3 counts channel 2's zero-count pulses (PF1MHZ divided twice).
 note R56's pin 1 goes to a bar drawn as +5 V; R56 pin 2 is on DMAINT~ (EOP~), R55 pin 1 on HREQ.
 note The first CTC is printed 28E (checked at 800 dpi: an 8 with a cross-bar), not 20E, which is the 74LS138 on sheet 12 (a slashed zero).
+note 26E photo check 2026-11-30 (350007-component-side-A.jpg, cell from the sheet's pcb grid): READ: the chip there is marked Zilog Z0843004PSC Z80 CTC; it matches the drawing's type.
+note 28E photo check 2026-11-30 (350007-component-side-A.jpg, cell from the sheet's pcb grid): READ: the chip there is marked Zilog Z0843004PSC Z80 CTC; it matches the drawing's type.
+note 26F photo check 2026-11-30 (350007-component-side-A.jpg, cell from the sheet's pcb grid): READ: the chip there is marked AM9517A-5 / P8237A-5; it matches the drawing's type.

@@ -21,7 +21,8 @@ Run from src/, with the RetroSchematic window running (the sheet opens in that w
 What it does on card 2A50 (NORD-10 synchronous modem): logic-only mode, names the NORD-10 bus,
 puts address 103 octal (modem 1, ICW) on BA and reads it back, then plays an IOX write, the
 NORD-10 bus cycle from ND-06.004.01 (docs/BUS-SIGNALS.md). The card here is not master-cleared
-first, so it may not answer; then the step fails at the 5 us bus timeout and says so.
+first and the levers of its address switch 15E are not set, so it does not answer: CONNECT stays
+X and the step fails, printing why (run 2026-11-30 against the window's server).
 """
 
 import argparse
@@ -69,7 +70,8 @@ async def main(url, sheet):
             try:
                 print(await call("sim_run_script", script="iox write 0o103 0o2215"))
             except RuntimeError as e:
-                print("the IOX cycle failed:", str(e).splitlines()[0])
+                # the first line only says how many steps failed; the reason is on the lines after it
+                print("the IOX cycle failed:", str(e))
 
 
 if __name__ == "__main__":

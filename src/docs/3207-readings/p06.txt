@@ -172,3 +172,6 @@ net DIN15: 4C.14
 note RN10-RN15: pin 2 of each 10-pin pack is not drawn. RN10-12 (3.3 kohm) common pin 1 to +5 V, RN13-15 (4.7 kohm) common pin 1 to GND: every DOUT line has both, a divider.
 note 25H half 1 (pins 1-7) is drawn with stub lines only: unused.
 note 2D.9 is printed "9RFT~" at Q and 2D.8 "8 RFT" at Q-bar: the flip-flop's Q is RFT~.
+note 25H photo check 2026-11-30 (350007-component-side-A.jpg, cell from the sheet's pcb grid): READ: the chip there is marked SN74LS139AN; it matches the drawing's type.
+note 16F photo check 2026-11-30 (350007-component-side-A.jpg, cell from the sheet's pcb grid): INFERRED: the cell falls between an SN74LS04N and an SN74S08N (the drawing's U74S08, which has no code); the SN74LS04N fits 16F, but which of the two is on the cell is not certain.
+note 3A photo check 2026-11-30 (350007-component-side-A.jpg, cell from the sheet's pcb grid): OPEN: a chip stands at the cell but its print is too faint on the photo to read.

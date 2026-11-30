@@ -199,3 +199,8 @@ note 10J MC14536 pins as printed on the drawing: 3 D, 9-12 A0-A3, 15 MONO, 2 RES
 note "ZRSFH~" is printed in quotes and ends at a dot: the Z80 refresh output is not used.
 nc 21H.9 21H.5
 note R47 is printed "R4" on this sheet (grid F2, checked at 1000 dpi). R4 is the 1 kohm H6 pull-up on sheet 22, confirmed by Ronny 2026-11-28; this 220 ohm LED resistor is renamed R47 (the one free number among this sheet's R45-R50), confidence inferred, by his ruling. Its top end is the flat bar = +5V, the same symbol that ties 5B pin 15 and 14C pins 4 and 10 high on sheet 23.
+note 20F photo check 2026-11-30 (350007-component-side-A.jpg, cell from the sheet's pcb grid): READ: the chip there is marked Zilog Z0840004PSC Z80 CPU; it matches the drawing's type.
+note 21F photo check 2026-11-30 (350007-component-side-A.jpg, cell from the sheet's pcb grid): READ: the chip there is marked SN74LS244N; it matches the drawing's type.
+note 21G photo check 2026-11-30 (350007-component-side-A.jpg, cell from the sheet's pcb grid): READ: the chip there is marked SN74LS245N; it matches the drawing's type.
+note 27H photo check 2026-11-30 (350007-component-side-A.jpg, cell from the sheet's pcb grid): READ: the chip there is marked 74F161APC; it matches the drawing's type.
+note 10J photo check 2026-11-30 (350007-component-side-A.jpg, cell from the sheet's pcb grid): READ: Harris CD4536BE (the drawing says MC14536BCP; the same 4536 from another maker).

@@ -220,3 +220,8 @@ note 30B pin 13 (clear) is wired to SLGRANT: the wire from pin 13 runs down, lef
 note 28A (74LS123) pins as drawn: the trigger from 4A pin 8 enters on pin 2 (B) and pin 1 (A~) goes to ground; the drawing prints the row names A~ and B the other way round but the pin numbers match the datasheet. Timing R9 10k, C6 220 pF. Q = SMC (SCSI master clear pulse).
 note 15A (74LS273, clocked by SLOCW, cleared by SMC~) is the control register: SDIN03 TEST, SDIN05 SNDMAEN, SDIN06 TOMEM, SDIN08 FDIFF, SDIN09 FSING, SDIN10 TRST; SDIN07 and SDIN11 are latched to unused outputs.
 note 28C here uses 3->4 (SDMARES), 5->6, 1->2 and 9->8; so on sheet 21 only 13->12 is left, which proves its printed input "3" is pin 13.
+note 14B photo check 2026-11-30 (350007-component-side-A.jpg, cell from the sheet's pcb grid): READ: the chip there is marked PAL20L10ACNS, label 78100A; it matches the drawing's type.
+note 29B photo check 2026-11-30 (350007-component-side-A.jpg, cell from the sheet's pcb grid): READ: the chip there is marked MC74F08N; it matches the drawing's type.
+note 30B photo check 2026-11-30 (350007-component-side-A.jpg, cell from the sheet's pcb grid): READ: the chip there is marked MC74F74N; it matches the drawing's type.
+note 30C photo check 2026-11-30 (350007-component-side-A.jpg, cell from the sheet's pcb grid): READ: a VALOR DL2182 100ns delay line is fitted here, not the HY5010-100 the drawing names (both are 100 ns delay lines).
+note 26A photo check 2026-11-30 (350007-component-side-A.jpg, cell from the sheet's pcb grid): OPEN: a chip stands at the cell but its print is too faint on the photo to read.

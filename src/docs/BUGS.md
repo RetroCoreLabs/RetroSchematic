@@ -1040,20 +1040,30 @@ III-2-10 (Fig. III.2.4, III.2.5) gives the ND-100 one. Both are read into the ca
   2D, 4D, 6D, 8D clocked by IBS1, so the CPU drives the last value latched on BD. Where IBS1
   comes from and when it pulses was not traced, so "the value of the last IOX write" is inferred.
   The model already keeps the CPU's BD value (wdaNotGiven keep); not changed.
-- NORD-10 BA12-BA17: no driver or resistor found on the CPU's I/O cards; they stay Z when not set.
+- NORD-10 BA12-BA17: the pins (48, 49, 50, 52, 53, 54) are in
+  catalog/connectors/nord10-io-card-backplane.json (from Backwiring_Til_NORD-10.md). Proven:
+  ND-11.010.01 (Hawk disk controller), section 7.1.6, printed page 7-11, says a DMA card drives
+  BA16/17 as memory bank bits, set by CW5/CW6, through 3-state drivers. Inferred, not proven:
+  IOX uses only BA0-BA11. Not known: the level when nothing drives them (no pull-up found), so
+  they stay Z when not set.
 - **ND-100 bus termination: open, not modelled.** The termination is on the backplane at both
   ends (ND-80.001.2 printed page 40: crate positions 0 and 23 are bus terminations). Photos of
   backwiring 322650 show dual terminator packs marked "BI 899-5 R220/330" and
   "14-3- 181/391G" (180/390 ohm). Which end of each pair goes to +5 V is not proven, and which
   lines each pack terminates is open, so no level is set; an ND-100 let-go line reads Z.
+  ND-06.016.01 Figure II.4.2 "Bus Termination Circuitry" is about ending a bus cycle (the
+  timeout), not the resistors, so it is not a source for this. The source needed is
+  ND-06.017.01 (not found) or a measurement.
 - ND-100 gaps no manual gives (data 40 ns before BIOXE and BINACK 75 ns after BINPUT come from
   the ND-120 Verilog/PAL; the others are 0 ns).
 - No ND-100 card is tested with a cycle. 3207's SCSI register map is now in
   docs/3207-reading.md ("IOX register map", from the RetroCore emulator source and SINTRAN's
   driver IP-P2-SCSI-DRIV.NPL), but the sheet holds no logic inside boxes SCSI and FLOPPY (the
   address decode on S_ND_INT, sheets 20-24, is not read), so no IOX test can check the card.
-  Open in the map: the memory address register split (driver 14-0/23-15, emulator 15-0/23-16),
-  offsets 10, 12 and 53 (emulator only), the base address (emulator only), the floppy side.
+  The memory address register split is settled (2026-11-30): a 24-bit word address, low
+  register bits 0-15, high register bits 16-23, from the driver's code and the drawing
+  (docs/3207-reading.md; the driver's SYMBOL comments say 14-0/23-15 and are wrong). Open in
+  the map: offsets 10, 12 and 53 (emulator only), the base address (emulator only), the floppy side.
 
 ## B37 - register read and write steps need a card's register list (opened 2026-11-29)
 
@@ -1101,6 +1111,21 @@ moved half a step (5.08 mm) fails: worked out while building, 20 of the 160 bodi
   2026-11-30: the middle digit is a slashed zero, the same glyph as the 0 of "74LS04" and of pin
   "10" beside it; 30G is a 74LS04 on sheet 13 too with pins 11 -> 10 free; the component photo
   shows an SN74LS04N at 30G (docs/3207-readings/p10.txt).
+  **Photo check of the codes with no measured body, 2026-11-30.** Each result is a `note` line
+  (READ, INFERRED or OPEN) on the part's page in docs/3207-readings/, written by
+  `retroschematic readings sheet` into the block notes of sheets/nd-100/3207-scsi-floppy.rsc. Read on the photo, the marked type matches the
+  drawing: 11A, 13A, 29A, 5B, 8B, 9B, 14B, 21A, 21B, 29B, 30B, 2C, 10C, 11C, 12C, 13C, 23C, 34C,
+  8D, 14D, 15D, 26D, 33D, 5E, 6E, 8E, 9E, 10E, 12E, 16E, 26E, 28E, 32E, 20F, 21F, 26F, 27F, 28F,
+  12G, 21G, 30G, 5H, 12H, 25H, 27H, 28H; and 16C-20C, 15CD-20CD (every 8-pin chip there is an
+  SN75176BP; the C/CD column split is inferred). Read, but another part than the drawing names
+  is fitted (same function): 30C and 8H (VALOR DL2182 100ns for HY5010-100), 23E (TMS27C64 for
+  2764), 24E (TC5563APL-10 for TMM2063P-10), 10J (CD4536BE for MC14536BCP). Inferred (type read
+  next to the cell, not on it, or shape only): 31E, 34E, 16F, 19J.
+  Still open, with the reason:
+  - print too faint on the photo to read: 3A, 5A, 6A, 7A, 9A, 10A, 12A, 14A, 25A, 26A, 10B,
+    11B, 12B, 13B (a sharper photo is needed);
+  - a paper label covers the part number: 11F, 3H, 35F;
+  - 29G: the cell is empty on the photo; the nearest chip (an SN74LS32N) is one cell away.
 - Codes 15CD-20CD and 16G2 are not in the number-then-letter form and get no cell.
 - **Photo scale: corrected 2026-11-30 (owner: "correct it").** Each photo now stores its own two
   scales, measured from the photo (`photos[].scale`, FORMAT.md; `retroschematic measure-photo`),

@@ -165,3 +165,9 @@ note C24 is printed "DELAY 40ns" (the 17H/35B/C24 chain makes FCLR~).
 note 31D and 34C, 33D: the 74LS153 select inputs are printed "(14)" and "(2)" on both halves (shared pins).
 note 30F pins 3, 6, 10 and 3D (pin 12) are drawn as stubs; 32C pins 5 and 9, 33C 6 and 7, 33F 6, 34B 9, 34C 2, 3, 6, 7, 12, 35F 11-13 the same.
 open 30F.7 30F.11 30F.14 30F.15 34F.2 34F.9 34F.15 29A.10 34E.1 34E.2 34E.3 34E.4 34E.5 34E.7 R31.1 R34.1 R36.1 R37.2 R40.1 R41.1 C18.1 33F.3 R28.2
+note 29A photo check 2026-11-30 (350007-component-side-A.jpg, cell from the sheet's pcb grid): READ: the chip there is marked DM74S00N; it matches the drawing's type.
+note 34C photo check 2026-11-30 (350007-component-side-A.jpg, cell from the sheet's pcb grid): READ: the chip there is marked 74F191PC (faint print, still readable); it matches the drawing's type.
+note 33D photo check 2026-11-30 (350007-component-side-A.jpg, cell from the sheet's pcb grid): READ: the chip there is marked SN74S74N; it matches the drawing's type.
+note 31E photo check 2026-11-30 (350007-component-side-A.jpg, cell from the sheet's pcb grid): INFERRED: an SN74LS629N stands next to the cell, not on it (the cell falls on the edge of the FD1797); the type is read, the place is inferred.
+note 34E photo check 2026-11-30 (350007-component-side-A.jpg, cell from the sheet's pcb grid): INFERRED: a TL061CP stands next to the cell (the cell falls on resistors); the type is read, the place is inferred.
+note 35F photo check 2026-11-30 (350007-component-side-A.jpg, cell from the sheet's pcb grid): OPEN: a paper label (35700A) covers most of the part number; an AMD logo shows, the drawing says TBP24S41.

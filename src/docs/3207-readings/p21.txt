@@ -129,3 +129,12 @@ note 12B (enable SRSTAT~) reads the status word as printed: SDOUT01 = GND (1A1 p
 note 28C is printed with input pin 3 and output pin 12 (checked at 800 dpi; the test key reads the same). Read as 13->12: sheet 23 uses 28C 3->4, 5->6, 1->2 and 9->8, so 13->12 is the only gate left on the 74F04 and the printed "3" is a drawing error for 13. CHECKED by elimination.
 note 19H (74LS74): D tied to ground, clocked by SRSTAT~, set by RRST (through 18H), cleared at power-up through C30 and by TRST (through 18H): Q is a flag that reads 1 after a SCSI reset until the status word is read. INFERRED from the wiring.
 note LDWC~ is printed with ~ here (and on sheet 15); sheet 19 prints it without at 13C pin 17.
+note 11A photo check 2026-11-30 (350007-component-side-A.jpg, cell from the sheet's pcb grid): READ: the chip there is marked SN74LS461NS; it matches the drawing's type.
+note 8B photo check 2026-11-30 (350007-component-side-A.jpg, cell from the sheet's pcb grid): READ: the chip there is marked SN74LS461NS; it matches the drawing's type.
+note 9B photo check 2026-11-30 (350007-component-side-A.jpg, cell from the sheet's pcb grid): READ: the chip there is marked SN74LS461NS; it matches the drawing's type.
+note 12C photo check 2026-11-30 (350007-component-side-A.jpg, cell from the sheet's pcb grid): READ: the chip there is marked SN74LS244N (faint print, still readable); it matches the drawing's type.
+note 12E photo check 2026-11-30 (350007-component-side-A.jpg, cell from the sheet's pcb grid): READ: the chip there is marked SN74LS469NS; it matches the drawing's type.
+note 12A photo check 2026-11-30 (350007-component-side-A.jpg, cell from the sheet's pcb grid): OPEN: a chip stands at the cell but its print is too faint on the photo to read.
+note 11B photo check 2026-11-30 (350007-component-side-A.jpg, cell from the sheet's pcb grid): OPEN: a chip stands at the cell but its print is too faint on the photo to read.
+note 12B photo check 2026-11-30 (350007-component-side-A.jpg, cell from the sheet's pcb grid): OPEN: a chip stands at the cell but its print is too faint on the photo to read.
+note 13B photo check 2026-11-30 (350007-component-side-A.jpg, cell from the sheet's pcb grid): OPEN: a chip stands at the cell but its print is too faint on the photo to read.

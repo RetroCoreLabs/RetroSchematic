@@ -59,3 +59,7 @@ net GND: RN35.1
 
 note RN34 (4610X_101_331, to DIFFPWR) pulls each D...~ line up, RN35 (4610X_101_331, to GND) pulls each D... line down; RN36 (4608X_102_151) and RN37 (4610X_102_151) put 150 ohm across each pair.
 note BSY, RST and SEL are driven with D = SMCL~ and enabled by BSYOUT, TRST, SELOUT; their receivers are enabled by DIFF~. ATN and ACK are enabled by DIGS/DDIGS (initiator), MSG, C/D, REQ, I/O by DTGS/DDTGS (target).
+note 15D photo check 2026-11-30 (350007-component-side-A.jpg, cell from the sheet's pcb grid): READ: the chip there is marked SN75176BP; it matches the drawing's type.
+note 18C photo check 2026-11-30 (350007-component-side-A.jpg, cell from the sheet's pcb grid): READ for the type: every chip in the two columns of 8-pin chips at numbers 15-20 is marked SN75176BP; which column is C and which CD is INFERRED from the order (C nearer the plug).
+note 19C photo check 2026-11-30 (350007-component-side-A.jpg, cell from the sheet's pcb grid): READ for the type: every chip in the two columns of 8-pin chips at numbers 15-20 is marked SN75176BP; which column is C and which CD is INFERRED from the order (C nearer the plug).
+note 20C photo check 2026-11-30 (350007-component-side-A.jpg, cell from the sheet's pcb grid): READ for the type: every chip in the two columns of 8-pin chips at numbers 15-20 is marked SN75176BP; which column is C and which CD is INFERRED from the order (C nearer the plug).

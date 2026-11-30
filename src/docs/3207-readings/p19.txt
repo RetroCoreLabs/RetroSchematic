@@ -197,3 +197,9 @@ note TH2 (2170576F) is a hex switch: D8 = ESCSI (SCSI on), D4/D2/D1 = ID~2..ID~0
 note 13C prints LDWC without ~ here; sheet 15 lists it at the S_ND_INT box as LDWC~: OPEN which is right.
 note PAL contents (24B "78200", 21A "42500", 13C "78300") not read (BUGS.md).
 note LD1 "REQ" and LD2 "BUSY" are front LEDs driven by 14D from REQ and BSYIN.
+note 13C photo check 2026-11-30 (350007-component-side-A.jpg, cell from the sheet's pcb grid): READ: the chip there is marked PAL16L8CN, label 78300B; it matches the drawing's type.
+note 23C photo check 2026-11-30 (350007-component-side-A.jpg, cell from the sheet's pcb grid): READ: the chip there is marked NCR 5386; it matches the drawing's type.
+note 14D photo check 2026-11-30 (350007-component-side-A.jpg, cell from the sheet's pcb grid): READ: the chip there is marked SN74LS04N; it matches the drawing's type.
+note 21A photo check 2026-11-30 (350007-component-side-A.jpg, cell from the sheet's pcb grid): READ: PAL16L8CN, label 42500A, beside the SN74LS642-1 of 21B; the pair sits about one chip width further from the plug than the band middles, so which is A and which B follows from their order, not from the cell alone.
+note 21B photo check 2026-11-30 (350007-component-side-A.jpg, cell from the sheet's pcb grid): READ: SN74LS642-1N, beside the PAL16L8CN of 21A (same remark on the order).
+note 25A photo check 2026-11-30 (350007-component-side-A.jpg, cell from the sheet's pcb grid): OPEN: a chip stands at the cell but its print is too faint on the photo to read.

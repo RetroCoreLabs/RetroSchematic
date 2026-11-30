@@ -194,3 +194,7 @@ note 4G pins 13-18 (A5-B7) all go to GND (checked at 600 dpi), so only DIN11-15 
 note TH3 is a 16-position switch (C common, outputs D1 D2 D4 D8); the board list calls TH3 the floppy device number.
 note 4H is printed "FLOPPY DEV LOW 009_00", 3H "FLOPPY DEV HIGH 058_00": programmed PROMs, contents not read (see BUGS.md).
 note 1B and 5C are 7438 open-collector NAND gates driving the ND-100 bus lines.
+note 2C photo check 2026-11-30 (350007-component-side-A.jpg, cell from the sheet's pcb grid): READ: the chip there is marked DM74S00N; it matches the drawing's type.
+note 5H photo check 2026-11-30 (350007-component-side-A.jpg, cell from the sheet's pcb grid): READ: the chip there is marked SN74LS138N; it matches the drawing's type.
+note 12H photo check 2026-11-30 (350007-component-side-A.jpg, cell from the sheet's pcb grid): READ: the chip there is marked DM74S00N; it matches the drawing's type.
+note 3H photo check 2026-11-30 (350007-component-side-A.jpg, cell from the sheet's pcb grid): OPEN: a paper label (05800B) covers the part number.

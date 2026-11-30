@@ -204,3 +204,11 @@ note 14A (74LS138, enabled by SRIOXE, SIOEQ~ and LADR3 low) decodes LADR0-2 into
 note 26C pin 13 comes from an unnamed off-page arrow; 26D is a 74LS13 (Schmitt NAND, 4 inputs).
 note The bus lines in (BAPR~ BDRY~ BINACK~ BMEM~ BMCL~ BERROR~ BIOXE~) pass the 74LS240 3B with both enables to ground; 3B input 15 is SMCL from its own output pin 9, so pin 5 gives SMCL~.
 note R4 (1 kohm, H6 pull-up, grid D3) is the right R4: confirmed by Ronny 2026-11-28. The 220 ohm resistor printed "R4" on sheet 13 is stored as R47.
+note 13A photo check 2026-11-30 (350007-component-side-A.jpg, cell from the sheet's pcb grid): READ: the chip there is marked SN74LS273N; it matches the drawing's type.
+note 10C photo check 2026-11-30 (350007-component-side-A.jpg, cell from the sheet's pcb grid): READ: the chip there is marked AM25LS2521PC; it matches the drawing's type.
+note 26D photo check 2026-11-30 (350007-component-side-A.jpg, cell from the sheet's pcb grid): READ: the chip there is marked SN74LS13N; it matches the drawing's type.
+note 10E photo check 2026-11-30 (350007-component-side-A.jpg, cell from the sheet's pcb grid): READ: the chip there is marked AM25LS2521PC; it matches the drawing's type.
+note 10A photo check 2026-11-30 (350007-component-side-A.jpg, cell from the sheet's pcb grid): OPEN: a chip stands at the cell but its print is too faint on the photo to read.
+note 14A photo check 2026-11-30 (350007-component-side-A.jpg, cell from the sheet's pcb grid): OPEN: a chip stands at the cell but its print is too faint on the photo to read.
+note 10B photo check 2026-11-30 (350007-component-side-A.jpg, cell from the sheet's pcb grid): OPEN: a chip stands at the cell but its print is too faint on the photo to read.
+note 11F photo check 2026-11-30 (350007-component-side-A.jpg, cell from the sheet's pcb grid): OPEN: a paper label (42201A) covers the part number.

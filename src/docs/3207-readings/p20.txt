@@ -87,3 +87,7 @@ net +5V: RN4.1 RN5.1 RN6.1
 note 5A (bits 00-07) and 7A (16-23) are enabled by STRANS~, 6A (08-15) by UTRANS~; each SDOUT line has a 3.3k pull-up (RN4-RN6, pin 1 to a supply bar read as +5 V) and a 4.7k pull-down (RN7-RN9, pin 1 to ground).
 note 5A pin 1 is printed "6TRANS~": it sits on the same wire as pin 19 STRANS~ (S and 6 look alike in this font), so it is STRANS~.
 note 8A and 9A (receivers BD~ -> SDIN00-15) have both enables on one wire that ends at the ground symbol below 9A: always on. BD~16-23 are driven but not received.
+note 5A photo check 2026-11-30 (350007-component-side-A.jpg, cell from the sheet's pcb grid): OPEN: a chip stands at the cell but its print is too faint on the photo to read.
+note 6A photo check 2026-11-30 (350007-component-side-A.jpg, cell from the sheet's pcb grid): OPEN: a chip stands at the cell but its print is too faint on the photo to read.
+note 7A photo check 2026-11-30 (350007-component-side-A.jpg, cell from the sheet's pcb grid): OPEN: a chip stands at the cell but its print is too faint on the photo to read.
+note 9A photo check 2026-11-30 (350007-component-side-A.jpg, cell from the sheet's pcb grid): OPEN: a chip stands at the cell but its print is too faint on the photo to read.

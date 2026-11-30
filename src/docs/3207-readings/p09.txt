@@ -188,3 +188,11 @@ note 9E is printed "345_00 PAL16L8, CONVERSION BYTE - WORD"; pins 14 "LATCH~" an
 note 8H HY5010_100: 100 ns delay line, taps 10 ns ... 100 ns on pins 13 3 12 4 11 5 10 6 9 8 (each number printed above its tap). Used: 20 ns (pin 3), 30 ns (pin 12), 60 ns (pin 5).
 note 11H 74S64 pins 12 and 3 are drawn tied to pins 11 and 2.
 note 1D pins 6, 12, 19 (3Q, 5Q, 8Q) and inputs 13, 18 are drawn as stubs: unused.
+note 5B photo check 2026-11-30 (350007-component-side-A.jpg, cell from the sheet's pcb grid): READ: the chip there is marked MC74F112N; it matches the drawing's type.
+note 11C photo check 2026-11-30 (350007-component-side-A.jpg, cell from the sheet's pcb grid): READ: the chip there is marked MC74F08N; it matches the drawing's type.
+note 8D photo check 2026-11-30 (350007-component-side-A.jpg, cell from the sheet's pcb grid): READ: the chip there is marked SN74S02N; it matches the drawing's type.
+note 8E photo check 2026-11-30 (350007-component-side-A.jpg, cell from the sheet's pcb grid): READ: the chip there is marked SN74S10N; it matches the drawing's type.
+note 9E photo check 2026-11-30 (350007-component-side-A.jpg, cell from the sheet's pcb grid): READ: the chip there is marked PAL16L8CN, label 34500B; it matches the drawing's type.
+note 28H photo check 2026-11-30 (350007-component-side-A.jpg, cell from the sheet's pcb grid): READ: the chip there is marked SN74LS04N; it matches the drawing's type.
+note 8H photo check 2026-11-30 (350007-component-side-A.jpg, cell from the sheet's pcb grid): READ: a VALOR DL2182 100ns delay line, centred about 0.8 of a step past number 8 (B39), not the HY5010-100 the drawing names.
+note 29G photo check 2026-11-30 (350007-component-side-A.jpg, cell from the sheet's pcb grid): OPEN: the cell is empty on the photo; the nearest chip (SN74LS32N) is one cell away.

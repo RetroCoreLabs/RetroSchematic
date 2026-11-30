@@ -10,34 +10,13 @@ Outstanding work only. Finished items are deleted.
   2A50-interrupts.md, 2A50-catalogue-map.md, 2A50-passives-and-pins.md, 3207-reading.md,
   BUS-SIGNALS.md, LIBRARY-INVENTORY.md. Their file names, tool names and class names were checked.
 
-## Whole-card view and moving things by hand (decided 2026-11-28)
-
-One extra "Whole card" view shows every block of a card on one plane. Decided:
-- **Blocks as framed areas:** each block is laid out as today (no pages), inside a labelled
-  frame; the frames sit on one plane, and wires join their ports (name tags for long hops).
-- **On/off per block:** a switch in the top right corner of each frame (tick = shown, dash =
-  hidden). A hidden block folds into a small dashed box with its port names, so wires still
-  end on it; nothing else moves. A dropdown lists every block with a checkbox, plus Show all /
-  Hide all. The ticks are remembered per card in the user settings, not in the sheet file.
-- **Arrows to step between blocks:** when not every block is shown, back and forward arrows
-  move the view to the previous or next block (asked 2026-11-28).
-- **One shared set of positions:** the stored positions stay as they are; the plane adds one
-  offset per block (`layout.blocks[] {block, x, y}`, FORMAT.md and schema). A move on the plane
-  writes the same position as a move on the block's own page.
-
-Steps, smallest useful first:
-- Ports: a port pin can be dragged on an instance box (on the level above the block). A block's
-  own page draws no block edge with port pins (its port signals are drawn as ordinary labels),
-  so there is nothing to drag there. On the plane each port row goes on the edge facing the
-  blocks it joins (View menu setting, default on; off is the old fixed rule). A port's own side
-  and place from the file are not used on the plane.
-
 ## Release downloads: open items
 
 - Trimming would make the downloads smaller still, but the JSON reading uses reflection and the
   trimmer stops the build (IL2026 on NetlistReader.cs); it needs source-generated JSON first.
-- The new layout (viewer and MCP server sharing one folder, RetroSchematic.app on macOS) has not
-  run on GitHub yet: the .icns step, codesign of the .app and the viewer starting on macOS are
+- The new layout (the window program, which is also the MCP server on 127.0.0.1:5720 while it
+  runs, in one folder with `cli/` beside it; RetroSchematic.app on macOS) has not run on GitHub
+  yet (the last release run was v0.1.0, 2026-11-24): the .icns step, codesign of the .app and the viewer starting on macOS are
   proved only by the next tag.
 
 ## Assisted reading: open items
@@ -77,15 +56,8 @@ tools. Left:
   (pinout, function table, timing) made again as SVG from the original PDF, so it stays small
   but useful. The web link to the original PDF is kept in the chip file. Not started.
 - ND-100 plug rows in pin references (`P.C.a.17`): see section 8.
-- Chip catalogue as data: pin texts (the pin `text` field, catalog/chips/FORMAT.md) are filled
-  for every chip used on the 3207 and 2A50 cards down to the 74629 (2026-11-29, in order of use),
-  each from the datasheet named in its `sources`. Every chip a card uses now has text on every signal
-  pin (2026-11-29). Power and ground pins stay without text on purpose (`ChipHowItWorksTests`
-  checks that a supply pin shows nothing); 75176 needs nothing more. The chip files no card uses
-  have text on every signal pin too (2026-11-29), each from the datasheet named in its `sources`.
-  More function tables can go into `ChipHowItWorksTests` the same way (with the
-  page). One-shots and memories in the step model: BUGS.md B21.
-- Logic simulator and MCP tools (section 9), first test the ICW 2215 octal write on 2A50.
+- Chip catalogue: more function tables can go into `ChipHowItWorksTests` (with the datasheet
+  page), as was done for the chips the cards use.
 
 ## 0. Sheet 2A50 - what the wire reading left open
 
@@ -144,8 +116,7 @@ command-line tool and an MCP tool can do the same.
 - Wires start at the pin ends, which are the same in both symbol styles except the ND AND
   gate's output (10 units further right), so switching style still moves those wires a little.
 - A picked signal lights its pins on this sheet only; across sheets is not done.
-- Editing, still missing: hand-placed wire bend points (wires
-  are routed again from the pin ends after every change). A chip whose formulas are not plain
+- Editing: a chip whose formulas are not plain
   gates (7474, counters) is placed without gate symbols and shown as a pin list.
 
 ## 4. Converters
@@ -179,8 +150,7 @@ place and Java on the PATH.
 
 ## 6. Renderer
 
-- Wires are routed again from scratch after every change; hand-placed bend points are not kept
-  yet (see section 3). A wire can still take a long way round a busy corner of a sheet.
+- A wire not fixed by hand is routed again after every change, and can still take a long way round a busy corner of a sheet.
 
 ## 7. Virtual buses and blocks - what is still open
 
@@ -221,8 +191,9 @@ The engine and its MCP tools are in `Model/Sim/` and docs/MCP-COVERAGE.md. Still
 - IOX cycles: when the card drops its answer is in no document; the ND-100 bus termination
   level is open; the NORD-10 CPU's BD driver enable delay is not on sheet 2A11 (BUGS.md B36); register read and write need a card's register list (B37); whole-card
   values the reading does not give (B38);
-- 3207 (SCSI/floppy) register reads and writes: the ND-100 cycle is built, 3207's register map
-  is not in any repository document (B36);
+- 3207 (SCSI/floppy) register reads and writes: the ND-100 cycle is built and the register map
+  is in docs/3207-reading.md (memory address register settled 2026-11-30); the address decode
+  logic on the sheet is not read yet (B36);
 
 - `timingLimits` entries the simulator does not check (catalog/chips/FORMAT.md, Timing limits the
   simulator checks): other kinds (`pulse width` with no level, frequencies, cycle times) and pin words
