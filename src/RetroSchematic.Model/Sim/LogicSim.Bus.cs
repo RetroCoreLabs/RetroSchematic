@@ -13,7 +13,10 @@ namespace RetroSchematic.Model
     // What the named bus puts on the card's backplane pins besides the script's own drive:
     // the bus's idle resistors (catalogue "idle" entries, read from the CPU's card drawings) and
     // the CPU's drivers that switch off while a bus signal is active (catalogue "cpuDrivers").
-    // A bus with neither in its catalogue (ND-100 today) changes nothing here.
+    // A bus with neither in its catalogue changes nothing here. ND-100 (since 2026-11-30) has
+    // "idle" on its 50 terminated lines (a pull-up/pull-down pair at each bus end that rests
+    // high, ND's 880630 termination sheet) and no "cpuDrivers"; the simulator puts a pull-up
+    // (H) on those lines, it does not model the resistance.
     public sealed partial class LogicSim
     {
         // nets that got a bus pull-up, with the text added, so a second ChooseBus can take them away

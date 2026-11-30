@@ -1046,7 +1046,7 @@ III-2-10 (Fig. III.2.4, III.2.5) gives the ND-100 one. Both are read into the ca
   BA16/17 as memory bank bits, set by CW5/CW6, through 3-state drivers. Inferred, not proven:
   IOX uses only BA0-BA11. Not known: the level when nothing drives them (no pull-up found), so
   they stay Z when not set.
-- **ND-100 bus termination: open, not modelled.** The termination is on the backplane at both
+- **ND-100 bus termination: values read, modelled as a pull-up (2026-11-30).** The termination is on the backplane at both
   ends (ND-80.001.2 printed page 40: crate positions 0 and 23 are bus terminations). Photos of
   backwiring 322650 show dual terminator packs marked "BI 899-5 R220/330" and
   "14-3- 181/391G" (180/390 ohm), one set of each at each end of the board, with a hand-soldered
@@ -1066,9 +1066,15 @@ III-2-10 (Fig. III.2.4, III.2.5) gives the ND-100 one. Both are read into the ca
   and pack pin carries which line on a real board, and the meaning of the red wires. Its
   disagreements with the 1980 table (a17 SEMRQ vs PANREQ, b18 BPARERR vs BPERR, source/used
   codes) are listed in that file's `disagreementsTermination`, not settled.
-  **Not modelled yet:** the simulator still leaves an ND-100 let-go line at Z; the signals carry
-  `termination` but no `idle`, because giving them `idle` changes what the simulator reads and
-  that is the owner's decision. ND-06.016.01 Figure II.4.2 "Bus Termination Circuitry" is about
+  **Modelled 2026-11-30 (owner's decision):** an undriven terminated ND-100 line sits HIGH (H);
+  the lines are active low, so high is not active (BD: data bit 0). Each of the 50 terminated
+  signals holds `idle` (pull up, source NDT 880630): the pull-up and pull-down resistor, `ends: 2`
+  and the effective pair (BD 110 ohm up / 165 ohm down, rest 3.0 V; control lines 90 / 195 ohm,
+  rest 3.42 V; six lines to +5V standby). The simulator puts a pull-up on the line; it does not
+  model resistance, so a weak driver against 66 ohm (or a driver fighting the divider) is not
+  shown. The ten unterminated lines (PA0-PA3, INCONTR/OUTCONTR, INIDENT/OUTIDENT,
+  INGRANT/OUTGRANT) have no `idle` and stay Z. Test:
+  LogicSimBusTests.TheNd100Bus_AnUndrivenTerminatedLineIsHigh_AnUnterminatedOneStaysZ. ND-06.016.01 Figure II.4.2 "Bus Termination Circuitry" is about
   ending a bus cycle (the timeout), not the resistors.
   The ND-100 Compact backwiring 324409 (PCB 6036, 12 slots; photos in the ND PCB catalogue,
   folder 324409) has the same layout at both ends: six standing packs between the first two

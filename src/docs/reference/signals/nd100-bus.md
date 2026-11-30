@@ -164,6 +164,7 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | names / spreadsheetCPlugSheet | BD1 | XL | sheet C-PLUG (ND-BUS) A3 | inferred |  |
 | descriptionSpreadsheet | Multiplexed data and address bus. | XL | sheet Signal Names, row A3 | inferred | second-hand; the ND manual fact in 'description' stays the authority |
 | termination | 220/330 ohm to +5V/GND | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | one 220 ohm pull-up and one 330 ohm pull-down at EACH end of the bus (four resistors per line, "2X" in the table); the line rests at 3.0 V (drawing on page 1); DIL resistor packs |
+| idle | {"pull": "up", "resistor": "220 ohm", "to": "+5V", "down": {"resistor": "330 ohm", "to": "GND"}, "ends": 2, "effective": {"up": "110 ohm", "down": "165 ohm", "rest": "3.0 V"}} | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | From the termination fact (ND-100-BUS termination, 880630): a 220 ohm resistor to +5V and a 330 ohm resistor to GND at each end of the bus. The two ends in parallel give 110 ohm up and 165 ohm down, a divider that rests at 5 x 165/275 = 3.0 V (Thevenin 66 ohm), which is above the 2.4 V logical-0 limit (Appendix F): with nobody driving, the line is high, not active (lines are active low). The simulator does not use resistance: it puts a pull-up (H) on the line (owner's decision 2026-11-30, docs/BUGS.md B36). |
 
 ### BD3
 
@@ -181,6 +182,7 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | names / spreadsheetCPlugSheet | BD3 | XL | sheet C-PLUG (ND-BUS) A4 | inferred |  |
 | descriptionSpreadsheet | Multiplexed data and address bus. | XL | sheet Signal Names, row A4 | inferred | second-hand; the ND manual fact in 'description' stays the authority |
 | termination | 220/330 ohm to +5V/GND | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | one 220 ohm pull-up and one 330 ohm pull-down at EACH end of the bus (four resistors per line, "2X" in the table); the line rests at 3.0 V (drawing on page 1); DIL resistor packs |
+| idle | {"pull": "up", "resistor": "220 ohm", "to": "+5V", "down": {"resistor": "330 ohm", "to": "GND"}, "ends": 2, "effective": {"up": "110 ohm", "down": "165 ohm", "rest": "3.0 V"}} | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | From the termination fact (ND-100-BUS termination, 880630): a 220 ohm resistor to +5V and a 330 ohm resistor to GND at each end of the bus. The two ends in parallel give 110 ohm up and 165 ohm down, a divider that rests at 5 x 165/275 = 3.0 V (Thevenin 66 ohm), which is above the 2.4 V logical-0 limit (Appendix F): with nobody driving, the line is high, not active (lines are active low). The simulator does not use resistance: it puts a pull-up (H) on the line (owner's decision 2026-11-30, docs/BUGS.md B36). |
 
 ### BD5
 
@@ -198,6 +200,7 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | names / spreadsheetCPlugSheet | BD5 | XL | sheet C-PLUG (ND-BUS) A5 | inferred |  |
 | descriptionSpreadsheet | Multiplexed data and address bus. | XL | sheet Signal Names, row A5 | inferred | second-hand; the ND manual fact in 'description' stays the authority |
 | termination | 220/330 ohm to +5V/GND | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | one 220 ohm pull-up and one 330 ohm pull-down at EACH end of the bus (four resistors per line, "2X" in the table); the line rests at 3.0 V (drawing on page 1); DIL resistor packs |
+| idle | {"pull": "up", "resistor": "220 ohm", "to": "+5V", "down": {"resistor": "330 ohm", "to": "GND"}, "ends": 2, "effective": {"up": "110 ohm", "down": "165 ohm", "rest": "3.0 V"}} | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | From the termination fact (ND-100-BUS termination, 880630): a 220 ohm resistor to +5V and a 330 ohm resistor to GND at each end of the bus. The two ends in parallel give 110 ohm up and 165 ohm down, a divider that rests at 5 x 165/275 = 3.0 V (Thevenin 66 ohm), which is above the 2.4 V logical-0 limit (Appendix F): with nobody driving, the line is high, not active (lines are active low). The simulator does not use resistance: it puts a pull-up (H) on the line (owner's decision 2026-11-30, docs/BUGS.md B36). |
 
 ### BD7
 
@@ -215,6 +218,7 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | names / spreadsheetCPlugSheet | BD7 | XL | sheet C-PLUG (ND-BUS) A6 | inferred |  |
 | descriptionSpreadsheet | Multiplexed data and address bus. | XL | sheet Signal Names, row A6 | inferred | second-hand; the ND manual fact in 'description' stays the authority |
 | termination | 220/330 ohm to +5V/GND | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | one 220 ohm pull-up and one 330 ohm pull-down at EACH end of the bus (four resistors per line, "2X" in the table); the line rests at 3.0 V (drawing on page 1); DIL resistor packs |
+| idle | {"pull": "up", "resistor": "220 ohm", "to": "+5V", "down": {"resistor": "330 ohm", "to": "GND"}, "ends": 2, "effective": {"up": "110 ohm", "down": "165 ohm", "rest": "3.0 V"}} | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | From the termination fact (ND-100-BUS termination, 880630): a 220 ohm resistor to +5V and a 330 ohm resistor to GND at each end of the bus. The two ends in parallel give 110 ohm up and 165 ohm down, a divider that rests at 5 x 165/275 = 3.0 V (Thevenin 66 ohm), which is above the 2.4 V logical-0 limit (Appendix F): with nobody driving, the line is high, not active (lines are active low). The simulator does not use resistance: it puts a pull-up (H) on the line (owner's decision 2026-11-30, docs/BUGS.md B36). |
 
 ### BD9
 
@@ -232,6 +236,7 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | names / spreadsheetCPlugSheet | BD9 | XL | sheet C-PLUG (ND-BUS) A7 | inferred |  |
 | descriptionSpreadsheet | Multiplexed data and address bus. | XL | sheet Signal Names, row A7 | inferred | second-hand; the ND manual fact in 'description' stays the authority |
 | termination | 220/330 ohm to +5V/GND | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | one 220 ohm pull-up and one 330 ohm pull-down at EACH end of the bus (four resistors per line, "2X" in the table); the line rests at 3.0 V (drawing on page 1); DIL resistor packs |
+| idle | {"pull": "up", "resistor": "220 ohm", "to": "+5V", "down": {"resistor": "330 ohm", "to": "GND"}, "ends": 2, "effective": {"up": "110 ohm", "down": "165 ohm", "rest": "3.0 V"}} | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | From the termination fact (ND-100-BUS termination, 880630): a 220 ohm resistor to +5V and a 330 ohm resistor to GND at each end of the bus. The two ends in parallel give 110 ohm up and 165 ohm down, a divider that rests at 5 x 165/275 = 3.0 V (Thevenin 66 ohm), which is above the 2.4 V logical-0 limit (Appendix F): with nobody driving, the line is high, not active (lines are active low). The simulator does not use resistance: it puts a pull-up (H) on the line (owner's decision 2026-11-30, docs/BUGS.md B36). |
 
 ### BD11
 
@@ -249,6 +254,7 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | names / spreadsheetCPlugSheet | BD11 | XL | sheet C-PLUG (ND-BUS) A8 | inferred |  |
 | descriptionSpreadsheet | Multiplexed data and address bus. | XL | sheet Signal Names, row A8 | inferred | second-hand; the ND manual fact in 'description' stays the authority |
 | termination | 220/330 ohm to +5V/GND | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | one 220 ohm pull-up and one 330 ohm pull-down at EACH end of the bus (four resistors per line, "2X" in the table); the line rests at 3.0 V (drawing on page 1); DIL resistor packs |
+| idle | {"pull": "up", "resistor": "220 ohm", "to": "+5V", "down": {"resistor": "330 ohm", "to": "GND"}, "ends": 2, "effective": {"up": "110 ohm", "down": "165 ohm", "rest": "3.0 V"}} | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | From the termination fact (ND-100-BUS termination, 880630): a 220 ohm resistor to +5V and a 330 ohm resistor to GND at each end of the bus. The two ends in parallel give 110 ohm up and 165 ohm down, a divider that rests at 5 x 165/275 = 3.0 V (Thevenin 66 ohm), which is above the 2.4 V logical-0 limit (Appendix F): with nobody driving, the line is high, not active (lines are active low). The simulator does not use resistance: it puts a pull-up (H) on the line (owner's decision 2026-11-30, docs/BUGS.md B36). |
 
 ### BD13
 
@@ -266,6 +272,7 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | names / spreadsheetCPlugSheet | BD13 | XL | sheet C-PLUG (ND-BUS) A9 | inferred |  |
 | descriptionSpreadsheet | Multiplexed data and address bus. | XL | sheet Signal Names, row A9 | inferred | second-hand; the ND manual fact in 'description' stays the authority |
 | termination | 220/330 ohm to +5V/GND | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | one 220 ohm pull-up and one 330 ohm pull-down at EACH end of the bus (four resistors per line, "2X" in the table); the line rests at 3.0 V (drawing on page 1); DIL resistor packs |
+| idle | {"pull": "up", "resistor": "220 ohm", "to": "+5V", "down": {"resistor": "330 ohm", "to": "GND"}, "ends": 2, "effective": {"up": "110 ohm", "down": "165 ohm", "rest": "3.0 V"}} | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | From the termination fact (ND-100-BUS termination, 880630): a 220 ohm resistor to +5V and a 330 ohm resistor to GND at each end of the bus. The two ends in parallel give 110 ohm up and 165 ohm down, a divider that rests at 5 x 165/275 = 3.0 V (Thevenin 66 ohm), which is above the 2.4 V logical-0 limit (Appendix F): with nobody driving, the line is high, not active (lines are active low). The simulator does not use resistance: it puts a pull-up (H) on the line (owner's decision 2026-11-30, docs/BUGS.md B36). |
 
 ### BD15
 
@@ -283,6 +290,7 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | names / spreadsheetCPlugSheet | BD15 | XL | sheet C-PLUG (ND-BUS) A10 | inferred |  |
 | descriptionSpreadsheet | Multiplexed data and address bus. | XL | sheet Signal Names, row A10 | inferred | second-hand; the ND manual fact in 'description' stays the authority |
 | termination | 220/330 ohm to +5V/GND | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | one 220 ohm pull-up and one 330 ohm pull-down at EACH end of the bus (four resistors per line, "2X" in the table); the line rests at 3.0 V (drawing on page 1); DIL resistor packs |
+| idle | {"pull": "up", "resistor": "220 ohm", "to": "+5V", "down": {"resistor": "330 ohm", "to": "GND"}, "ends": 2, "effective": {"up": "110 ohm", "down": "165 ohm", "rest": "3.0 V"}} | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | From the termination fact (ND-100-BUS termination, 880630): a 220 ohm resistor to +5V and a 330 ohm resistor to GND at each end of the bus. The two ends in parallel give 110 ohm up and 165 ohm down, a divider that rests at 5 x 165/275 = 3.0 V (Thevenin 66 ohm), which is above the 2.4 V logical-0 limit (Appendix F): with nobody driving, the line is high, not active (lines are active low). The simulator does not use resistance: it puts a pull-up (H) on the line (owner's decision 2026-11-30, docs/BUGS.md B36). |
 
 ### BREF
 
@@ -299,6 +307,7 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | names / spreadsheetCPlug | BREF | XL | sheet C-BUS A12 | inferred |  |
 | names / spreadsheetCPlugSheet | BREF | XL | sheet C-PLUG (ND-BUS) A12 | inferred |  |
 | termination | 180/390 ohm to +5V standby/GND | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | one 180 ohm pull-up and one 390 ohm pull-down at EACH end of the bus (four resistors per line, "2X" in the table); the line rests at 3.4 V (drawing on page 1); SIL resistor packs; 880630 table source C, used M |
+| idle | {"pull": "up", "resistor": "180 ohm", "to": "+5V standby", "down": {"resistor": "390 ohm", "to": "GND"}, "ends": 2, "effective": {"up": "90 ohm", "down": "195 ohm", "rest": "3.42 V"}} | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | From the termination fact (ND-100-BUS termination, 880630): a 180 ohm resistor to +5V standby and a 390 ohm resistor to GND at each end of the bus. The two ends in parallel give 90 ohm up and 195 ohm down, a divider that rests at 5 x 195/285 = 3.42 V (Thevenin 61.6 ohm), which is above the 2.4 V logical-0 limit (Appendix F): with nobody driving, the line is high, not active (lines are active low). The simulator does not use resistance: it puts a pull-up (H) on the line (owner's decision 2026-11-30, docs/BUGS.md B36). |
 
 ### PA1
 
@@ -348,6 +357,7 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | names / spreadsheetCPlugSheet | INT 10 | XL | sheet C-PLUG (ND-BUS) A15 | inferred |  |
 | descriptionSpreadsheet | Interrupt lines. BINT10 has lowest priority. Wired OR lines. | XL | sheet Signal Names, row A15 | inferred | second-hand; the ND manual fact in 'description' stays the authority |
 | termination | 180/390 ohm to +5V/GND | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | one 180 ohm pull-up and one 390 ohm pull-down at EACH end of the bus (four resistors per line, "2X" in the table); the line rests at 3.4 V (drawing on page 1); DIL resistor packs; 880630 table source I, used C |
+| idle | {"pull": "up", "resistor": "180 ohm", "to": "+5V", "down": {"resistor": "390 ohm", "to": "GND"}, "ends": 2, "effective": {"up": "90 ohm", "down": "195 ohm", "rest": "3.42 V"}} | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | From the termination fact (ND-100-BUS termination, 880630): a 180 ohm resistor to +5V and a 390 ohm resistor to GND at each end of the bus. The two ends in parallel give 90 ohm up and 195 ohm down, a divider that rests at 5 x 195/285 = 3.42 V (Thevenin 61.6 ohm), which is above the 2.4 V logical-0 limit (Appendix F): with nobody driving, the line is high, not active (lines are active low). The simulator does not use resistance: it puts a pull-up (H) on the line (owner's decision 2026-11-30, docs/BUGS.md B36). |
 
 ### BINT12
 
@@ -365,6 +375,7 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | names / spreadsheetCPlugSheet | INT 12 | XL | sheet C-PLUG (ND-BUS) A16 | inferred |  |
 | descriptionSpreadsheet | Interrupt lines. BINT10 has lowest priority. Wired OR lines. | XL | sheet Signal Names, row A16 | inferred | second-hand; the ND manual fact in 'description' stays the authority |
 | termination | 180/390 ohm to +5V/GND | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | one 180 ohm pull-up and one 390 ohm pull-down at EACH end of the bus (four resistors per line, "2X" in the table); the line rests at 3.4 V (drawing on page 1); DIL resistor packs; 880630 table source DI, used C |
+| idle | {"pull": "up", "resistor": "180 ohm", "to": "+5V", "down": {"resistor": "390 ohm", "to": "GND"}, "ends": 2, "effective": {"up": "90 ohm", "down": "195 ohm", "rest": "3.42 V"}} | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | From the termination fact (ND-100-BUS termination, 880630): a 180 ohm resistor to +5V and a 390 ohm resistor to GND at each end of the bus. The two ends in parallel give 90 ohm up and 195 ohm down, a divider that rests at 5 x 195/285 = 3.42 V (Thevenin 61.6 ohm), which is above the 2.4 V logical-0 limit (Appendix F): with nobody driving, the line is high, not active (lines are active low). The simulator does not use resistance: it puts a pull-up (H) on the line (owner's decision 2026-11-30, docs/BUGS.md B36). |
 
 ### PANREQ
 
@@ -382,6 +393,7 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | names / spreadsheetCPlugSheet | SEMRQ | XL | sheet C-PLUG (ND-BUS) A17 | inferred |  |
 | descriptionSpreadsheet | Signal indicating that the control panel wants to communicate with the CPU | XL | sheet Signal Names, row A17 | inferred | second-hand; the ND manual fact in 'description' stays the authority |
 | termination | 180/390 ohm to +5V/GND | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | one 180 ohm pull-up and one 390 ohm pull-down at EACH end of the bus (four resistors per line, "2X" in the table); the line rests at 3.4 V (drawing on page 1); DIL resistor packs; the 880630 table names this pin SEMRQ; 880630 table source C, used M |
+| idle | {"pull": "up", "resistor": "180 ohm", "to": "+5V", "down": {"resistor": "390 ohm", "to": "GND"}, "ends": 2, "effective": {"up": "90 ohm", "down": "195 ohm", "rest": "3.42 V"}} | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | From the termination fact (ND-100-BUS termination, 880630): a 180 ohm resistor to +5V and a 390 ohm resistor to GND at each end of the bus. The two ends in parallel give 90 ohm up and 195 ohm down, a divider that rests at 5 x 195/285 = 3.42 V (Thevenin 61.6 ohm), which is above the 2.4 V logical-0 limit (Appendix F): with nobody driving, the line is high, not active (lines are active low). The simulator does not use resistance: it puts a pull-up (H) on the line (owner's decision 2026-11-30, docs/BUGS.md B36). |
 
 ### BINPUT
 
@@ -399,6 +411,7 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | names / spreadsheetCPlugSheet | BINPUT | XL | sheet C-PLUG (ND-BUS) A18 | inferred |  |
 | descriptionSpreadsheet | Bus Input signalled by a unit which will transmit data. l/O interfaces must wait for BINACK before enabling data and BDRY. Wired OR line. | XL | sheet Signal Names, row A18 | inferred | second-hand; the ND manual fact in 'description' stays the authority |
 | termination | 180/390 ohm to +5V/GND | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | one 180 ohm pull-up and one 390 ohm pull-down at EACH end of the bus (four resistors per line, "2X" in the table); the line rests at 3.4 V (drawing on page 1); DIL resistor packs; 880630 table source CDI, used CM |
+| idle | {"pull": "up", "resistor": "180 ohm", "to": "+5V", "down": {"resistor": "390 ohm", "to": "GND"}, "ends": 2, "effective": {"up": "90 ohm", "down": "195 ohm", "rest": "3.42 V"}} | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | From the termination fact (ND-100-BUS termination, 880630): a 180 ohm resistor to +5V and a 390 ohm resistor to GND at each end of the bus. The two ends in parallel give 90 ohm up and 195 ohm down, a divider that rests at 5 x 195/285 = 3.42 V (Thevenin 61.6 ohm), which is above the 2.4 V logical-0 limit (Appendix F): with nobody driving, the line is high, not active (lines are active low). The simulator does not use resistance: it puts a pull-up (H) on the line (owner's decision 2026-11-30, docs/BUGS.md B36). |
 
 ### BDRY
 
@@ -416,6 +429,7 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | names / spreadsheetCPlugSheet | BDRY | XL | sheet C-PLUG (ND-BUS) A19 | inferred |  |
 | descriptionSpreadsheet | Bus Data Ready signals that data are ready or have been accepted, given by answering device. Wired OR line. | XL | sheet Signal Names, row A19 | inferred | second-hand; the ND manual fact in 'description' stays the authority |
 | termination | 180/390 ohm to +5V standby/GND | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | one 180 ohm pull-up and one 390 ohm pull-down at EACH end of the bus (four resistors per line, "2X" in the table); the line rests at 3.4 V (drawing on page 1); SIL resistor packs; 880630 table source CIM, used CDI |
+| idle | {"pull": "up", "resistor": "180 ohm", "to": "+5V standby", "down": {"resistor": "390 ohm", "to": "GND"}, "ends": 2, "effective": {"up": "90 ohm", "down": "195 ohm", "rest": "3.42 V"}} | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | From the termination fact (ND-100-BUS termination, 880630): a 180 ohm resistor to +5V standby and a 390 ohm resistor to GND at each end of the bus. The two ends in parallel give 90 ohm up and 195 ohm down, a divider that rests at 5 x 195/285 = 3.42 V (Thevenin 61.6 ohm), which is above the 2.4 V logical-0 limit (Appendix F): with nobody driving, the line is high, not active (lines are active low). The simulator does not use resistance: it puts a pull-up (H) on the line (owner's decision 2026-11-30, docs/BUGS.md B36). |
 
 ### BAPR
 
@@ -433,6 +447,7 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | names / spreadsheetCPlugSheet | BAPR | XL | sheet C-PLUG (ND-BUS) A20 | inferred |  |
 | descriptionSpreadsheet | Bus Address Present on multiplexed data and address bus. Wired OR line. | XL | sheet Signal Names, row A20 | inferred | second-hand; the ND manual fact in 'description' stays the authority |
 | termination | 180/390 ohm to +5V/GND | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | one 180 ohm pull-up and one 390 ohm pull-down at EACH end of the bus (four resistors per line, "2X" in the table); the line rests at 3.4 V (drawing on page 1); DIL resistor packs; 880630 table source CDI, used DIM |
+| idle | {"pull": "up", "resistor": "180 ohm", "to": "+5V", "down": {"resistor": "390 ohm", "to": "GND"}, "ends": 2, "effective": {"up": "90 ohm", "down": "195 ohm", "rest": "3.42 V"}} | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | From the termination fact (ND-100-BUS termination, 880630): a 180 ohm resistor to +5V and a 390 ohm resistor to GND at each end of the bus. The two ends in parallel give 90 ohm up and 195 ohm down, a divider that rests at 5 x 195/285 = 3.42 V (Thevenin 61.6 ohm), which is above the 2.4 V logical-0 limit (Appendix F): with nobody driving, the line is high, not active (lines are active low). The simulator does not use resistance: it puts a pull-up (H) on the line (owner's decision 2026-11-30, docs/BUGS.md B36). |
 
 ### INCONTR
 
@@ -593,6 +608,7 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | names / spreadsheetCPlugSheet | BD16 | XL | sheet C-PLUG (ND-BUS) B3 | inferred |  |
 | descriptionSpreadsheet | Multiplexed data and address bus. | XL | sheet Signal Names, row B3 | inferred | second-hand; the ND manual fact in 'description' stays the authority |
 | termination | 220/330 ohm to +5V/GND | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | one 220 ohm pull-up and one 330 ohm pull-down at EACH end of the bus (four resistors per line, "2X" in the table); the line rests at 3.0 V (drawing on page 1); DIL resistor packs |
+| idle | {"pull": "up", "resistor": "220 ohm", "to": "+5V", "down": {"resistor": "330 ohm", "to": "GND"}, "ends": 2, "effective": {"up": "110 ohm", "down": "165 ohm", "rest": "3.0 V"}} | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | From the termination fact (ND-100-BUS termination, 880630): a 220 ohm resistor to +5V and a 330 ohm resistor to GND at each end of the bus. The two ends in parallel give 110 ohm up and 165 ohm down, a divider that rests at 5 x 165/275 = 3.0 V (Thevenin 66 ohm), which is above the 2.4 V logical-0 limit (Appendix F): with nobody driving, the line is high, not active (lines are active low). The simulator does not use resistance: it puts a pull-up (H) on the line (owner's decision 2026-11-30, docs/BUGS.md B36). |
 
 ### BD17
 
@@ -610,6 +626,7 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | names / spreadsheetCPlugSheet | BD17 | XL | sheet C-PLUG (ND-BUS) B4 | inferred |  |
 | descriptionSpreadsheet | Multiplexed data and address bus. | XL | sheet Signal Names, row B4 | inferred | second-hand; the ND manual fact in 'description' stays the authority |
 | termination | 220/330 ohm to +5V/GND | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | one 220 ohm pull-up and one 330 ohm pull-down at EACH end of the bus (four resistors per line, "2X" in the table); the line rests at 3.0 V (drawing on page 1); DIL resistor packs |
+| idle | {"pull": "up", "resistor": "220 ohm", "to": "+5V", "down": {"resistor": "330 ohm", "to": "GND"}, "ends": 2, "effective": {"up": "110 ohm", "down": "165 ohm", "rest": "3.0 V"}} | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | From the termination fact (ND-100-BUS termination, 880630): a 220 ohm resistor to +5V and a 330 ohm resistor to GND at each end of the bus. The two ends in parallel give 110 ohm up and 165 ohm down, a divider that rests at 5 x 165/275 = 3.0 V (Thevenin 66 ohm), which is above the 2.4 V logical-0 limit (Appendix F): with nobody driving, the line is high, not active (lines are active low). The simulator does not use resistance: it puts a pull-up (H) on the line (owner's decision 2026-11-30, docs/BUGS.md B36). |
 
 ### BD18
 
@@ -627,6 +644,7 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | names / spreadsheetCPlugSheet | BD18 | XL | sheet C-PLUG (ND-BUS) B5 | inferred |  |
 | descriptionSpreadsheet | Multiplexed data and address bus. | XL | sheet Signal Names, row B5 | inferred | second-hand; the ND manual fact in 'description' stays the authority |
 | termination | 220/330 ohm to +5V/GND | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | one 220 ohm pull-up and one 330 ohm pull-down at EACH end of the bus (four resistors per line, "2X" in the table); the line rests at 3.0 V (drawing on page 1); DIL resistor packs |
+| idle | {"pull": "up", "resistor": "220 ohm", "to": "+5V", "down": {"resistor": "330 ohm", "to": "GND"}, "ends": 2, "effective": {"up": "110 ohm", "down": "165 ohm", "rest": "3.0 V"}} | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | From the termination fact (ND-100-BUS termination, 880630): a 220 ohm resistor to +5V and a 330 ohm resistor to GND at each end of the bus. The two ends in parallel give 110 ohm up and 165 ohm down, a divider that rests at 5 x 165/275 = 3.0 V (Thevenin 66 ohm), which is above the 2.4 V logical-0 limit (Appendix F): with nobody driving, the line is high, not active (lines are active low). The simulator does not use resistance: it puts a pull-up (H) on the line (owner's decision 2026-11-30, docs/BUGS.md B36). |
 
 ### BD19
 
@@ -644,6 +662,7 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | names / spreadsheetCPlugSheet | BD19 | XL | sheet C-PLUG (ND-BUS) B6 | inferred |  |
 | descriptionSpreadsheet | Multiplexed data and address bus. | XL | sheet Signal Names, row B6 | inferred | second-hand; the ND manual fact in 'description' stays the authority |
 | termination | 220/330 ohm to +5V/GND | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | one 220 ohm pull-up and one 330 ohm pull-down at EACH end of the bus (four resistors per line, "2X" in the table); the line rests at 3.0 V (drawing on page 1); DIL resistor packs |
+| idle | {"pull": "up", "resistor": "220 ohm", "to": "+5V", "down": {"resistor": "330 ohm", "to": "GND"}, "ends": 2, "effective": {"up": "110 ohm", "down": "165 ohm", "rest": "3.0 V"}} | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | From the termination fact (ND-100-BUS termination, 880630): a 220 ohm resistor to +5V and a 330 ohm resistor to GND at each end of the bus. The two ends in parallel give 110 ohm up and 165 ohm down, a divider that rests at 5 x 165/275 = 3.0 V (Thevenin 66 ohm), which is above the 2.4 V logical-0 limit (Appendix F): with nobody driving, the line is high, not active (lines are active low). The simulator does not use resistance: it puts a pull-up (H) on the line (owner's decision 2026-11-30, docs/BUGS.md B36). |
 
 ### BD20
 
@@ -661,6 +680,7 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | names / spreadsheetCPlugSheet | BD20 | XL | sheet C-PLUG (ND-BUS) B7 | inferred |  |
 | descriptionSpreadsheet | Multiplexed data and address bus. | XL | sheet Signal Names, row B7 | inferred | second-hand; the ND manual fact in 'description' stays the authority |
 | termination | 220/330 ohm to +5V/GND | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | one 220 ohm pull-up and one 330 ohm pull-down at EACH end of the bus (four resistors per line, "2X" in the table); the line rests at 3.0 V (drawing on page 1); DIL resistor packs |
+| idle | {"pull": "up", "resistor": "220 ohm", "to": "+5V", "down": {"resistor": "330 ohm", "to": "GND"}, "ends": 2, "effective": {"up": "110 ohm", "down": "165 ohm", "rest": "3.0 V"}} | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | From the termination fact (ND-100-BUS termination, 880630): a 220 ohm resistor to +5V and a 330 ohm resistor to GND at each end of the bus. The two ends in parallel give 110 ohm up and 165 ohm down, a divider that rests at 5 x 165/275 = 3.0 V (Thevenin 66 ohm), which is above the 2.4 V logical-0 limit (Appendix F): with nobody driving, the line is high, not active (lines are active low). The simulator does not use resistance: it puts a pull-up (H) on the line (owner's decision 2026-11-30, docs/BUGS.md B36). |
 
 ### BD21
 
@@ -678,6 +698,7 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | names / spreadsheetCPlugSheet | BD21 | XL | sheet C-PLUG (ND-BUS) B8 | inferred |  |
 | descriptionSpreadsheet | Multiplexed data and address bus. | XL | sheet Signal Names, row B8 | inferred | second-hand; the ND manual fact in 'description' stays the authority |
 | termination | 220/330 ohm to +5V/GND | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | one 220 ohm pull-up and one 330 ohm pull-down at EACH end of the bus (four resistors per line, "2X" in the table); the line rests at 3.0 V (drawing on page 1); DIL resistor packs |
+| idle | {"pull": "up", "resistor": "220 ohm", "to": "+5V", "down": {"resistor": "330 ohm", "to": "GND"}, "ends": 2, "effective": {"up": "110 ohm", "down": "165 ohm", "rest": "3.0 V"}} | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | From the termination fact (ND-100-BUS termination, 880630): a 220 ohm resistor to +5V and a 330 ohm resistor to GND at each end of the bus. The two ends in parallel give 110 ohm up and 165 ohm down, a divider that rests at 5 x 165/275 = 3.0 V (Thevenin 66 ohm), which is above the 2.4 V logical-0 limit (Appendix F): with nobody driving, the line is high, not active (lines are active low). The simulator does not use resistance: it puts a pull-up (H) on the line (owner's decision 2026-11-30, docs/BUGS.md B36). |
 
 ### BD22
 
@@ -695,6 +716,7 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | names / spreadsheetCPlugSheet | BD22 | XL | sheet C-PLUG (ND-BUS) B9 | inferred |  |
 | descriptionSpreadsheet | Multiplexed data and address bus. | XL | sheet Signal Names, row B9 | inferred | second-hand; the ND manual fact in 'description' stays the authority |
 | termination | 220/330 ohm to +5V/GND | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | one 220 ohm pull-up and one 330 ohm pull-down at EACH end of the bus (four resistors per line, "2X" in the table); the line rests at 3.0 V (drawing on page 1); DIL resistor packs; comment "ECO-100-653" |
+| idle | {"pull": "up", "resistor": "220 ohm", "to": "+5V", "down": {"resistor": "330 ohm", "to": "GND"}, "ends": 2, "effective": {"up": "110 ohm", "down": "165 ohm", "rest": "3.0 V"}} | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | From the termination fact (ND-100-BUS termination, 880630): a 220 ohm resistor to +5V and a 330 ohm resistor to GND at each end of the bus. The two ends in parallel give 110 ohm up and 165 ohm down, a divider that rests at 5 x 165/275 = 3.0 V (Thevenin 66 ohm), which is above the 2.4 V logical-0 limit (Appendix F): with nobody driving, the line is high, not active (lines are active low). The simulator does not use resistance: it puts a pull-up (H) on the line (owner's decision 2026-11-30, docs/BUGS.md B36). |
 
 ### BD23
 
@@ -712,6 +734,7 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | names / spreadsheetCPlugSheet | BD23 | XL | sheet C-PLUG (ND-BUS) B10 | inferred |  |
 | descriptionSpreadsheet | Multiplexed data and address bus. | XL | sheet Signal Names, row B10 | inferred | second-hand; the ND manual fact in 'description' stays the authority |
 | termination | 220/330 ohm to +5V/GND | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | one 220 ohm pull-up and one 330 ohm pull-down at EACH end of the bus (four resistors per line, "2X" in the table); the line rests at 3.0 V (drawing on page 1); DIL resistor packs |
+| idle | {"pull": "up", "resistor": "220 ohm", "to": "+5V", "down": {"resistor": "330 ohm", "to": "GND"}, "ends": 2, "effective": {"up": "110 ohm", "down": "165 ohm", "rest": "3.0 V"}} | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | From the termination fact (ND-100-BUS termination, 880630): a 220 ohm resistor to +5V and a 330 ohm resistor to GND at each end of the bus. The two ends in parallel give 110 ohm up and 165 ohm down, a divider that rests at 5 x 165/275 = 3.0 V (Thevenin 66 ohm), which is above the 2.4 V logical-0 limit (Appendix F): with nobody driving, the line is high, not active (lines are active low). The simulator does not use resistance: it puts a pull-up (H) on the line (owner's decision 2026-11-30, docs/BUGS.md B36). |
 
 ### LOAD
 
@@ -729,6 +752,7 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | names / spreadsheetCPlugSheet | LOAD | XL | sheet C-PLUG (ND-BUS) B12 | inferred |  |
 | descriptionSpreadsheet | Activates the load microprogram if the CPU is in STOP mode. Wired OR line (only in CPU crate). | XL | sheet Signal Names, row B12 | inferred | second-hand; the ND manual fact in 'description' stays the authority |
 | termination | 180/390 ohm to +5V/GND | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | one 180 ohm pull-up and one 390 ohm pull-down at EACH end of the bus (four resistors per line, "2X" in the table); the line rests at 3.4 V (drawing on page 1); DIL resistor packs; 880630 table source DI, used C |
+| idle | {"pull": "up", "resistor": "180 ohm", "to": "+5V", "down": {"resistor": "390 ohm", "to": "GND"}, "ends": 2, "effective": {"up": "90 ohm", "down": "195 ohm", "rest": "3.42 V"}} | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | From the termination fact (ND-100-BUS termination, 880630): a 180 ohm resistor to +5V and a 390 ohm resistor to GND at each end of the bus. The two ends in parallel give 90 ohm up and 195 ohm down, a divider that rests at 5 x 195/285 = 3.42 V (Thevenin 61.6 ohm), which is above the 2.4 V logical-0 limit (Appendix F): with nobody driving, the line is high, not active (lines are active low). The simulator does not use resistance: it puts a pull-up (H) on the line (owner's decision 2026-11-30, docs/BUGS.md B36). |
 
 ### RESTART
 
@@ -746,6 +770,7 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | names / spreadsheetCPlugSheet | RESTART | XL | sheet C-PLUG (ND-BUS) B13 | inferred |  |
 | descriptionSpreadsheet | Starts program execution in location 20 (octal) if the CPU is in STOP mode. Wired OR line (only in CPU crate). | XL | sheet Signal Names, row B13 | inferred | second-hand; the ND manual fact in 'description' stays the authority |
 | termination | 180/390 ohm to +5V/GND | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | one 180 ohm pull-up and one 390 ohm pull-down at EACH end of the bus (four resistors per line, "2X" in the table); the line rests at 3.4 V (drawing on page 1); DIL resistor packs; 880630 table source DI, used C |
+| idle | {"pull": "up", "resistor": "180 ohm", "to": "+5V", "down": {"resistor": "390 ohm", "to": "GND"}, "ends": 2, "effective": {"up": "90 ohm", "down": "195 ohm", "rest": "3.42 V"}} | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | From the termination fact (ND-100-BUS termination, 880630): a 180 ohm resistor to +5V and a 390 ohm resistor to GND at each end of the bus. The two ends in parallel give 90 ohm up and 195 ohm down, a divider that rests at 5 x 195/285 = 3.42 V (Thevenin 61.6 ohm), which is above the 2.4 V logical-0 limit (Appendix F): with nobody driving, the line is high, not active (lines are active low). The simulator does not use resistance: it puts a pull-up (H) on the line (owner's decision 2026-11-30, docs/BUGS.md B36). |
 
 ### RUN
 
@@ -763,6 +788,7 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | names / spreadsheetCPlugSheet | RUN | XL | sheet C-PLUG (ND-BUS) B14 | inferred |  |
 | descriptionSpreadsheet | Indicates that the CPU is active executing a program, i.e., not in STOP mode. Generated by CPU (only in CPU crate). | XL | sheet Signal Names, row B14 | inferred | second-hand; the ND manual fact in 'description' stays the authority |
 | termination | 180/390 ohm to +5V/GND | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | one 180 ohm pull-up and one 390 ohm pull-down at EACH end of the bus (four resistors per line, "2X" in the table); the line rests at 3.4 V (drawing on page 1); DIL resistor packs; 880630 table source C, used I |
+| idle | {"pull": "up", "resistor": "180 ohm", "to": "+5V", "down": {"resistor": "390 ohm", "to": "GND"}, "ends": 2, "effective": {"up": "90 ohm", "down": "195 ohm", "rest": "3.42 V"}} | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | From the termination fact (ND-100-BUS termination, 880630): a 180 ohm resistor to +5V and a 390 ohm resistor to GND at each end of the bus. The two ends in parallel give 90 ohm up and 195 ohm down, a divider that rests at 5 x 195/285 = 3.42 V (Thevenin 61.6 ohm), which is above the 2.4 V logical-0 limit (Appendix F): with nobody driving, the line is high, not active (lines are active low). The simulator does not use resistance: it puts a pull-up (H) on the line (owner's decision 2026-11-30, docs/BUGS.md B36). |
 
 ### CONTINUE
 
@@ -780,6 +806,7 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | names / spreadsheetCPlugSheet | CONTINUE | XL | sheet C-PLUG (ND-BUS) B15 | inferred |  |
 | descriptionSpreadsheet | May be used to start a CPU that is in STOP mode. Wired OR line. (Only in CPU crate.) | XL | sheet Signal Names, row B15 | inferred | second-hand; the ND manual fact in 'description' stays the authority |
 | termination | 180/390 ohm to +5V/GND | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | one 180 ohm pull-up and one 390 ohm pull-down at EACH end of the bus (four resistors per line, "2X" in the table); the line rests at 3.4 V (drawing on page 1); DIL resistor packs; 880630 table source I, used C |
+| idle | {"pull": "up", "resistor": "180 ohm", "to": "+5V", "down": {"resistor": "390 ohm", "to": "GND"}, "ends": 2, "effective": {"up": "90 ohm", "down": "195 ohm", "rest": "3.42 V"}} | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | From the termination fact (ND-100-BUS termination, 880630): a 180 ohm resistor to +5V and a 390 ohm resistor to GND at each end of the bus. The two ends in parallel give 90 ohm up and 195 ohm down, a divider that rests at 5 x 195/285 = 3.42 V (Thevenin 61.6 ohm), which is above the 2.4 V logical-0 limit (Appendix F): with nobody driving, the line is high, not active (lines are active low). The simulator does not use resistance: it puts a pull-up (H) on the line (owner's decision 2026-11-30, docs/BUGS.md B36). |
 
 ### STOP
 
@@ -797,6 +824,7 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | names / spreadsheetCPlugSheet | STOP | XL | sheet C-PLUG (ND-BUS) B16 | inferred |  |
 | descriptionSpreadsheet | Forces the CPU to enter STOP mode after completion of the current instruction. Wired OR line (only in CPU crate). | XL | sheet Signal Names, row B16 | inferred | second-hand; the ND manual fact in 'description' stays the authority |
 | termination | 180/390 ohm to +5V/GND | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | one 180 ohm pull-up and one 390 ohm pull-down at EACH end of the bus (four resistors per line, "2X" in the table); the line rests at 3.4 V (drawing on page 1); DIL resistor packs; 880630 table source I, used C |
+| idle | {"pull": "up", "resistor": "180 ohm", "to": "+5V", "down": {"resistor": "390 ohm", "to": "GND"}, "ends": 2, "effective": {"up": "90 ohm", "down": "195 ohm", "rest": "3.42 V"}} | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | From the termination fact (ND-100-BUS termination, 880630): a 180 ohm resistor to +5V and a 390 ohm resistor to GND at each end of the bus. The two ends in parallel give 90 ohm up and 195 ohm down, a divider that rests at 5 x 195/285 = 3.42 V (Thevenin 61.6 ohm), which is above the 2.4 V logical-0 limit (Appendix F): with nobody driving, the line is high, not active (lines are active low). The simulator does not use resistance: it puts a pull-up (H) on the line (owner's decision 2026-11-30, docs/BUGS.md B36). |
 
 ### BLANK
 
@@ -813,6 +841,7 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | names / spreadsheetCPlugSheet | BLANK | XL | sheet C-PLUG (ND-BUS) B17 | inferred |  |
 | descriptionSpreadsheet | Output Blanking signal for process interface. Wired OR signal generated by monitoring device. | XL | sheet Signal Names, row B17 | inferred | second-hand; the ND manual fact in 'description' stays the authority |
 | termination | 180/390 ohm to +5V/GND | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | one 180 ohm pull-up and one 390 ohm pull-down at EACH end of the bus (four resistors per line, "2X" in the table); the line rests at 3.4 V (drawing on page 1); DIL resistor packs; 880630 table source I, used I |
+| idle | {"pull": "up", "resistor": "180 ohm", "to": "+5V", "down": {"resistor": "390 ohm", "to": "GND"}, "ends": 2, "effective": {"up": "90 ohm", "down": "195 ohm", "rest": "3.42 V"}} | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | From the termination fact (ND-100-BUS termination, 880630): a 180 ohm resistor to +5V and a 390 ohm resistor to GND at each end of the bus. The two ends in parallel give 90 ohm up and 195 ohm down, a divider that rests at 5 x 195/285 = 3.42 V (Thevenin 61.6 ohm), which is above the 2.4 V logical-0 limit (Appendix F): with nobody driving, the line is high, not active (lines are active low). The simulator does not use resistance: it puts a pull-up (H) on the line (owner's decision 2026-11-30, docs/BUGS.md B36). |
 
 ### BPERR
 
@@ -830,6 +859,7 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | names / spreadsheetCPlugSheet | BPERR | XL | sheet C-PLUG (ND-BUS) B18 | inferred |  |
 | descriptionSpreadsheet | Bus Parity error. Fatal or correctable error from memory, according to the ECC register. | XL | sheet Signal Names, row B18 | inferred | second-hand; the ND manual fact in 'description' stays the authority |
 | termination | 180/390 ohm to +5V/GND | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | one 180 ohm pull-up and one 390 ohm pull-down at EACH end of the bus (four resistors per line, "2X" in the table); the line rests at 3.4 V (drawing on page 1); DIL resistor packs; the 880630 table names this pin BPARERR; 880630 table source M, used C |
+| idle | {"pull": "up", "resistor": "180 ohm", "to": "+5V", "down": {"resistor": "390 ohm", "to": "GND"}, "ends": 2, "effective": {"up": "90 ohm", "down": "195 ohm", "rest": "3.42 V"}} | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | From the termination fact (ND-100-BUS termination, 880630): a 180 ohm resistor to +5V and a 390 ohm resistor to GND at each end of the bus. The two ends in parallel give 90 ohm up and 195 ohm down, a divider that rests at 5 x 195/285 = 3.42 V (Thevenin 61.6 ohm), which is above the 2.4 V logical-0 limit (Appendix F): with nobody driving, the line is high, not active (lines are active low). The simulator does not use resistance: it puts a pull-up (H) on the line (owner's decision 2026-11-30, docs/BUGS.md B36). |
 
 ### BINACK
 
@@ -847,6 +877,7 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | names / spreadsheetCPlugSheet | BINACK | XL | sheet C-PLUG (ND-BUS) B19 | inferred |  |
 | descriptionSpreadsheet | Bus Input Acknowledge signals that an interface requesting an input operation may enable data. Generated by controlling unit. | XL | sheet Signal Names, row B19 | inferred | second-hand; the ND manual fact in 'description' stays the authority |
 | termination | 180/390 ohm to +5V standby/GND | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | one 180 ohm pull-up and one 390 ohm pull-down at EACH end of the bus (four resistors per line, "2X" in the table); the line rests at 3.4 V (drawing on page 1); SIL resistor packs; 880630 table source C, used DI |
+| idle | {"pull": "up", "resistor": "180 ohm", "to": "+5V standby", "down": {"resistor": "390 ohm", "to": "GND"}, "ends": 2, "effective": {"up": "90 ohm", "down": "195 ohm", "rest": "3.42 V"}} | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | From the termination fact (ND-100-BUS termination, 880630): a 180 ohm resistor to +5V standby and a 390 ohm resistor to GND at each end of the bus. The two ends in parallel give 90 ohm up and 195 ohm down, a divider that rests at 5 x 195/285 = 3.42 V (Thevenin 61.6 ohm), which is above the 2.4 V logical-0 limit (Appendix F): with nobody driving, the line is high, not active (lines are active low). The simulator does not use resistance: it puts a pull-up (H) on the line (owner's decision 2026-11-30, docs/BUGS.md B36). |
 
 ### BMCL
 
@@ -864,6 +895,7 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | names / spreadsheetCPlugSheet | BMCL | XL | sheet C-PLUG (ND-BUS) B20 | inferred |  |
 | descriptionSpreadsheet | Bus Master Clear for logic initialization at power up and when Master Clear button is pushed. Wired OR line. | XL | sheet Signal Names, row B20 | inferred | second-hand; the ND manual fact in 'description' stays the authority |
 | termination | 180/390 ohm to +5V standby/GND | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | one 180 ohm pull-up and one 390 ohm pull-down at EACH end of the bus (four resistors per line, "2X" in the table); the line rests at 3.4 V (drawing on page 1); SIL resistor packs; 880630 table source CDI, used CDMI |
+| idle | {"pull": "up", "resistor": "180 ohm", "to": "+5V standby", "down": {"resistor": "390 ohm", "to": "GND"}, "ends": 2, "effective": {"up": "90 ohm", "down": "195 ohm", "rest": "3.42 V"}} | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | From the termination fact (ND-100-BUS termination, 880630): a 180 ohm resistor to +5V standby and a 390 ohm resistor to GND at each end of the bus. The two ends in parallel give 90 ohm up and 195 ohm down, a divider that rests at 5 x 195/285 = 3.42 V (Thevenin 61.6 ohm), which is above the 2.4 V logical-0 limit (Appendix F): with nobody driving, the line is high, not active (lines are active low). The simulator does not use resistance: it puts a pull-up (H) on the line (owner's decision 2026-11-30, docs/BUGS.md B36). |
 
 ### BERROR
 
@@ -881,6 +913,7 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | names / spreadsheetCPlugSheet | BERROR | XL | sheet C-PLUG (ND-BUS) B21 | inferred |  |
 | descriptionSpreadsheet | Bus Error signals that an error was detected during a bus cycle, e.g., fatal memory error. Wired OR line. | XL | sheet Signal Names, row B21 | inferred | second-hand; the ND manual fact in 'description' stays the authority |
 | termination | 180/390 ohm to +5V/GND | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | one 180 ohm pull-up and one 390 ohm pull-down at EACH end of the bus (four resistors per line, "2X" in the table); the line rests at 3.4 V (drawing on page 1); DIL resistor packs; 880630 table source CM, used DI |
+| idle | {"pull": "up", "resistor": "180 ohm", "to": "+5V", "down": {"resistor": "390 ohm", "to": "GND"}, "ends": 2, "effective": {"up": "90 ohm", "down": "195 ohm", "rest": "3.42 V"}} | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | From the termination fact (ND-100-BUS termination, 880630): a 180 ohm resistor to +5V and a 390 ohm resistor to GND at each end of the bus. The two ends in parallel give 90 ohm up and 195 ohm down, a divider that rests at 5 x 195/285 = 3.42 V (Thevenin 61.6 ohm), which is above the 2.4 V logical-0 limit (Appendix F): with nobody driving, the line is high, not active (lines are active low). The simulator does not use resistance: it puts a pull-up (H) on the line (owner's decision 2026-11-30, docs/BUGS.md B36). |
 
 ### BCRQ
 
@@ -897,6 +930,7 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | names / spreadsheetCPlugSheet | BCRQ | XL | sheet C-PLUG (ND-BUS) B22 | inferred |  |
 | descriptionSpreadsheet | Bus Control Request from source wanting full control over bus (for future extensions). Wired OR line | XL | sheet Signal Names, row B22 | inferred | second-hand; the ND manual fact in 'description' stays the authority |
 | termination | 180/390 ohm to +5V/GND | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | one 180 ohm pull-up and one 390 ohm pull-down at EACH end of the bus (four resistors per line, "2X" in the table); the line rests at 3.4 V (drawing on page 1); DIL resistor packs; comment "Not Used" |
+| idle | {"pull": "up", "resistor": "180 ohm", "to": "+5V", "down": {"resistor": "390 ohm", "to": "GND"}, "ends": 2, "effective": {"up": "90 ohm", "down": "195 ohm", "rest": "3.42 V"}} | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | From the termination fact (ND-100-BUS termination, 880630): a 180 ohm resistor to +5V and a 390 ohm resistor to GND at each end of the bus. The two ends in parallel give 90 ohm up and 195 ohm down, a divider that rests at 5 x 195/285 = 3.42 V (Thevenin 61.6 ohm), which is above the 2.4 V logical-0 limit (Appendix F): with nobody driving, the line is high, not active (lines are active low). The simulator does not use resistance: it puts a pull-up (H) on the line (owner's decision 2026-11-30, docs/BUGS.md B36). |
 
 ### BMINH
 
@@ -914,6 +948,7 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | names / spreadsheetCPlugSheet | BMINH | XL | sheet C-PLUG (ND-BUS) B23 | inferred |  |
 | descriptionSpreadsheet | Bus Memory Inhibit used to inhibit memory accesses during power down and power up sequence in systems which have battery backup for memory only. Generated by controlling unit. | XL | sheet Signal Names, row B23 | inferred | second-hand; the ND manual fact in 'description' stays the authority |
 | termination | 180/390 ohm to +5V standby/GND | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | one 180 ohm pull-up and one 390 ohm pull-down at EACH end of the bus (four resistors per line, "2X" in the table); the line rests at 3.4 V (drawing on page 1); SIL resistor packs; 880630 table source C, used DM |
+| idle | {"pull": "up", "resistor": "180 ohm", "to": "+5V standby", "down": {"resistor": "390 ohm", "to": "GND"}, "ends": 2, "effective": {"up": "90 ohm", "down": "195 ohm", "rest": "3.42 V"}} | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | From the termination fact (ND-100-BUS termination, 880630): a 180 ohm resistor to +5V standby and a 390 ohm resistor to GND at each end of the bus. The two ends in parallel give 90 ohm up and 195 ohm down, a divider that rests at 5 x 195/285 = 3.42 V (Thevenin 61.6 ohm), which is above the 2.4 V logical-0 limit (Appendix F): with nobody driving, the line is high, not active (lines are active low). The simulator does not use resistance: it puts a pull-up (H) on the line (owner's decision 2026-11-30, docs/BUGS.md B36). |
 
 ### BD0
 
@@ -931,6 +966,7 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | names / spreadsheetCPlugSheet | BD0 | XL | sheet C-PLUG (ND-BUS) C3 | inferred |  |
 | descriptionSpreadsheet | Multiplexed data and address bus. | XL | sheet Signal Names, row C3 | inferred | second-hand; the ND manual fact in 'description' stays the authority |
 | termination | 220/330 ohm to +5V/GND | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | one 220 ohm pull-up and one 330 ohm pull-down at EACH end of the bus (four resistors per line, "2X" in the table); the line rests at 3.0 V (drawing on page 1); DIL resistor packs |
+| idle | {"pull": "up", "resistor": "220 ohm", "to": "+5V", "down": {"resistor": "330 ohm", "to": "GND"}, "ends": 2, "effective": {"up": "110 ohm", "down": "165 ohm", "rest": "3.0 V"}} | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | From the termination fact (ND-100-BUS termination, 880630): a 220 ohm resistor to +5V and a 330 ohm resistor to GND at each end of the bus. The two ends in parallel give 110 ohm up and 165 ohm down, a divider that rests at 5 x 165/275 = 3.0 V (Thevenin 66 ohm), which is above the 2.4 V logical-0 limit (Appendix F): with nobody driving, the line is high, not active (lines are active low). The simulator does not use resistance: it puts a pull-up (H) on the line (owner's decision 2026-11-30, docs/BUGS.md B36). |
 
 ### BD2
 
@@ -948,6 +984,7 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | names / spreadsheetCPlugSheet | BD2 | XL | sheet C-PLUG (ND-BUS) C4 | inferred |  |
 | descriptionSpreadsheet | Multiplexed data and address bus. | XL | sheet Signal Names, row C4 | inferred | second-hand; the ND manual fact in 'description' stays the authority |
 | termination | 220/330 ohm to +5V/GND | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | one 220 ohm pull-up and one 330 ohm pull-down at EACH end of the bus (four resistors per line, "2X" in the table); the line rests at 3.0 V (drawing on page 1); DIL resistor packs |
+| idle | {"pull": "up", "resistor": "220 ohm", "to": "+5V", "down": {"resistor": "330 ohm", "to": "GND"}, "ends": 2, "effective": {"up": "110 ohm", "down": "165 ohm", "rest": "3.0 V"}} | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | From the termination fact (ND-100-BUS termination, 880630): a 220 ohm resistor to +5V and a 330 ohm resistor to GND at each end of the bus. The two ends in parallel give 110 ohm up and 165 ohm down, a divider that rests at 5 x 165/275 = 3.0 V (Thevenin 66 ohm), which is above the 2.4 V logical-0 limit (Appendix F): with nobody driving, the line is high, not active (lines are active low). The simulator does not use resistance: it puts a pull-up (H) on the line (owner's decision 2026-11-30, docs/BUGS.md B36). |
 
 ### BD4
 
@@ -965,6 +1002,7 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | names / spreadsheetCPlugSheet | BD4 | XL | sheet C-PLUG (ND-BUS) C5 | inferred |  |
 | descriptionSpreadsheet | Multiplexed data and address bus. | XL | sheet Signal Names, row C5 | inferred | second-hand; the ND manual fact in 'description' stays the authority |
 | termination | 220/330 ohm to +5V/GND | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | one 220 ohm pull-up and one 330 ohm pull-down at EACH end of the bus (four resistors per line, "2X" in the table); the line rests at 3.0 V (drawing on page 1); DIL resistor packs |
+| idle | {"pull": "up", "resistor": "220 ohm", "to": "+5V", "down": {"resistor": "330 ohm", "to": "GND"}, "ends": 2, "effective": {"up": "110 ohm", "down": "165 ohm", "rest": "3.0 V"}} | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | From the termination fact (ND-100-BUS termination, 880630): a 220 ohm resistor to +5V and a 330 ohm resistor to GND at each end of the bus. The two ends in parallel give 110 ohm up and 165 ohm down, a divider that rests at 5 x 165/275 = 3.0 V (Thevenin 66 ohm), which is above the 2.4 V logical-0 limit (Appendix F): with nobody driving, the line is high, not active (lines are active low). The simulator does not use resistance: it puts a pull-up (H) on the line (owner's decision 2026-11-30, docs/BUGS.md B36). |
 
 ### BD6
 
@@ -982,6 +1020,7 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | names / spreadsheetCPlugSheet | BD6 | XL | sheet C-PLUG (ND-BUS) C6 | inferred |  |
 | descriptionSpreadsheet | Multiplexed data and address bus. | XL | sheet Signal Names, row C6 | inferred | second-hand; the ND manual fact in 'description' stays the authority |
 | termination | 220/330 ohm to +5V/GND | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | one 220 ohm pull-up and one 330 ohm pull-down at EACH end of the bus (four resistors per line, "2X" in the table); the line rests at 3.0 V (drawing on page 1); DIL resistor packs |
+| idle | {"pull": "up", "resistor": "220 ohm", "to": "+5V", "down": {"resistor": "330 ohm", "to": "GND"}, "ends": 2, "effective": {"up": "110 ohm", "down": "165 ohm", "rest": "3.0 V"}} | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | From the termination fact (ND-100-BUS termination, 880630): a 220 ohm resistor to +5V and a 330 ohm resistor to GND at each end of the bus. The two ends in parallel give 110 ohm up and 165 ohm down, a divider that rests at 5 x 165/275 = 3.0 V (Thevenin 66 ohm), which is above the 2.4 V logical-0 limit (Appendix F): with nobody driving, the line is high, not active (lines are active low). The simulator does not use resistance: it puts a pull-up (H) on the line (owner's decision 2026-11-30, docs/BUGS.md B36). |
 
 ### BD8
 
@@ -999,6 +1038,7 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | names / spreadsheetCPlugSheet | BD8 | XL | sheet C-PLUG (ND-BUS) C7 | inferred |  |
 | descriptionSpreadsheet | Multiplexed data and address bus. | XL | sheet Signal Names, row C7 | inferred | second-hand; the ND manual fact in 'description' stays the authority |
 | termination | 220/330 ohm to +5V/GND | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | one 220 ohm pull-up and one 330 ohm pull-down at EACH end of the bus (four resistors per line, "2X" in the table); the line rests at 3.0 V (drawing on page 1); DIL resistor packs |
+| idle | {"pull": "up", "resistor": "220 ohm", "to": "+5V", "down": {"resistor": "330 ohm", "to": "GND"}, "ends": 2, "effective": {"up": "110 ohm", "down": "165 ohm", "rest": "3.0 V"}} | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | From the termination fact (ND-100-BUS termination, 880630): a 220 ohm resistor to +5V and a 330 ohm resistor to GND at each end of the bus. The two ends in parallel give 110 ohm up and 165 ohm down, a divider that rests at 5 x 165/275 = 3.0 V (Thevenin 66 ohm), which is above the 2.4 V logical-0 limit (Appendix F): with nobody driving, the line is high, not active (lines are active low). The simulator does not use resistance: it puts a pull-up (H) on the line (owner's decision 2026-11-30, docs/BUGS.md B36). |
 
 ### BD10
 
@@ -1016,6 +1056,7 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | names / spreadsheetCPlugSheet | BD10 | XL | sheet C-PLUG (ND-BUS) C8 | inferred |  |
 | descriptionSpreadsheet | Multiplexed data and address bus. | XL | sheet Signal Names, row C8 | inferred | second-hand; the ND manual fact in 'description' stays the authority |
 | termination | 220/330 ohm to +5V/GND | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | one 220 ohm pull-up and one 330 ohm pull-down at EACH end of the bus (four resistors per line, "2X" in the table); the line rests at 3.0 V (drawing on page 1); DIL resistor packs |
+| idle | {"pull": "up", "resistor": "220 ohm", "to": "+5V", "down": {"resistor": "330 ohm", "to": "GND"}, "ends": 2, "effective": {"up": "110 ohm", "down": "165 ohm", "rest": "3.0 V"}} | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | From the termination fact (ND-100-BUS termination, 880630): a 220 ohm resistor to +5V and a 330 ohm resistor to GND at each end of the bus. The two ends in parallel give 110 ohm up and 165 ohm down, a divider that rests at 5 x 165/275 = 3.0 V (Thevenin 66 ohm), which is above the 2.4 V logical-0 limit (Appendix F): with nobody driving, the line is high, not active (lines are active low). The simulator does not use resistance: it puts a pull-up (H) on the line (owner's decision 2026-11-30, docs/BUGS.md B36). |
 
 ### BD12
 
@@ -1033,6 +1074,7 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | names / spreadsheetCPlugSheet | BD12 | XL | sheet C-PLUG (ND-BUS) C9 | inferred |  |
 | descriptionSpreadsheet | Multiplexed data and address bus. | XL | sheet Signal Names, row C9 | inferred | second-hand; the ND manual fact in 'description' stays the authority |
 | termination | 220/330 ohm to +5V/GND | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | one 220 ohm pull-up and one 330 ohm pull-down at EACH end of the bus (four resistors per line, "2X" in the table); the line rests at 3.0 V (drawing on page 1); DIL resistor packs |
+| idle | {"pull": "up", "resistor": "220 ohm", "to": "+5V", "down": {"resistor": "330 ohm", "to": "GND"}, "ends": 2, "effective": {"up": "110 ohm", "down": "165 ohm", "rest": "3.0 V"}} | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | From the termination fact (ND-100-BUS termination, 880630): a 220 ohm resistor to +5V and a 330 ohm resistor to GND at each end of the bus. The two ends in parallel give 110 ohm up and 165 ohm down, a divider that rests at 5 x 165/275 = 3.0 V (Thevenin 66 ohm), which is above the 2.4 V logical-0 limit (Appendix F): with nobody driving, the line is high, not active (lines are active low). The simulator does not use resistance: it puts a pull-up (H) on the line (owner's decision 2026-11-30, docs/BUGS.md B36). |
 
 ### BD14
 
@@ -1050,6 +1092,7 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | names / spreadsheetCPlugSheet | BD14 | XL | sheet C-PLUG (ND-BUS) C10 | inferred |  |
 | descriptionSpreadsheet | Multiplexed data and address bus. | XL | sheet Signal Names, row C10 | inferred | second-hand; the ND manual fact in 'description' stays the authority |
 | termination | 220/330 ohm to +5V/GND | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | one 220 ohm pull-up and one 330 ohm pull-down at EACH end of the bus (four resistors per line, "2X" in the table); the line rests at 3.0 V (drawing on page 1); DIL resistor packs |
+| idle | {"pull": "up", "resistor": "220 ohm", "to": "+5V", "down": {"resistor": "330 ohm", "to": "GND"}, "ends": 2, "effective": {"up": "110 ohm", "down": "165 ohm", "rest": "3.0 V"}} | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | From the termination fact (ND-100-BUS termination, 880630): a 220 ohm resistor to +5V and a 330 ohm resistor to GND at each end of the bus. The two ends in parallel give 110 ohm up and 165 ohm down, a divider that rests at 5 x 165/275 = 3.0 V (Thevenin 66 ohm), which is above the 2.4 V logical-0 limit (Appendix F): with nobody driving, the line is high, not active (lines are active low). The simulator does not use resistance: it puts a pull-up (H) on the line (owner's decision 2026-11-30, docs/BUGS.md B36). |
 
 ### BREQ
 
@@ -1067,6 +1110,7 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | names / spreadsheetCPlugSheet | BREQ | XL | sheet C-PLUG (ND-BUS) C12 | inferred |  |
 | descriptionSpreadsheet | Request for a DMA cycle. Wired OR line | XL | sheet Signal Names, row C12 | inferred | second-hand; the ND manual fact in 'description' stays the authority |
 | termination | 180/390 ohm to +5V/GND | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | one 180 ohm pull-up and one 390 ohm pull-down at EACH end of the bus (four resistors per line, "2X" in the table); the line rests at 3.4 V (drawing on page 1); DIL resistor packs; 880630 table source D, used C |
+| idle | {"pull": "up", "resistor": "180 ohm", "to": "+5V", "down": {"resistor": "390 ohm", "to": "GND"}, "ends": 2, "effective": {"up": "90 ohm", "down": "195 ohm", "rest": "3.42 V"}} | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | From the termination fact (ND-100-BUS termination, 880630): a 180 ohm resistor to +5V and a 390 ohm resistor to GND at each end of the bus. The two ends in parallel give 90 ohm up and 195 ohm down, a divider that rests at 5 x 195/285 = 3.42 V (Thevenin 61.6 ohm), which is above the 2.4 V logical-0 limit (Appendix F): with nobody driving, the line is high, not active (lines are active low). The simulator does not use resistance: it puts a pull-up (H) on the line (owner's decision 2026-11-30, docs/BUGS.md B36). |
 
 ### PA0
 
@@ -1116,6 +1160,7 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | names / spreadsheetCPlugSheet | INT 11 | XL | sheet C-PLUG (ND-BUS) C15 | inferred |  |
 | descriptionSpreadsheet | Interrupt lines. BINT10 has lowest priority. Wired OR lines. | XL | sheet Signal Names, row C15 | inferred | second-hand; the ND manual fact in 'description' stays the authority |
 | termination | 180/390 ohm to +5V/GND | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | one 180 ohm pull-up and one 390 ohm pull-down at EACH end of the bus (four resistors per line, "2X" in the table); the line rests at 3.4 V (drawing on page 1); DIL resistor packs; 880630 table source DI, used C |
+| idle | {"pull": "up", "resistor": "180 ohm", "to": "+5V", "down": {"resistor": "390 ohm", "to": "GND"}, "ends": 2, "effective": {"up": "90 ohm", "down": "195 ohm", "rest": "3.42 V"}} | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | From the termination fact (ND-100-BUS termination, 880630): a 180 ohm resistor to +5V and a 390 ohm resistor to GND at each end of the bus. The two ends in parallel give 90 ohm up and 195 ohm down, a divider that rests at 5 x 195/285 = 3.42 V (Thevenin 61.6 ohm), which is above the 2.4 V logical-0 limit (Appendix F): with nobody driving, the line is high, not active (lines are active low). The simulator does not use resistance: it puts a pull-up (H) on the line (owner's decision 2026-11-30, docs/BUGS.md B36). |
 
 ### BINT13
 
@@ -1133,6 +1178,7 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | names / spreadsheetCPlugSheet | INT 13 | XL | sheet C-PLUG (ND-BUS) C16 | inferred |  |
 | descriptionSpreadsheet | Interrupt lines. BINT10 has lowest priority. Wired OR lines. | XL | sheet Signal Names, row C16 | inferred | second-hand; the ND manual fact in 'description' stays the authority |
 | termination | 180/390 ohm to +5V/GND | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | one 180 ohm pull-up and one 390 ohm pull-down at EACH end of the bus (four resistors per line, "2X" in the table); the line rests at 3.4 V (drawing on page 1); DIL resistor packs; 880630 table source DI, used C |
+| idle | {"pull": "up", "resistor": "180 ohm", "to": "+5V", "down": {"resistor": "390 ohm", "to": "GND"}, "ends": 2, "effective": {"up": "90 ohm", "down": "195 ohm", "rest": "3.42 V"}} | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | From the termination fact (ND-100-BUS termination, 880630): a 180 ohm resistor to +5V and a 390 ohm resistor to GND at each end of the bus. The two ends in parallel give 90 ohm up and 195 ohm down, a divider that rests at 5 x 195/285 = 3.42 V (Thevenin 61.6 ohm), which is above the 2.4 V logical-0 limit (Appendix F): with nobody driving, the line is high, not active (lines are active low). The simulator does not use resistance: it puts a pull-up (H) on the line (owner's decision 2026-11-30, docs/BUGS.md B36). |
 
 ### BINT15
 
@@ -1150,6 +1196,7 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | names / spreadsheetCPlugSheet | INT 15 | XL | sheet C-PLUG (ND-BUS) C17 | inferred |  |
 | descriptionSpreadsheet | Interrupt lines. BINT10 has lowest priority. Wired OR lines. | XL | sheet Signal Names, row C17 | inferred | second-hand; the ND manual fact in 'description' stays the authority |
 | termination | 180/390 ohm to +5V/GND | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | one 180 ohm pull-up and one 390 ohm pull-down at EACH end of the bus (four resistors per line, "2X" in the table); the line rests at 3.4 V (drawing on page 1); DIL resistor packs; 880630 table source I, used C |
+| idle | {"pull": "up", "resistor": "180 ohm", "to": "+5V", "down": {"resistor": "390 ohm", "to": "GND"}, "ends": 2, "effective": {"up": "90 ohm", "down": "195 ohm", "rest": "3.42 V"}} | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | From the termination fact (ND-100-BUS termination, 880630): a 180 ohm resistor to +5V and a 390 ohm resistor to GND at each end of the bus. The two ends in parallel give 90 ohm up and 195 ohm down, a divider that rests at 5 x 195/285 = 3.42 V (Thevenin 61.6 ohm), which is above the 2.4 V logical-0 limit (Appendix F): with nobody driving, the line is high, not active (lines are active low). The simulator does not use resistance: it puts a pull-up (H) on the line (owner's decision 2026-11-30, docs/BUGS.md B36). |
 
 ### BDAP
 
@@ -1167,6 +1214,7 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | names / spreadsheetCPlugSheet | BDAP | XL | sheet C-PLUG (ND-BUS) C18 | inferred |  |
 | descriptionSpreadsheet | Bus Data Present signals that data is present during DMA or memory cycles. | XL | sheet Signal Names, row C18 | inferred | second-hand; the ND manual fact in 'description' stays the authority |
 | termination | 180/390 ohm to +5V/GND | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | one 180 ohm pull-up and one 390 ohm pull-down at EACH end of the bus (four resistors per line, "2X" in the table); the line rests at 3.4 V (drawing on page 1); DIL resistor packs; 880630 table source CDI, used DIM |
+| idle | {"pull": "up", "resistor": "180 ohm", "to": "+5V", "down": {"resistor": "390 ohm", "to": "GND"}, "ends": 2, "effective": {"up": "90 ohm", "down": "195 ohm", "rest": "3.42 V"}} | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | From the termination fact (ND-100-BUS termination, 880630): a 180 ohm resistor to +5V and a 390 ohm resistor to GND at each end of the bus. The two ends in parallel give 90 ohm up and 195 ohm down, a divider that rests at 5 x 195/285 = 3.42 V (Thevenin 61.6 ohm), which is above the 2.4 V logical-0 limit (Appendix F): with nobody driving, the line is high, not active (lines are active low). The simulator does not use resistance: it puts a pull-up (H) on the line (owner's decision 2026-11-30, docs/BUGS.md B36). |
 
 ### BIOXE
 
@@ -1184,6 +1232,7 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | names / spreadsheetCPlugSheet | BIOXE | XL | sheet C-PLUG (ND-BUS) C19 | inferred |  |
 | descriptionSpreadsheet | Input/Output Enable. A strobe to enable data transfer to or from an I/O interface. Generated by controlling unit. | XL | sheet Signal Names, row C19 | inferred | second-hand; the ND manual fact in 'description' stays the authority |
 | termination | 180/390 ohm to +5V/GND | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | one 180 ohm pull-up and one 390 ohm pull-down at EACH end of the bus (four resistors per line, "2X" in the table); the line rests at 3.4 V (drawing on page 1); DIL resistor packs; 880630 table source C, used DI |
+| idle | {"pull": "up", "resistor": "180 ohm", "to": "+5V", "down": {"resistor": "390 ohm", "to": "GND"}, "ends": 2, "effective": {"up": "90 ohm", "down": "195 ohm", "rest": "3.42 V"}} | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | From the termination fact (ND-100-BUS termination, 880630): a 180 ohm resistor to +5V and a 390 ohm resistor to GND at each end of the bus. The two ends in parallel give 90 ohm up and 195 ohm down, a divider that rests at 5 x 195/285 = 3.42 V (Thevenin 61.6 ohm), which is above the 2.4 V logical-0 limit (Appendix F): with nobody driving, the line is high, not active (lines are active low). The simulator does not use resistance: it puts a pull-up (H) on the line (owner's decision 2026-11-30, docs/BUGS.md B36). |
 
 ### BMEM
 
@@ -1201,6 +1250,7 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | names / spreadsheetCPlugSheet | BMEM | XL | sheet C-PLUG (ND-BUS) C20 | inferred |  |
 | descriptionSpreadsheet | Bus Memory Cycle signals that a bus cycle accesses memory. Generated by controlling unit. | XL | sheet Signal Names, row C20 | inferred | second-hand; the ND manual fact in 'description' stays the authority |
 | termination | 180/390 ohm to +5V standby/GND | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | one 180 ohm pull-up and one 390 ohm pull-down at EACH end of the bus (four resistors per line, "2X" in the table); the line rests at 3.4 V (drawing on page 1); SIL resistor packs; 880630 table source C, used DM |
+| idle | {"pull": "up", "resistor": "180 ohm", "to": "+5V standby", "down": {"resistor": "390 ohm", "to": "GND"}, "ends": 2, "effective": {"up": "90 ohm", "down": "195 ohm", "rest": "3.42 V"}} | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | From the termination fact (ND-100-BUS termination, 880630): a 180 ohm resistor to +5V standby and a 390 ohm resistor to GND at each end of the bus. The two ends in parallel give 90 ohm up and 195 ohm down, a divider that rests at 5 x 195/285 = 3.42 V (Thevenin 61.6 ohm), which is above the 2.4 V logical-0 limit (Appendix F): with nobody driving, the line is high, not active (lines are active low). The simulator does not use resistance: it puts a pull-up (H) on the line (owner's decision 2026-11-30, docs/BUGS.md B36). |
 
 ### OUTCONTR
 
@@ -1368,7 +1418,7 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "set BIOXE 1",
             "set BD = Z"
           ],
-          "note": "From ND-06.016.01: the address on BD with BAPR active (cards latch the address on the leading edge of BAPR), the address held about 50 ns after; then the data on BD; BIOXE active; the card that matches answers BDRY; the CPU takes BDRY and drops BIOXE; the card drops BDRY when BIOXE goes. Timeout 8 us (ND-06.016.01 printed II-4-6; ND-06.015.02 says 10 us on 6-25 and 15 us on 6-5). Data on BD 40 ns before BIOXE: from the ND-120 Verilog/PAL (PAL 44401B note; BIF_BCTL_BDRV_7), not the manual. 0 ns, not in any document: the address before BAPR; BAPR's end and the data going on BD (both at the end of the 50 ns); BIOXE dropping after BDRY. Bus release (owner's decision 2026-11-29, read from the page images): Fig. III.2.4 (printed III-2-8) ends the A-register window on BD 0-23 at the trailing edge of BIOXE, and printed III-2-9 says 'BIOXE off implies that the accessed I/O interface turns BDRY off. That is, the NORD-100 bus is released'; so the CPU lets BD go (Z) when BIOXE drops, 0 ns after it (no time given). Outside a data window the figures draw a centre line, which Appendix F.3 (printed F-8) calls 'no information', not a level. What a let-go BD line reads is the bus termination (crate positions 0 and 23, ND-80.001.2); no ND document found gives its level or values, so the line stays Z (docs/BUGS.md B36). Inferred: BAPR not active is driven high here, standing for the bus pull-up of a wired-OR line. The cycle does not wait for BDRY to drop: no document gives a time for it."
+          "note": "From ND-06.016.01: the address on BD with BAPR active (cards latch the address on the leading edge of BAPR), the address held about 50 ns after; then the data on BD; BIOXE active; the card that matches answers BDRY; the CPU takes BDRY and drops BIOXE; the card drops BDRY when BIOXE goes. Timeout 8 us (ND-06.016.01 printed II-4-6; ND-06.015.02 says 10 us on 6-25 and 15 us on 6-5). Data on BD 40 ns before BIOXE: from the ND-120 Verilog/PAL (PAL 44401B note; BIF_BCTL_BDRV_7), not the manual. 0 ns, not in any document: the address before BAPR; BAPR's end and the data going on BD (both at the end of the 50 ns); BIOXE dropping after BDRY. Bus release (owner's decision 2026-11-29, read from the page images): Fig. III.2.4 (printed III-2-8) ends the A-register window on BD 0-23 at the trailing edge of BIOXE, and printed III-2-9 says 'BIOXE off implies that the accessed I/O interface turns BDRY off. That is, the NORD-100 bus is released'; so the CPU lets BD go (Z) when BIOXE drops, 0 ns after it (no time given). Outside a data window the figures draw a centre line, which Appendix F.3 (printed F-8) calls 'no information', not a level. What a let-go BD line reads is the bus termination (crate positions 0 and 23, ND-80.001.2): ND's ND-100-BUS termination sheet (source NDT, 880630) gives 220 ohm to +5V and 330 ohm to GND at each end, resting at 3.0 V, so the line reads high (data bit 0) and the simulator puts a pull-up on it (each BD signal's idle; owner's decision 2026-11-30, docs/BUGS.md B36). Inferred: BAPR not active is driven high here, standing for the bus pull-up of a wired-OR line. The cycle does not wait for BDRY to drop: no document gives a time for it."
         },
         {
           "name": "iox read",
@@ -1817,6 +1867,27 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
             "confidence": "read",
             "note": "one 220 ohm pull-up and one 330 ohm pull-down at EACH end of the bus (four resistors per line, \"2X\" in the table); the line rests at 3.0 V (drawing on page 1); DIL resistor packs"
+          },
+          "idle": {
+            "value": {
+              "pull": "up",
+              "resistor": "220 ohm",
+              "to": "+5V",
+              "down": {
+                "resistor": "330 ohm",
+                "to": "GND"
+              },
+              "ends": 2,
+              "effective": {
+                "up": "110 ohm",
+                "down": "165 ohm",
+                "rest": "3.0 V"
+              }
+            },
+            "source": "NDT",
+            "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
+            "confidence": "read",
+            "note": "From the termination fact (ND-100-BUS termination, 880630): a 220 ohm resistor to +5V and a 330 ohm resistor to GND at each end of the bus. The two ends in parallel give 110 ohm up and 165 ohm down, a divider that rests at 5 x 165/275 = 3.0 V (Thevenin 66 ohm), which is above the 2.4 V logical-0 limit (Appendix F): with nobody driving, the line is high, not active (lines are active low). The simulator does not use resistance: it puts a pull-up (H) on the line (owner's decision 2026-11-30, docs/BUGS.md B36)."
           }
         },
         {
@@ -1908,6 +1979,27 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
             "confidence": "read",
             "note": "one 220 ohm pull-up and one 330 ohm pull-down at EACH end of the bus (four resistors per line, \"2X\" in the table); the line rests at 3.0 V (drawing on page 1); DIL resistor packs"
+          },
+          "idle": {
+            "value": {
+              "pull": "up",
+              "resistor": "220 ohm",
+              "to": "+5V",
+              "down": {
+                "resistor": "330 ohm",
+                "to": "GND"
+              },
+              "ends": 2,
+              "effective": {
+                "up": "110 ohm",
+                "down": "165 ohm",
+                "rest": "3.0 V"
+              }
+            },
+            "source": "NDT",
+            "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
+            "confidence": "read",
+            "note": "From the termination fact (ND-100-BUS termination, 880630): a 220 ohm resistor to +5V and a 330 ohm resistor to GND at each end of the bus. The two ends in parallel give 110 ohm up and 165 ohm down, a divider that rests at 5 x 165/275 = 3.0 V (Thevenin 66 ohm), which is above the 2.4 V logical-0 limit (Appendix F): with nobody driving, the line is high, not active (lines are active low). The simulator does not use resistance: it puts a pull-up (H) on the line (owner's decision 2026-11-30, docs/BUGS.md B36)."
           }
         },
         {
@@ -1999,6 +2091,27 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
             "confidence": "read",
             "note": "one 220 ohm pull-up and one 330 ohm pull-down at EACH end of the bus (four resistors per line, \"2X\" in the table); the line rests at 3.0 V (drawing on page 1); DIL resistor packs"
+          },
+          "idle": {
+            "value": {
+              "pull": "up",
+              "resistor": "220 ohm",
+              "to": "+5V",
+              "down": {
+                "resistor": "330 ohm",
+                "to": "GND"
+              },
+              "ends": 2,
+              "effective": {
+                "up": "110 ohm",
+                "down": "165 ohm",
+                "rest": "3.0 V"
+              }
+            },
+            "source": "NDT",
+            "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
+            "confidence": "read",
+            "note": "From the termination fact (ND-100-BUS termination, 880630): a 220 ohm resistor to +5V and a 330 ohm resistor to GND at each end of the bus. The two ends in parallel give 110 ohm up and 165 ohm down, a divider that rests at 5 x 165/275 = 3.0 V (Thevenin 66 ohm), which is above the 2.4 V logical-0 limit (Appendix F): with nobody driving, the line is high, not active (lines are active low). The simulator does not use resistance: it puts a pull-up (H) on the line (owner's decision 2026-11-30, docs/BUGS.md B36)."
           }
         },
         {
@@ -2090,6 +2203,27 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
             "confidence": "read",
             "note": "one 220 ohm pull-up and one 330 ohm pull-down at EACH end of the bus (four resistors per line, \"2X\" in the table); the line rests at 3.0 V (drawing on page 1); DIL resistor packs"
+          },
+          "idle": {
+            "value": {
+              "pull": "up",
+              "resistor": "220 ohm",
+              "to": "+5V",
+              "down": {
+                "resistor": "330 ohm",
+                "to": "GND"
+              },
+              "ends": 2,
+              "effective": {
+                "up": "110 ohm",
+                "down": "165 ohm",
+                "rest": "3.0 V"
+              }
+            },
+            "source": "NDT",
+            "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
+            "confidence": "read",
+            "note": "From the termination fact (ND-100-BUS termination, 880630): a 220 ohm resistor to +5V and a 330 ohm resistor to GND at each end of the bus. The two ends in parallel give 110 ohm up and 165 ohm down, a divider that rests at 5 x 165/275 = 3.0 V (Thevenin 66 ohm), which is above the 2.4 V logical-0 limit (Appendix F): with nobody driving, the line is high, not active (lines are active low). The simulator does not use resistance: it puts a pull-up (H) on the line (owner's decision 2026-11-30, docs/BUGS.md B36)."
           }
         },
         {
@@ -2181,6 +2315,27 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
             "confidence": "read",
             "note": "one 220 ohm pull-up and one 330 ohm pull-down at EACH end of the bus (four resistors per line, \"2X\" in the table); the line rests at 3.0 V (drawing on page 1); DIL resistor packs"
+          },
+          "idle": {
+            "value": {
+              "pull": "up",
+              "resistor": "220 ohm",
+              "to": "+5V",
+              "down": {
+                "resistor": "330 ohm",
+                "to": "GND"
+              },
+              "ends": 2,
+              "effective": {
+                "up": "110 ohm",
+                "down": "165 ohm",
+                "rest": "3.0 V"
+              }
+            },
+            "source": "NDT",
+            "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
+            "confidence": "read",
+            "note": "From the termination fact (ND-100-BUS termination, 880630): a 220 ohm resistor to +5V and a 330 ohm resistor to GND at each end of the bus. The two ends in parallel give 110 ohm up and 165 ohm down, a divider that rests at 5 x 165/275 = 3.0 V (Thevenin 66 ohm), which is above the 2.4 V logical-0 limit (Appendix F): with nobody driving, the line is high, not active (lines are active low). The simulator does not use resistance: it puts a pull-up (H) on the line (owner's decision 2026-11-30, docs/BUGS.md B36)."
           }
         },
         {
@@ -2272,6 +2427,27 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
             "confidence": "read",
             "note": "one 220 ohm pull-up and one 330 ohm pull-down at EACH end of the bus (four resistors per line, \"2X\" in the table); the line rests at 3.0 V (drawing on page 1); DIL resistor packs"
+          },
+          "idle": {
+            "value": {
+              "pull": "up",
+              "resistor": "220 ohm",
+              "to": "+5V",
+              "down": {
+                "resistor": "330 ohm",
+                "to": "GND"
+              },
+              "ends": 2,
+              "effective": {
+                "up": "110 ohm",
+                "down": "165 ohm",
+                "rest": "3.0 V"
+              }
+            },
+            "source": "NDT",
+            "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
+            "confidence": "read",
+            "note": "From the termination fact (ND-100-BUS termination, 880630): a 220 ohm resistor to +5V and a 330 ohm resistor to GND at each end of the bus. The two ends in parallel give 110 ohm up and 165 ohm down, a divider that rests at 5 x 165/275 = 3.0 V (Thevenin 66 ohm), which is above the 2.4 V logical-0 limit (Appendix F): with nobody driving, the line is high, not active (lines are active low). The simulator does not use resistance: it puts a pull-up (H) on the line (owner's decision 2026-11-30, docs/BUGS.md B36)."
           }
         },
         {
@@ -2363,6 +2539,27 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
             "confidence": "read",
             "note": "one 220 ohm pull-up and one 330 ohm pull-down at EACH end of the bus (four resistors per line, \"2X\" in the table); the line rests at 3.0 V (drawing on page 1); DIL resistor packs"
+          },
+          "idle": {
+            "value": {
+              "pull": "up",
+              "resistor": "220 ohm",
+              "to": "+5V",
+              "down": {
+                "resistor": "330 ohm",
+                "to": "GND"
+              },
+              "ends": 2,
+              "effective": {
+                "up": "110 ohm",
+                "down": "165 ohm",
+                "rest": "3.0 V"
+              }
+            },
+            "source": "NDT",
+            "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
+            "confidence": "read",
+            "note": "From the termination fact (ND-100-BUS termination, 880630): a 220 ohm resistor to +5V and a 330 ohm resistor to GND at each end of the bus. The two ends in parallel give 110 ohm up and 165 ohm down, a divider that rests at 5 x 165/275 = 3.0 V (Thevenin 66 ohm), which is above the 2.4 V logical-0 limit (Appendix F): with nobody driving, the line is high, not active (lines are active low). The simulator does not use resistance: it puts a pull-up (H) on the line (owner's decision 2026-11-30, docs/BUGS.md B36)."
           }
         },
         {
@@ -2454,6 +2651,27 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
             "confidence": "read",
             "note": "one 220 ohm pull-up and one 330 ohm pull-down at EACH end of the bus (four resistors per line, \"2X\" in the table); the line rests at 3.0 V (drawing on page 1); DIL resistor packs"
+          },
+          "idle": {
+            "value": {
+              "pull": "up",
+              "resistor": "220 ohm",
+              "to": "+5V",
+              "down": {
+                "resistor": "330 ohm",
+                "to": "GND"
+              },
+              "ends": 2,
+              "effective": {
+                "up": "110 ohm",
+                "down": "165 ohm",
+                "rest": "3.0 V"
+              }
+            },
+            "source": "NDT",
+            "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
+            "confidence": "read",
+            "note": "From the termination fact (ND-100-BUS termination, 880630): a 220 ohm resistor to +5V and a 330 ohm resistor to GND at each end of the bus. The two ends in parallel give 110 ohm up and 165 ohm down, a divider that rests at 5 x 165/275 = 3.0 V (Thevenin 66 ohm), which is above the 2.4 V logical-0 limit (Appendix F): with nobody driving, the line is high, not active (lines are active low). The simulator does not use resistance: it puts a pull-up (H) on the line (owner's decision 2026-11-30, docs/BUGS.md B36)."
           }
         },
         {
@@ -2537,6 +2755,27 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
             "confidence": "read",
             "note": "one 180 ohm pull-up and one 390 ohm pull-down at EACH end of the bus (four resistors per line, \"2X\" in the table); the line rests at 3.4 V (drawing on page 1); SIL resistor packs; 880630 table source C, used M"
+          },
+          "idle": {
+            "value": {
+              "pull": "up",
+              "resistor": "180 ohm",
+              "to": "+5V standby",
+              "down": {
+                "resistor": "390 ohm",
+                "to": "GND"
+              },
+              "ends": 2,
+              "effective": {
+                "up": "90 ohm",
+                "down": "195 ohm",
+                "rest": "3.42 V"
+              }
+            },
+            "source": "NDT",
+            "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
+            "confidence": "read",
+            "note": "From the termination fact (ND-100-BUS termination, 880630): a 180 ohm resistor to +5V standby and a 390 ohm resistor to GND at each end of the bus. The two ends in parallel give 90 ohm up and 195 ohm down, a divider that rests at 5 x 195/285 = 3.42 V (Thevenin 61.6 ohm), which is above the 2.4 V logical-0 limit (Appendix F): with nobody driving, the line is high, not active (lines are active low). The simulator does not use resistance: it puts a pull-up (H) on the line (owner's decision 2026-11-30, docs/BUGS.md B36)."
           }
         },
         {
@@ -2799,6 +3038,27 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
             "confidence": "read",
             "note": "one 180 ohm pull-up and one 390 ohm pull-down at EACH end of the bus (four resistors per line, \"2X\" in the table); the line rests at 3.4 V (drawing on page 1); DIL resistor packs; 880630 table source I, used C"
+          },
+          "idle": {
+            "value": {
+              "pull": "up",
+              "resistor": "180 ohm",
+              "to": "+5V",
+              "down": {
+                "resistor": "390 ohm",
+                "to": "GND"
+              },
+              "ends": 2,
+              "effective": {
+                "up": "90 ohm",
+                "down": "195 ohm",
+                "rest": "3.42 V"
+              }
+            },
+            "source": "NDT",
+            "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
+            "confidence": "read",
+            "note": "From the termination fact (ND-100-BUS termination, 880630): a 180 ohm resistor to +5V and a 390 ohm resistor to GND at each end of the bus. The two ends in parallel give 90 ohm up and 195 ohm down, a divider that rests at 5 x 195/285 = 3.42 V (Thevenin 61.6 ohm), which is above the 2.4 V logical-0 limit (Appendix F): with nobody driving, the line is high, not active (lines are active low). The simulator does not use resistance: it puts a pull-up (H) on the line (owner's decision 2026-11-30, docs/BUGS.md B36)."
           }
         },
         {
@@ -2891,6 +3151,27 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
             "confidence": "read",
             "note": "one 180 ohm pull-up and one 390 ohm pull-down at EACH end of the bus (four resistors per line, \"2X\" in the table); the line rests at 3.4 V (drawing on page 1); DIL resistor packs; 880630 table source DI, used C"
+          },
+          "idle": {
+            "value": {
+              "pull": "up",
+              "resistor": "180 ohm",
+              "to": "+5V",
+              "down": {
+                "resistor": "390 ohm",
+                "to": "GND"
+              },
+              "ends": 2,
+              "effective": {
+                "up": "90 ohm",
+                "down": "195 ohm",
+                "rest": "3.42 V"
+              }
+            },
+            "source": "NDT",
+            "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
+            "confidence": "read",
+            "note": "From the termination fact (ND-100-BUS termination, 880630): a 180 ohm resistor to +5V and a 390 ohm resistor to GND at each end of the bus. The two ends in parallel give 90 ohm up and 195 ohm down, a divider that rests at 5 x 195/285 = 3.42 V (Thevenin 61.6 ohm), which is above the 2.4 V logical-0 limit (Appendix F): with nobody driving, the line is high, not active (lines are active low). The simulator does not use resistance: it puts a pull-up (H) on the line (owner's decision 2026-11-30, docs/BUGS.md B36)."
           }
         },
         {
@@ -2983,6 +3264,27 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
             "confidence": "read",
             "note": "one 180 ohm pull-up and one 390 ohm pull-down at EACH end of the bus (four resistors per line, \"2X\" in the table); the line rests at 3.4 V (drawing on page 1); DIL resistor packs; the 880630 table names this pin SEMRQ; 880630 table source C, used M"
+          },
+          "idle": {
+            "value": {
+              "pull": "up",
+              "resistor": "180 ohm",
+              "to": "+5V",
+              "down": {
+                "resistor": "390 ohm",
+                "to": "GND"
+              },
+              "ends": 2,
+              "effective": {
+                "up": "90 ohm",
+                "down": "195 ohm",
+                "rest": "3.42 V"
+              }
+            },
+            "source": "NDT",
+            "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
+            "confidence": "read",
+            "note": "From the termination fact (ND-100-BUS termination, 880630): a 180 ohm resistor to +5V and a 390 ohm resistor to GND at each end of the bus. The two ends in parallel give 90 ohm up and 195 ohm down, a divider that rests at 5 x 195/285 = 3.42 V (Thevenin 61.6 ohm), which is above the 2.4 V logical-0 limit (Appendix F): with nobody driving, the line is high, not active (lines are active low). The simulator does not use resistance: it puts a pull-up (H) on the line (owner's decision 2026-11-30, docs/BUGS.md B36)."
           }
         },
         {
@@ -3075,6 +3377,27 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
             "confidence": "read",
             "note": "one 180 ohm pull-up and one 390 ohm pull-down at EACH end of the bus (four resistors per line, \"2X\" in the table); the line rests at 3.4 V (drawing on page 1); DIL resistor packs; 880630 table source CDI, used CM"
+          },
+          "idle": {
+            "value": {
+              "pull": "up",
+              "resistor": "180 ohm",
+              "to": "+5V",
+              "down": {
+                "resistor": "390 ohm",
+                "to": "GND"
+              },
+              "ends": 2,
+              "effective": {
+                "up": "90 ohm",
+                "down": "195 ohm",
+                "rest": "3.42 V"
+              }
+            },
+            "source": "NDT",
+            "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
+            "confidence": "read",
+            "note": "From the termination fact (ND-100-BUS termination, 880630): a 180 ohm resistor to +5V and a 390 ohm resistor to GND at each end of the bus. The two ends in parallel give 90 ohm up and 195 ohm down, a divider that rests at 5 x 195/285 = 3.42 V (Thevenin 61.6 ohm), which is above the 2.4 V logical-0 limit (Appendix F): with nobody driving, the line is high, not active (lines are active low). The simulator does not use resistance: it puts a pull-up (H) on the line (owner's decision 2026-11-30, docs/BUGS.md B36)."
           }
         },
         {
@@ -3167,6 +3490,27 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
             "confidence": "read",
             "note": "one 180 ohm pull-up and one 390 ohm pull-down at EACH end of the bus (four resistors per line, \"2X\" in the table); the line rests at 3.4 V (drawing on page 1); SIL resistor packs; 880630 table source CIM, used CDI"
+          },
+          "idle": {
+            "value": {
+              "pull": "up",
+              "resistor": "180 ohm",
+              "to": "+5V standby",
+              "down": {
+                "resistor": "390 ohm",
+                "to": "GND"
+              },
+              "ends": 2,
+              "effective": {
+                "up": "90 ohm",
+                "down": "195 ohm",
+                "rest": "3.42 V"
+              }
+            },
+            "source": "NDT",
+            "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
+            "confidence": "read",
+            "note": "From the termination fact (ND-100-BUS termination, 880630): a 180 ohm resistor to +5V standby and a 390 ohm resistor to GND at each end of the bus. The two ends in parallel give 90 ohm up and 195 ohm down, a divider that rests at 5 x 195/285 = 3.42 V (Thevenin 61.6 ohm), which is above the 2.4 V logical-0 limit (Appendix F): with nobody driving, the line is high, not active (lines are active low). The simulator does not use resistance: it puts a pull-up (H) on the line (owner's decision 2026-11-30, docs/BUGS.md B36)."
           }
         },
         {
@@ -3259,6 +3603,27 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
             "confidence": "read",
             "note": "one 180 ohm pull-up and one 390 ohm pull-down at EACH end of the bus (four resistors per line, \"2X\" in the table); the line rests at 3.4 V (drawing on page 1); DIL resistor packs; 880630 table source CDI, used DIM"
+          },
+          "idle": {
+            "value": {
+              "pull": "up",
+              "resistor": "180 ohm",
+              "to": "+5V",
+              "down": {
+                "resistor": "390 ohm",
+                "to": "GND"
+              },
+              "ends": 2,
+              "effective": {
+                "up": "90 ohm",
+                "down": "195 ohm",
+                "rest": "3.42 V"
+              }
+            },
+            "source": "NDT",
+            "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
+            "confidence": "read",
+            "note": "From the termination fact (ND-100-BUS termination, 880630): a 180 ohm resistor to +5V and a 390 ohm resistor to GND at each end of the bus. The two ends in parallel give 90 ohm up and 195 ohm down, a divider that rests at 5 x 195/285 = 3.42 V (Thevenin 61.6 ohm), which is above the 2.4 V logical-0 limit (Appendix F): with nobody driving, the line is high, not active (lines are active low). The simulator does not use resistance: it puts a pull-up (H) on the line (owner's decision 2026-11-30, docs/BUGS.md B36)."
           }
         },
         {
@@ -4240,6 +4605,27 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
             "confidence": "read",
             "note": "one 220 ohm pull-up and one 330 ohm pull-down at EACH end of the bus (four resistors per line, \"2X\" in the table); the line rests at 3.0 V (drawing on page 1); DIL resistor packs"
+          },
+          "idle": {
+            "value": {
+              "pull": "up",
+              "resistor": "220 ohm",
+              "to": "+5V",
+              "down": {
+                "resistor": "330 ohm",
+                "to": "GND"
+              },
+              "ends": 2,
+              "effective": {
+                "up": "110 ohm",
+                "down": "165 ohm",
+                "rest": "3.0 V"
+              }
+            },
+            "source": "NDT",
+            "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
+            "confidence": "read",
+            "note": "From the termination fact (ND-100-BUS termination, 880630): a 220 ohm resistor to +5V and a 330 ohm resistor to GND at each end of the bus. The two ends in parallel give 110 ohm up and 165 ohm down, a divider that rests at 5 x 165/275 = 3.0 V (Thevenin 66 ohm), which is above the 2.4 V logical-0 limit (Appendix F): with nobody driving, the line is high, not active (lines are active low). The simulator does not use resistance: it puts a pull-up (H) on the line (owner's decision 2026-11-30, docs/BUGS.md B36)."
           }
         },
         {
@@ -4331,6 +4717,27 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
             "confidence": "read",
             "note": "one 220 ohm pull-up and one 330 ohm pull-down at EACH end of the bus (four resistors per line, \"2X\" in the table); the line rests at 3.0 V (drawing on page 1); DIL resistor packs"
+          },
+          "idle": {
+            "value": {
+              "pull": "up",
+              "resistor": "220 ohm",
+              "to": "+5V",
+              "down": {
+                "resistor": "330 ohm",
+                "to": "GND"
+              },
+              "ends": 2,
+              "effective": {
+                "up": "110 ohm",
+                "down": "165 ohm",
+                "rest": "3.0 V"
+              }
+            },
+            "source": "NDT",
+            "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
+            "confidence": "read",
+            "note": "From the termination fact (ND-100-BUS termination, 880630): a 220 ohm resistor to +5V and a 330 ohm resistor to GND at each end of the bus. The two ends in parallel give 110 ohm up and 165 ohm down, a divider that rests at 5 x 165/275 = 3.0 V (Thevenin 66 ohm), which is above the 2.4 V logical-0 limit (Appendix F): with nobody driving, the line is high, not active (lines are active low). The simulator does not use resistance: it puts a pull-up (H) on the line (owner's decision 2026-11-30, docs/BUGS.md B36)."
           }
         },
         {
@@ -4422,6 +4829,27 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
             "confidence": "read",
             "note": "one 220 ohm pull-up and one 330 ohm pull-down at EACH end of the bus (four resistors per line, \"2X\" in the table); the line rests at 3.0 V (drawing on page 1); DIL resistor packs"
+          },
+          "idle": {
+            "value": {
+              "pull": "up",
+              "resistor": "220 ohm",
+              "to": "+5V",
+              "down": {
+                "resistor": "330 ohm",
+                "to": "GND"
+              },
+              "ends": 2,
+              "effective": {
+                "up": "110 ohm",
+                "down": "165 ohm",
+                "rest": "3.0 V"
+              }
+            },
+            "source": "NDT",
+            "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
+            "confidence": "read",
+            "note": "From the termination fact (ND-100-BUS termination, 880630): a 220 ohm resistor to +5V and a 330 ohm resistor to GND at each end of the bus. The two ends in parallel give 110 ohm up and 165 ohm down, a divider that rests at 5 x 165/275 = 3.0 V (Thevenin 66 ohm), which is above the 2.4 V logical-0 limit (Appendix F): with nobody driving, the line is high, not active (lines are active low). The simulator does not use resistance: it puts a pull-up (H) on the line (owner's decision 2026-11-30, docs/BUGS.md B36)."
           }
         },
         {
@@ -4513,6 +4941,27 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
             "confidence": "read",
             "note": "one 220 ohm pull-up and one 330 ohm pull-down at EACH end of the bus (four resistors per line, \"2X\" in the table); the line rests at 3.0 V (drawing on page 1); DIL resistor packs"
+          },
+          "idle": {
+            "value": {
+              "pull": "up",
+              "resistor": "220 ohm",
+              "to": "+5V",
+              "down": {
+                "resistor": "330 ohm",
+                "to": "GND"
+              },
+              "ends": 2,
+              "effective": {
+                "up": "110 ohm",
+                "down": "165 ohm",
+                "rest": "3.0 V"
+              }
+            },
+            "source": "NDT",
+            "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
+            "confidence": "read",
+            "note": "From the termination fact (ND-100-BUS termination, 880630): a 220 ohm resistor to +5V and a 330 ohm resistor to GND at each end of the bus. The two ends in parallel give 110 ohm up and 165 ohm down, a divider that rests at 5 x 165/275 = 3.0 V (Thevenin 66 ohm), which is above the 2.4 V logical-0 limit (Appendix F): with nobody driving, the line is high, not active (lines are active low). The simulator does not use resistance: it puts a pull-up (H) on the line (owner's decision 2026-11-30, docs/BUGS.md B36)."
           }
         },
         {
@@ -4604,6 +5053,27 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
             "confidence": "read",
             "note": "one 220 ohm pull-up and one 330 ohm pull-down at EACH end of the bus (four resistors per line, \"2X\" in the table); the line rests at 3.0 V (drawing on page 1); DIL resistor packs"
+          },
+          "idle": {
+            "value": {
+              "pull": "up",
+              "resistor": "220 ohm",
+              "to": "+5V",
+              "down": {
+                "resistor": "330 ohm",
+                "to": "GND"
+              },
+              "ends": 2,
+              "effective": {
+                "up": "110 ohm",
+                "down": "165 ohm",
+                "rest": "3.0 V"
+              }
+            },
+            "source": "NDT",
+            "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
+            "confidence": "read",
+            "note": "From the termination fact (ND-100-BUS termination, 880630): a 220 ohm resistor to +5V and a 330 ohm resistor to GND at each end of the bus. The two ends in parallel give 110 ohm up and 165 ohm down, a divider that rests at 5 x 165/275 = 3.0 V (Thevenin 66 ohm), which is above the 2.4 V logical-0 limit (Appendix F): with nobody driving, the line is high, not active (lines are active low). The simulator does not use resistance: it puts a pull-up (H) on the line (owner's decision 2026-11-30, docs/BUGS.md B36)."
           }
         },
         {
@@ -4695,6 +5165,27 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
             "confidence": "read",
             "note": "one 220 ohm pull-up and one 330 ohm pull-down at EACH end of the bus (four resistors per line, \"2X\" in the table); the line rests at 3.0 V (drawing on page 1); DIL resistor packs"
+          },
+          "idle": {
+            "value": {
+              "pull": "up",
+              "resistor": "220 ohm",
+              "to": "+5V",
+              "down": {
+                "resistor": "330 ohm",
+                "to": "GND"
+              },
+              "ends": 2,
+              "effective": {
+                "up": "110 ohm",
+                "down": "165 ohm",
+                "rest": "3.0 V"
+              }
+            },
+            "source": "NDT",
+            "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
+            "confidence": "read",
+            "note": "From the termination fact (ND-100-BUS termination, 880630): a 220 ohm resistor to +5V and a 330 ohm resistor to GND at each end of the bus. The two ends in parallel give 110 ohm up and 165 ohm down, a divider that rests at 5 x 165/275 = 3.0 V (Thevenin 66 ohm), which is above the 2.4 V logical-0 limit (Appendix F): with nobody driving, the line is high, not active (lines are active low). The simulator does not use resistance: it puts a pull-up (H) on the line (owner's decision 2026-11-30, docs/BUGS.md B36)."
           }
         },
         {
@@ -4786,6 +5277,27 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
             "confidence": "read",
             "note": "one 220 ohm pull-up and one 330 ohm pull-down at EACH end of the bus (four resistors per line, \"2X\" in the table); the line rests at 3.0 V (drawing on page 1); DIL resistor packs; comment \"ECO-100-653\""
+          },
+          "idle": {
+            "value": {
+              "pull": "up",
+              "resistor": "220 ohm",
+              "to": "+5V",
+              "down": {
+                "resistor": "330 ohm",
+                "to": "GND"
+              },
+              "ends": 2,
+              "effective": {
+                "up": "110 ohm",
+                "down": "165 ohm",
+                "rest": "3.0 V"
+              }
+            },
+            "source": "NDT",
+            "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
+            "confidence": "read",
+            "note": "From the termination fact (ND-100-BUS termination, 880630): a 220 ohm resistor to +5V and a 330 ohm resistor to GND at each end of the bus. The two ends in parallel give 110 ohm up and 165 ohm down, a divider that rests at 5 x 165/275 = 3.0 V (Thevenin 66 ohm), which is above the 2.4 V logical-0 limit (Appendix F): with nobody driving, the line is high, not active (lines are active low). The simulator does not use resistance: it puts a pull-up (H) on the line (owner's decision 2026-11-30, docs/BUGS.md B36)."
           }
         },
         {
@@ -4877,6 +5389,27 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
             "confidence": "read",
             "note": "one 220 ohm pull-up and one 330 ohm pull-down at EACH end of the bus (four resistors per line, \"2X\" in the table); the line rests at 3.0 V (drawing on page 1); DIL resistor packs"
+          },
+          "idle": {
+            "value": {
+              "pull": "up",
+              "resistor": "220 ohm",
+              "to": "+5V",
+              "down": {
+                "resistor": "330 ohm",
+                "to": "GND"
+              },
+              "ends": 2,
+              "effective": {
+                "up": "110 ohm",
+                "down": "165 ohm",
+                "rest": "3.0 V"
+              }
+            },
+            "source": "NDT",
+            "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
+            "confidence": "read",
+            "note": "From the termination fact (ND-100-BUS termination, 880630): a 220 ohm resistor to +5V and a 330 ohm resistor to GND at each end of the bus. The two ends in parallel give 110 ohm up and 165 ohm down, a divider that rests at 5 x 165/275 = 3.0 V (Thevenin 66 ohm), which is above the 2.4 V logical-0 limit (Appendix F): with nobody driving, the line is high, not active (lines are active low). The simulator does not use resistance: it puts a pull-up (H) on the line (owner's decision 2026-11-30, docs/BUGS.md B36)."
           }
         },
         {
@@ -4969,6 +5502,27 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
             "confidence": "read",
             "note": "one 180 ohm pull-up and one 390 ohm pull-down at EACH end of the bus (four resistors per line, \"2X\" in the table); the line rests at 3.4 V (drawing on page 1); DIL resistor packs; 880630 table source DI, used C"
+          },
+          "idle": {
+            "value": {
+              "pull": "up",
+              "resistor": "180 ohm",
+              "to": "+5V",
+              "down": {
+                "resistor": "390 ohm",
+                "to": "GND"
+              },
+              "ends": 2,
+              "effective": {
+                "up": "90 ohm",
+                "down": "195 ohm",
+                "rest": "3.42 V"
+              }
+            },
+            "source": "NDT",
+            "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
+            "confidence": "read",
+            "note": "From the termination fact (ND-100-BUS termination, 880630): a 180 ohm resistor to +5V and a 390 ohm resistor to GND at each end of the bus. The two ends in parallel give 90 ohm up and 195 ohm down, a divider that rests at 5 x 195/285 = 3.42 V (Thevenin 61.6 ohm), which is above the 2.4 V logical-0 limit (Appendix F): with nobody driving, the line is high, not active (lines are active low). The simulator does not use resistance: it puts a pull-up (H) on the line (owner's decision 2026-11-30, docs/BUGS.md B36)."
           }
         },
         {
@@ -5061,6 +5615,27 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
             "confidence": "read",
             "note": "one 180 ohm pull-up and one 390 ohm pull-down at EACH end of the bus (four resistors per line, \"2X\" in the table); the line rests at 3.4 V (drawing on page 1); DIL resistor packs; 880630 table source DI, used C"
+          },
+          "idle": {
+            "value": {
+              "pull": "up",
+              "resistor": "180 ohm",
+              "to": "+5V",
+              "down": {
+                "resistor": "390 ohm",
+                "to": "GND"
+              },
+              "ends": 2,
+              "effective": {
+                "up": "90 ohm",
+                "down": "195 ohm",
+                "rest": "3.42 V"
+              }
+            },
+            "source": "NDT",
+            "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
+            "confidence": "read",
+            "note": "From the termination fact (ND-100-BUS termination, 880630): a 180 ohm resistor to +5V and a 390 ohm resistor to GND at each end of the bus. The two ends in parallel give 90 ohm up and 195 ohm down, a divider that rests at 5 x 195/285 = 3.42 V (Thevenin 61.6 ohm), which is above the 2.4 V logical-0 limit (Appendix F): with nobody driving, the line is high, not active (lines are active low). The simulator does not use resistance: it puts a pull-up (H) on the line (owner's decision 2026-11-30, docs/BUGS.md B36)."
           }
         },
         {
@@ -5153,6 +5728,27 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
             "confidence": "read",
             "note": "one 180 ohm pull-up and one 390 ohm pull-down at EACH end of the bus (four resistors per line, \"2X\" in the table); the line rests at 3.4 V (drawing on page 1); DIL resistor packs; 880630 table source C, used I"
+          },
+          "idle": {
+            "value": {
+              "pull": "up",
+              "resistor": "180 ohm",
+              "to": "+5V",
+              "down": {
+                "resistor": "390 ohm",
+                "to": "GND"
+              },
+              "ends": 2,
+              "effective": {
+                "up": "90 ohm",
+                "down": "195 ohm",
+                "rest": "3.42 V"
+              }
+            },
+            "source": "NDT",
+            "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
+            "confidence": "read",
+            "note": "From the termination fact (ND-100-BUS termination, 880630): a 180 ohm resistor to +5V and a 390 ohm resistor to GND at each end of the bus. The two ends in parallel give 90 ohm up and 195 ohm down, a divider that rests at 5 x 195/285 = 3.42 V (Thevenin 61.6 ohm), which is above the 2.4 V logical-0 limit (Appendix F): with nobody driving, the line is high, not active (lines are active low). The simulator does not use resistance: it puts a pull-up (H) on the line (owner's decision 2026-11-30, docs/BUGS.md B36)."
           }
         },
         {
@@ -5245,6 +5841,27 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
             "confidence": "read",
             "note": "one 180 ohm pull-up and one 390 ohm pull-down at EACH end of the bus (four resistors per line, \"2X\" in the table); the line rests at 3.4 V (drawing on page 1); DIL resistor packs; 880630 table source I, used C"
+          },
+          "idle": {
+            "value": {
+              "pull": "up",
+              "resistor": "180 ohm",
+              "to": "+5V",
+              "down": {
+                "resistor": "390 ohm",
+                "to": "GND"
+              },
+              "ends": 2,
+              "effective": {
+                "up": "90 ohm",
+                "down": "195 ohm",
+                "rest": "3.42 V"
+              }
+            },
+            "source": "NDT",
+            "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
+            "confidence": "read",
+            "note": "From the termination fact (ND-100-BUS termination, 880630): a 180 ohm resistor to +5V and a 390 ohm resistor to GND at each end of the bus. The two ends in parallel give 90 ohm up and 195 ohm down, a divider that rests at 5 x 195/285 = 3.42 V (Thevenin 61.6 ohm), which is above the 2.4 V logical-0 limit (Appendix F): with nobody driving, the line is high, not active (lines are active low). The simulator does not use resistance: it puts a pull-up (H) on the line (owner's decision 2026-11-30, docs/BUGS.md B36)."
           }
         },
         {
@@ -5337,6 +5954,27 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
             "confidence": "read",
             "note": "one 180 ohm pull-up and one 390 ohm pull-down at EACH end of the bus (four resistors per line, \"2X\" in the table); the line rests at 3.4 V (drawing on page 1); DIL resistor packs; 880630 table source I, used C"
+          },
+          "idle": {
+            "value": {
+              "pull": "up",
+              "resistor": "180 ohm",
+              "to": "+5V",
+              "down": {
+                "resistor": "390 ohm",
+                "to": "GND"
+              },
+              "ends": 2,
+              "effective": {
+                "up": "90 ohm",
+                "down": "195 ohm",
+                "rest": "3.42 V"
+              }
+            },
+            "source": "NDT",
+            "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
+            "confidence": "read",
+            "note": "From the termination fact (ND-100-BUS termination, 880630): a 180 ohm resistor to +5V and a 390 ohm resistor to GND at each end of the bus. The two ends in parallel give 90 ohm up and 195 ohm down, a divider that rests at 5 x 195/285 = 3.42 V (Thevenin 61.6 ohm), which is above the 2.4 V logical-0 limit (Appendix F): with nobody driving, the line is high, not active (lines are active low). The simulator does not use resistance: it puts a pull-up (H) on the line (owner's decision 2026-11-30, docs/BUGS.md B36)."
           }
         },
         {
@@ -5422,6 +6060,27 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
             "confidence": "read",
             "note": "one 180 ohm pull-up and one 390 ohm pull-down at EACH end of the bus (four resistors per line, \"2X\" in the table); the line rests at 3.4 V (drawing on page 1); DIL resistor packs; 880630 table source I, used I"
+          },
+          "idle": {
+            "value": {
+              "pull": "up",
+              "resistor": "180 ohm",
+              "to": "+5V",
+              "down": {
+                "resistor": "390 ohm",
+                "to": "GND"
+              },
+              "ends": 2,
+              "effective": {
+                "up": "90 ohm",
+                "down": "195 ohm",
+                "rest": "3.42 V"
+              }
+            },
+            "source": "NDT",
+            "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
+            "confidence": "read",
+            "note": "From the termination fact (ND-100-BUS termination, 880630): a 180 ohm resistor to +5V and a 390 ohm resistor to GND at each end of the bus. The two ends in parallel give 90 ohm up and 195 ohm down, a divider that rests at 5 x 195/285 = 3.42 V (Thevenin 61.6 ohm), which is above the 2.4 V logical-0 limit (Appendix F): with nobody driving, the line is high, not active (lines are active low). The simulator does not use resistance: it puts a pull-up (H) on the line (owner's decision 2026-11-30, docs/BUGS.md B36)."
           }
         },
         {
@@ -5514,6 +6173,27 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
             "confidence": "read",
             "note": "one 180 ohm pull-up and one 390 ohm pull-down at EACH end of the bus (four resistors per line, \"2X\" in the table); the line rests at 3.4 V (drawing on page 1); DIL resistor packs; the 880630 table names this pin BPARERR; 880630 table source M, used C"
+          },
+          "idle": {
+            "value": {
+              "pull": "up",
+              "resistor": "180 ohm",
+              "to": "+5V",
+              "down": {
+                "resistor": "390 ohm",
+                "to": "GND"
+              },
+              "ends": 2,
+              "effective": {
+                "up": "90 ohm",
+                "down": "195 ohm",
+                "rest": "3.42 V"
+              }
+            },
+            "source": "NDT",
+            "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
+            "confidence": "read",
+            "note": "From the termination fact (ND-100-BUS termination, 880630): a 180 ohm resistor to +5V and a 390 ohm resistor to GND at each end of the bus. The two ends in parallel give 90 ohm up and 195 ohm down, a divider that rests at 5 x 195/285 = 3.42 V (Thevenin 61.6 ohm), which is above the 2.4 V logical-0 limit (Appendix F): with nobody driving, the line is high, not active (lines are active low). The simulator does not use resistance: it puts a pull-up (H) on the line (owner's decision 2026-11-30, docs/BUGS.md B36)."
           }
         },
         {
@@ -5606,6 +6286,27 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
             "confidence": "read",
             "note": "one 180 ohm pull-up and one 390 ohm pull-down at EACH end of the bus (four resistors per line, \"2X\" in the table); the line rests at 3.4 V (drawing on page 1); SIL resistor packs; 880630 table source C, used DI"
+          },
+          "idle": {
+            "value": {
+              "pull": "up",
+              "resistor": "180 ohm",
+              "to": "+5V standby",
+              "down": {
+                "resistor": "390 ohm",
+                "to": "GND"
+              },
+              "ends": 2,
+              "effective": {
+                "up": "90 ohm",
+                "down": "195 ohm",
+                "rest": "3.42 V"
+              }
+            },
+            "source": "NDT",
+            "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
+            "confidence": "read",
+            "note": "From the termination fact (ND-100-BUS termination, 880630): a 180 ohm resistor to +5V standby and a 390 ohm resistor to GND at each end of the bus. The two ends in parallel give 90 ohm up and 195 ohm down, a divider that rests at 5 x 195/285 = 3.42 V (Thevenin 61.6 ohm), which is above the 2.4 V logical-0 limit (Appendix F): with nobody driving, the line is high, not active (lines are active low). The simulator does not use resistance: it puts a pull-up (H) on the line (owner's decision 2026-11-30, docs/BUGS.md B36)."
           }
         },
         {
@@ -5698,6 +6399,27 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
             "confidence": "read",
             "note": "one 180 ohm pull-up and one 390 ohm pull-down at EACH end of the bus (four resistors per line, \"2X\" in the table); the line rests at 3.4 V (drawing on page 1); SIL resistor packs; 880630 table source CDI, used CDMI"
+          },
+          "idle": {
+            "value": {
+              "pull": "up",
+              "resistor": "180 ohm",
+              "to": "+5V standby",
+              "down": {
+                "resistor": "390 ohm",
+                "to": "GND"
+              },
+              "ends": 2,
+              "effective": {
+                "up": "90 ohm",
+                "down": "195 ohm",
+                "rest": "3.42 V"
+              }
+            },
+            "source": "NDT",
+            "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
+            "confidence": "read",
+            "note": "From the termination fact (ND-100-BUS termination, 880630): a 180 ohm resistor to +5V standby and a 390 ohm resistor to GND at each end of the bus. The two ends in parallel give 90 ohm up and 195 ohm down, a divider that rests at 5 x 195/285 = 3.42 V (Thevenin 61.6 ohm), which is above the 2.4 V logical-0 limit (Appendix F): with nobody driving, the line is high, not active (lines are active low). The simulator does not use resistance: it puts a pull-up (H) on the line (owner's decision 2026-11-30, docs/BUGS.md B36)."
           }
         },
         {
@@ -5790,6 +6512,27 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
             "confidence": "read",
             "note": "one 180 ohm pull-up and one 390 ohm pull-down at EACH end of the bus (four resistors per line, \"2X\" in the table); the line rests at 3.4 V (drawing on page 1); DIL resistor packs; 880630 table source CM, used DI"
+          },
+          "idle": {
+            "value": {
+              "pull": "up",
+              "resistor": "180 ohm",
+              "to": "+5V",
+              "down": {
+                "resistor": "390 ohm",
+                "to": "GND"
+              },
+              "ends": 2,
+              "effective": {
+                "up": "90 ohm",
+                "down": "195 ohm",
+                "rest": "3.42 V"
+              }
+            },
+            "source": "NDT",
+            "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
+            "confidence": "read",
+            "note": "From the termination fact (ND-100-BUS termination, 880630): a 180 ohm resistor to +5V and a 390 ohm resistor to GND at each end of the bus. The two ends in parallel give 90 ohm up and 195 ohm down, a divider that rests at 5 x 195/285 = 3.42 V (Thevenin 61.6 ohm), which is above the 2.4 V logical-0 limit (Appendix F): with nobody driving, the line is high, not active (lines are active low). The simulator does not use resistance: it puts a pull-up (H) on the line (owner's decision 2026-11-30, docs/BUGS.md B36)."
           }
         },
         {
@@ -5875,6 +6618,27 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
             "confidence": "read",
             "note": "one 180 ohm pull-up and one 390 ohm pull-down at EACH end of the bus (four resistors per line, \"2X\" in the table); the line rests at 3.4 V (drawing on page 1); DIL resistor packs; comment \"Not Used\""
+          },
+          "idle": {
+            "value": {
+              "pull": "up",
+              "resistor": "180 ohm",
+              "to": "+5V",
+              "down": {
+                "resistor": "390 ohm",
+                "to": "GND"
+              },
+              "ends": 2,
+              "effective": {
+                "up": "90 ohm",
+                "down": "195 ohm",
+                "rest": "3.42 V"
+              }
+            },
+            "source": "NDT",
+            "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
+            "confidence": "read",
+            "note": "From the termination fact (ND-100-BUS termination, 880630): a 180 ohm resistor to +5V and a 390 ohm resistor to GND at each end of the bus. The two ends in parallel give 90 ohm up and 195 ohm down, a divider that rests at 5 x 195/285 = 3.42 V (Thevenin 61.6 ohm), which is above the 2.4 V logical-0 limit (Appendix F): with nobody driving, the line is high, not active (lines are active low). The simulator does not use resistance: it puts a pull-up (H) on the line (owner's decision 2026-11-30, docs/BUGS.md B36)."
           }
         },
         {
@@ -5967,6 +6731,27 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
             "confidence": "read",
             "note": "one 180 ohm pull-up and one 390 ohm pull-down at EACH end of the bus (four resistors per line, \"2X\" in the table); the line rests at 3.4 V (drawing on page 1); SIL resistor packs; 880630 table source C, used DM"
+          },
+          "idle": {
+            "value": {
+              "pull": "up",
+              "resistor": "180 ohm",
+              "to": "+5V standby",
+              "down": {
+                "resistor": "390 ohm",
+                "to": "GND"
+              },
+              "ends": 2,
+              "effective": {
+                "up": "90 ohm",
+                "down": "195 ohm",
+                "rest": "3.42 V"
+              }
+            },
+            "source": "NDT",
+            "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
+            "confidence": "read",
+            "note": "From the termination fact (ND-100-BUS termination, 880630): a 180 ohm resistor to +5V standby and a 390 ohm resistor to GND at each end of the bus. The two ends in parallel give 90 ohm up and 195 ohm down, a divider that rests at 5 x 195/285 = 3.42 V (Thevenin 61.6 ohm), which is above the 2.4 V logical-0 limit (Appendix F): with nobody driving, the line is high, not active (lines are active low). The simulator does not use resistance: it puts a pull-up (H) on the line (owner's decision 2026-11-30, docs/BUGS.md B36)."
           }
         },
         {
@@ -6058,6 +6843,27 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
             "confidence": "read",
             "note": "one 220 ohm pull-up and one 330 ohm pull-down at EACH end of the bus (four resistors per line, \"2X\" in the table); the line rests at 3.0 V (drawing on page 1); DIL resistor packs"
+          },
+          "idle": {
+            "value": {
+              "pull": "up",
+              "resistor": "220 ohm",
+              "to": "+5V",
+              "down": {
+                "resistor": "330 ohm",
+                "to": "GND"
+              },
+              "ends": 2,
+              "effective": {
+                "up": "110 ohm",
+                "down": "165 ohm",
+                "rest": "3.0 V"
+              }
+            },
+            "source": "NDT",
+            "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
+            "confidence": "read",
+            "note": "From the termination fact (ND-100-BUS termination, 880630): a 220 ohm resistor to +5V and a 330 ohm resistor to GND at each end of the bus. The two ends in parallel give 110 ohm up and 165 ohm down, a divider that rests at 5 x 165/275 = 3.0 V (Thevenin 66 ohm), which is above the 2.4 V logical-0 limit (Appendix F): with nobody driving, the line is high, not active (lines are active low). The simulator does not use resistance: it puts a pull-up (H) on the line (owner's decision 2026-11-30, docs/BUGS.md B36)."
           }
         },
         {
@@ -6149,6 +6955,27 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
             "confidence": "read",
             "note": "one 220 ohm pull-up and one 330 ohm pull-down at EACH end of the bus (four resistors per line, \"2X\" in the table); the line rests at 3.0 V (drawing on page 1); DIL resistor packs"
+          },
+          "idle": {
+            "value": {
+              "pull": "up",
+              "resistor": "220 ohm",
+              "to": "+5V",
+              "down": {
+                "resistor": "330 ohm",
+                "to": "GND"
+              },
+              "ends": 2,
+              "effective": {
+                "up": "110 ohm",
+                "down": "165 ohm",
+                "rest": "3.0 V"
+              }
+            },
+            "source": "NDT",
+            "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
+            "confidence": "read",
+            "note": "From the termination fact (ND-100-BUS termination, 880630): a 220 ohm resistor to +5V and a 330 ohm resistor to GND at each end of the bus. The two ends in parallel give 110 ohm up and 165 ohm down, a divider that rests at 5 x 165/275 = 3.0 V (Thevenin 66 ohm), which is above the 2.4 V logical-0 limit (Appendix F): with nobody driving, the line is high, not active (lines are active low). The simulator does not use resistance: it puts a pull-up (H) on the line (owner's decision 2026-11-30, docs/BUGS.md B36)."
           }
         },
         {
@@ -6240,6 +7067,27 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
             "confidence": "read",
             "note": "one 220 ohm pull-up and one 330 ohm pull-down at EACH end of the bus (four resistors per line, \"2X\" in the table); the line rests at 3.0 V (drawing on page 1); DIL resistor packs"
+          },
+          "idle": {
+            "value": {
+              "pull": "up",
+              "resistor": "220 ohm",
+              "to": "+5V",
+              "down": {
+                "resistor": "330 ohm",
+                "to": "GND"
+              },
+              "ends": 2,
+              "effective": {
+                "up": "110 ohm",
+                "down": "165 ohm",
+                "rest": "3.0 V"
+              }
+            },
+            "source": "NDT",
+            "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
+            "confidence": "read",
+            "note": "From the termination fact (ND-100-BUS termination, 880630): a 220 ohm resistor to +5V and a 330 ohm resistor to GND at each end of the bus. The two ends in parallel give 110 ohm up and 165 ohm down, a divider that rests at 5 x 165/275 = 3.0 V (Thevenin 66 ohm), which is above the 2.4 V logical-0 limit (Appendix F): with nobody driving, the line is high, not active (lines are active low). The simulator does not use resistance: it puts a pull-up (H) on the line (owner's decision 2026-11-30, docs/BUGS.md B36)."
           }
         },
         {
@@ -6331,6 +7179,27 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
             "confidence": "read",
             "note": "one 220 ohm pull-up and one 330 ohm pull-down at EACH end of the bus (four resistors per line, \"2X\" in the table); the line rests at 3.0 V (drawing on page 1); DIL resistor packs"
+          },
+          "idle": {
+            "value": {
+              "pull": "up",
+              "resistor": "220 ohm",
+              "to": "+5V",
+              "down": {
+                "resistor": "330 ohm",
+                "to": "GND"
+              },
+              "ends": 2,
+              "effective": {
+                "up": "110 ohm",
+                "down": "165 ohm",
+                "rest": "3.0 V"
+              }
+            },
+            "source": "NDT",
+            "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
+            "confidence": "read",
+            "note": "From the termination fact (ND-100-BUS termination, 880630): a 220 ohm resistor to +5V and a 330 ohm resistor to GND at each end of the bus. The two ends in parallel give 110 ohm up and 165 ohm down, a divider that rests at 5 x 165/275 = 3.0 V (Thevenin 66 ohm), which is above the 2.4 V logical-0 limit (Appendix F): with nobody driving, the line is high, not active (lines are active low). The simulator does not use resistance: it puts a pull-up (H) on the line (owner's decision 2026-11-30, docs/BUGS.md B36)."
           }
         },
         {
@@ -6422,6 +7291,27 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
             "confidence": "read",
             "note": "one 220 ohm pull-up and one 330 ohm pull-down at EACH end of the bus (four resistors per line, \"2X\" in the table); the line rests at 3.0 V (drawing on page 1); DIL resistor packs"
+          },
+          "idle": {
+            "value": {
+              "pull": "up",
+              "resistor": "220 ohm",
+              "to": "+5V",
+              "down": {
+                "resistor": "330 ohm",
+                "to": "GND"
+              },
+              "ends": 2,
+              "effective": {
+                "up": "110 ohm",
+                "down": "165 ohm",
+                "rest": "3.0 V"
+              }
+            },
+            "source": "NDT",
+            "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
+            "confidence": "read",
+            "note": "From the termination fact (ND-100-BUS termination, 880630): a 220 ohm resistor to +5V and a 330 ohm resistor to GND at each end of the bus. The two ends in parallel give 110 ohm up and 165 ohm down, a divider that rests at 5 x 165/275 = 3.0 V (Thevenin 66 ohm), which is above the 2.4 V logical-0 limit (Appendix F): with nobody driving, the line is high, not active (lines are active low). The simulator does not use resistance: it puts a pull-up (H) on the line (owner's decision 2026-11-30, docs/BUGS.md B36)."
           }
         },
         {
@@ -6513,6 +7403,27 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
             "confidence": "read",
             "note": "one 220 ohm pull-up and one 330 ohm pull-down at EACH end of the bus (four resistors per line, \"2X\" in the table); the line rests at 3.0 V (drawing on page 1); DIL resistor packs"
+          },
+          "idle": {
+            "value": {
+              "pull": "up",
+              "resistor": "220 ohm",
+              "to": "+5V",
+              "down": {
+                "resistor": "330 ohm",
+                "to": "GND"
+              },
+              "ends": 2,
+              "effective": {
+                "up": "110 ohm",
+                "down": "165 ohm",
+                "rest": "3.0 V"
+              }
+            },
+            "source": "NDT",
+            "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
+            "confidence": "read",
+            "note": "From the termination fact (ND-100-BUS termination, 880630): a 220 ohm resistor to +5V and a 330 ohm resistor to GND at each end of the bus. The two ends in parallel give 110 ohm up and 165 ohm down, a divider that rests at 5 x 165/275 = 3.0 V (Thevenin 66 ohm), which is above the 2.4 V logical-0 limit (Appendix F): with nobody driving, the line is high, not active (lines are active low). The simulator does not use resistance: it puts a pull-up (H) on the line (owner's decision 2026-11-30, docs/BUGS.md B36)."
           }
         },
         {
@@ -6604,6 +7515,27 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
             "confidence": "read",
             "note": "one 220 ohm pull-up and one 330 ohm pull-down at EACH end of the bus (four resistors per line, \"2X\" in the table); the line rests at 3.0 V (drawing on page 1); DIL resistor packs"
+          },
+          "idle": {
+            "value": {
+              "pull": "up",
+              "resistor": "220 ohm",
+              "to": "+5V",
+              "down": {
+                "resistor": "330 ohm",
+                "to": "GND"
+              },
+              "ends": 2,
+              "effective": {
+                "up": "110 ohm",
+                "down": "165 ohm",
+                "rest": "3.0 V"
+              }
+            },
+            "source": "NDT",
+            "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
+            "confidence": "read",
+            "note": "From the termination fact (ND-100-BUS termination, 880630): a 220 ohm resistor to +5V and a 330 ohm resistor to GND at each end of the bus. The two ends in parallel give 110 ohm up and 165 ohm down, a divider that rests at 5 x 165/275 = 3.0 V (Thevenin 66 ohm), which is above the 2.4 V logical-0 limit (Appendix F): with nobody driving, the line is high, not active (lines are active low). The simulator does not use resistance: it puts a pull-up (H) on the line (owner's decision 2026-11-30, docs/BUGS.md B36)."
           }
         },
         {
@@ -6695,6 +7627,27 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
             "confidence": "read",
             "note": "one 220 ohm pull-up and one 330 ohm pull-down at EACH end of the bus (four resistors per line, \"2X\" in the table); the line rests at 3.0 V (drawing on page 1); DIL resistor packs"
+          },
+          "idle": {
+            "value": {
+              "pull": "up",
+              "resistor": "220 ohm",
+              "to": "+5V",
+              "down": {
+                "resistor": "330 ohm",
+                "to": "GND"
+              },
+              "ends": 2,
+              "effective": {
+                "up": "110 ohm",
+                "down": "165 ohm",
+                "rest": "3.0 V"
+              }
+            },
+            "source": "NDT",
+            "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
+            "confidence": "read",
+            "note": "From the termination fact (ND-100-BUS termination, 880630): a 220 ohm resistor to +5V and a 330 ohm resistor to GND at each end of the bus. The two ends in parallel give 110 ohm up and 165 ohm down, a divider that rests at 5 x 165/275 = 3.0 V (Thevenin 66 ohm), which is above the 2.4 V logical-0 limit (Appendix F): with nobody driving, the line is high, not active (lines are active low). The simulator does not use resistance: it puts a pull-up (H) on the line (owner's decision 2026-11-30, docs/BUGS.md B36)."
           }
         },
         {
@@ -6787,6 +7740,27 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
             "confidence": "read",
             "note": "one 180 ohm pull-up and one 390 ohm pull-down at EACH end of the bus (four resistors per line, \"2X\" in the table); the line rests at 3.4 V (drawing on page 1); DIL resistor packs; 880630 table source D, used C"
+          },
+          "idle": {
+            "value": {
+              "pull": "up",
+              "resistor": "180 ohm",
+              "to": "+5V",
+              "down": {
+                "resistor": "390 ohm",
+                "to": "GND"
+              },
+              "ends": 2,
+              "effective": {
+                "up": "90 ohm",
+                "down": "195 ohm",
+                "rest": "3.42 V"
+              }
+            },
+            "source": "NDT",
+            "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
+            "confidence": "read",
+            "note": "From the termination fact (ND-100-BUS termination, 880630): a 180 ohm resistor to +5V and a 390 ohm resistor to GND at each end of the bus. The two ends in parallel give 90 ohm up and 195 ohm down, a divider that rests at 5 x 195/285 = 3.42 V (Thevenin 61.6 ohm), which is above the 2.4 V logical-0 limit (Appendix F): with nobody driving, the line is high, not active (lines are active low). The simulator does not use resistance: it puts a pull-up (H) on the line (owner's decision 2026-11-30, docs/BUGS.md B36)."
           }
         },
         {
@@ -7049,6 +8023,27 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
             "confidence": "read",
             "note": "one 180 ohm pull-up and one 390 ohm pull-down at EACH end of the bus (four resistors per line, \"2X\" in the table); the line rests at 3.4 V (drawing on page 1); DIL resistor packs; 880630 table source DI, used C"
+          },
+          "idle": {
+            "value": {
+              "pull": "up",
+              "resistor": "180 ohm",
+              "to": "+5V",
+              "down": {
+                "resistor": "390 ohm",
+                "to": "GND"
+              },
+              "ends": 2,
+              "effective": {
+                "up": "90 ohm",
+                "down": "195 ohm",
+                "rest": "3.42 V"
+              }
+            },
+            "source": "NDT",
+            "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
+            "confidence": "read",
+            "note": "From the termination fact (ND-100-BUS termination, 880630): a 180 ohm resistor to +5V and a 390 ohm resistor to GND at each end of the bus. The two ends in parallel give 90 ohm up and 195 ohm down, a divider that rests at 5 x 195/285 = 3.42 V (Thevenin 61.6 ohm), which is above the 2.4 V logical-0 limit (Appendix F): with nobody driving, the line is high, not active (lines are active low). The simulator does not use resistance: it puts a pull-up (H) on the line (owner's decision 2026-11-30, docs/BUGS.md B36)."
           }
         },
         {
@@ -7141,6 +8136,27 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
             "confidence": "read",
             "note": "one 180 ohm pull-up and one 390 ohm pull-down at EACH end of the bus (four resistors per line, \"2X\" in the table); the line rests at 3.4 V (drawing on page 1); DIL resistor packs; 880630 table source DI, used C"
+          },
+          "idle": {
+            "value": {
+              "pull": "up",
+              "resistor": "180 ohm",
+              "to": "+5V",
+              "down": {
+                "resistor": "390 ohm",
+                "to": "GND"
+              },
+              "ends": 2,
+              "effective": {
+                "up": "90 ohm",
+                "down": "195 ohm",
+                "rest": "3.42 V"
+              }
+            },
+            "source": "NDT",
+            "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
+            "confidence": "read",
+            "note": "From the termination fact (ND-100-BUS termination, 880630): a 180 ohm resistor to +5V and a 390 ohm resistor to GND at each end of the bus. The two ends in parallel give 90 ohm up and 195 ohm down, a divider that rests at 5 x 195/285 = 3.42 V (Thevenin 61.6 ohm), which is above the 2.4 V logical-0 limit (Appendix F): with nobody driving, the line is high, not active (lines are active low). The simulator does not use resistance: it puts a pull-up (H) on the line (owner's decision 2026-11-30, docs/BUGS.md B36)."
           }
         },
         {
@@ -7233,6 +8249,27 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
             "confidence": "read",
             "note": "one 180 ohm pull-up and one 390 ohm pull-down at EACH end of the bus (four resistors per line, \"2X\" in the table); the line rests at 3.4 V (drawing on page 1); DIL resistor packs; 880630 table source I, used C"
+          },
+          "idle": {
+            "value": {
+              "pull": "up",
+              "resistor": "180 ohm",
+              "to": "+5V",
+              "down": {
+                "resistor": "390 ohm",
+                "to": "GND"
+              },
+              "ends": 2,
+              "effective": {
+                "up": "90 ohm",
+                "down": "195 ohm",
+                "rest": "3.42 V"
+              }
+            },
+            "source": "NDT",
+            "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
+            "confidence": "read",
+            "note": "From the termination fact (ND-100-BUS termination, 880630): a 180 ohm resistor to +5V and a 390 ohm resistor to GND at each end of the bus. The two ends in parallel give 90 ohm up and 195 ohm down, a divider that rests at 5 x 195/285 = 3.42 V (Thevenin 61.6 ohm), which is above the 2.4 V logical-0 limit (Appendix F): with nobody driving, the line is high, not active (lines are active low). The simulator does not use resistance: it puts a pull-up (H) on the line (owner's decision 2026-11-30, docs/BUGS.md B36)."
           }
         },
         {
@@ -7325,6 +8362,27 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
             "confidence": "read",
             "note": "one 180 ohm pull-up and one 390 ohm pull-down at EACH end of the bus (four resistors per line, \"2X\" in the table); the line rests at 3.4 V (drawing on page 1); DIL resistor packs; 880630 table source CDI, used DIM"
+          },
+          "idle": {
+            "value": {
+              "pull": "up",
+              "resistor": "180 ohm",
+              "to": "+5V",
+              "down": {
+                "resistor": "390 ohm",
+                "to": "GND"
+              },
+              "ends": 2,
+              "effective": {
+                "up": "90 ohm",
+                "down": "195 ohm",
+                "rest": "3.42 V"
+              }
+            },
+            "source": "NDT",
+            "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
+            "confidence": "read",
+            "note": "From the termination fact (ND-100-BUS termination, 880630): a 180 ohm resistor to +5V and a 390 ohm resistor to GND at each end of the bus. The two ends in parallel give 90 ohm up and 195 ohm down, a divider that rests at 5 x 195/285 = 3.42 V (Thevenin 61.6 ohm), which is above the 2.4 V logical-0 limit (Appendix F): with nobody driving, the line is high, not active (lines are active low). The simulator does not use resistance: it puts a pull-up (H) on the line (owner's decision 2026-11-30, docs/BUGS.md B36)."
           }
         },
         {
@@ -7417,6 +8475,27 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
             "confidence": "read",
             "note": "one 180 ohm pull-up and one 390 ohm pull-down at EACH end of the bus (four resistors per line, \"2X\" in the table); the line rests at 3.4 V (drawing on page 1); DIL resistor packs; 880630 table source C, used DI"
+          },
+          "idle": {
+            "value": {
+              "pull": "up",
+              "resistor": "180 ohm",
+              "to": "+5V",
+              "down": {
+                "resistor": "390 ohm",
+                "to": "GND"
+              },
+              "ends": 2,
+              "effective": {
+                "up": "90 ohm",
+                "down": "195 ohm",
+                "rest": "3.42 V"
+              }
+            },
+            "source": "NDT",
+            "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
+            "confidence": "read",
+            "note": "From the termination fact (ND-100-BUS termination, 880630): a 180 ohm resistor to +5V and a 390 ohm resistor to GND at each end of the bus. The two ends in parallel give 90 ohm up and 195 ohm down, a divider that rests at 5 x 195/285 = 3.42 V (Thevenin 61.6 ohm), which is above the 2.4 V logical-0 limit (Appendix F): with nobody driving, the line is high, not active (lines are active low). The simulator does not use resistance: it puts a pull-up (H) on the line (owner's decision 2026-11-30, docs/BUGS.md B36)."
           }
         },
         {
@@ -7509,6 +8588,27 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
             "confidence": "read",
             "note": "one 180 ohm pull-up and one 390 ohm pull-down at EACH end of the bus (four resistors per line, \"2X\" in the table); the line rests at 3.4 V (drawing on page 1); SIL resistor packs; 880630 table source C, used DM"
+          },
+          "idle": {
+            "value": {
+              "pull": "up",
+              "resistor": "180 ohm",
+              "to": "+5V standby",
+              "down": {
+                "resistor": "390 ohm",
+                "to": "GND"
+              },
+              "ends": 2,
+              "effective": {
+                "up": "90 ohm",
+                "down": "195 ohm",
+                "rest": "3.42 V"
+              }
+            },
+            "source": "NDT",
+            "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
+            "confidence": "read",
+            "note": "From the termination fact (ND-100-BUS termination, 880630): a 180 ohm resistor to +5V standby and a 390 ohm resistor to GND at each end of the bus. The two ends in parallel give 90 ohm up and 195 ohm down, a divider that rests at 5 x 195/285 = 3.42 V (Thevenin 61.6 ohm), which is above the 2.4 V logical-0 limit (Appendix F): with nobody driving, the line is high, not active (lines are active low). The simulator does not use resistance: it puts a pull-up (H) on the line (owner's decision 2026-11-30, docs/BUGS.md B36)."
           }
         },
         {

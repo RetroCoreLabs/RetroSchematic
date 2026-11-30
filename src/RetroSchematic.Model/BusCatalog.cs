@@ -110,7 +110,8 @@ namespace RetroSchematic.Model
 
         /// <summary>
         /// The resistor that holds the line when nobody drives it, from the catalogue's
-        /// <c>idle</c> entry: <c>up</c> for a pull-up to +5 V, null when no document gives one.
+        /// <c>idle</c> entry: <c>up</c> for a pull-up to +5 V (or a terminating divider that rests
+        /// high), null when no document gives one.
         /// </summary>
         public string? IdlePull { get; set; }
 
@@ -290,7 +291,17 @@ namespace RetroSchematic.Model
                     s.IdlePull = Str(iv, "pull");
                     string? sid = Str(idle, "source");
                     string idleSrc = sid != null && sources.TryGetValue(sid, out string? idleDoc) ? idleDoc : sid ?? "";
-                    s.IdleText = "bus pull-" + s.IdlePull + " " + (Str(iv, "resistor") ?? "") + " to " + (Str(iv, "to") ?? "") + " (" + idleSrc + ", " + (Str(idle, "page") ?? "") + ")";
+                    string idleWords = "bus pull-" + s.IdlePull + " " + (Str(iv, "resistor") ?? "") + " to " + (Str(iv, "to") ?? "");
+                    // a terminated line (ND-100): a pull-down to GND as well, the same pair at
+                    // each end of the bus ("ends"), and the two ends in parallel ("effective").
+                    // The simulator does not use these values; they are shown so the text is honest.
+                    if (iv.TryGetProperty("down", out JsonElement down) && down.ValueKind == JsonValueKind.Object)
+                        idleWords += " and " + (Str(down, "resistor") ?? "") + " to " + (Str(down, "to") ?? "");
+                    if (iv.TryGetProperty("ends", out JsonElement ends) && ends.ValueKind == JsonValueKind.Number)
+                        idleWords += " at each of " + ends.GetInt32().ToString(System.Globalization.CultureInfo.InvariantCulture) + " bus ends";
+                    if (iv.TryGetProperty("effective", out JsonElement eff) && eff.ValueKind == JsonValueKind.Object)
+                        idleWords += ", together " + (Str(eff, "up") ?? "") + " up / " + (Str(eff, "down") ?? "") + " down, resting at " + (Str(eff, "rest") ?? "");
+                    s.IdleText = idleWords + " (" + idleSrc + ", " + (Str(idle, "page") ?? "") + ")";
                 }
                 if (e.TryGetProperty("namesOnCards", out JsonElement names))
                 {

@@ -214,6 +214,21 @@ namespace RetroSchematic.Tests
             Assert.That(s.SetValueOf("P.C.a3"), Is.EqualTo(SimValue.High));
         }
 
+        [Test]
+        public void TheNd100Bus_AnUndrivenTerminatedLineIsHigh_AnUnterminatedOneStaysZ()
+        {
+            // ND-100-BUS termination (ND, 880630): BD0 has 220/330 ohm to +5V/GND at each bus end,
+            // resting at 3.0 V = high = not active (data bit 0); PA0 is not terminated (owner's
+            // decision 2026-11-30, docs/BUGS.md B36)
+            LogicSim s = new(NetlistReader.ReadFile(Sheet3207), Catalog());
+            SimScriptResult r = SimScript.Run(s, "bus nd-100\nset BD = Z\nstable");
+            Assert.That(r.Failures, Is.Empty, string.Join("\n", r.Failures));
+            string bd0 = s.Bus!.PinOrName("BD0");
+            Assert.That(s.Explain(bd0), Does.Contain("bus pull-up 220 ohm to +5V and 330 ohm to GND at each of 2 bus ends, together 110 ohm up / 165 ohm down, resting at 3.0 V"));
+            BusSignal pa0 = s.Bus.Signal("PA0")!;
+            Assert.That(pa0.IdlePull, Is.Null);
+        }
+
         // ---- 4. the sheet's own connector pins ----
 
         [Test]
