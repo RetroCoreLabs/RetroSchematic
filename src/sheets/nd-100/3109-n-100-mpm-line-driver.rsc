@@ -2,8 +2,8 @@
   "format": "nd-netlist",
   "formatVersion": 1,
   "file": {
-    "revision": 2,
-    "modified": "2026-11-29T19:05:15Z"
+    "revision": 3,
+    "modified": "2026-11-30T00:56:21Z"
   },
   "sheet": {
     "id": "3109",
@@ -710,7 +710,100 @@
             "confidence": "unknown"
           }
         ]
+      },
+      {
+        "what": "io-devices.json: Octobus receive status (+2) bits 1-2",
+        "sides": [
+          {
+            "text": "bit 1 not used, bit 2 FIFO not full",
+            "source": "our receive status bits (RetroCore, nd100x)",
+            "confidence": "emulator-only"
+          },
+          {
+            "text": "bit 1 FifoNotFull, bit 2 RequestOn",
+            "source": "nd100-definitions specs/io-devices.json (no source given)",
+            "confidence": "unsourced"
+          }
+        ]
+      },
+      {
+        "what": "io-devices.json: Octobus receive status (+2) bits 4-8",
+        "sides": [
+          {
+            "text": "bits 4-5 speed field, 6-7 not used, 8-13 own station number",
+            "source": "our receive status bits (RetroCore, nd100x)",
+            "confidence": "emulator-only"
+          },
+          {
+            "text": "bit 4 Error, 5 RetryCounter0, 6 NotPresent, 7 Busy, 8 ParityError",
+            "source": "nd100-definitions specs/io-devices.json (no source given)",
+            "confidence": "unsourced"
+          }
+        ]
+      },
+      {
+        "what": "io-devices.json: Octobus +1 write",
+        "sides": [
+          {
+            "text": "not used (manual: \"1 - not used\")",
+            "source": "our register table, ND-05.017.01 p.230",
+            "confidence": "unknown"
+          },
+          {
+            "text": "+1 Input Write Data: write data to input controller",
+            "source": "nd100-definitions specs/io-devices.json (no source given)",
+            "confidence": "unsourced"
+          }
+        ]
+      },
+      {
+        "what": "io-devices.json: Octobus +4 read",
+        "sides": [
+          {
+            "text": "not used (manual: \"4 - Not used\")",
+            "source": "our register table, ND-05.017.01 p.230",
+            "confidence": "unknown"
+          },
+          {
+            "text": "+4 Output Read Data: read data from output controller",
+            "source": "nd100-definitions specs/io-devices.json (no source given)",
+            "confidence": "unsourced"
+          }
+        ]
+      },
+      {
+        "what": "io-devices.json: Octobus +5 write",
+        "sides": [
+          {
+            "text": "write transmit data: the 16-bit frame (bit 15 C, 14 B, 13-8 destination station, ...)",
+            "source": "our register table (ND-210523G 2.2.8, SINTRAN)",
+            "confidence": "proven"
+          },
+          {
+            "text": "+5 Output Write Command: CMMACLE (master clear) or CMACONT (continue ACCP)",
+            "source": "nd100-definitions specs/io-devices.json (no source given)",
+            "confidence": "unsourced"
+          }
+        ]
+      },
+      {
+        "what": "io-devices.json: Octobus control bit 4",
+        "sides": [
+          {
+            "text": "clear this controller (value 20)",
+            "source": "our control word bits (SINTRAN writes 20 = clear)",
+            "confidence": "inferred"
+          },
+          {
+            "text": "bit 4 MasterClear (CMMACLE): reset SAMSON",
+            "source": "nd100-definitions specs/io-devices.json (no source given)",
+            "confidence": "unsourced"
+          }
+        ]
       }
+    ],
+    "documents": [
+      "nd100-definitions specs/io-devices.json (owner's device list, read only, no source given for any fact): compared 2026-11-30, see docs/IO-DEVICES-COMPARE.md."
     ],
     "note": "Some research sections cover several cards; their rows are copied into each card's file. Read the row's own note to see which card it is for."
   }

@@ -2,8 +2,8 @@
   "format": "nd-netlist",
   "formatVersion": 1,
   "file": {
-    "revision": 2,
-    "modified": "2026-11-29T19:05:11Z"
+    "revision": 3,
+    "modified": "2026-11-30T00:56:21Z"
   },
   "sheet": {
     "id": "3094",
@@ -638,12 +638,45 @@
         "confidence": "unknown"
       }
     ],
+    "conflicts": [
+      {
+        "what": "io-devices.json: Ethernet II registers +0, +1, +2",
+        "sides": [
+          {
+            "text": "+0 and +2 read the status register, +1 and +3 write the control register",
+            "source": "our register table; ND-12.055.1 Ethernet II Controller, pages 44-45 (NDInsight Reference-Manuals/Devices)",
+            "confidence": "proven"
+          },
+          {
+            "text": "+0 data low, +1 data high, +2 address register (68000 local memory window), all read/write",
+            "source": "nd100-definitions specs/io-devices.json (no source given)",
+            "confidence": "unsourced"
+          }
+        ]
+      },
+      {
+        "what": "io-devices.json: Ethernet II control bits 1-3",
+        "sides": [
+          {
+            "text": "bit 1 not used, bit 2 ND interrupt, bit 3 start OPCOM (also 4 reset, 5 halt, 6 power low, 8 disable check bit)",
+            "source": "ND-12.055.1 Ethernet II Controller, pages 44-45 (NDInsight Reference-Manuals/Devices) (control register table)",
+            "confidence": "proven"
+          },
+          {
+            "text": "bit 1 Reset 68000 CPU, bit 2 Bank select, bit 3 Ready",
+            "source": "nd100-definitions specs/io-devices.json (no source given)",
+            "confidence": "unsourced"
+          }
+        ]
+      }
+    ],
     "documents": [
       "ND-12.055.1 EN Ethernet II Controller (Reference-Manuals\\Devices\\): sections 2.4.3, 2.4.6, 3.2 (Tables 2 and 3). On disk.",
       "ND-60.197.01 EN Ethernet Basic Software Programmer Guide (Reference-Manuals\\). On disk, not needed for registers.",
       "ND-830005.3 chapter 14 PIOC-ETHER (test program, no register detail).",
       "Drawing ND-324534-G1 (NDInsight\\Installation\\Communication\\Ethernet\\Schema\\ND-324534-G1-EN.pdf), analysis notes in ...\\Schema\\Analysis\\ (AI-written).",
-      "SINTRAN drives the Ethernet II with the PIOC driver: datafields ETRN1-3 (S4 10002-10034, PITIM;0;-2;140360;PDRIV;PDRIV)."
+      "SINTRAN drives the Ethernet II with the PIOC driver: datafields ETRN1-3 (S4 10002-10034, PITIM;0;-2;140360;PDRIV;PDRIV).",
+      "nd100-definitions specs/io-devices.json (owner's device list, read only, no source given for any fact): compared 2026-11-30, see docs/IO-DEVICES-COMPARE.md."
     ]
   }
 }

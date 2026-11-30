@@ -21,8 +21,13 @@ all not checked.
 2. **Start the window** (RetroSchematic). The window opens its link to the MCP server by
    itself. Keep exactly one window open; with two open, every tool needs `window=` (the process
    number shown by `window_list`).
-3. **The LLM needs the MCP server** `retroschematic-mcp` (README, "The MCP server"; the usual
-   name in `.mcp.json` is `retroschematic`). Check it with this prompt:
+3. **The LLM needs the MCP server** `retroschematic-mcp` (README, "The MCP server"). It is a TCP
+   server: start `retroschematic-mcp.exe` (in `src/RetroSchematic.Mcp/bin/Debug/net10.0` after the
+   build) and leave it running; it listens at `http://127.0.0.1:5720/mcp` (another port with
+   `--port N` or `mcp.port` in the settings file). Register it once with Claude Code:
+   `claude mcp add -s user --transport http retroschematic http://127.0.0.1:5720/mcp`.
+   Several LLM sessions may use it at once; they share one open sheet and one window link.
+   Check it with this prompt:
    `Call the retroschematic tool window_list.`
    It must answer with one line, `window=<number>: ...`.
 4. **Python, for training.** Training runs `python` from the PATH (or the program named in the

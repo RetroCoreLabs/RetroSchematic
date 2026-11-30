@@ -2,8 +2,8 @@
   "format": "nd-netlist",
   "formatVersion": 1,
   "file": {
-    "revision": 2,
-    "modified": "2026-11-29T19:05:18Z"
+    "revision": 3,
+    "modified": "2026-11-30T00:56:25Z"
   },
   "sheet": {
     "id": "3206",
@@ -336,6 +336,14 @@
         "source": "service manual; emulators. SINTRAN ITE11 has only three SCSI entries",
         "confidence": "proven",
         "status": "address PROVEN; ident EMULATOR-ONLY"
+      },
+      {
+        "range": "144400-144477",
+        "ident": "140441",
+        "levels": "11",
+        "source": "nd100-definitions specs/io-devices.json (no source given)",
+        "confidence": "unsourced",
+        "status": "ADDED 2026-11-30 from io-devices.json (SCSI2); our entry for this range is unknown"
       }
     ],
     "registers": [
@@ -1123,7 +1131,45 @@
             "confidence": "unknown"
           }
         ]
+      },
+      {
+        "what": "io-devices.json: SCSI status RSTAU (+4) bits 2, 4, 5",
+        "sides": [
+          {
+            "text": "bit 2 active / controller busy, bit 4 OR of errors, bit 5 reset on SCSI bus",
+            "source": "our status bits (SINTRAN IP-P2-SCSI-DRIV.NPL, RetroCore, nd100x)",
+            "confidence": "inferred"
+          },
+          {
+            "text": "bit 2 interrupt set for ND-100, bit 4 reset active, bit 5 halt",
+            "source": "nd100-definitions specs/io-devices.json (no source given)",
+            "confidence": "unsourced"
+          },
+          {
+            "text": "These names are word for word the Ethernet II status register (bit 0 interrupt enabled, 2 interrupt set for ND-100 on level 12, 4 reset active, 5 halt)",
+            "source": "ND-12.055.1 Ethernet II Controller, pages 44-45 (NDInsight Reference-Manuals/Devices) page 45",
+            "confidence": "proven"
+          }
+        ]
+      },
+      {
+        "what": "io-devices.json: SCSI control WCONT (+5) bits 1-8",
+        "sides": [
+          {
+            "text": "bit 0 enable interrupt, 2 activate, 3 test mode, 4 clear device, 5 ND-100 DMA enable, 6 write ND-100 memory, 8-9 must be zero, 10 reset SCSI bus",
+            "source": "our control bits (SINTRAN IP-P2-SCSI-DRIV.NPL)",
+            "confidence": "inferred"
+          },
+          {
+            "text": "bit 1 active, 2 test mode, 4 reset on SCSI bus, 5 data request from NCR5386, 6 interrupt from NCR5386, 7 DMA enable, 8 write ND memory",
+            "source": "nd100-definitions specs/io-devices.json (no source given)",
+            "confidence": "unsourced"
+          }
+        ]
       }
+    ],
+    "documents": [
+      "nd100-definitions specs/io-devices.json (owner's device list, read only, no source given for any fact): compared 2026-11-30, see docs/IO-DEVICES-COMPARE.md."
     ],
     "note": "Some research sections cover several cards; their rows are copied into each card's file. Read the row's own note to see which card it is for."
   }

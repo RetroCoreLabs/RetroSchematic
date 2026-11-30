@@ -2,8 +2,8 @@
   "format": "nd-netlist",
   "formatVersion": 1,
   "file": {
-    "revision": 3,
-    "modified": "2026-11-29T22:47:28Z"
+    "revision": 4,
+    "modified": "2026-11-30T00:56:09Z"
   },
   "sheet": {
     "id": "3202",
@@ -712,6 +712,140 @@
         "status": "On the card: PROVEN (catalogue text, Microprogrammer's Guide :940, :995). Address 10-13 and level 13: the ND-100 clock address SINTRAN uses; ident: no ND-120 manual here gives it"
       }
     ],
+    "registers": [
+      {
+        "offset": "0",
+        "iox": "300",
+        "access": "read",
+        "name": "read input data",
+        "meaning": "read input data character",
+        "source": "nd100-definitions specs/io-devices.json (no source given)",
+        "confidence": "unsourced",
+        "status": "ADDED 2026-11-30 from io-devices.json",
+        "note": "Console terminal 1 (2661 UART) - from io-devices.json"
+      },
+      {
+        "offset": "1",
+        "iox": "301",
+        "access": "write",
+        "name": "no operation",
+        "meaning": "no operation",
+        "source": "nd100-definitions specs/io-devices.json (no source given)",
+        "confidence": "unsourced",
+        "status": "ADDED 2026-11-30 from io-devices.json",
+        "note": "Console terminal 1 (2661 UART) - from io-devices.json"
+      },
+      {
+        "offset": "2",
+        "iox": "302",
+        "access": "read",
+        "name": "input status",
+        "meaning": "bits 0 IE, 2 device activated, 3 ready, 4 error (OR of 5-7), 5 framing, 6 parity, 7 overrun, 11 carrier missing",
+        "source": "nd100-definitions specs/io-devices.json (no source given)",
+        "confidence": "unsourced",
+        "status": "ADDED 2026-11-30 from io-devices.json",
+        "note": "Console terminal 1 (2661 UART) - from io-devices.json"
+      },
+      {
+        "offset": "3",
+        "iox": "303",
+        "access": "write",
+        "name": "input control",
+        "meaning": "bits 0 IE, 2 activate, 3 test, 4 device clear, 11-12 length (0=8, 1=7, 2=6, 3=5), 13 stop bits (0=2, 1=1), 14 parity",
+        "source": "nd100-definitions specs/io-devices.json (no source given)",
+        "confidence": "unsourced",
+        "status": "ADDED 2026-11-30 from io-devices.json",
+        "note": "Console terminal 1 (2661 UART) - from io-devices.json"
+      },
+      {
+        "offset": "4",
+        "iox": "304",
+        "access": "read",
+        "name": "returns 0",
+        "meaning": "returns 0 in A, no other effect",
+        "source": "nd100-definitions specs/io-devices.json (no source given)",
+        "confidence": "unsourced",
+        "status": "ADDED 2026-11-30 from io-devices.json",
+        "note": "Console terminal 1 (2661 UART) - from io-devices.json"
+      },
+      {
+        "offset": "5",
+        "iox": "305",
+        "access": "write",
+        "name": "write output data",
+        "meaning": "character to send",
+        "source": "nd100-definitions specs/io-devices.json (no source given)",
+        "confidence": "unsourced",
+        "status": "ADDED 2026-11-30 from io-devices.json",
+        "note": "Console terminal 1 (2661 UART) - from io-devices.json"
+      },
+      {
+        "offset": "6",
+        "iox": "306",
+        "access": "read",
+        "name": "output status",
+        "meaning": "bits 0 IE, 3 ready",
+        "source": "nd100-definitions specs/io-devices.json (no source given)",
+        "confidence": "unsourced",
+        "status": "ADDED 2026-11-30 from io-devices.json",
+        "note": "Console terminal 1 (2661 UART) - from io-devices.json"
+      },
+      {
+        "offset": "7",
+        "iox": "307",
+        "access": "write",
+        "name": "output control",
+        "meaning": "bit 0 enable interrupt on ready",
+        "source": "nd100-definitions specs/io-devices.json (no source given)",
+        "confidence": "unsourced",
+        "status": "ADDED 2026-11-30 from io-devices.json",
+        "note": "Console terminal 1 (2661 UART) - from io-devices.json"
+      },
+      {
+        "offset": "0",
+        "iox": "10",
+        "access": "read",
+        "name": "read data",
+        "meaning": "returns 0",
+        "source": "nd100-definitions specs/io-devices.json (no source given)",
+        "confidence": "unsourced",
+        "status": "ADDED 2026-11-30 from io-devices.json",
+        "note": "Real-time clock - from io-devices.json"
+      },
+      {
+        "offset": "1",
+        "iox": "11",
+        "access": "write",
+        "name": "clear counter",
+        "meaning": "next pulse exactly 20 ms later; done again and again, the clock never counts",
+        "source": "nd100-definitions specs/io-devices.json (no source given)",
+        "confidence": "unsourced",
+        "status": "ADDED 2026-11-30 from io-devices.json",
+        "note": "Real-time clock - from io-devices.json"
+      },
+      {
+        "offset": "2",
+        "iox": "12",
+        "access": "read",
+        "name": "status",
+        "meaning": "bits 0 IE, 2 external hold, 3 ready",
+        "source": "nd100-definitions specs/io-devices.json (no source given)",
+        "confidence": "unsourced",
+        "status": "ADDED 2026-11-30 from io-devices.json",
+        "note": "Real-time clock - from io-devices.json"
+      },
+      {
+        "offset": "3",
+        "iox": "13",
+        "access": "write",
+        "name": "control",
+        "meaning": "bits 0 IE, 1 RETSG (see the conflict in the 3002 file), 10-11 frequency, 12 external hold enable, 13 clear ready, 14 clear external hold, 15 restart",
+        "source": "nd100-definitions specs/io-devices.json (no source given)",
+        "confidence": "unsourced",
+        "status": "ADDED 2026-11-30 from io-devices.json",
+        "note": "Real-time clock - from io-devices.json"
+      }
+    ],
     "facts": [
       {
         "text": "Panel processor: internal registers PANS (TRA PANS, read) and PANC (TRR PANC, write); no IOX address; LDPANC loads the panel processor FIFO.",
@@ -802,7 +936,15 @@
         "text": "IOX the CPU issues, not an address of the CPU card: IOX 0, 2, 5 - none - RetroCore REDIRECTS IOX 0 -> 300, 2 -> 302, 5 -> 305 (console terminal) for \"some TPA programs\". EMULATOR-ONLY. Side effect: on the ND-10 model IOX 5 can never reach NDBusMemoryParity (IOX 4-7) and IOX 2 can never reach the rack controller (1-3)",
         "source": "RetroCore: Instructions.SystemControlInstructions.cs:642-662, marked \"HACK\"; nd100x: not present (searched cpu_instr.c for the remap)",
         "confidence": "emulator-only"
+      },
+      {
+        "text": "io-devices.json gives the console (300-307) ident 1, levels 10/12, and RTC1 (10-13) ident 1, level 13. It does not say which CPU; our file has the setting, the idents and the RTC level unknown for the ND-120.",
+        "source": "nd100-definitions specs/io-devices.json (no source given)",
+        "confidence": "unsourced"
       }
+    ],
+    "documents": [
+      "nd100-definitions specs/io-devices.json (owner's device list, read only, no source given for any fact): compared 2026-11-30, see docs/IO-DEVICES-COMPARE.md."
     ]
   }
 }

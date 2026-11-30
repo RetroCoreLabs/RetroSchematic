@@ -2,8 +2,8 @@
   "format": "nd-netlist",
   "formatVersion": 1,
   "file": {
-    "revision": 2,
-    "modified": "2026-11-29T19:05:46Z"
+    "revision": 3,
+    "modified": "2026-11-30T00:56:17Z"
   },
   "sheet": {
     "id": "3022",
@@ -480,6 +480,51 @@
         "confidence": "proven",
         "status": "PROVEN (bits 0, 1). Linking the stop bit to STATUS bit 9 matches SINTRAN (XACT500 tests 5CLOST after a stop, MP-P2-N500.NPL:3065) but no manual sentence ties them - MATCHES-SINTRAN. CONFLICT: RetroCore enum calls bit 0 \"Reserved / Unknown\" (NDBusND500IF.cs:704) although its own header (line 81) and the manual say reverse tag bus",
         "note": "Register table (thumbwheel 0, absolute = 60 + offset)"
+      },
+      {
+        "offset": "4",
+        "access": "read",
+        "name": "read control",
+        "meaning": "read back CONTROL; only in the test modes",
+        "source": "nd100-definitions specs/io-devices.json (no source given)",
+        "confidence": "unsourced",
+        "status": "ADDED 2026-11-30 from io-devices.json"
+      },
+      {
+        "offset": "5",
+        "access": "write",
+        "name": "load control",
+        "meaning": "bits as in the CONTROL bit table",
+        "source": "nd100-definitions specs/io-devices.json (no source given)",
+        "confidence": "unsourced",
+        "status": "ADDED 2026-11-30 from io-devices.json"
+      },
+      {
+        "offset": "7",
+        "access": "write",
+        "name": "terminate / load data (test)",
+        "meaning": "normal: terminate; test: load DATA",
+        "source": "nd100-definitions specs/io-devices.json (no source given)",
+        "confidence": "unsourced",
+        "status": "ADDED 2026-11-30 from io-devices.json"
+      },
+      {
+        "offset": "10",
+        "access": "read",
+        "name": "read TAG-IN / read upper limit (test)",
+        "meaning": "normal: TAG-IN; test: upper limit",
+        "source": "nd100-definitions specs/io-devices.json (no source given)",
+        "confidence": "unsourced",
+        "status": "ADDED 2026-11-30 from io-devices.json"
+      },
+      {
+        "offset": "12",
+        "access": "read",
+        "name": "read lower limit (test only)",
+        "meaning": "lower limit register, test mode only",
+        "source": "nd100-definitions specs/io-devices.json (no source given)",
+        "confidence": "unsourced",
+        "status": "ADDED 2026-11-30 from io-devices.json"
       }
     ],
     "bits": [
@@ -581,6 +626,123 @@
         "source": "sources: 3.1 says \"not used\", 3.2 says STATUS bit 15 = \"CONTROL register bit 15\"",
         "confidence": "proven",
         "status": "PROVEN (both sentences are in the manual)"
+      },
+      {
+        "register": "STATUS register (RSTA5, offset 2)",
+        "bit": "0",
+        "name": "interrupt enabled",
+        "access": "read",
+        "source": "ND-30.013.02 Test Micro Program Descriptions for ND-500, 3.2 The STATUS register on 3022 (NDInsight Reference-Manuals/500); io-devices.json gives the same",
+        "confidence": "proven",
+        "status": "ADDED 2026-11-30 from io-devices.json"
+      },
+      {
+        "register": "STATUS register (RSTA5, offset 2)",
+        "bit": "1",
+        "name": "not used",
+        "access": "read",
+        "source": "ND-30.013.02 Test Micro Program Descriptions for ND-500, 3.2 The STATUS register on 3022 (NDInsight Reference-Manuals/500); io-devices.json gives the same",
+        "confidence": "proven",
+        "status": "ADDED 2026-11-30 from io-devices.json"
+      },
+      {
+        "register": "STATUS register (RSTA5, offset 2)",
+        "bit": "2",
+        "name": "ND-500 busy",
+        "access": "read",
+        "source": "ND-30.013.02 Test Micro Program Descriptions for ND-500, 3.2 The STATUS register on 3022 (NDInsight Reference-Manuals/500); io-devices.json gives the same",
+        "confidence": "proven",
+        "status": "ADDED 2026-11-30 from io-devices.json"
+      },
+      {
+        "register": "STATUS register (RSTA5, offset 2)",
+        "bit": "3",
+        "name": "ND-500 finished",
+        "access": "read",
+        "source": "ND-30.013.02 Test Micro Program Descriptions for ND-500, 3.2 The STATUS register on 3022 (NDInsight Reference-Manuals/500); io-devices.json gives the same",
+        "confidence": "proven",
+        "status": "ADDED 2026-11-30 from io-devices.json"
+      },
+      {
+        "register": "STATUS register (RSTA5, offset 2)",
+        "bit": "4",
+        "name": "error",
+        "access": "read",
+        "source": "ND-30.013.02 Test Micro Program Descriptions for ND-500, 3.2 The STATUS register on 3022 (NDInsight Reference-Manuals/500); io-devices.json gives the same",
+        "confidence": "proven",
+        "status": "ADDED 2026-11-30 from io-devices.json"
+      },
+      {
+        "register": "STATUS register (RSTA5, offset 2)",
+        "bit": "5",
+        "name": "interface locked",
+        "access": "read",
+        "source": "ND-30.013.02 Test Micro Program Descriptions for ND-500, 3.2 The STATUS register on 3022 (NDInsight Reference-Manuals/500); io-devices.json gives the same",
+        "confidence": "proven",
+        "status": "ADDED 2026-11-30 from io-devices.json"
+      },
+      {
+        "register": "STATUS register (RSTA5, offset 2)",
+        "bit": "6",
+        "name": "DMA error",
+        "access": "read",
+        "source": "ND-30.013.02 Test Micro Program Descriptions for ND-500, 3.2 The STATUS register on 3022 (NDInsight Reference-Manuals/500); io-devices.json gives the same",
+        "confidence": "proven",
+        "status": "ADDED 2026-11-30 from io-devices.json"
+      },
+      {
+        "register": "STATUS register (RSTA5, offset 2)",
+        "bit": "7",
+        "name": "ND-500 power fault (set by micro program; the stop bit is set)",
+        "access": "read",
+        "source": "ND-30.013.02 Test Micro Program Descriptions for ND-500, 3.2 The STATUS register on 3022 (NDInsight Reference-Manuals/500); io-devices.json gives the same",
+        "confidence": "proven",
+        "status": "ADDED 2026-11-30 from io-devices.json"
+      },
+      {
+        "register": "STATUS register (RSTA5, offset 2)",
+        "bit": "8",
+        "name": "ND-500 power is/has been off",
+        "access": "read",
+        "source": "ND-30.013.02 Test Micro Program Descriptions for ND-500, 3.2 The STATUS register on 3022 (NDInsight Reference-Manuals/500); io-devices.json gives the same",
+        "confidence": "proven",
+        "status": "ADDED 2026-11-30 from io-devices.json"
+      },
+      {
+        "register": "STATUS register (RSTA5, offset 2)",
+        "bit": "9",
+        "name": "ND-500 micro clock has stopped",
+        "access": "read",
+        "source": "ND-30.013.02 Test Micro Program Descriptions for ND-500, 3.2 The STATUS register on 3022 (NDInsight Reference-Manuals/500); io-devices.json gives the same",
+        "confidence": "proven",
+        "status": "ADDED 2026-11-30 from io-devices.json"
+      },
+      {
+        "register": "STATUS register (RSTA5, offset 2)",
+        "bit": "10-14",
+        "name": "ND-500 stop reason",
+        "access": "read",
+        "source": "ND-30.013.02 Test Micro Program Descriptions for ND-500, 3.2 The STATUS register on 3022 (NDInsight Reference-Manuals/500); io-devices.json gives the same",
+        "confidence": "proven",
+        "status": "ADDED 2026-11-30 from io-devices.json"
+      },
+      {
+        "register": "STATUS register (RSTA5, offset 2)",
+        "bit": "15",
+        "name": "CONTROL register bit 15",
+        "access": "read",
+        "source": "ND-30.013.02 Test Micro Program Descriptions for ND-500, 3.2 The STATUS register on 3022 (NDInsight Reference-Manuals/500); io-devices.json gives the same",
+        "confidence": "proven",
+        "status": "ADDED 2026-11-30 from io-devices.json"
+      },
+      {
+        "register": "CONTROL register (LCON5 / RCON5)",
+        "bit": "4",
+        "name": "ND-500 programmed clear",
+        "access": "write",
+        "source": "nd100-definitions specs/io-devices.json (no source given)",
+        "confidence": "unsourced",
+        "status": "ADDED 2026-11-30 from io-devices.json"
       }
     ],
     "facts": [
@@ -855,7 +1017,70 @@
             "confidence": "unknown"
           }
         ]
+      },
+      {
+        "what": "io-devices.json: ND-500 IOX 74 (offset 14 octal)",
+        "sides": [
+          {
+            "text": "SLOC: set locked",
+            "source": "ND-30.013.02 3.14 IOX instructions (locked, not in test mode); our register table",
+            "confidence": "proven"
+          },
+          {
+            "text": "offset 12 (decimal) = Read Locked (test only): read interface locked status",
+            "source": "nd100-definitions specs/io-devices.json (no source given)",
+            "confidence": "unsourced"
+          }
+        ]
+      },
+      {
+        "what": "io-devices.json: ND-500 IOX 75 (offset 15 octal)",
+        "sides": [
+          {
+            "text": "CLKD: clock DATA",
+            "source": "ND-30.013.02 3.14 IOX instructions (locked, not in test mode); our register table",
+            "confidence": "proven"
+          },
+          {
+            "text": "offset 13 (decimal) = Write Data: write data to ND-500",
+            "source": "nd100-definitions specs/io-devices.json (no source given)",
+            "confidence": "unsourced"
+          }
+        ]
+      },
+      {
+        "what": "io-devices.json: ND-500 IOX 76 (offset 16 octal)",
+        "sides": [
+          {
+            "text": "UNLC: release locked (unlock)",
+            "source": "ND-30.013.02 3.14 IOX instructions (locked, not in test mode); our register table",
+            "confidence": "proven"
+          },
+          {
+            "text": "offset 14 (decimal) = Read Locked: read interface locked status",
+            "source": "nd100-definitions specs/io-devices.json (no source given)",
+            "confidence": "unsourced"
+          }
+        ]
+      },
+      {
+        "what": "io-devices.json: ND-500 IOX 66 direction",
+        "sides": [
+          {
+            "text": "MCLR5 is a read (IOX 66 read = ND-500 master clear); a write doing it is only in RetroCore",
+            "source": "our register table (offset 6)",
+            "confidence": "proven"
+          },
+          {
+            "text": "offset 6 = Write/Read: normal master clear, test read data",
+            "source": "nd100-definitions specs/io-devices.json (no source given)",
+            "confidence": "unsourced"
+          }
+        ]
       }
+    ],
+    "documents": [
+      "nd100-definitions specs/io-devices.json (owner's device list, read only, no source given for any fact): compared 2026-11-30, see docs/IO-DEVICES-COMPARE.md."
     ]
   }
 }

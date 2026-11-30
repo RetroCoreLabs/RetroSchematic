@@ -368,8 +368,9 @@ All of this is done by `RetroSchematic.Render/SheetEditor.cs` (the changes) and 
 
 ## MCP server
 
-`RetroSchematic.Mcp` (`retroschematic-mcp.exe`) offers the same changes to an MCP client over
-standard input and output: `new_sheet` (with the machine bus: nord-10, nd-100 or unknown), `open_sheet` (read-only unless `edit` is true),
+`RetroSchematic.Mcp` (`retroschematic-mcp.exe`) offers the same changes to MCP clients over a TCP port (`http://127.0.0.1:5720/mcp`, 127.0.0.1 only;
+`--port` or `mcp.port` in the settings file picks another; see the main README, section 6). All
+clients share one server state: one open sheet, the same window link. Tools: `new_sheet` (with the machine bus: nord-10, nd-100 or unknown), `open_sheet` (read-only unless `edit` is true),
 `set_edit_mode`, `list_parts`, `list_nets`, `place_part`, `move_part`, `connect_pins`,
 `disconnect_pin`, `delete`, `create_bus`, `set_bus_path`, `add_bus_member`, `remove_bus_member`, `delete_bus`, `list_buses`, `make_block`, `dissolve_block`, `enter_block`, `leave_block`,
 `list_blocks`, `list_instances`, `set_port_position`, `place_port`, `set_label_place`, `get_signal_info`, `set_signal_description`, `undo`, `redo`, `save_sheet`, and for assisted reading `analyse_page`,

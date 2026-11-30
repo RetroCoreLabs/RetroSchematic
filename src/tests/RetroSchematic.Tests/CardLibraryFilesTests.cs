@@ -24,6 +24,8 @@ namespace RetroSchematic.Tests
         private static readonly string Sheets = Path.Combine(TestContext.CurrentContext.TestDirectory, "sheets");
         private static readonly string Catalog = Path.Combine(TestContext.CurrentContext.TestDirectory, "catalog");
 
+        private const string IoDevicesSource = "nd100-definitions specs/io-devices.json (no source given)";
+
         [Test]
         public void EveryCardFile_ReadsAndPassesTheCheck()
         {
@@ -153,6 +155,64 @@ namespace RetroSchematic.Tests
             Assert.That(once, Does.Contain("\"read-write\""));
             string twice = NetlistReader.Write(NetlistReader.Parse(once));
             Assert.That(twice, Is.EqualTo(once));
+        }
+
+        [Test]
+        public void Unsourced_IsTrustedBelowManualsSintranAndEmulators_AndAboveUnknown()
+        {
+            int unsourced = IoTrust.Rank(IoConfidence.Unsourced);
+            Assert.That(unsourced, Is.LessThan(IoTrust.Rank(IoConfidence.Proven)), "ND manuals and drawings");
+            Assert.That(unsourced, Is.LessThan(IoTrust.Rank(IoConfidence.Inferred)), "SINTRAN source");
+            Assert.That(unsourced, Is.LessThan(IoTrust.Rank(IoConfidence.EmulatorOnly)), "emulator code");
+            Assert.That(unsourced, Is.GreaterThan(IoTrust.Rank(IoConfidence.Unknown)), "a value is more than no value");
+            Assert.That(IoTrust.Rank(IoConfidence.Proven), Is.GreaterThan(IoTrust.Rank(IoConfidence.Inferred)));
+            Assert.That(IoTrust.Rank(IoConfidence.Inferred), Is.GreaterThan(IoTrust.Rank(IoConfidence.EmulatorOnly)));
+        }
+
+        [Test]
+        public void Unsourced_IsWrittenAndReadBack()
+        {
+            Netlist n = SheetEditor.NewSheet("T", "t", MachineBus.Nd100);
+            n.Io = new IoSection { Facts = new() { new IoFact { Text = "f", Source = "nd100-definitions specs/io-devices.json (no source given)", Confidence = IoConfidence.Unsourced } } };
+            string once = NetlistReader.Write(n);
+            Assert.That(once, Does.Contain("\"unsourced\""));
+            Assert.That(NetlistReader.Parse(once).Io!.Facts![0].Confidence, Is.EqualTo(IoConfidence.Unsourced));
+        }
+
+        [Test]
+        public void IoDevicesJsonFacts_AreAllMarkedUnsourced()
+        {
+            // Every entry taken from the owner's io-devices.json (docs/IO-DEVICES-COMPARE.md) carries
+            // that source; only those upgraded from a named ND manual may be marked higher.
+            string[] files = Directory.GetFiles(Path.Combine(Sheets, "nd-100"), "*.rsc");
+            int seen = 0;
+            for (int i = 0; i < files.Length; i++)
+            {
+                IoSection? io = NetlistReader.Parse(File.ReadAllText(files[i])).Io;
+                if (io == null)
+                {
+                    continue;
+                }
+                List<IoRegister> regs = io.Registers ?? new List<IoRegister>();
+                List<IoBit> bits = io.Bits ?? new List<IoBit>();
+                for (int k = 0; k < regs.Count; k++)
+                {
+                    if (regs[k].Source == IoDevicesSource)
+                    {
+                        seen++;
+                        Assert.That(regs[k].Confidence, Is.EqualTo(IoConfidence.Unsourced), files[i]);
+                    }
+                }
+                for (int k = 0; k < bits.Count; k++)
+                {
+                    if (bits[k].Source == IoDevicesSource)
+                    {
+                        seen++;
+                        Assert.That(bits[k].Confidence, Is.EqualTo(IoConfidence.Unsourced), files[i]);
+                    }
+                }
+            }
+            Assert.That(seen, Is.GreaterThan(0), "the comparison added entries");
         }
 
         [Test]

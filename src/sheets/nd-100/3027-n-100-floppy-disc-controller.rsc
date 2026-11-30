@@ -2,8 +2,8 @@
   "format": "nd-netlist",
   "formatVersion": 1,
   "file": {
-    "revision": 2,
-    "modified": "2026-11-29T19:05:09Z"
+    "revision": 3,
+    "modified": "2026-11-30T00:56:15Z"
   },
   "sheet": {
     "id": "3027",
@@ -292,12 +292,102 @@
         "status": "PROVEN"
       }
     ],
+    "registers": [
+      {
+        "offset": "0",
+        "iox": "1560",
+        "access": "read",
+        "name": "read data register",
+        "meaning": "read data from floppy controller",
+        "source": "nd100-definitions specs/io-devices.json (no source given)",
+        "confidence": "unsourced",
+        "status": "ADDED 2026-11-30 from io-devices.json"
+      },
+      {
+        "offset": "1",
+        "iox": "1561",
+        "access": "unknown",
+        "name": "not used",
+        "meaning": "not used",
+        "source": "nd100-definitions specs/io-devices.json (no source given)",
+        "confidence": "unsourced",
+        "status": "ADDED 2026-11-30 from io-devices.json"
+      },
+      {
+        "offset": "2",
+        "iox": "1562",
+        "access": "read",
+        "name": "read status register 1",
+        "meaning": "bits 1 IE, 2 active, 3 ready, 4 error OR, 5 deleted record / EOF, 6 internal retry, 7 hard error, 8-14 error code, 15 dual density",
+        "source": "nd100-definitions specs/io-devices.json (no source given)",
+        "confidence": "unsourced",
+        "status": "ADDED 2026-11-30 from io-devices.json"
+      },
+      {
+        "offset": "3",
+        "iox": "1563",
+        "access": "write",
+        "name": "load control word",
+        "meaning": "bits 1 IE, 2 autoload, 3 test, 4 device clear, 5 enable streamer, 8 execute command, 9-13 test data",
+        "source": "nd100-definitions specs/io-devices.json (no source given)",
+        "confidence": "unsourced",
+        "status": "ADDED 2026-11-30 from io-devices.json"
+      },
+      {
+        "offset": "4",
+        "iox": "1564",
+        "access": "read",
+        "name": "read status register 2",
+        "meaning": "bits 0-1 bytes per sector, 2 double sided, 3 double density",
+        "source": "nd100-definitions specs/io-devices.json (no source given)",
+        "confidence": "unsourced",
+        "status": "ADDED 2026-11-30 from io-devices.json"
+      },
+      {
+        "offset": "5",
+        "iox": "1565",
+        "access": "write",
+        "name": "load pointer high",
+        "meaning": "command block pointer bits 16-23",
+        "source": "nd100-definitions specs/io-devices.json (no source given)",
+        "confidence": "unsourced",
+        "status": "ADDED 2026-11-30 from io-devices.json"
+      },
+      {
+        "offset": "6",
+        "iox": "1566",
+        "access": "unknown",
+        "name": "not used",
+        "meaning": "not used",
+        "source": "nd100-definitions specs/io-devices.json (no source given)",
+        "confidence": "unsourced",
+        "status": "ADDED 2026-11-30 from io-devices.json"
+      },
+      {
+        "offset": "7",
+        "iox": "1567",
+        "access": "write",
+        "name": "load pointer low / load data",
+        "meaning": "command block pointer bits 0-15",
+        "source": "nd100-definitions specs/io-devices.json (no source given)",
+        "confidence": "unsourced",
+        "status": "ADDED 2026-11-30 from io-devices.json"
+      }
+    ],
     "facts": [
       {
         "text": "Card number: 3027; ND part number(s): 322627; pcb.json title: N-100 Floppy Disc Controller; ndSystem: 100; Photos present/total: 2/6; sourceUrl: http://norsk-data.com/hardware/nd-100/nd-322627.html",
         "source": "the row itself names its sources",
         "confidence": "unknown"
+      },
+      {
+        "text": "io-devices.json has one floppy DMA type at 1560-1567 and 1570-1577 and names no card; its registers are those of the command-block controller (3106/3112). Whether 3027 uses the same registers is not known: these entries are tied to 3027 only by its IOX range.",
+        "source": "nd100-definitions specs/io-devices.json (no source given)",
+        "confidence": "unsourced"
       }
+    ],
+    "documents": [
+      "nd100-definitions specs/io-devices.json (owner's device list, read only, no source given for any fact): compared 2026-11-30, see docs/IO-DEVICES-COMPARE.md."
     ],
     "note": "Some research sections cover several cards; their rows are copied into each card's file. Read the row's own note to see which card it is for."
   }

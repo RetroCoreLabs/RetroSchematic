@@ -35,6 +35,13 @@ namespace RetroSchematic.Model
         /// Only emulator code (RetroCore, nd100x) or a note written for an emulator says it.
         /// </summary>
         EmulatorOnly,
+
+        /// <summary>
+        /// A value written down with no source at all, such as the owner's own device list
+        /// (nd100-definitions specs/io-devices.json). Trusted below ND manuals, SINTRAN and
+        /// emulator code (added 2026-11-30; see <see cref="IoTrust"/>).
+        /// </summary>
+        Unsourced,
     }
 
     /// <summary>

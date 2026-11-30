@@ -51,8 +51,9 @@ namespace RetroSchematic.Tests
             Assert.That(d.PackDpi, Is.EqualTo(300));
             Assert.That(d.EditMoveThreshold, Is.EqualTo(3));
             Assert.That(d.EditWireReach, Is.EqualTo(3));
+            Assert.That(d.McpPort, Is.EqualTo(5720));
             Assert.That(d.Changed(), Is.Empty);
-            Assert.That(ToolSettings.All.Count, Is.EqualTo(12));
+            Assert.That(ToolSettings.All.Count, Is.EqualTo(13));
         }
 
         [Test]

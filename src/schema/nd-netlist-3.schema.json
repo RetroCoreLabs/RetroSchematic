@@ -965,7 +965,8 @@
                   "proven",
                   "inferred",
                   "unknown",
-                  "emulator-only"
+                  "emulator-only",
+                  "unsourced"
                 ]
               },
               "note": {
@@ -1070,7 +1071,8 @@
                   "proven",
                   "inferred",
                   "unknown",
-                  "emulator-only"
+                  "emulator-only",
+                  "unsourced"
                 ]
               }
             }
@@ -1100,7 +1102,8 @@
                   "proven",
                   "inferred",
                   "unknown",
-                  "emulator-only"
+                  "emulator-only",
+                  "unsourced"
                 ]
               }
             }
@@ -1139,7 +1142,8 @@
                   "proven",
                   "inferred",
                   "unknown",
-                  "emulator-only"
+                  "emulator-only",
+                  "unsourced"
                 ]
               },
               "status": {
@@ -1184,7 +1188,8 @@
                   "proven",
                   "inferred",
                   "unknown",
-                  "emulator-only"
+                  "emulator-only",
+                  "unsourced"
                 ]
               },
               "status": {
@@ -1233,7 +1238,8 @@
                   "proven",
                   "inferred",
                   "unknown",
-                  "emulator-only"
+                  "emulator-only",
+                  "unsourced"
                 ]
               },
               "status": {
@@ -1283,7 +1289,8 @@
                   "proven",
                   "inferred",
                   "unknown",
-                  "emulator-only"
+                  "emulator-only",
+                  "unsourced"
                 ]
               },
               "status": {
@@ -1310,7 +1317,8 @@
                 "proven",
                 "inferred",
                 "unknown",
-                "emulator-only"
+                "emulator-only",
+                "unsourced"
               ]
             },
             "status": {
@@ -1338,7 +1346,8 @@
                   "proven",
                   "inferred",
                   "unknown",
-                  "emulator-only"
+                  "emulator-only",
+                  "unsourced"
                 ]
               },
               "status": {
@@ -1381,7 +1390,8 @@
                         "proven",
                         "inferred",
                         "unknown",
-                        "emulator-only"
+                        "emulator-only",
+                        "unsourced"
                       ]
                     },
                     "status": {
@@ -1424,7 +1434,7 @@
           "type": "string"
         }
       },
-      "description": "The card's I/O description: IOX addresses, registers, bits, levels, ident, DMA; every fact with its source and proven/inferred/unknown/emulator-only; conflicts kept as conflicts."
+      "description": "The card's I/O description: IOX addresses, registers, bits, levels, ident, DMA; every fact with its source and proven/inferred/unknown/emulator-only/unsourced; conflicts kept as conflicts."
     },
     "reviewBoxes": {
       "type": "array",

@@ -2,8 +2,8 @@
   "format": "nd-netlist",
   "formatVersion": 1,
   "file": {
-    "revision": 2,
-    "modified": "2026-11-29T19:05:03Z"
+    "revision": 3,
+    "modified": "2026-11-30T00:56:07Z"
   },
   "sheet": {
     "id": "3002",
@@ -997,6 +997,44 @@
         "source": "mask: 100000; RetroCore: resets wall-clock pacing counters (diagnostic); nd100x: reloads the countdown; SINTRAN: written at restart (162001, PH-P2-RESTART.NPL:600); manual: none for ND-100",
         "confidence": "unknown",
         "status": "CONFLICT between emulators; no manual"
+      },
+      {
+        "register": "Real-time clock - control (13) bits",
+        "bit": "10-11",
+        "name": "frequency select",
+        "meaning": "0 = stop, 1 = 100 us, 2 = 10 us, 3 = 1 us (our file knows only bit 10, mask 2000, from SINTRAN FREQU)",
+        "access": "write",
+        "source": "nd100-definitions specs/io-devices.json (no source given)",
+        "confidence": "unsourced",
+        "status": "ADDED 2026-11-30 from io-devices.json"
+      },
+      {
+        "register": "Real-time clock - control (13) bits",
+        "bit": "12",
+        "name": "external hold enable",
+        "meaning": "1 = enable, 0 = disable",
+        "access": "write",
+        "source": "nd100-definitions specs/io-devices.json (no source given)",
+        "confidence": "unsourced",
+        "status": "ADDED 2026-11-30 from io-devices.json"
+      },
+      {
+        "register": "Real-time clock - control (13) bits",
+        "bit": "14",
+        "name": "clear external hold signal",
+        "access": "write",
+        "source": "nd100-definitions specs/io-devices.json (no source given)",
+        "confidence": "unsourced",
+        "status": "ADDED 2026-11-30 from io-devices.json"
+      },
+      {
+        "register": "Real-time clock - control (13) bits",
+        "bit": "15",
+        "name": "restart clock (preset to N-1)",
+        "access": "write",
+        "source": "nd100-definitions specs/io-devices.json (no source given)",
+        "confidence": "unsourced",
+        "status": "ADDED 2026-11-30 from io-devices.json"
       }
     ],
     "facts": [
@@ -1084,6 +1122,11 @@
         "text": "Not on this card: Real-time clock at 20-23 (RTC3), ident 6, level 13. PROVEN (address/ident)",
         "source": "IOS App. A; RC thumbwheel 2; NX thumbwheel 2",
         "confidence": "proven"
+      },
+      {
+        "text": "io-devices.json also lists Real Time Clock 2 at 14-17 (ident 2, level 13) and Real Time Clock 3 at 20-23 (ident 6, level 13); the device table in ND-06.015.02 ND-100 Functional Description (Appendix) gives the same. Neither says which card holds them; no card file has them.",
+        "source": "nd100-definitions specs/io-devices.json (no source given)",
+        "confidence": "unsourced"
       }
     ],
     "conflicts": [
@@ -1246,6 +1289,86 @@
             "confidence": "emulator-only"
           }
         ]
+      },
+      {
+        "what": "io-devices.json: RTC IOX 12 (status) bit 2",
+        "sides": [
+          {
+            "text": "Bits 1-2 and 4-15 are always zero",
+            "source": "ND-06.015.02 ND-100 Functional Description 6.9.2 (IOX 12)",
+            "confidence": "proven"
+          },
+          {
+            "text": "bit 2 = External Hold Pulse received",
+            "source": "nd100-definitions specs/io-devices.json (no source given)",
+            "confidence": "unsourced"
+          }
+        ]
+      },
+      {
+        "what": "io-devices.json: RTC IOX 13 (control) bit 1",
+        "sides": [
+          {
+            "text": "The manual lists only bit 0 (enable interrupt) and bit 13 (clear ready) for IOX 13; our file has no bit 1",
+            "source": "ND-06.015.02 ND-100 Functional Description 6.9.2 (IOX 13)",
+            "confidence": "proven"
+          },
+          {
+            "text": "bit 1 = Return address on opcom segment (RETSG)",
+            "source": "nd100-definitions specs/io-devices.json (no source given)",
+            "confidence": "unsourced"
+          },
+          {
+            "text": "RETSG is a SINTRAN symbol whose value is 114346 (an address), not a bit name",
+            "source": "NDInsight SINTRAN/NPL-SOURCE/SYMBOLS/J/SYMBOL-1-LIST.SYMB.TXT:3565 and SYMBOL-2-LIST.SYMB.TXT:81",
+            "confidence": "proven"
+          }
+        ]
+      },
+      {
+        "what": "io-devices.json: console IOX 302 (input status) bit 2",
+        "sides": [
+          {
+            "text": "Bits 1-2 and 8-15 are always zero (CPU console)",
+            "source": "ND-06.015.02 ND-100 Functional Description 6.9.1 (IOX 302)",
+            "confidence": "proven"
+          },
+          {
+            "text": "bit 2 = Device Activated",
+            "source": "nd100-definitions specs/io-devices.json (no source given)",
+            "confidence": "unsourced"
+          }
+        ]
+      },
+      {
+        "what": "io-devices.json: console IOX 303 (input control) bits 2 and 4",
+        "sides": [
+          {
+            "text": "The manual lists only bits 0, 11-12, 13 and 14 for the CPU console; our file marks bit 2 (activate) and bit 4 (device clear) unknown",
+            "source": "ND-06.015.02 ND-100 Functional Description 6.9.1 (IOX 303); IOS B.1, B.2.1",
+            "confidence": "proven"
+          },
+          {
+            "text": "bit 2 = Activate Device, bit 4 = Device Clear",
+            "source": "nd100-definitions specs/io-devices.json (no source given)",
+            "confidence": "unsourced"
+          }
+        ]
+      },
+      {
+        "what": "io-devices.json: console IOX 306 (output status) bit direction",
+        "sides": [
+          {
+            "text": "IOX 306 is read output status; our file marks its bits 0, 2, 3, 4-5 and 11 as access write (a mistake in our file, kept until it is checked)",
+            "source": "ND-06.015.02 ND-100 Functional Description 6.9.1 (IOX 306)",
+            "confidence": "proven"
+          },
+          {
+            "text": "IOX 306 Read Output Status, bits read",
+            "source": "nd100-definitions specs/io-devices.json (no source given)",
+            "confidence": "unsourced"
+          }
+        ]
       }
     ],
     "emulators": [
@@ -1273,7 +1396,8 @@
     "documents": [
       "ND-06.016.01 NORD-100 Input Output System: line 3464 (CPU module), 4009-4011 (internal IDENT), Appendix A (5202-5390), B.1 (5477), C.1.2 (console baud switch), Appendix G/E card page 3002.",
       "ND-06.015.02 ND-100 Functional Description: 6.9 (6740), 6.9.1, 6.9.2 (6821), D.1 (CPU 3002, ALD table, console speed switch).",
-      "ND-06.026-1-EN ND-110 Functional Description: line 6106 onward (console and RTC on ND-110 CPU board)."
+      "ND-06.026-1-EN ND-110 Functional Description: line 6106 onward (console and RTC on ND-110 CPU board).",
+      "nd100-definitions specs/io-devices.json (owner's device list, read only, no source given for any fact): compared 2026-11-30, see docs/IO-DEVICES-COMPARE.md."
     ]
   }
 }

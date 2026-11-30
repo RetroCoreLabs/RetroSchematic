@@ -2,8 +2,8 @@
   "format": "nd-netlist",
   "formatVersion": 1,
   "file": {
-    "revision": 2,
-    "modified": "2026-11-29T19:05:08Z"
+    "revision": 3,
+    "modified": "2026-11-30T00:56:19Z"
   },
   "sheet": {
     "id": "3023",
@@ -1053,6 +1053,53 @@
         "source": "sources: RC :851",
         "confidence": "emulator-only",
         "status": "EMULATOR-ONLY"
+      },
+      {
+        "register": "WCHL (IOX+4, write) bits",
+        "bit": "0-2",
+        "name": "receiver character length",
+        "access": "write",
+        "source": "nd100-definitions specs/io-devices.json (no source given)",
+        "confidence": "unsourced",
+        "status": "ADDED 2026-11-30 from io-devices.json"
+      },
+      {
+        "register": "WCHL (IOX+4, write) bits",
+        "bit": "3-4",
+        "name": "not used",
+        "access": "write",
+        "source": "nd100-definitions specs/io-devices.json (no source given)",
+        "confidence": "unsourced",
+        "status": "ADDED 2026-11-30 from io-devices.json"
+      },
+      {
+        "register": "WCHL (IOX+4, write) bits",
+        "bit": "5-7",
+        "name": "transmitter character length",
+        "meaning": "usually 8 bits each",
+        "access": "write",
+        "source": "nd100-definitions specs/io-devices.json (no source given)",
+        "confidence": "unsourced",
+        "status": "ADDED 2026-11-30 from io-devices.json"
+      },
+      {
+        "register": "WDCR (IOX+17, write) bits",
+        "bit": "0-3",
+        "name": "bank bits for 18-bit DMA addressing",
+        "access": "write",
+        "source": "nd100-definitions specs/io-devices.json (no source given)",
+        "confidence": "unsourced",
+        "status": "ADDED 2026-11-30 from io-devices.json"
+      },
+      {
+        "register": "WDCR (IOX+17, write) bits",
+        "bit": "8-10",
+        "name": "DMA command",
+        "meaning": "0 clear, 1 init, 2 receive start, 3 receive continue, 4 transmit start, 5 dump data, 6 dump registers, 7 load registers",
+        "access": "write",
+        "source": "nd100-definitions specs/io-devices.json (no source given)",
+        "confidence": "unsourced",
+        "status": "ADDED 2026-11-30 from io-devices.json"
       }
     ],
     "facts": [
@@ -1559,7 +1606,8 @@
       "ND-12.018 \"HDLC - High Level Data Link Control Interface\" (ND-40.004.7 catalogue lines 754, 2059-2062, 4906): NOT on disk.",
       "ND-60.134.2 SINTRAN III Communication Guide, chapter 5 (MON 201 HDLC, DCB) and chapter 6 (X.21). On disk.",
       "ND-830005.3 Test Program Description, chapter 8 HDLC test program. On disk.",
-      "SINTRAN: MP-P2-HDLC-DRIV.NPL, MP-P2-X21-DRIV.NPL, PH-P2-CONFG-TAB.NPL:55-95, symbol block S6 14600-14720."
+      "SINTRAN: MP-P2-HDLC-DRIV.NPL, MP-P2-X21-DRIV.NPL, PH-P2-CONFG-TAB.NPL:55-95, symbol block S6 14600-14720.",
+      "nd100-definitions specs/io-devices.json (owner's device list, read only, no source given for any fact): compared 2026-11-30, see docs/IO-DEVICES-COMPARE.md."
     ],
     "note": "Some research sections cover several cards; their rows are copied into each card's file. Read the row's own note to see which card it is for."
   }

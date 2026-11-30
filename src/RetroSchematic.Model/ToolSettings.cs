@@ -49,6 +49,8 @@ namespace RetroSchematic.Model
                 "A drag shorter than this is a click, not a move (EditTool)."),
             new("edit.wireReach", 3, "drawing units",
                 "How near a piece of wire a press must be to grab it (EditTool)."),
+            new("mcp.port", 5720, "TCP port",
+                "The MCP server (retroschematic-mcp) listens on this port on 127.0.0.1 only, at http://127.0.0.1:PORT/mcp; its --port option overrides it for one run (McpHttpServer)."),
         };
 
         private static ToolSettings s_current = new();
@@ -150,6 +152,11 @@ namespace RetroSchematic.Model
         /// How close a click must be to pick a wire (default 3).
         /// </summary>
         public double EditWireReach => _values[11];
+
+        /// <summary>
+        /// The TCP port the MCP server listens on, on 127.0.0.1 (default 5720).
+        /// </summary>
+        public int McpPort => (int)_values[12];
 
         /// <summary>
         /// The value of a setting by its key.

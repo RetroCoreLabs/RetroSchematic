@@ -2,8 +2,8 @@
   "format": "nd-netlist",
   "formatVersion": 1,
   "file": {
-    "revision": 3,
-    "modified": "2026-11-29T22:47:28Z"
+    "revision": 4,
+    "modified": "2026-11-30T00:56:07Z"
   },
   "sheet": {
     "id": "3033",
@@ -637,6 +637,140 @@
         "status": "PROVEN for the ND-100 CPU in general"
       }
     ],
+    "registers": [
+      {
+        "offset": "0",
+        "iox": "300",
+        "access": "read",
+        "name": "read input data",
+        "meaning": "read input data character",
+        "source": "nd100-definitions specs/io-devices.json (no source given)",
+        "confidence": "unsourced",
+        "status": "ADDED 2026-11-30 from io-devices.json",
+        "note": "Console terminal 1 - from io-devices.json"
+      },
+      {
+        "offset": "1",
+        "iox": "301",
+        "access": "write",
+        "name": "no operation",
+        "meaning": "no operation",
+        "source": "nd100-definitions specs/io-devices.json (no source given)",
+        "confidence": "unsourced",
+        "status": "ADDED 2026-11-30 from io-devices.json",
+        "note": "Console terminal 1 - from io-devices.json"
+      },
+      {
+        "offset": "2",
+        "iox": "302",
+        "access": "read",
+        "name": "input status",
+        "meaning": "bits 0 IE, 2 device activated, 3 ready, 4 error (OR of 5-7), 5 framing, 6 parity, 7 overrun, 11 carrier missing",
+        "source": "nd100-definitions specs/io-devices.json (no source given)",
+        "confidence": "unsourced",
+        "status": "ADDED 2026-11-30 from io-devices.json",
+        "note": "Console terminal 1 - from io-devices.json"
+      },
+      {
+        "offset": "3",
+        "iox": "303",
+        "access": "write",
+        "name": "input control",
+        "meaning": "bits 0 IE, 2 activate, 3 test, 4 device clear, 11-12 length (0=8, 1=7, 2=6, 3=5), 13 stop bits (0=2, 1=1), 14 parity",
+        "source": "nd100-definitions specs/io-devices.json (no source given)",
+        "confidence": "unsourced",
+        "status": "ADDED 2026-11-30 from io-devices.json",
+        "note": "Console terminal 1 - from io-devices.json"
+      },
+      {
+        "offset": "4",
+        "iox": "304",
+        "access": "read",
+        "name": "returns 0",
+        "meaning": "returns 0 in A, no other effect",
+        "source": "nd100-definitions specs/io-devices.json (no source given)",
+        "confidence": "unsourced",
+        "status": "ADDED 2026-11-30 from io-devices.json",
+        "note": "Console terminal 1 - from io-devices.json"
+      },
+      {
+        "offset": "5",
+        "iox": "305",
+        "access": "write",
+        "name": "write output data",
+        "meaning": "character to send",
+        "source": "nd100-definitions specs/io-devices.json (no source given)",
+        "confidence": "unsourced",
+        "status": "ADDED 2026-11-30 from io-devices.json",
+        "note": "Console terminal 1 - from io-devices.json"
+      },
+      {
+        "offset": "6",
+        "iox": "306",
+        "access": "read",
+        "name": "output status",
+        "meaning": "bits 0 IE, 3 ready",
+        "source": "nd100-definitions specs/io-devices.json (no source given)",
+        "confidence": "unsourced",
+        "status": "ADDED 2026-11-30 from io-devices.json",
+        "note": "Console terminal 1 - from io-devices.json"
+      },
+      {
+        "offset": "7",
+        "iox": "307",
+        "access": "write",
+        "name": "output control",
+        "meaning": "bit 0 enable interrupt on ready",
+        "source": "nd100-definitions specs/io-devices.json (no source given)",
+        "confidence": "unsourced",
+        "status": "ADDED 2026-11-30 from io-devices.json",
+        "note": "Console terminal 1 - from io-devices.json"
+      },
+      {
+        "offset": "0",
+        "iox": "10",
+        "access": "read",
+        "name": "read data",
+        "meaning": "returns 0",
+        "source": "nd100-definitions specs/io-devices.json (no source given)",
+        "confidence": "unsourced",
+        "status": "ADDED 2026-11-30 from io-devices.json",
+        "note": "Real-time clock - from io-devices.json"
+      },
+      {
+        "offset": "1",
+        "iox": "11",
+        "access": "write",
+        "name": "clear counter",
+        "meaning": "next pulse exactly 20 ms later; done again and again, the clock never counts",
+        "source": "nd100-definitions specs/io-devices.json (no source given)",
+        "confidence": "unsourced",
+        "status": "ADDED 2026-11-30 from io-devices.json",
+        "note": "Real-time clock - from io-devices.json"
+      },
+      {
+        "offset": "2",
+        "iox": "12",
+        "access": "read",
+        "name": "status",
+        "meaning": "bits 0 IE, 2 external hold, 3 ready",
+        "source": "nd100-definitions specs/io-devices.json (no source given)",
+        "confidence": "unsourced",
+        "status": "ADDED 2026-11-30 from io-devices.json",
+        "note": "Real-time clock - from io-devices.json"
+      },
+      {
+        "offset": "3",
+        "iox": "13",
+        "access": "write",
+        "name": "control",
+        "meaning": "bits 0 IE, 1 RETSG (see the conflict in the 3002 file), 10-11 frequency, 12 external hold enable, 13 clear ready, 14 clear external hold, 15 restart",
+        "source": "nd100-definitions specs/io-devices.json (no source given)",
+        "confidence": "unsourced",
+        "status": "ADDED 2026-11-30 from io-devices.json",
+        "note": "Real-time clock - from io-devices.json"
+      }
+    ],
     "facts": [
       {
         "text": "Operator panel and display: not an IOX device; internal registers PANS (TRA PANS, read) and PANC (TRR PANC, write); no IOX address. The display processor is 'driven by an independent microprocessor, located on the memory management module', so it is not on 3033.",
@@ -667,7 +801,15 @@
         "text": "Emulator CPU model ND-100/CX (RetroCore CpuND100.cs:60, the RetroCore machine default, ND100Machine.cs:70; nd100x cpu_types.h:581) matches 3033 by title only; the code names no card.",
         "source": "RetroCore and nd100x code",
         "confidence": "emulator-only"
+      },
+      {
+        "text": "io-devices.json does not name a CPU card. The ND-100 CPU board registers are proven in ND-06.015.02 ND-100 Functional Description 6.9 and kept in the 3002 file; the register entries here come from io-devices.json only.",
+        "source": "nd100-definitions specs/io-devices.json (no source given)",
+        "confidence": "unsourced"
       }
+    ],
+    "documents": [
+      "nd100-definitions specs/io-devices.json (owner's device list, read only, no source given for any fact): compared 2026-11-30, see docs/IO-DEVICES-COMPARE.md."
     ]
   }
 }

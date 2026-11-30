@@ -2,8 +2,8 @@
   "format": "nd-netlist",
   "formatVersion": 1,
   "file": {
-    "revision": 2,
-    "modified": "2026-11-29T19:05:47Z"
+    "revision": 3,
+    "modified": "2026-11-30T00:56:12Z"
   },
   "sheet": {
     "id": "3044",
@@ -1634,6 +1634,51 @@
             "confidence": "unknown"
           }
         ]
+      },
+      {
+        "what": "io-devices.json: SMD status (offset 4, CWR15 = 0) bit 9",
+        "sides": [
+          {
+            "text": "bit 9 = data error",
+            "source": "our status bit table (offset 4, CWR15 = 0), from ND-11.013.01A / ND-11.020.01",
+            "confidence": "proven"
+          },
+          {
+            "text": "bit 9 = (reserved)",
+            "source": "nd100-definitions specs/io-devices.json (no source given)",
+            "confidence": "unsourced"
+          }
+        ]
+      },
+      {
+        "what": "io-devices.json: SMD status (offset 4, CWR15 = 0) bits 11-12",
+        "sides": [
+          {
+            "text": "bit 11 = DMA channel error, bit 12 = abnormal completion",
+            "source": "our status bit table (offset 4, CWR15 = 0), from ND-11.013.01A / ND-11.020.01",
+            "confidence": "proven"
+          },
+          {
+            "text": "bits 11-12 = (reserved)",
+            "source": "nd100-definitions specs/io-devices.json (no source given)",
+            "confidence": "unsourced"
+          }
+        ]
+      },
+      {
+        "what": "io-devices.json: ident of SMD3 at 540-547",
+        "sides": [
+          {
+            "text": "540-547 is Drum 1, ident 2, level 11",
+            "source": "ND-06.016.01 Appendix A (line 5277); ND-06.015.02 ND-100 Functional Description Appendix device table",
+            "confidence": "proven"
+          },
+          {
+            "text": "SMD3 at 540-547, ident 23, level 11",
+            "source": "nd100-definitions specs/io-devices.json (no source given)",
+            "confidence": "unsourced"
+          }
+        ]
       }
     ],
     "documents": [
@@ -1641,7 +1686,8 @@
       "ND-11.013.01 Rev A \"Error Correction Control (ECC) Disk Controller\" (NORD-10 ND 558): App. N programming spec, sec 7 interrupts, sec 9 boards, App. D switches, App. L SINTRAN driver. ND-11.013.01A EN ECC Disk Controller.md (kept outside the repository)",
       "ND-06.015.02 ND-100 Functional Description App. D.11 (3018/3019) and D.27 (3043/3044 switches and LEDs).",
       "SINTRAN III listing s3vs-4.symb section 43.5 BDISK (driver, lines 25330-26800), DP-P2-DISK-GEN datafields (lines 3128-3200), BDISTABLE (line 17229-17234), ITB11 level-11 ident table (line 76801-76804); IP-P2-DISK-START.NPL BSEEK/WSEEK (lines 412-470).",
-      "AI-written claim: SMD-CONTROLLER-PROGRAMMING-GUIDE.md (kept outside the repository) - its thumbwheel table (lines 65-70, ident 023 for 540) is copied from nd100x and disagrees with SINTRAN's BDISTABLE (ident 2). EMULATOR-ONLY."
+      "AI-written claim: SMD-CONTROLLER-PROGRAMMING-GUIDE.md (kept outside the repository) - its thumbwheel table (lines 65-70, ident 023 for 540) is copied from nd100x and disagrees with SINTRAN's BDISTABLE (ident 2). EMULATOR-ONLY.",
+      "nd100-definitions specs/io-devices.json (owner's device list, read only, no source given for any fact): compared 2026-11-30, see docs/IO-DEVICES-COMPARE.md."
     ]
   }
 }

@@ -2,8 +2,8 @@
   "format": "nd-netlist",
   "formatVersion": 1,
   "file": {
-    "revision": 2,
-    "modified": "2026-11-29T19:05:46Z"
+    "revision": 3,
+    "modified": "2026-11-30T00:56:16Z"
   },
   "sheet": {
     "id": "3010",
@@ -1049,7 +1049,25 @@
             "confidence": "unknown"
           }
         ]
+      },
+      {
+        "what": "io-devices.json: floppy registers at 1560-1567 on 3010",
+        "sides": [
+          {
+            "text": "the old PIO floppy: +1 WDAT write data, +4 RSR2 status 2, +5 WDAD drive address, +6 RTST read test byte, +7 WSCT sector / test byte",
+            "source": "our register table (ND-11.012.01)",
+            "confidence": "proven"
+          },
+          {
+            "text": "+1 not used, +4 status 2 (bytes per sector, sides, density), +5 load pointer high, +6 not used, +7 load pointer low (the command-block DMA floppy)",
+            "source": "nd100-definitions specs/io-devices.json (no source given)",
+            "confidence": "unsourced"
+          }
+        ]
       }
+    ],
+    "documents": [
+      "nd100-definitions specs/io-devices.json (owner's device list, read only, no source given for any fact): compared 2026-11-30, see docs/IO-DEVICES-COMPARE.md."
     ],
     "note": "Some research sections cover several cards; their rows are copied into each card's file. Read the row's own note to see which card it is for."
   }

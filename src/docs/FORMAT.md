@@ -657,7 +657,11 @@ catalogue's photos as links (the picture name taken relative to the board's cata
 **`io`** - the card's I/O description. All numbers are octal, written as text. Every entry has
 `confidence`: `proven` (an ND manual or the card drawing says it), `inferred` (worked out; for
 example a level read from a BINT12 signal name, or a value only the SINTRAN source uses),
-`unknown`, or `emulator-only` (only RetroCore or nd100x code says it); missing means `unknown`.
+`unknown`, `emulator-only` (only RetroCore or nd100x code says it), or `unsourced` (added
+2026-11-30: a value written down with no source at all, such as the owner's
+`nd100-definitions specs/io-devices.json`; trusted below every other source, above only
+`unknown`); missing means `unknown`. Trust order, highest first: proven, inferred,
+emulator-only, unsourced, unknown (`IoTrust.Rank`).
 `status` keeps the research's own words.
 
 | Field | What it is |

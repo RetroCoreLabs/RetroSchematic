@@ -26,7 +26,7 @@ namespace RetroSchematic.Mcp
         /// <returns>
         /// The marks, then {"card": ..., "io": ...}.
         /// </returns>
-        [McpServerTool(Name = "get_card_facts"), Description("The open card's library facts: first what it has (component photo, solder photo, original pages, each 'file' = in the file, 'link' = a web link or a page named in a document, '-' = none; our drawing; I/O described), then the card section (originalPages, photoLinks, links, note) and the io section (addresses, registers, bits, dma, facts, conflicts, emulators, documents; every entry with source and confidence proven/inferred/unknown/emulator-only) as JSON. Allowed read-only.")]
+        [McpServerTool(Name = "get_card_facts"), Description("The open card's library facts: first what it has (component photo, solder photo, original pages, each 'file' = in the file, 'link' = a web link or a page named in a document, '-' = none; our drawing; I/O described), then the card section (originalPages, photoLinks, links, note) and the io section (addresses, registers, bits, dma, facts, conflicts, emulators, documents; every entry with source and confidence proven/inferred/unknown/emulator-only/unsourced) as JSON. Allowed read-only.")]
         public string GetCardFacts()
         {
             Netlist n = Open().Root;
@@ -53,7 +53,7 @@ namespace RetroSchematic.Mcp
         /// <returns>
         /// What was done.
         /// </returns>
-        [McpServerTool(Name = "set_card_facts"), Description("Set the open card's library facts (edit mode; one undo step), the same as 'retroschematic card'. JSON object with card {originalPages [{document, pdfPage, sheetNumber, revision, title, source, confidence, note}], photoLinks [{url, side, version, variant, caption, note}], links [{url, what}], note} and/or io {summary, addresses [{range, setting, ident, levels, dma, source, confidence, status, note}], registers [{offset, iox, access read/write/read-write/unknown, name, meaning, source, confidence, status, note}], bits [{register, bit, name, meaning, access, source, confidence, status}], dma {text, source, confidence}, facts [...], conflicts [{what, sides [facts]}], emulators [{emulator, code, wired}], documents [text], note}. confidence: proven, inferred, unknown, emulator-only. A section left out is kept as it is; each given one is replaced whole.")]
+        [McpServerTool(Name = "set_card_facts"), Description("Set the open card's library facts (edit mode; one undo step), the same as 'retroschematic card'. JSON object with card {originalPages [{document, pdfPage, sheetNumber, revision, title, source, confidence, note}], photoLinks [{url, side, version, variant, caption, note}], links [{url, what}], note} and/or io {summary, addresses [{range, setting, ident, levels, dma, source, confidence, status, note}], registers [{offset, iox, access read/write/read-write/unknown, name, meaning, source, confidence, status, note}], bits [{register, bit, name, meaning, access, source, confidence, status}], dma {text, source, confidence}, facts [...], conflicts [{what, sides [facts]}], emulators [{emulator, code, wired}], documents [text], note}. confidence: proven, inferred, unknown, emulator-only, unsourced. A section left out is kept as it is; each given one is replaced whole.")]
         public string SetCardFacts([Description("{\"card\": {...}, \"io\": {...}}")] string facts)
             => Run(e => e.SetCardFacts(Parse<CardFactsFile>(facts)));
     }

@@ -95,7 +95,7 @@ double-click (File menu, current Windows user only).
 |---|---|
 | `RetroSchematic.Cli` (`retroschematic`) | command line: check a sheet, write it as SVG, wire statistics |
 | [`RetroSchematic.Desktop`](src/RetroSchematic.Desktop/README.md) (`RetroSchematic`) | the viewer and editor window |
-| `RetroSchematic.Mcp` (`retroschematic-mcp`) | MCP server over standard input and output: read, trace and change sheets with the same rules as the window (see [the viewer](src/RetroSchematic.Desktop/README.md#mcp-server)) |
+| `RetroSchematic.Mcp` (`retroschematic-mcp`) | MCP server on a TCP port (127.0.0.1:5720, many clients at once): read, trace and change sheets with the same rules as the window (see [the viewer](src/RetroSchematic.Desktop/README.md#mcp-server)) |
 
 ## Status
 
@@ -248,25 +248,33 @@ From the unpacked folder (Windows shown; on Linux and macOS use `./cli/retrosche
 
 ### 6. The MCP server
 
-`retroschematic-mcp` talks MCP over standard input and output, so an MCP client starts it
-itself. Give the client the full path of the program in the unpacked folder. Most clients
-(Claude Code's `.mcp.json`, Claude Desktop's `claude_desktop_config.json`) take this form,
-with your own path:
+`retroschematic-mcp` is an MCP server on a TCP port: it listens on 127.0.0.1 only (nothing from
+the network can reach it), at `http://127.0.0.1:5720/mcp`, with the MCP streamable HTTP
+transport. Start it yourself and leave it running:
 
-```json
-{
-  "mcpServers": {
-    "retroschematic": {
-      "command": "<unpacked folder>/retroschematic-mcp"
-    }
-  }
-}
+```
+<unpacked folder>/retroschematic-mcp            (retroschematic-mcp.exe on Windows)
+<unpacked folder>/retroschematic-mcp --port 5731   (another port for this run)
 ```
 
-On Windows the command ends in `retroschematic-mcp.exe` (write `\\` for each `\` in JSON).
-The server answers the MCP handshake and `open_sheet` / `analyse_page` on the 2A50 sample from
-the unpacked folder (tested on Windows and Linux); the client setup above has not been tried
-with each client. Give `open_sheet` a full path to the sheet. The tools are listed in
+The port is `mcp.port` in the settings file `%APPDATA%\RetroSchematic\settings.json` (the same
+file the window's Settings page edits; default 5720); `--port` overrides it for one run. The
+server prints its build and its URL when it starts and runs until it is stopped (Ctrl+C).
+
+Many clients can connect at once, and they all share ONE server state: one open sheet, one
+page analysis, one simulation, the same link to the window. A sheet one client opens is the
+sheet every other client sees. Tool calls run one at a time, in the order they arrive.
+
+Register it with Claude Code (once, for every project):
+
+```
+claude mcp add -s user --transport http retroschematic http://127.0.0.1:5720/mcp
+```
+
+Other clients take the same URL as an HTTP (streamable HTTP) MCP server. The server is tested
+with two clients on one server (one opens a sheet, the other lists its parts) and with the tool
+list over HTTP; the registration line above has not been tried with each client. Give
+`open_sheet` a full path to the sheet. The tools are listed in
 [the viewer's README](src/RetroSchematic.Desktop/README.md#mcp-server).
 
 ### Building from source instead

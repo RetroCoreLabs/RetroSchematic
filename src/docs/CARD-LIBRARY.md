@@ -44,6 +44,16 @@ its source. The file never settles it. The order of trust, for the confidence ma
 3. **Emulator code** (RetroCore, nd100x) - `emulator-only`. An emulator agreeing with another
    emulator proves nothing: both may copy the same guess.
 
+4. **A list with no sources** - `unsourced`. The owner's device list
+   `nd100-definitions specs/io-devices.json` (11 device types with registers and bits, 37 device
+   instances with IOX range, level and ident) names no source for any fact. Its facts are put in
+   only where our file lacks the fact or marks it `unknown`, with source
+   "nd100-definitions specs/io-devices.json (no source given)"; where it disagrees with our file
+   it is a conflict, never an overwrite. A manual that covers the same fact wins: the fact is
+   then written `proven` from the manual. The comparison, card by card, is in
+   [IO-DEVICES-COMPARE.md](IO-DEVICES-COMPARE.md), with a list of the entries in it that look
+   wrong.
+
 Something no source gives is written `unknown`. Never a guessed value.
 
 ## Step by step

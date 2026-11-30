@@ -5,6 +5,11 @@ does the same through the server (`RetroSchematic.Mcp`). Written 2026-11-28.
 
 ## How it is built
 
+- The server is a TCP server: the MCP streamable HTTP transport on 127.0.0.1 only, at
+  `http://127.0.0.1:5720/mcp` (`mcp.port` in the settings file, or `--port N`;
+  `RetroSchematic.Mcp/McpHttpServer.cs`). Every client shares the one `SheetTools` object, so all
+  clients see the same open sheet, page analyses, simulation and window link; one lock runs the tool
+  calls one at a time. There is no standard input/output mode any more.
 - The MCP tool classes (`RetroSchematic.Mcp/SheetTools*.cs`) only read their arguments, call one
   shared helper, and turn the answer into text. A refused change comes back as a tool error that
   says why; nothing is swallowed.

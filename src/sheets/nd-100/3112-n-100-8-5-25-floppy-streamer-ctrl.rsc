@@ -2,8 +2,8 @@
   "format": "nd-netlist",
   "formatVersion": 1,
   "file": {
-    "revision": 2,
-    "modified": "2026-11-29T19:05:16Z"
+    "revision": 3,
+    "modified": "2026-11-30T00:56:14Z"
   },
   "sheet": {
     "id": "3112",
@@ -914,7 +914,55 @@
             "confidence": "unknown"
           }
         ]
+      },
+      {
+        "what": "io-devices.json: floppy IOX +4",
+        "sides": [
+          {
+            "text": "+4 reads the same status as +2 (so the microprogram can do both kinds of load)",
+            "source": "our register table: ND-11.021.1 3.1 and SINTRAN BFDIS",
+            "confidence": "proven"
+          },
+          {
+            "text": "+4 = Read Status Register 2: bits 0-1 bytes per sector, 2 double sided, 3 double density",
+            "source": "nd100-definitions specs/io-devices.json (no source given)",
+            "confidence": "unsourced"
+          }
+        ]
+      },
+      {
+        "what": "io-devices.json: floppy status 1 error code bits",
+        "sides": [
+          {
+            "text": "error code in bits 9-14, bit 8 not used",
+            "source": "our status word 1 bits (ND-11.021.1 3.9)",
+            "confidence": "proven"
+          },
+          {
+            "text": "bits 8-14 = error code from controller",
+            "source": "nd100-definitions specs/io-devices.json (no source given)",
+            "confidence": "unsourced"
+          }
+        ]
+      },
+      {
+        "what": "io-devices.json: floppy control word bits 9-15",
+        "sides": [
+          {
+            "text": "bit 9 step rate / test bit, 10 in use, 11 disable write precompensation, 12 96 TPI, 13 hardware compare; test number in bits 9-15",
+            "source": "our control word bits (ND-11.021.1)",
+            "confidence": "proven"
+          },
+          {
+            "text": "bits 9-13 = test data, bits 14-15 unused",
+            "source": "nd100-definitions specs/io-devices.json (no source given)",
+            "confidence": "unsourced"
+          }
+        ]
       }
+    ],
+    "documents": [
+      "nd100-definitions specs/io-devices.json (owner's device list, read only, no source given for any fact): compared 2026-11-30, see docs/IO-DEVICES-COMPARE.md."
     ],
     "note": "Some research sections cover several cards; their rows are copied into each card's file. Read the row's own note to see which card it is for."
   }
