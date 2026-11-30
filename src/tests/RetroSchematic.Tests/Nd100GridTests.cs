@@ -58,7 +58,11 @@ namespace RetroSchematic.Tests
             int withSize = 0;
             for (int i = 0; i < files.Length; i++)
             {
-                BoardSize? s = NetlistReader.ReadFile(files[i]).Board?.Specifications?.Size;
+                Netlist sheet = NetlistReader.ReadFile(files[i]);
+                // the rule is for the cards; a backplane is a board of its own size (324409: 98 x 267 mm)
+                if (sheet.Io?.Role == CardRole.Backplane)
+                    continue;
+                BoardSize? s = sheet.Board?.Specifications?.Size;
                 if (s == null)
                     continue;
                 withSize++;

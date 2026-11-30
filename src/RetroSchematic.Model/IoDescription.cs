@@ -85,6 +85,12 @@ namespace RetroSchematic.Model
         /// A device: it answers IOX cycles at its own addresses.
         /// </summary>
         Device,
+
+        /// <summary>
+        /// A backplane (backwiring): it carries the bus between the card slots. It issues and
+        /// answers no IOX cycle, so it has no addresses, registers, drives or cycles.
+        /// </summary>
+        Backplane,
     }
 
     /// <summary>

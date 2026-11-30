@@ -84,6 +84,10 @@ namespace RetroSchematic.Model
             }
             if (io.Role == CardRole.Device && ((io.Drives?.Count ?? 0) > 0 || (io.Cycles?.Count ?? 0) > 0))
                 throw new NetlistException("io: a card with role device answers IOX; drives and cycles are for the card that issues them (role cpu).");
+            // a backplane only carries the bus between slots: no IOX of its own (2026-11-30)
+            if (io.Role == CardRole.Backplane && ((io.Addresses?.Count ?? 0) > 0 || (io.Registers?.Count ?? 0) > 0
+                || (io.Drives?.Count ?? 0) > 0 || (io.Cycles?.Count ?? 0) > 0))
+                throw new NetlistException("io: a card with role backplane carries the bus between slots; it has no addresses, registers, drives or cycles.");
             for (int i = 0; io.Emulators != null && i < io.Emulators.Count; i++)
                 Need(io.Emulators[i].Emulator, "io.emulators[" + i + "]", "emulator");
         }

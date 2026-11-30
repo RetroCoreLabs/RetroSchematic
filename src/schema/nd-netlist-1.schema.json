@@ -1248,9 +1248,10 @@
         "role": {
           "enum": [
             "cpu",
-            "device"
+            "device",
+            "backplane"
           ],
-          "description": "What the card is on the bus: cpu issues IOX cycles and is the bus master (no IOX addresses of its own), device answers IOX at its own addresses."
+          "description": "What the card is on the bus: cpu issues IOX cycles and is the bus master (no IOX addresses of its own), device answers IOX at its own addresses, backplane carries the bus between slots (no IOX of its own)."
         },
         "drives": {
           "type": "array",

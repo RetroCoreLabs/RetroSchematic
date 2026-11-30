@@ -107,7 +107,7 @@ namespace RetroSchematic.Tests
             Assert.That(CardLibrary.FolderBeside(null), Is.Null);
             StringBuilder note = new();
             List<BusSignalUse> all = BusUse.OfLibrary(folder, Catalog(), null, null, note, out int cards);
-            Assert.That(cards, Is.EqualTo(199), "every card file of the library (33 ND-100, 166 NORD-10); the demo has no bus");
+            Assert.That(cards, Is.EqualTo(200), "every card file of the library (34 ND-100 with the 4-slot backwiring, 166 NORD-10); the demo has no bus");
             Assert.That(note.ToString(), Is.Empty, "one card, one file (owner rule 2026-11-28)");
             bool seen2A50 = false, seen3207 = false;
             for (int i = 0; i < all.Count; i++)
@@ -120,7 +120,7 @@ namespace RetroSchematic.Tests
             Netlist open = NetlistReader.ReadFile(Sheet2A50);
             open.Sheet.Id = "2A50";
             List<BusSignalUse> withOpen = BusUse.OfLibrary(folder, Catalog(), open, "open.rsc", new StringBuilder(), out int again);
-            Assert.That(again, Is.EqualTo(199));
+            Assert.That(again, Is.EqualTo(200));
             bool fromOpen = false;
             for (int i = 0; i < withOpen.Count; i++)
                 fromOpen |= withOpen[i].SheetFile == "open.rsc";

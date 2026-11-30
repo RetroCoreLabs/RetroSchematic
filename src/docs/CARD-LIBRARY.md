@@ -112,6 +112,10 @@ the 3202 file called its console address "unproven, manual missing").
 - `retroschematic check` refuses a CPU card with `io.addresses`, a CPU register that names no
   built-in device, and a device card with `drives` or `cycles`.
 - `role: "device"`: every other card. It answers IOX; fill in step 4.
+- `role: "backplane"` (added 2026-11-30, first used by the 4-slot backwiring
+  `sheets/nd-100/324409-nd-100-backwiring-4-slot.rsc`): the board that carries the bus between
+  the card slots. It issues and answers no IOX, so it has no addresses, registers, drives or
+  cycles; what is known about it goes in `io.facts`.
 
 ### 4. The I/O description
 

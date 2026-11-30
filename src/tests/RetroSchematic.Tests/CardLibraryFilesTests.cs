@@ -56,9 +56,9 @@ namespace RetroSchematic.Tests
                 Assert.That(cards[i].Facts.IoDescribed, Is.True, cards[i].File + " has an I/O section");
             }
             Assert.That(failed.ToString(), Is.Empty);
-            // 33 ND-100 cards: 31 from the emulated-cards research (3207 among them) and the CPU cards 3033 and 3095; 166 NORD-10
+            // 34 ND-100 files: 31 cards from the emulated-cards research (3207 among them), the CPU cards 3033 and 3095, and the 4-slot backwiring 324409 (2026-11-30); 166 NORD-10
             // cards from the drawings book (2A50 among them)
-            Assert.That(nd100, Is.EqualTo(33));
+            Assert.That(nd100, Is.EqualTo(34));
             Assert.That(nord10, Is.EqualTo(166));
         }
 
@@ -330,6 +330,10 @@ namespace RetroSchematic.Tests
             Assert.Throws<NetlistException>(() => NetlistReader.Parse(NetlistReader.Write(n)), "a device that starts IOX cycles");
             n.Io = new IoSection { Role = CardRole.Cpu, Drives = new() { new IoDrive { Signal = "" } } };
             Assert.Throws<NetlistException>(() => NetlistReader.Parse(NetlistReader.Write(n)), "a driven signal without a name");
+            n.Io = new IoSection { Role = CardRole.Backplane, Addresses = new() { new IoAddress { Range = "300-307" } } };
+            Assert.Throws<NetlistException>(() => NetlistReader.Parse(NetlistReader.Write(n)), "a backplane with an IOX address");
+            n.Io = new IoSection { Role = CardRole.Backplane, Facts = new() { new IoFact { Text = "4 slots" } } };
+            Assert.That(NetlistReader.Parse(NetlistReader.Write(n)).Io!.Role, Is.EqualTo(CardRole.Backplane), "a backplane with only facts reads back");
         }
     }
 }

@@ -1060,6 +1060,14 @@ III-2-10 (Fig. III.2.4, III.2.5) gives the ND-100 one. Both are read into the ca
   ND-06.016.01 Figure II.4.2 "Bus Termination Circuitry" is about ending a bus cycle (the
   timeout), not the resistors, so it is not a source for this. The source needed is
   ND-06.017.01 (not found) or a measurement.
+  The ND-100 Compact backwiring 324409 (PCB 6036, 12 slots; photos in the ND PCB catalogue,
+  folder 324409) has the same layout at both ends: six standing packs between the first two
+  slots and one flat pack at the end, red on one board and yellow on the other. Read on the red
+  board: the flat pack "M08B 8502 / R180/390" (8 pins), the standing packs "M10-5" with a blurred
+  "...180/390..." (10 pins), Bourns logo on both; so 180/390 ohm there, not 220/330 (inferred,
+  the print is blurred). The yellow packs show no readable value. The 4-slot design sheet
+  `sheets/nd-100/324409-nd-100-backwiring-4-slot.rsc` fits these packs by owner decision, with
+  every line assignment and the +5V/ground end open (docs/324409-4-slot-reading.md).
 - ND-100 gaps no manual gives (data 40 ns before BIOXE and BINACK 75 ns after BINPUT come from
   the ND-120 Verilog/PAL; the others are 0 ns).
 - No ND-100 card is tested with a cycle. 3207's SCSI register map is now in
