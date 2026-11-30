@@ -310,7 +310,7 @@ X = bus expander).
 | PA3 |  | position code | low | in | C a14 | Card position code; gives the device numbers of analogue and digital process interfaces. | read |
 | BINT10 |  | interrupt | low | out, wired OR (shared) | C a15 | Interrupt line. BINT10 has the lowest priority. Wired OR line. | read |
 | BINT12 |  | interrupt | low | out, wired OR (shared) | C a16 | Interrupt line. BINT10 has the lowest priority. Wired OR line. | read |
-| SEMRQ |  | control | low | out | C a17 | Semaphore request: driven by the CPU, used by memory (880630 table). Older name PANREQ (1980 table). | read |
+| SEMRQ |  | control | low | out | C a17 | Semaphore request, a bus lock: the CPU pulls it low on the read half of an indivisible read-then-write, and the bus and memory arbiters keep the bus and memory with that master for its next cycle (ND-120 Verilog, see the catalogue). Driven by the CPU, used by memory (880630 table). Older name PANREQ (1980 table). | read |
 | BINPUT |  | control | low | out, wired OR (shared) | C a18 | Bus Input, signalled by a unit that will send data. I/O interfaces must wait for BINACK before enabling data and BDRY. Wired OR line. | read |
 | BDRY |  | address+data | low | bidir | C a19 | Shared (multiplexed) data and address bus, 24 bits. Bit 0 is the least significant. | read |
 | BAPR |  | control | low | bidir, wired OR (shared) | C a20 | Bus Address Present on the shared data and address bus. Wired OR line. | read |

@@ -302,7 +302,7 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | pins | C a12 | N100 | Appendix F.2 NORD-100 Backplane Table, printed page F-2, PDF page 214 (read from the page image) | read |  |
 | description | open |  |  | open | Listed in the backplane table but not described in the signal list (Appendix F.2). |
 | cpuCardDriver | 3202D CPU drives it with 7407 (open collector) | NDI | sections 'Electrical Characteristics' and 'Bus Interface IC Summary' | read | secondary source; ND-120 3202D CPU card only |
-| names / nd120Verilog | BREF_n | V120 | Verilog/CPU-BOARD-3202/circuit/ND3202D.v line 72 | read | comment gives C-plug position B12 |
+| names / nd120Verilog | BREF_n | V120 | Verilog/CPU-BOARD-3202/circuit/ND3202D.v line 72 at commit 4b6d27fe; line 74 in the 2026-11-30 working copy | read | comment at commit 4b6d27fe gives C-plug position B12; nd-120 is correcting it to A12 (uncommitted). A12 is right: B12 is LOAD (ND3202D.v line 34). |
 | names / kicadNet | BREF | KC | SystemBusC.kicad_sch, J1 | read |  |
 | names / spreadsheetCPlug | BREF | XL | sheet C-BUS A12 | inferred |  |
 | names / spreadsheetCPlugSheet | BREF | XL | sheet C-PLUG (ND-BUS) A12 | inferred |  |
@@ -386,6 +386,13 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | direction | out | NDT | page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30) | read | 880630 table: source C (CPU), used M (memory). The 3202 CPU board also reads it back: C A17 goes into 74F244 at 5C (pin 4, 1A1, out on pin 16, 1Y1, ISEMRQ~), sheet 4 of 50. |
 | pins | C a17 | N100 | Appendix F.2 NORD-100 Backplane Table, printed page F-2, PDF page 214 (read from the page image) | read |  |
 | description | Semaphore request: driven by the CPU, used by memory (880630 table: source C, used M). On the ND-120 3202 CPU board the line is SEMRQ~ at C A17 and comes in through 74F244 at 5C as ISEMRQ~. | S3202 | sheet 4 of 50 (C PLUG), PDF page 4; source/used from the 880630 table page 2 | read | 'Semaphore request' is the expansion in the ND-120 Verilog comments (SEMaphore REQest); the ND documents read here give only the name. |
+| purpose | Bus lock for an indivisible read-then-write (test-and-set, lock words): while it is held, the master that asked keeps the bus and the memory for its next cycle, so a DMA master or another CPU cannot slip a cycle in between the read and the write. | V120S | BIF_BCTL_BDRV_7.v lines 177-214; PAL_44801A.v lines 101, 112, 126, 140; PAL_44803A.v lines 100-120 | inferred | Worked out from the ND-120 Verilog logic below, not from an ND document. No ND manual text describing SEMRQ has been found. |
+| cpuDrive | SEMRQ~ = NAND(CBWRITE~, SSEMA AND CACT). The CPU pulls the line low during its own bus cycle (CACT) when that cycle is a read (CBWRITE~ high) and SSEMA is set. | V120S | CPU-BOARD-3202/circuit/BIF_BCTL_BDRV_7.v lines 177-182 (NAND GATES_2, output s_out_2a_8), 209-214 (GATES_6: SSEMA~ and CACT~ both inverted, so SSEMA AND CACT), line 151 (SEMRQ_n = s_out_2a_8) | read | Gate position 2A is from the Verilog net name; that it is a 7438 open-collector part is from the NDInsight note (cpuCardDriver), the Verilog does not name the chip type. Not confirmed on the 3202 schematic. |
+| ssema | SSEMA is a flip-flop in the ND-120 decode gate array: chip A181 (F924), output Q3, data input D3 from NAND gate A206. | V120S | DECODE-GateArray/DGA/circuit/DECODE_DGA_COMM.v lines 1069-1084 (A181), lines 318-321 (A206) | read | OPEN: which ND instruction or microcode step sets SSEMA is not traced past gate A206. |
+| cpuReceive | The CPU reads the line back through 74F244 at 5C as ISEMRQ~, and two Am29C821 register stages (CHIP_3D, CHIP_4D) later it is SEMRQ50~. | V120S | CPU-BOARD-3202/circuit/BIF_BCTL_SYNC_8.v lines 23, 42, 98, 122, 129-200 | read | 74F244 at 5C is from the 3202 schematic sheet 4 of 50 (see direction). |
+| busArbiter | PAL 44801A: SEM = (SEMRQ50 AND BDRY25) OR (SEM AND not ACT), held until the master's bus activity ends. While SEM is set the same master gets the bus for its next cycle (CPU through the SEMAPHORE terms of CACT and IOD, a DMA master through BRQ50 AND SEM AND GNT); refresh and the other requesters wait, since their terms need SEM low. | V120S | PAL/PAL_44801A.v line 140 (SEM), lines 101, 126 (CPU SEMAPHORE terms), line 112 (GNT SEMAPHORE term) | read |  |
+| memoryArbiter | PAL 44803A: SSEMA AND CGNT sets CSEM, which keeps the board memory granted to the CPU to the end of its second cycle; SEMRQ50 AND BGNT sets BSEM, the same for a bus master. The CSEM~ and BSEM~ output pins are not connected. | V120S | PAL/PAL_44803A.v lines 98-107 (CGNT/BGNT with SEMAPHORE terms), 115-120 (CSEM, BSEM), 52-53 (pins n.c.) | read | This fits the 880630 table's 'used M' (memory). |
+| openQuestions | Which ND instruction or microcode step sets SSEMA; whether any card other than the CPU drives SEMRQ~; no ND manual description found (the nd-120 notes on ND-06.016.01, Verilog/docs/nd100-bus-dma.md line 114, say that manual has no SEMRQ line - perhaps added for later CPUs, not checked). | V120S | see the facts above | open |  |
 | olderName | PANREQ | N100 | Appendix F.2 NORD-100 Backplane Table, printed page F-2, PDF page 214 (read from the page image) | read | The 1980 table names a17 PANREQ, source I, used C. Its description in the 1980 list ('Card position code; gives the device numbers of analogue and digital process interfaces', Appendix F.2 Logic Signals, PDF/OCR pages 215-218) was filed here by mistake and is not this pin's meaning; the spreadsheet's 'control panel wants to communicate with the CPU' (Panel Request) is the old meaning of the PANREQ name. The 880630 document and the 3202 CPU board both name the pin SEMRQ. |
 | cpuCardDriver | 3202D CPU drives it with 7438 (open collector) and reads it through 74F244 without pull-up; CPU schematic name SEMREQ | NDI | sections 'Electrical Characteristics' and 'Bus Interface IC Summary' | read | secondary source; ND-120 3202D CPU card only |
 | names / nd120Verilog | SEMRQ_n_IN / SEMRQ_n_OUT | V120 | Verilog/CPU-BOARD-3202/circuit/ND3202D.v line 53-54 | read | comment gives C-plug position A17 |
@@ -1316,6 +1323,7 @@ Each fact with the document it came from, the page, and how sure it is (read, in
 | IO15 | ND manual ND-06.015.02 (title not recorded here) | Gives other IOX timeouts: 10 us (printed page 6-25) and 15 us (6-5). Not used for the cycle; the owner chose ND-06.016.01's 8 us (2026-11-29). |
 | IO26 | ND-06.026 ND-110 Functional Description | Second source for the ND-100 bus IOX cycle: Figs. 52 and 53 (PDF pages 163-164). |
 | V120P | nd-120 repository, ND-120 Verilog and PAL equations (PAL 44401B note; BIF_BCTL_BDRV_7) | A re-creation of the ND-120 CPU, not an ND document. Gives two gaps no manual gives: data on BD 40 ns before BIOXE, and BINACK 75 ns after BINPUT. Used by the owner's decision of 2026-11-29, marked in each cycle. |
+| V120S | nd-120 repository, working copy of 2026-11-30 (uncommitted changes on top of commit 4b6d27fe; line numbers are from that working copy and will move when nd-120 commits), Verilog: CPU-BOARD-3202/circuit/BIF_BCTL_BDRV_7.v and BIF_BCTL_SYNC_8.v, DECODE-GateArray/DGA/circuit/DECODE_DGA_COMM.v, PAL/PAL_44801A.v, PAL/PAL_44803A.v | A re-creation of the ND-120 CPU board, its decode gate array and its PALs, not an ND document. Used for the SEMRQ semaphore facts; read from the source text, not measured or simulated. |
 | NDT | ND-100 / General Product Information, ND-100-BUS termination, dated 880630, 2 pages | An ND document: text, a drawing of one terminated line, and a table of every C plug pin with source, used-by (C CPU, D DMA, I I/O, M memory, P power), ohms to GND, ohms to +5V standby, ohms to +5V, volts and a comment. Every value is marked "2X" (one at each end of the bus). A handwritten "BL;" mark on page 1 is not understood. Its source/used codes include D (DMA), which the 1980 table does not use; they are recorded in each signal's termination note and in disagreementsTermination, not merged into direction. |
 | S3202 | ND-120 CPU board 3202D schematic, ID no. 350002DD, print 3202D, 'ND120 CPU,MMU,M', Delilah top level, dated 5/10/87 (nd-120 repository, DesignDocuments/CPU-BOARD-3202/3202-REV-D-OCT-87-600DPI.pdf) | An ND document. Sheet 4 of 50 is the C PLUG: every C pin with its signal name as drawn on the CPU board. |
 
@@ -1396,6 +1404,11 @@ Each fact with the document it came from, the page, and how sure it is (read, in
           "id": "V120P",
           "document": "nd-120 repository, ND-120 Verilog and PAL equations (PAL 44401B note; BIF_BCTL_BDRV_7)",
           "note": "A re-creation of the ND-120 CPU, not an ND document. Gives two gaps no manual gives: data on BD 40 ns before BIOXE, and BINACK 75 ns after BINPUT. Used by the owner's decision of 2026-11-29, marked in each cycle."
+        },
+        {
+          "id": "V120S",
+          "document": "nd-120 repository, working copy of 2026-11-30 (uncommitted changes on top of commit 4b6d27fe; line numbers are from that working copy and will move when nd-120 commits), Verilog: CPU-BOARD-3202/circuit/BIF_BCTL_BDRV_7.v and BIF_BCTL_SYNC_8.v, DECODE-GateArray/DGA/circuit/DECODE_DGA_COMM.v, PAL/PAL_44801A.v, PAL/PAL_44803A.v",
+          "note": "A re-creation of the ND-120 CPU board, its decode gate array and its PALs, not an ND document. Used for the SEMRQ semaphore facts; read from the source text, not measured or simulated."
         },
         {
           "id": "NDT",
@@ -2726,9 +2739,9 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "nd120Verilog": {
               "value": "BREF_n",
               "source": "V120",
-              "page": "Verilog/CPU-BOARD-3202/circuit/ND3202D.v line 72",
+              "page": "Verilog/CPU-BOARD-3202/circuit/ND3202D.v line 72 at commit 4b6d27fe; line 74 in the 2026-11-30 working copy",
               "confidence": "read",
-              "note": "comment gives C-plug position B12"
+              "note": "comment at commit 4b6d27fe gives C-plug position B12; nd-120 is correcting it to A12 (uncommitted). A12 is right: B12 is LOAD (ND3202D.v line 34)."
             },
             "kicadNet": {
               "value": "BREF",
@@ -3216,6 +3229,53 @@ Each fact with the document it came from, the page, and how sure it is (read, in
             "page": "sheet 4 of 50 (C PLUG), PDF page 4; source/used from the 880630 table page 2",
             "confidence": "read",
             "note": "'Semaphore request' is the expansion in the ND-120 Verilog comments (SEMaphore REQest); the ND documents read here give only the name."
+          },
+          "purpose": {
+            "value": "Bus lock for an indivisible read-then-write (test-and-set, lock words): while it is held, the master that asked keeps the bus and the memory for its next cycle, so a DMA master or another CPU cannot slip a cycle in between the read and the write.",
+            "source": "V120S",
+            "page": "BIF_BCTL_BDRV_7.v lines 177-214; PAL_44801A.v lines 101, 112, 126, 140; PAL_44803A.v lines 100-120",
+            "confidence": "inferred",
+            "note": "Worked out from the ND-120 Verilog logic below, not from an ND document. No ND manual text describing SEMRQ has been found."
+          },
+          "cpuDrive": {
+            "value": "SEMRQ~ = NAND(CBWRITE~, SSEMA AND CACT). The CPU pulls the line low during its own bus cycle (CACT) when that cycle is a read (CBWRITE~ high) and SSEMA is set.",
+            "source": "V120S",
+            "page": "CPU-BOARD-3202/circuit/BIF_BCTL_BDRV_7.v lines 177-182 (NAND GATES_2, output s_out_2a_8), 209-214 (GATES_6: SSEMA~ and CACT~ both inverted, so SSEMA AND CACT), line 151 (SEMRQ_n = s_out_2a_8)",
+            "confidence": "read",
+            "note": "Gate position 2A is from the Verilog net name; that it is a 7438 open-collector part is from the NDInsight note (cpuCardDriver), the Verilog does not name the chip type. Not confirmed on the 3202 schematic."
+          },
+          "ssema": {
+            "value": "SSEMA is a flip-flop in the ND-120 decode gate array: chip A181 (F924), output Q3, data input D3 from NAND gate A206.",
+            "source": "V120S",
+            "page": "DECODE-GateArray/DGA/circuit/DECODE_DGA_COMM.v lines 1069-1084 (A181), lines 318-321 (A206)",
+            "confidence": "read",
+            "note": "OPEN: which ND instruction or microcode step sets SSEMA is not traced past gate A206."
+          },
+          "cpuReceive": {
+            "value": "The CPU reads the line back through 74F244 at 5C as ISEMRQ~, and two Am29C821 register stages (CHIP_3D, CHIP_4D) later it is SEMRQ50~.",
+            "source": "V120S",
+            "page": "CPU-BOARD-3202/circuit/BIF_BCTL_SYNC_8.v lines 23, 42, 98, 122, 129-200",
+            "confidence": "read",
+            "note": "74F244 at 5C is from the 3202 schematic sheet 4 of 50 (see direction)."
+          },
+          "busArbiter": {
+            "value": "PAL 44801A: SEM = (SEMRQ50 AND BDRY25) OR (SEM AND not ACT), held until the master's bus activity ends. While SEM is set the same master gets the bus for its next cycle (CPU through the SEMAPHORE terms of CACT and IOD, a DMA master through BRQ50 AND SEM AND GNT); refresh and the other requesters wait, since their terms need SEM low.",
+            "source": "V120S",
+            "page": "PAL/PAL_44801A.v line 140 (SEM), lines 101, 126 (CPU SEMAPHORE terms), line 112 (GNT SEMAPHORE term)",
+            "confidence": "read"
+          },
+          "memoryArbiter": {
+            "value": "PAL 44803A: SSEMA AND CGNT sets CSEM, which keeps the board memory granted to the CPU to the end of its second cycle; SEMRQ50 AND BGNT sets BSEM, the same for a bus master. The CSEM~ and BSEM~ output pins are not connected.",
+            "source": "V120S",
+            "page": "PAL/PAL_44803A.v lines 98-107 (CGNT/BGNT with SEMAPHORE terms), 115-120 (CSEM, BSEM), 52-53 (pins n.c.)",
+            "confidence": "read",
+            "note": "This fits the 880630 table's 'used M' (memory)."
+          },
+          "openQuestions": {
+            "value": "Which ND instruction or microcode step sets SSEMA; whether any card other than the CPU drives SEMRQ~; no ND manual description found (the nd-120 notes on ND-06.016.01, Verilog/docs/nd100-bus-dma.md line 114, say that manual has no SEMRQ line - perhaps added for later CPUs, not checked).",
+            "source": "V120S",
+            "page": "see the facts above",
+            "confidence": "open"
           },
           "olderName": {
             "value": "PANREQ",
@@ -8898,7 +8958,7 @@ Each fact with the document it came from, the page, and how sure it is (read, in
       ],
       "disagreementsOtherSources": {
         "value": [
-          "Verilog Verilog/CPU-BOARD-3202/circuit/ND3202D.v line 72: BREF_n commented at B12, ND table has BREF at A12 (B12 is LOAD in the ND table)",
+          "Verilog Verilog/CPU-BOARD-3202/circuit/ND3202D.v line 72 (commit 4b6d27fe; line 74 in the 2026-11-30 working copy, being corrected to A12): BREF_n commented at B12, ND table has BREF at A12 (B12 is LOAD in the ND table)",
           "KiCad J1 A15: net 'INT10', ND table 'BINT10'",
           "KiCad J1 A16: net 'INT12', ND table 'BINT12'",
           "name: ND 'SEMRQ' is 'SEMRQ_n_IN / SEMRQ_n_OUT' in the Verilog (agrees; the 1980 table's older name is PANREQ)",
