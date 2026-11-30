@@ -1049,7 +1049,13 @@ III-2-10 (Fig. III.2.4, III.2.5) gives the ND-100 one. Both are read into the ca
 - **ND-100 bus termination: open, not modelled.** The termination is on the backplane at both
   ends (ND-80.001.2 printed page 40: crate positions 0 and 23 are bus terminations). Photos of
   backwiring 322650 show dual terminator packs marked "BI 899-5 R220/330" and
-  "14-3- 181/391G" (180/390 ohm). Which end of each pair goes to +5 V is not proven, and which
+  "14-3- 181/391G" (180/390 ohm), one set of each at each end of the board, with a hand-soldered
+  red wire between the two yellow 181/391G packs at both ends (purpose not known). Photos and
+  description: norsk-data.com hardware/nd-other/nd-322650.html, also in the ND PCB catalogue
+  (folder 322650): "PCB 6027 - ND-100 backwiring 20 Pos", 21 card positions (the title says 20),
+  position 1 only for the CPU card, 4 layers, 105 x 435 mm, print A, ECO B; power -15, +15, +12,
+  +5, +5 standby, ground, plus power-fail sense, memory inhibit and an.ret. The back holds no
+  parts. Which end of each pair goes to +5 V is not proven, and which
   lines each pack terminates is open, so no level is set; an ND-100 let-go line reads Z.
   ND-06.016.01 Figure II.4.2 "Bus Termination Circuitry" is about ending a bus cycle (the
   timeout), not the resistors, so it is not a source for this. The source needed is
