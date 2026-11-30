@@ -3254,7 +3254,7 @@
       "note": "Card position code, one per slot (ND-06.016.01 Appendix F.2). Not bused (inferred: a position code must differ from slot to slot). How the 324409 backwiring sets it (tied to ground, +5V or left open) is not known: open. Not terminated (ND-100-BUS termination (880630): no resistors on PA0-3, IN/OUT CONTR, IN/OUT IDENT, IN/OUT GRANT)."
     },
     {
-      "name": "PANREQ",
+      "name": "SEMRQ",
       "active": "low",
       "pins": [
         {
@@ -3288,7 +3288,7 @@
           "note": "SEMRQ is terminated 180/390 ohm to +5V and ground at both ends (READ, ND-100-BUS termination (880630)); this pack pin is a layout choice of this design, the real board's pin is OPEN"
         }
       ],
-      "note": "ND-100 bus line a17. Named PANREQ in ND-06.016.01 Appendix F.2 (catalog/signals/nd-bus-nd100.json), SEMRQ in ND-100 / General Product Information, ND-100-BUS termination, dated 880630, 2 pages (source CPU, used by memory, 180/390 ohm to +5V). The earlier sheet took it as a per-slot position code; the termination document makes it a bused, terminated line. Termination: 180/390 ohm to +5V/GND, 3.4 V at each end (ND-100-BUS termination (880630))."
+      "note": "ND-100 bus line a17, SEMRQ~ (semaphore request, active low): source CPU, used by memory, 180/390 ohm to +5V (ND-100 / General Product Information, ND-100-BUS termination, dated 880630, 2 pages); drawn SEMRQ~ at C A17 on the ND-120 3202 CPU board, sheet 4 of 50, into 74F244 at 5C (owner's decision 2026-11-30, catalog/signals/nd-bus-nd100.json). Older name PANREQ in ND-06.016.01 Appendix F.2 (1980). The earlier sheet took it as a per-slot position code; the termination document makes it a bused, terminated line. Termination: 180/390 ohm to +5V/GND, 3.4 V at each end (ND-100-BUS termination (880630))."
     }
   ],
   "layout": {

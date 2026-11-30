@@ -1064,7 +1064,7 @@ III-2-10 (Fig. III.2.4, III.2.5) gives the ND-100 one. Both are read into the ca
   GRANT and CONTR chains not terminated. The 180 or 220 ohm resistor goes to +5V, the 390 or 330
   ohm to ground. So polarity, values and which lines are READ now. Still open: which pack
   and pack pin carries which line on a real board, and the meaning of the red wires. Its
-  disagreements with the 1980 table (a17 SEMRQ vs PANREQ, b18 BPARERR vs BPERR, source/used
+  disagreements with the 1980 table (a17 SEMRQ vs PANREQ - settled by the owner 2026-11-30: SEMRQ, active low, PANREQ kept as the older name; b18 BPARERR vs BPERR, source/used
   codes) are listed in that file's `disagreementsTermination`, not settled.
   **Modelled 2026-11-30 (owner's decision):** an undriven terminated ND-100 line sits HIGH (H);
   the lines are active low, so high is not active (BD: data bit 0). Each of the 50 terminated

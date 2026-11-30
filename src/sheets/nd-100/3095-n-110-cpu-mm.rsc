@@ -398,6 +398,12 @@
         "confidence": "inferred"
       },
       {
+        "signal": "SEMRQ",
+        "what": "driven by the CPU (880630 table: source C, used M; semaphore request, active low)",
+        "source": "catalog/signals/nd-bus-nd100.json: ND-100 / General Product Information, ND-100-BUS termination, dated 880630, page 2 table: a17 SEMRQ, source C (CPU), used M (memory); owner's decision 2026-11-30 (the 1980 table's older name PANREQ gave source I). That ND-110 uses the same plug C is stated in NDInsight only, so for this card it is inferred.",
+        "confidence": "inferred"
+      },
+      {
         "signal": "BINPUT",
         "what": "driven by the CPU (table: source CI, used CM; seen from an I/O card: out, wired OR (shared))",
         "source": "catalog/signals/nd-bus-nd100.json: ND-06.016.01 NORD-100 Input/Output System, Appendix F.2 NORD-100 Backplane Table, printed page F-2, PDF page 214 (read from the page image), source column names C (CPU). The table is the NORD-100 bus table; that ND-110 and ND-120 use the same plug C is stated in NDInsight only (catalogue machineNote), not in an ND manual here, so for this card it is inferred.",

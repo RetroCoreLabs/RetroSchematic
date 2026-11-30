@@ -75,6 +75,11 @@
       "id": "NDT",
       "document": "ND-100 / General Product Information, ND-100-BUS termination, dated 880630, 2 pages",
       "note": "An ND document: text, a drawing of one terminated line, and a table of every C plug pin with source, used-by (C CPU, D DMA, I I/O, M memory, P power), ohms to GND, ohms to +5V standby, ohms to +5V, volts and a comment. Every value is marked \"2X\" (one at each end of the bus). A handwritten \"BL;\" mark on page 1 is not understood. Its source/used codes include D (DMA), which the 1980 table does not use; they are recorded in each signal's termination note and in disagreementsTermination, not merged into direction."
+    },
+    {
+      "id": "S3202",
+      "document": "ND-120 CPU board 3202D schematic, ID no. 350002DD, print 3202D, 'ND120 CPU,MMU,M', Delilah top level, dated 5/10/87 (nd-120 repository, DesignDocuments/CPU-BOARD-3202/3202-REV-D-OCT-87-600DPI.pdf)",
+      "note": "An ND document. Sheet 4 of 50 is the C PLUG: every C pin with its signal name as drawn on the CPU board."
     }
   ],
   "cycles": [
@@ -1851,21 +1856,21 @@
       }
     },
     {
-      "name": "PANREQ",
-      "group": "position code",
+      "name": "SEMRQ",
+      "group": "control",
       "active": {
         "value": "low",
-        "source": "N100",
-        "page": "Appendix F and F.1",
+        "source": "S3202",
+        "page": "sheet 4 of 50 (C PLUG), PDF page 4",
         "confidence": "read",
-        "note": "'All logic signals have active low TTL levels'; suffix 0 = active low, 1 = active high"
+        "note": "drawn SEMRQ~ (negated) at C A17; inside the card it is ISEMRQ~. Owner's decision 2026-11-30: a17 is SEMRQ, active low. The 880630 table names it SEMRQ but does not mark it negated."
       },
       "direction": {
         "value": "out",
-        "source": "N100",
-        "page": "Appendix F.2 NORD-100 Backplane Table, printed page F-2, PDF page 214 (read from the page image)",
-        "confidence": "inferred",
-        "note": "table: source I, used C"
+        "source": "NDT",
+        "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
+        "confidence": "read",
+        "note": "880630 table: source C (CPU), used M (memory). The 3202 CPU board also reads it back: C A17 goes into 74F244 at 5C (pin 4, 1A1, out on pin 16, 1Y1, ISEMRQ~), sheet 4 of 50."
       },
       "pins": {
         "value": [
@@ -1880,10 +1885,18 @@
         "confidence": "read"
       },
       "description": {
-        "value": "Card position code; gives the device numbers of analogue and digital process interfaces.",
+        "value": "Semaphore request: driven by the CPU, used by memory (880630 table: source C, used M). On the ND-120 3202 CPU board the line is SEMRQ~ at C A17 and comes in through 74F244 at 5C as ISEMRQ~.",
+        "source": "S3202",
+        "page": "sheet 4 of 50 (C PLUG), PDF page 4; source/used from the 880630 table page 2",
+        "confidence": "read",
+        "note": "'Semaphore request' is the expansion in the ND-120 Verilog comments (SEMaphore REQest); the ND documents read here give only the name."
+      },
+      "olderName": {
+        "value": "PANREQ",
         "source": "N100",
-        "page": "Appendix F.2 Logic Signals, Alphabetically, PDF/OCR pages 215-218",
-        "confidence": "read"
+        "page": "Appendix F.2 NORD-100 Backplane Table, printed page F-2, PDF page 214 (read from the page image)",
+        "confidence": "read",
+        "note": "The 1980 table names a17 PANREQ, source I, used C. Its description in the 1980 list ('Card position code; gives the device numbers of analogue and digital process interfaces', Appendix F.2 Logic Signals, PDF/OCR pages 215-218) was filed here by mistake and is not this pin's meaning; the spreadsheet's 'control panel wants to communicate with the CPU' (Panel Request) is the old meaning of the PANREQ name. The 880630 document and the 3202 CPU board both name the pin SEMRQ."
       },
       "cpuCardDriver": {
         "value": "3202D CPU drives it with 7438 (open collector) and reads it through 74F244 without pull-up; CPU schematic name SEMREQ",
@@ -1930,7 +1943,7 @@
         "source": "XL",
         "page": "sheet Signal Names, row A17",
         "confidence": "inferred",
-        "note": "second-hand; the ND manual fact in 'description' stays the authority",
+        "note": "second-hand; this is the old meaning of the 1980 name PANREQ, not the SEMRQ meaning",
         "name": "Panel Request",
         "value": "Signal indicating that the control panel wants to communicate with the CPU"
       },
@@ -1939,7 +1952,7 @@
         "source": "NDT",
         "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
         "confidence": "read",
-        "note": "one 180 ohm pull-up and one 390 ohm pull-down at EACH end of the bus (four resistors per line, \"2X\" in the table); the line rests at 3.4 V (drawing on page 1); DIL resistor packs; the 880630 table names this pin SEMRQ; 880630 table source C, used M"
+        "note": "one 180 ohm pull-up and one 390 ohm pull-down at EACH end of the bus (four resistors per line, \"2X\" in the table); the line rests at 3.4 V (drawing on page 1); DIL resistor packs; 880630 table source C, used M"
       },
       "idle": {
         "value": {
@@ -7562,8 +7575,8 @@
       "Verilog Verilog/CPU-BOARD-3202/circuit/ND3202D.v line 72: BREF_n commented at B12, ND table has BREF at A12 (B12 is LOAD in the ND table)",
       "KiCad J1 A15: net 'INT10', ND table 'BINT10'",
       "KiCad J1 A16: net 'INT12', ND table 'BINT12'",
-      "name: ND 'PANREQ' is 'SEMRQ_n_IN / SEMRQ_n_OUT' in the Verilog",
-      "KiCad J1 A17: net 'SEMREQ', ND table 'PANREQ'",
+      "name: ND 'SEMRQ' is 'SEMRQ_n_IN / SEMRQ_n_OUT' in the Verilog (agrees; the 1980 table's older name is PANREQ)",
+      "KiCad J1 A17: net 'SEMREQ', catalogue 'SEMRQ' (spelling only)",
       "name: ND 'BMCL' is 'MCL' in the Verilog",
       "KiCad J1 C15: net 'INT11', ND table 'BINT11'",
       "KiCad J1 C16: net 'INT13', ND table 'BINT13'",
@@ -7648,7 +7661,7 @@
   },
   "disagreementsTermination": {
     "value": [
-      "a17: the 1980 table names it PANREQ (source I, used C) and this catalogue files it as a position code; the 880630 table names it SEMRQ (source C, used M) and terminates it 180/390 to +5V like a bus control line. The NDInsight spreadsheet, the ND-120 Verilog (SEMRQ_n) and the KiCad card (SEMREQ) side with SEMRQ.",
+      "a17: SETTLED by the owner 2026-11-30: the signal is SEMRQ, active low, source C (CPU), used M (memory), as in the 880630 table and on the 3202 CPU board (sheet 4 of 50: C A17 SEMRQ~ into 74F244 at 5C, ISEMRQ~). The 1980 table's PANREQ (source I, used C) is kept as the older name; the earlier 'position code' filing was wrong.",
       "b18: 1980 BPERR, used CX; 880630 BPARERR, used C.",
       "PA0-PA3 (c13, a13, c14, a14): 1980 used I; 880630 used M.",
       "BMINH b23: 1980 source P, used CM; 880630 source C, used DM.",
@@ -7661,6 +7674,6 @@
     "source": "NDT",
     "page": "page 1 text and drawing, page 2 table (transcribed from the owner's page scans, 2026-11-30)",
     "confidence": "read",
-    "note": "Recorded, not settled: neither table was changed. The 880630 document is eight years later than the 1980 manual and may describe a later bus."
+    "note": "Recorded, not settled: neither table was changed. The 880630 document is eight years later than the 1980 manual and may describe a later bus. Exception: a17 was settled by the owner on 2026-11-30 (see the first entry)."
   }
 }

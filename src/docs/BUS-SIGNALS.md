@@ -310,7 +310,7 @@ X = bus expander).
 | PA3 |  | position code | low | in | C a14 | Card position code; gives the device numbers of analogue and digital process interfaces. | read |
 | BINT10 |  | interrupt | low | out, wired OR (shared) | C a15 | Interrupt line. BINT10 has the lowest priority. Wired OR line. | read |
 | BINT12 |  | interrupt | low | out, wired OR (shared) | C a16 | Interrupt line. BINT10 has the lowest priority. Wired OR line. | read |
-| PANREQ |  | position code | low | out | C a17 | Card position code; gives the device numbers of analogue and digital process interfaces. | read |
+| SEMRQ |  | control | low | out | C a17 | Semaphore request: driven by the CPU, used by memory (880630 table). Older name PANREQ (1980 table). | read |
 | BINPUT |  | control | low | out, wired OR (shared) | C a18 | Bus Input, signalled by a unit that will send data. I/O interfaces must wait for BINACK before enabling data and BDRY. Wired OR line. | read |
 | BDRY |  | address+data | low | bidir | C a19 | Shared (multiplexed) data and address bus, 24 bits. Bit 0 is the least significant. | read |
 | BAPR |  | control | low | bidir, wired OR (shared) | C a20 | Bus Address Present on the shared data and address bus. Wired OR line. | read |
@@ -399,11 +399,11 @@ difference found:
 | Verilog | line 72 comment | BREF at B12 | BREF at a12 (b12 is LOAD) |
 | Verilog | line 76 comment | BMEM at C28 | BMEM at c20 (c28 is +12V) |
 | Verilog | line 79 | port `MCL` | BMCL |
-| Verilog | lines 53-54 | `SEMRQ_n` (SEMREQ) | PANREQ |
+| Verilog | lines 53-54 | `SEMRQ_n` (SEMREQ) | SEMRQ (1980: PANREQ) |
 | Verilog | line 73 | drives BERROR | BERROR is for future extensions only (E/E) |
 | Verilog | ports | no port for BPERR, BMINH, BLANK, PA0-3, INIDENT, INGRANT, BCRQ, INCONTR, OUTCONTR; RESTART (b13) is noted as not connected | - |
 | KiCad | a15, a16, c15, c16, c17 | nets INT10, INT12, INT11, INT13, INT15 | BINT10, BINT12, BINT11, BINT13, BINT15 |
-| KiCad | a17 | net SEMREQ | PANREQ |
+| KiCad | a17 | net SEMREQ | SEMRQ (1980: PANREQ) |
 
 Not disagreements, but worth knowing: every KiCad pin position agrees with the ND table; that
 card leaves pins 25-31 of all rows unconnected (so it takes +5 V on pin 2 only); pin 1 of each
@@ -449,7 +449,7 @@ File names below are relative to that folder.
 | 2 | ND3202D.v:76 | BMEM_n comment: C-plug C28 | BMEM is c20 (c28 is +12V) | **wrong** (comment) |
 | 3 | ND3202D.v:79, 768 | port `MCL` = ~s_mcl, "MCL~ (after negation)" | BMCL, active low | name lacks BMCL and `_n`; the port is low when s_mcl is high, which is right only if s_mcl is active high (IO_37.v:86, 317 passes it through) - cannot tell without the IO_37 logic |
 | 4 | ND3202D.v:79 | MCL is an output only | BMCL source CI, used CMI: other cards may also pull it (wired OR) and the CPU uses it | **wrong / missing**: the model cannot be master-cleared from the bus |
-| 5 | ND3202D.v:53-54 | SEMRQ_n_IN / SEMRQ_n_OUT at A17 | PANREQ at a17, source I, used C: the CPU only reads it | name differs; the CPU driving it (7438 per NDInsight) is not in the manual - cannot tell |
+| 5 | ND3202D.v:53-54 | SEMRQ_n_IN / SEMRQ_n_OUT at A17 | PANREQ at a17, source I, used C: the CPU only reads it | settled 2026-11-30 by the owner: SEMRQ, source CPU, used memory (880630 table; 3202 sheet 4 of 50, 74F244 at 5C); the CPU driving it (7438 per NDInsight) is not in the manual - cannot tell |
 | 6 | ND3202D.v:73; BIF_BCTL_BDRV_7.v:253 | BERROR_n driven low on bus timeout (TOUT) | BERROR source E / used E (future extensions only) | **differs from the manual**; the Verilog follows the 3202D schematic per its comments - cannot tell which is right for ND-120 |
 | 7 | ND3202D.v:36 | RESTART (b13) not connected to any logic | RESTART source I, used C | **differs**: the manual says the CPU uses it |
 | 8 | ND3202D.v:956 | BPERR not a port; the internal input is tied to 1, "DISABLE BUS PARITY ERROR" | BPERR source M, used C and X | **missing** (switched off on purpose) |

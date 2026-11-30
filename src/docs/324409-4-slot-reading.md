@@ -27,8 +27,8 @@ become a KiCad board. Every pin carries read / inferred / open as the format ask
 
 Every C plug signal except the chains and the position codes PA0-PA3 is one net across all 4
 slots: BD0-BD23, BDRY, BDAP, BREF, BINT10-13 and BINT15, BINPUT, BAPR, LOAD, RESTART, RUN,
-CONTINUE, STOP, BLANK, BPERR, BINACK, BMCL, BERROR, BCRQ, BMINH, BREQ, BIOXE, BMEM, and a17
-(PANREQ in the 1980 table, SEMRQ in the 880630 termination document). BINT14 has no pin in
+CONTINUE, STOP, BLANK, BPERR, BINACK, BMCL, BERROR, BCRQ, BMINH, BREQ, BIOXE, BMEM, and SEMRQ
+(a17; older name PANREQ in the 1980 table). BINT14 has no pin in
 either table, so it is not on the sheet.
 
 ## Chains - INFERRED, ends OPEN
@@ -48,10 +48,11 @@ PA0-PA3 (c13, a13, c14, a14) give each slot its own code, so they cannot be buse
 sets them (to ground, to +5V, or not at all) is not known; each slot's pin is a signal of its own
 on the sheet. They are not terminated (880630 document, below).
 
-a17 was a position code on the first version of this sheet (the catalogue files PANREQ in that
-group). The 880630 document names it SEMRQ, source CPU, used by memory, and terminates it at
-both ends like a control line, so the sheet now buses it. The disagreement is recorded in
-`catalog/signals/nd-bus-nd100.json` (`disagreementsTermination`), not settled.
+a17 was a position code on the first version of this sheet (the catalogue then filed it as
+PANREQ in that group). It is SEMRQ~, semaphore request, active low: source CPU, used by memory,
+terminated at both ends like a control line (880630 document), and drawn SEMRQ~ at C A17 on the
+ND-120 3202 CPU board, sheet 4 of 50, into 74F244 at 5C. Settled by the owner on 2026-11-30;
+PANREQ stays in `catalog/signals/nd-bus-nd100.json` as the 1980 table's older name.
 
 ## Power - INFERRED / OPEN
 
@@ -89,7 +90,7 @@ How the sheet does it, at each end (RN-L* at slot 1, RN-R* at slot 4):
 | RN-x2 | 4610X104_221/331 | BD8-BD15 | GND | +5V |
 | RN-x3 | 4610X104_221/331 | BD16-BD23 | GND | +5V |
 | RN-x4 | 4610X104_181/391 | LOAD BREQ RESTART RUN BINT10 CONTINUE BINT11 BINT12 | GND | +5V |
-| RN-x5 | 4610X104_181/391 | STOP BINT13 PANREQ BLANK BINT15 BINPUT BPERR BDAP | GND | +5V |
+| RN-x5 | 4610X104_181/391 | STOP BINT13 SEMRQ BLANK BINT15 BINPUT BPERR BDAP | GND | +5V |
 | RN-x6 | 4610X104_181/391 | BIOXE BAPR BERROR BCRQ (pins 6-9 free) | GND | +5V |
 | RN-x7 | 4608X104_181/391 | BREF BDRY BINACK BMCL BMEM BMINH | GND | +5V standby |
 
