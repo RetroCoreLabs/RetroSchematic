@@ -183,8 +183,8 @@ net SINACK: 27C.11 27C.12
 net SINPUT: 27C.13
 net SRIOXE: 27C.1
 net SLIDENT: 27C.2 27C.3 2A.9
-net 28C_5: 28C.5
-net 28C_6: 28C.6 27C.5
+net TOMEM: 28C.5
+net TOMEM~: 28C.6 27C.5
 net SERROR: 26C.9
 net 26C_8: 26C.8 24D.13 2B.4
 net DMAERR: 24D.12 25C.9
@@ -225,3 +225,6 @@ note 29B photo check 2026-11-30 (350007-component-side-A.jpg, cell from the shee
 note 30B photo check 2026-11-30 (350007-component-side-A.jpg, cell from the sheet's pcb grid): READ: the chip there is marked MC74F74N; it matches the drawing's type.
 note 30C photo check 2026-11-30 (350007-component-side-A.jpg, cell from the sheet's pcb grid): READ: a VALOR DL2182 100ns delay line is fitted here, not the HY5010-100 the drawing names (both are 100 ns delay lines).
 note 26A photo check 2026-11-30 (350007-component-side-A.jpg, cell from the sheet's pcb grid): OPEN: a chip stands at the cell but its print is too faint on the photo to read.
+note 28C pin 5 is wired to the dot on the TOMEM line (high-zoom check 2026-11-30), so 28C pin 6 is TOMEM~ (no name printed) and feeds 27C pin 5.
+note 27C 74S64: the drawing draws its AND groups as 9,10,11 / 12,13,1 / 2,3 / 4,5,6, which is not how the chip is built. The datasheet groups (catalogue 74S64, TI 1976 page 5-20) are ABCD = 1,11,12,13, EF = 2,3, GHI = 4,5,6, JK = 9,10. The pin numbers are read as printed; the grouping follows the datasheet, which gives STRANS~ = NOT(SRIOXE.SINACK.SINPUT + SLIDENT + SLGRANT.TOMEM~.SDOEN~ + TOMEM.SLGRANT).
+note OPEN: 29B pin 12 is printed ADDRESS, not SADDRESS. INFERRED to be SADDRESS (30B pin 8), because the floppy copy of this circuit uses ADDRESS = 9D pin 8, the same flip-flop output. Not joined until settled.

@@ -197,6 +197,29 @@ card's own logic, and the sheet holds none of it yet (an IOX played on it today 
 because the boxes are not filled, which says nothing about the card). Tests follow once
 S_ND_INT is read (docs/BUGS.md B36).
 
+## Corrections after a second check (2026-11-30)
+
+A read-only look over the S_ND_INT and F_ND_INT readings found four points. Each was checked on
+the page image at high zoom before anything was changed.
+
+- **Sheet 22, 28D pin 8.** The output of 28D (74LS10) pin 8 goes to 26C pin 13 on a wire with
+  no name. `SDMAINP~` is a separate wire that enters 26C pin 12. The old reading put 28D pin 8
+  on `SDMAINP~`, which gave that signal two drivers (28D pin 8 and 27B pin 11 on sheet 23).
+  Now: net `28D_8` = 28D.8, 26C.13; `SDMAINP~` = 26C.12 and 27B.11 only.
+- **Sheet 23, 28C pin 5.** The input of the 74F04 at 28C pin 5 is wired to the dot on the
+  `TOMEM` line, so its output, 28C pin 6, is `TOMEM~` (not printed; named after what it is).
+  It feeds 27C pin 5.
+- **74S64 at 27C (sheet 23) and 11H (sheet 9).** The drawing draws the four AND groups as
+  9,10,11 / 12,13,1 / 2,3 / 4,5,6. The chip is built as ABCD = 1,11,12,13, EF = 2,3,
+  GHI = 4,5,6, JK = 9,10 (catalog/chips/74S64.json, TI 1976 page 5-20). The pin numbers are
+  read as printed; the datasheet grouping is the one used, and it gives sensible logic:
+  `STRANS~` = NOT(SRIOXE.SINACK.SINPUT + SLIDENT + SLGRANT.TOMEM~.SDOEN~ + TOMEM.SLGRANT), and
+  the same shape on the floppy side for `TRANS~`. The readings record this as a note on each
+  chip; the gate line keeps the plain list of input pins.
+- **Open, not changed: sheet 23, 29B pin 12** is printed `ADDRESS`, not `SADDRESS`. Inferred
+  to be `SADDRESS` (30B pin 8), because the floppy copy of this circuit uses `ADDRESS` = 9D
+  pin 8, the same flip-flop output. It stays a separate net until settled.
+
 ## Chips named by the board list (not yet checked on the drawing)
 
 `pcb.json` and the sintran.com mirror page list AM9517 (DMA), FD1797 (floppy controller),
