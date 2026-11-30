@@ -105,7 +105,7 @@ namespace RetroSchematic.Mcp
                 throw new McpException("Could not open " + path + ": " + e.Message, e);
             }
             // the source pages and photos: inside the zip of a .rsx, linked from a .rsc
-            _editor = new SheetEditor(n, Catalog(path)) { ReadOnly = !edit, Files = SheetAttachments.Load(path) };
+            _editor = new SheetEditor(n, Catalog(path)) { ReadOnly = !edit, Files = SheetAttachments.Load(path), OpenedFile = path };
             _path = path;
             // the page analyses belong to the sheet that was open before
             _analyses.Clear();
@@ -523,6 +523,13 @@ namespace RetroSchematic.Mcp
         {
             SheetEditor e = Open();
             string target = string.IsNullOrEmpty(path) ? _path ?? throw new McpException("This sheet has never been saved; give a path.") : path;
+            // the window owns a card it has open: it saves it (window_save), never this copy
+            if (File.Exists(target) && WindowClient.ListWindows().Count > 0)
+            {
+                string? pipe = WindowWithFile(target).GetAwaiter().GetResult();
+                if (pipe != null)
+                    throw new McpException("The window " + pipe + " has " + target + " open, so only the window saves it: use window_save. This copy was not written.");
+            }
             try
             {
                 e.Save(target);

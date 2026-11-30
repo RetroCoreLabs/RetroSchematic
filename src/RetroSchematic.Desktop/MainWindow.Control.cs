@@ -1,0 +1,294 @@
+//
+// SPDX-License-Identifier: MIT
+// Copyright (c) 1985-2026 Ronny Hansen
+// RetroCore Labs — https://github.com/RetroCoreLabs
+// RetroSchematic - viewer for Norsk Data circuit diagrams
+//
+
+using System;
+using System.Collections.Generic;
+using System.Globalization;
+using System.IO;
+using System.Text;
+using Avalonia.Controls;
+using Avalonia.Input;
+using Avalonia.Interactivity;
+using RetroSchematic.Model;
+using RetroSchematic.Render;
+
+namespace RetroSchematic.Desktop
+{
+    /// <summary>
+    /// The window link topics that change the window (docs/manual-verify.md): open a card file,
+    /// show the Original view at a page, turn the box review on, pick a box, set the kind shown,
+    /// set a verdict and save. Each does what the person's own clicks do. The window owns the
+    /// card it has open: verdicts sent here go into the window's memory, and only the window's
+    /// save writes them. Also the review keys: A accept, R reject, F fix, U not checked, N next.
+    /// </summary>
+    public partial class MainWindow
+    {
+        private bool _reviewKeysHooked;
+
+        /// <summary>
+        /// The review as text: card file, unsaved changes, review on, kind shown, the box picked
+        /// and the counts (the <see cref="WindowTopics.ReviewState"/> answer).
+        /// </summary>
+        /// <returns>
+        /// One fact per line.
+        /// </returns>
+        public string ReviewStateText()
+        {
+            StringBuilder sb = new();
+            sb.Append("card file: ").Append(_session?.SheetPath ?? "").Append('\n');
+            sb.Append("unsaved changes: ").Append(_session != null && _session.Editor.Modified ? "yes" : "no").Append('\n');
+            sb.Append("view: ").Append(_view).Append('\n');
+            sb.Append("review: ").Append(ReviewOn ? "on" : "off").Append('\n');
+            sb.Append("kind shown: ").Append(ReviewKindFilter.SelectedItem as string ?? KindAll).Append('\n');
+            List<ReviewBox>? boxes = _session?.Editor.Root.ReviewBoxes;
+            sb.Append("picked: ").Append(_reviewPicked > 0 && boxes != null && _reviewPicked <= boxes.Count
+                ? Describe(_reviewPicked, boxes[_reviewPicked - 1]) : "none").Append('\n');
+            if (_session != null)
+            {
+                sb.Append("counts: ").Append(ReviewBoxes.Summary(_session.Editor.Root)).Append('\n');
+                sb.Append("chip: ").Append(ReviewBoxes.Summary(_session.Editor.Root, ReviewBoxes.KindChip)).Append('\n');
+                sb.Append("gate: ").Append(ReviewBoxes.Summary(_session.Editor.Root, ReviewBoxes.KindGate)).Append('\n');
+            }
+            return sb.ToString();
+        }
+
+        /// <summary>
+        /// Picks the next box that is not checked among the boxes the list shows, after the one
+        /// picked (round to the start).
+        /// </summary>
+        /// <returns>
+        /// The box picked (1 = first), or 0 when every box in the list is checked.
+        /// </returns>
+        public int PickNextUnchecked()
+        {
+            List<ReviewBox>? boxes = _session?.Editor.Root.ReviewBoxes;
+            if (boxes == null || _reviewRows.Count == 0)
+                return 0;
+            int start = _reviewRows.IndexOf(_reviewPicked);
+            for (int k = 1; k <= _reviewRows.Count; k++)
+            {
+                int row = (start + k + _reviewRows.Count) % _reviewRows.Count;
+                int index = _reviewRows[row];
+                if (boxes[index - 1].State == ReviewState.NotChecked)
+                {
+                    PickReviewBox(index);
+                    return index;
+                }
+            }
+            return 0;
+        }
+
+        /// <summary>
+        /// Saves the open card file to the file it came from.
+        /// </summary>
+        /// <returns>
+        /// Null when it was saved, else why not.
+        /// </returns>
+        public string? SaveCard()
+        {
+            if (_session?.SheetPath == null)
+                return "No card file is open.";
+            try
+            {
+                _session.SaveAs(_session.SheetPath);
+            }
+            catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException || ex is SheetEditException)
+            {
+                StatusText.Text = "Could not save " + _session.SheetPath + ": " + ex.Message;
+                ShowEditState();
+                return StatusText.Text;
+            }
+            StatusText.Text = "Saved " + _session.SheetPath;
+            ShowEditState();
+            return null;
+        }
+
+        // the control topics; null for a topic that is not one of them
+        private WindowLinkReply? AnswerControl(string topic, string argument)
+        {
+            switch (topic)
+            {
+                case WindowTopics.Open:
+                    return ControlOpen(argument);
+                case WindowTopics.Original:
+                    return ControlOriginal(argument);
+                case WindowTopics.Review:
+                    return ControlReview(argument);
+                case WindowTopics.ReviewKind:
+                    return ControlKind(argument);
+                case WindowTopics.ReviewPick:
+                    return ControlPick(argument);
+                case WindowTopics.ReviewSet:
+                    return ControlSet(argument);
+                case WindowTopics.ReviewState:
+                    return WindowLinkReply.FromText(ReviewStateText());
+                case WindowTopics.Save:
+                    {
+                        string? why = SaveCard();
+                        return why == null ? WindowLinkReply.FromText("Saved " + _session!.SheetPath + ".\n" + ReviewStateText()) : WindowLinkReply.FromError(why);
+                    }
+                default:
+                    return null;
+            }
+        }
+
+        private WindowLinkReply ControlOpen(string path)
+        {
+            if (path.Length == 0)
+                return WindowLinkReply.FromError("open needs the card file's path.");
+            if (!File.Exists(path))
+                return WindowLinkReply.FromError("There is no file " + path + ".");
+            if (_session != null && _session.Editor.Modified)
+                return WindowLinkReply.FromError("The window has unsaved changes in " + (_session.SheetPath ?? "a new sheet") + ". Save them first (window_save), or close them in the window.");
+            try
+            {
+                OpenSheet(path);
+            }
+            catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException || ex is NetlistException || ex is System.Text.Json.JsonException)
+            {
+                return WindowLinkReply.FromError("Could not open " + path + ": " + ex.Message);
+            }
+            return WindowLinkReply.FromText("Opened " + path + ".\n" + ReviewStateText());
+        }
+
+        private WindowLinkReply ControlOriginal(string argument)
+        {
+            if (_session == null)
+                return WindowLinkReply.FromError("No card is open.");
+            ShowView(ViewOriginal);
+            if (argument.Length > 0)
+            {
+                if (!int.TryParse(argument, NumberStyles.Integer, CultureInfo.InvariantCulture, out int page) || page < 1 || page > PagePicker.ItemCount)
+                    return WindowLinkReply.FromError("The page is a number from 1 to " + PagePicker.ItemCount.ToString(CultureInfo.InvariantCulture) + ", not '" + argument + "'.");
+                PagePicker.SelectedIndex = page - 1;
+            }
+            RefreshState();
+            return WindowLinkReply.FromText("Showing " + State.ViewText + ".\n");
+        }
+
+        private WindowLinkReply ControlReview(string argument)
+        {
+            if (_session == null)
+                return WindowLinkReply.FromError("No card is open.");
+            bool on = argument.Trim().ToLowerInvariant() switch
+            {
+                "on" or "" => true,
+                "off" => false,
+                _ => throw new ArgumentException("review takes on or off, not '" + argument + "'."),
+            };
+            if (on)
+                ShowView(ViewOriginal);
+            ShowReview(on);
+            return WindowLinkReply.FromText(ReviewStateText());
+        }
+
+        private WindowLinkReply ControlKind(string argument)
+        {
+            string k = argument.Trim().ToLowerInvariant();
+            if (k != ReviewBoxes.KindChip && k != ReviewBoxes.KindGate && k != "all" && k.Length > 0)
+                return WindowLinkReply.FromError("The kind is chip, gate or all, not '" + argument + "'.");
+            FilterReviewKind(k == ReviewBoxes.KindChip || k == ReviewBoxes.KindGate ? k : null);
+            return WindowLinkReply.FromText(ReviewStateText());
+        }
+
+        private WindowLinkReply ControlPick(string argument)
+        {
+            if (!ReviewOn)
+                return WindowLinkReply.FromError("The box review is not on (review on first).");
+            string a = argument.Trim().ToLowerInvariant();
+            if (a == "next" || a.Length == 0)
+            {
+                if (PickNextUnchecked() == 0)
+                    return WindowLinkReply.FromText("Every box in the list is checked.\n" + ReviewStateText());
+                return WindowLinkReply.FromText(ReviewStateText());
+            }
+            int count = _session!.Editor.Root.ReviewBoxes?.Count ?? 0;
+            if (!int.TryParse(a, NumberStyles.Integer, CultureInfo.InvariantCulture, out int index) || index < 1 || index > count)
+                return WindowLinkReply.FromError("The box is a number from 1 to " + count.ToString(CultureInfo.InvariantCulture) + ", or next; not '" + argument + "'.");
+            PickReviewBox(index);
+            return WindowLinkReply.FromText(ReviewStateText());
+        }
+
+        // lines key=value: box, state, comment (empty or missing keeps, '-' removes), x, y, width, height
+        private WindowLinkReply ControlSet(string argument)
+        {
+            if (_session == null)
+                return WindowLinkReply.FromError("No card is open.");
+            Dictionary<string, string> v = new(StringComparer.Ordinal);
+            string[] lines = argument.Split('\n');
+            for (int i = 0; i < lines.Length; i++)
+            {
+                int eq = lines[i].IndexOf('=');
+                if (eq > 0)
+                    v[lines[i].Substring(0, eq).Trim()] = lines[i].Substring(eq + 1).Trim();
+            }
+            int count = _session.Editor.Root.ReviewBoxes?.Count ?? 0;
+            if (!v.TryGetValue("box", out string? bt) || !int.TryParse(bt, NumberStyles.Integer, CultureInfo.InvariantCulture, out int index) || index < 1 || index > count)
+                return WindowLinkReply.FromError("box= is a number from 1 to " + count.ToString(CultureInfo.InvariantCulture) + ".");
+            if (!v.TryGetValue("state", out string? st) || !ReviewBoxes.TryParse(st, out ReviewState state))
+                return WindowLinkReply.FromError("state= is accepted, rejected, fixed or not-checked.");
+            ReviewRect? box = null;
+            if (state == ReviewState.Fixed)
+            {
+                box = new ReviewRect { X = Num(v, "x"), Y = Num(v, "y"), Width = Num(v, "width"), Height = Num(v, "height") };
+                if (!(box.Width > 0) || !(box.Height > 0))
+                    return WindowLinkReply.FromError("A fixed box needs x=, y=, width= and height= in page pixels, width and height above 0.");
+            }
+            // the verdict goes in through the window's own steps, with the comment field set
+            ShowView(ViewOriginal);
+            if (!ReviewOn)
+                ShowReview(true);
+            PickReviewBox(index);
+            if (v.TryGetValue("comment", out string? c) && c.Length > 0)
+                ReviewComment.Text = c == "-" ? "" : c;
+            bool done = box != null ? FixPickedReviewBox(box) : SetPickedReview(state);
+            if (!done)
+                return WindowLinkReply.FromError(ReadStatus.Text ?? "The verdict was not stored.");
+            return WindowLinkReply.FromText(string.Create(CultureInfo.InvariantCulture, $"Box {index} is {ReviewBoxes.Word(state)} in the window (not saved yet: window_save).\n") + ReviewStateText());
+        }
+
+        private static double Num(Dictionary<string, string> v, string key)
+            => v.TryGetValue(key, out string? s) && double.TryParse(s, NumberStyles.Float, CultureInfo.InvariantCulture, out double d) ? d : 0;
+
+        // the review keys work while the review is on and no text field has the keyboard
+        private void HookReviewKeys()
+        {
+            if (_reviewKeysHooked)
+                return;
+            _reviewKeysHooked = true;
+            AddHandler(KeyDownEvent, OnReviewKey, RoutingStrategies.Tunnel);
+        }
+
+        private void OnReviewKey(object? sender, KeyEventArgs e)
+        {
+            if (!ReviewOn || e.KeyModifiers != KeyModifiers.None || e.Source is TextBox)
+                return;
+            switch (e.Key)
+            {
+                case Key.A:
+                    SetPickedReview(ReviewState.Accepted);
+                    break;
+                case Key.R:
+                    SetPickedReview(ReviewState.Rejected);
+                    break;
+                case Key.U:
+                    SetPickedReview(ReviewState.NotChecked);
+                    break;
+                case Key.F:
+                    ArmReviewFix();
+                    break;
+                case Key.N:
+                    if (PickNextUnchecked() == 0)
+                        ReadStatus.Text = "Every box in the list is checked.";
+                    break;
+                default:
+                    return;
+            }
+            e.Handled = true;
+        }
+    }
+}

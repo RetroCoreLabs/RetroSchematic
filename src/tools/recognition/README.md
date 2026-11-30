@@ -28,6 +28,13 @@ not these scripts.
 - These scripts were written to explore, not as a finished tool: some take their settings as
   constants at the top of the file. `rounds.json` gives the exact command of each round.
 
+## Training from the checked review boxes
+
+`scripts/reviewround.py` is one training round from the chip and gate boxes a person checked in
+the window. The MCP tool `review_finish` (or `retroschematic review-finish <src>`) exports the
+boxes and starts it; the held-out pages are fixed in `data/review-heldout.json`. The whole
+procedure is in `src/docs/manual-verify.md`.
+
 ## Running an improvement round
 
 For a person or an LLM agent. One round = make drafts, score them, find the biggest loss, fix

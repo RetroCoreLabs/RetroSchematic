@@ -49,7 +49,50 @@ namespace RetroSchematic.Model
         /// <summary>
         /// Every topic name, in the order they are listed.
         /// </summary>
-        public static readonly string[] All = { Topics, Hello, View, Selection, Problems, Picture };
+        public static readonly string[] All = { Topics, Hello, View, Selection, Problems, Picture, Open, Original, Review, ReviewKind, ReviewPick, ReviewSet, ReviewState, Save };
+
+        /// <summary>
+        /// Opens a card file in the window (argument: the path). Refused while the window has
+        /// unsaved changes.
+        /// </summary>
+        public const string Open = "open";
+
+        /// <summary>
+        /// Shows the Original view (argument: the source page number, or empty for the one shown).
+        /// </summary>
+        public const string Original = "original";
+
+        /// <summary>
+        /// Turns the box review on or off (argument: on or off); on also shows the Original view.
+        /// </summary>
+        public const string Review = "review";
+
+        /// <summary>
+        /// Shows only one kind of box in the review list (argument: chip, gate or all).
+        /// </summary>
+        public const string ReviewKind = "review-kind";
+
+        /// <summary>
+        /// Picks a review box (argument: its number, or next for the next box not checked in the list).
+        /// </summary>
+        public const string ReviewPick = "review-pick";
+
+        /// <summary>
+        /// Sets the verdict of a review box in the window's memory (argument: lines box=, state=,
+        /// and comment=, x=, y=, width=, height= when needed).
+        /// </summary>
+        public const string ReviewSet = "review-set";
+
+        /// <summary>
+        /// The review as the window has it: card file, unsaved changes, review on, kind shown, the
+        /// box picked and the counts.
+        /// </summary>
+        public const string ReviewState = "review-state";
+
+        /// <summary>
+        /// Saves the open card file (the window's own save, File > Save).
+        /// </summary>
+        public const string Save = "save";
 
         /// <summary>
         /// The text of the <see cref="Topics"/> answer.
@@ -66,6 +109,14 @@ namespace RetroSchematic.Model
             sb.Append(Selection).Append(": what is picked (chip, pin, signal, photo box), the traced signal, the Details panel text, the status bar text and the warnings shown\n");
             sb.Append(Problems).Append(": the sheet check of the open sheet and the drawing warnings of what is shown (buses not drawn, rerouted wires, label notes)\n");
             sb.Append(Picture).Append(": a PNG of the drawing area as the window draws it now (never a screen capture)\n");
+            sb.Append(Open).Append(": opens a card file (argument: the path); refused while there are unsaved changes\n");
+            sb.Append(Original).Append(": shows the Original view (argument: source page number, or empty)\n");
+            sb.Append(Review).Append(": turns the box review on or off (argument: on or off)\n");
+            sb.Append(ReviewKind).Append(": shows only chip or gate boxes in the review list (argument: chip, gate or all)\n");
+            sb.Append(ReviewPick).Append(": picks a review box (argument: its number, or next)\n");
+            sb.Append(ReviewSet).Append(": sets a box's verdict in the window (argument lines: box=, state=, comment=, x=, y=, width=, height=)\n");
+            sb.Append(ReviewState).Append(": the card file, unsaved changes, review on, kind shown, the box picked and the counts\n");
+            sb.Append(Save).Append(": saves the open card file\n");
             return sb.ToString();
         }
     }

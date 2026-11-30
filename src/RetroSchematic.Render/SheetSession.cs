@@ -115,6 +115,8 @@ namespace RetroSchematic.Render
         {
             // the source pages and photos: inside the zip for a .rsx, linked for a .rsc
             Editor.Files = SheetAttachments.Load(sheetPath);
+            // a later save is refused if another program saved the file in the meantime
+            Editor.OpenedFile = sheetPath;
         }
 
         /// <summary>

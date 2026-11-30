@@ -19,6 +19,8 @@
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\..\RetroSchematic.Desktop\RetroSchematic.Desktop.csproj" />
+    <!-- the MCP window and review tools, driven against a real headless window -->
+    <ProjectReference Include="..\..\RetroSchematic.Mcp\RetroSchematic.Mcp.csproj" />
   </ItemGroup>
   <ItemGroup>
     <None Include="..\..\sheets\**\*.rsc;..\..\sheets\**\*.rsx;..\..\sheets\**\*.png;..\..\sheets\**\*.jpg" Link="sheets\%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />

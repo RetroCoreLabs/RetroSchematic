@@ -20,7 +20,8 @@ namespace RetroSchematic.Mcp
     /// <summary>
     /// The window tools: ask the running RetroSchematic window what it shows, over the local
     /// window link (a named pipe only this user can open, see <see cref="WindowLinkServer"/>).
-    /// They read the window; they never change it, and they never touch the sheet open here.
+    /// These read the window; the control tools (SheetTools.ReviewRound.cs) open a card, show a
+    /// view, drive the box review and save, as the person's own clicks would.
     /// </summary>
     public sealed partial class SheetTools
     {

@@ -268,6 +268,8 @@ namespace RetroSchematic.Desktop
             _reviewFixArmed = false;
             if (ReviewToggle.IsChecked == true)
             {
+                // A, R, F, U and N work from the first time the review is on (MainWindow.Control.cs)
+                HookReviewKeys();
                 // the other ways of clicking on the page are off while boxes are checked
                 WireAssist.IsChecked = false;
                 DrawBox.IsChecked = false;

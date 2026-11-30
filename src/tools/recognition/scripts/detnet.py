@@ -100,7 +100,7 @@ def sample(pages, rng):
         if 0 <= ix < O and 0 <= iy < O:
             reg[:, iy, ix] = (math.log(max(w, 0.25)), math.log(max(h, 0.25)), cx - ix, cy - iy)
             rm[iy, ix] = 1
-            if o["cls"] == "gate":
+            if o["cls"] == "gate" and o.get("kind") in KINDS:   # a gate whose kind nobody checked teaches no kind
                 kd[iy, ix] = KINDS.index(o["kind"])
     x = c.astype(np.float32)[None] / 255.0
     if rng.random() < 0.3:                            # lighter / darker scan
@@ -197,8 +197,18 @@ def evaluate(model, pages, thr=0.3):
         for c, v in m.items():
             for a, b in v.items():
                 tot.setdefault(c, {}).setdefault(a, 0); tot[c][a] += b
-    model.train()
+    train_mode(model)
     return tot
+
+
+def train_mode(model):
+    """Training mode; with FREEZEBN=1 the batch-norm layers stay in eval mode (their stored
+    statistics), so fine-tuning a network rebuilt from an .onnx file starts where it was."""
+    model.train()
+    if os.environ.get("FREEZEBN"):
+        for m in model.modules():
+            if isinstance(m, nn.BatchNorm2d):
+                m.eval()
 
 
 def f1(tot):
@@ -222,8 +232,10 @@ if __name__ == "__main__":
         if os.environ.get("INIT"):
             model.load_state_dict(torch.load(os.environ["INIT"]))
         print("params", sum(p.numel() for p in model.parameters()), flush=True)
-        opt = torch.optim.AdamW(model.parameters(), 2e-3, weight_decay=1e-4)
-        sched = torch.optim.lr_scheduler.OneCycleLR(opt, 2e-3, total_steps=iters, pct_start=0.05)
+        lr = float(os.environ.get("LR", "2e-3"))   # the peak learning rate; a fine-tune from a kept model uses less
+        train_mode(model)
+        opt = torch.optim.AdamW(model.parameters(), lr, weight_decay=1e-4)
+        sched = torch.optim.lr_scheduler.OneCycleLR(opt, lr, total_steps=iters, pct_start=0.05)
         best = -1; t0 = time.time(); hist = []
         for it in range(1, iters + 1):
             x, hm, reg, rm, kd, cm = batch(pages, rng, 8)

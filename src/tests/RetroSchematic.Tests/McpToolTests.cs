@@ -147,8 +147,12 @@ namespace RetroSchematic.Tests
             // (window_list, window_topics, window_view, window_selection, window_problems,
             // window_picture; 2026-11-29) 122; the card library facts (get_card_facts,
             // set_card_facts; 2026-11-29) 124; the chip-box review (list_review_boxes,
-            // set_review_box, premark_review_boxes; 2026-11-29) 127
-            Assert.That(tools, Is.EqualTo(127));
+            // set_review_box, premark_review_boxes; 2026-11-29) 127; the review round of
+            // docs/manual-verify.md (window_open_card, window_show_original, window_review_start,
+            // window_review_pick, window_review_kind, window_review_state, window_save,
+            // review_progress, review_open_next, review_finish, review_training_status,
+            // review_use_model; 2026-11-30) 139
+            Assert.That(tools, Is.EqualTo(139));
             Assert.That(typeof(SheetTools).GetCustomAttribute<McpServerToolTypeAttribute>(), Is.Not.Null);
         }
 

@@ -82,7 +82,7 @@ namespace RetroSchematic.Mcp
         /// <returns>
         /// What was done.
         /// </returns>
-        [McpServerTool(Name = "set_review_box"), Description("Set what a person said about one chip box of the review (list_review_boxes): accepted (the box holds one chip, edge to edge), rejected (no chip there, or not one chip), fixed (there is a chip but the box is wrong: give the right box in page pixels; the finder's own box is kept) or not-checked, and a comment (empty keeps the one there, a single '-' removes it). Allowed read-only: it changes no part, pin or signal. One undo step; written on the next save_sheet.")]
+        [McpServerTool(Name = "set_review_box"), Description("Set what a person said about one chip box of the review (list_review_boxes): accepted (the box holds one chip, edge to edge), rejected (no chip there, or not one chip), fixed (there is a chip but the box is wrong: give the right box in page pixels; the finder's own box is kept) or not-checked, and a comment (empty keeps the one there, a single '-' removes it). Allowed read-only: it changes no part, pin or signal. One undo step; written on the next save_sheet. When the running window has the same card open, the verdict is made in the window instead (save it with window_save).")]
         public string SetReviewBox([Description("The box number from list_review_boxes")] int index,
             [Description("accepted, rejected, fixed or not-checked")] string state,
             [Description("A comment on what is wrong; empty = keep, '-' = remove")] string? comment = null,
@@ -90,7 +90,18 @@ namespace RetroSchematic.Mcp
             [Description("fixed only: top edge, page pixels")] double y = 0,
             [Description("fixed only: width, page pixels")] double width = 0,
             [Description("fixed only: height, page pixels")] double height = 0)
-            => Run(e =>
+        {
+            // the window owns a card it has open: the verdict goes into the window's memory, so
+            // the two never hold different verdicts for the same file
+            string? pipe = _path == null || WindowClient.ListWindows().Count == 0 ? null : WindowWithFile(_path).GetAwaiter().GetResult();
+            if (pipe != null)
+            {
+                if (!ReviewBoxes.TryParse(state, out ReviewState ws))
+                    throw new McpException("state is accepted, rejected, fixed or not-checked.");
+                string arg = string.Create(CultureInfo.InvariantCulture, $"box={index}\nstate={ReviewBoxes.Word(ws)}\ncomment={(comment ?? "").Replace('\n', ' ')}\nx={x}\ny={y}\nwidth={width}\nheight={height}");
+                return "The window " + pipe + " has this card open, so the verdict was made there: " + AskOk(pipe, WindowTopics.ReviewSet, arg).GetAwaiter().GetResult();
+            }
+            return Run(e =>
             {
                 if (!ReviewBoxes.TryParse(state, out ReviewState st))
                     throw new McpException("state is accepted, rejected, fixed or not-checked.");
@@ -98,6 +109,7 @@ namespace RetroSchematic.Mcp
                 string? c = string.IsNullOrEmpty(comment) ? null : comment.Trim() == "-" ? "" : comment;
                 return e.SetReviewBox(index, st, c, box) + " " + ReviewBoxes.Summary(e.Root) + ".";
             });
+        }
 
         /// <summary>
         /// Pre-marks the chip and gate boxes of every original page of the open card, for each

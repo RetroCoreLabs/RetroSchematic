@@ -27,6 +27,10 @@ namespace RetroSchematic.Render
         private readonly List<string> _undo = new();
         private readonly List<string> _redo = new();
 
+        // the file read (or last saved) and its revision then; see OpenedFile
+        private string? _openedFile;
+        private int _openedRevision;
+
         /// <summary>
         /// Called after the sheet changed (an edit, undo or redo).
         /// </summary>
@@ -112,6 +116,23 @@ namespace RetroSchematic.Render
         /// The sheet's source pages and photos: held in memory or linked on disk.
         /// </summary>
         public SheetAttachments Files { get; set; } = new();
+
+        /// <summary>
+        /// The file this sheet was read from (or last saved to), or null. While it is set, a save
+        /// to that file is refused when another program saved it in the meantime (its file
+        /// revision on disk is no longer the one read here), so two programs with the same file
+        /// open never write over each other's changes. Setting it takes the revision of the sheet
+        /// in memory as the one read.
+        /// </summary>
+        public string? OpenedFile
+        {
+            get => _openedFile;
+            set
+            {
+                _openedFile = value;
+                _openedRevision = Root.File?.Revision ?? 0;
+            }
+        }
 
         /// <summary>
         /// Renders a PDF page as a picture: used to show a PDF source page and to store it in a
@@ -986,6 +1007,28 @@ namespace RetroSchematic.Render
         public void Save(string path)
         {
             SyncBack();
+            bool guarded = _openedFile != null && File.Exists(path)
+                && string.Equals(Path.GetFullPath(_openedFile), Path.GetFullPath(path), StringComparison.OrdinalIgnoreCase);
+            if (guarded)
+            {
+                // the window and the MCP server may both have the file open: a save never writes
+                // over a save the other one made since this copy was read
+                int onDisk;
+                try
+                {
+                    onDisk = FileStamp.RevisionOnDisk(path);
+                }
+                catch (System.Text.Json.JsonException e)
+                {
+                    throw new SheetEditException(path + " on disk is not a sheet file any more, so it was not written over: " + e.Message, e);
+                }
+                if (onDisk != _openedRevision)
+                    throw new SheetEditException(string.Create(CultureInfo.InvariantCulture,
+                        $"{path} was saved by another program since it was opened here (file revision {onDisk} on disk, {_openedRevision} when it was read here). Nothing was written, so the other program's changes are kept. Open the file again to go on."));
+                // an undo may have brought back an older stamp; the new one follows the disk's
+                Root.File ??= new FileStamp();
+                Root.File.Revision = _openedRevision;
+            }
             // every save raises the file's revision and sets its time (FORMAT.md, "File stamp")
             FileStamp.Bump(Root);
             // zipped with every source page and photo inside when the path ends in .rsx, else
@@ -995,6 +1038,9 @@ namespace RetroSchematic.Render
             Root.Sources = written.Sources;
             Root.Photos = written.Photos;
             Modified = false;
+            // this copy is now the one on disk
+            _openedFile = path;
+            _openedRevision = Root.File!.Revision;
         }
 
         // the JSON of a sheet, read back and checked first, so a sheet the reader would refuse

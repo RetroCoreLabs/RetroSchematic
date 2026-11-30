@@ -16,5 +16,6 @@
   </ItemGroup>
   <ItemGroup>
     <InternalsVisibleTo Include="RetroSchematic.Tests" />
-  </ItemGroup>
+    <!-- the window tests drive the MCP window and review tools against a real headless window -->
+    <InternalsVisibleTo Include="RetroSchematic.Desktop.Tests" />  </ItemGroup>
 </Project>

@@ -179,6 +179,9 @@ In the window:
 A verdict is allowed when the card is open read-only: it changes no part, pin or signal.
 A chip the finder missed is not in the list; write it in the comment of a box near it.
 
+The whole card-by-card procedure, with the prompts to give an LLM and the training after each
+card, is in [manual-verify.md](manual-verify.md).
+
 From an agent: the MCP tools `list_review_boxes` (all, one page, one state, or one kind) and
 `set_review_box` (state, comment, and for a fix the box in page pixels), then `save_sheet`.
 `premark_review_boxes` (and `retroschematic premark-boxes <sheet>`) marks, on each page, the

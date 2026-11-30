@@ -991,6 +991,34 @@ namespace RetroSchematic.Model
             netlist.File.Revision++;
             netlist.File.Modified = System.DateTime.UtcNow.ToString("yyyy-MM-ddTHH:mm:ssZ", System.Globalization.CultureInfo.InvariantCulture);
         }
+
+        /// <summary>
+        /// Reads the revision of a sheet file as it is on disk now, without checking the rest of
+        /// the file. Used to see whether another program saved the file since it was opened.
+        /// </summary>
+        /// <param name="path">
+        /// The sheet file (.rsc, .rsx or an old .json).
+        /// </param>
+        /// <returns>
+        /// The revision, 0 when the file has no stamp.
+        /// </returns>
+        /// <exception cref="System.IO.IOException">
+        /// The file cannot be read.
+        /// </exception>
+        /// <exception cref="System.Text.Json.JsonException">
+        /// The file is not JSON.
+        /// </exception>
+        public static int RevisionOnDisk(string path)
+        {
+            using System.Text.Json.JsonDocument d = System.Text.Json.JsonDocument.Parse(SheetFile.ReadText(path));
+            if (d.RootElement.ValueKind == System.Text.Json.JsonValueKind.Object
+                && d.RootElement.TryGetProperty("file", out System.Text.Json.JsonElement f)
+                && f.ValueKind == System.Text.Json.JsonValueKind.Object
+                && f.TryGetProperty("revision", out System.Text.Json.JsonElement r)
+                && r.TryGetInt32(out int revision))
+                return revision;
+            return 0;
+        }
     }
 
     /// <summary>

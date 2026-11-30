@@ -185,6 +185,10 @@ namespace RetroSchematic.Desktop
                 case WindowTopics.Picture:
                     return Picture(argument);
                 default:
+                    // the topics that change what the window shows or holds (MainWindow.Control.cs)
+                    WindowLinkReply? done = AnswerControl(topic, argument);
+                    if (done != null)
+                        return done;
                     return WindowLinkReply.FromError("No topic called '" + topic + "'. The topics are:\n" + WindowTopics.Describe());
             }
         }

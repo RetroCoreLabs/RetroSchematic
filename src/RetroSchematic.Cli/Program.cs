@@ -5,6 +5,7 @@
 //
 
 using System;
+using System.Collections.Generic;
 using System.IO;
 using RetroSchematic.Model;
 using RetroSchematic.Recognition;
@@ -54,6 +55,11 @@ namespace RetroSchematic.Cli
             "retroschematic simulate <sheet> <script> <out.json> [--vcd <out.vcd>] [--mode delays|logic-only]\n" +
             "    run a simulator script (docs/MCP-COVERAGE.md, sim_run_script) on the sheet; writes every step with its time\n" +
             "    and what it did as JSON, and the watched signals as a VCD file; exit 1 when an expect step fails\n" +
+            "retroschematic review-progress <src> [--all]               how far the box review has come (src: the repository's src folder)\n" +
+            "    and the next card to check (docs/manual-verify.md)\n" +
+            "retroschematic review-finish <src> [steps]                export every checked box of every card as training pages (the held-out\n" +
+            "    pages apart) and start a training round in the background (default 2000 steps; 0 = export only)\n" +
+            "retroschematic review-status <src> [round]                how a training round is going, and its old and new numbers when done\n" +
             "retroschematic readings check <folder>                   check a card's reading files (pNN.txt; docs/3207-readings/README.md)\n" +
             "retroschematic readings sheet <folder> <sheet>            check them and write every read block into the sheet (saved,\n" +
             "    file stamp raised); the same as tools/card-readings.py check / sheet\n";
@@ -104,6 +110,10 @@ namespace RetroSchematic.Cli
             // reading files are not a sheet: handled before a sheet is read
             if (args[0] == "readings")
                 return Readings(args);
+
+            // the box review works on the whole library, not one sheet
+            if (args[0] == "review-progress" || args[0] == "review-finish" || args[0] == "review-status")
+                return Review(args);
 
             Netlist netlist;
             try
@@ -350,6 +360,72 @@ namespace RetroSchematic.Cli
                 // a file that cannot be read or written, or a save or import the editor refuses
                 Console.Error.WriteLine(e.Message);
                 return 1;
+            }
+        }
+
+        /// <summary>
+        /// The box review commands: review-progress, review-finish and review-status
+        /// (docs/manual-verify.md).
+        /// </summary>
+        /// <param name="args">
+        /// The command, the repository's src folder, and its options.
+        /// </param>
+        /// <returns>
+        /// 0 when it worked, 1 when it failed, 2 for a wrong command line.
+        /// </returns>
+        private static int Review(string[] args)
+        {
+            ReviewTraining t = new(args[1]);
+            if (!Directory.Exists(t.LibraryFolder))
+            {
+                Console.Error.WriteLine(args[1] + ": no sheets folder there; give the repository's src folder.");
+                return 2;
+            }
+            List<string> problems = new();
+            List<ReviewCardCount> cards = ReviewProgress.Scan(t.LibraryFolder, problems);
+            for (int i = 0; i < problems.Count; i++)
+                Console.Error.WriteLine("Not read: " + problems[i]);
+            switch (args[0])
+            {
+                case "review-progress":
+                    Console.Write(ReviewProgress.Report(cards, args.Length > 2 && args[2] == "--all"));
+                    return 0;
+                case "review-status":
+                    Console.Write(t.Status(args.Length > 2 ? args[2] : null));
+                    return 0;
+                default:
+                    {
+                        int steps = ReviewTraining.DefaultIterations;
+                        if (args.Length > 2 && !int.TryParse(args[2], System.Globalization.NumberStyles.Integer, System.Globalization.CultureInfo.InvariantCulture, out steps))
+                        {
+                            Console.Error.Write(Help);
+                            return 2;
+                        }
+                        ReviewExportResult ex = t.Export(cards);
+                        Console.WriteLine("Exported " + ex.Line() + " to " + Path.GetDirectoryName(t.TrainFolder) + ".");
+                        for (int i = 0; i < ex.Skipped.Count; i++)
+                            Console.WriteLine("  not exported: " + ex.Skipped[i]);
+                        if (steps > 0 && ex.TrainPages > 0)
+                        {
+                            try
+                            {
+                                string round = t.Start(steps, out int pid);
+                                Console.WriteLine("Training round " + round + " started in the background (Python process " + pid + "); see review-status.");
+                            }
+                            catch (InvalidOperationException e)
+                            {
+                                Console.Error.WriteLine("Training NOT started: " + e.Message);
+                                return 1;
+                            }
+                        }
+                        else
+                        {
+                            Console.WriteLine(steps <= 0 ? "No training (0 steps)." : "No training: no page has all its chip or all its gate boxes checked yet.");
+                        }
+                        ReviewCardCount? next = ReviewProgress.Next(cards);
+                        Console.WriteLine("Next card: " + (next == null ? "none, every card is finished." : next.Line() + "\n  file: " + next.File));
+                        return 0;
+                    }
             }
         }
 
