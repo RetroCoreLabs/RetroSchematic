@@ -265,3 +265,4 @@ nav:
     - src/docs/IO-DEVICES-COMPARE.md
     - src/docs/MCP-COVERAGE.md
     - src/docs/manual-verify.md
+    - src/docs/settle-pins-and-codes.md

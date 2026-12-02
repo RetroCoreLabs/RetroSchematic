@@ -29,7 +29,7 @@ all not checked.
    `Call the retroschematic tool window_list.`
    It must answer with one line, `window=<number>: ...`.
 4. **Python, for training.** Training runs the program named in the environment variable
-   `RETROSCHEMATIC_PYTHON`, else the Python in `%LOCALAPPDATA%\RetroSchematic	raining-env` when it
+   `RETROSCHEMATIC_PYTHON`, else the Python in `%LOCALAPPDATA%\RetroSchematic\training-env` when it
    is there (here with torch 2.6.0+cu118 for the graphics card, installed 2026-12-02), else `python`
    from the PATH. The script uses the graphics card when that torch can (DEVICE=cpu stops it).
    Measured 2026-12-02, 100 steps on 4 pages, only the training loop: 13 s on a GTX 1080, 147 s on
@@ -123,6 +123,8 @@ first, so a short session goes where the finder is weakest.
 - Only the boxes of the stored page pictures are in the review (the NORD-10 pages).
 
 ## Pin numbers and position codes
+
+Step by step, with card 1002 as the first page: [settle-pins-and-codes.md](settle-pins-and-codes.md).
 
 Two AI readers read them, and rules join the answers (`tools/recognition/README.md`). The result is
 put on a page with `import_read_texts` (or `retroschematic read-texts`). Then, in the window: tick
