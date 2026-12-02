@@ -35,6 +35,18 @@ the window. The MCP tool `review_finish` (or `retroschematic review-finish <src>
 boxes and starts it; the held-out pages are fixed in `data/review-heldout.json`. The whole
 procedure is in `src/docs/manual-verify.md`.
 
+## Pin numbers and position codes read by two AI readers
+
+`scripts/textreview.py` joins the blind answers of two readers with rules (board codes, one pin
+number once per column, the same column elsewhere on the page) and says which boxes a person must
+look at. First run 2026-12-02 on card 1002 (one page): 66 of 481 pin boxes and 5 of 36 code boxes
+to ask. The owner looked at 60 boxes both
+readers were sure of and saw no mismatch, but could not tell three of them (a 13, 10D, 8D) from the
+crop. The board codes and the number series settle those three. One of the 60 is wrong all the same
+(a 6 read as 5; the once-per-column rule finds it). The crops can not tell a pin number from a
+number in the parts list ("4 pk"): that still has to be kept out. Agreed boxes are not checked by a
+person.
+
 ## Running an improvement round
 
 For a person or an LLM agent. One round = make drafts, score them, find the biggest loss, fix
