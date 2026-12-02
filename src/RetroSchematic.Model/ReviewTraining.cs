@@ -69,10 +69,17 @@ namespace RetroSchematic.Model
         public string WorkFolder { get; }
 
         /// <summary>
-        /// Gets or sets the Python program: the <c>RETROSCHEMATIC_PYTHON</c> setting of the
-        /// environment, else <c>python</c> on the PATH.
+        /// Gets the Python of the program's own training environment, kept in the user's local
+        /// application data so that no other Python program is touched.
         /// </summary>
-        public string Python { get; set; } = Environment.GetEnvironmentVariable("RETROSCHEMATIC_PYTHON") is { Length: > 0 } p ? p : "python";
+        public static string OwnPython => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "RetroSchematic", "training-env", "Scripts", "python.exe");
+
+        /// <summary>
+        /// Gets or sets the Python program: the <c>RETROSCHEMATIC_PYTHON</c> setting of the
+        /// environment, else the program's own <c>training-env</c> (<see cref="OwnPython"/>) when it
+        /// is there, else <c>python</c> on the PATH.
+        /// </summary>
+        public string Python { get; set; } = Environment.GetEnvironmentVariable("RETROSCHEMATIC_PYTHON") is { Length: > 0 } p ? p : File.Exists(OwnPython) ? OwnPython : "python";
 
         /// <summary>
         /// Gets the library folder (<c>src/sheets</c>).

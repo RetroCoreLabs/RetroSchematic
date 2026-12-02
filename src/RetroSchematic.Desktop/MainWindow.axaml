@@ -348,6 +348,8 @@
               <ComboBox x:Name="ReviewKindFilter" Classes="fluent-combobox" MinWidth="90" SelectionChanged="OnReviewFilter"
                         ToolTip.Tip="Show the boxes round whole chips, round single gate symbols, or both"/>
             </StackPanel>
+            <CheckBox x:Name="ReviewLeastCertain" DockPanel.Dock="Top" Content="Least certain first" Click="OnReviewLeastCertain"
+                      ToolTip.Tip="Lists the boxes by the finder's score, lowest first, and goes on in that order"/>
             <StackPanel DockPanel.Dock="Bottom" Spacing="4" Margin="0,4,0,0">
               <TextBlock x:Name="ReviewPicked" Classes="fluent-text" TextWrapping="Wrap"/>
               <TextBlock Classes="fluent-text" Text="Comment (what is wrong)"/>
@@ -360,7 +362,11 @@
                 <Button x:Name="ReviewFix" Classes="fluent-button" Content="Fix" Click="OnReviewFix" Margin="0,0,4,4"
                         ToolTip.Tip="There is a chip but the box is wrong: then drag on the page. Inside the box moves it, at a corner sizes it, elsewhere draws a new one"/>
                 <Button x:Name="ReviewReset" Classes="fluent-button" Content="Not checked" Click="OnReviewReset" Margin="0,0,4,4"
-                        ToolTip.Tip="Take the verdict back"/>
+                        ToolTip.Tip="Take the verdict back; a box you drew yourself is taken away"/>
+                <Button x:Name="ReviewAddChip" Classes="fluent-button" Content="Add chip" Click="OnReviewAddChip" Margin="0,0,4,4"
+                        ToolTip.Tip="The finder missed a chip (key C): then drag a box round it on the page"/>
+                <Button x:Name="ReviewAddGate" Classes="fluent-button" Content="Add gate" Click="OnReviewAddGate" Margin="0,0,4,4"
+                        ToolTip.Tip="The finder missed a gate (key G): then drag a box round it on the page"/>
               </WrapPanel>
             </StackPanel>
             <ListBox x:Name="ReviewList" SelectionChanged="OnReviewPicked"/>

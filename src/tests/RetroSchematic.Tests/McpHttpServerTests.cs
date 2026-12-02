@@ -34,7 +34,7 @@ namespace RetroSchematic.Tests
 
             IList<McpClientTool> list = await b.ListToolsAsync();
             // the same number as EveryPublicToolMethod_IsAnMcpTool_WithADescription counts by reflection
-            Assert.That(list.Count, Is.EqualTo(138));
+            Assert.That(list.Count, Is.EqualTo(139));
 
             CallToolResult opened = await a.CallToolAsync("open_sheet", new Dictionary<string, object?> { ["path"] = DemoSheetLayoutTests.Demo });
             Assert.That(opened.IsError, Is.Not.True, Text(opened));

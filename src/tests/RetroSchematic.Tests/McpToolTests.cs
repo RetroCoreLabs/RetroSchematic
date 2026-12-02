@@ -152,8 +152,8 @@ namespace RetroSchematic.Tests
             // window_review_pick, window_review_kind, window_review_state,
             // review_progress, review_open_next, review_finish, review_training_status,
             // review_use_model; 2026-11-30) 139; window_save removed, save_sheet is the one save
-            // (2026-11-30) 138
-            Assert.That(tools, Is.EqualTo(138));
+            // (2026-11-30) 138; add_review_box (2026-12-02) 139
+            Assert.That(tools, Is.EqualTo(139));
             Assert.That(typeof(SheetTools).GetCustomAttribute<McpServerToolTypeAttribute>(), Is.Not.Null);
         }
 

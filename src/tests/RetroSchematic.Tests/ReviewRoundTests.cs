@@ -85,6 +85,7 @@ namespace RetroSchematic.Tests
             Assert.That(cards[0].Chip[(int)ReviewState.Accepted], Is.EqualTo(30));
             Assert.That(ReviewProgress.Next(cards)!.Key, Is.EqualTo("nord-10/1002-registers.rsc"));
             string report = ReviewProgress.Report(cards, true);
+            Assert.That(report, Does.Contain("0 fixed, 0 added"));
             Assert.That(report, Does.Contain("2 card(s) with boxes: 1 finished, 0 started, 1 not started."));
             Assert.That(report, Does.Contain("next card: nord-10/1002-registers.rsc"));
 
@@ -159,6 +160,8 @@ namespace RetroSchematic.Tests
             }
             Assert.That(gate, Is.GreaterThan(0));
             e.SetReviewBox(gate, ReviewState.Accepted, "kind: nor", null);
+            // a gate the finder missed, drawn by hand: one more thing to find
+            e.AddDrawnReviewBox(1, ReviewBoxes.KindGate, "kind: nor", new ReviewRect { X = 11, Y = 12, Width = 33, Height = 44 });
             e.Save(f2);
 
             ReviewHeldOut h = ReviewHeldOut.Load(Path.Combine(_root, "heldout.json"));
@@ -199,7 +202,8 @@ namespace RetroSchematic.Tests
                         Assert.That(objs[i].GetProperty("kind").GetString(), Is.EqualTo("nor"));
                     }
                 }
-                Assert.That(gates, Is.EqualTo(1));
+                Assert.That(gates, Is.EqualTo(2), "the accepted gate and the added one");
+                Assert.That(objs.GetRawText(), Does.Contain("[11, 12, 33, 44]"));
                 Assert.That(root.GetProperty("rejected").GetArrayLength(), Is.GreaterThan(0));
             }
 

@@ -52,10 +52,54 @@ namespace RetroSchematic.Render
                 throw new SheetEditException(e.Message);
             }
             Snapshot();
+            bool removed = Root.ReviewBoxes!.Count > (test.ReviewBoxes?.Count ?? 0);
             Root.ReviewBoxes = test.ReviewBoxes;
             Done();
+            if (removed)
+                return "Review box " + index + ", drawn by hand, is taken away.";
             ReviewBox b = Root.ReviewBoxes![index - 1];
             return "Review box " + index + " is " + ReviewBoxes.Word(b.State) + (b.Comment != null ? " (" + b.Comment + ")" : "") + ".";
+        }
+
+        /// <summary>
+        /// Adds a box a person drew where the finder marked nothing. Allowed read-only, as a
+        /// verdict is; one undo step.
+        /// </summary>
+        /// <param name="source">
+        /// The source page, 1 = first.
+        /// </param>
+        /// <param name="kind">
+        /// <c>chip</c> or <c>gate</c>.
+        /// </param>
+        /// <param name="comment">
+        /// A comment, or null.
+        /// </param>
+        /// <param name="box">
+        /// The box, in page pixels.
+        /// </param>
+        /// <returns>
+        /// The number of the new box, 1 = first.
+        /// </returns>
+        /// <exception cref="SheetEditException">
+        /// The page does not exist or the box breaks a rule.
+        /// </exception>
+        public int AddDrawnReviewBox(int source, string kind, string? comment, ReviewRect box)
+        {
+            Netlist test = NetlistReader.Clone(Root);
+            int index;
+            try
+            {
+                index = ReviewBoxes.Add(test, source, kind, comment, box);
+                ReviewBoxes.Check(test);
+            }
+            catch (Exception e) when (e is ArgumentException or NetlistException)
+            {
+                throw new SheetEditException(e.Message);
+            }
+            Snapshot();
+            Root.ReviewBoxes = test.ReviewBoxes;
+            Done();
+            return index;
         }
 
         /// <summary>

@@ -1341,7 +1341,8 @@
               "not-checked",
               "accepted",
               "rejected",
-              "fixed"
+              "fixed",
+              "added"
             ]
           },
           "comment": {

@@ -49,7 +49,7 @@ namespace RetroSchematic.Model
         /// <summary>
         /// Every topic name, in the order they are listed.
         /// </summary>
-        public static readonly string[] All = { Topics, Hello, View, Selection, Problems, Picture, Open, Original, Review, ReviewKind, ReviewPick, ReviewSet, ReviewState, Save };
+        public static readonly string[] All = { Topics, Hello, View, Selection, Problems, Picture, Open, Original, Review, ReviewKind, ReviewPick, ReviewSet, ReviewAdd, ReviewState, Save };
 
         /// <summary>
         /// Opens a card file in the window (argument: the path). Refused while the window has
@@ -84,6 +84,11 @@ namespace RetroSchematic.Model
         public const string ReviewSet = "review-set";
 
         /// <summary>
+        /// Adds a review box a person (or an agent) drew where the finder marked nothing.
+        /// </summary>
+        public const string ReviewAdd = "review-add";
+
+        /// <summary>
         /// The review as the window has it: card file, unsaved changes, review on, kind shown, the
         /// box picked and the counts.
         /// </summary>
@@ -115,6 +120,7 @@ namespace RetroSchematic.Model
             sb.Append(ReviewKind).Append(": shows only chip or gate boxes in the review list (argument: chip, gate or all)\n");
             sb.Append(ReviewPick).Append(": picks a review box (argument: its number, or next)\n");
             sb.Append(ReviewSet).Append(": sets a box's verdict in the window (argument lines: box=, state=, comment=, x=, y=, width=, height=)\n");
+            sb.Append(ReviewAdd).Append(": adds a box the finder missed (argument lines: source=, kind=, comment=, x=, y=, width=, height=)\n");
             sb.Append(ReviewState).Append(": the card file, unsaved changes, review on, kind shown, the box picked and the counts\n");
             sb.Append(Save).Append(": saves the open card file\n");
             return sb.ToString();

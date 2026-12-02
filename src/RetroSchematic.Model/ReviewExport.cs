@@ -209,7 +209,7 @@ namespace RetroSchematic.Model
                     rejected.Append(rejected.Length > 0 ? ",\n    " : "").Append(Box(b, null));
                     r.Rejected++;
                 }
-                else if (b.State == ReviewState.Accepted || b.State == ReviewState.Fixed)
+                else if (b.State == ReviewState.Accepted || b.State == ReviewState.Fixed || b.State == ReviewState.Added)
                 {
                     objects.Append(objects.Length > 0 ? ",\n    " : "").Append(Box(b, gate ? GateKind(b) : null));
                     if (gate)

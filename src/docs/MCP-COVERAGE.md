@@ -121,7 +121,8 @@ same pins, and `ReadFrom` still says which file they come from.
 | Original page panel: Draw box, move or size a box, the box bar (kind, part, gate, pin, signal) | `set_symbol_box` |
 | Original page panel: wire assist (connect a wire end to a pin) | `connect_pin_on_page` |
 | Original page panel: keep the page picked by hand | not a tool: screen only |
-| Chip-box review panel: the list of boxes (filter by state and by kind, chip or gate), Accept, Reject, Fix (drag the box), Not checked, comment | `list_review_boxes`, `set_review_box` |
+| Chip-box review panel: the list of boxes (filter by state and by kind, chip or gate), Accept, Reject, Fix (drag the box), Not checked, comment, Add chip and Add gate (draw a box the finder missed) | `list_review_boxes`, `set_review_box`, `add_review_box` |
+| Chip-box review panel: Least certain first | not a tool: screen order only (`list_review_boxes` gives every score) |
 | Chip-box review: pre-mark the chip and gate boxes of each kind a page has none of (also `retroschematic premark-boxes`) | `premark_review_boxes` |
 
 ## The command-line tool
@@ -152,7 +153,7 @@ The script is kept and still works. Its rules now also live in `Model/CardReadin
 | `check FOLDER` (read, merge per block, check, report) | `check_readings`; CLI `readings check` |
 | `sheet FOLDER SHEET` (write every read block into the sheet) | `import_readings` then `save_sheet`; CLI `readings sheet` |
 | `json FOLDER OUT` (dump the merged blocks, with the part boxes, as JSON) | MISSING: an in-between dump, used to make training keys from the part boxes. Nothing else reads it, so it was not ported |
-| `part`, `gate`, `net`, `port`, `connector`, `open`, `nc`, `note` lines | read by `CardReadings.Parse`; written by `CardReadings.WriteInto` |
+| `part`, `gate`, `net`, `port`, `connector`, `open`, `nc`, `note`, `inferred` lines | read by `CardReadings.Parse`; written by `CardReadings.WriteInto` |
 
 Measured on card 3207 (2026-11-28): `readings check` and the script print the same block lines and
 the same 0 problems. One difference in the list of chips with no file: the script lists `STRAP`,

@@ -28,8 +28,12 @@ all not checked.
    Check it with this prompt:
    `Call the retroschematic tool window_list.`
    It must answer with one line, `window=<number>: ...`.
-4. **Python, for training.** Training runs `python` from the PATH (or the program named in the
-   environment variable `RETROSCHEMATIC_PYTHON`). It needs Python 3.11 with torch,
+4. **Python, for training.** Training runs the program named in the environment variable
+   `RETROSCHEMATIC_PYTHON`, else the Python in `%LOCALAPPDATA%\RetroSchematic	raining-env` when it
+   is there (here with torch 2.6.0+cu118 for the graphics card, installed 2026-12-02), else `python`
+   from the PATH. The script uses the graphics card when that torch can (DEVICE=cpu stops it).
+   Measured 2026-12-02, 100 steps on 4 pages, only the training loop: 13 s on a GTX 1080, 147 s on
+   the processor. It needs Python 3.11 with torch,
    opencv-python-headless, onnx and onnxruntime. Checked on this machine (2026-11-30): Python
    3.11.2 on Windows with torch 2.6.0+cpu, opencv 5.1.0, onnx 1.23.2 and onnxruntime 1.32.0,
    so no WSL is needed. If Python is missing, prompt 2 still saves and exports, and says
@@ -74,13 +78,17 @@ checked are dashed, checked ones are solid. Clicking a box in the list or on the
 | **R** | Reject | The box is wrong: there is nothing of that kind in it. |
 | **F**, then drag on the page | Fix | There IS a chip or gate there, but the box is wrong. Drag inside the box to move it, at a corner to size it, or elsewhere to draw a new one. Letting go stores the fixed box. The finder's own box is kept beside it. |
 | **U** | Not checked | Takes your verdict back. |
+| **C** or **G**, then drag on the page | Add chip, Add gate | The finder missed a chip (C) or a gate (G): drag a box round it, edge to edge. For a gate, write `kind: nor` (or nand, not ...) in the comment and press A. U takes the box away again. |
 | **N** | - | Jumps to the next box not checked in the list, without a verdict. |
 | Ctrl+Z / Ctrl+Y | Undo / Redo | Each verdict is one undo step. |
 | Ctrl+S | Save | Writes the verdicts into the card file. Prompt 2 also saves. |
 
 **Comment.** Click in the Comment field, type, then press a button (the keys do not work while
 the cursor is in the text field: click on the page first). The comment is stored with the
-verdict. Use it for anything odd: "two chips in one box", "missed chip 7C to the right".
+verdict. Use it for anything odd: "two chips in one box".
+
+**Least certain first** (tick box over the list) shows the boxes the finder was least sure of
+first, so a short session goes where the finder is weakest.
 
 ### What counts as a good chip box
 
@@ -109,10 +117,9 @@ verdict. Use it for anything odd: "two chips in one box", "missed chip 7C to the
 
 ### Things the review cannot do
 
-- **A chip or gate the finder never boxed cannot be added.** Write it in the comment of a box
-  near it (for example "missed: 7C right of this"). Beware: on a page where you finish checking
-  all boxes of a kind, the training takes every place without a box as "nothing here", so a
-  missed chip is taught as nothing. The comments keep a record of these.
+- Beware: on a page where you finish checking all boxes of a kind, the training takes every place
+  without a box as "nothing here". So before the last verdict, look for chips (or gates) without a
+  box and add them, or the missed ones are taught as nothing.
 - Only the boxes of the stored page pictures are in the review (the NORD-10 pages).
 
 ## Prompt 2: when the card is done
@@ -130,7 +137,7 @@ What `review_finish` does, in order:
    while it has it open). If the window has no unsaved changes, nothing is written.
 2. **Exports all cards checked so far** (not only this one) as training pages. Each page is
    the page picture plus a JSON file in the form `tools/recognition/scripts/detnet.py` reads.
-   Accepted and fixed boxes become things to find. A kind (chip, gate) counts on a page only
+   Accepted, fixed and added boxes become things to find. A kind (chip, gate) counts on a page only
    when **every** box of that kind on that page is checked. On such a page, rejected boxes are
    taught as "nothing here". A page with a kind half done is left out for that kind.
 3. **Keeps the held-out pages apart.** 28 of the 245 pages are never trained on. They are
@@ -173,15 +180,15 @@ It shows the stage (checking python, rebuilding, training, exporting, measuring,
 whether the Python process still runs, the last lines of its log, and, when it is done, for
 the old and the new detector:
 
-- `found X of Y`: of the Y checked boxes (accepted and fixed) on the held-out pages, how many
+- `found X of Y`: of the Y checked boxes (accepted, fixed and added) on the held-out pages, how many
   the detector found (the box overlaps by at least half);
 - `extra`: things it found that are not among those boxes;
 - precision, recall and F1 (the balance of the two; higher is better), and for gates how many
   kinds were right.
 
-What the numbers can and cannot say: the "truth" is only the boxes the old finder drew and you
-kept. A chip the old finder missed is in no count. That makes the old detector look better than
-it is on recall, and a new detector that finds a missed chip is counted as "extra". Until enough
+What the numbers can and cannot say: the "truth" is the boxes the old finder drew and you
+kept, and the ones you added. A missed chip nobody added is in no count. That makes the old
+detector look better than it is on recall, and a new detector that finds it is counted as "extra". Until enough
 held-out pages are checked, the numbers are measured on few pages. The answer gives the page
 count, so read it.
 
@@ -257,6 +264,7 @@ All are tools of the MCP server inside the RetroSchematic window, tested against
 | `window_review_kind` | show only chip, gate or all boxes in the list |
 | `window_review_pick` | pick a box by number, or `next` |
 | `window_review_state` | card, unsaved changes, review on, kind, box picked, counts |
+| `add_review_box` | add a chip or gate the finder missed |
 | `save_sheet` | the window saves its card (as Ctrl+S; with a path, save as) |
 | `review_progress` | how far the review has come, and the next card |
 | `review_finish` | prompt 2: save, export, train in the background, next card |

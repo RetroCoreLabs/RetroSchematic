@@ -78,7 +78,7 @@ namespace RetroSchematic.Tests
             n.ReviewBoxes![0].Score = 1.5;
             Assert.Throws<NetlistException>(() => NetlistReader.Parse(NetlistReader.Write(n)), "a score over 1");
             string bad = NetlistReader.Write(Card()).Replace("\"not-checked\"", "\"maybe\"");
-            Assert.Throws<NetlistException>(() => NetlistReader.Parse(bad), "a state that is not one of the four");
+            Assert.Throws<NetlistException>(() => NetlistReader.Parse(bad), "a state that is not one of the five");
         }
 
         [Test]
@@ -114,6 +114,32 @@ namespace RetroSchematic.Tests
             e.ReadOnly = false;
             e.Undo();
             Assert.That(e.Root.ReviewBoxes![1].State, Is.EqualTo(ReviewState.NotChecked));
+        }
+
+        [Test]
+        public void AddedBox_IsKeptInTheFile_AndTakingItBackRemovesIt()
+        {
+            SheetEditor e = new(Card(), null) { ReadOnly = true };
+            int index = e.AddDrawnReviewBox(1, "gate", "kind: nor", new ReviewRect { X = 300, Y = 40, Width = 25, Height = 30 });
+            Assert.That(index, Is.EqualTo(3));
+            string text = NetlistReader.Write(e.Root);
+            Assert.That(text, Does.Contain("\"state\": \"added\""));
+            ReviewBox b = NetlistReader.Parse(text).ReviewBoxes![2];
+            Assert.That((b.State, b.Kind, b.X, b.Comment, b.Finder), Is.EqualTo((ReviewState.Added, "gate", 300.0, "kind: nor", (string?)null)));
+            Assert.That(text.Split("\"score\"").Length, Is.EqualTo(4), "the schema needs a score on every box, the added one too");
+            Assert.That(ReviewBoxes.Summary(e.Root), Does.EndWith("0 fixed, 1 added"));
+            Assert.Throws<SheetEditException>(() => e.AddDrawnReviewBox(2, "chip", null, new ReviewRect { X = 1, Y = 1, Width = 5, Height = 5 }), "a page the card does not have");
+            Assert.Throws<SheetEditException>(() => e.AddDrawnReviewBox(1, "resistor", null, new ReviewRect { X = 1, Y = 1, Width = 5, Height = 5 }));
+            Assert.Throws<SheetEditException>(() => e.AddDrawnReviewBox(1, "chip", null, new ReviewRect { X = 1, Y = 1 }), "no size");
+            Assert.Throws<SheetEditException>(() => e.SetReviewBox(3, ReviewState.Rejected, null, null), "there is no finder's box to reject");
+            Assert.Throws<SheetEditException>(() => e.SetReviewBox(1, ReviewState.Added, null, null), "a finder's box is not an added one");
+            e.SetReviewBox(3, ReviewState.Fixed, null, new ReviewRect { X = 310, Y = 40, Width = 25, Height = 30 });
+            Assert.That((e.Root.ReviewBoxes![2].State, e.Root.ReviewBoxes[2].X), Is.EqualTo((ReviewState.Added, 310.0)));
+            Assert.That(e.SetReviewBox(3, ReviewState.NotChecked, null, null), Does.Contain("taken away"));
+            Assert.That(e.Root.ReviewBoxes, Has.Count.EqualTo(2));
+            e.ReadOnly = false;
+            e.Undo();
+            Assert.That(e.Root.ReviewBoxes, Has.Count.EqualTo(3));
         }
 
         [Test]
@@ -186,6 +212,10 @@ namespace RetroSchematic.Tests
             Assert.That(t.ListReviewBoxes(state: "fixed"), Does.Contain("2: source 1, box 100,200 50x300").And.Contain("finder's box"));
             Assert.That(t.SetReviewBox(1, "accepted", "-"), Does.Not.Contain("(right)"), "'-' removes the comment");
             Assert.Throws<ModelContextProtocol.McpException>(() => t.SetReviewBox(1, "maybe"));
+            Assert.That(t.AddReviewBox(1, "chip", 50, 60, 70, 80, "missed"), Does.StartWith("Review box " + (count + 1) + " is added. "));
+            Assert.That(t.ListReviewBoxes(state: "added"), Does.Contain("box 50,60 70x80, chip").And.Contain("comment: missed"));
+            Assert.Throws<ModelContextProtocol.McpException>(() => t.AddReviewBox(1, "resistor", 1, 1, 5, 5));
+            Assert.That(t.SetReviewBox(count + 1, "not-checked"), Does.Contain("taken away"));
             Assert.Throws<ModelContextProtocol.McpException>(() => t.SetReviewBox(2, "fixed"), "a fix needs the box");
             Assert.Throws<ModelContextProtocol.McpException>(() => t.ListReviewBoxes(state: "maybe"));
             Assert.Throws<ModelContextProtocol.McpException>(() => t.ListReviewBoxes(kind: "resistor"));

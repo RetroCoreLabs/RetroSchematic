@@ -186,18 +186,19 @@ In the window:
    - **Fix** - there is a chip but the box is wrong. Then drag on the page: inside the box moves
      it, at a corner sizes it, elsewhere draws the right box. The finder's own box is kept
      (`found`) so the two can be compared;
-   - **Not checked** - takes the verdict back.
+   - **Not checked** - takes the verdict back (a box you drew yourself is taken away).
    The list then moves on to the next box not checked. Each verdict is one undo step.
 5. Save (Ctrl+S). The verdicts and comments are written into the card file.
 
 A verdict is allowed when the card is open read-only: it changes no part, pin or signal.
-A chip the finder missed is not in the list; write it in the comment of a box near it.
+A chip or gate the finder missed: press **Add chip** or **Add gate** and drag a box round it (state
+`added`). **Least certain first** lists the boxes by the finder's score, lowest first.
 
 The whole card-by-card procedure, with the prompts to give an LLM and the training after each
 card, is in [manual-verify.md](manual-verify.md).
 
 From an agent: the MCP tools `list_review_boxes` (all, one page, one state, or one kind) and
-`set_review_box` (state, comment, and for a fix the box in page pixels), then `save_sheet`.
+`set_review_box` (state, comment, and for a fix the box in page pixels) and `add_review_box` (a chip or gate the finder missed), then `save_sheet`.
 `premark_review_boxes` (and `retroschematic premark-boxes <sheet>`) marks, on each page, the
 kinds (chip, gate) the page has no review boxes of yet; boxes already there are never marked
 again or changed, so no verdict is replaced.

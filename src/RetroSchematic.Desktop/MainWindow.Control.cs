@@ -124,6 +124,8 @@ namespace RetroSchematic.Desktop
                     return ControlPick(argument);
                 case WindowTopics.ReviewSet:
                     return ControlSet(argument);
+                case WindowTopics.ReviewAdd:
+                    return ControlAdd(argument);
                 case WindowTopics.ReviewState:
                     return WindowReply.FromText(ReviewStateText());
                 case WindowTopics.Save:
@@ -251,6 +253,36 @@ namespace RetroSchematic.Desktop
             return WindowReply.FromText(string.Create(CultureInfo.InvariantCulture, $"Box {index} is {ReviewBoxes.Word(state)} in the window (not saved yet: save_sheet).\n") + ReviewStateText());
         }
 
+        // lines key=value: source, kind, comment, x, y, width, height
+        private WindowReply ControlAdd(string argument)
+        {
+            if (_session == null)
+                return WindowReply.FromError("No card is open.");
+            Dictionary<string, string> v = new(StringComparer.Ordinal);
+            string[] lines = argument.Split('\n');
+            for (int i = 0; i < lines.Length; i++)
+            {
+                int eq = lines[i].IndexOf('=');
+                if (eq > 0)
+                    v[lines[i].Substring(0, eq).Trim()] = lines[i].Substring(eq + 1).Trim();
+            }
+            string kind = v.TryGetValue("kind", out string? k) ? k : "";
+            if (kind != ReviewBoxes.KindChip && kind != ReviewBoxes.KindGate)
+                return WindowReply.FromError("kind= is chip or gate.");
+            ShowView(ViewOriginal);
+            int source = (int)Num(v, "source");
+            if (source < 1 || source > PagePicker.ItemCount)
+                return WindowReply.FromError("source= is a number from 1 to " + PagePicker.ItemCount.ToString(CultureInfo.InvariantCulture) + ".");
+            PagePicker.SelectedIndex = source - 1;
+            if (!ReviewOn)
+                ShowReview(true);
+            ReviewComment.Text = v.TryGetValue("comment", out string? c) ? c : "";
+            int index = AddReviewBox(kind, new ReviewRect { X = Num(v, "x"), Y = Num(v, "y"), Width = Num(v, "width"), Height = Num(v, "height") });
+            if (index == 0)
+                return WindowReply.FromError(ReadStatus.Text ?? "The box was not added.");
+            return WindowReply.FromText(string.Create(CultureInfo.InvariantCulture, $"Box {index} is added in the window (not saved yet: save_sheet).\n") + ReviewStateText());
+        }
+
         private static double Num(Dictionary<string, string> v, string key)
             => v.TryGetValue(key, out string? s) && double.TryParse(s, NumberStyles.Float, CultureInfo.InvariantCulture, out double d) ? d : 0;
 
@@ -280,6 +312,12 @@ namespace RetroSchematic.Desktop
                     break;
                 case Key.F:
                     ArmReviewFix();
+                    break;
+                case Key.C:
+                    ArmReviewAdd(ReviewBoxes.KindChip);
+                    break;
+                case Key.G:
+                    ArmReviewAdd(ReviewBoxes.KindGate);
                     break;
                 case Key.N:
                     if (PickNextUnchecked() == 0)

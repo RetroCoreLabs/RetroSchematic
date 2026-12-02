@@ -142,7 +142,7 @@ def record(readme, result):
         text = text.rstrip("\n") + "\n\n" + head + "\n\n" \
             "Written by `scripts/reviewround.py` (src/docs/manual-verify.md). Numbers are on the held-out pages\n" \
             "(`tools/recognition/data/review-heldout.json`), counted only against the boxes the finder made and a\n" \
-            "person checked: a chip the finder never boxed is in no count. A round's model is not used by the app\n" \
+            "person checked: a missed chip nobody added is in no count. A round's model is not used by the app\n" \
             "until the owner says so (MCP `review_use_model`).\n\n" \
             "| Round | Date | Training pages | Held-out pages | Old chip F1 | New chip F1 | Old gate F1 | New gate F1 | Model |\n" \
             "|---|---|---|---|---|---|---|---|---|\n"

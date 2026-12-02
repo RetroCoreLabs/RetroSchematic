@@ -81,6 +81,34 @@ namespace RetroSchematic.Desktop.Tests
             Assert.That(w.ReviewLines, Has.Count.EqualTo(1));
             Assert.That(w.ReviewLines[0], Does.StartWith("2  page 1"));
 
+            // a chip the finder missed: armed, dragged, picked, and taken back again
+            w.FindControl<ComboBox>("ReviewFilter")!.SelectedItem = "All boxes";
+            w.ArmReviewAdd("chip");
+            Assert.That(w.StartReviewDrag(new GridPoint(60, 40)), Is.True);
+            w.MoveReviewDrag(new GridPoint(160, 240));
+            w.EndReviewDrag();
+            Assert.That(w.Session.Editor.Root.ReviewBoxes, Has.Count.EqualTo(count + 1));
+            ReviewBox added = w.Session.Editor.Root.ReviewBoxes[count];
+            Assert.That((added.State, added.Kind, added.X, added.Y, added.Width, added.Height), Is.EqualTo((ReviewState.Added, "chip", 60.0, 40.0, 100.0, 200.0)));
+            Assert.That(added.Comment, Is.Null, "the comment of the box picked before does not follow");
+            Assert.That(w.ReviewPickedBox, Is.EqualTo(count + 1));
+            Assert.That(w.StartReviewDrag(new GridPoint(60, 40)), Is.False, "one drag adds one box");
+            Assert.That(w.SetPickedReview(ReviewState.NotChecked), Is.True);
+            Assert.That(w.Session.Editor.Root.ReviewBoxes, Has.Count.EqualTo(count));
+
+            // least certain first: the list starts with the lowest score and goes on in that order
+            w.FindControl<CheckBox>("ReviewLeastCertain")!.IsChecked = true;
+            w.FilterReviewKind(null);
+            double last = -1;
+            for (int i = 0; i < w.ReviewLines.Count; i++)
+            {
+                int box = int.Parse(w.ReviewLines[i].Substring(0, w.ReviewLines[i].IndexOf(' ')), System.Globalization.CultureInfo.InvariantCulture);
+                double score = w.Session.Editor.Root.ReviewBoxes[box - 1].Score;
+                Assert.That(score, Is.GreaterThanOrEqualTo(last));
+                last = score;
+            }
+            Assert.That(w.ReviewLines, Has.Count.EqualTo(count));
+
             // saved into the card file, here a copy in the test's work folder
             string folder = Path.Combine(TestContext.CurrentContext.WorkDirectory, "review-save");
             if (Directory.Exists(folder))

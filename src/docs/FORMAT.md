@@ -906,7 +906,7 @@ part and never changes what is connected. Once checked they are training data fo
 | `code`, `type` | the position code and the catalogue chip type the finder read, when it read one |
 | `score` | how sure the finder was, 0..1 |
 | `finder` | which finder made it and when (`det-L3, 2026-11-29`) |
-| `state` | `not-checked`, `accepted` (one chip, edge to edge), `rejected` (no chip, or not one chip), `fixed` (a chip, the box moved or sized by hand) |
+| `state` | `added` (a person drew the box: a chip or gate the finder missed; score 0, no finder), `not-checked`, `accepted` (one chip, edge to edge), `rejected` (no chip, or not one chip), `fixed` (a chip, the box moved or sized by hand) |
 | `comment` | what the person said is wrong |
 | `found` | for `fixed` only: the finder's own box (`x`, `y`, `width`, `height`) |
 
@@ -916,7 +916,7 @@ part and never changes what is connected. Once checked they are training data fo
 ```
 
 A reader checks that each box names a source page the card has, has a width and height above 0,
-a kind of `chip` or `gate` (and `gate` only on a gate box), a score from 0 to 1 and one of the four states, and that `found` is there exactly when
+a kind of `chip` or `gate` (and `gate` only on a gate box), a score from 0 to 1 and one of the five states, and that `found` is there exactly when
 the state is `fixed`. Accepting, rejecting or un-checking a fixed box puts the finder's box back.
 
 ## Kept page analyses

@@ -36,12 +36,12 @@ namespace RetroSchematic.Model
         /// <summary>
         /// Chip boxes in each state, indexed by <see cref="ReviewState"/>.
         /// </summary>
-        public int[] Chip { get; } = new int[4];
+        public int[] Chip { get; } = new int[5];
 
         /// <summary>
         /// Gate boxes in each state, indexed by <see cref="ReviewState"/>.
         /// </summary>
-        public int[] Gate { get; } = new int[4];
+        public int[] Gate { get; } = new int[5];
 
         /// <summary>
         /// Gets the number of boxes nobody has looked at yet.
@@ -51,7 +51,7 @@ namespace RetroSchematic.Model
         /// <summary>
         /// Gets the number of boxes on the card.
         /// </summary>
-        public int Total => Chip[0] + Chip[1] + Chip[2] + Chip[3] + Gate[0] + Gate[1] + Gate[2] + Gate[3];
+        public int Total => Chip[0] + Chip[1] + Chip[2] + Chip[3] + Chip[4] + Gate[0] + Gate[1] + Gate[2] + Gate[3] + Gate[4];
 
         /// <summary>
         /// Gets a value indicating whether every box of the card is checked.
@@ -69,7 +69,7 @@ namespace RetroSchematic.Model
                 $"{Key} ({Sheet}): {(Finished ? "finished" : NotChecked == Total ? "not started" : "started")}; chip {Counts(Chip)}; gate {Counts(Gate)}");
 
         private static string Counts(int[] c)
-            => string.Create(CultureInfo.InvariantCulture, $"{c[0]} not checked, {c[1]} accepted, {c[2]} rejected, {c[3]} fixed");
+            => string.Create(CultureInfo.InvariantCulture, $"{c[0]} not checked, {c[1]} accepted, {c[2]} rejected, {c[3]} fixed, {c[4]} added");
     }
 
     /// <summary>
@@ -178,11 +178,11 @@ namespace RetroSchematic.Model
         /// </returns>
         public static string Report(List<ReviewCardCount> cards, bool all)
         {
-            int[] chip = new int[4], gate = new int[4];
+            int[] chip = new int[5], gate = new int[5];
             int finished = 0, started = 0;
             for (int i = 0; i < cards.Count; i++)
             {
-                for (int s = 0; s < 4; s++)
+                for (int s = 0; s < 5; s++)
                 {
                     chip[s] += cards[i].Chip[s];
                     gate[s] += cards[i].Gate[s];
@@ -194,8 +194,8 @@ namespace RetroSchematic.Model
             }
             StringBuilder sb = new();
             sb.Append(CultureInfo.InvariantCulture, $"{cards.Count} card(s) with boxes: {finished} finished, {started} started, {cards.Count - finished - started} not started.\n");
-            sb.Append(CultureInfo.InvariantCulture, $"chip boxes: {chip[0]} not checked, {chip[1]} accepted, {chip[2]} rejected, {chip[3]} fixed\n");
-            sb.Append(CultureInfo.InvariantCulture, $"gate boxes: {gate[0]} not checked, {gate[1]} accepted, {gate[2]} rejected, {gate[3]} fixed\n");
+            sb.Append(CultureInfo.InvariantCulture, $"chip boxes: {chip[0]} not checked, {chip[1]} accepted, {chip[2]} rejected, {chip[3]} fixed, {chip[4]} added\n");
+            sb.Append(CultureInfo.InvariantCulture, $"gate boxes: {gate[0]} not checked, {gate[1]} accepted, {gate[2]} rejected, {gate[3]} fixed, {gate[4]} added\n");
             ReviewCardCount? next = Next(cards);
             sb.Append("next card: ").Append(next == null ? "none, every card is finished" : next.Line() + "\n  file: " + next.File).Append('\n');
             for (int i = 0; i < cards.Count; i++)

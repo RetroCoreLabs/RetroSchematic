@@ -33,6 +33,9 @@ namespace RetroSchematic.Desktop
 
         private int _reviewPicked;
         private bool _reviewFixArmed;
+
+        // the kind of box the next drag adds (chip or gate), empty when none
+        private string _reviewAddKind = "";
         private bool _fillingReview;
         private string _reviewDragMode = "";
         private GridPoint _reviewDragFrom;
@@ -106,6 +109,7 @@ namespace RetroSchematic.Desktop
                 return;
             _reviewPicked = index;
             _reviewFixArmed = false;
+            _reviewAddKind = "";
             ReviewBox b = boxes[index - 1];
             ReviewComment.Text = b.Comment ?? "";
             ReviewPicked.Text = Describe(index, b);
@@ -170,7 +174,64 @@ namespace RetroSchematic.Desktop
                 return;
             }
             _reviewFixArmed = true;
+            _reviewAddKind = "";
             ReadStatus.Text = "Drag on the page: inside the box moves it, at a corner sizes it, elsewhere draws the right box.";
+        }
+
+        /// <summary>
+        /// Arms the next drag on the page to add a box the finder missed.
+        /// </summary>
+        /// <param name="kind">
+        /// <c>chip</c> or <c>gate</c>.
+        /// </param>
+        public void ArmReviewAdd(string kind)
+        {
+            if (!ReviewOn)
+                return;
+            _reviewFixArmed = false;
+            _reviewPicked = 0;
+            _reviewAddKind = kind;
+            ReviewComment.Text = "";
+            ReviewPicked.Text = "Drawing a new " + kind + " box.";
+            ReadStatus.Text = "Drag a box round the " + kind + " the finder missed, edge to edge.";
+            _fillingReview = true;
+            ReviewList.SelectedIndex = -1;
+            _fillingReview = false;
+            ShowReading();
+        }
+
+        /// <summary>
+        /// Adds a box a person drew on the shown page and picks it, so its comment can be written.
+        /// </summary>
+        /// <param name="kind">
+        /// <c>chip</c> or <c>gate</c>.
+        /// </param>
+        /// <param name="box">
+        /// The box, in page pixels.
+        /// </param>
+        /// <returns>
+        /// The number of the new box, or 0 when it was refused (the status text says why).
+        /// </returns>
+        public int AddReviewBox(string kind, ReviewRect box)
+        {
+            if (_session == null)
+                return 0;
+            int index;
+            try
+            {
+                index = _session.Editor.AddDrawnReviewBox(ShownSource, kind, ReviewComment.Text, box);
+            }
+            catch (SheetEditException ex)
+            {
+                ReadStatus.Text = ex.Message;
+                return 0;
+            }
+            _reviewAddKind = "";
+            ReadStatus.Text = "Review box " + index.ToString(CultureInfo.InvariantCulture) + " added (" + kind + ").";
+            ShowEditState();
+            FillReviewList();
+            PickReviewBox(index);
+            return index;
         }
 
         /// <summary>
@@ -187,6 +248,13 @@ namespace RetroSchematic.Desktop
         {
             _reviewDragMode = "";
             List<ReviewBox>? boxes = _session?.Editor.Root.ReviewBoxes;
+            if (ReviewOn && _reviewAddKind.Length > 0)
+            {
+                _reviewDragFrom = p;
+                _reviewDragNow = new ReviewRect { X = p.X, Y = p.Y };
+                _reviewDragMode = "draw";
+                return true;
+            }
             if (!ReviewOn || !_reviewFixArmed || boxes == null || _reviewPicked < 1 || _reviewPicked > boxes.Count)
                 return false;
             ReviewBox b = boxes[_reviewPicked - 1];
@@ -260,7 +328,10 @@ namespace RetroSchematic.Desktop
                 ShowReading();
                 return;
             }
-            FixPickedReviewBox(now);
+            if (_reviewAddKind.Length > 0)
+                AddReviewBox(_reviewAddKind, now);
+            else
+                FixPickedReviewBox(now);
         }
 
         private void OnReviewToggle(object? sender, RoutedEventArgs e)
@@ -303,14 +374,21 @@ namespace RetroSchematic.Desktop
 
         private void OnReviewFix(object? sender, RoutedEventArgs e) => ArmReviewFix();
 
+        private void OnReviewAddChip(object? sender, RoutedEventArgs e) => ArmReviewAdd(ReviewBoxes.KindChip);
+
+        private void OnReviewAddGate(object? sender, RoutedEventArgs e) => ArmReviewAdd(ReviewBoxes.KindGate);
+
+        private void OnReviewLeastCertain(object? sender, RoutedEventArgs e) => FillReviewList();
+
         // stores a verdict on the picked box and moves on to the next box not checked
         private bool StoreReview(ReviewState state, ReviewRect? box)
         {
             int index = _reviewPicked;
+            int before = _session!.Editor.Root.ReviewBoxes?.Count ?? 0;
             try
             {
                 // the comment field as it is: empty removes a comment
-                ReadStatus.Text = _session!.Editor.SetReviewBox(index, state, ReviewComment.Text ?? "", box);
+                ReadStatus.Text = _session.Editor.SetReviewBox(index, state, ReviewComment.Text ?? "", box);
             }
             catch (SheetEditException ex)
             {
@@ -318,15 +396,56 @@ namespace RetroSchematic.Desktop
                 return false;
             }
             _reviewFixArmed = false;
+            // a box drawn by hand and taken away: the numbers after it moved down
+            bool removed = (_session.Editor.Root.ReviewBoxes?.Count ?? 0) < before;
+            if (removed)
+                _reviewPicked = 0;
+            // least certain first goes on down the list as it was shown
+            int next = !removed && ReviewLeastCertain.IsChecked == true ? NextListed(index) : NextNotChecked(index);
             ShowEditState();
             FillReviewList();
-            int next = NextNotChecked(index);
+            if (removed)
+                ShowReading();
             if (next > 0)
                 PickReviewBox(next);
-            else
+            else if (!removed)
                 PickReviewBox(index);
             return true;
         }
+
+        // the next box not checked after this one in the list as shown, else 0
+        private int NextListed(int after)
+        {
+            List<ReviewBox>? boxes = _session?.Editor.Root.ReviewBoxes;
+            int start = _reviewRows.IndexOf(after);
+            for (int k = 1; boxes != null && k <= _reviewRows.Count; k++)
+            {
+                int i = _reviewRows[(start + k) % _reviewRows.Count];
+                if (boxes[i - 1].State == ReviewState.NotChecked)
+                    return i;
+            }
+            return 0;
+        }
+
+        // stable order by the finder's score, lowest first; boxes drawn by hand have no score and
+        // come last
+        private void SortLeastCertain(List<ReviewBox> boxes)
+        {
+            for (int i = 1; i < _reviewRows.Count; i++)
+            {
+                int row = _reviewRows[i];
+                double key = ScoreKey(boxes[row - 1]);
+                int k = i - 1;
+                while (k >= 0 && ScoreKey(boxes[_reviewRows[k] - 1]) > key)
+                {
+                    _reviewRows[k + 1] = _reviewRows[k];
+                    k--;
+                }
+                _reviewRows[k + 1] = row;
+            }
+        }
+
+        private static double ScoreKey(ReviewBox b) => b.State == ReviewState.Added ? 2 : b.Score;
 
         // the first box after this one (round to the start) that is not checked, else 0
         private int NextNotChecked(int after)
@@ -350,7 +469,7 @@ namespace RetroSchematic.Desktop
             {
                 if (ReviewFilter.ItemCount == 0)
                 {
-                    ReviewFilter.ItemsSource = new[] { FilterAll, "not-checked", "accepted", "rejected", "fixed" };
+                    ReviewFilter.ItemsSource = new[] { FilterAll, "not-checked", "accepted", "rejected", "fixed", "added" };
                     ReviewFilter.SelectedIndex = 0;
                 }
                 if (ReviewKindFilter.ItemCount == 0)
@@ -374,9 +493,12 @@ namespace RetroSchematic.Desktop
                         if (b.Source != s || (byState && b.State != want) || (kind != null && b.Kind != kind))
                             continue;
                         _reviewRows.Add(i + 1);
-                        lines.Add(Line(i + 1, b));
                     }
                 }
+                if (boxes != null && ReviewLeastCertain.IsChecked == true)
+                    SortLeastCertain(boxes);
+                for (int i = 0; i < _reviewRows.Count; i++)
+                    lines.Add(Line(_reviewRows[i], boxes![_reviewRows[i] - 1]));
                 ReviewList.ItemsSource = lines;
                 ReviewList.SelectedIndex = _reviewRows.IndexOf(_reviewPicked);
                 ReviewSummary.Text = n == null ? "" : boxes == null || boxes.Count == 0
@@ -401,7 +523,10 @@ namespace RetroSchematic.Desktop
             bool on = ReviewOn;
             ReviewPanel.IsVisible = on;
             if (!on)
+            {
                 _reviewFixArmed = false;
+                _reviewAddKind = "";
+            }
         }
 
         // the review boxes of a page as marks: the picked one in the pick colour, a checked one
@@ -436,6 +561,21 @@ namespace RetroSchematic.Desktop
                     Picked = picked,
                 });
             }
+            // the box being drawn for a chip or gate the finder missed
+            if (_reviewAddKind.Length > 0 && _reviewDragNow != null && source == ShownSource)
+            {
+                marks.Add(new FindMark
+                {
+                    Id = 0,
+                    X = _reviewDragNow.X,
+                    Y = _reviewDragNow.Y,
+                    Width = _reviewDragNow.Width,
+                    Height = _reviewDragNow.Height,
+                    Label = "new " + _reviewAddKind,
+                    Sure = true,
+                    Picked = true,
+                });
+            }
             return marks;
         }
 
@@ -465,6 +605,7 @@ namespace RetroSchematic.Desktop
             ReviewState.Accepted => "ok",
             ReviewState.Rejected => "rejected",
             ReviewState.Fixed => "fixed",
+            ReviewState.Added => "added",
             _ => "",
         };
 

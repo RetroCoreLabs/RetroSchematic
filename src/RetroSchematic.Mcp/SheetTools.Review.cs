@@ -48,7 +48,7 @@ namespace RetroSchematic.Mcp
             ReviewState want = ReviewState.NotChecked;
             bool byState = !string.IsNullOrWhiteSpace(state);
             if (byState && !ReviewBoxes.TryParse(state, out want))
-                throw new McpException("state is not-checked, accepted, rejected, fixed or empty.");
+                throw new McpException("state is not-checked, accepted, rejected, fixed, added or empty.");
             string? k = string.IsNullOrWhiteSpace(kind) ? null : kind.Trim().ToLowerInvariant();
             if (k != null && k != ReviewBoxes.KindChip && k != ReviewBoxes.KindGate)
                 throw new McpException("kind is chip, gate or empty.");
@@ -108,6 +108,56 @@ namespace RetroSchematic.Mcp
                 ReviewRect? box = st == ReviewState.Fixed ? new ReviewRect { X = x, Y = y, Width = width, Height = height } : null;
                 string? c = string.IsNullOrEmpty(comment) ? null : comment.Trim() == "-" ? "" : comment;
                 return e.SetReviewBox(index, st, c, box) + " " + ReviewBoxes.Summary(e.Root) + ".";
+            });
+        }
+
+        /// <summary>
+        /// Adds a box where the finder missed a chip or a gate.
+        /// </summary>
+        /// <param name="source">
+        /// The source page.
+        /// </param>
+        /// <param name="kind">
+        /// chip or gate.
+        /// </param>
+        /// <param name="x">
+        /// The left edge.
+        /// </param>
+        /// <param name="y">
+        /// The top edge.
+        /// </param>
+        /// <param name="width">
+        /// The width.
+        /// </param>
+        /// <param name="height">
+        /// The height.
+        /// </param>
+        /// <param name="comment">
+        /// The comment.
+        /// </param>
+        /// <returns>
+        /// What was done.
+        /// </returns>
+        [McpServerTool(Name = "add_review_box"), Description("Add a review box where the chip finder missed a chip or a gate symbol (state added): the page, chip or gate, and the box in page pixels, edge to edge. For a gate, write the symbol in the comment as 'kind: nor'. It is training data like an accepted box. set_review_box with not-checked takes it away again, and later added boxes then move one number down. Allowed read-only: it changes no part, pin or signal. One undo step; written on the next save_sheet. When the running window has the same card open, it is added in the window.")]
+        public string AddReviewBox([Description("The source page, its number in list_sources")] int source,
+            [Description("chip or gate")] string kind,
+            [Description("Left edge, page pixels")] double x,
+            [Description("Top edge, page pixels")] double y,
+            [Description("Width")] double width,
+            [Description("Height")] double height,
+            [Description("A comment; for a gate 'kind: nor' names the symbol")] string? comment = null)
+        {
+            string k = (kind ?? "").Trim().ToLowerInvariant();
+            string? win = _path == null || Window == null ? null : WindowWithFile(_path).GetAwaiter().GetResult();
+            if (win != null)
+            {
+                string arg = string.Create(CultureInfo.InvariantCulture, $"source={source}\nkind={k}\ncomment={(comment ?? "").Replace('\n', ' ')}\nx={x}\ny={y}\nwidth={width}\nheight={height}");
+                return "The " + win + " has this card open, so the box was added there: " + AskOk(win, WindowTopics.ReviewAdd, arg).GetAwaiter().GetResult();
+            }
+            return Run(e =>
+            {
+                int index = e.AddDrawnReviewBox(source, k, comment, new ReviewRect { X = x, Y = y, Width = width, Height = height });
+                return string.Create(CultureInfo.InvariantCulture, $"Review box {index} is added. ") + ReviewBoxes.Summary(e.Root) + ".";
             });
         }
 

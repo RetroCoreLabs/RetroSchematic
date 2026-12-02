@@ -36,6 +36,12 @@ namespace RetroSchematic.Model
         /// in <see cref="ReviewBox.Found"/>.
         /// </summary>
         Fixed,
+
+        /// <summary>
+        /// A person drew the box where the finder marked nothing: there is a chip or a gate there
+        /// that it missed.
+        /// </summary>
+        Added,
     }
 
     /// <summary>
@@ -176,6 +182,7 @@ namespace RetroSchematic.Model
             ReviewState.Accepted => "accepted",
             ReviewState.Rejected => "rejected",
             ReviewState.Fixed => "fixed",
+            ReviewState.Added => "added",
             _ => "not-checked",
         };
 
@@ -206,6 +213,9 @@ namespace RetroSchematic.Model
                     return true;
                 case "fixed":
                     state = ReviewState.Fixed;
+                    return true;
+                case "added":
+                    state = ReviewState.Added;
                     return true;
                 default:
                     state = ReviewState.NotChecked;
@@ -280,6 +290,13 @@ namespace RetroSchematic.Model
             if (index < 1 || index > count)
                 throw new ArgumentException($"Review box {index} does not exist; the card has {count}.", nameof(index));
             ReviewBox b = n.ReviewBoxes![index - 1];
+            if (b.State == ReviewState.Added)
+            {
+                SetAdded(n, index, state, comment, box);
+                return;
+            }
+            if (state == ReviewState.Added)
+                throw new ArgumentException("A box the finder made cannot become added; add a new box instead.", nameof(state));
             if (state == ReviewState.Fixed)
             {
                 if (box == null || !(box.Width > 0) || !(box.Height > 0))
@@ -319,7 +336,7 @@ namespace RetroSchematic.Model
         /// </returns>
         public static string Summary(Netlist n, string? kind = null)
         {
-            int nc = 0, ac = 0, rj = 0, fx = 0, chips = 0, gates = 0, count = 0;
+            int nc = 0, ac = 0, rj = 0, fx = 0, ad = 0, chips = 0, gates = 0, count = 0;
             List<ReviewBox> list = n.ReviewBoxes ?? new List<ReviewBox>();
             for (int i = 0; i < list.Count; i++)
             {
@@ -341,6 +358,9 @@ namespace RetroSchematic.Model
                     case ReviewState.Fixed:
                         fx++;
                         break;
+                    case ReviewState.Added:
+                        ad++;
+                        break;
                     default:
                         nc++;
                         break;
@@ -349,7 +369,78 @@ namespace RetroSchematic.Model
             string head = kind != null
                 ? string.Create(CultureInfo.InvariantCulture, $"{count} {kind} boxes")
                 : string.Create(CultureInfo.InvariantCulture, $"{count} boxes ({chips} chip, {gates} gate)");
-            return string.Create(CultureInfo.InvariantCulture, $"{head}: {nc} not checked, {ac} accepted, {rj} rejected, {fx} fixed");
+            return string.Create(CultureInfo.InvariantCulture, $"{head}: {nc} not checked, {ac} accepted, {rj} rejected, {fx} fixed{(ad > 0 ? string.Create(CultureInfo.InvariantCulture, $", {ad} added") : "")}");
+        }
+
+        /// <summary>
+        /// Adds a box a person drew where the finder marked nothing, at the end of the list, so
+        /// the numbers of the other boxes do not change.
+        /// </summary>
+        /// <param name="n">
+        /// The card.
+        /// </param>
+        /// <param name="source">
+        /// The source page, 1 = first.
+        /// </param>
+        /// <param name="kind">
+        /// <c>chip</c> or <c>gate</c>.
+        /// </param>
+        /// <param name="comment">
+        /// A comment, or null; for a gate <c>kind: nor</c> names the gate symbol.
+        /// </param>
+        /// <param name="box">
+        /// The box, in page pixels.
+        /// </param>
+        /// <returns>
+        /// The number of the new box, 1 = first.
+        /// </returns>
+        /// <exception cref="ArgumentException">
+        /// The box has no width or height.
+        /// </exception>
+        public static int Add(Netlist n, int source, string kind, string? comment, ReviewRect box)
+        {
+            if (!(box.Width > 0) || !(box.Height > 0))
+                throw new ArgumentException("An added box needs a width and a height above 0.", nameof(box));
+            n.ReviewBoxes ??= new List<ReviewBox>();
+            n.ReviewBoxes.Add(new ReviewBox
+            {
+                Source = source,
+                X = box.X,
+                Y = box.Y,
+                Width = box.Width,
+                Height = box.Height,
+                Kind = kind,
+                State = ReviewState.Added,
+                Comment = string.IsNullOrWhiteSpace(comment) ? null : comment.Trim(),
+            });
+            return n.ReviewBoxes.Count;
+        }
+
+        // a box a person drew: accepted only stores the comment, fixed gives it a new box, not
+        // checked takes it away; there is no finder's box to reject
+        private static void SetAdded(Netlist n, int index, ReviewState state, string? comment, ReviewRect? box)
+        {
+            ReviewBox b = n.ReviewBoxes![index - 1];
+            if (state == ReviewState.Rejected)
+                throw new ArgumentException("Box " + index.ToString(CultureInfo.InvariantCulture) + " was drawn by hand; set it to not checked to take it away.", nameof(state));
+            if (state == ReviewState.NotChecked)
+            {
+                n.ReviewBoxes.RemoveAt(index - 1);
+                if (n.ReviewBoxes.Count == 0)
+                    n.ReviewBoxes = null;
+                return;
+            }
+            if (state == ReviewState.Fixed)
+            {
+                if (box == null || !(box.Width > 0) || !(box.Height > 0))
+                    throw new ArgumentException("A fixed box needs the new box, with a width and a height above 0.", nameof(box));
+                b.X = box.X;
+                b.Y = box.Y;
+                b.Width = box.Width;
+                b.Height = box.Height;
+            }
+            if (comment != null)
+                b.Comment = comment.Trim().Length == 0 ? null : comment.Trim();
         }
     }
 }

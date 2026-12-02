@@ -1,4 +1,4 @@
-"""Step 6.1: one small object detector for both drawing styles (CenterNet type, CPU, ONNX).
+"""Step 6.1: one small object detector for both drawing styles (CenterNet type, trained on CPU or graphics card, ONNX).
 
 Input: grey page at the normalised scale (letters about 20 px), ink dark. Output at 1/4 scale:
   hm   (14 classes, sigmoid)  - centre heat per class (gendet.CLASSES)
@@ -14,6 +14,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import numpy as np, cv2, torch, torch.nn as nn, torch.nn.functional as F
 
 NC, NK, S, CROP = 14, 8, 4, 512
+# trains on the graphics card when this PyTorch can use one; DEVICE=cpu (or cuda) sets it by hand
+DEV = os.environ.get("DEVICE") or ("cuda" if torch.cuda.is_available() else "cpu")
 SCALE_LO = float(os.environ.get("SCALELO", "0.8"))
 CLASSES = ["chip", "gate", "resistor", "capacitor", "switch", "strap", "ground", "supply", "circle",
            "offpage", "dot", "poscode", "pinnum", "label"]
@@ -110,7 +112,7 @@ def sample(pages, rng):
 
 def batch(pages, rng, n):
     b = [sample(pages, rng) for _ in range(n)]
-    return [torch.from_numpy(np.stack(t)) for t in zip(*b)]
+    return [torch.from_numpy(np.stack(t)).to(DEV) for t in zip(*b)]
 
 
 def loss_fn(out, hm, reg, rm, kd, cm=None):
@@ -128,7 +130,7 @@ def loss_fn(out, hm, reg, rm, kd, cm=None):
     lh = (lp + ln) / npos
     m = rm.unsqueeze(1)
     lr = (F.l1_loss(r * m, reg * m, reduction="sum")) / rm.sum().clamp(min=1)
-    lk = F.cross_entropy(k, kd, ignore_index=-100) if (kd >= 0).any() else torch.zeros(())
+    lk = F.cross_entropy(k, kd, ignore_index=-100) if (kd >= 0).any() else torch.zeros((), device=k.device)
     return lh + lr + 0.5 * lk, (lh.item(), lr.item(), lk.item())
 
 
@@ -185,8 +187,8 @@ def run(model, g):
     Hp, Wp = (H + 31) // 32 * 32, (W + 31) // 32 * 32
     x = np.full((1, 1, Hp, Wp), 1.0, np.float32); x[0, 0, :H, :W] = g / 255.0
     with torch.no_grad():
-        p, r, k = model(torch.from_numpy(x))
-    return p[0].numpy(), r[0].numpy(), k[0].numpy()
+        p, r, k = model(torch.from_numpy(x).to(next(model.parameters()).device))
+    return p[0].cpu().numpy(), r[0].cpu().numpy(), k[0].cpu().numpy()
 
 
 def evaluate(model, pages, thr=0.3):
@@ -230,8 +232,9 @@ if __name__ == "__main__":
         rng = random.Random(7); torch.manual_seed(7)
         model = Det()
         if os.environ.get("INIT"):
-            model.load_state_dict(torch.load(os.environ["INIT"]))
-        print("params", sum(p.numel() for p in model.parameters()), flush=True)
+            model.load_state_dict(torch.load(os.environ["INIT"], map_location="cpu"))
+        model.to(DEV)
+        print("device", DEV, "params", sum(p.numel() for p in model.parameters()), flush=True)
         lr = float(os.environ.get("LR", "2e-3"))   # the peak learning rate; a fine-tune from a kept model uses less
         train_mode(model)
         opt = torch.optim.AdamW(model.parameters(), lr, weight_decay=1e-4)
@@ -250,7 +253,7 @@ if __name__ == "__main__":
                     best = s; torch.save(model.state_dict(), outp)
         print("best", best, hist)
     elif sys.argv[1] == "export":
-        model = Det(); model.load_state_dict(torch.load(sys.argv[2])); model.eval()
+        model = Det(); model.load_state_dict(torch.load(sys.argv[2], map_location="cpu")); model.eval()
         torch.onnx.export(model, torch.zeros(1, 1, 512, 512), sys.argv[3], input_names=["page"], output_names=["hm", "reg", "kind"],
                           dynamic_axes={"page": {2: "h", 3: "w"}, "hm": {2: "h4", 3: "w4"}, "reg": {2: "h4", 3: "w4"}, "kind": {2: "h4", 3: "w4"}}, opset_version=17)
         print("exported", os.path.getsize(sys.argv[3]))
