@@ -1,9 +1,11 @@
 """Pin numbers and position codes of a page: two readers' answers -> what is settled, what a person
 must look at. No network and no reader runs here; it only joins and checks.
 
-Usage: python -I textreview.py <boxes.json> <readerA.json> <readerB.json> <out.json> [column letters]
+Usage: python -I textreview.py <boxes.json> <readerA.json> <readerB.json> <out.json> [letters [chips.json]]
   boxes.json   {"pins": [[x,y,w,h], ...], "codes": [...]} in page pixels
   reader*.json {"pins": ["13", "5?", "-", ...], "codes": [...]}, same order; ? = unsure, - = no such text
+               optional "circles": the connector circles, optional "gates": the gate symbols
+  chips.json   [{"code": "5E", "type": "74151", "box": [x0,y0,x1,y1]}, ...] as read from the page
   out.json     one entry per box: text, state (agreed / ask / not-text / double), why
 
 Rules (2026-12-02, from card 1002):
@@ -13,9 +15,13 @@ Rules (2026-12-02, from card 1002):
   - the same number twice in one column of pins: both are asked about (a chip has a pin once);
   - an unsure number is settled only when another whole column on the page has the same numbers at
     every other place; it is then marked "agreed" with why = "same column elsewhere".
+  - with chips.json: a number at a chip's edge must be a pin of that type (catalog/chips) and be there
+    once; a number at no chip, gate or circle has no owner and is asked about (the parts list's "4 pk").
 A column is boxes with the same centre (12 px) and less than 70 px between them, page at the
 detector's scale. Nothing here marks a box as checked by a person."""
-import sys, json, re
+import sys, json, re, os
+
+CATALOG = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "catalog", "chips")
 
 
 def inside(a, b):
@@ -85,11 +91,63 @@ def judge(box, a, b, pattern, is_pin):
     return out
 
 
+def chip_pins(typ):
+    """the pin numbers of a chip type, or None when the catalogue has no such type (DM8599 = 8599)"""
+    for name in (typ, re.sub(r"^DM", "", typ)):
+        f = os.path.join(CATALOG, name + ".json")
+        if os.path.exists(f):
+            return {q["pin"] for q in json.load(open(f, encoding="utf-8"))["pins"]}
+    return None
+
+
+def owners(res, chips, circles, gates):
+    """every number to a chip, a gate or a connector circle; breaks of the chip's pin list are asked about"""
+    owned = set(); missing = set()
+    def ask(i, why):
+        res[i]["state"] = "ask"; res[i]["why"] = why
+    live = [i for i, e in enumerate(res) if e["state"] in ("agreed", "ask") and e["text"]]
+    centre = lambda i: (res[i]["box"][0] + res[i]["box"][2] / 2, res[i]["box"][1] + res[i]["box"][3] / 2)
+    for i in live:
+        cx, cy = centre(i)
+        for x, y, w, h in circles:
+            if x <= cx <= x + w and y <= cy <= y + h:
+                owned.add(i); res[i]["owner"] = "connector"
+        for x, y, w, h in gates:
+            if x - 42 <= cx <= x + w + 42 and y - 12 <= cy <= y + h + 12:
+                owned.add(i); res[i].setdefault("owner", "gate")
+    for c in chips:
+        L, T, R, B = c["box"]; got = {}
+        for i in live:
+            if res[i].get("owner") == "connector":
+                continue
+            cx, cy = centre(i)
+            side = T - 12 <= cy <= B + 12 and (L - 42 < cx < L + 4 or R - 4 < cx < R + 42)
+            end = L - 6 < cx < R + 6 and (T - 34 < cy < T + 5 or B - 5 < cy < B + 34)
+            if side or end:
+                owned.add(i); res[i]["owner"] = c["code"]; got.setdefault(int(res[i]["text"]), []).append(i)
+        pins = chip_pins(c["type"])
+        if pins is None:
+            missing.add(c["type"])
+        for k, l in got.items():
+            for i in l:
+                if len(l) > 1:
+                    ask(i, f"pin {k} twice on {c['code']}")
+                elif pins is not None and k not in pins:
+                    ask(i, f"{c['type']} has no pin {k}")
+    for i in live:
+        if i not in owned:
+            ask(i, "no owner")
+    return missing
+
+
 def main():
     box = json.load(open(sys.argv[1])); A = json.load(open(sys.argv[2])); B = json.load(open(sys.argv[3]))
     letters = sys.argv[5] if len(sys.argv) > 5 else "ABCDE"
     res = {"pins": judge(box["pins"], A["pins"], B["pins"], r"[1-9]\d?", True),
            "codes": judge(box["codes"], A["codes"], B["codes"], r"(?:[1-9]|1\d)[" + letters + "]", False)}
+    if len(sys.argv) > 6:
+        miss = owners(res["pins"], json.load(open(sys.argv[6])), box.get("circles", []), box.get("gates", []))
+        print("chip types not in the catalogue:", sorted(miss))
     json.dump(res, open(sys.argv[4], "w"), indent=1)
     for k, v in res.items():
         c = {}
@@ -99,7 +157,7 @@ def main():
         w = {}
         for e in v:
             if e["state"] == "ask":
-                y = e["why"].split(":")[0]; w[y] = w.get(y, 0) + 1
+                y = re.sub(r"pin \d+.*", "pin list", e["why"].split(":")[0]); w[y] = w.get(y, 0) + 1
         print("  to ask:", w)
 
 

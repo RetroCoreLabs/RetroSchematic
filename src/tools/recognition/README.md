@@ -44,7 +44,12 @@ to ask. The owner looked at 60 boxes both
 readers were sure of and saw no mismatch, but could not tell three of them (a 13, 10D, 8D) from the
 crop. The board codes and the number series settle those three. One of the 60 is wrong all the same
 (a 6 read as 5; the once-per-column rule finds it). The crops can not tell a pin number from a
-number in the parts list ("4 pk"): that still has to be kept out. Agreed boxes are not checked by a
+number in the parts list ("4 pk"). With a list of the page's chips (`chips.json`: position, type, box;
+on card 1002 read by eye, 27 chips, which with 2 H899 and 2 7404 is the 31 the parts list prints) every
+number must be a pin of its chip, once, or sit at a gate or in a connector circle. Run with it: 73
+pin boxes to ask, 10 of them with no owner (four parts-list numbers among them) and 6 from the pin
+lists: on 12B the 5 at the right is a 15 whose 1 the box cut off; on 18-19BC a 6 read as 5; on 1D
+the drawing seems to print 15 twice (open). Agreed boxes are not checked by a
 person.
 
 ## Running an improvement round
