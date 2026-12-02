@@ -7,8 +7,11 @@
 using System;
 using System.Collections.Generic;
 using System.Globalization;
+using System.Text;
+using Avalonia.Collections;
 using Avalonia.Controls;
 using Avalonia.Interactivity;
+using Avalonia.VisualTree;
 using RetroSchematic.Desktop.Controls;
 using RetroSchematic.Model;
 using RetroSchematic.Render;
@@ -29,14 +32,40 @@ namespace RetroSchematic.Desktop
         private const string KindAll = "All kinds";
         private const string KindSettle = "to settle";
 
+        // the pin groups' see-through colours: input, output, power, other
+        private static readonly Avalonia.Media.IBrush[] s_groupBrushes =
+        {
+            Avalonia.Media.Brush.Parse("#302080FF"),
+            Avalonia.Media.Brush.Parse("#3020B040"),
+            Avalonia.Media.Brush.Parse("#30E04040"),
+            Avalonia.Media.Brush.Parse("#30909090"),
+        };
+
         // the list's lines, each the box number (1 = first) it shows
         private readonly List<int> _reviewRows = new();
+
+        // the grid's rows; the view keeps the column the user sorted by when the rows change
+        private readonly List<ReviewRow> _reviewShown = new();
+        private DataGridCollectionView? _reviewView;
 
         private int _reviewPicked;
         private bool _reviewFixArmed;
 
         // the kind of box the next drag adds (chip or gate), empty when none
         private string _reviewAddKind = "";
+        private string _reviewChipShown = "";
+        private ChipInfo? _reviewChipInfo;
+        private string _reviewPinsShown = "";
+        private Window? _reviewChipWindow;
+        private GridLength _reviewWidth = new(480);
+        private GridLength _detailsWidth = new(320);
+        private GridLength _chipWidth = new(400);
+
+        // what the user was warned about and may accept with a second try: box and text
+        private string _reviewWarned = "";
+
+        // the picked chip's pins not settled, for the hints in the pin grid
+        private List<ShortPin> _reviewOpenPins = new();
         private bool _fillingReview;
         private string _reviewDragMode = "";
         private GridPoint _reviewDragFrom;
@@ -62,11 +91,8 @@ namespace RetroSchematic.Desktop
             get
             {
                 List<string> lines = new();
-                for (int i = 0; i < ReviewList.ItemCount; i++)
-                {
-                    if (ReviewList.Items[i] is string s)
-                        lines.Add(s);
-                }
+                for (int i = 0; i < (_reviewView?.Count ?? 0); i++)
+                    lines.Add(((ReviewRow)_reviewView!.GetItemAt(i)).Line);
                 return lines;
             }
         }
@@ -115,15 +141,12 @@ namespace RetroSchematic.Desktop
             ReviewComment.Text = b.Comment ?? "";
             ReviewTextRow.IsVisible = ReviewBoxes.IsText(b.Kind);
             ReviewText.Text = b.Text ?? "";
-            ReviewPicked.Text = Describe(index, b);
+            ShowReviewChip();
+            FillFields(ReviewPicked, Describe(index, b));
             // the list follows a pick made on the page or by a test
-            int row = _reviewRows.IndexOf(index);
-            if (row != ReviewList.SelectedIndex)
-            {
-                _fillingReview = true;
-                ReviewList.SelectedIndex = row;
-                _fillingReview = false;
-            }
+            _fillingReview = true;
+            ShowPickedRow();
+            _fillingReview = false;
             if (PagePicker.SelectedIndex != b.Source - 1)
             {
                 // another page: it is fitted once the bars have their size, then zoomed here
@@ -198,10 +221,10 @@ namespace RetroSchematic.Desktop
             if (ReviewBoxes.IsText(kind) != ShowsText)
                 FilterReviewKind(ReviewBoxes.IsText(kind) ? KindSettle : null);
             ReviewComment.Text = "";
-            ReviewPicked.Text = "Drawing a new " + kind + " box.";
+            FillFields(ReviewPicked, new List<(string, string)> { ("Box", "drawing a new " + kind + " box") });
             ReadStatus.Text = "Drag a box round the " + kind + " the finder missed, edge to edge.";
             _fillingReview = true;
-            ReviewList.SelectedIndex = -1;
+            ReviewList.SelectedItem = null;
             _fillingReview = false;
             ShowReading();
         }
@@ -372,12 +395,11 @@ namespace RetroSchematic.Desktop
         {
             if (_fillingReview)
                 return;
-            int row = ReviewList.SelectedIndex;
-            if (row >= 0 && row < _reviewRows.Count)
-                PickReviewBox(_reviewRows[row]);
+            if (ReviewList.SelectedItem is ReviewRow row)
+                PickReviewBox(row.Box);
         }
 
-        private void OnReviewAccept(object? sender, RoutedEventArgs e) => SetPickedReview(ReviewState.Accepted);
+        private void OnReviewAccept(object? sender, RoutedEventArgs e) => AcceptPicked();
 
         private void OnReviewReject(object? sender, RoutedEventArgs e) => SetPickedReview(ReviewState.Rejected);
 
@@ -392,6 +414,8 @@ namespace RetroSchematic.Desktop
         private void OnReviewAddPin(object? sender, RoutedEventArgs e) => ArmReviewAdd(ReviewBoxes.KindPin);
 
         private void OnReviewAddCode(object? sender, RoutedEventArgs e) => ArmReviewAdd(ReviewBoxes.KindCode);
+
+        private void OnReviewHideAccepted(object? sender, RoutedEventArgs e) => FillReviewList();
 
         private void OnReviewLeastCertain(object? sender, RoutedEventArgs e) => FillReviewList();
 
@@ -415,8 +439,8 @@ namespace RetroSchematic.Desktop
             bool removed = (_session.Editor.Root.ReviewBoxes?.Count ?? 0) < before;
             if (removed)
                 _reviewPicked = 0;
-            // least certain first goes on down the list as it was shown
-            int next = !removed && ReviewLeastCertain.IsChecked == true ? NextListed(index) : NextNotChecked(index);
+            // least certain first, or a list sorted by a column, goes on down the list as shown
+            int next = !removed && (ReviewLeastCertain.IsChecked == true || _reviewView?.SortDescriptions.Count > 0) ? NextListed(index) : NextNotChecked(index);
             ShowEditState();
             FillReviewList();
             if (removed)
@@ -432,11 +456,14 @@ namespace RetroSchematic.Desktop
         private int NextListed(int after)
         {
             List<ReviewBox>? boxes = _session?.Editor.Root.ReviewBoxes;
-            int start = _reviewRows.IndexOf(after);
-            for (int k = 1; boxes != null && k <= _reviewRows.Count; k++)
+            List<int> shown = new();
+            for (int i = 0; i < (_reviewView?.Count ?? 0); i++)
+                shown.Add(((ReviewRow)_reviewView!.GetItemAt(i)).Box);
+            int start = shown.IndexOf(after);
+            for (int k = 1; boxes != null && k <= shown.Count; k++)
             {
-                int i = _reviewRows[(start + k) % _reviewRows.Count];
-                if (ReviewBoxes.Waits(boxes[i - 1]))
+                int i = shown[(start + k) % shown.Count];
+                if (i != after && ReviewBoxes.Waits(boxes[i - 1]))
                     return i;
             }
             return 0;
@@ -469,11 +496,380 @@ namespace RetroSchematic.Desktop
             return ReviewBoxes.IsText(b.Kind) && state is ReviewState.Accepted or ReviewState.Fixed ? ReviewText.Text ?? "" : null;
         }
 
+        private void OnReviewTextChanged(object? sender, TextChangedEventArgs e) => ShowReviewChip();
+
+        // what the number in the Text field is on the chip it stands at
+        private void ShowReviewChip()
+        {
+            bool any = _session != null && _reviewPicked >= 1 && _reviewPicked <= (_session.Editor.Root.ReviewBoxes?.Count ?? 0);
+            List<(string Label, string Value)> fields = any ? PinOwners.Fields(_session!.Editor.Root, _reviewPicked, ReviewText.Text ?? "", _session.Editor.Catalog) : new();
+            bool known = fields.Count > 0;
+            if (!known)
+                fields.Add(("Chip", any ? "none known at the box picked: no pin numbers of a chip stand in it, and no code of a known chip was read there" : "none known: pick a box in the list"));
+            FillFields(ReviewChip, fields);
+            // nothing to show: no empty grid, bar and drawing
+            ReviewChipSplit.IsVisible = known;
+            FillShortlist(known);
+            ShowWarning();
+            FillPins(known ? PinOwners.Columns(_session!.Editor.Root, _reviewPicked, _session.Editor.Catalog) : null);
+            // the pictures of the chip; rebuilt only when the chip changes, so the zoom stays
+            string key = "";
+            ChipInfo? chip = null;
+            ReviewBox? b = known ? _session!.Editor.Root.ReviewBoxes![_reviewPicked - 1] : null;
+            if (b != null)
+            {
+                (string code, string full, _) = PinOwners.ChipAt(_session!.Editor.Root, _reviewPicked, _session.Editor.Catalog);
+                string type = full.TrimEnd('?');
+                key = code + " " + type;
+                chip = type.Length > 0 ? _session!.Editor.Catalog?.Get(type) : null;
+            }
+            if (key == _reviewChipShown)
+                return;
+            _reviewChipShown = key;
+            _reviewChipInfo = chip;
+            Netlist? gates = chip != null && chip.Gates.Count > 0 ? ChipPicture.Of(key.Substring(0, key.LastIndexOf(' ')), key.Substring(key.LastIndexOf(' ') + 1), _session!.Editor.Catalog!) : null;
+            ReviewChipPicture.Session = gates == null ? null : new SheetSession(gates, null, _session!.Style, _session.Editor.Catalog!.Folder);
+            ReviewGates.IsVisible = gates != null;
+            ShowChipPicture();
+        }
+
+        // the picture of the kind picked: logical, physical, or the gates (for a chip without gates
+        // the logical one stands in, and the pick comes back with the next gate chip)
+        private void ShowChipPicture()
+        {
+            bool gates = ReviewGates.IsChecked == true && ReviewChipPicture.Session != null;
+            ChipDiagram? d = _reviewChipInfo == null || gates ? null
+                : ReviewPhysical.IsChecked == true ? ChipDiagram.Physical(_reviewChipInfo) : ChipDiagram.Logical(_reviewChipInfo);
+            ReviewChipPicture.IsVisible = gates;
+            ReviewChipView.IsVisible = !gates && d != null;
+            ReviewChipView.Show(d, _reviewChipShown);
+            ReviewChipNone.IsVisible = !gates && d == null && _reviewChipInfo != null;
+            ReviewChipNone.Text = "The catalogue does not say which case this chip has, so its pins cannot be placed.";
+            // the size is known after the next layout
+            Avalonia.Threading.Dispatcher.UIThread.Post(FitChipPicture, Avalonia.Threading.DispatcherPriority.Background);
+        }
+
+        private void FitChipPicture()
+        {
+            ReviewChipPicture.FitToWindow();
+            ReviewChipView.FitToWindow();
+        }
+
+        private void OnReviewChipWay(object? sender, RoutedEventArgs e) => ShowChipPicture();
+
+        // the pin grid: each row holds the next pin of every group; rebuilt only when it changes, so
+        // a click does not move the grid
+        private void FillPins(List<(int Number, string Line)>[]? pins)
+        {
+            List<PinRow> rows = new();
+            StringBuilder key = new();
+            for (int g = 0; pins != null && g < pins.Length; g++)
+            {
+                for (int i = 0; i < pins[g].Count; i++)
+                {
+                    if (i == rows.Count)
+                        rows.Add(new PinRow());
+                    string line = pins[g][i].Line.Trim();
+                    key.Append(g).Append(line).Append('|');
+                    rows[i].Numbers[g] = pins[g][i].Number;
+                    if (g == 0)
+                        rows[i].Input = line;
+                    else if (g == 1)
+                        rows[i].Output = line;
+                    else if (g == 2)
+                        rows[i].Power = line;
+                    else
+                        rows[i].Other = line;
+                }
+            }
+            if (_reviewPinsShown == key.ToString() && ReviewPins.ItemsSource != null)
+                return;
+            _reviewPinsShown = key.ToString();
+            string[] classes = { "pin-in", "pin-out", "pin-power", "pin-other" };
+            for (int g = 0; g < classes.Length; g++)
+            {
+                if (!ReviewPins.Columns[g].CellStyleClasses.Contains(classes[g]))
+                    ReviewPins.Columns[g].CellStyleClasses.Add(classes[g]);
+            }
+            ReviewPins.Columns[3].IsVisible = pins != null && pins[3].Count > 0;
+            ReviewPins.IsVisible = rows.Count > 0;
+            ReviewPins.ItemsSource = rows;
+        }
+
+        // a click on a pin puts its number in the Text field, where Enter accepts it
+        // the pin grid's hint is about the cell under the mouse
+        private void OnReviewPinMoved(object? sender, Avalonia.Input.PointerEventArgs e)
+        {
+            DataGridCell? cell = (e.Source as Avalonia.Visual)?.FindAncestorOfType<DataGridCell>(true);
+            string hint = "Click a pin: its number goes in the Text field, Enter there accepts it";
+            if (cell?.DataContext is PinRow row && cell.Content is TextBlock text)
+            {
+                int column = text.Text == row.Input ? 0 : text.Text == row.Output ? 1 : text.Text == row.Power ? 2 : 3;
+                int number = string.IsNullOrEmpty(text.Text) ? 0 : row.Numbers[column];
+                if (number != 0)
+                    hint = "Pin " + number.ToString(CultureInfo.InvariantCulture) + " is settled on the page.";
+                for (int i = 0; i < _reviewOpenPins.Count; i++)
+                {
+                    if (_reviewOpenPins[i].Number == number)
+                        hint = _reviewOpenPins[i].Hint;
+                }
+            }
+            ToolTip.SetTip(ReviewPins, hint);
+        }
+
+        private void OnReviewPinPressed(object? sender, DataGridCellPointerPressedEventArgs e)
+        {
+            int column = ReviewPins.Columns.IndexOf(e.Column);
+            if (e.Row.DataContext is not PinRow row || column < 0 || row.Numbers[column] == 0)
+                return;
+            string number = row.Numbers[column].ToString(CultureInfo.InvariantCulture);
+            // after the grid has taken the click, else it takes the keyboard back
+            Avalonia.Threading.Dispatcher.UIThread.Post(() => TakePin(number), Avalonia.Threading.DispatcherPriority.Background);
+        }
+
+        // labels with their values, one row each
+        private static void FillFields(Grid grid, List<(string Label, string Value)> fields)
+        {
+            grid.Children.Clear();
+            grid.RowDefinitions.Clear();
+            for (int i = 0; i < fields.Count; i++)
+            {
+                grid.RowDefinitions.Add(new RowDefinition(GridLength.Auto));
+                TextBlock label = new() { Text = fields[i].Label, FontWeight = Avalonia.Media.FontWeight.SemiBold, Margin = new Avalonia.Thickness(0, 1, 10, 1) };
+                TextBlock value = new() { Text = fields[i].Value, TextWrapping = Avalonia.Media.TextWrapping.Wrap, Margin = new Avalonia.Thickness(0, 1) };
+                label.Classes.Add("fluent-text");
+                value.Classes.Add("fluent-text");
+                Grid.SetRow(label, i);
+                Grid.SetRow(value, i);
+                Grid.SetColumn(value, 1);
+                grid.Children.Add(label);
+                grid.Children.Add(value);
+            }
+        }
+
+        /// <summary>
+        /// Gets the chip fields as shown, one "label: value" line each.
+        /// </summary>
+        public string ReviewChipText
+        {
+            get
+            {
+                StringBuilder sb = new();
+                for (int i = 0; i + 1 < ReviewChip.Children.Count; i += 2)
+                    sb.Append(((TextBlock)ReviewChip.Children[i]).Text).Append(": ").Append(((TextBlock)ReviewChip.Children[i + 1]).Text).Append('\n');
+                return sb.ToString();
+            }
+        }
+
+        // marks the picked box's row in the list and brings it into view
+        private void ShowPickedRow()
+        {
+            ReviewRow? found = null;
+            for (int i = 0; i < _reviewShown.Count; i++)
+            {
+                if (_reviewShown[i].Box == _reviewPicked)
+                    found = _reviewShown[i];
+            }
+            ReviewList.SelectedItem = found;
+            // the grid knows its rows after the next layout
+            if (found != null)
+                Avalonia.Threading.Dispatcher.UIThread.Post(() => ReviewList.ScrollIntoView(found, null), Avalonia.Threading.DispatcherPriority.Background);
+        }
+
+        // the shortlist and the bar change the list's height: the picked row stays in sight
+        private void OnReviewListSized(object? sender, SizeChangedEventArgs e)
+        {
+            Avalonia.Threading.Dispatcher.UIThread.Post(
+                () =>
+                {
+                    if (ReviewList.SelectedItem is ReviewRow row)
+                        ReviewList.ScrollIntoView(row, null);
+                },
+                Avalonia.Threading.DispatcherPriority.Background);
+        }
+
+        private bool PickedIsPin() => _session?.Editor.Root.ReviewBoxes is { } boxes && _reviewPicked >= 1 && _reviewPicked <= boxes.Count && boxes[_reviewPicked - 1].Kind == ReviewBoxes.KindPin;
+
+        private void TakePin(string number)
+        {
+            if (!PickedIsPin())
+                return;
+            ReviewText.Text = number;
+            // the list may be in its own window: Enter must reach the Text field
+            if (_reviewChipWindow != null)
+                Activate();
+            ReviewText.Focus();
+            ReviewText.CaretIndex = number.Length;
+        }
+
+        /// <summary>
+        /// Shows the chip of the picked pin box (its pins and its picture) in a window of its own,
+        /// as the "Own window" button does. The window follows the box picked; closing it puts the
+        /// chip back in the panel.
+        /// </summary>
+        /// <returns>
+        /// The window.
+        /// </returns>
+        public Window OpenReviewChipWindow()
+        {
+            if (_reviewChipWindow != null)
+            {
+                _reviewChipWindow.Activate();
+                return _reviewChipWindow;
+            }
+            Window w = new()
+            {
+                Title = "Chip at the picked pin number",
+                Icon = new WindowIcon(Avalonia.Platform.AssetLoader.Open(new Uri("avares://RetroSchematic/Assets/RetroSchematic.ico"))),
+                Width = 1000,
+                Height = 800,
+            };
+            w.Bind(BackgroundProperty, w.GetResourceObservable("FluentBackgroundPrimaryBrush"));
+            _reviewChipWindow = w;
+            ReviewChipHost.Child = null;
+            PlaceReviewChip(260, 10);
+            w.Content = ReviewChipBox;
+            w.Closed += (s, e) =>
+            {
+                _reviewChipWindow = null;
+                w.Content = null;
+                ReviewChipHost.Child = ReviewChipBox;
+                PlaceReviewChip(220, 0);
+                ShowReviewChip();
+            };
+            // it shows a box of the open sheet: closed when another sheet is shown
+            KeepForSheet(w);
+            w.Show(this);
+            return w;
+        }
+
+        // in the panel the fields have less height, and without the chip the list takes its place
+        private void PlaceReviewChip(double fieldsHeight, double margin)
+        {
+            bool inPanel = _reviewChipWindow == null;
+            ReviewChipScroll.MaxHeight = fieldsHeight;
+            ReviewChipBox.Margin = new Avalonia.Thickness(margin);
+            ReviewChipOut.IsVisible = inPanel;
+            ReviewPinRows.RowDefinitions[1].Height = inPanel ? new GridLength(0) : new GridLength(2, GridUnitType.Star);
+            ReviewShortBar.IsVisible = !inPanel;
+            // one over the other in the Details column, side by side in the own window
+            ReviewChipSplit.RowDefinitions = new RowDefinitions(inPanel ? "4*,Auto,5*" : "*");
+            ReviewChipSplit.ColumnDefinitions = new ColumnDefinitions(inPanel ? "*" : "5*,Auto,4*");
+            Grid.SetRow(ReviewChipBar, inPanel ? 1 : 0);
+            Grid.SetColumn(ReviewChipBar, inPanel ? 0 : 1);
+            Grid.SetRow(ReviewChipDraw, inPanel ? 2 : 0);
+            Grid.SetColumn(ReviewChipDraw, inPanel ? 0 : 2);
+            ReviewChipBar.Width = inPanel ? double.NaN : 8;
+            ReviewChipBar.Height = inPanel ? 8 : double.NaN;
+            ReviewChipBar.Margin = inPanel ? new Avalonia.Thickness(0, 4) : new Avalonia.Thickness(4, 0);
+            ReviewChipBar.ResizeDirection = inPanel ? GridResizeDirection.Rows : GridResizeDirection.Columns;
+            ReviewChipBar.Cursor = new Avalonia.Input.Cursor(inPanel ? Avalonia.Input.StandardCursorType.SizeNorthSouth : Avalonia.Input.StandardCursorType.SizeWestEast);
+            ShowChipInDetails();
+        }
+
+        // the Details column shows the chip while boxes are checked (unless it has its own window),
+        // else the details; each keeps the width the user dragged it to
+        private void ShowChipInDetails()
+        {
+            bool chip = ReviewPanel.IsVisible && _reviewChipWindow == null;
+            if (ReviewChipHost.IsVisible == chip)
+                return;
+            ColumnDefinition column = MainColumns.ColumnDefinitions[4];
+            if (chip)
+                _detailsWidth = column.Width;
+            else
+                _chipWidth = column.Width;
+            column.Width = chip ? _chipWidth : _detailsWidth;
+            ReviewChipHost.IsVisible = chip;
+            DetailsBody.IsVisible = !chip;
+        }
+
+        private void OnReviewChipOut(object? sender, RoutedEventArgs e) => OpenReviewChipWindow();
+
+        private void OnReviewChipFit(object? sender, RoutedEventArgs e) => FitChipPicture();
+
+        // accepts the picked box; a pin number the chip already has elsewhere is warned about first
+        // and accepted only when the user accepts it once more
+        private void AcceptPicked()
+        {
+            string text = (ReviewText.Text ?? "").Trim();
+            string key = _reviewPicked.ToString(CultureInfo.InvariantCulture) + " " + text;
+            string warning = WarningNow();
+            if (warning.Length > 0 && _reviewWarned != key)
+            {
+                _reviewWarned = key;
+                ReviewWarning.Text = warning + " Accept once more to keep it all the same.";
+                ReviewWarning.IsVisible = true;
+                return;
+            }
+            SetPickedReview(ReviewState.Accepted);
+        }
+
+        private string WarningNow()
+        {
+            int count = _session?.Editor.Root.ReviewBoxes?.Count ?? 0;
+            return _reviewPicked < 1 || _reviewPicked > count ? "" : PinOwners.TwiceWarning(_session!.Editor.Root, _reviewPicked, ReviewText.Text ?? "");
+        }
+
+        // shown while the text is typed, before anything is accepted
+        private void ShowWarning()
+        {
+            _reviewWarned = "";
+            ReviewWarning.Text = WarningNow();
+            ReviewWarning.IsVisible = ReviewWarning.Text.Length > 0;
+        }
+
+        // the chip's pins that are not settled yet
+        private void FillShortlist(bool known)
+        {
+            List<ShortPin> list = known ? PinOwners.Shortlist(_session!.Editor.Root, _reviewPicked, _session.Editor.Catalog) : new();
+            ReviewChipView.Mark(list);
+            ReviewShort.ItemsSource = list;
+            // its numbers go in the Text field of a pin box; another box has no use for them
+            ReviewShortRow.IsVisible = list.Count > 0 && PickedIsPin();
+            _reviewOpenPins = list;
+            ReviewShortButtons.Children.Clear();
+            ReviewUnsureButtons.Children.Clear();
+            for (int i = 0; i < list.Count; i++)
+            {
+                string number = list[i].Number.ToString(CultureInfo.InvariantCulture);
+                Button b = new()
+                {
+                    Content = number + " " + list[i].Name + (list[i].Found ? " (" + list[i].Status.Replace("unsure: ", "", StringComparison.Ordinal) + ")" : ""),
+                    Background = s_groupBrushes[(int)list[i].Group],
+                    Padding = new Avalonia.Thickness(6, 2),
+                    Margin = new Avalonia.Thickness(0, 2, 4, 2),
+                    FontSize = 12,
+                };
+                ToolTip.SetTip(b, list[i].Hint + "\nClick: puts " + number + " in the Text field");
+                b.Click += (s, e) => TakePin(number);
+                (list[i].Found ? ReviewUnsureButtons : ReviewShortButtons).Children.Add(b);
+            }
+            ReviewShortHead.IsVisible = ReviewShortButtons.Children.Count > 0;
+            ReviewUnsureHead.IsVisible = ReviewUnsureButtons.Children.Count > 0;
+        }
+
+        // the row in its pin group's colour
+        private void OnReviewShortRow(object? sender, DataGridRowEventArgs e)
+        {
+            if (e.Row.DataContext is ShortPin p)
+                e.Row.Background = s_groupBrushes[(int)p.Group];
+        }
+
+        private void OnReviewShortPressed(object? sender, DataGridCellPointerPressedEventArgs e)
+        {
+            if (e.Row.DataContext is not ShortPin p)
+                return;
+            string number = p.Number.ToString(CultureInfo.InvariantCulture);
+            // after the grid has taken the click, else it takes the keyboard back
+            Avalonia.Threading.Dispatcher.UIThread.Post(() => TakePin(number), Avalonia.Threading.DispatcherPriority.Background);
+        }
+
         private void OnReviewTextKey(object? sender, Avalonia.Input.KeyEventArgs e)
         {
             if (e.Key != Avalonia.Input.Key.Enter)
                 return;
-            SetPickedReview(ReviewState.Accepted);
+            AcceptPicked();
             e.Handled = true;
         }
 
@@ -511,7 +907,6 @@ namespace RetroSchematic.Desktop
                     ReviewKindFilter.SelectedIndex = 0;
                 }
                 _reviewRows.Clear();
-                List<string> lines = new();
                 Netlist? n = _session?.Editor.Root;
                 List<ReviewBox>? boxes = n?.ReviewBoxes;
                 string filter = ReviewFilter.SelectedItem as string ?? FilterAll;
@@ -519,12 +914,13 @@ namespace RetroSchematic.Desktop
                 string kindPicked = ReviewKindFilter.SelectedItem as string ?? KindAll;
                 string? kind = kindPicked == KindAll || kindPicked == KindSettle ? null : kindPicked;
                 bool text = ShowsText;
+                bool hide = ReviewHideAccepted.IsChecked == true;
                 for (int s = 1; boxes != null && s <= (n!.Sources?.Count ?? 0); s++)
                 {
                     for (int i = 0; i < boxes.Count; i++)
                     {
                         ReviewBox b = boxes[i];
-                        if (b.Source != s || (byState && b.State != want) || (kind != null && b.Kind != kind)
+                        if (b.Source != s || (byState && b.State != want) || (!byState && hide && b.State == ReviewState.Accepted) || (kind != null && b.Kind != kind)
                             || ReviewBoxes.IsText(b.Kind) != text || (kindPicked == KindSettle && b.Ask == null))
                             continue;
                         _reviewRows.Add(i + 1);
@@ -532,10 +928,19 @@ namespace RetroSchematic.Desktop
                 }
                 if (boxes != null && ReviewLeastCertain.IsChecked == true)
                     SortLeastCertain(boxes);
+                _reviewShown.Clear();
                 for (int i = 0; i < _reviewRows.Count; i++)
-                    lines.Add(Line(_reviewRows[i], boxes![_reviewRows[i] - 1]));
-                ReviewList.ItemsSource = lines;
-                ReviewList.SelectedIndex = _reviewRows.IndexOf(_reviewPicked);
+                    _reviewShown.Add(RowOf(_reviewRows[i], boxes![_reviewRows[i] - 1]));
+                if (_reviewView == null)
+                {
+                    _reviewView = new DataGridCollectionView(_reviewShown);
+                    ReviewList.ItemsSource = _reviewView;
+                }
+                else
+                {
+                    _reviewView.Refresh();
+                }
+                ShowPickedRow();
                 ReviewSummary.Text = n == null ? "" : boxes == null || boxes.Count == 0
                     ? "This card has no chip boxes to check (retroschematic premark-boxes, or the MCP tool premark_review_boxes, makes them)."
                     : kindPicked == KindSettle ? ReviewBoxes.Summary(n, ReviewBoxes.KindPin) + "; " + ReviewBoxes.Summary(n, ReviewBoxes.KindCode) + "."
@@ -544,7 +949,7 @@ namespace RetroSchematic.Desktop
                     _reviewPicked = 0;
                 if (_reviewPicked == 0)
                 {
-                    ReviewPicked.Text = "Pick a box in the list.";
+                    FillFields(ReviewPicked, new List<(string, string)> { ("Box", "pick one in the list") });
                     ReviewComment.Text = "";
                 }
             }
@@ -557,7 +962,18 @@ namespace RetroSchematic.Desktop
         private void ShowReviewPanel()
         {
             bool on = ReviewOn;
-            ReviewPanel.IsVisible = on;
+            if (ReviewPanel.IsVisible != on)
+            {
+                // the width the user dragged it to comes back when it is shown again
+                ColumnDefinition column = ViewArea.ColumnDefinitions[2];
+                if (!on)
+                    _reviewWidth = column.Width;
+                column.MinWidth = on ? 320 : 0;
+                column.Width = on ? _reviewWidth : new GridLength(0);
+                ReviewSideBar.IsVisible = on;
+                ReviewPanel.IsVisible = on;
+                ShowChipInDetails();
+            }
             if (!on)
             {
                 _reviewFixArmed = false;
@@ -649,10 +1065,49 @@ namespace RetroSchematic.Desktop
             => string.Create(CultureInfo.InvariantCulture,
                 $"{index}  page {b.Source}  {b.Kind}{(b.Gate != null ? " " + b.Gate : "")}  {b.Text ?? b.Code ?? (ReviewBoxes.IsText(b.Kind) ? "(no text)" : "(no code)")} {b.Type ?? ""}  {b.Score:0.00}  {ReviewBoxes.Word(b.State)}{(b.Comment != null ? "  *" : "")}");
 
-        private static string Describe(int index, ReviewBox b)
-            => ReviewBoxes.IsText(b.Kind)
-                ? string.Create(CultureInfo.InvariantCulture, $"Box {index} on page {b.Source}: {(b.Kind == ReviewBoxes.KindPin ? "pin number" : "position code")}, {ReviewBoxes.Word(b.State)}. {(b.Ask != null ? "Why you are asked: " + b.Ask + "." : "Both readers agreed.")}")
-                : string.Create(CultureInfo.InvariantCulture,
-                $"Box {index} on page {b.Source}: {b.Kind}{(b.Gate != null ? " (" + b.Gate + ")" : "")}, code read {b.Code ?? "none"}, type read {b.Type ?? "none"}, finder score {b.Score:0.00}, {ReviewBoxes.Word(b.State)}.{(b.Found != null ? " The finder's own box is kept." : "")}");
+        private static ReviewRow RowOf(int index, ReviewBox b)
+        {
+            bool text = ReviewBoxes.IsText(b.Kind);
+            return new ReviewRow
+            {
+                Box = index,
+                Text = (text ? b.Text : b.Code) ?? "",
+                Chip = text ? b.Code ?? "" : "",
+                Type = b.Type ?? "",
+                State = ReviewBoxes.Word(b.State),
+                Kind = b.Kind + (b.Gate != null ? " " + b.Gate : ""),
+                Page = b.Source,
+                Score = b.Score,
+                Comment = b.Comment ?? "",
+                Line = Line(index, b),
+            };
+        }
+
+        // the fields of the picked box in one line, for the control answers
+        private static string DescribeLine(int index, ReviewBox b)
+        {
+            List<(string Label, string Value)> fields = Describe(index, b);
+            StringBuilder sb = new();
+            for (int i = 0; i < fields.Count; i++)
+                sb.Append(i == 0 ? "" : "; ").Append(fields[i].Label).Append(' ').Append(fields[i].Value);
+            return sb.ToString();
+        }
+
+        private static List<(string Label, string Value)> Describe(int index, ReviewBox b)
+        {
+            List<(string Label, string Value)> fields = new()
+            {
+                ("Box", string.Create(CultureInfo.InvariantCulture, $"{index}, page {b.Source}, ") + (b.Kind == ReviewBoxes.KindPin ? "pin number" : b.Kind == ReviewBoxes.KindCode ? "position code" : b.Kind + (b.Gate != null ? " (" + b.Gate + ")" : ""))),
+            };
+            fields[0] = ("Box", fields[0].Value + ", " + ReviewBoxes.Word(b.State));
+            if (ReviewBoxes.IsText(b.Kind))
+            {
+                fields.Add(("Why asked", b.Ask ?? "both readers agreed"));
+                return fields;
+            }
+            fields.Add(("Read", "code " + (b.Code ?? "none") + ", type " + (b.Type ?? "none")));
+            fields.Add(("Score", b.Score.ToString("0.00", CultureInfo.InvariantCulture) + (b.Found != null ? "; the finder's own box is kept" : "")));
+            return fields;
+        }
     }
 }

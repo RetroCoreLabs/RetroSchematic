@@ -67,6 +67,13 @@ was read from, and the tools that check and draw it.
   gates and position codes, offline with small trained networks (`src/models/`). Accept a find
   as a part and connect wire ends to pins by hand, or let an LLM do it through the MCP tools.
   Everything the networks find is inferred until accepted.
+- **Settle pin numbers and position codes** - two AI readers read every pin number and position
+  code of a page; rules join the answers, and the window asks you only about the uncertain ones
+  (Check chip boxes, "to settle"). Chip info shows the chip at the picked box: its type and what
+  it is, its pins by group with what is settled, the chip drawn by function or as the case seen
+  from above, and what the same place holds on other chips of the type. A shortlist offers the
+  pins not settled, and a number twice on a chip is warned about
+  (`src/docs/settle-pins-and-codes.md`).
 - **Choose how names look** - an active-low signal as `/NAME` (default), `~NAME`, or ND's own
   0/1 subscript. Settings can follow the file.
 - **Check a sheet file** - `retroschematic check` refuses a file with an unknown format
@@ -118,13 +125,16 @@ silicon) from a tag by `.github/workflows/release.yml`. Downloads are on the
 - **Assisted reading:** the page analyser marks chips, gates and position codes on a scan
   offline. It is a helper, not an automatic reader: on 2A50 it finds about 6 % of the
   connections (`src/docs/RECOGNITION-LEARNINGS.md`).
+- **Pin numbers and position codes:** page 1 of card 1002 is the first page read this way: 404
+  pin-number boxes and 30 codes. Of the 77 boxes to settle, 45 are done and 32 are left; some
+  drawn pins have no box yet.
 - **Symbol catalogue:** all 128 parts of ND-13.003.01, drawn in ND and modern style.
 - **Chip catalogue:** 168 chip files from datasheets, with behaviour as data. A few have no
   behaviour, and say why: no datasheet was found, or the datasheet gives no logic function.
 - **Bus catalogues:** NORD-10 (56 signals, with supply pins and line types) and ND-100 (68 signals, with the ND-120 names),
   plus connector files for the NORD-10 I/O card backplane, the ND-100 C plug, the ND-120 CPU's A
   and B plugs, and card 3207's A and B plugs and SCSI socket (`src/catalog/connectors/`).
-- **Tests:** 884, all passing (run 2026-11-28): 813 for the libraries, 71 for the window. Run
+- **Tests:** 1896, all passing (run 2026-12-02): 1791 for the libraries, 105 for the window. Run
   them with the command in Quick start. Known test problems are in `src/docs/BUGS.md`.
 - **Board types:** NORD-10 and ND-100 card grids (`src/catalog/boards/`), used to place chip
   boxes and edge-finger labels on the photos.
@@ -354,6 +364,8 @@ Symbols" (July 1976), which is in `src/docs/sources/manuals/`.
   checked card, in AI mode or by hand with AI on demand, and how read cards improve the models
 - [Reading a card: the checklist](src/docs/READING-A-CARD.md) and
   [adding an unknown symbol](src/docs/ADDING-A-SYMBOL.md)
+- [Settling pin numbers and position codes](src/docs/settle-pins-and-codes.md) and
+  [checking a card by hand](src/docs/manual-verify.md)
 - [The offline reader: what was learned](src/docs/RECOGNITION-LEARNINGS.md) and
   [how to run an improvement round](src/tools/recognition/README.md#running-an-improvement-round)
 - [Plan](src/docs/PLAN.md) - outstanding work

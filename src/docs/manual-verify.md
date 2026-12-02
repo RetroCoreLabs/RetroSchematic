@@ -134,6 +134,12 @@ for you, and the line under it says why each is asked about.
 - The **Text** field holds the best reading. Right: press **Enter** in it (or Accept). Wrong: type
   the right text, then Enter. A pin number is 1-99, a code is like 5E or 4-5CD; anything else is
   refused.
+- Under it, the **Shortlist**: the pins of the chip no box has yet, and those read but not certain. A
+  number the chip already has elsewhere gives a red warning; a second Enter keeps it.
+- In the Details column, **Chip info**: the chip, what the pin is on it, and its pins in columns (INPUT,
+  OUTPUT, POWER) with a tick (settled), "unsure" (read, not certain) or * (no box yet) at each, and a
+  picture of the chip (Logical, Physical, Gates) to zoom with the wheel or open in its **Own window**.
+  `retroschematic pin-owners` stores the chips of a page on its pin boxes.
 - **Reject** when there is no pin number or code there (a parts-list number, a symbol).
 - A pin number or code with no box: **Add pin number** (P) or **Add code** (K), drag a box round it,
   type its text, Enter.

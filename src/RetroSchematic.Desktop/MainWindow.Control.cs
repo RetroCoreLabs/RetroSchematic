@@ -46,7 +46,7 @@ namespace RetroSchematic.Desktop
             sb.Append("kind shown: ").Append(ReviewKindFilter.SelectedItem as string ?? KindAll).Append('\n');
             List<ReviewBox>? boxes = _session?.Editor.Root.ReviewBoxes;
             sb.Append("picked: ").Append(_reviewPicked > 0 && boxes != null && _reviewPicked <= boxes.Count
-                ? Describe(_reviewPicked, boxes[_reviewPicked - 1]) : "none").Append('\n');
+                ? DescribeLine(_reviewPicked, boxes[_reviewPicked - 1]) : "none").Append('\n');
             if (_session != null)
             {
                 sb.Append("counts: ").Append(ReviewBoxes.Summary(_session.Editor.Root)).Append('\n');
@@ -306,7 +306,7 @@ namespace RetroSchematic.Desktop
             switch (e.Key)
             {
                 case Key.A:
-                    SetPickedReview(ReviewState.Accepted);
+                    AcceptPicked();
                     break;
                 case Key.R:
                     SetPickedReview(ReviewState.Rejected);

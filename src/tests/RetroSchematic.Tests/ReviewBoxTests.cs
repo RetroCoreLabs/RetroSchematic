@@ -143,6 +143,129 @@ namespace RetroSchematic.Tests
         }
 
         [Test]
+        public void PinOwners_SayWhatThePinIsOnItsChip_AndKeepTheVerdicts()
+        {
+            Netlist n = Card();
+            int first = n.ReviewBoxes!.Count + 1;
+            n.ReviewBoxes.Add(new ReviewBox { Source = 1, X = 85, Y = 120, Width = 10, Height = 18, Kind = "pin", Text = "1" });
+            n.ReviewBoxes.Add(new ReviewBox { Source = 1, X = 135, Y = 120, Width = 10, Height = 18, Kind = "pin", Text = "2", State = ReviewState.Accepted });
+            n.ReviewBoxes.Add(new ReviewBox { Source = 1, X = 900, Y = 120, Width = 10, Height = 18, Kind = "pin", Text = "7" });
+            string file = Path.Combine(TestContext.CurrentContext.WorkDirectory, "chips-" + Guid.NewGuid().ToString("N") + ".json");
+            File.WriteAllText(file, "[ { `code`: `17A`, `type`: `7404?`, `box`: [100, 100, 130, 160] } ]".Replace('`', (char)34));
+            try
+            {
+                Assert.That(PinOwners.Apply(n, 1, file), Is.EqualTo(2));
+            }
+            finally
+            {
+                File.Delete(file);
+            }
+            Assert.That(n.ReviewBoxes[first].State, Is.EqualTo(ReviewState.Accepted));
+            ChipCatalog catalog = new(ChipCatalog.Find(Sheets)!);
+            Assert.That(PinOwners.Fields(n, first + 1, "2", catalog), Does.Contain(("Chip", "17A")).And.Contain(("Type", "7404 Hex inverter (not printed; worked out)")));
+            string said = string.Join(" | ", PinOwners.Fields(n, first + 1, "2", catalog));
+            Assert.That(said, Does.Contain("(Pin 2, 1Y, OUTPUT").And.Contain("1Y = NOT 1A"));
+            System.Collections.Generic.List<(int Number, string Line)>[] pins = PinOwners.Columns(n, first + 1, catalog);
+            Assert.That(pins[0], Has.Count.EqualTo(6));
+            Assert.That(pins[0][0], Is.EqualTo((1, "✓ 1  1A")));
+            Assert.That(pins[1], Has.Count.EqualTo(6));
+            Assert.That(pins[1][0], Is.EqualTo((2, "✓ 2  1Y")));
+            Assert.That(pins[2], Is.EqualTo(new[] { (7, "* 7  GND"), (14, "* 14  VCC") }));
+            Assert.That(pins[3], Is.Empty);
+            Assert.That(PinOwners.Fields(n, first + 1, "22", catalog), Does.Contain(("Pin 22", "the chip has no such pin")));
+            Assert.That(PinOwners.Fields(n, first + 2, "7", catalog), Is.Empty, "no chip there");
+        }
+
+        [Test]
+        public void SamePlace_SaysWhatTheOtherChipsOfTheTypeHaveThere()
+        {
+            Netlist n = NetlistReader.ReadFile(Path.Combine(Sheets, "nord-10", "1002-registers.rsc"));
+            Assert.That(n.ReviewBoxes![282].Code, Is.EqualTo("1D"));
+            Assert.That(PinOwners.SamePlace(n, 283), Does.StartWith("other 74157: ").And.Contain("13 on 19A").And.Contain("13 on 8B").And.Not.Contain("15 on"));
+            Assert.That(PinOwners.SamePlace(n, 318), Does.StartWith("other 74181: 6 on 1-2BC"));
+            Assert.That(PinOwners.SamePlace(n, 1), Is.Empty, "not a pin box");
+            int lone = n.ReviewBoxes.FindIndex(b => b.Code == "3A") + 1;
+            Assert.That(PinOwners.SamePlace(n, lone), Is.Empty, "the only 7475");
+        }
+
+        [Test]
+        public void Shortlist_HoldsPinsNotFoundOrWaiting_AndAPinTwiceIsWarnedAbout()
+        {
+            Netlist n = Card();
+            int first = n.ReviewBoxes!.Count + 1;
+            n.ReviewBoxes.Add(new ReviewBox { Source = 1, Kind = "pin", Text = "1", Code = "17A", Type = "7404", State = ReviewState.Accepted });
+            n.ReviewBoxes.Add(new ReviewBox { Source = 1, Kind = "pin", Text = "2", Code = "17A", Type = "7404" });
+            n.ReviewBoxes.Add(new ReviewBox { Source = 1, Kind = "pin", Text = "5", Code = "17A", Type = "7404", Ask = "unsure" });
+            n.ReviewBoxes.Add(new ReviewBox { Source = 1, Kind = "pin", Text = "6", Code = "17A", Type = "7404", Ask = "unsure" });
+            n.ReviewBoxes.Add(new ReviewBox { Source = 1, Kind = "pin", Text = "3", Code = "17A", Type = "7404", State = ReviewState.Rejected });
+            ChipCatalog catalog = new(ChipCatalog.Find(Sheets)!);
+            System.Collections.Generic.List<ShortPin> list = PinOwners.Shortlist(n, first + 2, catalog);
+            string said = "";
+            for (int i = 0; i < list.Count; i++)
+                said += list[i].Number + " " + list[i].Status + "|";
+            Assert.That(said, Is.EqualTo("3 no box yet|4 no box yet|5 unsure: this box|6 unsure: box " + (first + 3) + "|8 no box yet|9 no box yet|10 no box yet|11 no box yet|12 no box yet|13 no box yet|7 no box yet|14 no box yet|"), "1 accepted, 2 agreed; power last");
+            Assert.That(PinOwners.TwiceWarning(n, first + 2, "5"), Is.Empty, "only this box holds it");
+            Assert.That(PinOwners.TwiceWarning(n, first + 2, "3"), Is.Empty, "the other is rejected");
+            Assert.That(PinOwners.TwiceWarning(n, first + 2, "1"), Is.EqualTo("Pin 1 is already on chip 17A: box " + first + " (you settled it)."));
+            Assert.That(PinOwners.TwiceWarning(n, first + 2, "2"), Does.Contain("(both readers agreed)"));
+            Assert.That(PinOwners.TwiceWarning(n, first + 2, "6"), Does.Contain("(not settled)"));
+        }
+
+        [Test]
+        public void ChipAt_WorksForChipGateAndCodeBoxes()
+        {
+            Netlist n = Card();
+            n.ReviewBoxes!.Clear();
+            for (int i = 0; i < 3; i++)
+                n.ReviewBoxes.Add(new ReviewBox { Source = 1, Kind = "pin", X = 100, Y = 100 + (20 * i), Width = 10, Height = 10, Text = (i + 1).ToString(System.Globalization.CultureInfo.InvariantCulture), Code = "1D", Type = "74157" });
+            n.ReviewBoxes.Add(new ReviewBox { Source = 1, Kind = "chip", X = 90, Y = 90, Width = 60, Height = 80, Code = "3C", Type = "7413" });
+            n.ReviewBoxes.Add(new ReviewBox { Source = 1, Kind = "code", X = 500, Y = 500, Width = 20, Height = 10, Text = "1D" });
+            n.ReviewBoxes.Add(new ReviewBox { Source = 1, Kind = "gate", X = 700, Y = 500, Width = 20, Height = 20, Code = "1D" });
+            n.ReviewBoxes.Add(new ReviewBox { Source = 1, Kind = "chip", X = 900, Y = 900, Width = 20, Height = 20 });
+            n.ReviewBoxes.Add(new ReviewBox { Source = 1, Kind = "chip", X = 900, Y = 600, Width = 20, Height = 20, Code = "9E", Type = "7404" });
+            ChipCatalog catalog = new(ChipCatalog.Find(Sheets)!);
+            Assert.That(PinOwners.ChipAt(n, 4, catalog), Is.EqualTo(("1D", "74157", "3 pin numbers at this box belong to it. The finder read 3C 7413, not checked.")), "the pins there count more than the finder's reading");
+            Assert.That(PinOwners.ChipAt(n, 5, catalog).Type, Is.EqualTo("74157"));
+            Assert.That(PinOwners.ChipAt(n, 6, catalog).Type, Is.EqualTo("74157"));
+            Assert.That(PinOwners.ChipAt(n, 7, catalog).Code, Is.Empty);
+            Assert.That(PinOwners.Fields(n, 7, "", catalog), Is.Empty);
+            Assert.That(PinOwners.ChipAt(n, 8, catalog).Type, Is.EqualTo("7404"), "only what the finder read");
+            Assert.That(PinOwners.Columns(n, 4, catalog)[0], Is.Not.Empty);
+            Assert.That(PinOwners.Shortlist(n, 4, catalog), Has.Count.EqualTo(13), "16 pins, 3 settled");
+        }
+
+        [Test]
+        public void ChipDiagram_PhysicalFollowsTheCase_LogicalSortsByUse()
+        {
+            ChipCatalog catalog = new(ChipCatalog.Find(Sheets)!);
+            ChipInfo mux = catalog.Get("74157")!;
+            ChipDiagram d = ChipDiagram.Logical(mux);
+            Assert.That(Labels(d, PinEdge.Left), Is.EqualTo("1A 1B 2A 2B 3A 3B 4A 4B SELECT STROBE"));
+            Assert.That(Labels(d, PinEdge.Right), Is.EqualTo("1Y 2Y 3Y 4Y"));
+            Assert.That(Labels(d, PinEdge.Bottom), Is.EqualTo("VCC GND"));
+            Assert.That(Labels(ChipDiagram.Logical(catalog.Get("74150")!), PinEdge.Left), Does.Contain("E9 E10"), "numbers by size");
+            Assert.That(Labels(ChipDiagram.Logical(catalog.Get("74161")!), PinEdge.Right), Is.EqualTo("QA QB QC QD RIPPLE CARRY OUTPUT"));
+            ChipDiagram p = ChipDiagram.Physical(mux)!;
+            Assert.That((p.IsPhysical, p.Rows, p.Pins.Count), Is.EqualTo((true, 8.0, 16)));
+            Assert.That(Labels(p, PinEdge.Left), Is.EqualTo("SELECT 1A 1B 1Y 2A 2B 2Y GND"), "pins 1 to 8, down");
+            DiagramPin last = p.Pins[15], nine = p.Pins[8];
+            Assert.That((last.Number, last.Label, last.Edge, last.Place), Is.EqualTo((16, "VCC", PinEdge.Right, 0.0)), "pin 16 across from pin 1");
+            Assert.That((nine.Number, nine.Edge, nine.Place), Is.EqualTo((9, PinEdge.Right, 7.0)));
+            Assert.That(ChipDiagram.Physical(catalog.Get("VP12")!), Is.Null, "not a DIP case");
+        }
+
+        private static string Labels(ChipDiagram d, PinEdge edge)
+        {
+            System.Collections.Generic.List<string> names = new();
+            for (int i = 0; i < d.Pins.Count; i++)
+            {
+                if (d.Pins[i].Edge == edge)
+                    names.Add(d.Pins[i].Label);
+            }
+            return string.Join(' ', names);
+        }
+
+        [Test]
         public void ReadTexts_BecomeBoxes_OnlyTheUnsettledWait_AndNeverCountAsChips()
         {
             string file = Path.Combine(TestContext.CurrentContext.WorkDirectory, "texts-" + Guid.NewGuid().ToString("N") + ".json");

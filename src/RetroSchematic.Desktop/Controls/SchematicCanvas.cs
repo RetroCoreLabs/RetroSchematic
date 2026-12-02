@@ -126,6 +126,13 @@ namespace RetroSchematic.Desktop.Controls
         public bool SimulationClicks { get; set; }
 
         /// <summary>
+        /// True for a picture to look at only: the left button moves the view, a double-click fits
+        /// it, nothing can be edited, and the fit leaves out the empty paper round the drawing.
+        /// Set it before <see cref="Session"/>.
+        /// </summary>
+        public bool ViewOnly { get; set; }
+
+        /// <summary>
         /// The hover text shown now, or null. The text itself is built in the library
         /// (<see cref="SheetSession.TooltipAt"/>).
         /// </summary>
@@ -232,7 +239,7 @@ namespace RetroSchematic.Desktop.Controls
                     _session.ValuesChanged -= OnDrawingChanged;
                 }
                 _session = value;
-                _tool = value == null ? null : new EditTool(value);
+                _tool = value == null || ViewOnly ? null : new EditTool(value);
                 // the hover text and a view drag belong to the sheet shown before
                 _hover.Stop();
                 _hoverOwner = "";
@@ -261,9 +268,40 @@ namespace RetroSchematic.Desktop.Controls
                 return;
             }
             SchematicDrawing d = _session.Drawing;
+            if (ViewOnly)
+            {
+                FitToItems(d);
+                return;
+            }
             _zoom = Math.Clamp(Math.Min(Bounds.Width / d.Width, Bounds.Height / d.Height), MinZoom, MaxZoom);
             _offset = new Vector((Bounds.Width - (d.Width * _zoom)) / 2, (Bounds.Height - (d.Height * _zoom)) / 2);
             InvalidateVisual();
+        }
+
+        // fits what is drawn, without the sheet's title and the empty paper
+        private void FitToItems(SchematicDrawing d)
+        {
+            const double Margin = 6;
+            double left = double.MaxValue, top = double.MaxValue, right = double.MinValue, bottom = double.MinValue;
+            for (int i = 0; i < d.Items.Count; i++)
+            {
+                DrawItem it = d.Items[i];
+                if (it.Kind == DrawKind.GroupStart || it.Kind == DrawKind.GroupEnd || it.Role == DrawRole.Title || it.Owner.Length == 0)
+                    continue;
+                SchematicDrawing.Bounds(it, out double l, out double t, out double r, out double b);
+                left = Math.Min(left, l);
+                top = Math.Min(top, t);
+                right = Math.Max(right, r);
+                bottom = Math.Max(bottom, b);
+            }
+            if (right <= left || bottom <= top)
+            {
+                left = top = 0;
+                right = d.Width;
+                bottom = d.Height;
+            }
+            _zoom = Math.Clamp(Math.Min(Bounds.Width / (right - left + (2 * Margin)), Bounds.Height / (bottom - top + (2 * Margin))), MinZoom, MaxZoom);
+            CentreOn((left + right) / 2, (top + bottom) / 2);
         }
 
         /// <summary>
@@ -573,7 +611,7 @@ namespace RetroSchematic.Desktop.Controls
         protected override void OnSizeChanged(SizeChangedEventArgs e)
         {
             base.OnSizeChanged(e);
-            if (e.PreviousSize.Width <= 0 || e.PreviousSize.Height <= 0)
+            if (ViewOnly || e.PreviousSize.Width <= 0 || e.PreviousSize.Height <= 0)
                 FitToWindow();
         }
 
@@ -591,6 +629,21 @@ namespace RetroSchematic.Desktop.Controls
             base.OnPointerPressed(e);
             Focus();
             PointerPoint p = e.GetCurrentPoint(this);
+            if (ViewOnly && p.Properties.IsLeftButtonPressed)
+            {
+                if (e.ClickCount == 2)
+                {
+                    FitToWindow();
+                }
+                else
+                {
+                    _dragFrom = p.Position;
+                    _panned = false;
+                    e.Pointer.Capture(this);
+                }
+                e.Handled = true;
+                return;
+            }
             if (p.Properties.IsLeftButtonPressed && e.ClickCount == 2 && Session != null)
             {
                 // a double-click on a port the traced signal goes through follows it inside

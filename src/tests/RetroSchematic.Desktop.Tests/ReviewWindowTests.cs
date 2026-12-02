@@ -5,11 +5,14 @@
 //
 
 using System.IO;
+using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Headless;
 using Avalonia.Headless.NUnit;
 using Avalonia.Input;
+using Avalonia.VisualTree;
 using NUnit.Framework;
+using RetroSchematic.Desktop.Controls;
 using RetroSchematic.Model;
 
 namespace RetroSchematic.Desktop.Tests
@@ -109,12 +112,48 @@ namespace RetroSchematic.Desktop.Tests
             }
             Assert.That(w.ReviewLines, Has.Count.EqualTo(count));
 
+            // the grid: sorted by a header, the sort stays when a verdict is stored; accepted boxes can be hidden
+            DataGrid list = w.FindControl<DataGrid>("ReviewList")!;
+            w.FindControl<CheckBox>("ReviewLeastCertain")!.IsChecked = false;
+            w.FilterReviewKind(null);
+            // two clicks on the Box header: up, then down
+            Avalonia.Threading.Dispatcher.UIThread.RunJobs();
+            DataGridColumnHeader? head = null;
+            // no index: the tree is only walked
+            foreach (Visual v in list.GetVisualDescendants())
+            {
+                if (v is DataGridColumnHeader h && h.Content as string == "Box")
+                    head = h;
+            }
+            Avalonia.Point headAt = head!.TranslatePoint(new Avalonia.Point(12, head!.Bounds.Height / 2), w)!.Value;
+            for (int i = 0; i < 2; i++)
+            {
+                w.MouseDown(headAt, MouseButton.Left);
+                w.MouseUp(headAt, MouseButton.Left);
+                Avalonia.Threading.Dispatcher.UIThread.RunJobs();
+            }
+            Avalonia.Threading.Dispatcher.UIThread.RunJobs();
+            Assert.That(w.ReviewLines[0], Does.StartWith(count + "  "), "n=" + ((Avalonia.Collections.DataGridCollectionView)list.ItemsSource).SortDescriptions.Count + " can " + list.CanUserSortColumns + " " + list.Columns[0].CanUserSort + " " + list.Columns[0].SortMemberPath);
+            w.PickReviewBox(count);
+            Assert.That(w.SetPickedReview(ReviewState.Accepted), Is.True);
+            Assert.That(w.ReviewPickedBox, Is.EqualTo(count - 1), "on down the list as sorted");
+            Assert.That(w.ReviewLines[0], Does.StartWith(count + "  "), "still sorted");
+            CheckBox hide = w.FindControl<CheckBox>("ReviewHideAccepted")!;
+            hide.IsChecked = true;
+            w.FilterReviewKind(null);
+            Assert.That(w.ReviewLines[0], Does.StartWith((count - 1) + "  "));
+            for (int i = 0; i < w.ReviewLines.Count; i++)
+                Assert.That(w.ReviewLines[i], Does.Not.Contain("accepted"));
+            hide.IsChecked = false;
+            list.Columns[0].ClearSort();
+
             // pin numbers: only the unsettled one is in "to settle"; a wrong text is refused, a right one accepted
             w.FindControl<CheckBox>("ReviewLeastCertain")!.IsChecked = false;
             w.Session.Editor.AddReviewBoxes(1, new System.Collections.Generic.List<ReviewBox>
             {
                 new ReviewBox { X = 300, Y = 300, Width = 15, Height = 19, Kind = "pin", Text = "13" },
-                new ReviewBox { X = 400, Y = 300, Width = 15, Height = 19, Kind = "pin", Text = "5", Ask = "pin 5 twice on 12B" },
+                new ReviewBox { X = 400, Y = 300, Width = 15, Height = 19, Kind = "pin", Text = "5", Ask = "pin 5 twice on 12B", Code = "12B", Type = "7404" },
+                new ReviewBox { X = 450, Y = 300, Width = 15, Height = 19, Kind = "pin", Text = "9", Code = "12B", Type = "7404" },
             });
             w.FilterReviewKind(null);
             Assert.That(w.ReviewLines, Has.Count.EqualTo(count), "texts are not among the chips and gates");
@@ -124,6 +163,136 @@ namespace RetroSchematic.Desktop.Tests
             Assert.That(w.FindControl<StackPanel>("ReviewTextRow")!.IsVisible, Is.True);
             TextBox text = w.FindControl<TextBox>("ReviewText")!;
             Assert.That(text.Text, Is.EqualTo("5"));
+            // the chip it stands at, following the text typed
+            Assert.That(w.ReviewChipText, Does.Contain("Chip: 12B").And.Contain("Type: 7404").And.Contain("Pin 5: 3A, INPUT"));
+            ChipView picture = w.FindControl<ChipView>("ReviewChipView")!;
+            Assert.That(picture.IsVisible, Is.True);
+            Assert.That(picture.Diagram!.IsPhysical, Is.False, "logical first");
+            SchematicCanvas gates = w.FindControl<SchematicCanvas>("ReviewChipPicture")!;
+            Assert.That(gates.Session!.Editor.Root.Gates, Has.Count.EqualTo(6), "the six inverters");
+            Assert.That(gates.Tool, Is.Null, "nothing in it can be edited");
+            RadioButton physical = w.FindControl<RadioButton>("ReviewPhysical")!;
+            physical.IsChecked = true;
+            physical.RaiseEvent(new Avalonia.Interactivity.RoutedEventArgs(Button.ClickEvent));
+            Assert.That(picture.Diagram!.IsPhysical, Is.True);
+            RadioButton inside = w.FindControl<RadioButton>("ReviewGates")!;
+            inside.IsChecked = true;
+            inside.RaiseEvent(new Avalonia.Interactivity.RoutedEventArgs(Button.ClickEvent));
+            Assert.That((gates.IsVisible, picture.IsVisible), Is.EqualTo((true, false)));
+            RadioButton logical = w.FindControl<RadioButton>("ReviewLogical")!;
+            logical.IsChecked = true;
+            logical.RaiseEvent(new Avalonia.Interactivity.RoutedEventArgs(Button.ClickEvent));
+            DataGrid pins = w.FindControl<DataGrid>("ReviewPins")!;
+            Assert.That(pins.Columns[3].IsVisible, Is.False, "a 7404 has only inputs, outputs and power");
+            // a click on a pin in the grid puts its number in the Text field, not yet accepted
+            Avalonia.Threading.Dispatcher.UIThread.RunJobs();
+            DataGridCell? outCell = null;
+            // no index: the tree is only walked
+            foreach (Visual v in pins.GetVisualDescendants())
+            {
+                if (v is DataGridCell c && c.Classes.Contains("pin-out") && outCell == null && c.Content is TextBlock t && t.Text == "* 2  1Y")
+                    outCell = c;
+            }
+            Assert.That(outCell, Is.Not.Null, "the pin grid is drawn");
+            Avalonia.Point pinAt = outCell!.TranslatePoint(new Avalonia.Point(8, 8), w)!.Value;
+            w.MouseDown(pinAt, MouseButton.Left);
+            w.MouseUp(pinAt, MouseButton.Left);
+            Avalonia.Threading.Dispatcher.UIThread.RunJobs();
+            Assert.That(text.Text, Is.EqualTo("2"));
+            Assert.That(text.IsFocused, Is.True, "Enter accepts it");
+            Assert.That(w.ReviewChipText, Does.Contain("Pin 2: 1Y, OUTPUT"));
+            Assert.That(w.Session.Editor.Root.ReviewBoxes[count + 1].State, Is.EqualTo(ReviewState.NotChecked));
+            // the shortlist: pin 5 waits in this box, the others are not found
+            DataGrid brief = w.FindControl<DataGrid>("ReviewShort")!;
+            Assert.That(((System.Collections.Generic.List<ShortPin>)brief.ItemsSource)[4].Status, Is.EqualTo("unsure: this box"));
+            // the same list as buttons under the Text field, in the panel itself; a click takes the number
+            WrapPanel brief2 = w.FindControl<WrapPanel>("ReviewShortButtons")!;
+            Assert.That(brief2.Children, Has.Count.EqualTo(12), "14 pins, 9 is settled, 5 is unsure");
+            Button unsure = (Button)w.FindControl<WrapPanel>("ReviewUnsureButtons")!.Children[0];
+            Assert.That(unsure.Content, Is.EqualTo("5 3A (this box)"));
+            Assert.That(ToolTip.GetTip(unsure), Does.Contain("was read in this box, but the reading is not certain"));
+            Assert.That(ToolTip.GetTip((Button)brief2.Children[0]), Does.Contain("has no box yet"));
+            Assert.That(brief2.Bounds.Height, Is.GreaterThan(20), "in sight");
+            ((Button)brief2.Children[0]).RaiseEvent(new Avalonia.Interactivity.RoutedEventArgs(Button.ClickEvent));
+            Avalonia.Threading.Dispatcher.UIThread.RunJobs();
+            Assert.That(text.Text, Is.EqualTo("1"));
+            // a number the chip has elsewhere: warned first, kept only on a second Enter
+            TextBlock warning = w.FindControl<TextBlock>("ReviewWarning")!;
+            Assert.That(warning.IsVisible, Is.False);
+            text.Text = "9";
+            Avalonia.Threading.Dispatcher.UIThread.RunJobs();
+            Assert.That(warning.Text, Does.Contain("Pin 9 is already on chip 12B: box " + (count + 3)));
+            text.Focus();
+            w.KeyPressQwerty(PhysicalKey.Enter, RawInputModifiers.None);
+            Avalonia.Threading.Dispatcher.UIThread.RunJobs();
+            Assert.That(warning.Text, Does.Contain("Accept once more"));
+            Assert.That(w.Session.Editor.Root.ReviewBoxes[count + 1].State, Is.EqualTo(ReviewState.NotChecked), "only warned");
+            w.KeyPressQwerty(PhysicalKey.Enter, RawInputModifiers.None);
+            Avalonia.Threading.Dispatcher.UIThread.RunJobs();
+            Assert.That(w.Session.Editor.Root.ReviewBoxes[count + 1].State, Is.EqualTo(ReviewState.Accepted));
+            w.PickReviewBox(count + 2);
+            Assert.That(w.SetPickedReview(ReviewState.NotChecked), Is.True);
+            w.PickReviewBox(count + 2);
+            // the chip is in the Details column, over it the pin grid; the bar between shares the height
+            Avalonia.Threading.Dispatcher.UIThread.RunJobs();
+            GridSplitter bar = w.FindControl<GridSplitter>("ReviewChipBar")!;
+            Border host = w.FindControl<Border>("ReviewChipHost")!;
+            DockPanel details = w.FindControl<DockPanel>("DetailsBody")!;
+            Assert.That(host.IsVisible && !details.IsVisible, Is.True);
+            double chipHeight = picture.Bounds.Height;
+            Avalonia.Point grip = bar.TranslatePoint(new Avalonia.Point(100, 4), w)!.Value;
+            w.MouseDown(grip, MouseButton.Left);
+            w.MouseMove(grip + new Avalonia.Point(0, 10));
+            w.MouseMove(grip + new Avalonia.Point(0, 30));
+            w.MouseUp(grip + new Avalonia.Point(0, 30), MouseButton.Left);
+            Avalonia.Threading.Dispatcher.UIThread.RunJobs();
+            Assert.That(picture.Bounds.Height, Is.EqualTo(chipHeight - 30).Within(3));
+            // the panel's left edge: dragged left it gets wider, and it keeps its width when hidden and shown
+            GridSplitter side = w.FindControl<GridSplitter>("ReviewSideBar")!;
+            double panelWidth = panel.Bounds.Width;
+            Avalonia.Point edge = side.TranslatePoint(new Avalonia.Point(3, 200), w)!.Value;
+            w.MouseDown(edge, MouseButton.Left);
+            w.MouseMove(edge + new Avalonia.Point(-10, 0));
+            w.MouseMove(edge + new Avalonia.Point(-40, 0));
+            w.MouseUp(edge + new Avalonia.Point(-40, 0), MouseButton.Left);
+            Avalonia.Threading.Dispatcher.UIThread.RunJobs();
+            Assert.That(panel.Bounds.Width, Is.EqualTo(panelWidth + 40).Within(3));
+            w.ShowReview(false);
+            Avalonia.Threading.Dispatcher.UIThread.RunJobs();
+            Assert.That(w.FindControl<Grid>("ViewArea")!.ColumnDefinitions[2].ActualWidth, Is.Zero, "hidden: the drawing has the room");
+            Assert.That(details.IsVisible && !host.IsVisible, Is.True, "the details are back");
+            w.ShowReview(true);
+            w.PickReviewBox(count + 2);
+            Avalonia.Threading.Dispatcher.UIThread.RunJobs();
+            Assert.That(panel.Bounds.Width, Is.EqualTo(panelWidth + 40).Within(3));
+            // the wheel zooms the picture, dragging moves it, Fit shows it all
+            Avalonia.Threading.Dispatcher.UIThread.RunJobs();
+            double inPanel = picture.Zoom;
+            Avalonia.Point over = picture.TranslatePoint(new Avalonia.Point(60, 60), w)!.Value;
+            w.MouseWheel(over, new Avalonia.Vector(0, 1));
+            Assert.That(picture.Zoom, Is.EqualTo(inPanel * 1.2).Within(1e-9));
+            w.MouseDown(over, MouseButton.Left);
+            w.MouseMove(over + new Avalonia.Point(20, 0));
+            w.MouseUp(over + new Avalonia.Point(20, 0), MouseButton.Left);
+            picture.FitToWindow();
+            Assert.That(picture.Zoom, Is.EqualTo(inPanel).Within(1e-9));
+            // in a window of its own it is bigger and follows the box; closing it puts it back
+            Window own = w.OpenReviewChipWindow();
+            Avalonia.Threading.Dispatcher.UIThread.RunJobs();
+            Assert.That(TopLevel.GetTopLevel(picture), Is.SameAs(own));
+            Assert.That(picture.Zoom, Is.GreaterThan(inPanel));
+            Assert.That(details.IsVisible, Is.True, "the chip is away, so the details show");
+            w.PickReviewBox(1);
+            Assert.That(w.ReviewChipText, Does.Contain("Chip: 10B").And.Contain("How known"), "a chip box has its chip too");
+            w.PickReviewBox(count + 2);
+            Assert.That(w.ReviewChipText, Does.Contain("Chip: 12B"));
+            own.Close();
+            Avalonia.Threading.Dispatcher.UIThread.RunJobs();
+            Assert.That(TopLevel.GetTopLevel(picture), Is.SameAs(w));
+            Assert.That(host.IsVisible && !details.IsVisible, Is.True);
+            text.Text = "15";
+            Avalonia.Threading.Dispatcher.UIThread.RunJobs();
+            Assert.That(w.ReviewChipText, Does.Contain("Pin 15: the chip has no such pin"));
             text.Text = "500";
             Assert.That(w.SetPickedReview(ReviewState.Accepted), Is.False);
             text.Text = "15";
@@ -133,7 +302,7 @@ namespace RetroSchematic.Desktop.Tests
             // a pin number the finder missed: draw it, type it
             w.ArmReviewAdd("pin");
             int drawn = w.AddReviewBox("pin", new ReviewRect { X = 500, Y = 300, Width = 15, Height = 19 });
-            Assert.That(drawn, Is.EqualTo(count + 3));
+            Assert.That(drawn, Is.EqualTo(count + 4));
             text.Text = "7";
             Assert.That(w.SetPickedReview(ReviewState.Accepted), Is.True);
             Assert.That(w.Session.Editor.Root.ReviewBoxes[drawn - 1].Text, Is.EqualTo("7"));

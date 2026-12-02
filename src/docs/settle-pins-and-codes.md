@@ -36,10 +36,45 @@ Look at the page, not at the Text field. Then:
 After Enter the next box is picked. A pin number is 1 to 99. A code is a number and one or two
 letters (5E, 4-5CD); other text is refused and the status line says so.
 
+**Not every pin has a box.** The finder missed some: on 12C the pins 1, 4, 13, 14 and 15 are drawn but
+have no box. They show as "no box yet" in Chip info; add them with **Add pin number**. Settling the
+list does not cover them.
+
 **A 1 at the chip's edge is easily lost** in the line of the chip body: a "5" can be a 15. Look at
 the numbers above and below; they often run in a series.
 
 Save with **Ctrl+S**, also half way. You can go on another day: what you settled stays settled.
+
+**The list** is a grid: click a header to sort by it, and tick **Hide accepted** to leave out what you
+have accepted. The next box is the next one down the grid as sorted.
+
+**Chip info, in the Details column at the right** while the boxes are checked (drag the blue bar to
+share the height between the pin list and the picture; the board details come back when you untick
+**Check chip boxes**): which chip the number stands at, what that pin is, and the whole
+pin list in columns: INPUT (clock and enable pins too), OUTPUT, POWER, and OTHER when the chip has any.
+It works for chip, gate and code boxes too: the field "How known" says how the chip was worked out.
+A click on a pin puts its number in the Text field; Enter accepts it.
+
+The **Shortlist**, right under the Text field (click a pin to take its number), holds the pins of the
+chip not settled yet, in two rows: pins no box has yet (they may still be drawn: use **Add pin number**),
+and pins read but not certain, with the box that holds each. Pins both readers agreed on are not in it; power pins come last, they are seldom drawn.
+A number that another box of the chip already has gives a red **warning**; Enter or Accept once more
+keeps it all the same (a pin can be drawn twice).
+
+A picture shows the chip, with the pins in the same colours. **Logical** has the inputs at the left,
+the outputs at the right, and power and ground under the chip, sorted by name. **Physical** is the
+case seen from above, pin 1 at the top left. **Gates** (plain gate chips only) shows the gates inside.
+The mouse wheel zooms, dragging moves, a double-click or **Fit** shows it all; **Own window** moves
+it to a big window that follows the box you pick (close it to put it back). The chip's formulas are
+in the field "Inside". In the pin grid a tick marks a settled pin, "unsure" one read but not
+certain, and * one no box has yet; the picture marks the last two the same way, and resting the mouse
+on a pin says what its mark means.
+
+The field "Same place: other 74157: 13 on 19A" compares with the other chips of the type on the card, laid
+over this one. Those numbers may be unchecked readings ("you settled it" marks the checked ones), and
+a chip can be drawn another way: look at the page before you follow it. A 2 at 17A, with a tick at 1, fits: on a 7404, 1 is the
+input and 2 the output of one inverter. No chip shown means no chip is known there. The type is not
+always printed on the drawing; then it says "worked out".
 
 ## The boxes on card 1002 a rule stopped
 

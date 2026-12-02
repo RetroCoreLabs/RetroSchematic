@@ -177,6 +177,9 @@ In the window:
    number, page, the kind (`chip` for a whole chip, `gate` and the gate symbol for one gate
    symbol), the code and chip type the finder read, its score, the state, and `*` when there
    is a comment. **Show** limits the list to one state, and the box beside it to one kind.
+   Click a column header to sort; **Hide accepted** leaves out what is accepted. Drag the panel's left
+   edge to make it wider. While the boxes are checked the Details column shows **Chip info** for the
+   chip at the picked box ([settle-pins-and-codes.md](settle-pins-and-codes.md)).
 3. Click a box in the list (or on the page). The page zooms to it and draws it in the pick
    colour; the other boxes are dashed while not checked and solid once checked.
 4. Write what is wrong in **Comment** if anything, then press:

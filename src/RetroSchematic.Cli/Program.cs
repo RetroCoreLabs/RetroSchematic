@@ -34,6 +34,7 @@ namespace RetroSchematic.Cli
             "    from its own holes (photo: 1 = first, default every photo with saved corners); --save stores it\n" +
             "    as photos[].scale (docs/FORMAT.md) and saves the sheet\n" +
             "retroschematic read-texts <sheet> <source> <texts.json>  add the pin numbers and position codes two readers read on a page\n" +
+            "retroschematic pin-owners <sheet> <source> <chips.json>  store on every pin number box which chip it stands at\n" +
             "retroschematic premark-boxes <sheet>                     run the chip finder on every original page and store the\n" +
             "    chip and gate boxes of each kind the page has none of yet, as not checked; boxes already there and\n" +
             "    their verdicts are kept (docs/CARD-LIBRARY.md, \"Checking the chip boxes\")\n" +
@@ -181,6 +182,8 @@ namespace RetroSchematic.Cli
                             return 0;
                         }
 
+                    case "pin-owners":
+                        return ApplyPinOwners(args, netlist);
                     case "read-texts":
                         return ReadTextBoxes(args, netlist);
                     case "premark-boxes":
@@ -602,6 +605,21 @@ namespace RetroSchematic.Cli
                 e.Save(path);
                 Console.WriteLine($"Wrote {path}");
             }
+            return 0;
+        }
+
+        // the chips of a page, stored on its pin number boxes; texts and verdicts stay
+        private static int ApplyPinOwners(string[] args, Netlist netlist)
+        {
+            if (args.Length != 4 || !int.TryParse(args[2], NumberStyles.Integer, CultureInfo.InvariantCulture, out int source))
+            {
+                Console.Error.Write(Help);
+                return 2;
+            }
+            int count = PinOwners.Apply(netlist, source, args[3]);
+            SheetEditor e = new(netlist, null) { Files = SheetAttachments.Load(args[1]), ReadOnly = false };
+            e.Save(args[1]);
+            Console.WriteLine($"Wrote {args[1]}: {count} pin number box(es) have their chip");
             return 0;
         }
 

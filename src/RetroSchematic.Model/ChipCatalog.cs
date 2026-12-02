@@ -90,6 +90,11 @@ namespace RetroSchematic.Model
         public string Title { get; set; } = "";
 
         /// <summary>
+        /// The case (DIP-16); empty when the file names none.
+        /// </summary>
+        public string Package { get; set; } = "";
+
+        /// <summary>
         /// Every pin, in the order the file lists them.
         /// </summary>
         public List<ChipPin> Pins { get; } = new();
@@ -647,6 +652,7 @@ namespace RetroSchematic.Model
             {
                 Id = root.TryGetProperty("id", out JsonElement id) ? id.GetString() ?? "" : "",
                 Title = root.TryGetProperty("title", out JsonElement title) ? title.GetString() ?? "" : "",
+                Package = root.TryGetProperty("package", out JsonElement package) && package.ValueKind == JsonValueKind.String ? package.GetString() ?? "" : "",
             };
             for (int i = 0; i < pins.GetArrayLength(); i++)
             {

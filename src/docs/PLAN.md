@@ -38,6 +38,14 @@ tools. Left:
 - Training: once 10-20 cards have accepted boxes, retrain the detector on them and measure it on
   a card it has never seen before trusting it.
 
+## Pin numbers and position codes: open items
+
+- Card 1002 page 1: 32 boxes left to settle in the window.
+- Card 1002 page 1: drawn pins with no box (on 12C: 1, 4, 13, 14, 15), and 79 pin boxes with no chip
+  stored (not looked through: some can be rightly without one).
+- Right after the Check chip boxes panel opens, the first picked box is partly cut off at the right
+  edge of the page view; the next one is centred.
+
 ## Queue from the 2026-11-23 session (in this order)
 
 - PCB photo grid, open items (the grid itself is done: `catalog/boards/`, the sheet's `pcb`

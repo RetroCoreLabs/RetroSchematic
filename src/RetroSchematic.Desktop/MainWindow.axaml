@@ -1,5 +1,7 @@
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="using:RetroSchematic.Desktop"
+        xmlns:m="using:RetroSchematic.Model"
         xmlns:c="using:RetroSchematic.Desktop.Controls"
         x:Class="RetroSchematic.Desktop.MainWindow"
         Title="RetroSchematic"
@@ -208,7 +210,7 @@
       <TextBlock x:Name="StatusText" Text="Open a sheet (File > Open sheet), or File > New sheet."/>
     </Border>
 
-    <Grid ColumnDefinitions="260,4,*,4,320">
+    <Grid x:Name="MainColumns" ColumnDefinitions="260,4,*,4,320">
       <!-- left: search, and the sheet's parts and signals -->
       <Border Grid.Column="0" Classes="panel-border" Margin="6,6,0,6">
         <DockPanel>
@@ -336,29 +338,91 @@
             <Button x:Name="ConnectPinButton" Classes="fluent-button" Content="Connect" Click="OnConnectPin"/>
           </StackPanel>
         </StackPanel>
+        <!-- the drawing, and at its right the review panel with a drag edge between (as Details has) -->
+        <Grid x:Name="ViewArea">
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" MinWidth="200"/>
+            <ColumnDefinition Width="Auto"/>
+            <ColumnDefinition Width="0"/>
+          </Grid.ColumnDefinitions>
+        <Border Classes="panel-border" Margin="0,6" ClipToBounds="True">
+          <!-- the drawing area; the window_picture tool draws this (MainWindow.Shown.cs) -->
+          <Grid x:Name="DrawingArea">
+            <c:SchematicCanvas x:Name="Canvas"/>
+            <!-- the original page and the board photos, each with its own zoom -->
+            <c:ImageView x:Name="OriginalView" IsVisible="False" EmptyText="This sheet has no original page"/>
+            <c:ImageView x:Name="FrontView" IsVisible="False" EmptyText="This sheet has no photo of the component side"/>
+            <c:ImageView x:Name="BackView" IsVisible="False" EmptyText="This sheet has no photo of the solder side"/>
+            <!-- the card overview: its pages (click one to draw it) and the board photos -->
+            <ScrollViewer x:Name="OverviewView" IsVisible="False" Background="{DynamicResource FluentBackgroundSecondaryBrush}">
+              <StackPanel x:Name="OverviewPanel" Margin="16" Spacing="10"/>
+            </ScrollViewer>
+          </Grid>
+        </Border>
+        <GridSplitter x:Name="ReviewSideBar" Grid.Column="1" Width="6" Background="Transparent" IsVisible="False"
+                      ResizeDirection="Columns" ResizeBehavior="PreviousAndNext" ToolTip.Tip="Drag to make the panel wider or narrower"/>
         <!-- the chip-box review (docs/CARD-LIBRARY.md, "Checking the chip boxes"): every box the
              chip finder marked on the original pages; picking one shows it on its page -->
-        <Border x:Name="ReviewPanel" DockPanel.Dock="Right" Classes="panel-border" Margin="6,6,0,6" Padding="8" Width="300" IsVisible="False">
-          <DockPanel>
-            <TextBlock x:Name="ReviewSummary" DockPanel.Dock="Top" Classes="fluent-text" TextWrapping="Wrap" Margin="0,0,0,4"/>
-            <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Spacing="6" Margin="0,0,0,4">
-              <TextBlock Classes="fluent-text" Text="Show" VerticalAlignment="Center"/>
-              <ComboBox x:Name="ReviewFilter" Classes="fluent-combobox" MinWidth="110" SelectionChanged="OnReviewFilter"
-                        ToolTip.Tip="Show the boxes of one state"/>
-              <ComboBox x:Name="ReviewKindFilter" Classes="fluent-combobox" MinWidth="90" SelectionChanged="OnReviewFilter"
-                        ToolTip.Tip="Show the boxes round whole chips, round single gate symbols, or both"/>
-            </StackPanel>
-            <CheckBox x:Name="ReviewLeastCertain" DockPanel.Dock="Top" Content="Least certain first" Click="OnReviewLeastCertain"
-                      ToolTip.Tip="Lists the boxes by the finder's score, lowest first, and goes on in that order"/>
-            <StackPanel DockPanel.Dock="Bottom" Spacing="4" Margin="0,4,0,0">
-              <TextBlock x:Name="ReviewPicked" Classes="fluent-text" TextWrapping="Wrap"/>
-              <StackPanel x:Name="ReviewTextRow" Orientation="Horizontal" Spacing="6" IsVisible="False">
-                <TextBlock Classes="fluent-text" Text="Text" VerticalAlignment="Center"/>
-                <TextBox x:Name="ReviewText" MinWidth="80" KeyDown="OnReviewTextKey"
-                         ToolTip.Tip="The pin number or position code in the box. Enter accepts it; Reject says there is no such text"/>
+        <Border x:Name="ReviewPanel" Grid.Column="2" Classes="panel-border" Margin="0,6" Padding="8" IsVisible="False">
+          <!-- rows: filters; the list, and the picked box with its buttons. The chip is in the Details column -->
+          <Grid x:Name="ReviewRows">
+            <Grid.RowDefinitions>
+              <RowDefinition Height="Auto"/>
+              <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+            <StackPanel Spacing="4" Margin="0,0,0,4">
+              <TextBlock Classes="fluent-text-header" Text="Check chip boxes"/>
+              <TextBlock x:Name="ReviewSummary" Classes="fluent-text" TextWrapping="Wrap"/>
+              <StackPanel Orientation="Horizontal" Spacing="6">
+                <TextBlock Classes="fluent-text" Text="Show" VerticalAlignment="Center"/>
+                <ComboBox x:Name="ReviewFilter" Classes="fluent-combobox" MinWidth="110" SelectionChanged="OnReviewFilter"
+                          ToolTip.Tip="Show the boxes of one state"/>
+                <ComboBox x:Name="ReviewKindFilter" Classes="fluent-combobox" MinWidth="90" SelectionChanged="OnReviewFilter"
+                          ToolTip.Tip="Show the boxes round whole chips, round single gate symbols, or both"/>
               </StackPanel>
-              <TextBlock Classes="fluent-text" Text="Comment (what is wrong)"/>
-              <TextBox x:Name="ReviewComment" AcceptsReturn="True" TextWrapping="Wrap" MinHeight="48"/>
+              <StackPanel Orientation="Horizontal" Spacing="12">
+                <CheckBox x:Name="ReviewLeastCertain" Content="Least certain first" Click="OnReviewLeastCertain"
+                          ToolTip.Tip="Lists the boxes by the finder's score, lowest first, and goes on in that order"/>
+                <CheckBox x:Name="ReviewHideAccepted" Content="Hide accepted" Click="OnReviewHideAccepted"
+                          ToolTip.Tip="Leaves the accepted boxes out of the list"/>
+              </StackPanel>
+            </StackPanel>
+            <!-- the list and the picked box with its buttons -->
+            <Grid Grid.Row="1" RowDefinitions="*,Auto">
+            <DataGrid x:Name="ReviewList" Classes="fluent-datagrid" AutoGenerateColumns="False" IsReadOnly="True"
+                      SelectionMode="Single" CanUserSortColumns="True" CanUserResizeColumns="True" GridLinesVisibility="All"
+                      RowHeight="24" SelectionChanged="OnReviewPicked" SizeChanged="OnReviewListSized">
+              <DataGrid.Columns>
+                <DataGridTextColumn Header="Box" Binding="{Binding Box}" SortMemberPath="Box" x:DataType="d:ReviewRow"/>
+                <DataGridTextColumn Header="Text" Binding="{Binding Text}" SortMemberPath="TextKey" x:DataType="d:ReviewRow"/>
+                <DataGridTextColumn Header="Chip" Binding="{Binding Chip}" SortMemberPath="Chip" x:DataType="d:ReviewRow"/>
+                <DataGridTextColumn Header="Type" Binding="{Binding Type}" SortMemberPath="Type" x:DataType="d:ReviewRow"/>
+                <DataGridTextColumn Header="State" Binding="{Binding State}" SortMemberPath="State" x:DataType="d:ReviewRow"/>
+                <DataGridTextColumn Header="Kind" Binding="{Binding Kind}" SortMemberPath="Kind" x:DataType="d:ReviewRow"/>
+                <DataGridTextColumn Header="Page" Binding="{Binding Page}" SortMemberPath="Page" x:DataType="d:ReviewRow"/>
+                <DataGridTextColumn Header="Score" Binding="{Binding Score, StringFormat={}{0:0.00}}" SortMemberPath="Score" x:DataType="d:ReviewRow"/>
+                <DataGridTextColumn Header="Note" Binding="{Binding Comment}" SortMemberPath="Comment" x:DataType="d:ReviewRow"/>
+              </DataGrid.Columns>
+            </DataGrid>
+            <StackPanel Grid.Row="1" Spacing="4" Margin="0,6,0,0">
+              <Grid x:Name="ReviewPicked" ColumnDefinitions="Auto,*"/>
+              <DockPanel>
+                <StackPanel x:Name="ReviewTextRow" DockPanel.Dock="Left" Orientation="Horizontal" Spacing="6" Margin="0,0,10,0" IsVisible="False">
+                  <TextBlock Classes="fluent-text" Text="Text" VerticalAlignment="Center"/>
+                  <TextBox x:Name="ReviewText" MinWidth="80" KeyDown="OnReviewTextKey" TextChanged="OnReviewTextChanged"
+                           ToolTip.Tip="The pin number or position code in the box. Enter accepts it; Reject says there is no such text"/>
+                </StackPanel>
+                <TextBlock DockPanel.Dock="Left" Classes="fluent-text" Text="Comment" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                <TextBox x:Name="ReviewComment" AcceptsReturn="True" TextWrapping="Wrap" ToolTip.Tip="What is wrong"/>
+              </DockPanel>
+              <TextBlock x:Name="ReviewWarning" IsVisible="False" TextWrapping="Wrap" FontWeight="Bold" Foreground="{DynamicResource FluentErrorTextBrush}"/>
+              <!-- the shortlist: always in sight; a click puts the number in the Text field -->
+              <StackPanel x:Name="ReviewShortRow" IsVisible="False">
+                <TextBlock x:Name="ReviewShortHead" Classes="fluent-text" FontWeight="Bold" Text="Pins of this chip that no box has yet. Is it one of these?"/>
+                <WrapPanel x:Name="ReviewShortButtons"/>
+                <TextBlock x:Name="ReviewUnsureHead" Classes="fluent-text" FontWeight="Bold" Text="Pins read, but not certain. Check the box named:"/>
+                <WrapPanel x:Name="ReviewUnsureButtons"/>
+              </StackPanel>
               <WrapPanel>
                 <Button x:Name="ReviewAccept" Classes="fluent-button" Content="Accept" Click="OnReviewAccept" Margin="0,0,4,4"
                         ToolTip.Tip="The box holds one chip, edge to edge"/>
@@ -378,29 +442,111 @@
                         ToolTip.Tip="A position code has no box (key K): drag a box round it, then type it and press Enter"/>
               </WrapPanel>
             </StackPanel>
-            <ListBox x:Name="ReviewList" SelectionChanged="OnReviewPicked"/>
-          </DockPanel>
-        </Border>
-        <Border Classes="panel-border" Margin="0,6" ClipToBounds="True">
-          <!-- the drawing area; the window_picture tool draws this (MainWindow.Shown.cs) -->
-          <Grid x:Name="DrawingArea">
-            <c:SchematicCanvas x:Name="Canvas"/>
-            <!-- the original page and the board photos, each with its own zoom -->
-            <c:ImageView x:Name="OriginalView" IsVisible="False" EmptyText="This sheet has no original page"/>
-            <c:ImageView x:Name="FrontView" IsVisible="False" EmptyText="This sheet has no photo of the component side"/>
-            <c:ImageView x:Name="BackView" IsVisible="False" EmptyText="This sheet has no photo of the solder side"/>
-            <!-- the card overview: its pages (click one to draw it) and the board photos -->
-            <ScrollViewer x:Name="OverviewView" IsVisible="False" Background="{DynamicResource FluentBackgroundSecondaryBrush}">
-              <StackPanel x:Name="OverviewPanel" Margin="16" Spacing="10"/>
-            </ScrollViewer>
+            </Grid>
           </Grid>
         </Border>
+        </Grid>
       </DockPanel>
       <GridSplitter Grid.Column="3" Background="Transparent"/>
 
       <!-- right: what the picked item is -->
       <Border Grid.Column="4" Classes="panel-border" Margin="0,6,6,6" Padding="10">
-        <DockPanel>
+        <Panel>
+        <!-- while the chip boxes are checked the chip takes this column (ShowChipInDetails) -->
+            <!-- "Own window" moves the whole of ReviewChipBox to a window; closing that moves it back -->
+            <Border x:Name="ReviewChipHost" IsVisible="False">
+              <Grid x:Name="ReviewChipBox" RowDefinitions="Auto,Auto,*">
+                <Grid.Styles>
+                  <!-- one colour per pin group; see-through, so it fits every theme -->
+                  <Style Selector="DataGridCell.pin-in"><Setter Property="Background" Value="#302080FF"/></Style>
+                  <Style Selector="DataGridCell.pin-out"><Setter Property="Background" Value="#3020B040"/></Style>
+                  <Style Selector="DataGridCell.pin-power"><Setter Property="Background" Value="#30E04040"/></Style>
+                  <Style Selector="DataGridCell.pin-other"><Setter Property="Background" Value="#30909090"/></Style>
+                  <!-- no wide margins and no room for a sort mark: the panel is narrow -->
+                  <Style Selector="DataGrid#ReviewPins DataGridCell TextBlock, DataGrid#ReviewShort DataGridCell TextBlock"><Setter Property="Margin" Value="4,0,0,0"/><Setter Property="FontSize" Value="12"/></Style>
+                  <Style Selector="DataGrid#ReviewPins DataGridColumnHeader, DataGrid#ReviewShort DataGridColumnHeader"><Setter Property="Padding" Value="2,0"/></Style>
+                </Grid.Styles>
+                <DockPanel Margin="0,0,0,4">
+                  <Button x:Name="ReviewChipOut" DockPanel.Dock="Right" Classes="fluent-button" Content="Own window" Click="OnReviewChipOut"
+                          ToolTip.Tip="Shows the chip in a window of its own, which follows the box picked; close it to put the chip back here"/>
+                  <Button DockPanel.Dock="Right" Classes="fluent-button" Content="Fit" Click="OnReviewChipFit" Margin="0,0,4,0"
+                          ToolTip.Tip="Shows the whole chip. In the picture the wheel zooms and dragging moves it"/>
+                  <TextBlock Classes="fluent-text-header" Text="Chip info" VerticalAlignment="Center"/>
+                </DockPanel>
+                <ScrollViewer x:Name="ReviewChipScroll" Grid.Row="1" MaxHeight="220">
+                  <Grid x:Name="ReviewChip" ColumnDefinitions="Auto,*" Margin="0,0,14,0"/>
+                </ScrollViewer>
+                <!-- the pin grid over the picture (side by side in the own window, PlaceReviewChip);
+                     drag the bar between them to share the room -->
+                <Grid x:Name="ReviewChipSplit" Grid.Row="2" RowDefinitions="4*,Auto,5*">
+                <!-- the shortlist as a grid over the pin grid, in the own window only (the panel has it as
+                     buttons under the Text field); drag between them to share the height -->
+                <Grid x:Name="ReviewPinRows" RowDefinitions="Auto,0,Auto,3*">
+                <TextBlock Classes="fluent-text" FontSize="11" TextWrapping="Wrap" Text="&#x2713; settled   * no box yet   unsure: read, but not certain"/>
+                <DataGrid x:Name="ReviewShort" Grid.Row="1" Classes="fluent-datagrid" AutoGenerateColumns="False" IsReadOnly="True"
+                          SelectionMode="Single" CanUserSortColumns="True" GridLinesVisibility="All" RowHeight="22" LoadingRow="OnReviewShortRow"
+                          CellPointerPressed="OnReviewShortPressed" ToolTip.Tip="The chip's pins not settled yet. Click one: its number goes in the Text field, Enter there accepts it">
+                  <DataGrid.Resources>
+                    <x:Double x:Key="DataGridSortIconMinWidth">0</x:Double>
+                  </DataGrid.Resources>
+                  <DataGrid.Columns>
+                    <DataGridTextColumn Header="Pin" Width="46" Binding="{Binding Number}" SortMemberPath="Number" x:DataType="m:ShortPin"/>
+                    <DataGridTextColumn Header="Name" Width="*" Binding="{Binding Name}" SortMemberPath="Name" x:DataType="m:ShortPin"/>
+                    <DataGridTextColumn Header="Status" Width="1.6*" Binding="{Binding Status}" SortMemberPath="Status" x:DataType="m:ShortPin"/>
+                  </DataGrid.Columns>
+                </DataGrid>
+                <GridSplitter x:Name="ReviewShortBar" Grid.Row="2" IsVisible="False" Height="6" ResizeDirection="Rows" ResizeBehavior="PreviousAndNext" Cursor="SizeNorthSouth" Background="{DynamicResource FluentBorderLightBrush}"/>
+                <DataGrid x:Name="ReviewPins" Grid.Row="3" FontSize="12" Classes="fluent-datagrid" AutoGenerateColumns="False" IsReadOnly="True" Margin="0,4"
+                          SelectionMode="Single" CanUserSortColumns="False" GridLinesVisibility="All" RowHeight="24"
+                          CellPointerPressed="OnReviewPinPressed" ToolTip.Tip="Click a pin: its number goes in the Text field, Enter there accepts it" PointerMoved="OnReviewPinMoved">
+                  <DataGrid.Resources>
+                    <x:Double x:Key="DataGridSortIconMinWidth">0</x:Double>
+                  </DataGrid.Resources>
+                  <DataGrid.Columns>
+                    <DataGridTextColumn Width="1.5*" Binding="{Binding Input}" x:DataType="d:PinRow">
+                      <DataGridTextColumn.Header>
+                        <Border Background="#802080FF" Padding="3,2"><TextBlock FontSize="11" Text="INPUT" FontWeight="Bold"/></Border>
+                      </DataGridTextColumn.Header>
+                    </DataGridTextColumn>
+                    <DataGridTextColumn Width="*" Binding="{Binding Output}" x:DataType="d:PinRow">
+                      <DataGridTextColumn.Header>
+                        <Border Background="#8020B040" Padding="3,2"><TextBlock FontSize="11" Text="OUTPUT" FontWeight="Bold"/></Border>
+                      </DataGridTextColumn.Header>
+                    </DataGridTextColumn>
+                    <DataGridTextColumn Width="*" Binding="{Binding Power}" x:DataType="d:PinRow">
+                      <DataGridTextColumn.Header>
+                        <Border Background="#80E04040" Padding="3,2"><TextBlock FontSize="11" Text="POWER" FontWeight="Bold"/></Border>
+                      </DataGridTextColumn.Header>
+                    </DataGridTextColumn>
+                    <DataGridTextColumn Width="*" Binding="{Binding Other}" x:DataType="d:PinRow">
+                      <DataGridTextColumn.Header>
+                        <Border Background="#80909090" Padding="3,2"><TextBlock FontSize="11" Text="OTHER" FontWeight="Bold"/></Border>
+                      </DataGridTextColumn.Header>
+                    </DataGridTextColumn>
+                  </DataGrid.Columns>
+                </DataGrid>
+                </Grid>
+                <GridSplitter x:Name="ReviewChipBar" Grid.Row="1" Height="8" Margin="0,4" ResizeDirection="Rows" ResizeBehavior="PreviousAndNext" Cursor="SizeNorthSouth"
+                              Background="{DynamicResource FluentAccentBlueBrush}" ToolTip.Tip="Drag to share the room"/>
+                <DockPanel x:Name="ReviewChipDraw" Grid.Row="2">
+                  <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Spacing="12">
+                    <RadioButton x:Name="ReviewLogical" GroupName="ReviewChipWay" Content="Logical" IsChecked="True" Click="OnReviewChipWay"
+                                 ToolTip.Tip="Inputs at the left, outputs at the right, power and ground under the chip, sorted by name"/>
+                    <RadioButton x:Name="ReviewPhysical" GroupName="ReviewChipWay" Content="Physical" Click="OnReviewChipWay"
+                                 ToolTip.Tip="The chip's case seen from above: pin 1 at the top left, down the left side and up the right side"/>
+                    <RadioButton x:Name="ReviewGates" GroupName="ReviewChipWay" Content="Gates" Click="OnReviewChipWay"
+                                 ToolTip.Tip="The gates inside the chip, for a plain gate chip"/>
+                  </StackPanel>
+                  <Panel>
+                    <c:ChipView x:Name="ReviewChipView"/>
+                    <c:SchematicCanvas x:Name="ReviewChipPicture" ViewOnly="True" Focusable="False" IsVisible="False"/>
+                    <TextBlock x:Name="ReviewChipNone" Classes="fluent-text" Margin="8" TextWrapping="Wrap" IsVisible="False"/>
+                  </Panel>
+                </DockPanel>
+                </Grid>
+              </Grid>
+            </Border>
+        <DockPanel x:Name="DetailsBody">
           <DockPanel DockPanel.Dock="Top" Margin="0,0,0,8">
             <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Spacing="2">
               <Button x:Name="DetailsBack" Classes="detail-nav" Click="OnBack" IsEnabled="False" ToolTip.Tip="Back (Alt+Left)" ToolTip.ShowOnDisabled="True"><Path Classes="detail-icon" Data="{StaticResource IconBack}"/></Button>
@@ -453,6 +599,7 @@
             <c:DetailsPanel x:Name="Details" Margin="0,0,6,0"/>
           </ScrollViewer>
         </DockPanel>
+        </Panel>
       </Border>
     </Grid>
   </DockPanel>
