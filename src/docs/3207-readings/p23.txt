@@ -131,7 +131,8 @@ net SNREQ~: 30B.5 27B.2
 net SNREQ: 30B.6 27A.2 31B.9 15F.2
 net SLGRANT: 30B.12 30B.13 5B.6 28B.3 27B.12 27B.10 27C.10 27C.4 29B.13
 net SDLDAPR: 30B.11
-net SADDRESS: 30B.8 28B.13 31B.2
+net SADDRESS: 30B.8 28B.13 31B.2 29B.12
+inferred 29B.12
 net 27B_3: 27B.3 28B.1
 net SMEM: 4A.5 27A.3 27B.4 11C.9
 net 4A_6: 4A.6 28B.2
@@ -143,7 +144,6 @@ net SDOEN~: 29B.6 27C.6
 net SDMAINP~: 27B.11
 net SDMARES~: 27B.8 28C.3
 net SACARY~: 31B.10
-net ADDRESS: 29B.12
 net 29B_11: 29B.11 30C.1
 net 30C_12: 30C.12 29B.9 29B.10
 net SAPR: 29B.8
@@ -227,4 +227,4 @@ note 30C photo check 2026-11-30 (350007-component-side-A.jpg, cell from the shee
 note 26A photo check 2026-11-30 (350007-component-side-A.jpg, cell from the sheet's pcb grid): OPEN: a chip stands at the cell but its print is too faint on the photo to read.
 note 28C pin 5 is wired to the dot on the TOMEM line (high-zoom check 2026-11-30), so 28C pin 6 is TOMEM~ (no name printed) and feeds 27C pin 5.
 note 27C 74S64: the drawing draws its AND groups as 9,10,11 / 12,13,1 / 2,3 / 4,5,6, which is not how the chip is built. The datasheet groups (catalogue 74S64, TI 1976 page 5-20) are ABCD = 1,11,12,13, EF = 2,3, GHI = 4,5,6, JK = 9,10. The pin numbers are read as printed; the grouping follows the datasheet, which gives STRANS~ = NOT(SRIOXE.SINACK.SINPUT + SLIDENT + SLGRANT.TOMEM~.SDOEN~ + TOMEM.SLGRANT).
-note OPEN: 29B pin 12 is printed ADDRESS, not SADDRESS. INFERRED to be SADDRESS (30B pin 8), because the floppy copy of this circuit uses ADDRESS = 9D pin 8, the same flip-flop output. Not joined until settled.
+note 29B pin 12 is printed ADDRESS, not SADDRESS. INFERRED to be SADDRESS (30B pin 8) and joined as inferred (owner decision 2026-12-02): the floppy copy of this circuit uses ADDRESS = 9D pin 8, the same flip-flop output; nothing in the block drives ADDRESS; both lines end in a same-sheet diamond with no other partner on the sheet.

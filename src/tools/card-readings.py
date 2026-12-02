@@ -25,7 +25,8 @@ The reading format is described in docs/3207-readings/README.md. The checks:
     file stores it as connector J.REF with catalogue CATALOG, its pins as J.REF.a1;
   - a gate line names pins that are in nets, or listed on an "open" line (a pin that could not be
     settled from the drawing: left out on purpose, never guessed) or an "nc" line (drawn as a stub,
-    not connected); such a pin must not be in a net.
+    not connected); such a pin must not be in a net;
+  - a pin on an "inferred" line (worked out, not read as printed) must be in a net.
 Types with no catalogue file at all are listed, so they can be added from their datasheets.
 """
 import datetime
@@ -41,7 +42,7 @@ FAMILY = re.compile(r'^74(ALS|AS|LS|HCT|HC|F|S|L|H|PCT)?(\d+)$')
 
 def parse_file(path):
     """One reading file -> dict with block, page, parts, gates, nets, notes."""
-    r = {'file': os.path.basename(path), 'block': None, 'page': None, 'parts': {}, 'boxes': {}, 'gates': [], 'nets': {}, 'notes': [], 'open': set(), 'nc': set(), 'ports': {}, 'connectors': {}, 'supplies': set()}
+    r = {'file': os.path.basename(path), 'block': None, 'page': None, 'parts': {}, 'boxes': {}, 'gates': [], 'nets': {}, 'notes': [], 'open': set(), 'nc': set(), 'inferred': set(), 'ports': {}, 'connectors': {}, 'supplies': set()}
     for n, raw in enumerate(open(path, encoding='utf-8'), 1):
         line = raw.split('#', 1)[0].strip() if not raw.lstrip().startswith('note ') else raw.strip()
         if not line:
@@ -75,7 +76,7 @@ def parse_file(path):
         elif word == 'connector':
             f = rest.split(None, 2)
             r['connectors'][f[0]] = (f[1], f[2] if len(f) > 2 else '')
-        elif word in ('open', 'nc'):
+        elif word in ('open', 'nc', 'inferred'):
             r[word].update(rest.split())
         elif word == 'supply':
             # supply NAME [what it is]: the signal is a supply on this card (card wide)
@@ -155,12 +156,13 @@ def merge(files):
         CARD_SUPPLY.update(r['supplies'])
     blocks, problems = {}, []
     for r in files:
-        b = blocks.setdefault(r['block'], {'parts': {}, 'partpage': {}, 'boxes': {}, 'nets': {}, 'gates': [], 'pages': [], 'notes': [], 'open': set(), 'nc': set(), 'connectors': {}})
+        b = blocks.setdefault(r['block'], {'parts': {}, 'partpage': {}, 'boxes': {}, 'nets': {}, 'gates': [], 'pages': [], 'notes': [], 'open': set(), 'nc': set(), 'inferred': set(), 'connectors': {}})
         b['pages'].append(r['page'])
         b['open'] |= r['open']
         for ref, c in r['connectors'].items():
             b['connectors'][ref] = (c, r['page'])
         b['nc'] |= r['nc']
+        b['inferred'] |= r['inferred']
         b['notes'] += ['sheet %s: %s' % (r['page'], t) for t in r['notes']]
         for ref, t in r['parts'].items():
             if ref in b['parts'] and b['parts'][ref] != t:
@@ -222,6 +224,9 @@ def merge(files):
         for p in b['open'] | b['nc']:
             if p in owner:
                 problems.append('%s is marked open/nc but is in net %s (%s)' % (p, owner[p][0], owner[p][1]))
+        for p in sorted(b['inferred']):
+            if p not in owner:
+                problems.append('%s is marked inferred but is in no net' % p)
         b['owner'] = owner
     # across blocks: a board position is one chip, so the same type everywhere, and each pin used once
     gtype, gpin = {}, {}
@@ -392,7 +397,7 @@ def write_sheet(files, blocks, path):
                     ne['supply'] = True
                 # a pin named by a letter and a number (socket 18A: E1) is stored with the letter in
                 # lowercase, the form the file format allows (e1)
-                ne['pins'] = [{'at': pin_at(p, conns), 'confidence': 'read'} for p in uniq]
+                ne['pins'] = [{'at': pin_at(p, conns), 'confidence': 'inferred' if p in b['inferred'] else 'read'} for p in uniq]
                 blk['nets'].append(ne)
             # the pins drawn as stubs (nc) and the ones not settled (open) are kept as a block note
             notes = list(b['notes'])

@@ -35,8 +35,9 @@ namespace RetroSchematic.Tests
             Assert.That(report, Does.Contain("block F_ND_INT: sheets 6,7,8,9, 88 parts, 264 nets, 919 pins, 58 gates\n"));
             Assert.That(report, Does.Contain("block LO_FLOPPY: sheets 10,11, 93 parts, 174 nets, 487 pins, 38 gates\n"));
             Assert.That(report, Does.Contain("block Z80_COMP: sheets 12,13,14, 64 parts, 184 nets, 599 pins, 30 gates\n"));
-            // 307 nets: on sheet 23, 28C pin 5 is on TOMEM and 28C pin 6 is TOMEM~ (two unnamed nets became one named net)
-            Assert.That(report, Does.Contain("block S_ND_INT: sheets 20,21,22,23,24, 91 parts, 307 nets, 1046 pins, 94 gates\n"));
+            // 306 nets: on sheet 23, 28C pin 5 is on TOMEM and 28C pin 6 is TOMEM~ (two unnamed nets became one
+            // named net), and 29B pin 12 (printed ADDRESS) is on SADDRESS, inferred
+            Assert.That(report, Does.Contain("block S_ND_INT: sheets 20,21,22,23,24, 91 parts, 306 nets, 1046 pins, 94 gates\n"));
             Assert.That(report, Does.EndWith("0 problem(s)\n"));
             // chips with no file are listed, never guessed; a 74LS112 reads the 74S112 file
             Assert.That(set.Missing, Does.Contain("HY5010_100"));
@@ -66,7 +67,7 @@ namespace RetroSchematic.Tests
             ReadingFile r = CardReadings.Parse("p01.txt",
                 "# a comment\nblock B\npage 1\npart 1A 7400 10 20 30 40\npart R1 1KOHM\ngate 1A/3 nand 1,2>3\n"
                 + "net X: 1A.1 1A.2   # comment after\nnet X: 1A.3\nport C X Y\nconnector 9Z sock use words here\n"
-                + "open 1A.4\nnc 1A.5\nnote a # hash kept on a note\n");
+                + "open 1A.4\nnc 1A.5\ninferred 1A.2\nnote a # hash kept on a note\n");
             Assert.That(r.Block, Is.EqualTo("B"));
             Assert.That(r.Page, Is.EqualTo("1"));
             Assert.That(r.Parts["1A"], Is.EqualTo("7400"));
@@ -77,6 +78,7 @@ namespace RetroSchematic.Tests
             Assert.That(r.Ports["C"], Is.EqualTo(new List<string> { "X", "Y" }));
             Assert.That(r.Connectors["9Z"].Use, Is.EqualTo("use words here"));
             Assert.That(r.Open.Contains("1A.4") && r.Nc.Contains("1A.5"), Is.True);
+            Assert.That(r.Inferred.Contains("1A.2"), Is.True);
             Assert.That(r.Notes[0], Is.EqualTo("a # hash kept on a note"));
         }
 
@@ -97,7 +99,7 @@ namespace RetroSchematic.Tests
                 CardReadings.Parse("p01.txt", "block TOP\npage 1\nport B X NOPE\n"),
                 CardReadings.Parse("p02.txt",
                     "block B\npage 2\npart 1A 7400\ngate 1A/3 nand 1,2>3\ngate 1A/5 nand 4,6>8\n"
-                    + "net X: 1A.1 9Z.1\nnet Y: 1A.1\nnet Q: 1A.14\nnet Z: 1A.99\n"),
+                    + "net X: 1A.1 9Z.1\nnet Y: 1A.1\nnet Q: 1A.14\nnet Z: 1A.99\ninferred 1A.1 1A.2\n"),
             };
             ReadingSet set = CardReadings.Check(files, Catalog());
             string all = string.Join("\n", set.Problems);
@@ -106,6 +108,8 @@ namespace RetroSchematic.Tests
             Assert.That(all, Does.Contain("1A.14 is a power pin of 7400 but is in net Q"));
             Assert.That(all, Does.Contain("1A.99: 7400 (7400) has no pin 99"));
             Assert.That(all, Does.Contain("gate 1A/3 pin 2 is in no net"));
+            Assert.That(all, Does.Contain("1A.2 is marked inferred but is in no net"));
+            Assert.That(all, Does.Not.Contain("1A.1 is marked inferred"));
             Assert.That(all, Does.Contain("gate 1A/5 must be named 1A/8 (after its output pin)"));
             Assert.That(all, Does.Contain("p01.txt: port NOPE of block B is not a net in that block"));
         }

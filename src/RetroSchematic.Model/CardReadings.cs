@@ -158,6 +158,11 @@ namespace RetroSchematic.Model
         public HashSet<string> Nc { get; } = new(StringComparer.Ordinal);
 
         /// <summary>
+        /// Pins put in a net because it was worked out, not because it is printed so.
+        /// </summary>
+        public HashSet<string> Inferred { get; } = new(StringComparer.Ordinal);
+
+        /// <summary>
         /// The port lines: block name to the signals drawn at that block box's edge.
         /// </summary>
         public OrderedDictionary<string, List<string>> Ports { get; } = new(StringComparer.Ordinal);
@@ -223,6 +228,11 @@ namespace RetroSchematic.Model
         /// Pins drawn as unconnected stubs.
         /// </summary>
         public HashSet<string> Nc { get; } = new(StringComparer.Ordinal);
+
+        /// <summary>
+        /// Pins put in a net because it was worked out, not because it is printed so.
+        /// </summary>
+        public HashSet<string> Inferred { get; } = new(StringComparer.Ordinal);
 
         /// <summary>
         /// The connector parts.
@@ -456,6 +466,10 @@ namespace RetroSchematic.Model
                         for (int i = 0; i < f.Length; i++)
                             r.Nc.Add(f[i]);
                         break;
+                    case "inferred":
+                        for (int i = 0; i < f.Length; i++)
+                            r.Inferred.Add(f[i]);
+                        break;
                     case "supply":
                         // supply NAME [what it is]: the signal is a supply on this card
                         Need(f, 1, where, word);
@@ -519,6 +533,7 @@ namespace RetroSchematic.Model
                     b.Connectors[c.Key] = new ReadingConnector { Catalog = c.Value.Catalog, Use = c.Value.Use, Page = r.Page };
                 }
                 b.Nc.UnionWith(r.Nc);
+                b.Inferred.UnionWith(r.Inferred);
                 for (int i = 0; i < r.Notes.Count; i++)
                     b.Notes.Add("sheet " + r.Page + ": " + r.Notes[i]);
                 for (int i = 0; i < r.Parts.Count; i++)
@@ -630,6 +645,12 @@ namespace RetroSchematic.Model
                 {
                     if ((i == 0 || marked[i] != marked[i - 1]) && b.Owner.TryGetValue(marked[i], out string? net))
                         problems.Add(marked[i] + " is marked open/nc but is in net " + net + " (" + ownerWhere[marked[i]] + ")");
+                }
+                List<string> inferred = Sorted(b.Inferred);
+                for (int i = 0; i < inferred.Count; i++)
+                {
+                    if (!b.Owner.ContainsKey(inferred[i]))
+                        problems.Add(inferred[i] + " is marked inferred but is in no net");
                 }
                 wheres[b] = ownerWhere;
             }
@@ -832,7 +853,7 @@ namespace RetroSchematic.Model
                     // a pin named by a letter and a number (socket 18A: E1) is stored with the
                     // letter in lowercase, the form the file format allows (e1)
                     for (int k = 0; k < unique.Count; k++)
-                        net.Pins.Add(new PinReference { At = PinAt(unique[k], b.Connectors), Confidence = Confidence.Read });
+                        net.Pins.Add(new PinReference { At = PinAt(unique[k], b.Connectors), Confidence = b.Inferred.Contains(unique[k]) ? Confidence.Inferred : Confidence.Read });
                     blk.Nets.Add(net);
                 }
                 // the pins drawn as stubs (nc) and the ones not settled (open) are kept as a block note

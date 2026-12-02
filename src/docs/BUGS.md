@@ -1093,8 +1093,9 @@ III-2-10 (Fig. III.2.4, III.2.5) gives the ND-100 one. Both are read into the ca
   the ND-120 Verilog/PAL; the others are 0 ns).
 - No ND-100 card is tested with a cycle. 3207's SCSI register map is now in
   docs/3207-reading.md ("IOX register map", from the RetroCore emulator source and SINTRAN's
-  driver IP-P2-SCSI-DRIV.NPL), but the sheet holds no logic inside boxes SCSI and FLOPPY (the
-  address decode on S_ND_INT, sheets 20-24, is not read), so no IOX test can check the card.
+  driver IP-P2-SCSI-DRIV.NPL). The sheet holds the logic, the address decode (S_ND_INT, sheet 22)
+  included, but the device number it compares with comes from PROMs 11F and 10F, whose contents
+  are not read (B4), so no IOX test can check the card without giving their outputs.
   The memory address register split is settled (2026-11-30): a 24-bit word address, low
   register bits 0-15, high register bits 16-23, from the driver's code and the drawing
   (docs/3207-reading.md; the driver's SYMBOL comments say 14-0/23-15 and are wrong). Open in

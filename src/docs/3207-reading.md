@@ -41,7 +41,7 @@ photos imported from the ND PCB catalogue (part 350007). What it holds today:
 - the top level (sheets 1-3): plugs A, B and C with every drawn pin, the supplies, and one
   instance of box `BLOCKLEV`;
 - box `BLOCKLEV` (sheet 4) holding boxes `SCSI` and `FLOPPY` and the signals between them;
-- `SCSI` and `FLOPPY` as boxes with their ports only; their insides are not read yet.
+- `SCSI` and `FLOPPY` with their insides, as blocks (sheets 4-24).
 
 Choices made in it:
 
@@ -119,12 +119,21 @@ Written 2026-11-29 on the owner's instruction. Two sources, neither of them the 
   the `SYMBOL` block at the top of the file, lines 25-69). Every access is written
   `T:=HDEV+<name>; *IOXT`, so these are offsets from the card's base IOX address.
 
-The drawing cannot prove any row yet: the sheet file holds `SCSI` and `FLOPPY` as boxes with
-ports only, and the S_ND_INT sheets (20-24), which hold the address decode, are not read.
+What the drawing says (sheet 22, reading p22.txt, looked at again on the page image 2026-12-02):
+
+- 13A latches SDIN00-05 as LADR0-5; 10C and 10E compare SDIN06-15 with the PROM outputs. So
+  the card answers a block of 64 (octal 100) addresses.
+- 14A (74LS138) gives the strobes for offsets 0-7, with the names RMARL~, LMARL~, SRDAT~, LDAT~,
+  SRSTAT~, SLOCW~, RMARU~, LMARU~: the order of rows 0-7 below. LADR5 = 1 selects the NCR 5386
+  (rows 40-75). Which NCR register a row is, is set inside that chip.
+- LADR4 goes to neither 14A nor 26D, so as read 14A also decodes offsets 20-27 as 0-7
+  (inferred from the wiring). Offsets 10 and 12 (LADR3 = 1) are not decoded by 14A; they can
+  only come from the PALs (contents not read).
+- The PROM contents are not read, so the drawing does not give the base address.
 
 Offsets are octal, added to the base address. Status per row: **matches-SINTRAN** (the same
 offset and direction in both sources), **emulator-only** (in the emulator, not in the
-driver), **proven-by-drawing** (none yet).
+driver), **proven-by-drawing** (not set on any row; see the list above).
 
 | Offset | Name | Direction | What it is (driver comment) | Status |
 |---|---|---|---|---|
@@ -192,10 +201,8 @@ Where the two sources disagree, or only one speaks:
 - **Floppy side.** The emulator's floppy classes model the 3112 card, not the 3207 floppy
   side; no 3207 floppy register map was found.
 
-**No 3207 IOX test is run.** A test may only check what the drawing or SINTRAN proves on the
-card's own logic, and the sheet holds none of it yet (an IOX played on it today would time out
-because the boxes are not filled, which says nothing about the card). Tests follow once
-S_ND_INT is read (docs/BUGS.md B36).
+**No 3207 IOX test is run.** The sheet now holds the logic, but the device number comes from
+PROMs 11F and 10F, whose contents are not read (docs/BUGS.md B4, B36).
 
 ## Corrections after a second check (2026-11-30)
 
@@ -216,9 +223,14 @@ the page image at high zoom before anything was changed.
   `STRANS~` = NOT(SRIOXE.SINACK.SINPUT + SLIDENT + SLGRANT.TOMEM~.SDOEN~ + TOMEM.SLGRANT), and
   the same shape on the floppy side for `TRANS~`. The readings record this as a note on each
   chip; the gate line keeps the plain list of input pins.
-- **Open, not changed: sheet 23, 29B pin 12** is printed `ADDRESS`, not `SADDRESS`. Inferred
+- **Sheet 23, 29B pin 12 (inferred, joined 2026-12-02)** is printed `ADDRESS`, not `SADDRESS`. Inferred
   to be `SADDRESS` (30B pin 8), because the floppy copy of this circuit uses `ADDRESS` = 9D
-  pin 8, the same flip-flop output. It stays a separate net until settled.
+  pin 8, the same flip-flop output. The
+  owner decided to join it to `SADDRESS`, marked inferred.
+  More evidence (page image, 2026-12-02): both lines end in a diamond, the mark that joins lines of
+  one name on a sheet. `ADDRESS` at 29B is the only line of that name on sheet 23, and `SADDRESS`
+  (30B pin 8) also has a diamond with no other `SADDRESS` line to join on that sheet. They fit
+  each other. The print itself says `ADDRESS`, so it is not read.
 
 ## Chips named by the board list (not yet checked on the drawing)
 

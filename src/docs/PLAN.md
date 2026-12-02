@@ -193,7 +193,8 @@ The engine and its MCP tools are in `Model/Sim/` and docs/MCP-COVERAGE.md. Still
   values the reading does not give (B38);
 - 3207 (SCSI/floppy) register reads and writes: the ND-100 cycle is built and the register map
   is in docs/3207-reading.md (memory address register settled 2026-11-30); the address decode
-  logic on the sheet is not read yet (B36);
+  is read (sheet 22), but the device number comes from PROMs 11F and 10F, whose contents are not
+  known, so no IOX can be answered in the simulator yet (B36);
 
 - `timingLimits` entries the simulator does not check (catalog/chips/FORMAT.md, Timing limits the
   simulator checks): other kinds (`pulse width` with no level, frequencies, cycle times) and pin words
