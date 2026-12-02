@@ -109,6 +109,37 @@ namespace RetroSchematic.Desktop.Tests
             }
             Assert.That(w.ReviewLines, Has.Count.EqualTo(count));
 
+            // pin numbers: only the unsettled one is in "to settle"; a wrong text is refused, a right one accepted
+            w.FindControl<CheckBox>("ReviewLeastCertain")!.IsChecked = false;
+            w.Session.Editor.AddReviewBoxes(1, new System.Collections.Generic.List<ReviewBox>
+            {
+                new ReviewBox { X = 300, Y = 300, Width = 15, Height = 19, Kind = "pin", Text = "13" },
+                new ReviewBox { X = 400, Y = 300, Width = 15, Height = 19, Kind = "pin", Text = "5", Ask = "pin 5 twice on 12B" },
+            });
+            w.FilterReviewKind(null);
+            Assert.That(w.ReviewLines, Has.Count.EqualTo(count), "texts are not among the chips and gates");
+            w.FilterReviewKind("to settle");
+            Assert.That(w.ReviewLines, Has.Count.EqualTo(1));
+            Assert.That(w.PickNextUnchecked(), Is.EqualTo(count + 2));
+            Assert.That(w.FindControl<StackPanel>("ReviewTextRow")!.IsVisible, Is.True);
+            TextBox text = w.FindControl<TextBox>("ReviewText")!;
+            Assert.That(text.Text, Is.EqualTo("5"));
+            text.Text = "500";
+            Assert.That(w.SetPickedReview(ReviewState.Accepted), Is.False);
+            text.Text = "15";
+            Assert.That(w.SetPickedReview(ReviewState.Accepted), Is.True);
+            Assert.That(w.Session.Editor.Root.ReviewBoxes[count + 1].Text, Is.EqualTo("15"));
+            Assert.That(w.PickNextUnchecked(), Is.Zero, "nothing waits any more");
+            // a pin number the finder missed: draw it, type it
+            w.ArmReviewAdd("pin");
+            int drawn = w.AddReviewBox("pin", new ReviewRect { X = 500, Y = 300, Width = 15, Height = 19 });
+            Assert.That(drawn, Is.EqualTo(count + 3));
+            text.Text = "7";
+            Assert.That(w.SetPickedReview(ReviewState.Accepted), Is.True);
+            Assert.That(w.Session.Editor.Root.ReviewBoxes[drawn - 1].Text, Is.EqualTo("7"));
+            Assert.That(w.Session.Editor.Root.ReviewBoxes[drawn - 1].State, Is.EqualTo(ReviewState.Added));
+            w.FilterReviewKind(null);
+
             // saved into the card file, here a copy in the test's work folder
             string folder = Path.Combine(TestContext.CurrentContext.WorkDirectory, "review-save");
             if (Directory.Exists(folder))

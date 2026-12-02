@@ -143,6 +143,35 @@ namespace RetroSchematic.Tests
         }
 
         [Test]
+        public void ReadTexts_BecomeBoxes_OnlyTheUnsettledWait_AndNeverCountAsChips()
+        {
+            string file = Path.Combine(TestContext.CurrentContext.WorkDirectory, "texts-" + Guid.NewGuid().ToString("N") + ".json");
+            File.WriteAllText(file, "{ \"pins\": [ { \"text\": \"13\", \"state\": \"agreed\", \"why\": \"both readers\", \"box\": [5, 6, 15, 19] }, { \"text\": \"5\", \"state\": \"ask\", \"why\": \"pin 5 twice on 12B\", \"box\": [50, 6, 12, 18] }, { \"text\": \"\", \"state\": \"not-text\", \"why\": \"\", \"box\": [9, 9, 9, 9] } ], \"codes\": [ { \"text\": \"5E\", \"state\": \"agreed\", \"why\": \"both readers\", \"box\": [70, 6, 40, 18] } ] }");
+            try
+            {
+                SheetEditor e = new(Card(), null) { ReadOnly = true };
+                e.AddReviewBoxes(1, ReadTexts.Load(file, 1, new DateTimeOffset(2026, 12, 2, 0, 0, 0, TimeSpan.Zero)));
+                List<ReviewBox> b = e.Root.ReviewBoxes!;
+                Assert.That(b, Has.Count.EqualTo(5), "two chips, two pins, one code; no text is left out");
+                Assert.That(ReviewBoxes.Waits(b[2]), Is.False, "both readers agreed");
+                Assert.That(ReviewBoxes.Waits(b[3]), Is.True);
+                Assert.That(ReviewBoxes.Summary(e.Root), Does.StartWith("2 boxes (2 chip, 0 gate)"), "texts are not chips");
+                Assert.Throws<SheetEditException>(() => e.SetReviewBox(4, ReviewState.Accepted, null, null, "100"));
+                Assert.Throws<SheetEditException>(() => e.SetReviewBox(5, ReviewState.Accepted, null, null, "100"), "a code ends in a letter");
+                Assert.Throws<SheetEditException>(() => e.SetReviewBox(1, ReviewState.Accepted, null, null, "5"), "a chip box has no text");
+                e.SetReviewBox(4, ReviewState.Accepted, null, null, "15");
+                Assert.That((e.Root.ReviewBoxes![3].Text, e.Root.ReviewBoxes[3].State), Is.EqualTo(("15", ReviewState.Accepted)));
+                string once = NetlistReader.Write(e.Root);
+                Assert.That(NetlistReader.Write(NetlistReader.Parse(once)), Is.EqualTo(once));
+                Assert.Throws<SheetEditException>(() => e.AddReviewBoxes(1, ReadTexts.Load(file, 1, DateTimeOffset.Now)), "the page has pin boxes");
+            }
+            finally
+            {
+                File.Delete(file);
+            }
+        }
+
+        [Test]
         public void FromAnalysis_TakesTheChipAndGateFinds_NotChecked()
         {
             PageAnalysis a = new() { Detector = "det-L3" };
@@ -258,6 +287,12 @@ namespace RetroSchematic.Tests
                     {
                         gates++;
                         Assert.That(r.Gate, Is.Not.Null, files[i] + ": a gate box names its gate symbol");
+                        continue;
+                    }
+                    if (ReviewBoxes.IsText(r.Kind))
+                    {
+                        // read texts are no finder's boxes; one nobody is asked about has its text
+                        Assert.That(r.Ask != null || ReviewBoxes.IsTextOf(r.Kind, r.Text), Is.True, files[i] + ": box " + (b + 1));
                         continue;
                     }
                     Assert.That(r.Kind, Is.EqualTo("chip"), files[i]);

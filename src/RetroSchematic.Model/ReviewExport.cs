@@ -165,7 +165,7 @@ namespace RetroSchematic.Model
             int[] notChecked = new int[2], all = new int[2];
             for (int i = 0; i < boxes.Count; i++)
             {
-                if (boxes[i].Source != source)
+                if (boxes[i].Source != source || ReviewBoxes.IsText(boxes[i].Kind))
                     continue;
                 int k = boxes[i].Kind == ReviewBoxes.KindGate ? 1 : 0;
                 all[k]++;
@@ -202,7 +202,7 @@ namespace RetroSchematic.Model
             {
                 ReviewBox b = boxes[i];
                 bool gate = b.Kind == ReviewBoxes.KindGate;
-                if (b.Source != source || (gate ? !gates : !chips))
+                if (b.Source != source || ReviewBoxes.IsText(b.Kind) || (gate ? !gates : !chips))
                     continue;
                 if (b.State == ReviewState.Rejected)
                 {

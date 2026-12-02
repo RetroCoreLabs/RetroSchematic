@@ -27,6 +27,7 @@ namespace RetroSchematic.Desktop
     {
         private const string FilterAll = "All boxes";
         private const string KindAll = "All kinds";
+        private const string KindSettle = "to settle";
 
         // the list's lines, each the box number (1 = first) it shows
         private readonly List<int> _reviewRows = new();
@@ -112,6 +113,8 @@ namespace RetroSchematic.Desktop
             _reviewAddKind = "";
             ReviewBox b = boxes[index - 1];
             ReviewComment.Text = b.Comment ?? "";
+            ReviewTextRow.IsVisible = ReviewBoxes.IsText(b.Kind);
+            ReviewText.Text = b.Text ?? "";
             ReviewPicked.Text = Describe(index, b);
             // the list follows a pick made on the page or by a test
             int row = _reviewRows.IndexOf(index);
@@ -191,6 +194,9 @@ namespace RetroSchematic.Desktop
             _reviewFixArmed = false;
             _reviewPicked = 0;
             _reviewAddKind = kind;
+            // a drawn box must be in the list it is picked from
+            if (ReviewBoxes.IsText(kind) != ShowsText)
+                FilterReviewKind(ReviewBoxes.IsText(kind) ? KindSettle : null);
             ReviewComment.Text = "";
             ReviewPicked.Text = "Drawing a new " + kind + " box.";
             ReadStatus.Text = "Drag a box round the " + kind + " the finder missed, edge to edge.";
@@ -231,6 +237,11 @@ namespace RetroSchematic.Desktop
             ShowEditState();
             FillReviewList();
             PickReviewBox(index);
+            if (ReviewBoxes.IsText(kind))
+            {
+                ReadStatus.Text += " Type its text and press Enter.";
+                ReviewText.Focus();
+            }
             return index;
         }
 
@@ -378,6 +389,10 @@ namespace RetroSchematic.Desktop
 
         private void OnReviewAddGate(object? sender, RoutedEventArgs e) => ArmReviewAdd(ReviewBoxes.KindGate);
 
+        private void OnReviewAddPin(object? sender, RoutedEventArgs e) => ArmReviewAdd(ReviewBoxes.KindPin);
+
+        private void OnReviewAddCode(object? sender, RoutedEventArgs e) => ArmReviewAdd(ReviewBoxes.KindCode);
+
         private void OnReviewLeastCertain(object? sender, RoutedEventArgs e) => FillReviewList();
 
         // stores a verdict on the picked box and moves on to the next box not checked
@@ -388,7 +403,7 @@ namespace RetroSchematic.Desktop
             try
             {
                 // the comment field as it is: empty removes a comment
-                ReadStatus.Text = _session.Editor.SetReviewBox(index, state, ReviewComment.Text ?? "", box);
+                ReadStatus.Text = _session.Editor.SetReviewBox(index, state, ReviewComment.Text ?? "", box, TextToStore(index, state));
             }
             catch (SheetEditException ex)
             {
@@ -421,7 +436,7 @@ namespace RetroSchematic.Desktop
             for (int k = 1; boxes != null && k <= _reviewRows.Count; k++)
             {
                 int i = _reviewRows[(start + k) % _reviewRows.Count];
-                if (boxes[i - 1].State == ReviewState.NotChecked)
+                if (ReviewBoxes.Waits(boxes[i - 1]))
                     return i;
             }
             return 0;
@@ -447,6 +462,24 @@ namespace RetroSchematic.Desktop
 
         private static double ScoreKey(ReviewBox b) => b.State == ReviewState.Added ? 2 : b.Score;
 
+        // the text field, for a verdict that says the box holds a pin number or a code
+        private string? TextToStore(int index, ReviewState state)
+        {
+            ReviewBox b = _session!.Editor.Root.ReviewBoxes![index - 1];
+            return ReviewBoxes.IsText(b.Kind) && state is ReviewState.Accepted or ReviewState.Fixed ? ReviewText.Text ?? "" : null;
+        }
+
+        private void OnReviewTextKey(object? sender, Avalonia.Input.KeyEventArgs e)
+        {
+            if (e.Key != Avalonia.Input.Key.Enter)
+                return;
+            SetPickedReview(ReviewState.Accepted);
+            e.Handled = true;
+        }
+
+        // pin numbers and codes are shown only when asked for: a page has hundreds
+        private bool ShowsText => ReviewKindFilter.SelectedItem as string is ReviewBoxes.KindPin or ReviewBoxes.KindCode or KindSettle;
+
         // the first box after this one (round to the start) that is not checked, else 0
         private int NextNotChecked(int after)
         {
@@ -455,7 +488,7 @@ namespace RetroSchematic.Desktop
             for (int k = 1; k <= count; k++)
             {
                 int i = ((after - 1 + k) % count) + 1;
-                if (boxes![i - 1].State == ReviewState.NotChecked)
+                if (ReviewBoxes.Waits(boxes![i - 1]) && ReviewBoxes.IsText(boxes[i - 1].Kind) == ShowsText)
                     return i;
             }
             return 0;
@@ -474,7 +507,7 @@ namespace RetroSchematic.Desktop
                 }
                 if (ReviewKindFilter.ItemCount == 0)
                 {
-                    ReviewKindFilter.ItemsSource = new[] { KindAll, ReviewBoxes.KindChip, ReviewBoxes.KindGate };
+                    ReviewKindFilter.ItemsSource = new[] { KindAll, ReviewBoxes.KindChip, ReviewBoxes.KindGate, KindSettle, ReviewBoxes.KindPin, ReviewBoxes.KindCode };
                     ReviewKindFilter.SelectedIndex = 0;
                 }
                 _reviewRows.Clear();
@@ -484,13 +517,15 @@ namespace RetroSchematic.Desktop
                 string filter = ReviewFilter.SelectedItem as string ?? FilterAll;
                 bool byState = ReviewBoxes.TryParse(filter, out ReviewState want);
                 string kindPicked = ReviewKindFilter.SelectedItem as string ?? KindAll;
-                string? kind = kindPicked == KindAll ? null : kindPicked;
+                string? kind = kindPicked == KindAll || kindPicked == KindSettle ? null : kindPicked;
+                bool text = ShowsText;
                 for (int s = 1; boxes != null && s <= (n!.Sources?.Count ?? 0); s++)
                 {
                     for (int i = 0; i < boxes.Count; i++)
                     {
                         ReviewBox b = boxes[i];
-                        if (b.Source != s || (byState && b.State != want) || (kind != null && b.Kind != kind))
+                        if (b.Source != s || (byState && b.State != want) || (kind != null && b.Kind != kind)
+                            || ReviewBoxes.IsText(b.Kind) != text || (kindPicked == KindSettle && b.Ask == null))
                             continue;
                         _reviewRows.Add(i + 1);
                     }
@@ -503,6 +538,7 @@ namespace RetroSchematic.Desktop
                 ReviewList.SelectedIndex = _reviewRows.IndexOf(_reviewPicked);
                 ReviewSummary.Text = n == null ? "" : boxes == null || boxes.Count == 0
                     ? "This card has no chip boxes to check (retroschematic premark-boxes, or the MCP tool premark_review_boxes, makes them)."
+                    : kindPicked == KindSettle ? ReviewBoxes.Summary(n, ReviewBoxes.KindPin) + "; " + ReviewBoxes.Summary(n, ReviewBoxes.KindCode) + "."
                     : ReviewBoxes.Summary(n, kind) + ".";
                 if (_reviewPicked > (boxes?.Count ?? 0))
                     _reviewPicked = 0;
@@ -538,7 +574,7 @@ namespace RetroSchematic.Desktop
             for (int i = 0; boxes != null && i < boxes.Count; i++)
             {
                 ReviewBox b = boxes[i];
-                if (b.Source != source)
+                if (b.Source != source || ReviewBoxes.IsText(b.Kind) != ShowsText || (ReviewKindFilter.SelectedItem as string == KindSettle && b.Ask == null))
                     continue;
                 bool picked = i + 1 == _reviewPicked;
                 double x = b.X, y = b.Y, w = b.Width, h = b.Height;
@@ -556,7 +592,7 @@ namespace RetroSchematic.Desktop
                     Y = y,
                     Width = w,
                     Height = h,
-                    Label = (i + 1).ToString(CultureInfo.InvariantCulture) + " " + (b.Code ?? "?") + " " + ShortState(b.State),
+                    Label = (i + 1).ToString(CultureInfo.InvariantCulture) + " " + (b.Text ?? b.Code ?? "?") + " " + ShortState(b.State),
                     Sure = b.State != ReviewState.NotChecked,
                     Picked = picked,
                 });
@@ -588,7 +624,7 @@ namespace RetroSchematic.Desktop
             for (int i = 0; boxes != null && i < boxes.Count; i++)
             {
                 ReviewBox b = boxes[i];
-                if (b.Source != ShownSource || x < b.X || x > b.X + b.Width || y < b.Y || y > b.Y + b.Height)
+                if (b.Source != ShownSource || ReviewBoxes.IsText(b.Kind) != ShowsText || x < b.X || x > b.X + b.Width || y < b.Y || y > b.Y + b.Height)
                     continue;
                 if (b.Width * b.Height < area)
                 {
@@ -611,10 +647,12 @@ namespace RetroSchematic.Desktop
 
         private static string Line(int index, ReviewBox b)
             => string.Create(CultureInfo.InvariantCulture,
-                $"{index}  page {b.Source}  {b.Kind}{(b.Gate != null ? " " + b.Gate : "")}  {b.Code ?? "(no code)"} {b.Type ?? ""}  {b.Score:0.00}  {ReviewBoxes.Word(b.State)}{(b.Comment != null ? "  *" : "")}");
+                $"{index}  page {b.Source}  {b.Kind}{(b.Gate != null ? " " + b.Gate : "")}  {b.Text ?? b.Code ?? (ReviewBoxes.IsText(b.Kind) ? "(no text)" : "(no code)")} {b.Type ?? ""}  {b.Score:0.00}  {ReviewBoxes.Word(b.State)}{(b.Comment != null ? "  *" : "")}");
 
         private static string Describe(int index, ReviewBox b)
-            => string.Create(CultureInfo.InvariantCulture,
+            => ReviewBoxes.IsText(b.Kind)
+                ? string.Create(CultureInfo.InvariantCulture, $"Box {index} on page {b.Source}: {(b.Kind == ReviewBoxes.KindPin ? "pin number" : "position code")}, {ReviewBoxes.Word(b.State)}. {(b.Ask != null ? "Why you are asked: " + b.Ask + "." : "Both readers agreed.")}")
+                : string.Create(CultureInfo.InvariantCulture,
                 $"Box {index} on page {b.Source}: {b.Kind}{(b.Gate != null ? " (" + b.Gate + ")" : "")}, code read {b.Code ?? "none"}, type read {b.Type ?? "none"}, finder score {b.Score:0.00}, {ReviewBoxes.Word(b.State)}.{(b.Found != null ? " The finder's own box is kept." : "")}");
     }
 }

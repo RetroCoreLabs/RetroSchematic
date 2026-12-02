@@ -73,7 +73,7 @@ namespace RetroSchematic.Desktop
             {
                 int row = (start + k + _reviewRows.Count) % _reviewRows.Count;
                 int index = _reviewRows[row];
-                if (boxes[index - 1].State == ReviewState.NotChecked)
+                if (ReviewBoxes.Waits(boxes[index - 1]))
                 {
                     PickReviewBox(index);
                     return index;
@@ -191,9 +191,9 @@ namespace RetroSchematic.Desktop
         private WindowReply ControlKind(string argument)
         {
             string k = argument.Trim().ToLowerInvariant();
-            if (k != ReviewBoxes.KindChip && k != ReviewBoxes.KindGate && k != "all" && k.Length > 0)
-                return WindowReply.FromError("The kind is chip, gate or all, not '" + argument + "'.");
-            FilterReviewKind(k == ReviewBoxes.KindChip || k == ReviewBoxes.KindGate ? k : null);
+            if (k != ReviewBoxes.KindChip && k != ReviewBoxes.KindGate && k != ReviewBoxes.KindPin && k != ReviewBoxes.KindCode && k != "settle" && k != "all" && k.Length > 0)
+                return WindowReply.FromError("The kind is chip, gate, pin, code, settle (the pin numbers and codes that wait for a person) or all, not '" + argument + "'.");
+            FilterReviewKind(k == "settle" ? KindSettle : k == "all" || k.Length == 0 ? null : k);
             return WindowReply.FromText(ReviewStateText());
         }
 
@@ -247,6 +247,8 @@ namespace RetroSchematic.Desktop
             PickReviewBox(index);
             if (v.TryGetValue("comment", out string? c) && c.Length > 0)
                 ReviewComment.Text = c == "-" ? "" : c;
+            if (v.TryGetValue("text", out string? tx) && tx.Length > 0)
+                ReviewText.Text = tx;
             bool done = box != null ? FixPickedReviewBox(box) : SetPickedReview(state);
             if (!done)
                 return WindowReply.FromError(ReadStatus.Text ?? "The verdict was not stored.");
@@ -267,8 +269,8 @@ namespace RetroSchematic.Desktop
                     v[lines[i].Substring(0, eq).Trim()] = lines[i].Substring(eq + 1).Trim();
             }
             string kind = v.TryGetValue("kind", out string? k) ? k : "";
-            if (kind != ReviewBoxes.KindChip && kind != ReviewBoxes.KindGate)
-                return WindowReply.FromError("kind= is chip or gate.");
+            if (kind != ReviewBoxes.KindChip && kind != ReviewBoxes.KindGate && !ReviewBoxes.IsText(kind))
+                return WindowReply.FromError("kind= is chip, gate, pin or code.");
             ShowView(ViewOriginal);
             int source = (int)Num(v, "source");
             if (source < 1 || source > PagePicker.ItemCount)
@@ -276,6 +278,8 @@ namespace RetroSchematic.Desktop
             PagePicker.SelectedIndex = source - 1;
             if (!ReviewOn)
                 ShowReview(true);
+            if (ReviewBoxes.IsText(kind) != ShowsText)
+                FilterReviewKind(ReviewBoxes.IsText(kind) ? KindSettle : null);
             ReviewComment.Text = v.TryGetValue("comment", out string? c) ? c : "";
             int index = AddReviewBox(kind, new ReviewRect { X = Num(v, "x"), Y = Num(v, "y"), Width = Num(v, "width"), Height = Num(v, "height") });
             if (index == 0)
@@ -318,6 +322,12 @@ namespace RetroSchematic.Desktop
                     break;
                 case Key.G:
                     ArmReviewAdd(ReviewBoxes.KindGate);
+                    break;
+                case Key.P:
+                    ArmReviewAdd(ReviewBoxes.KindPin);
+                    break;
+                case Key.K:
+                    ArmReviewAdd(ReviewBoxes.KindCode);
                     break;
                 case Key.N:
                     if (PickNextUnchecked() == 0)

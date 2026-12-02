@@ -1475,9 +1475,11 @@
           "kind": {
             "enum": [
               "chip",
-              "gate"
+              "gate",
+              "pin",
+              "code"
             ],
-            "description": "chip: a box round a whole chip; gate: a box round one gate symbol."
+            "description": "chip: a box round a whole chip; gate: a box round one gate symbol; pin: a pin number; code: a position code."
           },
           "gate": {
             "type": "string",
@@ -1496,6 +1498,14 @@
           },
           "finder": {
             "type": "string"
+          },
+          "text": {
+            "type": "string",
+            "description": "For a pin or code box: the text in it."
+          },
+          "ask": {
+            "type": "string",
+            "description": "For a pin or code box: why a person must look at it."
           },
           "state": {
             "enum": [

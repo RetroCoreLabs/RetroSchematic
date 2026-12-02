@@ -6,6 +6,7 @@
 
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.IO;
 using RetroSchematic.Model;
 using RetroSchematic.Recognition;
@@ -32,6 +33,7 @@ namespace RetroSchematic.Cli
             "retroschematic measure-photo <sheet> [photo] [--save]       measure a board photo's scale along and across the board\n" +
             "    from its own holes (photo: 1 = first, default every photo with saved corners); --save stores it\n" +
             "    as photos[].scale (docs/FORMAT.md) and saves the sheet\n" +
+            "retroschematic read-texts <sheet> <source> <texts.json>  add the pin numbers and position codes two readers read on a page\n" +
             "retroschematic premark-boxes <sheet>                     run the chip finder on every original page and store the\n" +
             "    chip and gate boxes of each kind the page has none of yet, as not checked; boxes already there and\n" +
             "    their verdicts are kept (docs/CARD-LIBRARY.md, \"Checking the chip boxes\")\n" +
@@ -179,6 +181,8 @@ namespace RetroSchematic.Cli
                             return 0;
                         }
 
+                    case "read-texts":
+                        return ReadTextBoxes(args, netlist);
                     case "premark-boxes":
                         return PremarkBoxes(args[1], netlist);
 
@@ -598,6 +602,29 @@ namespace RetroSchematic.Cli
                 e.Save(path);
                 Console.WriteLine($"Wrote {path}");
             }
+            return 0;
+        }
+
+        // the file tools/recognition/scripts/textreview.py wrote, as review boxes of one page
+        private static int ReadTextBoxes(string[] args, Netlist netlist)
+        {
+            if (args.Length != 4 || !int.TryParse(args[2], NumberStyles.Integer, CultureInfo.InvariantCulture, out int source))
+            {
+                Console.Error.Write(Help);
+                return 2;
+            }
+            SheetEditor e = new(netlist, null) { Files = SheetAttachments.Load(args[1]), ReadOnly = false };
+            try
+            {
+                e.AddReviewBoxes(source, ReadTexts.Load(args[3], source, DateTimeOffset.Now));
+            }
+            catch (Exception ex) when (ex is SheetEditException or ArgumentException or System.Text.Json.JsonException or IOException)
+            {
+                Console.Error.WriteLine(ex.Message);
+                return 1;
+            }
+            e.Save(args[1]);
+            Console.WriteLine($"Wrote {args[1]}: {ReviewBoxes.Summary(e.Root, ReviewBoxes.KindPin)}; {ReviewBoxes.Summary(e.Root, ReviewBoxes.KindCode)}");
             return 0;
         }
 

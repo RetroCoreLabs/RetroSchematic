@@ -122,6 +122,24 @@ first, so a short session goes where the finder is weakest.
   box and add them, or the missed ones are taught as nothing.
 - Only the boxes of the stored page pictures are in the review (the NORD-10 pages).
 
+## Pin numbers and position codes
+
+Two AI readers read them, and rules join the answers (`tools/recognition/README.md`). The result is
+put on a page with `import_read_texts` (or `retroschematic read-texts`). Then, in the window: tick
+**Check chip boxes** and pick **to settle** in the kind box. The list holds only the boxes that wait
+for you, and the line under it says why each is asked about.
+
+- The **Text** field holds the best reading. Right: press **Enter** in it (or Accept). Wrong: type
+  the right text, then Enter. A pin number is 1-99, a code is like 5E or 4-5CD; anything else is
+  refused.
+- **Reject** when there is no pin number or code there (a parts-list number, a symbol).
+- A pin number or code with no box: **Add pin number** (P) or **Add code** (K), drag a box round it,
+  type its text, Enter.
+- Kind **pin** or **code** lists every one, also those the readers settled. Those are not checked
+  by a person; correct one the same way if you see an error.
+
+Nothing is trained from these texts yet.
+
 ## Prompt 2: when the card is done
 
 Paste this to the LLM:

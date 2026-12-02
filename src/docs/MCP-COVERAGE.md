@@ -121,7 +121,8 @@ same pins, and `ReadFrom` still says which file they come from.
 | Original page panel: Draw box, move or size a box, the box bar (kind, part, gate, pin, signal) | `set_symbol_box` |
 | Original page panel: wire assist (connect a wire end to a pin) | `connect_pin_on_page` |
 | Original page panel: keep the page picked by hand | not a tool: screen only |
-| Chip-box review panel: the list of boxes (filter by state and by kind, chip or gate), Accept, Reject, Fix (drag the box), Not checked, comment, Add chip and Add gate (draw a box the finder missed) | `list_review_boxes`, `set_review_box`, `add_review_box` |
+| Chip-box review panel: the list of boxes (filter by state and by kind, chip or gate), Accept, Reject, Fix (drag the box), Not checked, comment, Add chip, Add gate, Add pin number and Add code (draw a box the finder missed) | `list_review_boxes`, `set_review_box`, `add_review_box` |
+| Chip-box review panel: pin numbers and position codes (kind "to settle", pin, code; the Text field) | `import_read_texts` (also `retroschematic read-texts`), `list_review_boxes`, `set_review_box` (text) |
 | Chip-box review panel: Least certain first | not a tool: screen order only (`list_review_boxes` gives every score) |
 | Chip-box review: pre-mark the chip and gate boxes of each kind a page has none of (also `retroschematic premark-boxes`) | `premark_review_boxes` |
 

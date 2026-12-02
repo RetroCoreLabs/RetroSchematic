@@ -42,7 +42,7 @@ namespace RetroSchematic.Mcp
         [McpServerTool(Name = "list_review_boxes"), Description("List the boxes the chip finder marked on the open card's original pages: kind chip (a whole chip) or gate (one gate symbol, with the gate it is: nand, not ...), with what a person said about each: not-checked, accepted, rejected or fixed, and a comment. Each line: the box number (for set_review_box), source page, box in page pixels, kind, the code and chip type the finder read, its score, state and comment; a fixed box also gives the finder's own box. Read-only.")]
         public string ListReviewBoxes([Description("Only this source page (its number in list_sources); 0 = all")] int source = 0,
             [Description("Only this state: not-checked, accepted, rejected or fixed; empty = all")] string? state = null,
-            [Description("Only this kind: chip or gate; empty = all")] string? kind = null)
+            [Description("Only this kind: chip, gate, pin or code; empty = chip and gate")] string? kind = null)
         {
             SheetEditor e = Open();
             ReviewState want = ReviewState.NotChecked;
@@ -50,8 +50,8 @@ namespace RetroSchematic.Mcp
             if (byState && !ReviewBoxes.TryParse(state, out want))
                 throw new McpException("state is not-checked, accepted, rejected, fixed, added or empty.");
             string? k = string.IsNullOrWhiteSpace(kind) ? null : kind.Trim().ToLowerInvariant();
-            if (k != null && k != ReviewBoxes.KindChip && k != ReviewBoxes.KindGate)
-                throw new McpException("kind is chip, gate or empty.");
+            if (k != null && k != ReviewBoxes.KindChip && k != ReviewBoxes.KindGate && !ReviewBoxes.IsText(k))
+                throw new McpException("kind is chip, gate, pin, code or empty.");
             return ReviewText(e.Root, source, byState, want, k);
         }
 
@@ -79,6 +79,9 @@ namespace RetroSchematic.Mcp
         /// <param name="height">
         /// For a fix: the new height.
         /// </param>
+        /// <param name="text">
+        /// For a pin or code box: the text read.
+        /// </param>
         /// <returns>
         /// What was done.
         /// </returns>
@@ -89,7 +92,8 @@ namespace RetroSchematic.Mcp
             [Description("fixed only: left edge, page pixels")] double x = 0,
             [Description("fixed only: top edge, page pixels")] double y = 0,
             [Description("fixed only: width, page pixels")] double width = 0,
-            [Description("fixed only: height, page pixels")] double height = 0)
+            [Description("fixed only: height, page pixels")] double height = 0,
+            [Description("pin or code box: the text read (13, 5E); empty = keep")] string? text = null)
         {
             // the window owns a card it has open: the verdict goes into the window's memory, so
             // the two never hold different verdicts for the same file
@@ -98,7 +102,7 @@ namespace RetroSchematic.Mcp
             {
                 if (!ReviewBoxes.TryParse(state, out ReviewState ws))
                     throw new McpException("state is accepted, rejected, fixed or not-checked.");
-                string arg = string.Create(CultureInfo.InvariantCulture, $"box={index}\nstate={ReviewBoxes.Word(ws)}\ncomment={(comment ?? "").Replace('\n', ' ')}\nx={x}\ny={y}\nwidth={width}\nheight={height}");
+                string arg = string.Create(CultureInfo.InvariantCulture, $"box={index}\nstate={ReviewBoxes.Word(ws)}\ncomment={(comment ?? "").Replace('\n', ' ')}\ntext={(text ?? "").Replace('\n', ' ')}\nx={x}\ny={y}\nwidth={width}\nheight={height}");
                 return "The " + win + " has this card open, so the verdict was made there: " + AskOk(win, WindowTopics.ReviewSet, arg).GetAwaiter().GetResult();
             }
             return Run(e =>
@@ -107,7 +111,7 @@ namespace RetroSchematic.Mcp
                     throw new McpException("state is accepted, rejected, fixed or not-checked.");
                 ReviewRect? box = st == ReviewState.Fixed ? new ReviewRect { X = x, Y = y, Width = width, Height = height } : null;
                 string? c = string.IsNullOrEmpty(comment) ? null : comment.Trim() == "-" ? "" : comment;
-                return e.SetReviewBox(index, st, c, box) + " " + ReviewBoxes.Summary(e.Root) + ".";
+                return e.SetReviewBox(index, st, c, box, string.IsNullOrWhiteSpace(text) ? null : text) + " " + ReviewBoxes.Summary(e.Root) + ".";
             });
         }
 
@@ -118,7 +122,7 @@ namespace RetroSchematic.Mcp
         /// The source page.
         /// </param>
         /// <param name="kind">
-        /// chip or gate.
+        /// chip, gate, pin or code.
         /// </param>
         /// <param name="x">
         /// The left edge.
@@ -138,9 +142,9 @@ namespace RetroSchematic.Mcp
         /// <returns>
         /// What was done.
         /// </returns>
-        [McpServerTool(Name = "add_review_box"), Description("Add a review box where the chip finder missed a chip or a gate symbol (state added): the page, chip or gate, and the box in page pixels, edge to edge. For a gate, write the symbol in the comment as 'kind: nor'. It is training data like an accepted box. set_review_box with not-checked takes it away again, and later added boxes then move one number down. Allowed read-only: it changes no part, pin or signal. One undo step; written on the next save_sheet. When the running window has the same card open, it is added in the window.")]
+        [McpServerTool(Name = "add_review_box"), Description("Add a review box where the chip finder missed a chip, a gate symbol, a pin number or a position code (state added): the page, the kind, and the box in page pixels, edge to edge. For a gate, write the symbol in the comment as 'kind: nor'. It is training data like an accepted box. set_review_box with not-checked takes it away again, and later added boxes then move one number down. Allowed read-only: it changes no part, pin or signal. One undo step; written on the next save_sheet. When the running window has the same card open, it is added in the window.")]
         public string AddReviewBox([Description("The source page, its number in list_sources")] int source,
-            [Description("chip or gate")] string kind,
+            [Description("chip, gate, pin or code; give a pin or code its text with set_review_box (accepted, text)")] string kind,
             [Description("Left edge, page pixels")] double x,
             [Description("Top edge, page pixels")] double y,
             [Description("Width")] double width,
@@ -158,6 +162,40 @@ namespace RetroSchematic.Mcp
             {
                 int index = e.AddDrawnReviewBox(source, k, comment, new ReviewRect { X = x, Y = y, Width = width, Height = height });
                 return string.Create(CultureInfo.InvariantCulture, $"Review box {index} is added. ") + ReviewBoxes.Summary(e.Root) + ".";
+            });
+        }
+
+        /// <summary>
+        /// Adds the pin numbers and position codes two readers read on a page.
+        /// </summary>
+        /// <param name="source">
+        /// The source page.
+        /// </param>
+        /// <param name="path">
+        /// The file tools/recognition/scripts/textreview.py wrote.
+        /// </param>
+        /// <returns>
+        /// What was done.
+        /// </returns>
+        [McpServerTool(Name = "import_read_texts"), Description("Add the pin numbers and position codes of one page as review boxes (kind pin and code), from the file textreview.py wrote out of two readers' answers. A box the readers settled is stored as not checked with its text; one they did not settle is stored with why a person is asked. Texts that are no pin number or code, and second boxes round the same text, are left out. Refused when the page already has pin or code boxes. Run it with the card closed in the window, then save_sheet.")]
+        public string ImportReadTexts([Description("The source page, its number in list_sources")] int source,
+            [Description("The file textreview.py wrote, full path")] string path)
+        {
+            if (_path != null && Window != null && WindowWithFile(_path).GetAwaiter().GetResult() != null)
+                throw new McpException("The window has this card open; close it there first.");
+            List<ReviewBox> boxes;
+            try
+            {
+                boxes = ReadTexts.Load(path, source, DateTimeOffset.Now);
+            }
+            catch (Exception ex) when (ex is System.IO.IOException or UnauthorizedAccessException or System.Text.Json.JsonException or ArgumentException)
+            {
+                throw new McpException(ex.Message);
+            }
+            return Run(e =>
+            {
+                e.AddReviewBoxes(source, boxes);
+                return ReviewBoxes.Summary(e.Root, ReviewBoxes.KindPin) + "; " + ReviewBoxes.Summary(e.Root, ReviewBoxes.KindCode) + ".";
             });
         }
 
@@ -229,12 +267,16 @@ namespace RetroSchematic.Mcp
             for (int i = 0; n.ReviewBoxes != null && i < n.ReviewBoxes.Count; i++)
             {
                 ReviewBox b = n.ReviewBoxes[i];
-                if ((source > 0 && b.Source != source) || (byState && b.State != state) || (kind != null && b.Kind != kind))
+                if ((source > 0 && b.Source != source) || (byState && b.State != state) || (kind != null ? b.Kind != kind : ReviewBoxes.IsText(b.Kind)))
                     continue;
                 sb.Append(string.Create(CultureInfo.InvariantCulture,
                     $"{i + 1}: source {b.Source}, box {b.X:0},{b.Y:0} {b.Width:0}x{b.Height:0}, {b.Kind}{(b.Gate != null ? " " + b.Gate : "")} {b.Code ?? "(no code read)"} {b.Type ?? "(no type)"}, score {b.Score:0.000}, {ReviewBoxes.Word(b.State)}"));
                 if (b.Found != null)
                     sb.Append(string.Create(CultureInfo.InvariantCulture, $", finder's box {b.Found.X:0},{b.Found.Y:0} {b.Found.Width:0}x{b.Found.Height:0}"));
+                if (b.Text != null)
+                    sb.Append(", text: ").Append(b.Text);
+                if (b.Ask != null)
+                    sb.Append(", asked: ").Append(b.Ask);
                 if (b.Comment != null)
                     sb.Append(", comment: ").Append(b.Comment);
                 sb.Append('\n');

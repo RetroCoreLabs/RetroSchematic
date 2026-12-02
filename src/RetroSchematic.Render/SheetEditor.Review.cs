@@ -33,17 +33,22 @@ namespace RetroSchematic.Render
         /// <param name="box">
         /// For a fix: the box as it should be; else null.
         /// </param>
+        /// <param name="text">
+        /// For a pin or code box: the text read, or null to keep the one there.
+        /// </param>
         /// <returns>
         /// What was done, in words.
         /// </returns>
         /// <exception cref="SheetEditException">
         /// The box does not exist, or a fix has no box.
         /// </exception>
-        public string SetReviewBox(int index, ReviewState state, string? comment, ReviewRect? box)
+        public string SetReviewBox(int index, ReviewState state, string? comment, ReviewRect? box, string? text = null)
         {
             Netlist test = NetlistReader.Clone(Root);
             try
             {
+                if (text != null)
+                    ReviewBoxes.SetText(test, index, text);
                 ReviewBoxes.Set(test, index, state, comment, box);
                 ReviewBoxes.Check(test);
             }

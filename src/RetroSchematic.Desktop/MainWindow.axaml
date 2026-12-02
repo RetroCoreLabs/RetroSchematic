@@ -352,6 +352,11 @@
                       ToolTip.Tip="Lists the boxes by the finder's score, lowest first, and goes on in that order"/>
             <StackPanel DockPanel.Dock="Bottom" Spacing="4" Margin="0,4,0,0">
               <TextBlock x:Name="ReviewPicked" Classes="fluent-text" TextWrapping="Wrap"/>
+              <StackPanel x:Name="ReviewTextRow" Orientation="Horizontal" Spacing="6" IsVisible="False">
+                <TextBlock Classes="fluent-text" Text="Text" VerticalAlignment="Center"/>
+                <TextBox x:Name="ReviewText" MinWidth="80" KeyDown="OnReviewTextKey"
+                         ToolTip.Tip="The pin number or position code in the box. Enter accepts it; Reject says there is no such text"/>
+              </StackPanel>
               <TextBlock Classes="fluent-text" Text="Comment (what is wrong)"/>
               <TextBox x:Name="ReviewComment" AcceptsReturn="True" TextWrapping="Wrap" MinHeight="48"/>
               <WrapPanel>
@@ -367,6 +372,10 @@
                         ToolTip.Tip="The finder missed a chip (key C): then drag a box round it on the page"/>
                 <Button x:Name="ReviewAddGate" Classes="fluent-button" Content="Add gate" Click="OnReviewAddGate" Margin="0,0,4,4"
                         ToolTip.Tip="The finder missed a gate (key G): then drag a box round it on the page"/>
+                <Button x:Name="ReviewAddPin" Classes="fluent-button" Content="Add pin number" Click="OnReviewAddPin" Margin="0,0,4,4"
+                        ToolTip.Tip="A pin number has no box (key P): drag a box round it, then type it and press Enter"/>
+                <Button x:Name="ReviewAddCode" Classes="fluent-button" Content="Add code" Click="OnReviewAddCode" Margin="0,0,4,4"
+                        ToolTip.Tip="A position code has no box (key K): drag a box round it, then type it and press Enter"/>
               </WrapPanel>
             </StackPanel>
             <ListBox x:Name="ReviewList" SelectionChanged="OnReviewPicked"/>

@@ -7,6 +7,7 @@
 using System;
 using System.Collections.Generic;
 using System.Globalization;
+using System.Text.RegularExpressions;
 
 namespace RetroSchematic.Model
 {
@@ -150,6 +151,17 @@ namespace RetroSchematic.Model
         /// The finder's own box, kept when the box was fixed by hand; null otherwise.
         /// </summary>
         public ReviewRect? Found { get; set; }
+
+        /// <summary>
+        /// Gets or sets, for a <c>pin</c> or <c>code</c> box, the text in it (<c>13</c>, <c>5E</c>).
+        /// </summary>
+        public string? Text { get; set; }
+
+        /// <summary>
+        /// Gets or sets, for a <c>pin</c> or <c>code</c> box, why a person must look at it; null when
+        /// both readers gave the same text and no rule speaks against it (which is not a person's check).
+        /// </summary>
+        public string? Ask { get; set; }
     }
 
     /// <summary>
@@ -161,6 +173,16 @@ namespace RetroSchematic.Model
         /// The kind of a box round a whole chip.
         /// </summary>
         public const string KindChip = "chip";
+
+        /// <summary>
+        /// The kind of a box round a pin number.
+        /// </summary>
+        public const string KindPin = "pin";
+
+        /// <summary>
+        /// The kind of a box round a board position code.
+        /// </summary>
+        public const string KindCode = "code";
 
         /// <summary>
         /// The kind of a box round one gate symbol.
@@ -224,6 +246,71 @@ namespace RetroSchematic.Model
         }
 
         /// <summary>
+        /// True for the kinds whose box holds a text: pin number and position code.
+        /// </summary>
+        /// <param name="kind">
+        /// The kind.
+        /// </param>
+        /// <returns>
+        /// True for <c>pin</c> and <c>code</c>.
+        /// </returns>
+        public static bool IsText(string kind) => kind == KindPin || kind == KindCode;
+
+        /// <summary>
+        /// True when a person still has to look at a box: not checked, and for a pin number or a
+        /// position code only when the readers did not settle it.
+        /// </summary>
+        /// <param name="b">
+        /// The box.
+        /// </param>
+        /// <returns>
+        /// True when it waits for a person.
+        /// </returns>
+        public static bool Waits(ReviewBox b) => b.State == ReviewState.NotChecked && (!IsText(b.Kind) || b.Ask != null);
+
+        /// <summary>
+        /// True when a text can stand in a box of a kind: a pin number 1-99, a position code such as
+        /// 5E or 4-5CD.
+        /// </summary>
+        /// <param name="kind">
+        /// <c>pin</c> or <c>code</c>.
+        /// </param>
+        /// <param name="text">
+        /// The text.
+        /// </param>
+        /// <returns>
+        /// True when it can.
+        /// </returns>
+        public static bool IsTextOf(string kind, string? text)
+            => text != null && Regex.IsMatch(text, kind == KindPin ? "^[1-9][0-9]?$" : "^[1-9][0-9]?(-[1-9][0-9]?)?[A-HJ]{1,2}$");
+
+        /// <summary>
+        /// Stores the text a person read in a pin or code box; done with the verdict.
+        /// </summary>
+        /// <param name="n">
+        /// The card.
+        /// </param>
+        /// <param name="index">
+        /// The box, 1 = first.
+        /// </param>
+        /// <param name="text">
+        /// The text.
+        /// </param>
+        /// <exception cref="ArgumentException">
+        /// The box is no pin or code box, or the text can not stand in it.
+        /// </exception>
+        public static void SetText(Netlist n, int index, string text)
+        {
+            int count = n.ReviewBoxes?.Count ?? 0;
+            if (index < 1 || index > count || !IsText(n.ReviewBoxes![index - 1].Kind))
+                throw new ArgumentException("Only a pin or code box has a text.", nameof(index));
+            string t = text.Trim().ToUpperInvariant();
+            if (!IsTextOf(n.ReviewBoxes[index - 1].Kind, t))
+                throw new ArgumentException("'" + text + "' is not a " + (n.ReviewBoxes[index - 1].Kind == KindPin ? "pin number (1-99)." : "position code (such as 5E or 4-5CD)."), nameof(text));
+            n.ReviewBoxes[index - 1].Text = t;
+        }
+
+        /// <summary>
         /// Checks the review boxes of a card: each names a source page the card has, has a width
         /// and height above 0, a kind, a score from 0 to 1, and keeps the finder's own box
         /// exactly when it was fixed.
@@ -247,8 +334,12 @@ namespace RetroSchematic.Model
                     throw new NetlistException($"{where}: source {b.Source} does not exist; the card has {sources} source page(s).");
                 if (!(b.Width > 0) || !(b.Height > 0))
                     throw new NetlistException(where + " needs a width and a height above 0.");
-                if (b.Kind != KindChip && b.Kind != KindGate)
-                    throw new NetlistException(where + ": the kind is chip or gate, not '" + b.Kind + "'.");
+                if (b.Kind != KindChip && b.Kind != KindGate && !IsText(b.Kind))
+                    throw new NetlistException(where + ": the kind is chip, gate, pin or code, not '" + b.Kind + "'.");
+                if (!IsText(b.Kind) && (b.Text != null || b.Ask != null))
+                    throw new NetlistException(where + " has a text but is not a pin or code box.");
+                if (IsText(b.Kind) && b.State == ReviewState.Accepted && !IsTextOf(b.Kind, b.Text))
+                    throw new NetlistException(where + " is accepted but its text is not a " + b.Kind + ".");
                 if (b.Gate != null && b.Kind != KindGate)
                     throw new NetlistException(where + " names a gate symbol but is not a gate box.");
                 if (b.Score < 0 || b.Score > 1)
@@ -340,7 +431,8 @@ namespace RetroSchematic.Model
             List<ReviewBox> list = n.ReviewBoxes ?? new List<ReviewBox>();
             for (int i = 0; i < list.Count; i++)
             {
-                if (kind != null && list[i].Kind != kind)
+                // pin numbers and codes are counted on their own (kind given)
+                if (kind != null ? list[i].Kind != kind : IsText(list[i].Kind))
                     continue;
                 count++;
                 if (list[i].Kind == KindGate)
@@ -383,7 +475,7 @@ namespace RetroSchematic.Model
         /// The source page, 1 = first.
         /// </param>
         /// <param name="kind">
-        /// <c>chip</c> or <c>gate</c>.
+        /// <c>chip</c>, <c>gate</c>, <c>pin</c> or <c>code</c>.
         /// </param>
         /// <param name="comment">
         /// A comment, or null; for a gate <c>kind: nor</c> names the gate symbol.
@@ -411,6 +503,8 @@ namespace RetroSchematic.Model
                 Height = box.Height,
                 Kind = kind,
                 State = ReviewState.Added,
+                // a drawn pin or code box is shown among those to settle until its text is typed, and after
+                Ask = IsText(kind) ? "drawn by hand" : null,
                 Comment = string.IsNullOrWhiteSpace(comment) ? null : comment.Trim(),
             });
             return n.ReviewBoxes.Count;

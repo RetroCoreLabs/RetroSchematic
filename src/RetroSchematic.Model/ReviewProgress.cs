@@ -138,6 +138,9 @@ namespace RetroSchematic.Model
             for (int i = 0; i < n; i++)
             {
                 JsonElement b = boxes[i];
+                // pin numbers and codes are not part of the chip and gate review
+                if (b.TryGetProperty("kind", out JsonElement kt) && ReviewBoxes.IsText(kt.GetString() ?? ""))
+                    continue;
                 ReviewBoxes.TryParse(b.TryGetProperty("state", out JsonElement s) ? s.GetString() : null, out ReviewState st);
                 bool gate = b.TryGetProperty("kind", out JsonElement k) && k.GetString() == ReviewBoxes.KindGate;
                 (gate ? c.Gate : c.Chip)[(int)st]++;
