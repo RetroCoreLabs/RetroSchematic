@@ -149,25 +149,25 @@ gives none - the path-delay function then uses 0 ns for that minimum and says so
 
 ### Timing limits the simulator checks
 
-LogicSim (delay mode only) checks a 	imingLimits entry when all of these hold
-(ChipTimingLimits in RetroSchematic.Model); every other entry is listed in the run's
-	imingLimitsNotChecked with the reason, never guessed:
+`LogicSim` (delay mode only) checks a `timingLimits` entry when all of these hold
+(`ChipTimingLimits` in RetroSchematic.Model); every other entry is listed in the run's
+`timingLimitsNotChecked` with the reason, never guessed:
 
-- what is exactly setup, hold, pulse width high or pulse width low, and minNs is a number;
-- pin is a pin name as the file writes it (/NAME for a barred pin), or a name that becomes one
-  with a section number in front (CK covers 1CK and 2CK; /Q covers /1Q); a setup entry may
-  end in  (high-level data) or  (low-level data), and is then checked only when the data pin is
+- `what` is exactly `setup`, `hold`, `pulse width high` or `pulse width low`, and `minNs` is a number;
+- `pin` is a pin name as the file writes it (`/NAME` for a barred pin), or a name that becomes one
+  with a section number in front (`CK` covers `1CK` and `2CK`; `/Q` covers `/1Q`); a setup entry may
+  end in ` (high-level data)` or ` (low-level data)`, and is then checked only when the data pin is
   at that level at the edge (the TI sheets' two setup figures);
-- for setup and hold, ef is a pin name followed by  rising or  falling (CK rising); with a
-  section number the reference pin of the same section is used. A pulse width has no ef.
+- for setup and hold, `ref` is a pin name followed by ` rising` or ` falling` (`CK rising`); with a
+  section number the reference pin of the same section is used. A pulse width has no `ref`.
 
 What is measured: only a change from one known level to the other counts (a change to or from X
 or Z leaves the time not known, and no fault is reported from it). Setup: the time from the data
 pin's last change to the reference edge (0 when both change at one moment). Hold: the time from
 the edge to the data pin's next change. Pulse width: the time the pin stayed at the level. Each
 broken limit is a timing fault (time, chip, pin, limit, measured), shown in the run result, the
-script JSON (	imingFaults), the MCP tools and the window; the script step
-xpect no timing faults fails when there is one. LogicSimTimingLimitTests checks it.
+script JSON (`timingFaults`), the MCP tools and the window; the script step
+`expect no timing faults` fails when there is one. `LogicSimTimingLimitTests` checks it.
 
 ### Naming the pins of a timing entry
 

@@ -999,7 +999,7 @@ III-2-10 (Fig. III.2.4, III.2.5) gives the ND-100 one. Both are read into the ca
 (docs/BUS-SIGNALS.md, "cycles").
 
 **Built (2026-11-29).**
-- The script step wait SIGNAL active|inactive max T: runs simulated time until the bus signal
+- The script step `await SIGNAL active|inactive max T`: runs simulated time until the bus signal
   is at that level, or fails the step at T with what the line is doing. Logic-only mode checks
   the settled level at once.
 - cycles for iox write and iox read in nd-bus-nord10.json and nd-bus-nd100.json, each step

@@ -106,7 +106,7 @@ unterminated lines (PA0-PA3, INCONTR/OUTCONTR, INIDENT/OUTIDENT, INGRANT/OUTGRAN
 `idle` and stay Z.
 
 Both files hold iox write and iox read (2026-11-29). The handshake is the script step
-wait SIGNAL active max T, which fails at the bus timeout when no card answers.
+`await SIGNAL active max T`, which fails at the bus timeout when no card answers.
 
 - **NORD-10** (source IO04, ND-06.004.01 NORD-10 Input/Output System, April 1974, printed pages
   6-1 to 6-3, Fig. 3 input and Fig. 4 output; second source IO12, ND-06.012.01 NORD-10/S
