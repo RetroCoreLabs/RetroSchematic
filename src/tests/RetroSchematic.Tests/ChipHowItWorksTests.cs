@@ -98,6 +98,30 @@ namespace RetroSchematic.Tests
             });
         }
 
+        [TestCase("0")]
+        [TestCase("1")]
+        [TestCase("2")]
+        [TestCase("3")]
+        [TestCase("4")]
+        [TestCase("5")]
+        [TestCase("6")]
+        [TestCase("7")]
+        [TestCase("8")]
+        [TestCase("9")]
+        public void The7442Table_IsTheDatasheetsFunctionTable(string output)
+        {
+            // 7-15 (PDF page 14), TI 1976: '42A BCD input D C B A, rows 0-9 and six invalid rows; output n is L only
+            // on row n, every output H on the invalid rows
+            int n = int.Parse(output, System.Globalization.CultureInfo.InvariantCulture);
+            string[] rows = new string[16];
+            for (int r = 0; r < 16; r++)
+            {
+                string d = (r & 8) != 0 ? "H" : "L", c = (r & 4) != 0 ? "H" : "L", b = (r & 2) != 0 ? "H" : "L", a = (r & 1) != 0 ? "H" : "L";
+                rows[r] = d + " " + c + " " + b + " " + a + " : " + (r == n ? "L" : "H");
+            }
+            Covers("7442", output, new[] { "D", "C", "B", "A" }, rows);
+        }
+
         [TestCase("74157")]
         [TestCase("74S157")]
         public void The157Table_IsTheDatasheetsFunctionTable(string id)
@@ -287,6 +311,41 @@ namespace RetroSchematic.Tests
                 got.Add(string.Join(" ", cells) + " : " + t.Rows[r].Output);
             }
             Assert.That(got, Is.EquivalentTo(datasheet), id + " generated:\n" + string.Join("\n", got));
+        }
+
+        // every datasheet row (all inputs H or L) is covered by exactly the generated rows that give its output
+        private static void Covers(string id, string output, string[] columns, string[] datasheet)
+        {
+            ChipInfo c = Chip(id);
+            BehaviourOutput? o = null;
+            for (int i = 0; i < c.Behaviour!.Outputs.Count; i++)
+            {
+                if (c.Behaviour.Outputs[i].Pin == output)
+                    o = c.Behaviour.Outputs[i];
+            }
+            TruthTable t = ChipTruthTables.Of(c, o!);
+            Assert.That(t.Refused, Is.Empty);
+            Assert.That(t.Columns, Is.EquivalentTo(columns));
+            for (int d = 0; d < datasheet.Length; d++)
+            {
+                string[] parts = datasheet[d].Split(" : ");
+                string[] cells = parts[0].Split(' ');
+                int matched = 0;
+                for (int r = 0; r < t.Rows.Count; r++)
+                {
+                    bool fits = true;
+                    for (int k = 0; k < columns.Length && fits; k++)
+                    {
+                        string g = t.Rows[r].Inputs[t.Columns.IndexOf(columns[k])];
+                        fits = g == "X" || g == cells[k];
+                    }
+                    if (!fits)
+                        continue;
+                    matched++;
+                    Assert.That(t.Rows[r].Output, Is.EqualTo(parts[1]), id + " " + output + ": datasheet row " + datasheet[d]);
+                }
+                Assert.That(matched, Is.GreaterThan(0), id + " " + output + ": no generated row covers " + datasheet[d]);
+            }
         }
 
         private static ChipStepper Start(ChipInfo c, bool high)
