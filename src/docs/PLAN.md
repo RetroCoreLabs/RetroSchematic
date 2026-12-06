@@ -122,7 +122,9 @@ command-line tool and an MCP tool can do the same.
 
 - KiCad: footprints (left empty: the chip files give DIP-n but not the row spacing) and wires
   instead of labels in the schematic.
-- Logisim: the inside of each empty subcircuit from the chip file's formulas (docs/BUGS.md B28).
+- Logisim (docs/BUGS.md B31): subcircuits with stored bits are not yet checked against a run of clock
+  edges; one-shots, memories, analog conditions, parts that read their own output and parts with no
+  behaviour stay empty.
 - EDIF if a tool needs it.
 
 ## 5. Verilog export
