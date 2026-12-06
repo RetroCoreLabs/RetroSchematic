@@ -80,11 +80,12 @@ namespace RetroSchematic.Tests
             Same("7486", "1Y", new[] { "1A", "1B" }, new[] { "L L : L", "L H : H", "H L : H", "H H : L" });
         }
 
-        [Test]
-        public void The74153Table_IsTheDatasheetsFunctionTable()
+        [TestCase("74153")]
+        [TestCase("74LS153")]
+        public void The74153Table_IsTheDatasheetsFunctionTable(string id)
         {
-            // 7-165 (PDF page 164): B A C0 C1 C2 C3 G -> Y
-            Same("74153", "1Y", new[] { "B", "A", "1C0", "1C1", "1C2", "1C3", "1G" }, new[]
+            // 7-165 (PDF page 164): B A C0 C1 C2 C3 G -> Y ('153, 'L153, 'LS153, 'S153 share the page)
+            Same(id, "1Y", new[] { "B", "A", "1C0", "1C1", "1C2", "1C3", "1G" }, new[]
             {
                 "X X X X X X H : L",
                 "L L L X X X L : L",
