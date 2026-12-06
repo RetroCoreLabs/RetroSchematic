@@ -69,10 +69,6 @@ tools. Left:
   rising) end together; which wins is not on the drawing (`docs/2A50-interrupts.md`).
 - Front connector pins (circled 81-95 with V.24 names) are written `F.` as `inferred`; the
   supply pins circled 62/63 and 66/67 are taken as backplane pins, also `inferred`.
-- Resistors, capacitors, switches and straps are described in net notes so far; the format
-  has passive parts now (docs/FORMAT.md, "Passive parts") and a reading agent adds them. Nine
-  nets end at a switch or an RC part and so have one pin until then. (Switches 15E and 1E are
-  in the sheet's `switches` section.)
 - The lever positions of 15E and 1E on the component-side photo cannot be read (rocker
   switches, the pressed side is not clear); they are `open`. Which block is 15E and which 1E
   on the photo is inferred from the chips beside them. The meaning of "on" is inferred for
