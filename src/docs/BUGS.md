@@ -872,8 +872,12 @@ starts at 0, the simulator's at X.
 
 **Not checked:** subcircuits with stored bits load and run in Logisim but are not checked
 against a sequence of clock edges: `-tty table` starts every row from a fresh state, so an edge
-never shows. A check needs Logisim's test-vector run (`-w`) with sequential rows, or a clock
-part and `-tty` halt; not started.
+never shows. Logisim 3.8.0's test-vector run (`-w`) does not help either, measured 2026-12-06 on
+the 74174 subcircuit of 2A50: rows CLEAR 1 with CLOCK 0 then 1 and 1D 1 still gave 1Q 0, so each
+row starts from a fresh state too (its reader has no column for a row order, and it cannot read
+pin names with spaces such as `CLEAR (1)`: "Error loading test vector: null"). What is left: a
+wrapper circuit with a Logisim clock driving the inputs from a ROM, run with `-tty` until a halt
+pin; not started.
 
 ## B29 - KiCad export: references with a block path fail KiCad's annotation check (fixed 2026-11-29)
 
