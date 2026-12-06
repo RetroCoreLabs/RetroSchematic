@@ -45,6 +45,43 @@ namespace RetroSchematic.Desktop.Tests
             w.Close();
         }
 
+        /// <summary>
+        /// The page tabs are the window's own: the user cannot close them (no close button, middle click and Ctrl+W
+        /// leave them), while the Settings tab closes as any tab does.
+        /// </summary>
+        [AvaloniaTest]
+        public void PageTabs_TheUserCannotCloseThem_ButSettingsCloses()
+        {
+            MainWindow w = new();
+            w.Show();
+            w.OpenSheet(Sheet3207);
+            int pages = w.PageTabStrip.Keys.Count;
+            Assert.That(w.PageTabStrip.CloseByUser("card"), Is.False);
+            Assert.That(w.PageTabStrip.CloseByUser("page:0"), Is.False);
+            Assert.That(w.PageTabStrip.Keys.Count, Is.EqualTo(pages));
+            w.OpenSettings();
+            Assert.That(w.PageTabStrip.Keys.Count, Is.EqualTo(pages + 1));
+            // RetroFrame's Appearance section has the editor of the app's own colours, for the drawing colours
+            Avalonia.Threading.Dispatcher.UIThread.RunJobs();
+            Control? editor = null;
+            System.Collections.Generic.IEnumerable<Avalonia.LogicalTree.ILogical> all = Avalonia.LogicalTree.LogicalExtensions.GetLogicalDescendants(w);
+            // an IEnumerable has no index: foreach is the only way through it
+            foreach (Avalonia.LogicalTree.ILogical l in all)
+            {
+                if (l is Control c && c.Name == "AppColoursEditor")
+                    editor = c;
+            }
+            Assert.That(editor, Is.Not.Null, "the colour editor is in Settings");
+            RetroFrame.Avalonia.Themes.ThemeManager themes = RetroFrame.Avalonia.Themes.ThemeManager.Instance;
+            Assert.That(themes.AppColourApps, Does.Contain("RetroSchematic"), "the drawing colours are registered");
+            // it shows once there is a themes folder for the user's set: the app makes one at start, the tests
+            // keep away from the user's folders
+            Assert.That(editor!.IsVisible, Is.EqualTo(themes.ThemesFolder != null));
+            Assert.That(w.PageTabStrip.CloseByUser(w.PageTabStrip.Keys[w.PageTabStrip.Keys.Count - 1]), Is.True, "Settings closes");
+            Assert.That(w.PageTabStrip.Keys.Count, Is.EqualTo(pages));
+            w.Close();
+        }
+
         [AvaloniaTest]
         public void Card3207_OriginalView_TheArrowsStepThePages()
         {

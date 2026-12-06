@@ -222,7 +222,7 @@ namespace RetroSchematic.Desktop
                 {
                     keep.Add("drawing");
                     PageTabs.CloseAllExcept(keep);
-                    PageTabs.Open("drawing", "Drawing", DrawingPage);
+                    PageTabs.Open("drawing", "Drawing", DrawingPage, userCanClose: false);
                     _tabTitles.Add("Drawing");
                     shown = "drawing";
                 }
@@ -232,14 +232,14 @@ namespace RetroSchematic.Desktop
                     for (int i = 0; i < set.Pages.Count; i++)
                         keep.Add("page:" + i.ToString(CultureInfo.InvariantCulture));
                     PageTabs.CloseAllExcept(keep);
-                    PageTabs.Open("card", "Card", DrawingPage);
+                    PageTabs.Open("card", "Card", DrawingPage, userCanClose: false);
                     _tabTitles.Add("Card");
                     for (int i = 0; i < set.Pages.Count; i++)
                     {
                         DrawnPage page = set.Pages[i];
                         string title = page.Title.Length > 28 ? page.Title.Substring(0, 27) + "..." : page.Title;
                         string key = "page:" + i.ToString(CultureInfo.InvariantCulture);
-                        PageTabs.Open(key, page.Id + "  " + title, DrawingPage);
+                        PageTabs.Open(key, page.Id + "  " + title, DrawingPage, userCanClose: false);
                         PageTabs.SetTitle(key, page.Id + "  " + title);
                         _tabTitles.Add(page.Id + "  " + title);
                         PageTabs.SetDetail(key, page.Title);

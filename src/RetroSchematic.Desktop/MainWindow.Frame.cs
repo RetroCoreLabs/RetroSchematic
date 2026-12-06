@@ -195,8 +195,8 @@ namespace RetroSchematic.Desktop
 
             // the drawing page is the content of every drawing tab; the tab only says which page it shows
             Take(DrawingPage);
-            // a drawing tab closes only when the window rebuilds the tabs; Settings closes like any tab
-            PageTabs.MayClose = key => _fillingTabs || key == SettingsKey;
+            // the drawing tabs are opened with userCanClose false: no close button, middle click and Ctrl+W leave
+            // them, and only FillPageTabs removes them; Settings closes like any tab
             PageTabs.Closed += key =>
             {
                 if (key == SettingsKey)
@@ -206,7 +206,7 @@ namespace RetroSchematic.Desktop
                 }
             };
             PageTabs.Selected += OnPageTabPicked;
-            PageTabs.Open("drawing", "Drawing", DrawingPage, pinned: false);
+            PageTabs.Open("drawing", "Drawing", DrawingPage, userCanClose: false);
 
             // the bar over the drawing shows while one of the bars inside it has something to show
             Control[] bars = { CardBar, PagePickerBar, PhotoPickerBar, ReadBar };

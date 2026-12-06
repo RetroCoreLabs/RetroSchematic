@@ -89,15 +89,12 @@ Each gap says where it belongs: in **RetroFrame** (a part or a theme role is mis
 10. **ui.\* commands** (RetroSchematic). Every menu item and button becomes a named command that the
     MCP server can call too.
 
-11. **Page tabs that the app rebuilds but the user cannot close** (RetroFrame). The card's drawn
-    pages are tabs; they change when another card opens, so they cannot be "pinned" (a pinned tab
-    can never be closed, not even by the app). Today they are ordinary tabs and the window refuses
-    every close the user asks for, so their close button does nothing. RetroFrame needs either a
-    tab with no close button that the app may still remove, or a way to hide the close button.
-12. **Where the training files live** (guide). The page-reader training uses a private Python
-    with its own packages (about 5.4 GB) in the hidden local application folder. Guide section 17
-    keeps that folder for logs only. The guide must say where a large, rebuildable tool folder
-    like this goes.
+11. **Page tabs that the app rebuilds but the user cannot close** (RetroFrame). Done in RetroFrame
+    288c53c: the drawing tabs are opened with `userCanClose: false` (no close button; middle click
+    and Ctrl+W leave them) and only the window removes them.
+12. **Where the training files live** (guide). The page-reader training's Python folder (about
+    5.4 GB, training data for neural networks) stays where it is: Ronny, "dont touch". Guide
+    section 17 names it as the one exception.
 
 ## Open questions for Ronny
 
