@@ -172,6 +172,39 @@ namespace RetroSchematic.Tests
         }
 
         [Test]
+        public void The74174_GivesTheDatasheetsFunctionTable()
+        {
+            // 7-253 (PDF page 252), TI 1976: CLEAR CLOCK D -> Q; L X X -> L, H up H -> H, H up L -> L, H L X -> Q0
+            ChipInfo c = Chip("74174");
+            for (int d = 0; d < 2; d++)
+            {
+                ChipStepper s = new(c);
+                Step174(s, clear: false, ck: false, d: d == 1);
+                Assert.That(s.Output("1Q"), Is.EqualTo("L"), "CLEAR low");
+                Step174(s, clear: false, ck: true, d: d == 1);
+                Assert.That(s.Output("1Q"), Is.EqualTo("L"), "CLEAR low, the clock does not matter");
+            }
+            for (int q0 = 0; q0 < 2; q0++)
+            {
+                for (int d = 0; d < 2; d++)
+                {
+                    // start from Q0: clear, or clock a 1 in
+                    ChipStepper s = new(c);
+                    Step174(s, false, false, false);
+                    if (q0 == 1)
+                    {
+                        Step174(s, true, false, true);
+                        Step174(s, true, true, true);
+                    }
+                    Step174(s, true, false, d == 1);
+                    Assert.That(s.Output("1Q"), Is.EqualTo(q0 == 1 ? "H" : "L"), "H L X keeps Q0");
+                    Step174(s, true, true, d == 1);
+                    Assert.That(s.Output("1Q"), Is.EqualTo(d == 1 ? "H" : "L"), "a rising clock takes D");
+                }
+            }
+        }
+
+        [Test]
         public void A7474_RunsThroughClockPresetAndClear()
         {
             ChipStepper s = new(Chip("7474"));
@@ -361,6 +394,14 @@ namespace RetroSchematic.Tests
             s.Set("1PR", pr);
             s.Set("1CLR", clr);
             s.Set("1CK", ck);
+            s.Set("1D", d);
+            s.Step();
+        }
+
+        private static void Step174(ChipStepper s, bool clear, bool ck, bool d)
+        {
+            s.Set("CLEAR", clear);
+            s.Set("CLOCK", ck);
             s.Set("1D", d);
             s.Step();
         }
