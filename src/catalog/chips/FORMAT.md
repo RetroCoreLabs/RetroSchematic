@@ -331,6 +331,10 @@ typical delay (the maximum when no typical is printed) of the entries whose `fro
 that changed (or `any`) and whose `to` is the output (or `any`, or `Y` for every output of
 identical gates when the chip has no pin Y), for the output's edge (`PLH`, `PHL`, `PZH`, `PZL`,
 `PHZ`, `PLZ`, `PZX`, `PXZ`). When no entry matches it uses 1 ns and names the output in its
-notes (docs/BUGS.md B23). A one-shot's width comes from `pulseFormula`; a memory's data outputs
-are X while they drive, as the contents are not known; an analog condition is X.
+notes (docs/BUGS.md B23). A one-shot's width comes from `pulseFormula`. A RAM (a `memory` with
+`write`) holds the words written to it: every word is X at power-on, a write sets the addressed
+word while (`level-high`) or as (`rising`) the condition holds, and a read gives the addressed word;
+an address bit or write condition that is X spoils only the bits that differ among the words it
+could mean. A ROM or PROM (no `write`) reads X, as its contents are not known. An analog
+condition is X.
 

@@ -51,6 +51,45 @@ namespace RetroSchematic.Tests
 
         private static LogicSim Sim(string[] parts, string[] nets) => new(Sheet(parts, nets), new ChipCatalog(CatalogFolder));
 
+        // a 7489 16 x 4 RAM (National 1976 TTL Data Book pages 2-28, 2-29): write while ME and WE are low, the
+        // open-collector outputs give the addressed word inverted while ME is low and WE high
+        private static LogicSim A7489() => Sim(new[] { "U1 7489" }, new[]
+        {
+            "A:U1.1 P.1", "B:U1.15 P.2", "C:U1.14 P.3", "D:U1.13 P.4", "ME:U1.2 P.5", "WE:U1.3 P.6",
+            "D1:U1.4 P.7", "D2:U1.6 P.8", "D3:U1.10 P.9", "D4:U1.12 P.10",
+            "S1:U1.5", "S2:U1.7", "S3:U1.9", "S4:U1.11", "VCC:U1.16", "GND:U1.8",
+        });
+
+        /// <summary>
+        /// A RAM holds what is written: unknown at power-on, the word written comes back at its address, another
+        /// address keeps its own word, and a write with an unknown address bit spoils only the words it could mean.
+        /// </summary>
+        [Test]
+        public void ARam_HoldsTheWordsWrittenToIt()
+        {
+            string[] steps =
+            {
+                // power-on: nothing written, so the word is not known
+                "set P.1 1", "set P.2 0", "set P.3 1", "set P.4 0", "set P.5 0", "set P.6 1", "stable",
+                "expect S1 X",
+                // write 1010 (D1 = 1, D2 = 0, D3 = 1, D4 = 0) at address A=1 C=1
+                "set P.7 1", "set P.8 0", "set P.9 1", "set P.10 0", "set P.6 0", "stable", "set P.6 1", "stable",
+                // read: the outputs give the word inverted; an open collector letting go reads Z
+                "expect S1 0", "expect S2 Z", "expect S3 0", "expect S4 Z",
+                // another address: still not written
+                "set P.1 0", "stable", "expect S1 X",
+                // write 0110 there, then the first word is still 1010
+                "set P.7 0", "set P.8 1", "set P.9 1", "set P.10 0", "set P.6 0", "stable", "set P.6 1", "stable",
+                "expect S1 Z", "expect S2 0",
+                "set P.1 1", "stable", "expect S1 0", "expect S2 Z",
+                // a write with A unknown: both words it could mean keep only the bits they share with 1111
+                "set P.7 1", "set P.8 1", "set P.9 1", "set P.10 1", "set P.1 X", "set P.6 0", "stable", "set P.6 1", "stable",
+                "set P.1 1", "stable", "expect S1 0", "expect S2 X", "expect S3 0", "expect S4 X",
+            };
+            SimScriptResult r = SimScript.Run(A7489(), string.Join("\n", steps));
+            Assert.That(r.Failures, Is.Empty, string.Join("\n", r.Failures) + "\n" + r.Steps);
+        }
+
         private static LogicSim A7474()
             => Sim(new[] { "U1 7474" }, new[]
             {

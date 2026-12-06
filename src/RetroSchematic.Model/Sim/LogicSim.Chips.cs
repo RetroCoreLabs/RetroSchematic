@@ -123,15 +123,25 @@ namespace RetroSchematic.Model
             Dictionary<string, string> unknown = new(StringComparer.Ordinal);
             for (int i = 0; i < b.Conditions.Count; i++)
                 unknown[b.Conditions[i].Name] = "analog condition " + b.Conditions[i].Name + " of " + p.Ref + " (" + p.Type + ") has no level in the simulator: " + b.Conditions[i].Meaning;
-            if (b.Memory != null)
+            // a RAM (a memory with a write rule) holds the words written to it; a ROM or PROM's contents are not
+            // known until its fuse map is given (PLAN.md section 9), so its words read X
+            bool ram = b.Memory != null && b.Memory.Write != null;
+            if (b.Memory != null && !ram)
             {
                 for (int i = 1; i <= b.Memory.Width; i++)
                     unknown[b.Memory.Name + i.ToString(CultureInfo.InvariantCulture)] = "the contents of memory " + p.Ref + " (" + p.Type + ") are not known";
             }
-            c.Slots = new byte[pc + b.Stored.Count];
+            if (ram)
+            {
+                for (int i = 1; i <= b.Memory!.Width; i++)
+                    slots[b.Memory.Name + i.ToString(CultureInfo.InvariantCulture)] = pc + b.Stored.Count + i - 1;
+            }
+            c.Slots = new byte[pc + b.Stored.Count + (ram ? b.Memory!.Width : 0)];
             for (int i = 0; i < c.Slots.Length; i++)
                 c.Slots[i] = 2;
             c.PrevPins = new byte[pc];
+            if (ram)
+                c.Memory = MakeMemory(b.Memory!, names, slots, internals, unknown, c, info.Id, pc + b.Stored.Count);
             c.Bits = new SimBit[b.Stored.Count];
             for (int i = 0; i < b.Stored.Count; i++)
             {
@@ -256,6 +266,40 @@ namespace RetroSchematic.Model
             dName.Add(name);
             _nets[net].Drivers.Add(d);
             return d;
+        }
+
+        // the slots and write rule of a RAM; its words start at X
+        private static SimMemory MakeMemory(MemoryArray m, List<string> names, Dictionary<string, int> slots, Dictionary<string, FormulaNode> internals,
+            Dictionary<string, string> unknown, SimChip c, string chip, int firstSlot)
+        {
+            SimMemory s = new() { Words = m.Words, Width = m.Width, FirstSlot = firstSlot };
+            s.Address = Slots(m.Address, slots, chip);
+            s.WriteAddress = m.WriteAddress.Count > 0 ? Slots(m.WriteAddress, slots, chip) : s.Address;
+            s.DataIn = Slots(m.DataIn, slots, chip);
+            if (s.DataIn.Length != m.Width)
+                throw new InvalidDataException("Chip " + chip + ": memory " + m.Name + " has " + s.DataIn.Length + " data inputs for " + m.Width + " bits.");
+            s.WriteWhen = CompileExpression(m.Write!.When, names, slots, internals, unknown, c.Unknowns, chip);
+            s.Level = m.Write.Edge switch
+            {
+                "level-high" => true,
+                "rising" => false,
+                _ => throw new InvalidDataException("Chip " + chip + ": memory write edge " + m.Write.Edge + " is not known."),
+            };
+            s.Cells = new byte[m.Words * m.Width];
+            for (int i = 0; i < s.Cells.Length; i++)
+                s.Cells[i] = 2;
+            return s;
+        }
+
+        private static int[] Slots(List<string> names, Dictionary<string, int> slots, string chip)
+        {
+            int[] r = new int[names.Count];
+            for (int i = 0; i < names.Count; i++)
+            {
+                if (!slots.TryGetValue(names[i], out r[i]))
+                    throw new InvalidDataException("Chip " + chip + ": memory pin or bit " + names[i] + " is not known.");
+            }
+            return r;
         }
 
         private static SimProgram Compile(string formula, List<string> names, Dictionary<string, int> slots, Dictionary<string, FormulaNode> internals,

@@ -117,6 +117,28 @@ namespace RetroSchematic.Model
     }
 
     /// <summary>
+    /// The words of a RAM (a chip file's memory with a write rule): written while, or when, its write
+    /// condition holds, read by its output formulas as Name1..NameN of the addressed word.
+    /// </summary>
+    internal sealed class SimMemory
+    {
+        public int Words;
+        public int Width;
+        // the slots of the read address, the write address (the same unless the chip has its own), the data in
+        public int[] Address = System.Array.Empty<int>();
+        public int[] WriteAddress = System.Array.Empty<int>();
+        public int[] DataIn = System.Array.Empty<int>();
+        public SimProgram? WriteWhen;
+        // true: written while the condition is 1 (level-high); false: written as it goes from 0 to 1 (rising)
+        public bool Level;
+        public byte PrevWrite = 2;
+        // the slot of word bit 1; bits 1..Width follow it
+        public int FirstSlot;
+        // Words x Width values, 0, 1 or 2 (X); every word starts at X, as a RAM's contents are not known at power-on
+        public byte[] Cells = System.Array.Empty<byte>();
+    }
+
+    /// <summary>
     /// One chip on the sheet, with its pins, value slots, stored bits and outputs.
     /// </summary>
     internal sealed class SimChip
@@ -130,6 +152,7 @@ namespace RetroSchematic.Model
         public byte[] Slots = System.Array.Empty<byte>();
         public byte[] PrevPins = System.Array.Empty<byte>();
         public SimBit[] Bits = System.Array.Empty<SimBit>();
+        public SimMemory? Memory;
         public SimOut[] Outs = System.Array.Empty<SimOut>();
         public List<TimingArc> Arcs = new();
         // the pins each entry of Arcs stands for (TimingPins.Resolve); empty for a loose entry

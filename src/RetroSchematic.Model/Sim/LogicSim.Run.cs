@@ -350,6 +350,8 @@ namespace RetroSchematic.Model
             }
             if (c.Bits.Length > 0)
                 StoredBits(ci, c);
+            if (c.Memory != null)
+                Memory(c, c.Memory);
             for (int i = 0; i < c.Outs.Length; i++)
                 Output(c, c.Outs[i]);
             // setup, hold and pulse widths are lengths of time: not checked in logic-only mode
@@ -358,6 +360,73 @@ namespace RetroSchematic.Model
             for (int p = 0; p < pc; p++)
                 c.PrevPins[p] = c.Slots[p];
             c.Started = true;
+        }
+
+        // a RAM: the write first (while or when the condition holds), then the addressed word into the word slots.
+        // An address bit that is X makes every word it could mean a candidate: a write leaves a cell only where
+        // the value written is the same, a read gives a bit only where all candidates agree. A write that may or
+        // may not happen (its condition X) acts the same way
+        private static void Memory(SimChip c, SimMemory m)
+        {
+            byte w = m.WriteWhen!.Run(c.Slots);
+            byte prev = m.PrevWrite;
+            m.PrevWrite = w;
+            bool write, sure;
+            if (m.Level)
+            {
+                write = w != 0;
+                sure = w == 1;
+            }
+            else
+            {
+                // as the condition goes from 0 to 1; from or to X it may have
+                sure = prev == 0 && w == 1;
+                write = sure || (prev != 1 && w != 0);
+            }
+            if (write)
+            {
+                for (int word = 0; word < m.Words; word++)
+                {
+                    if (!Matches(c.Slots, m.WriteAddress, word, out bool exact))
+                        continue;
+                    for (int bit = 0; bit < m.Width; bit++)
+                    {
+                        byte d = c.Slots[m.DataIn[bit]];
+                        int cell = (word * m.Width) + bit;
+                        m.Cells[cell] = exact && sure ? d : (m.Cells[cell] == d ? d : (byte)2);
+                    }
+                }
+            }
+            for (int bit = 0; bit < m.Width; bit++)
+            {
+                byte v = 255;
+                for (int word = 0; word < m.Words && v != 2; word++)
+                {
+                    if (!Matches(c.Slots, m.Address, word, out _))
+                        continue;
+                    byte cell = m.Cells[(word * m.Width) + bit];
+                    v = v == 255 ? cell : (v == cell ? v : (byte)2);
+                }
+                c.Slots[m.FirstSlot + bit] = v == 255 ? (byte)2 : v;
+            }
+        }
+
+        // whether an address (least significant bit first) can mean this word; exact when no bit is X
+        private static bool Matches(byte[] slots, int[] address, int word, out bool exact)
+        {
+            exact = true;
+            for (int i = 0; i < address.Length; i++)
+            {
+                byte a = slots[address[i]];
+                if (a > 1)
+                {
+                    exact = false;
+                    continue;
+                }
+                if (a != ((word >> i) & 1))
+                    return false;
+            }
+            return true;
         }
 
         private void StoredBits(int ci, SimChip c)

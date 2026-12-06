@@ -204,8 +204,8 @@ The engine and its MCP tools are in `Model/Sim/` and docs/MCP-COVERAGE.md. Still
   that name no exact pin; each run lists them in `timingLimitsNotChecked`;
 - the 7 timing entries still in loose words (7450, 7494, 8553; BUGS.md B23): their pages do not
   name the pins, so each needs another page (logic diagram, waveform) that does;
-- memory contents: a PROM's or PAL's fuse map, when one is found, given to the simulator; and a
-  RAM's written words held (today every memory data output is X while it drives);
+- memory contents: a PROM's or PAL's fuse map, when one is found, given to the simulator (a RAM
+  holds its written words);
 - analog conditions (75154 line receiver thresholds) have no level, so the modem side of 2A50 is
   X; a way to give a line receiver's input as "on" or "off" in a script;
 - ICW bit 7 on 2A50 (BUGS.md B24).
