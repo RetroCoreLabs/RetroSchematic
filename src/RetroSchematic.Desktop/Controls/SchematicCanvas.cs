@@ -429,17 +429,17 @@ namespace RetroSchematic.Desktop.Controls
             using RenderTargetBitmap bitmap = new(size, new Vector(96, 96));
             using (DrawingContext context = bitmap.CreateDrawingContext())
             {
-                context.FillRectangle(Brush(ThemeManager.SchematicPaperKey), new Rect(0, 0, size.Width, size.Height));
+                context.FillRectangle(Brush(DrawingColours.Key(SchematicColour.Paper)), new Rect(0, 0, size.Width, size.Height));
                 using (context.PushTransform(Matrix.CreateScale(scale, scale)))
                     DrawSheet(context, false);
             }
-            bitmap.Save(path);
+            bitmap.Save(path, PngBitmapEncoderOptions.Default);
         }
 
         /// <inheritdoc/>
         public override void Render(DrawingContext context)
         {
-            IBrush paper = Brush(ThemeManager.SchematicPaperKey);
+            IBrush paper = Brush(DrawingColours.Key(SchematicColour.Paper));
             context.FillRectangle(paper, new Rect(Bounds.Size));
             if (_session == null)
                 return;
@@ -476,10 +476,10 @@ namespace RetroSchematic.Desktop.Controls
             SchematicColour[] names = Enum.GetValues<SchematicColour>();
             IBrush[] colours = new IBrush[names.Length];
             for (int c = 0; c < names.Length; c++)
-                colours[c] = Brush(SchematicTheme.BrushKey(names[c]));
-            IBrush lit = Brush(ThemeManager.SchematicSelectionKey);
-            IBrush open = Brush(ThemeManager.SchematicOpenKey);
-            IBrush trace = Brush(ThemeManager.SchematicTraceKey);
+                colours[c] = Brush(DrawingColours.Key(names[c]));
+            IBrush lit = Brush(DrawingColours.Key(SchematicColour.Selection));
+            IBrush open = Brush(DrawingColours.Key(SchematicColour.Open));
+            IBrush trace = Brush(DrawingColours.Key(SchematicColour.Trace));
 
             SchematicDrawing d = session.Drawing;
             // on screen the trace pulses once a second; an exported picture shows it still
@@ -501,7 +501,7 @@ namespace RetroSchematic.Desktop.Controls
                 IBrush b = isLit ? lit : colours[(int)st.Stroke];
                 IBrush? fill = st.Fill == null ? null : colours[(int)st.Fill.Value];
                 // a simulated value colours the signal's wires, labels and names (none today)
-                string? valueKey = isLit ? null : ThemeManager.ValueKey(session.ValueOf(it));
+                string? valueKey = isLit ? null : DrawingColours.ValueKey(session.ValueOf(it));
                 if (valueKey != null)
                     b = Brush(valueKey);
                 // the trace tool: the signal thick in the trace colour, the chips it joins outlined
@@ -909,11 +909,11 @@ namespace RetroSchematic.Desktop.Controls
 
         /// <summary>
         /// A theme brush looked up NOW, so it follows a theme change. A key no theme supplies is a
-        /// defect in ThemeManager; it is drawn magenta so it is seen at once (MainWindowTests.EveryTheme_GivesEveryBrush also
+        /// defect in Themes/DrawingColours.cs; it is drawn magenta so it is seen at once (MainWindowTests.EveryTheme_GivesEveryDrawingColour also
         /// checks every key in every theme).
         /// </summary>
         /// <param name="key">
-        /// One of the ThemeManager brush keys.
+        /// A theme brush key (Ui...) or a drawing colour key (DrawingColours.Key).
         /// </param>
         /// <returns>
         /// The current theme's brush, or magenta when the key is missing.

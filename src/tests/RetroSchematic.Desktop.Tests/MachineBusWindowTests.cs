@@ -50,7 +50,7 @@ namespace RetroSchematic.Desktop.Tests
             MainWindow w = new();
             w.Show();
             w.OpenSheet(Sheet2A50);
-            SettingsWindow s = w.OpenSettings();
+            SettingsPage s = w.OpenSettings();
             Assert.That(s.SheetControls["bus"].SelectedItem, Is.EqualTo("NORD-10"));
             s.SheetControls["bus"].SelectedIndex = 1;
             s.ApplyChoices();

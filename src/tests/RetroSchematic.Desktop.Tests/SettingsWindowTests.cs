@@ -54,7 +54,7 @@ namespace RetroSchematic.Desktop.Tests
             w.Show();
             w.OpenSheet(Sheet2A50);
             string connections = Hierarchy.Connections(w.Session!.Editor.Root);
-            SettingsWindow s = w.OpenSettings();
+            SettingsPage s = w.OpenSettings();
             Assert.That(s.SheetControls["names"].SelectedIndex, Is.EqualTo(0), "the sheet has no value: Use default");
 
             // default: tilde

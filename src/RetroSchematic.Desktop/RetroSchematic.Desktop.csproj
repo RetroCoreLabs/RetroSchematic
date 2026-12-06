@@ -13,15 +13,16 @@
   </ItemGroup>
   <ItemGroup>
     <!-- the same Avalonia version as RetroCommander, so the two programs move together -->
-    <PackageReference Include="Avalonia" Version="11.3.6" />
-    <PackageReference Include="Avalonia.Controls.DataGrid" Version="11.3.6" />
-    <PackageReference Include="Avalonia.Desktop" Version="11.3.6" />
-    <PackageReference Include="Avalonia.Themes.Fluent" Version="11.3.6" />
-    <PackageReference Include="Avalonia.Fonts.Inter" Version="11.3.6" />
-    <!-- Avalonia 11.3.6 pulls Tmds.DBus.Protocol 0.21.2, which has a high-severity advisory
-         (GHSA-xrw6-gwf8-vvr9). 0.21.3 is the fix on the same line; referencing it directly makes
-         NuGet take it (RetroCommander pins it the same way). -->
-    <PackageReference Include="Tmds.DBus.Protocol" Version="0.21.3" />
+    <PackageReference Include="Avalonia" Version="12.1.3" />
+    <PackageReference Include="Avalonia.Controls.DataGrid" Version="12.1.2" />
+    <PackageReference Include="Avalonia.Desktop" Version="12.1.3" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="12.1.3" />
+    <PackageReference Include="Avalonia.Fonts.Inter" Version="12.1.3" />
+    <!-- the shared window parts of the Retro apps (UI style guide); 0.1.0-local.* takes the newest local pack -->
+    <PackageReference Include="RetroFrame.Avalonia" Version="0.1.0-local.*" />
+    <!-- Avalonia 11.3.6 pulled Tmds.DBus.Protocol 0.21.2 (advisory GHSA-xrw6-gwf8-vvr9), so 0.21.3 was
+         pinned here. Avalonia 12.1.3 pulls 0.94.1, past the fix, and the old pin would now be a downgrade
+         (NU1605), so it is no longer referenced. -->
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\RetroSchematic.Model\RetroSchematic.Model.csproj" />

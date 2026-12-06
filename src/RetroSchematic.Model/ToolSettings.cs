@@ -16,7 +16,8 @@ namespace RetroSchematic.Model
     /// <summary>
     /// The fixed numbers of the program (page split, wire limits, step limits), each with its
     /// default and a short reason, kept in one settings file beside the window's own settings:
-    /// %APPDATA%\RetroSchematic\settings.json. The window, the command-line tool and the MCP
+    /// settings.json in the Settings folder of RetroSchematic's data root (the window and the command-line tool set
+    /// <see cref="DirectoryOverride"/> to it at start). The window, the command-line tool and the MCP
     /// server read the same file (<see cref="LoadDefaultFile"/>). With no file, or a file that
     /// leaves a value out, every value is its default, which gives exactly the results the
     /// program gave before the file existed.
@@ -68,8 +69,9 @@ namespace RetroSchematic.Model
         }
 
         /// <summary>
-        /// For tests: when set, the default file is read from this folder instead of
-        /// %APPDATA%\RetroSchematic, so a test never touches the user's own settings.
+        /// The folder the default file is read from: set at start by the window and the command-line tool to the data
+        /// root's Settings folder, or by a test to a folder of its own, so a test never touches the user's own
+        /// settings. Null means the roaming application folder older versions used.
         /// </summary>
         public static string? DirectoryOverride { get; set; }
 

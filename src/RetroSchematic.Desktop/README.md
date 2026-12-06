@@ -114,7 +114,7 @@ open-collector line) and a refusal shows its reason in the status bar.
 
 ## Views: drawing, original page, board photos
 
-The toolbar has four view buttons (also View menu, F5-F8):
+The view switch at the right end of the page tabs has the view buttons (also View menu, F5-F8):
 
 | Key | View | Shows |
 |---|---|---|
@@ -239,7 +239,7 @@ read, inferred or open; in edit mode an editor under Details changes them.
 
 ## Settings
 
-The Settings window has two columns. **Defaults for all sheets** are kept by the app.
+Settings opens as a tab beside the drawing; its Display section has two columns. **Defaults for all sheets** are kept by the app.
 **This sheet** values are saved in the sheet file (its optional `display` section, see
 `docs/FORMAT.md`); each can be "Use default". When a sheet is opened its own values win.
 Changing a value for this sheet marks it as changed, so it needs saving; it never changes what
@@ -273,7 +273,7 @@ read-only mode; the Trace tool does the same. A click on a chip body or the pape
 
 ## Simulating the sheet
 
-The toolbar's last group runs the logic simulator (`LogicSim`, the same engine as the MCP
+The tool row's Simulate group runs the logic simulator (`LogicSim`, the same engine as the MCP
 `sim_*` tools) on the sheet shown:
 
 | Button | What it does |
@@ -390,10 +390,24 @@ itself, never a screen capture. See [MCP coverage](../docs/MCP-COVERAGE.md), the
 
 ## Themes
 
-The themes and their colours are RetroCommander's, so both programs look the same under one
-theme name. `Themes/ThemeManager.cs` adds six colours for the drawing itself (paper, ink, chip
-frame, inferred, note, picked item) and the five simulated value colours, all taken from
-`SchematicTheme` (see Simulating the sheet). The choice is saved in `%APPDATA%\RetroSchematic\ui-settings.json`.
+The window is built on RetroFrame, the shared frame of every Retro program, so its themes are
+RetroFrame's and every Retro program looks the same under one theme name. The theme is picked in
+Settings > Appearance or with the theme button in the bottom row; it applies at once and is saved
+in `ui-settings.json`. The drawing has colours of its own (paper, ink, chip frame, inferred, note,
+picked item, the five simulated values and the four pin groups), added to every theme by
+`Themes/DrawingColours.cs` from three fixed sets: Light, Dark and High contrast, taken from
+`SchematicTheme` (see Simulating the sheet). The user can make one set of their own for each of the
+three in RetroFrame's theme editor; it is saved in the data folder's `Themes` folder.
+
+## Where the files are
+
+Everything the window keeps is in RetroSchematic's data folder: `RetroSchematic` in your user
+folder, unless the pointer file `data-root.json` there names another place (UI style guide section
+17). `Settings\ui-settings.json` holds the choices made in the window (theme, display defaults,
+recent sheets, the size and place of each tool window), `Settings\settings.json` the fixed numbers
+the command-line tool and the MCP server read too, and `Themes\` the user's own themes and drawing
+colours. Older versions kept the two settings files in the roaming application folder: at the first
+start they are copied over once, when there is room, and the old files are left where they are.
 
 ## Tests
 

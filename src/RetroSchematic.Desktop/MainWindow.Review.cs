@@ -58,8 +58,8 @@ namespace RetroSchematic.Desktop
         private string _reviewPinsShown = "";
         private Window? _reviewChipWindow;
         private GridLength _reviewWidth = new(480);
-        private GridLength _detailsWidth = new(320);
-        private GridLength _chipWidth = new(400);
+        private double _detailsWidth = 320;
+        private double _chipWidth = 400;
 
         // what the user was warned about and may accept with a second try: box and text
         private string _reviewWarned = "";
@@ -637,8 +637,6 @@ namespace RetroSchematic.Desktop
                 grid.RowDefinitions.Add(new RowDefinition(GridLength.Auto));
                 TextBlock label = new() { Text = fields[i].Label, FontWeight = Avalonia.Media.FontWeight.SemiBold, Margin = new Avalonia.Thickness(0, 1, 10, 1) };
                 TextBlock value = new() { Text = fields[i].Value, TextWrapping = Avalonia.Media.TextWrapping.Wrap, Margin = new Avalonia.Thickness(0, 1) };
-                label.Classes.Add("fluent-text");
-                value.Classes.Add("fluent-text");
                 Grid.SetRow(label, i);
                 Grid.SetRow(value, i);
                 Grid.SetColumn(value, 1);
@@ -724,7 +722,7 @@ namespace RetroSchematic.Desktop
                 Width = 1000,
                 Height = 800,
             };
-            w.Bind(BackgroundProperty, w.GetResourceObservable("FluentBackgroundPrimaryBrush"));
+            w.Bind(BackgroundProperty, w.GetResourceObservable("UiWindowBrush"));
             _reviewChipWindow = w;
             ReviewChipHost.Child = null;
             PlaceReviewChip(260, 10);
@@ -774,12 +772,12 @@ namespace RetroSchematic.Desktop
             bool chip = ReviewPanel.IsVisible && _reviewChipWindow == null;
             if (ReviewChipHost.IsVisible == chip)
                 return;
-            ColumnDefinition column = MainColumns.ColumnDefinitions[4];
+            // the right panel of the frame (Details or Chip info): each keeps its own width
             if (chip)
-                _detailsWidth = column.Width;
+                _detailsWidth = Frame.RightPanelWidth;
             else
-                _chipWidth = column.Width;
-            column.Width = chip ? _chipWidth : _detailsWidth;
+                _chipWidth = Frame.RightPanelWidth;
+            Frame.RightPanelWidth = chip ? _chipWidth : _detailsWidth;
             ReviewChipHost.IsVisible = chip;
             DetailsBody.IsVisible = !chip;
         }

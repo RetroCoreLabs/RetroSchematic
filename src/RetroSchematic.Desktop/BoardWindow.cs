@@ -53,7 +53,7 @@ namespace RetroSchematic.Desktop
             Width = 760;
             Height = 820;
             Content = new ScrollViewer { Content = _root };
-            this.Bind(BackgroundProperty, this.GetResourceObservable("FluentBackgroundPrimaryBrush"));
+            this.Bind(BackgroundProperty, this.GetResourceObservable("UiWindowBrush"));
             Refresh();
         }
 
@@ -407,26 +407,16 @@ namespace RetroSchematic.Desktop
         // a small dialog: which pages of the PDF
         private async Task<string?> AskPages(string file, int count)
         {
-            TextBox box = Field("", "e.g. 64, or 63-65, or 1, 3");
-            Window dialog = new() { Title = "Which pages?", Width = 380, SizeToContent = SizeToContent.Height };
-            dialog.Bind(BackgroundProperty, dialog.GetResourceObservable("FluentBackgroundPrimaryBrush"));
-            string? answer = null;
-            StackPanel p = new() { Margin = new Avalonia.Thickness(14), Spacing = 8 };
-            p.Children.Add(new TextBlock { Text = file + " has " + count.ToString(CultureInfo.InvariantCulture) + " pages. Which are the original pages of this sheet?", TextWrapping = TextWrapping.Wrap });
-            p.Children.Add(box);
-            StackPanel buttons = new() { Orientation = Orientation.Horizontal, Spacing = 6, HorizontalAlignment = HorizontalAlignment.Right };
-            Button ok = new() { Content = "Import", IsDefault = true };
-            ok.Classes.Add("fluent-button");
-            ok.Click += (s, e) => { answer = box.Text; dialog.Close(); };
-            Button cancel = new() { Content = "Cancel", IsCancel = true };
-            cancel.Classes.Add("fluent-button");
-            cancel.Click += (s, e) => dialog.Close();
-            buttons.Children.Add(ok);
-            buttons.Children.Add(cancel);
-            p.Children.Add(buttons);
-            dialog.Content = p;
-            await dialog.ShowDialog(this);
-            return answer;
+            // RetroFrame's text question: centred on this window, Enter and Esc, the main button waits for a text
+            return await RetroFrame.Avalonia.Controls.Dialogs.AskTextAsync(this, new RetroFrame.Avalonia.Controls.DialogRequest
+            {
+                AppName = "RetroSchematic",
+                Heading = "Which pages?",
+                Text = file + " has " + count.ToString(CultureInfo.InvariantCulture)
+                    + " pages. Which are the original pages of this sheet? For example 64, or 63-65, or 1, 3.",
+                Input = string.Empty,
+                Buttons = new[] { "Import" },
+            });
         }
 
         private Control SourceRow(SourcePage s, int index, bool editing)
@@ -524,7 +514,7 @@ namespace RetroSchematic.Desktop
                 buttons.Children.Add(Action("Remove", editing, (s, e) => Change(() => _session.Editor.RemoveConnector(c.Ref), "Removed connector " + c.Ref + ".")));
             AddField(form, "", buttons);
             Border box = new() { Child = form, Padding = new Avalonia.Thickness(8), CornerRadius = new Avalonia.CornerRadius(4), BorderThickness = new Avalonia.Thickness(1) };
-            box.Bind(Border.BorderBrushProperty, box.GetResourceObservable("FluentBorderLightBrush"));
+            box.Bind(Border.BorderBrushProperty, box.GetResourceObservable("UiLineBrush"));
             if (at >= 0)
                 _root.Children.Insert(at, box);
             else
@@ -593,21 +583,19 @@ namespace RetroSchematic.Desktop
         private static TextBlock Muted(string text)
         {
             TextBlock t = new() { Text = text, TextWrapping = TextWrapping.Wrap };
-            t.Bind(TextBlock.ForegroundProperty, t.GetResourceObservable("FluentTextSecondaryBrush"));
+            t.Bind(TextBlock.ForegroundProperty, t.GetResourceObservable("UiTextSecondaryBrush"));
             return t;
         }
 
-        private static TextBox Field(string? text, string watermark)
+        private static TextBox Field(string? text, string placeholder)
         {
-            TextBox t = new() { Text = text ?? "", Watermark = watermark };
-            t.Classes.Add("fluent-textbox");
+            TextBox t = new() { Text = text ?? "", PlaceholderText = placeholder };
             return t;
         }
 
         private static Button Action(string text, bool enabled, EventHandler<RoutedEventArgs> click)
         {
             Button b = new() { Content = text, IsEnabled = enabled, HorizontalAlignment = HorizontalAlignment.Left };
-            b.Classes.Add("fluent-button");
             b.Click += click;
             return b;
         }

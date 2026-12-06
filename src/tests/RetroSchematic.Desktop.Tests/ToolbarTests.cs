@@ -12,6 +12,7 @@ using Avalonia.Headless.NUnit;
 using Avalonia.LogicalTree;
 using Avalonia.Media;
 using NUnit.Framework;
+using RetroFrame.Avalonia.Themes;
 using RetroSchematic.Desktop.Themes;
 
 namespace RetroSchematic.Desktop.Tests
@@ -32,7 +33,8 @@ namespace RetroSchematic.Desktop.Tests
             MainWindow w = new();
             w.Show();
             List<Button> buttons = ToolbarButtons(w);
-            Assert.That(buttons.Count, Is.EqualTo(38));
+            // 32 in the tool row groups and the 5 view switches at the end of the tab strip (Settings is the frame's own)
+            Assert.That(buttons.Count, Is.EqualTo(37));
             for (int i = 0; i < buttons.Count; i++)
             {
                 // the view switcher (Drawing, Original, PCB front, PCB back) is labelled with words
@@ -53,9 +55,9 @@ namespace RetroSchematic.Desktop.Tests
             MainWindow w = new();
             w.Show();
             Path icon = (Path)w.FindControl<Button>("TbNew")!.Content!;
-            Assert.That(((ISolidColorBrush)icon.Stroke!).Color, Is.EqualTo(Color.Parse(ThemeManager.Instance.Themes[0].Palette.TextPrimary)));
+            Assert.That(((ISolidColorBrush)icon.Stroke!).Color, Is.EqualTo(Color.Parse(ThemeManager.Instance.Find("Light")!.Palette.Text)));
             ThemeManager.Instance.Apply("Dark", persist: false);
-            Assert.That(((ISolidColorBrush)icon.Stroke!).Color, Is.EqualTo(Color.Parse(ThemeManager.Instance.Themes[1].Palette.TextPrimary)),
+            Assert.That(((ISolidColorBrush)icon.Stroke!).Color, Is.EqualTo(Color.Parse(ThemeManager.Instance.Find("Dark")!.Palette.Text)),
                 "the icon kept the Light colour after switching to Dark");
             ThemeManager.Instance.Apply("Light", persist: false);
             w.Close();
@@ -90,11 +92,18 @@ namespace RetroSchematic.Desktop.Tests
         private static List<Button> ToolbarButtons(MainWindow w)
         {
             List<Button> list = new();
-            Border bar = w.FindControl<Button>("TbNew")!.FindLogicalAncestorOfType<Border>()!;
-            StackPanel row = (StackPanel)bar.Child!;
-            for (int i = 0; i < row.Children.Count; i++)
+            for (int g = 0; g < w.ToolRow.Groups.Count; g++)
             {
-                if (row.Children[i] is Button b)
+                for (int i = 0; i < w.ToolRow.Groups[g].Items.Count; i++)
+                {
+                    if (w.ToolRow.Groups[g].Items[i] is Button b)
+                        list.Add(b);
+                }
+            }
+            StackPanel views = (StackPanel)w.PageTabStrip.Tools!;
+            for (int i = 0; i < views.Children.Count; i++)
+            {
+                if (views.Children[i] is Button b)
                     list.Add(b);
             }
             return list;

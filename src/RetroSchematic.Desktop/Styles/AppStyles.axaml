@@ -1,0 +1,87 @@
+<!--
+  SPDX-License-Identifier: MIT
+  Copyright (c) 1985-2026 Ronny Hansen
+  RetroCore Labs — https://github.com/RetroCoreLabs
+
+  RetroSchematic's own styles, loaded after RetroFrame's shared look (Styles/RetroFrame.axaml in the
+  RetroFrame package), which gives the colours, fonts, text sizes, buttons, lists and the data grid.
+  Only what RetroFrame has no part for is here. Every colour is a RetroFrame theme brush (Ui...) or a
+  drawing colour (AppColour.<role>, Themes/DrawingColours.cs), never a fixed value.
+-->
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+  <!-- a framed part of the window: the lists, the drawing, the Details column -->
+  <Style Selector="Border.panel-border">
+    <Setter Property="Background" Value="{DynamicResource UiPanelBrush}"/>
+    <Setter Property="BorderBrush" Value="{DynamicResource UiLineBrush}"/>
+    <Setter Property="BorderThickness" Value="1"/>
+    <Setter Property="CornerRadius" Value="{DynamicResource UiCornerCard}"/>
+  </Style>
+
+  <!-- the icons of Styles/Icons.axaml are drawn on a 24 x 24 box; shown 16 in a 24 square
+       (UI style guide section 11), stroked in the theme's text colour by RetroFrame's line-icon -->
+  <Style Selector="Path.tool-icon">
+    <Setter Property="StrokeThickness" Value="2"/>
+    <Setter Property="StrokeLineCap" Value="Round"/>
+    <Setter Property="StrokeJoin" Value="Round"/>
+    <Setter Property="Width" Value="16"/>
+    <Setter Property="Height" Value="16"/>
+    <Setter Property="Stretch" Value="Uniform"/>
+  </Style>
+  <Style Selector=":disabled Path.tool-icon">
+    <Setter Property="Opacity" Value="0.4"/>
+  </Style>
+
+  <!-- a switch with a word on it (Drawing, Original, PCB front, Chips): an icon button grown to its text -->
+  <Style Selector="ToggleButton.view-switch">
+    <Setter Property="Width" Value="NaN"/>
+    <Setter Property="Height" Value="24"/>
+    <Setter Property="MinWidth" Value="0"/>
+    <Setter Property="Padding" Value="8,0"/>
+    <Setter Property="Background" Value="Transparent"/>
+    <Setter Property="BorderThickness" Value="0"/>
+    <Setter Property="CornerRadius" Value="{DynamicResource UiCornerSmall}"/>
+    <Setter Property="VerticalContentAlignment" Value="Center"/>
+  </Style>
+  <Style Selector="ToggleButton.view-switch:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource UiHoverBrush}"/>
+  </Style>
+  <Style Selector="ToggleButton.view-switch:checked /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource UiSelectedBrush}"/>
+    <Setter Property="Foreground" Value="{DynamicResource UiTextBrush}"/>
+  </Style>
+
+  <!-- a thin line between groups of buttons in a bar -->
+  <Style Selector="Border.toolbar-divider">
+    <Setter Property="Width" Value="1"/>
+    <Setter Property="Margin" Value="4,4"/>
+    <Setter Property="Background" Value="{DynamicResource UiLineBrush}"/>
+  </Style>
+
+  <!-- the tool bar and status bar of the window as it was before AppFrame; they go when the
+       window moves into RetroFrame's frame (docs/RETROFRAME-MOVE.md) -->
+  <Style Selector="Border.app-toolbar">
+    <Setter Property="Background" Value="{DynamicResource UiPanelBrush}"/>
+    <Setter Property="BorderBrush" Value="{DynamicResource UiLineBrush}"/>
+    <Setter Property="BorderThickness" Value="0,0,0,1"/>
+  </Style>
+  <Style Selector="Border.status-bar">
+    <Setter Property="Background" Value="{DynamicResource UiPanelBrush}"/>
+    <Setter Property="BorderBrush" Value="{DynamicResource UiLineBrush}"/>
+    <Setter Property="BorderThickness" Value="0,1,0,0"/>
+    <Setter Property="Padding" Value="8,4"/>
+  </Style>
+  <Style Selector="Border.status-bar TextBlock">
+    <Setter Property="Foreground" Value="{DynamicResource UiTextSecondaryBrush}"/>
+    <Setter Property="FontSize" Value="{DynamicResource UiTextSmall}"/>
+  </Style>
+  <!-- the one thin tinted bar under the tab strip for what applies to the view shown (UI style guide section 18,
+       "Bars that come and go"); tinted with the theme's selected colour so it reads as belonging to the page -->
+  <Style Selector="Border.context-bar">
+    <Setter Property="Background" Value="{DynamicResource UiSelectedBrush}"/>
+    <Setter Property="BorderBrush" Value="{DynamicResource UiLineBrush}"/>
+    <Setter Property="BorderThickness" Value="0,0,0,1"/>
+    <Setter Property="Padding" Value="8,3,4,3"/>
+  </Style>
+</Styles>

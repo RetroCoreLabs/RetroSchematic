@@ -10,6 +10,7 @@ using System.Collections.Generic;
 using Avalonia.Controls;
 using Avalonia.Interactivity;
 using Avalonia.Layout;
+using RetroFrame.Avalonia.Themes;
 using RetroSchematic.Desktop.Themes;
 using RetroSchematic.Model;
 using RetroSchematic.Render;
@@ -17,12 +18,12 @@ using RetroSchematic.Render;
 namespace RetroSchematic.Desktop
 {
     /// <summary>
-    /// The settings window: every display option, as a default for all sheets and as this
+    /// The Display section of the Settings tab: every display option, as a default for all sheets and as this
     /// sheet's own value. It holds no rules of its own: the defaults go to
     /// <see cref="UiSettings"/>, the sheet's values to <see cref="SheetSession.SetSheetDisplay"/>,
     /// and which applies is <see cref="DisplaySettings.Resolve"/>.
     /// </summary>
-    public partial class SettingsWindow : Window
+    public partial class SettingsPage : UserControl
     {
         /// <summary>
         /// The keys of the rows, in order.
@@ -81,21 +82,31 @@ namespace RetroSchematic.Desktop
         public event AppliedHandler? Applied;
 
         /// <summary>
+        /// Handles a request to close the Settings tab.
+        /// </summary>
+        public delegate void CloseRequestedHandler();
+
+        /// <summary>
+        /// Raised when <see cref="Close"/> is called; the main window closes the tab.
+        /// </summary>
+        public event CloseRequestedHandler? CloseRequested;
+
+        /// <summary>
         /// Needed by the XAML loader; use the constructor with a session.
         /// </summary>
-        public SettingsWindow()
+        public SettingsPage()
             : this(null)
         {
         }
 
         /// <summary>
-        /// Creates the window for the open sheet, or for no sheet (then only the defaults can be
+        /// Creates the page for the open sheet, or for no sheet (then only the defaults can be
         /// changed).
         /// </summary>
         /// <param name="session">
         /// The open sheet, or null.
         /// </param>
-        public SettingsWindow(SheetSession? session)
+        public SettingsPage(SheetSession? session)
         {
             InitializeComponent();
             _session = session;
@@ -145,34 +156,42 @@ namespace RetroSchematic.Desktop
         private void AddHeader()
         {
             Rows.RowDefinitions.Add(new RowDefinition(GridLength.Auto));
-            AddCell(new TextBlock { Text = "Option", Classes = { "fluent-text" }, FontWeight = Avalonia.Media.FontWeight.Bold }, 0, 0);
-            AddCell(new TextBlock { Text = "Defaults for all sheets", Classes = { "fluent-text" }, FontWeight = Avalonia.Media.FontWeight.Bold }, 0, 1);
-            AddCell(new TextBlock { Text = _session == null ? "This sheet (none open)" : "This sheet", Classes = { "fluent-text" }, FontWeight = Avalonia.Media.FontWeight.Bold }, 0, 2);
+            AddCell(new TextBlock { Text = "Option", FontWeight = Avalonia.Media.FontWeight.Bold }, 0, 0);
+            AddCell(new TextBlock { Text = "Defaults for all sheets", FontWeight = Avalonia.Media.FontWeight.Bold }, 0, 1);
+            AddCell(new TextBlock { Text = _session == null ? "This sheet (none open)" : "This sheet", FontWeight = Avalonia.Media.FontWeight.Bold }, 0, 2);
         }
 
         private void AddRow(int row, string key, string label, string[]? choices)
         {
             Rows.RowDefinitions.Add(new RowDefinition(GridLength.Auto));
-            AddCell(new TextBlock { Text = label, Classes = { "fluent-text" }, VerticalAlignment = VerticalAlignment.Center }, row, 0);
+            AddCell(new TextBlock { Text = label, VerticalAlignment = VerticalAlignment.Center }, row, 0);
             ComboBox def;
             List<string> sheetItems = new() { UseDefault };
             if (choices == null)
             {
                 // on/off as a drop-down too: the app's theme styles drop-downs, not tick boxes
-                def = new ComboBox { ItemsSource = new[] { "On", "Off" }, Width = 180, Classes = { "fluent-combobox" } };
+                def = new ComboBox { ItemsSource = new[] { "On", "Off" }, Width = 180 };
                 sheetItems.Add("On");
                 sheetItems.Add("Off");
             }
             else
             {
-                def = new ComboBox { ItemsSource = choices, Width = 180, Classes = { "fluent-combobox" } };
+                def = new ComboBox { ItemsSource = choices, Width = 180 };
                 sheetItems.AddRange(choices);
             }
-            ComboBox sheet = new() { ItemsSource = sheetItems, Width = 180, Classes = { "fluent-combobox" }, IsEnabled = _session != null };
-            DefaultControls[key] = def;
+            ComboBox sheet = new() { ItemsSource = sheetItems, Width = 180, IsEnabled = _session != null };
             SheetControls[key] = sheet;
-            AddCell(def, row, 1);
             AddCell(sheet, row, 2);
+            if (key == "theme")
+            {
+                // the theme for all sheets is chosen in Settings > Appearance (RetroFrame's theme picker, Ronny
+                // 2026-12-06); this row keeps only the sheet's own theme
+                AddCell(new TextBlock { Text = "(in Appearance)", VerticalAlignment = VerticalAlignment.Center }, row, 1);
+                return;
+            }
+
+            DefaultControls[key] = def;
+            AddCell(def, row, 1);
         }
 
         /// <summary>
@@ -185,9 +204,9 @@ namespace RetroSchematic.Desktop
         private void AddBusRow(int row)
         {
             Rows.RowDefinitions.Add(new RowDefinition(GridLength.Auto));
-            AddCell(new TextBlock { Text = "Machine bus (picks the catalogues)", Classes = { "fluent-text" }, VerticalAlignment = VerticalAlignment.Center }, row, 0);
-            AddCell(new TextBlock { Text = "(each sheet says its own)", Classes = { "fluent-text" }, VerticalAlignment = VerticalAlignment.Center }, row, 1);
-            ComboBox sheet = new() { ItemsSource = s_busChoices, Width = 180, Classes = { "fluent-combobox" }, IsEnabled = _session != null };
+            AddCell(new TextBlock { Text = "Machine bus (picks the catalogues)", VerticalAlignment = VerticalAlignment.Center }, row, 0);
+            AddCell(new TextBlock { Text = "(each sheet says its own)", VerticalAlignment = VerticalAlignment.Center }, row, 1);
+            ComboBox sheet = new() { ItemsSource = s_busChoices, Width = 180, IsEnabled = _session != null };
             SheetControls["bus"] = sheet;
             AddCell(sheet, row, 2);
         }
@@ -202,28 +221,28 @@ namespace RetroSchematic.Desktop
         private void AddNumberRows(int row)
         {
             Rows.RowDefinitions.Add(new RowDefinition(GridLength.Auto));
-            AddCell(new TextBlock { Text = "Fixed numbers (settings.json)", Classes = { "fluent-text" }, FontWeight = Avalonia.Media.FontWeight.Bold }, row, 0);
+            AddCell(new TextBlock { Text = "Fixed numbers (settings.json)", FontWeight = Avalonia.Media.FontWeight.Bold }, row, 0);
             IReadOnlyList<ToolSetting> all = ToolSettings.All;
             for (int i = 0; i < all.Count; i++)
             {
                 int r = row + 1 + i;
                 Rows.RowDefinitions.Add(new RowDefinition(GridLength.Auto));
                 string tip = all[i].Reason + " Default " + all[i].Default.ToString(System.Globalization.CultureInfo.InvariantCulture) + " " + all[i].Unit + ".";
-                TextBlock label = new() { Text = all[i].Key + " (" + all[i].Unit + ")", Classes = { "fluent-text" }, VerticalAlignment = VerticalAlignment.Center };
+                TextBlock label = new() { Text = all[i].Key + " (" + all[i].Unit + ")", VerticalAlignment = VerticalAlignment.Center };
                 ToolTip.SetTip(label, tip);
                 AddCell(label, r, 0);
-                TextBox box = new() { Width = 180, Classes = { "fluent-textbox" } };
+                TextBox box = new() { Width = 180 };
                 ToolTip.SetTip(box, tip);
                 NumberControls[all[i].Key] = box;
                 AddCell(box, r, 1);
                 if (all[i].Key == "pages.chipsPerPage")
                 {
-                    SheetChipsPerPage = new TextBox { Width = 180, Classes = { "fluent-textbox" }, IsEnabled = _session != null, Watermark = UseDefault };
+                    SheetChipsPerPage = new TextBox { Width = 180, IsEnabled = _session != null, PlaceholderText = UseDefault };
                     AddCell(SheetChipsPerPage, r, 2);
                 }
                 else
                 {
-                    AddCell(new TextBlock { Text = "(all sheets)", Classes = { "fluent-text" }, VerticalAlignment = VerticalAlignment.Center }, r, 2);
+                    AddCell(new TextBlock { Text = "(all sheets)", VerticalAlignment = VerticalAlignment.Center }, r, 2);
                 }
             }
         }
@@ -287,7 +306,6 @@ namespace RetroSchematic.Desktop
             DisplaySettings d = UiSettings.Instance.ToDefaults();
             (DefaultControls["names"]).SelectedIndex = (int)d.NameStyle;
             (DefaultControls["symbols"]).SelectedIndex = d.Symbols == SymbolStyle.Modern ? 1 : 0;
-            (DefaultControls["theme"]).SelectedIndex = ThemeIndex(d.Theme);
             DefaultControls["pins"].SelectedIndex = d.PinNumbers ? 0 : 1;
             DefaultControls["positions"].SelectedIndex = d.BoardPositions ? 0 : 1;
             DefaultControls["arrows"].SelectedIndex = d.PortArrows ? 0 : 1;
@@ -334,8 +352,8 @@ namespace RetroSchematic.Desktop
                 TracePulse = DefaultControls["pulse"].SelectedIndex == 0,
                 LineWidth = DisplaySettings.LineWidthChoices[Math.Max(0, DefaultControls["width"].SelectedIndex)],
             };
-            int t = (DefaultControls["theme"]).SelectedIndex;
-            d.Theme = t >= 0 ? _themeIds[t] : "Light";
+            // the theme for all sheets stays what Settings > Appearance chose
+            d.Theme = UiSettings.Instance.Theme ?? "Light";
             return d;
         }
 
@@ -415,14 +433,9 @@ namespace RetroSchematic.Desktop
             && a.BoardPositions == b.BoardPositions && a.PortArrows == b.PortArrows && a.Buses == b.Buses && a.TracePulse == b.TracePulse
             && a.LineWidth == b.LineWidth && a.ChipsPerPage == b.ChipsPerPage;
 
-        private void OnOk(object? sender, RoutedEventArgs e)
-        {
-            ApplyChoices();
-            Close();
-        }
-
-        private void OnApply(object? sender, RoutedEventArgs e) => ApplyChoices();
-
-        private void OnCancel(object? sender, RoutedEventArgs e) => Close();
+        /// <summary>
+        /// Asks the main window to close the Settings tab this page is in.
+        /// </summary>
+        public void Close() => CloseRequested?.Invoke();
     }
 }

@@ -100,6 +100,7 @@ namespace RetroSchematic.Desktop
             if (_session == null && view != ViewDrawing)
                 return;
             _view = view;
+            _contextBarClosed = false;
             ShowWholeCard(view == ViewCard);
             Canvas.IsVisible = view == ViewDrawing || view == ViewCard;
             OriginalView.IsVisible = view == ViewOriginal;
@@ -115,6 +116,7 @@ namespace RetroSchematic.Desktop
             ReadBar.IsVisible = _session != null && view == ViewOriginal;
             ShowReviewPanel();
             FillPhotoPicker();
+            ShowContextBar();
             TbViewDrawing.IsChecked = view == ViewDrawing;
             TbViewCard.IsChecked = view == ViewCard;
             TbViewOriginal.IsChecked = view == ViewOriginal;

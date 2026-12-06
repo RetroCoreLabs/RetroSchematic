@@ -65,20 +65,16 @@ namespace RetroSchematic.Desktop.Tests
                 w.Show();
                 w.OpenSheet(_card);
                 SheetSession s = w.Session!;
-                Assert.That(w.PageTabStrip.IsVisible, Is.True);
-                Assert.That(w.PageTabStrip.Children.Count, Is.EqualTo(3), "the card tab and two pages");
+                Assert.That(w.PageTabStrip.Count, Is.EqualTo(3), "the card tab and two pages");
                 Assert.That(w.OriginalPageShown, Is.EqualTo(0), "page 1 is read from source 1");
 
                 // a click on the page 2 tab draws page 2, and the Original view follows it
-                // the tabs are laid out before they can be clicked
-                Avalonia.Threading.Dispatcher.UIThread.RunJobs();
-                ToggleButton tab2 = (ToggleButton)w.PageTabStrip.Children[2];
-                Click(w, tab2);
+                w.PageTabStrip.Show("page:1");
                 Assert.That(s.PageIndex, Is.EqualTo(1));
                 Assert.That(s.Drawing.Frames.ContainsKey("13D"), Is.True);
                 Assert.That(s.Drawing.Frames.ContainsKey("11D"), Is.False);
                 Assert.That(w.OriginalPageShown, Is.EqualTo(1), "page 2 is read from source 2");
-                Assert.That(((ToggleButton)w.PageTabStrip.Children[2]).IsChecked, Is.True);
+                Assert.That(w.PageTabStrip.SelectedKey, Is.EqualTo("page:1"));
                 BoardViewTests.Save(w, "pages-drawing-page2");
 
                 // Page Up goes back to page 1, Page Down forward again

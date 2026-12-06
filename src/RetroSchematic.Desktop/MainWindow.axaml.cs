@@ -14,6 +14,7 @@ using Avalonia.Controls.Primitives;     // ToggleButton
 using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.Platform.Storage;
+using RetroFrame.Avalonia.Themes;
 using RetroSchematic.Desktop.Controls;
 using RetroSchematic.Desktop.Themes;
 using RetroSchematic.Model;
@@ -47,6 +48,7 @@ namespace RetroSchematic.Desktop
         public MainWindow()
         {
             InitializeComponent();
+            BuildFrame();
             FillRecent();
             BuildThemeMenu();
             ShowStyleTicks(UiSettings.Instance.NdSymbols ? SymbolStyle.NorskData : SymbolStyle.Modern);
@@ -252,6 +254,9 @@ namespace RetroSchematic.Desktop
                 Title = "RetroSchematic - " + _session.Netlist.Sheet.Id + " " + _session.Netlist.Sheet.Title
                     + " (" + SheetSession.BusText(_session.Bus) + ")"
                     + (_session.Editor.Modified ? " (changed)" : "") + (editing ? " [edit]" : "");
+            // the title row shows what is being worked on: the card (style guide section 12)
+            SubjectText.Text = _session == null ? "" : _session.Netlist.Sheet.Id + "  " + _session.Netlist.Sheet.Title
+                + (_session.Editor.Modified ? "  (changed)" : "");
         }
 
         private void FillLists()
@@ -406,7 +411,7 @@ namespace RetroSchematic.Desktop
             {
                 ThemeDefinition t = themes[i];
                 MenuItem mi = new() { Header = t.DisplayName, Tag = t.Id, ToggleType = MenuItemToggleType.Radio };
-                mi.IsChecked = ThemeManager.Instance.Current != null && ThemeManager.Instance.Current.Id == t.Id;
+                mi.IsChecked = ThemeManager.Instance.ActiveThemeId == t.Id;
                 mi.Click += OnThemePicked;
                 items.Add(mi);
             }
@@ -452,7 +457,7 @@ namespace RetroSchematic.Desktop
             _session?.SetShowSupplyPorts(UiSettings.Instance.ShowSupplyPorts);
             Canvas.TracePulse = d.TracePulse;
             // a sheet with a theme of its own shows in it; the saved choice is not changed
-            if (ThemeManager.Instance.Current != null && !string.Equals(ThemeManager.Instance.Current.Id, d.Theme, StringComparison.OrdinalIgnoreCase))
+            if (!string.IsNullOrEmpty(d.Theme) && !string.Equals(ThemeManager.Instance.ActiveThemeId, d.Theme, StringComparison.OrdinalIgnoreCase))
                 ThemeManager.Instance.Apply(d.Theme, persist: false);
             Canvas.InvalidateVisual();
         }
@@ -529,38 +534,86 @@ namespace RetroSchematic.Desktop
         private void OnToggleSupplyPorts(object? sender, RoutedEventArgs e) => ToggleSupplyPorts();
 
         /// <summary>
-        /// Opens the settings window. Public so the window tests can use it.
+        /// Opens Settings as a tab of the page strip (RetroFrame SettingsTab): Appearance first (theme and tab
+        /// style, which apply at once), then Display (the display options, kept by Save), About last. Public
+        /// so the window tests can use it.
         /// </summary>
         /// <returns>
-        /// The window, shown.
+        /// The Display section's page; the one already open when the tab is open.
         /// </returns>
-        public SettingsWindow OpenSettings()
+        public SettingsPage OpenSettings()
         {
-            SettingsWindow w = new(_session);
-            w.Applied += () =>
+            if (_settingsPage != null)
+            {
+                PageTabs.Show(SettingsKey);
+                return _settingsPage;
+            }
+
+            SettingsPage page = new(_session);
+            page.Applied += () =>
             {
                 ApplyDisplay();
                 ShowEditState();
-                if (w.SaveProblem != null)
-                    StatusText.Text = w.SaveProblem;
+                if (page.SaveProblem != null)
+                    StatusText.Text = page.SaveProblem;
             };
-            KeepForSheet(w);
-            w.Show(this);
-            return w;
+            page.CloseRequested += CloseSettings;
+            RetroFrame.Avalonia.Controls.SettingsTab tab = new()
+            {
+                About = "RetroSchematic - Norsk Data card schematics, read from the drawings\n\n"
+                    + "Version " + BuildIdentity.Version + "\n" + BuildIdentity.CommitLine() + "\n"
+                    + "Built " + BuildIdentity.BuildDate + " " + BuildIdentity.BuildTime + "\n\n"
+                    + BuildIdentity.Copyright + "\nRetroCore Labs - https://github.com/RetroCoreLabs",
+                SaveCommand = new Run(() =>
+                {
+                    page.ApplyChoices();
+                    CloseSettings();
+                }),
+                CancelCommand = new Run(CloseSettings),
+            };
+            tab.Sections.Add(new RetroFrame.Avalonia.Controls.SettingsSection { Title = "Display", Content = page });
+            // where the files are, and Move data folder (UI style guide section 17); only when the app set up its
+            // folders at this start, so a test never shows or moves the user's folders
+            if (AppFiles.Current != null)
+                tab.Sections.Add(new RetroFrame.Avalonia.Controls.SettingsSection { Title = "Storage", Content = new RetroFrame.Avalonia.Controls.StorageSettings(AppFiles.Current) });
+            _settingsPage = page;
+            _settingsTab = tab;
+            PageTabs.Open(SettingsKey, "Settings", tab);
+            return page;
+        }
+
+        /// <summary>
+        /// Gets a value indicating whether the Settings tab is open, for tests.
+        /// </summary>
+        public bool SettingsOpen => _settingsPage != null;
+
+        // Closes the Settings tab, if it is open.
+        private void CloseSettings()
+        {
+            if (_settingsPage == null)
+                return;
+            _settingsPage = null;
+            _settingsTab = null;
+            PageTabs.Close(SettingsKey);
         }
 
         private void OnSettings(object? sender, RoutedEventArgs e) => OpenSettings();
 
         /// <summary>
-        /// Help > About: shows which build is running.
+        /// Help > About: opens Settings at About, its last section (UI style guide: About is the last section of
+        /// Settings), which shows which build is running.
         /// </summary>
-        /// <param name="sender">
-        /// The menu item.
-        /// </param>
-        /// <param name="e">
-        /// Not used.
-        /// </param>
-        private async void OnAbout(object? sender, RoutedEventArgs e) => await new AboutWindow().ShowDialog(this);
+        /// <returns>
+        /// The Settings tab, at About.
+        /// </returns>
+        public RetroFrame.Avalonia.Controls.SettingsTab ShowAbout()
+        {
+            OpenSettings();
+            _settingsTab!.SelectedSection = RetroFrame.Avalonia.Controls.SettingsTab.AboutTitle;
+            return _settingsTab;
+        }
+
+        private void OnAbout(object? sender, RoutedEventArgs e) => ShowAbout();
 
         /// <summary>
         /// The key of the signal the editing fields are for, or empty.
@@ -887,10 +940,9 @@ namespace RetroSchematic.Desktop
         {
             if (sender is MenuItem mi && mi.Tag is string id)
             {
-                string? problem = ThemeManager.Instance.Apply(id);
+                // applied and saved at once (the theme manager calls App.SaveTheme)
+                ThemeManager.Instance.Apply(id);
                 BuildThemeMenu();
-                if (problem != null)
-                    StatusText.Text = problem;
             }
         }
 
@@ -967,6 +1019,8 @@ namespace RetroSchematic.Desktop
 
         private void CloseSheetWindows()
         {
+            // the Settings tab changes the sheet it was opened for, so it closes with the sheet's windows
+            CloseSettings();
             // a copy: each Close takes the window out of the list
             Window[] open = _sheetWindows.ToArray();
             for (int i = 0; i < open.Length; i++)
@@ -1030,7 +1084,7 @@ namespace RetroSchematic.Desktop
                 return;
             try
             {
-                File.WriteAllText(path, SvgRenderer.Write(_session.Drawing, SchematicTheme.Find(ThemeManager.Instance.Current?.Id) ?? SchematicTheme.Default));
+                File.WriteAllText(path, SvgRenderer.Write(_session.Drawing, DrawingColours.Current()));
                 StatusText.Text = "Saved " + path;
             }
             catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException)
@@ -1691,9 +1745,9 @@ namespace RetroSchematic.Desktop
             for (int i = 0; i < names.Count; i++)
             {
                 if (i > 0)
-                    LevelBar.Children.Add(new TextBlock { Text = ">", VerticalAlignment = Avalonia.Layout.VerticalAlignment.Center, Classes = { "fluent-text" } });
+                    LevelBar.Children.Add(new TextBlock { Text = ">", VerticalAlignment = Avalonia.Layout.VerticalAlignment.Center });
                 int up = names.Count - 1 - i;
-                Button level = new() { Content = names[i], IsEnabled = up > 0, Classes = { "fluent-button" } };
+                Button level = new() { Content = names[i], IsEnabled = up > 0 };
                 level.Click += (s, a) =>
                 {
                     for (int k = 0; k < up; k++)

@@ -408,12 +408,12 @@ namespace RetroSchematic.Desktop.Controls
         /// <inheritdoc/>
         public override void Render(DrawingContext context)
         {
-            IBrush paper = Brush("FluentBackgroundSecondaryBrush", Brushes.White);
+            IBrush paper = Brush("UiPanelBrush", Brushes.White);
             context.FillRectangle(paper, new Rect(Bounds.Size));
             if (_bitmap == null)
             {
                 FormattedText t = new(EmptyText, System.Globalization.CultureInfo.CurrentCulture, FlowDirection.LeftToRight,
-                    Typeface.Default, 14, Brush("FluentTextSecondaryBrush", Brushes.Gray));
+                    Typeface.Default, 14, Brush("UiTextSecondaryBrush", Brushes.Gray));
                 context.DrawText(t, new Point(Math.Max(8, (Bounds.Width - t.Width) / 2), Math.Max(8, (Bounds.Height - t.Height) / 2)));
                 return;
             }
@@ -441,12 +441,12 @@ namespace RetroSchematic.Desktop.Controls
         // from the grid is dashed, a box set by hand is solid
         private void DrawOverlay(DrawingContext context)
         {
-            IBrush accent = Brush("FluentAccentBlueBrush", Brushes.SteelBlue);
-            IBrush pick = Brush("FluentSelectionHighlightBrush", Brushes.Orange);
+            IBrush accent = Brush("UiAccentBrush", Brushes.SteelBlue);
+            IBrush pick = Brush("UiSelectedBrush", Brushes.Orange);
             Color ac = accent is ISolidColorBrush sa ? sa.Color : Colors.SteelBlue;
             Color pc = pick is ISolidColorBrush sp ? sp.Color : Colors.Orange;
-            IBrush paper = Brush("FluentBackgroundPrimaryBrush", Brushes.White);
-            IBrush ink = Brush("FluentTextPrimaryBrush", Brushes.Black);
+            IBrush paper = Brush("UiWindowBrush", Brushes.White);
+            IBrush ink = Brush("UiTextBrush", Brushes.Black);
             for (int i = 0; Boxes != null && i < Boxes.Count; i++)
             {
                 PcbBox b = Boxes[i];
@@ -494,8 +494,8 @@ namespace RetroSchematic.Desktop.Controls
         {
             if (Finds == null)
                 return;
-            Color sure = Brush("FluentSuccessBorderBrush", Brushes.SeaGreen) is ISolidColorBrush s1 ? s1.Color : Colors.SeaGreen;
-            Color unsure = Brush("FluentWarningBorderBrush", Brushes.DarkOrange) is ISolidColorBrush s2 ? s2.Color : Colors.DarkOrange;
+            Color sure = Brush("UiSuccessBrush", Brushes.SeaGreen) is ISolidColorBrush s1 ? s1.Color : Colors.SeaGreen;
+            Color unsure = Brush("UiWarningBrush", Brushes.DarkOrange) is ISolidColorBrush s2 ? s2.Color : Colors.DarkOrange;
             for (int i = 0; i < Finds.Count; i++)
             {
                 FindMark f = Finds[i];
@@ -522,7 +522,7 @@ namespace RetroSchematic.Desktop.Controls
         {
             if (Fingers == null)
                 return;
-            IBrush mutedInk = Brush("FluentTextSecondaryBrush", Brushes.Gray);
+            IBrush mutedInk = Brush("UiTextSecondaryBrush", Brushes.Gray);
             Color muted = mutedInk is ISolidColorBrush sm ? sm.Color : Colors.Gray;
             for (int i = 0; i < Fingers.Count; i++)
             {

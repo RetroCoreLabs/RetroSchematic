@@ -128,6 +128,13 @@ namespace RetroSchematic.Desktop
                     return ControlAdd(argument);
                 case WindowTopics.ReviewState:
                     return WindowReply.FromText(ReviewStateText());
+                case WindowTopics.UiCommands:
+                    return WindowReply.FromText(CommandListText());
+                case WindowTopics.UiRun:
+                    {
+                        string? why = RunCommand(argument.Trim());
+                        return why == null ? WindowReply.FromText("Ran " + argument.Trim() + ".") : WindowReply.FromError(why);
+                    }
                 case WindowTopics.Save:
                     {
                         string? why = SaveCard();

@@ -52,13 +52,13 @@ namespace RetroSchematic.Desktop
             _ports.AddRange(session.Editor.PlanBlock(members));
             for (int i = 0; i < _ports.Count; i++)
             {
-                TextBox name = new() { Text = _ports[i].Name, Width = 150, Classes = { "fluent-textbox" } };
+                TextBox name = new() { Text = _ports[i].Name, Width = 150 };
                 string what = _ports[i].ToString();
                 what = what.Substring(_ports[i].Name.Length).Trim();
                 DockPanel row = new();
                 DockPanel.SetDock(name, Dock.Left);
                 row.Children.Add(name);
-                row.Children.Add(new TextBlock { Text = what, Margin = new Avalonia.Thickness(8, 0, 0, 0), VerticalAlignment = VerticalAlignment.Center, Classes = { "fluent-text" } });
+                row.Children.Add(new TextBlock { Text = what, Margin = new Avalonia.Thickness(8, 0, 0, 0), VerticalAlignment = VerticalAlignment.Center });
                 PortList.Children.Add(row);
                 _names.Add(name);
             }

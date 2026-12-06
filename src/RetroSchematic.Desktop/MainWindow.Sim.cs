@@ -75,7 +75,7 @@ namespace RetroSchematic.Desktop
                 _busPanel.Closed += (s, e) => _busPanel = null;
                 // it drives the open sheet's run: closed when another sheet is shown
                 KeepForSheet(_busPanel);
-                _busPanel.Show(this);
+                ShowTool(_busPanel, "bus-panel");
             }
             else
             {
@@ -193,7 +193,7 @@ namespace RetroSchematic.Desktop
                 _plot.Closed += (s, e) => _plot = null;
                 // it plots the open sheet's run: closed when another sheet is shown
                 KeepForSheet(_plot);
-                _plot.Show(this);
+                ShowTool(_plot, "signal-plot");
             }
             else
             {

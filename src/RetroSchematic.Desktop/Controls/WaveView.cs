@@ -105,13 +105,13 @@ namespace RetroSchematic.Desktop.Controls
         /// <inheritdoc/>
         public override void Render(DrawingContext context)
         {
-            IBrush paper = Brush(ThemeManager.SchematicPaperKey);
-            IBrush ink = Brush(ThemeManager.SchematicInkKey);
-            IBrush grid = Brush(ThemeManager.SchematicFrameKey);
-            IBrush zero = Brush(ThemeManager.ValueZeroKey);
-            IBrush one = Brush(ThemeManager.ValueOneKey);
-            IBrush unknown = Brush(ThemeManager.ValueUnknownKey);
-            IBrush floating = Brush(ThemeManager.ValueNotDrivenKey);
+            IBrush paper = Brush(DrawingColours.Key(SchematicColour.Paper));
+            IBrush ink = Brush(DrawingColours.Key(SchematicColour.Title));
+            IBrush grid = Brush(DrawingColours.Key(SchematicColour.ChipOutline));
+            IBrush zero = Brush(DrawingColours.Key(SchematicColour.ValueZero));
+            IBrush one = Brush(DrawingColours.Key(SchematicColour.ValueOne));
+            IBrush unknown = Brush(DrawingColours.Key(SchematicColour.ValueUnknown));
+            IBrush floating = Brush(DrawingColours.Key(SchematicColour.ValueNotDriven));
             context.FillRectangle(paper, new Rect(Bounds.Size));
             double w = PlotWidth;
             Pen gridPen = new(grid, 0.5, new DashStyle(new double[] { 2, 4 }, 0));

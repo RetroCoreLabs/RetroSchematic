@@ -42,11 +42,17 @@ namespace RetroSchematic.Desktop
         private SheetSession? _pagesOf;
         private bool _pageKeys;
         private string _overviewFrom = "";
+        private readonly System.Collections.Generic.List<string> _tabTitles = new();
 
         /// <summary>
         /// The page tabs (the overview tab first, then one per drawn page), for tests.
         /// </summary>
-        public Panel PageTabStrip => PageTabs;
+        public RetroFrame.Avalonia.Controls.PageTabs PageTabStrip => PageTabs;
+
+        /// <summary>
+        /// Gets the texts of the drawing tabs, left to right, for tests and the MCP server.
+        /// </summary>
+        public System.Collections.Generic.IReadOnlyList<string> PageTabTitles => _tabTitles;
 
         /// <summary>
         /// The overview's content, for tests.
@@ -201,28 +207,50 @@ namespace RetroSchematic.Desktop
         /// </summary>
         public void FillPageTabs()
         {
-            PageTabs.Children.Clear();
             PageSet? set = _session?.Pages;
             bool paged = _session != null && CardPages.HasPages(_session.Editor.Root);
-            // the page tabs pick a drawing page: they mean nothing on the PCB photos, so they are
-            // hidden there (the photo picker shows the board versions instead)
-            // the card's page tabs belong to the drawing, not to the original pages or the photos
-            PageTabs.IsVisible = set != null && _view != ViewFront && _view != ViewBack && _view != ViewOriginal;
-            if (set != null)
+            // the tabs are the shared RetroFrame strip: "Card" (the overview) and one per drawn page, or one
+            // "Drawing" tab for a sheet without pages; every tab shows the same drawing page, the tab picks which
+            // drawn page it draws. The strip stays on the photos too, because the view switch lives at its end.
+            _fillingTabs = true;
+            try
             {
-                ToggleButton overview = Tab("Card", "The card overview: its pages and the board photos (F4)", _view == ViewOverview);
-                overview.Click += (s, a) => ShowView(ViewOverview);
-                PageTabs.Children.Add(overview);
-                for (int i = 0; i < set.Pages.Count; i++)
+                System.Collections.Generic.List<string> keep = new() { SettingsKey };
+                _tabTitles.Clear();
+                string shown;
+                if (set == null)
                 {
-                    int index = i;
-                    DrawnPage page = set.Pages[i];
-                    string title = page.Title.Length > 28 ? page.Title.Substring(0, 27) + "..." : page.Title;
-                    ToggleButton tab = Tab(page.Id + "  " + title, "Page " + page.Id + ": " + page.Title + " (Page Up / Page Down)",
-                        _view != ViewOverview && index == _session!.PageIndex);
-                    tab.Click += (s, a) => ShowDrawnPage(index);
-                    PageTabs.Children.Add(tab);
+                    keep.Add("drawing");
+                    PageTabs.CloseAllExcept(keep);
+                    PageTabs.Open("drawing", "Drawing", DrawingPage);
+                    _tabTitles.Add("Drawing");
+                    shown = "drawing";
                 }
+                else
+                {
+                    keep.Add("card");
+                    for (int i = 0; i < set.Pages.Count; i++)
+                        keep.Add("page:" + i.ToString(CultureInfo.InvariantCulture));
+                    PageTabs.CloseAllExcept(keep);
+                    PageTabs.Open("card", "Card", DrawingPage);
+                    _tabTitles.Add("Card");
+                    for (int i = 0; i < set.Pages.Count; i++)
+                    {
+                        DrawnPage page = set.Pages[i];
+                        string title = page.Title.Length > 28 ? page.Title.Substring(0, 27) + "..." : page.Title;
+                        string key = "page:" + i.ToString(CultureInfo.InvariantCulture);
+                        PageTabs.Open(key, page.Id + "  " + title, DrawingPage);
+                        PageTabs.SetTitle(key, page.Id + "  " + title);
+                        _tabTitles.Add(page.Id + "  " + title);
+                        PageTabs.SetDetail(key, page.Title);
+                    }
+                    shown = _view == ViewOverview ? "card" : "page:" + _session!.PageIndex.ToString(CultureInfo.InvariantCulture);
+                }
+                PageTabs.Show(shown);
+            }
+            finally
+            {
+                _fillingTabs = false;
             }
             bool editing = _session != null && !_session.Editor.ReadOnly;
             ConvertPagesItem.IsEnabled = editing && !paged && _session!.Editor.LevelPath.Count == 0;
@@ -235,14 +263,6 @@ namespace RetroSchematic.Desktop
             OverviewItem.IsEnabled = _session != null;
             if (_view == ViewOverview)
                 FillOverview();
-        }
-
-        private static ToggleButton Tab(string text, string tip, bool on)
-        {
-            ToggleButton t = new() { Content = text, IsChecked = on, Padding = new Avalonia.Thickness(10, 3) };
-            t.Classes.Add("toolbar-button");
-            ToolTip.SetTip(t, tip);
-            return t;
         }
 
         private void OnToggleSplitPages(object? sender, RoutedEventArgs e)
@@ -300,7 +320,6 @@ namespace RetroSchematic.Desktop
                 if (page.Source != null && n.Sources != null && page.Source <= n.Sources.Count)
                     line += "   read from " + PageTitle(n.Sources[page.Source.Value - 1], page.Source.Value - 1);
                 Button b = new() { Content = line, HorizontalAlignment = HorizontalAlignment.Stretch, HorizontalContentAlignment = HorizontalAlignment.Left };
-                b.Classes.Add("fluent-button");
                 int first = set.FirstOfCardPage(page.Id);
                 b.Click += (s, a) => ShowDrawnPage(Math.Max(0, first));
                 OverviewPanel.Children.Add(b);
@@ -311,7 +330,6 @@ namespace RetroSchematic.Desktop
                         continue;
                     int index = d;
                     Button sub = new() { Content = "      drawn page " + set.Pages[d].Id + ": " + set.Pages[d].Parts.Count.ToString(CultureInfo.InvariantCulture) + " parts", HorizontalAlignment = HorizontalAlignment.Left };
-                    sub.Classes.Add("fluent-button");
                     sub.Click += (s, a) => ShowDrawnPage(index);
                     OverviewPanel.Children.Add(sub);
                 }
@@ -357,7 +375,8 @@ namespace RetroSchematic.Desktop
         private static TextBlock Text(string text, bool header)
         {
             TextBlock t = new() { Text = text, TextWrapping = TextWrapping.Wrap };
-            t.Classes.Add(header ? "fluent-text-header" : "fluent-text");
+            if (header)
+                t.Classes.Add("section");
             return t;
         }
 
@@ -425,26 +444,15 @@ namespace RetroSchematic.Desktop
         // one line of text from a small dialog, or null when cancelled
         private async Task<string?> AskLine(string title, string question, string start)
         {
-            TextBox box = Box(start, "");
-            Window dialog = new() { Title = title, Width = 420, SizeToContent = SizeToContent.Height };
-            dialog.Bind(BackgroundProperty, dialog.GetResourceObservable("FluentBackgroundPrimaryBrush"));
-            string? answer = null;
-            StackPanel p = new() { Margin = new Avalonia.Thickness(14), Spacing = 8 };
-            p.Children.Add(new TextBlock { Text = question, TextWrapping = TextWrapping.Wrap });
-            p.Children.Add(box);
-            StackPanel buttons = new() { Orientation = Orientation.Horizontal, Spacing = 6, HorizontalAlignment = HorizontalAlignment.Right };
-            Button ok = new() { Content = "OK", IsDefault = true };
-            ok.Classes.Add("fluent-button");
-            ok.Click += (s, a) => { answer = box.Text; dialog.Close(); };
-            Button cancel = new() { Content = "Cancel", IsCancel = true };
-            cancel.Classes.Add("fluent-button");
-            cancel.Click += (s, a) => dialog.Close();
-            buttons.Children.Add(ok);
-            buttons.Children.Add(cancel);
-            p.Children.Add(buttons);
-            dialog.Content = p;
-            await dialog.ShowDialog(this);
-            return string.IsNullOrWhiteSpace(answer) ? null : answer.Trim();
+            // RetroFrame's text question: centred on this window, Enter and Esc, the main button waits for a text
+            return await RetroFrame.Avalonia.Controls.Dialogs.AskTextAsync(this, new RetroFrame.Avalonia.Controls.DialogRequest
+            {
+                AppName = "RetroSchematic",
+                Heading = title,
+                Text = question,
+                Input = start,
+                Buttons = new[] { "OK" },
+            });
         }
     }
 }

@@ -64,18 +64,20 @@ namespace RetroSchematic.Desktop.Tests
         }
 
         [AvaloniaTest]
-        public void OpeningAnotherSheet_ClosesTheBoardAndSettingsWindowsOfTheOldOne()
+        public void OpeningAnotherSheet_ClosesTheBoardWindowAndSettingsTabOfTheOldOne()
         {
             MainWindow w = new();
             w.Show();
             w.OpenSheet(Sheet2A50);
             BoardWindow board = w.OpenBoardWindow()!;
-            SettingsWindow settings = w.OpenSettings();
-            Assert.That(board.IsVisible && settings.IsVisible, Is.True);
+            SettingsPage settings = w.OpenSettings();
+            Assert.That(board.IsVisible && w.SettingsOpen, Is.True);
+            Assert.That(w.PageTabStrip.SelectedKey, Is.EqualTo("settings"), "Settings opens as a tab");
 
             w.OpenSheet(Sheet3207);
             Assert.That(board.IsVisible, Is.False, "the Board window would change a sheet no longer shown");
-            Assert.That(settings.IsVisible, Is.False, "the Settings window would change a sheet no longer shown");
+            Assert.That(w.SettingsOpen, Is.False, "the Settings tab would change a sheet no longer shown");
+            Assert.That(w.PageTabTitles, Does.Not.Contain("Settings"));
             w.Close();
         }
 

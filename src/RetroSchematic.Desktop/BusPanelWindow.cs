@@ -37,7 +37,7 @@ namespace RetroSchematic.Desktop
             Icon = new WindowIcon(Avalonia.Platform.AssetLoader.Open(new Uri("avares://RetroSchematic/Assets/RetroSchematic.ico")));
             Width = 760;
             Height = 520;
-            this.Bind(BackgroundProperty, this.GetResourceObservable("FluentBackgroundPrimaryBrush"));
+            this.Bind(BackgroundProperty, this.GetResourceObservable("UiWindowBrush"));
             MachineBus sheetBus = main.Session?.Netlist.Sheet.Bus ?? MachineBus.Unknown;
             _bus.SelectedIndex = sheetBus == MachineBus.Nd100 ? 1 : 0;
 

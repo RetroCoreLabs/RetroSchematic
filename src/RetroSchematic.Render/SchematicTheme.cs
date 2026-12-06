@@ -386,6 +386,32 @@ namespace RetroSchematic.Render
         }
 
         /// <summary>
+        /// A set of colours that is not one of the rows above: the window's drawing colours in use now (the user's
+        /// own set, say), so the SVG export draws what the screen shows. It is not added to <see cref="All"/>.
+        /// </summary>
+        /// <param name="id">
+        /// A name for the set.
+        /// </param>
+        /// <param name="dark">
+        /// True for dark paper.
+        /// </param>
+        /// <param name="colours">
+        /// One #RRGGBB per <see cref="SchematicColour"/>, in the enum's order.
+        /// </param>
+        /// <returns>
+        /// The set.
+        /// </returns>
+        /// <exception cref="ArgumentException">
+        /// The number of colours is not the number of <see cref="SchematicColour"/> values.
+        /// </exception>
+        public static SchematicTheme FromColours(string id, bool dark, string[] colours)
+        {
+            if (colours.Length != Enum.GetValues<SchematicColour>().Length)
+                throw new ArgumentException("A set of schematic colours needs one per colour; " + colours.Length + " given.", nameof(colours));
+            return new SchematicTheme(id, dark, (string[])colours.Clone());
+        }
+
+        /// <summary>
         /// A colour of this theme as #RRGGBB.
         /// </summary>
         /// <param name="colour">

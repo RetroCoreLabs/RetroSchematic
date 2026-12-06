@@ -73,7 +73,7 @@ namespace RetroSchematic.Desktop.Tests
             try
             {
                 IList<McpClientTool> list = Wait(Task.Run(async () => await b.ListToolsAsync()));
-                Assert.That(list.Count, Is.EqualTo(140));
+                Assert.That(list.Count, Is.EqualTo(142), "ui_commands and ui_run added 2026-12-06");
 
                 // client A opens a sheet: the window shows it
                 CallToolResult opened = Call(a, "open_sheet", new Dictionary<string, object?> { ["path"] = Sheet, ["edit"] = true });
@@ -99,7 +99,7 @@ namespace RetroSchematic.Desktop.Tests
                 Assert.That(w.Session.Editor.Modified, Is.True);
                 Assert.That(w.UndoItem.IsEnabled, Is.True, "the window's Undo knows the MCP edit");
                 Assert.That(w.Title, Does.Contain("(changed)"));
-                w.UndoItem.RaiseEvent(new RoutedEventArgs(Avalonia.Controls.MenuItem.ClickEvent));
+                Press.On(w.UndoItem);
                 Dispatcher.UIThread.RunJobs();
                 Part back = w.Session.Editor.FindPart(part)!;
                 Assert.That(back.Position == null || back.Position.X != 12.0, Is.True, "the move was undone in the window");

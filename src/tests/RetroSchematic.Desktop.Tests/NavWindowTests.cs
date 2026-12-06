@@ -38,7 +38,7 @@ namespace RetroSchematic.Desktop.Tests
             Assert.That(ToolTip.GetTip(back), Is.EqualTo("Back to 11D 7402 (Alt+Left)"));
             Assert.That(forward.IsEnabled, Is.False);
 
-            back.RaiseEvent(new Avalonia.Interactivity.RoutedEventArgs(Button.ClickEvent));
+            Press.On(back);
             Assert.That(w.Session!.Selected, Is.EqualTo("part:11D"));
             Assert.That(w.Session.Traced, Is.Empty);
             Assert.That(canvas.ViewCentre.X, Is.EqualTo(chipView.X).Within(0.5));
@@ -46,7 +46,7 @@ namespace RetroSchematic.Desktop.Tests
             Assert.That(forward.IsEnabled, Is.True);
             Assert.That(ToolTip.GetTip(forward), Is.EqualTo("Forward to /LEV12 (Alt+Right)"));
 
-            w.FindControl<Button>("DetailsForward")!.RaiseEvent(new Avalonia.Interactivity.RoutedEventArgs(Button.ClickEvent));
+            Press.On(w.FindControl<Button>("DetailsForward")!);
             Assert.That(w.Session.Selected, Is.EqualTo("net:LEV12_0"));
             Assert.That(w.Session.Traced, Is.EqualTo("LEV12_0"));
             w.Close();

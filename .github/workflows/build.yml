@@ -5,6 +5,10 @@ on:
     branches: [master]
   pull_request:
 
+env:
+  # The RetroFrame branch, tag or commit the build uses. `main` follows whatever RetroFrame is now.
+  RETROFRAME_REF: main
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -21,6 +25,25 @@ jobs:
       - uses: actions/setup-dotnet@v6
         with:
           global-json-file: src/global.json
+      # RetroFrame (the shared UI package, RetroFrame.Avalonia 0.1.0-local.*) is not on nuget.org yet:
+      # check it out, pack it into a folder feed and point the nuget.config source `local` at it (the
+      # repository file names a folder beside the checkout, which does not exist on a runner). Done
+      # as RetroCommander's build.yml does. When RetroFrame is on nuget.org, delete these two steps
+      # and the `local` source in src/nuget.config.
+      - uses: actions/checkout@v7
+        with:
+          repository: RetroCoreLabs/RetroFrame
+          ref: ${{ env.RETROFRAME_REF }}
+          path: retroframe
+      - name: Pack RetroFrame into a feed folder
+        shell: bash
+        working-directory: .
+        run: |
+          set -e
+          stamp=$(date -u +%Y%m%d%H%M%S)
+          dotnet pack retroframe/src/RetroFrame.slnx -c Release -nodeReuse:false -o "$RUNNER_TEMP/localfeed" -p:VersionSuffix="local.$stamp"
+          dotnet nuget update source local --source "$RUNNER_TEMP/localfeed" --configfile src/nuget.config
+          ls "$RUNNER_TEMP/localfeed"
       # dotnet test builds only the test projects and what they use, so the command-line tool
       # is built on its own for the sheet check below.
       - name: Build

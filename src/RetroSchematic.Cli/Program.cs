@@ -67,6 +67,18 @@ namespace RetroSchematic.Cli
             "retroschematic readings sheet <folder> <sheet>            check them and write every read block into the sheet (saved,\n" +
             "    file stamp raised); the same as tools/card-readings.py check / sheet\n";
 
+        // The folder settings.json is read from: the data root's Settings folder when the file is there or no older
+        // copy exists, else the roaming folder older versions used. The command-line tool only reads, so it copies
+        // nothing; the window program does the copy at its start.
+        private static string SettingsFolder()
+        {
+            RetroFrame.Storage.AppFolders folders = RetroFrame.Storage.AppFolders.For("RetroSchematic");
+            if (File.Exists(Path.Combine(folders.Settings, "settings.json")) || folders.Old == null
+                || !File.Exists(Path.Combine(folders.Old, "settings.json")))
+                return folders.Settings;
+            return folders.Old;
+        }
+
         /// <summary>
         /// Entry point.
         /// </summary>
@@ -89,6 +101,9 @@ namespace RetroSchematic.Cli
 
             // the fixed numbers (page split, wire limits) from the settings file the window and
             // the MCP server read too; a broken file is said, and the defaults are used
+            // read from where the window keeps it (UI style guide section 17: the Settings folder of the data root),
+            // or from the old roaming folder while the window has not copied it over yet; a test chose its own folder
+            ToolSettings.DirectoryOverride ??= SettingsFolder();
             string? settingsProblem = ToolSettings.LoadDefaultFile();
             if (settingsProblem != null)
                 Console.Error.WriteLine(settingsProblem);

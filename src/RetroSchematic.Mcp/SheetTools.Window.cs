@@ -75,6 +75,36 @@ namespace RetroSchematic.Mcp
         }
 
         /// <summary>
+        /// Lists the window's named commands.
+        /// </summary>
+        /// <param name="window">
+        /// The window's process number, or empty.
+        /// </param>
+        /// <returns>
+        /// One command per line.
+        /// </returns>
+        [McpServerTool(Name = "ui_commands"), Description("Every named command of the running window (ui.thing.verb, as the UI style guide names them): one per menu item and button, with '(off now)' when it cannot be used at the moment, and what it does. Run one with ui_run.")]
+        public Task<string> UiCommands([Description("The window's process number from window_list; may be left empty")] string? window = null)
+            => AskText(window, WindowTopics.UiCommands);
+
+        /// <summary>
+        /// Runs one named command in the window.
+        /// </summary>
+        /// <param name="name">
+        /// The command's name.
+        /// </param>
+        /// <param name="window">
+        /// The window's process number, or empty.
+        /// </param>
+        /// <returns>
+        /// The window's answer.
+        /// </returns>
+        [McpServerTool(Name = "ui_run"), Description("Run one named command in the running window exactly as a click on its menu item or button does (the same code runs; a command that asks a question opens the question in the window). The names are in ui_commands.")]
+        public Task<string> UiRun([Description("The command's name, for example ui.view.drawing")] string name,
+            [Description("The window's process number from window_list; may be left empty")] string? window = null)
+            => AskControl(window, WindowTopics.UiRun, name);
+
+        /// <summary>
         /// The topics the window answers.
         /// </summary>
         /// <param name="window">

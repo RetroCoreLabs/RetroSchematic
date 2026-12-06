@@ -46,7 +46,7 @@ namespace RetroSchematic.Desktop
             Icon = new WindowIcon(Avalonia.Platform.AssetLoader.Open(new Uri("avares://RetroSchematic/Assets/RetroSchematic.ico")));
             Width = 1100;
             Height = 600;
-            this.Bind(BackgroundProperty, this.GetResourceObservable("FluentBackgroundPrimaryBrush"));
+            this.Bind(BackgroundProperty, this.GetResourceObservable("UiWindowBrush"));
 
             Button run = new() { Content = "Run" };
             run.Click += (s, e) => _main.SimRun();

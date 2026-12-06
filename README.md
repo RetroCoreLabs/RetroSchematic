@@ -46,7 +46,7 @@ was read from, and the tools that check and draw it.
 - **See the connectors** - backplane and front connectors are drawn as parts and wired to the
   chips, with ND's bus signal names from the bus catalogues.
 - **See the real card** - switch between the drawing, the original scanned page and photos of
-  the board's front and back (toolbar or F5-F8), each with its own zoom. File > Board info
+  the board's front and back (the view switch at the right end of the page tabs, or F5-F8), each with its own zoom. File > Board info
   holds the board's facts (part number, print and ECO version, size, layers), its connectors
   and its switches with what each lever does; a `.rsx` file carries all of it, photos included.
   Board facts and photos can be imported from the ND PCB catalogue (`pcb.json`).
@@ -262,8 +262,11 @@ there is nothing else to start.** It listens on 127.0.0.1 only (nothing from the
 reach it), at `http://127.0.0.1:5720/mcp`, with the MCP streamable HTTP transport, and it stops
 when the window closes.
 
-The port is `mcp.port` in the settings file `%APPDATA%\RetroSchematic\settings.json` (the same
-file the window's Settings page edits; default 5720). If the port is already taken - a second
+The port is `mcp.port` in the settings file `settings.json` in the `Settings` folder of
+RetroSchematic's data folder (the same file the window's Settings tab edits; default 5720). The
+data folder is `RetroSchematic` in your user folder, unless the pointer file `data-root.json` there
+names another place; older versions kept the file in the roaming application folder, and the
+window copies it over once. If the port is already taken - a second
 RetroSchematic window, or another program - that window says so in its status bar and does not
 serve; it never picks another port on its own. The first window keeps serving.
 

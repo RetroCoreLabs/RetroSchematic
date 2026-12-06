@@ -1,0 +1,15 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="RetroSchematic.Desktop.SettingsPage">
+  <!-- The Display section of the Settings tab (RetroFrame SettingsTab, UI style guide section 5): every display
+       option in two columns, the defaults for all sheets (kept by the app) and this sheet's own values (kept in
+       the sheet file's "display" section, each one may be "Use default"). Which value applies is
+       DisplaySettings.Resolve in the library; this page only shows the choices. Save and Cancel are the
+       Settings tab's own buttons. Every colour is a {DynamicResource} brush from RetroFrame's theme. The rows
+       are built in SettingsPage.axaml.cs. -->
+  <DockPanel>
+    <TextBlock DockPanel.Dock="Top" TextWrapping="Wrap" Margin="0,0,0,8"
+               Text="A sheet's own value wins over the default. Changing a value for this sheet marks it as changed (save it to keep it); it never changes what is connected."/>
+    <Grid x:Name="Rows" ColumnDefinitions="200,190,190" Margin="8"/>
+  </DockPanel>
+</UserControl>

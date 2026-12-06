@@ -12,8 +12,8 @@ using System.Text.Json;
 namespace RetroSchematic.Desktop.Themes
 {
     /// <summary>
-    /// Saved preferences, one JSON file at %APPDATA%\RetroSchematic\ui-settings.json (the same
-    /// arrangement as RetroCommander). Change a property and call <see cref="Save"/>.
+    /// Saved preferences, one JSON file, ui-settings.json, in the Settings folder of the data root (AppFiles, UI style
+    /// guide section 17; the same arrangement as RetroCommander). Change a property and call <see cref="Save"/>.
     /// </summary>
     public sealed class UiSettings
     {
@@ -25,8 +25,9 @@ namespace RetroSchematic.Desktop.Themes
         public const int RecentMax = 10;
 
         /// <summary>
-        /// For tests: when set, settings are read from and written to this folder instead of
-        /// %APPDATA%, so a test run never touches the user's own preferences.
+        /// The folder the file is read from and written to: set at start to the data root's Settings folder (AppFiles),
+        /// or by a test to a folder of its own, so a test run never touches the user's own preferences. Null means the
+        /// roaming application folder older versions used.
         /// </summary>
         internal static string? DirectoryOverride { get; set; }
 
@@ -36,7 +37,8 @@ namespace RetroSchematic.Desktop.Themes
         public static UiSettings Instance => s_instance ??= Load();
 
         /// <summary>
-        /// Theme id (see <see cref="ThemeManager.Themes"/>); null = Light.
+        /// The theme choice as RetroFrame's theme manager saves it (mode and the light and dark theme); an older single
+        /// theme id is understood too; null = follow Windows.
         /// </summary>
         public string? Theme { get; set; }
 
@@ -108,6 +110,12 @@ namespace RetroSchematic.Desktop.Themes
         /// path in lower case, the value the names of the folded blocks.
         /// </summary>
         public System.Collections.Generic.Dictionary<string, System.Collections.Generic.List<string>> HiddenBlocks { get; set; } = new();
+
+        /// <summary>
+        /// Gets or sets the size and place of each tool window, by the window's name (<c>board</c>, <c>bus-panel</c>,
+        /// <c>bus-use</c>, <c>card-library</c>, <c>signal-plot</c>), so it opens where it was (UI style guide section 5).
+        /// </summary>
+        public System.Collections.Generic.Dictionary<string, RetroFrame.Avalonia.Controls.WindowPlacement> WindowPlaces { get; set; } = new();
 
         /// <summary>
         /// Why the settings file could not be read, or null. The program still starts with the
@@ -228,6 +236,7 @@ namespace RetroSchematic.Desktop.Themes
                 // a hand-edited file may say null for a list; the program needs them there
                 s.RecentSheets ??= new System.Collections.Generic.List<string>();
                 s.HiddenBlocks ??= new System.Collections.Generic.Dictionary<string, System.Collections.Generic.List<string>>();
+                s.WindowPlaces ??= new System.Collections.Generic.Dictionary<string, RetroFrame.Avalonia.Controls.WindowPlacement>();
                 return s;
             }
             catch (JsonException e)

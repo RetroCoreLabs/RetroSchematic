@@ -9,6 +9,7 @@ using Avalonia.Controls;
 using Avalonia.Headless.NUnit;
 using Avalonia.Media.Imaging;
 using NUnit.Framework;
+using RetroFrame.Avalonia.Themes;
 using RetroSchematic.Desktop.Themes;
 using RetroSchematic.Render;
 

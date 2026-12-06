@@ -1,9 +1,8 @@
 <Application xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              x:Class="RetroSchematic.Desktop.App">
-  <!-- The theme variant is chosen at run time by Themes/ThemeManager.cs (Light, Dark, Solarized
-       Dark, Nord, Retro Green, Amber CRT, Synthwave '84, High Contrast) from the saved
-       preference. Do NOT set RequestedThemeVariant here. -->
+  <!-- The theme is chosen at run time by RetroFrame's ThemeManager (App.axaml.cs) from the saved
+       choice; the first run follows Windows. Do NOT set RequestedThemeVariant here. -->
   <Application.Resources>
     <ResourceDictionary>
       <ResourceDictionary.MergedDictionaries>
@@ -15,7 +14,10 @@
     <FluentTheme />
     <!-- the DataGrid styles must be included or a DataGrid does not draw at all -->
     <StyleInclude Source="avares://Avalonia.Controls.DataGrid/Themes/Fluent.xaml"/>
-    <StyleInclude Source="avares://RetroSchematic/Styles/FluentTheme.axaml"/>
+    <!-- the shared look of every Retro app (RetroFrame: theme colours, fonts, text sizes,
+         buttons, lists, data grid, frame parts), then RetroSchematic's own -->
+    <StyleInclude Source="avares://RetroFrame.Avalonia/Styles/RetroFrame.axaml"/>
+    <StyleInclude Source="avares://RetroSchematic/Styles/AppStyles.axaml"/>
     <StyleInclude Source="avares://RetroSchematic/Styles/Details.axaml"/>
     <StyleInclude Source="avares://RetroSchematic/Styles/SideList.axaml"/>
   </Application.Styles>

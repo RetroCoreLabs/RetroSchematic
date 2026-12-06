@@ -10,6 +10,7 @@ using Avalonia.Controls;
 using Avalonia.Headless;
 using Avalonia.Headless.NUnit;
 using NUnit.Framework;
+using RetroFrame.Avalonia.Themes;
 using RetroSchematic.Desktop.Themes;
 using RetroSchematic.Model;
 using RetroSchematic.Render;
@@ -302,7 +303,7 @@ namespace RetroSchematic.Desktop.Tests
                 // (RunJobs) ran a render tick that sometimes never came back (see docs/BUGS.md B1).
                 ThemeManager.Instance.Apply(themes[i], persist: false);
                 using Avalonia.Media.Imaging.WriteableBitmap? frame = w.CaptureRenderedFrame();
-                frame?.Save(Path.Combine(folder, name + "-" + themes[i].ToLowerInvariant() + ".png"));
+                frame?.Save(Path.Combine(folder, name + "-" + themes[i].ToLowerInvariant() + ".png"), Avalonia.Media.Imaging.PngBitmapEncoderOptions.Default);
             }
             ThemeManager.Instance.Apply("Light", persist: false);
             canvas.TracePulse = true;

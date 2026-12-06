@@ -269,8 +269,8 @@ version). A new program that writes sheet files must raise the stamp too.
   | `chipsPerPage` | a whole number, at least 1 | A block with more chips than this is split into pages on this sheet (2026-11-29); missing = the settings file's `pages.chipsPerPage` (default 16). Layout only |
 
   The program's other fixed numbers are not in the sheet: they are in one settings file,
-  `settings.json` beside the window's `ui-settings.json` (%APPDATA%\RetroSchematic), read by the
-  window (Settings, "Fixed numbers"), the command-line tool (`retroschematic settings` lists them)
+  `settings.json` beside the window's `ui-settings.json` (the `Settings` folder of RetroSchematic's
+  data folder; see the README), read by the window (Settings, "Fixed numbers"), the command-line tool (`retroschematic settings` lists them)
   and the MCP server alike. Each entry has its key, value, default, unit and reason; a missing file
   or entry is the default, which gives exactly the results the program gave before the file:
   `pages.chipsPerPage` 16, `layout.maxWiredPins` 6, `layout.wireReach` 420, `wholeCard.longHop`

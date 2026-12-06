@@ -5,7 +5,7 @@
 
   The left panel (MainWindow.axaml): the search box, the Parts / Signals / Found tabs and their
   lists (rows built by Controls/SideList.cs). It uses the same heading, font sizes and paddings
-  as the Details panel (Styles/Details.axaml). Every colour is a theme resource (ThemeManager);
+  as the Details panel (Styles/Details.axaml). Every colour is a theme resource (RetroFrame's theme);
   nothing here names a colour.
 -->
 <Styles xmlns="https://github.com/avaloniaui"
@@ -13,18 +13,18 @@
 
   <!-- the search box: a magnifier on the left, a clear button on the right -->
   <Style Selector="Border.side-search">
-    <Setter Property="Background" Value="{DynamicResource FluentBackgroundPrimaryBrush}"/>
-    <Setter Property="BorderBrush" Value="{DynamicResource FluentBorderLightBrush}"/>
+    <Setter Property="Background" Value="{DynamicResource UiWindowBrush}"/>
+    <Setter Property="BorderBrush" Value="{DynamicResource UiLineBrush}"/>
     <Setter Property="BorderThickness" Value="1"/>
     <Setter Property="CornerRadius" Value="6"/>
     <Setter Property="Margin" Value="8,8,8,6"/>
     <Setter Property="Padding" Value="8,0,2,0"/>
   </Style>
   <Style Selector="Border.side-search:focus-within">
-    <Setter Property="BorderBrush" Value="{DynamicResource FluentAccentBlueBrush}"/>
+    <Setter Property="BorderBrush" Value="{DynamicResource UiAccentBrush}"/>
   </Style>
   <Style Selector="Path.side-search-icon">
-    <Setter Property="Stroke" Value="{DynamicResource FluentTextSecondaryBrush}"/>
+    <Setter Property="Stroke" Value="{DynamicResource UiTextSecondaryBrush}"/>
     <Setter Property="StrokeThickness" Value="1.6"/>
     <Setter Property="Width" Value="14"/>
     <Setter Property="Height" Value="14"/>
@@ -34,12 +34,12 @@
   <!-- the text box inside draws no frame of its own: the border round it is the frame -->
   <Style Selector="TextBox.side-search-text">
     <Setter Property="Background" Value="Transparent"/>
-    <Setter Property="Foreground" Value="{DynamicResource FluentTextPrimaryBrush}"/>
+    <Setter Property="Foreground" Value="{DynamicResource UiTextBrush}"/>
     <Setter Property="BorderThickness" Value="0"/>
     <Setter Property="Padding" Value="6,6"/>
     <Setter Property="MinHeight" Value="0"/>
-    <Setter Property="FontFamily" Value="{DynamicResource FluentFontFamily}"/>
-    <Setter Property="FontSize" Value="{DynamicResource FluentFontSize}"/>
+    <Setter Property="FontFamily" Value="{DynamicResource UiFont}"/>
+    <Setter Property="FontSize" Value="{DynamicResource UiTextBody}"/>
     <Setter Property="VerticalContentAlignment" Value="Center"/>
   </Style>
   <Style Selector="TextBox.side-search-text:pointerover /template/ Border#PART_BorderElement">
@@ -50,8 +50,8 @@
     <Setter Property="Background" Value="Transparent"/>
     <Setter Property="BorderThickness" Value="0"/>
   </Style>
-  <Style Selector="TextBox.side-search-text /template/ TextBlock#PART_Watermark">
-    <Setter Property="Foreground" Value="{DynamicResource FluentTextSecondaryBrush}"/>
+  <Style Selector="TextBox.side-search-text /template/ TextBlock#PART_Placeholder">
+    <Setter Property="Foreground" Value="{DynamicResource UiTextSecondaryBrush}"/>
   </Style>
   <Style Selector="Button.side-clear">
     <Setter Property="Background" Value="Transparent"/>
@@ -64,10 +64,10 @@
     <Setter Property="VerticalAlignment" Value="Center"/>
   </Style>
   <Style Selector="Button.side-clear:pointerover /template/ ContentPresenter">
-    <Setter Property="Background" Value="{DynamicResource FluentHoverHighlightBrush}"/>
+    <Setter Property="Background" Value="{DynamicResource UiHoverBrush}"/>
   </Style>
   <Style Selector="Button.side-clear Path">
-    <Setter Property="Stroke" Value="{DynamicResource FluentTextSecondaryBrush}"/>
+    <Setter Property="Stroke" Value="{DynamicResource UiTextSecondaryBrush}"/>
     <Setter Property="StrokeThickness" Value="1.6"/>
     <Setter Property="Stretch" Value="Uniform"/>
   </Style>
@@ -79,27 +79,27 @@
   </Style>
   <!-- the strip behind the tabs is the header bar colour of a Details card, with its bottom line -->
   <Style Selector="TabControl.side-tabs /template/ ItemsPresenter#PART_ItemsPresenter > WrapPanel">
-    <Setter Property="Background" Value="{DynamicResource FluentSurfaceAltBrush}"/>
+    <Setter Property="Background" Value="{DynamicResource UiPanelBrush}"/>
   </Style>
   <!-- the accent line sits on the bottom edge of the strip, not under the text -->
   <Style Selector="TabControl.side-tabs TabItem /template/ Border#PART_SelectedPipe">
     <Setter Property="Margin" Value="0,0,0,-7"/>
   </Style>
   <Style Selector="TabControl.side-tabs TabItem">
-    <Setter Property="FontSize" Value="{DynamicResource FluentFontSize}"/>
+    <Setter Property="FontSize" Value="{DynamicResource UiTextBody}"/>
     <Setter Property="Padding" Value="12,6"/>
     <Setter Property="Cursor" Value="Hand"/>
   </Style>
   <Style Selector="TabControl.side-tabs TabItem:selected">
-    <Setter Property="Foreground" Value="{DynamicResource FluentTextPrimaryBrush}"/>
+    <Setter Property="Foreground" Value="{DynamicResource UiTextBrush}"/>
   </Style>
 
   <!-- the lists: no frame, alternating shading, hover, a clear chosen row -->
   <Style Selector="ListBox.side-list">
-    <Setter Property="Background" Value="{DynamicResource FluentBackgroundPrimaryBrush}"/>
+    <Setter Property="Background" Value="{DynamicResource UiWindowBrush}"/>
     <!-- the top line closes the tab strip above, as the line under a Details card header -->
     <Setter Property="BorderThickness" Value="0,1,0,0"/>
-    <Setter Property="BorderBrush" Value="{DynamicResource FluentBorderLightBrush}"/>
+    <Setter Property="BorderBrush" Value="{DynamicResource UiLineBrush}"/>
     <Setter Property="Padding" Value="0"/>
   </Style>
   <Style Selector="ListBox.side-list ListBoxItem">
@@ -111,17 +111,17 @@
     <Setter Property="Background" Value="Transparent"/>
   </Style>
   <Style Selector="ListBox.side-list ListBoxItem:nth-child(2n)">
-    <Setter Property="Background" Value="{DynamicResource FluentBackgroundSecondaryBrush}"/>
+    <Setter Property="Background" Value="{DynamicResource UiPanelBrush}"/>
   </Style>
   <Style Selector="ListBox.side-list ListBoxItem:pointerover /template/ ContentPresenter#PART_ContentPresenter">
-    <Setter Property="Background" Value="{DynamicResource FluentHoverHighlightBrush}"/>
+    <Setter Property="Background" Value="{DynamicResource UiHoverBrush}"/>
   </Style>
   <Style Selector="ListBox.side-list ListBoxItem:selected /template/ ContentPresenter#PART_ContentPresenter">
-    <Setter Property="Background" Value="{DynamicResource FluentSelectionHighlightBrush}"/>
-    <Setter Property="BorderBrush" Value="{DynamicResource FluentAccentBlueBrush}"/>
+    <Setter Property="Background" Value="{DynamicResource UiSelectedBrush}"/>
+    <Setter Property="BorderBrush" Value="{DynamicResource UiAccentBrush}"/>
   </Style>
   <Style Selector="ListBox.side-list ListBoxItem:selected:pointerover /template/ ContentPresenter#PART_ContentPresenter">
-    <Setter Property="Background" Value="{DynamicResource FluentSelectionHighlightBrush}"/>
+    <Setter Property="Background" Value="{DynamicResource UiSelectedBrush}"/>
   </Style>
   <Style Selector="ListBox.side-list ListBoxItem:selected TextBlock.side-main">
     <Setter Property="FontWeight" Value="SemiBold"/>
@@ -129,25 +129,25 @@
 
   <!-- the cells of a row -->
   <Style Selector="TextBlock.side-main">
-    <Setter Property="Foreground" Value="{DynamicResource FluentTextPrimaryBrush}"/>
-    <Setter Property="FontFamily" Value="{DynamicResource FluentFontFamily}"/>
-    <Setter Property="FontSize" Value="{DynamicResource FluentFontSize}"/>
+    <Setter Property="Foreground" Value="{DynamicResource UiTextBrush}"/>
+    <Setter Property="FontFamily" Value="{DynamicResource UiFont}"/>
+    <Setter Property="FontSize" Value="{DynamicResource UiTextBody}"/>
     <Setter Property="VerticalAlignment" Value="Center"/>
     <Setter Property="TextTrimming" Value="CharacterEllipsis"/>
     <Setter Property="Margin" Value="0,0,8,0"/>
   </Style>
   <Style Selector="TextBlock.side-second">
-    <Setter Property="Foreground" Value="{DynamicResource FluentTextPrimaryBrush}"/>
+    <Setter Property="Foreground" Value="{DynamicResource UiTextBrush}"/>
     <Setter Property="FontFamily" Value="Consolas, Courier New, monospace"/>
-    <Setter Property="FontSize" Value="{DynamicResource FluentFontSizeSmall}"/>
+    <Setter Property="FontSize" Value="{DynamicResource UiTextSmall}"/>
     <Setter Property="VerticalAlignment" Value="Center"/>
     <Setter Property="TextTrimming" Value="CharacterEllipsis"/>
     <Setter Property="Margin" Value="0,0,8,0"/>
   </Style>
   <Style Selector="TextBlock.side-muted">
-    <Setter Property="Foreground" Value="{DynamicResource FluentTextSecondaryBrush}"/>
-    <Setter Property="FontFamily" Value="{DynamicResource FluentFontFamily}"/>
-    <Setter Property="FontSize" Value="{DynamicResource FluentFontSizeSmall}"/>
+    <Setter Property="Foreground" Value="{DynamicResource UiTextSecondaryBrush}"/>
+    <Setter Property="FontFamily" Value="{DynamicResource UiFont}"/>
+    <Setter Property="FontSize" Value="{DynamicResource UiTextSmall}"/>
     <Setter Property="VerticalAlignment" Value="Center"/>
     <Setter Property="TextTrimming" Value="CharacterEllipsis"/>
   </Style>
@@ -156,17 +156,17 @@
     <Setter Property="Padding" Value="6,0"/>
     <Setter Property="Margin" Value="0,0,6,0"/>
     <Setter Property="BorderThickness" Value="1"/>
-    <Setter Property="Background" Value="{DynamicResource FluentBackgroundSecondaryBrush}"/>
-    <Setter Property="BorderBrush" Value="{DynamicResource FluentBorderDarkBrush}"/>
+    <Setter Property="Background" Value="{DynamicResource UiPanelBrush}"/>
+    <Setter Property="BorderBrush" Value="{DynamicResource UiLineStrongBrush}"/>
     <Setter Property="VerticalAlignment" Value="Center"/>
   </Style>
   <Style Selector="Border.side-badge > TextBlock">
-    <Setter Property="FontFamily" Value="{DynamicResource FluentFontFamily}"/>
-    <Setter Property="FontSize" Value="{DynamicResource FluentFontSizeSmall}"/>
-    <Setter Property="Foreground" Value="{DynamicResource FluentTextSecondaryBrush}"/>
+    <Setter Property="FontFamily" Value="{DynamicResource UiFont}"/>
+    <Setter Property="FontSize" Value="{DynamicResource UiTextSmall}"/>
+    <Setter Property="Foreground" Value="{DynamicResource UiTextSecondaryBrush}"/>
   </Style>
   <Style Selector="Path.side-icon">
-    <Setter Property="Stroke" Value="{DynamicResource FluentAccentBlueBrush}"/>
+    <Setter Property="Stroke" Value="{DynamicResource UiAccentBrush}"/>
     <Setter Property="StrokeThickness" Value="1.5"/>
     <Setter Property="Width" Value="13"/>
     <Setter Property="Height" Value="13"/>

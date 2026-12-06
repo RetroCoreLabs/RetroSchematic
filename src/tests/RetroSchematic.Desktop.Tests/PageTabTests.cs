@@ -23,40 +23,44 @@ namespace RetroSchematic.Desktop.Tests
         private static readonly string Sheet3207 = Path.Combine(TestContext.CurrentContext.TestDirectory, "sheets", "nd-100", "3207-scsi-floppy.rsc");
 
         [AvaloniaTest]
-        public void Card3207_TabsAreTheBackplanes_AndHiddenOnThePhotos()
+        public void Card3207_TabsAreTheBackplanes_AndStayOnThePhotos()
         {
             MainWindow w = new();
             w.Show();
             w.OpenSheet(Sheet3207);
             w.ShowView(MainWindow.ViewDrawing);
-            Assert.That(w.PageTabStrip.IsVisible, Is.True);
-            string tabs = "";
-            for (int i = 0; i < w.PageTabStrip.Children.Count; i++)
-            {
-                if (w.PageTabStrip.Children[i] is ToggleButton t)
-                    tabs += t.Content + "|";
-            }
+            string tabs = TabTitles(w);
             Assert.That(tabs, Does.Contain("Backplane A").And.Contain("Backplane B").And.Contain("Backplane C"));
 
+            // the strip stays on the photos (the view switch lives at its end); the page tabs stay as they were
             w.ShowView(MainWindow.ViewFront);
-            Assert.That(w.PageTabStrip.IsVisible, Is.False, "no drawing pages on the component side photo");
-            w.ShowView(MainWindow.ViewBack);
-            Assert.That(w.PageTabStrip.IsVisible, Is.False, "no drawing pages on the solder side photo");
+            Assert.That(w.PageTabStrip.IsVisible, Is.True, "the view switch must stay reachable on the photos");
+            Assert.That(TabTitles(w), Is.EqualTo(tabs));
             w.ShowView(MainWindow.ViewDrawing);
-            Assert.That(w.PageTabStrip.IsVisible, Is.True);
 
-            Assert.That(w.FindControl<TextBlock>("PhotoMarksLabel")!.Text, Is.EqualTo("On photos:"));
+            bool photoGroup = false;
+            for (int i = 0; i < w.ToolRow.Groups.Count; i++)
+                photoGroup |= w.ToolRow.Groups[i].Name == "On photos";
+            Assert.That(photoGroup, Is.True, "the photo marks have their own named group");
             w.Close();
         }
 
         [AvaloniaTest]
-        public void Card3207_OriginalView_HasNoPageTabs_AndTheArrowsStepThePages()
+        public void Card3207_OriginalView_TheArrowsStepThePages()
         {
             MainWindow w = new();
             w.Show();
             w.OpenSheet(Sheet3207);
             w.ShowView(MainWindow.ViewOriginal);
-            Assert.That(w.PageTabStrip.IsVisible, Is.False, "the Backplane tabs belong to the drawing, not the original pages");
+            // the page picker and the reading tools sit in the one bar over the drawing: X or Esc closes it,
+            // the next view brings it back
+            Assert.That(w.ContextBarShown, Is.True, "the Original view has a page picker and the reading tools");
+            w.CloseContextBar();
+            Assert.That(w.ContextBarShown, Is.False);
+            w.ShowView(MainWindow.ViewDrawing);
+            Assert.That(w.ContextBarShown, Is.False, "the drawing of 3207 has no bar");
+            w.ShowView(MainWindow.ViewOriginal);
+            Assert.That(w.ContextBarShown, Is.True, "a closed bar comes back with the next view");
             ComboBox picker = w.FindControl<ComboBox>("PagePicker")!;
             Assert.That(picker.ItemCount, Is.EqualTo(24), "3207 has many original pages");
             picker.SelectedIndex = 0;
@@ -71,8 +75,6 @@ namespace RetroSchematic.Desktop.Tests
             w.StepOriginal(1);
             Assert.That(w.OriginalPageShown, Is.EqualTo(picker.ItemCount - 1), "no wrap after the last page");
 
-            w.ShowView(MainWindow.ViewDrawing);
-            Assert.That(w.PageTabStrip.IsVisible, Is.True);
             w.Close();
         }
 
@@ -110,6 +112,23 @@ namespace RetroSchematic.Desktop.Tests
             Assert.That(w.Session.HiddenBlocks.Contains(blocks[1]), Is.True, "remembered in the settings");
             Assert.That(((CheckBox)w.FindControl<StackPanel>("CardBlockList")!.Children[1]).IsChecked, Is.False);
             w.Close();
+        }
+
+        /// <summary>
+        /// Joins the text of every tab in the page strip, separated by bars.
+        /// </summary>
+        /// <param name="w">
+        /// The window.
+        /// </param>
+        /// <returns>
+        /// The joined tab texts.
+        /// </returns>
+        internal static string TabTitles(MainWindow w)
+        {
+            string tabs = "";
+            for (int i = 0; i < w.PageTabTitles.Count; i++)
+                tabs += w.PageTabTitles[i] + "|";
+            return tabs;
         }
     }
 }

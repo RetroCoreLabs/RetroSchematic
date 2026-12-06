@@ -169,7 +169,7 @@ namespace RetroSchematic.Desktop
             _factsSignal = n == null ? "" : key;
             if (n == null)
                 return;
-            SignalFactsPanel.Children.Add(new TextBlock { Text = "Signal " + _session!.NameOf(n), Classes = { "fluent-text-header" } });
+            SignalFactsPanel.Children.Add(new TextBlock { Text = "Signal " + _session!.NameOf(n), Classes = { "section" } });
             SignalFacts.Name.Text = n.Name;
             SignalFacts.Level.SelectedIndex = (int)n.Active;
             SignalFacts.Drive.SelectedIndex = n.Drive == null ? 0 : (int)n.Drive.Value + 1;
@@ -181,7 +181,6 @@ namespace RetroSchematic.Desktop
             SignalFactsPanel.Children.Add(Relabelled("How sure", SignalFacts.DriveConfidence));
             SignalFactsPanel.Children.Add(Relabelled("Pull-up", SignalFacts.PullUp));
             Button save = new() { Content = "Save signal" };
-            save.Classes.Add("fluent-button");
             save.Click += (s, e) => SaveSignalFacts();
             SignalFactsPanel.Children.Add(save);
         }
@@ -198,13 +197,12 @@ namespace RetroSchematic.Desktop
             _editedPart = p == null ? "" : reference;
             if (p == null)
                 return;
-            PartEditPanel.Children.Add(new TextBlock { Text = "Edit part " + reference, Classes = { "fluent-text-header" } });
+            PartEditPanel.Children.Add(new TextBlock { Text = "Edit part " + reference, Classes = { "section" } });
             PartFacts.Confidence.SelectedIndex = (int)p.Confidence;
             PartEditPanel.Children.Add(Relabelled("How sure", PartFacts.Confidence));
             PartFacts.Note.Text = p.Note ?? "";
             PartEditPanel.Children.Add(Relabelled("Note", PartFacts.Note));
             Button savePart = new() { Content = "Save part" };
-            savePart.Classes.Add("fluent-button");
             savePart.Click += (s, e) => SavePartConfidence();
             PartEditPanel.Children.Add(savePart);
 
@@ -240,7 +238,6 @@ namespace RetroSchematic.Desktop
             PartEditPanel.Children.Add(Relabelled("How sure", PartFacts.PinConfidence));
             PartEditPanel.Children.Add(Relabelled("Pin note", PartFacts.PinNote));
             Button savePin = new() { Content = "Save pin" };
-            savePin.Classes.Add("fluent-button");
             savePin.Click += (s, e) => SavePinConfidence();
             PartEditPanel.Children.Add(savePin);
         }
@@ -267,7 +264,6 @@ namespace RetroSchematic.Desktop
         private static ComboBox Combo(string[] items, string tip)
         {
             ComboBox c = new() { ItemsSource = items, HorizontalAlignment = HorizontalAlignment.Stretch };
-            c.Classes.Add("fluent-combobox");
             ToolTip.SetTip(c, tip);
             return c;
         }

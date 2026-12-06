@@ -4,7 +4,7 @@
   RetroCore Labs — https://github.com/RetroCoreLabs
 
   Toolbar icons, drawn as outlines on a 24 x 24 box. They are stroked, never filled, by
-  Path.toolbar-icon (Styles/FluentTheme.axaml) in the theme's text colour, so every icon follows
+  Path.line-icon (RetroFrame) and Path.tool-icon (Styles/AppStyles.axaml) in the theme's text colour, so every icon follows
   the theme. No bitmap icon pack: a bitmap keeps its own colours whatever the theme is.
 -->
 <ResourceDictionary xmlns="https://github.com/avaloniaui"

@@ -13,6 +13,7 @@ using Avalonia.Headless;
 using Avalonia.Headless.NUnit;
 using Avalonia.Input;
 using NUnit.Framework;
+using RetroFrame.Avalonia.Themes;
 using RetroSchematic.Desktop.Controls;
 using RetroSchematic.Desktop.Themes;
 using RetroSchematic.Model;
@@ -344,7 +345,7 @@ namespace RetroSchematic.Desktop.Tests
                 ThemeManager.Instance.Apply(themes[i], persist: false);
                 Avalonia.Threading.Dispatcher.UIThread.RunJobs();
                 using Avalonia.Media.Imaging.WriteableBitmap? frame = w.CaptureRenderedFrame();
-                frame?.Save(Path.Combine(folder, name + "-" + themes[i].ToLowerInvariant() + ".png"));
+                frame?.Save(Path.Combine(folder, name + "-" + themes[i].ToLowerInvariant() + ".png"), Avalonia.Media.Imaging.PngBitmapEncoderOptions.Default);
             }
             ThemeManager.Instance.Apply("Light", persist: false);
             if (canvas != null)

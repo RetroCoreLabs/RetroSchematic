@@ -89,7 +89,7 @@ namespace RetroSchematic.Desktop.Tests
             // the owner's case: the sheet's own value says off (set in Settings, This sheet);
             // the toolbar must still bring the arrows back
             MainWindow w = Open(Blocks);
-            SettingsWindow s = w.OpenSettings();
+            SettingsPage s = w.OpenSettings();
             s.SheetControls["arrows"].SelectedIndex = 2;
             s.ApplyChoices();
             s.Close();
@@ -108,7 +108,7 @@ namespace RetroSchematic.Desktop.Tests
         public void FixedNumbers_AreInTheSettingsWindow_AndSavedToSettingsJson()
         {
             MainWindow w = Open(Blocks);
-            SettingsWindow s = w.OpenSettings();
+            SettingsPage s = w.OpenSettings();
             try
             {
                 Assert.That(s.NumberControls.Count, Is.EqualTo(RetroSchematic.Model.ToolSettings.All.Count));
@@ -137,7 +137,7 @@ namespace RetroSchematic.Desktop.Tests
             for (int round = 0; round < 3; round++)
             {
                 bool want = round % 2 == 1;
-                SettingsWindow s = w.OpenSettings();
+                SettingsPage s = w.OpenSettings();
                 s.DefaultControls["pulse"].SelectedIndex = want ? 0 : 1;
                 s.ApplyChoices();
                 s.Close();

@@ -334,7 +334,6 @@ namespace RetroSchematic.Desktop.Controls
             AddRow(rows, "Switches", Value(sw.Length == 0 ? null : sw.ToString()));
             head.Children.Add(rows);
             Button edit = new() { Content = "Board info...", Margin = new Avalonia.Thickness(0, 6, 0, 0) };
-            edit.Classes.Add("fluent-button");
             edit.Click += (s, e) => openBoard();
             head.Children.Add(edit);
             Card("IconBoardPositions", "Board", head);

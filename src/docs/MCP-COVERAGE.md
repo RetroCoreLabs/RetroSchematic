@@ -240,5 +240,15 @@ file. Each question is one small answer; these tools only read.
 | `window_problems` | the sheet check of the window's sheet as it is in its memory, and the drawing warnings of what is shown (buses not drawn, rerouted wires, label notes, bus and photo warnings) |
 | `window_picture` | a PNG of the drawing area, drawn by the window into a bitmap (never a screen capture); `maxWidth` scales it down |
 
+Two more tools reach every menu item and button of the window by name (UI style guide section 13):
+
+| Tool | What it does |
+|---|---|
+| `ui_commands` | every named command of the window, `ui.thing.verb` (for example `ui.edit.undo`, `ui.view.drawing`, `ui.tool.trace`), with "(off now)" when it cannot be used at the moment, and what it does |
+| `ui_run` | runs one command exactly as a click on its menu item or button does; the same code runs, and a command that asks a question opens it in the window |
+
+The menu item, the button and `ui_run` share one command: the table is
+`Desktop/MainWindow.Commands.cs`, one line per command naming the controls that carry it.
+
 There is one window per server, so `window=` may be left empty; a number that is not this
 window's is refused. The tools used without a window (the tool tests) say so.

@@ -100,6 +100,17 @@ namespace RetroSchematic.Model
         public const string Save = "save";
 
         /// <summary>
+        /// Every named command of the window (UI style guide section 13): name, whether it can be used now, what it
+        /// does.
+        /// </summary>
+        public const string UiCommands = "ui-commands";
+
+        /// <summary>
+        /// Runs one named command as a click on its menu item or button does (argument: the name, ui.thing.verb).
+        /// </summary>
+        public const string UiRun = "ui-run";
+
+        /// <summary>
         /// The text of the <see cref="Topics"/> answer.
         /// </summary>
         /// <returns>
@@ -123,6 +134,8 @@ namespace RetroSchematic.Model
             sb.Append(ReviewAdd).Append(": adds a box the finder missed (argument lines: source=, kind=, comment=, x=, y=, width=, height=)\n");
             sb.Append(ReviewState).Append(": the card file, unsaved changes, review on, kind shown, the box picked and the counts\n");
             sb.Append(Save).Append(": saves the open card file\n");
+            sb.Append(UiCommands).Append(": every named command of the window (ui.thing.verb), whether it can be used now, and what it does\n");
+            sb.Append(UiRun).Append(": runs one named command as its menu item or button does (argument: the name)\n");
             return sb.ToString();
         }
     }

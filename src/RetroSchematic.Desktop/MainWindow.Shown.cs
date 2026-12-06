@@ -214,7 +214,7 @@ namespace RetroSchematic.Desktop
             using RenderTargetBitmap bmp = new(size, new Vector(96 * scale, 96 * scale));
             bmp.Render(area);
             using MemoryStream ms = new();
-            bmp.Save(ms);
+            bmp.Save(ms, PngBitmapEncoderOptions.Default);
             return WindowReply.FromPng(ms.ToArray());
         }
 

@@ -13,6 +13,7 @@ using Avalonia.Input;
 using Avalonia.Media;
 using RetroSchematic.Desktop.Themes;
 using RetroSchematic.Model;
+using RetroSchematic.Render;
 using Point = Avalonia.Point;
 
 namespace RetroSchematic.Desktop.Controls
@@ -29,16 +30,15 @@ namespace RetroSchematic.Desktop.Controls
         private const double PinLength = 44;
         private const double FontSize = 14;
 
-        // readable on light and dark paper
-        private static readonly IBrush[] s_colours =
+        // the theme's colour of each pin group, in PinGroup order (Themes/DrawingColours.cs); looked up on every
+        // paint, never kept, so a theme change re-colours the picture
+        private static readonly string[] s_groupKeys =
         {
-            new SolidColorBrush(Color.FromRgb(0x2F, 0x78, 0xE0)),
-            new SolidColorBrush(Color.FromRgb(0x1E, 0x9A, 0x46)),
-            new SolidColorBrush(Color.FromRgb(0xD8, 0x3C, 0x3C)),
-            new SolidColorBrush(Color.FromRgb(0x80, 0x80, 0x80)),
+            DrawingColours.Key(DrawingColours.PinInput),
+            DrawingColours.Key(DrawingColours.PinOutput),
+            DrawingColours.Key(DrawingColours.PinPower),
+            DrawingColours.Key(DrawingColours.PinOther),
         };
-
-        private static readonly IBrush s_mark = new SolidColorBrush(Color.FromRgb(0xE0, 0x7B, 0x00));
 
         private static readonly Typeface s_face = new("Consolas,Menlo,monospace");
         private static readonly Typeface s_bold = new("Consolas,Menlo,monospace", FontStyle.Normal, FontWeight.Bold);
@@ -116,7 +116,7 @@ namespace RetroSchematic.Desktop.Controls
         /// <inheritdoc/>
         public override void Render(DrawingContext context)
         {
-            context.FillRectangle(Brush(ThemeManager.SchematicPaperKey), new Rect(Bounds.Size));
+            context.FillRectangle(Brush(DrawingColours.Key(SchematicColour.Paper)), new Rect(Bounds.Size));
             if (_diagram == null)
                 return;
             using (context.PushTransform(Matrix.CreateScale(_zoom, _zoom) * Matrix.CreateTranslation(_offset)))
@@ -230,7 +230,7 @@ namespace RetroSchematic.Desktop.Controls
         private void DrawChip(DrawingContext context, ChipDiagram d)
         {
             Size size = Measure(d, out Rect body, out double rowsFrom);
-            IBrush ink = Brush(ThemeManager.SchematicInkKey);
+            IBrush ink = Brush(DrawingColours.Key(SchematicColour.Title));
             FormattedText title = Text(_title, s_bold, ink, 18);
             context.DrawText(title, new Point((size.Width - title.Width) / 2, 8));
             context.DrawRectangle(null, new Pen(ink, 2), body, 4, 4);
@@ -255,9 +255,9 @@ namespace RetroSchematic.Desktop.Controls
             for (int i = 0; i < d.Pins.Count; i++)
             {
                 DiagramPin p = d.Pins[i];
-                IBrush colour = s_colours[(int)p.Group];
+                IBrush colour = Brush(s_groupKeys[(int)p.Group]);
                 FormattedText name = Text(p.Label, s_face, colour, FontSize);
-                FormattedText number = Text(p.Number.ToString(CultureInfo.InvariantCulture), s_bold, Brushes.White, FontSize);
+                FormattedText number = Text(p.Number.ToString(CultureInfo.InvariantCulture), s_bold, Brush(DrawingColours.Key(SchematicColour.Paper)), FontSize);
                 Point from, box, label;
                 if (p.Edge is PinEdge.Left or PinEdge.Right)
                 {
@@ -286,7 +286,7 @@ namespace RetroSchematic.Desktop.Controls
                 {
                     if (_marked[k].Number != p.Number)
                         continue;
-                    FormattedText mark = Text(_marked[k].Mark, s_bold, s_mark, _marked[k].Found ? 11 : 20);
+                    FormattedText mark = Text(_marked[k].Mark, s_bold, Brush(DrawingColours.Key(SchematicColour.Open)), _marked[k].Found ? 11 : 20);
                     double mx = p.Edge == PinEdge.Left ? box.X - 16 - mark.Width : box.X + 16;
                     context.DrawText(mark, new Point(mx, box.Y - (mark.Height / 2)));
                 }

@@ -7,7 +7,7 @@
     <!-- CPU only; the three networks are small (src/models/README.md) -->
     <PackageReference Include="Microsoft.ML.OnnxRuntime" Version="1.22.0" />
     <!-- PNG/JPEG decoding; the same version Avalonia brings to the Desktop app -->
-    <PackageReference Include="SkiaSharp" Version="2.88.9" />
+    <PackageReference Include="SkiaSharp" Version="3.119.4" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\RetroSchematic.Model\RetroSchematic.Model.csproj" />

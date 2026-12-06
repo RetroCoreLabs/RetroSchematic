@@ -5,6 +5,10 @@
     <AssemblyName>retroschematic</AssemblyName>
   </PropertyGroup>
   <ItemGroup>
+    <!-- AppFolders: where settings.json lives (UI style guide section 17); no window library in it -->
+    <PackageReference Include="RetroFrame.Storage" Version="0.1.0-local.*" />
+  </ItemGroup>
+  <ItemGroup>
     <ProjectReference Include="..\RetroSchematic.Model\RetroSchematic.Model.csproj" />
     <ProjectReference Include="..\RetroSchematic.Render\RetroSchematic.Render.csproj" />
     <!-- the chip finder, for premark-boxes -->

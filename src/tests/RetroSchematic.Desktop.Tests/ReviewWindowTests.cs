@@ -34,7 +34,10 @@ namespace RetroSchematic.Desktop.Tests
         {
             int count = NetlistReader.ReadFile(Sheet1001).ReviewBoxes!.Count;
             Assert.That(count, Is.GreaterThan(3), "the test needs the pre-marked boxes of card 1001");
-            MainWindow w = new() { Width = 1400, Height = 900 };
+            // wide enough that the drawing is above its smallest width with the left panel, the right panel
+            // (the chip) and the review panel all open; at 1400 the drawing is already at 200 and the drag
+            // edge cannot widen the review panel
+            MainWindow w = new() { Width = 1700, Height = 900 };
             w.Show();
             w.OpenSheet(Sheet1001);
             w.KeyPress(Key.F6, RawInputModifiers.None, PhysicalKey.F6, null);
@@ -173,15 +176,15 @@ namespace RetroSchematic.Desktop.Tests
             Assert.That(gates.Tool, Is.Null, "nothing in it can be edited");
             RadioButton physical = w.FindControl<RadioButton>("ReviewPhysical")!;
             physical.IsChecked = true;
-            physical.RaiseEvent(new Avalonia.Interactivity.RoutedEventArgs(Button.ClickEvent));
+            Press.On(physical);
             Assert.That(picture.Diagram!.IsPhysical, Is.True);
             RadioButton inside = w.FindControl<RadioButton>("ReviewGates")!;
             inside.IsChecked = true;
-            inside.RaiseEvent(new Avalonia.Interactivity.RoutedEventArgs(Button.ClickEvent));
+            Press.On(inside);
             Assert.That((gates.IsVisible, picture.IsVisible), Is.EqualTo((true, false)));
             RadioButton logical = w.FindControl<RadioButton>("ReviewLogical")!;
             logical.IsChecked = true;
-            logical.RaiseEvent(new Avalonia.Interactivity.RoutedEventArgs(Button.ClickEvent));
+            Press.On(logical);
             DataGrid pins = w.FindControl<DataGrid>("ReviewPins")!;
             Assert.That(pins.Columns[3].IsVisible, Is.False, "a 7404 has only inputs, outputs and power");
             // a click on a pin in the grid puts its number in the Text field, not yet accepted

@@ -5,25 +5,25 @@
 
   The Details panel on the right (Controls/DetailsPanel.cs): cards with a header bar, label and
   value rows, badges, tags, a warning box and the pin table. Every colour is a theme resource
-  (ThemeManager), so the panel follows the chosen theme; nothing here names a colour.
+  (RetroFrame's theme), so the panel follows the chosen theme; nothing here names a colour.
 -->
 <Styles xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
   <!-- a section: a card with a header bar -->
   <Style Selector="Border.detail-card">
-    <Setter Property="Background" Value="{DynamicResource FluentBackgroundPrimaryBrush}"/>
-    <Setter Property="BorderBrush" Value="{DynamicResource FluentBorderLightBrush}"/>
+    <Setter Property="Background" Value="{DynamicResource UiWindowBrush}"/>
+    <Setter Property="BorderBrush" Value="{DynamicResource UiLineBrush}"/>
     <Setter Property="BorderThickness" Value="1"/>
     <Setter Property="CornerRadius" Value="6"/>
     <Setter Property="Margin" Value="0,0,0,10"/>
     <Setter Property="ClipToBounds" Value="True"/>
   </Style>
   <Style Selector="Button.detail-header">
-    <Setter Property="Background" Value="{DynamicResource FluentSurfaceAltBrush}"/>
-    <Setter Property="Foreground" Value="{DynamicResource FluentTextPrimaryBrush}"/>
+    <Setter Property="Background" Value="{DynamicResource UiPanelBrush}"/>
+    <Setter Property="Foreground" Value="{DynamicResource UiTextBrush}"/>
     <Setter Property="BorderThickness" Value="0,0,0,1"/>
-    <Setter Property="BorderBrush" Value="{DynamicResource FluentBorderLightBrush}"/>
+    <Setter Property="BorderBrush" Value="{DynamicResource UiLineBrush}"/>
     <Setter Property="CornerRadius" Value="0"/>
     <Setter Property="Padding" Value="10,6"/>
     <Setter Property="HorizontalAlignment" Value="Stretch"/>
@@ -31,10 +31,10 @@
     <Setter Property="Cursor" Value="Hand"/>
   </Style>
   <Style Selector="Button.detail-header:pointerover /template/ ContentPresenter">
-    <Setter Property="Background" Value="{DynamicResource FluentHoverHighlightBrush}"/>
+    <Setter Property="Background" Value="{DynamicResource UiHoverBrush}"/>
   </Style>
   <Style Selector="Button.detail-header:pressed /template/ ContentPresenter">
-    <Setter Property="Background" Value="{DynamicResource FluentSelectionHighlightBrush}"/>
+    <Setter Property="Background" Value="{DynamicResource UiSelectedBrush}"/>
   </Style>
   <!-- the small Back / Forward buttons at the top of the panel -->
   <Style Selector="Button.detail-nav">
@@ -46,7 +46,7 @@
     <Setter Property="Cursor" Value="Hand"/>
   </Style>
   <Style Selector="Button.detail-nav:pointerover /template/ ContentPresenter">
-    <Setter Property="Background" Value="{DynamicResource FluentHoverHighlightBrush}"/>
+    <Setter Property="Background" Value="{DynamicResource UiHoverBrush}"/>
   </Style>
   <Style Selector="Button.detail-nav:disabled">
     <Setter Property="Opacity" Value="0.35"/>
@@ -55,7 +55,7 @@
     <Setter Property="Background" Value="Transparent"/>
   </Style>
   <Style Selector="Path.detail-icon">
-    <Setter Property="Stroke" Value="{DynamicResource FluentAccentBlueBrush}"/>
+    <Setter Property="Stroke" Value="{DynamicResource UiAccentBrush}"/>
     <Setter Property="StrokeThickness" Value="1.6"/>
     <Setter Property="Width" Value="15"/>
     <Setter Property="Height" Value="15"/>
@@ -63,7 +63,7 @@
     <Setter Property="VerticalAlignment" Value="Center"/>
   </Style>
   <Style Selector="Path.detail-chevron">
-    <Setter Property="Stroke" Value="{DynamicResource FluentTextSecondaryBrush}"/>
+    <Setter Property="Stroke" Value="{DynamicResource UiTextSecondaryBrush}"/>
     <Setter Property="StrokeThickness" Value="1.5"/>
     <Setter Property="Width" Value="10"/>
     <Setter Property="Height" Value="10"/>
@@ -71,9 +71,9 @@
     <Setter Property="VerticalAlignment" Value="Center"/>
   </Style>
   <Style Selector="TextBlock.detail-title">
-    <Setter Property="Foreground" Value="{DynamicResource FluentTextPrimaryBrush}"/>
-    <Setter Property="FontFamily" Value="{DynamicResource FluentFontFamily}"/>
-    <Setter Property="FontSize" Value="{DynamicResource FluentFontSize}"/>
+    <Setter Property="Foreground" Value="{DynamicResource UiTextBrush}"/>
+    <Setter Property="FontFamily" Value="{DynamicResource UiFont}"/>
+    <Setter Property="FontSize" Value="{DynamicResource UiTextBody}"/>
     <Setter Property="FontWeight" Value="SemiBold"/>
     <Setter Property="VerticalAlignment" Value="Center"/>
   </Style>
@@ -84,29 +84,29 @@
 
   <!-- text: the big name, labels muted on the left, values on the right -->
   <Style Selector="TextBlock.detail-name">
-    <Setter Property="Foreground" Value="{DynamicResource FluentTextPrimaryBrush}"/>
-    <Setter Property="FontFamily" Value="{DynamicResource FluentFontFamily}"/>
+    <Setter Property="Foreground" Value="{DynamicResource UiTextBrush}"/>
+    <Setter Property="FontFamily" Value="{DynamicResource UiFont}"/>
     <Setter Property="FontSize" Value="20"/>
     <Setter Property="FontWeight" Value="SemiBold"/>
     <Setter Property="TextWrapping" Value="Wrap"/>
   </Style>
   <Style Selector="TextBlock.detail-label">
-    <Setter Property="Foreground" Value="{DynamicResource FluentTextSecondaryBrush}"/>
-    <Setter Property="FontFamily" Value="{DynamicResource FluentFontFamily}"/>
-    <Setter Property="FontSize" Value="{DynamicResource FluentFontSizeSmall}"/>
+    <Setter Property="Foreground" Value="{DynamicResource UiTextSecondaryBrush}"/>
+    <Setter Property="FontFamily" Value="{DynamicResource UiFont}"/>
+    <Setter Property="FontSize" Value="{DynamicResource UiTextSmall}"/>
     <Setter Property="VerticalAlignment" Value="Top"/>
     <Setter Property="Margin" Value="0,1,10,0"/>
   </Style>
   <Style Selector="TextBlock.detail-value">
-    <Setter Property="Foreground" Value="{DynamicResource FluentTextPrimaryBrush}"/>
-    <Setter Property="FontFamily" Value="{DynamicResource FluentFontFamily}"/>
-    <Setter Property="FontSize" Value="{DynamicResource FluentFontSize}"/>
+    <Setter Property="Foreground" Value="{DynamicResource UiTextBrush}"/>
+    <Setter Property="FontFamily" Value="{DynamicResource UiFont}"/>
+    <Setter Property="FontSize" Value="{DynamicResource UiTextBody}"/>
     <Setter Property="TextWrapping" Value="Wrap"/>
   </Style>
   <Style Selector="TextBlock.detail-muted">
-    <Setter Property="Foreground" Value="{DynamicResource FluentTextSecondaryBrush}"/>
-    <Setter Property="FontFamily" Value="{DynamicResource FluentFontFamily}"/>
-    <Setter Property="FontSize" Value="{DynamicResource FluentFontSizeSmall}"/>
+    <Setter Property="Foreground" Value="{DynamicResource UiTextSecondaryBrush}"/>
+    <Setter Property="FontFamily" Value="{DynamicResource UiFont}"/>
+    <Setter Property="FontSize" Value="{DynamicResource UiTextSmall}"/>
     <Setter Property="TextWrapping" Value="Wrap"/>
   </Style>
   <Style Selector="TextBlock.detail-mono">
@@ -118,41 +118,41 @@
     <Setter Property="CornerRadius" Value="9"/>
     <Setter Property="Padding" Value="7,1"/>
     <Setter Property="BorderThickness" Value="1"/>
-    <Setter Property="Background" Value="{DynamicResource FluentBackgroundSecondaryBrush}"/>
-    <Setter Property="BorderBrush" Value="{DynamicResource FluentBorderDarkBrush}"/>
+    <Setter Property="Background" Value="{DynamicResource UiPanelBrush}"/>
+    <Setter Property="BorderBrush" Value="{DynamicResource UiLineStrongBrush}"/>
     <Setter Property="VerticalAlignment" Value="Center"/>
     <Setter Property="HorizontalAlignment" Value="Left"/>
   </Style>
   <Style Selector="Border.badge > TextBlock">
-    <Setter Property="FontFamily" Value="{DynamicResource FluentFontFamily}"/>
-    <Setter Property="FontSize" Value="{DynamicResource FluentFontSizeSmall}"/>
+    <Setter Property="FontFamily" Value="{DynamicResource UiFont}"/>
+    <Setter Property="FontSize" Value="{DynamicResource UiTextSmall}"/>
     <Setter Property="FontWeight" Value="SemiBold"/>
-    <Setter Property="Foreground" Value="{DynamicResource FluentTextPrimaryBrush}"/>
+    <Setter Property="Foreground" Value="{DynamicResource UiTextBrush}"/>
   </Style>
   <Style Selector="Border.badge.read">
-    <Setter Property="Background" Value="{DynamicResource FluentSuccessBackgroundBrush}"/>
-    <Setter Property="BorderBrush" Value="{DynamicResource FluentSuccessBorderBrush}"/>
+    <Setter Property="Background" Value="{DynamicResource UiSuccessBackgroundBrush}"/>
+    <Setter Property="BorderBrush" Value="{DynamicResource UiSuccessBrush}"/>
   </Style>
   <Style Selector="Border.badge.inferred">
-    <Setter Property="BorderBrush" Value="{DynamicResource SchematicInferredBrush}"/>
+    <Setter Property="BorderBrush" Value="{DynamicResource AppColour.Inferred}"/>
   </Style>
   <Style Selector="Border.badge.inferred > TextBlock">
-    <Setter Property="Foreground" Value="{DynamicResource SchematicInferredBrush}"/>
+    <Setter Property="Foreground" Value="{DynamicResource AppColour.Inferred}"/>
   </Style>
   <Style Selector="Border.badge.open">
-    <Setter Property="BorderBrush" Value="{DynamicResource SchematicOpenBrush}"/>
+    <Setter Property="BorderBrush" Value="{DynamicResource AppColour.Open}"/>
   </Style>
   <Style Selector="Border.badge.open > TextBlock">
-    <Setter Property="Foreground" Value="{DynamicResource SchematicOpenBrush}"/>
+    <Setter Property="Foreground" Value="{DynamicResource AppColour.Open}"/>
   </Style>
   <Style Selector="Border.badge.drive">
-    <Setter Property="BorderBrush" Value="{DynamicResource FluentAccentBlueBrush}"/>
+    <Setter Property="BorderBrush" Value="{DynamicResource UiAccentBrush}"/>
   </Style>
   <Style Selector="Border.badge.drive > TextBlock">
-    <Setter Property="Foreground" Value="{DynamicResource FluentAccentBlueBrush}"/>
+    <Setter Property="Foreground" Value="{DynamicResource UiAccentBrush}"/>
   </Style>
   <Style Selector="Border.badge.level > TextBlock">
-    <Setter Property="Foreground" Value="{DynamicResource FluentTextSecondaryBrush}"/>
+    <Setter Property="Foreground" Value="{DynamicResource UiTextSecondaryBrush}"/>
   </Style>
 
   <!-- a tag for a place the signal goes (bus, connector, block level) -->
@@ -160,28 +160,28 @@
     <Setter Property="CornerRadius" Value="4"/>
     <Setter Property="Padding" Value="6,2"/>
     <Setter Property="Margin" Value="0,0,6,6"/>
-    <Setter Property="Background" Value="{DynamicResource FluentBackgroundSecondaryBrush}"/>
-    <Setter Property="BorderBrush" Value="{DynamicResource FluentBorderLightBrush}"/>
+    <Setter Property="Background" Value="{DynamicResource UiPanelBrush}"/>
+    <Setter Property="BorderBrush" Value="{DynamicResource UiLineBrush}"/>
     <Setter Property="BorderThickness" Value="1"/>
   </Style>
   <Style Selector="Border.place-chip > TextBlock">
-    <Setter Property="FontFamily" Value="{DynamicResource FluentFontFamily}"/>
-    <Setter Property="FontSize" Value="{DynamicResource FluentFontSizeSmall}"/>
-    <Setter Property="Foreground" Value="{DynamicResource FluentTextPrimaryBrush}"/>
+    <Setter Property="FontFamily" Value="{DynamicResource UiFont}"/>
+    <Setter Property="FontSize" Value="{DynamicResource UiTextSmall}"/>
+    <Setter Property="Foreground" Value="{DynamicResource UiTextBrush}"/>
   </Style>
 
   <!-- a warning box (a stored drive that disagrees with the chip catalogue, mixed drivers) -->
   <Style Selector="Border.warning-box">
-    <Setter Property="Background" Value="{DynamicResource FluentErrorBackgroundBrush}"/>
-    <Setter Property="BorderBrush" Value="{DynamicResource FluentErrorBorderBrush}"/>
+    <Setter Property="Background" Value="{DynamicResource UiFaultBackgroundBrush}"/>
+    <Setter Property="BorderBrush" Value="{DynamicResource UiFaultBrush}"/>
     <Setter Property="BorderThickness" Value="1"/>
     <Setter Property="CornerRadius" Value="4"/>
     <Setter Property="Padding" Value="8,6"/>
   </Style>
   <Style Selector="Border.warning-box TextBlock">
-    <Setter Property="Foreground" Value="{DynamicResource FluentErrorTextBrush}"/>
-    <Setter Property="FontFamily" Value="{DynamicResource FluentFontFamily}"/>
-    <Setter Property="FontSize" Value="{DynamicResource FluentFontSize}"/>
+    <Setter Property="Foreground" Value="{DynamicResource UiFaultTextBrush}"/>
+    <Setter Property="FontFamily" Value="{DynamicResource UiFont}"/>
+    <Setter Property="FontSize" Value="{DynamicResource UiTextBody}"/>
     <Setter Property="TextWrapping" Value="Wrap"/>
   </Style>
 
@@ -189,15 +189,15 @@
        "inputs of the driving gate" rows in a signal's Electrical card look the same -->
   <!-- the How it works card: the box round the sections of a mux, and its shared band -->
   <Style Selector="Border.how-box">
-    <Setter Property="BorderBrush" Value="{DynamicResource FluentBorderLightBrush}"/>
+    <Setter Property="BorderBrush" Value="{DynamicResource UiLineBrush}"/>
   </Style>
   <Style Selector="Border.pin-head">
-    <Setter Property="Background" Value="{DynamicResource FluentBorderLightBrush}"/>
+    <Setter Property="Background" Value="{DynamicResource UiLineBrush}"/>
   </Style>
   <Style Selector="Grid.pin-head TextBlock">
-    <Setter Property="Foreground" Value="{DynamicResource FluentTextSecondaryBrush}"/>
-    <Setter Property="FontFamily" Value="{DynamicResource FluentFontFamily}"/>
-    <Setter Property="FontSize" Value="{DynamicResource FluentFontSizeSmall}"/>
+    <Setter Property="Foreground" Value="{DynamicResource UiTextSecondaryBrush}"/>
+    <Setter Property="FontFamily" Value="{DynamicResource UiFont}"/>
+    <Setter Property="FontSize" Value="{DynamicResource UiTextSmall}"/>
     <Setter Property="FontWeight" Value="SemiBold"/>
   </Style>
   <Style Selector="Button.pin-row, Button.driver-input">
@@ -211,25 +211,25 @@
     <Setter Property="Cursor" Value="Hand"/>
   </Style>
   <Style Selector="Button.pin-row.alt, Button.driver-input.alt">
-    <Setter Property="Background" Value="{DynamicResource FluentBackgroundSecondaryBrush}"/>
+    <Setter Property="Background" Value="{DynamicResource UiPanelBrush}"/>
   </Style>
   <Style Selector="Button.pin-row.driver">
-    <Setter Property="BorderBrush" Value="{DynamicResource FluentAccentBlueBrush}"/>
+    <Setter Property="BorderBrush" Value="{DynamicResource UiAccentBrush}"/>
   </Style>
   <Style Selector="Button.pin-row:pointerover /template/ ContentPresenter, Button.driver-input:pointerover /template/ ContentPresenter">
-    <Setter Property="Background" Value="{DynamicResource FluentHoverHighlightBrush}"/>
+    <Setter Property="Background" Value="{DynamicResource UiHoverBrush}"/>
   </Style>
   <Style Selector="Button.pin-row TextBlock, Button.driver-input TextBlock">
-    <Setter Property="Foreground" Value="{DynamicResource FluentTextPrimaryBrush}"/>
-    <Setter Property="FontFamily" Value="{DynamicResource FluentFontFamily}"/>
-    <Setter Property="FontSize" Value="{DynamicResource FluentFontSizeSmall}"/>
+    <Setter Property="Foreground" Value="{DynamicResource UiTextBrush}"/>
+    <Setter Property="FontFamily" Value="{DynamicResource UiFont}"/>
+    <Setter Property="FontSize" Value="{DynamicResource UiTextSmall}"/>
     <Setter Property="TextTrimming" Value="CharacterEllipsis"/>
   </Style>
   <Style Selector="Button.pin-row TextBlock.detail-mono, Button.driver-input TextBlock.detail-mono">
     <Setter Property="FontFamily" Value="Consolas, Courier New, monospace"/>
   </Style>
   <Style Selector="Button.pin-row.driver TextBlock.dir">
-    <Setter Property="Foreground" Value="{DynamicResource FluentAccentBlueBrush}"/>
+    <Setter Property="Foreground" Value="{DynamicResource UiAccentBrush}"/>
     <Setter Property="FontWeight" Value="SemiBold"/>
   </Style>
   <Style Selector="Button.signal-link">
@@ -239,7 +239,7 @@
     <Setter Property="Cursor" Value="Hand"/>
   </Style>
   <Style Selector="Button.signal-link TextBlock">
-    <Setter Property="Foreground" Value="{DynamicResource FluentAccentBlueBrush}"/>
+    <Setter Property="Foreground" Value="{DynamicResource UiAccentBrush}"/>
     <Setter Property="TextDecorations" Value="Underline"/>
   </Style>
 </Styles>

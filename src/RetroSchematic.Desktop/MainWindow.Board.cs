@@ -81,11 +81,10 @@ namespace RetroSchematic.Desktop
             SwitchPanel.IsVisible = _session != null && !_session.Editor.ReadOnly;
             if (!SwitchPanel.IsVisible)
                 return;
-            SwitchPanel.Children.Add(new TextBlock { Text = "Edit switch " + s.Ref, Classes = { "fluent-text-header" } });
+            SwitchPanel.Children.Add(new TextBlock { Text = "Edit switch " + s.Ref, Classes = { "section" } });
             _swFunction = Box(s.Function, "What the block sets");
             SwitchPanel.Children.Add(_swFunction);
             _swOnMeans = new ComboBox { ItemsSource = OnMeansValues, SelectedItem = s.OnMeans ?? "open", HorizontalAlignment = HorizontalAlignment.Stretch };
-            _swOnMeans.Classes.Add("fluent-combobox");
             ToolTip.SetTip(_swOnMeans, "The bit a lever that is on (closed) gives: 0, 1, or open when not known");
             SwitchPanel.Children.Add(Labelled("On means", _swOnMeans));
             _swTypical = Box(s.Typical, "The usual setting, and where that comes from");
@@ -96,7 +95,6 @@ namespace RetroSchematic.Desktop
                 TextBox sig = Box(l?.Signal, "signal");
                 TextBox bit = Box(l?.Bit, "bit");
                 ComboBox set = new() { ItemsSource = SettingValues, SelectedItem = l?.Setting ?? "open", MinWidth = 74 };
-                set.Classes.Add("fluent-combobox");
                 Grid g = new() { ColumnSpacing = 4 };
                 g.ColumnDefinitions.Add(new ColumnDefinition(new GridLength(52)));
                 g.ColumnDefinitions.Add(new ColumnDefinition(1, GridUnitType.Star));
@@ -116,7 +114,6 @@ namespace RetroSchematic.Desktop
                 _swSettings.Add(set);
             }
             Button save = new() { Content = "Save switch" };
-            save.Classes.Add("fluent-button");
             save.Click += OnSwitchSave;
             SwitchPanel.Children.Add(save);
         }
@@ -170,9 +167,18 @@ namespace RetroSchematic.Desktop
         {
             if (_session == null)
                 return null;
+            // one copy: the open one comes to the front
+            if (_boardWindow != null)
+            {
+                _boardWindow.Activate();
+                return _boardWindow;
+            }
+
             BoardWindow w = new(_session);
+            _boardWindow = w;
+            w.Closed += (s, e) => _boardWindow = null;
             KeepForSheet(w);
-            w.Show(this);
+            ShowTool(w, "board");
             return w;
         }
 
@@ -187,8 +193,16 @@ namespace RetroSchematic.Desktop
         /// </returns>
         public BusUseWindow OpenBusUseWindow()
         {
+            if (_busUseWindow != null)
+            {
+                _busUseWindow.Activate();
+                return _busUseWindow;
+            }
+
             BusUseWindow w = new(this);
-            w.Show(this);
+            _busUseWindow = w;
+            w.Closed += (s, e) => _busUseWindow = null;
+            ShowTool(w, "bus-use");
             return w;
         }
 
@@ -202,8 +216,16 @@ namespace RetroSchematic.Desktop
         /// </returns>
         public CardLibraryWindow OpenCardLibrary()
         {
+            if (_cardLibraryWindow != null)
+            {
+                _cardLibraryWindow.Activate();
+                return _cardLibraryWindow;
+            }
+
             CardLibraryWindow w = new(this);
-            w.Show(this);
+            _cardLibraryWindow = w;
+            w.Closed += (s, e) => _cardLibraryWindow = null;
+            ShowTool(w, "card-library");
             return w;
         }
 
@@ -355,26 +377,15 @@ namespace RetroSchematic.Desktop
         // a small dialog: which board (part or card number), filled with the sheet's own
         private async System.Threading.Tasks.Task<string?> AskBoardKey(string start)
         {
-            TextBox box = Box(start, "part number (322049) or card number (1050)");
-            Window dialog = new() { Title = "Which board?", Width = 400, SizeToContent = SizeToContent.Height };
-            dialog.Bind(BackgroundProperty, dialog.GetResourceObservable("FluentBackgroundPrimaryBrush"));
-            string? answer = null;
-            StackPanel p = new() { Margin = new Avalonia.Thickness(14), Spacing = 8 };
-            p.Children.Add(new TextBlock { Text = "The board's part number or card number in the catalogue:", TextWrapping = Avalonia.Media.TextWrapping.Wrap });
-            p.Children.Add(box);
-            StackPanel buttons = new() { Orientation = Orientation.Horizontal, Spacing = 6, HorizontalAlignment = HorizontalAlignment.Right };
-            Button ok = new() { Content = "Import", IsDefault = true };
-            ok.Classes.Add("fluent-button");
-            ok.Click += (s, e) => { answer = box.Text; dialog.Close(); };
-            Button cancel = new() { Content = "Cancel", IsCancel = true };
-            cancel.Classes.Add("fluent-button");
-            cancel.Click += (s, e) => dialog.Close();
-            buttons.Children.Add(ok);
-            buttons.Children.Add(cancel);
-            p.Children.Add(buttons);
-            dialog.Content = p;
-            await dialog.ShowDialog(this);
-            return string.IsNullOrWhiteSpace(answer) ? null : answer.Trim();
+            // RetroFrame's text question: centred on this window, Enter and Esc, the main button waits for a text
+            return await RetroFrame.Avalonia.Controls.Dialogs.AskTextAsync(this, new RetroFrame.Avalonia.Controls.DialogRequest
+            {
+                AppName = "RetroSchematic",
+                Heading = "Which board?",
+                Text = "The board's part number (322049) or card number (1050) in the catalogue:",
+                Input = start,
+                Buttons = new[] { "Import" },
+            });
         }
 
         private static SwitchLever? LeverOf(SwitchBlock s, int number)
@@ -389,10 +400,9 @@ namespace RetroSchematic.Desktop
 
         private static string? Clean(string? text) => string.IsNullOrWhiteSpace(text) ? null : text.Trim();
 
-        private static TextBox Box(string? text, string watermark)
+        private static TextBox Box(string? text, string placeholder)
         {
-            TextBox t = new() { Text = text ?? "", Watermark = watermark, TextWrapping = Avalonia.Media.TextWrapping.Wrap };
-            t.Classes.Add("fluent-textbox");
+            TextBox t = new() { Text = text ?? "", PlaceholderText = placeholder, TextWrapping = Avalonia.Media.TextWrapping.Wrap };
             return t;
         }
 

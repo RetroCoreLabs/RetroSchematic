@@ -14,6 +14,7 @@ using Avalonia.Media;
 using Avalonia.Media.Imaging;
 using Avalonia.Platform;
 using NUnit.Framework;
+using RetroFrame.Avalonia.Themes;
 using RetroSchematic.Desktop.Themes;
 using RetroSchematic.Render;
 
@@ -31,53 +32,59 @@ namespace RetroSchematic.Desktop.Tests
             "sheets", "nord-10", "1050-sync-modem-buffer.rsc");
 
         [AvaloniaTest]
-        public void EveryTheme_GivesEveryBrush()
+        public void EveryTheme_GivesEveryDrawingColour()
         {
+            // every theme of the window uses one of the three drawing colour sets (Light, Dark, High contrast); each
+            // role must reach the application's resources whatever theme is on
             IReadOnlyList<ThemeDefinition> themes = ThemeManager.Instance.Themes;
-            Assert.That(themes.Count, Is.EqualTo(8), "the loop below must have themes to check");
-            IReadOnlyList<string> keys = ThemeManager.BrushKeys;
-            for (int t = 0; t < themes.Count; t++)
+            Assert.That(themes.Count, Is.GreaterThan(3), "the loop below must have themes to check");
+            SchematicColour[] all = System.Enum.GetValues<SchematicColour>();
+            string[] pins = { DrawingColours.PinInput, DrawingColours.PinOutput, DrawingColours.PinPower, DrawingColours.PinOther };
+            try
             {
-                for (int k = 0; k < keys.Count; k++)
+                for (int t = 0; t < themes.Count; t++)
                 {
-                    bool found = Application.Current!.TryGetResource(keys[k], themes[t].Variant, out object? value);
-                    Assert.That(found && value is ISolidColorBrush, $"theme {themes[t].Id} has no brush {keys[k]}");
+                    ThemeManager.Instance.Apply(themes[t].Id, persist: false);
+                    for (int k = 0; k < all.Length; k++)
+                        Assert.That(Application.Current!.TryGetResource(DrawingColours.Key(all[k]), null, out object? value) && value is ISolidColorBrush, $"theme {themes[t].Id} has no drawing colour {all[k]}");
+                    for (int k = 0; k < pins.Length; k++)
+                    {
+                        Assert.That(Application.Current!.TryGetResource(DrawingColours.Key(pins[k]), null, out object? pin) && pin is ISolidColorBrush, $"theme {themes[t].Id} has no {pins[k]}");
+                        Assert.That(Application.Current!.TryGetResource(DrawingColours.Key(pins[k] + DrawingColours.FillSuffix), null, out object? fill) && fill is ISolidColorBrush, $"theme {themes[t].Id} has no {pins[k]} fill");
+                    }
                 }
+            }
+            finally
+            {
+                ThemeManager.Instance.Apply("Light", persist: false);
             }
         }
 
         [AvaloniaTest]
         public void SignalValues_AreReadable_OnEveryThemesPaper()
         {
-            Assert.That(ThemeManager.ValueKey(SignalValue.NotSimulated), Is.Null, "no value keeps the ink colour");
-            SignalValue[] values = { SignalValue.Unknown, SignalValue.Zero, SignalValue.One, SignalValue.NotDriven, SignalValue.Conflict };
-            IReadOnlyList<ThemeDefinition> themes = ThemeManager.Instance.Themes;
-            Assert.That(themes.Count, Is.EqualTo(8), "the loop below must have themes to check");
-            for (int t = 0; t < themes.Count; t++)
+            Assert.That(DrawingColours.ValueKey(SignalValue.NotSimulated), Is.Null, "no value keeps the ink colour");
+            SchematicColour[] values = { SchematicColour.ValueUnknown, SchematicColour.ValueZero, SchematicColour.ValueOne, SchematicColour.ValueNotDriven, SchematicColour.ValueConflict };
+            AppColourKind[] kinds = { AppColourKind.Light, AppColourKind.Dark, AppColourKind.HighContrast };
+            for (int k = 0; k < kinds.Length; k++)
             {
-                Color paper = Lookup(ThemeManager.SchematicPaperKey, themes[t]);
+                IReadOnlyDictionary<string, Color> set = ThemeManager.Instance.AppColours(DrawingColours.App, kinds[k]);
+                Assert.That(set.Count, Is.GreaterThan(0), kinds[k] + ": the drawing colours were not registered");
+                Color paper = set[nameof(SchematicColour.Paper)];
                 for (int i = 0; i < values.Length; i++)
                 {
-                    Color c = Lookup(ThemeManager.ValueKey(values[i])!, themes[t]);
                     // WCAG: 3 to 1 is the least for lines and large marks
-                    Assert.That(Contrast(c, paper), Is.GreaterThanOrEqualTo(3.0), themes[t].Id + " " + values[i] + " is too faint on the paper");
+                    Assert.That(Contrast(set[values[i].ToString()], paper), Is.GreaterThanOrEqualTo(3.0), kinds[k] + " " + values[i] + " is too faint on the paper");
                 }
                 // Logisim's idea kept: 0 is the darker green, 1 the brighter, and they are clearly apart
-                Color zero = Lookup(ThemeManager.ValueZeroKey, themes[t]);
-                Color one = Lookup(ThemeManager.ValueOneKey, themes[t]);
-                Assert.That(zero.G, Is.GreaterThan(zero.R).And.GreaterThan(zero.B), themes[t].Id + " 0 is not green");
-                Assert.That(one.G, Is.GreaterThan(one.R).And.GreaterThan(one.B), themes[t].Id + " 1 is not green");
-                Assert.That(Luminance(one), Is.GreaterThan(Luminance(zero)), themes[t].Id + " 1 must be the brighter green");
-                Assert.That(Contrast(one, zero), Is.GreaterThanOrEqualTo(1.8), themes[t].Id + " 0 and 1 look too alike");
+                Color zero = set[nameof(SchematicColour.ValueZero)];
+                Color one = set[nameof(SchematicColour.ValueOne)];
+                Assert.That(zero.G, Is.GreaterThan(zero.R).And.GreaterThan(zero.B), kinds[k] + " 0 is not green");
+                Assert.That(one.G, Is.GreaterThan(one.R).And.GreaterThan(one.B), kinds[k] + " 1 is not green");
+                Assert.That(Luminance(one), Is.GreaterThan(Luminance(zero)), kinds[k] + " 1 must be the brighter green");
+                Assert.That(Contrast(one, zero), Is.GreaterThanOrEqualTo(1.8), kinds[k] + " 0 and 1 look too alike");
             }
         }
-
-        private static Color Lookup(string key, ThemeDefinition theme)
-        {
-            Assert.That(Application.Current!.TryGetResource(key, theme.Variant, out object? brush), Is.True, theme.Id + " " + key);
-            return ((ISolidColorBrush)brush!).Color;
-        }
-
         private static double Luminance(Color c)
         {
             static double Lin(byte v)
@@ -103,8 +110,8 @@ namespace RetroSchematic.Desktop.Tests
             w.Show();
             // the drawing's colours are the shared table's; "ink" here is the chip outline colour,
             // drawn round every chip
-            SchematicTheme light = SchematicTheme.Find(ThemeManager.Instance.Themes[0].Id)!;
-            SchematicTheme dark = SchematicTheme.Find(ThemeManager.Instance.Themes[1].Id)!;
+            SchematicTheme light = SchematicTheme.Find("Light")!;
+            SchematicTheme dark = SchematicTheme.Find("Dark")!;
 
             // Counted inside the drawing area only, so the window's own text (which in the Dark
             // theme is the same colour as the ink) cannot be mistaken for the sheet.
