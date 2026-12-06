@@ -112,7 +112,7 @@ namespace RetroSchematic.Desktop
             FillPageTabs();
             PagePickerBar.IsVisible = view == ViewOriginal && PagePicker.ItemCount > 1;
             if (view == ViewOriginal)
-                Avalonia.Threading.Dispatcher.UIThread.Post(OriginalView.Fit, Avalonia.Threading.DispatcherPriority.Loaded);
+                Avalonia.Threading.Dispatcher.UIThread.Post(OriginalView.FitUnlessZoomedTo, Avalonia.Threading.DispatcherPriority.Loaded);
             ReadBar.IsVisible = _session != null && view == ViewOriginal;
             ShowReviewPanel();
             FillPhotoPicker();
@@ -333,7 +333,7 @@ namespace RetroSchematic.Desktop
             ShowReading();
             // another page is another picture: show all of it, once the bars above have their
             // final size (the page tabs hide and show with the view)
-            Avalonia.Threading.Dispatcher.UIThread.Post(OriginalView.Fit, Avalonia.Threading.DispatcherPriority.Loaded);
+            Avalonia.Threading.Dispatcher.UIThread.Post(OriginalView.FitUnlessZoomedTo, Avalonia.Threading.DispatcherPriority.Loaded);
         }
 
         // a source page as picture bytes: a PDF page is rendered, a picture is used as it is

@@ -36,6 +36,10 @@ namespace RetroSchematic.Desktop.Controls
         private bool _fitted;
         // a box to zoom to once the control has a size (ZoomTo before the first layout)
         private Rect? _zoomTarget;
+        // the box ZoomTo showed last and the control size it was centred for: when the size changes (a panel
+        // opens beside the view right after the pick) it is centred again, until the user moves or zooms
+        private Rect? _shown;
+        private Size _shownFor;
         // quarter turns clockwise the picture is shown at (0-3); the picture itself is unchanged
         private int _turns;
         private Point? _dragFrom;
@@ -233,6 +237,7 @@ namespace RetroSchematic.Desktop.Controls
         {
             _turns = (((_turns + quarters) % 4) + 4) % 4;
             _fitted = false;
+            _shown = null;
             FitValues();
             InvalidateVisual();
         }
@@ -312,6 +317,7 @@ namespace RetroSchematic.Desktop.Controls
                 }
             }
             _fitted = false;
+            _shown = null;
             InvalidateVisual();
         }
 
@@ -324,6 +330,16 @@ namespace RetroSchematic.Desktop.Controls
                 InvalidateVisual();
         }
 
+        /// <summary>
+        /// Fits the whole picture, as <see cref="Fit"/> does, unless a box asked for with <see cref="ZoomTo"/> is
+        /// waiting or shown: the automatic fit after a view or page change must not undo a pick made just after.
+        /// </summary>
+        public void FitUnlessZoomedTo()
+        {
+            if (_zoomTarget == null && _shown == null)
+                Fit();
+        }
+
         // the zoom and place that fit the picture; no redraw is asked for, so the drawing pass
         // itself can use it (asking for a redraw while drawing is refused by Avalonia)
         private bool FitValues()
@@ -334,6 +350,7 @@ namespace RetroSchematic.Desktop.Controls
             _zoom = Math.Clamp(Math.Min(Bounds.Width / s.Width, Bounds.Height / s.Height), MinZoom, MaxZoom);
             _offset = new Vector((Bounds.Width - (s.Width * _zoom)) / 2, (Bounds.Height - (s.Height * _zoom)) / 2);
             _fitted = true;
+            _shown = null;
             return true;
         }
 
@@ -353,6 +370,7 @@ namespace RetroSchematic.Desktop.Controls
             double py = (screen.Y - _offset.Y) / _zoom;
             _zoom = z;
             _offset = new Vector(screen.X - (px * z), screen.Y - (py * z));
+            _shown = null;
             InvalidateVisual();
         }
 
@@ -402,7 +420,21 @@ namespace RetroSchematic.Desktop.Controls
             Point c = ToScreen(new GridPoint(r.X + (r.Width / 2), r.Y + (r.Height / 2)));
             _offset = new Vector((Bounds.Width / 2) - c.X, (Bounds.Height / 2) - c.Y);
             _fitted = true;
+            _shown = r;
+            _shownFor = Bounds.Size;
             return true;
+        }
+
+        /// <inheritdoc/>
+        protected override void OnSizeChanged(SizeChangedEventArgs e)
+        {
+            base.OnSizeChanged(e);
+            // a zoom asked for before the control had a size is made now; a box shown by ZoomTo stays in the
+            // middle when the control is made smaller or larger (a panel opening beside it right after the pick)
+            if (_zoomTarget == null && _shown != null && e.NewSize != _shownFor)
+                _zoomTarget = _shown;
+            if (ZoomToTarget())
+                InvalidateVisual();
         }
 
         /// <inheritdoc/>
@@ -618,6 +650,7 @@ namespace RetroSchematic.Desktop.Controls
             }
             _offset += now - from;
             _dragFrom = now;
+            _shown = null;
             InvalidateVisual();
         }
 

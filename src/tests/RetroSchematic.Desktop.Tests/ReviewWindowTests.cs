@@ -29,6 +29,32 @@ namespace RetroSchematic.Desktop.Tests
     {
         private static readonly string Sheet1001 = Path.Combine(TestContext.CurrentContext.TestDirectory, "sheets", "nord-10", "1001-main-arithmetic.rsc");
 
+        /// <summary>
+        /// The first box picked right after the review opens is centred in the page view as it is once the
+        /// panels have their size, not as the view was before (PLAN.md: it was cut off at the right edge).
+        /// </summary>
+        [AvaloniaTest]
+        public void TheFirstPickedBox_IsCentredInThePageView()
+        {
+            MainWindow w = new() { Width = 1700, Height = 900 };
+            w.Show();
+            w.OpenSheet(Sheet1001);
+            w.ShowView(MainWindow.ViewOriginal);
+            w.ShowReview(true);
+            w.PickReviewBox(1);
+            for (int i = 0; i < 5; i++)
+            {
+                Avalonia.Threading.Dispatcher.UIThread.RunJobs();
+                w.UpdateLayout();
+            }
+            ReviewBox b = w.Session!.Editor.Root.ReviewBoxes![0];
+            Avalonia.Point c = w.Original.ToScreen(new GridPoint(b.X + (b.Width / 2), b.Y + (b.Height / 2)));
+            Avalonia.Rect view = w.Original.Bounds;
+            Assert.That(c.X, Is.EqualTo(view.Width / 2).Within(2), "the box's middle is the view's middle across");
+            Assert.That(c.Y, Is.EqualTo(view.Height / 2).Within(2), "and down");
+            w.Close();
+        }
+
         [AvaloniaTest]
         public void ListPickAcceptRejectFix_AndSave()
         {
