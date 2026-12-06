@@ -93,16 +93,20 @@ namespace RetroSchematic.Mcp
         /// <param name="name">
         /// The command's name.
         /// </param>
+        /// <param name="value">
+        /// The command's value when it takes one, such as a block name; otherwise empty.
+        /// </param>
         /// <param name="window">
         /// The window's process number, or empty.
         /// </param>
         /// <returns>
         /// The window's answer.
         /// </returns>
-        [McpServerTool(Name = "ui_run"), Description("Run one named command in the running window exactly as a click on its menu item or button does (the same code runs; a command that asks a question opens the question in the window). The names are in ui_commands.")]
+        [McpServerTool(Name = "ui_run"), Description("Run one named command in the running window exactly as a click on its menu item or button does (the same code runs; a command that asks a question opens the question in the window). The names are in ui_commands; a command listed with <...> takes a value (which block, which pin number), given in 'value'. A command of a tool window runs only while that window is open; otherwise the answer names the command that opens it.")]
         public Task<string> UiRun([Description("The command's name, for example ui.view.drawing")] string name,
+            [Description("The command's value when ui_commands lists one, for example U2 for ui.block.open; otherwise leave empty")] string? value = null,
             [Description("The window's process number from window_list; may be left empty")] string? window = null)
-            => AskControl(window, WindowTopics.UiRun, name);
+            => AskControl(window, WindowTopics.UiRun, string.IsNullOrWhiteSpace(value) ? name : name + " " + value.Trim());
 
         /// <summary>
         /// The topics the window answers.

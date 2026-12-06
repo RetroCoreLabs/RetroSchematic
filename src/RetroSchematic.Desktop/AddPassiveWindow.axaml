@@ -11,8 +11,8 @@
   <DockPanel Margin="10">
     <Border DockPanel.Dock="Bottom" Classes="dialog-buttons">
       <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="6">
-        <Button x:Name="OkButton" Classes="accent" Content="Add" Click="OnOk"/>
-        <Button Content="Cancel" Click="OnCancel"/>
+        <Button x:Name="OkButton" Classes="accent" Content="Add" IsDefault="True"/>
+        <Button x:Name="CancelButton" Content="Cancel" IsCancel="True"/>
       </StackPanel>
     </Border>
     <TextBlock x:Name="ProblemText" DockPanel.Dock="Bottom" TextWrapping="Wrap"/>

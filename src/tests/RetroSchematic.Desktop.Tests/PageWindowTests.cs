@@ -136,8 +136,8 @@ namespace RetroSchematic.Desktop.Tests
                 Assert.That(page2, Is.Not.Null);
                 Assert.That((string)page2!.Content!, Does.Contain("Address decoder").And.Contain("2 chips"));
                 BoardViewTests.Save(w, "pages-overview");
-                page2.Command?.Execute(null);
-                page2.RaiseEvent(new Avalonia.Interactivity.RoutedEventArgs(Button.ClickEvent));
+                // the page buttons carry the named command ui.page.show-drawn
+                Press.On(page2);
                 Assert.That(w.CurrentView, Is.EqualTo(MainWindow.ViewDrawing));
                 Assert.That(w.Session!.PageIndex, Is.EqualTo(1));
                 w.Close();

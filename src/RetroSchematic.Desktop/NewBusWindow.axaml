@@ -13,7 +13,7 @@
       <TextBox x:Name="NameBox" PlaceholderText="e.g. BD_0"/>
       <TextBlock Text="Tick signals by pattern (BD*_0, IDATA0-7)"/>
       <DockPanel>
-        <Button x:Name="PatternButton" DockPanel.Dock="Right" Content="Tick" Click="OnPattern" Margin="4,0,0,0"/>
+        <Button x:Name="PatternButton" DockPanel.Dock="Right" Content="Tick" Margin="4,0,0,0"/>
         <TextBox x:Name="PatternBox" PlaceholderText="pattern"/>
       </DockPanel>
       <TextBox x:Name="FilterBox" PlaceholderText="Filter the list" TextChanged="OnFilter"/>
@@ -21,8 +21,8 @@
     <Border DockPanel.Dock="Bottom" Classes="dialog-buttons">
       <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="6">
         <TextBlock x:Name="CountText" VerticalAlignment="Center" Margin="0,0,10,0"/>
-        <Button x:Name="OkButton" Classes="accent" Content="OK, then click the path" Click="OnOk"/>
-        <Button Content="Cancel" Click="OnCancel"/>
+        <Button x:Name="OkButton" Classes="accent" Content="OK, then click the path" IsDefault="True"/>
+        <Button x:Name="CancelButton" Content="Cancel" IsCancel="True"/>
       </StackPanel>
     </Border>
     <TextBlock x:Name="ProblemText" DockPanel.Dock="Bottom" TextWrapping="Wrap"/>

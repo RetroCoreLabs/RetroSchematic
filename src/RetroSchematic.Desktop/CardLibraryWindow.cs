@@ -48,15 +48,17 @@ namespace RetroSchematic.Desktop
 
             _family.SelectionChanged += (s, e) => Fill();
             Button open = new() { Content = "Open" };
-            open.Click += (s, e) => OpenPicked();
+            _main.Bind("ui.card-library.open", open, (s, e) => OpenPicked());
             Button reload = new() { Content = "Read the library again" };
-            reload.Click += (s, e) => Load();
+            _main.Bind("ui.card-library.read-again", reload, (s, e) => Load());
             StackPanel bar = new() { Orientation = Orientation.Horizontal, Spacing = 10, Margin = new Avalonia.Thickness(0, 0, 0, 8) };
             bar.Children.Add(new TextBlock { Text = "Family:", VerticalAlignment = VerticalAlignment.Center });
             bar.Children.Add(_family);
             bar.Children.Add(open);
             bar.Children.Add(reload);
             _list.DoubleTapped += (s, e) => OpenPicked();
+            // the buttons carry the main window's named commands while this window is open
+            Closed += (s, e) => _main.Unbind(open, reload);
 
             TextBlock head = new() { Text = "Family     Card  Sheet   Title                                    Pages  Parts  Front Back  Original Ours I/O  File", FontFamily = new FontFamily("Consolas,Menlo,monospace"), Margin = new Avalonia.Thickness(4, 0, 0, 4) };
             Grid grid = new() { RowDefinitions = new RowDefinitions("Auto,Auto,*,Auto"), Margin = new Avalonia.Thickness(10) };

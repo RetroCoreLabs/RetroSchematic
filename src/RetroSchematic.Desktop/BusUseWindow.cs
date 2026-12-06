@@ -53,13 +53,15 @@ namespace RetroSchematic.Desktop
             _bus.SelectedIndex = 0;
             _bus.SelectionChanged += (s, e) => Fill();
             Button save = new() { Content = "Save report as Markdown..." };
-            save.Click += async (s, e) => await SaveReport();
+            _main.Bind("ui.bus-use.save-report", save, async (s, e) => await SaveReport());
             Button reload = new() { Content = "Read the cards again" };
-            reload.Click += (s, e) => Load();
+            _main.Bind("ui.bus-use.read-again", reload, (s, e) => Load());
             StackPanel bar = new() { Orientation = Orientation.Horizontal, Spacing = 10, Margin = new Avalonia.Thickness(10) };
             bar.Children.Add(_bus);
             bar.Children.Add(reload);
             bar.Children.Add(save);
+            // the buttons carry the main window's named commands while this window is open
+            Closed += (s, e) => _main.Unbind(save, reload);
 
             _signals.SelectionChanged += (s, e) => ShowChips();
             _chips.DoubleTapped += (s, e) => GoToChip();

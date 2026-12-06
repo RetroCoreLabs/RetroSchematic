@@ -88,5 +88,61 @@ namespace RetroSchematic.Desktop.Tests
             Assert.That(w.FindControl<ToggleButton>("TbViewOriginal")!.IsChecked, Is.True);
             w.Close();
         }
+
+        /// <summary>
+        /// A tool window's button is a named command of the main window: listed and refused while the window is
+        /// shut, run while it is open, refused again once it closes.
+        /// </summary>
+        [AvaloniaTest]
+        public void ToolWindowCommand_RunsOnlyWhileItsWindowIsOpen()
+        {
+            MainWindow w = new();
+            w.Show();
+            w.OpenSheet(Sheet);
+            Assert.That(w.Answer(WindowTopics.UiCommands, "").Text, Does.Contain("ui.signal-plot.fit (window not open)"));
+            Assert.That(w.RunCommand("ui.signal-plot.fit"), Does.Contain("not open").And.Contain("ui.sim.plot"));
+
+            SignalPlotWindow plot = w.OpenSignalPlot();
+            Assert.That(w.Commands["ui.signal-plot.fit"].ControlCount, Is.EqualTo(1));
+            Assert.That(w.RunCommand("ui.signal-plot.fit"), Is.Null);
+            Assert.That(w.RunCommand("ui.signal-plot.fit now"), Does.Contain("takes no value"));
+            plot.Close();
+            Assert.That(w.Commands["ui.signal-plot.fit"].ControlCount, Is.EqualTo(0), "closing takes the button off");
+            Assert.That(w.RunCommand("ui.signal-plot.fit"), Does.Contain("not open"));
+            w.Close();
+        }
+
+        /// <summary>
+        /// A dialog's buttons are named commands while it is open; commands that take a value run the control that
+        /// carries the value, or a fixed handler for the right-click menu, and say which values there are.
+        /// </summary>
+        [AvaloniaTest]
+        public void DialogAndValueCommands_RunTheSameCodeAsTheClick()
+        {
+            MainWindow w = new();
+            w.Show();
+            w.OpenSheet(Sheet);
+            w.SetEditMode(true);
+            w.Session!.TogglePick("part:13A");
+            w.Session.TogglePick("part:15A");
+            MakeBlockWindow dialog = w.OpenMakeBlockDialog()!;
+            Assert.That(w.RunCommand("ui.make-block.ok"), Is.Null);
+            Assert.That(dialog.Created, Is.Null, "no name: the dialog refuses, as the click does");
+            dialog.FindControl<TextBox>("NameBox")!.Text = "modem";
+            dialog.PortNames[0].Text = "FIRST";
+            Assert.That(w.RunCommand("ui.make-block.ok"), Is.Null);
+            Assert.That(dialog.Created, Is.Not.Null);
+            Assert.That(w.Commands["ui.make-block.ok"].ControlCount, Is.EqualTo(0), "the dialog closed and let go");
+
+            Assert.That(w.RunCommand("ui.block.open"), Does.Contain("needs a value"));
+            Assert.That(w.RunCommand("ui.block.open " + dialog.Created), Is.Null);
+            Assert.That(w.Session.Editor.LevelPath.Count, Is.EqualTo(1), "inside the instance");
+            string top = w.Session.LevelNames()[0];
+            Assert.That(w.RunCommand("ui.block.level nowhere"), Does.Contain("has no nowhere now").And.Contain(top));
+            Assert.That(w.RunCommand("ui.block.level " + top), Is.Null);
+            Assert.That(w.Session.Editor.LevelPath.Count, Is.EqualTo(0), "back at the top, as the level button does");
+            Assert.That(w.RunCommand("ui.block.port-edge " + dialog.Created + " FIRST middle"), Does.Contain("left, right, top or bottom"));
+            w.Close();
+        }
     }
 }

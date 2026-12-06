@@ -245,7 +245,7 @@ Two more tools reach every menu item and button of the window by name (UI style 
 | Tool | What it does |
 |---|---|
 | `ui_commands` | every named command of the window, `ui.thing.verb` (for example `ui.edit.undo`, `ui.view.drawing`, `ui.tool.trace`), with "(off now)" when it cannot be used at the moment, and what it does |
-| `ui_run` | runs one command exactly as a click on its menu item or button does; the same code runs, and a command that asks a question opens it in the window |
+| `ui_run` | runs one command exactly as a click on its menu item or button does; the same code runs, and a command that asks a question opens it in the window. A command listed with `<...>` takes a value (`value`: which block, which pin number); a command of a tool window or dialog runs only while that window is open, otherwise the answer names the command that opens it |
 
 The menu item, the button and `ui_run` share one command: the table is
 `Desktop/MainWindow.Commands.cs`, one line per command naming the controls that carry it.

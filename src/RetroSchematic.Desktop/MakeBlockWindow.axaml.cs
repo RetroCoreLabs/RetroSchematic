@@ -101,12 +101,30 @@ namespace RetroSchematic.Desktop
             }
         }
 
-        private void OnOk(object? sender, RoutedEventArgs e)
+        /// <summary>
+        /// The dialog's main button; the main window puts it on a named command.
+        /// </summary>
+        /// <param name="sender">
+        /// The button.
+        /// </param>
+        /// <param name="e">
+        /// The event data.
+        /// </param>
+        internal void OnOk(object? sender, RoutedEventArgs e)
         {
             if (TryCreate())
                 Close();
         }
 
-        private void OnCancel(object? sender, RoutedEventArgs e) => Close();
+        /// <summary>
+        /// The dialog's Cancel button; the main window puts it on a named command.
+        /// </summary>
+        /// <param name="sender">
+        /// The button.
+        /// </param>
+        /// <param name="e">
+        /// The event data.
+        /// </param>
+        internal void OnCancel(object? sender, RoutedEventArgs e) => Close();
     }
 }

@@ -216,7 +216,7 @@ namespace RetroSchematic.Desktop.Tests
             Assert.That(ToolTip.GetTip(unsure), Does.Contain("was read in this box, but the reading is not certain"));
             Assert.That(ToolTip.GetTip((Button)brief2.Children[0]), Does.Contain("has no box yet"));
             Assert.That(brief2.Bounds.Height, Is.GreaterThan(20), "in sight");
-            ((Button)brief2.Children[0]).RaiseEvent(new Avalonia.Interactivity.RoutedEventArgs(Button.ClickEvent));
+            Press.On((Button)brief2.Children[0]);
             Avalonia.Threading.Dispatcher.UIThread.RunJobs();
             Assert.That(text.Text, Is.EqualTo("1"));
             // a number the chip has elsewhere: warned first, kept only on a second Enter

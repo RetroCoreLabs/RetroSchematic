@@ -48,21 +48,23 @@ namespace RetroSchematic.Desktop
             Output = new TextBox { IsReadOnly = true, AcceptsReturn = true, TextWrapping = TextWrapping.Wrap, FontFamily = new FontFamily("Consolas,Menlo,monospace") };
 
             Button write = Make("Write", "IOX write: plays the bus catalogue's IOX write cycle with the address and value");
-            write.Click += (s, e) => DoWrite();
+            _main.Bind("ui.bus-panel.write", write, (s, e) => DoWrite());
             Button read = Make("Read", "IOX read: plays the bus catalogue's IOX read cycle with the address; the value read is shown");
-            read.Click += (s, e) => DoRead();
+            _main.Bind("ui.bus-panel.read", read, (s, e) => DoRead());
             Button setAddress = Make("Set address", "Drive the address lines (BA on NORD-10, BD on ND-100) with the address");
-            setAddress.Click += (s, e) => DoSetAddress();
+            _main.Bind("ui.bus-panel.set-address", setAddress, (s, e) => DoSetAddress());
             Button setData = Make("Set data", "Drive the data lines BD with the value");
-            setData.Click += (s, e) => DoSetData();
+            _main.Bind("ui.bus-panel.set-data", setData, (s, e) => DoSetData());
             Button letGo = Make("Let data go", "Stop driving BD (Z), so the card's own drive can be read");
-            letGo.Click += (s, e) => Steps("set BD = Z");
+            _main.Bind("ui.bus-panel.let-data-go", letGo, (s, e) => Steps("set BD = Z"));
             Button readData = Make("Read data", "Read BD as a number; X and Z bits are named");
-            readData.Click += (s, e) => Steps("read BD");
+            _main.Bind("ui.bus-panel.read-data", readData, (s, e) => Steps("read BD"));
             Button strobe = Make("Strobe", "Pulse the bus signal: its active level for the time in ns, then not active");
-            strobe.Click += (s, e) => DoStrobe();
+            _main.Bind("ui.bus-panel.strobe", strobe, (s, e) => DoStrobe());
 
             StackPanel row1 = Row();
+            // the buttons carry the main window's named commands while this window is open
+            Closed += (s, e) => _main.Unbind(write, read, setAddress, setData, letGo, readData, strobe);
             row1.Children.Add(Label("Bus"));
             row1.Children.Add(_bus);
             row1.Children.Add(Label("Address"));

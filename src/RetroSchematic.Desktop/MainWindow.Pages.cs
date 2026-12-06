@@ -293,6 +293,7 @@ namespace RetroSchematic.Desktop
                 return;
             _overviewFrom = from;
             OverviewPanel.Children.Clear();
+            DetachAll("ui.page.show-drawn");
             OverviewPanel.Children.Add(Text(n.Sheet.Id + "  " + n.Sheet.Title, true));
             if (n.Board?.Title != null || n.Board?.PartNumber != null)
                 OverviewPanel.Children.Add(Text("Board: " + (n.Board!.Title ?? "") + (n.Board.PartNumber == null ? "" : "  (part " + n.Board.PartNumber + ")"), false));
@@ -321,7 +322,7 @@ namespace RetroSchematic.Desktop
                     line += "   read from " + PageTitle(n.Sources[page.Source.Value - 1], page.Source.Value - 1);
                 Button b = new() { Content = line, HorizontalAlignment = HorizontalAlignment.Stretch, HorizontalContentAlignment = HorizontalAlignment.Left };
                 int first = set.FirstOfCardPage(page.Id);
-                b.Click += (s, a) => ShowDrawnPage(Math.Max(0, first));
+                Bind("ui.page.show-drawn", b, page.Id, (s, a) => ShowDrawnPage(Math.Max(0, first)));
                 OverviewPanel.Children.Add(b);
                 // a split page: its drawn pages under it
                 for (int d = 0; d < set.Pages.Count; d++)
@@ -330,7 +331,7 @@ namespace RetroSchematic.Desktop
                         continue;
                     int index = d;
                     Button sub = new() { Content = "      drawn page " + set.Pages[d].Id + ": " + set.Pages[d].Parts.Count.ToString(CultureInfo.InvariantCulture) + " parts", HorizontalAlignment = HorizontalAlignment.Left };
-                    sub.Click += (s, a) => ShowDrawnPage(index);
+                    Bind("ui.page.show-drawn", sub, set.Pages[d].Id, (s, a) => ShowDrawnPage(index));
                     OverviewPanel.Children.Add(sub);
                 }
             }

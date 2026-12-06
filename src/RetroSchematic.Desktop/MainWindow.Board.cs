@@ -114,7 +114,8 @@ namespace RetroSchematic.Desktop
                 _swSettings.Add(set);
             }
             Button save = new() { Content = "Save switch" };
-            save.Click += OnSwitchSave;
+            DetachAll("ui.details.save-switch");
+            Bind("ui.details.save-switch", save, OnSwitchSave);
             SwitchPanel.Children.Add(save);
         }
 
@@ -174,7 +175,7 @@ namespace RetroSchematic.Desktop
                 return _boardWindow;
             }
 
-            BoardWindow w = new(_session);
+            BoardWindow w = new(_session, this);
             _boardWindow = w;
             w.Closed += (s, e) => _boardWindow = null;
             KeepForSheet(w);
@@ -241,6 +242,7 @@ namespace RetroSchematic.Desktop
             if (recent == null)
                 return;
             recent.Items.Clear();
+            DetachAll("ui.file.recent");
             System.Collections.Generic.List<string> list = UiSettings.Instance.RecentSheets;
             for (int i = 0; i < list.Count; i++)
             {
@@ -249,7 +251,7 @@ namespace RetroSchematic.Desktop
                 // the underscore would be read as an access key: double it
                 MenuItem item = new() { Header = (i + 1) + "  " + path.Replace("_", "__") + (there ? "" : "  (missing)"), IsEnabled = there };
                 // a file changed since it was listed is reported, not thrown
-                item.Click += (s, a) => TryOpen(path);
+                Bind("ui.file.recent", item, (i + 1).ToString(System.Globalization.CultureInfo.InvariantCulture), (s, a) => TryOpen(path));
                 recent.Items.Add(item);
             }
             recent.IsEnabled = list.Count > 0;

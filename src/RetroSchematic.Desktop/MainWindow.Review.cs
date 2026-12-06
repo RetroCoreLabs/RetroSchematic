@@ -827,6 +827,7 @@ namespace RetroSchematic.Desktop
             ReviewShortRow.IsVisible = list.Count > 0 && PickedIsPin();
             _reviewOpenPins = list;
             ReviewShortButtons.Children.Clear();
+            DetachAll("ui.review.take-pin");
             ReviewUnsureButtons.Children.Clear();
             for (int i = 0; i < list.Count; i++)
             {
@@ -840,7 +841,7 @@ namespace RetroSchematic.Desktop
                     FontSize = 12,
                 };
                 ToolTip.SetTip(b, list[i].Hint + "\nClick: puts " + number + " in the Text field");
-                b.Click += (s, e) => TakePin(number);
+                Bind("ui.review.take-pin", b, number, (s, e) => TakePin(number));
                 (list[i].Found ? ReviewUnsureButtons : ReviewShortButtons).Children.Add(b);
             }
             ReviewShortHead.IsVisible = ReviewShortButtons.Children.Count > 0;

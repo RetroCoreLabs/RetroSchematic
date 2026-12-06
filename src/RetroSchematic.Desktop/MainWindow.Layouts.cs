@@ -59,6 +59,7 @@ namespace RetroSchematic.Desktop
         // the Layout submenu, made again from the sheet's layouts
         private void FillLayoutMenu()
         {
+            DetachAll(s_layoutCommands);
             List<object> items = new();
             if (_session != null)
             {
@@ -67,23 +68,24 @@ namespace RetroSchematic.Desktop
                 for (int i = 0; i < names.Count; i++)
                 {
                     MenuItem mi = new() { Header = names[i], Tag = names[i], ToggleType = MenuItemToggleType.Radio, IsChecked = names[i] == shown };
-                    mi.Click += OnLayoutPicked;
+                    Bind("ui.layout.show", mi, names[i], OnLayoutPicked);
                     items.Add(mi);
                 }
                 items.Add(new Separator());
-                items.Add(Item("_New empty layout...", OnNewLayout, true));
-                items.Add(Item("_Copy this layout...", OnCopyLayout, true));
-                items.Add(Item("_Rename this layout...", OnRenameLayout, true));
-                items.Add(Item("_Delete this layout", OnDeleteLayout, names.Count > 1));
+                items.Add(Item("_New empty layout...", "ui.layout.new", OnNewLayout, true));
+                items.Add(Item("_Copy this layout...", "ui.layout.copy", OnCopyLayout, true));
+                items.Add(Item("_Rename this layout...", "ui.layout.rename", OnRenameLayout, true));
+                items.Add(Item("_Delete this layout", "ui.layout.delete", OnDeleteLayout, names.Count > 1));
             }
             LayoutMenu.ItemsSource = items;
             LayoutMenu.IsEnabled = _session != null;
         }
 
-        private static MenuItem Item(string header, System.EventHandler<RoutedEventArgs> click, bool enabled)
+        // one item of the Layout submenu, carrying its named command
+        private MenuItem Item(string header, string command, UiCommand.Handler click, bool enabled)
         {
             MenuItem mi = new() { Header = header, IsEnabled = enabled };
-            mi.Click += click;
+            Bind(command, mi, click);
             return mi;
         }
 

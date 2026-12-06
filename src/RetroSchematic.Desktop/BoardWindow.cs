@@ -33,6 +33,9 @@ namespace RetroSchematic.Desktop
         private const int ThumbWidth = 160;
 
         private readonly SheetSession _session;
+        private readonly MainWindow? _main;
+        // the buttons that carry the main window's named commands now (taken off when the rows are built again)
+        private readonly List<Control> _bound = new();
         private readonly StackPanel _root = new() { Spacing = 10, Margin = new Avalonia.Thickness(14) };
 
         private ComboBox _system = new();
@@ -45,9 +48,14 @@ namespace RetroSchematic.Desktop
         /// <param name="session">
         /// The open sheet.
         /// </param>
-        public BoardWindow(SheetSession session)
+        /// <param name="main">
+        /// The main window, whose named commands the buttons carry (ui.board.*); null leaves the buttons plain.
+        /// </param>
+        public BoardWindow(SheetSession session, MainWindow? main = null)
         {
             _session = session;
+            _main = main;
+            Closed += (s, e) => UnbindAll();
             Title = "Board - " + session.Editor.Root.Sheet.Id;
             Icon = new WindowIcon(Avalonia.Platform.AssetLoader.Open(new Uri("avares://RetroSchematic/Assets/RetroSchematic.ico")));
             Width = 760;
@@ -79,6 +87,7 @@ namespace RetroSchematic.Desktop
         /// </summary>
         public void Refresh()
         {
+            UnbindAll();
             _root.Children.Clear();
             _connectors.Clear();
             // the old thumbnails left the window with the rows that showed them
@@ -123,7 +132,7 @@ namespace RetroSchematic.Desktop
             if (b.SourceUrl != null)
                 AddField(facts, "From", Muted(PcbCatalogue.DocumentName + ", " + b.SourceUrl));
             _root.Children.Add(facts);
-            _root.Children.Add(Action("Save board facts", editing, (s, e) => SaveBoard()));
+            _root.Children.Add(Action("Save board facts", editing, (s, e) => SaveBoard(), "ui.board.save"));
 
             // the connectors
             _root.Children.Add(Header("Connectors"));
@@ -132,7 +141,7 @@ namespace RetroSchematic.Desktop
                 : "NORD-10: one backplane connector (P, pins 0-99, no letter needed) and a front connector (F) if the card has one."));
             for (int i = 0; n.Connectors != null && i < n.Connectors.Count; i++)
                 AddConnectorRow(n.Connectors[i], editing);
-            _root.Children.Add(Action("Add a connector", editing, (s, e) => AddConnectorRow(new ConnectorUse { Ref = "" }, true, at: _root.Children.IndexOf((Control)s!))));
+            _root.Children.Add(Action("Add a connector", editing, (s, e) => AddConnectorRow(new ConnectorUse { Ref = "" }, true, at: _root.Children.IndexOf((Control)s!)), "ui.board.add-connector"));
 
             // the original pages
             _root.Children.Add(Header("Original pages"));
@@ -140,7 +149,7 @@ namespace RetroSchematic.Desktop
                 _root.Children.Add(SourceRow(n.Sources[i], i, editing));
             if (n.Sources == null)
                 _root.Children.Add(Note("No original page yet."));
-            _root.Children.Add(Action("Import page...", editing, async (s, e) => await PickAndImportSource(-1)));
+            _root.Children.Add(Action("Import page...", editing, async (s, e) => await PickAndImportSource(-1), "ui.board.import-page"));
 
             // the photos
             _root.Children.Add(Header("Photos of the board"));
@@ -149,8 +158,8 @@ namespace RetroSchematic.Desktop
             if (n.Photos == null)
                 _root.Children.Add(Note("No photo yet."));
             StackPanel add = new() { Orientation = Orientation.Horizontal, Spacing = 6 };
-            add.Children.Add(Action("Import component side...", editing, async (s, e) => await PickAndImportPhoto(BoardSide.Component, -1)));
-            add.Children.Add(Action("Import solder side...", editing, async (s, e) => await PickAndImportPhoto(BoardSide.Solder, -1)));
+            add.Children.Add(Action("Import component side...", editing, async (s, e) => await PickAndImportPhoto(BoardSide.Component, -1), "ui.board.import-component-side"));
+            add.Children.Add(Action("Import solder side...", editing, async (s, e) => await PickAndImportPhoto(BoardSide.Solder, -1), "ui.board.import-solder-side"));
             _root.Children.Add(add);
         }
 
@@ -429,8 +438,8 @@ namespace RetroSchematic.Desktop
             if (s.Note != null)
                 text.Children.Add(Muted(s.Note));
             StackPanel buttons = new() { Orientation = Orientation.Horizontal, Spacing = 6 };
-            buttons.Children.Add(Action("Replace...", editing, async (o, e) => await PickAndImportSource(index)));
-            buttons.Children.Add(Action("Remove", editing, (o, e) => RemoveSource(index)));
+            buttons.Children.Add(Action("Replace...", editing, async (o, e) => await PickAndImportSource(index), "ui.board.replace-page", Number(index)));
+            buttons.Children.Add(Action("Remove", editing, (o, e) => RemoveSource(index), "ui.board.remove-page", Number(index)));
             text.Children.Add(buttons);
             return ThumbRow(Thumb(s.File, s.PdfPage), text);
         }
@@ -447,8 +456,8 @@ namespace RetroSchematic.Desktop
             if (p.Note != null)
                 text.Children.Add(Muted(p.Note));
             StackPanel buttons = new() { Orientation = Orientation.Horizontal, Spacing = 6 };
-            buttons.Children.Add(Action("Replace...", editing, async (o, e) => await PickAndImportPhoto(p.Side, index)));
-            buttons.Children.Add(Action("Remove", editing, (o, e) => RemovePhoto(index)));
+            buttons.Children.Add(Action("Replace...", editing, async (o, e) => await PickAndImportPhoto(p.Side, index), "ui.board.replace-photo", Number(index)));
+            buttons.Children.Add(Action("Remove", editing, (o, e) => RemovePhoto(index), "ui.board.remove-photo", Number(index)));
             text.Children.Add(buttons);
             return ThumbRow(Thumb(p.File, null), text);
         }
@@ -509,9 +518,9 @@ namespace RetroSchematic.Desktop
             AddField(form, "Pins per row", r.PinsPerRow);
             AddField(form, "Note", r.Note);
             StackPanel buttons = new() { Orientation = Orientation.Horizontal, Spacing = 6 };
-            buttons.Children.Add(Action("Save connector", editing, (s, e) => SaveConnector(r)));
+            buttons.Children.Add(Action("Save connector", editing, (s, e) => SaveConnector(r), "ui.board.save-connector", c.Ref.Length > 0 ? c.Ref : "new"));
             if (c.Ref.Length > 0)
-                buttons.Children.Add(Action("Remove", editing, (s, e) => Change(() => _session.Editor.RemoveConnector(c.Ref), "Removed connector " + c.Ref + ".")));
+                buttons.Children.Add(Action("Remove", editing, (s, e) => Change(() => _session.Editor.RemoveConnector(c.Ref), "Removed connector " + c.Ref + "."), "ui.board.remove-connector", c.Ref));
             AddField(form, "", buttons);
             Border box = new() { Child = form, Padding = new Avalonia.Thickness(8), CornerRadius = new Avalonia.CornerRadius(4), BorderThickness = new Avalonia.Thickness(1) };
             box.Bind(Border.BorderBrushProperty, box.GetResourceObservable("UiLineBrush"));
@@ -593,11 +602,31 @@ namespace RetroSchematic.Desktop
             return t;
         }
 
-        private static Button Action(string text, bool enabled, EventHandler<RoutedEventArgs> click)
+        private static string Number(int index) => (index + 1).ToString(CultureInfo.InvariantCulture);
+
+        // a button of the window: with a command name it carries the main window's named command (and the click
+        // runs through it), with a value too it is one item of a list
+        private Button Action(string text, bool enabled, EventHandler<RoutedEventArgs> click, string? command = null, string? value = null)
         {
             Button b = new() { Content = text, IsEnabled = enabled, HorizontalAlignment = HorizontalAlignment.Left };
-            b.Click += click;
+            if (_main == null || command == null)
+            {
+                b.Click += click;
+                return b;
+            }
+            if (value == null)
+                _main.Bind(command, b, (s, e) => click(s, e));
+            else
+                _main.Bind(command, b, value, (s, e) => click(s, e));
+            _bound.Add(b);
             return b;
+        }
+
+        private void UnbindAll()
+        {
+            if (_main != null && _bound.Count > 0)
+                _main.Unbind(_bound.ToArray());
+            _bound.Clear();
         }
 
         private static Grid Form()

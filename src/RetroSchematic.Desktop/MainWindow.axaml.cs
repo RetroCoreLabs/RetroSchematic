@@ -405,6 +405,7 @@ namespace RetroSchematic.Desktop
 
         private void BuildThemeMenu()
         {
+            DetachAll("ui.view.theme");
             List<MenuItem> items = new();
             IReadOnlyList<ThemeDefinition> themes = ThemeManager.Instance.Themes;
             for (int i = 0; i < themes.Count; i++)
@@ -412,7 +413,7 @@ namespace RetroSchematic.Desktop
                 ThemeDefinition t = themes[i];
                 MenuItem mi = new() { Header = t.DisplayName, Tag = t.Id, ToggleType = MenuItemToggleType.Radio };
                 mi.IsChecked = ThemeManager.Instance.ActiveThemeId == t.Id;
-                mi.Click += OnThemePicked;
+                Bind("ui.view.theme", mi, t.Id, OnThemePicked);
                 items.Add(mi);
             }
             ThemeMenu.ItemsSource = items;
@@ -1342,8 +1343,12 @@ namespace RetroSchematic.Desktop
                 return null;
             }
             NewBusWindow dialog = new(_session);
+            Bind("ui.new-bus.tick", dialog.PatternButton, dialog.OnPattern);
+            Bind("ui.new-bus.ok", dialog.OkButton, dialog.OnOk);
+            Bind("ui.new-bus.cancel", dialog.CancelButton, dialog.OnCancel);
             dialog.Closed += (s, a) =>
             {
+                Unbind(dialog.PatternButton, dialog.OkButton, dialog.CancelButton);
                 if (dialog.Created != null && Canvas.Tool != null)
                 {
                     Canvas.Tool.StartBusPath(dialog.Created);
@@ -1372,8 +1377,11 @@ namespace RetroSchematic.Desktop
                 return null;
             }
             AddPassiveWindow dialog = new(_session);
+            Bind("ui.add-passive.ok", dialog.OkButton, dialog.OnOk);
+            Bind("ui.add-passive.cancel", dialog.CancelButton, dialog.OnCancel);
             dialog.Closed += (s, a) =>
             {
+                Unbind(dialog.OkButton, dialog.CancelButton);
                 if (dialog.Added != null)
                     StatusText.Text = "Added " + dialog.Added + ".";
                 ShowEditState();
@@ -1596,8 +1604,11 @@ namespace RetroSchematic.Desktop
                 return null;
             }
             MakeBlockWindow dialog = new(_session, members);
+            Bind("ui.make-block.ok", dialog.OkButton, dialog.OnOk);
+            Bind("ui.make-block.cancel", dialog.CancelButton, dialog.OnCancel);
             dialog.Closed += (s, a) =>
             {
+                Unbind(dialog.OkButton, dialog.CancelButton);
                 if (dialog.Created != null)
                     StatusText.Text = "Made instance " + dialog.Created + ". Double-click it to open it.";
                 ShowEditState();
@@ -1683,17 +1694,18 @@ namespace RetroSchematic.Desktop
             if (editing && _session.PickedMembers().Count > 0)
             {
                 MenuItem make = new() { Header = "Make block..." };
-                make.Click += (s, a) => OpenMakeBlockDialog();
+                make.Click += (s, a) => RunCommand("ui.edit.make-block-from-the-picked");
                 menu.Items.Add(make);
             }
             if (whole.StartsWith("inst:", StringComparison.Ordinal))
             {
                 string name = whole.Substring(5);
                 MenuItem open = new() { Header = "Open " + name };
-                open.Click += (s, a) => OpenInstance(name);
+                // the menu exists only while open: its items run the named commands by value
+                open.Click += (s, a) => RunCommand("ui.block.open " + name);
                 menu.Items.Add(open);
                 MenuItem dissolve = new() { Header = "Dissolve " + name + " into this level", IsEnabled = editing };
-                dissolve.Click += (s, a) => DissolveInstance(name);
+                dissolve.Click += (s, a) => RunCommand("ui.block.dissolve " + name);
                 menu.Items.Add(dissolve);
             }
             // a port pin: which edge of the box it sits on, and its place along that edge
@@ -1705,25 +1717,25 @@ namespace RetroSchematic.Desktop
                 string[] edges = { "left", "right", "top", "bottom" };
                 for (int i = 0; inst != null && i < edges.Length; i++)
                 {
-                    PortSide side = (PortSide)i;
+                    string edgeName = edges[i];
                     MenuItem edge = new() { Header = "Put port " + port + " on the " + edges[i] + " edge" };
-                    edge.Click += (s, a) => PortCommand(() => _session.Editor.SetPortPosition(inst.Block, port, side, null));
+                    edge.Click += (s, a) => RunCommand("ui.block.port-edge " + inst.Name + " " + port + " " + edgeName);
                     menu.Items.Add(edge);
                 }
                 if (inst != null)
                 {
                     MenuItem earlier = new() { Header = "Move port " + port + " one place earlier" };
-                    earlier.Click += (s, a) => PortCommand(() => _session.Editor.MovePortAlong(inst.Block, port, -1));
+                    earlier.Click += (s, a) => RunCommand("ui.block.port-earlier " + inst.Name + " " + port);
                     menu.Items.Add(earlier);
                     MenuItem later = new() { Header = "Move port " + port + " one place later" };
-                    later.Click += (s, a) => PortCommand(() => _session.Editor.MovePortAlong(inst.Block, port, 1));
+                    later.Click += (s, a) => RunCommand("ui.block.port-later " + inst.Name + " " + port);
                     menu.Items.Add(later);
                 }
             }
             if (_session.Editor.LevelPath.Count > 0)
             {
                 MenuItem up = new() { Header = "Up one level" };
-                up.Click += (s, a) => LeaveLevel();
+                up.Click += (s, a) => RunCommand("ui.edit.up-one-level");
                 menu.Items.Add(up);
             }
             if (menu.Items.Count == 0)
@@ -1734,6 +1746,7 @@ namespace RetroSchematic.Desktop
 
         private void ShowLevelBar()
         {
+            DetachAll("ui.block.level");
             LevelBar.Children.Clear();
             if (_session == null || _session.Editor.LevelPath.Count == 0)
             {
@@ -1748,12 +1761,12 @@ namespace RetroSchematic.Desktop
                     LevelBar.Children.Add(new TextBlock { Text = ">", VerticalAlignment = Avalonia.Layout.VerticalAlignment.Center });
                 int up = names.Count - 1 - i;
                 Button level = new() { Content = names[i], IsEnabled = up > 0 };
-                level.Click += (s, a) =>
+                Bind("ui.block.level", level, names[i], (s, a) =>
                 {
                     for (int k = 0; k < up; k++)
                         _session.LeaveInstance();
                     ShowEditState();
-                };
+                });
                 LevelBar.Children.Add(level);
             }
         }

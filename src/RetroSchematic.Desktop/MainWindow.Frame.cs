@@ -54,27 +54,103 @@ namespace RetroSchematic.Desktop
         /// <summary>
         /// Runs one named command as a click on its menu item or button does.
         /// </summary>
-        /// <param name="name">
-        /// The command's name, <c>ui.thing.verb</c>.
+        /// <param name="line">
+        /// The command's name, <c>ui.thing.verb</c>, then a space and its value when it takes one
+        /// (<c>ui.block.open U2</c>).
         /// </param>
         /// <returns>
         /// Null when it ran, otherwise why it did not.
         /// </returns>
-        public string? RunCommand(string name)
+        public string? RunCommand(string line)
         {
+            line = line.Trim();
+            int space = line.IndexOf(' ');
+            string name = space < 0 ? line : line.Substring(0, space);
+            string? value = space < 0 ? null : line.Substring(space + 1).Trim();
             if (!_commands.TryGetValue(name, out UiCommand? command))
                 return "No command is called " + name + "; the list is the window's ui-commands answer.";
-            return command.Run();
+            return command.Run(value);
         }
 
-        // one line per command: its name, "off" when it cannot be used now, and what it does
+        // one line per command: its name, its value when it takes one, "off" when it cannot be used now, what it
+        // does, and where it lives when that is another window
         private string CommandListText()
         {
             StringBuilder sb = new();
             // a Dictionary cannot be indexed: foreach is the only way through it
             foreach (KeyValuePair<string, UiCommand> pair in _commands)
-                sb.Append(pair.Key).Append(pair.Value.Enabled ? "" : " (off now)").Append(": ").Append(pair.Value.Description).Append('\n');
+            {
+                UiCommand c = pair.Value;
+                sb.Append(pair.Key);
+                if (c.ValueHint != null)
+                    sb.Append(" <").Append(c.ValueHint).Append('>');
+                else if (c.Where != null && c.ControlCount == 0)
+                    sb.Append(" (window not open)");
+                else if (!c.Enabled)
+                    sb.Append(" (off now)");
+                sb.Append(": ").Append(c.Description);
+                if (c.Where != null)
+                    sb.Append(" [in ").Append(c.Where).Append(']');
+                sb.Append('\n');
+            }
             return sb.ToString();
+        }
+
+        // a command that takes a value; the controls made for single items attach to it with Bind(name, control,
+        // value, handler); where says which other window they live in (null: this one); handler runs a value no
+        // control carries now (the items of a right-click menu exist only while it is open)
+        private void AddValue(string name, string description, string valueHint, string? where = null, UiCommand.ValueHandler? handler = null)
+            => _commands.Add(name, new UiCommand(name, description, valueHint, handler) { Where = where });
+
+        // a command of another window: listed always, its controls attach while that window is open
+        private void AddElsewhere(string name, string description, string where)
+            => _commands.Add(name, new UiCommand(name, description) { Where = where });
+
+        /// <summary>
+        /// Puts one of the window's named commands on a control another window or a list builds.
+        /// </summary>
+        /// <param name="name">
+        /// The command's name.
+        /// </param>
+        /// <param name="control">
+        /// The button or menu item.
+        /// </param>
+        /// <param name="handler">
+        /// What the control does.
+        /// </param>
+        public void Bind(string name, Control control, UiCommand.Handler handler) => _commands[name].Attach(control, handler);
+
+        /// <summary>
+        /// Puts one of the window's named commands that takes a value on a control made for one item.
+        /// </summary>
+        /// <param name="name">
+        /// The command's name.
+        /// </param>
+        /// <param name="control">
+        /// The button or menu item.
+        /// </param>
+        /// <param name="value">
+        /// The item the control stands for.
+        /// </param>
+        /// <param name="handler">
+        /// What the control does.
+        /// </param>
+        public void Bind(string name, Control control, string value, UiCommand.Handler handler) => _commands[name].Attach(control, value, handler);
+
+        /// <summary>
+        /// Takes named commands off the controls of a window that closes.
+        /// </summary>
+        /// <param name="controls">
+        /// The window's controls that carried a command.
+        /// </param>
+        public void Unbind(params Control[] controls)
+        {
+            // a Dictionary cannot be indexed: foreach is the only way through it
+            foreach (KeyValuePair<string, UiCommand> pair in _commands)
+            {
+                for (int i = 0; i < controls.Length; i++)
+                    pair.Value.Detach(controls[i]);
+            }
         }
 
         // one command of the table in MainWindow.Commands.cs: its name, what it does and the controls that carry it
@@ -91,6 +167,7 @@ namespace RetroSchematic.Desktop
         private void BuildFrame()
         {
             AddCommands();
+            AddToolCommands();
             Tools.AddGroup("History", false, Take(TbBack), Take(TbForward));
             Tools.AddGroup("File", false, Take(TbNew), Take(TbOpen), Take(TbSave), Take(TbExportPng), Take(TbExportSvg));
             Tools.AddGroup("Edit", false, Take(TbUndo), Take(TbRedo), Take(TbEditMode));

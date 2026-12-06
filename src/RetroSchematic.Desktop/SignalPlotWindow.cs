@@ -49,17 +49,17 @@ namespace RetroSchematic.Desktop
             this.Bind(BackgroundProperty, this.GetResourceObservable("UiWindowBrush"));
 
             Button run = new() { Content = "Run" };
-            run.Click += (s, e) => _main.SimRun();
+            _main.Bind("ui.signal-plot.run", run, (s, e) => _main.SimRun());
             Button pause = new() { Content = "Pause" };
-            pause.Click += (s, e) => _main.SimPause();
+            _main.Bind("ui.signal-plot.pause", pause, (s, e) => _main.SimPause());
             Button step = new() { Content = "Step" };
-            step.Click += (s, e) => _main.SimStep();
+            _main.Bind("ui.signal-plot.step", step, (s, e) => _main.SimStep());
             Button zoomIn = new() { Content = "Zoom in" };
-            zoomIn.Click += (s, e) => Zoom(0.5);
+            _main.Bind("ui.signal-plot.zoom-in", zoomIn, (s, e) => Zoom(0.5));
             Button zoomOut = new() { Content = "Zoom out" };
-            zoomOut.Click += (s, e) => Zoom(2);
+            _main.Bind("ui.signal-plot.zoom-out", zoomOut, (s, e) => Zoom(2));
             Button fit = new() { Content = "Fit" };
-            fit.Click += (s, e) => Fit();
+            _main.Bind("ui.signal-plot.fit", fit, (s, e) => Fit());
             StackPanel bar = new() { Orientation = Orientation.Horizontal, Spacing = 8, Margin = new Thickness(10) };
             bar.Children.Add(run);
             bar.Children.Add(pause);
@@ -68,6 +68,8 @@ namespace RetroSchematic.Desktop
             bar.Children.Add(zoomOut);
             bar.Children.Add(fit);
             bar.Children.Add(_status);
+            // the buttons carry the main window's named commands while this window is open
+            Closed += (s, e) => _main.Unbind(run, pause, step, zoomIn, zoomOut, fit);
 
             _signals.SelectionChanged += (s, e) => Refresh();
             _time.Scroll += (s, e) => OnScroll();

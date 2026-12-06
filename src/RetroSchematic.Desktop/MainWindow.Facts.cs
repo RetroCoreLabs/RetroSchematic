@@ -181,7 +181,8 @@ namespace RetroSchematic.Desktop
             SignalFactsPanel.Children.Add(Relabelled("How sure", SignalFacts.DriveConfidence));
             SignalFactsPanel.Children.Add(Relabelled("Pull-up", SignalFacts.PullUp));
             Button save = new() { Content = "Save signal" };
-            save.Click += (s, e) => SaveSignalFacts();
+            DetachAll("ui.details.save-signal");
+            Bind("ui.details.save-signal", save, (s, e) => SaveSignalFacts());
             SignalFactsPanel.Children.Add(save);
         }
 
@@ -203,7 +204,8 @@ namespace RetroSchematic.Desktop
             PartFacts.Note.Text = p.Note ?? "";
             PartEditPanel.Children.Add(Relabelled("Note", PartFacts.Note));
             Button savePart = new() { Content = "Save part" };
-            savePart.Click += (s, e) => SavePartConfidence();
+            DetachAll("ui.details.save-part");
+            Bind("ui.details.save-part", savePart, (s, e) => SavePartConfidence());
             PartEditPanel.Children.Add(savePart);
 
             // the part's pins that are on a signal, each with its confidence
@@ -238,7 +240,8 @@ namespace RetroSchematic.Desktop
             PartEditPanel.Children.Add(Relabelled("How sure", PartFacts.PinConfidence));
             PartEditPanel.Children.Add(Relabelled("Pin note", PartFacts.PinNote));
             Button savePin = new() { Content = "Save pin" };
-            savePin.Click += (s, e) => SavePinConfidence();
+            DetachAll("ui.details.save-pin");
+            Bind("ui.details.save-pin", savePin, (s, e) => SavePinConfidence());
             PartEditPanel.Children.Add(savePin);
         }
 
