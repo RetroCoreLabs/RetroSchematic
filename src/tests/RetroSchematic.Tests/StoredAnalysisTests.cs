@@ -188,6 +188,34 @@ namespace RetroSchematic.Tests
             Assert.That(SheetAttachments.Load(path).AnalysisNames, Is.Empty);
         }
 
+        /// <summary>
+        /// A kept run follows its page when a save gives the page a new link (packed into a .rsx), and a run of a
+        /// page removed from the card is dropped on the next save.
+        /// </summary>
+        [Test]
+        public void AKeptRunFollowsItsPage_AndGoesWithIt()
+        {
+            SheetEditor e = new(NetlistReader.ReadFile(Sheet2A50), null) { Files = SheetAttachments.Load(Sheet2A50) };
+            byte[] picture = e.SourcePicture(1, 300, out int? dpi);
+            AnalysisKey key = StoredAnalysis.KeyFor(picture, dpi, BoardGrid.Nord10, null, new[] { "74157" }, PageAnalyser.DefaultModelsDir, PageAnalyser.DefaultThreshold, true);
+            string name = StoredAnalysis.Keep(e.Files, key, Sample(), e.Root.Sources![0].File, e.Root.Sources[0].PdfPage, DateTimeOffset.Now);
+            e.MarkAnalysisKept();
+            string path = Path.Combine(_dir, "packed.rsx");
+            e.Save(path);
+
+            SheetAttachments back = SheetAttachments.Load(path);
+            Netlist packed = NetlistReader.ReadFile(path);
+            string kept = Encoding.UTF8.GetString(back.ReadAnalysis(name)!);
+            Assert.That(kept, Does.Contain("\"file\": \"" + packed.Sources![0].File + "\""), "the run names the page's link inside the .rsx");
+
+            // a run of a page that is not on the card (removed since): dropped on save, the page's own run stays
+            string gone = StoredAnalysis.Keep(back, Key(Encoding.ASCII.GetBytes("a removed page"), PageAnalyser.DefaultModelsDir), Sample(), "sources/removed.png", null, DateTimeOffset.Now);
+            SheetEditor again = new(packed, null) { Files = back };
+            again.MarkAnalysisKept();
+            again.Save(path);
+            Assert.That(new List<string>(SheetAttachments.Load(path).AnalysisNames), Is.EqualTo(new List<string> { name }), "only the run of a page on the card stays, not " + gone);
+        }
+
         [Test]
         public void AKeptRunNamesOnlyTheAnalysisFolder()
         {

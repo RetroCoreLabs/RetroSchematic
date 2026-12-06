@@ -952,8 +952,10 @@ detector threshold, whether the page turn was looked for, and the SHA-256 of the
 names (sorted, one per line; they decide the chip type matched). A kept run is used only when
 every value is the same as now. Otherwise it is refused, the window or the MCP tool says why
 (another model file, another analyser version, another grid, the catalogue changed), and the
-analyser runs again. A kept run of a source page that was later removed from the card stays in
-the file (it is never used, as no page has its picture).
+analyser runs again. On every save a kept run follows its source page when the save gives the page
+a new link (packed into a `.rsx`, or a `.rsc` written in another folder), so a later run of the
+page still replaces it; a kept run whose source (file and PDF page) is no longer on the card is
+dropped, as it can be made again.
 
 ## Converting an older file
 

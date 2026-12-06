@@ -33,8 +33,6 @@ tools. Left:
 - A page needing a turn or a scale change is read the prototype's way, but no such page is in
   the repository, so those paths have no test against the prototype. A grown page uses bilinear
   filtering where the prototype used cubic.
-- A kept analysis of a source page that was removed from the card stays in the file (never
-  used); a way to drop such runs is not built.
 - Training: once 10-20 cards have accepted boxes, retrain the detector on them and measure it on
   a card it has never seen before trusting it.
 

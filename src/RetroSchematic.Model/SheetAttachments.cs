@@ -9,6 +9,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.IO.Compression;
 using System.Text;
+using System.Text.Json.Nodes;
 
 namespace RetroSchematic.Model
 {
@@ -256,6 +257,10 @@ namespace RetroSchematic.Model
         {
             Netlist copy = NetlistReader.Clone(netlist);
             string folder = Path.GetDirectoryName(Path.GetFullPath(path))!;
+            // each source page's link (and PDF page) before and after the save, for the kept analyses
+            List<SourceMove> moves = new();
+            for (int i = 0; copy.Sources != null && i < copy.Sources.Count; i++)
+                moves.Add(new SourceMove(copy.Sources[i].File, copy.Sources[i].PdfPage));
             if (SheetFile.IsZipPath(path))
             {
                 Dictionary<string, byte[]> entries = new(StringComparer.Ordinal);
@@ -292,6 +297,9 @@ namespace RetroSchematic.Model
                     entries[name] = data;
                     p.File = name;
                 }
+                for (int i = 0; copy.Sources != null && i < copy.Sources.Count; i++)
+                    moves[i] = moves[i] with { NewFile = copy.Sources[i].File, NewPage = copy.Sources[i].PdfPage };
+                MoveAnalyses(moves);
                 string json = toJson(copy);
                 using (FileStream fs = new(path, FileMode.Create, FileAccess.Write))
                 using (ZipArchive zip = new(fs, ZipArchiveMode.Create))
@@ -324,6 +332,9 @@ namespace RetroSchematic.Model
                 copy.Sources[i].File = Relink(copy.Sources[i].File, folder, sideFolder + "/sources/", written);
             for (int i = 0; copy.Photos != null && i < copy.Photos.Count; i++)
                 copy.Photos[i].File = Relink(copy.Photos[i].File, folder, sideFolder + "/photos/", written);
+            for (int i = 0; copy.Sources != null && i < copy.Sources.Count; i++)
+                moves[i] = moves[i] with { NewFile = copy.Sources[i].File, NewPage = copy.Sources[i].PdfPage };
+            MoveAnalyses(moves);
             SheetFile.WriteText(path, toJson(copy));
             WriteAnalyses(Path.Combine(folder, sideFolder, "analysis"));
             _held.Clear();
@@ -355,6 +366,52 @@ namespace RetroSchematic.Model
             if (!File.Exists(old))
                 throw new IOException("Linked file " + name + " was not found at " + old + ".");
             return Path.GetRelativePath(folder, old).Replace('\\', '/');
+        }
+
+        // the kept analyses follow their source page when a save gives it a new link (packed into a .rsx, or a
+        // .rsc written in another folder), so a later run of the page still replaces the older one; a run of a
+        // page no longer on the card is dropped (FORMAT.md, "Kept page analyses": it can be made again)
+        private void MoveAnalyses(List<SourceMove> moves)
+        {
+            List<string> names = new(_analyses.Keys);
+            for (int i = 0; i < names.Count; i++)
+            {
+                JsonNode? root;
+                try
+                {
+                    root = JsonNode.Parse(_analyses[names[i]]);
+                }
+                catch (System.Text.Json.JsonException)
+                {
+                    // not a kept run this program can read: kept as it is, the analyser refuses it when used
+                    continue;
+                }
+                JsonObject? source = root?["source"] as JsonObject;
+                if (source == null)
+                    continue;
+                string? file = source["file"]?.GetValue<string>();
+                int? page = source["pdfPage"]?.GetValue<int>();
+                int found = -1;
+                for (int k = 0; k < moves.Count && found < 0; k++)
+                {
+                    if (moves[k].OldFile == file && moves[k].OldPage == page)
+                        found = k;
+                }
+                if (found < 0)
+                {
+                    _analyses.Remove(names[i]);
+                    continue;
+                }
+                SourceMove m = moves[found];
+                if (m.NewFile == file && m.NewPage == page)
+                    continue;
+                source["file"] = m.NewFile;
+                if (m.NewPage == null)
+                    source.Remove("pdfPage");
+                else
+                    source["pdfPage"] = m.NewPage.Value;
+                _analyses[names[i]] = Encoding.UTF8.GetBytes(root!.ToJsonString(new System.Text.Json.JsonSerializerOptions { WriteIndented = true }));
+            }
         }
 
         // the side folder of a .rsc: SHEETNAME-files
@@ -410,5 +467,8 @@ namespace RetroSchematic.Model
             using Stream s = entry.Open();
             s.Write(data, 0, data.Length);
         }
+
+        // a source page's link and PDF page before a save, and after it
+        private readonly record struct SourceMove(string OldFile, int? OldPage, string? NewFile = null, int? NewPage = null);
     }
 }
