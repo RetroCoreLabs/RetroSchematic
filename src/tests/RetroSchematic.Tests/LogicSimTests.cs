@@ -109,6 +109,34 @@ namespace RetroSchematic.Tests
             Assert.That(() => s.SetCondition("U1", "9HI", true), Throws.ArgumentException.With.Message.Contains("1HI, 2HI"));
         }
 
+        /// <summary>
+        /// A ripple counter counts through all sixteen states: each stage clocks from the one before.
+        /// TI 1976 TTL Data Book page 7-490: '393 count sequence, counting on the falling edge of A.
+        /// </summary>
+        [Test]
+        public void ARippleCounter_CountsThroughEveryState()
+        {
+            LogicSim s = Sim(new[] { "U1 74LS393" }, new[]
+            {
+                "A:U1.1 P.1", "CLR:U1.2 P.2", "QA:U1.3", "QB:U1.4", "QC:U1.5", "QD:U1.6", "VCC:U1.14", "GND:U1.7",
+            });
+            System.Collections.Generic.List<string> steps = new() { "set P.1 1", "set P.2 1", "stable", "set P.2 0", "stable" };
+            for (int count = 1; count <= 17; count++)
+            {
+                int n = count % 16;
+                steps.Add("set P.1 0");
+                steps.Add("stable");
+                steps.Add("expect QA " + (n & 1));
+                steps.Add("expect QB " + ((n >> 1) & 1));
+                steps.Add("expect QC " + ((n >> 2) & 1));
+                steps.Add("expect QD " + ((n >> 3) & 1));
+                steps.Add("set P.1 1");
+                steps.Add("stable");
+            }
+            SimScriptResult r = SimScript.Run(s, string.Join("\n", steps));
+            Assert.That(r.Failures, Is.Empty, string.Join("\n", r.Failures));
+        }
+
         private static LogicSim A7474()
             => Sim(new[] { "U1 7474" }, new[]
             {
