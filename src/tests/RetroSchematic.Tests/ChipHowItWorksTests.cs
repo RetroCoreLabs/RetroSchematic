@@ -205,6 +205,35 @@ namespace RetroSchematic.Tests
         }
 
         [Test]
+        public void The74LS373And374_GiveTheDatasheetsFunctionTables()
+        {
+            // TI SDLS165B page 3: 'LS373 OC C D -> Q: L H H -> H, L H L -> L, L L X -> Q0, H X X -> Z;
+            // 'LS374 the same with a rising CLK (page 1: "on the positive transition of the clock")
+            ChipStepper s = new(Chip("74LS373"));
+            Latch(s, "C", oc: false, en: true, d: true);
+            Assert.That(s.Output("1Q"), Is.EqualTo("H"), "373 L H H");
+            Latch(s, "C", false, true, false);
+            Assert.That(s.Output("1Q"), Is.EqualTo("L"), "373 L H L: transparent");
+            Latch(s, "C", false, false, true);
+            Assert.That(s.Output("1Q"), Is.EqualTo("L"), "373 L L X keeps Q0");
+            Latch(s, "C", true, false, true);
+            Assert.That(s.Output("1Q"), Is.EqualTo("Z"), "373 H X X");
+
+            s = new(Chip("74LS374"));
+            Latch(s, "CLK", false, false, true);
+            Latch(s, "CLK", false, true, true);
+            Assert.That(s.Output("1Q"), Is.EqualTo("H"), "374 rising CLK, D H");
+            Latch(s, "CLK", false, true, false);
+            Assert.That(s.Output("1Q"), Is.EqualTo("H"), "374 CLK held high: D does not pass");
+            Latch(s, "CLK", false, false, false);
+            Assert.That(s.Output("1Q"), Is.EqualTo("H"), "374 L L X keeps Q0");
+            Latch(s, "CLK", false, true, false);
+            Assert.That(s.Output("1Q"), Is.EqualTo("L"), "374 rising CLK, D L");
+            Latch(s, "CLK", true, true, false);
+            Assert.That(s.Output("1Q"), Is.EqualTo("Z"), "374 H X X");
+        }
+
+        [Test]
         public void A7474_RunsThroughClockPresetAndClear()
         {
             ChipStepper s = new(Chip("7474"));
@@ -402,6 +431,14 @@ namespace RetroSchematic.Tests
         {
             s.Set("CLEAR", clear);
             s.Set("CLOCK", ck);
+            s.Set("1D", d);
+            s.Step();
+        }
+
+        private static void Latch(ChipStepper s, string enable, bool oc, bool en, bool d)
+        {
+            s.Set("/OC", oc);
+            s.Set(enable, en);
             s.Set("1D", d);
             s.Step();
         }
