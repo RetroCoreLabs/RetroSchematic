@@ -40,6 +40,9 @@ namespace RetroSchematic.Model
         private readonly Dictionary<string, int> _pins = new(StringComparer.Ordinal);
         private readonly Dictionary<string, int> _before = new(StringComparer.Ordinal);
         private readonly Dictionary<string, int> _stored = new(StringComparer.Ordinal);
+        // the stored bits as they were when the last step began, so a clock taken from another stored bit (each
+        // stage of a ripple counter) sees its edge on the next step, as a clock pin does
+        private readonly Dictionary<string, int> _storedBefore = new(StringComparer.Ordinal);
         private readonly FormulaNode?[] _next;
         private readonly FormulaNode?[] _clockWhen;
         private readonly FormulaNode?[][] _asyncWhen;
@@ -148,8 +151,12 @@ namespace RetroSchematic.Model
                 }
                 value[i] = Forced(i, s, v);
             }
+            _storedBefore.Clear();
             for (int i = 0; i < n; i++)
+            {
+                _storedBefore[_b.Stored[i].Name] = _stored[_b.Stored[i].Name];
                 _stored[_b.Stored[i].Name] = value[i];
+            }
             _before.Clear();
             // a plain copy of the pin levels as they were at this step, for the next edge
             foreach (KeyValuePair<string, int> kv in _pins)
@@ -265,7 +272,7 @@ namespace RetroSchematic.Model
                     if (_internals.TryGetValue(node.Pin, out FormulaNode? step))
                         return Eval(step, before, depth + 1);
                     if (_stored.TryGetValue(node.Pin, out int s))
-                        return s;
+                        return before && _storedBefore.TryGetValue(node.Pin, out int was) ? was : s;
                     // an analog condition with no level given is not known
                     return Pin(node.Pin, before);
                 case FormulaKind.Constant:

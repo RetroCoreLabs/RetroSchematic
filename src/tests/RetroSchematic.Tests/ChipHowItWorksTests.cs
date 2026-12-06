@@ -234,6 +234,30 @@ namespace RetroSchematic.Tests
         }
 
         [Test]
+        public void The74LS393_CountsAsTheDatasheetsSequence()
+        {
+            // 7-490 (PDF page 489), TI 1976: '393 count sequence QD QC QB QA from 0 (LLLL) to 15 (HHHH), counting on
+            // the falling edge of input A (bubble on T in the block diagram); CLEAR high resets all four outputs low
+            ChipStepper s = new(Chip("74LS393"));
+            s.Set("1A", true);
+            s.Set("1CLEAR", true);
+            Settle(s);
+            Assert.That(Count393(s), Is.EqualTo("L L L L"), "after clear");
+            s.Set("1CLEAR", false);
+            for (int count = 1; count <= 17; count++)
+            {
+                s.Set("1A", false);
+                Settle(s);
+                int n = count % 16;
+                string want = ((n & 8) != 0 ? "H" : "L") + " " + ((n & 4) != 0 ? "H" : "L") + " " + ((n & 2) != 0 ? "H" : "L") + " " + ((n & 1) != 0 ? "H" : "L");
+                Assert.That(Count393(s), Is.EqualTo(want), "count " + n);
+                s.Set("1A", true);
+                Settle(s);
+                Assert.That(Count393(s), Is.EqualTo(want), "a rising A does not count");
+            }
+        }
+
+        [Test]
         public void A7474_RunsThroughClockPresetAndClear()
         {
             ChipStepper s = new(Chip("7474"));
@@ -442,6 +466,16 @@ namespace RetroSchematic.Tests
             s.Set("1D", d);
             s.Step();
         }
+
+        // a ripple counter's stages each clock from the one before: one step per stage lets it settle
+        private static void Settle(ChipStepper s)
+        {
+            for (int i = 0; i < 5; i++)
+                s.Step();
+        }
+
+        private static string Count393(ChipStepper s)
+            => s.Output("1QD") + " " + s.Output("1QC") + " " + s.Output("1QB") + " " + s.Output("1QA");
 
         private static string Q(ChipStepper s) => s.Output("1Q") + " " + s.Output("/1Q");
     }
