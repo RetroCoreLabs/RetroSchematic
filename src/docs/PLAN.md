@@ -145,10 +145,9 @@ Icarus and Verilator with the simulator's value on every line it knows. Still op
 
 - the synthesisable form (BUGS.md B30): lines the simulator leaves at x are not compared (73 and
   93 of 194 on 2A50), the stored bit left after set and clear acted together on a 7474 (set
-  wins; both outputs are high while both act, as the datasheet prints), two drivers at once
-  only raise `rs_clash`; then a real FPGA board;
-- test benches for more scripts: every script of LogicSim2A50Tests (today two), and 3207 once it
-  has scripts.
+  wins; both outputs are high while both act, as the datasheet prints), the value of a line two
+  drivers fight over (the first wins; `rs_clash` is raised, tested); then a real FPGA board;
+- test benches for 3207 once it has scripts (every LogicSim2A50Tests script has one).
 
 The checks marked `VerilogTools` (VerilogExportTests) need Icarus Verilog and Verilator in WSL
 (Ubuntu: `sudo apt install iverilog verilator`); they are skipped only when the tool is not

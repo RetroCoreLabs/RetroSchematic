@@ -837,7 +837,9 @@ simulator's value on every line it knows and pass every expect.
   differs: set wins on it here (as the Logisim export, owner decision in B31), the simulator
   gives x, and the datasheet says the state "will not persist";
 - two enabled drivers on one line: the first one wins; output `rs_clash` is 1 while two drive 0
-  and 1 (the simulator gives x). No test drives a clash;
+  and 1 (the simulator gives x). Checked in Icarus on two buffers of a 74125
+  (`VerilogExportTests.TwoDriversAtOnce_*`): 0 against 1 raises it, 1 and 1 do not. Which value
+  the line takes while they disagree is the first driver's, which no chip prints;
 - Verilator lint warns of latches (LATCH) and of loops through gates (UNOPTFLAT, for instance
   TINT_1 on 2A50): these are the card's own loops and level latches, not checked on hardware;
 - the stored bits start at whatever the tool gives (the simulator starts them at x);

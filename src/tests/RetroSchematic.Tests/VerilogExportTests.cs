@@ -206,10 +206,17 @@ namespace RetroSchematic.Tests
             LogicSim2A50Tests.IoxWrite(0x43, Convert.ToInt32("2215", 8))
                 + "expect IRFTIE_1 1\nexpect IERRIE_1 0\nexpect IACTIVE_1 1\nexpect TEST_1 1\nexpect SCEE_1 0\nexpect CARREN_1 0\nexpect HALF_1 0\n",
             LogicSim2A50Tests.IoxWrite(0x4B, Convert.ToInt32("2215", 8)) + "expect DEQL_1 0\n",
+            // LogicSim2A50Tests.AfterTheWrite_Level12_FollowsIrftieAndTheReceiverFlag without its x and z
+            // expects (two values have no x or z); IRFT and IERR are test inputs, the COM 2601 has no model
+            LogicSim2A50Tests.IoxWrite(0x43, Convert.ToInt32("2215", 8))
+                + "set IRFT_1 0\nset IERR_1 0\nstable 1 ms\nexpect LEV12_1 0\n"
+                + "set IRFT_1 1\nstable 1 ms\nexpect LEV12_1 1\nexpect LEV12_0 0\n"
+                + "set IRFT_1 0\nset IERR_1 1\nstable 1 ms\nexpect LEV12_1 0\n",
         };
 
         [TestCase(0)]
         [TestCase(1)]
+        [TestCase(2)]
         [Category("VerilogTools")]
         public void TheSynthesisableForm_RunInIcarus_GivesTheSimulatorsValues(int script)
         {
@@ -221,6 +228,7 @@ namespace RetroSchematic.Tests
 
         [TestCase(0)]
         [TestCase(1)]
+        [TestCase(2)]
         [Category("VerilogTools")]
         public void TheSynthesisableForm_RunInVerilator_GivesTheSimulatorsValues(int script)
         {
@@ -312,6 +320,53 @@ namespace RetroSchematic.Tests
                 CompareKnownLines(r, output);
             else
                 CompareWithSimulator(r, output);
+        }
+
+        // two buffers of one 74125 (TI page 1: Y = A while G is low, off while G is high) drive the same line
+        private static Netlist TwoDriversOnOneLine()
+        {
+            Netlist n = new() { Format = "nd-netlist", FormatVersion = 1 };
+            n.Parts.Add(new Part { Ref = "U1", Type = "74125" });
+            string[] nets =
+            {
+                "G1:U1.1 P.1", "A1:U1.2 P.2", "G2:U1.4 P.3", "A2:U1.5 P.4", "Y:U1.3 U1.6 P.5",
+                "VCC:U1.14", "GND:U1.7",
+            };
+            for (int i = 0; i < nets.Length; i++)
+            {
+                int colon = nets[i].IndexOf(':');
+                Net net = new() { Name = nets[i].Substring(0, colon), Active = ActiveLevel.None };
+                string[] pins = nets[i].Substring(colon + 1).Split(' ');
+                for (int k = 0; k < pins.Length; k++)
+                    net.Pins.Add(new PinReference { At = pins[k], Confidence = Confidence.Read });
+                n.Nets.Add(net);
+            }
+            return n;
+        }
+
+        /// <summary>
+        /// Two enabled buffers driving 0 and 1 onto one line: the simulator gives x, the FPGA form raises its
+        /// clash output (BUGS.md B30); the same two driving 1 and 1 raise nothing.
+        /// </summary>
+        [Test]
+        [Category("VerilogTools")]
+        public void TwoDriversAtOnce_RaiseTheClashOutput_OnlyWhenTheyDisagree()
+        {
+            RequireTool("iverilog");
+            const string agree = "set P.1 0\nset P.3 0\nset P.2 1\nset P.4 1\nstable\nexpect Y 1\n";
+            VerilogTestBenchResult same = VerilogTestBench.Write(TwoDriversOnOneLine(), new ChipCatalog(CatalogFolder), agree, VerilogForm.Synthesis);
+            Assert.That(same.SimFailures, Is.Empty, "the simulator itself");
+            string quiet = RunIcarus(same.Design.Text, same.Text);
+            Assert.That(quiet, Does.Not.Contain("CLASH"), quiet);
+            Assert.That(quiet, Does.Contain("RESULT"), quiet);
+
+            const string disagree = "set P.1 0\nset P.3 0\nset P.2 1\nset P.4 1\nstable\nset P.2 0\nstable\n";
+            VerilogTestBenchResult r = VerilogTestBench.Write(TwoDriversOnOneLine(), new ChipCatalog(CatalogFolder), disagree, VerilogForm.Synthesis);
+            int y = r.LineKeys.IndexOf("Y");
+            Assert.That(y, Is.GreaterThanOrEqualTo(0));
+            Assert.That(r.LineValues[y], Is.EqualTo(SimValue.Unknown), "the simulator gives x for 0 against 1");
+            string output = RunIcarus(r.Design.Text, r.Text);
+            Assert.That(output, Does.Contain("CLASH"), output);
         }
 
         // compares the lines the simulator knows (0 or 1); x and z lines have no two-value form
