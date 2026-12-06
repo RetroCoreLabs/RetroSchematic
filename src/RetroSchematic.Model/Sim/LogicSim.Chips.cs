@@ -121,8 +121,24 @@ namespace RetroSchematic.Model
             for (int i = 0; i < b.Stored.Count; i++)
                 slots[b.Stored[i].Name] = pc + i;
             Dictionary<string, string> unknown = new(StringComparer.Ordinal);
+            // an analog condition (a line receiver's input level) is X unless a script gave it a level with
+            // SetCondition; a given one gets its own slot after the stored bits and RAM words
+            List<int> condSlots = new();
+            List<byte> condValues = new();
+            int condFirst = pc + b.Stored.Count + (b.Memory != null && b.Memory.Write != null ? b.Memory.Width : 0);
             for (int i = 0; i < b.Conditions.Count; i++)
+            {
+                if (_conditions.TryGetValue(p.Ref + "." + b.Conditions[i].Name, out bool level))
+                {
+                    int at = condFirst + condSlots.Count;
+                    slots[b.Conditions[i].Name] = at;
+                    condSlots.Add(at);
+                    condValues.Add(level ? (byte)1 : (byte)0);
+                    _notes.Add("analog condition " + b.Conditions[i].Name + " of " + p.Ref + " is held " + (level ? "on" : "off") + " by the script.");
+                    continue;
+                }
                 unknown[b.Conditions[i].Name] = "analog condition " + b.Conditions[i].Name + " of " + p.Ref + " (" + p.Type + ") has no level in the simulator: " + b.Conditions[i].Meaning;
+            }
             // a RAM (a memory with a write rule) holds the words written to it; a ROM or PROM's contents are not
             // known until its fuse map is given (PLAN.md section 9), so its words read X
             bool ram = b.Memory != null && b.Memory.Write != null;
@@ -136,9 +152,11 @@ namespace RetroSchematic.Model
                 for (int i = 1; i <= b.Memory!.Width; i++)
                     slots[b.Memory.Name + i.ToString(CultureInfo.InvariantCulture)] = pc + b.Stored.Count + i - 1;
             }
-            c.Slots = new byte[pc + b.Stored.Count + (ram ? b.Memory!.Width : 0)];
+            c.Slots = new byte[pc + b.Stored.Count + (ram ? b.Memory!.Width : 0) + condSlots.Count];
             for (int i = 0; i < c.Slots.Length; i++)
                 c.Slots[i] = 2;
+            for (int i = 0; i < condSlots.Count; i++)
+                c.Slots[condSlots[i]] = condValues[i];
             c.PrevPins = new byte[pc];
             if (ram)
                 c.Memory = MakeMemory(b.Memory!, names, slots, internals, unknown, c, info.Id, pc + b.Stored.Count);

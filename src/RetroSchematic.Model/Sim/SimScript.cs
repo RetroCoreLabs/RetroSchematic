@@ -24,6 +24,8 @@ namespace RetroSchematic.Model
     /// - <c>expect TARGET VALUE</c>: check a signal, connector pin or chip pin (13E.9)
     /// - <c>read TARGET</c>: the value and why
     /// - <c>switch REF LEVER on|off</c>: set a switch lever; this starts the simulation again
+    /// - <c>condition CHIP.NAME on|off|x</c>: hold a chip's analog condition (a line receiver's input level) on
+    ///   or off, or back to unknown; this starts the simulation again.
     /// - <c>watch TARGET ...</c>: signals for the timing record and the VCD file
     /// - <c>mode delays|logic-only</c>: with datasheet delays, or every gate at once; starts again at 0
     /// - <c>bus nd-100|nord-10</c>: names the bus, which picks the bus catalogue; bus steps need it
@@ -302,6 +304,24 @@ namespace RetroSchematic.Model
                     }
                     sb.Append(sim.Explain(Target(st, w[1])));
                     break;
+                case "condition":
+                {
+                    // condition 15A.1HI on|off|x: a line receiver's analog input level, held for the run
+                    Need(w, 3, where);
+                    int dot = w[1].IndexOf('.');
+                    if (dot <= 0 || dot == w[1].Length - 1)
+                        throw new ArgumentException(where + ": write the condition as chip.name, such as 15A.1HI.");
+                    bool? level = w[2].Equals("on", StringComparison.OrdinalIgnoreCase) ? true
+                        : w[2].Equals("off", StringComparison.OrdinalIgnoreCase) ? false
+                        : w[2].Equals("x", StringComparison.OrdinalIgnoreCase) ? null
+                        : throw new ArgumentException(where + ": a condition is on, off or x.");
+                    if (record != null)
+                        throw new ArgumentException(where + ": an analog condition cannot go into a test bench.");
+                    sim.SetCondition(w[1].Substring(0, dot), w[1].Substring(dot + 1), level);
+                    st.StartChange = 0;
+                    sb.Append("condition ").Append(w[1]).Append(' ').Append(w[2]).Append("; simulation started again at 0");
+                    break;
+                }
                 case "switch":
                 {
                     Need(w, 4, where);

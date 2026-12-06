@@ -73,6 +73,7 @@ namespace RetroSchematic.Model
         private readonly Netlist _sheet;
         private readonly ChipCatalog? _catalog;
         private readonly Dictionary<string, bool?> _levers = new(StringComparer.Ordinal);
+        private readonly Dictionary<string, bool> _conditions = new(StringComparer.Ordinal);
         private readonly SimEventQueue _queue = new();
         private readonly List<string> _notes = new();
         // chip types whose loose timing entry is already named in the notes
@@ -228,6 +229,43 @@ namespace RetroSchematic.Model
             if (lever < 1 || lever > count)
                 throw new ArgumentException("Switch block " + reference + " has levers 1 to " + count + ".", nameof(lever));
             _levers[reference + "#" + lever.ToString(CultureInfo.InvariantCulture)] = on;
+            Reset();
+        }
+
+        /// <summary>
+        /// Gives a chip's analog condition (such as a line receiver's input level) a level, or takes it back to
+        /// unknown, and starts the simulation again.
+        /// </summary>
+        /// <param name="reference">
+        /// The chip's board position, such as 15A.
+        /// </param>
+        /// <param name="condition">
+        /// The condition's name in the chip catalogue, such as 1HI.
+        /// </param>
+        /// <param name="on">
+        /// True for on, false for off, null for unknown (X).
+        /// </param>
+        /// <exception cref="ArgumentException">
+        /// There is no such chip, or it has no such condition.
+        /// </exception>
+        public void SetCondition(string reference, string condition, bool? on)
+        {
+            Part? p = FindPart(reference) ?? throw new ArgumentException("No chip " + reference + " on the sheet.", nameof(reference));
+            ChipInfo? info = _catalog?.Get(p.Type);
+            List<string>? names = null;
+            if (info?.Behaviour != null)
+            {
+                names = new List<string>();
+                for (int i = 0; i < info.Behaviour.Conditions.Count; i++)
+                    names.Add(info.Behaviour.Conditions[i].Name);
+            }
+            if (names == null || !names.Contains(condition))
+                throw new ArgumentException("Chip " + reference + " (" + p.Type + ") has no analog condition " + condition
+                    + (names == null || names.Count == 0 ? "." : "; it has " + string.Join(", ", names) + "."), nameof(condition));
+            if (on == null)
+                _conditions.Remove(reference + "." + condition);
+            else
+                _conditions[reference + "." + condition] = on.Value;
             Reset();
         }
 

@@ -90,6 +90,25 @@ namespace RetroSchematic.Tests
             Assert.That(r.Failures, Is.Empty, string.Join("\n", r.Failures) + "\n" + r.Steps);
         }
 
+        /// <summary>
+        /// A line receiver's analog input level is X until a script holds it on or off; then its output follows,
+        /// and x gives the level back to unknown. Datasheet: 75154, Y = NOT A (chip file 75154.json).
+        /// </summary>
+        [Test]
+        public void AnAnalogCondition_IsXUntilAScriptHoldsIt()
+        {
+            LogicSim s = Sim(new[] { "U1 75154" }, new[] { "IN1:U1.4", "OUT1:U1.13", "OUT2:U1.12", "VCC:U1.15", "GND:U1.8" });
+            SimScriptResult r = SimScript.Run(s, string.Join("\n", new[]
+            {
+                "stable", "expect OUT1 X",
+                "condition U1.1HI on", "stable", "expect OUT1 0", "expect OUT2 X",
+                "condition U1.1HI off", "stable", "expect OUT1 1",
+                "condition U1.1HI x", "stable", "expect OUT1 X",
+            }));
+            Assert.That(r.Failures, Is.Empty, string.Join("\n", r.Failures) + "\n" + r.Steps);
+            Assert.That(() => s.SetCondition("U1", "9HI", true), Throws.ArgumentException.With.Message.Contains("1HI, 2HI"));
+        }
+
         private static LogicSim A7474()
             => Sim(new[] { "U1 7474" }, new[]
             {

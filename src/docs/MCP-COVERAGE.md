@@ -196,7 +196,7 @@ seen until `sim_reset`.
 | `sim_set_pin` | a connector pin (`P.11`) to 0, 1, X or Z, as the bus would drive it, or a signal (`IOXE_0`) forced as a test input; then runs until stable |
 | `sim_set_switch` | one switch lever on or off; starts again at 0 |
 | `sim_read` | one signal, connector pin or chip pin with value, drivers and, for X, the first causes; empty for every signal and every stored bit |
-| `sim_run_script` | steps `mode`, `bus`, `set`, `wait`, `stable`, `pulse`, `expect`, `read`, `switch`, `watch`, `await`, `iox` (below); a table per step, a timing record and a VCD file; a failed `expect` fails the tool |
+| `sim_run_script` | steps `mode`, `bus`, `set`, `wait`, `stable`, `pulse`, `expect`, `read`, `switch`, `condition`, `watch`, `await`, `iox` (below); a table per step, a timing record and a VCD file; a failed `expect` fails the tool |
 | `sim_expect` | one check; a wrong value fails the tool, with the value found and why |
 
 ### Simulator script steps (also the `simulate` command of the CLI)
@@ -214,6 +214,7 @@ One step per line, `#` starts a comment, a name with spaces goes in double quote
 | `pulse TARGET LEVEL N ns` | set, wait, set back what it was |
 | `await SIGNAL active\|inactive max N us` | a handshake: with delays, time runs on until the bus signal is at its active (or not active) level, and the step goes on at that moment; if it is not there after N the step FAILS, saying what the line is doing and why. In logic-only mode there is no time: the card is settled and the level checked at once. Needs a bus; not written into a Verilog test bench |
 | `iox write ADDRESS VALUE`, `iox read ADDRESS [wda=VALUE]` | plays the IOX cycle the bus catalogue writes down (`cycles` in the catalogue file, docs/BUS-SIGNALS.md): NORD-10 from ND-06.004.01, ND-100 from ND-06.016.01. A card that does not answer fails the step at the bus timeout (NORD-10 5 us, ND-100 8 us) and the rest of the cycle is not played. `wda=VALUE` on a read is what the CPU drives on BD at its start (ND-100: until BINPUT; NORD-10: until CONNECT); without it BD floats. A catalogue file with no cycle is refused |
+| `condition CHIP.NAME on\|off\|x` | holds a chip's analog condition (a 75154 line receiver's input level, 1HI..4HI) on or off for the run, or back to unknown with x; starts the simulation again, as `switch` does. Not written into a Verilog test bench |
 | `register ...` | refused: no catalogue has a card's register list (docs/BUGS.md B37) |
 | `wait`, `stable`, `expect`, `read`, `switch`, `watch` | as before |
 
