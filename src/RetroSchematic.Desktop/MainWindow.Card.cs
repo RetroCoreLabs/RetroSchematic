@@ -102,6 +102,7 @@ namespace RetroSchematic.Desktop
         private void FillCardBlocks()
         {
             CardBlockList.Children.Clear();
+            DetachAll("ui.card.tick-block");
             if (_session == null || !_session.WholeCard)
                 return;
             _fillingBlocks = true;
@@ -109,7 +110,8 @@ namespace RetroSchematic.Desktop
             for (int i = 0; i < blocks.Count; i++)
             {
                 CheckBox c = new() { Content = blocks[i], Tag = blocks[i], IsChecked = !_session.HiddenBlocks.Contains(blocks[i]) };
-                c.IsCheckedChanged += OnCardBlockTicked;
+                // the tick box's click (or Space) runs the named command; its handler reads the new tick
+                Bind("ui.card.tick-block", c, blocks[i], OnCardBlockTicked);
                 CardBlockList.Children.Add(c);
             }
             _fillingBlocks = false;

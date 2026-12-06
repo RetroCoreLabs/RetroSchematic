@@ -45,9 +45,13 @@ namespace RetroSchematic.Desktop.Tests
             Controls.SchematicCanvas canvas = w.FindControl<Controls.SchematicCanvas>("Canvas")!;
             string pin = d.PinRows[d.PinRows.Count - 1];
             canvas.CentreOn(0, 0);
-            Find(d, b => b.Classes.Contains("pin-row") && (string?)b.Tag == pin)!
-                .RaiseEvent(new Avalonia.Interactivity.RoutedEventArgs(Button.ClickEvent));
+            // in the window the rows carry named commands (ui.details.pin), so the press runs the command
+            Press.On(Find(d, b => b.Classes.Contains("pin-row") && (string?)b.Tag == pin)!);
             DrawPoint at = w.Session.Drawing.Pins[pin];
+            Assert.That(canvas.IsOnScreen(at.X, at.Y), Is.True);
+            // the same by name, as the MCP server runs it
+            canvas.CentreOn(0, 0);
+            Assert.That(w.RunCommand("ui.details.pin " + pin), Is.Null);
             Assert.That(canvas.IsOnScreen(at.X, at.Y), Is.True);
             w.Close();
         }
@@ -66,8 +70,11 @@ namespace RetroSchematic.Desktop.Tests
             Button? link = Find(d, b => b.Classes.Contains("signal-link"));
             Assert.That(link, Is.Not.Null);
             string key = (string)link!.Tag!;
-            link.RaiseEvent(new Avalonia.Interactivity.RoutedEventArgs(Button.ClickEvent));
+            Press.On(link);
             Assert.That(w.Session!.Traced, Is.EqualTo(key));
+            // by name: the section heading folds, as its click does; the part's headings went with the part
+            Assert.That(w.RunCommand("ui.details.fold Part"), Does.Contain("has no Part now"));
+            Assert.That(w.RunCommand("ui.details.fold Signal"), Is.Null);
             w.Close();
         }
 
@@ -80,8 +87,7 @@ namespace RetroSchematic.Desktop.Tests
             Assert.That(d.Sections[0], Is.EqualTo("Connector"));
             Assert.That(d.AllText(), Does.Contain("/LEV12"));
             Save(w, "panel-connector");
-            Find(d, b => b.Classes.Contains("pin-row") && (string?)b.Tag == "LEV12_0")!
-                .RaiseEvent(new Avalonia.Interactivity.RoutedEventArgs(Button.ClickEvent));
+            Press.On(Find(d, b => b.Classes.Contains("pin-row") && (string?)b.Tag == "LEV12_0")!);
             Assert.That(w.Session.Traced, Is.EqualTo("LEV12_0"));
             Assert.That(w.Session.Selected, Is.EqualTo("net:LEV12_0"));
             Assert.That(d.Sections[0], Is.EqualTo("Signal"), "the panel switches to the signal");
@@ -118,7 +124,7 @@ namespace RetroSchematic.Desktop.Tests
             Assert.That(input, Is.Not.Null);
             string key = (string)input!.Tag!;
             Assert.That(key, Is.Not.Empty);
-            input.RaiseEvent(new Avalonia.Interactivity.RoutedEventArgs(Button.ClickEvent));
+            Press.On(input);
             Assert.That(w.Session!.Traced, Is.EqualTo(key), "the input's signal is traced");
             w.Session.SetStyle(RetroSchematic.Render.SymbolStyle.Modern);
             w.PickFromList("net:N_3B_8");

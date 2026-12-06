@@ -44,6 +44,28 @@ namespace RetroSchematic.Desktop.Controls
         public delegate void SignalClickedHandler(string netKey);
 
         /// <summary>
+        /// Puts one of the window's named commands on a control of the panel.
+        /// </summary>
+        /// <param name="name">
+        /// The command's name, such as <c>ui.details.trace</c>.
+        /// </param>
+        /// <param name="control">
+        /// The button.
+        /// </param>
+        /// <param name="value">
+        /// The item the control stands for (a signal key, a pin, a section title), or null for a command with no value.
+        /// </param>
+        /// <param name="handler">
+        /// What the control does.
+        /// </param>
+        public delegate void CommandBinder(string name, Control control, string? value, UiCommand.Handler handler);
+
+        /// <summary>
+        /// Handles the panel dropping its controls (it is about to show something else).
+        /// </summary>
+        public delegate void ControlsDroppedHandler();
+
+        /// <summary>
         /// Raised when a row of a pin table is clicked, with the pin (such as 13C.7).
         /// </summary>
         public event PinClickedHandler? PinClicked;
@@ -52,6 +74,17 @@ namespace RetroSchematic.Desktop.Controls
         /// Raised when a signal name in a part's pin table is clicked, with the signal's key.
         /// </summary>
         public event SignalClickedHandler? SignalClicked;
+
+        /// <summary>
+        /// Raised when the panel drops its controls, so the window takes its named commands off them.
+        /// </summary>
+        public event ControlsDroppedHandler? ControlsDropped;
+
+        /// <summary>
+        /// Gets or sets how the panel's buttons get the window's named commands; null leaves them plain buttons
+        /// (a panel on its own, in the tests).
+        /// </summary>
+        public CommandBinder? BindCommand { get; set; }
 
         /// <summary>
         /// The titles of the cards shown now, in order (for the tests).
@@ -334,7 +367,7 @@ namespace RetroSchematic.Desktop.Controls
             AddRow(rows, "Switches", Value(sw.Length == 0 ? null : sw.ToString()));
             head.Children.Add(rows);
             Button edit = new() { Content = "Board info...", Margin = new Avalonia.Thickness(0, 6, 0, 0) };
-            edit.Click += (s, e) => openBoard();
+            Hook(edit, "ui.details.board-info", null, (s, e) => openBoard());
             head.Children.Add(edit);
             Card("IconBoardPositions", "Board", head);
         }
@@ -612,13 +645,15 @@ namespace RetroSchematic.Desktop.Controls
             row.Classes.Add("pin-row");
             if (index % 2 == 1)
                 row.Classes.Add("alt");
-            row.Click += (s, e) => SignalClicked?.Invoke(r.NetKey);
+            if (r.NetKey.Length > 0)
+                Hook(row, "ui.details.trace", r.NetKey, (s, e) => SignalClicked?.Invoke(r.NetKey));
             PinRows.Add(r.Label);
             return row;
         }
 
         private void Clear()
         {
+            ControlsDropped?.Invoke();
             Children.Clear();
             Sections.Clear();
             PinRows.Clear();
@@ -650,7 +685,7 @@ namespace RetroSchematic.Desktop.Controls
             bar.Children.Add(Text(title, "detail-title"));
             Button header = new() { Content = bar };
             header.Classes.Add("detail-header");
-            header.Click += (s, e) => ToggleFold(title);
+            Hook(header, "ui.details.fold", title, (s, e) => ToggleFold(title));
             body.IsVisible = !folded;
             StackPanel inner = new();
             inner.Children.Add(header);
@@ -756,7 +791,7 @@ namespace RetroSchematic.Desktop.Controls
                 if (d.NetKey.Length > 0)
                 {
                     string key = d.NetKey;
-                    row.Click += (sender, e) => SignalClicked?.Invoke(key);
+                    Hook(row, "ui.details.trace", key, (sender, e) => SignalClicked?.Invoke(key));
                 }
                 else
                 {
@@ -860,11 +895,12 @@ namespace RetroSchematic.Desktop.Controls
             {
                 Button link = new() { Content = new TextBlock { Text = r.NetName }, Tag = r.NetKey };
                 link.Classes.Add("signal-link");
-                link.Click += (s, e) =>
+                // Handled: on a plain panel the click must not reach the row round it as well
+                Hook(link, "ui.details.trace", r.NetKey, (s, e) =>
                 {
                     e.Handled = true;
                     SignalClicked?.Invoke(r.NetKey);
-                };
+                });
                 signal = link;
             }
             else
@@ -881,17 +917,8 @@ namespace RetroSchematic.Desktop.Controls
                 Grid.SetColumn(what, 4);
                 g.Children.Add(what);
             }
-            Button row = Finish(index, r.At, g, false);
-            // a pin with a signal: the row traces it, as a click on the wire does
-            if (r.NetKey.Length > 0)
-            {
-                row.Click += (s, e) =>
-                {
-                    e.Handled = true;
-                    SignalClicked?.Invoke(r.NetKey);
-                };
-            }
-            return row;
+            // a pin with a signal: the row also traces it, as a click on the wire does
+            return Finish(index, r.At, g, false, r.NetKey.Length > 0 ? r.NetKey : null);
         }
 
         private static void Cell(Grid g, string text, int column, string cls)
@@ -903,7 +930,7 @@ namespace RetroSchematic.Desktop.Controls
             g.Children.Add(t);
         }
 
-        private Button Finish(int index, string at, Grid g, bool driver)
+        private Button Finish(int index, string at, Grid g, bool driver, string? alsoTrace = null)
         {
             Button row = new() { Content = g, Tag = at };
             row.Classes.Add("pin-row");
@@ -911,13 +938,31 @@ namespace RetroSchematic.Desktop.Controls
                 row.Classes.Add("alt");
             if (driver)
                 row.Classes.Add("driver");
-            row.Click += (s, e) =>
+            Hook(row, "ui.details.pin", at, (s, e) =>
             {
-                if (!e.Handled)
-                    PinClicked?.Invoke(at);
-            };
+                PinClicked?.Invoke(at);
+                if (alsoTrace != null)
+                    SignalClicked?.Invoke(alsoTrace);
+            });
             PinRows.Add(at);
             return row;
+        }
+
+        // gives a button its named command, or on a plain panel a click handler; a click on a link inside a row
+        // must not run the row too (on a plain panel the link marks the click handled; a command runs only from
+        // the button's own click)
+        private void Hook(Button button, string name, string? value, UiCommand.Handler handler)
+        {
+            if (BindCommand != null)
+            {
+                BindCommand(name, button, value, handler);
+                return;
+            }
+            button.Click += (s, e) =>
+            {
+                if (!e.Handled)
+                    handler(s, e);
+            };
         }
     }
 }

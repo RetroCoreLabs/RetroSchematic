@@ -94,7 +94,14 @@ namespace RetroSchematic.Desktop.Tests
             System.Collections.Generic.List<string> blocks = w.Session.CardBlocks();
             CheckBox second = (CheckBox)list.Children[1];
             Assert.That(second.Tag, Is.EqualTo(blocks[1]));
+            // a click turns the tick over, then runs the named command ui.card.tick-block
             second.IsChecked = false;
+            Press.On(second);
+            Assert.That(w.Session.HiddenBlocks.Contains(blocks[1]), Is.True);
+            // by name it is turned over the same way: the block shows again
+            Assert.That(w.RunCommand("ui.card.tick-block " + blocks[1]), Is.Null);
+            Assert.That(w.Session.HiddenBlocks.Contains(blocks[1]), Is.False);
+            Assert.That(w.RunCommand("ui.card.tick-block " + blocks[1]), Is.Null);
             Assert.That(w.Session.HiddenBlocks.Contains(blocks[1]), Is.True);
             w.StepCardBlock(1);
             Assert.That(w.CardBlockShown, Is.EqualTo(blocks[0]));

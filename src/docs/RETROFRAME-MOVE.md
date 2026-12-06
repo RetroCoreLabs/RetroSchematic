@@ -132,17 +132,6 @@ on the RetroFrame package version it names.
 
 ## Still to do in the window
 
-Next: the last click-only controls.
-
-- **Named commands, what is done:** every menu item and button of the main window
-  (`MainWindow.Commands.cs`); the buttons of the Board, Bus panel, Bus use, Card library and
-  Signal plot windows and of the New bus, Make block and Add passive part dialogs; and the
-  lists the window builds in code: themes, recent files, layouts, the card overview's pages,
-  the pin numbers to settle, the level path, the Details save buttons and the right-click menu
-  on the drawing (`MainWindow.ToolCommands.cs`). A command of another window is listed always
-  and runs only while that window is open; a command for one item of a list takes the item as
-  its value (`ui.block.open U2`, `ui.review.take-pin 5`). The dialogs now also answer Enter
-  (main button) and Esc (Cancel).
-- **Still click-only:** the Details panel's own rows (signal and pin links, the fold headers,
-  "Edit board info"), and the card overview's block tick boxes (they act on ticking, not on a
-  click).
+Nothing left here. Every menu item, button and tick box, in the main window, the tool windows
+and the dialogs, runs through a named command (`MainWindow.Commands.cs`,
+`MainWindow.ToolCommands.cs`).

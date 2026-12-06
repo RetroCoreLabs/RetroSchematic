@@ -34,6 +34,7 @@ namespace RetroSchematic.Desktop
 
         // the names of the commands whose controls are built again with their panel or menu
         private static readonly string[] s_layoutCommands = { "ui.layout.show", "ui.layout.new", "ui.layout.copy", "ui.layout.rename", "ui.layout.delete" };
+        private static readonly string[] s_detailsCommands = { "ui.details.board-info", "ui.details.trace", "ui.details.pin", "ui.details.fold" };
 
         private void AddToolCommands()
         {
@@ -93,6 +94,11 @@ namespace RetroSchematic.Desktop
             Add("ui.details.save-signal", "Details > a signal > Save signal");
             Add("ui.details.save-part", "Details > a part > Save part");
             Add("ui.details.save-pin", "Details > a pin > Save pin");
+            Add("ui.details.board-info", "Details > Board > Board info...");
+            AddValue("ui.details.trace", "Details > a signal (a pin row, a link, a driver): traces it, as a click on its wire does", "signal key, as the Details rows carry it");
+            AddValue("ui.details.pin", "Details > a pin row: centres the drawing on the pin", "pin, for example 13C.7");
+            AddValue("ui.details.fold", "Details > a section heading: folds or unfolds the section", "section title");
+            AddValue("ui.card.tick-block", "Card view > a block's tick box: shows or hides the block", "block name");
 
             // the right-click menu on the drawing exists only while it is open: these run with the value itself
             AddValue("ui.block.open", "Right-click on an instance > Open", "instance name", handler: v =>

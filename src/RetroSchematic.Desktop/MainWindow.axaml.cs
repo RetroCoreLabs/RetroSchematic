@@ -58,6 +58,14 @@ namespace RetroSchematic.Desktop
             Canvas.SimulationClicked += SimClick;
             AddHandler(PointerPressedEvent, OnSideButtons, Avalonia.Interactivity.RoutingStrategies.Tunnel);
             Details.PinClicked += CentreOnPin;
+            Details.BindCommand = (name, control, value, handler) =>
+            {
+                if (value == null)
+                    Bind(name, control, handler);
+                else
+                    Bind(name, control, value, handler);
+            };
+            Details.ControlsDropped += () => DetachAll(s_detailsCommands);
             Details.SignalClicked += key => PickFromList("net:" + key);
             ApplyDisplay();
             TbSelect.IsChecked = true;
