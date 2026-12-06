@@ -264,5 +264,6 @@ nav:
     - src/docs/CARD-LIBRARY.md
     - src/docs/IO-DEVICES-COMPARE.md
     - src/docs/MCP-COVERAGE.md
+    - src/docs/RETROFRAME-MOVE.md
     - src/docs/manual-verify.md
     - src/docs/settle-pins-and-codes.md
