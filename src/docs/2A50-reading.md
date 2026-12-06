@@ -92,7 +92,7 @@ bit 8 decodes every driver value. INFERRED. Check against the driver values:
 | 2 | CDSTL and IACTIVE | "connect data set to line" (DTR, line driver to pin 20 of the modem plug) and input active (7474 15C, 74174 11B) |
 | 3 | TEST | test mode: 74157 15B swaps the modem clocks and received data for an internal oscillator and a loop-back of the sent data |
 | 4 | (CL) | with ICW: clear the card (17B, same line as master clear MC) |
-| 7 | TIMEOUTEN | enable the timeout counter (7497 19C); a timeout clears CDSTL |
+| 7 | TIMEOUTEN | 0 = run the timeout counter (7497 19C), 1 = stop it: the drawing labels 11B pin 10 TIMEOUTEN₀ and the 74174 does not invert (re-read 2026-12-06, BUGS.md B24). A timeout clears CDSTL. The driver values seen (2215, 2204 octal) both set bit 7 |
 | 8 | SCEE | enable "sync character received" as an input error (ISYNERR) |
 | 9 | CARREN | enable "carrier missing" as an input error (CARRERR) |
 | 10 | (RR) | pulse the COM 2601 receiver reset (one-shot 74221 17D to chip pin 15) |
@@ -252,7 +252,8 @@ confirmed: both are a live copy of the COM 2601 SCT pin (pin 5), not latched.
 (modem 1, ICW) through the sheet's own chips (`Model/Sim/LogicSim.cs`). IRFTIE = 1, IERRIE = 0,
 IACTIVE = 1, TEST = 1, SCEE = 0, CARREN = 0 and HALF = 0 come out as the ICW table above says,
 and LEV12 follows IRFTIE and IRFT. A write to modem 2's address leaves the latches untouched.
-Bit 7 does not agree: the latch gives TIMEOUTEN_0 high, its not-active level (docs/BUGS.md B24).
+Bit 7 gives TIMEOUTEN_0 high, its not-active level, as the drawing says (an earlier version of the
+table above said "1 = enable"; docs/BUGS.md B24).
 
 `tests/RetroSchematic.Tests/LogicSim2A50CardTests.cs` (2026-11-29) runs whole-card checks in
 logic-only mode, the lines held as levels (no NORD-10 bus timing is documented, docs/BUGS.md

@@ -666,7 +666,7 @@ is the same (the two inputs of one AND), only the pin numbers changed.
 Tests: `ChipFamilyFileTests.A74LS51_HasItsOwnPins`, `A74LS51_Gate1_NeedsAllThreeInputs_AndTakesTheLSDelay`,
 `Card3207_23H_HasTheDrawingsPinNumbers`.
 
-## B24 - 2A50: the reading says ICW bit 7 enables the timeout, the netlist gives the opposite level (opened 2026-11-29)
+## B24 - 2A50: the reading says ICW bit 7 enables the timeout, the netlist gives the opposite level (opened 2026-11-29, fixed 2026-12-06)
 
 **What happens.** `docs/2A50-reading.md` ("ICW, offset 3") says bit 7 is TIMEOUTEN, "enable the
 timeout counter (7497 19C)". In the sheet, bit 7 comes in on BD7 (active low), through inverter
@@ -680,6 +680,12 @@ or polarity on that path is wrong. The sheet's other ICW bits come out as the re
 **What a fix needs.** The scan of sheet 2A50 (PDF page 64) read again at 11B pin 10, the
 TIMEOUTEN label and 19C pin 10, and the driver's use of bit 7 compared. No test asserts bit 7
 until that is settled.
+
+**Fixed.** The scan was read again at 600 dpi: 11B (74174) pin 11 is BD7₁, pin 10 is labelled
+TIMEOUTEN₀, and 19C (7497) pin 10 is TIMEOUTEN₀. The 74174 has no inverting output, so the
+netlist and the drawing agree: bit 7 = 1 stops the timeout counter. The reading's "1 = enable"
+came from the signal's name, not from the drawing; `docs/2A50-reading.md` now says 0 = run,
+1 = stop, and `LogicSim2A50Tests` asserts TIMEOUTEN_0 high after ICW 2215.
 
 ## B25 - a 74LS, 74S or 74F part with no file of its own takes the plain 74 part's delays (fixed 2026-11-29)
 

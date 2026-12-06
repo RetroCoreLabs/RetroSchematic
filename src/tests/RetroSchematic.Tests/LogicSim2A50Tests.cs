@@ -93,6 +93,9 @@ namespace RetroSchematic.Tests
             Assert.That(sim.Read("SCEE_1"), Is.EqualTo(SimValue.Low), sim.Explain("SCEE_1"));
             Assert.That(sim.Read("CARREN_1"), Is.EqualTo(SimValue.Low), sim.Explain("CARREN_1"));
             Assert.That(sim.Read("HALF_1"), Is.EqualTo(SimValue.Low), sim.Explain("HALF_1"));
+            // bit 7: BD7_1 into 74174 11B pin 11, pin 10 drawn TIMEOUTEN_0 (re-read at 600 dpi, BUGS.md B24); the
+            // 74174 does not invert, so a 1 gives the not-active level and the 7497 timeout counter stays stopped
+            Assert.That(sim.Read("TIMEOUTEN_0"), Is.EqualTo(SimValue.High), sim.Explain("TIMEOUTEN_0"));
         }
 
         [Test]

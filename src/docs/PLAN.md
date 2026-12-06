@@ -206,7 +206,6 @@ The engine and its MCP tools are in `Model/Sim/` and docs/MCP-COVERAGE.md. Still
   name the pins, so each needs another page (logic diagram, waveform) that does;
 - memory contents: a PROM's or PAL's fuse map, when one is found, given to the simulator (a RAM
   holds its written words);
-- ICW bit 7 on 2A50 (BUGS.md B24).
 
 ## 10. Web version (low priority - last)
 
