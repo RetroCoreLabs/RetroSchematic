@@ -943,7 +943,7 @@ namespace RetroSchematic.Desktop
                 ReviewSummary.Text = n == null ? "" : boxes == null || boxes.Count == 0
                     ? "This card has no chip boxes to check (retroschematic premark-boxes, or the MCP tool premark_review_boxes, makes them)."
                     : kindPicked == KindSettle ? ReviewBoxes.Summary(n, ReviewBoxes.KindPin) + "; " + ReviewBoxes.Summary(n, ReviewBoxes.KindCode) + "."
-                    : ReviewBoxes.Summary(n, kind) + ".";
+                    : ReviewBoxes.Summary(n, kind) + ".\n" + ReviewBoxes.TrainingLine(n);
                 if (_reviewPicked > (boxes?.Count ?? 0))
                     _reviewPicked = 0;
                 if (_reviewPicked == 0)

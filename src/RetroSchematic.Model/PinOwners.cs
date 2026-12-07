@@ -19,6 +19,12 @@ namespace RetroSchematic.Model
     /// </summary>
     public static class PinOwners
     {
+        // the words that start every question the same-place pass writes; a box that has them is not asked again
+        private const string Mark = "the other";
+
+        // the words at the end of every question the role pass writes
+        private const string RoleMark = "by the pin's role";
+
         /// <summary>
         /// Stores the chip's position code and type on every pin box at a chip's edge. Texts and
         /// verdicts stay as they are.
@@ -145,14 +151,42 @@ namespace RetroSchematic.Model
         /// </returns>
         public static string SamePlace(Netlist n, int index)
         {
+            List<ReviewBox> boxes = n.ReviewBoxes!;
+            ReviewBox b = boxes[index - 1];
+            List<(string Code, ReviewBox There)> others = Others(n, index);
+            StringBuilder sb = new();
+            for (int i = 0; i < others.Count; i++)
+            {
+                sb.Append(i == 0 ? "other " + b.Type!.TrimEnd('?') + ": " : ", ").Append(others[i].There.Text).Append(" on ").Append(others[i].Code);
+                if (others[i].There.State is ReviewState.Accepted or ReviewState.Fixed or ReviewState.Added)
+                    sb.Append(" (you settled it)");
+            }
+            return sb.ToString();
+        }
+
+        /// <summary>
+        /// The pin box at the same place on each other chip of the same type on the card (the way
+        /// <see cref="SamePlace"/> lays two chips over each other).
+        /// </summary>
+        /// <param name="n">
+        /// The card.
+        /// </param>
+        /// <param name="index">
+        /// The pin box, 1 = first.
+        /// </param>
+        /// <returns>
+        /// One entry per other chip that has a number there: its position code and its box.
+        /// </returns>
+        public static List<(string Code, ReviewBox There)> Others(Netlist n, int index)
+        {
             // page pixels two drawings of one chip may differ in a pin's place
             const double Near = 12;
             List<ReviewBox> boxes = n.ReviewBoxes!;
             ReviewBox b = boxes[index - 1];
             if (b.Kind != ReviewBoxes.KindPin || b.Code == null || string.IsNullOrEmpty(b.Type))
-                return "";
+                return new List<(string Code, ReviewBox There)>();
             List<string> seen = new();
-            StringBuilder sb = new();
+            List<(string Code, ReviewBox There)> found = new();
             for (int i = 0; i < boxes.Count; i++)
             {
                 ReviewBox first = boxes[i];
@@ -201,11 +235,205 @@ namespace RetroSchematic.Model
                 }
                 if (there == null)
                     continue;
-                sb.Append(sb.Length == 0 ? "other " + b.Type.TrimEnd('?') + ": " : ", ").Append(there.Text).Append(" on ").Append(first.Code);
-                if (there.State is ReviewState.Accepted or ReviewState.Fixed or ReviewState.Added)
-                    sb.Append(" (you settled it)");
+                found.Add((first.Code, there));
             }
-            return sb.ToString();
+            return found;
+        }
+
+        /// <summary>
+        /// Goes through every pin box not checked yet and writes into its "why asked" text what the other chips of
+        /// the same type have at that place, when at least two of them have a number there and all agree.
+        /// </summary>
+        /// <remarks>
+        /// <para>
+        /// A chip type is nearly always drawn the same way each time, so the others are a strong hint. They are only a
+        /// hint: the drawing itself can be wrong (card 1002, chip 1D: an input printed 15 where the 74157 has 13), and
+        /// then neither the readers nor this pass can know which is meant. So the pass never changes a number or a
+        /// verdict. It only gives the box a question, which puts it in the "to settle" list for a person:
+        /// </para>
+        ///  - no number read: "not read; the other 74157 have 13 here (8B, 19A)".
+        ///  - a different number: "the other 74157 have 13 here (8B, 19A), not 15: misread, or drawn wrong?".
+        ///  - the same number, on a box that was asked about already: the old question gets "; the other 74157 have 15 here too".
+        /// <para>
+        /// A box that already carries the pass's words is left alone, so running it twice changes nothing.
+        /// </para>
+        /// </remarks>
+        /// <param name="n">
+        /// The card; its pin boxes get the new questions.
+        /// </param>
+        /// <returns>
+        /// One line per box that got a question or a note, such as "box 283 (1D): ...". Empty when nothing changed.
+        /// </returns>
+        public static List<string> AskFromSamePlace(Netlist n)
+        {
+            List<string> done = new();
+            List<ReviewBox>? boxes = n.ReviewBoxes;
+            if (boxes == null)
+                return done;
+            // first work out every question from the boxes as they are, then write them, so one box's new question
+            // does not change what the next box is compared with
+            List<(int Index, string Ask)> asks = new();
+            for (int i = 0; i < boxes.Count; i++)
+            {
+                ReviewBox b = boxes[i];
+                if (b.Kind != ReviewBoxes.KindPin || b.State != ReviewState.NotChecked || string.IsNullOrEmpty(b.Type) || (b.Ask != null && b.Ask.Contains(Mark, StringComparison.Ordinal)))
+                    continue;
+                List<(string Code, ReviewBox There)> others = Others(n, i + 1);
+                if (others.Count < 2)
+                    continue;
+                string value = others[0].There.Text!;
+                bool agree = true;
+                StringBuilder where = new();
+                for (int k = 0; k < others.Count; k++)
+                {
+                    agree &= others[k].There.Text == value;
+                    where.Append(k == 0 ? "" : ", ").Append(others[k].Code);
+                }
+                if (!agree)
+                    continue;
+                string them = Mark + " " + b.Type!.TrimEnd('?') + " have " + value + " here";
+                string? ask = null;
+                if (string.IsNullOrEmpty(b.Text))
+                    ask = "not read; " + them + " (" + where + ")";
+                else if (b.Text != value)
+                    ask = them + " (" + where + "), not " + b.Text + ": misread, or drawn wrong?";
+                else if (b.Ask != null)
+                    ask = b.Ask + "; " + them + " too";
+                if (ask != null)
+                    asks.Add((i, b.Ask == null || ask.StartsWith(b.Ask, StringComparison.Ordinal) ? ask : b.Ask + "; " + ask));
+            }
+            for (int k = 0; k < asks.Count; k++)
+            {
+                ReviewBox b = boxes[asks[k].Index];
+                b.Ask = asks[k].Ask;
+                done.Add("box " + (asks[k].Index + 1).ToString(CultureInfo.InvariantCulture) + " (" + b.Code + "): " + b.Ask);
+            }
+            return done;
+        }
+
+        /// <summary>
+        /// Goes through every pin box not checked yet and asks about a number whose role on its chip does not fit
+        /// where it stands: an output number among the chip's inputs or the other way round, or a supply pin.
+        /// </summary>
+        /// <remarks>
+        /// <para>
+        /// Which side holds the outputs is learned from the chip's own numbers on the page, never assumed: the side
+        /// where at least three quarters of its output numbers stand (at least two of them), with the inputs mostly on
+        /// the other side. A chip drawn any other way (outputs at the top, mixed sides) is skipped. A supply pin (VCC,
+        /// GND) is asked about because the drawings seldom show one, so a box read as one is often a misread digit.
+        /// </para>
+        /// <para>
+        /// Like <see cref="AskFromSamePlace"/> it never changes a number or a verdict; it only gives the box a
+        /// question, and a box that already has one of its questions is left alone.
+        /// </para>
+        /// </remarks>
+        /// <param name="n">
+        /// The card; its pin boxes get the new questions.
+        /// </param>
+        /// <param name="catalog">
+        /// The chip catalogue.
+        /// </param>
+        /// <returns>
+        /// One line per box that got a question. Empty when nothing changed.
+        /// </returns>
+        public static List<string> AskFromRoles(Netlist n, ChipCatalog catalog)
+        {
+            List<string> done = new();
+            List<ReviewBox>? boxes = n.ReviewBoxes;
+            if (boxes == null)
+                return done;
+            List<string> chips = new();
+            for (int i = 0; i < boxes.Count; i++)
+            {
+                ReviewBox b = boxes[i];
+                string key = b.Source.ToString(CultureInfo.InvariantCulture) + "|" + b.Code;
+                if (b.Kind == ReviewBoxes.KindPin && b.Code != null && !string.IsNullOrEmpty(b.Type) && !chips.Contains(key))
+                    chips.Add(key);
+            }
+            for (int c = 0; c < chips.Count; c++)
+            {
+                int bar = chips[c].IndexOf('|');
+                int source = int.Parse(chips[c].AsSpan(0, bar), NumberStyles.None, CultureInfo.InvariantCulture);
+                string code = chips[c].Substring(bar + 1);
+                List<int> pins = new();
+                for (int i = 0; i < boxes.Count; i++)
+                {
+                    if (OnChip(boxes[i], code, source))
+                        pins.Add(i);
+                }
+                if (pins.Count == 0)
+                    continue;
+                ChipInfo? chip = catalog.Get(boxes[pins[0]].Type!.TrimEnd('?'));
+                if (chip == null)
+                    continue;
+                double left = double.MaxValue, right = double.MinValue;
+                for (int k = 0; k < pins.Count; k++)
+                {
+                    left = Math.Min(left, MiddleX(boxes[pins[k]]));
+                    right = Math.Max(right, MiddleX(boxes[pins[k]]));
+                }
+                // a number belongs to a side only when it stands in that side's column; the numbers between (at the top
+                // and bottom ends of the box, such as the DM8599 ME and WE on card 1002) are neither, and not judged
+                const double Column = 15;
+                // the chip's numbers by role and side: [0] left, [1] right
+                int[] outs = new int[2], ins = new int[2];
+                for (int k = 0; k < pins.Count; k++)
+                {
+                    string role = RoleOf(chip, boxes[pins[k]].Text);
+                    int side = SideOf(MiddleX(boxes[pins[k]]), left, right, Column);
+                    if (side < 0)
+                        continue;
+                    if (role == "output")
+                        outs[side]++;
+                    else if (role is "input" or "clock" or "enable")
+                        ins[side]++;
+                }
+                // the outputs' side: three quarters of at least two outputs, and most inputs on the other side
+                int outSide = -1;
+                for (int side = 0; side < 2 && right - left >= 40; side++)
+                {
+                    int o = outs[side], all = outs[0] + outs[1], inOther = ins[1 - side], inAll = ins[0] + ins[1];
+                    if (all >= 2 && o * 4 >= all * 3 && inAll >= 2 && inOther * 4 >= inAll * 3)
+                        outSide = side;
+                }
+                for (int k = 0; k < pins.Count; k++)
+                {
+                    ReviewBox b = boxes[pins[k]];
+                    if (b.State != ReviewState.NotChecked || (b.Ask != null && b.Ask.Contains(RoleMark, StringComparison.Ordinal)))
+                        continue;
+                    string role = RoleOf(chip, b.Text);
+                    int side = SideOf(MiddleX(b), left, right, Column);
+                    string type = b.Type!.TrimEnd('?');
+                    string? why = null;
+                    if (role is "power" or "ground")
+                        why = "pin " + b.Text + " is the " + type + "'s " + (role == "power" ? "supply" : "ground") + " pin, and the drawings seldom show one: misread? (" + RoleMark + ")";
+                    else if (outSide >= 0 && side >= 0 && role == "output" && side != outSide)
+                        why = "pin " + b.Text + " is an output of the " + type + ", but it stands on " + code + "'s input side: misread? (" + RoleMark + ")";
+                    else if (outSide >= 0 && side >= 0 && role is "input" or "clock" or "enable" && side == outSide)
+                        why = "pin " + b.Text + " is an input of the " + type + ", but it stands on " + code + "'s output side: misread? (" + RoleMark + ")";
+                    if (why == null)
+                        continue;
+                    b.Ask = b.Ask == null ? why : b.Ask + "; " + why;
+                    done.Add("box " + (pins[k] + 1).ToString(CultureInfo.InvariantCulture) + " (" + code + "): " + b.Ask);
+                }
+            }
+            return done;
+        }
+
+        // 0 when x is in the left column, 1 in the right column, -1 between them
+        private static int SideOf(double x, double left, double right, double column) => x <= left + column ? 0 : x >= right - column ? 1 : -1;
+
+        // the role of a pin number on a chip ("input", "output", "power" ...), or empty when it has no such pin
+        private static string RoleOf(ChipInfo chip, string? text)
+        {
+            if (!int.TryParse(text, NumberStyles.None, CultureInfo.InvariantCulture, out int number))
+                return "";
+            for (int i = 0; i < chip.Pins.Count; i++)
+            {
+                if (chip.Pins[i].Number == number)
+                    return chip.Pins[i].Role;
+            }
+            return "";
         }
 
         private static bool OnChip(ReviewBox b, string code, int source) => b.Kind == ReviewBoxes.KindPin && b.Code == code && b.Source == source && !string.IsNullOrEmpty(b.Text) && b.State != ReviewState.Rejected;

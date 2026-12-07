@@ -93,6 +93,30 @@ not facts; your eyes decide.
 | 347, 349, 357, 379 | 9, 4, 4, 31 | no owner: no chip, gate or connector circle beside it | the parts list, as far as the AI can see: Reject |
 | 134, 137, 166, 306, 411 | 16, 16, 84, 42, 72 | no owner | look: is it a pin number? If yes Enter, if no Reject |
 
+## Help from the page itself: pin-checks
+
+After the readers, one command asks about pin numbers the page itself makes doubtful:
+
+```powershell
+retroschematic pin-checks sheets\nord-10\1002-registers.rsc
+```
+
+It never changes a number or a verdict. It only gives a box a question, so the box shows under
+**to settle** with the reason under "Why asked". Two checks:
+
+- **The same place on the other chips of the type.** A chip type is nearly always drawn the same way
+  each time, so when at least two other 74157s on the page have 13 at the place where this one says
+  15, the box asks "the other 74157 have 13 here (8B, 19A), not 15: misread, or drawn wrong?". A box no
+  reader could read gets "not read; the other ... have 13 here". The drawing itself can be wrong (card
+  1002, chip 1D, has an input PRINTED 15 where the chip has 13), so you decide what goes in the box.
+- **The pin's role.** From the numbers already read on a chip, the check learns which side its outputs
+  are drawn on (only when three quarters of them agree). An output number on the input side, or the
+  other way round, gets a question. So does a supply pin (VCC, GND), because the drawings seldom show
+  one: a box read as one is often a misread digit.
+
+Run it again after you settled boxes: it compares with what is settled now, and a box it already
+asked about is not asked twice. Close the card in the window first, or open it again afterwards.
+
 ## When you are done
 
 Press Ctrl+S and tell the AI "1002 is settled". It then counts how often you agreed with the

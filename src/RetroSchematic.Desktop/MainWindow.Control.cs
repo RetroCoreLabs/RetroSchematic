@@ -52,6 +52,7 @@ namespace RetroSchematic.Desktop
                 sb.Append("counts: ").Append(ReviewBoxes.Summary(_session.Editor.Root)).Append('\n');
                 sb.Append("chip: ").Append(ReviewBoxes.Summary(_session.Editor.Root, ReviewBoxes.KindChip)).Append('\n');
                 sb.Append("gate: ").Append(ReviewBoxes.Summary(_session.Editor.Root, ReviewBoxes.KindGate)).Append('\n');
+                sb.Append("training: ").Append(ReviewBoxes.TrainingLine(_session.Editor.Root).Replace("\n", "; ", StringComparison.Ordinal)).Append('\n');
             }
             return sb.ToString();
         }

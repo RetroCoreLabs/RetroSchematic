@@ -35,6 +35,8 @@ namespace RetroSchematic.Cli
             "    as photos[].scale (docs/FORMAT.md) and saves the sheet\n" +
             "retroschematic read-texts <sheet> <source> <texts.json>  add the pin numbers and position codes two readers read on a page\n" +
             "retroschematic pin-owners <sheet> <source> <chips.json>  store on every pin number box which chip it stands at\n" +
+            "retroschematic pin-checks <sheet>                       ask about pin numbers that differ from the same place on the other chips of\n" +
+            "    their type, or whose role does not fit where they stand; never changes a number; saves the sheet\n" +
             "retroschematic premark-boxes <sheet>                     run the chip finder on every original page and store the\n" +
             "    chip and gate boxes of each kind the page has none of yet, as not checked; boxes already there and\n" +
             "    their verdicts are kept (docs/CARD-LIBRARY.md, \"Checking the chip boxes\")\n" +
@@ -199,6 +201,8 @@ namespace RetroSchematic.Cli
 
                     case "pin-owners":
                         return ApplyPinOwners(args, netlist);
+                    case "pin-checks":
+                        return PinChecks(args, netlist);
                     case "read-texts":
                         return ReadTextBoxes(args, netlist);
                     case "premark-boxes":
@@ -635,6 +639,28 @@ namespace RetroSchematic.Cli
             SheetEditor e = new(netlist, null) { Files = SheetAttachments.Load(args[1]), ReadOnly = false };
             e.Save(args[1]);
             Console.WriteLine($"Wrote {args[1]}: {count} pin number box(es) have their chip");
+            return 0;
+        }
+
+        // the two page passes that give pin boxes a question (PinOwners.AskFromSamePlace, AskFromRoles)
+        private static int PinChecks(string[] args, Netlist netlist)
+        {
+            string? cat = ChipCatalog.FindForSheet(args[1]);
+            if (args.Length != 2 || cat == null)
+            {
+                Console.Error.Write(cat == null ? "No chip catalogue found for " + args[1] + "\n" : Help);
+                return 2;
+            }
+            List<string> lines = PinOwners.AskFromSamePlace(netlist);
+            lines.AddRange(PinOwners.AskFromRoles(netlist, new ChipCatalog(cat)));
+            for (int i = 0; i < lines.Count; i++)
+                Console.WriteLine(lines[i]);
+            if (lines.Count > 0)
+            {
+                SheetEditor e = new(netlist, null) { Files = SheetAttachments.Load(args[1]), ReadOnly = false };
+                e.Save(args[1]);
+            }
+            Console.WriteLine(lines.Count == 0 ? "No new questions." : $"Wrote {args[1]}: {lines.Count} pin number box(es) got a question");
             return 0;
         }
 

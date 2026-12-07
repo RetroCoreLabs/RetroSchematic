@@ -177,6 +177,67 @@ namespace RetroSchematic.Tests
         }
 
         [Test]
+        public void AskFromSamePlace_PointsAtTheMisdrawnPin_AndNeverChangesANumber()
+        {
+            Netlist n = NetlistReader.ReadFile(Path.Combine(Sheets, "nord-10", "1002-registers.rsc"));
+            // the card as settled has nothing to ask (2026-12-07): every box not checked agrees with its chip type
+            Assert.That(PinOwners.AskFromSamePlace(n), Is.Empty);
+            // box 283 as the readers left it before the owner settled it: chip 1D (74157) has an input PRINTED 15
+            // where the chip has 13; 19A, 8B and 1A (also 74157) have 13 there
+            n.ReviewBoxes![282].Text = "15";
+            n.ReviewBoxes[282].State = ReviewState.NotChecked;
+            List<string> texts = new();
+            for (int i = 0; i < n.ReviewBoxes.Count; i++)
+                texts.Add(n.ReviewBoxes[i].Text + "|" + n.ReviewBoxes[i].State);
+            List<string> lines = PinOwners.AskFromSamePlace(n);
+            for (int i = 0; i < lines.Count; i++)
+                TestContext.Out.WriteLine(lines[i]);
+            Assert.That(lines, Has.Count.EqualTo(1));
+            Assert.That(n.ReviewBoxes[282].Ask, Does.Contain("the other 74157 have 13 here (19A, 8B, 1A), not 15: misread, or drawn wrong?"));
+            for (int i = 0; i < n.ReviewBoxes.Count; i++)
+                Assert.That(n.ReviewBoxes[i].Text + "|" + n.ReviewBoxes[i].State, Is.EqualTo(texts[i]), "box " + (i + 1) + " keeps its number and verdict");
+            Assert.That(PinOwners.AskFromSamePlace(n), Is.Empty, "a second run changes nothing");
+        }
+
+        [Test]
+        public void AskFromRoles_AsksAboutASupplyPin_AndAnOutputOnTheInputSide()
+        {
+            ChipCatalog catalog = new(ChipCatalog.Find(Sheets)!);
+            Netlist n = NetlistReader.ReadFile(Path.Combine(Sheets, "nord-10", "1002-registers.rsc"));
+            // the card as read has nothing to ask: the DM8599 ME and WE stand at the bottom end of the box, between the
+            // side columns, and are not judged (they were false alarms before that rule, 2026-12-07)
+            Assert.That(PinOwners.AskFromRoles(n, catalog), Is.Empty);
+            // chip 10D (DM8599): inputs 4, 6, 10, 12 in the left column, outputs 5, 7, 9, 11 in the right one; make two
+            // left-column boxes wrong: 4 -> 5 (an output) and 6 -> 8 (the chip's ground)
+            Assert.That(n.ReviewBoxes![30].Code + " " + n.ReviewBoxes[30].Text + " " + n.ReviewBoxes[43].Text, Is.EqualTo("10D 4 6"));
+            n.ReviewBoxes[30].Text = "5";
+            n.ReviewBoxes[43].Text = "8";
+            List<string> lines = PinOwners.AskFromRoles(n, catalog);
+            for (int i = 0; i < lines.Count; i++)
+                TestContext.Out.WriteLine(lines[i]);
+            Assert.That(lines, Has.Count.EqualTo(2));
+            Assert.That(n.ReviewBoxes[30].Ask, Is.EqualTo("pin 5 is an output of the DM8599, but it stands on 10D's input side: misread? (by the pin's role)"));
+            Assert.That(n.ReviewBoxes[43].Ask, Is.EqualTo("pin 8 is the DM8599's ground pin, and the drawings seldom show one: misread? (by the pin's role)"));
+            Assert.That(n.ReviewBoxes[30].Text + n.ReviewBoxes[43].Text, Is.EqualTo("58"), "the numbers stay as read");
+            Assert.That(PinOwners.AskFromRoles(n, catalog), Is.Empty, "a second run changes nothing");
+        }
+
+        [Test]
+        public void TrainingLine_SaysPerPageWhichKindsCountForTraining()
+        {
+            Netlist n = NetlistReader.ReadFile(Path.Combine(Sheets, "nord-10", "1002-registers.rsc"));
+            // card 1002 page 1: 20 chip boxes and 10 gate boxes, none checked (2026-12-07)
+            Assert.That(ReviewBoxes.TrainingLine(n), Is.EqualTo("page 1: chip 20 of 20 left (counts when all are checked), gate 10 of 10 left (counts when all are checked)"));
+            for (int i = 0; i < n.ReviewBoxes!.Count; i++)
+            {
+                if (n.ReviewBoxes[i].Kind == ReviewBoxes.KindChip)
+                    n.ReviewBoxes[i].State = i % 2 == 0 ? ReviewState.Accepted : ReviewState.Rejected;
+            }
+            Assert.That(ReviewBoxes.TrainingLine(n), Is.EqualTo("page 1: chip counts for training, gate 10 of 10 left (counts when all are checked)"));
+            Assert.That(ReviewBoxes.TrainingLine(new Netlist()), Is.Empty, "no boxes, no line");
+        }
+
+        [Test]
         public void SamePlace_SaysWhatTheOtherChipsOfTheTypeHaveThere()
         {
             Netlist n = NetlistReader.ReadFile(Path.Combine(Sheets, "nord-10", "1002-registers.rsc"));

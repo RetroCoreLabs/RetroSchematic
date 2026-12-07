@@ -7,6 +7,7 @@
 using System;
 using System.Collections.Generic;
 using System.Globalization;
+using System.Text;
 using System.Text.RegularExpressions;
 
 namespace RetroSchematic.Model
@@ -465,6 +466,56 @@ namespace RetroSchematic.Model
         }
 
         /// <summary>
+        /// Says, page by page, whether its chip boxes and its gate boxes count for the training of the box finder.
+        /// </summary>
+        /// <remarks>
+        /// The export for training (docs/manual-verify.md, review_finish) takes a kind on a page only when every box of
+        /// that kind on that page is checked; then every place without a box is taught as "nothing here". So a person
+        /// sees how far each page is from counting, and is reminded to add missed chips or gates before the last verdict.
+        /// </remarks>
+        /// <param name="n">
+        /// The card.
+        /// </param>
+        /// <returns>
+        /// One line per page with boxes, such as "page 1: chip 3 of 20 left, gate counts for training", or an empty
+        /// text when the card has no chip or gate boxes.
+        /// </returns>
+        public static string TrainingLine(Netlist n)
+        {
+            List<ReviewBox> list = n.ReviewBoxes ?? new List<ReviewBox>();
+            int max = 0;
+            for (int i = 0; i < list.Count; i++)
+                max = Math.Max(max, list[i].Source);
+            StringBuilder sb = new();
+            for (int page = 1; page <= max; page++)
+            {
+                int chipAll = 0, chipLeft = 0, gateAll = 0, gateLeft = 0;
+                for (int i = 0; i < list.Count; i++)
+                {
+                    ReviewBox b = list[i];
+                    if (b.Source != page || IsText(b.Kind))
+                        continue;
+                    bool left = b.State == ReviewState.NotChecked;
+                    if (b.Kind == KindGate)
+                    {
+                        gateAll++;
+                        gateLeft += left ? 1 : 0;
+                    }
+                    else
+                    {
+                        chipAll++;
+                        chipLeft += left ? 1 : 0;
+                    }
+                }
+                if (chipAll + gateAll == 0)
+                    continue;
+                sb.Append(sb.Length == 0 ? "" : "\n").Append("page ").Append(page.ToString(CultureInfo.InvariantCulture)).Append(": ")
+                    .Append(Part("chip", chipAll, chipLeft)).Append(", ").Append(Part("gate", gateAll, gateLeft));
+            }
+            return sb.ToString();
+        }
+
+        /// <summary>
         /// Adds a box a person drew where the finder marked nothing, at the end of the list, so
         /// the numbers of the other boxes do not change.
         /// </summary>
@@ -535,6 +586,16 @@ namespace RetroSchematic.Model
             }
             if (comment != null)
                 b.Comment = comment.Trim().Length == 0 ? null : comment.Trim();
+        }
+
+        // "chip counts for training", "chip 3 of 20 left (counts when all are checked)", "no gate boxes"
+        private static string Part(string kind, int all, int left)
+        {
+            if (all == 0)
+                return "no " + kind + " boxes";
+            if (left == 0)
+                return kind + " counts for training";
+            return string.Create(CultureInfo.InvariantCulture, $"{kind} {left} of {all} left (counts when all are checked)");
         }
     }
 }

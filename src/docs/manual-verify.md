@@ -87,6 +87,11 @@ checked are dashed, checked ones are solid. Clicking a box in the list or on the
 the cursor is in the text field: click on the page first). The comment is stored with the
 verdict. Use it for anything odd: "two chips in one box".
 
+**Does this page count for training yet?** Under the counts over the list, one line per page says
+it, for example `page 1: chip 3 of 20 left (counts when all are checked), gate counts for
+training`. A kind counts only when every box of it on that page is checked (see "Things the review
+cannot do"); `window_review_state` gives the same line after `training:`.
+
 **Least certain first** (tick box over the list) shows the boxes the finder was least sure of
 first, so a short session goes where the finder is weakest.
 
