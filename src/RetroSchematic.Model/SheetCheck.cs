@@ -28,6 +28,14 @@ namespace RetroSchematic.Model
         public List<string> Problems { get; } = new();
 
         /// <summary>
+        /// Signals whose drivers do not fit together, from the pin roles and output types in the chip files: two
+        /// push-pull outputs on one line, a push-pull output with an open-collector or three-state one, an output on a
+        /// supply, an open-collector line with nothing that pulls it up, a line with only inputs and nothing that drives
+        /// it. On a drawing read by hand these usually point at a misread pin number, or at an error in the drawing.
+        /// </summary>
+        public List<string> Signals { get; } = new();
+
+        /// <summary>
         /// Part types with no chip file in the catalogue (their pins are not checked), sorted.
         /// </summary>
         public List<string> Missing { get; } = new();
@@ -151,6 +159,8 @@ namespace RetroSchematic.Model
                 sb.Append("NOT VALID: ").Append(r.Invalid).Append('\n');
             for (int i = 0; i < r.Problems.Count; i++)
                 sb.Append("PROBLEM ").Append(r.Problems[i]).Append('\n');
+            for (int i = 0; i < r.Signals.Count; i++)
+                sb.Append("SIGNAL ").Append(r.Signals[i]).Append('\n');
             if (r.Missing.Count > 0)
                 sb.Append("No chip file (pins not checked): ").Append(string.Join(" ", r.Missing)).Append('\n');
             if (r.Unconnected.Count > 0)
@@ -184,6 +194,7 @@ namespace RetroSchematic.Model
             for (int i = 0; i < nets.Count; i++)
             {
                 Net n = nets[i];
+                Tally tally = new();
                 for (int j = 0; j < n.Pins.Count; j++)
                 {
                     string at = n.Pins[j].At;
@@ -191,13 +202,27 @@ namespace RetroSchematic.Model
                     onNet.Add(at);
                     int dot = at.LastIndexOf('.');
                     if (dot <= 0)
+                    {
+                        tally.Other = true;
                         continue;
+                    }
                     string reference = at.Substring(0, dot);
                     if (ConnectorPins.IsConnector(reference) || !byRef.TryGetValue(reference, out Part? part) || catalog == null)
+                    {
+                        // a connector pin (the line goes off the card) or a part with no chip file: it may drive or
+                        // pull the line, so the line is not judged as having only inputs
+                        tally.Other = true;
                         continue;
+                    }
                     ChipInfo? chip = catalog.Get(part.Type);
                     if (chip == null)
+                    {
+                        // a resistor, switch, strap or capacitor
+                        tally.Other = true;
+                        if (PassiveParts.KindOf(part.Type) == PassiveKind.Resistor || PassiveParts.KindOf(part.Type) == PassiveKind.ResistorNetwork)
+                            tally.Resistor = true;
                         continue;
+                    }
                     if (!int.TryParse(at.AsSpan(dot + 1), NumberStyles.None, CultureInfo.InvariantCulture, out int number))
                         continue;
                     string? role = null;
@@ -206,11 +231,16 @@ namespace RetroSchematic.Model
                         if (chip.Pins[k].Number == number)
                             role = chip.Pins[k].Role;
                     }
+                    if (role != null && role == "output")
+                        tally.Output(at, OutputTypeOf(chip, number));
+                    else if (role == "input" || role == "clock" || role == "enable")
+                        tally.Inputs++;
                     if (role == null)
                         r.Problems.Add(level + ": " + at + " on " + n.Name + ": a " + part.Type + (chip.ReadFrom != null ? " (pins from " + chip.ReadFrom + ")" : "") + " has no pin " + number.ToString(CultureInfo.InvariantCulture));
                     else if ((role == "power" || role == "ground") && !SupplyNets.Contains(n.Name) && n.Supply != true)
                         r.Problems.Add(level + ": " + at + " is a " + role + " pin of " + part.Type + " but is on signal " + n.Name);
                 }
+                Judge(r, level, n, tally);
             }
             for (int i = 0; i < gates.Count; i++)
             {
@@ -222,6 +252,71 @@ namespace RetroSchematic.Model
                     if (!onNet.Contains(at))
                         r.Unconnected.Add(prefix + at);
                 }
+            }
+        }
+
+        // the output type of a chip pin: totem-pole, three-state, open-collector, open-collector-high-voltage, passive
+        private static string OutputTypeOf(ChipInfo chip, int number)
+        {
+            for (int k = 0; k < chip.Pins.Count; k++)
+            {
+                if (chip.Pins[k].Number == number)
+                    return chip.Pins[k].OutputType;
+            }
+            return "";
+        }
+
+        // the drivers of one signal do not fit together (SheetCheckResult.Signals)
+        private static void Judge(SheetCheckResult r, string level, Net n, Tally t)
+        {
+            bool supply = SupplyNets.Contains(n.Name) || n.Supply == true;
+            string where = level + ": signal " + n.Name + ": ";
+            if (supply)
+            {
+                if (t.All.Count > 0)
+                    r.Signals.Add(where + "output " + string.Join(", ", t.All) + " is on a supply; an output tied to a supply is a short when it drives the other level - a misread pin number or a drawing error?");
+                return;
+            }
+            if (t.Push.Count >= 2)
+                r.Signals.Add(where + "push-pull outputs " + string.Join(", ", t.Push) + " are tied together; two of them fight when they disagree - one pin number or wire is probably wrong");
+            if (t.Push.Count >= 1 && (t.Open.Count > 0 || t.Three.Count > 0))
+                r.Signals.Add(where + "push-pull output " + string.Join(", ", t.Push) + " shares the line with " + string.Join(", ", t.Open) + (t.Open.Count > 0 && t.Three.Count > 0 ? ", " : "") + string.Join(", ", t.Three)
+                    + "; a push-pull output cannot share a line - a pin number or wire is probably wrong");
+            if (t.Open.Count > 0 && t.Push.Count == 0 && !t.Resistor && !t.Other)
+                r.Signals.Add(where + "open-collector output " + string.Join(", ", t.Open) + " has nothing that pulls the line up (no resistor, no connector pin)");
+            if (t.All.Count == 0 && t.Inputs > 0 && !t.Other)
+                r.Signals.Add(where + t.Inputs.ToString(CultureInfo.InvariantCulture) + " input(s) and nothing that drives the line (no output, resistor, switch or connector pin) - a missed output or a misread pin number?");
+        }
+
+        // what is on one signal: its outputs by type, its inputs, and anything else (connector, resistor, switch)
+        private sealed class Tally
+        {
+            public List<string> All { get; } = new();
+
+            public List<string> Push { get; } = new();
+
+            public List<string> Open { get; } = new();
+
+            public List<string> Three { get; } = new();
+
+            public int Inputs { get; set; }
+
+            public bool Other { get; set; }
+
+            public bool Resistor { get; set; }
+
+            public void Output(string at, string type)
+            {
+                // a passive output (a resistor inside a chip) neither drives nor fights
+                if (type == "passive")
+                    return;
+                All.Add(at);
+                if (type == "three-state")
+                    Three.Add(at);
+                else if (type.StartsWith("open-collector", StringComparison.Ordinal) || type == "open-emitter")
+                    Open.Add(at);
+                else
+                    Push.Add(at);
             }
         }
     }
