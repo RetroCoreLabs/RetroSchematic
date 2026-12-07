@@ -98,6 +98,7 @@ namespace RetroSchematic.Desktop
             Add("ui.review.photo.chip", "Zoom the board photo in on the box's position again", On(ReviewPhotoChip, OnReviewPhotoChip));
             Add("ui.review.photo.board", "Show the whole board photo", On(ReviewPhotoAll, OnReviewPhotoAll));
             Add("ui.details.review-logical", "Logical", On(ReviewLogical, OnReviewChipWay), On(ReviewPhysical, OnReviewChipWay), On(ReviewGates, OnReviewChipWay));
+            Add("ui.details.photo-chip-way", "Chip on the photo: logical or physical", On(PhotoChipLogical, OnPhotoChipWay), On(PhotoChipPhysical, OnPhotoChipWay));
             Add("ui.details.add", "Add", On(UiDetailsAdd, OnBusAdd));
             Add("ui.details.remove-picked", "Remove picked", On(UiDetailsRemovePicked, OnBusRemove));
             Add("ui.details.redraw-path", "Redraw path", On(UiDetailsRedrawPath, OnBusRedraw));

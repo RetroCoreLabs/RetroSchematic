@@ -2,8 +2,8 @@
   "format": "nd-netlist",
   "formatVersion": 1,
   "file": {
-    "revision": 19,
-    "modified": "2026-12-07T15:18:14Z"
+    "revision": 20,
+    "modified": "2026-12-07T15:53:18Z"
   },
   "sheet": {
     "id": "2A02",
@@ -214,6 +214,7 @@
           "width": 171,
           "height": 408,
           "code": "8A",
+          "cells": "7-8A",
           "state": "not-checked"
         },
         {
@@ -222,6 +223,7 @@
           "width": 171,
           "height": 379,
           "code": "8B",
+          "cells": "7-8B",
           "state": "not-checked"
         },
         {
@@ -230,6 +232,7 @@
           "width": 171,
           "height": 397,
           "code": "8C",
+          "cells": "7-8C",
           "state": "not-checked"
         },
         {
@@ -238,6 +241,7 @@
           "width": 124,
           "height": 423,
           "code": "5A",
+          "cells": "5A",
           "state": "not-checked"
         },
         {
@@ -246,6 +250,7 @@
           "width": 348,
           "height": 600,
           "code": "4B",
+          "cells": "4-5B-C",
           "state": "not-checked"
         },
         {
@@ -254,6 +259,7 @@
           "width": 348,
           "height": 594,
           "code": "4D",
+          "cells": "4-5C-D",
           "state": "not-checked"
         },
         {
@@ -262,6 +268,7 @@
           "width": 145,
           "height": 382,
           "code": "17A",
+          "cells": "17A",
           "state": "not-checked"
         },
         {
@@ -270,6 +277,7 @@
           "width": 255,
           "height": 597,
           "code": "15B",
+          "cells": "15-16B-C",
           "state": "not-checked"
         },
         {
@@ -278,6 +286,7 @@
           "width": 156,
           "height": 379,
           "code": "3A",
+          "cells": "3A",
           "state": "not-checked"
         },
         {
@@ -286,6 +295,7 @@
           "width": 179,
           "height": 394,
           "code": "1A",
+          "cells": "1A-B",
           "state": "not-checked"
         },
         {
@@ -294,6 +304,7 @@
           "width": 133,
           "height": 388,
           "code": "19A",
+          "cells": "19A-B",
           "state": "not-checked"
         },
         {
@@ -302,6 +313,7 @@
           "width": 391,
           "height": 594,
           "code": "19C",
+          "cells": "18-19B-C",
           "state": "not-checked"
         },
         {
@@ -310,6 +322,7 @@
           "width": 124,
           "height": 359,
           "code": "10B",
+          "cells": "10B",
           "state": "not-checked"
         },
         {
@@ -318,6 +331,7 @@
           "width": 176,
           "height": 368,
           "code": "12B",
+          "cells": "11-12B",
           "state": "not-checked"
         },
         {
@@ -326,6 +340,7 @@
           "width": 176,
           "height": 403,
           "code": "12C",
+          "cells": "11-12C",
           "state": "not-checked"
         },
         {
@@ -334,6 +349,7 @@
           "width": 345,
           "height": 603,
           "code": "1C",
+          "cells": "1-2B-C",
           "state": "not-checked"
         },
         {
@@ -342,6 +358,7 @@
           "width": 197,
           "height": 472,
           "code": "1D",
+          "cells": "1D",
           "state": "not-checked"
         },
         {
@@ -350,6 +367,7 @@
           "width": 168,
           "height": 394,
           "code": "10C",
+          "cells": "10C",
           "state": "not-checked"
         },
         {
@@ -358,6 +376,7 @@
           "width": 290,
           "height": 606,
           "code": "15D",
+          "cells": "15-16C-D",
           "state": "not-checked"
         },
         {
@@ -366,6 +385,7 @@
           "width": 118,
           "height": 406,
           "code": "8D",
+          "cells": "8D",
           "state": "not-checked"
         },
         {
@@ -374,6 +394,7 @@
           "width": 127,
           "height": 406,
           "code": "10D",
+          "cells": "10D",
           "state": "not-checked"
         },
         {
@@ -382,6 +403,7 @@
           "width": 150,
           "height": 406,
           "code": "12D",
+          "cells": "12D",
           "state": "not-checked"
         },
         {
@@ -390,6 +412,7 @@
           "width": 118,
           "height": 382,
           "code": "15E",
+          "cells": "15E",
           "state": "not-checked"
         },
         {
@@ -398,6 +421,7 @@
           "width": 162,
           "height": 379,
           "code": "3E",
+          "cells": "3E",
           "state": "not-checked"
         },
         {
@@ -406,6 +430,7 @@
           "width": 147,
           "height": 426,
           "code": "12E",
+          "cells": "12E",
           "state": "not-checked"
         },
         {
@@ -414,6 +439,7 @@
           "width": 139,
           "height": 426,
           "code": "8E",
+          "cells": "8E",
           "state": "not-checked"
         },
         {
@@ -422,6 +448,7 @@
           "width": 139,
           "height": 423,
           "code": "10E",
+          "cells": "10E",
           "state": "not-checked"
         },
         {
@@ -430,6 +457,7 @@
           "width": 159,
           "height": 400,
           "code": "17E",
+          "cells": "17E",
           "state": "not-checked"
         },
         {
@@ -438,6 +466,7 @@
           "width": 118,
           "height": 382,
           "code": "5E",
+          "cells": "5E",
           "state": "not-checked"
         }
       ]
@@ -494,6 +523,7 @@
           "width": 134,
           "height": 291,
           "code": "8A",
+          "cells": "8A",
           "print": "SN7404N G7827",
           "printBy": "AI reader (Claude), sure",
           "state": "not-checked"
@@ -504,6 +534,7 @@
           "width": 134,
           "height": 259,
           "code": "8B",
+          "cells": "8B",
           "print": "F 74157PC 7827 INDONESIA",
           "printBy": "AI reader (Claude), sure",
           "state": "not-checked"
@@ -514,6 +545,7 @@
           "width": 134,
           "height": 285,
           "code": "8C",
+          "cells": "8C",
           "print": "DM8599N DM74189N /750",
           "printBy": "AI reader (Claude), sure",
           "state": "not-checked"
@@ -524,6 +556,7 @@
           "width": 134,
           "height": 293,
           "code": "8D",
+          "cells": "8D",
           "print": "DM8599N DM74189N /750",
           "printBy": "AI reader (Claude), sure",
           "state": "not-checked"
@@ -534,6 +567,7 @@
           "width": 100,
           "height": 300,
           "code": "5A",
+          "cells": "5A",
           "print": "DS8831N 7833",
           "printBy": "AI reader (Claude), sure",
           "state": "not-checked"
@@ -544,6 +578,7 @@
           "width": 227,
           "height": 446,
           "code": "4B",
+          "cells": "4-5B-C",
           "print": "SN74150N M7806",
           "printBy": "AI reader (Claude), sure",
           "state": "not-checked"
@@ -554,6 +589,7 @@
           "width": 227,
           "height": 449,
           "code": "4D",
+          "cells": "4-5C-D",
           "print": "SN74150N M7806",
           "printBy": "AI reader (Claude), sure",
           "state": "not-checked"
@@ -564,6 +600,7 @@
           "width": 102,
           "height": 255,
           "code": "5E",
+          "cells": "5E",
           "print": "SN74151AN F 7718",
           "printBy": "AI reader (Claude), sure",
           "state": "not-checked"
@@ -574,6 +611,7 @@
           "width": 97,
           "height": 272,
           "code": "17A",
+          "cells": "17A",
           "print": "SN7404N G 7827",
           "printBy": "AI reader (Claude), sure",
           "state": "not-checked"
@@ -584,6 +622,7 @@
           "width": 189,
           "height": 436,
           "code": "15B",
+          "cells": "15-16B-C",
           "print": "SN74150N M7806",
           "printBy": "AI reader (Claude), sure",
           "state": "not-checked"
@@ -594,6 +633,7 @@
           "width": 119,
           "height": 278,
           "code": "3A",
+          "cells": "3A",
           "print": "SN7475N UK 7827",
           "printBy": "AI reader (Claude), sure",
           "state": "not-checked"
@@ -604,6 +644,7 @@
           "width": 114,
           "height": 270,
           "code": "1A",
+          "cells": "1A-B",
           "print": "F 74157PC 7818 PHILIPPINES",
           "printBy": "AI reader (Claude), sure",
           "state": "not-checked"
@@ -614,6 +655,7 @@
           "width": 117,
           "height": 272,
           "code": "19A",
+          "cells": "19A-B",
           "print": "F 74157PC 7827 INDONESIA",
           "printBy": "AI reader (Claude), sure",
           "state": "not-checked"
@@ -624,6 +666,7 @@
           "width": 129,
           "height": 268,
           "code": "10B",
+          "cells": "10B",
           "print": "SN74161N UK 7827",
           "printBy": "AI reader (Claude), sure",
           "state": "not-checked"
@@ -634,6 +677,7 @@
           "width": 129,
           "height": 289,
           "code": "10C",
+          "cells": "10C",
           "print": "DM8599N DM74189N /730",
           "printBy": "AI reader (Claude), sure",
           "state": "not-checked"
@@ -644,6 +688,7 @@
           "width": 129,
           "height": 285,
           "code": "10D",
+          "cells": "10D",
           "print": "DM8599N DM74189N /749",
           "printBy": "AI reader (Claude), sure",
           "state": "not-checked"
@@ -654,6 +699,7 @@
           "width": 125,
           "height": 270,
           "code": "12B",
+          "cells": "11-12B",
           "print": "SN74161N UK 7827",
           "printBy": "AI reader (Claude), sure",
           "state": "not-checked"
@@ -664,6 +710,7 @@
           "width": 125,
           "height": 304,
           "code": "12C",
+          "cells": "12C",
           "print": "DM8599N DM74189N /730",
           "printBy": "AI reader (Claude), sure",
           "state": "not-checked"
@@ -674,6 +721,7 @@
           "width": 125,
           "height": 302,
           "code": "12D",
+          "cells": "12D",
           "print": "DM8599N DM74189N /749",
           "printBy": "AI reader (Claude), sure",
           "state": "not-checked"
@@ -684,6 +732,7 @@
           "width": 229,
           "height": 440,
           "code": "2C",
+          "cells": "1-2B-C",
           "print": "SN74181N 7836",
           "printBy": "AI reader (Claude), sure",
           "state": "not-checked"
@@ -694,6 +743,7 @@
           "width": 108,
           "height": 268,
           "code": "1D",
+          "cells": "1D",
           "print": "F 74157PC 7827 INDONESIA",
           "printBy": "AI reader (Claude), sure",
           "state": "not-checked"
@@ -704,6 +754,7 @@
           "width": 214,
           "height": 414,
           "code": "18C",
+          "cells": "18-19B-C",
           "print": "SN74181N M7736",
           "printBy": "AI reader (Claude), sure",
           "state": "not-checked"
@@ -714,6 +765,7 @@
           "width": 206,
           "height": 427,
           "code": "15D",
+          "cells": "15-16C-D",
           "print": "SN74150N M7806",
           "printBy": "AI reader (Claude), sure",
           "state": "not-checked"
@@ -724,6 +776,7 @@
           "width": 129,
           "height": 259,
           "code": "3E",
+          "cells": "3E",
           "print": "SN74151AN F 7718",
           "printBy": "AI reader (Claude), sure",
           "state": "not-checked"
@@ -734,6 +787,7 @@
           "width": 125,
           "height": 295,
           "code": "8E",
+          "cells": "8E",
           "print": "DM8599N DM74189N /729",
           "printBy": "AI reader (Claude), sure",
           "state": "not-checked"
@@ -744,6 +798,7 @@
           "width": 121,
           "height": 287,
           "code": "10E",
+          "cells": "10E",
           "print": "DM8599N DM74189N /750",
           "printBy": "AI reader (Claude), sure",
           "state": "not-checked"
@@ -754,6 +809,7 @@
           "width": 121,
           "height": 287,
           "code": "12E",
+          "cells": "12E",
           "print": "DM8599N DM74189N /730",
           "printBy": "AI reader (Claude), sure",
           "state": "not-checked"
@@ -764,6 +820,7 @@
           "width": 100,
           "height": 257,
           "code": "15E",
+          "cells": "15E",
           "print": "SN74151AN F 7718",
           "printBy": "AI reader (Claude), sure",
           "state": "not-checked"
@@ -774,6 +831,7 @@
           "width": 106,
           "height": 257,
           "code": "17E",
+          "cells": "17E",
           "print": "SN74151AN F 7718",
           "printBy": "AI reader (Claude), sure",
           "state": "not-checked"

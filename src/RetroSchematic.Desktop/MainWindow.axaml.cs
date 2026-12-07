@@ -876,6 +876,8 @@ namespace RetroSchematic.Desktop
                 ShowDetails(session, session.Selected);
             ShowEditState();
             ShowReading();
+            // the photo check follows a change made elsewhere too (an MCP verdict or comment)
+            ShowPhotoChipBar();
         }
 
         private void OnToolMessage(string message)

@@ -551,8 +551,10 @@ holes, the chips stand across it), each by an autocorrelation of lines of the pi
 the outline. `how` keeps the numbers measured.
 `chips` (added 2026-12-07, every format version) - the chips on this photo, found by the chip finder
 (the window's `find_photo_chips`: grey chip bodies told from the green board) or drawn by hand, each
-`{ x, y, width, height, code, type, print, printBy, state, comment }`: the box in the photo's pixels,
-the position code the board grid gives its middle (12B), `type` as a person confirmed it (74161),
+`{ x, y, width, height, code, cells, type, print, printBy, state, comment }`: the box in the photo's pixels,
+the position code the board grid gives its middle (12B), or the one a person set (ND's name for it on the
+drawing), `cells` the board cells the box covers in ND's code form (1-2B-C for a big chip: the drawing
+is matched against every one of them), `type` as a person confirmed it (74161),
 `print` exactly as read off the photo (SN74161N UK 7827) and `printBy` who read it and how sure (an AI
 session stores these through `set_photo_chip`), `state` as for review boxes (not-checked, accepted,
 rejected, fixed, added) and a comment. Finding again keeps every chip a person decided on.

@@ -136,6 +136,8 @@ namespace RetroSchematic.Desktop
                     return WindowReply.FromText(CommandListText());
                 case WindowTopics.PhotoChipsFind:
                     return ControlFindChips(argument);
+                case WindowTopics.PhotoCheck:
+                    return ControlPhotoCheck(argument);
                 case WindowTopics.UiRun:
                     {
                         string? why = RunCommand(argument.Trim());
@@ -247,7 +249,17 @@ namespace RetroSchematic.Desktop
             List<Controls.FindMark> marks = ChipMarks(n.Photos[photo - 1].File, FrontView.Bitmap, _frontCorners, _frontScale, "", fresh: true);
             List<PhotoChip> found = new();
             for (int i = 0; i < marks.Count; i++)
-                found.Add(new PhotoChip { X = (int)marks[i].X, Y = (int)marks[i].Y, Width = (int)marks[i].Width, Height = (int)marks[i].Height, Code = marks[i].Label.Length == 0 ? null : marks[i].Label });
+            {
+                found.Add(new PhotoChip
+                {
+                    X = (int)marks[i].X,
+                    Y = (int)marks[i].Y,
+                    Width = (int)marks[i].Width,
+                    Height = (int)marks[i].Height,
+                    Code = marks[i].Label.Length == 0 ? null : marks[i].Label,
+                    Cells = CellsUnder(marks[i].X, marks[i].Y, marks[i].Width, marks[i].Height),
+                });
+            }
             int stored;
             try
             {
@@ -261,6 +273,64 @@ namespace RetroSchematic.Desktop
             return WindowReply.FromText("Found " + found.Count.ToString(CultureInfo.InvariantCulture) + " chips on photo " + photo.ToString(CultureInfo.InvariantCulture)
                 + " (board outline " + _frontCornersFrom + "); stored " + stored.ToString(CultureInfo.InvariantCulture) + " not checked, "
                 + ((n.Photos[photo - 1].Chips?.Count ?? 0) - stored).ToString(CultureInfo.InvariantCulture) + " already decided kept.");
+        }
+
+        // the photo check driven from outside: shows the PCB front, then steps to the next chip not
+        // checked or picks one; replies with the state and the picked chip against the drawing
+        private WindowReply ControlPhotoCheck(string argument)
+        {
+            if (_session == null)
+                return WindowReply.FromError("No card is open.");
+            if (_view != ViewFront)
+                ShowView(ViewFront);
+            (int index, BoardPhoto? photo) = FrontPhoto();
+            if (photo == null)
+                return WindowReply.FromError("This card has no component-side photo.");
+            string[] words = argument.Trim().Split(' ', StringSplitOptions.RemoveEmptyEntries);
+            string action = words.Length == 0 ? "state" : words[0].ToLowerInvariant();
+            int count = photo.Chips?.Count ?? 0;
+            if (action == "next")
+            {
+                NextPhotoChip();
+                ZoomToPhotoChip();
+            }
+            else if (action == "pick")
+            {
+                if (words.Length < 2 || !int.TryParse(words[1], NumberStyles.Integer, CultureInfo.InvariantCulture, out int k) || k < 1 || k > count)
+                    return WindowReply.FromError("pick takes a chip number from 1 to " + count.ToString(CultureInfo.InvariantCulture) + ".");
+                PickPhotoChip(k - 1);
+                ZoomToPhotoChip();
+            }
+            else if (action != "state")
+            {
+                return WindowReply.FromError("The action is state, next or pick N.");
+            }
+            System.Text.StringBuilder sb = new();
+            sb.Append("photo: ").Append((index + 1).ToString(CultureInfo.InvariantCulture)).Append(' ').Append(photo.File).Append('\n');
+            sb.Append("summary: ").Append(PhotoCheckSummary.Text).Append('\n');
+            if (_photoChipPicked < 0)
+            {
+                sb.Append("picked: none\n");
+            }
+            else
+            {
+                List<PhotoCheckRow> rows = PhotoCheck.Compare(_session.Editor.Root, index, _session.Editor.Catalog);
+                sb.Append("picked: ").Append(PhotoCheck.Line(rows[_photoChipPicked])).Append('\n');
+                sb.Append("type field: ").Append(PhotoChipType.Text).Append(", code field: ").Append(PhotoChipCode.Text).Append('\n');
+            }
+            return WindowReply.FromText(sb.ToString());
+        }
+
+        // the board cells a box on the front photo covers: the cells under two points a fifth in
+        // from its top-left and bottom-right corners (so the pins at its edge, which reach into the
+        // next column, do not count), in ND's code form; null without a board grid
+        private string? CellsUnder(double x, double y, double w, double h)
+        {
+            if (_pcbTemplate == null || _session == null || _frontCorners == null)
+                return null;
+            GridPoint a = PcbGrid.FromPhoto(_frontCorners, _pcbTemplate.Size, false, _frontScale, new GridPoint(x + (w / 5), y + (h / 5)));
+            GridPoint b = PcbGrid.FromPhoto(_frontCorners, _pcbTemplate.Size, false, _frontScale, new GridPoint(x + (w * 4 / 5), y + (h * 4 / 5)));
+            return PhotoCheck.CellsOf(PhotoCut.CodeAt(_pcbTemplate, _session.Editor.Root.Pcb, a), PhotoCut.CodeAt(_pcbTemplate, _session.Editor.Root.Pcb, b));
         }
 
         private WindowReply ControlSet(string argument)

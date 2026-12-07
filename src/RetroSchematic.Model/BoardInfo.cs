@@ -382,6 +382,13 @@ namespace RetroSchematic.Model
         public string? Code { get; set; }
 
         /// <summary>
+        /// The board cells the chip's box covers, in ND's code form ("8C", "1-2B-C" for a big chip),
+        /// as the board grid gives them when the chip is found; or null. A big chip is named by
+        /// ND with one of these cells, so the drawing is matched against all of them.
+        /// </summary>
+        public string? Cells { get; set; }
+
+        /// <summary>
         /// The type printed on the chip as a person confirmed it (74161), or null.
         /// </summary>
         public string? Type { get; set; }

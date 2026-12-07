@@ -4,6 +4,7 @@
 // RetroCore Labs — https://github.com/RetroCoreLabs
 //
 
+using System.Collections.Generic;
 using System.ComponentModel;
 using System.Globalization;
 using System.Text;
@@ -149,6 +150,59 @@ namespace RetroSchematic.Mcp
         public Task<string> FindPhotoChips([Description("The photo number, 1 first (a component-side photo)")] int photo,
             [Description("The window's process number from window_list; empty when only one window runs")] string? window = null)
             => AskControl(window, WindowTopics.PhotoChipsFind, photo.ToString(CultureInfo.InvariantCulture));
+
+        /// <summary>
+        /// Holds every chip of a photo against the original drawing.
+        /// </summary>
+        /// <param name="photo">
+        /// The photo number.
+        /// </param>
+        /// <returns>
+        /// A count line, then one line per chip.
+        /// </returns>
+        [McpServerTool(Name = "photo_check_report"), Description("The chips of a board photo held against the original drawing: per chip its number, position code and the board cells it covers (a big chip covers several, and ND named it by one of them), its type (confirmed, or read off the print), what the chip catalogue says it is, the drawing's chips at those cells, and the result: agrees, DIFFERS, drawing has no type, no type on the photo, or not on the drawing; then its verdict, print and comment. First line: the counts. Allowed read-only.")]
+        public string PhotoCheckReport([Description("The photo number, 1 first (a component-side photo)")] int photo)
+        {
+            SheetEditor e = Open();
+            if (e.Root.Photos == null || photo < 1 || photo > e.Root.Photos.Count)
+                throw new McpException("There is no photo " + photo + ".");
+            List<PhotoCheckRow> rows = PhotoCheck.Compare(e.Root, photo - 1, e.Catalog);
+            int[] counts = new int[5];
+            for (int i = 0; i < rows.Count; i++)
+                counts[(int)rows[i].Match]++;
+            StringBuilder sb = new();
+            sb.Append("Photo ").Append(photo).Append(": ").Append(rows.Count).Append(" chips; ")
+                .Append(counts[(int)PhotoMatch.Agrees]).Append(" agree with the drawing, ")
+                .Append(counts[(int)PhotoMatch.Differs]).Append(" DIFFER, ")
+                .Append(counts[(int)PhotoMatch.DrawingHasNoType]).Append(" where the drawing has no type, ")
+                .Append(counts[(int)PhotoMatch.PhotoHasNoType]).Append(" with no type on the photo, ")
+                .Append(counts[(int)PhotoMatch.NotOnDrawing]).Append(" not on the drawing\n");
+            for (int i = 0; i < rows.Count; i++)
+                sb.Append(PhotoCheck.Line(rows[i])).Append('\n');
+            return sb.ToString();
+        }
+
+        /// <summary>
+        /// Drives the photo check in the running window.
+        /// </summary>
+        /// <param name="action">
+        /// state, next or pick.
+        /// </param>
+        /// <param name="chip">
+        /// The chip number for pick.
+        /// </param>
+        /// <param name="window">
+        /// The window's process number, or empty.
+        /// </param>
+        /// <returns>
+        /// The check's state.
+        /// </returns>
+        [McpServerTool(Name = "window_photo_check"), Description("Drive the chip check on the PCB front in the running window (the person sees the same): state shows it; next picks the next chip not checked; pick picks chip N. The reply has the counts and the picked chip held against the drawing. Give the verdict and a comment with set_photo_chip (accepted, rejected, fixed or not-checked; type and code as confirmed); the window shows it at once.")]
+        public Task<string> WindowPhotoCheck(
+            [Description("state, next or pick")] string action = "state",
+            [Description("The chip number for pick, 1 first")] int chip = 0,
+            [Description("The window's process number from window_list; empty when only one window runs")] string? window = null)
+            => AskControl(window, WindowTopics.PhotoCheck, action + (chip > 0 ? " " + chip.ToString(CultureInfo.InvariantCulture) : ""));
 
         // empty keeps the old value (null), "-" removes it (empty text)
         private static string? ChipText(string? v) => string.IsNullOrEmpty(v) ? null : v == "-" ? "" : v;

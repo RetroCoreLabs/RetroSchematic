@@ -55,6 +55,12 @@ namespace RetroSchematic.Desktop
         // true while the photo check list is filled, so its selection change is not a pick
         private bool _fillingPhotoCheck;
 
+        // the type the chip section under Details shows
+        private string _photoChipPinsType = "";
+
+        // the photo check panel's width, kept while it is hidden
+        private GridLength _photoCheckWidth = new(560);
+
         // a drag in edit mode: "move", "size", "turn" a box, or "corner" of the outline
         private string _dragMode = "";
         private BoardSide _dragSide;
@@ -585,11 +591,14 @@ namespace RetroSchematic.Desktop
             {
                 ColumnDefinition column = ViewArea.ColumnDefinitions[2];
                 if (!on)
-                    _reviewWidth = column.Width;
+                    _photoCheckWidth = column.Width;
                 column.MinWidth = on ? 320 : 0;
-                column.Width = on ? _reviewWidth : new GridLength(0);
+                // wider than the drawing check: the chip with its pins stands at its right
+                column.Width = on ? _photoCheckWidth : new GridLength(0);
                 ReviewSideBar.IsVisible = on;
                 PhotoCheckPanel.IsVisible = on;
+                if (!on)
+                    ShowPhotoChipPins("");
                 // checking needs the chip boxes and the grid in sight: switched on when the panel opens
                 // (the buttons still turn them off)
                 if (on)
@@ -621,15 +630,29 @@ namespace RetroSchematic.Desktop
             {
                 _photoChipPicked = -1;
                 PhotoChipText.Text = all > 0 ? "No chip picked." : "";
+                PhotoChipMatch.Text = "";
+                PhotoChipWarning.IsVisible = false;
                 PhotoChipType.Text = "";
+                PhotoChipCode.Text = "";
                 PhotoChipComment.Text = "";
+                ShowPhotoChipPins("");
                 return;
             }
             PhotoChip c = photo.Chips![_photoChipPicked];
-            PhotoChipText.Text = "Chip " + (_photoChipPicked + 1) + " at " + (c.Code ?? "?") + ": " + ReviewBoxes.Word(c.State);
-            PhotoChipType.Text = c.Type ?? GuessType(c.Print);
+            (int at, _) = FrontPhoto();
+            PhotoCheckRow row = PhotoCheck.Compare(_session!.Editor.Root, at, _session.Editor.Catalog)[_photoChipPicked];
+            PhotoChipText.Text = "Chip " + (_photoChipPicked + 1) + " at " + (c.Code ?? "?") + (c.Cells != null && c.Cells != c.Code ? " (covers " + c.Cells + ")" : "") + ": " + ReviewBoxes.Word(c.State);
+            PhotoChipMatch.Text = (row.Type.Length == 0 ? "Type unknown" : row.Type + (row.TypeFromPrint ? " (read off the print, not confirmed)" : " (confirmed)"))
+                + (row.Title.Length > 0 ? ": " + row.Title : "") + ". Drawing: " + (row.Drawing.Length == 0 ? "no chip at these cells" : row.Drawing) + ".";
+            // a photo that does not match the drawing is said plainly, in the fault colour
+            PhotoChipWarning.IsVisible = row.Match == PhotoMatch.Differs;
+            PhotoChipWarning.Text = row.Match == PhotoMatch.Differs ? "DIFFERS: the photo shows " + row.Type + ", the drawing has " + row.Drawing + " at this place." : "";
+            PhotoChipType.Text = c.Type ?? row.Type;
+            // the code ND gave the chip: the drawing's, when the drawing has a chip at these cells
+            PhotoChipCode.Text = c.State != ReviewState.NotChecked || row.DrawingCode.Length == 0 ? c.Code ?? "" : row.DrawingCode;
             PhotoChipComment.Text = c.Comment ?? "";
-            ShowPhotoChipDetails(c);
+            ShowPhotoChipDetails(c, row);
+            ShowPhotoChipPins(row.Type);
         }
 
         // the list of the photo's chips, filtered; the picked one selected
@@ -642,15 +665,31 @@ namespace RetroSchematic.Desktop
                 bool hide = PhotoCheckHideAccepted.IsChecked == true;
                 List<PhotoChipRow> rows = new();
                 PhotoChipRow? pick = null;
-                for (int i = 0; photo.Chips != null && i < photo.Chips.Count; i++)
+                (int index, _) = FrontPhoto();
+                List<PhotoCheckRow> check = PhotoCheck.Compare(_session!.Editor.Root, index, _session.Editor.Catalog);
+                for (int i = 0; i < check.Count; i++)
                 {
-                    PhotoChip c = photo.Chips[i];
+                    PhotoChip c = check[i].Chip;
                     string word = ReviewBoxes.Word(c.State).Replace('-', ' ');
                     if ((filter != "all" && word != filter) || (hide && c.State == ReviewState.Accepted))
                         continue;
                     string code = c.Code ?? "";
                     string key = code.Length > 1 && char.IsLetter(code[^1]) ? code[^1] + code.Substring(0, code.Length - 1).PadLeft(3) : code;
-                    PhotoChipRow r = new() { Chip = i + 1, Code = code, CodeKey = key, Type = c.Type ?? "", Print = c.Print ?? "", State = word, Comment = c.Comment ?? "" };
+                    PhotoCheckRow k = check[i];
+                    PhotoChipRow r = new()
+                    {
+                        Chip = i + 1,
+                        Code = code,
+                        CodeKey = key,
+                        Cells = c.Cells ?? "",
+                        Type = k.Type + (k.TypeFromPrint ? "?" : ""),
+                        Title = k.Title,
+                        Drawing = k.Drawing,
+                        Match = PhotoCheck.Word(k.Match),
+                        Print = c.Print ?? "",
+                        State = word,
+                        Comment = c.Comment ?? "",
+                    };
                     rows.Add(r);
                     if (i == _photoChipPicked)
                         pick = r;
@@ -668,7 +707,7 @@ namespace RetroSchematic.Desktop
 
         // the picked photo chip in Details, as a picked chip on the drawing is: where it is, the
         // print read, the type, what the catalogue says the type is, and the drawn part at that code
-        private void ShowPhotoChipDetails(PhotoChip c)
+        private void ShowPhotoChipDetails(PhotoChip c, PhotoCheckRow row)
         {
             if (_session == null)
                 return;
@@ -678,35 +717,40 @@ namespace RetroSchematic.Desktop
             sb.Append("Type confirmed: ").Append(c.Type ?? "none yet").Append('\n');
             if (c.Print != null)
                 sb.Append("Print on the chip: ").Append(c.Print).Append("\n  read by ").Append(c.PrintBy ?? "?").Append('\n');
-            string type = c.Type ?? GuessType(c.Print);
-            if (type.Length > 0)
-            {
-                ChipInfo? info = _session.Editor.Catalog?.Get(type);
-                sb.Append('\n').Append(type).Append(": ").Append(info != null ? info.Title : "not in the chip catalogue").Append('\n');
-            }
-            // the part the drawing places at this position
-            List<Part> parts = _session.Editor.Root.Parts;
-            bool drawn = false;
-            for (int i = 0; c.Code != null && i < parts.Count; i++)
-            {
-                if (parts[i].Ref == c.Code)
-                {
-                    sb.Append("\nOn the drawing: ").Append(parts[i].Ref).Append(' ').Append(parts[i].Type)
-                        .Append(parts[i].Function == null ? "" : ", " + parts[i].Function).Append('\n');
-                    if (type.Length > 0 && parts[i].Type != type)
-                        sb.Append("  The drawing says ").Append(parts[i].Type).Append(", the photo ").Append(type).Append(".\n");
-                    drawn = true;
-                }
-            }
-            if (!drawn)
-                sb.Append("\nOn the drawing: no chip at ").Append(c.Code ?? "?").Append(" read yet.\n");
+            if (c.Cells != null)
+                sb.Append("Covers the cells: ").Append(c.Cells).Append('\n');
+            if (row.Type.Length > 0)
+                sb.Append('\n').Append(row.Type).Append(": ").Append(row.Title.Length > 0 ? row.Title : "not in the chip catalogue").Append('\n');
+            sb.Append("\nOn the drawing at these cells: ").Append(row.Drawing.Length == 0 ? "no chip read yet" : row.Drawing).Append('\n');
+            sb.Append("Photo against drawing: ").Append(PhotoCheck.Word(row.Match)).Append('\n');
             sb.Append("\nBox on the photo: ").Append(c.X).Append(", ").Append(c.Y).Append(", ").Append(c.Width).Append(" x ").Append(c.Height).Append(" px");
             if (c.Comment != null)
                 sb.Append("\nComment: ").Append(c.Comment);
             Details.ShowText("Photo chip " + (_photoChipPicked + 1) + " at " + (c.Code ?? "?"), sb.ToString());
         }
 
+        // the picked chip's case with its pins on the right of the panel, from the catalogue
+        private void ShowPhotoChipPins(string type)
+        {
+            _photoChipPinsType = type;
+            bool on = PhotoCheckPanel.IsVisible;
+            PhotoChipSection.IsVisible = on;
+            // the chip's row shares the right column with Details only while it shows
+            RightStack.RowDefinitions[2].Height = on ? new GridLength(1, GridUnitType.Star) : GridLength.Auto;
+            ChipInfo? info = type.Length > 0 ? _session?.Editor.Catalog?.Get(type) : null;
+            ChipDiagram? d = info == null ? null : PhotoChipLogical.IsChecked == true ? ChipDiagram.Logical(info) : ChipDiagram.Physical(info);
+            PhotoChipPinsTitle.Text = type.Length == 0 ? "The chip and its pins" : type + (info != null ? ": " + info.Title : "");
+            PhotoChipPins.IsVisible = d != null;
+            PhotoChipPins.Show(d, type);
+            PhotoChipPinsNone.IsVisible = d == null && type.Length > 0;
+            PhotoChipPinsNone.Text = info == null ? type + " is not in the chip catalogue." : "The catalogue does not say which case " + type + " has, so its pins cannot be placed.";
+            // the size is known after the next layout
+            Avalonia.Threading.Dispatcher.UIThread.Post(PhotoChipPins.FitToWindow, Avalonia.Threading.DispatcherPriority.Background);
+        }
+
         private void OnPhotoCheckFilter(object? sender, RoutedEventArgs e) => ShowPhotoChipBar();
+
+        private void OnPhotoChipWay(object? sender, RoutedEventArgs e) => ShowPhotoChipPins(_photoChipPinsType);
 
         private void OnPhotoCheckFilter(object? sender, SelectionChangedEventArgs e)
         {
@@ -734,42 +778,16 @@ namespace RetroSchematic.Desktop
             FrontView.ZoomTo(c.X, c.Y, c.Width, c.Height);
         }
 
-        // a type to start the Type field with, from the print: the first word that holds 74 or a
-        // known maker prefix, without its maker letters and package letter (SN74161N -> 74161);
-        // only a suggestion in the field, nothing is stored until Accept
-        private static string GuessType(string? print)
-        {
-            if (string.IsNullOrEmpty(print) || print.Contains('|', StringComparison.Ordinal))
-                return "";
-            string[] words = print.Split(' ', StringSplitOptions.RemoveEmptyEntries);
-            for (int i = 0; i < words.Length; i++)
-            {
-                string w = words[i];
-                int at = w.IndexOf("74", StringComparison.Ordinal);
-                if (w.StartsWith("DM8", StringComparison.Ordinal))
-                    return w.Substring(2).TrimEnd('N', 'J');
-                if (at < 0)
-                    continue;
-                string t = w.Substring(at);
-                // the package letter at the end (N, J, PC, AN keeps the A: 74151A is the type)
-                if (t.EndsWith("PC", StringComparison.Ordinal))
-                    t = t.Substring(0, t.Length - 2);
-                else if (t.Length > 5 && (t.EndsWith('N') || t.EndsWith('J')))
-                    t = t.Substring(0, t.Length - 1);
-                return t;
-            }
-            return "";
-        }
-
         private void SetPhotoChipState(ReviewState state)
         {
             (int index, BoardPhoto? photo) = FrontPhoto();
             if (_session == null || photo?.Chips == null || _photoChipPicked < 0)
                 return;
             string type = (PhotoChipType.Text ?? "").Trim();
+            string code = (PhotoChipCode.Text ?? "").Trim();
             try
             {
-                _session.Editor.SetPhotoChip(index, _photoChipPicked, new PhotoChip { Type = state == ReviewState.Accepted && type.Length > 0 ? type : null, Comment = (PhotoChipComment.Text ?? "").Trim() }, state);
+                _session.Editor.SetPhotoChip(index, _photoChipPicked, new PhotoChip { Type = state == ReviewState.Accepted && type.Length > 0 ? type : null, Code = state == ReviewState.Accepted && code.Length > 0 ? code : null, Comment = (PhotoChipComment.Text ?? "").Trim() }, state);
             }
             catch (SheetEditException ex)
             {

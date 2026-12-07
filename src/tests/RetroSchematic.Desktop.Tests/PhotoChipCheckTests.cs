@@ -47,6 +47,12 @@ namespace RetroSchematic.Tests
             Assert.That(text.Text, Does.StartWith("Chip 1 at " + first.Code));
             Assert.That(w.FindControl<DataGrid>("PhotoCheckList")!.SelectedItem, Is.InstanceOf<PhotoChipRow>(), "the list follows the pick");
             Assert.That(w.FindControl<RetroSchematic.Desktop.Controls.DetailsPanel>("Details")!.PlainText, Does.Contain("Position: " + first.Code), "Details shows the picked chip");
+            Assert.That(w.FindControl<RetroSchematic.Desktop.Controls.DetailsPanel>("Details")!.PlainText, Does.Contain("Photo against drawing: "), "Details holds the photo against the drawing");
+            Assert.That(w.FindControl<TextBlock>("PhotoChipMatch")!.Text, Does.Contain("Drawing: "), "the panel says what the drawing has at this place");
+            PhotoChipRow row = (PhotoChipRow)w.FindControl<DataGrid>("PhotoCheckList")!.SelectedItem!;
+            Assert.That(row.Match, Is.Not.Empty, "the list has the match column");
+            if (row.Type.Length > 0)
+                Assert.That(w.FindControl<TextBlock>("PhotoChipPinsTitle")!.Text, Does.StartWith(row.Type.TrimEnd('?')), "the chip with its pins stands at the right");
 
             // a type, then Accept: stored, and the next chip not checked is picked
             w.FindControl<TextBox>("PhotoChipType")!.Text = "74157";

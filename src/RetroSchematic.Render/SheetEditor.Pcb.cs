@@ -226,6 +226,7 @@ namespace RetroSchematic.Render
                 c.Height = change.Height;
             }
             c.Code = Text(change.Code, c.Code);
+            c.Cells = Text(change.Cells, c.Cells);
             c.Type = Text(change.Type, c.Type);
             c.Print = Text(change.Print, c.Print);
             c.PrintBy = Text(change.PrintBy, c.PrintBy);

@@ -27,9 +27,29 @@ namespace RetroSchematic.Desktop
         public string CodeKey { get; init; } = "";
 
         /// <summary>
-        /// The type a person confirmed.
+        /// The type: confirmed, or read off the print (then followed by "?").
         /// </summary>
         public string Type { get; init; } = "";
+
+        /// <summary>
+        /// The board cells the chip covers (1-2B-C for a big chip).
+        /// </summary>
+        public string Cells { get; init; } = "";
+
+        /// <summary>
+        /// What the chip catalogue says the type is.
+        /// </summary>
+        public string Title { get; init; } = "";
+
+        /// <summary>
+        /// The drawing's chips at those cells (10C 7485).
+        /// </summary>
+        public string Drawing { get; init; } = "";
+
+        /// <summary>
+        /// The photo held against the drawing: agrees, DIFFERS, ...
+        /// </summary>
+        public string Match { get; init; } = "";
 
         /// <summary>
         /// The print as read off the photo.

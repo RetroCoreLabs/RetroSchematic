@@ -117,6 +117,13 @@ namespace RetroSchematic.Model
         public const string PhotoChipsFind = "photo-chips-find";
 
         /// <summary>
+        /// The photo check on the PCB front: the argument "state", "next" or "pick N" (chip
+        /// number, 1 first); the reply is the check's state with the picked chip held against the
+        /// drawing.
+        /// </summary>
+        public const string PhotoCheck = "photo-check";
+
+        /// <summary>
         /// The text of the <see cref="Topics"/> answer.
         /// </summary>
         /// <returns>

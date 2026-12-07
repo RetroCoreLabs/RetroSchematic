@@ -731,6 +731,9 @@
                 "print": {
                   "type": "string"
                 },
+                "cells": {
+                  "type": "string"
+                },
                 "printBy": {
                   "type": "string"
                 },

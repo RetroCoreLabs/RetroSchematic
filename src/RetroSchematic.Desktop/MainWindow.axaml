@@ -180,7 +180,7 @@
     </f:AppFrame.SidePanel>
     <!-- right: what the picked item is -->
     <f:AppFrame.RightPanel>
-      <Panel Margin="10">
+      <Grid x:Name="RightStack" Margin="10" RowDefinitions="*,Auto,Auto">
       <!-- while the chip boxes are checked the chip takes this column (ShowChipInDetails) -->
           <!-- "Own window" moves the whole of ReviewChipBox to a window; closing that moves it back -->
           <!-- the right panel holds stacked sections, each with a fold arrow (UI style guide section 18, "Right panel");
@@ -348,7 +348,25 @@
         </ScrollViewer>
       </DockPanel>
       </Expander>
-      </Panel>
+      <!-- while the chips on the board photo are checked, the picked chip and its pins stand under
+           Details, as Chip info does in the drawing check (ShowPhotoChipPins) -->
+      <GridSplitter x:Name="PhotoChipSplit" Grid.Row="1" Height="6" IsVisible="{Binding #PhotoChipSection.IsVisible}" ResizeDirection="Rows"
+                    ResizeBehavior="PreviousAndNext" Background="{DynamicResource UiLineBrush}" ToolTip.Tip="Drag to share the room"/>
+      <Expander x:Name="PhotoChipSection" Grid.Row="2" Header="Chip" IsExpanded="True" IsVisible="False"
+                HorizontalAlignment="Stretch" VerticalAlignment="Stretch" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch">
+        <DockPanel>
+          <TextBlock x:Name="PhotoChipPinsTitle" DockPanel.Dock="Top" FontWeight="Bold" TextWrapping="Wrap" Text="The chip and its pins"/>
+          <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Spacing="12" Margin="0,4">
+            <RadioButton x:Name="PhotoChipLogical" GroupName="PhotoChipWay" Content="Logical"
+                         ToolTip.Tip="Inputs at the left, outputs at the right, power and ground under the chip, sorted by name"/>
+            <RadioButton x:Name="PhotoChipPhysical" GroupName="PhotoChipWay" Content="Physical" IsChecked="True"
+                         ToolTip.Tip="The chip's case seen from above: pin 1 at the top left, down the left side and up the right side"/>
+          </StackPanel>
+          <TextBlock x:Name="PhotoChipPinsNone" DockPanel.Dock="Top" TextWrapping="Wrap" IsVisible="False" Margin="0,4"/>
+          <c:ChipView x:Name="PhotoChipPins" MinHeight="200"/>
+        </DockPanel>
+      </Expander>
+      </Grid>
     </f:AppFrame.RightPanel>
     <f:AppFrame.Work>
       <Panel>
@@ -643,6 +661,7 @@
             <!-- the photo check: the chips found on the component-side photo, checked one by one the same
                  way as the chip boxes on the drawing (same place, same parts, same keys A R U N) -->
             <Border x:Name="PhotoCheckPanel" Grid.Column="2" Classes="panel-border" Margin="0,6" Padding="8" IsVisible="False">
+              <Grid>
               <Grid RowDefinitions="Auto,*">
                 <StackPanel Spacing="4" Margin="0,0,0,4">
                   <TextBlock Classes="section" Text="Check chips on the photo"/>
@@ -664,7 +683,11 @@
                     <DataGrid.Columns>
                       <DataGridTextColumn Header="Chip" Binding="{Binding Chip}" SortMemberPath="Chip" x:DataType="d:PhotoChipRow"/>
                       <DataGridTextColumn Header="Code" Binding="{Binding Code}" SortMemberPath="CodeKey" x:DataType="d:PhotoChipRow"/>
+                      <DataGridTextColumn Header="Cells" Binding="{Binding Cells}" SortMemberPath="Cells" x:DataType="d:PhotoChipRow"/>
                       <DataGridTextColumn Header="Type" Binding="{Binding Type}" SortMemberPath="Type" x:DataType="d:PhotoChipRow"/>
+                      <DataGridTextColumn Header="What it is" Binding="{Binding Title}" SortMemberPath="Title" x:DataType="d:PhotoChipRow"/>
+                      <DataGridTextColumn Header="Drawing" Binding="{Binding Drawing}" SortMemberPath="Drawing" x:DataType="d:PhotoChipRow"/>
+                      <DataGridTextColumn Header="Match" Binding="{Binding Match}" SortMemberPath="Match" x:DataType="d:PhotoChipRow"/>
                       <DataGridTextColumn Header="State" Binding="{Binding State}" SortMemberPath="State" x:DataType="d:PhotoChipRow"/>
                       <DataGridTextColumn Header="Print" Binding="{Binding Print}" SortMemberPath="Print" x:DataType="d:PhotoChipRow"/>
                       <DataGridTextColumn Header="Note" Binding="{Binding Comment}" SortMemberPath="Comment" x:DataType="d:PhotoChipRow"/>
@@ -672,7 +695,12 @@
                   </DataGrid>
                   <StackPanel Grid.Row="1" Spacing="4" Margin="0,6,0,0">
                     <TextBlock x:Name="PhotoChipText" TextWrapping="Wrap" FontWeight="Bold"/>
+                    <TextBlock x:Name="PhotoChipMatch" TextWrapping="Wrap"/>
+                    <TextBlock x:Name="PhotoChipWarning" IsVisible="False" TextWrapping="Wrap" FontWeight="Bold" Foreground="{DynamicResource UiFaultTextBrush}"/>
                     <DockPanel>
+                      <TextBlock DockPanel.Dock="Left" Text="Code" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                      <TextBox x:Name="PhotoChipCode" DockPanel.Dock="Left" MinWidth="70" Margin="0,0,10,0"
+                               ToolTip.Tip="The position code ND gave the chip: filled with the drawing's code when the drawing has a chip at these cells, else the grid's; Accept stores it"/>
                       <TextBlock DockPanel.Dock="Left" Text="Type" VerticalAlignment="Center" Margin="0,0,6,0"/>
                       <TextBox x:Name="PhotoChipType" DockPanel.Dock="Left" MinWidth="90" Margin="0,0,10,0"
                                ToolTip.Tip="The type printed on the chip, as you confirm it (74161); filled from the print; Accept stores it"/>
@@ -687,6 +715,7 @@
                     </WrapPanel>
                   </StackPanel>
                 </Grid>
+              </Grid>
               </Grid>
             </Border>
             </Grid>
