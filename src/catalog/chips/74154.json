@@ -52,6 +52,7 @@
     {
       "pin": 18,
       "name": "G1",
+      "inverted": true,
       "role": "enable",
       "active": "low",
       "controls": [
@@ -78,6 +79,7 @@
     {
       "pin": 19,
       "name": "G2",
+      "inverted": true,
       "role": "enable",
       "active": "low",
       "controls": [
@@ -104,6 +106,7 @@
     {
       "pin": 1,
       "name": "0",
+      "inverted": true,
       "role": "output",
       "outputType": "totem-pole",
       "text": "output 0, active low: low when D,C,B,A address 0 and both strobes are low (page 7-171)"
@@ -111,6 +114,7 @@
     {
       "pin": 2,
       "name": "1",
+      "inverted": true,
       "role": "output",
       "outputType": "totem-pole",
       "text": "output 1, active low: low when D,C,B,A address 1 and both strobes are low (page 7-171)"
@@ -118,6 +122,7 @@
     {
       "pin": 3,
       "name": "2",
+      "inverted": true,
       "role": "output",
       "outputType": "totem-pole",
       "text": "output 2, active low: low when D,C,B,A address 2 and both strobes are low (page 7-171)"
@@ -125,6 +130,7 @@
     {
       "pin": 4,
       "name": "3",
+      "inverted": true,
       "role": "output",
       "outputType": "totem-pole",
       "text": "output 3, active low: low when D,C,B,A address 3 and both strobes are low (page 7-171)"
@@ -132,6 +138,7 @@
     {
       "pin": 5,
       "name": "4",
+      "inverted": true,
       "role": "output",
       "outputType": "totem-pole",
       "text": "output 4, active low: low when D,C,B,A address 4 and both strobes are low (page 7-171)"
@@ -139,6 +146,7 @@
     {
       "pin": 6,
       "name": "5",
+      "inverted": true,
       "role": "output",
       "outputType": "totem-pole",
       "text": "output 5, active low: low when D,C,B,A address 5 and both strobes are low (page 7-171)"
@@ -146,6 +154,7 @@
     {
       "pin": 7,
       "name": "6",
+      "inverted": true,
       "role": "output",
       "outputType": "totem-pole",
       "text": "output 6, active low: low when D,C,B,A address 6 and both strobes are low (page 7-171)"
@@ -153,6 +162,7 @@
     {
       "pin": 8,
       "name": "7",
+      "inverted": true,
       "role": "output",
       "outputType": "totem-pole",
       "text": "output 7, active low: low when D,C,B,A address 7 and both strobes are low (page 7-171)"
@@ -160,6 +170,7 @@
     {
       "pin": 9,
       "name": "8",
+      "inverted": true,
       "role": "output",
       "outputType": "totem-pole",
       "text": "output 8, active low: low when D,C,B,A address 8 and both strobes are low (page 7-171)"
@@ -167,6 +178,7 @@
     {
       "pin": 10,
       "name": "9",
+      "inverted": true,
       "role": "output",
       "outputType": "totem-pole",
       "text": "output 9, active low: low when D,C,B,A address 9 and both strobes are low (page 7-171)"
@@ -174,6 +186,7 @@
     {
       "pin": 11,
       "name": "10",
+      "inverted": true,
       "role": "output",
       "outputType": "totem-pole",
       "text": "output 10, active low: low when D,C,B,A address 10 and both strobes are low (page 7-171)"
@@ -181,6 +194,7 @@
     {
       "pin": 13,
       "name": "11",
+      "inverted": true,
       "role": "output",
       "outputType": "totem-pole",
       "text": "output 11, active low: low when D,C,B,A address 11 and both strobes are low (page 7-171)"
@@ -188,6 +202,7 @@
     {
       "pin": 14,
       "name": "12",
+      "inverted": true,
       "role": "output",
       "outputType": "totem-pole",
       "text": "output 12, active low: low when D,C,B,A address 12 and both strobes are low (page 7-171)"
@@ -195,6 +210,7 @@
     {
       "pin": 15,
       "name": "13",
+      "inverted": true,
       "role": "output",
       "outputType": "totem-pole",
       "text": "output 13, active low: low when D,C,B,A address 13 and both strobes are low (page 7-171)"
@@ -202,6 +218,7 @@
     {
       "pin": 16,
       "name": "14",
+      "inverted": true,
       "role": "output",
       "outputType": "totem-pole",
       "text": "output 14, active low: low when D,C,B,A address 14 and both strobes are low (page 7-171)"
@@ -209,6 +226,7 @@
     {
       "pin": 17,
       "name": "15",
+      "inverted": true,
       "role": "output",
       "outputType": "totem-pole",
       "text": "output 15, active low: low when D,C,B,A address 15 and both strobes are low (page 7-171)"
@@ -217,82 +235,82 @@
   "functions": [
     {
       "output": "1",
-      "formula": "0 = NOT(G1' AND G2' AND D' AND C' AND B' AND A')",
+      "formula": "/0 = NOT(/G1' AND /G2' AND D' AND C' AND B' AND A')",
       "text": "Low only when G1 and G2 are both low and D,C,B,A = 0."
     },
     {
       "output": "2",
-      "formula": "1 = NOT(G1' AND G2' AND D' AND C' AND B' AND A)",
+      "formula": "/1 = NOT(/G1' AND /G2' AND D' AND C' AND B' AND A)",
       "text": "Low only when G1 and G2 are both low and D,C,B,A = 1."
     },
     {
       "output": "3",
-      "formula": "2 = NOT(G1' AND G2' AND D' AND C' AND B AND A')",
+      "formula": "/2 = NOT(/G1' AND /G2' AND D' AND C' AND B AND A')",
       "text": "Low only when G1 and G2 are both low and D,C,B,A = 2."
     },
     {
       "output": "4",
-      "formula": "3 = NOT(G1' AND G2' AND D' AND C' AND B AND A)",
+      "formula": "/3 = NOT(/G1' AND /G2' AND D' AND C' AND B AND A)",
       "text": "Low only when G1 and G2 are both low and D,C,B,A = 3."
     },
     {
       "output": "5",
-      "formula": "4 = NOT(G1' AND G2' AND D' AND C AND B' AND A')",
+      "formula": "/4 = NOT(/G1' AND /G2' AND D' AND C AND B' AND A')",
       "text": "Low only when G1 and G2 are both low and D,C,B,A = 4."
     },
     {
       "output": "6",
-      "formula": "5 = NOT(G1' AND G2' AND D' AND C AND B' AND A)",
+      "formula": "/5 = NOT(/G1' AND /G2' AND D' AND C AND B' AND A)",
       "text": "Low only when G1 and G2 are both low and D,C,B,A = 5."
     },
     {
       "output": "7",
-      "formula": "6 = NOT(G1' AND G2' AND D' AND C AND B AND A')",
+      "formula": "/6 = NOT(/G1' AND /G2' AND D' AND C AND B AND A')",
       "text": "Low only when G1 and G2 are both low and D,C,B,A = 6."
     },
     {
       "output": "8",
-      "formula": "7 = NOT(G1' AND G2' AND D' AND C AND B AND A)",
+      "formula": "/7 = NOT(/G1' AND /G2' AND D' AND C AND B AND A)",
       "text": "Low only when G1 and G2 are both low and D,C,B,A = 7."
     },
     {
       "output": "9",
-      "formula": "8 = NOT(G1' AND G2' AND D AND C' AND B' AND A')",
+      "formula": "/8 = NOT(/G1' AND /G2' AND D AND C' AND B' AND A')",
       "text": "Low only when G1 and G2 are both low and D,C,B,A = 8."
     },
     {
       "output": "10",
-      "formula": "9 = NOT(G1' AND G2' AND D AND C' AND B' AND A)",
+      "formula": "/9 = NOT(/G1' AND /G2' AND D AND C' AND B' AND A)",
       "text": "Low only when G1 and G2 are both low and D,C,B,A = 9."
     },
     {
       "output": "11",
-      "formula": "10 = NOT(G1' AND G2' AND D AND C' AND B AND A')",
+      "formula": "/10 = NOT(/G1' AND /G2' AND D AND C' AND B AND A')",
       "text": "Low only when G1 and G2 are both low and D,C,B,A = 10."
     },
     {
       "output": "13",
-      "formula": "11 = NOT(G1' AND G2' AND D AND C' AND B AND A)",
+      "formula": "/11 = NOT(/G1' AND /G2' AND D AND C' AND B AND A)",
       "text": "Low only when G1 and G2 are both low and D,C,B,A = 11."
     },
     {
       "output": "14",
-      "formula": "12 = NOT(G1' AND G2' AND D AND C AND B' AND A')",
+      "formula": "/12 = NOT(/G1' AND /G2' AND D AND C AND B' AND A')",
       "text": "Low only when G1 and G2 are both low and D,C,B,A = 12."
     },
     {
       "output": "15",
-      "formula": "13 = NOT(G1' AND G2' AND D AND C AND B' AND A)",
+      "formula": "/13 = NOT(/G1' AND /G2' AND D AND C AND B' AND A)",
       "text": "Low only when G1 and G2 are both low and D,C,B,A = 13."
     },
     {
       "output": "16",
-      "formula": "14 = NOT(G1' AND G2' AND D AND C AND B AND A')",
+      "formula": "/14 = NOT(/G1' AND /G2' AND D AND C AND B AND A')",
       "text": "Low only when G1 and G2 are both low and D,C,B,A = 14."
     },
     {
       "output": "17",
-      "formula": "15 = NOT(G1' AND G2' AND D AND C AND B AND A)",
+      "formula": "/15 = NOT(/G1' AND /G2' AND D AND C AND B AND A)",
       "text": "Low only when G1 and G2 are both low and D,C,B,A = 15."
     }
   ],
@@ -350,17 +368,17 @@
     "source": "book pages 7-171 to 7-173 (PDF pages 170-172) - TI The TTL Data Book for Design Engineers",
     "outputs": [
       {
-        "pin": "0",
-        "formula": "0 = NOT(G1' AND G2' AND D' AND C' AND B' AND A')",
+        "pin": "/0",
+        "formula": "/0 = NOT(/G1' AND /G2' AND D' AND C' AND B' AND A')",
         "type": "totem-pole",
         "outputEnable": {
           "pins": [
             {
-              "pin": "G1",
+              "pin": "/G1",
               "active": "low"
             },
             {
-              "pin": "G2",
+              "pin": "/G2",
               "active": "low"
             }
           ],
@@ -369,17 +387,17 @@
         "source": "book pages 7-171 to 7-173 (PDF pages 170-172) - TI The TTL Data Book for Design Engineers"
       },
       {
-        "pin": "1",
-        "formula": "1 = NOT(G1' AND G2' AND D' AND C' AND B' AND A)",
+        "pin": "/1",
+        "formula": "/1 = NOT(/G1' AND /G2' AND D' AND C' AND B' AND A)",
         "type": "totem-pole",
         "outputEnable": {
           "pins": [
             {
-              "pin": "G1",
+              "pin": "/G1",
               "active": "low"
             },
             {
-              "pin": "G2",
+              "pin": "/G2",
               "active": "low"
             }
           ],
@@ -388,17 +406,17 @@
         "source": "book pages 7-171 to 7-173 (PDF pages 170-172) - TI The TTL Data Book for Design Engineers"
       },
       {
-        "pin": "2",
-        "formula": "2 = NOT(G1' AND G2' AND D' AND C' AND B AND A')",
+        "pin": "/2",
+        "formula": "/2 = NOT(/G1' AND /G2' AND D' AND C' AND B AND A')",
         "type": "totem-pole",
         "outputEnable": {
           "pins": [
             {
-              "pin": "G1",
+              "pin": "/G1",
               "active": "low"
             },
             {
-              "pin": "G2",
+              "pin": "/G2",
               "active": "low"
             }
           ],
@@ -407,17 +425,17 @@
         "source": "book pages 7-171 to 7-173 (PDF pages 170-172) - TI The TTL Data Book for Design Engineers"
       },
       {
-        "pin": "3",
-        "formula": "3 = NOT(G1' AND G2' AND D' AND C' AND B AND A)",
+        "pin": "/3",
+        "formula": "/3 = NOT(/G1' AND /G2' AND D' AND C' AND B AND A)",
         "type": "totem-pole",
         "outputEnable": {
           "pins": [
             {
-              "pin": "G1",
+              "pin": "/G1",
               "active": "low"
             },
             {
-              "pin": "G2",
+              "pin": "/G2",
               "active": "low"
             }
           ],
@@ -426,17 +444,17 @@
         "source": "book pages 7-171 to 7-173 (PDF pages 170-172) - TI The TTL Data Book for Design Engineers"
       },
       {
-        "pin": "4",
-        "formula": "4 = NOT(G1' AND G2' AND D' AND C AND B' AND A')",
+        "pin": "/4",
+        "formula": "/4 = NOT(/G1' AND /G2' AND D' AND C AND B' AND A')",
         "type": "totem-pole",
         "outputEnable": {
           "pins": [
             {
-              "pin": "G1",
+              "pin": "/G1",
               "active": "low"
             },
             {
-              "pin": "G2",
+              "pin": "/G2",
               "active": "low"
             }
           ],
@@ -445,17 +463,17 @@
         "source": "book pages 7-171 to 7-173 (PDF pages 170-172) - TI The TTL Data Book for Design Engineers"
       },
       {
-        "pin": "5",
-        "formula": "5 = NOT(G1' AND G2' AND D' AND C AND B' AND A)",
+        "pin": "/5",
+        "formula": "/5 = NOT(/G1' AND /G2' AND D' AND C AND B' AND A)",
         "type": "totem-pole",
         "outputEnable": {
           "pins": [
             {
-              "pin": "G1",
+              "pin": "/G1",
               "active": "low"
             },
             {
-              "pin": "G2",
+              "pin": "/G2",
               "active": "low"
             }
           ],
@@ -464,17 +482,17 @@
         "source": "book pages 7-171 to 7-173 (PDF pages 170-172) - TI The TTL Data Book for Design Engineers"
       },
       {
-        "pin": "6",
-        "formula": "6 = NOT(G1' AND G2' AND D' AND C AND B AND A')",
+        "pin": "/6",
+        "formula": "/6 = NOT(/G1' AND /G2' AND D' AND C AND B AND A')",
         "type": "totem-pole",
         "outputEnable": {
           "pins": [
             {
-              "pin": "G1",
+              "pin": "/G1",
               "active": "low"
             },
             {
-              "pin": "G2",
+              "pin": "/G2",
               "active": "low"
             }
           ],
@@ -483,17 +501,17 @@
         "source": "book pages 7-171 to 7-173 (PDF pages 170-172) - TI The TTL Data Book for Design Engineers"
       },
       {
-        "pin": "7",
-        "formula": "7 = NOT(G1' AND G2' AND D' AND C AND B AND A)",
+        "pin": "/7",
+        "formula": "/7 = NOT(/G1' AND /G2' AND D' AND C AND B AND A)",
         "type": "totem-pole",
         "outputEnable": {
           "pins": [
             {
-              "pin": "G1",
+              "pin": "/G1",
               "active": "low"
             },
             {
-              "pin": "G2",
+              "pin": "/G2",
               "active": "low"
             }
           ],
@@ -502,17 +520,17 @@
         "source": "book pages 7-171 to 7-173 (PDF pages 170-172) - TI The TTL Data Book for Design Engineers"
       },
       {
-        "pin": "8",
-        "formula": "8 = NOT(G1' AND G2' AND D AND C' AND B' AND A')",
+        "pin": "/8",
+        "formula": "/8 = NOT(/G1' AND /G2' AND D AND C' AND B' AND A')",
         "type": "totem-pole",
         "outputEnable": {
           "pins": [
             {
-              "pin": "G1",
+              "pin": "/G1",
               "active": "low"
             },
             {
-              "pin": "G2",
+              "pin": "/G2",
               "active": "low"
             }
           ],
@@ -521,17 +539,17 @@
         "source": "book pages 7-171 to 7-173 (PDF pages 170-172) - TI The TTL Data Book for Design Engineers"
       },
       {
-        "pin": "9",
-        "formula": "9 = NOT(G1' AND G2' AND D AND C' AND B' AND A)",
+        "pin": "/9",
+        "formula": "/9 = NOT(/G1' AND /G2' AND D AND C' AND B' AND A)",
         "type": "totem-pole",
         "outputEnable": {
           "pins": [
             {
-              "pin": "G1",
+              "pin": "/G1",
               "active": "low"
             },
             {
-              "pin": "G2",
+              "pin": "/G2",
               "active": "low"
             }
           ],
@@ -540,17 +558,17 @@
         "source": "book pages 7-171 to 7-173 (PDF pages 170-172) - TI The TTL Data Book for Design Engineers"
       },
       {
-        "pin": "10",
-        "formula": "10 = NOT(G1' AND G2' AND D AND C' AND B AND A')",
+        "pin": "/10",
+        "formula": "/10 = NOT(/G1' AND /G2' AND D AND C' AND B AND A')",
         "type": "totem-pole",
         "outputEnable": {
           "pins": [
             {
-              "pin": "G1",
+              "pin": "/G1",
               "active": "low"
             },
             {
-              "pin": "G2",
+              "pin": "/G2",
               "active": "low"
             }
           ],
@@ -559,17 +577,17 @@
         "source": "book pages 7-171 to 7-173 (PDF pages 170-172) - TI The TTL Data Book for Design Engineers"
       },
       {
-        "pin": "11",
-        "formula": "11 = NOT(G1' AND G2' AND D AND C' AND B AND A)",
+        "pin": "/11",
+        "formula": "/11 = NOT(/G1' AND /G2' AND D AND C' AND B AND A)",
         "type": "totem-pole",
         "outputEnable": {
           "pins": [
             {
-              "pin": "G1",
+              "pin": "/G1",
               "active": "low"
             },
             {
-              "pin": "G2",
+              "pin": "/G2",
               "active": "low"
             }
           ],
@@ -578,17 +596,17 @@
         "source": "book pages 7-171 to 7-173 (PDF pages 170-172) - TI The TTL Data Book for Design Engineers"
       },
       {
-        "pin": "12",
-        "formula": "12 = NOT(G1' AND G2' AND D AND C AND B' AND A')",
+        "pin": "/12",
+        "formula": "/12 = NOT(/G1' AND /G2' AND D AND C AND B' AND A')",
         "type": "totem-pole",
         "outputEnable": {
           "pins": [
             {
-              "pin": "G1",
+              "pin": "/G1",
               "active": "low"
             },
             {
-              "pin": "G2",
+              "pin": "/G2",
               "active": "low"
             }
           ],
@@ -597,17 +615,17 @@
         "source": "book pages 7-171 to 7-173 (PDF pages 170-172) - TI The TTL Data Book for Design Engineers"
       },
       {
-        "pin": "13",
-        "formula": "13 = NOT(G1' AND G2' AND D AND C AND B' AND A)",
+        "pin": "/13",
+        "formula": "/13 = NOT(/G1' AND /G2' AND D AND C AND B' AND A)",
         "type": "totem-pole",
         "outputEnable": {
           "pins": [
             {
-              "pin": "G1",
+              "pin": "/G1",
               "active": "low"
             },
             {
-              "pin": "G2",
+              "pin": "/G2",
               "active": "low"
             }
           ],
@@ -616,17 +634,17 @@
         "source": "book pages 7-171 to 7-173 (PDF pages 170-172) - TI The TTL Data Book for Design Engineers"
       },
       {
-        "pin": "14",
-        "formula": "14 = NOT(G1' AND G2' AND D AND C AND B AND A')",
+        "pin": "/14",
+        "formula": "/14 = NOT(/G1' AND /G2' AND D AND C AND B AND A')",
         "type": "totem-pole",
         "outputEnable": {
           "pins": [
             {
-              "pin": "G1",
+              "pin": "/G1",
               "active": "low"
             },
             {
-              "pin": "G2",
+              "pin": "/G2",
               "active": "low"
             }
           ],
@@ -635,17 +653,17 @@
         "source": "book pages 7-171 to 7-173 (PDF pages 170-172) - TI The TTL Data Book for Design Engineers"
       },
       {
-        "pin": "15",
-        "formula": "15 = NOT(G1' AND G2' AND D AND C AND B AND A)",
+        "pin": "/15",
+        "formula": "/15 = NOT(/G1' AND /G2' AND D AND C AND B AND A)",
         "type": "totem-pole",
         "outputEnable": {
           "pins": [
             {
-              "pin": "G1",
+              "pin": "/G1",
               "active": "low"
             },
             {
-              "pin": "G2",
+              "pin": "/G2",
               "active": "low"
             }
           ],

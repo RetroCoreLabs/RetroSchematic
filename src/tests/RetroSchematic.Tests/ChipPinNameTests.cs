@@ -89,6 +89,55 @@ namespace RetroSchematic.Tests
         }
 
         /// <summary>
+        /// The <c>output</c> of every entry in a chip file's <c>functions</c> is pin numbers (one, a list, or a range
+        /// such as 11-13) of pins whose role is output or analog, or the word none.
+        /// </summary>
+        /// <remarks>
+        /// A pin rename once turned the pin numbers 6 and 7 of the 74148 into "/6" and "/7", because that chip has
+        /// pins NAMED 0 to 7 (found 2026-12-07); nothing else checked this field.
+        /// </remarks>
+        [Test]
+        public void EveryFunctionOutput_IsPinNumbersOfOutputPins()
+        {
+            string[] files = Directory.GetFiles(Chips, "*.json");
+            Array.Sort(files, StringComparer.Ordinal);
+            List<string> wrong = new();
+            for (int f = 0; f < files.Length; f++)
+            {
+                using JsonDocument doc = JsonDocument.Parse(File.ReadAllText(files[f]));
+                JsonElement root = doc.RootElement;
+                Dictionary<int, string> roles = new();
+                JsonElement ps = root.GetProperty("pins");
+                for (int i = 0; i < ps.GetArrayLength(); i++)
+                    roles[ps[i].GetProperty("pin").GetInt32()] = ps[i].GetProperty("role").GetString()!;
+                if (!root.TryGetProperty("functions", out JsonElement fs))
+                    continue;
+                for (int i = 0; i < fs.GetArrayLength(); i++)
+                {
+                    if (!fs[i].TryGetProperty("output", out JsonElement o) || o.GetString() == "none")
+                        continue;
+                    string text = o.GetString()!;
+                    string[] parts = text.Split(',');
+                    for (int k = 0; k < parts.Length; k++)
+                    {
+                        string[] ends = parts[k].Trim().Split('-');
+                        if (!int.TryParse(ends[0], out int from) || !int.TryParse(ends[ends.Length - 1], out int to))
+                        {
+                            wrong.Add(Path.GetFileName(files[f]) + ": output '" + text + "' is not pin numbers");
+                            continue;
+                        }
+                        for (int p = from; p <= to; p++)
+                        {
+                            if (!roles.TryGetValue(p, out string? role) || (role != "output" && role != "analog"))
+                                wrong.Add(Path.GetFileName(files[f]) + ": output '" + text + "' names pin " + p + ", which is " + (role ?? "not a pin"));
+                        }
+                    }
+                }
+            }
+            Assert.That(wrong, Is.Empty, string.Join("\n", wrong));
+        }
+
+        /// <summary>
         /// Every formula of every chip file gives the truth table recorded before the rename.
         /// </summary>
         [Test]

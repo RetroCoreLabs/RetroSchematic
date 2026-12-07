@@ -548,6 +548,7 @@ counts as a bar, for inputs AND outputs. Fixed so far, each page read as an imag
 | 74153, 74LS153 | 1G, 2G (timing `*G` became `/*G`) | same book, page 7-165 |
 | 74150, 74151 | STROBE (pins 9, 7) | same book, page 7-157 |
 | 74148 | 0-7, EI, A0-A2, GS, EO (every pin but the supplies) | same book, page 7-151 |
+| 74154 | G1, G2, outputs 0-15 | same book, page 7-171 |
 
 `pin-rename-truth.json` holds 17 new hashes (the names are part of the hash; the five 74148
 outputs are under new keys `/A2`, `/A1`, `/A0`, `/GS`, `/EO`). The truth tables are unchanged:
@@ -556,7 +557,12 @@ counts moved because "/STROBE" is one letter longer than "STROBE", which widens 
 a 6-letter name brought the old counts back (measured), so the new counts are written in with
 that reason.
 
-Still open: 37 more files with a pin marked `active: low` and no bar, plus pins with a bubble that
+A slip in the first commit of this pass: the rename also turned the 74148 `functions` outputs "6"
+and "7" (pin NUMBERS) into "/6" and "/7", because that chip has pins NAMED 0 to 7. Put right, and
+`ChipPinNameTests.EveryFunctionOutput_IsPinNumbersOfOutputPins` now checks that every function
+output is pin numbers of output (or analog) pins; it failed on the slip and passes now.
+
+Still open: 36 more files with a pin marked `active: low` and no bar, plus pins with a bubble that
 are not marked active at all (as the 74148 outputs were, and the 74154 and 74138 outputs are).
 Only each datasheet picture can settle them; docs/PLAN.md lists the work.
 
