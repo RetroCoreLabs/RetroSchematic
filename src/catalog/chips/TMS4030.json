@@ -92,6 +92,7 @@
     {
       "pin": 12,
       "name": "R/W",
+      "barOver": "W",
       "role": "input",
       "active": "low",
       "text": "read/write: high = read, low = write"

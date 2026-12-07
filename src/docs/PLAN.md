@@ -9,8 +9,7 @@ Outstanding work only. Finished items are deleted.
 1. **Bubbles and bars in the chip files.** A datasheet bubble counts as a bar, inputs and outputs
    (owner, 2026-12-07). Every file with a pin marked `active: low` is settled (BUGS.md B22
    fourth and fifth pass). Left: pins with a bubble that are not marked active at all (B22 lists
-   the ones seen: 74154 and 74138 outputs, 7489 and 8599 sense outputs, and more); the two
-   half-barred names (74165 SHIFT/LOAD, TMS4030 R/W), which the owner decides how to write; then
+   the ones seen: 74154 and 74138 outputs, 7489 and 8599 sense outputs, and more); then
    a catalogue check that fails on an active-low pin with no bar, naming the datasheet exceptions
    (7496 CLEAR, 8831, 8833, 8835, TMS6010 ROD and SFD).
 2. **Signal check** (SheetCheck.Signals, not committed yet): push-pull outputs tied together, an

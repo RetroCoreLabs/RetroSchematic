@@ -36,6 +36,14 @@ namespace RetroSchematic.Model
         public bool Inverted { get; set; }
 
         /// <summary>
+        /// The end of the name the datasheet draws a bar over when the bar covers only part of
+        /// it (<c>barOver</c> in the chip file): "LOAD" for the 74165's SHIFT/LOAD, where low
+        /// loads and high shifts. Empty when the bar covers the whole name or there is none. The
+        /// name in formulas stays the plain name; only what is shown changes.
+        /// </summary>
+        public string BarOver { get; set; } = "";
+
+        /// <summary>
         /// The name as formulas and the other fields of a chip file write it: <c>/NAME</c> for an
         /// inverted pin, else the name (FORMAT.md, Pins).
         /// </summary>
@@ -662,6 +670,7 @@ namespace RetroSchematic.Model
                     Number = p.GetProperty("pin").GetInt32(),
                     Name = p.TryGetProperty("name", out JsonElement n) ? n.GetString() ?? "" : "",
                     Inverted = p.TryGetProperty("inverted", out JsonElement inv) && inv.ValueKind == JsonValueKind.True,
+                    BarOver = p.TryGetProperty("barOver", out JsonElement bo) && bo.ValueKind == JsonValueKind.String ? bo.GetString() ?? "" : "",
                     Role = p.TryGetProperty("role", out JsonElement r) ? r.GetString() ?? "" : "",
                     OutputType = p.TryGetProperty("outputType", out JsonElement ot) ? ot.GetString() ?? "" : "",
                     Text = p.TryGetProperty("text", out JsonElement tx) && tx.ValueKind == JsonValueKind.String ? tx.GetString() ?? "" : "",

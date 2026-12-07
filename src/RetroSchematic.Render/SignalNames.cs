@@ -120,7 +120,8 @@ namespace RetroSchematic.Render
         /// <summary>
         /// The text and subscript to draw for a chip pin's name: a pin the datasheet draws with
         /// a bar (<see cref="ChipPin.Inverted"/>) shows as /NAME, ~NAME or NAME with a small 0;
-        /// any other pin name is plain in every style.
+        /// a bar over the end only (<see cref="ChipPin.BarOver"/>) marks that end the same way
+        /// (SHIFT//LOAD, SHIFT/~LOAD); any other pin name is plain in every style.
         /// </summary>
         /// <param name="pin">
         /// The pin.
@@ -135,7 +136,16 @@ namespace RetroSchematic.Render
         /// The text to draw.
         /// </returns>
         public static string Pin(ChipPin pin, SignalNameStyle style, out string subscript)
-            => Format(pin.Name, pin.Inverted ? ActiveLevel.Low : ActiveLevel.None, style, out subscript);
+        {
+            string bar = pin.BarOver;
+            if (pin.Inverted || bar.Length == 0 || bar.Length >= pin.Name.Length || !pin.Name.EndsWith(bar, StringComparison.Ordinal))
+                return Format(pin.Name, pin.Inverted ? ActiveLevel.Low : ActiveLevel.None, style, out subscript);
+            // a bar over the end of the name only (74165 SHIFT/LOAD, TMS4030 R/W): the mark goes
+            // in front of the barred part, SHIFT//LOAD or SHIFT/~LOAD; the small 0 goes after the
+            // name, which is after the barred part too
+            string front = pin.Name.Substring(0, pin.Name.Length - bar.Length);
+            return front + Format(bar, ActiveLevel.Low, style, out subscript);
+        }
 
         /// <summary>
         /// A chip pin's name on one line (a list, a tooltip, the Details panel): subscript style

@@ -597,9 +597,11 @@ Interface book pages 3-37 and 3-42); TMS6010 ROD and SFD (TI memory book page 15
 and TBRL are barred and already were in the file). A catalogue check that fails on every
 active-low pin without a bar would have to name these as datasheet exceptions.
 
-OPEN, the owner to decide: 74165 SHIFT/LOAD (pin 1, page 7-212) and TMS4030 R/W (pin 12, page
-41) have a bar over only half the name (LOAD, W). `inverted` bars a whole name, so the file
-format has no way to write them yet.
+74165 SHIFT/LOAD (pin 1, page 7-212: low loads, high shifts) and TMS4030 R/W (pin 12, TI sheet
+page 42: high reads, low writes) have a bar over only the end of the name. The owner chose
+(2026-12-07) to bar only that end: the new pin field `barOver` (catalog/chips/FORMAT.md) holds
+it, formulas keep the plain name, and the viewer shows SHIFT//LOAD, SHIFT/~LOAD or SHIFT/LOAD
+with a small 0. `ChipPinNameTests` checks both.
 
 The rename wrote `/NAME` wherever a pin is referenced (formulas, next-state formulas, async
 conditions, timing from/to, timing limits, output enables); `pin-rename-truth.json` holds 38

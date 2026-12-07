@@ -28,6 +28,7 @@
     {
       "pin": 1,
       "name": "SHIFT/LOAD",
+      "barOver": "LOAD",
       "role": "input",
       "async": true,
       "active": "low",

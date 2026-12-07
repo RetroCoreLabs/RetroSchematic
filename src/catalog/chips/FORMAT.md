@@ -80,7 +80,11 @@ name itself never holds a ' or a /. Everywhere else in the file - formulas, `beh
 fields, `timing` `from`/`to` - that pin is written `/NAME` (`/1Q = NOT FF1`), so the 7474's
 1Q and Q-bar stay two different names. A ' after a name in a formula still means NOT. The
 viewer shows an inverted pin in the chosen name style: `/1Q` (the default), `~1Q`, or `1Q` with
-a small 0. The change from the old `1Q'` names was made by script on 2026-11-23
+a small 0. **A bar over only the end of a name** (74165 SHIFT/LOAD with the bar over LOAD:
+low loads, high shifts; TMS4030 R/W with the bar over W: low writes) is stored as the plain name
+plus `"barOver": "LOAD"`, the barred end. Formulas and every other field keep the plain name
+(`SHIFT/LOAD`); the viewer marks only the barred end: `SHIFT//LOAD`, `SHIFT/~LOAD`, or
+`SHIFT/LOAD` with a small 0. A pin has `inverted` or `barOver`, never both. The change from the old `1Q'` names was made by script on 2026-11-23
 (`docs/pin-rename-2026-11-23.md` lists every change); `ChipPinNameTests` checks that every
 formula still gives the truth table it gave before.
 

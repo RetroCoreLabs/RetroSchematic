@@ -89,6 +89,59 @@ namespace RetroSchematic.Tests
         }
 
         /// <summary>
+        /// A bar over only the end of a name (74165 SHIFT/LOAD: low loads, high shifts, TI 1976
+        /// TTL Data Book page 7-212; TMS4030 R/W: low writes, TI sheet page 42) marks that end in
+        /// the chosen style, and the name in formulas stays the plain name.
+        /// </summary>
+        [TestCase("74165", 1, Render.SignalNameStyle.Slash, "SHIFT//LOAD")]
+        [TestCase("74165", 1, Render.SignalNameStyle.Tilde, "SHIFT/~LOAD")]
+        [TestCase("74165", 1, Render.SignalNameStyle.Subscript, "SHIFT/LOAD_0")]
+        [TestCase("TMS4030", 12, Render.SignalNameStyle.Slash, "R//W")]
+        [TestCase("TMS4030", 12, Render.SignalNameStyle.Tilde, "R/~W")]
+        public void HalfBarredPin_MarksOnlyTheBarredEnd(string id, int number, Render.SignalNameStyle style, string line)
+        {
+            ChipInfo chip = ChipCatalog.Parse(File.ReadAllText(Path.Combine(Chips, id + ".json")))!;
+            ChipPin? pin = null;
+            for (int i = 0; i < chip.Pins.Count; i++)
+            {
+                if (chip.Pins[i].Number == number)
+                    pin = chip.Pins[i];
+            }
+            Assert.That(pin, Is.Not.Null);
+            Assert.That(Render.SignalNames.PinLine(pin!, style), Is.EqualTo(line));
+            Assert.That(pin!.Key, Is.EqualTo(pin.Name), "formulas keep the plain name");
+        }
+
+        /// <summary>
+        /// Every <c>barOver</c> in the catalogue is a real end of its pin's name, shorter than
+        /// the name, on a pin without <c>inverted</c> (a whole bar and a part bar cannot both be).
+        /// </summary>
+        [Test]
+        public void EveryBarOver_IsTheEndOfItsPinName()
+        {
+            string[] files = Directory.GetFiles(Chips, "*.json");
+            int seen = 0;
+            for (int f = 0; f < files.Length; f++)
+            {
+                using JsonDocument doc = JsonDocument.Parse(File.ReadAllText(files[f]));
+                if (!doc.RootElement.TryGetProperty("pins", out JsonElement ps))
+                    continue;
+                for (int i = 0; i < ps.GetArrayLength(); i++)
+                {
+                    if (!ps[i].TryGetProperty("barOver", out JsonElement bo))
+                        continue;
+                    seen++;
+                    string where = Path.GetFileName(files[f]) + " pin " + ps[i].GetProperty("pin").GetInt32();
+                    string name = ps[i].GetProperty("name").GetString()!;
+                    string bar = bo.GetString() ?? "";
+                    Assert.That(bar.Length > 0 && bar.Length < name.Length && name.EndsWith(bar, StringComparison.Ordinal), Is.True, where + ": barOver is the end of the name");
+                    Assert.That(ps[i].TryGetProperty("inverted", out _), Is.False, where + ": not both inverted and barOver");
+                }
+            }
+            Assert.That(seen, Is.EqualTo(2), "74165 SHIFT/LOAD and TMS4030 R/W");
+        }
+
+        /// <summary>
         /// The <c>output</c> of every entry in a chip file's <c>functions</c> is pin numbers (one, a list, or a range
         /// such as 11-13) of pins whose role is output or analog, or the word none.
         /// </summary>

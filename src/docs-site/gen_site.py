@@ -122,6 +122,10 @@ def table(head, rows):
 
 
 def pin_name(p):
+    # a bar over only the end of the name (barOver, catalog/chips/FORMAT.md): SHIFT//LOAD
+    bar = p.get("barOver") or ""
+    if bar and not p.get("inverted") and p["name"].endswith(bar) and len(bar) < len(p["name"]):
+        return p["name"][:-len(bar)] + "/" + bar
     return ("/" if p.get("inverted") else "") + p["name"]
 
 
