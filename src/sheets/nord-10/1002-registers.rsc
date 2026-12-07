@@ -2,8 +2,8 @@
   "format": "nd-netlist",
   "formatVersion": 1,
   "file": {
-    "revision": 17,
-    "modified": "2026-12-07T13:46:05Z"
+    "revision": 18,
+    "modified": "2026-12-07T13:47:14Z"
   },
   "sheet": {
     "id": "2A02",
@@ -470,7 +470,10 @@
           "width": 134,
           "height": 546,
           "code": "8A",
-          "state": "not-checked"
+          "print": "SN7404N G7827 | F 74157PC 7827 INDONESIA",
+          "printBy": "AI reader (Claude), sure",
+          "state": "not-checked",
+          "comment": "two chips in one box: a 7404 and a 74157 side by side"
         },
         {
           "x": 800,
@@ -478,6 +481,8 @@
           "width": 134,
           "height": 285,
           "code": "8C",
+          "print": "DM8599N DM74189N /750",
+          "printBy": "AI reader (Claude), sure",
           "state": "not-checked"
         },
         {
@@ -486,6 +491,8 @@
           "width": 134,
           "height": 278,
           "code": "8D",
+          "print": "DM8599N DM74189N /750",
+          "printBy": "AI reader (Claude), sure",
           "state": "not-checked"
         },
         {
@@ -494,7 +501,10 @@
           "width": 227,
           "height": 898,
           "code": "4C",
-          "state": "not-checked"
+          "print": "SN74150N M7806 | SN74150N M7806",
+          "printBy": "AI reader (Claude), sure",
+          "state": "not-checked",
+          "comment": "two chips in one box: two 74150s"
         },
         {
           "x": 1513,
@@ -502,6 +512,8 @@
           "width": 189,
           "height": 436,
           "code": "15B",
+          "print": "SN74150N M7806",
+          "printBy": "AI reader (Claude), sure",
           "state": "not-checked"
         },
         {
@@ -510,6 +522,8 @@
           "width": 119,
           "height": 278,
           "code": "3A",
+          "print": "SN7475N UK 7827",
+          "printBy": "AI reader (Claude), sure",
           "state": "not-checked"
         },
         {
@@ -518,6 +532,8 @@
           "width": 114,
           "height": 270,
           "code": "1A",
+          "print": "F 74157PC 7818 PHILIPPINES",
+          "printBy": "AI reader (Claude), sure",
           "state": "not-checked"
         },
         {
@@ -526,6 +542,8 @@
           "width": 117,
           "height": 272,
           "code": "19A",
+          "print": "F 74157PC 7827 INDONESIA",
+          "printBy": "AI reader (Claude), sure",
           "state": "not-checked"
         },
         {
@@ -534,6 +552,8 @@
           "width": 129,
           "height": 263,
           "code": "10B",
+          "print": "SN74161N UK 7827",
+          "printBy": "AI reader (Claude), sure",
           "state": "not-checked"
         },
         {
@@ -542,6 +562,8 @@
           "width": 129,
           "height": 283,
           "code": "10C",
+          "print": "DM8599N DM74189N /730",
+          "printBy": "AI reader (Claude), sure",
           "state": "not-checked"
         },
         {
@@ -550,6 +572,8 @@
           "width": 129,
           "height": 280,
           "code": "10D",
+          "print": "DM8599N DM74189N /749",
+          "printBy": "AI reader (Claude), sure",
           "state": "not-checked"
         },
         {
@@ -558,6 +582,8 @@
           "width": 125,
           "height": 263,
           "code": "12B",
+          "print": "SN74161N UK 7827",
+          "printBy": "AI reader (Claude), sure",
           "state": "not-checked"
         },
         {
@@ -566,6 +592,8 @@
           "width": 125,
           "height": 283,
           "code": "12C",
+          "print": "DM8599N DM74189N /730",
+          "printBy": "AI reader (Claude), sure",
           "state": "not-checked"
         },
         {
@@ -574,6 +602,8 @@
           "width": 125,
           "height": 280,
           "code": "12D",
+          "print": "DM8599N DM74189N /749",
+          "printBy": "AI reader (Claude), sure",
           "state": "not-checked"
         },
         {
@@ -582,7 +612,10 @@
           "width": 229,
           "height": 812,
           "code": "2C",
-          "state": "not-checked"
+          "print": "SN74181N 7836 | F 74157PC 7827 INDONESIA",
+          "printBy": "AI reader (Claude), sure",
+          "state": "not-checked",
+          "comment": "two chips in one box: a 74181 and a 74157"
         },
         {
           "x": 1793,
@@ -590,6 +623,8 @@
           "width": 214,
           "height": 474,
           "code": "18C",
+          "print": "SN74181N M7736",
+          "printBy": "AI reader (Claude), sure",
           "state": "not-checked"
         },
         {
@@ -598,6 +633,8 @@
           "width": 206,
           "height": 427,
           "code": "15D",
+          "print": "SN74150N M7806",
+          "printBy": "AI reader (Claude), sure",
           "state": "not-checked"
         },
         {
@@ -606,6 +643,8 @@
           "width": 129,
           "height": 317,
           "code": "3E",
+          "print": "SN74151AN F 7718",
+          "printBy": "AI reader (Claude), sure",
           "state": "not-checked"
         },
         {
@@ -614,6 +653,8 @@
           "width": 125,
           "height": 295,
           "code": "8E",
+          "print": "DM8599N DM74189N /729",
+          "printBy": "AI reader (Claude), sure",
           "state": "not-checked"
         },
         {
@@ -622,6 +663,8 @@
           "width": 121,
           "height": 287,
           "code": "10E",
+          "print": "DM8599N DM74189N /750",
+          "printBy": "AI reader (Claude), sure",
           "state": "not-checked"
         },
         {
@@ -630,6 +673,8 @@
           "width": 121,
           "height": 287,
           "code": "12E",
+          "print": "DM8599N DM74189N /730",
+          "printBy": "AI reader (Claude), sure",
           "state": "not-checked"
         },
         {
@@ -638,6 +683,8 @@
           "width": 100,
           "height": 257,
           "code": "15E",
+          "print": "SN74151AN F 7718",
+          "printBy": "AI reader (Claude), sure",
           "state": "not-checked"
         },
         {
@@ -646,6 +693,8 @@
           "width": 106,
           "height": 257,
           "code": "17E",
+          "print": "SN74151AN F 7718",
+          "printBy": "AI reader (Claude), sure",
           "state": "not-checked"
         }
       ]
