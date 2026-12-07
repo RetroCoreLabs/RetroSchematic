@@ -166,8 +166,22 @@ namespace RetroSchematic.Render
                 bool covered = false;
                 for (int k = 0; k < decided && !covered; k++)
                     covered = Overlap(found[i], keep[k]) * 2 > found[i].Width * found[i].Height;
-                if (!covered)
-                    keep.Add(found[i]);
+                if (covered)
+                    continue;
+                // the print read on an unchecked chip that is found again is kept: the new box gets
+                // the print of an old unchecked one it lies mostly inside, unless that print was
+                // read off a box holding two chips ("A | B"), which belongs to neither half alone
+                for (int k = 0; p.Chips != null && k < p.Chips.Count && found[i].Print == null; k++)
+                {
+                    PhotoChip old = p.Chips[k];
+                    if (old.State == ReviewState.NotChecked && old.Print != null && !old.Print.Contains('|', StringComparison.Ordinal)
+                        && Overlap(found[i], old) * 2 > found[i].Width * found[i].Height)
+                    {
+                        found[i].Print = old.Print;
+                        found[i].PrintBy = old.PrintBy;
+                    }
+                }
+                keep.Add(found[i]);
             }
             p.Chips = keep.Count == 0 ? null : keep;
             Done();

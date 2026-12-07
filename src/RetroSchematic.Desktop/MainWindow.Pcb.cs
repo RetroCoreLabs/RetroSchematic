@@ -821,9 +821,13 @@ namespace RetroSchematic.Desktop
 
         // the chip bodies found on a photo (ChipFinder, on a copy about 1000 pixels wide), in the
         // photo's own pixels; kept per file
-        private List<(int X, int Y, int Width, int Height)> FoundChips(string file, Bitmap bitmap)
+        private List<(int X, int Y, int Width, int Height)> FoundChips(string file, Bitmap bitmap, GridPoint[] corners)
         {
-            if (_foundChips.TryGetValue(file, out List<(int X, int Y, int Width, int Height)>? known))
+            // the board's scale from its corners: the top edge in photo pixels over the board's width
+            double pxPerMm = _pcbTemplate == null ? 0
+                : Math.Sqrt(((corners[1].X - corners[0].X) * (corners[1].X - corners[0].X)) + ((corners[1].Y - corners[0].Y) * (corners[1].Y - corners[0].Y))) / _pcbTemplate.Size.WidthMm;
+            string key = file + "@" + Math.Round(pxPerMm, 2).ToString(System.Globalization.CultureInfo.InvariantCulture);
+            if (_foundChips.TryGetValue(key, out List<(int X, int Y, int Width, int Height)>? known))
                 return known;
             PixelSize full = bitmap.PixelSize;
             double k = (double)Math.Max(full.Width, full.Height) / ChipFinder.WorkSize;
@@ -842,11 +846,11 @@ namespace RetroSchematic.Desktop
                 {
                     pin.Free();
                 }
-                List<(int X, int Y, int Width, int Height)> found = ChipFinder.Find(pixels, w, h, stride);
+                List<(int X, int Y, int Width, int Height)> found = ChipFinder.Find(pixels, w, h, stride, pxPerMm / k);
                 for (int i = 0; i < found.Count; i++)
                     result.Add(((int)(found[i].X * k), (int)(found[i].Y * k), (int)(found[i].Width * k), (int)(found[i].Height * k)));
             }
-            _foundChips[file] = result;
+            _foundChips[key] = result;
             return result;
         }
 
@@ -872,12 +876,14 @@ namespace RetroSchematic.Desktop
                     PhotoChip c = stored[i];
                     if (c.State == ReviewState.Rejected)
                         continue;
-                    string label = (c.Code ?? "?") + (c.Type != null ? " " + c.Type : c.Print != null ? " \"" + c.Print + "\"?" : "");
+                    // on the photo only the position and the confirmed type: the print is long and would cover
+                    // the chips beside it; it is in the check list and in Details
+                    string label = (c.Code ?? "?") + (c.Type != null ? " " + c.Type : "");
                     marks.Add(new FindMark { Id = i + 1, X = c.X, Y = c.Y, Width = c.Width, Height = c.Height, Label = label, Sure = c.State != ReviewState.NotChecked, Picked = (pickedCode.Length > 0 && c.Code == pickedCode) || (pickedCode.Length == 0 && i == _photoChipPicked) });
                 }
                 return marks;
             }
-            List<(int X, int Y, int Width, int Height)> found = FoundChips(file, bitmap);
+            List<(int X, int Y, int Width, int Height)> found = FoundChips(file, bitmap, corners);
             for (int i = 0; i < found.Count; i++)
             {
                 GridPoint centre = new(found[i].X + (found[i].Width / 2.0), found[i].Y + (found[i].Height / 2.0));

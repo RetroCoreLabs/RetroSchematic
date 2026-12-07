@@ -25,11 +25,22 @@ namespace RetroSchematic.Tests
         private static readonly string Photo = Path.Combine(TestContext.CurrentContext.TestDirectory, "sheets", "nord-10", "1002-registers-files", "photos", "322001-component-side-I-new.jpg");
 
         [AvaloniaTest]
-        public void TheCard1002Photo_GivesMostChips_WithTheBoxesOnTheBodies()
+        public void TheOlderCard1002Photo_GivesEveryChip_AndNothingOnTheMetalStrip()
         {
-            using Bitmap full = new(Photo);
-            int w = ChipFinder.WorkSize * full.PixelSize.Width / Math.Max(full.PixelSize.Width, full.PixelSize.Height);
-            int h = ChipFinder.WorkSize * full.PixelSize.Height / Math.Max(full.PixelSize.Width, full.PixelSize.Height);
+            // the same 29 chips; the grey metal strip along the right edge (three false boxes before
+            // the brightness test, 2026-12-07) is not a chip
+            List<(int X, int Y, int Width, int Height)> found = FindOn(Path.Combine(Path.GetDirectoryName(Photo)!, "322001-component-side-I-old.jpg"), out int w, out _);
+            Assert.That(found.Count, Is.EqualTo(29));
+            for (int i = 0; i < found.Count; i++)
+                Assert.That(found[i].X, Is.LessThan(w * 93 / 100), "a box on the metal strip at the right edge");
+        }
+
+        // the finder on the photo scaled to WorkSize on its long side, as the window does it
+        private static List<(int X, int Y, int Width, int Height)> FindOn(string file, out int w, out int h)
+        {
+            using Bitmap full = new(file);
+            w = ChipFinder.WorkSize * full.PixelSize.Width / Math.Max(full.PixelSize.Width, full.PixelSize.Height);
+            h = ChipFinder.WorkSize * full.PixelSize.Height / Math.Max(full.PixelSize.Width, full.PixelSize.Height);
             using Bitmap small = full.CreateScaledBitmap(new PixelSize(w, h), BitmapInterpolationMode.MediumQuality);
             int stride = w * 4;
             byte[] pixels = new byte[stride * h];
@@ -42,11 +53,35 @@ namespace RetroSchematic.Tests
             {
                 pin.Free();
             }
-            List<(int X, int Y, int Width, int Height)> found = ChipFinder.Find(pixels, w, h, stride);
-            // the board has 33 chips; the method was measured at 27 on this photo (2026-12-07, the
-            // prototype the C# follows). A change that finds far fewer, or many false ones, fails here.
+            // the board's scale, as the window gets it: the top edge of the board over its 156 mm.
+            // The newer photo's corners are the ones saved in the card (the outline finder misses
+            // them there); on the older photo the outline finder finds them
+            double topEdge;
+            if (file.EndsWith("-new.jpg", StringComparison.Ordinal))
+            {
+                // 1002-registers.rsc, photo 3: corners 57,52 and 2073,68 on the full photo
+                topEdge = Math.Sqrt((2016.0 * 2016.0) + (16.0 * 16.0)) * w / full.PixelSize.Width;
+            }
+            else
+            {
+                GridPoint[] c = PcbGrid.FindOutline(pixels, w, h, stride, new BoardSize { WidthMm = 156, HeightMm = 149 })!;
+                Assert.That(c, Is.Not.Null, "the outline is found on the older photo");
+                topEdge = Math.Sqrt(((c[1].X - c[0].X) * (c[1].X - c[0].X)) + ((c[1].Y - c[0].Y) * (c[1].Y - c[0].Y)));
+            }
+            return ChipFinder.Find(pixels, w, h, stride, topEdge / 156);
+        }
+
+        [AvaloniaTest]
+        public void TheCard1002Photo_GivesMostChips_WithTheBoxesOnTheBodies()
+        {
+            List<(int X, int Y, int Width, int Height)> found = FindOn(Photo, out _, out _);
+            // the board has 29 chips, each found once with the cut along the joints (2026-12-07,
+            // counted on the photo with the boxes drawn). A change that loses chips, joins two or
+            // marks false ones fails here.
             TestContext.Out.WriteLine("found " + found.Count);
-            Assert.That(found.Count, Is.InRange(22, 36));
+            for (int i = 0; i < found.Count; i++)
+                TestContext.Out.WriteLine(found[i].X + " " + found[i].Y + " " + found[i].Width + " " + found[i].Height);
+            Assert.That(found.Count, Is.EqualTo(29));
             // the SN74161N in column 12, row B: its body on the 1000-wide copy runs about x 470-530,
             // y 245-370 (read off the picture); exactly one box holds its middle and fits it
             int hits = 0;
@@ -61,6 +96,31 @@ namespace RetroSchematic.Tests
                 }
             }
             Assert.That(hits, Is.EqualTo(1));
+
+            // two chips end to end in one column are two boxes, not one (Ronny, 2026-12-07: "multiple
+            // chips - even of different sizes - identified as one chip, like 1C and 4C"). The middles
+            // of each pair on the 1000-wide copy, read off the photo (the full photo's pixels x 0.47):
+            // 4C the two 74150s, 8A the 7404 above the 74157, 2C the wide 74181 above the narrow 74157
+            AssertTwoBoxes(found, (246, 371), (246, 587), "4C: two 74150s");
+            AssertTwoBoxes(found, (407, 174), (407, 329), "8A: 7404 and 74157");
+            AssertTwoBoxes(found, (110, 423), (110, 634), "2C: 74181 and 74157");
+        }
+
+        // each point lies in a box, and no box holds both
+        private static void AssertTwoBoxes(List<(int X, int Y, int Width, int Height)> found, (int X, int Y) a, (int X, int Y) b, string what)
+        {
+            int inA = -1, inB = -1;
+            for (int i = 0; i < found.Count; i++)
+            {
+                (int x, int y, int bw, int bh) = found[i];
+                if (x <= a.X && x + bw >= a.X && y <= a.Y && y + bh >= a.Y)
+                    inA = i;
+                if (x <= b.X && x + bw >= b.X && y <= b.Y && y + bh >= b.Y)
+                    inB = i;
+            }
+            Assert.That(inA, Is.GreaterThanOrEqualTo(0), what + ": the first chip has no box");
+            Assert.That(inB, Is.GreaterThanOrEqualTo(0), what + ": the second chip has no box");
+            Assert.That(inA, Is.Not.EqualTo(inB), what + ": both chips are in one box");
         }
     }
 }

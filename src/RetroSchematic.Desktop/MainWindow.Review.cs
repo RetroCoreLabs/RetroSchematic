@@ -905,7 +905,7 @@ namespace RetroSchematic.Desktop
                     Background = s_groupBrushes[(int)list[i].Group],
                     Padding = new Avalonia.Thickness(6, 2),
                     Margin = new Avalonia.Thickness(0, 2, 4, 2),
-                    FontSize = 12,
+                    FontSize = 13,
                 };
                 ToolTip.SetTip(b, list[i].Hint + "\nClick: puts " + number + " in the Text field");
                 Bind("ui.review.take-pin", b, number, (s, e) => TakePin(number));

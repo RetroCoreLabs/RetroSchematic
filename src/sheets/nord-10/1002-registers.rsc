@@ -2,8 +2,8 @@
   "format": "nd-netlist",
   "formatVersion": 1,
   "file": {
-    "revision": 18,
-    "modified": "2026-12-07T13:47:14Z"
+    "revision": 19,
+    "modified": "2026-12-07T15:18:14Z"
   },
   "sheet": {
     "id": "2A02",
@@ -210,17 +210,17 @@
       "chips": [
         {
           "x": 1075,
-          "y": 313,
+          "y": 304,
           "width": 171,
-          "height": 391,
+          "height": 408,
           "code": "8A",
           "state": "not-checked"
         },
         {
           "x": 1075,
-          "y": 736,
+          "y": 713,
           "width": 171,
-          "height": 356,
+          "height": 379,
           "code": "8B",
           "state": "not-checked"
         },
@@ -233,18 +233,42 @@
           "state": "not-checked"
         },
         {
+          "x": 693,
+          "y": 368,
+          "width": 124,
+          "height": 423,
+          "code": "5A",
+          "state": "not-checked"
+        },
+        {
           "x": 495,
-          "y": 365,
+          "y": 791,
           "width": 348,
-          "height": 1766,
-          "code": "4C",
+          "height": 600,
+          "code": "4B",
+          "state": "not-checked"
+        },
+        {
+          "x": 495,
+          "y": 1452,
+          "width": 348,
+          "height": 594,
+          "code": "4D",
+          "state": "not-checked"
+        },
+        {
+          "x": 2389,
+          "y": 377,
+          "width": 145,
+          "height": 382,
+          "code": "17A",
           "state": "not-checked"
         },
         {
           "x": 2102,
-          "y": 800,
+          "y": 803,
           "width": 255,
-          "height": 600,
+          "height": 597,
           "code": "15B",
           "state": "not-checked"
         },
@@ -265,19 +289,19 @@
           "state": "not-checked"
         },
         {
-          "x": 2491,
-          "y": 959,
-          "width": 391,
-          "height": 672,
-          "code": "19C",
+          "x": 2665,
+          "y": 539,
+          "width": 133,
+          "height": 388,
+          "code": "19A",
           "state": "not-checked"
         },
         {
-          "x": 2702,
-          "y": 2009,
-          "width": 165,
-          "height": 185,
-          "code": "19E",
+          "x": 2491,
+          "y": 986,
+          "width": 391,
+          "height": 594,
+          "code": "19C",
           "state": "not-checked"
         },
         {
@@ -290,7 +314,7 @@
         },
         {
           "x": 1626,
-          "y": 739,
+          "y": 736,
           "width": 176,
           "height": 368,
           "code": "12B",
@@ -298,25 +322,33 @@
         },
         {
           "x": 1626,
-          "y": 1180,
+          "y": 1174,
           "width": 176,
-          "height": 400,
+          "height": 403,
           "code": "12C",
           "state": "not-checked"
         },
         {
-          "x": 34,
-          "y": 965,
-          "width": 388,
-          "height": 1081,
+          "x": 43,
+          "y": 968,
+          "width": 345,
+          "height": 603,
           "code": "1C",
+          "state": "not-checked"
+        },
+        {
+          "x": 43,
+          "y": 1571,
+          "width": 197,
+          "height": 472,
+          "code": "1D",
           "state": "not-checked"
         },
         {
           "x": 1360,
           "y": 1183,
           "width": 168,
-          "height": 461,
+          "height": 394,
           "code": "10C",
           "state": "not-checked"
         },
@@ -354,17 +386,17 @@
         },
         {
           "x": 2099,
-          "y": 2090,
+          "y": 2128,
           "width": 118,
-          "height": 420,
+          "height": 382,
           "code": "15E",
           "state": "not-checked"
         },
         {
           "x": 397,
-          "y": 2093,
+          "y": 2137,
           "width": 162,
-          "height": 423,
+          "height": 379,
           "code": "3E",
           "state": "not-checked"
         },
@@ -406,14 +438,6 @@
           "width": 118,
           "height": 382,
           "code": "5E",
-          "state": "not-checked"
-        },
-        {
-          "x": 2612,
-          "y": 2505,
-          "width": 197,
-          "height": 188,
-          "code": "19E",
           "state": "not-checked"
         }
       ]
@@ -466,18 +490,27 @@
       "chips": [
         {
           "x": 800,
-          "y": 242,
+          "y": 240,
           "width": 134,
-          "height": 546,
+          "height": 291,
           "code": "8A",
-          "print": "SN7404N G7827 | F 74157PC 7827 INDONESIA",
+          "print": "SN7404N G7827",
           "printBy": "AI reader (Claude), sure",
-          "state": "not-checked",
-          "comment": "two chips in one box: a 7404 and a 74157 side by side"
+          "state": "not-checked"
         },
         {
           "x": 800,
-          "y": 840,
+          "y": 532,
+          "width": 134,
+          "height": 259,
+          "code": "8B",
+          "print": "F 74157PC 7827 INDONESIA",
+          "printBy": "AI reader (Claude), sure",
+          "state": "not-checked"
+        },
+        {
+          "x": 800,
+          "y": 838,
           "width": 134,
           "height": 285,
           "code": "8C",
@@ -487,11 +520,21 @@
         },
         {
           "x": 800,
-          "y": 1168,
+          "y": 1157,
           "width": 134,
-          "height": 278,
+          "height": 293,
           "code": "8D",
           "print": "DM8599N DM74189N /750",
+          "printBy": "AI reader (Claude), sure",
+          "state": "not-checked"
+        },
+        {
+          "x": 529,
+          "y": 270,
+          "width": 100,
+          "height": 300,
+          "code": "5A",
+          "print": "DS8831N 7833",
           "printBy": "AI reader (Claude), sure",
           "state": "not-checked"
         },
@@ -499,12 +542,41 @@
           "x": 410,
           "y": 570,
           "width": 227,
-          "height": 898,
-          "code": "4C",
-          "print": "SN74150N M7806 | SN74150N M7806",
+          "height": 446,
+          "code": "4B",
+          "print": "SN74150N M7806",
           "printBy": "AI reader (Claude), sure",
-          "state": "not-checked",
-          "comment": "two chips in one box: two 74150s"
+          "state": "not-checked"
+        },
+        {
+          "x": 410,
+          "y": 1017,
+          "width": 227,
+          "height": 449,
+          "code": "4D",
+          "print": "SN74150N M7806",
+          "printBy": "AI reader (Claude), sure",
+          "state": "not-checked"
+        },
+        {
+          "x": 527,
+          "y": 1506,
+          "width": 102,
+          "height": 255,
+          "code": "5E",
+          "print": "SN74151AN F 7718",
+          "printBy": "AI reader (Claude), sure",
+          "state": "not-checked"
+        },
+        {
+          "x": 1706,
+          "y": 280,
+          "width": 97,
+          "height": 272,
+          "code": "17A",
+          "print": "SN7404N G 7827",
+          "printBy": "AI reader (Claude), sure",
+          "state": "not-checked"
         },
         {
           "x": 1513,
@@ -548,9 +620,9 @@
         },
         {
           "x": 1000,
-          "y": 527,
+          "y": 525,
           "width": 129,
-          "height": 263,
+          "height": 268,
           "code": "10B",
           "print": "SN74161N UK 7827",
           "printBy": "AI reader (Claude), sure",
@@ -558,9 +630,9 @@
         },
         {
           "x": 1000,
-          "y": 842,
+          "y": 834,
           "width": 129,
-          "height": 283,
+          "height": 289,
           "code": "10C",
           "print": "DM8599N DM74189N /730",
           "printBy": "AI reader (Claude), sure",
@@ -568,9 +640,9 @@
         },
         {
           "x": 1000,
-          "y": 1168,
+          "y": 1166,
           "width": 129,
-          "height": 280,
+          "height": 285,
           "code": "10D",
           "print": "DM8599N DM74189N /749",
           "printBy": "AI reader (Claude), sure",
@@ -578,9 +650,9 @@
         },
         {
           "x": 1193,
-          "y": 527,
+          "y": 525,
           "width": 125,
-          "height": 263,
+          "height": 270,
           "code": "12B",
           "print": "SN74161N UK 7827",
           "printBy": "AI reader (Claude), sure",
@@ -588,9 +660,9 @@
         },
         {
           "x": 1193,
-          "y": 842,
+          "y": 823,
           "width": 125,
-          "height": 283,
+          "height": 304,
           "code": "12C",
           "print": "DM8599N DM74189N /730",
           "printBy": "AI reader (Claude), sure",
@@ -598,9 +670,9 @@
         },
         {
           "x": 1193,
-          "y": 1170,
+          "y": 1149,
           "width": 125,
-          "height": 280,
+          "height": 302,
           "code": "12D",
           "print": "DM8599N DM74189N /749",
           "printBy": "AI reader (Claude), sure",
@@ -610,18 +682,27 @@
           "x": 121,
           "y": 691,
           "width": 229,
-          "height": 812,
+          "height": 440,
           "code": "2C",
-          "print": "SN74181N 7836 | F 74157PC 7827 INDONESIA",
+          "print": "SN74181N 7836",
           "printBy": "AI reader (Claude), sure",
-          "state": "not-checked",
-          "comment": "two chips in one box: a 74181 and a 74157"
+          "state": "not-checked"
+        },
+        {
+          "x": 131,
+          "y": 1174,
+          "width": 108,
+          "height": 268,
+          "code": "1D",
+          "print": "F 74157PC 7827 INDONESIA",
+          "printBy": "AI reader (Claude), sure",
+          "state": "not-checked"
         },
         {
           "x": 1793,
           "y": 712,
           "width": 214,
-          "height": 474,
+          "height": 414,
           "code": "18C",
           "print": "SN74181N M7736",
           "printBy": "AI reader (Claude), sure",
@@ -639,9 +720,9 @@
         },
         {
           "x": 310,
-          "y": 1444,
+          "y": 1502,
           "width": 129,
-          "height": 317,
+          "height": 259,
           "code": "3E",
           "print": "SN74151AN F 7718",
           "printBy": "AI reader (Claude), sure",

@@ -25,6 +25,31 @@ namespace RetroSchematic.Tests
         }
 
         [Test]
+        public void Finding_Again_KeepsThePrintOfAnUncheckedChip_ButNotOneReadOffTwoChips()
+        {
+            SheetEditor e = Editor();
+            e.StorePhotoChips(0, new List<PhotoChip>
+            {
+                new() { X = 0, Y = 0, Width = 50, Height = 120, Code = "1A" },
+                new() { X = 100, Y = 0, Width = 50, Height = 250, Code = "3A" },
+            });
+            e.SetPhotoChip(0, 0, new PhotoChip { Print = "F 74157PC", PrintBy = "a reader" }, null);
+            e.SetPhotoChip(0, 1, new PhotoChip { Print = "SN7404N | F 74157PC", PrintBy = "a reader" }, null);
+            // found again: 1A about the same, the two-chip box at 3A now two boxes
+            e.StorePhotoChips(0, new List<PhotoChip>
+            {
+                new() { X = 2, Y = 1, Width = 48, Height = 118, Code = "1A" },
+                new() { X = 100, Y = 0, Width = 50, Height = 120, Code = "3A" },
+                new() { X = 100, Y = 130, Width = 50, Height = 120, Code = "3B" },
+            });
+            List<PhotoChip> chips = e.Root.Photos![0].Chips!;
+            Assert.That(chips, Has.Count.EqualTo(3));
+            Assert.That((chips[0].Print, chips[0].PrintBy), Is.EqualTo(("F 74157PC", "a reader")), "the print stays with the chip found again");
+            Assert.That(chips[1].Print, Is.Null, "a print read off two chips belongs to neither half");
+            Assert.That(chips[2].Print, Is.Null);
+        }
+
+        [Test]
         public void Finding_AgainKeepsWhatAPersonDecided_AndLeavesOutAFindInsideIt()
         {
             SheetEditor e = Editor();

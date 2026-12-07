@@ -37,7 +37,22 @@ namespace RetroSchematic.Model
         /// </summary>
         public const int WorkSize = 1000;
 
-        private const int MinShort = 20, MinLong = 45, MaxRatioTimes10 = 60, MinFillPercent = 60;
+        private const int MinShort = 20, MinLong = 45, MaxRatioTimes10 = 60, MinFillPercent = 60, MaxBodyLum = 95;
+
+        // a cut along a piece: where the fill across steps by this much (a chip of another width
+        // begins) or dips this far below the fill on both sides (the gap between two chips)
+        private const double CutStep = 0.25;
+
+        // a dip is a cut when the fill falls to this part of the fill on both sides: the joints on
+        // card 1002 fall to 0.16-0.54 of their sides, the ripple of the solder joints along one
+        // chip's sides only to 0.68 (the DM74189 at 8C, measured 2026-12-07)
+        private const double CutDip = 0.6;
+
+        // the longest DIP chip, in mm with its pins: narrow (under 11 mm across) 36.5 mm, wide 53 mm
+        // (40 pins); the shortest (8 pins) 9.5 mm. Two chips end to end that touch (the 7404 and the
+        // 74157 at 8A on card 1002: fill 0.48 at the joint against 0.66 beside it) are only told
+        // apart by their length
+        private const double NarrowMaxMm = 36.5, WideMaxMm = 53, NarrowAcrossMm = 11, ShortestMm = 9.5;
 
         /// <summary>
         /// Finds the chip bodies in a picture of a board, already scaled so its larger side is about
@@ -55,12 +70,17 @@ namespace RetroSchematic.Model
         /// <param name="stride">
         /// Bytes per row.
         /// </param>
+        /// <param name="pxPerMm">
+        /// The board's scale on this picture in pixels per mm (from its corners), or 0 when not
+        /// known; with it, a piece too long for one DIP chip is cut in two.
+        /// </param>
         /// <returns>
         /// The upright rectangles found, in the picture's pixels.
         /// </returns>
-        public static List<(int X, int Y, int Width, int Height)> Find(ReadOnlySpan<byte> bgra, int width, int height, int stride)
+        public static List<(int X, int Y, int Width, int Height)> Find(ReadOnlySpan<byte> bgra, int width, int height, int stride, double pxPerMm = 0)
         {
             bool[] m = new bool[width * height];
+            byte[] lums = new byte[width * height];
             for (int y = 0; y < height; y++)
             {
                 int row = y * stride;
@@ -70,6 +90,7 @@ namespace RetroSchematic.Model
                     int lum = ((r * 3) + (g * 6) + b) / 10;
                     int sat = Math.Max(r, Math.Max(g, b)) - Math.Min(r, Math.Min(g, b));
                     m[(y * width) + x] = lum < 125 && sat < 16;
+                    lums[(y * width) + x] = (byte)lum;
                 }
             }
             m = Dilate(Erode(m, width, height, 2), width, height, 2);
@@ -115,9 +136,43 @@ namespace RetroSchematic.Model
                     for (int x = 0; x < w; x++)
                         sub[(y * w) + x] = label[((y0 + y) * width) + x0 + x] == next;
                 }
-                Split(x0, y0, sub, w, h, 0, found);
+                Split(x0, y0, sub, w, h, 0, pxPerMm, found);
             }
-            return found;
+            // a chip body is black: the middle brightness of its dark pixels was 14 to 89 on every
+            // chip of both card 1002 photos (89: the shiny DS8831), 101 to 111 on the grey metal strip
+            // at the board's edge that the finder also marked (measured 2026-12-07)
+            List<(int X, int Y, int Width, int Height)> chips = new();
+            Span<int> histogram = stackalloc int[256];
+            for (int i = 0; i < found.Count; i++)
+            {
+                (int bx, int by, int bw, int bh) = found[i];
+                histogram.Clear();
+                int count = 0;
+                for (int y = by; y < by + bh; y++)
+                {
+                    for (int x = bx; x < bx + bw; x++)
+                    {
+                        if (m[(y * width) + x])
+                        {
+                            histogram[lums[(y * width) + x]]++;
+                            count++;
+                        }
+                    }
+                }
+                int seen = 0, middle = 255;
+                for (int v = 0; v < 256; v++)
+                {
+                    seen += histogram[v];
+                    if (seen * 2 > count)
+                    {
+                        middle = v;
+                        break;
+                    }
+                }
+                if (middle < MaxBodyLum)
+                    chips.Add(found[i]);
+            }
+            return chips;
         }
 
         private static void Visit(bool[] m, int[] label, Stack<int> todo, int p, int id)
@@ -130,7 +185,7 @@ namespace RetroSchematic.Model
         }
 
         // a chip, or cut where a row or column across it is much emptier than its middle value
-        private static void Split(int x, int y, bool[] sub, int w, int h, int depth, List<(int X, int Y, int Width, int Height)> found)
+        private static void Split(int x, int y, bool[] sub, int w, int h, int depth, double ppm, List<(int X, int Y, int Width, int Height)> found)
         {
             if (w < MinShort || h < MinShort)
                 return;
@@ -138,13 +193,21 @@ namespace RetroSchematic.Model
             for (int i = 0; i < sub.Length; i++)
                 filled += sub[i] ? 1 : 0;
             int lo = Math.Min(w, h), hi = Math.Max(w, h);
-            if (lo >= MinShort && hi >= MinLong && hi * 10 <= lo * MaxRatioTimes10 && filled * 100 >= sub.Length * MinFillPercent)
+            bool chipShaped = lo >= MinShort && hi >= MinLong && hi * 10 <= lo * MaxRatioTimes10 && filled * 100 >= sub.Length * MinFillPercent;
+            if (depth > 6)
             {
-                found.Add((x, y, w, h));
+                if (chipShaped)
+                    found.Add((x, y, w, h));
                 return;
             }
-            if (depth > 4)
-                return;
+            // a cut is looked for BEFORE the piece is taken as one chip: two chips end to end in one
+            // column (the two 74150s at 4C on card 1002, 69.5 mm long) are as chip-shaped as one
+            // long chip, and only the joint between them tells them apart. A piece is often joined
+            // to the chips beside it too, so the fill across it changes with the widths of the chips
+            // in each stretch; measured on the 1002 photo's mask: 0.45 where one narrow chip stands,
+            // 0.80 along the two 74150s, 0.50 at their joint, 0.14 at the joint of the 74181 and the
+            // 74157 below it. So the cut is made where the fill steps or dips against the fill next
+            // to it, not against one value for the whole piece
             double[] rows = new double[h], cols = new double[w];
             for (int r = 0; r < h; r++)
             {
@@ -157,22 +220,149 @@ namespace RetroSchematic.Model
                     }
                 }
             }
-            List<(int From, int To)> rr = Runs(rows, 0.55 * Median(rows)), cc = Runs(cols, 0.55 * Median(cols));
+            bool tall = h >= w;
+            List<int> cuts = Cuts(tall ? rows : cols);
+            if (cuts.Count > 0)
+            {
+                int from = 0;
+                for (int i = 0; i <= cuts.Count; i++)
+                {
+                    int to = i < cuts.Count ? cuts[i] : (tall ? h : w);
+                    if (tall)
+                        Split(x, y + from, Rows(sub, w, from, to), w, to - from, depth + 1, ppm, found);
+                    else
+                        Split(x + from, y, Cols(sub, w, h, from, to), to - from, h, depth + 1, ppm, found);
+                    from = to;
+                }
+                return;
+            }
+            // the median of the rows or columns that hold anything: a piece whose half is empty
+            // (a narrow chip in the corner of a wide piece) would otherwise get a limit of 0
+            List<(int From, int To)> rr = Runs(rows, 0.55 * MedianOfFilled(rows), MinShort / 2), cc = Runs(cols, 0.55 * MedianOfFilled(cols), MinShort / 2);
             if (rr.Count > 1)
             {
                 for (int i = 0; i < rr.Count; i++)
-                    Split(x, y + rr[i].From, Rows(sub, w, rr[i].From, rr[i].To), w, rr[i].To - rr[i].From, depth + 1, found);
+                    Split(x, y + rr[i].From, Rows(sub, w, rr[i].From, rr[i].To), w, rr[i].To - rr[i].From, depth + 1, ppm, found);
             }
             else if (cc.Count > 1)
             {
                 for (int i = 0; i < cc.Count; i++)
-                    Split(x + cc[i].From, y, Cols(sub, w, h, cc[i].From, cc[i].To), cc[i].To - cc[i].From, h, depth + 1, found);
+                    Split(x + cc[i].From, y, Cols(sub, w, h, cc[i].From, cc[i].To), cc[i].To - cc[i].From, h, depth + 1, ppm, found);
+            }
+            else if (chipShaped)
+            {
+                double longMm = ppm > 0 ? hi / ppm : 0, acrossMm = ppm > 0 ? lo / ppm : 0;
+                if (ppm > 0 && longMm > (acrossMm < NarrowAcrossMm ? NarrowMaxMm : WideMaxMm))
+                {
+                    // two chips: cut where the fill is lowest, at least the shortest chip from each end
+                    double[] along = tall ? rows : cols;
+                    int k0 = (int)(ShortestMm * ppm), k1 = along.Length - k0, at = k0;
+                    for (int i = k0; i < k1; i++)
+                    {
+                        if (along[i] < along[at])
+                            at = i;
+                    }
+                    if (tall)
+                    {
+                        Split(x, y, Rows(sub, w, 0, at), w, at, depth + 1, ppm, found);
+                        Split(x, y + at, Rows(sub, w, at, h), w, h - at, depth + 1, ppm, found);
+                    }
+                    else
+                    {
+                        Split(x, y, Cols(sub, w, h, 0, at), at, h, depth + 1, ppm, found);
+                        Split(x + at, y, Cols(sub, w, h, at, w), w - at, h, depth + 1, ppm, found);
+                    }
+                }
+                else
+                {
+                    found.Add((x, y, w, h));
+                }
             }
             else if (rr.Count == 1 && cc.Count == 1 && (rr[0].To - rr[0].From != h || cc[0].To - cc[0].From != w))
             {
                 bool[] part = Cols(Rows(sub, w, rr[0].From, rr[0].To), w, rr[0].To - rr[0].From, cc[0].From, cc[0].To);
-                Split(x + cc[0].From, y + rr[0].From, part, cc[0].To - cc[0].From, rr[0].To - rr[0].From, depth + 1, found);
+                Split(x + cc[0].From, y + rr[0].From, part, cc[0].To - cc[0].From, rr[0].To - rr[0].From, depth + 1, ppm, found);
             }
+        }
+
+        // the places along a profile where the fill steps by CutStep or more (the biggest change
+        // within 6 of it) or dips CutStep below the highest fill within 25 on both sides (the
+        // lowest within 6); places closer together than MinShort / 2 are one cut, at the lowest
+        private static List<int> Cuts(double[] p)
+        {
+            int n = p.Length;
+            double[] sm = new double[n];
+            for (int i = 0; i < n; i++)
+                sm[i] = ((i > 0 ? p[i - 1] : 0) + p[i] + (i < n - 1 ? p[i + 1] : 0)) / 3;
+            List<int> found = new();
+            for (int i = MinShort / 2; i < n - (MinShort / 2); i++)
+            {
+                double l = Mean(sm, Math.Max(0, i - 8), i), r = Mean(sm, i + 1, Math.Min(n, i + 9));
+                double left = Max(sm, Math.Max(0, i - 25), i), right = Max(sm, i + 1, Math.Min(n, i + 26));
+                bool dip = sm[i] <= CutDip * Math.Min(left, right) && sm[i] <= Min(sm, Math.Max(0, i - 6), Math.Min(n, i + 7));
+                bool step = false;
+                if (!dip && Math.Abs(l - r) >= CutStep)
+                {
+                    double here = Math.Abs(sm[i - 1] - sm[i + 1]), most = 0;
+                    for (int j = Math.Max(1, i - 6); j < Math.Min(n - 1, i + 7); j++)
+                        most = Math.Max(most, Math.Abs(sm[j - 1] - sm[j + 1]));
+                    step = here >= most;
+                }
+                if (dip || step)
+                    found.Add(i);
+            }
+            List<int> cuts = new();
+            int groupEnd = int.MinValue;
+            for (int k = 0; k < found.Count; k++)
+            {
+                if (cuts.Count > 0 && found[k] - groupEnd < MinShort / 2)
+                {
+                    if (sm[found[k]] < sm[cuts[^1]])
+                        cuts[^1] = found[k];
+                }
+                else
+                {
+                    cuts.Add(found[k]);
+                }
+                groupEnd = found[k];
+            }
+            return cuts;
+        }
+
+        private static double Mean(double[] v, int from, int to)
+        {
+            double s = 0;
+            for (int i = from; i < to; i++)
+                s += v[i];
+            return to > from ? s / (to - from) : 0;
+        }
+
+        private static double Max(double[] v, int from, int to)
+        {
+            double m = 0;
+            for (int i = from; i < to; i++)
+                m = Math.Max(m, v[i]);
+            return m;
+        }
+
+        private static double Min(double[] v, int from, int to)
+        {
+            double m = double.MaxValue;
+            for (int i = from; i < to; i++)
+                m = Math.Min(m, v[i]);
+            return m;
+        }
+
+        private static double MedianOfFilled(double[] v)
+        {
+            List<double> s = new();
+            for (int i = 0; i < v.Length; i++)
+            {
+                if (v[i] > 0.02)
+                    s.Add(v[i]);
+            }
+            s.Sort();
+            return s.Count == 0 ? 0 : s[s.Count / 2];
         }
 
         private static bool[] Rows(bool[] sub, int w, int from, int to)
@@ -192,7 +382,8 @@ namespace RetroSchematic.Model
         }
 
         // the stretches where the profile is at or over the limit
-        private static List<(int From, int To)> Runs(double[] profile, double limit)
+        // (a stretch shorter than shortest is left out: a speck of dark, not a chip)
+        private static List<(int From, int To)> Runs(double[] profile, double limit, int shortest)
         {
             List<(int, int)> list = new();
             int start = -1;
@@ -203,18 +394,12 @@ namespace RetroSchematic.Model
                     start = i;
                 if (!on && start >= 0)
                 {
-                    list.Add((start, i));
+                    if (i - start >= shortest)
+                        list.Add((start, i));
                     start = -1;
                 }
             }
             return list;
-        }
-
-        private static double Median(double[] v)
-        {
-            double[] s = (double[])v.Clone();
-            Array.Sort(s);
-            return s.Length == 0 ? 0 : s[s.Length / 2];
         }
 
         // square neighbourhoods of the given radius, done as a row pass then a column pass

@@ -219,7 +219,7 @@
                           ToolTip.Tip="Shows the whole board photo; picking the next box zooms in on it again"/>
                   <Button x:Name="ReviewPhotoChip" DockPanel.Dock="Right" Content="Chip"
                           ToolTip.Tip="Zooms in on the box's position again"/>
-                  <TextBlock x:Name="ReviewPhotoText" FontSize="12" TextWrapping="Wrap" VerticalAlignment="Center"/>
+                  <TextBlock x:Name="ReviewPhotoText" FontSize="13" TextWrapping="Wrap" VerticalAlignment="Center"/>
                 </DockPanel>
                 <c:ImageView x:Name="ReviewPhotoView" Height="320" Margin="0,2,0,0" ClipToBounds="True"/>
               </DockPanel>
@@ -241,7 +241,7 @@
                 </DataGrid.Columns>
               </DataGrid>
               <GridSplitter x:Name="ReviewShortBar" Grid.Row="2" IsVisible="False" Height="6" ResizeDirection="Rows" ResizeBehavior="PreviousAndNext" Cursor="SizeNorthSouth" Background="{DynamicResource UiLineBrush}"/>
-              <DataGrid x:Name="ReviewPins" Grid.Row="3" FontSize="12" AutoGenerateColumns="False" IsReadOnly="True" Margin="0,4"
+              <DataGrid x:Name="ReviewPins" Grid.Row="3" FontSize="13" AutoGenerateColumns="False" IsReadOnly="True" Margin="0,4"
                         SelectionMode="Single" CanUserSortColumns="False" GridLinesVisibility="All" RowHeight="24"
                         CellPointerPressed="OnReviewPinPressed" ToolTip.Tip="Click a pin: its number goes in the Text field, Enter there accepts it" PointerMoved="OnReviewPinMoved">
                 <DataGrid.Resources>
