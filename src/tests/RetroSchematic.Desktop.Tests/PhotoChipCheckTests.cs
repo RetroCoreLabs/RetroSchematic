@@ -49,6 +49,12 @@ namespace RetroSchematic.Tests
             Assert.That(w.FindControl<RetroSchematic.Desktop.Controls.DetailsPanel>("Details")!.PlainText, Does.Contain("Position: " + first.Code), "Details shows the picked chip");
             Assert.That(w.FindControl<RetroSchematic.Desktop.Controls.DetailsPanel>("Details")!.PlainText, Does.Contain("Photo against drawing: "), "Details holds the photo against the drawing");
             Assert.That(w.FindControl<TextBlock>("PhotoChipMatch")!.Text, Does.Contain("Drawing: "), "the panel says what the drawing has at this place");
+            // the chip drawing and the decoded print are two sections, one under the other: the print
+            // must never take the chip drawing's place
+            Expander print = w.FindControl<Expander>("PhotoChipMarkingSection")!;
+            Assert.That(print.Parent, Is.SameAs(w.FindControl<Grid>("RightStack")), "The print decoded is its own section in the right column");
+            Assert.That(Grid.GetRow(print), Is.GreaterThan(Grid.GetRow(w.FindControl<Expander>("PhotoChipSection")!)), "below the Chip section");
+            Assert.That(print.IsVisible, Is.True);
             PhotoChipRow row = (PhotoChipRow)w.FindControl<DataGrid>("PhotoCheckList")!.SelectedItem!;
             Assert.That(row.Match, Is.Not.Empty, "the list has the match column");
             if (row.Type.Length > 0)
