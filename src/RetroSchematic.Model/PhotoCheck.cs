@@ -72,6 +72,16 @@ namespace RetroSchematic.Model
         public string Title { get; init; } = "";
 
         /// <summary>
+        /// The type the catalogue holds the chip under (8599 for a 74189), or empty.
+        /// </summary>
+        public string CatalogType { get; init; } = "";
+
+        /// <summary>
+        /// The print decoded: maker, type numbers, family, package, date, country.
+        /// </summary>
+        public ChipMarking Marking { get; init; } = new();
+
+        /// <summary>
         /// The drawing's chips at the cells the photo chip covers: "10C 7485", several joined
         /// with ", ".
         /// </summary>
@@ -124,11 +134,13 @@ namespace RetroSchematic.Model
             for (int i = 0; i < chips.Count; i++)
             {
                 PhotoChip c = chips[i];
-                string type = c.Type ?? TypeFromPrint(c.Print, catalog);
+                ChipMarking marking = ChipMarking.Decode(c.Print);
+                string type = c.Type ?? marking.Type;
                 // every number printed counts for the match (the drawing may name 8599 or 74189)
-                List<string> printed = c.Type == null ? TypesFromPrint(c.Print) : new List<string> { c.Type };
+                List<string> printed = c.Type == null ? marking.Types : new List<string> { c.Type };
                 bool fromPrint = c.Type == null && type.Length > 0;
-                string title = type.Length > 0 ? catalog?.Get(type)?.Title ?? "" : "";
+                ChipInfo? info = CatalogEntry(type, c.Print, catalog);
+                string title = info?.Title ?? "";
                 string place = c.Cells ?? c.Code ?? "";
                 List<(string Code, string Type)> here = new();
                 for (int k = 0; k < drawn.Count; k++)
@@ -169,6 +181,8 @@ namespace RetroSchematic.Model
                     Type = type,
                     TypeFromPrint = fromPrint,
                     Title = title,
+                    CatalogType = info?.Id ?? "",
+                    Marking = marking,
                     Drawing = text,
                     DrawingCode = here.Count > 0 ? here[0].Code : "",
                     Match = match,
@@ -226,10 +240,9 @@ namespace RetroSchematic.Model
         };
 
         /// <summary>
-        /// A type read off a chip's print: the first word that holds 74 (or a National DM8 number),
-        /// without its maker letters and package letters (SN74161N gives 74161, F 74157PC gives
-        /// 74157, SN74151AN gives 74151A, DM8599N gives 8599). Empty when the print holds two chips
-        /// (written "A | B") or no such word.
+        /// The type read off a chip's print: the 74 number when one is printed (DM8599N DM74189N
+        /// gives 74189), else the maker's own number (DS8831N gives 8831). Empty for a print of two
+        /// chips. See <see cref="ChipMarking"/>.
         /// </summary>
         /// <param name="print">
         /// The print as read.
@@ -237,79 +250,33 @@ namespace RetroSchematic.Model
         /// <returns>
         /// The type, or empty.
         /// </returns>
-        /// <remarks>
-        /// A National chip carries two numbers (DM8599N DM74189N: its own and the 74 one it equals);
-        /// the 74 one is taken, because the drawing names the 74 type.
-        /// </remarks>
-        public static string TypeFromPrint(string? print) => TypeFromPrint(print, null);
+        public static string TypeFromPrint(string? print) => ChipMarking.Decode(print).Type;
 
         /// <summary>
-        /// A type read off a chip's print, choosing among the numbers printed the first one the
-        /// chip catalogue knows (a National DM8599N DM74189N is in the catalogue as 8599).
+        /// The catalogue entry for a chip: under its type, else under any other number printed on
+        /// it (a 74189 is in the catalogue as National's 8599).
         /// </summary>
+        /// <param name="type">
+        /// The type.
+        /// </param>
         /// <param name="print">
-        /// The print as read.
+        /// The print, or null.
         /// </param>
         /// <param name="catalog">
-        /// The chip catalogue, or null (then the 74 number wins, else the first).
+        /// The catalogue, or null.
         /// </param>
         /// <returns>
-        /// The type, or empty.
+        /// The entry, or null.
         /// </returns>
-        public static string TypeFromPrint(string? print, ChipCatalog? catalog)
+        public static ChipInfo? CatalogEntry(string type, string? print, ChipCatalog? catalog)
         {
-            List<string> all = TypesFromPrint(print);
-            for (int i = 0; catalog != null && i < all.Count; i++)
-            {
-                if (catalog.Get(all[i]) != null)
-                    return all[i];
-            }
-            for (int i = 0; i < all.Count; i++)
-            {
-                if (all[i].StartsWith("74", StringComparison.Ordinal))
-                    return all[i];
-            }
-            return all.Count > 0 ? all[0] : "";
-        }
-
-        /// <summary>
-        /// Every type number printed on a chip, in print order: the 74 numbers without maker and
-        /// package letters (SN74161N gives 74161, F 74157PC gives 74157, SN74151AN gives 74151A),
-        /// and the National DM8 / DS8 numbers (DM8599N gives 8599, DS8831N gives 8831). Empty when
-        /// the print holds two chips (written "A | B").
-        /// </summary>
-        /// <param name="print">
-        /// The print as read.
-        /// </param>
-        /// <returns>
-        /// The numbers.
-        /// </returns>
-        public static List<string> TypesFromPrint(string? print)
-        {
-            List<string> list = new();
-            if (string.IsNullOrEmpty(print) || print.Contains('|', StringComparison.Ordinal))
-                return list;
-            string[] words = print.Split(' ', StringSplitOptions.RemoveEmptyEntries);
-            for (int i = 0; i < words.Length; i++)
-            {
-                string w = words[i];
-                int at = w.IndexOf("74", StringComparison.Ordinal);
-                if (at < 0)
-                {
-                    if (w.StartsWith("DM8", StringComparison.Ordinal) || w.StartsWith("DS8", StringComparison.Ordinal))
-                        list.Add(w.Substring(2).TrimEnd('N', 'J'));
-                    continue;
-                }
-                string t = w.Substring(at);
-                // the package letters at the end (N, J, PC); the A of 74151A is part of the type
-                if (t.EndsWith("PC", StringComparison.Ordinal))
-                    t = t.Substring(0, t.Length - 2);
-                else if (t.Length > 4 && (t.EndsWith('N') || t.EndsWith('J')))
-                    t = t.Substring(0, t.Length - 1);
-                if (t.Length >= 4)
-                    list.Add(t);
-            }
-            return list;
+            if (catalog == null)
+                return null;
+            ChipInfo? info = type.Length > 0 ? catalog.Get(type) : null;
+            List<string> all = ChipMarking.Decode(print).Types;
+            for (int i = 0; info == null && i < all.Count; i++)
+                info = catalog.Get(all[i]);
+            return info;
         }
 
         /// <summary>

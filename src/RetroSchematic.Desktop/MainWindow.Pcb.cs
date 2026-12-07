@@ -58,6 +58,9 @@ namespace RetroSchematic.Desktop
         // the type the chip section under Details shows
         private string _photoChipPinsType = "";
 
+        // the type the chip section names (the 74 number, when the catalogue holds it under another)
+        private string _photoChipPinsShown = "";
+
         // the photo check panel's width, kept while it is hidden
         private GridLength _photoCheckWidth = new(560);
 
@@ -598,7 +601,7 @@ namespace RetroSchematic.Desktop
                 ReviewSideBar.IsVisible = on;
                 PhotoCheckPanel.IsVisible = on;
                 if (!on)
-                    ShowPhotoChipPins("");
+                    ShowPhotoChipPins("", "");
                 // checking needs the chip boxes and the grid in sight: switched on when the panel opens
                 // (the buttons still turn them off)
                 if (on)
@@ -635,7 +638,7 @@ namespace RetroSchematic.Desktop
                 PhotoChipType.Text = "";
                 PhotoChipCode.Text = "";
                 PhotoChipComment.Text = "";
-                ShowPhotoChipPins("");
+                ShowPhotoChipPins("", "");
                 return;
             }
             PhotoChip c = photo.Chips![_photoChipPicked];
@@ -652,7 +655,8 @@ namespace RetroSchematic.Desktop
             PhotoChipCode.Text = c.State != ReviewState.NotChecked || row.DrawingCode.Length == 0 ? c.Code ?? "" : row.DrawingCode;
             PhotoChipComment.Text = c.Comment ?? "";
             ShowPhotoChipDetails(c, row);
-            ShowPhotoChipPins(row.Type);
+            ShowPhotoChipPins(row.CatalogType.Length > 0 ? row.CatalogType : row.Type, row.Type);
+            ShowPhotoChipMarking(c.Print);
         }
 
         // the list of the photo's chips, filtered; the picked one selected
@@ -730,16 +734,19 @@ namespace RetroSchematic.Desktop
         }
 
         // the picked chip's case with its pins on the right of the panel, from the catalogue
-        private void ShowPhotoChipPins(string type)
+        private void ShowPhotoChipPins(string type, string shown)
         {
             _photoChipPinsType = type;
+            _photoChipPinsShown = shown;
             bool on = PhotoCheckPanel.IsVisible;
             PhotoChipSection.IsVisible = on;
             // the chip's row shares the right column with Details only while it shows
             RightStack.RowDefinitions[2].Height = on ? new GridLength(1, GridUnitType.Star) : GridLength.Auto;
             ChipInfo? info = type.Length > 0 ? _session?.Editor.Catalog?.Get(type) : null;
             ChipDiagram? d = info == null ? null : PhotoChipLogical.IsChecked == true ? ChipDiagram.Logical(info) : ChipDiagram.Physical(info);
-            PhotoChipPinsTitle.Text = type.Length == 0 ? "The chip and its pins" : type + (info != null ? ": " + info.Title : "");
+            // a 74189 is in the catalogue as National's 8599: both are named
+            string name = shown.Length > 0 && shown != type ? shown + " (catalogue: " + type + ")" : type;
+            PhotoChipPinsTitle.Text = type.Length == 0 ? "The chip and its pins" : name + (info != null ? ": " + info.Title : "");
             PhotoChipPins.IsVisible = d != null;
             PhotoChipPins.Show(d, type);
             PhotoChipPinsNone.IsVisible = d == null && type.Length > 0;
@@ -750,7 +757,33 @@ namespace RetroSchematic.Desktop
 
         private void OnPhotoCheckFilter(object? sender, RoutedEventArgs e) => ShowPhotoChipBar();
 
-        private void OnPhotoChipWay(object? sender, RoutedEventArgs e) => ShowPhotoChipPins(_photoChipPinsType);
+        // everything the print says, taken apart (maker, type numbers, temperature range, family,
+        // package, date, country, the pieces not understood), each with where its rule comes from;
+        // a foldable part of the chip section
+        private void ShowPhotoChipMarking(string? print)
+        {
+            List<(string Label, string Value)> fields = new();
+            if (string.IsNullOrEmpty(print))
+            {
+                fields.Add(("Print", "not read yet"));
+            }
+            else
+            {
+                (_, BoardPhoto? ph) = FrontPhoto();
+                List<string?> prints = new();
+                for (int i = 0; ph?.Chips != null && i < ph.Chips.Count; i++)
+                    prints.Add(ph.Chips[i].Print);
+                ChipMarking m = ChipMarking.Decode(print, ChipMarking.BoardDecade(prints));
+                fields.Add(("Print", print));
+                if (m.TwoChips)
+                    fields.Add(("", "The print holds two chips; not decoded."));
+                for (int i = 0; i < m.Fields.Count; i++)
+                    fields.Add((m.Fields[i].Kind, m.Fields[i].Printed + " = " + m.Fields[i].Meaning + "  [" + m.Fields[i].Source + "]"));
+            }
+            FillFields(PhotoChipMarking, fields);
+        }
+
+        private void OnPhotoChipWay(object? sender, RoutedEventArgs e) => ShowPhotoChipPins(_photoChipPinsType, _photoChipPinsShown);
 
         private void OnPhotoCheckFilter(object? sender, SelectionChangedEventArgs e)
         {
