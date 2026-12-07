@@ -91,12 +91,14 @@
     {
       "pin": 9,
       "name": "G1",
+      "inverted": true,
       "role": "input",
       "text": "data enable G1: with G1 and G2 both low the D inputs are loaded at the rising clock edge; either high holds (truth table, page 3-62)"
     },
     {
       "pin": 10,
       "name": "G2",
+      "inverted": true,
       "role": "input",
       "text": "data enable G2: with G1 and G2 both low the D inputs are loaded at the rising clock edge; either high holds (truth table, page 3-62)"
     },
@@ -243,7 +245,7 @@
     },
     {
       "what": "setup",
-      "pin": "G1/G2",
+      "pin": "/G1/G2",
       "ref": "CLOCK",
       "minNs": 17
     },
@@ -261,7 +263,7 @@
     },
     {
       "what": "hold",
-      "pin": "G1/G2",
+      "pin": "/G1/G2",
       "ref": "CLOCK",
       "minNs": 2
     },
@@ -292,7 +294,7 @@
       {
         "name": "FF1",
         "kind": "flip-flop",
-        "next": "FF1 = ((G1 OR G2) AND FF1) OR (G1' AND G2' AND D1)",
+        "next": "FF1 = ((/G1 OR /G2) AND FF1) OR (/G1' AND /G2' AND D1)",
         "clock": {
           "pin": "CLOCK",
           "edge": "rising"
@@ -306,7 +308,7 @@
       {
         "name": "FF2",
         "kind": "flip-flop",
-        "next": "FF2 = ((G1 OR G2) AND FF2) OR (G1' AND G2' AND D2)",
+        "next": "FF2 = ((/G1 OR /G2) AND FF2) OR (/G1' AND /G2' AND D2)",
         "clock": {
           "pin": "CLOCK",
           "edge": "rising"
@@ -320,7 +322,7 @@
       {
         "name": "FF3",
         "kind": "flip-flop",
-        "next": "FF3 = ((G1 OR G2) AND FF3) OR (G1' AND G2' AND D3)",
+        "next": "FF3 = ((/G1 OR /G2) AND FF3) OR (/G1' AND /G2' AND D3)",
         "clock": {
           "pin": "CLOCK",
           "edge": "rising"
@@ -334,7 +336,7 @@
       {
         "name": "FF4",
         "kind": "flip-flop",
-        "next": "FF4 = ((G1 OR G2) AND FF4) OR (G1' AND G2' AND D4)",
+        "next": "FF4 = ((/G1 OR /G2) AND FF4) OR (/G1' AND /G2' AND D4)",
         "clock": {
           "pin": "CLOCK",
           "edge": "rising"

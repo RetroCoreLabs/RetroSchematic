@@ -52,6 +52,7 @@
     {
       "pin": 5,
       "name": "S1",
+      "inverted": true,
       "role": "output",
       "outputType": "three-state",
       "enabledBy": "ME",
@@ -66,6 +67,7 @@
     {
       "pin": 7,
       "name": "S2",
+      "inverted": true,
       "role": "output",
       "outputType": "three-state",
       "enabledBy": "ME",
@@ -79,6 +81,7 @@
     {
       "pin": 9,
       "name": "S3",
+      "inverted": true,
       "role": "output",
       "outputType": "three-state",
       "enabledBy": "ME",
@@ -93,6 +96,7 @@
     {
       "pin": 11,
       "name": "S4",
+      "inverted": true,
       "role": "output",
       "outputType": "three-state",
       "enabledBy": "ME",
@@ -157,7 +161,7 @@
   "timing": [
     {
       "from": "A0, A1, A2, A3",
-      "to": "S1, S2, S3, S4",
+      "to": "/S1, /S2, /S3, /S4",
       "edge": "PLH",
       "minNs": null,
       "typNs": 27,
@@ -166,7 +170,7 @@
     },
     {
       "from": "A0, A1, A2, A3",
-      "to": "S1, S2, S3, S4",
+      "to": "/S1, /S2, /S3, /S4",
       "edge": "PHL",
       "minNs": null,
       "typNs": 28,
@@ -175,7 +179,7 @@
     },
     {
       "from": "/ME",
-      "to": "S1, S2, S3, S4",
+      "to": "/S1, /S2, /S3, /S4",
       "edge": "PZH",
       "minNs": null,
       "typNs": 14,
@@ -184,7 +188,7 @@
     },
     {
       "from": "/ME",
-      "to": "S1, S2, S3, S4",
+      "to": "/S1, /S2, /S3, /S4",
       "edge": "PZL",
       "minNs": null,
       "typNs": 19,
@@ -193,7 +197,7 @@
     },
     {
       "from": "/ME",
-      "to": "S1, S2, S3, S4",
+      "to": "/S1, /S2, /S3, /S4",
       "edge": "PHZ",
       "minNs": null,
       "typNs": 12,
@@ -202,7 +206,7 @@
     },
     {
       "from": "/ME",
-      "to": "S1, S2, S3, S4",
+      "to": "/S1, /S2, /S3, /S4",
       "edge": "PLZ",
       "minNs": null,
       "typNs": 21,
@@ -211,7 +215,7 @@
     },
     {
       "from": "/WE",
-      "to": "S1, S2, S3, S4",
+      "to": "/S1, /S2, /S3, /S4",
       "edge": "recovery",
       "minNs": null,
       "typNs": 42,
@@ -289,8 +293,8 @@
     },
     "outputs": [
       {
-        "pin": "S1",
-        "formula": "S1 = NOT (/WE AND M1)",
+        "pin": "/S1",
+        "formula": "/S1 = NOT (/WE AND M1)",
         "type": "three-state",
         "outputEnable": {
           "pins": [
@@ -304,8 +308,8 @@
         "source": "pdf 472-475 (printed 3-127..3-130) - National Semiconductor 1976 TTL Databook"
       },
       {
-        "pin": "S2",
-        "formula": "S2 = NOT (/WE AND M2)",
+        "pin": "/S2",
+        "formula": "/S2 = NOT (/WE AND M2)",
         "type": "three-state",
         "outputEnable": {
           "pins": [
@@ -319,8 +323,8 @@
         "source": "pdf 472-475 (printed 3-127..3-130) - National Semiconductor 1976 TTL Databook"
       },
       {
-        "pin": "S3",
-        "formula": "S3 = NOT (/WE AND M3)",
+        "pin": "/S3",
+        "formula": "/S3 = NOT (/WE AND M3)",
         "type": "three-state",
         "outputEnable": {
           "pins": [
@@ -334,8 +338,8 @@
         "source": "pdf 472-475 (printed 3-127..3-130) - National Semiconductor 1976 TTL Databook"
       },
       {
-        "pin": "S4",
-        "formula": "S4 = NOT (/WE AND M4)",
+        "pin": "/S4",
+        "formula": "/S4 = NOT (/WE AND M4)",
         "type": "three-state",
         "outputEnable": {
           "pins": [

@@ -104,12 +104,14 @@
     {
       "pin": 12,
       "name": "UNITY/CASCADE",
+      "inverted": true,
       "role": "input",
       "text": "Second input of the Y gate. Low forces Y high."
     },
     {
       "pin": 5,
       "name": "Z",
+      "inverted": true,
       "role": "output",
       "outputType": "totem-pole",
       "text": "rate output Z: M pulses per 64 clock pulses, M set by rate inputs A-F; stays high when all rate inputs are low (page 7-102)"
@@ -124,6 +126,7 @@
     {
       "pin": 7,
       "name": "ENABLE OUTPUT",
+      "inverted": true,
       "role": "output",
       "outputType": "totem-pole",
       "text": "enable output; goes to the enable and strobe inputs of the next stage when cascading (page 7-102)"
@@ -132,17 +135,17 @@
   "functions": [
     {
       "output": "5",
-      "formula": "Z = NOT( (CLOCK' AND /STROBE') AND ( (F AND QA') OR (E AND QA AND QB') OR (D AND QA AND QB AND QC') OR (C AND QA AND QB AND QC AND QD') OR (B AND QA AND QB AND QC AND QD AND QE') OR (A AND QA AND QB AND QC AND QD AND QE AND QF') ) )",
+      "formula": "/Z = NOT( (CLOCK' AND /STROBE') AND ( (F AND QA') OR (E AND QA AND QB') OR (D AND QA AND QB AND QC') OR (C AND QA AND QB AND QC AND QD') OR (B AND QA AND QB AND QC AND QD AND QE') OR (A AND QA AND QB AND QC AND QD AND QE AND QF') ) )",
       "text": "Z is a NOR of six rate gates. Each rate gate is open while CLOCK and STROBE are both low and the 6-bit counter is in the state that belongs to that rate bit; rate input F gives 32 pulses per 64 clocks, E 16, D 8, C 4, B 2, A 1. So with the counter enabled Z gives M low pulses per 64 clock pulses, M = 32F + 16E + 8D + 4C + 2B + A, f_out = M * f_in / 64. With all rate inputs low Z stays high. Gate inputs read from the functional block diagram (see unknown)."
     },
     {
       "output": "6",
-      "formula": "Y = NOT(Z AND UNITY/CASCADE)",
+      "formula": "Y = NOT(/Z AND /UNITY/CASCADE)",
       "text": "Y is the complement of Z while UNITY/CASCADE is high (M high pulses per 64 clocks); a low UNITY/CASCADE forces Y high. Tying UNITY/CASCADE to CLOCK with STROBE high passes the clock inverted to Y."
     },
     {
       "output": "7",
-      "formula": "ENABLE OUTPUT = NOT(/ENABLE INPUT' AND QA AND QB AND QC AND QD AND QE AND QF)",
+      "formula": "/ENABLE OUTPUT = NOT(/ENABLE INPUT' AND QA AND QB AND QC AND QD AND QE AND QF)",
       "text": "Goes low once per 64 clocks, when the counter is enabled and reaches all ones (state 63); used as the enable/strobe of the next stage when cascading. Function table gives 1 pulse per 64 clocks. The block diagram (book page 7-103, read at 600 dpi on 2026-11-23) shows exactly seven inputs to this gate: the enable line and QA..QF."
     }
   ],
@@ -166,7 +169,7 @@
   "timing": [
     {
       "from": "/ENABLE INPUT",
-      "to": "ENABLE OUTPUT",
+      "to": "/ENABLE OUTPUT",
       "edge": "PLH",
       "minNs": null,
       "typNs": 13,
@@ -175,7 +178,7 @@
     },
     {
       "from": "/ENABLE INPUT",
-      "to": "ENABLE OUTPUT",
+      "to": "/ENABLE OUTPUT",
       "edge": "PHL",
       "minNs": null,
       "typNs": 14,
@@ -184,7 +187,7 @@
     },
     {
       "from": "/STROBE",
-      "to": "Z",
+      "to": "/Z",
       "edge": "PLH",
       "minNs": null,
       "typNs": 12,
@@ -193,7 +196,7 @@
     },
     {
       "from": "/STROBE",
-      "to": "Z",
+      "to": "/Z",
       "edge": "PHL",
       "minNs": null,
       "typNs": 15,
@@ -220,7 +223,7 @@
     },
     {
       "from": "CLOCK",
-      "to": "Z",
+      "to": "/Z",
       "edge": "PLH",
       "minNs": null,
       "typNs": 12,
@@ -229,7 +232,7 @@
     },
     {
       "from": "CLOCK",
-      "to": "Z",
+      "to": "/Z",
       "edge": "PHL",
       "minNs": null,
       "typNs": 17,
@@ -238,7 +241,7 @@
     },
     {
       "from": "A, B, C, D, E, F",
-      "to": "Z",
+      "to": "/Z",
       "edge": "PLH",
       "minNs": null,
       "typNs": 6,
@@ -247,7 +250,7 @@
     },
     {
       "from": "A, B, C, D, E, F",
-      "to": "Z",
+      "to": "/Z",
       "edge": "PHL",
       "minNs": null,
       "typNs": 9,
@@ -255,7 +258,7 @@
       "conditions": "VCC 5 V, TA 25 C, N = 10, CL 15 pF, RL 400 ohm"
     },
     {
-      "from": "UNITY/CASCADE",
+      "from": "/UNITY/CASCADE",
       "to": "Y",
       "edge": "PLH",
       "minNs": null,
@@ -264,7 +267,7 @@
       "conditions": "VCC 5 V, TA 25 C, N = 10, CL 15 pF, RL 400 ohm"
     },
     {
-      "from": "UNITY/CASCADE",
+      "from": "/UNITY/CASCADE",
       "to": "Y",
       "edge": "PHL",
       "minNs": null,
@@ -292,7 +295,7 @@
     },
     {
       "from": "CLOCK",
-      "to": "ENABLE OUTPUT",
+      "to": "/ENABLE OUTPUT",
       "edge": "PLH",
       "minNs": null,
       "typNs": 19,
@@ -301,7 +304,7 @@
     },
     {
       "from": "CLOCK",
-      "to": "ENABLE OUTPUT",
+      "to": "/ENABLE OUTPUT",
       "edge": "PHL",
       "minNs": null,
       "typNs": 22,
@@ -319,7 +322,7 @@
     },
     {
       "from": "CLEAR",
-      "to": "Z",
+      "to": "/Z",
       "edge": "PHL",
       "minNs": null,
       "typNs": 15,
@@ -486,20 +489,20 @@
     ],
     "outputs": [
       {
-        "pin": "Z",
-        "formula": "Z = NOT( (CLOCK' AND /STROBE') AND ( (F AND QA') OR (E AND QA AND QB') OR (D AND QA AND QB AND QC') OR (C AND QA AND QB AND QC AND QD') OR (B AND QA AND QB AND QC AND QD AND QE') OR (A AND QA AND QB AND QC AND QD AND QE AND QF') ) )",
+        "pin": "/Z",
+        "formula": "/Z = NOT( (CLOCK' AND /STROBE') AND ( (F AND QA') OR (E AND QA AND QB') OR (D AND QA AND QB AND QC') OR (C AND QA AND QB AND QC AND QD') OR (B AND QA AND QB AND QC AND QD AND QE') OR (A AND QA AND QB AND QC AND QD AND QE AND QF') ) )",
         "type": "totem-pole",
         "source": "book pages 7-102 to 7-105 (PDF pages 101-104) - TI The TTL Data Book for Design Engineers (functional block diagram 7-103)"
       },
       {
         "pin": "Y",
-        "formula": "Y = NOT(Z AND UNITY/CASCADE)",
+        "formula": "Y = NOT(/Z AND /UNITY/CASCADE)",
         "type": "totem-pole",
         "source": "book pages 7-102 to 7-105 (PDF pages 101-104) - TI The TTL Data Book for Design Engineers (functional block diagram 7-103)"
       },
       {
-        "pin": "ENABLE OUTPUT",
-        "formula": "ENABLE OUTPUT = NOT(/ENABLE INPUT' AND QA AND QB AND QC AND QD AND QE AND QF)",
+        "pin": "/ENABLE OUTPUT",
+        "formula": "/ENABLE OUTPUT = NOT(/ENABLE INPUT' AND QA AND QB AND QC AND QD AND QE AND QF)",
         "type": "totem-pole",
         "source": "book pages 7-102 to 7-105 (PDF pages 101-104) - TI The TTL Data Book for Design Engineers (functional block diagram 7-103)"
       }

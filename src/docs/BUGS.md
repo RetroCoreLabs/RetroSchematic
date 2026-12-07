@@ -608,9 +608,14 @@ conditions, timing from/to, timing limits, output enables); `pin-rename-truth.js
 new hashes, names only. The card 2A50 split-page marker count went from 162 to 161 because the
 wider 7474 names change the split.
 
-Still open: pins with a bubble that are not marked active at all (as the 74148 outputs were;
-the 74154 and 74138 outputs, the 7489 and 8599 sense outputs, the 7497 UNITY/CASCADE, Z and
-ENABLE OUTPUT, the 8551 G1 and G2 are the ones seen so far).
+Bubbled pins not marked active (2026-12-07), barred from the pictures above: 7489 and 8599
+sense outputs S1-S4 (National pages 2-28, 3-127), 7497 UNITY/CASCADE, Z and ENABLE OUTPUT (TI
+page 7-102), 8551 G1 and G2 (National page 3-62). Ten record keys moved to the new output names
+(/S1 ... /Z, /ENABLE OUTPUT) with their hashes unchanged; five hashes renewed (7497 Y, 8551
+FF1-FF4), names only.
+
+Still open: the rest of the catalogue's bubbled pins that are not marked active (the 74154 and
+74138 outputs are known; the other files are not looked at yet).
 
 ## B23 - most chip timing entries name pins in loose words, so the simulator uses a unit delay (opened 2026-11-29, card chips fixed and checked against the datasheets 2026-11-29, rest open)
 
