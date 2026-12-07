@@ -162,12 +162,6 @@ namespace RetroSchematic.Desktop.Controls
             }
         }
 
-        private IBrush Brush(string key)
-        {
-            if (this.TryFindResource(key, ActualThemeVariant, out object? found) && found is IBrush b)
-                return b;
-            // a missing theme colour shows loudly, as on the drawing (SchematicCanvas)
-            return Brushes.Magenta;
-        }
+        private IBrush Brush(string key) => ThemeBrushes.Get(this, key);
     }
 }

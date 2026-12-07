@@ -922,12 +922,7 @@ namespace RetroSchematic.Desktop.Controls
         /// <returns>
         /// The current theme's brush, or magenta when the key is missing.
         /// </returns>
-        private IBrush Brush(string key)
-        {
-            if (this.TryFindResource(key, ActualThemeVariant, out object? value) && value is IBrush b)
-                return b;
-            return Brushes.Magenta;
-        }
+        private IBrush Brush(string key) => ThemeBrushes.Get(this, key);
 
         private void OnThemeChanged(object? sender, EventArgs e) => InvalidateVisual();
 

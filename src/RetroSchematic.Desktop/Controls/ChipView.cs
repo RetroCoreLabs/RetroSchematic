@@ -297,7 +297,6 @@ namespace RetroSchematic.Desktop.Controls
             }
         }
 
-        private IBrush Brush(string key)
-            => this.TryFindResource(key, ActualThemeVariant, out object? value) && value is IBrush b ? b : Brushes.Magenta;
+        private IBrush Brush(string key) => ThemeBrushes.Get(this, key);
     }
 }
