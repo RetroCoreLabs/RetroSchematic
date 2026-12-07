@@ -584,6 +584,8 @@ namespace RetroSchematic.Desktop
                 px[i] = PcbGrid.ToPhoto(_frontCorners, _pcbTemplate.Size, false, _frontScale, mm[i]);
             ReviewPhotoView.Boxes = new List<PcbBox> { new PcbBox { Ref = code, Owner = code, Corners = px, BoardCorners = mm } };
             ReviewPhotoView.ShowBoxes = true;
+            // the chip bodies found on the photo, the one at this code in the pick colour
+            ReviewPhotoView.Finds = ChipMarks(photo.File, bitmap, _frontCorners, _frontScale, code);
             ReviewPhotoView.PickedRef = code;
             ReviewPhotoView.IsVisible = true;
             _reviewPhotoRect = new Avalonia.Rect(x, y, w, h);

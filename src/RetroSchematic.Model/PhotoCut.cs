@@ -59,6 +59,58 @@ namespace RetroSchematic.Model
         }
 
         /// <summary>
+        /// The position code of a point on the board in mm: the nearest column, and the row whose
+        /// middle is nearest (rows overlap on purpose, so the nearest middle decides).
+        /// </summary>
+        /// <param name="template">
+        /// The board type.
+        /// </param>
+        /// <param name="layout">
+        /// The sheet's pcb section, or null.
+        /// </param>
+        /// <param name="mm">
+        /// The point in mm on the component side.
+        /// </param>
+        /// <returns>
+        /// The code such as 12B; the column and a question mark when the rows are not known, or
+        /// an empty text when the point is off the columns.
+        /// </returns>
+        public static string CodeAt(BoardTemplate template, PcbLayout? layout, GridPoint mm)
+        {
+            GridColumns? c = template.ColumnsFor(layout?.Generation);
+            if (c == null)
+                return "";
+            int best = -1;
+            double bestGap = double.MaxValue;
+            for (int col = c.First; col <= c.Last; col++)
+            {
+                double gap = Math.Abs(c.CentreMm(col, template.Size.WidthMm) - mm.X);
+                if (gap < bestGap)
+                {
+                    bestGap = gap;
+                    best = col;
+                }
+            }
+            if (best < 0 || bestGap > c.PitchMm)
+                return "";
+            List<GridRow>? rows = layout?.Rows ?? template.Rows;
+            string row = "?";
+            double rowGap = double.MaxValue;
+            for (int i = 0; rows != null && i < rows.Count; i++)
+            {
+                if (mm.Y < rows[i].FromMm || mm.Y > rows[i].ToMm)
+                    continue;
+                double gap = Math.Abs(((rows[i].FromMm + rows[i].ToMm) / 2) - mm.Y);
+                if (gap < rowGap)
+                {
+                    rowGap = gap;
+                    row = rows[i].Name;
+                }
+            }
+            return best.ToString(System.Globalization.CultureInfo.InvariantCulture) + row;
+        }
+
+        /// <summary>
         /// The upright rectangle in photo pixels that holds an area in mm, with a margin round it,
         /// cut to the picture.
         /// </summary>

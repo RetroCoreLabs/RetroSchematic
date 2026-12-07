@@ -46,6 +46,9 @@ namespace RetroSchematic.Desktop
         // corners found in a photo, by file, so they are looked for once
         private readonly Dictionary<string, GridPoint[]?> _foundCorners = new(StringComparer.Ordinal);
 
+        // the chip bodies found per photo file (ChipFinder)
+        private readonly Dictionary<string, List<(int X, int Y, int Width, int Height)>> _foundChips = new(StringComparer.Ordinal);
+
         // a drag in edit mode: "move", "size", "turn" a box, or "corner" of the outline
         private string _dragMode = "";
         private BoardSide _dragSide;
@@ -408,6 +411,9 @@ namespace RetroSchematic.Desktop
                 _backFingers = fingers;
             view.Boxes = boxes;
             view.Outline = corners;
+            // the chip bodies found on a component-side photo, labelled with their positions
+            view.Finds = side == BoardSide.Component && photo != null && view.Bitmap != null && corners != null
+                ? ChipMarks(photo.File, view.Bitmap, corners, scale, "") : null;
             if (side == BoardSide.Component)
             {
                 _frontBoxes = boxes;
@@ -444,6 +450,55 @@ namespace RetroSchematic.Desktop
                 }
             }
             return names;
+        }
+
+        // the chip bodies found on a photo (ChipFinder, on a copy about 1000 pixels wide), in the
+        // photo's own pixels; kept per file
+        private List<(int X, int Y, int Width, int Height)> FoundChips(string file, Bitmap bitmap)
+        {
+            if (_foundChips.TryGetValue(file, out List<(int X, int Y, int Width, int Height)>? known))
+                return known;
+            PixelSize full = bitmap.PixelSize;
+            double k = (double)Math.Max(full.Width, full.Height) / ChipFinder.WorkSize;
+            int w = Math.Max(1, (int)Math.Round(full.Width / k)), h = Math.Max(1, (int)Math.Round(full.Height / k));
+            List<(int X, int Y, int Width, int Height)> result = new();
+            using (Bitmap small = bitmap.CreateScaledBitmap(new PixelSize(w, h), BitmapInterpolationMode.MediumQuality))
+            {
+                int stride = w * 4;
+                byte[] pixels = new byte[stride * h];
+                GCHandle pin = GCHandle.Alloc(pixels, GCHandleType.Pinned);
+                try
+                {
+                    small.CopyPixels(new PixelRect(0, 0, w, h), pin.AddrOfPinnedObject(), pixels.Length, stride);
+                }
+                finally
+                {
+                    pin.Free();
+                }
+                List<(int X, int Y, int Width, int Height)> found = ChipFinder.Find(pixels, w, h, stride);
+                for (int i = 0; i < found.Count; i++)
+                    result.Add(((int)(found[i].X * k), (int)(found[i].Y * k), (int)(found[i].Width * k), (int)(found[i].Height * k)));
+            }
+            _foundChips[file] = result;
+            return result;
+        }
+
+        // the found chips as marks labelled with the position each stands at; the one at the
+        // code picked is drawn as picked
+        private List<FindMark> ChipMarks(string file, Bitmap bitmap, GridPoint[] corners, PhotoScale? scale, string pickedCode)
+        {
+            List<FindMark> marks = new();
+            if (_pcbTemplate == null || _session == null)
+                return marks;
+            List<(int X, int Y, int Width, int Height)> found = FoundChips(file, bitmap);
+            for (int i = 0; i < found.Count; i++)
+            {
+                GridPoint centre = new(found[i].X + (found[i].Width / 2.0), found[i].Y + (found[i].Height / 2.0));
+                GridPoint mm = PcbGrid.FromPhoto(corners, _pcbTemplate.Size, false, scale, centre);
+                string code = PhotoCut.CodeAt(_pcbTemplate, _session.Editor.Root.Pcb, mm);
+                marks.Add(new FindMark { Id = i + 1, X = found[i].X, Y = found[i].Y, Width = found[i].Width, Height = found[i].Height, Label = code, Sure = false, Picked = pickedCode.Length > 0 && code == pickedCode });
+            }
+            return marks;
         }
 
         // the board found in a photo (on a small copy of it), or null; kept per file
