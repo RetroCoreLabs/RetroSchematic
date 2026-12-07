@@ -111,6 +111,12 @@ namespace RetroSchematic.Model
         public const string UiRun = "ui-run";
 
         /// <summary>
+        /// Runs the chip finder on a component-side photo and stores the chips found (argument: the
+        /// photo number, 1 first).
+        /// </summary>
+        public const string PhotoChipsFind = "photo-chips-find";
+
+        /// <summary>
         /// The text of the <see cref="Topics"/> answer.
         /// </summary>
         /// <returns>

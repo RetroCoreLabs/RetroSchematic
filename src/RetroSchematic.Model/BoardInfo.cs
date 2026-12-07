@@ -342,6 +342,71 @@ namespace RetroSchematic.Model
         /// Free text: which board, which print version, anything seen on it.
         /// </summary>
         public string? Note { get; set; }
+
+        /// <summary>
+        /// The chips on this photo, as found by the chip finder or drawn by hand, each with what a
+        /// person decided about it, or null when nobody has looked yet.
+        /// </summary>
+        public List<PhotoChip>? Chips { get; set; }
+    }
+
+    /// <summary>
+    /// One chip on a board photo (the "chips" of a photo): its box in the photo's pixels, the
+    /// position it stands at, the type printed on it, and what a person decided.
+    /// </summary>
+    public sealed class PhotoChip
+    {
+        /// <summary>
+        /// Left edge, photo pixels.
+        /// </summary>
+        public int X { get; set; }
+
+        /// <summary>
+        /// Top edge, photo pixels.
+        /// </summary>
+        public int Y { get; set; }
+
+        /// <summary>
+        /// Width, photo pixels.
+        /// </summary>
+        public int Width { get; set; }
+
+        /// <summary>
+        /// Height, photo pixels.
+        /// </summary>
+        public int Height { get; set; }
+
+        /// <summary>
+        /// The position code it stands at (12B), as the grid gives it or a person set it.
+        /// </summary>
+        public string? Code { get; set; }
+
+        /// <summary>
+        /// The type printed on the chip as a person confirmed it (74161), or null.
+        /// </summary>
+        public string? Type { get; set; }
+
+        /// <summary>
+        /// The print as read off the photo by a reader (an AI session through the MCP tools, or a
+        /// person), exactly as read (SN74161N UK 7827), or null. Kept beside the confirmed type.
+        /// </summary>
+        public string? Print { get; set; }
+
+        /// <summary>
+        /// Who or what read the print, and how sure (a model name and "sure" or "unsure").
+        /// </summary>
+        public string? PrintBy { get; set; }
+
+        /// <summary>
+        /// What a person decided about the box: not checked, accepted, rejected, fixed (moved or
+        /// sized), or added (drawn by hand round a chip the finder missed).
+        /// </summary>
+        public ReviewState State { get; set; }
+
+        /// <summary>
+        /// Free text from the person checking it.
+        /// </summary>
+        public string? Comment { get; set; }
     }
 
     /// <summary>

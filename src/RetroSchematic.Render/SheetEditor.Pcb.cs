@@ -136,6 +136,109 @@ namespace RetroSchematic.Render
             Done();
         }
 
+        /// <summary>
+        /// Puts the chips the finder found on a photo into the sheet, keeping every chip a person
+        /// has already decided on (any state but not checked) and replacing only the unchecked ones.
+        /// </summary>
+        /// <param name="index">
+        /// The photo, 0 first.
+        /// </param>
+        /// <param name="found">
+        /// The chips found, not checked.
+        /// </param>
+        /// <returns>
+        /// How many new chips were stored (found ones lying mostly inside a decided chip are left out).
+        /// </returns>
+        public int StorePhotoChips(int index, IReadOnlyList<PhotoChip> found)
+        {
+            // a check of the photo, like the box review: allowed in read-only mode too (SetReviewBox)
+            BoardPhoto p = PhotoAt(index);
+            Snapshot();
+            List<PhotoChip> keep = new();
+            for (int i = 0; p.Chips != null && i < p.Chips.Count; i++)
+            {
+                if (p.Chips[i].State != ReviewState.NotChecked)
+                    keep.Add(p.Chips[i]);
+            }
+            int decided = keep.Count;
+            for (int i = 0; i < found.Count; i++)
+            {
+                bool covered = false;
+                for (int k = 0; k < decided && !covered; k++)
+                    covered = Overlap(found[i], keep[k]) * 2 > found[i].Width * found[i].Height;
+                if (!covered)
+                    keep.Add(found[i]);
+            }
+            p.Chips = keep.Count == 0 ? null : keep;
+            Done();
+            return keep.Count - decided;
+        }
+
+        /// <summary>
+        /// Changes one chip of a photo: any value given replaces the stored one (an empty text
+        /// removes it); the box is changed only when all four numbers are given.
+        /// </summary>
+        /// <param name="index">
+        /// The photo, 0 first.
+        /// </param>
+        /// <param name="chip">
+        /// The chip, 0 first; the count of the photo's chips adds a new one (state added).
+        /// </param>
+        /// <param name="change">
+        /// The values to set; null fields are left as they are (its State is not used).
+        /// </param>
+        /// <param name="state">
+        /// The new verdict, or null to keep it (a new chip is always added).
+        /// </param>
+        public void SetPhotoChip(int index, int chip, PhotoChip change, ReviewState? state)
+        {
+            // a check of the photo, like the box review: allowed in read-only mode too (SetReviewBox)
+            BoardPhoto p = PhotoAt(index);
+            int count = p.Chips?.Count ?? 0;
+            if (chip < 0 || chip > count)
+                throw new SheetEditException("Photo " + (index + 1) + " has no chip " + (chip + 1) + ".");
+            if (chip == count && (change.Width <= 0 || change.Height <= 0))
+                throw new SheetEditException("A new chip needs its box: x, y, width and height.");
+            Snapshot();
+            p.Chips ??= new List<PhotoChip>();
+            if (chip == count)
+                p.Chips.Add(new PhotoChip { State = ReviewState.Added });
+            PhotoChip c = p.Chips[chip];
+            if (change.Width > 0 && change.Height > 0)
+            {
+                c.X = change.X;
+                c.Y = change.Y;
+                c.Width = change.Width;
+                c.Height = change.Height;
+            }
+            c.Code = Text(change.Code, c.Code);
+            c.Type = Text(change.Type, c.Type);
+            c.Print = Text(change.Print, c.Print);
+            c.PrintBy = Text(change.PrintBy, c.PrintBy);
+            c.Comment = Text(change.Comment, c.Comment);
+            if (state is ReviewState st && chip < count)
+                c.State = st;
+            Done();
+        }
+
+        // null keeps the old value, empty removes it
+        private static string? Text(string? given, string? old) => given == null ? old : given.Length == 0 ? null : given;
+
+        private BoardPhoto PhotoAt(int index)
+        {
+            if (Root.Photos == null || index < 0 || index >= Root.Photos.Count)
+                throw new SheetEditException("There is no photo " + (index + 1) + ".");
+            return Root.Photos[index];
+        }
+
+        // the pixels two boxes share
+        private static long Overlap(PhotoChip a, PhotoChip b)
+        {
+            long w = Math.Min(a.X + a.Width, b.X + b.Width) - Math.Max(a.X, b.X);
+            long h = Math.Min(a.Y + a.Height, b.Y + b.Height) - Math.Max(a.Y, b.Y);
+            return w <= 0 || h <= 0 ? 0 : w * h;
+        }
+
         private int IndexOfBox(string reference)
         {
             for (int i = 0; Root.Pcb?.Boxes != null && i < Root.Pcb.Boxes.Count; i++)

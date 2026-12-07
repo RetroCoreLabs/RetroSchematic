@@ -483,13 +483,33 @@ namespace RetroSchematic.Desktop
             return result;
         }
 
-        // the found chips as marks labelled with the position each stands at; the one at the
-        // code picked is drawn as picked
-        private List<FindMark> ChipMarks(string file, Bitmap bitmap, GridPoint[] corners, PhotoScale? scale, string pickedCode)
+        // the chips as marks labelled with the position each stands at: the ones stored on the
+        // photo, else (or with fresh) the ones the finder finds; the one at the code picked is
+        // drawn as picked
+        private List<FindMark> ChipMarks(string file, Bitmap bitmap, GridPoint[] corners, PhotoScale? scale, string pickedCode, bool fresh = false)
         {
             List<FindMark> marks = new();
             if (_pcbTemplate == null || _session == null)
                 return marks;
+            // chips stored on the photo (found once, then checked) win over finding them again
+            List<PhotoChip>? stored = null;
+            for (int p = 0; !fresh && _session.Editor.Root.Photos != null && p < _session.Editor.Root.Photos.Count && stored == null; p++)
+            {
+                if (_session.Editor.Root.Photos[p].File == file)
+                    stored = _session.Editor.Root.Photos[p].Chips;
+            }
+            if (stored != null)
+            {
+                for (int i = 0; i < stored.Count; i++)
+                {
+                    PhotoChip c = stored[i];
+                    if (c.State == ReviewState.Rejected)
+                        continue;
+                    string label = (c.Code ?? "?") + (c.Type != null ? " " + c.Type : c.Print != null ? " \"" + c.Print + "\"?" : "");
+                    marks.Add(new FindMark { Id = i + 1, X = c.X, Y = c.Y, Width = c.Width, Height = c.Height, Label = label, Sure = c.State != ReviewState.NotChecked, Picked = pickedCode.Length > 0 && c.Code == pickedCode });
+                }
+                return marks;
+            }
             List<(int X, int Y, int Width, int Height)> found = FoundChips(file, bitmap);
             for (int i = 0; i < found.Count; i++)
             {

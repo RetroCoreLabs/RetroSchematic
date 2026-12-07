@@ -2,8 +2,8 @@
   "format": "nd-netlist",
   "formatVersion": 1,
   "file": {
-    "revision": 16,
-    "modified": "2026-12-07T10:49:13Z"
+    "revision": 17,
+    "modified": "2026-12-07T13:46:05Z"
   },
   "sheet": {
     "id": "2A02",
@@ -206,7 +206,217 @@
         "place": "http://norsk-data.com/hardware/nd-10/nd-322001.html",
         "confidence": "read",
         "quote": "picture nd-322001-1.jpg on the board's page"
-      }
+      },
+      "chips": [
+        {
+          "x": 1075,
+          "y": 313,
+          "width": 171,
+          "height": 391,
+          "code": "8A",
+          "state": "not-checked"
+        },
+        {
+          "x": 1075,
+          "y": 736,
+          "width": 171,
+          "height": 356,
+          "code": "8B",
+          "state": "not-checked"
+        },
+        {
+          "x": 1075,
+          "y": 1180,
+          "width": 171,
+          "height": 397,
+          "code": "8C",
+          "state": "not-checked"
+        },
+        {
+          "x": 495,
+          "y": 365,
+          "width": 348,
+          "height": 1766,
+          "code": "4C",
+          "state": "not-checked"
+        },
+        {
+          "x": 2102,
+          "y": 800,
+          "width": 255,
+          "height": 600,
+          "code": "15B",
+          "state": "not-checked"
+        },
+        {
+          "x": 400,
+          "y": 379,
+          "width": 156,
+          "height": 379,
+          "code": "3A",
+          "state": "not-checked"
+        },
+        {
+          "x": 104,
+          "y": 519,
+          "width": 179,
+          "height": 394,
+          "code": "1A",
+          "state": "not-checked"
+        },
+        {
+          "x": 2491,
+          "y": 959,
+          "width": 391,
+          "height": 672,
+          "code": "19C",
+          "state": "not-checked"
+        },
+        {
+          "x": 2702,
+          "y": 2009,
+          "width": 165,
+          "height": 185,
+          "code": "19E",
+          "state": "not-checked"
+        },
+        {
+          "x": 1394,
+          "y": 736,
+          "width": 124,
+          "height": 359,
+          "code": "10B",
+          "state": "not-checked"
+        },
+        {
+          "x": 1626,
+          "y": 739,
+          "width": 176,
+          "height": 368,
+          "code": "12B",
+          "state": "not-checked"
+        },
+        {
+          "x": 1626,
+          "y": 1180,
+          "width": 176,
+          "height": 400,
+          "code": "12C",
+          "state": "not-checked"
+        },
+        {
+          "x": 34,
+          "y": 965,
+          "width": 388,
+          "height": 1081,
+          "code": "1C",
+          "state": "not-checked"
+        },
+        {
+          "x": 1360,
+          "y": 1183,
+          "width": 168,
+          "height": 461,
+          "code": "10C",
+          "state": "not-checked"
+        },
+        {
+          "x": 2073,
+          "y": 1452,
+          "width": 290,
+          "height": 606,
+          "code": "15D",
+          "state": "not-checked"
+        },
+        {
+          "x": 1119,
+          "y": 1644,
+          "width": 118,
+          "height": 406,
+          "code": "8D",
+          "state": "not-checked"
+        },
+        {
+          "x": 1397,
+          "y": 1644,
+          "width": 127,
+          "height": 406,
+          "code": "10D",
+          "state": "not-checked"
+        },
+        {
+          "x": 1650,
+          "y": 1647,
+          "width": 150,
+          "height": 406,
+          "code": "12D",
+          "state": "not-checked"
+        },
+        {
+          "x": 2099,
+          "y": 2090,
+          "width": 118,
+          "height": 420,
+          "code": "15E",
+          "state": "not-checked"
+        },
+        {
+          "x": 397,
+          "y": 2093,
+          "width": 162,
+          "height": 423,
+          "code": "3E",
+          "state": "not-checked"
+        },
+        {
+          "x": 1661,
+          "y": 2102,
+          "width": 147,
+          "height": 426,
+          "code": "12E",
+          "state": "not-checked"
+        },
+        {
+          "x": 1104,
+          "y": 2105,
+          "width": 139,
+          "height": 426,
+          "code": "8E",
+          "state": "not-checked"
+        },
+        {
+          "x": 1389,
+          "y": 2108,
+          "width": 139,
+          "height": 423,
+          "code": "10E",
+          "state": "not-checked"
+        },
+        {
+          "x": 2346,
+          "y": 2111,
+          "width": 159,
+          "height": 400,
+          "code": "17E",
+          "state": "not-checked"
+        },
+        {
+          "x": 690,
+          "y": 2125,
+          "width": 118,
+          "height": 382,
+          "code": "5E",
+          "state": "not-checked"
+        },
+        {
+          "x": 2612,
+          "y": 2505,
+          "width": 197,
+          "height": 188,
+          "code": "19E",
+          "state": "not-checked"
+        }
+      ]
     },
     {
       "file": "1002-registers-files/photos/322001-solder-side-I-old.jpg",
@@ -234,7 +444,211 @@
         "place": "http://norsk-data.com/hardware/nd-10/nd-322001.html",
         "confidence": "read",
         "quote": "picture nd-322001-3.jpg on the board's page"
-      }
+      },
+      "corners": [
+        {
+          "x": 57,
+          "y": 52
+        },
+        {
+          "x": 2073,
+          "y": 68
+        },
+        {
+          "x": 2062,
+          "y": 1984
+        },
+        {
+          "x": 58,
+          "y": 1968
+        }
+      ],
+      "chips": [
+        {
+          "x": 800,
+          "y": 242,
+          "width": 134,
+          "height": 546,
+          "code": "8A",
+          "state": "not-checked"
+        },
+        {
+          "x": 800,
+          "y": 840,
+          "width": 134,
+          "height": 285,
+          "code": "8C",
+          "state": "not-checked"
+        },
+        {
+          "x": 800,
+          "y": 1168,
+          "width": 134,
+          "height": 278,
+          "code": "8D",
+          "state": "not-checked"
+        },
+        {
+          "x": 410,
+          "y": 570,
+          "width": 227,
+          "height": 898,
+          "code": "4C",
+          "state": "not-checked"
+        },
+        {
+          "x": 1513,
+          "y": 576,
+          "width": 189,
+          "height": 436,
+          "code": "15B",
+          "state": "not-checked"
+        },
+        {
+          "x": 323,
+          "y": 285,
+          "width": 119,
+          "height": 278,
+          "code": "3A",
+          "state": "not-checked"
+        },
+        {
+          "x": 129,
+          "y": 383,
+          "width": 114,
+          "height": 270,
+          "code": "1A",
+          "state": "not-checked"
+        },
+        {
+          "x": 1891,
+          "y": 393,
+          "width": 117,
+          "height": 272,
+          "code": "19A",
+          "state": "not-checked"
+        },
+        {
+          "x": 1000,
+          "y": 527,
+          "width": 129,
+          "height": 263,
+          "code": "10B",
+          "state": "not-checked"
+        },
+        {
+          "x": 1000,
+          "y": 842,
+          "width": 129,
+          "height": 283,
+          "code": "10C",
+          "state": "not-checked"
+        },
+        {
+          "x": 1000,
+          "y": 1168,
+          "width": 129,
+          "height": 280,
+          "code": "10D",
+          "state": "not-checked"
+        },
+        {
+          "x": 1193,
+          "y": 527,
+          "width": 125,
+          "height": 263,
+          "code": "12B",
+          "state": "not-checked"
+        },
+        {
+          "x": 1193,
+          "y": 842,
+          "width": 125,
+          "height": 283,
+          "code": "12C",
+          "state": "not-checked"
+        },
+        {
+          "x": 1193,
+          "y": 1170,
+          "width": 125,
+          "height": 280,
+          "code": "12D",
+          "state": "not-checked"
+        },
+        {
+          "x": 121,
+          "y": 691,
+          "width": 229,
+          "height": 812,
+          "code": "2C",
+          "state": "not-checked"
+        },
+        {
+          "x": 1793,
+          "y": 712,
+          "width": 214,
+          "height": 474,
+          "code": "18C",
+          "state": "not-checked"
+        },
+        {
+          "x": 1502,
+          "y": 1036,
+          "width": 206,
+          "height": 427,
+          "code": "15D",
+          "state": "not-checked"
+        },
+        {
+          "x": 310,
+          "y": 1444,
+          "width": 129,
+          "height": 317,
+          "code": "3E",
+          "state": "not-checked"
+        },
+        {
+          "x": 806,
+          "y": 1487,
+          "width": 125,
+          "height": 295,
+          "code": "8E",
+          "state": "not-checked"
+        },
+        {
+          "x": 1002,
+          "y": 1489,
+          "width": 121,
+          "height": 287,
+          "code": "10E",
+          "state": "not-checked"
+        },
+        {
+          "x": 1198,
+          "y": 1491,
+          "width": 121,
+          "height": 287,
+          "code": "12E",
+          "state": "not-checked"
+        },
+        {
+          "x": 1504,
+          "y": 1510,
+          "width": 100,
+          "height": 257,
+          "code": "15E",
+          "state": "not-checked"
+        },
+        {
+          "x": 1696,
+          "y": 1513,
+          "width": 106,
+          "height": 257,
+          "code": "17E",
+          "state": "not-checked"
+        }
+      ]
     },
     {
       "file": "1002-registers-files/photos/322001-solder-side-I-new.jpg",

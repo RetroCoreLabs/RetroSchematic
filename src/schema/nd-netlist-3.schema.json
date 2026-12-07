@@ -693,6 +693,61 @@
                 "type": "string"
               }
             }
+          },
+          "chips": {
+            "type": "array",
+            "description": "The chips on this photo, found by the chip finder or drawn by hand, with what a person decided: box in photo pixels, position code, the type confirmed, the print as read and by whom, the verdict and a comment.",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "x",
+                "y",
+                "width",
+                "height",
+                "state"
+              ],
+              "properties": {
+                "x": {
+                  "type": "integer"
+                },
+                "y": {
+                  "type": "integer"
+                },
+                "width": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "height": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "code": {
+                  "type": "string"
+                },
+                "type": {
+                  "type": "string"
+                },
+                "print": {
+                  "type": "string"
+                },
+                "printBy": {
+                  "type": "string"
+                },
+                "state": {
+                  "enum": [
+                    "not-checked",
+                    "accepted",
+                    "rejected",
+                    "fixed",
+                    "added"
+                  ]
+                },
+                "comment": {
+                  "type": "string"
+                }
+              }
+            }
           }
         }
       }

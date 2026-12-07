@@ -134,6 +134,8 @@ namespace RetroSchematic.Desktop
                     return WindowReply.FromText(ReviewStateText());
                 case WindowTopics.UiCommands:
                     return WindowReply.FromText(CommandListText());
+                case WindowTopics.PhotoChipsFind:
+                    return ControlFindChips(argument);
                 case WindowTopics.UiRun:
                     {
                         string? why = RunCommand(argument.Trim());
@@ -227,6 +229,40 @@ namespace RetroSchematic.Desktop
         }
 
         // lines key=value: box, state, comment (empty or missing keeps, '-' removes), x, y, width, height
+        // runs the chip finder on one component-side photo (shown on the PCB front view, so its board
+        // corners are the ones the view uses) and stores the chips found with their position codes
+        private WindowReply ControlFindChips(string argument)
+        {
+            if (_session == null)
+                return WindowReply.FromError("No card is open.");
+            Netlist n = _session.Editor.Root;
+            if (!int.TryParse(argument.Trim(), NumberStyles.Integer, CultureInfo.InvariantCulture, out int photo) || n.Photos == null || photo < 1 || photo > n.Photos.Count)
+                return WindowReply.FromError("Give a photo number from 1 to " + (n.Photos?.Count ?? 0).ToString(CultureInfo.InvariantCulture) + ".");
+            if (n.Photos[photo - 1].Side != BoardSide.Component)
+                return WindowReply.FromError("Photo " + photo.ToString(CultureInfo.InvariantCulture) + " is of the solder side; chips stand on the component side.");
+            List<int> mine = PhotosOf(n, BoardSide.Component);
+            PickPhoto(BoardSide.Component, mine.IndexOf(photo - 1));
+            if (FrontView.Bitmap == null || _frontCorners == null)
+                return WindowReply.FromError("The photo cannot be read: " + FrontView.EmptyText);
+            List<Controls.FindMark> marks = ChipMarks(n.Photos[photo - 1].File, FrontView.Bitmap, _frontCorners, _frontScale, "", fresh: true);
+            List<PhotoChip> found = new();
+            for (int i = 0; i < marks.Count; i++)
+                found.Add(new PhotoChip { X = (int)marks[i].X, Y = (int)marks[i].Y, Width = (int)marks[i].Width, Height = (int)marks[i].Height, Code = marks[i].Label.Length == 0 ? null : marks[i].Label });
+            int stored;
+            try
+            {
+                stored = _session.Editor.StorePhotoChips(photo - 1, found);
+            }
+            catch (SheetEditException ex)
+            {
+                return WindowReply.FromError(ex.Message);
+            }
+            RefreshPcb();
+            return WindowReply.FromText("Found " + found.Count.ToString(CultureInfo.InvariantCulture) + " chips on photo " + photo.ToString(CultureInfo.InvariantCulture)
+                + " (board outline " + _frontCornersFrom + "); stored " + stored.ToString(CultureInfo.InvariantCulture) + " not checked, "
+                + ((n.Photos[photo - 1].Chips?.Count ?? 0) - stored).ToString(CultureInfo.InvariantCulture) + " already decided kept.");
+        }
+
         private WindowReply ControlSet(string argument)
         {
             if (_session == null)
