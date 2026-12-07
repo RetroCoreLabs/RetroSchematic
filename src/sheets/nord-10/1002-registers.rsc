@@ -145,6 +145,43 @@
       }
     }
   },
+  "pcb": {
+    "template": "nord10-card",
+    "rows": [
+      {
+        "name": "A",
+        "fromMm": 12,
+        "toMm": 46
+      },
+      {
+        "name": "B",
+        "fromMm": 34,
+        "toMm": 58
+      },
+      {
+        "name": "C",
+        "fromMm": 57,
+        "toMm": 84
+      },
+      {
+        "name": "D",
+        "fromMm": 83,
+        "toMm": 109
+      },
+      {
+        "name": "E",
+        "fromMm": 109,
+        "toMm": 138
+      }
+    ],
+    "rowsSource": {
+      "kind": "inferred",
+      "document": "component-side photo 322001-component-side-I-old.jpg",
+      "place": "chip bodies measured in mm from the board edges",
+      "confidence": "inferred"
+    },
+    "note": "Rows measured 2026-12-07 from the chip bodies on the old component-side photo (board 156 x 149 mm, fingers included, about 18.4 pixels per mm): tops and bottoms near 17-45 (row A; the 74157 at 1A sits lower than the 7475 at 3A), 37-56, 60-82, 86-108 and 112-133 mm. The rows overlap on purpose: they are used to cut the photo for the box review, and a chip that stands lower than its row-mates must still be inside its own row. Letters matched by the codes read on the drawing: 3A 7475 and 1A 74157 in the top row, 12B 74161, 1D 74157, 17E 74151 in the bottom row."
+  },
   "sources": [
     {
       "file": "1002-registers-files/sources/2A02-p5.png",

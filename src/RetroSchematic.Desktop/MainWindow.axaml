@@ -188,7 +188,7 @@
           <Expander x:Name="ChipSection" Header="Chip info" IsExpanded="True" IsVisible="{Binding #ReviewChipHost.IsVisible}"
                 HorizontalAlignment="Stretch" VerticalAlignment="Stretch" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch">
           <Border x:Name="ReviewChipHost" IsVisible="False">
-            <Grid x:Name="ReviewChipBox" RowDefinitions="Auto,Auto,*">
+            <Grid x:Name="ReviewChipBox" RowDefinitions="Auto,Auto,Auto,*">
               <Grid.Styles>
                 <!-- one colour per pin group: the theme's see-through pin colours (Themes/DrawingColours.cs) -->
                 <Style Selector="DataGridCell.pin-in"><Setter Property="Background" Value="{DynamicResource AppColour.PinInputFill}"/></Style>
@@ -211,7 +211,19 @@
               </ScrollViewer>
               <!-- the pin grid over the picture (side by side in the own window, PlaceReviewChip);
                    drag the bar between them to share the room -->
-              <Grid x:Name="ReviewChipSplit" Grid.Row="2" RowDefinitions="4*,Auto,5*">
+              <!-- the whole component-side photo, zoomed in on the box's position code (PhotoCut) with that cell
+                   marked: the wheel zooms, dragging moves, so the chips round it can be looked at too -->
+              <DockPanel x:Name="ReviewPhotoBox" Grid.Row="2" Margin="0,4" IsVisible="False">
+                <DockPanel DockPanel.Dock="Top">
+                  <Button x:Name="ReviewPhotoAll" DockPanel.Dock="Right" Content="Whole board" Margin="4,0,0,0"
+                          ToolTip.Tip="Shows the whole board photo; picking the next box zooms in on it again"/>
+                  <Button x:Name="ReviewPhotoChip" DockPanel.Dock="Right" Content="Chip"
+                          ToolTip.Tip="Zooms in on the box's position again"/>
+                  <TextBlock x:Name="ReviewPhotoText" FontSize="12" TextWrapping="Wrap" VerticalAlignment="Center"/>
+                </DockPanel>
+                <c:ImageView x:Name="ReviewPhotoView" Height="320" Margin="0,2,0,0" ClipToBounds="True"/>
+              </DockPanel>
+              <Grid x:Name="ReviewChipSplit" Grid.Row="3" RowDefinitions="4*,Auto,5*">
               <!-- the shortlist as a grid over the pin grid, in the own window only (the panel has it as
                    buttons under the Text field); drag between them to share the height -->
               <Grid x:Name="ReviewPinRows" RowDefinitions="Auto,0,Auto,3*">

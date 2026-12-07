@@ -54,6 +54,12 @@ namespace RetroSchematic.Desktop
         // the kind of box the next drag adds (chip or gate), empty when none
         private string _reviewAddKind = "";
         private string _reviewChipShown = "";
+        // the position code, photo and corners the photo piece was cut for, so it is cut once
+        private string _reviewPhotoShown = "";
+
+        // the photo file loaded into the review photo view, and the piece last zoomed to
+        private string _reviewPhotoFile = "";
+        private Avalonia.Rect _reviewPhotoRect;
         private ChipInfo? _reviewChipInfo;
         private string _reviewPinsShown = "";
         private Window? _reviewChipWindow;
@@ -507,6 +513,7 @@ namespace RetroSchematic.Desktop
             if (!known)
                 fields.Add(("Chip", any ? "none known at the box picked: no pin numbers of a chip stand in it, and no code of a known chip was read there" : "none known: pick a box in the list"));
             FillFields(ReviewChip, fields);
+            ShowReviewPhoto(any ? _session!.Editor.Root.ReviewBoxes![_reviewPicked - 1] : null);
             // nothing to show: no empty grid, bar and drawing
             ReviewChipSplit.IsVisible = known;
             FillShortlist(known);
@@ -532,6 +539,64 @@ namespace RetroSchematic.Desktop
             ReviewGates.IsVisible = gates != null;
             ShowChipPicture();
         }
+
+        // the whole component-side photo (the one the PCB view shows), zoomed in on the box's
+        // position code with that cell marked, placed with the board corners the PCB view uses:
+        // saved, found in the photo, or the whole picture - the caption says which, and when the
+        // rows are not measured (then the whole column is marked)
+        private void ShowReviewPhoto(ReviewBox? box)
+        {
+            string code = (box?.Code ?? "").Trim().ToUpperInvariant();
+            Netlist? n = _session?.Editor.Root;
+            List<int> mine = n == null ? new List<int>() : PhotosOf(n, BoardSide.Component);
+            int which = Math.Clamp(PhotoShown(BoardSide.Component), 0, Math.Max(0, mine.Count - 1));
+            BoardPhoto? photo = mine.Count == 0 ? null : n!.Photos![mine[which]];
+            Avalonia.Media.Imaging.Bitmap? bitmap = FrontView.Bitmap;
+            string key = code + "|" + (photo?.File ?? "") + "|" + _frontCornersFrom + "|" + (_frontCorners == null ? "" : _frontCorners[0].ToString() + _frontCorners[2].ToString());
+            if (key == _reviewPhotoShown)
+                return;
+            _reviewPhotoShown = key;
+            if (code.Length == 0 || photo == null || bitmap == null || _frontCorners == null || _pcbTemplate == null)
+            {
+                ReviewPhotoBox.IsVisible = code.Length > 0;
+                ReviewPhotoView.IsVisible = false;
+                ReviewPhotoText.Text = code.Length == 0 ? "" : photo == null ? "Board photo at " + code + ": the card has no component-side photo."
+                    : "Board photo at " + code + ": the board grid is not known (" + (_pcbProblem.Length > 0 ? _pcbProblem : "no board type") + ").";
+                return;
+            }
+            if (!PhotoCut.AreaMm(_pcbTemplate, n!.Pcb, code, out GridPoint[] mm, out bool rowsKnown)
+                || !PhotoCut.Rect(mm, _frontCorners, _pcbTemplate.Size, false, _frontScale, 3, bitmap.PixelSize.Width, bitmap.PixelSize.Height, out int x, out int y, out int w, out int h))
+            {
+                ReviewPhotoBox.IsVisible = true;
+                ReviewPhotoView.IsVisible = false;
+                ReviewPhotoText.Text = "Board photo at " + code + ": not a position on this board's grid.";
+                return;
+            }
+            // the photo is loaded once per photo, not per box
+            if (_reviewPhotoFile != photo.File)
+            {
+                _reviewPhotoFile = photo.File;
+                ReviewPhotoView.SetPicture(PhotoBytes(n, BoardSide.Component, which, out string? problem), problem ?? "");
+            }
+            // the cell marked as the picked box
+            GridPoint[] px = new GridPoint[mm.Length];
+            for (int i = 0; i < mm.Length; i++)
+                px[i] = PcbGrid.ToPhoto(_frontCorners, _pcbTemplate.Size, false, _frontScale, mm[i]);
+            ReviewPhotoView.Boxes = new List<PcbBox> { new PcbBox { Ref = code, Owner = code, Corners = px, BoardCorners = mm } };
+            ReviewPhotoView.ShowBoxes = true;
+            ReviewPhotoView.PickedRef = code;
+            ReviewPhotoView.IsVisible = true;
+            _reviewPhotoRect = new Avalonia.Rect(x, y, w, h);
+            ReviewPhotoView.ZoomTo(x, y, w, h);
+            ReviewPhotoText.Text = "Board photo at " + code + (rowsKnown ? "" : ": the whole column, the rows of this board are not measured yet")
+                + " (board outline " + _frontCornersFrom + (_frontCornersFrom == "saved" ? "" : ", may be off") + ")";
+            ReviewPhotoBox.IsVisible = true;
+        }
+
+        private void OnReviewPhotoChip(object? sender, RoutedEventArgs e)
+            => ReviewPhotoView.ZoomTo(_reviewPhotoRect.X, _reviewPhotoRect.Y, _reviewPhotoRect.Width, _reviewPhotoRect.Height);
+
+        private void OnReviewPhotoAll(object? sender, RoutedEventArgs e) => ReviewPhotoView.Fit();
 
         // the picture of the kind picked: logical, physical, or the gates (for a chip without gates
         // the logical one stands in, and the pick comes back with the next gate chip)

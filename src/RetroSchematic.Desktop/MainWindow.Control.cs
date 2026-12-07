@@ -53,6 +53,9 @@ namespace RetroSchematic.Desktop
                 sb.Append("chip: ").Append(ReviewBoxes.Summary(_session.Editor.Root, ReviewBoxes.KindChip)).Append('\n');
                 sb.Append("gate: ").Append(ReviewBoxes.Summary(_session.Editor.Root, ReviewBoxes.KindGate)).Append('\n');
                 sb.Append("training: ").Append(ReviewBoxes.TrainingLine(_session.Editor.Root).Replace("\n", "; ", StringComparison.Ordinal)).Append('\n');
+                // the board photo under Chip info: its caption and the piece it is zoomed to, in photo pixels
+                if (ReviewPhotoBox.IsVisible)
+                    sb.Append("photo: ").Append(ReviewPhotoText.Text).Append(ReviewPhotoView.IsVisible ? " [zoomed to " + (int)_reviewPhotoRect.Width + " x " + (int)_reviewPhotoRect.Height + " px at " + (int)_reviewPhotoRect.X + "," + (int)_reviewPhotoRect.Y + "]" : "").Append('\n');
             }
             return sb.ToString();
         }

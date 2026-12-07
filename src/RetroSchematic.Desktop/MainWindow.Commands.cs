@@ -89,6 +89,8 @@ namespace RetroSchematic.Desktop
             Add("ui.side.search-clear", "Clear the search", On(SearchClear, OnSearchClear));
             Add("ui.details.review-chip-out", "Own window", On(ReviewChipOut, OnReviewChipOut));
             Add("ui.details.fit", "Fit", On(UiDetailsFit, OnReviewChipFit));
+            Add("ui.review.photo.chip", "Zoom the board photo in on the box's position again", On(ReviewPhotoChip, OnReviewPhotoChip));
+            Add("ui.review.photo.board", "Show the whole board photo", On(ReviewPhotoAll, OnReviewPhotoAll));
             Add("ui.details.review-logical", "Logical", On(ReviewLogical, OnReviewChipWay), On(ReviewPhysical, OnReviewChipWay), On(ReviewGates, OnReviewChipWay));
             Add("ui.details.add", "Add", On(UiDetailsAdd, OnBusAdd));
             Add("ui.details.remove-picked", "Remove picked", On(UiDetailsRemovePicked, OnBusRemove));

@@ -314,6 +314,8 @@ namespace RetroSchematic.Desktop
         // builds the grid boxes again for both photos shown
         private void RefreshPcb()
         {
+            // the board grid may have changed (rows, corners, another card): cut the review photo piece again
+            _reviewPhotoShown = "";
             WirePcbViews();
             UpdatePhotoMarkButtons();
             _frontFingers = new List<EdgeFinger>();
@@ -346,6 +348,9 @@ namespace RetroSchematic.Desktop
                     : "The board type " + _pcbTemplate.Id + " has no columns" + (n.Pcb?.Generation == null ? "" : " for generation " + n.Pcb.Generation) + " (open).";
             Side(BoardSide.Component);
             Side(BoardSide.Solder);
+            // the photo piece under Chip info follows the new corners and rows at once
+            if (_reviewPicked >= 1 && _reviewPicked <= (n.ReviewBoxes?.Count ?? 0))
+                ShowReviewPhoto(n.ReviewBoxes![_reviewPicked - 1]);
             // a pick on the whole-card plane carries its block; the photo knows only the position
             string picked = _session.Selected.StartsWith("part:", StringComparison.Ordinal) ? _session.PartRefOf(_session.Selected) : _pickedSwitch.Length > 0 ? _pickedSwitch : "";
             FrontView.PickedRef = picked;
