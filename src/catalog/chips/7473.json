@@ -30,6 +30,7 @@
     {
       "pin": 2,
       "name": "1CLR",
+      "inverted": true,
       "role": "input",
       "async": true,
       "active": "low",
@@ -61,6 +62,7 @@
     {
       "pin": 6,
       "name": "2CLR",
+      "inverted": true,
       "role": "input",
       "async": true,
       "active": "low",
@@ -157,7 +159,7 @@
   },
   "timing": [
     {
-      "from": "1CLR",
+      "from": "/1CLR",
       "to": "/1Q",
       "edge": "PLH",
       "minNs": null,
@@ -166,7 +168,7 @@
       "conditions": "VCC 5 V, TA 25 C, CL 15 pF, RL 400 ohm"
     },
     {
-      "from": "1CLR",
+      "from": "/1CLR",
       "to": "1Q",
       "edge": "PHL",
       "minNs": null,
@@ -211,7 +213,7 @@
       "conditions": "VCC 5 V, TA 25 C, CL 15 pF, RL 400 ohm"
     },
     {
-      "from": "2CLR",
+      "from": "/2CLR",
       "to": "/2Q",
       "edge": "PLH",
       "minNs": null,
@@ -220,7 +222,7 @@
       "conditions": "VCC 5 V, TA 25 C, CL 15 pF, RL 400 ohm"
     },
     {
-      "from": "2CLR",
+      "from": "/2CLR",
       "to": "2Q",
       "edge": "PHL",
       "minNs": null,
@@ -280,7 +282,7 @@
     },
     {
       "what": "pulse width low",
-      "pin": "CLR",
+      "pin": "/CLR",
       "ref": null,
       "minNs": 25
     },
@@ -327,7 +329,7 @@
           "edge": "falling"
         },
         "clear": {
-          "pin": "1CLR",
+          "pin": "/1CLR",
           "active": "low"
         },
         "source": "5-22 (PDF page 22) - TI The TTL Data Book for Design Engineers (master-slave: J and K are taken while CK is high, the outputs change on the high-to-low edge)"
@@ -341,7 +343,7 @@
           "edge": "falling"
         },
         "clear": {
-          "pin": "2CLR",
+          "pin": "/2CLR",
           "active": "low"
         },
         "source": "5-22 (PDF page 22) - TI The TTL Data Book for Design Engineers (master-slave: J and K are taken while CK is high, the outputs change on the high-to-low edge)"

@@ -334,9 +334,9 @@ namespace RetroSchematic.Tests
             for (int i = 0; i < how.Rows.Count; i++)
                 lines.Add(how.Rows[i].Kind + ": " + how.Rows[i].Text);
             Assert.That(lines, Does.Contain("clock: 1CK up (L->H): FF1 = 1D"));
-            Assert.That(lines, Does.Contain("async: 1PR low: FF1 = 1 at once"));
-            Assert.That(lines, Does.Contain("async: 1CLR low: FF1 = 0 at once"));
-            Assert.That(lines, Does.Contain("output: 1Q = FF1 OR (1PR' AND 1CLR')"));
+            Assert.That(lines, Does.Contain("async: /1PR low: FF1 = 1 at once"));
+            Assert.That(lines, Does.Contain("async: /1CLR low: FF1 = 0 at once"));
+            Assert.That(lines, Does.Contain("output: 1Q = FF1 OR (/1PR' AND /1CLR')"));
             Assert.That(how.Sentence, Does.Contain("2 stored bits changed by 1CK, 2CK"));
         }
 
@@ -445,8 +445,8 @@ namespace RetroSchematic.Tests
 
         private static void Apply(ChipStepper s, bool pr, bool clr, bool ck, bool d)
         {
-            s.Set("1PR", pr);
-            s.Set("1CLR", clr);
+            s.Set("/1PR", pr);
+            s.Set("/1CLR", clr);
             s.Set("1CK", ck);
             s.Set("1D", d);
             s.Step();

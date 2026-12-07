@@ -294,7 +294,9 @@ namespace RetroSchematic.Tests
             // the member pins on it instead of using the card page's stored path. Measured: 159
             // with that change switched off, 162 with it; which three markers changed is not
             // broken down further
-            Assert.That(markers, Is.EqualTo(162));
+            // re-measured 2026-12-07: the 7474 preset and clear pins carry their datasheet bar now
+            // (/1PR, /1CLR), and the wider names change the split by one marker: 161
+            Assert.That(markers, Is.EqualTo(161));
         }
 
         private static string ReplaceFirst(string text, string what, string with)

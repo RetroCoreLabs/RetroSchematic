@@ -79,6 +79,7 @@
     {
       "pin": 11,
       "name": "ENABLE INPUT",
+      "inverted": true,
       "role": "enable",
       "active": "low",
       "controls": [
@@ -90,6 +91,7 @@
     {
       "pin": 10,
       "name": "STROBE",
+      "inverted": true,
       "role": "enable",
       "active": "low",
       "controls": [
@@ -130,7 +132,7 @@
   "functions": [
     {
       "output": "5",
-      "formula": "Z = NOT( (CLOCK' AND STROBE') AND ( (F AND QA') OR (E AND QA AND QB') OR (D AND QA AND QB AND QC') OR (C AND QA AND QB AND QC AND QD') OR (B AND QA AND QB AND QC AND QD AND QE') OR (A AND QA AND QB AND QC AND QD AND QE AND QF') ) )",
+      "formula": "Z = NOT( (CLOCK' AND /STROBE') AND ( (F AND QA') OR (E AND QA AND QB') OR (D AND QA AND QB AND QC') OR (C AND QA AND QB AND QC AND QD') OR (B AND QA AND QB AND QC AND QD AND QE') OR (A AND QA AND QB AND QC AND QD AND QE AND QF') ) )",
       "text": "Z is a NOR of six rate gates. Each rate gate is open while CLOCK and STROBE are both low and the 6-bit counter is in the state that belongs to that rate bit; rate input F gives 32 pulses per 64 clocks, E 16, D 8, C 4, B 2, A 1. So with the counter enabled Z gives M low pulses per 64 clock pulses, M = 32F + 16E + 8D + 4C + 2B + A, f_out = M * f_in / 64. With all rate inputs low Z stays high. Gate inputs read from the functional block diagram (see unknown)."
     },
     {
@@ -140,7 +142,7 @@
     },
     {
       "output": "7",
-      "formula": "ENABLE OUTPUT = NOT(ENABLE INPUT' AND QA AND QB AND QC AND QD AND QE AND QF)",
+      "formula": "ENABLE OUTPUT = NOT(/ENABLE INPUT' AND QA AND QB AND QC AND QD AND QE AND QF)",
       "text": "Goes low once per 64 clocks, when the counter is enabled and reaches all ones (state 63); used as the enable/strobe of the next stage when cascading. Function table gives 1 pulse per 64 clocks. The block diagram (book page 7-103, read at 600 dpi on 2026-11-23) shows exactly seven inputs to this gate: the enable line and QA..QF."
     }
   ],
@@ -163,7 +165,7 @@
   },
   "timing": [
     {
-      "from": "ENABLE INPUT",
+      "from": "/ENABLE INPUT",
       "to": "ENABLE OUTPUT",
       "edge": "PLH",
       "minNs": null,
@@ -172,7 +174,7 @@
       "conditions": "VCC 5 V, TA 25 C, N = 10, CL 15 pF, RL 400 ohm"
     },
     {
-      "from": "ENABLE INPUT",
+      "from": "/ENABLE INPUT",
       "to": "ENABLE OUTPUT",
       "edge": "PHL",
       "minNs": null,
@@ -181,7 +183,7 @@
       "conditions": "VCC 5 V, TA 25 C, N = 10, CL 15 pF, RL 400 ohm"
     },
     {
-      "from": "STROBE",
+      "from": "/STROBE",
       "to": "Z",
       "edge": "PLH",
       "minNs": null,
@@ -190,7 +192,7 @@
       "conditions": "VCC 5 V, TA 25 C, N = 10, CL 15 pF, RL 400 ohm"
     },
     {
-      "from": "STROBE",
+      "from": "/STROBE",
       "to": "Z",
       "edge": "PHL",
       "minNs": null,
@@ -271,7 +273,7 @@
       "conditions": "VCC 5 V, TA 25 C, N = 10, CL 15 pF, RL 400 ohm"
     },
     {
-      "from": "STROBE",
+      "from": "/STROBE",
       "to": "Y",
       "edge": "PLH",
       "minNs": null,
@@ -280,7 +282,7 @@
       "conditions": "VCC 5 V, TA 25 C, N = 10, CL 15 pF, RL 400 ohm"
     },
     {
-      "from": "STROBE",
+      "from": "/STROBE",
       "to": "Y",
       "edge": "PHL",
       "minNs": null,
@@ -363,27 +365,27 @@
     },
     {
       "what": "setup",
-      "pin": "ENABLE INPUT",
+      "pin": "/ENABLE INPUT",
       "ref": "CLOCK rising",
       "minNs": 25
     },
     {
       "what": "setup",
-      "pin": "ENABLE INPUT",
+      "pin": "/ENABLE INPUT",
       "ref": "CLOCK falling edge of the previous clock pulse",
       "minNs": 0,
       "maxNs": "tw(clock) - 10"
     },
     {
       "what": "hold",
-      "pin": "ENABLE INPUT",
+      "pin": "/ENABLE INPUT",
       "ref": "CLOCK rising",
       "minNs": 0,
       "maxNs": "tw(clock) - 10"
     },
     {
       "what": "hold",
-      "pin": "ENABLE INPUT",
+      "pin": "/ENABLE INPUT",
       "ref": "CLOCK falling edge of the previous clock pulse",
       "minNs": 20,
       "maxNs": "tcp - 10"
@@ -400,7 +402,7 @@
       {
         "name": "QA",
         "kind": "counter",
-        "next": "QA = QA XOR (ENABLE INPUT')",
+        "next": "QA = QA XOR (/ENABLE INPUT')",
         "clock": {
           "pin": "CLOCK",
           "edge": "rising"
@@ -414,7 +416,7 @@
       {
         "name": "QB",
         "kind": "counter",
-        "next": "QB = QB XOR (ENABLE INPUT' AND QA)",
+        "next": "QB = QB XOR (/ENABLE INPUT' AND QA)",
         "clock": {
           "pin": "CLOCK",
           "edge": "rising"
@@ -428,7 +430,7 @@
       {
         "name": "QC",
         "kind": "counter",
-        "next": "QC = QC XOR (ENABLE INPUT' AND QA AND QB)",
+        "next": "QC = QC XOR (/ENABLE INPUT' AND QA AND QB)",
         "clock": {
           "pin": "CLOCK",
           "edge": "rising"
@@ -442,7 +444,7 @@
       {
         "name": "QD",
         "kind": "counter",
-        "next": "QD = QD XOR (ENABLE INPUT' AND QA AND QB AND QC)",
+        "next": "QD = QD XOR (/ENABLE INPUT' AND QA AND QB AND QC)",
         "clock": {
           "pin": "CLOCK",
           "edge": "rising"
@@ -456,7 +458,7 @@
       {
         "name": "QE",
         "kind": "counter",
-        "next": "QE = QE XOR (ENABLE INPUT' AND QA AND QB AND QC AND QD)",
+        "next": "QE = QE XOR (/ENABLE INPUT' AND QA AND QB AND QC AND QD)",
         "clock": {
           "pin": "CLOCK",
           "edge": "rising"
@@ -470,7 +472,7 @@
       {
         "name": "QF",
         "kind": "counter",
-        "next": "QF = QF XOR (ENABLE INPUT' AND QA AND QB AND QC AND QD AND QE)",
+        "next": "QF = QF XOR (/ENABLE INPUT' AND QA AND QB AND QC AND QD AND QE)",
         "clock": {
           "pin": "CLOCK",
           "edge": "rising"
@@ -485,7 +487,7 @@
     "outputs": [
       {
         "pin": "Z",
-        "formula": "Z = NOT( (CLOCK' AND STROBE') AND ( (F AND QA') OR (E AND QA AND QB') OR (D AND QA AND QB AND QC') OR (C AND QA AND QB AND QC AND QD') OR (B AND QA AND QB AND QC AND QD AND QE') OR (A AND QA AND QB AND QC AND QD AND QE AND QF') ) )",
+        "formula": "Z = NOT( (CLOCK' AND /STROBE') AND ( (F AND QA') OR (E AND QA AND QB') OR (D AND QA AND QB AND QC') OR (C AND QA AND QB AND QC AND QD') OR (B AND QA AND QB AND QC AND QD AND QE') OR (A AND QA AND QB AND QC AND QD AND QE AND QF') ) )",
         "type": "totem-pole",
         "source": "book pages 7-102 to 7-105 (PDF pages 101-104) - TI The TTL Data Book for Design Engineers (functional block diagram 7-103)"
       },
@@ -497,7 +499,7 @@
       },
       {
         "pin": "ENABLE OUTPUT",
-        "formula": "ENABLE OUTPUT = NOT(ENABLE INPUT' AND QA AND QB AND QC AND QD AND QE AND QF)",
+        "formula": "ENABLE OUTPUT = NOT(/ENABLE INPUT' AND QA AND QB AND QC AND QD AND QE AND QF)",
         "type": "totem-pole",
         "source": "book pages 7-102 to 7-105 (PDF pages 101-104) - TI The TTL Data Book for Design Engineers (functional block diagram 7-103)"
       }

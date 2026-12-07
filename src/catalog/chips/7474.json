@@ -23,6 +23,7 @@
     {
       "pin": 1,
       "name": "1CLR",
+      "inverted": true,
       "role": "input",
       "async": true,
       "active": "low",
@@ -48,6 +49,7 @@
     {
       "pin": 4,
       "name": "1PR",
+      "inverted": true,
       "role": "input",
       "async": true,
       "active": "low",
@@ -95,6 +97,7 @@
     {
       "pin": 10,
       "name": "2PR",
+      "inverted": true,
       "role": "input",
       "async": true,
       "active": "low",
@@ -120,6 +123,7 @@
     {
       "pin": 13,
       "name": "2CLR",
+      "inverted": true,
       "role": "input",
       "async": true,
       "active": "low",
@@ -171,7 +175,7 @@
   },
   "timing": [
     {
-      "from": "1PR",
+      "from": "/1PR",
       "to": "1Q",
       "edge": "PLH",
       "minNs": null,
@@ -180,7 +184,7 @@
       "conditions": "VCC 5 V, TA 25 C, CL 15 pF, RL 400 ohm"
     },
     {
-      "from": "1PR",
+      "from": "/1PR",
       "to": "/1Q",
       "edge": "PHL",
       "minNs": null,
@@ -189,7 +193,7 @@
       "conditions": "VCC 5 V, TA 25 C, CL 15 pF, RL 400 ohm"
     },
     {
-      "from": "1CLR",
+      "from": "/1CLR",
       "to": "/1Q",
       "edge": "PLH",
       "minNs": null,
@@ -198,7 +202,7 @@
       "conditions": "VCC 5 V, TA 25 C, CL 15 pF, RL 400 ohm"
     },
     {
-      "from": "1CLR",
+      "from": "/1CLR",
       "to": "1Q",
       "edge": "PHL",
       "minNs": null,
@@ -243,7 +247,7 @@
       "conditions": "VCC 5 V, TA 25 C, CL 15 pF, RL 400 ohm"
     },
     {
-      "from": "2PR",
+      "from": "/2PR",
       "to": "2Q",
       "edge": "PLH",
       "minNs": null,
@@ -252,7 +256,7 @@
       "conditions": "VCC 5 V, TA 25 C, CL 15 pF, RL 400 ohm"
     },
     {
-      "from": "2PR",
+      "from": "/2PR",
       "to": "/2Q",
       "edge": "PHL",
       "minNs": null,
@@ -261,7 +265,7 @@
       "conditions": "VCC 5 V, TA 25 C, CL 15 pF, RL 400 ohm"
     },
     {
-      "from": "2CLR",
+      "from": "/2CLR",
       "to": "/2Q",
       "edge": "PLH",
       "minNs": null,
@@ -270,7 +274,7 @@
       "conditions": "VCC 5 V, TA 25 C, CL 15 pF, RL 400 ohm"
     },
     {
-      "from": "2CLR",
+      "from": "/2CLR",
       "to": "2Q",
       "edge": "PHL",
       "minNs": null,
@@ -330,13 +334,13 @@
     },
     {
       "what": "pulse width low",
-      "pin": "PR",
+      "pin": "/PR",
       "ref": null,
       "minNs": 30
     },
     {
       "what": "pulse width low",
-      "pin": "CLR",
+      "pin": "/CLR",
       "ref": null,
       "minNs": 30
     },
@@ -385,11 +389,11 @@
           "edge": "rising"
         },
         "set": {
-          "pin": "1PR",
+          "pin": "/1PR",
           "active": "low"
         },
         "clear": {
-          "pin": "1CLR",
+          "pin": "/1CLR",
           "active": "low"
         },
         "whenSetAndClear": "neither wins: Q and Q' are both high while both act; not stable, the bit left when both return high is not given",
@@ -404,11 +408,11 @@
           "edge": "rising"
         },
         "set": {
-          "pin": "2PR",
+          "pin": "/2PR",
           "active": "low"
         },
         "clear": {
-          "pin": "2CLR",
+          "pin": "/2CLR",
           "active": "low"
         },
         "whenSetAndClear": "neither wins: Q and Q' are both high while both act; not stable, the bit left when both return high is not given",
@@ -418,25 +422,25 @@
     "outputs": [
       {
         "pin": "1Q",
-        "formula": "1Q = FF1 OR (1PR' AND 1CLR')",
+        "formula": "1Q = FF1 OR (/1PR' AND /1CLR')",
         "type": "totem-pole",
         "source": "5-22 (PDF page 22) - TI The TTL Data Book for Design Engineers"
       },
       {
         "pin": "/1Q",
-        "formula": "/1Q = NOT FF1 OR (1PR' AND 1CLR')",
+        "formula": "/1Q = NOT FF1 OR (/1PR' AND /1CLR')",
         "type": "totem-pole",
         "source": "5-22 (PDF page 22) - TI The TTL Data Book for Design Engineers"
       },
       {
         "pin": "2Q",
-        "formula": "2Q = FF2 OR (2PR' AND 2CLR')",
+        "formula": "2Q = FF2 OR (/2PR' AND /2CLR')",
         "type": "totem-pole",
         "source": "5-22 (PDF page 22) - TI The TTL Data Book for Design Engineers"
       },
       {
         "pin": "/2Q",
-        "formula": "/2Q = NOT FF2 OR (2PR' AND 2CLR')",
+        "formula": "/2Q = NOT FF2 OR (/2PR' AND /2CLR')",
         "type": "totem-pole",
         "source": "5-22 (PDF page 22) - TI The TTL Data Book for Design Engineers"
       }

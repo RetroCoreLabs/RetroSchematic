@@ -17,6 +17,7 @@
     {
       "pin": 1,
       "name": "1CLR",
+      "inverted": true,
       "role": "input",
       "async": true,
       "active": "low",
@@ -42,6 +43,7 @@
     {
       "pin": 4,
       "name": "1PR",
+      "inverted": true,
       "role": "input",
       "async": true,
       "active": "low",
@@ -89,6 +91,7 @@
     {
       "pin": 10,
       "name": "2PR",
+      "inverted": true,
       "role": "input",
       "async": true,
       "active": "low",
@@ -114,6 +117,7 @@
     {
       "pin": 13,
       "name": "2CLR",
+      "inverted": true,
       "role": "input",
       "async": true,
       "active": "low",
@@ -165,7 +169,7 @@
   },
   "timing": [
     {
-      "from": "*PR",
+      "from": "/*PR",
       "to": "*Q",
       "edge": "PLH",
       "minNs": 2.4,
@@ -174,7 +178,7 @@
       "conditions": "VCC 5 V, TA 25 C, CL 50 pF, RL 500 ohm"
     },
     {
-      "from": "*PR",
+      "from": "/*PR",
       "to": "/*Q",
       "edge": "PHL",
       "minNs": 2.7,
@@ -183,7 +187,7 @@
       "conditions": "VCC 5 V, TA 25 C, CL 50 pF, RL 500 ohm"
     },
     {
-      "from": "*CLR",
+      "from": "/*CLR",
       "to": "/*Q",
       "edge": "PLH",
       "minNs": 2.4,
@@ -192,7 +196,7 @@
       "conditions": "VCC 5 V, TA 25 C, CL 50 pF, RL 500 ohm"
     },
     {
-      "from": "*CLR",
+      "from": "/*CLR",
       "to": "*Q",
       "edge": "PHL",
       "minNs": 2.7,
@@ -234,13 +238,13 @@
     },
     {
       "what": "pulse width low",
-      "pin": "PR",
+      "pin": "/PR",
       "ref": null,
       "minNs": 4
     },
     {
       "what": "pulse width low",
-      "pin": "CLR",
+      "pin": "/CLR",
       "ref": null,
       "minNs": 4
     },
@@ -258,7 +262,7 @@
     },
     {
       "what": "setup",
-      "pin": "PR or CLR inactive (recovery)",
+      "pin": "/PR or /CLR inactive (recovery)",
       "ref": "CK rising",
       "minNs": 2
     },
@@ -299,11 +303,11 @@
           "edge": "rising"
         },
         "set": {
-          "pin": "1PR",
+          "pin": "/1PR",
           "active": "low"
         },
         "clear": {
-          "pin": "1CLR",
+          "pin": "/1CLR",
           "active": "low"
         },
         "whenSetAndClear": "neither wins: Q and Q' are both high while both act; not stable, the bit left when both return high is not given",
@@ -318,11 +322,11 @@
           "edge": "rising"
         },
         "set": {
-          "pin": "2PR",
+          "pin": "/2PR",
           "active": "low"
         },
         "clear": {
-          "pin": "2CLR",
+          "pin": "/2CLR",
           "active": "low"
         },
         "whenSetAndClear": "neither wins: Q and Q' are both high while both act; not stable, the bit left when both return high is not given",
@@ -332,25 +336,25 @@
     "outputs": [
       {
         "pin": "1Q",
-        "formula": "1Q = FF1 OR (1PR' AND 1CLR')",
+        "formula": "1Q = FF1 OR (/1PR' AND /1CLR')",
         "type": "totem-pole",
         "source": "1, 3, 4 (book pages 2-1, 2-3, 2-4) - TI SN54F74/SN74F74 datasheet SDFS046A (March 1987, revised October 1993)"
       },
       {
         "pin": "/1Q",
-        "formula": "/1Q = NOT FF1 OR (1PR' AND 1CLR')",
+        "formula": "/1Q = NOT FF1 OR (/1PR' AND /1CLR')",
         "type": "totem-pole",
         "source": "1, 3, 4 (book pages 2-1, 2-3, 2-4) - TI SN54F74/SN74F74 datasheet SDFS046A (March 1987, revised October 1993)"
       },
       {
         "pin": "2Q",
-        "formula": "2Q = FF2 OR (2PR' AND 2CLR')",
+        "formula": "2Q = FF2 OR (/2PR' AND /2CLR')",
         "type": "totem-pole",
         "source": "1, 3, 4 (book pages 2-1, 2-3, 2-4) - TI SN54F74/SN74F74 datasheet SDFS046A (March 1987, revised October 1993)"
       },
       {
         "pin": "/2Q",
-        "formula": "/2Q = NOT FF2 OR (2PR' AND 2CLR')",
+        "formula": "/2Q = NOT FF2 OR (/2PR' AND /2CLR')",
         "type": "totem-pole",
         "source": "1, 3, 4 (book pages 2-1, 2-3, 2-4) - TI SN54F74/SN74F74 datasheet SDFS046A (March 1987, revised October 1993)"
       }

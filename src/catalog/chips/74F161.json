@@ -35,6 +35,7 @@
     {
       "pin": 1,
       "name": "CLEAR",
+      "inverted": true,
       "role": "input",
       "async": true,
       "active": "low",
@@ -43,6 +44,7 @@
     {
       "pin": 9,
       "name": "LOAD",
+      "inverted": true,
       "role": "input",
       "active": "low",
       "text": "synchronous load: acts at the next rising clock edge"
@@ -181,13 +183,13 @@
       {
         "name": "FA",
         "kind": "counter",
-        "next": "FA = (NOT LOAD AND A) OR (LOAD AND (FA XOR (ENABLE P AND ENABLE T)))",
+        "next": "FA = (NOT /LOAD AND A) OR (/LOAD AND (FA XOR (ENABLE P AND ENABLE T)))",
         "clock": {
           "pin": "CLOCK",
           "edge": "rising"
         },
         "clear": {
-          "pin": "CLEAR",
+          "pin": "/CLEAR",
           "active": "low"
         },
         "source": "1, 3 - TI SN74F161A datasheet SDFS056B (March 1987, revised August 2001)"
@@ -195,13 +197,13 @@
       {
         "name": "FB",
         "kind": "counter",
-        "next": "FB = (NOT LOAD AND B) OR (LOAD AND (FB XOR (ENABLE P AND ENABLE T AND FA)))",
+        "next": "FB = (NOT /LOAD AND B) OR (/LOAD AND (FB XOR (ENABLE P AND ENABLE T AND FA)))",
         "clock": {
           "pin": "CLOCK",
           "edge": "rising"
         },
         "clear": {
-          "pin": "CLEAR",
+          "pin": "/CLEAR",
           "active": "low"
         },
         "source": "1, 3 - TI SN74F161A datasheet SDFS056B (March 1987, revised August 2001)"
@@ -209,13 +211,13 @@
       {
         "name": "FC",
         "kind": "counter",
-        "next": "FC = (NOT LOAD AND C) OR (LOAD AND (FC XOR (ENABLE P AND ENABLE T AND FA AND FB)))",
+        "next": "FC = (NOT /LOAD AND C) OR (/LOAD AND (FC XOR (ENABLE P AND ENABLE T AND FA AND FB)))",
         "clock": {
           "pin": "CLOCK",
           "edge": "rising"
         },
         "clear": {
-          "pin": "CLEAR",
+          "pin": "/CLEAR",
           "active": "low"
         },
         "source": "1, 3 - TI SN74F161A datasheet SDFS056B (March 1987, revised August 2001)"
@@ -223,13 +225,13 @@
       {
         "name": "FD",
         "kind": "counter",
-        "next": "FD = (NOT LOAD AND D) OR (LOAD AND (FD XOR (ENABLE P AND ENABLE T AND FA AND FB AND FC)))",
+        "next": "FD = (NOT /LOAD AND D) OR (/LOAD AND (FD XOR (ENABLE P AND ENABLE T AND FA AND FB AND FC)))",
         "clock": {
           "pin": "CLOCK",
           "edge": "rising"
         },
         "clear": {
-          "pin": "CLEAR",
+          "pin": "/CLEAR",
           "active": "low"
         },
         "source": "1, 3 - TI SN74F161A datasheet SDFS056B (March 1987, revised August 2001)"
@@ -354,7 +356,7 @@
           "conditions": "VCC 5 V, TA 25 C, CL 50 pF, RL 500 ohm"
         },
         {
-          "from": "CLEAR",
+          "from": "/CLEAR",
           "to": "QA, QB, QC, QD",
           "edge": "PHL",
           "minNs": 4.7,
@@ -363,7 +365,7 @@
           "conditions": "VCC 5 V, TA 25 C, CL 50 pF, RL 500 ohm"
         },
         {
-          "from": "CLEAR",
+          "from": "/CLEAR",
           "to": "RIPPLE CARRY OUTPUT",
           "edge": "PHL",
           "minNs": 3.7,
@@ -400,7 +402,7 @@
         },
         {
           "what": "pulse width",
-          "pin": "CLEAR",
+          "pin": "/CLEAR",
           "minNs": 5
         },
         {
@@ -411,13 +413,13 @@
         },
         {
           "what": "setup",
-          "pin": "LOAD (high)",
+          "pin": "/LOAD (high)",
           "ref": "CLOCK",
           "minNs": 11.5
         },
         {
           "what": "setup",
-          "pin": "LOAD (low)",
+          "pin": "/LOAD (low)",
           "ref": "CLOCK",
           "minNs": 9.5
         },
@@ -435,7 +437,7 @@
         },
         {
           "what": "setup",
-          "pin": "CLEAR high (recovery)",
+          "pin": "/CLEAR high (recovery)",
           "ref": "CLOCK",
           "minNs": 6
         },
@@ -447,13 +449,13 @@
         },
         {
           "what": "hold",
-          "pin": "LOAD (high)",
+          "pin": "/LOAD (high)",
           "ref": "CLOCK",
           "minNs": 2
         },
         {
           "what": "hold",
-          "pin": "LOAD (low)",
+          "pin": "/LOAD (low)",
           "ref": "CLOCK",
           "minNs": 0
         },

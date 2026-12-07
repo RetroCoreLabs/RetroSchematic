@@ -23,6 +23,7 @@
     {
       "pin": 2,
       "name": "ME",
+      "inverted": true,
       "role": "enable",
       "active": "low",
       "controls": [
@@ -37,6 +38,7 @@
     {
       "pin": 3,
       "name": "WE",
+      "inverted": true,
       "role": "input",
       "active": "low",
       "text": "WRITE ENABLE: low together with ME low writes D1-D4 into the addressed word; high reads"
@@ -130,22 +132,22 @@
   "functions": [
     {
       "output": "5",
-      "formula": "S1 = NOT (ME' AND WE AND M[D,C,B,A].bit1)",
+      "formula": "S1 = NOT (/ME' AND /WE AND M[D,C,B,A].bit1)",
       "text": "Sense output 1: while reading (ME low, WE high) it is the complement of bit 1 of the addressed word; while writing (ME low, WE low) and while ME is high it is at logical 1 (open-collector off)."
     },
     {
       "output": "7",
-      "formula": "S2 = NOT (ME' AND WE AND M[D,C,B,A].bit2)",
+      "formula": "S2 = NOT (/ME' AND /WE AND M[D,C,B,A].bit2)",
       "text": "Sense output 2: while reading (ME low, WE high) it is the complement of bit 2 of the addressed word; while writing (ME low, WE low) and while ME is high it is at logical 1 (open-collector off)."
     },
     {
       "output": "9",
-      "formula": "S3 = NOT (ME' AND WE AND M[D,C,B,A].bit3)",
+      "formula": "S3 = NOT (/ME' AND /WE AND M[D,C,B,A].bit3)",
       "text": "Sense output 3: while reading (ME low, WE high) it is the complement of bit 3 of the addressed word; while writing (ME low, WE low) and while ME is high it is at logical 1 (open-collector off)."
     },
     {
       "output": "11",
-      "formula": "S4 = NOT (ME' AND WE AND M[D,C,B,A].bit4)",
+      "formula": "S4 = NOT (/ME' AND /WE AND M[D,C,B,A].bit4)",
       "text": "Sense output 4: while reading (ME low, WE high) it is the complement of bit 4 of the addressed word; while writing (ME low, WE low) and while ME is high it is at logical 1 (open-collector off)."
     }
   ],
@@ -162,7 +164,7 @@
   },
   "timing": [
     {
-      "from": "ME",
+      "from": "/ME",
       "to": "S1, S2, S3, S4",
       "edge": "PLH",
       "minNs": null,
@@ -171,7 +173,7 @@
       "conditions": "VCC 5 V, TA 25 C, CL 30 pF, RL1 300 ohm, RL2 600 ohm"
     },
     {
-      "from": "ME",
+      "from": "/ME",
       "to": "S1, S2, S3, S4",
       "edge": "PHL",
       "minNs": null,
@@ -198,7 +200,7 @@
       "conditions": "VCC 5 V, TA 25 C, CL 30 pF, RL1 300 ohm, RL2 600 ohm"
     },
     {
-      "from": "WE",
+      "from": "/WE",
       "to": "S1, S2, S3, S4",
       "edge": "PLH",
       "minNs": null,
@@ -210,26 +212,26 @@
   "timingLimits": [
     {
       "what": "pulse width low",
-      "pin": "WE",
+      "pin": "/WE",
       "ref": null,
       "minNs": 40
     },
     {
       "what": "setup",
       "pin": "D1-D4",
-      "ref": "WE",
+      "ref": "/WE",
       "minNs": 0
     },
     {
       "what": "setup",
       "pin": "A,B,C,D",
-      "ref": "WE",
+      "ref": "/WE",
       "minNs": 0
     },
     {
       "what": "hold",
       "pin": "D1-D4",
-      "ref": "WE",
+      "ref": "/WE",
       "minNs": 0
     },
     {
@@ -273,7 +275,7 @@
         "D4"
       ],
       "write": {
-        "when": "NOT ME AND NOT WE",
+        "when": "NOT /ME AND NOT /WE",
         "edge": "level-high"
       },
       "source": "2-28, 2-29 (PDF pages 175-176) - National Semiconductor TTL Data Book 1976 (truth table; which select input is the least significant bit is not tied in the sheet - see unknown)"
@@ -281,25 +283,25 @@
     "outputs": [
       {
         "pin": "S1",
-        "formula": "S1 = NOT (NOT ME AND WE AND M1)",
+        "formula": "S1 = NOT (NOT /ME AND /WE AND M1)",
         "type": "open-collector",
         "source": "2-28, 2-29 (PDF pages 175-176) - National Semiconductor TTL Data Book 1976"
       },
       {
         "pin": "S2",
-        "formula": "S2 = NOT (NOT ME AND WE AND M2)",
+        "formula": "S2 = NOT (NOT /ME AND /WE AND M2)",
         "type": "open-collector",
         "source": "2-28, 2-29 (PDF pages 175-176) - National Semiconductor TTL Data Book 1976"
       },
       {
         "pin": "S3",
-        "formula": "S3 = NOT (NOT ME AND WE AND M3)",
+        "formula": "S3 = NOT (NOT /ME AND /WE AND M3)",
         "type": "open-collector",
         "source": "2-28, 2-29 (PDF pages 175-176) - National Semiconductor TTL Data Book 1976"
       },
       {
         "pin": "S4",
-        "formula": "S4 = NOT (NOT ME AND WE AND M4)",
+        "formula": "S4 = NOT (NOT /ME AND /WE AND M4)",
         "type": "open-collector",
         "source": "2-28, 2-29 (PDF pages 175-176) - National Semiconductor TTL Data Book 1976"
       }

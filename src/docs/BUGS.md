@@ -569,9 +569,46 @@ and "7" (pin NUMBERS) into "/6" and "/7", because that chip has pins NAMED 0 to 
 `ChipPinNameTests.EveryFunctionOutput_IsPinNumbersOfOutputPins` now checks that every function
 output is pin numbers of output (or analog) pins; it failed on the slip and passes now.
 
-Still open: 25 more files (74165 checked: no bubble on any pin, nothing to change) with a pin marked `active: low` and no bar, plus pins with a bubble that
-are not marked active at all (as the 74148 outputs were, and the 74154 and 74138 outputs are).
-Only each datasheet picture can settle them; docs/PLAN.md lists the work.
+Fifth pass (2026-12-07): the 28 files left with a pin marked `active: low` and no bar, each
+checked against its datasheet picture.
+
+| Files | Barred now | Datasheet picture |
+|---|---|---|
+| 7470, 7472 | CLR, PR | TI 1976 TTL Data Book pages 5-21, 5-22 (bubbles) |
+| 7473 | 1CLR, 2CLR | page 5-22 |
+| 7474, 74LS74, 74S74 | 1PR, 1CLR, 2PR, 2CLR | page 5-22 |
+| 7476 | 1PR, 1CLR, 2PR, 2CLR | page 5-23 |
+| 74LS112, 74S112 | 1PR, 1CLR, 2PR, 2CLR | page 5-34 |
+| 74S114 | CLR, 1PR, 2PR | page 5-34 |
+| 74F74, 74F112 | the PRE and CLR pins | TI sn74f74, sn74f112 page 1 (names drawn with a bar) |
+| 74F161 | CLEAR, LOAD | TI sn74f161a page 1 |
+| 74107 | 1CLR, 2CLR | TI sn54107 page 1 |
+| 74629 | 1EN, 2EN | TI sn74ls629 page 6 ("EN" written with a bar) |
+| 7497 | ENABLE INPUT, STROBE | TI 1976 TTL Data Book page 7-102 |
+| 7489 | ME, WE | National 1976 TTL Databook page 2-28 |
+| 8599 | ME, WE | same book, page 3-127 |
+| 8093 | C1-C4 | same book, page 3-5 |
+| 8123 | G | same book, page 3-13 |
+| 8551 | M, N | same book, page 3-62 |
+
+Checked and left without a bar, because the datasheet draws none: 7496 CLEAR (page 7-95);
+8831, 8833 and 8835, whose pins are named DISABLE (high turns the outputs off; National
+Interface book pages 3-37 and 3-42); TMS6010 ROD and SFD (TI memory book page 152, where DRR
+and TBRL are barred and already were in the file). A catalogue check that fails on every
+active-low pin without a bar would have to name these as datasheet exceptions.
+
+OPEN, the owner to decide: 74165 SHIFT/LOAD (pin 1, page 7-212) and TMS4030 R/W (pin 12, page
+41) have a bar over only half the name (LOAD, W). `inverted` bars a whole name, so the file
+format has no way to write them yet.
+
+The rename wrote `/NAME` wherever a pin is referenced (formulas, next-state formulas, async
+conditions, timing from/to, timing limits, output enables); `pin-rename-truth.json` holds 38
+new hashes, names only. The card 2A50 split-page marker count went from 162 to 161 because the
+wider 7474 names change the split.
+
+Still open: pins with a bubble that are not marked active at all (as the 74148 outputs were;
+the 74154 and 74138 outputs, the 7489 and 8599 sense outputs, the 7497 UNITY/CASCADE, Z and
+ENABLE OUTPUT, the 8551 G1 and G2 are the ones seen so far).
 
 ## B23 - most chip timing entries name pins in loose words, so the simulator uses a unit delay (opened 2026-11-29, card chips fixed and checked against the datasheets 2026-11-29, rest open)
 

@@ -23,6 +23,7 @@
     {
       "pin": 2,
       "name": "ME",
+      "inverted": true,
       "role": "enable",
       "active": "low",
       "controls": [
@@ -37,6 +38,7 @@
     {
       "pin": 3,
       "name": "WE",
+      "inverted": true,
       "role": "input",
       "active": "low",
       "text": "write enable, active low: with ME low, low writes D1-D4 into the addressed word, high reads it (truth table, page 3-127)"
@@ -130,7 +132,7 @@
   "functions": [
     {
       "output": "5,7,9,11",
-      "formula": "Sn = NOT mem[A3..A0][n] when ME' AND WE; Z when ME high",
+      "formula": "Sn = NOT mem[A3..A0][n] when /ME' AND /WE; Z when /ME high",
       "text": "With ME low and WE high, S1..S4 show the COMPLEMENT of the 4-bit word stored at address A3..A0. With ME high the outputs float."
     }
   ],
@@ -172,7 +174,7 @@
       "conditions": "VCC 5 V, TA 25 C, CL 50 pF, RL 400 ohm"
     },
     {
-      "from": "ME",
+      "from": "/ME",
       "to": "S1, S2, S3, S4",
       "edge": "PZH",
       "minNs": null,
@@ -181,7 +183,7 @@
       "conditions": "VCC 5 V, TA 25 C, CL 50 pF, RL 400 ohm"
     },
     {
-      "from": "ME",
+      "from": "/ME",
       "to": "S1, S2, S3, S4",
       "edge": "PZL",
       "minNs": null,
@@ -190,7 +192,7 @@
       "conditions": "VCC 5 V, TA 25 C, CL 50 pF, RL 400 ohm"
     },
     {
-      "from": "ME",
+      "from": "/ME",
       "to": "S1, S2, S3, S4",
       "edge": "PHZ",
       "minNs": null,
@@ -199,7 +201,7 @@
       "conditions": "VCC 5 V, TA 25 C, CL 5 pF, RL 400 ohm"
     },
     {
-      "from": "ME",
+      "from": "/ME",
       "to": "S1, S2, S3, S4",
       "edge": "PLZ",
       "minNs": null,
@@ -208,7 +210,7 @@
       "conditions": "VCC 5 V, TA 25 C, CL 5 pF, RL 400 ohm"
     },
     {
-      "from": "WE",
+      "from": "/WE",
       "to": "S1, S2, S3, S4",
       "edge": "recovery",
       "minNs": null,
@@ -222,34 +224,34 @@
     {
       "what": "setup",
       "pin": "A",
-      "ref": "WE",
+      "ref": "/WE",
       "minNs": 0,
       "typNs": -17
     },
     {
       "what": "setup",
       "pin": "D",
-      "ref": "WE",
+      "ref": "/WE",
       "minNs": 0,
       "typNs": -15
     },
     {
       "what": "hold",
       "pin": "A",
-      "ref": "WE",
+      "ref": "/WE",
       "minNs": 5,
       "typNs": -7
     },
     {
       "what": "hold",
       "pin": "D",
-      "ref": "WE",
+      "ref": "/WE",
       "minNs": 0,
       "typNs": -14
     },
     {
       "what": "pulseWidth",
-      "pin": "WE",
+      "pin": "/WE",
       "ref": null,
       "minNs": 40,
       "typNs": 23
@@ -280,7 +282,7 @@
         "D4"
       ],
       "write": {
-        "when": "NOT ME AND NOT WE",
+        "when": "NOT /ME AND NOT /WE",
         "edge": "level-high"
       },
       "source": "pdf 472-475 (printed 3-127..3-130) - National Semiconductor 1976 TTL Databook (truth table)"
@@ -288,12 +290,12 @@
     "outputs": [
       {
         "pin": "S1",
-        "formula": "S1 = NOT (WE AND M1)",
+        "formula": "S1 = NOT (/WE AND M1)",
         "type": "three-state",
         "outputEnable": {
           "pins": [
             {
-              "pin": "ME",
+              "pin": "/ME",
               "active": "low"
             }
           ],
@@ -303,12 +305,12 @@
       },
       {
         "pin": "S2",
-        "formula": "S2 = NOT (WE AND M2)",
+        "formula": "S2 = NOT (/WE AND M2)",
         "type": "three-state",
         "outputEnable": {
           "pins": [
             {
-              "pin": "ME",
+              "pin": "/ME",
               "active": "low"
             }
           ],
@@ -318,12 +320,12 @@
       },
       {
         "pin": "S3",
-        "formula": "S3 = NOT (WE AND M3)",
+        "formula": "S3 = NOT (/WE AND M3)",
         "type": "three-state",
         "outputEnable": {
           "pins": [
             {
-              "pin": "ME",
+              "pin": "/ME",
               "active": "low"
             }
           ],
@@ -333,12 +335,12 @@
       },
       {
         "pin": "S4",
-        "formula": "S4 = NOT (WE AND M4)",
+        "formula": "S4 = NOT (/WE AND M4)",
         "type": "three-state",
         "outputEnable": {
           "pins": [
             {
-              "pin": "ME",
+              "pin": "/ME",
               "active": "low"
             }
           ],

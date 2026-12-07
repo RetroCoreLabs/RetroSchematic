@@ -17,6 +17,7 @@
     {
       "pin": 1,
       "name": "M",
+      "inverted": true,
       "role": "enable",
       "active": "low",
       "controls": [
@@ -31,6 +32,7 @@
     {
       "pin": 2,
       "name": "N",
+      "inverted": true,
       "role": "enable",
       "active": "low",
       "controls": [
@@ -140,7 +142,7 @@
   "functions": [
     {
       "output": "3,4,5,6",
-      "formula": "Qn = stored bit n when M' AND N'; Z when M OR N",
+      "formula": "Qn = stored bit n when /M' AND /N'; Z when /M OR /N",
       "text": "Each Q shows its flip-flop while M and N are both low; if either is high the outputs float. The flip-flops keep working while the outputs float."
     }
   ],
@@ -190,7 +192,7 @@
       "conditions": "VCC 5 V, TA 25 C, CL 50 pF, RL 400 ohm"
     },
     {
-      "from": "M, N",
+      "from": "/M, /N",
       "to": "Q1, Q2, Q3, Q4",
       "edge": "PZH",
       "minNs": 7,
@@ -199,7 +201,7 @@
       "conditions": "VCC 5 V, TA 25 C, CL 50 pF, RL 400 ohm"
     },
     {
-      "from": "M, N",
+      "from": "/M, /N",
       "to": "Q1, Q2, Q3, Q4",
       "edge": "PZL",
       "minNs": 7,
@@ -208,7 +210,7 @@
       "conditions": "VCC 5 V, TA 25 C, CL 50 pF, RL 400 ohm"
     },
     {
-      "from": "M, N",
+      "from": "/M, /N",
       "to": "Q1, Q2, Q3, Q4",
       "edge": "PHZ",
       "minNs": 3,
@@ -217,7 +219,7 @@
       "conditions": "VCC 5 V, TA 25 C, CL 5 pF, RL 400 ohm"
     },
     {
-      "from": "M, N",
+      "from": "/M, /N",
       "to": "Q1, Q2, Q3, Q4",
       "edge": "PLZ",
       "minNs": 3,
@@ -352,11 +354,11 @@
         "outputEnable": {
           "pins": [
             {
-              "pin": "M",
+              "pin": "/M",
               "active": "low"
             },
             {
-              "pin": "N",
+              "pin": "/N",
               "active": "low"
             }
           ],
@@ -371,11 +373,11 @@
         "outputEnable": {
           "pins": [
             {
-              "pin": "M",
+              "pin": "/M",
               "active": "low"
             },
             {
-              "pin": "N",
+              "pin": "/N",
               "active": "low"
             }
           ],
@@ -390,11 +392,11 @@
         "outputEnable": {
           "pins": [
             {
-              "pin": "M",
+              "pin": "/M",
               "active": "low"
             },
             {
-              "pin": "N",
+              "pin": "/N",
               "active": "low"
             }
           ],
@@ -409,11 +411,11 @@
         "outputEnable": {
           "pins": [
             {
-              "pin": "M",
+              "pin": "/M",
               "active": "low"
             },
             {
-              "pin": "N",
+              "pin": "/N",
               "active": "low"
             }
           ],

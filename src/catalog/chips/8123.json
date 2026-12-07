@@ -108,6 +108,7 @@
     {
       "pin": 15,
       "name": "G",
+      "inverted": true,
       "role": "enable",
       "active": "low",
       "controls": [
@@ -129,7 +130,7 @@
   "functions": [
     {
       "output": "4,7,9,12",
-      "formula": "Yn = (S' AND An) OR (S AND Bn) when G'; Z when G high",
+      "formula": "Yn = (S' AND An) OR (S AND Bn) when /G'; Z when /G high",
       "text": "With G (strobe/enable) low, each Y follows its A input when S is low and its B input when S is high. With G high all four outputs float."
     }
   ],
@@ -179,7 +180,7 @@
       "conditions": "VCC 5 V, TA 25 C, CL 50 pF, RL 400 ohm"
     },
     {
-      "from": "G",
+      "from": "/G",
       "to": "Y1, Y2, Y3, Y4",
       "edge": "PZH",
       "minNs": 9,
@@ -188,7 +189,7 @@
       "conditions": "VCC 5 V, TA 25 C, CL 50 pF, RL 400 ohm"
     },
     {
-      "from": "G",
+      "from": "/G",
       "to": "Y1, Y2, Y3, Y4",
       "edge": "PZL",
       "minNs": 10,
@@ -197,7 +198,7 @@
       "conditions": "VCC 5 V, TA 25 C, CL 50 pF, RL 400 ohm"
     },
     {
-      "from": "G",
+      "from": "/G",
       "to": "Y1, Y2, Y3, Y4",
       "edge": "PHZ",
       "minNs": 4,
@@ -206,7 +207,7 @@
       "conditions": "VCC 5 V, TA 25 C, CL 5 pF, RL 400 ohm"
     },
     {
-      "from": "G",
+      "from": "/G",
       "to": "Y1, Y2, Y3, Y4",
       "edge": "PLZ",
       "minNs": 9,
@@ -231,7 +232,7 @@
         "outputEnable": {
           "pins": [
             {
-              "pin": "G",
+              "pin": "/G",
               "active": "low"
             }
           ],
@@ -246,7 +247,7 @@
         "outputEnable": {
           "pins": [
             {
-              "pin": "G",
+              "pin": "/G",
               "active": "low"
             }
           ],
@@ -261,7 +262,7 @@
         "outputEnable": {
           "pins": [
             {
-              "pin": "G",
+              "pin": "/G",
               "active": "low"
             }
           ],
@@ -276,7 +277,7 @@
         "outputEnable": {
           "pins": [
             {
-              "pin": "G",
+              "pin": "/G",
               "active": "low"
             }
           ],

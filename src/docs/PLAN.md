@@ -7,11 +7,12 @@ Outstanding work only. Finished items are deleted.
 ## Help the person catch misread and misdrawn pins (Ronny, 2026-12-07; in this order)
 
 1. **Bubbles and bars in the chip files.** A datasheet bubble counts as a bar, inputs and outputs
-   (owner, 2026-12-07). Done: 74148, 74150, 74151, 74153, 74LS153, 74157, 74LS157, 74S157 (BUGS.md
-   B22 fourth pass). Left: 37 files with a pin marked `active: low` and no bar, and every chip
-   whose datasheet draws bubbles on pins not marked active at all (74154 and 74138 outputs, for a
-   start). Check each against its datasheet picture (some names are only partly barred: 74165
-   SHIFT/LOAD, TMS4030 R/W). Then add a catalogue check that fails on an active-low pin with no bar.
+   (owner, 2026-12-07). Every file with a pin marked `active: low` is settled (BUGS.md B22
+   fourth and fifth pass). Left: pins with a bubble that are not marked active at all (B22 lists
+   the ones seen: 74154 and 74138 outputs, 7489 and 8599 sense outputs, and more); the two
+   half-barred names (74165 SHIFT/LOAD, TMS4030 R/W), which the owner decides how to write; then
+   a catalogue check that fails on an active-low pin with no bar, naming the datasheet exceptions
+   (7496 CLEAR, 8831, 8833, 8835, TMS6010 ROD and SFD).
 2. **Signal check** (SheetCheck.Signals, not committed yet): push-pull outputs tied together, an
    output on a supply, open collector with no pull-up, inputs with no driver. It must treat a
    line that continues on another page of the card as driven from there before it is shown in the

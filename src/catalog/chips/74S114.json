@@ -41,6 +41,7 @@
     {
       "pin": 1,
       "name": "CLR",
+      "inverted": true,
       "role": "input",
       "async": true,
       "active": "low",
@@ -61,6 +62,7 @@
     {
       "pin": 4,
       "name": "1PR",
+      "inverted": true,
       "role": "input",
       "async": true,
       "active": "low",
@@ -96,6 +98,7 @@
     {
       "pin": 10,
       "name": "2PR",
+      "inverted": true,
       "role": "input",
       "async": true,
       "active": "low",
@@ -159,7 +162,7 @@
   },
   "timing": [
     {
-      "from": "*PR",
+      "from": "/*PR",
       "to": "*Q",
       "edge": "PLH",
       "minNs": null,
@@ -168,7 +171,7 @@
       "conditions": "VCC 5 V, TA 25 C, CL 15 pF, RL 280 ohm"
     },
     {
-      "from": "CLR",
+      "from": "/CLR",
       "to": "1Q, 2Q",
       "edge": "PLH",
       "minNs": null,
@@ -177,7 +180,7 @@
       "conditions": "VCC 5 V, TA 25 C, CL 15 pF, RL 280 ohm"
     },
     {
-      "from": "*PR",
+      "from": "/*PR",
       "to": "/*Q",
       "edge": "PHL",
       "minNs": null,
@@ -186,7 +189,7 @@
       "conditions": "clock high; VCC 5 V, TA 25 C, CL 15 pF, RL 280 ohm"
     },
     {
-      "from": "CLR",
+      "from": "/CLR",
       "to": "1Q, 2Q",
       "edge": "PHL",
       "minNs": null,
@@ -195,7 +198,7 @@
       "conditions": "clock high; VCC 5 V, TA 25 C, CL 15 pF, RL 280 ohm"
     },
     {
-      "from": "*PR",
+      "from": "/*PR",
       "to": "/*Q",
       "edge": "PHL",
       "minNs": null,
@@ -204,7 +207,7 @@
       "conditions": "clock low; VCC 5 V, TA 25 C, CL 15 pF, RL 280 ohm"
     },
     {
-      "from": "CLR",
+      "from": "/CLR",
       "to": "1Q, 2Q",
       "edge": "PHL",
       "minNs": null,
@@ -291,11 +294,11 @@
           "edge": "falling"
         },
         "set": {
-          "pin": "1PR",
+          "pin": "/1PR",
           "active": "low"
         },
         "clear": {
-          "pin": "CLR",
+          "pin": "/CLR",
           "active": "low"
         },
         "whenSetAndClear": "neither wins: Q and Q' are both high while both act; not stable, the bit left when both return high is not given",
@@ -310,11 +313,11 @@
           "edge": "falling"
         },
         "set": {
-          "pin": "2PR",
+          "pin": "/2PR",
           "active": "low"
         },
         "clear": {
-          "pin": "CLR",
+          "pin": "/CLR",
           "active": "low"
         },
         "whenSetAndClear": "neither wins: Q and Q' are both high while both act; not stable, the bit left when both return high is not given",
@@ -324,25 +327,25 @@
     "outputs": [
       {
         "pin": "1Q",
-        "formula": "1Q = FF1 OR (1PR' AND CLR')",
+        "formula": "1Q = FF1 OR (/1PR' AND /CLR')",
         "type": "totem-pole",
         "source": "book page 5-34 (PDF page 34) - TI The TTL Data Book for Design Engineers"
       },
       {
         "pin": "/1Q",
-        "formula": "/1Q = NOT FF1 OR (1PR' AND CLR')",
+        "formula": "/1Q = NOT FF1 OR (/1PR' AND /CLR')",
         "type": "totem-pole",
         "source": "book page 5-34 (PDF page 34) - TI The TTL Data Book for Design Engineers"
       },
       {
         "pin": "2Q",
-        "formula": "2Q = FF2 OR (2PR' AND CLR')",
+        "formula": "2Q = FF2 OR (/2PR' AND /CLR')",
         "type": "totem-pole",
         "source": "book page 5-34 (PDF page 34) - TI The TTL Data Book for Design Engineers"
       },
       {
         "pin": "/2Q",
-        "formula": "/2Q = NOT FF2 OR (2PR' AND CLR')",
+        "formula": "/2Q = NOT FF2 OR (/2PR' AND /CLR')",
         "type": "totem-pole",
         "source": "book page 5-34 (PDF page 34) - TI The TTL Data Book for Design Engineers"
       }

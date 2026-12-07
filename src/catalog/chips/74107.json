@@ -47,6 +47,7 @@
     {
       "pin": 13,
       "name": "1CLR",
+      "inverted": true,
       "role": "input",
       "async": true,
       "active": "low",
@@ -89,6 +90,7 @@
     {
       "pin": 10,
       "name": "2CLR",
+      "inverted": true,
       "role": "input",
       "async": true,
       "active": "low",
@@ -150,7 +152,7 @@
   },
   "timing": [
     {
-      "from": "*CLR",
+      "from": "/*CLR",
       "to": "/*Q",
       "edge": "PLH",
       "minNs": null,
@@ -159,7 +161,7 @@
       "conditions": "VCC 5 V, TA 25 C, CL 15 pF, RL 400 ohm"
     },
     {
-      "from": "*CLR",
+      "from": "/*CLR",
       "to": "*Q",
       "edge": "PHL",
       "minNs": null,
@@ -208,7 +210,7 @@
     },
     {
       "what": "pulse width",
-      "pin": "CLR low",
+      "pin": "/CLR low",
       "minNs": 25,
       "ref": null
     },
@@ -240,7 +242,7 @@
           "edge": "falling"
         },
         "clear": {
-          "pin": "1CLR",
+          "pin": "/1CLR",
           "active": "low"
         },
         "source": "1, 3, 4 - TI SN54107 (master-slave: J and K are taken while CK is high, the outputs change on the high-to-low edge)"
@@ -254,7 +256,7 @@
           "edge": "falling"
         },
         "clear": {
-          "pin": "2CLR",
+          "pin": "/2CLR",
           "active": "low"
         },
         "source": "1, 3, 4 - TI SN54107 (master-slave: J and K are taken while CK is high, the outputs change on the high-to-low edge)"

@@ -28,6 +28,7 @@
     {
       "pin": 2,
       "name": "CLR",
+      "inverted": true,
       "role": "input",
       "async": true,
       "active": "low",
@@ -103,6 +104,7 @@
     {
       "pin": 13,
       "name": "PR",
+      "inverted": true,
       "role": "input",
       "async": true,
       "active": "low",
@@ -145,7 +147,7 @@
   },
   "timing": [
     {
-      "from": "PR",
+      "from": "/PR",
       "to": "Q",
       "edge": "PLH",
       "minNs": null,
@@ -154,7 +156,7 @@
       "conditions": "VCC 5 V, TA 25 C, CL 15 pF, RL 400 ohm"
     },
     {
-      "from": "PR",
+      "from": "/PR",
       "to": "/Q",
       "edge": "PHL",
       "minNs": null,
@@ -163,7 +165,7 @@
       "conditions": "VCC 5 V, TA 25 C, CL 15 pF, RL 400 ohm"
     },
     {
-      "from": "CLR",
+      "from": "/CLR",
       "to": "/Q",
       "edge": "PLH",
       "minNs": null,
@@ -172,7 +174,7 @@
       "conditions": "VCC 5 V, TA 25 C, CL 15 pF, RL 400 ohm"
     },
     {
-      "from": "CLR",
+      "from": "/CLR",
       "to": "Q",
       "edge": "PHL",
       "minNs": null,
@@ -232,13 +234,13 @@
     },
     {
       "what": "pulse width low",
-      "pin": "PR",
+      "pin": "/PR",
       "ref": null,
       "minNs": 25
     },
     {
       "what": "pulse width low",
-      "pin": "CLR",
+      "pin": "/CLR",
       "ref": null,
       "minNs": 25
     },
@@ -285,11 +287,11 @@
           "edge": "falling"
         },
         "set": {
-          "pin": "PR",
+          "pin": "/PR",
           "active": "low"
         },
         "clear": {
-          "pin": "CLR",
+          "pin": "/CLR",
           "active": "low"
         },
         "whenSetAndClear": "neither wins: Q and Q' are both high while both act; not stable, the bit left when both return high is not given",
@@ -299,13 +301,13 @@
     "outputs": [
       {
         "pin": "Q",
-        "formula": "Q = FF1 OR (PR' AND CLR')",
+        "formula": "Q = FF1 OR (/PR' AND /CLR')",
         "type": "totem-pole",
         "source": "5-22 (PDF page 22) - TI The TTL Data Book for Design Engineers (master-slave: J and K are taken while CK is high, the outputs change on the high-to-low edge)"
       },
       {
         "pin": "/Q",
-        "formula": "/Q = NOT FF1 OR (PR' AND CLR')",
+        "formula": "/Q = NOT FF1 OR (/PR' AND /CLR')",
         "type": "totem-pole",
         "source": "5-22 (PDF page 22) - TI The TTL Data Book for Design Engineers (master-slave: J and K are taken while CK is high, the outputs change on the high-to-low edge)"
       }

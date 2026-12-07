@@ -33,7 +33,7 @@ namespace RetroSchematic.Tests
             Assert.That(Min(ff, "setup", "D"), Is.EqualTo(20));
             Assert.That(Min(ff, "hold", "D"), Is.EqualTo(5));
             Assert.That(Min(ff, "pulse width low", "CK"), Is.EqualTo(37));
-            Assert.That(Min(ff, "pulse width low", "PR"), Is.EqualTo(30));
+            Assert.That(Min(ff, "pulse width low", "/PR"), Is.EqualTo(30));
             JsonElement ls = Limits("74LS74.json", "A");
             Assert.That(Min(ls, "setup", "D (high-level data)"), Is.EqualTo(25));
             Assert.That(Min(ls, "setup", "D (low-level data)"), Is.EqualTo(20));
@@ -97,7 +97,7 @@ namespace RetroSchematic.Tests
             Change(s, "P.4", 0, 20);
             Change(s, "P.4", 1, 100);
             Assert.That(s.TimingFaults.Count, Is.EqualTo(1), Faults(s));
-            Assert.That(s.TimingFaults[0].Pin, Is.EqualTo("U1.4 (1PR)"));
+            Assert.That(s.TimingFaults[0].Pin, Is.EqualTo("U1.4 (/1PR)"));
             Assert.That(s.TimingFaults[0].LimitNs, Is.EqualTo(30));
             Assert.That(s.TimingFaults[0].MeasuredPs, Is.EqualTo(20 * Ns));
         }
