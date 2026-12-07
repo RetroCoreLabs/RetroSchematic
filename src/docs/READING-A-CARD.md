@@ -80,7 +80,8 @@ Go over the whole page at 400 dpi in a grid of tiles, then zoom to 1200 dpi roun
       page). A chip whose datasheet cannot be found gets behaviour "none" with the reason.
 - [ ] Each gate: which pins form it, and its kind (nand, nor, not, and-or-invert ...).
 - [ ] Check against the board photo: the chip printed at that grid position on the component
-      side should be the same type.
+      side should be the same type. How the print on a chip is read (maker, 74 number, date
+      code, country) and where each rule comes from: [CHIP-MARKINGS.md](CHIP-MARKINGS.md).
 
 **Passive parts and switches** - the first reading of 2A50 missed these; do not skip them
 
