@@ -95,6 +95,29 @@ namespace RetroSchematic.Desktop.Controls
         public bool ShowOutline { get; set; }
 
         /// <summary>
+        /// The board grid's lines on the photo (picture pixels): the edges between columns and
+        /// between rows, drawn when <see cref="ShowGrid"/> is on.
+        /// </summary>
+        public IReadOnlyList<(GridPoint From, GridPoint To)>? GridLines { get; set; }
+
+        /// <summary>
+        /// The board grid's names (column numbers above and below the board, row letters left and
+        /// right of it) at their places on the photo, drawn when <see cref="ShowGrid"/> is on.
+        /// </summary>
+        public IReadOnlyList<(GridPoint At, string Text)>? GridLabels { get; set; }
+
+        /// <summary>
+        /// True to draw the board grid: <see cref="GridLines"/> and <see cref="GridLabels"/>.
+        /// </summary>
+        public bool ShowGrid { get; set; }
+
+        /// <summary>
+        /// The distance between two neighbouring columns on the photo, in picture pixels: the grid
+        /// names are sized to it so neighbouring numbers never cover each other.
+        /// </summary>
+        public double GridPitch { get; set; }
+
+        /// <summary>
         /// The gold fingers of the board edge on the photo (picture pixels), or null.
         /// </summary>
         public IReadOnlyList<EdgeFinger>? Fingers { get; set; }
@@ -504,7 +527,10 @@ namespace RetroSchematic.Desktop.Controls
                 context.FillRectangle(paper, tag, 3);
                 context.DrawText(t, new Point(tag.X + 3, tag.Y + 1));
             }
-            DrawFinds(context, paper, ink, pc);
+            if (ShowGrid)
+                DrawGrid(context, ac, paper, ink);
+            if (ShowBoxes)
+                DrawFinds(context, paper, ink, pc);
             if (ShowFingers)
                 DrawFingers(context, ac, pc, paper, ink);
             if (ShowOutline && Outline != null && Outline.Count == 4)
@@ -528,10 +554,27 @@ namespace RetroSchematic.Desktop.Controls
                 return;
             Color sure = Brush("UiSuccessBrush", Brushes.SeaGreen) is ISolidColorBrush s1 ? s1.Color : Colors.SeaGreen;
             Color unsure = Brush("UiWarningBrush", Brushes.DarkOrange) is ISolidColorBrush s2 ? s2.Color : Colors.DarkOrange;
+            // the picked one is drawn last, on top, so nothing covers it
+            int picked = -1;
             for (int i = 0; i < Finds.Count; i++)
             {
+                if (Finds[i].Picked)
+                    picked = i;
+            }
+            for (int k = 0; k <= Finds.Count; k++)
+            {
+                int i = k < Finds.Count ? k : picked;
+                if (i < 0 || (k < Finds.Count && i == picked))
+                    continue;
                 FindMark f = Finds[i];
                 Color c = f.Picked ? pickColour : f.Sure ? sure : unsure;
+                if (f.Picked)
+                {
+                    // a wide paper halo under a thick pick-coloured frame: stands out on any photo
+                    Rect around = new Rect(ToScreen(new GridPoint(f.X, f.Y)), ToScreen(new GridPoint(f.X + f.Width, f.Y + f.Height))).Inflate(4);
+                    context.DrawRectangle(null, new Pen(paper, 7), around);
+                    context.DrawRectangle(null, new Pen(new SolidColorBrush(c), 4), around);
+                }
                 Point a = ToScreen(new GridPoint(f.X, f.Y));
                 Point b = ToScreen(new GridPoint(f.X + f.Width, f.Y + f.Height));
                 Rect r = new(a, b);
@@ -544,6 +587,33 @@ namespace RetroSchematic.Desktop.Controls
                 context.FillRectangle(paper, tag, 3);
                 context.DrawRectangle(null, new Pen(new SolidColorBrush(c), 1), tag, 3);
                 context.DrawText(t, new Point(tag.X + 3, tag.Y + 1));
+            }
+        }
+
+        // the board grid: thin lines between the columns and rows, the column numbers above and
+        // below the board and the row letters left and right of it, each on a paper tag
+        private void DrawGrid(DrawingContext context, Color accent, IBrush paper, IBrush ink)
+        {
+            Pen line = new(new SolidColorBrush(Color.FromArgb(0xB0, accent.R, accent.G, accent.B)), 1.2, new DashStyle(new double[] { 5, 3 }, 0));
+            for (int i = 0; GridLines != null && i < GridLines.Count; i++)
+                context.DrawLine(line, ToScreen(GridLines[i].From), ToScreen(GridLines[i].To));
+            Pen frame = new(new SolidColorBrush(accent), 1.5);
+            // the column spacing on screen decides the text size: two digits and the tag's edges
+            // fit in one column, between 8 and 15 points
+            double pitch = GridPitch > 0 ? ToScreen(new GridPoint(GridPitch, 0)).X - ToScreen(new GridPoint(0, 0)).X : 30;
+            double size = Math.Clamp((Math.Abs(pitch) - 6) / 1.3, 8, 15);
+            Typeface bold = new(Typeface.Default.FontFamily, FontStyle.Normal, FontWeight.Bold);
+            for (int i = 0; GridLabels != null && i < GridLabels.Count; i++)
+            {
+                FormattedText t = new(GridLabels[i].Text, System.Globalization.CultureInfo.InvariantCulture, FlowDirection.LeftToRight, bold, size, ink);
+                Point p = ToScreen(GridLabels[i].At);
+                // kept inside the view, like a ruler along its edges, when the board edge is out of sight
+                double half = (t.Width / 2) + 4, halfH = (t.Height / 2) + 1;
+                p = new Point(Math.Clamp(p.X, half, Math.Max(half, Bounds.Width - half)), Math.Clamp(p.Y, halfH, Math.Max(halfH, Bounds.Height - halfH)));
+                Rect tag = new(p.X - half, p.Y - halfH, t.Width + 8, t.Height + 2);
+                context.FillRectangle(paper, tag, 3);
+                context.DrawRectangle(null, frame, tag, 3);
+                context.DrawText(t, new Point(tag.X + 4, tag.Y + 1));
             }
         }
 

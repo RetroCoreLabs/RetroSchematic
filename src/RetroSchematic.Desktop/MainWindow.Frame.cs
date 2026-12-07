@@ -178,7 +178,7 @@ namespace RetroSchematic.Desktop
             Tools.AddGroup("Show", false, Take(TbPinNumbers), Take(TbBoardPositions), Take(TbPortArrows), Take(TbShowBuses));
             Tools.AddGroup("Simulate", false, Take(TbRun), Take(TbPause), Take(TbStep), Take(TbReset), Take(TbPlot));
             // the group name replaces the old "On photos:" label: these mark the PCB photos, they are not views
-            Tools.AddGroup("On photos", false, Take(TbChipBoxes), Take(TbBoardCorners), Take(TbEdgeFingers));
+            Tools.AddGroup("On photos", false, Take(TbChipBoxes), Take(TbBoardCorners), Take(TbEdgeFingers), Take(TbBoardGrid));
             Tools.AddGroup("Chip", false, Take(ChipBox));
 
             // the view switch at the right end of the tab strip (owner's choice: pages as tabs, views as a switch)
@@ -232,7 +232,7 @@ namespace RetroSchematic.Desktop
 
         private void ShowContextBar()
         {
-            bool any = CardBar.IsVisible || PagePickerBar.IsVisible || PhotoPickerBar.IsVisible || PhotoChipBar.IsVisible || ReadBar.IsVisible;
+            bool any = CardBar.IsVisible || PagePickerBar.IsVisible || PhotoPickerBar.IsVisible || ReadBar.IsVisible;
             ContextBar.IsVisible = any && !_contextBarClosed;
         }
 

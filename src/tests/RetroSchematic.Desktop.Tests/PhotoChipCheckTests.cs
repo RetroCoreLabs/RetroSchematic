@@ -29,8 +29,10 @@ namespace RetroSchematic.Tests
             w.Show();
             w.OpenSheet(Sheet1002);
             w.ShowView(MainWindow.ViewFront);
-            StackPanel bar = w.FindControl<StackPanel>("PhotoChipBar")!;
-            Assert.That(bar.IsVisible, Is.True, "the check bar shows on the PCB front");
+            Border bar = w.FindControl<Border>("PhotoCheckPanel")!;
+            Assert.That(bar.IsVisible, Is.True, "the check panel shows on the right of the PCB front, as the drawing check does");
+            Assert.That(w.Front.ShowBoxes && w.Front.ShowGrid, Is.True, "chips and grid are switched on for checking");
+            Assert.That(w.Front.GridLabels, Is.Not.Null.And.Count.GreaterThan(38), "19 column numbers twice, and the row letters");
             Netlist n = w.Session!.Editor.Root;
             // the front view shows the first component photo
             BoardPhoto photo = n.Photos![0];
@@ -43,6 +45,8 @@ namespace RetroSchematic.Tests
             w.Front.ClickAt(new GridPoint(first.X + (first.Width / 2.0), first.Y + (first.Height / 2.0)));
             TextBlock text = w.FindControl<TextBlock>("PhotoChipText")!;
             Assert.That(text.Text, Does.StartWith("Chip 1 at " + first.Code));
+            Assert.That(w.FindControl<DataGrid>("PhotoCheckList")!.SelectedItem, Is.InstanceOf<PhotoChipRow>(), "the list follows the pick");
+            Assert.That(w.FindControl<RetroSchematic.Desktop.Controls.DetailsPanel>("Details")!.PlainText, Does.Contain("Position: " + first.Code), "Details shows the picked chip");
 
             // a type, then Accept: stored, and the next chip not checked is picked
             w.FindControl<TextBox>("PhotoChipType")!.Text = "74157";

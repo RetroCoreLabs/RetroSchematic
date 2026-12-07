@@ -33,8 +33,8 @@ namespace RetroSchematic.Desktop.Tests
             MainWindow w = new();
             w.Show();
             List<Button> buttons = ToolbarButtons(w);
-            // 32 in the tool row groups and the 5 view switches at the end of the tab strip (Settings is the frame's own)
-            Assert.That(buttons.Count, Is.EqualTo(37));
+            // 33 in the tool row groups (Grid added 2026-12-07) and the 5 view switches at the end of the tab strip (Settings is the frame's own)
+            Assert.That(buttons.Count, Is.EqualTo(38));
             for (int i = 0; i < buttons.Count; i++)
             {
                 // the view switcher (Drawing, Original, PCB front, PCB back) is labelled with words

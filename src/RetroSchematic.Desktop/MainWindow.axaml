@@ -415,6 +415,8 @@
                           ToolTip.Tip="Show the board outline the grid is placed on; in edit mode drag a corner to where the board's corner is in the photo (saved per photo)" ToolTip.ShowOnDisabled="True"/>
             <ToggleButton x:Name="TbEdgeFingers" Classes="icon-button view-switch" Content="Fingers" IsEnabled="False"
                           ToolTip.Tip="Edge fingers: label each gold finger of the backplane edge with its pin number and signal (the card's own name where it uses the pin, else the bus catalogue's). Hover for the details, click to pick and trace the signal. In edit mode drag a finger to move the whole row if it is off." ToolTip.ShowOnDisabled="True"/>
+            <ToggleButton x:Name="TbBoardGrid" Classes="icon-button view-switch" Content="Grid" IsEnabled="False"
+                          ToolTip.Tip="Draw the board grid on the PCB photos: a line between every column and row, the column numbers above and below the board and the row letters left and right of it" ToolTip.ShowOnDisabled="True"/>
             <Border Classes="toolbar-divider"/>
             <ComboBox x:Name="ChipBox" Width="140" IsEnabled="False" SelectionChanged="OnChipPicked"
                       VerticalAlignment="Center" ToolTip.Tip="The chip type the Place chip tool puts down"/>
@@ -468,20 +470,6 @@
                     <StackPanel x:Name="PhotoPickerBar" Orientation="Horizontal" Spacing="6" IsVisible="False">
                       <TextBlock Text="Photo" VerticalAlignment="Center"/>
                       <ComboBox x:Name="PhotoPicker" MinWidth="320" SelectionChanged="OnPhotoPicked"/>
-                    </StackPanel>
-                    <!-- checking the chips on the component-side photo: click a chip, then accept (A), reject (R),
-                         not checked (U), next not checked (N); the type field holds the type as you confirm it -->
-                    <StackPanel x:Name="PhotoChipBar" Orientation="Horizontal" Spacing="6" IsVisible="False">
-                      <Button x:Name="PhotoChipFind" Content="Find chips"
-                              ToolTip.Tip="Find the chip bodies on this photo again; every chip you already decided on is kept"/>
-                      <TextBlock x:Name="PhotoChipText" VerticalAlignment="Center" MaxWidth="560" TextWrapping="Wrap"/>
-                      <TextBlock Text="Type" VerticalAlignment="Center"/>
-                      <TextBox x:Name="PhotoChipType" MinWidth="90"
-                               ToolTip.Tip="The type printed on the chip, as you confirm it (74161); Accept stores it"/>
-                      <Button x:Name="PhotoChipAccept" Content="Accept" ToolTip.Tip="The box holds one whole chip and the type is right (A)"/>
-                      <Button x:Name="PhotoChipReject" Content="Reject" ToolTip.Tip="No chip in the box, or two chips in one box (R)"/>
-                      <Button x:Name="PhotoChipReset" Content="Not checked" ToolTip.Tip="Takes your verdict back (U)"/>
-                      <Button x:Name="PhotoChipNext" Content="Next" ToolTip.Tip="Picks the next chip not checked (N)"/>
                     </StackPanel>
                     <!-- assisted reading on the Original view: the page analyser marks what it finds; a click
                          on a find accepts it as a part, wire assist connects a pin at a wire end -->
@@ -649,6 +637,55 @@
                             ToolTip.Tip="A position code has no box (key K): drag a box round it, then type it and press Enter"/>
                   </WrapPanel>
                 </StackPanel>
+                </Grid>
+              </Grid>
+            </Border>
+            <!-- the photo check: the chips found on the component-side photo, checked one by one the same
+                 way as the chip boxes on the drawing (same place, same parts, same keys A R U N) -->
+            <Border x:Name="PhotoCheckPanel" Grid.Column="2" Classes="panel-border" Margin="0,6" Padding="8" IsVisible="False">
+              <Grid RowDefinitions="Auto,*">
+                <StackPanel Spacing="4" Margin="0,0,0,4">
+                  <TextBlock Classes="section" Text="Check chips on the photo"/>
+                  <TextBlock x:Name="PhotoCheckSummary" TextWrapping="Wrap"/>
+                  <StackPanel Orientation="Horizontal" Spacing="6">
+                    <TextBlock Text="Show" VerticalAlignment="Center"/>
+                    <ComboBox x:Name="PhotoCheckFilter" MinWidth="110" SelectionChanged="OnPhotoCheckFilter"
+                              ToolTip.Tip="Show the chips of one state"/>
+                    <Button x:Name="PhotoChipFind" Content="Find chips"
+                            ToolTip.Tip="Find the chip bodies on this photo again; every chip you already decided on is kept"/>
+                  </StackPanel>
+                  <CheckBox x:Name="PhotoCheckHideAccepted" Content="Hide accepted" IsCheckedChanged="OnPhotoCheckFilter"
+                            ToolTip.Tip="Leaves the accepted chips out of the list"/>
+                </StackPanel>
+                <Grid Grid.Row="1" RowDefinitions="*,Auto">
+                  <DataGrid x:Name="PhotoCheckList" AutoGenerateColumns="False" IsReadOnly="True"
+                            SelectionMode="Single" CanUserSortColumns="True" CanUserResizeColumns="True" GridLinesVisibility="All"
+                            RowHeight="24" SelectionChanged="OnPhotoCheckPicked">
+                    <DataGrid.Columns>
+                      <DataGridTextColumn Header="Chip" Binding="{Binding Chip}" SortMemberPath="Chip" x:DataType="d:PhotoChipRow"/>
+                      <DataGridTextColumn Header="Code" Binding="{Binding Code}" SortMemberPath="CodeKey" x:DataType="d:PhotoChipRow"/>
+                      <DataGridTextColumn Header="Type" Binding="{Binding Type}" SortMemberPath="Type" x:DataType="d:PhotoChipRow"/>
+                      <DataGridTextColumn Header="State" Binding="{Binding State}" SortMemberPath="State" x:DataType="d:PhotoChipRow"/>
+                      <DataGridTextColumn Header="Print" Binding="{Binding Print}" SortMemberPath="Print" x:DataType="d:PhotoChipRow"/>
+                      <DataGridTextColumn Header="Note" Binding="{Binding Comment}" SortMemberPath="Comment" x:DataType="d:PhotoChipRow"/>
+                    </DataGrid.Columns>
+                  </DataGrid>
+                  <StackPanel Grid.Row="1" Spacing="4" Margin="0,6,0,0">
+                    <TextBlock x:Name="PhotoChipText" TextWrapping="Wrap" FontWeight="Bold"/>
+                    <DockPanel>
+                      <TextBlock DockPanel.Dock="Left" Text="Type" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                      <TextBox x:Name="PhotoChipType" DockPanel.Dock="Left" MinWidth="90" Margin="0,0,10,0"
+                               ToolTip.Tip="The type printed on the chip, as you confirm it (74161); filled from the print; Accept stores it"/>
+                      <TextBlock DockPanel.Dock="Left" Text="Comment" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                      <TextBox x:Name="PhotoChipComment" AcceptsReturn="True" TextWrapping="Wrap" ToolTip.Tip="What is wrong (stored with the verdict)"/>
+                    </DockPanel>
+                    <WrapPanel>
+                      <Button x:Name="PhotoChipAccept" Content="Accept" Margin="0,0,4,4" ToolTip.Tip="The box holds one whole chip and the type is right (A)"/>
+                      <Button x:Name="PhotoChipReject" Content="Reject" Margin="0,0,4,4" ToolTip.Tip="No chip in the box, or two chips in one box (R)"/>
+                      <Button x:Name="PhotoChipReset" Content="Not checked" Margin="0,0,4,4" ToolTip.Tip="Take the verdict back (U)"/>
+                      <Button x:Name="PhotoChipNext" Content="Next" Margin="0,0,4,4" ToolTip.Tip="Pick the next chip not checked (N)"/>
+                    </WrapPanel>
+                  </StackPanel>
                 </Grid>
               </Grid>
             </Border>

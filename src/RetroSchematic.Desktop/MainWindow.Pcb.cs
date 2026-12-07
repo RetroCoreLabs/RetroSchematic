@@ -52,6 +52,9 @@ namespace RetroSchematic.Desktop
         // the chip picked on the component photo for the photo check, -1 for none
         private int _photoChipPicked = -1;
 
+        // true while the photo check list is filled, so its selection change is not a pick
+        private bool _fillingPhotoCheck;
+
         // a drag in edit mode: "move", "size", "turn" a box, or "corner" of the outline
         private string _dragMode = "";
         private BoardSide _dragSide;
@@ -158,6 +161,10 @@ namespace RetroSchematic.Desktop
             BackView.ShowBoxes = on;
             FrontView.InvalidateVisual();
             BackView.InvalidateVisual();
+            // the button draws two kinds of box: the chips found on the photo, and the grid cell of
+            // every chip read from the drawing; say when the second kind has nothing to draw
+            if (on && _session != null && _session.Editor.Root.Parts.Count == 0)
+                StatusText.Text = "Chips: showing the chips found on the photo. No chips are read from the drawing yet, so there are no drawing boxes to show.";
         }
 
         /// <summary>
@@ -315,9 +322,71 @@ namespace RetroSchematic.Desktop
             TbChipBoxes.IsEnabled = photo;
             TbBoardCorners.IsEnabled = photo;
             TbEdgeFingers.IsEnabled = photo;
+            TbBoardGrid.IsEnabled = photo;
             ChipBoxesItem.IsEnabled = photo;
             BoardCornersItem.IsEnabled = photo;
             EdgeFingersItem.IsEnabled = photo;
+        }
+
+        // the board grid on a photo: a line between every two columns and every two rows (where
+        // two rows overlap, the middle of the overlap), the column numbers above and below the
+        // board and the row letters left and right of it; rows only when the sheet knows them
+        private void BuildGrid(ImageView view, Netlist n, GridPoint[]? corners, bool solder, PhotoScale? scale)
+        {
+            List<(GridPoint From, GridPoint To)> lines = new();
+            List<(GridPoint At, string Text)> labels = new();
+            view.GridLines = lines;
+            view.GridLabels = labels;
+            GridColumns? cols = _pcbTemplate?.ColumnsFor(n.Pcb?.Generation);
+            if (corners == null || cols == null || _pcbTemplate == null)
+                return;
+            BoardSize size = _pcbTemplate.Size;
+            double w = size.WidthMm, h = size.HeightMm, out1 = 4;
+            GridPoint P(double x, double y) => PcbGrid.ToPhoto(corners, size, solder, scale, new GridPoint(x, y));
+            GridPoint c0 = P(cols.CentreMm(cols.First, w), h / 2), c1 = P(cols.CentreMm(cols.First + 1, w), h / 2);
+            view.GridPitch = Math.Sqrt(((c1.X - c0.X) * (c1.X - c0.X)) + ((c1.Y - c0.Y) * (c1.Y - c0.Y)));
+            for (int c = cols.First; c <= cols.Last; c++)
+            {
+                double x = cols.CentreMm(c, w);
+                double edge = x + (cols.PitchMm / 2 * (string.Equals(cols.CountFrom, "right", StringComparison.Ordinal) ? -1 : 1));
+                if (c < cols.Last)
+                    lines.Add((P(edge, 0), P(edge, h)));
+                string t = c.ToString(System.Globalization.CultureInfo.InvariantCulture);
+                labels.Add((P(x, -out1), t));
+                labels.Add((P(x, h + out1), t));
+            }
+            List<GridRow>? rows = n.Pcb?.Rows;
+            for (int r = 0; rows != null && r < rows.Count; r++)
+            {
+                double mid = (rows[r].FromMm + rows[r].ToMm) / 2;
+                labels.Add((P(-out1, mid), rows[r].Name));
+                labels.Add((P(w + out1, mid), rows[r].Name));
+                if (r + 1 < rows.Count)
+                {
+                    double y = (rows[r].ToMm + rows[r + 1].FromMm) / 2;
+                    lines.Add((P(0, y), P(w, y)));
+                }
+            }
+        }
+
+        private void OnToggleBoardGrid(object? sender, RoutedEventArgs e) => SetBoardGrid(TbBoardGrid.IsChecked == true);
+
+        /// <summary>
+        /// Turns the board grid on the PCB photos on or off: lines between the columns and rows,
+        /// column numbers above and below, row letters left and right.
+        /// </summary>
+        /// <param name="on">
+        /// True to draw it.
+        /// </param>
+        public void SetBoardGrid(bool on)
+        {
+            TbBoardGrid.IsChecked = on;
+            FrontView.ShowGrid = on;
+            BackView.ShowGrid = on;
+            FrontView.InvalidateVisual();
+            BackView.InvalidateVisual();
+            if (on && (_session?.Editor.Root.Pcb?.Rows == null || _session.Editor.Root.Pcb!.Rows!.Count == 0))
+                StatusText.Text = "Grid: the columns only; this sheet has no board rows yet (pcb.rows).";
         }
 
         // builds the grid boxes again for both photos shown
@@ -417,6 +486,7 @@ namespace RetroSchematic.Desktop
                 _backFingers = fingers;
             view.Boxes = boxes;
             view.Outline = corners;
+            BuildGrid(view, n, corners, side == BoardSide.Solder, scale);
             // the chip bodies found on a component-side photo, labelled with their positions
             view.Finds = side == BoardSide.Component && photo != null && view.Bitmap != null && corners != null
                 ? ChipMarks(photo.File, view.Bitmap, corners, scale, "") : null;
@@ -504,31 +574,164 @@ namespace RetroSchematic.Desktop
             RefreshPcb();
         }
 
-        // the photo check bar: shown on the PCB front; says what is picked and how far the check is
+        // the photo check panel on the right (same place and parts as the chip-box check on the
+        // drawing): shown on the PCB front when the sheet has a component photo; it lists the
+        // chips, says what is picked, and shows the picked chip in Details
         private void ShowPhotoChipBar()
         {
             (_, BoardPhoto? photo) = FrontPhoto();
-            PhotoChipBar.IsVisible = _view == ViewFront && photo != null;
-            if (photo == null)
+            bool on = _view == ViewFront && photo != null && !ReviewPanel.IsVisible;
+            if (PhotoCheckPanel.IsVisible != on)
+            {
+                ColumnDefinition column = ViewArea.ColumnDefinitions[2];
+                if (!on)
+                    _reviewWidth = column.Width;
+                column.MinWidth = on ? 320 : 0;
+                column.Width = on ? _reviewWidth : new GridLength(0);
+                ReviewSideBar.IsVisible = on;
+                PhotoCheckPanel.IsVisible = on;
+                // checking needs the chip boxes and the grid in sight: switched on when the panel opens
+                // (the buttons still turn them off)
+                if (on)
+                {
+                    SetChipBoxes(true);
+                    SetBoardGrid(true);
+                }
+            }
+            if (!on || photo == null)
                 return;
-            int all = photo.Chips?.Count ?? 0, left = 0;
+            if (PhotoCheckFilter.ItemCount == 0)
+            {
+                PhotoCheckFilter.ItemsSource = new[] { "all", "not checked", "accepted", "rejected", "fixed", "added" };
+                PhotoCheckFilter.SelectedIndex = 0;
+            }
+            int all = photo.Chips?.Count ?? 0, left = 0, accepted = 0, rejected = 0;
             for (int i = 0; i < all; i++)
-                left += photo.Chips![i].State == ReviewState.NotChecked ? 1 : 0;
-            string count = all == 0 ? "No chips stored on this photo: Find chips looks for them." : left + " of " + all + " chips not checked.";
+            {
+                ReviewState st = photo.Chips![i].State;
+                left += st == ReviewState.NotChecked ? 1 : 0;
+                accepted += st == ReviewState.Accepted ? 1 : 0;
+                rejected += st == ReviewState.Rejected ? 1 : 0;
+            }
+            PhotoCheckSummary.Text = all == 0
+                ? "No chips stored on this photo yet: Find chips looks for them."
+                : all + " chips: " + left + " not checked, " + accepted + " accepted, " + rejected + " rejected. Click a chip on the photo or in the list; A accepts, R rejects, U takes it back, N goes to the next. Ctrl+S saves.";
+            FillPhotoCheckList(photo);
             if (_photoChipPicked < 0 || _photoChipPicked >= all)
             {
                 _photoChipPicked = -1;
-                PhotoChipText.Text = count + (all > 0 ? " Click a chip on the photo." : "");
+                PhotoChipText.Text = all > 0 ? "No chip picked." : "";
                 PhotoChipType.Text = "";
-                ShowContextBar();
+                PhotoChipComment.Text = "";
                 return;
             }
             PhotoChip c = photo.Chips![_photoChipPicked];
-            PhotoChipText.Text = "Chip " + (_photoChipPicked + 1) + " at " + (c.Code ?? "?") + ": " + ReviewBoxes.Word(c.State)
-                + (c.Print == null ? "" : ", print \"" + c.Print + "\" (" + (c.PrintBy ?? "read") + ")")
-                + (c.Comment == null ? "" : ", " + c.Comment) + ". " + count;
+            PhotoChipText.Text = "Chip " + (_photoChipPicked + 1) + " at " + (c.Code ?? "?") + ": " + ReviewBoxes.Word(c.State);
             PhotoChipType.Text = c.Type ?? GuessType(c.Print);
-            ShowContextBar();
+            PhotoChipComment.Text = c.Comment ?? "";
+            ShowPhotoChipDetails(c);
+        }
+
+        // the list of the photo's chips, filtered; the picked one selected
+        private void FillPhotoCheckList(BoardPhoto photo)
+        {
+            _fillingPhotoCheck = true;
+            try
+            {
+                string filter = PhotoCheckFilter.SelectedItem as string ?? "all";
+                bool hide = PhotoCheckHideAccepted.IsChecked == true;
+                List<PhotoChipRow> rows = new();
+                PhotoChipRow? pick = null;
+                for (int i = 0; photo.Chips != null && i < photo.Chips.Count; i++)
+                {
+                    PhotoChip c = photo.Chips[i];
+                    string word = ReviewBoxes.Word(c.State).Replace('-', ' ');
+                    if ((filter != "all" && word != filter) || (hide && c.State == ReviewState.Accepted))
+                        continue;
+                    string code = c.Code ?? "";
+                    string key = code.Length > 1 && char.IsLetter(code[^1]) ? code[^1] + code.Substring(0, code.Length - 1).PadLeft(3) : code;
+                    PhotoChipRow r = new() { Chip = i + 1, Code = code, CodeKey = key, Type = c.Type ?? "", Print = c.Print ?? "", State = word, Comment = c.Comment ?? "" };
+                    rows.Add(r);
+                    if (i == _photoChipPicked)
+                        pick = r;
+                }
+                PhotoCheckList.ItemsSource = rows;
+                PhotoCheckList.SelectedItem = pick;
+                if (pick != null)
+                    PhotoCheckList.ScrollIntoView(pick, null);
+            }
+            finally
+            {
+                _fillingPhotoCheck = false;
+            }
+        }
+
+        // the picked photo chip in Details, as a picked chip on the drawing is: where it is, the
+        // print read, the type, what the catalogue says the type is, and the drawn part at that code
+        private void ShowPhotoChipDetails(PhotoChip c)
+        {
+            if (_session == null)
+                return;
+            System.Text.StringBuilder sb = new();
+            sb.Append("Position: ").Append(c.Code ?? "?").Append('\n');
+            sb.Append("Verdict: ").Append(ReviewBoxes.Word(c.State)).Append('\n');
+            sb.Append("Type confirmed: ").Append(c.Type ?? "none yet").Append('\n');
+            if (c.Print != null)
+                sb.Append("Print on the chip: ").Append(c.Print).Append("\n  read by ").Append(c.PrintBy ?? "?").Append('\n');
+            string type = c.Type ?? GuessType(c.Print);
+            if (type.Length > 0)
+            {
+                ChipInfo? info = _session.Editor.Catalog?.Get(type);
+                sb.Append('\n').Append(type).Append(": ").Append(info != null ? info.Title : "not in the chip catalogue").Append('\n');
+            }
+            // the part the drawing places at this position
+            List<Part> parts = _session.Editor.Root.Parts;
+            bool drawn = false;
+            for (int i = 0; c.Code != null && i < parts.Count; i++)
+            {
+                if (parts[i].Ref == c.Code)
+                {
+                    sb.Append("\nOn the drawing: ").Append(parts[i].Ref).Append(' ').Append(parts[i].Type)
+                        .Append(parts[i].Function == null ? "" : ", " + parts[i].Function).Append('\n');
+                    if (type.Length > 0 && parts[i].Type != type)
+                        sb.Append("  The drawing says ").Append(parts[i].Type).Append(", the photo ").Append(type).Append(".\n");
+                    drawn = true;
+                }
+            }
+            if (!drawn)
+                sb.Append("\nOn the drawing: no chip at ").Append(c.Code ?? "?").Append(" read yet.\n");
+            sb.Append("\nBox on the photo: ").Append(c.X).Append(", ").Append(c.Y).Append(", ").Append(c.Width).Append(" x ").Append(c.Height).Append(" px");
+            if (c.Comment != null)
+                sb.Append("\nComment: ").Append(c.Comment);
+            Details.ShowText("Photo chip " + (_photoChipPicked + 1) + " at " + (c.Code ?? "?"), sb.ToString());
+        }
+
+        private void OnPhotoCheckFilter(object? sender, RoutedEventArgs e) => ShowPhotoChipBar();
+
+        private void OnPhotoCheckFilter(object? sender, SelectionChangedEventArgs e)
+        {
+            if (!_fillingPhotoCheck)
+                ShowPhotoChipBar();
+        }
+
+        private void OnPhotoCheckPicked(object? sender, SelectionChangedEventArgs e)
+        {
+            // the list marks the picked row itself (also later, when it lays its rows out): that is
+            // no new pick, and picking again would fill the list again, round and round
+            if (_fillingPhotoCheck || PhotoCheckList.SelectedItem is not PhotoChipRow r || r.Chip - 1 == _photoChipPicked)
+                return;
+            PickPhotoChip(r.Chip - 1);
+            ZoomToPhotoChip();
+        }
+
+        // zooms the front photo on the picked chip
+        private void ZoomToPhotoChip()
+        {
+            (_, BoardPhoto? photo) = FrontPhoto();
+            if (photo?.Chips == null || _photoChipPicked < 0)
+                return;
+            PhotoChip c = photo.Chips[_photoChipPicked];
+            FrontView.ZoomTo(c.X, c.Y, c.Width, c.Height);
         }
 
         // a type to start the Type field with, from the print: the first word that holds 74 or a
@@ -566,7 +769,7 @@ namespace RetroSchematic.Desktop
             string type = (PhotoChipType.Text ?? "").Trim();
             try
             {
-                _session.Editor.SetPhotoChip(index, _photoChipPicked, new PhotoChip { Type = state == ReviewState.Accepted && type.Length > 0 ? type : null }, state);
+                _session.Editor.SetPhotoChip(index, _photoChipPicked, new PhotoChip { Type = state == ReviewState.Accepted && type.Length > 0 ? type : null, Comment = (PhotoChipComment.Text ?? "").Trim() }, state);
             }
             catch (SheetEditException ex)
             {
