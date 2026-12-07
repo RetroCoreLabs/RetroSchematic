@@ -454,7 +454,7 @@ namespace RetroSchematic.Tests
 
         private static void Step174(ChipStepper s, bool clear, bool ck, bool d)
         {
-            s.Set("CLEAR", clear);
+            s.Set("/CLEAR", clear);
             s.Set("CLOCK", ck);
             s.Set("1D", d);
             s.Step();

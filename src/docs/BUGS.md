@@ -549,6 +549,13 @@ counts as a bar, for inputs AND outputs. Fixed so far, each page read as an imag
 | 74150, 74151 | STROBE (pins 9, 7) | same book, page 7-157 |
 | 74148 | 0-7, EI, A0-A2, GS, EO (every pin but the supplies) | same book, page 7-151 |
 | 74154 | G1, G2, outputs 0-15 | same book, page 7-171 |
+| 74155 | 1G, 2G, 2C, outputs 1Y0-1Y3 and 2Y0-2Y3 | same book, page 7-175 |
+| 74161, 74163 | CLEAR, LOAD | same book, page 7-190 |
+| 74164 | CLEAR | same book, page 7-206 |
+| 74166 | CLEAR | same book, page 7-217 |
+| 74170 | GW, GR | same book, page 7-237 |
+| 74173 | G1, G2, M, N (CLEAR has no bubble: it clears on high) | same book, page 7-249 |
+| 74174, 74175, 74LS175, 74S175 | CLEAR (function table: low clears) | same book, page 7-253 |
 
 `pin-rename-truth.json` holds 17 new hashes (the names are part of the hash; the five 74148
 outputs are under new keys `/A2`, `/A1`, `/A0`, `/GS`, `/EO`). The truth tables are unchanged:
@@ -562,7 +569,7 @@ and "7" (pin NUMBERS) into "/6" and "/7", because that chip has pins NAMED 0 to 
 `ChipPinNameTests.EveryFunctionOutput_IsPinNumbersOfOutputPins` now checks that every function
 output is pin numbers of output (or analog) pins; it failed on the slip and passes now.
 
-Still open: 36 more files with a pin marked `active: low` and no bar, plus pins with a bubble that
+Still open: 25 more files (74165 checked: no bubble on any pin, nothing to change) with a pin marked `active: low` and no bar, plus pins with a bubble that
 are not marked active at all (as the 74148 outputs were, and the 74154 and 74138 outputs are).
 Only each datasheet picture can settle them; docs/PLAN.md lists the work.
 

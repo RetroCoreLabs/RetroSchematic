@@ -43,6 +43,7 @@
     {
       "pin": 9,
       "name": "G1",
+      "inverted": true,
       "role": "input",
       "active": "low",
       "text": "data enable: both G1 and G2 low loads D at the clock edge; either high holds"
@@ -50,6 +51,7 @@
     {
       "pin": 10,
       "name": "G2",
+      "inverted": true,
       "role": "input",
       "active": "low",
       "text": "data enable (see G1)"
@@ -57,6 +59,7 @@
     {
       "pin": 1,
       "name": "M",
+      "inverted": true,
       "role": "enable",
       "active": "low",
       "controls": [
@@ -71,6 +74,7 @@
     {
       "pin": 2,
       "name": "N",
+      "inverted": true,
       "role": "enable",
       "active": "low",
       "controls": [
@@ -154,22 +158,22 @@
   "functions": [
     {
       "output": "3",
-      "formula": "1Q = (M' AND N') ? FF1 : Z",
+      "formula": "1Q = (/M' AND /N') ? FF1 : Z",
       "text": "Shows flip-flop 1 when M and N are both low; high impedance when either is high."
     },
     {
       "output": "4",
-      "formula": "2Q = (M' AND N') ? FF2 : Z",
+      "formula": "2Q = (/M' AND /N') ? FF2 : Z",
       "text": "Shows flip-flop 2 when M and N are both low; high impedance when either is high."
     },
     {
       "output": "5",
-      "formula": "3Q = (M' AND N') ? FF3 : Z",
+      "formula": "3Q = (/M' AND /N') ? FF3 : Z",
       "text": "Shows flip-flop 3 when M and N are both low; high impedance when either is high."
     },
     {
       "output": "6",
-      "formula": "4Q = (M' AND N') ? FF4 : Z",
+      "formula": "4Q = (/M' AND /N') ? FF4 : Z",
       "text": "Shows flip-flop 4 when M and N are both low; high impedance when either is high."
     }
   ],
@@ -179,9 +183,9 @@
     "rules": [
       "CLEAR high: all four flip-flops = 0 at once",
       "CLEAR low, CLOCK low (no edge): hold",
-      "CLEAR low, rising CLOCK, G1 high or G2 high: hold",
-      "CLEAR low, rising CLOCK, G1 low and G2 low: flip-flop = D",
-      "The output controls M and N do not affect the flip-flops"
+      "CLEAR low, rising CLOCK, /G1 high or /G2 high: hold",
+      "CLEAR low, rising CLOCK, /G1 low and /G2 low: flip-flop = D",
+      "The output controls /M and /N do not affect the flip-flops"
     ]
   },
   "electrical": {
@@ -311,7 +315,7 @@
       {
         "name": "FF1",
         "kind": "flip-flop",
-        "next": "FF1 = ((G1 OR G2) AND FF1) OR (G1' AND G2' AND 1D)",
+        "next": "FF1 = ((/G1 OR /G2) AND FF1) OR (/G1' AND /G2' AND 1D)",
         "clock": {
           "pin": "CLOCK",
           "edge": "rising"
@@ -325,7 +329,7 @@
       {
         "name": "FF2",
         "kind": "flip-flop",
-        "next": "FF2 = ((G1 OR G2) AND FF2) OR (G1' AND G2' AND 2D)",
+        "next": "FF2 = ((/G1 OR /G2) AND FF2) OR (/G1' AND /G2' AND 2D)",
         "clock": {
           "pin": "CLOCK",
           "edge": "rising"
@@ -339,7 +343,7 @@
       {
         "name": "FF3",
         "kind": "flip-flop",
-        "next": "FF3 = ((G1 OR G2) AND FF3) OR (G1' AND G2' AND 3D)",
+        "next": "FF3 = ((/G1 OR /G2) AND FF3) OR (/G1' AND /G2' AND 3D)",
         "clock": {
           "pin": "CLOCK",
           "edge": "rising"
@@ -353,7 +357,7 @@
       {
         "name": "FF4",
         "kind": "flip-flop",
-        "next": "FF4 = ((G1 OR G2) AND FF4) OR (G1' AND G2' AND 4D)",
+        "next": "FF4 = ((/G1 OR /G2) AND FF4) OR (/G1' AND /G2' AND 4D)",
         "clock": {
           "pin": "CLOCK",
           "edge": "rising"
@@ -373,11 +377,11 @@
         "outputEnable": {
           "pins": [
             {
-              "pin": "M",
+              "pin": "/M",
               "active": "low"
             },
             {
-              "pin": "N",
+              "pin": "/N",
               "active": "low"
             }
           ],
@@ -392,11 +396,11 @@
         "outputEnable": {
           "pins": [
             {
-              "pin": "M",
+              "pin": "/M",
               "active": "low"
             },
             {
-              "pin": "N",
+              "pin": "/N",
               "active": "low"
             }
           ],
@@ -411,11 +415,11 @@
         "outputEnable": {
           "pins": [
             {
-              "pin": "M",
+              "pin": "/M",
               "active": "low"
             },
             {
-              "pin": "N",
+              "pin": "/N",
               "active": "low"
             }
           ],
@@ -430,11 +434,11 @@
         "outputEnable": {
           "pins": [
             {
-              "pin": "M",
+              "pin": "/M",
               "active": "low"
             },
             {
-              "pin": "N",
+              "pin": "/N",
               "active": "low"
             }
           ],

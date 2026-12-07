@@ -48,6 +48,7 @@
     {
       "pin": 9,
       "name": "CLEAR",
+      "inverted": true,
       "role": "input",
       "async": true,
       "active": "low",
@@ -126,9 +127,9 @@
     "bits": 8,
     "changesOn": "rising edge of (CLOCK OR CLOCK INHIBIT)",
     "rules": [
-      "CLEAR low: all eight flip-flops = 0 at once, overriding all other inputs including the clock",
-      "CLEAR high, SHIFT/LOAD low, clock edge: QA..QH = A..H (synchronous parallel load; serial flow inhibited)",
-      "CLEAR high, SHIFT/LOAD high, clock edge: QA = SERIAL INPUT, QB..QH = QA..QG before the edge",
+      "/CLEAR low: all eight flip-flops = 0 at once, overriding all other inputs including the clock",
+      "/CLEAR high, SHIFT/LOAD low, clock edge: QA..QH = A..H (synchronous parallel load; serial flow inhibited)",
+      "/CLEAR high, SHIFT/LOAD high, clock edge: QA = SERIAL INPUT, QB..QH = QA..QG before the edge",
       "No clock edge (CLOCK or CLOCK INHIBIT held high, or clock steady): hold",
       "The clock is a 2-input NOR of CLOCK and CLOCK INHIBIT, clocked on the low-to-high edge of the clock pulse"
     ]
@@ -142,7 +143,7 @@
   },
   "timing": [
     {
-      "from": "CLEAR",
+      "from": "/CLEAR",
       "to": "QH",
       "edge": "PHL",
       "minNs": null,
@@ -217,7 +218,7 @@
           "edge": "rising"
         },
         "clear": {
-          "pin": "CLEAR",
+          "pin": "/CLEAR",
           "active": "low"
         },
         "source": "book pages 7-217, 7-219 (PDF pages 216, 218) - TI The TTL Data Book for Design Engineers (function table: synchronous load, shift toward QH)"
@@ -231,7 +232,7 @@
           "edge": "rising"
         },
         "clear": {
-          "pin": "CLEAR",
+          "pin": "/CLEAR",
           "active": "low"
         },
         "source": "book pages 7-217, 7-219 (PDF pages 216, 218) - TI The TTL Data Book for Design Engineers (function table: synchronous load, shift toward QH)"
@@ -245,7 +246,7 @@
           "edge": "rising"
         },
         "clear": {
-          "pin": "CLEAR",
+          "pin": "/CLEAR",
           "active": "low"
         },
         "source": "book pages 7-217, 7-219 (PDF pages 216, 218) - TI The TTL Data Book for Design Engineers (function table: synchronous load, shift toward QH)"
@@ -259,7 +260,7 @@
           "edge": "rising"
         },
         "clear": {
-          "pin": "CLEAR",
+          "pin": "/CLEAR",
           "active": "low"
         },
         "source": "book pages 7-217, 7-219 (PDF pages 216, 218) - TI The TTL Data Book for Design Engineers (function table: synchronous load, shift toward QH)"
@@ -273,7 +274,7 @@
           "edge": "rising"
         },
         "clear": {
-          "pin": "CLEAR",
+          "pin": "/CLEAR",
           "active": "low"
         },
         "source": "book pages 7-217, 7-219 (PDF pages 216, 218) - TI The TTL Data Book for Design Engineers (function table: synchronous load, shift toward QH)"
@@ -287,7 +288,7 @@
           "edge": "rising"
         },
         "clear": {
-          "pin": "CLEAR",
+          "pin": "/CLEAR",
           "active": "low"
         },
         "source": "book pages 7-217, 7-219 (PDF pages 216, 218) - TI The TTL Data Book for Design Engineers (function table: synchronous load, shift toward QH)"
@@ -301,7 +302,7 @@
           "edge": "rising"
         },
         "clear": {
-          "pin": "CLEAR",
+          "pin": "/CLEAR",
           "active": "low"
         },
         "source": "book pages 7-217, 7-219 (PDF pages 216, 218) - TI The TTL Data Book for Design Engineers (function table: synchronous load, shift toward QH)"
@@ -315,7 +316,7 @@
           "edge": "rising"
         },
         "clear": {
-          "pin": "CLEAR",
+          "pin": "/CLEAR",
           "active": "low"
         },
         "source": "book pages 7-217, 7-219 (PDF pages 216, 218) - TI The TTL Data Book for Design Engineers (function table: synchronous load, shift toward QH)"

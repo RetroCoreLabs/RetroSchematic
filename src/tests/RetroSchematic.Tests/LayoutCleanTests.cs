@@ -152,7 +152,8 @@ namespace RetroSchematic.Tests
             // re-measured 2026-11-29: VP12/12 now reads VP12.json (slash form of the name lookup), so
             // the converter is drawn with its pins; with the name forms switched off the old 830 comes back
             // re-measured 2026-12-07: the 74S157 pin 15 is now /STROBE (bar from TI 7-181), one character longer, so its box is wider and the router lays the page out differently; with a 6-character name the old number comes back (was 829)
-            Assert.That(Wires(d).Count, Is.EqualTo(825));
+            // re-measured 2026-12-07: the 74174 pin 1 is now /CLEAR (TI 7-253 function table: low clears), one letter longer; with a 5-letter name 825 comes back (was 825)
+            Assert.That(Wires(d).Count, Is.EqualTo(835));
             int diamonds = 0;
             for (int i = 0; i < d.Items.Count; i++)
             {

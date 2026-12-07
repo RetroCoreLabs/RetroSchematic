@@ -35,6 +35,7 @@
     {
       "pin": 1,
       "name": "CLEAR",
+      "inverted": true,
       "role": "input",
       "async": true,
       "active": "low",
@@ -171,9 +172,9 @@
     "bits": 4,
     "changesOn": "rising edge of CLOCK",
     "rules": [
-      "CLEAR low: Q = 0 (Q' = 1) at once",
-      "CLEAR high, rising CLOCK edge: Q = D",
-      "CLEAR high, CLOCK high or low (no edge): hold"
+      "/CLEAR low: Q = 0 (Q' = 1) at once",
+      "/CLEAR high, rising CLOCK edge: Q = D",
+      "/CLEAR high, CLOCK high or low (no edge): hold"
     ]
   },
   "electrical": {
@@ -185,7 +186,7 @@
   },
   "timing": [
     {
-      "from": "CLEAR",
+      "from": "/CLEAR",
       "to": "/1Q, /2Q, /3Q, /4Q",
       "edge": "PLH",
       "minNs": null,
@@ -194,7 +195,7 @@
       "conditions": "VCC 5 V, TA 25 C, CL 15 pF, RL 400 ohm"
     },
     {
-      "from": "CLEAR",
+      "from": "/CLEAR",
       "to": "1Q, 2Q, 3Q, 4Q",
       "edge": "PHL",
       "minNs": null,
@@ -270,7 +271,7 @@
           "edge": "rising"
         },
         "clear": {
-          "pin": "CLEAR",
+          "pin": "/CLEAR",
           "active": "low"
         },
         "source": "book pages 7-253, 7-256 (PDF pages 252, 255) - TI The TTL Data Book for Design Engineers (function table)"
@@ -284,7 +285,7 @@
           "edge": "rising"
         },
         "clear": {
-          "pin": "CLEAR",
+          "pin": "/CLEAR",
           "active": "low"
         },
         "source": "book pages 7-253, 7-256 (PDF pages 252, 255) - TI The TTL Data Book for Design Engineers (function table)"
@@ -298,7 +299,7 @@
           "edge": "rising"
         },
         "clear": {
-          "pin": "CLEAR",
+          "pin": "/CLEAR",
           "active": "low"
         },
         "source": "book pages 7-253, 7-256 (PDF pages 252, 255) - TI The TTL Data Book for Design Engineers (function table)"
@@ -312,7 +313,7 @@
           "edge": "rising"
         },
         "clear": {
-          "pin": "CLEAR",
+          "pin": "/CLEAR",
           "active": "low"
         },
         "source": "book pages 7-253, 7-256 (PDF pages 252, 255) - TI The TTL Data Book for Design Engineers (function table)"
