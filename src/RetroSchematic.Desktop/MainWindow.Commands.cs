@@ -89,6 +89,11 @@ namespace RetroSchematic.Desktop
             Add("ui.side.search-clear", "Clear the search", On(SearchClear, OnSearchClear));
             Add("ui.details.review-chip-out", "Own window", On(ReviewChipOut, OnReviewChipOut));
             Add("ui.details.fit", "Fit", On(UiDetailsFit, OnReviewChipFit));
+            Add("ui.photo-chip.find", "Find the chip bodies on the photo shown again", On(PhotoChipFind, OnPhotoChipFind));
+            Add("ui.photo-chip.accept", "Accept the chip picked on the photo, with the type in the Type field", On(PhotoChipAccept, OnPhotoChipAccept));
+            Add("ui.photo-chip.reject", "Reject the chip picked on the photo", On(PhotoChipReject, OnPhotoChipReject));
+            Add("ui.photo-chip.reset", "Take back the verdict on the chip picked on the photo", On(PhotoChipReset, OnPhotoChipReset));
+            Add("ui.photo-chip.next", "Pick the next chip on the photo not checked", On(PhotoChipNext, OnPhotoChipNext));
             Add("ui.review.photo.chip", "Zoom the board photo in on the box's position again", On(ReviewPhotoChip, OnReviewPhotoChip));
             Add("ui.review.photo.board", "Show the whole board photo", On(ReviewPhotoAll, OnReviewPhotoAll));
             Add("ui.details.review-logical", "Logical", On(ReviewLogical, OnReviewChipWay), On(ReviewPhysical, OnReviewChipWay), On(ReviewGates, OnReviewChipWay));

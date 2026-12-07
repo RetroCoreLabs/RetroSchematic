@@ -185,6 +185,7 @@ namespace RetroSchematic.Desktop
             FollowOriginal();
             _frontPick = 0;
             _backPick = 0;
+            _photoChipPicked = -1;
             ShowPhoto(BoardSide.Component);
             ShowPhoto(BoardSide.Solder);
             PagePickerBar.IsVisible = _view == ViewOriginal && titles.Count > 1;
@@ -222,7 +223,10 @@ namespace RetroSchematic.Desktop
             if (_session == null || which < 0 || which >= PhotosOf(_session.Editor.Root, side).Count)
                 return;
             if (side == BoardSide.Component)
+            {
                 _frontPick = which;
+                _photoChipPicked = -1;
+            }
             else
                 _backPick = which;
             ShowPhoto(side);
@@ -271,6 +275,8 @@ namespace RetroSchematic.Desktop
         // the picker lists the photos of the side shown; hidden when it has one or none
         private void FillPhotoPicker()
         {
+            // the photo check bar follows the view too (PCB front only)
+            ShowPhotoChipBar();
             if (_session == null || (_view != ViewFront && _view != ViewBack))
             {
                 PhotoPickerBar.IsVisible = false;

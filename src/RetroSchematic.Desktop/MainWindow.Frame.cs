@@ -232,7 +232,7 @@ namespace RetroSchematic.Desktop
 
         private void ShowContextBar()
         {
-            bool any = CardBar.IsVisible || PagePickerBar.IsVisible || PhotoPickerBar.IsVisible || ReadBar.IsVisible;
+            bool any = CardBar.IsVisible || PagePickerBar.IsVisible || PhotoPickerBar.IsVisible || PhotoChipBar.IsVisible || ReadBar.IsVisible;
             ContextBar.IsVisible = any && !_contextBarClosed;
         }
 

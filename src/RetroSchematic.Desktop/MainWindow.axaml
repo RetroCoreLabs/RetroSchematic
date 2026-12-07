@@ -469,6 +469,20 @@
                       <TextBlock Text="Photo" VerticalAlignment="Center"/>
                       <ComboBox x:Name="PhotoPicker" MinWidth="320" SelectionChanged="OnPhotoPicked"/>
                     </StackPanel>
+                    <!-- checking the chips on the component-side photo: click a chip, then accept (A), reject (R),
+                         not checked (U), next not checked (N); the type field holds the type as you confirm it -->
+                    <StackPanel x:Name="PhotoChipBar" Orientation="Horizontal" Spacing="6" IsVisible="False">
+                      <Button x:Name="PhotoChipFind" Content="Find chips"
+                              ToolTip.Tip="Find the chip bodies on this photo again; every chip you already decided on is kept"/>
+                      <TextBlock x:Name="PhotoChipText" VerticalAlignment="Center" MaxWidth="560" TextWrapping="Wrap"/>
+                      <TextBlock Text="Type" VerticalAlignment="Center"/>
+                      <TextBox x:Name="PhotoChipType" MinWidth="90"
+                               ToolTip.Tip="The type printed on the chip, as you confirm it (74161); Accept stores it"/>
+                      <Button x:Name="PhotoChipAccept" Content="Accept" ToolTip.Tip="The box holds one whole chip and the type is right (A)"/>
+                      <Button x:Name="PhotoChipReject" Content="Reject" ToolTip.Tip="No chip in the box, or two chips in one box (R)"/>
+                      <Button x:Name="PhotoChipReset" Content="Not checked" ToolTip.Tip="Takes your verdict back (U)"/>
+                      <Button x:Name="PhotoChipNext" Content="Next" ToolTip.Tip="Picks the next chip not checked (N)"/>
+                    </StackPanel>
                     <!-- assisted reading on the Original view: the page analyser marks what it finds; a click
                          on a find accepts it as a part, wire assist connects a pin at a wire end -->
                     <StackPanel x:Name="ReadBar" Spacing="4" IsVisible="False">

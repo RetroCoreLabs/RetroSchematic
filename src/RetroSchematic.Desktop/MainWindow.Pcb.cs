@@ -49,6 +49,9 @@ namespace RetroSchematic.Desktop
         // the chip bodies found per photo file (ChipFinder)
         private readonly Dictionary<string, List<(int X, int Y, int Width, int Height)>> _foundChips = new(StringComparer.Ordinal);
 
+        // the chip picked on the component photo for the photo check, -1 for none
+        private int _photoChipPicked = -1;
+
         // a drag in edit mode: "move", "size", "turn" a box, or "corner" of the outline
         private string _dragMode = "";
         private BoardSide _dragSide;
@@ -216,6 +219,9 @@ namespace RetroSchematic.Desktop
         /// </returns>
         public string? ClickPcb(BoardSide side, GridPoint p)
         {
+            // a chip stored on the component photo is checked here first (the photo check)
+            if (side == BoardSide.Component && PickPhotoChipAt(p))
+                return PhotoChipText.Text;
             EdgeFinger? f = ShowEdgeFingers && _session != null ? EdgeFingerMap.At(side == BoardSide.Component ? _frontFingers : _backFingers, p) : null;
             if (f != null)
                 return ClickFinger(f);
@@ -452,6 +458,164 @@ namespace RetroSchematic.Desktop
             return names;
         }
 
+        // the chips stored on the component photo shown, and its place in the sheet's photo list
+        private (int Index, BoardPhoto? Photo) FrontPhoto()
+        {
+            if (_session == null)
+                return (-1, null);
+            Netlist n = _session.Editor.Root;
+            List<int> mine = PhotosOf(n, BoardSide.Component);
+            if (mine.Count == 0)
+                return (-1, null);
+            int i = mine[Math.Clamp(PhotoShown(BoardSide.Component), 0, mine.Count - 1)];
+            return (i, n.Photos![i]);
+        }
+
+        // picks the smallest stored chip under a point of the front photo
+        private bool PickPhotoChipAt(GridPoint p)
+        {
+            (_, BoardPhoto? photo) = FrontPhoto();
+            if (photo?.Chips == null)
+                return false;
+            int best = -1;
+            long bestArea = long.MaxValue;
+            for (int i = 0; i < photo.Chips.Count; i++)
+            {
+                PhotoChip c = photo.Chips[i];
+                long area = (long)c.Width * c.Height;
+                if (p.X >= c.X && p.X <= c.X + c.Width && p.Y >= c.Y && p.Y <= c.Y + c.Height && area < bestArea)
+                {
+                    best = i;
+                    bestArea = area;
+                }
+            }
+            if (best < 0)
+                return false;
+            PickPhotoChip(best);
+            return true;
+        }
+
+        // picks one stored chip of the front photo: the bar shows it, the photo marks it
+        private void PickPhotoChip(int index)
+        {
+            (_, BoardPhoto? photo) = FrontPhoto();
+            _photoChipPicked = photo?.Chips != null && index >= 0 && index < photo.Chips.Count ? index : -1;
+            ShowPhotoChipBar();
+            RefreshPcb();
+        }
+
+        // the photo check bar: shown on the PCB front; says what is picked and how far the check is
+        private void ShowPhotoChipBar()
+        {
+            (_, BoardPhoto? photo) = FrontPhoto();
+            PhotoChipBar.IsVisible = _view == ViewFront && photo != null;
+            if (photo == null)
+                return;
+            int all = photo.Chips?.Count ?? 0, left = 0;
+            for (int i = 0; i < all; i++)
+                left += photo.Chips![i].State == ReviewState.NotChecked ? 1 : 0;
+            string count = all == 0 ? "No chips stored on this photo: Find chips looks for them." : left + " of " + all + " chips not checked.";
+            if (_photoChipPicked < 0 || _photoChipPicked >= all)
+            {
+                _photoChipPicked = -1;
+                PhotoChipText.Text = count + (all > 0 ? " Click a chip on the photo." : "");
+                PhotoChipType.Text = "";
+                ShowContextBar();
+                return;
+            }
+            PhotoChip c = photo.Chips![_photoChipPicked];
+            PhotoChipText.Text = "Chip " + (_photoChipPicked + 1) + " at " + (c.Code ?? "?") + ": " + ReviewBoxes.Word(c.State)
+                + (c.Print == null ? "" : ", print \"" + c.Print + "\" (" + (c.PrintBy ?? "read") + ")")
+                + (c.Comment == null ? "" : ", " + c.Comment) + ". " + count;
+            PhotoChipType.Text = c.Type ?? GuessType(c.Print);
+            ShowContextBar();
+        }
+
+        // a type to start the Type field with, from the print: the first word that holds 74 or a
+        // known maker prefix, without its maker letters and package letter (SN74161N -> 74161);
+        // only a suggestion in the field, nothing is stored until Accept
+        private static string GuessType(string? print)
+        {
+            if (string.IsNullOrEmpty(print) || print.Contains('|', StringComparison.Ordinal))
+                return "";
+            string[] words = print.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+            for (int i = 0; i < words.Length; i++)
+            {
+                string w = words[i];
+                int at = w.IndexOf("74", StringComparison.Ordinal);
+                if (w.StartsWith("DM8", StringComparison.Ordinal))
+                    return w.Substring(2).TrimEnd('N', 'J');
+                if (at < 0)
+                    continue;
+                string t = w.Substring(at);
+                // the package letter at the end (N, J, PC, AN keeps the A: 74151A is the type)
+                if (t.EndsWith("PC", StringComparison.Ordinal))
+                    t = t.Substring(0, t.Length - 2);
+                else if (t.Length > 5 && (t.EndsWith('N') || t.EndsWith('J')))
+                    t = t.Substring(0, t.Length - 1);
+                return t;
+            }
+            return "";
+        }
+
+        private void SetPhotoChipState(ReviewState state)
+        {
+            (int index, BoardPhoto? photo) = FrontPhoto();
+            if (_session == null || photo?.Chips == null || _photoChipPicked < 0)
+                return;
+            string type = (PhotoChipType.Text ?? "").Trim();
+            try
+            {
+                _session.Editor.SetPhotoChip(index, _photoChipPicked, new PhotoChip { Type = state == ReviewState.Accepted && type.Length > 0 ? type : null }, state);
+            }
+            catch (SheetEditException ex)
+            {
+                StatusText.Text = ex.Message;
+                return;
+            }
+            ShowEditState();
+            if (state == ReviewState.NotChecked)
+                PickPhotoChip(_photoChipPicked);
+            else
+                NextPhotoChip();
+        }
+
+        // the next chip not checked after the one picked, round to the start
+        private void NextPhotoChip()
+        {
+            (_, BoardPhoto? photo) = FrontPhoto();
+            int all = photo?.Chips?.Count ?? 0;
+            for (int k = 1; k <= all; k++)
+            {
+                int i = (_photoChipPicked + k + all) % all;
+                if (photo!.Chips![i].State == ReviewState.NotChecked)
+                {
+                    PickPhotoChip(i);
+                    return;
+                }
+            }
+            PickPhotoChip(-1);
+        }
+
+        private void OnPhotoChipFind(object? sender, RoutedEventArgs e)
+        {
+            (int index, _) = FrontPhoto();
+            if (index < 0)
+                return;
+            WindowReply r = ControlFindChips((index + 1).ToString(System.Globalization.CultureInfo.InvariantCulture));
+            StatusText.Text = r.Text;
+            ShowEditState();
+            PickPhotoChip(-1);
+        }
+
+        private void OnPhotoChipAccept(object? sender, RoutedEventArgs e) => SetPhotoChipState(ReviewState.Accepted);
+
+        private void OnPhotoChipReject(object? sender, RoutedEventArgs e) => SetPhotoChipState(ReviewState.Rejected);
+
+        private void OnPhotoChipReset(object? sender, RoutedEventArgs e) => SetPhotoChipState(ReviewState.NotChecked);
+
+        private void OnPhotoChipNext(object? sender, RoutedEventArgs e) => NextPhotoChip();
+
         // the chip bodies found on a photo (ChipFinder, on a copy about 1000 pixels wide), in the
         // photo's own pixels; kept per file
         private List<(int X, int Y, int Width, int Height)> FoundChips(string file, Bitmap bitmap)
@@ -506,7 +670,7 @@ namespace RetroSchematic.Desktop
                     if (c.State == ReviewState.Rejected)
                         continue;
                     string label = (c.Code ?? "?") + (c.Type != null ? " " + c.Type : c.Print != null ? " \"" + c.Print + "\"?" : "");
-                    marks.Add(new FindMark { Id = i + 1, X = c.X, Y = c.Y, Width = c.Width, Height = c.Height, Label = label, Sure = c.State != ReviewState.NotChecked, Picked = pickedCode.Length > 0 && c.Code == pickedCode });
+                    marks.Add(new FindMark { Id = i + 1, X = c.X, Y = c.Y, Width = c.Width, Height = c.Height, Label = label, Sure = c.State != ReviewState.NotChecked, Picked = (pickedCode.Length > 0 && c.Code == pickedCode) || (pickedCode.Length == 0 && i == _photoChipPicked) });
                 }
                 return marks;
             }

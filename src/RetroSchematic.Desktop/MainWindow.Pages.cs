@@ -125,6 +125,16 @@ namespace RetroSchematic.Desktop
                 return;
             if (e.Source is TextBox || e.Source is ComboBox || e.Source is ComboBoxItem)
                 return;
+            // on the PCB front: A, R, U and N check the chip picked on the photo
+            if (_view == ViewFront && _photoChipPicked >= 0 && (e.Key == Key.A || e.Key == Key.R || e.Key == Key.U || e.Key == Key.N))
+            {
+                if (e.Key == Key.N)
+                    NextPhotoChip();
+                else
+                    SetPhotoChipState(e.Key == Key.A ? ReviewState.Accepted : e.Key == Key.R ? ReviewState.Rejected : ReviewState.NotChecked);
+                e.Handled = true;
+                return;
+            }
             // on the PCB photos: Left / Right turn the board a quarter, Up / Down half a turn
             if ((_view == ViewFront || _view == ViewBack) && (e.Key == Key.Left || e.Key == Key.Right || e.Key == Key.Up || e.Key == Key.Down))
             {
