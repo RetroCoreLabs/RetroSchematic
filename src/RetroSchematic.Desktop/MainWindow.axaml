@@ -356,7 +356,7 @@
                 HorizontalAlignment="Stretch" VerticalAlignment="Stretch" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch">
         <DockPanel>
           <TextBlock x:Name="PhotoChipPinsTitle" DockPanel.Dock="Top" FontWeight="Bold" TextWrapping="Wrap" Text="The chip and its pins"/>
-          <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Spacing="12" Margin="0,4">
+          <StackPanel x:Name="PhotoChipWays" DockPanel.Dock="Top" Orientation="Horizontal" Spacing="12" Margin="0,4">
             <RadioButton x:Name="PhotoChipLogical" GroupName="PhotoChipWay" Content="Logical"
                          ToolTip.Tip="Inputs at the left, outputs at the right, power and ground under the chip, sorted by name"/>
             <RadioButton x:Name="PhotoChipPhysical" GroupName="PhotoChipWay" Content="Physical" IsChecked="True"
@@ -717,6 +717,8 @@
                     <WrapPanel>
                       <Button x:Name="PhotoChipAccept" Content="Accept" Margin="0,0,4,4" ToolTip.Tip="The box holds one whole chip and the type is right (A)"/>
                       <Button x:Name="PhotoChipReject" Content="Reject" Margin="0,0,4,4" ToolTip.Tip="No chip in the box, or two chips in one box (R)"/>
+                      <Button x:Name="PhotoChipFix" Content="Fix" Margin="0,0,4,4" ToolTip.Tip="Then drag on the photo: inside the box moves it, at a corner sizes it, elsewhere draws the right box (F)"/>
+                      <Button x:Name="PhotoChipAdd" Content="Add chip" Margin="0,0,4,4" ToolTip.Tip="Then drag a box round a chip the finder missed"/>
                       <Button x:Name="PhotoChipReset" Content="Not checked" Margin="0,0,4,4" ToolTip.Tip="Take the verdict back (U)"/>
                       <Button x:Name="PhotoChipNext" Content="Next" Margin="0,0,4,4" ToolTip.Tip="Pick the next chip not checked (N)"/>
                     </WrapPanel>

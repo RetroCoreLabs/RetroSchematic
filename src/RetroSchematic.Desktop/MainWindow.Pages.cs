@@ -126,10 +126,12 @@ namespace RetroSchematic.Desktop
             if (e.Source is TextBox || e.Source is ComboBox || e.Source is ComboBoxItem)
                 return;
             // on the PCB front: A, R, U and N check the chip picked on the photo
-            if (_view == ViewFront && PhotoCheckPanel.IsVisible && (_photoChipPicked >= 0 || e.Key == Key.N) && (e.Key == Key.A || e.Key == Key.R || e.Key == Key.U || e.Key == Key.N))
+            if (_view == ViewFront && PhotoCheckPanel.IsVisible && (_photoChipPicked >= 0 || e.Key == Key.N) && (e.Key == Key.A || e.Key == Key.R || e.Key == Key.U || e.Key == Key.N || e.Key == Key.F))
             {
                 if (e.Key == Key.N)
                     NextPhotoChip();
+                else if (e.Key == Key.F)
+                    ArmPhotoFix();
                 else
                     SetPhotoChipState(e.Key == Key.A ? ReviewState.Accepted : e.Key == Key.R ? ReviewState.Rejected : ReviewState.NotChecked);
                 e.Handled = true;

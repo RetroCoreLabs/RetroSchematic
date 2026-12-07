@@ -57,6 +57,13 @@ namespace RetroSchematic.Tests
             Assert.That(print.IsVisible, Is.True);
             PhotoChipRow row = (PhotoChipRow)w.FindControl<DataGrid>("PhotoCheckList")!.SelectedItem!;
             Assert.That(row.Match, Is.Not.Empty, "the list has the match column");
+            if (row.Type.Length == 0)
+            {
+                // a chip whose type is not known: said in words, no empty drawing and no Logical / Physical
+                Assert.That(w.FindControl<TextBlock>("PhotoChipPinsTitle")!.Text, Is.EqualTo("Chip type unknown"));
+                Assert.That(w.FindControl<TextBlock>("PhotoChipPinsNone")!.IsVisible, Is.True);
+                Assert.That(w.FindControl<StackPanel>("PhotoChipWays")!.IsVisible, Is.False);
+            }
             if (row.Type.Length > 0)
                 Assert.That(w.FindControl<TextBlock>("PhotoChipPinsTitle")!.Text, Does.StartWith(row.Type.TrimEnd('?')), "the chip with its pins stands at the right");
 
@@ -71,6 +78,30 @@ namespace RetroSchematic.Tests
             Assert.That(w.RunCommand("ui.photo-chip.reject"), Is.Null);
             Assert.That(photo.Chips[1].State, Is.EqualTo(ReviewState.Rejected));
             Assert.That(photo.Chips[1].Type, Is.Null);
+
+            // Fix: F arms it, a drag inside the picked box moves it; the verdict is "fixed"
+            w.RunCommand("ui.photo-chip.next");
+            int at = ((PhotoChipRow)w.FindControl<DataGrid>("PhotoCheckList")!.SelectedItem!).Chip - 1;
+            PhotoChip fix = photo.Chips[at];
+            int x0 = fix.X, y0 = fix.Y;
+            Assert.That(w.RunCommand("ui.photo-chip.fix"), Is.Null);
+            GridPoint mid = new(fix.X + (fix.Width / 2.0), fix.Y + (fix.Height / 2.0));
+            Assert.That(w.StartPhotoDrag(mid), Is.True, "Fix takes the drag on the photo");
+            w.MovePhotoDrag(new GridPoint(mid.X + 12, mid.Y + 7));
+            w.EndPhotoDrag();
+            Assert.That((fix.X, fix.Y, fix.State), Is.EqualTo((x0 + 12, y0 + 7, ReviewState.Fixed)));
+            Assert.That(w.StartPhotoDrag(mid), Is.False, "Fix is used up by one drag; the next drag moves the view");
+
+            // Add chip: a drawn box becomes a new chip, verdict "added", picked
+            int count = photo.Chips.Count;
+            Assert.That(w.RunCommand("ui.photo-chip.add"), Is.Null);
+            Assert.That(w.StartPhotoDrag(new GridPoint(20, 20)), Is.True);
+            w.MovePhotoDrag(new GridPoint(70, 140));
+            w.EndPhotoDrag();
+            Assert.That(photo.Chips, Has.Count.EqualTo(count + 1));
+            PhotoChip added = photo.Chips[count];
+            Assert.That((added.X, added.Y, added.Width, added.Height, added.State), Is.EqualTo((20, 20, 50, 120, ReviewState.Added)));
+            Assert.That(text.Text, Does.StartWith("Chip " + (count + 1) + " at "));
 
             // the bar is gone on another view
             w.ShowView(MainWindow.ViewDrawing);

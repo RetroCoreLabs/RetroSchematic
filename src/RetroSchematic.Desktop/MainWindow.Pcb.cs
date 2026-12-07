@@ -627,7 +627,7 @@ namespace RetroSchematic.Desktop
             }
             PhotoCheckSummary.Text = all == 0
                 ? "No chips stored on this photo yet: Find chips looks for them."
-                : all + " chips: " + left + " not checked, " + accepted + " accepted, " + rejected + " rejected. Click a chip on the photo or in the list; A accepts, R rejects, U takes it back, N goes to the next. Ctrl+S saves.";
+                : all + " chips: " + left + " not checked, " + accepted + " accepted, " + rejected + " rejected. Click a chip on the photo or in the list; A accepts, R rejects, F fixes the box, U takes it back, N goes to the next. Ctrl+S saves.";
             FillPhotoCheckList(photo);
             if (_photoChipPicked < 0 || _photoChipPicked >= all)
             {
@@ -749,8 +749,14 @@ namespace RetroSchematic.Desktop
             PhotoChipPinsTitle.Text = type.Length == 0 ? "The chip and its pins" : name + (info != null ? ": " + info.Title : "");
             PhotoChipPins.IsVisible = d != null;
             PhotoChipPins.Show(d, type);
-            PhotoChipPinsNone.IsVisible = d == null && type.Length > 0;
-            PhotoChipPinsNone.Text = info == null ? type + " is not in the chip catalogue." : "The catalogue does not say which case " + type + " has, so its pins cannot be placed.";
+            // nothing to draw: say why, and no Logical / Physical choice over an empty area
+            PhotoChipWays.IsVisible = d != null;
+            PhotoChipPinsNone.IsVisible = d == null && _photoChipPicked >= 0;
+            if (type.Length == 0)
+                PhotoChipPinsTitle.Text = _photoChipPicked >= 0 ? "Chip type unknown" : "No chip picked";
+            PhotoChipPinsNone.Text = type.Length == 0
+                ? "No print has been read off this chip and no type is confirmed, so it cannot be drawn. Type the type in the Type field and Accept, or have the print read (MCP set_photo_chip)."
+                : info == null ? type + " is not in the chip catalogue, so its pins are not known." : "The catalogue does not say which case " + type + " has, so its pins cannot be placed.";
             // the size is known after the next layout
             Avalonia.Threading.Dispatcher.UIThread.Post(PhotoChipPins.FitToWindow, Avalonia.Threading.DispatcherPriority.Background);
         }
@@ -988,6 +994,10 @@ namespace RetroSchematic.Desktop
             FrontView.PictureMoved += p => HoverPcb(BoardSide.Component, p);
             BackView.PictureMoved += p => HoverPcb(BoardSide.Solder, p);
             FrontView.PictureClicked += p => ClickPcb(BoardSide.Component, p);
+            // Fix and Add chip in the photo check take a drag on the photo while armed
+            FrontView.EditStart = (p, shift) => StartPhotoDrag(p);
+            FrontView.EditMove = MovePhotoDrag;
+            FrontView.EditEnd = EndPhotoDrag;
             BackView.PictureClicked += p => ClickPcb(BoardSide.Solder, p);
             FrontView.EditStart = (p, shift) => StartPcbDrag(BoardSide.Component, p, shift);
             BackView.EditStart = (p, shift) => StartPcbDrag(BoardSide.Solder, p, shift);

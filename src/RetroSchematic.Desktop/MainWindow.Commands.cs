@@ -94,6 +94,8 @@ namespace RetroSchematic.Desktop
             Add("ui.photo-chip.accept", "Accept the chip picked on the photo, with the type in the Type field", On(PhotoChipAccept, OnPhotoChipAccept));
             Add("ui.photo-chip.reject", "Reject the chip picked on the photo", On(PhotoChipReject, OnPhotoChipReject));
             Add("ui.photo-chip.reset", "Take back the verdict on the chip picked on the photo", On(PhotoChipReset, OnPhotoChipReset));
+            Add("ui.photo-chip.fix", "Fix the box of the chip picked on the photo: the next drag moves, sizes or redraws it", On(PhotoChipFix, OnPhotoChipFix));
+            Add("ui.photo-chip.add", "Add a chip the finder missed: the next drag on the photo draws its box", On(PhotoChipAdd, OnPhotoChipAdd));
             Add("ui.photo-chip.next", "Pick the next chip on the photo not checked", On(PhotoChipNext, OnPhotoChipNext));
             Add("ui.review.photo.chip", "Zoom the board photo in on the box's position again", On(ReviewPhotoChip, OnReviewPhotoChip));
             Add("ui.review.photo.board", "Show the whole board photo", On(ReviewPhotoAll, OnReviewPhotoAll));
