@@ -2,8 +2,8 @@
   "format": "nd-netlist",
   "formatVersion": 1,
   "file": {
-    "revision": 11,
-    "modified": "2026-12-02T15:04:21Z"
+    "revision": 16,
+    "modified": "2026-12-07T10:49:13Z"
   },
   "sheet": {
     "id": "2A02",
@@ -153,6 +153,64 @@
         "file": "../../docs/sources/nord-10/NORD-10-drawings.pdf",
         "pdfPage": 5,
         "dpi": 300
+      }
+    }
+  ],
+  "photos": [
+    {
+      "file": "1002-registers-files/photos/322001-component-side-I-old.jpg",
+      "side": "component",
+      "version": "I",
+      "variant": "old",
+      "caption": "Component side, PCB version I, old",
+      "source": {
+        "kind": "catalogue",
+        "document": "ND PCB catalogue (pcb.json, scraped from norsk-data.com)",
+        "place": "http://norsk-data.com/hardware/nd-10/nd-322001.html",
+        "confidence": "read",
+        "quote": "picture nd-322001-1.jpg on the board's page"
+      }
+    },
+    {
+      "file": "1002-registers-files/photos/322001-solder-side-I-old.jpg",
+      "side": "solder",
+      "version": "I",
+      "variant": "old",
+      "caption": "Solder side, PCB version I, old",
+      "source": {
+        "kind": "catalogue",
+        "document": "ND PCB catalogue (pcb.json, scraped from norsk-data.com)",
+        "place": "http://norsk-data.com/hardware/nd-10/nd-322001.html",
+        "confidence": "read",
+        "quote": "picture nd-322001-2.jpg on the board's page"
+      }
+    },
+    {
+      "file": "1002-registers-files/photos/322001-component-side-I-new.jpg",
+      "side": "component",
+      "version": "I",
+      "variant": "new",
+      "caption": "Component side, PCB version I, new",
+      "source": {
+        "kind": "catalogue",
+        "document": "ND PCB catalogue (pcb.json, scraped from norsk-data.com)",
+        "place": "http://norsk-data.com/hardware/nd-10/nd-322001.html",
+        "confidence": "read",
+        "quote": "picture nd-322001-3.jpg on the board's page"
+      }
+    },
+    {
+      "file": "1002-registers-files/photos/322001-solder-side-I-new.jpg",
+      "side": "solder",
+      "version": "I",
+      "variant": "new",
+      "caption": "Solder side, PCB version I, new",
+      "source": {
+        "kind": "catalogue",
+        "document": "ND PCB catalogue (pcb.json, scraped from norsk-data.com)",
+        "place": "http://norsk-data.com/hardware/nd-10/nd-322001.html",
+        "confidence": "read",
+        "quote": "picture nd-322001-4.jpg on the board's page"
       }
     }
   ],
@@ -4104,8 +4162,9 @@
       "type": "74157",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
-      "text": "15",
+      "state": "accepted",
+      "comment": "the original schema seems to shoe 15 whic is a duplicate, very hard to find with ocr - must be identified logically",
+      "text": "13",
       "ask": "pin 15 twice on 1D"
     },
     {
@@ -4157,7 +4216,7 @@
       "type": "74161",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "5",
       "ask": "pin 5 twice on 12B"
     },
@@ -4308,7 +4367,7 @@
       "type": "74157",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "14",
       "ask": "a reader was unsure"
     },
@@ -4407,7 +4466,7 @@
       "type": "74157",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "9",
       "ask": "a reader was unsure"
     },
@@ -4420,7 +4479,8 @@
       "kind": "pin",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
+      "comment": "maybe 42. very unclear in the scheamtis, so we need to follow the signal",
       "text": "42",
       "ask": "no owner"
     },
@@ -4463,7 +4523,9 @@
       "type": "7404?",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
+      "comment": "and on the input side of this box there is pin 9 but it doesnt seem like you have seen it",
+      "text": "8",
       "ask": "readers differ: 9? / 8?"
     },
     {
@@ -4569,7 +4631,7 @@
       "type": "74181",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "5",
       "ask": "pin 5 twice on 18-19BC"
     },
@@ -4584,8 +4646,9 @@
       "type": "74181",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
-      "text": "5",
+      "state": "accepted",
+      "comment": "its 6 because you can see there is almost a circle, even if its not closed. the 5 on the pin below is clearer a 5. so a check for duplicate pin numbers would have helped identify that tis is a 6 automatic",
+      "text": "6",
       "ask": "pin 5 twice on 18-19BC"
     },
     {
@@ -4599,7 +4662,7 @@
       "type": "74181",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "6",
       "ask": "a reader was unsure"
     },
@@ -4628,7 +4691,8 @@
       "type": "74157",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
+      "comment": "strobe tied to gnd",
       "text": "15",
       "ask": "pin 15 twice on 1D"
     },
@@ -4733,7 +4797,8 @@
       "type": "74161",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
+      "text": "9",
       "ask": "readers differ: 9? / 2?"
     },
     {
@@ -4801,8 +4866,9 @@
       "type": "74161",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
-      "text": "5",
+      "state": "accepted",
+      "comment": "seem like its 5 on the ocr ,but if you look very closely uou can see part of the 1 in front of the 5 partially embeded into the box for the chip",
+      "text": "15",
       "ask": "pin 5 twice on 12B"
     },
     {
@@ -4966,7 +5032,7 @@
       "kind": "pin",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "9",
       "ask": "no owner"
     },
@@ -4991,7 +5057,7 @@
       "kind": "pin",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "4",
       "ask": "no owner"
     },
@@ -5086,7 +5152,7 @@
       "type": "74157",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "4",
       "ask": "a reader was unsure"
     },
@@ -5099,7 +5165,7 @@
       "kind": "pin",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "4",
       "ask": "no owner"
     },
@@ -5180,7 +5246,7 @@
       "type": "74151",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "11",
       "ask": "a reader was unsure"
     },
@@ -5237,7 +5303,7 @@
       "type": "DM8831",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "6",
       "ask": "a reader was unsure"
     },
@@ -5402,7 +5468,7 @@
       "kind": "pin",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "31",
       "ask": "no owner"
     },
@@ -5415,7 +5481,8 @@
       "kind": "pin",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
+      "text": "71",
       "ask": "readers differ: - / 71?"
     },
     {
@@ -5581,7 +5648,7 @@
       "type": "74151",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "6",
       "ask": "a reader was unsure"
     },
@@ -5636,7 +5703,7 @@
       "type": "74151",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "6",
       "ask": "a reader was unsure"
     },
@@ -5745,7 +5812,7 @@
       "type": "74151",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "8",
       "ask": "a reader was unsure"
     },
@@ -5840,7 +5907,7 @@
       "kind": "pin",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "72",
       "ask": "no owner"
     },
@@ -5923,7 +5990,7 @@
       "type": "7475",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "8",
       "ask": "a reader was unsure"
     },
@@ -6092,7 +6159,7 @@
       "type": "DM8831",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "9",
       "ask": "a reader was unsure"
     },
@@ -6107,7 +6174,8 @@
       "type": "7404?",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
+      "comment": "it must be 13 logically if we know the other side is 12, as they are direclty connected. this is what logfic should find",
       "text": "13",
       "ask": "a reader was unsure"
     },
@@ -6256,7 +6324,7 @@
       "kind": "code",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "8A",
       "ask": "a reader was unsure"
     },
@@ -6281,7 +6349,7 @@
       "kind": "code",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "17A",
       "ask": "a reader was unsure"
     },
@@ -6294,7 +6362,7 @@
       "kind": "code",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "17A",
       "ask": "a reader was unsure"
     },
@@ -6343,7 +6411,7 @@
       "kind": "code",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "19A",
       "ask": "a reader was unsure"
     },
@@ -6524,7 +6592,8 @@
       "kind": "code",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
+      "comment": "i cant say 100% if this is 12A or 17A - it would be helpfull toknow valid options",
       "text": "12A",
       "ask": "a reader was unsure"
     }

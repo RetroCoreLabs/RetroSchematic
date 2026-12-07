@@ -34,6 +34,7 @@
     {
       "pin": 15,
       "name": "STROBE",
+      "inverted": true,
       "role": "enable",
       "active": "low",
       "controls": [
@@ -125,22 +126,22 @@
   "functions": [
     {
       "output": "4",
-      "formula": "1Y = STROBE' AND ((SELECT' AND 1A) OR (SELECT AND 1B))",
+      "formula": "1Y = /STROBE' AND ((SELECT' AND 1A) OR (SELECT AND 1B))",
       "text": "1Y follows 1A when SELECT is low and 1B when SELECT is high; STROBE high forces it low."
     },
     {
       "output": "7",
-      "formula": "2Y = STROBE' AND ((SELECT' AND 2A) OR (SELECT AND 2B))",
+      "formula": "2Y = /STROBE' AND ((SELECT' AND 2A) OR (SELECT AND 2B))",
       "text": "2Y follows 2A when SELECT is low and 2B when SELECT is high; STROBE high forces it low."
     },
     {
       "output": "9",
-      "formula": "3Y = STROBE' AND ((SELECT' AND 3A) OR (SELECT AND 3B))",
+      "formula": "3Y = /STROBE' AND ((SELECT' AND 3A) OR (SELECT AND 3B))",
       "text": "3Y follows 3A when SELECT is low and 3B when SELECT is high; STROBE high forces it low."
     },
     {
       "output": "12",
-      "formula": "4Y = STROBE' AND ((SELECT' AND 4A) OR (SELECT AND 4B))",
+      "formula": "4Y = /STROBE' AND ((SELECT' AND 4A) OR (SELECT AND 4B))",
       "text": "4Y follows 4A when SELECT is low and 4B when SELECT is high; STROBE high forces it low."
     }
   ],
@@ -172,7 +173,7 @@
       "conditions": "VCC 5 V, TA 25 C, CL 15 pF, RL 400 ohm"
     },
     {
-      "from": "STROBE",
+      "from": "/STROBE",
       "to": "1Y, 2Y, 3Y, 4Y",
       "edge": "PLH",
       "minNs": null,
@@ -181,7 +182,7 @@
       "conditions": "VCC 5 V, TA 25 C, CL 15 pF, RL 400 ohm"
     },
     {
-      "from": "STROBE",
+      "from": "/STROBE",
       "to": "1Y, 2Y, 3Y, 4Y",
       "edge": "PHL",
       "minNs": null,
@@ -217,12 +218,12 @@
     "outputs": [
       {
         "pin": "1Y",
-        "formula": "1Y = STROBE' AND ((SELECT' AND 1A) OR (SELECT AND 1B))",
+        "formula": "1Y = /STROBE' AND ((SELECT' AND 1A) OR (SELECT AND 1B))",
         "type": "totem-pole",
         "outputEnable": {
           "pins": [
             {
-              "pin": "STROBE",
+              "pin": "/STROBE",
               "active": "low"
             }
           ],
@@ -232,12 +233,12 @@
       },
       {
         "pin": "2Y",
-        "formula": "2Y = STROBE' AND ((SELECT' AND 2A) OR (SELECT AND 2B))",
+        "formula": "2Y = /STROBE' AND ((SELECT' AND 2A) OR (SELECT AND 2B))",
         "type": "totem-pole",
         "outputEnable": {
           "pins": [
             {
-              "pin": "STROBE",
+              "pin": "/STROBE",
               "active": "low"
             }
           ],
@@ -247,12 +248,12 @@
       },
       {
         "pin": "3Y",
-        "formula": "3Y = STROBE' AND ((SELECT' AND 3A) OR (SELECT AND 3B))",
+        "formula": "3Y = /STROBE' AND ((SELECT' AND 3A) OR (SELECT AND 3B))",
         "type": "totem-pole",
         "outputEnable": {
           "pins": [
             {
-              "pin": "STROBE",
+              "pin": "/STROBE",
               "active": "low"
             }
           ],
@@ -262,12 +263,12 @@
       },
       {
         "pin": "4Y",
-        "formula": "4Y = STROBE' AND ((SELECT' AND 4A) OR (SELECT AND 4B))",
+        "formula": "4Y = /STROBE' AND ((SELECT' AND 4A) OR (SELECT AND 4B))",
         "type": "totem-pole",
         "outputEnable": {
           "pins": [
             {
-              "pin": "STROBE",
+              "pin": "/STROBE",
               "active": "low"
             }
           ],

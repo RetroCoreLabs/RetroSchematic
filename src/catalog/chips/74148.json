@@ -30,54 +30,63 @@
     {
       "pin": 10,
       "name": "0",
+      "inverted": true,
       "role": "input",
       "text": "data input, active low, lowest priority"
     },
     {
       "pin": 11,
       "name": "1",
+      "inverted": true,
       "role": "input",
       "text": "data input, active low"
     },
     {
       "pin": 12,
       "name": "2",
+      "inverted": true,
       "role": "input",
       "text": "data input, active low"
     },
     {
       "pin": 13,
       "name": "3",
+      "inverted": true,
       "role": "input",
       "text": "data input, active low"
     },
     {
       "pin": 1,
       "name": "4",
+      "inverted": true,
       "role": "input",
       "text": "data input, active low"
     },
     {
       "pin": 2,
       "name": "5",
+      "inverted": true,
       "role": "input",
       "text": "data input, active low"
     },
     {
       "pin": 3,
       "name": "6",
+      "inverted": true,
       "role": "input",
       "text": "data input, active low"
     },
     {
       "pin": 4,
       "name": "7",
+      "inverted": true,
       "role": "input",
       "text": "data input, active low, highest priority"
     },
     {
       "pin": 5,
       "name": "EI",
+      "inverted": true,
       "role": "enable",
       "active": "low",
       "controls": [
@@ -93,6 +102,7 @@
     {
       "pin": 9,
       "name": "A0",
+      "inverted": true,
       "role": "output",
       "outputType": "totem-pole",
       "text": "binary output A0 of the highest active data input, active low (function table, page 7-151)"
@@ -100,6 +110,7 @@
     {
       "pin": 7,
       "name": "A1",
+      "inverted": true,
       "role": "output",
       "outputType": "totem-pole",
       "text": "binary output A1 of the highest active data input, active low (function table, page 7-151)"
@@ -107,6 +118,7 @@
     {
       "pin": 6,
       "name": "A2",
+      "inverted": true,
       "role": "output",
       "outputType": "totem-pole",
       "text": "binary output A2 of the highest active data input, active low (function table, page 7-151)"
@@ -114,6 +126,7 @@
     {
       "pin": 14,
       "name": "GS",
+      "inverted": true,
       "role": "output",
       "outputType": "totem-pole",
       "text": "group signal: low when EI is low and any data input is low (function table, page 7-151)"
@@ -121,6 +134,7 @@
     {
       "pin": 15,
       "name": "EO",
+      "inverted": true,
       "role": "output",
       "outputType": "totem-pole",
       "text": "enable output for the next lower-priority encoder: low when EI is low and no data input is low (function table, page 7-151)"
@@ -128,28 +142,28 @@
   ],
   "functions": [
     {
-      "output": "6",
-      "formula": "A2 = NOT(EI' AND (4' OR 5' OR 6' OR 7'))",
+      "output": "/6",
+      "formula": "/A2 = NOT(/EI' AND (/4' OR /5' OR /6' OR /7'))",
       "text": "Low when enabled and any of inputs 4-7 is low."
     },
     {
-      "output": "7",
-      "formula": "A1 = NOT(EI' AND (7' OR 6' OR (5 AND 4 AND 3') OR (5 AND 4 AND 2')))",
+      "output": "/7",
+      "formula": "/A1 = NOT(/EI' AND (/7' OR /6' OR (/5 AND /4 AND /3') OR (/5 AND /4 AND /2')))",
       "text": "Inverted bit 1 of the number of the highest-numbered low input."
     },
     {
       "output": "9",
-      "formula": "A0 = NOT(EI' AND (7' OR (6 AND 5') OR (6 AND 4 AND 3') OR (6 AND 4 AND 2 AND 1')))",
+      "formula": "/A0 = NOT(/EI' AND (/7' OR (/6 AND /5') OR (/6 AND /4 AND /3') OR (/6 AND /4 AND /2 AND /1')))",
       "text": "Inverted bit 0 of the number of the highest-numbered low input."
     },
     {
       "output": "14",
-      "formula": "GS = NOT(EI' AND (0' OR 1' OR 2' OR 3' OR 4' OR 5' OR 6' OR 7'))",
+      "formula": "/GS = NOT(/EI' AND (/0' OR /1' OR /2' OR /3' OR /4' OR /5' OR /6' OR /7'))",
       "text": "Low when enabled and at least one data input is low."
     },
     {
       "output": "15",
-      "formula": "EO = NOT(EI' AND 0 AND 1 AND 2 AND 3 AND 4 AND 5 AND 6 AND 7)",
+      "formula": "/EO = NOT(/EI' AND /0 AND /1 AND /2 AND /3 AND /4 AND /5 AND /6 AND /7)",
       "text": "Low when enabled and no data input is low; feeds EI of the next lower-priority stage."
     }
   ],
@@ -200,7 +214,7 @@
     },
     {
       "from": "0, 1, 2, 3, 4, 5, 6, 7",
-      "to": "EO",
+      "to": "/EO",
       "edge": "PLH",
       "minNs": null,
       "typNs": 6,
@@ -209,7 +223,7 @@
     },
     {
       "from": "0, 1, 2, 3, 4, 5, 6, 7",
-      "to": "EO",
+      "to": "/EO",
       "edge": "PHL",
       "minNs": null,
       "typNs": 14,
@@ -218,7 +232,7 @@
     },
     {
       "from": "0, 1, 2, 3, 4, 5, 6, 7",
-      "to": "GS",
+      "to": "/GS",
       "edge": "PLH",
       "minNs": null,
       "typNs": 18,
@@ -227,7 +241,7 @@
     },
     {
       "from": "0, 1, 2, 3, 4, 5, 6, 7",
-      "to": "GS",
+      "to": "/GS",
       "edge": "PHL",
       "minNs": null,
       "typNs": 14,
@@ -235,7 +249,7 @@
       "conditions": "in-phase output; VCC 5 V, TA 25 C, CL 15 pF, RL 400 ohm"
     },
     {
-      "from": "EI",
+      "from": "/EI",
       "to": "A0, A1, A2",
       "edge": "PLH",
       "minNs": null,
@@ -244,7 +258,7 @@
       "conditions": "in-phase output; VCC 5 V, TA 25 C, CL 15 pF, RL 400 ohm"
     },
     {
-      "from": "EI",
+      "from": "/EI",
       "to": "A0, A1, A2",
       "edge": "PHL",
       "minNs": null,
@@ -253,8 +267,8 @@
       "conditions": "in-phase output; VCC 5 V, TA 25 C, CL 15 pF, RL 400 ohm"
     },
     {
-      "from": "EI",
-      "to": "GS",
+      "from": "/EI",
+      "to": "/GS",
       "edge": "PLH",
       "minNs": null,
       "typNs": 8,
@@ -262,8 +276,8 @@
       "conditions": "in-phase output; VCC 5 V, TA 25 C, CL 15 pF, RL 400 ohm"
     },
     {
-      "from": "EI",
-      "to": "GS",
+      "from": "/EI",
+      "to": "/GS",
       "edge": "PHL",
       "minNs": null,
       "typNs": 10,
@@ -271,8 +285,8 @@
       "conditions": "in-phase output; VCC 5 V, TA 25 C, CL 15 pF, RL 400 ohm"
     },
     {
-      "from": "EI",
-      "to": "EO",
+      "from": "/EI",
+      "to": "/EO",
       "edge": "PLH",
       "minNs": null,
       "typNs": 10,
@@ -280,8 +294,8 @@
       "conditions": "in-phase output; VCC 5 V, TA 25 C, CL 15 pF, RL 400 ohm"
     },
     {
-      "from": "EI",
-      "to": "EO",
+      "from": "/EI",
+      "to": "/EO",
       "edge": "PHL",
       "minNs": null,
       "typNs": 17,
@@ -297,13 +311,13 @@
     "source": "book pages 7-151, 7-153, 7-154 (PDF pages 150, 152, 153) - TI The TTL Data Book for Design Engineers",
     "outputs": [
       {
-        "pin": "A2",
-        "formula": "A2 = NOT(EI' AND (4' OR 5' OR 6' OR 7'))",
+        "pin": "/A2",
+        "formula": "/A2 = NOT(/EI' AND (/4' OR /5' OR /6' OR /7'))",
         "type": "totem-pole",
         "outputEnable": {
           "pins": [
             {
-              "pin": "EI",
+              "pin": "/EI",
               "active": "low"
             }
           ],
@@ -312,13 +326,13 @@
         "source": "book pages 7-151, 7-153, 7-154 (PDF pages 150, 152, 153) - TI The TTL Data Book for Design Engineers"
       },
       {
-        "pin": "A1",
-        "formula": "A1 = NOT(EI' AND (7' OR 6' OR (5 AND 4 AND 3') OR (5 AND 4 AND 2')))",
+        "pin": "/A1",
+        "formula": "/A1 = NOT(/EI' AND (/7' OR /6' OR (/5 AND /4 AND /3') OR (/5 AND /4 AND /2')))",
         "type": "totem-pole",
         "outputEnable": {
           "pins": [
             {
-              "pin": "EI",
+              "pin": "/EI",
               "active": "low"
             }
           ],
@@ -327,13 +341,13 @@
         "source": "book pages 7-151, 7-153, 7-154 (PDF pages 150, 152, 153) - TI The TTL Data Book for Design Engineers"
       },
       {
-        "pin": "A0",
-        "formula": "A0 = NOT(EI' AND (7' OR (6 AND 5') OR (6 AND 4 AND 3') OR (6 AND 4 AND 2 AND 1')))",
+        "pin": "/A0",
+        "formula": "/A0 = NOT(/EI' AND (/7' OR (/6 AND /5') OR (/6 AND /4 AND /3') OR (/6 AND /4 AND /2 AND /1')))",
         "type": "totem-pole",
         "outputEnable": {
           "pins": [
             {
-              "pin": "EI",
+              "pin": "/EI",
               "active": "low"
             }
           ],
@@ -342,13 +356,13 @@
         "source": "book pages 7-151, 7-153, 7-154 (PDF pages 150, 152, 153) - TI The TTL Data Book for Design Engineers"
       },
       {
-        "pin": "GS",
-        "formula": "GS = NOT(EI' AND (0' OR 1' OR 2' OR 3' OR 4' OR 5' OR 6' OR 7'))",
+        "pin": "/GS",
+        "formula": "/GS = NOT(/EI' AND (/0' OR /1' OR /2' OR /3' OR /4' OR /5' OR /6' OR /7'))",
         "type": "totem-pole",
         "outputEnable": {
           "pins": [
             {
-              "pin": "EI",
+              "pin": "/EI",
               "active": "low"
             }
           ],
@@ -357,13 +371,13 @@
         "source": "book pages 7-151, 7-153, 7-154 (PDF pages 150, 152, 153) - TI The TTL Data Book for Design Engineers"
       },
       {
-        "pin": "EO",
-        "formula": "EO = NOT(EI' AND 0 AND 1 AND 2 AND 3 AND 4 AND 5 AND 6 AND 7)",
+        "pin": "/EO",
+        "formula": "/EO = NOT(/EI' AND /0 AND /1 AND /2 AND /3 AND /4 AND /5 AND /6 AND /7)",
         "type": "totem-pole",
         "outputEnable": {
           "pins": [
             {
-              "pin": "EI",
+              "pin": "/EI",
               "active": "low"
             }
           ],

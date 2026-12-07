@@ -39,9 +39,16 @@ namespace RetroSchematic.Tests
             {
                 Directory.CreateDirectory(Path.Combine(to, cards[i] + "-files", "sources"));
                 File.Copy(Path.Combine(from, cards[i] + ".rsc"), Path.Combine(to, cards[i] + ".rsc"));
-                string[] pics = Directory.GetFiles(Path.Combine(from, cards[i] + "-files", "sources"));
+                // every file the card links (page pictures in sources/, board photos in photos/), or
+                // saving the copy fails on a linked file that is not there
+                string files = Path.Combine(from, cards[i] + "-files");
+                string[] pics = Directory.GetFiles(files, "*", SearchOption.AllDirectories);
                 for (int k = 0; k < pics.Length; k++)
-                    File.Copy(pics[k], Path.Combine(to, cards[i] + "-files", "sources", Path.GetFileName(pics[k])));
+                {
+                    string target = Path.Combine(to, cards[i] + "-files", Path.GetRelativePath(files, pics[k]));
+                    Directory.CreateDirectory(Path.GetDirectoryName(target)!);
+                    File.Copy(pics[k], target);
+                }
             }
         }
 

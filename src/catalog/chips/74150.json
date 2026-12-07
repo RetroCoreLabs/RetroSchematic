@@ -148,6 +148,7 @@
     {
       "pin": 9,
       "name": "STROBE",
+      "inverted": true,
       "role": "enable",
       "active": "low",
       "controls": [
@@ -167,7 +168,7 @@
   "functions": [
     {
       "output": "10",
-      "formula": "W = NOT(STROBE' AND ((D' AND C' AND B' AND A' AND E0) OR (D' AND C' AND B' AND A AND E1) OR (D' AND C' AND B AND A' AND E2) OR (D' AND C' AND B AND A AND E3) OR (D' AND C AND B' AND A' AND E4) OR (D' AND C AND B' AND A AND E5) OR (D' AND C AND B AND A' AND E6) OR (D' AND C AND B AND A AND E7) OR (D AND C' AND B' AND A' AND E8) OR (D AND C' AND B' AND A AND E9) OR (D AND C' AND B AND A' AND E10) OR (D AND C' AND B AND A AND E11) OR (D AND C AND B' AND A' AND E12) OR (D AND C AND B' AND A AND E13) OR (D AND C AND B AND A' AND E14) OR (D AND C AND B AND A AND E15)))",
+      "formula": "W = NOT(/STROBE' AND ((D' AND C' AND B' AND A' AND E0) OR (D' AND C' AND B' AND A AND E1) OR (D' AND C' AND B AND A' AND E2) OR (D' AND C' AND B AND A AND E3) OR (D' AND C AND B' AND A' AND E4) OR (D' AND C AND B' AND A AND E5) OR (D' AND C AND B AND A' AND E6) OR (D' AND C AND B AND A AND E7) OR (D AND C' AND B' AND A' AND E8) OR (D AND C' AND B' AND A AND E9) OR (D AND C' AND B AND A' AND E10) OR (D AND C' AND B AND A AND E11) OR (D AND C AND B' AND A' AND E12) OR (D AND C AND B' AND A AND E13) OR (D AND C AND B AND A' AND E14) OR (D AND C AND B AND A AND E15)))",
       "text": "With STROBE low, W is the complement of the data input E0-E15 picked by D,C,B,A (D most significant). STROBE high forces W high."
     }
   ],
@@ -199,7 +200,7 @@
       "conditions": "3 levels; VCC 5 V, TA 25 C, CL 15 pF, RL 400 ohm"
     },
     {
-      "from": "STROBE",
+      "from": "/STROBE",
       "to": "W",
       "edge": "PLH",
       "minNs": null,
@@ -208,7 +209,7 @@
       "conditions": "VCC 5 V, TA 25 C, CL 15 pF, RL 400 ohm"
     },
     {
-      "from": "STROBE",
+      "from": "/STROBE",
       "to": "W",
       "edge": "PHL",
       "minNs": null,
@@ -244,12 +245,12 @@
     "outputs": [
       {
         "pin": "W",
-        "formula": "W = NOT(STROBE' AND ((D' AND C' AND B' AND A' AND E0) OR (D' AND C' AND B' AND A AND E1) OR (D' AND C' AND B AND A' AND E2) OR (D' AND C' AND B AND A AND E3) OR (D' AND C AND B' AND A' AND E4) OR (D' AND C AND B' AND A AND E5) OR (D' AND C AND B AND A' AND E6) OR (D' AND C AND B AND A AND E7) OR (D AND C' AND B' AND A' AND E8) OR (D AND C' AND B' AND A AND E9) OR (D AND C' AND B AND A' AND E10) OR (D AND C' AND B AND A AND E11) OR (D AND C AND B' AND A' AND E12) OR (D AND C AND B' AND A AND E13) OR (D AND C AND B AND A' AND E14) OR (D AND C AND B AND A AND E15)))",
+        "formula": "W = NOT(/STROBE' AND ((D' AND C' AND B' AND A' AND E0) OR (D' AND C' AND B' AND A AND E1) OR (D' AND C' AND B AND A' AND E2) OR (D' AND C' AND B AND A AND E3) OR (D' AND C AND B' AND A' AND E4) OR (D' AND C AND B' AND A AND E5) OR (D' AND C AND B AND A' AND E6) OR (D' AND C AND B AND A AND E7) OR (D AND C' AND B' AND A' AND E8) OR (D AND C' AND B' AND A AND E9) OR (D AND C' AND B AND A' AND E10) OR (D AND C' AND B AND A AND E11) OR (D AND C AND B' AND A' AND E12) OR (D AND C AND B' AND A AND E13) OR (D AND C AND B AND A' AND E14) OR (D AND C AND B AND A AND E15)))",
         "type": "totem-pole",
         "outputEnable": {
           "pins": [
             {
-              "pin": "STROBE",
+              "pin": "/STROBE",
               "active": "low"
             }
           ],

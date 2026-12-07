@@ -72,7 +72,8 @@ namespace RetroSchematic.Tests
                 if (it.Owner == "bus:BD_1")
                     Assert.That(s.TraceOf(it), Is.EqualTo(TraceRole.Dimmed), "the other bus stays dim");
             }
-            Assert.That(shown, Is.EqualTo(4));
+            // re-measured 2026-12-07: the 74S157 pin 15 is now /STROBE (bar from TI 7-181), one character longer, so its box is wider and the router lays the page out differently; with a 6-character name the old number comes back (was 4)
+            Assert.That(shown, Is.EqualTo(6));
         }
 
         [Test]

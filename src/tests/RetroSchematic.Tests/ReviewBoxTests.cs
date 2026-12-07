@@ -240,7 +240,7 @@ namespace RetroSchematic.Tests
             ChipCatalog catalog = new(ChipCatalog.Find(Sheets)!);
             ChipInfo mux = catalog.Get("74157")!;
             ChipDiagram d = ChipDiagram.Logical(mux);
-            Assert.That(Labels(d, PinEdge.Left), Is.EqualTo("1A 1B 2A 2B 3A 3B 4A 4B SELECT STROBE"));
+            Assert.That(Labels(d, PinEdge.Left), Is.EqualTo("1A 1B 2A 2B 3A 3B 4A 4B SELECT /STROBE"));
             Assert.That(Labels(d, PinEdge.Right), Is.EqualTo("1Y 2Y 3Y 4Y"));
             Assert.That(Labels(d, PinEdge.Bottom), Is.EqualTo("VCC GND"));
             Assert.That(Labels(ChipDiagram.Logical(catalog.Get("74150")!), PinEdge.Left), Does.Contain("E9 E10"), "numbers by size");

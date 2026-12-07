@@ -4,6 +4,28 @@ Outstanding work only. Finished items are deleted.
 
 **Next:** the FPGA form of the Verilog export (docs/BUGS.md B30).
 
+## Help the person catch misread and misdrawn pins (Ronny, 2026-12-07; in this order)
+
+1. **Active-low pins without the bar.** 45 chip files mark a pin `active: low` without
+   `inverted: true`, so the window shows e.g. STROBE where the datasheet draws G with a bar.
+   Check each against its datasheet pin picture (some names are only partly barred: 74165
+   SHIFT/LOAD, TMS4030 R/W), set the bar, rename the pin in formulas, timing and tests. Add a
+   catalogue check that fails on an active-low pin with no bar and no written reason. Done for
+   74157, 74LS157, 74S157 (TI 7-181).
+2. **Signal check** (SheetCheck.Signals, not committed yet): push-pull outputs tied together, an
+   output on a supply, open collector with no pull-up, inputs with no driver. It must treat a
+   line that continues on another page of the card as driven from there before it is shown in the
+   window's problem list.
+3. **Chips of the same type agree.** Go through every chip type used more than once on a page,
+   line up the pin-number boxes by place (PinOwners.SamePlace does this for one box), and propose
+   a number for every box that disagrees with the others or was not read. A person confirms each.
+5. **Board photo checks the chip at a position** (Ronny, 2026-12-07): for a chip at 12A, look at
+   that place on the component-side photo and read the type printed on the package. First check
+   the photo's board outline against the board's real edges: the outline finder is exact on some
+   photos and far outside the board on others.
+4. **The label at a pin** (GND, +5V, a signal name) read and compared with the pin's role in the
+   chip file, as one more check on the pin number. Not agreed yet.
+
 ## Full review: what is left (review done 2026-11-28)
 
 - Documents about the drawings, not checked line by line against the scans: 2A50-reading.md,

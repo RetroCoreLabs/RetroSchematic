@@ -281,7 +281,8 @@ namespace RetroSchematic.Tests
         // into a box of their own on the right edge (connectors[].boxes, as on ND's drawing). With
         // that box taken out of the sheet the old 44, 47 and 45 come back (measured).
         [TestCase("nord-10/1050-sync-modem-buffer.rsc", SymbolStyle.NorskData, true, 41)]
-        [TestCase("nord-10/1050-sync-modem-buffer.rsc", SymbolStyle.Modern, true, 48)]
+        // re-measured 2026-12-07: the 74S157 pin 15 is now /STROBE (bar from TI 7-181), one character longer, so its box is wider and the router lays the page out differently; with a 6-character name the old number comes back (was 48)
+        [TestCase("nord-10/1050-sync-modem-buffer.rsc", SymbolStyle.Modern, true, 36)]
         [TestCase("nord-10/1050-sync-modem-buffer.rsc", SymbolStyle.NorskData, false, 50)]
         [TestCase(TestCards.Blocks2A50Case, SymbolStyle.NorskData, true, 20)]
         [TestCase("demo/demo-gates.rsc", SymbolStyle.NorskData, true, 5)]

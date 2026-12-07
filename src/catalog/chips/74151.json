@@ -94,6 +94,7 @@
     {
       "pin": 7,
       "name": "STROBE",
+      "inverted": true,
       "role": "enable",
       "active": "low",
       "controls": [
@@ -121,7 +122,7 @@
   "functions": [
     {
       "output": "5",
-      "formula": "Y = STROBE' AND ((C' AND B' AND A' AND D0) OR (C' AND B' AND A AND D1) OR (C' AND B AND A' AND D2) OR (C' AND B AND A AND D3) OR (C AND B' AND A' AND D4) OR (C AND B' AND A AND D5) OR (C AND B AND A' AND D6) OR (C AND B AND A AND D7))",
+      "formula": "Y = /STROBE' AND ((C' AND B' AND A' AND D0) OR (C' AND B' AND A AND D1) OR (C' AND B AND A' AND D2) OR (C' AND B AND A AND D3) OR (C AND B' AND A' AND D4) OR (C AND B' AND A AND D5) OR (C AND B AND A' AND D6) OR (C AND B AND A AND D7))",
       "text": "With STROBE low, Y follows the data input D0-D7 picked by C,B,A. STROBE high forces Y low."
     },
     {
@@ -151,7 +152,7 @@
     "outputs": [
       {
         "pin": "Y",
-        "formula": "Y = STROBE' AND ((C' AND B' AND A' AND D0) OR (C' AND B' AND A AND D1) OR (C' AND B AND A' AND D2) OR (C' AND B AND A AND D3) OR (C AND B' AND A' AND D4) OR (C AND B' AND A AND D5) OR (C AND B AND A' AND D6) OR (C AND B AND A AND D7))",
+        "formula": "Y = /STROBE' AND ((C' AND B' AND A' AND D0) OR (C' AND B' AND A AND D1) OR (C' AND B AND A' AND D2) OR (C' AND B AND A AND D3) OR (C AND B' AND A' AND D4) OR (C AND B' AND A AND D5) OR (C AND B AND A' AND D6) OR (C AND B AND A AND D7))",
         "type": "totem-pole",
         "source": "book pages 7-157 to 7-160 (PDF pages 156-159) - TI The TTL Data Book for Design Engineers"
       },
@@ -213,7 +214,7 @@
           "conditions": "3 levels; VCC 5 V, TA 25 C, CL 15 pF, RL 400 ohm"
         },
         {
-          "from": "STROBE",
+          "from": "/STROBE",
           "to": "Y",
           "edge": "PLH",
           "minNs": null,
@@ -222,7 +223,7 @@
           "conditions": "VCC 5 V, TA 25 C, CL 15 pF, RL 400 ohm"
         },
         {
-          "from": "STROBE",
+          "from": "/STROBE",
           "to": "Y",
           "edge": "PHL",
           "minNs": null,
@@ -231,7 +232,7 @@
           "conditions": "VCC 5 V, TA 25 C, CL 15 pF, RL 400 ohm"
         },
         {
-          "from": "STROBE",
+          "from": "/STROBE",
           "to": "W",
           "edge": "PLH",
           "minNs": null,
@@ -240,7 +241,7 @@
           "conditions": "VCC 5 V, TA 25 C, CL 15 pF, RL 400 ohm"
         },
         {
-          "from": "STROBE",
+          "from": "/STROBE",
           "to": "W",
           "edge": "PHL",
           "minNs": null,

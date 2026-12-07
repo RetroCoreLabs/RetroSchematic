@@ -51,7 +51,7 @@ namespace RetroSchematic.Tests
         {
             SheetSession s = new(Sheet2A50, SymbolStyle.NorskData, CatalogFolder);
             string? tip = s.TooltipAt("pin:13C.1");
-            Assert.That(tip, Does.Contain("13C.1 1G: strobe of section 1, active low"));
+            Assert.That(tip, Does.Contain("13C.1 /1G: strobe of section 1, active low"));
             // the supply pin has no text: the hover has no pin line for it
             Assert.That(s.PinTextAt("pin:13C.16"), Is.Empty);
             string? vcc = s.TooltipAt("pin:13C.16");
@@ -85,7 +85,7 @@ namespace RetroSchematic.Tests
         public void The74153Table_IsTheDatasheetsFunctionTable(string id)
         {
             // 7-165 (PDF page 164): B A C0 C1 C2 C3 G -> Y ('153, 'L153, 'LS153, 'S153 share the page)
-            Same(id, "1Y", new[] { "B", "A", "1C0", "1C1", "1C2", "1C3", "1G" }, new[]
+            Same(id, "1Y", new[] { "B", "A", "1C0", "1C1", "1C2", "1C3", "/1G" }, new[]
             {
                 "X X X X X X H : L",
                 "L L L X X X L : L",
@@ -128,7 +128,7 @@ namespace RetroSchematic.Tests
         public void The157Table_IsTheDatasheetsFunctionTable(string id)
         {
             // 7-181 (PDF page 180): STROBE SELECT A B -> Y ('157, 'L157, 'LS157, 'S157)
-            Same(id, "1Y", new[] { "STROBE", "SELECT", "1A", "1B" }, new[]
+            Same(id, "1Y", new[] { "/STROBE", "SELECT", "1A", "1B" }, new[]
             {
                 "H X X X : L",
                 "L L L X : L",
@@ -308,8 +308,8 @@ namespace RetroSchematic.Tests
             Assert.That(g.Band, Is.EqualTo("select (both halves)"));
             Assert.That(g.Shared, Is.EqualTo(new[] { "B", "A" }));
             Assert.That(g.Sections[0].Title, Is.EqualTo("half 1"));
-            Assert.That(g.Sections[0].Pins, Is.EqualTo(new[] { "1G", "1C0", "1C1", "1C2", "1C3", "1Y" }));
-            Assert.That(g.Sections[1].Pins, Is.EqualTo(new[] { "2G", "2C0", "2C1", "2C2", "2C3", "2Y" }));
+            Assert.That(g.Sections[0].Pins, Is.EqualTo(new[] { "/1G", "1C0", "1C1", "1C2", "1C3", "1Y" }));
+            Assert.That(g.Sections[1].Pins, Is.EqualTo(new[] { "/2G", "2C0", "2C1", "2C2", "2C3", "2Y" }));
             // the sheet's own names: the select pins are on signals of this card
             Assert.That(p.PinSignals.ContainsKey("A"), Is.True);
             Assert.That(p.PinSignals.ContainsKey("B"), Is.True);
@@ -323,7 +323,7 @@ namespace RetroSchematic.Tests
             HowGroup g = how.Groups[0];
             Assert.That(g.Outputs, Has.Count.EqualTo(4));
             Assert.That(g.Band, Is.EqualTo("select (all 4 sections)"));
-            Assert.That(g.Shared, Is.EqualTo(new[] { "STROBE", "SELECT" }));
+            Assert.That(g.Shared, Is.EqualTo(new[] { "/STROBE", "SELECT" }));
         }
 
         [Test]

@@ -537,6 +537,29 @@ page 41 names it (drawn with a bar), so it is written `/DO` everywhere; the reco
 **Still open (seen 2026-11-29).** The same TMS4030 pin diagram names pin 6 DI; the file says DIN.
 Not renamed, because it was not asked for; it is the same kind of rename (no bar).
 
+**Fourth pass, open (2026-12-07).** The owner found the 74157 STROBE shown without its bar while
+settling card 1002. TI draws many active-low pins with a **bubble** and a plain name (no bar over
+the letters); those were never given `inverted`. The owner decided (2026-12-07) that a bubble
+counts as a bar, for inputs AND outputs. Fixed so far, each page read as an image:
+
+| File | Pins | Datasheet page that draws the bubble |
+|------|------|--------------------------------------|
+| 74157, 74LS157, 74S157 | STROBE (pin 15) | TI 1976 TTL Data Book, page 7-181 |
+| 74153, 74LS153 | 1G, 2G (timing `*G` became `/*G`) | same book, page 7-165 |
+| 74150, 74151 | STROBE (pins 9, 7) | same book, page 7-157 |
+| 74148 | 0-7, EI, A0-A2, GS, EO (every pin but the supplies) | same book, page 7-151 |
+
+`pin-rename-truth.json` holds 17 new hashes (the names are part of the hash; the five 74148
+outputs are under new keys `/A2`, `/A1`, `/A0`, `/GS`, `/EO`). The truth tables are unchanged:
+the TI function-table tests for 74153 and 74157 pass with the new names. Three card 1050 drawing
+counts moved because "/STROBE" is one letter longer than "STROBE", which widens the 74S157 box;
+a 6-letter name brought the old counts back (measured), so the new counts are written in with
+that reason.
+
+Still open: 37 more files with a pin marked `active: low` and no bar, plus pins with a bubble that
+are not marked active at all (as the 74148 outputs were, and the 74154 and 74138 outputs are).
+Only each datasheet picture can settle them; docs/PLAN.md lists the work.
+
 ## B23 - most chip timing entries name pins in loose words, so the simulator uses a unit delay (opened 2026-11-29, card chips fixed and checked against the datasheets 2026-11-29, rest open)
 
 **What happened.** The simulator takes an output's delay from the chip file's `timing` entries.
