@@ -62,6 +62,7 @@ SECTIONS = [
     ("Recognition", [
         "src/tools/recognition/README.md",
         "src/docs/RECOGNITION-LEARNINGS.md",
+        "src/docs/CHIP-MARKINGS.md",
         "src/models/README.md",
     ]),
 ]
