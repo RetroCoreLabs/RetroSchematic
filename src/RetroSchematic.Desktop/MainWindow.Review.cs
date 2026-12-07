@@ -32,14 +32,9 @@ namespace RetroSchematic.Desktop
         private const string KindAll = "All kinds";
         private const string KindSettle = "to settle";
 
-        // the pin groups' see-through colours: input, output, power, other
-        private static readonly Avalonia.Media.IBrush[] s_groupBrushes =
-        {
-            Avalonia.Media.Brush.Parse("#302080FF"),
-            Avalonia.Media.Brush.Parse("#3020B040"),
-            Avalonia.Media.Brush.Parse("#30E04040"),
-            Avalonia.Media.Brush.Parse("#30909090"),
-        };
+        // the pin groups' see-through colours from the theme (input, output, power, other), the
+        // same ones the pin grid's cells use; looked up when used, so a theme change follows
+        private static readonly string[] s_groupFillKeys = { "AppColour.PinInputFill", "AppColour.PinOutputFill", "AppColour.PinPowerFill", "AppColour.PinOtherFill" };
 
         // the list's lines, each the box number (1 = first) it shows
         private readonly List<int> _reviewRows = new();
@@ -622,6 +617,10 @@ namespace RetroSchematic.Desktop
             ReviewChipView.FitToWindow();
         }
 
+        // a pin group's see-through fill from the theme; nothing when the theme lacks it
+        private Avalonia.Media.IBrush? GroupFill(PinGroup g)
+            => this.TryFindResource(s_groupFillKeys[(int)g], ActualThemeVariant, out object? v) && v is Avalonia.Media.IBrush b ? b : null;
+
         private void OnReviewChipWay(object? sender, RoutedEventArgs e) => ShowChipPicture();
 
         // the pin grid: each row holds the next pin of every group; rebuilt only when it changes, so
@@ -902,7 +901,7 @@ namespace RetroSchematic.Desktop
                 Button b = new()
                 {
                     Content = number + " " + list[i].Name + (list[i].Found ? " (" + list[i].Status.Replace("unsure: ", "", StringComparison.Ordinal) + ")" : ""),
-                    Background = s_groupBrushes[(int)list[i].Group],
+                    Background = GroupFill(list[i].Group),
                     Padding = new Avalonia.Thickness(6, 2),
                     Margin = new Avalonia.Thickness(0, 2, 4, 2),
                     FontSize = 13,
@@ -919,7 +918,7 @@ namespace RetroSchematic.Desktop
         private void OnReviewShortRow(object? sender, DataGridRowEventArgs e)
         {
             if (e.Row.DataContext is ShortPin p)
-                e.Row.Background = s_groupBrushes[(int)p.Group];
+                e.Row.Background = GroupFill(p.Group);
         }
 
         private void OnReviewShortPressed(object? sender, DataGridCellPointerPressedEventArgs e)

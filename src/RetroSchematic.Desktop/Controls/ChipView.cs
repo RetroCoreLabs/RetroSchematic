@@ -25,10 +25,16 @@ namespace RetroSchematic.Desktop.Controls
     /// </summary>
     public sealed class ChipView : Control
     {
+        // the shared monospace font of the theme (UiMonoFont, UI guide section 10), looked up on
+        // every paint so a change of the font setting follows
+        private Typeface MonoFace => new(this.TryFindResource("UiMonoFont", ActualThemeVariant, out object? f) && f is FontFamily ff ? ff : FontFamily.Default);
+
+        private Typeface MonoBoldFace => new(this.TryFindResource("UiMonoFont", ActualThemeVariant, out object? f) && f is FontFamily ff ? ff : FontFamily.Default, FontStyle.Normal, FontWeight.Bold);
+
         private const double RowHeight = 26;
         private const double ColumnWidth = 70;
         private const double PinLength = 44;
-        private const double FontSize = 14;
+        private const double FontSize = 13;
 
         // the theme's colour of each pin group, in PinGroup order (Themes/DrawingColours.cs); looked up on every
         // paint, never kept, so a theme change re-colours the picture
@@ -40,8 +46,6 @@ namespace RetroSchematic.Desktop.Controls
             DrawingColours.Key(DrawingColours.PinOther),
         };
 
-        private static readonly Typeface s_face = new("Consolas,Menlo,monospace");
-        private static readonly Typeface s_bold = new("Consolas,Menlo,monospace", FontStyle.Normal, FontWeight.Bold);
 
         private ChipDiagram? _diagram;
         private List<ShortPin> _marked = new();
@@ -181,14 +185,14 @@ namespace RetroSchematic.Desktop.Controls
         }
 
         // the whole picture's size, the body in it, and how much the rows are moved down
-        private static Size Measure(ChipDiagram d, out Rect body, out double rowsFrom)
+        private Size Measure(ChipDiagram d, out Rect body, out double rowsFrom)
         {
             double left = 0, right = 0;
             int bottom = 0;
             for (int i = 0; i < d.Pins.Count; i++)
             {
                 DiagramPin p = d.Pins[i];
-                double w = Text(p.Label, s_face, Brushes.Black, FontSize).Width;
+                double w = Text(p.Label, MonoFace, Brush(DrawingColours.Key(SchematicColour.Paper)), FontSize).Width;
                 if (p.Edge == PinEdge.Left)
                     left = Math.Max(left, w);
                 else if (p.Edge == PinEdge.Right)
@@ -231,7 +235,7 @@ namespace RetroSchematic.Desktop.Controls
         {
             Size size = Measure(d, out Rect body, out double rowsFrom);
             IBrush ink = Brush(DrawingColours.Key(SchematicColour.Title));
-            FormattedText title = Text(_title, s_bold, ink, 18);
+            FormattedText title = Text(_title, MonoBoldFace, ink, 18);
             context.DrawText(title, new Point((size.Width - title.Width) / 2, 8));
             context.DrawRectangle(null, new Pen(ink, 2), body, 4, 4);
             if (d.IsPhysical)
@@ -256,8 +260,8 @@ namespace RetroSchematic.Desktop.Controls
             {
                 DiagramPin p = d.Pins[i];
                 IBrush colour = Brush(s_groupKeys[(int)p.Group]);
-                FormattedText name = Text(p.Label, s_face, colour, FontSize);
-                FormattedText number = Text(p.Number.ToString(CultureInfo.InvariantCulture), s_bold, Brush(DrawingColours.Key(SchematicColour.Paper)), FontSize);
+                FormattedText name = Text(p.Label, MonoFace, colour, FontSize);
+                FormattedText number = Text(p.Number.ToString(CultureInfo.InvariantCulture), MonoBoldFace, Brush(DrawingColours.Key(SchematicColour.Paper)), FontSize);
                 Point from, box, label;
                 if (p.Edge is PinEdge.Left or PinEdge.Right)
                 {
@@ -286,7 +290,7 @@ namespace RetroSchematic.Desktop.Controls
                 {
                     if (_marked[k].Number != p.Number)
                         continue;
-                    FormattedText mark = Text(_marked[k].Mark, s_bold, Brush(DrawingColours.Key(SchematicColour.Open)), _marked[k].Found ? 11 : 20);
+                    FormattedText mark = Text(_marked[k].Mark, MonoBoldFace, Brush(DrawingColours.Key(SchematicColour.Open)), _marked[k].Found ? 11 : 20);
                     double mx = p.Edge == PinEdge.Left ? box.X - 16 - mark.Width : box.X + 16;
                     context.DrawText(mark, new Point(mx, box.Y - (mark.Height / 2)));
                 }

@@ -45,7 +45,7 @@ namespace RetroSchematic.Desktop
             Value = new TextBox { Text = "0", Width = 120 };
             Strobe = new TextBox { Text = "IOXE", Width = 120 };
             StrobeNs = new TextBox { Text = "500", Width = 70 };
-            Output = new TextBox { IsReadOnly = true, AcceptsReturn = true, TextWrapping = TextWrapping.Wrap, FontFamily = new FontFamily("Consolas,Menlo,monospace") };
+            Output = UiFonts.Mono(new TextBox { IsReadOnly = true, AcceptsReturn = true, TextWrapping = TextWrapping.Wrap });
 
             Button write = Make("Write", "IOX write: plays the bus catalogue's IOX write cycle with the address and value");
             _main.Bind("ui.bus-panel.write", write, (s, e) => DoWrite());

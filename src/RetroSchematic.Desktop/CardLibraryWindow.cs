@@ -25,7 +25,7 @@ namespace RetroSchematic.Desktop
     {
         private readonly MainWindow _main;
         private readonly ComboBox _family = new() { Width = 220 };
-        private readonly ListBox _list = new() { FontFamily = new FontFamily("Consolas,Menlo,monospace") };
+        private readonly ListBox _list = UiFonts.Mono(new ListBox());
         private readonly TextBlock _status = new() { TextWrapping = TextWrapping.Wrap, Margin = new Avalonia.Thickness(0, 6, 0, 0) };
         private readonly List<CardEntry> _all = new();
         private readonly List<CardEntry> _shown = new();
@@ -60,7 +60,8 @@ namespace RetroSchematic.Desktop
             // the buttons carry the main window's named commands while this window is open
             Closed += (s, e) => _main.Unbind(open, reload);
 
-            TextBlock head = new() { Text = "Family     Card  Sheet   Title                                    Pages  Parts  Front Back  Original Ours I/O  File", FontFamily = new FontFamily("Consolas,Menlo,monospace"), Margin = new Avalonia.Thickness(4, 0, 0, 4) };
+            TextBlock head = new() { Text = "Family     Card  Sheet   Title                                    Pages  Parts  Front Back  Original Ours I/O  File", Margin = new Avalonia.Thickness(4, 0, 0, 4) };
+            UiFonts.Mono(head);
             Grid grid = new() { RowDefinitions = new RowDefinitions("Auto,Auto,*,Auto"), Margin = new Avalonia.Thickness(10) };
             Grid.SetRow(bar, 0);
             Grid.SetRow(head, 1);

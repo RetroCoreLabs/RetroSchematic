@@ -468,7 +468,7 @@ namespace RetroSchematic.Desktop.Controls
             if (_bitmap == null)
             {
                 FormattedText t = new(EmptyText, System.Globalization.CultureInfo.CurrentCulture, FlowDirection.LeftToRight,
-                    Typeface.Default, 14, Brush("UiTextSecondaryBrush", Brushes.Gray));
+                    Typeface.Default, 13, Brush("UiTextSecondaryBrush", Brushes.Gray));
                 context.DrawText(t, new Point(Math.Max(8, (Bounds.Width - t.Width) / 2), Math.Max(8, (Bounds.Height - t.Height) / 2)));
                 return;
             }
@@ -599,12 +599,16 @@ namespace RetroSchematic.Desktop.Controls
                 context.DrawLine(line, ToScreen(GridLines[i].From), ToScreen(GridLines[i].To));
             Pen frame = new(new SolidColorBrush(accent), 1.5);
             // the column spacing on screen decides the text size: two digits and the tag's edges
-            // fit in one column, between 8 and 15 points
-            double pitch = GridPitch > 0 ? ToScreen(new GridPoint(GridPitch, 0)).X - ToScreen(new GridPoint(0, 0)).X : 30;
-            double size = Math.Clamp((Math.Abs(pitch) - 6) / 1.3, 8, 15);
+            // fit in one column: 15, 13 or 11 (the UI guide's sizes, section 10); when the columns
+            // are too close even for 11, only every second column number is written
+            double pitch = Math.Abs(GridPitch > 0 ? ToScreen(new GridPoint(GridPitch, 0)).X - ToScreen(new GridPoint(0, 0)).X : 30);
+            double size = pitch >= 26 ? 15 : pitch >= 23 ? 13 : 11;
+            bool everyOther = pitch < 20;
             Typeface bold = new(Typeface.Default.FontFamily, FontStyle.Normal, FontWeight.Bold);
             for (int i = 0; GridLabels != null && i < GridLabels.Count; i++)
             {
+                if (everyOther && int.TryParse(GridLabels[i].Text, out int column) && column % 2 == 0)
+                    continue;
                 FormattedText t = new(GridLabels[i].Text, System.Globalization.CultureInfo.InvariantCulture, FlowDirection.LeftToRight, bold, size, ink);
                 Point p = ToScreen(GridLabels[i].At);
                 // kept inside the view, like a ruler along its edges, when the board edge is out of sight

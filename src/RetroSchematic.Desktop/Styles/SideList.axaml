@@ -138,7 +138,7 @@
   </Style>
   <Style Selector="TextBlock.side-second">
     <Setter Property="Foreground" Value="{DynamicResource UiTextBrush}"/>
-    <Setter Property="FontFamily" Value="Consolas, Courier New, monospace"/>
+    <Setter Property="FontFamily" Value="{DynamicResource UiMonoFont}"/>
     <Setter Property="FontSize" Value="{DynamicResource UiTextSmall}"/>
     <Setter Property="VerticalAlignment" Value="Center"/>
     <Setter Property="TextTrimming" Value="CharacterEllipsis"/>

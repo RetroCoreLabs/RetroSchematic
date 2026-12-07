@@ -110,7 +110,7 @@
     <Setter Property="TextWrapping" Value="Wrap"/>
   </Style>
   <Style Selector="TextBlock.detail-mono">
-    <Setter Property="FontFamily" Value="Consolas, Courier New, monospace"/>
+    <Setter Property="FontFamily" Value="{DynamicResource UiMonoFont}"/>
   </Style>
 
   <!-- badges: a small rounded tag -->
@@ -226,7 +226,7 @@
     <Setter Property="TextTrimming" Value="CharacterEllipsis"/>
   </Style>
   <Style Selector="Button.pin-row TextBlock.detail-mono, Button.driver-input TextBlock.detail-mono">
-    <Setter Property="FontFamily" Value="Consolas, Courier New, monospace"/>
+    <Setter Property="FontFamily" Value="{DynamicResource UiMonoFont}"/>
   </Style>
   <Style Selector="Button.pin-row.driver TextBlock.dir">
     <Setter Property="Foreground" Value="{DynamicResource UiAccentBrush}"/>

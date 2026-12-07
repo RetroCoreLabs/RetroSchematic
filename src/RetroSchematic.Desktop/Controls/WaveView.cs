@@ -24,7 +24,10 @@ namespace RetroSchematic.Desktop.Controls
     /// </summary>
     public sealed class WaveView : Control
     {
-        private static readonly Typeface s_mono = new("Consolas, Courier New, monospace");
+        // the shared monospace font of the theme (UiMonoFont, UI guide section 10), looked up on
+        // every paint so a change of the font setting follows
+        private Typeface MonoFace => new(this.TryFindResource("UiMonoFont", ActualThemeVariant, out object? f) && f is FontFamily ff ? ff : FontFamily.Default);
+
         private readonly List<string> _names = new();
         private readonly List<List<WaveStep>> _waves = new();
 
@@ -120,13 +123,13 @@ namespace RetroSchematic.Desktop.Controls
             {
                 long t = StartPs + (long)(x * PsPerPixel);
                 context.DrawLine(gridPen, new Point(NameWidth + x, 0), new Point(NameWidth + x, Bounds.Height));
-                FormattedText ft = new(LogicSim.TimeText(t), CultureInfo.InvariantCulture, FlowDirection.LeftToRight, s_mono, 9, grid);
+                FormattedText ft = new(LogicSim.TimeText(t), CultureInfo.InvariantCulture, FlowDirection.LeftToRight, MonoFace, 9, grid);
                 context.DrawText(ft, new Point(NameWidth + x + 2, 0));
             }
             for (int r = 0; r < _names.Count; r++)
             {
                 double top = r * RowHeight;
-                FormattedText name = new(_names[r], CultureInfo.InvariantCulture, FlowDirection.LeftToRight, s_mono, 11, ink);
+                FormattedText name = new(_names[r], CultureInfo.InvariantCulture, FlowDirection.LeftToRight, MonoFace, 11, ink);
                 context.DrawText(name, new Point(4, top + 8));
                 double hi = top + 8, lo = top + RowHeight - 6, mid = (hi + lo) / 2;
                 List<WaveStep> steps = _waves[r];

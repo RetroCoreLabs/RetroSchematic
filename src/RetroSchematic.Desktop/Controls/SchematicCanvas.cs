@@ -32,8 +32,12 @@ namespace RetroSchematic.Desktop.Controls
     /// </summary>
     public sealed class SchematicCanvas : Control
     {
-        private static readonly Typeface s_mono = new("Consolas, Courier New, monospace");
-        private static readonly Typeface s_monoBold = new(new FontFamily("Consolas, Courier New, monospace"), FontStyle.Normal, FontWeight.Bold);
+        // the shared monospace font of the theme (UiMonoFont, UI guide section 10), looked up on
+        // every paint so a change of the font setting follows
+        private Typeface MonoFace => new(this.TryFindResource("UiMonoFont", ActualThemeVariant, out object? f) && f is FontFamily ff ? ff : FontFamily.Default);
+
+        private Typeface MonoBoldFace => new(this.TryFindResource("UiMonoFont", ActualThemeVariant, out object? f) && f is FontFamily ff ? ff : FontFamily.Default, FontStyle.Normal, FontWeight.Bold);
+
 
         // the hover text shows after the pointer rests on one item for about 400 ms
         private readonly DispatcherTimer _hover;
@@ -807,7 +811,7 @@ namespace RetroSchematic.Desktop.Controls
         /// <param name="scale">
         /// The "Line width" setting: the factor every usual width is drawn with.
         /// </param>
-        private static void DrawOne(DrawingContext context, DrawItem it, IBrush brush, IBrush? fill, double extra, double scale)
+        private void DrawOne(DrawingContext context, DrawItem it, IBrush brush, IBrush? fill, double extra, double scale)
         {
             // width, dashes and line ends from the shared style, plus the extra for a picked or
             // traced item
@@ -892,13 +896,13 @@ namespace RetroSchematic.Desktop.Controls
         /// <param name="bold">
         /// True when the style asks for bold text.
         /// </param>
-        private static void DrawText(DrawingContext context, DrawItem it, IBrush brush, bool bold)
+        private void DrawText(DrawingContext context, DrawItem it, IBrush brush, bool bold)
         {
             FormattedText main = new(it.Text, CultureInfo.InvariantCulture, FlowDirection.LeftToRight,
-                it.Bold || bold ? s_monoBold : s_mono, it.FontSize, brush);
+                it.Bold || bold ? MonoBoldFace : MonoFace, it.FontSize, brush);
             // the 0/1 level subscript: big enough to read, the same size as in the SVG
             FormattedText? sub = it.Subscript.Length == 0 ? null
-                : new FormattedText(it.Subscript, CultureInfo.InvariantCulture, FlowDirection.LeftToRight, it.Bold || bold ? s_monoBold : s_mono,
+                : new FormattedText(it.Subscript, CultureInfo.InvariantCulture, FlowDirection.LeftToRight, it.Bold || bold ? MonoBoldFace : MonoFace,
                     DrawItem.SubscriptSize(it.FontSize), brush);
             double width = main.WidthIncludingTrailingWhitespace + (sub?.WidthIncludingTrailingWhitespace ?? 0);
             double left = it.Anchor == TextAnchor.Start ? it.X1 : it.Anchor == TextAnchor.Middle ? it.X1 - (width / 2) : it.X1 - width;

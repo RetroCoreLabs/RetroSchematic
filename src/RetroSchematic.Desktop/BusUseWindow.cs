@@ -28,8 +28,8 @@ namespace RetroSchematic.Desktop
     {
         private readonly MainWindow _main;
         private readonly ComboBox _bus = new() { Width = 220 };
-        private readonly ListBox _signals = new() { FontFamily = new FontFamily("Consolas,Menlo,monospace") };
-        private readonly ListBox _chips = new() { FontFamily = new FontFamily("Consolas,Menlo,monospace") };
+        private readonly ListBox _signals = UiFonts.Mono(new ListBox());
+        private readonly ListBox _chips = UiFonts.Mono(new ListBox());
         private readonly TextBlock _status = new() { TextWrapping = TextWrapping.Wrap };
         private readonly List<BusSignalUse> _all = new();
         private readonly List<BusSignalUse> _shown = new();

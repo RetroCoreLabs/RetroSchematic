@@ -585,7 +585,7 @@ namespace RetroSchematic.Desktop
                 b.FactSources = null;
         }
 
-        private static TextBlock Header(string text) => new() { Text = text, FontSize = 16, FontWeight = FontWeight.SemiBold, Margin = new Avalonia.Thickness(0, 8, 0, 0) };
+        private static TextBlock Header(string text) => new() { Text = text, FontSize = 15, FontWeight = FontWeight.SemiBold, Margin = new Avalonia.Thickness(0, 8, 0, 0) };
 
         private static TextBlock Note(string text) => new() { Text = text, TextWrapping = TextWrapping.Wrap };
 

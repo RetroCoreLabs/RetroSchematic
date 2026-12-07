@@ -25,7 +25,7 @@ namespace RetroSchematic.Desktop
     public sealed class SignalPlotWindow : Window
     {
         private readonly MainWindow _main;
-        private readonly ListBox _signals = new() { SelectionMode = SelectionMode.Multiple | SelectionMode.Toggle, FontFamily = new FontFamily("Consolas,Menlo,monospace") };
+        private readonly ListBox _signals = UiFonts.Mono(new ListBox { SelectionMode = SelectionMode.Multiple | SelectionMode.Toggle });
         private readonly ScrollBar _time = new() { Orientation = Orientation.Horizontal, Minimum = 0 };
         private readonly TextBlock _status = new() { VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(10, 0, 0, 0) };
         private readonly List<string> _keys = new();
