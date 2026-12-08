@@ -232,7 +232,14 @@ the page image at high zoom before anything was changed.
   (30B pin 8) also has a diamond with no other `SADDRESS` line to join on that sheet. They fit
   each other. The print itself says `ADDRESS`, so it is not read.
 
-## Chips named by the board list (not yet checked on the drawing)
+## Chips named by the board list
+
+Found in the sheet file (checked 2026-12-08): AM9517 at 26F, two Z80 CTC at 26E and 28E, the
+Z80 CPU at 20F and the 8K x 8 SRAM (TMM2063) at 24E, all in Z80_COMP (sheets 12-14); the FD1797
+in LO_FLOPPY (sheets 10-11); the NCR 5386 at 23C in S_INTERF (sheet 19). Of the ND part numbers,
+42201 and 42200 are printed above the PROMs 11F and 10F on sheet 22 (read on the page image).
+The rest of the ND numbers are not matched to a position yet. The text below is the board list
+as it was given.
 
 `pcb.json` and the sintran.com mirror page list AM9517 (DMA), FD1797 (floppy controller),
 NCR5386 (SCSI controller), Z80 CPU, two Z80 CTC, an 8K x 8 SRAM (TC5563 or TMM2063), and ND
@@ -248,10 +255,10 @@ be found on the drawing:
 | LED | BUSY (yellow) | open |
 | LED | REQ (yellow; the list spells it "yelloq") | open |
 | Display | floppy error code display | open |
-| Strap | 1887A2 | open |
-| Switch | TH1 - SCSI device number | open |
-| Switch | TH2 - SCSI ident | open |
-| Switch | TH3 - floppy device number | open |
+| Strap | 1887A2 | open (the file has one strap, STR2 in S_INTERF; whether it is this one is not known) |
+| Switch | TH1 - SCSI device number | TH1 on sheet 22 (S_ND_INT), into PROM 11F |
+| Switch | TH2 - SCSI ident | TH2 in S_INTERF (sheet 19) |
+| Switch | TH3 - floppy device number | TH3 in F_ND_INT (sheets 6-9) |
 
 "SCSI (DL or SE)": SE is single-ended. DL is not explained in the list. The drawing's part 18A
 `SING_DIFF_SW` (sheet 18) and the `DIFF_SCSI` sheets switch between single-ended and
