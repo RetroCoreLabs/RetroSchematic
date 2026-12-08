@@ -631,6 +631,11 @@ FD1797 LATE, MC4007 Q outputs and TMS6010 WLS1-2. Most of these are text matches
 is not inverted, ENABLE T and M are active high); each needs its datasheet picture. Files whose
 text says nothing are not looked at yet.
 
+**Owner's decision, 2026-12-08.** A circle that is only part of the gate symbol is not a bar: the
+outputs of plain gates (7400, 7402, 7404 and the rest), of the line drivers and receivers (75107,
+75150, 75361, MC8T26A, AM29864, 75176) and the 74170 data outputs keep their plain names. A bar marks
+only a pin that does its job when low.
+
 ## B23 - most chip timing entries name pins in loose words, so the simulator uses a unit delay (opened 2026-11-29, card chips fixed and checked against the datasheets 2026-11-29, rest open)
 
 **What happened.** The simulator takes an output's delay from the chip file's `timing` entries.

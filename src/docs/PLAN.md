@@ -2,20 +2,14 @@
 
 Outstanding work only. Finished items are deleted.
 
-**Next:** the owner's decision on bubbles that belong to the gate symbol (item 1 below).
+**Next:** check each chip the cards use against its datasheet table (owner, 2026-12-08), then the label run on card 1002 (item 1 below).
 
 ## Help the person catch misread and misdrawn pins (Ronny, 2026-12-07; in this order)
 
-1. **Bubbles and bars in the chip files.** A datasheet bubble counts as a bar, inputs and outputs
-   (owner, 2026-12-07). Done: every active-low pin, the half bars, the bubbled decoder, multiplexer
-   and one-shot pins (BUGS.md B22), and the test EveryActiveLowPin_HasItsBar with the named
-   exceptions. Left: an owner's decision on outputs whose bubble is part of the gate symbol and
-   do not mean "active low" - plain gates (7400, 7402, 7404 ...), line drivers and receivers
-   (75107, 75150, 75361, MC8T26A, AM29864, 75176) and the 74170 data outputs.
-2. **The label at a pin**: built (readers give `labels`, textreview.py keeps agreed ones, the role
+1. **The label at a pin**: built (readers give `labels`, textreview.py keeps agreed ones, the role
    pass asks when one does not fit the pin's role). Left: a first run with labels on a real page
    (card 1002 page 1) to see how often the readers read them and whether the questions are right.
-3. **Board photo checks the chip at a position**: the comparison of the print on the photo with the
+2. **Board photo checks the chip at a position**: the comparison of the print on the photo with the
    drawing is built (PhotoCheck). The outline finder now finds the 1002 newer photo within 25 px of
    the corners set by hand (it gave up before). Left: a board photographed turned a quarter (card
    3207, handles and connectors sticking out) is not found; the finder would also have to know which
