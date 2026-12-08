@@ -91,6 +91,36 @@ namespace RetroSchematic.Tests
         }
 
         /// <summary>
+        /// The DM8599 RAM follows its truth table: a write (ME and WE low) and a hold (ME high) leave the
+        /// three-state outputs in high impedance; a read (ME low, WE high) gives the stored word inverted.
+        /// </summary>
+        [Test]
+        public void TheDm8599_FollowsItsTruthTable()
+        {
+            // National 1976 TTL Databook, printed 3-127 (PDF page 472): ME WE -> operation, outputs: L L -> write,
+            // Hi-Z; L H -> read, the complement of the data stored; H X -> hold, Hi-Z. Same pin-out as the 7489
+            LogicSim sim = Sim(new[] { "U1 8599" }, new[]
+            {
+                "A:U1.1 P.1", "B:U1.15 P.2", "C:U1.14 P.3", "D:U1.13 P.4", "ME:U1.2 P.5", "WE:U1.3 P.6",
+                "D1:U1.4 P.7", "D2:U1.6 P.8", "D3:U1.10 P.9", "D4:U1.12 P.10",
+                "S1:U1.5", "S2:U1.7", "S3:U1.9", "S4:U1.11", "VCC:U1.16", "GND:U1.8",
+            });
+            string[] steps =
+            {
+                "set P.1 1", "set P.2 0", "set P.3 1", "set P.4 0", "set P.5 0", "set P.6 1",
+                // write 1010 (D1 = 1, D2 = 0, D3 = 1, D4 = 0): the outputs are in high impedance while writing
+                "set P.7 1", "set P.8 0", "set P.9 1", "set P.10 0", "set P.6 0", "stable",
+                "expect S1 Z", "expect S2 Z", "expect S3 Z", "expect S4 Z",
+                // read: the word inverted, driven both ways (three-state, not open collector)
+                "set P.6 1", "stable", "expect S1 0", "expect S2 1", "expect S3 0", "expect S4 1",
+                // hold: ME high, high impedance
+                "set P.5 1", "stable", "expect S1 Z", "expect S2 Z", "expect S3 Z", "expect S4 Z",
+            };
+            SimScriptResult r = SimScript.Run(sim, string.Join("\n", steps));
+            Assert.That(r.Failures, Is.Empty, string.Join("\n", r.Failures) + "\n" + r.Steps);
+        }
+
+        /// <summary>
         /// A line receiver's analog input level is X until a script holds it on or off; then its output follows,
         /// and x gives the level back to unknown. Datasheet: 75154, Y = NOT A (chip file 75154.json).
         /// </summary>

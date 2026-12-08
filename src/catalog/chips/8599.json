@@ -294,13 +294,17 @@
     "outputs": [
       {
         "pin": "/S1",
-        "formula": "/S1 = NOT (/WE AND M1)",
+        "formula": "/S1 = NOT M1",
         "type": "three-state",
         "outputEnable": {
           "pins": [
             {
               "pin": "/ME",
               "active": "low"
+            },
+            {
+              "pin": "/WE",
+              "active": "high"
             }
           ],
           "disabled": "Z"
@@ -309,13 +313,17 @@
       },
       {
         "pin": "/S2",
-        "formula": "/S2 = NOT (/WE AND M2)",
+        "formula": "/S2 = NOT M2",
         "type": "three-state",
         "outputEnable": {
           "pins": [
             {
               "pin": "/ME",
               "active": "low"
+            },
+            {
+              "pin": "/WE",
+              "active": "high"
             }
           ],
           "disabled": "Z"
@@ -324,13 +332,17 @@
       },
       {
         "pin": "/S3",
-        "formula": "/S3 = NOT (/WE AND M3)",
+        "formula": "/S3 = NOT M3",
         "type": "three-state",
         "outputEnable": {
           "pins": [
             {
               "pin": "/ME",
               "active": "low"
+            },
+            {
+              "pin": "/WE",
+              "active": "high"
             }
           ],
           "disabled": "Z"
@@ -339,13 +351,17 @@
       },
       {
         "pin": "/S4",
-        "formula": "/S4 = NOT (/WE AND M4)",
+        "formula": "/S4 = NOT M4",
         "type": "three-state",
         "outputEnable": {
           "pins": [
             {
               "pin": "/ME",
               "active": "low"
+            },
+            {
+              "pin": "/WE",
+              "active": "high"
             }
           ],
           "disabled": "Z"

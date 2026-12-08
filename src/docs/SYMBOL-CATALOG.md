@@ -7170,10 +7170,10 @@ The standard defines these marks for its rectangle-shaped symbols. Putting them 
   - ME H: hold, outputs Hi-Z
 - **Behaviour** (as the simulator reads it):
   - memory `M`: 16 words x 4 bits, address A0, A1, A2, A3
-  - `/S1 = NOT (/WE AND M1)` (three-state) - drives when /ME low, else Z
-  - `/S2 = NOT (/WE AND M2)` (three-state) - drives when /ME low, else Z
-  - `/S3 = NOT (/WE AND M3)` (three-state) - drives when /ME low, else Z
-  - `/S4 = NOT (/WE AND M4)` (three-state) - drives when /ME low, else Z
+  - `/S1 = NOT M1` (three-state) - drives when /ME low and /WE high, else Z
+  - `/S2 = NOT M2` (three-state) - drives when /ME low and /WE high, else Z
+  - `/S3 = NOT M3` (three-state) - drives when /ME low and /WE high, else Z
+  - `/S4 = NOT M4` (three-state) - drives when /ME low and /WE high, else Z
 
 | Pin | Name | Role | Details |
 |---|---|---|---|
