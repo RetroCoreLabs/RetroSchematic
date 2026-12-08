@@ -138,8 +138,7 @@ command-line tool and an MCP tool can do the same.
 
 - KiCad: footprints (left empty: the chip files give DIP-n but not the row spacing) and wires
   instead of labels in the schematic.
-- Logisim (docs/BUGS.md B31): subcircuits with stored bits and more than 11 inputs besides the
-  clocks (74LS461, 74LS469) are not run over clock edges; one-shots, memories, analog conditions, parts that read their own output and parts with no
+- Logisim (docs/BUGS.md B31): one-shots, memories, analog conditions, parts that read their own output and parts with no
   behaviour stay empty.
 - EDIF if a tool needs it.
 

@@ -143,7 +143,7 @@ namespace RetroSchematic.Tests
                     List<int> columns = ClockedWrapper(r.Text, name, chip, file);
                     if (columns.Count == 0)
                     {
-                        TestContext.Out.WriteLine(name + ": not run, more than 11 inputs besides the clocks");
+                        TestContext.Out.WriteLine(name + ": not run, more than 14 inputs besides the clocks");
                         continue;
                     }
                     (int code, string output) = Logisim(dir, "--toplevel-circuit", name, "-tty", "halt", "-tty", "table", file);
@@ -217,7 +217,7 @@ namespace RetroSchematic.Tests
                 if (chip.Pins[PinIndex(chip, inputs[k])].Role != "clock")
                     data++;
             }
-            if (data > 11)
+            if (data > 14)
                 return new List<int>();
             List<string> atOnce = AtOncePins(chip);
             List<string> keys = ChipTruthTables.PinKeys(chip);

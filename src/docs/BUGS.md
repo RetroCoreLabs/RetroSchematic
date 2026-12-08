@@ -979,7 +979,8 @@ so every printed row carries its own inputs, and a slow Clock on a pin labelled 
 (`-tty halt -tty table`, given as two options: `-tty halt,table` prints no rows). Each row goes
 into the stepper, which steps once per stored bit with those inputs, and every output it knows
 (not X) must match. It passes on 74174 (2A50) and 74F112, 74S112, 74LS112, 74F191, 74LS393,
-74LS95B, 74LS373, 74LS374, 74S374 (3207), 41 to 5121 rows each; it failed with a planted wrong
+74LS95B, 74LS373, 74LS374, 74S374, 74LS461, 74LS469 (3207), 41 to 40961 rows each, every
+built part with stored bits on both cards (the 3207 run takes about 40 s); it failed with a planted wrong
 expectation.
 
 What the run showed about the method, measured with Logisim 3.8.0:
@@ -993,8 +994,8 @@ What the run showed about the method, measured with Logisim 3.8.0:
 - the stepper moves a stage clocked by another stored bit (each stage of the 74LS393) one step
   later, Logisim within the tick; stepping once per stored bit settles it.
 
-**Not checked:** the parts with more than 11 inputs besides the clocks are not run (16 x 2^n
-ticks): 74LS461 and 74LS469 on 3207. The row where preset and clear act together
+**Not checked:** a part with more than 14 inputs besides the clocks would not be run (16 x 2^n
+ticks); none of the built parts has that many. The row where preset and clear act together
 is compared only where the stepper knows the bit (it has X after both act). Clock and data
 changing in the same tick are never tried, so setup and hold are not checked.
 
