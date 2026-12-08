@@ -433,6 +433,38 @@ namespace RetroSchematic.Tests
         }
 
         [Test]
+        public void The74155_GivesTheDatasheetsFunctionTables()
+        {
+            // 7-176 (PDF page 175), TI 1976: the output picked by B A is low only when its strobe G is low and
+            // its data is H (section 1, 1C) or L (section 2, 2C, not inverted through); every other output is H
+            ChipStepper s = new(Chip("74155"));
+            for (int sel = 0; sel < 4; sel++)
+            {
+                for (int g = 0; g < 2; g++)
+                {
+                    for (int c = 0; c < 2; c++)
+                    {
+                        s.Set("A", (sel & 1) != 0);
+                        s.Set("B", (sel & 2) != 0);
+                        s.Set("/1G", g == 1);
+                        s.Set("/2G", g == 1);
+                        s.Set("1C", c == 1);
+                        s.Set("/2C", c == 1);
+                        Settle(s);
+                        for (int n = 0; n < 4; n++)
+                        {
+                            string what = "B A " + sel + ", G " + g + ", C " + c + ", output " + n;
+                            bool low1 = n == sel && g == 0 && c == 1;
+                            bool low2 = n == sel && g == 0 && c == 0;
+                            Assert.That(s.Output("/1Y" + n), Is.EqualTo(low1 ? "L" : "H"), "section 1, " + what);
+                            Assert.That(s.Output("/2Y" + n), Is.EqualTo(low2 ? "L" : "H"), "section 2, " + what);
+                        }
+                    }
+                }
+            }
+        }
+
+        [Test]
         public void The74118_GivesTheDatasheetsTruthTable()
         {
             // 7-99 (scan PDF page 425), TI 1984: S Reset -> Q (each latch): 0 X -> 1, 1 0 -> 0, 1 1 -> Store;
