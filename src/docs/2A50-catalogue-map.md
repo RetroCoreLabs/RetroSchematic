@@ -1,7 +1,7 @@
 # Sheet 2A50: every drawn symbol mapped to the symbol catalogue (2026-11-23)
 
 Sheet: "SYNCHRONOUS MODEM BUFFER 1050", NORD-10, A/S Norsk Data-Elektronikk, drawn 6.11.73,
-updated 28/29.11.73. Scan: `docs/sources/nord-10/NORD-10-drawings.pdf`, PDF page 64, read at
+updated 28.11.73. Scan: `docs/sources/nord-10/NORD-10-drawings.pdf`, PDF page 64, read at
 600 dpi in overlapping tiles. Catalogue: `docs/SYMBOL-CATALOG.md`, `catalog/symbols/nd1976/`,
 `catalog/chips/`. Netlist: `sheets/nord-10/1050-sync-modem-buffer.rsc`.
 
@@ -168,11 +168,11 @@ they are used on another sheet; this sheet is the whole card, so most likely the
 
 | Item | What it looks like | Where | What it most likely is |
 |---|---|---|---|
-| 7451 | stacked boxes feeding an X box (same as the 7450 picture) | 3B | Dual AND-OR-INVERT without expander pins. The catalogue names it only inside the 7450 entry; there is no 7451 chip file. Guess: the gate pins are the same as the 7450's (they fit the drawing); not checked against a 7451 data sheet. |
+| 7451 | stacked boxes feeding an X box (same as the 7450 picture) | 3B | Dual AND-OR-INVERT without expander pins. Checked 2026-12-08: `catalog/chips/7451.json` (TI TTL Data Book 1976, page 5-16) gives 1A=1, 1B=13, 1C=9, 1D=10 > 1Y=8 and 2A..2D = 2..5 > 2Y=6, exactly the pins drawn on both 3B gates. |
 | 74S157 | plain box, printed "74S157" | 1A | Schottky version of the 74157, same pins and function table (TI 1976 book 7-181 covers both); chip file `catalog/chips/74S157.json`. |
-| COM 2601 | large box, printed "COM 2601" | 7-8C-D | SMC synchronous USRT, 40 pins. No catalogue entry, no chip file. Pin use is in docs/2A50-reading.md. |
-| VP12/12 pinout | box printed "VP12/12" | 18-19E | In the catalogue by name, but its chip file has no pins (no datasheet found). The pins on this sheet (above) are the only pin information. Guess: a 24-pin DC-DC module making +12 V and -12 V from +5 V. |
-| DIP switch blocks | four switch symbols to a ground rail, one resistor over the group | 15E, 1E | 4-position DIP switches with pull-up resistors (guess: a resistor pack, since one resistor is drawn for four lines). |
+| COM 2601 | large box, printed "COM 2601" | 7-8C-D | SMC synchronous USRT, 40 pins. A chip file exists now (`catalog/chips/COM2601.json`, pins; no runnable behaviour, see PLAN.md). Pin use is in docs/2A50-reading.md. |
+| VP12/12 pinout | box printed "VP12/12" | 18-19E | `catalog/chips/VP12.json` now lists its pins, taken from this sheet (no datasheet found). Guess: a 24-pin DC-DC module making +12 V and -12 V from +5 V. |
+| DIP switch blocks | four switch symbols to a ground rail, one resistor over the group | 15E, 1E | 4-position DIP switches with pull-up resistors. Not a pack: four separate resistors per block (2A50-passives-and-pins.md: one shared resistor would join the four lines, and the photo shows four). |
 | Resistors | narrow upright rectangles, value written beside | 1k at DEQL, 47k and 10k at 17D, 220 ohm at OSCD, the switch pull-ups, "15A9" | Discrete resistors. "15A9": pin 9 of the 75154 at 15A (INFERRED from the label; the value is not legible on the sheet). That pin is a 5 kohm resistor inside the chip to +5 V, connected to nothing else (FACT, TI 1974 data book page 4-81, see catalog/chips/75154.json), so it gives H through 5 kohm without a separate resistor. |
 | Capacitors | two parallel bars | 10 uF x 2, 220 pF, 1000 pF x 2, 2200 pF | Timing capacitors for the 74221 (10 uF, 220 pF), a filter on OSCD (10 uF), slow-down capacitors on the 8098 enable and SR lines (1000 pF), an edge-rate capacitor on the transmitted data (2200 pF). Purposes are guesses. |
 | Edge pins / ground pins | numbered circles | everywhere | Backplane and modem-connector pins, not parts. |
@@ -198,12 +198,12 @@ they are used on another sheet; this sheet is the whole card, so most likely the
    13A. Recorded as 19A, INFERRED.
 7. **75154 is drawn as a receiver, the catalogue calls it a "Line driver".** On this sheet the
    four 13A and four 15A triangles take modem signals IN (received data, timing, carrier).
-   The catalogue entry heads it "Line driver" with Y = NOT A. Not changed (catalogue is not
-   ours to edit here); flagged.
-8. **Catalogue entries for 75150 and 75154 say "Chip data: not written yet",** but chip files
-   75150.json and 75154.json exist (possibly still in progress). The printed pins fit both files.
-9. **Updated date.** The title block shows "Ajourført 28.11.73"; the netlist and notes say
-   updated 1973-11-29. One digit of the date is hard to read; not changed. UNKNOWN which is right.
+   The catalogue entry heads it "Line driver" with Y = NOT A. Settled since: the manual's label is
+   kept as printed and the catalogue notes it as a slip (every datasheet calls it a receiver).
+8. **Catalogue entries for 75150 and 75154** said "Chip data: not written yet" at the time; both
+   are written now, with their TI 1974 datasheet pages. The printed pins fit both files.
+9. **Updated date.** The title block shows "Ajourført 28.11.73". Settled 2026-11-23: the sheet
+   file now says 1973-11-28 (2A50-passives-and-pins.md).
 10. **Parts list count.** No disagreement: every listed type and count matches the drawing
     (40 packages).
 
