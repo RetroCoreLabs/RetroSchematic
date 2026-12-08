@@ -126,6 +126,7 @@ namespace RetroSchematic.Tests
 
         [TestCase("74157")]
         [TestCase("74S157")]
+        [TestCase("74LS157")]
         public void The157Table_IsTheDatasheetsFunctionTable(string id)
         {
             // 7-181 (PDF page 180): STROBE SELECT A B -> Y ('157, 'L157, 'LS157, 'S157)
@@ -224,18 +225,23 @@ namespace RetroSchematic.Tests
             Latch(s, "C", true, false, true);
             Assert.That(s.Output("1Q"), Is.EqualTo("Z"), "373 H X X");
 
-            s = new(Chip("74LS374"));
-            Latch(s, "CLK", false, false, true);
-            Latch(s, "CLK", false, true, true);
-            Assert.That(s.Output("1Q"), Is.EqualTo("H"), "374 rising CLK, D H");
-            Latch(s, "CLK", false, true, false);
-            Assert.That(s.Output("1Q"), Is.EqualTo("H"), "374 CLK held high: D does not pass");
-            Latch(s, "CLK", false, false, false);
-            Assert.That(s.Output("1Q"), Is.EqualTo("H"), "374 L L X keeps Q0");
-            Latch(s, "CLK", false, true, false);
-            Assert.That(s.Output("1Q"), Is.EqualTo("L"), "374 rising CLK, D L");
-            Latch(s, "CLK", true, true, false);
-            Assert.That(s.Output("1Q"), Is.EqualTo("Z"), "374 H X X");
+            // the 'S374 shares the 'LS374 table on the same datasheet
+            string[] ids = { "74LS374", "74S374" };
+            for (int k = 0; k < ids.Length; k++)
+            {
+                s = new(Chip(ids[k]));
+                Latch(s, "CLK", false, false, true);
+                Latch(s, "CLK", false, true, true);
+                Assert.That(s.Output("1Q"), Is.EqualTo("H"), ids[k] + " rising CLK, D H");
+                Latch(s, "CLK", false, true, false);
+                Assert.That(s.Output("1Q"), Is.EqualTo("H"), ids[k] + " CLK held high: D does not pass");
+                Latch(s, "CLK", false, false, false);
+                Assert.That(s.Output("1Q"), Is.EqualTo("H"), ids[k] + " L L X keeps Q0");
+                Latch(s, "CLK", false, true, false);
+                Assert.That(s.Output("1Q"), Is.EqualTo("L"), ids[k] + " rising CLK, D L");
+                Latch(s, "CLK", true, true, false);
+                Assert.That(s.Output("1Q"), Is.EqualTo("Z"), ids[k] + " H X X");
+            }
         }
 
         [TestCase("74LS393")]
@@ -389,12 +395,15 @@ namespace RetroSchematic.Tests
             Assert.That(Count161(s), Is.EqualTo(0), "H H resets from " + (17 % 16));
         }
 
-        [Test]
-        public void The74175_GivesTheDatasheetsFunctionTable()
+        [TestCase("74175")]
+        [TestCase("74LS175")]
+        [TestCase("74S175")]
+        public void The74175_GivesTheDatasheetsFunctionTable(string id)
         {
+            // the 'LS175 and 'S175 share the page
             // 7-253 (PDF page 252), TI 1976, each flip-flop: CLEAR CLOCK D -> Q /Q: L X X -> L H, H up H -> H L,
             // H up L -> L H, H L X -> Q0 /Q0 (the /Q column is the '175's only)
-            ChipStepper s = new(Chip("74175"));
+            ChipStepper s = new(Chip(id));
             for (int d = 0; d < 2; d++)
             {
                 Step174(s, clear: false, ck: false, d: d == 1);
@@ -406,7 +415,7 @@ namespace RetroSchematic.Tests
             {
                 for (int d = 0; d < 2; d++)
                 {
-                    s = new(Chip("74175"));
+                    s = new(Chip(id));
                     Step174(s, false, false, false);
                     if (q0 == 1)
                     {
@@ -1599,6 +1608,40 @@ namespace RetroSchematic.Tests
                     Settle(s);
                 }
             }
+        }
+
+        [Test]
+        public void The74LS273_GivesTheDatasheetsFunctionTable()
+        {
+            // TI SDLS090 function table, each flip-flop: CLEAR L -> Q L; CLEAR H, rising CLOCK, D H -> H, D L -> L;
+            // CLEAR H, CLOCK L -> Q0. All eight flip-flops share CLOCK and CLEAR
+            ChipStepper s = new(Chip("74LS273"));
+            s.Set("CLK", false);
+            s.Set("/CLR", false);
+            Settle(s);
+            for (int i = 1; i <= 8; i++)
+                Assert.That(s.Output(i + "Q"), Is.EqualTo("L"), "clear, " + i + "Q");
+            s.Set("/CLR", true);
+            int[] words = { 0xA5, 0x3C, 0xFF, 0x00 };
+            for (int w = 0; w < words.Length; w++)
+            {
+                for (int i = 1; i <= 8; i++)
+                    s.Set(i + "D", ((words[w] >> (i - 1)) & 1) != 0);
+                s.Set("CLK", true);
+                Settle(s);
+                for (int i = 1; i <= 8; i++)
+                    Assert.That(s.Output(i + "Q"), Is.EqualTo(((words[w] >> (i - 1)) & 1) != 0 ? "H" : "L"), "rising clock, " + i + "Q, word " + w);
+                for (int i = 1; i <= 8; i++)
+                    s.Set(i + "D", ((words[w] >> (i - 1)) & 1) == 0);
+                s.Set("CLK", false);
+                Settle(s);
+                for (int i = 1; i <= 8; i++)
+                    Assert.That(s.Output(i + "Q"), Is.EqualTo(((words[w] >> (i - 1)) & 1) != 0 ? "H" : "L"), "clock low holds, " + i + "Q");
+            }
+            s.Set("/CLR", false);
+            Settle(s);
+            for (int i = 1; i <= 8; i++)
+                Assert.That(s.Output(i + "Q"), Is.EqualTo("L"), "clear with data, " + i + "Q");
         }
 
         [Test]
