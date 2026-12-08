@@ -2,16 +2,16 @@
 
 Outstanding work only. Finished items are deleted.
 
-**Next:** the FPGA form of the Verilog export (docs/BUGS.md B30).
+**Next:** the signal check (item 2 below).
 
 ## Help the person catch misread and misdrawn pins (Ronny, 2026-12-07; in this order)
 
 1. **Bubbles and bars in the chip files.** A datasheet bubble counts as a bar, inputs and outputs
-   (owner, 2026-12-07). Every file with a pin marked `active: low` is settled (BUGS.md B22
-   fourth and fifth pass). Left: pins with a bubble that are not marked active at all (B22 lists
-   the 74154 and 74138 outputs are known; 7489, 8599, 7497, 8551 done); then
-   a catalogue check that fails on an active-low pin with no bar, naming the datasheet exceptions
-   (7496 CLEAR, 8831, 8833, 8835, TMS6010 ROD and SFD).
+   (owner, 2026-12-07). Done: every active-low pin, the half bars, the bubbled decoder, multiplexer
+   and one-shot pins (BUGS.md B22), and the test EveryActiveLowPin_HasItsBar with the named
+   exceptions. Left: an owner's decision on outputs whose bubble is part of the gate symbol and
+   do not mean "active low" - plain gates (7400, 7402, 7404 ...), line drivers and receivers
+   (75107, 75150, 75361, MC8T26A, AM29864, 75176) and the 74170 data outputs.
 2. **Signal check** (SheetCheck.Signals, not committed yet): push-pull outputs tied together, an
    output on a supply, open collector with no pull-up, inputs with no driver. It must treat a
    line that continues on another page of the card as driven from there before it is shown in the

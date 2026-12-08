@@ -142,6 +142,55 @@ namespace RetroSchematic.Tests
         }
 
         /// <summary>
+        /// Every pin marked <c>active: low</c> carries the datasheet's bar (<c>inverted</c> or <c>barOver</c>),
+        /// except the pins whose datasheet draws neither a bar nor a bubble.
+        /// </summary>
+        /// <remarks>
+        /// The exceptions were each checked on the datasheet picture (BUGS.md B22): the 7496 CLEAR, the DISABLE
+        /// pins of the 8831, 8833 and 8835, and the TMS6010 ROD and SFD. A new active-low pin with no bar fails
+        /// here until its datasheet is looked at.
+        /// </remarks>
+        [Test]
+        public void EveryActiveLowPin_HasItsBar()
+        {
+            string[] exceptions =
+            {
+                "7496|CLEAR", "8831|B_DIS1", "8831|B_DIS2", "8831|A_DIS1", "8831|A_DIS2",
+                "8833|RECEIVER_DISABLE", "8833|DRIVER_DISABLE", "8835|RECEIVER_DISABLE", "8835|DRIVER_DISABLE",
+                "TMS6010|ROD", "TMS6010|SFD",
+            };
+            string[] files = Directory.GetFiles(Chips, "*.json");
+            Array.Sort(files, StringComparer.Ordinal);
+            List<string> wrong = new();
+            int excused = 0;
+            for (int f = 0; f < files.Length; f++)
+            {
+                using JsonDocument doc = JsonDocument.Parse(File.ReadAllText(files[f]));
+                if (!doc.RootElement.TryGetProperty("pins", out JsonElement ps))
+                    continue;
+                string id = Path.GetFileNameWithoutExtension(files[f]);
+                for (int i = 0; i < ps.GetArrayLength(); i++)
+                {
+                    JsonElement p = ps[i];
+                    if (!p.TryGetProperty("active", out JsonElement a) || a.GetString() != "low")
+                        continue;
+                    if (p.TryGetProperty("inverted", out JsonElement inv) && inv.ValueKind == JsonValueKind.True)
+                        continue;
+                    if (p.TryGetProperty("barOver", out _))
+                        continue;
+                    string key = id + "|" + p.GetProperty("name").GetString();
+                    if (Array.IndexOf(exceptions, key) >= 0)
+                        excused++;
+                    else
+                        wrong.Add(key + " (pin " + p.GetProperty("pin").GetInt32() + ")");
+                }
+            }
+            Assert.That(wrong, Is.Empty, "active-low pins with no bar; check the datasheet picture");
+            // every exception is still in the catalogue as it was checked: one that got a bar or left goes from the list
+            Assert.That(excused, Is.EqualTo(exceptions.Length), "every named exception still found");
+        }
+
+        /// <summary>
         /// The <c>output</c> of every entry in a chip file's <c>functions</c> is pin numbers (one, a list, or a range
         /// such as 11-13) of pins whose role is output or analog, or the word none.
         /// </summary>
