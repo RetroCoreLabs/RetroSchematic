@@ -114,6 +114,7 @@
     {
       "pin": 6,
       "name": "W",
+      "inverted": true,
       "role": "output",
       "outputType": "totem-pole",
       "text": "output: the complement of Y (function table, page 7-158)"
@@ -127,7 +128,7 @@
     },
     {
       "output": "6",
-      "formula": "W = NOT Y",
+      "formula": "/W = NOT Y",
       "text": "Complement of Y; STROBE high forces W high."
     }
   ],
@@ -157,8 +158,8 @@
         "source": "book pages 7-157 to 7-160 (PDF pages 156-159) - TI The TTL Data Book for Design Engineers"
       },
       {
-        "pin": "W",
-        "formula": "W = NOT Y",
+        "pin": "/W",
+        "formula": "/W = NOT Y",
         "type": "totem-pole",
         "source": "book pages 7-157 to 7-160 (PDF pages 156-159) - TI The TTL Data Book for Design Engineers (STROBE high: Y low, W high)"
       }
@@ -197,7 +198,7 @@
         },
         {
           "from": "A, B, C",
-          "to": "W",
+          "to": "/W",
           "edge": "PLH",
           "minNs": null,
           "typNs": 17,
@@ -206,7 +207,7 @@
         },
         {
           "from": "A, B, C",
-          "to": "W",
+          "to": "/W",
           "edge": "PHL",
           "minNs": null,
           "typNs": 19,
@@ -233,7 +234,7 @@
         },
         {
           "from": "/STROBE",
-          "to": "W",
+          "to": "/W",
           "edge": "PLH",
           "minNs": null,
           "typNs": 14,
@@ -242,7 +243,7 @@
         },
         {
           "from": "/STROBE",
-          "to": "W",
+          "to": "/W",
           "edge": "PHL",
           "minNs": null,
           "typNs": 15,
@@ -269,7 +270,7 @@
         },
         {
           "from": "D0, D1, D2, D3, D4, D5, D6, D7",
-          "to": "W",
+          "to": "/W",
           "edge": "PLH",
           "minNs": null,
           "typNs": 8,
@@ -278,7 +279,7 @@
         },
         {
           "from": "D0, D1, D2, D3, D4, D5, D6, D7",
-          "to": "W",
+          "to": "/W",
           "edge": "PHL",
           "minNs": null,
           "typNs": 8,

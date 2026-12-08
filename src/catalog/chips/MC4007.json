@@ -17,6 +17,7 @@
     {
       "pin": 1,
       "name": "Q3_1",
+      "inverted": true,
       "role": "output",
       "outputType": "totem-pole",
       "text": "output Q3 of decoder 1, active low: low when Y,X give 3 and the enable is low (truth table, page 229)"
@@ -24,6 +25,7 @@
     {
       "pin": 2,
       "name": "Q2_1",
+      "inverted": true,
       "role": "output",
       "outputType": "totem-pole",
       "text": "output Q2 of decoder 1, active low: low when Y,X give 2 and the enable is low (truth table, page 229)"
@@ -31,6 +33,7 @@
     {
       "pin": 3,
       "name": "Q1_1",
+      "inverted": true,
       "role": "output",
       "outputType": "totem-pole",
       "text": "output Q1 of decoder 1, active low: low when Y,X give 1 and the enable is low (truth table, page 229)"
@@ -38,6 +41,7 @@
     {
       "pin": 4,
       "name": "Q0_1",
+      "inverted": true,
       "role": "output",
       "outputType": "totem-pole",
       "text": "output Q0 of decoder 1, active low: low when Y,X give 0 and the enable is low (truth table, page 229)"
@@ -104,6 +108,7 @@
     {
       "pin": 12,
       "name": "Q0_2",
+      "inverted": true,
       "role": "output",
       "outputType": "totem-pole",
       "text": "output Q0 of decoder 2, active low: low when Y,X give 0 and the enable is low (truth table, page 229)"
@@ -111,6 +116,7 @@
     {
       "pin": 13,
       "name": "Q1_2",
+      "inverted": true,
       "role": "output",
       "outputType": "totem-pole",
       "text": "output Q1 of decoder 2, active low: low when Y,X give 1 and the enable is low (truth table, page 229)"
@@ -118,6 +124,7 @@
     {
       "pin": 14,
       "name": "Q2_2",
+      "inverted": true,
       "role": "output",
       "outputType": "totem-pole",
       "text": "output Q2 of decoder 2, active low: low when Y,X give 2 and the enable is low (truth table, page 229)"
@@ -125,6 +132,7 @@
     {
       "pin": 15,
       "name": "Q3_2",
+      "inverted": true,
       "role": "output",
       "outputType": "totem-pole",
       "text": "output Q3 of decoder 2, active low: low when Y,X give 3 and the enable is low (truth table, page 229)"
@@ -395,50 +403,50 @@
     "source": "pdf 229-230 - Motorola 1971 TTL Integrated Circuits Data Book",
     "outputs": [
       {
-        "pin": "Q0_1",
-        "formula": "Q0_1 = NOT (/E1' AND X1' AND Y1')",
+        "pin": "/Q0_1",
+        "formula": "/Q0_1 = NOT (/E1' AND X1' AND Y1')",
         "type": "totem-pole",
         "source": "pdf 229-230 - Motorola 1971 TTL Integrated Circuits Data Book (truth table, E = 0 rows; level with E high not printed - see unknown)"
       },
       {
-        "pin": "Q1_1",
-        "formula": "Q1_1 = NOT (/E1' AND X1 AND Y1')",
+        "pin": "/Q1_1",
+        "formula": "/Q1_1 = NOT (/E1' AND X1 AND Y1')",
         "type": "totem-pole",
         "source": "pdf 229-230 - Motorola 1971 TTL Integrated Circuits Data Book (truth table, E = 0 rows; level with E high not printed - see unknown)"
       },
       {
-        "pin": "Q2_1",
-        "formula": "Q2_1 = NOT (/E1' AND X1' AND Y1)",
+        "pin": "/Q2_1",
+        "formula": "/Q2_1 = NOT (/E1' AND X1' AND Y1)",
         "type": "totem-pole",
         "source": "pdf 229-230 - Motorola 1971 TTL Integrated Circuits Data Book (truth table, E = 0 rows; level with E high not printed - see unknown)"
       },
       {
-        "pin": "Q3_1",
-        "formula": "Q3_1 = NOT (/E1' AND X1 AND Y1)",
+        "pin": "/Q3_1",
+        "formula": "/Q3_1 = NOT (/E1' AND X1 AND Y1)",
         "type": "totem-pole",
         "source": "pdf 229-230 - Motorola 1971 TTL Integrated Circuits Data Book (truth table, E = 0 rows; level with E high not printed - see unknown)"
       },
       {
-        "pin": "Q0_2",
-        "formula": "Q0_2 = NOT (/E2' AND X2' AND Y2')",
+        "pin": "/Q0_2",
+        "formula": "/Q0_2 = NOT (/E2' AND X2' AND Y2')",
         "type": "totem-pole",
         "source": "pdf 229-230 - Motorola 1971 TTL Integrated Circuits Data Book (truth table, E = 0 rows; level with E high not printed - see unknown)"
       },
       {
-        "pin": "Q1_2",
-        "formula": "Q1_2 = NOT (/E2' AND X2 AND Y2')",
+        "pin": "/Q1_2",
+        "formula": "/Q1_2 = NOT (/E2' AND X2 AND Y2')",
         "type": "totem-pole",
         "source": "pdf 229-230 - Motorola 1971 TTL Integrated Circuits Data Book (truth table, E = 0 rows; level with E high not printed - see unknown)"
       },
       {
-        "pin": "Q2_2",
-        "formula": "Q2_2 = NOT (/E2' AND X2' AND Y2)",
+        "pin": "/Q2_2",
+        "formula": "/Q2_2 = NOT (/E2' AND X2' AND Y2)",
         "type": "totem-pole",
         "source": "pdf 229-230 - Motorola 1971 TTL Integrated Circuits Data Book (truth table, E = 0 rows; level with E high not printed - see unknown)"
       },
       {
-        "pin": "Q3_2",
-        "formula": "Q3_2 = NOT (/E2' AND X2 AND Y2)",
+        "pin": "/Q3_2",
+        "formula": "/Q3_2 = NOT (/E2' AND X2 AND Y2)",
         "type": "totem-pole",
         "source": "pdf 229-230 - Motorola 1971 TTL Integrated Circuits Data Book (truth table, E = 0 rows; level with E high not printed - see unknown)"
       }

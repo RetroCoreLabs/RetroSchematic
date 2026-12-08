@@ -617,7 +617,12 @@ FF1-FF4), names only.
 Second bubble pass (2026-12-08): 74138 and 74LS138 outputs Y0-Y7 (TI SDLS014 page 2, each a
 NAND with a bubble), 74139 and 74LS139 outputs 1Y0-2Y3 (TI SDLS013 page 2), 74123 and 74LS123
 inputs 1A, 2A (TI SDLS043 page 3, an inverter with a bubble at A). The 74154 outputs were already
-barred. Two 74123 hashes renewed, names only.
+barred. Two 74123 hashes renewed, names only. Third pass (2026-12-08): MC4007 outputs Q0-Q3 of
+both decoders (Motorola 1971 TTL book PDF page 229), 7442 outputs 0-9 (TI 1976 book 7-16), 7445
+outputs 0-9 (7-20), 74150 and 74151 output W (7-158, a NOR with a bubble); record keys moved to
+the new names, hashes unchanged. Checked and left without a bar: 8820 STROBE (National 3-22 draws
+no bubble and no bar), AM9517 DACK (level set by a register), and the active-high pins the name
+search found (CLEAR on 74173, 74193, 74393, 7494, 7497, 8551, 8553; 74100 G; 7425 G; resets).
 
 Still open: the rest of the catalogue's bubbled pins that are not marked active. A search of the
 pin texts for "active low" or "goes low" still lists 74155 1C, 74161/74163/74F161 ENABLE T,

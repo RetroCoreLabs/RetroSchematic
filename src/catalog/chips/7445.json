@@ -17,6 +17,7 @@
     {
       "pin": 1,
       "name": "0",
+      "inverted": true,
       "role": "output",
       "outputType": "open-collector-high-voltage",
       "text": "open-collector high-voltage (30 V) output for decimal 0: low (on) when D,C,B,A hold the BCD code of 0; every output is off (high) for codes 10 to 15 (function table, page 7-20)"
@@ -24,6 +25,7 @@
     {
       "pin": 2,
       "name": "1",
+      "inverted": true,
       "role": "output",
       "outputType": "open-collector-high-voltage",
       "text": "open-collector high-voltage (30 V) output for decimal 1: low (on) when D,C,B,A hold the BCD code of 1; every output is off (high) for codes 10 to 15 (function table, page 7-20)"
@@ -31,6 +33,7 @@
     {
       "pin": 3,
       "name": "2",
+      "inverted": true,
       "role": "output",
       "outputType": "open-collector-high-voltage",
       "text": "open-collector high-voltage (30 V) output for decimal 2: low (on) when D,C,B,A hold the BCD code of 2; every output is off (high) for codes 10 to 15 (function table, page 7-20)"
@@ -38,6 +41,7 @@
     {
       "pin": 4,
       "name": "3",
+      "inverted": true,
       "role": "output",
       "outputType": "open-collector-high-voltage",
       "text": "open-collector high-voltage (30 V) output for decimal 3: low (on) when D,C,B,A hold the BCD code of 3; every output is off (high) for codes 10 to 15 (function table, page 7-20)"
@@ -45,6 +49,7 @@
     {
       "pin": 5,
       "name": "4",
+      "inverted": true,
       "role": "output",
       "outputType": "open-collector-high-voltage",
       "text": "open-collector high-voltage (30 V) output for decimal 4: low (on) when D,C,B,A hold the BCD code of 4; every output is off (high) for codes 10 to 15 (function table, page 7-20)"
@@ -52,6 +57,7 @@
     {
       "pin": 6,
       "name": "5",
+      "inverted": true,
       "role": "output",
       "outputType": "open-collector-high-voltage",
       "text": "open-collector high-voltage (30 V) output for decimal 5: low (on) when D,C,B,A hold the BCD code of 5; every output is off (high) for codes 10 to 15 (function table, page 7-20)"
@@ -59,6 +65,7 @@
     {
       "pin": 7,
       "name": "6",
+      "inverted": true,
       "role": "output",
       "outputType": "open-collector-high-voltage",
       "text": "open-collector high-voltage (30 V) output for decimal 6: low (on) when D,C,B,A hold the BCD code of 6; every output is off (high) for codes 10 to 15 (function table, page 7-20)"
@@ -71,6 +78,7 @@
     {
       "pin": 9,
       "name": "7",
+      "inverted": true,
       "role": "output",
       "outputType": "open-collector-high-voltage",
       "text": "open-collector high-voltage (30 V) output for decimal 7: low (on) when D,C,B,A hold the BCD code of 7; every output is off (high) for codes 10 to 15 (function table, page 7-20)"
@@ -78,6 +86,7 @@
     {
       "pin": 10,
       "name": "8",
+      "inverted": true,
       "role": "output",
       "outputType": "open-collector-high-voltage",
       "text": "open-collector high-voltage (30 V) output for decimal 8: low (on) when D,C,B,A hold the BCD code of 8; every output is off (high) for codes 10 to 15 (function table, page 7-20)"
@@ -85,6 +94,7 @@
     {
       "pin": 11,
       "name": "9",
+      "inverted": true,
       "role": "output",
       "outputType": "open-collector-high-voltage",
       "text": "open-collector high-voltage (30 V) output for decimal 9: low (on) when D,C,B,A hold the BCD code of 9; every output is off (high) for codes 10 to 15 (function table, page 7-20)"
@@ -123,52 +133,52 @@
   "functions": [
     {
       "output": "1",
-      "formula": "0 = NOT (D' AND C' AND B' AND A')",
+      "formula": "/0 = NOT (D' AND C' AND B' AND A')",
       "text": "Output 0 is low (on, transistor sinking) only when DCBA = 0000; inputs 10-15 leave every output high."
     },
     {
       "output": "2",
-      "formula": "1 = NOT (D' AND C' AND B' AND A)",
+      "formula": "/1 = NOT (D' AND C' AND B' AND A)",
       "text": "Output 1 is low (on, transistor sinking) only when DCBA = 0001; inputs 10-15 leave every output high."
     },
     {
       "output": "3",
-      "formula": "2 = NOT (D' AND C' AND B AND A')",
+      "formula": "/2 = NOT (D' AND C' AND B AND A')",
       "text": "Output 2 is low (on, transistor sinking) only when DCBA = 0010; inputs 10-15 leave every output high."
     },
     {
       "output": "4",
-      "formula": "3 = NOT (D' AND C' AND B AND A)",
+      "formula": "/3 = NOT (D' AND C' AND B AND A)",
       "text": "Output 3 is low (on, transistor sinking) only when DCBA = 0011; inputs 10-15 leave every output high."
     },
     {
       "output": "5",
-      "formula": "4 = NOT (D' AND C AND B' AND A')",
+      "formula": "/4 = NOT (D' AND C AND B' AND A')",
       "text": "Output 4 is low (on, transistor sinking) only when DCBA = 0100; inputs 10-15 leave every output high."
     },
     {
       "output": "6",
-      "formula": "5 = NOT (D' AND C AND B' AND A)",
+      "formula": "/5 = NOT (D' AND C AND B' AND A)",
       "text": "Output 5 is low (on, transistor sinking) only when DCBA = 0101; inputs 10-15 leave every output high."
     },
     {
       "output": "7",
-      "formula": "6 = NOT (D' AND C AND B AND A')",
+      "formula": "/6 = NOT (D' AND C AND B AND A')",
       "text": "Output 6 is low (on, transistor sinking) only when DCBA = 0110; inputs 10-15 leave every output high."
     },
     {
       "output": "9",
-      "formula": "7 = NOT (D' AND C AND B AND A)",
+      "formula": "/7 = NOT (D' AND C AND B AND A)",
       "text": "Output 7 is low (on, transistor sinking) only when DCBA = 0111; inputs 10-15 leave every output high."
     },
     {
       "output": "10",
-      "formula": "8 = NOT (D AND C' AND B' AND A')",
+      "formula": "/8 = NOT (D AND C' AND B' AND A')",
       "text": "Output 8 is low (on, transistor sinking) only when DCBA = 1000; inputs 10-15 leave every output high."
     },
     {
       "output": "11",
-      "formula": "9 = NOT (D AND C' AND B' AND A)",
+      "formula": "/9 = NOT (D AND C' AND B' AND A)",
       "text": "Output 9 is low (on, transistor sinking) only when DCBA = 1001; inputs 10-15 leave every output high."
     }
   ],
@@ -212,62 +222,62 @@
     "source": "7-20, 7-21 (PDF pages 19-20) - TI The TTL Data Book for Design Engineers",
     "outputs": [
       {
-        "pin": "0",
-        "formula": "0 = NOT (D' AND C' AND B' AND A')",
+        "pin": "/0",
+        "formula": "/0 = NOT (D' AND C' AND B' AND A')",
         "type": "open-collector-high-voltage",
         "source": "7-20, 7-21 (PDF pages 19-20) - TI The TTL Data Book for Design Engineers"
       },
       {
-        "pin": "1",
-        "formula": "1 = NOT (D' AND C' AND B' AND A)",
+        "pin": "/1",
+        "formula": "/1 = NOT (D' AND C' AND B' AND A)",
         "type": "open-collector-high-voltage",
         "source": "7-20, 7-21 (PDF pages 19-20) - TI The TTL Data Book for Design Engineers"
       },
       {
-        "pin": "2",
-        "formula": "2 = NOT (D' AND C' AND B AND A')",
+        "pin": "/2",
+        "formula": "/2 = NOT (D' AND C' AND B AND A')",
         "type": "open-collector-high-voltage",
         "source": "7-20, 7-21 (PDF pages 19-20) - TI The TTL Data Book for Design Engineers"
       },
       {
-        "pin": "3",
-        "formula": "3 = NOT (D' AND C' AND B AND A)",
+        "pin": "/3",
+        "formula": "/3 = NOT (D' AND C' AND B AND A)",
         "type": "open-collector-high-voltage",
         "source": "7-20, 7-21 (PDF pages 19-20) - TI The TTL Data Book for Design Engineers"
       },
       {
-        "pin": "4",
-        "formula": "4 = NOT (D' AND C AND B' AND A')",
+        "pin": "/4",
+        "formula": "/4 = NOT (D' AND C AND B' AND A')",
         "type": "open-collector-high-voltage",
         "source": "7-20, 7-21 (PDF pages 19-20) - TI The TTL Data Book for Design Engineers"
       },
       {
-        "pin": "5",
-        "formula": "5 = NOT (D' AND C AND B' AND A)",
+        "pin": "/5",
+        "formula": "/5 = NOT (D' AND C AND B' AND A)",
         "type": "open-collector-high-voltage",
         "source": "7-20, 7-21 (PDF pages 19-20) - TI The TTL Data Book for Design Engineers"
       },
       {
-        "pin": "6",
-        "formula": "6 = NOT (D' AND C AND B AND A')",
+        "pin": "/6",
+        "formula": "/6 = NOT (D' AND C AND B AND A')",
         "type": "open-collector-high-voltage",
         "source": "7-20, 7-21 (PDF pages 19-20) - TI The TTL Data Book for Design Engineers"
       },
       {
-        "pin": "7",
-        "formula": "7 = NOT (D' AND C AND B AND A)",
+        "pin": "/7",
+        "formula": "/7 = NOT (D' AND C AND B AND A)",
         "type": "open-collector-high-voltage",
         "source": "7-20, 7-21 (PDF pages 19-20) - TI The TTL Data Book for Design Engineers"
       },
       {
-        "pin": "8",
-        "formula": "8 = NOT (D AND C' AND B' AND A')",
+        "pin": "/8",
+        "formula": "/8 = NOT (D AND C' AND B' AND A')",
         "type": "open-collector-high-voltage",
         "source": "7-20, 7-21 (PDF pages 19-20) - TI The TTL Data Book for Design Engineers"
       },
       {
-        "pin": "9",
-        "formula": "9 = NOT (D AND C' AND B' AND A)",
+        "pin": "/9",
+        "formula": "/9 = NOT (D AND C' AND B' AND A)",
         "type": "open-collector-high-voltage",
         "source": "7-20, 7-21 (PDF pages 19-20) - TI The TTL Data Book for Design Engineers"
       }

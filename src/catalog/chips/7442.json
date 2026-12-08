@@ -17,6 +17,7 @@
     {
       "pin": 1,
       "name": "0",
+      "inverted": true,
       "role": "output",
       "outputType": "totem-pole",
       "text": "decimal output 0; low when D,C,B,A = 0, else high; all outputs stay high for 10-15 (function table, page 7-15)"
@@ -24,6 +25,7 @@
     {
       "pin": 2,
       "name": "1",
+      "inverted": true,
       "role": "output",
       "outputType": "totem-pole",
       "text": "decimal output 1; low when D,C,B,A = 1, else high; all outputs stay high for 10-15 (function table, page 7-15)"
@@ -31,6 +33,7 @@
     {
       "pin": 3,
       "name": "2",
+      "inverted": true,
       "role": "output",
       "outputType": "totem-pole",
       "text": "decimal output 2; low when D,C,B,A = 2, else high; all outputs stay high for 10-15 (function table, page 7-15)"
@@ -38,6 +41,7 @@
     {
       "pin": 4,
       "name": "3",
+      "inverted": true,
       "role": "output",
       "outputType": "totem-pole",
       "text": "decimal output 3; low when D,C,B,A = 3, else high; all outputs stay high for 10-15 (function table, page 7-15)"
@@ -45,6 +49,7 @@
     {
       "pin": 5,
       "name": "4",
+      "inverted": true,
       "role": "output",
       "outputType": "totem-pole",
       "text": "decimal output 4; low when D,C,B,A = 4, else high; all outputs stay high for 10-15 (function table, page 7-15)"
@@ -52,6 +57,7 @@
     {
       "pin": 6,
       "name": "5",
+      "inverted": true,
       "role": "output",
       "outputType": "totem-pole",
       "text": "decimal output 5; low when D,C,B,A = 5, else high; all outputs stay high for 10-15 (function table, page 7-15)"
@@ -59,6 +65,7 @@
     {
       "pin": 7,
       "name": "6",
+      "inverted": true,
       "role": "output",
       "outputType": "totem-pole",
       "text": "decimal output 6; low when D,C,B,A = 6, else high; all outputs stay high for 10-15 (function table, page 7-15)"
@@ -71,6 +78,7 @@
     {
       "pin": 9,
       "name": "7",
+      "inverted": true,
       "role": "output",
       "outputType": "totem-pole",
       "text": "decimal output 7; low when D,C,B,A = 7, else high; all outputs stay high for 10-15 (function table, page 7-15)"
@@ -78,6 +86,7 @@
     {
       "pin": 10,
       "name": "8",
+      "inverted": true,
       "role": "output",
       "outputType": "totem-pole",
       "text": "decimal output 8; low when D,C,B,A = 8, else high; all outputs stay high for 10-15 (function table, page 7-15)"
@@ -85,6 +94,7 @@
     {
       "pin": 11,
       "name": "9",
+      "inverted": true,
       "role": "output",
       "outputType": "totem-pole",
       "text": "decimal output 9; low when D,C,B,A = 9, else high; all outputs stay high for 10-15 (function table, page 7-15)"
@@ -123,52 +133,52 @@
   "functions": [
     {
       "output": "1",
-      "formula": "0 = NOT (D' AND C' AND B' AND A')",
+      "formula": "/0 = NOT (D' AND C' AND B' AND A')",
       "text": "Output 0 is low (active) only when DCBA = 0000; inputs 10-15 leave every output high."
     },
     {
       "output": "2",
-      "formula": "1 = NOT (D' AND C' AND B' AND A)",
+      "formula": "/1 = NOT (D' AND C' AND B' AND A)",
       "text": "Output 1 is low (active) only when DCBA = 0001; inputs 10-15 leave every output high."
     },
     {
       "output": "3",
-      "formula": "2 = NOT (D' AND C' AND B AND A')",
+      "formula": "/2 = NOT (D' AND C' AND B AND A')",
       "text": "Output 2 is low (active) only when DCBA = 0010; inputs 10-15 leave every output high."
     },
     {
       "output": "4",
-      "formula": "3 = NOT (D' AND C' AND B AND A)",
+      "formula": "/3 = NOT (D' AND C' AND B AND A)",
       "text": "Output 3 is low (active) only when DCBA = 0011; inputs 10-15 leave every output high."
     },
     {
       "output": "5",
-      "formula": "4 = NOT (D' AND C AND B' AND A')",
+      "formula": "/4 = NOT (D' AND C AND B' AND A')",
       "text": "Output 4 is low (active) only when DCBA = 0100; inputs 10-15 leave every output high."
     },
     {
       "output": "6",
-      "formula": "5 = NOT (D' AND C AND B' AND A)",
+      "formula": "/5 = NOT (D' AND C AND B' AND A)",
       "text": "Output 5 is low (active) only when DCBA = 0101; inputs 10-15 leave every output high."
     },
     {
       "output": "7",
-      "formula": "6 = NOT (D' AND C AND B AND A')",
+      "formula": "/6 = NOT (D' AND C AND B AND A')",
       "text": "Output 6 is low (active) only when DCBA = 0110; inputs 10-15 leave every output high."
     },
     {
       "output": "9",
-      "formula": "7 = NOT (D' AND C AND B AND A)",
+      "formula": "/7 = NOT (D' AND C AND B AND A)",
       "text": "Output 7 is low (active) only when DCBA = 0111; inputs 10-15 leave every output high."
     },
     {
       "output": "10",
-      "formula": "8 = NOT (D AND C' AND B' AND A')",
+      "formula": "/8 = NOT (D AND C' AND B' AND A')",
       "text": "Output 8 is low (active) only when DCBA = 1000; inputs 10-15 leave every output high."
     },
     {
       "output": "11",
-      "formula": "9 = NOT (D AND C' AND B' AND A)",
+      "formula": "/9 = NOT (D AND C' AND B' AND A)",
       "text": "Output 9 is low (active) only when DCBA = 1001; inputs 10-15 leave every output high."
     }
   ],
@@ -226,62 +236,62 @@
     "source": "7-15, 7-16, 7-17 (PDF pages 14-16) - TI The TTL Data Book for Design Engineers",
     "outputs": [
       {
-        "pin": "0",
-        "formula": "0 = NOT (D' AND C' AND B' AND A')",
+        "pin": "/0",
+        "formula": "/0 = NOT (D' AND C' AND B' AND A')",
         "type": "totem-pole",
         "source": "7-15, 7-16, 7-17 (PDF pages 14-16) - TI The TTL Data Book for Design Engineers"
       },
       {
-        "pin": "1",
-        "formula": "1 = NOT (D' AND C' AND B' AND A)",
+        "pin": "/1",
+        "formula": "/1 = NOT (D' AND C' AND B' AND A)",
         "type": "totem-pole",
         "source": "7-15, 7-16, 7-17 (PDF pages 14-16) - TI The TTL Data Book for Design Engineers"
       },
       {
-        "pin": "2",
-        "formula": "2 = NOT (D' AND C' AND B AND A')",
+        "pin": "/2",
+        "formula": "/2 = NOT (D' AND C' AND B AND A')",
         "type": "totem-pole",
         "source": "7-15, 7-16, 7-17 (PDF pages 14-16) - TI The TTL Data Book for Design Engineers"
       },
       {
-        "pin": "3",
-        "formula": "3 = NOT (D' AND C' AND B AND A)",
+        "pin": "/3",
+        "formula": "/3 = NOT (D' AND C' AND B AND A)",
         "type": "totem-pole",
         "source": "7-15, 7-16, 7-17 (PDF pages 14-16) - TI The TTL Data Book for Design Engineers"
       },
       {
-        "pin": "4",
-        "formula": "4 = NOT (D' AND C AND B' AND A')",
+        "pin": "/4",
+        "formula": "/4 = NOT (D' AND C AND B' AND A')",
         "type": "totem-pole",
         "source": "7-15, 7-16, 7-17 (PDF pages 14-16) - TI The TTL Data Book for Design Engineers"
       },
       {
-        "pin": "5",
-        "formula": "5 = NOT (D' AND C AND B' AND A)",
+        "pin": "/5",
+        "formula": "/5 = NOT (D' AND C AND B' AND A)",
         "type": "totem-pole",
         "source": "7-15, 7-16, 7-17 (PDF pages 14-16) - TI The TTL Data Book for Design Engineers"
       },
       {
-        "pin": "6",
-        "formula": "6 = NOT (D' AND C AND B AND A')",
+        "pin": "/6",
+        "formula": "/6 = NOT (D' AND C AND B AND A')",
         "type": "totem-pole",
         "source": "7-15, 7-16, 7-17 (PDF pages 14-16) - TI The TTL Data Book for Design Engineers"
       },
       {
-        "pin": "7",
-        "formula": "7 = NOT (D' AND C AND B AND A)",
+        "pin": "/7",
+        "formula": "/7 = NOT (D' AND C AND B AND A)",
         "type": "totem-pole",
         "source": "7-15, 7-16, 7-17 (PDF pages 14-16) - TI The TTL Data Book for Design Engineers"
       },
       {
-        "pin": "8",
-        "formula": "8 = NOT (D AND C' AND B' AND A')",
+        "pin": "/8",
+        "formula": "/8 = NOT (D AND C' AND B' AND A')",
         "type": "totem-pole",
         "source": "7-15, 7-16, 7-17 (PDF pages 14-16) - TI The TTL Data Book for Design Engineers"
       },
       {
-        "pin": "9",
-        "formula": "9 = NOT (D AND C' AND B' AND A)",
+        "pin": "/9",
+        "formula": "/9 = NOT (D AND C' AND B' AND A)",
         "type": "totem-pole",
         "source": "7-15, 7-16, 7-17 (PDF pages 14-16) - TI The TTL Data Book for Design Engineers"
       }

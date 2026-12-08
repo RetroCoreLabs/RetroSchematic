@@ -99,21 +99,22 @@ namespace RetroSchematic.Tests
             });
         }
 
-        [TestCase("0")]
-        [TestCase("1")]
-        [TestCase("2")]
-        [TestCase("3")]
-        [TestCase("4")]
-        [TestCase("5")]
-        [TestCase("6")]
-        [TestCase("7")]
-        [TestCase("8")]
-        [TestCase("9")]
+        [TestCase("/0")]
+        [TestCase("/1")]
+        [TestCase("/2")]
+        [TestCase("/3")]
+        [TestCase("/4")]
+        [TestCase("/5")]
+        [TestCase("/6")]
+        [TestCase("/7")]
+        [TestCase("/8")]
+        [TestCase("/9")]
         public void The7442Table_IsTheDatasheetsFunctionTable(string output)
         {
             // 7-15 (PDF page 14), TI 1976: '42A BCD input D C B A, rows 0-9 and six invalid rows; output n is L only
             // on row n, every output H on the invalid rows
-            int n = int.Parse(output, System.Globalization.CultureInfo.InvariantCulture);
+            // the outputs are barred (datasheet bubbles), so the names are /0 ... /9
+            int n = int.Parse(output.TrimStart('/'), System.Globalization.CultureInfo.InvariantCulture);
             string[] rows = new string[16];
             for (int r = 0; r < 16; r++)
             {

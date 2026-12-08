@@ -160,6 +160,7 @@
     {
       "pin": 10,
       "name": "W",
+      "inverted": true,
       "role": "output",
       "outputType": "totem-pole",
       "text": "output: the complement of the selected E input while STROBE is low (function table, page 7-158)"
@@ -168,7 +169,7 @@
   "functions": [
     {
       "output": "10",
-      "formula": "W = NOT(/STROBE' AND ((D' AND C' AND B' AND A' AND E0) OR (D' AND C' AND B' AND A AND E1) OR (D' AND C' AND B AND A' AND E2) OR (D' AND C' AND B AND A AND E3) OR (D' AND C AND B' AND A' AND E4) OR (D' AND C AND B' AND A AND E5) OR (D' AND C AND B AND A' AND E6) OR (D' AND C AND B AND A AND E7) OR (D AND C' AND B' AND A' AND E8) OR (D AND C' AND B' AND A AND E9) OR (D AND C' AND B AND A' AND E10) OR (D AND C' AND B AND A AND E11) OR (D AND C AND B' AND A' AND E12) OR (D AND C AND B' AND A AND E13) OR (D AND C AND B AND A' AND E14) OR (D AND C AND B AND A AND E15)))",
+      "formula": "/W = NOT(/STROBE' AND ((D' AND C' AND B' AND A' AND E0) OR (D' AND C' AND B' AND A AND E1) OR (D' AND C' AND B AND A' AND E2) OR (D' AND C' AND B AND A AND E3) OR (D' AND C AND B' AND A' AND E4) OR (D' AND C AND B' AND A AND E5) OR (D' AND C AND B AND A' AND E6) OR (D' AND C AND B AND A AND E7) OR (D AND C' AND B' AND A' AND E8) OR (D AND C' AND B' AND A AND E9) OR (D AND C' AND B AND A' AND E10) OR (D AND C' AND B AND A AND E11) OR (D AND C AND B' AND A' AND E12) OR (D AND C AND B' AND A AND E13) OR (D AND C AND B AND A' AND E14) OR (D AND C AND B AND A AND E15)))",
       "text": "With STROBE low, W is the complement of the data input E0-E15 picked by D,C,B,A (D most significant). STROBE high forces W high."
     }
   ],
@@ -183,7 +184,7 @@
   "timing": [
     {
       "from": "A, B, C, D",
-      "to": "W",
+      "to": "/W",
       "edge": "PLH",
       "minNs": null,
       "typNs": 23,
@@ -192,7 +193,7 @@
     },
     {
       "from": "A, B, C, D",
-      "to": "W",
+      "to": "/W",
       "edge": "PHL",
       "minNs": null,
       "typNs": 22,
@@ -201,7 +202,7 @@
     },
     {
       "from": "/STROBE",
-      "to": "W",
+      "to": "/W",
       "edge": "PLH",
       "minNs": null,
       "typNs": 15.5,
@@ -210,7 +211,7 @@
     },
     {
       "from": "/STROBE",
-      "to": "W",
+      "to": "/W",
       "edge": "PHL",
       "minNs": null,
       "typNs": 21,
@@ -219,7 +220,7 @@
     },
     {
       "from": "E0, E1, E2, E3, E4, E5, E6, E7, E8, E9, E10, E11, E12, E13, E14, E15",
-      "to": "W",
+      "to": "/W",
       "edge": "PLH",
       "minNs": null,
       "typNs": 13,
@@ -228,7 +229,7 @@
     },
     {
       "from": "E0, E1, E2, E3, E4, E5, E6, E7, E8, E9, E10, E11, E12, E13, E14, E15",
-      "to": "W",
+      "to": "/W",
       "edge": "PHL",
       "minNs": null,
       "typNs": 8.5,
@@ -244,8 +245,8 @@
     "source": "book pages 7-157 to 7-160 (PDF pages 156-159) - TI The TTL Data Book for Design Engineers",
     "outputs": [
       {
-        "pin": "W",
-        "formula": "W = NOT(/STROBE' AND ((D' AND C' AND B' AND A' AND E0) OR (D' AND C' AND B' AND A AND E1) OR (D' AND C' AND B AND A' AND E2) OR (D' AND C' AND B AND A AND E3) OR (D' AND C AND B' AND A' AND E4) OR (D' AND C AND B' AND A AND E5) OR (D' AND C AND B AND A' AND E6) OR (D' AND C AND B AND A AND E7) OR (D AND C' AND B' AND A' AND E8) OR (D AND C' AND B' AND A AND E9) OR (D AND C' AND B AND A' AND E10) OR (D AND C' AND B AND A AND E11) OR (D AND C AND B' AND A' AND E12) OR (D AND C AND B' AND A AND E13) OR (D AND C AND B AND A' AND E14) OR (D AND C AND B AND A AND E15)))",
+        "pin": "/W",
+        "formula": "/W = NOT(/STROBE' AND ((D' AND C' AND B' AND A' AND E0) OR (D' AND C' AND B' AND A AND E1) OR (D' AND C' AND B AND A' AND E2) OR (D' AND C' AND B AND A AND E3) OR (D' AND C AND B' AND A' AND E4) OR (D' AND C AND B' AND A AND E5) OR (D' AND C AND B AND A' AND E6) OR (D' AND C AND B AND A AND E7) OR (D AND C' AND B' AND A' AND E8) OR (D AND C' AND B' AND A AND E9) OR (D AND C' AND B AND A' AND E10) OR (D AND C' AND B AND A AND E11) OR (D AND C AND B' AND A' AND E12) OR (D AND C AND B' AND A AND E13) OR (D AND C AND B AND A' AND E14) OR (D AND C AND B AND A AND E15)))",
         "type": "totem-pole",
         "outputEnable": {
           "pins": [
