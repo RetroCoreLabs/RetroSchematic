@@ -91,6 +91,76 @@ namespace RetroSchematic.Tests
         }
 
         /// <summary>
+        /// The 74170 register file follows its write and read function tables, and reads one word while it writes
+        /// another.
+        /// </summary>
+        [Test]
+        public void The74170_FollowsItsWriteAndReadTables()
+        {
+            // TI 1976, 7-238 (PDF page 237). Write: GW L writes D1..D4 into word WB WA (L L = 0 ... H H = 3), the
+            // other words keep Q0; GW H keeps all. Read: GR L gives word RB RA on Q1..Q4; GR H gives H H H H.
+            // Q1..Q4 are open collector, so a high output lets go and reads Z here
+            LogicSim sim = Sim(new[] { "U1 74170" }, new[]
+            {
+                "D1:U1.15 P.1", "D2:U1.1 P.2", "D3:U1.2 P.3", "D4:U1.3 P.4", "WA:U1.14 P.5", "WB:U1.13 P.6",
+                "GW:U1.12 P.7", "RA:U1.5 P.8", "RB:U1.4 P.9", "GR:U1.11 P.10",
+                "Q1:U1.10", "Q2:U1.9", "Q3:U1.7", "Q4:U1.6", "VCC:U1.16", "GND:U1.8",
+            });
+            int[] words = { 0x9, 0x6, 0xF, 0x2 };
+            System.Collections.Generic.List<string> steps = new() { "set P.7 1", "set P.10 0" };
+            for (int w = 0; w < 4; w++)
+            {
+                steps.Add("set P.5 " + (w & 1));
+                steps.Add("set P.6 " + ((w >> 1) & 1));
+                for (int i = 0; i < 4; i++)
+                    steps.Add("set P." + (i + 1) + " " + ((words[w] >> i) & 1));
+                steps.Add("stable");
+                steps.Add("set P.7 0");
+                steps.Add("stable");
+                steps.Add("set P.7 1");
+                steps.Add("stable");
+            }
+            // GW H: new data on the inputs changes nothing
+            for (int i = 0; i < 4; i++)
+                steps.Add("set P." + (i + 1) + " " + (1 - ((words[3] >> i) & 1)));
+            for (int r = 0; r < 4; r++)
+            {
+                steps.Add("set P.8 " + (r & 1));
+                steps.Add("set P.9 " + ((r >> 1) & 1));
+                steps.Add("stable");
+                AddRead170(steps, words[r]);
+            }
+            // GR H: all four outputs off
+            steps.Add("set P.10 1");
+            steps.Add("stable");
+            AddRead170(steps, 0xF);
+            // write word 1 while reading word 2
+            steps.Add("set P.10 0");
+            steps.Add("set P.8 0");
+            steps.Add("set P.9 1");
+            steps.Add("set P.5 1");
+            steps.Add("set P.6 0");
+            for (int i = 0; i < 4; i++)
+                steps.Add("set P." + (i + 1) + " " + ((0xC >> i) & 1));
+            steps.Add("set P.7 0");
+            steps.Add("stable");
+            AddRead170(steps, words[2]);
+            steps.Add("set P.7 1");
+            steps.Add("set P.8 1");
+            steps.Add("set P.9 0");
+            steps.Add("stable");
+            AddRead170(steps, 0xC);
+            SimScriptResult res = SimScript.Run(sim, string.Join("\n", steps));
+            Assert.That(res.Failures, Is.Empty, string.Join("\n", res.Failures) + "\n" + res.Steps);
+        }
+
+        private static void AddRead170(System.Collections.Generic.List<string> steps, int word)
+        {
+            for (int i = 0; i < 4; i++)
+                steps.Add("expect Q" + (i + 1) + " " + (((word >> i) & 1) != 0 ? "Z" : "0"));
+        }
+
+        /// <summary>
         /// The DM8599 RAM follows its truth table: a write (ME and WE low) and a hold (ME high) leave the
         /// three-state outputs in high impedance; a read (ME low, WE high) gives the stored word inverted.
         /// </summary>
