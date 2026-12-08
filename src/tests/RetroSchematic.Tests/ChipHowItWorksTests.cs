@@ -495,37 +495,62 @@ namespace RetroSchematic.Tests
             Assert.That(Count161(s), Is.EqualTo(15), "G high inhibits counting");
         }
 
-        [Test]
-        public void The74173_GivesTheDatasheetsFunctionTable()
+        [TestCase("74173", "1D", "1Q")]
+        [TestCase("8551", "D1", "Q1")]
+        public void The74173And8551_GiveTheDatasheetsFunctionTable(string id, string dPin, string qPin)
         {
-            // 7-249 (PDF page 248), TI 1976: CLEAR CLOCK G1 G2 D -> Q: H X X X X -> L; L L X X X -> Q0;
+            // 74173: 7-249 (PDF page 248), TI 1976; 8551: National 1976 TTL Databook, printed 3-62 (PDF page 407),
+            // the same table: CLEAR CLOCK G1 G2 D -> Q: H X X X X -> L; L L X X X -> Q0;
             // L up H X X -> Q0; L up X H X -> Q0; L up L L L -> L; L up L L H -> H. Either M or N high puts the
             // outputs in the high-impedance state; the flip-flops still work
             for (int q0 = 0; q0 < 2; q0++)
             {
-                ChipStepper s = new(Chip("74173"));
-                Step173(s, clear: false, g1: false, g2: false, d: q0 == 1, ck: false);
-                Step173(s, false, false, false, q0 == 1, true);
-                Assert.That(s.Output("1Q"), Is.EqualTo(q0 == 1 ? "H" : "L"), "L up L L D loads D");
+                ChipStepper s = new(Chip(id));
+                Step173(s, dPin, clear: false, g1: false, g2: false, d: q0 == 1, ck: false);
+                Step173(s, dPin, false, false, false, q0 == 1, true);
+                Assert.That(s.Output(qPin), Is.EqualTo(q0 == 1 ? "H" : "L"), "L up L L D loads D");
                 for (int d = 0; d < 2; d++)
                 {
-                    Step173(s, false, true, false, d == 1, false);
-                    Step173(s, false, true, false, d == 1, true);
-                    Assert.That(s.Output("1Q"), Is.EqualTo(q0 == 1 ? "H" : "L"), "G1 high holds");
-                    Step173(s, false, false, true, d == 1, false);
-                    Step173(s, false, false, true, d == 1, true);
-                    Assert.That(s.Output("1Q"), Is.EqualTo(q0 == 1 ? "H" : "L"), "G2 high holds");
-                    Step173(s, false, false, false, d == 1, true);
-                    Assert.That(s.Output("1Q"), Is.EqualTo(q0 == 1 ? "H" : "L"), "no clock edge holds");
+                    Step173(s, dPin, false, true, false, d == 1, false);
+                    Step173(s, dPin, false, true, false, d == 1, true);
+                    Assert.That(s.Output(qPin), Is.EqualTo(q0 == 1 ? "H" : "L"), "G1 high holds");
+                    Step173(s, dPin, false, false, true, d == 1, false);
+                    Step173(s, dPin, false, false, true, d == 1, true);
+                    Assert.That(s.Output(qPin), Is.EqualTo(q0 == 1 ? "H" : "L"), "G2 high holds");
+                    Step173(s, dPin, false, false, false, d == 1, true);
+                    Assert.That(s.Output(qPin), Is.EqualTo(q0 == 1 ? "H" : "L"), "no clock edge holds");
                 }
                 s.Set("/M", true);
-                Assert.That(s.Output("1Q"), Is.EqualTo("Z"), "M high: high impedance");
+                Assert.That(s.Output(qPin), Is.EqualTo("Z"), "M high: high impedance");
                 s.Set("/M", false);
                 s.Set("/N", true);
-                Assert.That(s.Output("1Q"), Is.EqualTo("Z"), "N high: high impedance");
+                Assert.That(s.Output(qPin), Is.EqualTo("Z"), "N high: high impedance");
                 s.Set("/N", false);
-                Step173(s, true, false, false, true, false);
-                Assert.That(s.Output("1Q"), Is.EqualTo("L"), "CLEAR high");
+                Step173(s, dPin, true, false, false, true, false);
+                Assert.That(s.Output(qPin), Is.EqualTo("L"), "CLEAR high");
+            }
+        }
+
+        [Test]
+        public void The8160_GivesTheDatasheetsTruthTable()
+        {
+            // National 1976 TTL Databook, printed 3-17 (PDF page 362): STROBE H -> Y H whatever A and B; STROBE L:
+            // A = B -> H, A not equal B -> L. Tried with the words equal and with each one of the six bits differing
+            ChipStepper s = new(Chip("8160"));
+            for (int differ = -1; differ < 6; differ++)
+            {
+                for (int strobe = 0; strobe < 2; strobe++)
+                {
+                    for (int i = 0; i < 6; i++)
+                    {
+                        bool a = (i % 2) == 0;
+                        s.Set("A" + (i + 1), a);
+                        s.Set("B" + (i + 1), i == differ ? !a : a);
+                    }
+                    s.Set("/STROBE", strobe == 1);
+                    string want = strobe == 1 || differ < 0 ? "H" : "L";
+                    Assert.That(s.Output("Y"), Is.EqualTo(want), "strobe " + strobe + ", bit " + (differ + 1) + " differs (0: none)");
+                }
             }
         }
 
@@ -763,15 +788,15 @@ namespace RetroSchematic.Tests
             Settle(s);
         }
 
-        // outputs enabled (M and N low); data enables, data and clock for flip-flop 1
-        private static void Step173(ChipStepper s, bool clear, bool g1, bool g2, bool d, bool ck)
+        // outputs enabled (M and N low); data enables, data (dPin) and clock for flip-flop 1
+        private static void Step173(ChipStepper s, string dPin, bool clear, bool g1, bool g2, bool d, bool ck)
         {
             s.Set("/M", false);
             s.Set("/N", false);
             s.Set("CLEAR", clear);
             s.Set("/G1", g1);
             s.Set("/G2", g2);
-            s.Set("1D", d);
+            s.Set(dPin, d);
             s.Set("CLOCK", ck);
             Settle(s);
         }
