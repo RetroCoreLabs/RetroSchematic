@@ -1333,6 +1333,168 @@ namespace RetroSchematic.Tests
             }
         }
 
+        [TestCase("7495")]
+        [TestCase("74LS95B")]
+        public void The7495_GivesTheDatasheetsFunctionTable(string id)
+        {
+            // 7-89 (PDF page 88), TI 1976, the '95A/'LS95B table: MODE H, clock 2 falling -> load a b c d; MODE L,
+            // clock 1 falling -> shift right, QA = SERIAL; a clock held high, or a mode change with both clocks low,
+            // or a rising clock -> no change. (Shift left is the load with QB-QD wired back to A-C: not a mode of
+            // its own.)
+            ChipStepper s = new(Chip(id));
+            s.Set("CK1", false);
+            s.Set("CK2", false);
+            s.Set("MODE", true);
+            Set95Data(s, 9);
+            Settle(s);
+            s.Set("CK2", true);
+            Settle(s);
+            s.Set("CK2", false);
+            Settle(s);
+            Assert.That(Reg95(s), Is.EqualTo(Bits95(9)), "MODE H, clock 2 falling loads");
+            Set95Data(s, 6);
+            s.Set("CK2", true);
+            Settle(s);
+            Assert.That(Reg95(s), Is.EqualTo(Bits95(9)), "MODE H, clock 2 rising: no change");
+            s.Set("CK2", false);
+            Settle(s);
+            Assert.That(Reg95(s), Is.EqualTo(Bits95(6)), "MODE H, clock 2 falling loads again");
+            Set95Data(s, 9);
+            s.Set("CK2", true);
+            Settle(s);
+            s.Set("CK2", false);
+            Settle(s);
+            Set95Data(s, 6);
+            s.Set("CK1", true);
+            Settle(s);
+            s.Set("CK1", false);
+            Settle(s);
+            Assert.That(Reg95(s), Is.EqualTo(Bits95(9)), "MODE H: clock 1 does nothing");
+            s.Set("MODE", false);
+            Settle(s);
+            Assert.That(Reg95(s), Is.EqualTo(Bits95(9)), "mode change with both clocks low");
+            int reg = 9;
+            int[] ser = { 1, 0, 0, 1, 1 };
+            for (int n = 0; n < ser.Length; n++)
+            {
+                s.Set("SER", ser[n] == 1);
+                s.Set("CK2", true);
+                Settle(s);
+                s.Set("CK2", false);
+                Settle(s);
+                Assert.That(Reg95(s), Is.EqualTo(Bits95(reg)), "MODE L: clock 2 does nothing");
+                s.Set("CK1", true);
+                Settle(s);
+                Assert.That(Reg95(s), Is.EqualTo(Bits95(reg)), "clock 1 rising: no change");
+                s.Set("CK1", false);
+                Settle(s);
+                reg = (ser[n] << 3) | (reg >> 1);
+                Assert.That(Reg95(s), Is.EqualTo(Bits95(reg)), "shift right " + n);
+            }
+            s.Set("MODE", true);
+            Settle(s);
+            Assert.That(Reg95(s), Is.EqualTo(Bits95(reg)), "mode back high with both clocks low");
+        }
+
+        [Test]
+        public void The7496_GivesTheDatasheetsFunctionTable()
+        {
+            // 7-95 (PDF page 94), TI 1976: CLEAR L with PRESET ENABLE L, or with all presets L -> all L; CLEAR H,
+            // PRESET ENABLE H: each preset input that is H sets its stage H, an L leaves it; clock L -> hold; rising
+            // clock with PRESET ENABLE L shifts, QA = SERIAL
+            ChipStepper s = new(Chip("7496"));
+            string pins = "ABCDE";
+            s.Set("CLOCK", false);
+            s.Set("PE", false);
+            s.Set("CLEAR", false);
+            Settle(s);
+            Assert.That(Reg96(s), Is.EqualTo("LLLLL"), "CLEAR L, PRESET ENABLE L");
+            s.Set("PE", true);
+            for (int i = 0; i < 5; i++)
+                s.Set(pins.Substring(i, 1), false);
+            Settle(s);
+            Assert.That(Reg96(s), Is.EqualTo("LLLLL"), "CLEAR L, presets all L");
+            s.Set("CLEAR", true);
+            for (int i = 0; i < 5; i++)
+                s.Set(pins.Substring(i, 1), true);
+            Settle(s);
+            Assert.That(Reg96(s), Is.EqualTo("HHHHH"), "preset H H H H H");
+            for (int i = 0; i < 5; i++)
+                s.Set(pins.Substring(i, 1), false);
+            Settle(s);
+            Assert.That(Reg96(s), Is.EqualTo("HHHHH"), "presets L: no change");
+            s.Set("PE", false);
+            s.Set("CLEAR", false);
+            Settle(s);
+            s.Set("CLEAR", true);
+            s.Set("PE", true);
+            s.Set("A", true);
+            s.Set("C", true);
+            s.Set("E", true);
+            Settle(s);
+            Assert.That(Reg96(s), Is.EqualTo("HLHLH"), "preset H L H L H after a clear");
+            s.Set("PE", false);
+            Settle(s);
+            string reg = "HLHLH";
+            int[] ser = { 0, 1, 1, 0, 0, 1 };
+            for (int n = 0; n < ser.Length; n++)
+            {
+                s.Set("SER", ser[n] == 1);
+                Settle(s);
+                Assert.That(Reg96(s), Is.EqualTo(reg), "clock low holds");
+                s.Set("CLOCK", true);
+                Settle(s);
+                reg = (ser[n] == 1 ? "H" : "L") + reg.Substring(0, 4);
+                Assert.That(Reg96(s), Is.EqualTo(reg), "shift " + n);
+                s.Set("CLOCK", false);
+            }
+        }
+
+        [Test]
+        public void The74198_GivesTheDatasheetsFunctionTable()
+        {
+            // 7-338 (PDF page 337), TI 1976, the '198 table: CLEAR L -> all L; clock L -> hold; rising clock with
+            // S1 S0 = H H loads a..h, L H shifts right (QA = right serial), H L shifts left (QH = left serial),
+            // L L holds
+            ChipStepper s = new(Chip("74198"));
+            string q = "ABCDEFGH";
+            s.Set("CLOCK", false);
+            s.Set("/CLEAR", false);
+            Settle(s);
+            Assert.That(Reg198(s), Is.EqualTo("LLLLLLLL"), "clear");
+            s.Set("/CLEAR", true);
+            string reg = "HLLHLHHL";
+            for (int i = 0; i < 8; i++)
+                s.Set(q.Substring(i, 1), reg[i] == 'H');
+            Clock198(s, true, true);
+            Assert.That(Reg198(s), Is.EqualTo(reg), "load");
+            int[] right = { 1, 0, 1 };
+            for (int n = 0; n < right.Length; n++)
+            {
+                s.Set("SR SER", right[n] == 1);
+                Clock198(s, false, true);
+                reg = (right[n] == 1 ? "H" : "L") + reg.Substring(0, 7);
+                Assert.That(Reg198(s), Is.EqualTo(reg), "shift right " + n);
+            }
+            int[] left = { 0, 1, 1, 0 };
+            for (int n = 0; n < left.Length; n++)
+            {
+                s.Set("SL SER", left[n] == 1);
+                Clock198(s, true, false);
+                reg = reg.Substring(1, 7) + (left[n] == 1 ? "H" : "L");
+                Assert.That(Reg198(s), Is.EqualTo(reg), "shift left " + n);
+            }
+            Clock198(s, false, false);
+            Assert.That(Reg198(s), Is.EqualTo(reg), "S1 S0 L L: clock inhibited");
+            s.Set("S1", true);
+            s.Set("S0", true);
+            Settle(s);
+            Assert.That(Reg198(s), Is.EqualTo(reg), "clock low holds");
+            s.Set("/CLEAR", false);
+            Settle(s);
+            Assert.That(Reg198(s), Is.EqualTo("LLLLLLLL"), "clear with data in the register");
+        }
+
         [Test]
         public void The74118_GivesTheDatasheetsTruthTable()
         {
@@ -1808,6 +1970,53 @@ namespace RetroSchematic.Tests
         private static string Count90(ChipStepper s)
         {
             return s.Output("QD") + s.Output("QC") + s.Output("QB") + s.Output("QA");
+        }
+
+        private static void Set95Data(ChipStepper s, int v)
+        {
+            s.Set("A", (v & 8) != 0);
+            s.Set("B", (v & 4) != 0);
+            s.Set("C", (v & 2) != 0);
+            s.Set("D", (v & 1) != 0);
+        }
+
+        // 7495 QA QB QC QD as letters
+        private static string Reg95(ChipStepper s)
+        {
+            return s.Output("QA") + s.Output("QB") + s.Output("QC") + s.Output("QD");
+        }
+
+        // the letters Reg95 gives for a value with QA as bit 3 (so a shift right moves SERIAL into bit 3)
+        private static string Bits95(int v)
+        {
+            return ((v & 8) != 0 ? "H" : "L") + ((v & 4) != 0 ? "H" : "L") + ((v & 2) != 0 ? "H" : "L") + ((v & 1) != 0 ? "H" : "L");
+        }
+
+        // 7496 QA..QE as letters
+        private static string Reg96(ChipStepper s)
+        {
+            return s.Output("QA") + s.Output("QB") + s.Output("QC") + s.Output("QD") + s.Output("QE");
+        }
+
+        // 74198 QA..QH as letters
+        private static string Reg198(ChipStepper s)
+        {
+            string q = "ABCDEFGH";
+            string r = "";
+            for (int i = 0; i < 8; i++)
+                r += s.Output("Q" + q.Substring(i, 1));
+            return r;
+        }
+
+        // one 74198 clock pulse (low, then rising) with the mode S1 S0
+        private static void Clock198(ChipStepper s, bool s1, bool s0)
+        {
+            s.Set("S1", s1);
+            s.Set("S0", s0);
+            s.Set("CLOCK", false);
+            Settle(s);
+            s.Set("CLOCK", true);
+            Settle(s);
         }
 
         private static void Step93(ChipStepper s, bool a, bool r1, bool r2)
