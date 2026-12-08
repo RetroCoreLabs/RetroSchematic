@@ -225,6 +225,88 @@ namespace RetroSchematic.Tests
         }
 
         /// <summary>
+        /// The TMM2063 static RAM writes while CS1 is low, CS2 high and WE low, reads when OE is low too, and leaves
+        /// its data pins free whenever the datasheet says the output leaks only.
+        /// </summary>
+        [Test]
+        public void TheTmm2063_WritesReadsAndFloatsAsTheDatasheetSays()
+        {
+            // Toshiba 1987 MOS Memory B-35 (PDF page 264): block diagram, CE = CS1 low AND CS2 high; B-36 (PDF page
+            // 265), output leakage condition: CS1 high, or CS2 low, or WE low, or OE high -> outputs high impedance
+            string[] addr = { "U1.10", "U1.9", "U1.8", "U1.7", "U1.6", "U1.5", "U1.4", "U1.3", "U1.25", "U1.24", "U1.21", "U1.23", "U1.2" };
+            string[] io = { "U1.11", "U1.12", "U1.13", "U1.15", "U1.16", "U1.17", "U1.18", "U1.19" };
+            System.Collections.Generic.List<string> nets = new()
+            {
+                "CS1:U1.20 P.20", "CS2:U1.26 P.21", "OE:U1.22 P.22", "WE:U1.27 P.23", "VCC:U1.28", "GND:U1.14",
+            };
+            for (int i = 0; i < addr.Length; i++)
+                nets.Add("A" + i + ":" + addr[i] + " P." + i);
+            for (int i = 0; i < io.Length; i++)
+                nets.Add("IO" + (i + 1) + ":" + io[i] + " P." + (30 + i));
+            LogicSim sim = Sim(new[] { "U1 TMM2063P_10" }, nets.ToArray());
+            int[] addresses = { 0x0000, 0x1FFF, 0x0A5A, 0x1234 };
+            int[] words = { 0x5A, 0xC3, 0x0F, 0xF0 };
+            System.Collections.Generic.List<string> steps = new() { "set P.20 1", "set P.21 1", "set P.22 1", "set P.23 1" };
+            for (int n = 0; n < addresses.Length; n++)
+            {
+                for (int i = 0; i < 13; i++)
+                    steps.Add("set P." + i + " " + ((addresses[n] >> i) & 1));
+                for (int i = 0; i < 8; i++)
+                    steps.Add("set P." + (30 + i) + " " + ((words[n] >> i) & 1));
+                steps.Add("set P.20 0");
+                steps.Add("set P.23 0");
+                steps.Add("stable");
+                steps.Add("set P.23 1");
+                steps.Add("set P.20 1");
+                steps.Add("stable");
+            }
+            for (int i = 0; i < 8; i++)
+                steps.Add("set P." + (30 + i) + " Z");
+            steps.Add("set P.20 0");
+            steps.Add("set P.22 0");
+            for (int n = 0; n < addresses.Length; n++)
+            {
+                for (int i = 0; i < 13; i++)
+                    steps.Add("set P." + i + " " + ((addresses[n] >> i) & 1));
+                steps.Add("stable");
+                for (int i = 0; i < 8; i++)
+                    steps.Add("expect IO" + (i + 1) + " " + ((words[n] >> i) & 1));
+            }
+            // each of the four leakage conditions frees the pins
+            string[] off = { "set P.20 1", "set P.21 0", "set P.23 0", "set P.22 1" };
+            string[] on = { "set P.20 0", "set P.21 1", "set P.23 1", "set P.22 0" };
+            for (int k = 0; k < off.Length; k++)
+            {
+                // WE low while selected is a write: the test drives the word already stored there, so the pins
+                // read as that word (driven from outside), not Z; the chip's own output must still be off
+                if (k == 2)
+                {
+                    for (int i = 0; i < 8; i++)
+                        steps.Add("set P." + (30 + i) + " " + ((words[3] >> i) & 1));
+                }
+                steps.Add(off[k]);
+                steps.Add("stable");
+                for (int i = 0; i < 8; i++)
+                    steps.Add("expect IO" + (i + 1) + " " + (k == 2 ? ((words[3] >> i) & 1).ToString() : "Z"));
+                if (k == 2)
+                {
+                    steps.Add(on[k]);
+                    steps.Add("stable");
+                    for (int i = 0; i < 8; i++)
+                        steps.Add("set P." + (30 + i) + " Z");
+                    steps.Add("stable");
+                    steps.Add("expect IO1 " + (words[3] & 1));
+                    continue;
+                }
+                steps.Add(on[k]);
+                steps.Add("stable");
+                steps.Add("expect IO1 " + (words[3] & 1));
+            }
+            SimScriptResult r = SimScript.Run(sim, string.Join("\n", steps));
+            Assert.That(r.Failures, Is.Empty, string.Join("\n", r.Failures) + "\n" + r.Steps);
+        }
+
+        /// <summary>
         /// The DM8599 RAM follows its truth table: a write (ME and WE low) and a hold (ME high) leave the
         /// three-state outputs in high impedance; a read (ME low, WE high) gives the stored word inverted.
         /// </summary>
