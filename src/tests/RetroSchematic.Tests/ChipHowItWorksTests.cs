@@ -415,6 +415,24 @@ namespace RetroSchematic.Tests
         }
 
         [Test]
+        public void The7475_GivesTheDatasheetsFunctionTable()
+        {
+            // 5-23 (PDF page 23), TI 1976, each latch: D G -> Q /Q: L H -> L H, H H -> H L, X L -> Q0 /Q0
+            // (latch 1, enabled by G12)
+            for (int q0 = 0; q0 < 2; q0++)
+            {
+                ChipStepper s = new(Chip("7475"));
+                Step75(s, d: q0 == 1, g: true);
+                Assert.That(Q175(s), Is.EqualTo(q0 == 1 ? "H L" : "L H"), "G high passes D");
+                for (int d = 0; d < 2; d++)
+                {
+                    Step75(s, d == 1, false);
+                    Assert.That(Q175(s), Is.EqualTo(q0 == 1 ? "H L" : "L H"), "G low keeps Q0, D " + d);
+                }
+            }
+        }
+
+        [Test]
         public void The74118_GivesTheDatasheetsTruthTable()
         {
             // 7-99 (scan PDF page 425), TI 1984: S Reset -> Q (each latch): 0 X -> 1, 1 0 -> 0, 1 1 -> Store;
@@ -626,6 +644,13 @@ namespace RetroSchematic.Tests
             s.Set("1CK", ck);
             s.Set("1D", d);
             s.Step();
+        }
+
+        private static void Step75(ChipStepper s, bool d, bool g)
+        {
+            s.Set("1D", d);
+            s.Set("G12", g);
+            Settle(s);
         }
 
         private static string Q175(ChipStepper s) => s.Output("1Q") + " " + s.Output("/1Q");
