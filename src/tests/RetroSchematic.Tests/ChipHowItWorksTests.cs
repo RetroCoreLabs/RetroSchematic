@@ -293,6 +293,34 @@ namespace RetroSchematic.Tests
         }
 
         [Test]
+        public void The74161_LoadsCountsAndClearsAsTheDatasheetSays()
+        {
+            // 7-190 (PDF page 189), TI 1976: the clear is asynchronous ("a low level at the clear input sets all
+            // four of the flip-flop outputs low regardless of the levels of clock, load, or enable inputs"); a low
+            // load sets up the data at the next rising clock "regardless of the levels of the enable inputs"; both
+            // P and T must be high to count; the ripple carry output is high at the top count with T high
+            ChipStepper s = new(Chip("74161"));
+            Step161(s, clear: true, load: false, p: false, t: false, data: 13, ck: false);
+            Step161(s, true, false, false, false, 13, true);
+            Assert.That(Count161(s), Is.EqualTo(13), "load with both enables low");
+            for (int want = 14; want <= 17; want++)
+            {
+                Step161(s, true, true, true, true, 0, false);
+                Assert.That(s.Output("RIPPLE CARRY OUTPUT"), Is.EqualTo((want - 1) % 16 == 15 ? "H" : "L"), "carry at count " + ((want - 1) % 16));
+                Step161(s, true, true, true, true, 0, true);
+                Assert.That(Count161(s), Is.EqualTo(want % 16), "count");
+            }
+            Step161(s, true, true, false, true, 0, false);
+            Step161(s, true, true, false, true, 0, true);
+            Assert.That(Count161(s), Is.EqualTo(1), "P low holds");
+            Step161(s, true, true, true, false, 0, false);
+            Step161(s, true, true, true, false, 0, true);
+            Assert.That(Count161(s), Is.EqualTo(1), "T low holds");
+            Step161(s, false, true, true, true, 0, false);
+            Assert.That(Count161(s), Is.EqualTo(0), "clear low, no clock edge");
+        }
+
+        [Test]
         public void The74118_GivesTheDatasheetsTruthTable()
         {
             // 7-99 (scan PDF page 425), TI 1984: S Reset -> Q (each latch): 0 X -> 1, 1 0 -> 0, 1 1 -> Store;
@@ -523,6 +551,36 @@ namespace RetroSchematic.Tests
         }
 
         // a ripple counter's stages each clock from the one before: one step per stage lets it settle
+        private static void Step161(ChipStepper s, bool clear, bool load, bool p, bool t, int data, bool ck)
+        {
+            s.Set("/CLEAR", clear);
+            s.Set("/LOAD", load);
+            s.Set("ENABLE P", p);
+            s.Set("ENABLE T", t);
+            s.Set("A", (data & 1) != 0);
+            s.Set("B", (data & 2) != 0);
+            s.Set("C", (data & 4) != 0);
+            s.Set("D", (data & 8) != 0);
+            s.Set("CLOCK", ck);
+            Settle(s);
+        }
+
+        // QD QC QB QA as a number; -1 when any is not H or L
+        private static int Count161(ChipStepper s)
+        {
+            string[] q = { "QA", "QB", "QC", "QD" };
+            int n = 0;
+            for (int i = 0; i < 4; i++)
+            {
+                string v = s.Output(q[i]);
+                if (v != "H" && v != "L")
+                    return -1;
+                if (v == "H")
+                    n |= 1 << i;
+            }
+            return n;
+        }
+
         // latch 1's set and the common reset; the other five sets held high (not setting)
         private static void Step118(ChipStepper s, bool set, bool reset)
         {
