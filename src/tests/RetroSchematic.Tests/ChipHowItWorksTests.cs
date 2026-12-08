@@ -1495,6 +1495,112 @@ namespace RetroSchematic.Tests
             Assert.That(Reg198(s), Is.EqualTo("LLLLLLLL"), "clear with data in the register");
         }
 
+        // TI 1976 section 5, AND-OR-INVERT gates, every input pattern: '51 Y = NOT(AB + CD) (5-16), '53 Y = NOT(AB +
+        // CD + EF + GH + X) with X the expander input (5-17), '64 Y = NOT(ABCD + EF + GHI + JK) (5-20). The groups
+        // are written as pin names joined by '+' between terms
+        [TestCase("74S51", "1A 1B+1C 1D", "1Y")]
+        [TestCase("74S51", "2A 2B+2C 2D", "2Y")]
+        [TestCase("7453", "A B+C D+E F+G H+X", "Y")]
+        [TestCase("74S64", "A B C D+E F+G H I+J K", "Y")]
+        public void TheAndOrInvert_IsTheDatasheetsPositiveLogic(string id, string terms, string output)
+        {
+            ChipStepper s = new(Chip(id));
+            string[] groups = terms.Split('+');
+            int count = 0;
+            for (int g = 0; g < groups.Length; g++)
+                count += groups[g].Split(' ').Length;
+            string[] pins = new string[count];
+            int[] group = new int[count];
+            int k = 0;
+            for (int g = 0; g < groups.Length; g++)
+            {
+                string[] p = groups[g].Split(' ');
+                for (int i = 0; i < p.Length; i++)
+                {
+                    pins[k] = p[i];
+                    group[k] = g;
+                    k++;
+                }
+            }
+            for (int v = 0; v < (1 << count); v++)
+            {
+                bool any = false;
+                for (int g = 0; g < groups.Length; g++)
+                {
+                    bool all = true;
+                    for (int i = 0; i < count; i++)
+                    {
+                        if (group[i] == g && ((v >> i) & 1) == 0)
+                            all = false;
+                    }
+                    any |= all;
+                }
+                for (int i = 0; i < count; i++)
+                    s.Set(pins[i], ((v >> i) & 1) != 0);
+                Assert.That(s.Output(output), Is.EqualTo(any ? "L" : "H"), id + " " + output + ", inputs " + v);
+            }
+        }
+
+        [Test]
+        public void The74S280_GivesTheDatasheetsFunctionTable()
+        {
+            // 7-406 (PDF page 405), TI 1976: an even number of inputs A-I high -> SUM EVEN H, SUM ODD L; an odd
+            // number -> SUM EVEN L, SUM ODD H. All 512 patterns
+            ChipStepper s = new(Chip("74S280"));
+            string pins = "ABCDEFGHI";
+            for (int v = 0; v < 512; v++)
+            {
+                int high = 0;
+                for (int i = 0; i < 9; i++)
+                {
+                    bool on = ((v >> i) & 1) != 0;
+                    s.Set(pins.Substring(i, 1), on);
+                    if (on)
+                        high++;
+                }
+                bool even = high % 2 == 0;
+                Assert.That(s.Output("SUM EVEN") + s.Output("SUM ODD"), Is.EqualTo(even ? "HL" : "LH"), "inputs " + v);
+            }
+        }
+
+        [Test]
+        public void The74279_GivesTheDatasheetsFunctionTable()
+        {
+            // 5-60 (05.pdf PDF page 60), TI 1976: S-bar R-bar = H H -> Q0, L H -> H, H L -> L, L L -> H (not stable);
+            // for the latches with two S-bar inputs S-bar is H only when both are H
+            ChipStepper s = new(Chip("74279"));
+            string[][] sets = { new[] { "/1S1", "/1S2" }, new[] { "/2S" }, new[] { "/3S1", "/3S2" }, new[] { "/4S" } };
+            for (int l = 0; l < 4; l++)
+            {
+                string r = "/" + (l + 1) + "R", q = (l + 1) + "Q";
+                string[] sp = sets[l];
+                for (int pat = 0; pat < (1 << sp.Length); pat++)
+                {
+                    bool sLow = pat != (1 << sp.Length) - 1;
+                    // from Q = L: set, hold, reset, hold, both low
+                    SetS279(s, sp, (1 << sp.Length) - 1);
+                    s.Set(r, false);
+                    Settle(s);
+                    s.Set(r, true);
+                    Settle(s);
+                    Assert.That(s.Output(q), Is.EqualTo("L"), "latch " + (l + 1) + " reset, then H H holds L");
+                    SetS279(s, sp, pat);
+                    Settle(s);
+                    Assert.That(s.Output(q), Is.EqualTo(sLow ? "H" : "L"), "latch " + (l + 1) + ", S-bar inputs " + pat + ", R-bar H");
+                    SetS279(s, sp, (1 << sp.Length) - 1);
+                    Settle(s);
+                    Assert.That(s.Output(q), Is.EqualTo(sLow ? "H" : "L"), "latch " + (l + 1) + " H H holds");
+                    SetS279(s, sp, pat);
+                    s.Set(r, false);
+                    Settle(s);
+                    Assert.That(s.Output(q), Is.EqualTo(sLow ? "H" : "L"), "latch " + (l + 1) + ", S-bar inputs " + pat + ", R-bar L");
+                    s.Set(r, true);
+                    SetS279(s, sp, (1 << sp.Length) - 1);
+                    Settle(s);
+                }
+            }
+        }
+
         [Test]
         public void The74118_GivesTheDatasheetsTruthTable()
         {
@@ -2017,6 +2123,13 @@ namespace RetroSchematic.Tests
             Settle(s);
             s.Set("CLOCK", true);
             Settle(s);
+        }
+
+        // 74279: the S-bar inputs of one latch, bit i of pattern for input i (1 = high)
+        private static void SetS279(ChipStepper s, string[] pins, int pattern)
+        {
+            for (int i = 0; i < pins.Length; i++)
+                s.Set(pins[i], ((pattern >> i) & 1) != 0);
         }
 
         private static void Step93(ChipStepper s, bool a, bool r1, bool r2)
