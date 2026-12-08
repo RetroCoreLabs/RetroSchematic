@@ -978,6 +978,12 @@ pin names with spaces such as `CLEAR (1)`: "Error loading test vector: null"). W
 wrapper circuit with a Logisim clock driving the inputs from a ROM, run with `-tty` until a halt
 pin; not started.
 
+Measured 2026-12-08 with Logisim 3.8.0, toward that wrapper: a circuit with a Clock, no input
+pins, outputs and a 1-bit pin labelled `halt`, run as `-tty halt -tty table <file>`, prints one
+tab-separated row of the outputs per clock step until `halt` is 1. Two 7474 halves wired as a
+ripple counter printed 00, 01, 10, 11, 00 - the stored bits carry over between rows. The words
+must be given as separate `-tty` options: `-tty halt,table` halts but prints no rows.
+
 ## B29 - KiCad export: references with a block path fail KiCad's annotation check (fixed 2026-11-29)
 
 **What happens.** `kicad-cli sch export netlist` (9.0.7) on the exported schematic warns
