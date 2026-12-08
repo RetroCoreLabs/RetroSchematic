@@ -273,6 +273,10 @@ namespace RetroSchematic.Model
                         return Eval(step, before, depth + 1);
                     if (_stored.TryGetValue(node.Pin, out int s))
                         return before && _storedBefore.TryGetValue(node.Pin, out int was) ? was : s;
+                    // another output of the chip, named in this formula (the 74151's /W = NOT Y): its own
+                    // formula gives it, unless a caller has set that pin
+                    if (!_pins.ContainsKey(node.Pin) && _outputs.TryGetValue(node.Pin, out ChipFormula? other))
+                        return Eval(other.Expression, before, depth + 1);
                     // an analog condition with no level given is not known
                     return Pin(node.Pin, before);
                 case FormulaKind.Constant:

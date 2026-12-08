@@ -259,6 +259,39 @@ namespace RetroSchematic.Tests
             }
         }
 
+        [TestCase("74150", 16, "E", "D C B A")]
+        [TestCase("74151", 8, "D", "C B A")]
+        public void TheDataSelector_GivesTheDatasheetsFunctionTable(string id, int inputs, string data, string selects)
+        {
+            // 7-158 (PDF page 157), TI 1976. '150: STROBE H -> W H; STROBE L with select n -> W = NOT En.
+            // '151: STROBE H -> Y L, W H; STROBE L with select n -> Y = Dn, W = NOT Dn
+            string[] sel = selects.Split(' ');
+            bool hasY = id == "74151";
+            for (int n = 0; n < inputs; n++)
+            {
+                for (int level = 0; level < 2; level++)
+                {
+                    ChipStepper s = new(Chip(id));
+                    for (int k = 0; k < sel.Length; k++)
+                        s.Set(sel[k], ((n >> (sel.Length - 1 - k)) & 1) != 0);
+                    // every other data input the opposite way, so a wrong pick shows
+                    for (int i = 0; i < inputs; i++)
+                        s.Set(data + i, i == n ? level == 1 : level == 0);
+                    s.Set("/STROBE", false);
+                    Settle(s);
+                    string what = id + " select " + n + ", " + data + n + " " + (level == 1 ? "H" : "L");
+                    Assert.That(s.Output("/W"), Is.EqualTo(level == 1 ? "L" : "H"), what);
+                    if (hasY)
+                        Assert.That(s.Output("Y"), Is.EqualTo(level == 1 ? "H" : "L"), what);
+                    s.Set("/STROBE", true);
+                    Settle(s);
+                    Assert.That(s.Output("/W"), Is.EqualTo("H"), what + ", STROBE H");
+                    if (hasY)
+                        Assert.That(s.Output("Y"), Is.EqualTo("L"), what + ", STROBE H");
+                }
+            }
+        }
+
         [Test]
         public void The74118_GivesTheDatasheetsTruthTable()
         {
