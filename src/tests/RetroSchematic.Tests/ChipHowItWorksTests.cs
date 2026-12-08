@@ -700,6 +700,48 @@ namespace RetroSchematic.Tests
         }
 
         [Test]
+        public void The74181_GivesTheDatasheetsTable2()
+        {
+            // 7-273 (PDF page 272), TI 1976, Table 2 (active-high data): the levels on the A, B and F pins are the
+            // data bits themselves, Cn high is "no carry" and Cn low "with carry" (PLUS 1). Every select code, both
+            // modes, both carries and every A and B; F only (the carry outputs are not in the table)
+            ChipStepper s = new(Chip("74181"));
+            for (int sel = 0; sel < 16; sel++)
+            {
+                for (int m = 0; m < 2; m++)
+                {
+                    for (int carry = 0; carry < 2; carry++)
+                    {
+                        for (int a = 0; a < 16; a++)
+                        {
+                            for (int b = 0; b < 16; b++)
+                            {
+                                for (int i = 0; i < 4; i++)
+                                {
+                                    s.Set("/A" + i, ((a >> i) & 1) != 0);
+                                    s.Set("/B" + i, ((b >> i) & 1) != 0);
+                                    s.Set("S" + i, ((sel >> i) & 1) != 0);
+                                }
+                                s.Set("M", m == 1);
+                                s.Set("Cn", carry == 0);
+                                int want = (m == 1 ? Table2Logic(sel, a, b) : Table2Sum(sel, a, b) + carry) & 15;
+                                int got = 0;
+                                for (int i = 0; i < 4; i++)
+                                {
+                                    string f = s.Output("/F" + i);
+                                    Assert.That(f == "H" || f == "L", Is.True, "F" + i + " is " + f);
+                                    if (f == "H")
+                                        got |= 1 << i;
+                                }
+                                Assert.That(got, Is.EqualTo(want), "S3-S0 " + sel + ", M " + m + ", carry " + carry + ", A " + a + ", B " + b);
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        [Test]
         public void The74118_GivesTheDatasheetsTruthTable()
         {
             // 7-99 (scan PDF page 425), TI 1984: S Reset -> Q (each latch): 0 X -> 1, 1 0 -> 0, 1 1 -> Store;
@@ -944,6 +986,34 @@ namespace RetroSchematic.Tests
             s.Set(dPin, d);
             s.Set("CLOCK", ck);
             Settle(s);
+        }
+
+        // TI 7-273 Table 2, M = H (logic functions), select code S3 S2 S1 S0 as a number; four-bit values
+        private static int Table2Logic(int sel, int a, int b)
+        {
+            int na = ~a & 15, nb = ~b & 15;
+            int[] f =
+            {
+                na, ~(a | b) & 15, na & b, 0,
+                ~(a & b) & 15, nb, a ^ b, a & nb,
+                na | b, ~(a ^ b) & 15, b, a & b,
+                15, a | nb, a | b, a,
+            };
+            return f[sel];
+        }
+
+        // TI 7-273 Table 2, M = L, Cn high (no carry): the arithmetic column; "MINUS 1" is adding 15 in four bits
+        private static int Table2Sum(int sel, int a, int b)
+        {
+            int nb = ~b & 15;
+            int[] f =
+            {
+                a, a | b, a | nb, 15,
+                a + (a & nb), (a | b) + (a & nb), a + nb, (a & nb) + 15,
+                a + (a & b), a + b, (a | nb) + (a & b), (a & b) + 15,
+                a + a, (a | b) + a, (a | nb) + a, a + 15,
+            };
+            return f[sel];
         }
 
         private static string Q175(ChipStepper s) => s.Output("1Q") + " " + s.Output("/1Q");
