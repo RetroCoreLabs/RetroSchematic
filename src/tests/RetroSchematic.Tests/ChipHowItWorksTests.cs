@@ -139,11 +139,12 @@ namespace RetroSchematic.Tests
             });
         }
 
-        [Test]
-        public void The7474_GivesTheDatasheetsFunctionTable()
+        [TestCase("7474")]
+        [TestCase("74S74")]
+        public void The7474_GivesTheDatasheetsFunctionTable(string id)
         {
-            // 5-22 (PDF page 22): PRESET CLEAR CLOCK D -> Q Q-bar
-            ChipInfo c = Chip("7474");
+            // 5-22 (PDF page 22): PRESET CLEAR CLOCK D -> Q Q-bar; the '74 and 'S74 share the table
+            ChipInfo c = Chip(id);
             for (int d = 0; d < 2; d++)
             {
                 // L H X X -> H L ; H L X X -> L H ; L L X X -> H* H*
@@ -579,6 +580,53 @@ namespace RetroSchematic.Tests
                         s.Set("/G", true);
                         for (int n = 1; n <= 4; n++)
                             Assert.That(s.Output("Y" + n), Is.EqualTo("Z"), "section " + n + ", enable high");
+                    }
+                }
+            }
+        }
+
+        [Test]
+        public void The7451_IsTheDatasheetsAndOrInvert()
+        {
+            // 5-16 (PDF page 16), TI 1976: '51 positive logic Y = NOT(AB + CD), both gates
+            ChipStepper s = new(Chip("7451"));
+            for (int v = 0; v < 16; v++)
+            {
+                bool a = (v & 1) != 0, b = (v & 2) != 0, c = (v & 4) != 0, d = (v & 8) != 0;
+                string want = (a && b) || (c && d) ? "L" : "H";
+                for (int g = 1; g <= 2; g++)
+                {
+                    s.Set(g + "A", a);
+                    s.Set(g + "B", b);
+                    s.Set(g + "C", c);
+                    s.Set(g + "D", d);
+                    Assert.That(s.Output(g + "Y"), Is.EqualTo(want), "gate " + g + ", A B C D " + v);
+                }
+            }
+        }
+
+        [Test]
+        public void The7483_AddsAsTheDatasheetsFunctionTable()
+        {
+            // 7-53 (PDF page 52), TI 1976: the sum outputs and C4 are the binary sum of A, B and C0 (the function
+            // table lists it in two halves through the internal carry C2); tried on every A, B and C0
+            ChipStepper s = new(Chip("7483"));
+            for (int a = 0; a < 16; a++)
+            {
+                for (int b = 0; b < 16; b++)
+                {
+                    for (int c0 = 0; c0 < 2; c0++)
+                    {
+                        for (int i = 1; i <= 4; i++)
+                        {
+                            s.Set("A" + i, ((a >> (i - 1)) & 1) != 0);
+                            s.Set("B" + i, ((b >> (i - 1)) & 1) != 0);
+                        }
+                        s.Set("C0", c0 == 1);
+                        int sum = a + b + c0;
+                        for (int i = 1; i <= 4; i++)
+                            Assert.That(s.Output("S" + i), Is.EqualTo(((sum >> (i - 1)) & 1) != 0 ? "H" : "L"), a + " + " + b + " + " + c0 + ", sum bit " + i);
+                        Assert.That(s.Output("C4"), Is.EqualTo(sum > 15 ? "H" : "L"), a + " + " + b + " + " + c0 + ", C4");
                     }
                 }
             }
