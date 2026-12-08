@@ -781,6 +781,27 @@ namespace RetroSchematic.Tests
         [TestCase("7416", 6, 1, true)]
         [TestCase("7417", 6, 1, false)]
         [TestCase("7438", 4, 2, true)]
+        // more of section 5, where the LS and S parts are listed under the 74 type's own equation: 00 and 01
+        // Y = NOT AB (5-6), 04 Y = NOT A (5-7), 08 Y = AB and 10 Y = NOT ABC (5-8), 13 (5-9), 20 Y = NOT ABCD (5-10),
+        // 37 Y = NOT AB (5-13), 132 Y = NOT AB (5-37). The 74F parts from their own TI function tables
+        // (SDFS035A F00, SDFS038A F08, SDFS039A F10)
+        [TestCase("7401", 4, 2, true)]
+        [TestCase("7408", 4, 2, false)]
+        [TestCase("7437", 4, 2, true)]
+        [TestCase("74LS04", 6, 1, true)]
+        [TestCase("74LS08", 4, 2, false)]
+        [TestCase("74LS10", 3, 3, true)]
+        [TestCase("74LS13", 2, 4, true)]
+        [TestCase("74LS14", 6, 1, true)]
+        [TestCase("74LS20", 2, 4, true)]
+        [TestCase("74S00", 4, 2, true)]
+        [TestCase("74S04", 6, 1, true)]
+        [TestCase("74S08", 4, 2, false)]
+        [TestCase("74S10", 3, 3, true)]
+        [TestCase("74S132", 4, 2, true)]
+        [TestCase("74F00", 4, 2, true)]
+        [TestCase("74F08", 4, 2, false)]
+        [TestCase("74F10", 3, 3, true)]
         public void TheGate_IsTheDatasheetsPositiveLogic(string id, int gates, int inputs, bool inverting)
         {
             ChipStepper s = new(Chip(id));
@@ -895,6 +916,54 @@ namespace RetroSchematic.Tests
             Assert.That(s.Output("R"), Is.EqualTo("L"), "RE L, A - B at most -0.2 V");
             s.Set("/RE", true);
             Assert.That(s.Output("R"), Is.EqualTo("Z"), "RE H");
+        }
+
+        // TI 1976 section 5: 02 Y = NOT(A+B) (5-6), 27 Y = NOT(A+B+C) and 28 Y = NOT(A+B) (5-12), 32 Y = A+B and
+        // 33 Y = NOT(A+B) (5-13), LS and S parts listed under the same equation; 74F02 and 74F32 from their own TI
+        // function tables (SDFS036A, SDFS044B). Every gate, every input
+        [TestCase("7427", 3, 3, true)]
+        [TestCase("7428", 4, 2, true)]
+        [TestCase("7433", 4, 2, true)]
+        [TestCase("74LS02", 4, 2, true)]
+        [TestCase("74LS32", 4, 2, false)]
+        [TestCase("74S02", 4, 2, true)]
+        [TestCase("74S32", 4, 2, false)]
+        [TestCase("74F02", 4, 2, true)]
+        [TestCase("74F32", 4, 2, false)]
+        public void TheOrGate_IsTheDatasheetsPositiveLogic(string id, int gates, int inputs, bool inverting)
+        {
+            ChipStepper s = new(Chip(id));
+            string letters = "ABCD";
+            for (int g = 1; g <= gates; g++)
+            {
+                for (int v = 0; v < (1 << inputs); v++)
+                {
+                    for (int i = 0; i < inputs; i++)
+                        s.Set(g + letters.Substring(i, 1), ((v >> i) & 1) != 0);
+                    bool any = v != 0;
+                    Assert.That(s.Output(g + "Y"), Is.EqualTo(any != inverting ? "H" : "L"), id + " gate " + g + ", inputs " + v);
+                }
+            }
+        }
+
+        [Test]
+        public void The7425_IsTheDatasheetsStrobedNor()
+        {
+            // TI 1976 page 5-11: Y = NOT(G(A+B+C+D)), G the strobe. Both gates, every strobe and input
+            ChipStepper s = new(Chip("7425"));
+            for (int g = 1; g <= 2; g++)
+            {
+                for (int v = 0; v < 32; v++)
+                {
+                    s.Set(g + "A", (v & 1) != 0);
+                    s.Set(g + "B", (v & 2) != 0);
+                    s.Set(g + "C", (v & 4) != 0);
+                    s.Set(g + "D", (v & 8) != 0);
+                    s.Set(g + "G", (v & 16) != 0);
+                    bool on = (v & 16) != 0 && (v & 15) != 0;
+                    Assert.That(s.Output(g + "Y"), Is.EqualTo(on ? "L" : "H"), "gate " + g + ", inputs " + v);
+                }
+            }
         }
 
         [Test]
