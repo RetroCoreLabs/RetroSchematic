@@ -383,6 +383,38 @@ namespace RetroSchematic.Tests
         }
 
         [Test]
+        public void The74175_GivesTheDatasheetsFunctionTable()
+        {
+            // 7-253 (PDF page 252), TI 1976, each flip-flop: CLEAR CLOCK D -> Q /Q: L X X -> L H, H up H -> H L,
+            // H up L -> L H, H L X -> Q0 /Q0 (the /Q column is the '175's only)
+            ChipStepper s = new(Chip("74175"));
+            for (int d = 0; d < 2; d++)
+            {
+                Step174(s, clear: false, ck: false, d: d == 1);
+                Assert.That(Q175(s), Is.EqualTo("L H"), "CLEAR low");
+                Step174(s, false, true, d == 1);
+                Assert.That(Q175(s), Is.EqualTo("L H"), "CLEAR low, the clock does not matter");
+            }
+            for (int q0 = 0; q0 < 2; q0++)
+            {
+                for (int d = 0; d < 2; d++)
+                {
+                    s = new(Chip("74175"));
+                    Step174(s, false, false, false);
+                    if (q0 == 1)
+                    {
+                        Step174(s, true, false, true);
+                        Step174(s, true, true, true);
+                    }
+                    Step174(s, true, false, d == 1);
+                    Assert.That(Q175(s), Is.EqualTo(q0 == 1 ? "H L" : "L H"), "H L X keeps Q0");
+                    Step174(s, true, true, d == 1);
+                    Assert.That(Q175(s), Is.EqualTo(d == 1 ? "H L" : "L H"), "a rising clock takes D");
+                }
+            }
+        }
+
+        [Test]
         public void The74118_GivesTheDatasheetsTruthTable()
         {
             // 7-99 (scan PDF page 425), TI 1984: S Reset -> Q (each latch): 0 X -> 1, 1 0 -> 0, 1 1 -> Store;
@@ -595,6 +627,8 @@ namespace RetroSchematic.Tests
             s.Set("1D", d);
             s.Step();
         }
+
+        private static string Q175(ChipStepper s) => s.Output("1Q") + " " + s.Output("/1Q");
 
         private static void Step174(ChipStepper s, bool clear, bool ck, bool d)
         {
