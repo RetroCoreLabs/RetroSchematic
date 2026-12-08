@@ -141,9 +141,11 @@ namespace RetroSchematic.Tests
 
         [TestCase("7474")]
         [TestCase("74S74")]
+        [TestCase("74F74")]
         public void The7474_GivesTheDatasheetsFunctionTable(string id)
         {
-            // 5-22 (PDF page 22): PRESET CLEAR CLOCK D -> Q Q-bar; the '74 and 'S74 share the table
+            // 5-22 (PDF page 22): PRESET CLEAR CLOCK D -> Q Q-bar; the '74 and 'S74 share the table. The 74F74's own
+            // function table (TI SDFS046A) has the same six rows
             ChipInfo c = Chip(id);
             for (int d = 0; d < 2; d++)
             {
@@ -295,14 +297,16 @@ namespace RetroSchematic.Tests
             }
         }
 
-        [Test]
-        public void The74161_LoadsCountsAndClearsAsTheDatasheetSays()
+        [TestCase("74161")]
+        [TestCase("74F161")]
+        public void The74161_LoadsCountsAndClearsAsTheDatasheetSays(string id)
         {
+            // the SN74F161A (TI SDFS056B, page 1) says the same in the same words.
             // 7-190 (PDF page 189), TI 1976: the clear is asynchronous ("a low level at the clear input sets all
             // four of the flip-flop outputs low regardless of the levels of clock, load, or enable inputs"); a low
             // load sets up the data at the next rising clock "regardless of the levels of the enable inputs"; both
             // P and T must be high to count; the ripple carry output is high at the top count with T high
-            ChipStepper s = new(Chip("74161"));
+            ChipStepper s = new(Chip(id));
             Step161(s, clear: true, load: false, p: false, t: false, data: 13, ck: false);
             Step161(s, true, false, false, false, 13, true);
             Assert.That(Count161(s), Is.EqualTo(13), "load with both enables low");
@@ -967,6 +971,78 @@ namespace RetroSchematic.Tests
         }
 
         [Test]
+        public void The74163_ClearsOnTheNextClockAsTheDatasheetSays()
+        {
+            // 7-190 (PDF page 189), TI 1976: "the clear function for the '162, '163 ... is synchronous and a low
+            // level at the clear input sets all four of the flip-flop outputs low after the next clock pulse,
+            // regardless of the levels of the enable inputs"; load and count as the '161
+            ChipStepper s = new(Chip("74163"));
+            Step161(s, clear: true, load: false, p: false, t: false, data: 9, ck: false);
+            Step161(s, true, false, false, false, 9, true);
+            Assert.That(Count161(s), Is.EqualTo(9), "load");
+            Step161(s, true, true, true, true, 0, false);
+            Step161(s, true, true, true, true, 0, true);
+            Assert.That(Count161(s), Is.EqualTo(10), "count");
+            Step161(s, false, true, false, false, 0, false);
+            Assert.That(Count161(s), Is.EqualTo(10), "clear low, no clock edge: the count stays");
+            Step161(s, false, true, false, false, 0, true);
+            Assert.That(Count161(s), Is.EqualTo(0), "clear low, rising clock, enables low: cleared");
+        }
+
+        // TI 1976 pin-out pages: '76 table on 5-23 (PRESET CLEAR CLOCK J K), '107 table on 5-32 (CLEAR CLOCK J K).
+        // Preset low -> Q H; clear low -> Q L; both low -> Q and Q-bar both H; on a clock pulse (outputs change as it
+        // ends) J K = L L holds, H L sets, L H clears, H H toggles
+        [TestCase("7476", "CK", true)]
+        [TestCase("74107", "CLK", false)]
+        public void TheJkFlipFlop_GivesTheDatasheetsFunctionTable(string id, string clock, bool hasPreset)
+        {
+            ChipStepper s = new(Chip(id));
+            for (int f = 1; f <= 2; f++)
+            {
+                string q = f + "Q", nq = "/" + f + "Q";
+                s.Set(f + clock, false);
+                if (hasPreset)
+                {
+                    s.Set("/" + f + "PR", true);
+                    s.Set("/" + f + "CLR", false);
+                    Settle(s);
+                    Assert.That(s.Output(q) + s.Output(nq), Is.EqualTo("LH"), id + " clear");
+                    s.Set("/" + f + "PR", false);
+                    s.Set("/" + f + "CLR", true);
+                    Settle(s);
+                    Assert.That(s.Output(q) + s.Output(nq), Is.EqualTo("HL"), id + " preset");
+                    s.Set("/" + f + "CLR", false);
+                    Settle(s);
+                    Assert.That(s.Output(q) + s.Output(nq), Is.EqualTo("HH"), id + " preset and clear both low");
+                    s.Set("/" + f + "PR", true);
+                }
+                for (int start = 0; start < 2; start++)
+                {
+                    for (int jk = 0; jk < 4; jk++)
+                    {
+                        bool j = (jk & 2) != 0, k = (jk & 1) != 0;
+                        // set the start level: clear, then a J-only pulse for H
+                        s.Set("/" + f + "CLR", false);
+                        Settle(s);
+                        s.Set("/" + f + "CLR", true);
+                        if (start == 1)
+                            PulseJk(s, f, clock, true, false);
+                        Assert.That(s.Output(q), Is.EqualTo(start == 1 ? "H" : "L"), id + " start");
+                        s.Set(f + "J", j);
+                        s.Set(f + "K", k);
+                        s.Set(f + clock, true);
+                        Settle(s);
+                        Assert.That(s.Output(q), Is.EqualTo(start == 1 ? "H" : "L"), id + " nothing changes while the clock is high");
+                        s.Set(f + clock, false);
+                        Settle(s);
+                        bool want = j && k ? start == 0 : j ? true : k ? false : start == 1;
+                        Assert.That(s.Output(q) + s.Output(nq), Is.EqualTo(want ? "HL" : "LH"), id + " flip-flop " + f + ", Q0 " + start + ", J " + j + ", K " + k);
+                    }
+                }
+            }
+        }
+
+        [Test]
         public void The74118_GivesTheDatasheetsTruthTable()
         {
             // 7-99 (scan PDF page 425), TI 1984: S Reset -> Q (each latch): 0 X -> 1, 1 0 -> 0, 1 1 -> Store;
@@ -1300,6 +1376,17 @@ namespace RetroSchematic.Tests
         }
 
         // a ripple counter's stages each clock from the one before: one step per stage lets it settle
+        // one J-K clock pulse (high, then low) with the given J and K
+        private static void PulseJk(ChipStepper s, int f, string clock, bool j, bool k)
+        {
+            s.Set(f + "J", j);
+            s.Set(f + "K", k);
+            s.Set(f + clock, true);
+            Settle(s);
+            s.Set(f + clock, false);
+            Settle(s);
+        }
+
         private static void Step161(ChipStepper s, bool clear, bool load, bool p, bool t, int data, bool ck)
         {
             s.Set("/CLEAR", clear);
