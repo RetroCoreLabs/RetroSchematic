@@ -166,7 +166,7 @@ like A25-A32 of the CPU crate is open):
 |---|---|---|
 | 6 | IDENT out (A25:G06 drives A26:07) | INIDENT |
 | 7 | IDENT in (BIDENT from A22 into A25:07) | OUTIDENT |
-| 8 | GRANT out (A25:G08 drives A26:09) | INGRANT (2A50 also calls its joined 8/9 INGRANT) |
+| 8 | GRANT out (A25:G08 drives A26:09) | INGRANT |
 | 9 | GRANT in | OUTGRANT |
 | 19 | RESTART | MPX ADDRESS |
 | 47 | IOTE (driven from A22) | DMA REQUEST (open collector) |
@@ -177,7 +177,10 @@ like A25-A32 of the CPU crate is open):
 Where they agree: BD0-15 on 10, 12, 13, 14, 16, 17, 18, 20, 21, 22, 24, 25, 26, 28, 29, 30;
 BA0-17 on 32, 33, 34, 36, 37, 38, 40, 41, 42, 44, 45, 46, 48, 49, 50, 52, 53, 54 (same pins, same
 order); IOXE 11, BINPUT 15, BCONNECT 23, INT10/11/12/13/15 on 27/31/35/39/43, MASTER CLEAR 55;
-that 6, 7 and 8, 9 do not run one-to-one to the next I/O position. Pin 5 is BFQ2 (figure 7.4 only).
+that 6, 7 and 8, 9 do not run one-to-one to the next I/O position.
+The 2A50 drawing (looked at again 2026-12-08) sides with the backwiring list on 6-9: it prints
+OUTIDENT at 6, INIDENT at 7, OUTGRANT at 8 and INGRANT at 9, the card's own out, in, out, in.
+Its grant line is a plain wire from 9 to 8; the sheet file names that one wire INGRANT. Pin 5 is BFQ2 (figure 7.4 only).
 
 **DMA cable-side signals, not bus pins.** Figure 7.4 also lists signals between card 1022 and the
 cards 1014/1092: DMA data ready, DINPUT, device request, WRITE, CF (clear flag), DR0-2 (bus
