@@ -127,11 +127,18 @@ namespace RetroSchematic.Model
             {
                 root.FormatVersion = version;
             }
-            Level(r, "top", "", root.Parts, root.Gates, root.Nets, catalog);
+            Level(r, "top", "", root.Parts, root.Gates, root.Nets, null, catalog);
             for (int i = 0; root.Blocks != null && i < root.Blocks.Count; i++)
             {
                 BlockDefinition b = root.Blocks[i];
-                Level(r, "block " + b.Name, b.Name + "/", b.Parts, b.Gates, b.Nets, catalog);
+                // a line on a port leaves the block: it may be driven or pulled up outside, on another page
+                HashSet<string> leaves = new(StringComparer.Ordinal);
+                for (int p = 0; p < b.Ports.Count; p++)
+                {
+                    for (int s = 0; s < b.Ports[p].Signals.Count; s++)
+                        leaves.Add(b.Ports[p].Signals[s].Net);
+                }
+                Level(r, "block " + b.Name, b.Name + "/", b.Parts, b.Gates, b.Nets, leaves, catalog);
             }
             // a stored layout that places something no longer in the sheet (docs/FORMAT.md,
             // "Several layouts"): the place is kept and not used, and said here
@@ -170,8 +177,8 @@ namespace RetroSchematic.Model
         }
 
         // prefix: the part's name as listed starts with it: empty on the top level (13D), BLOCK/
-        // inside a block (BLOCK/13D)
-        private static void Level(SheetCheckResult r, string level, string prefix, List<Part> parts, List<Gate> gates, List<Net> nets, ChipCatalog? catalog)
+        // inside a block (BLOCK/13D); leaves: inside a block, the nets its ports carry out of it (null on the top level)
+        private static void Level(SheetCheckResult r, string level, string prefix, List<Part> parts, List<Gate> gates, List<Net> nets, HashSet<string>? leaves, ChipCatalog? catalog)
         {
             r.Levels++;
             r.Parts += parts.Count;
@@ -195,6 +202,9 @@ namespace RetroSchematic.Model
             {
                 Net n = nets[i];
                 Tally tally = new();
+                // the line goes on through a block port: what drives or pulls it may be outside the block
+                if (leaves != null && leaves.Contains(n.Name))
+                    tally.Other = true;
                 for (int j = 0; j < n.Pins.Count; j++)
                 {
                     string at = n.Pins[j].At;

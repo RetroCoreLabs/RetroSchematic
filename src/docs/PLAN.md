@@ -2,7 +2,7 @@
 
 Outstanding work only. Finished items are deleted.
 
-**Next:** the signal check (item 2 below).
+**Next:** the label at a pin (item 3 below).
 
 ## Help the person catch misread and misdrawn pins (Ronny, 2026-12-07; in this order)
 
@@ -12,10 +12,6 @@ Outstanding work only. Finished items are deleted.
    exceptions. Left: an owner's decision on outputs whose bubble is part of the gate symbol and
    do not mean "active low" - plain gates (7400, 7402, 7404 ...), line drivers and receivers
    (75107, 75150, 75361, MC8T26A, AM29864, 75176) and the 74170 data outputs.
-2. **Signal check** (SheetCheck.Signals, not committed yet): push-pull outputs tied together, an
-   output on a supply, open collector with no pull-up, inputs with no driver. It must treat a
-   line that continues on another page of the card as driven from there before it is shown in the
-   window's problem list.
 3. **The label at a pin** (GND, +5V, a signal name): the readers also read it, and the rules
    compare it with the pin's role in the chip file, as one more check on the pin number.
 4. **Board photo checks the chip at a position**: for a chip at 12A, look at that place on the
