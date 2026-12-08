@@ -5284,10 +5284,10 @@ The standard defines these marks for its rectangle-shaped symbols. Putting them 
   - G' low, D/U' high: Q = Q - 1 (mod 16) at the rising clock edge
   - Change G' and D/U' only while CLOCK is high
 - **Behaviour** (as the simulator reads it):
-  - stored `FA` (counter): `FA = FA XOR (/G AND ((/D/U AND 1) OR (NOT /D/U AND 1)))` on rising edge (L->H) of CLOCK; at once `A` while `NOT /LOAD`
-  - stored `FB` (counter): `FB = FB XOR (/G AND ((/D/U AND NOT FA) OR (NOT /D/U AND FA)))` on rising edge (L->H) of CLOCK; at once `B` while `NOT /LOAD`
-  - stored `FC` (counter): `FC = FC XOR (/G AND ((/D/U AND NOT FA AND NOT FB) OR (NOT /D/U AND FA AND FB)))` on rising edge (L->H) of CLOCK; at once `C` while `NOT /LOAD`
-  - stored `FD` (counter): `FD = FD XOR (/G AND ((/D/U AND NOT FA AND NOT FB AND NOT FC) OR (NOT /D/U AND FA AND FB AND FC)))` on rising edge (L->H) of CLOCK; at once `D` while `NOT /LOAD`
+  - stored `FA` (counter): `FA = FA XOR (NOT /G AND ((/D/U AND 1) OR (NOT /D/U AND 1)))` on rising edge (L->H) of CLOCK; at once `A` while `NOT /LOAD`
+  - stored `FB` (counter): `FB = FB XOR (NOT /G AND ((/D/U AND NOT FA) OR (NOT /D/U AND FA)))` on rising edge (L->H) of CLOCK; at once `B` while `NOT /LOAD`
+  - stored `FC` (counter): `FC = FC XOR (NOT /G AND ((/D/U AND NOT FA AND NOT FB) OR (NOT /D/U AND FA AND FB)))` on rising edge (L->H) of CLOCK; at once `C` while `NOT /LOAD`
+  - stored `FD` (counter): `FD = FD XOR (NOT /G AND ((/D/U AND NOT FA AND NOT FB AND NOT FC) OR (NOT /D/U AND FA AND FB AND FC)))` on rising edge (L->H) of CLOCK; at once `D` while `NOT /LOAD`
   - inside: `MAXMIN = (NOT /D/U AND FA AND FB AND FC AND FD) OR (/D/U AND NOT FA AND NOT FB AND NOT FC AND NOT FD)`
   - `QA = FA` (totem-pole)
   - `QB = FB` (totem-pole)

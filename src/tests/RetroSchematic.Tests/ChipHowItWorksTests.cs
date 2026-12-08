@@ -465,6 +465,37 @@ namespace RetroSchematic.Tests
         }
 
         [Test]
+        public void The74191_LoadsCountsUpAndDownAsTheDatasheetSays()
+        {
+            // 7-296 (PDF page 295), TI 1976: counts on the low-to-high clock edge while the enable G is low, a high
+            // G inhibits counting; down/up low counts up, high counts down; a low load sets the outputs to the data
+            // "independently of the level of the clock input"; max/min goes high when the count overflows (15 up)
+            // or underflows (0 down)
+            ChipStepper s = new(Chip("74191"));
+            Step191(s, load: false, g: true, down: false, data: 14, ck: true);
+            Assert.That(Count161(s), Is.EqualTo(14), "a low load sets the data with no clock edge");
+            int[] up = { 15, 0, 1 };
+            for (int i = 0; i < up.Length; i++)
+            {
+                Step191(s, true, false, false, 0, false);
+                Step191(s, true, false, false, 0, true);
+                Assert.That(Count161(s), Is.EqualTo(up[i]), "up");
+                Assert.That(s.Output("MAX/MIN"), Is.EqualTo(up[i] == 15 ? "H" : "L"), "max/min counting up at " + up[i]);
+            }
+            int[] down = { 0, 15 };
+            for (int i = 0; i < down.Length; i++)
+            {
+                Step191(s, true, false, true, 0, false);
+                Step191(s, true, false, true, 0, true);
+                Assert.That(Count161(s), Is.EqualTo(down[i]), "down");
+                Assert.That(s.Output("MAX/MIN"), Is.EqualTo(down[i] == 0 ? "H" : "L"), "max/min counting down at " + down[i]);
+            }
+            Step191(s, true, true, true, 0, false);
+            Step191(s, true, true, true, 0, true);
+            Assert.That(Count161(s), Is.EqualTo(15), "G high inhibits counting");
+        }
+
+        [Test]
         public void The74118_GivesTheDatasheetsTruthTable()
         {
             // 7-99 (scan PDF page 425), TI 1984: S Reset -> Q (each latch): 0 X -> 1, 1 0 -> 0, 1 1 -> Store;
@@ -682,6 +713,19 @@ namespace RetroSchematic.Tests
         {
             s.Set("1D", d);
             s.Set("G12", g);
+            Settle(s);
+        }
+
+        private static void Step191(ChipStepper s, bool load, bool g, bool down, int data, bool ck)
+        {
+            s.Set("/LOAD", load);
+            s.Set("/G", g);
+            s.Set("/D/U", down);
+            s.Set("A", (data & 1) != 0);
+            s.Set("B", (data & 2) != 0);
+            s.Set("C", (data & 4) != 0);
+            s.Set("D", (data & 8) != 0);
+            s.Set("CLOCK", ck);
             Settle(s);
         }
 

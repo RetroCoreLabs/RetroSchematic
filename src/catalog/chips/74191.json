@@ -388,7 +388,7 @@
       {
         "name": "FA",
         "kind": "counter",
-        "next": "FA = FA XOR (/G AND ((/D/U AND 1) OR (NOT /D/U AND 1)))",
+        "next": "FA = FA XOR (NOT /G AND ((/D/U AND 1) OR (NOT /D/U AND 1)))",
         "clock": {
           "pin": "CLOCK",
           "edge": "rising"
@@ -404,7 +404,7 @@
       {
         "name": "FB",
         "kind": "counter",
-        "next": "FB = FB XOR (/G AND ((/D/U AND NOT FA) OR (NOT /D/U AND FA)))",
+        "next": "FB = FB XOR (NOT /G AND ((/D/U AND NOT FA) OR (NOT /D/U AND FA)))",
         "clock": {
           "pin": "CLOCK",
           "edge": "rising"
@@ -420,7 +420,7 @@
       {
         "name": "FC",
         "kind": "counter",
-        "next": "FC = FC XOR (/G AND ((/D/U AND NOT FA AND NOT FB) OR (NOT /D/U AND FA AND FB)))",
+        "next": "FC = FC XOR (NOT /G AND ((/D/U AND NOT FA AND NOT FB) OR (NOT /D/U AND FA AND FB)))",
         "clock": {
           "pin": "CLOCK",
           "edge": "rising"
@@ -436,7 +436,7 @@
       {
         "name": "FD",
         "kind": "counter",
-        "next": "FD = FD XOR (/G AND ((/D/U AND NOT FA AND NOT FB AND NOT FC) OR (NOT /D/U AND FA AND FB AND FC)))",
+        "next": "FD = FD XOR (NOT /G AND ((/D/U AND NOT FA AND NOT FB AND NOT FC) OR (NOT /D/U AND FA AND FB AND FC)))",
         "clock": {
           "pin": "CLOCK",
           "edge": "rising"
