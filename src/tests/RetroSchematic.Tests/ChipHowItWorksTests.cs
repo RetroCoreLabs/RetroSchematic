@@ -937,6 +937,73 @@ namespace RetroSchematic.Tests
         }
 
         [Test]
+        public void The75108_GivesTheDatasheetsTruthTable()
+        {
+            // TI Interface Circuits Data Book 1974, 4-8 (PDF page 72), each receiver: VID at least +25 mV -> H;
+            // between -25 and +25 mV -> H if G or S is low, else indeterminate; at most -25 mV -> L only with G and
+            // S both high, else H. NEG is the condition "A - B at most -25 mV"; unset it is the band between
+            ChipStepper s = new(Chip("75108"));
+            for (int g = 0; g < 2; g++)
+            {
+                for (int st = 0; st < 2; st++)
+                {
+                    s.Set("1G", g == 1);
+                    s.Set("2G", g == 1);
+                    s.Set("S", st == 1);
+                    bool strobed = g == 1 && st == 1;
+                    string row = "G " + g + ", S " + st;
+                    s.Set("1NEG", false);
+                    s.Set("2NEG", false);
+                    Assert.That(s.Output("1Y"), Is.EqualTo("H"), "VID at least 25 mV, " + row);
+                    Assert.That(s.Output("2Y"), Is.EqualTo("H"), "VID at least 25 mV, 2Y, " + row);
+                    s.Set("1NEG", true);
+                    s.Set("2NEG", true);
+                    Assert.That(s.Output("1Y"), Is.EqualTo(strobed ? "L" : "H"), "VID at most -25 mV, " + row);
+                    Assert.That(s.Output("2Y"), Is.EqualTo(strobed ? "L" : "H"), "VID at most -25 mV, 2Y, " + row);
+                    s = new(Chip("75108"));
+                    s.Set("1G", g == 1);
+                    s.Set("S", st == 1);
+                    Assert.That(s.Output("1Y"), Is.EqualTo(strobed ? "X" : "H"), "VID between, " + row);
+                }
+            }
+        }
+
+        [Test]
+        public void The75150_IsTheDatasheetsPositiveLogic()
+        {
+            // TI Interface Circuits Data Book 1974, 4-68 (PDF page 132): positive logic Y = NOT (A AND S), S shared
+            ChipStepper s = new(Chip("75150"));
+            for (int a = 0; a < 2; a++)
+            {
+                for (int st = 0; st < 2; st++)
+                {
+                    s.Set("1A", a == 1);
+                    s.Set("2A", a == 0);
+                    s.Set("S", st == 1);
+                    Assert.That(s.Output("1Y"), Is.EqualTo(a == 1 && st == 1 ? "L" : "H"), "1A " + a + ", S " + st);
+                    Assert.That(s.Output("2Y"), Is.EqualTo(a == 0 && st == 1 ? "L" : "H"), "2A " + (1 - a) + ", S " + st);
+                }
+            }
+        }
+
+        [Test]
+        public void The75154_IsTheDatasheetsPositiveLogic()
+        {
+            // TI Interface Circuits Data Book 1974, 4-79 (PDF page 143): logic Y = NOT A, A read through its
+            // threshold (the condition HI); an input never driven gives X
+            ChipStepper s = new(Chip("75154"));
+            for (int i = 1; i <= 4; i++)
+                Assert.That(s.Output(i + "Y"), Is.EqualTo("X"), "input level not given, " + i + "Y");
+            for (int v = 0; v < 2; v++)
+            {
+                for (int i = 1; i <= 4; i++)
+                    s.Set(i + "HI", ((v + i) & 1) == 1);
+                for (int i = 1; i <= 4; i++)
+                    Assert.That(s.Output(i + "Y"), Is.EqualTo(((v + i) & 1) == 1 ? "L" : "H"), i + "Y, pass " + v);
+            }
+        }
+
+        [Test]
         public void The74LS244_GivesTheDatasheetsFunctionTable()
         {
             // TI SDLS144 (sn74s240.pdf, revised 2016), Table 3, SNx4LS244: G L, A L -> Y L; G L, A H -> Y H;
