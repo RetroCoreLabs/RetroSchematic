@@ -1876,6 +1876,53 @@ namespace RetroSchematic.Tests
         }
 
         [Test]
+        public void The74120_GivesTheDatasheetsFunctionTable()
+        {
+            // 7-118 (PDF page 117), with M low (the clock driver passes a train of pulses, Figures 2-4):
+            // S1 L -> pass; S2 L -> pass; R L with S1 S2 H -> inhibit; S1 or S2 falling with R H -> start;
+            // R falling with S1 S2 H -> stop; all H -> the operation started by the last falling edge continues.
+            // Controls change while C is low ("the clock input is latch-controlled": a started pulse is never clipped)
+            ChipStepper s = new(Chip("74120"));
+            s.Set("1M", false);
+            s.Set("1C", false);
+            s.Set("1R", true);
+            s.Set("1S1", false);
+            s.Set("1S2", true);
+            Settle(s);
+            Pulse120(s, true, "S1 L: pass");
+            s.Set("1S1", true);
+            s.Set("1S2", false);
+            Settle(s);
+            Pulse120(s, true, "S2 L: pass");
+            s.Set("1S2", true);
+            Settle(s);
+            Pulse120(s, true, "S2 rose, all H: the start by S1/S2 continues");
+            s.Set("1R", false);
+            Settle(s);
+            Pulse120(s, false, "R falling with S1 S2 H: stop");
+            Pulse120(s, false, "R L, S1 S2 H: inhibit");
+            s.Set("1R", true);
+            Settle(s);
+            Pulse120(s, false, "all H after a stop: the stop continues");
+            s.Set("1S1", false);
+            Settle(s);
+            s.Set("1S1", true);
+            Settle(s);
+            Pulse120(s, true, "S1 falling with R H: start, and it continues");
+            Pulse120(s, true, "still passing");
+            s.Set("1R", false);
+            Settle(s);
+            s.Set("1R", true);
+            Settle(s);
+            Pulse120(s, false, "R falling: stop");
+            s.Set("1S2", false);
+            Settle(s);
+            s.Set("1S2", true);
+            Settle(s);
+            Pulse120(s, true, "S2 falling with R H: start");
+        }
+
+        [Test]
         public void The74118_GivesTheDatasheetsTruthTable()
         {
             // 7-99 (scan PDF page 425), TI 1984: S Reset -> Q (each latch): 0 X -> 1, 1 0 -> 0, 1 1 -> Store;
@@ -2427,6 +2474,18 @@ namespace RetroSchematic.Tests
                     return -1;
             }
             return reg;
+        }
+
+        private static void Pulse120(ChipStepper s, bool passes, string row)
+        {
+            s.Set("1C", true);
+            Settle(s);
+            Assert.That(s.Output("1Y"), Is.EqualTo(passes ? "H" : "L"), row + ", 1Y with C high");
+            Assert.That(s.Output("/1Y"), Is.EqualTo(passes ? "L" : "H"), row + ", /1Y with C high");
+            s.Set("1C", false);
+            Settle(s);
+            Assert.That(s.Output("1Y"), Is.EqualTo("L"), row + ", 1Y with C low");
+            Assert.That(s.Output("/1Y"), Is.EqualTo("H"), row + ", /1Y with C low");
         }
 
         private static void Step93(ChipStepper s, bool a, bool r1, bool r2)
