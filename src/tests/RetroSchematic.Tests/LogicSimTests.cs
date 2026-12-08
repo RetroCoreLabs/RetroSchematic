@@ -559,6 +559,55 @@ namespace RetroSchematic.Tests
         }
 
         [Test]
+        public void A74221_FollowsItsFunctionTable()
+        {
+            // TI 6-68 (PDF page 68), each one-shot: CLEAR L -> Q L; A H or B L -> Q L (no trigger);
+            // A L, B rising, CLEAR H -> pulse; A falling, B H, CLEAR H -> pulse; CLEAR rising, A L, B H -> pulse.
+            // "Overriding clear terminates output pulse" (features). Cext 100 pF, Rext 10 kohm: 693 ns
+            LogicSim s = Sim(new[] { "U1 74221", "R1 R 10k", "C1 C 100pF" }, new[]
+            {
+                "A:U1.1 P.1", "B:U1.2 P.2", "CLR:U1.3 P.3", "Q:U1.13", "QN:U1.4",
+                "CX:U1.14 C1.1", "RCX:U1.15 C1.2 R1.2", "VCC:U1.16 R1.1", "GND:U1.8",
+            });
+            Set(s, "P.1", 0);
+            Set(s, "P.2", 0);
+            Set(s, "P.3", 0);
+            Assert.That(s.Read("Q"), Is.EqualTo(SimValue.Low), "clear");
+            Assert.That(s.Read("QN"), Is.EqualTo(SimValue.High), "clear, Q-bar");
+            Set(s, "P.3", 1);
+            Assert.That(s.Read("Q"), Is.EqualTo(SimValue.Low), "clear rising with B low: no pulse");
+            // B rising with A low
+            s.Set("P.2", SimValue.High);
+            s.RunFor(200_000);
+            Assert.That(s.Read("Q"), Is.EqualTo(SimValue.High), "B rising, A low: pulse");
+            Assert.That(s.Read("QN"), Is.EqualTo(SimValue.Low), "B rising, A low: Q-bar pulse");
+            Assert.That(s.RunUntilStable(10_000_000), Is.True);
+            Assert.That(s.Read("Q"), Is.EqualTo(SimValue.Low), "the pulse ends");
+            // clear rising with A low and B high
+            Set(s, "P.3", 0);
+            s.Set("P.3", SimValue.High);
+            s.RunFor(200_000);
+            Assert.That(s.Read("Q"), Is.EqualTo(SimValue.High), "clear rising, A low, B high: pulse");
+            // clear low ends it at once
+            s.Set("P.3", SimValue.Low);
+            s.RunFor(100_000);
+            Assert.That(s.Read("Q"), Is.EqualTo(SimValue.Low), "clear terminates the pulse");
+            Set(s, "P.3", 1);
+            Assert.That(s.RunUntilStable(10_000_000), Is.True);
+            // B rising while A is high: no trigger
+            Set(s, "P.2", 0);
+            Set(s, "P.1", 1);
+            s.Set("P.2", SimValue.High);
+            s.RunFor(200_000);
+            Assert.That(s.Read("Q"), Is.EqualTo(SimValue.Low), "B rising with A high: no pulse");
+            // A falling while B is low: no trigger
+            Set(s, "P.2", 0);
+            s.Set("P.1", SimValue.Low);
+            s.RunFor(200_000);
+            Assert.That(s.Read("Q"), Is.EqualTo(SimValue.Low), "A falling with B low: no pulse");
+        }
+
+        [Test]
         public void A74221_WithNoCapacitor_GivesAnUnknownPulse_AndSaysWhy()
         {
             LogicSim s = Sim(new[] { "U1 74221", "R1 R 10k" }, new[]
