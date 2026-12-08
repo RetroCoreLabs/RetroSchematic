@@ -23,11 +23,6 @@ Outstanding work only. Finished items are deleted.
    1002 finger strip fills 36 % of its rows and must stay, the 3207 handles fill 33 % and must go.
    A new rule is needed (not a new share).
 
-## Full review: what is left (review done 2026-11-28)
-
-- Documents about the drawings, not checked line by line against the scans:
-  LIBRARY-INVENTORY.md. Their file names, tool names and class names were checked.
-
 ## Release downloads: open items
 
 - Trimming: the JSON code is now made by the compiler, and the command-line tool is published

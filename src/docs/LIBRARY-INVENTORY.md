@@ -2,7 +2,10 @@
 
 What card drawings exist for the card library, where they are, and the order to read them in.
 Taken from the title block of each drawing page (rendered from the PDF; the OCR text was not
-used). Listed 2026-11-23. Cards already read are marked **read**.
+used). Listed 2026-11-23. Cards already read are marked **read**. Most NORD-10 and ND-100
+cards also have a sheet file under `sheets/` holding the card's facts and photos only; that is
+not a reading. Twelve rows of the NORD-10 table were checked against their title blocks on
+2026-12-08 (card name, number and sheet all agree).
 
 The source files are kept outside this repository, except the NORD-10 book, which is in
 `docs/sources/nord-10/NORD-10-drawings.pdf`. Each section names the book; the owner's archive
@@ -19,7 +22,7 @@ holds it.
 | NORD-2B hardware manual vol. I, logic diagrams, December 1970 | NORD-2B | 24 | 19 | clean |
 | NORD-20 vol. I, logic diagrams and lists | NORD-20 | 53 | about 33 cards | very faint |
 
-Other drawings: Ethernet II 324534 and Ethernet III 324232 (clean CAD), SCSI 350007 (CAD),
+Other drawings: Ethernet II 324534 and Ethernet III 324232 (clean CAD), SCSI 350007 (CAD) - **read** (`sheets/nd-100/3207-scsi-floppy.rsc`, all 24 sheets),
 NORD-50 CPU manual vol. II (about 75 logic pages, not listed by card), PIOC drawings (4 pages),
 ND-120 schematics and DELILAH circuit diagrams (CPU boards, not listed by sheet), and logic
 figures without title blocks in the NORD-10 operator's panel, HP 7970 magtape, HDLC and ND-110
@@ -37,7 +40,7 @@ different revisions.
 | Card | No. / sheet / pages |
 |---|---|
 | Main arithmetic | 1001 / 2A01 / 4 |
-| Registers | 1002 / 2A02 / 5 |
+| Registers - being read (`sheets/nord-10/1002-registers.rsc`: page 1, the pin numbers and labels) | 1002 / 2A02 / 5 |
 | Status | 1003 / 2A03 / 6 |
 | Memory data | 1004 / 2A04 / 7 |
 | Memory address | 1005 / 2A05 / 8 |
