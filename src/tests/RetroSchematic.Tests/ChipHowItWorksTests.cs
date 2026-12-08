@@ -1263,6 +1263,77 @@ namespace RetroSchematic.Tests
         }
 
         [Test]
+        public void The74154_DecodesAsTheDatasheetSays()
+        {
+            // 7-171 (PDF page 170), TI 1972: one of sixteen outputs low "when both the strobe inputs, G1 and G2, are
+            // low"; "when either strobe input is high, all outputs are high"
+            ChipStepper s = new(Chip("74154"));
+            for (int g = 0; g < 4; g++)
+            {
+                for (int n = 0; n < 16; n++)
+                {
+                    s.Set("/G1", (g & 1) != 0);
+                    s.Set("/G2", (g & 2) != 0);
+                    s.Set("A", (n & 1) != 0);
+                    s.Set("B", (n & 2) != 0);
+                    s.Set("C", (n & 4) != 0);
+                    s.Set("D", (n & 8) != 0);
+                    for (int o = 0; o < 16; o++)
+                        Assert.That(s.Output("/" + o), Is.EqualTo(g == 0 && o == n ? "L" : "H"), "G1 G2 " + g + ", input " + n + ", output " + o);
+                }
+            }
+        }
+
+        [Test]
+        public void The74LS139_GivesTheDatasheetsFunctionTable()
+        {
+            // 7-135 (PDF page 134), TI 1976, each decoder: G H -> Y0-Y3 all H; G L with B A = n -> Yn L, the rest H
+            ChipStepper s = new(Chip("74LS139"));
+            for (int h = 1; h <= 2; h++)
+            {
+                for (int g = 0; g < 2; g++)
+                {
+                    for (int n = 0; n < 4; n++)
+                    {
+                        s.Set("/" + h + "G", g == 1);
+                        s.Set(h + "A", (n & 1) != 0);
+                        s.Set(h + "B", (n & 2) != 0);
+                        for (int o = 0; o < 4; o++)
+                            Assert.That(s.Output("/" + h + "Y" + o), Is.EqualTo(g == 0 && o == n ? "L" : "H"), "decoder " + h + ", G " + g + ", input " + n + ", Y" + o);
+                    }
+                }
+            }
+        }
+
+        [Test]
+        public void The74148_GivesTheDatasheetsFunctionTable()
+        {
+            // 7-151 (PDF page 150), TI 1976: EI H -> A2 A1 A0 GS EO all H; EI L with no input low -> H H H, GS H,
+            // EO L; otherwise the highest-numbered low input n wins: A2 A1 A0 = n inverted, GS L, EO H.
+            // All 256 input patterns, with EI low and high
+            ChipStepper s = new(Chip("74148"));
+            for (int ei = 0; ei < 2; ei++)
+            {
+                for (int v = 0; v < 256; v++)
+                {
+                    s.Set("/EI", ei == 1);
+                    int top = -1;
+                    for (int i = 0; i < 8; i++)
+                    {
+                        bool low = ((v >> i) & 1) != 0;
+                        s.Set("/" + i, !low);
+                        if (low)
+                            top = i;
+                    }
+                    string want = ei == 1 ? "HHHHH" : top < 0 ? "HHHHL"
+                        : ((top & 4) != 0 ? "L" : "H") + ((top & 2) != 0 ? "L" : "H") + ((top & 1) != 0 ? "L" : "H") + "LH";
+                    string got = s.Output("/A2") + s.Output("/A1") + s.Output("/A0") + s.Output("/GS") + s.Output("/EO");
+                    Assert.That(got, Is.EqualTo(want), "EI " + ei + ", inputs low " + v);
+                }
+            }
+        }
+
+        [Test]
         public void The74118_GivesTheDatasheetsTruthTable()
         {
             // 7-99 (scan PDF page 425), TI 1984: S Reset -> Q (each latch): 0 X -> 1, 1 0 -> 0, 1 1 -> Store;
