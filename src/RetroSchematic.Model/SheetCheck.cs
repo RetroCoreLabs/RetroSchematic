@@ -127,7 +127,9 @@ namespace RetroSchematic.Model
             {
                 root.FormatVersion = version;
             }
-            Level(r, "top", "", root.Parts, root.Gates, root.Nets, null, catalog);
+            // chip types named only by a candidate symbol: never read (docs/ADDING-A-SYMBOL.md)
+            HashSet<string> candidates = catalog == null ? new HashSet<string>(StringComparer.Ordinal) : CandidateSymbols.ChipTypes(catalog.Folder);
+            Level(r, "top", "", root.Parts, root.Gates, root.Nets, null, catalog, candidates);
             for (int i = 0; root.Blocks != null && i < root.Blocks.Count; i++)
             {
                 BlockDefinition b = root.Blocks[i];
@@ -138,7 +140,7 @@ namespace RetroSchematic.Model
                     for (int s = 0; s < b.Ports[p].Signals.Count; s++)
                         leaves.Add(b.Ports[p].Signals[s].Net);
                 }
-                Level(r, "block " + b.Name, b.Name + "/", b.Parts, b.Gates, b.Nets, leaves, catalog);
+                Level(r, "block " + b.Name, b.Name + "/", b.Parts, b.Gates, b.Nets, leaves, catalog, candidates);
             }
             // a stored layout that places something no longer in the sheet (docs/FORMAT.md,
             // "Several layouts"): the place is kept and not used, and said here
@@ -178,7 +180,7 @@ namespace RetroSchematic.Model
 
         // prefix: the part's name as listed starts with it: empty on the top level (13D), BLOCK/
         // inside a block (BLOCK/13D); leaves: inside a block, the nets its ports carry out of it (null on the top level)
-        private static void Level(SheetCheckResult r, string level, string prefix, List<Part> parts, List<Gate> gates, List<Net> nets, HashSet<string>? leaves, ChipCatalog? catalog)
+        private static void Level(SheetCheckResult r, string level, string prefix, List<Part> parts, List<Gate> gates, List<Net> nets, HashSet<string>? leaves, ChipCatalog? catalog, HashSet<string> candidates)
         {
             r.Levels++;
             r.Parts += parts.Count;
@@ -187,6 +189,8 @@ namespace RetroSchematic.Model
             for (int i = 0; i < parts.Count; i++)
             {
                 byRef[parts[i].Ref] = parts[i];
+                if (candidates.Contains(parts[i].Type) && parts[i].Confidence == Confidence.Read)
+                    r.Problems.Add(level + ": " + parts[i].Ref + " is a " + parts[i].Type + ", whose symbol is a candidate not yet approved (catalog/candidates), so it can be inferred but not read");
                 // a chip file, or a passive part with its file (the same rule as the reading check)
                 if (catalog == null || catalog.Get(parts[i].Type) != null || PassiveParts.HasPassiveFile(parts[i].Type, catalog.Folder))
                     continue;
@@ -217,6 +221,8 @@ namespace RetroSchematic.Model
                         continue;
                     }
                     string reference = at.Substring(0, dot);
+                    if (n.Pins[j].Confidence == Confidence.Read && byRef.TryGetValue(reference, out Part? candidatePart) && candidates.Contains(candidatePart.Type))
+                        r.Problems.Add(level + ": " + at + " on " + n.Name + " is read, but " + reference + " is a " + candidatePart.Type + ", whose symbol is a candidate not yet approved (catalog/candidates)");
                     if (ConnectorPins.IsConnector(reference) || !byRef.TryGetValue(reference, out Part? part) || catalog == null)
                     {
                         // a connector pin (the line goes off the card) or a part with no chip file: it may drive or

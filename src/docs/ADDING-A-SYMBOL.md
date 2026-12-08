@@ -48,10 +48,15 @@ If after all this the part is still not known: leave it `unknown` / `open`, writ
 
 ## 3. Add the symbol
 
-- [ ] `catalog/symbols/nd1976/<id>.json` with a `.png` cut-out: source (document and page - or,
-      if the shape is not in the manual, the drawing and page it was seen on), `symbolType`,
-      a plain description of the shape, `tells` (how to tell it from look-alikes), confidence.
-      A shape seen only on drawings, not in the manual, is marked so.
+- [ ] A shape that IS in the manual: `catalog/symbols/nd1976/<id>.json` with a `.png` cut-out:
+      source (document and page), `symbolType`, a plain description of the shape, `tells` (how
+      to tell it from look-alikes), confidence.
+- [ ] A shape that is NOT in the manual: a candidate first, `catalog/candidates/<id>.json` with
+      a `.png` cut-out (fields in `catalog/candidates/README.md`: `chipType`, the drawing and
+      page, description, position code, pin numbers, the guess marked as a guess, the proof by
+      pins and parts-list count). It moves into `catalog/symbols/nd1976/` only when the owner
+      approves it. Until then every part of that type, and its pins, is `inferred`, never
+      `read`: `retroschematic check` reports each one that is read.
 - [ ] If it is a new gate shape: `catalog/symbols/pins/<shape>.json` (pin positions) and its
       modern version under `catalog/symbols/modern/`. Say where the modern mark comes from
       (IEEE 91 / IEC 60617), as `SYMBOL-CATALOG.md` does for the others.

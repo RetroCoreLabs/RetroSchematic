@@ -101,11 +101,6 @@ NOR, NOT, AND, OR and XOR are drawn in both styles from one pin table, checked b
   tolerances and loads are not known), and a real 74H datasheet for 74H11 and 74H21 (they carry LS
   figures);
 - COM 2601 (sheet 2A50) has a chip file but no runnable behaviour (its datasheet leaves gaps);
-- the candidates folder (`catalog/candidates/`) and its process. A symbol not in the manual: the
-  reader writes a candidate (cut-out, description, position code, pin numbers, chip type, its
-  guess marked as a guess), proves it by pin numbers against the datasheet and the chip count
-  against the parts list, and it moves into `symbols/` only when approved. Until then every use
-  of it in a netlist is `inferred`, never `read`.
 
 ## 1b. Signal names and layout
 
