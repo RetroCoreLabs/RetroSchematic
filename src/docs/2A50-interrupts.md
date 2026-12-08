@@ -102,8 +102,9 @@ written `3B.8` = chip at board position 3B, pin 8.
 
 - 7451 at 3B, gate 1 (AND-OR-INVERT): pins 9 (IRFTIE1) and 10 (IRFT1) are one AND pair, pins 1
   (IERRIE1) and 13 (IERR1) the other; output pin 8 is LOW when either pair is all high. READ for
-  the pins. The pairing (1 with 13, 9 with 10) is the 7450 pinout in `catalog/chips/7450.json`;
-  there is no 7451 chip file, and the 7451 is the same gate without the expander pins. INFERRED.
+  the pins. The pairing (1 with 13, 9 with 10) is the 7451's own pinout: `catalog/chips/7451.json`
+  (TI TTL Data Book 1976, page 5-16) gives 1Y = NOT((1A AND 1B) OR (1C AND 1D)) with 1A = 1,
+  1B = 13, 1C = 9, 1D = 10. READ (checked 2026-12-08; it was inferred from the 7450 before).
 - **3B pin 8 goes to one place only: inverter 7B pin 11** (net N_3B_8). This short two-pin net
   is correct and is the link the owner's trace stopped on: to go further back from 7B pin 11
   you step through the 7451 gate to its four inputs above. READ.
@@ -145,7 +146,7 @@ written `3B.8` = chip at board position 3B, pin 8.
 - **OERRIE1** = 1D lower half: data pin 2 = BD1_1, clock pin 3 = OCW0, preset pin 4 = H1, clear
   pin 1 = CLEO0, output pin 5. READ.
 - 7451 at 3B, gate 2: pins 3 (ORFTIE1) and 2 (ORFT1) one pair, pins 4 (OERRIE1) and 5 (OERR1)
-  the other; output pin 6 LOW = request. READ (pairing INFERRED as for gate 1).
+  the other; output pin 6 LOW = request. READ (pairing from the 7451 datasheet as for gate 1).
 - 3B pin 6 → 7402 NOR 3A pins 11 and 12 (joined, so it is an inverter) → 3A pin 13 =
   **LEV10_1**. READ. (Level 12 uses a 7404 inverter for the same job, level 10 a spare NOR.)
 - 5A pins 1 and 2 → 5A pin 3 → **backplane pin 27, LEV10_0**, pulled low on request. READ.
