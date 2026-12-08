@@ -259,6 +259,7 @@ nav:
     - src/models/README.md
   - More:
     - src/CLAUDE.md
+    - src/catalog/candidates/README.md
     - src/docs/3207-reading.md
     - src/docs/3207-readings/README.md
     - src/docs/324409-4-slot-reading.md
