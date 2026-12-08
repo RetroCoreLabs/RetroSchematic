@@ -25,8 +25,8 @@ Outstanding work only. Finished items are deleted.
 
 ## Full review: what is left (review done 2026-11-28)
 
-- Documents about the drawings, not checked line by line against the scans: 2A50-reading.md,
-  2A50-interrupts.md, 3207-reading.md, BUS-SIGNALS.md, LIBRARY-INVENTORY.md. Their file names, tool names and class names were checked.
+- Documents about the drawings, not checked line by line against the scans: 2A50-interrupts.md,
+  3207-reading.md, BUS-SIGNALS.md, LIBRARY-INVENTORY.md. Their file names, tool names and class names were checked.
 
 ## Release downloads: open items
 

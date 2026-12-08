@@ -8,7 +8,7 @@ the scan is `docs/sources/nord-10/NORD-10-drawings.pdf`, page 64.
 
 | Source | What it is |
 |---|---|
-| NORD-10 drawings, scanned PDF, page 64 | "SYNCHRONOUS MODEM BUFFER 1050", sheet **2A50**, A/S Norsk Data-Elektronikk, drawn 6.11.73, updated 29.11.73. The NDInsight repository holds the OCR text as `Reference-Manuals/10/NORD-10 drawings.md`, but **the OCR text of this page is useless** (it describes RS485, Ethernet and an HVAC block). Everything below was read from the scanned drawing itself, rendered at 400 and 1200 dpi. |
+| NORD-10 drawings, scanned PDF, page 64 | "SYNCHRONOUS MODEM BUFFER 1050", sheet **2A50**, A/S Norsk Data-Elektronikk, drawn 6.11.73, updated 28.11.73. The NDInsight repository holds the OCR text as `Reference-Manuals/10/NORD-10 drawings.md`, but **the OCR text of this page is useless** (it describes RS485, Ethernet and an HVAC block). Everything below was read from the scanned drawing itself, rendered at 400 and 1200 dpi. |
 | NDInsight `Installation/Communication/IBM-Mainframe/HOW-SINTRAN-TALKED-TO-IBM.md`, sections 2.1-2.1b | The SINTRAN driver's use of the card (IOX values, sequences) and the address/ident table. |
 
 **This is the NORD-10 card.** Whether the ND-100 card (ND 107010 / "ND 701") has the same
@@ -29,7 +29,7 @@ READ (parts list on the sheet).
 
 ## Address and ident
 
-- Comparator 13E matches BA3, BA4, BA5, BA9 against four switches (15E, SWN0-3); BA6 must be
+- Comparator 13E matches BA3, BA4, BA5, BA9 against four switches (15E, SMN0-3 on the drawing); BA6 must be
   1 and BA7, BA8 must be 0. That gives 16 positions: **100-177 and 1100-1177 (octal)**, eight
   registers each. READ. This agrees with the 16-modem table in the NDInsight document.
 - Ident code: when the CPU asks for an ident, the status multiplexers put switches 1E
@@ -39,7 +39,8 @@ READ (parts list on the sheet).
   - Modem 16's ident **75** in the pasted table **cannot be set on this card** (bit 0 is
     strapped to 0). Either the paste is wrong or the ND-100 card differs.
 - The same ident answers on both levels (one switch set). READ.
-- Interrupt chain: INIDENT/OUTIDENT and INGRANT/OUTGRANT pass through (1A, 3A). READ.
+- Interrupt chain: INIDENT goes through 1A and 3A to OUTIDENT; INGRANT (pin 9) is a plain wire
+  to OUTGRANT (pin 8), through no chip. READ (checked again 2026-12-08).
 
 ## Register decode (7442 at 13D)
 
@@ -143,11 +144,13 @@ Driver value **5** = interrupt on, request to send on. **0** = both off.
 - **Polarity of bits 10-14 is UNSETTLED.** They pass through an inverting 8098 from signals
   drawn with the `0` (active-low) subscript, while bit 15 comes from a `1` signal. Taken at
   face value, bits 10-14 read 1 when the modem line is OFF (the ND terminal card has the
-  same "1 = carrier missing" style), but this was not proved.
+  same "1 = carrier missing" style), but this was not proved. Bit 11 is settled since by the
+  test program (see "ND-830005.3 chapter 17" below); 10, 12, 13 and 14 by the same circuit,
+  INFERRED.
 
 ## Interrupts (READ)
 
-- Level 12 = (IRFTIE and IRFT) or (IERRIE and IERR) (7451 3B, 5A).
+- Level 12 = (IRFTIE and IRFT) or (IERRIE and IERR) (the 7451 AND-OR-INVERT gates at 3B, then the 7438 bus driver 5A).
 - Level 10 = (ORFTIE and ORFT) or (OERRIE and OERR).
 - When the CPU's IDENT is answered, multiplexer 1C clears the enables of the answered level
   (CLDI, CLEI, CLDO, CLEO): each one whose own condition is set, both if both (corrected

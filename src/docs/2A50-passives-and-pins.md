@@ -45,12 +45,12 @@ Every circled number is a pin of the card's one 0-99 connector.
   1974 data book page 4-81). Every H input is on this net: 13E.1, 19C.4, 19C.12,
   17D.3, 17D.11, 15C.4, 15B.10, 7-8C-D.25, 17A.2, 19A.2. 15A.9 is on the H net in the sheet
   file (added 2026-11-23, see "What was applied").
-- **An "H" above 11D's input wire** (left of 7-8C-D pin 20): checked at 1200 dpi 2026-12-08. The
-  ODW wire runs to the top input and a dot joins it to the box "12", and an "H" is written above
-  that wire. 11D pin 11 is NOT on H: 11D is a 7402 NOR, and a high input would hold its output
-  (COM 2601 pin 20, the transmit strobe) low for good, so the card could never send. The sheet
-  file has pins 11 and 12 both on ODW (as 2A50-catalogue-map.md reads it). What the "H" means
-  there is OPEN. (An earlier version of this list named 11D.11 as an H input; that was wrong.)
+- **The mark above 11D's input wire** (left of 7-8C-D pin 20) looks like "H" but is the pin
+  number 11, written as the "11" of the chip code "11D" above it is (2A50-reading.md, "Correction
+  2026-11-23"; looked at again at 1200 dpi 2026-12-08). The ODW wire runs to pin 11 and a dot
+  joins it to the box "12", so both NOR inputs are ODW, as the sheet file has them. With pin 11 on
+  H the transmit strobe (COM 2601 pin 20) could never fire. (An earlier version of this list
+  named 11D.11 as an H input; that was wrong.)
 - **H1** is not a pull-up: it is 3A pin 10, a 7402 NOR with both inputs grounded, so always 1.
   READ.
 
