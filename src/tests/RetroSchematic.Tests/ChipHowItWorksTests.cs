@@ -1043,6 +1043,131 @@ namespace RetroSchematic.Tests
         }
 
         [Test]
+        public void The74193_LoadsCountsAndClearsAsTheDatasheetSays()
+        {
+            // 7-306 (PDF page 305), TI 1976: a high CLEAR forces all outputs low, independent of the count and load
+            // inputs; a low LOAD makes the outputs agree with the data inputs independently of the count pulses; the
+            // count changes on a low-to-high transition of one count input while the other is high; carry gives a
+            // pulse equal in width to the count-up input at overflow, borrow one equal to the count-down input at
+            // underflow
+            ChipStepper s = new(Chip("74193"));
+            s.Set("UP", true);
+            s.Set("DOWN", true);
+            s.Set("/LOAD", true);
+            s.Set("CLEAR", true);
+            Set193Data(s, 0);
+            Settle(s);
+            Assert.That(Count193(s), Is.EqualTo(0), "clear high");
+            s.Set("CLEAR", false);
+            Set193Data(s, 13);
+            s.Set("/LOAD", false);
+            Settle(s);
+            Assert.That(Count193(s), Is.EqualTo(13), "load low, no count pulse");
+            s.Set("/LOAD", true);
+            Set193Data(s, 0);
+            Settle(s);
+            Assert.That(Count193(s), Is.EqualTo(13), "load back high keeps the loaded count");
+            for (int want = 14; want <= 17; want++)
+            {
+                s.Set("UP", false);
+                Settle(s);
+                Assert.That(s.Output("/CARRY"), Is.EqualTo((want - 1) % 16 == 15 ? "L" : "H"), "carry while UP is low at " + ((want - 1) % 16));
+                Assert.That(s.Output("/BORROW"), Is.EqualTo("H"), "no borrow counting up");
+                s.Set("UP", true);
+                Settle(s);
+                Assert.That(Count193(s), Is.EqualTo(want % 16), "count up");
+                Assert.That(s.Output("/CARRY"), Is.EqualTo("H"), "carry ends with the pulse");
+            }
+            for (int want = 0; want >= -3; want--)
+            {
+                s.Set("DOWN", false);
+                Settle(s);
+                int now = (want + 1 + 16) % 16;
+                Assert.That(s.Output("/BORROW"), Is.EqualTo(now == 0 ? "L" : "H"), "borrow while DOWN is low at " + now);
+                s.Set("DOWN", true);
+                Settle(s);
+                Assert.That(Count193(s), Is.EqualTo((want + 16) % 16), "count down");
+            }
+            s.Set("CLEAR", true);
+            s.Set("/LOAD", false);
+            Set193Data(s, 9);
+            Settle(s);
+            Assert.That(Count193(s), Is.EqualTo(0), "clear wins over load");
+        }
+
+        [Test]
+        public void The74164_GivesTheDatasheetsFunctionTable()
+        {
+            // 7-206 (PDF page 205), TI 1976: CLEAR L -> all L; clock L -> hold; rising clock shifts one place with
+            // QA = A AND B (H H -> H, either L -> L)
+            ChipStepper s = new(Chip("74164"));
+            s.Set("CLOCK", false);
+            s.Set("/CLEAR", false);
+            Settle(s);
+            Assert.That(Shift164(s), Is.EqualTo(0), "clear");
+            s.Set("/CLEAR", true);
+            int[] a = { 1, 1, 0, 1, 1, 0, 1, 1, 1, 0 };
+            int[] b = { 1, 0, 1, 1, 1, 0, 1, 1, 0, 1 };
+            int reg = 0;
+            for (int n = 0; n < a.Length; n++)
+            {
+                s.Set("A", a[n] == 1);
+                s.Set("B", b[n] == 1);
+                Settle(s);
+                Assert.That(Shift164(s), Is.EqualTo(reg), "clock low holds");
+                s.Set("CLOCK", true);
+                Settle(s);
+                reg = ((reg << 1) | (a[n] & b[n])) & 255;
+                Assert.That(Shift164(s), Is.EqualTo(reg), "shift " + n);
+                s.Set("CLOCK", false);
+            }
+            s.Set("/CLEAR", false);
+            Settle(s);
+            Assert.That(Shift164(s), Is.EqualTo(0), "clear with data in the register");
+        }
+
+        [Test]
+        public void The74195_GivesTheDatasheetsFunctionTable()
+        {
+            // 7-324 (PDF page 323), TI 1976: CLEAR L -> L L L L, QD-bar H; SHIFT/LOAD L, rising clock -> a b c d;
+            // clock L -> hold; SHIFT/LOAD H, rising clock: QB QC QD take QA QB QC and QA takes J K-bar as a J-K
+            // flip-flop: L H keeps QA, L L -> L, H H -> H, H L toggles
+            ChipStepper s = new(Chip("74195"));
+            s.Set("CLOCK", false);
+            s.Set("/CLEAR", false);
+            Settle(s);
+            Assert.That(Reg195(s), Is.EqualTo("LLLLH"), "clear");
+            s.Set("/CLEAR", true);
+            for (int v = 0; v < 16; v++)
+            {
+                Load195(s, v);
+                Assert.That(Reg195(s), Is.EqualTo(Bits195(v)), "load " + v);
+                s.Set("CLOCK", false);
+                Settle(s);
+                Assert.That(Reg195(s), Is.EqualTo(Bits195(v)), "clock low holds");
+                for (int jk = 0; jk < 4; jk++)
+                {
+                    Load195(s, v);
+                    bool j = (jk & 2) != 0, kBar = (jk & 1) != 0;
+                    s.Set("/SHIFT/LOAD", true);
+                    s.Set("J", j);
+                    s.Set("/K", kBar);
+                    s.Set("CLOCK", false);
+                    Settle(s);
+                    s.Set("CLOCK", true);
+                    Settle(s);
+                    int qa = v & 1;
+                    int newQa = !j && kBar ? qa : !j && !kBar ? 0 : j && kBar ? 1 : 1 - qa;
+                    int want = ((v << 1) & 14) | newQa;
+                    Assert.That(Reg195(s), Is.EqualTo(Bits195(want)), "shift from " + v + ", J " + j + ", K-bar " + kBar);
+                }
+            }
+            s.Set("/CLEAR", false);
+            Settle(s);
+            Assert.That(Reg195(s), Is.EqualTo("LLLLH"), "clear with data in the register");
+        }
+
+        [Test]
         public void The74118_GivesTheDatasheetsTruthTable()
         {
             // 7-99 (scan PDF page 425), TI 1984: S Reset -> Q (each latch): 0 X -> 1, 1 0 -> 0, 1 1 -> Store;
@@ -1385,6 +1510,82 @@ namespace RetroSchematic.Tests
             Settle(s);
             s.Set(f + clock, false);
             Settle(s);
+        }
+
+        private static void Set193Data(ChipStepper s, int v)
+        {
+            s.Set("A", (v & 1) != 0);
+            s.Set("B", (v & 2) != 0);
+            s.Set("C", (v & 4) != 0);
+            s.Set("D", (v & 8) != 0);
+        }
+
+        // 74193 QD QC QB QA as a number; -1 when any is not H or L
+        private static int Count193(ChipStepper s)
+        {
+            string[] q = { "QA", "QB", "QC", "QD" };
+            int n = 0;
+            for (int i = 0; i < 4; i++)
+            {
+                string v = s.Output(q[i]);
+                if (v != "H" && v != "L")
+                    return -1;
+                if (v == "H")
+                    n |= 1 << i;
+            }
+            return n;
+        }
+
+        // 74164 outputs as a number, QA the low bit (the bit shifted in last); -1 when any is not H or L
+        private static int Shift164(ChipStepper s)
+        {
+            string q = "ABCDEFGH";
+            int n = 0;
+            for (int i = 0; i < 8; i++)
+            {
+                string v = s.Output("Q" + q.Substring(i, 1));
+                if (v != "H" && v != "L")
+                    return -1;
+                if (v == "H")
+                    n |= 1 << (7 - i);
+            }
+            // QA is bit 7 here; turn it round so QA is the newest bit, bit 0
+            int r = 0;
+            for (int i = 0; i < 8; i++)
+            {
+                if ((n & (1 << i)) != 0)
+                    r |= 1 << (7 - i);
+            }
+            return r;
+        }
+
+        // loads v into the 74195 (A = bit 0 .. D = bit 3) with a rising clock
+        private static void Load195(ChipStepper s, int v)
+        {
+            s.Set("/SHIFT/LOAD", false);
+            s.Set("A", (v & 1) != 0);
+            s.Set("B", (v & 2) != 0);
+            s.Set("C", (v & 4) != 0);
+            s.Set("D", (v & 8) != 0);
+            s.Set("CLOCK", false);
+            Settle(s);
+            s.Set("CLOCK", true);
+            Settle(s);
+        }
+
+        // 74195 QA QB QC QD QD-bar as letters
+        private static string Reg195(ChipStepper s)
+        {
+            return s.Output("QA") + s.Output("QB") + s.Output("QC") + s.Output("QD") + s.Output("/QD");
+        }
+
+        // the letters Reg195 gives for a register value (QA = bit 0)
+        private static string Bits195(int v)
+        {
+            string r = "";
+            for (int i = 0; i < 4; i++)
+                r += (v & (1 << i)) != 0 ? "H" : "L";
+            return r + ((v & 8) != 0 ? "L" : "H");
         }
 
         private static void Step161(ChipStepper s, bool clear, bool load, bool p, bool t, int data, bool ck)

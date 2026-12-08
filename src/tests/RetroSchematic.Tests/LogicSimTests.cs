@@ -121,6 +121,64 @@ namespace RetroSchematic.Tests
         }
 
         /// <summary>
+        /// The whole-card simulator runs the 74193 through TI's own illustrated sequence (book page 7-310):
+        /// clear, load 13, count up to 14, 15, 0, 1, 2 with carry low during the pulse at 15, then down to
+        /// 1, 0, 15, 14, 13 with borrow low during the pulse at 0.
+        /// </summary>
+        [Test]
+        public void The74193_RunsTheDatasheetsIllustratedSequence()
+        {
+            LogicSim sim = Sim(new[] { "U1 74193" }, new[]
+            {
+                "A:U1.15 P.1", "B:U1.1 P.2", "C:U1.10 P.3", "D:U1.9 P.4", "LD:U1.11 P.5", "CLR:U1.14 P.6",
+                "UP:U1.5 P.7", "DN:U1.4 P.8", "QA:U1.3", "QB:U1.2", "QC:U1.6", "QD:U1.7", "CY:U1.12", "BW:U1.13",
+                "VCC:U1.16", "GND:U1.8",
+            });
+            System.Collections.Generic.List<string> steps = new()
+            {
+                "set P.7 1", "set P.8 1", "set P.5 1", "set P.1 0", "set P.2 0", "set P.3 0", "set P.4 0",
+                "set P.6 1", "stable", "set P.6 0", "stable",
+                // load 13 (D C B A = 1 1 0 1) with a low pulse on LOAD
+                "set P.1 1", "set P.3 1", "set P.4 1", "set P.5 0", "stable", "set P.5 1", "stable",
+            };
+            AddCount(steps, 13);
+            int[] up = { 14, 15, 0, 1, 2 };
+            for (int i = 0; i < up.Length; i++)
+            {
+                int now = (up[i] + 15) % 16;
+                steps.Add("set P.7 0");
+                steps.Add("stable");
+                steps.Add("expect CY " + (now == 15 ? "0" : "1"));
+                steps.Add("set P.7 1");
+                steps.Add("stable");
+                AddCount(steps, up[i]);
+                steps.Add("expect CY 1");
+            }
+            int[] down = { 1, 0, 15, 14, 13 };
+            for (int i = 0; i < down.Length; i++)
+            {
+                int now = (down[i] + 1) % 16;
+                steps.Add("set P.8 0");
+                steps.Add("stable");
+                steps.Add("expect BW " + (now == 0 ? "0" : "1"));
+                steps.Add("set P.8 1");
+                steps.Add("stable");
+                AddCount(steps, down[i]);
+                steps.Add("expect BW 1");
+            }
+            SimScriptResult r = SimScript.Run(sim, string.Join("\n", steps));
+            Assert.That(r.Failures, Is.Empty, string.Join("\n", r.Failures) + "\n" + r.Steps);
+        }
+
+        private static void AddCount(System.Collections.Generic.List<string> steps, int n)
+        {
+            steps.Add("expect QA " + (n & 1));
+            steps.Add("expect QB " + ((n >> 1) & 1));
+            steps.Add("expect QC " + ((n >> 2) & 1));
+            steps.Add("expect QD " + ((n >> 3) & 1));
+        }
+
+        /// <summary>
         /// A line receiver's analog input level is X until a script holds it on or off; then its output follows,
         /// and x gives the level back to unknown. Datasheet: 75154, Y = NOT A (chip file 75154.json).
         /// </summary>

@@ -5359,7 +5359,7 @@ The standard defines these marks for its rectangle-shaped symbols. Putting them 
 
 - **What it looks like:** A rectangle for the whole function (or one section of it). Pin numbers are written on the lines where they meet the box; signal names are written beside them.
 
-- **Datasheet:** [TI The TTL Data Book for Design Engineers, 2nd ed. 1976, SN54192/SN54193/SN74192/SN74193 (bulletin DL-S 7611828, Dec 1972, rev. Oct 1976)](https://bitsavers.mirrorservice.org/components/ti/_dataBooks/1976_TI_The_TTL_Data_Book_2ed/07.pdf) p. 7-306, 7-311, 7-314 (PDF pages 305, 310, 313) (figures for SN74193)
+- **Datasheet:** [TI The TTL Data Book for Design Engineers, 2nd ed. 1976, SN54192/SN54193/SN74192/SN74193 (bulletin DL-S 7611828, Dec 1972, rev. Oct 1976)](https://bitsavers.mirrorservice.org/components/ti/_dataBooks/1976_TI_The_TTL_Data_Book_2ed/07.pdf) p. 7-306, 7-307, 7-311, 7-314 (PDF pages 305, 306, 310, 313) (figures for SN74193)
 - **Formulas:**
   - `QA..QD = Q[0..3]` - The four counter bits (QA least significant).
   - `/CARRY = NOT (Q = 15 AND UP = L)` - Datasheet: the carry output produces a pulse equal in width to the count-up input when an overflow condition exists. Feeds the next counter's UP input.
@@ -5370,10 +5370,10 @@ The standard defines these marks for its rectangle-shaped symbols. Putting them 
   - UP rising while DOWN high: Q = Q + 1 (mod 16)
   - DOWN rising while UP high: Q = Q - 1 (mod 16)
 - **Behaviour** (as the simulator reads it):
-  - stored `FA` (counter): `FA = FA XOR ((DOWN AND 1) OR (UP AND 1))` on rising edge (L->H) of UP AND DOWN; at once `0` while `CLEAR`; at once `A` while `NOT /LOAD`
-  - stored `FB` (counter): `FB = FB XOR ((DOWN AND FA) OR (UP AND NOT FA))` on rising edge (L->H) of UP AND DOWN; at once `0` while `CLEAR`; at once `B` while `NOT /LOAD`
-  - stored `FC` (counter): `FC = FC XOR ((DOWN AND FA AND FB) OR (UP AND NOT FA AND NOT FB))` on rising edge (L->H) of UP AND DOWN; at once `0` while `CLEAR`; at once `C` while `NOT /LOAD`
-  - stored `FD` (counter): `FD = FD XOR ((DOWN AND FA AND FB AND FC) OR (UP AND NOT FA AND NOT FB AND NOT FC))` on rising edge (L->H) of UP AND DOWN; at once `0` while `CLEAR`; at once `D` while `NOT /LOAD`
+  - stored `FA` (counter): `FA = NOT FA` on falling edge (H->L) of (NOT UP) OR (NOT DOWN); at once `0` while `CLEAR`; at once `A` while `NOT /LOAD`
+  - stored `FB` (counter): `FB = NOT FB` on falling edge (H->L) of (NOT UP AND FA) OR (NOT DOWN AND NOT FA); at once `0` while `CLEAR`; at once `B` while `NOT /LOAD`
+  - stored `FC` (counter): `FC = NOT FC` on falling edge (H->L) of (NOT UP AND FA AND FB) OR (NOT DOWN AND NOT FA AND NOT FB); at once `0` while `CLEAR`; at once `C` while `NOT /LOAD`
+  - stored `FD` (counter): `FD = NOT FD` on falling edge (H->L) of (NOT UP AND FA AND FB AND FC) OR (NOT DOWN AND NOT FA AND NOT FB AND NOT FC); at once `0` while `CLEAR`; at once `D` while `NOT /LOAD`
   - `QA = FA` (totem-pole)
   - `QB = FB` (totem-pole)
   - `QC = FC` (totem-pole)
