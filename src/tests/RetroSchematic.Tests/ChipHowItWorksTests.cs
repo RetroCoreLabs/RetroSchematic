@@ -496,6 +496,40 @@ namespace RetroSchematic.Tests
         }
 
         [Test]
+        public void The74173_GivesTheDatasheetsFunctionTable()
+        {
+            // 7-249 (PDF page 248), TI 1976: CLEAR CLOCK G1 G2 D -> Q: H X X X X -> L; L L X X X -> Q0;
+            // L up H X X -> Q0; L up X H X -> Q0; L up L L L -> L; L up L L H -> H. Either M or N high puts the
+            // outputs in the high-impedance state; the flip-flops still work
+            for (int q0 = 0; q0 < 2; q0++)
+            {
+                ChipStepper s = new(Chip("74173"));
+                Step173(s, clear: false, g1: false, g2: false, d: q0 == 1, ck: false);
+                Step173(s, false, false, false, q0 == 1, true);
+                Assert.That(s.Output("1Q"), Is.EqualTo(q0 == 1 ? "H" : "L"), "L up L L D loads D");
+                for (int d = 0; d < 2; d++)
+                {
+                    Step173(s, false, true, false, d == 1, false);
+                    Step173(s, false, true, false, d == 1, true);
+                    Assert.That(s.Output("1Q"), Is.EqualTo(q0 == 1 ? "H" : "L"), "G1 high holds");
+                    Step173(s, false, false, true, d == 1, false);
+                    Step173(s, false, false, true, d == 1, true);
+                    Assert.That(s.Output("1Q"), Is.EqualTo(q0 == 1 ? "H" : "L"), "G2 high holds");
+                    Step173(s, false, false, false, d == 1, true);
+                    Assert.That(s.Output("1Q"), Is.EqualTo(q0 == 1 ? "H" : "L"), "no clock edge holds");
+                }
+                s.Set("/M", true);
+                Assert.That(s.Output("1Q"), Is.EqualTo("Z"), "M high: high impedance");
+                s.Set("/M", false);
+                s.Set("/N", true);
+                Assert.That(s.Output("1Q"), Is.EqualTo("Z"), "N high: high impedance");
+                s.Set("/N", false);
+                Step173(s, true, false, false, true, false);
+                Assert.That(s.Output("1Q"), Is.EqualTo("L"), "CLEAR high");
+            }
+        }
+
+        [Test]
         public void The74118_GivesTheDatasheetsTruthTable()
         {
             // 7-99 (scan PDF page 425), TI 1984: S Reset -> Q (each latch): 0 X -> 1, 1 0 -> 0, 1 1 -> Store;
@@ -725,6 +759,19 @@ namespace RetroSchematic.Tests
             s.Set("B", (data & 2) != 0);
             s.Set("C", (data & 4) != 0);
             s.Set("D", (data & 8) != 0);
+            s.Set("CLOCK", ck);
+            Settle(s);
+        }
+
+        // outputs enabled (M and N low); data enables, data and clock for flip-flop 1
+        private static void Step173(ChipStepper s, bool clear, bool g1, bool g2, bool d, bool ck)
+        {
+            s.Set("/M", false);
+            s.Set("/N", false);
+            s.Set("CLEAR", clear);
+            s.Set("/G1", g1);
+            s.Set("/G2", g2);
+            s.Set("1D", d);
             s.Set("CLOCK", ck);
             Settle(s);
         }
