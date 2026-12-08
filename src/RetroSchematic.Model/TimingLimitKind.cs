@@ -30,5 +30,11 @@ namespace RetroSchematic.Model
         /// The pin must stay low for at least the minimum.
         /// </summary>
         PulseWidthLow,
+
+        /// <summary>
+        /// Two rising edges, or two falling edges, of the pin must be at least the minimum apart:
+        /// the period of the highest clock frequency the datasheet guarantees.
+        /// </summary>
+        ClockPeriod,
     }
 }

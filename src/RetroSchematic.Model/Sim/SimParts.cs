@@ -166,8 +166,11 @@ namespace RetroSchematic.Model
         public bool Started;
         // the chip file's setup, hold and pulse-width limits, resolved to pins (LogicSim.Limits.cs)
         public TimingLimitCheck[] Limits = System.Array.Empty<TimingLimitCheck>();
-        // per limit: the time of the last reference edge (hold), -1 when none yet
+        // per limit: the time of the last reference edge (hold), or of the last rising edge (clock
+        // period), -1 when none yet
         public long[] LimitEdgePs = System.Array.Empty<long>();
+        // per limit: the time of the last falling edge (clock period), -1 when none yet
+        public long[] LimitFallPs = System.Array.Empty<long>();
         // per pin: since when it holds its level after a change from the other known level, -1 when not known
         public long[] SincePs = System.Array.Empty<long>();
         // per pin: the package pin number

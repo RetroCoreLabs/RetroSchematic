@@ -38,8 +38,12 @@ namespace RetroSchematic.Model
             List<TimingLimitCheck> checks = ChipTimingLimits.Read(file, info.Revision, info.Pins, notChecked);
             c.Limits = checks.ToArray();
             c.LimitEdgePs = new long[checks.Count];
+            c.LimitFallPs = new long[checks.Count];
             for (int i = 0; i < checks.Count; i++)
+            {
                 c.LimitEdgePs[i] = -1;
+                c.LimitFallPs[i] = -1;
+            }
             c.PinNumbers = new int[info.Pins.Count];
             for (int i = 0; i < info.Pins.Count; i++)
                 c.PinNumbers[i] = info.Pins[i].Number;
@@ -74,6 +78,36 @@ namespace RetroSchematic.Model
                 byte now = c.Slots[l.Pin];
                 if (was == level && now == 1 - level && c.SincePs[l.Pin] >= 0)
                     Limit(c, l, l.Pin, NowPs - c.SincePs[l.Pin]);
+            }
+            // clock period: from the last edge of the same direction (only changes between known
+            // levels; a change to or from X forgets the last edge)
+            for (int i = 0; i < c.Limits.Length; i++)
+            {
+                TimingLimitCheck l = c.Limits[i];
+                if (l.Kind != TimingLimitKind.ClockPeriod)
+                    continue;
+                byte was = c.PrevPins[l.Pin];
+                byte now = c.Slots[l.Pin];
+                if (was == now)
+                    continue;
+                if (!KnownChange(was, now))
+                {
+                    c.LimitEdgePs[i] = -1;
+                    c.LimitFallPs[i] = -1;
+                    continue;
+                }
+                if (now == 1)
+                {
+                    if (c.LimitEdgePs[i] >= 0)
+                        Limit(c, l, l.Pin, NowPs - c.LimitEdgePs[i]);
+                    c.LimitEdgePs[i] = NowPs;
+                }
+                else
+                {
+                    if (c.LimitFallPs[i] >= 0)
+                        Limit(c, l, l.Pin, NowPs - c.LimitFallPs[i]);
+                    c.LimitFallPs[i] = NowPs;
+                }
             }
             // hold: a data change after an edge, measured from the edge before this moment
             for (int i = 0; i < c.Limits.Length; i++)

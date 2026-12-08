@@ -136,11 +136,18 @@ namespace RetroSchematic.Tests
         [Test]
         public void LimitsThatAreNotChecked_AreNamed()
         {
+            // the 7474's clock frequency is checked now; the 74161's "pulse width" of pin word
+            // "CLOCK" gives no level, so it is named
             LogicSim s = Ready("7474");
-            bool frequency = false;
             for (int i = 0; i < s.TimingLimitsNotChecked.Count; i++)
-                frequency |= s.TimingLimitsNotChecked[i].StartsWith("7474: max clock frequency", StringComparison.Ordinal);
-            Assert.That(frequency, Is.True, string.Join("\n", s.TimingLimitsNotChecked));
+                Assert.That(s.TimingLimitsNotChecked[i], Does.Not.StartWith("7474: max clock frequency"));
+            System.Collections.Generic.List<string> notChecked = new();
+            ChipInfo counter = new ChipCatalog(CatalogFolder).Get("74161")!;
+            ChipTimingLimits.Read(Path.Combine(CatalogFolder, "chips", "74161.json"), null, counter.Pins, notChecked);
+            bool named = false;
+            for (int i = 0; i < notChecked.Count; i++)
+                named |= notChecked[i].StartsWith("pulse width CLOCK: ", StringComparison.Ordinal);
+            Assert.That(named, Is.True, string.Join("\n", notChecked));
         }
 
         [Test]
@@ -172,6 +179,37 @@ namespace RetroSchematic.Tests
             Assert.That(faults[0].GetProperty("limitNs").GetDouble(), Is.EqualTo(20));
             Assert.That(faults[0].GetProperty("measuredPs").GetInt64(), Is.EqualTo(10 * Ns));
             Assert.That(faults[0].GetProperty("timePs").GetInt64(), Is.EqualTo(110 * Ns));
+        }
+
+        [Test]
+        public void A7474_ClockRisingAgainAfter66ns_IsAClockPeriodFault_After80nsItIsNot()
+        {
+            // 7474.json: max clock frequency, min 15 MHz -> rising edges at least 66.67 ns apart.
+            // High 31 ns and low 35 ns: the low pulse (37 ns) is short as well
+            LogicSim s = Ready("7474");
+            Change(s, "P.3", 1, 31);
+            Change(s, "P.3", 0, 35);
+            Change(s, "P.3", 1, 100);
+            SimTimingFault? period = null;
+            for (int i = 0; i < s.TimingFaults.Count; i++)
+            {
+                if (s.TimingFaults[i].What.StartsWith("clock period", StringComparison.Ordinal))
+                    period = s.TimingFaults[i];
+            }
+            Assert.That(period, Is.Not.Null, Faults(s));
+            Assert.That(period!.What, Is.EqualTo("clock period (from the max clock frequency)"));
+            Assert.That(period.Pin, Is.EqualTo("U1.3 (1CK)"));
+            Assert.That(period.LimitNs, Is.EqualTo(1000.0 / 15).Within(0.001));
+            Assert.That(period.MeasuredPs, Is.EqualTo(66 * Ns));
+            Assert.That(s.TimingFaults.Count, Is.EqualTo(2), Faults(s));
+
+            // 40 ns high, 40 ns low: 80 ns apart, nothing broken
+            LogicSim t = Ready("7474");
+            Change(t, "P.3", 1, 40);
+            Change(t, "P.3", 0, 40);
+            Change(t, "P.3", 1, 40);
+            Change(t, "P.3", 0, 100);
+            Assert.That(t.TimingFaults, Is.Empty, Faults(t));
         }
 
         [Test]

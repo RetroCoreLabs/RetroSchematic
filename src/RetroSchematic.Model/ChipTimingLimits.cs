@@ -57,6 +57,9 @@ namespace RetroSchematic.Model
                 string pin = Text(e, "pin");
                 string reference = Text(e, "ref");
                 double? min = e.TryGetProperty("minNs", out JsonElement m) && m.ValueKind == JsonValueKind.Number ? m.GetDouble() : null;
+                // a clock frequency: the guaranteed lowest fmax (minMHz) gives the shortest period
+                if (IsClockFrequency(what))
+                    min = e.TryGetProperty("minMHz", out JsonElement f) && f.ValueKind == JsonValueKind.Number && f.GetDouble() > 0 ? 1000.0 / f.GetDouble() : null;
                 string problem = Resolve(what, pin, reference, min, pins, result);
                 if (problem.Length > 0)
                     notChecked.Add(what + " " + pin + (reference.Length > 0 ? " to " + reference : "") + ": " + problem);
@@ -105,6 +108,11 @@ namespace RetroSchematic.Model
                 case "pulse width low":
                     kind = TimingLimitKind.PulseWidthLow;
                     break;
+                case "max clock frequency":
+                case "maxClockFrequency":
+                case "clock frequency":
+                    kind = TimingLimitKind.ClockPeriod;
+                    break;
                 case "pulse width":
                 case "pulseWidth":
                     {
@@ -121,7 +129,7 @@ namespace RetroSchematic.Model
                         return "a pulse width whose pin word does not end in high or low (the level is not given)";
                     }
                 default:
-                    return "not a kind the simulator checks (setup, hold, pulse width high, pulse width low)";
+                    return "not a kind the simulator checks (setup, hold, pulse width high, pulse width low, clock frequency)";
             }
             if (minNs == null)
                 return "the datasheet gives no minimum";
@@ -195,12 +203,24 @@ namespace RetroSchematic.Model
                     MinNs = minNs.Value,
                     What = refAt >= 0
                         ? what + (dataLevel == 1 ? " (high-level data)" : dataLevel == 0 ? " (low-level data)" : "") + " to " + pins[refAt].Key + (rising ? " rising" : " falling")
-                        : what,
+                        : kind == TimingLimitKind.ClockPeriod ? "clock period (from the " + what + ")" : what,
                 };
                 into.Add(c);
             }
             return "";
         }
+
+        /// <summary>
+        /// True for the names a chip file uses for the highest clock frequency (fmax).
+        /// </summary>
+        /// <param name="what">
+        /// The entry's <c>what</c>.
+        /// </param>
+        /// <returns>
+        /// True when the entry is a clock frequency, whose <c>minMHz</c> gives the limit.
+        /// </returns>
+        public static bool IsClockFrequency(string what)
+            => what == "max clock frequency" || what == "maxClockFrequency" || what == "clock frequency";
 
         private static string Text(JsonElement e, string name)
             => e.TryGetProperty(name, out JsonElement v) && v.ValueKind == JsonValueKind.String ? v.GetString() ?? "" : "";
