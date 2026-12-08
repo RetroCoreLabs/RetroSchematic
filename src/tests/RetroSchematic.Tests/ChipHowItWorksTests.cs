@@ -1004,6 +1004,38 @@ namespace RetroSchematic.Tests
         }
 
         [Test]
+        public void The8214_GivesTheDatasheetsTruthTable()
+        {
+            // National 1976 TTL book 3-30 (PDF page 375), '14: G H -> Hi-Z; G L -> Y = C(BA), the data input picked
+            // by select B A (L L = C0 ... H H = C3). True output; each half has its own G (3-28), the selects are shared
+            ChipStepper s = new(Chip("8214"));
+            for (int g = 0; g < 4; g++)
+            {
+                s.Set("/G1", (g & 1) != 0);
+                s.Set("/G2", (g & 2) != 0);
+                for (int sel = 0; sel < 4; sel++)
+                {
+                    s.Set("A", (sel & 1) != 0);
+                    s.Set("B", (sel & 2) != 0);
+                    for (int v = 0; v < 2; v++)
+                    {
+                        // the picked input gets v, the other three the opposite, in both halves
+                        for (int c = 0; c < 4; c++)
+                        {
+                            bool level = c == sel ? v == 1 : v == 0;
+                            s.Set("1C" + c, level);
+                            s.Set("2C" + c, level);
+                        }
+                        string data = v == 1 ? "H" : "L";
+                        string row = "G1 " + (g & 1) + ", G2 " + ((g >> 1) & 1) + ", select " + sel + ", data " + v;
+                        Assert.That(s.Output("Y1"), Is.EqualTo((g & 1) != 0 ? "Z" : data), "Y1, " + row);
+                        Assert.That(s.Output("Y2"), Is.EqualTo((g & 2) != 0 ? "Z" : data), "Y2, " + row);
+                    }
+                }
+            }
+        }
+
+        [Test]
         public void The74LS244_GivesTheDatasheetsFunctionTable()
         {
             // TI SDLS144 (sn74s240.pdf, revised 2016), Table 3, SNx4LS244: G L, A L -> Y L; G L, A H -> Y H;
