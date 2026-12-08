@@ -1645,6 +1645,50 @@ namespace RetroSchematic.Tests
         }
 
         [Test]
+        public void The74298_GivesTheDatasheetsFunctionTable()
+        {
+            // 7-432 (PDF page 431): WORD SELECT L, CLOCK falling -> a1 b1 c1 d1; H, falling -> a2 b2 c2 d2;
+            // CLOCK H -> QA0..QD0 (inputs and word select may change)
+            ChipStepper s = new(Chip("74298"));
+            string[] q = { "QA", "QB", "QC", "QD" };
+            string[] w1 = { "A1", "B1", "C1", "D1" };
+            string[] w2 = { "A2", "B2", "C2", "D2" };
+            int[] words1 = { 0x5, 0xC, 0x0, 0xF };
+            int[] words2 = { 0xA, 0x3, 0xF, 0x0 };
+            s.Set("CLOCK", true);
+            Settle(s);
+            for (int n = 0; n < words1.Length; n++)
+            {
+                for (int sel = 0; sel < 2; sel++)
+                {
+                    for (int i = 0; i < 4; i++)
+                    {
+                        s.Set(w1[i], ((words1[n] >> i) & 1) != 0);
+                        s.Set(w2[i], ((words2[n] >> i) & 1) != 0);
+                    }
+                    s.Set("WORD SELECT", sel == 1);
+                    s.Set("CLOCK", false);
+                    Settle(s);
+                    int want = sel == 1 ? words2[n] : words1[n];
+                    for (int i = 0; i < 4; i++)
+                        Assert.That(s.Output(q[i]), Is.EqualTo(((want >> i) & 1) != 0 ? "H" : "L"), "falling clock, word " + (sel + 1) + ", " + q[i]);
+                    s.Set("CLOCK", true);
+                    Settle(s);
+                    // clock high: the other word and the select may change, Q holds
+                    s.Set("WORD SELECT", sel == 0);
+                    for (int i = 0; i < 4; i++)
+                    {
+                        s.Set(w1[i], ((words1[n] >> i) & 1) == 0);
+                        s.Set(w2[i], ((words2[n] >> i) & 1) == 0);
+                    }
+                    Settle(s);
+                    for (int i = 0; i < 4; i++)
+                        Assert.That(s.Output(q[i]), Is.EqualTo(((want >> i) & 1) != 0 ? "H" : "L"), "clock high holds, " + q[i]);
+                }
+            }
+        }
+
+        [Test]
         public void The74118_GivesTheDatasheetsTruthTable()
         {
             // 7-99 (scan PDF page 425), TI 1984: S Reset -> Q (each latch): 0 X -> 1, 1 0 -> 0, 1 1 -> Store;
