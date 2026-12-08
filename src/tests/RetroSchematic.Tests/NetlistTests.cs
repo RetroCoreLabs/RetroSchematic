@@ -185,5 +185,16 @@ namespace RetroSchematic.Tests
             for (int i = 0; i < netlist.Parts.Count; i++)
                 Assert.That(svg, Does.Contain("id=\"part-" + netlist.Parts[i].Ref + "\""));
         }
+
+        [Test]
+        public void TheJsonCode_IsTheCompilersList_AndATypeNotOnItFailsLoudly()
+        {
+            // a part of a sheet reads and writes through the compiler-made code, the same text both ways
+            Netlist n = NetlistReader.Parse(Minimal);
+            Assert.That(NetlistReader.ToJson(NetlistReader.Clone(n.Parts)), Is.EqualTo(NetlistReader.ToJson(n.Parts)));
+            Assert.That(NetlistReader.ToJson(n.Parts[0]), Does.Contain("\"ref\": \"1A\""));
+            // a type that is not reached from a sheet is not on the list: it throws, never a guess
+            Assert.Throws<NotSupportedException>(() => NetlistReader.ToJson(new Version(1, 2)));
+        }
     }
 }

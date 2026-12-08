@@ -12,6 +12,7 @@ using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
 using System.Text.Json.Serialization;
+using System.Text.Json.Serialization.Metadata;
 using RetroSchematic.Model;
 
 namespace RetroSchematic.Recognition
@@ -25,7 +26,7 @@ namespace RetroSchematic.Recognition
     /// a hash of the chip names the catalogue knew. A kept analysis is used only when every one of
     /// these is the same now; otherwise it is refused with the reason, never reused.
     /// </summary>
-    public static class StoredAnalysis
+    public static partial class StoredAnalysis
     {
         /// <summary>
         /// The version of the analyser's steps. Raise it whenever <see cref="PageAnalyser"/> or the
@@ -55,6 +56,8 @@ namespace RetroSchematic.Recognition
             WriteIndented = true,
             DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull,
             UnmappedMemberHandling = JsonUnmappedMemberHandling.Disallow,
+            // the JSON code made by the compiler (KeptJsonContext below), not reflection
+            TypeInfoResolver = KeptJsonContext.Default,
         };
 
         // the model hashes of each models folder, worked out once (the files are a few MB)
@@ -224,7 +227,7 @@ namespace RetroSchematic.Recognition
                     Finds = analysis.Finds,
                 },
             };
-            files.PutAnalysis(name, JsonSerializer.SerializeToUtf8Bytes(f, s_options));
+            files.PutAnalysis(name, JsonSerializer.SerializeToUtf8Bytes(f, (JsonTypeInfo<KeptFile>)s_options.GetTypeInfo(typeof(KeptFile))));
             return name;
         }
 
@@ -349,7 +352,7 @@ namespace RetroSchematic.Recognition
                 return null;
             try
             {
-                KeptFile? f = JsonSerializer.Deserialize<KeptFile>(bytes, s_options);
+                KeptFile? f = JsonSerializer.Deserialize(bytes, (JsonTypeInfo<KeptFile>)s_options.GetTypeInfo(typeof(KeptFile)));
                 return f != null && f.Format == FormatName && f.Version == FormatVersion ? f : null;
             }
             catch (JsonException)
@@ -360,6 +363,12 @@ namespace RetroSchematic.Recognition
         }
 
         // the file as written (docs/FORMAT.md, "Kept page analyses")
+        // The kept file's JSON code, written by the compiler so a trimmed download still reads it.
+        [JsonSerializable(typeof(KeptFile))]
+        private sealed partial class KeptJsonContext : JsonSerializerContext
+        {
+        }
+
         private sealed class KeptFile
         {
             public string Format { get; set; } = "";

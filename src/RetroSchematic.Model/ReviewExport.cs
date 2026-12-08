@@ -219,7 +219,7 @@ namespace RetroSchematic.Model
                 }
             }
             StringBuilder sb = new();
-            sb.Append("{\n  \"card\": ").Append(JsonSerializer.Serialize(card.Key)).Append(",\n  \"source\": ").Append(source.ToString(CultureInfo.InvariantCulture));
+            sb.Append("{\n  \"card\": ").Append(JsonSerializer.Serialize(card.Key, ReviewJsonContext.Default.String)).Append(",\n  \"source\": ").Append(source.ToString(CultureInfo.InvariantCulture));
             sb.Append(",\n  \"heldOut\": ").Append(held ? "true" : "false");
             sb.Append(",\n  \"labelled\": [").Append(chips ? "\"chip\"" : "").Append(chips && gates ? ", " : "").Append(gates ? "\"gate\"" : "").Append(']');
             sb.Append(",\n  \"objects\": [\n    ").Append(objects).Append("\n  ]");

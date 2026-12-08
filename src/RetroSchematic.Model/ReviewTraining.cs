@@ -188,7 +188,7 @@ namespace RetroSchematic.Model
                 ["readme"] = Readme,
             };
             string cfgFile = Path.Combine(dir, "round.json");
-            File.WriteAllText(cfgFile, JsonSerializer.Serialize(cfg, new JsonSerializerOptions { WriteIndented = true }));
+            File.WriteAllText(cfgFile, JsonSerializer.Serialize(cfg, ReviewJsonContext.Default.DictionaryStringObject));
             ProcessStartInfo psi = new(Python)
             {
                 UseShellExecute = false,

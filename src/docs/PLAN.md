@@ -31,8 +31,11 @@ Outstanding work only. Finished items are deleted.
 
 ## Release downloads: open items
 
-- Trimming would make the downloads smaller still, but the JSON reading uses reflection and the
-  trimmer stops the build (IL2026 on NetlistReader.cs); it needs source-generated JSON first.
+- Trimming: the JSON code is now made by the compiler, and the command-line tool is published
+  trimmed (106 MB -> 46 MB on win-x64, same output, measured 2026-12-08). The window program is not
+  trimmed: RetroFrame.Avalonia and Avalonia's DataGrid give trimmer warnings of their own (IL2104),
+  and no test runs a trimmed window. The trimmed tool on Linux and macOS is proved only by the next
+  tag's release run.
 - The new layout (the window program, which is also the MCP server on 127.0.0.1:5720 while it
   runs, in one folder with `cli/` beside it; RetroSchematic.app on macOS) has not run on GitHub
   yet (the last release run was v0.1.0, 2026-11-24): the .icns step, codesign of the .app and the viewer starting on macOS are

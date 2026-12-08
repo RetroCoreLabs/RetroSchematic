@@ -9,6 +9,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Text.Json;
 using System.Text.Json.Serialization;
+using System.Text.Json.Serialization.Metadata;
 
 namespace RetroSchematic.Model
 {
@@ -47,7 +48,14 @@ namespace RetroSchematic.Model
             // are, not as > escapes (the text is a file, never put into a web page)
             Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping,
             Converters = { new JsonStringEnumConverter(JsonNamingPolicy.KebabCaseLower, allowIntegerValues: false) },
+            // the JSON code made by the compiler (SheetJsonContext), not reflection: a trimmed
+            // build keeps working, and a type not listed there fails loudly
+            TypeInfoResolver = SheetJsonContext.Default,
         };
+
+        // The JSON code for one type, from the compiler-made list (SheetJsonContext) with the
+        // options above; a type missing from that list throws NotSupportedException here.
+        private static JsonTypeInfo<T> Info<T>() => (JsonTypeInfo<T>)s_options.GetTypeInfo(typeof(T));
 
         /// <summary>
         /// Read and check a file: .rsc (text), .rsx (zipped) or an old .json, told apart by
@@ -106,7 +114,7 @@ namespace RetroSchematic.Model
             Netlist? netlist;
             try
             {
-                netlist = JsonSerializer.Deserialize<Netlist>(json, s_options);
+                netlist = JsonSerializer.Deserialize(json, Info<Netlist>());
             }
             catch (JsonException e)
             {
@@ -209,7 +217,7 @@ namespace RetroSchematic.Model
             bool blocks = (netlist.Blocks != null && netlist.Blocks.Count > 0) || (netlist.Instances != null && netlist.Instances.Count > 0);
             bool pages = netlist.Pages != null && netlist.Pages.Count > 0;
             netlist.FormatVersion = pages ? PagesFormatVersion : blocks ? BlocksFormatVersion : SupportedFormatVersion;
-            return JsonSerializer.Serialize(netlist, s_options);
+            return JsonSerializer.Serialize(netlist, Info<Netlist>());
         }
 
         /// <summary>
@@ -224,7 +232,7 @@ namespace RetroSchematic.Model
         /// <returns>
         /// The copy.
         /// </returns>
-        public static T Clone<T>(T value) => JsonSerializer.Deserialize<T>(JsonSerializer.Serialize(value, s_options), s_options)!;
+        public static T Clone<T>(T value) => JsonSerializer.Deserialize(JsonSerializer.Serialize(value, Info<T>()), Info<T>())!;
 
         /// <summary>
         /// Any part of a netlist as JSON, in the file's own style (field names and values as in
@@ -239,7 +247,7 @@ namespace RetroSchematic.Model
         /// <returns>
         /// The JSON text.
         /// </returns>
-        public static string ToJson<T>(T value) => JsonSerializer.Serialize(value, s_options);
+        public static string ToJson<T>(T value) => JsonSerializer.Serialize(value, Info<T>());
 
         /// <summary>
         /// Reads any part of a netlist from JSON in the file's own style. An unknown field is
@@ -261,7 +269,7 @@ namespace RetroSchematic.Model
         {
             try
             {
-                return JsonSerializer.Deserialize<T>(json, s_options) ?? throw new NetlistException("Empty JSON.");
+                return JsonSerializer.Deserialize(json, Info<T>()) ?? throw new NetlistException("Empty JSON.");
             }
             catch (JsonException e)
             {

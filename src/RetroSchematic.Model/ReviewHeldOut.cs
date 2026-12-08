@@ -119,12 +119,12 @@ namespace RetroSchematic.Model
             if (FileName == null)
                 return;
             StringBuilder sb = new();
-            sb.Append("{\n  \"rule\": ").Append(JsonSerializer.Serialize(Rule)).Append(",\n  \"pages\": [\n");
+            sb.Append("{\n  \"rule\": ").Append(JsonSerializer.Serialize(Rule, ReviewJsonContext.Default.String)).Append(",\n  \"pages\": [\n");
             int i = 0;
             // a SortedDictionary cannot be indexed; the loop keeps the key order
             foreach (KeyValuePair<string, bool> p in _pages)
             {
-                sb.Append(i++ > 0 ? ",\n" : "").Append("    { \"page\": ").Append(JsonSerializer.Serialize(p.Key)).Append(", \"heldOut\": ").Append(p.Value ? "true" : "false").Append(" }");
+                sb.Append(i++ > 0 ? ",\n" : "").Append("    { \"page\": ").Append(JsonSerializer.Serialize(p.Key, ReviewJsonContext.Default.String)).Append(", \"heldOut\": ").Append(p.Value ? "true" : "false").Append(" }");
             }
             sb.Append("\n  ]\n}\n");
             Directory.CreateDirectory(Path.GetDirectoryName(Path.GetFullPath(FileName))!);

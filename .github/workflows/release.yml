@@ -171,15 +171,20 @@ jobs:
           # The command-line tool stays one file in cli/: its name differs from the viewer's
           # only in case, so it cannot share the folder.
           # Not used: single-file compression (the zip shrank 142.5 -> 139.2 MB only, and every
-          # start pays the unpacking) and trimming (the JSON reading uses reflection, and the
-          # trimmer stops the build with IL2026 errors on NetlistReader.cs).
+          # start pays the unpacking).
+          # The command-line tool is trimmed: its JSON code is made by the compiler (no reflection),
+          # the trimmer gives no warning, and on win-x64, 8 December 2026, it shrank from 106 MB to
+          # 46 MB while check, stats, render, pages, the KiCad, Logisim and Verilog exports,
+          # pin-checks and the page analyser gave the same output as the untrimmed program.
+          # The viewer is not trimmed: RetroFrame.Avalonia and Avalonia's DataGrid give trimmer
+          # warnings (IL2104) of their own, and no test runs a trimmed window.
           # No XML documentation files and no .pdb files in a download: they are for building
           # against the libraries, not for running the programs.
           if [ "${{ runner.os }}" = "macOS" ]; then bin="$pkg/RetroSchematic.app/Contents/MacOS"; else bin="$pkg"; fi
           echo "BIN=$bin" >> "$GITHUB_ENV"
           common="-c Release -r ${{ matrix.rid }} --self-contained true -p:DebugType=none -p:PublishDocumentationFile=false -p:PublishReferencesDocumentationFiles=false -p:Version=$version -nodeReuse:false"
           dotnet publish RetroSchematic.Desktop/RetroSchematic.Desktop.csproj $common -o "$bin"
-          dotnet publish RetroSchematic.Cli/RetroSchematic.Cli.csproj $common -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -o "$pkg/cli"
+          dotnet publish RetroSchematic.Cli/RetroSchematic.Cli.csproj $common -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:PublishTrimmed=true -o "$pkg/cli"
 
       - name: Add the catalogues, models and sample sheets
         run: |

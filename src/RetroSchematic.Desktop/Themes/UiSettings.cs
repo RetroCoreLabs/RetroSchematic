@@ -200,7 +200,7 @@ namespace RetroSchematic.Desktop.Themes
             {
                 string file = GetSettingsPath();
                 Directory.CreateDirectory(Path.GetDirectoryName(file)!);
-                File.WriteAllText(file, JsonSerializer.Serialize(this, new JsonSerializerOptions { WriteIndented = true }));
+                File.WriteAllText(file, JsonSerializer.Serialize(this, UiSettingsJsonContext.Default.UiSettings));
                 return null;
             }
             catch (IOException e)
@@ -232,7 +232,7 @@ namespace RetroSchematic.Desktop.Themes
                 return new UiSettings();
             try
             {
-                UiSettings s = JsonSerializer.Deserialize<UiSettings>(File.ReadAllText(file)) ?? new UiSettings();
+                UiSettings s = JsonSerializer.Deserialize(File.ReadAllText(file), UiSettingsJsonContext.Default.UiSettings) ?? new UiSettings();
                 // a hand-edited file may say null for a list; the program needs them there
                 s.RecentSheets ??= new System.Collections.Generic.List<string>();
                 s.HiddenBlocks ??= new System.Collections.Generic.Dictionary<string, System.Collections.Generic.List<string>>();
