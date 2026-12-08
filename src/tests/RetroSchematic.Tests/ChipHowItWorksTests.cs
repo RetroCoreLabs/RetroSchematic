@@ -555,6 +555,36 @@ namespace RetroSchematic.Tests
         }
 
         [Test]
+        public void The8123_GivesTheDatasheetsTruthTable()
+        {
+            // National 1976 TTL Databook, printed 3-13 (PDF page 358), the 23/L23 table: ENABLE SELECT A B -> Y:
+            // L L L X -> L, L L H X -> H, L H X L -> L, L H X H -> H, H X X X -> Hi-Z; all four sections
+            ChipStepper s = new(Chip("8123"));
+            for (int sel = 0; sel < 2; sel++)
+            {
+                for (int a = 0; a < 2; a++)
+                {
+                    for (int b = 0; b < 2; b++)
+                    {
+                        s.Set("S", sel == 1);
+                        for (int n = 1; n <= 4; n++)
+                        {
+                            s.Set("A" + n, a == 1);
+                            s.Set("B" + n, b == 1);
+                        }
+                        s.Set("/G", false);
+                        string want = (sel == 1 ? b : a) == 1 ? "H" : "L";
+                        for (int n = 1; n <= 4; n++)
+                            Assert.That(s.Output("Y" + n), Is.EqualTo(want), "section " + n + ", select " + sel + ", A " + a + ", B " + b);
+                        s.Set("/G", true);
+                        for (int n = 1; n <= 4; n++)
+                            Assert.That(s.Output("Y" + n), Is.EqualTo("Z"), "section " + n + ", enable high");
+                    }
+                }
+            }
+        }
+
+        [Test]
         public void The74118_GivesTheDatasheetsTruthTable()
         {
             // 7-99 (scan PDF page 425), TI 1984: S Reset -> Q (each latch): 0 X -> 1, 1 0 -> 0, 1 1 -> Store;
