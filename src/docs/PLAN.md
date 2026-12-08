@@ -15,7 +15,13 @@ Outstanding work only. Finished items are deleted.
    drawing is built (PhotoCheck). The outline finder now finds the 1002 newer photo within 25 px of
    the corners set by hand (it gave up before). Left: a board photographed turned a quarter (card
    3207, handles and connectors sticking out) is not found; the finder would also have to know which
-   long side is the backplane edge. Such photos use corners set by hand.
+   long side is the backplane edge. Such photos use corners set by hand. Measured 2026-12-08 on the
+   600-wide copy the window uses: on 3207 the top and bottom come within 4 px of the hand corners
+   and the right within 15 px, but the left is 38 px out (the yellow handles fill 33 % of those
+   columns), and the width to height is 0.794 against 0.763 turned (4 % off, and only the unturned
+   ratio is tried). The share that marks a row or column as board can not part the two cards: the
+   1002 finger strip fills 36 % of its rows and must stay, the 3207 handles fill 33 % and must go.
+   A new rule is needed (not a new share).
 
 ## Full review: what is left (review done 2026-11-28)
 
