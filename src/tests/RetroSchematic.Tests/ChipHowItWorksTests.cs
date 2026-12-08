@@ -1118,6 +1118,35 @@ namespace RetroSchematic.Tests
         }
 
         [Test]
+        public void The25LS2521_IsTheDatasheetsEqualToComparator()
+        {
+            // AMD 1985 book 9-108 (PDF page 945): "The matching of the two 8-bit inputs plus a logic LOW on the EIN
+            // produces an active LOW on the output EOUT"; any bit pair that differs, or EIN high, gives EOUT high
+            ChipStepper s = new(Chip("25LS2521"));
+            int[] words = { 0x00, 0xFF, 0xA5, 0x3C };
+            for (int w = 0; w < words.Length; w++)
+            {
+                for (int ein = 0; ein < 2; ein++)
+                {
+                    s.Set("/EIN", ein == 1);
+                    for (int i = 0; i < 8; i++)
+                    {
+                        s.Set("A" + i, ((words[w] >> i) & 1) != 0);
+                        s.Set("B" + i, ((words[w] >> i) & 1) != 0);
+                    }
+                    Assert.That(s.Output("/EOUT"), Is.EqualTo(ein == 0 ? "L" : "H"), "equal " + words[w] + ", EIN " + ein);
+                    // one pair differing at a time
+                    for (int i = 0; i < 8; i++)
+                    {
+                        s.Set("B" + i, ((words[w] >> i) & 1) == 0);
+                        Assert.That(s.Output("/EOUT"), Is.EqualTo("H"), "bit " + i + " differs, word " + words[w] + ", EIN " + ein);
+                        s.Set("B" + i, ((words[w] >> i) & 1) != 0);
+                    }
+                }
+            }
+        }
+
+        [Test]
         public void The74LS244_GivesTheDatasheetsFunctionTable()
         {
             // TI SDLS144 (sn74s240.pdf, revised 2016), Table 3, SNx4LS244: G L, A L -> Y L; G L, A H -> Y H;
