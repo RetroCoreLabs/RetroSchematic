@@ -870,7 +870,8 @@ namespace RetroSchematic.Model
 
         /// <summary>
         /// Finds the board in a photo of it on a plain light background: the columns and rows
-        /// where more than half of the widest run is not background (light and grey). The
+        /// where more than half of the widest run is not background (light and grey), then
+        /// widened to every row and column where 15 % of the board across it is not. The
         /// result is trusted only when its width to height matches the board's within 3 %;
         /// otherwise null, and the caller uses the whole picture.
         /// </summary>
@@ -914,6 +915,15 @@ namespace RetroSchematic.Model
             }
             if (!Span(colCount, out int x0, out int x1) || !Span(rowCount, out int y0, out int y1))
                 return null;
+            // then a row or column is board when 15 % of the board across it is not background: the strip of
+            // contact fingers on the backplane edge (white gaps between the fingers) is part of the board's
+            // height, and half the busiest row cut it off (card 1002, newer photo: the top edge came out
+            // 110 px low, found 2026-12-08 against the corners set by hand)
+            for (int pass = 0; pass < 2; pass++)
+            {
+                if (!Above(colCount, 0.15 * (y1 - y0 + 1), out x0, out x1) || !Above(rowCount, 0.15 * (x1 - x0 + 1), out y0, out y1))
+                    return null;
+            }
             double ratio = (double)(x1 - x0) / (y1 - y0);
             double want = size.WidthMm / size.HeightMm;
             if (Math.Abs(ratio - want) / want > 0.03)
@@ -934,6 +944,23 @@ namespace RetroSchematic.Model
             for (int i = 0; i < count.Length; i++)
             {
                 if (count[i] * 2 > max)
+                {
+                    if (first < 0)
+                        first = i;
+                    last = i;
+                }
+            }
+            return last > first;
+        }
+
+        // the first and last places where the count is above the given level
+        private static bool Above(int[] count, double level, out int first, out int last)
+        {
+            first = -1;
+            last = -1;
+            for (int i = 0; i < count.Length; i++)
+            {
+                if (count[i] > level)
                 {
                     if (first < 0)
                         first = i;

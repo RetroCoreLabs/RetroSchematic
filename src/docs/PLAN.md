@@ -2,7 +2,7 @@
 
 Outstanding work only. Finished items are deleted.
 
-**Next:** the board photo check (item 4 below).
+**Next:** pin-checks as an MCP tool (item 5 below).
 
 ## Help the person catch misread and misdrawn pins (Ronny, 2026-12-07; in this order)
 
@@ -15,10 +15,11 @@ Outstanding work only. Finished items are deleted.
 3. **The label at a pin**: built (readers give `labels`, textreview.py keeps agreed ones, the role
    pass asks when one does not fit the pin's role). Left: a first run with labels on a real page
    (card 1002 page 1) to see how often the readers read them and whether the questions are right.
-4. **Board photo checks the chip at a position**: for a chip at 12A, look at that place on the
-   component-side photo and read the type printed on the package. First check the photo's board
-   outline against the board's real edges: the outline finder is exact on some photos and far
-   outside the board on others.
+4. **Board photo checks the chip at a position**: the comparison of the print on the photo with the
+   drawing is built (PhotoCheck). The outline finder now finds the 1002 newer photo within 25 px of
+   the corners set by hand (it gave up before). Left: a board photographed turned a quarter (card
+   3207, handles and connectors sticking out) is not found; the finder would also have to know which
+   long side is the backplane edge. Such photos use corners set by hand.
 5. **pin-checks as an MCP tool** that runs inside the window holding the card (today only the
    command line, with the card closed in the window).
 

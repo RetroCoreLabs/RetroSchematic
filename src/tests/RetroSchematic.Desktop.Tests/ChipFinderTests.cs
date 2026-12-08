@@ -35,6 +35,57 @@ namespace RetroSchematic.Tests
                 Assert.That(found[i].X, Is.LessThan(w * 93 / 100), "a box on the metal strip at the right edge");
         }
 
+        [AvaloniaTest]
+        public void TheOutlineFinder_MatchesTheCornersSetByHand_OrGivesUp()
+        {
+            // card 1002, newer photo: corners set by hand 57,52 / 2073,68 / 2062,1984 / 58,1968 (the hand
+            // outline is turned a little; the finder gives an upright box). Before 2026-12-08 the finder gave
+            // up here: half the busiest row cut off the strip of contact fingers along the top edge
+            GridPoint[]? c = Outline(Photo, new BoardSize { WidthMm = 156, HeightMm = 149 });
+            Assert.That(c, Is.Not.Null, "the board is found on the newer photo");
+            double[] hand = { 57, 52, 2073, 68, 2062, 1984, 58, 1968 };
+            for (int i = 0; i < 4; i++)
+            {
+                TestContext.Out.WriteLine(c![i].X + "," + c[i].Y);
+                Assert.That(Math.Abs(c[i].X - hand[2 * i]), Is.LessThan(25), "corner " + (i + 1) + " across");
+                Assert.That(Math.Abs(c[i].Y - hand[(2 * i) + 1]), Is.LessThan(25), "corner " + (i + 1) + " down");
+            }
+            // the older photo (no corners by hand; the board fills the picture) is still found
+            Assert.That(Outline(Path.Combine(Path.GetDirectoryName(Photo)!, "322001-component-side-I-old.jpg"), new BoardSize { WidthMm = 156, HeightMm = 149 }), Is.Not.Null);
+            // card 3207 lies turned a quarter, with the handles and connectors sticking out: the finder gives up
+            // and the corners set by hand are used
+            string photos = Path.Combine(TestContext.CurrentContext.TestDirectory, "sheets", "nd-100", "3207-scsi-floppy-files", "photos");
+            Assert.That(Outline(Path.Combine(photos, "350007-component-side-A.jpg"), new BoardSize { WidthMm = 367, HeightMm = 280 }), Is.Null);
+        }
+
+        // the outline finder on a 600-wide copy, as the window runs it, in pixels of the whole photo
+        private static GridPoint[]? Outline(string file, BoardSize size)
+        {
+            using Bitmap bitmap = new(file);
+            PixelSize full = bitmap.PixelSize;
+            int w = Math.Min(600, full.Width);
+            int h = Math.Max(1, (int)Math.Round((double)full.Height * w / full.Width));
+            using Bitmap small = bitmap.CreateScaledBitmap(new PixelSize(w, h), BitmapInterpolationMode.LowQuality);
+            int stride = w * 4;
+            byte[] pixels = new byte[stride * h];
+            GCHandle pin = GCHandle.Alloc(pixels, GCHandleType.Pinned);
+            try
+            {
+                small.CopyPixels(new PixelRect(0, 0, w, h), pin.AddrOfPinnedObject(), pixels.Length, stride);
+            }
+            finally
+            {
+                pin.Free();
+            }
+            GridPoint[]? c = PcbGrid.FindOutline(pixels, w, h, stride, size);
+            if (c == null)
+                return null;
+            double k = (double)full.Width / w;
+            for (int i = 0; i < 4; i++)
+                c[i] = new GridPoint(c[i].X * k, c[i].Y * k);
+            return c;
+        }
+
         // the finder on the photo scaled to WorkSize on its long side, as the window does it
         private static List<(int X, int Y, int Width, int Height)> FindOn(string file, out int w, out int h)
         {
@@ -54,8 +105,9 @@ namespace RetroSchematic.Tests
                 pin.Free();
             }
             // the board's scale, as the window gets it: the top edge of the board over its 156 mm.
-            // The newer photo's corners are the ones saved in the card (the outline finder misses
-            // them there); on the older photo the outline finder finds them
+            // The newer photo's corners are the ones saved in the card (set by hand; the outline
+            // finder missed them before 2026-12-08 and now comes within 25 px); on the older photo
+            // the outline finder finds them
             double topEdge;
             if (file.EndsWith("-new.jpg", StringComparison.Ordinal))
             {
