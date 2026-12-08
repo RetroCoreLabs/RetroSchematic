@@ -1807,6 +1807,75 @@ namespace RetroSchematic.Tests
         }
 
         [Test]
+        public void The74199_GivesTheDatasheetsFunctionTable()
+        {
+            // 7-339 (PDF page 338): CLEAR L -> all L; CLOCK L -> hold; SHIFT/LOAD L, rising clock -> a..h;
+            // SHIFT/LOAD H, rising clock: J K-bar = L H -> QA0, L L -> L, H H -> H, H L -> NOT QA0, others QAn..QGn;
+            // CLOCK INHIBIT H, rising clock -> hold. The two clock inputs are interchangeable (description)
+            ChipStepper s = new(Chip("74199"));
+            string[] d = { "A", "B", "C", "D", "E", "F", "G", "H" };
+            s.Set("CLOCK", false);
+            s.Set("CLOCK INHIBIT", false);
+            s.Set("J", false);
+            s.Set("/K", true);
+            s.Set("/SHIFT/LOAD", true);
+            s.Set("/CLEAR", false);
+            Settle(s);
+            Assert.That(Reg199(s), Is.EqualTo(0), "clear");
+            s.Set("/CLEAR", true);
+            // load
+            int reg = 0xA5;
+            for (int i = 0; i < 8; i++)
+                s.Set(d[i], ((reg >> i) & 1) != 0);
+            s.Set("/SHIFT/LOAD", false);
+            Settle(s);
+            Assert.That(Reg199(s), Is.EqualTo(0), "clock low holds");
+            Clock199(s, "CLOCK");
+            Assert.That(Reg199(s), Is.EqualTo(reg), "load");
+            s.Set("/SHIFT/LOAD", true);
+            // shift rows in table order: J K-bar = L H, L L, H H, H L, H L
+            bool[] j = { false, false, true, true, true };
+            bool[] k = { true, false, true, false, false };
+            for (int n = 0; n < j.Length; n++)
+            {
+                s.Set("J", j[n]);
+                s.Set("/K", k[n]);
+                int a0 = reg & 1;
+                int first = !j[n] && k[n] ? a0 : !j[n] && !k[n] ? 0 : j[n] && k[n] ? 1 : 1 - a0;
+                reg = ((reg << 1) & 0xFE) | first;
+                Clock199(s, "CLOCK");
+                Assert.That(Reg199(s), Is.EqualTo(reg), "shift row " + n);
+            }
+            // CLOCK INHIBIT H: a clock edge does nothing. The description: change CLOCK INHIBIT to high only while
+            // the clock input is high (else the inhibit's own rise is the clock edge)
+            s.Set("CLOCK", true);
+            Settle(s);
+            reg = ((reg << 1) & 0xFE) | (1 - (reg & 1));
+            Assert.That(Reg199(s), Is.EqualTo(reg), "the clock's rise before the inhibit shifts once more");
+            s.Set("CLOCK INHIBIT", true);
+            Settle(s);
+            s.Set("CLOCK", false);
+            Settle(s);
+            Clock199(s, "CLOCK");
+            Assert.That(Reg199(s), Is.EqualTo(reg), "clock inhibited");
+            // the inputs swapped: CLOCK held low, CLOCK INHIBIT clocks
+            s.Set("CLOCK", true);
+            Settle(s);
+            s.Set("CLOCK INHIBIT", false);
+            Settle(s);
+            s.Set("CLOCK", false);
+            Settle(s);
+            s.Set("J", true);
+            s.Set("/K", true);
+            reg = ((reg << 1) & 0xFE) | 1;
+            Clock199(s, "CLOCK INHIBIT");
+            Assert.That(Reg199(s), Is.EqualTo(reg), "clock inhibit used as the clock");
+            s.Set("/CLEAR", false);
+            Settle(s);
+            Assert.That(Reg199(s), Is.EqualTo(0), "clear wins");
+        }
+
+        [Test]
         public void The74118_GivesTheDatasheetsTruthTable()
         {
             // 7-99 (scan PDF page 425), TI 1984: S Reset -> Q (each latch): 0 X -> 1, 1 0 -> 0, 1 1 -> Store;
@@ -2335,6 +2404,29 @@ namespace RetroSchematic.Tests
         {
             for (int i = 0; i < pins.Length; i++)
                 s.Set(pins[i], ((pattern >> i) & 1) != 0);
+        }
+
+        private static void Clock199(ChipStepper s, string clock)
+        {
+            s.Set(clock, true);
+            Settle(s);
+            s.Set(clock, false);
+            Settle(s);
+        }
+
+        private static int Reg199(ChipStepper s)
+        {
+            string[] q = { "QA", "QB", "QC", "QD", "QE", "QF", "QG", "QH" };
+            int reg = 0;
+            for (int i = 0; i < 8; i++)
+            {
+                string v = s.Output(q[i]);
+                if (v == "H")
+                    reg |= 1 << i;
+                else if (v != "L")
+                    return -1;
+            }
+            return reg;
         }
 
         private static void Step93(ChipStepper s, bool a, bool r1, bool r2)
