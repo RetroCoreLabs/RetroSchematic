@@ -158,6 +158,9 @@ gives none - the path-delay function then uses 0 ns for that minimum and says so
 `timingLimitsNotChecked` with the reason, never guessed:
 
 - `what` is exactly `setup`, `hold`, `pulse width high` or `pulse width low`, and `minNs` is a number;
+  `pulse width` (or `pulseWidth`) counts too when the pin word ends in ` high` or ` low`, perhaps
+  followed by the datasheet's symbol in brackets (`CLK high`, `CE high (tCE)`); one with no level
+  in the pin word (`CLOCK`, `CLOCK or CLEAR`) is not checked;
 - `pin` is a pin name as the file writes it (`/NAME` for a barred pin), or a name that becomes one
   with a section number in front (`CK` covers `1CK` and `2CK`; `/Q` covers `/1Q`); a setup entry may
   end in ` (high-level data)` or ` (low-level data)`, and is then checked only when the data pin is

@@ -105,6 +105,21 @@ namespace RetroSchematic.Model
                 case "pulse width low":
                     kind = TimingLimitKind.PulseWidthLow;
                     break;
+                case "pulse width":
+                case "pulseWidth":
+                    {
+                        // the level is in the pin word: "CLK high", "CE high (tCE)" (the bracket
+                        // is the datasheet's symbol); a pin word with no level is not checked
+                        string p = pin.Trim();
+                        int bracket = p.IndexOf(" (", StringComparison.Ordinal);
+                        if (bracket > 0 && p.EndsWith(')'))
+                            p = p.Substring(0, bracket).Trim();
+                        if (p.EndsWith(" high", StringComparison.Ordinal))
+                            return Resolve("pulse width high", p.Substring(0, p.Length - " high".Length), reference, minNs, pins, into);
+                        if (p.EndsWith(" low", StringComparison.Ordinal))
+                            return Resolve("pulse width low", p.Substring(0, p.Length - " low".Length), reference, minNs, pins, into);
+                        return "a pulse width whose pin word does not end in high or low (the level is not given)";
+                    }
                 default:
                     return "not a kind the simulator checks (setup, hold, pulse width high, pulse width low)";
             }

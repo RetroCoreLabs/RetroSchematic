@@ -174,6 +174,41 @@ namespace RetroSchematic.Tests
             Assert.That(faults[0].GetProperty("timePs").GetInt64(), Is.EqualTo(110 * Ns));
         }
 
+        [Test]
+        public void APulseWidthWithTheLevelInThePinWord_IsChecked_OneWithNoLevelIsNamed()
+        {
+            // 74107.json (TI 1976): "pulse width", pin "CLK high" 20 ns, "CLK low" 47 ns, "/CLR low" 25 ns;
+            // the dual part gives one check per section
+            ChipCatalog catalog = new(CatalogFolder);
+            ChipInfo jk = catalog.Get("74107")!;
+            System.Collections.Generic.List<string> notChecked = new();
+            System.Collections.Generic.List<TimingLimitCheck> checks = ChipTimingLimits.Read(Path.Combine(CatalogFolder, "chips", "74107.json"), null, jk.Pins, notChecked);
+            int high = 0;
+            int low = 0;
+            for (int i = 0; i < checks.Count; i++)
+            {
+                if (checks[i].Kind == TimingLimitKind.PulseWidthHigh && jk.Pins[checks[i].Pin].Key.EndsWith("CLK", StringComparison.Ordinal) && checks[i].MinNs == 20)
+                    high++;
+                if (checks[i].Kind == TimingLimitKind.PulseWidthLow && jk.Pins[checks[i].Pin].Key.StartsWith("/", StringComparison.Ordinal) && checks[i].MinNs == 25)
+                    low++;
+            }
+            Assert.That(high, Is.EqualTo(2), string.Join("\n", notChecked));
+            Assert.That(low, Is.EqualTo(2), string.Join("\n", notChecked));
+
+            // the datasheet's symbol in brackets after the level is left out: 2107B "CE high (tCE)"
+            System.Collections.Generic.List<TimingLimitCheck> into = new();
+            ChipInfo ram = catalog.Get("2107B")!;
+            Assert.That(ChipTimingLimits.Resolve("pulseWidth", "CE high (tCE)", "", 230, ram.Pins, into), Is.Empty);
+            Assert.That(into.Count, Is.EqualTo(1));
+            Assert.That(into[0].Kind, Is.EqualTo(TimingLimitKind.PulseWidthHigh));
+            Assert.That(ram.Pins[into[0].Pin].Key, Is.EqualTo("CE"));
+
+            // no level in the pin word: named, not guessed (74161 "CLOCK")
+            into.Clear();
+            Assert.That(ChipTimingLimits.Resolve("pulse width", "CLOCK", "", 25, catalog.Get("74161")!.Pins, into), Does.Contain("does not end in high or low"));
+            Assert.That(into, Is.Empty);
+        }
+
         // a flip-flop with CLR and PR high, CK and D at a known level for 100 ns
         private static LogicSim Ready(string type, int data = 0)
         {
