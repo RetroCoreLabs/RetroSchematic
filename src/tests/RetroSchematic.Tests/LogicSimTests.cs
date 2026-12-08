@@ -307,6 +307,39 @@ namespace RetroSchematic.Tests
         }
 
         /// <summary>
+        /// The 2764 EPROM follows its mode table in a circuit: read drives the outputs (with the contents unknown, X),
+        /// output disable and standby leave them in high impedance.
+        /// </summary>
+        [Test]
+        public void The2764_FollowsItsModeSelectionTable()
+        {
+            // Intel 1983 Memory Components Handbook 4-19 (PDF page 401), mode selection: Read CE L, OE L, PGM H ->
+            // DOUT; Output Disable CE L, OE H -> High Z; Standby CE H -> High Z. The card's contents are not read, so
+            // a read gives X, not a level
+            LogicSim sim = Sim(new[] { "U1 2764_2" }, new[]
+            {
+                "A0:U1.10 P.1", "CE:U1.20 P.2", "OE:U1.22 P.3", "PGM:U1.27 P.4",
+                "O0:U1.11", "O1:U1.12", "O2:U1.13", "O3:U1.15", "O4:U1.16", "O5:U1.17", "O6:U1.18", "O7:U1.19",
+                "VPP:U1.1", "VCC:U1.28", "GND:U1.14",
+            });
+            string[] o = { "O0", "O1", "O2", "O3", "O4", "O5", "O6", "O7" };
+            System.Collections.Generic.List<string> steps = new() { "set P.1 0", "set P.4 1", "set P.2 0", "set P.3 0", "stable" };
+            for (int i = 0; i < o.Length; i++)
+                steps.Add("expect " + o[i] + " X");
+            steps.Add("set P.3 1");
+            steps.Add("stable");
+            for (int i = 0; i < o.Length; i++)
+                steps.Add("expect " + o[i] + " Z");
+            steps.Add("set P.3 0");
+            steps.Add("set P.2 1");
+            steps.Add("stable");
+            for (int i = 0; i < o.Length; i++)
+                steps.Add("expect " + o[i] + " Z");
+            SimScriptResult r = SimScript.Run(sim, string.Join("\n", steps));
+            Assert.That(r.Failures, Is.Empty, string.Join("\n", r.Failures) + "\n" + r.Steps);
+        }
+
+        /// <summary>
         /// The DM8599 RAM follows its truth table: a write (ME and WE low) and a hold (ME high) leave the
         /// three-state outputs in high impedance; a read (ME low, WE high) gives the stored word inverted.
         /// </summary>
