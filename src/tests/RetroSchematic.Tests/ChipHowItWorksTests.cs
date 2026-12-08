@@ -876,6 +876,35 @@ namespace RetroSchematic.Tests
             }
         }
 
+        [TestCase("8095", false, true)]
+        [TestCase("8098", true, false)]
+        public void TheHexBuffer_GivesTheDatasheetsTruthTable(string id, bool inverting, bool sharedEnable)
+        {
+            // National 1976 TTL book 3-7 (PDF page 352). 95: G1 H or G2 H -> Hi-Z, both L -> Y = A, all six
+            // buffers on the one enable (G1 AND G2). 98: G H -> Hi-Z, G L -> Y = NOT A; buffers 1-4 on G1 (pin 1),
+            // 5-6 on G2 (pin 15), as in the connection diagram
+            ChipStepper s = new(Chip(id));
+            for (int g1 = 0; g1 < 2; g1++)
+            {
+                for (int g2 = 0; g2 < 2; g2++)
+                {
+                    for (int a = 0; a < 2; a++)
+                    {
+                        s.Set("/G1", g1 == 1);
+                        s.Set("/G2", g2 == 1);
+                        for (int i = 1; i <= 6; i++)
+                            s.Set("A" + i, a == 1);
+                        for (int i = 1; i <= 6; i++)
+                        {
+                            bool off = sharedEnable ? g1 == 1 || g2 == 1 : i <= 4 ? g1 == 1 : g2 == 1;
+                            string want = off ? "Z" : (a == 1) != inverting ? "H" : "L";
+                            Assert.That(s.Output("Y" + i), Is.EqualTo(want), id + " G1 " + g1 + ", G2 " + g2 + ", A " + a + ", Y" + i);
+                        }
+                    }
+                }
+            }
+        }
+
         [Test]
         public void The74LS244_GivesTheDatasheetsFunctionTable()
         {
