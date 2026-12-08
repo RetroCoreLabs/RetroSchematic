@@ -321,6 +321,47 @@ namespace RetroSchematic.Tests
         }
 
         [Test]
+        public void The7485_GivesTheDatasheetsFunctionTable()
+        {
+            // 7-57 (PDF page 56), TI 1976, the '85 table: A greater -> H L L, A less -> L H L whatever the cascade
+            // inputs; A equal: cascade H L L -> H L L, L H L -> L H L, X X H -> L L H, H H L -> L L L, L L L -> H H L
+            ChipStepper s = new(Chip("7485"));
+            for (int a = 0; a < 16; a++)
+            {
+                for (int b = 0; b < 16; b++)
+                {
+                    for (int cas = 0; cas < 8; cas++)
+                    {
+                        bool gt = (cas & 4) != 0, lt = (cas & 2) != 0, eq = (cas & 1) != 0;
+                        for (int i = 0; i < 4; i++)
+                        {
+                            s.Set("A" + i, ((a >> i) & 1) != 0);
+                            s.Set("B" + i, ((b >> i) & 1) != 0);
+                        }
+                        s.Set("A>Bin", gt);
+                        s.Set("A<Bin", lt);
+                        s.Set("A=Bin", eq);
+                        string want;
+                        if (a > b)
+                            want = "H L L";
+                        else if (a < b)
+                            want = "L H L";
+                        else if (eq)
+                            want = "L L H";
+                        else if (gt && lt)
+                            want = "L L L";
+                        else if (!gt && !lt)
+                            want = "H H L";
+                        else
+                            want = gt ? "H L L" : "L H L";
+                        string got = s.Output("A>Bout") + " " + s.Output("A<Bout") + " " + s.Output("A=Bout");
+                        Assert.That(got, Is.EqualTo(want), "A " + a + " B " + b + " cascade " + (gt ? "H" : "L") + (lt ? "H" : "L") + (eq ? "H" : "L"));
+                    }
+                }
+            }
+        }
+
+        [Test]
         public void The74118_GivesTheDatasheetsTruthTable()
         {
             // 7-99 (scan PDF page 425), TI 1984: S Reset -> Q (each latch): 0 X -> 1, 1 0 -> 0, 1 1 -> Store;
