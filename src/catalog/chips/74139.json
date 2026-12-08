@@ -44,6 +44,7 @@
     {
       "pin": 4,
       "name": "1Y0",
+      "inverted": true,
       "role": "output",
       "outputType": "totem-pole",
       "text": "output 1Y0; goes low when decoder 1 is enabled and B,A = 0, else high (function table, page 1)"
@@ -51,6 +52,7 @@
     {
       "pin": 5,
       "name": "1Y1",
+      "inverted": true,
       "role": "output",
       "outputType": "totem-pole",
       "text": "output 1Y1; goes low when decoder 1 is enabled and B,A = 1, else high (function table, page 1)"
@@ -58,6 +60,7 @@
     {
       "pin": 6,
       "name": "1Y2",
+      "inverted": true,
       "role": "output",
       "outputType": "totem-pole",
       "text": "output 1Y2; goes low when decoder 1 is enabled and B,A = 2, else high (function table, page 1)"
@@ -65,6 +68,7 @@
     {
       "pin": 7,
       "name": "1Y3",
+      "inverted": true,
       "role": "output",
       "outputType": "totem-pole",
       "text": "output 1Y3; goes low when decoder 1 is enabled and B,A = 3, else high (function table, page 1)"
@@ -77,6 +81,7 @@
     {
       "pin": 9,
       "name": "2Y3",
+      "inverted": true,
       "role": "output",
       "outputType": "totem-pole",
       "text": "output 2Y3; goes low when decoder 2 is enabled and B,A = 3, else high (function table, page 1)"
@@ -84,6 +89,7 @@
     {
       "pin": 10,
       "name": "2Y2",
+      "inverted": true,
       "role": "output",
       "outputType": "totem-pole",
       "text": "output 2Y2; goes low when decoder 2 is enabled and B,A = 2, else high (function table, page 1)"
@@ -91,6 +97,7 @@
     {
       "pin": 11,
       "name": "2Y1",
+      "inverted": true,
       "role": "output",
       "outputType": "totem-pole",
       "text": "output 2Y1; goes low when decoder 2 is enabled and B,A = 1, else high (function table, page 1)"
@@ -98,6 +105,7 @@
     {
       "pin": 12,
       "name": "2Y0",
+      "inverted": true,
       "role": "output",
       "outputType": "totem-pole",
       "text": "output 2Y0; goes low when decoder 2 is enabled and B,A = 0, else high (function table, page 1)"
@@ -139,42 +147,42 @@
   "functions": [
     {
       "output": "4",
-      "formula": "1Y0 = NOT(/1G' AND 1B' AND 1A')",
+      "formula": "/1Y0 = NOT(/1G' AND 1B' AND 1A')",
       "text": "1Y0 is low when 1G is low and 1B,1A = 0; high otherwise."
     },
     {
       "output": "5",
-      "formula": "1Y1 = NOT(/1G' AND 1B' AND 1A)",
+      "formula": "/1Y1 = NOT(/1G' AND 1B' AND 1A)",
       "text": "1Y1 is low when 1G is low and 1B,1A = 1; high otherwise."
     },
     {
       "output": "6",
-      "formula": "1Y2 = NOT(/1G' AND 1B AND 1A')",
+      "formula": "/1Y2 = NOT(/1G' AND 1B AND 1A')",
       "text": "1Y2 is low when 1G is low and 1B,1A = 2; high otherwise."
     },
     {
       "output": "7",
-      "formula": "1Y3 = NOT(/1G' AND 1B AND 1A)",
+      "formula": "/1Y3 = NOT(/1G' AND 1B AND 1A)",
       "text": "1Y3 is low when 1G is low and 1B,1A = 3; high otherwise."
     },
     {
       "output": "12",
-      "formula": "2Y0 = NOT(/2G' AND 2B' AND 2A')",
+      "formula": "/2Y0 = NOT(/2G' AND 2B' AND 2A')",
       "text": "2Y0 is low when 2G is low and 2B,2A = 0; high otherwise."
     },
     {
       "output": "11",
-      "formula": "2Y1 = NOT(/2G' AND 2B' AND 2A)",
+      "formula": "/2Y1 = NOT(/2G' AND 2B' AND 2A)",
       "text": "2Y1 is low when 2G is low and 2B,2A = 1; high otherwise."
     },
     {
       "output": "10",
-      "formula": "2Y2 = NOT(/2G' AND 2B AND 2A')",
+      "formula": "/2Y2 = NOT(/2G' AND 2B AND 2A')",
       "text": "2Y2 is low when 2G is low and 2B,2A = 2; high otherwise."
     },
     {
       "output": "9",
-      "formula": "2Y3 = NOT(/2G' AND 2B AND 2A)",
+      "formula": "/2Y3 = NOT(/2G' AND 2B AND 2A)",
       "text": "2Y3 is low when 2G is low and 2B,2A = 3; high otherwise."
     }
   ],
@@ -197,50 +205,50 @@
     "source": "pages 1, 2 - TI SN54LS139A/SN54S139/SN74LS139A/SN74S139A datasheet SDLS013A (December 1972, revised March 1988)",
     "outputs": [
       {
-        "pin": "1Y0",
-        "formula": "1Y0 = NOT(/1G' AND 1B' AND 1A')",
+        "pin": "/1Y0",
+        "formula": "/1Y0 = NOT(/1G' AND 1B' AND 1A')",
         "type": "totem-pole",
         "source": "pages 1, 2 - TI SN54LS139A/SN54S139/SN74LS139A/SN74S139A datasheet SDLS013A (December 1972, revised March 1988) (function table)"
       },
       {
-        "pin": "1Y1",
-        "formula": "1Y1 = NOT(/1G' AND 1B' AND 1A)",
+        "pin": "/1Y1",
+        "formula": "/1Y1 = NOT(/1G' AND 1B' AND 1A)",
         "type": "totem-pole",
         "source": "pages 1, 2 - TI SN54LS139A/SN54S139/SN74LS139A/SN74S139A datasheet SDLS013A (December 1972, revised March 1988) (function table)"
       },
       {
-        "pin": "1Y2",
-        "formula": "1Y2 = NOT(/1G' AND 1B AND 1A')",
+        "pin": "/1Y2",
+        "formula": "/1Y2 = NOT(/1G' AND 1B AND 1A')",
         "type": "totem-pole",
         "source": "pages 1, 2 - TI SN54LS139A/SN54S139/SN74LS139A/SN74S139A datasheet SDLS013A (December 1972, revised March 1988) (function table)"
       },
       {
-        "pin": "1Y3",
-        "formula": "1Y3 = NOT(/1G' AND 1B AND 1A)",
+        "pin": "/1Y3",
+        "formula": "/1Y3 = NOT(/1G' AND 1B AND 1A)",
         "type": "totem-pole",
         "source": "pages 1, 2 - TI SN54LS139A/SN54S139/SN74LS139A/SN74S139A datasheet SDLS013A (December 1972, revised March 1988) (function table)"
       },
       {
-        "pin": "2Y0",
-        "formula": "2Y0 = NOT(/2G' AND 2B' AND 2A')",
+        "pin": "/2Y0",
+        "formula": "/2Y0 = NOT(/2G' AND 2B' AND 2A')",
         "type": "totem-pole",
         "source": "pages 1, 2 - TI SN54LS139A/SN54S139/SN74LS139A/SN74S139A datasheet SDLS013A (December 1972, revised March 1988) (function table)"
       },
       {
-        "pin": "2Y1",
-        "formula": "2Y1 = NOT(/2G' AND 2B' AND 2A)",
+        "pin": "/2Y1",
+        "formula": "/2Y1 = NOT(/2G' AND 2B' AND 2A)",
         "type": "totem-pole",
         "source": "pages 1, 2 - TI SN54LS139A/SN54S139/SN74LS139A/SN74S139A datasheet SDLS013A (December 1972, revised March 1988) (function table)"
       },
       {
-        "pin": "2Y2",
-        "formula": "2Y2 = NOT(/2G' AND 2B AND 2A')",
+        "pin": "/2Y2",
+        "formula": "/2Y2 = NOT(/2G' AND 2B AND 2A')",
         "type": "totem-pole",
         "source": "pages 1, 2 - TI SN54LS139A/SN54S139/SN74LS139A/SN74S139A datasheet SDLS013A (December 1972, revised March 1988) (function table)"
       },
       {
-        "pin": "2Y3",
-        "formula": "2Y3 = NOT(/2G' AND 2B AND 2A)",
+        "pin": "/2Y3",
+        "formula": "/2Y3 = NOT(/2G' AND 2B AND 2A)",
         "type": "totem-pole",
         "source": "pages 1, 2 - TI SN54LS139A/SN54S139/SN74LS139A/SN74S139A datasheet SDLS013A (December 1972, revised March 1988) (function table)"
       }

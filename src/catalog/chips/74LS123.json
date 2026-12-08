@@ -28,6 +28,7 @@
     {
       "pin": 1,
       "name": "1A",
+      "inverted": true,
       "role": "input",
       "text": "active-low trigger input (falling edge triggers)"
     },
@@ -76,6 +77,7 @@
     {
       "pin": 9,
       "name": "2A",
+      "inverted": true,
       "role": "input",
       "text": "active-low trigger input (falling edge triggers)"
     },
@@ -168,7 +170,7 @@
   },
   "timing": [
     {
-      "from": "*A",
+      "from": "/*A",
       "to": "*Q",
       "edge": "PLH",
       "minNs": null,
@@ -186,7 +188,7 @@
       "conditions": "VCC 5 V, TA 25 C, CL 15 pF, RL 2 kOhm, Cext 0, Rext 5 kOhm"
     },
     {
-      "from": "*A",
+      "from": "/*A",
       "to": "/*Q",
       "edge": "PHL",
       "minNs": null,
@@ -261,7 +263,7 @@
         "name": "P1",
         "kind": "one-shot",
         "clock": {
-          "when": "NOT 1A AND 1B AND /1CLR",
+          "when": "NOT /1A AND 1B AND /1CLR",
           "edge": "rising"
         },
         "clear": {
@@ -329,7 +331,7 @@
         "name": "P2",
         "kind": "one-shot",
         "clock": {
-          "when": "NOT 2A AND 2B AND /2CLR",
+          "when": "NOT /2A AND 2B AND /2CLR",
           "edge": "rising"
         },
         "clear": {

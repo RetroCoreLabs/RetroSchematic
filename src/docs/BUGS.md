@@ -614,8 +614,17 @@ page 7-102), 8551 G1 and G2 (National page 3-62). Ten record keys moved to the n
 (/S1 ... /Z, /ENABLE OUTPUT) with their hashes unchanged; five hashes renewed (7497 Y, 8551
 FF1-FF4), names only.
 
-Still open: the rest of the catalogue's bubbled pins that are not marked active (the 74154 and
-74138 outputs are known; the other files are not looked at yet).
+Second bubble pass (2026-12-08): 74138 and 74LS138 outputs Y0-Y7 (TI SDLS014 page 2, each a
+NAND with a bubble), 74139 and 74LS139 outputs 1Y0-2Y3 (TI SDLS013 page 2), 74123 and 74LS123
+inputs 1A, 2A (TI SDLS043 page 3, an inverter with a bubble at A). The 74154 outputs were already
+barred. Two 74123 hashes renewed, names only.
+
+Still open: the rest of the catalogue's bubbled pins that are not marked active. A search of the
+pin texts for "active low" or "goes low" still lists 74155 1C, 74161/74163/74F161 ENABLE T,
+74181 M, 74245/74LS245/74LS642 DIR, 7495/74L95/74LS95B MODE, 75109, 8820 STROBE1-2, AM9517 DACK2,
+FD1797 LATE, MC4007 Q outputs and TMS6010 WLS1-2. Most of these are text matches only (74155 1C
+is not inverted, ENABLE T and M are active high); each needs its datasheet picture. Files whose
+text says nothing are not looked at yet.
 
 ## B23 - most chip timing entries name pins in loose words, so the simulator uses a unit delay (opened 2026-11-29, card chips fixed and checked against the datasheets 2026-11-29, rest open)
 

@@ -91,6 +91,7 @@
     {
       "pin": 7,
       "name": "Y7",
+      "inverted": true,
       "role": "output",
       "outputType": "totem-pole",
       "text": "output Y7; goes low when enabled and C,B,A = 7, else high (function table, page 2)"
@@ -103,6 +104,7 @@
     {
       "pin": 9,
       "name": "Y6",
+      "inverted": true,
       "role": "output",
       "outputType": "totem-pole",
       "text": "output Y6; goes low when enabled and C,B,A = 6, else high (function table, page 2)"
@@ -110,6 +112,7 @@
     {
       "pin": 10,
       "name": "Y5",
+      "inverted": true,
       "role": "output",
       "outputType": "totem-pole",
       "text": "output Y5; goes low when enabled and C,B,A = 5, else high (function table, page 2)"
@@ -117,6 +120,7 @@
     {
       "pin": 11,
       "name": "Y4",
+      "inverted": true,
       "role": "output",
       "outputType": "totem-pole",
       "text": "output Y4; goes low when enabled and C,B,A = 4, else high (function table, page 2)"
@@ -124,6 +128,7 @@
     {
       "pin": 12,
       "name": "Y3",
+      "inverted": true,
       "role": "output",
       "outputType": "totem-pole",
       "text": "output Y3; goes low when enabled and C,B,A = 3, else high (function table, page 2)"
@@ -131,6 +136,7 @@
     {
       "pin": 13,
       "name": "Y2",
+      "inverted": true,
       "role": "output",
       "outputType": "totem-pole",
       "text": "output Y2; goes low when enabled and C,B,A = 2, else high (function table, page 2)"
@@ -138,6 +144,7 @@
     {
       "pin": 14,
       "name": "Y1",
+      "inverted": true,
       "role": "output",
       "outputType": "totem-pole",
       "text": "output Y1; goes low when enabled and C,B,A = 1, else high (function table, page 2)"
@@ -145,6 +152,7 @@
     {
       "pin": 15,
       "name": "Y0",
+      "inverted": true,
       "role": "output",
       "outputType": "totem-pole",
       "text": "output Y0; goes low when enabled and C,B,A = 0, else high (function table, page 2)"
@@ -159,42 +167,42 @@
   "functions": [
     {
       "output": "15",
-      "formula": "Y0 = NOT(G1 AND /G2A' AND /G2B' AND C' AND B' AND A')",
+      "formula": "/Y0 = NOT(G1 AND /G2A' AND /G2B' AND C' AND B' AND A')",
       "text": "Y0 is low when G1 is high, G2A and G2B are low and C,B,A = 0; high otherwise."
     },
     {
       "output": "14",
-      "formula": "Y1 = NOT(G1 AND /G2A' AND /G2B' AND C' AND B' AND A)",
+      "formula": "/Y1 = NOT(G1 AND /G2A' AND /G2B' AND C' AND B' AND A)",
       "text": "Y1 is low when G1 is high, G2A and G2B are low and C,B,A = 1; high otherwise."
     },
     {
       "output": "13",
-      "formula": "Y2 = NOT(G1 AND /G2A' AND /G2B' AND C' AND B AND A')",
+      "formula": "/Y2 = NOT(G1 AND /G2A' AND /G2B' AND C' AND B AND A')",
       "text": "Y2 is low when G1 is high, G2A and G2B are low and C,B,A = 2; high otherwise."
     },
     {
       "output": "12",
-      "formula": "Y3 = NOT(G1 AND /G2A' AND /G2B' AND C' AND B AND A)",
+      "formula": "/Y3 = NOT(G1 AND /G2A' AND /G2B' AND C' AND B AND A)",
       "text": "Y3 is low when G1 is high, G2A and G2B are low and C,B,A = 3; high otherwise."
     },
     {
       "output": "11",
-      "formula": "Y4 = NOT(G1 AND /G2A' AND /G2B' AND C AND B' AND A')",
+      "formula": "/Y4 = NOT(G1 AND /G2A' AND /G2B' AND C AND B' AND A')",
       "text": "Y4 is low when G1 is high, G2A and G2B are low and C,B,A = 4; high otherwise."
     },
     {
       "output": "10",
-      "formula": "Y5 = NOT(G1 AND /G2A' AND /G2B' AND C AND B' AND A)",
+      "formula": "/Y5 = NOT(G1 AND /G2A' AND /G2B' AND C AND B' AND A)",
       "text": "Y5 is low when G1 is high, G2A and G2B are low and C,B,A = 5; high otherwise."
     },
     {
       "output": "9",
-      "formula": "Y6 = NOT(G1 AND /G2A' AND /G2B' AND C AND B AND A')",
+      "formula": "/Y6 = NOT(G1 AND /G2A' AND /G2B' AND C AND B AND A')",
       "text": "Y6 is low when G1 is high, G2A and G2B are low and C,B,A = 6; high otherwise."
     },
     {
       "output": "7",
-      "formula": "Y7 = NOT(G1 AND /G2A' AND /G2B' AND C AND B AND A)",
+      "formula": "/Y7 = NOT(G1 AND /G2A' AND /G2B' AND C AND B AND A)",
       "text": "Y7 is low when G1 is high, G2A and G2B are low and C,B,A = 7; high otherwise."
     }
   ],
@@ -290,50 +298,50 @@
     "source": "pages 1, 2 - TI SN54LS138/SN54S138/SN74LS138/SN74S138A datasheet SDLS014 (December 1972, revised March 1988)",
     "outputs": [
       {
-        "pin": "Y0",
-        "formula": "Y0 = NOT(G1 AND /G2A' AND /G2B' AND C' AND B' AND A')",
+        "pin": "/Y0",
+        "formula": "/Y0 = NOT(G1 AND /G2A' AND /G2B' AND C' AND B' AND A')",
         "type": "totem-pole",
         "source": "pages 1, 2 - TI SN54LS138/SN54S138/SN74LS138/SN74S138A datasheet SDLS014 (December 1972, revised March 1988) (function table)"
       },
       {
-        "pin": "Y1",
-        "formula": "Y1 = NOT(G1 AND /G2A' AND /G2B' AND C' AND B' AND A)",
+        "pin": "/Y1",
+        "formula": "/Y1 = NOT(G1 AND /G2A' AND /G2B' AND C' AND B' AND A)",
         "type": "totem-pole",
         "source": "pages 1, 2 - TI SN54LS138/SN54S138/SN74LS138/SN74S138A datasheet SDLS014 (December 1972, revised March 1988) (function table)"
       },
       {
-        "pin": "Y2",
-        "formula": "Y2 = NOT(G1 AND /G2A' AND /G2B' AND C' AND B AND A')",
+        "pin": "/Y2",
+        "formula": "/Y2 = NOT(G1 AND /G2A' AND /G2B' AND C' AND B AND A')",
         "type": "totem-pole",
         "source": "pages 1, 2 - TI SN54LS138/SN54S138/SN74LS138/SN74S138A datasheet SDLS014 (December 1972, revised March 1988) (function table)"
       },
       {
-        "pin": "Y3",
-        "formula": "Y3 = NOT(G1 AND /G2A' AND /G2B' AND C' AND B AND A)",
+        "pin": "/Y3",
+        "formula": "/Y3 = NOT(G1 AND /G2A' AND /G2B' AND C' AND B AND A)",
         "type": "totem-pole",
         "source": "pages 1, 2 - TI SN54LS138/SN54S138/SN74LS138/SN74S138A datasheet SDLS014 (December 1972, revised March 1988) (function table)"
       },
       {
-        "pin": "Y4",
-        "formula": "Y4 = NOT(G1 AND /G2A' AND /G2B' AND C AND B' AND A')",
+        "pin": "/Y4",
+        "formula": "/Y4 = NOT(G1 AND /G2A' AND /G2B' AND C AND B' AND A')",
         "type": "totem-pole",
         "source": "pages 1, 2 - TI SN54LS138/SN54S138/SN74LS138/SN74S138A datasheet SDLS014 (December 1972, revised March 1988) (function table)"
       },
       {
-        "pin": "Y5",
-        "formula": "Y5 = NOT(G1 AND /G2A' AND /G2B' AND C AND B' AND A)",
+        "pin": "/Y5",
+        "formula": "/Y5 = NOT(G1 AND /G2A' AND /G2B' AND C AND B' AND A)",
         "type": "totem-pole",
         "source": "pages 1, 2 - TI SN54LS138/SN54S138/SN74LS138/SN74S138A datasheet SDLS014 (December 1972, revised March 1988) (function table)"
       },
       {
-        "pin": "Y6",
-        "formula": "Y6 = NOT(G1 AND /G2A' AND /G2B' AND C AND B AND A')",
+        "pin": "/Y6",
+        "formula": "/Y6 = NOT(G1 AND /G2A' AND /G2B' AND C AND B AND A')",
         "type": "totem-pole",
         "source": "pages 1, 2 - TI SN54LS138/SN54S138/SN74LS138/SN74S138A datasheet SDLS014 (December 1972, revised March 1988) (function table)"
       },
       {
-        "pin": "Y7",
-        "formula": "Y7 = NOT(G1 AND /G2A' AND /G2B' AND C AND B AND A)",
+        "pin": "/Y7",
+        "formula": "/Y7 = NOT(G1 AND /G2A' AND /G2B' AND C AND B AND A)",
         "type": "totem-pole",
         "source": "pages 1, 2 - TI SN54LS138/SN54S138/SN74LS138/SN74S138A datasheet SDLS014 (December 1972, revised March 1988) (function table)"
       }
