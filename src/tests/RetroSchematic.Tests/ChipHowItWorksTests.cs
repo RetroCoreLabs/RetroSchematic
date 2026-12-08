@@ -742,6 +742,36 @@ namespace RetroSchematic.Tests
         }
 
         [Test]
+        public void The7497_GivesTheDatasheetsStateAndRateTable()
+        {
+            // 7-103 (PDF page 102), TI 1976, state and/or rate function table. Row 1: CLEAR high, STROBE high,
+            // UNITY/CASCADE high gives Y low, Z high, ENABLE high
+            ChipStepper s = new(Chip("7497"));
+            Step97Rate(s, 0);
+            s.Set("/UNITY/CASCADE", true);
+            s.Set("/ENABLE INPUT", true);
+            s.Set("/STROBE", true);
+            s.Set("CLOCK", false);
+            s.Set("CLEAR", true);
+            Settle(s);
+            Assert.That(s.Output("Y") + s.Output("/Z") + s.Output("/ENABLE OUTPUT"), Is.EqualTo("LHH"), "clear row");
+
+            // the counting rows (64 clock pulses each), as F E D C B A: Y, Z and ENABLE pulse counts
+            int[] rates = { 0, 1, 2, 4, 8, 16, 32, 63, 40 };
+            for (int r = 0; r < rates.Length; r++)
+            {
+                Assert.That(Count97(s, rates[r], true), Is.EqualTo(rates[r] + " " + rates[r] + " 1"), "rate " + rates[r]);
+            }
+            // row D: UNITY/CASCADE low keeps Y high through all 64 clocks; Z still gives 63
+            Assert.That(Count97(s, 63, false), Is.EqualTo("64 63 1"), "unity/cascade low");
+            // note E: f out = M * f in / 64 for every M, not only the rows printed
+            for (int m = 0; m < 64; m++)
+            {
+                Assert.That(Count97(s, m, true), Is.EqualTo(m + " " + m + " 1"), "M " + m);
+            }
+        }
+
+        [Test]
         public void The74118_GivesTheDatasheetsTruthTable()
         {
             // 7-99 (scan PDF page 425), TI 1984: S Reset -> Q (each latch): 0 X -> 1, 1 0 -> 0, 1 1 -> Store;
@@ -1014,6 +1044,46 @@ namespace RetroSchematic.Tests
                 a + a, (a | b) + a, (a | nb) + a, a + 15,
             };
             return f[sel];
+        }
+
+        // 7497 rate inputs F E D C B A as a six-bit number, F the high bit (the table's column order)
+        private static void Step97Rate(ChipStepper s, int m)
+        {
+            string[] pins = { "A", "B", "C", "D", "E", "F" };
+            for (int i = 0; i < 6; i++)
+                s.Set(pins[i], ((m >> i) & 1) != 0);
+        }
+
+        // clears the 7497, then runs 64 clock pulses with CLEAR, ENABLE and STROBE low; counts the clock periods
+        // in which Y is high, Z is low and ENABLE OUTPUT is low (each read while the clock is low, where the
+        // rate gates are open), as "Y Z ENABLE"; a level other than H or L fails the test
+        private static string Count97(ChipStepper s, int m, bool unity)
+        {
+            Step97Rate(s, m);
+            s.Set("/UNITY/CASCADE", unity);
+            s.Set("CLOCK", false);
+            s.Set("CLEAR", true);
+            Settle(s);
+            s.Set("CLEAR", false);
+            s.Set("/ENABLE INPUT", false);
+            s.Set("/STROBE", false);
+            int y = 0, z = 0, e = 0;
+            for (int n = 0; n < 64; n++)
+            {
+                s.Set("CLOCK", false);
+                Settle(s);
+                string ys = s.Output("Y"), zs = s.Output("/Z"), es = s.Output("/ENABLE OUTPUT");
+                Assert.That((ys + zs + es).Replace("H", "").Replace("L", ""), Is.Empty, "clock " + n + ": " + ys + zs + es);
+                if (ys == "H")
+                    y++;
+                if (zs == "L")
+                    z++;
+                if (es == "L")
+                    e++;
+                s.Set("CLOCK", true);
+                Settle(s);
+            }
+            return y + " " + z + " " + e;
         }
 
         private static string Q175(ChipStepper s) => s.Output("1Q") + " " + s.Output("/1Q");
