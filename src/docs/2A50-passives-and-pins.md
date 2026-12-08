@@ -11,7 +11,8 @@ The changes are applied to the sheet file (2026-11-23): see "What was applied" a
 
 Every circled number is a pin of the card's one 0-99 connector.
 
-- **Bus circles** (41 of them) match the NORD-10 backwiring list exactly: BA0-BA9 = 32-44,
+- **Bus circles** (36 of them: 16 BD, 10 BA, IOXE, INPUT, CONNECT, LEV10, LEV12, MC, IDENT 6/7,
+  GRANT 8/9; counted again on the drawing 2026-12-08) match the NORD-10 backwiring list exactly: BA0-BA9 = 32-44,
   BD0-BD15 = 10-30, IOXE = 11, LEV10 = 27, LEV12 = 35, MC = 55, INPUT = 15, CONNECT = 23,
   IDENT 6/7, GRANT 8/9. READ. The sheet file has every one right.
 - **(10), (12), (13)** are BD0, BD1, BD2, driven by 5C (8098). The BD numbers have gaps because
@@ -41,9 +42,15 @@ Every circled number is a pin of the card's one 0-99 connector.
 - The three-line symbol is ground (also drawn sideways at the 74153 pins 15). READ.
 - **H** = pulled high through ONE resistor: the "15A9" label, which is chip 15A pin 9. 15A is
   a 75154 line receiver; its pin 9 (R1) is a resistor inside the chip to +5V (about 5 kohm, TI
-  1974 data book page 4-81). Every H input is on this net: 13E.1, 11D.11, 19C.4, 19C.12,
-  17D.3, 17D.11, 15C.4, 15B.10, 7-8C-D.25, 17A.2, 19A.2. **15A.9 is missing from the H net in
-  the sheet file**, so today nothing pulls H high.
+  1974 data book page 4-81). Every H input is on this net: 13E.1, 19C.4, 19C.12,
+  17D.3, 17D.11, 15C.4, 15B.10, 7-8C-D.25, 17A.2, 19A.2. 15A.9 is on the H net in the sheet
+  file (added 2026-11-23, see "What was applied").
+- **An "H" above 11D's input wire** (left of 7-8C-D pin 20): checked at 1200 dpi 2026-12-08. The
+  ODW wire runs to the top input and a dot joins it to the box "12", and an "H" is written above
+  that wire. 11D pin 11 is NOT on H: 11D is a 7402 NOR, and a high input would hold its output
+  (COM 2601 pin 20, the transmit strobe) low for good, so the card could never send. The sheet
+  file has pins 11 and 12 both on ODW (as 2A50-catalogue-map.md reads it). What the "H" means
+  there is OPEN. (An earlier version of this list named 11D.11 as an H input; that was wrong.)
 - **H1** is not a pull-up: it is 3A pin 10, a 7402 NOR with both inputs grounded, so always 1.
   READ.
 
