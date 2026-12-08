@@ -255,7 +255,7 @@ namespace RetroSchematic.Tests
                 Assert.That(Count393(s), Is.EqualTo(want), "count " + n);
                 s.Set("1A", true);
                 Settle(s);
-                Assert.That(Count393(s), Is.EqualTo(want), "a rising A does not count");
+                Assert.That(Count393(s), Is.EqualTo(want), "a rising A does not count X");
             }
         }
 
@@ -359,6 +359,27 @@ namespace RetroSchematic.Tests
                     }
                 }
             }
+        }
+
+        [Test]
+        public void The7493_CountsAndResetsAsTheDatasheetsTables()
+        {
+            // 7-73 (PDF page 72), TI 1976: '93A count sequence 0-15 with QA connected to input B (note C), counting
+            // on the falling edge of input A (bubble on CK); reset/count table: R0(1) R0(2) H H -> L L L L, an L on
+            // either -> count
+            ChipStepper s = new(Chip("7493"));
+            Step93(s, a: true, r1: true, r2: true);
+            Assert.That(Count161(s), Is.EqualTo(0), "H H resets");
+            for (int count = 1; count <= 17; count++)
+            {
+                bool r1 = count % 2 == 0;
+                Step93(s, false, r1, !r1);
+                Assert.That(Count161(s), Is.EqualTo(count % 16), "count " + (count % 16));
+                Step93(s, true, r1, !r1);
+                Assert.That(Count161(s), Is.EqualTo(count % 16), "a rising A does not count");
+            }
+            Step93(s, true, true, true);
+            Assert.That(Count161(s), Is.EqualTo(0), "H H resets from " + (17 % 16));
         }
 
         [Test]
@@ -620,6 +641,22 @@ namespace RetroSchematic.Tests
                     n |= 1 << i;
             }
             return n;
+        }
+
+        // input A and the two reset inputs; QA wired back to input B (datasheet note C), so B follows QA as
+        // it settles
+        private static void Step93(ChipStepper s, bool a, bool r1, bool r2)
+        {
+            s.Set("A", a);
+            s.Set("R0(1)", r1);
+            s.Set("R0(2)", r2);
+            for (int i = 0; i < 6; i++)
+            {
+                string qa = s.Output("QA");
+                if (qa == "H" || qa == "L")
+                    s.Set("B", qa == "H");
+                s.Step();
+            }
         }
 
         // latch 1's set and the common reset; the other five sets held high (not setting)
