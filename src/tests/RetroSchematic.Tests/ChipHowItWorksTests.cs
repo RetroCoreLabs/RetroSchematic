@@ -633,6 +633,73 @@ namespace RetroSchematic.Tests
         }
 
         [Test]
+        public void The8831_GivesTheDatasheetsTruthTable()
+        {
+            // National 1975 Interface book, printed 3-37 (PDF page 110), A channels: disables 0 0 and mode control
+            // 0 0 -> A1 and A2 the same as their inputs; disables 0 0 and either mode control 1 -> A1 the opposite
+            // of its input, A2 the same; either disable 1 -> high impedance. The B channels the same way
+            ChipStepper s = new(Chip("8831"));
+            for (int mode = 0; mode < 4; mode++)
+            {
+                for (int input = 0; input < 2; input++)
+                {
+                    for (int dis = 0; dis < 4; dis++)
+                    {
+                        s.Set("MODE1", (mode & 1) != 0);
+                        s.Set("MODE2", (mode & 2) != 0);
+                        s.Set("A_DIS1", (dis & 1) != 0);
+                        s.Set("A_DIS2", (dis & 2) != 0);
+                        s.Set("B_DIS1", (dis & 1) != 0);
+                        s.Set("B_DIS2", (dis & 2) != 0);
+                        string[] ch = { "A", "B" };
+                        for (int c = 0; c < 2; c++)
+                        {
+                            s.Set("IN_" + ch[c] + "1", input == 1);
+                            s.Set("IN_" + ch[c] + "2", input == 1);
+                            string what = ch[c] + " channels, mode " + mode + ", input " + input + ", disables " + dis;
+                            string same = input == 1 ? "H" : "L";
+                            string opposite = input == 1 ? "L" : "H";
+                            Assert.That(s.Output("OUT_" + ch[c] + "1"), Is.EqualTo(dis != 0 ? "Z" : mode == 0 ? same : opposite), what + ", output 1");
+                            Assert.That(s.Output("OUT_" + ch[c] + "2"), Is.EqualTo(dis != 0 ? "Z" : same), what + ", output 2");
+                        }
+                    }
+                }
+            }
+        }
+
+        [TestCase("8833", false)]
+        [TestCase("8835", true)]
+        public void The8833And8835_GiveTheDatasheetsDescription(string id, bool inverting)
+        {
+            // National 1975 Interface book, printed 3-42 and 3-43 (PDF pages 115, 116): the 8833 is a non-inverting
+            // and the 8835 an inverting quad transceiver; a driver disable input at 2.0 V (high) leaves the bus
+            // output in high impedance, and receiver disable inputs at 2.0 V leave the receiver output disabled
+            string[] ch = { "A", "B", "C", "D" };
+            for (int v = 0; v < 2; v++)
+            {
+                ChipStepper s = new(Chip(id));
+                string pass = (v == 1) != inverting ? "H" : "L";
+                for (int c = 0; c < 4; c++)
+                    s.Set("IN" + ch[c], v == 1);
+                s.Set("DRIVER_DISABLE", false);
+                s.Set("RECEIVER_DISABLE", true);
+                for (int c = 0; c < 4; c++)
+                {
+                    Assert.That(s.Output("BUS" + ch[c]), Is.EqualTo(pass), id + " driver " + ch[c] + ", in " + v);
+                    Assert.That(s.Output("OUT" + ch[c]), Is.EqualTo("Z"), id + " receiver " + ch[c] + " disabled");
+                }
+                // the driver let go, the bus held from outside: the receiver gives it back (inverted on the 8835)
+                s.Set("DRIVER_DISABLE", true);
+                s.Set("RECEIVER_DISABLE", false);
+                for (int c = 0; c < 4; c++)
+                {
+                    s.Set("BUS" + ch[c], v == 1);
+                    Assert.That(s.Output("OUT" + ch[c]), Is.EqualTo(pass), id + " receiver " + ch[c] + ", bus " + v);
+                }
+            }
+        }
+
+        [Test]
         public void The74118_GivesTheDatasheetsTruthTable()
         {
             // 7-99 (scan PDF page 425), TI 1984: S Reset -> Q (each latch): 0 X -> 1, 1 0 -> 0, 1 1 -> Store;
