@@ -906,6 +906,37 @@ namespace RetroSchematic.Tests
         }
 
         [Test]
+        public void The74LS642_GivesTheDatasheetsFunctionTable()
+        {
+            // TI SDLS189 page 1, 'LS642 (inverting, open collector): G L, DIR L -> B data (inverted) to A bus;
+            // G L, DIR H -> A data (inverted) to B bus; G H -> isolation. The side not driven is off (Z)
+            ChipStepper s = new(Chip("74LS642_1"));
+            for (int g = 0; g < 2; g++)
+            {
+                for (int dir = 0; dir < 2; dir++)
+                {
+                    for (int v = 0; v < 2; v++)
+                    {
+                        s.Set("/G", g == 1);
+                        s.Set("DIR", dir == 1);
+                        for (int i = 1; i <= 8; i++)
+                        {
+                            s.Set("A" + i, v == 1);
+                            s.Set("B" + i, v == 1);
+                        }
+                        string inverted = v == 1 ? "L" : "H";
+                        for (int i = 1; i <= 8; i++)
+                        {
+                            string row = "G " + g + ", DIR " + dir + ", data " + v + ", bit " + i;
+                            Assert.That(s.Output("A" + i), Is.EqualTo(g == 0 && dir == 0 ? inverted : "Z"), "A side, " + row);
+                            Assert.That(s.Output("B" + i), Is.EqualTo(g == 0 && dir == 1 ? inverted : "Z"), "B side, " + row);
+                        }
+                    }
+                }
+            }
+        }
+
+        [Test]
         public void The74LS244_GivesTheDatasheetsFunctionTable()
         {
             // TI SDLS144 (sn74s240.pdf, revised 2016), Table 3, SNx4LS244: G L, A L -> Y L; G L, A H -> Y H;
