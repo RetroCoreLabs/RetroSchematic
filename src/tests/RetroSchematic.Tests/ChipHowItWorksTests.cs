@@ -255,7 +255,7 @@ namespace RetroSchematic.Tests
                 Assert.That(Count393(s), Is.EqualTo(want), "count " + n);
                 s.Set("1A", true);
                 Settle(s);
-                Assert.That(Count393(s), Is.EqualTo(want), "a rising A does not count X");
+                Assert.That(Count393(s), Is.EqualTo(want), "a rising A does not count");
             }
         }
 
