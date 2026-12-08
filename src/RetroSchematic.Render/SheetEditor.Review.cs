@@ -204,5 +204,36 @@ namespace RetroSchematic.Render
                 missing.Add(ReviewBoxes.KindGate);
             return missing;
         }
+
+        /// <summary>
+        /// Runs the two page passes that give pin number boxes a question (the command line's
+        /// pin-checks): a number that differs from the same place on the other chips of its type
+        /// (<see cref="PinOwners.AskFromSamePlace"/>), and one whose role in the chip file does not fit
+        /// where it stands or the label read at it (<see cref="PinOwners.AskFromRoles"/>). Never changes
+        /// a number or a verdict; one undo step when anything got a question.
+        /// </summary>
+        /// <returns>
+        /// One line per box that got a question; empty when nothing changed.
+        /// </returns>
+        /// <exception cref="SheetEditException">
+        /// No chip catalogue is loaded.
+        /// </exception>
+        public List<string> AskPinQuestions()
+        {
+            // a check, like the box review: allowed in read-only mode too
+            if (Catalog == null)
+                throw new SheetEditException("No chip catalogue is loaded; the pin roles cannot be read.");
+            // run on a copy first, so a run that asks nothing leaves no undo step
+            Netlist test = NetlistReader.Clone(Root);
+            List<string> lines = PinOwners.AskFromSamePlace(test);
+            lines.AddRange(PinOwners.AskFromRoles(test, Catalog));
+            if (lines.Count == 0)
+                return lines;
+            Snapshot();
+            lines = PinOwners.AskFromSamePlace(Root);
+            lines.AddRange(PinOwners.AskFromRoles(Root, Catalog));
+            Done();
+            return lines;
+        }
     }
 }

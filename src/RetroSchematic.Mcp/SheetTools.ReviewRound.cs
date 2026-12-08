@@ -94,6 +94,19 @@ namespace RetroSchematic.Mcp
         }
 
         /// <summary>
+        /// Runs the pin number checks on the card open in the running window.
+        /// </summary>
+        /// <param name="window">
+        /// The window's process number, or empty when only one runs.
+        /// </param>
+        /// <returns>
+        /// One line per pin number box that got a question, or "No new questions."
+        /// </returns>
+        [McpServerTool(Name = "window_pin_checks"), Description("In the running window, on the card it has open: ask about pin number boxes whose number differs from the same place on the other chips of their type, or whose role in the chip file does not fit where they stand or the label read at them (the command line's pin-checks). Never changes a number or a verdict; one undo step; not saved (save with save_sheet).")]
+        public Task<string> WindowPinChecks([Description("The window's process number from window_list; empty when only one window runs")] string? window = null)
+            => AskControl(window, WindowTopics.PinChecks, "");
+
+        /// <summary>
         /// Picks a review box in the running window.
         /// </summary>
         /// <param name="box">

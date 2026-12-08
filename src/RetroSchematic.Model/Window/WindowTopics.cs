@@ -124,6 +124,14 @@ namespace RetroSchematic.Model
         public const string PhotoCheck = "photo-check";
 
         /// <summary>
+        /// Runs the pin number checks on the card open in the window (the command line's pin-checks): a
+        /// number that differs from the same place on the other chips of its type, or whose role does
+        /// not fit where it stands or the label read at it, gets a question. Never changes a number;
+        /// one undo step; the card is not saved.
+        /// </summary>
+        public const string PinChecks = "pin-checks";
+
+        /// <summary>
         /// The text of the <see cref="Topics"/> answer.
         /// </summary>
         /// <returns>
@@ -149,6 +157,7 @@ namespace RetroSchematic.Model
             sb.Append(Save).Append(": saves the open card file\n");
             sb.Append(UiCommands).Append(": every named command of the window (ui.thing.verb), whether it can be used now, and what it does\n");
             sb.Append(UiRun).Append(": runs one named command as its menu item or button does (argument: the name)\n");
+            sb.Append(PinChecks).Append(": asks about pin numbers that differ from the same place on the other chips of their type, or whose role does not fit where they stand or the label at them; never changes a number, not saved\n");
             return sb.ToString();
         }
     }

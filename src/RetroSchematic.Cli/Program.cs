@@ -660,7 +660,7 @@ namespace RetroSchematic.Cli
                 SheetEditor e = new(netlist, null) { Files = SheetAttachments.Load(args[1]), ReadOnly = false };
                 e.Save(args[1]);
             }
-            Console.WriteLine(lines.Count == 0 ? "No new questions." : $"Wrote {args[1]}: {lines.Count} pin number box(es) got a question");
+            Console.WriteLine(lines.Count == 0 ? "No new questions." : $"Wrote {args[1]}: {lines.Count} question(s) on pin number boxes (one box can get one from each pass)");
             return 0;
         }
 

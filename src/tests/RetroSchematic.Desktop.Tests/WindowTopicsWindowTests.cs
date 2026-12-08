@@ -54,6 +54,37 @@ namespace RetroSchematic.Desktop.Tests
         }
 
         [AvaloniaTest]
+        public void PinChecks_AskInTheWindow_WithOneUndoStep()
+        {
+            MainWindow w = new() { Width = 1400, Height = 900 };
+            w.Show();
+            try
+            {
+                w.OpenSheet(Path.Combine(TestContext.CurrentContext.TestDirectory, "sheets", "nord-10", "1002-registers.rsc"));
+                // the card as settled asks nothing, and a run that asks nothing leaves no undo step
+                Assert.That(w.Answer(WindowTopics.PinChecks, "").Text, Is.EqualTo("No new questions.\n"));
+                Assert.That(w.Session!.Editor.CanUndo, Is.False);
+                // chip 10D (DM8599): the input 4 read as 5, an output, in the input column
+                ReviewBox b = w.Session.Editor.Root.ReviewBoxes![30];
+                Assert.That(b.Code + " " + b.Text, Is.EqualTo("10D 4"));
+                b.Text = "5";
+                WindowReply r = w.Answer(WindowTopics.PinChecks, "");
+                Assert.That(r.Kind, Is.Not.EqualTo(WindowReplyKind.Error), r.Text);
+                Assert.That(r.Text, Does.Contain("pin 5 is an output of the DM8599, but it stands on 10D's input side"));
+                Assert.That(r.Text, Does.Contain("2 question(s) on pin number boxes; not saved"), "one from each pass, on the same box");
+                Assert.That(w.Session.Editor.Root.ReviewBoxes[30].Ask, Is.Not.Null);
+                // the checks run in read-only mode too (like the box review); undo needs edit mode
+                w.Session.Editor.ReadOnly = false;
+                w.Session.Editor.Undo();
+                Assert.That(w.Session.Editor.Root.ReviewBoxes![30].Ask, Is.Null, "one undo takes the questions away");
+            }
+            finally
+            {
+                w.Close();
+            }
+        }
+
+        [AvaloniaTest]
         public void Topics_AnswerFromWhatIsShown()
         {
             MainWindow w = new() { Width = 1400, Height = 900 };

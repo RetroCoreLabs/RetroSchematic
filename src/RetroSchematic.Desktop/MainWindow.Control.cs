@@ -138,6 +138,8 @@ namespace RetroSchematic.Desktop
                     return ControlFindChips(argument);
                 case WindowTopics.PhotoCheck:
                     return ControlPhotoCheck(argument);
+                case WindowTopics.PinChecks:
+                    return ControlPinChecks();
                 case WindowTopics.UiRun:
                     {
                         string? why = RunCommand(argument.Trim());
@@ -273,6 +275,35 @@ namespace RetroSchematic.Desktop
             return WindowReply.FromText("Found " + found.Count.ToString(CultureInfo.InvariantCulture) + " chips on photo " + photo.ToString(CultureInfo.InvariantCulture)
                 + " (board outline " + _frontCornersFrom + "); stored " + stored.ToString(CultureInfo.InvariantCulture) + " not checked, "
                 + ((n.Photos[photo - 1].Chips?.Count ?? 0) - stored).ToString(CultureInfo.InvariantCulture) + " already decided kept.");
+        }
+
+        // the pin number checks on the open card, as the command line's pin-checks, but in the window's
+        // memory with one undo step; the person sees the questions on the pin boxes at once
+        private WindowReply ControlPinChecks()
+        {
+            if (_session == null)
+                return WindowReply.FromError("No card is open.");
+            List<string> lines;
+            try
+            {
+                lines = _session.Editor.AskPinQuestions();
+            }
+            catch (SheetEditException ex)
+            {
+                return WindowReply.FromError(ex.Message);
+            }
+            if (lines.Count == 0)
+                return WindowReply.FromText("No new questions.\n");
+            // as after a verdict (StoreReview): unsaved mark, the review list with the new questions, the page
+            ShowEditState();
+            FillReviewList();
+            if (ReviewOn)
+                ShowReading();
+            StringBuilder sb = new();
+            for (int i = 0; i < lines.Count; i++)
+                sb.Append(lines[i]).Append('\n');
+            sb.Append(lines.Count.ToString(CultureInfo.InvariantCulture)).Append(" question(s) on pin number boxes; not saved (save with save_sheet or File > Save).\n");
+            return WindowReply.FromText(sb.ToString());
         }
 
         // the photo check driven from outside: shows the PCB front, then steps to the next chip not
