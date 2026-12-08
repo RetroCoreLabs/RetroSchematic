@@ -213,6 +213,25 @@ namespace RetroSchematic.Tests
         }
 
         [Test]
+        public void AClockPeriodEntry_IsAClockPeriodCheck_ACycleTimeIsNamed()
+        {
+            // Z80A_CTC.json: "clock period", pin CLK, 250 ns (TcC); the CLK/TRG entry has no minimum
+            ChipCatalog catalog = new(CatalogFolder);
+            System.Collections.Generic.List<TimingLimitCheck> into = new();
+            ChipInfo ctc = catalog.Get("Z80A_CTC")!;
+            Assert.That(ChipTimingLimits.Resolve("clock period", "CLK", "", 250, ctc.Pins, into), Is.Empty);
+            Assert.That(into.Count, Is.EqualTo(1));
+            Assert.That(into[0].Kind, Is.EqualTo(TimingLimitKind.ClockPeriod));
+            Assert.That(into[0].What, Is.EqualTo("clock period"));
+            Assert.That(into[0].MinNs, Is.EqualTo(250));
+
+            // TMS4030.json: two cycle times on CE (470 and 710 ns) by the kind of cycle: not checked
+            into.Clear();
+            Assert.That(ChipTimingLimits.Resolve("cycleTime", "CE", "", 470, catalog.Get("TMS4030")!.Pins, into), Does.StartWith("not a kind the simulator checks"));
+            Assert.That(into, Is.Empty);
+        }
+
+        [Test]
         public void APulseWidthWithTheLevelInThePinWord_IsChecked_OneWithNoLevelIsNamed()
         {
             // 74107.json (TI 1976): "pulse width", pin "CLK high" 20 ns, "CLK low" 47 ns, "/CLR low" 25 ns;

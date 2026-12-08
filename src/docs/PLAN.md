@@ -212,7 +212,8 @@ The engine and its MCP tools are in `Model/Sim/` and docs/MCP-COVERAGE.md. Still
   known, so no IOX can be answered in the simulator yet (B36);
 
 - `timingLimits` entries the simulator does not check (catalog/chips/FORMAT.md, Timing limits the
-  simulator checks): other kinds (cycle times, recovery and release times, output frequencies), a `pulse
+  simulator checks): other kinds (cycle times, which can differ by the kind of cycle on one pin; recovery and release
+  times, output frequencies), a `pulse
   width` whose pin word gives no level (85 entries, such as `CLOCK` or `CLOCK or CLEAR`) and pin
   words that name no exact pin; each run lists them in `timingLimitsNotChecked`;
 - the 7 timing entries still in loose words (7450, 7494, 8553; BUGS.md B23): their pages do not

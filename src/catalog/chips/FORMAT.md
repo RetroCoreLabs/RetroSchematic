@@ -164,7 +164,9 @@ gives none - the path-delay function then uses 0 ns for that minimum and says so
   in the pin word (`CLOCK`, `CLOCK or CLEAR`) is not checked; `max clock frequency`,
   `maxClockFrequency` and `clock frequency` count when `minMHz` is a number (the lowest fmax the
   datasheet guarantees), and are checked as a clock period: two rising edges, or two falling edges,
-  of the pin at least 1000 / minMHz ns apart;
+  of the pin at least 1000 / minMHz ns apart; `clock period` with `minNs` is checked the same way.
+  `cycleTime` is not checked: a chip can give more than one for the same pin (TMS4030: read or write
+  470 ns, read-modify-write 710 ns), and the kind of cycle is not seen on the pin;
 - `pin` is a pin name as the file writes it (`/NAME` for a barred pin), or a name that becomes one
   with a section number in front (`CK` covers `1CK` and `2CK`; `/Q` covers `/1Q`); a setup entry may
   end in ` (high-level data)` or ` (low-level data)`, and is then checked only when the data pin is

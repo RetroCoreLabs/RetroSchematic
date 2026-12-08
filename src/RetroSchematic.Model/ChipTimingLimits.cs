@@ -111,6 +111,7 @@ namespace RetroSchematic.Model
                 case "max clock frequency":
                 case "maxClockFrequency":
                 case "clock frequency":
+                case "clock period":
                     kind = TimingLimitKind.ClockPeriod;
                     break;
                 case "pulse width":
@@ -129,7 +130,7 @@ namespace RetroSchematic.Model
                         return "a pulse width whose pin word does not end in high or low (the level is not given)";
                     }
                 default:
-                    return "not a kind the simulator checks (setup, hold, pulse width high, pulse width low, clock frequency)";
+                    return "not a kind the simulator checks (setup, hold, pulse width high, pulse width low, clock frequency, clock period)";
             }
             if (minNs == null)
                 return "the datasheet gives no minimum";
@@ -203,7 +204,7 @@ namespace RetroSchematic.Model
                     MinNs = minNs.Value,
                     What = refAt >= 0
                         ? what + (dataLevel == 1 ? " (high-level data)" : dataLevel == 0 ? " (low-level data)" : "") + " to " + pins[refAt].Key + (rising ? " rising" : " falling")
-                        : kind == TimingLimitKind.ClockPeriod ? "clock period (from the " + what + ")" : what,
+                        : kind == TimingLimitKind.ClockPeriod && what != "clock period" ? "clock period (from the " + what + ")" : what,
                 };
                 into.Add(c);
             }
