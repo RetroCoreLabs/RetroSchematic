@@ -1168,6 +1168,101 @@ namespace RetroSchematic.Tests
         }
 
         [Test]
+        public void The7490_CountsAndResetsAsTheDatasheetsTables()
+        {
+            // 7-73 (PDF page 72), TI 1976. Reset/count table: R0(1) R0(2) H H with either R9 low -> L L L L;
+            // R9(1) R9(2) H H -> H L L H (nine) whatever R0; otherwise count. BCD sequence (note A: QA wired to
+            // input B, pulses on A): 0 to 9 and round. Bi-quinary sequence (note B: QD wired to input A, pulses on
+            // B): QA QD QC QB = 0000, 0001, 0010, 0011, 0100, 1000, 1001, 1010, 1011, 1100
+            ChipStepper s = new(Chip("7490"));
+            Step90(s, "A", "B", "QA", true, true, true, false, false);
+            Assert.That(Count90(s), Is.EqualTo("LLLL"), "R0 H H, R9 L X");
+            Step90(s, "A", "B", "QA", true, true, true, false, true);
+            Assert.That(Count90(s), Is.EqualTo("LLLL"), "R0 H H, R9 L H");
+            Step90(s, "A", "B", "QA", true, true, true, true, true);
+            Assert.That(Count90(s), Is.EqualTo("HLLH"), "R0 H H, R9 H H: nine");
+            Step90(s, "A", "B", "QA", true, false, false, true, true);
+            Assert.That(Count90(s), Is.EqualTo("HLLH"), "R9 H H alone: nine");
+            Step90(s, "A", "B", "QA", true, true, true, false, false);
+            for (int r = 0; r < 4; r++)
+            {
+                // the four count rows: one input of each pair low
+                bool r01 = r != 0 && r != 2, r02 = r == 0 || r == 2, r91 = r == 1, r92 = r == 3;
+                Step90(s, "A", "B", "QA", true, true, true, false, false);
+                for (int n = 1; n <= 12; n++)
+                {
+                    Step90(s, "A", "B", "QA", false, r01, r02, r91, r92);
+                    Step90(s, "A", "B", "QA", true, r01, r02, r91, r92);
+                    int v = n % 10;
+                    string want = ((v & 8) != 0 ? "H" : "L") + ((v & 4) != 0 ? "H" : "L") + ((v & 2) != 0 ? "H" : "L") + ((v & 1) != 0 ? "H" : "L");
+                    Assert.That(Count90(s), Is.EqualTo(want), "BCD count " + v + ", reset row " + r);
+                }
+            }
+            string[] quinary = { "LLLL", "LLLH", "LLHL", "LLHH", "LHLL", "HLLL", "HLLH", "HLHL", "HLHH", "HHLL" };
+            s = new(Chip("7490"));
+            Step90(s, "B", "A", "QD", true, true, true, false, false);
+            for (int n = 1; n <= 12; n++)
+            {
+                Step90(s, "B", "A", "QD", false, false, false, false, false);
+                Step90(s, "B", "A", "QD", true, false, false, false, false);
+                string got = s.Output("QA") + s.Output("QD") + s.Output("QC") + s.Output("QB");
+                Assert.That(got, Is.EqualTo(quinary[n % 10]), "bi-quinary count " + (n % 10));
+            }
+        }
+
+        [Test]
+        public void The7472_GivesTheDatasheetsFunctionTable()
+        {
+            // 5-22 (PDF page 22), TI 1976: J = J1 J2 J3, K = K1 K2 K3; preset low -> Q H, clear low -> Q L, both low
+            // -> Q and Q-bar H; on a clock pulse J K = L L holds, H L sets, L H clears, H H toggles
+            ChipStepper s = new(Chip("7472"));
+            s.Set("CK", false);
+            s.Set("/PR", true);
+            s.Set("/CLR", false);
+            Settle(s);
+            Assert.That(s.Output("Q") + s.Output("/Q"), Is.EqualTo("LH"), "clear");
+            s.Set("/PR", false);
+            s.Set("/CLR", true);
+            Settle(s);
+            Assert.That(s.Output("Q") + s.Output("/Q"), Is.EqualTo("HL"), "preset");
+            s.Set("/CLR", false);
+            Settle(s);
+            Assert.That(s.Output("Q") + s.Output("/Q"), Is.EqualTo("HH"), "preset and clear both low");
+            s.Set("/PR", true);
+            for (int start = 0; start < 2; start++)
+            {
+                for (int v = 0; v < 64; v++)
+                {
+                    s.Set("/CLR", false);
+                    Settle(s);
+                    s.Set("/CLR", true);
+                    if (start == 1)
+                    {
+                        s.Set("/PR", false);
+                        Settle(s);
+                        s.Set("/PR", true);
+                    }
+                    bool j = true, k = true;
+                    for (int i = 0; i < 3; i++)
+                    {
+                        bool jb = ((v >> i) & 1) != 0, kb = ((v >> (i + 3)) & 1) != 0;
+                        s.Set("J" + (i + 1), jb);
+                        s.Set("K" + (i + 1), kb);
+                        j &= jb;
+                        k &= kb;
+                    }
+                    s.Set("CK", true);
+                    Settle(s);
+                    Assert.That(s.Output("Q"), Is.EqualTo(start == 1 ? "H" : "L"), "nothing changes while the clock is high");
+                    s.Set("CK", false);
+                    Settle(s);
+                    bool want = j && k ? start == 0 : j ? true : k ? false : start == 1;
+                    Assert.That(s.Output("Q") + s.Output("/Q"), Is.EqualTo(want ? "HL" : "LH"), "Q0 " + start + ", J1-3 K1-3 " + v);
+                }
+            }
+        }
+
+        [Test]
         public void The74118_GivesTheDatasheetsTruthTable()
         {
             // 7-99 (scan PDF page 425), TI 1984: S Reset -> Q (each latch): 0 X -> 1, 1 0 -> 0, 1 1 -> Store;
@@ -1620,6 +1715,30 @@ namespace RetroSchematic.Tests
 
         // input A and the two reset inputs; QA wired back to input B (datasheet note C), so B follows QA as
         // it settles
+        // 7490 with one output wired back to the other count input: sets the count input and the reset pins, then
+        // steps, copying the wired output to the input it drives before each step
+        private static void Step90(ChipStepper s, string input, string wiredInput, string wiredFrom, bool level, bool r01, bool r02, bool r91, bool r92)
+        {
+            s.Set(input, level);
+            s.Set("R0(1)", r01);
+            s.Set("R0(2)", r02);
+            s.Set("R9(1)", r91);
+            s.Set("R9(2)", r92);
+            for (int i = 0; i < 8; i++)
+            {
+                string q = s.Output(wiredFrom);
+                if (q == "H" || q == "L")
+                    s.Set(wiredInput, q == "H");
+                s.Step();
+            }
+        }
+
+        // 7490 QD QC QB QA as letters
+        private static string Count90(ChipStepper s)
+        {
+            return s.Output("QD") + s.Output("QC") + s.Output("QB") + s.Output("QA");
+        }
+
         private static void Step93(ChipStepper s, bool a, bool r1, bool r2)
         {
             s.Set("A", a);
