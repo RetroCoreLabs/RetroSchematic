@@ -843,6 +843,61 @@ namespace RetroSchematic.Tests
         }
 
         [Test]
+        public void The74LS244_GivesTheDatasheetsFunctionTable()
+        {
+            // TI SDLS144 (sn74s240.pdf, revised 2016), Table 3, SNx4LS244: G L, A L -> Y L; G L, A H -> Y H;
+            // G H -> Z. Each half has its own G (1G for 1Y1-1Y4, 2G for 2Y1-2Y4)
+            ChipStepper s = new(Chip("74LS244"));
+            for (int g1 = 0; g1 < 2; g1++)
+            {
+                for (int g2 = 0; g2 < 2; g2++)
+                {
+                    for (int a = 0; a < 2; a++)
+                    {
+                        s.Set("/1G", g1 == 1);
+                        s.Set("/2G", g2 == 1);
+                        for (int h = 1; h <= 2; h++)
+                        {
+                            for (int i = 1; i <= 4; i++)
+                                s.Set(h + "A" + i, a == 1);
+                        }
+                        for (int h = 1; h <= 2; h++)
+                        {
+                            bool off = (h == 1 ? g1 : g2) == 1;
+                            for (int i = 1; i <= 4; i++)
+                                Assert.That(s.Output(h + "Y" + i), Is.EqualTo(off ? "Z" : a == 1 ? "H" : "L"), "1G " + g1 + ", 2G " + g2 + ", A " + a + ", " + h + "Y" + i);
+                        }
+                    }
+                }
+            }
+        }
+
+        [Test]
+        public void The75176_GivesTheDatasheetsFunctionTables()
+        {
+            // TI SLLS101I (sn75176b.pdf), page 12. Table 6-1, driver: D H, DE H -> A H, B L; D L, DE H -> A L, B H;
+            // DE L -> A and B Z. Table 6-2, receiver: RE L with A - B at least +0.2 V -> R H, at most -0.2 V -> R L,
+            // in between or open -> unknown; RE H -> Z
+            ChipStepper s = new(Chip("75176"));
+            s.Set("DE", true);
+            s.Set("D", true);
+            Assert.That(s.Output("A") + s.Output("B"), Is.EqualTo("HL"), "D H, DE H");
+            s.Set("D", false);
+            Assert.That(s.Output("A") + s.Output("B"), Is.EqualTo("LH"), "D L, DE H");
+            s.Set("DE", false);
+            Assert.That(s.Output("A") + s.Output("B"), Is.EqualTo("ZZ"), "DE L");
+
+            s.Set("/RE", false);
+            Assert.That(s.Output("R"), Is.EqualTo("X"), "RE L, no input level: unknown");
+            s.Set("APOS", true);
+            Assert.That(s.Output("R"), Is.EqualTo("H"), "RE L, A - B at least +0.2 V");
+            s.Set("APOS", false);
+            Assert.That(s.Output("R"), Is.EqualTo("L"), "RE L, A - B at most -0.2 V");
+            s.Set("/RE", true);
+            Assert.That(s.Output("R"), Is.EqualTo("Z"), "RE H");
+        }
+
+        [Test]
         public void The74118_GivesTheDatasheetsTruthTable()
         {
             // 7-99 (scan PDF page 425), TI 1984: S Reset -> Q (each latch): 0 X -> 1, 1 0 -> 0, 1 1 -> Store;

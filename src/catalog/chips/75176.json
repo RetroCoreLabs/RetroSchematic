@@ -9,7 +9,7 @@
     {
       "document": "TI SN65176B/SN75176B datasheet SLLS101I (July 1985, revised August 2025)",
       "url": "https://www.ti.com/lit/ds/symlink/sn75176b.pdf",
-      "pages": "1, 3, 4, 5, 6, 13",
+      "pages": "1, 3, 4, 5, 6, 12, 13",
       "familyUsed": "SN75176B"
     }
   ],
@@ -108,7 +108,6 @@
   "timing": [],
   "timingLimits": [],
   "unknown": [
-    "The driver function table (section 6.3.1, page 12) was not read; the driver direction (A = D, B = NOT D) is read from the simplified schematic on page 1 (open bubble on the B output) and the note on page 4 that A is the non-inverting terminal.",
     "Timing, timing limits and electrical figures of the plain 75176: the datasheet read is for the 75176B only, so they are in the revision B set (revisions) and not known for the plain part."
   ],
   "notes": "The card drawing names the pins EB (pin 3, drive enable), D (pin 4), EY~ (pin 2, receive enable), Y (pin 1), B and B~ (pins 6, 7). The datasheet gives no minimum delays.",
@@ -136,7 +135,7 @@
           ],
           "disabled": "Z"
         },
-        "source": "page 1 - TI SN65176B/SN75176B datasheet SLLS101I (July 1985, revised August 2025) (simplified schematic)"
+        "source": "pages 1 and 12 - TI SN65176B/SN75176B datasheet SLLS101I (July 1985, revised August 2025) (simplified schematic; Table 6-1, driver function)"
       },
       {
         "pin": "B",
@@ -151,7 +150,7 @@
           ],
           "disabled": "Z"
         },
-        "source": "page 1 - TI SN65176B/SN75176B datasheet SLLS101I (July 1985, revised August 2025) (simplified schematic)"
+        "source": "pages 1 and 12 - TI SN65176B/SN75176B datasheet SLLS101I (July 1985, revised August 2025) (simplified schematic; Table 6-1, driver function)"
       },
       {
         "pin": "R",
@@ -178,7 +177,7 @@
         {
           "document": "TI SN65176B/SN75176B datasheet SLLS101I (July 1985, revised August 2025)",
           "url": "https://www.ti.com/lit/ds/symlink/sn75176b.pdf",
-          "pages": "1, 3, 4, 5, 6, 13",
+          "pages": "1, 3, 4, 5, 6, 12, 13",
           "familyUsed": "SN75176B"
         }
       ],
