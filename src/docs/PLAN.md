@@ -2,13 +2,15 @@
 
 Outstanding work only. Finished items are deleted.
 
-**Next:** the label run on card 1002 (item 1 below). Chips with behaviour in the catalogue all have a test against their datasheet table; the 8820 has no table (its strobe level is read from the transistor drawing, see its unknown list), and AD558, AM9517, HP5082-7433, ICL7660, the three PALs, TL061, VP5 and Z80A CTC have no behaviour yet.
+**Next:** board photo checks a quarter-turned board (item 2 below). Chips with behaviour in the catalogue all have a test against their datasheet table; the 8820 has no table (its strobe level is read from the transistor drawing, see its unknown list), and AD558, AM9517, HP5082-7433, ICL7660, the three PALs, TL061, VP5 and Z80A CTC have no behaviour yet.
 
 ## Help the person catch misread and misdrawn pins (Ronny, 2026-12-07; in this order)
 
-1. **The label at a pin**: built (readers give `labels`, textreview.py keeps agreed ones, the role
-   pass asks when one does not fit the pin's role). Left: a first run with labels on a real page
-   (card 1002 page 1) to see how often the readers read them and whether the questions are right.
+1. **The label at a pin**: built and run once on card 1002 page 1 (2026-12-08, results in
+   tools/recognition/README.md: 231 of 404 pin boxes get a label, the role pass rightly asks
+   nothing). Left: a written form for a subscript (RB1 with subscript 1 is read "RB11"), and the
+   letter O against the digit 0, before labels can be matched to signal names; box 210 on that page
+   is a connector circle stored as a pin box.
 2. **Board photo checks the chip at a position**: the comparison of the print on the photo with the
    drawing is built (PhotoCheck). The outline finder now finds the 1002 newer photo within 25 px of
    the corners set by hand (it gave up before). Left: a board photographed turned a quarter (card

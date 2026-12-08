@@ -57,7 +57,17 @@ same order, the text written on the line at that pin (`GND`, `+5V`, `H`, a signa
 `IDENT2`, or `""` when there is none). A label both readers read the same is kept on the pin box
 (`label`). The app's role pass then asks about a pin whose label does not fit its role in the chip
 file: ground or +5V at an output, the wrong supply at a supply pin, a signal name at a supply pin.
-GND or H at an input is a tied input and fits. Not run on a real page yet.
+GND or H at an input is a tied input and fits. A label either reader marked unsure (`?`) is not kept.
+
+First run, card 1002 page 1 (2026-12-08): two blind readers, 404 pin boxes, each crop the box and
+the line leaving the chip. Both readers gave a label at 281 boxes; 231 are kept (the same text, neither
+unsure); 22 differ, 12 of them only by the letter O against the digit 0 (AAO0 / AA00). Kept: 23 GND,
+the rest signal names; no +5V or H alone. The role pass asks nothing, and that is right: every GND
+stands at an input or an enable (the 74150 E0 and strobe, 74151 D0 and strobe, 74157 strobe, 74181
+S1 and S2), checked against the chip files by hand. Twelve kept labels checked against the page by
+eye were right. Open: the readers write a subscript as a plain digit, so RB1 with subscript 1 is
+"RB11", the same as a signal RB11; a written form for the subscript is needed before labels are
+matched to signal names. Box 210 holds a connector circle (63), not a pin number.
 
 ## Running an improvement round
 

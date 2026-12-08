@@ -7,9 +7,9 @@ Usage: python -I textreview.py <boxes.json> <readerA.json> <readerB.json> <out.j
                optional "circles": the connector circles, optional "gates": the gate symbols
   chips.json   [{"code": "5E", "type": "74151", "box": [x0,y0,x1,y1]}, ...] as read from the page
                optional "labels": per pin box, the text on the line at the pin ("GND", "+5V", "H", a
-               signal name, "" for none), same order as "pins"
+               signal name, "" for none), same order as "pins"; a trailing ? = unsure
   out.json     one entry per box: text, state (agreed / ask / not-text / double), why; a pin entry
-               has "label" when both readers read the same text at the pin
+               has "label" when both readers read the same text at the pin and neither was unsure
 
 Rules (2026-12-02, from card 1002):
   - two boxes round the same text (the small one inside the big one) are one; the smaller is kept;
@@ -103,7 +103,10 @@ def labels(res, a, b):
         raise SystemExit(f"{len(res)} pin boxes but {len(a)} and {len(b)} labels")
     for i, e in enumerate(res):
         la, lb = a[i].strip(), b[i].strip()
-        if la and la == lb and e["state"] in ("agreed", "ask"):
+        # an unsure label is not kept, as an unsure pin number is not agreed: "GND?" kept as it is would
+        # read as a signal name in the role pass and hide a ground on an output (card 1002 run,
+        # 2026-12-08: 28 of 259 labels both readers read the same had a ?)
+        if la and la == lb and "?" not in la and e["state"] in ("agreed", "ask"):
             e["label"] = la
 
 
