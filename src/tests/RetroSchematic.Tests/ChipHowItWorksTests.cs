@@ -1036,6 +1036,88 @@ namespace RetroSchematic.Tests
         }
 
         [Test]
+        public void The8553_GivesTheDatasheetsTruthTable()
+        {
+            // National 1976 TTL book 3-70 (PDF page 415), READ and WRITE meaning both inputs:
+            //  CLEAR H, ENABLE L, READ L, WRITE H -> enter L, bus L;  CLEAR H, ENABLE L, READ L, WRITE L -> enter L, Hi-Z;
+            //  CLEAR L, READ H, WRITE H -> nothing, Hi-Z;  CLEAR L, ENABLE H -> nothing, Hi-Z;
+            //  CLEAR L, ENABLE L, WRITE L -> write (the latches take the bus);  CLEAR L, ENABLE L, READ L, WRITE H -> read
+            ChipStepper s = new(Chip("8553"));
+            int[] words = { 0xA5, 0x3C };
+            s.Set("CLEAR", false);
+            s.Set("/ENABLE", false);
+            s.Set("/READ1", true);
+            s.Set("/READ2", true);
+            for (int w = 0; w < words.Length; w++)
+            {
+                SetIo8553(s, words[w]);
+                s.Set("/WRITE1", false);
+                s.Set("/WRITE2", false);
+                Settle(s);
+                s.Set("/WRITE1", true);
+                s.Set("/WRITE2", true);
+                Settle(s);
+                // nothing: READ H, WRITE H; the bus is free (Hi-Z) and other levels on it change nothing
+                SetIo8553(s, ~words[w]);
+                Settle(s);
+                Read8553(s, "Z", "nothing, word " + w);
+                s.Set("/READ1", false);
+                s.Set("/READ2", false);
+                Settle(s);
+                for (int i = 1; i <= 8; i++)
+                    Assert.That(s.Output("IO" + i), Is.EqualTo(((words[w] >> (i - 1)) & 1) != 0 ? "H" : "L"), "read word " + w + ", IO" + i);
+                // only one READ low is not a read
+                s.Set("/READ2", true);
+                Settle(s);
+                Read8553(s, "Z", "one READ high, word " + w);
+                // ENABLE H: nothing, Hi-Z, even with both READ low and both WRITE low
+                s.Set("/READ2", false);
+                s.Set("/ENABLE", true);
+                Settle(s);
+                Read8553(s, "Z", "ENABLE H, word " + w);
+                s.Set("/WRITE1", false);
+                s.Set("/WRITE2", false);
+                Settle(s);
+                s.Set("/WRITE1", true);
+                s.Set("/WRITE2", true);
+                s.Set("/ENABLE", false);
+                Settle(s);
+                for (int i = 1; i <= 8; i++)
+                    Assert.That(s.Output("IO" + i), Is.EqualTo(((words[w] >> (i - 1)) & 1) != 0 ? "H" : "L"), "a write with ENABLE H took nothing, IO" + i);
+                s.Set("/READ1", true);
+                s.Set("/READ2", true);
+            }
+            // CLEAR H while reading: enter L, the bus shows L
+            s.Set("/READ1", false);
+            s.Set("/READ2", false);
+            s.Set("CLEAR", true);
+            Settle(s);
+            Read8553(s, "L", "clear while reading");
+            s.Set("CLEAR", false);
+            Settle(s);
+            Read8553(s, "L", "cleared");
+            // CLEAR H with WRITE L: enter L, Hi-Z
+            SetIo8553(s, 0xFF);
+            s.Set("/WRITE1", false);
+            s.Set("/WRITE2", false);
+            Settle(s);
+            s.Set("/WRITE1", true);
+            s.Set("/WRITE2", true);
+            Settle(s);
+            Read8553(s, "H", "written all H");
+            s.Set("/WRITE1", false);
+            s.Set("/WRITE2", false);
+            s.Set("CLEAR", true);
+            Settle(s);
+            Read8553(s, "Z", "clear while writing: Hi-Z");
+            s.Set("CLEAR", false);
+            s.Set("/WRITE1", true);
+            s.Set("/WRITE2", true);
+            Settle(s);
+            Read8553(s, "L", "clear while writing entered L");
+        }
+
+        [Test]
         public void The74LS244_GivesTheDatasheetsFunctionTable()
         {
             // TI SDLS144 (sn74s240.pdf, revised 2016), Table 3, SNx4LS244: G L, A L -> Y L; G L, A H -> Y H;
@@ -2645,6 +2727,18 @@ namespace RetroSchematic.Tests
             Settle(s);
             Assert.That(s.Output("1Y"), Is.EqualTo("L"), row + ", 1Y with C low");
             Assert.That(s.Output("/1Y"), Is.EqualTo("H"), row + ", /1Y with C low");
+        }
+
+        private static void SetIo8553(ChipStepper s, int word)
+        {
+            for (int i = 1; i <= 8; i++)
+                s.Set("IO" + i, ((word >> (i - 1)) & 1) != 0);
+        }
+
+        private static void Read8553(ChipStepper s, string want, string row)
+        {
+            for (int i = 1; i <= 8; i++)
+                Assert.That(s.Output("IO" + i), Is.EqualTo(want), row + ", IO" + i);
         }
 
         private static void Step93(ChipStepper s, bool a, bool r1, bool r2)
