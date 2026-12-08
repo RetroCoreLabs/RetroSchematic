@@ -61,6 +61,8 @@ namespace RetroSchematic.Model
                     throw new ArgumentException($"{name} entry {i + 1}: no box, or the state '{state}' is not known.");
                 string text = e.TryGetProperty("text", out JsonElement t) ? t.GetString() ?? "" : "";
                 string why = e.TryGetProperty("why", out JsonElement w) ? w.GetString() ?? "" : "";
+                // the text on the line at a pin, when both readers read the same (textreview.py "label")
+                string label = e.TryGetProperty("label", out JsonElement l) ? l.GetString() ?? "" : "";
                 boxes.Add(new ReviewBox
                 {
                     Source = source,
@@ -71,6 +73,7 @@ namespace RetroSchematic.Model
                     Kind = kind,
                     Text = text.Length > 0 ? text : null,
                     Ask = state == "ask" ? (why.Length > 0 ? why : "asked") : null,
+                    Label = label.Length > 0 ? label : null,
                     Finder = finder,
                 });
             }

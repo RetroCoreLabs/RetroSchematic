@@ -163,6 +163,17 @@ namespace RetroSchematic.Model
         /// both readers gave the same text and no rule speaks against it (which is not a person's check).
         /// </summary>
         public string? Ask { get; set; }
+
+        /// <summary>
+        /// Gets or sets, for a <c>pin</c> box, the text both readers read on the line at the pin: a supply
+        /// (<c>GND</c>, <c>+5V</c>, <c>H</c>) or a signal name; null when none was read or the readers differed.
+        /// </summary>
+        /// <remarks>
+        /// The role pass (<see cref="PinOwners.AskFromRoles"/>) compares it with the pin's role in the chip file:
+        /// a supply on an output, ground on a supply pin, or a signal name on a supply pin points at a misread
+        /// pin number.
+        /// </remarks>
+        public string? Label { get; set; }
     }
 
     /// <summary>

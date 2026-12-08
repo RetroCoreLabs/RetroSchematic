@@ -223,6 +223,44 @@ namespace RetroSchematic.Tests
         }
 
         [Test]
+        public void AskFromRoles_AsksWhenTheLabelAtAPin_DoesNotFitItsRole()
+        {
+            ChipCatalog catalog = new(ChipCatalog.Find(Sheets)!);
+            Netlist n = NetlistReader.ReadFile(Path.Combine(Sheets, "nord-10", "1002-registers.rsc"));
+            Assert.That(PinOwners.AskFromRoles(n, catalog), Is.Empty);
+            // chip 10D (DM8599): pin 4 an input, pin 5 an output, pin 7 an output
+            int input = -1, output = -1, other = -1;
+            for (int i = 0; i < n.ReviewBoxes!.Count; i++)
+            {
+                ReviewBox b = n.ReviewBoxes[i];
+                if (b.Code != "10D" || b.Kind != ReviewBoxes.KindPin || b.State != ReviewState.NotChecked)
+                    continue;
+                if (b.Text == "4")
+                    input = i;
+                else if (b.Text == "5")
+                    output = i;
+                else if (b.Text == "7")
+                    other = i;
+            }
+            Assert.That(input >= 0 && output >= 0 && other >= 0, Is.True, "10D has not-checked boxes for pins 4, 5 and 7");
+            // GND at an input is a tied input and fits; GND at an output does not; a signal name at an output fits
+            n.ReviewBoxes[input].Label = "GND";
+            n.ReviewBoxes[output].Label = "GND";
+            n.ReviewBoxes[other].Label = "S2";
+            List<string> lines = PinOwners.AskFromRoles(n, catalog);
+            for (int i = 0; i < lines.Count; i++)
+                TestContext.Out.WriteLine(lines[i]);
+            Assert.That(lines, Has.Count.EqualTo(1));
+            Assert.That(n.ReviewBoxes[output].Ask, Is.EqualTo("pin 5 is an output of the DM8599, but GND is written at it: misread? (by the pin's role)"));
+            Assert.That(n.ReviewBoxes[input].Ask, Is.Null);
+            Assert.That(n.ReviewBoxes[other].Ask, Is.Null);
+            Assert.That(PinOwners.AskFromRoles(n, catalog), Is.Empty, "a second run changes nothing");
+            // the label goes through a write and a read
+            Netlist back = NetlistReader.Parse(NetlistReader.Write(n));
+            Assert.That(back.ReviewBoxes![output].Label, Is.EqualTo("GND"));
+        }
+
+        [Test]
         public void TrainingLine_SaysPerPageWhichKindsCountForTraining()
         {
             Netlist n = NetlistReader.ReadFile(Path.Combine(Sheets, "nord-10", "1002-registers.rsc"));

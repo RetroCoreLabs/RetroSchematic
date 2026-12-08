@@ -6,7 +6,10 @@ Usage: python -I textreview.py <boxes.json> <readerA.json> <readerB.json> <out.j
   reader*.json {"pins": ["13", "5?", "-", ...], "codes": [...]}, same order; ? = unsure, - = no such text
                optional "circles": the connector circles, optional "gates": the gate symbols
   chips.json   [{"code": "5E", "type": "74151", "box": [x0,y0,x1,y1]}, ...] as read from the page
-  out.json     one entry per box: text, state (agreed / ask / not-text / double), why
+               optional "labels": per pin box, the text on the line at the pin ("GND", "+5V", "H", a
+               signal name, "" for none), same order as "pins"
+  out.json     one entry per box: text, state (agreed / ask / not-text / double), why; a pin entry
+               has "label" when both readers read the same text at the pin
 
 Rules (2026-12-02, from card 1002):
   - two boxes round the same text (the small one inside the big one) are one; the smaller is kept;
@@ -91,6 +94,19 @@ def judge(box, a, b, pattern, is_pin):
     return out
 
 
+def labels(res, a, b):
+    """the text on the line at each pin, kept when both readers read the same; the C# role pass compares it
+    with the pin's role (a supply on an output, a signal name on a supply pin: a misread pin number?)"""
+    if a is None or b is None:
+        return
+    if not (len(a) == len(b) == len(res)):
+        raise SystemExit(f"{len(res)} pin boxes but {len(a)} and {len(b)} labels")
+    for i, e in enumerate(res):
+        la, lb = a[i].strip(), b[i].strip()
+        if la and la == lb and e["state"] in ("agreed", "ask"):
+            e["label"] = la
+
+
 def chip_pins(typ):
     """the pin numbers of a chip type, or None when the catalogue has no such type (DM8599 = 8599)"""
     for name in (typ, re.sub(r"^DM", "", typ)):
@@ -145,6 +161,7 @@ def main():
     letters = sys.argv[5] if len(sys.argv) > 5 else "ABCDE"
     res = {"pins": judge(box["pins"], A["pins"], B["pins"], r"[1-9]\d?", True),
            "codes": judge(box["codes"], A["codes"], B["codes"], r"(?:[1-9]|1\d)[" + letters + "]", False)}
+    labels(res["pins"], A.get("labels"), B.get("labels"))
     if len(sys.argv) > 6:
         miss = owners(res["pins"], json.load(open(sys.argv[6])), box.get("circles", []), box.get("gates", []))
         print("chip types not in the catalogue:", sorted(miss))

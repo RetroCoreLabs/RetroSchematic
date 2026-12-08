@@ -1565,6 +1565,10 @@
             "type": "string",
             "description": "For a pin or code box: why a person must look at it."
           },
+          "label": {
+            "type": "string",
+            "description": "For a pin box: the text both readers read on the line at the pin (GND, +5V, H, a signal name), when they agreed."
+          },
           "state": {
             "enum": [
               "not-checked",

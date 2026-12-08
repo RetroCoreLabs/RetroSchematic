@@ -52,6 +52,13 @@ lists: on 12B the 5 at the right is a 15 whose 1 the box cut off; on 18-19BC a 6
 the drawing seems to print 15 twice (open). Agreed boxes are not checked by a
 person.
 
+**The label at a pin (2026-12-08).** Each reader may also give `labels`: for every pin box, in the
+same order, the text written on the line at that pin (`GND`, `+5V`, `H`, a signal name such as
+`IDENT2`, or `""` when there is none). A label both readers read the same is kept on the pin box
+(`label`). The app's role pass then asks about a pin whose label does not fit its role in the chip
+file: ground or +5V at an output, the wrong supply at a supply pin, a signal name at a supply pin.
+GND or H at an input is a tied input and fits. Not run on a real page yet.
+
 ## Running an improvement round
 
 For a person or an LLM agent. One round = make drafts, score them, find the biggest loss, fix

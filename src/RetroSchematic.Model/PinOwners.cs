@@ -411,6 +411,10 @@ namespace RetroSchematic.Model
                         why = "pin " + b.Text + " is an output of the " + type + ", but it stands on " + code + "'s input side: misread? (" + RoleMark + ")";
                     else if (outSide >= 0 && side >= 0 && role is "input" or "clock" or "enable" && side == outSide)
                         why = "pin " + b.Text + " is an input of the " + type + ", but it stands on " + code + "'s output side: misread? (" + RoleMark + ")";
+                    // the text read at the pin (GND, +5V, a signal name) against the pin's role
+                    string? said = LabelWhy(b.Label, role, b.Text!, type);
+                    if (said != null)
+                        why = why == null ? said : why + "; " + said;
                     if (why == null)
                         continue;
                     b.Ask = b.Ask == null ? why : b.Ask + "; " + why;
@@ -418,6 +422,29 @@ namespace RetroSchematic.Model
                 }
             }
             return done;
+        }
+
+        // why the text read on the line at a pin does not fit the pin's role, or null when it fits or nothing was
+        // read: ground or +5V at an output (a short when the output drives the other level), the wrong supply at a
+        // supply pin, a signal name at a supply pin. H (tied high, often through a resistor) is only wrong at ground.
+        private static string? LabelWhy(string? label, string role, string number, string type)
+        {
+            if (string.IsNullOrEmpty(label) || role.Length == 0)
+                return null;
+            bool ground = label is "GND" or "0V";
+            bool high = label is "+5V" or "5V" or "VCC";
+            bool tiedHigh = label.Length >= 1 && label[0] == 'H' && (label.Length == 1 || char.IsDigit(label[1]));
+            bool supply = ground || high || tiedHigh || CardReadings.Supply.Contains(label);
+            string at = "pin " + number + " is ";
+            if (role == "output" && (ground || high))
+                return at + "an output of the " + type + ", but " + label + " is written at it: misread? (" + RoleMark + ")";
+            if (role == "power" && (ground || tiedHigh))
+                return at + "the " + type + "'s supply pin, but " + label + " is written at it: misread? (" + RoleMark + ")";
+            if (role == "ground" && (high || tiedHigh))
+                return at + "the " + type + "'s ground pin, but " + label + " is written at it: misread? (" + RoleMark + ")";
+            if ((role == "power" || role == "ground") && !supply)
+                return at + "the " + type + "'s " + (role == "power" ? "supply" : "ground") + " pin, but the signal " + label + " is written at it: misread? (" + RoleMark + ")";
+            return null;
         }
 
         // 0 when x is in the left column, 1 in the right column, -1 between them

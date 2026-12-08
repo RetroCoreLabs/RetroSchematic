@@ -912,6 +912,7 @@ part and never changes what is connected. Once checked they are training data fo
 | `x`, `y`, `width`, `height` | the box now, in pixels of the source picture (the fixed box when `state` is `fixed`) |
 | `kind` | what the finder says is in it: `chip` (a whole chip drawn as one box) or `gate` (one gate symbol) |
 | `text`, `ask` | for a `pin` (pin number) or `code` (position code) box only: the text in it, and why a person must look at it (no `ask`: two readers agreed, which is not a person's check) |
+| `label` | for a `pin` box only: the text both readers read on the line at the pin (`GND`, `+5V`, `H`, a signal name); left out when none was read or the readers differed. The role pass compares it with the pin's role in the chip file |
 | `gate` | for a `gate` box only: the gate symbol the finder says it is (`nand`, `nor`, `not`, `and`, `or`, `and-or-invert`, `buffer`, `other`) |
 | `code`, `type` | the position code and the catalogue chip type the finder read, when it read one |
 | `score` | how sure the finder was, 0..1 |

@@ -2,7 +2,7 @@
 
 Outstanding work only. Finished items are deleted.
 
-**Next:** the label at a pin (item 3 below).
+**Next:** the board photo check (item 4 below).
 
 ## Help the person catch misread and misdrawn pins (Ronny, 2026-12-07; in this order)
 
@@ -12,8 +12,9 @@ Outstanding work only. Finished items are deleted.
    exceptions. Left: an owner's decision on outputs whose bubble is part of the gate symbol and
    do not mean "active low" - plain gates (7400, 7402, 7404 ...), line drivers and receivers
    (75107, 75150, 75361, MC8T26A, AM29864, 75176) and the 74170 data outputs.
-3. **The label at a pin** (GND, +5V, a signal name): the readers also read it, and the rules
-   compare it with the pin's role in the chip file, as one more check on the pin number.
+3. **The label at a pin**: built (readers give `labels`, textreview.py keeps agreed ones, the role
+   pass asks when one does not fit the pin's role). Left: a first run with labels on a real page
+   (card 1002 page 1) to see how often the readers read them and whether the questions are right.
 4. **Board photo checks the chip at a position**: for a chip at 12A, look at that place on the
    component-side photo and read the type printed on the package. First check the photo's board
    outline against the board's real edges: the outline finder is exact on some photos and far
