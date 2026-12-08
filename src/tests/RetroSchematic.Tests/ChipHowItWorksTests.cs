@@ -771,6 +771,31 @@ namespace RetroSchematic.Tests
             }
         }
 
+        // TI 1976 section 5 pin assignments, "positive logic": 7411 Y = ABC (5-9), 7413 Y = NOT ABCD (5-9),
+        // 7414 Y = NOT A (5-9), 7416 Y = NOT A and 7417 Y = A (5-10), 7438 Y = NOT AB (5-13). Every gate, every input
+        [TestCase("7411", 3, 3, false)]
+        [TestCase("7413", 2, 4, true)]
+        [TestCase("7414", 6, 1, true)]
+        [TestCase("7416", 6, 1, true)]
+        [TestCase("7417", 6, 1, false)]
+        [TestCase("7438", 4, 2, true)]
+        public void TheGate_IsTheDatasheetsPositiveLogic(string id, int gates, int inputs, bool inverting)
+        {
+            ChipStepper s = new(Chip(id));
+            string letters = "ABCD";
+            for (int g = 1; g <= gates; g++)
+            {
+                for (int v = 0; v < (1 << inputs); v++)
+                {
+                    for (int i = 0; i < inputs; i++)
+                        s.Set(g + letters.Substring(i, 1), ((v >> i) & 1) != 0);
+                    bool all = v == (1 << inputs) - 1;
+                    string want = all != inverting ? "H" : "L";
+                    Assert.That(s.Output(g + "Y"), Is.EqualTo(want), id + " gate " + g + ", inputs " + v);
+                }
+            }
+        }
+
         [Test]
         public void The74118_GivesTheDatasheetsTruthTable()
         {
