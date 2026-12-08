@@ -2,7 +2,7 @@
 
 Outstanding work only. Finished items are deleted.
 
-**Next:** check each chip the cards use against its datasheet table (owner, 2026-12-08), then the label run on card 1002 (item 1 below).
+**Next:** the label run on card 1002 (item 1 below). Chips with behaviour in the catalogue all have a test against their datasheet table; the 8820 has no table (its strobe level is read from the transistor drawing, see its unknown list), and AD558, AM9517, HP5082-7433, ICL7660, the three PALs, TL061, VP5 and Z80A CTC have no behaviour yet.
 
 ## Help the person catch misread and misdrawn pins (Ronny, 2026-12-07; in this order)
 
