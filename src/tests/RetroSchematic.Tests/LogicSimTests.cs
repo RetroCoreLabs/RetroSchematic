@@ -161,6 +161,70 @@ namespace RetroSchematic.Tests
         }
 
         /// <summary>
+        /// The 3101 RAM follows its truth table: a write and an unselected chip hold the outputs high, a read gives
+        /// the complement of the word written.
+        /// </summary>
+        [Test]
+        public void The3101_FollowsItsTruthTable()
+        {
+            // Intel 1976 Data Catalog 2-87 (PDF page 97): CS L, WE L -> write, output HIGH; CS L, WE H -> read,
+            // output the complement of the written data; CS H -> output HIGH. Open collector, so HIGH reads Z here
+            LogicSim sim = Sim(new[] { "U1 3101" }, new[]
+            {
+                "A0:U1.1 P.1", "A1:U1.15 P.2", "A2:U1.14 P.3", "A3:U1.13 P.4", "CS:U1.2 P.5", "WE:U1.3 P.6",
+                "D1:U1.4 P.7", "D2:U1.6 P.8", "D3:U1.10 P.9", "D4:U1.12 P.10",
+                "O1:U1.5", "O2:U1.7", "O3:U1.9", "O4:U1.11", "VCC:U1.16", "GND:U1.8",
+            });
+            int[] addresses = { 0x0, 0x5, 0xA, 0xF };
+            int[] words = { 0x3, 0x9, 0xC, 0x6 };
+            System.Collections.Generic.List<string> steps = new() { "set P.5 0", "set P.6 1" };
+            for (int n = 0; n < addresses.Length; n++)
+            {
+                for (int i = 0; i < 4; i++)
+                {
+                    steps.Add("set P." + (i + 1) + " " + ((addresses[n] >> i) & 1));
+                    steps.Add("set P." + (i + 7) + " " + ((words[n] >> i) & 1));
+                }
+                steps.Add("set P.6 0");
+                steps.Add("stable");
+                // writing: the outputs are high
+                AddRead3101(steps, 0x0);
+                steps.Add("set P.6 1");
+                steps.Add("stable");
+            }
+            for (int n = 0; n < addresses.Length; n++)
+            {
+                for (int i = 0; i < 4; i++)
+                    steps.Add("set P." + (i + 1) + " " + ((addresses[n] >> i) & 1));
+                steps.Add("stable");
+                AddRead3101(steps, words[n]);
+            }
+            // not selected: high, whatever WE does; other data on the inputs
+            steps.Add("set P.5 1");
+            for (int i = 0; i < 4; i++)
+                steps.Add("set P." + (i + 7) + " " + (1 - ((words[3] >> i) & 1)));
+            steps.Add("stable");
+            AddRead3101(steps, 0x0);
+            steps.Add("set P.6 0");
+            steps.Add("stable");
+            AddRead3101(steps, 0x0);
+            // a write while not selected stores nothing: the last address still reads its own word
+            steps.Add("set P.6 1");
+            steps.Add("set P.5 0");
+            steps.Add("stable");
+            AddRead3101(steps, words[3]);
+            SimScriptResult r = SimScript.Run(sim, string.Join("\n", steps));
+            Assert.That(r.Failures, Is.Empty, string.Join("\n", r.Failures) + "\n" + r.Steps);
+        }
+
+        // a 3101 output is low for a stored 1 (the complement) and lets go (Z) for a stored 0
+        private static void AddRead3101(System.Collections.Generic.List<string> steps, int word)
+        {
+            for (int i = 0; i < 4; i++)
+                steps.Add("expect O" + (i + 1) + " " + (((word >> i) & 1) != 0 ? "0" : "Z"));
+        }
+
+        /// <summary>
         /// The DM8599 RAM follows its truth table: a write (ME and WE low) and a hold (ME high) leave the
         /// three-state outputs in high impedance; a read (ME low, WE high) gives the stored word inverted.
         /// </summary>
