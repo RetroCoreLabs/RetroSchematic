@@ -236,12 +236,14 @@ namespace RetroSchematic.Tests
             Assert.That(s.Output("1Q"), Is.EqualTo("Z"), "374 H X X");
         }
 
-        [Test]
-        public void The74LS393_CountsAsTheDatasheetsSequence()
+        [TestCase("74LS393")]
+        [TestCase("74393")]
+        public void The74LS393_CountsAsTheDatasheetsSequence(string id)
         {
             // 7-490 (PDF page 489), TI 1976: '393 count sequence QD QC QB QA from 0 (LLLL) to 15 (HHHH), counting on
-            // the falling edge of input A (bubble on T in the block diagram); CLEAR high resets all four outputs low
-            ChipStepper s = new(Chip("74LS393"));
+            // the falling edge of input A (bubble on T in the block diagram); CLEAR high resets all four outputs low.
+            // The SN74393 and SN74LS393 share the page, so both catalogue files get the same check
+            ChipStepper s = new(Chip(id));
             s.Set("1A", true);
             s.Set("1CLEAR", true);
             Settle(s);
@@ -792,6 +794,50 @@ namespace RetroSchematic.Tests
                     bool all = v == (1 << inputs) - 1;
                     string want = all != inverting ? "H" : "L";
                     Assert.That(s.Output(g + "Y"), Is.EqualTo(want), id + " gate " + g + ", inputs " + v);
+                }
+            }
+        }
+
+        [Test]
+        public void The7445_GivesTheDatasheetsFunctionTable()
+        {
+            // 7-20 (PDF page 19), TI 1976: inputs D C B A as 0-9 pull that one output low (on), every other output
+            // high (off); the six invalid codes 10-15 leave all ten outputs high
+            ChipStepper s = new(Chip("7445"));
+            for (int n = 0; n < 16; n++)
+            {
+                s.Set("A", (n & 1) != 0);
+                s.Set("B", (n & 2) != 0);
+                s.Set("C", (n & 4) != 0);
+                s.Set("D", (n & 8) != 0);
+                for (int o = 0; o < 10; o++)
+                    Assert.That(s.Output("/" + o), Is.EqualTo(o == n ? "L" : "H"), "input " + n + ", output " + o);
+            }
+        }
+
+        [Test]
+        public void The8097_GivesTheDatasheetsTruthTable()
+        {
+            // National 1976 TTL book 3-7 (PDF page 352): each driver G high -> Hi-Z, G low -> Y = A. The connection
+            // diagram puts buffers 1-4 on G1 (pin 1) and buffers 5-6 on G2 (pin 15)
+            ChipStepper s = new(Chip("8097"));
+            for (int g1 = 0; g1 < 2; g1++)
+            {
+                for (int g2 = 0; g2 < 2; g2++)
+                {
+                    for (int a = 0; a < 2; a++)
+                    {
+                        s.Set("/G1", g1 == 1);
+                        s.Set("/G2", g2 == 1);
+                        for (int i = 1; i <= 6; i++)
+                            s.Set("A" + i, a == 1);
+                        for (int i = 1; i <= 6; i++)
+                        {
+                            bool off = i <= 4 ? g1 == 1 : g2 == 1;
+                            string want = off ? "Z" : a == 1 ? "H" : "L";
+                            Assert.That(s.Output("Y" + i), Is.EqualTo(want), "G1 " + g1 + ", G2 " + g2 + ", A " + a + ", Y" + i);
+                        }
+                    }
                 }
             }
         }
