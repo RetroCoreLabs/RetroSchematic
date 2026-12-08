@@ -969,27 +969,33 @@ outputs follow the chip file's formulas, both high while both act, as the TI fun
 run itself does not check that row (see Not checked below). Logisim has no x for a stored bit: a flip-flop
 starts at 0, the simulator's at X.
 
-**Not checked:** subcircuits with stored bits load and run in Logisim but are not checked
-against a sequence of clock edges: `-tty table` starts every row from a fresh state, so an edge
-never shows. Logisim 3.8.0's test-vector run (`-w`) does not help either, measured 2026-12-06 on
-the 74174 subcircuit of 2A50: rows CLEAR 1 with CLOCK 0 then 1 and 1D 1 still gave 1Q 0, so each
-row starts from a fresh state too (its reader has no column for a row order, and it cannot read
-pin names with spaces such as `CLEAR (1)`: "Error loading test vector: null"). What is left: a
-wrapper circuit with a Logisim clock driving the inputs from a ROM, run with `-tty` until a halt
-pin; not started.
+**Checked over clock edges (2026-12-08):**
+`LogisimBuildTests.EveryBuiltSubcircuitWithStoredBits_FollowsTheStepper_OverClockEdges_InLogisim`
+runs each built subcircuit with stored bits in Logisim 3.8.0 by itself. Every input Pin becomes a
+Logisim Clock on the same place. The clock pins toggle on odd ticks, the at-once pins (set, clear,
+load) count in binary on ticks 4 past a multiple of 8, and the other inputs count in binary on
+multiples of 8, so no two kinds change in the same tick. Each input is copied to an extra output
+so every printed row carries its own inputs, and a slow Clock on a pin labelled `halt` ends the run
+(`-tty halt -tty table`, given as two options: `-tty halt,table` prints no rows). Each row goes
+into the stepper, which steps once per stored bit with those inputs, and every output it knows
+(not X) must match. It passes on 74174 (2A50) and 74F112, 74S112, 74LS112, 74F191, 74LS393,
+74LS95B (3207), 1289 to 2689 rows each; it failed with a planted wrong expectation.
 
-Measured 2026-12-08 with Logisim 3.8.0, toward that wrapper: a circuit with a Clock, no input
-pins, outputs and a 1-bit pin labelled `halt`, run as `-tty halt -tty table <file>`, prints one
-tab-separated row of the outputs per clock step until `halt` is 1. Two 7474 halves wired as a
-ripple counter printed 00, 01, 10, 11, 00 - the stored bits carry over between rows. The words
-must be given as separate `-tty` options: `-tty halt,table` halts but prints no rows.
+What the run showed about the method, measured with Logisim 3.8.0:
+- rows are printed only when an output changes, not once per tick;
+- the printed columns are not in the order the pins stand in the file; the test puts every
+  printed pin in one column, top to bottom, so the order is plain;
+- a Pin placed on a Clock's own location reads U; joined through two Tunnels it connects;
+- with the load pin of the 74F191 released in the same tick as its data changed, Logisim loaded
+  the new data and the stepper kept the old: a race a real chip would also lose (hold time),
+  so the test keeps at-once pins apart from data;
+- the stepper moves a stage clocked by another stored bit (each stage of the 74LS393) one step
+  later, Logisim within the tick; stepping once per stored bit settles it.
 
-No memory part is needed to drive the inputs (measured the same day): Clocks with
-`highDuration`/`lowDuration` 1, 2, 4 ... step their lines through every pattern in binary
-order, one row per step (two clocks gave 00, 10, 01, 11, ...), and a Clock with `highDuration`
-1 and `lowDuration` N gives the halt after N rows. A Pin placed on the Clock's own location
-did not connect (it read U); joined through two Tunnels it did. Next: a test that wraps each
-built subcircuit with stored bits in such clocks and compares every row with the simulator.
+**Not checked:** the parts with more than 8 inputs besides the clocks are not run (2^n rows):
+74LS373, 74LS374, 74S374, 74LS461, 74LS469 on 3207. The row where preset and clear act together
+is compared only where the stepper knows the bit (it has X after both act). Clock and data
+changing in the same tick are never tried, so setup and hold are not checked.
 
 ## B29 - KiCad export: references with a block path fail KiCad's annotation check (fixed 2026-11-29)
 

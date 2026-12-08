@@ -118,6 +118,232 @@ namespace RetroSchematic.Tests
             Assert.That(run, Is.GreaterThan(0));
         }
 
+        [TestCaseSource(nameof(Sheets))]
+        [Category("LogisimTools")]
+        public void EveryBuiltSubcircuitWithStoredBits_FollowsTheStepper_OverClockEdges_InLogisim(string sheet)
+        {
+            if (!File.Exists(LogisimJar))
+                Assert.Ignore("Logisim-evolution 3.8.0 is not installed at " + LogisimJar + ".");
+            ChipCatalog catalog = new(CatalogFolder);
+            ExportDesign design = ExportDesign.Build(NetlistReader.ReadFile(Path.Combine(TestContext.CurrentContext.TestDirectory, "sheets", sheet)), catalog);
+            LogisimResult r = LogisimExport.Write(design);
+            string dir = Path.Combine(Path.GetTempPath(), "retroschematic-logisim-" + Guid.NewGuid().ToString("N"));
+            Directory.CreateDirectory(dir);
+            int run = 0;
+            try
+            {
+                for (int i = 0; i < r.Built.Count; i++)
+                {
+                    string name = r.Built[i].Substring(0, r.Built[i].IndexOf(':'));
+                    string type = r.Built[i].Substring(name.Length + 2).Split(' ')[0];
+                    ChipInfo chip = catalog.Get(type)!;
+                    if (chip.Behaviour!.Stored.Count == 0)
+                        continue;
+                    string file = Path.Combine(dir, name + ".circ");
+                    List<int> columns = ClockedWrapper(r.Text, name, chip, file);
+                    if (columns.Count == 0)
+                    {
+                        TestContext.Out.WriteLine(name + ": not run, more than 8 inputs besides the clocks");
+                        continue;
+                    }
+                    (int code, string output) = Logisim(dir, "--toplevel-circuit", name, "-tty", "halt", "-tty", "table", file);
+                    Assert.That(code, Is.EqualTo(0), name + ": " + output);
+                    CheckSteps(chip, name, columns, output);
+                    run++;
+                }
+            }
+            finally
+            {
+                Directory.Delete(dir, true);
+            }
+            TestContext.Out.WriteLine(run + " subcircuits with stored bits checked");
+            Assert.That(run, Is.GreaterThan(0));
+        }
+
+        // Turns the subcircuit into a top circuit that runs by itself (docs/BUGS.md B31): every
+        // input Pin becomes a Logisim Clock on the same place (its tunnel joins it there), the
+        // clock pins toggle every 2 ticks starting one tick late and every other input counts in
+        // binary every 8, 16, 32 ... ticks (the at-once pins 4 ticks later), so a clock, an
+        // at-once pin and a data pin never change in the same tick; each input is copied to an extra output so a printed row says its inputs (rows
+        // are printed only when something changes, measured 2026-12-08); a halt clock ends the
+        // run. Returns the pin number of each printed column, or nothing when there are too many
+        // inputs.
+        private static List<int> ClockedWrapper(string text, string name, ChipInfo chip, string file)
+        {
+            System.Xml.Linq.XDocument doc = System.Xml.Linq.XDocument.Parse(text);
+            System.Xml.Linq.XElement? circuit = null;
+            List<System.Xml.Linq.XElement> circuits = new(doc.Root!.Elements("circuit"));
+            for (int i = 0; i < circuits.Count; i++)
+            {
+                if ((string?)circuits[i].Attribute("name") == name)
+                    circuit = circuits[i];
+            }
+            Assert.That(circuit, Is.Not.Null, name);
+            List<System.Xml.Linq.XElement> comps = new(circuit!.Elements("comp"));
+            List<int> outputs = new();
+            List<int> inputs = new();
+            List<string> tunnels = new();
+            List<System.Xml.Linq.XElement> inputPins = new();
+            for (int i = 0; i < comps.Count; i++)
+            {
+                if ((string?)comps[i].Attribute("name") != "Pin")
+                    continue;
+                string label = Attr(comps[i], "label");
+                int number = int.Parse(label.Substring(label.LastIndexOf('(') + 1).TrimEnd(')'), NumberStyles.Integer, CultureInfo.InvariantCulture);
+                string loc = (string)comps[i].Attribute("loc")!;
+                string tunnel = "";
+                for (int k = 0; k < comps.Count; k++)
+                {
+                    if ((string?)comps[k].Attribute("name") == "Tunnel" && (string?)comps[k].Attribute("loc") == loc)
+                        tunnel = Attr(comps[k], "label");
+                }
+                if (Attr(comps[i], "output") == "true")
+                {
+                    // every printed pin goes to one column at x 1200 in this order, so the order
+                    // of the printed columns is plain whatever way Logisim sorts the pins
+                    string to = "(1200," + (100 + (outputs.Count * 20)).ToString(CultureInfo.InvariantCulture) + ")";
+                    outputs.Add(number);
+                    comps[i].SetAttributeValue("loc", to);
+                    circuit.Add(new System.Xml.Linq.XElement("comp", new System.Xml.Linq.XAttribute("lib", "0"), new System.Xml.Linq.XAttribute("loc", to), new System.Xml.Linq.XAttribute("name", "Tunnel"), A2("label", tunnel)));
+                    continue;
+                }
+                inputs.Add(number);
+                inputPins.Add(comps[i]);
+                tunnels.Add(tunnel);
+            }
+            int data = 0;
+            for (int k = 0; k < inputs.Count; k++)
+            {
+                if (chip.Pins[PinIndex(chip, inputs[k])].Role != "clock")
+                    data++;
+            }
+            if (data > 8)
+                return new List<int>();
+            List<string> atOnce = AtOncePins(chip);
+            List<string> keys = ChipTruthTables.PinKeys(chip);
+            int d = 0;
+            for (int k = 0; k < inputs.Count; k++)
+            {
+                System.Xml.Linq.XElement pin = inputPins[k];
+                int index = PinIndex(chip, inputs[k]);
+                bool isClock = chip.Pins[index].Role == "clock";
+                // clocks change on odd ticks, at-once pins (set, clear, load) on ticks 4 past a
+                // multiple of 8, the rest on multiples of 8: a load released in the same tick as
+                // its data changes is a race that Logisim and the stepper settle differently
+                int half = isClock ? 2 : 8 << d;
+                int phase = isClock ? 1 : atOnce.Contains(keys[index]) ? 4 : 0;
+                if (!isClock)
+                    d++;
+                System.Xml.Linq.XElement clock = new("comp", new System.Xml.Linq.XAttribute("lib", "0"), new System.Xml.Linq.XAttribute("loc", (string)pin.Attribute("loc")!), new System.Xml.Linq.XAttribute("name", "Clock"),
+                    A2("highDuration", half), A2("lowDuration", half));
+                if (phase > 0)
+                    clock.Add(A2("phaseOffset", phase));
+                pin.ReplaceWith(clock);
+                string at = "(1200," + (100 + ((outputs.Count + k) * 20)).ToString(CultureInfo.InvariantCulture) + ")";
+                circuit.Add(new System.Xml.Linq.XElement("comp", new System.Xml.Linq.XAttribute("lib", "0"), new System.Xml.Linq.XAttribute("loc", at), new System.Xml.Linq.XAttribute("name", "Tunnel"), A2("label", tunnels[k])));
+                circuit.Add(new System.Xml.Linq.XElement("comp", new System.Xml.Linq.XAttribute("lib", "0"), new System.Xml.Linq.XAttribute("loc", at), new System.Xml.Linq.XAttribute("name", "Pin"),
+                    A2("facing", "west"), A2("output", "true"), A2("label", "echo " + inputs[k].ToString(CultureInfo.InvariantCulture))));
+            }
+            // the halt clock rises once every input pattern has been through
+            circuit.Add(new System.Xml.Linq.XElement("comp", new System.Xml.Linq.XAttribute("lib", "0"), new System.Xml.Linq.XAttribute("loc", "(1000,40)"), new System.Xml.Linq.XAttribute("name", "Clock"),
+                A2("highDuration", 1), A2("lowDuration", 16 << data)));
+            circuit.Add(new System.Xml.Linq.XElement("comp", new System.Xml.Linq.XAttribute("lib", "0"), new System.Xml.Linq.XAttribute("loc", "(1000,40)"), new System.Xml.Linq.XAttribute("name", "Tunnel"), A2("label", "halt_wire")));
+            circuit.Add(new System.Xml.Linq.XElement("comp", new System.Xml.Linq.XAttribute("lib", "0"), new System.Xml.Linq.XAttribute("loc", "(1200,40)"), new System.Xml.Linq.XAttribute("name", "Tunnel"), A2("label", "halt_wire")));
+            circuit.Add(new System.Xml.Linq.XElement("comp", new System.Xml.Linq.XAttribute("lib", "0"), new System.Xml.Linq.XAttribute("loc", "(1200,40)"), new System.Xml.Linq.XAttribute("name", "Pin"),
+                A2("facing", "west"), A2("output", "true"), A2("label", "halt")));
+            doc.Save(file);
+            // the columns: the outputs, then the copies, top to bottom
+            List<int> columns = new(outputs);
+            for (int k = 0; k < inputs.Count; k++)
+                columns.Add(-inputs[k]);
+            return columns;
+        }
+
+        // the pins that act at once on a stored bit: set and clear pins and every pin an
+        // at-once rule reads
+        private static List<string> AtOncePins(ChipInfo chip)
+        {
+            List<string> pins = new();
+            for (int i = 0; i < chip.Behaviour!.Stored.Count; i++)
+            {
+                StoredBit s = chip.Behaviour.Stored[i];
+                if (s.Set != null)
+                    pins.Add(s.Set.Pin);
+                if (s.Clear != null)
+                    pins.Add(s.Clear.Pin);
+                for (int k = 0; k < s.Async.Count; k++)
+                {
+                    string[] words = s.Async[k].When.Split(new[] { ' ', '(', ')' }, StringSplitOptions.RemoveEmptyEntries);
+                    for (int w = 0; w < words.Length; w++)
+                        pins.Add(words[w]);
+                }
+            }
+            return pins;
+        }
+
+        private static string Attr(System.Xml.Linq.XElement comp, string name)
+        {
+            List<System.Xml.Linq.XElement> a = new(comp.Elements("a"));
+            for (int i = 0; i < a.Count; i++)
+            {
+                if ((string?)a[i].Attribute("name") == name)
+                    return (string)a[i].Attribute("val")!;
+            }
+            return "";
+        }
+
+        private static System.Xml.Linq.XElement A2(string name, object value)
+            => new("a", new System.Xml.Linq.XAttribute("name", name), new System.Xml.Linq.XAttribute("val", Convert.ToString(value, CultureInfo.InvariantCulture)!));
+
+        // Every printed row: the inputs from the copy columns go into the stepper, one step, and
+        // each output must match. Logisim starts a stored bit at 0, the stepper at X: an output
+        // the stepper does not know yet is not compared.
+        private static void CheckSteps(ChipInfo chip, string name, List<int> columns, string output)
+        {
+            string[] lines = output.Replace("\r", "", StringComparison.Ordinal).Split('\n');
+            List<string> keys = ChipTruthTables.PinKeys(chip);
+            ChipStepper s = new(chip);
+            int rows = 0;
+            int compared = 0;
+            for (int li = 0; li < lines.Length; li++)
+            {
+                string[] v = lines[li].Split(new[] { '\t', ' ' }, StringSplitOptions.RemoveEmptyEntries);
+                if (v.Length != columns.Count)
+                    continue;
+                for (int c = 0; c < columns.Count; c++)
+                {
+                    if (columns[c] < 0)
+                        s.Set(keys[PinIndex(chip, -columns[c])], v[c] == "1");
+                }
+                // a row is Logisim's settled state; the stepper moves a stage clocked by another
+                // stored bit (each stage of a ripple counter) one step later, so it steps with the
+                // same inputs once per stored bit
+                for (int k = 0; k <= chip.Behaviour!.Stored.Count; k++)
+                    s.Step();
+                for (int c = 0; c < columns.Count; c++)
+                {
+                    if (columns[c] < 0)
+                        continue;
+                    string key = keys[PinIndex(chip, columns[c])];
+                    BehaviourOutput? o = OutputOf(chip, key);
+                    if (o == null)
+                        continue;
+                    string level = s.Output(key);
+                    if (level == "X")
+                        continue;
+                    string want = level == "Z" ? "U"
+                        : o.Type.StartsWith("open-collector", StringComparison.Ordinal) ? (level == "H" ? "U" : "0")
+                        : o.Type == "open-emitter" ? (level == "H" ? "1" : "U")
+                        : level == "H" ? "1" : "0";
+                    Assert.That(v[c], Is.EqualTo(want), name + " pin " + columns[c] + " (" + key + ") in row " + rows + ": " + lines[li] + "\ncolumns (a minus sign marks an input's copy): " + string.Join(" ", columns) + "\nrows before it:\n" + string.Join("\n", lines, Math.Max(0, li - 8), Math.Min(8, li)));
+                    compared++;
+                }
+                rows++;
+            }
+            TestContext.Out.WriteLine(name + ": " + rows + " rows, " + compared + " outputs compared");
+            Assert.That(compared, Is.GreaterThan(0), name + ": nothing compared in\n" + output);
+        }
+
         // true when every formula reads only pins that are Logisim inputs (input, clock, enable)
         private static bool Readable(ChipInfo chip, out List<int> inputs)
         {
