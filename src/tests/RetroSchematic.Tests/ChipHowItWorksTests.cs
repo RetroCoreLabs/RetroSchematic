@@ -1689,6 +1689,124 @@ namespace RetroSchematic.Tests
         }
 
         [Test]
+        public void The7494_GivesTheDatasheetsFunctionTables()
+        {
+            // 7-86 (PDF page 85). Preset table: internal preset of a bit is active when (PE1 AND P1) OR (PE2 AND P2).
+            // Register table, internal outputs QA..QC are the stored bits, QD the only pin:
+            //  presets inactive, CLEAR H -> L L L L; all presets active, CLEAR L -> H H H H;
+            //  presets H L H H (B active), CLEAR L, CLOCK L -> QA0 H QC0 QD0;
+            //  presets L H L H (A, C active), CLEAR L, CLOCK L -> H QB0 H QD0;
+            //  presets inactive, CLEAR L, rising clock -> SERIAL, QAn, QBn, QCn
+            ChipStepper s = new(Chip("7494"));
+            string[] bits = { "FA", "FB", "FC", "FD" };
+            string[] p1 = { "P1A", "P1B", "P1C", "P1D" };
+            string[] p2 = { "P2A", "P2B", "P2C", "P2D" };
+            for (int i = 0; i < 4; i++)
+            {
+                s.Set(p1[i], false);
+                s.Set(p2[i], false);
+            }
+            s.Set("PE1", false);
+            s.Set("PE2", false);
+            s.Set("SER", false);
+            s.Set("CLOCK", false);
+            s.Set("CLEAR", true);
+            Settle(s);
+            for (int i = 0; i < 4; i++)
+                Assert.That(s.Stored(bits[i]), Is.EqualTo(0), "clear, " + bits[i]);
+            Assert.That(s.Output("QD"), Is.EqualTo("L"), "clear, QD");
+            s.Set("CLEAR", false);
+            Settle(s);
+            // the preset table: each of its four "active" rows sets bit A (P1A by PE1, P2A by PE2)
+            bool[][] presetRows =
+            {
+                new[] { true, true, false, false },  // PE1 H, P1A H
+                new[] { false, false, true, true },  // PE2 H, P2A H
+            };
+            for (int r = 0; r < presetRows.Length; r++)
+            {
+                s.Set("CLEAR", true);
+                Settle(s);
+                s.Set("CLEAR", false);
+                s.Set("PE1", presetRows[r][0]);
+                s.Set("P1A", presetRows[r][1]);
+                s.Set("PE2", presetRows[r][2]);
+                s.Set("P2A", presetRows[r][3]);
+                Settle(s);
+                Assert.That(s.Stored("FA"), Is.EqualTo(1), "preset row " + r + ": A set");
+                Assert.That(s.Stored("FB"), Is.EqualTo(0), "preset row " + r + ": B untouched");
+                s.Set("PE1", false);
+                s.Set("PE2", false);
+                s.Set("P1A", false);
+                s.Set("P2A", false);
+                Settle(s);
+            }
+            // an inactive preset (PE high, P low; PE low, P high) does nothing: the four "inactive" rows
+            s.Set("CLEAR", true);
+            Settle(s);
+            s.Set("CLEAR", false);
+            s.Set("PE1", true);
+            s.Set("P2A", true);
+            Settle(s);
+            Assert.That(s.Stored("FA"), Is.EqualTo(0), "inactive presets leave A");
+            s.Set("PE1", false);
+            s.Set("P2A", false);
+            Settle(s);
+            // all presets active -> H H H H
+            s.Set("PE1", true);
+            for (int i = 0; i < 4; i++)
+                s.Set(p1[i], true);
+            Settle(s);
+            for (int i = 0; i < 4; i++)
+                Assert.That(s.Stored(bits[i]), Is.EqualTo(1), "all presets, " + bits[i]);
+            Assert.That(s.Output("QD"), Is.EqualTo("H"), "all presets, QD");
+            for (int i = 0; i < 4; i++)
+                s.Set(p1[i], false);
+            s.Set("PE1", false);
+            s.Set("CLEAR", true);
+            Settle(s);
+            s.Set("CLEAR", false);
+            Settle(s);
+            // B active only -> QA0 H QC0 QD0
+            s.Set("PE1", true);
+            s.Set("P1B", true);
+            Settle(s);
+            int[] want = { 0, 1, 0, 0 };
+            for (int i = 0; i < 4; i++)
+                Assert.That(s.Stored(bits[i]), Is.EqualTo(want[i]), "B preset, " + bits[i]);
+            s.Set("P1B", false);
+            // A and C active -> H QB0 H QD0
+            s.Set("P1A", true);
+            s.Set("P1C", true);
+            Settle(s);
+            want = new[] { 1, 1, 1, 0 };
+            for (int i = 0; i < 4; i++)
+                Assert.That(s.Stored(bits[i]), Is.EqualTo(want[i]), "A and C preset, " + bits[i]);
+            s.Set("P1A", false);
+            s.Set("P1C", false);
+            s.Set("PE1", false);
+            Settle(s);
+            // shift: register 1 1 1 0; serial H, L, L, H, H
+            int reg = 0x7; // bit 0 = A
+            bool[] ser = { true, false, false, true, true };
+            for (int n = 0; n < ser.Length; n++)
+            {
+                s.Set("SER", ser[n]);
+                s.Set("CLOCK", true);
+                Settle(s);
+                reg = ((reg << 1) & 0xE) | (ser[n] ? 1 : 0);
+                for (int i = 0; i < 4; i++)
+                    Assert.That(s.Stored(bits[i]), Is.EqualTo((reg >> i) & 1), "shift " + n + ", " + bits[i]);
+                Assert.That(s.Output("QD"), Is.EqualTo(((reg >> 3) & 1) != 0 ? "H" : "L"), "shift " + n + ", QD");
+                s.Set("SER", !ser[n]);
+                s.Set("CLOCK", false);
+                Settle(s);
+                for (int i = 0; i < 4; i++)
+                    Assert.That(s.Stored(bits[i]), Is.EqualTo((reg >> i) & 1), "clock low holds, " + bits[i]);
+            }
+        }
+
+        [Test]
         public void The74118_GivesTheDatasheetsTruthTable()
         {
             // 7-99 (scan PDF page 425), TI 1984: S Reset -> Q (each latch): 0 X -> 1, 1 0 -> 0, 1 1 -> Store;
