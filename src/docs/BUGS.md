@@ -984,6 +984,13 @@ tab-separated row of the outputs per clock step until `halt` is 1. Two 7474 halv
 ripple counter printed 00, 01, 10, 11, 00 - the stored bits carry over between rows. The words
 must be given as separate `-tty` options: `-tty halt,table` halts but prints no rows.
 
+No memory part is needed to drive the inputs (measured the same day): Clocks with
+`highDuration`/`lowDuration` 1, 2, 4 ... step their lines through every pattern in binary
+order, one row per step (two clocks gave 00, 10, 01, 11, ...), and a Clock with `highDuration`
+1 and `lowDuration` N gives the halt after N rows. A Pin placed on the Clock's own location
+did not connect (it read U); joined through two Tunnels it did. Next: a test that wraps each
+built subcircuit with stored bits in such clocks and compares every row with the simulator.
+
 ## B29 - KiCad export: references with a block path fail KiCad's annotation check (fixed 2026-11-29)
 
 **What happens.** `kicad-cli sch export netlist` (9.0.7) on the exported schematic warns
