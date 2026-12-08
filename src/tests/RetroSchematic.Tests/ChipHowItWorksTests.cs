@@ -260,6 +260,26 @@ namespace RetroSchematic.Tests
         }
 
         [Test]
+        public void The74118_GivesTheDatasheetsTruthTable()
+        {
+            // 7-99 (scan PDF page 425), TI 1984: S Reset -> Q (each latch): 0 X -> 1, 1 0 -> 0, 1 1 -> Store;
+            // the reset is common to all six latches
+            ChipStepper s = new(Chip("74118"));
+            for (int r = 0; r < 2; r++)
+            {
+                Step118(s, set: false, reset: r == 1);
+                Assert.That(s.Output("Q1"), Is.EqualTo("H"), "S 0, Reset " + r + ": Q 1");
+                Assert.That(s.Output("Q2"), Is.EqualTo("L"), "the other latches are not set");
+            }
+            Step118(s, true, true);
+            Assert.That(s.Output("Q1"), Is.EqualTo("H"), "S 1 Reset 1 stores the 1");
+            Step118(s, true, false);
+            Assert.That(s.Output("Q1"), Is.EqualTo("L"), "S 1 Reset 0: Q 0");
+            Step118(s, true, true);
+            Assert.That(s.Output("Q1"), Is.EqualTo("L"), "S 1 Reset 1 stores the 0");
+        }
+
+        [Test]
         public void A7474_RunsThroughClockPresetAndClear()
         {
             ChipStepper s = new(Chip("7474"));
@@ -470,6 +490,16 @@ namespace RetroSchematic.Tests
         }
 
         // a ripple counter's stages each clock from the one before: one step per stage lets it settle
+        // latch 1's set and the common reset; the other five sets held high (not setting)
+        private static void Step118(ChipStepper s, bool set, bool reset)
+        {
+            s.Set("/S1", set);
+            for (int i = 2; i <= 6; i++)
+                s.Set("/S" + i, true);
+            s.Set("/R", reset);
+            Settle(s);
+        }
+
         private static void Settle(ChipStepper s)
         {
             for (int i = 0; i < 5; i++)
