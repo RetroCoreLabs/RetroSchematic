@@ -147,9 +147,22 @@ def harvest(sess, keyf, png, od):
             why["not a pin of that part"] += 1; continue
         cand.setdefault((r, nm["text"]), []).append(nm)
     kept = []
+    # BOXREADER=<pinbox.onnx>: also read the number from its whole box, keep it only when both
+    # readers say the same (for training pictures, being right matters more than being many)
+    bs = None
+    if os.environ.get("BOXREADER"):
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        from pinbox import crop as box_crop
+        bs = ort.InferenceSession(os.environ["BOXREADER"], providers=["CPUExecutionProvider"])
+        why["box reader disagrees"] = 0
     for (r, t), lst in sorted(cand.items()):
         if len(lst) > 1:
             why["pin said twice"] += len(lst); continue
+        if bs is not None:
+            x, y, w, h = lst[0]["box"]
+            ta, ua = bs.run(None, {"x": box_crop(g, {"x": x, "y": y, "width": w, "height": h})[None]})
+            if str(int(ta.argmax()) * 10 + int(ua.argmax())) != t:
+                why["box reader disagrees"] += 1; continue
         kept.append({"part": r, "text": t, "box": lst[0]["box"]})
     name = os.path.splitext(os.path.basename(keyf))[0]
     json.dump({"key": os.path.basename(keyf), "page": os.path.basename(png), "kept": kept, "dropped": why,

@@ -77,7 +77,11 @@ training round takes only the checked chip and gate boxes. In this order:
    together. Done 2026-12-09 (`PIECES=` in pinbox.py): pieces read where their count matches the
    digit count the whole-box reader saw (154 boxes), the whole-box answer elsewhere: **170 of
    198 right (86 %)**, against 152 and 140 alone. Still one page, one pen. Next: harvest the
-   documented pages with this pair, check a sample, then train both on more than one card.
+   documented pages with this pair, check a sample, then train both on more than one card. Harvested 2026-12-09
+   (BOXREADER=: keep a number only when both readers agree): pages 61-63 kept 93, 68, 23. The
+   page-62 sample by eye: about 60 of 68 right (the first harvest was about half wrong). Wrong ones
+   seen: an F read 5, a "13" read 3, a "7:" read 1, a "14" read 4. Next: train both readers on
+   1002 plus these harvested pages and score on 1002's right half again.
 3. Wire finding in the app (lines, joining dots, connector circles), then a tracer that proposes
    connections, scored against the connections in the saved sheets (pin A joined to pin B).
 4. Each model retrainable from the app, a new one measured on unseen pages before it replaces
