@@ -32,7 +32,13 @@ training round takes only the checked chip and gate boxes. In this order:
    box and its pin numbers but not where they are written (card 1050 and the 10 answer keys):
    digit pieces at each chip's edge, a reading kept only when it is a real pin of that chip not
    used yet; a sample of the kept ones is checked against the drawing and the error count
-   reported before anything is trained on them.
+   reported before anything is trained on them. First run 2026-12-09 (`tools/recognition/scripts/pinharvest.py`,
+   NORD-10 key pages 61-63, 65, 66): kept 207, 82, 55, 7 and 14 numbers. The sample of page 62
+   (82 kept) checked by eye: about half are wrong - letters of chip names (11A, 10C), parts of
+   symbols and misread digits that happen to be pins of the chip get through. On pages 65 and 66
+   every number lies near two parts, so those keys' boxes need checking against the picture. Not
+   trained on. Next: train first on the checked 1002 pin numbers (the split), then harvest again
+   with that better reader and check the sample again.
 3. Wire finding in the app (lines, joining dots, connector circles), then a tracer that proposes
    connections, scored against the connections in the saved sheets (pin A joined to pin B).
 4. Each model retrainable from the app, a new one measured on unseen pages before it replaces
