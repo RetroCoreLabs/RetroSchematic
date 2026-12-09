@@ -105,7 +105,8 @@ namespace RetroSchematic.Tests
         [Test]
         public void Detect_FactsOnlyCard_HasLinkedPhotosAndNoDrawing()
         {
-            Netlist n = NetlistReader.ReadFile(Path.Combine(Sheets, "nd-100", "3094-n-100-ethernet-if-ii.rsc"));
+            // 3101 PIOC: facts only (3094 was the example until its five ND sheets were stored, 2026-12-09)
+            Netlist n = NetlistReader.ReadFile(Path.Combine(Sheets, "nd-100", "3101-n-100-pioc.rsc"));
             CardFacts f = CardFacts.Detect(n);
             Assert.That(f.ComponentPhoto, Is.EqualTo(CardHas.Linked));
             Assert.That(f.SolderPhoto, Is.EqualTo(CardHas.Linked));
@@ -113,6 +114,16 @@ namespace RetroSchematic.Tests
             Assert.That(f.OurDrawing, Is.False);
             Assert.That(f.IoDescribed, Is.True);
             Assert.That(n.Photos, Is.Null, "a card without our drawing packs no photo");
+        }
+
+        [Test]
+        public void Detect_3094_HasItsFiveNdSheetsInTheFile_AndNoDrawingOfOurs()
+        {
+            Netlist n = NetlistReader.ReadFile(Path.Combine(Sheets, "nd-100", "3094-n-100-ethernet-if-ii.rsc"));
+            CardFacts f = CardFacts.Detect(n);
+            Assert.That(f.OriginalPages, Is.EqualTo(CardHas.InFile));
+            Assert.That(f.PagesInFile, Is.EqualTo(5));
+            Assert.That(f.OurDrawing, Is.False);
         }
 
         [Test]
