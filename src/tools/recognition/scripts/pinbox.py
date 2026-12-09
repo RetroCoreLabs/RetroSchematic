@@ -74,7 +74,24 @@ def main():
     got = [str(int(i) * 10 + int(j)) for i, j in zip(a.argmax(1), c.argmax(1))]
     right = sum(1 for b, s in zip(te, got) if s == b["text"])
     torch.onnx.export(net, torch.from_numpy(X[:1]), out, input_names=["x"], output_names=["tens", "units"], dynamic_axes={"x": {0: "n"}})
-    print(json.dumps({"train boxes": len(tr), "test boxes": len(te), "right": right}))
+    res = {"train boxes": len(tr), "test boxes": len(te), "right": right}
+    # PIECES=<digit reader .onnx> (pindigits.py): read by pieces where the piece count matches
+    # the digit count the whole-box reader saw, otherwise keep the whole-box answer
+    if os.environ.get("PIECES"):
+        import onnxruntime as ort
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        from pinharvest import pieces_of
+        from pindigits import in_box, crops
+        sp = ort.InferenceSession(os.environ["PIECES"], providers=["CPUExecutionProvider"])
+        pcs = pieces_of(g); both = 0; used = 0
+        for b, s in zip(te, got):
+            pc = in_box(pcs, b)
+            if pc and len(pc) == len(s):
+                r = sp.run(None, {sp.get_inputs()[0].name: crops(g, pc)})[0][:, :10].argmax(1)
+                s = "".join(str(int(i)) for i in r); used += 1
+            both += s == b["text"]
+        res["pieces used"] = used; res["combined right"] = both
+    print(json.dumps(res))
 
 
 if __name__ == "__main__":

@@ -74,7 +74,10 @@ training round takes only the checked chip and gate boxes. In this order:
    with a tens answer and a units answer, trained from nothing on the 187 left-half boxes):
    140 of 198 right-half boxes right, with no piece cutting at all (pieces + digit reader: 152
    of 207). Next: use the whole-box answer where the pieces are wrong in number, and score both
-   together.
+   together. Done 2026-12-09 (`PIECES=` in pinbox.py): pieces read where their count matches the
+   digit count the whole-box reader saw (154 boxes), the whole-box answer elsewhere: **170 of
+   198 right (86 %)**, against 152 and 140 alone. Still one page, one pen. Next: harvest the
+   documented pages with this pair, check a sample, then train both on more than one card.
 3. Wire finding in the app (lines, joining dots, connector circles), then a tracer that proposes
    connections, scored against the connections in the saved sheets (pin A joined to pin B).
 4. Each model retrainable from the app, a new one measured on unseen pages before it replaces
