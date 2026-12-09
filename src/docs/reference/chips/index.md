@@ -2,7 +2,7 @@
 
 # Chips
 
-Every chip in the chip catalogue (`catalog/chips`), 230 files. Each page holds the
+Every chip in the chip catalogue (`catalog/chips`), 232 files. Each page holds the
 pins, functions and timing read from the datasheet, with the page they came from, the
 symbol drawings, and the sheets that use the chip. The file format is in
 [the chip catalogue format](../../../catalog/chips/FORMAT.md).
@@ -117,6 +117,7 @@ symbol drawings, and the sheets that use the chip. The file format is in
 | [74F112](74F112.md) | Dual J-K negative-edge-triggered flip-flop with preset and clear | DIP-16 |  |
 | [74F161](74F161.md) | Synchronous 4-bit counter | DIP-16 |  |
 | [74F191](74F191.md) | Synchronous up/down counter | DIP-16 |  |
+| [74F245](74F245.md) | Octal bidirectional transceiver with 3-state inputs/outputs | DIP-20 |  |
 | [74F260](74F260.md) | Dual 5-input positive-NOR gates | DIP-14 |  |
 | [74F32](74F32.md) | Quadruple 2-input OR gate | DIP-14 |  |
 | [74F74](74F74.md) | Dual D-type edge-triggered flip-flop | DIP-14 |  |
@@ -135,6 +136,7 @@ symbol drawings, and the sheets that use the chip. The file format is in
 | [74LS112](74LS112.md) | Dual J-K negative-edge-triggered flip-flop with preset and clear | DIP-16 |  |
 | [74LS123](74LS123.md) | Retriggerable monostable multivibrator with clear | DIP-16 |  |
 | [74LS125](74LS125.md) | Quadruple bus buffers with 3-state outputs | DIP-14 |  |
+| [74LS126A](74LS126A.md) | Quadruple bus buffers with 3-state outputs (active-high enables) | DIP-14 |  |
 | [74LS13](74LS13.md) | Dual 4-input NAND Schmitt trigger | DIP-14 |  |
 | [74LS138](74LS138.md) | 3-line to 8-line decoder/demultiplexer | DIP-16 |  |
 | [74LS139](74LS139.md) | Dual 2-line to 4-line decoders/demultiplexers | DIP-16 |  |

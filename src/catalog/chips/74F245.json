@@ -1,0 +1,721 @@
+{
+  "catalogFormat": "nd-chip",
+  "catalogFormatVersion": 1,
+  "id": "74F245",
+  "family": "74F",
+  "title": "Octal bidirectional transceiver with 3-state inputs/outputs",
+  "package": "DIP-20",
+  "sources": [
+    {
+      "document": "Fairchild FAST Data Book (1985), 54F/74F245 Octal Bidirectional Transceiver With 3-State Inputs/Outputs",
+      "url": "http://bitsavers.org/components/fairchild/_dataBooks/1985_Fairchild_FAST_Data_Book.pdf",
+      "pages": "4-158, 4-159 (PDF pages 203, 204)",
+      "familyUsed": "74F245"
+    }
+  ],
+  "pins": [
+    {
+      "pin": 1,
+      "name": "T/R",
+      "barOver": "R",
+      "role": "input",
+      "text": "Transmit/Receive: high = A to B (transmit), low = B to A (receive) (page 4-158)"
+    },
+    {
+      "pin": 2,
+      "name": "A0",
+      "role": "output",
+      "outputType": "three-state",
+      "enabledBy": [
+        "19",
+        "1"
+      ],
+      "text": "bidirectional: input when T/R is high, output (from B0) when T/R is low and OE is low"
+    },
+    {
+      "pin": 3,
+      "name": "A1",
+      "role": "output",
+      "outputType": "three-state",
+      "enabledBy": [
+        "19",
+        "1"
+      ],
+      "text": "bidirectional: input when T/R is high, output (from B1) when T/R is low and OE is low"
+    },
+    {
+      "pin": 4,
+      "name": "A2",
+      "role": "output",
+      "outputType": "three-state",
+      "enabledBy": [
+        "19",
+        "1"
+      ],
+      "text": "bidirectional: input when T/R is high, output (from B2) when T/R is low and OE is low"
+    },
+    {
+      "pin": 5,
+      "name": "A3",
+      "role": "output",
+      "outputType": "three-state",
+      "enabledBy": [
+        "19",
+        "1"
+      ],
+      "text": "bidirectional: input when T/R is high, output (from B3) when T/R is low and OE is low"
+    },
+    {
+      "pin": 6,
+      "name": "A4",
+      "role": "output",
+      "outputType": "three-state",
+      "enabledBy": [
+        "19",
+        "1"
+      ],
+      "text": "bidirectional: input when T/R is high, output (from B4) when T/R is low and OE is low"
+    },
+    {
+      "pin": 7,
+      "name": "A5",
+      "role": "output",
+      "outputType": "three-state",
+      "enabledBy": [
+        "19",
+        "1"
+      ],
+      "text": "bidirectional: input when T/R is high, output (from B5) when T/R is low and OE is low"
+    },
+    {
+      "pin": 8,
+      "name": "A6",
+      "role": "output",
+      "outputType": "three-state",
+      "enabledBy": [
+        "19",
+        "1"
+      ],
+      "text": "bidirectional: input when T/R is high, output (from B6) when T/R is low and OE is low"
+    },
+    {
+      "pin": 9,
+      "name": "A7",
+      "role": "output",
+      "outputType": "three-state",
+      "enabledBy": [
+        "19",
+        "1"
+      ],
+      "text": "bidirectional: input when T/R is high, output (from B7) when T/R is low and OE is low"
+    },
+    {
+      "pin": 10,
+      "name": "GND",
+      "role": "ground"
+    },
+    {
+      "pin": 11,
+      "name": "B7",
+      "role": "output",
+      "outputType": "three-state",
+      "enabledBy": [
+        "19",
+        "1"
+      ],
+      "text": "bidirectional: input when T/R is low, output (from A7) when T/R is high and OE is low"
+    },
+    {
+      "pin": 12,
+      "name": "B6",
+      "role": "output",
+      "outputType": "three-state",
+      "enabledBy": [
+        "19",
+        "1"
+      ],
+      "text": "bidirectional: input when T/R is low, output (from A6) when T/R is high and OE is low"
+    },
+    {
+      "pin": 13,
+      "name": "B5",
+      "role": "output",
+      "outputType": "three-state",
+      "enabledBy": [
+        "19",
+        "1"
+      ],
+      "text": "bidirectional: input when T/R is low, output (from A5) when T/R is high and OE is low"
+    },
+    {
+      "pin": 14,
+      "name": "B4",
+      "role": "output",
+      "outputType": "three-state",
+      "enabledBy": [
+        "19",
+        "1"
+      ],
+      "text": "bidirectional: input when T/R is low, output (from A4) when T/R is high and OE is low"
+    },
+    {
+      "pin": 15,
+      "name": "B3",
+      "role": "output",
+      "outputType": "three-state",
+      "enabledBy": [
+        "19",
+        "1"
+      ],
+      "text": "bidirectional: input when T/R is low, output (from A3) when T/R is high and OE is low"
+    },
+    {
+      "pin": 16,
+      "name": "B2",
+      "role": "output",
+      "outputType": "three-state",
+      "enabledBy": [
+        "19",
+        "1"
+      ],
+      "text": "bidirectional: input when T/R is low, output (from A2) when T/R is high and OE is low"
+    },
+    {
+      "pin": 17,
+      "name": "B1",
+      "role": "output",
+      "outputType": "three-state",
+      "enabledBy": [
+        "19",
+        "1"
+      ],
+      "text": "bidirectional: input when T/R is low, output (from A1) when T/R is high and OE is low"
+    },
+    {
+      "pin": 18,
+      "name": "B0",
+      "role": "output",
+      "outputType": "three-state",
+      "enabledBy": [
+        "19",
+        "1"
+      ],
+      "text": "bidirectional: input when T/R is low, output (from A0) when T/R is high and OE is low"
+    },
+    {
+      "pin": 19,
+      "name": "OE",
+      "inverted": true,
+      "role": "enable",
+      "active": "low",
+      "controls": [
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "18",
+        "17",
+        "16",
+        "15",
+        "14",
+        "13",
+        "12",
+        "11"
+      ],
+      "whenInactive": "float",
+      "text": "output enable, active low; high puts both A and B ports in the high impedance state (page 4-158)"
+    },
+    {
+      "pin": 20,
+      "name": "VCC",
+      "role": "power",
+      "voltage": "+5 V"
+    }
+  ],
+  "functions": [
+    {
+      "output": "2",
+      "formula": "A0 = (/OE' AND T/R') ? B0 : Z",
+      "text": "A0 drives B0 while OE and T/R are low; otherwise high impedance."
+    },
+    {
+      "output": "18",
+      "formula": "B0 = (/OE' AND T/R) ? A0 : Z",
+      "text": "B0 drives A0 while OE is low and T/R is high; otherwise high impedance."
+    },
+    {
+      "output": "3",
+      "formula": "A1 = (/OE' AND T/R') ? B1 : Z",
+      "text": "A1 drives B1 while OE and T/R are low; otherwise high impedance."
+    },
+    {
+      "output": "17",
+      "formula": "B1 = (/OE' AND T/R) ? A1 : Z",
+      "text": "B1 drives A1 while OE is low and T/R is high; otherwise high impedance."
+    },
+    {
+      "output": "4",
+      "formula": "A2 = (/OE' AND T/R') ? B2 : Z",
+      "text": "A2 drives B2 while OE and T/R are low; otherwise high impedance."
+    },
+    {
+      "output": "16",
+      "formula": "B2 = (/OE' AND T/R) ? A2 : Z",
+      "text": "B2 drives A2 while OE is low and T/R is high; otherwise high impedance."
+    },
+    {
+      "output": "5",
+      "formula": "A3 = (/OE' AND T/R') ? B3 : Z",
+      "text": "A3 drives B3 while OE and T/R are low; otherwise high impedance."
+    },
+    {
+      "output": "15",
+      "formula": "B3 = (/OE' AND T/R) ? A3 : Z",
+      "text": "B3 drives A3 while OE is low and T/R is high; otherwise high impedance."
+    },
+    {
+      "output": "6",
+      "formula": "A4 = (/OE' AND T/R') ? B4 : Z",
+      "text": "A4 drives B4 while OE and T/R are low; otherwise high impedance."
+    },
+    {
+      "output": "14",
+      "formula": "B4 = (/OE' AND T/R) ? A4 : Z",
+      "text": "B4 drives A4 while OE is low and T/R is high; otherwise high impedance."
+    },
+    {
+      "output": "7",
+      "formula": "A5 = (/OE' AND T/R') ? B5 : Z",
+      "text": "A5 drives B5 while OE and T/R are low; otherwise high impedance."
+    },
+    {
+      "output": "13",
+      "formula": "B5 = (/OE' AND T/R) ? A5 : Z",
+      "text": "B5 drives A5 while OE is low and T/R is high; otherwise high impedance."
+    },
+    {
+      "output": "8",
+      "formula": "A6 = (/OE' AND T/R') ? B6 : Z",
+      "text": "A6 drives B6 while OE and T/R are low; otherwise high impedance."
+    },
+    {
+      "output": "12",
+      "formula": "B6 = (/OE' AND T/R) ? A6 : Z",
+      "text": "B6 drives A6 while OE is low and T/R is high; otherwise high impedance."
+    },
+    {
+      "output": "9",
+      "formula": "A7 = (/OE' AND T/R') ? B7 : Z",
+      "text": "A7 drives B7 while OE and T/R are low; otherwise high impedance."
+    },
+    {
+      "output": "11",
+      "formula": "B7 = (/OE' AND T/R) ? A7 : Z",
+      "text": "B7 drives A7 while OE is low and T/R is high; otherwise high impedance."
+    }
+  ],
+  "state": null,
+  "electrical": {
+    "outputLowMaxCurrentMa": null,
+    "outputHighMaxCurrentMa": null,
+    "outputMaxVoltageV": null,
+    "inputSchmitt": false,
+    "notes": "Page 4-158 description: current sinking 20 mA at the A ports and 64 mA at the B ports (the two sides differ, so the single IOL field is left null). Fan-out (U.L.) HIGH/LOW: A outputs 75/15 (12.5), B outputs 75/40 (30); inputs OE and T/R 0.5/0.75, A and B as inputs 1.75/0.406. Supply current (page 4-159) ICCH 70/90, ICCL 95/120, ICCZ 85/110 mA typ/max."
+  },
+  "timing": [
+    {
+      "from": "A*",
+      "to": "B*",
+      "edge": "PLH",
+      "minNs": 2.5,
+      "typNs": 4.2,
+      "maxNs": 6.0,
+      "conditions": "VCC 5 V, TA 25 C, CL 50 pF"
+    },
+    {
+      "from": "A*",
+      "to": "B*",
+      "edge": "PHL",
+      "minNs": 2.5,
+      "typNs": 4.6,
+      "maxNs": 6.0,
+      "conditions": "VCC 5 V, TA 25 C, CL 50 pF"
+    },
+    {
+      "from": "B*",
+      "to": "A*",
+      "edge": "PLH",
+      "minNs": 2.5,
+      "typNs": 4.2,
+      "maxNs": 6.0,
+      "conditions": "VCC 5 V, TA 25 C, CL 50 pF"
+    },
+    {
+      "from": "B*",
+      "to": "A*",
+      "edge": "PHL",
+      "minNs": 2.5,
+      "typNs": 4.6,
+      "maxNs": 6.0,
+      "conditions": "VCC 5 V, TA 25 C, CL 50 pF"
+    },
+    {
+      "from": "/OE",
+      "to": "A0, A1, A2, A3, A4, A5, A6, A7, B0, B1, B2, B3, B4, B5, B6, B7",
+      "edge": "PZH",
+      "minNs": 3.0,
+      "typNs": 5.3,
+      "maxNs": 7.0,
+      "conditions": "VCC 5 V, TA 25 C, CL 50 pF"
+    },
+    {
+      "from": "/OE",
+      "to": "A0, A1, A2, A3, A4, A5, A6, A7, B0, B1, B2, B3, B4, B5, B6, B7",
+      "edge": "PZL",
+      "minNs": 3.5,
+      "typNs": 6.0,
+      "maxNs": 8.0,
+      "conditions": "VCC 5 V, TA 25 C, CL 50 pF"
+    },
+    {
+      "from": "/OE",
+      "to": "A0, A1, A2, A3, A4, A5, A6, A7, B0, B1, B2, B3, B4, B5, B6, B7",
+      "edge": "PHZ",
+      "minNs": 3.0,
+      "typNs": 5.0,
+      "maxNs": 6.5,
+      "conditions": "VCC 5 V, TA 25 C, CL 50 pF"
+    },
+    {
+      "from": "/OE",
+      "to": "A0, A1, A2, A3, A4, A5, A6, A7, B0, B1, B2, B3, B4, B5, B6, B7",
+      "edge": "PLZ",
+      "minNs": 2.0,
+      "typNs": 5.0,
+      "maxNs": 6.5,
+      "conditions": "VCC 5 V, TA 25 C, CL 50 pF"
+    }
+  ],
+  "timingLimits": [],
+  "unknown": [
+    "IOH (high-level output current) in mA: these pages give only the fan-out in unit loads; the unit load is defined in section 3 of the book, which was not read.",
+    "Whether the inputs have hysteresis: these pages do not say; inputSchmitt is false only because no hysteresis is stated.",
+    "The datasheet gives no delay for a change of T/R alone.",
+    "The AC table names An to Bn or Bn to An for tPLH/tPHL; the enable/disable rows do not name a pin, OE is taken from what those times mean."
+  ],
+  "notes": "Fairchild names the pins A0-A7, B0-B7, T/R (bar over R) and OE (barred); the TI 74LS245 file calls the same pins A1-A8, B1-B8, DIR and OE. Pin numbers are the same. Timing is the 54F/74F column at TA 25 C, VCC 5 V, CL 50 pF (page 4-159); the 74F commercial range (TA and VCC over the range, CL 50 pF) gives min/max: tPLH 2.5/7.0, tPHL 2.5/7.0, tPZH 3.0/8.0, tPZL 3.5/9.0, tPHZ 3.0/7.5, tPLZ 2.0/7.5 ns.",
+  "behaviour": {
+    "kind": "logic",
+    "source": "pages 4-158, 4-159 - Fairchild FAST Data Book, 1985, 54F/74F245",
+    "outputs": [
+      {
+        "pin": "A0",
+        "formula": "A0 = B0",
+        "type": "three-state",
+        "outputEnable": {
+          "pins": [
+            {
+              "pin": "/OE",
+              "active": "low"
+            },
+            {
+              "pin": "T/R",
+              "active": "low"
+            }
+          ],
+          "disabled": "Z"
+        },
+        "source": "pages 4-158, 4-159 - Fairchild FAST Data Book, 1985, 54F/74F245 (truth table)"
+      },
+      {
+        "pin": "B0",
+        "formula": "B0 = A0",
+        "type": "three-state",
+        "outputEnable": {
+          "pins": [
+            {
+              "pin": "/OE",
+              "active": "low"
+            },
+            {
+              "pin": "T/R",
+              "active": "high"
+            }
+          ],
+          "disabled": "Z"
+        },
+        "source": "pages 4-158, 4-159 - Fairchild FAST Data Book, 1985, 54F/74F245 (truth table)"
+      },
+      {
+        "pin": "A1",
+        "formula": "A1 = B1",
+        "type": "three-state",
+        "outputEnable": {
+          "pins": [
+            {
+              "pin": "/OE",
+              "active": "low"
+            },
+            {
+              "pin": "T/R",
+              "active": "low"
+            }
+          ],
+          "disabled": "Z"
+        },
+        "source": "pages 4-158, 4-159 - Fairchild FAST Data Book, 1985, 54F/74F245 (truth table)"
+      },
+      {
+        "pin": "B1",
+        "formula": "B1 = A1",
+        "type": "three-state",
+        "outputEnable": {
+          "pins": [
+            {
+              "pin": "/OE",
+              "active": "low"
+            },
+            {
+              "pin": "T/R",
+              "active": "high"
+            }
+          ],
+          "disabled": "Z"
+        },
+        "source": "pages 4-158, 4-159 - Fairchild FAST Data Book, 1985, 54F/74F245 (truth table)"
+      },
+      {
+        "pin": "A2",
+        "formula": "A2 = B2",
+        "type": "three-state",
+        "outputEnable": {
+          "pins": [
+            {
+              "pin": "/OE",
+              "active": "low"
+            },
+            {
+              "pin": "T/R",
+              "active": "low"
+            }
+          ],
+          "disabled": "Z"
+        },
+        "source": "pages 4-158, 4-159 - Fairchild FAST Data Book, 1985, 54F/74F245 (truth table)"
+      },
+      {
+        "pin": "B2",
+        "formula": "B2 = A2",
+        "type": "three-state",
+        "outputEnable": {
+          "pins": [
+            {
+              "pin": "/OE",
+              "active": "low"
+            },
+            {
+              "pin": "T/R",
+              "active": "high"
+            }
+          ],
+          "disabled": "Z"
+        },
+        "source": "pages 4-158, 4-159 - Fairchild FAST Data Book, 1985, 54F/74F245 (truth table)"
+      },
+      {
+        "pin": "A3",
+        "formula": "A3 = B3",
+        "type": "three-state",
+        "outputEnable": {
+          "pins": [
+            {
+              "pin": "/OE",
+              "active": "low"
+            },
+            {
+              "pin": "T/R",
+              "active": "low"
+            }
+          ],
+          "disabled": "Z"
+        },
+        "source": "pages 4-158, 4-159 - Fairchild FAST Data Book, 1985, 54F/74F245 (truth table)"
+      },
+      {
+        "pin": "B3",
+        "formula": "B3 = A3",
+        "type": "three-state",
+        "outputEnable": {
+          "pins": [
+            {
+              "pin": "/OE",
+              "active": "low"
+            },
+            {
+              "pin": "T/R",
+              "active": "high"
+            }
+          ],
+          "disabled": "Z"
+        },
+        "source": "pages 4-158, 4-159 - Fairchild FAST Data Book, 1985, 54F/74F245 (truth table)"
+      },
+      {
+        "pin": "A4",
+        "formula": "A4 = B4",
+        "type": "three-state",
+        "outputEnable": {
+          "pins": [
+            {
+              "pin": "/OE",
+              "active": "low"
+            },
+            {
+              "pin": "T/R",
+              "active": "low"
+            }
+          ],
+          "disabled": "Z"
+        },
+        "source": "pages 4-158, 4-159 - Fairchild FAST Data Book, 1985, 54F/74F245 (truth table)"
+      },
+      {
+        "pin": "B4",
+        "formula": "B4 = A4",
+        "type": "three-state",
+        "outputEnable": {
+          "pins": [
+            {
+              "pin": "/OE",
+              "active": "low"
+            },
+            {
+              "pin": "T/R",
+              "active": "high"
+            }
+          ],
+          "disabled": "Z"
+        },
+        "source": "pages 4-158, 4-159 - Fairchild FAST Data Book, 1985, 54F/74F245 (truth table)"
+      },
+      {
+        "pin": "A5",
+        "formula": "A5 = B5",
+        "type": "three-state",
+        "outputEnable": {
+          "pins": [
+            {
+              "pin": "/OE",
+              "active": "low"
+            },
+            {
+              "pin": "T/R",
+              "active": "low"
+            }
+          ],
+          "disabled": "Z"
+        },
+        "source": "pages 4-158, 4-159 - Fairchild FAST Data Book, 1985, 54F/74F245 (truth table)"
+      },
+      {
+        "pin": "B5",
+        "formula": "B5 = A5",
+        "type": "three-state",
+        "outputEnable": {
+          "pins": [
+            {
+              "pin": "/OE",
+              "active": "low"
+            },
+            {
+              "pin": "T/R",
+              "active": "high"
+            }
+          ],
+          "disabled": "Z"
+        },
+        "source": "pages 4-158, 4-159 - Fairchild FAST Data Book, 1985, 54F/74F245 (truth table)"
+      },
+      {
+        "pin": "A6",
+        "formula": "A6 = B6",
+        "type": "three-state",
+        "outputEnable": {
+          "pins": [
+            {
+              "pin": "/OE",
+              "active": "low"
+            },
+            {
+              "pin": "T/R",
+              "active": "low"
+            }
+          ],
+          "disabled": "Z"
+        },
+        "source": "pages 4-158, 4-159 - Fairchild FAST Data Book, 1985, 54F/74F245 (truth table)"
+      },
+      {
+        "pin": "B6",
+        "formula": "B6 = A6",
+        "type": "three-state",
+        "outputEnable": {
+          "pins": [
+            {
+              "pin": "/OE",
+              "active": "low"
+            },
+            {
+              "pin": "T/R",
+              "active": "high"
+            }
+          ],
+          "disabled": "Z"
+        },
+        "source": "pages 4-158, 4-159 - Fairchild FAST Data Book, 1985, 54F/74F245 (truth table)"
+      },
+      {
+        "pin": "A7",
+        "formula": "A7 = B7",
+        "type": "three-state",
+        "outputEnable": {
+          "pins": [
+            {
+              "pin": "/OE",
+              "active": "low"
+            },
+            {
+              "pin": "T/R",
+              "active": "low"
+            }
+          ],
+          "disabled": "Z"
+        },
+        "source": "pages 4-158, 4-159 - Fairchild FAST Data Book, 1985, 54F/74F245 (truth table)"
+      },
+      {
+        "pin": "B7",
+        "formula": "B7 = A7",
+        "type": "three-state",
+        "outputEnable": {
+          "pins": [
+            {
+              "pin": "/OE",
+              "active": "low"
+            },
+            {
+              "pin": "T/R",
+              "active": "high"
+            }
+          ],
+          "disabled": "Z"
+        },
+        "source": "pages 4-158, 4-159 - Fairchild FAST Data Book, 1985, 54F/74F245 (truth table)"
+      }
+    ]
+  }
+}

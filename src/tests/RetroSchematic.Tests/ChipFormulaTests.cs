@@ -178,7 +178,9 @@ namespace RetroSchematic.Tests
             // 424 -> 425 refused
             // 2026-12-09: 74LS165 added, a copy of the 74165 text "QH = register bit H (last stage)"
             // (in words, as the plain file's is): 425 -> 426 refused
-            Assert.That(refused, Is.EqualTo(426));
+            // 2026-12-09: 74F245 (16) and 74LS126A (4) added for card 3094, written in the same
+            // "(/OE' AND DIR') ? B1 : Z" form the 74LS245 and 74125 files use: 426 -> 446 refused
+            Assert.That(refused, Is.EqualTo(446));
         }
     }
 }
