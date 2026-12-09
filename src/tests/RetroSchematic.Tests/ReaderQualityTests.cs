@@ -253,6 +253,48 @@ namespace RetroSchematic.Tests
             Assert.That(keys, Is.GreaterThan(0));
         }
 
+        /// <summary>
+        /// The ink pieces round some wrongly read codes of card 3094 page 1, at the analyser's own
+        /// scale: each with its size, and whether the normal letter-piece limits keep it.
+        /// </summary>
+        [Test]
+        public void Card3094_ThePiecesRoundWronglyReadCodes_OfPage1()
+        {
+            Netlist n = NetlistReader.ReadFile(Card3094);
+            SheetEditor e = new(n, null) { Files = SheetAttachments.Load(Card3094) };
+            GreyImage g = ImageOps.StretchContrast(GreyImage.FromEncoded(e.SourcePicture(1, 300, out _)));
+            double size = PageAnalyser.LetterSize(g);
+            double f = Math.Clamp(PageAnalyser.TargetLetterSize / size, 0.33, 3.0);
+            if (Math.Abs(f - 1.0) <= 0.1)
+                f = 1.0;
+            if (f != 1.0)
+                g = ImageOps.Scale(g, f);
+            List<Blob> kept = PageAnalyser.PageWork.LetterPieces(g);
+            List<Blob> all = PageAnalyser.PageWork.LetterPieces(g, 8, 60, 1, 10);
+            StringBuilder sb = new();
+            sb.Append("letter size ").Append(size.ToString("0.0", System.Globalization.CultureInfo.InvariantCulture)).Append(", scale ").Append(f.ToString("0.00", System.Globalization.CultureInfo.InvariantCulture)).Append('\n');
+            string[] codes = { "21F", "8C", "27F", "12A", "26G" };
+            for (int i = 0; i < n.ReviewBoxes!.Count; i++)
+            {
+                ReviewBox b = n.ReviewBoxes[i];
+                if (b.Source != 1 || Array.IndexOf(codes, b.Code) < 0 || (b.Kind != ReviewBoxes.KindChip && b.Kind != ReviewBoxes.KindGate))
+                    continue;
+                // the box and 40 page pixels round it, at the analyser's scale
+                double x0 = (b.X - 40) * f, y0 = (b.Y - 40) * f, x1 = (b.X + b.Width + 40) * f, y1 = (b.Y + b.Height + 40) * f;
+                sb.Append(b.Code).Append(" box ").Append(b.X).Append(',').Append(b.Y).Append(":\n");
+                for (int k = 0; k < all.Count; k++)
+                {
+                    Blob p = all[k];
+                    if (p.X < x0 || p.X + p.W > x1 || p.Y < y0 || p.Y + p.H > y1)
+                        continue;
+                    bool keep = kept.Contains(p);
+                    sb.Append("   ").Append(p.X).Append(',').Append(p.Y).Append(' ').Append(p.W).Append('x').Append(p.H).Append(" ink ").Append(p.Area).Append(keep ? " kept" : " DROPPED").Append('\n');
+                }
+            }
+            TestContext.Out.WriteLine(sb.ToString());
+            Assert.That(all.Count, Is.GreaterThan(0));
+        }
+
         private static void Line(StringBuilder sb, string name, int[] c)
             => sb.Append(name).Append(": ").Append(c[0]).Append(" boxes, ").Append(c[1]).Append(" found (").Append(c[7]).Append(" as the same kind); code given ")
                 .Append(c[2]).Append(", right ").Append(c[3]).Append("; type in key ").Append(c[4]).Append(", given ").Append(c[5]).Append(", right ").Append(c[6]).Append('\n');

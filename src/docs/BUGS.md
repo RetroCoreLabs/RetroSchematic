@@ -1358,5 +1358,24 @@ piece wider than 16 pixels ("S175", 23 x 17) is dropped altogether.
 rule after it fixes that. It needs training on type text from ND-100 pages, which needs checked
 examples: a person checks 3094's boxes (the stored readings come up as suggestions), then the
 letter network is trained on the type words under the checked boxes, then `ReaderQualityTests`
-is run again. The lost second digit of the codes is a separate defect of the code reader, not
-looked into yet.
+is run again.
+
+**The wrong position codes, measured 2026-12-10** (test `ReaderQualityTests.Card3094_ThePiecesRoundWronglyReadCodes_OfPage1`,
+explicit: the ink pieces round five wrongly read codes of page 1, at the analyser's own scale,
+letter size 22, scale 1.00). It is not one "lost second digit" defect; three things are seen:
+
+- Two digits written touching become ONE ink piece: "27" of all three `*27F` codes is one piece
+  29-30 pixels wide and 21-22 high. The reader only tries to cut a piece wider than 30 pixels
+  (`b.W > 30`, the same in `tools/recognition/scripts/draft.py`), and the cut itself needs a
+  column with at most 2 ink pixels, which the touching pair does not have.
+- A code that touches a line joins it: `*8C` above its gate is one piece 35 x 51 (code and box
+  edge), too tall for a letter, dropped.
+- Page 1 writes a star before many codes (`*27F`, `*8C`, `*26G`); the star is a piece of its own
+  (15-17 pixels, usually in the small class) and is sometimes read as a digit.
+
+Tried: cutting every piece wider than 0.8 x its height (the rule the cut already uses) instead
+of over 30 pixels: 65 right instead of 63 of 121 (both on page 2), page 1 unchanged at 12;
+taken out again, the gain too small for a change to every card's pieces. Open: a cut that
+separates touching digits (the slanted emptiest column with a higher ink limit, or the letter
+network scored over cut positions as the sliding window `Slide` does for code boxes), and
+lifting a code off a line it touches.
