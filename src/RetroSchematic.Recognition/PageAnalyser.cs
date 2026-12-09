@@ -617,7 +617,36 @@ public sealed class PageAnalyser : IDisposable
         /// <c>pageio.pieces_of</c>: letter-sized pieces of ink (not long lines), without the
         /// splitting of joined letters. Used by the turn finder.
         /// </summary>
-        public static List<Blob> LetterPieces(GreyImage g)
+        public static List<Blob> LetterPieces(GreyImage g) => LetterPieces(g, 18, 38, 4, 40);
+
+        /// <summary>
+        /// The letter-sized ink pieces with long lines taken out, kept when their height is
+        /// between <paramref name="minH"/> and <paramref name="maxH"/> pixels.
+        /// </summary>
+        /// <remarks>
+        /// Pin numbers are written smaller than the rest of the text: on card 1002 page 1 (letter
+        /// size 21) the pieces in the checked pin boxes are mostly 12 to 22 pixels high, so the
+        /// 18 to 38 of the position codes drops most of them (measured 2026-12-09).
+        /// </remarks>
+        /// <param name="g">
+        /// The page, letters at the trained size.
+        /// </param>
+        /// <param name="minH">
+        /// The lowest height kept.
+        /// </param>
+        /// <param name="maxH">
+        /// The highest height kept.
+        /// </param>
+        /// <param name="minW">
+        /// The narrowest width kept.
+        /// </param>
+        /// <param name="minArea">
+        /// The fewest ink pixels kept.
+        /// </param>
+        /// <returns>
+        /// The pieces.
+        /// </returns>
+        public static List<Blob> LetterPieces(GreyImage g, int minH, int maxH, int minW, int minArea)
         {
             int w = g.Width;
             int h = g.Height;
@@ -643,7 +672,7 @@ public sealed class PageAnalyser : IDisposable
             for (int i = 0; i < all.Count; i++)
             {
                 Blob b = all[i];
-                if (b.H >= 18 && b.H <= 38 && b.W >= 4 && b.W <= 40 && b.Area >= 40)
+                if (b.H >= minH && b.H <= maxH && b.W >= minW && b.W <= 40 && b.Area >= minArea)
                 {
                     o.Add(b);
                 }

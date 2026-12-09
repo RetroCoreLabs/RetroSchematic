@@ -28,7 +28,7 @@ namespace RetroSchematic.Tests
         // the analyser's source files and the SHA-256 of their text (LF line ends) at
         // StoredAnalysis.AnalyserVersion; a change to them must raise the version (or show that
         // the finds stay the same) and then update this hash
-        private const string AnalyserSourceHash = "68b6a8c481d327466e956db6930877582f753731197a9d2cd692bd879a251366";
+        private const string AnalyserSourceHash = "9dcdb191a0a30eec87739d529a6fc91dda9411c935415be6793984804f5f195b";
 
         private static readonly string[] AnalyserSources = { "PageAnalyser.cs", "Networks.cs", "ImageOps.cs", "GreyImage.cs", "PageFind.cs" };
 

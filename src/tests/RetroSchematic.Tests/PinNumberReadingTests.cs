@@ -20,6 +20,10 @@ namespace RetroSchematic.Tests
     /// </summary>
     public class PinNumberReadingTests
     {
+        // the height range of the pieces read as digits
+        private const int MinH = 10;
+        private const int MaxH = 26;
+
         [Test]
         public void TheLetterNetwork_ReadsTheCheckedPinNumbersOf1002_Measured()
         {
@@ -41,7 +45,7 @@ namespace RetroSchematic.Tests
                 g = ImageOps.Scale(g, f);
             }
 
-            List<Blob> pieces = PageAnalyser.PageWork.LetterPieces(g);
+            List<Blob> pieces = PageAnalyser.PageWork.LetterPieces(g, MinH, MaxH, 2, 15);
             using PageAnalyser analyser = new PageAnalyser(PageAnalyser.DefaultModelsDir);
             int nc = LetterNet.Classes.Length;
             int boxes = 0, right = 0, noPiece = 0, wrongCount = 0;
@@ -122,9 +126,11 @@ namespace RetroSchematic.Tests
             TestContext.Out.WriteLine($"scale {f:0.000}; {boxes} pin boxes, {right} read right, {noPiece} with no ink piece, {wrongCount} with a piece count unlike the digit count");
             TestContext.Out.WriteLine(string.Join("\n", wrong));
             Assert.That(boxes, Is.EqualTo(404));
-            // measured 2026-12-09: 85 right; 207 boxes have no ink piece (the line removal takes the
-            // digits that touch a wire), 75 a piece count unlike the digit count
-            Assert.That(right, Is.EqualTo(85));
+            // measured 2026-12-09: with the piece finder's own text sizes (18 to 38 high, area 40)
+            // 85 right and 207 boxes empty; pin digits are mostly 12 to 22 high, so with 10 to 26,
+            // width 2 and area 15: 219 right, 44 boxes empty, 75 with too many or too few pieces
+            // (a 0 is often read as 9: the network learned larger letters)
+            Assert.That(right, Is.EqualTo(219));
         }
     }
 }

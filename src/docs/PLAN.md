@@ -21,7 +21,10 @@ training round takes only the checked chip and gate boxes. In this order:
    Start measured 2026-12-09 (PinNumberReadingTests): the letter network reads 85 of the 404
    checked pin numbers of card 1002 page 1 right; in 207 boxes the piece finder keeps no ink at
    all (digits touching a wire go with the wire), in 75 the pieces do not match the digit count.
-   So the first fix is finding the digits, then reading them.
+   Found 2026-12-09: pin digits are smaller (mostly 12 to 22 pixels against 21 for the text) and
+   the finder kept only 18 to 38; with 10 to 26 and thin pieces allowed, 219 of 404 are read right,
+   44 boxes keep no ink, 75 have too many or too few pieces, and a 0 is often read as 9. Next: a
+   digit network trained on the checked pin boxes, at their own size.
 3. Wire finding in the app (lines, joining dots, connector circles), then a tracer that proposes
    connections, scored against the connections in the saved sheets (pin A joined to pin B).
 4. Each model retrainable from the app, a new one measured on unseen pages before it replaces
