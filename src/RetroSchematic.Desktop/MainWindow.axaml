@@ -563,6 +563,11 @@
               <Grid x:Name="DrawingArea">
                 <c:SchematicCanvas x:Name="Canvas"/>
                 <!-- the original page and the board photos, each with its own zoom -->
+                <!-- a card with nothing to draw says what has been read and what is still to do (EmptyDrawingHelp) -->
+                <ScrollViewer x:Name="DrawingEmptyHelp" IsVisible="False" HorizontalAlignment="Center" VerticalAlignment="Center" MaxWidth="720">
+                  <TextBlock x:Name="DrawingEmptyHelpText" TextWrapping="Wrap" FontSize="15" Margin="24"
+                             Foreground="{DynamicResource UiTextBrush}"/>
+                </ScrollViewer>
                 <c:ImageView x:Name="OriginalView" IsVisible="False" EmptyText="This sheet has no original page"/>
                 <c:ImageView x:Name="FrontView" Focusable="True" IsVisible="False" EmptyText="This sheet has no photo of the component side"/>
                 <c:ImageView x:Name="BackView" Focusable="True" IsVisible="False" EmptyText="This sheet has no photo of the solder side"/>

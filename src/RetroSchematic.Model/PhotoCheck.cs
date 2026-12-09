@@ -303,8 +303,10 @@ namespace RetroSchematic.Model
             return cols + rows;
         }
 
-        // the chips the drawing has read: the drawn parts with a position code, then the chip boxes
-        // of the drawing check that are not rejected (their code and type as read or fixed)
+        // the chips the drawing has read: the drawn parts with a position code, then the chip and gate
+        // boxes of the drawing check that are not rejected (their code and type as read or fixed); a gate
+        // box is a reading of the chip at its code too (since 2026-12-09 gate boxes carry code and type,
+        // and a chip drawn only as gates was "not on the drawing" before)
         private static List<(string Code, string Type)> DrawingChips(Netlist n)
         {
             List<(string, string)> list = new();
@@ -316,7 +318,7 @@ namespace RetroSchematic.Model
             for (int i = 0; n.ReviewBoxes != null && i < n.ReviewBoxes.Count; i++)
             {
                 ReviewBox b = n.ReviewBoxes[i];
-                if (b.Kind != ReviewBoxes.KindChip || b.State == ReviewState.Rejected || string.IsNullOrEmpty(b.Code) || !PcbGrid.ParseCode(b.Code, out _, out _, out _, out _))
+                if ((b.Kind != ReviewBoxes.KindChip && b.Kind != ReviewBoxes.KindGate) || b.State == ReviewState.Rejected || string.IsNullOrEmpty(b.Code) || !PcbGrid.ParseCode(b.Code, out _, out _, out _, out _))
                     continue;
                 bool known = false;
                 for (int k = 0; k < list.Count && !known; k++)

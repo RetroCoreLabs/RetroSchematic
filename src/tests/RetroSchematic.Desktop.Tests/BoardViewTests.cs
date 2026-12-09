@@ -46,6 +46,31 @@ namespace RetroSchematic.Desktop.Tests
             return zip;
         }
 
+        /// <summary>
+        /// A card with no parts shows, over its empty Drawing tab, what has been read and what is still to
+        /// do; another view hides it, and a card with parts never shows it.
+        /// </summary>
+        [AvaloniaTest]
+        public void ACardWithNoParts_SaysOnTheDrawingTabWhatIsLeftToDo()
+        {
+            string card3094 = Path.Combine(TestContext.CurrentContext.TestDirectory, "sheets", "nd-100", "3094-n-100-ethernet-if-ii.rsc");
+            MainWindow w = new();
+            w.Show();
+            w.OpenSheet(card3094);
+            ScrollViewer help = w.FindControl<ScrollViewer>("DrawingEmptyHelp")!;
+            Assert.That(help.IsVisible, Is.True, "card 3094 has no parts yet");
+            string text = w.FindControl<TextBlock>("DrawingEmptyHelpText")!.Text ?? "";
+            Assert.That(text, Does.Contain("no parts"));
+            Assert.That(text, Does.Contain("chip and gate boxes"));
+            w.ShowView(MainWindow.ViewOriginal);
+            Assert.That(help.IsVisible, Is.False, "the original page is not the drawing");
+            w.ShowView(MainWindow.ViewDrawing);
+            Assert.That(help.IsVisible, Is.True);
+            w.OpenSheet(Sheet2A50);
+            Assert.That(help.IsVisible, Is.False, "2A50 has parts to draw");
+            w.Close();
+        }
+
         [AvaloniaTest]
         public void ViewSwitcher_ShowsEachView_WithItsOwnZoom_AndF5ToF8()
         {

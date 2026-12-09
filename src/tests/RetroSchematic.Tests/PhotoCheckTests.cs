@@ -50,6 +50,8 @@ namespace RetroSchematic.Tests
                             // nothing on the drawing here
                             new() { Code = "17A", Print = "SN7404N G 7827" },
                             new() { Code = "3E", Cells = "3E" },
+                            // a chip the drawing shows only as gates (a gate box carries the code and type)
+                            new() { Code = "31H", Cells = "31G-H", Print = "SN74LS00N" },
                         },
                     },
                 },
@@ -61,16 +63,20 @@ namespace RetroSchematic.Tests
                     new() { Kind = ReviewBoxes.KindChip, Code = "3E", Type = "74151" },
                     // a rejected box is not a reading
                     new() { Kind = ReviewBoxes.KindChip, Code = "17A", Type = "7400", State = ReviewState.Rejected },
+                    // one gate of 31H: until 2026-12-09 the check took only chip boxes, so every chip drawn
+                    // as gates came out "not on the drawing" (card 3094)
+                    new() { Kind = ReviewBoxes.KindGate, Code = "31H", Type = "74LS00" },
                 },
             };
             List<PhotoCheckRow> rows = PhotoCheck.Compare(n, 0, null);
-            Assert.That(rows, Has.Count.EqualTo(5));
+            Assert.That(rows, Has.Count.EqualTo(6));
             Assert.That((rows[0].Match, rows[0].DrawingCode, rows[0].Type, rows[0].TypeFromPrint), Is.EqualTo((PhotoMatch.Agrees, "1B", "74181", true)));
             Assert.That((rows[1].Match, rows[1].Drawing), Is.EqualTo((PhotoMatch.Differs, "10C 7485")));
             Assert.That(PhotoCheck.Line(rows[1]), Does.Contain("DIFFERS"));
             Assert.That(rows[2].Match, Is.EqualTo(PhotoMatch.DrawingHasNoType));
             Assert.That(rows[3].Match, Is.EqualTo(PhotoMatch.NotOnDrawing));
             Assert.That(rows[4].Match, Is.EqualTo(PhotoMatch.PhotoHasNoType));
+            Assert.That((rows[5].Match, rows[5].DrawingCode), Is.EqualTo((PhotoMatch.Agrees, "31H")), "a gate box is the drawing's reading too");
         }
 
         [TestCase("8C", "8C", "8C")]

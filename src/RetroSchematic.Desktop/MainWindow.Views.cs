@@ -123,6 +123,15 @@ namespace RetroSchematic.Desktop
             TbViewFront.IsChecked = view == ViewFront;
             TbViewBack.IsChecked = view == ViewBack;
             UpdatePhotoMarkButtons();
+            ShowDrawingHelp();
+        }
+
+        // a card with nothing to draw: say what has been read and what is still to do, over the empty drawing
+        private void ShowDrawingHelp()
+        {
+            string? text = _session != null && _view == ViewDrawing ? EmptyDrawingHelp.Text(_session.Editor.Root) : null;
+            DrawingEmptyHelp.IsVisible = text != null;
+            DrawingEmptyHelpText.Text = text ?? "";
         }
 
         private void OnViewButton(object? sender, RoutedEventArgs e)

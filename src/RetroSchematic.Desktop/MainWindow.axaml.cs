@@ -864,6 +864,7 @@ namespace RetroSchematic.Desktop
         private void OnDrawingChanged(SheetSession session)
         {
             FillLists();
+            ShowDrawingHelp();
             LoadPictures();
             // the drawing may have changed size or page: the scan under it is fitted again
             if (ScanBehindItem.IsChecked)
