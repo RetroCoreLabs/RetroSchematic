@@ -384,6 +384,52 @@ namespace RetroSchematic.Desktop.Tests
         }
 
         [AvaloniaTest]
+        public void AFoundChipOnATurnedPhoto_HasARealBoxOnScreen_AtEveryTurn()
+        {
+            // the tag is drawn only on a box at least 14 wide: before 2026-12-09 the box was made
+            // from the picture's top left and bottom right as they fall on screen, which at 90 and
+            // 180 degrees gave a negative width, and the tags vanished in 2 of the 4 turns
+            MainWindow w = new() { Width = 1400, Height = 900 };
+            w.Show();
+            w.OpenSheet(Sheet2A50);
+            w.ShowView(MainWindow.ViewFront);
+            ImageView photo = w.Front;
+            FindMark f = new() { X = 400, Y = 1700, Width = 300, Height = 120, Label = "5C" };
+            for (int k = 0; k < 4; k++)
+            {
+                Rect r = photo.FindOnScreen(f);
+                Assert.That(r.Width, Is.GreaterThan(0), "turn " + photo.Turns);
+                Assert.That(r.Height, Is.GreaterThan(0), "turn " + photo.Turns);
+                // the box holds both corners of the find
+                Avalonia.Point a = photo.ToScreen(new GridPoint(f.X, f.Y)), b = photo.ToScreen(new GridPoint(f.X + f.Width, f.Y + f.Height));
+                Assert.That(r.Inflate(0.01).Contains(a) && r.Inflate(0.01).Contains(b), Is.True, "turn " + photo.Turns);
+                photo.Turn(1);
+            }
+            w.Close();
+        }
+
+        [AvaloniaTest]
+        public void PickingAPhotoInTheDropdown_LeavesTheArrowKeysToThePhoto()
+        {
+            // after a photo was picked the dropdown kept the keyboard, and Up / Down changed the
+            // photo instead of turning it (Ronny, 2026-12-09)
+            MainWindow w = new() { Width = 1400, Height = 900 };
+            w.Show();
+            w.OpenSheet(Sheet2A50);
+            w.ShowView(MainWindow.ViewFront);
+            ComboBox picker = w.FindControl<ComboBox>("PhotoPicker")!;
+            Assert.That(picker.ItemCount, Is.GreaterThan(1), "2A50 has more than one component-side photo");
+            picker.Focus();
+            picker.SelectedIndex = 1;
+            Avalonia.Threading.Dispatcher.UIThread.RunJobs();
+            int turns = w.Front.Turns;
+            w.KeyPressQwerty(PhysicalKey.ArrowDown, RawInputModifiers.None);
+            Assert.That(picker.SelectedIndex, Is.EqualTo(1), "the dropdown did not take the key");
+            Assert.That(w.Front.Turns, Is.EqualTo((turns + 2) % 4), "Down turned the photo half a turn");
+            w.Close();
+        }
+
+        [AvaloniaTest]
         public void PhotoMarkButtons_WorkOnlyOnThePhotos()
         {
             MainWindow w = new();

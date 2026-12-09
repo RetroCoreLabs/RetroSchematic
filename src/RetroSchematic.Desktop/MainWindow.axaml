@@ -564,8 +564,8 @@
                 <c:SchematicCanvas x:Name="Canvas"/>
                 <!-- the original page and the board photos, each with its own zoom -->
                 <c:ImageView x:Name="OriginalView" IsVisible="False" EmptyText="This sheet has no original page"/>
-                <c:ImageView x:Name="FrontView" IsVisible="False" EmptyText="This sheet has no photo of the component side"/>
-                <c:ImageView x:Name="BackView" IsVisible="False" EmptyText="This sheet has no photo of the solder side"/>
+                <c:ImageView x:Name="FrontView" Focusable="True" IsVisible="False" EmptyText="This sheet has no photo of the component side"/>
+                <c:ImageView x:Name="BackView" Focusable="True" IsVisible="False" EmptyText="This sheet has no photo of the solder side"/>
                 <!-- the card overview: its pages (click one to draw it) and the board photos -->
                 <ScrollViewer x:Name="OverviewView" IsVisible="False" Background="{DynamicResource UiPanelBrush}">
                   <StackPanel x:Name="OverviewPanel" Margin="16" Spacing="10"/>

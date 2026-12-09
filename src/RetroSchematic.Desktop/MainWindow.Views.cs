@@ -300,6 +300,9 @@ namespace RetroSchematic.Desktop
             if (_fillingPages || PhotoPicker.SelectedIndex < 0)
                 return;
             PickPhoto(_view == ViewFront ? BoardSide.Component : BoardSide.Solder, PhotoPicker.SelectedIndex);
+            // the keyboard goes to the photo picked: left in the dropdown, the arrow keys changed the
+            // photo instead of turning it (Ronny, 2026-12-09)
+            (_view == ViewFront ? FrontView : BackView).Focus();
         }
 
         /// <summary>

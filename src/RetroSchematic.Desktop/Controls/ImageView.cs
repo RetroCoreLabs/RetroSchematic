@@ -568,16 +568,18 @@ namespace RetroSchematic.Desktop.Controls
                     continue;
                 FindMark f = Finds[i];
                 Color c = f.Picked ? pickColour : f.Sure ? sure : unsure;
+                // the find's corners on screen: on a turned photo the picture's top left is no longer
+                // the screen's top left, so the rectangle is made from the smaller and larger values.
+                // Before this a turned photo gave a negative width, and the tag (drawn only when the
+                // width is at least 14) vanished at 90 and 180 degrees (Ronny, 2026-12-09)
+                Rect r = FindOnScreen(f);
                 if (f.Picked)
                 {
                     // a wide paper halo under a thick pick-coloured frame: stands out on any photo
-                    Rect around = new Rect(ToScreen(new GridPoint(f.X, f.Y)), ToScreen(new GridPoint(f.X + f.Width, f.Y + f.Height))).Inflate(4);
+                    Rect around = r.Inflate(4);
                     context.DrawRectangle(null, new Pen(paper, 7), around);
                     context.DrawRectangle(null, new Pen(new SolidColorBrush(c), 4), around);
                 }
-                Point a = ToScreen(new GridPoint(f.X, f.Y));
-                Point b = ToScreen(new GridPoint(f.X + f.Width, f.Y + f.Height));
-                Rect r = new(a, b);
                 Pen edge = new(new SolidColorBrush(c), f.Picked ? 2.5 : 1.5, f.Sure || f.Picked ? null : new DashStyle(new double[] { 3, 2 }, 0));
                 context.DrawRectangle(new SolidColorBrush(Color.FromArgb((byte)(f.Picked ? 0x50 : 0x20), c.R, c.G, c.B)), edge, r);
                 if (f.Label.Length == 0 || r.Width < 14)
@@ -589,6 +591,22 @@ namespace RetroSchematic.Desktop.Controls
                 context.DrawText(t, new Point(tag.X + 3, tag.Y + 1));
             }
         }
+
+        /// <summary>
+        /// Gives the screen rectangle of a find at the photo's present turn and zoom.
+        /// </summary>
+        /// <param name="f">
+        /// The find, in picture pixels.
+        /// </param>
+        /// <returns>
+        /// The rectangle on the control, never of negative size.
+        /// </returns>
+        public Rect FindOnScreen(FindMark f)
+            => Upright(ToScreen(new GridPoint(f.X, f.Y)), ToScreen(new GridPoint(f.X + f.Width, f.Y + f.Height)));
+
+        // the rectangle with two opposite corners, whichever way round they come
+        private static Rect Upright(Point a, Point b)
+            => new(Math.Min(a.X, b.X), Math.Min(a.Y, b.Y), Math.Abs(b.X - a.X), Math.Abs(b.Y - a.Y));
 
         // the board grid: thin lines between the columns and rows, the column numbers above and
         // below the board and the row letters left and right of it, each on a paper tag
@@ -695,6 +713,9 @@ namespace RetroSchematic.Desktop.Controls
         protected override void OnPointerPressed(PointerPressedEventArgs e)
         {
             base.OnPointerPressed(e);
+            // a click on the photo takes the keyboard, so the arrow keys turn the board and do not
+            // go to the dropdown last used (Ronny, 2026-12-09)
+            Focus();
             _dragFrom = e.GetPosition(this);
             _pressAt = _dragFrom.Value;
             _moved = false;
