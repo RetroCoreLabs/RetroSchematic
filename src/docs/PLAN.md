@@ -28,6 +28,11 @@ training round takes only the checked chip and gate boxes. In this order:
    networks (owner, 2026-12-09). First score: trained on the left half of 1002's pin numbers,
    measured on the right half (same page, so the score is too kind); replaced by a score on an
    unseen card once another card's pin numbers are checked (owner: both).
+   More pictures (owner, 2026-12-09): harvest from the 11 documented pages that know each chip's
+   box and its pin numbers but not where they are written (card 1050 and the 10 answer keys):
+   digit pieces at each chip's edge, a reading kept only when it is a real pin of that chip not
+   used yet; a sample of the kept ones is checked against the drawing and the error count
+   reported before anything is trained on them.
 3. Wire finding in the app (lines, joining dots, connector circles), then a tracer that proposes
    connections, scored against the connections in the saved sheets (pin A joined to pin B).
 4. Each model retrainable from the app, a new one measured on unseen pages before it replaces
