@@ -25,9 +25,10 @@ namespace RetroSchematic.Cli
             "retroschematic check <sheet.rsc>                          check a netlist file\n" +
             "retroschematic stats <sheet.rsc>                          measure the drawing: wire length, pieces and crossings\n" +
             "retroschematic pack <sheet.rsc> <sheet.rsx>                save as one zipped file with every source page and photo inside\n" +
-            "retroschematic import-board <sheet> <pcb.json> [number] [--links] fill the board info from the ND PCB catalogue (part or card number;\n" +
+            "retroschematic import-board <sheet> <pcb.json> [number] [--links] [--skip-missing] fill the board info from the ND PCB catalogue (part or card number;\n" +
             "    default the sheet's own) and save the sheet; the photos are copied in;\n" +
-            "    --links: the photos are written as web links in the card section instead (a card without our drawing)\n" +
+            "    --links: the photos are written as web links in the card section instead (a card without our drawing);\n" +
+            "    --skip-missing: a catalogue photo not on disk is left out and named, instead of stopping the import\n" +
             "retroschematic card <sheet> <facts.json>                 write the card library facts (a JSON object with card and io\n" +
             "    sections, docs/CARD-LIBRARY.md) into the sheet and save it\n" +
             "retroschematic measure-photo <sheet> [photo] [--save]       measure a board photo's scale along and across the board\n" +
@@ -236,12 +237,14 @@ namespace RetroSchematic.Cli
                             // the same import as File > Import board info from the ND PCB
                             // catalogue... in the window, saved back into the same sheet file
                             PcbCatalogue catalogue = PcbCatalogue.Load(args[2]);
-                            bool linkOnly = false;
+                            bool linkOnly = false, skipMissing = false;
                             string? given = null;
                             for (int a = 3; a < args.Length; a++)
                             {
                                 if (args[a] == "--links")
                                     linkOnly = true;
+                                else if (args[a] == "--skip-missing")
+                                    skipMissing = true;
                                 else
                                     given = args[a];
                             }
@@ -253,7 +256,7 @@ namespace RetroSchematic.Cli
                                 return 1;
                             }
                             SheetEditor importer = new(netlist, null) { Files = SheetAttachments.Load(args[1]), ReadOnly = false };
-                            Console.Write(importer.ImportFromCatalogue(found[0], args[1], !linkOnly));
+                            Console.Write(importer.ImportFromCatalogue(found[0], args[1], !linkOnly, skipMissing));
                             importer.Save(args[1]);
                             Console.WriteLine($"Wrote {args[1]}");
                             return 0;

@@ -209,6 +209,24 @@ namespace RetroSchematic.Tests
         }
 
         [Test]
+        public void Import_PhotoNotOnDisk_StopsByDefault_LeftOutAndNamedWhenAsked()
+        {
+            // card 3094: the catalogue named print version B photos its folder did not have
+            CatalogueEntry entry = PcbCatalogue.Load(CatalogueFile).Find("322049")[0];
+            string missing = Path.Combine(Path.GetDirectoryName(entry.Photos[0].Path)!, "not-there.jpg");
+            entry.Photos.Add(new CataloguePhoto { Path = missing, Side = BoardSide.Solder, Version = "B" });
+
+            SheetEditor a = new(SheetEditor.NewSheet("T", "t", MachineBus.Nord10), null) { ReadOnly = false };
+            Assert.Throws<SheetEditException>(() => a.ImportFromCatalogue(entry, null, true));
+            Assert.That(a.Root.Photos, Is.Null, "nothing changes when it stops");
+
+            SheetEditor b = new(SheetEditor.NewSheet("T", "t", MachineBus.Nord10), null) { ReadOnly = false };
+            string said = b.ImportFromCatalogue(entry, null, true, true);
+            Assert.That(said, Does.Contain("not-there.jpg is not there; left out."));
+            Assert.That(b.Root.Photos, Has.Count.EqualTo(3), "the three photos on disk come in");
+        }
+
+        [Test]
         public void Import_NeedsEditMode()
         {
             SheetEditor e = new(SheetEditor.NewSheet("T", "t", MachineBus.Nord10), null);

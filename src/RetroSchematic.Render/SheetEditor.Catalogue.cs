@@ -68,7 +68,34 @@ namespace RetroSchematic.Render
         /// <returns>
         /// What was done, one line per change.
         /// </returns>
-        public string ImportFromCatalogue(CatalogueEntry entry, string? sheetPath, bool copyPhotos)
+        public string ImportFromCatalogue(CatalogueEntry entry, string? sheetPath, bool copyPhotos) =>
+            ImportFromCatalogue(entry, sheetPath, copyPhotos, false);
+
+        /// <summary>
+        /// Fills the board section from a catalogue entry, as the other overloads do; with
+        /// <paramref name="skipMissing"/> true a catalogue photo whose file is not on disk is left
+        /// out and named in the result, instead of stopping the whole import.
+        /// </summary>
+        /// <remarks>
+        /// Card 3094 (2026-12-09): the catalogue lists print version B photos the catalogue folder
+        /// does not have; versions C, E and G are there, and G is the version of the schematic.
+        /// </remarks>
+        /// <param name="entry">
+        /// The catalogue entry.
+        /// </param>
+        /// <param name="sheetPath">
+        /// The sheet file, or null for a sheet not saved yet.
+        /// </param>
+        /// <param name="copyPhotos">
+        /// True to copy the photos into the sheet, false to link them.
+        /// </param>
+        /// <param name="skipMissing">
+        /// True to import the photos that are on disk and name the missing ones.
+        /// </param>
+        /// <returns>
+        /// What was done, one line per change.
+        /// </returns>
+        public string ImportFromCatalogue(CatalogueEntry entry, string? sheetPath, bool copyPhotos, bool skipMissing)
         {
             CheckWritable();
             if (!copyPhotos)
@@ -77,11 +104,19 @@ namespace RetroSchematic.Render
             StringBuilder said = new();
 
             // read every photo before anything changes, so a missing file changes nothing
+            // (unless skipMissing: then it is left out and named)
             List<byte[]> bytes = new();
+            List<CataloguePhoto> here = new();
             for (int i = 0; i < entry.Photos.Count; i++)
             {
                 if (!File.Exists(entry.Photos[i].Path))
-                    throw new SheetEditException("The catalogue photo " + entry.Photos[i].Path + " is not there.");
+                {
+                    if (!skipMissing)
+                        throw new SheetEditException("The catalogue photo " + entry.Photos[i].Path + " is not there.");
+                    said.Append("The catalogue photo ").Append(entry.Photos[i].Path).Append(" is not there; left out.\n");
+                    continue;
+                }
+                here.Add(entry.Photos[i]);
                 bytes.Add(File.ReadAllBytes(entry.Photos[i].Path));
             }
 
@@ -90,9 +125,9 @@ namespace RetroSchematic.Render
             string? diskFolder = hold ? null : PhotoFolder(photos, sheetPath!);
             List<(string Path, byte[] Bytes)> toWrite = new();
             List<(string Name, byte[] Bytes)> toHold = new();
-            for (int i = 0; i < entry.Photos.Count; i++)
+            for (int i = 0; i < here.Count; i++)
             {
-                CataloguePhoto cp = entry.Photos[i];
+                CataloguePhoto cp = here[i];
                 int at = SamePhoto(photos, bytes[i]);
                 BoardPhoto p;
                 if (at >= 0)

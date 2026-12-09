@@ -2,8 +2,8 @@
   "format": "nd-netlist",
   "formatVersion": 1,
   "file": {
-    "revision": 9,
-    "modified": "2026-12-09T15:02:53Z"
+    "revision": 12,
+    "modified": "2026-12-09T15:38:26Z"
   },
   "sheet": {
     "id": "3094",
@@ -258,6 +258,10 @@
       }
     }
   },
+  "pcb": {
+    "template": "nd100-card",
+    "generation": "nd100-0.45in"
+  },
   "sources": [
     {
       "file": "3094-n-100-ethernet-if-ii-files/sources/3094-p-01.png",
@@ -307,6 +311,628 @@
         "file": "ND-324534-G1-EN Ethernet II Schematic Circuit Diagrams.pdf",
         "pdfPage": 5,
         "dpi": 300
+      }
+    }
+  ],
+  "photos": [
+    {
+      "file": "3094-n-100-ethernet-if-ii-files/photos/324534-component-side-C.jpg",
+      "side": "component",
+      "version": "C",
+      "caption": "Component side, PCB version C",
+      "source": {
+        "kind": "catalogue",
+        "document": "ND PCB catalogue (pcb.json, scraped from norsk-data.com)",
+        "place": "http://norsk-data.com/hardware/nd-100/nd-324534.html",
+        "confidence": "read",
+        "quote": "picture nd-324534-C1.jpg on the board's page"
+      }
+    },
+    {
+      "file": "3094-n-100-ethernet-if-ii-files/photos/324534-solder-side-C.jpg",
+      "side": "solder",
+      "version": "C",
+      "caption": "Solder side, PCB version C",
+      "source": {
+        "kind": "catalogue",
+        "document": "ND PCB catalogue (pcb.json, scraped from norsk-data.com)",
+        "place": "http://norsk-data.com/hardware/nd-100/nd-324534.html",
+        "confidence": "read",
+        "quote": "picture nd-324534-C2.jpg on the board's page"
+      }
+    },
+    {
+      "file": "3094-n-100-ethernet-if-ii-files/photos/324534-component-side-E.jpg",
+      "side": "component",
+      "version": "E",
+      "caption": "Component side, PCB version E",
+      "source": {
+        "kind": "catalogue",
+        "document": "ND PCB catalogue (pcb.json, scraped from norsk-data.com)",
+        "place": "http://norsk-data.com/hardware/nd-100/nd-324534.html",
+        "confidence": "read",
+        "quote": "picture nd-324534-E1.jpg on the board's page"
+      }
+    },
+    {
+      "file": "3094-n-100-ethernet-if-ii-files/photos/324534-solder-side-E.jpg",
+      "side": "solder",
+      "version": "E",
+      "caption": "Solder side, PCB version E",
+      "source": {
+        "kind": "catalogue",
+        "document": "ND PCB catalogue (pcb.json, scraped from norsk-data.com)",
+        "place": "http://norsk-data.com/hardware/nd-100/nd-324534.html",
+        "confidence": "read",
+        "quote": "picture nd-324534-E2.jpg on the board's page"
+      }
+    },
+    {
+      "file": "3094-n-100-ethernet-if-ii-files/photos/324534-component-side-G.jpg",
+      "side": "component",
+      "version": "G",
+      "caption": "Component side, PCB version G",
+      "source": {
+        "kind": "catalogue",
+        "document": "ND PCB catalogue (pcb.json, scraped from norsk-data.com)",
+        "place": "http://norsk-data.com/hardware/nd-100/nd-324534.html",
+        "confidence": "read",
+        "quote": "picture nd-324534-G1.jpg on the board's page"
+      },
+      "corners": [
+        {
+          "x": 2460,
+          "y": 105
+        },
+        {
+          "x": 2460,
+          "y": 3230
+        },
+        {
+          "x": 45,
+          "y": 3230
+        },
+        {
+          "x": 45,
+          "y": 105
+        }
+      ],
+      "chips": [
+        {
+          "x": 399,
+          "y": 172,
+          "width": 186,
+          "height": 66,
+          "code": "31H",
+          "cells": "31G-H",
+          "state": "not-checked"
+        },
+        {
+          "x": 645,
+          "y": 172,
+          "width": 176,
+          "height": 69,
+          "code": "31G",
+          "cells": "31F-G",
+          "state": "not-checked"
+        },
+        {
+          "x": 2403,
+          "y": 309,
+          "width": 66,
+          "height": 236,
+          "code": "29A",
+          "cells": "28-30A",
+          "state": "not-checked"
+        },
+        {
+          "x": 1333,
+          "y": 179,
+          "width": 212,
+          "height": 69,
+          "code": "31D",
+          "cells": "31D",
+          "state": "not-checked"
+        },
+        {
+          "x": 1865,
+          "y": 292,
+          "width": 166,
+          "height": 116,
+          "code": "30B",
+          "cells": "29-30B",
+          "state": "not-checked"
+        },
+        {
+          "x": 502,
+          "y": 322,
+          "width": 395,
+          "height": 182,
+          "code": "29G",
+          "cells": "28-30F-G",
+          "state": "not-checked"
+        },
+        {
+          "x": 897,
+          "y": 408,
+          "width": 229,
+          "height": 69,
+          "code": "29E",
+          "cells": "28-29E-F",
+          "state": "not-checked"
+        },
+        {
+          "x": 1127,
+          "y": 322,
+          "width": 216,
+          "height": 182,
+          "code": "29E",
+          "cells": "28-30D-E",
+          "state": "not-checked"
+        },
+        {
+          "x": 1343,
+          "y": 322,
+          "width": 355,
+          "height": 182,
+          "code": "29D",
+          "cells": "28-30C-D",
+          "state": "not-checked"
+        },
+        {
+          "x": 2154,
+          "y": 432,
+          "width": 199,
+          "height": 103,
+          "code": "28A",
+          "cells": "28-29A",
+          "state": "not-checked"
+        },
+        {
+          "x": 395,
+          "y": 558,
+          "width": 196,
+          "height": 103,
+          "code": "27H",
+          "cells": "27G-H",
+          "state": "not-checked"
+        },
+        {
+          "x": 1925,
+          "y": 568,
+          "width": 179,
+          "height": 76,
+          "code": "27B",
+          "cells": "27A-B",
+          "state": "not-checked"
+        },
+        {
+          "x": 648,
+          "y": 571,
+          "width": 162,
+          "height": 69,
+          "code": "27G",
+          "cells": "27F-G",
+          "state": "not-checked"
+        },
+        {
+          "x": 837,
+          "y": 575,
+          "width": 192,
+          "height": 275,
+          "code": "26F",
+          "cells": "25-27F",
+          "state": "not-checked"
+        },
+        {
+          "x": 1356,
+          "y": 781,
+          "width": 239,
+          "height": 259,
+          "code": "24D",
+          "cells": "23-25C-D",
+          "state": "not-checked"
+        },
+        {
+          "x": 1596,
+          "y": 781,
+          "width": 186,
+          "height": 66,
+          "code": "25C",
+          "cells": "25C",
+          "state": "not-checked"
+        },
+        {
+          "x": 1596,
+          "y": 847,
+          "width": 186,
+          "height": 116,
+          "code": "24C",
+          "cells": "24C",
+          "state": "not-checked"
+        },
+        {
+          "x": 605,
+          "y": 671,
+          "width": 216,
+          "height": 69,
+          "code": "26G",
+          "cells": "26F-G",
+          "state": "not-checked"
+        },
+        {
+          "x": 395,
+          "y": 871,
+          "width": 179,
+          "height": 66,
+          "code": "24H",
+          "cells": "24G-H",
+          "state": "not-checked"
+        },
+        {
+          "x": 395,
+          "y": 967,
+          "width": 186,
+          "height": 86,
+          "code": "23H",
+          "cells": "23G-H",
+          "state": "not-checked"
+        },
+        {
+          "x": 392,
+          "y": 1054,
+          "width": 189,
+          "height": 83,
+          "code": "22H",
+          "cells": "22G-H",
+          "state": "not-checked"
+        },
+        {
+          "x": 395,
+          "y": 1137,
+          "width": 186,
+          "height": 99,
+          "code": "21H",
+          "cells": "21G-H",
+          "state": "not-checked"
+        },
+        {
+          "x": 392,
+          "y": 1236,
+          "width": 189,
+          "height": 96,
+          "code": "20H",
+          "cells": "20G-H",
+          "state": "not-checked"
+        },
+        {
+          "x": 392,
+          "y": 1333,
+          "width": 189,
+          "height": 96,
+          "code": "19H",
+          "cells": "19G-H",
+          "state": "not-checked"
+        },
+        {
+          "x": 432,
+          "y": 1429,
+          "width": 149,
+          "height": 96,
+          "code": "18G",
+          "cells": "18G-H",
+          "state": "not-checked"
+        },
+        {
+          "x": 1113,
+          "y": 974,
+          "width": 222,
+          "height": 73,
+          "code": "23E",
+          "cells": "23D-E",
+          "state": "not-checked"
+        },
+        {
+          "x": 1113,
+          "y": 1047,
+          "width": 222,
+          "height": 99,
+          "code": "22E",
+          "cells": "22D-E",
+          "state": "not-checked"
+        },
+        {
+          "x": 1373,
+          "y": 1163,
+          "width": 172,
+          "height": 69,
+          "code": "21D",
+          "cells": "21D",
+          "state": "not-checked"
+        },
+        {
+          "x": 2111,
+          "y": 1260,
+          "width": 189,
+          "height": 166,
+          "code": "19A",
+          "cells": "19-20A",
+          "state": "not-checked"
+        },
+        {
+          "x": 638,
+          "y": 1263,
+          "width": 179,
+          "height": 66,
+          "code": "20G",
+          "cells": "20F-G",
+          "state": "not-checked"
+        },
+        {
+          "x": 638,
+          "y": 1359,
+          "width": 179,
+          "height": 66,
+          "code": "19G",
+          "cells": "19F-G",
+          "state": "not-checked"
+        },
+        {
+          "x": 1077,
+          "y": 1369,
+          "width": 186,
+          "height": 209,
+          "code": "18E",
+          "cells": "17-19E",
+          "state": "not-checked"
+        },
+        {
+          "x": 1263,
+          "y": 1369,
+          "width": 129,
+          "height": 209,
+          "code": "18D",
+          "cells": "17-19D",
+          "state": "not-checked"
+        },
+        {
+          "x": 1393,
+          "y": 1369,
+          "width": 369,
+          "height": 246,
+          "code": "18C",
+          "cells": "17-19C-D",
+          "state": "not-checked"
+        },
+        {
+          "x": 1895,
+          "y": 1373,
+          "width": 172,
+          "height": 149,
+          "code": "18B",
+          "cells": "18-19B",
+          "state": "not-checked"
+        },
+        {
+          "x": 635,
+          "y": 1456,
+          "width": 179,
+          "height": 66,
+          "code": "18G",
+          "cells": "18F-G",
+          "state": "not-checked"
+        },
+        {
+          "x": 2101,
+          "y": 1941,
+          "width": 176,
+          "height": 162,
+          "code": "12A",
+          "cells": "12-13A",
+          "state": "not-checked"
+        },
+        {
+          "x": 1103,
+          "y": 1745,
+          "width": 232,
+          "height": 66,
+          "code": "15E",
+          "cells": "15D-E",
+          "state": "not-checked"
+        },
+        {
+          "x": 176,
+          "y": 2061,
+          "width": 285,
+          "height": 405,
+          "code": "10H",
+          "cells": "9-11H",
+          "state": "not-checked"
+        },
+        {
+          "x": 222,
+          "y": 2467,
+          "width": 196,
+          "height": 156,
+          "code": "7H",
+          "cells": "7-8H",
+          "state": "not-checked"
+        },
+        {
+          "x": 628,
+          "y": 1938,
+          "width": 172,
+          "height": 66,
+          "code": "13G",
+          "cells": "13F-G",
+          "state": "not-checked"
+        },
+        {
+          "x": 1905,
+          "y": 2034,
+          "width": 176,
+          "height": 69,
+          "code": "12B",
+          "cells": "12A-B",
+          "state": "not-checked"
+        },
+        {
+          "x": 1359,
+          "y": 2128,
+          "width": 186,
+          "height": 73,
+          "code": "11D",
+          "cells": "11D",
+          "state": "not-checked"
+        },
+        {
+          "x": 1359,
+          "y": 2201,
+          "width": 189,
+          "height": 146,
+          "code": "10D",
+          "cells": "9-10D",
+          "state": "not-checked"
+        },
+        {
+          "x": 1359,
+          "y": 2400,
+          "width": 182,
+          "height": 93,
+          "code": "8D",
+          "cells": "8D",
+          "state": "not-checked"
+        },
+        {
+          "x": 1359,
+          "y": 2586,
+          "width": 182,
+          "height": 99,
+          "code": "6D",
+          "cells": "6D",
+          "state": "not-checked"
+        },
+        {
+          "x": 1393,
+          "y": 2686,
+          "width": 152,
+          "height": 129,
+          "code": "5D",
+          "cells": "5D",
+          "state": "not-checked"
+        },
+        {
+          "x": 1891,
+          "y": 2131,
+          "width": 176,
+          "height": 109,
+          "code": "11B",
+          "cells": "10-11B",
+          "state": "not-checked"
+        },
+        {
+          "x": 1858,
+          "y": 2500,
+          "width": 292,
+          "height": 99,
+          "code": "7B",
+          "cells": "7A-B",
+          "state": "not-checked"
+        },
+        {
+          "x": 1858,
+          "y": 2600,
+          "width": 256,
+          "height": 226,
+          "code": "5B",
+          "cells": "5-6A-B",
+          "state": "not-checked"
+        },
+        {
+          "x": 2114,
+          "y": 2633,
+          "width": 172,
+          "height": 156,
+          "code": "5A",
+          "cells": "5-6A",
+          "state": "not-checked"
+        },
+        {
+          "x": 2101,
+          "y": 2826,
+          "width": 222,
+          "height": 103,
+          "code": "4A",
+          "cells": "3-4A",
+          "state": "not-checked"
+        },
+        {
+          "x": 1858,
+          "y": 2985,
+          "width": 159,
+          "height": 199,
+          "code": "2B",
+          "cells": "1-2B",
+          "state": "not-checked"
+        },
+        {
+          "x": 2124,
+          "y": 2985,
+          "width": 159,
+          "height": 103,
+          "code": "2A",
+          "cells": "2A",
+          "state": "not-checked"
+        },
+        {
+          "x": 631,
+          "y": 2231,
+          "width": 182,
+          "height": 66,
+          "code": "10G",
+          "cells": "10F-G",
+          "state": "not-checked"
+        },
+        {
+          "x": 1097,
+          "y": 2507,
+          "width": 172,
+          "height": 93,
+          "code": "7E",
+          "cells": "7E",
+          "state": "not-checked"
+        },
+        {
+          "x": 1100,
+          "y": 2826,
+          "width": 169,
+          "height": 166,
+          "code": "3E",
+          "cells": "3-4E",
+          "state": "not-checked"
+        },
+        {
+          "x": 1359,
+          "y": 2909,
+          "width": 166,
+          "height": 86,
+          "code": "3D",
+          "cells": "3D",
+          "state": "not-checked"
+        }
+      ]
+    },
+    {
+      "file": "3094-n-100-ethernet-if-ii-files/photos/324534-solder-side-G.jpg",
+      "side": "solder",
+      "version": "G",
+      "caption": "Solder side, PCB version G",
+      "source": {
+        "kind": "catalogue",
+        "document": "ND PCB catalogue (pcb.json, scraped from norsk-data.com)",
+        "place": "http://norsk-data.com/hardware/nd-100/nd-324534.html",
+        "confidence": "read",
+        "quote": "picture nd-324534-G2.jpg on the board's page"
       }
     }
   ],
