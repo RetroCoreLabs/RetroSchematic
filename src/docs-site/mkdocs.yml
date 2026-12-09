@@ -137,8 +137,10 @@ nav:
       - "74LS138": src/docs/reference/chips/74LS138.md
       - "74LS139": src/docs/reference/chips/74LS139.md
       - "74LS14": src/docs/reference/chips/74LS14.md
+      - "74LS148": src/docs/reference/chips/74LS148.md
       - "74LS153": src/docs/reference/chips/74LS153.md
       - "74LS157": src/docs/reference/chips/74LS157.md
+      - "74LS165": src/docs/reference/chips/74LS165.md
       - "74LS175": src/docs/reference/chips/74LS175.md
       - "74LS20": src/docs/reference/chips/74LS20.md
       - "74LS221": src/docs/reference/chips/74LS221.md
@@ -171,6 +173,7 @@ nav:
       - "74S240": src/docs/reference/chips/74S240.md
       - "74S244": src/docs/reference/chips/74S244.md
       - "74S258": src/docs/reference/chips/74S258.md
+      - "74S260": src/docs/reference/chips/74S260.md
       - "74S280": src/docs/reference/chips/74S280.md
       - "74S32": src/docs/reference/chips/74S32.md
       - "74S374": src/docs/reference/chips/74S374.md
@@ -217,9 +220,13 @@ nav:
       - "MK4096P": src/docs/reference/chips/MK4096P.md
       - "NCR5386": src/docs/reference/chips/NCR5386.md
       - "PAL16L8": src/docs/reference/chips/PAL16L8.md
+      - "PAL16L8B": src/docs/reference/chips/PAL16L8B.md
+      - "PAL16R4B": src/docs/reference/chips/PAL16R4B.md
+      - "PAL16R8A": src/docs/reference/chips/PAL16R8A.md
       - "PAL20L10": src/docs/reference/chips/PAL20L10.md
       - "PAL20L8B": src/docs/reference/chips/PAL20L8B.md
       - "TBP18S030": src/docs/reference/chips/TBP18S030.md
+      - "TBP24S10": src/docs/reference/chips/TBP24S10.md
       - "TBP24S41": src/docs/reference/chips/TBP24S41.md
       - "TIL113": src/docs/reference/chips/TIL113.md
       - "TL061": src/docs/reference/chips/TL061.md

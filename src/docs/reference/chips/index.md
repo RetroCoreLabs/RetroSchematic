@@ -2,7 +2,7 @@
 
 # Chips
 
-Every chip in the chip catalogue (`catalog/chips`), 223 files. Each page holds the
+Every chip in the chip catalogue (`catalog/chips`), 230 files. Each page holds the
 pins, functions and timing read from the datasheet, with the page they came from, the
 symbol drawings, and the sheets that use the chip. The file format is in
 [the chip catalogue format](../../../catalog/chips/FORMAT.md).
@@ -139,8 +139,10 @@ symbol drawings, and the sheets that use the chip. The file format is in
 | [74LS138](74LS138.md) | 3-line to 8-line decoder/demultiplexer | DIP-16 |  |
 | [74LS139](74LS139.md) | Dual 2-line to 4-line decoders/demultiplexers | DIP-16 |  |
 | [74LS14](74LS14.md) | Hex Schmitt-trigger inverter | DIP-14 |  |
+| [74LS148](74LS148.md) | 8-line-to-3-line priority encoder (equal to 9318) | DIP-16 |  |
 | [74LS153](74LS153.md) | Dual 4-line-to-1-line data selector/multiplexer | DIP-16 |  |
 | [74LS157](74LS157.md) | Quadruple 2-line-to-1-line data selector/multiplexer (74158 has inverted output) | DIP-16 |  |
+| [74LS165](74LS165.md) | 8-bit shift register | DIP-16 |  |
 | [74LS175](74LS175.md) | Quadruple D-type flip-flop with clear | DIP-16 |  |
 | [74LS20](74LS20.md) | Dual 4-input NAND gate | DIP-14 |  |
 | [74LS221](74LS221.md) | Dual monostable multivibrator (pin compatible with 74123) | DIP-16 |  |
@@ -173,6 +175,7 @@ symbol drawings, and the sheets that use the chip. The file format is in
 | [74S240](74S240.md) | Octal buffer and line driver with 3-state outputs, inverting | DIP-20 |  |
 | [74S244](74S244.md) | Octal buffer and line driver with 3-state outputs, non-inverting | DIP-20 |  |
 | [74S258](74S258.md) | Quadruple 2-line-to-1-line data selector multiplexer with tri-state outputs | DIP-16 |  |
+| [74S260](74S260.md) | Dual 5-input positive-NOR gates | DIP-14 |  |
 | [74S280](74S280.md) | 9-bit odd/even parity generator/checker | DIP-14 |  |
 | [74S32](74S32.md) | Quadruple 2-input OR gate | DIP-14 |  |
 | [74S374](74S374.md) | Octal D-type edge-triggered flip-flops with 3-state outputs | DIP-20 |  |
@@ -219,9 +222,13 @@ symbol drawings, and the sheets that use the chip. The file format is in
 | [MK4096P](MK4096P.md) | 4096-bit (4K x 1) dynamic RAM, 16-pin, multiplexed address | DIP-16 |  |
 | [NCR5386](NCR5386.md) | NCR 5386 SCSI protocol controller | DIP-48 |  |
 | [PAL16L8](PAL16L8.md) | Programmable array logic, 10 inputs, 8 active-low three-state outputs (6 with feedback) | DIP-20 |  |
+| [PAL16L8B](PAL16L8B.md) | Programmable array logic, 10 inputs, 8 active-low three-state outputs (6 with feedback), B speed (15 ns) | DIP-20 |  |
+| [PAL16R4B](PAL16R4B.md) | Programmable array logic, 8 inputs, 4 registered and 4 combinatorial active-low three-state outputs, B speed (15 ns) | DIP-20 |  |
+| [PAL16R8A](PAL16R8A.md) | Programmable array logic, 8 inputs, 8 registered active-low three-state outputs, A speed (25 ns) | DIP-20 |  |
 | [PAL20L10](PAL20L10.md) | Programmable array logic, 12 inputs, 10 active-low three-state outputs (8 with feedback) | DIP-24 |  |
 | [PAL20L8B](PAL20L8B.md) | Programmable array logic, 14 inputs, 8 active-low three-state outputs (6 with feedback), B speed (15 ns) | DIP-24 |  |
 | [TBP18S030](TBP18S030.md) | 256-bit (32 x 8) Schottky TTL programmable read-only memory, three-state outputs | DIP-16 |  |
+| [TBP24S10](TBP24S10.md) | 1024-bit (256 x 4) Schottky TTL programmable read-only memory, three-state outputs | DIP-16 |  |
 | [TBP24S41](TBP24S41.md) | 4096-bit (1024 x 4) Schottky TTL programmable read-only memory, three-state outputs | DIP-18 |  |
 | [TIL113](TIL113.md) | Photo-Darlington optocoupler (GaAs infrared LED + NPN Darlington) | DIP-6 |  |
 | [TL061](TL061.md) | Low-power JFET-input operational amplifier, single | DIP-8 |  |
