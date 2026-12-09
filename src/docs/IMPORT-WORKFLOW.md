@@ -46,6 +46,58 @@ done, with each step also an MCP tool. That panel is not built yet (see "Built o
 8. **Review rounds** (below).
 9. **Finish.** Pack the `.rsx`, run the checks, and mark the card finished.
 
+## The recipe - every new card, every time
+
+Worked out on card 3094 (ND-100 Ethernet II), 2026-12-09. Each line is a step that was missed or
+done wrong at least once that day. Do them in this order; do not skip one because the card "looks
+simple".
+
+**A. The board first**
+1. Import the board from the PCB catalogue: `retroschematic import-board <card> <pcb.json> <card number> --skip-missing`
+   (names any photo not on disk). No board in the catalogue: tell the owner, then go on.
+2. Name the board grid in the card (`pcb.generation` from `catalog/boards`; ND-100 =
+   columns 1-29, rows A-H and J, no I).
+3. Set the four board corners on every component-side photo (MCP `set_photo_corners`), then
+   `retroschematic measure-photo <card> --save`. A photo without corners has no position codes:
+   its chips cannot be matched to the drawing.
+4. Run the chip finder on every photo (MCP `find_photo_chips`). It works at the tuned board scale
+   (6.07 px per mm, `ChipFinder.TunedPxPerMm`). **Run it again after any change to the finder**:
+   chips stored by an older finder stay as they were (3094 photo 5: 58 chips from the old run,
+   144 from the new one, the 68000 cut in three by the old one).
+
+**B. The drawing**
+5. Mark the chips on every page (Original view, Analyse page / MCP `analyse_page`).
+6. At every chip AND gate box read the position code and the chip type written at it, and store
+   them with `retroschematic read-texts <card> <page> <file>` (a `chips` list, FORMAT.md). How to
+   read ND's gate symbols and labels: the `nd-schematics` skill, section 4. Anything not settled
+   gets `state: ask` and a `why`, never a guess. A box on something that is not a chip (a pulse
+   transformer, a bus edge arrow, the scan's watermark) gets no reading.
+7. A type the catalogue lacks: write its `catalog/chips/<type>.json` from a datasheet first
+   (bitsavers data books worked for TI, Fairchild FAST, AMD, MMI, Hitachi), every value with its
+   page, unknowns marked unknown. Then `git add` the file, run `python -I docs-site/gen_site.py`
+   (it only sees files git tracks), move the pinned test counts with a dated cause, read the test
+   result, then commit (see `src/CLAUDE.md`, "Before a commit").
+
+**C. Both ways - photo against drawing** (MCP `photo_check_report` per photo)
+8. Every photo chip gets one of: agrees, DIFFERS, drawing has no type, no type on the photo, not
+   on the drawing. The check counts chip AND gate boxes (a chip drawn only as gates is still on
+   the drawing).
+9. "Not on the drawing": look at the drawing again at that code before believing it. Found on
+   3094:
+   - chips drawn side by side in one row (`17H 18H 19H ...` memory columns) get ONE box from the
+     finder - add a box per chip;
+   - a big chip (the 68000) may be on no page that was read: say so, do not invent it.
+10. A drawing chip with no photo chip at its cells: look at the photo again (a missed chip, or two
+    chips merged into one box).
+11. Two photo boxes on one drawing chip: one chip cut in two - merge them. One photo box over
+    several drawing chips (cells `5-6A-B` holding 5A, 6A, 5B, 6B): chips merged - split it.
+12. Read the print on every photo chip and compare the type with the drawing's. A difference is a
+    misreading on one side: find which.
+
+**D. Only then the drawing tab**
+13. Accept each chip box as a part, check the pin numbers, connect the pins (step 6 above), run
+    `check`. Until a part exists the Drawing tab is empty and says what is left to do.
+
 ## Review rounds - a fixed ladder, each stricter
 
 | Round | What it checks |
