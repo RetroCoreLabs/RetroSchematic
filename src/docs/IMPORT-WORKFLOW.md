@@ -24,14 +24,27 @@ done, with each step also an MCP tool. That panel is not built yet (see "Built o
    by hand) and rendered to PNG at 300 dpi into `<card>-files/sources/`.
 3. **Make the card.** A new card file (format version 3) with one page per source page;
    machine and bus set (NORD-10 / ND-100).
-4. **Board and photos.** Import board facts and photos from the ND PCB catalogue (`pcb.json`);
-   if the board is not there, say so to the owner.
+4. **Board and photos - always, before reading any page.** Import board facts and photos from
+   the ND PCB catalogue (`pcb.json`; `import-board --skip-missing` leaves out and names a photo
+   that is not on disk); if the board is not there, say so to the owner. Then analyse the
+   photos: name the board grid in the card (`pcb.generation`, from `catalog/boards`), set each
+   photo's board corners, run the photo chip finder. The photos give every chip's position,
+   size and print: facts the page readers use (card 3094, 2026-12-09: the pages were read
+   first and the owner stopped the work).
 5. **Pre-analyse.** The offline networks mark chips, gates, passives, circles, diamonds, dots
    and position codes on each page, each with how sure it is.
-6. **Read.** Accept or correct the finds as parts, then connect wire ends to pins (the chip's
-   pinout is offered). Done by a person, an LLM agent, or both.
-7. **Review rounds** (below).
-8. **Finish.** Pack the `.rsx`, run the checks, and mark the card finished.
+6. **Read.** At every chip and gate box, read the position code AND the chip type written at it
+   (`read-texts` with a `chips` list, FORMAT.md). A type the chip catalogue lacks is a
+   catalogue file to write from its datasheet first - never left out or stored as loose text.
+   Accept or correct the finds as parts, then connect wire ends to pins (the chip's pinout is
+   offered). Done by a person, an LLM agent, or both.
+7. **Both ways between pages and photos.** Hold the photo chips against the drawing's chips by
+   position code (`photo_check_report`): a chip on one side only is a reason to look again at
+   the other (a missed box, or a box the finder should not have made); two photo boxes on one
+   drawing chip are one chip cut in two (the 64-pin MC68000 on 3094 was cut into three before
+   2026-12-09); a type that differs is a misreading on one side.
+8. **Review rounds** (below).
+9. **Finish.** Pack the `.rsx`, run the checks, and mark the card finished.
 
 ## Review rounds - a fixed ladder, each stricter
 

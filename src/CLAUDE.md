@@ -59,6 +59,26 @@ silence a doc warning with `<NoWarn>` or `#pragma`; write or fix the comment.
 Standards apply to new and changed code. A cleanup pass over old code is a separate,
 agreed job, done without changing behaviour, with all tests passing before and after.
 
+## Before a commit - what every change must carry
+
+Learned the hard way on 2026-12-09, when one afternoon pushed two red builds:
+
+- **Read the test result, then commit.** Never chain a test run and a commit in one command: a
+  run that prints "Failed!" can still end with exit code 0 through a pipe. Read the
+  Passed/Failed line first.
+- **A change to the card format** (a new field, a new list, a new rule) is done only when ALL of
+  these go in together: the model and its check, `docs/FORMAT.md`, every schema version that
+  holds the field (`schema/nd-netlist-*.schema.json` - the schema test reads every card in
+  `sheets/`), the CLI and the MCP tool, the window if a person edits it there, and tests. Never
+  store half of a reading because the other half has no home yet - build the home.
+- **A new chip in `catalog/chips/`** moves pinned counts in tests (`ChipFormulaTests` formulas
+  read and refused, `ChipPinNameTests` bar-over pins): read what changed, then move the number
+  with a dated comment naming the chip and the cause, as the comments there do. It also gets a
+  generated page: run `python -I docs-site/gen_site.py` from `src/`, then with `--check`, and
+  keep `docs-site/mkdocs.yml` and `docs/reference/` with the change.
+- **Any new or renamed `.md`** under `src/`: the same `gen_site.py` run.
+- **After the push:** check both GitHub runs (build and Docs site) for that change.
+
 ## UI - the house UI style guide is the law
 
 Every window, panel, dialog, button, colour, text size and key in RetroSchematic follows the
