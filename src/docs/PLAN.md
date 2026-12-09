@@ -17,8 +17,11 @@ training round takes only the checked chip and gate boxes. In this order:
    (2026-12-09: class pinnum and poscode, with the text and who settled it; card 1002 page 1 gives
    404 pin and 30 code boxes). Left: labels at pins, connector circles and junction dots have no
    review box kind yet, so nothing checks them and nothing exports them.
-2. A pin-number reader trained from the checked pin boxes (card 1002: 885 boxes), measured on a
-   page it never saw.
+2. A pin-number reader trained from the checked pin boxes, measured on a page it never saw.
+   Start measured 2026-12-09 (PinNumberReadingTests): the letter network reads 85 of the 404
+   checked pin numbers of card 1002 page 1 right; in 207 boxes the piece finder keeps no ink at
+   all (digits touching a wire go with the wire), in 75 the pieces do not match the digit count.
+   So the first fix is finding the digits, then reading them.
 3. Wire finding in the app (lines, joining dots, connector circles), then a tracer that proposes
    connections, scored against the connections in the saved sheets (pin A joined to pin B).
 4. Each model retrainable from the app, a new one measured on unseen pages before it replaces
