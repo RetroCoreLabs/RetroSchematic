@@ -24,7 +24,10 @@ training round takes only the checked chip and gate boxes. In this order:
    Found 2026-12-09: pin digits are smaller (mostly 12 to 22 pixels against 21 for the text) and
    the finder kept only 18 to 38; with 10 to 26 and thin pieces allowed, 219 of 404 are read right,
    44 boxes keep no ink, 75 have too many or too few pieces, and a 0 is often read as 9. Next: a
-   digit network trained on the checked pin boxes, at their own size.
+   digit network trained on the checked pin boxes, at their own size, in Python like the other
+   networks (owner, 2026-12-09). First score: trained on the left half of 1002's pin numbers,
+   measured on the right half (same page, so the score is too kind); replaced by a score on an
+   unseen card once another card's pin numbers are checked (owner: both).
 3. Wire finding in the app (lines, joining dots, connector circles), then a tracer that proposes
    connections, scored against the connections in the saved sheets (pin A joined to pin B).
 4. Each model retrainable from the app, a new one measured on unseen pages before it replaces
