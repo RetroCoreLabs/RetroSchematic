@@ -210,8 +210,73 @@ public sealed class PageAnalyser : IDisposable
             result.Finds.Add(p);
         }
 
+        // the words read, back to source pixels the same way
+        List<PageFind> words = w.WordFinds();
+        for (int i = 0; i < words.Count; i++)
+        {
+            PageFind p = words[i];
+            Unturn(p, turn, g.Width, g.Height);
+            if (f != 1.0)
+            {
+                int x0 = (int)Math.Round(p.X / f);
+                int y0 = (int)Math.Round(p.Y / f);
+                int x1 = (int)Math.Round((p.X + p.Width) / f);
+                int y1 = (int)Math.Round((p.Y + p.Height) / f);
+                p.X = x0;
+                p.Y = y0;
+                p.Width = x1 - x0;
+                p.Height = y1 - y0;
+            }
+
+            result.Words.Add(p);
+        }
+
         result.Milliseconds = sw.ElapsedMilliseconds;
         return result;
+    }
+
+    /// <summary>
+    /// The words of a page read with the page made larger than for the main reading, so that text written
+    /// smaller than the signal names (ND-100 drawings write a chip's type, "LS175", in a smaller hand)
+    /// reaches the letter size the network was trained on. Not turned: for upright pages.
+    /// </summary>
+    /// <param name="source">
+    /// The page picture.
+    /// </param>
+    /// <param name="range">
+    /// The board's position code range.
+    /// </param>
+    /// <param name="scale">
+    /// The scale of the main reading (<see cref="PageAnalysis.Scale"/>).
+    /// </param>
+    /// <param name="larger">
+    /// How much larger than the main reading, above 1.
+    /// </param>
+    /// <returns>
+    /// The words, kind <c>word</c>, text in <see cref="PageFind.TypeText"/>, in source pixels.
+    /// </returns>
+    public List<PageFind> WordsAtLargerScale(GreyImage source, CodeRange range, double scale, double larger)
+    {
+        ArgumentNullException.ThrowIfNull(source);
+        ArgumentNullException.ThrowIfNull(range);
+        double f = scale * larger;
+        GreyImage g = ImageOps.Scale(ImageOps.StretchContrast(source), f);
+        PageWork w = new PageWork(g, letters, range);
+        List<PageFind> words = w.WordFinds();
+        for (int i = 0; i < words.Count; i++)
+        {
+            PageFind p = words[i];
+            int x0 = (int)Math.Round(p.X / f);
+            int y0 = (int)Math.Round(p.Y / f);
+            int x1 = (int)Math.Round((p.X + p.Width) / f);
+            int y1 = (int)Math.Round((p.Y + p.Height) / f);
+            p.X = x0;
+            p.Y = y0;
+            p.Width = x1 - x0;
+            p.Height = y1 - y0;
+        }
+
+        return words;
     }
 
     /// <inheritdoc/>
@@ -1405,6 +1470,27 @@ public sealed class PageAnalyser : IDisposable
         /// it (CAD), matched to the catalogue: as read, without a maker's prefix (DM, DH, SN), or with
         /// 74 put in front of a 2-3 digit number.
         /// </summary>
+        /// <summary>
+        /// The words built by <see cref="Symbols"/>, as finds of kind <c>word</c> (text in
+        /// <see cref="PageFind.TypeText"/>), in this page's pixels.
+        /// </summary>
+        /// <returns>
+        /// The words; empty before <see cref="Symbols"/> ran.
+        /// </returns>
+        public List<PageFind> WordFinds()
+        {
+            // the words are built by Symbols; a page work made only to read words builds them here
+            words ??= BuildWords();
+            List<PageFind> list = new List<PageFind>();
+            for (int i = 0; i < words.Count; i++)
+            {
+                Word wd = words[i];
+                list.Add(new PageFind { Kind = "word", TypeText = wd.Text, X = wd.X, Y = wd.Y, Width = wd.W, Height = wd.H });
+            }
+
+            return list;
+        }
+
         private (string Raw, string? Id) TypeOf(PageFind sb, IReadOnlyCollection<string> chipIds)
         {
             if (words == null || chipIds.Count == 0)

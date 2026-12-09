@@ -27,8 +27,11 @@ namespace RetroSchematic.Tests
     {
         // the analyser's source files and the SHA-256 of their text (LF line ends) at
         // StoredAnalysis.AnalyserVersion; a change to them must raise the version (or show that
-        // the finds stay the same) and then update this hash
-        private const string AnalyserSourceHash = "9dcdb191a0a30eec87739d529a6fc91dda9411c935415be6793984804f5f195b";
+        // the finds stay the same) and then update this hash.
+        // 2026-12-10: PageAnalysis.Words and WordsAtLargerScale added (the words read are kept for
+        // measuring, B40); the finds stay the same: ReaderQualityTests gave the same 181 boxes, 121
+        // codes (63 right) and 5 types before and after, so the version stays
+        private const string AnalyserSourceHash = "3d7a6967f8c32ec65487ab24ba5c9f424b8a8e62c69b2133cd501e170fec7b13";
 
         private static readonly string[] AnalyserSources = { "PageAnalyser.cs", "Networks.cs", "ImageOps.cs", "GreyImage.cs", "PageFind.cs" };
 

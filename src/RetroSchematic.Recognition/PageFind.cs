@@ -132,6 +132,12 @@ public sealed class PageAnalysis
     public List<PageFind> Finds { get; } = new List<PageFind>();
 
     /// <summary>
+    /// Gets every word the letter reader made on the page, in source pixels: kind <c>word</c>, the text
+    /// in <see cref="PageFind.TypeText"/>. The chip type and position code readers choose from these.
+    /// </summary>
+    public List<PageFind> Words { get; } = new List<PageFind>();
+
+    /// <summary>
     /// Gets or sets the page style the rule chose.
     /// </summary>
     public PageStyle Style { get; set; }

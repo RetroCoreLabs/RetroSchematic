@@ -1322,3 +1322,41 @@ moved half a step (5.08 mm) fails: worked out while building, 20 of the 160 bodi
 - The delay line VALOR DL2182 coded 17F lies in the cell of 18F on the photo, and the one coded
   8H at about 8.8: delay lines may be coded by another rule. Not checked.
 - The solder-side photo has no saved corners.
+
+## B40 - The page reader's chip codes and types, measured on card 3094 (opened 2026-12-09)
+
+**Measured** (test `ReaderQualityTests`, explicit, about two minutes; the key is the code and type
+stored at each chip and gate box of card 3094 pages 1-5, an eye reading NOT yet checked by a
+person, so every figure is against a rough key):
+
+- Boxes: 181 of 181 found, all as the right kind (chip or gate).
+- Position code: given for 121 of 181, right for 63 (35 %). Most wrong ones lose the second
+  digit of a two-digit number (21F read 2F, 15C read 1C, 10E read 1E, 25D read 2D, 31D read 3D);
+  others take a neighbour's code. Same result with the card's own code range (31 columns) as
+  with the fixed 1-29 grid, so the range is not the cause.
+- Chip type: given for 5 of 172, right for 0. The five are position codes taken as types
+  ("13" of 13C read as 7413, "25" of 25E as 7425).
+
+**Why the type is never read.** ND-100 pages write the type without the 74, smaller than the
+signal names, under the box's lower right corner ("LS175" under 8G); gates carry only the family
+("F", "S", "LS", "07"). The reader looks inside and above the box only (the NORD-10 habit), and
+the letter pieces of the smaller hand (about 15 pixels tall against about 22 for signal names on
+page 1) fall in the small-piece class kept for subscripts, so they never become words; a joined
+piece wider than 16 pixels ("S175", 23 x 17) is dropped altogether.
+
+**Tried and taken out again (2026-12-09), with the measured result:**
+- Reading the words again on the page made larger (`PageAnalyser.WordsAtLargerScale`, kept for
+  measuring): at 1.45 times the type text starts to appear ("S24D", "LS24D", "F245", "LS74"),
+  but a word holding the type is found under 1 to 3 of 50 chip boxes.
+- Snapping those words to the catalogue, with the family letters as a 74 prefix and digit-like
+  letters read as digits: 5 right, 3 wrong of 50 (with a plain 74 prefix on number words: 5 right,
+  20 wrong, pin numbers became 7414 and 7411).
+- Scoring every catalogue name against the letter network's answers for the pieces under the
+  box: at best 4 right, 30 wrong of 50.
+
+**Open - what fixing it needs.** The letter network has not learned this hand at this size; no
+rule after it fixes that. It needs training on type text from ND-100 pages, which needs checked
+examples: a person checks 3094's boxes (the stored readings come up as suggestions), then the
+letter network is trained on the type words under the checked boxes, then `ReaderQualityTests`
+is run again. The lost second digit of the codes is a separate defect of the code reader, not
+looked into yet.
