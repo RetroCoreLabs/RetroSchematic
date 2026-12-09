@@ -46,6 +46,52 @@ namespace RetroSchematic.Model
             return boxes;
         }
 
+        /// <summary>
+        /// Reads the chip readings of a page from a texts file: its <c>chips</c> list, each entry
+        /// with the box read at (page pixels), the position code and the chip type written there,
+        /// and agreed or ask.
+        /// </summary>
+        /// <param name="path">
+        /// The file.
+        /// </param>
+        /// <returns>
+        /// One reading per entry.
+        /// </returns>
+        /// <exception cref="ArgumentException">
+        /// An entry has no box, no code and no type, or a state that is not known.
+        /// </exception>
+        public static List<ChipReading> LoadChips(string path)
+        {
+            using JsonDocument d = JsonDocument.Parse(File.ReadAllText(path));
+            List<ChipReading> list = new();
+            if (!d.RootElement.TryGetProperty("chips", out JsonElement chips))
+                return list;
+            int n = chips.GetArrayLength();
+            for (int i = 0; i < n; i++)
+            {
+                JsonElement e = chips[i];
+                string state = e.TryGetProperty("state", out JsonElement s) ? s.GetString() ?? "" : "";
+                if ((state != "agreed" && state != "ask") || !e.TryGetProperty("box", out JsonElement box) || box.GetArrayLength() != 4)
+                    throw new ArgumentException($"chips entry {i + 1}: no box, or the state '{state}' is not known.");
+                string code = e.TryGetProperty("code", out JsonElement c) ? c.GetString() ?? "" : "";
+                string type = e.TryGetProperty("type", out JsonElement t) ? t.GetString() ?? "" : "";
+                if (code.Length == 0 && type.Length == 0)
+                    throw new ArgumentException($"chips entry {i + 1}: neither a code nor a type.");
+                string why = e.TryGetProperty("why", out JsonElement w) ? w.GetString() ?? "" : "";
+                list.Add(new ChipReading
+                {
+                    X = box[0].GetDouble(),
+                    Y = box[1].GetDouble(),
+                    Width = box[2].GetDouble(),
+                    Height = box[3].GetDouble(),
+                    Code = code,
+                    Type = type,
+                    Ask = state == "ask" ? (why.Length > 0 ? why : "asked") : null,
+                });
+            }
+            return list;
+        }
+
         private static void Add(JsonElement root, string name, string kind, int source, string finder, List<ReviewBox> boxes)
         {
             if (!root.TryGetProperty(name, out JsonElement list))

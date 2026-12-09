@@ -34,7 +34,8 @@ namespace RetroSchematic.Cli
             "retroschematic measure-photo <sheet> [photo] [--save]       measure a board photo's scale along and across the board\n" +
             "    from its own holes (photo: 1 = first, default every photo with saved corners); --save stores it\n" +
             "    as photos[].scale (docs/FORMAT.md) and saves the sheet\n" +
-            "retroschematic read-texts <sheet> <source> <texts.json>  add the pin numbers and position codes two readers read on a page\n" +
+            "retroschematic read-texts <sheet> <source> <texts.json>  add the pin numbers and position codes two readers read on a page, and\n" +
+            "    store the code and chip type read at each chip and gate box (the file's chips list; a type must be in the catalogue)\n" +
             "retroschematic pin-owners <sheet> <source> <chips.json>  store on every pin number box which chip it stands at\n" +
             "retroschematic pin-checks <sheet>                       ask about pin numbers that differ from the same place on the other chips of\n" +
             "    their type, or whose role does not fit where they stand; never changes a number; saves the sheet\n" +
@@ -675,10 +676,18 @@ namespace RetroSchematic.Cli
                 Console.Error.Write(Help);
                 return 2;
             }
-            SheetEditor e = new(netlist, null) { Files = SheetAttachments.Load(args[1]), ReadOnly = false };
+            // the catalogue checks the chip types read (a type it lacks is refused and named)
+            string? cat = ChipCatalog.FindForSheet(args[1]);
+            SheetEditor e = new(netlist, cat == null ? null : new ChipCatalog(cat)) { Files = SheetAttachments.Load(args[1]), ReadOnly = false };
+            int chips = 0;
             try
             {
-                e.AddReviewBoxes(source, ReadTexts.Load(args[3], source, DateTimeOffset.Now));
+                System.Collections.Generic.List<ReviewBox> texts = ReadTexts.Load(args[3], source, DateTimeOffset.Now);
+                if (texts.Count > 0)
+                    e.AddReviewBoxes(source, texts);
+                System.Collections.Generic.List<ChipReading> readings = ReadTexts.LoadChips(args[3]);
+                if (readings.Count > 0)
+                    chips = e.SetChipReadings(source, readings, "two readers, " + DateTimeOffset.Now.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture));
             }
             catch (Exception ex) when (ex is SheetEditException or ArgumentException or System.Text.Json.JsonException or IOException)
             {
@@ -686,7 +695,7 @@ namespace RetroSchematic.Cli
                 return 1;
             }
             e.Save(args[1]);
-            Console.WriteLine($"Wrote {args[1]}: {ReviewBoxes.Summary(e.Root, ReviewBoxes.KindPin)}; {ReviewBoxes.Summary(e.Root, ReviewBoxes.KindCode)}");
+            Console.WriteLine($"Wrote {args[1]}: {ReviewBoxes.Summary(e.Root, ReviewBoxes.KindPin)}; {ReviewBoxes.Summary(e.Root, ReviewBoxes.KindCode)}; {chips} chip and gate boxes got a code and type read");
             return 0;
         }
 

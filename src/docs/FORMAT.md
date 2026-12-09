@@ -911,10 +911,12 @@ part and never changes what is connected. Once checked they are training data fo
 | `source` | the original page: its place in `sources`, 1 = first |
 | `x`, `y`, `width`, `height` | the box now, in pixels of the source picture (the fixed box when `state` is `fixed`) |
 | `kind` | what the finder says is in it: `chip` (a whole chip drawn as one box) or `gate` (one gate symbol) |
-| `text`, `ask` | for a `pin` (pin number) or `code` (position code) box only: the text in it, and why a person must look at it (no `ask`: two readers agreed, which is not a person's check) |
+| `text` | for a `pin` (pin number) or `code` (position code) box only: the text in it |
+| `ask` | why a person must look at the box's reading: the text of a `pin` or `code` box, or the code and type of a `chip` or `gate` box (no `ask`: two readers agreed, which is not a person's check) |
 | `label` | for a `pin` box only: the text both readers read on the line at the pin (`GND`, `+5V`, `H`, a signal name); left out when none was read or the readers differed. The role pass compares it with the pin's role in the chip file |
 | `gate` | for a `gate` box only: the gate symbol the finder says it is (`nand`, `nor`, `not`, `and`, `or`, `and-or-invert`, `buffer`, `other`) |
-| `code`, `type` | the position code and the catalogue chip type the finder read, when it read one |
+| `code`, `type` | on a `chip` or `gate` box: the position code and the catalogue chip type read at it, by the finder or a reader (`readBy`); a type must be in the chip catalogue. On a `pin` box: the chip the pin number stands at (`pin-owners`) |
+| `readBy` | on a `chip` or `gate` box only: who read its `code` and `type` and when (`two readers, 2026-12-09`, `a person, 2026-12-09`); left out when the finder that drew the box read them |
 | `score` | how sure the finder was, 0..1 |
 | `finder` | which finder made it and when (`det-L3, 2026-11-29`) |
 | `state` | `added` (a person drew the box: a chip or gate the finder missed; score 0, no finder), `not-checked`, `accepted` (one chip, edge to edge), `rejected` (no chip, or not one chip), `fixed` (a chip, the box moved or sized by hand) |
@@ -924,6 +926,20 @@ part and never changes what is connected. Once checked they are training data fo
 ```json
 "reviewBoxes": [ { "source": 1, "x": 1936, "y": 952, "width": 128, "height": 641, "kind": "chip",
   "code": "10B", "type": "74181", "score": 0.642, "finder": "det-L3, 2026-11-29", "state": "not-checked" } ]
+```
+
+The texts file `retroschematic read-texts <sheet> <source> <texts.json>` reads (also MCP
+`import_read_texts`) holds three lists, each entry with a `box` (`[x, y, width, height]` in page
+pixels), a `state` (`agreed` or `ask`) and, for `ask`, a `why`:
+ - `pins` and `codes`: new `pin` and `code` boxes, with their `text` (and, on a pin, `label`);
+ - `chips`: the `code` and `type` written at a chip or gate, stored on the page's `chip` or `gate`
+   box its box overlaps most (at least half of the smaller box), with `readBy`. A reading on no
+   box, two readings on one box, a code that is not a position code, or a type not in the chip
+   catalogue is refused by name and nothing of the file is stored.
+
+```json
+{ "chips": [ { "box": [2546, 1251, 81, 406], "code": "21C", "type": "74LS240", "state": "agreed" },
+             { "box": [2247, 1863, 79, 350], "code": "19F", "type": "74LS148", "state": "ask", "why": "19F or 19E" } ] }
 ```
 
 A reader checks that each box names a source page the card has, has a width and height above 0,

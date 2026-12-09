@@ -82,10 +82,16 @@ namespace RetroSchematic.Mcp
         /// <param name="text">
         /// For a pin or code box: the text read.
         /// </param>
+        /// <param name="code">
+        /// A chip or gate box: the position code read; empty keeps it, '-' removes it.
+        /// </param>
+        /// <param name="type">
+        /// A chip or gate box: the catalogue chip type read; empty keeps it, '-' removes it.
+        /// </param>
         /// <returns>
         /// What was done.
         /// </returns>
-        [McpServerTool(Name = "set_review_box"), Description("Set what a person said about one chip box of the review (list_review_boxes): accepted (the box holds one chip, edge to edge), rejected (no chip there, or not one chip), fixed (there is a chip but the box is wrong: give the right box in page pixels; the finder's own box is kept) or not-checked, and a comment (empty keeps the one there, a single '-' removes it). Allowed read-only: it changes no part, pin or signal. One undo step; written on the next save_sheet. When the running window has the same card open, the verdict is made in the window instead (save it with save_sheet).")]
+        [McpServerTool(Name = "set_review_box"), Description("Set what a person said about one chip box of the review (list_review_boxes): accepted (the box holds one chip, edge to edge), rejected (no chip there, or not one chip), fixed (there is a chip but the box is wrong: give the right box in page pixels; the finder's own box is kept) or not-checked, and a comment (empty keeps the one there, a single '-' removes it); on a pin or code box its text, on a chip or gate box the position code and chip type read at it (the type must be in the chip catalogue). Allowed read-only: it changes no part, pin or signal. One undo step; written on the next save_sheet. When the running window has the same card open, the verdict is made in the window instead (save it with save_sheet).")]
         public string SetReviewBox([Description("The box number from list_review_boxes")] int index,
             [Description("accepted, rejected, fixed or not-checked")] string state,
             [Description("A comment on what is wrong; empty = keep, '-' = remove")] string? comment = null,
@@ -93,7 +99,9 @@ namespace RetroSchematic.Mcp
             [Description("fixed only: top edge, page pixels")] double y = 0,
             [Description("fixed only: width, page pixels")] double width = 0,
             [Description("fixed only: height, page pixels")] double height = 0,
-            [Description("pin or code box: the text read (13, 5E); empty = keep")] string? text = null)
+            [Description("pin or code box: the text read (13, 5E); empty = keep")] string? text = null,
+            [Description("chip or gate box: the position code written at it (13D); empty = keep, '-' = remove")] string? code = null,
+            [Description("chip or gate box: the chip type written at it, as the catalogue names it (74LS165); empty = keep, '-' = remove")] string? type = null)
         {
             // the window owns a card it has open: the verdict goes into the window's memory, so
             // the two never hold different verdicts for the same file
@@ -102,7 +110,7 @@ namespace RetroSchematic.Mcp
             {
                 if (!ReviewBoxes.TryParse(state, out ReviewState ws))
                     throw new McpException("state is accepted, rejected, fixed or not-checked.");
-                string arg = string.Create(CultureInfo.InvariantCulture, $"box={index}\nstate={ReviewBoxes.Word(ws)}\ncomment={(comment ?? "").Replace('\n', ' ')}\ntext={(text ?? "").Replace('\n', ' ')}\nx={x}\ny={y}\nwidth={width}\nheight={height}");
+                string arg = string.Create(CultureInfo.InvariantCulture, $"box={index}\nstate={ReviewBoxes.Word(ws)}\ncomment={(comment ?? "").Replace('\n', ' ')}\ntext={(text ?? "").Replace('\n', ' ')}\ncode={(code ?? "").Replace('\n', ' ')}\ntype={(type ?? "").Replace('\n', ' ')}\nx={x}\ny={y}\nwidth={width}\nheight={height}");
                 return "The " + win + " has this card open, so the verdict was made there: " + AskOk(win, WindowTopics.ReviewSet, arg).GetAwaiter().GetResult();
             }
             return Run(e =>
@@ -111,7 +119,7 @@ namespace RetroSchematic.Mcp
                     throw new McpException("state is accepted, rejected, fixed or not-checked.");
                 ReviewRect? box = st == ReviewState.Fixed ? new ReviewRect { X = x, Y = y, Width = width, Height = height } : null;
                 string? c = string.IsNullOrEmpty(comment) ? null : comment.Trim() == "-" ? "" : comment;
-                return e.SetReviewBox(index, st, c, box, string.IsNullOrWhiteSpace(text) ? null : text) + " " + ReviewBoxes.Summary(e.Root) + ".";
+                return e.SetReviewBox(index, st, c, box, string.IsNullOrWhiteSpace(text) ? null : text, KeepOrRemove(code), KeepOrRemove(type)) + " " + ReviewBoxes.Summary(e.Root) + ".";
             });
         }
 
@@ -177,16 +185,18 @@ namespace RetroSchematic.Mcp
         /// <returns>
         /// What was done.
         /// </returns>
-        [McpServerTool(Name = "import_read_texts"), Description("Add the pin numbers and position codes of one page as review boxes (kind pin and code), from the file textreview.py wrote out of two readers' answers. A box the readers settled is stored as not checked with its text; one they did not settle is stored with why a person is asked. Texts that are no pin number or code, and second boxes round the same text, are left out. Refused when the page already has pin or code boxes. Run it with the card closed in the window, then save_sheet.")]
+        [McpServerTool(Name = "import_read_texts"), Description("Add the pin numbers and position codes of one page as review boxes (kind pin and code), and store the position code and chip type read at each chip and gate box (the file's chips list; each type must be in the chip catalogue), from a texts file (docs/FORMAT.md; textreview.py writes the pins and codes). A box the readers settled is stored as not checked with its text; one they did not settle is stored with why a person is asked. Texts that are no pin number or code, and second boxes round the same text, are left out. Refused when the page already has pin or code boxes. Run it with the card closed in the window, then save_sheet.")]
         public string ImportReadTexts([Description("The source page, its number in list_sources")] int source,
             [Description("The file textreview.py wrote, full path")] string path)
         {
             if (_path != null && Window != null && WindowWithFile(_path).GetAwaiter().GetResult() != null)
                 throw new McpException("The window has this card open; close it there first.");
             List<ReviewBox> boxes;
+            List<ChipReading> readings;
             try
             {
                 boxes = ReadTexts.Load(path, source, DateTimeOffset.Now);
+                readings = ReadTexts.LoadChips(path);
             }
             catch (Exception ex) when (ex is System.IO.IOException or UnauthorizedAccessException or System.Text.Json.JsonException or ArgumentException)
             {
@@ -194,8 +204,24 @@ namespace RetroSchematic.Mcp
             }
             return Run(e =>
             {
-                e.AddReviewBoxes(source, boxes);
-                return ReviewBoxes.Summary(e.Root, ReviewBoxes.KindPin) + "; " + ReviewBoxes.Summary(e.Root, ReviewBoxes.KindCode) + ".";
+                if (boxes.Count > 0)
+                    e.AddReviewBoxes(source, boxes);
+                int chips = 0;
+                if (readings.Count > 0)
+                {
+                    try
+                    {
+                        chips = e.SetChipReadings(source, readings, "two readers, " + DateTimeOffset.Now.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture));
+                    }
+                    catch (SheetEditException)
+                    {
+                        // nothing of the file is stored: the pin and code boxes just added go again
+                        if (boxes.Count > 0)
+                            e.Undo();
+                        throw;
+                    }
+                }
+                return ReviewBoxes.Summary(e.Root, ReviewBoxes.KindPin) + "; " + ReviewBoxes.Summary(e.Root, ReviewBoxes.KindCode) + "; " + chips.ToString(CultureInfo.InvariantCulture) + " chip and gate boxes got a code and type read.";
             });
         }
 

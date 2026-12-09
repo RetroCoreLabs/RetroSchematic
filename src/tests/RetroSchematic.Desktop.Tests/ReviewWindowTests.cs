@@ -56,6 +56,45 @@ namespace RetroSchematic.Desktop.Tests
         }
 
         [AvaloniaTest]
+        public void AChipBox_ShowsItsCodeAndType_AndAPersonsCorrectionIsStoredWithTheVerdict()
+        {
+            // a chip box carries the position code and the chip type read at it; the panel shows both
+            // for the person to keep or correct, and the verdict stores what the fields say
+            // (Ronny, 2026-12-09: the chip type is stored, not only the code)
+            MainWindow w = new() { Width = 1700, Height = 900 };
+            w.Show();
+            w.OpenSheet(Sheet1001);
+            w.Session!.Editor.ReadOnly = false;
+            w.ShowView(MainWindow.ViewOriginal);
+            w.ShowReview(true);
+            int index = 0;
+            for (int i = 0; i < w.Session.Editor.Root.ReviewBoxes!.Count && index == 0; i++)
+            {
+                if (w.Session.Editor.Root.ReviewBoxes[i].Kind == "chip")
+                    index = i + 1;
+            }
+            Assert.That(index, Is.GreaterThan(0), "card 1001 has chip boxes");
+            w.PickReviewBox(index);
+            ReviewBox b = w.Session.Editor.Root.ReviewBoxes[index - 1];
+            Assert.That(w.FindControl<StackPanel>("ReviewReadingRow")!.IsVisible, Is.True, "a chip box shows Code and Type");
+            Assert.That(w.FindControl<StackPanel>("ReviewTextRow")!.IsVisible, Is.False, "and no Text");
+            TextBox code = w.FindControl<TextBox>("ReviewCode")!, type = w.FindControl<TextBox>("ReviewType")!;
+            Assert.That((code.Text, type.Text), Is.EqualTo((b.Code ?? "", b.Type ?? "")));
+            code.Text = "7c";
+            type.Text = "74LS175";
+            Assert.That(w.SetPickedReview(ReviewState.Accepted), Is.True);
+            b = w.Session.Editor.Root.ReviewBoxes[index - 1];
+            Assert.That((b.State, b.Code, b.Type), Is.EqualTo((ReviewState.Accepted, "7C", "74LS175")));
+            Assert.That(b.ReadBy, Does.StartWith("a person"));
+            // a type the catalogue lacks is refused, and the box keeps what it had
+            w.PickReviewBox(index);
+            type.Text = "NOPE123";
+            Assert.That(w.SetPickedReview(ReviewState.Accepted), Is.False);
+            Assert.That(w.Session.Editor.Root.ReviewBoxes[index - 1].Type, Is.EqualTo("74LS175"));
+            w.Close();
+        }
+
+        [AvaloniaTest]
         public void ListPickAcceptRejectFix_AndSave()
         {
             int count = NetlistReader.ReadFile(Sheet1001).ReviewBoxes!.Count;

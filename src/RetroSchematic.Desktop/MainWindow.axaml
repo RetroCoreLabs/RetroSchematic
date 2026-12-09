@@ -632,6 +632,14 @@
                       <TextBox x:Name="ReviewText" MinWidth="80" KeyDown="OnReviewTextKey" TextChanged="OnReviewTextChanged"
                                ToolTip.Tip="The pin number or position code in the box. Enter accepts it; Reject says there is no such text"/>
                     </StackPanel>
+                    <StackPanel x:Name="ReviewReadingRow" DockPanel.Dock="Left" Orientation="Horizontal" Spacing="6" Margin="0,0,10,0" IsVisible="False">
+                      <TextBlock Text="Code" VerticalAlignment="Center"/>
+                      <TextBox x:Name="ReviewCode" MinWidth="60"
+                               ToolTip.Tip="The position code written at the chip (13D). Stored with the verdict; empty removes it"/>
+                      <TextBlock Text="Type" VerticalAlignment="Center"/>
+                      <TextBox x:Name="ReviewType" MinWidth="90"
+                               ToolTip.Tip="The chip type written at the chip, as the chip catalogue names it (74LS165). Stored with the verdict; it must be in the catalogue"/>
+                    </StackPanel>
                     <TextBlock DockPanel.Dock="Left" Text="Comment" VerticalAlignment="Center" Margin="0,0,6,0"/>
                     <TextBox x:Name="ReviewComment" AcceptsReturn="True" TextWrapping="Wrap" ToolTip.Tip="What is wrong"/>
                   </DockPanel>

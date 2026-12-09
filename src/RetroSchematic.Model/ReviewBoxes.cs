@@ -124,9 +124,15 @@ namespace RetroSchematic.Model
         public string? Code { get; set; }
 
         /// <summary>
-        /// The chip type the finder read and matched in the catalogue (<c>74157</c>), or null.
+        /// The chip type the finder or a reader read and matched in the catalogue (<c>74157</c>), or null.
         /// </summary>
         public string? Type { get; set; }
+
+        /// <summary>
+        /// Gets or sets, on a <c>chip</c> or <c>gate</c> box, who read its code and type and when
+        /// (<c>by eye at 1200 dpi, 2026-12-09</c>); null when the finder that drew the box read them.
+        /// </summary>
+        public string? ReadBy { get; set; }
 
         /// <summary>
         /// How sure the finder was, 0..1.
@@ -323,6 +329,51 @@ namespace RetroSchematic.Model
         }
 
         /// <summary>
+        /// Sets the position code and the chip type read at a chip or gate box.
+        /// </summary>
+        /// <param name="n">
+        /// The card.
+        /// </param>
+        /// <param name="index">
+        /// The box, 1 = first.
+        /// </param>
+        /// <param name="code">
+        /// The position code (<c>13D</c>); null keeps the one there, empty removes it.
+        /// </param>
+        /// <param name="type">
+        /// The catalogue chip type (<c>74LS165</c>), already checked against the catalogue; null keeps
+        /// the one there, empty removes it.
+        /// </param>
+        /// <param name="readBy">
+        /// Who read them and when; null keeps the one there.
+        /// </param>
+        /// <param name="ask">
+        /// Why a person must look at the reading; null when the readers agreed.
+        /// </param>
+        /// <exception cref="ArgumentException">
+        /// The box is not a chip or gate box, or the code is not a position code.
+        /// </exception>
+        public static void SetReading(Netlist n, int index, string? code, string? type, string? readBy, string? ask)
+        {
+            int count = n.ReviewBoxes?.Count ?? 0;
+            if (index < 1 || index > count || IsText(n.ReviewBoxes![index - 1].Kind))
+                throw new ArgumentException("Only a chip or gate box has a code and a type.", nameof(index));
+            ReviewBox b = n.ReviewBoxes[index - 1];
+            if (code != null)
+            {
+                string c = code.Trim().ToUpperInvariant();
+                if (c.Length > 0 && !IsTextOf(KindCode, c))
+                    throw new ArgumentException("'" + code + "' is not a position code (such as 5E or 4-5CD).", nameof(code));
+                b.Code = c.Length > 0 ? c : null;
+            }
+            if (type != null)
+                b.Type = type.Trim().Length > 0 ? type.Trim() : null;
+            if (readBy != null)
+                b.ReadBy = readBy;
+            b.Ask = ask;
+        }
+
+        /// <summary>
         /// Checks the review boxes of a card: each names a source page the card has, has a width
         /// and height above 0, a kind, a score from 0 to 1, and keeps the finder's own box
         /// exactly when it was fixed.
@@ -348,8 +399,14 @@ namespace RetroSchematic.Model
                     throw new NetlistException(where + " needs a width and a height above 0.");
                 if (b.Kind != KindChip && b.Kind != KindGate && !IsText(b.Kind))
                     throw new NetlistException(where + ": the kind is chip, gate, pin or code, not '" + b.Kind + "'.");
-                if (!IsText(b.Kind) && (b.Text != null || b.Ask != null))
+                if (!IsText(b.Kind) && b.Text != null)
                     throw new NetlistException(where + " has a text but is not a pin or code box.");
+                // a pin box has a code and type too: the chip it stands at (pin-owners); who read
+                // them belongs to a chip or gate box's own reading only
+                if (IsText(b.Kind) && b.ReadBy != null)
+                    throw new NetlistException(where + " is a " + b.Kind + " box: only a chip or gate box says who read its code and type.");
+                if (b.Code != null && !IsTextOf(KindCode, b.Code))
+                    throw new NetlistException(where + ": '" + b.Code + "' is not a position code (such as 5E or 4-5CD).");
                 if (IsText(b.Kind) && b.State == ReviewState.Accepted && !IsTextOf(b.Kind, b.Text))
                     throw new NetlistException(where + " is accepted but its text is not a " + b.Kind + ".");
                 if (b.Gate != null && b.Kind != KindGate)

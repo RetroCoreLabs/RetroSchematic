@@ -394,6 +394,55 @@ namespace RetroSchematic.Tests
         }
 
         [Test]
+        public void ChipReadings_GoOnTheBoxTheyLieOn_WithTheirType_AndBadOnesAreRefusedWhole()
+        {
+            // the code and the type written at a chip on the page both go on its chip box; a type the
+            // catalogue lacks, a reading on no box and two readings on one box are refused, and then
+            // nothing is stored (Ronny, 2026-12-09: store the chip type, never half a reading)
+            string file = Path.Combine(TestContext.CurrentContext.WorkDirectory, "chips-" + Guid.NewGuid().ToString("N") + ".json");
+            string sheet = Path.Combine(TestContext.CurrentContext.TestDirectory, "sheets", "nord-10", "1050-sync-modem-buffer.rsc");
+            ChipCatalog catalog = new(ChipCatalog.Find(sheet)!);
+            try
+            {
+                SheetEditor e = new(Card(), catalog) { ReadOnly = false };
+                File.WriteAllText(file, "{ \"chips\": [ { \"box\": [12, 25, 26, 90], \"code\": \"21c\", \"type\": \"74LS240\", \"state\": \"agreed\" }, { \"box\": [195, 15, 40, 110], \"code\": \"8G\", \"type\": \"74LS175\", \"state\": \"ask\", \"why\": \"8G or 8C\" } ] }");
+                Assert.That(e.SetChipReadings(1, ReadTexts.LoadChips(file), "by eye, 2026-12-09"), Is.EqualTo(2));
+                ReviewBox a = e.Root.ReviewBoxes![0], b = e.Root.ReviewBoxes[1];
+                Assert.That((a.Code, a.Type, a.ReadBy, a.Ask), Is.EqualTo(("21C", "74LS240", "by eye, 2026-12-09", (string?)null)), "the finder's 13D 7442 replaced by the reading");
+                Assert.That((b.Code, b.Type, b.Ask), Is.EqualTo(("8G", "74LS175", "8G or 8C")));
+                string once = NetlistReader.Write(e.Root);
+                Assert.That(once, Does.Contain("\"readBy\": \"by eye, 2026-12-09\""));
+                Assert.That(NetlistReader.Write(NetlistReader.Parse(once)), Is.EqualTo(once));
+
+                string[] bad =
+                {
+                    "{ \"chips\": [ { \"box\": [12, 25, 26, 90], \"code\": \"5A\", \"type\": \"74LS999\", \"state\": \"agreed\" } ] }",
+                    "{ \"chips\": [ { \"box\": [600, 600, 30, 90], \"code\": \"5A\", \"type\": \"7400\", \"state\": \"agreed\" } ] }",
+                    "{ \"chips\": [ { \"box\": [12, 25, 26, 90], \"code\": \"5A\", \"type\": \"7400\", \"state\": \"agreed\" }, { \"box\": [10, 20, 30, 100], \"code\": \"5B\", \"type\": \"7400\", \"state\": \"agreed\" } ] }",
+                    "{ \"chips\": [ { \"box\": [12, 25, 26, 90], \"code\": \"55\", \"type\": \"7400\", \"state\": \"agreed\" } ] }",
+                };
+                string[] why = { "not in the catalogue", "on no box", "two on one box", "not a position code" };
+                for (int i = 0; i < bad.Length; i++)
+                {
+                    File.WriteAllText(file, bad[i]);
+                    Assert.Throws<SheetEditException>(() => e.SetChipReadings(1, ReadTexts.LoadChips(file), "x"), why[i]);
+                    Assert.That((e.Root.ReviewBoxes![0].Code, e.Root.ReviewBoxes[0].Type), Is.EqualTo(("21C", "74LS240")), why[i] + ": nothing stored");
+                }
+
+                // a person corrects one box: its reading is theirs, the question is gone
+                e.SetReviewBox(2, ReviewState.Accepted, null, null, null, "8C", "");
+                Assert.That((b = e.Root.ReviewBoxes![1]).Code, Is.EqualTo("8C"));
+                Assert.That((b.Type, b.Ask, b.ReadBy!.StartsWith("a person", StringComparison.Ordinal)), Is.EqualTo(((string?)null, (string?)null, true)));
+                Assert.Throws<SheetEditException>(() => e.SetReviewBox(2, ReviewState.Accepted, null, null, null, null, "NOPE123"), "the type must be in the catalogue");
+                Assert.Throws<SheetEditException>(() => new SheetEditor(Card(), null).SetChipReadings(1, ReadTexts.LoadChips(file), "x"), "no catalogue, no type check");
+            }
+            finally
+            {
+                File.Delete(file);
+            }
+        }
+
+        [Test]
         public void FromAnalysis_TakesTheChipAndGateFinds_NotChecked()
         {
             PageAnalysis a = new() { Detector = "det-L3" };

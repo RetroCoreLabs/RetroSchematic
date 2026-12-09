@@ -142,6 +142,11 @@ namespace RetroSchematic.Desktop
             ReviewComment.Text = b.Comment ?? "";
             ReviewTextRow.IsVisible = ReviewBoxes.IsText(b.Kind);
             ReviewText.Text = b.Text ?? "";
+            // a chip or gate box: the position code and chip type read at it, for the person to
+            // keep or correct (stored with the verdict)
+            ReviewReadingRow.IsVisible = !ReviewBoxes.IsText(b.Kind);
+            ReviewCode.Text = b.Code ?? "";
+            ReviewType.Text = b.Type ?? "";
             ShowReviewChip();
             FillFields(ReviewPicked, Describe(index, b));
             // the list follows a pick made on the page or by a test
@@ -428,7 +433,8 @@ namespace RetroSchematic.Desktop
             try
             {
                 // the comment field as it is: empty removes a comment
-                ReadStatus.Text = _session.Editor.SetReviewBox(index, state, ReviewComment.Text ?? "", box, TextToStore(index, state));
+                (string? code, string? type) = ReadingToStore(index);
+                ReadStatus.Text = _session.Editor.SetReviewBox(index, state, ReviewComment.Text ?? "", box, TextToStore(index, state), code, type);
             }
             catch (SheetEditException ex)
             {
@@ -489,6 +495,18 @@ namespace RetroSchematic.Desktop
         }
 
         private static double ScoreKey(ReviewBox b) => b.State == ReviewState.Added ? 2 : b.Score;
+
+        // the code and type fields of a chip or gate box: null for a field the person left as
+        // stored (so a verdict alone does not mark the reading as a person's), the field as it is
+        // when changed (empty removes it)
+        private (string? Code, string? Type) ReadingToStore(int index)
+        {
+            ReviewBox b = _session!.Editor.Root.ReviewBoxes![index - 1];
+            if (ReviewBoxes.IsText(b.Kind))
+                return (null, null);
+            string code = (ReviewCode.Text ?? "").Trim().ToUpperInvariant(), type = (ReviewType.Text ?? "").Trim();
+            return (code == (b.Code ?? "") ? null : code, type == (b.Type ?? "") ? null : type);
+        }
 
         // the text field, for a verdict that says the box holds a pin number or a code
         private string? TextToStore(int index, ReviewState state)

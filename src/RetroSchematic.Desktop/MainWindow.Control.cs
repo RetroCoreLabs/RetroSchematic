@@ -397,6 +397,11 @@ namespace RetroSchematic.Desktop
                 ReviewComment.Text = c == "-" ? "" : c;
             if (v.TryGetValue("text", out string? tx) && tx.Length > 0)
                 ReviewText.Text = tx;
+            // a chip or gate box: a code or type given is put in the fields ('-' empties one)
+            if (v.TryGetValue("code", out string? cd) && cd.Length > 0)
+                ReviewCode.Text = cd == "-" ? "" : cd;
+            if (v.TryGetValue("type", out string? ty) && ty.Length > 0)
+                ReviewType.Text = ty == "-" ? "" : ty;
             bool done = box != null ? FixPickedReviewBox(box) : SetPickedReview(state);
             if (!done)
                 return WindowReply.FromError(ReadStatus.Text ?? "The verdict was not stored.");

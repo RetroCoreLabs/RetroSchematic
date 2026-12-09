@@ -6,6 +6,7 @@
 
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using RetroSchematic.Model;
 
 namespace RetroSchematic.Render
@@ -36,19 +37,31 @@ namespace RetroSchematic.Render
         /// <param name="text">
         /// For a pin or code box: the text read, or null to keep the one there.
         /// </param>
+        /// <param name="code">
+        /// On a chip or gate box: the position code read; null keeps it, empty removes it.
+        /// </param>
+        /// <param name="type">
+        /// On a chip or gate box: the catalogue chip type read; null keeps it, empty removes it.
+        /// </param>
         /// <returns>
         /// What was done, in words.
         /// </returns>
         /// <exception cref="SheetEditException">
         /// The box does not exist, or a fix has no box.
         /// </exception>
-        public string SetReviewBox(int index, ReviewState state, string? comment, ReviewRect? box, string? text = null)
+        public string SetReviewBox(int index, ReviewState state, string? comment, ReviewRect? box, string? text = null, string? code = null, string? type = null)
         {
             Netlist test = NetlistReader.Clone(Root);
             try
             {
                 if (text != null)
                     ReviewBoxes.SetText(test, index, text);
+                if (code != null || type != null)
+                {
+                    // a person's own reading: who read it says so, and nothing is asked any more
+                    CheckType(type);
+                    ReviewBoxes.SetReading(test, index, code, type, "a person, " + DateTimeOffset.Now.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture), null);
+                }
                 ReviewBoxes.Set(test, index, state, comment, box);
                 ReviewBoxes.Check(test);
             }
@@ -105,6 +118,88 @@ namespace RetroSchematic.Render
             Root.ReviewBoxes = test.ReviewBoxes;
             Done();
             return index;
+        }
+
+        /// <summary>
+        /// Stores the codes and types read on one source page on the page's chip and gate boxes:
+        /// each reading goes on the box it overlaps most (at least half of the smaller of the two).
+        /// One undo step; nothing is stored when one reading is refused.
+        /// </summary>
+        /// <param name="source">
+        /// The source page, 1 = first.
+        /// </param>
+        /// <param name="readings">
+        /// The readings, boxes in page pixels.
+        /// </param>
+        /// <param name="readBy">
+        /// Who read them and when.
+        /// </param>
+        /// <returns>
+        /// How many boxes got a reading.
+        /// </returns>
+        /// <exception cref="SheetEditException">
+        /// A reading lies on no chip or gate box, two readings lie on one box, a type is not in the
+        /// catalogue, or a code is not a position code.
+        /// </exception>
+        public int SetChipReadings(int source, List<ChipReading> readings, string readBy)
+        {
+            Netlist test = NetlistReader.Clone(Root);
+            List<ReviewBox> boxes = test.ReviewBoxes ?? new List<ReviewBox>();
+            int[] taken = new int[boxes.Count];
+            try
+            {
+                for (int r = 0; r < readings.Count; r++)
+                {
+                    ChipReading g = readings[r];
+                    string where = string.Create(CultureInfo.InvariantCulture, $"Reading {r + 1} ({g.Code} {g.Type} at {g.X:0},{g.Y:0})");
+                    int best = -1;
+                    double bestShare = 0;
+                    for (int i = 0; i < boxes.Count; i++)
+                    {
+                        ReviewBox b = boxes[i];
+                        if (b.Source != source || ReviewBoxes.IsText(b.Kind))
+                            continue;
+                        double w = Math.Min(g.X + g.Width, b.X + b.Width) - Math.Max(g.X, b.X);
+                        double h = Math.Min(g.Y + g.Height, b.Y + b.Height) - Math.Max(g.Y, b.Y);
+                        if (w <= 0 || h <= 0)
+                            continue;
+                        double share = w * h / Math.Min(g.Width * g.Height, b.Width * b.Height);
+                        if (share > bestShare)
+                        {
+                            bestShare = share;
+                            best = i;
+                        }
+                    }
+                    if (best < 0 || bestShare < 0.5)
+                        throw new SheetEditException(where + " lies on no chip or gate box of page " + source.ToString(CultureInfo.InvariantCulture) + ": add the box first.");
+                    if (taken[best] != 0)
+                        throw new SheetEditException(where + " lies on the same box as reading " + taken[best].ToString(CultureInfo.InvariantCulture) + ".");
+                    taken[best] = r + 1;
+                    CheckType(g.Type);
+                    ReviewBoxes.SetReading(test, best + 1, g.Code, g.Type, readBy, g.Ask);
+                }
+                ReviewBoxes.Check(test);
+            }
+            catch (Exception e) when (e is ArgumentException or NetlistException)
+            {
+                throw new SheetEditException(e.Message);
+            }
+            Snapshot();
+            Root.ReviewBoxes = test.ReviewBoxes;
+            Done();
+            return readings.Count;
+        }
+
+        // a chip type read must be one the catalogue has: a type it lacks is a catalogue file to
+        // write from the datasheet first, never a loose name on the box
+        private void CheckType(string? type)
+        {
+            if (string.IsNullOrWhiteSpace(type))
+                return;
+            if (Catalog == null)
+                throw new SheetEditException("No chip catalogue is open, so the type '" + type + "' cannot be checked.");
+            if (Catalog.Get(type.Trim()) == null)
+                throw new SheetEditException("The chip type '" + type.Trim() + "' is not in the catalogue: add catalog/chips/" + type.Trim() + ".json from its datasheet first.");
         }
 
         /// <summary>

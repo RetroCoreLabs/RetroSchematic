@@ -123,6 +123,7 @@ same pins, and `ReadFrom` still says which file they come from.
 | Original page panel: keep the page picked by hand | not a tool: screen only |
 | Chip-box review panel: the list of boxes (filter by state and by kind, chip or gate), Accept, Reject, Fix (drag the box), Not checked, comment, Add chip, Add gate, Add pin number and Add code (draw a box the finder missed) | `list_review_boxes`, `set_review_box`, `add_review_box` |
 | Chip-box review panel: pin numbers and position codes (kind "to settle", pin, code; the Text field) | `import_read_texts` (also `retroschematic read-texts`), `list_review_boxes`, `set_review_box` (text) |
+| Chip-box review panel: the code and chip type read at a chip or gate box (the Code and Type fields) | `import_read_texts` (its `chips` list; also `retroschematic read-texts`), `set_review_box` (code, type) |
 | Chip-box review panel: Chip info (fields, pin grid, chip picture, own window), the shortlist, the warning for a pin number twice on a chip, sorting, Hide accepted | not a tool: screen only (`set_review_box` gives no such warning) |
 | Chip-box review panel: Least certain first | not a tool: screen order only (`list_review_boxes` gives every score) |
 | Chip-box review: pre-mark the chip and gate boxes of each kind a page has none of (also `retroschematic premark-boxes`) | `premark_review_boxes` |
