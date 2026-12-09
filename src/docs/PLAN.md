@@ -81,7 +81,10 @@ training round takes only the checked chip and gate boxes. In this order:
    (BOXREADER=: keep a number only when both readers agree): pages 61-63 kept 93, 68, 23. The
    page-62 sample by eye: about 60 of 68 right (the first harvest was about half wrong). Wrong ones
    seen: an F read 5, a "13" read 3, a "7:" read 1, a "14" read 4. Next: train both readers on
-   1002 plus these harvested pages and score on 1002's right half again.
+   1002 plus these harvested pages and score on 1002's right half again. Whole-box reader trained on
+   1002 left (187) plus the 184 harvested numbers (EXTRA= in pinbox.py, 2026-12-09): alone 140 ->
+   145 of 198, together with the piece reader 170 -> 171. A small gain: other pages help a
+   little. The real test is still an unseen card with pin numbers checked by a person.
 3. Wire finding in the app (lines, joining dots, connector circles), then a tracer that proposes
    connections, scored against the connections in the saved sheets (pin A joined to pin B).
 4. Each model retrainable from the app, a new one measured on unseen pages before it replaces

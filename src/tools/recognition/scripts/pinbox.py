@@ -58,12 +58,22 @@ def main():
              and b.get("text", "").isdigit() and int(b["text"]) < 10 * TENS and (b.get("state") == "accepted" or not b.get("ask"))]
     tr = [b for b in boxes if b["x"] + b["width"] / 2 < split]
     te = [b for b in boxes if b["x"] + b["width"] / 2 >= split]
+    # EXTRA="harvest.json;page.png;..." (pinharvest.py output): its kept numbers train too
+    trs = [(g, b) for b in tr]
+    ex = os.environ.get("EXTRA", "").split(";")
+    for k in range(0, len(ex) - 1, 2):
+        gx = cv2.imread(ex[k + 1], 0)
+        for q in json.load(open(ex[k], encoding="utf-8"))["kept"]:
+            x, y, w, h = q["box"]
+            if int(q["text"]) < 10 * TENS:
+                trs.append((gx, {"x": x, "y": y, "width": w, "height": h, "text": q["text"]}))
     random.seed(1); torch.manual_seed(1)
     net = Net(); opt = torch.optim.Adam(net.parameters(), 1e-3); lf = nn.CrossEntropyLoss()
     steps = int(os.environ.get("STEPS", "3000"))
     for step in range(steps):
-        bs = random.choices(tr, k=32)
-        X = np.stack([crop(g, b, random.randint(-3, 3), random.randint(-3, 3)) for b in bs])
+        bs = random.choices(trs, k=32)
+        X = np.stack([crop(gg, b, random.randint(-3, 3), random.randint(-3, 3)) for gg, b in bs])
+        bs = [b for _, b in bs]
         t = torch.tensor([label(b["text"])[0] for b in bs]); u = torch.tensor([label(b["text"])[1] for b in bs])
         a, c = net(torch.from_numpy(X))
         loss = lf(a, t) + lf(c, u)
@@ -74,7 +84,7 @@ def main():
     got = [str(int(i) * 10 + int(j)) for i, j in zip(a.argmax(1), c.argmax(1))]
     right = sum(1 for b, s in zip(te, got) if s == b["text"])
     torch.onnx.export(net, torch.from_numpy(X[:1]), out, input_names=["x"], output_names=["tens", "units"], dynamic_axes={"x": {0: "n"}})
-    res = {"train boxes": len(tr), "test boxes": len(te), "right": right}
+    res = {"train boxes": len(trs), "test boxes": len(te), "right": right}
     # PIECES=<digit reader .onnx> (pindigits.py): read by pieces where the piece count matches
     # the digit count the whole-box reader saw, otherwise keep the whole-box answer
     if os.environ.get("PIECES"):
