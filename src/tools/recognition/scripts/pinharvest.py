@@ -29,6 +29,11 @@ def pieces_of(g):
     hl = cv2.morphologyEx(ink, cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_RECT, (BAR, 1)))
     vl = cv2.morphologyEx(ink, cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_RECT, (1, BAR)))
     txt = cv2.bitwise_and(ink, cv2.bitwise_not(cv2.dilate(hl | vl, np.ones((3, 3), np.uint8))))
+    # faint pen strokes come apart into bits of a few pixels after thresholding (card 1002: a "5"
+    # in four bits); CLOSE=k joins gaps up to k pixels (env, default 0 = off)
+    k = int(os.environ.get("CLOSE", "0"))
+    if k > 0:
+        txt = cv2.morphologyEx(txt, cv2.MORPH_CLOSE, np.ones((k, k), np.uint8))
     n, lab, st, _ = cv2.connectedComponentsWithStats(txt, 8)
     out = []
     for i in range(1, n):

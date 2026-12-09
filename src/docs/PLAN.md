@@ -63,7 +63,13 @@ training round takes only the checked chip and gate boxes. In this order:
    least that many times as wide as high is cut at its thinnest column in the middle half; no
    not-a-digit class): right-half pin numbers 0 = 143, 0.8 = 149, 1.0 = 152, 1.2 = 148 of 207
    (old network with the same pieces 120-125). 1.0 is best but small: wrong piece counts only fall
-   32 -> 28. Digits joined to short lines are left; that is next.
+   32 -> 28. Digits joined to short lines are left; that is next. Looked at all 47 right-half failures
+   (2026-12-09): 16 boxes have no piece because the digit is either broken into bits of 2-7 px
+   (faint pen) or joined to a wire's piece; 20 two-digit numbers are still one piece (narrower
+   than high, so the split does not fire); 7 boxes also catch bits of a pull-up symbol; circled
+   connector numbers (47, 84, 35, 42, 64) have the circle in their piece. Joining gaps
+   (CLOSE=2 / 3) makes it worse: 152 -> 132 -> 85 right, as digits glue to neighbours. Next:
+   read a box as a whole (slide the reader along it) instead of trusting pieces.
 3. Wire finding in the app (lines, joining dots, connector circles), then a tracer that proposes
    connections, scored against the connections in the saved sheets (pin A joined to pin B).
 4. Each model retrainable from the app, a new one measured on unseen pages before it replaces
