@@ -147,4 +147,5 @@ def main():
         harvest(sess, keyf, png, od)
 
 
-main()
+if __name__ == "__main__":
+    main()

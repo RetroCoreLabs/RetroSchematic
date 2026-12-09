@@ -38,7 +38,13 @@ training round takes only the checked chip and gate boxes. In this order:
    symbols and misread digits that happen to be pins of the chip get through. On pages 65 and 66
    every number lies near two parts, so those keys' boxes need checking against the picture. Not
    trained on. Next: train first on the checked 1002 pin numbers (the split), then harvest again
-   with that better reader and check the sample again.
+   with that better reader and check the sample again. First training 2026-12-09
+   (`tools/recognition/scripts/pindigits.py`): a small new network trained from nothing on the left
+   half of 1002 (127 boxes whose pieces match the digit count, 185 digits), scored on the right half
+   (207 boxes: 17 with no piece, 32 with a wrong piece count, 158 readable): the new network reads
+   79 right, the old letter network 120. Too few examples to start from nothing. Next: start from
+   the letter network's own weights (rebuilt from its .onnx file, as reviewround.py does for the
+   detector) and train it further on the digits.
 3. Wire finding in the app (lines, joining dots, connector circles), then a tracer that proposes
    connections, scored against the connections in the saved sheets (pin A joined to pin B).
 4. Each model retrainable from the app, a new one measured on unseen pages before it replaces
