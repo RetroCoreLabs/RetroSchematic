@@ -2,8 +2,8 @@
   "format": "nd-netlist",
   "formatVersion": 1,
   "file": {
-    "revision": 18,
-    "modified": "2026-12-09T20:27:00Z"
+    "revision": 19,
+    "modified": "2026-12-09T23:04:54Z"
   },
   "sheet": {
     "id": "3094",
@@ -405,6 +405,8 @@
           "height": 108,
           "code": "29B",
           "cells": "29-30A-B",
+          "print": "AM7992BDC 9338AXB",
+          "printBy": "Claude (by eye), sure",
           "state": "not-checked"
         },
         {
@@ -414,6 +416,8 @@
           "height": 106,
           "code": "31H",
           "cells": "31G-H",
+          "print": "SN74LS00N XXCN8930",
+          "printBy": "Claude (by eye), sure",
           "state": "not-checked"
         },
         {
@@ -423,7 +427,10 @@
           "height": 78,
           "code": "31G",
           "cells": "31G",
-          "state": "not-checked"
+          "print": "SN74S04N",
+          "printBy": "Claude (by eye), unsure",
+          "state": "not-checked",
+          "comment": "this box covers the right half of one chip; box 4 covers its left half"
         },
         {
           "x": 723,
@@ -432,7 +439,10 @@
           "height": 77,
           "code": "31F",
           "cells": "31F-G",
-          "state": "not-checked"
+          "print": "SN74S04N",
+          "printBy": "Claude (by eye), unsure",
+          "state": "not-checked",
+          "comment": "this box covers the left half of one chip; box 3 covers its right half"
         },
         {
           "x": 1098,
@@ -441,7 +451,10 @@
           "height": 115,
           "code": "31E",
           "cells": "30-31E",
-          "state": "not-checked"
+          "print": "SN74S11N PORTUGAL",
+          "printBy": "Claude (by eye), sure",
+          "state": "not-checked",
+          "comment": "date code not readable"
         },
         {
           "x": 1350,
@@ -450,6 +463,8 @@
           "height": 71,
           "code": "31D",
           "cells": "31D",
+          "print": "SN74LS08N PORTUGAL 8913CP",
+          "printBy": "Claude (by eye), sure",
           "state": "not-checked"
         },
         {
@@ -459,6 +474,8 @@
           "height": 109,
           "code": "31C",
           "cells": "30-31C",
+          "print": "MC74F04N XXCR8926",
+          "printBy": "Claude (by eye), sure",
           "state": "not-checked"
         },
         {
@@ -468,7 +485,10 @@
           "height": 192,
           "code": "29G",
           "cells": "28-30F-H",
-          "state": "not-checked"
+          "print": "MC6890?P .. IETK8949",
+          "printBy": "Claude (by eye), unsure",
+          "state": "not-checked",
+          "comment": "faint print, Motorola logo; one digit of the type and the second line not readable"
         },
         {
           "x": 983,
@@ -477,7 +497,10 @@
           "height": 63,
           "code": "29E",
           "cells": "28-29E",
-          "state": "not-checked"
+          "print": "74F245N ACK0609 8821VC",
+          "printBy": "Claude (by eye), sure",
+          "state": "not-checked",
+          "comment": "Signetics logo"
         },
         {
           "x": 1126,
@@ -486,6 +509,8 @@
           "height": 192,
           "code": "29D",
           "cells": "28-30C-E",
+          "print": "AM7990PC/80 911KVUB (C) 1987 AMD",
+          "printBy": "Claude (by eye), sure",
           "state": "not-checked"
         },
         {
@@ -495,7 +520,10 @@
           "height": 103,
           "code": "28A",
           "cells": "28-29A",
-          "state": "not-checked"
+          "print": "PE-64102 8847-S CHINA",
+          "printBy": "Claude (by eye), sure",
+          "state": "not-checked",
+          "comment": "16-pin part, not a logic chip (Pulse Engineering, likely the Ethernet transformer - type not looked up)"
         },
         {
           "x": 395,
@@ -504,7 +532,10 @@
           "height": 102,
           "code": "27H",
           "cells": "27G-H",
-          "state": "not-checked"
+          "print": "VALOR DL2181 50nS HONG KONG 8845N",
+          "printBy": "Claude (by eye), sure",
+          "state": "not-checked",
+          "comment": "a delay line, not a logic chip"
         },
         {
           "x": 1923,
@@ -513,7 +544,10 @@
           "height": 93,
           "code": "27B",
           "cells": "27A-B",
-          "state": "not-checked"
+          "print": "LM339N S/M8912",
+          "printBy": "Claude (by eye), sure",
+          "state": "not-checked",
+          "comment": "National logo"
         },
         {
           "x": 850,
@@ -522,7 +556,10 @@
           "height": 189,
           "code": "26F",
           "cells": "26-27F",
-          "state": "not-checked"
+          "print": "MC74F32",
+          "printBy": "Claude (by eye), unsure",
+          "state": "not-checked",
+          "comment": "this box covers two chips: an MC74F32 (XXC0892..) on the left and the edge of a chip printed ...500C PORTUGAL 8909.. on the right"
         },
         {
           "x": 1113,
@@ -531,6 +568,8 @@
           "height": 65,
           "code": "26E",
           "cells": "26D-E",
+          "print": "SN74S373N PORTUGAL 8835CS",
+          "printBy": "Claude (by eye), sure",
           "state": "not-checked"
         },
         {
@@ -540,6 +579,8 @@
           "height": 95,
           "code": "25E",
           "cells": "25D-E",
+          "print": "SN54LS374J TAIWAN D8805",
+          "printBy": "Claude (by eye), sure",
           "state": "not-checked"
         },
         {
@@ -549,6 +590,8 @@
           "height": 75,
           "code": "27G",
           "cells": "27F-G",
+          "print": "MC74F00N XXEL8925",
+          "printBy": "Claude (by eye), sure",
           "state": "not-checked"
         },
         {
@@ -558,7 +601,10 @@
           "height": 93,
           "code": "26D",
           "cells": "26C-D",
-          "state": "not-checked"
+          "print": "74F245N ACK0609 8821VC",
+          "printBy": "Claude (by eye), sure",
+          "state": "not-checked",
+          "comment": "Signetics logo"
         },
         {
           "x": 1611,
@@ -567,6 +613,8 @@
           "height": 93,
           "code": "26C",
           "cells": "26B-C",
+          "print": "SN54LS374J TAIWAN D8805",
+          "printBy": "Claude (by eye), sure",
           "state": "not-checked"
         },
         {
@@ -576,6 +624,8 @@
           "height": 88,
           "code": "26G",
           "cells": "26F-G",
+          "print": "MC74F08N XXAS8931",
+          "printBy": "Claude (by eye), sure",
           "state": "not-checked"
         },
         {
@@ -585,6 +635,8 @@
           "height": 63,
           "code": "25H",
           "cells": "25G-H",
+          "print": "MC74F32N XXC08926",
+          "printBy": "Claude (by eye), sure",
           "state": "not-checked"
         },
         {
@@ -594,6 +646,8 @@
           "height": 77,
           "code": "25G",
           "cells": "25F-G",
+          "print": "SN74S260N PORTUGAL 8913AR",
+          "printBy": "Claude (by eye), sure",
           "state": "not-checked"
         },
         {
@@ -603,6 +657,8 @@
           "height": 77,
           "code": "25F",
           "cells": "25F",
+          "print": "MC74F04N XXCR8926",
+          "printBy": "Claude (by eye), sure",
           "state": "not-checked"
         },
         {
@@ -612,7 +668,10 @@
           "height": 273,
           "code": "24D",
           "cells": "23-25C-D",
-          "state": "not-checked"
+          "print": "SN74S373N PORTUGAL 8835..",
+          "printBy": "Claude (by eye), unsure",
+          "state": "not-checked",
+          "comment": "this box covers three things: an SN74S373N on the left, a white label 4540000 in the middle, an SN54LS374J TAIWAN D88.. on the right"
         },
         {
           "x": 1370,
@@ -621,6 +680,8 @@
           "height": 72,
           "code": "22D",
           "cells": "22D",
+          "print": "SN74S132N PORTUGAL 8922AR",
+          "printBy": "Claude (by eye), sure",
           "state": "not-checked"
         },
         {
@@ -630,6 +691,8 @@
           "height": 70,
           "code": "25C",
           "cells": "25C",
+          "print": "SN74LS163AN PORTUGAL 8535BR",
+          "printBy": "Claude (by eye), sure",
           "state": "not-checked"
         },
         {
@@ -639,6 +702,8 @@
           "height": 96,
           "code": "24C",
           "cells": "24C",
+          "print": "SN74LS163AN PORTUGAL 8535BR",
+          "printBy": "Claude (by eye), sure",
           "state": "not-checked"
         },
         {
@@ -648,7 +713,10 @@
           "height": 53,
           "code": "23B",
           "cells": "23B",
-          "state": "not-checked"
+          "print": "10u K",
+          "printBy": "Claude (by eye), sure",
+          "state": "not-checked",
+          "comment": "not a chip: a tantalum capacitor, 10 uF"
         },
         {
           "x": 1951,
@@ -657,7 +725,9 @@
           "height": 115,
           "code": "24B",
           "cells": "24B",
-          "state": "not-checked"
+          "printBy": "Claude (by eye), sure",
+          "state": "not-checked",
+          "comment": "not a chip: a three-leg part on a heat sink (a voltage regulator by its shape); no print seen"
         },
         {
           "x": 392,
@@ -666,6 +736,8 @@
           "height": 75,
           "code": "24H",
           "cells": "24G-H",
+          "print": "HM51258P-10 MALAYSIA 8926 S1002888",
+          "printBy": "Claude (by eye), sure",
           "state": "not-checked"
         },
         {
@@ -675,6 +747,8 @@
           "height": 74,
           "code": "24G",
           "cells": "24F-G",
+          "print": "HM51258P-10 MALAYSIA 8926 S1002888",
+          "printBy": "Claude (by eye), sure",
           "state": "not-checked"
         },
         {
@@ -684,6 +758,8 @@
           "height": 74,
           "code": "24F",
           "cells": "24F",
+          "print": "SN74LS393N PORTUGAL 8913BR",
+          "printBy": "Claude (by eye), sure",
           "state": "not-checked"
         },
         {
@@ -693,6 +769,8 @@
           "height": 79,
           "code": "23H",
           "cells": "23G-H",
+          "print": "HM51258P-10 MALAYSIA 8926 S1002888",
+          "printBy": "Claude (by eye), sure",
           "state": "not-checked"
         },
         {
@@ -702,6 +780,8 @@
           "height": 88,
           "code": "22H",
           "cells": "22G-H",
+          "print": "HM51258P-10 MALAYSIA 8926 S1002888",
+          "printBy": "Claude (by eye), sure",
           "state": "not-checked"
         },
         {
@@ -711,6 +791,8 @@
           "height": 72,
           "code": "23G",
           "cells": "23F-G",
+          "print": "HM51258P-10 MALAYSIA 8926 S1002888",
+          "printBy": "Claude (by eye), sure",
           "state": "not-checked"
         },
         {
@@ -720,6 +802,8 @@
           "height": 93,
           "code": "23F",
           "cells": "22-23E-F",
+          "print": "SN74LS240N PORTUGAL 8844CR",
+          "printBy": "Claude (by eye), sure",
           "state": "not-checked"
         },
         {
@@ -729,6 +813,8 @@
           "height": 74,
           "code": "23E",
           "cells": "23D-E",
+          "print": "SN74S240N PORTUGAL 8918AR",
+          "printBy": "Claude (by eye), sure",
           "state": "not-checked"
         },
         {
@@ -738,6 +824,8 @@
           "height": 71,
           "code": "22E",
           "cells": "22D-E",
+          "print": "SN54LS374J TAIWAN D8805",
+          "printBy": "Claude (by eye), sure",
           "state": "not-checked"
         },
         {
@@ -747,6 +835,8 @@
           "height": 64,
           "code": "21E",
           "cells": "21D-E",
+          "print": "SN74S244N PORTUGAL 8817AR",
+          "printBy": "Claude (by eye), sure",
           "state": "not-checked"
         },
         {
@@ -756,6 +846,8 @@
           "height": 72,
           "code": "22G",
           "cells": "22F-G",
+          "print": "HM51258P-10 MALAYSIA 8926 S1002888",
+          "printBy": "Claude (by eye), sure",
           "state": "not-checked"
         },
         {
@@ -765,7 +857,9 @@
           "height": 93,
           "code": "21C",
           "cells": "21C",
-          "state": "not-checked"
+          "printBy": "Claude (by eye), unsure",
+          "state": "not-checked",
+          "comment": "the box shows a small socketed part with no print in view; may be the corner of the chip in box 42 (both at 21C)"
         },
         {
           "x": 1686,
@@ -774,7 +868,10 @@
           "height": 92,
           "code": "21C",
           "cells": "21B-C",
-          "state": "not-checked"
+          "print": "TIBPAL16L8-15C PORTUGAL 8839",
+          "printBy": "Claude (by eye), unsure",
+          "state": "not-checked",
+          "comment": "a paper label 45300.. covers most of the type; only TIBPAL16.. is read with confidence"
         },
         {
           "x": 396,
@@ -783,6 +880,8 @@
           "height": 92,
           "code": "21H",
           "cells": "21G-H",
+          "print": "HM51258P-10 MALAYSIA 8926 S1002888",
+          "printBy": "Claude (by eye), sure",
           "state": "not-checked"
         },
         {
@@ -792,6 +891,8 @@
           "height": 79,
           "code": "20H",
           "cells": "20G-H",
+          "print": "HM51258P-10 MALAYSIA 8926 S1002888",
+          "printBy": "Claude (by eye), sure",
           "state": "not-checked"
         },
         {
@@ -801,6 +902,8 @@
           "height": 74,
           "code": "19H",
           "cells": "19G-H",
+          "print": "HM51258P-10 MALAYSIA 8926 S1002888",
+          "printBy": "Claude (by eye), sure",
           "state": "not-checked"
         },
         {
@@ -810,6 +913,8 @@
           "height": 71,
           "code": "21G",
           "cells": "21F-G",
+          "print": "HM51258P-10 MALAYSIA 8926 S1002888",
+          "printBy": "Claude (by eye), sure",
           "state": "not-checked"
         },
         {
@@ -819,6 +924,8 @@
           "height": 72,
           "code": "21F",
           "cells": "21E-F",
+          "print": "SN74S240N PORTUGAL 8918AR",
+          "printBy": "Claude (by eye), sure",
           "state": "not-checked"
         },
         {
@@ -828,7 +935,10 @@
           "height": 71,
           "code": "21D",
           "cells": "21D",
-          "state": "not-checked"
+          "print": "74F112PC NSC 8918 W",
+          "printBy": "Claude (by eye), unsure",
+          "state": "not-checked",
+          "comment": "faint print; National logo"
         },
         {
           "x": 639,
@@ -837,6 +947,8 @@
           "height": 77,
           "code": "20G",
           "cells": "20F-G",
+          "print": "HM51258P-10 MALAYSIA 8926 S1002888",
+          "printBy": "Claude (by eye), sure",
           "state": "not-checked"
         },
         {
@@ -846,7 +958,10 @@
           "height": 70,
           "code": "20A",
           "cells": "20A",
-          "state": "not-checked"
+          "print": "DM74S112N SP8812",
+          "printBy": "Claude (by eye), sure",
+          "state": "not-checked",
+          "comment": "National logo"
         },
         {
           "x": 2111,
@@ -855,6 +970,8 @@
           "height": 88,
           "code": "19A",
           "cells": "19A",
+          "print": "MC74F00N XXEL8925",
+          "printBy": "Claude (by eye), sure",
           "state": "not-checked"
         },
         {
@@ -864,6 +981,8 @@
           "height": 74,
           "code": "19G",
           "cells": "19F-G",
+          "print": "HM51258P-10 MALAYSIA 8926 S1002888",
+          "printBy": "Claude (by eye), sure",
           "state": "not-checked"
         },
         {
@@ -873,6 +992,8 @@
           "height": 65,
           "code": "19F",
           "cells": "19E-F",
+          "print": "SN74LS148N PORTUGAL 8817BR",
+          "printBy": "Claude (by eye), sure",
           "state": "not-checked"
         },
         {
@@ -882,6 +1003,8 @@
           "height": 65,
           "code": "18F",
           "cells": "18E-F",
+          "print": "MC74F74N XXEH8840",
+          "printBy": "Claude (by eye), sure",
           "state": "not-checked"
         },
         {
@@ -891,7 +1014,10 @@
           "height": 79,
           "code": "19B",
           "cells": "19B",
-          "state": "not-checked"
+          "print": "SN74LS00N XXCN8930",
+          "printBy": "Claude (by eye), sure",
+          "state": "not-checked",
+          "comment": "Motorola logo"
         },
         {
           "x": 1099,
@@ -900,6 +1026,8 @@
           "height": 262,
           "code": "18D",
           "cells": "17-19C-E",
+          "print": "MC68000P12 3A72E8817",
+          "printBy": "Claude (by eye), sure",
           "state": "not-checked"
         },
         {
@@ -909,6 +1037,8 @@
           "height": 101,
           "code": "18H",
           "cells": "18G-H",
+          "print": "HM51258P-10 MALAYSIA 8926 S1002889",
+          "printBy": "Claude (by eye), sure",
           "state": "not-checked"
         },
         {
@@ -918,6 +1048,8 @@
           "height": 75,
           "code": "18G",
           "cells": "18F-G",
+          "print": "HM51258P-10 MALAYSIA 8926 S1002888",
+          "printBy": "Claude (by eye), sure",
           "state": "not-checked"
         },
         {
@@ -927,6 +1059,8 @@
           "height": 98,
           "code": "17G",
           "cells": "17F-G",
+          "print": "HM51258P-10 MALAYSIA 8926 S1002888",
+          "printBy": "Claude (by eye), sure",
           "state": "not-checked"
         },
         {
@@ -936,6 +1070,8 @@
           "height": 82,
           "code": "16G",
           "cells": "16F-G",
+          "print": "HM51258P-10 MALAYSIA 8926 S1002888",
+          "printBy": "Claude (by eye), sure",
           "state": "not-checked"
         },
         {
@@ -945,6 +1081,8 @@
           "height": 77,
           "code": "18B",
           "cells": "18B",
+          "print": "SN74S04N PORTUGAL 8835CR",
+          "printBy": "Claude (by eye), sure",
           "state": "not-checked"
         },
         {
@@ -954,6 +1092,8 @@
           "height": 93,
           "code": "17B",
           "cells": "17B",
+          "print": "SN74S08N PORTUGAL 8822AR",
+          "printBy": "Claude (by eye), sure",
           "state": "not-checked"
         },
         {
@@ -963,6 +1103,8 @@
           "height": 102,
           "code": "16B",
           "cells": "16B",
+          "print": "SN74S02N PORTUGAL 8913AR",
+          "printBy": "Claude (by eye), sure",
           "state": "not-checked"
         },
         {
@@ -972,7 +1114,10 @@
           "height": 92,
           "code": "17A",
           "cells": "17-18A",
-          "state": "not-checked"
+          "print": "TCO-711A 40.000MHz 8923 JAPAN",
+          "printBy": "Claude (by eye), sure",
+          "state": "not-checked",
+          "comment": "not a logic chip: a 40 MHz crystal oscillator; the first letters are cut off"
         },
         {
           "x": 399,
@@ -981,6 +1126,8 @@
           "height": 72,
           "code": "17H",
           "cells": "17G-H",
+          "print": "HM51258P-10 MALAYSIA 8926 S1002888",
+          "printBy": "Claude (by eye), sure",
           "state": "not-checked"
         },
         {
@@ -990,6 +1137,8 @@
           "height": 74,
           "code": "16H",
           "cells": "16G-H",
+          "print": "HM51258P-10 MALAYSIA 8926 S1002888",
+          "printBy": "Claude (by eye), sure",
           "state": "not-checked"
         },
         {
@@ -999,7 +1148,10 @@
           "height": 95,
           "code": "16D",
           "cells": "16D",
-          "state": "not-checked"
+          "print": "63S141AN",
+          "printBy": "Claude (by eye), sure",
+          "state": "not-checked",
+          "comment": "MMI logo; a paper label 5200A on it"
         },
         {
           "x": 887,
@@ -1008,6 +1160,8 @@
           "height": 78,
           "code": "16F",
           "cells": "16E-F",
+          "print": "MC74F32N XXC08926",
+          "printBy": "Claude (by eye), sure",
           "state": "not-checked"
         },
         {
@@ -1017,6 +1171,8 @@
           "height": 72,
           "code": "16A",
           "cells": "16A",
+          "print": "SN74LS32N MALAYSIA 445BR",
+          "printBy": "Claude (by eye), sure",
           "state": "not-checked"
         },
         {
@@ -1026,6 +1182,8 @@
           "height": 79,
           "code": "15H",
           "cells": "15G-H",
+          "print": "MC74F280N XXCS8915",
+          "printBy": "Claude (by eye), sure",
           "state": "not-checked"
         },
         {
@@ -1035,7 +1193,9 @@
           "height": 101,
           "code": "14H",
           "cells": "14H",
-          "state": "not-checked"
+          "printBy": "Claude (by eye), unsure",
+          "state": "not-checked",
+          "comment": "a small part with a paper label (87 / d7); no type print in view"
         },
         {
           "x": 391,
@@ -1044,7 +1204,10 @@
           "height": 91,
           "code": "13H",
           "cells": "13H",
-          "state": "not-checked"
+          "print": "HP 4100 8923",
+          "printBy": "Claude (by eye), unsure",
+          "state": "not-checked",
+          "comment": "HP part, the rest of the number not in view"
         },
         {
           "x": 1905,
@@ -1053,7 +1216,10 @@
           "height": 56,
           "code": "15B",
           "cells": "15A-B",
-          "state": "not-checked"
+          "print": "74F175N ACK0181 8825KB",
+          "printBy": "Claude (by eye), sure",
+          "state": "not-checked",
+          "comment": "Signetics logo"
         },
         {
           "x": 2087,
@@ -1062,6 +1228,8 @@
           "height": 93,
           "code": "15A",
           "cells": "15A",
+          "print": "SN74S244N PORTUGAL 8817AR",
+          "printBy": "Claude (by eye), sure",
           "state": "not-checked"
         },
         {
@@ -1071,6 +1239,8 @@
           "height": 77,
           "code": "15G",
           "cells": "15F-G",
+          "print": "MC74F280N XXCS8915",
+          "printBy": "Claude (by eye), sure",
           "state": "not-checked"
         },
         {
@@ -1080,7 +1250,10 @@
           "height": 82,
           "code": "15F",
           "cells": "15E-F",
-          "state": "not-checked"
+          "print": "74F08N KEY6648 8825KC",
+          "printBy": "Claude (by eye), sure",
+          "state": "not-checked",
+          "comment": "Signetics logo"
         },
         {
           "x": 1091,
@@ -1089,7 +1262,10 @@
           "height": 82,
           "code": "15E",
           "cells": "15E",
-          "state": "not-checked"
+          "print": "74F245N ACK0609 8821VC",
+          "printBy": "Claude (by eye), sure",
+          "state": "not-checked",
+          "comment": "Signetics logo"
         },
         {
           "x": 1594,
@@ -1098,7 +1274,10 @@
           "height": 72,
           "code": "15C",
           "cells": "15C",
-          "state": "not-checked"
+          "print": "74F245N ACK0609",
+          "printBy": "Claude (by eye), unsure",
+          "state": "not-checked",
+          "comment": "the box covers only the right part of a chip; the print ..45N ..609 ..C at its left edge matches 74F245N ACK0609 8821VC"
         },
         {
           "x": 1905,
@@ -1107,6 +1286,8 @@
           "height": 78,
           "code": "14B",
           "cells": "14A-B",
+          "print": "SN74S175N PORTUGAL 8510AR",
+          "printBy": "Claude (by eye), sure",
           "state": "not-checked"
         },
         {
@@ -1116,6 +1297,8 @@
           "height": 95,
           "code": "13B",
           "cells": "13A-B",
+          "print": "SN74LS27N PORTUGAL 8740CR",
+          "printBy": "Claude (by eye), sure",
           "state": "not-checked"
         },
         {
@@ -1125,6 +1308,8 @@
           "height": 68,
           "code": "14A",
           "cells": "14A",
+          "print": "SN74278N PORTUGAL 8835XS",
+          "printBy": "Claude (by eye), sure",
           "state": "not-checked"
         },
         {
@@ -1134,7 +1319,10 @@
           "height": 79,
           "code": "13A",
           "cells": "13A",
-          "state": "not-checked"
+          "print": "74F11N FEQ0073 8825VE",
+          "printBy": "Claude (by eye), sure",
+          "state": "not-checked",
+          "comment": "Signetics logo"
         },
         {
           "x": 2108,
@@ -1143,7 +1331,10 @@
           "height": 95,
           "code": "12A",
           "cells": "12A",
-          "state": "not-checked"
+          "print": "SN74LS04N RQDR8923",
+          "printBy": "Claude (by eye), sure",
+          "state": "not-checked",
+          "comment": "Motorola logo"
         },
         {
           "x": 297,
@@ -1152,7 +1343,9 @@
           "height": 116,
           "code": "13H",
           "cells": "12-13H",
-          "state": "not-checked"
+          "printBy": "Claude (by eye), sure",
+          "state": "not-checked",
+          "comment": "not a chip: a row of jumper pins / a connector"
         },
         {
           "x": 178,
@@ -1161,7 +1354,9 @@
           "height": 385,
           "code": "10H",
           "cells": "9-11H-J",
-          "state": "not-checked"
+          "printBy": "Claude (by eye), sure",
+          "state": "not-checked",
+          "comment": "not a chip: two rotary switches side by side, no print in view"
         },
         {
           "x": 178,
@@ -1170,7 +1365,9 @@
           "height": 116,
           "code": "7H",
           "cells": "7H-J",
-          "state": "not-checked"
+          "printBy": "Claude (by eye), sure",
+          "state": "not-checked",
+          "comment": "not a chip: a rotary switch, no print in view"
         },
         {
           "x": 848,
@@ -1179,7 +1376,10 @@
           "height": 199,
           "code": "12F",
           "cells": "12-13E-F",
-          "state": "not-checked"
+          "print": "SN74S240N",
+          "printBy": "Claude (by eye), unsure",
+          "state": "not-checked",
+          "comment": "this box covers two chips: an SN74S240N above and a TIBPAL16..-15CN PORTUGAL 8909FR below"
         },
         {
           "x": 1216,
@@ -1188,7 +1388,9 @@
           "height": 157,
           "code": "13D",
           "cells": "12-13D",
-          "state": "not-checked"
+          "printBy": "Claude (by eye), sure",
+          "state": "not-checked",
+          "comment": "an EMPTY 28-pin socket: no chip fitted at 13D on this board"
         },
         {
           "x": 1561,
@@ -1197,7 +1399,9 @@
           "height": 164,
           "code": "13C",
           "cells": "12-13B-C",
-          "state": "not-checked"
+          "printBy": "Claude (by eye), sure",
+          "state": "not-checked",
+          "comment": "an EMPTY 28-pin socket: no chip fitted at 13C on this board"
         },
         {
           "x": 628,
@@ -1206,6 +1410,8 @@
           "height": 79,
           "code": "13G",
           "cells": "13F-G",
+          "print": "SN74LS02N MALAYSIA 401D",
+          "printBy": "Claude (by eye), sure",
           "state": "not-checked"
         },
         {
@@ -1215,6 +1421,8 @@
           "height": 82,
           "code": "12B",
           "cells": "12A-B",
+          "print": "SN74LS165AN PORTUGAL 8913CR",
+          "printBy": "Claude (by eye), sure",
           "state": "not-checked"
         },
         {
@@ -1224,6 +1432,8 @@
           "height": 81,
           "code": "11B",
           "cells": "11B",
+          "print": "74LS126N 8003 SA",
+          "printBy": "Claude (by eye), sure",
           "state": "not-checked"
         },
         {
@@ -1233,6 +1443,8 @@
           "height": 98,
           "code": "10B",
           "cells": "10A-B",
+          "print": "MC74F521N XXCJ8930",
+          "printBy": "Claude (by eye), sure",
           "state": "not-checked"
         },
         {
@@ -1242,7 +1454,10 @@
           "height": 70,
           "code": "9B",
           "cells": "9A-B",
-          "state": "not-checked"
+          "print": "SN74LS244N XXEP8924",
+          "printBy": "Claude (by eye), sure",
+          "state": "not-checked",
+          "comment": "Motorola logo"
         },
         {
           "x": 1855,
@@ -1251,6 +1466,8 @@
           "height": 85,
           "code": "8B",
           "cells": "8B",
+          "print": "SN74S374N PORTUGAL 8901BR",
+          "printBy": "Claude (by eye), sure",
           "state": "not-checked"
         },
         {
@@ -1260,6 +1477,8 @@
           "height": 85,
           "code": "8A",
           "cells": "8A",
+          "print": "SN74LS240N PORTUGAL 8844CR",
+          "printBy": "Claude (by eye), sure",
           "state": "not-checked"
         },
         {
@@ -1269,6 +1488,8 @@
           "height": 68,
           "code": "7B",
           "cells": "7A-B",
+          "print": "MC74F521N XXCJ8930",
+          "printBy": "Claude (by eye), sure",
           "state": "not-checked"
         },
         {
@@ -1278,6 +1499,8 @@
           "height": 68,
           "code": "7A",
           "cells": "7A",
+          "print": "SN74S240N PORTUGAL 8918AR",
+          "printBy": "Claude (by eye), sure",
           "state": "not-checked"
         },
         {
@@ -1287,6 +1510,8 @@
           "height": 95,
           "code": "6B",
           "cells": "6A-B",
+          "print": "SN74S374N PORTUGAL 8901BR",
+          "printBy": "Claude (by eye), sure",
           "state": "not-checked"
         },
         {
@@ -1296,6 +1521,8 @@
           "height": 95,
           "code": "6A",
           "cells": "6A",
+          "print": "SN74LS240N PORTUGAL 8844CR",
+          "printBy": "Claude (by eye), sure",
           "state": "not-checked"
         },
         {
@@ -1305,7 +1532,10 @@
           "height": 95,
           "code": "5B",
           "cells": "5A-B",
-          "state": "not-checked"
+          "print": "SN74LS244N XXEP8924",
+          "printBy": "Claude (by eye), sure",
+          "state": "not-checked",
+          "comment": "Motorola logo"
         },
         {
           "x": 2094,
@@ -1314,6 +1544,8 @@
           "height": 95,
           "code": "5A",
           "cells": "5A",
+          "print": "SN74S240N PORTUGAL 8918AR",
+          "printBy": "Claude (by eye), sure",
           "state": "not-checked"
         },
         {
@@ -1323,6 +1555,8 @@
           "height": 89,
           "code": "4A",
           "cells": "4A",
+          "print": "MC74F521N XXCJ8930",
+          "printBy": "Claude (by eye), sure",
           "state": "not-checked"
         },
         {
@@ -1332,6 +1566,8 @@
           "height": 91,
           "code": "11E",
           "cells": "11E",
+          "print": "SN74S74N PORTUGAL 8813FR",
+          "printBy": "Claude (by eye), sure",
           "state": "not-checked"
         },
         {
@@ -1341,7 +1577,10 @@
           "height": 74,
           "code": "11D",
           "cells": "11D",
-          "state": "not-checked"
+          "print": "93425APC 8838 SINGAPORE",
+          "printBy": "Claude (by eye), sure",
+          "state": "not-checked",
+          "comment": "Fairchild logo"
         },
         {
           "x": 1617,
@@ -1350,6 +1589,8 @@
           "height": 81,
           "code": "11C",
           "cells": "11C",
+          "print": "MC74F08N XXAS8931",
+          "printBy": "Claude (by eye), sure",
           "state": "not-checked"
         },
         {
@@ -1359,6 +1600,8 @@
           "height": 79,
           "code": "10E",
           "cells": "10E",
+          "print": "SN74S32N PORTUGAL 8922AR",
+          "printBy": "Claude (by eye), sure",
           "state": "not-checked"
         },
         {
@@ -1368,6 +1611,8 @@
           "height": 96,
           "code": "9E",
           "cells": "9E",
+          "print": "SN74S244N PORTUGAL 8817AR",
+          "printBy": "Claude (by eye), sure",
           "state": "not-checked"
         },
         {
@@ -1377,7 +1622,9 @@
           "height": 93,
           "code": "9D",
           "cells": "9D",
-          "state": "not-checked"
+          "printBy": "Claude (by eye), unsure",
+          "state": "not-checked",
+          "comment": "the box covers only a corner of a TI chip; no type in view"
         },
         {
           "x": 1357,
@@ -1386,7 +1633,10 @@
           "height": 279,
           "code": "9D",
           "cells": "8-10D",
-          "state": "not-checked"
+          "print": "MC74F02N XXAR8931",
+          "printBy": "Claude (by eye), unsure",
+          "state": "not-checked",
+          "comment": "this box covers three chips: an MC74F02N XXAR8931 at left, a socketed TI chip with a label 8901A (PORTUGAL 8913XF) in the middle, an SN74LS244N XXEP8924 at right"
         },
         {
           "x": 1527,
@@ -1395,7 +1645,9 @@
           "height": 77,
           "code": "8C",
           "cells": "8C",
-          "state": "not-checked"
+          "printBy": "Claude (by eye), unsure",
+          "state": "not-checked",
+          "comment": "the box covers part of a chip with no print in view"
         },
         {
           "x": 1357,
@@ -1404,7 +1656,9 @@
           "height": 81,
           "code": "7D",
           "cells": "7D",
-          "state": "not-checked"
+          "printBy": "Claude (by eye), unsure",
+          "state": "not-checked",
+          "comment": "the box covers the right part of a chip; only an N and a 9 of its print at the edge"
         },
         {
           "x": 1604,
@@ -1413,7 +1667,9 @@
           "height": 81,
           "code": "7C",
           "cells": "7C",
-          "state": "not-checked"
+          "printBy": "Claude (by eye), unsure",
+          "state": "not-checked",
+          "comment": "the box covers the right part of a chip; only an N and a 9 of its print at the edge (the same chip as box 112?)"
         },
         {
           "x": 1770,
@@ -1422,7 +1678,9 @@
           "height": 63,
           "code": "7B",
           "cells": "7B",
-          "state": "not-checked"
+          "printBy": "Claude (by eye), unsure",
+          "state": "not-checked",
+          "comment": "the box covers only the edge of a part; no print in view"
         },
         {
           "x": 1357,
@@ -1431,7 +1689,9 @@
           "height": 185,
           "code": "6D",
           "cells": "5-6D",
-          "state": "not-checked"
+          "printBy": "Claude (by eye), unsure",
+          "state": "not-checked",
+          "comment": "a socketed TI chip, PORTUGAL 8822XF; a paper label 0830CA covers the type"
         },
         {
           "x": 1616,
@@ -1440,6 +1700,8 @@
           "height": 92,
           "code": "10C",
           "cells": "10C",
+          "print": "MC74F04N XXCR8926",
+          "printBy": "Claude (by eye), sure",
           "state": "not-checked"
         },
         {
@@ -1449,6 +1711,8 @@
           "height": 93,
           "code": "10A",
           "cells": "10A",
+          "print": "SN74S38N PORTUGAL 8905AR",
+          "printBy": "Claude (by eye), sure",
           "state": "not-checked"
         },
         {
@@ -1458,7 +1722,10 @@
           "height": 82,
           "code": "10G",
           "cells": "10F-G",
-          "state": "not-checked"
+          "print": "74F138N ACJ3609 8809VC",
+          "printBy": "Claude (by eye), sure",
+          "state": "not-checked",
+          "comment": "Signetics logo"
         },
         {
           "x": 875,
@@ -1467,7 +1734,10 @@
           "height": 103,
           "code": "8F",
           "cells": "8F",
-          "state": "not-checked"
+          "print": "..123N 8507",
+          "printBy": "Claude (by eye), unsure",
+          "state": "not-checked",
+          "comment": "the box covers half of a chip turned on its side; only ..123N and 8507 in view"
         },
         {
           "x": 962,
@@ -1476,7 +1746,10 @@
           "height": 89,
           "code": "8F",
           "cells": "8E-F",
-          "state": "not-checked"
+          "print": "SN74L.. RG..",
+          "printBy": "Claude (by eye), unsure",
+          "state": "not-checked",
+          "comment": "the box covers half of a Motorola chip; only SN74L and RG in view (box 119 is also at 8F)"
         },
         {
           "x": 859,
@@ -1485,7 +1758,10 @@
           "height": 84,
           "code": "7F",
           "cells": "7F",
-          "state": "not-checked"
+          "print": "HD74LS74AP 4E3S",
+          "printBy": "Claude (by eye), unsure",
+          "state": "not-checked",
+          "comment": "Hitachi logo; the 4 of HD74 is hidden by a mark"
         },
         {
           "x": 2119,
@@ -1494,6 +1770,8 @@
           "height": 95,
           "code": "9A",
           "cells": "9A",
+          "print": "MC74F174N K8714",
+          "printBy": "Claude (by eye), sure",
           "state": "not-checked"
         },
         {
@@ -1503,6 +1781,8 @@
           "height": 74,
           "code": "9C",
           "cells": "9C",
+          "print": "SN74S260N PORTUGAL 8913AR",
+          "printBy": "Claude (by eye), sure",
           "state": "not-checked"
         },
         {
@@ -1512,7 +1792,10 @@
           "height": 112,
           "code": "8G",
           "cells": "8-9F-G",
-          "state": "not-checked"
+          "print": "SN74LS175N PORTUGAL 8740BR",
+          "printBy": "Claude (by eye), unsure",
+          "state": "not-checked",
+          "comment": "the date code is cut off at the top"
         },
         {
           "x": 1616,
@@ -1521,6 +1804,8 @@
           "height": 72,
           "code": "8C",
           "cells": "8C",
+          "print": "SN74S04N PORTUGAL 8835CR",
+          "printBy": "Claude (by eye), sure",
           "state": "not-checked"
         },
         {
@@ -1530,7 +1815,9 @@
           "height": 72,
           "code": "5A",
           "cells": "4-5A",
-          "state": "not-checked"
+          "printBy": "Claude (by eye), sure",
+          "state": "not-checked",
+          "comment": "not a chip: pins of a connector"
         },
         {
           "x": 2397,
@@ -1539,7 +1826,9 @@
           "height": 47,
           "code": "4A",
           "cells": "4A",
-          "state": "not-checked"
+          "printBy": "Claude (by eye), sure",
+          "state": "not-checked",
+          "comment": "not a chip: pins of a connector"
         },
         {
           "x": 2397,
@@ -1548,7 +1837,9 @@
           "height": 253,
           "code": "2A",
           "cells": "2-3A",
-          "state": "not-checked"
+          "printBy": "Claude (by eye), sure",
+          "state": "not-checked",
+          "comment": "not a chip: a row of connector pins"
         },
         {
           "x": 1098,
@@ -1557,6 +1848,8 @@
           "height": 67,
           "code": "7E",
           "cells": "7E",
+          "print": "SN74F00N PORTUGAL 8723BT",
+          "printBy": "Claude (by eye), sure",
           "state": "not-checked"
         },
         {
@@ -1566,6 +1859,8 @@
           "height": 115,
           "code": "6E",
           "cells": "5-6E",
+          "print": "MC74F32N XXC08926",
+          "printBy": "Claude (by eye), sure",
           "state": "not-checked"
         },
         {
@@ -1575,7 +1870,10 @@
           "height": 85,
           "code": "6C",
           "cells": "6B-C",
-          "state": "not-checked"
+          "print": "SN74LS244N XXEP8924",
+          "printBy": "Claude (by eye), sure",
+          "state": "not-checked",
+          "comment": "Motorola logo"
         },
         {
           "x": 862,
@@ -1584,6 +1882,8 @@
           "height": 108,
           "code": "5F",
           "cells": "4-5F",
+          "print": "SN74LS02N MALAYSIA 401D",
+          "printBy": "Claude (by eye), sure",
           "state": "not-checked"
         },
         {
@@ -1593,6 +1893,8 @@
           "height": 95,
           "code": "4C",
           "cells": "4B-C",
+          "print": "SN74S240N PORTUGAL 8918AR",
+          "printBy": "Claude (by eye), sure",
           "state": "not-checked"
         },
         {
@@ -1602,7 +1904,10 @@
           "height": 85,
           "code": "4E",
           "cells": "4E",
-          "state": "not-checked"
+          "print": "SN74LS00N XXCN8930",
+          "printBy": "Claude (by eye), sure",
+          "state": "not-checked",
+          "comment": "Motorola logo"
         },
         {
           "x": 1116,
@@ -1611,6 +1916,8 @@
           "height": 99,
           "code": "3E",
           "cells": "3E",
+          "print": "SN74LS51N PORTUGAL 614CR",
+          "printBy": "Claude (by eye), sure",
           "state": "not-checked"
         },
         {
@@ -1620,6 +1927,8 @@
           "height": 116,
           "code": "3B",
           "cells": "3A-B",
+          "print": "SN74S240N PORTUGAL 8918AR",
+          "printBy": "Claude (by eye), sure",
           "state": "not-checked"
         },
         {
@@ -1629,6 +1938,8 @@
           "height": 106,
           "code": "3D",
           "cells": "2-3D",
+          "print": "SN74S00N PORTUGAL 8849DR",
+          "printBy": "Claude (by eye), sure",
           "state": "not-checked"
         },
         {
@@ -1638,6 +1949,8 @@
           "height": 88,
           "code": "2C",
           "cells": "2C",
+          "print": "MC74F02N XXAR8931",
+          "printBy": "Claude (by eye), sure",
           "state": "not-checked"
         },
         {
@@ -1647,6 +1960,8 @@
           "height": 89,
           "code": "1C",
           "cells": "1C",
+          "print": "SN7438N PORTUGAL 8822DS",
+          "printBy": "Claude (by eye), sure",
           "state": "not-checked"
         },
         {
@@ -1656,6 +1971,8 @@
           "height": 84,
           "code": "2D",
           "cells": "2D",
+          "print": "SN74S08N PORTUGAL 8822AR",
+          "printBy": "Claude (by eye), sure",
           "state": "not-checked"
         },
         {
@@ -1665,7 +1982,10 @@
           "height": 86,
           "code": "2B",
           "cells": "2B",
-          "state": "not-checked"
+          "print": "7407PC 8838 W SINGAPORE",
+          "printBy": "Claude (by eye), unsure",
+          "state": "not-checked",
+          "comment": "faint print; Fairchild logo"
         },
         {
           "x": 2118,
@@ -1674,6 +1994,8 @@
           "height": 77,
           "code": "2A",
           "cells": "2A",
+          "print": "SN74S32N PORTUGAL 8922AR",
+          "printBy": "Claude (by eye), sure",
           "state": "not-checked"
         },
         {
@@ -1683,6 +2005,8 @@
           "height": 82,
           "code": "1A",
           "cells": "1A",
+          "print": "SN74S04N PORTUGAL 8835CR",
+          "printBy": "Claude (by eye), sure",
           "state": "not-checked"
         },
         {
@@ -1692,6 +2016,8 @@
           "height": 85,
           "code": "1B",
           "cells": "1B",
+          "print": "SN74ALS74AN PORTUGAL 8809BR",
+          "printBy": "Claude (by eye), sure",
           "state": "not-checked"
         }
       ]
