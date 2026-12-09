@@ -14,6 +14,7 @@ using Avalonia.Interactivity;
 using Avalonia.VisualTree;
 using RetroSchematic.Desktop.Controls;
 using RetroSchematic.Model;
+using RetroSchematic.Recognition;
 using RetroSchematic.Render;
 
 namespace RetroSchematic.Desktop
@@ -1040,6 +1041,35 @@ namespace RetroSchematic.Desktop
             {
                 _fillingReview = false;
             }
+        }
+
+        // "Chips side by side": every page of the card through SideBySide (offline, no model); the new
+        // boxes go in as not checked, in one undo step, and the box list and Import card section follow
+        private void OnSideBySide(object? sender, RoutedEventArgs e)
+        {
+            if (_session == null)
+                return;
+            int sources = _session.Editor.Root.Sources?.Count ?? 0;
+            List<ReviewBox> all = new();
+            try
+            {
+                for (int s = 1; s <= sources; s++)
+                {
+                    byte[] picture = _session.Editor.SourcePicture(s, 300, out int? dpi);
+                    if (dpi == null)
+                        all.AddRange(SideBySide.Boxes(_session.Editor.Root, s, GreyImage.FromEncoded(picture), DateTimeOffset.Now));
+                }
+                _session.Editor.AddFoundReviewBoxes(all);
+            }
+            catch (SheetEditException ex)
+            {
+                ReadStatus.Text = ex.Message;
+                return;
+            }
+            ReadStatus.Text = all.Count.ToString(CultureInfo.InvariantCulture) + " chip box(es) added for chips drawn side by side, not checked.";
+            ShowEditState();
+            FillReviewList();
+            FillImportSteps();
         }
 
         private void ShowReviewPanel()

@@ -97,7 +97,34 @@ public static class BoxPremark
     /// The boxes.
     /// </returns>
     public static List<ReviewBox> Run(PageAnalyser analyser, byte[] picture, CodeRange range, IReadOnlyCollection<string> chipIds, int source, DateTimeOffset made, IReadOnlyList<string>? kinds = null)
-        => FromAnalysis(analyser.Analyse(GreyImage.FromEncoded(picture), range, chipIds), source, made, kinds);
+    {
+        GreyImage page = GreyImage.FromEncoded(picture);
+        List<ReviewBox> boxes = FromAnalysis(analyser.Analyse(page, range, chipIds), source, made, kinds);
+        // chips drawn side by side in one body: the analyser boxes the first, SideBySide the rest
+        int found = boxes.Count;
+        for (int i = 0; i < found; i++)
+        {
+            ReviewBox b = boxes[i];
+            if (b.Kind != ReviewBoxes.KindChip)
+                continue;
+            List<(int X, int Width)> cells = SideBySide.Right(page, (int)b.X, (int)b.Y, (int)b.Width, (int)b.Height);
+            for (int k = 0; k < cells.Count; k++)
+            {
+                boxes.Add(new ReviewBox
+                {
+                    Source = source,
+                    X = cells[k].X,
+                    Y = b.Y,
+                    Width = cells[k].Width,
+                    Height = b.Height,
+                    Kind = ReviewBoxes.KindChip,
+                    Finder = "side by side, " + made.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture),
+                    State = ReviewState.NotChecked,
+                });
+            }
+        }
+        return boxes;
+    }
 
     // a plain search (no LINQ)
     private static bool Contains(IReadOnlyList<string> kinds, string kind)

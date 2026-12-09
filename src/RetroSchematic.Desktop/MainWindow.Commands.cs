@@ -126,6 +126,7 @@ namespace RetroSchematic.Desktop
             Add("ui.page.original-next", "Next original page (Right arrow)", On(OriginalNext, OnOriginalNext));
             Add("ui.page.page-by-hand", "Pick by hand", On(PageByHand, OnPageByHand));
             Add("ui.page.analyse", "Analyse page", On(AnalyseButton, OnAnalysePage));
+            Add("ui.page.side-by-side", "Add a chip box for each chip drawn side by side with a chip box, on every page", On(SideBySideButton, OnSideBySide));
             Add("ui.page.wire-assist", "Wire assist", On(WireAssist, OnWireAssist));
             Add("ui.page.draw-box", "Draw box", On(DrawBox, OnDrawBox));
             Add("ui.page.review-toggle", "Check chip boxes", On(ReviewToggle, OnReviewToggle));

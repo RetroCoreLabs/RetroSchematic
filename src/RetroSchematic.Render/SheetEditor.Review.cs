@@ -203,6 +203,41 @@ namespace RetroSchematic.Render
         }
 
         /// <summary>
+        /// Adds boxes a later finder pass found on a page that already has boxes (chips drawn side by
+        /// side with a chip box), as not checked, in one undo step; no box already there is touched.
+        /// </summary>
+        /// <param name="boxes">
+        /// The new boxes, each with its source page.
+        /// </param>
+        /// <exception cref="SheetEditException">
+        /// A box breaks a rule; nothing is added then.
+        /// </exception>
+        public void AddFoundReviewBoxes(List<ReviewBox> boxes)
+        {
+            if (boxes.Count == 0)
+                return;
+            Netlist test = NetlistReader.Clone(Root);
+            test.ReviewBoxes ??= new List<ReviewBox>();
+            for (int i = 0; i < boxes.Count; i++)
+            {
+                boxes[i].State = ReviewState.NotChecked;
+                test.ReviewBoxes.Add(boxes[i]);
+            }
+            try
+            {
+                ReviewBoxes.Check(test);
+            }
+            catch (Exception ex) when (ex is ArgumentException or NetlistException)
+            {
+                throw new SheetEditException(ex.Message);
+            }
+            Snapshot();
+            Root.ReviewBoxes ??= new List<ReviewBox>();
+            Root.ReviewBoxes.AddRange(boxes);
+            Done();
+        }
+
+        /// <summary>
         /// Adds boxes made by the chip finder for one source page, as not checked. A page that
         /// already has review boxes of a kind being added (chip or gate) is refused, so a
         /// person's verdicts are never replaced; boxes of another kind on the page are kept as

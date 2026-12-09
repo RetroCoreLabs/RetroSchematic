@@ -513,6 +513,8 @@
                       <StackPanel Orientation="Horizontal" Spacing="6">
                         <Button x:Name="AnalyseButton" Content="Analyse page"
                                 ToolTip.Tip="Find the chips, gates, circled pins and dots on this page (offline). Every find is a guess until accepted"/>
+                        <Button x:Name="SideBySideButton" Content="Chips side by side"
+                                ToolTip.Tip="On every page, add a chip box (not checked) for each chip drawn side by side with a chip box already there, as ND draws a row of memory chips (offline)"/>
                         <CheckBox x:Name="WireAssist" Content="Wire assist" VerticalAlignment="Center"
                                   ToolTip.Tip="Click a wire end next to a part's box, pick the pin, and it goes on the signal named here"/>
                         <CheckBox x:Name="DrawBox" Content="Draw box" VerticalAlignment="Center"

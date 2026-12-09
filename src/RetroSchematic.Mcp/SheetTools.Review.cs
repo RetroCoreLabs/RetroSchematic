@@ -266,6 +266,35 @@ namespace RetroSchematic.Mcp
             });
 
         /// <summary>
+        /// Adds a chip box, not checked, for every chip drawn side by side with a chip box already on a page.
+        /// </summary>
+        /// <returns>
+        /// Per page how many were added, then the box summary.
+        /// </returns>
+        [McpServerTool(Name = "find_side_by_side"), Description("On every original page of the open card, find the chips drawn side by side with a chip box already there (ND draws a row of memory chips as one long body with a full-height line between each chip, and the chip finder boxes only the first) and add a chip box, not checked, for each one that has no box yet. Offline code, no model. No box already there is changed. One undo step; written on the next save_sheet.")]
+        public string FindSideBySide()
+            => Run(e =>
+            {
+                int sources = e.Root.Sources?.Count ?? 0;
+                StringBuilder sb = new();
+                List<ReviewBox> all = new();
+                for (int s = 1; s <= sources; s++)
+                {
+                    byte[] picture = e.SourcePicture(s, ReadDpi, out int? dpi);
+                    if (dpi != null)
+                    {
+                        sb.Append("Source ").Append(s).Append(": a PDF page; left out (review boxes hold picture pixels only).\n");
+                        continue;
+                    }
+                    List<ReviewBox> found = SideBySide.Boxes(e.Root, s, GreyImage.FromEncoded(picture), DateTimeOffset.Now);
+                    all.AddRange(found);
+                    sb.Append("Source ").Append(s).Append(": ").Append(found.Count).Append(" chip box(es) side by side.\n");
+                }
+                e.AddFoundReviewBoxes(all);
+                return sb.Append(ReviewBoxes.Summary(e.Root)).Append('.').ToString();
+            });
+
+        /// <summary>
         /// The review boxes of a card as text, one line per box.
         /// </summary>
         /// <param name="n">

@@ -161,7 +161,11 @@ How this was measured and what was learned so far: `RECOGNITION-LEARNINGS.md`.
   `import_steps`): the recipe's steps worked out from the card's own data, each Done / Open / Not
   built, with a button that runs the step's window command. Not built inside it yet: an offline
   reader for the code and type at each box (B6), an offline reader for the print on photo chips
-  (C7), splitting a box over chips drawn side by side, and the worklist for "not on the drawing".
+  (C7), and the worklist for "not on the drawing". Chips drawn side by side (a row of memory
+  chips in one body) are found offline since 2026-12-09: the pre-marking does it, and the "Chips
+  side by side" button next to Analyse page (MCP `find_side_by_side`) does it on a card already
+  marked; on card 3094 it found the 14 chips beside 17H and 24H. A chip drawn on its own that the
+  finder missed (16G on 3094) still needs the finder or a person.
 - Not built: page picking/turning/rendering in the app (steps 1-2),
   the review-round records, the "made by / checked in" fields, the finished states, the
   saved corrections and the retrain step.

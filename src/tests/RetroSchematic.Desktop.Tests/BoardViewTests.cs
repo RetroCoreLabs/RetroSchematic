@@ -72,6 +72,31 @@ namespace RetroSchematic.Desktop.Tests
         }
 
         /// <summary>
+        /// The Chips side by side button (ui.page.side-by-side) adds, on card 3094, the 14 memory chips
+        /// drawn beside 17H and 24H on page 4 as chip boxes not checked; a second run adds none.
+        /// </summary>
+        [AvaloniaTest]
+        public void ChipsSideBySide_AddsTheFourteenMemoryChipsOfCard3094_Once()
+        {
+            string card3094 = Path.Combine(TestContext.CurrentContext.TestDirectory, "sheets", "nd-100", "3094-n-100-ethernet-if-ii.rsc");
+            MainWindow w = new();
+            w.Show();
+            w.OpenSheet(card3094);
+            int before = w.Session!.Editor.Root.ReviewBoxes!.Count;
+            Assert.That(w.RunCommand("ui.page.side-by-side"), Is.Null);
+            List<ReviewBox> boxes = w.Session.Editor.Root.ReviewBoxes!;
+            Assert.That(boxes.Count - before, Is.EqualTo(14));
+            for (int i = before; i < boxes.Count; i++)
+            {
+                Assert.That(boxes[i].Source, Is.EqualTo(4));
+                Assert.That(boxes[i].State, Is.EqualTo(ReviewState.NotChecked));
+            }
+            Assert.That(w.RunCommand("ui.page.side-by-side"), Is.Null);
+            Assert.That(w.Session.Editor.Root.ReviewBoxes!.Count - before, Is.EqualTo(14), "nothing twice");
+            w.Close();
+        }
+
+        /// <summary>
         /// The Import card section lists the nine recipe steps of the open card with their state, and a
         /// step's button runs its named command; with no card open the section is hidden.
         /// </summary>
