@@ -99,7 +99,9 @@ training round takes only the checked chip and gate boxes. In this order:
    on page 1 (of 709 number-like pieces near chips; codes, letters, labels inside chips and
    unclear ones left out), all "not checked" with the question "read by one reader". Pins with
    no piece of their own have no box yet: Ronny adds them with Add pin number. Waiting for his
-   check.
+   check. Pages 2-5 read the same way the same day (Ronny: "go on with 3094"): 102, 143, 136 and
+   73 pin boxes; 769 in all on the card. Page 5 (the LANCE and its serial chip) has many
+   numbers inside the chips that are signal labels, not pins, so it got the fewest.
 3. Wire finding in the app (lines, joining dots, connector circles), then a tracer that proposes
    connections, scored against the connections in the saved sheets (pin A joined to pin B).
 4. Each model retrainable from the app, a new one measured on unseen pages before it replaces
