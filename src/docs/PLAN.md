@@ -2,26 +2,37 @@
 
 Outstanding work only. Finished items are deleted.
 
-**Next:** board photo checks a quarter-turned board (item 2 below). Chips with behaviour in the catalogue all have a test against their datasheet table; the 8820 has no table (its strobe level is read from the transistor drawing, see its unknown list), and AD558, AM9517, HP5082-7433, ICL7660, the three PALs, TL061, VP5 and Z80A CTC have no behaviour yet.
+**Next:** full reading of a new scan without an LLM, step 1 (below). Chips with behaviour in the catalogue all have a test against their datasheet table; the 8820 has no table (its strobe level is read from the transistor drawing, see its unknown list), and AD558, AM9517, HP5082-7433, ICL7660, the three PALs, TL061, VP5 and Z80A CTC have no behaviour yet.
+
+## Full reading of a new scan without an LLM (Ronny, 2026-12-09 - the goal of the recognition work)
+
+A new original ND schematic must be read by the app's own trained models - chips, pins, pin
+numbers, text, position codes and wires - with no LLM looking at the page. Every check a person
+makes feeds the training, and the models can be trained again later as the app grows. Measured
+2026-12-09: the detectors find chips and gates, read about half the position codes, read no pin
+numbers; the app finds no wires (the prototype joined 5.9 % of the pin pairs on page 64); a
+training round takes only the checked chip and gate boxes. In this order:
+
+1. The training export takes every checked kind, not only chips and gates: pin numbers, position
+   codes, labels at pins, connector circles, junction dots.
+2. A pin-number reader trained from the checked pin boxes (card 1002: 885 boxes), measured on a
+   page it never saw.
+3. Wire finding in the app (lines, joining dots, connector circles), then a tracer that proposes
+   connections, scored against the connections in the saved sheets (pin A joined to pin B).
+4. Each model retrainable from the app, a new one measured on unseen pages before it replaces
+   the old.
 
 ## Help the person catch misread and misdrawn pins (Ronny, 2026-12-07; in this order)
 
 1. **The label at a pin**: built and run once on card 1002 page 1 (2026-12-08, results in
    tools/recognition/README.md: 231 of 404 pin boxes get a label, the role pass rightly asks
-   nothing). Left: a written form for a subscript (RB1 with subscript 1 is read "RB11"), and the
-   letter O against the digit 0, before labels can be matched to signal names; box 210 on that page
+   nothing). Left: match a read label to a signal name with its subscript left off, the subscript checked
+   against the pin's known polarity instead (owner, 2026-12-09: pin names already say what is
+   inverted; no `_1` form); the letter O against the digit 0; box 210 on that page
    is a connector circle stored as a pin box.
 2. **Board photo checks the chip at a position**: the comparison of the print on the photo with the
-   drawing is built (PhotoCheck). The outline finder now finds the 1002 newer photo within 25 px of
-   the corners set by hand (it gave up before). Left: a board photographed turned a quarter (card
-   3207, handles and connectors sticking out) is not found; the finder would also have to know which
-   long side is the backplane edge. Such photos use corners set by hand. Measured 2026-12-08 on the
-   600-wide copy the window uses: on 3207 the top and bottom come within 4 px of the hand corners
-   and the right within 15 px, but the left is 38 px out (the yellow handles fill 33 % of those
-   columns), and the width to height is 0.794 against 0.763 turned (4 % off, and only the unturned
-   ratio is tried). The share that marks a row or column as board can not part the two cards: the
-   1002 finger strip fills 36 % of its rows and must stay, the 3207 handles fill 33 % and must go.
-   A new rule is needed (not a new share).
+   drawing is built (PhotoCheck). A board photographed turned a quarter (card 3207, handles
+   sticking out) keeps corners set by hand (owner, 2026-12-09: no new rule).
 
 ## Release downloads: open items
 
@@ -44,8 +55,8 @@ boxes drawn, moved and sized by hand, circles tied to their connector pin and di
 signal, the analysis kept in the sheet's files (FORMAT.md, "Kept page analyses"), and the MCP
 tools. Left:
 
-- The prototype's rule-based boxes (`classic.py`) and its wire tracing are not ported; the
-  analyser is the detector path only.
+- The prototype's rule-based finds (`classic.py`: wire lines, junction dots, circles) and its wire
+  tracing are not ported; wanted now, see "Full reading of a new scan" at the top.
 - A page needing a turn or a scale change is read the prototype's way, but no such page is in
   the repository, so those paths have no test against the prototype. A grown page uses bilinear
   filtering where the prototype used cubic.
@@ -125,7 +136,8 @@ command-line tool and an MCP tool can do the same.
 
 - Wires start at the pin ends, which are the same in both symbol styles except the ND AND
   gate's output (10 units further right), so switching style still moves those wires a little.
-- A picked signal lights its pins on this sheet only; across sheets is not done.
+- A picked bus signal: the Details panel lists the other cards in the library that use the same
+  bus pin, and a click opens that card with the signal lit (owner, 2026-12-09: list, not light).
 - Editing: a chip whose formulas are not plain
   gates (7474, counters) is placed without gate symbols and shown as a pin list.
 
