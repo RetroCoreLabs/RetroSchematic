@@ -172,7 +172,8 @@ namespace RetroSchematic.Tests
             // (T10 = IN ... T100 = IN), all read: 379 -> 389
             // 2026-12-09: 74LS148 (5), 74S260 (2) and 74LS165 (1) added from the TI 1976 data book for
             // the card 3094 drawing; the PALs and the TBP24S10 have no formulas: 389 -> 397 read
-            Assert.That(read, Is.EqualTo(397));
+            // 2026-12-09: 74F138 (8) and 74LS27 (3) added for card 3094: 397 -> 408 read
+            Assert.That(read, Is.EqualTo(408));
             // 2026-11-29: 74118 filled from the TI 1984 data book; its one functions entry is
             // "Q = latch state" in words, as the 74279's is (its behaviour is in "stored"):
             // 424 -> 425 refused
@@ -180,7 +181,9 @@ namespace RetroSchematic.Tests
             // (in words, as the plain file's is): 425 -> 426 refused
             // 2026-12-09: 74F245 (16) and 74LS126A (4) added for card 3094, written in the same
             // "(/OE' AND DIR') ? B1 : Z" form the 74LS245 and 74125 files use: 426 -> 446 refused
-            Assert.That(refused, Is.EqualTo(446));
+            // 2026-12-09: 74F174 added; its "Q0 = FF0" ... "Q5 = FF5" name the flip-flops in words,
+            // refused as the 74174's are: 446 -> 452 refused
+            Assert.That(refused, Is.EqualTo(452));
         }
     }
 }

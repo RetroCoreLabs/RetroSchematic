@@ -2,7 +2,7 @@
 
 # Chips
 
-Every chip in the chip catalogue (`catalog/chips`), 232 files. Each page holds the
+Every chip in the chip catalogue (`catalog/chips`), 235 files. Each page holds the
 pins, functions and timing read from the datasheet, with the page they came from, the
 symbol drawings, and the sheets that use the chip. The file format is in
 [the chip catalogue format](../../../catalog/chips/FORMAT.md).
@@ -115,7 +115,9 @@ symbol drawings, and the sheets that use the chip. The file format is in
 | [74F08](74F08.md) | Quadruple 2-input AND gate | DIP-14 |  |
 | [74F10](74F10.md) | Triple 3-input NAND gate | DIP-14 |  |
 | [74F112](74F112.md) | Dual J-K negative-edge-triggered flip-flop with preset and clear | DIP-16 |  |
+| [74F138](74F138.md) | 1-of-8 decoder/demultiplexer | DIP-16 |  |
 | [74F161](74F161.md) | Synchronous 4-bit counter | DIP-16 |  |
+| [74F174](74F174.md) | Hex D flip-flop with master reset | DIP-16 |  |
 | [74F191](74F191.md) | Synchronous up/down counter | DIP-16 |  |
 | [74F245](74F245.md) | Octal bidirectional transceiver with 3-state inputs/outputs | DIP-20 |  |
 | [74F260](74F260.md) | Dual 5-input positive-NOR gates | DIP-14 |  |
@@ -151,6 +153,7 @@ symbol drawings, and the sheets that use the chip. The file format is in
 | [74LS240](74LS240.md) | Octal buffer and line driver with 3-state outputs, inverting | DIP-20 |  |
 | [74LS244](74LS244.md) | Octal buffer and line driver with 3-state outputs, non-inverting | DIP-20 |  |
 | [74LS245](74LS245.md) | Octal bus transceiver with 3-state outputs | DIP-20 |  |
+| [74LS27](74LS27.md) | Triple 3-input NOR gate | DIP-14 |  |
 | [74LS273](74LS273.md) | Octal D-type flip-flop with clear | DIP-20 |  |
 | [74LS32](74LS32.md) | Quadruple 2-input OR gate | DIP-14 |  |
 | [74LS373](74LS373.md) | Octal D-type transparent latches with 3-state outputs | DIP-20 |  |

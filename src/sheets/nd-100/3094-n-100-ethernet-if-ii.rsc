@@ -2,8 +2,8 @@
   "format": "nd-netlist",
   "formatVersion": 1,
   "file": {
-    "revision": 14,
-    "modified": "2026-12-09T18:05:26Z"
+    "revision": 15,
+    "modified": "2026-12-09T18:36:26Z"
   },
   "sheet": {
     "id": "3094",
@@ -2756,6 +2756,9 @@
       "width": 79,
       "height": 283,
       "kind": "chip",
+      "code": "9F",
+      "type": "PAL16R4B",
+      "readBy": "two readers, 2026-12-09",
       "score": 0.511,
       "finder": "det-L3, 2026-12-09",
       "state": "not-checked"
@@ -2767,7 +2770,9 @@
       "width": 82,
       "height": 242,
       "kind": "chip",
-      "code": "6E",
+      "code": "10G",
+      "type": "74F138",
+      "readBy": "two readers, 2026-12-09",
       "score": 0.441,
       "finder": "det-L3, 2026-12-09",
       "state": "not-checked"
@@ -2779,7 +2784,9 @@
       "width": 57,
       "height": 275,
       "kind": "chip",
-      "code": "15F",
+      "code": "15B",
+      "type": "74S175",
+      "readBy": "two readers, 2026-12-09",
       "score": 0.306,
       "finder": "det-L3, 2026-12-09",
       "state": "not-checked"
@@ -2792,6 +2799,8 @@
       "height": 222,
       "kind": "chip",
       "code": "9A",
+      "type": "74F174",
+      "readBy": "two readers, 2026-12-09",
       "score": 0.604,
       "finder": "det-L3, 2026-12-09",
       "state": "not-checked"
@@ -2804,7 +2813,9 @@
       "height": 138,
       "kind": "gate",
       "gate": "and-or-invert",
-      "code": "2A",
+      "code": "3E",
+      "type": "74LS51",
+      "readBy": "two readers, 2026-12-09",
       "score": 0.585,
       "finder": "det-L3, 2026-12-09",
       "state": "not-checked"
@@ -2818,6 +2829,8 @@
       "kind": "gate",
       "gate": "and",
       "code": "17B",
+      "type": "74S08",
+      "readBy": "two readers, 2026-12-09",
       "score": 0.304,
       "finder": "det-L3, 2026-12-09",
       "state": "not-checked"
@@ -2831,6 +2844,8 @@
       "kind": "gate",
       "gate": "and-or-invert",
       "code": "3E",
+      "type": "74LS51",
+      "readBy": "two readers, 2026-12-09",
       "score": 0.645,
       "finder": "det-L3, 2026-12-09",
       "state": "not-checked"
@@ -2843,6 +2858,9 @@
       "height": 80,
       "kind": "gate",
       "gate": "and",
+      "code": "2D",
+      "type": "74S08",
+      "readBy": "two readers, 2026-12-09",
       "score": 0.395,
       "finder": "det-L3, 2026-12-09",
       "state": "not-checked"
@@ -2855,6 +2873,9 @@
       "height": 58,
       "kind": "gate",
       "gate": "and",
+      "code": "11C",
+      "type": "74F08",
+      "readBy": "two readers, 2026-12-09",
       "score": 0.311,
       "finder": "det-L3, 2026-12-09",
       "state": "not-checked"
@@ -2867,7 +2888,9 @@
       "height": 66,
       "kind": "gate",
       "gate": "or",
-      "code": "14E",
+      "code": "10E",
+      "type": "74S32",
+      "readBy": "two readers, 2026-12-09",
       "score": 0.478,
       "finder": "det-L3, 2026-12-09",
       "state": "not-checked"
@@ -2881,6 +2904,8 @@
       "kind": "gate",
       "gate": "or",
       "code": "2A",
+      "type": "74S32",
+      "readBy": "two readers, 2026-12-09",
       "score": 0.507,
       "finder": "det-L3, 2026-12-09",
       "state": "not-checked"
@@ -2893,7 +2918,9 @@
       "height": 68,
       "kind": "gate",
       "gate": "or",
-      "code": "5A",
+      "code": "16A",
+      "type": "74LS32",
+      "readBy": "two readers, 2026-12-09",
       "score": 0.486,
       "finder": "det-L3, 2026-12-09",
       "state": "not-checked"
@@ -2906,10 +2933,12 @@
       "height": 75,
       "kind": "gate",
       "gate": "nand",
-      "code": "1A",
+      "code": "10A",
+      "readBy": "two readers, 2026-12-09",
       "score": 0.516,
       "finder": "det-L3, 2026-12-09",
-      "state": "not-checked"
+      "state": "not-checked",
+      "ask": "2-input gate drawn as a box opening into a triangle, family S, pull-up RN6 1.2k on its output: the same shape as the 7438s at 1C, but no 74S38 is known to me - check the type"
     },
     {
       "source": 3,
@@ -2920,6 +2949,8 @@
       "kind": "gate",
       "gate": "or",
       "code": "6E",
+      "type": "74F32",
+      "readBy": "two readers, 2026-12-09",
       "score": 0.479,
       "finder": "det-L3, 2026-12-09",
       "state": "not-checked"
@@ -2933,6 +2964,8 @@
       "kind": "gate",
       "gate": "or",
       "code": "2A",
+      "type": "74S32",
+      "readBy": "two readers, 2026-12-09",
       "score": 0.504,
       "finder": "det-L3, 2026-12-09",
       "state": "not-checked"
@@ -2946,6 +2979,8 @@
       "kind": "gate",
       "gate": "or",
       "code": "27F",
+      "type": "74F32",
+      "readBy": "two readers, 2026-12-09",
       "score": 0.534,
       "finder": "det-L3, 2026-12-09",
       "state": "not-checked"
@@ -2959,6 +2994,8 @@
       "kind": "gate",
       "gate": "or",
       "code": "6E",
+      "type": "74F32",
+      "readBy": "two readers, 2026-12-09",
       "score": 0.491,
       "finder": "det-L3, 2026-12-09",
       "state": "not-checked"
@@ -2972,6 +3009,8 @@
       "kind": "gate",
       "gate": "nand",
       "code": "1C",
+      "type": "7438",
+      "readBy": "two readers, 2026-12-09",
       "score": 0.61,
       "finder": "det-L3, 2026-12-09",
       "state": "not-checked"
@@ -2985,6 +3024,8 @@
       "kind": "gate",
       "gate": "or",
       "code": "6E",
+      "type": "74F32",
+      "readBy": "two readers, 2026-12-09",
       "score": 0.556,
       "finder": "det-L3, 2026-12-09",
       "state": "not-checked"
@@ -2997,6 +3038,9 @@
       "height": 59,
       "kind": "gate",
       "gate": "or",
+      "code": "6G",
+      "type": "74F08",
+      "readBy": "two readers, 2026-12-09",
       "score": 0.493,
       "finder": "det-L3, 2026-12-09",
       "state": "not-checked"
@@ -3009,7 +3053,9 @@
       "height": 78,
       "kind": "gate",
       "gate": "not",
-      "code": "7F",
+      "code": "12A",
+      "type": "74LS04",
+      "readBy": "two readers, 2026-12-09",
       "score": 0.371,
       "finder": "det-L3, 2026-12-09",
       "state": "not-checked"
@@ -3023,6 +3069,8 @@
       "kind": "gate",
       "gate": "or",
       "code": "2A",
+      "type": "74S32",
+      "readBy": "two readers, 2026-12-09",
       "score": 0.587,
       "finder": "det-L3, 2026-12-09",
       "state": "not-checked"
@@ -3036,6 +3084,8 @@
       "kind": "gate",
       "gate": "and",
       "code": "2D",
+      "type": "74S08",
+      "readBy": "two readers, 2026-12-09",
       "score": 0.303,
       "finder": "det-L3, 2026-12-09",
       "state": "not-checked"
@@ -3049,6 +3099,8 @@
       "kind": "gate",
       "gate": "or",
       "code": "2A",
+      "type": "74S32",
+      "readBy": "two readers, 2026-12-09",
       "score": 0.391,
       "finder": "det-L3, 2026-12-09",
       "state": "not-checked"
@@ -3062,6 +3114,8 @@
       "kind": "gate",
       "gate": "nand",
       "code": "1C",
+      "type": "7438",
+      "readBy": "two readers, 2026-12-09",
       "score": 0.654,
       "finder": "det-L3, 2026-12-09",
       "state": "not-checked"
@@ -3074,6 +3128,9 @@
       "height": 96,
       "kind": "gate",
       "gate": "nand",
+      "code": "2B",
+      "type": "7407",
+      "readBy": "two readers, 2026-12-09",
       "score": 0.33,
       "finder": "det-L3, 2026-12-09",
       "state": "not-checked"
@@ -3087,6 +3144,8 @@
       "kind": "gate",
       "gate": "nand",
       "code": "1C",
+      "type": "7438",
+      "readBy": "two readers, 2026-12-09",
       "score": 0.629,
       "finder": "det-L3, 2026-12-09",
       "state": "not-checked"
@@ -3099,7 +3158,9 @@
       "height": 69,
       "kind": "gate",
       "gate": "nand",
-      "code": "14E",
+      "code": "3D",
+      "type": "74S00",
+      "readBy": "two readers, 2026-12-09",
       "score": 0.537,
       "finder": "det-L3, 2026-12-09",
       "state": "not-checked"
@@ -3112,10 +3173,12 @@
       "height": 66,
       "kind": "gate",
       "gate": "nand",
-      "code": "12A",
+      "code": "10A",
+      "readBy": "two readers, 2026-12-09",
       "score": 0.472,
       "finder": "det-L3, 2026-12-09",
-      "state": "not-checked"
+      "state": "not-checked",
+      "ask": "2-input gate drawn as a box opening into a triangle, family S, pull-up RN6 1.2k on its output: the same shape as the 7438s at 1C, but no 74S38 is known to me - check the type"
     },
     {
       "source": 3,
@@ -3126,6 +3189,8 @@
       "kind": "gate",
       "gate": "nor",
       "code": "13B",
+      "type": "74LS27",
+      "readBy": "two readers, 2026-12-09",
       "score": 0.455,
       "finder": "det-L3, 2026-12-09",
       "state": "not-checked"
@@ -3138,6 +3203,9 @@
       "height": 51,
       "kind": "gate",
       "gate": "or",
+      "code": "2B",
+      "type": "7407",
+      "readBy": "two readers, 2026-12-09",
       "score": 0.44,
       "finder": "det-L3, 2026-12-09",
       "state": "not-checked"
@@ -3150,6 +3218,9 @@
       "height": 71,
       "kind": "gate",
       "gate": "nor",
+      "code": "2C",
+      "type": "74F02",
+      "readBy": "two readers, 2026-12-09",
       "score": 0.635,
       "finder": "det-L3, 2026-12-09",
       "state": "not-checked"
@@ -3163,6 +3234,8 @@
       "kind": "gate",
       "gate": "nor",
       "code": "13B",
+      "type": "74LS27",
+      "readBy": "two readers, 2026-12-09",
       "score": 0.568,
       "finder": "det-L3, 2026-12-09",
       "state": "not-checked"
@@ -3176,6 +3249,8 @@
       "kind": "gate",
       "gate": "nand",
       "code": "19B",
+      "type": "74LS00",
+      "readBy": "two readers, 2026-12-09",
       "score": 0.907,
       "finder": "det-L3, 2026-12-09",
       "state": "not-checked"
@@ -3189,6 +3264,8 @@
       "kind": "gate",
       "gate": "not",
       "code": "8C",
+      "type": "74S04",
+      "readBy": "two readers, 2026-12-09",
       "score": 0.602,
       "finder": "det-L3, 2026-12-09",
       "state": "not-checked"
@@ -3201,7 +3278,9 @@
       "height": 66,
       "kind": "gate",
       "gate": "nor",
-      "code": "13E",
+      "code": "15G",
+      "type": "74LS02",
+      "readBy": "two readers, 2026-12-09",
       "score": 0.762,
       "finder": "det-L3, 2026-12-09",
       "state": "not-checked"
@@ -3214,7 +3293,9 @@
       "height": 64,
       "kind": "gate",
       "gate": "nor",
-      "code": "13E",
+      "code": "15G",
+      "type": "74LS02",
+      "readBy": "two readers, 2026-12-09",
       "score": 0.733,
       "finder": "det-L3, 2026-12-09",
       "state": "not-checked"
@@ -3227,7 +3308,9 @@
       "height": 63,
       "kind": "gate",
       "gate": "not",
-      "code": "2F",
+      "code": "25F",
+      "type": "74F04",
+      "readBy": "two readers, 2026-12-09",
       "score": 0.66,
       "finder": "det-L3, 2026-12-09",
       "state": "not-checked"
@@ -3240,7 +3323,9 @@
       "height": 58,
       "kind": "gate",
       "gate": "not",
-      "code": "12B",
+      "code": "18B",
+      "type": "74S04",
+      "readBy": "two readers, 2026-12-09",
       "score": 0.623,
       "finder": "det-L3, 2026-12-09",
       "state": "not-checked"
@@ -3253,6 +3338,9 @@
       "height": 58,
       "kind": "gate",
       "gate": "nor",
+      "code": "16B",
+      "type": "74S02",
+      "readBy": "two readers, 2026-12-09",
       "score": 0.484,
       "finder": "det-L3, 2026-12-09",
       "state": "not-checked"
@@ -3266,6 +3354,8 @@
       "kind": "gate",
       "gate": "not",
       "code": "1A",
+      "type": "74S04",
+      "readBy": "two readers, 2026-12-09",
       "score": 0.546,
       "finder": "det-L3, 2026-12-09",
       "state": "not-checked"
@@ -3279,6 +3369,8 @@
       "kind": "gate",
       "gate": "nand",
       "code": "4E",
+      "type": "74LS00",
+      "readBy": "two readers, 2026-12-09",
       "score": 0.9,
       "finder": "det-L3, 2026-12-09",
       "state": "not-checked"
@@ -3291,6 +3383,9 @@
       "height": 57,
       "kind": "gate",
       "gate": "nor",
+      "code": "15G",
+      "type": "74LS02",
+      "readBy": "two readers, 2026-12-09",
       "score": 0.532,
       "finder": "det-L3, 2026-12-09",
       "state": "not-checked"
@@ -3303,7 +3398,9 @@
       "height": 60,
       "kind": "gate",
       "gate": "nand",
-      "code": "3B",
+      "code": "3D",
+      "type": "74S00",
+      "readBy": "two readers, 2026-12-09",
       "score": 0.609,
       "finder": "det-L3, 2026-12-09",
       "state": "not-checked"
@@ -3316,6 +3413,9 @@
       "height": 57,
       "kind": "gate",
       "gate": "and",
+      "code": "17B",
+      "type": "74S08",
+      "readBy": "two readers, 2026-12-09",
       "score": 0.469,
       "finder": "det-L3, 2026-12-09",
       "state": "not-checked"
@@ -3328,7 +3428,9 @@
       "height": 63,
       "kind": "gate",
       "gate": "nand",
-      "code": "1D",
+      "code": "31H",
+      "type": "74LS00",
+      "readBy": "two readers, 2026-12-09",
       "score": 0.691,
       "finder": "det-L3, 2026-12-09",
       "state": "not-checked"
@@ -3341,9 +3443,12 @@
       "height": 54,
       "kind": "gate",
       "gate": "nand",
+      "type": "74LS00",
+      "readBy": "two readers, 2026-12-09",
       "score": 0.402,
       "finder": "det-L3, 2026-12-09",
-      "state": "not-checked"
+      "state": "not-checked",
+      "ask": "code written inside the gate reads 6E or 4E: 6E is a 74F32 elsewhere, 4E is a 74LS00, and this gate is a plain NAND marked LS"
     },
     {
       "source": 3,
@@ -3354,6 +3459,8 @@
       "kind": "gate",
       "gate": "nand",
       "code": "19B",
+      "type": "74LS00",
+      "readBy": "two readers, 2026-12-09",
       "score": 0.765,
       "finder": "det-L3, 2026-12-09",
       "state": "not-checked"
@@ -3366,7 +3473,9 @@
       "height": 62,
       "kind": "gate",
       "gate": "nand",
-      "code": "35B",
+      "code": "4E",
+      "type": "74LS00",
+      "readBy": "two readers, 2026-12-09",
       "score": 0.649,
       "finder": "det-L3, 2026-12-09",
       "state": "not-checked"
@@ -3380,6 +3489,8 @@
       "kind": "gate",
       "gate": "not",
       "code": "1A",
+      "type": "74S04",
+      "readBy": "two readers, 2026-12-09",
       "score": 0.513,
       "finder": "det-L3, 2026-12-09",
       "state": "not-checked"
@@ -3392,7 +3503,9 @@
       "height": 58,
       "kind": "gate",
       "gate": "and",
-      "code": "1C",
+      "code": "11C",
+      "type": "74F08",
+      "readBy": "two readers, 2026-12-09",
       "score": 0.502,
       "finder": "det-L3, 2026-12-09",
       "state": "not-checked"
@@ -3405,6 +3518,9 @@
       "height": 50,
       "kind": "gate",
       "gate": "not",
+      "code": "8C",
+      "type": "74S04",
+      "readBy": "two readers, 2026-12-09",
       "score": 0.634,
       "finder": "det-L3, 2026-12-09",
       "state": "not-checked"
@@ -3417,7 +3533,9 @@
       "height": 57,
       "kind": "gate",
       "gate": "and",
-      "code": "22D",
+      "code": "2D",
+      "type": "74S08",
+      "readBy": "two readers, 2026-12-09",
       "score": 0.416,
       "finder": "det-L3, 2026-12-09",
       "state": "not-checked"
@@ -3430,7 +3548,9 @@
       "height": 47,
       "kind": "gate",
       "gate": "not",
-      "code": "27F",
+      "code": "1A",
+      "type": "74S04",
+      "readBy": "two readers, 2026-12-09",
       "score": 0.665,
       "finder": "det-L3, 2026-12-09",
       "state": "not-checked"
@@ -3443,6 +3563,9 @@
       "height": 46,
       "kind": "gate",
       "gate": "not",
+      "code": "1A",
+      "type": "74S04",
+      "readBy": "two readers, 2026-12-09",
       "score": 0.635,
       "finder": "det-L3, 2026-12-09",
       "state": "not-checked"
@@ -3456,6 +3579,8 @@
       "kind": "gate",
       "gate": "not",
       "code": "17B",
+      "type": "74S08",
+      "readBy": "two readers, 2026-12-09",
       "score": 0.317,
       "finder": "det-L3, 2026-12-09",
       "state": "not-checked"
@@ -3468,6 +3593,9 @@
       "height": 52,
       "kind": "gate",
       "gate": "nand",
+      "code": "3D",
+      "type": "74S00",
+      "readBy": "two readers, 2026-12-09",
       "score": 0.627,
       "finder": "det-L3, 2026-12-09",
       "state": "not-checked"
@@ -3481,6 +3609,8 @@
       "kind": "gate",
       "gate": "not",
       "code": "2D",
+      "type": "74S08",
+      "readBy": "two readers, 2026-12-09",
       "score": 0.485,
       "finder": "det-L3, 2026-12-09",
       "state": "not-checked"
