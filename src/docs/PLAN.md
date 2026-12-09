@@ -44,7 +44,11 @@ training round takes only the checked chip and gate boxes. In this order:
    (207 boxes: 17 with no piece, 32 with a wrong piece count, 158 readable): the new network reads
    79 right, the old letter network 120. Too few examples to start from nothing. Next: start from
    the letter network's own weights (rebuilt from its .onnx file, as reviewround.py does for the
-   detector) and train it further on the digits.
+   detector) and train it further on the digits. Done 2026-12-09 (`START=letters`): the rebuilt weights give
+   the .onnx scores to 6e-6; trained further on the same 185 digits it reads 144 of the 158
+   readable right-half pin numbers (the old network 120), 144 of all 207 right-half boxes (70 %).
+   Same page, so too kind. Left: the 49 right-half boxes with no piece or a wrong piece count
+   (the piece finder), harvesting again with this reader, and an unseen card.
 3. Wire finding in the app (lines, joining dots, connector circles), then a tracer that proposes
    connections, scored against the connections in the saved sheets (pin A joined to pin B).
 4. Each model retrainable from the app, a new one measured on unseen pages before it replaces

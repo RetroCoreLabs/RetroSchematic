@@ -48,6 +48,33 @@ class Net(nn.Module):
         return self.f(x)
 
 
+class LetterNet(nn.Module):
+    """The letter network's own layout (models/letters-A.onnx: three 3x3 convolutions with 2x2
+    pooling, 128 wide, 39 classes); from_onnx loads its weights, keeping the digit rows of the
+    last layer, so training starts from what it already knows."""
+    def __init__(self):
+        super().__init__()
+        self.c1 = nn.Conv2d(1, 16, 3, padding=1); self.c2 = nn.Conv2d(16, 32, 3, padding=1)
+        self.c3 = nn.Conv2d(32, 64, 3, padding=1); self.fc = nn.Linear(1024, 128); self.out = nn.Linear(128, 10)
+        self.drop = nn.Dropout(0.3)
+
+    def forward(self, x):
+        p = nn.functional.max_pool2d
+        x = p(torch.relu(self.c1(x)), 2); x = p(torch.relu(self.c2(x)), 2); x = p(torch.relu(self.c3(x)), 2)
+        return self.out(self.drop(torch.relu(self.fc(torch.flatten(x, 1)))))
+
+    def from_onnx(self, path):
+        import onnx
+        from onnx import numpy_helper as nh
+        w = {i.name: torch.from_numpy(nh.to_array(i).copy()) for i in onnx.load(path).graph.initializer}
+        with torch.no_grad():
+            for conv, (a, b) in ((self.c1, ("onnx::Conv_43", "onnx::Conv_44")), (self.c2, ("onnx::Conv_46", "onnx::Conv_47")),
+                                 (self.c3, ("onnx::Conv_49", "onnx::Conv_50"))):
+                conv.weight.copy_(w[a]); conv.bias.copy_(w[b])
+            self.fc.weight.copy_(w["fc.weight"]); self.fc.bias.copy_(w["fc.bias"])
+            self.out.weight.copy_(w["out.weight"][:10]); self.out.bias.copy_(w["out.bias"][:10])
+
+
 def shift(X):
     """Small moves and thickness changes, so the network does not learn one pen stroke."""
     out = np.empty_like(X)
@@ -82,7 +109,19 @@ def main():
             skipped += 1; continue
         Xs.append(crops(g, p)); ys += [int(c) for c in b["text"]]
     X = np.concatenate(Xs); y = np.array(ys)
-    net = Net(); opt = torch.optim.Adam(net.parameters(), 1e-3); lossf = nn.CrossEntropyLoss()
+    import os
+    if os.environ.get("START") == "letters":
+        # start from the letter network; prove the rebuilt weights give the .onnx digit scores
+        net = LetterNet(); net.from_onnx(old); net.eval()
+        so = ort.InferenceSession(old, providers=["CPUExecutionProvider"])
+        diff = float(np.abs(net(torch.from_numpy(X[:32])).detach().numpy() - so.run(None, {so.get_inputs()[0].name: X[:32]})[0][:, :10]).max())
+        if diff > 1e-3:
+            raise RuntimeError(f"the rebuilt letter network differs from the .onnx file by {diff}")
+        print("rebuilt letter network, largest difference", diff)
+        net.train(); lr = 2e-4
+    else:
+        net = Net(); lr = 1e-3
+    opt = torch.optim.Adam(net.parameters(), lr); lossf = nn.CrossEntropyLoss()
     for step in range(1500):
         idx = np.random.randint(0, len(X), 64)
         xb = torch.from_numpy(shift(X[idx])); yb = torch.from_numpy(y[idx])
