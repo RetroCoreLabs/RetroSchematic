@@ -124,6 +124,48 @@ namespace RetroSchematic.Tests
         }
 
         [AvaloniaTest]
+        public void TheCard3094Photo_ScaledToTheTunedScale_FindsTheChips_AndThe68000AsOne()
+        {
+            // card 3094 (ND-100, 367 x 280 mm), photo G, corners set by hand: the finger edge runs
+            // from 2460,105 to 2460,3230, so 3125 px over 367 mm. Scaled to a fixed 1000 pixels the
+            // board came out at 2.5 px/mm and only 58 chips were found; the MC68000 (64 pins, 81 mm)
+            // was cut into three (Ronny, 2026-12-09)
+            string file = Path.Combine(TestContext.CurrentContext.TestDirectory, "sheets", "nd-100", "3094-n-100-ethernet-if-ii-files", "photos", "324534-component-side-G.jpg");
+            double ppm = 3125.0 / 367;
+            double k = ppm / ChipFinder.TunedPxPerMm;
+            using Bitmap full = new(file);
+            int w = (int)Math.Round(full.PixelSize.Width / k), h = (int)Math.Round(full.PixelSize.Height / k);
+            using Bitmap small = full.CreateScaledBitmap(new PixelSize(w, h), BitmapInterpolationMode.MediumQuality);
+            int stride = w * 4;
+            byte[] pixels = new byte[stride * h];
+            GCHandle pin = GCHandle.Alloc(pixels, GCHandleType.Pinned);
+            try
+            {
+                small.CopyPixels(new PixelRect(0, 0, w, h), pin.AddrOfPinnedObject(), pixels.Length, stride);
+            }
+            finally
+            {
+                pin.Free();
+            }
+            List<(int X, int Y, int Width, int Height)> found = ChipFinder.Find(pixels, w, h, stride, ChipFinder.TunedPxPerMm);
+            TestContext.Out.WriteLine(found.Count + " boxes");
+            // the 68000's body lies about x 1106-1818, y 1390-1590 on the full photo: one box holds
+            // its middle and is at least 75 mm long
+            int hits = 0;
+            for (int i = 0; i < found.Count; i++)
+            {
+                double cx = (found[i].X + (found[i].Width / 2.0)) * k, cy = (found[i].Y + (found[i].Height / 2.0)) * k;
+                if (cx > 1106 && cx < 1818 && cy > 1390 && cy < 1590)
+                {
+                    hits++;
+                    Assert.That(Math.Max(found[i].Width, found[i].Height) / ChipFinder.TunedPxPerMm, Is.GreaterThan(75), "the 68000 box is as long as the chip");
+                }
+            }
+            Assert.That(hits, Is.EqualTo(1), "the 68000 is one box");
+            Assert.That(found.Count, Is.GreaterThan(130), "most of the board's chips are found");
+        }
+
+        [AvaloniaTest]
         public void TheCard1002Photo_GivesMostChips_WithTheBoxesOnTheBodies()
         {
             List<(int X, int Y, int Width, int Height)> found = FindOn(Photo, out _, out _);

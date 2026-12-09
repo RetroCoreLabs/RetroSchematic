@@ -887,7 +887,9 @@ namespace RetroSchematic.Desktop
             if (_foundChips.TryGetValue(key, out List<(int X, int Y, int Width, int Height)>? known))
                 return known;
             PixelSize full = bitmap.PixelSize;
-            double k = (double)Math.Max(full.Width, full.Height) / ChipFinder.WorkSize;
+            // scaled so the board comes out at the scale the finder's pixel sizes were measured at;
+            // without the board's scale, to WorkSize on the long side
+            double k = pxPerMm > 0 ? pxPerMm / ChipFinder.TunedPxPerMm : (double)Math.Max(full.Width, full.Height) / ChipFinder.WorkSize;
             int w = Math.Max(1, (int)Math.Round(full.Width / k)), h = Math.Max(1, (int)Math.Round(full.Height / k));
             List<(int X, int Y, int Width, int Height)> result = new();
             using (Bitmap small = bitmap.CreateScaledBitmap(new PixelSize(w, h), BitmapInterpolationMode.MediumQuality))

@@ -37,6 +37,17 @@ namespace RetroSchematic.Model
         /// </summary>
         public const int WorkSize = 1000;
 
+        /// <summary>
+        /// The board scale in pixels per mm that the pixel sizes below were measured at: card 1002's
+        /// newer photo at <see cref="WorkSize"/> (2016 px over its 156 mm board, scaled by 1000/2128).
+        /// </summary>
+        /// <remarks>
+        /// A caller that knows the board's scale scales the photo to this, not to a fixed width: an
+        /// ND-100 board (367 mm) at 1000 pixels comes out at 2 px/mm, a narrow chip is then 15 px
+        /// across, under the 20 px smallest chip, and most chips were lost (card 3094, 2026-12-09).
+        /// </remarks>
+        public const double TunedPxPerMm = 6.07;
+
         private const int MinShort = 20, MinLong = 45, MaxRatioTimes10 = 60, MinFillPercent = 60, MaxBodyLum = 95;
 
         // a cut along a piece: where the fill across steps by this much (a chip of another width
@@ -53,6 +64,14 @@ namespace RetroSchematic.Model
         // 74157 at 8A on card 1002: fill 0.48 at the joint against 0.66 beside it) are only told
         // apart by their length
         private const double NarrowMaxMm = 36.5, WideMaxMm = 53, NarrowAcrossMm = 11, ShortestMm = 9.5;
+        // a 64-pin chip (the MC68000 on card 3094) is 22.9 mm (0.9 inch) across and 81.3 mm long:
+        // a piece wider than WideAcrossMm may be that long before it is cut (2026-12-09; before
+        // this the 68000 was cut into three chips). The box holds the legs and the solder too: the
+        // 68000's box on the 3094 photo G is 84 mm long, so the limit is 90
+        private const double WideAcrossMm = 18, BigMaxMm = 90;
+        // the narrowest chip body (an 8-pin DIP) is 6.3 mm across: a piece thinner than this is a
+        // resistor, a hole row or a strip of print (card 3094 photo G: 3.4, 4.3 and 4.7 mm pieces)
+        private const double ThinnestMm = 5.5;
 
         /// <summary>
         /// Finds the chip bodies in a picture of a board, already scaled so its larger side is about
@@ -169,7 +188,7 @@ namespace RetroSchematic.Model
                         break;
                     }
                 }
-                if (middle < MaxBodyLum)
+                if (middle < MaxBodyLum && (pxPerMm <= 0 || Math.Min(bw, bh) >= ThinnestMm * pxPerMm))
                     chips.Add(found[i]);
             }
             return chips;
@@ -252,7 +271,7 @@ namespace RetroSchematic.Model
             else if (chipShaped)
             {
                 double longMm = ppm > 0 ? hi / ppm : 0, acrossMm = ppm > 0 ? lo / ppm : 0;
-                if (ppm > 0 && longMm > (acrossMm < NarrowAcrossMm ? NarrowMaxMm : WideMaxMm))
+                if (ppm > 0 && longMm > (acrossMm < NarrowAcrossMm ? NarrowMaxMm : acrossMm < WideAcrossMm ? WideMaxMm : BigMaxMm))
                 {
                     // two chips: cut where the fill is lowest, at least the shortest chip from each end
                     double[] along = tall ? rows : cols;
