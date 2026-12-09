@@ -59,7 +59,11 @@ training round takes only the checked chip and gate boxes. In this order:
    to 133 of 158 (144 without the class; 3 per digit: 123, 0.5: 135). The page-62 harvest sample is
    about as wrong as before: most errors are pieces holding two digits or a digit joined to a line,
    which no class can fix. So the piece finder is the next step, not the network: cut a digit off
-   the line it touches and split two-digit pieces by width.
+   the line it touches and split two-digit pieces by width. Split tried 2026-12-09 (SPLITW: a piece at
+   least that many times as wide as high is cut at its thinnest column in the middle half; no
+   not-a-digit class): right-half pin numbers 0 = 143, 0.8 = 149, 1.0 = 152, 1.2 = 148 of 207
+   (old network with the same pieces 120-125). 1.0 is best but small: wrong piece counts only fall
+   32 -> 28. Digits joined to short lines are left; that is next.
 3. Wire finding in the app (lines, joining dots, connector circles), then a tracer that proposes
    connections, scored against the connections in the saved sheets (pin A joined to pin B).
 4. Each model retrainable from the app, a new one measured on unseen pages before it replaces
