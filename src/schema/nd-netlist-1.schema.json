@@ -1761,6 +1761,10 @@
           "finder": {
             "type": "string"
           },
+          "readBy": {
+            "type": "string",
+            "description": "on a chip or gate box only: who read its code and type and when"
+          },
           "text": {
             "type": "string",
             "description": "For a pin or code box: the text in it."

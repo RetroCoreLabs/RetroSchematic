@@ -138,7 +138,8 @@ namespace RetroSchematic.Tests
                     Assert.That(ps[i].TryGetProperty("inverted", out _), Is.False, where + ": not both inverted and barOver");
                 }
             }
-            Assert.That(seen, Is.EqualTo(2), "74165 SHIFT/LOAD and TMS4030 R/W");
+            // 2026-12-09: 74LS165 added, the same SHIFT/LOAD pin of the same TI data sheet page as the 74165
+            Assert.That(seen, Is.EqualTo(3), "74165 and 74LS165 SHIFT/LOAD, TMS4030 R/W");
         }
 
         /// <summary>
