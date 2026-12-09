@@ -152,6 +152,31 @@ namespace RetroSchematic.Mcp
             => AskControl(window, WindowTopics.PhotoChipsFind, photo.ToString(CultureInfo.InvariantCulture));
 
         /// <summary>
+        /// The new-card recipe for the open card, step by step: done, open or not built in the app yet.
+        /// </summary>
+        /// <returns>
+        /// One line per step: its number, state, title, the card's counts and the window command that does it.
+        /// </returns>
+        [McpServerTool(Name = "import_steps"), Description("The new-card recipe (docs/IMPORT-WORKFLOW.md, 'The recipe') worked out from the open card, as the window's Import card section shows it: per step its number (A board, B drawing, C both ways, D parts), Done / Open / Not built (the app has no offline code for it yet), the card's own counts, and the ui command that does it (run it with ui_run). Allowed read-only.")]
+        public string ImportStepsReport()
+        {
+            SheetEditor e = Open();
+            List<ImportStep> steps = ImportSteps.For(e.Root, e.Catalog);
+            StringBuilder sb = new();
+            for (int i = 0; i < steps.Count; i++)
+            {
+                ImportStep st = steps[i];
+                sb.Append(st.Group).Append(st.Number).Append(". ")
+                    .Append(st.State == ImportStepState.Done ? "Done" : st.State == ImportStepState.Open ? "Open" : "Not built")
+                    .Append(": ").Append(st.Title).Append(" - ").Append(st.Detail);
+                if (st.Command != null)
+                    sb.Append(" [").Append(st.Command).Append(']');
+                sb.Append('\n');
+            }
+            return sb.ToString();
+        }
+
+        /// <summary>
         /// Holds every chip of a photo against the original drawing.
         /// </summary>
         /// <param name="photo">

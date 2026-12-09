@@ -71,6 +71,36 @@ namespace RetroSchematic.Desktop.Tests
             w.Close();
         }
 
+        /// <summary>
+        /// The Import card section lists the nine recipe steps of the open card with their state, and a
+        /// step's button runs its named command; with no card open the section is hidden.
+        /// </summary>
+        [AvaloniaTest]
+        public void TheImportCardSection_ListsTheRecipeSteps_OfTheOpenCard()
+        {
+            string card3094 = Path.Combine(TestContext.CurrentContext.TestDirectory, "sheets", "nd-100", "3094-n-100-ethernet-if-ii.rsc");
+            MainWindow w = new();
+            w.Show();
+            Expander section = w.FindControl<Expander>("ImportSection")!;
+            Assert.That(section.IsVisible, Is.False, "no card open");
+            w.OpenSheet(card3094);
+            Assert.That(section.IsVisible, Is.True);
+            StackPanel list = w.FindControl<StackPanel>("ImportStepsList")!;
+            Assert.That(list.Children, Has.Count.EqualTo(9));
+            // A1: 3094 has its board facts and a component photo
+            StackPanel first = (StackPanel)list.Children[0];
+            TextBlock state = (TextBlock)((StackPanel)first.Children[0]).Children[0];
+            Assert.That(state.Text, Is.EqualTo("Done"));
+            // C8, the photo check, is open and its button runs the PCB front view
+            StackPanel eighth = (StackPanel)list.Children[7];
+            Button run = (Button)eighth.Children[2];
+            Assert.That(run.Tag, Is.EqualTo("ui.view.pcb-front"));
+            run.RaiseEvent(new Avalonia.Interactivity.RoutedEventArgs(Button.ClickEvent));
+            Assert.That(w.FindControl<ToggleButton>("TbViewFront")!.IsChecked, Is.True, "the step's button showed the PCB front");
+            Assert.That(w.FindControl<TextBlock>("ImportWarning")!.IsVisible, Is.False);
+            w.Close();
+        }
+
         [AvaloniaTest]
         public void ViewSwitcher_ShowsEachView_WithItsOwnZoom_AndF5ToF8()
         {

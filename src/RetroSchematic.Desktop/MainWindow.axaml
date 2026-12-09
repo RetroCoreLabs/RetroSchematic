@@ -180,7 +180,7 @@
     </f:AppFrame.SidePanel>
     <!-- right: what the picked item is -->
     <f:AppFrame.RightPanel>
-      <Grid x:Name="RightStack" Margin="10" RowDefinitions="*,Auto,Auto,Auto">
+      <Grid x:Name="RightStack" Margin="10" RowDefinitions="*,Auto,Auto,Auto,Auto">
       <!-- while the chip boxes are checked the chip takes this column (ShowChipInDetails) -->
           <!-- "Own window" moves the whole of ReviewChipBox to a window; closing that moves it back -->
           <!-- the right panel holds stacked sections, each with a fold arrow (UI style guide section 18, "Right panel");
@@ -371,6 +371,17 @@
                 IsVisible="{Binding #PhotoChipSection.IsVisible}" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch">
         <ScrollViewer MaxHeight="260">
           <Grid x:Name="PhotoChipMarking" ColumnDefinitions="Auto,*" Margin="0,0,14,0"/>
+        </ScrollViewer>
+      </Expander>
+      <!-- the new-card recipe (docs/IMPORT-WORKFLOW.md, "The recipe"): each step done, open or not built in
+           the app yet, worked out from the card's own data (ImportSteps), with a button that runs the step -->
+      <Expander x:Name="ImportSection" Grid.Row="4" Header="Import card" IsExpanded="True" Margin="0,6,0,0" IsVisible="False"
+                HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch">
+        <ScrollViewer MaxHeight="360">
+          <StackPanel Spacing="8" Margin="0,0,14,0">
+            <TextBlock x:Name="ImportWarning" IsVisible="False" TextWrapping="Wrap" FontWeight="Bold" Foreground="{DynamicResource UiFaultTextBrush}"/>
+            <StackPanel x:Name="ImportStepsList" Spacing="8"/>
+          </StackPanel>
         </ScrollViewer>
       </Expander>
       </Grid>

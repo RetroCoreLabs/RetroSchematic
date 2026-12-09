@@ -157,6 +157,11 @@ How this was measured and what was learned so far: `RECOGNITION-LEARNINGS.md`.
   by hand there (a circle tied to its connector pin, a diamond to its signal), the analysis kept
   with the sheet so reopening needs no new run, and the MCP tools `analyse_page`, `accept_find`,
   `set_symbol_box` and `connect_pin_on_page`.
-- Not built: the "Import card" panel, page picking/turning/rendering in the app (steps 1-2),
+- Built 2026-12-09, first version: the "Import card" section of the right panel (and MCP
+  `import_steps`): the recipe's steps worked out from the card's own data, each Done / Open / Not
+  built, with a button that runs the step's window command. Not built inside it yet: an offline
+  reader for the code and type at each box (B6), an offline reader for the print on photo chips
+  (C7), splitting a box over chips drawn side by side, and the worklist for "not on the drawing".
+- Not built: page picking/turning/rendering in the app (steps 1-2),
   the review-round records, the "made by / checked in" fields, the finished states, the
   saved corrections and the retrain step.

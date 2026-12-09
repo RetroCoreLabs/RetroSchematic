@@ -34,6 +34,7 @@ does the same through the server (`RetroSchematic.Mcp`). Written 2026-11-28.
 |---|---|---|
 | `Model/CardReadings.cs` | reads, merges per block, checks and writes a card's reading files (the C# port of `card-readings.py`) | MCP `check_readings`, `import_readings`; CLI `readings check`, `readings sheet` |
 | `Render/SheetEditor.Readings.cs` (`ApplyReadings`) | a checked reading set written into the sheet as one undo step | MCP `import_readings`; CLI `readings sheet` |
+| `Model/ImportSteps.cs` | the new-card recipe worked out from the card's own data: each step done, open or not built in the app yet, with its counts and its window command | the window's Import card section, MCP `import_steps` |
 | `Model/SheetCheck.cs` | checks a whole sheet: the reader, chip pins against the catalogue, supply pins, missing chip files, gate pins on no signal | MCP `check_sheet`, `missing_chips`; CLI `check` |
 | `Render/SheetRender.cs` | draws a level as SVG in the card's page layout | MCP `export_svg`; CLI `render` |
 | `Model/Export/ExportDesign.cs`, `KiCadExport.cs`, `LogisimExport.cs`, `LogisimGates.cs` | the whole design flattened, with every part's pins from the chip catalogue; refused on an OPEN connection; written as a KiCad 9 netlist and schematic, or a Logisim-evolution .circ (parts outside the TTL library built from the chip files' behaviour) | File > Export to KiCad / Logisim, MCP `export_kicad`, `export_logisim`; CLI `export --kicad`, `export --logisim` |
@@ -57,6 +58,7 @@ same pins, and `ReadFrom` still says which file they come from.
 |---|---|
 | File > New sheet (NORD-10 card, ND-100 card, bus not known) | `new_sheet` |
 | File > Open sheet | `open_sheet` (read-only unless `edit`) |
+| Import card section of the right panel (the recipe's steps, done / open / not built, a button per step) | `import_steps` reads it; each step's button is a `ui.*` command run with `ui_run` |
 | File > Recent sheets | not a tool: it is the window user's own list of files. `list_cards` gives every card file |
 | File > Card library (families, cards, open one) | `list_families`, `list_cards`, then `open_sheet` |
 | File > Open the demo sheet | `open_sheet` with `sheets/demo/demo-gates.rsc` |

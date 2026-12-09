@@ -196,6 +196,7 @@ namespace RetroSchematic.Desktop
             DropScan();
             ShowScanBehind(true);
             ShowView(ViewDrawing);
+            FillImportSteps();
             ShowDetails(s, "");
             Record(s);
             SaveAsItem.IsEnabled = true;
@@ -865,6 +866,7 @@ namespace RetroSchematic.Desktop
         {
             FillLists();
             ShowDrawingHelp();
+            FillImportSteps();
             LoadPictures();
             // the drawing may have changed size or page: the scan under it is fitted again
             if (ScanBehindItem.IsChecked)

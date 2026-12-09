@@ -1056,6 +1056,7 @@ namespace RetroSchematic.Desktop
                 ReviewSideBar.IsVisible = on;
                 ReviewPanel.IsVisible = on;
                 ShowChipInDetails();
+                FillImportSteps();
             }
             if (!on)
             {
