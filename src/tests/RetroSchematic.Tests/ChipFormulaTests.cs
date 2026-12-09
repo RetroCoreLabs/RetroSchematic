@@ -170,11 +170,15 @@ namespace RetroSchematic.Tests
             // texts name the one-shot as PULSE1/PULSE2, which is not a pin: 420 -> 424 refused
             // 2026-11-29: DC1035T filled from the ND pages (delay line): ten new tap formulas
             // (T10 = IN ... T100 = IN), all read: 379 -> 389
-            Assert.That(read, Is.EqualTo(389));
+            // 2026-12-09: 74LS148 (5), 74S260 (2) and 74LS165 (1) added from the TI 1976 data book for
+            // the card 3094 drawing; the PALs and the TBP24S10 have no formulas: 389 -> 397 read
+            Assert.That(read, Is.EqualTo(397));
             // 2026-11-29: 74118 filled from the TI 1984 data book; its one functions entry is
             // "Q = latch state" in words, as the 74279's is (its behaviour is in "stored"):
             // 424 -> 425 refused
-            Assert.That(refused, Is.EqualTo(425));
+            // 2026-12-09: 74LS165 added, a copy of the 74165 text "QH = register bit H (last stage)"
+            // (in words, as the plain file's is): 425 -> 426 refused
+            Assert.That(refused, Is.EqualTo(426));
         }
     }
 }

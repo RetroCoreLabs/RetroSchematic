@@ -1,0 +1,283 @@
+{
+  "catalogFormat": "nd-chip",
+  "catalogFormatVersion": 1,
+  "id": "PAL16R8A",
+  "family": "PAL",
+  "title": "Programmable array logic, 8 inputs, 8 registered active-low three-state outputs, A speed (25 ns)",
+  "package": "DIP-20",
+  "sources": [
+    {
+      "document": "Monolithic Memories PAL/PLE Handbook, 5th edition, 1986",
+      "url": "https://bitsavers.mirrorservice.org/components/mmi/_dataBooks/1986_MMI_PAL_PLE_Handbook_5ed.pdf",
+      "pages": "printed 1-9 (PDF 16: registered outputs load on the rising edge of the clock, active-low three-state buffer), 2-19 (PDF 42: Medium 20 series table, registered outputs enabled by a common enable pin, all active low, A 25 ns), 2-20 (PDF 43: DIP pinouts), 2-22, 2-23 (PDF 45, 46: Medium 20A series operating conditions, electrical and switching tables), 2-34 (PDF 57: 16R8 logic diagram), 7-21 (PDF 254: PAL16R8 design example pin list CLK ... GND, /OC ... VCC, read from the text layer)",
+      "familyUsed": "PAL16R8A"
+    }
+  ],
+  "pins": [
+    {
+      "pin": 1,
+      "name": "CLK",
+      "role": "clock",
+      "edge": "rising",
+      "text": "clock of every output flip-flop; they load on its rising edge (page 1-9)"
+    },
+    {
+      "pin": 2,
+      "name": "I2",
+      "role": "input",
+      "text": "dedicated input into the AND array (true and inverted)"
+    },
+    {
+      "pin": 3,
+      "name": "I3",
+      "role": "input",
+      "text": "dedicated input into the AND array (true and inverted)"
+    },
+    {
+      "pin": 4,
+      "name": "I4",
+      "role": "input",
+      "text": "dedicated input into the AND array (true and inverted)"
+    },
+    {
+      "pin": 5,
+      "name": "I5",
+      "role": "input",
+      "text": "dedicated input into the AND array (true and inverted)"
+    },
+    {
+      "pin": 6,
+      "name": "I6",
+      "role": "input",
+      "text": "dedicated input into the AND array (true and inverted)"
+    },
+    {
+      "pin": 7,
+      "name": "I7",
+      "role": "input",
+      "text": "dedicated input into the AND array (true and inverted)"
+    },
+    {
+      "pin": 8,
+      "name": "I8",
+      "role": "input",
+      "text": "dedicated input into the AND array (true and inverted)"
+    },
+    {
+      "pin": 9,
+      "name": "I9",
+      "role": "input",
+      "text": "dedicated input into the AND array (true and inverted)"
+    },
+    {
+      "pin": 10,
+      "name": "GND",
+      "role": "ground"
+    },
+    {
+      "pin": 11,
+      "name": "OE",
+      "inverted": true,
+      "role": "enable",
+      "active": "low",
+      "controls": [
+        "12",
+        "13",
+        "14",
+        "15",
+        "16",
+        "17",
+        "18",
+        "19"
+      ],
+      "whenInactive": "float",
+      "text": "common output enable of the registered outputs, active low (page 2-19; drawn /OC in the design examples); it does not stop the flip-flops loading"
+    },
+    {
+      "pin": 12,
+      "name": "R12",
+      "role": "output",
+      "outputType": "three-state",
+      "inverted": true,
+      "enabledBy": "OE",
+      "text": "active-low three-state output of a D flip-flop loaded on the rising edge of CLK from an OR of 8 product terms; on while /OE is low. The flip-flop's state also feeds back into the AND array."
+    },
+    {
+      "pin": 13,
+      "name": "R13",
+      "role": "output",
+      "outputType": "three-state",
+      "inverted": true,
+      "enabledBy": "OE",
+      "text": "active-low three-state output of a D flip-flop loaded on the rising edge of CLK from an OR of 8 product terms; on while /OE is low. The flip-flop's state also feeds back into the AND array."
+    },
+    {
+      "pin": 14,
+      "name": "R14",
+      "role": "output",
+      "outputType": "three-state",
+      "inverted": true,
+      "enabledBy": "OE",
+      "text": "active-low three-state output of a D flip-flop loaded on the rising edge of CLK from an OR of 8 product terms; on while /OE is low. The flip-flop's state also feeds back into the AND array."
+    },
+    {
+      "pin": 15,
+      "name": "R15",
+      "role": "output",
+      "outputType": "three-state",
+      "inverted": true,
+      "enabledBy": "OE",
+      "text": "active-low three-state output of a D flip-flop loaded on the rising edge of CLK from an OR of 8 product terms; on while /OE is low. The flip-flop's state also feeds back into the AND array."
+    },
+    {
+      "pin": 16,
+      "name": "R16",
+      "role": "output",
+      "outputType": "three-state",
+      "inverted": true,
+      "enabledBy": "OE",
+      "text": "active-low three-state output of a D flip-flop loaded on the rising edge of CLK from an OR of 8 product terms; on while /OE is low. The flip-flop's state also feeds back into the AND array."
+    },
+    {
+      "pin": 17,
+      "name": "R17",
+      "role": "output",
+      "outputType": "three-state",
+      "inverted": true,
+      "enabledBy": "OE",
+      "text": "active-low three-state output of a D flip-flop loaded on the rising edge of CLK from an OR of 8 product terms; on while /OE is low. The flip-flop's state also feeds back into the AND array."
+    },
+    {
+      "pin": 18,
+      "name": "R18",
+      "role": "output",
+      "outputType": "three-state",
+      "inverted": true,
+      "enabledBy": "OE",
+      "text": "active-low three-state output of a D flip-flop loaded on the rising edge of CLK from an OR of 8 product terms; on while /OE is low. The flip-flop's state also feeds back into the AND array."
+    },
+    {
+      "pin": 19,
+      "name": "R19",
+      "role": "output",
+      "outputType": "three-state",
+      "inverted": true,
+      "enabledBy": "OE",
+      "text": "active-low three-state output of a D flip-flop loaded on the rising edge of CLK from an OR of 8 product terms; on while /OE is low. The flip-flop's state also feeds back into the AND array."
+    },
+    {
+      "pin": 20,
+      "name": "VCC",
+      "role": "power",
+      "voltage": "+5 V"
+    }
+  ],
+  "functions": [
+    {
+      "output": "12,13,14,15,16,17,18,19",
+      "formula": null,
+      "text": "Programmable AND array feeding fixed OR gates of 8 product terms; each OR drives the D input of a flip-flop loaded on the rising edge of CLK; the output pin is the inverted flip-flop state, through a three-state buffer switched on by OE low. The flip-flop state feeds back into the array. What each output computes is set by the fuses blown when the chip was programmed."
+    }
+  ],
+  "state": {
+    "bits": 8,
+    "changesOn": "rising edge of CLK",
+    "rules": [
+      "Each flip-flop takes the OR of its 8 product terms at the rising edge of CLK (programmed, not read).",
+      "OE high turns the registered outputs off (Z); the flip-flops still load."
+    ]
+  },
+  "electrical": {
+    "outputLowMaxCurrentMa": 24,
+    "outputHighMaxCurrentMa": -3.2,
+    "outputMaxVoltageV": null,
+    "inputSchmitt": false,
+    "notes": "Commercial figures (1986 handbook page 2-22): IOL 24 mA, IOH -3.2 mA; ICC 120 typ, 180 max mA; IIL -0.25 mA max, IIH 25 uA max."
+  },
+  "timing": [
+    {
+      "from": "CLK",
+      "to": "/R12, /R13, /R14, /R15, /R16, /R17, /R18, /R19",
+      "edge": "PLH",
+      "minNs": null,
+      "typNs": 10,
+      "maxNs": 15,
+      "conditions": "commercial range (VCC 4.75-5.25 V, TA 0-75 C), test load R1 200 ohm, R2 390 ohm (1986 handbook page 2-23); tCLK, one figure for both edges",
+      "symbol": "tCLK"
+    },
+    {
+      "from": "CLK",
+      "to": "/R12, /R13, /R14, /R15, /R16, /R17, /R18, /R19",
+      "edge": "PHL",
+      "minNs": null,
+      "typNs": 10,
+      "maxNs": 15,
+      "conditions": "commercial range (VCC 4.75-5.25 V, TA 0-75 C), test load R1 200 ohm, R2 390 ohm (1986 handbook page 2-23); tCLK, one figure for both edges",
+      "symbol": "tCLK"
+    },
+    {
+      "from": "/OE",
+      "to": "/R12, /R13, /R14, /R15, /R16, /R17, /R18, /R19",
+      "edge": "PZX",
+      "minNs": null,
+      "typNs": 10,
+      "maxNs": 20,
+      "conditions": "commercial range (VCC 4.75-5.25 V, TA 0-75 C), test load R1 200 ohm, R2 390 ohm (1986 handbook page 2-23)",
+      "symbol": "tPZX"
+    },
+    {
+      "from": "/OE",
+      "to": "/R12, /R13, /R14, /R15, /R16, /R17, /R18, /R19",
+      "edge": "PXZ",
+      "minNs": null,
+      "typNs": 11,
+      "maxNs": 20,
+      "conditions": "commercial range (VCC 4.75-5.25 V, TA 0-75 C), test load R1 200 ohm, R2 390 ohm (1986 handbook page 2-23)",
+      "symbol": "tPXZ"
+    }
+  ],
+  "timingLimits": [
+    {
+      "what": "pulse width low",
+      "pin": "CLK",
+      "minNs": 15
+    },
+    {
+      "what": "pulse width high",
+      "pin": "CLK",
+      "minNs": 15
+    },
+    {
+      "what": "setup",
+      "pin": "input or feedback",
+      "ref": "CLK rising",
+      "minNs": 25,
+      "text": "tsu from input or feedback to clock (page 2-22)"
+    },
+    {
+      "what": "hold",
+      "pin": "input or feedback",
+      "ref": "CLK rising",
+      "minNs": 0
+    },
+    {
+      "what": "clock frequency",
+      "pin": "CLK",
+      "minMHz": 28.5,
+      "typMHz": 40,
+      "text": "fMAX (page 2-23)"
+    }
+  ],
+  "unknown": [
+    "Load capacitance of the switching test is not on the pages read.",
+    "Minimum delays: the datasheet gives none.",
+    "The fuse map of the card's chip (not read).",
+    "The 1986 DIP pinout (page 2-20) draws pins 10 and 20 without names; GND 10 and VCC 20 come from the design example pin list named in sources (text layer of the scan).",
+    "Power-up state of the flip-flops: the 1986 handbook (page 2-19) promises power-up reset only for the BP series; for this part it is not stated on the pages read."
+  ],
+  "notes": "How to read this chip: put it in a device programmer that supports the type and read the fuse map (only possible if the security fuse was not blown). Save it as a JEDEC file, turn the fuse map into equations with a disassembler, and write those equations into a per-card file for this board position. Never put equations in this catalogue file: it describes the blank device. Pin names are made up from the pin function on the MMI logic diagram plus the pin number (I = dedicated input, R = registered output, IO = combinatorial output that also feeds back), because the datasheet numbers the pins but gives them no names; CLK and OE follow the handbook's words. Card 3094 uses this type.",
+  "behaviour": {
+    "kind": "none",
+    "reason": "the logic is the card's own programming, not read"
+  }
+}

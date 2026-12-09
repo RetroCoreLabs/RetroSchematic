@@ -1,0 +1,236 @@
+{
+  "catalogFormat": "nd-chip",
+  "catalogFormatVersion": 1,
+  "id": "PAL16L8B",
+  "family": "PAL",
+  "title": "Programmable array logic, 10 inputs, 8 active-low three-state outputs (6 with feedback), B speed (15 ns)",
+  "package": "DIP-20",
+  "sources": [
+    {
+      "document": "Monolithic Memories PAL/PLE Handbook, 5th edition, 1986",
+      "url": "https://bitsavers.mirrorservice.org/components/mmi/_dataBooks/1986_MMI_PAL_PLE_Handbook_5ed.pdf",
+      "pages": "printed 2-19 (PDF 42: Medium 20 series table, outputs enabled by a product term, all active low, B 15 ns), 2-20 (PDF 43: DIP pinouts 16L8/A/B), 2-26 (PDF 49: Medium 20B series operating conditions, electrical and switching tables), 2-33 (PDF 56: 16L8 logic diagram)",
+      "familyUsed": "PAL16L8B"
+    },
+    {
+      "document": "Monolithic Memories PAL Handbook, 3rd edition, 1983",
+      "url": "https://bitsavers.mirrorservice.org/components/mmi/_dataBooks/1983_MMI_PAL_Handbook_3ed.pdf",
+      "pages": "printed 6-356 (PDF 496: an example PAL16L8 drawn with GND on pin 10 and VCC on pin 20), as read for PAL16L8.json; not opened again here",
+      "familyUsed": "PAL16L8"
+    }
+  ],
+  "pins": [
+    {
+      "pin": 1,
+      "name": "I1",
+      "role": "input",
+      "text": "dedicated input into the AND array (true and inverted)"
+    },
+    {
+      "pin": 2,
+      "name": "I2",
+      "role": "input",
+      "text": "dedicated input into the AND array (true and inverted)"
+    },
+    {
+      "pin": 3,
+      "name": "I3",
+      "role": "input",
+      "text": "dedicated input into the AND array (true and inverted)"
+    },
+    {
+      "pin": 4,
+      "name": "I4",
+      "role": "input",
+      "text": "dedicated input into the AND array (true and inverted)"
+    },
+    {
+      "pin": 5,
+      "name": "I5",
+      "role": "input",
+      "text": "dedicated input into the AND array (true and inverted)"
+    },
+    {
+      "pin": 6,
+      "name": "I6",
+      "role": "input",
+      "text": "dedicated input into the AND array (true and inverted)"
+    },
+    {
+      "pin": 7,
+      "name": "I7",
+      "role": "input",
+      "text": "dedicated input into the AND array (true and inverted)"
+    },
+    {
+      "pin": 8,
+      "name": "I8",
+      "role": "input",
+      "text": "dedicated input into the AND array (true and inverted)"
+    },
+    {
+      "pin": 9,
+      "name": "I9",
+      "role": "input",
+      "text": "dedicated input into the AND array (true and inverted)"
+    },
+    {
+      "pin": 10,
+      "name": "GND",
+      "role": "ground"
+    },
+    {
+      "pin": 11,
+      "name": "I11",
+      "role": "input",
+      "text": "dedicated input into the AND array (true and inverted)"
+    },
+    {
+      "pin": 12,
+      "name": "O12",
+      "role": "output",
+      "outputType": "three-state",
+      "inverted": true,
+      "enabledBy": "product term",
+      "text": "active-low three-state output of an OR of 7 product terms, switched on by one more product term; no feedback into the array"
+    },
+    {
+      "pin": 13,
+      "name": "IO13",
+      "role": "output",
+      "outputType": "three-state",
+      "inverted": true,
+      "enabledBy": "product term",
+      "text": "active-low three-state output of an OR of 7 product terms, switched on by one more product term; the pin also feeds back into the AND array, so with the output kept off it can be used as an input. Which way this card uses it depends on the unread programming."
+    },
+    {
+      "pin": 14,
+      "name": "IO14",
+      "role": "output",
+      "outputType": "three-state",
+      "inverted": true,
+      "enabledBy": "product term",
+      "text": "active-low three-state output of an OR of 7 product terms, switched on by one more product term; the pin also feeds back into the AND array, so with the output kept off it can be used as an input. Which way this card uses it depends on the unread programming."
+    },
+    {
+      "pin": 15,
+      "name": "IO15",
+      "role": "output",
+      "outputType": "three-state",
+      "inverted": true,
+      "enabledBy": "product term",
+      "text": "active-low three-state output of an OR of 7 product terms, switched on by one more product term; the pin also feeds back into the AND array, so with the output kept off it can be used as an input. Which way this card uses it depends on the unread programming."
+    },
+    {
+      "pin": 16,
+      "name": "IO16",
+      "role": "output",
+      "outputType": "three-state",
+      "inverted": true,
+      "enabledBy": "product term",
+      "text": "active-low three-state output of an OR of 7 product terms, switched on by one more product term; the pin also feeds back into the AND array, so with the output kept off it can be used as an input. Which way this card uses it depends on the unread programming."
+    },
+    {
+      "pin": 17,
+      "name": "IO17",
+      "role": "output",
+      "outputType": "three-state",
+      "inverted": true,
+      "enabledBy": "product term",
+      "text": "active-low three-state output of an OR of 7 product terms, switched on by one more product term; the pin also feeds back into the AND array, so with the output kept off it can be used as an input. Which way this card uses it depends on the unread programming."
+    },
+    {
+      "pin": 18,
+      "name": "IO18",
+      "role": "output",
+      "outputType": "three-state",
+      "inverted": true,
+      "enabledBy": "product term",
+      "text": "active-low three-state output of an OR of 7 product terms, switched on by one more product term; the pin also feeds back into the AND array, so with the output kept off it can be used as an input. Which way this card uses it depends on the unread programming."
+    },
+    {
+      "pin": 19,
+      "name": "O19",
+      "role": "output",
+      "outputType": "three-state",
+      "inverted": true,
+      "enabledBy": "product term",
+      "text": "active-low three-state output of an OR of 7 product terms, switched on by one more product term; no feedback into the array"
+    },
+    {
+      "pin": 20,
+      "name": "VCC",
+      "role": "power",
+      "voltage": "+5 V"
+    }
+  ],
+  "functions": [
+    {
+      "output": "12,13,14,15,16,17,18,19",
+      "formula": null,
+      "text": "Programmable AND array feeding fixed OR gates, 7 product terms per output plus one product term that enables that output; all outputs active low. What each output computes is set by the fuses blown when the chip was programmed."
+    }
+  ],
+  "state": null,
+  "electrical": {
+    "outputLowMaxCurrentMa": 24,
+    "outputHighMaxCurrentMa": -3.2,
+    "outputMaxVoltageV": null,
+    "inputSchmitt": false,
+    "notes": "Commercial figures (1986 handbook page 2-26): IOL 24 mA, IOH -3.2 mA; ICC 120 typ, 180 max mA; IIL -0.25 mA max, IIH 25 uA max."
+  },
+  "timing": [
+    {
+      "from": "any",
+      "to": "any",
+      "edge": "PLH",
+      "minNs": null,
+      "typNs": 12,
+      "maxNs": 15,
+      "conditions": "commercial range (VCC 4.75-5.25 V, TA 0-75 C), test load R1 200 ohm, R2 390 ohm (1986 handbook page 2-26); the datasheet gives one tPD for both output edges",
+      "symbol": "tPD"
+    },
+    {
+      "from": "any",
+      "to": "any",
+      "edge": "PHL",
+      "minNs": null,
+      "typNs": 12,
+      "maxNs": 15,
+      "conditions": "commercial range (VCC 4.75-5.25 V, TA 0-75 C), test load R1 200 ohm, R2 390 ohm (1986 handbook page 2-26); the datasheet gives one tPD for both output edges",
+      "symbol": "tPD"
+    },
+    {
+      "from": "any",
+      "to": "any",
+      "edge": "PZX",
+      "minNs": null,
+      "typNs": 12,
+      "maxNs": 22,
+      "conditions": "commercial range (VCC 4.75-5.25 V, TA 0-75 C), test load R1 200 ohm, R2 390 ohm (1986 handbook page 2-26); input to output enable through the enable product term",
+      "symbol": "tPZX"
+    },
+    {
+      "from": "any",
+      "to": "any",
+      "edge": "PXZ",
+      "minNs": null,
+      "typNs": 12,
+      "maxNs": 15,
+      "conditions": "commercial range (VCC 4.75-5.25 V, TA 0-75 C), test load R1 200 ohm, R2 390 ohm (1986 handbook page 2-26); input to output disable through the enable product term",
+      "symbol": "tPXZ"
+    }
+  ],
+  "timingLimits": [],
+  "unknown": [
+    "Load capacitance of the switching test is not on the pages read.",
+    "Minimum delays: the datasheet gives none.",
+    "The fuse map of the card's chip (not read).",
+    "The 1986 DIP pinout (page 2-20) draws pins 10 and 20 without names; GND 10 and VCC 20 come from the 1983 example named in sources, which was not opened again for this file."
+  ],
+  "notes": "How to read this chip: put it in a device programmer that supports the type and read the fuse map (only possible if the security fuse was not blown). Save it as a JEDEC file, turn the fuse map into equations with a disassembler, and write those equations into a per-card file for this board position. Never put equations in this catalogue file: it describes the blank device. Pin names are made up from the pin function shown on the MMI logic diagram (I = dedicated input, IO = output that also feeds back into the array, O = output with no feedback) plus the pin number, as in PAL16L8.json. The 8 rows of each output group on the logic diagram (page 2-33) are 1 enable term and 7 OR terms. This is its own file and not a revision set in PAL16L8.json because the task was to add a file without touching others; PAL20L8B.json is the same kind of file. Card 3094 uses this type.",
+  "behaviour": {
+    "kind": "none",
+    "reason": "the logic is the card's own programming, not read"
+  }
+}
