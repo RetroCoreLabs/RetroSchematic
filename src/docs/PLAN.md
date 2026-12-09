@@ -53,7 +53,13 @@ training round takes only the checked chip and gate boxes. In this order:
    wrong - two digits joined in one piece read as one digit ("12" as 3), letters and symbol parts
    read as digits ("10C" as 9, an F). A certainty limit (MINP=0.95) changes almost nothing: a network
    that only ever saw digits is sure about anything. Next: a "not a digit" class trained on the
-   pieces of 1002 that lie in no pin box, and joined pieces split before reading.
+   pieces of 1002 that lie in no pin box, and joined pieces split before reading. Tried 2026-12-09: an 11th "not a
+   digit" class from 1002 pieces in no pin or code box (NEGRATIO junk pieces per digit). With 1 per
+   digit it calls 955 of the 1073 right-half junk pieces "not a digit" (89 %), but pin numbers drop
+   to 133 of 158 (144 without the class; 3 per digit: 123, 0.5: 135). The page-62 harvest sample is
+   about as wrong as before: most errors are pieces holding two digits or a digit joined to a line,
+   which no class can fix. So the piece finder is the next step, not the network: cut a digit off
+   the line it touches and split two-digit pieces by width.
 3. Wire finding in the app (lines, joining dots, connector circles), then a tracer that proposes
    connections, scored against the connections in the saved sheets (pin A joined to pin B).
 4. Each model retrainable from the app, a new one measured on unseen pages before it replaces

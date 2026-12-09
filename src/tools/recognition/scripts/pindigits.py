@@ -13,7 +13,7 @@ prints one JSON line with the counts; writes the new network as ONNX (input "x" 
 output [n,10])."""
 import site, sys
 sys.path.append(site.getusersitepackages())
-import json, random
+import json, os, random
 import numpy as np, cv2, onnxruntime as ort, torch, torch.nn as nn
 sys.path.insert(0, __import__("os").path.dirname(__file__))
 from pinharvest import pieces_of, WIN, SZ
@@ -42,7 +42,7 @@ class Net(nn.Module):
         self.f = nn.Sequential(nn.Conv2d(1, 16, 3, padding=1), nn.ReLU(), nn.MaxPool2d(2),
                                nn.Conv2d(16, 32, 3, padding=1), nn.ReLU(), nn.MaxPool2d(2),
                                nn.Conv2d(32, 64, 3, padding=1), nn.ReLU(), nn.MaxPool2d(2),
-                               nn.Flatten(), nn.Linear(64 * 16, 64), nn.ReLU(), nn.Dropout(0.3), nn.Linear(64, 10))
+                               nn.Flatten(), nn.Linear(64 * 16, 64), nn.ReLU(), nn.Dropout(0.3), nn.Linear(64, 11))
 
     def forward(self, x):
         return self.f(x)
@@ -55,7 +55,7 @@ class LetterNet(nn.Module):
     def __init__(self):
         super().__init__()
         self.c1 = nn.Conv2d(1, 16, 3, padding=1); self.c2 = nn.Conv2d(16, 32, 3, padding=1)
-        self.c3 = nn.Conv2d(32, 64, 3, padding=1); self.fc = nn.Linear(1024, 128); self.out = nn.Linear(128, 10)
+        self.c3 = nn.Conv2d(32, 64, 3, padding=1); self.fc = nn.Linear(1024, 128); self.out = nn.Linear(128, 11)
         self.drop = nn.Dropout(0.3)
 
     def forward(self, x):
@@ -72,7 +72,8 @@ class LetterNet(nn.Module):
                                  (self.c3, ("onnx::Conv_49", "onnx::Conv_50"))):
                 conv.weight.copy_(w[a]); conv.bias.copy_(w[b])
             self.fc.weight.copy_(w["fc.weight"]); self.fc.bias.copy_(w["fc.bias"])
-            self.out.weight.copy_(w["out.weight"][:10]); self.out.bias.copy_(w["out.bias"][:10])
+            # digits 0-9 keep their rows; row 10 ("not a digit") starts from nothing
+            self.out.weight[:10].copy_(w["out.weight"][:10]); self.out.bias[:10].copy_(w["out.bias"][:10])
 
 
 def shift(X):
@@ -108,13 +109,19 @@ def main():
         if len(p) != len(b["text"]):
             skipped += 1; continue
         Xs.append(crops(g, p)); ys += [int(c) for c in b["text"]]
+    # "not a digit" (class 10): pieces on the training half that lie in no pin or code box
+    inbox = lambda p, b: b["x"] - 4 <= p[0] + p[2] / 2 <= b["x"] + b["width"] + 4 and b["y"] - 4 <= p[1] + p[3] / 2 <= b["y"] + b["height"] + 4
+    allb = [b for b in d["reviewBoxes"] if b["kind"] in ("pin", "code") and b.get("source") == 1]
+    neg = [p for p in pcs if p[0] + p[2] / 2 < split and not any(inbox(p, b) for b in allb)]
+    random.shuffle(neg); neg = neg[:int(float(os.environ.get("NEGRATIO", "1")) * len(ys))]
+    nneg = len(neg)
+    Xs.append(crops(g, neg)); ys += [10] * nneg
     X = np.concatenate(Xs); y = np.array(ys)
-    import os
     if os.environ.get("START") == "letters":
         # start from the letter network; prove the rebuilt weights give the .onnx digit scores
         net = LetterNet(); net.from_onnx(old); net.eval()
         so = ort.InferenceSession(old, providers=["CPUExecutionProvider"])
-        diff = float(np.abs(net(torch.from_numpy(X[:32])).detach().numpy() - so.run(None, {so.get_inputs()[0].name: X[:32]})[0][:, :10]).max())
+        diff = float(np.abs(net(torch.from_numpy(X[:32])).detach().numpy()[:, :10] - so.run(None, {so.get_inputs()[0].name: X[:32]})[0][:, :10]).max())
         if diff > 1e-3:
             raise RuntimeError(f"the rebuilt letter network differs from the .onnx file by {diff}")
         print("rebuilt letter network, largest difference", diff)
@@ -140,9 +147,14 @@ def main():
         if len(p) != len(b["text"]):
             res["test wrong piece count"] += 1; continue
         c = crops(g, p)
-        n = "".join(str(int(i)) for i in s_new.run(None, {"x": c})[0].argmax(1))
+        n = "".join("?" if int(i) == 10 else str(int(i)) for i in s_new.run(None, {"x": c})[0].argmax(1))
         o = "".join(str(int(i)) for i in s_old.run(None, {s_old.get_inputs()[0].name: c})[0][:, :10].argmax(1))
         res["new right"] += n == b["text"]; res["old right"] += o == b["text"]
+    res["train not-a-digit pieces"] = nneg
+    tneg = [p for p in pcs if p[0] + p[2] / 2 >= split and not any(inbox(p, b) for b in allb)]
+    if tneg and s_new.get_outputs()[0].shape[1] == 11:
+        r = s_new.run(None, {"x": crops(g, tneg)})[0].argmax(1)
+        res["test pieces in no box"] = len(tneg); res["of them read not a digit"] = int((r == 10).sum())
     print(json.dumps(res))
 
 

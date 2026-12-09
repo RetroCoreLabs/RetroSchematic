@@ -47,12 +47,16 @@ def read_digits(sess, g, pcs):
         X[k, 0] = (255 - cv2.resize(c, (SZ, SZ), interpolation=cv2.INTER_AREA)).astype(np.float32) / 255
     if not len(X):
         return []
-    logit = sess.run(None, {sess.get_inputs()[0].name: X})[0][:, :10]   # digits only
+    logit = sess.run(None, {sess.get_inputs()[0].name: X})[0]
+    # a pin-digit network (pindigits.py) has 11 outputs, the 11th "not a digit"; the letter
+    # network has 39, of which the first 10 are the digits
+    nd = 11 if logit.shape[1] == 11 else 10
+    logit = logit[:, :nd]
     # a piece the network is not sure of is read "?" (MINP, default 0 = always a digit), so a
     # letter or a bit of a symbol does not pass as a digit
     e = np.exp(logit - logit.max(1, keepdims=True)); pr = e / e.sum(1, keepdims=True)
     minp = float(os.environ.get("MINP", "0"))
-    return [str(int(i)) if pr[k, i] >= minp else "?" for k, i in enumerate(logit.argmax(1))]
+    return [str(int(i)) if i < 10 and pr[k, i] >= minp else "?" for k, i in enumerate(logit.argmax(1))]
 
 
 def numbers(pcs, txt):
