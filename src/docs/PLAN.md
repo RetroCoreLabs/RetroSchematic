@@ -13,8 +13,10 @@ makes feeds the training, and the models can be trained again later as the app g
 numbers; the app finds no wires (the prototype joined 5.9 % of the pin pairs on page 64); a
 training round takes only the checked chip and gate boxes. In this order:
 
-1. The training export takes every checked kind, not only chips and gates: pin numbers, position
-   codes, labels at pins, connector circles, junction dots.
+1. The training export takes every checked kind. Done for pin numbers and position codes
+   (2026-12-09: class pinnum and poscode, with the text and who settled it; card 1002 page 1 gives
+   404 pin and 30 code boxes). Left: labels at pins, connector circles and junction dots have no
+   review box kind yet, so nothing checks them and nothing exports them.
 2. A pin-number reader trained from the checked pin boxes (card 1002: 885 boxes), measured on a
    page it never saw.
 3. Wire finding in the app (lines, joining dots, connector circles), then a tracer that proposes
@@ -65,7 +67,6 @@ tools. Left:
 
 ## Pin numbers and position codes: open items
 
-- Card 1002 page 1: 32 boxes left to settle in the window.
 - Card 1002 page 1: drawn pins with no box (on 12C: 1, 4, 13, 14, 15), and 79 pin boxes with no chip
   stored (not looked through: some can be rightly without one).
 

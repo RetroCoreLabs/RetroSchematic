@@ -198,7 +198,24 @@ namespace RetroSchematic.Tests
             using (JsonDocument d = JsonDocument.Parse(File.ReadAllText(p2 + ".json")))
             {
                 JsonElement root = d.RootElement;
-                Assert.That(root.GetProperty("labelled").GetArrayLength(), Is.EqualTo(2));
+                // chips and gates as set above; the pin number and code boxes of 1002 page 1 are all
+                // settled (by the owner where the readers asked, else the two readers agreed), so
+                // the page is labelled for those as well
+                Assert.That(root.GetProperty("labelled").GetRawText(), Is.EqualTo("[\"chip\", \"gate\", \"pinnum\", \"poscode\"]"));
+                int pins = 0;
+                int pinsByPerson = 0;
+                JsonElement all = root.GetProperty("objects");
+                for (int i = 0; i < all.GetArrayLength(); i++)
+                {
+                    if (all[i].GetProperty("cls").GetString() != "pinnum")
+                        continue;
+                    pins++;
+                    Assert.That(ReviewBoxes.IsTextOf(ReviewBoxes.KindPin, all[i].GetProperty("text").GetString()), Is.True, all[i].GetRawText());
+                    if (all[i].GetProperty("textBy").GetString() == "person")
+                        pinsByPerson++;
+                }
+                Assert.That(pins, Is.EqualTo(404));
+                Assert.That(pinsByPerson, Is.EqualTo(72));
                 int gates = 0;
                 JsonElement objs = root.GetProperty("objects");
                 for (int i = 0; i < objs.GetArrayLength(); i++)

@@ -39,6 +39,16 @@ namespace RetroSchematic.Model
         public int Gates { get; set; }
 
         /// <summary>
+        /// Gets or sets the pin number boxes written as found things (class pinnum), both folders.
+        /// </summary>
+        public int Pins { get; set; }
+
+        /// <summary>
+        /// Gets or sets the position code boxes written as found things (class poscode), both folders.
+        /// </summary>
+        public int Codes { get; set; }
+
+        /// <summary>
         /// Gets or sets the rejected boxes on the pages written.
         /// </summary>
         public int Rejected { get; set; }
@@ -56,7 +66,7 @@ namespace RetroSchematic.Model
         /// </returns>
         public string Line()
             => string.Create(CultureInfo.InvariantCulture,
-                $"{TrainPages} training page(s), {HeldOutPages} held-out page(s); {Chips} chip and {Gates} gate boxes as things to find, {Rejected} rejected boxes (taught as not a chip or gate)");
+                $"{TrainPages} training page(s), {HeldOutPages} held-out page(s); {Chips} chip, {Gates} gate, {Pins} pin number and {Codes} position code boxes as things to find, {Rejected} rejected boxes (taught as not that kind)");
     }
 
     /// <summary>
@@ -66,14 +76,18 @@ namespace RetroSchematic.Model
     /// </summary>
     /// <remarks>
     /// <para>
-    /// The JSON: <c>objects</c> (the accepted and fixed boxes, <c>cls</c> chip or gate, <c>box</c>
-    /// [x, y, width, height] in page pixels, for a gate <c>kind</c>), <c>labelled</c> (the classes
+    /// The JSON: <c>objects</c> (the accepted and fixed boxes, <c>cls</c> chip, gate, pinnum or
+    /// poscode, <c>box</c> [x, y, width, height] in page pixels, for a gate <c>kind</c>, for a pin
+    /// number or position code its <c>text</c> and who settled it in <c>textBy</c>: person, or
+    /// readers when two readers agreed and nobody asked), <c>labelled</c> (the classes
     /// the page is complete for), <c>rejected</c> (the rejected boxes, kept for reading; the
     /// training uses no list of them), and <c>card</c> and <c>source</c>.
     /// </para>
     /// <para>
-    /// A kind (chip or gate) is labelled on a page only when the page has boxes of that kind and
-    /// every one is checked. On a labelled page the training counts every place without a box of
+    /// A kind (chip, gate, pin number, position code) is labelled on a page only when the page has
+    /// boxes of that kind and every one is checked. A pin number or code box counts as checked when
+    /// a person settled it, or when the two readers agreed on its text and asked nothing (the
+    /// reading method of tools/recognition/README.md); a box with no text is not checked. On a labelled page the training counts every place without a box of
     /// that kind as "nothing here", so a rejected box is taught as not a chip or gate; a page with
     /// a box still not checked would teach a real chip as nothing, so that kind is left out there.
     /// A chip the finder never boxed is not in the data at all, and on a labelled page it is taught
@@ -159,25 +173,37 @@ namespace RetroSchematic.Model
             return Array.IndexOf(s_kinds, kind) >= 0 ? kind : null;
         }
 
+        // the review kinds in the order of the counts below, and the detector's class for each
+        private static readonly string[] s_reviewKinds = { ReviewBoxes.KindChip, ReviewBoxes.KindGate, ReviewBoxes.KindPin, ReviewBoxes.KindCode };
+        private static readonly string[] s_classes = { "chip", "gate", "pinnum", "poscode" };
+
         private static void Page(Netlist n, ReviewCardCount card, int source, string folder, bool held, ReviewExportResult r)
         {
             List<ReviewBox> boxes = n.ReviewBoxes!;
-            int[] notChecked = new int[2], all = new int[2];
+            int[] notChecked = new int[4], all = new int[4];
             for (int i = 0; i < boxes.Count; i++)
             {
-                if (boxes[i].Source != source || ReviewBoxes.IsText(boxes[i].Kind))
+                int k = Array.IndexOf(s_reviewKinds, boxes[i].Kind);
+                if (boxes[i].Source != source || k < 0)
                     continue;
-                int k = boxes[i].Kind == ReviewBoxes.KindGate ? 1 : 0;
                 all[k]++;
-                if (boxes[i].State == ReviewState.NotChecked)
+                if (!Checked(boxes[i]))
                     notChecked[k]++;
             }
-            bool chips = all[0] > 0 && notChecked[0] == 0, gates = all[1] > 0 && notChecked[1] == 0;
-            string where = card.Key + " source " + source.ToString(CultureInfo.InvariantCulture);
-            if (!chips && !gates)
+            bool[] done = new bool[4];
+            bool any = false;
+            int started = 0;
+            for (int k = 0; k < 4; k++)
             {
-                if (all[0] + all[1] > notChecked[0] + notChecked[1])
-                    r.Skipped.Add(where + ": started, but neither the chip nor the gate boxes are all checked yet");
+                done[k] = all[k] > 0 && notChecked[k] == 0;
+                any |= done[k];
+                started += all[k] - notChecked[k];
+            }
+            string where = card.Key + " source " + source.ToString(CultureInfo.InvariantCulture);
+            if (!any)
+            {
+                if (started > 0)
+                    r.Skipped.Add(where + ": started, but no kind of box (chip, gate, pin number, position code) is all checked yet");
                 return;
             }
             SourcePage src = n.Sources![source - 1];
@@ -197,31 +223,38 @@ namespace RetroSchematic.Model
             string name = Path.GetFileNameWithoutExtension(card.Key) + "-s" + source.ToString(CultureInfo.InvariantCulture);
             File.Copy(picture, Path.Combine(folder, name + ".png"), true);
 
-            StringBuilder objects = new(), rejected = new();
+            StringBuilder objects = new(), rejected = new(), labelled = new();
             for (int i = 0; i < boxes.Count; i++)
             {
                 ReviewBox b = boxes[i];
-                bool gate = b.Kind == ReviewBoxes.KindGate;
-                if (b.Source != source || ReviewBoxes.IsText(b.Kind) || (gate ? !gates : !chips))
+                int k = Array.IndexOf(s_reviewKinds, b.Kind);
+                if (b.Source != source || k < 0 || !done[k])
                     continue;
                 if (b.State == ReviewState.Rejected)
                 {
-                    rejected.Append(rejected.Length > 0 ? ",\n    " : "").Append(Box(b, null));
+                    rejected.Append(rejected.Length > 0 ? ",\n    " : "").Append(Box(b, s_classes[k], null));
                     r.Rejected++;
+                    continue;
                 }
-                else if (b.State == ReviewState.Accepted || b.State == ReviewState.Fixed || b.State == ReviewState.Added)
-                {
-                    objects.Append(objects.Length > 0 ? ",\n    " : "").Append(Box(b, gate ? GateKind(b) : null));
-                    if (gate)
-                        r.Gates++;
-                    else
-                        r.Chips++;
-                }
+                objects.Append(objects.Length > 0 ? ",\n    " : "").Append(Box(b, s_classes[k], k == 1 ? GateKind(b) : null));
+                if (k == 0)
+                    r.Chips++;
+                else if (k == 1)
+                    r.Gates++;
+                else if (k == 2)
+                    r.Pins++;
+                else
+                    r.Codes++;
+            }
+            for (int k = 0; k < 4; k++)
+            {
+                if (done[k])
+                    labelled.Append(labelled.Length > 0 ? ", " : "").Append('"').Append(s_classes[k]).Append('"');
             }
             StringBuilder sb = new();
             sb.Append("{\n  \"card\": ").Append(JsonSerializer.Serialize(card.Key, ReviewJsonContext.Default.String)).Append(",\n  \"source\": ").Append(source.ToString(CultureInfo.InvariantCulture));
             sb.Append(",\n  \"heldOut\": ").Append(held ? "true" : "false");
-            sb.Append(",\n  \"labelled\": [").Append(chips ? "\"chip\"" : "").Append(chips && gates ? ", " : "").Append(gates ? "\"gate\"" : "").Append(']');
+            sb.Append(",\n  \"labelled\": [").Append(labelled).Append(']');
             sb.Append(",\n  \"objects\": [\n    ").Append(objects).Append("\n  ]");
             sb.Append(",\n  \"rejected\": [\n    ").Append(rejected).Append("\n  ]\n}\n");
             File.WriteAllText(Path.Combine(folder, name + ".json"), sb.ToString());
@@ -231,9 +264,23 @@ namespace RetroSchematic.Model
                 r.TrainPages++;
         }
 
-        private static string Box(ReviewBox b, string? kind)
-            => string.Create(CultureInfo.InvariantCulture,
-                $"{{ \"cls\": \"{b.Kind}\", \"box\": [{Math.Round(b.X):0}, {Math.Round(b.Y):0}, {Math.Round(b.Width):0}, {Math.Round(b.Height):0}]{(kind != null ? ", \"kind\": \"" + kind + "\"" : "")} }}");
+        // a chip or gate box is checked once a person decided it; a pin number or position code
+        // box when a person decided it, or when the two readers agreed on its text and asked nothing
+        private static bool Checked(ReviewBox b)
+        {
+            if (b.State != ReviewState.NotChecked)
+                return true;
+            return ReviewBoxes.IsText(b.Kind) && b.Ask == null && b.Text != null && ReviewBoxes.IsTextOf(b.Kind, b.Text);
+        }
+
+        private static string Box(ReviewBox b, string cls, string? kind)
+        {
+            string text = "";
+            if (ReviewBoxes.IsText(b.Kind) && b.Text != null && b.State != ReviewState.Rejected)
+                text = ", \"text\": " + JsonSerializer.Serialize(b.Text, ReviewJsonContext.Default.String) + ", \"textBy\": \"" + (b.State == ReviewState.NotChecked ? "readers" : "person") + "\"";
+            return string.Create(CultureInfo.InvariantCulture,
+                $"{{ \"cls\": \"{cls}\", \"box\": [{Math.Round(b.X):0}, {Math.Round(b.Y):0}, {Math.Round(b.Width):0}, {Math.Round(b.Height):0}]{(kind != null ? ", \"kind\": \"" + kind + "\"" : "")}{text} }}");
+        }
 
         // only the page files this export writes (name.png and name.json) are removed
         private static void Empty(string folder)

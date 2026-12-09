@@ -103,7 +103,7 @@ def rebuild(onnx_path, pt_path, check_page):
 
 
 def measure(onnx_path, folder):
-    """Chip and gate finds of one detector on every page of a folder, counted only for the
+    """The finds of one detector (chips, gates, pin numbers, position codes) on every page of a folder, counted only for the
     classes each page is labelled for."""
     import cv2
     import detio, detnet
@@ -144,13 +144,14 @@ def record(readme, result):
             "(`tools/recognition/data/review-heldout.json`), counted only against the boxes the finder made and a\n" \
             "person checked: a missed chip nobody added is in no count. A round's model is not used by the app\n" \
             "until the owner says so (MCP `review_use_model`).\n\n" \
-            "| Round | Date | Training pages | Held-out pages | Old chip F1 | New chip F1 | Old gate F1 | New gate F1 | Model |\n" \
-            "|---|---|---|---|---|---|---|---|---|\n"
+            "| Round | Date | Training pages | Held-out pages | Old chip F1 | New chip F1 | Old gate F1 | New gate F1 | Old pin number F1 | New pin number F1 | Old code F1 | New code F1 | Model |\n" \
+            "|---|---|---|---|---|---|---|---|---|---|---|---|---|\n"
     def f1(side, c):
         v = result.get(side, {}).get("classes", {}).get(c)
         return "-" if v is None else f"{v['f1']:.3f} ({v['found']}/{v['truth']}, {v['extra']} extra)"
     line = f"| {CFG['round']} | {time.strftime('%Y-%m-%d')} | {result.get('trainPages', 0)} | {result.get('old', {}).get('pages', 0)} | " \
-           f"{f1('old', 'chip')} | {f1('new', 'chip')} | {f1('old', 'gate')} | {f1('new', 'gate')} | candidate, not in use |\n"
+           f"{f1('old', 'chip')} | {f1('new', 'chip')} | {f1('old', 'gate')} | {f1('new', 'gate')} | " \
+           f"{f1('old', 'pinnum')} | {f1('new', 'pinnum')} | {f1('old', 'poscode')} | {f1('new', 'poscode')} | candidate, not in use |\n"
     if not text.endswith("\n"):
         text += "\n"
     open(readme, "w", encoding="utf-8").write(text + line)
