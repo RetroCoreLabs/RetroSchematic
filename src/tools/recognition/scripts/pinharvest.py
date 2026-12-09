@@ -34,7 +34,27 @@ def pieces_of(g):
     for i in range(1, n):
         x, y, w, h, a = st[i]
         if MINH <= h <= MAXH and 2 <= w <= 40 and a >= 15:
-            out.append((int(x), int(y), int(w), int(h)))
+            out += split_wide(lab[y:y + h, x:x + w] == i, int(x), int(y))
+    return out
+
+
+def split_wide(m, x, y):
+    """A piece wider than SPLITW times its height (env, default 0 = never) is two digits touching:
+    cut it at the column with least ink in its middle half. Pin digits are about half as wide
+    as high, so two touching ones are about as wide as high."""
+    h, w = m.shape
+    f = float(os.environ.get("SPLITW", "0"))
+    if f <= 0 or w < f * h:
+        return [(x, y, w, h)]
+    col = m.sum(0)
+    lo, hi = w // 4, w - w // 4
+    c = lo + int(np.argmin(col[lo:hi]))
+    out = []
+    for a, b in ((0, c), (c, w)):
+        part = m[:, a:b]
+        rows = np.nonzero(part.any(1))[0]; cols = np.nonzero(part.any(0))[0]
+        if len(rows) and len(cols):
+            out.append((x + a + int(cols[0]), y + int(rows[0]), int(cols[-1] - cols[0] + 1), int(rows[-1] - rows[0] + 1)))
     return out
 
 
