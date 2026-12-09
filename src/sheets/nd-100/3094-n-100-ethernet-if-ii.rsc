@@ -2,8 +2,8 @@
   "format": "nd-netlist",
   "formatVersion": 1,
   "file": {
-    "revision": 19,
-    "modified": "2026-12-09T23:04:54Z"
+    "revision": 20,
+    "modified": "2026-12-09T23:14:25Z"
   },
   "sheet": {
     "id": "3094",
@@ -326,7 +326,936 @@
         "place": "http://norsk-data.com/hardware/nd-100/nd-324534.html",
         "confidence": "read",
         "quote": "picture nd-324534-C1.jpg on the board's page"
-      }
+      },
+      "corners": [
+        {
+          "x": 2574,
+          "y": 82
+        },
+        {
+          "x": 2566,
+          "y": 3342
+        },
+        {
+          "x": 48,
+          "y": 3329
+        },
+        {
+          "x": 67,
+          "y": 82
+        }
+      ],
+      "chips": [
+        {
+          "x": 428,
+          "y": 155,
+          "width": 184,
+          "height": 103,
+          "code": "31H",
+          "cells": "31G-H",
+          "state": "not-checked"
+        },
+        {
+          "x": 677,
+          "y": 158,
+          "width": 187,
+          "height": 124,
+          "code": "31G",
+          "cells": "30-31F-G",
+          "state": "not-checked"
+        },
+        {
+          "x": 1164,
+          "y": 160,
+          "width": 171,
+          "height": 143,
+          "code": "31E",
+          "cells": "30-31E",
+          "state": "not-checked"
+        },
+        {
+          "x": 1384,
+          "y": 162,
+          "width": 226,
+          "height": 141,
+          "code": "31D",
+          "cells": "30-31D",
+          "state": "not-checked"
+        },
+        {
+          "x": 1690,
+          "y": 162,
+          "width": 166,
+          "height": 102,
+          "code": "31C",
+          "cells": "31C",
+          "state": "not-checked"
+        },
+        {
+          "x": 1955,
+          "y": 203,
+          "width": 54,
+          "height": 81,
+          "code": "31B",
+          "cells": "30-31B",
+          "state": "not-checked"
+        },
+        {
+          "x": 2023,
+          "y": 327,
+          "width": 197,
+          "height": 108,
+          "code": "29B",
+          "cells": "29-30A-B",
+          "state": "not-checked"
+        },
+        {
+          "x": 2221,
+          "y": 411,
+          "width": 81,
+          "height": 61,
+          "code": "29A",
+          "cells": "28-29A",
+          "state": "not-checked"
+        },
+        {
+          "x": 2221,
+          "y": 472,
+          "width": 207,
+          "height": 52,
+          "code": "28A",
+          "cells": "28A",
+          "state": "not-checked"
+        },
+        {
+          "x": 2162,
+          "y": 203,
+          "width": 71,
+          "height": 81,
+          "code": "31A",
+          "cells": "30-31A",
+          "state": "not-checked"
+        },
+        {
+          "x": 359,
+          "y": 289,
+          "width": 560,
+          "height": 218,
+          "code": "29G",
+          "cells": "28-30G-H",
+          "state": "not-checked"
+        },
+        {
+          "x": 995,
+          "y": 319,
+          "width": 399,
+          "height": 175,
+          "code": "29E",
+          "cells": "28-29E",
+          "state": "not-checked"
+        },
+        {
+          "x": 1536,
+          "y": 304,
+          "width": 201,
+          "height": 54,
+          "code": "30C",
+          "cells": "30C-D",
+          "state": "not-checked"
+        },
+        {
+          "x": 1536,
+          "y": 358,
+          "width": 201,
+          "height": 106,
+          "code": "29C",
+          "cells": "29C-D",
+          "state": "not-checked"
+        },
+        {
+          "x": 405,
+          "y": 548,
+          "width": 223,
+          "height": 119,
+          "code": "27H",
+          "cells": "27G-H",
+          "state": "not-checked"
+        },
+        {
+          "x": 2023,
+          "y": 566,
+          "width": 74,
+          "height": 99,
+          "code": "27B",
+          "cells": "27B",
+          "state": "not-checked"
+        },
+        {
+          "x": 2098,
+          "y": 566,
+          "width": 98,
+          "height": 133,
+          "code": "27A",
+          "cells": "26-27A-B",
+          "state": "not-checked"
+        },
+        {
+          "x": 699,
+          "y": 569,
+          "width": 160,
+          "height": 311,
+          "code": "26G",
+          "cells": "25-27F-G",
+          "state": "not-checked"
+        },
+        {
+          "x": 902,
+          "y": 569,
+          "width": 181,
+          "height": 311,
+          "code": "26F",
+          "cells": "25-27F",
+          "state": "not-checked"
+        },
+        {
+          "x": 1084,
+          "y": 664,
+          "width": 51,
+          "height": 112,
+          "code": "26E",
+          "cells": "26E",
+          "state": "not-checked"
+        },
+        {
+          "x": 665,
+          "y": 880,
+          "width": 190,
+          "height": 77,
+          "code": "24G",
+          "cells": "24F-G",
+          "state": "not-checked"
+        },
+        {
+          "x": 899,
+          "y": 880,
+          "width": 188,
+          "height": 77,
+          "code": "24F",
+          "cells": "24F",
+          "state": "not-checked"
+        },
+        {
+          "x": 665,
+          "y": 981,
+          "width": 188,
+          "height": 80,
+          "code": "23G",
+          "cells": "23F-G",
+          "state": "not-checked"
+        },
+        {
+          "x": 902,
+          "y": 981,
+          "width": 232,
+          "height": 80,
+          "code": "23F",
+          "cells": "23E-F",
+          "state": "not-checked"
+        },
+        {
+          "x": 1413,
+          "y": 687,
+          "width": 446,
+          "height": 276,
+          "code": "25C",
+          "cells": "24-26C-D",
+          "state": "not-checked"
+        },
+        {
+          "x": 1859,
+          "y": 687,
+          "width": 58,
+          "height": 74,
+          "code": "26B",
+          "cells": "26B",
+          "state": "not-checked"
+        },
+        {
+          "x": 1428,
+          "y": 964,
+          "width": 250,
+          "height": 121,
+          "code": "23D",
+          "cells": "23C-D",
+          "state": "not-checked"
+        },
+        {
+          "x": 1413,
+          "y": 1085,
+          "width": 141,
+          "height": 100,
+          "code": "22D",
+          "cells": "21-22D",
+          "state": "not-checked"
+        },
+        {
+          "x": 1555,
+          "y": 1085,
+          "width": 55,
+          "height": 84,
+          "code": "22D",
+          "cells": "22D",
+          "state": "not-checked"
+        },
+        {
+          "x": 1428,
+          "y": 1186,
+          "width": 182,
+          "height": 86,
+          "code": "21D",
+          "cells": "21D",
+          "state": "not-checked"
+        },
+        {
+          "x": 1160,
+          "y": 683,
+          "width": 231,
+          "height": 204,
+          "code": "25E",
+          "cells": "25-26D-E",
+          "state": "not-checked"
+        },
+        {
+          "x": 414,
+          "y": 750,
+          "width": 206,
+          "height": 92,
+          "code": "25H",
+          "cells": "25G-H",
+          "state": "not-checked"
+        },
+        {
+          "x": 428,
+          "y": 842,
+          "width": 174,
+          "height": 133,
+          "code": "24H",
+          "cells": "24G-H",
+          "state": "not-checked"
+        },
+        {
+          "x": 439,
+          "y": 976,
+          "width": 162,
+          "height": 111,
+          "code": "23H",
+          "cells": "22-23G-H",
+          "state": "not-checked"
+        },
+        {
+          "x": 418,
+          "y": 1087,
+          "width": 182,
+          "height": 79,
+          "code": "22H",
+          "cells": "22G-H",
+          "state": "not-checked"
+        },
+        {
+          "x": 419,
+          "y": 1186,
+          "width": 184,
+          "height": 168,
+          "code": "20H",
+          "cells": "20-21G-H",
+          "state": "not-checked"
+        },
+        {
+          "x": 417,
+          "y": 1379,
+          "width": 185,
+          "height": 100,
+          "code": "19H",
+          "cells": "19G-H",
+          "state": "not-checked"
+        },
+        {
+          "x": 412,
+          "y": 1480,
+          "width": 137,
+          "height": 100,
+          "code": "18H",
+          "cells": "18H",
+          "state": "not-checked"
+        },
+        {
+          "x": 550,
+          "y": 1480,
+          "width": 70,
+          "height": 100,
+          "code": "18G",
+          "cells": "18G",
+          "state": "not-checked"
+        },
+        {
+          "x": 421,
+          "y": 1581,
+          "width": 181,
+          "height": 79,
+          "code": "17H",
+          "cells": "17G-H",
+          "state": "not-checked"
+        },
+        {
+          "x": 1153,
+          "y": 984,
+          "width": 248,
+          "height": 86,
+          "code": "23E",
+          "cells": "23D-E",
+          "state": "not-checked"
+        },
+        {
+          "x": 1153,
+          "y": 1087,
+          "width": 223,
+          "height": 168,
+          "code": "21E",
+          "cells": "21-22E",
+          "state": "not-checked"
+        },
+        {
+          "x": 1706,
+          "y": 1078,
+          "width": 90,
+          "height": 197,
+          "code": "21C",
+          "cells": "21-22C",
+          "state": "not-checked"
+        },
+        {
+          "x": 664,
+          "y": 1084,
+          "width": 193,
+          "height": 98,
+          "code": "22G",
+          "cells": "21-22F-G",
+          "state": "not-checked"
+        },
+        {
+          "x": 664,
+          "y": 1182,
+          "width": 193,
+          "height": 76,
+          "code": "21G",
+          "cells": "21F-G",
+          "state": "not-checked"
+        },
+        {
+          "x": 664,
+          "y": 1281,
+          "width": 193,
+          "height": 87,
+          "code": "20G",
+          "cells": "20F-G",
+          "state": "not-checked"
+        },
+        {
+          "x": 891,
+          "y": 1157,
+          "width": 190,
+          "height": 114,
+          "code": "21F",
+          "cells": "21F",
+          "state": "not-checked"
+        },
+        {
+          "x": 1982,
+          "y": 1300,
+          "width": 400,
+          "height": 263,
+          "code": "19A",
+          "cells": "18-20A-B",
+          "state": "not-checked"
+        },
+        {
+          "x": 664,
+          "y": 1384,
+          "width": 140,
+          "height": 98,
+          "code": "19G",
+          "cells": "19G",
+          "state": "not-checked"
+        },
+        {
+          "x": 804,
+          "y": 1384,
+          "width": 49,
+          "height": 70,
+          "code": "19F",
+          "cells": "19F",
+          "state": "not-checked"
+        },
+        {
+          "x": 664,
+          "y": 1482,
+          "width": 190,
+          "height": 182,
+          "code": "17G",
+          "cells": "17-18F-G",
+          "state": "not-checked"
+        },
+        {
+          "x": 930,
+          "y": 1385,
+          "width": 193,
+          "height": 77,
+          "code": "19F",
+          "cells": "19E-F",
+          "state": "not-checked"
+        },
+        {
+          "x": 930,
+          "y": 1483,
+          "width": 175,
+          "height": 83,
+          "code": "18F",
+          "cells": "18E-F",
+          "state": "not-checked"
+        },
+        {
+          "x": 1145,
+          "y": 1385,
+          "width": 739,
+          "height": 299,
+          "code": "18D",
+          "cells": "17-19C-E",
+          "state": "not-checked"
+        },
+        {
+          "x": 2181,
+          "y": 1677,
+          "width": 201,
+          "height": 102,
+          "code": "16A",
+          "cells": "16A",
+          "state": "not-checked"
+        },
+        {
+          "x": 1974,
+          "y": 1779,
+          "width": 403,
+          "height": 228,
+          "code": "14A",
+          "cells": "14-15A-B",
+          "state": "not-checked"
+        },
+        {
+          "x": 1611,
+          "y": 2007,
+          "width": 336,
+          "height": 118,
+          "code": "13C",
+          "cells": "12-13B-C",
+          "state": "not-checked"
+        },
+        {
+          "x": 1972,
+          "y": 2007,
+          "width": 408,
+          "height": 118,
+          "code": "13A",
+          "cells": "12-13A-B",
+          "state": "not-checked"
+        },
+        {
+          "x": 1984,
+          "y": 2126,
+          "width": 165,
+          "height": 150,
+          "code": "11B",
+          "cells": "11-12B",
+          "state": "not-checked"
+        },
+        {
+          "x": 926,
+          "y": 1652,
+          "width": 141,
+          "height": 119,
+          "code": "16F",
+          "cells": "16F",
+          "state": "not-checked"
+        },
+        {
+          "x": 443,
+          "y": 1685,
+          "width": 159,
+          "height": 109,
+          "code": "16H",
+          "cells": "15-16G-H",
+          "state": "not-checked"
+        },
+        {
+          "x": 406,
+          "y": 1795,
+          "width": 181,
+          "height": 263,
+          "code": "14H",
+          "cells": "13-15G-H",
+          "state": "not-checked"
+        },
+        {
+          "x": 664,
+          "y": 1690,
+          "width": 187,
+          "height": 80,
+          "code": "16G",
+          "cells": "16F-G",
+          "state": "not-checked"
+        },
+        {
+          "x": 648,
+          "y": 1773,
+          "width": 187,
+          "height": 92,
+          "code": "15G",
+          "cells": "15G",
+          "state": "not-checked"
+        },
+        {
+          "x": 1662,
+          "y": 1799,
+          "width": 241,
+          "height": 68,
+          "code": "15C",
+          "cells": "15C",
+          "state": "not-checked"
+        },
+        {
+          "x": 930,
+          "y": 1785,
+          "width": 172,
+          "height": 80,
+          "code": "15F",
+          "cells": "15E-F",
+          "state": "not-checked"
+        },
+        {
+          "x": 1151,
+          "y": 1786,
+          "width": 241,
+          "height": 86,
+          "code": "15E",
+          "cells": "15D-E",
+          "state": "not-checked"
+        },
+        {
+          "x": 657,
+          "y": 1984,
+          "width": 178,
+          "height": 96,
+          "code": "13G",
+          "cells": "13G",
+          "state": "not-checked"
+        },
+        {
+          "x": 876,
+          "y": 1984,
+          "width": 241,
+          "height": 197,
+          "code": "12F",
+          "cells": "12-13E-F",
+          "state": "not-checked"
+        },
+        {
+          "x": 1262,
+          "y": 1987,
+          "width": 324,
+          "height": 158,
+          "code": "13D",
+          "cells": "12-13D-E",
+          "state": "not-checked"
+        },
+        {
+          "x": 136,
+          "y": 2120,
+          "width": 245,
+          "height": 567,
+          "code": "9H",
+          "cells": "8-11H-J",
+          "state": "not-checked"
+        },
+        {
+          "x": 1697,
+          "y": 2173,
+          "width": 144,
+          "height": 100,
+          "code": "11C",
+          "cells": "11C",
+          "state": "not-checked"
+        },
+        {
+          "x": 1418,
+          "y": 2190,
+          "width": 187,
+          "height": 83,
+          "code": "11D",
+          "cells": "11D",
+          "state": "not-checked"
+        },
+        {
+          "x": 1139,
+          "y": 2199,
+          "width": 182,
+          "height": 71,
+          "code": "11E",
+          "cells": "11E",
+          "state": "not-checked"
+        },
+        {
+          "x": 1141,
+          "y": 2291,
+          "width": 179,
+          "height": 68,
+          "code": "10E",
+          "cells": "10E",
+          "state": "not-checked"
+        },
+        {
+          "x": 1176,
+          "y": 2360,
+          "width": 144,
+          "height": 112,
+          "code": "9E",
+          "cells": "9E",
+          "state": "not-checked"
+        },
+        {
+          "x": 1321,
+          "y": 2385,
+          "width": 71,
+          "height": 87,
+          "code": "9D",
+          "cells": "9D",
+          "state": "not-checked"
+        },
+        {
+          "x": 1412,
+          "y": 2303,
+          "width": 177,
+          "height": 90,
+          "code": "10D",
+          "cells": "10D",
+          "state": "not-checked"
+        },
+        {
+          "x": 1412,
+          "y": 2487,
+          "width": 242,
+          "height": 237,
+          "code": "7D",
+          "cells": "7-8C-D",
+          "state": "not-checked"
+        },
+        {
+          "x": 1412,
+          "y": 2739,
+          "width": 188,
+          "height": 130,
+          "code": "5D",
+          "cells": "5-6D",
+          "state": "not-checked"
+        },
+        {
+          "x": 661,
+          "y": 2285,
+          "width": 181,
+          "height": 86,
+          "code": "10G",
+          "cells": "10F-G",
+          "state": "not-checked"
+        },
+        {
+          "x": 1674,
+          "y": 2290,
+          "width": 185,
+          "height": 73,
+          "code": "10C",
+          "cells": "10C",
+          "state": "not-checked"
+        },
+        {
+          "x": 1674,
+          "y": 2399,
+          "width": 185,
+          "height": 76,
+          "code": "9C",
+          "cells": "9C",
+          "state": "not-checked"
+        },
+        {
+          "x": 1918,
+          "y": 2290,
+          "width": 241,
+          "height": 190,
+          "code": "9B",
+          "cells": "9-10B",
+          "state": "not-checked"
+        },
+        {
+          "x": 2193,
+          "y": 2290,
+          "width": 196,
+          "height": 190,
+          "code": "9A",
+          "cells": "9-10A",
+          "state": "not-checked"
+        },
+        {
+          "x": 1931,
+          "y": 2498,
+          "width": 484,
+          "height": 377,
+          "code": "6A",
+          "cells": "5-8A-B",
+          "state": "not-checked"
+        },
+        {
+          "x": 1918,
+          "y": 2967,
+          "width": 245,
+          "height": 114,
+          "code": "3B",
+          "cells": "3B",
+          "state": "not-checked"
+        },
+        {
+          "x": 2189,
+          "y": 2875,
+          "width": 235,
+          "height": 206,
+          "code": "4A",
+          "cells": "3-4A",
+          "state": "not-checked"
+        },
+        {
+          "x": 1896,
+          "y": 3102,
+          "width": 191,
+          "height": 201,
+          "code": "1B",
+          "cells": "1-2B",
+          "state": "not-checked"
+        },
+        {
+          "x": 2190,
+          "y": 3102,
+          "width": 191,
+          "height": 201,
+          "code": "1A",
+          "cells": "1-2A",
+          "state": "not-checked"
+        },
+        {
+          "x": 905,
+          "y": 2420,
+          "width": 166,
+          "height": 153,
+          "code": "8F",
+          "cells": "8-9F",
+          "state": "not-checked"
+        },
+        {
+          "x": 914,
+          "y": 2574,
+          "width": 121,
+          "height": 121,
+          "code": "7F",
+          "cells": "7F",
+          "state": "not-checked"
+        },
+        {
+          "x": 446,
+          "y": 2454,
+          "width": 165,
+          "height": 134,
+          "code": "8H",
+          "cells": "8G-H",
+          "state": "not-checked"
+        },
+        {
+          "x": 661,
+          "y": 2477,
+          "width": 179,
+          "height": 96,
+          "code": "8G",
+          "cells": "8F-G",
+          "state": "not-checked"
+        },
+        {
+          "x": 1129,
+          "y": 2596,
+          "width": 193,
+          "height": 206,
+          "code": "6E",
+          "cells": "6-7E",
+          "state": "not-checked"
+        },
+        {
+          "x": 411,
+          "y": 2638,
+          "width": 73,
+          "height": 57,
+          "code": "7H",
+          "cells": "6-7H",
+          "state": "not-checked"
+        },
+        {
+          "x": 904,
+          "y": 2795,
+          "width": 171,
+          "height": 96,
+          "code": "5F",
+          "cells": "5F",
+          "state": "not-checked"
+        },
+        {
+          "x": 1663,
+          "y": 2901,
+          "width": 231,
+          "height": 74,
+          "code": "4C",
+          "cells": "4C",
+          "state": "not-checked"
+        },
+        {
+          "x": 1157,
+          "y": 2894,
+          "width": 162,
+          "height": 191,
+          "code": "3E",
+          "cells": "3-4E",
+          "state": "not-checked"
+        },
+        {
+          "x": 1423,
+          "y": 2997,
+          "width": 168,
+          "height": 193,
+          "code": "2D",
+          "cells": "2-3D",
+          "state": "not-checked"
+        },
+        {
+          "x": 1672,
+          "y": 3108,
+          "width": 165,
+          "height": 185,
+          "code": "1C",
+          "cells": "1-2C",
+          "state": "not-checked"
+        }
+      ]
     },
     {
       "file": "3094-n-100-ethernet-if-ii-files/photos/324534-solder-side-C.jpg",
@@ -352,7 +1281,818 @@
         "place": "http://norsk-data.com/hardware/nd-100/nd-324534.html",
         "confidence": "read",
         "quote": "picture nd-324534-E1.jpg on the board's page"
-      }
+      },
+      "corners": [
+        {
+          "x": 2371,
+          "y": 83
+        },
+        {
+          "x": 2379,
+          "y": 3094
+        },
+        {
+          "x": 49,
+          "y": 3095
+        },
+        {
+          "x": 49,
+          "y": 84
+        }
+      ],
+      "chips": [
+        {
+          "x": 1882,
+          "y": 186,
+          "width": 74,
+          "height": 78,
+          "code": "31B",
+          "cells": "30-31B",
+          "state": "not-checked"
+        },
+        {
+          "x": 2313,
+          "y": 160,
+          "width": 78,
+          "height": 281,
+          "code": "30A",
+          "state": "not-checked"
+        },
+        {
+          "x": 394,
+          "y": 150,
+          "width": 178,
+          "height": 83,
+          "code": "31H",
+          "cells": "31G-H",
+          "state": "not-checked"
+        },
+        {
+          "x": 628,
+          "y": 152,
+          "width": 150,
+          "height": 116,
+          "code": "31G",
+          "cells": "30-31F-G",
+          "state": "not-checked"
+        },
+        {
+          "x": 1067,
+          "y": 156,
+          "width": 148,
+          "height": 127,
+          "code": "31E",
+          "cells": "30-31E",
+          "state": "not-checked"
+        },
+        {
+          "x": 1316,
+          "y": 156,
+          "width": 173,
+          "height": 117,
+          "code": "31D",
+          "cells": "30-31D",
+          "state": "not-checked"
+        },
+        {
+          "x": 328,
+          "y": 298,
+          "width": 556,
+          "height": 158,
+          "code": "29G",
+          "cells": "29-30F-H",
+          "state": "not-checked"
+        },
+        {
+          "x": 1088,
+          "y": 304,
+          "width": 544,
+          "height": 159,
+          "code": "29D",
+          "cells": "28-29C-E",
+          "state": "not-checked"
+        },
+        {
+          "x": 1799,
+          "y": 309,
+          "width": 273,
+          "height": 83,
+          "code": "29B",
+          "cells": "29-30A-B",
+          "state": "not-checked"
+        },
+        {
+          "x": 2074,
+          "y": 394,
+          "width": 190,
+          "height": 98,
+          "code": "28A",
+          "cells": "28-29A",
+          "state": "not-checked"
+        },
+        {
+          "x": 821,
+          "y": 537,
+          "width": 182,
+          "height": 154,
+          "code": "27F",
+          "cells": "26-27F",
+          "state": "not-checked"
+        },
+        {
+          "x": 1004,
+          "y": 623,
+          "width": 52,
+          "height": 68,
+          "code": "26E",
+          "cells": "26E",
+          "state": "not-checked"
+        },
+        {
+          "x": 1078,
+          "y": 581,
+          "width": 212,
+          "height": 229,
+          "code": "26E",
+          "cells": "25-26D-E",
+          "state": "not-checked"
+        },
+        {
+          "x": 387,
+          "y": 517,
+          "width": 191,
+          "height": 91,
+          "code": "27H",
+          "cells": "27G-H",
+          "state": "not-checked"
+        },
+        {
+          "x": 1855,
+          "y": 531,
+          "width": 143,
+          "height": 120,
+          "code": "27B",
+          "cells": "26-27A-B",
+          "state": "not-checked"
+        },
+        {
+          "x": 625,
+          "y": 535,
+          "width": 155,
+          "height": 178,
+          "code": "26G",
+          "cells": "26-27F-G",
+          "state": "not-checked"
+        },
+        {
+          "x": 1325,
+          "y": 635,
+          "width": 387,
+          "height": 273,
+          "code": "25C",
+          "cells": "24-26C-D",
+          "state": "not-checked"
+        },
+        {
+          "x": 1713,
+          "y": 635,
+          "width": 54,
+          "height": 82,
+          "code": "26B",
+          "cells": "26B",
+          "state": "not-checked"
+        },
+        {
+          "x": 1298,
+          "y": 908,
+          "width": 164,
+          "height": 183,
+          "code": "22D",
+          "cells": "22-23D",
+          "state": "not-checked"
+        },
+        {
+          "x": 1463,
+          "y": 908,
+          "width": 63,
+          "height": 78,
+          "code": "23C",
+          "cells": "23C-D",
+          "state": "not-checked"
+        },
+        {
+          "x": 1330,
+          "y": 1092,
+          "width": 158,
+          "height": 90,
+          "code": "21D",
+          "cells": "21D",
+          "state": "not-checked"
+        },
+        {
+          "x": 406,
+          "y": 710,
+          "width": 147,
+          "height": 189,
+          "code": "24H",
+          "cells": "24-25G-H",
+          "state": "not-checked"
+        },
+        {
+          "x": 389,
+          "y": 900,
+          "width": 170,
+          "height": 91,
+          "code": "23H",
+          "cells": "23G-H",
+          "state": "not-checked"
+        },
+        {
+          "x": 382,
+          "y": 992,
+          "width": 171,
+          "height": 83,
+          "code": "22H",
+          "cells": "22G-H",
+          "state": "not-checked"
+        },
+        {
+          "x": 382,
+          "y": 1096,
+          "width": 174,
+          "height": 177,
+          "code": "20H",
+          "cells": "20-21G-H",
+          "state": "not-checked"
+        },
+        {
+          "x": 619,
+          "y": 724,
+          "width": 164,
+          "height": 156,
+          "code": "25G",
+          "cells": "24-25F-G",
+          "state": "not-checked"
+        },
+        {
+          "x": 619,
+          "y": 901,
+          "width": 181,
+          "height": 74,
+          "code": "23G",
+          "cells": "23F-G",
+          "state": "not-checked"
+        },
+        {
+          "x": 619,
+          "y": 1006,
+          "width": 164,
+          "height": 82,
+          "code": "22G",
+          "cells": "22F-G",
+          "state": "not-checked"
+        },
+        {
+          "x": 619,
+          "y": 1089,
+          "width": 166,
+          "height": 86,
+          "code": "21G",
+          "cells": "21F-G",
+          "state": "not-checked"
+        },
+        {
+          "x": 833,
+          "y": 727,
+          "width": 175,
+          "height": 177,
+          "code": "24F",
+          "cells": "24-25F",
+          "state": "not-checked"
+        },
+        {
+          "x": 820,
+          "y": 904,
+          "width": 228,
+          "height": 113,
+          "code": "23F",
+          "cells": "22-23E-F",
+          "state": "not-checked"
+        },
+        {
+          "x": 1869,
+          "y": 794,
+          "width": 85,
+          "height": 62,
+          "code": "24B",
+          "cells": "24B",
+          "state": "not-checked"
+        },
+        {
+          "x": 1882,
+          "y": 856,
+          "width": 71,
+          "height": 50,
+          "code": "24B",
+          "cells": "23-24B",
+          "state": "not-checked"
+        },
+        {
+          "x": 1070,
+          "y": 916,
+          "width": 223,
+          "height": 262,
+          "code": "22E",
+          "cells": "21-23D-E",
+          "state": "not-checked"
+        },
+        {
+          "x": 1550,
+          "y": 1061,
+          "width": 141,
+          "height": 122,
+          "code": "21C",
+          "cells": "21C",
+          "state": "not-checked"
+        },
+        {
+          "x": 1692,
+          "y": 1096,
+          "width": 74,
+          "height": 87,
+          "code": "21B",
+          "cells": "21B-C",
+          "state": "not-checked"
+        },
+        {
+          "x": 829,
+          "y": 1069,
+          "width": 205,
+          "height": 113,
+          "code": "21F",
+          "cells": "21E-F",
+          "state": "not-checked"
+        },
+        {
+          "x": 620,
+          "y": 1182,
+          "width": 173,
+          "height": 74,
+          "code": "20G",
+          "cells": "20F-G",
+          "state": "not-checked"
+        },
+        {
+          "x": 620,
+          "y": 1270,
+          "width": 173,
+          "height": 79,
+          "code": "19G",
+          "cells": "19F-G",
+          "state": "not-checked"
+        },
+        {
+          "x": 620,
+          "y": 1382,
+          "width": 173,
+          "height": 166,
+          "code": "17G",
+          "cells": "17-18F-G",
+          "state": "not-checked"
+        },
+        {
+          "x": 2047,
+          "y": 1196,
+          "width": 155,
+          "height": 70,
+          "code": "20A",
+          "cells": "20A",
+          "state": "not-checked"
+        },
+        {
+          "x": 2047,
+          "y": 1266,
+          "width": 155,
+          "height": 102,
+          "code": "19A",
+          "cells": "19A",
+          "state": "not-checked"
+        },
+        {
+          "x": 2308,
+          "y": 1282,
+          "width": 71,
+          "height": 113,
+          "code": "19A",
+          "cells": "18-19A",
+          "state": "not-checked"
+        },
+        {
+          "x": 2308,
+          "y": 1592,
+          "width": 71,
+          "height": 70,
+          "code": "16A",
+          "cells": "15-16A",
+          "state": "not-checked"
+        },
+        {
+          "x": 393,
+          "y": 1285,
+          "width": 163,
+          "height": 167,
+          "code": "18H",
+          "cells": "18-19G-H",
+          "state": "not-checked"
+        },
+        {
+          "x": 352,
+          "y": 1469,
+          "width": 224,
+          "height": 268,
+          "code": "16H",
+          "cells": "15-17G-H",
+          "state": "not-checked"
+        },
+        {
+          "x": 366,
+          "y": 1738,
+          "width": 117,
+          "height": 185,
+          "code": "14H",
+          "cells": "13-14H",
+          "state": "not-checked"
+        },
+        {
+          "x": 863,
+          "y": 1288,
+          "width": 178,
+          "height": 158,
+          "code": "18F",
+          "cells": "18-19E-F",
+          "state": "not-checked"
+        },
+        {
+          "x": 1069,
+          "y": 1312,
+          "width": 693,
+          "height": 191,
+          "code": "18D",
+          "cells": "17-19C-E",
+          "state": "not-checked"
+        },
+        {
+          "x": 1834,
+          "y": 1312,
+          "width": 148,
+          "height": 136,
+          "code": "18B",
+          "cells": "18-19B",
+          "state": "not-checked"
+        },
+        {
+          "x": 1870,
+          "y": 1448,
+          "width": 118,
+          "height": 55,
+          "code": "17B",
+          "cells": "17B",
+          "state": "not-checked"
+        },
+        {
+          "x": 2045,
+          "y": 1561,
+          "width": 158,
+          "height": 460,
+          "code": "14A",
+          "cells": "12-15A",
+          "state": "not-checked"
+        },
+        {
+          "x": 2203,
+          "y": 1657,
+          "width": 45,
+          "height": 86,
+          "code": "15A",
+          "cells": "15A",
+          "state": "not-checked"
+        },
+        {
+          "x": 2016,
+          "y": 2089,
+          "width": 201,
+          "height": 210,
+          "code": "10A",
+          "cells": "9-10A",
+          "state": "not-checked"
+        },
+        {
+          "x": 2022,
+          "y": 2577,
+          "width": 227,
+          "height": 294,
+          "code": "4A",
+          "cells": "3-5A",
+          "state": "not-checked"
+        },
+        {
+          "x": 862,
+          "y": 1565,
+          "width": 167,
+          "height": 173,
+          "code": "15F",
+          "cells": "15-16E-F",
+          "state": "not-checked"
+        },
+        {
+          "x": 627,
+          "y": 1555,
+          "width": 158,
+          "height": 83,
+          "code": "16G",
+          "cells": "16F-G",
+          "state": "not-checked"
+        },
+        {
+          "x": 613,
+          "y": 1658,
+          "width": 171,
+          "height": 64,
+          "code": "15G",
+          "cells": "15F-G",
+          "state": "not-checked"
+        },
+        {
+          "x": 1075,
+          "y": 1658,
+          "width": 212,
+          "height": 81,
+          "code": "15E",
+          "cells": "15D-E",
+          "state": "not-checked"
+        },
+        {
+          "x": 1550,
+          "y": 1659,
+          "width": 216,
+          "height": 79,
+          "code": "15C",
+          "cells": "15B-C",
+          "state": "not-checked"
+        },
+        {
+          "x": 294,
+          "y": 1808,
+          "width": 51,
+          "height": 155,
+          "code": "13H",
+          "cells": "12-13H",
+          "state": "not-checked"
+        },
+        {
+          "x": 231,
+          "y": 1963,
+          "width": 160,
+          "height": 139,
+          "code": "11H",
+          "cells": "11-12H",
+          "state": "not-checked"
+        },
+        {
+          "x": 177,
+          "y": 2103,
+          "width": 137,
+          "height": 64,
+          "code": "10H",
+          "cells": "10H-J",
+          "state": "not-checked"
+        },
+        {
+          "x": 239,
+          "y": 2208,
+          "width": 145,
+          "height": 132,
+          "code": "9H",
+          "cells": "8-9H",
+          "state": "not-checked"
+        },
+        {
+          "x": 377,
+          "y": 2407,
+          "width": 74,
+          "height": 86,
+          "code": "7H",
+          "cells": "7H",
+          "state": "not-checked"
+        },
+        {
+          "x": 1179,
+          "y": 1836,
+          "width": 296,
+          "height": 159,
+          "code": "13D",
+          "cells": "12-13D",
+          "state": "not-checked"
+        },
+        {
+          "x": 1511,
+          "y": 1861,
+          "width": 158,
+          "height": 113,
+          "code": "13C",
+          "cells": "12-13C",
+          "state": "not-checked"
+        },
+        {
+          "x": 612,
+          "y": 1843,
+          "width": 166,
+          "height": 110,
+          "code": "13G",
+          "cells": "12-13F-G",
+          "state": "not-checked"
+        },
+        {
+          "x": 827,
+          "y": 1843,
+          "width": 216,
+          "height": 174,
+          "code": "12F",
+          "cells": "12-13E-F",
+          "state": "not-checked"
+        },
+        {
+          "x": 1066,
+          "y": 2030,
+          "width": 148,
+          "height": 185,
+          "code": "10E",
+          "cells": "10-11E",
+          "state": "not-checked"
+        },
+        {
+          "x": 1066,
+          "y": 2215,
+          "width": 212,
+          "height": 81,
+          "code": "9E",
+          "cells": "9D-E",
+          "state": "not-checked"
+        },
+        {
+          "x": 1317,
+          "y": 2030,
+          "width": 229,
+          "height": 632,
+          "code": "8D",
+          "cells": "6-10C-D",
+          "state": "not-checked"
+        },
+        {
+          "x": 1562,
+          "y": 2030,
+          "width": 163,
+          "height": 68,
+          "code": "11C",
+          "cells": "11C",
+          "state": "not-checked"
+        },
+        {
+          "x": 1548,
+          "y": 2112,
+          "width": 218,
+          "height": 362,
+          "code": "9C",
+          "cells": "7-10B-C",
+          "state": "not-checked"
+        },
+        {
+          "x": 1548,
+          "y": 2497,
+          "width": 218,
+          "height": 78,
+          "code": "6C",
+          "cells": "6B-C",
+          "state": "not-checked"
+        },
+        {
+          "x": 619,
+          "y": 2123,
+          "width": 168,
+          "height": 81,
+          "code": "10G",
+          "cells": "10F-G",
+          "state": "not-checked"
+        },
+        {
+          "x": 827,
+          "y": 2205,
+          "width": 216,
+          "height": 308,
+          "code": "8F",
+          "cells": "7-9E-F",
+          "state": "not-checked"
+        },
+        {
+          "x": 617,
+          "y": 2277,
+          "width": 171,
+          "height": 114,
+          "code": "8G",
+          "cells": "8-9F-G",
+          "state": "not-checked"
+        },
+        {
+          "x": 1067,
+          "y": 2403,
+          "width": 162,
+          "height": 174,
+          "code": "7E",
+          "cells": "6-7E",
+          "state": "not-checked"
+        },
+        {
+          "x": 840,
+          "y": 2591,
+          "width": 168,
+          "height": 101,
+          "code": "5F",
+          "cells": "5F",
+          "state": "not-checked"
+        },
+        {
+          "x": 1540,
+          "y": 2655,
+          "width": 183,
+          "height": 113,
+          "code": "4C",
+          "cells": "4C",
+          "state": "not-checked"
+        },
+        {
+          "x": 1063,
+          "y": 2685,
+          "width": 163,
+          "height": 72,
+          "code": "4E",
+          "cells": "4E",
+          "state": "not-checked"
+        },
+        {
+          "x": 1063,
+          "y": 2758,
+          "width": 163,
+          "height": 101,
+          "code": "3E",
+          "cells": "3E",
+          "state": "not-checked"
+        },
+        {
+          "x": 1808,
+          "y": 2784,
+          "width": 148,
+          "height": 135,
+          "code": "3B",
+          "cells": "2-3B",
+          "state": "not-checked"
+        },
+        {
+          "x": 1957,
+          "y": 2784,
+          "width": 52,
+          "height": 85,
+          "code": "3A",
+          "cells": "3A-B",
+          "state": "not-checked"
+        },
+        {
+          "x": 1808,
+          "y": 2962,
+          "width": 151,
+          "height": 94,
+          "code": "1B",
+          "cells": "1B",
+          "state": "not-checked"
+        },
+        {
+          "x": 1320,
+          "y": 2781,
+          "width": 163,
+          "height": 174,
+          "code": "2D",
+          "cells": "2-3D",
+          "state": "not-checked"
+        },
+        {
+          "x": 1548,
+          "y": 2877,
+          "width": 155,
+          "height": 178,
+          "code": "1C",
+          "cells": "1-2C",
+          "state": "not-checked"
+        }
+      ]
     },
     {
       "file": "3094-n-100-ethernet-if-ii-files/photos/324534-solder-side-E.jpg",
