@@ -48,7 +48,12 @@ training round takes only the checked chip and gate boxes. In this order:
    the .onnx scores to 6e-6; trained further on the same 185 digits it reads 144 of the 158
    readable right-half pin numbers (the old network 120), 144 of all 207 right-half boxes (70 %).
    Same page, so too kind. Left: the 49 right-half boxes with no piece or a wrong piece count
-   (the piece finder), harvesting again with this reader, and an unseen card.
+   (the piece finder), harvesting again with this reader, and an unseen card. Harvest again with this reader
+   (2026-12-09, pages 61-63: kept 207, 89, 57): the page-62 sample by eye is better but still often
+   wrong - two digits joined in one piece read as one digit ("12" as 3), letters and symbol parts
+   read as digits ("10C" as 9, an F). A certainty limit (MINP=0.95) changes almost nothing: a network
+   that only ever saw digits is sure about anything. Next: a "not a digit" class trained on the
+   pieces of 1002 that lie in no pin box, and joined pieces split before reading.
 3. Wire finding in the app (lines, joining dots, connector circles), then a tracer that proposes
    connections, scored against the connections in the saved sheets (pin A joined to pin B).
 4. Each model retrainable from the app, a new one measured on unseen pages before it replaces
