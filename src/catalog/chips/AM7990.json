@@ -1,0 +1,411 @@
+{
+  "catalogFormat": "nd-chip",
+  "catalogFormatVersion": 1,
+  "id": "AM7990",
+  "family": "MOS LSI",
+  "title": "Am7990 Local Area Network Controller for Ethernet (LANCE)",
+  "package": "DIP-48",
+  "sources": [
+    {
+      "document": "AMD Am7990 Local Area Network Controller for Ethernet (LANCE) data sheet (data book section 1)",
+      "url": "http://bitsavers.trailing-edge.com/components/amd/Am7990/Am7990.pdf",
+      "pages": "1-4 (connection diagram), 1-5 (ordering information), 1-6 and 1-7 (pin description), 1-16 (bus acquisition timing note on RESET), 1-17 (programming: RAP, RDP, CSRs), 1-35 (ratings, DC characteristics)",
+      "familyUsed": "AM7990DC/PC"
+    },
+    {
+      "document": "AMD Ethernet/IEEE 802.3 Family 1994 Data Book, Am79C90 C-LANCE section",
+      "url": "http://bitsavers.trailing-edge.com/components/amd/_dataBooks/1994_AMD_Ethernet_IEEE_802.3_Family_Data_Book.pdf",
+      "pages": "1-2 (introduction: the Am7990 is NMOS)",
+      "familyUsed": "Am7990"
+    }
+  ],
+  "pins": [
+    {
+      "pin": 1,
+      "name": "VSS",
+      "role": "ground",
+      "text": "ground; pins 1 and 24 to be joined close to the chip (page 1-7)"
+    },
+    {
+      "pin": 2,
+      "name": "DAL7",
+      "role": "output",
+      "outputType": "three-state",
+      "text": "multiplexed address/data line, bidirectional three-state: low address bits in the address part, data in the data part; driven as bus master and as slave (page 1-6)"
+    },
+    {
+      "pin": 3,
+      "name": "DAL6",
+      "role": "output",
+      "outputType": "three-state",
+      "text": "multiplexed address/data line, bidirectional three-state: low address bits in the address part, data in the data part; driven as bus master and as slave (page 1-6)"
+    },
+    {
+      "pin": 4,
+      "name": "DAL5",
+      "role": "output",
+      "outputType": "three-state",
+      "text": "multiplexed address/data line, bidirectional three-state: low address bits in the address part, data in the data part; driven as bus master and as slave (page 1-6)"
+    },
+    {
+      "pin": 5,
+      "name": "DAL4",
+      "role": "output",
+      "outputType": "three-state",
+      "text": "multiplexed address/data line, bidirectional three-state: low address bits in the address part, data in the data part; driven as bus master and as slave (page 1-6)"
+    },
+    {
+      "pin": 6,
+      "name": "DAL3",
+      "role": "output",
+      "outputType": "three-state",
+      "text": "multiplexed address/data line, bidirectional three-state: low address bits in the address part, data in the data part; driven as bus master and as slave (page 1-6)"
+    },
+    {
+      "pin": 7,
+      "name": "DAL2",
+      "role": "output",
+      "outputType": "three-state",
+      "text": "multiplexed address/data line, bidirectional three-state: low address bits in the address part, data in the data part; driven as bus master and as slave (page 1-6)"
+    },
+    {
+      "pin": 8,
+      "name": "DAL1",
+      "role": "output",
+      "outputType": "three-state",
+      "text": "multiplexed address/data line, bidirectional three-state: low address bits in the address part, data in the data part; driven as bus master and as slave (page 1-6)"
+    },
+    {
+      "pin": 9,
+      "name": "DAL0",
+      "role": "output",
+      "outputType": "three-state",
+      "text": "multiplexed address/data line, bidirectional three-state: low address bits in the address part, data in the data part; driven as bus master and as slave (page 1-6)"
+    },
+    {
+      "pin": 10,
+      "name": "READ",
+      "role": "output",
+      "outputType": "three-state",
+      "text": "bidirectional three-state: as bus master an output, high = LANCE takes data off DAL, low = LANCE puts data on DAL; as slave an input, high = LANCE puts data on DAL, low = LANCE takes data off DAL (page 1-6)"
+    },
+    {
+      "pin": 11,
+      "name": "INTR",
+      "inverted": true,
+      "role": "output",
+      "outputType": "open-collector",
+      "text": "interrupt, open drain, active low: asserted while any of BABL, MERR, MISS, RINT, TINT, IDON in CSR0 is set and INEA (CSR0 bit 6) is 1 (page 1-7)"
+    },
+    {
+      "pin": 12,
+      "name": "DALI",
+      "inverted": true,
+      "role": "output",
+      "outputType": "three-state",
+      "text": "bus transceiver control: low during the data part of a READ transfer, high for a WRITE; driven only as bus master (page 1-7)"
+    },
+    {
+      "pin": 13,
+      "name": "DALO",
+      "inverted": true,
+      "role": "output",
+      "outputType": "three-state",
+      "text": "bus transceiver control: low while the LANCE drives the DAL lines (address part of a READ, whole WRITE); driven only as bus master (page 1-7)"
+    },
+    {
+      "pin": 14,
+      "name": "DAS",
+      "inverted": true,
+      "role": "output",
+      "outputType": "three-state",
+      "text": "data strobe, bidirectional three-state: high in the address part, low in the data part; driven only as bus master (pages 1-6, 1-7)"
+    },
+    {
+      "pin": 15,
+      "name": "BM0/BYTE",
+      "role": "output",
+      "outputType": "three-state",
+      "text": "CSR3 BCON = 0: byte mask BM0 (active low); BCON = 1: BYTE. Three-state, driven only as bus master (page 1-6)"
+    },
+    {
+      "pin": 16,
+      "name": "BM1/BUSAKO",
+      "inverted": true,
+      "role": "output",
+      "outputType": "three-state",
+      "text": "CSR3 BCON = 0: byte mask BM1; BCON = 1: BUSAKO, bus request daisy chain output (page 1-6)"
+    },
+    {
+      "pin": 17,
+      "name": "HOLD/BUSRQ",
+      "inverted": true,
+      "role": "output",
+      "outputType": "open-collector",
+      "text": "bus hold request, open drain, held low for the whole bus transaction; CSR3 BCON = 1 makes it BUSRQ with input sense (page 1-7)"
+    },
+    {
+      "pin": 18,
+      "name": "ALE/AS",
+      "barOver": "AS",
+      "role": "output",
+      "outputType": "three-state",
+      "text": "CSR3 ACON = 0: ALE, high-to-low in the address part, low in the data part; ACON = 1: AS, a low pulse in the address part whose rise strobes the address. Three-state, driven only as bus master (page 1-6)"
+    },
+    {
+      "pin": 19,
+      "name": "HLDA",
+      "inverted": true,
+      "role": "input",
+      "text": "bus hold acknowledge, response to HOLD; low makes the LANCE bus master (page 1-7)"
+    },
+    {
+      "pin": 20,
+      "name": "CS",
+      "inverted": true,
+      "role": "input",
+      "text": "chip select: LANCE is the slave of the transfer; must not be asserted while HLDA is low (page 1-6)"
+    },
+    {
+      "pin": 21,
+      "name": "ADR",
+      "role": "input",
+      "text": "register port select as slave: low = register data port (RDP), high = register address port (RAP); used only while CS is low (pages 1-6, 1-17)"
+    },
+    {
+      "pin": 22,
+      "name": "READY",
+      "inverted": true,
+      "role": "output",
+      "outputType": "open-collector",
+      "text": "open drain, bidirectional: as master an input (memory acknowledge); as slave an output asserted when data is on DAL (read) or about to be taken (write) (page 1-7)"
+    },
+    {
+      "pin": 23,
+      "name": "RESET",
+      "inverted": true,
+      "role": "input",
+      "async": true,
+      "active": "low",
+      "text": "reset: stops the LANCE, clears its logic, sets the CSR0 STOP bit; 3.3 kohm pull-up recommended; asynchronous (pages 1-7, 1-16)"
+    },
+    {
+      "pin": 24,
+      "name": "VSS",
+      "role": "ground",
+      "text": "ground (page 1-7)"
+    },
+    {
+      "pin": 25,
+      "name": "TCLK",
+      "role": "clock",
+      "edge": "rising",
+      "text": "transmit clock, 10 MHz (page 1-7)"
+    },
+    {
+      "pin": 26,
+      "name": "TENA",
+      "role": "output",
+      "outputType": "totem-pole",
+      "text": "transmit enable: when asserted, TX is valid (page 1-7)"
+    },
+    {
+      "pin": 27,
+      "name": "RCLK",
+      "role": "clock",
+      "edge": "rising",
+      "text": "receive clock, 10 MHz square wave synchronised to the receive data, active only while receiving (page 1-7)"
+    },
+    {
+      "pin": 28,
+      "name": "CLSN",
+      "role": "input",
+      "text": "collision: a collision is occurring on the channel (page 1-7)"
+    },
+    {
+      "pin": 29,
+      "name": "TX",
+      "role": "output",
+      "outputType": "totem-pole",
+      "text": "transmit output bit stream (page 1-7)"
+    },
+    {
+      "pin": 30,
+      "name": "RENA",
+      "role": "input",
+      "text": "receive enable: carrier present on the channel (page 1-7)"
+    },
+    {
+      "pin": 31,
+      "name": "RX",
+      "role": "input",
+      "text": "receive input bit stream (page 1-7)"
+    },
+    {
+      "pin": 32,
+      "name": "A23",
+      "role": "output",
+      "outputType": "three-state",
+      "text": "high-order address bit, three-state, driven only as bus master (page 1-6)"
+    },
+    {
+      "pin": 33,
+      "name": "A22",
+      "role": "output",
+      "outputType": "three-state",
+      "text": "high-order address bit, three-state, driven only as bus master (page 1-6)"
+    },
+    {
+      "pin": 34,
+      "name": "A21",
+      "role": "output",
+      "outputType": "three-state",
+      "text": "high-order address bit, three-state, driven only as bus master (page 1-6)"
+    },
+    {
+      "pin": 35,
+      "name": "A20",
+      "role": "output",
+      "outputType": "three-state",
+      "text": "high-order address bit, three-state, driven only as bus master (page 1-6)"
+    },
+    {
+      "pin": 36,
+      "name": "A19",
+      "role": "output",
+      "outputType": "three-state",
+      "text": "high-order address bit, three-state, driven only as bus master (page 1-6)"
+    },
+    {
+      "pin": 37,
+      "name": "A18",
+      "role": "output",
+      "outputType": "three-state",
+      "text": "high-order address bit, three-state, driven only as bus master (page 1-6)"
+    },
+    {
+      "pin": 38,
+      "name": "A17",
+      "role": "output",
+      "outputType": "three-state",
+      "text": "high-order address bit, three-state, driven only as bus master (page 1-6)"
+    },
+    {
+      "pin": 39,
+      "name": "A16",
+      "role": "output",
+      "outputType": "three-state",
+      "text": "high-order address bit, three-state, driven only as bus master (page 1-6)"
+    },
+    {
+      "pin": 40,
+      "name": "DAL15",
+      "role": "output",
+      "outputType": "three-state",
+      "text": "multiplexed address/data line, bidirectional three-state (page 1-6)"
+    },
+    {
+      "pin": 41,
+      "name": "DAL14",
+      "role": "output",
+      "outputType": "three-state",
+      "text": "multiplexed address/data line, bidirectional three-state (page 1-6)"
+    },
+    {
+      "pin": 42,
+      "name": "DAL13",
+      "role": "output",
+      "outputType": "three-state",
+      "text": "multiplexed address/data line, bidirectional three-state (page 1-6)"
+    },
+    {
+      "pin": 43,
+      "name": "DAL12",
+      "role": "output",
+      "outputType": "three-state",
+      "text": "multiplexed address/data line, bidirectional three-state (page 1-6)"
+    },
+    {
+      "pin": 44,
+      "name": "DAL11",
+      "role": "output",
+      "outputType": "three-state",
+      "text": "multiplexed address/data line, bidirectional three-state (page 1-6)"
+    },
+    {
+      "pin": 45,
+      "name": "DAL10",
+      "role": "output",
+      "outputType": "three-state",
+      "text": "multiplexed address/data line, bidirectional three-state (page 1-6)"
+    },
+    {
+      "pin": 46,
+      "name": "DAL9",
+      "role": "output",
+      "outputType": "three-state",
+      "text": "multiplexed address/data line, bidirectional three-state (page 1-6)"
+    },
+    {
+      "pin": 47,
+      "name": "DAL8",
+      "role": "output",
+      "outputType": "three-state",
+      "text": "multiplexed address/data line, bidirectional three-state (page 1-6)"
+    },
+    {
+      "pin": 48,
+      "name": "VCC",
+      "role": "power",
+      "voltage": "+5 V",
+      "text": "+5 V +-5% (page 1-7)"
+    }
+  ],
+  "functions": [
+    {
+      "output": "2-9,40-47,32-39",
+      "formula": null,
+      "text": "As bus master (after HOLD and HLDA): drives a 24-bit address on DAL0-DAL15 and A16-A23 with ALE/AS, then reads or writes 16-bit data on DAL with DAS, READ, DALI, DALO, byte selection on BM0/BM1 or BYTE, and waits for READY. Used to fetch the initialization block, the receive and transmit descriptor rings and the data buffers (pages 1-6, 1-7, 1-17)."
+    },
+    {
+      "output": "2-9,40-47",
+      "formula": null,
+      "text": "As bus slave (CS low): ADR high reaches the register address port RAP, ADR low the register data port RDP; the CSR picked by RAP bits 1:0 is read or written through RDP (page 1-17)."
+    },
+    {
+      "output": "29,26",
+      "formula": null,
+      "text": "Serial side: sends TX with TENA timed by TCLK, receives RX timed by RCLK while RENA is high, sees collisions on CLSN; connected to the Am7992B SIA (pages 1-4, 1-7)."
+    }
+  ],
+  "state": {
+    "type": "Ethernet controller",
+    "organisation": "RAP (register address port, bits 1:0 pick CSR0-CSR3, cleared by RESET) and four 16-bit control and status registers CSR0-CSR3; CSR1-CSR3 can be reached only while the CSR0 STOP bit is set. The rest of the set-up is read from memory: a 12-word initialization block (mode, physical address, logical address mask, ring addresses and lengths), receive and transmit descriptor rings of 4-word entries, and data buffers (page 1-17).",
+    "changesOn": "CPU writes through RAP/RDP as slave; the LANCE's own DMA; RESET",
+    "rules": [
+      "RESET: the LANCE stops, its logic is cleared and CSR0 STOP is set; it becomes a bus slave (pages 1-7, 1-16).",
+      "RAP keeps its value until rewritten (page 1-17).",
+      "With STOP not set, a read of CSR1-CSR3 returns READY with undefined data and a write is ignored (page 1-17)."
+    ]
+  },
+  "electrical": {
+    "outputLowMaxCurrentMa": null,
+    "outputHighMaxCurrentMa": null,
+    "outputMaxVoltageV": null,
+    "inputSchmitt": false,
+    "notes": "DC characteristics, commercial (page 1-35): VIL 0.8 V max, VIH 2 V min (also for RX and TCLK); VOL 0.5 V max at IOL 3.2 mA; VOH 2.4 V min at IOH -0.4 mA; input leakage +-10 uA; ICC 200 mA typ, 270 mA max. Capacitance max: input 10 pF, output 15 pF, I/O 20 pF. Operating range 0..70 C, VCC 4.75..5.25 V; 1.5 W dissipation (absolute maximum)."
+  },
+  "timing": [],
+  "timingLimits": [],
+  "unknown": [
+    "outputLowMaxCurrentMa and outputHighMaxCurrentMa: no recommended output current is given; 3.2 mA and -0.4 mA are only the VOL/VOH test conditions (page 1-35), so the fields are null.",
+    "Pin 15 BM0/BYTE has the bar over BM0 only (the first part, connection diagram page 1-4 and pin description page 1-6); the file format can mark only a barred end (barOver), so the pin carries no bar marking.",
+    "Whether TENA and TX are push-pull: the pin description calls them only Output; stored as totem-pole.",
+    "Contents of CSR1-CSR3 after reset are not given on the pages read."
+  ],
+  "notes": "Card 3094 (ND-100 Ethernet II). The data sheet scan on bitsavers (Am7990.pdf) has no date on the pages read. The switching characteristics (pages 1-36, 1-37) and the CSR bit tables (pages 1-18 on) were not transcribed into this file.",
+  "behaviour": {
+    "kind": "none",
+    "reason": "A programmable Ethernet controller with its own DMA: registers CSR0-CSR3, a microcoded transmit/receive state machine and descriptor ring handling in memory. The data sheet gives this as words, register tables and waveforms; a runnable model is a full controller emulation. The words are in pins[].text, functions and state."
+  }
+}

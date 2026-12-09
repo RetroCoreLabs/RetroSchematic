@@ -2,7 +2,7 @@
 
 # Chips
 
-Every chip in the chip catalogue (`catalog/chips`), 235 files. Each page holds the
+Every chip in the chip catalogue (`catalog/chips`), 240 files. Each page holds the
 pins, functions and timing read from the datasheet, with the page they came from, the
 symbol drawings, and the sheets that use the chip. The file format is in
 [the chip catalogue format](../../../catalog/chips/FORMAT.md).
@@ -12,6 +12,7 @@ symbol drawings, and the sheets that use the chip. The file format is in
 | [2107B](2107B.md) | 4096-bit (4K x 1) dynamic RAM, N-channel | DIP-22 |  |
 | [2532](2532.md) | Quad 80-bit static shift register (P-channel MOS) | DIP-16 |  |
 | [25LS2521](25LS2521.md) | Eight-bit equal-to comparator | DIP-20 |  |
+| [27512](27512.md) | 524288-bit (64K x 8) UV erasable PROM, 28-pin | DIP-28 |  |
 | [2764_2](2764_2.md) | 65536-bit (8K x 8) UV erasable PROM, 200 ns (2764-2) | DIP-28 |  |
 | [3101](3101.md) | 64-bit (16 x 4) bipolar RAM, open-collector outputs | DIP-16 |  |
 | [7400](7400.md) | Quadruple 2-input NAND gate | DIP-14 | 6 |
@@ -183,6 +184,7 @@ symbol drawings, and the sheets that use the chip. The file format is in
 | [74S260](74S260.md) | Dual 5-input positive-NOR gates | DIP-14 |  |
 | [74S280](74S280.md) | 9-bit odd/even parity generator/checker | DIP-14 |  |
 | [74S32](74S32.md) | Quadruple 2-input OR gate | DIP-14 |  |
+| [74S373](74S373.md) | Octal D-type transparent latches with 3-state outputs | DIP-20 |  |
 | [74S374](74S374.md) | Octal D-type edge-triggered flip-flops with 3-state outputs | DIP-20 |  |
 | [74S51](74S51.md) | Dual 2-wide 2-input AND-OR-INVERT gate | DIP-14 |  |
 | [74S64](74S64.md) | 4-2-3-2-input AND-OR-invert gates | DIP-14 |  |
@@ -214,10 +216,13 @@ symbol drawings, and the sheets that use the chip. The file format is in
 | [8835](8835.md) | Quad TRI-STATE party-line (bus) transceiver, inverting | DIP-16 |  |
 | [AD558](AD558.md) | Complete 8-bit digital-to-analog converter with input latch, reference and output amplifier | DIP-16 |  |
 | [AM29864](AM29864.md) | 9-bit bus transceiver, inverting, 3-state | DIP-24 |  |
+| [AM7990](AM7990.md) | Am7990 Local Area Network Controller for Ethernet (LANCE) | DIP-48 |  |
+| [AM7992B](AM7992B.md) | Am7992B Serial Interface Adapter (SIA): Manchester encoder/decoder for IEEE 802.3/Ethernet | DIP-24 |  |
 | [AM9517_4PC](AM9517_4PC.md) | Am9517A-4 multimode DMA controller, four channels, 4 MHz grade, molded (plastic) DIP | DIP-40 |  |
 | [COM2601](COM2601.md) | Universal synchronous receiver/transmitter (USRT) | DIP-40 | 1 |
 | [DC1035T](DC1035T.md) | 100 ns delay line with 10 ns taps | 14 pins (pins 1-14 as numbered on the ND drawings; case not known) |  |
 | [FD1797_02](FD1797_02.md) | Floppy disk formatter/controller, single and double density, true data bus, side select output (FD1797-02) | DIP-40 |  |
+| [HM51258P_10](HM51258P_10.md) | 262144-bit (256K x 1) static column dynamic RAM, CMOS, 16-pin, 100 ns (HM51258P-10) | DIP-16 (DP-16B) |  |
 | [HP5082_7433](HP5082_7433.md) | Three-digit seven-segment red LED display, one common cathode per digit | DIP-12 |  |
 | [ICL7660](ICL7660.md) | CMOS voltage converter (charge pump: positive supply to negative) | DIP-8 |  |
 | [MC14536BCP](MC14536BCP.md) | Programmable timer: 24-stage ripple counter with 1-of-16 stage select, oscillator and monostable (CMOS) | DIP-16 |  |

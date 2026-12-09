@@ -183,7 +183,9 @@ namespace RetroSchematic.Tests
             // "(/OE' AND DIR') ? B1 : Z" form the 74LS245 and 74125 files use: 426 -> 446 refused
             // 2026-12-09: 74F174 added; its "Q0 = FF0" ... "Q5 = FF5" name the flip-flops in words,
             // refused as the 74174's are: 446 -> 452 refused
-            Assert.That(refused, Is.EqualTo(452));
+            // 2026-12-09: 74S373 added, a copy of the 74LS373 output texts "1Q = /OC' ? L1 : Z" ... 8Q:
+            // 452 -> 460 refused
+            Assert.That(refused, Is.EqualTo(460));
         }
     }
 }

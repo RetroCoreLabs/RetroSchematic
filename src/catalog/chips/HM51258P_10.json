@@ -1,0 +1,683 @@
+{
+  "catalogFormat": "nd-chip",
+  "catalogFormatVersion": 1,
+  "id": "HM51258P_10",
+  "family": "MOS-memory",
+  "title": "262144-bit (256K x 1) static column dynamic RAM, CMOS, 16-pin, 100 ns (HM51258P-10)",
+  "package": "DIP-16 (DP-16B)",
+  "sources": [
+    {
+      "document": "Hitachi IC Memories Data Book 1987 (M11), HM51258P Series, HM51258CP Series, 262144-word x 1-bit Static Column Dynamic RAM",
+      "url": "https://bitsavers.mirrorservice.org/components/hitachi/_dataBooks/1987_M11_Hitachi_IC_Memories_Data_Book.pdf",
+      "pages": "pdf 361-368 (printed 348-355)",
+      "familyUsed": "HM51258-10 (the AC table header prints it HM51358-10)"
+    }
+  ],
+  "pins": [
+    {
+      "pin": 1,
+      "name": "A8",
+      "role": "input",
+      "text": "address input A8: row address bit taken when RAS falls; column address bit while CS is low (static column: the column address is not strobed, Dout follows it within tAA; read cycle and static column mode waveforms, printed 352, 354)"
+    },
+    {
+      "pin": 2,
+      "name": "DIN",
+      "role": "input",
+      "text": "data input (Din): written into the addressed bit in a write cycle (write cycle waveform, printed 352)"
+    },
+    {
+      "pin": 3,
+      "name": "WE",
+      "role": "input",
+      "inverted": true,
+      "active": "low",
+      "text": "write enable: low writes, high reads; data is taken at the later of CS and WE falling (note 11, printed 351)"
+    },
+    {
+      "pin": 4,
+      "name": "RAS",
+      "role": "clock",
+      "inverted": true,
+      "edge": "falling",
+      "text": "row address strobe: takes the row address on A0..A8 when it falls"
+    },
+    {
+      "pin": 5,
+      "name": "A0",
+      "role": "input",
+      "text": "address input A0: row address bit taken when RAS falls; column address bit while CS is low (static column: the column address is not strobed, Dout follows it within tAA; read cycle and static column mode waveforms, printed 352, 354)"
+    },
+    {
+      "pin": 6,
+      "name": "A2",
+      "role": "input",
+      "text": "address input A2: row address bit taken when RAS falls; column address bit while CS is low (static column: the column address is not strobed, Dout follows it within tAA; read cycle and static column mode waveforms, printed 352, 354)"
+    },
+    {
+      "pin": 7,
+      "name": "A1",
+      "role": "input",
+      "text": "address input A1: row address bit taken when RAS falls; column address bit while CS is low (static column: the column address is not strobed, Dout follows it within tAA; read cycle and static column mode waveforms, printed 352, 354)"
+    },
+    {
+      "pin": 8,
+      "name": "VCC",
+      "role": "power",
+      "voltage": "+5 V",
+      "text": "+5 V +-10%"
+    },
+    {
+      "pin": 9,
+      "name": "A7",
+      "role": "input",
+      "text": "address input A7: row address bit taken when RAS falls; column address bit while CS is low (static column: the column address is not strobed, Dout follows it within tAA; read cycle and static column mode waveforms, printed 352, 354)"
+    },
+    {
+      "pin": 10,
+      "name": "A5",
+      "role": "input",
+      "text": "address input A5: row address bit taken when RAS falls; column address bit while CS is low (static column: the column address is not strobed, Dout follows it within tAA; read cycle and static column mode waveforms, printed 352, 354)"
+    },
+    {
+      "pin": 11,
+      "name": "A4",
+      "role": "input",
+      "text": "address input A4: row address bit taken when RAS falls; column address bit while CS is low (static column: the column address is not strobed, Dout follows it within tAA; read cycle and static column mode waveforms, printed 352, 354)"
+    },
+    {
+      "pin": 12,
+      "name": "A3",
+      "role": "input",
+      "text": "address input A3: row address bit taken when RAS falls; column address bit while CS is low (static column: the column address is not strobed, Dout follows it within tAA; read cycle and static column mode waveforms, printed 352, 354)"
+    },
+    {
+      "pin": 13,
+      "name": "A6",
+      "role": "input",
+      "text": "address input A6: row address bit taken when RAS falls; column address bit while CS is low (static column: the column address is not strobed, Dout follows it within tAA; read cycle and static column mode waveforms, printed 352, 354)"
+    },
+    {
+      "pin": 14,
+      "name": "DOUT",
+      "role": "output",
+      "outputType": "three-state",
+      "text": "data output (Dout): three-state; CS high disables it (capacitance note 2, printed 349)"
+    },
+    {
+      "pin": 15,
+      "name": "CS",
+      "role": "input",
+      "inverted": true,
+      "active": "low",
+      "text": "chip select (the datasheet's CS; card 3094 draws this pin as /CAS): takes the place of CAS on a static column RAM; low enables the column address and Dout, high disables Dout (tOFF)"
+    },
+    {
+      "pin": 16,
+      "name": "VSS",
+      "role": "ground"
+    }
+  ],
+  "functions": [
+    {
+      "output": "14",
+      "formula": null,
+      "text": "Static column DRAM: the row address is taken when RAS falls; while CS is low the column address on A0..A8 is used as it stands (no column strobe) and Dout gives the addressed bit tAA after the address changes. CS high disables Dout (tOFF). WE low writes Din, taken at the later of CS and WE falling (edge triggered write)."
+    }
+  ],
+  "state": {
+    "bits": 262144,
+    "organisation": "262144 x 1",
+    "type": "dynamic (static column)",
+    "read": "RAS falls with the row address, then CS falls with WE high: Dout valid tRAC after RAS, tCAC after CS, tAA after the column address. In static column mode more columns are read with RAS and CS low by changing the address only (tRSC).",
+    "write": "WE low: Din is taken at CS falling (early write) or at WE falling (delayed write, read-modify-write); in static column mode each WE pulse writes the current column (tWSC).",
+    "refresh": "256 cycles every 4 ms: RAS only refresh, CS before RAS refresh (internal counter), hidden refresh. After power-up a pause of 100 us and at least 8 initialization cycles; at least 8 CS before RAS cycles before the internal refresh counter is used (notes 17, 18).",
+    "standby": "RAS and CS high (ICC2 2 mA max)."
+  },
+  "electrical": {
+    "outputLowMaxCurrentMa": 4.2,
+    "outputHighMaxCurrentMa": -5,
+    "outputMaxVoltageV": null,
+    "inputSchmitt": false,
+    "notes": "Ta 0..70 C, VCC 4.5..5.5 V, VSS 0 (printed 349): VIH 2.4..6.5 V, VIL -1.0..0.8 V; VOH 2.4 V min at -5 mA, VOL 0.4 V max at 4.2 mA; ILI, ILO -10..10 uA. HM51258-10: ICC1 operating (RAS, CS cycling, tRC min) 60 mA max, ICC2 standby (RAS high, Dout high impedance) 2 mA, ICC3 RAS only refresh 60 mA, ICC4 standby with Dout enabled 6 mA, ICC5 CS before RAS refresh 55 mA, ICC6 static column mode 60 mA. Capacitance max: address and Din 5 pF, clocks 7 pF, Dout 7 pF."
+  },
+  "timing": [
+    {
+      "from": "/RAS",
+      "to": "DOUT",
+      "edge": "access",
+      "minNs": null,
+      "typNs": null,
+      "maxNs": 100,
+      "conditions": "HM51258-10, load 2 TTL + 100 pF, tT 5 ns; tRCD <= tRCD max and tRAD <= tRAD max (note 2)",
+      "symbol": "tRAC"
+    },
+    {
+      "from": "/CS",
+      "to": "DOUT",
+      "edge": "access",
+      "minNs": null,
+      "typNs": null,
+      "maxNs": 25,
+      "conditions": "HM51258-10, load 2 TTL + 100 pF; tRCD >= tRCD max (note 4)",
+      "symbol": "tCAC"
+    },
+    {
+      "from": "A0, A1, A2, A3, A4, A5, A6, A7, A8",
+      "to": "DOUT",
+      "edge": "access",
+      "minNs": null,
+      "typNs": null,
+      "maxNs": 45,
+      "conditions": "HM51258-10, load 2 TTL + 100 pF; tRAD >= tRAD max (note 5)",
+      "symbol": "tAA"
+    },
+    {
+      "from": "/CS",
+      "to": "DOUT",
+      "edge": "PXZ",
+      "minNs": 0,
+      "typNs": null,
+      "maxNs": 25,
+      "conditions": "HM51258-10; time to open circuit, not referenced to output levels (note 6)",
+      "symbol": "tOFF"
+    },
+    {
+      "from": "/WE",
+      "to": "DOUT",
+      "edge": "access",
+      "minNs": null,
+      "typNs": null,
+      "maxNs": 90,
+      "conditions": "HM51258-10, static column mixed cycle: access time from previous WE; tWAD <= tWAD max (note 13)",
+      "symbol": "tPWA"
+    }
+  ],
+  "timingLimits": [
+    {
+      "what": "cycleTime",
+      "pin": "/RAS (tRC)",
+      "ref": null,
+      "minNs": 180,
+      "text": "random read or write; read-modify-write tRWC 210"
+    },
+    {
+      "what": "pulseWidth",
+      "pin": "/RAS (tRAS)",
+      "ref": null,
+      "minNs": 65,
+      "maxNs": 10000
+    },
+    {
+      "what": "pulseWidth",
+      "pin": "/RAS precharge (tRP)",
+      "ref": null,
+      "minNs": 70
+    },
+    {
+      "what": "pulseWidth",
+      "pin": "/CS (tCS)",
+      "ref": null,
+      "minNs": 25
+    },
+    {
+      "what": "delay",
+      "pin": "/RAS to /CS (tRCD)",
+      "ref": null,
+      "minNs": 25,
+      "maxNs": 75,
+      "text": "max is a reference point only (note 8)"
+    },
+    {
+      "what": "delay",
+      "pin": "/RAS to column address (tRAD)",
+      "ref": null,
+      "minNs": 20,
+      "maxNs": 55,
+      "text": "max is a reference point only (note 9)"
+    },
+    {
+      "what": "hold",
+      "pin": "/RAS (tRSH)",
+      "ref": "/CS falling",
+      "minNs": 25
+    },
+    {
+      "what": "hold",
+      "pin": "/CS (tCSH)",
+      "ref": "/RAS falling",
+      "minNs": 100
+    },
+    {
+      "what": "delay",
+      "pin": "/CS to /RAS precharge (tCRP)",
+      "ref": null,
+      "minNs": 10
+    },
+    {
+      "what": "setup",
+      "pin": "A (tASR)",
+      "ref": "/RAS falling",
+      "minNs": 0
+    },
+    {
+      "what": "hold",
+      "pin": "A (tRAH)",
+      "ref": "/RAS falling",
+      "minNs": 15
+    },
+    {
+      "what": "riseFallTime",
+      "pin": "all",
+      "ref": null,
+      "minNs": 3,
+      "maxNs": 50
+    },
+    {
+      "what": "refreshPeriod",
+      "pin": null,
+      "ref": null,
+      "minNs": null,
+      "maxMs": 4
+    },
+    {
+      "what": "hold",
+      "pin": "column address to RAS on read (tAR)",
+      "ref": "/RAS falling",
+      "minNs": 100
+    },
+    {
+      "what": "setup",
+      "pin": "read command (tRCS)",
+      "ref": "/CS falling",
+      "minNs": 0
+    },
+    {
+      "what": "hold",
+      "pin": "read command to CS (tRCH)",
+      "ref": "/CS rising",
+      "minNs": 0
+    },
+    {
+      "what": "hold",
+      "pin": "read command to RAS (tRRH)",
+      "ref": "/RAS rising",
+      "minNs": 10
+    },
+    {
+      "what": "setup",
+      "pin": "column address to RAS lead (tRAL)",
+      "ref": "/RAS rising",
+      "minNs": 45
+    },
+    {
+      "what": "hold",
+      "pin": "RAS to column address (tAH)",
+      "ref": "/RAS rising",
+      "minNs": 15
+    },
+    {
+      "what": "hold",
+      "pin": "output from address (tOH)",
+      "ref": "address",
+      "minNs": 5
+    },
+    {
+      "what": "setup",
+      "pin": "column address (tASC)",
+      "ref": "/CS or /WE falling",
+      "minNs": 0
+    },
+    {
+      "what": "hold",
+      "pin": "column address (tCAH)",
+      "ref": "/CS or /WE falling",
+      "minNs": 20
+    },
+    {
+      "what": "hold",
+      "pin": "column address to RAS on write (tAWR)",
+      "ref": "/RAS falling",
+      "minNs": 75
+    },
+    {
+      "what": "setup",
+      "pin": "write command (tWCS)",
+      "ref": "/CS falling",
+      "minNs": 0,
+      "text": "not restrictive; early write when met (note 10)"
+    },
+    {
+      "what": "hold",
+      "pin": "write command (tWCH)",
+      "ref": "/CS falling",
+      "minNs": 25
+    },
+    {
+      "what": "hold",
+      "pin": "write command to RAS (tWCR)",
+      "ref": "/RAS falling",
+      "minNs": 80
+    },
+    {
+      "what": "pulseWidth",
+      "pin": "/WE (tWP)",
+      "ref": null,
+      "minNs": 20
+    },
+    {
+      "what": "setup",
+      "pin": "write command to RAS lead (tRWL)",
+      "ref": "/RAS rising",
+      "minNs": 25
+    },
+    {
+      "what": "setup",
+      "pin": "write command to CS lead (tCWL)",
+      "ref": "/CS rising",
+      "minNs": 25
+    },
+    {
+      "what": "setup",
+      "pin": "DIN (tDS)",
+      "ref": "/CS or /WE falling",
+      "minNs": 0,
+      "text": "CS leading edge in early write, WE leading edge in delayed write and read-modify-write (note 11)"
+    },
+    {
+      "what": "hold",
+      "pin": "DIN (tDH)",
+      "ref": "/CS or /WE falling",
+      "minNs": 20
+    },
+    {
+      "what": "hold",
+      "pin": "DIN to RAS (tDHR)",
+      "ref": "/RAS falling",
+      "minNs": 75
+    },
+    {
+      "what": "cycleTime",
+      "pin": "read-modify-write (tRWC)",
+      "ref": null,
+      "minNs": 210
+    },
+    {
+      "what": "delay",
+      "pin": "RAS to WE (tRWD)",
+      "ref": null,
+      "minNs": 100,
+      "text": "not restrictive (note 10)"
+    },
+    {
+      "what": "delay",
+      "pin": "CS to WE (tCWD)",
+      "ref": null,
+      "minNs": 25,
+      "text": "not restrictive (note 10)"
+    },
+    {
+      "what": "delay",
+      "pin": "column address to WE (tAWD)",
+      "ref": null,
+      "minNs": 45,
+      "text": "not restrictive (note 10)"
+    },
+    {
+      "what": "hold",
+      "pin": "output from WE (tOHW)",
+      "ref": "/WE falling",
+      "minNs": 25
+    },
+    {
+      "what": "setup",
+      "pin": "CS before RAS refresh (tCSR)",
+      "ref": "/RAS falling",
+      "minNs": 10
+    },
+    {
+      "what": "hold",
+      "pin": "CS before RAS refresh (tCHR)",
+      "ref": "/RAS falling",
+      "minNs": 10
+    },
+    {
+      "what": "delay",
+      "pin": "RAS precharge to CS hold (tRPC)",
+      "ref": null,
+      "minNs": 15
+    },
+    {
+      "what": "cycleTime",
+      "pin": "static column read (tRSC)",
+      "ref": null,
+      "minNs": 50
+    },
+    {
+      "what": "cycleTime",
+      "pin": "static column write (tWSC)",
+      "ref": null,
+      "minNs": 50
+    },
+    {
+      "what": "delay",
+      "pin": "RAS to second WE (tRSW)",
+      "ref": null,
+      "minNs": 105
+    },
+    {
+      "what": "pulseWidth",
+      "pin": "/RAS in static column mode (tRASC)",
+      "ref": null,
+      "minNs": 65,
+      "maxNs": 75000
+    },
+    {
+      "what": "pulseWidth",
+      "pin": "/CS precharge (tCP)",
+      "ref": null,
+      "minNs": 10
+    },
+    {
+      "what": "delay",
+      "pin": "write invalid time (tWI)",
+      "ref": null,
+      "minNs": 10
+    },
+    {
+      "what": "cycleTime",
+      "pin": "static column read-write (tRWSC)",
+      "ref": null,
+      "minNs": 95
+    },
+    {
+      "what": "delay",
+      "pin": "previous WE to column address (tWAD)",
+      "ref": null,
+      "minNs": 25,
+      "maxNs": 45,
+      "text": "max is a reference point only (note 15)"
+    },
+    {
+      "what": "hold",
+      "pin": "column address to previous WE (tPWH)",
+      "ref": "/WE",
+      "minNs": 90
+    }
+  ],
+  "unknown": [
+    "The maker's speed grade on card 3094: this file is for the -10 grade as asked; the drawing's own type text was not read by this file.",
+    "The order of row and column bits inside the 18-bit address: the datasheet does not state it (it does not change the logic).",
+    "Whether the external row address is reloaded in a CS before RAS refresh: the datasheet marks the address don't care there; the behaviour takes the row only when RAS falls with CS high (see ROW0 source).",
+    "The text layer of the scan is damaged; every figure in this file was read from the page images, not the text layer.",
+    "Read-modify-write and static column mixed cycles are only partly modelled: the behaviour holds Dout at WE fall and writes at the later of CS and WE falling; tPWA (access from previous WE) is listed but its exact output behaviour between the WE pulses is not modelled."
+  ],
+  "notes": "Card 3094 draws pin 15 as /CAS; on this part it is CS (chip select of a static column RAM, used where a CAS would be). Pinout checked against card 3094 as drawn: A0-A8 on pins 5,7,6,12,11,10,13,9,1; RAS pin 4, CS pin 15, WE pin 3, Din pin 2, Dout pin 14. Only the -10 column of the tables is used.",
+  "behaviour": {
+    "kind": "logic",
+    "source": "printed 348-355 - Hitachi IC Memories Data Book 1987 (M11), HM51258P Series",
+    "stored": [
+      {
+        "name": "ROW0",
+        "kind": "flip-flop",
+        "next": "ROW0 = A0",
+        "clock": {
+          "when": "NOT /RAS AND /CS",
+          "edge": "rising"
+        },
+        "source": "printed 348, 352, 354 - Hitachi IC Memories Data Book 1987 (M11), HM51258P Series: the row address is taken when RAS falls (read and write cycle waveforms); in a CS before RAS refresh cycle (CS already low) the address is don't care and the hidden refresh waveform keeps Dout valid, so the row is taken only when RAS falls with CS high"
+      },
+      {
+        "name": "ROW1",
+        "kind": "flip-flop",
+        "next": "ROW1 = A1",
+        "clock": {
+          "when": "NOT /RAS AND /CS",
+          "edge": "rising"
+        },
+        "source": "printed 348, 352, 354 - Hitachi IC Memories Data Book 1987 (M11), HM51258P Series: the row address is taken when RAS falls (read and write cycle waveforms); in a CS before RAS refresh cycle (CS already low) the address is don't care and the hidden refresh waveform keeps Dout valid, so the row is taken only when RAS falls with CS high"
+      },
+      {
+        "name": "ROW2",
+        "kind": "flip-flop",
+        "next": "ROW2 = A2",
+        "clock": {
+          "when": "NOT /RAS AND /CS",
+          "edge": "rising"
+        },
+        "source": "printed 348, 352, 354 - Hitachi IC Memories Data Book 1987 (M11), HM51258P Series: the row address is taken when RAS falls (read and write cycle waveforms); in a CS before RAS refresh cycle (CS already low) the address is don't care and the hidden refresh waveform keeps Dout valid, so the row is taken only when RAS falls with CS high"
+      },
+      {
+        "name": "ROW3",
+        "kind": "flip-flop",
+        "next": "ROW3 = A3",
+        "clock": {
+          "when": "NOT /RAS AND /CS",
+          "edge": "rising"
+        },
+        "source": "printed 348, 352, 354 - Hitachi IC Memories Data Book 1987 (M11), HM51258P Series: the row address is taken when RAS falls (read and write cycle waveforms); in a CS before RAS refresh cycle (CS already low) the address is don't care and the hidden refresh waveform keeps Dout valid, so the row is taken only when RAS falls with CS high"
+      },
+      {
+        "name": "ROW4",
+        "kind": "flip-flop",
+        "next": "ROW4 = A4",
+        "clock": {
+          "when": "NOT /RAS AND /CS",
+          "edge": "rising"
+        },
+        "source": "printed 348, 352, 354 - Hitachi IC Memories Data Book 1987 (M11), HM51258P Series: the row address is taken when RAS falls (read and write cycle waveforms); in a CS before RAS refresh cycle (CS already low) the address is don't care and the hidden refresh waveform keeps Dout valid, so the row is taken only when RAS falls with CS high"
+      },
+      {
+        "name": "ROW5",
+        "kind": "flip-flop",
+        "next": "ROW5 = A5",
+        "clock": {
+          "when": "NOT /RAS AND /CS",
+          "edge": "rising"
+        },
+        "source": "printed 348, 352, 354 - Hitachi IC Memories Data Book 1987 (M11), HM51258P Series: the row address is taken when RAS falls (read and write cycle waveforms); in a CS before RAS refresh cycle (CS already low) the address is don't care and the hidden refresh waveform keeps Dout valid, so the row is taken only when RAS falls with CS high"
+      },
+      {
+        "name": "ROW6",
+        "kind": "flip-flop",
+        "next": "ROW6 = A6",
+        "clock": {
+          "when": "NOT /RAS AND /CS",
+          "edge": "rising"
+        },
+        "source": "printed 348, 352, 354 - Hitachi IC Memories Data Book 1987 (M11), HM51258P Series: the row address is taken when RAS falls (read and write cycle waveforms); in a CS before RAS refresh cycle (CS already low) the address is don't care and the hidden refresh waveform keeps Dout valid, so the row is taken only when RAS falls with CS high"
+      },
+      {
+        "name": "ROW7",
+        "kind": "flip-flop",
+        "next": "ROW7 = A7",
+        "clock": {
+          "when": "NOT /RAS AND /CS",
+          "edge": "rising"
+        },
+        "source": "printed 348, 352, 354 - Hitachi IC Memories Data Book 1987 (M11), HM51258P Series: the row address is taken when RAS falls (read and write cycle waveforms); in a CS before RAS refresh cycle (CS already low) the address is don't care and the hidden refresh waveform keeps Dout valid, so the row is taken only when RAS falls with CS high"
+      },
+      {
+        "name": "ROW8",
+        "kind": "flip-flop",
+        "next": "ROW8 = A8",
+        "clock": {
+          "when": "NOT /RAS AND /CS",
+          "edge": "rising"
+        },
+        "source": "printed 348, 352, 354 - Hitachi IC Memories Data Book 1987 (M11), HM51258P Series: the row address is taken when RAS falls (read and write cycle waveforms); in a CS before RAS refresh cycle (CS already low) the address is don't care and the hidden refresh waveform keeps Dout valid, so the row is taken only when RAS falls with CS high"
+      },
+      {
+        "name": "ACT",
+        "kind": "flip-flop",
+        "next": "ACT = NOT /RAS AND /WE",
+        "clock": {
+          "pin": "/CS",
+          "edge": "falling"
+        },
+        "source": "printed 349, 351-354 - Hitachi IC Memories Data Book 1987 (M11), HM51258P Series: Dout drives after CS falls in a read cycle (tCAC) with RAS low; it stays open in an early write (tWCS >= tWCS min, note 10), in RAS only refresh and in CS before RAS refresh (CS falls with RAS high); with RAS high and CS still low Dout stays enabled (ICC4 'RAS = VIH, Dout Enable', hidden refresh)"
+      },
+      {
+        "name": "OD",
+        "kind": "latch",
+        "next": "OD = MEM1",
+        "clock": {
+          "when": "NOT /RAS AND NOT /CS AND /WE",
+          "edge": "level-high"
+        },
+        "source": "printed 351-355 - Hitachi IC Memories Data Book 1987 (M11), HM51258P Series: in a read the output follows the addressed bit while RAS and CS are low (static column: new column, new data after tAA); it holds when WE falls in a read-modify-write (note 10: data out contains data read from the selected cell; tOHW) and while RAS is high in hidden refresh"
+      }
+    ],
+    "memory": {
+      "name": "MEM",
+      "words": 262144,
+      "width": 1,
+      "address": [
+        "ROW0",
+        "ROW1",
+        "ROW2",
+        "ROW3",
+        "ROW4",
+        "ROW5",
+        "ROW6",
+        "ROW7",
+        "ROW8",
+        "A0",
+        "A1",
+        "A2",
+        "A3",
+        "A4",
+        "A5",
+        "A6",
+        "A7",
+        "A8"
+      ],
+      "dataIn": [
+        "DIN"
+      ],
+      "write": {
+        "when": "NOT /WE AND NOT /CS AND NOT /RAS",
+        "edge": "rising"
+      },
+      "source": "printed 351, 352, 354 - Hitachi IC Memories Data Book 1987 (M11), HM51258P Series: edge triggered write: Din is taken at the CS leading edge in early write and at the WE leading edge in delayed write (note 11), i.e. when the last of RAS, CS and WE goes low; in static column write each WE pulse writes the column on A0..A8 at that time. Refresh (every row within 4 ms) is not part of the logic model."
+    },
+    "outputs": [
+      {
+        "pin": "DOUT",
+        "formula": "DOUT = OD",
+        "type": "three-state",
+        "outputEnable": {
+          "pins": [
+            {
+              "pin": "/CS",
+              "active": "low"
+            }
+          ],
+          "when": "ACT",
+          "disabled": "Z"
+        },
+        "source": "printed 349, 352-354 - Hitachi IC Memories Data Book 1987 (M11), HM51258P Series: Dout drives while CS is low after a read start (ACT); CS high gives open (tOFF; capacitance note 2: CS = VIH to disable Dout)"
+      }
+    ]
+  }
+}

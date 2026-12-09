@@ -1,0 +1,212 @@
+{
+  "catalogFormat": "nd-chip",
+  "catalogFormatVersion": 1,
+  "id": "AM7992B",
+  "family": "Ethernet interface",
+  "title": "Am7992B Serial Interface Adapter (SIA): Manchester encoder/decoder for IEEE 802.3/Ethernet",
+  "package": "DIP-24",
+  "sources": [
+    {
+      "document": "AMD Ethernet/IEEE 802.3 Family 1994 Data Book, Am7992B Serial Interface Adapter (SIA) data sheet, publication 03378 Rev. I, May 1993",
+      "url": "http://bitsavers.trailing-edge.com/components/amd/_dataBooks/1994_AMD_Ethernet_IEEE_802.3_Family_Data_Book.pdf",
+      "pages": "1-186 to 1-199 (connection diagram 1-187, ordering information 1-188, pin description 1-189 and 1-190, functional description 1-190 to 1-193, DC characteristics 1-198, switching characteristics 1-199)",
+      "familyUsed": "AM7992BDC"
+    }
+  ],
+  "pins": [
+    {
+      "pin": 1,
+      "name": "CLSN",
+      "role": "output",
+      "outputType": "totem-pole",
+      "text": "collision: high while signals at Collision+/- meet threshold and pulse width; low when there is no signal there (page 1-189)"
+    },
+    {
+      "pin": 2,
+      "name": "RX",
+      "role": "output",
+      "outputType": "totem-pole",
+      "text": "recovered receive data; high when no signal at Receive+/- and TEST high; changes after the rising edge of RCLK during reception (page 1-189)"
+    },
+    {
+      "pin": 3,
+      "name": "RENA",
+      "role": "output",
+      "outputType": "totem-pole",
+      "text": "receive enable (carrier present): low with no signal at Receive+/-, high for signals meeting threshold and pulse width 'on' requirements (page 1-189)"
+    },
+    {
+      "pin": 4,
+      "name": "RCLK",
+      "role": "output",
+      "outputType": "totem-pole",
+      "text": "recovered receive clock; low when no signal and TEST high; starts 1/4 bit time after the second negative preamble transition at Receive+/- and stays until after end of message (page 1-189)"
+    },
+    {
+      "pin": 5,
+      "name": "TSEL",
+      "role": "output",
+      "outputType": "open-collector",
+      "text": "transmit mode select: open-collector output and sense input; low gives idle Transmit+ positive to Transmit-, high gives zero differential idle; with an RC network it is held low during transmission (page 1-189)"
+    },
+    {
+      "pin": 6,
+      "name": "GND1",
+      "role": "ground",
+      "text": "high current ground (page 1-190)"
+    },
+    {
+      "pin": 7,
+      "name": "GND2",
+      "role": "ground",
+      "text": "logic ground (page 1-190)"
+    },
+    {
+      "pin": 8,
+      "name": "X1",
+      "role": "analog",
+      "text": "crystal oscillator input; the crystal frequency halved appears at TCLK; may be driven from an external source at two times the data rate (page 1-190)"
+    },
+    {
+      "pin": 9,
+      "name": "X2",
+      "role": "analog",
+      "text": "crystal oscillator bypass port; left floating when X1 is driven by an external clock (pages 1-190, 1-192)"
+    },
+    {
+      "pin": 10,
+      "name": "TX",
+      "role": "input",
+      "text": "transmit data; while TENA is high, TX meeting setup and hold to TCLK is Manchester encoded to Transmit+/- (page 1-189)"
+    },
+    {
+      "pin": 11,
+      "name": "TCLK",
+      "role": "output",
+      "outputType": "totem-pole",
+      "text": "transmit clock at the data rate (the 20 MHz oscillator divided by two); also the clock for the Am7990 LANCE (pages 1-189, 1-191)"
+    },
+    {
+      "pin": 12,
+      "name": "TENA",
+      "role": "input",
+      "text": "transmit enable, active high: while high, TX is encoded to Transmit+/- (page 1-189)"
+    },
+    {
+      "pin": 13,
+      "name": "Transmit-",
+      "role": "analog",
+      "text": "differential line output, minus side; meant for a terminated 78 ohm line (page 1-189)"
+    },
+    {
+      "pin": 14,
+      "name": "Transmit+",
+      "role": "analog",
+      "text": "differential line output, plus side (page 1-189)"
+    },
+    {
+      "pin": 15,
+      "name": "GND3",
+      "role": "ground",
+      "text": "voltage controlled oscillator ground (page 1-190)"
+    },
+    {
+      "pin": 16,
+      "name": "RF",
+      "role": "analog",
+      "text": "frequency-setting VCO loop filter output, a reference voltage for the receive phase detector and noise timing (page 1-190)"
+    },
+    {
+      "pin": 17,
+      "name": "PF",
+      "role": "analog",
+      "text": "receive path VCO phase-lock loop filter input, controls loop damping (page 1-190)"
+    },
+    {
+      "pin": 18,
+      "name": "VCC2",
+      "role": "power",
+      "voltage": "+5 V",
+      "text": "voltage controlled oscillator supply (page 1-190)"
+    },
+    {
+      "pin": 19,
+      "name": "VCC1",
+      "role": "power",
+      "voltage": "+5 V",
+      "text": "high current and logic supply (page 1-190)"
+    },
+    {
+      "pin": 20,
+      "name": "TEST",
+      "inverted": true,
+      "role": "input",
+      "text": "test control, static: tied to VCC for normal Am7992B/Am7990 use, to ground to test the receive threshold and RCLK; when low RX and RCLK are enabled (page 1-190)"
+    },
+    {
+      "pin": 21,
+      "name": "Receive-",
+      "role": "analog",
+      "text": "differential receive input, minus side (page 1-189)"
+    },
+    {
+      "pin": 22,
+      "name": "Receive+",
+      "role": "analog",
+      "text": "differential receive input, plus side (page 1-189)"
+    },
+    {
+      "pin": 23,
+      "name": "Collision-",
+      "role": "analog",
+      "text": "differential collision input, minus side (page 1-189)"
+    },
+    {
+      "pin": 24,
+      "name": "Collision+",
+      "role": "analog",
+      "text": "differential collision input, plus side (page 1-189)"
+    }
+  ],
+  "functions": [
+    {
+      "output": "14,13",
+      "formula": null,
+      "text": "Transmit: while TENA is high, TX (set up and held to TCLK) is sent as Manchester code: TX high makes Transmit+ negative to Transmit- in the first half of the bit cell, TX low makes it positive. When TENA goes low the outputs go to the idle state chosen by TSEL (pages 1-189, 1-191)."
+    },
+    {
+      "output": "2,3,4",
+      "formula": null,
+      "text": "Receive: a zero-threshold data receiver and an offset-threshold carrier detector on Receive+/-; RENA goes high on carrier, the decoder locks within four bit times and gives RCLK and NRZ data on RX (pages 1-186, 1-189, 1-192)."
+    },
+    {
+      "output": "1",
+      "formula": null,
+      "text": "Collision: CLSN is high while Collision+/- carry a signal meeting threshold and pulse width; it has no effect on the data paths (page 1-189)."
+    },
+    {
+      "output": "11",
+      "formula": null,
+      "text": "TCLK = the 20 MHz crystal or X1 clock divided by two (page 1-191)."
+    }
+  ],
+  "state": null,
+  "electrical": {
+    "outputLowMaxCurrentMa": null,
+    "outputHighMaxCurrentMa": null,
+    "outputMaxVoltageV": null,
+    "inputSchmitt": false,
+    "notes": "DC characteristics (page 1-198), commercial: VOH 2.4 V min at IOH -1.0 mA (RX, RENA, CLSN, TCLK, RCLK); VOL 0.5 V max at IOL 16 mA, 0.4 V at 1 mA (RCLK, TSEL, TCLK, RENA, RX, CLSN); VIH 2.0 V, VIL 0.8 V (TX, TENA); IIH +50 uA, IIL -400 uA (TX, TENA, TEST); transmit differential output 550..770 mV into 78 ohm; carrier and collision detect threshold -175..-275 mV; ICC 180 mA max. X1 driven externally: 20 MHz +-0.01%, rise/fall under 4 ns, high and low over 20 ns (page 1-192)."
+  },
+  "timing": [],
+  "timingLimits": [],
+  "unknown": [
+    "outputLowMaxCurrentMa and outputHighMaxCurrentMa: the data sheet has no recommended-conditions table; the 16 mA and -1.0 mA figures are only the VOL/VOH test conditions (page 1-198), so the fields are null.",
+    "The connection diagram (page 1-187) draws TEST with a bar, while the pin description (page 1-190) calls it TEST and says it is tied to VCC for normal use; stored as drawn on the diagram."
+  ],
+  "notes": "Card 3094 (ND-100 Ethernet II), marked AM7992BDC = Am7992B, 24-pin ceramic DIP, commercial (ordering information page 1-188). The switching tables (pages 1-199 on) give receive and collision timing mostly as pulse widths at the analog inputs, not pin-to-pin delays; they are not transcribed here.",
+  "behaviour": {
+    "kind": "none",
+    "reason": "A mixed analog part: Manchester encoder with differential line driver, phase-locked Manchester decoder, and threshold detectors with noise filters on the receive and collision pairs. The data sheet gives this as words and waveforms; the words are in pins[].text and functions."
+  }
+}

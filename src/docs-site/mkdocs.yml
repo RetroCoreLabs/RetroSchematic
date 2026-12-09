@@ -10,6 +10,7 @@ nav:
       - "2107B": src/docs/reference/chips/2107B.md
       - "2532": src/docs/reference/chips/2532.md
       - "25LS2521": src/docs/reference/chips/25LS2521.md
+      - "27512": src/docs/reference/chips/27512.md
       - "2764_2": src/docs/reference/chips/2764_2.md
       - "3101": src/docs/reference/chips/3101.md
       - "7400": src/docs/reference/chips/7400.md
@@ -181,6 +182,7 @@ nav:
       - "74S260": src/docs/reference/chips/74S260.md
       - "74S280": src/docs/reference/chips/74S280.md
       - "74S32": src/docs/reference/chips/74S32.md
+      - "74S373": src/docs/reference/chips/74S373.md
       - "74S374": src/docs/reference/chips/74S374.md
       - "74S51": src/docs/reference/chips/74S51.md
       - "74S64": src/docs/reference/chips/74S64.md
@@ -212,10 +214,13 @@ nav:
       - "8835": src/docs/reference/chips/8835.md
       - "AD558": src/docs/reference/chips/AD558.md
       - "AM29864": src/docs/reference/chips/AM29864.md
+      - "AM7990": src/docs/reference/chips/AM7990.md
+      - "AM7992B": src/docs/reference/chips/AM7992B.md
       - "AM9517_4PC": src/docs/reference/chips/AM9517_4PC.md
       - "COM2601": src/docs/reference/chips/COM2601.md
       - "DC1035T": src/docs/reference/chips/DC1035T.md
       - "FD1797_02": src/docs/reference/chips/FD1797_02.md
+      - "HM51258P_10": src/docs/reference/chips/HM51258P_10.md
       - "HP5082_7433": src/docs/reference/chips/HP5082_7433.md
       - "ICL7660": src/docs/reference/chips/ICL7660.md
       - "MC14536BCP": src/docs/reference/chips/MC14536BCP.md
