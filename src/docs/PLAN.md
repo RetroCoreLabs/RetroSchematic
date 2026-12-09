@@ -92,7 +92,10 @@ training round takes only the checked chip and gate boxes. In this order:
    boxes on the five pages, 1228 where the two readers differ; page 1 looked at by eye: most
    are wrong (labels inside chips and position codes caught, many real pins missed or misread).
    The page scale is the same as 1002 (gate boxes 37 px wide on both), so the readers have
-   learned 1002's pen, not ND digits. Not written to the card: too many boxes to fix by hand.
+   learned 1002's pen, not ND digits. Not written to the card: too many boxes to fix by hand. Ronny's choice
+   (2026-12-09): I read the pin numbers of 3094 page 1 at high zoom (like 1002's first key) and
+   write them as pin boxes through `read-texts`; he accepts or fixes them in the window; the
+   readers then train on page 1 and are scored on pages 2-5.
 3. Wire finding in the app (lines, joining dots, connector circles), then a tracer that proposes
    connections, scored against the connections in the saved sheets (pin A joined to pin B).
 4. Each model retrainable from the app, a new one measured on unseen pages before it replaces
