@@ -69,7 +69,12 @@ training round takes only the checked chip and gate boxes. In this order:
    than high, so the split does not fire); 7 boxes also catch bits of a pull-up symbol; circled
    connector numbers (47, 84, 35, 42, 64) have the circle in their piece. Joining gaps
    (CLOSE=2 / 3) makes it worse: 152 -> 132 -> 85 right, as digits glue to neighbours. Next:
-   read a box as a whole (slide the reader along it) instead of trusting pieces.
+   read a box as a whole (slide the reader along it) instead of trusting pieces. First whole-box reader
+   (2026-12-09, `tools/recognition/scripts/pinbox.py`: the box picture plus 6 px, one network
+   with a tens answer and a units answer, trained from nothing on the 187 left-half boxes):
+   140 of 198 right-half boxes right, with no piece cutting at all (pieces + digit reader: 152
+   of 207). Next: use the whole-box answer where the pieces are wrong in number, and score both
+   together.
 3. Wire finding in the app (lines, joining dots, connector circles), then a tracer that proposes
    connections, scored against the connections in the saved sheets (pin A joined to pin B).
 4. Each model retrainable from the app, a new one measured on unseen pages before it replaces
