@@ -87,7 +87,12 @@ training round takes only the checked chip and gate boxes. In this order:
    little. The real test is still an unseen card with pin numbers checked by a person. Ronny chose
    card 3094 Ethernet II as the unseen test card (2026-12-09). Steps: check its 192 found chip
    and gate boxes and give each its position code; then put the readers' pin-number guesses on
-   its pages as boxes; Ronny accepts or fixes them; then score.
+   its pages as boxes; Ronny accepts or fixes them; then score. First try 2026-12-09
+   (`tools/recognition/scripts/pinguess.py`, numbers near a found chip or gate box): 1910 pin
+   boxes on the five pages, 1228 where the two readers differ; page 1 looked at by eye: most
+   are wrong (labels inside chips and position codes caught, many real pins missed or misread).
+   The page scale is the same as 1002 (gate boxes 37 px wide on both), so the readers have
+   learned 1002's pen, not ND digits. Not written to the card: too many boxes to fix by hand.
 3. Wire finding in the app (lines, joining dots, connector circles), then a tracer that proposes
    connections, scored against the connections in the saved sheets (pin A joined to pin B).
 4. Each model retrainable from the app, a new one measured on unseen pages before it replaces
