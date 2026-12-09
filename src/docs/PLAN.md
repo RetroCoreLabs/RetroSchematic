@@ -84,7 +84,10 @@ training round takes only the checked chip and gate boxes. In this order:
    1002 plus these harvested pages and score on 1002's right half again. Whole-box reader trained on
    1002 left (187) plus the 184 harvested numbers (EXTRA= in pinbox.py, 2026-12-09): alone 140 ->
    145 of 198, together with the piece reader 170 -> 171. A small gain: other pages help a
-   little. The real test is still an unseen card with pin numbers checked by a person.
+   little. The real test is still an unseen card with pin numbers checked by a person. Ronny chose
+   card 3094 Ethernet II as the unseen test card (2026-12-09). Steps: check its 192 found chip
+   and gate boxes and give each its position code; then put the readers' pin-number guesses on
+   its pages as boxes; Ronny accepts or fixes them; then score.
 3. Wire finding in the app (lines, joining dots, connector circles), then a tracer that proposes
    connections, scored against the connections in the saved sheets (pin A joined to pin B).
 4. Each model retrainable from the app, a new one measured on unseen pages before it replaces
