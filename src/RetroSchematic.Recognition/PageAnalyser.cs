@@ -1660,7 +1660,7 @@ public sealed class PageAnalyser : IDisposable
         /// <summary>
         /// <c>_read</c>: a code box read as a run, as a stack, and with the sliding window (FIX10).
         /// </summary>
-        private (string? Code, double Score) Read(double[] b)
+        internal (string? Code, double Score) Read(double[] b)
         {
             double[] reg = { b[0] - 4, b[1] - 4, b[0] + b[2] + 4, b[1] + b[3] + 4 };
             (string? Code, double Score) r1 = CodeIn(reg, false);

@@ -31,7 +31,9 @@ namespace RetroSchematic.Tests
         // 2026-12-10: PageAnalysis.Words and WordsAtLargerScale added (the words read are kept for
         // measuring, B40); the finds stay the same: ReaderQualityTests gave the same 181 boxes, 121
         // codes (63 right) and 5 types before and after, so the version stays
-        private const string AnalyserSourceHash = "3d7a6967f8c32ec65487ab24ba5c9f424b8a8e62c69b2133cd501e170fec7b13";
+        // 2026-12-10 (later): PageWork.Read made internal so ReaderQualityTests can read each code
+        // box (B40); no behaviour change, the finds stay the same (63 of 121 codes right), version stays
+        private const string AnalyserSourceHash = "b97cfc826f225366a8c46341209a5da9a705c97dbae7e4b952b50c7917905f58";
 
         private static readonly string[] AnalyserSources = { "PageAnalyser.cs", "Networks.cs", "ImageOps.cs", "GreyImage.cs", "PageFind.cs" };
 

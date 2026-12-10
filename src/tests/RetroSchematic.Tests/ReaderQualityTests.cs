@@ -271,6 +271,10 @@ namespace RetroSchematic.Tests
                 g = ImageOps.Scale(g, f);
             List<Blob> kept = PageAnalyser.PageWork.LetterPieces(g);
             List<Blob> all = PageAnalyser.PageWork.LetterPieces(g, 8, 60, 1, 10);
+            using SymbolDetector det = new(Path.Combine(PageAnalyser.DefaultModelsDir, "det-L3.onnx"));
+            List<Detection> dets = det.Detect(g, PageAnalyser.DefaultThreshold);
+            using LetterNet net = new(Path.Combine(PageAnalyser.DefaultModelsDir, "letters-A.onnx"));
+            PageAnalyser.PageWork work = new(g, net, BoardTemplate.CodeRangeOf(new ChipCatalog(ChipCatalog.Find(Card3094)!).Folder, n)!);
             StringBuilder sb = new();
             sb.Append("letter size ").Append(size.ToString("0.0", System.Globalization.CultureInfo.InvariantCulture)).Append(", scale ").Append(f.ToString("0.00", System.Globalization.CultureInfo.InvariantCulture)).Append('\n');
             string[] codes = { "21F", "8C", "27F", "12A", "26G" };
@@ -289,6 +293,16 @@ namespace RetroSchematic.Tests
                         continue;
                     bool keep = kept.Contains(p);
                     sb.Append("   ").Append(p.X).Append(',').Append(p.Y).Append(' ').Append(p.W).Append('x').Append(p.H).Append(" ink ").Append(p.Area).Append(keep ? " kept" : " DROPPED").Append('\n');
+                }
+                // the code boxes the hand-drawing detector finds in the same area
+                for (int k = 0; k < dets.Count; k++)
+                {
+                    Detection d = dets[k];
+                    if (SymbolDetector.Classes[d.Class] != "poscode" || d.X < x0 || d.X + d.W > x1 || d.Y < y0 || d.Y + d.H > y1)
+                        continue;
+                    (string? code, double sc) = work.Read(new double[] { d.X, d.Y, d.W, d.H });
+                    sb.Append("   code box ").Append(d.X).Append(',').Append(d.Y).Append(' ').Append(d.W).Append('x').Append(d.H).Append(" score ").Append(d.Score.ToString("0.00", System.Globalization.CultureInfo.InvariantCulture))
+                        .Append(" read ").Append(code ?? "-").Append(' ').Append(sc.ToString("0.00", System.Globalization.CultureInfo.InvariantCulture)).Append('\n');
                 }
             }
             TestContext.Out.WriteLine(sb.ToString());

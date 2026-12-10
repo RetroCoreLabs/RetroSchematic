@@ -1375,7 +1375,23 @@ letter size 22, scale 1.00). It is not one "lost second digit" defect; three thi
 
 Tried: cutting every piece wider than 0.8 x its height (the rule the cut already uses) instead
 of over 30 pixels: 65 right instead of 63 of 121 (both on page 2), page 1 unchanged at 12;
-taken out again, the gain too small for a change to every card's pieces. Open: a cut that
+taken out again, the gain too small for a change to every card's pieces.
+
+**What each code box reads as (same test, later 2026-12-10).** The detector finds a code box at
+every one of these codes; the box reader (`PageWork.Read`, run and stack over the pieces plus
+the sliding window) then gives:
+- `*8C` -> 18C: the star read as a 1.
+- `12A` -> 2A: its 1 is a stroke 3 x 19 with 34 ink pixels, under the piece limits (4 wide, 40
+  ink). Keeping such strokes (2 wide, 25 ink) was tried: no change at all (63 of 121), taken out;
+  the sliding window still reads 2A.
+- `27F` -> 27E and 17E: F against E, and 2 against 1, in the letter network itself.
+- One `27F` box reads right (27F, score -0.07), but a code box 80 pixels below the gate reads
+  `2B` with a score of -0.00 and wins: `SetCode` takes the best score among every box within 60
+  pixels above or below, whatever its distance, and short codes score near 0.
+- `21F` (inside a chip, between pin numbers) -> 2F: the detector's box is 52 x 102, the whole
+  column of pin numbers.
+
+Open: a cut that
 separates touching digits (the slanted emptiest column with a higher ink limit, or the letter
 network scored over cut positions as the sliding window `Slide` does for code boxes), and
 lifting a code off a line it touches.
