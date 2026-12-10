@@ -1391,6 +1391,12 @@ the sliding window) then gives:
 - `21F` (inside a chip, between pin numbers) -> 2F: the detector's box is 52 x 102, the whole
   column of pin numbers.
 
+Tried 2026-12-10: a box above or below the symbol loses 0.001 (then 0.005) of its score per
+pixel of gap: 64 (then 65) of 121 right instead of 63. Taken out: two codes are within what a
+rough, unchecked key can say, and the change would alter every card's stored analysis. Most of
+what is left (the star as 1, F/E, 2/1) is the letter network, which needs training on checked
+ND-100 code text - the same need as the chip types above.
+
 Open: a cut that
 separates touching digits (the slanted emptiest column with a higher ink limit, or the letter
 network scored over cut positions as the sliding window `Slide` does for code boxes), and
