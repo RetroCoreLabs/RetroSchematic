@@ -286,3 +286,4 @@ nav:
     - src/docs/RETROFRAME-MOVE.md
     - src/docs/manual-verify.md
     - src/docs/settle-pins-and-codes.md
+    - src/tools/recognition/data/hand-readings/README.md
