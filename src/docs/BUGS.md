@@ -1461,4 +1461,6 @@ on cards 1041 and 1057 no parts list is found; on 1056 the list is read without 
 Version 6, same day: card 1041's list is read one word per line, count and "PK" and type run
 together ("2PK7408"); the type after the PK is now used. Chip types right 36 -> 52 of 198 (1041
 0 -> 16 of 17; 18D is a 7408 the detector calls an inverter, so it gets 7404). Card 1057 shows no
-list words at all (open).
+list words at all: its list ("3 pk 7406 (7416)", "1 - 74123", "3 - 74174", ...) is written
+smaller than the signal names and the letter reader makes no words there; the larger-scale word
+reading (PageAnalyser.WordsAtLargerScale) may reach it - not tried yet (open).
