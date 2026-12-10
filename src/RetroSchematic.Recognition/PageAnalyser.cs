@@ -1588,6 +1588,9 @@ public sealed class PageAnalyser : IDisposable
         /// or below it (and up to 25 px to each side); also the union of the boxes inside (number
         /// above letter). The best reading wins when its score is above log(0.05).
         /// </summary>
+        // how much less sure a code with an extra leading digit may be and still win (SetCode)
+        private const double LongerCodeMargin = 0.5;
+
         private void SetCode(PageFind sb, List<double[]> boxes)
         {
             double x = sb.X;
@@ -1616,7 +1619,12 @@ public sealed class PageAnalyser : IDisposable
             double bestSc = double.NegativeInfinity;
             void Consider((string? Code, double Score) r)
             {
-                if (r.Code != null && (best == null || r.Score > bestSc))
+                // scores are averages per piece, so "4B" can beat "14B" when the thin 1 reads a
+                // little less sure; a code that is another with a digit in front explains more of
+                // the ink and wins when almost as sure (card 1026: 14B, 16B read 4B, 6B)
+                bool longer = r.Code != null && best != null && r.Code.Length > best.Length && r.Code.EndsWith(best, StringComparison.Ordinal) && r.Score > bestSc - LongerCodeMargin;
+                bool shorter = r.Code != null && best != null && best.Length > r.Code.Length && best.EndsWith(r.Code, StringComparison.Ordinal) && bestSc > r.Score - LongerCodeMargin;
+                if (r.Code != null && (best == null || longer || (!shorter && r.Score > bestSc)))
                 {
                     best = r.Code;
                     bestSc = r.Score;
@@ -1638,6 +1646,14 @@ public sealed class PageAnalyser : IDisposable
             // Only when nothing else gave a code: a line driver's box holds pin numbers, and read
             // always this took 4 more wrong codes than right ones on card 1042 (2026-12-10)
             if (best == null && sb.Kind == "gate" && sb.GateKind != "buffer")
+            {
+                Consider(Read(new[] { x, y, w, h }));
+            }
+
+            // a NORD-10 chip often carries its code inside its own box (card 1026: 14B, 16B, 10B,
+            // where the detector marks no code box); read always, it competes on score (card 3094
+            // 65 -> 74 right, 2026-12-10)
+            if (sb.Kind == "chip")
             {
                 Consider(Read(new[] { x, y, w, h }));
             }

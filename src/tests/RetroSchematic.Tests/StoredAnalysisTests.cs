@@ -38,7 +38,12 @@ namespace RetroSchematic.Tests
         // with no code from any code box reads the inside of its own box (NORD-10 codes written
         // inside small gates, B40); the finds change: NORD-10 five cards 151 -> 158 of 220 codes
         // right, card 3094 63 -> 65, 2A50 keeps every prototype code and 8 code-less gates get one
-        private const string AnalyserSourceHash = "add440cc2623d4d5d1f49953f55bffc139a7ea60c39d14d7b7247318f92fd69a";
+        // 2026-12-10 (version 4): a chip also reads the inside of its own box (NORD-10 codes
+        // written inside chips), and in SetCode a code that is another with an extra leading digit
+        // wins when within 0.5 of its score (scores are averages per piece, which favoured "4B" over
+        // "14B"); NORD-10 five cards 158 -> 166 of 220, card 3094 65 -> 74, 2A50 1D -> 11D (right)
+        // and 3D -> 13D (both wrong, it is 13A)
+        private const string AnalyserSourceHash = "5ad50a823b3fc1f2a45cca09f94a68cb63d5c8b22e627faa2220e4cf48144b0a";
 
         private static readonly string[] AnalyserSources = { "PageAnalyser.cs", "Networks.cs", "ImageOps.cs", "GreyImage.cs", "PageFind.cs" };
 
@@ -244,7 +249,7 @@ namespace RetroSchematic.Tests
             string hash = StoredAnalysis.Hash(Encoding.UTF8.GetBytes(all.ToString()));
             Assert.That(hash, Is.EqualTo(AnalyserSourceHash),
                 "The analyser's source changed. If what it finds can change, raise StoredAnalysis.AnalyserVersion; then put this hash here.");
-            Assert.That(StoredAnalysis.AnalyserVersion, Is.EqualTo(3));
+            Assert.That(StoredAnalysis.AnalyserVersion, Is.EqualTo(4));
         }
     }
 }

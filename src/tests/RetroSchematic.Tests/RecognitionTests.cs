@@ -196,12 +196,17 @@ namespace RetroSchematic.Tests
             Assert.That(PageAnalyser.Snap("7400", ids), Is.EqualTo("7400"));
         }
 
-        // gate box corner (x,y) on page 2A50 -> the code analyser version 3 reads inside it where
-        // the prototype gave none (see ThePageIsAnalysedLikeThePrototypeAndQuickly)
+        // gate box corner (x,y) on page 2A50 -> the code analyser version 3 gives where it differs
+        // from the prototype (see ThePageIsAnalysedLikeThePrototypeAndQuickly)
         private static readonly Dictionary<string, string> Version3Codes = new()
         {
             { "1572,302", "3B" }, { "2968,1710", "2D" }, { "785,1718", "1A" }, { "782,1808", "1C" }, { "1210,1475", "7B" },
             { "1972,1063", "1D" }, { "1981,204", "7C" }, { "2390,2014", "1D" }, { "2390,2188", "13E" },
+            // version 3 also prefers a code with an extra leading digit when almost as sure
+            // (2026-12-10): 191,2193 reads 11D where the prototype read 1D - the drawing says 11D,
+            // right; 2066,2100 reads 13D where the prototype read 3D - it is the 13A line receiver
+            // with its code inside, so both are wrong
+            { "191,2193", "11D" }, { "2066,2100", "13D" },
         };
 
         [Test]
@@ -274,7 +279,7 @@ namespace RetroSchematic.Tests
                             // got no code from any code box; the prototype left these nine gates
                             // without a code. 1A, 1C, 1D, 3B, 7B, 13E are chips of card 1050; 2D and
                             // 7C are not (wrong, kept here so any other change still fails)
-                            if (want == null && kinds[k] == "gates" && Version3Codes.TryGetValue(b[0].GetInt32() + "," + b[1].GetInt32(), out string? v3))
+                            if (kinds[k] == "gates" && Version3Codes.TryGetValue(b[0].GetInt32() + "," + b[1].GetInt32(), out string? v3))
                             {
                                 want = v3;
                             }

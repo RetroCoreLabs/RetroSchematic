@@ -381,18 +381,19 @@ namespace RetroSchematic.Tests
         }
 
         /// <summary>
-        /// What the reader sees at the small gates of NORD-10 card 1042 whose code is written
-        /// inside the box on two lines (19 over D, 16 over C): the ink pieces in the box, which
-        /// of them the letter limits keep, and the code boxes the detector finds there.
+        /// What the reader sees at NORD-10 boxes whose code it reads wrong: the ink pieces in and
+        /// above the box top, which of them the letter limits keep, and the code boxes the detector
+        /// finds there (card 1042: codes inside small gates; card 1026: a lost leading 1).
         /// </summary>
         /// <remarks>
         /// The boxes come from the hand readings (tools/recognition/data/hand-readings), one
         /// reader by eye, not checked: on 2026-12-10 the app left every such gate without a code.
         /// </remarks>
-        [Test]
-        public void Nord10Card1042_ThePiecesInGatesWithTheCodeInside()
+        [TestCase("1042-16-bit-digital-output-register-with-line", "1921,1497,64,74;2166,1261,54,66;1323,400,55,59;1200,464,43,58;637,880,34,51;1202,820,32,52")]
+        [TestCase("1026-punch-interface", "1450,1159,95,479;1463,1755,78,430;1420,293,84,577")]
+        public void Nord10_ThePiecesAtWronglyReadCodes(string cardName, string boxList)
         {
-            string card = Path.Combine(TestContext.CurrentContext.TestDirectory, "sheets", "nord-10", "1042-16-bit-digital-output-register-with-line.rsc");
+            string card = Path.Combine(TestContext.CurrentContext.TestDirectory, "sheets", "nord-10", cardName + ".rsc");
             Netlist n = NetlistReader.ReadFile(card);
             SheetEditor e = new(n, null) { Files = SheetAttachments.Load(card) };
             GreyImage g = ImageOps.StretchContrast(GreyImage.FromEncoded(e.SourcePicture(1, 300, out _)));
@@ -410,12 +411,14 @@ namespace RetroSchematic.Tests
             PageAnalyser.PageWork work = new(g, net, BoardGrid.Nord10);
             StringBuilder sb = new();
             sb.Append("letter size ").Append(size.ToString("0.0", System.Globalization.CultureInfo.InvariantCulture)).Append(", scale ").Append(f.ToString("0.00", System.Globalization.CultureInfo.InvariantCulture)).Append('\n');
-            // gate boxes (page pixels) from the hand readings of card 1042: 19D twice, 16C twice
-            int[][] boxes = { new[] { 1921, 1497, 64, 74 }, new[] { 2166, 1261, 54, 66 }, new[] { 1323, 400, 55, 59 }, new[] { 1200, 464, 43, 58 }, new[] { 637, 880, 34, 51 }, new[] { 1202, 820, 32, 52 } };
-            for (int i = 0; i < boxes.Length; i++)
+            // boxes (page pixels) from the hand readings, x,y,w,h separated by ';'
+            string[] parts = boxList.Split(';');
+            for (int i = 0; i < parts.Length; i++)
             {
-                int[] b = boxes[i];
-                double x0 = (b[0] - 10) * f, y0 = (b[1] - 10) * f, x1 = (b[0] + b[2] + 10) * f, y1 = (b[1] + b[3] + 10) * f;
+                string[] q = parts[i].Split(',');
+                int[] b = { int.Parse(q[0], System.Globalization.CultureInfo.InvariantCulture), int.Parse(q[1], System.Globalization.CultureInfo.InvariantCulture), int.Parse(q[2], System.Globalization.CultureInfo.InvariantCulture), int.Parse(q[3], System.Globalization.CultureInfo.InvariantCulture) };
+                // the box and room above it for a code written over the symbol
+                double x0 = (b[0] - 10) * f, y0 = (b[1] - 70) * f, x1 = (b[0] + b[2] + 10) * f, y1 = (b[1] + Math.Min(b[3], 80) + 10) * f;
                 sb.Append("gate box ").Append(b[0]).Append(',').Append(b[1]).Append(' ').Append(b[2]).Append('x').Append(b[3]).Append(":\n");
                 for (int k = 0; k < all.Count; k++)
                 {

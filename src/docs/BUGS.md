@@ -1439,3 +1439,11 @@ eye, NOT checked by a person, so every figure is against a rough key):
 
 Still open: the lost leading 1 when the code is above or beside the symbol (14B read 4B,
 15D read 5D), and the chip types.
+
+**Second fix, 2026-12-10 (analyser version 4):** on NORD-10 cards the code of a chip is often
+written inside its box (card 1026: 14B, 16B, 10B), where the detector marks no code box; a chip
+now reads the inside of its own box too, competing on score. And because scores are averages
+per piece, "4B" still beat "14B" by a hair: a code that is another with an extra leading digit
+now wins when within 0.5 of its score. NORD-10 five cards 158 -> 166 of 220 codes right (no card
+worse), card 3094 65 -> 74, 2A50: 1D -> 11D (right, checked on the drawing), 3D -> 13D (both
+wrong: the box is the 13A line receiver with its code inside).
