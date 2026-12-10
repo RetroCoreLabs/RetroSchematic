@@ -121,6 +121,55 @@ namespace RetroSchematic.Render
         }
 
         /// <summary>
+        /// Stores readings on chip and gate boxes given by number. One undo step; nothing is stored
+        /// when one reading is refused.
+        /// </summary>
+        /// <param name="indices">
+        /// The box numbers, 1 = first, one per reading.
+        /// </param>
+        /// <param name="readings">
+        /// The readings (code, type, what to ask); their boxes are not used.
+        /// </param>
+        /// <param name="readBy">
+        /// Who read them and when.
+        /// </param>
+        /// <returns>
+        /// How many boxes got a reading.
+        /// </returns>
+        /// <exception cref="SheetEditException">
+        /// A box does not exist or is no chip or gate box, a type is not in the catalogue, or a code
+        /// is not a position code.
+        /// </exception>
+        public int SetChipReadingsAt(List<int> indices, List<ChipReading> readings, string readBy)
+        {
+            ArgumentNullException.ThrowIfNull(indices);
+            ArgumentNullException.ThrowIfNull(readings);
+            if (indices.Count != readings.Count)
+                throw new SheetEditException("One box number is needed per reading.");
+            Netlist test = NetlistReader.Clone(Root);
+            try
+            {
+                for (int r = 0; r < readings.Count; r++)
+                {
+                    int i = indices[r];
+                    if (test.ReviewBoxes == null || i < 1 || i > test.ReviewBoxes.Count || ReviewBoxes.IsText(test.ReviewBoxes[i - 1].Kind))
+                        throw new SheetEditException("Review box " + i.ToString(CultureInfo.InvariantCulture) + " is no chip or gate box.");
+                    CheckType(readings[r].Type);
+                    ReviewBoxes.SetReading(test, i, readings[r].Code, readings[r].Type, readBy, readings[r].Ask);
+                }
+                ReviewBoxes.Check(test);
+            }
+            catch (Exception e) when (e is ArgumentException or NetlistException)
+            {
+                throw new SheetEditException(e.Message);
+            }
+            Snapshot();
+            Root.ReviewBoxes = test.ReviewBoxes;
+            Done();
+            return readings.Count;
+        }
+
+        /// <summary>
         /// Stores the codes and types read on one source page on the page's chip and gate boxes:
         /// each reading goes on the box it overlaps most (at least half of the smaller of the two).
         /// One undo step; nothing is stored when one reading is refused.

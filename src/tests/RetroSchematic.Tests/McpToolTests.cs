@@ -155,7 +155,7 @@ namespace RetroSchematic.Tests
             // (2026-11-30) 138; add_review_box (2026-12-02) 139;
             // import_read_texts (2026-12-02) 140; the window's named commands (ui_commands, ui_run;
             // UI style guide section 13, 2026-12-06) 142
-            Assert.That(tools, Is.EqualTo(150)); // photo_check_report and window_photo_check added 2026-12-07, window_pin_checks 2026-12-08, import_steps and find_side_by_side 2026-12-09
+            Assert.That(tools, Is.EqualTo(151)); // photo_check_report and window_photo_check added 2026-12-07, window_pin_checks 2026-12-08, import_steps and find_side_by_side 2026-12-09, read_chip_boxes 2026-12-10
             Assert.That(typeof(SheetTools).GetCustomAttribute<McpServerToolTypeAttribute>(), Is.Not.Null);
         }
 

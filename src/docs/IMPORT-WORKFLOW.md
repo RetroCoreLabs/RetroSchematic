@@ -160,7 +160,9 @@ How this was measured and what was learned so far: `RECOGNITION-LEARNINGS.md`.
 - Built 2026-12-09, first version: the "Import card" section of the right panel (and MCP
   `import_steps`): the recipe's steps worked out from the card's own data, each Done / Open / Not
   built, with a button that runs the step's window command. Not built inside it yet: an offline
-  reader for the code and type at each box (B6), an offline reader for the print on photo chips
+  reader for the code and type at each box in the window (B6; since 2026-12-10 MCP
+  `read_chip_boxes` puts the page reader's code and type on every box nobody checked, marked to be
+  checked, but the panel has no button for it yet), an offline reader for the print on photo chips
   (C7), and the worklist for "not on the drawing". Chips drawn side by side (a row of memory
   chips in one body) are found offline since 2026-12-09: the pre-marking does it, and the "Chips
   side by side" button next to Analyse page (MCP `find_side_by_side`) does it on a card already

@@ -104,6 +104,85 @@ namespace RetroSchematic.Mcp
         }
 
         /// <summary>
+        /// Puts the page reader's position code and chip type on each chip and gate box of a page
+        /// that nobody has checked or read yet.
+        /// </summary>
+        /// <remarks>
+        /// Each box takes the find of the analysis that covers most of it (at least half of the smaller
+        /// of the two, the same kind first). The reading is marked as the page reader's, with its
+        /// version, and asks a person to check it. A box a person decided, or whose code and type a
+        /// person gave, is left as it is. A type not in the card's chip catalogue is left out.
+        /// </remarks>
+        /// <param name="source">
+        /// The source page, its number in list_sources.
+        /// </param>
+        /// <returns>
+        /// How many boxes got a reading, and how many were left.
+        /// </returns>
+        [McpServerTool(Name = "read_chip_boxes"), Description("Put the page reader's position code and chip type (analyse_page, the kept analysis when it fits) on each chip and gate review box of a page that is not checked and not read by a person: each box takes the find covering most of it. Marked as read by the page reader and asking a person to check it; a box a person decided or read is left as it is; a type not in the chip catalogue is left out. One undo step; written on the next save_sheet. Allowed read-only.")]
+        public string ReadChipBoxes([Description("The source page: its number in list_sources")] int source = 1)
+        {
+            AnalysePage(source);
+            SheetEditor e = Open();
+            PageAnalysis a = _analyses[source].Analysis;
+            List<ReviewBox> boxes = e.Root.ReviewBoxes ?? new List<ReviewBox>();
+            List<ChipReading> readings = new();
+            List<int> at = new();
+            int left = 0;
+            for (int i = 0; i < boxes.Count; i++)
+            {
+                ReviewBox b = boxes[i];
+                if (b.Source != source || (b.Kind != ReviewBoxes.KindChip && b.Kind != ReviewBoxes.KindGate))
+                    continue;
+                if (b.State != ReviewState.NotChecked || (b.ReadBy != null && b.ReadBy.StartsWith("a person", StringComparison.Ordinal)))
+                {
+                    left++;
+                    continue;
+                }
+                PageFind? best = null;
+                double bestScore = 0;
+                for (int k = 0; k < a.Finds.Count; k++)
+                {
+                    PageFind f = a.Finds[k];
+                    if (f.Kind != ReviewBoxes.KindChip && f.Kind != ReviewBoxes.KindGate)
+                        continue;
+                    double w = Math.Min(f.X + f.Width, b.X + b.Width) - Math.Max(f.X, b.X);
+                    double h = Math.Min(f.Y + f.Height, b.Y + b.Height) - Math.Max(f.Y, b.Y);
+                    if (w <= 0 || h <= 0)
+                        continue;
+                    double share = w * h / Math.Min((double)f.Width * f.Height, b.Width * b.Height);
+                    // the same kind wins over a bigger overlap of the other kind
+                    double score = share + (f.Kind == b.Kind ? 1 : 0);
+                    if (share >= 0.5 && score > bestScore)
+                    {
+                        bestScore = score;
+                        best = f;
+                    }
+                }
+                string type = best?.TypeId != null && e.Catalog?.Get(best.TypeId) != null ? best.TypeId : "";
+                string code = best?.Code ?? "";
+                if (code.Length == 0 && type.Length == 0)
+                {
+                    left++;
+                    continue;
+                }
+                readings.Add(new ChipReading { X = b.X, Y = b.Y, Width = b.Width, Height = b.Height, Code = code, Type = type, Ask = "read by the page reader: check code and type" });
+                at.Add(i + 1);
+            }
+            string by = "page reader version " + StoredAnalysis.AnalyserVersion.ToString(CultureInfo.InvariantCulture) + ", " + DateTimeOffset.Now.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
+            int n;
+            try
+            {
+                n = readings.Count == 0 ? 0 : e.SetChipReadingsAt(at, readings, by);
+            }
+            catch (SheetEditException ex)
+            {
+                throw new McpException("Refused: " + ex.Message, ex);
+            }
+            return string.Create(CultureInfo.InvariantCulture, $"Source page {source}: {n} chip and gate boxes got the page reader's code and type ({by}); {left} left as they are (checked, read by a person, or nothing read).");
+        }
+
+        /// <summary>
         /// Accepts a find of the last analysis of a page.
         /// </summary>
         /// <param name="id">

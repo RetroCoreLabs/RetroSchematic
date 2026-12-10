@@ -34,6 +34,23 @@ namespace RetroSchematic.Tests
         }
 
         [Test]
+        public void ReadChipBoxes_PutsThePageReadersCodeAndTypeOnTheBoxes_AndKeepsAPersonsReading()
+        {
+            string card = Path.Combine(TestContext.CurrentContext.TestDirectory, "sheets", "nord-10", "1057-process-output.rsc");
+            SheetTools t = new(TestContext.CurrentContext.TestDirectory);
+            t.OpenSheet(card, true);
+            // box 1 (5A, a 74174 by the reader) read by a person first: it must stay as the person left it
+            t.SetReviewBox(1, "not-checked", null, 0, 0, 0, 0, null, "5A", "7400");
+            string r = t.ReadChipBoxes(1);
+            Assert.That(r, Does.StartWith("Source page 1: "), r);
+            Assert.That(r, Does.Contain(" left as they are"), r);
+            string list = t.ListReviewBoxes();
+            Assert.That(list, Does.Contain("chip 5A 7400,"), list);
+            // box 5, the other 74174, takes the reader's type
+            Assert.That(list, Does.Contain("box 1043,269 85x443, chip 3A 74174"), list);
+        }
+
+        [Test]
         public void AnAgentFindsAcceptsAndConnects()
         {
             SheetTools t = new(TestContext.CurrentContext.TestDirectory);
