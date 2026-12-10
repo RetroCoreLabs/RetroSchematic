@@ -1418,3 +1418,24 @@ eye, NOT checked by a person, so every figure is against a rough key):
   written in the box: 6B read 7445 for 74S157, 4A read 7411 for 74155, 14B read 7411 for 74175,
   6B read 7417 for 74175, 9A read 7474 for 74174, 6B read 7410 for 74174 (a code or pin number
   taken as the type).
+
+**First fix, 2026-12-10 (analyser version 3)**, measured with the explicit tests
+`Nord10FiveCards_TheReadersCodesAndTypes_AgainstTheHandReadings` and
+`Nord10Card1042_ThePiecesInGatesWithTheCodeInside`:
+
+- Cause 1: in "number above letter" reading the number could be any single piece, and scores are
+  averaged per piece, so "6" + "C" beat "16" + "C" whenever the thin 1 read less sure. Now the
+  number is the whole run of digits on its line from its leftmost piece, stopping at a piece
+  wider than it is tall (a part of the gate symbol). Alone: NORD-10 151 -> 151, 3094 63 -> 64,
+  2A50 unchanged.
+- Cause 2: the detector marks no code box at all inside many small gates (none at four 19D
+  gates of 1042). Now a gate that is not a buffer, with no code from any code box, reads the
+  inside of its own box. With it: NORD-10 151 -> 158 of 220 (no card worse), 3094 -> 65.
+  Tried and taken out: reading the inside of every gate (164 on NORD-10, but on 2A50 it beat
+  the code above the gate: 11B, 17A, 13A read 1B, 7C, 3B), and reading it for buffers too (the
+  line drivers' pin numbers inside: 1042 48 -> 45).
+- 2A50 (held out): every code the prototype gave is kept; 8 code-less gates get one: 1A, 1C, 1D,
+  3B, 7B, 13E are chips of card 1050, 2D and 7C are not (wrong).
+
+Still open: the lost leading 1 when the code is above or beside the symbol (14B read 4B,
+15D read 5D), and the chip types.

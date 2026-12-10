@@ -95,6 +95,77 @@ namespace RetroSchematic.Tests
         }
 
         /// <summary>
+        /// Per card and in total for five NORD-10 cards: hand-read boxes, how many the reader finds,
+        /// and how many of those get the same position code and the same chip type.
+        /// </summary>
+        /// <remarks>
+        /// The key is tools/recognition/data/hand-readings/nord-10, one reader by eye, not checked by
+        /// a person (2026-12-10). Wrong codes are listed as key, then what the reader gave.
+        /// </remarks>
+        [Test]
+        public void Nord10FiveCards_TheReadersCodesAndTypes_AgainstTheHandReadings()
+        {
+            string? src = TestContext.CurrentContext.TestDirectory;
+            while (src != null && !Directory.Exists(Path.Combine(src, "tools", "recognition", "data", "hand-readings")))
+                src = Path.GetDirectoryName(src);
+            Assert.That(src, Is.Not.Null, "the src folder with tools/recognition/data/hand-readings");
+            string[] cards = { "1057-process-output", "1056-process-input", "1041-16-bit-digital-input", "1042-16-bit-digital-output-register-with-line", "1026-punch-interface" };
+            using PageAnalyser analyser = new(PageAnalyser.DefaultModelsDir);
+            int[] all = new int[8];
+            StringBuilder sb = new();
+            StringBuilder wrong = new();
+            for (int ci = 0; ci < cards.Length; ci++)
+            {
+                string card = Path.Combine(TestContext.CurrentContext.TestDirectory, "sheets", "nord-10", cards[ci] + ".rsc");
+                Netlist n = NetlistReader.ReadFile(card);
+                SheetEditor e = new(n, null) { Files = SheetAttachments.Load(card) };
+                ChipCatalog cat = new(ChipCatalog.Find(card)!);
+                PageAnalysis a = analyser.Analyse(GreyImage.FromEncoded(e.SourcePicture(1, 300, out _)), BoardGrid.Nord10, new HashSet<string>(cat.Types()));
+                string num = cards[ci].Substring(0, 4);
+                using System.Text.Json.JsonDocument key = System.Text.Json.JsonDocument.Parse(File.ReadAllText(Path.Combine(src!, "tools", "recognition", "data", "hand-readings", "nord-10", num + ".json")));
+                System.Text.Json.JsonElement chips = key.RootElement.GetProperty("chips");
+                // keys, found, code given, code right, type key, type given, type right, (unused)
+                int[] c = new int[8];
+                for (int i = 0; i < chips.GetArrayLength(); i++)
+                {
+                    System.Text.Json.JsonElement r = chips[i];
+                    System.Text.Json.JsonElement bx = r.GetProperty("box");
+                    ReviewBox b = new() { X = bx[0].GetInt32(), Y = bx[1].GetInt32(), Width = bx[2].GetInt32(), Height = bx[3].GetInt32() };
+                    string code = r.GetProperty("code").GetString() ?? "";
+                    string? type = r.TryGetProperty("type", out System.Text.Json.JsonElement t) && t.ValueKind == System.Text.Json.JsonValueKind.String ? t.GetString() : null;
+                    c[0]++;
+                    PageFind? f = Best(a, b);
+                    if (f == null)
+                        continue;
+                    c[1]++;
+                    if (string.Equals(f.Code, code, StringComparison.OrdinalIgnoreCase))
+                        c[3]++;
+                    else
+                        wrong.Append(num).Append(' ').Append(code).Append(" read ").Append(f.Code ?? "-").Append('\n');
+                    if (!string.IsNullOrEmpty(f.Code))
+                        c[2]++;
+                    if (!string.IsNullOrEmpty(type))
+                    {
+                        c[4]++;
+                        if (!string.IsNullOrEmpty(f.TypeId))
+                        {
+                            c[5]++;
+                            if (string.Equals(f.TypeId, type, StringComparison.OrdinalIgnoreCase))
+                                c[6]++;
+                        }
+                    }
+                }
+                Line(sb, num, c);
+                for (int k = 0; k < 8; k++)
+                    all[k] += c[k];
+            }
+            Line(sb, "all", all);
+            TestContext.Out.WriteLine(sb.ToString());
+            TestContext.Out.WriteLine(wrong.ToString());
+            Assert.That(all[1], Is.GreaterThan(0));
+        }
+
+        /// <summary>
         /// Where the chip type is written round a box: for every box with a stored type, the words the
         /// letter reader made that hold the type's number, with their place against the box (left,
         /// right, above, below, inside) in box sizes; and how many boxes have no such word at all.
@@ -304,6 +375,67 @@ namespace RetroSchematic.Tests
                     sb.Append("   code box ").Append(d.X).Append(',').Append(d.Y).Append(' ').Append(d.W).Append('x').Append(d.H).Append(" score ").Append(d.Score.ToString("0.00", System.Globalization.CultureInfo.InvariantCulture))
                         .Append(" read ").Append(code ?? "-").Append(' ').Append(sc.ToString("0.00", System.Globalization.CultureInfo.InvariantCulture)).Append('\n');
                 }
+            }
+            TestContext.Out.WriteLine(sb.ToString());
+            Assert.That(all.Count, Is.GreaterThan(0));
+        }
+
+        /// <summary>
+        /// What the reader sees at the small gates of NORD-10 card 1042 whose code is written
+        /// inside the box on two lines (19 over D, 16 over C): the ink pieces in the box, which
+        /// of them the letter limits keep, and the code boxes the detector finds there.
+        /// </summary>
+        /// <remarks>
+        /// The boxes come from the hand readings (tools/recognition/data/hand-readings), one
+        /// reader by eye, not checked: on 2026-12-10 the app left every such gate without a code.
+        /// </remarks>
+        [Test]
+        public void Nord10Card1042_ThePiecesInGatesWithTheCodeInside()
+        {
+            string card = Path.Combine(TestContext.CurrentContext.TestDirectory, "sheets", "nord-10", "1042-16-bit-digital-output-register-with-line.rsc");
+            Netlist n = NetlistReader.ReadFile(card);
+            SheetEditor e = new(n, null) { Files = SheetAttachments.Load(card) };
+            GreyImage g = ImageOps.StretchContrast(GreyImage.FromEncoded(e.SourcePicture(1, 300, out _)));
+            double size = PageAnalyser.LetterSize(g);
+            double f = Math.Clamp(PageAnalyser.TargetLetterSize / size, 0.33, 3.0);
+            if (Math.Abs(f - 1.0) <= 0.1)
+                f = 1.0;
+            if (f != 1.0)
+                g = ImageOps.Scale(g, f);
+            List<Blob> kept = PageAnalyser.PageWork.LetterPieces(g);
+            List<Blob> all = PageAnalyser.PageWork.LetterPieces(g, 8, 60, 1, 10);
+            using SymbolDetector det = new(Path.Combine(PageAnalyser.DefaultModelsDir, "det-L3.onnx"));
+            List<Detection> dets = det.Detect(g, PageAnalyser.DefaultThreshold);
+            using LetterNet net = new(Path.Combine(PageAnalyser.DefaultModelsDir, "letters-A.onnx"));
+            PageAnalyser.PageWork work = new(g, net, BoardGrid.Nord10);
+            StringBuilder sb = new();
+            sb.Append("letter size ").Append(size.ToString("0.0", System.Globalization.CultureInfo.InvariantCulture)).Append(", scale ").Append(f.ToString("0.00", System.Globalization.CultureInfo.InvariantCulture)).Append('\n');
+            // gate boxes (page pixels) from the hand readings of card 1042: 19D twice, 16C twice
+            int[][] boxes = { new[] { 1921, 1497, 64, 74 }, new[] { 2166, 1261, 54, 66 }, new[] { 1323, 400, 55, 59 }, new[] { 1200, 464, 43, 58 }, new[] { 637, 880, 34, 51 }, new[] { 1202, 820, 32, 52 } };
+            for (int i = 0; i < boxes.Length; i++)
+            {
+                int[] b = boxes[i];
+                double x0 = (b[0] - 10) * f, y0 = (b[1] - 10) * f, x1 = (b[0] + b[2] + 10) * f, y1 = (b[1] + b[3] + 10) * f;
+                sb.Append("gate box ").Append(b[0]).Append(',').Append(b[1]).Append(' ').Append(b[2]).Append('x').Append(b[3]).Append(":\n");
+                for (int k = 0; k < all.Count; k++)
+                {
+                    Blob p = all[k];
+                    if (p.X < x0 || p.X + p.W > x1 || p.Y < y0 || p.Y + p.H > y1)
+                        continue;
+                    sb.Append("   ").Append(p.X).Append(',').Append(p.Y).Append(' ').Append(p.W).Append('x').Append(p.H).Append(" ink ").Append(p.Area).Append(kept.Contains(p) ? " kept" : " DROPPED").Append('\n');
+                }
+                for (int k = 0; k < dets.Count; k++)
+                {
+                    Detection d = dets[k];
+                    if (SymbolDetector.Classes[d.Class] != "poscode" || d.X + d.W < x0 || d.X > x1 || d.Y + d.H < y0 || d.Y > y1)
+                        continue;
+                    (string? code, double sc) = work.Read(new double[] { d.X, d.Y, d.W, d.H });
+                    sb.Append("   code box ").Append(d.X).Append(',').Append(d.Y).Append(' ').Append(d.W).Append('x').Append(d.H).Append(" score ").Append(d.Score.ToString("0.00", System.Globalization.CultureInfo.InvariantCulture))
+                        .Append(" read ").Append(code ?? "-").Append(' ').Append(sc.ToString("0.00", System.Globalization.CultureInfo.InvariantCulture)).Append('\n');
+                }
+                // the inside of the box read as one code box, as SetCode's union would
+                (string? whole, double ws) = work.Read(new double[] { b[0] * f, b[1] * f, b[2] * f, b[3] * f });
+                sb.Append("   whole box read ").Append(whole ?? "-").Append(' ').Append(ws.ToString("0.00", System.Globalization.CultureInfo.InvariantCulture)).Append('\n');
             }
             TestContext.Out.WriteLine(sb.ToString());
             Assert.That(all.Count, Is.GreaterThan(0));

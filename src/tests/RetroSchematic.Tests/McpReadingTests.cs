@@ -40,7 +40,10 @@ namespace RetroSchematic.Tests
             t.OpenSheet(Sheet2A50, true);
             string report = t.AnalysePage(1);
             Assert.That(report, Does.StartWith("Source page 1: "));
-            Assert.That(report, Does.Contain("(19 chips, 74 gates, 81 with a code), style hand (det-L3)"));
+            // 2026-12-10: 81 -> 90 with a code; analyser version 3 reads the inside of a code-less
+            // gate box (NORD-10 codes written inside small gates, B40); of the new codes 1A, 1C, 1D,
+            // 3B, 7B, 13E are chips of card 1050, 2D and 7C are not (wrong)
+            Assert.That(report, Does.Contain("(19 chips, 74 gates, 90 with a code), style hand (det-L3)"));
             int id = FindNumber(report, "chip", "15B");
             Assert.That(id, Is.GreaterThan(0), report);
 

@@ -33,7 +33,12 @@ namespace RetroSchematic.Tests
         // codes (63 right) and 5 types before and after, so the version stays
         // 2026-12-10 (later): PageWork.Read made internal so ReaderQualityTests can read each code
         // box (B40); no behaviour change, the finds stay the same (63 of 121 codes right), version stays
-        private const string AnalyserSourceHash = "b97cfc826f225366a8c46341209a5da9a705c97dbae7e4b952b50c7917905f58";
+        // 2026-12-10 (version 3): a code stacked number-over-letter takes the whole run of digits
+        // from its leftmost piece (no wider-than-tall piece in it), and a gate other than a buffer
+        // with no code from any code box reads the inside of its own box (NORD-10 codes written
+        // inside small gates, B40); the finds change: NORD-10 five cards 151 -> 158 of 220 codes
+        // right, card 3094 63 -> 65, 2A50 keeps every prototype code and 8 code-less gates get one
+        private const string AnalyserSourceHash = "add440cc2623d4d5d1f49953f55bffc139a7ea60c39d14d7b7247318f92fd69a";
 
         private static readonly string[] AnalyserSources = { "PageAnalyser.cs", "Networks.cs", "ImageOps.cs", "GreyImage.cs", "PageFind.cs" };
 
@@ -239,7 +244,7 @@ namespace RetroSchematic.Tests
             string hash = StoredAnalysis.Hash(Encoding.UTF8.GetBytes(all.ToString()));
             Assert.That(hash, Is.EqualTo(AnalyserSourceHash),
                 "The analyser's source changed. If what it finds can change, raise StoredAnalysis.AnalyserVersion; then put this hash here.");
-            Assert.That(StoredAnalysis.AnalyserVersion, Is.EqualTo(2));
+            Assert.That(StoredAnalysis.AnalyserVersion, Is.EqualTo(3));
         }
     }
 }

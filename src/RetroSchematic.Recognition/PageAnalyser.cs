@@ -1633,6 +1633,15 @@ public sealed class PageAnalyser : IDisposable
                 Consider(Read(outs[i]));
             }
 
+            // a small NORD-10 gate carries its code inside its own box on two lines (19 over D),
+            // where the detector often marks no code box at all (card 1042: none at four 19D gates).
+            // Only when nothing else gave a code: a line driver's box holds pin numbers, and read
+            // always this took 4 more wrong codes than right ones on card 1042 (2026-12-10)
+            if (best == null && sb.Kind == "gate" && sb.GateKind != "buffer")
+            {
+                Consider(Read(new[] { x, y, w, h }));
+            }
+
             if (ins.Count >= 2)
             {
                 double ux0 = double.MaxValue;
@@ -1844,19 +1853,46 @@ public sealed class PageAnalyser : IDisposable
             }
             else
             {
+                // the number on top is the whole run of digits on its line, from its leftmost piece:
+                // a part of it read alone ("6" of "16") averages better when the thin 1 reads less
+                // sure, which lost the 1 of every 16C and 19D written inside a NORD-10 gate box
+                // (card 1042, 2026-12-10)
+                HashSet<int> hasLeft = new HashSet<int>();
+                for (int i = 0; i < ks.Count; i++)
+                {
+                    hasLeft.Add(RightOf(ks, ks[i], 0.9));
+                }
+
                 for (int i = 0; i < ks.Count; i++)
                 {
                     int a = ks[i];
-                    Piece pa = pieces[a];
-                    int nx = RightOf(ks, a, 0.9);
-                    for (int t = 0; t < 2; t++)
+                    if (hasLeft.Contains(a))
                     {
-                        if (t == 1 && nx < 0)
+                        continue;
+                    }
+
+                    Piece pa = pieces[a];
+                    List<int> top = new List<int> { a };
+                    while (top.Count < 3)
+                    {
+                        int nx = RightOf(ks, top[^1], 0.9);
+                        // a digit is taller than it is wide; a wider piece beside the number is a
+                        // part of the symbol (the NAND half of a 19D gate, card 1042)
+                        if (nx < 0 || pieces[nx].W > pieces[nx].H)
                         {
-                            continue;
+                            break;
                         }
 
-                        List<int> top = t == 0 ? new List<int> { a } : new List<int> { a, nx };
+                        top.Add(nx);
+                    }
+
+                    // board numbers have one or two digits
+                    if (top.Count > 2)
+                    {
+                        continue;
+                    }
+
+                    {
                         Piece last = pieces[top[^1]];
                         double xl = pa.X;
                         double xr = last.X + last.W;
