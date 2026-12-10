@@ -2,8 +2,8 @@
   "format": "nd-netlist",
   "formatVersion": 1,
   "file": {
-    "revision": 4,
-    "modified": "2026-11-29T22:42:26Z"
+    "revision": 5,
+    "modified": "2026-12-10T07:12:59Z"
   },
   "sheet": {
     "id": "2A41",
@@ -76,9 +76,12 @@
       "height": 520,
       "kind": "chip",
       "code": "15D",
+      "type": "74S157",
+      "readBy": "one reader (Claude, by eye at 900 dpi), 2026-12-10",
       "score": 0.752,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "not-checked",
+      "ask": "read by one reader (Claude, by eye at 900 dpi)"
     },
     {
       "source": 1,
@@ -88,9 +91,12 @@
       "height": 508,
       "kind": "chip",
       "code": "10A",
+      "type": "8160",
+      "readBy": "one reader (Claude, by eye at 900 dpi), 2026-12-10",
       "score": 0.381,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "not-checked",
+      "ask": "read by one reader (Claude, by eye at 900 dpi)"
     },
     {
       "source": 1,
@@ -99,9 +105,13 @@
       "width": 84,
       "height": 475,
       "kind": "chip",
+      "code": "8A",
+      "type": "8160",
+      "readBy": "one reader (Claude, by eye at 900 dpi), 2026-12-10",
       "score": 0.372,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "not-checked",
+      "ask": "read by one reader (Claude, by eye at 900 dpi); the app gave no code"
     },
     {
       "source": 1,
@@ -111,9 +121,12 @@
       "height": 465,
       "kind": "chip",
       "code": "2A",
+      "type": "8123",
+      "readBy": "one reader (Claude, by eye at 900 dpi), 2026-12-10",
       "score": 0.811,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "not-checked",
+      "ask": "read by one reader (Claude, by eye at 900 dpi)"
     },
     {
       "source": 1,
@@ -123,9 +136,12 @@
       "height": 266,
       "kind": "chip",
       "code": "10C",
+      "type": "7474",
+      "readBy": "one reader (Claude, by eye at 900 dpi), 2026-12-10",
       "score": 0.311,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "not-checked",
+      "ask": "read by one reader (Claude, by eye at 900 dpi); type not written: a D flip-flop half (pins 12, 11, 13, 9); parts list 4 pk 7474"
     },
     {
       "source": 1,
@@ -135,9 +151,12 @@
       "height": 312,
       "kind": "chip",
       "code": "6C",
+      "type": "74155",
+      "readBy": "one reader (Claude, by eye at 900 dpi), 2026-12-10",
       "score": 0.514,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "not-checked",
+      "ask": "read by one reader (Claude, by eye at 900 dpi)"
     },
     {
       "source": 1,
@@ -147,9 +166,12 @@
       "height": 230,
       "kind": "chip",
       "code": "8D",
+      "type": "7474",
+      "readBy": "one reader (Claude, by eye at 900 dpi), 2026-12-10",
       "score": 0.302,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "not-checked",
+      "ask": "read by one reader (Claude, by eye at 900 dpi); type not written: a D flip-flop half (pins 1, 3, 2, 4, 5); parts list 4 pk 7474"
     },
     {
       "source": 1,
@@ -159,9 +181,12 @@
       "height": 286,
       "kind": "chip",
       "code": "6A",
+      "type": "8097",
+      "readBy": "one reader (Claude, by eye at 900 dpi), 2026-12-10",
       "score": 0.345,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "not-checked",
+      "ask": "read by one reader (Claude, by eye at 900 dpi); type not in the crop; drawn like 3B, 4A, 5B; parts list 4 pk 8097"
     },
     {
       "source": 1,
@@ -185,9 +210,12 @@
       "kind": "gate",
       "gate": "other",
       "code": "3B",
+      "type": "8097",
+      "readBy": "one reader (Claude, by eye at 900 dpi), 2026-12-10",
       "score": 0.309,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "not-checked",
+      "ask": "read by one reader (Claude, by eye at 900 dpi); 8097 written at the box's foot (overview)"
     },
     {
       "source": 1,
@@ -198,9 +226,11 @@
       "kind": "gate",
       "gate": "not",
       "code": "12B",
+      "readBy": "one reader (Claude, by eye at 900 dpi), 2026-12-10",
       "score": 0.607,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "not-checked",
+      "ask": "read by one reader (Claude, by eye at 900 dpi); line receiver, parts list 9 pk 8820A; type left empty: the catalogue has 8820 but not 8820A"
     },
     {
       "source": 1,
@@ -211,9 +241,12 @@
       "kind": "gate",
       "gate": "and",
       "code": "18D",
+      "type": "7408",
+      "readBy": "one reader (Claude, by eye at 900 dpi), 2026-12-10",
       "score": 0.318,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "not-checked",
+      "ask": "read by one reader (Claude, by eye at 900 dpi); type not written: NAND box plus inverter box; parts list 2 pk 7408"
     },
     {
       "source": 1,
@@ -224,9 +257,11 @@
       "kind": "gate",
       "gate": "not",
       "code": "12A",
+      "readBy": "one reader (Claude, by eye at 900 dpi), 2026-12-10",
       "score": 0.474,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "not-checked",
+      "ask": "read by one reader (Claude, by eye at 900 dpi); line receiver, parts list 9 pk 8820A; type left empty: the catalogue has 8820 but not 8820A"
     },
     {
       "source": 1,
@@ -237,9 +272,11 @@
       "kind": "gate",
       "gate": "not",
       "code": "12A",
+      "readBy": "one reader (Claude, by eye at 900 dpi), 2026-12-10",
       "score": 0.324,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "not-checked",
+      "ask": "read by one reader (Claude, by eye at 900 dpi); line receiver, parts list 9 pk 8820A; type left empty: the catalogue has 8820 but not 8820A"
     },
     {
       "source": 1,
@@ -250,9 +287,12 @@
       "kind": "gate",
       "gate": "buffer",
       "code": "4A",
+      "type": "8097",
+      "readBy": "one reader (Claude, by eye at 900 dpi), 2026-12-10",
       "score": 0.354,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "not-checked",
+      "ask": "read by one reader (Claude, by eye at 900 dpi); the box covers the right part of 4A; 8097 at its foot (overview)"
     },
     {
       "source": 1,
@@ -262,9 +302,13 @@
       "height": 71,
       "kind": "gate",
       "gate": "and",
+      "code": "4D",
+      "type": "7408",
+      "readBy": "one reader (Claude, by eye at 900 dpi), 2026-12-10",
       "score": 0.414,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "not-checked",
+      "ask": "read by one reader (Claude, by eye at 900 dpi); the app gave no code; 4D written inside the NAND half"
     },
     {
       "source": 1,
@@ -275,9 +319,12 @@
       "kind": "gate",
       "gate": "and",
       "code": "18D",
+      "type": "7408",
+      "readBy": "one reader (Claude, by eye at 900 dpi), 2026-12-10",
       "score": 0.439,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "not-checked",
+      "ask": "read by one reader (Claude, by eye at 900 dpi)"
     },
     {
       "source": 1,
@@ -287,9 +334,13 @@
       "height": 61,
       "kind": "gate",
       "gate": "or",
+      "code": "16C",
+      "type": "7432",
+      "readBy": "one reader (Claude, by eye at 900 dpi), 2026-12-10",
       "score": 0.348,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "not-checked",
+      "ask": "read by one reader (Claude, by eye at 900 dpi); the app gave no code; NOR box plus inverter box; parts list 1 pk 7432"
     },
     {
       "source": 1,
@@ -300,9 +351,11 @@
       "kind": "gate",
       "gate": "not",
       "code": "18B",
+      "readBy": "one reader (Claude, by eye at 900 dpi), 2026-12-10",
       "score": 0.325,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "not-checked",
+      "ask": "read by one reader (Claude, by eye at 900 dpi); unsure of the code: 18B is written below this receiver and may belong to the one under it; line receiver, parts list 9 pk 8820A; type left empty: the catalogue has 8820 but not 8820A"
     },
     {
       "source": 1,
@@ -326,9 +379,11 @@
       "kind": "gate",
       "gate": "not",
       "code": "18A",
+      "readBy": "one reader (Claude, by eye at 900 dpi), 2026-12-10",
       "score": 0.379,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "not-checked",
+      "ask": "read by one reader (Claude, by eye at 900 dpi); line receiver, parts list 9 pk 8820A; type left empty: the catalogue has 8820 but not 8820A"
     },
     {
       "source": 1,
@@ -339,9 +394,12 @@
       "kind": "gate",
       "gate": "or",
       "code": "16C",
+      "type": "7432",
+      "readBy": "one reader (Claude, by eye at 900 dpi), 2026-12-10",
       "score": 0.343,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "not-checked",
+      "ask": "read by one reader (Claude, by eye at 900 dpi)"
     },
     {
       "source": 1,
@@ -352,9 +410,12 @@
       "kind": "gate",
       "gate": "or",
       "code": "16C",
+      "type": "7432",
+      "readBy": "one reader (Claude, by eye at 900 dpi), 2026-12-10",
       "score": 0.34,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "not-checked",
+      "ask": "read by one reader (Claude, by eye at 900 dpi)"
     },
     {
       "source": 1,
@@ -364,9 +425,13 @@
       "height": 62,
       "kind": "gate",
       "gate": "and",
+      "code": "4D",
+      "type": "7408",
+      "readBy": "one reader (Claude, by eye at 900 dpi), 2026-12-10",
       "score": 0.482,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "not-checked",
+      "ask": "read by one reader (Claude, by eye at 900 dpi); the app gave no code"
     },
     {
       "source": 1,
@@ -377,9 +442,11 @@
       "kind": "gate",
       "gate": "not",
       "code": "18A",
+      "readBy": "one reader (Claude, by eye at 900 dpi), 2026-12-10",
       "score": 0.359,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "not-checked",
+      "ask": "read by one reader (Claude, by eye at 900 dpi); line receiver, parts list 9 pk 8820A; type left empty: the catalogue has 8820 but not 8820A"
     },
     {
       "source": 1,
@@ -390,9 +457,11 @@
       "kind": "gate",
       "gate": "not",
       "code": "16A",
+      "readBy": "one reader (Claude, by eye at 900 dpi), 2026-12-10",
       "score": 0.301,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "not-checked",
+      "ask": "read by one reader (Claude, by eye at 900 dpi); unsure: the code above the box reads 18A or 16A, cut at the top of the crop; line receiver, parts list 9 pk 8820A; type left empty: the catalogue has 8820 but not 8820A"
     },
     {
       "source": 1,
@@ -403,9 +472,11 @@
       "kind": "gate",
       "gate": "not",
       "code": "12B",
+      "readBy": "one reader (Claude, by eye at 900 dpi), 2026-12-10",
       "score": 0.44,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "not-checked",
+      "ask": "read by one reader (Claude, by eye at 900 dpi); line receiver, parts list 9 pk 8820A; type left empty: the catalogue has 8820 but not 8820A"
     },
     {
       "source": 1,
@@ -415,9 +486,13 @@
       "height": 63,
       "kind": "gate",
       "gate": "and",
+      "code": "4D",
+      "type": "7408",
+      "readBy": "one reader (Claude, by eye at 900 dpi), 2026-12-10",
       "score": 0.576,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "not-checked",
+      "ask": "read by one reader (Claude, by eye at 900 dpi); the app gave no code"
     },
     {
       "source": 1,
@@ -427,10 +502,13 @@
       "height": 66,
       "kind": "gate",
       "gate": "nand",
-      "code": "18D",
+      "code": "10D",
+      "type": "7438",
+      "readBy": "one reader (Claude, by eye at 900 dpi), 2026-12-10",
       "score": 0.404,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "not-checked",
+      "ask": "read by one reader (Claude, by eye at 900 dpi); the app read 18D; open-collector NAND symbol (double line, rounded); parts list 1 pk 7438"
     },
     {
       "source": 1,
@@ -440,10 +518,13 @@
       "height": 69,
       "kind": "gate",
       "gate": "nand",
-      "code": "1D",
+      "code": "10D",
+      "type": "7438",
+      "readBy": "one reader (Claude, by eye at 900 dpi), 2026-12-10",
       "score": 0.676,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "not-checked",
+      "ask": "read by one reader (Claude, by eye at 900 dpi); the app read 1D"
     },
     {
       "source": 1,
@@ -479,10 +560,13 @@
       "height": 68,
       "kind": "gate",
       "gate": "nand",
-      "code": "12D",
+      "code": "10D",
+      "type": "7438",
+      "readBy": "one reader (Claude, by eye at 900 dpi), 2026-12-10",
       "score": 0.833,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "not-checked",
+      "ask": "read by one reader (Claude, by eye at 900 dpi); the app read 12D"
     },
     {
       "source": 1,
@@ -493,9 +577,11 @@
       "kind": "gate",
       "gate": "buffer",
       "code": "14A",
+      "readBy": "one reader (Claude, by eye at 900 dpi), 2026-12-10",
       "score": 0.322,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "not-checked",
+      "ask": "read by one reader (Claude, by eye at 900 dpi); line receiver, parts list 9 pk 8820A; type left empty: the catalogue has 8820 but not 8820A"
     },
     {
       "source": 1,
@@ -505,9 +591,13 @@
       "height": 54,
       "kind": "gate",
       "gate": "and",
+      "code": "4D",
+      "type": "7408",
+      "readBy": "one reader (Claude, by eye at 900 dpi), 2026-12-10",
       "score": 0.437,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "not-checked",
+      "ask": "read by one reader (Claude, by eye at 900 dpi); the app gave no code"
     },
     {
       "source": 1,
@@ -517,10 +607,13 @@
       "height": 70,
       "kind": "gate",
       "gate": "nand",
-      "code": "6C",
+      "code": "6D",
+      "type": "7400",
+      "readBy": "one reader (Claude, by eye at 900 dpi), 2026-12-10",
       "score": 0.728,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "not-checked",
+      "ask": "read by one reader (Claude, by eye at 900 dpi); the app read 6C; small two-part NAND 6/D, four at 6D; parts list 1 pk 7400"
     },
     {
       "source": 1,
@@ -530,10 +623,13 @@
       "height": 61,
       "kind": "gate",
       "gate": "nand",
-      "code": "11D",
+      "code": "10D",
+      "type": "7438",
+      "readBy": "one reader (Claude, by eye at 900 dpi), 2026-12-10",
       "score": 0.729,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "not-checked",
+      "ask": "read by one reader (Claude, by eye at 900 dpi); the app read 11D"
     },
     {
       "source": 1,
@@ -543,10 +639,13 @@
       "height": 64,
       "kind": "gate",
       "gate": "nand",
-      "code": "6A",
+      "code": "6D",
+      "type": "7400",
+      "readBy": "one reader (Claude, by eye at 900 dpi), 2026-12-10",
       "score": 0.728,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "not-checked",
+      "ask": "read by one reader (Claude, by eye at 900 dpi); the app read 6A"
     },
     {
       "source": 1,
@@ -557,9 +656,12 @@
       "kind": "gate",
       "gate": "not",
       "code": "13D",
+      "type": "7404",
+      "readBy": "one reader (Claude, by eye at 900 dpi), 2026-12-10",
       "score": 0.641,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "not-checked",
+      "ask": "read by one reader (Claude, by eye at 900 dpi); inverter; parts list 2 pk 7404"
     },
     {
       "source": 1,
@@ -570,9 +672,12 @@
       "kind": "gate",
       "gate": "not",
       "code": "2D",
+      "type": "7404",
+      "readBy": "one reader (Claude, by eye at 900 dpi), 2026-12-10",
       "score": 0.598,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "not-checked",
+      "ask": "read by one reader (Claude, by eye at 900 dpi)"
     },
     {
       "source": 1,
@@ -583,9 +688,12 @@
       "kind": "gate",
       "gate": "not",
       "code": "13D",
+      "type": "7404",
+      "readBy": "one reader (Claude, by eye at 900 dpi), 2026-12-10",
       "score": 0.654,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "not-checked",
+      "ask": "read by one reader (Claude, by eye at 900 dpi)"
     },
     {
       "source": 1,
@@ -596,9 +704,12 @@
       "kind": "gate",
       "gate": "nand",
       "code": "6D",
+      "type": "7400",
+      "readBy": "one reader (Claude, by eye at 900 dpi), 2026-12-10",
       "score": 0.788,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "not-checked",
+      "ask": "read by one reader (Claude, by eye at 900 dpi)"
     },
     {
       "source": 1,
@@ -609,9 +720,12 @@
       "kind": "gate",
       "gate": "not",
       "code": "2D",
+      "type": "7404",
+      "readBy": "one reader (Claude, by eye at 900 dpi), 2026-12-10",
       "score": 0.623,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "not-checked",
+      "ask": "read by one reader (Claude, by eye at 900 dpi)"
     },
     {
       "source": 1,
@@ -621,10 +735,13 @@
       "height": 58,
       "kind": "gate",
       "gate": "nand",
-      "code": "6B",
+      "code": "6D",
+      "type": "7400",
+      "readBy": "one reader (Claude, by eye at 900 dpi), 2026-12-10",
       "score": 0.755,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "not-checked",
+      "ask": "read by one reader (Claude, by eye at 900 dpi); the app read 6B"
     },
     {
       "source": 1,
@@ -634,10 +751,13 @@
       "height": 48,
       "kind": "gate",
       "gate": "not",
-      "code": "3D",
+      "code": "13D",
+      "type": "7404",
+      "readBy": "one reader (Claude, by eye at 900 dpi), 2026-12-10",
       "score": 0.693,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "not-checked",
+      "ask": "read by one reader (Claude, by eye at 900 dpi); the app read 3D; 13D is written under this gate, and pins 3-4 are the one 13D pair not drawn elsewhere"
     },
     {
       "source": 1,
@@ -648,9 +768,12 @@
       "kind": "gate",
       "gate": "not",
       "code": "13D",
+      "type": "7404",
+      "readBy": "one reader (Claude, by eye at 900 dpi), 2026-12-10",
       "score": 0.775,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "not-checked",
+      "ask": "read by one reader (Claude, by eye at 900 dpi)"
     },
     {
       "source": 1,
@@ -661,9 +784,12 @@
       "kind": "gate",
       "gate": "not",
       "code": "2D",
+      "type": "7404",
+      "readBy": "one reader (Claude, by eye at 900 dpi), 2026-12-10",
       "score": 0.761,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "not-checked",
+      "ask": "read by one reader (Claude, by eye at 900 dpi)"
     },
     {
       "source": 1,
@@ -674,9 +800,12 @@
       "kind": "gate",
       "gate": "not",
       "code": "2D",
+      "type": "7404",
+      "readBy": "one reader (Claude, by eye at 900 dpi), 2026-12-10",
       "score": 0.76,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "not-checked",
+      "ask": "read by one reader (Claude, by eye at 900 dpi)"
     },
     {
       "source": 1,
@@ -686,10 +815,13 @@
       "height": 44,
       "kind": "gate",
       "gate": "not",
-      "code": "3D",
+      "code": "13D",
+      "type": "7404",
+      "readBy": "one reader (Claude, by eye at 900 dpi), 2026-12-10",
       "score": 0.705,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "not-checked",
+      "ask": "read by one reader (Claude, by eye at 900 dpi); the app read 3D"
     },
     {
       "source": 1,
@@ -700,9 +832,12 @@
       "kind": "gate",
       "gate": "not",
       "code": "13D",
+      "type": "7404",
+      "readBy": "one reader (Claude, by eye at 900 dpi), 2026-12-10",
       "score": 0.82,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "not-checked",
+      "ask": "read by one reader (Claude, by eye at 900 dpi)"
     },
     {
       "source": 1,
@@ -713,9 +848,12 @@
       "kind": "gate",
       "gate": "not",
       "code": "18D",
+      "type": "7408",
+      "readBy": "one reader (Claude, by eye at 900 dpi), 2026-12-10",
       "score": 0.518,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "not-checked",
+      "ask": "read by one reader (Claude, by eye at 900 dpi)"
     }
   ]
 }

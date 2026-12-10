@@ -2,8 +2,8 @@
   "format": "nd-netlist",
   "formatVersion": 1,
   "file": {
-    "revision": 5,
-    "modified": "2026-11-29T22:43:56Z"
+    "revision": 6,
+    "modified": "2026-12-10T07:09:54Z"
   },
   "sheet": {
     "id": "2A57",
@@ -240,9 +240,11 @@
       "kind": "chip",
       "code": "5A",
       "type": "74174",
+      "readBy": "one reader (Claude, by eye at 900 dpi), 2026-12-10",
       "score": 0.948,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "not-checked",
+      "ask": "read by one reader (Claude, by eye at 900 dpi)"
     },
     {
       "source": 1,
@@ -253,9 +255,11 @@
       "kind": "chip",
       "code": "9A",
       "type": "8160",
+      "readBy": "one reader (Claude, by eye at 900 dpi), 2026-12-10",
       "score": 0.431,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "not-checked",
+      "ask": "read by one reader (Claude, by eye at 900 dpi)"
     },
     {
       "source": 1,
@@ -265,9 +269,12 @@
       "height": 445,
       "kind": "chip",
       "code": "9B",
+      "type": "8160",
+      "readBy": "one reader (Claude, by eye at 900 dpi), 2026-12-10",
       "score": 0.777,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "not-checked",
+      "ask": "read by one reader (Claude, by eye at 900 dpi)"
     },
     {
       "source": 1,
@@ -277,9 +284,12 @@
       "height": 404,
       "kind": "chip",
       "code": "7A",
+      "type": "74174",
+      "readBy": "one reader (Claude, by eye at 900 dpi), 2026-12-10",
       "score": 0.939,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "not-checked",
+      "ask": "read by one reader (Claude, by eye at 900 dpi)"
     },
     {
       "source": 1,
@@ -290,9 +300,11 @@
       "kind": "chip",
       "code": "3A",
       "type": "74174",
+      "readBy": "one reader (Claude, by eye at 900 dpi), 2026-12-10",
       "score": 0.926,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "not-checked",
+      "ask": "read by one reader (Claude, by eye at 900 dpi)"
     },
     {
       "source": 1,
@@ -302,9 +314,12 @@
       "height": 283,
       "kind": "chip",
       "code": "5D",
+      "type": "8098",
+      "readBy": "one reader (Claude, by eye at 900 dpi), 2026-12-10",
       "score": 0.774,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "not-checked",
+      "ask": "read by one reader (Claude, by eye at 900 dpi); type written 8098 at the box's lower edge; parts list DM8098"
     },
     {
       "source": 1,
@@ -328,9 +343,12 @@
       "kind": "gate",
       "gate": "not",
       "code": "7B",
+      "type": "7406",
+      "readBy": "one reader (Claude, by eye at 900 dpi), 2026-12-10",
       "score": 0.467,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "not-checked",
+      "ask": "read by one reader (Claude, by eye at 900 dpi); type from the parts list: 3 pk 7406 (7416)"
     },
     {
       "source": 1,
@@ -341,9 +359,12 @@
       "kind": "gate",
       "gate": "not",
       "code": "7B",
+      "type": "7406",
+      "readBy": "one reader (Claude, by eye at 900 dpi), 2026-12-10",
       "score": 0.406,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "not-checked",
+      "ask": "read by one reader (Claude, by eye at 900 dpi); type from the parts list: 3 pk 7406 (7416)"
     },
     {
       "source": 1,
@@ -354,9 +375,12 @@
       "kind": "gate",
       "gate": "not",
       "code": "5B",
+      "type": "7406",
+      "readBy": "one reader (Claude, by eye at 900 dpi), 2026-12-10",
       "score": 0.456,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "not-checked",
+      "ask": "read by one reader (Claude, by eye at 900 dpi); type from the parts list: 3 pk 7406 (7416)"
     },
     {
       "source": 1,
@@ -367,9 +391,12 @@
       "kind": "gate",
       "gate": "and",
       "code": "3B",
+      "type": "7406",
+      "readBy": "one reader (Claude, by eye at 900 dpi), 2026-12-10",
       "score": 0.432,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "not-checked",
+      "ask": "read by one reader (Claude, by eye at 900 dpi); type from the parts list: 3 pk 7406 (7416)"
     },
     {
       "source": 1,
@@ -380,9 +407,12 @@
       "kind": "gate",
       "gate": "not",
       "code": "5B",
+      "type": "7406",
+      "readBy": "one reader (Claude, by eye at 900 dpi), 2026-12-10",
       "score": 0.473,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "not-checked",
+      "ask": "read by one reader (Claude, by eye at 900 dpi); type from the parts list: 3 pk 7406 (7416)"
     },
     {
       "source": 1,
@@ -393,9 +423,12 @@
       "kind": "gate",
       "gate": "not",
       "code": "5B",
+      "type": "7406",
+      "readBy": "one reader (Claude, by eye at 900 dpi), 2026-12-10",
       "score": 0.39,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "not-checked",
+      "ask": "read by one reader (Claude, by eye at 900 dpi); type from the parts list: 3 pk 7406 (7416)"
     },
     {
       "source": 1,
@@ -406,9 +439,12 @@
       "kind": "gate",
       "gate": "not",
       "code": "7B",
+      "type": "7406",
+      "readBy": "one reader (Claude, by eye at 900 dpi), 2026-12-10",
       "score": 0.409,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "not-checked",
+      "ask": "read by one reader (Claude, by eye at 900 dpi); type from the parts list: 3 pk 7406 (7416)"
     },
     {
       "source": 1,
@@ -419,9 +455,12 @@
       "kind": "gate",
       "gate": "and",
       "code": "3B",
+      "type": "7406",
+      "readBy": "one reader (Claude, by eye at 900 dpi), 2026-12-10",
       "score": 0.421,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "not-checked",
+      "ask": "read by one reader (Claude, by eye at 900 dpi); type from the parts list: 3 pk 7406 (7416)"
     },
     {
       "source": 1,
@@ -432,9 +471,12 @@
       "kind": "gate",
       "gate": "not",
       "code": "7B",
+      "type": "7406",
+      "readBy": "one reader (Claude, by eye at 900 dpi), 2026-12-10",
       "score": 0.429,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "not-checked",
+      "ask": "read by one reader (Claude, by eye at 900 dpi); type from the parts list: 3 pk 7406 (7416)"
     },
     {
       "source": 1,
@@ -445,9 +487,12 @@
       "kind": "gate",
       "gate": "not",
       "code": "3B",
+      "type": "7406",
+      "readBy": "one reader (Claude, by eye at 900 dpi), 2026-12-10",
       "score": 0.482,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "not-checked",
+      "ask": "read by one reader (Claude, by eye at 900 dpi); type from the parts list: 3 pk 7406 (7416)"
     },
     {
       "source": 1,
@@ -458,9 +503,12 @@
       "kind": "gate",
       "gate": "not",
       "code": "5B",
+      "type": "7406",
+      "readBy": "one reader (Claude, by eye at 900 dpi), 2026-12-10",
       "score": 0.43,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "not-checked",
+      "ask": "read by one reader (Claude, by eye at 900 dpi); type from the parts list: 3 pk 7406 (7416)"
     },
     {
       "source": 1,
@@ -471,9 +519,12 @@
       "kind": "gate",
       "gate": "not",
       "code": "3B",
+      "type": "7406",
+      "readBy": "one reader (Claude, by eye at 900 dpi), 2026-12-10",
       "score": 0.461,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "not-checked",
+      "ask": "read by one reader (Claude, by eye at 900 dpi); type from the parts list: 3 pk 7406 (7416)"
     },
     {
       "source": 1,
@@ -484,9 +535,12 @@
       "kind": "gate",
       "gate": "not",
       "code": "3B",
+      "type": "7406",
+      "readBy": "one reader (Claude, by eye at 900 dpi), 2026-12-10",
       "score": 0.477,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "not-checked",
+      "ask": "read by one reader (Claude, by eye at 900 dpi); type from the parts list: 3 pk 7406 (7416)"
     },
     {
       "source": 1,
@@ -497,9 +551,12 @@
       "kind": "gate",
       "gate": "not",
       "code": "5B",
+      "type": "7406",
+      "readBy": "one reader (Claude, by eye at 900 dpi), 2026-12-10",
       "score": 0.468,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "not-checked",
+      "ask": "read by one reader (Claude, by eye at 900 dpi); type from the parts list: 3 pk 7406 (7416)"
     },
     {
       "source": 1,
@@ -510,9 +567,12 @@
       "kind": "gate",
       "gate": "not",
       "code": "3B",
+      "type": "7406",
+      "readBy": "one reader (Claude, by eye at 900 dpi), 2026-12-10",
       "score": 0.463,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "not-checked",
+      "ask": "read by one reader (Claude, by eye at 900 dpi); type from the parts list: 3 pk 7406 (7416)"
     },
     {
       "source": 1,
@@ -523,9 +583,12 @@
       "kind": "gate",
       "gate": "not",
       "code": "7B",
+      "type": "7406",
+      "readBy": "one reader (Claude, by eye at 900 dpi), 2026-12-10",
       "score": 0.68,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "not-checked",
+      "ask": "read by one reader (Claude, by eye at 900 dpi); type from the parts list: 3 pk 7406 (7416)"
     },
     {
       "source": 1,
@@ -536,9 +599,12 @@
       "kind": "gate",
       "gate": "not",
       "code": "5B",
+      "type": "7406",
+      "readBy": "one reader (Claude, by eye at 900 dpi), 2026-12-10",
       "score": 0.422,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "not-checked",
+      "ask": "read by one reader (Claude, by eye at 900 dpi); type from the parts list: 3 pk 7406 (7416)"
     }
   ]
 }
