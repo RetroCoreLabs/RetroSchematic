@@ -49,7 +49,14 @@ namespace RetroSchematic.Tests
         // 2026-12-10 (version 6): a parts-list line read as one word ("2PK7408", card 1041) gives
         // the type after the PK; PartsListTypes.cs added to the hashed files (version 5 missed it);
         // NORD-10 five cards chip types right 36 -> 52 of 198
-        private const string AnalyserSourceHash = "8500bbc9a88bdc6b91f6a883dfbafea41d464a43ee3744ca8e2e45468bf4e8f3";
+        // 2026-12-10 (version 7): the parts list is also looked for among words read with the page
+        // 1.6 times larger (lists are written small); NORD-10 five cards chip types right 52 -> 66
+        // of 198, wrong 13 -> 13; card 1056 right 7 -> 4 because its list now shows both 74132 and
+        // 7438 (both NAND), so its NAND gates are left empty instead of guessed
+        // same day, still version 7: a chip type made from two digits counts only when it is on the
+        // page's parts list (pin "11" gave 7411), and a lone "74" never becomes the 7474; NORD-10
+        // five cards chip types wrong 13 -> 7, right stays 66
+        private const string AnalyserSourceHash = "c87bcd497920ad1b7a6084b2a9162c71b71b12daae6e89a7bb3797c111519e94";
 
         private static readonly string[] AnalyserSources = { "PageAnalyser.cs", "Networks.cs", "ImageOps.cs", "GreyImage.cs", "PageFind.cs", "PartsListTypes.cs" };
 
@@ -255,7 +262,7 @@ namespace RetroSchematic.Tests
             string hash = StoredAnalysis.Hash(Encoding.UTF8.GetBytes(all.ToString()));
             Assert.That(hash, Is.EqualTo(AnalyserSourceHash),
                 "The analyser's source changed. If what it finds can change, raise StoredAnalysis.AnalyserVersion; then put this hash here.");
-            Assert.That(StoredAnalysis.AnalyserVersion, Is.EqualTo(6));
+            Assert.That(StoredAnalysis.AnalyserVersion, Is.EqualTo(7));
         }
     }
 }

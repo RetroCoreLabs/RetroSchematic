@@ -1464,3 +1464,13 @@ together ("2PK7408"); the type after the PK is now used. Chip types right 36 -> 
 list words at all: its list ("3 pk 7406 (7416)", "1 - 74123", "3 - 74174", ...) is written
 smaller than the signal names and the letter reader makes no words there; the larger-scale word
 reading (PageAnalyser.WordsAtLargerScale) may reach it - not tried yet (open).
+Version 7, same day: the list is also looked for among words read with the page 1.6 times larger
+(PageAnalyser.WordsAtLargerScale); card 1026 finds 12 types so. Chip types right 52 -> 66 of 198.
+Card 1056 right 7 -> 4 and wrong 7 -> 3: its list now holds both 74132 and 7438 (both NAND), so
+its NAND gates stay empty - the earlier three right were lucky guesses on an incomplete list.
+Telling 74132 from 7438 at a gate needs the symbol (a Schmitt-trigger mark) - open. Card 1057:
+the larger reading finds only 74174 there - open. Card 1042: 8831 line drivers the detector
+calls inverters get 7404 (14A, 16A, 18A) - open.
+Also in version 7: a chip type made from two digits (a pin number "11" -> 7411, B6) counts only
+when that type is on the page's parts list, and a lone "74" (a type whose rest was not read) never
+becomes the 7474. Chip types wrong 13 -> 7, right stays 66 of 198.

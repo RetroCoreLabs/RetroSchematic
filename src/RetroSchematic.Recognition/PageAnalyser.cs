@@ -111,6 +111,9 @@ public sealed class PageAnalyser : IDisposable
     public PageAnalysis Analyse(GreyImage source, BoardGrid board, IReadOnlyCollection<string> chipIds, PageStyle? style = null, ChipCatalog? catalog = null)
         => Analyse(source, RangeOf(board), chipIds, style, catalog);
 
+    // how much larger than the main reading the page is read for the parts list (Analyse)
+    private const double PartsListScale = 1.6;
+
     /// <summary>
     /// The position-code range the analyser has always used for a board grid, when no board type
     /// file is at hand: NORD-10 1-19 A-E, ND-100 1-29 A-H and J.
@@ -241,7 +244,15 @@ public sealed class PageAnalyser : IDisposable
 
         if (catalog != null)
         {
-            PartsListTypes.Apply(result, catalog, chipIds);
+            // the parts list is often written smaller than the signal names (card 1026: 12 of its
+            // types found only so), so its words are also read with the page made larger
+            List<PageFind> listWords = new List<PageFind>(result.Words);
+            if (turn == 0)
+            {
+                listWords.AddRange(WordsAtLargerScale(source, range, f, PartsListScale));
+            }
+
+            PartsListTypes.Apply(result, listWords, catalog, chipIds);
         }
 
         result.Milliseconds = sw.ElapsedMilliseconds;
@@ -1559,7 +1570,9 @@ public sealed class PageAnalyser : IDisposable
                     {
                         t,
                         t.Length >= 2 && (t.StartsWith("DM", StringComparison.Ordinal) || t.StartsWith("DH", StringComparison.Ordinal) || t.StartsWith("SN", StringComparison.Ordinal) || t.StartsWith("0M", StringComparison.Ordinal)) ? t.Substring(2) : null,
-                        t.Length >= 2 && t.Length <= 3 && IsDigits(t) ? "74" + t : null,
+                        // a lone "74" is the family prefix of a type whose rest was not read
+                        // (card 1026 14C 74153, card 1042 9A 74174), never the 7474
+                        t.Length >= 2 && t.Length <= 3 && IsDigits(t) && t != "74" ? "74" + t : null,
                     };
                     for (int c = 0; c < cands.Length; c++)
                     {

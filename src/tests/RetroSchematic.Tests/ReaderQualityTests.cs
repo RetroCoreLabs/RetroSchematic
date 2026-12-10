@@ -466,6 +466,7 @@ namespace RetroSchematic.Tests
         [TestCase("1042-16-bit-digital-output-register-with-line")]
         [TestCase("1041-16-bit-digital-input")]
         [TestCase("1057-process-output")]
+        [TestCase("1056-process-input")]
         public void Nord10_TheWordsWithNumbers(string cardName)
         {
             string card = Path.Combine(TestContext.CurrentContext.TestDirectory, "sheets", "nord-10", cardName + ".rsc");
@@ -485,6 +486,8 @@ namespace RetroSchematic.Tests
                 if (digits >= 3)
                     sb.Append(w.X).Append(',').Append(w.Y).Append(' ').Append(w.Width).Append('x').Append(w.Height).Append(' ').Append(t).Append('\n');
             }
+            List<PageFind> big = analyser.WordsAtLargerScale(GreyImage.FromEncoded(e.SourcePicture(1, 300, out _)), PageAnalyser.RangeOf(BoardGrid.Nord10), a.Scale, 1.6);
+            sb.Append("larger: ").Append(string.Join(" ", PartsListTypes.Find(big, new HashSet<string>(cat.Types())))).AppendLine();
             TestContext.Out.WriteLine(sb.ToString());
             Assert.That(a.Words.Count, Is.GreaterThan(0));
         }

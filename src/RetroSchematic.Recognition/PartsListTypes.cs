@@ -135,6 +135,9 @@ namespace RetroSchematic.Recognition
         /// <param name="analysis">
         /// The page analysis; its gate finds are changed.
         /// </param>
+        /// <param name="words">
+        /// The words to find the parts list among (the page's words, and words read larger).
+        /// </param>
         /// <param name="catalog">
         /// The chip catalogue, for the gates each type holds.
         /// </param>
@@ -144,11 +147,11 @@ namespace RetroSchematic.Recognition
         /// <returns>
         /// How many gates got a type.
         /// </returns>
-        public static int Apply(PageAnalysis analysis, ChipCatalog catalog, IReadOnlyCollection<string> chipIds)
+        public static int Apply(PageAnalysis analysis, List<PageFind> words, ChipCatalog catalog, IReadOnlyCollection<string> chipIds)
         {
             ArgumentNullException.ThrowIfNull(analysis);
             ArgumentNullException.ThrowIfNull(catalog);
-            List<string> list = Find(analysis.Words, chipIds);
+            List<string> list = Find(words, chipIds);
             if (list.Count == 0)
             {
                 return 0;
@@ -172,6 +175,19 @@ namespace RetroSchematic.Recognition
                 }
 
                 kindOf[i] = one ? k : null;
+            }
+
+            // a chip type made from two digits ("11" -> 7411) is often a pin number written in the
+            // box (B6); when the page has a parts list, such a type counts only if it is on it
+            // (card 1026: "11" at 14B gave 7411, the list has no 7411)
+            for (int i = 0; i < analysis.Finds.Count; i++)
+            {
+                PageFind f = analysis.Finds[i];
+                if (f.Kind == "chip" && f.TypeId != null && !string.IsNullOrEmpty(f.TypeText) && f.TypeText.Length <= 2 && !list.Contains(f.TypeId))
+                {
+                    f.TypeId = null;
+                    f.TypeText = string.Empty;
+                }
             }
 
             int typed = 0;
