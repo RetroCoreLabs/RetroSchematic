@@ -2,8 +2,8 @@
   "format": "nd-netlist",
   "formatVersion": 1,
   "file": {
-    "revision": 5,
-    "modified": "2026-11-29T22:41:03Z"
+    "revision": 6,
+    "modified": "2026-12-10T08:29:11Z"
   },
   "sheet": {
     "id": "2A26",

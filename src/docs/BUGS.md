@@ -1401,3 +1401,20 @@ Open: a cut that
 separates touching digits (the slanted emptiest column with a higher ink limit, or the letter
 network scored over cut positions as the sliding window `Slide` does for code boxes), and
 lifting a code off a line it touches.
+
+**Measured on five NORD-10 cards, 2026-12-10** (1057, 1056, 1041, 1042, 1026, each read by the
+app with `analyse_page`; the key is `tools/recognition/data/hand-readings/nord-10/`, one reader by
+eye, NOT checked by a person, so every figure is against a rough key):
+
+- Position code right at 151 of 220 boxes (69 %): 1057 23/23, 1056 20/29, 1041 32/47,
+  1042 48/69, 1026 28/52.
+- Two kinds of wrong code, seen on every card but 1057:
+  - the leading 1 of a two-digit column is lost or changed (15D read 5D, 14B read 4B, 16B read
+    6B, 10A read 1A, 10D read 1D, 12D or 18D);
+  - no code at all in a small gate box whose code is written INSIDE the box on two lines
+    (19 over D, 12 over A, 16 over C, 4 over D): every such box was left empty.
+- Chip type right at 14 of 198 boxes; 176 got no type. Most of those are gates, where the
+  drawing writes no type and only the page's parts list can settle it; chips with the type
+  written in the box: 6B read 7445 for 74S157, 4A read 7411 for 74155, 14B read 7411 for 74175,
+  6B read 7417 for 74175, 9A read 7474 for 74174, 6B read 7410 for 74174 (a code or pin number
+  taken as the type).
