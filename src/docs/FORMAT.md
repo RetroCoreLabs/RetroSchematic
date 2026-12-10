@@ -910,7 +910,7 @@ part and never changes what is connected. Once checked they are training data fo
 |---|---|
 | `source` | the original page: its place in `sources`, 1 = first |
 | `x`, `y`, `width`, `height` | the box now, in pixels of the source picture (the fixed box when `state` is `fixed`) |
-| `kind` | what the finder says is in it: `chip` (a whole chip drawn as one box) or `gate` (one gate symbol) |
+| `kind` | what the finder says is in it: `chip` (a whole chip drawn as one box) or `gate` (one gate symbol). One drawn shape is either a chip or a gate, never both: a chip drawn as one block (an 8098, a 74174) gets one chip box and no gate boxes inside it, so a gate box inside an accepted chip box is rejected (Ronny, card 1057, 2026-12-11) |
 | `text` | for a `pin` (pin number) or `code` (position code) box only: the text in it |
 | `ask` | why a person must look at the box's reading: the text of a `pin` or `code` box, or the code and type of a `chip` or `gate` box (no `ask`: two readers agreed, which is not a person's check) |
 | `label` | for a `pin` box only: the text both readers read on the line at the pin (`GND`, `+5V`, `H`, a signal name); left out when none was read or the readers differed. The role pass compares it with the pin's role in the chip file |
