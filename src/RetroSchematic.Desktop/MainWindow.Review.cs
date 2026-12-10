@@ -194,7 +194,16 @@ namespace RetroSchematic.Desktop
         /// <returns>
         /// True when it was stored.
         /// </returns>
-        public bool FixPickedReviewBox(ReviewRect box) => _session != null && _reviewPicked != 0 && StoreReview(ReviewState.Fixed, box);
+        public bool FixPickedReviewBox(ReviewRect box)
+        {
+            if (_session == null || _reviewPicked == 0 || !StoreReview(ReviewState.Fixed, box, false))
+                return false;
+            // the box stays picked and Fix stays on: one drag per corner or edge is normal, and
+            // the person moves on with Accept or Next when the box is right (Ronny, 2026-12-10)
+            _reviewFixArmed = true;
+            ReadStatus.Text = "Box " + _reviewPicked.ToString(CultureInfo.InvariantCulture) + " stored as fixed. Drag again to change it; Accept or Next when it is right.";
+            return true;
+        }
 
         /// <summary>
         /// Arms Fix for the picked box, as the Fix button does: the next drag on the page sets it.
@@ -426,10 +435,19 @@ namespace RetroSchematic.Desktop
 
         private void OnReviewLeastCertain(object? sender, RoutedEventArgs e) => FillReviewList();
 
-        // stores a verdict on the picked box and moves on to the next box not checked
-        private bool StoreReview(ReviewState state, ReviewRect? box)
+        // stores a verdict on the picked box and, when moveOn, picks the next box not checked
+        private bool StoreReview(ReviewState state, ReviewRect? box, bool moveOn = true)
         {
             int index = _reviewPicked;
+            ReviewBox picked = _session!.Editor.Root.ReviewBoxes![index - 1];
+            if (state == ReviewState.Accepted && picked.State == ReviewState.Fixed)
+            {
+                // Accept on a box fixed by hand keeps the box drawn: accepting it means it is
+                // right now, with the code and type in the fields (an accepted state would put
+                // the finder's own box back; Ronny lost a fix that way, 2026-12-10)
+                state = ReviewState.Fixed;
+                box = new ReviewRect { X = picked.X, Y = picked.Y, Width = picked.Width, Height = picked.Height };
+            }
             int before = _session!.Editor.Root.ReviewBoxes?.Count ?? 0;
             try
             {
@@ -448,7 +466,7 @@ namespace RetroSchematic.Desktop
             if (removed)
                 _reviewPicked = 0;
             // least certain first, or a list sorted by a column, goes on down the list as shown
-            int next = !removed && (ReviewLeastCertain.IsChecked == true || _reviewView?.SortDescriptions.Count > 0) ? NextListed(index) : NextNotChecked(index);
+            int next = !moveOn ? 0 : !removed && (ReviewLeastCertain.IsChecked == true || _reviewView?.SortDescriptions.Count > 0) ? NextListed(index) : NextNotChecked(index);
             ShowEditState();
             FillReviewList();
             if (removed)
@@ -457,6 +475,10 @@ namespace RetroSchematic.Desktop
                 PickReviewBox(next);
             else if (!removed)
                 PickReviewBox(index);
+            // nothing of this kind left: say so, never jump to a kind the list hides
+            string kindShown = ReviewKindFilter.SelectedItem as string ?? KindAll;
+            if (moveOn && next == 0 && (kindShown == ReviewBoxes.KindChip || kindShown == ReviewBoxes.KindGate))
+                ReadStatus.Text += " All " + kindShown + " boxes are checked; pick another kind in the list's kind box to go on.";
             return true;
         }
 
@@ -965,10 +987,14 @@ namespace RetroSchematic.Desktop
         {
             List<ReviewBox>? boxes = _session?.Editor.Root.ReviewBoxes;
             int count = boxes?.Count ?? 0;
+            string kindPicked = ReviewKindFilter.SelectedItem as string ?? KindAll;
+            string? kind = kindPicked == KindAll || kindPicked == KindSettle ? null : kindPicked;
             for (int k = 1; k <= count; k++)
             {
                 int i = ((after - 1 + k) % count) + 1;
-                if (ReviewBoxes.Waits(boxes![i - 1]) && ReviewBoxes.IsText(boxes[i - 1].Kind) == ShowsText)
+                // only a box of the kind the list shows: a hidden box would be zoomed to with
+                // nothing drawn (Ronny, card 1057, 2026-12-10)
+                if (ReviewBoxes.Waits(boxes![i - 1]) && ReviewBoxes.IsText(boxes[i - 1].Kind) == ShowsText && (kind == null || boxes[i - 1].Kind == kind))
                     return i;
             }
             return 0;

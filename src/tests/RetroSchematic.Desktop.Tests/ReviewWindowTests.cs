@@ -4,6 +4,7 @@
 // RetroCore Labs — https://github.com/RetroCoreLabs
 //
 
+using System.Collections.Generic;
 using System.IO;
 using Avalonia;
 using Avalonia.Controls;
@@ -91,6 +92,79 @@ namespace RetroSchematic.Desktop.Tests
             type.Text = "NOPE123";
             Assert.That(w.SetPickedReview(ReviewState.Accepted), Is.False);
             Assert.That(w.Session.Editor.Root.ReviewBoxes[index - 1].Type, Is.EqualTo("74LS175"));
+            w.Close();
+        }
+
+        /// <summary>
+        /// With the list showing only chip boxes, accepting the last chip box does not pick a gate
+        /// box the list hides (Ronny, card 1057, 2026-12-10: the window zoomed to a box it did not
+        /// draw and looked blank).
+        /// </summary>
+        [AvaloniaTest]
+        public void AcceptingTheLastChipBox_DoesNotPickAHiddenGateBox()
+        {
+            MainWindow w = new() { Width = 1700, Height = 900 };
+            w.Show();
+            w.OpenSheet(Sheet1001);
+            w.Session!.Editor.ReadOnly = false;
+            w.ShowView(MainWindow.ViewOriginal);
+            w.ShowReview(true);
+            w.FilterReviewKind("chip");
+            List<ReviewBox> boxes = w.Session.Editor.Root.ReviewBoxes!;
+            Assert.That(w.PickNextUnchecked(), Is.GreaterThan(0));
+            int chips = 0;
+            for (int i = 0; i < boxes.Count; i++)
+            {
+                if (boxes[i].Kind == "chip")
+                    chips++;
+            }
+            for (int n = 0; n < chips; n++)
+            {
+                Assert.That(boxes[w.ReviewPickedBox - 1].Kind, Is.EqualTo("chip"), "accept " + n + ": a chip box is picked");
+                Assert.That(w.SetPickedReview(ReviewState.Accepted), Is.True);
+                Assert.That(boxes[w.ReviewPickedBox - 1].Kind, Is.EqualTo("chip"), "after accept " + n + ": never a hidden gate box");
+            }
+            w.Close();
+        }
+
+        /// <summary>
+        /// A Fix drag stores the box but stays on it with Fix still on, so a second drag can size
+        /// the other corner; Accept then keeps the box drawn (Ronny, card 1057, 2026-12-10: the
+        /// window jumped to the next box after one corner, and Accept put the finder's box back).
+        /// </summary>
+        [AvaloniaTest]
+        public void AFixDrag_StaysOnTheBox_AndAcceptKeepsTheBoxDrawn()
+        {
+            MainWindow w = new() { Width = 1700, Height = 900 };
+            w.Show();
+            w.OpenSheet(Sheet1001);
+            w.Session!.Editor.ReadOnly = false;
+            w.ShowView(MainWindow.ViewOriginal);
+            w.ShowReview(true);
+            w.PickReviewBox(1);
+            ReviewBox b = w.Session.Editor.Root.ReviewBoxes![0];
+            double x = b.X, y = b.Y, width = b.Width, height = b.Height;
+            w.ArmReviewFix();
+            // the bottom right corner pulled 10 right and 20 down
+            Assert.That(w.StartReviewDrag(new GridPoint(x + width, y + height)), Is.True);
+            w.MoveReviewDrag(new GridPoint(x + width + 10, y + height + 20));
+            w.EndReviewDrag();
+            Assert.That(w.ReviewPickedBox, Is.EqualTo(1), "the box stays picked after one drag");
+            b = w.Session.Editor.Root.ReviewBoxes[0];
+            Assert.That((b.State, b.Width, b.Height), Is.EqualTo((ReviewState.Fixed, width + 10, height + 20)));
+            // the top left corner pulled 5 up and left, without pressing Fix again
+            Assert.That(w.StartReviewDrag(new GridPoint(x, y)), Is.True, "Fix stays on for the next corner");
+            w.MoveReviewDrag(new GridPoint(x - 5, y - 5));
+            w.EndReviewDrag();
+            b = w.Session.Editor.Root.ReviewBoxes[0];
+            Assert.That((b.X, b.Y, b.Width, b.Height), Is.EqualTo((x - 5, y - 5, width + 15, height + 25)));
+            // Accept keeps the drawn box and the finder's own
+            w.FindControl<TextBox>("ReviewType")!.Text = "74LS175";
+            Assert.That(w.SetPickedReview(ReviewState.Accepted), Is.True);
+            b = w.Session.Editor.Root.ReviewBoxes[0];
+            Assert.That((b.State, b.X, b.Y, b.Width, b.Height, b.Type), Is.EqualTo((ReviewState.Fixed, x - 5, y - 5, width + 15, height + 25, "74LS175")));
+            Assert.That(b.Found!.X, Is.EqualTo(x), "the finder's own box is kept");
+            Assert.That(w.ReviewPickedBox, Is.Not.EqualTo(1), "Accept moves on");
             w.Close();
         }
 
