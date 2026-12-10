@@ -2,7 +2,34 @@
 
 Outstanding work only. Finished items are deleted.
 
-**Next:** full reading of a new scan without an LLM, step 1 (below). Chips with behaviour in the catalogue all have a test against their datasheet table; the 8820 has no table (its strobe level is read from the transistor drawing, see its unknown list), and AD558, AM9517, HP5082-7433, ICL7660, the three PALs, TL061, VP5 and Z80A CTC have no behaviour yet.
+**Next:** checked cards in rounds of five, step 1 (below). Chips with behaviour in the catalogue all have a test against their datasheet table; the 8820 has no table (its strobe level is read from the transistor drawing, see its unknown list), and AD558, AM9517, HP5082-7433, ICL7660, the three PALs, TL061, VP5 and Z80A CTC have no behaviour yet.
+
+## Better chip codes and types: checked cards in rounds of five (Ronny, 2026-12-10)
+
+Why: the type network was trained on all 239 NORD-10 pages, but on answers the app made itself,
+so it learned the app's mistakes too (+3 right types only). Only person-checked answers break
+that. Plan, in rounds:
+
+1. **Ronny checks the five cards already imported** (1026, 1041, 1042, 1056, 1057) in the app's
+   review panel: accept or correct the position code and the chip type at each chip and gate
+   box. Their hand readings (one reader by eye) are only a starting point; Ronny's checks replace
+   them as the truth. Before he starts, Claude makes sure a correction of a type in the panel is
+   stored and goes into the training export (today the export takes chip and gate boxes, pin
+   numbers and position codes; that it takes the chip type is not yet proved).
+2. **Claude imports five more NORD-10 cards** through the app (the IMPORT-WORKFLOW recipe: board,
+   page analysis, kept analysis), one-page I/O cards like the first five, none of them 1050.
+   No reading by eye into the files.
+3. **Train from the checked boxes**, all of them: the detectors, the letter network and the type
+   network. Pictures the app labelled itself are added only where a check from the drawing
+   agrees (the type's count on the parts list; later the pin numbers against the catalogue).
+4. **Measure on the five new cards before anyone checks them** (they are pages the models never
+   saw), and on 2A50 and the SCSI test pages. The measure is: position code right, chip type
+   right, chip type wrong, per card. A model is kept only if no card is worse.
+5. Ronny checks the five new cards; they join the training; five more are imported; repeat.
+   Each round's figures are written into BUGS.md B40.
+
+Also planned, so the checks can be automatic later: a pin-number reader (the "full reading"
+section below, step 2) - pin numbers tell an 8831 from a 7404 where they are drawn alike.
 
 ## Full reading of a new scan without an LLM (Ronny, 2026-12-09 - the goal of the recognition work)
 

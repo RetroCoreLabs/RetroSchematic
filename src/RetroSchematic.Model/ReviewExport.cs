@@ -79,7 +79,9 @@ namespace RetroSchematic.Model
     /// The JSON: <c>objects</c> (the accepted and fixed boxes, <c>cls</c> chip, gate, pinnum or
     /// poscode, <c>box</c> [x, y, width, height] in page pixels, for a gate <c>kind</c>, for a pin
     /// number or position code its <c>text</c> and who settled it in <c>textBy</c>: person, or
-    /// readers when two readers agreed and nobody asked), <c>labelled</c> (the classes
+    /// readers when two readers agreed and nobody asked), for a chip or gate box a person accepted
+    /// its position code in <c>code</c> and chip type in <c>type</c> when the box has them,
+    /// <c>labelled</c> (the classes
     /// the page is complete for), <c>rejected</c> (the rejected boxes, kept for reading; the
     /// training uses no list of them), and <c>card</c> and <c>source</c>.
     /// </para>
@@ -278,6 +280,15 @@ namespace RetroSchematic.Model
             string text = "";
             if (ReviewBoxes.IsText(b.Kind) && b.Text != null && b.State != ReviewState.Rejected)
                 text = ", \"text\": " + JsonSerializer.Serialize(b.Text, ReviewJsonContext.Default.String) + ", \"textBy\": \"" + (b.State == ReviewState.NotChecked ? "readers" : "person") + "\"";
+            // a chip or gate a person accepted or put right carries its position code and chip type as
+            // they stand after the check, so the person's corrections train the code and type readers
+            if ((b.Kind == ReviewBoxes.KindChip || b.Kind == ReviewBoxes.KindGate) && b.State != ReviewState.NotChecked && b.State != ReviewState.Rejected)
+            {
+                if (!string.IsNullOrEmpty(b.Code))
+                    text += ", \"code\": " + JsonSerializer.Serialize(b.Code, ReviewJsonContext.Default.String);
+                if (!string.IsNullOrEmpty(b.Type))
+                    text += ", \"type\": " + JsonSerializer.Serialize(b.Type, ReviewJsonContext.Default.String);
+            }
             return string.Create(CultureInfo.InvariantCulture,
                 $"{{ \"cls\": \"{cls}\", \"box\": [{Math.Round(b.X):0}, {Math.Round(b.Y):0}, {Math.Round(b.Width):0}, {Math.Round(b.Height):0}]{(kind != null ? ", \"kind\": \"" + kind + "\"" : "")}{text} }}");
         }

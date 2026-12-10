@@ -167,6 +167,9 @@ namespace RetroSchematic.Tests
             }
             Assert.That(gate, Is.GreaterThan(0));
             e.SetReviewBox(gate, ReviewState.Accepted, "kind: nor", null);
+            // its position code and chip type as the person left them go into the export
+            e.Root.ReviewBoxes[gate - 1].Code = "7B";
+            e.Root.ReviewBoxes[gate - 1].Type = "7402";
             // a gate the finder missed, drawn by hand: one more thing to find
             e.AddDrawnReviewBox(1, ReviewBoxes.KindGate, "kind: nor", new ReviewRect { X = 11, Y = 12, Width = 33, Height = 44 });
             e.Save(f2);
@@ -227,6 +230,7 @@ namespace RetroSchematic.Tests
                     }
                 }
                 Assert.That(gates, Is.EqualTo(2), "the accepted gate and the added one");
+                Assert.That(objs.GetRawText(), Does.Contain("\"code\": \"7B\", \"type\": \"7402\""));
                 Assert.That(objs.GetRawText(), Does.Contain("[11, 12, 33, 44]"));
                 Assert.That(root.GetProperty("rejected").GetArrayLength(), Is.GreaterThan(0));
             }
