@@ -2,8 +2,8 @@
   "format": "nd-netlist",
   "formatVersion": 1,
   "file": {
-    "revision": 5,
-    "modified": "2026-12-10T08:28:39Z"
+    "revision": 6,
+    "modified": "2026-12-10T20:35:16Z"
   },
   "sheet": {
     "id": "2A41",
@@ -76,9 +76,11 @@
       "height": 520,
       "kind": "chip",
       "code": "15D",
+      "readBy": "page reader version 9, 2026-12-10",
       "score": 0.752,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "not-checked",
+      "ask": "read by the page reader: check code and type"
     },
     {
       "source": 1,
@@ -88,9 +90,11 @@
       "height": 508,
       "kind": "chip",
       "code": "10A",
+      "readBy": "page reader version 9, 2026-12-10",
       "score": 0.381,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "not-checked",
+      "ask": "read by the page reader: check code and type"
     },
     {
       "source": 1,
@@ -99,9 +103,12 @@
       "width": 84,
       "height": 475,
       "kind": "chip",
+      "code": "8A",
+      "readBy": "page reader version 9, 2026-12-10",
       "score": 0.372,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "not-checked",
+      "ask": "read by the page reader: check code and type"
     },
     {
       "source": 1,
@@ -111,9 +118,11 @@
       "height": 465,
       "kind": "chip",
       "code": "2A",
+      "readBy": "page reader version 9, 2026-12-10",
       "score": 0.811,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "not-checked",
+      "ask": "read by the page reader: check code and type"
     },
     {
       "source": 1,
@@ -123,9 +132,12 @@
       "height": 266,
       "kind": "chip",
       "code": "10C",
+      "type": "7474",
+      "readBy": "page reader version 9, 2026-12-10",
       "score": 0.311,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "not-checked",
+      "ask": "read by the page reader: check code and type"
     },
     {
       "source": 1,
@@ -135,9 +147,11 @@
       "height": 312,
       "kind": "chip",
       "code": "6C",
+      "readBy": "page reader version 9, 2026-12-10",
       "score": 0.514,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "not-checked",
+      "ask": "read by the page reader: check code and type"
     },
     {
       "source": 1,
@@ -147,9 +161,11 @@
       "height": 230,
       "kind": "chip",
       "code": "8D",
+      "readBy": "page reader version 9, 2026-12-10",
       "score": 0.302,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "not-checked",
+      "ask": "read by the page reader: check code and type"
     },
     {
       "source": 1,
@@ -159,9 +175,11 @@
       "height": 286,
       "kind": "chip",
       "code": "6A",
+      "readBy": "page reader version 9, 2026-12-10",
       "score": 0.345,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "not-checked",
+      "ask": "read by the page reader: check code and type"
     },
     {
       "source": 1,
@@ -172,9 +190,12 @@
       "kind": "gate",
       "gate": "other",
       "code": "10A",
+      "type": "7474",
+      "readBy": "page reader version 9, 2026-12-10",
       "score": 0.448,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "not-checked",
+      "ask": "read by the page reader: check code and type"
     },
     {
       "source": 1,
@@ -185,9 +206,11 @@
       "kind": "gate",
       "gate": "other",
       "code": "3B",
+      "readBy": "page reader version 9, 2026-12-10",
       "score": 0.309,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "not-checked",
+      "ask": "read by the page reader: check code and type"
     },
     {
       "source": 1,
@@ -198,9 +221,12 @@
       "kind": "gate",
       "gate": "not",
       "code": "12B",
+      "type": "7404",
+      "readBy": "page reader version 9, 2026-12-10",
       "score": 0.607,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "not-checked",
+      "ask": "read by the page reader: check code and type"
     },
     {
       "source": 1,
@@ -211,9 +237,12 @@
       "kind": "gate",
       "gate": "and",
       "code": "18D",
+      "type": "7408",
+      "readBy": "page reader version 9, 2026-12-10",
       "score": 0.318,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "not-checked",
+      "ask": "read by the page reader: check code and type"
     },
     {
       "source": 1,
@@ -224,9 +253,12 @@
       "kind": "gate",
       "gate": "not",
       "code": "12A",
+      "type": "7404",
+      "readBy": "page reader version 9, 2026-12-10",
       "score": 0.474,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "not-checked",
+      "ask": "read by the page reader: check code and type"
     },
     {
       "source": 1,
@@ -237,9 +269,12 @@
       "kind": "gate",
       "gate": "not",
       "code": "12A",
+      "type": "7404",
+      "readBy": "page reader version 9, 2026-12-10",
       "score": 0.324,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "not-checked",
+      "ask": "read by the page reader: check code and type"
     },
     {
       "source": 1,
@@ -250,9 +285,12 @@
       "kind": "gate",
       "gate": "buffer",
       "code": "4A",
+      "type": "8831",
+      "readBy": "page reader version 9, 2026-12-10",
       "score": 0.354,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "not-checked",
+      "ask": "read by the page reader: check code and type"
     },
     {
       "source": 1,
@@ -262,9 +300,13 @@
       "height": 71,
       "kind": "gate",
       "gate": "and",
+      "code": "4D",
+      "type": "7408",
+      "readBy": "page reader version 9, 2026-12-10",
       "score": 0.414,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "not-checked",
+      "ask": "read by the page reader: check code and type"
     },
     {
       "source": 1,
@@ -275,9 +317,12 @@
       "kind": "gate",
       "gate": "and",
       "code": "18D",
+      "type": "7408",
+      "readBy": "page reader version 9, 2026-12-10",
       "score": 0.439,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "not-checked",
+      "ask": "read by the page reader: check code and type"
     },
     {
       "source": 1,
@@ -287,9 +332,13 @@
       "height": 61,
       "kind": "gate",
       "gate": "or",
+      "code": "4A",
+      "type": "7432",
+      "readBy": "page reader version 9, 2026-12-10",
       "score": 0.348,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "not-checked",
+      "ask": "read by the page reader: check code and type"
     },
     {
       "source": 1,
@@ -300,9 +349,12 @@
       "kind": "gate",
       "gate": "not",
       "code": "18B",
+      "type": "7404",
+      "readBy": "page reader version 9, 2026-12-10",
       "score": 0.325,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "not-checked",
+      "ask": "read by the page reader: check code and type"
     },
     {
       "source": 1,
@@ -313,9 +365,12 @@
       "kind": "gate",
       "gate": "buffer",
       "code": "6A",
+      "type": "8831",
+      "readBy": "page reader version 9, 2026-12-10",
       "score": 0.33,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "not-checked",
+      "ask": "read by the page reader: check code and type"
     },
     {
       "source": 1,
@@ -326,9 +381,12 @@
       "kind": "gate",
       "gate": "not",
       "code": "18A",
+      "type": "7404",
+      "readBy": "page reader version 9, 2026-12-10",
       "score": 0.379,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "not-checked",
+      "ask": "read by the page reader: check code and type"
     },
     {
       "source": 1,
@@ -339,9 +397,12 @@
       "kind": "gate",
       "gate": "or",
       "code": "16C",
+      "type": "7432",
+      "readBy": "page reader version 9, 2026-12-10",
       "score": 0.343,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "not-checked",
+      "ask": "read by the page reader: check code and type"
     },
     {
       "source": 1,
@@ -352,9 +413,12 @@
       "kind": "gate",
       "gate": "or",
       "code": "16C",
+      "type": "7432",
+      "readBy": "page reader version 9, 2026-12-10",
       "score": 0.34,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "not-checked",
+      "ask": "read by the page reader: check code and type"
     },
     {
       "source": 1,
@@ -364,9 +428,12 @@
       "height": 62,
       "kind": "gate",
       "gate": "and",
+      "type": "7408",
+      "readBy": "page reader version 9, 2026-12-10",
       "score": 0.482,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "not-checked",
+      "ask": "read by the page reader: check code and type"
     },
     {
       "source": 1,
@@ -377,9 +444,12 @@
       "kind": "gate",
       "gate": "not",
       "code": "18A",
+      "type": "7404",
+      "readBy": "page reader version 9, 2026-12-10",
       "score": 0.359,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "not-checked",
+      "ask": "read by the page reader: check code and type"
     },
     {
       "source": 1,
@@ -390,9 +460,12 @@
       "kind": "gate",
       "gate": "not",
       "code": "16A",
+      "type": "7404",
+      "readBy": "page reader version 9, 2026-12-10",
       "score": 0.301,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "not-checked",
+      "ask": "read by the page reader: check code and type"
     },
     {
       "source": 1,
@@ -403,9 +476,12 @@
       "kind": "gate",
       "gate": "not",
       "code": "12B",
+      "type": "7404",
+      "readBy": "page reader version 9, 2026-12-10",
       "score": 0.44,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "not-checked",
+      "ask": "read by the page reader: check code and type"
     },
     {
       "source": 1,
@@ -415,9 +491,13 @@
       "height": 63,
       "kind": "gate",
       "gate": "and",
+      "code": "7D",
+      "type": "7408",
+      "readBy": "page reader version 9, 2026-12-10",
       "score": 0.576,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "not-checked",
+      "ask": "read by the page reader: check code and type"
     },
     {
       "source": 1,
@@ -428,9 +508,11 @@
       "kind": "gate",
       "gate": "nand",
       "code": "18D",
+      "readBy": "page reader version 9, 2026-12-10",
       "score": 0.404,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "not-checked",
+      "ask": "read by the page reader: check code and type"
     },
     {
       "source": 1,
@@ -441,9 +523,11 @@
       "kind": "gate",
       "gate": "nand",
       "code": "1D",
+      "readBy": "page reader version 9, 2026-12-10",
       "score": 0.676,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "not-checked",
+      "ask": "read by the page reader: check code and type"
     },
     {
       "source": 1,
@@ -454,9 +538,12 @@
       "kind": "gate",
       "gate": "not",
       "code": "12B",
+      "type": "7404",
+      "readBy": "page reader version 9, 2026-12-10",
       "score": 0.482,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "not-checked",
+      "ask": "read by the page reader: check code and type"
     },
     {
       "source": 1,
@@ -466,10 +553,13 @@
       "height": 62,
       "kind": "gate",
       "gate": "not",
-      "code": "12B",
+      "code": "2C",
+      "type": "7404",
+      "readBy": "page reader version 9, 2026-12-10",
       "score": 0.599,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "not-checked",
+      "ask": "read by the page reader: check code and type"
     },
     {
       "source": 1,
@@ -480,9 +570,11 @@
       "kind": "gate",
       "gate": "nand",
       "code": "12D",
+      "readBy": "page reader version 9, 2026-12-10",
       "score": 0.833,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "not-checked",
+      "ask": "read by the page reader: check code and type"
     },
     {
       "source": 1,
@@ -493,9 +585,12 @@
       "kind": "gate",
       "gate": "buffer",
       "code": "14A",
+      "type": "8831",
+      "readBy": "page reader version 9, 2026-12-10",
       "score": 0.322,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "not-checked",
+      "ask": "read by the page reader: check code and type"
     },
     {
       "source": 1,
@@ -505,9 +600,13 @@
       "height": 54,
       "kind": "gate",
       "gate": "and",
+      "code": "7C",
+      "type": "7408",
+      "readBy": "page reader version 9, 2026-12-10",
       "score": 0.437,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "not-checked",
+      "ask": "read by the page reader: check code and type"
     },
     {
       "source": 1,
@@ -518,9 +617,11 @@
       "kind": "gate",
       "gate": "nand",
       "code": "6C",
+      "readBy": "page reader version 9, 2026-12-10",
       "score": 0.728,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "not-checked",
+      "ask": "read by the page reader: check code and type"
     },
     {
       "source": 1,
@@ -531,9 +632,11 @@
       "kind": "gate",
       "gate": "nand",
       "code": "11D",
+      "readBy": "page reader version 9, 2026-12-10",
       "score": 0.729,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "not-checked",
+      "ask": "read by the page reader: check code and type"
     },
     {
       "source": 1,
@@ -544,9 +647,11 @@
       "kind": "gate",
       "gate": "nand",
       "code": "6A",
+      "readBy": "page reader version 9, 2026-12-10",
       "score": 0.728,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "not-checked",
+      "ask": "read by the page reader: check code and type"
     },
     {
       "source": 1,
@@ -557,9 +662,12 @@
       "kind": "gate",
       "gate": "not",
       "code": "13D",
+      "type": "7404",
+      "readBy": "page reader version 9, 2026-12-10",
       "score": 0.641,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "not-checked",
+      "ask": "read by the page reader: check code and type"
     },
     {
       "source": 1,
@@ -570,9 +678,12 @@
       "kind": "gate",
       "gate": "not",
       "code": "2D",
+      "type": "7404",
+      "readBy": "page reader version 9, 2026-12-10",
       "score": 0.598,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "not-checked",
+      "ask": "read by the page reader: check code and type"
     },
     {
       "source": 1,
@@ -583,9 +694,12 @@
       "kind": "gate",
       "gate": "not",
       "code": "13D",
+      "type": "7404",
+      "readBy": "page reader version 9, 2026-12-10",
       "score": 0.654,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "not-checked",
+      "ask": "read by the page reader: check code and type"
     },
     {
       "source": 1,
@@ -596,9 +710,11 @@
       "kind": "gate",
       "gate": "nand",
       "code": "6D",
+      "readBy": "page reader version 9, 2026-12-10",
       "score": 0.788,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "not-checked",
+      "ask": "read by the page reader: check code and type"
     },
     {
       "source": 1,
@@ -609,9 +725,12 @@
       "kind": "gate",
       "gate": "not",
       "code": "2D",
+      "type": "7404",
+      "readBy": "page reader version 9, 2026-12-10",
       "score": 0.623,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "not-checked",
+      "ask": "read by the page reader: check code and type"
     },
     {
       "source": 1,
@@ -622,9 +741,11 @@
       "kind": "gate",
       "gate": "nand",
       "code": "6B",
+      "readBy": "page reader version 9, 2026-12-10",
       "score": 0.755,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "not-checked",
+      "ask": "read by the page reader: check code and type"
     },
     {
       "source": 1,
@@ -635,9 +756,12 @@
       "kind": "gate",
       "gate": "not",
       "code": "3D",
+      "type": "7404",
+      "readBy": "page reader version 9, 2026-12-10",
       "score": 0.693,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "not-checked",
+      "ask": "read by the page reader: check code and type"
     },
     {
       "source": 1,
@@ -648,9 +772,12 @@
       "kind": "gate",
       "gate": "not",
       "code": "13D",
+      "type": "7404",
+      "readBy": "page reader version 9, 2026-12-10",
       "score": 0.775,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "not-checked",
+      "ask": "read by the page reader: check code and type"
     },
     {
       "source": 1,
@@ -661,9 +788,12 @@
       "kind": "gate",
       "gate": "not",
       "code": "2D",
+      "type": "7404",
+      "readBy": "page reader version 9, 2026-12-10",
       "score": 0.761,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "not-checked",
+      "ask": "read by the page reader: check code and type"
     },
     {
       "source": 1,
@@ -674,9 +804,12 @@
       "kind": "gate",
       "gate": "not",
       "code": "2D",
+      "type": "7404",
+      "readBy": "page reader version 9, 2026-12-10",
       "score": 0.76,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "not-checked",
+      "ask": "read by the page reader: check code and type"
     },
     {
       "source": 1,
@@ -686,10 +819,13 @@
       "height": 44,
       "kind": "gate",
       "gate": "not",
-      "code": "3D",
+      "code": "13D",
+      "type": "7404",
+      "readBy": "page reader version 9, 2026-12-10",
       "score": 0.705,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "not-checked",
+      "ask": "read by the page reader: check code and type"
     },
     {
       "source": 1,
@@ -700,9 +836,12 @@
       "kind": "gate",
       "gate": "not",
       "code": "13D",
+      "type": "7404",
+      "readBy": "page reader version 9, 2026-12-10",
       "score": 0.82,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "not-checked",
+      "ask": "read by the page reader: check code and type"
     },
     {
       "source": 1,
@@ -713,9 +852,12 @@
       "kind": "gate",
       "gate": "not",
       "code": "18D",
+      "type": "7404",
+      "readBy": "page reader version 9, 2026-12-10",
       "score": 0.518,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "not-checked",
+      "ask": "read by the page reader: check code and type"
     }
   ]
 }

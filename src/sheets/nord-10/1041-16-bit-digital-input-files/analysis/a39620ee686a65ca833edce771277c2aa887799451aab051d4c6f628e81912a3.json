@@ -1,7 +1,7 @@
 {
   "format": "retroschematic-page-analysis",
   "version": 1,
-  "made": "2026-12-10T09:28:35\u002B01:00",
+  "made": "2026-12-10T21:35:16\u002B01:00",
   "source": {
     "file": "1041-16-bit-digital-input-files/sources/2A41-p52.png"
   },
@@ -12,7 +12,7 @@
       "det-A.onnx:5ec0b99cb1b51def7cee82fd47c03d22c8d804118ce4e587ff0e8b4b45a418ed",
       "letters-A.onnx:34a5bc8191fd3cda48c5f0b7d1a59ba898911d9f0aa3f3a6f62d303aa4c04144"
     ],
-    "analyser": 2,
+    "analyser": 9,
     "board": "1-19 ABCDE",
     "threshold": 0.3,
     "findTurn": true,
@@ -25,7 +25,7 @@
     "scale": 1,
     "letterSize": 22,
     "pieces": 1938,
-    "milliseconds": 4551,
+    "milliseconds": 9877,
     "finds": [
       {
         "id": 1,
@@ -63,7 +63,8 @@
         "width": 84,
         "height": 475,
         "score": 0.372,
-        "codeScore": 0,
+        "code": "8A",
+        "codeScore": -0.003,
         "codeFromColumn": false,
         "typeText": "",
         "isSure": false
@@ -93,7 +94,8 @@
         "code": "10C",
         "codeScore": -1.004,
         "codeFromColumn": false,
-        "typeText": "",
+        "typeText": "drawn shape",
+        "typeId": "7474",
         "isSure": false
       },
       {
@@ -150,7 +152,8 @@
         "code": "10A",
         "codeScore": -1.742,
         "codeFromColumn": false,
-        "typeText": "",
+        "typeText": "drawn shape",
+        "typeId": "7474",
         "isSure": false
       },
       {
@@ -180,7 +183,8 @@
         "code": "12B",
         "codeScore": 0,
         "codeFromColumn": false,
-        "typeText": "",
+        "typeText": "parts list",
+        "typeId": "7404",
         "isSure": true
       },
       {
@@ -195,7 +199,8 @@
         "code": "18D",
         "codeScore": -0,
         "codeFromColumn": false,
-        "typeText": "",
+        "typeText": "parts list",
+        "typeId": "7408",
         "isSure": false
       },
       {
@@ -210,7 +215,8 @@
         "code": "12A",
         "codeScore": 0,
         "codeFromColumn": false,
-        "typeText": "",
+        "typeText": "parts list",
+        "typeId": "7404",
         "isSure": false
       },
       {
@@ -225,7 +231,8 @@
         "code": "12A",
         "codeScore": 0,
         "codeFromColumn": true,
-        "typeText": "",
+        "typeText": "parts list",
+        "typeId": "7404",
         "isSure": false
       },
       {
@@ -240,7 +247,8 @@
         "code": "4A",
         "codeScore": -0,
         "codeFromColumn": false,
-        "typeText": "",
+        "typeText": "parts list",
+        "typeId": "8831",
         "isSure": false
       },
       {
@@ -252,9 +260,11 @@
         "width": 59,
         "height": 71,
         "score": 0.414,
-        "codeScore": 0,
+        "code": "4D",
+        "codeScore": -0,
         "codeFromColumn": false,
-        "typeText": "",
+        "typeText": "parts list",
+        "typeId": "7408",
         "isSure": false
       },
       {
@@ -269,7 +279,8 @@
         "code": "18D",
         "codeScore": -0.085,
         "codeFromColumn": false,
-        "typeText": "",
+        "typeText": "parts list",
+        "typeId": "7408",
         "isSure": false
       },
       {
@@ -281,9 +292,11 @@
         "width": 63,
         "height": 61,
         "score": 0.348,
-        "codeScore": 0,
+        "code": "4A",
+        "codeScore": -1.01,
         "codeFromColumn": false,
-        "typeText": "",
+        "typeText": "parts list",
+        "typeId": "7432",
         "isSure": false
       },
       {
@@ -298,7 +311,8 @@
         "code": "18B",
         "codeScore": -0.002,
         "codeFromColumn": false,
-        "typeText": "",
+        "typeText": "parts list",
+        "typeId": "7404",
         "isSure": false
       },
       {
@@ -313,7 +327,8 @@
         "code": "6A",
         "codeScore": -0,
         "codeFromColumn": false,
-        "typeText": "",
+        "typeText": "parts list",
+        "typeId": "8831",
         "isSure": false
       },
       {
@@ -328,7 +343,8 @@
         "code": "18A",
         "codeScore": -0.001,
         "codeFromColumn": false,
-        "typeText": "",
+        "typeText": "parts list",
+        "typeId": "7404",
         "isSure": false
       },
       {
@@ -343,7 +359,8 @@
         "code": "16C",
         "codeScore": -0.04,
         "codeFromColumn": false,
-        "typeText": "",
+        "typeText": "parts list",
+        "typeId": "7432",
         "isSure": false
       },
       {
@@ -358,7 +375,8 @@
         "code": "16C",
         "codeScore": -0.003,
         "codeFromColumn": false,
-        "typeText": "",
+        "typeText": "parts list",
+        "typeId": "7432",
         "isSure": false
       },
       {
@@ -372,7 +390,8 @@
         "score": 0.482,
         "codeScore": 0,
         "codeFromColumn": false,
-        "typeText": "",
+        "typeText": "parts list",
+        "typeId": "7408",
         "isSure": false
       },
       {
@@ -387,7 +406,8 @@
         "code": "18A",
         "codeScore": -0.001,
         "codeFromColumn": false,
-        "typeText": "",
+        "typeText": "parts list",
+        "typeId": "7404",
         "isSure": false
       },
       {
@@ -402,7 +422,8 @@
         "code": "16A",
         "codeScore": -0,
         "codeFromColumn": false,
-        "typeText": "",
+        "typeText": "parts list",
+        "typeId": "7404",
         "isSure": false
       },
       {
@@ -417,7 +438,8 @@
         "code": "12B",
         "codeScore": -0,
         "codeFromColumn": false,
-        "typeText": "",
+        "typeText": "parts list",
+        "typeId": "7404",
         "isSure": false
       },
       {
@@ -429,9 +451,11 @@
         "width": 51,
         "height": 63,
         "score": 0.576,
-        "codeScore": 0,
+        "code": "7D",
+        "codeScore": -1.204,
         "codeFromColumn": false,
-        "typeText": "",
+        "typeText": "parts list",
+        "typeId": "7408",
         "isSure": false
       },
       {
@@ -476,7 +500,8 @@
         "code": "12B",
         "codeScore": 0,
         "codeFromColumn": false,
-        "typeText": "",
+        "typeText": "parts list",
+        "typeId": "7404",
         "isSure": false
       },
       {
@@ -488,10 +513,11 @@
         "width": 48,
         "height": 62,
         "score": 0.599,
-        "code": "12B",
-        "codeScore": 0,
-        "codeFromColumn": true,
-        "typeText": "",
+        "code": "2C",
+        "codeScore": -0.578,
+        "codeFromColumn": false,
+        "typeText": "parts list",
+        "typeId": "7404",
         "isSure": false
       },
       {
@@ -521,7 +547,8 @@
         "code": "14A",
         "codeScore": -0.041,
         "codeFromColumn": false,
-        "typeText": "",
+        "typeText": "parts list",
+        "typeId": "8831",
         "isSure": false
       },
       {
@@ -533,9 +560,11 @@
         "width": 51,
         "height": 54,
         "score": 0.437,
-        "codeScore": 0,
+        "code": "7C",
+        "codeScore": -0.516,
         "codeFromColumn": false,
-        "typeText": "",
+        "typeText": "parts list",
+        "typeId": "7408",
         "isSure": false
       },
       {
@@ -595,7 +624,8 @@
         "code": "13D",
         "codeScore": -0.002,
         "codeFromColumn": false,
-        "typeText": "",
+        "typeText": "parts list",
+        "typeId": "7404",
         "isSure": true
       },
       {
@@ -610,7 +640,8 @@
         "code": "2D",
         "codeScore": -0.001,
         "codeFromColumn": false,
-        "typeText": "",
+        "typeText": "parts list",
+        "typeId": "7404",
         "isSure": false
       },
       {
@@ -625,7 +656,8 @@
         "code": "13D",
         "codeScore": -0.025,
         "codeFromColumn": false,
-        "typeText": "",
+        "typeText": "parts list",
+        "typeId": "7404",
         "isSure": true
       },
       {
@@ -655,7 +687,8 @@
         "code": "2D",
         "codeScore": -0,
         "codeFromColumn": false,
-        "typeText": "",
+        "typeText": "parts list",
+        "typeId": "7404",
         "isSure": true
       },
       {
@@ -685,7 +718,8 @@
         "code": "3D",
         "codeScore": -0,
         "codeFromColumn": false,
-        "typeText": "",
+        "typeText": "parts list",
+        "typeId": "7404",
         "isSure": true
       },
       {
@@ -700,7 +734,8 @@
         "code": "13D",
         "codeScore": -0.002,
         "codeFromColumn": false,
-        "typeText": "",
+        "typeText": "parts list",
+        "typeId": "7404",
         "isSure": true
       },
       {
@@ -715,7 +750,8 @@
         "code": "2D",
         "codeScore": -0,
         "codeFromColumn": false,
-        "typeText": "",
+        "typeText": "parts list",
+        "typeId": "7404",
         "isSure": true
       },
       {
@@ -730,7 +766,8 @@
         "code": "2D",
         "codeScore": -0.005,
         "codeFromColumn": false,
-        "typeText": "",
+        "typeText": "parts list",
+        "typeId": "7404",
         "isSure": true
       },
       {
@@ -742,10 +779,11 @@
         "width": 38,
         "height": 44,
         "score": 0.705,
-        "code": "3D",
-        "codeScore": -0.003,
+        "code": "13D",
+        "codeScore": -0.025,
         "codeFromColumn": false,
-        "typeText": "",
+        "typeText": "parts list",
+        "typeId": "7404",
         "isSure": true
       },
       {
@@ -760,7 +798,8 @@
         "code": "13D",
         "codeScore": -0.051,
         "codeFromColumn": false,
-        "typeText": "",
+        "typeText": "parts list",
+        "typeId": "7404",
         "isSure": true
       },
       {
@@ -775,7 +814,8 @@
         "code": "18D",
         "codeScore": -0.001,
         "codeFromColumn": false,
-        "typeText": "",
+        "typeText": "parts list",
+        "typeId": "7404",
         "isSure": false
       },
       {

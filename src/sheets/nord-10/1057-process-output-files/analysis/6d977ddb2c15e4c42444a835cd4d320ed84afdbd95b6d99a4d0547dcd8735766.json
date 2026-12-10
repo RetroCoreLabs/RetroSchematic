@@ -1,7 +1,7 @@
 {
   "format": "retroschematic-page-analysis",
   "version": 1,
-  "made": "2026-12-10T09:28:06\u002B01:00",
+  "made": "2026-12-10T21:34:48\u002B01:00",
   "source": {
     "file": "1057-process-output-files/sources/2A57-p71.png"
   },
@@ -12,7 +12,7 @@
       "det-A.onnx:5ec0b99cb1b51def7cee82fd47c03d22c8d804118ce4e587ff0e8b4b45a418ed",
       "letters-A.onnx:34a5bc8191fd3cda48c5f0b7d1a59ba898911d9f0aa3f3a6f62d303aa4c04144"
     ],
-    "analyser": 2,
+    "analyser": 9,
     "board": "1-19 ABCDE",
     "threshold": 0.3,
     "findTurn": true,
@@ -25,7 +25,7 @@
     "scale": 1,
     "letterSize": 22,
     "pieces": 1278,
-    "milliseconds": 4998,
+    "milliseconds": 6800,
     "finds": [
       {
         "id": 1,
