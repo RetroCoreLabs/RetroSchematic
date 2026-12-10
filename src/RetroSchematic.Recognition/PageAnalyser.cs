@@ -101,11 +101,15 @@ public sealed class PageAnalyser : IDisposable
     /// <param name="style">
     /// The page style, or null to let the page-style rule decide.
     /// </param>
+    /// <param name="catalog">
+    /// The chip catalogue: when given, gates without a type get one from the page's parts list
+    /// (<see cref="PartsListTypes"/>); null leaves them untyped.
+    /// </param>
     /// <returns>
     /// The finds, in source page pixels.
     /// </returns>
-    public PageAnalysis Analyse(GreyImage source, BoardGrid board, IReadOnlyCollection<string> chipIds, PageStyle? style = null)
-        => Analyse(source, RangeOf(board), chipIds, style);
+    public PageAnalysis Analyse(GreyImage source, BoardGrid board, IReadOnlyCollection<string> chipIds, PageStyle? style = null, ChipCatalog? catalog = null)
+        => Analyse(source, RangeOf(board), chipIds, style, catalog);
 
     /// <summary>
     /// The position-code range the analyser has always used for a board grid, when no board type
@@ -136,10 +140,14 @@ public sealed class PageAnalyser : IDisposable
     /// <param name="style">
     /// The page style, or null to let the page-style rule decide.
     /// </param>
+    /// <param name="catalog">
+    /// The chip catalogue: when given, gates without a type get one from the page's parts list
+    /// (<see cref="PartsListTypes"/>); null leaves them untyped.
+    /// </param>
     /// <returns>
     /// The finds, in source page pixels.
     /// </returns>
-    public PageAnalysis Analyse(GreyImage source, CodeRange range, IReadOnlyCollection<string> chipIds, PageStyle? style = null)
+    public PageAnalysis Analyse(GreyImage source, CodeRange range, IReadOnlyCollection<string> chipIds, PageStyle? style = null, ChipCatalog? catalog = null)
     {
         ArgumentNullException.ThrowIfNull(range);
         ArgumentNullException.ThrowIfNull(source);
@@ -229,6 +237,11 @@ public sealed class PageAnalyser : IDisposable
             }
 
             result.Words.Add(p);
+        }
+
+        if (catalog != null)
+        {
+            PartsListTypes.Apply(result, catalog, chipIds);
         }
 
         result.Milliseconds = sw.ElapsedMilliseconds;

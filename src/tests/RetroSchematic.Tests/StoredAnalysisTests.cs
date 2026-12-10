@@ -43,7 +43,10 @@ namespace RetroSchematic.Tests
         // wins when within 0.5 of its score (scores are averages per piece, which favoured "4B" over
         // "14B"); NORD-10 five cards 158 -> 166 of 220, card 3094 65 -> 74, 2A50 1D -> 11D (right)
         // and 3D -> 13D (both wrong, it is 13A)
-        private const string AnalyserSourceHash = "5ad50a823b3fc1f2a45cca09f94a68cb63d5c8b22e627faa2220e4cf48144b0a";
+        // 2026-12-10 (version 5): with the chip catalogue given, gates without a type take the one
+        // parts-list type of the detector's gate kind (PartsListTypes); NORD-10 five cards chip
+        // types right 14 -> 36 of 198
+        private const string AnalyserSourceHash = "0d620f56010805e3a4498e43e09aaec949c72339921de38b5de85b40c2502aa4";
 
         private static readonly string[] AnalyserSources = { "PageAnalyser.cs", "Networks.cs", "ImageOps.cs", "GreyImage.cs", "PageFind.cs" };
 
@@ -249,7 +252,7 @@ namespace RetroSchematic.Tests
             string hash = StoredAnalysis.Hash(Encoding.UTF8.GetBytes(all.ToString()));
             Assert.That(hash, Is.EqualTo(AnalyserSourceHash),
                 "The analyser's source changed. If what it finds can change, raise StoredAnalysis.AnalyserVersion; then put this hash here.");
-            Assert.That(StoredAnalysis.AnalyserVersion, Is.EqualTo(4));
+            Assert.That(StoredAnalysis.AnalyserVersion, Is.EqualTo(5));
         }
     }
 }

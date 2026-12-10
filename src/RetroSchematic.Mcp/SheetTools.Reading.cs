@@ -93,7 +93,7 @@ namespace RetroSchematic.Mcp
             else
             {
                 _analyser ??= new PageAnalyser(PageAnalyser.DefaultModelsDir);
-                a = _analyser.Analyse(GreyImage.FromEncoded(picture), range, ids, st);
+                a = _analyser.Analyse(GreyImage.FromEncoded(picture), range, ids, st, e.Catalog);
                 StoredAnalysis.Keep(e.Files, key, a, page.File, page.PdfPage, DateTimeOffset.Now);
                 e.MarkAnalysisKept();
                 if (why != null)

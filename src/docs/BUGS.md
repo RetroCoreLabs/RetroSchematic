@@ -1450,3 +1450,11 @@ wrong: the box is the 13A line receiver with its code inside).
 Tried after version 4 and taken out: reading each code box also widened left by 0.7 of its
 height, for a leading 1 outside the detector's box - NORD-10 166 -> 154 (1057 23 -> 17), 3094
 74 -> 57: the widened box takes in a neighbour's digit.
+
+**Chip types from the parts list, 2026-12-10 (analyser version 5):** a gate has no type on an
+ND drawing; the parts list in the page corner is read as a column of words that read as
+catalogue types, and a gate without a type gets the one listed type whose gates are all of the
+detector's kind (none when two fit, e.g. 7400 and 7438). Used by the app and the MCP tool when
+the card has a chip catalogue. NORD-10 five cards: chip types right 14 -> 36 of 198. Still open:
+on cards 1041 and 1057 no parts list is found; on 1056 the list is read without 7438, so 6A gets
+74132; the other wrong types are type text read at the chip itself ("11" taken as 7411).

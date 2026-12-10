@@ -114,14 +114,16 @@ namespace RetroSchematic.Tests
             int[] all = new int[8];
             StringBuilder sb = new();
             StringBuilder wrong = new();
+            Dictionary<string, int> kindToType = new();
             for (int ci = 0; ci < cards.Length; ci++)
             {
                 string card = Path.Combine(TestContext.CurrentContext.TestDirectory, "sheets", "nord-10", cards[ci] + ".rsc");
                 Netlist n = NetlistReader.ReadFile(card);
                 SheetEditor e = new(n, null) { Files = SheetAttachments.Load(card) };
                 ChipCatalog cat = new(ChipCatalog.Find(card)!);
-                PageAnalysis a = analyser.Analyse(GreyImage.FromEncoded(e.SourcePicture(1, 300, out _)), BoardGrid.Nord10, new HashSet<string>(cat.Types()));
+                PageAnalysis a = analyser.Analyse(GreyImage.FromEncoded(e.SourcePicture(1, 300, out _)), BoardGrid.Nord10, new HashSet<string>(cat.Types()), null, cat);
                 string num = cards[ci].Substring(0, 4);
+                sb.Append(num).Append(" parts list: ").Append(string.Join(" ", PartsListTypes.Find(a.Words, new HashSet<string>(cat.Types())))).Append('\n');
                 using System.Text.Json.JsonDocument key = System.Text.Json.JsonDocument.Parse(File.ReadAllText(Path.Combine(src!, "tools", "recognition", "data", "hand-readings", "nord-10", num + ".json")));
                 System.Text.Json.JsonElement chips = key.RootElement.GetProperty("chips");
                 // keys, found, code given, code right, type key, type given, type right, (unused)
@@ -144,6 +146,13 @@ namespace RetroSchematic.Tests
                         wrong.Append(num).Append(' ').Append(code).Append(" read ").Append(f.Code ?? "-").Append('\n');
                     if (!string.IsNullOrEmpty(f.Code))
                         c[2]++;
+                    if (f.Kind == ReviewBoxes.KindGate)
+                    {
+                        // the detector's gate kind against the hand-read type
+                        string pair = (f.GateKind ?? "-") + " -> " + (type ?? "-");
+                        kindToType[pair] = kindToType.TryGetValue(pair, out int nk) ? nk + 1 : 1;
+                    }
+
                     if (!string.IsNullOrEmpty(type))
                     {
                         c[4]++;
@@ -152,6 +161,8 @@ namespace RetroSchematic.Tests
                             c[5]++;
                             if (string.Equals(f.TypeId, type, StringComparison.OrdinalIgnoreCase))
                                 c[6]++;
+                            else
+                                wrong.Append(num).Append(' ').Append(code).Append(" type ").Append(type).Append(" read ").Append(f.TypeId).Append(" (").Append(f.GateKind ?? f.Kind).Append(", ").Append(f.TypeText).Append(")\n");
                         }
                     }
                 }
@@ -160,6 +171,9 @@ namespace RetroSchematic.Tests
                     all[k] += c[k];
             }
             Line(sb, "all", all);
+            // a foreach over a Dictionary: indexing is not possible
+            foreach (KeyValuePair<string, int> kv in kindToType)
+                sb.Append("gate kind ").Append(kv.Key).Append(": ").Append(kv.Value).AppendLine();
             TestContext.Out.WriteLine(sb.ToString());
             TestContext.Out.WriteLine(wrong.ToString());
             Assert.That(all[1], Is.GreaterThan(0));
@@ -442,6 +456,35 @@ namespace RetroSchematic.Tests
             }
             TestContext.Out.WriteLine(sb.ToString());
             Assert.That(all.Count, Is.GreaterThan(0));
+        }
+
+        /// <summary>
+        /// The words the letter reader makes on a NORD-10 page that hold three digits or more, with
+        /// their place: to see whether the parts list ("2 pk 7402") can be read at all.
+        /// </summary>
+        [TestCase("1026-punch-interface")]
+        [TestCase("1042-16-bit-digital-output-register-with-line")]
+        public void Nord10_TheWordsWithNumbers(string cardName)
+        {
+            string card = Path.Combine(TestContext.CurrentContext.TestDirectory, "sheets", "nord-10", cardName + ".rsc");
+            Netlist n = NetlistReader.ReadFile(card);
+            SheetEditor e = new(n, null) { Files = SheetAttachments.Load(card) };
+            ChipCatalog cat = new(ChipCatalog.Find(card)!);
+            using PageAnalyser analyser = new(PageAnalyser.DefaultModelsDir);
+            PageAnalysis a = analyser.Analyse(GreyImage.FromEncoded(e.SourcePicture(1, 300, out _)), BoardGrid.Nord10, new HashSet<string>(cat.Types()));
+            StringBuilder sb = new();
+            for (int i = 0; i < a.Words.Count; i++)
+            {
+                PageFind w = a.Words[i];
+                string t = w.TypeText ?? "";
+                int digits = 0;
+                for (int k = 0; k < t.Length; k++)
+                    digits += char.IsDigit(t[k]) ? 1 : 0;
+                if (digits >= 3)
+                    sb.Append(w.X).Append(',').Append(w.Y).Append(' ').Append(w.Width).Append('x').Append(w.Height).Append(' ').Append(t).Append('\n');
+            }
+            TestContext.Out.WriteLine(sb.ToString());
+            Assert.That(a.Words.Count, Is.GreaterThan(0));
         }
 
         private static void Line(StringBuilder sb, string name, int[] c)

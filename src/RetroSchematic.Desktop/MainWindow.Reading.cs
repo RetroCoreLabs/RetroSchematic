@@ -74,7 +74,7 @@ namespace RetroSchematic.Desktop
             if (job == null)
                 return;
             s_analyser ??= new PageAnalyser(PageAnalyser.DefaultModelsDir);
-            PageAnalysis a = s_analyser.Analyse(GreyImage.FromEncoded(job.Picture), job.Grid, job.Ids);
+            PageAnalysis a = s_analyser.Analyse(GreyImage.FromEncoded(job.Picture), job.Grid, job.Ids, null, job.Catalog);
             TakeAnalysis(a, job, true);
         }
 
@@ -239,7 +239,7 @@ namespace RetroSchematic.Desktop
                 PageAnalysis a = await Task.Run(() =>
                 {
                     s_analyser ??= new PageAnalyser(PageAnalyser.DefaultModelsDir);
-                    return s_analyser.Analyse(GreyImage.FromEncoded(job.Picture), job.Grid, job.Ids);
+                    return s_analyser.Analyse(GreyImage.FromEncoded(job.Picture), job.Grid, job.Ids, null, job.Catalog);
                 });
                 if (_session == session && ShownSource == job.Source)
                     TakeAnalysis(a, job, true);
@@ -295,7 +295,7 @@ namespace RetroSchematic.Desktop
                 ?? PageAnalyser.RangeOf(_session.Editor.Root.Sheet.Bus == MachineBus.Nd100 ? BoardGrid.Nd100 : BoardGrid.Nord10);
             AnalysisKey key = StoredAnalysis.KeyFor(bytes, dpi, grid, null, ids, PageAnalyser.DefaultModelsDir, PageAnalyser.DefaultThreshold, true);
             SourcePage page = _session.Editor.Root.Sources![source - 1];
-            return new AnalysisJob(bytes, grid, ids, source, dpi, key, page.File, page.PdfPage);
+            return new AnalysisJob(bytes, grid, ids, source, dpi, key, page.File, page.PdfPage, _session.Editor.Catalog);
         }
 
         // a new run is kept in the sheet's files (written on the next save)
@@ -495,6 +495,6 @@ namespace RetroSchematic.Desktop
         private static string? Blank(string? s) => string.IsNullOrWhiteSpace(s) ? null : s.Trim();
 
         // one run of the analyser on the page shown: what it reads and its key
-        private sealed record AnalysisJob(byte[] Picture, CodeRange Grid, HashSet<string> Ids, int Source, int? Dpi, AnalysisKey Key, string File, int? PdfPage);
+        private sealed record AnalysisJob(byte[] Picture, CodeRange Grid, HashSet<string> Ids, int Source, int? Dpi, AnalysisKey Key, string File, int? PdfPage, ChipCatalog? Catalog);
     }
 }
