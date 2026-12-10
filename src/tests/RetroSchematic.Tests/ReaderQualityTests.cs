@@ -464,6 +464,8 @@ namespace RetroSchematic.Tests
         /// </summary>
         [TestCase("1026-punch-interface")]
         [TestCase("1042-16-bit-digital-output-register-with-line")]
+        [TestCase("1041-16-bit-digital-input")]
+        [TestCase("1057-process-output")]
         public void Nord10_TheWordsWithNumbers(string cardName)
         {
             string card = Path.Combine(TestContext.CurrentContext.TestDirectory, "sheets", "nord-10", cardName + ".rsc");

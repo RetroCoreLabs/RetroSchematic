@@ -46,9 +46,12 @@ namespace RetroSchematic.Tests
         // 2026-12-10 (version 5): with the chip catalogue given, gates without a type take the one
         // parts-list type of the detector's gate kind (PartsListTypes); NORD-10 five cards chip
         // types right 14 -> 36 of 198
-        private const string AnalyserSourceHash = "0d620f56010805e3a4498e43e09aaec949c72339921de38b5de85b40c2502aa4";
+        // 2026-12-10 (version 6): a parts-list line read as one word ("2PK7408", card 1041) gives
+        // the type after the PK; PartsListTypes.cs added to the hashed files (version 5 missed it);
+        // NORD-10 five cards chip types right 36 -> 52 of 198
+        private const string AnalyserSourceHash = "8500bbc9a88bdc6b91f6a883dfbafea41d464a43ee3744ca8e2e45468bf4e8f3";
 
-        private static readonly string[] AnalyserSources = { "PageAnalyser.cs", "Networks.cs", "ImageOps.cs", "GreyImage.cs", "PageFind.cs" };
+        private static readonly string[] AnalyserSources = { "PageAnalyser.cs", "Networks.cs", "ImageOps.cs", "GreyImage.cs", "PageFind.cs", "PartsListTypes.cs" };
 
         private static readonly string Sheet2A50 = Path.Combine(TestContext.CurrentContext.TestDirectory,
             "sheets", "nord-10", "1050-sync-modem-buffer.rsc");
@@ -252,7 +255,7 @@ namespace RetroSchematic.Tests
             string hash = StoredAnalysis.Hash(Encoding.UTF8.GetBytes(all.ToString()));
             Assert.That(hash, Is.EqualTo(AnalyserSourceHash),
                 "The analyser's source changed. If what it finds can change, raise StoredAnalysis.AnalyserVersion; then put this hash here.");
-            Assert.That(StoredAnalysis.AnalyserVersion, Is.EqualTo(5));
+            Assert.That(StoredAnalysis.AnalyserVersion, Is.EqualTo(6));
         }
     }
 }

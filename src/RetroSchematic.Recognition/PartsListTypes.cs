@@ -75,6 +75,14 @@ namespace RetroSchematic.Recognition
                     continue;
                 }
 
+                // a list line can be read as one word, count and "pk" (pieces) and type run
+                // together: "2PK7408" on card 1041; the type is what follows the PK
+                int pk = t.IndexOf("PK", StringComparison.OrdinalIgnoreCase);
+                if (pk > 0 && pk <= 2 && char.IsDigit(t[0]) && pk + 2 < t.Length)
+                {
+                    t = t.Substring(pk + 2);
+                }
+
                 string s = PageAnalyser.Snap(t, chipIds);
                 if (known.Contains(s))
                 {

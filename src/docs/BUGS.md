@@ -1458,3 +1458,7 @@ detector's kind (none when two fit, e.g. 7400 and 7438). Used by the app and the
 the card has a chip catalogue. NORD-10 five cards: chip types right 14 -> 36 of 198. Still open:
 on cards 1041 and 1057 no parts list is found; on 1056 the list is read without 7438, so 6A gets
 74132; the other wrong types are type text read at the chip itself ("11" taken as 7411).
+Version 6, same day: card 1041's list is read one word per line, count and "PK" and type run
+together ("2PK7408"); the type after the PK is now used. Chip types right 36 -> 52 of 198 (1041
+0 -> 16 of 17; 18D is a 7408 the detector calls an inverter, so it gets 7404). Card 1057 shows no
+list words at all (open).
