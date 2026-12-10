@@ -1,0 +1,628 @@
+{
+ "chips": [
+  {
+   "box": [
+    1420,
+    293,
+    84,
+    577
+   ],
+   "code": "10B",
+   "type": "7474",
+   "state": "ask",
+   "why": "read by one reader (Claude, by eye at 900 dpi); the app read 11B; the box covers both 10B halves"
+  },
+  {
+   "box": [
+    2342,
+    818,
+    96,
+    479
+   ],
+   "code": "16C",
+   "type": "74157",
+   "state": "ask",
+   "why": "read by one reader (Claude, by eye at 900 dpi)"
+  },
+  {
+   "box": [
+    1450,
+    1159,
+    95,
+    479
+   ],
+   "code": "14B",
+   "type": "74175",
+   "state": "ask",
+   "why": "read by one reader (Claude, by eye at 900 dpi); the app read 4B 7411"
+  },
+  {
+   "box": [
+    802,
+    1752,
+    87,
+    485
+   ],
+   "code": "18B",
+   "type": "74157",
+   "state": "ask",
+   "why": "read by one reader (Claude, by eye at 900 dpi)"
+  },
+  {
+   "box": [
+    2972,
+    1343,
+    91,
+    445
+   ],
+   "code": "10C",
+   "type": "8831",
+   "state": "ask",
+   "why": "read by one reader (Claude, by eye at 900 dpi)"
+  },
+  {
+   "box": [
+    2246,
+    303,
+    96,
+    390
+   ],
+   "code": "8B",
+   "type": "74S157",
+   "state": "ask",
+   "why": "read by one reader (Claude, by eye at 900 dpi)"
+  },
+  {
+   "box": [
+    2342,
+    1369,
+    95,
+    386
+   ],
+   "code": "12C",
+   "type": "74153",
+   "state": "ask",
+   "why": "read by one reader (Claude, by eye at 900 dpi)"
+  },
+  {
+   "box": [
+    2969,
+    836,
+    89,
+    397
+   ],
+   "code": "8C",
+   "type": "8831",
+   "state": "ask",
+   "why": "read by one reader (Claude, by eye at 900 dpi)"
+  },
+  {
+   "box": [
+    1463,
+    1755,
+    78,
+    430
+   ],
+   "code": "16B",
+   "type": "74175",
+   "state": "ask",
+   "why": "read by one reader (Claude, by eye at 900 dpi); the app read 6B 7417"
+  },
+  {
+   "box": [
+    2351,
+    1887,
+    86,
+    317
+   ],
+   "code": "14C",
+   "type": "74153",
+   "state": "ask",
+   "why": "read by one reader (Claude, by eye at 900 dpi); the app read type 7474; 74153 written in the box"
+  },
+  {
+   "box": [
+    2969,
+    365,
+    83,
+    275
+   ],
+   "code": "6B",
+   "type": "8831",
+   "state": "ask",
+   "why": "read by one reader (Claude, by eye at 900 dpi)"
+  },
+  {
+   "box": [
+    406,
+    496,
+    79,
+    277
+   ],
+   "code": "6A",
+   "type": "74155",
+   "state": "ask",
+   "why": "read by one reader (Claude, by eye at 900 dpi)"
+  },
+  {
+   "box": [
+    1013,
+    1583,
+    82,
+    70
+   ],
+   "code": "12A",
+   "type": "",
+   "state": "ask",
+   "why": "read by one reader (Claude, by eye at 900 dpi); small two-part gate (7400-family pinout); type left empty: the parts list has several such types (7408, 7432, 7438, 74132)"
+  },
+  {
+   "box": [
+    788,
+    759,
+    67,
+    77
+   ],
+   "code": "12A",
+   "type": "",
+   "state": "ask",
+   "why": "read by one reader (Claude, by eye at 900 dpi); small two-part gate (7400-family pinout); type left empty: the parts list has several such types (7408, 7432, 7438, 74132)"
+  },
+  {
+   "box": [
+    2458,
+    697,
+    63,
+    67
+   ],
+   "code": "4A",
+   "type": "7432",
+   "state": "ask",
+   "why": "read by one reader (Claude, by eye at 900 dpi); unsure: the box may cover the 4B inverter above; NOR box plus inverter box, parts list 1 pk 7432"
+  },
+  {
+   "box": [
+    406,
+    1289,
+    57,
+    74
+   ],
+   "code": "8A",
+   "type": "7486",
+   "state": "ask",
+   "why": "read by one reader (Claude, by eye at 900 dpi); exclusive-or symbol (=); parts list 1 pk 7486"
+  },
+  {
+   "box": [
+    499,
+    1570,
+    62,
+    64
+   ],
+   "code": "4A",
+   "type": "7432",
+   "state": "ask",
+   "why": "read by one reader (Claude, by eye at 900 dpi)"
+  },
+  {
+   "box": [
+    791,
+    883,
+    61,
+    62
+   ],
+   "code": "12A",
+   "type": "",
+   "state": "ask",
+   "why": "read by one reader (Claude, by eye at 900 dpi); small two-part gate (7400-family pinout); type left empty: the parts list has several such types (7408, 7432, 7438, 74132)"
+  },
+  {
+   "box": [
+    2615,
+    1292,
+    61,
+    60
+   ],
+   "code": "2B",
+   "type": "",
+   "state": "ask",
+   "why": "read by one reader (Claude, by eye at 900 dpi); the app gave no code; small two-part gate (7400-family pinout); type left empty: the parts list has several such types (7408, 7432, 7438, 74132)"
+  },
+  {
+   "box": [
+    1956,
+    616,
+    59,
+    60
+   ],
+   "code": "4A",
+   "type": "7432",
+   "state": "ask",
+   "why": "read by one reader (Claude, by eye at 900 dpi)"
+  },
+  {
+   "box": [
+    668,
+    2234,
+    53,
+    64
+   ],
+   "code": "18A",
+   "type": "",
+   "state": "ask",
+   "why": "read by one reader (Claude, by eye at 900 dpi); the app gave no code; small two-part gate (7400-family pinout); type left empty: the parts list has several such types (7408, 7432, 7438, 74132)"
+  },
+  {
+   "box": [
+    1421,
+    970,
+    57,
+    58
+   ],
+   "code": "4A",
+   "type": "7432",
+   "state": "ask",
+   "why": "read by one reader (Claude, by eye at 900 dpi)"
+  },
+  {
+   "box": [
+    1326,
+    206,
+    56,
+    56
+   ],
+   "code": "12A",
+   "type": "",
+   "state": "ask",
+   "why": "read by one reader (Claude, by eye at 900 dpi); small two-part gate (7400-family pinout); type left empty: the parts list has several such types (7408, 7432, 7438, 74132)"
+  },
+  {
+   "box": [
+    1699,
+    1330,
+    46,
+    66
+   ],
+   "code": "14A",
+   "type": "7402",
+   "state": "ask",
+   "why": "read by one reader (Claude, by eye at 900 dpi); the app read 4A; NOR box (X); parts list 2 pk 7402"
+  },
+  {
+   "box": [
+    731,
+    1126,
+    36,
+    80
+   ],
+   "code": "10A",
+   "type": "7430",
+   "state": "ask",
+   "why": "read by one reader (Claude, by eye at 900 dpi); the app gave no code; eight-input NAND (pins 1-6, 11, 12 to 8); parts list 1 pk 7430"
+  },
+  {
+   "box": [
+    408,
+    1215,
+    53,
+    53
+   ],
+   "code": "8A",
+   "type": "7486",
+   "state": "ask",
+   "why": "read by one reader (Claude, by eye at 900 dpi)"
+  },
+  {
+   "box": [
+    892,
+    1558,
+    44,
+    63
+   ],
+   "code": "18A",
+   "type": "",
+   "state": "ask",
+   "why": "read by one reader (Claude, by eye at 900 dpi); the app read 1B; small two-part gate (7400-family pinout); type left empty: the parts list has several such types (7408, 7432, 7438, 74132)"
+  },
+  {
+   "box": [
+    1705,
+    1904,
+    44,
+    62
+   ],
+   "code": "16A",
+   "type": "7402",
+   "state": "ask",
+   "why": "read by one reader (Claude, by eye at 900 dpi); the app read 6A"
+  },
+  {
+   "box": [
+    411,
+    1120,
+    44,
+    60
+   ],
+   "code": "8A",
+   "type": "7486",
+   "state": "ask",
+   "why": "read by one reader (Claude, by eye at 900 dpi)"
+  },
+  {
+   "box": [
+    1683,
+    981,
+    39,
+    66
+   ],
+   "code": "6C",
+   "type": "7438",
+   "state": "ask",
+   "why": "read by one reader (Claude, by eye at 900 dpi); open-collector NAND symbol; parts list 1 pk 7438"
+  },
+  {
+   "box": [
+    1118,
+    1178,
+    39,
+    64
+   ],
+   "code": "6C",
+   "type": "7438",
+   "state": "ask",
+   "why": "read by one reader (Claude, by eye at 900 dpi)"
+  },
+  {
+   "box": [
+    1717,
+    1511,
+    34,
+    71
+   ],
+   "code": "14A",
+   "type": "7402",
+   "state": "ask",
+   "why": "read by one reader (Claude, by eye at 900 dpi); the app read 4A"
+  },
+  {
+   "box": [
+    813,
+    590,
+    42,
+    57
+   ],
+   "code": "18A",
+   "type": "",
+   "state": "ask",
+   "why": "read by one reader (Claude, by eye at 900 dpi); the app read 1B; small two-part gate (7400-family pinout); type left empty: the parts list has several such types (7408, 7432, 7438, 74132)"
+  },
+  {
+   "box": [
+    2457,
+    602,
+    41,
+    56
+   ],
+   "code": "4B",
+   "type": "74S04",
+   "state": "ask",
+   "why": "read by one reader (Claude, by eye at 900 dpi); the app read 4A; inverter, parts list 2 pk 74S04"
+  },
+  {
+   "box": [
+    1722,
+    1996,
+    33,
+    69
+   ],
+   "code": "16A",
+   "type": "7402",
+   "state": "ask",
+   "why": "read by one reader (Claude, by eye at 900 dpi)"
+  },
+  {
+   "box": [
+    411,
+    1036,
+    43,
+    52
+   ],
+   "code": "8A",
+   "type": "7486",
+   "state": "ask",
+   "why": "read by one reader (Claude, by eye at 900 dpi)"
+  },
+  {
+   "box": [
+    3148,
+    788,
+    36,
+    60
+   ],
+   "code": "12B",
+   "type": "74S04",
+   "state": "ask",
+   "why": "read by one reader (Claude, by eye at 900 dpi)"
+  },
+  {
+   "box": [
+    670,
+    624,
+    39,
+    54
+   ],
+   "code": "12B",
+   "type": "74S04",
+   "state": "ask",
+   "why": "read by one reader (Claude, by eye at 900 dpi)"
+  },
+  {
+   "box": [
+    561,
+    2273,
+    35,
+    59
+   ],
+   "code": "18A",
+   "type": "",
+   "state": "ask",
+   "why": "read by one reader (Claude, by eye at 900 dpi); the app read 12A; small two-part gate (7400-family pinout); type left empty: the parts list has several such types (7408, 7432, 7438, 74132)"
+  },
+  {
+   "box": [
+    1720,
+    1788,
+    33,
+    62
+   ],
+   "code": "16A",
+   "type": "7402",
+   "state": "ask",
+   "why": "read by one reader (Claude, by eye at 900 dpi); the app read 6A"
+  },
+  {
+   "box": [
+    3149,
+    1008,
+    34,
+    59
+   ],
+   "code": "12B",
+   "type": "74S04",
+   "state": "ask",
+   "why": "read by one reader (Claude, by eye at 900 dpi); the app read 2E"
+  },
+  {
+   "box": [
+    2102,
+    616,
+    33,
+    60
+   ],
+   "code": "4B",
+   "type": "74S04",
+   "state": "ask",
+   "why": "read by one reader (Claude, by eye at 900 dpi)"
+  },
+  {
+   "box": [
+    647,
+    1572,
+    38,
+    52
+   ],
+   "code": "4B",
+   "type": "74S04",
+   "state": "ask",
+   "why": "read by one reader (Claude, by eye at 900 dpi)"
+  },
+  {
+   "box": [
+    1719,
+    1218,
+    30,
+    65
+   ],
+   "code": "14A",
+   "type": "7402",
+   "state": "ask",
+   "why": "read by one reader (Claude, by eye at 900 dpi)"
+  },
+  {
+   "box": [
+    3151,
+    1230,
+    38,
+    51
+   ],
+   "code": "12B",
+   "type": "74S04",
+   "state": "ask",
+   "why": "read by one reader (Claude, by eye at 900 dpi)"
+  },
+  {
+   "box": [
+    1719,
+    1425,
+    29,
+    66
+   ],
+   "code": "14A",
+   "type": "7402",
+   "state": "ask",
+   "why": "read by one reader (Claude, by eye at 900 dpi); the app read 4A"
+  },
+  {
+   "box": [
+    1748,
+    2229,
+    37,
+    51
+   ],
+   "code": "12B",
+   "type": "74S04",
+   "state": "ask",
+   "why": "read by one reader (Claude, by eye at 900 dpi); the app read 2B"
+  },
+  {
+   "box": [
+    1122,
+    1063,
+    33,
+    56
+   ],
+   "code": "4B",
+   "type": "74S04",
+   "state": "ask",
+   "why": "read by one reader (Claude, by eye at 900 dpi); the app read 6C"
+  },
+  {
+   "box": [
+    1568,
+    973,
+    36,
+    51
+   ],
+   "code": "4B",
+   "type": "74S04",
+   "state": "ask",
+   "why": "read by one reader (Claude, by eye at 900 dpi)"
+  },
+  {
+   "box": [
+    1725,
+    2227,
+    34,
+    54
+   ],
+   "code": "12B",
+   "type": "74S04",
+   "state": "ask",
+   "why": "read by one reader (Claude, by eye at 900 dpi); the app read 2B"
+  },
+  {
+   "box": [
+    3152,
+    1334,
+    35,
+    49
+   ],
+   "code": "12B",
+   "type": "74S04",
+   "state": "ask",
+   "why": "read by one reader (Claude, by eye at 900 dpi)"
+  },
+  {
+   "box": [
+    1724,
+    2091,
+    28,
+    60
+   ],
+   "code": "16A",
+   "type": "7402",
+   "state": "ask",
+   "why": "read by one reader (Claude, by eye at 900 dpi); the app read 6A"
+  }
+ ]
+}

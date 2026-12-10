@@ -1,0 +1,352 @@
+{
+ "chips": [
+  {
+   "box": [
+    2949,
+    100,
+    98,
+    461
+   ],
+   "code": "6B",
+   "type": "74S157",
+   "state": "ask",
+   "why": "read by one reader (Claude, by eye at 900 dpi); the app read 7445; 74S157 is written in the box"
+  },
+  {
+   "box": [
+    422,
+    1385,
+    79,
+    458
+   ],
+   "code": "10A",
+   "type": "8160",
+   "state": "ask",
+   "why": "read by one reader (Claude, by eye at 900 dpi); the app read 1A; DM 8160 written in the box"
+  },
+  {
+   "box": [
+    2248,
+    475,
+    84,
+    429
+   ],
+   "code": "19D",
+   "type": "8160",
+   "state": "ask",
+   "why": "read by one reader (Claude, by eye at 900 dpi)"
+  },
+  {
+   "box": [
+    422,
+    765,
+    81,
+    426
+   ],
+   "code": "8A",
+   "type": "8160",
+   "state": "ask",
+   "why": "read by one reader (Claude, by eye at 900 dpi); DM 8160 written in the box"
+  },
+  {
+   "box": [
+    2246,
+    1189,
+    80,
+    409
+   ],
+   "code": "10D",
+   "type": "8160",
+   "state": "ask",
+   "why": "read by one reader (Claude, by eye at 900 dpi)"
+  },
+  {
+   "box": [
+    426,
+    263,
+    79,
+    367
+   ],
+   "code": "4A",
+   "type": "74155",
+   "state": "ask",
+   "why": "read by one reader (Claude, by eye at 900 dpi); the app read type 7411; 74155 written in the box"
+  },
+  {
+   "box": [
+    1984,
+    1231,
+    84,
+    326
+   ],
+   "code": "10C",
+   "type": "74174",
+   "state": "ask",
+   "why": "read by one reader (Claude, by eye at 900 dpi)"
+  },
+  {
+   "box": [
+    1700,
+    1225,
+    98,
+    275
+   ],
+   "code": "8D",
+   "type": "8097",
+   "state": "ask",
+   "why": "read by one reader (Claude, by eye at 900 dpi); type not in the crop (cut at the bottom); the parts list has 4 DM8097 and 15D, 8D, 7C, 4D are drawn alike"
+  },
+  {
+   "box": [
+    1990,
+    531,
+    79,
+    325
+   ],
+   "code": "17D",
+   "type": "74174",
+   "state": "ask",
+   "why": "read by one reader (Claude, by eye at 900 dpi)"
+  },
+  {
+   "box": [
+    3130,
+    1037,
+    88,
+    233
+   ],
+   "code": "1B",
+   "type": "7474",
+   "state": "ask",
+   "why": "read by one reader (Claude, by eye at 900 dpi)"
+  },
+  {
+   "box": [
+    1719,
+    527,
+    62,
+    327
+   ],
+   "code": "15D",
+   "type": "8097",
+   "state": "ask",
+   "why": "read by one reader (Claude, by eye at 900 dpi); the app read 5D; 8097 written in the box"
+  },
+  {
+   "box": [
+    2557,
+    1338,
+    81,
+    224
+   ],
+   "code": "4D",
+   "type": "8097",
+   "state": "ask",
+   "why": "read by one reader (Claude, by eye at 900 dpi); type not written in the crop; drawn like 8D and 7C; parts list 4 DM8097"
+  },
+  {
+   "box": [
+    2242,
+    111,
+    104,
+    158
+   ],
+   "code": "1B",
+   "type": "7474",
+   "state": "ask",
+   "why": "read by one reader (Claude, by eye at 900 dpi); the other half of 1B (pins 11, 12, 13, 9), top right of the page; the code is written at that half's box"
+  },
+  {
+   "box": [
+    2921,
+    1387,
+    59,
+    239
+   ],
+   "code": "6D",
+   "type": "8098",
+   "state": "ask",
+   "why": "read by one reader (Claude, by eye at 900 dpi)"
+  },
+  {
+   "box": [
+    2569,
+    870,
+    59,
+    186
+   ],
+   "code": "7C",
+   "type": "8097",
+   "state": "ask",
+   "why": "read by one reader (Claude, by eye at 900 dpi); type not in the crop; parts list 4 DM8097"
+  },
+  {
+   "box": [
+    237,
+    2048,
+    65,
+    69
+   ],
+   "code": "1A",
+   "type": "7432",
+   "state": "ask",
+   "why": "read by one reader (Claude, by eye at 900 dpi); type not written: NOR box plus inverter box, four such gates at 1A; parts list 1 pk 7432"
+  },
+  {
+   "box": [
+    3130,
+    164,
+    64,
+    59
+   ],
+   "code": "1A",
+   "type": "7432",
+   "state": "ask",
+   "why": "read by one reader (Claude, by eye at 900 dpi); type not written: NOR box plus inverter box; parts list 1 pk 7432"
+  },
+  {
+   "box": [
+    3042,
+    973,
+    56,
+    65
+   ],
+   "code": "4B",
+   "type": "7408",
+   "state": "ask",
+   "why": "read by one reader (Claude, by eye at 900 dpi); type not written: NAND box plus inverter box, three at 4B; parts list 1 pk 7408"
+  },
+  {
+   "box": [
+    3260,
+    147,
+    52,
+    69
+   ],
+   "code": "1C",
+   "type": "74132",
+   "state": "ask",
+   "why": "read by one reader (Claude, by eye at 900 dpi); type not written: small two-part gate 1/C, three at 1C; the only 2-input quad left in the parts list is 74132 (inferred)"
+  },
+  {
+   "box": [
+    3238,
+    672,
+    47,
+    76
+   ],
+   "code": "6A",
+   "type": "7438",
+   "state": "ask",
+   "why": "read by one reader (Claude, by eye at 900 dpi)"
+  },
+  {
+   "box": [
+    2571,
+    430,
+    54,
+    64
+   ],
+   "code": "4B",
+   "type": "7408",
+   "state": "ask",
+   "why": "read by one reader (Claude, by eye at 900 dpi); type not written; parts list 1 pk 7408"
+  },
+  {
+   "box": [
+    3239,
+    851,
+    46,
+    69
+   ],
+   "code": "6A",
+   "type": "7438",
+   "state": "ask",
+   "why": "read by one reader (Claude, by eye at 900 dpi); 7438 written under the gate"
+  },
+  {
+   "box": [
+    3238,
+    765,
+    48,
+    66
+   ],
+   "code": "6A",
+   "type": "7438",
+   "state": "ask",
+   "why": "read by one reader (Claude, by eye at 900 dpi)"
+  },
+  {
+   "box": [
+    2798,
+    446,
+    48,
+    63
+   ],
+   "code": "4B",
+   "type": "7408",
+   "state": "ask",
+   "why": "read by one reader (Claude, by eye at 900 dpi); type not written; parts list 1 pk 7408"
+  },
+  {
+   "box": [
+    401,
+    2055,
+    44,
+    62
+   ],
+   "code": "1C",
+   "type": "74132",
+   "state": "ask",
+   "why": "read by one reader (Claude, by eye at 900 dpi); inferred, as box 19"
+  },
+  {
+   "box": [
+    366,
+    155,
+    48,
+    54
+   ],
+   "code": "1A",
+   "type": "7432",
+   "state": "ask",
+   "why": "read by one reader (Claude, by eye at 900 dpi); type not written; parts list 1 pk 7432"
+  },
+  {
+   "box": [
+    1840,
+    342,
+    44,
+    57
+   ],
+   "code": "1C",
+   "type": "74132",
+   "state": "ask",
+   "why": "read by one reader (Claude, by eye at 900 dpi); inferred, as box 19"
+  },
+  {
+   "box": [
+    2682,
+    574,
+    41,
+    57
+   ],
+   "code": "6A",
+   "type": "7438",
+   "state": "ask",
+   "why": "read by one reader (Claude, by eye at 900 dpi)"
+  },
+  {
+   "box": [
+    3129,
+    493,
+    41,
+    49
+   ],
+   "code": "1A",
+   "type": "7432",
+   "state": "ask",
+   "why": "read by one reader (Claude, by eye at 900 dpi); type not written; parts list 1 pk 7432"
+  }
+ ]
+}

@@ -1,0 +1,832 @@
+{
+ "chips": [
+  {
+   "box": [
+    429,
+    613,
+    90,
+    490
+   ],
+   "code": "8B",
+   "type": "8160",
+   "state": "ask",
+   "why": "read by one reader (Claude, by eye at 900 dpi)"
+  },
+  {
+   "box": [
+    1846,
+    632,
+    128,
+    317
+   ],
+   "code": "13D",
+   "type": "74S157",
+   "state": "ask",
+   "why": "read by one reader (Claude, by eye at 900 dpi)"
+  },
+  {
+   "box": [
+    1930,
+    1860,
+    82,
+    468
+   ],
+   "code": "9A",
+   "type": "74174",
+   "state": "ask",
+   "why": "read by one reader (Claude, by eye at 900 dpi); the app read type 7474; 74174 written in the box"
+  },
+  {
+   "box": [
+    2389,
+    1915,
+    130,
+    295
+   ],
+   "code": "6B",
+   "type": "74174",
+   "state": "ask",
+   "why": "read by one reader (Claude, by eye at 900 dpi); the app read type 7410; 74174 written in the box"
+  },
+  {
+   "box": [
+    2313,
+    1400,
+    90,
+    419
+   ],
+   "code": "7C",
+   "type": "74174",
+   "state": "ask",
+   "why": "read by one reader (Claude, by eye at 900 dpi)"
+  },
+  {
+   "box": [
+    431,
+    1259,
+    87,
+    429
+   ],
+   "code": "9C",
+   "type": "8160",
+   "state": "ask",
+   "why": "read by one reader (Claude, by eye at 900 dpi)"
+  },
+  {
+   "box": [
+    1003,
+    1763,
+    79,
+    438
+   ],
+   "code": "2A",
+   "type": "74157",
+   "state": "ask",
+   "why": "read by one reader (Claude, by eye at 900 dpi)"
+  },
+  {
+   "box": [
+    425,
+    205,
+    90,
+    354
+   ],
+   "code": "6D",
+   "type": "74155",
+   "state": "ask",
+   "why": "read by one reader (Claude, by eye at 900 dpi)"
+  },
+  {
+   "box": [
+    427,
+    1968,
+    71,
+    373
+   ],
+   "code": "4B",
+   "type": "8097",
+   "state": "ask",
+   "why": "read by one reader (Claude, by eye at 900 dpi)"
+  },
+  {
+   "box": [
+    907,
+    1066,
+    95,
+    209
+   ],
+   "code": "1D",
+   "type": "7474",
+   "state": "ask",
+   "why": "read by one reader (Claude, by eye at 900 dpi); type not written: D flip-flop half CWOUT; parts list 3 pk 7474"
+  },
+  {
+   "box": [
+    1206,
+    1944,
+    57,
+    308
+   ],
+   "code": "4A",
+   "type": "8097",
+   "state": "ask",
+   "why": "read by one reader (Claude, by eye at 900 dpi)"
+  },
+  {
+   "box": [
+    1564,
+    1954,
+    60,
+    280
+   ],
+   "code": "6A",
+   "type": "8097",
+   "state": "ask",
+   "why": "read by one reader (Claude, by eye at 900 dpi)"
+  },
+  {
+   "box": [
+    1921,
+    1497,
+    64,
+    74
+   ],
+   "code": "19D",
+   "type": "7408",
+   "state": "ask",
+   "why": "read by one reader (Claude, by eye at 900 dpi); the app gave no code; NAND box plus inverter box; parts list 1 pk 7408"
+  },
+  {
+   "box": [
+    820,
+    1314,
+    60,
+    64
+   ],
+   "code": "19C",
+   "type": "7432",
+   "state": "ask",
+   "why": "read by one reader (Claude, by eye at 900 dpi); NOR box plus inverter box; parts list 1 pk 7432"
+  },
+  {
+   "box": [
+    1771,
+    1493,
+    64,
+    58
+   ],
+   "code": "19C",
+   "type": "7432",
+   "state": "ask",
+   "why": "read by one reader (Claude, by eye at 900 dpi)"
+  },
+  {
+   "box": [
+    2166,
+    1261,
+    54,
+    66
+   ],
+   "code": "19D",
+   "type": "7408",
+   "state": "ask",
+   "why": "read by one reader (Claude, by eye at 900 dpi); the app gave no code"
+  },
+  {
+   "box": [
+    1536,
+    1699,
+    53,
+    62
+   ],
+   "code": "19C",
+   "type": "7432",
+   "state": "ask",
+   "why": "read by one reader (Claude, by eye at 900 dpi); the app read 9C"
+  },
+  {
+   "box": [
+    1323,
+    400,
+    55,
+    59
+   ],
+   "code": "19D",
+   "type": "7408",
+   "state": "ask",
+   "why": "read by one reader (Claude, by eye at 900 dpi); the app gave no code"
+  },
+  {
+   "box": [
+    2485,
+    737,
+    42,
+    75
+   ],
+   "code": "5C",
+   "type": "7438",
+   "state": "ask",
+   "why": "read by one reader (Claude, by eye at 900 dpi); open-collector NAND symbol; parts list 1 pk 7438"
+  },
+  {
+   "box": [
+    2158,
+    1139,
+    40,
+    77
+   ],
+   "code": "5C",
+   "type": "7438",
+   "state": "ask",
+   "why": "read by one reader (Claude, by eye at 900 dpi)"
+  },
+  {
+   "box": [
+    2066,
+    1007,
+    55,
+    54
+   ],
+   "code": "19C",
+   "type": "7432",
+   "state": "ask",
+   "why": "read by one reader (Claude, by eye at 900 dpi)"
+  },
+  {
+   "box": [
+    1857,
+    1206,
+    42,
+    65
+   ],
+   "code": "5C",
+   "type": "7438",
+   "state": "ask",
+   "why": "read by one reader (Claude, by eye at 900 dpi)"
+  },
+  {
+   "box": [
+    1200,
+    464,
+    43,
+    58
+   ],
+   "code": "16C",
+   "type": "",
+   "state": "ask",
+   "why": "read by one reader (Claude, by eye at 900 dpi); the app read 16E; small two-part gate 16/C; the first line of the parts list (1 pk 74..) is smudged, so the type is left empty"
+  },
+  {
+   "box": [
+    1328,
+    749,
+    43,
+    58
+   ],
+   "code": "19D",
+   "type": "7408",
+   "state": "ask",
+   "why": "read by one reader (Claude, by eye at 900 dpi); the app gave no code"
+  },
+  {
+   "box": [
+    934,
+    215,
+    34,
+    70
+   ],
+   "code": "11D",
+   "type": "7404",
+   "state": "ask",
+   "why": "read by one reader (Claude, by eye at 900 dpi); the app read 11D; inverter, parts list 1 pk 7404"
+  },
+  {
+   "box": [
+    2367,
+    771,
+    43,
+    53
+   ],
+   "code": "16C",
+   "type": "",
+   "state": "ask",
+   "why": "read by one reader (Claude, by eye at 900 dpi); small two-part gate 16/C; type left empty (smudged parts-list line)"
+  },
+  {
+   "box": [
+    1858,
+    1302,
+    40,
+    55
+   ],
+   "code": "5C",
+   "type": "7438",
+   "state": "ask",
+   "why": "read by one reader (Claude, by eye at 900 dpi); this box covers two 5C gates (10, 9 to 8 and 5, 4 to 6)"
+  },
+  {
+   "box": [
+    2072,
+    737,
+    36,
+    58
+   ],
+   "code": "11D",
+   "type": "7404",
+   "state": "ask",
+   "why": "read by one reader (Claude, by eye at 900 dpi); the app read 1D"
+  },
+  {
+   "box": [
+    2072,
+    589,
+    35,
+    58
+   ],
+   "code": "11D",
+   "type": "7404",
+   "state": "ask",
+   "why": "read by one reader (Claude, by eye at 900 dpi)"
+  },
+  {
+   "box": [
+    935,
+    312,
+    37,
+    52
+   ],
+   "code": "11D",
+   "type": "7404",
+   "state": "ask",
+   "why": "read by one reader (Claude, by eye at 900 dpi); this box covers the 13 to 12 gate; a second 11D gate (9 to 8) sits under it"
+  },
+  {
+   "box": [
+    2072,
+    827,
+    35,
+    54
+   ],
+   "code": "11D",
+   "type": "7404",
+   "state": "ask",
+   "why": "read by one reader (Claude, by eye at 900 dpi); the app read 1D"
+  },
+  {
+   "box": [
+    2043,
+    1213,
+    36,
+    50
+   ],
+   "code": "11D",
+   "type": "7404",
+   "state": "ask",
+   "why": "read by one reader (Claude, by eye at 900 dpi)"
+  },
+  {
+   "box": [
+    637,
+    880,
+    34,
+    51
+   ],
+   "code": "16C",
+   "type": "",
+   "state": "ask",
+   "why": "read by one reader (Claude, by eye at 900 dpi); the app read 1C; type left empty (smudged parts-list line)"
+  },
+  {
+   "box": [
+    1202,
+    820,
+    32,
+    52
+   ],
+   "code": "16C",
+   "type": "",
+   "state": "ask",
+   "why": "read by one reader (Claude, by eye at 900 dpi); type left empty (smudged parts-list line)"
+  },
+  {
+   "box": [
+    2694,
+    630,
+    63,
+    64
+   ],
+   "code": "18B",
+   "type": "8831",
+   "state": "ask",
+   "why": "read by one reader (Claude, by eye at 900 dpi); line driver; parts list 9 pk 8831 (18A, 18B, 16A, 16B, 14A, 14B, 14C, 12C, 12A)"
+  },
+  {
+   "box": [
+    2694,
+    423,
+    64,
+    62
+   ],
+   "code": "16A",
+   "type": "8831",
+   "state": "ask",
+   "why": "read by one reader (Claude, by eye at 900 dpi); line driver; parts list 9 pk 8831 (18A, 18B, 16A, 16B, 14A, 14B, 14C, 12C, 12A); the app read 18B"
+  },
+  {
+   "box": [
+    2246,
+    424,
+    62,
+    58
+   ],
+   "code": "18A",
+   "type": "8831",
+   "state": "ask",
+   "why": "read by one reader (Claude, by eye at 900 dpi); line driver; parts list 9 pk 8831 (18A, 18B, 16A, 16B, 14A, 14B, 14C, 12C, 12A); the app read 14E"
+  },
+  {
+   "box": [
+    2694,
+    841,
+    62,
+    58
+   ],
+   "code": "18B",
+   "type": "8831",
+   "state": "ask",
+   "why": "read by one reader (Claude, by eye at 900 dpi); line driver; parts list 9 pk 8831 (18A, 18B, 16A, 16B, 14A, 14B, 14C, 12C, 12A); the app read 16B"
+  },
+  {
+   "box": [
+    2694,
+    1463,
+    65,
+    54
+   ],
+   "code": "14B",
+   "type": "8831",
+   "state": "ask",
+   "why": "read by one reader (Claude, by eye at 900 dpi); line driver; parts list 9 pk 8831 (18A, 18B, 16A, 16B, 14A, 14B, 14C, 12C, 12A); the app read 1A"
+  },
+  {
+   "box": [
+    2696,
+    1050,
+    58,
+    56
+   ],
+   "code": "16B",
+   "type": "8831",
+   "state": "ask",
+   "why": "read by one reader (Claude, by eye at 900 dpi); line driver; parts list 9 pk 8831 (18A, 18B, 16A, 16B, 14A, 14B, 14C, 12C, 12A); the app read 11E"
+  },
+  {
+   "box": [
+    2248,
+    218,
+    59,
+    55
+   ],
+   "code": "18A",
+   "type": "8831",
+   "state": "ask",
+   "why": "read by one reader (Claude, by eye at 900 dpi); line driver; parts list 9 pk 8831 (18A, 18B, 16A, 16B, 14A, 14B, 14C, 12C, 12A)"
+  },
+  {
+   "box": [
+    2697,
+    1668,
+    57,
+    52
+   ],
+   "code": "14B",
+   "type": "8831",
+   "state": "ask",
+   "why": "read by one reader (Claude, by eye at 900 dpi); line driver; parts list 9 pk 8831 (18A, 18B, 16A, 16B, 14A, 14B, 14C, 12C, 12A)"
+  },
+  {
+   "box": [
+    2696,
+    1258,
+    59,
+    48
+   ],
+   "code": "16B",
+   "type": "8831",
+   "state": "ask",
+   "why": "read by one reader (Claude, by eye at 900 dpi); line driver; parts list 9 pk 8831 (18A, 18B, 16A, 16B, 14A, 14B, 14C, 12C, 12A)"
+  },
+  {
+   "box": [
+    3113,
+    1258,
+    58,
+    48
+   ],
+   "code": "12C",
+   "type": "8831",
+   "state": "ask",
+   "why": "read by one reader (Claude, by eye at 900 dpi); line driver; parts list 9 pk 8831 (18A, 18B, 16A, 16B, 14A, 14B, 14C, 12C, 12A)"
+  },
+  {
+   "box": [
+    3122,
+    1398,
+    56,
+    48
+   ],
+   "code": "12A",
+   "type": "8831",
+   "state": "ask",
+   "why": "read by one reader (Claude, by eye at 900 dpi); line driver; parts list 9 pk 8831 (18A, 18B, 16A, 16B, 14A, 14B, 14C, 12C, 12A)"
+  },
+  {
+   "box": [
+    3116,
+    1674,
+    53,
+    48
+   ],
+   "code": "12A",
+   "type": "8831",
+   "state": "ask",
+   "why": "read by one reader (Claude, by eye at 900 dpi); line driver; parts list 9 pk 8831 (18A, 18B, 16A, 16B, 14A, 14B, 14C, 12C, 12A)"
+  },
+  {
+   "box": [
+    3115,
+    847,
+    54,
+    46
+   ],
+   "code": "14C",
+   "type": "8831",
+   "state": "ask",
+   "why": "read by one reader (Claude, by eye at 900 dpi); line driver; parts list 9 pk 8831 (18A, 18B, 16A, 16B, 14A, 14B, 14C, 12C, 12A)"
+  },
+  {
+   "box": [
+    2707,
+    1195,
+    55,
+    45
+   ],
+   "code": "16B",
+   "type": "8831",
+   "state": "ask",
+   "why": "read by one reader (Claude, by eye at 900 dpi); line driver; parts list 9 pk 8831 (18A, 18B, 16A, 16B, 14A, 14B, 14C, 12C, 12A)"
+  },
+  {
+   "box": [
+    3116,
+    639,
+    52,
+    47
+   ],
+   "code": "14C",
+   "type": "8831",
+   "state": "ask",
+   "why": "read by one reader (Claude, by eye at 900 dpi); line driver; parts list 9 pk 8831 (18A, 18B, 16A, 16B, 14A, 14B, 14C, 12C, 12A); the app read 11B"
+  },
+  {
+   "box": [
+    3123,
+    990,
+    52,
+    47
+   ],
+   "code": "12C",
+   "type": "8831",
+   "state": "ask",
+   "why": "read by one reader (Claude, by eye at 900 dpi); line driver; parts list 9 pk 8831 (18A, 18B, 16A, 16B, 14A, 14B, 14C, 12C, 12A)"
+  },
+  {
+   "box": [
+    3116,
+    223,
+    51,
+    47
+   ],
+   "code": "14A",
+   "type": "8831",
+   "state": "ask",
+   "why": "read by one reader (Claude, by eye at 900 dpi); line driver; parts list 9 pk 8831 (18A, 18B, 16A, 16B, 14A, 14B, 14C, 12C, 12A); the app read 4E"
+  },
+  {
+   "box": [
+    2707,
+    1612,
+    54,
+    43
+   ],
+   "code": "14B",
+   "type": "8831",
+   "state": "ask",
+   "why": "read by one reader (Claude, by eye at 900 dpi); line driver; parts list 9 pk 8831 (18A, 18B, 16A, 16B, 14A, 14B, 14C, 12C, 12A)"
+  },
+  {
+   "box": [
+    2705,
+    578,
+    58,
+    40
+   ],
+   "code": "18B",
+   "type": "8831",
+   "state": "ask",
+   "why": "read by one reader (Claude, by eye at 900 dpi); line driver; parts list 9 pk 8831 (18A, 18B, 16A, 16B, 14A, 14B, 14C, 12C, 12A)"
+  },
+  {
+   "box": [
+    3124,
+    1194,
+    49,
+    47
+   ],
+   "code": "12C",
+   "type": "8831",
+   "state": "ask",
+   "why": "read by one reader (Claude, by eye at 900 dpi); line driver; parts list 9 pk 8831 (18A, 18B, 16A, 16B, 14A, 14B, 14C, 12C, 12A)"
+  },
+  {
+   "box": [
+    3116,
+    1468,
+    52,
+    44
+   ],
+   "code": "12A",
+   "type": "8831",
+   "state": "ask",
+   "why": "read by one reader (Claude, by eye at 900 dpi); line driver; parts list 9 pk 8831 (18A, 18B, 16A, 16B, 14A, 14B, 14C, 12C, 12A); the app read 11B"
+  },
+  {
+   "box": [
+    2707,
+    1405,
+    55,
+    41
+   ],
+   "code": "14B",
+   "type": "8831",
+   "state": "ask",
+   "why": "read by one reader (Claude, by eye at 900 dpi); line driver; parts list 9 pk 8831 (18A, 18B, 16A, 16B, 14A, 14B, 14C, 12C, 12A)"
+  },
+  {
+   "box": [
+    2709,
+    787,
+    50,
+    45
+   ],
+   "code": "18B",
+   "type": "8831",
+   "state": "ask",
+   "why": "read by one reader (Claude, by eye at 900 dpi); line driver; parts list 9 pk 8831 (18A, 18B, 16A, 16B, 14A, 14B, 14C, 12C, 12A)"
+  },
+  {
+   "box": [
+    3123,
+    784,
+    52,
+    43
+   ],
+   "code": "14C",
+   "type": "8831",
+   "state": "ask",
+   "why": "read by one reader (Claude, by eye at 900 dpi); line driver; parts list 9 pk 8831 (18A, 18B, 16A, 16B, 14A, 14B, 14C, 12C, 12A)"
+  },
+  {
+   "box": [
+    3123,
+    158,
+    55,
+    40
+   ],
+   "code": "14A",
+   "type": "8831",
+   "state": "ask",
+   "why": "read by one reader (Claude, by eye at 900 dpi); line driver; parts list 9 pk 8831 (18A, 18B, 16A, 16B, 14A, 14B, 14C, 12C, 12A)"
+  },
+  {
+   "box": [
+    3117,
+    432,
+    50,
+    44
+   ],
+   "code": "14A",
+   "type": "8831",
+   "state": "ask",
+   "why": "read by one reader (Claude, by eye at 900 dpi); line driver; parts list 9 pk 8831 (18A, 18B, 16A, 16B, 14A, 14B, 14C, 12C, 12A); the app read 14C"
+  },
+  {
+   "box": [
+    2706,
+    994,
+    56,
+    39
+   ],
+   "code": "16B",
+   "type": "8831",
+   "state": "ask",
+   "why": "read by one reader (Claude, by eye at 900 dpi); line driver; parts list 9 pk 8831 (18A, 18B, 16A, 16B, 14A, 14B, 14C, 12C, 12A)"
+  },
+  {
+   "box": [
+    3127,
+    578,
+    54,
+    40
+   ],
+   "code": "14C",
+   "type": "8831",
+   "state": "ask",
+   "why": "read by one reader (Claude, by eye at 900 dpi); line driver; parts list 9 pk 8831 (18A, 18B, 16A, 16B, 14A, 14B, 14C, 12C, 12A)"
+  },
+  {
+   "box": [
+    2722,
+    207,
+    39,
+    54
+   ],
+   "code": "16A",
+   "type": "8831",
+   "state": "ask",
+   "why": "read by one reader (Claude, by eye at 900 dpi); line driver; parts list 9 pk 8831 (18A, 18B, 16A, 16B, 14A, 14B, 14C, 12C, 12A)"
+  },
+  {
+   "box": [
+    2256,
+    370,
+    54,
+    39
+   ],
+   "code": "18A",
+   "type": "8831",
+   "state": "ask",
+   "why": "read by one reader (Claude, by eye at 900 dpi); line driver; parts list 9 pk 8831 (18A, 18B, 16A, 16B, 14A, 14B, 14C, 12C, 12A)"
+  },
+  {
+   "box": [
+    2257,
+    161,
+    51,
+    40
+   ],
+   "code": "18A",
+   "type": "8831",
+   "state": "ask",
+   "why": "read by one reader (Claude, by eye at 900 dpi); line driver; parts list 9 pk 8831 (18A, 18B, 16A, 16B, 14A, 14B, 14C, 12C, 12A)"
+  },
+  {
+   "box": [
+    3123,
+    1607,
+    44,
+    45
+   ],
+   "code": "12A",
+   "type": "8831",
+   "state": "ask",
+   "why": "read by one reader (Claude, by eye at 900 dpi); line driver; parts list 9 pk 8831 (18A, 18B, 16A, 16B, 14A, 14B, 14C, 12C, 12A)"
+  },
+  {
+   "box": [
+    3119,
+    1057,
+    47,
+    42
+   ],
+   "code": "12C",
+   "type": "8831",
+   "state": "ask",
+   "why": "read by one reader (Claude, by eye at 900 dpi); line driver; parts list 9 pk 8831 (18A, 18B, 16A, 16B, 14A, 14B, 14C, 12C, 12A); the app read 15E"
+  },
+  {
+   "box": [
+    2706,
+    161,
+    56,
+    35
+   ],
+   "code": "16A",
+   "type": "8831",
+   "state": "ask",
+   "why": "read by one reader (Claude, by eye at 900 dpi); line driver; parts list 9 pk 8831 (18A, 18B, 16A, 16B, 14A, 14B, 14C, 12C, 12A)"
+  },
+  {
+   "box": [
+    2707,
+    372,
+    52,
+    36
+   ],
+   "code": "16A",
+   "type": "8831",
+   "state": "ask",
+   "why": "read by one reader (Claude, by eye at 900 dpi); line driver; parts list 9 pk 8831 (18A, 18B, 16A, 16B, 14A, 14B, 14C, 12C, 12A)"
+  }
+ ]
+}
