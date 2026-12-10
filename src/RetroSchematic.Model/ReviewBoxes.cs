@@ -288,7 +288,7 @@ namespace RetroSchematic.Model
 
         /// <summary>
         /// True when a text can stand in a box of a kind: a pin number 1-99, a position code such as
-        /// 5E or 4-5CD.
+        /// 5E, 4-5CD or 7-8C-D (the way ND writes a chip over two rows, as FORMAT.md allows for a part).
         /// </summary>
         /// <param name="kind">
         /// <c>pin</c> or <c>code</c>.
@@ -300,7 +300,7 @@ namespace RetroSchematic.Model
         /// True when it can.
         /// </returns>
         public static bool IsTextOf(string kind, string? text)
-            => text != null && Regex.IsMatch(text, kind == KindPin ? "^[1-9][0-9]?$" : "^[1-9][0-9]?(-[1-9][0-9]?)?[A-HJ]{1,2}$");
+            => text != null && Regex.IsMatch(text, kind == KindPin ? "^[1-9][0-9]?$" : "^[1-9][0-9]?(-[1-9][0-9]?)?[A-HJ](-?[A-HJ])?$");
 
         /// <summary>
         /// Stores the text a person read in a pin or code box; done with the verdict.

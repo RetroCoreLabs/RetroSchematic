@@ -41,6 +41,18 @@ namespace RetroSchematic.Tests
         }
 
         [Test]
+        public void IsTextOf_TakesTheCodeFormsNDWrites()
+        {
+            // 2026-12-10: card 1020's reader gave 5-6C-D, the way the drawing writes it, and the box refused it
+            string[] good = { "5E", "13D", "4-5CD", "7-8C-D", "5-6C-D", "10J" };
+            for (int i = 0; i < good.Length; i++)
+                Assert.That(ReviewBoxes.IsTextOf(ReviewBoxes.KindCode, good[i]), Is.True, good[i]);
+            string[] bad = { "5", "E5", "5I", "4-5C-", "4-5-CD", "100A" };
+            for (int i = 0; i < bad.Length; i++)
+                Assert.That(ReviewBoxes.IsTextOf(ReviewBoxes.KindCode, bad[i]), Is.False, bad[i]);
+        }
+
+        [Test]
         public void ReviewBoxes_GoThroughWriteAndReadUnchanged()
         {
             Netlist n = Card();
