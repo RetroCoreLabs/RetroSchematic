@@ -1,6 +1,6 @@
 # Recognition models
 
-Three small neural networks that help a person read a scanned ND schematic page. They were
+Four small neural networks that help a person read a scanned ND schematic page. They were
 trained offline (Python, PyTorch) and exported to ONNX; the app runs them with ONNX Runtime on
 the CPU (`RetroSchematic.Recognition`). Git keeps them in LFS.
 
@@ -14,6 +14,21 @@ position codes, and do not read the tiny pin numbers at all, so wires are connec
 | `det-L3.onnx` | symbols on a hand-drawn page | NORD-10 and ND-100 hand-drawn pages |
 | `det-A.onnx` | symbols on a CAD-drawn page | ND-120, SCSI and other computer-drawn pages |
 | `letters-A.onnx` | one handwritten or printed character | position codes, chip type text, turning the page upright |
+| `types-A.onnx` (class names in `types-A.txt`) | the chip type a chip or gate box is drawn as | a type for boxes with no written type and none from the parts list |
+
+## The chip type network (`types-A`)
+
+- **Input** `x`: float `[n, 1, 48, 48]`, grey, 1.0 = white paper. Each crop is the box plus
+  15 % of its longer side round it (cut at the page's top and left edge), padded square with
+  paper to the right and below, shrunk by area averaging.
+- **Output** `y`: `[n, 48]` scores, one per class in `types-A.txt`. A class is a drawn shape:
+  family letters are taken out (`74S04` and `74LS04` are both `7404`).
+- **Trained** 2026-12-10 on 3666 boxes the app had typed itself (from written type text and the
+  parts list) on the NORD-10 drawing pages, leaving out the five hand-read cards (1026, 1041,
+  1042, 1056, 1057), card 1050 (sheet 2A50) and the SCSI test sheets. Three convolution layers,
+  25 passes, crops moved up to 3 pixels at random.
+- **Used** only when at least 95 % sure, and on a page with a parts list only for a type on that
+  list. Measured on the five hand-read cards: types right 97 -> 100 of 198, wrong stays 8.
 
 Which detector a page gets is decided by the page-style rule (below), not by the user.
 

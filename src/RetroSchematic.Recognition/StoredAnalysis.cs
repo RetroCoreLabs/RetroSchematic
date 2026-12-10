@@ -33,7 +33,7 @@ namespace RetroSchematic.Recognition
         /// code it runs changes what it finds; the test <c>StoredAnalysisTests</c> keeps a hash of
         /// those source files beside this number and fails when they change without a decision.
         /// </summary>
-        public const int AnalyserVersion = 8;
+        public const int AnalyserVersion = 9;
 
         /// <summary>
         /// The format name written in every kept analysis file.

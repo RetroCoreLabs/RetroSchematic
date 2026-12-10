@@ -116,6 +116,9 @@ namespace RetroSchematic.Tests
             StringBuilder wrong = new();
             Dictionary<string, int> kindToType = new();
             Dictionary<string, int> untyped = new();
+            // RECOG_DUMP names a file that gets one line per hand-read box: card, code, key type, the app's type
+            string? dumpPath = Environment.GetEnvironmentVariable("RECOG_DUMP");
+            StringBuilder dump = new();
             for (int ci = 0; ci < cards.Length; ci++)
             {
                 string card = Path.Combine(TestContext.CurrentContext.TestDirectory, "sheets", "nord-10", cards[ci] + ".rsc");
@@ -147,6 +150,7 @@ namespace RetroSchematic.Tests
                         wrong.Append(num).Append(' ').Append(code).Append(" read ").Append(f.Code ?? "-").Append('\n');
                     if (!string.IsNullOrEmpty(f.Code))
                         c[2]++;
+                    dump.Append(num).Append('\t').Append(i).Append('\t').Append(type ?? "").Append('\t').Append(f.TypeId ?? "").Append('\n');
                     if (f.Kind == ReviewBoxes.KindGate)
                     {
                         // the detector's gate kind against the hand-read type
@@ -185,6 +189,8 @@ namespace RetroSchematic.Tests
                 sb.Append("gate kind ").Append(kv.Key).Append(": ").Append(kv.Value).AppendLine();
             TestContext.Out.WriteLine(sb.ToString());
             TestContext.Out.WriteLine(wrong.ToString());
+            if (!string.IsNullOrEmpty(dumpPath))
+                File.WriteAllText(dumpPath, dump.ToString());
             Assert.That(all[1], Is.GreaterThan(0));
         }
 

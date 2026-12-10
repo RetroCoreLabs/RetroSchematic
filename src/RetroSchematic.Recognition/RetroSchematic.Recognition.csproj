@@ -15,6 +15,7 @@
   <ItemGroup>
     <!-- the models travel with every program that uses this library, in models/ beside it -->
     <None Include="..\models\*.onnx" Link="models\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\models\*.txt" Link="models\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
   <ItemGroup>
     <InternalsVisibleTo Include="RetroSchematic.Tests" />

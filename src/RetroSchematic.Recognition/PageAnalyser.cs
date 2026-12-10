@@ -37,23 +37,36 @@ public sealed class PageAnalyser : IDisposable
     private const double CodeFloor = -2.995732273553991; // log(0.05): weaker code readings are dropped
     private const int Bar = 60;                           // long-line bar length, classic.py L
 
+    /// <summary>
+    /// The type text of a type that came from the drawn shape.
+    /// </summary>
+    public const string TypeFromShape = "drawn shape";
+
+    /// <summary>
+    /// How sure the chip type network must be before its type is used.
+    /// </summary>
+    private const float TypeNetSure = 0.95f;
+
     private static readonly string[] Look = { "O0", "I1", "S5", "Z2", "B8", "G6", "Q0", "D0" };
 
     private readonly LetterNet letters;
     private readonly SymbolDetector handDetector;
     private readonly SymbolDetector cadDetector;
+    private readonly TypeNet types;
 
     /// <summary>
-    /// Loads the three networks from a folder.
+    /// Loads the four networks from a folder.
     /// </summary>
     /// <param name="modelsDir">
-    /// The folder with <c>det-L3.onnx</c>, <c>det-A.onnx</c> and <c>letters-A.onnx</c>.
+    /// The folder with <c>det-L3.onnx</c>, <c>det-A.onnx</c>, <c>letters-A.onnx</c> and
+    /// <c>types-A.onnx</c> (with its class list <c>types-A.txt</c>).
     /// </param>
     public PageAnalyser(string modelsDir)
     {
         letters = new LetterNet(Path.Combine(modelsDir, "letters-A.onnx"));
         handDetector = new SymbolDetector(Path.Combine(modelsDir, "det-L3.onnx"));
         cadDetector = new SymbolDetector(Path.Combine(modelsDir, "det-A.onnx"));
+        types = new TypeNet(Path.Combine(modelsDir, "types-A.onnx"));
     }
 
     /// <summary>
@@ -253,6 +266,7 @@ public sealed class PageAnalyser : IDisposable
             }
 
             PartsListTypes.Apply(result, listWords, catalog, chipIds);
+            TypesByShape(result, source, PartsListTypes.Find(listWords, chipIds));
         }
 
         result.Milliseconds = sw.ElapsedMilliseconds;
@@ -309,6 +323,71 @@ public sealed class PageAnalyser : IDisposable
         letters.Dispose();
         handDetector.Dispose();
         cadDetector.Dispose();
+        types.Dispose();
+    }
+
+    /// <summary>
+    /// Gives a chip or gate that still has no type the type its drawn shape shows, from the chip
+    /// type network, when the network is at least <see cref="TypeNetSure"/> sure. Where the parts
+    /// list holds exactly one type drawn that way (74S04 for a 7404 shape), that listed type is used.
+    /// </summary>
+    /// <remarks>
+    /// Measured 2026-12-10 on the five hand-read NORD-10 cards: with the app's own types first and
+    /// this for the rest, chip types right 97 -> 109 of 198 and wrong 8 -> 9 (counted by drawn shape).
+    /// </remarks>
+    /// <param name="result">
+    /// The page's finds, changed in place.
+    /// </param>
+    /// <param name="source">
+    /// The page picture, in the finds' pixels.
+    /// </param>
+    /// <param name="listed">
+    /// The types read from the page's parts list.
+    /// </param>
+    private void TypesByShape(PageAnalysis result, GreyImage source, List<string> listed)
+    {
+        List<PageFind> todo = new List<PageFind>();
+        List<(int X, int Y, int W, int H)> boxes = new List<(int X, int Y, int W, int H)>();
+        for (int i = 0; i < result.Finds.Count; i++)
+        {
+            PageFind f = result.Finds[i];
+            if ((f.Kind == ReviewBoxes.KindChip || f.Kind == ReviewBoxes.KindGate) && string.IsNullOrEmpty(f.TypeId))
+            {
+                todo.Add(f);
+                boxes.Add((f.X, f.Y, f.Width, f.Height));
+            }
+        }
+
+        (int Class, float P)[] best = types.Best(source, boxes);
+        for (int i = 0; i < todo.Count; i++)
+        {
+            if (best[i].P < TypeNetSure)
+            {
+                continue;
+            }
+
+            string t = types.Classes[best[i].Class];
+            string? pick = null;
+            int same = 0;
+            for (int j = 0; j < listed.Count; j++)
+            {
+                if (TypeNet.Shape(listed[j]) == t)
+                {
+                    pick = listed[j];
+                    same++;
+                }
+            }
+
+            // a page with a parts list names every type on it: a shape whose type is not listed is
+            // a near miss (card 1026: 74S04 seen as 7404, card 1056: 74132 as 7413, 2026-12-10)
+            if (listed.Count > 0 && same == 0)
+            {
+                continue;
+            }
+
+            todo[i].TypeId = same == 1 ? pick : t;
+            todo[i].TypeText = TypeFromShape;
+        }
     }
 
     /// <summary>

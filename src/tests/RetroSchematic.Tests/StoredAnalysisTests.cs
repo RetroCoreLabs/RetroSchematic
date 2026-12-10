@@ -59,9 +59,12 @@ namespace RetroSchematic.Tests
         // 2026-12-10 (version 8): a buffer gate takes a listed type whose gates are all buffers or
         // whose catalogue title says line driver (ND draws each 8831 channel as a buffer gate);
         // NORD-10 five cards chip types right 66 -> 97 of 198, wrong 7 -> 8
-        private const string AnalyserSourceHash = "3182fd7f9f41d47961916c620b79a865448205843b91de8b8ea2f67d35fc3fca";
+        // 2026-12-10 (version 9): a chip or gate still without a type takes the type its drawn
+        // shape shows (new chip type network models/types-A.onnx, TypeNet.cs added to the hashed
+        // files), when at least 95 % sure and on the parts list; right 97 -> 100, wrong stays 8
+        private const string AnalyserSourceHash = "8f09daf91195ac5e3dc0f7edb67f95683a7d10f910b6698ed2427a1e4f688ff4";
 
-        private static readonly string[] AnalyserSources = { "PageAnalyser.cs", "Networks.cs", "ImageOps.cs", "GreyImage.cs", "PageFind.cs", "PartsListTypes.cs" };
+        private static readonly string[] AnalyserSources = { "PageAnalyser.cs", "Networks.cs", "ImageOps.cs", "GreyImage.cs", "PageFind.cs", "PartsListTypes.cs", "TypeNet.cs" };
 
         private static readonly string Sheet2A50 = Path.Combine(TestContext.CurrentContext.TestDirectory,
             "sheets", "nord-10", "1050-sync-modem-buffer.rsc");
@@ -265,7 +268,7 @@ namespace RetroSchematic.Tests
             string hash = StoredAnalysis.Hash(Encoding.UTF8.GetBytes(all.ToString()));
             Assert.That(hash, Is.EqualTo(AnalyserSourceHash),
                 "The analyser's source changed. If what it finds can change, raise StoredAnalysis.AnalyserVersion; then put this hash here.");
-            Assert.That(StoredAnalysis.AnalyserVersion, Is.EqualTo(8));
+            Assert.That(StoredAnalysis.AnalyserVersion, Is.EqualTo(9));
         }
     }
 }

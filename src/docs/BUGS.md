@@ -1501,3 +1501,15 @@ hand-read cards: sure at 90 % or more, 37 right and 22 wrong; of the 22, ten are
 (drawn the same, so only the parts list can tell), seven are 8831 (none in the training then) and
 three 7438 read 7410. Not shipped. Next: harvest again with version 8 (it labels the 8831s), and
 train on drawn shapes rather than types, the type then coming from shape + parts list.
+
+**Version 9 (2026-12-10): a chip type network.** The harvest was run again with version 8 (3789
+typed boxes, now with 178 8831s) and a network trained on drawn shapes (family letters taken out,
+48 classes): `models/types-A.onnx`, described in `models/README.md`. Alone, at 90 % sure, it gets
+63-67 of the five cards' boxes right and 5-8 wrong. In the reader it only types a chip or gate
+that has no type yet, at 95 % sure or more, and on a page with a parts list only to a type on the
+list (without that rule it gave 74S04 boxes 7404 and a 74132 7413, types the list does not have:
+right 104, wrong 14). Five cards: chip types right 97 -> 100 of 198, wrong stays 8, the same 8;
+2A50 holds; card 3094 does not change (its measure passes no catalogue). The explicit
+`Nord10FiveCards` test writes each box's app type to the file named by RECOG_DUMP, so the
+network can be measured together with the app's own types. Still open: the 8831s on 1042 the
+detector calls "not" (they get 7404 from the list), 1041 18D, 1041 4A, 1057's small parts list.
