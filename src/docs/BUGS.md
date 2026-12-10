@@ -1474,3 +1474,30 @@ calls inverters get 7404 (14A, 16A, 18A) - open.
 Also in version 7: a chip type made from two digits (a pin number "11" -> 7411, B6) counts only
 when that type is on the page's parts list, and a lone "74" (a type whose rest was not read) never
 becomes the 7474. Chip types wrong 13 -> 7, right stays 66 of 198.
+
+**Tried 2026-12-10, not shipped: a network that reads the chip type from the box's picture.**
+A small 3-layer network on 48x48 crops, trained on the five hand-read NORD-10 cards plus the
+answer keys of book pages 61-63, 65, 66 (474 boxes, 45 types), each card held out in turn:
+72 of 194 right with no limit; 109 of 194 when allowed only the card's true types; limited to
+the parts lists the app really finds, its sure answers are still wrong more often than right
+(90 % sure: 61 right, 75 wrong). Far below the parts-list rule (66 right, 7 wrong). Some pairs
+cannot be told from the picture at all (7404 and 74S04 are drawn the same). Needs many more
+checked boxes before it is worth trying again. Where untyped boxes are now (five cards): 31
+8831 line drivers (no simple gate in the catalogue, so the list rule cannot match them), 15
+7406 and 11 74S04 inverters (several inverter types on one list), 10 7438 NANDs, 9 8160 and
+8 8097 chips.
+
+**Version 8, 2026-12-10:** a gate the detector calls a buffer takes a listed type whose gates are
+all buffers, or whose catalogue title says "line driver": an 8831 has no simple gate in the
+catalogue (its outputs depend on enable inputs), but ND draws each channel as a buffer gate - on
+the five cards the detector calls 31 of 32 drawn 8831 channels a buffer. Chip types right 66 ->
+97 of 198, wrong 7 -> 8 (new: 1041 4A, an 8097 drawn as a buffer, gets 8831).
+
+**Training material made by the app itself (2026-12-10).** The explicit test
+`Nord10_HarvestTypedBoxes` reads all 239 NORD-10 card pages except the five hand-read cards and
+1050, and writes every box the reader types (3563: 2495 gates, 1068 chips) to the folder named by
+RECOG_HARVEST. A first network trained only on those (50 types, 48x48 crops), tested on the five
+hand-read cards: sure at 90 % or more, 37 right and 22 wrong; of the 22, ten are 74S04 read 7404
+(drawn the same, so only the parts list can tell), seven are 8831 (none in the training then) and
+three 7438 read 7410. Not shipped. Next: harvest again with version 8 (it labels the 8831s), and
+train on drawn shapes rather than types, the type then coming from shape + parts list.

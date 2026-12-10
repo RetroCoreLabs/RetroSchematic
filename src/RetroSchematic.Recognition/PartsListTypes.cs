@@ -162,8 +162,21 @@ namespace RetroSchematic.Recognition
             for (int i = 0; i < list.Count; i++)
             {
                 ChipInfo? info = catalog.Get(list[i]);
-                if (info == null || info.Gates.Count == 0)
+                if (info == null)
                 {
+                    continue;
+                }
+
+                // a line driver (8831) has no simple gate in the catalogue (its outputs depend on
+                // enable inputs), but ND draws each channel as a buffer gate: on the five hand-read
+                // NORD-10 cards the detector calls 31 of 32 drawn 8831 channels a buffer (2026-12-10)
+                if (info.Gates.Count == 0)
+                {
+                    if (info.Title.Contains("line driver", StringComparison.OrdinalIgnoreCase))
+                    {
+                        kindOf[i] = GateKind.Buffer;
+                    }
+
                     continue;
                 }
 
@@ -235,6 +248,7 @@ namespace RetroSchematic.Recognition
             "not" => GateKind.Not,
             "and" => GateKind.And,
             "or" => GateKind.Or,
+            "buffer" => GateKind.Buffer,
             _ => null,
         };
     }

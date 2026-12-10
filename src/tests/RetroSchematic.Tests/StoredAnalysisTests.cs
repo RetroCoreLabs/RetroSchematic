@@ -56,7 +56,10 @@ namespace RetroSchematic.Tests
         // same day, still version 7: a chip type made from two digits counts only when it is on the
         // page's parts list (pin "11" gave 7411), and a lone "74" never becomes the 7474; NORD-10
         // five cards chip types wrong 13 -> 7, right stays 66
-        private const string AnalyserSourceHash = "c87bcd497920ad1b7a6084b2a9162c71b71b12daae6e89a7bb3797c111519e94";
+        // 2026-12-10 (version 8): a buffer gate takes a listed type whose gates are all buffers or
+        // whose catalogue title says line driver (ND draws each 8831 channel as a buffer gate);
+        // NORD-10 five cards chip types right 66 -> 97 of 198, wrong 7 -> 8
+        private const string AnalyserSourceHash = "3182fd7f9f41d47961916c620b79a865448205843b91de8b8ea2f67d35fc3fca";
 
         private static readonly string[] AnalyserSources = { "PageAnalyser.cs", "Networks.cs", "ImageOps.cs", "GreyImage.cs", "PageFind.cs", "PartsListTypes.cs" };
 
@@ -262,7 +265,7 @@ namespace RetroSchematic.Tests
             string hash = StoredAnalysis.Hash(Encoding.UTF8.GetBytes(all.ToString()));
             Assert.That(hash, Is.EqualTo(AnalyserSourceHash),
                 "The analyser's source changed. If what it finds can change, raise StoredAnalysis.AnalyserVersion; then put this hash here.");
-            Assert.That(StoredAnalysis.AnalyserVersion, Is.EqualTo(7));
+            Assert.That(StoredAnalysis.AnalyserVersion, Is.EqualTo(8));
         }
     }
 }

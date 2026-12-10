@@ -115,6 +115,7 @@ namespace RetroSchematic.Tests
             StringBuilder sb = new();
             StringBuilder wrong = new();
             Dictionary<string, int> kindToType = new();
+            Dictionary<string, int> untyped = new();
             for (int ci = 0; ci < cards.Length; ci++)
             {
                 string card = Path.Combine(TestContext.CurrentContext.TestDirectory, "sheets", "nord-10", cards[ci] + ".rsc");
@@ -164,6 +165,11 @@ namespace RetroSchematic.Tests
                             else
                                 wrong.Append(num).Append(' ').Append(code).Append(" type ").Append(type).Append(" read ").Append(f.TypeId).Append(" (").Append(f.GateKind ?? f.Kind).Append(", ").Append(f.TypeText).Append(")\n");
                         }
+                        else
+                        {
+                            string miss = (f.GateKind ?? f.Kind) + " -> " + type;
+                            untyped[miss] = untyped.TryGetValue(miss, out int um) ? um + 1 : 1;
+                        }
                     }
                 }
                 Line(sb, num, c);
@@ -171,6 +177,9 @@ namespace RetroSchematic.Tests
                     all[k] += c[k];
             }
             Line(sb, "all", all);
+            // a foreach over a Dictionary: indexing is not possible
+            foreach (KeyValuePair<string, int> kv in untyped)
+                sb.Append("untyped ").Append(kv.Key).Append(": ").Append(kv.Value).AppendLine();
             // a foreach over a Dictionary: indexing is not possible
             foreach (KeyValuePair<string, int> kv in kindToType)
                 sb.Append("gate kind ").Append(kv.Key).Append(": ").Append(kv.Value).AppendLine();
@@ -490,6 +499,72 @@ namespace RetroSchematic.Tests
             sb.Append("larger: ").Append(string.Join(" ", PartsListTypes.Find(big, new HashSet<string>(cat.Types())))).AppendLine();
             TestContext.Out.WriteLine(sb.ToString());
             Assert.That(a.Words.Count, Is.GreaterThan(0));
+        }
+
+        /// <summary>
+        /// Reads every NORD-10 card page with the app's own reader (chip catalogue given, so the
+        /// parts list types the gates) and writes each typed gate and chip as training material:
+        /// one line per box (card, kind, gate kind, type, where the type came from, box) in
+        /// <c>boxes.tsv</c> in the folder named by <c>RECOG_HARVEST</c>. The five hand-read cards and
+        /// card 1050 (page 2A50) are left out: they are the measure.
+        /// </summary>
+        [Test]
+        public void Nord10_HarvestTypedBoxes()
+        {
+            string? outDir = Environment.GetEnvironmentVariable("RECOG_HARVEST");
+            Assume.That(!string.IsNullOrEmpty(outDir), "RECOG_HARVEST names the output folder");
+            string dir = Path.Combine(TestContext.CurrentContext.TestDirectory, "sheets", "nord-10");
+            string[] files = Directory.GetFiles(dir, "*.rsc");
+            Array.Sort(files, StringComparer.Ordinal);
+            string[] held = { "1026", "1041", "1042", "1056", "1057", "1050" };
+            using PageAnalyser analyser = new(PageAnalyser.DefaultModelsDir);
+            StringBuilder sb = new();
+            int pages = 0, boxes = 0;
+            for (int i = 0; i < files.Length; i++)
+            {
+                string name = Path.GetFileNameWithoutExtension(files[i]);
+                if (Array.IndexOf(held, name.Substring(0, 4)) >= 0)
+                    continue;
+                Netlist n = NetlistReader.ReadFile(files[i]);
+                if (n.Sources == null || n.Sources.Count == 0)
+                    continue;
+                SheetEditor e = new(n, null) { Files = SheetAttachments.Load(files[i]) };
+                string? catDir = ChipCatalog.Find(files[i]);
+                if (catDir == null)
+                    continue;
+                ChipCatalog cat = new(catDir);
+                for (int src = 1; src <= n.Sources.Count; src++)
+                {
+                    byte[] pic;
+                    try
+                    {
+                        pic = e.SourcePicture(src, 300, out _);
+                    }
+                    catch (SheetEditException ex)
+                    {
+                        TestContext.Out.WriteLine(name + " page " + src + ": " + ex.Message);
+                        continue;
+                    }
+
+                    PageAnalysis a = analyser.Analyse(GreyImage.FromEncoded(pic), BoardGrid.Nord10, new HashSet<string>(cat.Types()), null, cat);
+                    pages++;
+                    File.WriteAllBytes(Path.Combine(outDir!, name + "-p" + src + ".png"), pic);
+                    for (int k = 0; k < a.Finds.Count; k++)
+                    {
+                        PageFind f = a.Finds[k];
+                        if (string.IsNullOrEmpty(f.TypeId) || (f.Kind != "gate" && f.Kind != "chip"))
+                            continue;
+                        boxes++;
+                        sb.Append(name).Append("-p").Append(src).Append('\t').Append(f.Kind).Append('\t').Append(f.GateKind ?? "").Append('\t').Append(f.TypeId)
+                            .Append('\t').Append(f.TypeText == PartsListTypes.FromList ? "list" : "text").Append('\t')
+                            .Append(f.X).Append(',').Append(f.Y).Append(',').Append(f.Width).Append(',').Append(f.Height).Append('\n');
+                    }
+                }
+            }
+
+            File.WriteAllText(Path.Combine(outDir!, "boxes.tsv"), sb.ToString());
+            TestContext.Out.WriteLine(pages + " pages, " + boxes + " typed boxes");
+            Assert.That(pages, Is.GreaterThan(0));
         }
 
         private static void Line(StringBuilder sb, string name, int[] c)
