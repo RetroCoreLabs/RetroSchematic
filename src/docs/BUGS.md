@@ -1447,3 +1447,6 @@ per piece, "4B" still beat "14B" by a hair: a code that is another with an extra
 now wins when within 0.5 of its score. NORD-10 five cards 158 -> 166 of 220 codes right (no card
 worse), card 3094 65 -> 74, 2A50: 1D -> 11D (right, checked on the drawing), 3D -> 13D (both
 wrong: the box is the 13A line receiver with its code inside).
+Tried after version 4 and taken out: reading each code box also widened left by 0.7 of its
+height, for a leading 1 outside the detector's box - NORD-10 166 -> 154 (1057 23 -> 17), 3094
+74 -> 57: the widened box takes in a neighbour's digit.
