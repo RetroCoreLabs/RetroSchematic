@@ -4,6 +4,21 @@ Outstanding work only. Finished items are deleted.
 
 **Next:** checked cards in rounds of five, step 1 (below). Chips with behaviour in the catalogue all have a test against their datasheet table; the 8820 has no table (its strobe level is read from the transistor drawing, see its unknown list), and AD558, AM9517, HP5082-7433, ICL7660, the three PALs, TL061, VP5 and Z80A CTC have no behaviour yet.
 
+## Board photos on the round-of-five cards: rows, corners, finder (2026-12-11)
+
+The ten round cards were imported without their boards (the recipe's step A was skipped; Ronny
+found it on 1056). Done 2026-12-11: board facts and photos from the PCB catalogue on 1018, 1020,
+1025, 1026, 1042, 1047, 1056, 1057, 1109, and the photo chip finder run on every component photo.
+1041 is not in the catalogue: no photo. Open:
+- A2: the board rows (mm from the finger edge) are measured per card, and no MCP tool sets
+  them; build it, then set rows on all nine, so photo chips get a full position code.
+- A3: board corners on every component photo (today the finder's own outline, "may be off").
+- The finder is not steady: on one board it found 4, 8 and 29 chips on three photos of the same
+  card (1026), 12 to 33 on 1018. Measure it against checked boxes before trusting C8.
+- C8 (photo chips held against the drawing) on all nine, before the next training run.
+- Find out which NORD-10 cards in the version 9 type training had photos and a C8 check; those
+  without had their app-made types used unchecked.
+
 ## Better chip codes and types: checked cards in rounds of five (Ronny, 2026-12-10)
 
 Why: the type network was trained on all 239 NORD-10 pages, but on answers the app made itself,
