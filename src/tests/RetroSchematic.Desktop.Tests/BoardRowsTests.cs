@@ -47,6 +47,16 @@ namespace RetroSchematic.Desktop.Tests
             Assert.That(w.Session.Editor.Root.Pcb.RowsSource!.Place, Does.Contain("dragged by hand"));
             Assert.That(Labels(w), Does.Contain("A").And.Not.Contain("A?"), "stored rows have no question mark");
             BoardViewTests.Save(w, "board-rows");
+            // the photo chips found before the rows were set had only their column ("7?"): now each
+            // not-checked chip on the board has a full code such as 7B
+            List<PhotoChip> chips = w.Session.Editor.Root.Photos![0].Chips!;
+            int full = 0;
+            for (int i = 0; i < chips.Count; i++)
+            {
+                if (chips[i].Code != null && !chips[i].Code!.EndsWith('?'))
+                    full++;
+            }
+            Assert.That(full, Is.GreaterThan(chips.Count / 2), "most chips get row and column");
             // a line never passes its neighbour
             Assert.That(w.RunCommand("ui.board.row-line 1 5"), Is.Null);
             Assert.That(rows = w.Session.Editor.Root.Pcb.Rows!, Is.Not.Null);

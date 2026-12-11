@@ -170,9 +170,47 @@ namespace RetroSchematic.Desktop
                 Confidence = Confidence.Inferred,
             };
             _session.Editor.SetPcb(pcb);
+            RecodePhotoChips();
             RefreshPcb();
             ShowEditState();
             StatusText.Text = "Saved the board rows (" + what + "): " + RowsText(rows) + ".";
+        }
+
+        // the rows changed: the chips not checked yet on the component photo shown get their
+        // position code again (a chip found before the rows were set had only its column, "7?");
+        // chips a person decided on are kept as they are
+        private void RecodePhotoChips()
+        {
+            Netlist n = _session!.Editor.Root;
+            List<int> mine = PhotosOf(n, BoardSide.Component);
+            if (mine.Count == 0 || _frontCorners == null || _pcbTemplate == null)
+                return;
+            int index = mine[Math.Clamp(PhotoShown(BoardSide.Component), 0, mine.Count - 1)];
+            List<PhotoChip>? chips = n.Photos![index].Chips;
+            List<PhotoChip> again = new();
+            for (int i = 0; chips != null && i < chips.Count; i++)
+            {
+                PhotoChip c = chips[i];
+                if (c.State != ReviewState.NotChecked)
+                    continue;
+                GridPoint mm = PcbGrid.FromPhoto(_frontCorners, _pcbTemplate.Size, false, _frontScale, new GridPoint(c.X + (c.Width / 2.0), c.Y + (c.Height / 2.0)));
+                string code = PhotoCut.CodeAt(_pcbTemplate, n.Pcb, mm);
+                again.Add(new PhotoChip
+                {
+                    X = c.X,
+                    Y = c.Y,
+                    Width = c.Width,
+                    Height = c.Height,
+                    Code = code.Length == 0 ? null : code,
+                    Cells = CellsUnder(c.X, c.Y, c.Width, c.Height),
+                    Type = c.Type,
+                    Print = c.Print,
+                    PrintBy = c.PrintBy,
+                    Comment = c.Comment,
+                });
+            }
+            if (again.Count > 0)
+                _session.Editor.StorePhotoChips(index, again);
         }
 
         private static string RowsText(List<GridRow> rows)

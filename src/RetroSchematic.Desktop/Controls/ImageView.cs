@@ -101,6 +101,12 @@ namespace RetroSchematic.Desktop.Controls
         public IReadOnlyList<(GridPoint From, GridPoint To)>? GridLines { get; set; }
 
         /// <summary>
+        /// The board rows' lines on the photo (picture pixels), drawn solid and thicker than the
+        /// column lines so a person can see and drag them; drawn when <see cref="ShowGrid"/> is on.
+        /// </summary>
+        public IReadOnlyList<(GridPoint From, GridPoint To)>? GridRowLines { get; set; }
+
+        /// <summary>
         /// The board grid's names (column numbers above and below the board, row letters left and
         /// right of it) at their places on the photo, drawn when <see cref="ShowGrid"/> is on.
         /// </summary>
@@ -627,6 +633,11 @@ namespace RetroSchematic.Desktop.Controls
             Pen line = new(new SolidColorBrush(Color.FromArgb(0xB0, accent.R, accent.G, accent.B)), 1.2, new DashStyle(new double[] { 5, 3 }, 0));
             for (int i = 0; GridLines != null && i < GridLines.Count; i++)
                 context.DrawLine(line, ToScreen(GridLines[i].From), ToScreen(GridLines[i].To));
+            // the row lines: 2 px and solid (a UX review, 2026-12-11: dashed 1 px rows were hard
+            // to follow across the board and to grab)
+            Pen rowLine = new(new SolidColorBrush(accent), 2);
+            for (int i = 0; GridRowLines != null && i < GridRowLines.Count; i++)
+                context.DrawLine(rowLine, ToScreen(GridRowLines[i].From), ToScreen(GridRowLines[i].To));
             Pen frame = new(new SolidColorBrush(accent), 1.5);
             // the column spacing on screen decides the text size: two digits and the tag's edges
             // fit in one column: 15, 13 or 11 (the UI guide's sizes, section 10); when the columns

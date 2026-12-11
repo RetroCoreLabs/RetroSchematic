@@ -62,7 +62,10 @@ namespace RetroSchematic.Desktop
         private string _photoChipPinsShown = "";
 
         // the photo check panel's width, kept while it is hidden
-        private GridLength _photoCheckWidth = new(560);
+        // a share of the room, not a fixed 560 px: at 1400 px wide the fixed panel left the photo
+        // about 215 px (a UX review of the test pictures, 2026-12-11); the photo gets 1 part, the
+        // panel 0.7, and the drag edge still moves it
+        private GridLength _photoCheckWidth = new(0.7, GridUnitType.Star);
 
         // a drag in edit mode: "move", "size", "turn" a box, or "corner" of the outline
         private string _dragMode = "";
@@ -346,6 +349,8 @@ namespace RetroSchematic.Desktop
             List<(GridPoint At, string Text)> labels = new();
             view.GridLines = lines;
             view.GridLabels = labels;
+            List<(GridPoint From, GridPoint To)> rowLineList = new();
+            view.GridRowLines = rowLineList;
             GridColumns? cols = _pcbTemplate?.ColumnsFor(n.Pcb?.Generation);
             if (corners == null || cols == null || _pcbTemplate == null)
                 return;
@@ -377,7 +382,7 @@ namespace RetroSchematic.Desktop
             }
             double[] rowLines = RowLines(rows);
             for (int r = 0; rows.Count > 0 && r < rowLines.Length; r++)
-                lines.Add((P(0, rowLines[r]), P(w, rowLines[r])));
+                rowLineList.Add((P(0, rowLines[r]), P(w, rowLines[r])));
         }
 
         private void OnToggleBoardGrid(object? sender, RoutedEventArgs e) => SetBoardGrid(TbBoardGrid.IsChecked == true);
