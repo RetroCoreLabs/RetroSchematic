@@ -188,7 +188,7 @@
           <Expander x:Name="ChipSection" Header="Chip info" IsExpanded="True" IsVisible="{Binding #ReviewChipHost.IsVisible}"
                 HorizontalAlignment="Stretch" VerticalAlignment="Stretch" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch">
           <Border x:Name="ReviewChipHost" IsVisible="False">
-            <Grid x:Name="ReviewChipBox" RowDefinitions="Auto,Auto,Auto,*">
+            <Grid x:Name="ReviewChipBox" RowDefinitions="Auto,Auto,Auto,Auto,*">
               <Grid.Styles>
                 <!-- one colour per pin group: the theme's see-through pin colours (Themes/DrawingColours.cs) -->
                 <Style Selector="DataGridCell.pin-in"><Setter Property="Background" Value="{DynamicResource AppColour.PinInputFill}"/></Style>
@@ -206,6 +206,14 @@
                         ToolTip.Tip="Shows the whole chip. In the picture the wheel zooms and dragging moves it"/>
                 <TextBlock Classes="section" Text="Chip info" VerticalAlignment="Center"/>
               </DockPanel>
+              <!-- the type network's guesses for a chip or gate box: the box cut from the page, then one card
+                   per guess with its ND 1976 symbol at the same height; a click or key 1-3 puts the type in the
+                   Type field. Here in the tall right column, not under the buttons, where they had no room
+                   (Ronny and a UX review, 2026-12-11) -->
+              <StackPanel x:Name="ReviewGuessRow" Grid.Row="2" IsVisible="False" Margin="0,4">
+                <TextBlock x:Name="ReviewGuessHead" FontSize="15" FontWeight="Bold" TextWrapping="Wrap" Text="Best matches: press 1-3 to use"/>
+                <StackPanel x:Name="ReviewGuessButtons" Spacing="4" Margin="0,4,0,0"/>
+              </StackPanel>
               <ScrollViewer x:Name="ReviewChipScroll" Grid.Row="1" MaxHeight="220">
                 <Grid x:Name="ReviewChip" ColumnDefinitions="Auto,*" Margin="0,0,14,0"/>
               </ScrollViewer>
@@ -213,7 +221,7 @@
                    drag the bar between them to share the room -->
               <!-- the whole component-side photo, zoomed in on the box's position code (PhotoCut) with that cell
                    marked: the wheel zooms, dragging moves, so the chips round it can be looked at too -->
-              <DockPanel x:Name="ReviewPhotoBox" Grid.Row="2" Margin="0,4" IsVisible="False">
+              <DockPanel x:Name="ReviewPhotoBox" Grid.Row="3" Margin="0,4" IsVisible="False">
                 <DockPanel DockPanel.Dock="Top">
                   <Button x:Name="ReviewPhotoAll" DockPanel.Dock="Right" Content="Whole board" Margin="4,0,0,0"
                           ToolTip.Tip="Shows the whole board photo; picking the next box zooms in on it again"/>
@@ -223,7 +231,7 @@
                 </DockPanel>
                 <c:ImageView x:Name="ReviewPhotoView" Height="320" Margin="0,2,0,0" ClipToBounds="True"/>
               </DockPanel>
-              <Grid x:Name="ReviewChipSplit" Grid.Row="3" RowDefinitions="4*,Auto,5*">
+              <Grid x:Name="ReviewChipSplit" Grid.Row="4" RowDefinitions="4*,Auto,5*">
               <!-- the shortlist as a grid over the pin grid, in the own window only (the panel has it as
                    buttons under the Text field); drag between them to share the height -->
               <Grid x:Name="ReviewPinRows" RowDefinitions="Auto,0,Auto,3*">
@@ -452,7 +460,7 @@
             <ToggleButton x:Name="TbEdgeFingers" Classes="icon-button view-switch" Content="Fingers" IsEnabled="False"
                           ToolTip.Tip="Edge fingers: label each gold finger of the backplane edge with its pin number and signal (the card's own name where it uses the pin, else the bus catalogue's). Hover for the details, click to pick and trace the signal. In edit mode drag a finger to move the whole row if it is off." ToolTip.ShowOnDisabled="True"/>
             <ToggleButton x:Name="TbBoardGrid" Classes="icon-button view-switch" Content="Grid" IsEnabled="False"
-                          ToolTip.Tip="Draw the board grid on the PCB photos: a line between every column and row, the column numbers above and below the board and the row letters left and right of it" ToolTip.ShowOnDisabled="True"/>
+                          ToolTip.Tip="Draw the board grid on the PCB photos: a line between every column and row, the column numbers above and below the board and the row letters left and right of it. In edit mode drag a row line into the gap between two chip rows to set the card's rows (A?, B? means not set yet)" ToolTip.ShowOnDisabled="True"/>
             <Border Classes="toolbar-divider"/>
             <ComboBox x:Name="ChipBox" Width="140" IsEnabled="False" SelectionChanged="OnChipPicked"
                       VerticalAlignment="Center" ToolTip.Tip="The chip type the Place chip tool puts down"/>
@@ -662,11 +670,6 @@
                     <TextBox x:Name="ReviewComment" AcceptsReturn="True" TextWrapping="Wrap" ToolTip.Tip="What is wrong"/>
                   </DockPanel>
                   <TextBlock x:Name="ReviewWarning" IsVisible="False" TextWrapping="Wrap" FontWeight="Bold" Foreground="{DynamicResource UiFaultTextBrush}"/>
-                  <!-- the type network's guesses for a chip or gate box, with the ND symbol of each; a click puts the type in the Type field -->
-                  <StackPanel x:Name="ReviewGuessRow" IsVisible="False">
-                    <TextBlock x:Name="ReviewGuessHead" FontWeight="Bold" TextWrapping="Wrap" Text="What the type network sees in the box. Click one to put it in the Type field:"/>
-                    <WrapPanel x:Name="ReviewGuessButtons"/>
-                  </StackPanel>
                   <!-- the shortlist: always in sight; a click puts the number in the Text field -->
                   <StackPanel x:Name="ReviewShortRow" IsVisible="False">
                     <TextBlock x:Name="ReviewShortHead" FontWeight="Bold" Text="Pins of this chip that no box has yet. Is it one of these?"/>

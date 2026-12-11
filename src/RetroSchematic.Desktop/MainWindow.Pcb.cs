@@ -364,18 +364,20 @@ namespace RetroSchematic.Desktop
                 labels.Add((P(x, -out1), t));
                 labels.Add((P(x, h + out1), t));
             }
-            List<GridRow>? rows = n.Pcb?.Rows;
-            for (int r = 0; rows != null && r < rows.Count; r++)
+            // the rows: the card's own, or starting lines marked "A?" until a person drags them
+            // into place (MainWindow.BoardRows.cs); a line at the top and bottom of the rows too,
+            // so each one can be dragged
+            List<GridRow> rows = GridRows;
+            string mark = RowsStored || _dragRows != null ? "" : "?";
+            for (int r = 0; r < rows.Count; r++)
             {
                 double mid = (rows[r].FromMm + rows[r].ToMm) / 2;
-                labels.Add((P(-out1, mid), rows[r].Name));
-                labels.Add((P(w + out1, mid), rows[r].Name));
-                if (r + 1 < rows.Count)
-                {
-                    double y = (rows[r].ToMm + rows[r + 1].FromMm) / 2;
-                    lines.Add((P(0, y), P(w, y)));
-                }
+                labels.Add((P(-out1, mid), rows[r].Name + mark));
+                labels.Add((P(w + out1, mid), rows[r].Name + mark));
             }
+            double[] rowLines = RowLines(rows);
+            for (int r = 0; rows.Count > 0 && r < rowLines.Length; r++)
+                lines.Add((P(0, rowLines[r]), P(w, rowLines[r])));
         }
 
         private void OnToggleBoardGrid(object? sender, RoutedEventArgs e) => SetBoardGrid(TbBoardGrid.IsChecked == true);
@@ -394,8 +396,8 @@ namespace RetroSchematic.Desktop
             BackView.ShowGrid = on;
             FrontView.InvalidateVisual();
             BackView.InvalidateVisual();
-            if (on && (_session?.Editor.Root.Pcb?.Rows == null || _session.Editor.Root.Pcb!.Rows!.Count == 0))
-                StatusText.Text = "Grid: the columns only; this sheet has no board rows yet (pcb.rows).";
+            if (on && !RowsStored)
+                StatusText.Text = "Grid: this card has no board rows yet. The lines marked A?, B? are only a start: in edit mode drag each row line into the gap between two chip rows; the first drag saves them.";
         }
 
         // builds the grid boxes again for both photos shown
@@ -1049,6 +1051,8 @@ namespace RetroSchematic.Desktop
                     }
                 }
             }
+            if (StartRowDrag(p, near))
+                return true;
             if (ShowEdgeFingers && _pcbTemplate.EdgeFingers != null && EdgeFingerMap.At(side == BoardSide.Component ? _frontFingers : _backFingers, p) != null)
             {
                 // a drag on a finger moves the whole row sideways (this sheet's correction)
@@ -1105,6 +1109,11 @@ namespace RetroSchematic.Desktop
                 _fingerShift = ToBoard(p).X - ToBoard(_dragFrom).X;
                 view.Fingers = EdgeFingerMap.Build(_pcbTemplate.EdgeFingers!, DraggedFingers(), _pcbTemplate.Size, BoardCorners(_dragSide)!, _dragSide, PinNames(_session!.Editor.Root), _fingerPins?.PinMap, ScaleOf(_dragSide));
                 view.InvalidateVisual();
+                return;
+            }
+            if (_dragMode == "row")
+            {
+                MoveRowDrag(p);
                 return;
             }
             if (_dragMode == "corner")
@@ -1169,6 +1178,11 @@ namespace RetroSchematic.Desktop
                 return;
             try
             {
+                if (mode == "row")
+                {
+                    EndRowDrag();
+                    return;
+                }
                 if (mode == "fingers")
                 {
                     FingerAdjust a = DraggedFingers();

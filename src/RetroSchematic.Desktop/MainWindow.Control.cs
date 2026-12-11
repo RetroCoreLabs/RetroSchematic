@@ -484,6 +484,17 @@ namespace RetroSchematic.Desktop
                 case Key.K:
                     ArmReviewAdd(ReviewBoxes.KindCode);
                     break;
+                // 1, 2, 3: take the type network's first, second or third guess
+                case Key.D1:
+                case Key.D2:
+                case Key.D3:
+                    {
+                        int g = e.Key - Key.D1;
+                        if (g >= TypeGuesses.Count)
+                            return;
+                        TakeType(TypeGuesses[g]);
+                    }
+                    break;
                 case Key.N:
                     if (PickNextUnchecked() == 0)
                         ReadStatus.Text = "Every box in the list is checked.";

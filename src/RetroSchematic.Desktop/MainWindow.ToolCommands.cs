@@ -116,6 +116,8 @@ namespace RetroSchematic.Desktop
             });
             AddValue("ui.block.port-edge", "Right-click on a port pin > Put port on an edge", "instance, port and edge (left, right, top or bottom), for example: U2 A left", handler: RunPortEdge);
             AddValue("ui.block.port-earlier", "Right-click on a port pin > Move port one place earlier", "instance and port, for example: U2 A", handler: v => RunPortAlong(v, -1));
+            // the board rows: what a drag on a row line of the photo grid does (MainWindow.BoardRows.cs)
+            AddValue("ui.board.row-line", "PCB front > Grid, edit mode: drag a row line (0 = top of the first row, then the line under each row) to a place in mm from the board's top edge; saves the card's rows", "line and mm, for example: 1 41.5", handler: RunRowLine);
             AddValue("ui.block.port-later", "Right-click on a port pin > Move port one place later", "instance and port, for example: U2 A", handler: v => RunPortAlong(v, 1));
         }
 
@@ -139,6 +141,27 @@ namespace RetroSchematic.Desktop
             if (side < 0)
                 return "The edge is left, right, top or bottom, not " + w[2] + ".";
             return PortChange(w[0], w[1], (block, port) => _session!.Editor.SetPortPosition(block, port, (PortSide)side, null));
+        }
+
+        private string? RunRowLine(string value)
+        {
+            string[] w = value.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+            if (w.Length != 2 || !int.TryParse(w[0], System.Globalization.NumberStyles.Integer, System.Globalization.CultureInfo.InvariantCulture, out int line)
+                || !double.TryParse(w[1], System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out double mm))
+                return "Give the line and the mm, for example: 1 41.5.";
+            if (_session == null || _session.Editor.ReadOnly)
+                return "Setting the board rows needs edit mode.";
+            if (_pcbTemplate == null)
+                return "This card has no board type, so it has no grid.";
+            try
+            {
+                SetRowLine(line, mm);
+            }
+            catch (SheetEditException ex)
+            {
+                return ex.Message;
+            }
+            return null;
         }
 
         private string? RunPortAlong(string value, int step)

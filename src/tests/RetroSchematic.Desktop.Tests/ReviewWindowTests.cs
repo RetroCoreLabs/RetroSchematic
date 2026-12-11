@@ -223,7 +223,16 @@ namespace RetroSchematic.Desktop.Tests
             w.PickReviewBox(gate);
             Assert.That(w.FindControl<StackPanel>("ReviewGuessRow")!.IsVisible, Is.True);
             Assert.That(w.TypeGuesses, Has.Count.EqualTo(3));
-            Assert.That(w.FindControl<WrapPanel>("ReviewGuessButtons")!.Children, Has.Count.EqualTo(3), "one button per guess");
+            // the box from the page first, then one card per guess (Ronny, 2026-12-11: the 48 px pictures could not be seen)
+            StackPanel cards = w.FindControl<StackPanel>("ReviewGuessButtons")!;
+            Assert.That(cards.Children, Has.Count.EqualTo(4), "the box picture and one card per guess");
+            Assert.That(cards.Children[0], Is.InstanceOf<StackPanel>(), "the box from the page");
+            Image boxPicture = (Image)((Border)((StackPanel)cards.Children[0]).Children[1]).Child!;
+            Assert.That(boxPicture.Height, Is.EqualTo(120));
+            BoardViewTests.Save(w, "type-guesses");
+            // key 2 takes the second guess
+            w.KeyPress(Key.D2, RawInputModifiers.None, PhysicalKey.Digit2, "2");
+            Assert.That(w.FindControl<TextBox>("ReviewType")!.Text, Is.EqualTo(w.TypeGuesses[1]));
             // the button's command, as a click or the MCP server runs it
             Assert.That(w.RunCommand("ui.review.take-type " + w.TypeGuesses[0]), Is.Null);
             Assert.That(w.FindControl<TextBox>("ReviewType")!.Text, Is.EqualTo(w.TypeGuesses[0]));
