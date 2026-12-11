@@ -2,8 +2,8 @@
   "format": "nd-netlist",
   "formatVersion": 1,
   "file": {
-    "revision": 6,
-    "modified": "2026-12-10T20:36:15Z"
+    "revision": 7,
+    "modified": "2026-12-11T01:42:29Z"
   },
   "sheet": {
     "id": "2A25",
@@ -133,6 +133,756 @@
         "file": "../../docs/sources/nord-10/NORD-10-drawings.pdf",
         "pdfPage": 32,
         "dpi": 300
+      }
+    }
+  ],
+  "photos": [
+    {
+      "file": "1025-time-counter-files/photos/322024-component-side-III.jpg",
+      "side": "component",
+      "version": "III",
+      "caption": "Component side, PCB version III",
+      "source": {
+        "kind": "catalogue",
+        "document": "ND PCB catalogue (pcb.json, scraped from norsk-data.com)",
+        "place": "http://norsk-data.com/hardware/nd-10/nd-322024.html",
+        "confidence": "read",
+        "quote": "picture nd-322024-1.jpg on the board's page"
+      },
+      "chips": [
+        {
+          "x": 109,
+          "y": 1561,
+          "width": 958,
+          "height": 966,
+          "code": "4?",
+          "state": "not-checked"
+        },
+        {
+          "x": 1068,
+          "y": 194,
+          "width": 135,
+          "height": 118,
+          "code": "8?",
+          "state": "not-checked"
+        },
+        {
+          "x": 1068,
+          "y": 453,
+          "width": 135,
+          "height": 428,
+          "code": "8?",
+          "state": "not-checked"
+        },
+        {
+          "x": 1589,
+          "y": 2012,
+          "width": 264,
+          "height": 312,
+          "code": "12?",
+          "state": "not-checked"
+        },
+        {
+          "x": 1589,
+          "y": 2325,
+          "width": 264,
+          "height": 115,
+          "code": "12?",
+          "state": "not-checked"
+        },
+        {
+          "x": 1883,
+          "y": 524,
+          "width": 211,
+          "height": 355,
+          "code": "14?",
+          "state": "not-checked"
+        },
+        {
+          "x": 1883,
+          "y": 1993,
+          "width": 211,
+          "height": 490,
+          "code": "14?",
+          "state": "not-checked"
+        },
+        {
+          "x": 2122,
+          "y": 524,
+          "width": 231,
+          "height": 358,
+          "code": "16?",
+          "state": "not-checked"
+        },
+        {
+          "x": 2122,
+          "y": 916,
+          "width": 231,
+          "height": 473,
+          "code": "16?",
+          "state": "not-checked"
+        },
+        {
+          "x": 2122,
+          "y": 1589,
+          "width": 231,
+          "height": 397,
+          "code": "16?",
+          "state": "not-checked"
+        },
+        {
+          "x": 2122,
+          "y": 2015,
+          "width": 231,
+          "height": 431,
+          "code": "16?",
+          "state": "not-checked"
+        },
+        {
+          "x": 2396,
+          "y": 535,
+          "width": 259,
+          "height": 276,
+          "code": "19?",
+          "state": "not-checked"
+        },
+        {
+          "x": 2396,
+          "y": 1088,
+          "width": 264,
+          "height": 270,
+          "code": "19?",
+          "state": "not-checked"
+        },
+        {
+          "x": 2396,
+          "y": 1589,
+          "width": 335,
+          "height": 938,
+          "code": "19?",
+          "state": "not-checked"
+        },
+        {
+          "x": 1355,
+          "y": 552,
+          "width": 101,
+          "height": 321,
+          "code": "10?",
+          "state": "not-checked"
+        },
+        {
+          "x": 1620,
+          "y": 552,
+          "width": 95,
+          "height": 194,
+          "code": "12?",
+          "state": "not-checked"
+        },
+        {
+          "x": 837,
+          "y": 1062,
+          "width": 98,
+          "height": 321,
+          "code": "6?",
+          "state": "not-checked"
+        },
+        {
+          "x": 1102,
+          "y": 1964,
+          "width": 101,
+          "height": 363,
+          "code": "8?",
+          "state": "not-checked"
+        },
+        {
+          "x": 132,
+          "y": 2221,
+          "width": 155,
+          "height": 264,
+          "code": "1?",
+          "state": "not-checked"
+        }
+      ]
+    },
+    {
+      "file": "1025-time-counter-files/photos/322024-solder-side-III.jpg",
+      "side": "solder",
+      "version": "III",
+      "caption": "Solder side, PCB version III",
+      "source": {
+        "kind": "catalogue",
+        "document": "ND PCB catalogue (pcb.json, scraped from norsk-data.com)",
+        "place": "http://norsk-data.com/hardware/nd-10/nd-322024.html",
+        "confidence": "read",
+        "quote": "picture nd-322024-2.jpg on the board's page"
+      }
+    },
+    {
+      "file": "1025-time-counter-files/photos/322024-component-side-IV.jpg",
+      "side": "component",
+      "version": "IV",
+      "caption": "Component side, PCB version IV",
+      "source": {
+        "kind": "catalogue",
+        "document": "ND PCB catalogue (pcb.json, scraped from norsk-data.com)",
+        "place": "http://norsk-data.com/hardware/nd-10/nd-322024.html",
+        "confidence": "read",
+        "quote": "picture nd-322024-3.jpg on the board's page"
+      },
+      "chips": [
+        {
+          "x": 2062,
+          "y": 1051,
+          "width": 123,
+          "height": 339,
+          "code": "16?",
+          "state": "not-checked"
+        },
+        {
+          "x": 2333,
+          "y": 575,
+          "width": 161,
+          "height": 323,
+          "code": "18?",
+          "state": "not-checked"
+        },
+        {
+          "x": 547,
+          "y": 544,
+          "width": 106,
+          "height": 298,
+          "code": "4?",
+          "state": "not-checked"
+        },
+        {
+          "x": 293,
+          "y": 544,
+          "width": 101,
+          "height": 358,
+          "code": "2?",
+          "state": "not-checked"
+        },
+        {
+          "x": 279,
+          "y": 903,
+          "width": 177,
+          "height": 481,
+          "code": "2?",
+          "state": "not-checked"
+        },
+        {
+          "x": 805,
+          "y": 550,
+          "width": 169,
+          "height": 336,
+          "code": "6?",
+          "state": "not-checked"
+        },
+        {
+          "x": 818,
+          "y": 887,
+          "width": 131,
+          "height": 120,
+          "code": "6?",
+          "state": "not-checked"
+        },
+        {
+          "x": 1065,
+          "y": 550,
+          "width": 101,
+          "height": 331,
+          "code": "8?",
+          "state": "not-checked"
+        },
+        {
+          "x": 1314,
+          "y": 553,
+          "width": 147,
+          "height": 331,
+          "code": "10?",
+          "state": "not-checked"
+        },
+        {
+          "x": 1574,
+          "y": 555,
+          "width": 106,
+          "height": 328,
+          "code": "12?",
+          "state": "not-checked"
+        },
+        {
+          "x": 1782,
+          "y": 555,
+          "width": 191,
+          "height": 331,
+          "code": "14?",
+          "state": "not-checked"
+        },
+        {
+          "x": 780,
+          "y": 1054,
+          "width": 183,
+          "height": 342,
+          "code": "6?",
+          "state": "not-checked"
+        },
+        {
+          "x": 525,
+          "y": 1062,
+          "width": 191,
+          "height": 336,
+          "code": "4?",
+          "state": "not-checked"
+        },
+        {
+          "x": 1319,
+          "y": 1067,
+          "width": 101,
+          "height": 323,
+          "code": "10?",
+          "state": "not-checked"
+        },
+        {
+          "x": 1577,
+          "y": 1067,
+          "width": 98,
+          "height": 323,
+          "code": "12?",
+          "state": "not-checked"
+        },
+        {
+          "x": 1826,
+          "y": 1070,
+          "width": 139,
+          "height": 323,
+          "code": "14?",
+          "state": "not-checked"
+        },
+        {
+          "x": 2070,
+          "y": 1497,
+          "width": 462,
+          "height": 416,
+          "code": "17?",
+          "state": "not-checked"
+        },
+        {
+          "x": 2062,
+          "y": 1993,
+          "width": 553,
+          "height": 355,
+          "code": "18?",
+          "state": "not-checked"
+        },
+        {
+          "x": 558,
+          "y": 1582,
+          "width": 98,
+          "height": 334,
+          "code": "4?",
+          "state": "not-checked"
+        },
+        {
+          "x": 520,
+          "y": 1985,
+          "width": 139,
+          "height": 353,
+          "code": "4?",
+          "state": "not-checked"
+        },
+        {
+          "x": 783,
+          "y": 1585,
+          "width": 183,
+          "height": 323,
+          "code": "6?",
+          "state": "not-checked"
+        },
+        {
+          "x": 1062,
+          "y": 1585,
+          "width": 109,
+          "height": 323,
+          "code": "8?",
+          "state": "not-checked"
+        },
+        {
+          "x": 805,
+          "y": 2018,
+          "width": 243,
+          "height": 334,
+          "code": "7?",
+          "state": "not-checked"
+        },
+        {
+          "x": 1048,
+          "y": 2018,
+          "width": 125,
+          "height": 334,
+          "code": "8?",
+          "state": "not-checked"
+        },
+        {
+          "x": 1322,
+          "y": 1585,
+          "width": 139,
+          "height": 317,
+          "code": "10?",
+          "state": "not-checked"
+        },
+        {
+          "x": 1328,
+          "y": 2023,
+          "width": 120,
+          "height": 323,
+          "code": "10?",
+          "state": "not-checked"
+        },
+        {
+          "x": 1779,
+          "y": 2020,
+          "width": 186,
+          "height": 328,
+          "code": "14?",
+          "state": "not-checked"
+        },
+        {
+          "x": 1522,
+          "y": 2023,
+          "width": 205,
+          "height": 323,
+          "code": "12?",
+          "state": "not-checked"
+        }
+      ]
+    },
+    {
+      "file": "1025-time-counter-files/photos/322024-solder-side-IV.jpg",
+      "side": "solder",
+      "version": "IV",
+      "caption": "Solder side, PCB version IV",
+      "source": {
+        "kind": "catalogue",
+        "document": "ND PCB catalogue (pcb.json, scraped from norsk-data.com)",
+        "place": "http://norsk-data.com/hardware/nd-10/nd-322024.html",
+        "confidence": "read",
+        "quote": "picture nd-322024-4.jpg on the board's page"
+      }
+    },
+    {
+      "file": "1025-time-counter-files/photos/322024-component-side-V.jpg",
+      "side": "component",
+      "version": "V",
+      "caption": "Component side, PCB version V",
+      "source": {
+        "kind": "catalogue",
+        "document": "ND PCB catalogue (pcb.json, scraped from norsk-data.com)",
+        "place": "http://norsk-data.com/hardware/nd-10/nd-322024.html",
+        "confidence": "read",
+        "quote": "picture nd-322024-5.jpg on the board's page"
+      },
+      "chips": [
+        {
+          "x": 552,
+          "y": 209,
+          "width": 521,
+          "height": 103,
+          "code": "5?",
+          "state": "not-checked"
+        },
+        {
+          "x": 1073,
+          "y": 209,
+          "width": 256,
+          "height": 103,
+          "code": "8?",
+          "state": "not-checked"
+        },
+        {
+          "x": 1717,
+          "y": 198,
+          "width": 145,
+          "height": 136,
+          "code": "13?",
+          "state": "not-checked"
+        },
+        {
+          "x": 1862,
+          "y": 198,
+          "width": 172,
+          "height": 136,
+          "code": "14?",
+          "state": "not-checked"
+        },
+        {
+          "x": 2125,
+          "y": 435,
+          "width": 108,
+          "height": 454,
+          "code": "16?",
+          "state": "not-checked"
+        },
+        {
+          "x": 2125,
+          "y": 1045,
+          "width": 108,
+          "height": 354,
+          "code": "16?",
+          "state": "not-checked"
+        },
+        {
+          "x": 2353,
+          "y": 552,
+          "width": 139,
+          "height": 343,
+          "code": "18?",
+          "state": "not-checked"
+        },
+        {
+          "x": 2353,
+          "y": 1065,
+          "width": 139,
+          "height": 334,
+          "code": "18?",
+          "state": "not-checked"
+        },
+        {
+          "x": 303,
+          "y": 543,
+          "width": 387,
+          "height": 340,
+          "code": "3?",
+          "state": "not-checked"
+        },
+        {
+          "x": 315,
+          "y": 884,
+          "width": 161,
+          "height": 412,
+          "code": "2?",
+          "state": "not-checked"
+        },
+        {
+          "x": 574,
+          "y": 1062,
+          "width": 145,
+          "height": 337,
+          "code": "4?",
+          "state": "not-checked"
+        },
+        {
+          "x": 833,
+          "y": 1068,
+          "width": 108,
+          "height": 331,
+          "code": "6?",
+          "state": "not-checked"
+        },
+        {
+          "x": 262,
+          "y": 1932,
+          "width": 164,
+          "height": 158,
+          "code": "2?",
+          "state": "not-checked"
+        },
+        {
+          "x": 426,
+          "y": 2242,
+          "width": 147,
+          "height": 231,
+          "code": "3?",
+          "state": "not-checked"
+        },
+        {
+          "x": 574,
+          "y": 1717,
+          "width": 153,
+          "height": 181,
+          "code": "4?",
+          "state": "not-checked"
+        },
+        {
+          "x": 574,
+          "y": 1899,
+          "width": 153,
+          "height": 446,
+          "code": "4?",
+          "state": "not-checked"
+        },
+        {
+          "x": 574,
+          "y": 2345,
+          "width": 153,
+          "height": 94,
+          "code": "4?",
+          "state": "not-checked"
+        },
+        {
+          "x": 1040,
+          "y": 546,
+          "width": 167,
+          "height": 298,
+          "code": "8?",
+          "state": "not-checked"
+        },
+        {
+          "x": 1355,
+          "y": 552,
+          "width": 131,
+          "height": 331,
+          "code": "10?",
+          "state": "not-checked"
+        },
+        {
+          "x": 1611,
+          "y": 552,
+          "width": 108,
+          "height": 334,
+          "code": "12?",
+          "state": "not-checked"
+        },
+        {
+          "x": 1862,
+          "y": 554,
+          "width": 142,
+          "height": 334,
+          "code": "14?",
+          "state": "not-checked"
+        },
+        {
+          "x": 1868,
+          "y": 1068,
+          "width": 156,
+          "height": 326,
+          "code": "14?",
+          "state": "not-checked"
+        },
+        {
+          "x": 1358,
+          "y": 1068,
+          "width": 111,
+          "height": 329,
+          "code": "10?",
+          "state": "not-checked"
+        },
+        {
+          "x": 1617,
+          "y": 1068,
+          "width": 103,
+          "height": 323,
+          "code": "12?",
+          "state": "not-checked"
+        },
+        {
+          "x": 1098,
+          "y": 1070,
+          "width": 105,
+          "height": 329,
+          "code": "8?",
+          "state": "not-checked"
+        },
+        {
+          "x": 153,
+          "y": 1611,
+          "width": 262,
+          "height": 119,
+          "code": "1?",
+          "state": "not-checked"
+        },
+        {
+          "x": 1854,
+          "y": 2008,
+          "width": 273,
+          "height": 393,
+          "code": "15?",
+          "state": "not-checked"
+        },
+        {
+          "x": 2127,
+          "y": 1584,
+          "width": 373,
+          "height": 331,
+          "code": "17?",
+          "state": "not-checked"
+        },
+        {
+          "x": 2127,
+          "y": 1915,
+          "width": 373,
+          "height": 432,
+          "code": "17?",
+          "state": "not-checked"
+        },
+        {
+          "x": 2378,
+          "y": 2348,
+          "width": 122,
+          "height": 164,
+          "code": "18?",
+          "state": "not-checked"
+        },
+        {
+          "x": 842,
+          "y": 1556,
+          "width": 142,
+          "height": 359,
+          "code": "6?",
+          "state": "not-checked"
+        },
+        {
+          "x": 1104,
+          "y": 1581,
+          "width": 105,
+          "height": 334,
+          "code": "8?",
+          "state": "not-checked"
+        },
+        {
+          "x": 828,
+          "y": 2021,
+          "width": 379,
+          "height": 334,
+          "code": "7?",
+          "state": "not-checked"
+        },
+        {
+          "x": 1352,
+          "y": 1581,
+          "width": 114,
+          "height": 329,
+          "code": "10?",
+          "state": "not-checked"
+        },
+        {
+          "x": 1360,
+          "y": 2024,
+          "width": 231,
+          "height": 320,
+          "code": "11?",
+          "state": "not-checked"
+        },
+        {
+          "x": 145,
+          "y": 2270,
+          "width": 153,
+          "height": 175,
+          "code": "1?",
+          "state": "not-checked"
+        }
+      ]
+    },
+    {
+      "file": "1025-time-counter-files/photos/322024-solder-side-V.jpg",
+      "side": "solder",
+      "version": "V",
+      "caption": "Solder side, PCB version V",
+      "source": {
+        "kind": "catalogue",
+        "document": "ND PCB catalogue (pcb.json, scraped from norsk-data.com)",
+        "place": "http://norsk-data.com/hardware/nd-10/nd-322024.html",
+        "confidence": "read",
+        "quote": "picture nd-322024-6.jpg on the board's page"
       }
     }
   ],

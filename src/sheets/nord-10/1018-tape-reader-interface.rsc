@@ -2,8 +2,8 @@
   "format": "nd-netlist",
   "formatVersion": 1,
   "file": {
-    "revision": 6,
-    "modified": "2026-12-10T20:35:51Z"
+    "revision": 7,
+    "modified": "2026-12-11T01:42:18Z"
   },
   "sheet": {
     "id": "2A18",
@@ -151,6 +151,1244 @@
         "file": "../../docs/sources/nord-10/NORD-10-drawings.pdf",
         "pdfPage": 22,
         "dpi": 300
+      }
+    }
+  ],
+  "photos": [
+    {
+      "file": "1018-tape-reader-interface-files/photos/322017-component-side-V-old.jpg",
+      "side": "component",
+      "version": "V",
+      "variant": "old",
+      "caption": "Component side, PCB version V, old",
+      "source": {
+        "kind": "catalogue",
+        "document": "ND PCB catalogue (pcb.json, scraped from norsk-data.com)",
+        "place": "http://norsk-data.com/hardware/nd-10/nd-322017.html",
+        "confidence": "read",
+        "quote": "picture nd-322017-5.jpg on the board's page"
+      },
+      "chips": [
+        {
+          "x": 364,
+          "y": 212,
+          "width": 139,
+          "height": 125,
+          "code": "2?",
+          "state": "not-checked"
+        },
+        {
+          "x": 1900,
+          "y": 405,
+          "width": 131,
+          "height": 472,
+          "code": "14?",
+          "state": "not-checked"
+        },
+        {
+          "x": 2145,
+          "y": 212,
+          "width": 341,
+          "height": 192,
+          "code": "16?",
+          "state": "not-checked"
+        },
+        {
+          "x": 2197,
+          "y": 405,
+          "width": 373,
+          "height": 466,
+          "code": "17?",
+          "state": "not-checked"
+        },
+        {
+          "x": 2290,
+          "y": 871,
+          "width": 136,
+          "height": 186,
+          "code": "17?",
+          "state": "not-checked"
+        },
+        {
+          "x": 2311,
+          "y": 1058,
+          "width": 259,
+          "height": 428,
+          "code": "17?",
+          "state": "not-checked"
+        },
+        {
+          "x": 2185,
+          "y": 1568,
+          "width": 273,
+          "height": 343,
+          "code": "16?",
+          "state": "not-checked"
+        },
+        {
+          "x": 2459,
+          "y": 1568,
+          "width": 110,
+          "height": 343,
+          "code": "18?",
+          "state": "not-checked"
+        },
+        {
+          "x": 2462,
+          "y": 2086,
+          "width": 107,
+          "height": 303,
+          "code": "18?",
+          "state": "not-checked"
+        },
+        {
+          "x": 2570,
+          "y": 539,
+          "width": 160,
+          "height": 273,
+          "code": "19?",
+          "state": "not-checked"
+        },
+        {
+          "x": 2570,
+          "y": 1107,
+          "width": 160,
+          "height": 303,
+          "code": "19?",
+          "state": "not-checked"
+        },
+        {
+          "x": 2570,
+          "y": 1594,
+          "width": 160,
+          "height": 134,
+          "code": "19?",
+          "state": "not-checked"
+        },
+        {
+          "x": 291,
+          "y": 501,
+          "width": 119,
+          "height": 349,
+          "code": "2?",
+          "state": "not-checked"
+        },
+        {
+          "x": 410,
+          "y": 501,
+          "width": 265,
+          "height": 349,
+          "code": "3?",
+          "state": "not-checked"
+        },
+        {
+          "x": 291,
+          "y": 947,
+          "width": 160,
+          "height": 110,
+          "code": "2?",
+          "state": "not-checked"
+        },
+        {
+          "x": 737,
+          "y": 1151,
+          "width": 107,
+          "height": 157,
+          "code": "5?",
+          "state": "not-checked"
+        },
+        {
+          "x": 845,
+          "y": 1081,
+          "width": 104,
+          "height": 227,
+          "code": "6?",
+          "state": "not-checked"
+        },
+        {
+          "x": 824,
+          "y": 1308,
+          "width": 125,
+          "height": 206,
+          "code": "6?",
+          "state": "not-checked"
+        },
+        {
+          "x": 445,
+          "y": 1060,
+          "width": 247,
+          "height": 256,
+          "code": "3?",
+          "state": "not-checked"
+        },
+        {
+          "x": 1390,
+          "y": 1063,
+          "width": 99,
+          "height": 396,
+          "code": "10?",
+          "state": "not-checked"
+        },
+        {
+          "x": 1655,
+          "y": 1081,
+          "width": 104,
+          "height": 378,
+          "code": "12?",
+          "state": "not-checked"
+        },
+        {
+          "x": 1760,
+          "y": 1081,
+          "width": 142,
+          "height": 378,
+          "code": "13?",
+          "state": "not-checked"
+        },
+        {
+          "x": 1903,
+          "y": 1081,
+          "width": 122,
+          "height": 378,
+          "code": "14?",
+          "state": "not-checked"
+        },
+        {
+          "x": 1655,
+          "y": 1681,
+          "width": 116,
+          "height": 157,
+          "code": "12?",
+          "state": "not-checked"
+        },
+        {
+          "x": 1655,
+          "y": 1839,
+          "width": 102,
+          "height": 209,
+          "code": "12?",
+          "state": "not-checked"
+        },
+        {
+          "x": 1364,
+          "y": 1705,
+          "width": 128,
+          "height": 364,
+          "code": "10?",
+          "state": "not-checked"
+        },
+        {
+          "x": 813,
+          "y": 1710,
+          "width": 154,
+          "height": 99,
+          "code": "6?",
+          "state": "not-checked"
+        },
+        {
+          "x": 784,
+          "y": 1809,
+          "width": 183,
+          "height": 308,
+          "code": "6?",
+          "state": "not-checked"
+        },
+        {
+          "x": 1923,
+          "y": 1702,
+          "width": 102,
+          "height": 201,
+          "code": "14?",
+          "state": "not-checked"
+        },
+        {
+          "x": 1850,
+          "y": 1903,
+          "width": 192,
+          "height": 192,
+          "code": "14?",
+          "state": "not-checked"
+        },
+        {
+          "x": 518,
+          "y": 1702,
+          "width": 169,
+          "height": 236,
+          "code": "4?",
+          "state": "not-checked"
+        },
+        {
+          "x": 291,
+          "y": 1710,
+          "width": 128,
+          "height": 303,
+          "code": "2?",
+          "state": "not-checked"
+        },
+        {
+          "x": 1101,
+          "y": 1713,
+          "width": 125,
+          "height": 399,
+          "code": "8?",
+          "state": "not-checked"
+        }
+      ]
+    },
+    {
+      "file": "1018-tape-reader-interface-files/photos/322017-solder-side-V-old.jpg",
+      "side": "solder",
+      "version": "V",
+      "variant": "old",
+      "caption": "Solder side, PCB version V, old",
+      "source": {
+        "kind": "catalogue",
+        "document": "ND PCB catalogue (pcb.json, scraped from norsk-data.com)",
+        "place": "http://norsk-data.com/hardware/nd-10/nd-322017.html",
+        "confidence": "read",
+        "quote": "picture nd-322017-6.jpg on the board's page"
+      }
+    },
+    {
+      "file": "1018-tape-reader-interface-files/photos/322017-component-side-VI-old.jpg",
+      "side": "component",
+      "version": "VI",
+      "variant": "old",
+      "caption": "Component side, PCB version VI, old",
+      "source": {
+        "kind": "catalogue",
+        "document": "ND PCB catalogue (pcb.json, scraped from norsk-data.com)",
+        "place": "http://norsk-data.com/hardware/nd-10/nd-322017.html",
+        "confidence": "read",
+        "quote": "picture nd-322017-7.jpg on the board's page"
+      },
+      "chips": [
+        {
+          "x": 2811,
+          "y": 1127,
+          "width": 120,
+          "height": 532,
+          "code": "19?",
+          "state": "not-checked"
+        },
+        {
+          "x": 2276,
+          "y": 1708,
+          "width": 217,
+          "height": 232,
+          "code": "16?",
+          "state": "not-checked"
+        },
+        {
+          "x": 2545,
+          "y": 1708,
+          "width": 160,
+          "height": 232,
+          "code": "18?",
+          "state": "not-checked"
+        },
+        {
+          "x": 2276,
+          "y": 2004,
+          "width": 154,
+          "height": 145,
+          "code": "16?",
+          "state": "not-checked"
+        },
+        {
+          "x": 2554,
+          "y": 2004,
+          "width": 172,
+          "height": 389,
+          "code": "18?",
+          "state": "not-checked"
+        },
+        {
+          "x": 2536,
+          "y": 492,
+          "width": 169,
+          "height": 347,
+          "code": "18?",
+          "state": "not-checked"
+        },
+        {
+          "x": 2261,
+          "y": 468,
+          "width": 169,
+          "height": 405,
+          "code": "16?",
+          "state": "not-checked"
+        },
+        {
+          "x": 631,
+          "y": 468,
+          "width": 129,
+          "height": 362,
+          "code": "4?",
+          "state": "not-checked"
+        },
+        {
+          "x": 1429,
+          "y": 477,
+          "width": 187,
+          "height": 353,
+          "code": "10?",
+          "state": "not-checked"
+        },
+        {
+          "x": 1188,
+          "y": 474,
+          "width": 114,
+          "height": 359,
+          "code": "8?",
+          "state": "not-checked"
+        },
+        {
+          "x": 350,
+          "y": 486,
+          "width": 172,
+          "height": 341,
+          "code": "2?",
+          "state": "not-checked"
+        },
+        {
+          "x": 1735,
+          "y": 498,
+          "width": 148,
+          "height": 359,
+          "code": "12?",
+          "state": "not-checked"
+        },
+        {
+          "x": 2013,
+          "y": 501,
+          "width": 123,
+          "height": 374,
+          "code": "14?",
+          "state": "not-checked"
+        },
+        {
+          "x": 913,
+          "y": 1082,
+          "width": 139,
+          "height": 414,
+          "code": "6?",
+          "state": "not-checked"
+        },
+        {
+          "x": 1157,
+          "y": 1073,
+          "width": 148,
+          "height": 365,
+          "code": "8?",
+          "state": "not-checked"
+        },
+        {
+          "x": 335,
+          "y": 1052,
+          "width": 187,
+          "height": 374,
+          "code": "2?",
+          "state": "not-checked"
+        },
+        {
+          "x": 2563,
+          "y": 1076,
+          "width": 145,
+          "height": 356,
+          "code": "18?",
+          "state": "not-checked"
+        },
+        {
+          "x": 625,
+          "y": 1076,
+          "width": 139,
+          "height": 399,
+          "code": "4?",
+          "state": "not-checked"
+        },
+        {
+          "x": 1472,
+          "y": 1076,
+          "width": 111,
+          "height": 396,
+          "code": "10?",
+          "state": "not-checked"
+        },
+        {
+          "x": 1741,
+          "y": 1079,
+          "width": 120,
+          "height": 393,
+          "code": "12?",
+          "state": "not-checked"
+        },
+        {
+          "x": 2001,
+          "y": 1082,
+          "width": 136,
+          "height": 393,
+          "code": "14?",
+          "state": "not-checked"
+        },
+        {
+          "x": 1436,
+          "y": 1714,
+          "width": 148,
+          "height": 365,
+          "code": "10?",
+          "state": "not-checked"
+        },
+        {
+          "x": 1998,
+          "y": 1720,
+          "width": 139,
+          "height": 377,
+          "code": "14?",
+          "state": "not-checked"
+        },
+        {
+          "x": 903,
+          "y": 1723,
+          "width": 129,
+          "height": 405,
+          "code": "6?",
+          "state": "not-checked"
+        },
+        {
+          "x": 622,
+          "y": 1723,
+          "width": 136,
+          "height": 359,
+          "code": "4?",
+          "state": "not-checked"
+        },
+        {
+          "x": 341,
+          "y": 1729,
+          "width": 145,
+          "height": 359,
+          "code": "2?",
+          "state": "not-checked"
+        },
+        {
+          "x": 1185,
+          "y": 1741,
+          "width": 120,
+          "height": 362,
+          "code": "8?",
+          "state": "not-checked"
+        },
+        {
+          "x": 1747,
+          "y": 1798,
+          "width": 108,
+          "height": 266,
+          "code": "12?",
+          "state": "not-checked"
+        }
+      ]
+    },
+    {
+      "file": "1018-tape-reader-interface-files/photos/322017-solder-side-VI-old.jpg",
+      "side": "solder",
+      "version": "VI",
+      "variant": "old",
+      "caption": "Solder side, PCB version VI, old",
+      "source": {
+        "kind": "catalogue",
+        "document": "ND PCB catalogue (pcb.json, scraped from norsk-data.com)",
+        "place": "http://norsk-data.com/hardware/nd-10/nd-322017.html",
+        "confidence": "read",
+        "quote": "picture nd-322017-8.jpg on the board's page"
+      }
+    },
+    {
+      "file": "1018-tape-reader-interface-files/photos/322017-component-side-VII-old.jpg",
+      "side": "component",
+      "version": "VII",
+      "variant": "old",
+      "caption": "Component side, PCB version VII, old",
+      "source": {
+        "kind": "catalogue",
+        "document": "ND PCB catalogue (pcb.json, scraped from norsk-data.com)",
+        "place": "http://norsk-data.com/hardware/nd-10/nd-322017.html",
+        "confidence": "read",
+        "quote": "picture nd-322017-1.jpg on the board's page"
+      },
+      "chips": [
+        {
+          "x": 1262,
+          "y": 994,
+          "width": 86,
+          "height": 157,
+          "code": "12?",
+          "state": "not-checked"
+        },
+        {
+          "x": 1471,
+          "y": 1040,
+          "width": 82,
+          "height": 106,
+          "code": "14?",
+          "state": "not-checked"
+        },
+        {
+          "x": 852,
+          "y": 1009,
+          "width": 82,
+          "height": 104,
+          "code": "8?",
+          "state": "not-checked"
+        },
+        {
+          "x": 1056,
+          "y": 1040,
+          "width": 86,
+          "height": 106,
+          "code": "10?",
+          "state": "not-checked"
+        },
+        {
+          "x": 1874,
+          "y": 1233,
+          "width": 95,
+          "height": 259,
+          "code": "18?",
+          "state": "not-checked"
+        },
+        {
+          "x": 1260,
+          "y": 1335,
+          "width": 88,
+          "height": 264,
+          "code": "12?",
+          "state": "not-checked"
+        },
+        {
+          "x": 1053,
+          "y": 1337,
+          "width": 88,
+          "height": 259,
+          "code": "10?",
+          "state": "not-checked"
+        },
+        {
+          "x": 1675,
+          "y": 1337,
+          "width": 88,
+          "height": 257,
+          "code": "16?",
+          "state": "not-checked"
+        },
+        {
+          "x": 641,
+          "y": 1340,
+          "width": 86,
+          "height": 292,
+          "code": "6?",
+          "state": "not-checked"
+        },
+        {
+          "x": 854,
+          "y": 1340,
+          "width": 82,
+          "height": 292,
+          "code": "8?",
+          "state": "not-checked"
+        },
+        {
+          "x": 1466,
+          "y": 1340,
+          "width": 88,
+          "height": 255,
+          "code": "14?",
+          "state": "not-checked"
+        },
+        {
+          "x": 1877,
+          "y": 1544,
+          "width": 95,
+          "height": 297,
+          "code": "18?",
+          "state": "not-checked"
+        }
+      ]
+    },
+    {
+      "file": "1018-tape-reader-interface-files/photos/322017-solder-side-VII-old.jpg",
+      "side": "solder",
+      "version": "VII",
+      "variant": "old",
+      "caption": "Solder side, PCB version VII, old",
+      "source": {
+        "kind": "catalogue",
+        "document": "ND PCB catalogue (pcb.json, scraped from norsk-data.com)",
+        "place": "http://norsk-data.com/hardware/nd-10/nd-322017.html",
+        "confidence": "read",
+        "quote": "picture nd-322017-2.jpg on the board's page"
+      }
+    },
+    {
+      "file": "1018-tape-reader-interface-files/photos/322017-component-side-VII-old-without-IDENT-switch.jpg",
+      "side": "component",
+      "version": "VII",
+      "variant": "old, without IDENT switch",
+      "caption": "Component side, PCB version VII, old, without IDENT switch",
+      "source": {
+        "kind": "catalogue",
+        "document": "ND PCB catalogue (pcb.json, scraped from norsk-data.com)",
+        "place": "http://norsk-data.com/hardware/nd-10/nd-322017.html",
+        "confidence": "read",
+        "quote": "picture nd-322017-9.jpg on the board's page"
+      },
+      "chips": [
+        {
+          "x": 2230,
+          "y": 499,
+          "width": 151,
+          "height": 371,
+          "code": "16?",
+          "state": "not-checked"
+        },
+        {
+          "x": 2501,
+          "y": 481,
+          "width": 163,
+          "height": 365,
+          "code": "18?",
+          "state": "not-checked"
+        },
+        {
+          "x": 347,
+          "y": 546,
+          "width": 136,
+          "height": 338,
+          "code": "2?",
+          "state": "not-checked"
+        },
+        {
+          "x": 1155,
+          "y": 1093,
+          "width": 133,
+          "height": 258,
+          "code": "8?",
+          "state": "not-checked"
+        },
+        {
+          "x": 353,
+          "y": 1093,
+          "width": 118,
+          "height": 258,
+          "code": "2?",
+          "state": "not-checked"
+        },
+        {
+          "x": 2542,
+          "y": 1093,
+          "width": 115,
+          "height": 347,
+          "code": "18?",
+          "state": "not-checked"
+        },
+        {
+          "x": 906,
+          "y": 1099,
+          "width": 109,
+          "height": 297,
+          "code": "6?",
+          "state": "not-checked"
+        },
+        {
+          "x": 1996,
+          "y": 1099,
+          "width": 112,
+          "height": 317,
+          "code": "14?",
+          "state": "not-checked"
+        },
+        {
+          "x": 1728,
+          "y": 1116,
+          "width": 101,
+          "height": 288,
+          "code": "12?",
+          "state": "not-checked"
+        },
+        {
+          "x": 1455,
+          "y": 1119,
+          "width": 103,
+          "height": 216,
+          "code": "10?",
+          "state": "not-checked"
+        },
+        {
+          "x": 2536,
+          "y": 1598,
+          "width": 121,
+          "height": 344,
+          "code": "18?",
+          "state": "not-checked"
+        },
+        {
+          "x": 1957,
+          "y": 1737,
+          "width": 151,
+          "height": 359,
+          "code": "14?",
+          "state": "not-checked"
+        },
+        {
+          "x": 1458,
+          "y": 1815,
+          "width": 101,
+          "height": 261,
+          "code": "10?",
+          "state": "not-checked"
+        },
+        {
+          "x": 1725,
+          "y": 1728,
+          "width": 112,
+          "height": 347,
+          "code": "12?",
+          "state": "not-checked"
+        },
+        {
+          "x": 632,
+          "y": 1731,
+          "width": 112,
+          "height": 341,
+          "code": "4?",
+          "state": "not-checked"
+        },
+        {
+          "x": 2260,
+          "y": 1731,
+          "width": 124,
+          "height": 356,
+          "code": "16?",
+          "state": "not-checked"
+        },
+        {
+          "x": 903,
+          "y": 1734,
+          "width": 112,
+          "height": 386,
+          "code": "6?",
+          "state": "not-checked"
+        },
+        {
+          "x": 1173,
+          "y": 1737,
+          "width": 115,
+          "height": 386,
+          "code": "8?",
+          "state": "not-checked"
+        },
+        {
+          "x": 2539,
+          "y": 2026,
+          "width": 124,
+          "height": 356,
+          "code": "18?",
+          "state": "not-checked"
+        }
+      ]
+    },
+    {
+      "file": "1018-tape-reader-interface-files/photos/322017-solder-side-VII-old-without-IDENT-switch.jpg",
+      "side": "solder",
+      "version": "VII",
+      "variant": "old, without IDENT switch",
+      "caption": "Solder side, PCB version VII, old, without IDENT switch",
+      "source": {
+        "kind": "catalogue",
+        "document": "ND PCB catalogue (pcb.json, scraped from norsk-data.com)",
+        "place": "http://norsk-data.com/hardware/nd-10/nd-322017.html",
+        "confidence": "read",
+        "quote": "picture nd-322017-10.jpg on the board's page"
+      }
+    },
+    {
+      "file": "1018-tape-reader-interface-files/photos/322017-component-side-VII-new.jpg",
+      "side": "component",
+      "version": "VII",
+      "variant": "new",
+      "caption": "Component side, PCB version VII, new",
+      "source": {
+        "kind": "catalogue",
+        "document": "ND PCB catalogue (pcb.json, scraped from norsk-data.com)",
+        "place": "http://norsk-data.com/hardware/nd-10/nd-322017.html",
+        "confidence": "read",
+        "quote": "picture nd-322017-3.jpg on the board's page"
+      },
+      "chips": [
+        {
+          "x": 2393,
+          "y": 464,
+          "width": 107,
+          "height": 388,
+          "code": "18?",
+          "state": "not-checked"
+        },
+        {
+          "x": 549,
+          "y": 509,
+          "width": 104,
+          "height": 337,
+          "code": "4?",
+          "state": "not-checked"
+        },
+        {
+          "x": 2396,
+          "y": 915,
+          "width": 99,
+          "height": 164,
+          "code": "18?",
+          "state": "not-checked"
+        },
+        {
+          "x": 2396,
+          "y": 1079,
+          "width": 99,
+          "height": 359,
+          "code": "18?",
+          "state": "not-checked"
+        },
+        {
+          "x": 2495,
+          "y": 1161,
+          "width": 152,
+          "height": 271,
+          "code": "19?",
+          "state": "not-checked"
+        },
+        {
+          "x": 796,
+          "y": 1085,
+          "width": 110,
+          "height": 130,
+          "code": "6?",
+          "state": "not-checked"
+        },
+        {
+          "x": 2501,
+          "y": 2379,
+          "width": 175,
+          "height": 130,
+          "code": "19?",
+          "state": "not-checked"
+        },
+        {
+          "x": 2461,
+          "y": 2510,
+          "width": 215,
+          "height": 144,
+          "code": "19?",
+          "state": "not-checked"
+        },
+        {
+          "x": 504,
+          "y": 2461,
+          "width": 277,
+          "height": 133,
+          "code": "4?",
+          "state": "not-checked"
+        },
+        {
+          "x": 1022,
+          "y": 2334,
+          "width": 541,
+          "height": 186,
+          "code": "9?",
+          "state": "not-checked"
+        },
+        {
+          "x": 1685,
+          "y": 2459,
+          "width": 269,
+          "height": 107,
+          "code": "13?",
+          "state": "not-checked"
+        },
+        {
+          "x": 286,
+          "y": 2467,
+          "width": 161,
+          "height": 104,
+          "code": "2?",
+          "state": "not-checked"
+        },
+        {
+          "x": 2116,
+          "y": 2444,
+          "width": 96,
+          "height": 138,
+          "code": "16?",
+          "state": "not-checked"
+        },
+        {
+          "x": 2252,
+          "y": 2507,
+          "width": 99,
+          "height": 133,
+          "code": "17?",
+          "state": "not-checked"
+        }
+      ]
+    },
+    {
+      "file": "1018-tape-reader-interface-files/photos/322017-solder-side-VII-new.jpg",
+      "side": "solder",
+      "version": "VII",
+      "variant": "new",
+      "caption": "Solder side, PCB version VII, new",
+      "source": {
+        "kind": "catalogue",
+        "document": "ND PCB catalogue (pcb.json, scraped from norsk-data.com)",
+        "place": "http://norsk-data.com/hardware/nd-10/nd-322017.html",
+        "confidence": "read",
+        "quote": "picture nd-322017-4.jpg on the board's page"
+      }
+    },
+    {
+      "file": "1018-tape-reader-interface-files/photos/322017-component-side-VII-new-without-IDENT-switch.jpg",
+      "side": "component",
+      "version": "VII",
+      "variant": "new, without IDENT switch",
+      "caption": "Component side, PCB version VII, new, without IDENT switch",
+      "source": {
+        "kind": "catalogue",
+        "document": "ND PCB catalogue (pcb.json, scraped from norsk-data.com)",
+        "place": "http://norsk-data.com/hardware/nd-10/nd-322017.html",
+        "confidence": "read",
+        "quote": "picture nd-322017-11.jpg on the board's page"
+      },
+      "chips": [
+        {
+          "x": 2426,
+          "y": 468,
+          "width": 209,
+          "height": 375,
+          "code": "18?",
+          "state": "not-checked"
+        },
+        {
+          "x": 276,
+          "y": 474,
+          "width": 232,
+          "height": 375,
+          "code": "2?",
+          "state": "not-checked"
+        },
+        {
+          "x": 1111,
+          "y": 491,
+          "width": 145,
+          "height": 337,
+          "code": "8?",
+          "state": "not-checked"
+        },
+        {
+          "x": 1379,
+          "y": 555,
+          "width": 157,
+          "height": 346,
+          "code": "10?",
+          "state": "not-checked"
+        },
+        {
+          "x": 1914,
+          "y": 497,
+          "width": 133,
+          "height": 378,
+          "code": "14?",
+          "state": "not-checked"
+        },
+        {
+          "x": 1646,
+          "y": 506,
+          "width": 180,
+          "height": 317,
+          "code": "12?",
+          "state": "not-checked"
+        },
+        {
+          "x": 2176,
+          "y": 654,
+          "width": 162,
+          "height": 180,
+          "code": "16?",
+          "state": "not-checked"
+        },
+        {
+          "x": 311,
+          "y": 1105,
+          "width": 177,
+          "height": 293,
+          "code": "2?",
+          "state": "not-checked"
+        },
+        {
+          "x": 2449,
+          "y": 1067,
+          "width": 142,
+          "height": 343,
+          "code": "18?",
+          "state": "not-checked"
+        },
+        {
+          "x": 1114,
+          "y": 1070,
+          "width": 142,
+          "height": 386,
+          "code": "8?",
+          "state": "not-checked"
+        },
+        {
+          "x": 579,
+          "y": 1088,
+          "width": 162,
+          "height": 354,
+          "code": "4?",
+          "state": "not-checked"
+        },
+        {
+          "x": 849,
+          "y": 1088,
+          "width": 139,
+          "height": 354,
+          "code": "6?",
+          "state": "not-checked"
+        },
+        {
+          "x": 1646,
+          "y": 1091,
+          "width": 128,
+          "height": 354,
+          "code": "12?",
+          "state": "not-checked"
+        },
+        {
+          "x": 1382,
+          "y": 1094,
+          "width": 128,
+          "height": 133,
+          "code": "10?",
+          "state": "not-checked"
+        },
+        {
+          "x": 1382,
+          "y": 1227,
+          "width": 128,
+          "height": 221,
+          "code": "10?",
+          "state": "not-checked"
+        },
+        {
+          "x": 1914,
+          "y": 1094,
+          "width": 133,
+          "height": 349,
+          "code": "14?",
+          "state": "not-checked"
+        },
+        {
+          "x": 2447,
+          "y": 1562,
+          "width": 145,
+          "height": 340,
+          "code": "18?",
+          "state": "not-checked"
+        },
+        {
+          "x": 1908,
+          "y": 1673,
+          "width": 139,
+          "height": 375,
+          "code": "14?",
+          "state": "not-checked"
+        },
+        {
+          "x": 308,
+          "y": 1690,
+          "width": 177,
+          "height": 328,
+          "code": "2?",
+          "state": "not-checked"
+        },
+        {
+          "x": 581,
+          "y": 1693,
+          "width": 139,
+          "height": 337,
+          "code": "4?",
+          "state": "not-checked"
+        },
+        {
+          "x": 1643,
+          "y": 1693,
+          "width": 145,
+          "height": 337,
+          "code": "12?",
+          "state": "not-checked"
+        },
+        {
+          "x": 849,
+          "y": 1696,
+          "width": 136,
+          "height": 203,
+          "code": "6?",
+          "state": "not-checked"
+        },
+        {
+          "x": 849,
+          "y": 1899,
+          "width": 136,
+          "height": 160,
+          "code": "6?",
+          "state": "not-checked"
+        },
+        {
+          "x": 2176,
+          "y": 1696,
+          "width": 139,
+          "height": 346,
+          "code": "16?",
+          "state": "not-checked"
+        },
+        {
+          "x": 1117,
+          "y": 1722,
+          "width": 142,
+          "height": 334,
+          "code": "8?",
+          "state": "not-checked"
+        },
+        {
+          "x": 2441,
+          "y": 1990,
+          "width": 148,
+          "height": 369,
+          "code": "18?",
+          "state": "not-checked"
+        }
+      ]
+    },
+    {
+      "file": "1018-tape-reader-interface-files/photos/322017-solder-side-VII-new-without-IDENT-switch.jpg",
+      "side": "solder",
+      "version": "VII",
+      "variant": "new, without IDENT switch",
+      "caption": "Solder side, PCB version VII, new, without IDENT switch",
+      "source": {
+        "kind": "catalogue",
+        "document": "ND PCB catalogue (pcb.json, scraped from norsk-data.com)",
+        "place": "http://norsk-data.com/hardware/nd-10/nd-322017.html",
+        "confidence": "read",
+        "quote": "picture nd-322017-12.jpg on the board's page"
       }
     }
   ],

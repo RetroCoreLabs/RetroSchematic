@@ -2,8 +2,8 @@
   "format": "nd-netlist",
   "formatVersion": 1,
   "file": {
-    "revision": 7,
-    "modified": "2026-12-10T20:35:39Z"
+    "revision": 8,
+    "modified": "2026-12-11T01:42:41Z"
   },
   "sheet": {
     "id": "2A26",
@@ -129,6 +129,424 @@
         "file": "../../docs/sources/nord-10/NORD-10-drawings.pdf",
         "pdfPage": 33,
         "dpi": 300
+      }
+    }
+  ],
+  "photos": [
+    {
+      "file": "1026-punch-interface-files/photos/322025-component-side-II.jpg",
+      "side": "component",
+      "version": "II",
+      "caption": "Component side, PCB version II",
+      "source": {
+        "kind": "catalogue",
+        "document": "ND PCB catalogue (pcb.json, scraped from norsk-data.com)",
+        "place": "http://norsk-data.com/hardware/nd-10/nd-322025.html",
+        "confidence": "read",
+        "quote": "picture nd-322025-1.jpg on the board's page"
+      },
+      "chips": [
+        {
+          "x": 1077,
+          "y": 536,
+          "width": 125,
+          "height": 319,
+          "code": "8?",
+          "state": "not-checked"
+        },
+        {
+          "x": 819,
+          "y": 527,
+          "width": 119,
+          "height": 369,
+          "code": "6?",
+          "state": "not-checked"
+        },
+        {
+          "x": 1336,
+          "y": 733,
+          "width": 94,
+          "height": 127,
+          "code": "10?",
+          "state": "not-checked"
+        },
+        {
+          "x": 1597,
+          "y": 700,
+          "width": 94,
+          "height": 161,
+          "code": "12?",
+          "state": "not-checked"
+        }
+      ]
+    },
+    {
+      "file": "1026-punch-interface-files/photos/322025-solder-side-II.jpg",
+      "side": "solder",
+      "version": "II",
+      "caption": "Solder side, PCB version II",
+      "source": {
+        "kind": "catalogue",
+        "document": "ND PCB catalogue (pcb.json, scraped from norsk-data.com)",
+        "place": "http://norsk-data.com/hardware/nd-10/nd-322025.html",
+        "confidence": "read",
+        "quote": "picture nd-322025-2.jpg on the board's page"
+      }
+    },
+    {
+      "file": "1026-punch-interface-files/photos/322025-component-side-IV-old.jpg",
+      "side": "component",
+      "version": "IV",
+      "variant": "old",
+      "caption": "Component side, PCB version IV, old",
+      "source": {
+        "kind": "catalogue",
+        "document": "ND PCB catalogue (pcb.json, scraped from norsk-data.com)",
+        "place": "http://norsk-data.com/hardware/nd-10/nd-322025.html",
+        "confidence": "read",
+        "quote": "picture nd-322025-3.jpg on the board's page"
+      },
+      "chips": [
+        {
+          "x": 150,
+          "y": 353,
+          "width": 167,
+          "height": 170,
+          "code": "1?",
+          "state": "not-checked"
+        },
+        {
+          "x": 167,
+          "y": 549,
+          "width": 121,
+          "height": 321,
+          "code": "1?",
+          "state": "not-checked"
+        },
+        {
+          "x": 2448,
+          "y": 367,
+          "width": 225,
+          "height": 101,
+          "code": "18?",
+          "state": "not-checked"
+        },
+        {
+          "x": 2425,
+          "y": 584,
+          "width": 260,
+          "height": 506,
+          "code": "18?",
+          "state": "not-checked"
+        },
+        {
+          "x": 141,
+          "y": 888,
+          "width": 217,
+          "height": 211,
+          "code": "1?",
+          "state": "not-checked"
+        },
+        {
+          "x": 1852,
+          "y": 874,
+          "width": 179,
+          "height": 136,
+          "code": "14?",
+          "state": "not-checked"
+        },
+        {
+          "x": 2150,
+          "y": 903,
+          "width": 133,
+          "height": 107,
+          "code": "16?",
+          "state": "not-checked"
+        },
+        {
+          "x": 1626,
+          "y": 1108,
+          "width": 1105,
+          "height": 1094,
+          "code": "15?",
+          "state": "not-checked"
+        }
+      ]
+    },
+    {
+      "file": "1026-punch-interface-files/photos/322025-solder-side-IV-old.jpg",
+      "side": "solder",
+      "version": "IV",
+      "variant": "old",
+      "caption": "Solder side, PCB version IV, old",
+      "source": {
+        "kind": "catalogue",
+        "document": "ND PCB catalogue (pcb.json, scraped from norsk-data.com)",
+        "place": "http://norsk-data.com/hardware/nd-10/nd-322025.html",
+        "confidence": "read",
+        "quote": "picture nd-322025-4.jpg on the board's page"
+      }
+    },
+    {
+      "file": "1026-punch-interface-files/photos/322025-component-side-IV-new.jpg",
+      "side": "component",
+      "version": "IV",
+      "variant": "new",
+      "caption": "Component side, PCB version IV, new",
+      "source": {
+        "kind": "catalogue",
+        "document": "ND PCB catalogue (pcb.json, scraped from norsk-data.com)",
+        "place": "http://norsk-data.com/hardware/nd-10/nd-322025.html",
+        "confidence": "read",
+        "quote": "picture nd-322025-5.jpg on the board's page"
+      },
+      "chips": [
+        {
+          "x": 2454,
+          "y": 375,
+          "width": 307,
+          "height": 159,
+          "code": "18?",
+          "state": "not-checked"
+        },
+        {
+          "x": 2463,
+          "y": 535,
+          "width": 153,
+          "height": 429,
+          "code": "18?",
+          "state": "not-checked"
+        },
+        {
+          "x": 568,
+          "y": 541,
+          "width": 192,
+          "height": 358,
+          "code": "4?",
+          "state": "not-checked"
+        },
+        {
+          "x": 2187,
+          "y": 609,
+          "width": 171,
+          "height": 352,
+          "code": "16?",
+          "state": "not-checked"
+        },
+        {
+          "x": 1104,
+          "y": 556,
+          "width": 192,
+          "height": 411,
+          "code": "8?",
+          "state": "not-checked"
+        },
+        {
+          "x": 1355,
+          "y": 556,
+          "width": 174,
+          "height": 322,
+          "code": "10?",
+          "state": "not-checked"
+        },
+        {
+          "x": 1643,
+          "y": 556,
+          "width": 156,
+          "height": 346,
+          "code": "12?",
+          "state": "not-checked"
+        },
+        {
+          "x": 1918,
+          "y": 556,
+          "width": 150,
+          "height": 408,
+          "code": "14?",
+          "state": "not-checked"
+        },
+        {
+          "x": 834,
+          "y": 574,
+          "width": 159,
+          "height": 393,
+          "code": "6?",
+          "state": "not-checked"
+        },
+        {
+          "x": 855,
+          "y": 1148,
+          "width": 109,
+          "height": 396,
+          "code": "6?",
+          "state": "not-checked"
+        },
+        {
+          "x": 281,
+          "y": 1139,
+          "width": 165,
+          "height": 399,
+          "code": "2?",
+          "state": "not-checked"
+        },
+        {
+          "x": 574,
+          "y": 1145,
+          "width": 145,
+          "height": 393,
+          "code": "4?",
+          "state": "not-checked"
+        },
+        {
+          "x": 1906,
+          "y": 1207,
+          "width": 159,
+          "height": 103,
+          "code": "14?",
+          "state": "not-checked"
+        },
+        {
+          "x": 1672,
+          "y": 1311,
+          "width": 124,
+          "height": 183,
+          "code": "12?",
+          "state": "not-checked"
+        },
+        {
+          "x": 1939,
+          "y": 1311,
+          "width": 127,
+          "height": 233,
+          "code": "14?",
+          "state": "not-checked"
+        },
+        {
+          "x": 1373,
+          "y": 1151,
+          "width": 148,
+          "height": 343,
+          "code": "10?",
+          "state": "not-checked"
+        },
+        {
+          "x": 2181,
+          "y": 1151,
+          "width": 165,
+          "height": 438,
+          "code": "16?",
+          "state": "not-checked"
+        },
+        {
+          "x": 2451,
+          "y": 1178,
+          "width": 171,
+          "height": 375,
+          "code": "18?",
+          "state": "not-checked"
+        },
+        {
+          "x": 2424,
+          "y": 1720,
+          "width": 340,
+          "height": 106,
+          "code": "18?",
+          "state": "not-checked"
+        },
+        {
+          "x": 2454,
+          "y": 1856,
+          "width": 165,
+          "height": 399,
+          "code": "18?",
+          "state": "not-checked"
+        },
+        {
+          "x": 828,
+          "y": 1823,
+          "width": 153,
+          "height": 384,
+          "code": "6?",
+          "state": "not-checked"
+        },
+        {
+          "x": 2149,
+          "y": 1823,
+          "width": 189,
+          "height": 387,
+          "code": "16?",
+          "state": "not-checked"
+        },
+        {
+          "x": 553,
+          "y": 1826,
+          "width": 162,
+          "height": 387,
+          "code": "4?",
+          "state": "not-checked"
+        },
+        {
+          "x": 1101,
+          "y": 1829,
+          "width": 153,
+          "height": 426,
+          "code": "8?",
+          "state": "not-checked"
+        },
+        {
+          "x": 1367,
+          "y": 1829,
+          "width": 145,
+          "height": 426,
+          "code": "10?",
+          "state": "not-checked"
+        },
+        {
+          "x": 1643,
+          "y": 1853,
+          "width": 142,
+          "height": 136,
+          "code": "12?",
+          "state": "not-checked"
+        },
+        {
+          "x": 1643,
+          "y": 2036,
+          "width": 142,
+          "height": 195,
+          "code": "12?",
+          "state": "not-checked"
+        },
+        {
+          "x": 1918,
+          "y": 1856,
+          "width": 142,
+          "height": 367,
+          "code": "14?",
+          "state": "not-checked"
+        },
+        {
+          "x": 2581,
+          "y": 2392,
+          "width": 168,
+          "height": 352,
+          "code": "19?",
+          "state": "not-checked"
+        }
+      ]
+    },
+    {
+      "file": "1026-punch-interface-files/photos/322025-solder-side-IV-new.jpg",
+      "side": "solder",
+      "version": "IV",
+      "variant": "new",
+      "caption": "Solder side, PCB version IV, new",
+      "source": {
+        "kind": "catalogue",
+        "document": "ND PCB catalogue (pcb.json, scraped from norsk-data.com)",
+        "place": "http://norsk-data.com/hardware/nd-10/nd-322025.html",
+        "confidence": "read",
+        "quote": "picture nd-322025-6.jpg on the board's page"
       }
     }
   ],

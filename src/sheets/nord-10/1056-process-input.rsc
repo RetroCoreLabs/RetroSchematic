@@ -2,8 +2,8 @@
   "format": "nd-netlist",
   "formatVersion": 1,
   "file": {
-    "revision": 7,
-    "modified": "2026-12-10T20:35:06Z"
+    "revision": 11,
+    "modified": "2026-12-11T01:41:49Z"
   },
   "sheet": {
     "id": "2A56",
@@ -142,6 +142,156 @@
       }
     }
   ],
+  "photos": [
+    {
+      "file": "1056-process-input-files/photos/322055-component-side-A.jpg",
+      "side": "component",
+      "version": "A",
+      "caption": "Component side, PCB version A",
+      "source": {
+        "kind": "catalogue",
+        "document": "ND PCB catalogue (pcb.json, scraped from norsk-data.com)",
+        "place": "http://norsk-data.com/hardware/nd-10/nd-322055.html",
+        "confidence": "read",
+        "quote": "picture nd-322055-1.jpg on the board's page"
+      },
+      "chips": [
+        {
+          "x": 917,
+          "y": 709,
+          "width": 136,
+          "height": 102,
+          "code": "7?",
+          "state": "not-checked"
+        },
+        {
+          "x": 860,
+          "y": 991,
+          "width": 245,
+          "height": 139,
+          "code": "7?",
+          "state": "not-checked"
+        },
+        {
+          "x": 652,
+          "y": 501,
+          "width": 142,
+          "height": 339,
+          "code": "5?",
+          "state": "not-checked"
+        },
+        {
+          "x": 2293,
+          "y": 515,
+          "width": 111,
+          "height": 193,
+          "code": "17?",
+          "state": "not-checked"
+        },
+        {
+          "x": 1920,
+          "y": 518,
+          "width": 216,
+          "height": 145,
+          "code": "15?",
+          "state": "not-checked"
+        },
+        {
+          "x": 2555,
+          "y": 777,
+          "width": 148,
+          "height": 113,
+          "code": "19?",
+          "state": "not-checked"
+        },
+        {
+          "x": 2555,
+          "y": 891,
+          "width": 148,
+          "height": 207,
+          "code": "19?",
+          "state": "not-checked"
+        },
+        {
+          "x": 1911,
+          "y": 911,
+          "width": 185,
+          "height": 145,
+          "code": "14?",
+          "state": "not-checked"
+        },
+        {
+          "x": 2304,
+          "y": 1307,
+          "width": 99,
+          "height": 170,
+          "code": "17?",
+          "state": "not-checked"
+        },
+        {
+          "x": 831,
+          "y": 1529,
+          "width": 136,
+          "height": 293,
+          "code": "6?",
+          "state": "not-checked"
+        },
+        {
+          "x": 572,
+          "y": 1541,
+          "width": 111,
+          "height": 333,
+          "code": "4?",
+          "state": "not-checked"
+        },
+        {
+          "x": 307,
+          "y": 1584,
+          "width": 128,
+          "height": 270,
+          "code": "2?",
+          "state": "not-checked"
+        },
+        {
+          "x": 2555,
+          "y": 2096,
+          "width": 111,
+          "height": 313,
+          "code": "19?",
+          "state": "not-checked"
+        },
+        {
+          "x": 188,
+          "y": 2099,
+          "width": 256,
+          "height": 356,
+          "code": "2?",
+          "state": "not-checked"
+        },
+        {
+          "x": 584,
+          "y": 2384,
+          "width": 108,
+          "height": 190,
+          "code": "4?",
+          "state": "not-checked"
+        }
+      ]
+    },
+    {
+      "file": "1056-process-input-files/photos/322055-solder-side-A.jpg",
+      "side": "solder",
+      "version": "A",
+      "caption": "Solder side, PCB version A",
+      "source": {
+        "kind": "catalogue",
+        "document": "ND PCB catalogue (pcb.json, scraped from norsk-data.com)",
+        "place": "http://norsk-data.com/hardware/nd-10/nd-322055.html",
+        "confidence": "read",
+        "quote": "picture nd-322055-2.jpg on the board's page"
+      }
+    }
+  ],
   "card": {
     "originalPages": [
       {
@@ -194,173 +344,244 @@
   "reviewBoxes": [
     {
       "source": 1,
-      "x": 2949,
-      "y": 100,
-      "width": 98,
-      "height": 461,
+      "x": 2955,
+      "y": 149,
+      "width": 85,
+      "height": 356,
       "kind": "chip",
       "code": "6B",
-      "type": "7445",
-      "readBy": "page reader version 9, 2026-12-10",
+      "type": "74S157",
+      "readBy": "a person, 2026-12-11",
       "score": 0.887,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked",
-      "ask": "read by the page reader: check code and type"
+      "state": "fixed",
+      "found": {
+        "x": 2949,
+        "y": 100,
+        "width": 98,
+        "height": 461
+      }
     },
     {
       "source": 1,
-      "x": 422,
-      "y": 1385,
-      "width": 79,
-      "height": 458,
+      "x": 415,
+      "y": 1345,
+      "width": 94,
+      "height": 528,
       "kind": "chip",
       "code": "1A",
-      "readBy": "page reader version 9, 2026-12-10",
+      "type": "DM8160",
+      "readBy": "a person, 2026-12-11",
       "score": 0.733,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked",
-      "ask": "read by the page reader: check code and type"
+      "state": "fixed",
+      "found": {
+        "x": 422,
+        "y": 1385,
+        "width": 79,
+        "height": 458
+      }
     },
     {
       "source": 1,
-      "x": 2248,
-      "y": 475,
-      "width": 84,
-      "height": 429,
+      "x": 2245,
+      "y": 416,
+      "width": 88,
+      "height": 532,
       "kind": "chip",
       "code": "19D",
-      "readBy": "page reader version 9, 2026-12-10",
+      "type": "8160",
+      "readBy": "a person, 2026-12-11",
       "score": 0.69,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked",
-      "ask": "read by the page reader: check code and type"
-    },
-    {
-      "source": 1,
-      "x": 422,
-      "y": 765,
-      "width": 81,
-      "height": 426,
-      "kind": "chip",
-      "code": "8A",
-      "readBy": "page reader version 9, 2026-12-10",
-      "score": 0.781,
-      "finder": "det-L3, 2026-11-29",
-      "state": "not-checked",
-      "ask": "read by the page reader: check code and type"
-    },
-    {
-      "source": 1,
-      "x": 2246,
-      "y": 1189,
-      "width": 80,
-      "height": 409,
-      "kind": "chip",
-      "code": "10D",
-      "readBy": "page reader version 9, 2026-12-10",
-      "score": 0.751,
-      "finder": "det-L3, 2026-11-29",
-      "state": "not-checked",
-      "ask": "read by the page reader: check code and type"
+      "state": "fixed",
+      "found": {
+        "x": 2248,
+        "y": 475,
+        "width": 84,
+        "height": 429
+      }
     },
     {
       "source": 1,
       "x": 426,
-      "y": 263,
-      "width": 79,
-      "height": 367,
+      "y": 705,
+      "width": 80,
+      "height": 524,
+      "kind": "chip",
+      "code": "8A",
+      "type": "8160",
+      "readBy": "a person, 2026-12-11",
+      "score": 0.781,
+      "finder": "det-L3, 2026-11-29",
+      "state": "fixed",
+      "found": {
+        "x": 422,
+        "y": 765,
+        "width": 81,
+        "height": 426
+      }
+    },
+    {
+      "source": 1,
+      "x": 2246,
+      "y": 1126,
+      "width": 85,
+      "height": 516,
+      "kind": "chip",
+      "code": "10D",
+      "type": "8160",
+      "readBy": "a person, 2026-12-11",
+      "score": 0.751,
+      "finder": "det-L3, 2026-11-29",
+      "state": "fixed",
+      "found": {
+        "x": 2246,
+        "y": 1189,
+        "width": 80,
+        "height": 409
+      }
+    },
+    {
+      "source": 1,
+      "x": 426,
+      "y": 290,
+      "width": 84,
+      "height": 292,
       "kind": "chip",
       "code": "4A",
-      "readBy": "page reader version 9, 2026-12-10",
+      "type": "74155",
+      "readBy": "a person, 2026-12-11",
       "score": 0.719,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked",
-      "ask": "read by the page reader: check code and type"
+      "state": "fixed",
+      "found": {
+        "x": 426,
+        "y": 263,
+        "width": 79,
+        "height": 367
+      }
     },
     {
       "source": 1,
       "x": 1984,
-      "y": 1231,
+      "y": 1213,
       "width": 84,
-      "height": 326,
+      "height": 344,
       "kind": "chip",
       "code": "10C",
-      "readBy": "page reader version 9, 2026-12-10",
+      "type": "74174",
+      "readBy": "a person, 2026-12-11",
       "score": 0.775,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked",
-      "ask": "read by the page reader: check code and type"
+      "state": "fixed",
+      "found": {
+        "x": 1984,
+        "y": 1231,
+        "width": 84,
+        "height": 326
+      }
     },
     {
       "source": 1,
-      "x": 1700,
-      "y": 1225,
-      "width": 98,
-      "height": 275,
+      "x": 1719,
+      "y": 1214,
+      "width": 56,
+      "height": 343,
       "kind": "chip",
       "code": "8D",
-      "readBy": "page reader version 9, 2026-12-10",
+      "type": "8097",
+      "readBy": "a person, 2026-12-11",
       "score": 0.405,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked",
-      "ask": "read by the page reader: check code and type"
+      "state": "fixed",
+      "found": {
+        "x": 1700,
+        "y": 1225,
+        "width": 98,
+        "height": 275
+      }
     },
     {
       "source": 1,
       "x": 1990,
-      "y": 531,
-      "width": 79,
-      "height": 325,
+      "y": 507,
+      "width": 82,
+      "height": 349,
       "kind": "chip",
       "code": "17D",
       "type": "74174",
       "readBy": "page reader version 9, 2026-12-10",
       "score": 0.721,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked",
+      "state": "fixed",
+      "found": {
+        "x": 1990,
+        "y": 531,
+        "width": 79,
+        "height": 325
+      },
       "ask": "read by the page reader: check code and type"
     },
     {
       "source": 1,
-      "x": 3130,
-      "y": 1037,
-      "width": 88,
-      "height": 233,
+      "x": 3128,
+      "y": 1066,
+      "width": 89,
+      "height": 175,
       "kind": "chip",
       "code": "1B",
-      "readBy": "page reader version 9, 2026-12-10",
+      "type": "7474",
+      "readBy": "a person, 2026-12-11",
       "score": 0.471,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked",
-      "ask": "read by the page reader: check code and type"
+      "state": "fixed",
+      "found": {
+        "x": 3130,
+        "y": 1037,
+        "width": 88,
+        "height": 233
+      }
     },
     {
       "source": 1,
       "x": 1719,
-      "y": 527,
-      "width": 62,
-      "height": 327,
+      "y": 504,
+      "width": 61,
+      "height": 350,
       "kind": "chip",
       "code": "5D",
-      "readBy": "page reader version 9, 2026-12-10",
+      "type": "8097",
+      "readBy": "a person, 2026-12-11",
       "score": 0.888,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked",
-      "ask": "read by the page reader: check code and type"
+      "state": "fixed",
+      "found": {
+        "x": 1719,
+        "y": 527,
+        "width": 62,
+        "height": 327
+      }
     },
     {
       "source": 1,
-      "x": 2557,
-      "y": 1338,
-      "width": 81,
-      "height": 224,
+      "x": 2570,
+      "y": 1327,
+      "width": 56,
+      "height": 349,
       "kind": "chip",
       "code": "4D",
-      "readBy": "page reader version 9, 2026-12-10",
+      "type": "8097",
+      "readBy": "a person, 2026-12-11",
       "score": 0.41,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked",
-      "ask": "read by the page reader: check code and type"
+      "state": "fixed",
+      "found": {
+        "x": 2557,
+        "y": 1338,
+        "width": 81,
+        "height": 224
+      }
     },
     {
       "source": 1,
@@ -373,36 +594,48 @@
       "readBy": "page reader version 9, 2026-12-10",
       "score": 0.307,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked",
+      "state": "rejected",
       "ask": "read by the page reader: check code and type"
     },
     {
       "source": 1,
       "x": 2921,
-      "y": 1387,
+      "y": 1329,
       "width": 59,
-      "height": 239,
+      "height": 351,
       "kind": "chip",
       "code": "6D",
-      "readBy": "page reader version 9, 2026-12-10",
+      "type": "8098",
+      "readBy": "a person, 2026-12-11",
       "score": 0.779,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked",
-      "ask": "read by the page reader: check code and type"
+      "state": "fixed",
+      "found": {
+        "x": 2921,
+        "y": 1387,
+        "width": 59,
+        "height": 239
+      }
     },
     {
       "source": 1,
-      "x": 2569,
-      "y": 870,
-      "width": 59,
-      "height": 186,
+      "x": 2567,
+      "y": 884,
+      "width": 64,
+      "height": 356,
       "kind": "chip",
       "code": "7C",
-      "readBy": "page reader version 9, 2026-12-10",
+      "type": "8097",
+      "readBy": "a person, 2026-12-11",
       "score": 0.441,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked",
-      "ask": "read by the page reader: check code and type"
+      "state": "fixed",
+      "found": {
+        "x": 2569,
+        "y": 870,
+        "width": 59,
+        "height": 186
+      }
     },
     {
       "source": 1,
