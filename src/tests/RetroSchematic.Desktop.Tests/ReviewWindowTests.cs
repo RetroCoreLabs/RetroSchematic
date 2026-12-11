@@ -200,6 +200,36 @@ namespace RetroSchematic.Desktop.Tests
             w.Close();
         }
 
+        /// <summary>
+        /// A picked gate box shows the type network's three guesses; a click on one puts its type
+        /// in the Type field (Ronny, card 1056, 2026-12-11).
+        /// </summary>
+        [AvaloniaTest]
+        public void AGateBox_ShowsTypeGuesses_AndAClickPutsTheTypeInTheTypeField()
+        {
+            MainWindow w = new() { Width = 1700, Height = 900 };
+            w.Show();
+            w.OpenSheet(Sheet1001);
+            w.ShowView(MainWindow.ViewOriginal);
+            w.ShowReview(true);
+            List<ReviewBox> boxes = w.Session!.Editor.Root.ReviewBoxes!;
+            int gate = 0;
+            for (int i = 0; i < boxes.Count && gate == 0; i++)
+            {
+                if (boxes[i].Kind == "gate")
+                    gate = i + 1;
+            }
+            Assert.That(gate, Is.GreaterThan(0), "card 1001 has gate boxes");
+            w.PickReviewBox(gate);
+            Assert.That(w.FindControl<StackPanel>("ReviewGuessRow")!.IsVisible, Is.True);
+            Assert.That(w.TypeGuesses, Has.Count.EqualTo(3));
+            Assert.That(w.FindControl<WrapPanel>("ReviewGuessButtons")!.Children, Has.Count.EqualTo(3), "one button per guess");
+            // the button's command, as a click or the MCP server runs it
+            Assert.That(w.RunCommand("ui.review.take-type " + w.TypeGuesses[0]), Is.Null);
+            Assert.That(w.FindControl<TextBox>("ReviewType")!.Text, Is.EqualTo(w.TypeGuesses[0]));
+            w.Close();
+        }
+
         private static int Editing(MainWindow w)
         {
             int n = 0;

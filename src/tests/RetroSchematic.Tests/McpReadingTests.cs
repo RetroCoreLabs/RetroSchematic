@@ -36,18 +36,20 @@ namespace RetroSchematic.Tests
         [Test]
         public void ReadChipBoxes_PutsThePageReadersCodeAndTypeOnTheBoxes_AndKeepsAPersonsReading()
         {
-            string card = Path.Combine(TestContext.CurrentContext.TestDirectory, "sheets", "nord-10", "1057-process-output.rsc");
+            // a card nobody has checked yet: 2026-12-11 moved from 1057 to 1109, because Ronny checked
+            // every box of 1057 (round 1) and a checked box is left as it is; 1109 is checked in round 2
+            string card = Path.Combine(TestContext.CurrentContext.TestDirectory, "sheets", "nord-10", "1109-parallel-byte-output.rsc");
             SheetTools t = new(TestContext.CurrentContext.TestDirectory);
             t.OpenSheet(card, true);
-            // box 1 (5A, a 74174 by the reader) read by a person first: it must stay as the person left it
-            t.SetReviewBox(1, "not-checked", null, 0, 0, 0, 0, null, "5A", "7400");
+            // box 2 (9D, a 7451 by the reader) read by a person first: it must stay as the person left it
+            t.SetReviewBox(2, "not-checked", null, 0, 0, 0, 0, null, "9D", "7400");
             string r = t.ReadChipBoxes(1);
             Assert.That(r, Does.StartWith("Source page 1: "), r);
             Assert.That(r, Does.Contain(" left as they are"), r);
             string list = t.ListReviewBoxes();
-            Assert.That(list, Does.Contain("chip 5A 7400,"), list);
-            // box 5, the other 74174, takes the reader's type
-            Assert.That(list, Does.Contain("box 1043,269 85x443, chip 3A 74174"), list);
+            Assert.That(list, Does.Contain("chip 9D 7400,"), list);
+            // box 3, a 74174, takes the reader's type
+            Assert.That(list, Does.Contain("box 1820,193 93x387, chip 5D 74174"), list);
         }
 
         [Test]

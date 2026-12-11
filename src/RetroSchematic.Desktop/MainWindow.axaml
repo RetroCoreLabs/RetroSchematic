@@ -662,6 +662,11 @@
                     <TextBox x:Name="ReviewComment" AcceptsReturn="True" TextWrapping="Wrap" ToolTip.Tip="What is wrong"/>
                   </DockPanel>
                   <TextBlock x:Name="ReviewWarning" IsVisible="False" TextWrapping="Wrap" FontWeight="Bold" Foreground="{DynamicResource UiFaultTextBrush}"/>
+                  <!-- the type network's guesses for a chip or gate box, with the ND symbol of each; a click puts the type in the Type field -->
+                  <StackPanel x:Name="ReviewGuessRow" IsVisible="False">
+                    <TextBlock x:Name="ReviewGuessHead" FontWeight="Bold" TextWrapping="Wrap" Text="What the type network sees in the box. Click one to put it in the Type field:"/>
+                    <WrapPanel x:Name="ReviewGuessButtons"/>
+                  </StackPanel>
                   <!-- the shortlist: always in sight; a click puts the number in the Text field -->
                   <StackPanel x:Name="ReviewShortRow" IsVisible="False">
                     <TextBlock x:Name="ReviewShortHead" FontWeight="Bold" Text="Pins of this chip that no box has yet. Is it one of these?"/>

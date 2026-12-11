@@ -89,6 +89,7 @@ namespace RetroSchematic.Desktop
             Add("ui.layout.delete", "View > Layout > Delete this layout");
             AddValue("ui.page.show-drawn", "Card overview > one page: shows that drawn page", "page id, as the overview lists it");
             AddValue("ui.review.take-pin", "Check chip boxes > a pin number to settle: puts it in the Text field", "pin number");
+            AddValue("ui.review.take-type", "Check chip boxes > a type the type network guesses: puts it in the Type field", "chip type");
             AddValue("ui.block.level", "Level path over the drawing > one level: goes up to it", "level name, as the path shows it");
             Add("ui.details.save-switch", "Details > a switch > Save switch");
             Add("ui.details.save-signal", "Details > a signal > Save signal");

@@ -149,6 +149,7 @@ namespace RetroSchematic.Desktop
             ReviewCode.Text = b.Code ?? "";
             ReviewType.Text = b.Type ?? "";
             ShowReviewChip();
+            FillTypeGuesses(b);
             FillFields(ReviewPicked, Describe(index, b));
             // the list follows a pick made on the page or by a test
             _fillingReview = true;
