@@ -401,8 +401,29 @@ namespace RetroSchematic.Desktop
             BackView.ShowGrid = on;
             FrontView.InvalidateVisual();
             BackView.InvalidateVisual();
+            UpdateAcceptRows();
             if (on && !RowsStored)
-                StatusText.Text = "Grid: this card has no board rows yet. The lines marked A?, B? are only a start: in edit mode drag each row line into the gap between two chip rows; the first drag saves them.";
+            {
+                _ = GridRows;
+                StatusText.Text = "Grid: this card has no board rows yet. The lines marked A?, B? are " + RowsShownFrom + ". In edit mode press Use rows to save them, or drag a row line into the gap between two chip rows; the first drag saves them all.";
+            }
+        }
+
+        // Use rows: only while the grid is on, the card has no rows stored and edit mode is on
+        private void UpdateAcceptRows()
+            => TbAcceptRows.IsVisible = TbBoardGrid.IsChecked == true && !RowsStored && _session != null && !_session.Editor.ReadOnly && _pcbTemplate != null;
+
+        private void OnAcceptRows(object? sender, RoutedEventArgs e)
+        {
+            try
+            {
+                AcceptRows();
+            }
+            catch (SheetEditException ex)
+            {
+                StatusText.Text = ex.Message;
+            }
+            UpdateAcceptRows();
         }
 
         // builds the grid boxes again for both photos shown
@@ -410,6 +431,7 @@ namespace RetroSchematic.Desktop
         {
             // the board grid may have changed (rows, corners, another card): cut the review photo piece again
             _reviewPhotoShown = "";
+            UpdateAcceptRows();
             WirePcbViews();
             UpdatePhotoMarkButtons();
             _frontFingers = new List<EdgeFinger>();

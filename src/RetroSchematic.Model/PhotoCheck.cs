@@ -307,7 +307,7 @@ namespace RetroSchematic.Model
         // boxes of the drawing check that are not rejected (their code and type as read or fixed); a gate
         // box is a reading of the chip at its code too (since 2026-12-09 gate boxes carry code and type,
         // and a chip drawn only as gates was "not on the drawing" before)
-        private static List<(string Code, string Type)> DrawingChips(Netlist n)
+        internal static List<(string Code, string Type)> DrawingChips(Netlist n)
         {
             List<(string, string)> list = new();
             for (int i = 0; i < n.Parts.Count; i++)
@@ -330,7 +330,7 @@ namespace RetroSchematic.Model
         }
 
         // two position codes share at least one cell
-        private static bool Overlap(string a, string b)
+        internal static bool Overlap(string a, string b)
         {
             if (!PcbGrid.ParseCode(a, out int a0, out int a1, out char ar0, out char ar1) || !PcbGrid.ParseCode(b, out int b0, out int b1, out char br0, out char br1))
                 return false;
@@ -338,7 +338,7 @@ namespace RetroSchematic.Model
         }
 
         // the same chip type: equal, or equal but for a letter A after the number (74151 and 74151A)
-        private static bool SameType(string a, string b)
+        internal static bool SameType(string a, string b)
         {
             string x = a.Trim().ToUpperInvariant(), y = b.Trim().ToUpperInvariant();
             return x == y || x + "A" == y || y + "A" == x;

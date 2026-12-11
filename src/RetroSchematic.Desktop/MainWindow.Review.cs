@@ -660,7 +660,8 @@ namespace RetroSchematic.Desktop
             _reviewPhotoRect = new Avalonia.Rect(x, y, w, h);
             ReviewPhotoView.ZoomTo(x, y, w, h);
             ReviewPhotoText.Text = "Board photo at " + code + (rowsKnown ? "" : ": the whole column, the rows of this board are not measured yet")
-                + " (board outline " + _frontCornersFrom + (_frontCornersFrom == "saved" ? "" : ", may be off") + ")";
+                + " (board outline " + _frontCornersFrom + (_frontCornersFrom == "saved" ? "" : ", may be off") + ")"
+                + Environment.NewLine + BoardCheck.ForBox(n, mine[which], code, box?.Type, rowsKnown).Text;
             ReviewPhotoBox.IsVisible = true;
         }
 

@@ -60,7 +60,7 @@ namespace RetroSchematic.Desktop.Tests
             // a line never passes its neighbour
             Assert.That(w.RunCommand("ui.board.row-line 1 5"), Is.Null);
             Assert.That(rows = w.Session.Editor.Root.Pcb.Rows!, Is.Not.Null);
-            Assert.That(rows[0].ToMm, Is.EqualTo(13), "1 mm under the top line at 12 mm");
+            Assert.That(rows[0].ToMm, Is.EqualTo(rows[0].FromMm + 1), "1 mm under the top line");
             w.Close();
         }
 
@@ -77,6 +77,41 @@ namespace RetroSchematic.Desktop.Tests
             Assert.That(rows[0].ToMm, Is.EqualTo(48));
             Assert.That(rows[1].FromMm, Is.EqualTo(36));
             Assert.That(rows[2].FromMm, Is.EqualTo(57), "the other rows stay");
+            w.Close();
+        }
+
+        /// <summary>
+        /// Card 1056 has no rows. Its drawing codes pair with only three photo chips, and rows fitted to
+        /// them leave the bottom chip row outside row E (seen on the test picture, 2026-12-11), so they
+        /// are refused and the even split is shown with the reason. A drawing chip box still gets the
+        /// photo's answer by column; Use rows stores the lines shown.
+        /// </summary>
+        [AvaloniaTest]
+        public void RowsFromTheDrawingAreRefused_WhenAChipFallsOutside_AndABoxGetsThePhotosAnswer()
+        {
+            MainWindow w = new() { Width = 1700, Height = 900 };
+            w.Show();
+            w.OpenSheet(Sheet1056);
+            w.ShowView(MainWindow.ViewFront);
+            w.SetBoardGrid(true);
+            TestContext.Out.WriteLine(w.RowsShownFrom);
+            Assert.That(w.RowsShownFrom, Does.StartWith("an even split").And.Contain("refused").And.Contain("outside every row"));
+
+            w.ShowView(MainWindow.ViewOriginal);
+            w.ShowReview(true);
+            // box 11 is 5D 8097; with no rows only the column can be matched
+            w.PickReviewBox(11);
+            string state = w.ReviewStateText();
+            TestContext.Out.WriteLine(state);
+            Assert.That(state, Does.Contain("found in column 5 of the photo").Or.Contain("not even in its column"));
+
+            Assert.That(w.RunCommand("ui.board.rows-accept"), Is.Null);
+            Assert.That(w.RowsStored, Is.False, "read-only: nothing stored");
+            w.SetEditMode(true);
+            Assert.That(w.RunCommand("ui.board.rows-accept"), Is.Null);
+            Assert.That(w.RowsStored, Is.True);
+            w.PickReviewBox(11);
+            Assert.That(w.ReviewStateText(), Does.Not.Contain("rows are not set"), "after the rows are stored the full code is matched");
             w.Close();
         }
 

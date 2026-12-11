@@ -461,6 +461,9 @@
                           ToolTip.Tip="Edge fingers: label each gold finger of the backplane edge with its pin number and signal (the card's own name where it uses the pin, else the bus catalogue's). Hover for the details, click to pick and trace the signal. In edit mode drag a finger to move the whole row if it is off." ToolTip.ShowOnDisabled="True"/>
             <ToggleButton x:Name="TbBoardGrid" Classes="icon-button view-switch" Content="Grid" IsEnabled="False"
                           ToolTip.Tip="Draw the board grid on the PCB photos: a line between every column and row, the column numbers above and below the board and the row letters left and right of it. In edit mode drag a row line into the gap between two chip rows to set the card's rows (A?, B? means not set yet)" ToolTip.ShowOnDisabled="True"/>
+            <!-- stores the row lines shown (suggested from the drawing's chip codes) as the card's rows -->
+            <Button x:Name="TbAcceptRows" Classes="icon-button" Content="Use rows" IsVisible="False"
+                    ToolTip.Tip="Saves the row lines shown as this card's board rows. When the card has none, the lines are suggested from the chip codes on the drawing (6B, 10D ...) paired with the chips found on the photo; drag a line first if one is off"/>
             <Border Classes="toolbar-divider"/>
             <ComboBox x:Name="ChipBox" Width="140" IsEnabled="False" SelectionChanged="OnChipPicked"
                       VerticalAlignment="Center" ToolTip.Tip="The chip type the Place chip tool puts down"/>

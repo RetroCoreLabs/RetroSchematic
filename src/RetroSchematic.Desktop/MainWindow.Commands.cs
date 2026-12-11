@@ -90,6 +90,7 @@ namespace RetroSchematic.Desktop
             Add("ui.details.review-chip-out", "Own window", On(ReviewChipOut, OnReviewChipOut));
             Add("ui.details.fit", "Fit", On(UiDetailsFit, OnReviewChipFit));
             Add("ui.view.grid-on-the-photos", "Draw the board grid (column numbers, row letters, lines) on the PCB photos", On(TbBoardGrid, OnToggleBoardGrid));
+            Add("ui.board.rows-accept", "PCB front > Grid, edit mode: save the row lines shown (suggested from the drawing's chip codes) as the card's board rows", On(TbAcceptRows, OnAcceptRows));
             Add("ui.photo-chip.find", "Find the chip bodies on the photo shown again", On(PhotoChipFind, OnPhotoChipFind));
             Add("ui.photo-chip.accept", "Accept the chip picked on the photo, with the type in the Type field", On(PhotoChipAccept, OnPhotoChipAccept));
             Add("ui.photo-chip.reject", "Reject the chip picked on the photo", On(PhotoChipReject, OnPhotoChipReject));
