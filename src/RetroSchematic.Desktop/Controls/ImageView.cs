@@ -575,13 +575,25 @@ namespace RetroSchematic.Desktop.Controls
                 Rect r = FindOnScreen(f);
                 if (f.Picked)
                 {
-                    // a wide paper halo under a thick pick-coloured frame: stands out on any photo
+                    // a wide paper halo under a thick pick-coloured frame: stands out on any photo;
+                    // while the box is being fixed the frame is dashed, so it looks unlike a
+                    // plain pick (Ronny, 2026-12-11: "the frame should change so we can see its
+                    // active")
                     Rect around = r.Inflate(4);
                     context.DrawRectangle(null, new Pen(paper, 7), around);
-                    context.DrawRectangle(null, new Pen(new SolidColorBrush(c), 4), around);
+                    context.DrawRectangle(null, new Pen(new SolidColorBrush(c), 4, f.Editing ? new DashStyle(new double[] { 2, 1.5 }, 0) : null), around);
                 }
                 Pen edge = new(new SolidColorBrush(c), f.Picked ? 2.5 : 1.5, f.Sure || f.Picked ? null : new DashStyle(new double[] { 3, 2 }, 0));
                 context.DrawRectangle(new SolidColorBrush(Color.FromArgb((byte)(f.Picked ? 0x50 : 0x20), c.R, c.G, c.B)), edge, r);
+                if (f.Editing)
+                {
+                    // a handle at each corner, the places a drag sizes the box from (the same
+                    // paper square with a pick-coloured edge as the board outline's corners)
+                    Pen handleEdge = new(new SolidColorBrush(c), 2);
+                    Point[] corners = { r.TopLeft, r.TopRight, r.BottomRight, r.BottomLeft };
+                    for (int n = 0; n < corners.Length; n++)
+                        context.DrawRectangle(paper, handleEdge, new Rect(corners[n].X - (HandleSize / 2), corners[n].Y - (HandleSize / 2), HandleSize, HandleSize));
+                }
                 if (f.Label.Length == 0 || r.Width < 14)
                     continue;
                 FormattedText t = new(f.Label, System.Globalization.CultureInfo.InvariantCulture, FlowDirection.LeftToRight, Typeface.Default, 11, ink);

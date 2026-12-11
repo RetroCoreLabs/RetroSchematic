@@ -50,5 +50,11 @@ namespace RetroSchematic.Desktop.Controls
         /// True for the find picked to accept.
         /// </summary>
         public bool Picked { get; init; }
+
+        /// <summary>
+        /// True while the find's box is being fixed by hand: it is drawn with a dashed frame and a
+        /// handle at each corner, so the person sees the next drag changes it.
+        /// </summary>
+        public bool Editing { get; init; }
     }
 }

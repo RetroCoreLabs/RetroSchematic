@@ -168,6 +168,49 @@ namespace RetroSchematic.Desktop.Tests
             w.Close();
         }
 
+        /// <summary>
+        /// While Fix is on the picked box is drawn as being edited (dashed frame, corner handles)
+        /// and the Fix button says so; picking another box, Esc or another button ends it
+        /// (Ronny, 2026-12-11).
+        /// </summary>
+        [AvaloniaTest]
+        public void FixShowsOnTheFrame_AndEndsOnAnotherPickEscOrButton()
+        {
+            MainWindow w = new() { Width = 1700, Height = 900 };
+            w.Show();
+            w.OpenSheet(Sheet1001);
+            w.Session!.Editor.ReadOnly = false;
+            w.ShowView(MainWindow.ViewOriginal);
+            w.ShowReview(true);
+            Button fix = w.FindControl<Button>("ReviewFix")!;
+            w.PickReviewBox(1);
+            Assert.That(Editing(w), Is.Zero, "a plain pick is not being edited");
+            w.ArmReviewFix();
+            Assert.That(Editing(w), Is.EqualTo(1), "Fix: the picked box is drawn as being edited");
+            Assert.That(fix.Content, Is.EqualTo("Fixing (Esc ends)"));
+            w.PickReviewBox(2);
+            Assert.That(Editing(w), Is.Zero, "another pick ends Fix");
+            Assert.That(fix.Content, Is.EqualTo("Fix"));
+            w.ArmReviewFix();
+            w.KeyPress(Key.Escape, RawInputModifiers.None, PhysicalKey.Escape, null);
+            Assert.That(Editing(w), Is.Zero, "Esc ends Fix");
+            w.ArmReviewFix();
+            w.FindControl<Button>("ReviewAddChip")!.RaiseEvent(new Avalonia.Interactivity.RoutedEventArgs(Button.ClickEvent));
+            Assert.That(Editing(w), Is.Zero, "another button ends Fix");
+            w.Close();
+        }
+
+        private static int Editing(MainWindow w)
+        {
+            int n = 0;
+            for (int i = 0; w.Original.Finds != null && i < w.Original.Finds.Count; i++)
+            {
+                if (w.Original.Finds[i].Editing)
+                    n++;
+            }
+            return n;
+        }
+
         [AvaloniaTest]
         public void ListPickAcceptRejectFix_AndSave()
         {

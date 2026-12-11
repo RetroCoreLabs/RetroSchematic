@@ -137,7 +137,7 @@ namespace RetroSchematic.Desktop
             if (boxes == null || index < 1 || index > boxes.Count)
                 return;
             _reviewPicked = index;
-            _reviewFixArmed = false;
+            ShowFixArmed(false);
             _reviewAddKind = "";
             ReviewBox b = boxes[index - 1];
             ReviewComment.Text = b.Comment ?? "";
@@ -200,7 +200,8 @@ namespace RetroSchematic.Desktop
                 return false;
             // the box stays picked and Fix stays on: one drag per corner or edge is normal, and
             // the person moves on with Accept or Next when the box is right (Ronny, 2026-12-10)
-            _reviewFixArmed = true;
+            ShowFixArmed(true);
+            ShowReading();
             ReadStatus.Text = "Box " + _reviewPicked.ToString(CultureInfo.InvariantCulture) + " stored as fixed. Drag again to change it; Accept or Next when it is right.";
             return true;
         }
@@ -215,8 +216,9 @@ namespace RetroSchematic.Desktop
                 ReadStatus.Text = "Pick a box in the list first.";
                 return;
             }
-            _reviewFixArmed = true;
+            ShowFixArmed(true);
             _reviewAddKind = "";
+            ShowReading();
             ReadStatus.Text = "Drag on the page: inside the box moves it, at a corner sizes it, elsewhere draws the right box.";
         }
 
@@ -230,7 +232,7 @@ namespace RetroSchematic.Desktop
         {
             if (!ReviewOn)
                 return;
-            _reviewFixArmed = false;
+            ShowFixArmed(false);
             _reviewPicked = 0;
             _reviewAddKind = kind;
             // a drawn box must be in the list it is picked from
@@ -386,7 +388,7 @@ namespace RetroSchematic.Desktop
 
         private void OnReviewToggle(object? sender, RoutedEventArgs e)
         {
-            _reviewFixArmed = false;
+            ShowFixArmed(false);
             if (ReviewToggle.IsChecked == true)
             {
                 // A, R, F, U and N work from the first time the review is on (MainWindow.Control.cs)
@@ -403,8 +405,38 @@ namespace RetroSchematic.Desktop
 
         private void OnReviewFilter(object? sender, SelectionChangedEventArgs e)
         {
-            if (!_fillingReview)
-                FillReviewList();
+            if (_fillingReview)
+                return;
+            // another list: the box being fixed is let go
+            ShowFixArmed(false);
+            FillReviewList();
+            ShowReading();
+        }
+
+        /// <summary>
+        /// Ends Fix for the picked box, as Esc, another button or another pick does: the frame is
+        /// drawn as a plain pick again and a drag moves the view.
+        /// </summary>
+        public void EndReviewFix()
+        {
+            if (!_reviewFixArmed)
+                return;
+            ShowFixArmed(false);
+            ShowReading();
+        }
+
+        // Fix on or off, and the Fix button says which; the page is drawn again by the caller
+        private void ShowFixArmed(bool on)
+        {
+            _reviewFixArmed = on;
+            ReviewFix.Content = on ? "Fixing (Esc ends)" : "Fix";
+        }
+
+        // a click on any button but Fix itself ends Fix (Ronny, 2026-12-11)
+        private void OnAnyButtonClick(object? sender, RoutedEventArgs e)
+        {
+            if (_reviewFixArmed && e.Source is Button b && b != ReviewFix)
+                EndReviewFix();
         }
 
         private void OnReviewPicked(object? sender, SelectionChangedEventArgs e)
@@ -460,7 +492,7 @@ namespace RetroSchematic.Desktop
                 ReadStatus.Text = ex.Message;
                 return false;
             }
-            _reviewFixArmed = false;
+            ShowFixArmed(false);
             // a box drawn by hand and taken away: the numbers after it moved down
             bool removed = (_session.Editor.Root.ReviewBoxes?.Count ?? 0) < before;
             if (removed)
@@ -1116,7 +1148,7 @@ namespace RetroSchematic.Desktop
             }
             if (!on)
             {
-                _reviewFixArmed = false;
+                ShowFixArmed(false);
                 _reviewAddKind = "";
             }
         }
@@ -1151,6 +1183,7 @@ namespace RetroSchematic.Desktop
                     Label = (i + 1).ToString(CultureInfo.InvariantCulture) + " " + (b.Text ?? b.Code ?? "?") + " " + ShortState(b.State),
                     Sure = b.State != ReviewState.NotChecked,
                     Picked = picked,
+                    Editing = picked && _reviewFixArmed,
                 });
             }
             // the box being drawn for a chip or gate the finder missed

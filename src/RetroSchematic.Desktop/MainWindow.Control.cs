@@ -450,6 +450,8 @@ namespace RetroSchematic.Desktop
                 return;
             _reviewKeysHooked = true;
             AddHandler(KeyDownEvent, OnReviewKey, RoutingStrategies.Tunnel);
+            // any other button ends Fix (after the button has done its own step)
+            AddHandler(Button.ClickEvent, OnAnyButtonClick, RoutingStrategies.Bubble);
         }
 
         private void OnReviewKey(object? sender, KeyEventArgs e)
@@ -485,6 +487,12 @@ namespace RetroSchematic.Desktop
                 case Key.N:
                     if (PickNextUnchecked() == 0)
                         ReadStatus.Text = "Every box in the list is checked.";
+                    break;
+                case Key.Escape:
+                    if (!_reviewFixArmed)
+                        return;
+                    EndReviewFix();
+                    ReadStatus.Text = "Fix ended.";
                     break;
                 default:
                     return;
