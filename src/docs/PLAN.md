@@ -4,20 +4,25 @@ Outstanding work only. Finished items are deleted.
 
 **Next:** checked cards in rounds of five, step 1 (below). Chips with behaviour in the catalogue all have a test against their datasheet table; the 8820 has no table (its strobe level is read from the transistor drawing, see its unknown list), and AD558, AM9517, HP5082-7433, ICL7660, the three PALs, TL061, VP5 and Z80A CTC have no behaviour yet.
 
-## Board photos on the round-of-five cards: rows, corners, finder (2026-12-11)
+## Board photos on the round-of-five cards: finder, rows, corners (2026-12-12)
 
-The ten round cards were imported without their boards (the recipe's step A was skipped; Ronny
-found it on 1056). Done 2026-12-11: board facts and photos from the PCB catalogue on 1018, 1020,
-1025, 1026, 1042, 1047, 1056, 1057, 1109, and the photo chip finder run on every component photo.
-1041 is not in the catalogue: no photo. Open:
-- A2: the board rows (mm from the finger edge) are measured per card, and no MCP tool sets
-  them; build it, then set rows on all nine, so photo chips get a full position code.
-- A3: board corners on every component photo (today the finder's own outline, "may be off").
-- The finder is not steady: on one board it found 4, 8 and 29 chips on three photos of the same
-  card (1026), 12 to 33 on 1018. Measure it against checked boxes before trusting C8.
+Board facts and photos are on 1018, 1020, 1025, 1026, 1042, 1047, 1056, 1057, 1109 (1041 has no
+photo in the catalogue). Open, in order:
+- **Photo chip finder (trained).** The colour rule fails on most of the 28 NORD-10 photos (measured
+  2026-12-12). `tools/recognition/scripts/photonet.py` and the window side are built; no model yet.
+  Ronny checks every chip on three photos (1056 `322055-component-side-A`, 1002
+  `322001-component-side-I-new`, 1020 `322019-component-side-III`; 1056 cleared to start empty),
+  then Claude trains, measures on a photo left out, and runs it on all nine cards.
+- **Board rows per card.** The window has the drag tool, Use rows, and rows suggested from the
+  drawing's codes (refused when a found chip falls outside them). They need the trained finder's
+  chips. On 1056 (checked against the drawing's codes and types): row A is the top row at the
+  fingers, columns count from the left, the bottom chip row is D, and the right half's rows sit at
+  other heights than the left half's.
+- **1056 box 2 against box 16:** the chip at 1A is printed SN7432N on the photo (box 16 says 7432,
+  box 2 says DM8160); Ronny settles it in the chip box check.
+- A3: board corners on every component photo (today the outline the app finds, "may be off").
 - C8 (photo chips held against the drawing) on all nine, before the next training run.
-- Find out which NORD-10 cards in the version 9 type training had photos and a C8 check; those
-  without had their app-made types used unchecked.
+- Find out which NORD-10 cards in the version 9 type training had photos and a C8 check.
 
 ## Better chip codes and types: checked cards in rounds of five (Ronny, 2026-12-10)
 

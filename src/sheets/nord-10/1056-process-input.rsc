@@ -2,8 +2,8 @@
   "format": "nd-netlist",
   "formatVersion": 1,
   "file": {
-    "revision": 11,
-    "modified": "2026-12-11T01:41:49Z"
+    "revision": 12,
+    "modified": "2026-12-12T16:14:18Z"
   },
   "sheet": {
     "id": "2A56",
@@ -154,129 +154,7 @@
         "place": "http://norsk-data.com/hardware/nd-10/nd-322055.html",
         "confidence": "read",
         "quote": "picture nd-322055-1.jpg on the board's page"
-      },
-      "chips": [
-        {
-          "x": 917,
-          "y": 709,
-          "width": 136,
-          "height": 102,
-          "code": "7?",
-          "state": "not-checked"
-        },
-        {
-          "x": 860,
-          "y": 991,
-          "width": 245,
-          "height": 139,
-          "code": "7?",
-          "state": "not-checked"
-        },
-        {
-          "x": 652,
-          "y": 501,
-          "width": 142,
-          "height": 339,
-          "code": "5?",
-          "state": "not-checked"
-        },
-        {
-          "x": 2293,
-          "y": 515,
-          "width": 111,
-          "height": 193,
-          "code": "17?",
-          "state": "not-checked"
-        },
-        {
-          "x": 1920,
-          "y": 518,
-          "width": 216,
-          "height": 145,
-          "code": "15?",
-          "state": "not-checked"
-        },
-        {
-          "x": 2555,
-          "y": 777,
-          "width": 148,
-          "height": 113,
-          "code": "19?",
-          "state": "not-checked"
-        },
-        {
-          "x": 2555,
-          "y": 891,
-          "width": 148,
-          "height": 207,
-          "code": "19?",
-          "state": "not-checked"
-        },
-        {
-          "x": 1911,
-          "y": 911,
-          "width": 185,
-          "height": 145,
-          "code": "14?",
-          "state": "not-checked"
-        },
-        {
-          "x": 2304,
-          "y": 1307,
-          "width": 99,
-          "height": 170,
-          "code": "17?",
-          "state": "not-checked"
-        },
-        {
-          "x": 831,
-          "y": 1529,
-          "width": 136,
-          "height": 293,
-          "code": "6?",
-          "state": "not-checked"
-        },
-        {
-          "x": 572,
-          "y": 1541,
-          "width": 111,
-          "height": 333,
-          "code": "4?",
-          "state": "not-checked"
-        },
-        {
-          "x": 307,
-          "y": 1584,
-          "width": 128,
-          "height": 270,
-          "code": "2?",
-          "state": "not-checked"
-        },
-        {
-          "x": 2555,
-          "y": 2096,
-          "width": 111,
-          "height": 313,
-          "code": "19?",
-          "state": "not-checked"
-        },
-        {
-          "x": 188,
-          "y": 2099,
-          "width": 256,
-          "height": 356,
-          "code": "2?",
-          "state": "not-checked"
-        },
-        {
-          "x": 584,
-          "y": 2384,
-          "width": 108,
-          "height": 190,
-          "code": "4?",
-          "state": "not-checked"
-        }
-      ]
+      }
     },
     {
       "file": "1056-process-input-files/photos/322055-solder-side-A.jpg",
