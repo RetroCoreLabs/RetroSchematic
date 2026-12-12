@@ -35,6 +35,27 @@ the window. The MCP tool `review_finish` (or `retroschematic review-finish <src>
 boxes and starts it; the held-out pages are fixed in `data/review-heldout.json`. The whole
 procedure is in `src/docs/manual-verify.md`.
 
+## The photo chip finder (trained)
+
+`scripts/photonet.py` trains the network that finds chip bodies on colour board photos
+(`models/photo-chips-A.onnx`; the window uses it when the file is there, else the older colour rule,
+and Find chips says which one ran). The colour rule was measured on the 28 NORD-10 component-side
+photos on 2026-12-12 and fails on most: boards run from dark green to grey, chips are black, blue,
+grey or white, and on a grey board the board itself passes the rule (card 1056: 15 chips found).
+
+It learns from the photo check in the window: Accept, Fix, Reject and Add chip on PCB front. A
+photo is used only when no box on it is left not checked, so the chips missed are added first.
+
+1. `python -I photonet.py harvest <work>/photos`: every photo a person went through, scaled to
+   6.07 px per mm, with its chip boxes.
+2. `python -I photonet.py train <work>/photos <work>/p.pt 3000 <held-out name part>`: about 25 minutes
+   on the CPU; keep one photo out to measure on.
+3. `python -I photonet.py eval <work>/p.pt <work>/photos <held-out name part>`: found, missed, extra.
+4. `python -I photonet.py export <work>/p.pt src/models/photo-chips-A.onnx`, then Find chips again.
+
+Plumbing checked 2026-12-12: 600 rounds on one photo find its 29 boxes again (the targets are right);
+no model is kept until photos checked by a person exist.
+
 ## Pin numbers and position codes read by two AI readers
 
 `scripts/textreview.py` joins the blind answers of two readers with rules (board codes, one pin

@@ -273,7 +273,7 @@ namespace RetroSchematic.Desktop
             }
             RefreshPcb();
             return WindowReply.FromText("Found " + found.Count.ToString(CultureInfo.InvariantCulture) + " chips on photo " + photo.ToString(CultureInfo.InvariantCulture)
-                + " (board outline " + _frontCornersFrom + "); stored " + stored.ToString(CultureInfo.InvariantCulture) + " not checked, "
+                + " with " + ChipFinderUsed + " (board outline " + _frontCornersFrom + "); stored " + stored.ToString(CultureInfo.InvariantCulture) + " not checked, "
                 + ((n.Photos[photo - 1].Chips?.Count ?? 0) - stored).ToString(CultureInfo.InvariantCulture) + " already decided kept.");
         }
 

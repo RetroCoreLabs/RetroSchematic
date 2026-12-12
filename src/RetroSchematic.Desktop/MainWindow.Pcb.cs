@@ -13,6 +13,7 @@ using Avalonia.Interactivity;
 using Avalonia.Media.Imaging;
 using RetroSchematic.Desktop.Controls;
 using RetroSchematic.Model;
+using RetroSchematic.Recognition;
 using RetroSchematic.Render;
 
 namespace RetroSchematic.Desktop
@@ -45,6 +46,9 @@ namespace RetroSchematic.Desktop
 
         // corners found in a photo, by file, so they are looked for once
         private readonly Dictionary<string, GridPoint[]?> _foundCorners = new(StringComparer.Ordinal);
+
+        // the trained photo finder, loaded once
+        private static PhotoChipNet? s_photoChipNet;
 
         // the chip bodies found per photo file (ChipFinder)
         private readonly Dictionary<string, List<(int X, int Y, int Width, int Height)>> _foundChips = new(StringComparer.Ordinal);
@@ -907,6 +911,11 @@ namespace RetroSchematic.Desktop
 
         // the chip bodies found on a photo (ChipFinder, on a copy about 1000 pixels wide), in the
         // photo's own pixels; kept per file
+        /// <summary>
+        /// Gets which finder found the chips last: the trained photo finder or the colour rule.
+        /// </summary>
+        public string ChipFinderUsed { get; private set; } = "";
+
         private List<(int X, int Y, int Width, int Height)> FoundChips(string file, Bitmap bitmap, GridPoint[] corners)
         {
             // the board's scale from its corners: the top edge in photo pixels over the board's width
@@ -934,9 +943,23 @@ namespace RetroSchematic.Desktop
                 {
                     pin.Free();
                 }
-                List<(int X, int Y, int Width, int Height)> found = ChipFinder.Find(pixels, w, h, stride, pxPerMm / k);
-                for (int i = 0; i < found.Count; i++)
-                    result.Add(((int)(found[i].X * k), (int)(found[i].Y * k), (int)(found[i].Width * k), (int)(found[i].Height * k)));
+                // the trained photo finder when its model is in the models folder and the board's scale is
+                // known (it was trained at that scale); else the older colour rule, and the reply says which
+                if (pxPerMm > 0 && PhotoChipNet.IsIn(PageAnalyser.DefaultModelsDir))
+                {
+                    s_photoChipNet ??= new PhotoChipNet(PageAnalyser.DefaultModelsDir);
+                    List<(int X, int Y, int Width, int Height, float Score)> net = s_photoChipNet.Find(pixels, w, h, stride);
+                    for (int i = 0; i < net.Count; i++)
+                        result.Add(((int)(net[i].X * k), (int)(net[i].Y * k), (int)(net[i].Width * k), (int)(net[i].Height * k)));
+                    ChipFinderUsed = "the trained photo finder (" + PhotoChipNet.ModelFile + ")";
+                }
+                else
+                {
+                    List<(int X, int Y, int Width, int Height)> found = ChipFinder.Find(pixels, w, h, stride, pxPerMm / k);
+                    for (int i = 0; i < found.Count; i++)
+                        result.Add(((int)(found[i].X * k), (int)(found[i].Y * k), (int)(found[i].Width * k), (int)(found[i].Height * k)));
+                    ChipFinderUsed = "the colour rule (no trained photo finder in the models folder yet; it misses chips on grey boards and blue, grey or white chips)";
+                }
             }
             _foundChips[key] = result;
             return result;

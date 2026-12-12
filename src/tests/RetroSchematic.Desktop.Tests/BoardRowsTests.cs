@@ -112,6 +112,10 @@ namespace RetroSchematic.Desktop.Tests
             Assert.That(w.RowsStored, Is.True);
             w.PickReviewBox(11);
             Assert.That(w.ReviewStateText(), Does.Not.Contain("rows are not set"), "after the rows are stored the full code is matched");
+            // no trained photo finder in the models folder yet: finding again runs the colour rule, and says so
+            w.ShowView(MainWindow.ViewFront);
+            Assert.That(w.RunCommand("ui.photo-chip.find"), Is.Null);
+            Assert.That(w.ChipFinderUsed, Does.StartWith("the colour rule"));
             w.Close();
         }
 
