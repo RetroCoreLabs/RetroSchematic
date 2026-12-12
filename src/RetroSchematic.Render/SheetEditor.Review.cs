@@ -52,6 +52,7 @@ namespace RetroSchematic.Render
         public string SetReviewBox(int index, ReviewState state, string? comment, ReviewRect? box, string? text = null, string? code = null, string? type = null)
         {
             Netlist test = NetlistReader.Clone(Root);
+            int filled;
             try
             {
                 if (text != null)
@@ -63,6 +64,8 @@ namespace RetroSchematic.Render
                     ReviewBoxes.SetReading(test, index, code, type, "a person, " + DateTimeOffset.Now.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture), null);
                 }
                 ReviewBoxes.Set(test, index, state, comment, box);
+                // a box drawn by hand and taken back is gone: nothing to carry
+                filled = (test.ReviewBoxes?.Count ?? 0) == Root.ReviewBoxes!.Count ? FillGateTypes(test, index) : 0;
                 ReviewBoxes.Check(test);
             }
             catch (Exception e) when (e is ArgumentException or NetlistException)
@@ -76,7 +79,30 @@ namespace RetroSchematic.Render
             if (removed)
                 return "Review box " + index + ", drawn by hand, is taken away.";
             ReviewBox b = Root.ReviewBoxes![index - 1];
-            return "Review box " + index + " is " + ReviewBoxes.Word(b.State) + (b.Comment != null ? " (" + b.Comment + ")" : "") + ".";
+            return "Review box " + index + " is " + ReviewBoxes.Word(b.State) + (b.Comment != null ? " (" + b.Comment + ")" : "") + "."
+                + (filled > 0 ? " " + filled.ToString(CultureInfo.InvariantCulture) + " gate box(es) at " + b.Code + " got the type " + b.Type + " (still to be checked)." : "");
+        }
+
+        // a chip box settled by a person (accepted or fixed, with code and type): the gate boxes at the
+        // same code that are not checked and have no type get that type, marked as carried over, and
+        // stay not checked so a person still looks at each (Ronny, 2026-12-12); a gate box with a type
+        // of its own is left alone. Returns how many got it
+        private static int FillGateTypes(Netlist n, int index)
+        {
+            ReviewBox chip = n.ReviewBoxes![index - 1];
+            if (chip.Kind != ReviewBoxes.KindChip || (chip.State != ReviewState.Accepted && chip.State != ReviewState.Fixed)
+                || string.IsNullOrEmpty(chip.Code) || string.IsNullOrEmpty(chip.Type))
+                return 0;
+            int filled = 0;
+            for (int i = 0; i < n.ReviewBoxes.Count; i++)
+            {
+                ReviewBox g = n.ReviewBoxes[i];
+                if (g.Kind != ReviewBoxes.KindGate || g.State != ReviewState.NotChecked || g.Code != chip.Code || !string.IsNullOrEmpty(g.Type))
+                    continue;
+                ReviewBoxes.SetReading(n, i + 1, null, chip.Type, "carried from chip box " + index.ToString(CultureInfo.InvariantCulture) + " at " + chip.Code + ", settled by a person", g.Ask);
+                filled++;
+            }
+            return filled;
         }
 
         /// <summary>

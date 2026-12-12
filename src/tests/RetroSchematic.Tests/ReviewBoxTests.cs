@@ -116,6 +116,28 @@ namespace RetroSchematic.Tests
         }
 
         [Test]
+        public void ASettledChipBox_GivesItsTypeToTheGateBoxesAtItsCode_LeftToBeChecked()
+        {
+            Netlist n = Card();
+            n.ReviewBoxes!.Add(new ReviewBox { Source = 1, X = 50, Y = 20, Width = 20, Height = 20, Kind = "gate", Code = "13D", Score = 0.5 });
+            n.ReviewBoxes.Add(new ReviewBox { Source = 1, X = 80, Y = 20, Width = 20, Height = 20, Kind = "gate", Code = "13D", Type = "7400", Score = 0.5 });
+            n.ReviewBoxes.Add(new ReviewBox { Source = 1, X = 110, Y = 20, Width = 20, Height = 20, Kind = "gate", Code = "9A", Score = 0.5 });
+            SheetEditor e = new(n, null) { ReadOnly = false };
+            // not settled yet: nothing is carried
+            e.SetReviewBox(1, ReviewState.NotChecked, null, null);
+            Assert.That(e.Root.ReviewBoxes![2].Type, Is.Null);
+            string said = e.SetReviewBox(1, ReviewState.Accepted, null, null);
+            Assert.That(said, Does.Contain("1 gate box(es) at 13D got the type 7442"));
+            ReviewBox g = e.Root.ReviewBoxes![2];
+            Assert.That((g.Type, g.State), Is.EqualTo(("7442", ReviewState.NotChecked)), "filled, still to be checked");
+            Assert.That(g.ReadBy, Does.Contain("carried from chip box 1"));
+            Assert.That(e.Root.ReviewBoxes[3].Type, Is.EqualTo("7400"), "a gate box with its own type is left alone");
+            Assert.That(e.Root.ReviewBoxes[4].Type, Is.Null, "another code is left alone");
+            e.Undo();
+            Assert.That(e.Root.ReviewBoxes![2].Type, Is.Null, "one undo step takes the verdict and the filling back");
+        }
+
+        [Test]
         public void TheEditor_SetsAVerdictReadOnly_AsOneUndoStep_AndKeepsAPageThatHasBoxes()
         {
             SheetEditor e = new(Card(), null) { ReadOnly = true };
