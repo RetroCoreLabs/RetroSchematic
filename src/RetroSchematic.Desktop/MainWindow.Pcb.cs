@@ -611,7 +611,11 @@ namespace RetroSchematic.Desktop
         private void PickPhotoChip(int index)
         {
             (_, BoardPhoto? photo) = FrontPhoto();
-            _photoChipPicked = photo?.Chips != null && index >= 0 && index < photo.Chips.Count ? index : -1;
+            int now = photo?.Chips != null && index >= 0 && index < photo.Chips.Count ? index : -1;
+            // Fix stays on for the chip being fixed, and ends when another chip is picked
+            if (now != _photoChipPicked)
+                _photoFixArmed = false;
+            _photoChipPicked = now;
             ShowPhotoChipBar();
             RefreshPcb();
         }
@@ -901,6 +905,22 @@ namespace RetroSchematic.Desktop
             PickPhotoChip(-1);
         }
 
+        // the finder's boxes that miss the chips (card 1056: all 15 on bare board, Ronny 2026-12-12) are
+        // taken off so the person starts clean with Add chip; decided chips stay
+        private void OnPhotoChipClear(object? sender, RoutedEventArgs e)
+        {
+            (int index, BoardPhoto? photo) = FrontPhoto();
+            if (index < 0 || photo == null || _session == null)
+                return;
+            int before = photo.Chips?.Count ?? 0;
+            _session.Editor.StorePhotoChips(index, new List<PhotoChip>());
+            int gone = before - (_session.Editor.Root.Photos![index].Chips?.Count ?? 0);
+            ShowEditState();
+            PickPhotoChip(-1);
+            RefreshPcb();
+            StatusText.Text = "Removed " + gone.ToString(System.Globalization.CultureInfo.InvariantCulture) + " boxes not checked from this photo; Add chip draws the chips. Ctrl+Z takes it back, Ctrl+S saves.";
+        }
+
         private void OnPhotoChipAccept(object? sender, RoutedEventArgs e) => SetPhotoChipState(ReviewState.Accepted);
 
         private void OnPhotoChipReject(object? sender, RoutedEventArgs e) => SetPhotoChipState(ReviewState.Rejected);
@@ -1048,16 +1068,27 @@ namespace RetroSchematic.Desktop
             FrontView.PictureMoved += p => HoverPcb(BoardSide.Component, p);
             BackView.PictureMoved += p => HoverPcb(BoardSide.Solder, p);
             FrontView.PictureClicked += p => ClickPcb(BoardSide.Component, p);
-            // Fix and Add chip in the photo check take a drag on the photo while armed
-            FrontView.EditStart = (p, shift) => StartPhotoDrag(p);
-            FrontView.EditMove = MovePhotoDrag;
-            FrontView.EditEnd = EndPhotoDrag;
             BackView.PictureClicked += p => ClickPcb(BoardSide.Solder, p);
-            FrontView.EditStart = (p, shift) => StartPcbDrag(BoardSide.Component, p, shift);
+            // Fix and Add chip in the photo check take a drag on the front photo while armed; any other
+            // drag goes to the board edits (corners, row lines, fingers). These were set one after the
+            // other before 2026-12-12, so the second set replaced the first and Fix moved nothing (Ronny)
+            FrontView.EditStart = (p, shift) => StartPhotoDrag(p) || StartPcbDrag(BoardSide.Component, p, shift);
+            FrontView.EditMove = p =>
+            {
+                if (PhotoDragging)
+                    MovePhotoDrag(p);
+                else
+                    MovePcbDrag(p);
+            };
+            FrontView.EditEnd = () =>
+            {
+                if (PhotoDragging)
+                    EndPhotoDrag();
+                else
+                    EndPcbDrag();
+            };
             BackView.EditStart = (p, shift) => StartPcbDrag(BoardSide.Solder, p, shift);
-            FrontView.EditMove = MovePcbDrag;
             BackView.EditMove = MovePcbDrag;
-            FrontView.EditEnd = EndPcbDrag;
             BackView.EditEnd = EndPcbDrag;
         }
 

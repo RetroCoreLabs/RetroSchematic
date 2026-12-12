@@ -4,11 +4,13 @@
 // RetroCore Labs — https://github.com/RetroCoreLabs
 //
 
+using System.Collections.Generic;
 using System.IO;
 using Avalonia.Controls;
 using Avalonia.Headless.NUnit;
 using NUnit.Framework;
 using RetroSchematic.Desktop;
+using RetroSchematic.Desktop.Controls;
 using RetroSchematic.Model;
 
 namespace RetroSchematic.Tests
@@ -86,11 +88,21 @@ namespace RetroSchematic.Tests
             int x0 = fix.X, y0 = fix.Y;
             Assert.That(w.RunCommand("ui.photo-chip.fix"), Is.Null);
             GridPoint mid = new(fix.X + (fix.Width / 2.0), fix.Y + (fix.Height / 2.0));
-            Assert.That(w.StartPhotoDrag(mid), Is.True, "Fix takes the drag on the photo");
-            w.MovePhotoDrag(new GridPoint(mid.X + 12, mid.Y + 7));
-            w.EndPhotoDrag();
+            // through the photo view's own drag hooks, as the mouse does: before 2026-12-12 the board-corner
+            // drag was hooked on after the photo check and replaced it, so Fix moved nothing (Ronny)
+            ImageView front = w.Front;
+            Assert.That(front.EditStart!(mid, false), Is.True, "Fix takes the drag on the photo");
+            front.EditMove!(new GridPoint(mid.X + 12, mid.Y + 7));
+            front.EditEnd!();
             Assert.That((fix.X, fix.Y, fix.State), Is.EqualTo((x0 + 12, y0 + 7, ReviewState.Fixed)));
-            Assert.That(w.StartPhotoDrag(mid), Is.False, "Fix is used up by one drag; the next drag moves the view");
+            // Fix stays on, as on Original: a second drag at the bottom-right corner sizes the box
+            GridPoint corner = new(fix.X + fix.Width, fix.Y + fix.Height);
+            Assert.That(front.EditStart!(corner, false), Is.True, "Fix is still on after one drag");
+            front.EditMove!(new GridPoint(corner.X + 10, corner.Y + 20));
+            front.EditEnd!();
+            Assert.That((fix.X, fix.Y), Is.EqualTo((x0 + 12, y0 + 7)), "the top-left corner stays");
+            w.RunCommand("ui.photo-chip.next");
+            Assert.That(w.StartPhotoDrag(mid), Is.False, "picking another chip ends Fix");
 
             // Add chip: a drawn box becomes a new chip, verdict "added", picked
             int count = photo.Chips.Count;
@@ -106,6 +118,22 @@ namespace RetroSchematic.Tests
             // the bar is gone on another view
             w.ShowView(MainWindow.ViewDrawing);
             Assert.That(bar.IsVisible, Is.False);
+            w.Close();
+        }
+
+        [AvaloniaTest]
+        public void ClearUnchecked_RemovesTheFindersBoxes_AndKeepsTheDecidedOnes()
+        {
+            MainWindow w = new() { Width = 1400, Height = 900 };
+            w.Show();
+            w.OpenSheet(System.IO.Path.Combine(TestContext.CurrentContext.TestDirectory, "sheets", "nord-10", "1056-process-input.rsc"));
+            w.ShowView(MainWindow.ViewFront);
+            PhotoChip keep = w.Session!.Editor.Root.Photos![0].Chips![0];
+            keep.State = ReviewState.Rejected;
+            Assert.That(w.RunCommand("ui.photo-chip.clear"), Is.Null);
+            List<PhotoChip> left = w.Session.Editor.Root.Photos![0].Chips!;
+            Assert.That(left, Has.Count.EqualTo(1), "only the decided chip stays");
+            Assert.That(left[0].State, Is.EqualTo(ReviewState.Rejected));
             w.Close();
         }
     }

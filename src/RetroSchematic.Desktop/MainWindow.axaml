@@ -716,6 +716,8 @@
                               ToolTip.Tip="Show the chips of one state"/>
                     <Button x:Name="PhotoChipFind" Content="Find chips"
                             ToolTip.Tip="Find the chip bodies on this photo again; every chip you already decided on is kept"/>
+                    <Button x:Name="PhotoChipClear" Content="Clear unchecked"
+                            ToolTip.Tip="Removes every box on this photo that is not checked yet (one undo step); the chips you decided on stay. For a photo where the finder's boxes miss the chips: start clean and use Add chip"/>
                   </StackPanel>
                   <CheckBox x:Name="PhotoCheckHideAccepted" Content="Hide accepted" IsCheckedChanged="OnPhotoCheckFilter"
                             ToolTip.Tip="Leaves the accepted chips out of the list"/>

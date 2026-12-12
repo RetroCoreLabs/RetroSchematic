@@ -216,11 +216,13 @@ namespace RetroSchematic.Desktop
                 StatusText.Text = ex.Message;
                 return 0;
             }
-            _photoFixArmed = false;
+            // as in the chip-box check on Original: the box stays picked and Fix stays on, since one drag
+            // per corner or edge is normal; Accept, Next or picking another chip ends it (Ronny, 2026-12-12)
+            _photoFixArmed = !add;
             _photoAddArmed = false;
             ShowEditState();
             StatusText.Text = (add ? "Chip " + (chip + 1).ToString(CultureInfo.InvariantCulture) + " added at " : "Chip " + (chip + 1).ToString(CultureInfo.InvariantCulture) + " fixed at ")
-                + (code ?? old?.Code ?? "?") + ". Ctrl+S saves.";
+                + (code ?? old?.Code ?? "?") + (add ? "" : ". Drag again to change it; Accept or Next when it is right") + ". Ctrl+S saves.";
             PickPhotoChip(chip);
             return chip + 1;
         }
