@@ -128,12 +128,21 @@ namespace RetroSchematic.Tests
             w.Show();
             w.OpenSheet(System.IO.Path.Combine(TestContext.CurrentContext.TestDirectory, "sheets", "nord-10", "1056-process-input.rsc"));
             w.ShowView(MainWindow.ViewFront);
-            PhotoChip keep = w.Session!.Editor.Root.Photos![0].Chips![0];
-            keep.State = ReviewState.Rejected;
+            // its own chips, not the card's (Ronny checks that photo, so its list changes): one
+            // decided, two the finder left not checked
+            w.Session!.Editor.Root.Photos![0].Chips = new List<PhotoChip>
+            {
+                new() { X = 100, Y = 100, Width = 100, Height = 300, State = ReviewState.Rejected },
+                new() { X = 400, Y = 100, Width = 100, Height = 300 },
+                new() { X = 700, Y = 100, Width = 100, Height = 300 },
+            };
             Assert.That(w.RunCommand("ui.photo-chip.clear"), Is.Null);
             List<PhotoChip> left = w.Session.Editor.Root.Photos![0].Chips!;
             Assert.That(left, Has.Count.EqualTo(1), "only the decided chip stays");
             Assert.That(left[0].State, Is.EqualTo(ReviewState.Rejected));
+            // and the photo stays cleared: no finder boxes come back on it, now that it is looked at
+            w.RunCommand("ui.photo-chip.clear");
+            Assert.That(w.Session.Editor.Root.Photos![0].Chips, Is.Not.Null.And.Count.EqualTo(1));
             w.Close();
         }
     }

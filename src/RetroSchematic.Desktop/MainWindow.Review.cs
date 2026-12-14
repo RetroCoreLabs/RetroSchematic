@@ -1249,7 +1249,9 @@ namespace RetroSchematic.Desktop
                 Text = (text ? b.Text : b.Code) ?? "",
                 Chip = text ? b.Code ?? "" : "",
                 Type = b.Type ?? "",
-                State = ReviewBoxes.Word(b.State),
+                // the list's column is narrow: "to check" for a box nobody decided on yet (a UX review
+                // of the panel, 2026-12-11, found "not-checked" made the column too wide)
+                State = b.State == ReviewState.NotChecked ? "to check" : ReviewBoxes.Word(b.State),
                 Kind = b.Kind + (b.Gate != null ? " " + b.Gate : ""),
                 Page = b.Source,
                 Score = b.Score,

@@ -874,7 +874,12 @@ namespace RetroSchematic.Desktop
             if (state == ReviewState.NotChecked)
                 PickPhotoChip(_photoChipPicked);
             else
+            {
+                // the photo follows to the next chip, as a pick in the list does (Ronny, 2026-12-14:
+                // Reject went on in the list but the photo stayed where it was)
                 NextPhotoChip();
+                ZoomToPhotoChip();
+            }
         }
 
         // the next chip not checked after the one picked, round to the start
@@ -927,7 +932,11 @@ namespace RetroSchematic.Desktop
 
         private void OnPhotoChipReset(object? sender, RoutedEventArgs e) => SetPhotoChipState(ReviewState.NotChecked);
 
-        private void OnPhotoChipNext(object? sender, RoutedEventArgs e) => NextPhotoChip();
+        private void OnPhotoChipNext(object? sender, RoutedEventArgs e)
+        {
+            NextPhotoChip();
+            ZoomToPhotoChip();
+        }
 
         // the chip bodies found on a photo (ChipFinder, on a copy about 1000 pixels wide), in the
         // photo's own pixels; kept per file
@@ -995,10 +1004,33 @@ namespace RetroSchematic.Desktop
                 return marks;
             // chips stored on the photo (found once, then checked) win over finding them again
             List<PhotoChip>? stored = null;
-            for (int p = 0; !fresh && _session.Editor.Root.Photos != null && p < _session.Editor.Root.Photos.Count && stored == null; p++)
+            int photoIndex = -1;
+            for (int p = 0; !fresh && _session.Editor.Root.Photos != null && p < _session.Editor.Root.Photos.Count && photoIndex < 0; p++)
             {
                 if (_session.Editor.Root.Photos[p].File == file)
+                {
+                    photoIndex = p;
                     stored = _session.Editor.Root.Photos[p].Chips;
+                }
+            }
+            // a photo of the card nobody has looked at yet (no chip list), shown in the photo chip check:
+            // the finder's boxes are stored as not checked before they are drawn, so every box on screen
+            // can be fixed, accepted or rejected - a box drawn but not stored could not be touched
+            // (Ronny, 2026-12-13); one undo step. Only while the check is open: only looking at the
+            // photo must not change the card (the settings tests caught that)
+            if (stored == null && photoIndex >= 0 && _view == ViewFront && PhotoCheckPanel.IsVisible)
+            {
+                List<(int X, int Y, int Width, int Height)> guess = FoundChips(file, bitmap, corners);
+                List<PhotoChip> chips = new();
+                for (int i = 0; i < guess.Count; i++)
+                {
+                    GridPoint centre = new(guess[i].X + (guess[i].Width / 2.0), guess[i].Y + (guess[i].Height / 2.0));
+                    GridPoint mm = PcbGrid.FromPhoto(corners, _pcbTemplate.Size, false, scale, centre);
+                    chips.Add(new PhotoChip { X = guess[i].X, Y = guess[i].Y, Width = guess[i].Width, Height = guess[i].Height, Code = PhotoCut.CodeAt(_pcbTemplate, _session.Editor.Root.Pcb, mm) });
+                }
+                _session.Editor.StorePhotoChips(photoIndex, chips);
+                stored = _session.Editor.Root.Photos![photoIndex].Chips;
+                ShowEditState();
             }
             if (stored != null)
             {

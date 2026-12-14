@@ -649,7 +649,8 @@
                     <DataGridTextColumn Header="State" Binding="{Binding State}" SortMemberPath="State" x:DataType="d:ReviewRow"/>
                     <DataGridTextColumn Header="Kind" Binding="{Binding Kind}" SortMemberPath="Kind" x:DataType="d:ReviewRow"/>
                     <DataGridTextColumn Header="Page" Binding="{Binding Page}" SortMemberPath="Page" x:DataType="d:ReviewRow"/>
-                    <DataGridTextColumn Header="Score" Binding="{Binding Score, StringFormat={}{0:0.00}}" SortMemberPath="Score" x:DataType="d:ReviewRow"/>
+                    <!-- how sure the finder was, in percent as the type guesses say it (one scale; 2026-12-11 UX review) -->
+                    <DataGridTextColumn Header="Sure" Binding="{Binding Score, StringFormat={}{0:0%}}" SortMemberPath="Score" x:DataType="d:ReviewRow"/>
                     <DataGridTextColumn Header="Note" Binding="{Binding Comment}" SortMemberPath="Comment" x:DataType="d:ReviewRow"/>
                   </DataGrid.Columns>
                 </DataGrid>

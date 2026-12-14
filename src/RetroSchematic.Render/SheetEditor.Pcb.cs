@@ -183,7 +183,9 @@ namespace RetroSchematic.Render
                 }
                 keep.Add(found[i]);
             }
-            p.Chips = keep.Count == 0 ? null : keep;
+            // an empty list, not null: null means nobody looked at the photo yet, and the window then
+            // shows the finder's guesses again (card 1056 after Clear unchecked, Ronny 2026-12-13)
+            p.Chips = keep;
             Done();
             return keep.Count - decided;
         }
