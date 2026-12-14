@@ -2,8 +2,8 @@
   "format": "nd-netlist",
   "formatVersion": 1,
   "file": {
-    "revision": 12,
-    "modified": "2026-12-12T16:14:18Z"
+    "revision": 15,
+    "modified": "2026-12-14T01:15:29Z"
   },
   "sheet": {
     "id": "2A56",
@@ -154,7 +154,416 @@
         "place": "http://norsk-data.com/hardware/nd-10/nd-322055.html",
         "confidence": "read",
         "quote": "picture nd-322055-1.jpg on the board's page"
-      }
+      },
+      "chips": [
+        {
+          "x": 917,
+          "y": 709,
+          "width": 136,
+          "height": 102,
+          "code": "7?",
+          "state": "rejected",
+          "comment": "not on a chip body (Claude, 2026-12-14)"
+        },
+        {
+          "x": 860,
+          "y": 991,
+          "width": 245,
+          "height": 139,
+          "code": "7?",
+          "state": "rejected",
+          "comment": "not on a chip body (Claude, 2026-12-14)"
+        },
+        {
+          "x": 581,
+          "y": 529,
+          "width": 112,
+          "height": 319,
+          "code": "4A",
+          "type": "SN74155N",
+          "state": "accepted"
+        },
+        {
+          "x": 2293,
+          "y": 515,
+          "width": 111,
+          "height": 193,
+          "code": "17?",
+          "state": "accepted"
+        },
+        {
+          "x": 1920,
+          "y": 518,
+          "width": 216,
+          "height": 145,
+          "code": "15?",
+          "state": "rejected",
+          "comment": "not on a chip body (Claude, 2026-12-14)"
+        },
+        {
+          "x": 2555,
+          "y": 777,
+          "width": 148,
+          "height": 113,
+          "code": "19?",
+          "state": "rejected",
+          "comment": "not on a chip body (Claude, 2026-12-14)"
+        },
+        {
+          "x": 2555,
+          "y": 891,
+          "width": 148,
+          "height": 207,
+          "code": "19?",
+          "state": "rejected",
+          "comment": "not on a chip body (Claude, 2026-12-14)"
+        },
+        {
+          "x": 1911,
+          "y": 911,
+          "width": 185,
+          "height": 145,
+          "code": "14?",
+          "state": "rejected",
+          "comment": "not on a chip body (Claude, 2026-12-14)"
+        },
+        {
+          "x": 2304,
+          "y": 1307,
+          "width": 99,
+          "height": 170,
+          "code": "17?",
+          "state": "rejected",
+          "comment": "not on a chip body (Claude, 2026-12-14)"
+        },
+        {
+          "x": 831,
+          "y": 1529,
+          "width": 136,
+          "height": 293,
+          "code": "6?",
+          "state": "rejected",
+          "comment": "not on a chip body (Claude, 2026-12-14)"
+        },
+        {
+          "x": 572,
+          "y": 1541,
+          "width": 111,
+          "height": 333,
+          "code": "4?",
+          "state": "rejected",
+          "comment": "not on a chip body (Claude, 2026-12-14)"
+        },
+        {
+          "x": 307,
+          "y": 1584,
+          "width": 128,
+          "height": 270,
+          "code": "2?",
+          "state": "rejected",
+          "comment": "not on a chip body (Claude, 2026-12-14)"
+        },
+        {
+          "x": 2555,
+          "y": 2000,
+          "width": 120,
+          "height": 380,
+          "code": "19?",
+          "print": "DM8160N 444",
+          "printBy": "Claude, sure",
+          "state": "fixed",
+          "comment": "box set by Claude from the photo, 2026-12-14"
+        },
+        {
+          "x": 188,
+          "y": 2099,
+          "width": 256,
+          "height": 356,
+          "code": "2?",
+          "state": "rejected",
+          "comment": "not on a chip body (Claude, 2026-12-14)"
+        },
+        {
+          "x": 584,
+          "y": 2384,
+          "width": 108,
+          "height": 190,
+          "code": "4?",
+          "state": "rejected",
+          "comment": "not on a chip body (Claude, 2026-12-14)"
+        },
+        {
+          "x": 165,
+          "y": 500,
+          "width": 120,
+          "height": 335,
+          "print": "SN7432N F7506",
+          "printBy": "Claude, sure",
+          "state": "added",
+          "comment": "box by Claude from the photo, 2026-12-14"
+        },
+        {
+          "x": 840,
+          "y": 500,
+          "width": 115,
+          "height": 340,
+          "print": "74?? (print faint)",
+          "printBy": "Claude, unsure",
+          "state": "added",
+          "comment": "box by Claude from the photo, 2026-12-14"
+        },
+        {
+          "x": 1105,
+          "y": 505,
+          "width": 115,
+          "height": 375,
+          "print": "DM8160N 444",
+          "printBy": "Claude, sure",
+          "state": "added",
+          "comment": "box by Claude from the photo, 2026-12-14"
+        },
+        {
+          "x": 1375,
+          "y": 505,
+          "width": 125,
+          "height": 375,
+          "print": "DM8160N 444",
+          "printBy": "Claude, sure",
+          "state": "added",
+          "comment": "box by Claude from the photo, 2026-12-14"
+        },
+        {
+          "x": 165,
+          "y": 995,
+          "width": 135,
+          "height": 330,
+          "printBy": "Claude, unsure",
+          "state": "added",
+          "comment": "box by Claude from the photo, 2026-12-14; top hidden under two red capacitors, print not readable"
+        },
+        {
+          "x": 585,
+          "y": 990,
+          "width": 115,
+          "height": 335,
+          "print": "SN7408N 7432",
+          "printBy": "Claude, sure",
+          "state": "added",
+          "comment": "box by Claude from the photo, 2026-12-14; 7432 here is the date code (1974 week 32), not the type"
+        },
+        {
+          "x": 850,
+          "y": 1000,
+          "width": 110,
+          "height": 365,
+          "print": "SN74S157N 7418",
+          "printBy": "Claude, sure",
+          "state": "added",
+          "comment": "box by Claude from the photo, 2026-12-14"
+        },
+        {
+          "x": 170,
+          "y": 1515,
+          "width": 115,
+          "height": 380,
+          "print": "SN74132N F7514",
+          "printBy": "Claude, sure",
+          "state": "added",
+          "comment": "box by Claude from the photo, 2026-12-14"
+        },
+        {
+          "x": 980,
+          "y": 1515,
+          "width": 110,
+          "height": 375,
+          "print": "DM8097N 450",
+          "printBy": "Claude, sure",
+          "state": "added",
+          "comment": "box by Claude from the photo, 2026-12-14"
+        },
+        {
+          "x": 1385,
+          "y": 1520,
+          "width": 95,
+          "height": 355,
+          "print": "SN74174N F7510",
+          "printBy": "Claude, sure",
+          "state": "added",
+          "comment": "box by Claude from the photo, 2026-12-14"
+        },
+        {
+          "x": 170,
+          "y": 2110,
+          "width": 130,
+          "height": 355,
+          "print": "SN74123N 7423",
+          "printBy": "Claude, sure",
+          "state": "added",
+          "comment": "box by Claude from the photo, 2026-12-14"
+        },
+        {
+          "x": 585,
+          "y": 2095,
+          "width": 115,
+          "height": 385,
+          "print": "DM8097N 450",
+          "printBy": "Claude, sure",
+          "state": "added",
+          "comment": "box by Claude from the photo, 2026-12-14"
+        },
+        {
+          "x": 850,
+          "y": 2105,
+          "width": 110,
+          "height": 370,
+          "print": "DM8097N 509",
+          "printBy": "Claude, unsure",
+          "state": "added",
+          "comment": "box by Claude from the photo, 2026-12-14"
+        },
+        {
+          "x": 1110,
+          "y": 2105,
+          "width": 115,
+          "height": 365,
+          "print": "DM8097N 450",
+          "printBy": "Claude, sure",
+          "state": "added",
+          "comment": "box by Claude from the photo, 2026-12-14"
+        },
+        {
+          "x": 1380,
+          "y": 2100,
+          "width": 105,
+          "height": 370,
+          "print": "DM8160N 444",
+          "printBy": "Claude, sure",
+          "state": "added",
+          "comment": "box by Claude from the photo, 2026-12-14"
+        },
+        {
+          "x": 2010,
+          "y": 2000,
+          "width": 130,
+          "height": 375,
+          "printBy": "Claude, unsure",
+          "state": "added",
+          "comment": "box by Claude from the photo, 2026-12-14; print worn off, not readable"
+        },
+        {
+          "x": 2300,
+          "y": 2015,
+          "width": 100,
+          "height": 340,
+          "print": "SN74174N F7510",
+          "printBy": "Claude, sure",
+          "state": "added",
+          "comment": "box by Claude from the photo, 2026-12-14"
+        },
+        {
+          "x": 1750,
+          "y": 515,
+          "width": 140,
+          "height": 175,
+          "printBy": "Claude, unsure",
+          "state": "added",
+          "comment": "box by Claude from the photo, 2026-12-14; 8-pin chip under a capacitor, box from its legs"
+        },
+        {
+          "x": 2560,
+          "y": 515,
+          "width": 125,
+          "height": 175,
+          "print": "hp 4360 517",
+          "printBy": "Claude, sure",
+          "state": "added",
+          "comment": "box by Claude from the photo, 2026-12-14"
+        },
+        {
+          "x": 1750,
+          "y": 920,
+          "width": 140,
+          "height": 170,
+          "printBy": "Claude, unsure",
+          "state": "added",
+          "comment": "box by Claude from the photo, 2026-12-14; 8-pin chip under a capacitor, box from its legs"
+        },
+        {
+          "x": 2140,
+          "y": 920,
+          "width": 140,
+          "height": 170,
+          "printBy": "Claude, unsure",
+          "state": "added",
+          "comment": "box by Claude from the photo, 2026-12-14; 8-pin chip under a capacitor, box from its legs"
+        },
+        {
+          "x": 2545,
+          "y": 915,
+          "width": 130,
+          "height": 170,
+          "print": "hp 4360 517",
+          "printBy": "Claude, sure",
+          "state": "added",
+          "comment": "box by Claude from the photo, 2026-12-14"
+        },
+        {
+          "x": 1755,
+          "y": 1310,
+          "width": 135,
+          "height": 170,
+          "printBy": "Claude, unsure",
+          "state": "added",
+          "comment": "box by Claude from the photo, 2026-12-14; 8-pin chip under a capacitor, box from its legs"
+        },
+        {
+          "x": 2145,
+          "y": 1310,
+          "width": 140,
+          "height": 170,
+          "printBy": "Claude, unsure",
+          "state": "added",
+          "comment": "box by Claude from the photo, 2026-12-14; 8-pin chip under a capacitor, box from its legs"
+        },
+        {
+          "x": 2555,
+          "y": 1310,
+          "width": 125,
+          "height": 180,
+          "print": "hp 4360 517",
+          "printBy": "Claude, sure",
+          "state": "added",
+          "comment": "box by Claude from the photo, 2026-12-14"
+        },
+        {
+          "x": 1755,
+          "y": 1705,
+          "width": 135,
+          "height": 185,
+          "printBy": "Claude, unsure",
+          "state": "added",
+          "comment": "box by Claude from the photo, 2026-12-14; 8-pin chip under a capacitor, box from its legs"
+        },
+        {
+          "x": 2140,
+          "y": 1705,
+          "width": 140,
+          "height": 185,
+          "printBy": "Claude, unsure",
+          "state": "added",
+          "comment": "box by Claude from the photo, 2026-12-14; 8-pin chip under a capacitor, box from its legs"
+        },
+        {
+          "x": 2555,
+          "y": 1695,
+          "width": 125,
+          "height": 185,
+          "print": "hp 4360 517",
+          "printBy": "Claude, sure",
+          "state": "added",
+          "comment": "box by Claude from the photo, 2026-12-14"
+        }
+      ]
     },
     {
       "file": "1056-process-input-files/photos/322055-solder-side-A.jpg",
