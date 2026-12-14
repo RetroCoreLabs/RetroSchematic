@@ -2,8 +2,8 @@
   "format": "nd-netlist",
   "formatVersion": 1,
   "file": {
-    "revision": 8,
-    "modified": "2026-12-11T01:42:24Z"
+    "revision": 9,
+    "modified": "2026-12-14T02:49:00Z"
   },
   "sheet": {
     "id": "2A20",
@@ -465,7 +465,8 @@
           "width": 254,
           "height": 109,
           "code": "1?",
-          "state": "not-checked"
+          "state": "rejected",
+          "comment": "bare board and a capacitor, no chip - Claude, 2026-12-14"
         },
         {
           "x": 396,
@@ -473,7 +474,8 @@
           "width": 954,
           "height": 199,
           "code": "6?",
-          "state": "not-checked"
+          "state": "rejected",
+          "comment": "tracks under the edge connector, no chip - Claude, 2026-12-14"
         },
         {
           "x": 141,
@@ -481,7 +483,8 @@
           "width": 1359,
           "height": 428,
           "code": "5?",
-          "state": "not-checked"
+          "state": "rejected",
+          "comment": "one box over a whole row of five chips - Claude, 2026-12-14"
         },
         {
           "x": 141,
@@ -489,7 +492,8 @@
           "width": 1594,
           "height": 1556,
           "code": "6?",
-          "state": "not-checked"
+          "state": "rejected",
+          "comment": "one box over half the board - Claude, 2026-12-14"
         },
         {
           "x": 2413,
@@ -497,7 +501,8 @@
           "width": 167,
           "height": 196,
           "code": "18?",
-          "state": "not-checked"
+          "state": "rejected",
+          "comment": "diodes and a capacitor, no chip - Claude, 2026-12-14"
         },
         {
           "x": 2291,
@@ -505,15 +510,19 @@
           "width": 118,
           "height": 185,
           "code": "17?",
-          "state": "not-checked"
+          "print": "TIL113 TI332",
+          "printBy": "AI reader (Claude), sure",
+          "state": "accepted",
+          "comment": "box checked against the photo by Claude, 2026-12-14"
         },
         {
-          "x": 2447,
-          "y": 515,
-          "width": 254,
-          "height": 321,
+          "x": 2550,
+          "y": 585,
+          "width": 135,
+          "height": 185,
           "code": "18?",
-          "state": "not-checked"
+          "state": "fixed",
+          "comment": "box tightened to the 6-pin chip by Claude, 2026-12-14; print not legible"
         },
         {
           "x": 2074,
@@ -521,7 +530,8 @@
           "width": 133,
           "height": 98,
           "code": "15?",
-          "state": "not-checked"
+          "state": "rejected",
+          "comment": "half of the 74161 at 2155,880, not a chip of its own - Claude, 2026-12-14"
         },
         {
           "x": 2091,
@@ -529,15 +539,19 @@
           "width": 179,
           "height": 190,
           "code": "15?",
-          "state": "not-checked"
+          "state": "rejected",
+          "comment": "lower half of the 74161, box too small - Claude, 2026-12-14"
         },
         {
-          "x": 2372,
-          "y": 1032,
-          "width": 185,
-          "height": 159,
+          "x": 2420,
+          "y": 1080,
+          "width": 120,
+          "height": 150,
           "code": "18?",
-          "state": "not-checked"
+          "print": "MCT2E 7638",
+          "printBy": "AI reader (Claude), sure",
+          "state": "fixed",
+          "comment": "box tightened to the chip by Claude, 2026-12-14"
         },
         {
           "x": 2045,
@@ -545,7 +559,366 @@
           "width": 656,
           "height": 1501,
           "code": "17?",
-          "state": "not-checked"
+          "state": "rejected",
+          "comment": "one box over several chips and the board edge - Claude, 2026-12-14"
+        },
+        {
+          "x": 160,
+          "y": 405,
+          "width": 140,
+          "height": 340,
+          "print": "SN7432N 7410",
+          "printBy": "AI reader (Claude), sure",
+          "state": "added",
+          "comment": "drawn by Claude from the photo, 2026-12-14"
+        },
+        {
+          "x": 430,
+          "y": 410,
+          "width": 140,
+          "height": 365,
+          "print": "DM8098N 349",
+          "printBy": "AI reader (Claude), sure",
+          "state": "added",
+          "comment": "drawn by Claude from the photo, 2026-12-14"
+        },
+        {
+          "x": 705,
+          "y": 455,
+          "width": 125,
+          "height": 340,
+          "print": "SN7404N 7340",
+          "printBy": "AI reader (Claude), sure",
+          "state": "added",
+          "comment": "drawn by Claude from the photo, 2026-12-14"
+        },
+        {
+          "x": 970,
+          "y": 460,
+          "width": 125,
+          "height": 335,
+          "print": "SN7407N 73 18",
+          "printBy": "AI reader (Claude), sure",
+          "state": "added",
+          "comment": "drawn by Claude from the photo, 2026-12-14"
+        },
+        {
+          "x": 1235,
+          "y": 410,
+          "width": 120,
+          "height": 390,
+          "print": "DM8160N 312",
+          "printBy": "AI reader (Claude), sure",
+          "state": "added",
+          "comment": "drawn by Claude from the photo, 2026-12-14"
+        },
+        {
+          "x": 160,
+          "y": 835,
+          "width": 130,
+          "height": 335,
+          "print": "SN74S157N 7340",
+          "printBy": "AI reader (Claude), sure",
+          "state": "added",
+          "comment": "drawn by Claude from the photo, 2026-12-14"
+        },
+        {
+          "x": 440,
+          "y": 810,
+          "width": 130,
+          "height": 380,
+          "print": "DM8098N 350",
+          "printBy": "AI reader (Claude), sure",
+          "state": "added",
+          "comment": "drawn by Claude from the photo, 2026-12-14"
+        },
+        {
+          "x": 705,
+          "y": 860,
+          "width": 125,
+          "height": 335,
+          "print": "SN7404N 7340",
+          "printBy": "AI reader (Claude), sure",
+          "state": "added",
+          "comment": "drawn by Claude from the photo, 2026-12-14"
+        },
+        {
+          "x": 1110,
+          "y": 865,
+          "width": 115,
+          "height": 360,
+          "print": "SN74153N /342",
+          "printBy": "AI reader (Claude), sure",
+          "state": "added",
+          "comment": "drawn by Claude from the photo, 2026-12-14"
+        },
+        {
+          "x": 1370,
+          "y": 880,
+          "width": 120,
+          "height": 335,
+          "print": "SN7442AN 7349",
+          "printBy": "AI reader (Claude), sure",
+          "state": "added",
+          "comment": "drawn by Claude from the photo, 2026-12-14"
+        },
+        {
+          "x": 1630,
+          "y": 905,
+          "width": 110,
+          "height": 330,
+          "print": "SN7408N 7402",
+          "printBy": "AI reader (Claude), sure",
+          "state": "added",
+          "comment": "drawn by Claude from the photo, 2026-12-14"
+        },
+        {
+          "x": 1900,
+          "y": 880,
+          "width": 105,
+          "height": 335,
+          "print": "SN74175N 74 04",
+          "printBy": "AI reader (Claude), sure",
+          "state": "added",
+          "comment": "drawn by Claude from the photo, 2026-12-14"
+        },
+        {
+          "x": 2155,
+          "y": 880,
+          "width": 115,
+          "height": 330,
+          "print": "SN74161N 7349",
+          "printBy": "AI reader (Claude), sure",
+          "state": "added",
+          "comment": "drawn by Claude from the photo, 2026-12-14"
+        },
+        {
+          "x": 165,
+          "y": 1300,
+          "width": 135,
+          "height": 375,
+          "print": "SN74153N 7339",
+          "printBy": "AI reader (Claude), sure",
+          "state": "added",
+          "comment": "drawn by Claude from the photo, 2026-12-14"
+        },
+        {
+          "x": 445,
+          "y": 1300,
+          "width": 115,
+          "height": 375,
+          "print": "SN74153N 7339",
+          "printBy": "AI reader (Claude), sure",
+          "state": "added",
+          "comment": "drawn by Claude from the photo, 2026-12-14"
+        },
+        {
+          "x": 710,
+          "y": 1300,
+          "width": 265,
+          "height": 905,
+          "print": "TMS 6011 NC 7425",
+          "printBy": "AI reader (Claude), sure",
+          "state": "added",
+          "comment": "40-pin UART, drawn by Claude from the photo, 2026-12-14"
+        },
+        {
+          "x": 1115,
+          "y": 1330,
+          "width": 110,
+          "height": 345,
+          "print": "SN7474N 7402",
+          "printBy": "AI reader (Claude), sure",
+          "state": "added",
+          "comment": "drawn by Claude from the photo, 2026-12-14"
+        },
+        {
+          "x": 1370,
+          "y": 1340,
+          "width": 120,
+          "height": 330,
+          "print": "SN7400N 05 74",
+          "printBy": "AI reader (Claude), sure",
+          "state": "added",
+          "comment": "drawn by Claude from the photo, 2026-12-14"
+        },
+        {
+          "x": 1640,
+          "y": 1340,
+          "width": 110,
+          "height": 335,
+          "print": "SN7402N 15 74",
+          "printBy": "AI reader (Claude), sure",
+          "state": "added",
+          "comment": "drawn by Claude from the photo, 2026-12-14"
+        },
+        {
+          "x": 1900,
+          "y": 1340,
+          "width": 105,
+          "height": 340,
+          "print": "SN7474N 7402",
+          "printBy": "AI reader (Claude), sure",
+          "state": "added",
+          "comment": "drawn by Claude from the photo, 2026-12-14"
+        },
+        {
+          "x": 2160,
+          "y": 1340,
+          "width": 110,
+          "height": 330,
+          "print": "SN74197N 7305",
+          "printBy": "AI reader (Claude), sure",
+          "state": "added",
+          "comment": "drawn by Claude from the photo, 2026-12-14"
+        },
+        {
+          "x": 2400,
+          "y": 1385,
+          "width": 130,
+          "height": 150,
+          "print": "CNY17 III",
+          "printBy": "AI reader (Claude), sure",
+          "state": "added",
+          "comment": "6-pin opto coupler, drawn by Claude from the photo, 2026-12-14"
+        },
+        {
+          "x": 170,
+          "y": 1750,
+          "width": 130,
+          "height": 380,
+          "print": "SN74153N /342",
+          "printBy": "AI reader (Claude), sure",
+          "state": "added",
+          "comment": "drawn by Claude from the photo, 2026-12-14"
+        },
+        {
+          "x": 440,
+          "y": 1750,
+          "width": 135,
+          "height": 375,
+          "print": "SN74153N /342",
+          "printBy": "AI reader (Claude), sure",
+          "state": "added",
+          "comment": "drawn by Claude from the photo, 2026-12-14"
+        },
+        {
+          "x": 1110,
+          "y": 1740,
+          "width": 115,
+          "height": 330,
+          "print": "SN7450N 7408",
+          "printBy": "AI reader (Claude), sure",
+          "state": "added",
+          "comment": "drawn by Claude from the photo, 2026-12-14"
+        },
+        {
+          "x": 1370,
+          "y": 1730,
+          "width": 120,
+          "height": 340,
+          "print": "SN7474N 7402",
+          "printBy": "AI reader (Claude), unsure",
+          "state": "added",
+          "comment": "print worn, drawn by Claude from the photo, 2026-12-14"
+        },
+        {
+          "x": 1630,
+          "y": 1735,
+          "width": 120,
+          "height": 330,
+          "print": "SN7404N 7340",
+          "printBy": "AI reader (Claude), sure",
+          "state": "added",
+          "comment": "drawn by Claude from the photo, 2026-12-14"
+        },
+        {
+          "x": 1900,
+          "y": 1700,
+          "width": 105,
+          "height": 370,
+          "print": "SN74197N 7305",
+          "printBy": "AI reader (Claude), sure",
+          "state": "added",
+          "comment": "drawn by Claude from the photo, 2026-12-14"
+        },
+        {
+          "x": 2160,
+          "y": 1690,
+          "width": 115,
+          "height": 375,
+          "print": "SN74197N 7305",
+          "printBy": "AI reader (Claude), sure",
+          "state": "added",
+          "comment": "drawn by Claude from the photo, 2026-12-14"
+        },
+        {
+          "x": 2400,
+          "y": 1690,
+          "width": 130,
+          "height": 335,
+          "print": "SN74132N 7410",
+          "printBy": "AI reader (Claude), sure",
+          "state": "added",
+          "comment": "drawn by Claude from the photo, 2026-12-14"
+        },
+        {
+          "x": 440,
+          "y": 2270,
+          "width": 135,
+          "height": 350,
+          "print": "SN7432N 7410",
+          "printBy": "AI reader (Claude), sure",
+          "state": "added",
+          "comment": "drawn by Claude from the photo, 2026-12-14"
+        },
+        {
+          "x": 705,
+          "y": 2265,
+          "width": 140,
+          "height": 345,
+          "print": "SN7432N 7410",
+          "printBy": "AI reader (Claude), sure",
+          "state": "added",
+          "comment": "drawn by Claude from the photo, 2026-12-14"
+        },
+        {
+          "x": 1110,
+          "y": 2140,
+          "width": 115,
+          "height": 330,
+          "print": "SN7400N 05 74",
+          "printBy": "AI reader (Claude), sure",
+          "state": "added",
+          "comment": "drawn by Claude from the photo, 2026-12-14"
+        },
+        {
+          "x": 1370,
+          "y": 2130,
+          "width": 120,
+          "height": 370,
+          "print": "SN74157N 7344",
+          "printBy": "AI reader (Claude), sure",
+          "state": "added",
+          "comment": "drawn by Claude from the photo, 2026-12-14"
+        },
+        {
+          "x": 1630,
+          "y": 2140,
+          "width": 120,
+          "height": 330,
+          "print": "SN7400N 05",
+          "printBy": "AI reader (Claude), sure",
+          "state": "added",
+          "comment": "drawn by Claude from the photo, 2026-12-14"
+        },
+        {
+          "x": 2400,
+          "y": 2080,
+          "width": 310,
+          "height": 600,
+          "state": "added",
+          "comment": "large chip with no legible print (28-pin or socket), drawn by Claude from the photo, 2026-12-14"
         }
       ]
     },

@@ -2,8 +2,8 @@
   "format": "nd-netlist",
   "formatVersion": 1,
   "file": {
-    "revision": 20,
-    "modified": "2026-12-07T15:53:18Z"
+    "revision": 21,
+    "modified": "2026-12-14T02:47:04Z"
   },
   "sheet": {
     "id": "2A02",
@@ -518,15 +518,16 @@
       ],
       "chips": [
         {
-          "x": 800,
-          "y": 240,
-          "width": 134,
-          "height": 291,
+          "x": 805,
+          "y": 238,
+          "width": 130,
+          "height": 262,
           "code": "8A",
           "cells": "8A",
           "print": "SN7404N G7827",
           "printBy": "AI reader (Claude), sure",
-          "state": "not-checked"
+          "state": "fixed",
+          "comment": "box tightened to the chip by Claude, 2026-12-14"
         },
         {
           "x": 800,
@@ -537,7 +538,8 @@
           "cells": "8B",
           "print": "F 74157PC 7827 INDONESIA",
           "printBy": "AI reader (Claude), sure",
-          "state": "not-checked"
+          "state": "accepted",
+          "comment": "box checked against the photo by Claude, 2026-12-14"
         },
         {
           "x": 800,
@@ -548,7 +550,8 @@
           "cells": "8C",
           "print": "DM8599N DM74189N /750",
           "printBy": "AI reader (Claude), sure",
-          "state": "not-checked"
+          "state": "accepted",
+          "comment": "box checked against the photo by Claude, 2026-12-14"
         },
         {
           "x": 800,
@@ -559,7 +562,8 @@
           "cells": "8D",
           "print": "DM8599N DM74189N /750",
           "printBy": "AI reader (Claude), sure",
-          "state": "not-checked"
+          "state": "accepted",
+          "comment": "box checked against the photo by Claude, 2026-12-14"
         },
         {
           "x": 529,
@@ -570,7 +574,8 @@
           "cells": "5A",
           "print": "DS8831N 7833",
           "printBy": "AI reader (Claude), sure",
-          "state": "not-checked"
+          "state": "accepted",
+          "comment": "box checked against the photo by Claude, 2026-12-14"
         },
         {
           "x": 410,
@@ -581,7 +586,8 @@
           "cells": "4-5B-C",
           "print": "SN74150N M7806",
           "printBy": "AI reader (Claude), sure",
-          "state": "not-checked"
+          "state": "accepted",
+          "comment": "box checked against the photo by Claude, 2026-12-14"
         },
         {
           "x": 410,
@@ -592,7 +598,8 @@
           "cells": "4-5C-D",
           "print": "SN74150N M7806",
           "printBy": "AI reader (Claude), sure",
-          "state": "not-checked"
+          "state": "accepted",
+          "comment": "box checked against the photo by Claude, 2026-12-14"
         },
         {
           "x": 527,
@@ -603,7 +610,8 @@
           "cells": "5E",
           "print": "SN74151AN F 7718",
           "printBy": "AI reader (Claude), sure",
-          "state": "not-checked"
+          "state": "accepted",
+          "comment": "box checked against the photo by Claude, 2026-12-14"
         },
         {
           "x": 1706,
@@ -614,7 +622,8 @@
           "cells": "17A",
           "print": "SN7404N G 7827",
           "printBy": "AI reader (Claude), sure",
-          "state": "not-checked"
+          "state": "accepted",
+          "comment": "box checked against the photo by Claude, 2026-12-14"
         },
         {
           "x": 1513,
@@ -625,7 +634,8 @@
           "cells": "15-16B-C",
           "print": "SN74150N M7806",
           "printBy": "AI reader (Claude), sure",
-          "state": "not-checked"
+          "state": "accepted",
+          "comment": "box checked against the photo by Claude, 2026-12-14"
         },
         {
           "x": 323,
@@ -636,7 +646,8 @@
           "cells": "3A",
           "print": "SN7475N UK 7827",
           "printBy": "AI reader (Claude), sure",
-          "state": "not-checked"
+          "state": "accepted",
+          "comment": "box checked against the photo by Claude, 2026-12-14"
         },
         {
           "x": 129,
@@ -647,7 +658,8 @@
           "cells": "1A-B",
           "print": "F 74157PC 7818 PHILIPPINES",
           "printBy": "AI reader (Claude), sure",
-          "state": "not-checked"
+          "state": "accepted",
+          "comment": "box checked against the photo by Claude, 2026-12-14"
         },
         {
           "x": 1891,
@@ -658,7 +670,8 @@
           "cells": "19A-B",
           "print": "F 74157PC 7827 INDONESIA",
           "printBy": "AI reader (Claude), sure",
-          "state": "not-checked"
+          "state": "accepted",
+          "comment": "box checked against the photo by Claude, 2026-12-14"
         },
         {
           "x": 1000,
@@ -669,7 +682,8 @@
           "cells": "10B",
           "print": "SN74161N UK 7827",
           "printBy": "AI reader (Claude), sure",
-          "state": "not-checked"
+          "state": "accepted",
+          "comment": "box checked against the photo by Claude, 2026-12-14"
         },
         {
           "x": 1000,
@@ -680,7 +694,8 @@
           "cells": "10C",
           "print": "DM8599N DM74189N /730",
           "printBy": "AI reader (Claude), sure",
-          "state": "not-checked"
+          "state": "accepted",
+          "comment": "box checked against the photo by Claude, 2026-12-14"
         },
         {
           "x": 1000,
@@ -691,7 +706,8 @@
           "cells": "10D",
           "print": "DM8599N DM74189N /749",
           "printBy": "AI reader (Claude), sure",
-          "state": "not-checked"
+          "state": "accepted",
+          "comment": "box checked against the photo by Claude, 2026-12-14"
         },
         {
           "x": 1193,
@@ -702,7 +718,8 @@
           "cells": "11-12B",
           "print": "SN74161N UK 7827",
           "printBy": "AI reader (Claude), sure",
-          "state": "not-checked"
+          "state": "accepted",
+          "comment": "box checked against the photo by Claude, 2026-12-14"
         },
         {
           "x": 1193,
@@ -713,7 +730,8 @@
           "cells": "12C",
           "print": "DM8599N DM74189N /730",
           "printBy": "AI reader (Claude), sure",
-          "state": "not-checked"
+          "state": "accepted",
+          "comment": "box checked against the photo by Claude, 2026-12-14"
         },
         {
           "x": 1193,
@@ -724,7 +742,8 @@
           "cells": "12D",
           "print": "DM8599N DM74189N /749",
           "printBy": "AI reader (Claude), sure",
-          "state": "not-checked"
+          "state": "accepted",
+          "comment": "box checked against the photo by Claude, 2026-12-14"
         },
         {
           "x": 121,
@@ -735,7 +754,8 @@
           "cells": "1-2B-C",
           "print": "SN74181N 7836",
           "printBy": "AI reader (Claude), sure",
-          "state": "not-checked"
+          "state": "accepted",
+          "comment": "box checked against the photo by Claude, 2026-12-14"
         },
         {
           "x": 131,
@@ -746,7 +766,8 @@
           "cells": "1D",
           "print": "F 74157PC 7827 INDONESIA",
           "printBy": "AI reader (Claude), sure",
-          "state": "not-checked"
+          "state": "accepted",
+          "comment": "box checked against the photo by Claude, 2026-12-14"
         },
         {
           "x": 1793,
@@ -757,7 +778,8 @@
           "cells": "18-19B-C",
           "print": "SN74181N M7736",
           "printBy": "AI reader (Claude), sure",
-          "state": "not-checked"
+          "state": "accepted",
+          "comment": "box checked against the photo by Claude, 2026-12-14"
         },
         {
           "x": 1502,
@@ -768,7 +790,8 @@
           "cells": "15-16C-D",
           "print": "SN74150N M7806",
           "printBy": "AI reader (Claude), sure",
-          "state": "not-checked"
+          "state": "accepted",
+          "comment": "box checked against the photo by Claude, 2026-12-14"
         },
         {
           "x": 310,
@@ -779,7 +802,8 @@
           "cells": "3E",
           "print": "SN74151AN F 7718",
           "printBy": "AI reader (Claude), sure",
-          "state": "not-checked"
+          "state": "accepted",
+          "comment": "box checked against the photo by Claude, 2026-12-14"
         },
         {
           "x": 806,
@@ -790,7 +814,8 @@
           "cells": "8E",
           "print": "DM8599N DM74189N /729",
           "printBy": "AI reader (Claude), sure",
-          "state": "not-checked"
+          "state": "accepted",
+          "comment": "box checked against the photo by Claude, 2026-12-14"
         },
         {
           "x": 1002,
@@ -801,7 +826,8 @@
           "cells": "10E",
           "print": "DM8599N DM74189N /750",
           "printBy": "AI reader (Claude), sure",
-          "state": "not-checked"
+          "state": "accepted",
+          "comment": "box checked against the photo by Claude, 2026-12-14"
         },
         {
           "x": 1198,
@@ -812,7 +838,8 @@
           "cells": "12E",
           "print": "DM8599N DM74189N /730",
           "printBy": "AI reader (Claude), sure",
-          "state": "not-checked"
+          "state": "accepted",
+          "comment": "box checked against the photo by Claude, 2026-12-14"
         },
         {
           "x": 1504,
@@ -823,7 +850,8 @@
           "cells": "15E",
           "print": "SN74151AN F 7718",
           "printBy": "AI reader (Claude), sure",
-          "state": "not-checked"
+          "state": "accepted",
+          "comment": "box checked against the photo by Claude, 2026-12-14"
         },
         {
           "x": 1696,
@@ -834,7 +862,8 @@
           "cells": "17E",
           "print": "SN74151AN F 7718",
           "printBy": "AI reader (Claude), sure",
-          "state": "not-checked"
+          "state": "accepted",
+          "comment": "box checked against the photo by Claude, 2026-12-14"
         }
       ]
     },
