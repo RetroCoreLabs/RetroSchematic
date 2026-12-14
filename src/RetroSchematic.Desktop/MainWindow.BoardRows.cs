@@ -114,9 +114,13 @@ namespace RetroSchematic.Desktop
             for (int i = 0; chips != null && i < chips.Count; i++)
             {
                 PhotoChip c = chips[i];
-                if (c.State == ReviewState.Rejected || !BoardCheck.ColumnOf(c.Code, out int col))
+                if (c.State == ReviewState.Rejected)
                     continue;
+                // the column from where the box sits on the board, not from its stored code: a chip
+                // drawn by hand or added through MCP may have no code yet (card 1056, 2026-12-14)
                 GridPoint mm = PcbGrid.FromPhoto(_frontCorners, _pcbTemplate.Size, false, _frontScale, new GridPoint(c.X + (c.Width / 2.0), c.Y + (c.Height / 2.0)));
+                if (!BoardCheck.ColumnOf(PhotoCut.CodeAt(_pcbTemplate, n.Pcb, mm), out int col))
+                    continue;
                 at.Add((col, mm.Y));
             }
             List<GridRow>? rows = BoardCheck.RowsFromDrawing(BoardCheck.DrawingCodes(n), at, letters, out int used, out double worst, out string outside);
@@ -248,11 +252,24 @@ namespace RetroSchematic.Desktop
             int index = mine[Math.Clamp(PhotoShown(BoardSide.Component), 0, mine.Count - 1)];
             List<PhotoChip>? chips = n.Photos![index].Chips;
             List<PhotoChip> again = new();
+            // decided chips whose code nobody settled (none, or only the column: "7?") get their code
+            // too - a box accepted or added before the rows were set kept "?" for ever (found
+            // 2026-12-14 on card 1056, whose 31 chips were boxed before it had rows)
+            List<(PhotoChip Chip, string Code)> settle = new();
             for (int i = 0; chips != null && i < chips.Count; i++)
             {
                 PhotoChip c = chips[i];
                 if (c.State != ReviewState.NotChecked)
+                {
+                    if (c.State != ReviewState.Rejected && (c.Code == null || c.Code.EndsWith('?')))
+                    {
+                        GridPoint at = PcbGrid.FromPhoto(_frontCorners, _pcbTemplate.Size, false, _frontScale, new GridPoint(c.X + (c.Width / 2.0), c.Y + (c.Height / 2.0)));
+                        string full = PhotoCut.CodeAt(_pcbTemplate, n.Pcb, at);
+                        if (full.Length > 0 && full != c.Code)
+                            settle.Add((c, full));
+                    }
                     continue;
+                }
                 GridPoint mm = PcbGrid.FromPhoto(_frontCorners, _pcbTemplate.Size, false, _frontScale, new GridPoint(c.X + (c.Width / 2.0), c.Y + (c.Height / 2.0)));
                 string code = PhotoCut.CodeAt(_pcbTemplate, n.Pcb, mm);
                 again.Add(new PhotoChip
@@ -269,8 +286,13 @@ namespace RetroSchematic.Desktop
                     Comment = c.Comment,
                 });
             }
-            if (again.Count > 0)
-                _session.Editor.StorePhotoChips(index, again);
+            if (again.Count == 0 && settle.Count == 0)
+                return;
+            // one undo step: StorePhotoChips keeps the decided chips (the same objects) and takes the
+            // snapshot first, so the codes set on them just after are taken back by the same undo
+            _session.Editor.StorePhotoChips(index, again);
+            for (int i = 0; i < settle.Count; i++)
+                settle[i].Chip.Code = settle[i].Code;
         }
 
         private static string RowsText(List<GridRow> rows)

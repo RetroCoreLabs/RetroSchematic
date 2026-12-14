@@ -746,21 +746,28 @@
                     <TextBlock x:Name="PhotoChipWarning" IsVisible="False" TextWrapping="Wrap" FontWeight="Bold" Foreground="{DynamicResource UiFaultTextBrush}"/>
                     <DockPanel>
                       <TextBlock DockPanel.Dock="Left" Text="Code" VerticalAlignment="Center" Margin="0,0,6,0"/>
-                      <TextBox x:Name="PhotoChipCode" DockPanel.Dock="Left" MinWidth="70" Margin="0,0,10,0"
+                      <TextBox x:Name="PhotoChipCode" LostFocus="OnPhotoChipFieldLeft" DockPanel.Dock="Left" MinWidth="70" Margin="0,0,10,0"
                                ToolTip.Tip="The position code ND gave the chip: filled with the drawing's code when the drawing has a chip at these cells, else the grid's; Accept stores it"/>
                       <TextBlock DockPanel.Dock="Left" Text="Type" VerticalAlignment="Center" Margin="0,0,6,0"/>
-                      <TextBox x:Name="PhotoChipType" DockPanel.Dock="Left" MinWidth="90" Margin="0,0,10,0"
+                      <TextBox x:Name="PhotoChipType" LostFocus="OnPhotoChipFieldLeft" DockPanel.Dock="Left" MinWidth="90" Margin="0,0,10,0"
                                ToolTip.Tip="The type printed on the chip, as you confirm it (74161); filled from the print; Accept stores it"/>
                       <TextBlock DockPanel.Dock="Left" Text="Comment" VerticalAlignment="Center" Margin="0,0,6,0"/>
-                      <TextBox x:Name="PhotoChipComment" AcceptsReturn="True" TextWrapping="Wrap" ToolTip.Tip="What is wrong (stored with the verdict)"/>
+                      <TextBox x:Name="PhotoChipComment" LostFocus="OnPhotoChipFieldLeft" AcceptsReturn="True" TextWrapping="Wrap" ToolTip.Tip="What is wrong (stored with the verdict)"/>
                     </DockPanel>
+                    <!-- what to do, in one line: the buttons alone did not say it (Ronny, 2026-12-14) -->
+                    <TextBlock TextWrapping="Wrap" Foreground="{DynamicResource UiTextMutedBrush}"
+                               Text="Look at the box on the photo. One whole chip in it: Accept. No chip in it: Reject. Chip there but the box is off: Fix box, drag on the photo, then Accept. A chip with no box: Add chip. Typed text is kept when you move on."/>
+                    <!-- the verdict: the same four buttons and keys as every check panel (style guide section 18) -->
                     <WrapPanel>
-                      <Button x:Name="PhotoChipAccept" Content="Accept" Margin="0,0,4,4" ToolTip.Tip="The box holds one whole chip and the type is right (A)"/>
-                      <Button x:Name="PhotoChipReject" Content="Reject" Margin="0,0,4,4" ToolTip.Tip="No chip in the box, or two chips in one box (R)"/>
-                      <Button x:Name="PhotoChipFix" Content="Fix" Margin="0,0,4,4" ToolTip.Tip="Then drag on the photo: inside the box moves it, at a corner sizes it, elsewhere draws the right box (F)"/>
-                      <Button x:Name="PhotoChipAdd" Content="Add chip" Margin="0,0,4,4" ToolTip.Tip="Then drag a box round a chip the finder missed"/>
-                      <Button x:Name="PhotoChipReset" Content="Not checked" Margin="0,0,4,4" ToolTip.Tip="Take the verdict back (U)"/>
-                      <Button x:Name="PhotoChipNext" Content="Next" Margin="0,0,4,4" ToolTip.Tip="Pick the next chip not checked (N)"/>
+                      <Button x:Name="PhotoChipAccept" Content="Accept (A)" Margin="0,0,4,4" ToolTip.Tip="The box holds one whole chip and the type is right"/>
+                      <Button x:Name="PhotoChipReject" Content="Reject (R)" Margin="0,0,4,4" ToolTip.Tip="No chip in the box, or two chips in one box; the finder learns from it"/>
+                      <Button x:Name="PhotoChipReset" Content="Not checked (U)" Margin="0,0,4,4" ToolTip.Tip="Take the verdict back"/>
+                      <Button x:Name="PhotoChipNext" Content="Next (N)" Margin="0,0,4,4" ToolTip.Tip="Pick the next chip not checked; what you typed is kept"/>
+                    </WrapPanel>
+                    <!-- the box itself: change it, or draw a missing one -->
+                    <WrapPanel>
+                      <Button x:Name="PhotoChipFix" Content="Fix box (F)" Margin="0,0,4,4" ToolTip.Tip="Then drag on the photo: inside the box moves it, at a corner sizes it, elsewhere draws the right box"/>
+                      <Button x:Name="PhotoChipAdd" Content="Add chip" Margin="0,0,4,4" ToolTip.Tip="Then drag a box round a chip that has none"/>
                     </WrapPanel>
                   </StackPanel>
                 </Grid>

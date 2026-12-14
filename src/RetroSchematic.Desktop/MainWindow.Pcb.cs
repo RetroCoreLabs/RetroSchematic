@@ -610,6 +610,7 @@ namespace RetroSchematic.Desktop
         // picks one stored chip of the front photo: the bar shows it, the photo marks it
         private void PickPhotoChip(int index)
         {
+            KeepPhotoChipEdits();
             (_, BoardPhoto? photo) = FrontPhoto();
             int now = photo?.Chips != null && index >= 0 && index < photo.Chips.Count ? index : -1;
             // Fix stays on for the chip being fixed, and ends when another chip is picked
@@ -675,6 +676,7 @@ namespace RetroSchematic.Desktop
                 PhotoChipType.Text = "";
                 PhotoChipCode.Text = "";
                 PhotoChipComment.Text = "";
+                _photoChipShown = -1;
                 ShowPhotoChipPins("", "");
                 return;
             }
@@ -691,6 +693,11 @@ namespace RetroSchematic.Desktop
             // the code ND gave the chip: the drawing's, when the drawing has a chip at these cells
             PhotoChipCode.Text = c.State != ReviewState.NotChecked || row.DrawingCode.Length == 0 ? c.Code ?? "" : row.DrawingCode;
             PhotoChipComment.Text = c.Comment ?? "";
+            // what the panel was filled with, so a change typed into it is known and kept on leaving
+            _photoChipShown = _photoChipPicked;
+            _shownType = PhotoChipType.Text;
+            _shownCode = PhotoChipCode.Text;
+            _shownComment = PhotoChipComment.Text;
             ShowPhotoChipDetails(c, row);
             ShowPhotoChipPins(row.CatalogType.Length > 0 ? row.CatalogType : row.Type, row.Type);
             ShowPhotoChipMarking(c.Print);
@@ -870,6 +877,7 @@ namespace RetroSchematic.Desktop
                 StatusText.Text = ex.Message;
                 return;
             }
+            _photoChipShown = -1;
             ShowEditState();
             if (state == ReviewState.NotChecked)
                 PickPhotoChip(_photoChipPicked);
@@ -880,6 +888,40 @@ namespace RetroSchematic.Desktop
                 NextPhotoChip();
                 ZoomToPhotoChip();
             }
+        }
+
+        private void OnPhotoChipFieldLeft(object? sender, RoutedEventArgs e) => KeepPhotoChipEdits();
+
+        // the chip the panel shows and the texts it was filled with (-1: none)
+        private int _photoChipShown = -1;
+        private string? _shownType;
+        private string? _shownCode;
+        private string? _shownComment;
+
+        // a code, type or comment typed into the panel is stored on the chip when the person moves on
+        // (Next, another chip, Save, leaving the box) without a verdict; the verdict stays as it was.
+        // Before, only Accept stored them and Next threw them away (Ronny lost his edits, 2026-12-14)
+        private void KeepPhotoChipEdits()
+        {
+            (int index, BoardPhoto? photo) = FrontPhoto();
+            int chip = _photoChipShown;
+            if (_session == null || photo?.Chips == null || chip < 0 || chip >= photo.Chips.Count)
+                return;
+            string type = (PhotoChipType.Text ?? "").Trim();
+            string code = (PhotoChipCode.Text ?? "").Trim();
+            string comment = (PhotoChipComment.Text ?? "").Trim();
+            bool typeChanged = type != (_shownType ?? "").Trim();
+            bool codeChanged = code != (_shownCode ?? "").Trim();
+            bool commentChanged = comment != (_shownComment ?? "").Trim();
+            if (!typeChanged && !codeChanged && !commentChanged)
+                return;
+            // null keeps the stored value, empty removes it
+            _session.Editor.SetPhotoChip(index, chip, new PhotoChip { Type = typeChanged ? type : null, Code = codeChanged ? code : null, Comment = commentChanged ? comment : null }, null);
+            _shownType = PhotoChipType.Text;
+            _shownCode = PhotoChipCode.Text;
+            _shownComment = PhotoChipComment.Text;
+            ShowEditState();
+            StatusText.Text = "Kept what was typed for chip " + (chip + 1).ToString(System.Globalization.CultureInfo.InvariantCulture) + " (its verdict is unchanged). Ctrl+Z takes it back.";
         }
 
         // the next chip not checked after the one picked, round to the start

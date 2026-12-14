@@ -1044,6 +1044,8 @@ namespace RetroSchematic.Desktop
 
         private void OnSave(object? sender, RoutedEventArgs e)
         {
+            // what is typed in the photo chip panel goes into the card before it is written
+            KeepPhotoChipEdits();
             if (_session?.SheetPath != null)
                 SaveTo(_session.SheetPath);
         }

@@ -92,6 +92,13 @@ namespace RetroSchematic.Desktop.Tests
             MainWindow w = new() { Width = 1700, Height = 900 };
             w.Show();
             w.OpenSheet(Sheet1056);
+            // the colour finder's 15 boxes on this photo (2026-12-12), most on bare board: written here,
+            // not read from the card, because the card's photo has since been checked
+            int[] junk = { 917, 709, 136, 102, 860, 991, 245, 139, 652, 501, 142, 339, 2293, 515, 111, 193, 1920, 518, 216, 145, 2555, 777, 148, 113, 2555, 891, 148, 207, 1911, 911, 185, 145, 2304, 1307, 99, 170, 831, 1529, 136, 293, 572, 1541, 111, 333, 307, 1584, 128, 270, 2555, 2096, 111, 313, 188, 2099, 256, 356, 584, 2384, 108, 190 };
+            List<PhotoChip> boxes = new();
+            for (int i = 0; i < junk.Length; i += 4)
+                boxes.Add(new PhotoChip { X = junk[i], Y = junk[i + 1], Width = junk[i + 2], Height = junk[i + 3] });
+            w.Session!.Editor.Root.Photos![0].Chips = boxes;
             w.ShowView(MainWindow.ViewFront);
             w.SetBoardGrid(true);
             TestContext.Out.WriteLine(w.RowsShownFrom);
@@ -116,6 +123,21 @@ namespace RetroSchematic.Desktop.Tests
             w.ShowView(MainWindow.ViewFront);
             Assert.That(w.RunCommand("ui.photo-chip.find"), Is.Null);
             Assert.That(w.ChipFinderUsed, Does.StartWith("the colour rule"));
+            w.Close();
+        }
+
+        [AvaloniaTest]
+        public void TheCheckedChipsOf1056_GiveRowsSuggestedFromTheDrawing()
+        {
+            // card 1056's photo with its 31 chips boxed by reading the photo (2026-12-14): the rows fitted
+            // to the drawing's codes leave no chip outside, so they are suggested
+            MainWindow w = new() { Width = 1700, Height = 900 };
+            w.Show();
+            w.OpenSheet(Sheet1056);
+            w.ShowView(MainWindow.ViewFront);
+            w.SetBoardGrid(true);
+            TestContext.Out.WriteLine(w.RowsShownFrom);
+            Assert.That(w.RowsShownFrom, Does.StartWith("suggested from the drawing"));
             w.Close();
         }
 

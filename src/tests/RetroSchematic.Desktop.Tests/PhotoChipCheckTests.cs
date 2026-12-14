@@ -145,5 +145,30 @@ namespace RetroSchematic.Tests
             Assert.That(w.Session.Editor.Root.Photos![0].Chips, Is.Not.Null.And.Count.EqualTo(1));
             w.Close();
         }
+
+        [AvaloniaTest]
+        public void TextTypedForAChip_IsKept_WhenNextIsPressedWithoutAVerdict()
+        {
+            // Ronny, 2026-12-14: he changed the code and the comment, pressed Next, and lost both
+            MainWindow w = new() { Width = 1400, Height = 900 };
+            w.Show();
+            w.OpenSheet(System.IO.Path.Combine(TestContext.CurrentContext.TestDirectory, "sheets", "nord-10", "1056-process-input.rsc"));
+            w.Session!.Editor.Root.Photos![0].Chips = new List<PhotoChip>
+            {
+                new() { X = 100, Y = 100, Width = 100, Height = 300 },
+                new() { X = 400, Y = 100, Width = 100, Height = 300 },
+            };
+            w.ShowView(MainWindow.ViewFront);
+            // Next from no pick picks the first chip not checked
+            Assert.That(w.RunCommand("ui.photo-chip.next"), Is.Null);
+            w.FindControl<TextBox>("PhotoChipCode")!.Text = "3C";
+            w.FindControl<TextBox>("PhotoChipComment")!.Text = "under a capacitor";
+            Assert.That(w.RunCommand("ui.photo-chip.next"), Is.Null);
+            PhotoChip first = w.Session.Editor.Root.Photos![0].Chips![0];
+            Assert.That(first.Code, Is.EqualTo("3C"));
+            Assert.That(first.Comment, Is.EqualTo("under a capacitor"));
+            Assert.That(first.State, Is.EqualTo(ReviewState.NotChecked), "keeping the text gives no verdict");
+            w.Close();
+        }
     }
 }
