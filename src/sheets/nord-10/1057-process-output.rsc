@@ -2,8 +2,8 @@
   "format": "nd-netlist",
   "formatVersion": 1,
   "file": {
-    "revision": 17,
-    "modified": "2026-12-23T13:43:19Z"
+    "revision": 18,
+    "modified": "2026-12-23T13:47:02Z"
   },
   "sheet": {
     "id": "2A57",
@@ -892,7 +892,8 @@
           "width": 148,
           "height": 436,
           "code": "1?",
-          "state": "not-checked"
+          "state": "rejected",
+          "comment": "capacitor and board edge, not a chip - Claude, 2026-12-23"
         },
         {
           "x": 97,
@@ -900,7 +901,8 @@
           "width": 243,
           "height": 431,
           "code": "1?",
-          "state": "not-checked"
+          "state": "rejected",
+          "comment": "board edge and pins, not a chip - Claude, 2026-12-23"
         },
         {
           "x": 97,
@@ -908,7 +910,8 @@
           "width": 243,
           "height": 268,
           "code": "1?",
-          "state": "not-checked"
+          "state": "rejected",
+          "comment": "resistor pack and board edge, not a chip - Claude, 2026-12-23"
         },
         {
           "x": 467,
@@ -916,7 +919,8 @@
           "width": 442,
           "height": 1287,
           "code": "5?",
-          "state": "not-checked"
+          "state": "rejected",
+          "comment": "one box over several chips - Claude, 2026-12-23"
         },
         {
           "x": 909,
@@ -924,7 +928,8 @@
           "width": 218,
           "height": 1111,
           "code": "7?",
-          "state": "not-checked"
+          "state": "rejected",
+          "comment": "one box over several chips - Claude, 2026-12-23"
         },
         {
           "x": 909,
@@ -932,7 +937,8 @@
           "width": 218,
           "height": 179,
           "code": "7?",
-          "state": "not-checked"
+          "state": "rejected",
+          "comment": "bare board and pins, not a chip - Claude, 2026-12-23"
         },
         {
           "x": 1128,
@@ -940,7 +946,8 @@
           "width": 1500,
           "height": 1377,
           "code": "14?",
-          "state": "not-checked"
+          "state": "rejected",
+          "comment": "one box over half the board - Claude, 2026-12-23"
         },
         {
           "x": 341,
@@ -948,7 +955,8 @@
           "width": 221,
           "height": 201,
           "code": "3?",
-          "state": "not-checked"
+          "state": "rejected",
+          "comment": "switch block, not a chip - Claude, 2026-12-23"
         },
         {
           "x": 1130,
@@ -956,55 +964,184 @@
           "width": 151,
           "height": 229,
           "code": "9?",
-          "state": "not-checked"
+          "state": "rejected",
+          "comment": "empty socket, no chip in it - Claude, 2026-12-23"
         },
         {
-          "x": 1539,
-          "y": 1894,
-          "width": 173,
-          "height": 229,
+          "x": 1530,
+          "y": 1905,
+          "width": 175,
+          "height": 145,
           "code": "12?",
-          "state": "not-checked"
+          "print": "MCA255 M7725H",
+          "printBy": "AI reader (Claude), sure",
+          "state": "fixed",
+          "comment": "optocoupler - Claude, 2026-12-23"
         },
         {
-          "x": 1836,
-          "y": 1894,
-          "width": 806,
-          "height": 229,
+          "x": 2295,
+          "y": 1905,
+          "width": 190,
+          "height": 145,
           "code": "17?",
-          "state": "not-checked"
+          "print": "MCA255 M7724H",
+          "printBy": "AI reader (Claude), sure",
+          "state": "fixed",
+          "comment": "box covered an empty socket too - Claude, 2026-12-23"
         },
         {
-          "x": 372,
-          "y": 2155,
-          "width": 137,
-          "height": 237,
+          "x": 385,
+          "y": 2135,
+          "width": 115,
+          "height": 330,
           "code": "3?",
-          "state": "not-checked"
+          "print": "SN74123N F 7836",
+          "printBy": "AI reader (Claude), sure",
+          "state": "fixed",
+          "comment": "Claude, 2026-12-23"
         },
         {
-          "x": 579,
-          "y": 2155,
-          "width": 187,
-          "height": 237,
+          "x": 645,
+          "y": 2125,
+          "width": 130,
+          "height": 330,
           "code": "5?",
-          "state": "not-checked"
+          "print": "SN74368AN G7836",
+          "printBy": "AI reader (Claude), unsure",
+          "state": "fixed",
+          "comment": "date code faint - Claude, 2026-12-23"
         },
         {
-          "x": 1519,
-          "y": 2155,
-          "width": 193,
-          "height": 237,
+          "x": 1530,
+          "y": 2250,
+          "width": 175,
+          "height": 160,
           "code": "12?",
-          "state": "not-checked"
+          "print": "MCA255 M7726H",
+          "printBy": "AI reader (Claude), unsure",
+          "state": "fixed",
+          "comment": "optocoupler - Claude, 2026-12-23"
         },
         {
-          "x": 1883,
-          "y": 2155,
-          "width": 615,
-          "height": 237,
+          "x": 1910,
+          "y": 2250,
+          "width": 185,
+          "height": 160,
           "code": "16?",
-          "state": "not-checked"
+          "print": "MCA255 M7725H",
+          "printBy": "AI reader (Claude), sure",
+          "state": "fixed",
+          "comment": "box spanned two optocouplers - Claude, 2026-12-23"
+        },
+        {
+          "x": 395,
+          "y": 475,
+          "width": 110,
+          "height": 330,
+          "print": "SN74174N F7818",
+          "printBy": "AI reader (Claude), sure",
+          "state": "added",
+          "comment": "missed by the finder - Claude, 2026-12-23"
+        },
+        {
+          "x": 655,
+          "y": 475,
+          "width": 110,
+          "height": 330,
+          "print": "SN74174N F7818",
+          "printBy": "AI reader (Claude), sure",
+          "state": "added",
+          "comment": "missed by the finder - Claude, 2026-12-23"
+        },
+        {
+          "x": 915,
+          "y": 480,
+          "width": 110,
+          "height": 325,
+          "print": "SN74174N F7818",
+          "printBy": "AI reader (Claude), sure",
+          "state": "added",
+          "comment": "missed by the finder - Claude, 2026-12-23"
+        },
+        {
+          "x": 1175,
+          "y": 460,
+          "width": 110,
+          "height": 380,
+          "print": "DM8160N 837",
+          "printBy": "AI reader (Claude), unsure",
+          "state": "added",
+          "comment": "missed by the finder, print faint - Claude, 2026-12-23"
+        },
+        {
+          "x": 395,
+          "y": 1020,
+          "width": 110,
+          "height": 325,
+          "print": "no print visible",
+          "printBy": "AI reader (Claude), unsure",
+          "state": "added",
+          "comment": "missed by the finder, blank top - Claude, 2026-12-23"
+        },
+        {
+          "x": 660,
+          "y": 1020,
+          "width": 110,
+          "height": 330,
+          "print": "no print visible",
+          "printBy": "AI reader (Claude), unsure",
+          "state": "added",
+          "comment": "missed by the finder, blank top - Claude, 2026-12-23"
+        },
+        {
+          "x": 920,
+          "y": 1025,
+          "width": 105,
+          "height": 325,
+          "print": "F 7406PC 7322 INDONESIA",
+          "printBy": "AI reader (Claude), unsure",
+          "state": "added",
+          "comment": "missed by the finder, print faint - Claude, 2026-12-23"
+        },
+        {
+          "x": 1175,
+          "y": 1025,
+          "width": 110,
+          "height": 370,
+          "print": "DM8160N 837",
+          "printBy": "AI reader (Claude), sure",
+          "state": "added",
+          "comment": "missed by the finder - Claude, 2026-12-23"
+        },
+        {
+          "x": 1140,
+          "y": 2265,
+          "width": 170,
+          "height": 140,
+          "print": "MCA255 M7726H",
+          "printBy": "AI reader (Claude), unsure",
+          "state": "added",
+          "comment": "missed by the finder, optocoupler - Claude, 2026-12-23"
+        },
+        {
+          "x": 2295,
+          "y": 1565,
+          "width": 190,
+          "height": 140,
+          "print": "MCA255 M7724H",
+          "printBy": "AI reader (Claude), unsure",
+          "state": "added",
+          "comment": "missed by the finder, optocoupler - Claude, 2026-12-23"
+        },
+        {
+          "x": 2300,
+          "y": 2250,
+          "width": 190,
+          "height": 160,
+          "print": "MCA255 M7724H",
+          "printBy": "AI reader (Claude), unsure",
+          "state": "added",
+          "comment": "missed by the finder, optocoupler - Claude, 2026-12-23"
         }
       ]
     },
