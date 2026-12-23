@@ -2,8 +2,8 @@
   "format": "nd-netlist",
   "formatVersion": 1,
   "file": {
-    "revision": 9,
-    "modified": "2026-12-23T13:04:16Z"
+    "revision": 10,
+    "modified": "2026-12-23T13:06:07Z"
   },
   "sheet": {
     "id": "2A26",
@@ -435,7 +435,8 @@
           "width": 167,
           "height": 170,
           "code": "1?",
-          "state": "not-checked"
+          "state": "rejected",
+          "comment": "capacitor - Claude, 2026-12-23"
         },
         {
           "x": 167,
@@ -443,7 +444,8 @@
           "width": 121,
           "height": 321,
           "code": "1?",
-          "state": "not-checked"
+          "state": "rejected",
+          "comment": "bare board, row of holes - Claude, 2026-12-23"
         },
         {
           "x": 2448,
@@ -451,15 +453,19 @@
           "width": 225,
           "height": 101,
           "code": "18?",
-          "state": "not-checked"
+          "state": "rejected",
+          "comment": "capacitors and resistor - Claude, 2026-12-23"
         },
         {
-          "x": 2425,
-          "y": 584,
-          "width": 260,
-          "height": 506,
+          "x": 2435,
+          "y": 535,
+          "width": 110,
+          "height": 330,
           "code": "18?",
-          "state": "not-checked"
+          "print": "SN74132N 75",
+          "printBy": "AI reader (Claude), sure",
+          "state": "fixed",
+          "comment": "box was much too big - Claude, 2026-12-23"
         },
         {
           "x": 141,
@@ -467,7 +473,8 @@
           "width": 217,
           "height": 211,
           "code": "1?",
-          "state": "not-checked"
+          "state": "rejected",
+          "comment": "capacitor and transistor - Claude, 2026-12-23"
         },
         {
           "x": 1852,
@@ -475,7 +482,8 @@
           "width": 179,
           "height": 136,
           "code": "14?",
-          "state": "not-checked"
+          "state": "rejected",
+          "comment": "bare board and a transistor - Claude, 2026-12-23"
         },
         {
           "x": 2150,
@@ -483,15 +491,249 @@
           "width": 133,
           "height": 107,
           "code": "16?",
-          "state": "not-checked"
+          "state": "rejected",
+          "comment": "bare board and a transistor - Claude, 2026-12-23"
         },
         {
-          "x": 1626,
-          "y": 1108,
-          "width": 1105,
-          "height": 1094,
+          "x": 1635,
+          "y": 1115,
+          "width": 110,
+          "height": 335,
           "code": "15?",
-          "state": "not-checked"
+          "print": "7414 SN74S04N",
+          "printBy": "AI reader (Claude), sure",
+          "state": "fixed",
+          "comment": "huge box over many chips; kept the top-left one - Claude, 2026-12-23"
+        },
+        {
+          "x": 575,
+          "y": 530,
+          "width": 110,
+          "height": 340,
+          "print": "9N32/7432 PCF7529",
+          "printBy": "AI reader (Claude), sure",
+          "state": "added",
+          "comment": "Claude, 2026-12-23"
+        },
+        {
+          "x": 835,
+          "y": 555,
+          "width": 110,
+          "height": 335,
+          "print": "SN74155N 74 44",
+          "printBy": "AI reader (Claude), sure",
+          "state": "added",
+          "comment": "Claude, 2026-12-23"
+        },
+        {
+          "x": 1115,
+          "y": 535,
+          "width": 110,
+          "height": 330,
+          "print": "N7486A",
+          "printBy": "AI reader (Claude), unsure",
+          "state": "added",
+          "comment": "print faint - Claude, 2026-12-23"
+        },
+        {
+          "x": 1380,
+          "y": 540,
+          "width": 110,
+          "height": 330,
+          "print": "S7429 N7430A",
+          "printBy": "AI reader (Claude), sure",
+          "state": "added",
+          "comment": "Claude, 2026-12-23"
+        },
+        {
+          "x": 1635,
+          "y": 535,
+          "width": 110,
+          "height": 335,
+          "print": "SN7408N 75 37",
+          "printBy": "AI reader (Claude), sure",
+          "state": "added",
+          "comment": "Claude, 2026-12-23"
+        },
+        {
+          "x": 1890,
+          "y": 535,
+          "width": 110,
+          "height": 330,
+          "print": "9N02/7402 PCF7512",
+          "printBy": "AI reader (Claude), sure",
+          "state": "added",
+          "comment": "Claude, 2026-12-23"
+        },
+        {
+          "x": 2180,
+          "y": 535,
+          "width": 105,
+          "height": 330,
+          "print": "9N02/7402 PCF7512",
+          "printBy": "AI reader (Claude), sure",
+          "state": "added",
+          "comment": "Claude, 2026-12-23"
+        },
+        {
+          "x": 305,
+          "y": 1115,
+          "width": 115,
+          "height": 340,
+          "print": "SN7408N 75 37",
+          "printBy": "AI reader (Claude), sure",
+          "state": "added",
+          "comment": "Claude, 2026-12-23"
+        },
+        {
+          "x": 575,
+          "y": 1115,
+          "width": 115,
+          "height": 340,
+          "print": "7414 SN74S04N",
+          "printBy": "AI reader (Claude), unsure",
+          "state": "added",
+          "comment": "Claude, 2026-12-23"
+        },
+        {
+          "x": 845,
+          "y": 1115,
+          "width": 120,
+          "height": 360,
+          "print": "DS8831N 537",
+          "printBy": "AI reader (Claude), sure",
+          "state": "added",
+          "comment": "Claude, 2026-12-23"
+        },
+        {
+          "x": 1120,
+          "y": 1140,
+          "width": 105,
+          "height": 335,
+          "print": "SN74S157N 75 49",
+          "printBy": "AI reader (Claude), sure",
+          "state": "added",
+          "comment": "Claude, 2026-12-23"
+        },
+        {
+          "x": 1385,
+          "y": 1115,
+          "width": 110,
+          "height": 340,
+          "print": "9N74/7474PC QHF7514",
+          "printBy": "AI reader (Claude), sure",
+          "state": "added",
+          "comment": "Claude, 2026-12-23"
+        },
+        {
+          "x": 1890,
+          "y": 1130,
+          "width": 110,
+          "height": 335,
+          "print": "93175/74175 PCF7416",
+          "printBy": "AI reader (Claude), sure",
+          "state": "added",
+          "comment": "Claude, 2026-12-23"
+        },
+        {
+          "x": 2175,
+          "y": 1130,
+          "width": 110,
+          "height": 335,
+          "print": "93175/74175 PCF7416",
+          "printBy": "AI reader (Claude), sure",
+          "state": "added",
+          "comment": "Claude, 2026-12-23"
+        },
+        {
+          "x": 2435,
+          "y": 1135,
+          "width": 110,
+          "height": 315,
+          "print": "SN74157N 75 37",
+          "printBy": "AI reader (Claude), sure",
+          "state": "added",
+          "comment": "Claude, 2026-12-23"
+        },
+        {
+          "x": 580,
+          "y": 1785,
+          "width": 120,
+          "height": 335,
+          "print": "9N74/7474PC QNF7514",
+          "printBy": "AI reader (Claude), sure",
+          "state": "added",
+          "comment": "Claude, 2026-12-23"
+        },
+        {
+          "x": 850,
+          "y": 1790,
+          "width": 110,
+          "height": 335,
+          "print": "SN7438N F 7518",
+          "printBy": "AI reader (Claude), sure",
+          "state": "added",
+          "comment": "Claude, 2026-12-23"
+        },
+        {
+          "x": 1115,
+          "y": 1785,
+          "width": 115,
+          "height": 370,
+          "print": "DS8831N 537",
+          "printBy": "AI reader (Claude), sure",
+          "state": "added",
+          "comment": "Claude, 2026-12-23"
+        },
+        {
+          "x": 1365,
+          "y": 1785,
+          "width": 120,
+          "height": 370,
+          "print": "DS8831N 537",
+          "printBy": "AI reader (Claude), sure",
+          "state": "added",
+          "comment": "Claude, 2026-12-23"
+        },
+        {
+          "x": 1635,
+          "y": 1795,
+          "width": 110,
+          "height": 335,
+          "print": "SN74153N 75 00",
+          "printBy": "AI reader (Claude), sure",
+          "state": "added",
+          "comment": "Claude, 2026-12-23"
+        },
+        {
+          "x": 1900,
+          "y": 1795,
+          "width": 110,
+          "height": 335,
+          "print": "SN74153N 75 09",
+          "printBy": "AI reader (Claude), sure",
+          "state": "added",
+          "comment": "Claude, 2026-12-23"
+        },
+        {
+          "x": 2170,
+          "y": 1795,
+          "width": 115,
+          "height": 335,
+          "print": "SN74157N 75 37",
+          "printBy": "AI reader (Claude), sure",
+          "state": "added",
+          "comment": "Claude, 2026-12-23"
+        },
+        {
+          "x": 2440,
+          "y": 1795,
+          "width": 110,
+          "height": 335,
+          "print": "SN74123N F 7523",
+          "printBy": "AI reader (Claude), sure",
+          "state": "added",
+          "comment": "Claude, 2026-12-23"
         }
       ]
     },
