@@ -1737,3 +1737,20 @@ Looked for the logic diagrams of prints 3105, 3107 and 3111 and did not find the
   logic diagram.
 
 The three card files stay without pages. Needed: a scan of each logic diagram.
+
+## B52 - card 3108 (PIOC 256): no drawing pages found in the local scans (opened 2026-12-23)
+
+Looked for the logic diagram of print 3108 and did not find it:
+
+- no file with 3108 in its name in the local document scans, the OCR output folder or the network
+  archive;
+- the PIOC manual ND-02.003.01 exists in four files. The hardware reference manual (108 pages) and
+  its 9-page drawings extract hold the logic diagrams of print 3101 (board 324001, card F, print
+  E) - those are now card 3101's pages. The pre-release manual of April 1982 (98 pages) also holds
+  print 3101 (board 324001, an earlier card letter; title block read on PDF page 25); that scan is
+  sharper than the one stored for 3101. The 11-page pre-release file has hand sketches only;
+- "ND-12.023.02 General Purpose Interface Bus" mentions the number 3108 once in its text; the
+  place was not read.
+
+The card file `sheets/nd-100/3108-n-100-pioc-256.rsc` stays without pages. Needed: a scan of the
+3108 logic diagram.
