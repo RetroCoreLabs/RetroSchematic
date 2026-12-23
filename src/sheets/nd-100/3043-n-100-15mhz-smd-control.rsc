@@ -2,8 +2,8 @@
   "format": "nd-netlist",
   "formatVersion": 1,
   "file": {
-    "revision": 11,
-    "modified": "2026-12-23T20:55:02Z"
+    "revision": 12,
+    "modified": "2026-12-23T21:17:16Z"
   },
   "sheet": {
     "id": "3043",
@@ -5631,7 +5631,7 @@
     },
     {
       "source": 6,
-      "x": 1520,
+      "x": 1530,
       "y": 1983,
       "width": 68,
       "height": 285,
@@ -7424,7 +7424,7 @@
     },
     {
       "source": 6,
-      "x": 1513,
+      "x": 1528,
       "y": 1505,
       "width": 65,
       "height": 355,
@@ -7437,7 +7437,7 @@
     },
     {
       "source": 6,
-      "x": 1900,
+      "x": 1910,
       "y": 2080,
       "width": 65,
       "height": 378,
