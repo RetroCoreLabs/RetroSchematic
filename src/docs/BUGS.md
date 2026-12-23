@@ -1717,3 +1717,23 @@ Looked for the logic diagrams of prints 3096 and 3109 and did not find them:
 The card files `sheets/nd-100/3096-n-100-octobus-mpm-line-driver.rsc` and
 `sheets/nd-100/3109-n-100-mpm-line-driver.rsc` stay without pages. Needed: a scan of each logic
 diagram, or a look through the drawing pages of the two ND-5000 manuals.
+
+B45, fourth case (2026-12-23): card 3106 (board 324006) is refused the same way - the catalogue
+names `324006-Component Side - PCB Version C.jpg`, which is not in the catalogue folder for 324006.
+Card 3106 has its six drawing pages and its review boxes, but no board facts and no photos.
+
+## B51 - cards 3105 (8-terminal telex interface), 3107 (8 terminal) and 3111 (8-terminal interface with FIFO): no drawing pages found in the local scans (opened 2026-12-23)
+
+Looked for the logic diagrams of prints 3105, 3107 and 3111 and did not find them:
+
+- no file with one of the three numbers in its name in the local document scans, the OCR output
+  folder or the network archive (file name search, five folder levels deep);
+- the file names of the device manuals in the ND-11 and ND-12 folders of the local scans name no
+  terminal interface manual. Four files with number-only names were opened: ND-110017-A1,
+  ND-110230-A1 and ND-110326-A1 (4 pages each, no text layer, pages not looked at) and ND-12.023
+  (General Purpose Interface Bus, text search: none of the three numbers);
+- "ND-06.026.1 ND-110 Functional Description" has a figure "The 8-Terminal Interface (3107)" in
+  its switch-setting appendix (list of figures, page 220). That is a switch drawing, not the
+  logic diagram.
+
+The three card files stay without pages. Needed: a scan of each logic diagram.
