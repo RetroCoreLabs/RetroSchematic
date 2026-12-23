@@ -1564,3 +1564,19 @@ Effect: premark stops at page 4, so pages 4 AND 5 of card 3010 have no review bo
 card cannot be reviewed to the end. Two defects to fix: the analyser on this page, and
 premark giving up on every later page when one page fails. The MCP error also hides the
 message the CLI shows.
+
+## B43 - review: accepting a gate box keeps the reader's wrong chip type, and it cannot be cleared (opened 2026-12-23)
+
+When the page reader guesses a chip type for a gate box (for example 75154, 74157, 7417 or
+8835 - the type of a chip it read nearby), `set_review_box` with state `accepted` and a new
+position code keeps that guessed type. Passing `type` as an empty string is ignored: the box
+still reports the old type. So an accepted box can carry a type that the drawing does not show.
+
+Seen on card 3013 (sheet 5A48, source 5): boxes 205 (20A), 208 (20A), 238 (27G) and 243 (27G)
+are accepted LS gates but report type 75154. Earlier pages of the same card have more of the
+same kind (for example 114, 176, 186, 193, 211, 214, 228); not yet counted one by one.
+
+Effect: the review feeds training with a wrong type on these boxes, and anything built from
+the accepted boxes would get a wrong part. Fix: a way to clear the type in `set_review_box`
+(and in the review panel), and decide whether a new position code should drop a type the
+reader took from a different chip.
