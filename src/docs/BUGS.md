@@ -1513,3 +1513,19 @@ right 104, wrong 14). Five cards: chip types right 97 -> 100 of 198, wrong stays
 `Nord10FiveCards` test writes each box's app type to the file named by RECOG_DUMP, so the
 network can be measured together with the app's own types. Still open: the 8831s on 1042 the
 detector calls "not" (they get 7404 from the list), 1041 18D, 1041 4A, 1057's small parts list.
+
+## B41 - card 3004: chip types written on the drawing that the chip catalogue does not have (opened 2026-12-23)
+
+The review tool refuses a type that has no `catalog/chips/<type>.json`, so these boxes on card
+3004 (10 MB disk controller) are accepted with their position code and NO type; the comment on
+each box names the type written on the drawing. Each needs its catalogue file, made from its
+datasheet, and then the type set on the box.
+
+ - 9403 (FIFO, 16 x 4): 10C, 8C, 10E, 8E on sheet 5A12.
+ - 74LS299 (8-bit shift/storage register): 13G, 14H on sheet 5A12.
+ - 74LS257 (quad 2-to-1 multiplexer, three-state): 12B, 11B on sheet 5A12.
+ - 74LS158 (quad 2-to-1 multiplexer, inverting): 2G, 10G on sheet 5A11.
+ - 74LS365 (hex bus driver): 15A on sheet 5A09, 17H on sheet 5A10.
+
+Also open on 5A12: the gate with inputs CF, RSTAT and RFT (pins 9, 10, 11 to 8) has its position
+written as "H" only, the digit is not legible on the scan, so the box has no code.
