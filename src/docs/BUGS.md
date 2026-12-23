@@ -1730,7 +1730,7 @@ Looked for the logic diagrams of prints 3105, 3107 and 3111 and did not find the
   folder or the network archive (file name search, five folder levels deep);
 - the file names of the device manuals in the ND-11 and ND-12 folders of the local scans name no
   terminal interface manual. Four files with number-only names were opened: ND-110017-A1,
-  ND-110230-A1 and ND-110326-A1 (4 pages each, no text layer, pages not looked at) and ND-12.023
+  ND-110230-A1 and ND-110326-A1 (4 pages each; looked at: product sheets for a magnetic tape drive, an optical disk drive and a SCSI fixed disk drive, no drawings) and ND-12.023
   (General Purpose Interface Bus, text search: none of the three numbers);
 - "ND-06.026.1 ND-110 Functional Description" has a figure "The 8-Terminal Interface (3107)" in
   its switch-setting appendix (list of figures, page 220). That is a switch drawing, not the

@@ -105,8 +105,10 @@ namespace RetroSchematic.Tests
         [Test]
         public void Detect_FactsOnlyCard_HasLinkedPhotosAndNoDrawing()
         {
-            // 3101 PIOC: facts only (3094 was the example until its five ND sheets were stored, 2026-12-09)
-            Netlist n = NetlistReader.ReadFile(Path.Combine(Sheets, "nd-100", "3101-n-100-pioc.rsc"));
+            // 3105 8-terminal telex interface: facts only, no drawing found in the local scans (BUGS.md B51).
+            // 3094 was the example until its five ND sheets were stored (2026-12-09), then 3101 PIOC until
+            // its five drawing pages and photos were imported (2026-12-23).
+            Netlist n = NetlistReader.ReadFile(Path.Combine(Sheets, "nd-100", "3105-n-100-8-term-telex-if.rsc"));
             CardFacts f = CardFacts.Detect(n);
             Assert.That(f.ComponentPhoto, Is.EqualTo(CardHas.Linked));
             Assert.That(f.SolderPhoto, Is.EqualTo(CardHas.Linked));
