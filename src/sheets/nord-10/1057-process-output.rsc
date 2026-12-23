@@ -2,8 +2,8 @@
   "format": "nd-netlist",
   "formatVersion": 1,
   "file": {
-    "revision": 15,
-    "modified": "2026-12-11T01:42:10Z"
+    "revision": 16,
+    "modified": "2026-12-23T13:38:38Z"
   },
   "sheet": {
     "id": "2A57",
@@ -176,7 +176,10 @@
           "width": 117,
           "height": 192,
           "code": "18?",
-          "state": "not-checked"
+          "print": "MCA255 7418",
+          "printBy": "AI reader (Claude), unsure",
+          "state": "accepted",
+          "comment": "optocoupler, print worn - Claude, 2026-12-23"
         },
         {
           "x": 1598,
@@ -184,7 +187,10 @@
           "width": 103,
           "height": 189,
           "code": "12?",
-          "state": "not-checked"
+          "print": "MCA255 7418",
+          "printBy": "AI reader (Claude), sure",
+          "state": "accepted",
+          "comment": "optocoupler - Claude, 2026-12-23"
         },
         {
           "x": 1985,
@@ -192,7 +198,10 @@
           "width": 108,
           "height": 189,
           "code": "15?",
-          "state": "not-checked"
+          "print": "MCA255",
+          "printBy": "AI reader (Claude), unsure",
+          "state": "accepted",
+          "comment": "optocoupler, print worn - Claude, 2026-12-23"
         },
         {
           "x": 700,
@@ -200,7 +209,10 @@
           "width": 100,
           "height": 331,
           "code": "5?",
-          "state": "not-checked"
+          "print": "SN7406N 7349",
+          "printBy": "AI reader (Claude), sure",
+          "state": "accepted",
+          "comment": "Claude, 2026-12-23"
         },
         {
           "x": 962,
@@ -208,31 +220,43 @@
           "width": 97,
           "height": 326,
           "code": "7?",
-          "state": "not-checked"
+          "print": "SN7406N 7410",
+          "printBy": "AI reader (Claude), sure",
+          "state": "accepted",
+          "comment": "Claude, 2026-12-23"
         },
         {
-          "x": 2356,
+          "x": 2370,
           "y": 1160,
-          "width": 133,
-          "height": 189,
+          "width": 120,
+          "height": 195,
           "code": "18?",
-          "state": "not-checked"
+          "print": "MCA255 7418",
+          "printBy": "AI reader (Claude), unsure",
+          "state": "fixed",
+          "comment": "optocoupler - Claude, 2026-12-23"
         },
         {
-          "x": 449,
-          "y": 1151,
-          "width": 103,
-          "height": 170,
+          "x": 435,
+          "y": 1000,
+          "width": 110,
+          "height": 325,
           "code": "3?",
-          "state": "not-checked"
+          "print": "SN7406N 7410",
+          "printBy": "AI reader (Claude), sure",
+          "state": "fixed",
+          "comment": "box was the lower half only - Claude, 2026-12-23"
         },
         {
-          "x": 1570,
-          "y": 1160,
-          "width": 133,
-          "height": 198,
+          "x": 1595,
+          "y": 1165,
+          "width": 110,
+          "height": 190,
           "code": "12?",
-          "state": "not-checked"
+          "print": "MCA255 7418",
+          "printBy": "AI reader (Claude), sure",
+          "state": "fixed",
+          "comment": "optocoupler - Claude, 2026-12-23"
         },
         {
           "x": 1983,
@@ -240,7 +264,10 @@
           "width": 108,
           "height": 189,
           "code": "15?",
-          "state": "not-checked"
+          "print": "MCA255 7418",
+          "printBy": "AI reader (Claude), sure",
+          "state": "accepted",
+          "comment": "optocoupler - Claude, 2026-12-23"
         },
         {
           "x": 1988,
@@ -248,15 +275,21 @@
           "width": 105,
           "height": 186,
           "code": "15?",
-          "state": "not-checked"
+          "print": "MCA255 7418",
+          "printBy": "AI reader (Claude), sure",
+          "state": "accepted",
+          "comment": "optocoupler - Claude, 2026-12-23"
         },
         {
-          "x": 2376,
-          "y": 1500,
-          "width": 175,
+          "x": 2370,
+          "y": 1510,
+          "width": 120,
           "height": 195,
           "code": "18?",
-          "state": "not-checked"
+          "print": "MCA255 7418",
+          "printBy": "AI reader (Claude), unsure",
+          "state": "fixed",
+          "comment": "optocoupler - Claude, 2026-12-23"
         },
         {
           "x": 1598,
@@ -264,7 +297,10 @@
           "width": 111,
           "height": 186,
           "code": "12?",
-          "state": "not-checked"
+          "print": "MCA255 7418",
+          "printBy": "AI reader (Claude), sure",
+          "state": "accepted",
+          "comment": "optocoupler - Claude, 2026-12-23"
         },
         {
           "x": 697,
@@ -272,7 +308,8 @@
           "width": 119,
           "height": 284,
           "code": "5?",
-          "state": "not-checked"
+          "state": "rejected",
+          "comment": "row of glass diodes, not a chip - Claude, 2026-12-23"
         },
         {
           "x": 959,
@@ -280,23 +317,30 @@
           "width": 108,
           "height": 125,
           "code": "7?",
-          "state": "not-checked"
+          "state": "rejected",
+          "comment": "row of glass diodes, not a chip - Claude, 2026-12-23"
         },
         {
-          "x": 2379,
-          "y": 1877,
-          "width": 119,
-          "height": 161,
+          "x": 2375,
+          "y": 1855,
+          "width": 115,
+          "height": 190,
           "code": "18?",
-          "state": "not-checked"
+          "print": "MCA255 7418",
+          "printBy": "AI reader (Claude), unsure",
+          "state": "fixed",
+          "comment": "optocoupler - Claude, 2026-12-23"
         },
         {
-          "x": 1988,
-          "y": 1846,
-          "width": 131,
-          "height": 214,
+          "x": 1975,
+          "y": 1855,
+          "width": 110,
+          "height": 200,
           "code": "15?",
-          "state": "not-checked"
+          "print": "MCA230 7345",
+          "printBy": "AI reader (Claude), sure",
+          "state": "fixed",
+          "comment": "optocoupler - Claude, 2026-12-23"
         },
         {
           "x": 1213,
@@ -304,7 +348,10 @@
           "width": 105,
           "height": 192,
           "code": "9?",
-          "state": "not-checked"
+          "print": "MCA255 7418",
+          "printBy": "AI reader (Claude), sure",
+          "state": "accepted",
+          "comment": "optocoupler - Claude, 2026-12-23"
         },
         {
           "x": 1606,
@@ -312,15 +359,21 @@
           "width": 105,
           "height": 195,
           "code": "12?",
-          "state": "not-checked"
+          "print": "MCA255 7418",
+          "printBy": "AI reader (Claude), unsure",
+          "state": "accepted",
+          "comment": "optocoupler - Claude, 2026-12-23"
         },
         {
-          "x": 661,
-          "y": 2075,
-          "width": 153,
-          "height": 379,
+          "x": 695,
+          "y": 2080,
+          "width": 110,
+          "height": 375,
           "code": "5?",
-          "state": "not-checked"
+          "print": "DM8098N 414",
+          "printBy": "AI reader (Claude), sure",
+          "state": "fixed",
+          "comment": "Claude, 2026-12-23"
         },
         {
           "x": 440,
@@ -328,15 +381,21 @@
           "width": 103,
           "height": 334,
           "code": "3?",
-          "state": "not-checked"
+          "print": "SN74123N 7345",
+          "printBy": "AI reader (Claude), sure",
+          "state": "accepted",
+          "comment": "Claude, 2026-12-23"
         },
         {
-          "x": 2381,
-          "y": 2175,
-          "width": 122,
-          "height": 217,
+          "x": 2375,
+          "y": 2195,
+          "width": 115,
+          "height": 195,
           "code": "18?",
-          "state": "not-checked"
+          "print": "MCA255 7418",
+          "printBy": "AI reader (Claude), unsure",
+          "state": "fixed",
+          "comment": "optocoupler - Claude, 2026-12-23"
         },
         {
           "x": 1598,
@@ -344,7 +403,10 @@
           "width": 114,
           "height": 186,
           "code": "12?",
-          "state": "not-checked"
+          "print": "MCA255 7418",
+          "printBy": "AI reader (Claude), sure",
+          "state": "accepted",
+          "comment": "optocoupler - Claude, 2026-12-23"
         },
         {
           "x": 1991,
@@ -352,7 +414,10 @@
           "width": 114,
           "height": 195,
           "code": "15?",
-          "state": "not-checked"
+          "print": "MCA255 7418",
+          "printBy": "AI reader (Claude), unsure",
+          "state": "accepted",
+          "comment": "optocoupler - Claude, 2026-12-23"
         },
         {
           "x": 1216,
@@ -360,7 +425,60 @@
           "width": 105,
           "height": 189,
           "code": "9?",
-          "state": "not-checked"
+          "print": "MCA255 7418",
+          "printBy": "AI reader (Claude), sure",
+          "state": "accepted",
+          "comment": "optocoupler - Claude, 2026-12-23"
+        },
+        {
+          "x": 420,
+          "y": 460,
+          "width": 115,
+          "height": 330,
+          "print": "SN74174N 7402",
+          "printBy": "AI reader (Claude), sure",
+          "state": "added",
+          "comment": "missed by the finder - Claude, 2026-12-23"
+        },
+        {
+          "x": 690,
+          "y": 460,
+          "width": 110,
+          "height": 330,
+          "print": "SN74174N 7402",
+          "printBy": "AI reader (Claude), sure",
+          "state": "added",
+          "comment": "missed by the finder - Claude, 2026-12-23"
+        },
+        {
+          "x": 945,
+          "y": 460,
+          "width": 110,
+          "height": 330,
+          "print": "SN74174N 7402",
+          "printBy": "AI reader (Claude), sure",
+          "state": "added",
+          "comment": "missed by the finder - Claude, 2026-12-23"
+        },
+        {
+          "x": 1205,
+          "y": 435,
+          "width": 105,
+          "height": 370,
+          "print": "DM8160N 312",
+          "printBy": "AI reader (Claude), sure",
+          "state": "added",
+          "comment": "missed by the finder - Claude, 2026-12-23"
+        },
+        {
+          "x": 1210,
+          "y": 995,
+          "width": 105,
+          "height": 365,
+          "print": "DM8160N 312",
+          "printBy": "AI reader (Claude), sure",
+          "state": "added",
+          "comment": "missed by the finder - Claude, 2026-12-23"
         }
       ]
     },
