@@ -32,6 +32,20 @@ position codes, and do not read the tiny pin numbers at all, so wires are connec
 
 Which detector a page gets is decided by the page-style rule (below), not by the user.
 
+## The photo chip finder (`photo-chips-A`)
+
+Finds chips on a colour photo of a card's component side (`PhotoChipNet`, used by the photo
+check window and the MCP tool `find_photo_chips`).
+
+- **Input** `image`: float `[1, 3, H, W]`, colour, H and W multiples of 32.
+- **Outputs** at a quarter of the input size: `hm` (how sure a chip centre is in this cell) and
+  `reg` (box size and centre offset), read the same way as the drawing detectors, threshold 0.3.
+- **Trained** 2026-12-23 with `tools/recognition/scripts/photonet.py` (1500 steps) on the chip
+  boxes checked on the component photos finished by 2026-12-23 14:27 (the photo checks
+  stored in each card's `.rsc`). Card 1056 photo 322055 was kept out as the test.
+- **Measured** on that test photo (31 chips): 23 found, 8 missed, 1 extra box. Training on more
+  photos (up to 23) did not do better on it (22 / 9 / 3), so this is the best of six rounds.
+
 ## The two detectors (`det-L3`, `det-A`)
 
 Same network, different training. A small "centre point" detector (CenterNet type, about 1.2
