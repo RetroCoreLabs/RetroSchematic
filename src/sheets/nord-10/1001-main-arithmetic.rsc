@@ -2,8 +2,8 @@
   "format": "nd-netlist",
   "formatVersion": 1,
   "file": {
-    "revision": 6,
-    "modified": "2026-11-29T22:38:56Z"
+    "revision": 7,
+    "modified": "2026-12-23T22:42:50Z"
   },
   "sheet": {
     "id": "2A01",
@@ -234,377 +234,603 @@
   "reviewBoxes": [
     {
       "source": 1,
-      "x": 1936,
-      "y": 952,
-      "width": 128,
-      "height": 641,
+      "x": 1945,
+      "y": 1000,
+      "width": 108,
+      "height": 474,
       "kind": "chip",
-      "code": "10B",
+      "code": "9-10B",
       "type": "74181",
+      "readBy": "a person, 2026-12-23",
       "score": 0.642,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "written 9/10B on the drawing: one chip over two positions",
+      "found": {
+        "x": 1936,
+        "y": 952,
+        "width": 128,
+        "height": 641
+      }
     },
     {
       "source": 1,
-      "x": 2191,
-      "y": 348,
-      "width": 123,
-      "height": 595,
+      "x": 2198,
+      "y": 385,
+      "width": 108,
+      "height": 474,
       "kind": "chip",
-      "code": "7B",
-      "type": "7417",
+      "code": "3-4B",
+      "type": "74181",
+      "readBy": "a person, 2026-12-23",
       "score": 0.633,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "written 3/4B on the drawing: one chip over two positions",
+      "found": {
+        "x": 2191,
+        "y": 348,
+        "width": 123,
+        "height": 595
+      }
     },
     {
       "source": 1,
-      "x": 1301,
-      "y": 244,
-      "width": 117,
-      "height": 609,
+      "x": 1308,
+      "y": 375,
+      "width": 106,
+      "height": 334,
       "kind": "chip",
-      "code": "16B",
-      "type": "7411",
+      "code": "15-16B",
+      "type": "74100",
+      "readBy": "a person, 2026-12-23",
       "score": 0.809,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "written 15/16B on the drawing: one chip over two positions",
+      "found": {
+        "x": 1301,
+        "y": 244,
+        "width": 117,
+        "height": 609
+      }
     },
     {
       "source": 1,
-      "x": 2407,
-      "y": 986,
-      "width": 121,
-      "height": 573,
+      "x": 2413,
+      "y": 1003,
+      "width": 108,
+      "height": 474,
       "kind": "chip",
-      "code": "7B",
-      "type": "7416",
+      "code": "12-13B",
+      "type": "74181",
+      "readBy": "a person, 2026-12-23",
       "score": 0.558,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "written 12/13B on the drawing: one chip over two positions",
+      "found": {
+        "x": 2407,
+        "y": 986,
+        "width": 121,
+        "height": 573
+      }
     },
     {
       "source": 1,
-      "x": 2666,
-      "y": 372,
-      "width": 116,
-      "height": 549,
+      "x": 2673,
+      "y": 388,
+      "width": 106,
+      "height": 473,
       "kind": "chip",
-      "code": "17B",
-      "type": "7417",
+      "code": "6-7B",
+      "type": "74181",
+      "readBy": "a person, 2026-12-23",
       "score": 0.595,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "written 6/7B on the drawing: one chip over two positions",
+      "found": {
+        "x": 2666,
+        "y": 372,
+        "width": 116,
+        "height": 549
+      }
     },
     {
       "source": 1,
       "x": 1783,
-      "y": 257,
-      "width": 103,
-      "height": 589,
+      "y": 378,
+      "width": 106,
+      "height": 333,
       "kind": "chip",
-      "code": "19B",
+      "code": "18-19B",
+      "type": "74100",
+      "readBy": "a person, 2026-12-23",
       "score": 0.801,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "written 18/19B on the drawing: one chip over two positions",
+      "found": {
+        "x": 1783,
+        "y": 257,
+        "width": 103,
+        "height": 589
+      }
     },
     {
       "source": 1,
-      "x": 834,
-      "y": 274,
-      "width": 106,
-      "height": 534,
+      "x": 831,
+      "y": 372,
+      "width": 108,
+      "height": 332,
       "kind": "chip",
-      "code": "2B",
-      "type": "7474",
+      "code": "3-4D",
+      "type": "74198",
+      "readBy": "a person, 2026-12-23",
       "score": 0.716,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "written 3/4D on the drawing: one chip over two positions",
+      "found": {
+        "x": 834,
+        "y": 274,
+        "width": 106,
+        "height": 534
+      }
+    },
+    {
+      "source": 1,
+      "x": 486,
+      "y": 370,
+      "width": 108,
+      "height": 334,
+      "kind": "chip",
+      "code": "16-17D",
+      "type": "74198",
+      "readBy": "a person, 2026-12-23",
+      "score": 0.484,
+      "finder": "det-L3, 2026-11-29",
+      "state": "fixed",
+      "comment": "written 16/17D on the drawing: one chip over two positions",
+      "found": {
+        "x": 480,
+        "y": 321,
+        "width": 111,
+        "height": 440
+      }
     },
     {
       "source": 1,
       "x": 480,
-      "y": 321,
-      "width": 111,
-      "height": 440,
-      "kind": "chip",
-      "code": "16A",
-      "score": 0.484,
-      "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
-    },
-    {
-      "source": 1,
-      "x": 482,
-      "y": 901,
-      "width": 112,
-      "height": 332,
+      "y": 932,
+      "width": 108,
+      "height": 240,
       "kind": "chip",
       "code": "1C",
-      "type": "7451",
+      "readBy": "a person, 2026-12-23",
       "score": 0.429,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "8-input selector; the type reads 74151 or 74251, the third digit is written over at the chip and in the parts list (16 of them): left open",
+      "found": {
+        "x": 482,
+        "y": 901,
+        "width": 112,
+        "height": 332
+      }
     },
     {
       "source": 1,
-      "x": 824,
-      "y": 910,
-      "width": 114,
-      "height": 314,
+      "x": 825,
+      "y": 932,
+      "width": 108,
+      "height": 240,
       "kind": "chip",
       "code": "1D",
       "score": 0.403,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "8-input selector; the type reads 74151 or 74251, the third digit is written over at the chip and in the parts list (16 of them): left open",
+      "found": {
+        "x": 824,
+        "y": 910,
+        "width": 114,
+        "height": 314
+      }
     },
     {
       "source": 1,
-      "x": 1510,
-      "y": 1285,
-      "width": 114,
-      "height": 299,
+      "x": 1515,
+      "y": 1315,
+      "width": 106,
+      "height": 237,
       "kind": "chip",
       "code": "9E",
-      "type": "7411",
+      "readBy": "a person, 2026-12-23",
       "score": 0.597,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "8-input selector; the type reads 74151 or 74251, the third digit is written over at the chip and in the parts list (16 of them): left open",
+      "found": {
+        "x": 1510,
+        "y": 1285,
+        "width": 114,
+        "height": 299
+      }
     },
     {
       "source": 1,
-      "x": 2995,
-      "y": 1004,
-      "width": 90,
-      "height": 379,
+      "x": 2998,
+      "y": 1020,
+      "width": 84,
+      "height": 316,
       "kind": "chip",
       "code": "6D",
+      "type": "74174",
+      "readBy": "a person, 2026-12-23",
       "score": 0.874,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "found": {
+        "x": 2995,
+        "y": 1004,
+        "width": 90,
+        "height": 379
+      }
     },
     {
       "source": 1,
-      "x": 1511,
-      "y": 922,
-      "width": 113,
-      "height": 292,
+      "x": 1515,
+      "y": 937,
+      "width": 108,
+      "height": 240,
       "kind": "chip",
-      "code": "3E",
+      "readBy": "a person, 2026-12-23",
       "score": 0.519,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "selector for B3. The code reads 3E or 9E (the first digit is filled in); 9E is also written, clearly, at the selector for B7, so the code is left empty. Type 74151 or 74251, third digit written over: left open",
+      "found": {
+        "x": 1511,
+        "y": 922,
+        "width": 113,
+        "height": 292
+      }
     },
     {
       "source": 1,
-      "x": 473,
-      "y": 1301,
-      "width": 116,
-      "height": 275,
+      "x": 480,
+      "y": 1310,
+      "width": 106,
+      "height": 240,
       "kind": "chip",
       "code": "5E",
       "score": 0.382,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "8-input selector; the type reads 74151 or 74251, the third digit is written over at the chip and in the parts list (16 of them): left open",
+      "found": {
+        "x": 473,
+        "y": 1301,
+        "width": 116,
+        "height": 275
+      }
     },
     {
       "source": 1,
-      "x": 2223,
-      "y": 1541,
-      "width": 113,
-      "height": 271,
+      "x": 2238,
+      "y": 1545,
+      "width": 78,
+      "height": 292,
       "kind": "chip",
       "code": "6C",
+      "type": "7442",
+      "readBy": "a person, 2026-12-23",
       "score": 0.483,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "found": {
+        "x": 2223,
+        "y": 1541,
+        "width": 113,
+        "height": 271
+      }
     },
     {
       "source": 1,
-      "x": 1516,
-      "y": 1669,
-      "width": 98,
-      "height": 309,
+      "x": 1510,
+      "y": 1692,
+      "width": 106,
+      "height": 240,
       "kind": "chip",
       "code": "15E",
-      "type": "7451",
+      "readBy": "a person, 2026-12-23",
       "score": 0.689,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "8-input selector; the type reads 74151 or 74251, the third digit is written over at the chip and in the parts list (16 of them): left open",
+      "found": {
+        "x": 1516,
+        "y": 1669,
+        "width": 98,
+        "height": 309
+      }
     },
     {
       "source": 1,
-      "x": 1170,
-      "y": 2038,
-      "width": 98,
-      "height": 304,
+      "x": 1163,
+      "y": 2059,
+      "width": 106,
+      "height": 240,
       "kind": "chip",
       "code": "19D",
       "score": 0.639,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "8-input selector; the type reads 74151 or 74251, the third digit is written over at the chip and in the parts list (16 of them): left open",
+      "found": {
+        "x": 1170,
+        "y": 2038,
+        "width": 98,
+        "height": 304
+      }
     },
     {
       "source": 1,
-      "x": 822,
-      "y": 2043,
-      "width": 102,
-      "height": 289,
+      "x": 820,
+      "y": 2055,
+      "width": 106,
+      "height": 240,
       "kind": "chip",
       "code": "19E",
-      "type": "7474",
+      "readBy": "a person, 2026-12-23",
       "score": 0.694,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "8-input selector; the type reads 74151 or 74251, the third digit is written over at the chip and in the parts list (16 of them): left open",
+      "found": {
+        "x": 822,
+        "y": 2043,
+        "width": 102,
+        "height": 289
+      }
     },
     {
       "source": 1,
-      "x": 1511,
-      "y": 2045,
-      "width": 100,
-      "height": 291,
+      "x": 1508,
+      "y": 2062,
+      "width": 106,
+      "height": 240,
       "kind": "chip",
       "code": "19C",
       "score": 0.602,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "8-input selector; the type reads 74151 or 74251, the third digit is written over at the chip and in the parts list (16 of them): left open; the drawing notes that this selector doubles as latch for BB",
+      "found": {
+        "x": 1511,
+        "y": 2045,
+        "width": 100,
+        "height": 291
+      }
     },
     {
       "source": 1,
-      "x": 1170,
-      "y": 1304,
-      "width": 105,
-      "height": 276,
+      "x": 1172,
+      "y": 1310,
+      "width": 106,
+      "height": 240,
       "kind": "chip",
       "code": "8D",
       "score": 0.443,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "8-input selector; the type reads 74151 or 74251, the third digit is written over at the chip and in the parts list (16 of them): left open",
+      "found": {
+        "x": 1170,
+        "y": 1304,
+        "width": 105,
+        "height": 276
+      }
     },
     {
       "source": 1,
-      "x": 826,
-      "y": 1669,
-      "width": 101,
-      "height": 280,
+      "x": 822,
+      "y": 1682,
+      "width": 108,
+      "height": 240,
       "kind": "chip",
       "code": "12D",
       "score": 0.41,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "8-input selector; the type reads 74151 or 74251, the third digit is written over at the chip and in the parts list (16 of them): left open",
+      "found": {
+        "x": 826,
+        "y": 1669,
+        "width": 101,
+        "height": 280
+      }
     },
     {
       "source": 1,
-      "x": 1169,
-      "y": 1679,
-      "width": 100,
-      "height": 281,
+      "x": 1166,
+      "y": 1689,
+      "width": 106,
+      "height": 240,
       "kind": "chip",
       "code": "13E",
-      "type": "7451",
+      "readBy": "a person, 2026-12-23",
       "score": 0.519,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "8-input selector; the type reads 74151 or 74251, the third digit is written over at the chip and in the parts list (16 of them): left open",
+      "found": {
+        "x": 1169,
+        "y": 1679,
+        "width": 100,
+        "height": 281
+      }
     },
     {
       "source": 1,
-      "x": 2581,
-      "y": 1617,
-      "width": 76,
-      "height": 369,
+      "x": 2583,
+      "y": 1622,
+      "width": 80,
+      "height": 320,
       "kind": "chip",
-      "code": "4D",
+      "code": "14D",
+      "type": "74174",
+      "readBy": "a person, 2026-12-23",
       "score": 0.917,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "found": {
+        "x": 2581,
+        "y": 1617,
+        "width": 76,
+        "height": 369
+      }
     },
     {
       "source": 1,
-      "x": 1845,
-      "y": 1644,
-      "width": 73,
-      "height": 374,
+      "x": 1843,
+      "y": 1665,
+      "width": 78,
+      "height": 318,
       "kind": "chip",
       "code": "1B",
+      "type": "74182",
+      "readBy": "a person, 2026-12-23",
       "score": 0.743,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "found": {
+        "x": 1845,
+        "y": 1644,
+        "width": 73,
+        "height": 374
+      }
     },
     {
       "source": 1,
-      "x": 482,
-      "y": 1679,
-      "width": 98,
-      "height": 274,
+      "x": 475,
+      "y": 1682,
+      "width": 108,
+      "height": 240,
       "kind": "chip",
       "code": "11E",
-      "type": "74151",
+      "readBy": "a person, 2026-12-23",
       "score": 0.428,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "8-input selector; the type reads 74151 or 74251, the third digit is written over at the chip and in the parts list (16 of them): left open",
+      "found": {
+        "x": 482,
+        "y": 1679,
+        "width": 98,
+        "height": 274
+      }
     },
     {
       "source": 1,
-      "x": 2230,
-      "y": 1874,
-      "width": 79,
-      "height": 338,
+      "x": 2236,
+      "y": 1889,
+      "width": 78,
+      "height": 294,
       "kind": "chip",
       "code": "14C",
+      "type": "7442",
+      "readBy": "a person, 2026-12-23",
       "score": 0.895,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "found": {
+        "x": 2230,
+        "y": 1874,
+        "width": 79,
+        "height": 338
+      }
     },
     {
       "source": 1,
-      "x": 824,
-      "y": 1312,
+      "x": 825,
+      "y": 1310,
       "width": 106,
-      "height": 253,
+      "height": 240,
       "kind": "chip",
       "code": "7E",
-      "type": "7411",
+      "readBy": "a person, 2026-12-23",
       "score": 0.447,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "8-input selector; the type reads 74151 or 74251, the third digit is written over at the chip and in the parts list (16 of them): left open",
+      "found": {
+        "x": 824,
+        "y": 1312,
+        "width": 106,
+        "height": 253
+      }
     },
     {
       "source": 1,
-      "x": 476,
-      "y": 2057,
-      "width": 103,
-      "height": 252,
+      "x": 473,
+      "y": 2055,
+      "width": 108,
+      "height": 240,
       "kind": "chip",
       "code": "17E",
-      "type": "7417",
+      "readBy": "a person, 2026-12-23",
       "score": 0.699,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "8-input selector; the type reads 74151 or 74251, the third digit is written over at the chip and in the parts list (16 of them): left open",
+      "found": {
+        "x": 476,
+        "y": 2057,
+        "width": 103,
+        "height": 252
+      }
     },
     {
       "source": 1,
       "x": 2996,
-      "y": 1442,
-      "width": 75,
-      "height": 338,
+      "y": 1437,
+      "width": 84,
+      "height": 318,
       "kind": "chip",
-      "code": "13D",
+      "code": "10D",
+      "type": "74174",
+      "readBy": "a person, 2026-12-23",
       "score": 0.919,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "found": {
+        "x": 2996,
+        "y": 1442,
+        "width": 75,
+        "height": 338
+      }
     },
     {
       "source": 1,
-      "x": 1176,
-      "y": 940,
-      "width": 105,
+      "x": 1172,
+      "y": 932,
+      "width": 108,
       "height": 240,
       "kind": "chip",
       "code": "1E",
       "score": 0.318,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "8-input selector; the type reads 74151 or 74251, the third digit is written over at the chip and in the parts list (16 of them): left open",
+      "found": {
+        "x": 1176,
+        "y": 940,
+        "width": 105,
+        "height": 240
+      }
     },
     {
       "source": 1,
@@ -614,9 +840,12 @@
       "height": 76,
       "kind": "gate",
       "gate": "and",
+      "code": "1A",
+      "type": "7437",
+      "readBy": "a person, 2026-12-23",
       "score": 0.407,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "accepted"
     },
     {
       "source": 1,
@@ -626,9 +855,12 @@
       "height": 69,
       "kind": "gate",
       "gate": "and",
+      "code": "1A",
+      "type": "7437",
+      "readBy": "a person, 2026-12-23",
       "score": 0.384,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "accepted"
     },
     {
       "source": 1,
@@ -638,10 +870,12 @@
       "height": 57,
       "kind": "gate",
       "gate": "nand",
-      "code": "1A",
+      "code": "12C",
+      "type": "7437",
+      "readBy": "a person, 2026-12-23",
       "score": 0.776,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "accepted"
     },
     {
       "source": 1,
@@ -651,10 +885,12 @@
       "height": 54,
       "kind": "gate",
       "gate": "nand",
-      "code": "18A",
+      "code": "8C",
+      "type": "7437",
+      "readBy": "a person, 2026-12-23",
       "score": 0.366,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "accepted"
     },
     {
       "source": 1,
@@ -664,9 +900,12 @@
       "height": 66,
       "kind": "gate",
       "gate": "nand",
+      "code": "1A",
+      "type": "7437",
+      "readBy": "a person, 2026-12-23",
       "score": 0.578,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "accepted"
     },
     {
       "source": 1,
@@ -676,10 +915,12 @@
       "height": 61,
       "kind": "gate",
       "gate": "nor",
-      "code": "18A",
+      "code": "8C",
+      "type": "7437",
+      "readBy": "a person, 2026-12-23",
       "score": 0.491,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "accepted"
     },
     {
       "source": 1,
@@ -689,35 +930,54 @@
       "height": 52,
       "kind": "gate",
       "gate": "nand",
-      "code": "18A",
+      "code": "8C",
+      "type": "7437",
+      "readBy": "a person, 2026-12-23",
       "score": 0.625,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "accepted"
     },
     {
       "source": 1,
-      "x": 1860,
-      "y": 2084,
-      "width": 50,
-      "height": 54,
+      "x": 1866,
+      "y": 2065,
+      "width": 40,
+      "height": 58,
       "kind": "gate",
       "gate": "nand",
-      "code": "12A",
+      "code": "12C",
+      "type": "7437",
+      "readBy": "a person, 2026-12-23",
       "score": 0.516,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "found": {
+        "x": 1860,
+        "y": 2084,
+        "width": 50,
+        "height": 54
+      }
     },
     {
       "source": 1,
-      "x": 1992,
-      "y": 2101,
-      "width": 52,
-      "height": 49,
+      "x": 2000,
+      "y": 2082,
+      "width": 40,
+      "height": 58,
       "kind": "gate",
       "gate": "nand",
+      "code": "12C",
+      "type": "7437",
+      "readBy": "a person, 2026-12-23",
       "score": 0.417,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "found": {
+        "x": 1992,
+        "y": 2101,
+        "width": 52,
+        "height": 49
+      }
     },
     {
       "source": 1,
@@ -727,9 +987,12 @@
       "height": 59,
       "kind": "gate",
       "gate": "and",
+      "code": "1A",
+      "type": "7437",
+      "readBy": "a person, 2026-12-23",
       "score": 0.453,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "accepted"
     },
     {
       "source": 1,
@@ -741,19 +1004,29 @@
       "gate": "nand",
       "score": 0.325,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "rejected",
+      "comment": "duplicate: the upper part of the 12C gate in box 39"
     },
     {
       "source": 1,
-      "x": 2053,
-      "y": 2013,
-      "width": 53,
-      "height": 44,
+      "x": 2055,
+      "y": 2002,
+      "width": 40,
+      "height": 58,
       "kind": "gate",
       "gate": "and",
+      "code": "8C",
+      "type": "7437",
+      "readBy": "a person, 2026-12-23",
       "score": 0.357,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "found": {
+        "x": 2053,
+        "y": 2013,
+        "width": 53,
+        "height": 44
+      }
     },
     {
       "source": 1,
@@ -763,10 +1036,12 @@
       "height": 46,
       "kind": "gate",
       "gate": "nand",
-      "code": "12A",
+      "code": "12C",
+      "type": "7437",
+      "readBy": "a person, 2026-12-23",
       "score": 0.661,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "accepted"
     },
     {
       "source": 1,
@@ -779,7 +1054,8 @@
       "code": "12A",
       "score": 0.345,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "rejected",
+      "comment": "duplicate: the upper part of the 12C gate in box 38"
     }
   ]
 }
