@@ -1580,3 +1580,16 @@ Effect: the review feeds training with a wrong type on these boxes, and anything
 the accepted boxes would get a wrong part. Fix: a way to clear the type in `set_review_box`
 (and in the review panel), and decide whether a new position code should drop a type the
 reader took from a different chip.
+
+## B44 - RetroSchematic window grows to 27 GB during a long review session (opened 2026-12-23)
+
+Measured: one RetroSchematic window (Debug build, started 16:04) open on card 3022 for about
+three and a half hours of review through the MCP (open_sheet, set_review_box, add_review_box,
+save_sheet; roughly 300 verdicts) held 25.7 GB private memory at 19:40. Windows low-memory
+events logged it at 15.9 GB (17:07), 22.7 GB (18:35), 26.7 GB (19:18) and 27.7 GB (19:39);
+each of the last four was followed by the WSL machine on the same PC being killed. It was closed
+and restarted to free the memory.
+
+Cause: not measured yet. Open - find what the window keeps per verdict or per page (rendered
+page images, undo steps, photo checks) with a memory profile on a repeat of the same work.
+Until then the review session restarts the window when it passes a few GB.
