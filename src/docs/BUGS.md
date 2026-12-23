@@ -1606,3 +1606,17 @@ of the import recipe (docs/IMPORT-WORKFLOW.md) stays open for the card.
 
 Open: the import needs a way to bring in the board facts and every photo that is there, and to
 report each missing photo by name, instead of refusing the whole board.
+
+## B46 - card 3033 (ND-100 CPU, CX version): no drawing pages in the local scans (opened 2026-12-23)
+
+Searched for the 3033 logic diagrams before importing the card:
+- The ND-100 diagrams binder (Gandalf scan, 337 pages): the inventory in
+  `docs/LIBRARY-INVENTORY.md` lists no 3033 pages. The title blocks of pages 1-39 and 154-160
+  were read; none names 3033 (pages 6-16 are the 3002 CPU, 17-34 are 3003-3009).
+- The owner's document folder holds `cx.pdf` (a one-page cover, "CX-Option") and
+  `mc-cx-600.pdf` (76 pages of CX microprogram listing). Neither has logic diagrams.
+- The local sintran.com mirror names 3033 only in system generation records, not as a drawing.
+
+Effect: step 1 of the import (drawing pages, then review boxes) cannot start for 3033. The card
+keeps its board facts, parts and I/O description and stays without pages until a scan of the
+3033 diagrams is found.
