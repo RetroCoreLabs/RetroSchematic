@@ -2,8 +2,8 @@
   "format": "nd-netlist",
   "formatVersion": 1,
   "file": {
-    "revision": 7,
-    "modified": "2026-12-23T21:20:39Z"
+    "revision": 8,
+    "modified": "2026-12-23T21:27:15Z"
   },
   "sheet": {
     "id": "3044",
@@ -4559,7 +4559,7 @@
       "score": 0.315,
       "finder": "det-L3, 2026-12-23",
       "state": "accepted",
-      "comment": "2-input gate marked LS, pins 9,10 -> 8, drawn as a box with two short bars across a centre line: symbol not identified, type left open"
+      "comment": "74LS266 exclusive-NOR, open collector (no catalogue file yet): marked LS, pins 9,10 -> 8, the same symbol as the gates labelled LS266 at 24G and 25E on page 4"
     },
     {
       "source": 3,
@@ -4980,189 +4980,307 @@
     },
     {
       "source": 4,
-      "x": 2516,
-      "y": 1906,
-      "width": 92,
-      "height": 382,
+      "x": 2515,
+      "y": 1903,
+      "width": 98,
+      "height": 322,
       "kind": "chip",
       "code": "27D",
       "score": 0.78,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "74LS353 dual 4-input selector (no catalogue file yet)",
+      "found": {
+        "x": 2516,
+        "y": 1906,
+        "width": 92,
+        "height": 382
+      }
     },
     {
       "source": 4,
-      "x": 2072,
-      "y": 729,
-      "width": 94,
-      "height": 338,
+      "x": 2068,
+      "y": 748,
+      "width": 98,
+      "height": 290,
       "kind": "chip",
-      "code": "2F",
+      "code": "25F",
+      "readBy": "a person, 2026-12-23",
       "score": 0.326,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "74F164 8-bit shift register (no catalogue file yet)",
+      "found": {
+        "x": 2072,
+        "y": 729,
+        "width": 94,
+        "height": 338
+      }
     },
     {
       "source": 4,
-      "x": 839,
-      "y": 681,
-      "width": 90,
-      "height": 269,
+      "x": 830,
+      "y": 663,
+      "width": 98,
+      "height": 290,
       "kind": "chip",
-      "code": "2G",
+      "code": "25G",
+      "readBy": "a person, 2026-12-23",
       "score": 0.464,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "74F164 8-bit shift register (no catalogue file yet)",
+      "found": {
+        "x": 839,
+        "y": 681,
+        "width": 90,
+        "height": 269
+      }
     },
     {
       "source": 4,
-      "x": 1504,
-      "y": 710,
-      "width": 84,
-      "height": 260,
+      "x": 1517,
+      "y": 670,
+      "width": 64,
+      "height": 350,
       "kind": "chip",
-      "code": "6F",
+      "code": "26F",
+      "readBy": "a person, 2026-12-23",
       "score": 0.307,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "delay line HY5010-100, taps 10 to 100 (no catalogue file yet)",
+      "found": {
+        "x": 1504,
+        "y": 710,
+        "width": 84,
+        "height": 260
+      }
     },
     {
       "source": 4,
-      "x": 2099,
-      "y": 1930,
-      "width": 67,
-      "height": 297,
+      "x": 2100,
+      "y": 1906,
+      "width": 66,
+      "height": 288,
       "kind": "chip",
       "code": "27E",
-      "type": "7427",
+      "type": "74LS244",
+      "readBy": "a person, 2026-12-23",
       "score": 0.337,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "fixed",
+      "found": {
+        "x": 2099,
+        "y": 1930,
+        "width": 67,
+        "height": 297
+      }
     },
     {
       "source": 4,
-      "x": 1850,
-      "y": 2505,
-      "width": 62,
-      "height": 227,
+      "x": 1847,
+      "y": 2480,
+      "width": 64,
+      "height": 286,
       "kind": "chip",
-      "code": "5B",
+      "code": "25D",
+      "type": "74LS138",
+      "readBy": "a person, 2026-12-23",
       "score": 0.652,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "fixed",
+      "found": {
+        "x": 1850,
+        "y": 2505,
+        "width": 62,
+        "height": 227
+      }
     },
     {
       "source": 4,
-      "x": 1630,
-      "y": 2542,
-      "width": 91,
-      "height": 147,
+      "x": 1627,
+      "y": 2480,
+      "width": 97,
+      "height": 256,
       "kind": "chip",
-      "code": "1B",
+      "code": "24D",
+      "readBy": "a person, 2026-12-23",
       "score": 0.312,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "74LS161 4-bit counter (no catalogue file yet)",
+      "found": {
+        "x": 1630,
+        "y": 2542,
+        "width": 91,
+        "height": 147
+      }
     },
     {
       "source": 4,
-      "x": 2102,
-      "y": 1514,
-      "width": 54,
-      "height": 202,
+      "x": 2100,
+      "y": 1460,
+      "width": 66,
+      "height": 287,
       "kind": "chip",
-      "code": "2D",
+      "code": "28D",
+      "type": "74LS240",
+      "readBy": "a person, 2026-12-23",
       "score": 0.838,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "fixed",
+      "found": {
+        "x": 2102,
+        "y": 1514,
+        "width": 54,
+        "height": 202
+      }
     },
     {
       "source": 4,
-      "x": 1145,
-      "y": 1059,
-      "width": 68,
-      "height": 153,
+      "x": 1148,
+      "y": 1061,
+      "width": 65,
+      "height": 128,
       "kind": "chip",
-      "code": "5C",
+      "code": "24E",
+      "type": "74LS74",
+      "readBy": "a person, 2026-12-23",
       "score": 0.317,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "fixed",
+      "found": {
+        "x": 1145,
+        "y": 1059,
+        "width": 68,
+        "height": 153
+      }
     },
     {
       "source": 4,
-      "x": 2457,
-      "y": 1513,
-      "width": 50,
-      "height": 204,
+      "x": 2450,
+      "y": 1460,
+      "width": 66,
+      "height": 287,
       "kind": "chip",
-      "code": "4E",
+      "code": "28E",
+      "type": "74LS240",
+      "readBy": "a person, 2026-12-23",
       "score": 0.881,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "fixed",
+      "found": {
+        "x": 2457,
+        "y": 1513,
+        "width": 50,
+        "height": 204
+      }
     },
     {
       "source": 4,
-      "x": 2225,
-      "y": 2465,
-      "width": 59,
-      "height": 91,
+      "x": 2228,
+      "y": 2448,
+      "width": 66,
+      "height": 96,
       "kind": "gate",
       "gate": "and-or-invert",
-      "code": "4C",
+      "code": "25C",
+      "type": "74LS11",
+      "readBy": "a person, 2026-12-23",
       "score": 0.365,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "fixed",
+      "found": {
+        "x": 2225,
+        "y": 2465,
+        "width": 59,
+        "height": 91
+      }
     },
     {
       "source": 4,
-      "x": 1086,
-      "y": 1925,
-      "width": 69,
-      "height": 69,
+      "x": 1087,
+      "y": 1903,
+      "width": 96,
+      "height": 97,
       "kind": "gate",
       "gate": "or",
       "code": "24B",
+      "type": "75108",
+      "readBy": "a person, 2026-12-23",
       "score": 0.355,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "fixed",
+      "found": {
+        "x": 1086,
+        "y": 1925,
+        "width": 69,
+        "height": 69
+      }
     },
     {
       "source": 4,
-      "x": 3017,
-      "y": 846,
-      "width": 55,
-      "height": 75,
+      "x": 3023,
+      "y": 830,
+      "width": 100,
+      "height": 98,
       "kind": "gate",
       "gate": "nand",
-      "code": "7E",
+      "code": "27C",
+      "readBy": "a person, 2026-12-23",
       "score": 0.395,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "75110 dual line driver, half with pins 5,6 -> 9,8 (no catalogue file yet)",
+      "found": {
+        "x": 3017,
+        "y": 846,
+        "width": 55,
+        "height": 75
+      }
     },
     {
       "source": 4,
-      "x": 3738,
-      "y": 1715,
-      "width": 51,
-      "height": 80,
+      "x": 3690,
+      "y": 1778,
+      "width": 100,
+      "height": 96,
       "kind": "gate",
       "gate": "buffer",
-      "code": "31D",
+      "code": "26B",
+      "readBy": "a person, 2026-12-23",
       "score": 0.311,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "75110 dual line driver, half with pins 5,6 -> 9,8 (no catalogue file yet)",
+      "found": {
+        "x": 3738,
+        "y": 1715,
+        "width": 51,
+        "height": 80
+      }
     },
     {
       "source": 4,
-      "x": 3016,
-      "y": 1489,
-      "width": 50,
-      "height": 72,
+      "x": 3023,
+      "y": 1461,
+      "width": 100,
+      "height": 96,
       "kind": "gate",
       "gate": "nand",
-      "code": "2C",
+      "code": "23C",
+      "readBy": "a person, 2026-12-23",
       "score": 0.426,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "75110 dual line driver, half with pins 5,6 -> 8,9 (no catalogue file yet)",
+      "found": {
+        "x": 3016,
+        "y": 1489,
+        "width": 50,
+        "height": 72
+      }
     },
     {
       "source": 4,
@@ -5172,51 +5290,75 @@
       "height": 57,
       "kind": "gate",
       "gate": "and",
-      "code": "2F",
+      "code": "21F",
+      "type": "74LS08",
+      "readBy": "a person, 2026-12-23",
       "score": 0.358,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted"
     },
     {
       "source": 4,
-      "x": 3016,
-      "y": 1962,
-      "width": 48,
-      "height": 73,
+      "x": 3023,
+      "y": 1938,
+      "width": 100,
+      "height": 96,
       "kind": "gate",
       "gate": "nand",
-      "code": "2C",
+      "code": "24C",
+      "readBy": "a person, 2026-12-23",
       "score": 0.341,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "75110 dual line driver, half with pins 1,2 -> 13,12 (no catalogue file yet)",
+      "found": {
+        "x": 3016,
+        "y": 1962,
+        "width": 48,
+        "height": 73
+      }
     },
     {
       "source": 4,
-      "x": 3316,
-      "y": 2405,
-      "width": 46,
-      "height": 76,
+      "x": 3323,
+      "y": 2392,
+      "width": 98,
+      "height": 96,
       "kind": "gate",
       "gate": "nand",
-      "code": "7C",
-      "type": "74S240",
-      "readBy": "carried from chip box 90 at 7C, settled by a person",
+      "code": "7G",
+      "readBy": "a person, 2026-12-23",
       "score": 0.441,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "75110 dual line driver, half with pins 5,6 -> 8,9 (no catalogue file yet)",
+      "found": {
+        "x": 3316,
+        "y": 2405,
+        "width": 46,
+        "height": 76
+      }
     },
     {
       "source": 4,
-      "x": 3745,
-      "y": 706,
-      "width": 50,
-      "height": 66,
+      "x": 3692,
+      "y": 668,
+      "width": 102,
+      "height": 98,
       "kind": "gate",
       "gate": "not",
-      "code": "31C",
+      "code": "28A",
+      "readBy": "a person, 2026-12-23",
       "score": 0.322,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "75110 dual line driver, half with pins 1,2 -> 12,13 (no catalogue file yet)",
+      "found": {
+        "x": 3745,
+        "y": 706,
+        "width": 50,
+        "height": 66
+      }
     },
     {
       "source": 4,
@@ -5226,79 +5368,116 @@
       "height": 54,
       "kind": "gate",
       "gate": "and",
-      "code": "11A",
-      "type": "74S240",
-      "readBy": "carried from chip box 2 at 11A, settled by a person",
+      "code": "21F",
+      "type": "74LS08",
+      "readBy": "a person, 2026-12-23",
       "score": 0.341,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted"
     },
     {
       "source": 4,
-      "x": 2521,
-      "y": 969,
-      "width": 51,
-      "height": 61,
+      "x": 2518,
+      "y": 958,
+      "width": 64,
+      "height": 64,
       "kind": "gate",
       "gate": "not",
       "code": "25E",
       "score": 0.336,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "74LS266 exclusive-NOR, open collector (no catalogue file yet)",
+      "found": {
+        "x": 2521,
+        "y": 969,
+        "width": 51,
+        "height": 61
+      }
     },
     {
       "source": 4,
-      "x": 3687,
-      "y": 1315,
-      "width": 39,
-      "height": 81,
+      "x": 3690,
+      "y": 1301,
+      "width": 100,
+      "height": 96,
       "kind": "gate",
       "gate": "nand",
-      "code": "7B",
-      "type": "74LS244",
-      "readBy": "carried from chip box 85 at 7B, settled by a person",
+      "code": "27B",
+      "readBy": "a person, 2026-12-23",
       "score": 0.509,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "75110 dual line driver, half with pins 1,2 -> 12,13 (no catalogue file yet)",
+      "found": {
+        "x": 3687,
+        "y": 1315,
+        "width": 39,
+        "height": 81
+      }
     },
     {
       "source": 4,
-      "x": 3753,
-      "y": 1494,
-      "width": 41,
-      "height": 75,
+      "x": 3690,
+      "y": 1461,
+      "width": 100,
+      "height": 96,
       "kind": "gate",
       "gate": "not",
-      "code": "31D",
+      "code": "27B",
+      "readBy": "a person, 2026-12-23",
       "score": 0.352,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "75110 dual line driver, half with pins 5,6 -> 9,8 (no catalogue file yet)",
+      "found": {
+        "x": 3753,
+        "y": 1494,
+        "width": 41,
+        "height": 75
+      }
     },
     {
       "source": 4,
-      "x": 1541,
-      "y": 1351,
-      "width": 45,
-      "height": 67,
+      "x": 1530,
+      "y": 1331,
+      "width": 64,
+      "height": 98,
       "kind": "gate",
       "gate": "and",
       "code": "6H",
+      "type": "74LS11",
+      "readBy": "a person, 2026-12-23",
       "score": 0.382,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "fixed",
+      "found": {
+        "x": 1541,
+        "y": 1351,
+        "width": 45,
+        "height": 67
+      }
     },
     {
       "source": 4,
-      "x": 3015,
-      "y": 2128,
-      "width": 49,
-      "height": 60,
+      "x": 3023,
+      "y": 2096,
+      "width": 100,
+      "height": 96,
       "kind": "gate",
       "gate": "nand",
-      "code": "4C",
+      "code": "24C",
+      "readBy": "a person, 2026-12-23",
       "score": 0.361,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "75110 dual line driver, half with pins 5,6 -> 9,8 (no catalogue file yet)",
+      "found": {
+        "x": 3015,
+        "y": 2128,
+        "width": 49,
+        "height": 60
+      }
     },
     {
       "source": 4,
@@ -5311,22 +5490,29 @@
       "code": "1C",
       "score": 0.365,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "rejected",
+      "comment": "duplicate: part of the 75110 half 24C in box 198"
     },
     {
       "source": 4,
-      "x": 3022,
-      "y": 689,
-      "width": 43,
-      "height": 65,
+      "x": 3023,
+      "y": 668,
+      "width": 100,
+      "height": 98,
       "kind": "gate",
       "gate": "nand",
-      "code": "7C",
-      "type": "74S240",
-      "readBy": "carried from chip box 90 at 7C, settled by a person",
+      "code": "27C",
+      "readBy": "a person, 2026-12-23",
       "score": 0.611,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "75110 dual line driver, half with pins 1,2 -> 12,13 (no catalogue file yet)",
+      "found": {
+        "x": 3022,
+        "y": 689,
+        "width": 43,
+        "height": 65
+      }
     },
     {
       "source": 4,
@@ -5336,10 +5522,12 @@
       "height": 74,
       "kind": "gate",
       "gate": "nand",
-      "code": "2F",
+      "code": "20F",
+      "type": "74LS00",
+      "readBy": "a person, 2026-12-23",
       "score": 0.895,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted"
     },
     {
       "source": 4,
@@ -5352,7 +5540,8 @@
       "code": "31D",
       "score": 0.344,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "rejected",
+      "comment": "duplicate: part of the 75110 half 23C in box 196"
     },
     {
       "source": 4,
@@ -5362,12 +5551,12 @@
       "height": 67,
       "kind": "gate",
       "gate": "nor",
-      "code": "7C",
-      "type": "74S240",
-      "readBy": "carried from chip box 90 at 7C, settled by a person",
+      "code": "24F",
+      "type": "74LS02",
+      "readBy": "a person, 2026-12-23",
       "score": 0.672,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted"
     },
     {
       "source": 4,
@@ -5382,22 +5571,29 @@
       "readBy": "carried from chip box 90 at 7C, settled by a person",
       "score": 0.348,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "rejected",
+      "comment": "duplicate: part of the 75110 half 24C in box 206"
     },
     {
       "source": 4,
-      "x": 3079,
-      "y": 1186,
-      "width": 43,
-      "height": 62,
+      "x": 3023,
+      "y": 1141,
+      "width": 100,
+      "height": 96,
       "kind": "gate",
       "gate": "not",
-      "code": "7C",
-      "type": "74S240",
-      "readBy": "carried from chip box 90 at 7C, settled by a person",
+      "code": "26C",
+      "readBy": "a person, 2026-12-23",
       "score": 0.395,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "75110 dual line driver, half with pins 5,6 -> 8,9 (no catalogue file yet)",
+      "found": {
+        "x": 3079,
+        "y": 1186,
+        "width": 43,
+        "height": 62
+      }
     },
     {
       "source": 4,
@@ -5407,10 +5603,12 @@
       "height": 52,
       "kind": "gate",
       "gate": "or",
-      "code": "14C",
+      "code": "23E",
+      "type": "74S32",
+      "readBy": "a person, 2026-12-23",
       "score": 0.384,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted"
     },
     {
       "source": 4,
@@ -5421,9 +5619,11 @@
       "kind": "gate",
       "gate": "nor",
       "code": "22F",
+      "type": "74LS02",
+      "readBy": "a person, 2026-12-23",
       "score": 0.687,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted"
     },
     {
       "source": 4,
@@ -5435,7 +5635,8 @@
       "gate": "buffer",
       "score": 0.308,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "rejected",
+      "comment": "duplicate: part of the 75110 half 23C in box 196"
     },
     {
       "source": 4,
@@ -5445,12 +5646,12 @@
       "height": 67,
       "kind": "gate",
       "gate": "nand",
-      "code": "5A",
-      "type": "74LS138",
-      "readBy": "carried from chip box 6 at 5A, settled by a person",
+      "code": "15F",
+      "readBy": "a person, 2026-12-23",
       "score": 0.322,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted",
+      "comment": "2-input gate marked S, pins 4,5 -> 6, a line drawn over the top of the box (as at 15F on pages 1 and 2): type left open"
     },
     {
       "source": 4,
@@ -5461,9 +5662,11 @@
       "kind": "gate",
       "gate": "not",
       "code": "27F",
+      "type": "74LS04",
+      "readBy": "a person, 2026-12-23",
       "score": 0.312,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted"
     },
     {
       "source": 4,
@@ -5473,10 +5676,12 @@
       "height": 57,
       "kind": "gate",
       "gate": "and",
-      "code": "2A",
+      "code": "26D",
+      "type": "74S08",
+      "readBy": "a person, 2026-12-23",
       "score": 0.463,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted"
     },
     {
       "source": 4,
@@ -5486,10 +5691,12 @@
       "height": 73,
       "kind": "gate",
       "gate": "nor",
-      "code": "26F",
+      "code": "28F",
+      "type": "74LS27",
+      "readBy": "a person, 2026-12-23",
       "score": 0.456,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted"
     },
     {
       "source": 4,
@@ -5499,23 +5706,32 @@
       "height": 80,
       "kind": "gate",
       "gate": "nor",
-      "code": "26F",
+      "code": "28F",
+      "type": "74LS27",
+      "readBy": "a person, 2026-12-23",
       "score": 0.526,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted"
     },
     {
       "source": 4,
-      "x": 1156,
-      "y": 876,
-      "width": 46,
-      "height": 54,
+      "x": 1148,
+      "y": 875,
+      "width": 64,
+      "height": 65,
       "kind": "gate",
       "gate": "other",
       "code": "24G",
       "score": 0.511,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "74LS266 exclusive-NOR, open collector (no catalogue file yet)",
+      "found": {
+        "x": 1156,
+        "y": 876,
+        "width": 46,
+        "height": 54
+      }
     },
     {
       "source": 4,
@@ -5526,22 +5742,31 @@
       "kind": "gate",
       "gate": "nor",
       "code": "24F",
+      "type": "74LS02",
+      "readBy": "a person, 2026-12-23",
       "score": 0.735,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted"
     },
     {
       "source": 4,
-      "x": 2524,
-      "y": 742,
-      "width": 45,
-      "height": 54,
+      "x": 2518,
+      "y": 750,
+      "width": 64,
+      "height": 64,
       "kind": "gate",
       "gate": "other",
       "code": "25E",
       "score": 0.372,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "74LS266 exclusive-NOR, open collector (no catalogue file yet)",
+      "found": {
+        "x": 2524,
+        "y": 742,
+        "width": 45,
+        "height": 54
+      }
     },
     {
       "source": 4,
@@ -5551,23 +5776,32 @@
       "height": 61,
       "kind": "gate",
       "gate": "not",
-      "code": "14F",
+      "code": "19F",
+      "type": "74LS04",
+      "readBy": "a person, 2026-12-23",
       "score": 0.451,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted"
     },
     {
       "source": 4,
-      "x": 2526,
-      "y": 652,
-      "width": 44,
-      "height": 54,
+      "x": 2518,
+      "y": 655,
+      "width": 64,
+      "height": 63,
       "kind": "gate",
       "gate": "other",
       "code": "25E",
       "score": 0.497,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "74LS266 exclusive-NOR, open collector (no catalogue file yet)",
+      "found": {
+        "x": 2526,
+        "y": 652,
+        "width": 44,
+        "height": 54
+      }
     },
     {
       "source": 4,
@@ -5580,7 +5814,8 @@
       "code": "1C",
       "score": 0.302,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "rejected",
+      "comment": "duplicate: part of the 75110 half 27C in box 208"
     },
     {
       "source": 4,
@@ -5590,49 +5825,74 @@
       "height": 66,
       "kind": "gate",
       "gate": "nor",
-      "code": "1C",
+      "code": "24F",
+      "type": "74LS02",
+      "readBy": "a person, 2026-12-23",
       "score": 0.667,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted"
     },
     {
       "source": 4,
-      "x": 2748,
-      "y": 2341,
-      "width": 44,
-      "height": 52,
+      "x": 2720,
+      "y": 2330,
+      "width": 66,
+      "height": 64,
       "kind": "gate",
       "gate": "and",
-      "code": "23A",
+      "code": "16F",
+      "type": "74S08",
+      "readBy": "a person, 2026-12-23",
       "score": 0.408,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "fixed",
+      "found": {
+        "x": 2748,
+        "y": 2341,
+        "width": 44,
+        "height": 52
+      }
     },
     {
       "source": 4,
-      "x": 3067,
-      "y": 989,
-      "width": 53,
-      "height": 43,
+      "x": 3023,
+      "y": 990,
+      "width": 100,
+      "height": 98,
       "kind": "gate",
       "gate": "not",
-      "code": "1C",
+      "code": "26C",
+      "readBy": "a person, 2026-12-23",
       "score": 0.312,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "75110 dual line driver, half with pins 1,2 -> 13,12 (no catalogue file yet)",
+      "found": {
+        "x": 3067,
+        "y": 989,
+        "width": 53,
+        "height": 43
+      }
     },
     {
       "source": 4,
-      "x": 1157,
-      "y": 779,
-      "width": 45,
-      "height": 51,
+      "x": 1148,
+      "y": 780,
+      "width": 64,
+      "height": 64,
       "kind": "gate",
       "gate": "other",
       "code": "24G",
       "score": 0.477,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "74LS266 exclusive-NOR, open collector (no catalogue file yet)",
+      "found": {
+        "x": 1157,
+        "y": 779,
+        "width": 45,
+        "height": 51
+      }
     },
     {
       "source": 4,
@@ -5643,9 +5903,11 @@
       "kind": "gate",
       "gate": "nand",
       "code": "17B",
+      "type": "74LS00",
+      "readBy": "a person, 2026-12-23",
       "score": 0.347,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted"
     },
     {
       "source": 4,
@@ -5658,7 +5920,8 @@
       "code": "1C",
       "score": 0.318,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "rejected",
+      "comment": "duplicate: part of the 75110 half 24C in box 206"
     },
     {
       "source": 4,
@@ -5668,10 +5931,12 @@
       "height": 59,
       "kind": "gate",
       "gate": "not",
-      "code": "27E",
+      "code": "27F",
+      "type": "74LS04",
+      "readBy": "a person, 2026-12-23",
       "score": 0.505,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted"
     },
     {
       "source": 4,
@@ -5682,9 +5947,11 @@
       "kind": "gate",
       "gate": "not",
       "code": "27F",
+      "type": "74LS04",
+      "readBy": "a person, 2026-12-23",
       "score": 0.549,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted"
     },
     {
       "source": 4,
@@ -5695,9 +5962,11 @@
       "kind": "gate",
       "gate": "not",
       "code": "27F",
+      "type": "74LS04",
+      "readBy": "a person, 2026-12-23",
       "score": 0.565,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted"
     },
     {
       "source": 4,
@@ -5707,10 +5976,12 @@
       "height": 61,
       "kind": "gate",
       "gate": "not",
-      "code": "2D",
+      "code": "21D",
+      "type": "74LS04",
+      "readBy": "a person, 2026-12-23",
       "score": 0.559,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted"
     },
     {
       "source": 4,
@@ -5721,9 +5992,11 @@
       "kind": "gate",
       "gate": "not",
       "code": "27F",
+      "type": "74LS04",
+      "readBy": "a person, 2026-12-23",
       "score": 0.552,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted"
     },
     {
       "source": 4,
@@ -5734,9 +6007,11 @@
       "kind": "gate",
       "gate": "not",
       "code": "23F",
+      "type": "74S04",
+      "readBy": "a person, 2026-12-23",
       "score": 0.547,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted"
     },
     {
       "source": 4,
@@ -5751,7 +6026,8 @@
       "readBy": "carried from chip box 90 at 7C, settled by a person",
       "score": 0.327,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "rejected",
+      "comment": "duplicate: part of the 75110 half 23B in box 249"
     },
     {
       "source": 4,
@@ -5762,9 +6038,11 @@
       "kind": "gate",
       "gate": "not",
       "code": "19F",
+      "type": "74LS04",
+      "readBy": "a person, 2026-12-23",
       "score": 0.585,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted"
     },
     {
       "source": 4,
@@ -5775,24 +6053,32 @@
       "kind": "gate",
       "gate": "not",
       "code": "27F",
+      "type": "74LS04",
+      "readBy": "a person, 2026-12-23",
       "score": 0.598,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted"
     },
     {
       "source": 4,
-      "x": 3319,
-      "y": 2259,
-      "width": 40,
-      "height": 49,
+      "x": 3323,
+      "y": 2233,
+      "width": 98,
+      "height": 96,
       "kind": "gate",
       "gate": "nand",
-      "code": "7C",
-      "type": "74S240",
-      "readBy": "carried from chip box 90 at 7C, settled by a person",
+      "code": "7G",
+      "readBy": "a person, 2026-12-23",
       "score": 0.349,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "75110 dual line driver, half with pins 1,2 -> 13,12 (no catalogue file yet)",
+      "found": {
+        "x": 3319,
+        "y": 2259,
+        "width": 40,
+        "height": 49
+      }
     },
     {
       "source": 4,
@@ -5802,23 +6088,33 @@
       "height": 60,
       "kind": "gate",
       "gate": "not",
-      "code": "1C",
+      "code": "14F",
+      "type": "74S04",
+      "readBy": "a person, 2026-12-23",
       "score": 0.55,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted"
     },
     {
       "source": 4,
-      "x": 3688,
-      "y": 1183,
-      "width": 43,
-      "height": 42,
+      "x": 3690,
+      "y": 1141,
+      "width": 100,
+      "height": 96,
       "kind": "gate",
       "gate": "nand",
-      "code": "2B",
+      "code": "28B",
+      "readBy": "a person, 2026-12-23",
       "score": 0.308,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "75110 dual line driver, half with pins 5,6 -> 9,8 (no catalogue file yet)",
+      "found": {
+        "x": 3688,
+        "y": 1183,
+        "width": 43,
+        "height": 42
+      }
     },
     {
       "source": 4,
@@ -5828,49 +6124,74 @@
       "height": 56,
       "kind": "gate",
       "gate": "nand",
-      "code": "6F",
+      "code": "18F",
+      "type": "74S00",
+      "readBy": "a person, 2026-12-23",
       "score": 0.473,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted"
     },
     {
       "source": 4,
-      "x": 2527,
-      "y": 870,
-      "width": 42,
-      "height": 43,
+      "x": 2518,
+      "y": 862,
+      "width": 64,
+      "height": 64,
       "kind": "gate",
       "gate": "other",
       "code": "25E",
       "score": 0.486,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "74LS266 exclusive-NOR, open collector (no catalogue file yet)",
+      "found": {
+        "x": 2527,
+        "y": 870,
+        "width": 42,
+        "height": 43
+      }
     },
     {
       "source": 4,
-      "x": 1160,
-      "y": 678,
-      "width": 38,
-      "height": 45,
+      "x": 1148,
+      "y": 683,
+      "width": 64,
+      "height": 63,
       "kind": "gate",
       "gate": "other",
-      "code": "2G",
+      "code": "24G",
+      "readBy": "a person, 2026-12-23",
       "score": 0.349,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "74LS266 exclusive-NOR, open collector (no catalogue file yet)",
+      "found": {
+        "x": 1160,
+        "y": 678,
+        "width": 38,
+        "height": 45
+      }
     },
     {
       "source": 4,
       "x": 3023,
-      "y": 1825,
-      "width": 37,
-      "height": 42,
+      "y": 1778,
+      "width": 100,
+      "height": 96,
       "kind": "gate",
       "gate": "nand",
-      "code": "13E",
+      "code": "23B",
+      "readBy": "a person, 2026-12-23",
       "score": 0.344,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "75110 dual line driver, half with pins 5,6 -> 9,8 (no catalogue file yet)",
+      "found": {
+        "x": 3023,
+        "y": 1825,
+        "width": 37,
+        "height": 42
+      }
     },
     {
       "source": 4,
@@ -5882,7 +6203,8 @@
       "gate": "buffer",
       "score": 0.338,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "rejected",
+      "comment": "not a gate: a resistor-network pin beside the FAULTL input"
     },
     {
       "source": 5,
@@ -7003,6 +7325,306 @@
       "score": 0,
       "state": "added",
       "comment": "17G 74F374 octal register (no catalogue file yet)"
+    },
+    {
+      "source": 4,
+      "x": 3692,
+      "y": 830,
+      "width": 102,
+      "height": 98,
+      "kind": "gate",
+      "code": "28A",
+      "readBy": "a person, 2026-12-23",
+      "score": 0,
+      "state": "added",
+      "comment": "28A 75110 dual line driver, half with pins 5,6 -> 9,8 (no catalogue file yet)"
+    },
+    {
+      "source": 4,
+      "x": 3690,
+      "y": 990,
+      "width": 100,
+      "height": 98,
+      "kind": "gate",
+      "code": "28B",
+      "readBy": "a person, 2026-12-23",
+      "score": 0,
+      "state": "added",
+      "comment": "28B 75110 dual line driver, half with pins 1,2 -> 12,13 (no catalogue file yet)"
+    },
+    {
+      "source": 4,
+      "x": 3023,
+      "y": 1301,
+      "width": 100,
+      "height": 96,
+      "kind": "gate",
+      "code": "23C",
+      "readBy": "a person, 2026-12-23",
+      "score": 0,
+      "state": "added",
+      "comment": "23C 75110 dual line driver, half with pins 1,2 -> 12,13 (no catalogue file yet)"
+    },
+    {
+      "source": 4,
+      "x": 3023,
+      "y": 1620,
+      "width": 100,
+      "height": 96,
+      "kind": "gate",
+      "code": "23B",
+      "readBy": "a person, 2026-12-23",
+      "score": 0,
+      "state": "added",
+      "comment": "23B 75110 dual line driver, half with pins 1,2 -> 12,13 (no catalogue file yet)"
+    },
+    {
+      "source": 4,
+      "x": 3690,
+      "y": 1620,
+      "width": 100,
+      "height": 96,
+      "kind": "gate",
+      "code": "26B",
+      "readBy": "a person, 2026-12-23",
+      "score": 0,
+      "state": "added",
+      "comment": "26B 75110 dual line driver, half with pins 1,2 -> 12,13 (no catalogue file yet)"
+    },
+    {
+      "source": 4,
+      "x": 3690,
+      "y": 1938,
+      "width": 100,
+      "height": 96,
+      "kind": "gate",
+      "code": "26A",
+      "readBy": "a person, 2026-12-23",
+      "score": 0,
+      "state": "added",
+      "comment": "26A 75110 dual line driver, half with pins 1,2 -> 12,13 (no catalogue file yet)"
+    },
+    {
+      "source": 4,
+      "x": 3690,
+      "y": 2096,
+      "width": 100,
+      "height": 96,
+      "kind": "gate",
+      "code": "26A",
+      "readBy": "a person, 2026-12-23",
+      "score": 0,
+      "state": "added",
+      "comment": "26A 75110 dual line driver, half with pins 5,6 -> 9,8 (no catalogue file yet)"
+    },
+    {
+      "source": 4,
+      "x": 1087,
+      "y": 1428,
+      "width": 96,
+      "height": 94,
+      "kind": "gate",
+      "code": "25B",
+      "type": "75108",
+      "readBy": "a person, 2026-12-23",
+      "score": 0,
+      "state": "added",
+      "comment": "25B 75108 dual line receiver, half with pins 2,1 -> 4"
+    },
+    {
+      "source": 4,
+      "x": 1087,
+      "y": 1663,
+      "width": 96,
+      "height": 96,
+      "kind": "gate",
+      "code": "25B",
+      "type": "75108",
+      "readBy": "a person, 2026-12-23",
+      "score": 0,
+      "state": "added",
+      "comment": "25B 75108 dual line receiver, half with pins 11,12 -> 9"
+    },
+    {
+      "source": 4,
+      "x": 1087,
+      "y": 2145,
+      "width": 96,
+      "height": 96,
+      "kind": "gate",
+      "code": "24B",
+      "type": "75108",
+      "readBy": "a person, 2026-12-23",
+      "score": 0,
+      "state": "added",
+      "comment": "24B 75108 dual line receiver, half with pins 1,2 -> 4"
+    },
+    {
+      "source": 4,
+      "x": 1087,
+      "y": 2385,
+      "width": 96,
+      "height": 96,
+      "kind": "gate",
+      "code": "21A",
+      "type": "75108",
+      "readBy": "a person, 2026-12-23",
+      "score": 0,
+      "state": "added",
+      "comment": "21A 75108 dual line receiver, half with pins 2,1 -> 4"
+    },
+    {
+      "source": 4,
+      "x": 1087,
+      "y": 2622,
+      "width": 96,
+      "height": 96,
+      "kind": "gate",
+      "code": "21A",
+      "type": "75108",
+      "readBy": "a person, 2026-12-23",
+      "score": 0,
+      "state": "added",
+      "comment": "21A 75108 dual line receiver, half with pins 11,12 -> 9"
+    },
+    {
+      "source": 4,
+      "x": 1370,
+      "y": 1905,
+      "width": 66,
+      "height": 64,
+      "kind": "gate",
+      "code": "23E",
+      "type": "74S32",
+      "readBy": "a person, 2026-12-23",
+      "score": 0,
+      "state": "added",
+      "comment": "23E S OR gate, pins 12,13 -> 11"
+    },
+    {
+      "source": 4,
+      "x": 2038,
+      "y": 1206,
+      "width": 34,
+      "height": 96,
+      "kind": "gate",
+      "code": "28F",
+      "type": "74LS27",
+      "readBy": "a person, 2026-12-23",
+      "score": 0,
+      "state": "added",
+      "comment": "28F LS 3-input NOR, pins 1,2,13 -> 12"
+    },
+    {
+      "source": 4,
+      "x": 2228,
+      "y": 2573,
+      "width": 66,
+      "height": 96,
+      "kind": "gate",
+      "code": "25C",
+      "type": "74LS11",
+      "readBy": "a person, 2026-12-23",
+      "score": 0,
+      "state": "added",
+      "comment": "25C LS 3-input AND, pins 13,1,2 -> 12"
+    },
+    {
+      "source": 4,
+      "x": 2228,
+      "y": 2700,
+      "width": 66,
+      "height": 96,
+      "kind": "gate",
+      "code": "25C",
+      "type": "74LS11",
+      "readBy": "a person, 2026-12-23",
+      "score": 0,
+      "state": "added",
+      "comment": "25C LS 3-input AND, pins 5,3,4 -> 6"
+    },
+    {
+      "source": 4,
+      "x": 2228,
+      "y": 2827,
+      "width": 34,
+      "height": 96,
+      "kind": "gate",
+      "code": "23D",
+      "type": "74LS10",
+      "readBy": "a person, 2026-12-23",
+      "score": 0,
+      "state": "added",
+      "comment": "23D LS 3-input NAND, pins 10,11,9 -> 8"
+    },
+    {
+      "source": 4,
+      "x": 2955,
+      "y": 2615,
+      "width": 34,
+      "height": 64,
+      "kind": "gate",
+      "code": "15F",
+      "readBy": "a person, 2026-12-23",
+      "score": 0,
+      "state": "added",
+      "comment": "15F 2-input gate marked S, pins 1,2 -> 3, a line drawn over the top of the box: type left open"
+    },
+    {
+      "source": 4,
+      "x": 702,
+      "y": 1058,
+      "width": 66,
+      "height": 128,
+      "kind": "chip",
+      "code": "24E",
+      "type": "74LS74",
+      "readBy": "a person, 2026-12-23",
+      "score": 0,
+      "state": "added",
+      "comment": "24E LS74, half with pins 2,3 -> 5,6"
+    },
+    {
+      "source": 4,
+      "x": 1815,
+      "y": 910,
+      "width": 66,
+      "height": 160,
+      "kind": "chip",
+      "code": "28G",
+      "type": "74LS393",
+      "readBy": "a person, 2026-12-23",
+      "score": 0,
+      "state": "added",
+      "comment": "28G LS393, half with pins 1,2 -> 3,4,5,6"
+    },
+    {
+      "source": 4,
+      "x": 2863,
+      "y": 2447,
+      "width": 66,
+      "height": 128,
+      "kind": "chip",
+      "code": "26G",
+      "type": "74LS74",
+      "readBy": "a person, 2026-12-23",
+      "score": 0,
+      "state": "added",
+      "comment": "26G LS74, half with pins 2,3 -> 5,6"
+    },
+    {
+      "source": 4,
+      "x": 3085,
+      "y": 2447,
+      "width": 66,
+      "height": 128,
+      "kind": "chip",
+      "code": "26G",
+      "type": "74LS74",
+      "readBy": "a person, 2026-12-23",
+      "score": 0,
+      "state": "added",
+      "comment": "26G LS74, half with pins 12,11 -> 9,8"
     }
   ]
 }
