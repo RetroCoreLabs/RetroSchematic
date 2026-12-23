@@ -2,8 +2,8 @@
   "format": "nd-netlist",
   "formatVersion": 1,
   "file": {
-    "revision": 5,
-    "modified": "2026-12-23T15:32:17Z"
+    "revision": 7,
+    "modified": "2026-12-23T15:36:20Z"
   },
   "sheet": {
     "id": "3004",
@@ -3514,9 +3514,12 @@
       "height": 358,
       "kind": "chip",
       "code": "1H",
+      "type": "74164",
+      "readBy": "a person, 2026-12-23",
       "score": 0.572,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted",
+      "comment": "74LS164 - Claude, 2026-12-23"
     },
     {
       "source": 3,
@@ -3525,35 +3528,52 @@
       "width": 80,
       "height": 358,
       "kind": "chip",
-      "code": "26G",
+      "code": "2G",
+      "readBy": "a person, 2026-12-23",
       "score": 0.755,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted",
+      "comment": "74LS158 written, not in chip catalogue yet; this hand writes G like 6 - Claude, 2026-12-23"
     },
     {
       "source": 3,
-      "x": 1870,
-      "y": 451,
-      "width": 105,
-      "height": 255,
+      "x": 1872,
+      "y": 487,
+      "width": 88,
+      "height": 203,
       "kind": "chip",
-      "code": "4D",
-      "type": "7414",
+      "code": "5D",
+      "type": "74174",
+      "readBy": "a person, 2026-12-23",
       "score": 0.508,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "74LS174 at 5D, not 4D 7414 - Claude, 2026-12-23",
+      "found": {
+        "x": 1870,
+        "y": 451,
+        "width": 105,
+        "height": 255
+      }
     },
     {
       "source": 3,
-      "x": 883,
-      "y": 186,
+      "x": 882,
+      "y": 207,
       "width": 85,
-      "height": 304,
+      "height": 341,
       "kind": "chip",
       "code": "10G",
       "score": 0.514,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "74LS158 written, not in chip catalogue yet - Claude, 2026-12-23",
+      "found": {
+        "x": 883,
+        "y": 186,
+        "width": 85,
+        "height": 304
+      }
     },
     {
       "source": 3,
@@ -3565,7 +3585,8 @@
       "code": "5E",
       "score": 0.767,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted",
+      "comment": "74S288 PROM (ident number) - Claude, 2026-12-23"
     },
     {
       "source": 3,
@@ -3575,9 +3596,12 @@
       "height": 344,
       "kind": "chip",
       "code": "4C",
+      "type": "74244",
+      "readBy": "a person, 2026-12-23",
       "score": 0.896,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted",
+      "comment": "74LS244 - Claude, 2026-12-23"
     },
     {
       "source": 3,
@@ -3586,10 +3610,12 @@
       "width": 87,
       "height": 274,
       "kind": "chip",
-      "code": "1B",
+      "code": "6G",
+      "readBy": "a person, 2026-12-23",
       "score": 0.382,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted",
+      "comment": "Claude, 2026-12-23"
     },
     {
       "source": 3,
@@ -3601,7 +3627,8 @@
       "code": "4A",
       "score": 0.779,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted",
+      "comment": "DS8836 - Claude, 2026-12-23"
     },
     {
       "source": 3,
@@ -3614,7 +3641,8 @@
       "type": "74138",
       "score": 0.387,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted",
+      "comment": "74LS138 - Claude, 2026-12-23"
     },
     {
       "source": 3,
@@ -3627,7 +3655,8 @@
       "type": "74191",
       "score": 0.657,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted",
+      "comment": "74LS191 - Claude, 2026-12-23"
     },
     {
       "source": 3,
@@ -3637,10 +3666,12 @@
       "height": 256,
       "kind": "chip",
       "code": "5C",
-      "type": "7411",
+      "type": "74174",
+      "readBy": "a person, 2026-12-23",
       "score": 0.568,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted",
+      "comment": "74LS174, not 7411 - Claude, 2026-12-23"
     },
     {
       "source": 3,
@@ -3652,7 +3683,8 @@
       "code": "2D",
       "score": 0.774,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted",
+      "comment": "flip-flop half - Claude, 2026-12-23"
     },
     {
       "source": 3,
@@ -3664,7 +3696,8 @@
       "code": "10F",
       "score": 0.47,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted",
+      "comment": "Claude, 2026-12-23"
     },
     {
       "source": 3,
@@ -3674,9 +3707,12 @@
       "height": 229,
       "kind": "chip",
       "code": "2B",
+      "type": "7474",
+      "readBy": "a person, 2026-12-23",
       "score": 0.321,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted",
+      "comment": "74S74 - Claude, 2026-12-23"
     },
     {
       "source": 3,
@@ -3686,10 +3722,11 @@
       "height": 174,
       "kind": "chip",
       "code": "7C",
-      "type": "7413",
+      "readBy": "a person, 2026-12-23",
       "score": 0.62,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted",
+      "comment": "74LS191, not 7413 - Claude, 2026-12-23"
     },
     {
       "source": 3,
@@ -3702,7 +3739,8 @@
       "type": "8835",
       "score": 0.674,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted",
+      "comment": "DS8835 - Claude, 2026-12-23"
     },
     {
       "source": 3,
@@ -3714,7 +3752,8 @@
       "code": "2C",
       "score": 0.8,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted",
+      "comment": "74LS367 - Claude, 2026-12-23"
     },
     {
       "source": 3,
@@ -3726,7 +3765,8 @@
       "code": "3B",
       "score": 0.764,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted",
+      "comment": "DS8838 - Claude, 2026-12-23"
     },
     {
       "source": 3,
@@ -3738,7 +3778,8 @@
       "code": "7D",
       "score": 0.842,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted",
+      "comment": "74LS191 - Claude, 2026-12-23"
     },
     {
       "source": 3,
@@ -3750,7 +3791,8 @@
       "code": "2D",
       "score": 0.453,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted",
+      "comment": "flip-flop half - Claude, 2026-12-23"
     },
     {
       "source": 3,
@@ -3759,10 +3801,12 @@
       "width": 78,
       "height": 188,
       "kind": "chip",
-      "code": "16G",
+      "code": "11G",
+      "readBy": "a person, 2026-12-23",
       "score": 0.358,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted",
+      "comment": "Claude, 2026-12-23"
     },
     {
       "source": 3,
@@ -3774,7 +3818,8 @@
       "code": "6D",
       "score": 0.875,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted",
+      "comment": "74LS191 - Claude, 2026-12-23"
     },
     {
       "source": 3,
@@ -3784,10 +3829,11 @@
       "height": 175,
       "kind": "chip",
       "code": "2E",
-      "type": "7411",
+      "readBy": "a person, 2026-12-23",
       "score": 0.484,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted",
+      "comment": "flip-flop half, not 7411 - Claude, 2026-12-23"
     },
     {
       "source": 3,
@@ -3800,20 +3846,30 @@
       "code": "16E",
       "score": 0.311,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "rejected",
+      "comment": "between the two 1G gates, duplicate of box 238 - Claude, 2026-12-23"
     },
     {
       "source": 3,
-      "x": 2822,
-      "y": 816,
-      "width": 49,
-      "height": 106,
+      "x": 2825,
+      "y": 800,
+      "width": 60,
+      "height": 118,
       "kind": "gate",
       "gate": "and-or-invert",
-      "code": "3A",
+      "code": "3G",
+      "type": "8835",
+      "readBy": "a person, 2026-12-23",
       "score": 0.342,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "Claude, 2026-12-23",
+      "found": {
+        "x": 2822,
+        "y": 816,
+        "width": 49,
+        "height": 106
+      }
     },
     {
       "source": 3,
@@ -3826,19 +3882,30 @@
       "code": "1C",
       "score": 0.315,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted",
+      "comment": "Claude, 2026-12-23"
     },
     {
       "source": 3,
-      "x": 1182,
-      "y": 1132,
-      "width": 48,
-      "height": 89,
+      "x": 1180,
+      "y": 1110,
+      "width": 50,
+      "height": 117,
       "kind": "gate",
       "gate": "and-or-invert",
+      "code": "8H",
+      "type": "7451",
+      "readBy": "a person, 2026-12-23",
       "score": 0.395,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "74LS51 - Claude, 2026-12-23",
+      "found": {
+        "x": 1182,
+        "y": 1132,
+        "width": 48,
+        "height": 89
+      }
     },
     {
       "source": 3,
@@ -3851,7 +3918,8 @@
       "code": "2A",
       "score": 0.499,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted",
+      "comment": "Claude, 2026-12-23"
     },
     {
       "source": 3,
@@ -3864,19 +3932,30 @@
       "code": "6F",
       "score": 0.333,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted",
+      "comment": "Claude, 2026-12-23"
     },
     {
       "source": 3,
-      "x": 1353,
-      "y": 1273,
-      "width": 42,
-      "height": 90,
+      "x": 1350,
+      "y": 1220,
+      "width": 57,
+      "height": 178,
       "kind": "gate",
       "gate": "and-or-invert",
+      "code": "8H",
+      "type": "7451",
+      "readBy": "a person, 2026-12-23",
       "score": 0.603,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "74LS51 - Claude, 2026-12-23",
+      "found": {
+        "x": 1353,
+        "y": 1273,
+        "width": 42,
+        "height": 90
+      }
     },
     {
       "source": 3,
@@ -3886,10 +3965,12 @@
       "height": 66,
       "kind": "gate",
       "gate": "and",
-      "code": "7J",
+      "code": "13H",
+      "readBy": "a person, 2026-12-23",
       "score": 0.54,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted",
+      "comment": "Claude, 2026-12-23"
     },
     {
       "source": 3,
@@ -3899,10 +3980,12 @@
       "height": 70,
       "kind": "gate",
       "gate": "other",
-      "code": "4E",
+      "code": "4D",
+      "readBy": "a person, 2026-12-23",
       "score": 0.782,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted",
+      "comment": "74LS266 gate - Claude, 2026-12-23"
     },
     {
       "source": 3,
@@ -3912,10 +3995,12 @@
       "height": 62,
       "kind": "gate",
       "gate": "and",
-      "code": "8D",
+      "code": "1C",
+      "readBy": "a person, 2026-12-23",
       "score": 0.412,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted",
+      "comment": "Claude, 2026-12-23"
     },
     {
       "source": 3,
@@ -3928,7 +4013,8 @@
       "code": "2A",
       "score": 0.474,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted",
+      "comment": "Claude, 2026-12-23"
     },
     {
       "source": 3,
@@ -3938,10 +4024,12 @@
       "height": 64,
       "kind": "gate",
       "gate": "and",
-      "code": "7A",
+      "code": "13H",
+      "readBy": "a person, 2026-12-23",
       "score": 0.399,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted",
+      "comment": "Claude, 2026-12-23"
     },
     {
       "source": 3,
@@ -3951,12 +4039,12 @@
       "height": 66,
       "kind": "gate",
       "gate": "nor",
-      "code": "26C",
-      "type": "74123",
-      "readBy": "carried from chip box 93 at 26C, settled by a person",
+      "code": "9G",
+      "readBy": "a person, 2026-12-23",
       "score": 0.311,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted",
+      "comment": "Claude, 2026-12-23"
     },
     {
       "source": 3,
@@ -3969,7 +4057,8 @@
       "code": "2A",
       "score": 0.459,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted",
+      "comment": "Claude, 2026-12-23"
     },
     {
       "source": 3,
@@ -3979,10 +4068,12 @@
       "height": 62,
       "kind": "gate",
       "gate": "or",
-      "code": "12A",
+      "code": "2A",
+      "readBy": "a person, 2026-12-23",
       "score": 0.564,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted",
+      "comment": "Claude, 2026-12-23"
     },
     {
       "source": 3,
@@ -3995,7 +4086,8 @@
       "code": "11F",
       "score": 0.498,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted",
+      "comment": "Claude, 2026-12-23"
     },
     {
       "source": 3,
@@ -4005,10 +4097,12 @@
       "height": 61,
       "kind": "gate",
       "gate": "and",
-      "code": "7D",
+      "code": "6F",
+      "readBy": "a person, 2026-12-23",
       "score": 0.387,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted",
+      "comment": "Claude, 2026-12-23"
     },
     {
       "source": 3,
@@ -4021,7 +4115,8 @@
       "code": "9F",
       "score": 0.441,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted",
+      "comment": "Claude, 2026-12-23"
     },
     {
       "source": 3,
@@ -4034,7 +4129,8 @@
       "code": "9F",
       "score": 0.519,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted",
+      "comment": "Claude, 2026-12-23"
     },
     {
       "source": 3,
@@ -4044,10 +4140,12 @@
       "height": 63,
       "kind": "gate",
       "gate": "nor",
-      "code": "9C",
+      "code": "9G",
+      "readBy": "a person, 2026-12-23",
       "score": 0.387,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted",
+      "comment": "Claude, 2026-12-23"
     },
     {
       "source": 3,
@@ -4057,10 +4155,12 @@
       "height": 71,
       "kind": "gate",
       "gate": "nand",
-      "code": "11B",
+      "code": "1F",
+      "readBy": "a person, 2026-12-23",
       "score": 0.407,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted",
+      "comment": "Claude, 2026-12-23"
     },
     {
       "source": 3,
@@ -4070,10 +4170,12 @@
       "height": 65,
       "kind": "gate",
       "gate": "nor",
-      "code": "7F",
+      "code": "2F",
+      "readBy": "a person, 2026-12-23",
       "score": 0.336,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted",
+      "comment": "Claude, 2026-12-23"
     },
     {
       "source": 3,
@@ -4083,10 +4185,12 @@
       "height": 65,
       "kind": "gate",
       "gate": "and",
-      "code": "9F",
+      "code": "10H",
+      "readBy": "a person, 2026-12-23",
       "score": 0.401,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted",
+      "comment": "Claude, 2026-12-23"
     },
     {
       "source": 3,
@@ -4096,10 +4200,12 @@
       "height": 65,
       "kind": "gate",
       "gate": "nand",
-      "code": "2A",
+      "code": "1D",
+      "readBy": "a person, 2026-12-23",
       "score": 0.309,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted",
+      "comment": "Claude, 2026-12-23"
     },
     {
       "source": 3,
@@ -4109,10 +4215,12 @@
       "height": 60,
       "kind": "gate",
       "gate": "and",
-      "code": "1D",
+      "code": "1C",
+      "readBy": "a person, 2026-12-23",
       "score": 0.45,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted",
+      "comment": "Claude, 2026-12-23"
     },
     {
       "source": 3,
@@ -4122,10 +4230,12 @@
       "height": 58,
       "kind": "gate",
       "gate": "other",
-      "code": "9C",
+      "code": "1G",
+      "readBy": "a person, 2026-12-23",
       "score": 0.628,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted",
+      "comment": "Claude, 2026-12-23"
     },
     {
       "source": 3,
@@ -4135,10 +4245,12 @@
       "height": 62,
       "kind": "gate",
       "gate": "nor",
-      "code": "9C",
+      "code": "9G",
+      "readBy": "a person, 2026-12-23",
       "score": 0.355,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted",
+      "comment": "Claude, 2026-12-23"
     },
     {
       "source": 3,
@@ -4150,7 +4262,8 @@
       "gate": "and-or-invert",
       "score": 0.302,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "rejected",
+      "comment": "duplicate of box 205 (8H) - Claude, 2026-12-23"
     },
     {
       "source": 3,
@@ -4160,10 +4273,12 @@
       "height": 69,
       "kind": "gate",
       "gate": "nand",
-      "code": "5E",
+      "code": "6E",
+      "readBy": "a person, 2026-12-23",
       "score": 0.328,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted",
+      "comment": "Claude, 2026-12-23"
     },
     {
       "source": 3,
@@ -4173,10 +4288,12 @@
       "height": 56,
       "kind": "gate",
       "gate": "and",
-      "code": "12C",
+      "code": "13H",
+      "readBy": "a person, 2026-12-23",
       "score": 0.484,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted",
+      "comment": "Claude, 2026-12-23"
     },
     {
       "source": 3,
@@ -4186,10 +4303,12 @@
       "height": 60,
       "kind": "gate",
       "gate": "and",
-      "code": "2D",
+      "code": "1C",
+      "readBy": "a person, 2026-12-23",
       "score": 0.435,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted",
+      "comment": "Claude, 2026-12-23"
     },
     {
       "source": 3,
@@ -4202,7 +4321,8 @@
       "code": "4E",
       "score": 0.834,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted",
+      "comment": "74LS266 gate - Claude, 2026-12-23"
     },
     {
       "source": 3,
@@ -4212,10 +4332,12 @@
       "height": 52,
       "kind": "gate",
       "gate": "nor",
-      "code": "2H",
+      "code": "12H",
+      "readBy": "a person, 2026-12-23",
       "score": 0.418,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted",
+      "comment": "Claude, 2026-12-23"
     },
     {
       "source": 3,
@@ -4228,7 +4350,8 @@
       "code": "4F",
       "score": 0.451,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted",
+      "comment": "Claude, 2026-12-23"
     },
     {
       "source": 3,
@@ -4238,10 +4361,12 @@
       "height": 67,
       "kind": "gate",
       "gate": "nand",
-      "code": "6B",
+      "code": "6E",
+      "readBy": "a person, 2026-12-23",
       "score": 0.314,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted",
+      "comment": "Claude, 2026-12-23"
     },
     {
       "source": 3,
@@ -4251,10 +4376,12 @@
       "height": 62,
       "kind": "gate",
       "gate": "other",
-      "code": "4E",
+      "code": "4D",
+      "readBy": "a person, 2026-12-23",
       "score": 0.781,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted",
+      "comment": "74LS266 gate - Claude, 2026-12-23"
     },
     {
       "source": 3,
@@ -4264,10 +4391,12 @@
       "height": 56,
       "kind": "gate",
       "gate": "other",
-      "code": "16E",
+      "code": "1G",
+      "readBy": "a person, 2026-12-23",
       "score": 0.753,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted",
+      "comment": "Claude, 2026-12-23"
     },
     {
       "source": 3,
@@ -4280,7 +4409,8 @@
       "code": "4F",
       "score": 0.359,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted",
+      "comment": "Claude, 2026-12-23"
     },
     {
       "source": 3,
@@ -4290,10 +4420,12 @@
       "height": 65,
       "kind": "gate",
       "gate": "nand",
-      "code": "11D",
+      "code": "1D",
+      "readBy": "a person, 2026-12-23",
       "score": 0.371,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted",
+      "comment": "Claude, 2026-12-23"
     },
     {
       "source": 3,
@@ -4303,10 +4435,12 @@
       "height": 59,
       "kind": "gate",
       "gate": "other",
-      "code": "2E",
+      "code": "4D",
+      "readBy": "a person, 2026-12-23",
       "score": 0.704,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted",
+      "comment": "74LS266 gate - Claude, 2026-12-23"
     },
     {
       "source": 3,
@@ -4316,10 +4450,12 @@
       "height": 66,
       "kind": "gate",
       "gate": "nand",
-      "code": "11B",
+      "code": "11H",
+      "readBy": "a person, 2026-12-23",
       "score": 0.301,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted",
+      "comment": "Claude, 2026-12-23"
     },
     {
       "source": 3,
@@ -4332,7 +4468,8 @@
       "code": "13H",
       "score": 0.338,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted",
+      "comment": "Claude, 2026-12-23"
     },
     {
       "source": 3,
@@ -4342,9 +4479,12 @@
       "height": 69,
       "kind": "gate",
       "gate": "nand",
+      "code": "11H",
+      "readBy": "a person, 2026-12-23",
       "score": 0.395,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted",
+      "comment": "Claude, 2026-12-23"
     },
     {
       "source": 3,
@@ -4354,10 +4494,12 @@
       "height": 62,
       "kind": "gate",
       "gate": "nand",
-      "code": "21H",
+      "code": "2H",
+      "readBy": "a person, 2026-12-23",
       "score": 0.339,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted",
+      "comment": "Claude, 2026-12-23"
     },
     {
       "source": 3,
@@ -4367,10 +4509,12 @@
       "height": 45,
       "kind": "gate",
       "gate": "and",
-      "code": "1E",
+      "code": "4F",
+      "readBy": "a person, 2026-12-23",
       "score": 0.365,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted",
+      "comment": "Claude, 2026-12-23"
     },
     {
       "source": 3,
@@ -4380,10 +4524,12 @@
       "height": 55,
       "kind": "gate",
       "gate": "and",
-      "code": "13F",
+      "code": "6F",
+      "readBy": "a person, 2026-12-23",
       "score": 0.32,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted",
+      "comment": "Claude, 2026-12-23"
     },
     {
       "source": 3,
@@ -4393,9 +4539,12 @@
       "height": 65,
       "kind": "gate",
       "gate": "nand",
+      "code": "12F",
+      "readBy": "a person, 2026-12-23",
       "score": 0.302,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted",
+      "comment": "Claude, 2026-12-23"
     },
     {
       "source": 3,
@@ -4405,10 +4554,12 @@
       "height": 70,
       "kind": "gate",
       "gate": "and",
-      "code": "1D",
+      "code": "10H",
+      "readBy": "a person, 2026-12-23",
       "score": 0.443,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted",
+      "comment": "Claude, 2026-12-23"
     },
     {
       "source": 3,
@@ -4418,10 +4569,12 @@
       "height": 61,
       "kind": "gate",
       "gate": "other",
-      "code": "3E",
+      "code": "4E",
+      "readBy": "a person, 2026-12-23",
       "score": 0.622,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted",
+      "comment": "74LS266 gate - Claude, 2026-12-23"
     },
     {
       "source": 3,
@@ -4434,7 +4587,8 @@
       "code": "12F",
       "score": 0.336,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted",
+      "comment": "Claude, 2026-12-23"
     },
     {
       "source": 3,
@@ -4444,10 +4598,13 @@
       "height": 61,
       "kind": "gate",
       "gate": "nand",
-      "code": "6C",
+      "code": "6F",
+      "type": "74191",
+      "readBy": "a person, 2026-12-23",
       "score": 0.381,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted",
+      "comment": "Claude, 2026-12-23"
     },
     {
       "source": 3,
@@ -4457,10 +4614,12 @@
       "height": 59,
       "kind": "gate",
       "gate": "other",
-      "code": "3E",
+      "code": "4E",
+      "readBy": "a person, 2026-12-23",
       "score": 0.7,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted",
+      "comment": "74LS266 gate - Claude, 2026-12-23"
     },
     {
       "source": 3,
@@ -4470,10 +4629,12 @@
       "height": 50,
       "kind": "gate",
       "gate": "other",
-      "code": "34J",
+      "code": "4E",
+      "readBy": "a person, 2026-12-23",
       "score": 0.72,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted",
+      "comment": "74LS266 gate - Claude, 2026-12-23"
     },
     {
       "source": 3,
@@ -4483,12 +4644,12 @@
       "height": 52,
       "kind": "gate",
       "gate": "not",
-      "code": "26C",
-      "type": "74123",
-      "readBy": "carried from chip box 93 at 26C, settled by a person",
+      "code": "12G",
+      "readBy": "a person, 2026-12-23",
       "score": 0.404,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted",
+      "comment": "Claude, 2026-12-23"
     },
     {
       "source": 3,
@@ -4498,10 +4659,12 @@
       "height": 56,
       "kind": "gate",
       "gate": "not",
-      "code": "12C",
+      "code": "12G",
+      "readBy": "a person, 2026-12-23",
       "score": 0.51,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted",
+      "comment": "Claude, 2026-12-23"
     },
     {
       "source": 3,
@@ -4514,7 +4677,8 @@
       "code": "1B",
       "score": 0.415,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted",
+      "comment": "Claude, 2026-12-23"
     },
     {
       "source": 3,
@@ -4524,10 +4688,12 @@
       "height": 59,
       "kind": "gate",
       "gate": "nand",
-      "code": "9E",
+      "code": "1E",
+      "readBy": "a person, 2026-12-23",
       "score": 0.353,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted",
+      "comment": "Claude, 2026-12-23"
     },
     {
       "source": 3,
@@ -4537,10 +4703,12 @@
       "height": 65,
       "kind": "gate",
       "gate": "not",
-      "code": "3F",
+      "code": "9F",
+      "readBy": "a person, 2026-12-23",
       "score": 0.507,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted",
+      "comment": "Claude, 2026-12-23"
     },
     {
       "source": 3,
@@ -4550,10 +4718,12 @@
       "height": 51,
       "kind": "gate",
       "gate": "other",
-      "code": "16E",
+      "code": "1G",
+      "readBy": "a person, 2026-12-23",
       "score": 0.697,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted",
+      "comment": "Claude, 2026-12-23"
     },
     {
       "source": 3,
@@ -4563,10 +4733,12 @@
       "height": 59,
       "kind": "gate",
       "gate": "not",
-      "code": "5E",
+      "code": "5F",
+      "readBy": "a person, 2026-12-23",
       "score": 0.414,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted",
+      "comment": "Claude, 2026-12-23"
     },
     {
       "source": 3,
@@ -4579,7 +4751,8 @@
       "code": "3F",
       "score": 0.512,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted",
+      "comment": "Claude, 2026-12-23"
     },
     {
       "source": 3,
@@ -4592,7 +4765,8 @@
       "code": "3F",
       "score": 0.568,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted",
+      "comment": "Claude, 2026-12-23"
     },
     {
       "source": 3,
@@ -4602,10 +4776,12 @@
       "height": 50,
       "kind": "gate",
       "gate": "not",
-      "code": "7A",
+      "code": "1B",
+      "readBy": "a person, 2026-12-23",
       "score": 0.343,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted",
+      "comment": "Claude, 2026-12-23"
     },
     {
       "source": 3,
@@ -4618,7 +4794,8 @@
       "code": "4F",
       "score": 0.45,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "rejected",
+      "comment": "duplicate of box 246 (4F) - Claude, 2026-12-23"
     },
     {
       "source": 3,
@@ -4628,10 +4805,13 @@
       "height": 74,
       "kind": "gate",
       "gate": "nor",
-      "code": "5C",
+      "code": "5G",
+      "type": "74174",
+      "readBy": "a person, 2026-12-23",
       "score": 0.523,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted",
+      "comment": "Claude, 2026-12-23"
     },
     {
       "source": 3,
@@ -4641,10 +4821,12 @@
       "height": 46,
       "kind": "gate",
       "gate": "other",
-      "code": "16C",
+      "code": "1G",
+      "readBy": "a person, 2026-12-23",
       "score": 0.803,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted",
+      "comment": "Claude, 2026-12-23"
     },
     {
       "source": 3,
@@ -4657,7 +4839,8 @@
       "code": "4D",
       "score": 0.82,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted",
+      "comment": "74LS266 gate - Claude, 2026-12-23"
     },
     {
       "source": 3,
@@ -4670,7 +4853,8 @@
       "code": "5F",
       "score": 0.504,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted",
+      "comment": "Claude, 2026-12-23"
     },
     {
       "source": 3,
@@ -4680,10 +4864,12 @@
       "height": 50,
       "kind": "gate",
       "gate": "not",
-      "code": "16C",
+      "code": "7G",
+      "readBy": "a person, 2026-12-23",
       "score": 0.468,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted",
+      "comment": "Claude, 2026-12-23"
     },
     {
       "source": 3,
@@ -4693,10 +4879,12 @@
       "height": 60,
       "kind": "gate",
       "gate": "not",
-      "code": "2G",
+      "code": "12G",
+      "readBy": "a person, 2026-12-23",
       "score": 0.523,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted",
+      "comment": "Claude, 2026-12-23"
     },
     {
       "source": 3,
@@ -4706,10 +4894,12 @@
       "height": 56,
       "kind": "gate",
       "gate": "not",
-      "code": "3F",
+      "code": "5F",
+      "readBy": "a person, 2026-12-23",
       "score": 0.488,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted",
+      "comment": "Claude, 2026-12-23"
     },
     {
       "source": 3,
@@ -4719,10 +4909,12 @@
       "height": 61,
       "kind": "gate",
       "gate": "not",
-      "code": "1C",
+      "code": "7G",
+      "readBy": "a person, 2026-12-23",
       "score": 0.515,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted",
+      "comment": "Claude, 2026-12-23"
     },
     {
       "source": 3,
@@ -4735,7 +4927,8 @@
       "code": "3F",
       "score": 0.521,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted",
+      "comment": "Claude, 2026-12-23"
     },
     {
       "source": 3,
@@ -4745,10 +4938,12 @@
       "height": 50,
       "kind": "gate",
       "gate": "not",
-      "code": "16C",
+      "code": "7G",
+      "readBy": "a person, 2026-12-23",
       "score": 0.451,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted",
+      "comment": "Claude, 2026-12-23"
     },
     {
       "source": 3,
@@ -4758,10 +4953,12 @@
       "height": 54,
       "kind": "gate",
       "gate": "not",
-      "code": "1C",
+      "code": "7G",
+      "readBy": "a person, 2026-12-23",
       "score": 0.54,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted",
+      "comment": "Claude, 2026-12-23"
     },
     {
       "source": 3,
@@ -4771,10 +4968,13 @@
       "height": 71,
       "kind": "gate",
       "gate": "nor",
-      "code": "5C",
+      "code": "5G",
+      "type": "74174",
+      "readBy": "a person, 2026-12-23",
       "score": 0.493,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted",
+      "comment": "Claude, 2026-12-23"
     },
     {
       "source": 3,
@@ -4784,10 +4984,12 @@
       "height": 55,
       "kind": "gate",
       "gate": "not",
-      "code": "8E",
+      "code": "8G",
+      "readBy": "a person, 2026-12-23",
       "score": 0.491,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted",
+      "comment": "Claude, 2026-12-23"
     },
     {
       "source": 3,
@@ -4797,9 +4999,12 @@
       "height": 47,
       "kind": "gate",
       "gate": "nand",
+      "code": "2H",
+      "readBy": "a person, 2026-12-23",
       "score": 0.358,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted",
+      "comment": "Claude, 2026-12-23"
     },
     {
       "source": 3,
@@ -4809,10 +5014,12 @@
       "height": 58,
       "kind": "gate",
       "gate": "not",
-      "code": "1E",
+      "code": "7G",
+      "readBy": "a person, 2026-12-23",
       "score": 0.613,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted",
+      "comment": "Claude, 2026-12-23"
     },
     {
       "source": 3,
@@ -4822,10 +5029,12 @@
       "height": 48,
       "kind": "gate",
       "gate": "not",
-      "code": "13A",
+      "code": "8G",
+      "readBy": "a person, 2026-12-23",
       "score": 0.55,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted",
+      "comment": "Claude, 2026-12-23"
     },
     {
       "source": 3,
@@ -4838,7 +5047,8 @@
       "code": "5F",
       "score": 0.529,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted",
+      "comment": "Claude, 2026-12-23"
     },
     {
       "source": 3,
@@ -4848,10 +5058,12 @@
       "height": 67,
       "kind": "gate",
       "gate": "nor",
-      "code": "5E",
+      "code": "5G",
+      "readBy": "a person, 2026-12-23",
       "score": 0.358,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted",
+      "comment": "Claude, 2026-12-23"
     },
     {
       "source": 3,
@@ -4864,7 +5076,8 @@
       "code": "3F",
       "score": 0.473,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted",
+      "comment": "Claude, 2026-12-23"
     },
     {
       "source": 3,
@@ -4877,7 +5090,8 @@
       "code": "1B",
       "score": 0.547,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted",
+      "comment": "Claude, 2026-12-23"
     },
     {
       "source": 3,
@@ -4890,7 +5104,8 @@
       "code": "1B",
       "score": 0.541,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted",
+      "comment": "Claude, 2026-12-23"
     },
     {
       "source": 3,
@@ -4900,10 +5115,12 @@
       "height": 42,
       "kind": "gate",
       "gate": "not",
-      "code": "7C",
+      "code": "7G",
+      "readBy": "a person, 2026-12-23",
       "score": 0.503,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted",
+      "comment": "Claude, 2026-12-23"
     },
     {
       "source": 3,
@@ -4916,7 +5133,8 @@
       "code": "5F",
       "score": 0.462,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted",
+      "comment": "Claude, 2026-12-23"
     },
     {
       "source": 3,
@@ -4926,12 +5144,12 @@
       "height": 47,
       "kind": "gate",
       "gate": "not",
-      "code": "26C",
-      "type": "74123",
-      "readBy": "carried from chip box 93 at 26C, settled by a person",
+      "code": "8G",
+      "readBy": "a person, 2026-12-23",
       "score": 0.601,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted",
+      "comment": "Claude, 2026-12-23"
     },
     {
       "source": 3,
@@ -4944,7 +5162,8 @@
       "code": "12H",
       "score": 0.612,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted",
+      "comment": "Claude, 2026-12-23"
     },
     {
       "source": 3,
@@ -4957,7 +5176,8 @@
       "code": "1B",
       "score": 0.652,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted",
+      "comment": "Claude, 2026-12-23"
     },
     {
       "source": 3,
@@ -4967,10 +5187,12 @@
       "height": 49,
       "kind": "gate",
       "gate": "nand",
-      "code": "5H",
+      "code": "2H",
+      "readBy": "a person, 2026-12-23",
       "score": 0.317,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted",
+      "comment": "Claude, 2026-12-23"
     },
     {
       "source": 3,
@@ -4980,10 +5202,12 @@
       "height": 56,
       "kind": "gate",
       "gate": "nor",
-      "code": "12A",
+      "code": "12H",
+      "readBy": "a person, 2026-12-23",
       "score": 0.622,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted",
+      "comment": "Claude, 2026-12-23"
     },
     {
       "source": 3,
@@ -4996,7 +5220,8 @@
       "code": "1C",
       "score": 0.309,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "rejected",
+      "comment": "duplicate of box 243 (13H) - Claude, 2026-12-23"
     },
     {
       "source": 3,
@@ -5009,7 +5234,8 @@
       "code": "2F",
       "score": 0.546,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted",
+      "comment": "Claude, 2026-12-23"
     },
     {
       "source": 4,
@@ -5757,6 +5983,97 @@
       "score": 0,
       "state": "added",
       "comment": "20E second half, missed by finder - Claude, 2026-12-23"
+    },
+    {
+      "source": 3,
+      "x": 383,
+      "y": 322,
+      "width": 83,
+      "height": 170,
+      "kind": "chip",
+      "code": "4G",
+      "readBy": "a person, 2026-12-23",
+      "score": 0,
+      "state": "added",
+      "comment": "finder missed 4G - Claude, 2026-12-23"
+    },
+    {
+      "source": 3,
+      "x": 467,
+      "y": 662,
+      "width": 82,
+      "height": 171,
+      "kind": "chip",
+      "code": "11G",
+      "readBy": "a person, 2026-12-23",
+      "score": 0,
+      "state": "added",
+      "comment": "finder missed 11G - Claude, 2026-12-23"
+    },
+    {
+      "source": 3,
+      "x": 717,
+      "y": 1482,
+      "width": 83,
+      "height": 173,
+      "kind": "chip",
+      "code": "6G",
+      "readBy": "a person, 2026-12-23",
+      "score": 0,
+      "state": "added",
+      "comment": "finder missed 6G second part - Claude, 2026-12-23"
+    },
+    {
+      "source": 3,
+      "x": 528,
+      "y": 2163,
+      "width": 82,
+      "height": 170,
+      "kind": "chip",
+      "code": "2B",
+      "readBy": "a person, 2026-12-23",
+      "score": 0,
+      "state": "added",
+      "comment": "finder missed 2B second part - Claude, 2026-12-23"
+    },
+    {
+      "source": 3,
+      "x": 1930,
+      "y": 1990,
+      "width": 82,
+      "height": 170,
+      "kind": "chip",
+      "code": "4G",
+      "readBy": "a person, 2026-12-23",
+      "score": 0,
+      "state": "added",
+      "comment": "finder missed 4G second part - Claude, 2026-12-23"
+    },
+    {
+      "source": 3,
+      "x": 2385,
+      "y": 1702,
+      "width": 83,
+      "height": 168,
+      "kind": "chip",
+      "code": "2E",
+      "readBy": "a person, 2026-12-23",
+      "score": 0,
+      "state": "added",
+      "comment": "finder missed 2E second part - Claude, 2026-12-23"
+    },
+    {
+      "source": 3,
+      "x": 1457,
+      "y": 1480,
+      "width": 118,
+      "height": 150,
+      "kind": "chip",
+      "code": "8J",
+      "readBy": "a person, 2026-12-23",
+      "score": 0,
+      "state": "added",
+      "comment": "finder missed 8J thumbwheel switch - Claude, 2026-12-23"
     }
   ]
 }
