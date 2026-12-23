@@ -2,8 +2,8 @@
   "format": "nd-netlist",
   "formatVersion": 1,
   "file": {
-    "revision": 8,
-    "modified": "2026-12-23T11:57:56Z"
+    "revision": 9,
+    "modified": "2026-12-23T12:01:01Z"
   },
   "sheet": {
     "id": "2A18",
@@ -610,23 +610,30 @@
           "width": 120,
           "height": 532,
           "code": "19?",
-          "state": "not-checked"
+          "state": "rejected",
+          "comment": "resistor and board strip at the right edge - Claude, 2026-12-23"
         },
         {
-          "x": 2276,
-          "y": 1708,
-          "width": 217,
-          "height": 232,
+          "x": 2300,
+          "y": 1730,
+          "width": 125,
+          "height": 365,
           "code": "16?",
-          "state": "not-checked"
+          "print": "NS 511 DM5474J",
+          "printBy": "AI reader (Claude), sure",
+          "state": "fixed",
+          "comment": "Claude, 2026-12-23"
         },
         {
-          "x": 2545,
-          "y": 1708,
-          "width": 160,
-          "height": 232,
+          "x": 2580,
+          "y": 1595,
+          "width": 115,
+          "height": 355,
           "code": "18?",
-          "state": "not-checked"
+          "print": "SN7420N F7540",
+          "printBy": "AI reader (Claude), sure",
+          "state": "fixed",
+          "comment": "Claude, 2026-12-23"
         },
         {
           "x": 2276,
@@ -634,71 +641,96 @@
           "width": 154,
           "height": 145,
           "code": "16?",
-          "state": "not-checked"
+          "state": "rejected",
+          "comment": "capacitor and wires - Claude, 2026-12-23"
         },
         {
-          "x": 2554,
-          "y": 2004,
-          "width": 172,
-          "height": 389,
+          "x": 2580,
+          "y": 2035,
+          "width": 120,
+          "height": 360,
           "code": "18?",
-          "state": "not-checked"
+          "print": "SN74123N F 7532",
+          "printBy": "AI reader (Claude), sure",
+          "state": "fixed",
+          "comment": "Claude, 2026-12-23"
         },
         {
-          "x": 2536,
-          "y": 492,
-          "width": 169,
-          "height": 347,
+          "x": 2580,
+          "y": 470,
+          "width": 120,
+          "height": 360,
           "code": "18?",
-          "state": "not-checked"
+          "print": "SN7413N 7345",
+          "printBy": "AI reader (Claude), sure",
+          "state": "fixed",
+          "comment": "Claude, 2026-12-23"
         },
         {
-          "x": 2261,
-          "y": 468,
-          "width": 169,
-          "height": 405,
+          "x": 2300,
+          "y": 475,
+          "width": 115,
+          "height": 385,
           "code": "16?",
-          "state": "not-checked"
+          "print": "SN74125N 7449",
+          "printBy": "AI reader (Claude), sure",
+          "state": "fixed",
+          "comment": "Claude, 2026-12-23"
         },
         {
-          "x": 631,
-          "y": 468,
-          "width": 129,
-          "height": 362,
+          "x": 630,
+          "y": 470,
+          "width": 120,
+          "height": 355,
           "code": "4?",
-          "state": "not-checked"
+          "print": "NS 415 DM7432N",
+          "printBy": "AI reader (Claude), sure",
+          "state": "fixed",
+          "comment": "Claude, 2026-12-23"
         },
         {
-          "x": 1429,
-          "y": 477,
-          "width": 187,
-          "height": 353,
+          "x": 1470,
+          "y": 475,
+          "width": 115,
+          "height": 365,
           "code": "10?",
-          "state": "not-checked"
+          "print": "S7441 N7430A",
+          "printBy": "AI reader (Claude), sure",
+          "state": "fixed",
+          "comment": "Claude, 2026-12-23"
         },
         {
-          "x": 1188,
-          "y": 474,
-          "width": 114,
-          "height": 359,
+          "x": 1200,
+          "y": 475,
+          "width": 105,
+          "height": 360,
           "code": "8?",
-          "state": "not-checked"
+          "print": "9N86/7486 PCF7519",
+          "printBy": "AI reader (Claude), sure",
+          "state": "fixed",
+          "comment": "Claude, 2026-12-23"
         },
         {
           "x": 350,
-          "y": 486,
-          "width": 172,
-          "height": 341,
+          "y": 490,
+          "width": 120,
+          "height": 340,
           "code": "2?",
-          "state": "not-checked"
+          "print": "SN74S157N 7549",
+          "printBy": "AI reader (Claude), sure",
+          "state": "fixed",
+          "comment": "Claude, 2026-12-23"
         },
         {
-          "x": 1735,
-          "y": 498,
-          "width": 148,
-          "height": 359,
+          "x": 1745,
+          "y": 500,
+          "width": 115,
+          "height": 350,
           "code": "12?",
-          "state": "not-checked"
+          "print": "SN74191N 7537",
+          "printBy": "AI reader (Claude), sure",
+          "state": "fixed",
+          "comment": "Claude, 2026-12-23"
         },
         {
           "x": 2013,
@@ -706,47 +738,65 @@
           "width": 123,
           "height": 374,
           "code": "14?",
-          "state": "not-checked"
+          "print": "SN74191N 7537",
+          "printBy": "AI reader (Claude), sure",
+          "state": "accepted",
+          "comment": "Claude, 2026-12-23"
         },
         {
-          "x": 913,
-          "y": 1082,
-          "width": 139,
-          "height": 414,
+          "x": 915,
+          "y": 1080,
+          "width": 115,
+          "height": 395,
           "code": "6?",
-          "state": "not-checked"
+          "print": "NS 535 DS8831N",
+          "printBy": "AI reader (Claude), sure",
+          "state": "fixed",
+          "comment": "Claude, 2026-12-23"
         },
         {
-          "x": 1157,
-          "y": 1073,
-          "width": 148,
-          "height": 365,
+          "x": 1200,
+          "y": 1080,
+          "width": 105,
+          "height": 350,
           "code": "8?",
-          "state": "not-checked"
+          "print": "9N04/7404 PCF7424",
+          "printBy": "AI reader (Claude), sure",
+          "state": "fixed",
+          "comment": "Claude, 2026-12-23"
         },
         {
-          "x": 335,
-          "y": 1052,
-          "width": 187,
-          "height": 374,
+          "x": 350,
+          "y": 1075,
+          "width": 120,
+          "height": 355,
           "code": "2?",
-          "state": "not-checked"
+          "print": "9N04/7404 PCF7424",
+          "printBy": "AI reader (Claude), sure",
+          "state": "fixed",
+          "comment": "Claude, 2026-12-23"
         },
         {
-          "x": 2563,
-          "y": 1076,
-          "width": 145,
-          "height": 356,
+          "x": 2580,
+          "y": 1075,
+          "width": 120,
+          "height": 360,
           "code": "18?",
-          "state": "not-checked"
+          "print": "NS 509 DM5474J",
+          "printBy": "AI reader (Claude), sure",
+          "state": "fixed",
+          "comment": "Claude, 2026-12-23"
         },
         {
-          "x": 625,
-          "y": 1076,
-          "width": 139,
-          "height": 399,
+          "x": 635,
+          "y": 1080,
+          "width": 115,
+          "height": 395,
           "code": "4?",
-          "state": "not-checked"
+          "print": "NS 535 DS8831N",
+          "printBy": "AI reader (Claude), sure",
+          "state": "fixed",
+          "comment": "Claude, 2026-12-23"
         },
         {
           "x": 1472,
@@ -754,7 +804,10 @@
           "width": 111,
           "height": 396,
           "code": "10?",
-          "state": "not-checked"
+          "print": "NS 536 DM74153N",
+          "printBy": "AI reader (Claude), sure",
+          "state": "accepted",
+          "comment": "Claude, 2026-12-23"
         },
         {
           "x": 1741,
@@ -762,55 +815,76 @@
           "width": 120,
           "height": 393,
           "code": "12?",
-          "state": "not-checked"
+          "print": "NS 536 DM74153N",
+          "printBy": "AI reader (Claude), sure",
+          "state": "accepted",
+          "comment": "Claude, 2026-12-23"
         },
         {
-          "x": 2001,
-          "y": 1082,
-          "width": 136,
-          "height": 393,
+          "x": 2020,
+          "y": 1080,
+          "width": 115,
+          "height": 395,
           "code": "14?",
-          "state": "not-checked"
+          "print": "NS 523 DM74157N 9322",
+          "printBy": "AI reader (Claude), sure",
+          "state": "fixed",
+          "comment": "Claude, 2026-12-23"
         },
         {
-          "x": 1436,
-          "y": 1714,
-          "width": 148,
-          "height": 365,
+          "x": 1465,
+          "y": 1730,
+          "width": 115,
+          "height": 355,
           "code": "10?",
-          "state": "not-checked"
+          "print": "9N00/7400 PCF7519",
+          "printBy": "AI reader (Claude), sure",
+          "state": "fixed",
+          "comment": "Claude, 2026-12-23"
         },
         {
-          "x": 1998,
-          "y": 1720,
-          "width": 139,
-          "height": 377,
+          "x": 2020,
+          "y": 1735,
+          "width": 115,
+          "height": 350,
           "code": "14?",
-          "state": "not-checked"
+          "print": "SN7408N F7545",
+          "printBy": "AI reader (Claude), sure",
+          "state": "fixed",
+          "comment": "Claude, 2026-12-23"
         },
         {
-          "x": 903,
-          "y": 1723,
-          "width": 129,
-          "height": 405,
+          "x": 910,
+          "y": 1735,
+          "width": 120,
+          "height": 395,
           "code": "6?",
-          "state": "not-checked"
+          "print": "NS 535 DS8831N",
+          "printBy": "AI reader (Claude), sure",
+          "state": "fixed",
+          "comment": "Claude, 2026-12-23"
         },
         {
-          "x": 622,
-          "y": 1723,
-          "width": 136,
-          "height": 359,
+          "x": 630,
+          "y": 1730,
+          "width": 115,
+          "height": 355,
           "code": "4?",
-          "state": "not-checked"
+          "print": "9N02/7402 PCF7512",
+          "printBy": "AI reader (Claude), sure",
+          "state": "fixed",
+          "comment": "Claude, 2026-12-23"
         },
         {
-          "x": 341,
-          "y": 1729,
-          "width": 145,
-          "height": 359,
+          "x": 345,
+          "y": 1735,
+          "width": 125,
+          "height": 350,
           "code": "2?",
-          "state": "not-checked"
+          "print": "NS 415 DM7438N",
+          "printBy": "AI reader (Claude), sure",
+          "state": "fixed",
+          "comment": "Claude, 2026-12-23"
         },
         {
           "x": 1185,
@@ -818,15 +892,21 @@
           "width": 120,
           "height": 362,
           "code": "8?",
-          "state": "not-checked"
+          "print": "SN74155N 7521",
+          "printBy": "AI reader (Claude), sure",
+          "state": "accepted",
+          "comment": "Claude, 2026-12-23"
         },
         {
-          "x": 1747,
-          "y": 1798,
-          "width": 108,
-          "height": 266,
+          "x": 1745,
+          "y": 1730,
+          "width": 115,
+          "height": 365,
           "code": "12?",
-          "state": "not-checked"
+          "print": "NS 509 DM5474J",
+          "printBy": "AI reader (Claude), sure",
+          "state": "fixed",
+          "comment": "Claude, 2026-12-23"
         }
       ]
     },
