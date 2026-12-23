@@ -1602,8 +1602,8 @@ one page analysis is not what grows it. Still not measured: verdicts, added boxe
 
 ## B45 - board import refuses a whole board when the catalogue names one photo that is not on disk (opened 2026-12-23)
 
-Measured on card 3027 (board 322627): `import_board_from_catalogue` with `D:\ND\PCB\pcb.json`
-and key 3027 answers "Refused: The catalogue photo D:\ND\PCB\322627\322627-Component Side - PCB
+Measured on card 3027 (board 322627): `import_board_from_catalogue` with the catalogue's `pcb.json`
+and key 3027 answers "Refused: The catalogue photo (catalogue folder) 322627-Component Side - PCB
 Version C.jpg is not there." The folder holds only the Version F component and solder photos
 (and MetaData.json). The catalogue entry names a Version C photo that was never downloaded.
 
@@ -1628,7 +1628,7 @@ keeps its board facts, parts and I/O description and stays without pages until a
 3033 diagrams is found.
 
 B45, second case (2026-12-23): card 3041 (board 322671) is refused the same way - the catalogue
-names `322671-Component Side - PCB Version J.jpg`, which is not in `D:\ND\PCB\322671`.
+names `322671-Component Side - PCB Version J.jpg`, which is not in the catalogue folder for 322671.
 
 ## B47 - wiring a card needs one MCP call per pin: no way to wire a whole page (opened 2026-12-23)
 
@@ -1645,7 +1645,7 @@ Until one of those exists, the cards are left with checked boxes and no wiring; 
 check_sheet passes only because they are empty.
 
 B45, third case (2026-12-23): card 3043 (board 322673) is refused the same way - the catalogue
-names `322673-Component Side - PCB Version B.jpg`; `D:\ND\PCB\322673` has versions C, G and L only.
+names `322673-Component Side - PCB Version B.jpg`; the catalogue folder for 322673 has versions C, G and L only.
 
 ## B48 - no command names a card's board grid, so the photo steps of the import recipe cannot run (opened 2026-12-23)
 
