@@ -1646,3 +1646,22 @@ check_sheet passes only because they are empty.
 
 B45, third case (2026-12-23): card 3043 (board 322673) is refused the same way - the catalogue
 names `322673-Component Side - PCB Version B.jpg`; `D:\ND\PCB\322673` has versions C, G and L only.
+
+## B48 - no command names a card's board grid, so the photo steps of the import recipe cannot run (opened 2026-12-23)
+
+Import recipe step A2 ("Name the board grid", `pcb.generation` in the card file) has no MCP tool:
+`set_board_info` writes the board section only, and no tool or named window command writes
+`pcb.generation` (searched the source: only the CLI and the window READ it). `import_steps` shows
+A2 as Open with `ui.file.board-info`, which is a dialog a person fills in.
+
+Without the grid a photo chip gets no position code, so steps A3 (corners), A4 (find the chips on
+the photos), C7 and C8 (hold the photos against the drawing) give nothing. Cards imported in the
+December 2026 reading round that have photos but no grid named: 3010, 3013, 3015, 3018, 3019,
+3020, 3022, 3023, 3027, 3044.
+
+Also open for each of those cards: WHICH of the three ND-100 number generations in
+`catalog/boards/nd100-card.json` the board has. That is a measurement on the photo (B39), not a
+guess from the card number.
+
+Wanted: an MCP tool (and the same named window command) that sets `pcb.template` and
+`pcb.generation`, and a measured way to pick the generation from a photo with corners set.
