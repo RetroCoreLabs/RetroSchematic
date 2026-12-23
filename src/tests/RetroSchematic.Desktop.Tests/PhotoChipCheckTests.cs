@@ -40,6 +40,13 @@ namespace RetroSchematic.Tests
             BoardPhoto photo = n.Photos![0];
             Assert.That(photo.Side, Is.EqualTo(BoardSide.Component));
             Assert.That(photo.Chips, Is.Not.Null.And.Count.GreaterThan(2));
+            // the card's own chips are checked as work goes on (photo 1 was checked 2026-12-23), so the
+            // test sets its own start: every chip not checked and without a type, in memory only
+            for (int i = 0; i < photo.Chips!.Count; i++)
+            {
+                photo.Chips[i].State = ReviewState.NotChecked;
+                photo.Chips[i].Type = null;
+            }
             PhotoChip first = photo.Chips![0];
             Assert.That(first.State, Is.EqualTo(ReviewState.NotChecked));
 
