@@ -1665,3 +1665,22 @@ guess from the card number.
 
 Wanted: an MCP tool (and the same named window command) that sets `pcb.template` and
 `pcb.generation`, and a measured way to pick the generation from a photo with corners set.
+
+## B49 - card 3095 (ND-110 CPU with memory management): no drawing pages in the local scans (opened 2026-12-23)
+
+Looked for the logic diagram of print 3095 and did not find it:
+
+- no file with 3095 in its name in the local document scans, the OCR output folder or the
+  network archive (file name search, 2026-12-23);
+- "ND-06.026.1 EN ND-110 Functional Description" (274 pages) names print 3095 only for its switch
+  settings (appendix C.2, figure 71) and its jumper area at position E 35. It has no logic diagram
+  of the card;
+- the archive's ND-110 folder holds the instruction set, the microprogrammer's guide, the
+  microprogram listing and operator guides, no drawings;
+- "Tab 03 Logic Diagrams.pdf" (153 pages, no text layer) is the ND-100 logic diagram binder. 14 of
+  its pages were looked at (1, 2, 3, 40, 80, 100, 110, 120, 130, 140, 148, 150, 152, 153): all are
+  ND-100 cards and cables (3009, 3018, megalink, memory, panel control, cable drawings). The other
+  139 pages were not looked at.
+
+The card file `sheets/nd-100/3095-n-110-cpu-mm.rsc` stays without pages. Needed: a scan of the
+3095 logic diagram.
