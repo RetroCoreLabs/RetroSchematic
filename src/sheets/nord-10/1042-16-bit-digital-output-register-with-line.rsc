@@ -2,8 +2,8 @@
   "format": "nd-netlist",
   "formatVersion": 1,
   "file": {
-    "revision": 8,
-    "modified": "2026-12-11T01:42:44Z"
+    "revision": 9,
+    "modified": "2026-12-23T13:28:20Z"
   },
   "sheet": {
     "id": "2A42",
@@ -169,7 +169,10 @@
           "width": 134,
           "height": 344,
           "code": "18?",
-          "state": "not-checked"
+          "print": "DS8831N (P8830",
+          "printBy": "AI reader (Claude), sure",
+          "state": "accepted",
+          "comment": "Claude, 2026-12-23"
         },
         {
           "x": 2061,
@@ -177,7 +180,10 @@
           "width": 142,
           "height": 313,
           "code": "16?",
-          "state": "not-checked"
+          "print": "DS8831N +B8842",
+          "printBy": "AI reader (Claude), sure",
+          "state": "accepted",
+          "comment": "Claude, 2026-12-23"
         },
         {
           "x": 1560,
@@ -185,7 +191,10 @@
           "width": 125,
           "height": 341,
           "code": "12?",
-          "state": "not-checked"
+          "print": "DS8831N (P8830",
+          "printBy": "AI reader (Claude), sure",
+          "state": "accepted",
+          "comment": "Claude, 2026-12-23"
         },
         {
           "x": 1804,
@@ -193,7 +202,10 @@
           "width": 142,
           "height": 338,
           "code": "14?",
-          "state": "not-checked"
+          "print": "DS8831N (P8830",
+          "printBy": "AI reader (Claude), sure",
+          "state": "accepted",
+          "comment": "Claude, 2026-12-23"
         },
         {
           "x": 271,
@@ -201,7 +213,10 @@
           "width": 139,
           "height": 352,
           "code": "2?",
-          "state": "not-checked"
+          "print": "SN74157N PORTUGAL 8340A",
+          "printBy": "AI reader (Claude), sure",
+          "state": "accepted",
+          "comment": "Claude, 2026-12-23"
         },
         {
           "x": 785,
@@ -209,7 +224,10 @@
           "width": 134,
           "height": 341,
           "code": "6?",
-          "state": "not-checked"
+          "print": "DM74367N DM8097N P8736",
+          "printBy": "AI reader (Claude), sure",
+          "state": "accepted",
+          "comment": "Claude, 2026-12-23"
         },
         {
           "x": 525,
@@ -217,7 +235,10 @@
           "width": 142,
           "height": 335,
           "code": "4?",
-          "state": "not-checked"
+          "print": "DM74367N DM8097N P8736",
+          "printBy": "AI reader (Claude), sure",
+          "state": "accepted",
+          "comment": "Claude, 2026-12-23"
         },
         {
           "x": 1169,
@@ -225,7 +246,10 @@
           "width": 125,
           "height": 346,
           "code": "9?",
-          "state": "not-checked"
+          "print": "SN74174N PORTUGAL 8436B",
+          "printBy": "AI reader (Claude), sure",
+          "state": "accepted",
+          "comment": "Claude, 2026-12-23"
         },
         {
           "x": 1826,
@@ -233,7 +257,10 @@
           "width": 109,
           "height": 335,
           "code": "14?",
-          "state": "not-checked"
+          "print": "DS8831N (P8830",
+          "printBy": "AI reader (Claude), sure",
+          "state": "accepted",
+          "comment": "Claude, 2026-12-23"
         },
         {
           "x": 1558,
@@ -241,7 +268,10 @@
           "width": 123,
           "height": 324,
           "code": "12?",
-          "state": "not-checked"
+          "print": "SN75182N DS8820A TAIWAN 406X",
+          "printBy": "AI reader (Claude), sure",
+          "state": "accepted",
+          "comment": "Claude, 2026-12-23"
         },
         {
           "x": 2321,
@@ -249,7 +279,10 @@
           "width": 145,
           "height": 335,
           "code": "18?",
-          "state": "not-checked"
+          "print": "DS8831N +B8842",
+          "printBy": "AI reader (Claude), sure",
+          "state": "accepted",
+          "comment": "Claude, 2026-12-23"
         },
         {
           "x": 2075,
@@ -257,7 +290,10 @@
           "width": 125,
           "height": 330,
           "code": "16?",
-          "state": "not-checked"
+          "print": "DS8831N (P8830",
+          "printBy": "AI reader (Claude), sure",
+          "state": "accepted",
+          "comment": "Claude, 2026-12-23"
         },
         {
           "x": 791,
@@ -265,7 +301,10 @@
           "width": 120,
           "height": 330,
           "code": "6?",
-          "state": "not-checked"
+          "print": "SN74174N PORTUGAL 8436B",
+          "printBy": "AI reader (Claude), sure",
+          "state": "accepted",
+          "comment": "Claude, 2026-12-23"
         },
         {
           "x": 531,
@@ -273,7 +312,10 @@
           "width": 123,
           "height": 330,
           "code": "4?",
-          "state": "not-checked"
+          "print": "DM74367N DM8097N P8736",
+          "printBy": "AI reader (Claude), sure",
+          "state": "accepted",
+          "comment": "Claude, 2026-12-23"
         },
         {
           "x": 1051,
@@ -281,7 +323,10 @@
           "width": 125,
           "height": 327,
           "code": "8?",
-          "state": "not-checked"
+          "print": "DM8160N =B8806A+",
+          "printBy": "AI reader (Claude), sure",
+          "state": "accepted",
+          "comment": "Claude, 2026-12-23"
         },
         {
           "x": 2081,
@@ -289,7 +334,10 @@
           "width": 123,
           "height": 335,
           "code": "16?",
-          "state": "not-checked"
+          "print": "7400N A V8449 BZ",
+          "printBy": "AI reader (Claude), sure",
+          "state": "accepted",
+          "comment": "Claude, 2026-12-23"
         },
         {
           "x": 2455,
@@ -297,7 +345,10 @@
           "width": 148,
           "height": 335,
           "code": "19?",
-          "state": "not-checked"
+          "print": "DM7432N (P8616",
+          "printBy": "AI reader (Claude), sure",
+          "state": "accepted",
+          "comment": "Claude, 2026-12-23"
         },
         {
           "x": 665,
@@ -305,7 +356,10 @@
           "width": 114,
           "height": 324,
           "code": "5?",
-          "state": "not-checked"
+          "print": "SN7438N PORTUGAL 8826DS",
+          "printBy": "AI reader (Claude), sure",
+          "state": "accepted",
+          "comment": "Claude, 2026-12-23"
         },
         {
           "x": 1818,
@@ -313,7 +367,10 @@
           "width": 128,
           "height": 327,
           "code": "14?",
-          "state": "not-checked"
+          "print": "DS8831N +B8842",
+          "printBy": "AI reader (Claude), sure",
+          "state": "accepted",
+          "comment": "Claude, 2026-12-23"
         },
         {
           "x": 1174,
@@ -321,7 +378,10 @@
           "width": 117,
           "height": 330,
           "code": "9?",
-          "state": "not-checked"
+          "print": "DM8160N =B8806A+",
+          "printBy": "AI reader (Claude), sure",
+          "state": "accepted",
+          "comment": "Claude, 2026-12-23"
         },
         {
           "x": 1566,
@@ -329,7 +389,10 @@
           "width": 120,
           "height": 324,
           "code": "12?",
-          "state": "not-checked"
+          "print": "DS8831N (P8830",
+          "printBy": "AI reader (Claude), sure",
+          "state": "accepted",
+          "comment": "Claude, 2026-12-23"
         },
         {
           "x": 920,
@@ -337,7 +400,10 @@
           "width": 111,
           "height": 321,
           "code": "7?",
-          "state": "not-checked"
+          "print": "SN74174N PORTUGAL 8436B",
+          "printBy": "AI reader (Claude), sure",
+          "state": "accepted",
+          "comment": "Claude, 2026-12-23"
         },
         {
           "x": 125,
@@ -345,7 +411,10 @@
           "width": 151,
           "height": 352,
           "code": "1?",
-          "state": "not-checked"
+          "print": "SN7474N PORTUGAL 8714CS",
+          "printBy": "AI reader (Claude), sure",
+          "state": "accepted",
+          "comment": "Claude, 2026-12-23"
         },
         {
           "x": 1437,
@@ -353,7 +422,10 @@
           "width": 123,
           "height": 332,
           "code": "11?",
-          "state": "not-checked"
+          "print": "SN7404N PORTUGAL 8817CS",
+          "printBy": "AI reader (Claude), sure",
+          "state": "accepted",
+          "comment": "Claude, 2026-12-23"
         },
         {
           "x": 2475,
@@ -361,7 +433,10 @@
           "width": 131,
           "height": 335,
           "code": "19?",
-          "state": "not-checked"
+          "print": "7408PC 8816 V SINGAPORE",
+          "printBy": "AI reader (Claude), unsure",
+          "state": "accepted",
+          "comment": "Claude, 2026-12-23"
         },
         {
           "x": 525,
@@ -369,7 +444,10 @@
           "width": 134,
           "height": 332,
           "code": "4?",
-          "state": "not-checked"
+          "print": "SN7474N PORTUGAL 8714CS",
+          "printBy": "AI reader (Claude), sure",
+          "state": "accepted",
+          "comment": "Claude, 2026-12-23"
         },
         {
           "x": 2069,
@@ -377,7 +455,10 @@
           "width": 142,
           "height": 330,
           "code": "16?",
-          "state": "not-checked"
+          "print": "SN7474N PORTUGAL 8714CS",
+          "printBy": "AI reader (Claude), sure",
+          "state": "accepted",
+          "comment": "Claude, 2026-12-23"
         },
         {
           "x": 788,
@@ -385,7 +466,10 @@
           "width": 117,
           "height": 332,
           "code": "6?",
-          "state": "not-checked"
+          "print": "SN74155N PORTUGAL 8518AS",
+          "printBy": "AI reader (Claude), sure",
+          "state": "accepted",
+          "comment": "Claude, 2026-12-23"
         },
         {
           "x": 1695,
@@ -393,7 +477,10 @@
           "width": 120,
           "height": 324,
           "code": "13?",
-          "state": "not-checked"
+          "print": "SN74S157N PORTUGAL 8349D",
+          "printBy": "AI reader (Claude), sure",
+          "state": "accepted",
+          "comment": "Claude, 2026-12-23"
         }
       ]
     },
