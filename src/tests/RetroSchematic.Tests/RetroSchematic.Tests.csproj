@@ -19,6 +19,12 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="..\..\sheets\**\*.rsc;..\..\sheets\**\*.rsx;..\..\sheets\**\*.png;..\..\sheets\**\*.jpg" Link="sheets\%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <!-- cards 1001 and 1002 as they were before anybody checked their review boxes (2026-12-23): the
+         review tests start from these copies, not from the library's cards, whose review moves on.
+         Their page pictures and photos are the library's own files, put beside the copies. -->
+    <None Include="..\fixtures\review\**\*.rsc" Link="fixtures\review\%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\..\sheets\nord-10\1001-main-arithmetic-files\**\*.png;..\..\sheets\nord-10\1001-main-arithmetic-files\**\*.jpg" Link="fixtures\review\nord-10\1001-main-arithmetic-files\%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\..\sheets\nord-10\1002-registers-files\**\*.png;..\..\sheets\nord-10\1002-registers-files\**\*.jpg" Link="fixtures\review\nord-10\1002-registers-files\%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
     <None Include="Data\*.json" CopyToOutputDirectory="PreserveNewest" />
     <!-- the file format schemas, for the check of every sheet file (SheetSchemaTests) -->
     <None Include="..\..\schema\*.json" Link="schema\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />

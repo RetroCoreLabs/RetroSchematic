@@ -60,7 +60,9 @@ namespace RetroSchematic.Desktop.Tests
             w.Show();
             try
             {
-                w.OpenSheet(Path.Combine(TestContext.CurrentContext.TestDirectory, "sheets", "nord-10", "1002-registers.rsc"));
+                // the card as it was before its pin boxes were checked (tests/fixtures/review): the checks
+                // only ask about a box nobody has settled
+                w.OpenSheet(Path.Combine(TestContext.CurrentContext.TestDirectory, "fixtures", "review", "nord-10", "1002-registers.rsc"));
                 // the card as settled asks nothing, and a run that asks nothing leaves no undo step
                 Assert.That(w.Answer(WindowTopics.PinChecks, "").Text, Is.EqualTo("No new questions.\n"));
                 Assert.That(w.Session!.Editor.CanUndo, Is.False);

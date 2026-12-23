@@ -32,7 +32,7 @@ namespace RetroSchematic.Tests
         public void SetUp()
         {
             _root = Path.Combine(TestContext.CurrentContext.WorkDirectory, "review-round-" + Guid.NewGuid().ToString("N"));
-            string from = Path.Combine(TestContext.CurrentContext.TestDirectory, "sheets", "nord-10");
+            string from = Path.Combine(TestContext.CurrentContext.TestDirectory, "fixtures", "review", "nord-10");
             string to = Path.Combine(Lib, "nord-10");
             string[] cards = { "1001-main-arithmetic", "1002-registers" };
             for (int i = 0; i < cards.Length; i++)

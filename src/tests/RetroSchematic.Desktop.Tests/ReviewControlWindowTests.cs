@@ -35,7 +35,9 @@ namespace RetroSchematic.Desktop.Tests
         public void SetUp()
         {
             _root = Path.Combine(TestContext.CurrentContext.WorkDirectory, "review-control-" + Guid.NewGuid().ToString("N"));
-            string from = Path.Combine(TestContext.CurrentContext.TestDirectory, "sheets", "nord-10");
+            // the two cards as they were before anybody checked their boxes (tests/fixtures/review): the
+            // library's own cards are checked further all the time, and "next card: 1001" would not hold
+            string from = Path.Combine(TestContext.CurrentContext.TestDirectory, "fixtures", "review", "nord-10");
             string to = Path.Combine(_root, "src", "sheets", "nord-10");
             string[] cards = { "1001-main-arithmetic", "1002-registers" };
             for (int i = 0; i < cards.Length; i++)

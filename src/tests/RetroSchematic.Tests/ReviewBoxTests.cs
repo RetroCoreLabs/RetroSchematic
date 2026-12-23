@@ -27,6 +27,11 @@ namespace RetroSchematic.Tests
     {
         private static readonly string Sheets = Path.Combine(TestContext.CurrentContext.TestDirectory, "sheets");
 
+        // cards 1001 and 1002 as they were before anybody checked their boxes (tests/fixtures/review,
+        // taken 2026-12-23): the tests that need a card nobody has looked at read these, since the
+        // library's own cards are checked further all the time
+        private static readonly string Unchecked = Path.Combine(TestContext.CurrentContext.TestDirectory, "fixtures", "review");
+
         // a card with one source page and two boxes on it, not checked
         private static Netlist Card()
         {
@@ -213,7 +218,7 @@ namespace RetroSchematic.Tests
         [Test]
         public void AskFromSamePlace_PointsAtTheMisdrawnPin_AndNeverChangesANumber()
         {
-            Netlist n = NetlistReader.ReadFile(Path.Combine(Sheets, "nord-10", "1002-registers.rsc"));
+            Netlist n = NetlistReader.ReadFile(Path.Combine(Unchecked, "nord-10", "1002-registers.rsc"));
             // the card as settled has nothing to ask (2026-12-07): every box not checked agrees with its chip type
             Assert.That(PinOwners.AskFromSamePlace(n), Is.Empty);
             // box 283 as the readers left it before the owner settled it: chip 1D (74157) has an input PRINTED 15
@@ -237,7 +242,7 @@ namespace RetroSchematic.Tests
         public void AskFromRoles_AsksAboutASupplyPin_AndAnOutputOnTheInputSide()
         {
             ChipCatalog catalog = new(ChipCatalog.Find(Sheets)!);
-            Netlist n = NetlistReader.ReadFile(Path.Combine(Sheets, "nord-10", "1002-registers.rsc"));
+            Netlist n = NetlistReader.ReadFile(Path.Combine(Unchecked, "nord-10", "1002-registers.rsc"));
             // the card as read has nothing to ask: the DM8599 ME and WE stand at the bottom end of the box, between the
             // side columns, and are not judged (they were false alarms before that rule, 2026-12-07)
             Assert.That(PinOwners.AskFromRoles(n, catalog), Is.Empty);
@@ -260,7 +265,7 @@ namespace RetroSchematic.Tests
         public void AskFromRoles_AsksWhenTheLabelAtAPin_DoesNotFitItsRole()
         {
             ChipCatalog catalog = new(ChipCatalog.Find(Sheets)!);
-            Netlist n = NetlistReader.ReadFile(Path.Combine(Sheets, "nord-10", "1002-registers.rsc"));
+            Netlist n = NetlistReader.ReadFile(Path.Combine(Unchecked, "nord-10", "1002-registers.rsc"));
             Assert.That(PinOwners.AskFromRoles(n, catalog), Is.Empty);
             // chip 10D (DM8599): pin 4 an input, pin 5 an output, pin 7 an output
             int input = -1, output = -1, other = -1;
@@ -297,7 +302,7 @@ namespace RetroSchematic.Tests
         [Test]
         public void TrainingLine_SaysPerPageWhichKindsCountForTraining()
         {
-            Netlist n = NetlistReader.ReadFile(Path.Combine(Sheets, "nord-10", "1002-registers.rsc"));
+            Netlist n = NetlistReader.ReadFile(Path.Combine(Unchecked, "nord-10", "1002-registers.rsc"));
             // card 1002 page 1: 20 chip boxes and 10 gate boxes, none checked (2026-12-07)
             Assert.That(ReviewBoxes.TrainingLine(n), Is.EqualTo("page 1: chip 20 of 20 left (counts when all are checked), gate 10 of 10 left (counts when all are checked)"));
             for (int i = 0; i < n.ReviewBoxes!.Count; i++)
@@ -312,7 +317,7 @@ namespace RetroSchematic.Tests
         [Test]
         public void SamePlace_SaysWhatTheOtherChipsOfTheTypeHaveThere()
         {
-            Netlist n = NetlistReader.ReadFile(Path.Combine(Sheets, "nord-10", "1002-registers.rsc"));
+            Netlist n = NetlistReader.ReadFile(Path.Combine(Unchecked, "nord-10", "1002-registers.rsc"));
             Assert.That(n.ReviewBoxes![282].Code, Is.EqualTo("1D"));
             Assert.That(PinOwners.SamePlace(n, 283), Does.StartWith("other 74157: ").And.Contain("13 on 19A").And.Contain("13 on 8B").And.Not.Contain("15 on"));
             Assert.That(PinOwners.SamePlace(n, 318), Does.StartWith("other 74181: 6 on 1-2BC"));
@@ -532,7 +537,7 @@ namespace RetroSchematic.Tests
         public void TheMcpTools_ListAndSetTheReview()
         {
             SheetTools t = new(TestContext.CurrentContext.TestDirectory);
-            string path = Path.Combine(Sheets, "nord-10", "1001-main-arithmetic.rsc");
+            string path = Path.Combine(Unchecked, "nord-10", "1001-main-arithmetic.rsc");
             t.OpenSheet(path);
             int count = NetlistReader.ReadFile(path).ReviewBoxes!.Count;
             string all = t.ListReviewBoxes();
@@ -590,7 +595,9 @@ namespace RetroSchematic.Tests
                     ReviewBox r = n.ReviewBoxes[b];
                     if (r.Kind == "gate")
                     {
-                        gates++;
+                        // a gate box a person added (state added) is not a premarked one either
+                        if (r.State != ReviewState.Added)
+                            gates++;
                         Assert.That(r.Gate, Is.Not.Null, files[i] + ": a gate box names its gate symbol");
                         continue;
                     }
@@ -601,6 +608,10 @@ namespace RetroSchematic.Tests
                         continue;
                     }
                     Assert.That(r.Kind, Is.EqualTo("chip"), files[i]);
+                    // a chip box a person added where the finder missed a chip (state added) is not one
+                    // the finder premarked: it is left out of the count (card 1002 got seven on 2026-12-23)
+                    if (r.State == ReviewState.Added)
+                        continue;
                     boxes++;
                 }
             }

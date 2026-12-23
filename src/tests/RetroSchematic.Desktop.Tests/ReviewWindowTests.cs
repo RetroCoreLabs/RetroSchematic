@@ -28,7 +28,7 @@ namespace RetroSchematic.Desktop.Tests
     [TestFixture]
     public class ReviewWindowTests
     {
-        private static readonly string Sheet1001 = Path.Combine(TestContext.CurrentContext.TestDirectory, "sheets", "nord-10", "1001-main-arithmetic.rsc");
+        private static readonly string Sheet1001 = Path.Combine(TestContext.CurrentContext.TestDirectory, "fixtures", "review", "nord-10", "1001-main-arithmetic.rsc");
 
         /// <summary>
         /// The first box picked right after the review opens is centred in the page view as it is once the
