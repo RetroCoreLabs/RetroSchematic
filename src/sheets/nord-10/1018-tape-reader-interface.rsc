@@ -2,8 +2,8 @@
   "format": "nd-netlist",
   "formatVersion": 1,
   "file": {
-    "revision": 7,
-    "modified": "2026-12-11T01:42:18Z"
+    "revision": 8,
+    "modified": "2026-12-23T11:57:56Z"
   },
   "sheet": {
     "id": "2A18",
@@ -175,15 +175,19 @@
           "width": 139,
           "height": 125,
           "code": "2?",
-          "state": "not-checked"
+          "state": "rejected",
+          "comment": "capacitor and bare board at the top corner - Claude, 2026-12-23"
         },
         {
-          "x": 1900,
-          "y": 405,
-          "width": 131,
-          "height": 472,
+          "x": 1930,
+          "y": 490,
+          "width": 100,
+          "height": 385,
           "code": "14?",
-          "state": "not-checked"
+          "print": "SN74191N 7344",
+          "printBy": "AI reader (Claude), sure",
+          "state": "fixed",
+          "comment": "Claude, 2026-12-23"
         },
         {
           "x": 2145,
@@ -191,15 +195,19 @@
           "width": 341,
           "height": 192,
           "code": "16?",
-          "state": "not-checked"
+          "state": "rejected",
+          "comment": "transistor and resistors, not a chip - Claude, 2026-12-23"
         },
         {
-          "x": 2197,
-          "y": 405,
-          "width": 373,
-          "height": 466,
+          "x": 2210,
+          "y": 490,
+          "width": 92,
+          "height": 350,
           "code": "17?",
-          "state": "not-checked"
+          "print": "SN74125N 7339",
+          "printBy": "AI reader (Claude), sure",
+          "state": "fixed",
+          "comment": "box covered this chip and the SN7413N beside it - Claude, 2026-12-23"
         },
         {
           "x": 2290,
@@ -207,15 +215,19 @@
           "width": 136,
           "height": 186,
           "code": "17?",
-          "state": "not-checked"
+          "state": "rejected",
+          "comment": "resistor and board - Claude, 2026-12-23"
         },
         {
-          "x": 2311,
-          "y": 1058,
-          "width": 259,
-          "height": 428,
+          "x": 2460,
+          "y": 1075,
+          "width": 110,
+          "height": 345,
           "code": "17?",
-          "state": "not-checked"
+          "print": "SN7474N 7402",
+          "printBy": "AI reader (Claude), sure",
+          "state": "fixed",
+          "comment": "Claude, 2026-12-23"
         },
         {
           "x": 2185,
@@ -223,23 +235,30 @@
           "width": 273,
           "height": 343,
           "code": "16?",
-          "state": "not-checked"
+          "state": "rejected",
+          "comment": "transistor, wire link and board - Claude, 2026-12-23"
         },
         {
-          "x": 2459,
-          "y": 1568,
+          "x": 2440,
+          "y": 1580,
+          "width": 130,
+          "height": 335,
+          "code": "18?",
+          "print": "SN7420N 7345",
+          "printBy": "AI reader (Claude), sure",
+          "state": "fixed",
+          "comment": "Claude, 2026-12-23"
+        },
+        {
+          "x": 2460,
+          "y": 1980,
           "width": 110,
-          "height": 343,
+          "height": 385,
           "code": "18?",
-          "state": "not-checked"
-        },
-        {
-          "x": 2462,
-          "y": 2086,
-          "width": 107,
-          "height": 303,
-          "code": "18?",
-          "state": "not-checked"
+          "print": "FLK 121 123 7312",
+          "printBy": "AI reader (Claude), unsure",
+          "state": "fixed",
+          "comment": "16-pin, print partly hidden by a sticker - Claude, 2026-12-23"
         },
         {
           "x": 2570,
@@ -247,7 +266,8 @@
           "width": 160,
           "height": 273,
           "code": "19?",
-          "state": "not-checked"
+          "state": "rejected",
+          "comment": "capacitor and resistor at the edge - Claude, 2026-12-23"
         },
         {
           "x": 2570,
@@ -255,7 +275,8 @@
           "width": 160,
           "height": 303,
           "code": "19?",
-          "state": "not-checked"
+          "state": "rejected",
+          "comment": "bare board at the edge - Claude, 2026-12-23"
         },
         {
           "x": 2570,
@@ -263,23 +284,30 @@
           "width": 160,
           "height": 134,
           "code": "19?",
-          "state": "not-checked"
+          "state": "rejected",
+          "comment": "resistor at the edge - Claude, 2026-12-23"
         },
         {
-          "x": 291,
-          "y": 501,
-          "width": 119,
-          "height": 349,
+          "x": 290,
+          "y": 500,
+          "width": 120,
+          "height": 340,
           "code": "2?",
-          "state": "not-checked"
+          "print": "SN74S157N 7340",
+          "printBy": "AI reader (Claude), sure",
+          "state": "fixed",
+          "comment": "Claude, 2026-12-23"
         },
         {
-          "x": 410,
-          "y": 501,
-          "width": 265,
-          "height": 349,
+          "x": 565,
+          "y": 480,
+          "width": 135,
+          "height": 350,
           "code": "3?",
-          "state": "not-checked"
+          "print": "SN7432N 7340",
+          "printBy": "AI reader (Claude), sure",
+          "state": "fixed",
+          "comment": "Claude, 2026-12-23"
         },
         {
           "x": 291,
@@ -287,7 +315,8 @@
           "width": 160,
           "height": 110,
           "code": "2?",
-          "state": "not-checked"
+          "state": "rejected",
+          "comment": "red capacitor - Claude, 2026-12-23"
         },
         {
           "x": 737,
@@ -295,15 +324,19 @@
           "width": 107,
           "height": 157,
           "code": "5?",
-          "state": "not-checked"
+          "state": "rejected",
+          "comment": "board between the two DM8831N - Claude, 2026-12-23"
         },
         {
           "x": 845,
-          "y": 1081,
-          "width": 104,
-          "height": 227,
+          "y": 1075,
+          "width": 110,
+          "height": 415,
           "code": "6?",
-          "state": "not-checked"
+          "print": "NS 321 DM8831N",
+          "printBy": "AI reader (Claude), sure",
+          "state": "fixed",
+          "comment": "Claude, 2026-12-23"
         },
         {
           "x": 824,
@@ -311,23 +344,30 @@
           "width": 125,
           "height": 206,
           "code": "6?",
-          "state": "not-checked"
+          "state": "rejected",
+          "comment": "lower half of the DM8831N, which chip 17 now covers - Claude, 2026-12-23"
         },
         {
-          "x": 445,
-          "y": 1060,
-          "width": 247,
-          "height": 256,
+          "x": 565,
+          "y": 1075,
+          "width": 125,
+          "height": 415,
           "code": "3?",
-          "state": "not-checked"
+          "print": "NS 321 DM8831N",
+          "printBy": "AI reader (Claude), sure",
+          "state": "fixed",
+          "comment": "Claude, 2026-12-23"
         },
         {
           "x": 1390,
-          "y": 1063,
-          "width": 99,
-          "height": 396,
+          "y": 1080,
+          "width": 100,
+          "height": 380,
           "code": "10?",
-          "state": "not-checked"
+          "print": "SN74153N 7348",
+          "printBy": "AI reader (Claude), sure",
+          "state": "fixed",
+          "comment": "Claude, 2026-12-23"
         },
         {
           "x": 1655,
@@ -335,7 +375,10 @@
           "width": 104,
           "height": 378,
           "code": "12?",
-          "state": "not-checked"
+          "print": "SN74153N 7348",
+          "printBy": "AI reader (Claude), sure",
+          "state": "accepted",
+          "comment": "Claude, 2026-12-23"
         },
         {
           "x": 1760,
@@ -343,23 +386,30 @@
           "width": 142,
           "height": 378,
           "code": "13?",
-          "state": "not-checked"
+          "state": "rejected",
+          "comment": "board and tracks between two chips - Claude, 2026-12-23"
         },
         {
-          "x": 1903,
-          "y": 1081,
-          "width": 122,
-          "height": 378,
+          "x": 1930,
+          "y": 1080,
+          "width": 105,
+          "height": 375,
           "code": "14?",
-          "state": "not-checked"
+          "print": "SN74157N 7405",
+          "printBy": "AI reader (Claude), sure",
+          "state": "fixed",
+          "comment": "Claude, 2026-12-23"
         },
         {
           "x": 1655,
-          "y": 1681,
-          "width": 116,
-          "height": 157,
+          "y": 1710,
+          "width": 105,
+          "height": 340,
           "code": "12?",
-          "state": "not-checked"
+          "print": "SN74174N 7402",
+          "printBy": "AI reader (Claude), sure",
+          "state": "fixed",
+          "comment": "Claude, 2026-12-23"
         },
         {
           "x": 1655,
@@ -367,15 +417,19 @@
           "width": 102,
           "height": 209,
           "code": "12?",
-          "state": "not-checked"
+          "state": "rejected",
+          "comment": "lower half of the SN74174N, which chip 24 now covers - Claude, 2026-12-23"
         },
         {
-          "x": 1364,
-          "y": 1705,
-          "width": 128,
-          "height": 364,
+          "x": 1390,
+          "y": 1715,
+          "width": 100,
+          "height": 340,
           "code": "10?",
-          "state": "not-checked"
+          "print": "SN7400N 7406",
+          "printBy": "AI reader (Claude), unsure",
+          "state": "fixed",
+          "comment": "Claude, 2026-12-23"
         },
         {
           "x": 813,
@@ -383,23 +437,30 @@
           "width": 154,
           "height": 99,
           "code": "6?",
-          "state": "not-checked"
+          "state": "rejected",
+          "comment": "top edge of the DM8831N, which chip 28 now covers - Claude, 2026-12-23"
         },
         {
-          "x": 784,
-          "y": 1809,
-          "width": 183,
-          "height": 308,
+          "x": 840,
+          "y": 1715,
+          "width": 115,
+          "height": 380,
           "code": "6?",
-          "state": "not-checked"
+          "print": "NS 321 DM8831N",
+          "printBy": "AI reader (Claude), sure",
+          "state": "fixed",
+          "comment": "Claude, 2026-12-23"
         },
         {
-          "x": 1923,
-          "y": 1702,
-          "width": 102,
-          "height": 201,
+          "x": 1925,
+          "y": 1710,
+          "width": 105,
+          "height": 340,
           "code": "14?",
-          "state": "not-checked"
+          "print": "SN7408N 7402",
+          "printBy": "AI reader (Claude), sure",
+          "state": "fixed",
+          "comment": "Claude, 2026-12-23"
         },
         {
           "x": 1850,
@@ -407,31 +468,111 @@
           "width": 192,
           "height": 192,
           "code": "14?",
-          "state": "not-checked"
+          "state": "rejected",
+          "comment": "lower half of the SN7408N and board, chip 29 now covers it - Claude, 2026-12-23"
         },
         {
-          "x": 518,
-          "y": 1702,
-          "width": 169,
-          "height": 236,
+          "x": 570,
+          "y": 1715,
+          "width": 130,
+          "height": 345,
           "code": "4?",
-          "state": "not-checked"
+          "print": "SN7402N 74 06",
+          "printBy": "AI reader (Claude), sure",
+          "state": "fixed",
+          "comment": "Claude, 2026-12-23"
         },
         {
-          "x": 291,
-          "y": 1710,
-          "width": 128,
-          "height": 303,
+          "x": 290,
+          "y": 1715,
+          "width": 120,
+          "height": 345,
           "code": "2?",
-          "state": "not-checked"
+          "print": "SN7438AN 74 06",
+          "printBy": "AI reader (Claude), sure",
+          "state": "fixed",
+          "comment": "Claude, 2026-12-23"
         },
         {
-          "x": 1101,
-          "y": 1713,
-          "width": 125,
-          "height": 399,
+          "x": 1115,
+          "y": 1715,
+          "width": 110,
+          "height": 380,
           "code": "8?",
-          "state": "not-checked"
+          "print": "SN74155N 7244",
+          "printBy": "AI reader (Claude), sure",
+          "state": "fixed",
+          "comment": "Claude, 2026-12-23"
+        },
+        {
+          "x": 1115,
+          "y": 490,
+          "width": 110,
+          "height": 345,
+          "print": "SN7486N 7331",
+          "printBy": "AI reader (Claude), sure",
+          "state": "added",
+          "comment": "Claude, 2026-12-23"
+        },
+        {
+          "x": 1385,
+          "y": 490,
+          "width": 105,
+          "height": 345,
+          "print": "SN7430N 7051",
+          "printBy": "AI reader (Claude), sure",
+          "state": "added",
+          "comment": "Claude, 2026-12-23"
+        },
+        {
+          "x": 1660,
+          "y": 490,
+          "width": 100,
+          "height": 380,
+          "print": "SN74191N 7344",
+          "printBy": "AI reader (Claude), sure",
+          "state": "added",
+          "comment": "Claude, 2026-12-23"
+        },
+        {
+          "x": 2480,
+          "y": 500,
+          "width": 100,
+          "height": 325,
+          "print": "SN7413N 7245",
+          "printBy": "AI reader (Claude), sure",
+          "state": "added",
+          "comment": "Claude, 2026-12-23"
+        },
+        {
+          "x": 295,
+          "y": 1080,
+          "width": 115,
+          "height": 335,
+          "print": "SN7404N 7404",
+          "printBy": "AI reader (Claude), sure",
+          "state": "added",
+          "comment": "Claude, 2026-12-23"
+        },
+        {
+          "x": 1120,
+          "y": 1085,
+          "width": 105,
+          "height": 330,
+          "print": "SN7404N 7404",
+          "printBy": "AI reader (Claude), sure",
+          "state": "added",
+          "comment": "Claude, 2026-12-23"
+        },
+        {
+          "x": 2205,
+          "y": 1710,
+          "width": 95,
+          "height": 340,
+          "print": "SN74174N 7402",
+          "printBy": "AI reader (Claude), sure",
+          "state": "added",
+          "comment": "Claude, 2026-12-23"
         }
       ]
     },
