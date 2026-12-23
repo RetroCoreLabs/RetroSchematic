@@ -1754,3 +1754,23 @@ Looked for the logic diagram of print 3108 and did not find it:
 
 The card file `sheets/nd-100/3108-n-100-pioc-256.rsc` stays without pages. Needed: a scan of the
 3108 logic diagram.
+
+## B53 - cards 3201, 3204, 3205 and 3206 (SCSI and floppy controllers, boards 350001, 350004, 350005, 350006): no drawing pages found in the local scans (opened 2026-12-23)
+
+Looked for the logic diagrams of prints 3201, 3204, 3205 and 3206 and did not find them:
+
+- no file with one of the four print numbers or board numbers in its name in the local document
+  scans, the OCR output folder or the network archive;
+- the only SCSI controller drawing set found is "ND-350007-A1-EN Schematic Circuit Diagrams"
+  (24 pages), which by its number is board 350007, card 3207 - already a card of its own. Its
+  pages were not looked at again for this entry;
+- "ND-12048-1 ND-100 SCSI Reference Guide" (100 pages, all pages looked at as a contact sheet):
+  text and tables only, no drawings. Its text names 3201 and 3204;
+- "ND-40385-1" (34 pages, all looked at as a contact sheet) is a system description manual with
+  block figures, no logic diagrams;
+- "ND-14001-1 Domino Standard Hardware Description" (160 pages): a search of the text layer for
+  the print numbers, the board numbers, "logic diagram" and "circuit diagram" gave no hit. The
+  pages were not looked at.
+
+The four card files stay without pages. Needed: a scan of each logic diagram, or word that one of
+them is drawn on the 3207 sheets.
