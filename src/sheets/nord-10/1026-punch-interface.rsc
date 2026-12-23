@@ -2,8 +2,8 @@
   "format": "nd-netlist",
   "formatVersion": 1,
   "file": {
-    "revision": 10,
-    "modified": "2026-12-23T13:06:07Z"
+    "revision": 11,
+    "modified": "2026-12-23T13:10:33Z"
   },
   "sheet": {
     "id": "2A26",
@@ -771,111 +771,151 @@
           "width": 307,
           "height": 159,
           "code": "18?",
-          "state": "not-checked"
+          "state": "rejected",
+          "comment": "capacitors and resistor - Claude, 2026-12-23"
         },
         {
-          "x": 2463,
-          "y": 535,
-          "width": 153,
-          "height": 429,
+          "x": 2470,
+          "y": 560,
+          "width": 110,
+          "height": 335,
           "code": "18?",
-          "state": "not-checked"
+          "print": "SN74132N PORTUGAL 8109X",
+          "printBy": "AI reader (Claude), sure",
+          "state": "fixed",
+          "comment": "Claude, 2026-12-23"
         },
         {
-          "x": 568,
-          "y": 541,
-          "width": 192,
-          "height": 358,
+          "x": 580,
+          "y": 545,
+          "width": 110,
+          "height": 345,
           "code": "4?",
-          "state": "not-checked"
+          "print": "SN7432N 8105 ENGLAND",
+          "printBy": "AI reader (Claude), sure",
+          "state": "fixed",
+          "comment": "Claude, 2026-12-23"
         },
         {
-          "x": 2187,
-          "y": 609,
-          "width": 171,
-          "height": 352,
+          "x": 2195,
+          "y": 560,
+          "width": 115,
+          "height": 335,
           "code": "16?",
-          "state": "not-checked"
+          "print": "SN7402N 8143 PORTUGAL",
+          "printBy": "AI reader (Claude), sure",
+          "state": "fixed",
+          "comment": "Claude, 2026-12-23"
         },
         {
-          "x": 1104,
-          "y": 556,
-          "width": 192,
-          "height": 411,
+          "x": 1130,
+          "y": 560,
+          "width": 110,
+          "height": 330,
           "code": "8?",
-          "state": "not-checked"
+          "print": "7486N 7950 5A",
+          "printBy": "AI reader (Claude), sure",
+          "state": "fixed",
+          "comment": "Claude, 2026-12-23"
         },
         {
-          "x": 1355,
-          "y": 556,
-          "width": 174,
-          "height": 322,
+          "x": 1400,
+          "y": 555,
+          "width": 110,
+          "height": 340,
           "code": "10?",
-          "state": "not-checked"
+          "print": "SN7430N 8101 ENGLAND",
+          "printBy": "AI reader (Claude), sure",
+          "state": "fixed",
+          "comment": "Claude, 2026-12-23"
         },
         {
-          "x": 1643,
-          "y": 556,
-          "width": 156,
-          "height": 346,
+          "x": 1650,
+          "y": 560,
+          "width": 110,
+          "height": 335,
           "code": "12?",
-          "state": "not-checked"
+          "print": "F 7408PC 8152 INDONESIA",
+          "printBy": "AI reader (Claude), sure",
+          "state": "fixed",
+          "comment": "Claude, 2026-12-23"
         },
         {
-          "x": 1918,
-          "y": 556,
-          "width": 150,
-          "height": 408,
+          "x": 1925,
+          "y": 560,
+          "width": 110,
+          "height": 335,
           "code": "14?",
-          "state": "not-checked"
+          "print": "SN7402N 8143 PORTUGAL",
+          "printBy": "AI reader (Claude), sure",
+          "state": "fixed",
+          "comment": "Claude, 2026-12-23"
         },
         {
-          "x": 834,
-          "y": 574,
-          "width": 159,
-          "height": 393,
+          "x": 845,
+          "y": 575,
+          "width": 115,
+          "height": 340,
           "code": "6?",
-          "state": "not-checked"
+          "print": "SN74155N 8109 ENGLAND",
+          "printBy": "AI reader (Claude), sure",
+          "state": "fixed",
+          "comment": "Claude, 2026-12-23"
         },
         {
-          "x": 855,
-          "y": 1148,
-          "width": 109,
-          "height": 396,
+          "x": 850,
+          "y": 1150,
+          "width": 110,
+          "height": 380,
           "code": "6?",
-          "state": "not-checked"
+          "print": "DS8831N B8141",
+          "printBy": "AI reader (Claude), sure",
+          "state": "fixed",
+          "comment": "Claude, 2026-12-23"
         },
         {
-          "x": 281,
-          "y": 1139,
-          "width": 165,
-          "height": 399,
-          "code": "2?",
-          "state": "not-checked"
-        },
-        {
-          "x": 574,
+          "x": 305,
           "y": 1145,
-          "width": 145,
-          "height": 393,
+          "width": 105,
+          "height": 355,
+          "code": "2?",
+          "print": "F 7408PC 8152 INDONESIA",
+          "printBy": "AI reader (Claude), sure",
+          "state": "fixed",
+          "comment": "Claude, 2026-12-23"
+        },
+        {
+          "x": 580,
+          "y": 1145,
+          "width": 110,
+          "height": 360,
           "code": "4?",
-          "state": "not-checked"
+          "print": "SN74S04N 8122 ENGLAND",
+          "printBy": "AI reader (Claude), sure",
+          "state": "fixed",
+          "comment": "Claude, 2026-12-23"
         },
         {
-          "x": 1906,
-          "y": 1207,
-          "width": 159,
-          "height": 103,
+          "x": 1935,
+          "y": 1155,
+          "width": 110,
+          "height": 385,
           "code": "14?",
-          "state": "not-checked"
+          "print": "DM74175N 027P",
+          "printBy": "AI reader (Claude), sure",
+          "state": "fixed",
+          "comment": "box was the top of the chip only - Claude, 2026-12-23"
         },
         {
-          "x": 1672,
-          "y": 1311,
-          "width": 124,
-          "height": 183,
+          "x": 1660,
+          "y": 1150,
+          "width": 110,
+          "height": 340,
           "code": "12?",
-          "state": "not-checked"
+          "print": "SN74S04N 8122 ENGLAND",
+          "printBy": "AI reader (Claude), sure",
+          "state": "fixed",
+          "comment": "box was the lower part of the chip only - Claude, 2026-12-23"
         },
         {
           "x": 1939,
@@ -883,31 +923,41 @@
           "width": 127,
           "height": 233,
           "code": "14?",
-          "state": "not-checked"
+          "state": "rejected",
+          "comment": "half-chip box, the same DM74175N as box 13 - Claude, 2026-12-23"
         },
         {
-          "x": 1373,
-          "y": 1151,
-          "width": 148,
-          "height": 343,
+          "x": 1400,
+          "y": 1150,
+          "width": 110,
+          "height": 340,
           "code": "10?",
-          "state": "not-checked"
+          "print": "F 7474PC 7931 INDONESIA",
+          "printBy": "AI reader (Claude), sure",
+          "state": "fixed",
+          "comment": "Claude, 2026-12-23"
         },
         {
-          "x": 2181,
-          "y": 1151,
-          "width": 165,
-          "height": 438,
+          "x": 2210,
+          "y": 1155,
+          "width": 110,
+          "height": 385,
           "code": "16?",
-          "state": "not-checked"
+          "print": "DM74175N 027P",
+          "printBy": "AI reader (Claude), sure",
+          "state": "fixed",
+          "comment": "Claude, 2026-12-23"
         },
         {
-          "x": 2451,
-          "y": 1178,
-          "width": 171,
-          "height": 375,
+          "x": 2490,
+          "y": 1180,
+          "width": 110,
+          "height": 360,
           "code": "18?",
-          "state": "not-checked"
+          "print": "DM74157N P109 9322",
+          "printBy": "AI reader (Claude), unsure",
+          "state": "fixed",
+          "comment": "print faint - Claude, 2026-12-23"
         },
         {
           "x": 2424,
@@ -915,63 +965,85 @@
           "width": 340,
           "height": 106,
           "code": "18?",
-          "state": "not-checked"
+          "state": "rejected",
+          "comment": "capacitor and resistor - Claude, 2026-12-23"
         },
         {
-          "x": 2454,
-          "y": 1856,
-          "width": 165,
-          "height": 399,
+          "x": 2485,
+          "y": 1905,
+          "width": 110,
+          "height": 355,
           "code": "18?",
-          "state": "not-checked"
+          "print": "SN74123J TAIWAN 8127X",
+          "printBy": "AI reader (Claude), sure",
+          "state": "fixed",
+          "comment": "Claude, 2026-12-23"
         },
         {
-          "x": 828,
-          "y": 1823,
-          "width": 153,
-          "height": 384,
+          "x": 850,
+          "y": 1880,
+          "width": 110,
+          "height": 310,
           "code": "6?",
-          "state": "not-checked"
+          "print": "F-7438PC 7835 SINGAPORE",
+          "printBy": "AI reader (Claude), sure",
+          "state": "fixed",
+          "comment": "Claude, 2026-12-23"
         },
         {
-          "x": 2149,
-          "y": 1823,
-          "width": 189,
-          "height": 387,
+          "x": 2210,
+          "y": 1905,
+          "width": 115,
+          "height": 345,
           "code": "16?",
-          "state": "not-checked"
+          "print": "DM74157N P109 9322",
+          "printBy": "AI reader (Claude), sure",
+          "state": "fixed",
+          "comment": "Claude, 2026-12-23"
         },
         {
-          "x": 553,
-          "y": 1826,
-          "width": 162,
-          "height": 387,
+          "x": 575,
+          "y": 1880,
+          "width": 115,
+          "height": 335,
           "code": "4?",
-          "state": "not-checked"
+          "print": "F 7474PC 7931 INDONESIA",
+          "printBy": "AI reader (Claude), sure",
+          "state": "fixed",
+          "comment": "Claude, 2026-12-23"
         },
         {
-          "x": 1101,
-          "y": 1829,
-          "width": 153,
-          "height": 426,
+          "x": 1120,
+          "y": 1880,
+          "width": 110,
+          "height": 390,
           "code": "8?",
-          "state": "not-checked"
+          "print": "DS8831N B8141",
+          "printBy": "AI reader (Claude), sure",
+          "state": "fixed",
+          "comment": "Claude, 2026-12-23"
         },
         {
-          "x": 1367,
-          "y": 1829,
-          "width": 145,
-          "height": 426,
+          "x": 1390,
+          "y": 1880,
+          "width": 110,
+          "height": 385,
           "code": "10?",
-          "state": "not-checked"
+          "print": "DS8831N B8141",
+          "printBy": "AI reader (Claude), sure",
+          "state": "fixed",
+          "comment": "Claude, 2026-12-23"
         },
         {
-          "x": 1643,
-          "y": 1853,
-          "width": 142,
-          "height": 136,
+          "x": 1655,
+          "y": 1900,
+          "width": 110,
+          "height": 335,
           "code": "12?",
-          "state": "not-checked"
+          "print": "SN74153N 8105 ENGLAND",
+          "printBy": "AI reader (Claude), sure",
+          "state": "fixed",
+          "comment": "box was the top of the chip only - Claude, 2026-12-23"
         },
         {
           "x": 1643,
@@ -979,15 +1051,19 @@
           "width": 142,
           "height": 195,
           "code": "12?",
-          "state": "not-checked"
+          "state": "rejected",
+          "comment": "half-chip box, the same SN74153N as box 26 - Claude, 2026-12-23"
         },
         {
-          "x": 1918,
-          "y": 1856,
-          "width": 142,
-          "height": 367,
+          "x": 1935,
+          "y": 1905,
+          "width": 110,
+          "height": 340,
           "code": "14?",
-          "state": "not-checked"
+          "print": "SN74153N 8105 ENGLAND",
+          "printBy": "AI reader (Claude), sure",
+          "state": "fixed",
+          "comment": "Claude, 2026-12-23"
         },
         {
           "x": 2581,
@@ -995,7 +1071,18 @@
           "width": 168,
           "height": 352,
           "code": "19?",
-          "state": "not-checked"
+          "state": "rejected",
+          "comment": "capacitor - Claude, 2026-12-23"
+        },
+        {
+          "x": 1120,
+          "y": 1165,
+          "width": 115,
+          "height": 345,
+          "print": "SN74S157J TAIWAN 812C",
+          "printBy": "AI reader (Claude), sure",
+          "state": "added",
+          "comment": "Claude, 2026-12-23"
         }
       ]
     },
