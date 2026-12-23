@@ -2,8 +2,8 @@
   "format": "nd-netlist",
   "formatVersion": 1,
   "file": {
-    "revision": 9,
-    "modified": "2026-12-23T19:10:15Z"
+    "revision": 10,
+    "modified": "2026-12-23T19:13:00Z"
   },
   "sheet": {
     "id": "3023",
@@ -4904,194 +4904,313 @@
     },
     {
       "source": 5,
-      "x": 2492,
-      "y": 1245,
-      "width": 117,
-      "height": 243,
+      "x": 2475,
+      "y": 1252,
+      "width": 141,
+      "height": 253,
       "kind": "chip",
       "code": "21F",
       "score": 0.457,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "74S201 256x1 RAM (no catalogue file) - Claude, 2026-12-23",
+      "found": {
+        "x": 2492,
+        "y": 1245,
+        "width": 117,
+        "height": 243
+      }
     },
     {
       "source": 5,
-      "x": 2490,
-      "y": 441,
-      "width": 120,
-      "height": 233,
+      "x": 2475,
+      "y": 443,
+      "width": 140,
+      "height": 255,
       "kind": "chip",
       "code": "20A",
-      "type": "7473",
+      "readBy": "a person, 2026-12-23",
       "score": 0.371,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "256x1 RAM printed 74201 here (S missing, the other 15 say 74S201); not a 7473 - no catalogue file - Claude, 2026-12-23",
+      "found": {
+        "x": 2490,
+        "y": 441,
+        "width": 120,
+        "height": 233
+      }
     },
     {
       "source": 5,
-      "x": 2235,
-      "y": 452,
-      "width": 134,
-      "height": 205,
+      "x": 2226,
+      "y": 445,
+      "width": 141,
+      "height": 253,
       "kind": "chip",
       "code": "21A",
       "score": 0.415,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "74S201 256x1 RAM (no catalogue file) - Claude, 2026-12-23",
+      "found": {
+        "x": 2235,
+        "y": 452,
+        "width": 134,
+        "height": 205
+      }
     },
     {
       "source": 5,
-      "x": 1237,
-      "y": 1260,
-      "width": 129,
-      "height": 212,
+      "x": 1226,
+      "y": 1252,
+      "width": 140,
+      "height": 253,
       "kind": "chip",
       "code": "26F",
       "score": 0.58,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "74S201 256x1 RAM (no catalogue file) - Claude, 2026-12-23",
+      "found": {
+        "x": 1237,
+        "y": 1260,
+        "width": 129,
+        "height": 212
+      }
     },
     {
       "source": 5,
-      "x": 1986,
-      "y": 458,
-      "width": 136,
-      "height": 200,
+      "x": 1977,
+      "y": 445,
+      "width": 141,
+      "height": 253,
       "kind": "chip",
-      "code": "5A",
+      "code": "22A",
+      "readBy": "a person, 2026-12-23",
       "score": 0.305,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "74S201 256x1 RAM (no catalogue file) - Claude, 2026-12-23",
+      "found": {
+        "x": 1986,
+        "y": 458,
+        "width": 136,
+        "height": 200
+      }
     },
     {
       "source": 5,
-      "x": 985,
-      "y": 456,
-      "width": 131,
-      "height": 205,
+      "x": 975,
+      "y": 445,
+      "width": 140,
+      "height": 253,
       "kind": "chip",
       "code": "26A",
       "score": 0.376,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "74S201 256x1 RAM (no catalogue file) - Claude, 2026-12-23",
+      "found": {
+        "x": 985,
+        "y": 456,
+        "width": 131,
+        "height": 205
+      }
     },
     {
       "source": 5,
-      "x": 1489,
-      "y": 1263,
-      "width": 130,
-      "height": 206,
+      "x": 1475,
+      "y": 1252,
+      "width": 141,
+      "height": 253,
       "kind": "chip",
       "code": "25F",
       "score": 0.535,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "74S201 256x1 RAM (no catalogue file) - Claude, 2026-12-23",
+      "found": {
+        "x": 1489,
+        "y": 1263,
+        "width": 130,
+        "height": 206
+      }
     },
     {
       "source": 5,
-      "x": 2236,
-      "y": 1261,
-      "width": 131,
-      "height": 201,
+      "x": 2227,
+      "y": 1252,
+      "width": 141,
+      "height": 253,
       "kind": "chip",
       "code": "22F",
       "score": 0.474,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "74S201 256x1 RAM (no catalogue file) - Claude, 2026-12-23",
+      "found": {
+        "x": 2236,
+        "y": 1261,
+        "width": 131,
+        "height": 201
+      }
     },
     {
       "source": 5,
-      "x": 1739,
-      "y": 1269,
-      "width": 134,
-      "height": 195,
+      "x": 1727,
+      "y": 1252,
+      "width": 141,
+      "height": 253,
       "kind": "chip",
       "code": "24F",
       "score": 0.505,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "74S201 256x1 RAM (no catalogue file) - Claude, 2026-12-23",
+      "found": {
+        "x": 1739,
+        "y": 1269,
+        "width": 134,
+        "height": 195
+      }
     },
     {
       "source": 5,
-      "x": 1988,
-      "y": 1267,
-      "width": 131,
-      "height": 199,
+      "x": 1978,
+      "y": 1252,
+      "width": 140,
+      "height": 253,
       "kind": "chip",
       "code": "23F",
       "score": 0.532,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "74S201 256x1 RAM (no catalogue file) - Claude, 2026-12-23",
+      "found": {
+        "x": 1988,
+        "y": 1267,
+        "width": 131,
+        "height": 199
+      }
     },
     {
       "source": 5,
-      "x": 1236,
-      "y": 468,
-      "width": 133,
-      "height": 196,
+      "x": 1226,
+      "y": 445,
+      "width": 140,
+      "height": 253,
       "kind": "chip",
-      "code": "5A",
+      "code": "25A",
+      "readBy": "a person, 2026-12-23",
       "score": 0.453,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "74S201 256x1 RAM (no catalogue file) - Claude, 2026-12-23",
+      "found": {
+        "x": 1236,
+        "y": 468,
+        "width": 133,
+        "height": 196
+      }
     },
     {
       "source": 5,
-      "x": 984,
-      "y": 1268,
-      "width": 132,
-      "height": 197,
+      "x": 975,
+      "y": 1252,
+      "width": 140,
+      "height": 253,
       "kind": "chip",
       "code": "27F",
       "score": 0.559,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "74S201 256x1 RAM (no catalogue file) - Claude, 2026-12-23",
+      "found": {
+        "x": 984,
+        "y": 1268,
+        "width": 132,
+        "height": 197
+      }
     },
     {
       "source": 5,
-      "x": 1739,
-      "y": 468,
-      "width": 134,
-      "height": 188,
+      "x": 1727,
+      "y": 445,
+      "width": 141,
+      "height": 253,
       "kind": "chip",
       "code": "23A",
       "score": 0.5,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "74S201 256x1 RAM (no catalogue file) - Claude, 2026-12-23",
+      "found": {
+        "x": 1739,
+        "y": 468,
+        "width": 134,
+        "height": 188
+      }
     },
     {
       "source": 5,
-      "x": 1482,
-      "y": 473,
-      "width": 135,
-      "height": 185,
+      "x": 1475,
+      "y": 445,
+      "width": 141,
+      "height": 253,
       "kind": "chip",
-      "code": "2A",
+      "code": "24A",
+      "readBy": "a person, 2026-12-23",
       "score": 0.439,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "74S201 256x1 RAM (no catalogue file) - Claude, 2026-12-23",
+      "found": {
+        "x": 1482,
+        "y": 473,
+        "width": 135,
+        "height": 185
+      }
     },
     {
       "source": 5,
-      "x": 2751,
-      "y": 1542,
-      "width": 62,
-      "height": 217,
+      "x": 2757,
+      "y": 1596,
+      "width": 55,
+      "height": 252,
       "kind": "chip",
+      "code": "26E",
+      "readBy": "a person, 2026-12-23",
       "score": 0.492,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "octal driver to DB8-15, same drawing as 26B, type print not visible on this half - Claude, 2026-12-23",
+      "found": {
+        "x": 2751,
+        "y": 1542,
+        "width": 62,
+        "height": 217
+      }
     },
     {
       "source": 5,
-      "x": 2751,
-      "y": 740,
-      "width": 59,
-      "height": 212,
+      "x": 2757,
+      "y": 776,
+      "width": 55,
+      "height": 252,
       "kind": "chip",
+      "code": "26B",
+      "readBy": "a person, 2026-12-23",
       "score": 0.478,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "octal driver to DB0-7, enable RBSE0; type print smudged (reads 675-380/382), no catalogue file, not guessed - Claude, 2026-12-23",
+      "found": {
+        "x": 2751,
+        "y": 740,
+        "width": 59,
+        "height": 212
+      }
     },
     {
       "source": 6,
@@ -6273,6 +6392,32 @@
       "score": 0,
       "state": "added",
       "comment": "2901A-1 bit slice, drawing code 27-28CD, stored as the first position (no catalogue file) - Claude, 2026-12-23"
+    },
+    {
+      "source": 5,
+      "x": 727,
+      "y": 445,
+      "width": 138,
+      "height": 253,
+      "kind": "chip",
+      "code": "27A",
+      "readBy": "a person, 2026-12-23",
+      "score": 0,
+      "state": "added",
+      "comment": "74S201 256x1 RAM (no catalogue file) - Claude, 2026-12-23"
+    },
+    {
+      "source": 5,
+      "x": 727,
+      "y": 1252,
+      "width": 138,
+      "height": 253,
+      "kind": "chip",
+      "code": "28F",
+      "readBy": "a person, 2026-12-23",
+      "score": 0,
+      "state": "added",
+      "comment": "74S201 256x1 RAM (no catalogue file) - Claude, 2026-12-23"
     }
   ]
 }
