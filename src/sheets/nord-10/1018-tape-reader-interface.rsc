@@ -2,8 +2,8 @@
   "format": "nd-netlist",
   "formatVersion": 1,
   "file": {
-    "revision": 10,
-    "modified": "2026-12-23T12:02:37Z"
+    "revision": 11,
+    "modified": "2026-12-23T12:21:34Z"
   },
   "sheet": {
     "id": "2A18",
@@ -1237,44 +1237,58 @@
       },
       "chips": [
         {
-          "x": 2230,
-          "y": 499,
-          "width": 151,
-          "height": 371,
+          "x": 2265,
+          "y": 500,
+          "width": 120,
+          "height": 360,
           "code": "16?",
-          "state": "not-checked"
+          "print": "SN74125N 7740",
+          "printBy": "AI reader (Claude), unsure",
+          "state": "fixed",
+          "comment": "Claude, 2026-12-23"
         },
         {
-          "x": 2501,
-          "y": 481,
-          "width": 163,
-          "height": 365,
+          "x": 2540,
+          "y": 500,
+          "width": 120,
+          "height": 350,
           "code": "18?",
-          "state": "not-checked"
+          "print": "SN7413N",
+          "printBy": "AI reader (Claude), unsure",
+          "state": "fixed",
+          "comment": "Claude, 2026-12-23"
         },
         {
-          "x": 347,
-          "y": 546,
-          "width": 136,
-          "height": 338,
+          "x": 345,
+          "y": 490,
+          "width": 125,
+          "height": 395,
           "code": "2?",
-          "state": "not-checked"
+          "printBy": "AI reader (Claude), unsure",
+          "state": "fixed",
+          "comment": "print not readable - Claude, 2026-12-23"
         },
         {
-          "x": 1155,
-          "y": 1093,
-          "width": 133,
-          "height": 258,
+          "x": 1180,
+          "y": 1095,
+          "width": 115,
+          "height": 345,
           "code": "8?",
-          "state": "not-checked"
+          "print": "SN7404N M7705",
+          "printBy": "AI reader (Claude), sure",
+          "state": "fixed",
+          "comment": "Claude, 2026-12-23"
         },
         {
-          "x": 353,
-          "y": 1093,
-          "width": 118,
-          "height": 258,
+          "x": 350,
+          "y": 1090,
+          "width": 120,
+          "height": 350,
           "code": "2?",
-          "state": "not-checked"
+          "print": "SN7404N M7706",
+          "printBy": "AI reader (Claude), sure",
+          "state": "fixed",
+          "comment": "Claude, 2026-12-23"
         },
         {
           "x": 2542,
@@ -1282,39 +1296,54 @@
           "width": 115,
           "height": 347,
           "code": "18?",
-          "state": "not-checked"
+          "print": "SN7474N M7714",
+          "printBy": "AI reader (Claude), sure",
+          "state": "accepted",
+          "comment": "Claude, 2026-12-23"
         },
         {
-          "x": 906,
-          "y": 1099,
-          "width": 109,
-          "height": 297,
+          "x": 905,
+          "y": 1095,
+          "width": 115,
+          "height": 415,
           "code": "6?",
-          "state": "not-checked"
+          "print": "NS 721 DS8831N",
+          "printBy": "AI reader (Claude), sure",
+          "state": "fixed",
+          "comment": "Claude, 2026-12-23"
         },
         {
-          "x": 1996,
-          "y": 1099,
-          "width": 112,
-          "height": 317,
+          "x": 2000,
+          "y": 1100,
+          "width": 110,
+          "height": 385,
           "code": "14?",
-          "state": "not-checked"
+          "print": "NS 720 DM74157N 9322",
+          "printBy": "AI reader (Claude), sure",
+          "state": "fixed",
+          "comment": "Claude, 2026-12-23"
         },
         {
-          "x": 1728,
-          "y": 1116,
-          "width": 101,
-          "height": 288,
+          "x": 1715,
+          "y": 1115,
+          "width": 120,
+          "height": 345,
           "code": "12?",
-          "state": "not-checked"
+          "print": "SN74153N 7714",
+          "printBy": "AI reader (Claude), sure",
+          "state": "fixed",
+          "comment": "Claude, 2026-12-23"
         },
         {
           "x": 1455,
-          "y": 1119,
-          "width": 103,
-          "height": 216,
+          "y": 1115,
+          "width": 110,
+          "height": 345,
           "code": "10?",
-          "state": "not-checked"
+          "print": "SN74153N 7714",
+          "printBy": "AI reader (Claude), sure",
+          "state": "fixed",
+          "comment": "Claude, 2026-12-23"
         },
         {
           "x": 2536,
@@ -1322,23 +1351,32 @@
           "width": 121,
           "height": 344,
           "code": "18?",
-          "state": "not-checked"
+          "print": "SN7420N M7710",
+          "printBy": "AI reader (Claude), sure",
+          "state": "accepted",
+          "comment": "Claude, 2026-12-23"
         },
         {
-          "x": 1957,
-          "y": 1737,
-          "width": 151,
-          "height": 359,
+          "x": 2000,
+          "y": 1735,
+          "width": 110,
+          "height": 345,
           "code": "14?",
-          "state": "not-checked"
+          "print": "SN7408N M7701",
+          "printBy": "AI reader (Claude), sure",
+          "state": "fixed",
+          "comment": "Claude, 2026-12-23"
         },
         {
-          "x": 1458,
-          "y": 1815,
-          "width": 101,
-          "height": 261,
+          "x": 1455,
+          "y": 1730,
+          "width": 110,
+          "height": 345,
           "code": "10?",
-          "state": "not-checked"
+          "print": "SN7400N 7718",
+          "printBy": "AI reader (Claude), sure",
+          "state": "fixed",
+          "comment": "Claude, 2026-12-23"
         },
         {
           "x": 1725,
@@ -1346,7 +1384,10 @@
           "width": 112,
           "height": 347,
           "code": "12?",
-          "state": "not-checked"
+          "print": "SN7474N M7714",
+          "printBy": "AI reader (Claude), sure",
+          "state": "accepted",
+          "comment": "Claude, 2026-12-23"
         },
         {
           "x": 632,
@@ -1354,7 +1395,10 @@
           "width": 112,
           "height": 341,
           "code": "4?",
-          "state": "not-checked"
+          "print": "SN7402N F7627",
+          "printBy": "AI reader (Claude), sure",
+          "state": "accepted",
+          "comment": "Claude, 2026-12-23"
         },
         {
           "x": 2260,
@@ -1362,7 +1406,10 @@
           "width": 124,
           "height": 356,
           "code": "16?",
-          "state": "not-checked"
+          "print": "SN7474N M7714",
+          "printBy": "AI reader (Claude), sure",
+          "state": "accepted",
+          "comment": "Claude, 2026-12-23"
         },
         {
           "x": 903,
@@ -1370,7 +1417,10 @@
           "width": 112,
           "height": 386,
           "code": "6?",
-          "state": "not-checked"
+          "print": "NS 721 DS8831N",
+          "printBy": "AI reader (Claude), sure",
+          "state": "accepted",
+          "comment": "Claude, 2026-12-23"
         },
         {
           "x": 1173,
@@ -1378,7 +1428,10 @@
           "width": 115,
           "height": 386,
           "code": "8?",
-          "state": "not-checked"
+          "print": "NS 726 DM74155N",
+          "printBy": "AI reader (Claude), sure",
+          "state": "accepted",
+          "comment": "Claude, 2026-12-23"
         },
         {
           "x": 2539,
@@ -1386,7 +1439,79 @@
           "width": 124,
           "height": 356,
           "code": "18?",
-          "state": "not-checked"
+          "print": "SN74123N 7740",
+          "printBy": "AI reader (Claude), sure",
+          "state": "accepted",
+          "comment": "Claude, 2026-12-23"
+        },
+        {
+          "x": 625,
+          "y": 495,
+          "width": 125,
+          "height": 345,
+          "print": "SN7432N 7731",
+          "printBy": "AI reader (Claude), unsure",
+          "state": "added",
+          "comment": "Claude, 2026-12-23"
+        },
+        {
+          "x": 1180,
+          "y": 500,
+          "width": 120,
+          "height": 355,
+          "print": "SN7486N 7734",
+          "printBy": "AI reader (Claude), sure",
+          "state": "added",
+          "comment": "Claude, 2026-12-23"
+        },
+        {
+          "x": 1455,
+          "y": 500,
+          "width": 110,
+          "height": 355,
+          "print": "SN7430N",
+          "printBy": "AI reader (Claude), sure",
+          "state": "added",
+          "comment": "Claude, 2026-12-23"
+        },
+        {
+          "x": 1705,
+          "y": 500,
+          "width": 135,
+          "height": 390,
+          "printBy": "AI reader (Claude), unsure",
+          "state": "added",
+          "comment": "print not readable - Claude, 2026-12-23"
+        },
+        {
+          "x": 2000,
+          "y": 500,
+          "width": 110,
+          "height": 400,
+          "print": "NS 722 DM74191N",
+          "printBy": "AI reader (Claude), sure",
+          "state": "added",
+          "comment": "Claude, 2026-12-23"
+        },
+        {
+          "x": 625,
+          "y": 1095,
+          "width": 120,
+          "height": 415,
+          "print": "NS 721 DS8831N",
+          "printBy": "AI reader (Claude), sure",
+          "state": "added",
+          "comment": "Claude, 2026-12-23"
+        },
+        {
+          "x": 345,
+          "y": 1730,
+          "width": 120,
+          "height": 355,
+          "print": "SN7438N 7736",
+          "printBy": "AI reader (Claude), sure",
+          "state": "added",
+          "comment": "Claude, 2026-12-23"
         }
       ]
     },
