@@ -2,8 +2,8 @@
   "format": "nd-netlist",
   "formatVersion": 1,
   "file": {
-    "revision": 11,
-    "modified": "2026-12-23T12:21:34Z"
+    "revision": 12,
+    "modified": "2026-12-23T12:25:12Z"
   },
   "sheet": {
     "id": "2A18",
@@ -1544,20 +1544,26 @@
       },
       "chips": [
         {
-          "x": 2393,
-          "y": 464,
-          "width": 107,
-          "height": 388,
+          "x": 2385,
+          "y": 500,
+          "width": 110,
+          "height": 355,
           "code": "18?",
-          "state": "not-checked"
+          "print": "SN7413N EL SALVADOR",
+          "printBy": "AI reader (Claude), unsure",
+          "state": "fixed",
+          "comment": "Claude, 2026-12-23"
         },
         {
-          "x": 549,
-          "y": 509,
-          "width": 104,
-          "height": 337,
+          "x": 545,
+          "y": 510,
+          "width": 110,
+          "height": 345,
           "code": "4?",
-          "state": "not-checked"
+          "print": "SN7432N EL SALVADOR 8022X",
+          "printBy": "AI reader (Claude), sure",
+          "state": "fixed",
+          "comment": "Claude, 2026-12-23"
         },
         {
           "x": 2396,
@@ -1565,15 +1571,19 @@
           "width": 99,
           "height": 164,
           "code": "18?",
-          "state": "not-checked"
+          "state": "rejected",
+          "comment": "bare board - Claude, 2026-12-23"
         },
         {
-          "x": 2396,
-          "y": 1079,
-          "width": 99,
-          "height": 359,
+          "x": 2385,
+          "y": 1100,
+          "width": 110,
+          "height": 360,
           "code": "18?",
-          "state": "not-checked"
+          "print": "F 7474PC",
+          "printBy": "AI reader (Claude), unsure",
+          "state": "fixed",
+          "comment": "Claude, 2026-12-23"
         },
         {
           "x": 2495,
@@ -1581,15 +1591,19 @@
           "width": 152,
           "height": 271,
           "code": "19?",
-          "state": "not-checked"
+          "state": "rejected",
+          "comment": "bare board at the right edge - Claude, 2026-12-23"
         },
         {
-          "x": 796,
-          "y": 1085,
+          "x": 805,
+          "y": 1100,
           "width": 110,
-          "height": 130,
+          "height": 380,
           "code": "6?",
-          "state": "not-checked"
+          "print": "NS 7841 DS8831N",
+          "printBy": "AI reader (Claude), sure",
+          "state": "fixed",
+          "comment": "Claude, 2026-12-23"
         },
         {
           "x": 2501,
@@ -1597,7 +1611,8 @@
           "width": 175,
           "height": 130,
           "code": "19?",
-          "state": "not-checked"
+          "state": "rejected",
+          "comment": "resistor - Claude, 2026-12-23"
         },
         {
           "x": 2461,
@@ -1605,7 +1620,8 @@
           "width": 215,
           "height": 144,
           "code": "19?",
-          "state": "not-checked"
+          "state": "rejected",
+          "comment": "bare board - Claude, 2026-12-23"
         },
         {
           "x": 504,
@@ -1613,7 +1629,8 @@
           "width": 277,
           "height": 133,
           "code": "4?",
-          "state": "not-checked"
+          "state": "rejected",
+          "comment": "bare board - Claude, 2026-12-23"
         },
         {
           "x": 1022,
@@ -1621,7 +1638,8 @@
           "width": 541,
           "height": 186,
           "code": "9?",
-          "state": "not-checked"
+          "state": "rejected",
+          "comment": "bare board and ND logo - Claude, 2026-12-23"
         },
         {
           "x": 1685,
@@ -1629,7 +1647,8 @@
           "width": 269,
           "height": 107,
           "code": "13?",
-          "state": "not-checked"
+          "state": "rejected",
+          "comment": "board text, bare board - Claude, 2026-12-23"
         },
         {
           "x": 286,
@@ -1637,7 +1656,8 @@
           "width": 161,
           "height": 104,
           "code": "2?",
-          "state": "not-checked"
+          "state": "rejected",
+          "comment": "bare board - Claude, 2026-12-23"
         },
         {
           "x": 2116,
@@ -1645,7 +1665,8 @@
           "width": 96,
           "height": 138,
           "code": "16?",
-          "state": "not-checked"
+          "state": "rejected",
+          "comment": "bare board beside the switch block - Claude, 2026-12-23"
         },
         {
           "x": 2252,
@@ -1653,7 +1674,226 @@
           "width": 99,
           "height": 133,
           "code": "17?",
-          "state": "not-checked"
+          "state": "rejected",
+          "comment": "bare board - Claude, 2026-12-23"
+        },
+        {
+          "x": 275,
+          "y": 525,
+          "width": 110,
+          "height": 340,
+          "print": "F 74S157PC 8005 INDONESIA",
+          "printBy": "AI reader (Claude), sure",
+          "state": "added",
+          "comment": "Claude, 2026-12-23"
+        },
+        {
+          "x": 1070,
+          "y": 515,
+          "width": 100,
+          "height": 340,
+          "print": "SN7486N 7814 UK",
+          "printBy": "AI reader (Claude), sure",
+          "state": "added",
+          "comment": "Claude, 2026-12-23"
+        },
+        {
+          "x": 1330,
+          "y": 515,
+          "width": 110,
+          "height": 345,
+          "print": "F 7430PC",
+          "printBy": "AI reader (Claude), unsure",
+          "state": "added",
+          "comment": "Claude, 2026-12-23"
+        },
+        {
+          "x": 1590,
+          "y": 530,
+          "width": 110,
+          "height": 350,
+          "print": "SN74191N UK 7823",
+          "printBy": "AI reader (Claude), sure",
+          "state": "added",
+          "comment": "Claude, 2026-12-23"
+        },
+        {
+          "x": 1850,
+          "y": 530,
+          "width": 110,
+          "height": 350,
+          "print": "F 74191PC",
+          "printBy": "AI reader (Claude), sure",
+          "state": "added",
+          "comment": "Claude, 2026-12-23"
+        },
+        {
+          "x": 2120,
+          "y": 510,
+          "width": 110,
+          "height": 340,
+          "print": "SN74125N",
+          "printBy": "AI reader (Claude), unsure",
+          "state": "added",
+          "comment": "Claude, 2026-12-23"
+        },
+        {
+          "x": 285,
+          "y": 1100,
+          "width": 110,
+          "height": 330,
+          "print": "SN7404N 8018 ENGLAND",
+          "printBy": "AI reader (Claude), sure",
+          "state": "added",
+          "comment": "Claude, 2026-12-23"
+        },
+        {
+          "x": 545,
+          "y": 1100,
+          "width": 110,
+          "height": 370,
+          "printBy": "AI reader (Claude), unsure",
+          "state": "added",
+          "comment": "print not readable - Claude, 2026-12-23"
+        },
+        {
+          "x": 1070,
+          "y": 1100,
+          "width": 105,
+          "height": 330,
+          "print": "SN7404N 8018 ENGLAND",
+          "printBy": "AI reader (Claude), sure",
+          "state": "added",
+          "comment": "Claude, 2026-12-23"
+        },
+        {
+          "x": 1330,
+          "y": 1120,
+          "width": 110,
+          "height": 340,
+          "print": "SN74153N 8035 ENGLAND",
+          "printBy": "AI reader (Claude), sure",
+          "state": "added",
+          "comment": "Claude, 2026-12-23"
+        },
+        {
+          "x": 1590,
+          "y": 1120,
+          "width": 110,
+          "height": 340,
+          "print": "SN74153N 8035 ENGLAND",
+          "printBy": "AI reader (Claude), sure",
+          "state": "added",
+          "comment": "Claude, 2026-12-23"
+        },
+        {
+          "x": 1850,
+          "y": 1120,
+          "width": 110,
+          "height": 340,
+          "print": "SN74157N 8009 ENGLAND",
+          "printBy": "AI reader (Claude), sure",
+          "state": "added",
+          "comment": "Claude, 2026-12-23"
+        },
+        {
+          "x": 285,
+          "y": 1720,
+          "width": 100,
+          "height": 330,
+          "print": "SN7438N",
+          "printBy": "AI reader (Claude), sure",
+          "state": "added",
+          "comment": "Claude, 2026-12-23"
+        },
+        {
+          "x": 545,
+          "y": 1715,
+          "width": 110,
+          "height": 335,
+          "print": "F 7402PC 7831 INDONESIA",
+          "printBy": "AI reader (Claude), sure",
+          "state": "added",
+          "comment": "Claude, 2026-12-23"
+        },
+        {
+          "x": 805,
+          "y": 1715,
+          "width": 110,
+          "height": 385,
+          "print": "NS 7841 DS8831N",
+          "printBy": "AI reader (Claude), sure",
+          "state": "added",
+          "comment": "Claude, 2026-12-23"
+        },
+        {
+          "x": 1070,
+          "y": 1740,
+          "width": 105,
+          "height": 330,
+          "print": "F 74155PC 7948 INDONESIA",
+          "printBy": "AI reader (Claude), sure",
+          "state": "added",
+          "comment": "Claude, 2026-12-23"
+        },
+        {
+          "x": 1330,
+          "y": 1715,
+          "width": 110,
+          "height": 335,
+          "print": "F 7400PC 8001 INDONESIA",
+          "printBy": "AI reader (Claude), sure",
+          "state": "added",
+          "comment": "Claude, 2026-12-23"
+        },
+        {
+          "x": 1590,
+          "y": 1715,
+          "width": 110,
+          "height": 345,
+          "print": "F 7474PC 7818 INDONESIA",
+          "printBy": "AI reader (Claude), sure",
+          "state": "added",
+          "comment": "Claude, 2026-12-23"
+        },
+        {
+          "x": 1850,
+          "y": 1720,
+          "width": 110,
+          "height": 345,
+          "print": "F 7408PC 8001 INDONESIA",
+          "printBy": "AI reader (Claude), sure",
+          "state": "added",
+          "comment": "Claude, 2026-12-23"
+        },
+        {
+          "x": 2120,
+          "y": 1720,
+          "width": 110,
+          "height": 340,
+          "printBy": "AI reader (Claude), unsure",
+          "state": "added",
+          "comment": "print not readable - Claude, 2026-12-23"
+        },
+        {
+          "x": 2385,
+          "y": 1590,
+          "width": 110,
+          "height": 340,
+          "print": "F 7420PC QM 7818 SINGAPORE",
+          "printBy": "AI reader (Claude), sure",
+          "state": "added",
+          "comment": "Claude, 2026-12-23"
+        },
+        {
+          "x": 2390,
+          "y": 2010,
+          "width": 110,
+          "height": 340,
+          "print": "SN74123N F 7801",
+          "printBy": "AI reader (Claude), sure",
+          "state": "added",
+          "comment": "Claude, 2026-12-23"
         }
       ]
     },
