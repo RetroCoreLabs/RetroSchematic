@@ -1786,3 +1786,20 @@ them is drawn on the 3207 sheets.
 B45, fifth case (2026-12-23): card 3202 (board 350002) is refused the same way - the catalogue
 names `350002-Component Side - PCB Version C.jpg`, which is not in the catalogue folder for 350002.
 Card 3202 has its 50 drawing pages, but no board facts from the catalogue and no photos.
+
+## B54 - a gate box a person adds keeps its symbol only in the comment, and a new comment wipes it; an exclusive-OR has no symbol name (opened 2026-12-24)
+
+Found on cards 1003 and 1005, the first cards where gate boxes were added through `add_review_box`.
+
+- `add_review_box` stores the symbol of an added gate box in the comment (`kind: nor`); the box has
+  no `gate` field. `set_review_box` with a new comment then replaces the whole comment, and the
+  symbol is gone with no warning. Four boxes on 1003 and one on 1005 lost it that way; the build for
+  9dc2c99 went red on `EveryNord10Card_HasItsChipBoxesPremarked`. The comments were written again
+  with the symbol first, and that test now asks an added gate box for the symbol in its comment.
+- The symbol names are nand, nor, not, and, or, and-or-invert, buffer and other. An exclusive-OR
+  (74S86, the box with a plus) can only be stored as `other`, the same as the finder stores it, so
+  nothing learned from the review can tell an exclusive-OR from any other odd symbol.
+
+Needed: the symbol of an added gate box in its own field, set by a parameter of `add_review_box`
+and `set_review_box` and kept when the comment changes; and a symbol name for exclusive-OR, in the
+review, the finder's classes and the training export together.

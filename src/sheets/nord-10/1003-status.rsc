@@ -2,8 +2,8 @@
   "format": "nd-netlist",
   "formatVersion": 1,
   "file": {
-    "revision": 6,
-    "modified": "2026-12-23T23:10:15Z"
+    "revision": 7,
+    "modified": "2026-12-23T23:17:19Z"
   },
   "sheet": {
     "id": "2A03",
@@ -1037,7 +1037,7 @@
       "readBy": "a person, 2026-12-24",
       "score": 0,
       "state": "added",
-      "comment": "exclusive-OR (box with +) with S under two of them: 74S86 (1 in the parts list); the chip catalogue has no 74S86 file, so the type is left empty"
+      "comment": "kind: other; exclusive-OR (box with +) with S under two of them: 74S86 (1 pk in the parts list); the chip catalogue has no 74S86 file, so the type is left empty"
     },
     {
       "source": 1,
@@ -1050,7 +1050,7 @@
       "readBy": "a person, 2026-12-24",
       "score": 0,
       "state": "added",
-      "comment": "exclusive-OR (box with +) with S under two of them: 74S86 (1 in the parts list); the chip catalogue has no 74S86 file, so the type is left empty"
+      "comment": "kind: other; exclusive-OR (box with +) with S under two of them: 74S86 (1 pk in the parts list); the chip catalogue has no 74S86 file, so the type is left empty"
     },
     {
       "source": 1,
@@ -1063,7 +1063,7 @@
       "readBy": "a person, 2026-12-24",
       "score": 0,
       "state": "added",
-      "comment": "exclusive-OR (box with +) with S under two of them: 74S86 (1 in the parts list); the chip catalogue has no 74S86 file, so the type is left empty"
+      "comment": "kind: other; exclusive-OR (box with +) with S under two of them: 74S86 (1 pk in the parts list); the chip catalogue has no 74S86 file, so the type is left empty"
     },
     {
       "source": 1,
@@ -1076,7 +1076,7 @@
       "readBy": "a person, 2026-12-24",
       "score": 0,
       "state": "added",
-      "comment": "exclusive-OR (box with +) with S under two of them: 74S86 (1 in the parts list); the chip catalogue has no 74S86 file, so the type is left empty"
+      "comment": "kind: other; exclusive-OR (box with +) with S under two of them: 74S86 (1 pk in the parts list); the chip catalogue has no 74S86 file, so the type is left empty"
     }
   ]
 }

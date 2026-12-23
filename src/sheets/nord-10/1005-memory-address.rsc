@@ -2,8 +2,8 @@
   "format": "nd-netlist",
   "formatVersion": 1,
   "file": {
-    "revision": 6,
-    "modified": "2026-12-23T23:16:23Z"
+    "revision": 7,
+    "modified": "2026-12-23T23:17:18Z"
   },
   "sheet": {
     "id": "2A05",
@@ -1444,7 +1444,7 @@
       "readBy": "a person, 2026-12-24",
       "score": 0,
       "state": "added",
-      "comment": "3-input NAND: 7410 (1 pk in the parts list); first digit of the code is faint, pins 3, 4, 5 to 6 are the free third gate of 14B"
+      "comment": "kind: nand; 3-input NAND: 7410 (1 pk in the parts list); first digit of the code is faint, pins 3, 4, 5 to 6 are the free third gate of 14B"
     }
   ]
 }

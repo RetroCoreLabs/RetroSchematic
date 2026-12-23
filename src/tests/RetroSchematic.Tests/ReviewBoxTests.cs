@@ -596,9 +596,16 @@ namespace RetroSchematic.Tests
                     if (r.Kind == "gate")
                     {
                         // a gate box a person added (state added) is not a premarked one either
+                        // and it has no finder's symbol: add_review_box keeps the symbol a person named in
+                        // the comment (kind: nor), which is where the training reads it (cards 1003 and
+                        // 1005 got such boxes on 2026-12-24, and the build went red on the old check)
                         if (r.State != ReviewState.Added)
+                        {
                             gates++;
-                        Assert.That(r.Gate, Is.Not.Null, files[i] + ": a gate box names its gate symbol");
+                            Assert.That(r.Gate, Is.Not.Null, files[i] + ": a gate box names its gate symbol");
+                        }
+                        else
+                            Assert.That(ReviewExport.GateKind(r), Is.Not.Null, files[i] + ": box " + (b + 1) + ", an added gate box names its gate symbol in the comment");
                         continue;
                     }
                     if (ReviewBoxes.IsText(r.Kind))
