@@ -1616,6 +1616,14 @@ its 120 seconds with 218 boxes. So the memory use depends strongly on the page s
 times the pixels took more than nine times the memory and did not finish. Cause in the code: not
 looked at yet.
 
+Fourth measurement, same day: the page count is a trigger too. Card 3202 has 50 drawing pages of
+4678 x 3312 pixels (400 dpi, the usual size). A fresh window held 4.0 GB after cards 3101, 3106
+and 3112 (17 pages marked). `premark_review_boxes` on the 50 pages did not answer in 120 seconds.
+Samples every 10 seconds from about 2 minutes 20 seconds into the call: 7.4, 8.7, 9.3, 10.5,
+20.2, 20.0 GB, with the PC at 136.1 GB of 143.7 GB commit at the last one. The window was closed
+by its process number (commit fell to 115.6 GB). Card 3202 is saved with its 50 pages and has no
+review boxes: the app cannot mark the chips on a 50-page card on this PC until this is fixed.
+
 ## B45 - board import refuses a whole board when the catalogue names one photo that is not on disk (opened 2026-12-23)
 
 Measured on card 3027 (board 322627): `import_board_from_catalogue` with the catalogue's `pcb.json`
@@ -1774,3 +1782,7 @@ Looked for the logic diagrams of prints 3201, 3204, 3205 and 3206 and did not fi
 
 The four card files stay without pages. Needed: a scan of each logic diagram, or word that one of
 them is drawn on the 3207 sheets.
+
+B45, fifth case (2026-12-23): card 3202 (board 350002) is refused the same way - the catalogue
+names `350002-Component Side - PCB Version C.jpg`, which is not in the catalogue folder for 350002.
+Card 3202 has its 50 drawing pages, but no board facts from the catalogue and no photos.

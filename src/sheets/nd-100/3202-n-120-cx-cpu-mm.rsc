@@ -2,8 +2,8 @@
   "format": "nd-netlist",
   "formatVersion": 1,
   "file": {
-    "revision": 4,
-    "modified": "2026-11-30T00:56:09Z"
+    "revision": 5,
+    "modified": "2026-12-23T22:24:34Z"
   },
   "sheet": {
     "id": "3202",
@@ -386,6 +386,208 @@
       }
     }
   },
+  "sources": [
+    {
+      "file": "3202-n-120-cx-cpu-mm-files/sources/page01-3202-rev-d-p01.png",
+      "title": "sheet 1 of 50 - 3202 rev D"
+    },
+    {
+      "file": "3202-n-120-cx-cpu-mm-files/sources/page02-3202-rev-d-p02.png",
+      "title": "sheet 2 of 50 - 3202 rev D"
+    },
+    {
+      "file": "3202-n-120-cx-cpu-mm-files/sources/page03-3202-rev-d-p03.png",
+      "title": "sheet 3 of 50 - 3202 rev D"
+    },
+    {
+      "file": "3202-n-120-cx-cpu-mm-files/sources/page04-3202-rev-d-p04.png",
+      "title": "sheet 4 of 50 - 3202 rev D"
+    },
+    {
+      "file": "3202-n-120-cx-cpu-mm-files/sources/page05-3202-rev-d-p05.png",
+      "title": "sheet 5 of 50 - 3202 rev D"
+    },
+    {
+      "file": "3202-n-120-cx-cpu-mm-files/sources/page06-3202-rev-d-p06.png",
+      "title": "sheet 6 of 50 - 3202 rev D"
+    },
+    {
+      "file": "3202-n-120-cx-cpu-mm-files/sources/page07-3202-rev-d-p07.png",
+      "title": "sheet 7 of 50 - 3202 rev D"
+    },
+    {
+      "file": "3202-n-120-cx-cpu-mm-files/sources/page08-3202-rev-d-p08.png",
+      "title": "sheet 8 of 50 - 3202 rev D"
+    },
+    {
+      "file": "3202-n-120-cx-cpu-mm-files/sources/page09-3202-rev-d-p09.png",
+      "title": "sheet 9 of 50 - 3202 rev D"
+    },
+    {
+      "file": "3202-n-120-cx-cpu-mm-files/sources/page10-3202-rev-d-p10.png",
+      "title": "sheet 10 of 50 - 3202 rev D"
+    },
+    {
+      "file": "3202-n-120-cx-cpu-mm-files/sources/page11-3202-rev-d-p11.png",
+      "title": "sheet 11 of 50 - 3202 rev D"
+    },
+    {
+      "file": "3202-n-120-cx-cpu-mm-files/sources/page12-3202-rev-d-p12.png",
+      "title": "sheet 12 of 50 - 3202 rev D"
+    },
+    {
+      "file": "3202-n-120-cx-cpu-mm-files/sources/page13-3202-rev-d-p13.png",
+      "title": "sheet 13 of 50 - 3202 rev D"
+    },
+    {
+      "file": "3202-n-120-cx-cpu-mm-files/sources/page14-3202-rev-d-p14.png",
+      "title": "sheet 14 of 50 - 3202 rev D"
+    },
+    {
+      "file": "3202-n-120-cx-cpu-mm-files/sources/page15-3202-rev-d-p15.png",
+      "title": "sheet 15 of 50 - 3202 rev D"
+    },
+    {
+      "file": "3202-n-120-cx-cpu-mm-files/sources/page16-3202-rev-d-p16.png",
+      "title": "sheet 16 of 50 - 3202 rev D"
+    },
+    {
+      "file": "3202-n-120-cx-cpu-mm-files/sources/page17-3202-rev-d-p17.png",
+      "title": "sheet 17 of 50 - 3202 rev D"
+    },
+    {
+      "file": "3202-n-120-cx-cpu-mm-files/sources/page18-3202-rev-d-p18.png",
+      "title": "sheet 18 of 50 - 3202 rev D"
+    },
+    {
+      "file": "3202-n-120-cx-cpu-mm-files/sources/page19-3202-rev-d-p19.png",
+      "title": "sheet 19 of 50 - 3202 rev D"
+    },
+    {
+      "file": "3202-n-120-cx-cpu-mm-files/sources/page20-3202-rev-d-p20.png",
+      "title": "sheet 20 of 50 - 3202 rev D"
+    },
+    {
+      "file": "3202-n-120-cx-cpu-mm-files/sources/page21-3202-rev-d-p21.png",
+      "title": "sheet 21 of 50 - 3202 rev D"
+    },
+    {
+      "file": "3202-n-120-cx-cpu-mm-files/sources/page22-3202-rev-d-p22.png",
+      "title": "sheet 22 of 50 - 3202 rev D"
+    },
+    {
+      "file": "3202-n-120-cx-cpu-mm-files/sources/page23-3202-rev-d-p23.png",
+      "title": "sheet 23 of 50 - 3202 rev D"
+    },
+    {
+      "file": "3202-n-120-cx-cpu-mm-files/sources/page24-3202-rev-d-p24.png",
+      "title": "sheet 24 of 50 - 3202 rev D"
+    },
+    {
+      "file": "3202-n-120-cx-cpu-mm-files/sources/page25-3202-rev-d-p25.png",
+      "title": "sheet 25 of 50 - 3202 rev D"
+    },
+    {
+      "file": "3202-n-120-cx-cpu-mm-files/sources/page26-3202-rev-d-p26.png",
+      "title": "sheet 26 of 50 - 3202 rev D"
+    },
+    {
+      "file": "3202-n-120-cx-cpu-mm-files/sources/page27-3202-rev-d-p27.png",
+      "title": "sheet 27 of 50 - 3202 rev D"
+    },
+    {
+      "file": "3202-n-120-cx-cpu-mm-files/sources/page28-3202-rev-d-p28.png",
+      "title": "sheet 28 of 50 - 3202 rev D"
+    },
+    {
+      "file": "3202-n-120-cx-cpu-mm-files/sources/page29-3202-rev-d-p29.png",
+      "title": "sheet 29 of 50 - 3202 rev D"
+    },
+    {
+      "file": "3202-n-120-cx-cpu-mm-files/sources/page30-3202-rev-d-p30.png",
+      "title": "sheet 30 of 50 - 3202 rev D"
+    },
+    {
+      "file": "3202-n-120-cx-cpu-mm-files/sources/page31-3202-rev-d-p31.png",
+      "title": "sheet 31 of 50 - 3202 rev D"
+    },
+    {
+      "file": "3202-n-120-cx-cpu-mm-files/sources/page32-3202-rev-d-p32.png",
+      "title": "sheet 32 of 50 - 3202 rev D"
+    },
+    {
+      "file": "3202-n-120-cx-cpu-mm-files/sources/page33-3202-rev-d-p33.png",
+      "title": "sheet 33 of 50 - 3202 rev D"
+    },
+    {
+      "file": "3202-n-120-cx-cpu-mm-files/sources/page34-3202-rev-d-p34.png",
+      "title": "sheet 34 of 50 - 3202 rev D"
+    },
+    {
+      "file": "3202-n-120-cx-cpu-mm-files/sources/page35-3202-rev-d-p35.png",
+      "title": "sheet 35 of 50 - 3202 rev D"
+    },
+    {
+      "file": "3202-n-120-cx-cpu-mm-files/sources/page36-3202-rev-d-p36.png",
+      "title": "sheet 36 of 50 - 3202 rev D"
+    },
+    {
+      "file": "3202-n-120-cx-cpu-mm-files/sources/page37-3202-rev-d-p37.png",
+      "title": "sheet 37 of 50 - 3202 rev D"
+    },
+    {
+      "file": "3202-n-120-cx-cpu-mm-files/sources/page38-3202-rev-d-p38.png",
+      "title": "sheet 38 of 50 - 3202 rev D"
+    },
+    {
+      "file": "3202-n-120-cx-cpu-mm-files/sources/page39-3202-rev-d-p39.png",
+      "title": "sheet 39 of 50 - 3202 rev D"
+    },
+    {
+      "file": "3202-n-120-cx-cpu-mm-files/sources/page40-3202-rev-d-p40.png",
+      "title": "sheet 40 of 50 - 3202 rev D"
+    },
+    {
+      "file": "3202-n-120-cx-cpu-mm-files/sources/page41-3202-rev-d-p41.png",
+      "title": "sheet 41 of 50 - 3202 rev D"
+    },
+    {
+      "file": "3202-n-120-cx-cpu-mm-files/sources/page42-3202-rev-d-p42.png",
+      "title": "sheet 42 of 50 - 3202 rev D"
+    },
+    {
+      "file": "3202-n-120-cx-cpu-mm-files/sources/page43-3202-rev-d-p43.png",
+      "title": "sheet 43 of 50 - 3202 rev D"
+    },
+    {
+      "file": "3202-n-120-cx-cpu-mm-files/sources/page44-3202-rev-d-p44.png",
+      "title": "sheet 44 of 50 - 3202 rev D"
+    },
+    {
+      "file": "3202-n-120-cx-cpu-mm-files/sources/page45-3202-rev-d-p45.png",
+      "title": "sheet 45 of 50 - 3202 rev D"
+    },
+    {
+      "file": "3202-n-120-cx-cpu-mm-files/sources/page46-3202-rev-d-p46.png",
+      "title": "sheet 46 of 50 - 3202 rev D"
+    },
+    {
+      "file": "3202-n-120-cx-cpu-mm-files/sources/page47-3202-rev-d-p47.png",
+      "title": "sheet 47 of 50 - 3202 rev D"
+    },
+    {
+      "file": "3202-n-120-cx-cpu-mm-files/sources/page48-3202-rev-d-p48.png",
+      "title": "sheet 48 of 50 - 3202 rev D"
+    },
+    {
+      "file": "3202-n-120-cx-cpu-mm-files/sources/page49-3202-rev-d-p49.png",
+      "title": "sheet 49 of 50 - 3202 rev D"
+    },
+    {
+      "file": "3202-n-120-cx-cpu-mm-files/sources/page50-3202-rev-d-p50.png",
+      "title": "sheet 50 of 50 - 3202 rev D"
+    }
+  ],
   "card": {
     "photoLinks": [
       {
