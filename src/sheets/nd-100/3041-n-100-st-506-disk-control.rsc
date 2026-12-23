@@ -2,8 +2,8 @@
   "format": "nd-netlist",
   "formatVersion": 1,
   "file": {
-    "revision": 3,
-    "modified": "2026-12-23T19:49:07Z"
+    "revision": 4,
+    "modified": "2026-12-23T19:53:37Z"
   },
   "sheet": {
     "id": "3041",
@@ -1045,33 +1045,50 @@
       "gate": "nor",
       "score": 0.388,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "rejected",
+      "comment": "inside the 21H VCO chip drawing, not a gate - Claude, 2026-12-23"
     },
     {
       "source": 1,
-      "x": 699,
-      "y": 1493,
-      "width": 105,
-      "height": 122,
+      "x": 722,
+      "y": 1482,
+      "width": 70,
+      "height": 132,
       "kind": "gate",
       "gate": "other",
-      "code": "12A",
+      "code": "16A",
+      "readBy": "a person, 2026-12-23",
       "score": 0.347,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "26LS32 line receiver (no catalogue file) - Claude, 2026-12-23",
+      "found": {
+        "x": 699,
+        "y": 1493,
+        "width": 105,
+        "height": 122
+      }
     },
     {
       "source": 1,
-      "x": 692,
-      "y": 1970,
-      "width": 117,
-      "height": 104,
+      "x": 720,
+      "y": 1945,
+      "width": 70,
+      "height": 132,
       "kind": "gate",
       "gate": "or",
-      "code": "1A",
+      "code": "16A",
+      "readBy": "a person, 2026-12-23",
       "score": 0.337,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "26LS32 line receiver (no catalogue file) - Claude, 2026-12-23",
+      "found": {
+        "x": 692,
+        "y": 1970,
+        "width": 117,
+        "height": 104
+      }
     },
     {
       "source": 1,
@@ -1083,109 +1100,176 @@
       "gate": "and-or-invert",
       "score": 0.532,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "rejected",
+      "comment": "inside the 25H 74S64 chip drawing, not a separate gate - Claude, 2026-12-23"
     },
     {
       "source": 1,
-      "x": 1411,
-      "y": 1969,
-      "width": 121,
-      "height": 95,
+      "x": 1430,
+      "y": 1945,
+      "width": 68,
+      "height": 132,
       "kind": "gate",
       "gate": "and",
-      "code": "17A",
+      "code": "14A",
+      "readBy": "a person, 2026-12-23",
       "score": 0.327,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "26LS32 line receiver (no catalogue file) - Claude, 2026-12-23",
+      "found": {
+        "x": 1411,
+        "y": 1969,
+        "width": 121,
+        "height": 95
+      }
     },
     {
       "source": 1,
-      "x": 1426,
-      "y": 1496,
-      "width": 94,
-      "height": 116,
+      "x": 1435,
+      "y": 1482,
+      "width": 70,
+      "height": 132,
       "kind": "gate",
       "gate": "other",
-      "code": "1J",
+      "code": "14A",
+      "readBy": "a person, 2026-12-23",
       "score": 0.406,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "26LS32 line receiver (no catalogue file) - Claude, 2026-12-23",
+      "found": {
+        "x": 1426,
+        "y": 1496,
+        "width": 94,
+        "height": 116
+      }
     },
     {
       "source": 1,
-      "x": 2171,
-      "y": 255,
-      "width": 71,
-      "height": 122,
+      "x": 2170,
+      "y": 205,
+      "width": 70,
+      "height": 205,
       "kind": "gate",
       "gate": "and-or-invert",
+      "code": "18B",
+      "type": "74LS51",
+      "readBy": "a person, 2026-12-23",
       "score": 0.386,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "fixed",
+      "found": {
+        "x": 2171,
+        "y": 255,
+        "width": 71,
+        "height": 122
+      }
     },
     {
       "source": 1,
-      "x": 1115,
-      "y": 1306,
-      "width": 77,
-      "height": 103,
+      "x": 1112,
+      "y": 1284,
+      "width": 68,
+      "height": 133,
       "kind": "gate",
       "gate": "not",
-      "code": "1A",
+      "code": "15A",
+      "readBy": "a person, 2026-12-23",
       "score": 0.353,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "26LS31 line driver (no catalogue file) - Claude, 2026-12-23",
+      "found": {
+        "x": 1115,
+        "y": 1306,
+        "width": 77,
+        "height": 103
+      }
     },
     {
       "source": 1,
-      "x": 389,
-      "y": 1700,
-      "width": 72,
-      "height": 104,
+      "x": 385,
+      "y": 1682,
+      "width": 67,
+      "height": 130,
       "kind": "gate",
       "gate": "not",
-      "code": "7A",
+      "code": "17A",
+      "readBy": "a person, 2026-12-23",
       "score": 0.322,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "26LS31 line driver (no catalogue file) - Claude, 2026-12-23",
+      "found": {
+        "x": 389,
+        "y": 1700,
+        "width": 72,
+        "height": 104
+      }
     },
     {
       "source": 1,
-      "x": 396,
-      "y": 1309,
-      "width": 70,
-      "height": 97,
+      "x": 390,
+      "y": 1287,
+      "width": 67,
+      "height": 130,
       "kind": "gate",
       "gate": "not",
-      "code": "7A",
+      "code": "17A",
+      "readBy": "a person, 2026-12-23",
       "score": 0.372,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "26LS31 line driver (no catalogue file) - Claude, 2026-12-23",
+      "found": {
+        "x": 396,
+        "y": 1309,
+        "width": 70,
+        "height": 97
+      }
     },
     {
       "source": 1,
-      "x": 1119,
-      "y": 1703,
-      "width": 69,
-      "height": 97,
+      "x": 1110,
+      "y": 1679,
+      "width": 70,
+      "height": 133,
       "kind": "gate",
       "gate": "not",
-      "code": "7A",
+      "code": "15A",
+      "readBy": "a person, 2026-12-23",
       "score": 0.327,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "26LS31 line driver (no catalogue file) - Claude, 2026-12-23",
+      "found": {
+        "x": 1119,
+        "y": 1703,
+        "width": 69,
+        "height": 97
+      }
     },
     {
       "source": 1,
-      "x": 2137,
-      "y": 1069,
-      "width": 58,
-      "height": 113,
+      "x": 2130,
+      "y": 1047,
+      "width": 70,
+      "height": 135,
       "kind": "gate",
       "gate": "nand",
+      "code": "28G",
+      "type": "74S51",
+      "readBy": "a person, 2026-12-23",
       "score": 0.398,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "fixed",
+      "found": {
+        "x": 2137,
+        "y": 1069,
+        "width": 58,
+        "height": 113
+      }
     },
     {
       "source": 1,
@@ -1195,10 +1279,11 @@
       "height": 78,
       "kind": "gate",
       "gate": "nand",
-      "code": "2D",
+      "code": "21G",
+      "readBy": "a person, 2026-12-23",
       "score": 0.618,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted"
     },
     {
       "source": 1,
@@ -1208,10 +1293,11 @@
       "height": 74,
       "kind": "gate",
       "gate": "nand",
-      "code": "4A",
+      "code": "19F",
+      "readBy": "a person, 2026-12-23",
       "score": 0.339,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted"
     },
     {
       "source": 1,
@@ -1221,10 +1307,11 @@
       "height": 61,
       "kind": "gate",
       "gate": "nand",
-      "code": "2C",
+      "code": "21G",
+      "readBy": "a person, 2026-12-23",
       "score": 0.641,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted"
     },
     {
       "source": 1,
@@ -1234,10 +1321,11 @@
       "height": 72,
       "kind": "gate",
       "gate": "nand",
-      "code": "1A",
+      "code": "22A",
+      "readBy": "a person, 2026-12-23",
       "score": 0.409,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted"
     },
     {
       "source": 1,
@@ -1247,10 +1335,11 @@
       "height": 73,
       "kind": "gate",
       "gate": "nand",
-      "code": "2E",
+      "code": "21E",
+      "readBy": "a person, 2026-12-23",
       "score": 0.331,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted"
     },
     {
       "source": 1,
@@ -1260,10 +1349,11 @@
       "height": 78,
       "kind": "gate",
       "gate": "not",
-      "code": "19D",
+      "code": "25G",
+      "readBy": "a person, 2026-12-23",
       "score": 0.315,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted"
     },
     {
       "source": 1,
@@ -1273,10 +1363,11 @@
       "height": 75,
       "kind": "gate",
       "gate": "not",
-      "code": "19D",
+      "code": "25G",
+      "readBy": "a person, 2026-12-23",
       "score": 0.371,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted"
     },
     {
       "source": 1,
@@ -1286,9 +1377,11 @@
       "height": 76,
       "kind": "gate",
       "gate": "nand",
+      "code": "17G",
+      "readBy": "a person, 2026-12-23",
       "score": 0.586,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted"
     },
     {
       "source": 1,
@@ -1298,10 +1391,11 @@
       "height": 59,
       "kind": "gate",
       "gate": "nand",
-      "code": "1A",
+      "code": "22A",
+      "readBy": "a person, 2026-12-23",
       "score": 0.488,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted"
     },
     {
       "source": 2,
@@ -4669,6 +4763,407 @@
       "score": 0.521,
       "finder": "det-L3, 2026-12-23",
       "state": "not-checked"
+    },
+    {
+      "source": 1,
+      "x": 330,
+      "y": 285,
+      "width": 132,
+      "height": 100,
+      "kind": "chip",
+      "score": 0,
+      "state": "added",
+      "comment": "20 MHz crystal oscillator, no position code printed - Claude, 2026-12-23"
+    },
+    {
+      "source": 1,
+      "x": 900,
+      "y": 275,
+      "width": 70,
+      "height": 135,
+      "kind": "chip",
+      "code": "22H",
+      "type": "74S74",
+      "readBy": "a person, 2026-12-23",
+      "score": 0,
+      "state": "added"
+    },
+    {
+      "source": 1,
+      "x": 1205,
+      "y": 305,
+      "width": 72,
+      "height": 140,
+      "kind": "chip",
+      "code": "23H",
+      "type": "74S74",
+      "readBy": "a person, 2026-12-23",
+      "score": 0,
+      "state": "added"
+    },
+    {
+      "source": 1,
+      "x": 898,
+      "y": 600,
+      "width": 72,
+      "height": 143,
+      "kind": "chip",
+      "code": "22H",
+      "type": "74S74",
+      "readBy": "a person, 2026-12-23",
+      "score": 0,
+      "state": "added"
+    },
+    {
+      "source": 1,
+      "x": 1560,
+      "y": 270,
+      "width": 70,
+      "height": 140,
+      "kind": "chip",
+      "code": "23G",
+      "type": "74S74",
+      "readBy": "a person, 2026-12-23",
+      "score": 0,
+      "state": "added"
+    },
+    {
+      "source": 1,
+      "x": 1555,
+      "y": 575,
+      "width": 70,
+      "height": 130,
+      "kind": "chip",
+      "code": "22G",
+      "type": "74S74",
+      "readBy": "a person, 2026-12-23",
+      "score": 0,
+      "state": "added"
+    },
+    {
+      "source": 1,
+      "x": 1863,
+      "y": 340,
+      "width": 70,
+      "height": 165,
+      "kind": "chip",
+      "code": "22G",
+      "type": "74S74",
+      "readBy": "a person, 2026-12-23",
+      "score": 0,
+      "state": "added"
+    },
+    {
+      "source": 1,
+      "x": 1863,
+      "y": 570,
+      "width": 67,
+      "height": 135,
+      "kind": "chip",
+      "code": "23G",
+      "type": "74S74",
+      "readBy": "a person, 2026-12-23",
+      "score": 0,
+      "state": "added"
+    },
+    {
+      "source": 1,
+      "x": 2305,
+      "y": 235,
+      "width": 65,
+      "height": 150,
+      "kind": "chip",
+      "code": "20G",
+      "type": "74S112",
+      "readBy": "a person, 2026-12-23",
+      "score": 0,
+      "state": "added"
+    },
+    {
+      "source": 1,
+      "x": 2570,
+      "y": 340,
+      "width": 95,
+      "height": 365,
+      "kind": "chip",
+      "code": "19G",
+      "readBy": "a person, 2026-12-23",
+      "score": 0,
+      "state": "added",
+      "comment": "HY5010-100 delay line (no catalogue file, see BUGS.md) - Claude, 2026-12-23"
+    },
+    {
+      "source": 1,
+      "x": 2873,
+      "y": 340,
+      "width": 68,
+      "height": 135,
+      "kind": "chip",
+      "code": "19H",
+      "type": "74S112",
+      "readBy": "a person, 2026-12-23",
+      "score": 0,
+      "state": "added"
+    },
+    {
+      "source": 1,
+      "x": 2873,
+      "y": 565,
+      "width": 68,
+      "height": 135,
+      "kind": "chip",
+      "code": "19H",
+      "type": "74S112",
+      "readBy": "a person, 2026-12-23",
+      "score": 0,
+      "state": "added"
+    },
+    {
+      "source": 1,
+      "x": 3273,
+      "y": 410,
+      "width": 150,
+      "height": 190,
+      "kind": "chip",
+      "code": "20H",
+      "readBy": "a person, 2026-12-23",
+      "score": 0,
+      "state": "added",
+      "comment": "TL081 op-amp (no catalogue file) - Claude, 2026-12-23"
+    },
+    {
+      "source": 1,
+      "x": 3543,
+      "y": 355,
+      "width": 105,
+      "height": 200,
+      "kind": "chip",
+      "code": "21H",
+      "readBy": "a person, 2026-12-23",
+      "score": 0,
+      "state": "added",
+      "comment": "VCO chip (pins Cx, RNG, FC, EN, Y); type not printed on the scan - Claude, 2026-12-23"
+    },
+    {
+      "source": 1,
+      "x": 3543,
+      "y": 700,
+      "width": 100,
+      "height": 200,
+      "kind": "chip",
+      "code": "17H",
+      "type": "ICL7660",
+      "readBy": "a person, 2026-12-23",
+      "score": 0,
+      "state": "added"
+    },
+    {
+      "source": 1,
+      "x": 1860,
+      "y": 932,
+      "width": 70,
+      "height": 130,
+      "kind": "chip",
+      "code": "28H",
+      "type": "74S74",
+      "readBy": "a person, 2026-12-23",
+      "score": 0,
+      "state": "added"
+    },
+    {
+      "source": 1,
+      "x": 1860,
+      "y": 1167,
+      "width": 65,
+      "height": 135,
+      "kind": "chip",
+      "code": "28H",
+      "type": "74S74",
+      "readBy": "a person, 2026-12-23",
+      "score": 0,
+      "state": "added"
+    },
+    {
+      "source": 1,
+      "x": 2060,
+      "y": 1597,
+      "width": 70,
+      "height": 135,
+      "kind": "chip",
+      "code": "17E",
+      "type": "74S74",
+      "readBy": "a person, 2026-12-23",
+      "score": 0,
+      "state": "added"
+    },
+    {
+      "source": 1,
+      "x": 2330,
+      "y": 1627,
+      "width": 65,
+      "height": 135,
+      "kind": "chip",
+      "code": "17E",
+      "type": "74S74",
+      "readBy": "a person, 2026-12-23",
+      "score": 0,
+      "state": "added"
+    },
+    {
+      "source": 1,
+      "x": 2460,
+      "y": 1692,
+      "width": 70,
+      "height": 170,
+      "kind": "chip",
+      "code": "16E",
+      "type": "74LS393",
+      "readBy": "a person, 2026-12-23",
+      "score": 0,
+      "state": "added"
+    },
+    {
+      "source": 1,
+      "x": 2455,
+      "y": 1995,
+      "width": 70,
+      "height": 165,
+      "kind": "chip",
+      "code": "16E",
+      "type": "74LS393",
+      "readBy": "a person, 2026-12-23",
+      "score": 0,
+      "state": "added"
+    },
+    {
+      "source": 1,
+      "x": 2730,
+      "y": 1692,
+      "width": 135,
+      "height": 333,
+      "kind": "chip",
+      "code": "16F",
+      "type": "AD558",
+      "readBy": "a person, 2026-12-23",
+      "score": 0,
+      "state": "added"
+    },
+    {
+      "source": 1,
+      "x": 3203,
+      "y": 1007,
+      "width": 70,
+      "height": 300,
+      "kind": "chip",
+      "code": "26G",
+      "type": "74S175",
+      "readBy": "a person, 2026-12-23",
+      "score": 0,
+      "state": "added"
+    },
+    {
+      "source": 1,
+      "x": 3708,
+      "y": 972,
+      "width": 65,
+      "height": 370,
+      "kind": "chip",
+      "code": "25H",
+      "type": "74S64",
+      "readBy": "a person, 2026-12-23",
+      "score": 0,
+      "state": "added"
+    },
+    {
+      "source": 1,
+      "x": 3203,
+      "y": 1372,
+      "width": 65,
+      "height": 370,
+      "kind": "chip",
+      "code": "26H",
+      "type": "74S64",
+      "readBy": "a person, 2026-12-23",
+      "score": 0,
+      "state": "added"
+    },
+    {
+      "source": 1,
+      "x": 3703,
+      "y": 1372,
+      "width": 70,
+      "height": 370,
+      "kind": "chip",
+      "code": "27H",
+      "type": "74S64",
+      "readBy": "a person, 2026-12-23",
+      "score": 0,
+      "state": "added"
+    },
+    {
+      "source": 1,
+      "x": 3203,
+      "y": 1772,
+      "width": 65,
+      "height": 368,
+      "kind": "chip",
+      "code": "24H",
+      "type": "74S64",
+      "readBy": "a person, 2026-12-23",
+      "score": 0,
+      "state": "added"
+    },
+    {
+      "source": 1,
+      "x": 3468,
+      "y": 1772,
+      "width": 70,
+      "height": 368,
+      "kind": "chip",
+      "code": "24G",
+      "readBy": "a person, 2026-12-23",
+      "score": 0,
+      "state": "added",
+      "comment": "HY5010-100 delay line (no catalogue file) - Claude, 2026-12-23"
+    },
+    {
+      "source": 1,
+      "x": 2505,
+      "y": 240,
+      "width": 55,
+      "height": 85,
+      "kind": "gate",
+      "code": "21G",
+      "readBy": "a person, 2026-12-23",
+      "score": 0,
+      "state": "added",
+      "comment": "kind: and"
+    },
+    {
+      "source": 1,
+      "x": 3778,
+      "y": 440,
+      "width": 45,
+      "height": 70,
+      "kind": "gate",
+      "code": "25G",
+      "readBy": "a person, 2026-12-23",
+      "score": 0,
+      "state": "added",
+      "comment": "kind: not"
+    },
+    {
+      "source": 1,
+      "x": 1815,
+      "y": 1782,
+      "width": 40,
+      "height": 50,
+      "kind": "gate",
+      "code": "19F",
+      "readBy": "a person, 2026-12-23",
+      "score": 0,
+      "state": "added",
+      "comment": "kind: nand"
     }
   ]
 }
