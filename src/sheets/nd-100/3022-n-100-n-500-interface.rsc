@@ -2,8 +2,8 @@
   "format": "nd-netlist",
   "formatVersion": 1,
   "file": {
-    "revision": 8,
-    "modified": "2026-12-23T18:40:08Z"
+    "revision": 9,
+    "modified": "2026-12-23T18:42:15Z"
   },
   "sheet": {
     "id": "3022",
@@ -5104,6 +5104,58 @@
       "score": 0,
       "state": "added",
       "comment": "kind: nand; pins 13,12 to 11; label 1? over C, 16C or 18C, smudged - Claude, 2026-12-23"
+    },
+    {
+      "source": 3,
+      "x": 2640,
+      "y": 1645,
+      "width": 60,
+      "height": 255,
+      "kind": "chip",
+      "code": "17E",
+      "type": "74LS138",
+      "readBy": "a person, 2026-12-23",
+      "score": 0,
+      "state": "added"
+    },
+    {
+      "source": 3,
+      "x": 1690,
+      "y": 2015,
+      "width": 86,
+      "height": 170,
+      "kind": "chip",
+      "code": "18A",
+      "type": "74LS74",
+      "readBy": "a person, 2026-12-23",
+      "score": 0,
+      "state": "added"
+    },
+    {
+      "source": 3,
+      "x": 2805,
+      "y": 1400,
+      "width": 86,
+      "height": 166,
+      "kind": "chip",
+      "code": "21F",
+      "type": "74LS74",
+      "readBy": "a person, 2026-12-23",
+      "score": 0,
+      "state": "added"
+    },
+    {
+      "source": 3,
+      "x": 1965,
+      "y": 1790,
+      "width": 32,
+      "height": 55,
+      "kind": "gate",
+      "code": "20H",
+      "readBy": "a person, 2026-12-23",
+      "score": 0,
+      "state": "added",
+      "comment": "kind: nand; stacked label 20 over H - Claude, 2026-12-23"
     }
   ]
 }
