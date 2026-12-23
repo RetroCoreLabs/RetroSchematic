@@ -2,8 +2,8 @@
   "format": "nd-netlist",
   "formatVersion": 1,
   "file": {
-    "revision": 5,
-    "modified": "2026-12-23T17:07:43Z"
+    "revision": 6,
+    "modified": "2026-12-23T17:11:28Z"
   },
   "sheet": {
     "id": "3018",
@@ -1672,27 +1672,41 @@
   "reviewBoxes": [
     {
       "source": 1,
-      "x": 2929,
-      "y": 254,
-      "width": 82,
-      "height": 272,
+      "x": 2930,
+      "y": 300,
+      "width": 85,
+      "height": 170,
       "kind": "chip",
       "code": "19A",
       "score": 0.461,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "VP5 converter (-5 V A); not in chip catalogue - Claude, 2026-12-23",
+      "found": {
+        "x": 2929,
+        "y": 254,
+        "width": 82,
+        "height": 272
+      }
     },
     {
       "source": 1,
-      "x": 2933,
-      "y": 553,
-      "width": 83,
-      "height": 257,
+      "x": 2930,
+      "y": 582,
+      "width": 85,
+      "height": 170,
       "kind": "chip",
       "code": "21B",
       "score": 0.494,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "VP5 converter (-5 V B); not in chip catalogue - Claude, 2026-12-23",
+      "found": {
+        "x": 2933,
+        "y": 553,
+        "width": 83,
+        "height": 257
+      }
     },
     {
       "source": 1,
@@ -1702,9 +1716,12 @@
       "height": 180,
       "kind": "gate",
       "gate": "and-or-invert",
+      "code": "24F",
+      "type": "74S64",
+      "readBy": "a person, 2026-12-23",
       "score": 0.646,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted"
     },
     {
       "source": 1,
@@ -1714,10 +1731,12 @@
       "height": 78,
       "kind": "gate",
       "gate": "or",
-      "code": "27A",
+      "code": "22A",
+      "type": "75107",
+      "readBy": "a person, 2026-12-23",
       "score": 0.442,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted"
     },
     {
       "source": 1,
@@ -1727,10 +1746,12 @@
       "height": 81,
       "kind": "gate",
       "gate": "or",
-      "code": "5A",
+      "code": "27B",
+      "type": "75108",
+      "readBy": "a person, 2026-12-23",
       "score": 0.642,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted"
     },
     {
       "source": 1,
@@ -1740,10 +1761,12 @@
       "height": 84,
       "kind": "gate",
       "gate": "or",
-      "code": "7A",
+      "code": "28B",
+      "type": "75108",
+      "readBy": "a person, 2026-12-23",
       "score": 0.444,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted"
     },
     {
       "source": 1,
@@ -1753,10 +1776,12 @@
       "height": 80,
       "kind": "gate",
       "gate": "other",
-      "code": "30A",
+      "code": "28B",
+      "type": "75108",
+      "readBy": "a person, 2026-12-23",
       "score": 0.58,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted"
     },
     {
       "source": 1,
@@ -1766,10 +1791,12 @@
       "height": 78,
       "kind": "gate",
       "gate": "other",
-      "code": "22A",
+      "code": "24B",
+      "type": "75107",
+      "readBy": "a person, 2026-12-23",
       "score": 0.485,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted"
     },
     {
       "source": 1,
@@ -1781,7 +1808,8 @@
       "gate": "and-or-invert",
       "score": 0.324,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "rejected",
+      "comment": "second box on the 27B receiver, duplicate of box 13 - Claude, 2026-12-23"
     },
     {
       "source": 1,
@@ -1791,10 +1819,12 @@
       "height": 73,
       "kind": "gate",
       "gate": "other",
-      "code": "7B",
+      "code": "26C",
+      "type": "75108",
+      "readBy": "a person, 2026-12-23",
       "score": 0.491,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted"
     },
     {
       "source": 1,
@@ -1804,10 +1834,12 @@
       "height": 76,
       "kind": "gate",
       "gate": "or",
-      "code": "7A",
+      "code": "27C",
+      "type": "75108",
+      "readBy": "a person, 2026-12-23",
       "score": 0.43,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted"
     },
     {
       "source": 1,
@@ -1817,10 +1849,12 @@
       "height": 70,
       "kind": "gate",
       "gate": "or",
-      "code": "27A",
+      "code": "22A",
+      "type": "75107",
+      "readBy": "a person, 2026-12-23",
       "score": 0.384,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted"
     },
     {
       "source": 1,
@@ -1830,10 +1864,12 @@
       "height": 67,
       "kind": "gate",
       "gate": "or",
-      "code": "7F",
+      "code": "27B",
+      "type": "75108",
+      "readBy": "a person, 2026-12-23",
       "score": 0.535,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted"
     },
     {
       "source": 1,
@@ -1843,10 +1879,12 @@
       "height": 71,
       "kind": "gate",
       "gate": "or",
-      "code": "7A",
+      "code": "19B",
+      "type": "75108",
+      "readBy": "a person, 2026-12-23",
       "score": 0.462,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted"
     },
     {
       "source": 1,
@@ -1856,10 +1894,12 @@
       "height": 65,
       "kind": "gate",
       "gate": "or",
-      "code": "22A",
+      "code": "27C",
+      "type": "75108",
+      "readBy": "a person, 2026-12-23",
       "score": 0.658,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted"
     },
     {
       "source": 1,
@@ -1869,10 +1909,12 @@
       "height": 68,
       "kind": "gate",
       "gate": "or",
-      "code": "22A",
+      "code": "26C",
+      "type": "75108",
+      "readBy": "a person, 2026-12-23",
       "score": 0.471,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted"
     },
     {
       "source": 1,
@@ -1882,10 +1924,12 @@
       "height": 68,
       "kind": "gate",
       "gate": "or",
-      "code": "10A",
+      "code": "16B",
+      "type": "75107",
+      "readBy": "a person, 2026-12-23",
       "score": 0.438,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted"
     },
     {
       "source": 1,
@@ -1895,10 +1939,12 @@
       "height": 60,
       "kind": "gate",
       "gate": "or",
-      "code": "17A",
+      "code": "18B",
+      "type": "75108",
+      "readBy": "a person, 2026-12-23",
       "score": 0.583,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted"
     },
     {
       "source": 1,
@@ -1908,10 +1954,12 @@
       "height": 69,
       "kind": "gate",
       "gate": "or",
-      "code": "7A",
+      "code": "16B",
+      "type": "75107",
+      "readBy": "a person, 2026-12-23",
       "score": 0.479,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted"
     },
     {
       "source": 1,
@@ -1921,10 +1969,12 @@
       "height": 66,
       "kind": "gate",
       "gate": "other",
-      "code": "15D",
+      "code": "24B",
+      "type": "75107",
+      "readBy": "a person, 2026-12-23",
       "score": 0.522,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted"
     },
     {
       "source": 1,
@@ -1934,10 +1984,12 @@
       "height": 66,
       "kind": "gate",
       "gate": "not",
-      "code": "7B",
+      "code": "15B",
+      "type": "75107",
+      "readBy": "a person, 2026-12-23",
       "score": 0.323,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted"
     },
     {
       "source": 1,
@@ -1947,10 +1999,12 @@
       "height": 64,
       "kind": "gate",
       "gate": "other",
-      "code": "7A",
+      "code": "19B",
+      "type": "75108",
+      "readBy": "a person, 2026-12-23",
       "score": 0.537,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted"
     },
     {
       "source": 1,
@@ -1960,10 +2014,12 @@
       "height": 62,
       "kind": "gate",
       "gate": "or",
-      "code": "22A",
+      "code": "18B",
+      "type": "75108",
+      "readBy": "a person, 2026-12-23",
       "score": 0.558,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted"
     },
     {
       "source": 1,
@@ -1973,9 +2029,12 @@
       "height": 60,
       "kind": "gate",
       "gate": "or",
+      "code": "23B",
+      "type": "75107",
+      "readBy": "a person, 2026-12-23",
       "score": 0.525,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted"
     },
     {
       "source": 1,
@@ -1985,10 +2044,12 @@
       "height": 60,
       "kind": "gate",
       "gate": "or",
-      "code": "27A",
+      "code": "23A",
+      "type": "75107",
+      "readBy": "a person, 2026-12-23",
       "score": 0.549,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted"
     },
     {
       "source": 1,
@@ -2000,7 +2061,8 @@
       "gate": "not",
       "score": 0.451,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "rejected",
+      "comment": "chip-number half of the 23B receiver symbol, duplicate of box 24 - Claude, 2026-12-23"
     },
     {
       "source": 1,
@@ -2013,7 +2075,8 @@
       "code": "15D",
       "score": 0.458,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "rejected",
+      "comment": "chip-number half of the 24B receiver symbol, duplicate of box 8 - Claude, 2026-12-23"
     },
     {
       "source": 1,
@@ -2026,7 +2089,8 @@
       "code": "15D",
       "score": 0.321,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "rejected",
+      "comment": "chip-number half of the 24B receiver symbol, duplicate of box 20 - Claude, 2026-12-23"
     },
     {
       "source": 1,
@@ -2039,7 +2103,7 @@
       "code": "7D",
       "score": 0.46,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted"
     },
     {
       "source": 1,
@@ -2049,10 +2113,11 @@
       "height": 59,
       "kind": "gate",
       "gate": "not",
-      "code": "5E",
+      "code": "5F",
+      "readBy": "a person, 2026-12-23",
       "score": 0.412,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted"
     },
     {
       "source": 1,
@@ -2065,7 +2130,7 @@
       "code": "7D",
       "score": 0.461,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted"
     },
     {
       "source": 1,
@@ -2078,7 +2143,7 @@
       "code": "22F",
       "score": 0.536,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted"
     },
     {
       "source": 1,
@@ -2091,7 +2156,7 @@
       "code": "7D",
       "score": 0.55,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted"
     },
     {
       "source": 1,
@@ -2104,7 +2169,7 @@
       "code": "5F",
       "score": 0.592,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted"
     },
     {
       "source": 1,
@@ -2117,7 +2182,7 @@
       "code": "5F",
       "score": 0.573,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted"
     },
     {
       "source": 1,
@@ -2129,7 +2194,8 @@
       "gate": "not",
       "score": 0.513,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "rejected",
+      "comment": "chip-number half of the 23A receiver symbol, duplicate of box 25 - Claude, 2026-12-23"
     },
     {
       "source": 1,
@@ -2141,7 +2207,8 @@
       "gate": "not",
       "score": 0.313,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "rejected",
+      "comment": "chip-number half of the 22A receiver symbol, duplicate of box 12 - Claude, 2026-12-23"
     },
     {
       "source": 1,
@@ -2154,7 +2221,8 @@
       "code": "6B",
       "score": 0.387,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "rejected",
+      "comment": "chip-number half of the 16B receiver symbol, duplicate of box 19 - Claude, 2026-12-23"
     },
     {
       "source": 2,
@@ -5891,6 +5959,84 @@
       "score": 0.572,
       "finder": "det-L3, 2026-12-23",
       "state": "not-checked"
+    },
+    {
+      "source": 1,
+      "x": 655,
+      "y": 418,
+      "width": 90,
+      "height": 88,
+      "kind": "gate",
+      "code": "27A",
+      "readBy": "a person, 2026-12-23",
+      "score": 0,
+      "state": "added",
+      "comment": "finder missed 27A 75110 driver half (WD unit 0); 75110 not in chip catalogue - Claude, 2026-12-23"
+    },
+    {
+      "source": 1,
+      "x": 655,
+      "y": 615,
+      "width": 90,
+      "height": 88,
+      "kind": "gate",
+      "code": "27A",
+      "readBy": "a person, 2026-12-23",
+      "score": 0,
+      "state": "added",
+      "comment": "finder missed 27A 75110 driver half (WRITECL unit 0) - Claude, 2026-12-23"
+    },
+    {
+      "source": 1,
+      "x": 1513,
+      "y": 418,
+      "width": 88,
+      "height": 88,
+      "kind": "gate",
+      "code": "25A",
+      "readBy": "a person, 2026-12-23",
+      "score": 0,
+      "state": "added",
+      "comment": "finder missed 25A 75110 driver half (WD unit 1) - Claude, 2026-12-23"
+    },
+    {
+      "source": 1,
+      "x": 1513,
+      "y": 615,
+      "width": 88,
+      "height": 88,
+      "kind": "gate",
+      "code": "25A",
+      "readBy": "a person, 2026-12-23",
+      "score": 0,
+      "state": "added",
+      "comment": "finder missed 25A 75110 driver half (WRITECL unit 1) - Claude, 2026-12-23"
+    },
+    {
+      "source": 1,
+      "x": 2346,
+      "y": 418,
+      "width": 85,
+      "height": 88,
+      "kind": "gate",
+      "code": "17A",
+      "readBy": "a person, 2026-12-23",
+      "score": 0,
+      "state": "added",
+      "comment": "finder missed 17A 75110 driver half (WD unit 2) - Claude, 2026-12-23"
+    },
+    {
+      "source": 1,
+      "x": 2346,
+      "y": 612,
+      "width": 85,
+      "height": 88,
+      "kind": "gate",
+      "code": "17A",
+      "readBy": "a person, 2026-12-23",
+      "score": 0,
+      "state": "added",
+      "comment": "finder missed 17A 75110 driver half (WRITECL unit 2) - Claude, 2026-12-23"
     }
   ]
 }
