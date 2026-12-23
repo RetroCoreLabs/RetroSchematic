@@ -2,8 +2,8 @@
   "format": "nd-netlist",
   "formatVersion": 1,
   "file": {
-    "revision": 5,
-    "modified": "2026-11-29T22:39:38Z"
+    "revision": 6,
+    "modified": "2026-12-23T23:57:49Z"
   },
   "sheet": {
     "id": "2A10",
@@ -211,318 +211,545 @@
   "reviewBoxes": [
     {
       "source": 1,
-      "x": 2719,
-      "y": 606,
-      "width": 96,
-      "height": 440,
+      "x": 2718,
+      "y": 643,
+      "width": 92,
+      "height": 360,
       "kind": "chip",
       "code": "2B",
       "type": "74175",
       "score": 0.844,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "found": {
+        "x": 2719,
+        "y": 606,
+        "width": 96,
+        "height": 440
+      }
     },
     {
       "source": 1,
-      "x": 3130,
-      "y": 147,
-      "width": 99,
-      "height": 354,
-      "kind": "chip",
-      "code": "4A",
-      "score": 0.763,
-      "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
-    },
-    {
-      "source": 1,
-      "x": 329,
-      "y": 128,
-      "width": 100,
-      "height": 347,
-      "kind": "chip",
-      "code": "12A",
-      "score": 0.359,
-      "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
-    },
-    {
-      "source": 1,
-      "x": 335,
-      "y": 991,
-      "width": 99,
-      "height": 351,
-      "kind": "chip",
-      "code": "12B",
-      "score": 0.6,
-      "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
-    },
-    {
-      "source": 1,
-      "x": 1854,
-      "y": 567,
+      "x": 3135,
+      "y": 168,
       "width": 90,
-      "height": 370,
-      "kind": "chip",
-      "code": "14C",
-      "type": "3101",
-      "score": 0.529,
-      "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
-    },
-    {
-      "source": 1,
-      "x": 722,
-      "y": 172,
-      "width": 94,
-      "height": 342,
-      "kind": "chip",
-      "code": "10A",
-      "score": 0.751,
-      "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
-    },
-    {
-      "source": 1,
-      "x": 1857,
-      "y": 992,
-      "width": 90,
-      "height": 350,
-      "kind": "chip",
-      "code": "8A",
-      "score": 0.72,
-      "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
-    },
-    {
-      "source": 1,
-      "x": 3134,
-      "y": 641,
-      "width": 95,
-      "height": 324,
-      "kind": "chip",
-      "code": "4B",
-      "score": 0.661,
-      "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
-    },
-    {
-      "source": 1,
-      "x": 1469,
-      "y": 154,
-      "width": 85,
-      "height": 351,
-      "kind": "chip",
-      "code": "12C",
-      "score": 0.708,
-      "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
-    },
-    {
-      "source": 1,
-      "x": 2150,
-      "y": 162,
-      "width": 92,
-      "height": 324,
-      "kind": "chip",
-      "code": "6C",
-      "score": 0.518,
-      "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
-    },
-    {
-      "source": 1,
-      "x": 733,
-      "y": 1410,
-      "width": 85,
-      "height": 350,
-      "kind": "chip",
-      "code": "14B",
-      "score": 0.678,
-      "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
-    },
-    {
-      "source": 1,
-      "x": 1014,
-      "y": 200,
-      "width": 103,
-      "height": 285,
-      "kind": "chip",
-      "code": "6A",
-      "score": 0.568,
-      "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
-    },
-    {
-      "source": 1,
-      "x": 727,
-      "y": 591,
-      "width": 87,
-      "height": 332,
-      "kind": "chip",
-      "code": "14A",
-      "score": 0.58,
-      "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
-    },
-    {
-      "source": 1,
-      "x": 2154,
-      "y": 1788,
-      "width": 92,
-      "height": 311,
-      "kind": "chip",
-      "code": "8B",
-      "score": 0.339,
-      "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
-    },
-    {
-      "source": 1,
-      "x": 1855,
-      "y": 175,
-      "width": 87,
       "height": 325,
       "kind": "chip",
-      "code": "10C",
+      "code": "4A",
+      "type": "8831",
+      "readBy": "a person, 2026-12-24",
       "score": 0.763,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
-    },
-    {
-      "source": 1,
-      "x": 1860,
-      "y": 1424,
-      "width": 93,
-      "height": 303,
-      "kind": "chip",
-      "code": "18B",
-      "score": 0.486,
-      "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
-    },
-    {
-      "source": 1,
-      "x": 339,
-      "y": 1432,
-      "width": 92,
-      "height": 307,
-      "kind": "chip",
-      "code": "6B",
-      "score": 0.676,
-      "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
-    },
-    {
-      "source": 1,
-      "x": 2152,
-      "y": 1040,
-      "width": 90,
-      "height": 309,
-      "kind": "chip",
-      "code": "8A",
-      "score": 0.551,
-      "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
-    },
-    {
-      "source": 1,
-      "x": 2700,
-      "y": 223,
-      "width": 131,
-      "height": 214,
-      "kind": "chip",
-      "code": "2A",
-      "score": 0.373,
-      "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "line driver DM8831 (14 pk in the parts list); the type is written at 12A, 6A, 6C and 4A only",
+      "found": {
+        "x": 3130,
+        "y": 147,
+        "width": 99,
+        "height": 354
+      }
     },
     {
       "source": 1,
       "x": 337,
-      "y": 567,
-      "width": 93,
-      "height": 298,
+      "y": 183,
+      "width": 88,
+      "height": 320,
       "kind": "chip",
-      "code": "16A",
-      "score": 0.306,
+      "code": "12A",
+      "type": "8831",
+      "readBy": "a person, 2026-12-24",
+      "score": 0.359,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "line driver DM8831 (14 pk in the parts list); the type is written at 12A, 6A, 6C and 4A only",
+      "found": {
+        "x": 329,
+        "y": 128,
+        "width": 100,
+        "height": 347
+      }
     },
     {
       "source": 1,
-      "x": 2724,
-      "y": 1148,
-      "width": 84,
+      "x": 340,
+      "y": 1017,
+      "width": 88,
+      "height": 320,
+      "kind": "chip",
+      "code": "12B",
+      "type": "8831",
+      "readBy": "a person, 2026-12-24",
+      "score": 0.6,
+      "finder": "det-L3, 2026-11-29",
+      "state": "fixed",
+      "comment": "line driver DM8831 (14 pk in the parts list); the type is written at 12A, 6A, 6C and 4A only",
+      "found": {
+        "x": 335,
+        "y": 991,
+        "width": 99,
+        "height": 351
+      }
+    },
+    {
+      "source": 1,
+      "x": 1857,
+      "y": 590,
+      "width": 90,
+      "height": 328,
+      "kind": "chip",
+      "code": "14C",
+      "type": "8820",
+      "readBy": "a person, 2026-12-24",
+      "score": 0.529,
+      "finder": "det-L3, 2026-11-29",
+      "state": "fixed",
+      "comment": "line receiver DM8820 (9 pk in the parts list); the type is written at 10A and 10C only",
+      "found": {
+        "x": 1854,
+        "y": 567,
+        "width": 90,
+        "height": 370
+      }
+    },
+    {
+      "source": 1,
+      "x": 722,
+      "y": 183,
+      "width": 93,
+      "height": 320,
+      "kind": "chip",
+      "code": "10A",
+      "type": "8820",
+      "readBy": "a person, 2026-12-24",
+      "score": 0.751,
+      "finder": "det-L3, 2026-11-29",
+      "state": "fixed",
+      "comment": "line receiver DM8820 (9 pk in the parts list); the type is written at 10A and 10C only",
+      "found": {
+        "x": 722,
+        "y": 172,
+        "width": 94,
+        "height": 342
+      }
+    },
+    {
+      "source": 1,
+      "x": 1857,
+      "y": 1005,
+      "width": 90,
+      "height": 327,
+      "kind": "chip",
+      "code": "18A",
+      "type": "8820",
+      "readBy": "a person, 2026-12-24",
+      "score": 0.72,
+      "finder": "det-L3, 2026-11-29",
+      "state": "fixed",
+      "comment": "line receiver DM8820 (9 pk in the parts list); the type is written at 10A and 10C only",
+      "found": {
+        "x": 1857,
+        "y": 992,
+        "width": 90,
+        "height": 350
+      }
+    },
+    {
+      "source": 1,
+      "x": 3138,
+      "y": 643,
+      "width": 90,
+      "height": 329,
+      "kind": "chip",
+      "code": "4B",
+      "type": "8831",
+      "readBy": "a person, 2026-12-24",
+      "score": 0.661,
+      "finder": "det-L3, 2026-11-29",
+      "state": "fixed",
+      "comment": "line driver DM8831 (14 pk in the parts list); the type is written at 12A, 6A, 6C and 4A only",
+      "found": {
+        "x": 3134,
+        "y": 641,
+        "width": 95,
+        "height": 324
+      }
+    },
+    {
+      "source": 1,
+      "x": 1467,
+      "y": 180,
+      "width": 91,
+      "height": 320,
+      "kind": "chip",
+      "code": "12C",
+      "type": "8831",
+      "readBy": "a person, 2026-12-24",
+      "score": 0.708,
+      "finder": "det-L3, 2026-11-29",
+      "state": "fixed",
+      "comment": "line driver DM8831 (14 pk in the parts list); the type is written at 12A, 6A, 6C and 4A only",
+      "found": {
+        "x": 1469,
+        "y": 154,
+        "width": 85,
+        "height": 351
+      }
+    },
+    {
+      "source": 1,
+      "x": 2152,
+      "y": 178,
+      "width": 90,
+      "height": 319,
+      "kind": "chip",
+      "code": "6C",
+      "type": "8831",
+      "readBy": "a person, 2026-12-24",
+      "score": 0.518,
+      "finder": "det-L3, 2026-11-29",
+      "state": "fixed",
+      "comment": "line driver DM8831 (14 pk in the parts list); the type is written at 12A, 6A, 6C and 4A only",
+      "found": {
+        "x": 2150,
+        "y": 162,
+        "width": 92,
+        "height": 324
+      }
+    },
+    {
+      "source": 1,
+      "x": 730,
+      "y": 1422,
+      "width": 90,
+      "height": 325,
+      "kind": "chip",
+      "code": "14B",
+      "type": "8820",
+      "readBy": "a person, 2026-12-24",
+      "score": 0.678,
+      "finder": "det-L3, 2026-11-29",
+      "state": "fixed",
+      "comment": "line receiver DM8820 (9 pk in the parts list); the type is written at 10A and 10C only",
+      "found": {
+        "x": 733,
+        "y": 1410,
+        "width": 85,
+        "height": 350
+      }
+    },
+    {
+      "source": 1,
+      "x": 1020,
+      "y": 182,
+      "width": 93,
+      "height": 321,
+      "kind": "chip",
+      "code": "6A",
+      "type": "8831",
+      "readBy": "a person, 2026-12-24",
+      "score": 0.568,
+      "finder": "det-L3, 2026-11-29",
+      "state": "fixed",
+      "comment": "line driver DM8831 (14 pk in the parts list); the type is written at 12A, 6A, 6C and 4A only",
+      "found": {
+        "x": 1014,
+        "y": 200,
+        "width": 103,
+        "height": 285
+      }
+    },
+    {
+      "source": 1,
+      "x": 725,
+      "y": 593,
+      "width": 92,
+      "height": 329,
+      "kind": "chip",
+      "code": "14A",
+      "type": "8820",
+      "readBy": "a person, 2026-12-24",
+      "score": 0.58,
+      "finder": "det-L3, 2026-11-29",
+      "state": "fixed",
+      "comment": "line receiver DM8820 (9 pk in the parts list); the type is written at 10A and 10C only",
+      "found": {
+        "x": 727,
+        "y": 591,
+        "width": 87,
+        "height": 332
+      }
+    },
+    {
+      "source": 1,
+      "x": 2160,
+      "y": 1830,
+      "width": 90,
+      "height": 320,
+      "kind": "chip",
+      "code": "8B",
+      "type": "8831",
+      "readBy": "a person, 2026-12-24",
+      "score": 0.339,
+      "finder": "det-L3, 2026-11-29",
+      "state": "fixed",
+      "comment": "line driver DM8831 (14 pk in the parts list); the type is written at 12A, 6A, 6C and 4A only",
+      "found": {
+        "x": 2154,
+        "y": 1788,
+        "width": 92,
+        "height": 311
+      }
+    },
+    {
+      "source": 1,
+      "x": 1855,
+      "y": 180,
+      "width": 88,
+      "height": 320,
+      "kind": "chip",
+      "code": "10C",
+      "type": "8820",
+      "readBy": "a person, 2026-12-24",
+      "score": 0.763,
+      "finder": "det-L3, 2026-11-29",
+      "state": "fixed",
+      "comment": "line receiver DM8820 (9 pk in the parts list); the type is written at 10A and 10C only",
+      "found": {
+        "x": 1855,
+        "y": 175,
+        "width": 87,
+        "height": 325
+      }
+    },
+    {
+      "source": 1,
+      "x": 1860,
+      "y": 1418,
+      "width": 90,
       "height": 324,
       "kind": "chip",
-      "code": "2C",
-      "type": "7411",
-      "score": 0.836,
-      "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
-    },
-    {
-      "source": 1,
-      "x": 1864,
-      "y": 1834,
-      "width": 86,
-      "height": 310,
-      "kind": "chip",
-      "code": "18C",
-      "score": 0.65,
-      "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
-    },
-    {
-      "source": 1,
-      "x": 1471,
-      "y": 580,
-      "width": 91,
-      "height": 273,
-      "kind": "chip",
-      "code": "16C",
-      "score": 0.635,
-      "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
-    },
-    {
-      "source": 1,
-      "x": 3141,
-      "y": 1171,
-      "width": 89,
-      "height": 276,
-      "kind": "chip",
-      "code": "4C",
+      "code": "18B",
+      "type": "8820",
+      "readBy": "a person, 2026-12-24",
       "score": 0.486,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "line receiver DM8820 (9 pk in the parts list); the type is written at 10A and 10C only",
+      "found": {
+        "x": 1860,
+        "y": 1424,
+        "width": 93,
+        "height": 303
+      }
     },
     {
       "source": 1,
-      "x": 1019,
-      "y": 1057,
-      "width": 100,
-      "height": 229,
+      "x": 342,
+      "y": 1425,
+      "width": 90,
+      "height": 325,
+      "kind": "chip",
+      "code": "16B",
+      "type": "8831",
+      "readBy": "a person, 2026-12-24",
+      "score": 0.676,
+      "finder": "det-L3, 2026-11-29",
+      "state": "fixed",
+      "comment": "line driver DM8831 (14 pk in the parts list); the type is written at 12A, 6A, 6C and 4A only",
+      "found": {
+        "x": 339,
+        "y": 1432,
+        "width": 92,
+        "height": 307
+      }
+    },
+    {
+      "source": 1,
+      "x": 2155,
+      "y": 1005,
+      "width": 90,
+      "height": 325,
+      "kind": "chip",
+      "code": "8A",
+      "type": "8831",
+      "readBy": "a person, 2026-12-24",
+      "score": 0.551,
+      "finder": "det-L3, 2026-11-29",
+      "state": "fixed",
+      "comment": "line driver DM8831 (14 pk in the parts list); the type is written at 12A, 6A, 6C and 4A only",
+      "found": {
+        "x": 2152,
+        "y": 1040,
+        "width": 90,
+        "height": 309
+      }
+    },
+    {
+      "source": 1,
+      "x": 2715,
+      "y": 172,
+      "width": 93,
+      "height": 353,
+      "kind": "chip",
+      "code": "2A",
+      "type": "74175",
+      "readBy": "a person, 2026-12-24",
+      "score": 0.373,
+      "finder": "det-L3, 2026-11-29",
+      "state": "fixed",
+      "found": {
+        "x": 2700,
+        "y": 223,
+        "width": 131,
+        "height": 214
+      }
+    },
+    {
+      "source": 1,
+      "x": 339,
+      "y": 597,
+      "width": 88,
+      "height": 328,
+      "kind": "chip",
+      "code": "16A",
+      "type": "8831",
+      "readBy": "a person, 2026-12-24",
+      "score": 0.306,
+      "finder": "det-L3, 2026-11-29",
+      "state": "fixed",
+      "comment": "line driver DM8831 (14 pk in the parts list); the type is written at 12A, 6A, 6C and 4A only",
+      "found": {
+        "x": 337,
+        "y": 567,
+        "width": 93,
+        "height": 298
+      }
+    },
+    {
+      "source": 1,
+      "x": 2720,
+      "y": 1120,
+      "width": 92,
+      "height": 352,
+      "kind": "chip",
+      "code": "2C",
+      "type": "74175",
+      "readBy": "a person, 2026-12-24",
+      "score": 0.836,
+      "finder": "det-L3, 2026-11-29",
+      "state": "fixed",
+      "found": {
+        "x": 2724,
+        "y": 1148,
+        "width": 84,
+        "height": 324
+      }
+    },
+    {
+      "source": 1,
+      "x": 1862,
+      "y": 1830,
+      "width": 90,
+      "height": 323,
+      "kind": "chip",
+      "code": "18C",
+      "type": "8820",
+      "readBy": "a person, 2026-12-24",
+      "score": 0.65,
+      "finder": "det-L3, 2026-11-29",
+      "state": "fixed",
+      "comment": "line receiver DM8820 (9 pk in the parts list); the type is written at 10A and 10C only",
+      "found": {
+        "x": 1864,
+        "y": 1834,
+        "width": 86,
+        "height": 310
+      }
+    },
+    {
+      "source": 1,
+      "x": 1470,
+      "y": 592,
+      "width": 90,
+      "height": 326,
+      "kind": "chip",
+      "code": "16C",
+      "type": "8831",
+      "readBy": "a person, 2026-12-24",
+      "score": 0.635,
+      "finder": "det-L3, 2026-11-29",
+      "state": "fixed",
+      "comment": "line driver DM8831 (14 pk in the parts list); the type is written at 12A, 6A, 6C and 4A only",
+      "found": {
+        "x": 1471,
+        "y": 580,
+        "width": 91,
+        "height": 273
+      }
+    },
+    {
+      "source": 1,
+      "x": 3142,
+      "y": 1118,
+      "width": 88,
+      "height": 322,
+      "kind": "chip",
+      "code": "4C",
+      "type": "8831",
+      "readBy": "a person, 2026-12-24",
+      "score": 0.486,
+      "finder": "det-L3, 2026-11-29",
+      "state": "fixed",
+      "comment": "line driver DM8831 (14 pk in the parts list); the type is written at 12A, 6A, 6C and 4A only",
+      "found": {
+        "x": 3141,
+        "y": 1171,
+        "width": 89,
+        "height": 276
+      }
+    },
+    {
+      "source": 1,
+      "x": 1025,
+      "y": 1010,
+      "width": 90,
+      "height": 325,
       "kind": "chip",
       "code": "6B",
+      "type": "8831",
+      "readBy": "a person, 2026-12-24",
       "score": 0.505,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "line driver DM8831 (14 pk in the parts list); the type is written at 12A, 6A, 6C and 4A only",
+      "found": {
+        "x": 1019,
+        "y": 1057,
+        "width": 100,
+        "height": 229
+      }
     },
     {
       "source": 1,
-      "x": 733,
-      "y": 1035,
-      "width": 83,
-      "height": 273,
+      "x": 727,
+      "y": 1017,
+      "width": 90,
+      "height": 318,
       "kind": "chip",
       "code": "10B",
+      "type": "8820",
+      "readBy": "a person, 2026-12-24",
       "score": 0.737,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "line receiver DM8820 (9 pk in the parts list); the type is written at 10A and 10C only",
+      "found": {
+        "x": 733,
+        "y": 1035,
+        "width": 83,
+        "height": 273
+      }
     },
     {
       "source": 1,
@@ -533,9 +760,12 @@
       "kind": "gate",
       "gate": "other",
       "code": "6B",
+      "type": "8831",
+      "readBy": "carried from chip box 25 at 6B, settled by a person",
       "score": 0.358,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "rejected",
+      "comment": "duplicate: the DM8831 chip 6B in chip box 25"
     },
     {
       "source": 1,
@@ -548,20 +778,30 @@
       "code": "8C",
       "score": 0.348,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "rejected",
+      "comment": "duplicate: the pin number 13 and the code above the 8C inverter in box 32"
     },
     {
       "source": 1,
-      "x": 1020,
-      "y": 1771,
-      "width": 44,
-      "height": 89,
+      "x": 1028,
+      "y": 1805,
+      "width": 32,
+      "height": 60,
       "kind": "gate",
       "gate": "not",
       "code": "8C",
+      "type": "7404",
+      "readBy": "a person, 2026-12-24",
       "score": 0.384,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "inverter: 7404 (1 pk in the parts list: 8C)",
+      "found": {
+        "x": 1020,
+        "y": 1771,
+        "width": 44,
+        "height": 89
+      }
     },
     {
       "source": 1,
@@ -572,9 +812,12 @@
       "kind": "gate",
       "gate": "not",
       "code": "8C",
+      "type": "7404",
+      "readBy": "a person, 2026-12-24",
       "score": 0.469,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "accepted",
+      "comment": "inverter: 7404 (1 pk in the parts list: 8C)"
     },
     {
       "source": 1,
@@ -585,9 +828,12 @@
       "kind": "gate",
       "gate": "not",
       "code": "8C",
+      "type": "7404",
+      "readBy": "a person, 2026-12-24",
       "score": 0.528,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "accepted",
+      "comment": "inverter: 7404 (1 pk in the parts list: 8C)"
     },
     {
       "source": 1,
@@ -598,9 +844,12 @@
       "kind": "gate",
       "gate": "not",
       "code": "8C",
+      "type": "7404",
+      "readBy": "a person, 2026-12-24",
       "score": 0.467,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "accepted",
+      "comment": "inverter: 7404 (1 pk in the parts list: 8C)"
     },
     {
       "source": 1,
@@ -611,9 +860,12 @@
       "kind": "gate",
       "gate": "not",
       "code": "8C",
+      "type": "7404",
+      "readBy": "a person, 2026-12-24",
       "score": 0.537,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "accepted",
+      "comment": "inverter: 7404 (1 pk in the parts list: 8C)"
     },
     {
       "source": 1,
@@ -624,9 +876,12 @@
       "kind": "gate",
       "gate": "not",
       "code": "8C",
+      "type": "7404",
+      "readBy": "a person, 2026-12-24",
       "score": 0.618,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "accepted",
+      "comment": "inverter: 7404 (1 pk in the parts list: 8C)"
     }
   ]
 }
