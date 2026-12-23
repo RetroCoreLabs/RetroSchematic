@@ -1623,3 +1623,17 @@ keeps its board facts, parts and I/O description and stays without pages until a
 
 B45, second case (2026-12-23): card 3041 (board 322671) is refused the same way - the catalogue
 names `322671-Component Side - PCB Version J.jpg`, which is not in `D:\ND\PCB\322671`.
+
+## B47 - wiring a card needs one MCP call per pin: no way to wire a whole page (opened 2026-12-23)
+
+Card 3041 (ST-506 disk controller): all 388 review boxes on its six pages are checked, but
+check_sheet reports 0 parts, 0 signals, 0 pins. To wire it with the app's own tools, every
+checked box must first become a part (accept_find, one call per find, after a fresh
+analyse_page), and then every pin needs its own connect_pin_on_page call. Card 3041 has
+about 130 chips and 260 gates, so roughly 2,500-3,000 calls - for one card, with 199 cards to go.
+
+What is missing: a tool that turns a page's checked review boxes into parts in one step, and a
+wire tracer that connects the pins it follows on the drawing (with each connection marked
+inferred so the review can check it), or a review panel for wires the way there is one for chips.
+Until one of those exists, the cards are left with checked boxes and no wiring; their
+check_sheet passes only because they are empty.
