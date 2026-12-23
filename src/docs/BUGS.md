@@ -1529,3 +1529,20 @@ datasheet, and then the type set on the box.
 
 Also open on 5A12: the gate with inputs CF, RSTAT and RFT (pins 9, 10, 11 to 8) has its position
 written as "H" only, the digit is not legible on the scan, so the box has no code.
+
+Card 3006 (Pertec magtape control, print 322606) has the same gap. Boxes accepted with code and
+no type, the written type in the box comment:
+
+ - 8837 (bus receiver): 22A, 24A, 25B, 24B on sheet 5A16.
+ - 74LS367 (hex bus driver): 17E on 5A16, 2C on 5A44.
+ - 74LS365 (hex bus driver): 16C on 5A16.
+ - 74LS158: 10G, 2G on 5A44.
+ - DS8838 (bus transceiver): 4A, 3B on 5A44.
+ - 74S288 (32 x 8 PROM, the device ident): 5E on 5A44.
+ - 9403: 10C, 8C, 10E, 8E on 5A45.
+ - AMD 74LS299: 13G, 14H on 5A45.
+ - 74LS257: 12B, 11B on 5A45.
+
+Sheet 5A45 of card 3006 has the same chips at the same positions as sheet 5A12 of card 3004
+(FIFO, address counters, status register). On the 3006 scan the CF/RSTAT/RFT gate is written
+"10 H". NOT VALIDATED that the 3004 gate is also 10H: the two are different scans.
