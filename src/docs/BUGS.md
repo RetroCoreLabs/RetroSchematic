@@ -1594,6 +1594,12 @@ Cause: not measured yet. Open - find what the window keeps per verdict or per pa
 page images, undo steps, photo checks) with a memory profile on a repeat of the same work.
 Until then the review session restarts the window when it passes a few GB.
 
+Second measurement, same day: the window started at 19:40 after that restart held 4.6 GB private
+memory at 21:57, after about 2 hours 15 minutes on card 3043 (pages 4 to 6: roughly 170 verdicts,
+about 50 added boxes, 4 saves) and opening card 3044 with 10 photos and 5 pages. Running the page
+analyser once more on one page (21 seconds) did not raise it (4.62 GB before, 4.52 GB after), so
+one page analysis is not what grows it. Still not measured: verdicts, added boxes, saves, photos.
+
 ## B45 - board import refuses a whole board when the catalogue names one photo that is not on disk (opened 2026-12-23)
 
 Measured on card 3027 (board 322627): `import_board_from_catalogue` with `D:\ND\PCB\pcb.json`
