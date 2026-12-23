@@ -2,8 +2,8 @@
   "format": "nd-netlist",
   "formatVersion": 1,
   "file": {
-    "revision": 22,
-    "modified": "2026-12-23T11:00:14Z"
+    "revision": 24,
+    "modified": "2026-12-23T22:47:27Z"
   },
   "sheet": {
     "id": "2A02",
@@ -1034,248 +1034,407 @@
   "reviewBoxes": [
     {
       "source": 1,
-      "x": 3236,
-      "y": 613,
-      "width": 149,
-      "height": 569,
+      "x": 3223,
+      "y": 703,
+      "width": 145,
+      "height": 505,
       "kind": "chip",
-      "code": "3C",
+      "code": "15-16BC",
+      "type": "74150",
+      "readBy": "a person, 2026-12-23",
       "score": 0.388,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "written 15-16 over BC: one 24-pin chip over two positions",
+      "found": {
+        "x": 3236,
+        "y": 613,
+        "width": 149,
+        "height": 569
+      }
     },
     {
       "source": 1,
-      "x": 611,
-      "y": 1220,
-      "width": 151,
-      "height": 476,
+      "x": 627,
+      "y": 1279,
+      "width": 120,
+      "height": 535,
       "kind": "chip",
-      "code": "3C",
-      "type": "7413",
+      "code": "18-19BC",
+      "type": "74181",
+      "readBy": "a person, 2026-12-23",
       "score": 0.321,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "written 18-19 over BC: one 24-pin chip over two positions",
+      "found": {
+        "x": 611,
+        "y": 1220,
+        "width": 151,
+        "height": 476
+      }
     },
     {
       "source": 1,
-      "x": 2274,
-      "y": 679,
-      "width": 145,
-      "height": 486,
+      "x": 2281,
+      "y": 695,
+      "width": 147,
+      "height": 507,
       "kind": "chip",
+      "code": "4-5BC",
+      "type": "74150",
+      "readBy": "a person, 2026-12-23",
       "score": 0.469,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "written 4-5 over BC: one 24-pin chip over two positions",
+      "found": {
+        "x": 2274,
+        "y": 679,
+        "width": 145,
+        "height": 486
+      }
     },
     {
       "source": 1,
-      "x": 2756,
-      "y": 679,
-      "width": 141,
-      "height": 486,
+      "x": 2750,
+      "y": 698,
+      "width": 146,
+      "height": 507,
       "kind": "chip",
+      "code": "15-16CD",
+      "type": "74150",
+      "readBy": "a person, 2026-12-23",
       "score": 0.499,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "written 15-16 over CD: one 24-pin chip over two positions",
+      "found": {
+        "x": 2756,
+        "y": 679,
+        "width": 141,
+        "height": 486
+      }
     },
     {
       "source": 1,
-      "x": 1815,
-      "y": 701,
-      "width": 133,
-      "height": 418,
+      "x": 1806,
+      "y": 690,
+      "width": 150,
+      "height": 510,
       "kind": "chip",
+      "code": "4-5CD",
+      "type": "74150",
+      "readBy": "a person, 2026-12-23",
       "score": 0.466,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "written 4-5 over CD: one 24-pin chip over two positions",
+      "found": {
+        "x": 1815,
+        "y": 701,
+        "width": 133,
+        "height": 418
+      }
     },
     {
       "source": 1,
-      "x": 1348,
-      "y": 1904,
-      "width": 116,
-      "height": 412,
+      "x": 1346,
+      "y": 2029,
+      "width": 118,
+      "height": 267,
       "kind": "chip",
       "code": "15E",
+      "type": "74151",
+      "readBy": "a person, 2026-12-23",
       "score": 0.379,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "found": {
+        "x": 1348,
+        "y": 1904,
+        "width": 116,
+        "height": 412
+      }
     },
     {
       "source": 1,
-      "x": 959,
-      "y": 1265,
-      "width": 119,
-      "height": 394,
+      "x": 965,
+      "y": 1280,
+      "width": 123,
+      "height": 534,
       "kind": "chip",
-      "code": "3C",
+      "code": "1-2BC",
+      "type": "74181",
+      "readBy": "a person, 2026-12-23",
       "score": 0.414,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "written 1-2 over BC: one 24-pin chip over two positions",
+      "found": {
+        "x": 959,
+        "y": 1265,
+        "width": 119,
+        "height": 394
+      }
     },
     {
       "source": 1,
-      "x": 502,
-      "y": 807,
-      "width": 135,
-      "height": 309,
+      "x": 503,
+      "y": 800,
+      "width": 149,
+      "height": 240,
       "kind": "chip",
       "code": "12D",
+      "type": "8599",
+      "readBy": "a person, 2026-12-23",
       "score": 0.34,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "written DM8599",
+      "found": {
+        "x": 502,
+        "y": 807,
+        "width": 135,
+        "height": 309
+      }
     },
     {
       "source": 1,
-      "x": 3054,
-      "y": 241,
-      "width": 129,
-      "height": 323,
+      "x": 3048,
+      "y": 250,
+      "width": 148,
+      "height": 243,
       "kind": "chip",
       "code": "10C",
-      "type": "7485",
+      "type": "8599",
+      "readBy": "a person, 2026-12-23",
       "score": 0.321,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "written DM8599; a side note says 9 pk 7489 changed to DM8599 25.9.75",
+      "found": {
+        "x": 3054,
+        "y": 241,
+        "width": 129,
+        "height": 323
+      }
     },
     {
       "source": 1,
-      "x": 2927,
-      "y": 1309,
-      "width": 86,
-      "height": 482,
+      "x": 2928,
+      "y": 1377,
+      "width": 87,
+      "height": 354,
       "kind": "chip",
       "code": "12B",
       "type": "74161",
       "score": 0.815,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "found": {
+        "x": 2927,
+        "y": 1309,
+        "width": 86,
+        "height": 482
+      }
     },
     {
       "source": 1,
-      "x": 1648,
-      "y": 1278,
-      "width": 85,
-      "height": 479,
+      "x": 1649,
+      "y": 1344,
+      "width": 87,
+      "height": 356,
       "kind": "chip",
-      "code": "17B",
+      "code": "10B",
+      "type": "74161",
+      "readBy": "a person, 2026-12-23",
       "score": 0.632,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "found": {
+        "x": 1648,
+        "y": 1278,
+        "width": 85,
+        "height": 479
+      }
     },
     {
       "source": 1,
-      "x": 995,
-      "y": 1934,
-      "width": 110,
-      "height": 353,
+      "x": 990,
+      "y": 2026,
+      "width": 120,
+      "height": 266,
       "kind": "chip",
       "code": "17E",
       "type": "74151",
       "score": 0.416,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "found": {
+        "x": 995,
+        "y": 1934,
+        "width": 110,
+        "height": 353
+      }
     },
     {
       "source": 1,
-      "x": 2559,
-      "y": 1870,
-      "width": 86,
-      "height": 449,
+      "x": 2560,
+      "y": 1914,
+      "width": 88,
+      "height": 355,
       "kind": "chip",
       "code": "1A",
       "type": "74157",
       "score": 0.47,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "found": {
+        "x": 2559,
+        "y": 1870,
+        "width": 86,
+        "height": 449
+      }
     },
     {
       "source": 1,
-      "x": 2270,
-      "y": 1284,
-      "width": 80,
-      "height": 469,
+      "x": 2269,
+      "y": 1345,
+      "width": 85,
+      "height": 357,
       "kind": "chip",
       "code": "8B",
-      "type": "7474",
+      "type": "74157",
+      "readBy": "a person, 2026-12-23",
       "score": 0.792,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "found": {
+        "x": 2270,
+        "y": 1284,
+        "width": 80,
+        "height": 469
+      }
     },
     {
       "source": 1,
-      "x": 2286,
-      "y": 1904,
-      "width": 96,
-      "height": 380,
+      "x": 2289,
+      "y": 1914,
+      "width": 85,
+      "height": 350,
       "kind": "chip",
       "code": "3A",
       "type": "7475",
       "score": 0.804,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "found": {
+        "x": 2286,
+        "y": 1904,
+        "width": 96,
+        "height": 380
+      }
     },
     {
       "source": 1,
       "x": 284,
-      "y": 1945,
-      "width": 116,
-      "height": 314,
+      "y": 2021,
+      "width": 119,
+      "height": 266,
       "kind": "chip",
       "code": "5E",
+      "type": "74151",
+      "readBy": "a person, 2026-12-23",
       "score": 0.431,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "found": {
+        "x": 284,
+        "y": 1945,
+        "width": 116,
+        "height": 314
+      }
     },
     {
       "source": 1,
-      "x": 327,
-      "y": 1232,
-      "width": 86,
-      "height": 389,
+      "x": 323,
+      "y": 1249,
+      "width": 90,
+      "height": 356,
       "kind": "chip",
       "code": "19A",
+      "type": "74157",
+      "readBy": "a person, 2026-12-23",
       "score": 0.771,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "found": {
+        "x": 327,
+        "y": 1232,
+        "width": 86,
+        "height": 389
+      }
     },
     {
       "source": 1,
-      "x": 1843,
-      "y": 1913,
-      "width": 94,
-      "height": 355,
+      "x": 1844,
+      "y": 1969,
+      "width": 87,
+      "height": 325,
       "kind": "chip",
       "code": "5A",
+      "type": "8831",
+      "readBy": "a person, 2026-12-23",
       "score": 0.356,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "written DM 8831",
+      "found": {
+        "x": 1843,
+        "y": 1913,
+        "width": 94,
+        "height": 355
+      }
     },
     {
       "source": 1,
       "x": 1297,
-      "y": 1260,
-      "width": 81,
-      "height": 396,
+      "y": 1282,
+      "width": 85,
+      "height": 355,
       "kind": "chip",
       "code": "1D",
       "type": "74157",
       "score": 0.842,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "found": {
+        "x": 1297,
+        "y": 1260,
+        "width": 81,
+        "height": 396
+      }
     },
     {
       "source": 1,
-      "x": 643,
-      "y": 1987,
-      "width": 102,
-      "height": 286,
+      "x": 638,
+      "y": 2023,
+      "width": 118,
+      "height": 267,
       "kind": "chip",
       "code": "3E",
+      "type": "74151",
+      "readBy": "a person, 2026-12-23",
       "score": 0.475,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "found": {
+        "x": 643,
+        "y": 1987,
+        "width": 102,
+        "height": 286
+      }
     },
     {
       "source": 1,
@@ -1286,9 +1445,11 @@
       "kind": "gate",
       "gate": "not",
       "code": "8A",
+      "type": "7404",
+      "readBy": "a person, 2026-12-23",
       "score": 0.67,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "accepted"
     },
     {
       "source": 1,
@@ -1299,9 +1460,11 @@
       "kind": "gate",
       "gate": "not",
       "code": "17A",
+      "type": "7404",
+      "readBy": "a person, 2026-12-23",
       "score": 0.68,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "accepted"
     },
     {
       "source": 1,
@@ -1312,9 +1475,11 @@
       "kind": "gate",
       "gate": "not",
       "code": "8A",
+      "type": "7404",
+      "readBy": "a person, 2026-12-23",
       "score": 0.704,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "accepted"
     },
     {
       "source": 1,
@@ -1326,7 +1491,8 @@
       "gate": "not",
       "score": 0.617,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "accepted",
+      "comment": "inverter at BRXAD (pin 93) into pin 3 of the 74181 18-19BC; no position code, no pin numbers and no type are written at it: left open"
     },
     {
       "source": 1,
@@ -1337,9 +1503,11 @@
       "kind": "gate",
       "gate": "not",
       "code": "17A",
+      "type": "7404",
+      "readBy": "a person, 2026-12-23",
       "score": 0.648,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "accepted"
     },
     {
       "source": 1,
@@ -1349,10 +1517,12 @@
       "height": 49,
       "kind": "gate",
       "gate": "not",
-      "code": "17A",
+      "code": "8A",
+      "type": "7404",
+      "readBy": "a person, 2026-12-23",
       "score": 0.779,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "accepted"
     },
     {
       "source": 1,
@@ -1363,9 +1533,11 @@
       "kind": "gate",
       "gate": "not",
       "code": "8A",
+      "type": "7404",
+      "readBy": "a person, 2026-12-23",
       "score": 0.633,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "accepted"
     },
     {
       "source": 1,
@@ -1376,9 +1548,11 @@
       "kind": "gate",
       "gate": "not",
       "code": "8A",
+      "type": "7404",
+      "readBy": "a person, 2026-12-23",
       "score": 0.732,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "accepted"
     },
     {
       "source": 1,
@@ -1389,9 +1563,11 @@
       "kind": "gate",
       "gate": "not",
       "code": "8A",
+      "type": "7404",
+      "readBy": "a person, 2026-12-23",
       "score": 0.744,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "accepted"
     },
     {
       "source": 1,
@@ -1402,9 +1578,11 @@
       "kind": "gate",
       "gate": "not",
       "code": "17A",
+      "type": "7404",
+      "readBy": "a person, 2026-12-23",
       "score": 0.709,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "accepted"
     },
     {
       "source": 1,
@@ -1417,7 +1595,7 @@
       "type": "DM8599",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "4"
     },
     {
@@ -1446,7 +1624,7 @@
       "type": "DM8599",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "5"
     },
     {
@@ -1460,7 +1638,7 @@
       "type": "DM8599",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "4"
     },
     {
@@ -1489,7 +1667,7 @@
       "type": "DM8599",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "4"
     },
     {
@@ -1518,7 +1696,7 @@
       "type": "DM8599",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "4"
     },
     {
@@ -1547,7 +1725,7 @@
       "type": "DM8599",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "4"
     },
     {
@@ -1576,7 +1754,7 @@
       "type": "DM8599",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "4"
     },
     {
@@ -1605,7 +1783,7 @@
       "type": "DM8599",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "6"
     },
     {
@@ -1619,7 +1797,7 @@
       "type": "DM8599",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "7"
     },
     {
@@ -1663,7 +1841,7 @@
       "type": "DM8599",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "6"
     },
     {
@@ -1677,7 +1855,7 @@
       "type": "DM8599",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "7"
     },
     {
@@ -1691,7 +1869,7 @@
       "type": "DM8599",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "6"
     },
     {
@@ -1720,7 +1898,7 @@
       "type": "DM8599",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "6"
     },
     {
@@ -1734,7 +1912,7 @@
       "type": "DM8599",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "7"
     },
     {
@@ -1748,7 +1926,7 @@
       "type": "DM8599",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "6"
     },
     {
@@ -1792,7 +1970,7 @@
       "type": "DM8599",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "10"
     },
     {
@@ -1821,7 +1999,7 @@
       "type": "DM8599",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "6"
     },
     {
@@ -1835,7 +2013,7 @@
       "type": "DM8599",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "10"
     },
     {
@@ -1849,7 +2027,7 @@
       "type": "DM8599",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "9"
     },
     {
@@ -1863,7 +2041,7 @@
       "type": "DM8599",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "10"
     },
     {
@@ -1877,7 +2055,7 @@
       "type": "DM8599",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "9"
     },
     {
@@ -1891,7 +2069,7 @@
       "type": "DM8599",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "10"
     },
     {
@@ -1905,7 +2083,7 @@
       "type": "DM8599",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "9"
     },
     {
@@ -1919,7 +2097,7 @@
       "type": "DM8599",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "10"
     },
     {
@@ -1948,7 +2126,7 @@
       "type": "DM8599",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "10"
     },
     {
@@ -1977,7 +2155,7 @@
       "type": "DM8599",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "10"
     },
     {
@@ -2006,7 +2184,7 @@
       "type": "DM8599",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "12"
     },
     {
@@ -2035,7 +2213,7 @@
       "type": "DM8599",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "12"
     },
     {
@@ -2049,7 +2227,7 @@
       "type": "DM8599",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "11"
     },
     {
@@ -2063,7 +2241,7 @@
       "type": "DM8599",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "12"
     },
     {
@@ -2092,7 +2270,7 @@
       "type": "DM8599",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "12"
     },
     {
@@ -2121,7 +2299,7 @@
       "type": "DM8599",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "12"
     },
     {
@@ -2150,7 +2328,7 @@
       "type": "DM8599",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "12"
     },
     {
@@ -2179,7 +2357,7 @@
       "type": "DM8599",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "2"
     },
     {
@@ -2193,7 +2371,7 @@
       "type": "DM8599",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "3"
     },
     {
@@ -2207,7 +2385,7 @@
       "type": "DM8599",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "2"
     },
     {
@@ -2221,7 +2399,7 @@
       "type": "DM8599",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "2"
     },
     {
@@ -2235,7 +2413,7 @@
       "type": "DM8599",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "2"
     },
     {
@@ -2249,7 +2427,7 @@
       "type": "DM8599",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "3"
     },
     {
@@ -2263,7 +2441,7 @@
       "type": "DM8599",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "12"
     },
     {
@@ -2290,7 +2468,7 @@
       "kind": "pin",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "45"
     },
     {
@@ -2302,7 +2480,7 @@
       "kind": "pin",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "60"
     },
     {
@@ -2314,7 +2492,7 @@
       "kind": "pin",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "38"
     },
     {
@@ -2328,7 +2506,7 @@
       "type": "DM8599",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "2"
     },
     {
@@ -2342,7 +2520,7 @@
       "type": "DM8599",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "2"
     },
     {
@@ -2356,7 +2534,7 @@
       "type": "DM8599",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "3"
     },
     {
@@ -2368,7 +2546,7 @@
       "kind": "pin",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "47"
     },
     {
@@ -2380,7 +2558,7 @@
       "kind": "pin",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "39"
     },
     {
@@ -2392,7 +2570,7 @@
       "kind": "pin",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "61"
     },
     {
@@ -2404,7 +2582,7 @@
       "kind": "pin",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "45"
     },
     {
@@ -2416,7 +2594,7 @@
       "kind": "pin",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "36"
     },
     {
@@ -2430,7 +2608,7 @@
       "type": "7404?",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "2"
     },
     {
@@ -2442,7 +2620,7 @@
       "kind": "pin",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "19"
     },
     {
@@ -2454,7 +2632,7 @@
       "kind": "pin",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "41"
     },
     {
@@ -2468,7 +2646,7 @@
       "type": "7404?",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "12"
     },
     {
@@ -2480,7 +2658,7 @@
       "kind": "pin",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "18"
     },
     {
@@ -2494,7 +2672,7 @@
       "type": "74150",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "8"
     },
     {
@@ -2508,7 +2686,7 @@
       "type": "74150",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "8"
     },
     {
@@ -2522,7 +2700,7 @@
       "type": "74150",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "8"
     },
     {
@@ -2536,7 +2714,7 @@
       "type": "74150",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "8"
     },
     {
@@ -2548,7 +2726,7 @@
       "kind": "pin",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "86"
     },
     {
@@ -2575,7 +2753,7 @@
       "kind": "pin",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "20"
     },
     {
@@ -2589,7 +2767,7 @@
       "type": "74150",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "7"
     },
     {
@@ -2603,7 +2781,7 @@
       "type": "74150",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "7"
     },
     {
@@ -2617,7 +2795,7 @@
       "type": "74150",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "7"
     },
     {
@@ -2631,7 +2809,7 @@
       "type": "74150",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "7"
     },
     {
@@ -2645,7 +2823,7 @@
       "type": "74150",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "5"
     },
     {
@@ -2659,7 +2837,7 @@
       "type": "74150",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "6"
     },
     {
@@ -2673,7 +2851,7 @@
       "type": "74150",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "5"
     },
     {
@@ -2687,7 +2865,7 @@
       "type": "74150",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "6"
     },
     {
@@ -2701,7 +2879,7 @@
       "type": "74150",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "5"
     },
     {
@@ -2715,7 +2893,7 @@
       "type": "74150",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "6"
     },
     {
@@ -2729,7 +2907,7 @@
       "type": "74150",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "6"
     },
     {
@@ -2743,7 +2921,7 @@
       "type": "DM8599",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "4"
     },
     {
@@ -2772,7 +2950,7 @@
       "type": "DM8599",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "4"
     },
     {
@@ -2799,7 +2977,7 @@
       "kind": "pin",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "22"
     },
     {
@@ -2813,7 +2991,7 @@
       "type": "74150",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "4"
     },
     {
@@ -2827,7 +3005,7 @@
       "type": "74150",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "4"
     },
     {
@@ -2841,7 +3019,7 @@
       "type": "74150",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "4"
     },
     {
@@ -2868,7 +3046,7 @@
       "type": "74150",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "5"
     },
     {
@@ -2882,7 +3060,7 @@
       "type": "74150",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "4"
     },
     {
@@ -2907,7 +3085,7 @@
       "kind": "pin",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "87"
     },
     {
@@ -2921,7 +3099,7 @@
       "type": "DM8599",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "6"
     },
     {
@@ -2950,7 +3128,7 @@
       "type": "DM8599",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "6"
     },
     {
@@ -2979,7 +3157,7 @@
       "type": "74150",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "2"
     },
     {
@@ -2993,7 +3171,7 @@
       "type": "74150",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "3"
     },
     {
@@ -3007,7 +3185,7 @@
       "type": "74150",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "3"
     },
     {
@@ -3021,7 +3199,7 @@
       "type": "74150",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "3"
     },
     {
@@ -3035,7 +3213,7 @@
       "type": "74150",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "3"
     },
     {
@@ -3049,7 +3227,7 @@
       "type": "74150",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "1"
     },
     {
@@ -3076,7 +3254,7 @@
       "kind": "pin",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "65"
     },
     {
@@ -3090,7 +3268,7 @@
       "type": "74150",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "2"
     },
     {
@@ -3104,7 +3282,7 @@
       "type": "74150",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "1"
     },
     {
@@ -3133,7 +3311,7 @@
       "type": "74150",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "2"
     },
     {
@@ -3147,7 +3325,7 @@
       "type": "74150",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "1"
     },
     {
@@ -3161,7 +3339,7 @@
       "type": "74150",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "2"
     },
     {
@@ -3175,7 +3353,7 @@
       "type": "DM8599",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "10"
     },
     {
@@ -3204,7 +3382,7 @@
       "type": "DM8599",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "10"
     },
     {
@@ -3231,7 +3409,7 @@
       "kind": "pin",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "68"
     },
     {
@@ -3245,7 +3423,7 @@
       "type": "74150",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "23"
     },
     {
@@ -3257,7 +3435,7 @@
       "kind": "pin",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "76"
     },
     {
@@ -3271,7 +3449,7 @@
       "type": "74150",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "23"
     },
     {
@@ -3283,7 +3461,7 @@
       "kind": "pin",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "73"
     },
     {
@@ -3310,7 +3488,7 @@
       "type": "74150",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "23"
     },
     {
@@ -3337,7 +3515,7 @@
       "kind": "pin",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "81"
     },
     {
@@ -3349,7 +3527,7 @@
       "kind": "pin",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "92"
     },
     {
@@ -3363,7 +3541,7 @@
       "type": "74150",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "23"
     },
     {
@@ -3377,7 +3555,7 @@
       "type": "74150",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "1"
     },
     {
@@ -3404,7 +3582,7 @@
       "kind": "pin",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "89"
     },
     {
@@ -3418,7 +3596,7 @@
       "type": "DM8599",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "12"
     },
     {
@@ -3447,7 +3625,7 @@
       "type": "DM8599",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "12"
     },
     {
@@ -3461,7 +3639,7 @@
       "type": "74150",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "22"
     },
     {
@@ -3475,7 +3653,7 @@
       "type": "74150",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "22"
     },
     {
@@ -3489,7 +3667,7 @@
       "type": "74150",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "22"
     },
     {
@@ -3503,7 +3681,7 @@
       "type": "74150",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "22"
     },
     {
@@ -3517,7 +3695,7 @@
       "type": "DM8599",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "2"
     },
     {
@@ -3531,7 +3709,7 @@
       "type": "74150",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "20"
     },
     {
@@ -3545,7 +3723,7 @@
       "type": "74150",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "20"
     },
     {
@@ -3559,7 +3737,7 @@
       "type": "74150",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "20"
     },
     {
@@ -3573,7 +3751,7 @@
       "type": "74150",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "20"
     },
     {
@@ -3587,7 +3765,7 @@
       "type": "DM8599",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "2"
     },
     {
@@ -3601,7 +3779,7 @@
       "type": "DM8599",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "3"
     },
     {
@@ -3615,7 +3793,7 @@
       "type": "74150",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "19"
     },
     {
@@ -3629,7 +3807,7 @@
       "type": "74150",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "19"
     },
     {
@@ -3643,7 +3821,7 @@
       "type": "74150",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "19"
     },
     {
@@ -3657,7 +3835,7 @@
       "type": "74150",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "19"
     },
     {
@@ -3669,7 +3847,7 @@
       "kind": "pin",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "62"
     },
     {
@@ -3681,7 +3859,7 @@
       "kind": "pin",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "37"
     },
     {
@@ -3695,7 +3873,7 @@
       "type": "74150",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "17"
     },
     {
@@ -3709,7 +3887,7 @@
       "type": "74150",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "18"
     },
     {
@@ -3723,7 +3901,7 @@
       "type": "74150",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "18"
     },
     {
@@ -3737,7 +3915,7 @@
       "type": "74150",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "18"
     },
     {
@@ -3751,7 +3929,7 @@
       "type": "74150",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "18"
     },
     {
@@ -3765,7 +3943,7 @@
       "type": "74150",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "16"
     },
     {
@@ -3779,7 +3957,7 @@
       "type": "74150",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "16"
     },
     {
@@ -3793,7 +3971,7 @@
       "type": "74150",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "17"
     },
     {
@@ -3807,7 +3985,7 @@
       "type": "74150",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "17"
     },
     {
@@ -3821,7 +3999,7 @@
       "type": "74150",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "16"
     },
     {
@@ -3835,7 +4013,7 @@
       "type": "74150",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "17"
     },
     {
@@ -3849,7 +4027,7 @@
       "type": "74150",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "9"
     },
     {
@@ -3863,7 +4041,7 @@
       "type": "74150",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "9"
     },
     {
@@ -3877,7 +4055,7 @@
       "type": "74150",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "16"
     },
     {
@@ -3889,7 +4067,7 @@
       "kind": "pin",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "95"
     },
     {
@@ -3903,7 +4081,7 @@
       "type": "74157",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "1"
     },
     {
@@ -3915,7 +4093,7 @@
       "kind": "pin",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "71"
     },
     {
@@ -3927,7 +4105,7 @@
       "kind": "pin",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "15"
     },
     {
@@ -3939,7 +4117,7 @@
       "kind": "pin",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "16"
     },
     {
@@ -3953,7 +4131,7 @@
       "type": "74157",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "2"
     },
     {
@@ -3982,7 +4160,7 @@
       "type": "74181",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "8"
     },
     {
@@ -4011,7 +4189,7 @@
       "type": "74181",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "8"
     },
     {
@@ -4025,7 +4203,7 @@
       "type": "74157",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "1"
     },
     {
@@ -4039,7 +4217,7 @@
       "type": "74157",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "3"
     },
     {
@@ -4069,7 +4247,7 @@
       "type": "74181",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "2"
     },
     {
@@ -4083,7 +4261,7 @@
       "type": "74181",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "1"
     },
     {
@@ -4097,7 +4275,7 @@
       "type": "74181",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "9"
     },
     {
@@ -4111,7 +4289,7 @@
       "type": "74181",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "2"
     },
     {
@@ -4125,7 +4303,7 @@
       "type": "74157",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "2"
     },
     {
@@ -4137,7 +4315,7 @@
       "kind": "pin",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "28"
     },
     {
@@ -4151,7 +4329,7 @@
       "type": "74157",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "5"
     },
     {
@@ -4165,7 +4343,7 @@
       "type": "74181",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "1"
     },
     {
@@ -4179,7 +4357,7 @@
       "type": "74181",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "9"
     },
     {
@@ -4193,7 +4371,7 @@
       "type": "74157",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "3"
     },
     {
@@ -4207,7 +4385,7 @@
       "type": "74157",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "4"
     },
     {
@@ -4221,7 +4399,7 @@
       "type": "74161",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "3"
     },
     {
@@ -4235,7 +4413,7 @@
       "type": "74161",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "1"
     },
     {
@@ -4249,7 +4427,7 @@
       "type": "74161",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "14"
     },
     {
@@ -4263,7 +4441,7 @@
       "type": "74157",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "2"
     },
     {
@@ -4277,7 +4455,7 @@
       "type": "74157",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "1"
     },
     {
@@ -4291,7 +4469,7 @@
       "type": "7404?",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "5"
     },
     {
@@ -4305,7 +4483,7 @@
       "type": "7404?",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "6"
     },
     {
@@ -4317,7 +4495,7 @@
       "kind": "pin",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "63"
     },
     {
@@ -4346,7 +4524,7 @@
       "type": "74157",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "6"
     },
     {
@@ -4360,7 +4538,7 @@
       "type": "74157",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "7"
     },
     {
@@ -4374,7 +4552,7 @@
       "type": "74181",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "23"
     },
     {
@@ -4388,7 +4566,7 @@
       "type": "74181",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "23"
     },
     {
@@ -4402,7 +4580,7 @@
       "type": "74157",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "5"
     },
     {
@@ -4414,7 +4592,7 @@
       "kind": "pin",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "49"
     },
     {
@@ -4426,7 +4604,7 @@
       "kind": "pin",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "26"
     },
     {
@@ -4438,7 +4616,7 @@
       "kind": "pin",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "27"
     },
     {
@@ -4452,7 +4630,7 @@
       "type": "74157",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "3"
     },
     {
@@ -4466,7 +4644,7 @@
       "type": "74157",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "4"
     },
     {
@@ -4480,7 +4658,7 @@
       "type": "74161",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "3"
     },
     {
@@ -4494,7 +4672,7 @@
       "type": "74161",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "14"
     },
     {
@@ -4523,7 +4701,7 @@
       "type": "74181",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "22"
     },
     {
@@ -4537,7 +4715,7 @@
       "type": "74181",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "10"
     },
     {
@@ -4551,7 +4729,7 @@
       "type": "74181",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "22"
     },
     {
@@ -4565,7 +4743,7 @@
       "type": "74181",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "10"
     },
     {
@@ -4579,7 +4757,7 @@
       "type": "74157",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "6"
     },
     {
@@ -4593,7 +4771,7 @@
       "type": "74157",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "7"
     },
     {
@@ -4607,7 +4785,7 @@
       "type": "74161",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "4"
     },
     {
@@ -4634,7 +4812,7 @@
       "kind": "pin",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "48"
     },
     {
@@ -4663,7 +4841,7 @@
       "type": "74157",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "12"
     },
     {
@@ -4677,7 +4855,7 @@
       "type": "74181",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "21"
     },
     {
@@ -4691,7 +4869,7 @@
       "type": "74181",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "21"
     },
     {
@@ -4705,7 +4883,7 @@
       "type": "74157",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "14"
     },
     {
@@ -4719,7 +4897,7 @@
       "type": "74161",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "5"
     },
     {
@@ -4733,7 +4911,7 @@
       "type": "74161",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "12"
     },
     {
@@ -4745,7 +4923,7 @@
       "kind": "pin",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "35"
     },
     {
@@ -4759,7 +4937,7 @@
       "type": "74157",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "5"
     },
     {
@@ -4773,7 +4951,7 @@
       "type": "74157",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "6"
     },
     {
@@ -4787,7 +4965,7 @@
       "type": "74157",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "7"
     },
     {
@@ -4801,7 +4979,7 @@
       "type": "7404?",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "3"
     },
     {
@@ -4830,7 +5008,7 @@
       "type": "74161",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "4"
     },
     {
@@ -4859,7 +5037,7 @@
       "type": "74181",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "20"
     },
     {
@@ -4873,7 +5051,7 @@
       "type": "74181",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "11"
     },
     {
@@ -4887,7 +5065,7 @@
       "type": "74181",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "20"
     },
     {
@@ -4901,7 +5079,7 @@
       "type": "74181",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "11"
     },
     {
@@ -4931,7 +5109,7 @@
       "type": "74157",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "12"
     },
     {
@@ -4943,7 +5121,7 @@
       "kind": "pin",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "57"
     },
     {
@@ -4955,7 +5133,7 @@
       "kind": "pin",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "34"
     },
     {
@@ -4984,7 +5162,7 @@
       "type": "74161",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "12"
     },
     {
@@ -4998,7 +5176,7 @@
       "type": "74157",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "10"
     },
     {
@@ -5012,7 +5190,7 @@
       "type": "74157",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "11"
     },
     {
@@ -5026,7 +5204,7 @@
       "type": "74157",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "9"
     },
     {
@@ -5040,7 +5218,7 @@
       "type": "74181",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "19"
     },
     {
@@ -5054,7 +5232,7 @@
       "type": "74181",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "19"
     },
     {
@@ -5068,7 +5246,7 @@
       "type": "74161",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "6"
     },
     {
@@ -5082,7 +5260,7 @@
       "type": "74161",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "11"
     },
     {
@@ -5094,7 +5272,7 @@
       "kind": "pin",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "56"
     },
     {
@@ -5106,7 +5284,7 @@
       "kind": "pin",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "43"
     },
     {
@@ -5135,7 +5313,7 @@
       "type": "74181",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "18"
     },
     {
@@ -5149,7 +5327,7 @@
       "type": "74181",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "13"
     },
     {
@@ -5163,7 +5341,7 @@
       "type": "74181",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "18"
     },
     {
@@ -5177,7 +5355,7 @@
       "type": "74181",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "13"
     },
     {
@@ -5191,7 +5369,7 @@
       "type": "74157",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "10"
     },
     {
@@ -5205,7 +5383,7 @@
       "type": "74157",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "11"
     },
     {
@@ -5248,7 +5426,7 @@
       "type": "74157",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "13"
     },
     {
@@ -5262,7 +5440,7 @@
       "type": "74157",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "12"
     },
     {
@@ -5292,7 +5470,7 @@
       "type": "74161",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "6"
     },
     {
@@ -5306,7 +5484,7 @@
       "type": "74161",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "11"
     },
     {
@@ -5318,7 +5496,7 @@
       "kind": "pin",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "94"
     },
     {
@@ -5330,7 +5508,7 @@
       "kind": "pin",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "55"
     },
     {
@@ -5344,7 +5522,7 @@
       "type": "74161",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "9"
     },
     {
@@ -5356,7 +5534,7 @@
       "kind": "pin",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "51"
     },
     {
@@ -5370,7 +5548,7 @@
       "type": "74157",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "11"
     },
     {
@@ -5430,7 +5608,7 @@
       "type": "74181",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "5"
     },
     {
@@ -5458,7 +5636,7 @@
       "kind": "pin",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "44"
     },
     {
@@ -5472,7 +5650,7 @@
       "type": "74161",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "2"
     },
     {
@@ -5484,7 +5662,7 @@
       "kind": "pin",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "54"
     },
     {
@@ -5496,7 +5674,7 @@
       "kind": "pin",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "50"
     },
     {
@@ -5510,7 +5688,7 @@
       "type": "74157",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "10"
     },
     {
@@ -5524,7 +5702,7 @@
       "type": "74157",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "9"
     },
     {
@@ -5536,7 +5714,7 @@
       "kind": "pin",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "66"
     },
     {
@@ -5565,7 +5743,7 @@
       "type": "7404?",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "11"
     },
     {
@@ -5579,7 +5757,7 @@
       "type": "7404?",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "10"
     },
     {
@@ -5591,7 +5769,7 @@
       "kind": "pin",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "58"
     },
     {
@@ -5605,7 +5783,7 @@
       "type": "74161",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "2"
     },
     {
@@ -5633,7 +5811,7 @@
       "kind": "pin",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "64"
     },
     {
@@ -5647,7 +5825,7 @@
       "type": "74181",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "4"
     },
     {
@@ -5661,7 +5839,7 @@
       "type": "74181",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "4"
     },
     {
@@ -5673,7 +5851,7 @@
       "kind": "pin",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "53"
     },
     {
@@ -5687,7 +5865,7 @@
       "type": "74181",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "3"
     },
     {
@@ -5701,7 +5879,7 @@
       "type": "74181",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "3"
     },
     {
@@ -5713,7 +5891,7 @@
       "kind": "pin",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "8"
     },
     {
@@ -5725,7 +5903,7 @@
       "kind": "pin",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "59"
     },
     {
@@ -5737,7 +5915,7 @@
       "kind": "pin",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "72"
     },
     {
@@ -5749,7 +5927,7 @@
       "kind": "pin",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "14"
     },
     {
@@ -5761,7 +5939,7 @@
       "kind": "pin",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "93"
     },
     {
@@ -5773,7 +5951,7 @@
       "kind": "pin",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "6"
     },
     {
@@ -5798,7 +5976,7 @@
       "kind": "pin",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "21"
     },
     {
@@ -5823,7 +6001,7 @@
       "kind": "pin",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "24"
     },
     {
@@ -5835,7 +6013,7 @@
       "kind": "pin",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "23"
     },
     {
@@ -5849,7 +6027,7 @@
       "type": "7475",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "2"
     },
     {
@@ -5863,7 +6041,7 @@
       "type": "7475",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "1"
     },
     {
@@ -5877,7 +6055,7 @@
       "type": "74157",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "2"
     },
     {
@@ -5891,7 +6069,7 @@
       "type": "74157",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "3"
     },
     {
@@ -5931,7 +6109,7 @@
       "kind": "pin",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "25"
     },
     {
@@ -5945,7 +6123,7 @@
       "type": "DM8831",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "4"
     },
     {
@@ -5959,7 +6137,7 @@
       "type": "DM8831",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "3"
     },
     {
@@ -5971,7 +6149,7 @@
       "kind": "pin",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "5"
     },
     {
@@ -5985,7 +6163,7 @@
       "type": "74151",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "4"
     },
     {
@@ -6014,7 +6192,7 @@
       "type": "74151",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "4"
     },
     {
@@ -6028,7 +6206,7 @@
       "type": "74151",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "4"
     },
     {
@@ -6042,7 +6220,7 @@
       "type": "74151",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "4"
     },
     {
@@ -6071,7 +6249,7 @@
       "type": "DM8831",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "5"
     },
     {
@@ -6085,7 +6263,7 @@
       "type": "7475",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "3"
     },
     {
@@ -6099,7 +6277,7 @@
       "type": "7475",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "14"
     },
     {
@@ -6113,7 +6291,7 @@
       "type": "74157",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "5"
     },
     {
@@ -6127,7 +6305,7 @@
       "type": "74151",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "3"
     },
     {
@@ -6141,7 +6319,7 @@
       "type": "74151",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "3"
     },
     {
@@ -6155,7 +6333,7 @@
       "type": "74151",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "3"
     },
     {
@@ -6169,7 +6347,7 @@
       "type": "74151",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "3"
     },
     {
@@ -6181,7 +6359,7 @@
       "kind": "pin",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "9"
     },
     {
@@ -6195,7 +6373,7 @@
       "type": "74157",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "6"
     },
     {
@@ -6209,7 +6387,7 @@
       "type": "74157",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "7"
     },
     {
@@ -6249,7 +6427,7 @@
       "type": "74151",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "2"
     },
     {
@@ -6263,7 +6441,7 @@
       "type": "74151",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "2"
     },
     {
@@ -6277,7 +6455,7 @@
       "type": "74151",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "2"
     },
     {
@@ -6291,7 +6469,7 @@
       "type": "74151",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "2"
     },
     {
@@ -6305,7 +6483,7 @@
       "type": "DM8831",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "10"
     },
     {
@@ -6319,7 +6497,7 @@
       "type": "DM8831",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "11"
     },
     {
@@ -6331,7 +6509,7 @@
       "kind": "pin",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "13"
     },
     {
@@ -6345,7 +6523,7 @@
       "type": "7475",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "11"
     },
     {
@@ -6359,7 +6537,7 @@
       "type": "74157",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "14"
     },
     {
@@ -6373,7 +6551,7 @@
       "type": "74151",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "15"
     },
     {
@@ -6387,7 +6565,7 @@
       "type": "74151",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "1"
     },
     {
@@ -6414,7 +6592,7 @@
       "kind": "pin",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "67"
     },
     {
@@ -6428,7 +6606,7 @@
       "type": "74151",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "15"
     },
     {
@@ -6442,7 +6620,7 @@
       "type": "74151",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "1"
     },
     {
@@ -6469,7 +6647,7 @@
       "kind": "pin",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "75"
     },
     {
@@ -6483,7 +6661,7 @@
       "type": "74151",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "15"
     },
     {
@@ -6497,7 +6675,7 @@
       "type": "74151",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "1"
     },
     {
@@ -6511,7 +6689,7 @@
       "type": "74151",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "6"
     },
     {
@@ -6523,7 +6701,7 @@
       "kind": "pin",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "83"
     },
     {
@@ -6537,7 +6715,7 @@
       "type": "74151",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "15"
     },
     {
@@ -6551,7 +6729,7 @@
       "type": "74151",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "1"
     },
     {
@@ -6578,7 +6756,7 @@
       "kind": "pin",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "91"
     },
     {
@@ -6592,7 +6770,7 @@
       "type": "DM8831",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "12"
     },
     {
@@ -6606,7 +6784,7 @@
       "type": "DM8831",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "13"
     },
     {
@@ -6620,7 +6798,7 @@
       "type": "7475",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "6"
     },
     {
@@ -6634,7 +6812,7 @@
       "type": "74157",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "13"
     },
     {
@@ -6648,7 +6826,7 @@
       "type": "74157",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "12"
     },
     {
@@ -6675,7 +6853,7 @@
       "type": "74151",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "14"
     },
     {
@@ -6689,7 +6867,7 @@
       "type": "74151",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "14"
     },
     {
@@ -6703,7 +6881,7 @@
       "type": "74151",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "14"
     },
     {
@@ -6717,7 +6895,7 @@
       "type": "74151",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "14"
     },
     {
@@ -6729,7 +6907,7 @@
       "kind": "pin",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "17"
     },
     {
@@ -6758,7 +6936,7 @@
       "type": "74151",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "12"
     },
     {
@@ -6772,7 +6950,7 @@
       "type": "74151",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "13"
     },
     {
@@ -6786,7 +6964,7 @@
       "type": "74151",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "13"
     },
     {
@@ -6800,7 +6978,7 @@
       "type": "74151",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "13"
     },
     {
@@ -6814,7 +6992,7 @@
       "type": "74151",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "13"
     },
     {
@@ -6828,7 +7006,7 @@
       "type": "DM8831",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "7"
     },
     {
@@ -6842,7 +7020,7 @@
       "type": "7475",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "7"
     },
     {
@@ -6856,7 +7034,7 @@
       "type": "74157",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "9"
     },
     {
@@ -6870,7 +7048,7 @@
       "type": "74151",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "12"
     },
     {
@@ -6884,7 +7062,7 @@
       "type": "74151",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "12"
     },
     {
@@ -6898,7 +7076,7 @@
       "type": "74151",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "12"
     },
     {
@@ -6943,7 +7121,7 @@
       "type": "7404?",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "12"
     },
     {
@@ -6957,7 +7135,7 @@
       "type": "74151",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "7"
     },
     {
@@ -6969,7 +7147,7 @@
       "kind": "pin",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "90"
     },
     {
@@ -6981,7 +7159,7 @@
       "kind": "pin",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "7"
     },
     {
@@ -6993,7 +7171,7 @@
       "kind": "code",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "10D"
     },
     {
@@ -7005,7 +7183,7 @@
       "kind": "code",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "12C"
     },
     {
@@ -7017,7 +7195,7 @@
       "kind": "code",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "8D"
     },
     {
@@ -7029,7 +7207,7 @@
       "kind": "code",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "10E"
     },
     {
@@ -7041,7 +7219,7 @@
       "kind": "code",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "8E"
     },
     {
@@ -7053,7 +7231,7 @@
       "kind": "code",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "12E"
     },
     {
@@ -7065,7 +7243,7 @@
       "kind": "code",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "10C"
     },
     {
@@ -7090,7 +7268,7 @@
       "kind": "code",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "8A"
     },
     {
@@ -7128,7 +7306,7 @@
       "kind": "code",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "12D"
     },
     {
@@ -7140,7 +7318,7 @@
       "kind": "code",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "8C"
     },
     {
@@ -7152,7 +7330,7 @@
       "kind": "code",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "8A"
     },
     {
@@ -7177,7 +7355,7 @@
       "kind": "code",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "1D"
     },
     {
@@ -7189,7 +7367,7 @@
       "kind": "code",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "10B"
     },
     {
@@ -7201,7 +7379,7 @@
       "kind": "code",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "8A"
     },
     {
@@ -7213,7 +7391,7 @@
       "kind": "code",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "8B"
     },
     {
@@ -7225,7 +7403,7 @@
       "kind": "code",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "12B"
     },
     {
@@ -7237,7 +7415,7 @@
       "kind": "code",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "8A"
     },
     {
@@ -7249,7 +7427,7 @@
       "kind": "code",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "8A"
     },
     {
@@ -7261,7 +7439,7 @@
       "kind": "code",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "1A"
     },
     {
@@ -7273,7 +7451,7 @@
       "kind": "code",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "5A"
     },
     {
@@ -7285,7 +7463,7 @@
       "kind": "code",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "3A"
     },
     {
@@ -7297,7 +7475,7 @@
       "kind": "code",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "5E"
     },
     {
@@ -7309,7 +7487,7 @@
       "kind": "code",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "3E"
     },
     {
@@ -7321,7 +7499,7 @@
       "kind": "code",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "17E"
     },
     {
@@ -7333,7 +7511,7 @@
       "kind": "code",
       "score": 0,
       "finder": "two readers, 2026-12-02",
-      "state": "not-checked",
+      "state": "accepted",
       "text": "15E"
     },
     {
@@ -7349,6 +7527,104 @@
       "comment": "i cant say 100% if this is 12A or 17A - it would be helpfull toknow valid options",
       "text": "12A",
       "ask": "a reader was unsure"
+    },
+    {
+      "source": 1,
+      "x": 387,
+      "y": 228,
+      "width": 146,
+      "height": 237,
+      "kind": "chip",
+      "code": "10D",
+      "type": "8599",
+      "readBy": "a person, 2026-12-23",
+      "score": 0,
+      "state": "added",
+      "comment": "written DM8599"
+    },
+    {
+      "source": 1,
+      "x": 833,
+      "y": 228,
+      "width": 147,
+      "height": 240,
+      "kind": "chip",
+      "code": "12C",
+      "type": "8599",
+      "readBy": "a person, 2026-12-23",
+      "score": 0,
+      "state": "added",
+      "comment": "written DM8599"
+    },
+    {
+      "source": 1,
+      "x": 1277,
+      "y": 233,
+      "width": 150,
+      "height": 242,
+      "kind": "chip",
+      "code": "8D",
+      "type": "8599",
+      "readBy": "a person, 2026-12-23",
+      "score": 0,
+      "state": "added",
+      "comment": "written DM8599"
+    },
+    {
+      "source": 1,
+      "x": 1723,
+      "y": 237,
+      "width": 146,
+      "height": 241,
+      "kind": "chip",
+      "code": "10E",
+      "type": "8599",
+      "readBy": "a person, 2026-12-23",
+      "score": 0,
+      "state": "added",
+      "comment": "written DM8599"
+    },
+    {
+      "source": 1,
+      "x": 2167,
+      "y": 240,
+      "width": 144,
+      "height": 242,
+      "kind": "chip",
+      "code": "8E",
+      "type": "8599",
+      "readBy": "a person, 2026-12-23",
+      "score": 0,
+      "state": "added",
+      "comment": "written DM8599"
+    },
+    {
+      "source": 1,
+      "x": 2608,
+      "y": 245,
+      "width": 144,
+      "height": 245,
+      "kind": "chip",
+      "code": "12E",
+      "type": "8599",
+      "readBy": "a person, 2026-12-23",
+      "score": 0,
+      "state": "added",
+      "comment": "written DM8599"
+    },
+    {
+      "source": 1,
+      "x": 1007,
+      "y": 802,
+      "width": 149,
+      "height": 240,
+      "kind": "chip",
+      "code": "8C",
+      "type": "8599",
+      "readBy": "a person, 2026-12-23",
+      "score": 0,
+      "state": "added",
+      "comment": "written DM8599"
     }
   ]
 }
