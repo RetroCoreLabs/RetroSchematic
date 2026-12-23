@@ -1637,3 +1637,6 @@ wire tracer that connects the pins it follows on the drawing (with each connecti
 inferred so the review can check it), or a review panel for wires the way there is one for chips.
 Until one of those exists, the cards are left with checked boxes and no wiring; their
 check_sheet passes only because they are empty.
+
+B45, third case (2026-12-23): card 3043 (board 322673) is refused the same way - the catalogue
+names `322673-Component Side - PCB Version B.jpg`; `D:\ND\PCB\322673` has versions C, G and L only.
