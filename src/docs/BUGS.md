@@ -1600,6 +1600,22 @@ about 50 added boxes, 4 saves) and opening card 3044 with 10 photos and 5 pages.
 analyser once more on one page (21 seconds) did not raise it (4.62 GB before, 4.52 GB after), so
 one page analysis is not what grows it. Still not measured: verdicts, added boxes, saves, photos.
 
+Third measurement, same day, and the first with a named trigger: the same window stood at 3.8 GB
+after card 3044 (five pages, about 370 verdicts). Then card 3101 was opened, its board imported
+(4 photos) and five drawing pages of 5822 x 4143 pixels added (600 dpi renders), and
+`premark_review_boxes` was called. The call did not answer within 120 seconds; at that point the
+window held 24.6 GB private memory and the PC stood at 141.4 GB of its 143.7 GB commit limit.
+Cancelling the call did not stop the work in the window: 20 seconds later it held 25.3 GB and was
+still using processor time. The window was closed by its process number; commit fell to 116.9 GB.
+So marking the chips on five large pages takes more than 20 GB. Not measured: how much one such
+page takes, and whether the earlier 27 GB case was the same thing (card 3022's pages).
+
+Same card again in a fresh window, pages rendered at 400 dpi instead (3881 x 2763 pixels): the
+window held 1.0 GB before `premark_review_boxes` and 3.7 GB after; the call answered well inside
+its 120 seconds with 218 boxes. So the memory use depends strongly on the page size: about 2.25
+times the pixels took more than nine times the memory and did not finish. Cause in the code: not
+looked at yet.
+
 ## B45 - board import refuses a whole board when the catalogue names one photo that is not on disk (opened 2026-12-23)
 
 Measured on card 3027 (board 322627): `import_board_from_catalogue` with the catalogue's `pcb.json`
