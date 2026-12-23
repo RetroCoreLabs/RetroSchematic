@@ -63,7 +63,15 @@ class PhotoDet(nn.Module):
 
 # ---------------------------------------------------------------- harvest
 def board_width_mm(card):
+    # the same rule as the app (PcbGrid.IdFor): the card's own template, else the board's ND machine,
+    # else the sheet's bus. Before 2026-12-23 only the template was read, so 12 of the 14 NORD-10
+    # cards with photos (1056, 1020 ...) were skipped without a word even when fully checked.
     t = (card.get("pcb") or {}).get("template")
+    if not t:
+        sysname = (card.get("board") or {}).get("ndSystem")
+        bus = (card.get("sheet") or {}).get("bus")
+        t = ("nord10-card" if sysname == "NORD-10" else "nd100-card" if sysname == "ND-100"
+             else "nd100-card" if bus == "nd-100" else "nord10-card" if bus == "nord-10" else None)
     if not t:
         return None
     f = os.path.join(SRC, "catalog", "boards", t + ".json")
@@ -82,7 +90,10 @@ def harvest(out):
         wmm = board_width_mm(card)
         for p in card.get("photos") or []:
             chips = p.get("chips") or []
-            if p.get("side") != "component" or not chips or wmm is None:
+            if p.get("side") != "component" or not chips:
+                continue
+            if wmm is None:
+                print("skipped (board size not known):", p["file"])
                 continue
             states = [c.get("state", "not-checked") for c in chips]
             if "not-checked" in states:

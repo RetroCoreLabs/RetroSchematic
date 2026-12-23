@@ -2,8 +2,8 @@
   "format": "nd-netlist",
   "formatVersion": 1,
   "file": {
-    "revision": 21,
-    "modified": "2026-12-14T02:47:04Z"
+    "revision": 22,
+    "modified": "2026-12-23T11:00:14Z"
   },
   "sheet": {
     "id": "2A02",
@@ -209,31 +209,40 @@
       },
       "chips": [
         {
-          "x": 1075,
-          "y": 304,
-          "width": 171,
-          "height": 408,
+          "x": 1115,
+          "y": 325,
+          "width": 130,
+          "height": 370,
           "code": "8A",
           "cells": "7-8A",
-          "state": "not-checked"
+          "print": "SN7404N F7744",
+          "printBy": "AI reader (Claude), sure",
+          "state": "fixed",
+          "comment": "Claude, 2026-12-23"
         },
         {
-          "x": 1075,
-          "y": 713,
-          "width": 171,
-          "height": 379,
+          "x": 1115,
+          "y": 735,
+          "width": 130,
+          "height": 360,
           "code": "8B",
           "cells": "7-8B",
-          "state": "not-checked"
+          "print": "SN74157N 7801 UK",
+          "printBy": "AI reader (Claude), sure",
+          "state": "fixed",
+          "comment": "Claude, 2026-12-23"
         },
         {
-          "x": 1075,
+          "x": 1115,
           "y": 1180,
-          "width": 171,
-          "height": 397,
+          "width": 125,
+          "height": 400,
           "code": "8C",
           "cells": "7-8C",
-          "state": "not-checked"
+          "print": "DM8599N DM74189N /749",
+          "printBy": "AI reader (Claude), sure",
+          "state": "fixed",
+          "comment": "Claude, 2026-12-23"
         },
         {
           "x": 693,
@@ -242,25 +251,32 @@
           "height": 423,
           "code": "5A",
           "cells": "5A",
-          "state": "not-checked"
+          "state": "accepted",
+          "comment": "NS chip, print too faint to read - Claude, 2026-12-23"
         },
         {
-          "x": 495,
-          "y": 791,
-          "width": 348,
-          "height": 600,
+          "x": 550,
+          "y": 795,
+          "width": 265,
+          "height": 595,
           "code": "4B",
           "cells": "4-5B-C",
-          "state": "not-checked"
+          "print": "SN74150N 7718",
+          "printBy": "AI reader (Claude), sure",
+          "state": "fixed",
+          "comment": "Claude, 2026-12-23"
         },
         {
-          "x": 495,
-          "y": 1452,
-          "width": 348,
-          "height": 594,
+          "x": 550,
+          "y": 1455,
+          "width": 265,
+          "height": 595,
           "code": "4D",
           "cells": "4-5C-D",
-          "state": "not-checked"
+          "print": "SN74150N 7718",
+          "printBy": "AI reader (Claude), sure",
+          "state": "fixed",
+          "comment": "Claude, 2026-12-23"
         },
         {
           "x": 2389,
@@ -269,7 +285,10 @@
           "height": 382,
           "code": "17A",
           "cells": "17A",
-          "state": "not-checked"
+          "print": "SN7404N F7744",
+          "printBy": "AI reader (Claude), sure",
+          "state": "accepted",
+          "comment": "Claude, 2026-12-23"
         },
         {
           "x": 2102,
@@ -278,7 +297,10 @@
           "height": 597,
           "code": "15B",
           "cells": "15-16B-C",
-          "state": "not-checked"
+          "print": "SN74150N 7718",
+          "printBy": "AI reader (Claude), sure",
+          "state": "accepted",
+          "comment": "Claude, 2026-12-23"
         },
         {
           "x": 400,
@@ -287,7 +309,10 @@
           "height": 379,
           "code": "3A",
           "cells": "3A",
-          "state": "not-checked"
+          "print": "SN7475N 7747",
+          "printBy": "AI reader (Claude), sure",
+          "state": "accepted",
+          "comment": "Claude, 2026-12-23"
         },
         {
           "x": 104,
@@ -296,25 +321,34 @@
           "height": 394,
           "code": "1A",
           "cells": "1A-B",
-          "state": "not-checked"
+          "print": "SN74157N 7801 UK",
+          "printBy": "AI reader (Claude), sure",
+          "state": "accepted",
+          "comment": "Claude, 2026-12-23"
         },
         {
-          "x": 2665,
-          "y": 539,
-          "width": 133,
-          "height": 388,
+          "x": 2575,
+          "y": 545,
+          "width": 130,
+          "height": 360,
           "code": "19A",
           "cells": "19A-B",
-          "state": "not-checked"
+          "print": "SN74157N 7801 UK",
+          "printBy": "AI reader (Claude), sure",
+          "state": "fixed",
+          "comment": "Claude, 2026-12-23"
         },
         {
-          "x": 2491,
-          "y": 986,
-          "width": 391,
-          "height": 594,
+          "x": 2525,
+          "y": 990,
+          "width": 280,
+          "height": 600,
           "code": "19C",
           "cells": "18-19B-C",
-          "state": "not-checked"
+          "print": "SN74181N 7801",
+          "printBy": "AI reader (Claude), sure",
+          "state": "fixed",
+          "comment": "Claude, 2026-12-23"
         },
         {
           "x": 1394,
@@ -323,61 +357,82 @@
           "height": 359,
           "code": "10B",
           "cells": "10B",
-          "state": "not-checked"
+          "print": "SN74161N 7745 UK",
+          "printBy": "AI reader (Claude), sure",
+          "state": "accepted",
+          "comment": "Claude, 2026-12-23"
         },
         {
-          "x": 1626,
-          "y": 736,
-          "width": 176,
-          "height": 368,
+          "x": 1680,
+          "y": 740,
+          "width": 120,
+          "height": 355,
           "code": "12B",
           "cells": "11-12B",
-          "state": "not-checked"
+          "print": "SN74161N 7749 UK",
+          "printBy": "AI reader (Claude), sure",
+          "state": "fixed",
+          "comment": "Claude, 2026-12-23"
         },
         {
-          "x": 1626,
-          "y": 1174,
-          "width": 176,
-          "height": 403,
+          "x": 1680,
+          "y": 1185,
+          "width": 120,
+          "height": 395,
           "code": "12C",
           "cells": "11-12C",
-          "state": "not-checked"
+          "print": "DM8599N DM74189N /749",
+          "printBy": "AI reader (Claude), sure",
+          "state": "fixed",
+          "comment": "Claude, 2026-12-23"
         },
         {
-          "x": 43,
-          "y": 968,
-          "width": 345,
-          "height": 603,
+          "x": 105,
+          "y": 980,
+          "width": 285,
+          "height": 600,
           "code": "1C",
           "cells": "1-2B-C",
-          "state": "not-checked"
+          "print": "SN74181N 7801",
+          "printBy": "AI reader (Claude), sure",
+          "state": "fixed",
+          "comment": "Claude, 2026-12-23"
         },
         {
-          "x": 43,
-          "y": 1571,
-          "width": 197,
-          "height": 472,
+          "x": 100,
+          "y": 1665,
+          "width": 145,
+          "height": 370,
           "code": "1D",
           "cells": "1D",
-          "state": "not-checked"
+          "print": "SN74157N 7801 UK",
+          "printBy": "AI reader (Claude), sure",
+          "state": "fixed",
+          "comment": "Claude, 2026-12-23"
         },
         {
-          "x": 1360,
-          "y": 1183,
-          "width": 168,
-          "height": 394,
+          "x": 1400,
+          "y": 1180,
+          "width": 120,
+          "height": 400,
           "code": "10C",
           "cells": "10C",
-          "state": "not-checked"
+          "print": "DM8599N DM74189N /749",
+          "printBy": "AI reader (Claude), sure",
+          "state": "fixed",
+          "comment": "Claude, 2026-12-23"
         },
         {
-          "x": 2073,
-          "y": 1452,
-          "width": 290,
-          "height": 606,
+          "x": 2100,
+          "y": 1465,
+          "width": 260,
+          "height": 595,
           "code": "15D",
           "cells": "15-16C-D",
-          "state": "not-checked"
+          "print": "74150PC F 7635",
+          "printBy": "AI reader (Claude), sure",
+          "state": "fixed",
+          "comment": "Claude, 2026-12-23"
         },
         {
           "x": 1119,
@@ -386,7 +441,10 @@
           "height": 406,
           "code": "8D",
           "cells": "8D",
-          "state": "not-checked"
+          "print": "DM8599N DM74189N /749",
+          "printBy": "AI reader (Claude), sure",
+          "state": "accepted",
+          "comment": "Claude, 2026-12-23"
         },
         {
           "x": 1397,
@@ -395,16 +453,22 @@
           "height": 406,
           "code": "10D",
           "cells": "10D",
-          "state": "not-checked"
+          "print": "DM8599N DM74189N /749",
+          "printBy": "AI reader (Claude), sure",
+          "state": "accepted",
+          "comment": "Claude, 2026-12-23"
         },
         {
-          "x": 1650,
-          "y": 1647,
-          "width": 150,
-          "height": 406,
+          "x": 1678,
+          "y": 1650,
+          "width": 120,
+          "height": 400,
           "code": "12D",
           "cells": "12D",
-          "state": "not-checked"
+          "print": "DM8599N DM74189N /749",
+          "printBy": "AI reader (Claude), sure",
+          "state": "fixed",
+          "comment": "Claude, 2026-12-23"
         },
         {
           "x": 2099,
@@ -413,7 +477,10 @@
           "height": 382,
           "code": "15E",
           "cells": "15E",
-          "state": "not-checked"
+          "print": "SN74151AN 7450",
+          "printBy": "AI reader (Claude), sure",
+          "state": "accepted",
+          "comment": "Claude, 2026-12-23"
         },
         {
           "x": 397,
@@ -422,7 +489,10 @@
           "height": 379,
           "code": "3E",
           "cells": "3E",
-          "state": "not-checked"
+          "print": "SN74151AN 7450",
+          "printBy": "AI reader (Claude), sure",
+          "state": "accepted",
+          "comment": "Claude, 2026-12-23"
         },
         {
           "x": 1661,
@@ -431,7 +501,10 @@
           "height": 426,
           "code": "12E",
           "cells": "12E",
-          "state": "not-checked"
+          "print": "DM8599N DM74189N /749",
+          "printBy": "AI reader (Claude), sure",
+          "state": "accepted",
+          "comment": "Claude, 2026-12-23"
         },
         {
           "x": 1104,
@@ -440,7 +513,10 @@
           "height": 426,
           "code": "8E",
           "cells": "8E",
-          "state": "not-checked"
+          "print": "DM8599N DM74189N /749",
+          "printBy": "AI reader (Claude), sure",
+          "state": "accepted",
+          "comment": "Claude, 2026-12-23"
         },
         {
           "x": 1389,
@@ -449,16 +525,22 @@
           "height": 423,
           "code": "10E",
           "cells": "10E",
-          "state": "not-checked"
+          "print": "DM8599N DM74189N /749",
+          "printBy": "AI reader (Claude), sure",
+          "state": "accepted",
+          "comment": "Claude, 2026-12-23"
         },
         {
-          "x": 2346,
-          "y": 2111,
-          "width": 159,
-          "height": 400,
+          "x": 2378,
+          "y": 2140,
+          "width": 120,
+          "height": 365,
           "code": "17E",
           "cells": "17E",
-          "state": "not-checked"
+          "print": "SN74151AN 7450",
+          "printBy": "AI reader (Claude), sure",
+          "state": "fixed",
+          "comment": "Claude, 2026-12-23"
         },
         {
           "x": 690,
@@ -467,7 +549,10 @@
           "height": 382,
           "code": "5E",
           "cells": "5E",
-          "state": "not-checked"
+          "print": "SN74151AN 7450",
+          "printBy": "AI reader (Claude), sure",
+          "state": "accepted",
+          "comment": "Claude, 2026-12-23"
         }
       ]
     },
