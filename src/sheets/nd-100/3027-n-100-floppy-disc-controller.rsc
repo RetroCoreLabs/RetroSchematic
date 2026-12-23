@@ -2,8 +2,8 @@
   "format": "nd-netlist",
   "formatVersion": 1,
   "file": {
-    "revision": 9,
-    "modified": "2026-12-23T19:34:58Z"
+    "revision": 10,
+    "modified": "2026-12-23T19:39:34Z"
   },
   "sheet": {
     "id": "3027",
@@ -2179,157 +2179,262 @@
     },
     {
       "source": 5,
-      "x": 1527,
-      "y": 1762,
-      "width": 94,
-      "height": 367,
+      "x": 1523,
+      "y": 1778,
+      "width": 85,
+      "height": 340,
       "kind": "chip",
+      "code": "26F",
+      "type": "74LS175",
+      "readBy": "a person, 2026-12-23",
       "score": 0.379,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "fixed",
+      "found": {
+        "x": 1527,
+        "y": 1762,
+        "width": 94,
+        "height": 367
+      }
     },
     {
       "source": 5,
-      "x": 471,
-      "y": 357,
-      "width": 79,
-      "height": 394,
+      "x": 473,
+      "y": 388,
+      "width": 82,
+      "height": 340,
       "kind": "chip",
       "code": "22D",
+      "type": "74LS157",
+      "readBy": "a person, 2026-12-23",
       "score": 0.764,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "fixed",
+      "found": {
+        "x": 471,
+        "y": 357,
+        "width": 79,
+        "height": 394
+      }
     },
     {
       "source": 5,
-      "x": 1971,
-      "y": 310,
-      "width": 79,
-      "height": 376,
+      "x": 1960,
+      "y": 323,
+      "width": 85,
+      "height": 337,
       "kind": "chip",
       "code": "5E",
+      "type": "74S157",
+      "readBy": "a person, 2026-12-23",
       "score": 0.367,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "fixed",
+      "found": {
+        "x": 1971,
+        "y": 310,
+        "width": 79,
+        "height": 376
+      }
     },
     {
       "source": 5,
-      "x": 2836,
-      "y": 1509,
-      "width": 91,
-      "height": 242,
+      "x": 2838,
+      "y": 1520,
+      "width": 87,
+      "height": 172,
       "kind": "chip",
+      "code": "15D",
+      "type": "74LS112",
+      "readBy": "a person, 2026-12-23",
       "score": 0.332,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "fixed",
+      "found": {
+        "x": 2836,
+        "y": 1509,
+        "width": 91,
+        "height": 242
+      }
     },
     {
       "source": 5,
-      "x": 2309,
-      "y": 1472,
-      "width": 82,
-      "height": 236,
-      "kind": "chip",
-      "code": "5F",
-      "score": 0.809,
-      "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
-    },
-    {
-      "source": 5,
-      "x": 2060,
-      "y": 1137,
-      "width": 75,
-      "height": 258,
-      "kind": "chip",
-      "score": 0.616,
-      "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
-    },
-    {
-      "source": 5,
-      "x": 2949,
-      "y": 324,
-      "width": 80,
+      "x": 2308,
+      "y": 1465,
+      "width": 84,
       "height": 228,
       "kind": "chip",
-      "code": "27D",
+      "code": "5F",
+      "type": "74LS393",
+      "readBy": "a person, 2026-12-23",
+      "score": 0.809,
+      "finder": "det-L3, 2026-12-23",
+      "state": "fixed",
+      "found": {
+        "x": 2309,
+        "y": 1472,
+        "width": 82,
+        "height": 236
+      }
+    },
+    {
+      "source": 5,
+      "x": 2050,
+      "y": 1155,
+      "width": 82,
+      "height": 255,
+      "kind": "chip",
+      "code": "28C",
+      "type": "AD558",
+      "readBy": "a person, 2026-12-23",
+      "score": 0.616,
+      "finder": "det-L3, 2026-12-23",
+      "state": "fixed",
+      "found": {
+        "x": 2060,
+        "y": 1137,
+        "width": 75,
+        "height": 258
+      }
+    },
+    {
+      "source": 5,
+      "x": 2950,
+      "y": 355,
+      "width": 85,
+      "height": 185,
+      "kind": "chip",
+      "readBy": "a person, 2026-12-23",
       "score": 0.441,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "74LS629 VCO (no catalogue file); code printed '270' - 27G or 27D, not settled - Claude, 2026-12-23",
+      "found": {
+        "x": 2949,
+        "y": 324,
+        "width": 80,
+        "height": 228
+      }
     },
     {
       "source": 5,
-      "x": 2306,
-      "y": 2096,
-      "width": 95,
-      "height": 189,
+      "x": 2310,
+      "y": 2115,
+      "width": 85,
+      "height": 170,
       "kind": "chip",
       "code": "28H",
+      "type": "ICL7660",
+      "readBy": "a person, 2026-12-23",
       "score": 0.4,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "fixed",
+      "found": {
+        "x": 2306,
+        "y": 2096,
+        "width": 95,
+        "height": 189
+      }
     },
     {
       "source": 5,
-      "x": 2977,
-      "y": 960,
-      "width": 89,
-      "height": 196,
+      "x": 2978,
+      "y": 985,
+      "width": 85,
+      "height": 170,
       "kind": "chip",
-      "code": "12D",
+      "code": "15D",
+      "type": "74LS112",
+      "readBy": "a person, 2026-12-23",
       "score": 0.374,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "fixed",
+      "found": {
+        "x": 2977,
+        "y": 960,
+        "width": 89,
+        "height": 196
+      }
     },
     {
       "source": 5,
-      "x": 1642,
-      "y": 1246,
-      "width": 71,
-      "height": 239,
+      "x": 1628,
+      "y": 1253,
+      "width": 85,
+      "height": 255,
       "kind": "chip",
       "code": "25B",
+      "type": "74LS273",
+      "readBy": "a person, 2026-12-23",
       "score": 0.661,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "fixed",
+      "found": {
+        "x": 1642,
+        "y": 1246,
+        "width": 71,
+        "height": 239
+      }
     },
     {
       "source": 5,
       "x": 390,
-      "y": 921,
-      "width": 54,
-      "height": 227,
+      "y": 890,
+      "width": 55,
+      "height": 280,
       "kind": "chip",
       "code": "22E",
+      "type": "74LS139",
+      "readBy": "a person, 2026-12-23",
       "score": 0.518,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "fixed",
+      "found": {
+        "x": 390,
+        "y": 921,
+        "width": 54,
+        "height": 227
+      }
     },
     {
       "source": 5,
-      "x": 997,
-      "y": 1334,
-      "width": 51,
-      "height": 215,
+      "x": 998,
+      "y": 1312,
+      "width": 54,
+      "height": 273,
       "kind": "chip",
       "code": "27A",
       "score": 0.423,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "type printed '74 S24?', last digit hidden by the pin-19 wire - Claude, 2026-12-23",
+      "found": {
+        "x": 997,
+        "y": 1334,
+        "width": 51,
+        "height": 215
+      }
     },
     {
       "source": 5,
-      "x": 2556,
-      "y": 974,
-      "width": 92,
-      "height": 217,
+      "x": 2558,
+      "y": 1000,
+      "width": 84,
+      "height": 170,
       "kind": "gate",
       "gate": "other",
-      "code": "5B",
+      "code": "16D",
+      "type": "74LS112",
+      "readBy": "a person, 2026-12-23",
       "score": 0.359,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "fixed",
+      "found": {
+        "x": 2556,
+        "y": 974,
+        "width": 92,
+        "height": 217
+      }
     },
     {
       "source": 5,
@@ -2342,7 +2447,8 @@
       "code": "12D",
       "score": 0.528,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "rejected",
+      "comment": "same upper 15D flip-flop as chip box 118 - Claude, 2026-12-23"
     },
     {
       "source": 5,
@@ -2355,20 +2461,29 @@
       "code": "10A",
       "score": 0.577,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "rejected",
+      "comment": "same lower 15D flip-flop as chip box 113 - Claude, 2026-12-23"
     },
     {
       "source": 5,
-      "x": 1969,
-      "y": 804,
-      "width": 90,
-      "height": 188,
+      "x": 1963,
+      "y": 820,
+      "width": 84,
+      "height": 170,
       "kind": "gate",
       "gate": "other",
       "code": "5D",
+      "type": "74LS74",
+      "readBy": "a person, 2026-12-23",
       "score": 0.694,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "fixed",
+      "found": {
+        "x": 1969,
+        "y": 804,
+        "width": 90,
+        "height": 188
+      }
     },
     {
       "source": 5,
@@ -2379,9 +2494,11 @@
       "kind": "gate",
       "gate": "other",
       "code": "13F",
+      "type": "74S112",
+      "readBy": "a person, 2026-12-23",
       "score": 0.348,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted"
     },
     {
       "source": 5,
@@ -2392,9 +2509,11 @@
       "kind": "gate",
       "gate": "other",
       "code": "13F",
+      "type": "74S112",
+      "readBy": "a person, 2026-12-23",
       "score": 0.578,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted"
     },
     {
       "source": 5,
@@ -2406,7 +2525,8 @@
       "gate": "buffer",
       "score": 0.352,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "rejected",
+      "comment": "part of the 26H TL061 op-amp feedback drawing, not a gate - Claude, 2026-12-23"
     },
     {
       "source": 5,
@@ -2416,12 +2536,11 @@
       "height": 89,
       "kind": "gate",
       "gate": "nand",
-      "code": "2A",
-      "type": "74S240",
-      "readBy": "carried from chip box 16 at 2A, settled by a person",
+      "code": "24A",
+      "readBy": "a person, 2026-12-23",
       "score": 0.68,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted"
     },
     {
       "source": 5,
@@ -2434,7 +2553,7 @@
       "code": "24A",
       "score": 0.72,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted"
     },
     {
       "source": 5,
@@ -2447,7 +2566,7 @@
       "code": "10A",
       "score": 0.554,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted"
     },
     {
       "source": 5,
@@ -2457,12 +2576,11 @@
       "height": 60,
       "kind": "gate",
       "gate": "nand",
-      "code": "2A",
-      "type": "74S240",
-      "readBy": "carried from chip box 16 at 2A, settled by a person",
+      "code": "25A",
+      "readBy": "a person, 2026-12-23",
       "score": 0.479,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted"
     },
     {
       "source": 5,
@@ -2475,7 +2593,7 @@
       "code": "26A",
       "score": 0.692,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted"
     },
     {
       "source": 5,
@@ -2488,7 +2606,7 @@
       "code": "24A",
       "score": 0.379,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted"
     },
     {
       "source": 5,
@@ -2501,7 +2619,7 @@
       "code": "19C",
       "score": 0.639,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted"
     },
     {
       "source": 5,
@@ -2511,10 +2629,11 @@
       "height": 48,
       "kind": "gate",
       "gate": "or",
-      "code": "11A",
+      "code": "25E",
+      "readBy": "a person, 2026-12-23",
       "score": 0.404,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted"
     },
     {
       "source": 5,
@@ -2524,10 +2643,11 @@
       "height": 47,
       "kind": "gate",
       "gate": "or",
-      "code": "1D",
+      "code": "25E",
+      "readBy": "a person, 2026-12-23",
       "score": 0.384,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted"
     },
     {
       "source": 5,
@@ -2537,12 +2657,11 @@
       "height": 55,
       "kind": "gate",
       "gate": "nand",
-      "code": "2A",
-      "type": "74S240",
-      "readBy": "carried from chip box 16 at 2A, settled by a person",
+      "code": "25A",
+      "readBy": "a person, 2026-12-23",
       "score": 0.611,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted"
     },
     {
       "source": 5,
@@ -2555,7 +2674,7 @@
       "code": "26A",
       "score": 0.678,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted"
     },
     {
       "source": 5,
@@ -2568,7 +2687,7 @@
       "code": "26A",
       "score": 0.473,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted"
     },
     {
       "source": 5,
@@ -2578,10 +2697,11 @@
       "height": 46,
       "kind": "gate",
       "gate": "and",
-      "code": "26A",
+      "code": "24A",
+      "readBy": "a person, 2026-12-23",
       "score": 0.393,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted"
     },
     {
       "source": 5,
@@ -2591,10 +2711,11 @@
       "height": 64,
       "kind": "gate",
       "gate": "nand",
-      "code": "24A",
+      "code": "25A",
+      "readBy": "a person, 2026-12-23",
       "score": 0.721,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted"
     },
     {
       "source": 5,
@@ -2604,12 +2725,11 @@
       "height": 62,
       "kind": "gate",
       "gate": "nand",
-      "code": "2A",
-      "type": "74S240",
-      "readBy": "carried from chip box 16 at 2A, settled by a person",
+      "code": "25A",
+      "readBy": "a person, 2026-12-23",
       "score": 0.742,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted"
     },
     {
       "source": 5,
@@ -2619,10 +2739,11 @@
       "height": 54,
       "kind": "gate",
       "gate": "not",
-      "code": "1D",
+      "code": "18D",
+      "readBy": "a person, 2026-12-23",
       "score": 0.479,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted"
     },
     {
       "source": 5,
@@ -2632,12 +2753,11 @@
       "height": 60,
       "kind": "gate",
       "gate": "nand",
-      "code": "2A",
-      "type": "74S240",
-      "readBy": "carried from chip box 16 at 2A, settled by a person",
+      "code": "26A",
+      "readBy": "a person, 2026-12-23",
       "score": 0.6,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted"
     },
     {
       "source": 5,
@@ -2647,10 +2767,11 @@
       "height": 54,
       "kind": "gate",
       "gate": "not",
-      "code": "1A",
+      "code": "18D",
+      "readBy": "a person, 2026-12-23",
       "score": 0.525,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted"
     },
     {
       "source": 5,
@@ -2663,7 +2784,7 @@
       "code": "13D",
       "score": 0.484,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted"
     },
     {
       "source": 5,
@@ -2673,10 +2794,11 @@
       "height": 53,
       "kind": "gate",
       "gate": "not",
-      "code": "1A",
+      "code": "20A",
+      "readBy": "a person, 2026-12-23",
       "score": 0.456,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted"
     },
     {
       "source": 5,
@@ -2686,10 +2808,11 @@
       "height": 49,
       "kind": "gate",
       "gate": "not",
-      "code": "1A",
+      "code": "13D",
+      "readBy": "a person, 2026-12-23",
       "score": 0.447,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted"
     },
     {
       "source": 5,
@@ -2699,10 +2822,11 @@
       "height": 53,
       "kind": "gate",
       "gate": "not",
-      "code": "22A",
+      "code": "20A",
+      "readBy": "a person, 2026-12-23",
       "score": 0.551,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted"
     },
     {
       "source": 5,
@@ -2715,7 +2839,7 @@
       "code": "18B",
       "score": 0.685,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted"
     },
     {
       "source": 5,
@@ -2725,10 +2849,11 @@
       "height": 51,
       "kind": "gate",
       "gate": "not",
-      "code": "1A",
+      "code": "18D",
+      "readBy": "a person, 2026-12-23",
       "score": 0.49,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted"
     },
     {
       "source": 5,
@@ -2738,10 +2863,11 @@
       "height": 52,
       "kind": "gate",
       "gate": "nand",
-      "code": "7F",
+      "code": "27F",
+      "readBy": "a person, 2026-12-23",
       "score": 0.389,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted"
     },
     {
       "source": 5,
@@ -2751,10 +2877,11 @@
       "height": 56,
       "kind": "gate",
       "gate": "not",
-      "code": "14D",
+      "code": "18D",
+      "readBy": "a person, 2026-12-23",
       "score": 0.601,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted"
     },
     {
       "source": 5,
@@ -2764,10 +2891,11 @@
       "height": 61,
       "kind": "gate",
       "gate": "nor",
-      "code": "13F",
+      "code": "13E",
+      "readBy": "a person, 2026-12-23",
       "score": 0.608,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted"
     },
     {
       "source": 5,
@@ -2777,10 +2905,11 @@
       "height": 55,
       "kind": "gate",
       "gate": "not",
-      "code": "22A",
+      "code": "20A",
+      "readBy": "a person, 2026-12-23",
       "score": 0.412,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted"
     },
     {
       "source": 5,
@@ -2790,10 +2919,11 @@
       "height": 43,
       "kind": "gate",
       "gate": "not",
-      "code": "16F",
+      "code": "16E",
+      "readBy": "a person, 2026-12-23",
       "score": 0.667,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted"
     },
     {
       "source": 5,
@@ -2803,10 +2933,11 @@
       "height": 47,
       "kind": "gate",
       "gate": "nand",
-      "code": "7C",
+      "code": "3D",
+      "readBy": "a person, 2026-12-23",
       "score": 0.652,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted"
     },
     {
       "source": 1,
@@ -3494,6 +3625,149 @@
       "score": 0,
       "state": "added",
       "comment": "HM6116P-3 2Kx8 RAM (no catalogue file) - Claude, 2026-12-23"
+    },
+    {
+      "source": 5,
+      "x": 858,
+      "y": 385,
+      "width": 252,
+      "height": 615,
+      "kind": "chip",
+      "code": "23E",
+      "readBy": "a person, 2026-12-23",
+      "score": 0,
+      "state": "added",
+      "comment": "FD1797 floppy formatter/controller (no catalogue file) - Claude, 2026-12-23"
+    },
+    {
+      "source": 5,
+      "x": 1998,
+      "y": 1750,
+      "width": 82,
+      "height": 285,
+      "kind": "chip",
+      "code": "26E",
+      "type": "74LS153",
+      "readBy": "a person, 2026-12-23",
+      "score": 0,
+      "state": "added"
+    },
+    {
+      "source": 5,
+      "x": 1773,
+      "y": 1778,
+      "width": 84,
+      "height": 340,
+      "kind": "chip",
+      "code": "27E",
+      "type": "74LS175",
+      "readBy": "a person, 2026-12-23",
+      "score": 0,
+      "state": "added"
+    },
+    {
+      "source": 5,
+      "x": 945,
+      "y": 1760,
+      "width": 83,
+      "height": 175,
+      "kind": "chip",
+      "code": "25D",
+      "type": "74LS221",
+      "readBy": "a person, 2026-12-23",
+      "score": 0,
+      "state": "added"
+    },
+    {
+      "source": 5,
+      "x": 945,
+      "y": 2127,
+      "width": 83,
+      "height": 178,
+      "kind": "chip",
+      "code": "25D",
+      "type": "74LS221",
+      "readBy": "a person, 2026-12-23",
+      "score": 0,
+      "state": "added"
+    },
+    {
+      "source": 5,
+      "x": 1625,
+      "y": 435,
+      "width": 85,
+      "height": 172,
+      "kind": "chip",
+      "code": "4E",
+      "type": "74LS221",
+      "readBy": "a person, 2026-12-23",
+      "score": 0,
+      "state": "added"
+    },
+    {
+      "source": 5,
+      "x": 1625,
+      "y": 715,
+      "width": 85,
+      "height": 165,
+      "kind": "chip",
+      "code": "4E",
+      "type": "74LS221",
+      "readBy": "a person, 2026-12-23",
+      "score": 0,
+      "state": "added"
+    },
+    {
+      "source": 5,
+      "x": 2558,
+      "y": 1265,
+      "width": 84,
+      "height": 175,
+      "kind": "chip",
+      "code": "16D",
+      "type": "74LS112",
+      "readBy": "a person, 2026-12-23",
+      "score": 0,
+      "state": "added"
+    },
+    {
+      "source": 5,
+      "x": 2690,
+      "y": 400,
+      "width": 130,
+      "height": 145,
+      "kind": "chip",
+      "code": "26H",
+      "type": "TL061",
+      "readBy": "a person, 2026-12-23",
+      "score": 0,
+      "state": "added"
+    },
+    {
+      "source": 5,
+      "x": 1410,
+      "y": 2230,
+      "width": 80,
+      "height": 60,
+      "kind": "gate",
+      "code": "25E",
+      "readBy": "a person, 2026-12-23",
+      "score": 0,
+      "state": "added",
+      "comment": "kind: nand"
+    },
+    {
+      "source": 5,
+      "x": 1935,
+      "y": 2275,
+      "width": 45,
+      "height": 85,
+      "kind": "gate",
+      "code": "25F",
+      "readBy": "a person, 2026-12-23",
+      "score": 0,
+      "state": "added",
+      "comment": "kind: nand"
     }
   ]
 }
