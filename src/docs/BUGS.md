@@ -1684,3 +1684,20 @@ Looked for the logic diagram of print 3095 and did not find it:
 
 The card file `sheets/nd-100/3095-n-110-cpu-mm.rsc` stays without pages. Needed: a scan of the
 3095 logic diagram.
+
+## B50 - cards 3096 (Octobus MPM line driver) and 3109 (MPM line driver): no drawing pages found in the local scans (opened 2026-12-23)
+
+Looked for the logic diagrams of prints 3096 and 3109 and did not find them:
+
+- no file with 3096 or 3109 in its name in the local document scans or the OCR output folder; the
+  network archive has only the two board photos of 3109 (component and solder side, version A);
+- "ND-10.004.01 MPM 5 Technical Description" (102 pages) describes a line driver module, but that
+  is print 5154 (part 324354), another card;
+- "ND-05.017.01 ND-5000 Hardware Maintenance" (292 pages) and "ND-05.020.01 ND-5000 Hardware
+  Description" (367 pages): a search of the text layer of every page for 3096, 3109 and "logic
+  diagram" gave no hit. The pages themselves were NOT looked at, and the text layer of a drawing
+  page cannot be trusted, so this does not prove the drawings are absent from those two manuals.
+
+The card files `sheets/nd-100/3096-n-100-octobus-mpm-line-driver.rsc` and
+`sheets/nd-100/3109-n-100-mpm-line-driver.rsc` stay without pages. Needed: a scan of each logic
+diagram, or a look through the drawing pages of the two ND-5000 manuals.
