@@ -1546,3 +1546,21 @@ no type, the written type in the box comment:
 Sheet 5A45 of card 3006 has the same chips at the same positions as sheet 5A12 of card 3004
 (FIFO, address counters, status register). On the 3006 scan the CF/RSTAT/RFT gate is written
 "10 H". NOT VALIDATED that the 3004 gate is also 10H: the two are different scans.
+
+## B42 - page analyser runs out of memory on card 3010 sheet 5A35 (opened 2026-12-23)
+
+Card 3010 (floppy + 4 terminal interface), source page 4 = sheet 5A35 print P, ND-100 binder
+page 43, rendered at 300 dpi (3496 x 2448). Every analyser entry point fails on this page:
+
+ - CLI `retroschematic premark-boxes sheets/nd-100/3010-n-100-floppy-4-terminal.rsc` prints
+   `Out of memory.` after keeping sources 1-3 and writes nothing;
+ - MCP `analyse_page` source 4 and `premark_review_boxes` return only "An error occurred".
+
+Measured when it failed: 30.9 GB of 127.7 GB physical memory free, so it is not the machine.
+The page has a large area of scan speckle on its left half; NOT VALIDATED that this is the
+cause. Sources 1, 2, 3 and 5 analyse normally (source 5: 350 finds in 17 s).
+
+Effect: premark stops at page 4, so pages 4 AND 5 of card 3010 have no review boxes, and the
+card cannot be reviewed to the end. Two defects to fix: the analyser on this page, and
+premark giving up on every later page when one page fails. The MCP error also hides the
+message the CLI shows.
