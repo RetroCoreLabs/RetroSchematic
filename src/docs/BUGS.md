@@ -1593,3 +1593,16 @@ and restarted to free the memory.
 Cause: not measured yet. Open - find what the window keeps per verdict or per page (rendered
 page images, undo steps, photo checks) with a memory profile on a repeat of the same work.
 Until then the review session restarts the window when it passes a few GB.
+
+## B45 - board import refuses a whole board when the catalogue names one photo that is not on disk (opened 2026-12-23)
+
+Measured on card 3027 (board 322627): `import_board_from_catalogue` with `D:\ND\PCB\pcb.json`
+and key 3027 answers "Refused: The catalogue photo D:\ND\PCB\322627\322627-Component Side - PCB
+Version C.jpg is not there." The folder holds only the Version F component and solder photos
+(and MetaData.json). The catalogue entry names a Version C photo that was never downloaded.
+
+Effect: the board facts and the two photos that do exist cannot be imported at all, so step A
+of the import recipe (docs/IMPORT-WORKFLOW.md) stays open for the card.
+
+Open: the import needs a way to bring in the board facts and every photo that is there, and to
+report each missing photo by name, instead of refusing the whole board.
