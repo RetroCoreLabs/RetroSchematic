@@ -2,8 +2,8 @@
   "format": "nd-netlist",
   "formatVersion": 1,
   "file": {
-    "revision": 5,
-    "modified": "2026-12-23T18:27:46Z"
+    "revision": 6,
+    "modified": "2026-12-23T18:31:47Z"
   },
   "sheet": {
     "id": "3022",
@@ -1140,63 +1140,103 @@
   "reviewBoxes": [
     {
       "source": 1,
-      "x": 1075,
-      "y": 2056,
-      "width": 77,
-      "height": 291,
+      "x": 1072,
+      "y": 2082,
+      "width": 86,
+      "height": 253,
       "kind": "chip",
-      "code": "23C",
+      "code": "20C",
+      "type": "74LS374",
+      "readBy": "a person, 2026-12-23",
       "score": 0.467,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "fixed",
+      "found": {
+        "x": 1075,
+        "y": 2056,
+        "width": 77,
+        "height": 291
+      }
     },
     {
       "source": 1,
-      "x": 535,
-      "y": 1876,
-      "width": 71,
-      "height": 291,
+      "x": 530,
+      "y": 1927,
+      "width": 83,
+      "height": 251,
       "kind": "chip",
       "code": "22D",
+      "type": "74LS374",
+      "readBy": "a person, 2026-12-23",
       "score": 0.703,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "fixed",
+      "found": {
+        "x": 535,
+        "y": 1876,
+        "width": 71,
+        "height": 291
+      }
     },
     {
       "source": 1,
       "x": 1638,
-      "y": 2102,
-      "width": 88,
-      "height": 193,
-      "kind": "chip",
-      "code": "19B",
-      "score": 0.361,
-      "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
-    },
-    {
-      "source": 1,
-      "x": 2054,
       "y": 2113,
-      "width": 88,
-      "height": 172,
+      "width": 84,
+      "height": 167,
       "kind": "chip",
       "code": "18B",
-      "score": 0.331,
+      "type": "74LS74",
+      "readBy": "a person, 2026-12-23",
+      "score": 0.361,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "fixed",
+      "found": {
+        "x": 1638,
+        "y": 2102,
+        "width": 88,
+        "height": 193
+      }
     },
     {
       "source": 1,
-      "x": 2800,
-      "y": 912,
-      "width": 59,
-      "height": 140,
+      "x": 2055,
+      "y": 2113,
+      "width": 85,
+      "height": 167,
       "kind": "chip",
-      "code": "7B",
+      "code": "18B",
+      "type": "74LS74",
+      "readBy": "a person, 2026-12-23",
+      "score": 0.331,
+      "finder": "det-L3, 2026-12-23",
+      "state": "fixed",
+      "found": {
+        "x": 2054,
+        "y": 2113,
+        "width": 88,
+        "height": 172
+      }
+    },
+    {
+      "source": 1,
+      "x": 2805,
+      "y": 915,
+      "width": 60,
+      "height": 460,
+      "kind": "chip",
+      "code": "27B",
+      "readBy": "a person, 2026-12-23",
       "score": 0.31,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "26LS32 quad line receiver, drawn as four stacked boxes (no catalogue file) - Claude, 2026-12-23",
+      "found": {
+        "x": 2800,
+        "y": 912,
+        "width": 59,
+        "height": 140
+      }
     },
     {
       "source": 1,
@@ -1208,30 +1248,48 @@
       "code": "7B",
       "score": 0.407,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "rejected",
+      "comment": "one channel of the 27B receiver column; the whole chip is box 5 - Claude, 2026-12-23"
     },
     {
       "source": 1,
-      "x": 1829,
-      "y": 617,
-      "width": 57,
-      "height": 112,
+      "x": 1830,
+      "y": 385,
+      "width": 55,
+      "height": 450,
       "kind": "chip",
+      "code": "22B",
+      "readBy": "a person, 2026-12-23",
       "score": 0.368,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "26LS32 quad line receiver (no catalogue file) - Claude, 2026-12-23",
+      "found": {
+        "x": 1829,
+        "y": 617,
+        "width": 57,
+        "height": 112
+      }
     },
     {
       "source": 1,
-      "x": 1834,
-      "y": 1152,
-      "width": 54,
-      "height": 115,
+      "x": 1832,
+      "y": 915,
+      "width": 55,
+      "height": 450,
       "kind": "chip",
-      "code": "2B",
+      "code": "21B",
+      "readBy": "a person, 2026-12-23",
       "score": 0.301,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "26LS32 quad line receiver (no catalogue file) - Claude, 2026-12-23",
+      "found": {
+        "x": 1834,
+        "y": 1152,
+        "width": 54,
+        "height": 115
+      }
     },
     {
       "source": 1,
@@ -1243,7 +1301,8 @@
       "code": "2B",
       "score": 0.301,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "rejected",
+      "comment": "one channel of the 27B receiver column; the whole chip is box 5 - Claude, 2026-12-23"
     },
     {
       "source": 1,
@@ -1255,7 +1314,8 @@
       "code": "7B",
       "score": 0.309,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "rejected",
+      "comment": "one channel of the 22B receiver column; the whole chip is box 7 - Claude, 2026-12-23"
     },
     {
       "source": 1,
@@ -1267,7 +1327,8 @@
       "code": "2B",
       "score": 0.357,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "rejected",
+      "comment": "one channel of the 27B receiver column; the whole chip is box 5 - Claude, 2026-12-23"
     },
     {
       "source": 1,
@@ -1279,7 +1340,8 @@
       "code": "2B",
       "score": 0.339,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "rejected",
+      "comment": "one channel of the 21B receiver column; the whole chip is box 8 - Claude, 2026-12-23"
     },
     {
       "source": 1,
@@ -1292,7 +1354,8 @@
       "code": "8A",
       "score": 0.333,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "rejected",
+      "comment": "not a gate: the 18A 74LS374 chip, added as a chip box - Claude, 2026-12-23"
     },
     {
       "source": 1,
@@ -1303,9 +1366,12 @@
       "kind": "gate",
       "gate": "other",
       "code": "18B",
+      "type": "74LS74",
+      "readBy": "carried from chip box 3 at 18B, settled by a person",
       "score": 0.396,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "rejected",
+      "comment": "not a gate: the second 18B 74LS74 half, chip box 4 - Claude, 2026-12-23"
     },
     {
       "source": 1,
@@ -1317,7 +1383,8 @@
       "gate": "other",
       "score": 0.424,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "rejected",
+      "comment": "covers parts of two gates (19C inverter and a NAND), not one - Claude, 2026-12-23"
     },
     {
       "source": 1,
@@ -1329,7 +1396,8 @@
       "gate": "other",
       "score": 0.332,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "rejected",
+      "comment": "one channel of the 28B/27B 26LS32 receiver column, part of a chip box - Claude, 2026-12-23"
     },
     {
       "source": 1,
@@ -1341,7 +1409,8 @@
       "gate": "buffer",
       "score": 0.368,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "rejected",
+      "comment": "one channel of the 28B 26LS32 receiver column, part of a chip box - Claude, 2026-12-23"
     },
     {
       "source": 1,
@@ -1354,7 +1423,8 @@
       "code": "7B",
       "score": 0.388,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "rejected",
+      "comment": "one channel of the 28B 26LS32 receiver column, part of a chip box - Claude, 2026-12-23"
     },
     {
       "source": 1,
@@ -1367,7 +1437,8 @@
       "code": "7B",
       "score": 0.35,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "rejected",
+      "comment": "one channel of the 27B 26LS32 receiver column, part of a chip box - Claude, 2026-12-23"
     },
     {
       "source": 1,
@@ -1379,7 +1450,8 @@
       "gate": "buffer",
       "score": 0.39,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "rejected",
+      "comment": "one channel of the 25B 26LS32 receiver column, part of a chip box - Claude, 2026-12-23"
     },
     {
       "source": 1,
@@ -1391,7 +1463,8 @@
       "gate": "buffer",
       "score": 0.406,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "rejected",
+      "comment": "one channel of the 25B 26LS32 receiver column, part of a chip box - Claude, 2026-12-23"
     },
     {
       "source": 1,
@@ -1403,7 +1476,8 @@
       "gate": "buffer",
       "score": 0.353,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "rejected",
+      "comment": "one channel of the 26B 26LS32 receiver column, part of a chip box - Claude, 2026-12-23"
     },
     {
       "source": 1,
@@ -1415,7 +1489,8 @@
       "gate": "buffer",
       "score": 0.403,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "rejected",
+      "comment": "one channel of the 25B 26LS32 receiver column, part of a chip box - Claude, 2026-12-23"
     },
     {
       "source": 1,
@@ -1428,7 +1503,8 @@
       "code": "7B",
       "score": 0.344,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "rejected",
+      "comment": "one channel of the 28B 26LS32 receiver column, part of a chip box - Claude, 2026-12-23"
     },
     {
       "source": 1,
@@ -1440,7 +1516,8 @@
       "gate": "buffer",
       "score": 0.317,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "rejected",
+      "comment": "one channel of the 25B 26LS32 receiver column, part of a chip box - Claude, 2026-12-23"
     },
     {
       "source": 1,
@@ -1452,7 +1529,8 @@
       "gate": "buffer",
       "score": 0.317,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "rejected",
+      "comment": "one channel of the 25B 26LS32 receiver column, part of a chip box - Claude, 2026-12-23"
     },
     {
       "source": 1,
@@ -1464,7 +1542,8 @@
       "gate": "buffer",
       "score": 0.342,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "rejected",
+      "comment": "one channel of the 26B 26LS32 receiver column, part of a chip box - Claude, 2026-12-23"
     },
     {
       "source": 1,
@@ -1474,10 +1553,12 @@
       "height": 60,
       "kind": "gate",
       "gate": "and",
-      "code": "2D",
+      "code": "21G",
+      "readBy": "a person, 2026-12-23",
       "score": 0.57,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted",
+      "comment": "label 21 over G inside the gate; type not printed - Claude, 2026-12-23"
     },
     {
       "source": 1,
@@ -1489,7 +1570,8 @@
       "gate": "nand",
       "score": 0.311,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "rejected",
+      "comment": "on the 21C/26C 26LS31 driver column, part of a chip box - Claude, 2026-12-23"
     },
     {
       "source": 1,
@@ -1501,7 +1583,8 @@
       "gate": "buffer",
       "score": 0.304,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "rejected",
+      "comment": "one channel of the 27C 26LS31 driver column, part of a chip box - Claude, 2026-12-23"
     },
     {
       "source": 1,
@@ -1513,7 +1596,8 @@
       "gate": "nand",
       "score": 0.412,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "rejected",
+      "comment": "enable arrow between the 28C and 27C driver columns, no gate - Claude, 2026-12-23"
     },
     {
       "source": 1,
@@ -1526,7 +1610,8 @@
       "code": "7B",
       "score": 0.305,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "rejected",
+      "comment": "one channel of the 27B 26LS32 receiver column, part of a chip box - Claude, 2026-12-23"
     },
     {
       "source": 1,
@@ -1539,7 +1624,8 @@
       "code": "7B",
       "score": 0.321,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "rejected",
+      "comment": "one channel of the 28B 26LS32 receiver column, part of a chip box - Claude, 2026-12-23"
     },
     {
       "source": 1,
@@ -1552,7 +1638,8 @@
       "code": "7B",
       "score": 0.325,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "rejected",
+      "comment": "one channel of the 28B 26LS32 receiver column, part of a chip box - Claude, 2026-12-23"
     },
     {
       "source": 1,
@@ -1564,7 +1651,8 @@
       "gate": "buffer",
       "score": 0.339,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "rejected",
+      "comment": "one channel of the 28B 26LS32 receiver column, part of a chip box - Claude, 2026-12-23"
     },
     {
       "source": 1,
@@ -1574,10 +1662,11 @@
       "height": 56,
       "kind": "gate",
       "gate": "not",
-      "code": "1A",
+      "readBy": "a person, 2026-12-23",
       "score": 0.491,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted",
+      "comment": "inverter; its position label is smudged (looks like E10), code left open for Ronny - Claude, 2026-12-23"
     },
     {
       "source": 1,
@@ -1589,7 +1678,8 @@
       "gate": "buffer",
       "score": 0.303,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "rejected",
+      "comment": "one channel of the 26B 26LS32 receiver column, part of a chip box - Claude, 2026-12-23"
     },
     {
       "source": 1,
@@ -1599,10 +1689,11 @@
       "height": 41,
       "kind": "gate",
       "gate": "or",
-      "code": "6A",
+      "readBy": "a person, 2026-12-23",
       "score": 0.409,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted",
+      "comment": "gate with label 2? over D, the first figure smudged; code left open for Ronny - Claude, 2026-12-23"
     },
     {
       "source": 1,
@@ -1614,7 +1705,8 @@
       "gate": "buffer",
       "score": 0.301,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "rejected",
+      "comment": "one channel of the 28C 26LS31 driver column, part of a chip box - Claude, 2026-12-23"
     },
     {
       "source": 1,
@@ -1627,7 +1719,8 @@
       "code": "2B",
       "score": 0.303,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "rejected",
+      "comment": "one channel of the 21B 26LS32 receiver column, part of a chip box - Claude, 2026-12-23"
     },
     {
       "source": 1,
@@ -1640,7 +1733,7 @@
       "code": "16E",
       "score": 0.455,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted"
     },
     {
       "source": 1,
@@ -1653,7 +1746,7 @@
       "code": "19C",
       "score": 0.638,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted"
     },
     {
       "source": 1,
@@ -1666,7 +1759,7 @@
       "code": "19C",
       "score": 0.535,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted"
     },
     {
       "source": 1,
@@ -1678,7 +1771,8 @@
       "gate": "buffer",
       "score": 0.313,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "rejected",
+      "comment": "one channel of the 28B 26LS32 receiver column, part of a chip box - Claude, 2026-12-23"
     },
     {
       "source": 1,
@@ -1688,10 +1782,11 @@
       "height": 55,
       "kind": "gate",
       "gate": "not",
-      "code": "9C",
+      "code": "19C",
+      "readBy": "a person, 2026-12-23",
       "score": 0.635,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted"
     },
     {
       "source": 1,
@@ -1704,7 +1799,7 @@
       "code": "19C",
       "score": 0.59,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted"
     },
     {
       "source": 1,
@@ -1714,10 +1809,11 @@
       "height": 56,
       "kind": "gate",
       "gate": "nor",
-      "code": "8D",
+      "code": "18D",
+      "readBy": "a person, 2026-12-23",
       "score": 0.644,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted"
     },
     {
       "source": 1,
@@ -1730,7 +1826,7 @@
       "code": "24E",
       "score": 0.529,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted"
     },
     {
       "source": 1,
@@ -1742,7 +1838,8 @@
       "gate": "nand",
       "score": 0.453,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted",
+      "comment": "NAND, pins 4,5 to 6; label 1? over C, 16C or 18C, smudged; one quad with the NANDs in boxes 51, 52 and the one added; code left open for Ronny - Claude, 2026-12-23"
     },
     {
       "source": 1,
@@ -1755,7 +1852,7 @@
       "code": "19C",
       "score": 0.688,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted"
     },
     {
       "source": 1,
@@ -1765,10 +1862,11 @@
       "height": 43,
       "kind": "gate",
       "gate": "nand",
-      "code": "7C",
+      "readBy": "a person, 2026-12-23",
       "score": 0.475,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted",
+      "comment": "NAND, pins 9,10 to 8; label 1? over C, 16C or 18C, smudged; code left open for Ronny - Claude, 2026-12-23"
     },
     {
       "source": 1,
@@ -1780,7 +1878,8 @@
       "gate": "nand",
       "score": 0.659,
       "finder": "det-L3, 2026-12-23",
-      "state": "not-checked"
+      "state": "accepted",
+      "comment": "NAND, pins 1,2 to 3; label 1? over C, 16C or 18C, smudged; code left open for Ronny - Claude, 2026-12-23"
     },
     {
       "source": 2,
@@ -4448,6 +4547,174 @@
       "score": 0,
       "finder": "side by side, 2026-12-23",
       "state": "not-checked"
+    },
+    {
+      "source": 1,
+      "x": 722,
+      "y": 388,
+      "width": 56,
+      "height": 450,
+      "kind": "chip",
+      "code": "19B",
+      "readBy": "a person, 2026-12-23",
+      "score": 0,
+      "state": "added",
+      "comment": "19B 26LS31 quad line driver (no catalogue file) - Claude, 2026-12-23"
+    },
+    {
+      "source": 1,
+      "x": 722,
+      "y": 890,
+      "width": 56,
+      "height": 475,
+      "kind": "chip",
+      "code": "19A",
+      "readBy": "a person, 2026-12-23",
+      "score": 0,
+      "state": "added",
+      "comment": "19A 26LS31 quad line driver (no catalogue file) - Claude, 2026-12-23"
+    },
+    {
+      "source": 1,
+      "x": 530,
+      "y": 1590,
+      "width": 83,
+      "height": 165,
+      "kind": "chip",
+      "code": "18A",
+      "type": "74LS374",
+      "readBy": "a person, 2026-12-23",
+      "score": 0,
+      "state": "added",
+      "comment": "18A 74LS374 (drawn with only part of its pins) - Claude, 2026-12-23"
+    },
+    {
+      "source": 1,
+      "x": 1357,
+      "y": 385,
+      "width": 55,
+      "height": 450,
+      "kind": "chip",
+      "code": "22C",
+      "readBy": "a person, 2026-12-23",
+      "score": 0,
+      "state": "added",
+      "comment": "22C 26LS31 quad line driver (no catalogue file) - Claude, 2026-12-23"
+    },
+    {
+      "source": 1,
+      "x": 1358,
+      "y": 915,
+      "width": 55,
+      "height": 450,
+      "kind": "chip",
+      "code": "21C",
+      "readBy": "a person, 2026-12-23",
+      "score": 0,
+      "state": "added",
+      "comment": "21C 26LS31 quad line driver, two channels drawn dashed (no catalogue file) - Claude, 2026-12-23"
+    },
+    {
+      "source": 1,
+      "x": 1358,
+      "y": 1450,
+      "width": 55,
+      "height": 445,
+      "kind": "chip",
+      "code": "26C",
+      "readBy": "a person, 2026-12-23",
+      "score": 0,
+      "state": "added",
+      "comment": "26C 26LS31 quad line driver (no catalogue file) - Claude, 2026-12-23"
+    },
+    {
+      "source": 1,
+      "x": 1832,
+      "y": 1450,
+      "width": 55,
+      "height": 445,
+      "kind": "chip",
+      "code": "26B",
+      "readBy": "a person, 2026-12-23",
+      "score": 0,
+      "state": "added",
+      "comment": "26B 26LS32 quad line receiver (no catalogue file) - Claude, 2026-12-23"
+    },
+    {
+      "source": 1,
+      "x": 2332,
+      "y": 385,
+      "width": 58,
+      "height": 450,
+      "kind": "chip",
+      "code": "28C",
+      "readBy": "a person, 2026-12-23",
+      "score": 0,
+      "state": "added",
+      "comment": "28C 26LS31 quad line driver (no catalogue file) - Claude, 2026-12-23"
+    },
+    {
+      "source": 1,
+      "x": 2805,
+      "y": 385,
+      "width": 60,
+      "height": 450,
+      "kind": "chip",
+      "code": "28B",
+      "readBy": "a person, 2026-12-23",
+      "score": 0,
+      "state": "added",
+      "comment": "28B 26LS32 quad line receiver (no catalogue file) - Claude, 2026-12-23"
+    },
+    {
+      "source": 1,
+      "x": 2332,
+      "y": 915,
+      "width": 58,
+      "height": 460,
+      "kind": "chip",
+      "code": "27C",
+      "readBy": "a person, 2026-12-23",
+      "score": 0,
+      "state": "added",
+      "comment": "27C 26LS31 quad line driver (no catalogue file) - Claude, 2026-12-23"
+    },
+    {
+      "source": 1,
+      "x": 2332,
+      "y": 1445,
+      "width": 58,
+      "height": 450,
+      "kind": "chip",
+      "code": "25C",
+      "readBy": "a person, 2026-12-23",
+      "score": 0,
+      "state": "added",
+      "comment": "25C 26LS31 quad line driver (no catalogue file) - Claude, 2026-12-23"
+    },
+    {
+      "source": 1,
+      "x": 2805,
+      "y": 1445,
+      "width": 60,
+      "height": 450,
+      "kind": "chip",
+      "code": "25B",
+      "readBy": "a person, 2026-12-23",
+      "score": 0,
+      "state": "added",
+      "comment": "25B 26LS32 quad line receiver (no catalogue file) - Claude, 2026-12-23"
+    },
+    {
+      "source": 1,
+      "x": 860,
+      "y": 1760,
+      "width": 32,
+      "height": 55,
+      "kind": "gate",
+      "score": 0,
+      "state": "added",
+      "comment": "kind: nand; pins 13,12 to 11; label 1? over C, 16C or 18C, smudged - Claude, 2026-12-23"
     }
   ]
 }
