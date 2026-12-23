@@ -1620,3 +1620,6 @@ Searched for the 3033 logic diagrams before importing the card:
 Effect: step 1 of the import (drawing pages, then review boxes) cannot start for 3033. The card
 keeps its board facts, parts and I/O description and stays without pages until a scan of the
 3033 diagrams is found.
+
+B45, second case (2026-12-23): card 3041 (board 322671) is refused the same way - the catalogue
+names `322671-Component Side - PCB Version J.jpg`, which is not in `D:\ND\PCB\322671`.
