@@ -1066,13 +1066,15 @@ namespace RetroSchematic.Render
         public static string TagsLine(Net net) => net.Function == null ? "" : string.Join(", ", net.Function);
 
         /// <summary>
-        /// The members of a bus, as their keys (BD15_0), for the "Bus members" panel.
+        /// The members of a bus, each as its name in the chosen style (/BD15 or BD15_0), for the
+        /// "Bus members" panel. A name is for reading; to change a member use its key from
+        /// <see cref="BusMemberKeys"/>, which lists the same members in the same order.
         /// </summary>
         /// <param name="name">
         /// The bus.
         /// </param>
         /// <returns>
-        /// The member keys, or an empty list for no such bus.
+        /// The member names, or an empty list for no such bus.
         /// </returns>
         public List<string> BusMembers(string name)
         {
@@ -1083,6 +1085,30 @@ namespace RetroSchematic.Render
             {
                 Net? n = SheetLayout.FindMember(ed.Netlist, bus.Members[i]);
                 list.Add(n == null ? bus.Members[i].Net + " (not on the sheet)" : NameOf(n));
+            }
+            return list;
+        }
+
+        /// <summary>
+        /// The members of a bus as their keys (BD15_0), in the order of <see cref="BusMembers"/>:
+        /// what <see cref="SheetEditor.RemoveBusMember"/> takes. A member whose signal is not on
+        /// the sheet is given by the name the bus holds for it.
+        /// </summary>
+        /// <param name="name">
+        /// The bus.
+        /// </param>
+        /// <returns>
+        /// The member keys, or an empty list for no such bus.
+        /// </returns>
+        public List<string> BusMemberKeys(string name)
+        {
+            List<string> list = new();
+            SheetEditor ed = LevelOfName(name, out string local, out _);
+            BusLine? bus = ed.FindBus(local);
+            for (int i = 0; bus != null && i < bus.Members.Count; i++)
+            {
+                Net? n = SheetLayout.FindMember(ed.Netlist, bus.Members[i]);
+                list.Add(n == null ? bus.Members[i].Net : SheetLayout.NetKey(n));
             }
             return list;
         }

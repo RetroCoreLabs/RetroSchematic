@@ -63,6 +63,32 @@ namespace RetroSchematic.Desktop.Tests
         }
 
         /// <summary>
+        /// The bus panel's Remove picked takes the signal picked in the list off the bus. The list
+        /// shows each signal as the drawing writes it (an active-low one as /NAME), which is not
+        /// the signal's key: until 2026-12-24 the button handed that text on as the key and the
+        /// card answered "There is no signal /SMN3".
+        /// </summary>
+        [AvaloniaTest]
+        public void RemovePicked_TakesAnActiveLowSignalOffTheBus()
+        {
+            MainWindow w = new();
+            w.Show();
+            w.OpenSheet(Path.Combine(TestContext.CurrentContext.TestDirectory, "sheets", "nord-10", "1050-sync-modem-buffer.rsc"));
+            w.SetEditMode(true);
+            w.Session!.Editor.CreateBus("B", new List<string> { "SMN3_0", "SMN2_0", "SMN1_0" }, null);
+            w.Session.Select("bus:B");
+            ListBox list = w.FindControl<ListBox>("BusMemberList")!;
+            List<string> shown = (List<string>)list.ItemsSource!;
+            Assert.That(shown.Count, Is.EqualTo(3));
+            list.SelectedIndex = 0;
+            Assert.That(w.RunCommand("ui.details.remove-picked"), Is.Null);
+            Assert.That(w.Session.Editor.FindBus("B")!.Members.Count, Is.EqualTo(2), w.FindControl<TextBlock>("StatusText")!.Text);
+            Assert.That(w.Session.Editor.FindBus("B")!.Members[0].Net, Is.EqualTo("SMN2"), "the first one went");
+            Assert.That(((List<string>)list.ItemsSource!).Count, Is.EqualTo(2), "the list follows");
+            w.Close();
+        }
+
+        /// <summary>
         /// Edit, Add passive part: the menu entry is on only in edit mode, the dialog refuses an
         /// unnamed part with nothing to serve, and adds a named one to the sheet.
         /// </summary>

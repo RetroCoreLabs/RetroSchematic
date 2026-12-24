@@ -154,6 +154,12 @@ namespace RetroSchematic.Browser
         private readonly StackPanel _partFactsPanel = new() { IsVisible = false, Margin = new Thickness(0, 8, 0, 0), Spacing = 4 };
         private readonly FactsEditor _facts;
 
+        // and under those: the picked signal's description, where it is read, tags and notes
+        private readonly SignalTextEditor _signalText = new(new SignalTextFields());
+
+        // with a bus picked: its signals, with Add, Remove picked, Redraw path and Delete bus
+        private readonly BusMembersEditor _busMembers = new(new BusMembersFields());
+
         // the panel under the drawing that asks for something now (null when none does), and which
         // of the three it is
         private Control? _asking;
@@ -275,6 +281,16 @@ namespace RetroSchematic.Browser
         /// </summary>
         internal StackPanel PartFactsPanel => _partFactsPanel;
 
+        /// <summary>
+        /// The fields of the picked signal's description, source, tags and notes (edit mode).
+        /// </summary>
+        internal SignalTextFields SignalText => _signalText.Fields;
+
+        /// <summary>
+        /// The controls of the bus panel (a bus picked): its signals and the four buttons.
+        /// </summary>
+        internal BusMembersFields BusMembers => _busMembers.Fields;
+
         internal MainView(IPageData data)
         {
             _data = data;
@@ -303,6 +319,15 @@ namespace RetroSchematic.Browser
             // scrolling area, so the fields are reached by scrolling down past the rows
             RightStack.Children.Add(_signalFactsPanel);
             RightStack.Children.Add(_partFactsPanel);
+            _signalText.Said += OnFactsSaid;
+            _signalText.Fields.Save.Click += OnSaveSignalText;
+            RightStack.Children.Add(_signalText.Fields.Panel);
+            _busMembers.Said += OnFactsSaid;
+            _busMembers.Fields.Add.Click += OnBusAdd;
+            _busMembers.Fields.RemovePicked.Click += OnBusRemove;
+            _busMembers.Fields.RedrawPath.Click += OnBusRedraw;
+            _busMembers.Fields.DeleteBus.Click += OnBusDelete;
+            RightStack.Children.Add(_busMembers.Fields.Panel);
             RightStack.Children.Add(BuildBlockCard());
             RightStack.Children.Add(_boardInfo);
             Tools.AddGroup("Edit", false, _edit, _undo, _redo, _delete, _download);
@@ -939,6 +964,9 @@ namespace RetroSchematic.Browser
             // a panel that asks for a change goes when changes are not taken any more
             if (!editing)
                 EndAsking();
+            // the bus panel follows what is picked and the bus's signals as they are now (the
+            // desktop window brings it up to date at the same moments)
+            _busMembers.Show(_session);
             // the simulation buttons follow the same things: a card, and the drawing in view
             ShowSimButtons();
             _placeType.IsEnabled = drawing && on && _session!.Editor.Catalog != null;
@@ -1002,7 +1030,34 @@ namespace RetroSchematic.Browser
             Net? n = key.Length == 0 ? null : session.Editor.FindNetByKey(key);
             _facts.ShowSignal(session, n, key);
             _facts.ShowPart(session, owner);
+            _signalText.Show(session, n, key);
         }
+
+        /// <summary>
+        /// Saves the signal text fields into the picked signal (the Save signal text button).
+        /// </summary>
+        internal void SaveSignalText()
+        {
+            _signalText.Save(_session);
+            ShowEditButtons();
+        }
+
+        private void OnSaveSignalText(object? sender, RoutedEventArgs e) => SaveSignalText();
+
+        // a change tried on a picked bus (taken or refused) brings the buttons and the list up to date
+        private void AfterBus(bool busPicked)
+        {
+            if (busPicked)
+                ShowEditButtons();
+        }
+
+        private void OnBusAdd(object? sender, RoutedEventArgs e) => AfterBus(_busMembers.AddTyped(_session));
+
+        private void OnBusRemove(object? sender, RoutedEventArgs e) => AfterBus(_busMembers.RemovePicked(_session));
+
+        private void OnBusDelete(object? sender, RoutedEventArgs e) => AfterBus(_busMembers.DeleteBus(_session));
+
+        private void OnBusRedraw(object? sender, RoutedEventArgs e) => AfterBus(_busMembers.RedrawPath(_session, _canvas.Tool));
 
         /// <summary>
         /// Saves the signal fields into the picked signal (the Save signal button).

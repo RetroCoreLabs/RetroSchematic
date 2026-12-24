@@ -414,6 +414,61 @@ namespace RetroSchematic.Desktop.Tests
         }
 
         [AvaloniaTest]
+        public async Task ABusPicked_ShowsItsSignals_AndTheyAreAddedAndRemoved()
+        {
+            FolderPageData data = new("?card=" + Card1050);
+            try
+            {
+                Window w = await ShowAsync(data);
+                MainView view = (MainView)w.Content!;
+                Assert.That(view.BusMembers.Panel.IsVisible, Is.False, "no bus picked");
+                ((ToggleButton)ButtonCalled(view, "Edit")).IsChecked = true;
+                List<string> keys = view.Session!.SignalKeys("");
+                view.Session.Editor.CreateBus("B", new List<string> { keys[0], keys[1] }, null);
+                view.Session.Select("bus:B");
+                Assert.That(view.BusMembers.Panel.IsVisible, Is.True);
+                Assert.That(view.BusMembers.Title.Text, Is.EqualTo("Bus B members"));
+                Assert.That(((List<string>)view.BusMembers.MemberList.ItemsSource!).Count, Is.EqualTo(2));
+                w.UpdateLayout();
+
+                // a signal that is not on the card: refused, said on the status line
+                view.BusMembers.AddBox.Text = "NO_SUCH_SIGNAL_9";
+                Click(view.BusMembers.Add);
+                Assert.That(view.Status, Does.Contain("NO_SUCH_SIGNAL_9"), view.Status);
+                Assert.That(((List<string>)view.BusMembers.MemberList.ItemsSource!).Count, Is.EqualTo(2));
+
+                view.BusMembers.AddBox.Text = keys[2];
+                Click(view.BusMembers.Add);
+                List<string> shown = (List<string>)view.BusMembers.MemberList.ItemsSource!;
+                Assert.That(shown.Count, Is.EqualTo(3), "the list follows the card");
+                Assert.That(view.Session.Editor.FindBus("B")!.Members.Count, Is.EqualTo(3));
+
+                // the list shows each signal as the drawing writes it; the first one is removed
+                string first = shown[0];
+                view.BusMembers.MemberList.SelectedItem = first;
+                Click(view.BusMembers.RemovePicked);
+                shown = (List<string>)view.BusMembers.MemberList.ItemsSource!;
+                Assert.That(shown.Count, Is.EqualTo(2));
+                Assert.That(shown, Does.Not.Contain(first));
+                Assert.That(view.Session.Editor.FindBus("B")!.Members.Count, Is.EqualTo(2));
+
+                Click(view.BusMembers.RedrawPath);
+                Assert.That(view.Tool!.BusPathFor, Is.EqualTo("B"), "the drawing takes the clicks of the path");
+                Assert.That(view.Status, Is.EqualTo(view.Tool.Message));
+                view.Tool.Cancel();
+
+                Click(view.BusMembers.DeleteBus);
+                Assert.That(view.Session.Editor.FindBus("B"), Is.Null);
+                Assert.That(view.BusMembers.Panel.IsVisible, Is.False, "the bus is gone, and its panel");
+                w.Close();
+            }
+            finally
+            {
+                data.Remove();
+            }
+        }
+
+        [AvaloniaTest]
         public async Task EditMode_MakeBlock_FromThePickedParts()
         {
             FolderPageData data = new("?card=" + Card1050);
@@ -489,6 +544,44 @@ namespace RetroSchematic.Desktop.Tests
 
                 ((ToggleButton)ButtonCalled(view, "Edit")).IsChecked = false;
                 Assert.That(view.SignalFactsPanel.IsVisible, Is.False, "read-only again: the editor is gone");
+                w.Close();
+            }
+            finally
+            {
+                data.Remove();
+            }
+        }
+
+        [AvaloniaTest]
+        public async Task EditMode_ASignalsDescriptionSourceAndTagsAreSaved()
+        {
+            FolderPageData data = new("?card=" + Card1050);
+            try
+            {
+                Window w = await ShowAsync(data);
+                MainView view = (MainView)w.Content!;
+                view.Session!.Select("net:IOXE_0");
+                Assert.That(view.SignalText.Panel.IsVisible, Is.False, "read-only: nothing to edit");
+                ((ToggleButton)ButtonCalled(view, "Edit")).IsChecked = true;
+                Assert.That(view.SignalText.Panel.IsVisible, Is.True);
+                Assert.That(view.SignalText.Title.Text, Does.StartWith("Describe "));
+                view.SignalText.Description.Text = "Starts an IOX transfer.";
+                view.SignalText.SourceDocument.Text = "manual X";
+                view.SignalText.FunctionTags.Text = " interrupt,status , ,interrupt";
+                w.UpdateLayout();
+                Click(ButtonCalled(view, "Save signal text"));
+                Assert.That(view.Status, Is.EqualTo("Saved the text of the signal."));
+                Net n = view.Session.Editor.FindNetByKey("IOXE_0")!;
+                Assert.That(n.Description, Is.EqualTo("Starts an IOX transfer."));
+                Assert.That(n.DescriptionSource!.Document, Is.EqualTo("manual X"));
+                Assert.That(n.Function, Is.EqualTo(new List<string> { "interrupt", "status" }));
+                Assert.That(ButtonCalled(view, "Download card").IsEnabled, Is.True, "the card has a change to download");
+
+                // picking another signal and back fills the fields from the card
+                view.Session.Select("net:LEV12_0");
+                view.Session.Select("net:IOXE_0");
+                Assert.That(view.SignalText.FunctionTags.Text, Is.EqualTo("interrupt, status"));
+                Assert.That(view.SignalText.Description.Text, Is.EqualTo("Starts an IOX transfer."));
                 w.Close();
             }
             finally

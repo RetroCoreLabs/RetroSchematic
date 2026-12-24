@@ -563,11 +563,11 @@ namespace RetroSchematic.Desktop
         private void OnAbout(object? sender, RoutedEventArgs e) => ShowAbout();
 
         /// <summary>
-        /// The key of the signal the editing fields are for, or empty.
+        /// The editor of a signal's description, source, tags and notes over the window's own
+        /// fields (it keeps which signal they are for); made at first use.
         /// </summary>
-        private string _editedSignal = "";
+        private SignalTextEditor? _signalText;
 
-        private static readonly string[] s_sourceKinds = { "the drawing", "a manual", "a reading document", "inferred" };
         // the one copy is the facts editor's, which the web page has too
         private static readonly string[] s_confidences = FactsEditor.Confidences;
 
@@ -580,50 +580,25 @@ namespace RetroSchematic.Desktop
             string key = _session == null || _session.Editor.ReadOnly || _session.Selected.Length == 0 ? "" : _session.SignalAt(_session.Selected);
             Net? n = key.Length == 0 ? null : _session!.Editor.FindNetByKey(key);
             ShowSignalFacts(n, key);
-            SignalEditPanel.IsVisible = n != null;
-            _editedSignal = n == null ? "" : key;
-            if (n == null)
-                return;
-            if (SourceKindBox.ItemsSource == null)
-            {
-                SourceKindBox.ItemsSource = s_sourceKinds;
-                SourceConfidenceBox.ItemsSource = s_confidences;
-            }
-            SignalEditTitle.Text = "Describe " + _session!.NameOf(n);
-            DescriptionBox.Text = n.Description ?? "";
-            DescriptionSource? s = n.DescriptionSource;
-            SourceKindBox.SelectedIndex = s == null ? 2 : (int)s.Kind;
-            SourceDocumentBox.Text = s?.Document ?? "";
-            SourcePlaceBox.Text = s?.Place ?? "";
-            SourceConfidenceBox.SelectedIndex = s == null ? 0 : (int)s.Confidence;
-            NotesBox.Text = n.Note ?? "";
-            FunctionTagsBox.Text = SheetSession.TagsLine(n);
+            // the fields are filled by SignalTextEditor, the one copy the web page uses too
+            SignalText.Show(_session, n, key);
         }
 
         /// <summary>
         /// Saves the editing fields into the signal (undoable; marks the sheet changed). Public so
         /// the window tests can use it.
         /// </summary>
-        public void SaveSignalText()
+        public void SaveSignalText() => SignalText.Save(_session);
+
+        // the signal text editor over the window's own fields; made at first use, when the XAML is loaded
+        private SignalTextEditor SignalText => _signalText ??= MakeSignalText();
+
+        private SignalTextEditor MakeSignalText()
         {
-            if (_session == null || _editedSignal.Length == 0)
-                return;
-            DescriptionSource source = new()
-            {
-                Kind = (SourceKind)Math.Max(0, SourceKindBox.SelectedIndex),
-                Document = string.IsNullOrWhiteSpace(SourceDocumentBox.Text) ? null : SourceDocumentBox.Text.Trim(),
-                Place = string.IsNullOrWhiteSpace(SourcePlaceBox.Text) ? null : SourcePlaceBox.Text.Trim(),
-                Confidence = (Confidence)Math.Max(0, SourceConfidenceBox.SelectedIndex),
-            };
-            try
-            {
-                _session.SetSignalInfo(_editedSignal, DescriptionBox.Text, source, NotesBox.Text, FunctionTagsBox.Text ?? "");
-                StatusText.Text = "Saved the text of the signal.";
-            }
-            catch (SheetEditException ex)
-            {
-                StatusText.Text = ex.Message;
-            }
+            SignalTextEditor editor = new(new SignalTextFields(SignalEditPanel, SignalEditTitle, DescriptionBox, SourceKindBox,
+                SourceDocumentBox, SourcePlaceBox, SourceConfidenceBox, FunctionTagsBox, NotesBox, UiDetailsSaveSignalText));
+            editor.Said += OnFactsSaid;
+            return editor;
         }
 
         private void OnSignalTextSave(object? sender, RoutedEventArgs e) => SaveSignalText();
@@ -1326,48 +1301,36 @@ namespace RetroSchematic.Desktop
 
         private void OnAddPassive(object? sender, RoutedEventArgs e) => OpenAddPassiveDialog();
 
-        private void ShowBusPanel()
+        // the bus panel's work is BusMembersEditor's, the one copy the web page uses too, over the
+        // window's own controls; made at first use, when the XAML is loaded
+        private BusMembersEditor? _busMembers;
+
+        private BusMembersEditor BusMembers => _busMembers ??= MakeBusMembers();
+
+        private BusMembersEditor MakeBusMembers()
         {
-            string bus = _session != null && _session.Selected.StartsWith("bus:", StringComparison.Ordinal) ? _session.Selected.Substring(4) : "";
-            BusPanel.IsVisible = bus.Length > 0 && _session!.Editor.FindBus(bus) != null;
-            if (!BusPanel.IsVisible)
-                return;
-            BusTitle.Text = "Bus " + bus + " members";
-            BusMemberList.ItemsSource = _session!.BusMembers(bus);
+            BusMembersEditor editor = new(new BusMembersFields(BusPanel, BusTitle, BusMemberList, BusAddBox, UiDetailsAdd,
+                UiDetailsRemovePicked, UiDetailsRedrawPath, UiDetailsDeleteBus));
+            editor.Said += OnFactsSaid;
+            return editor;
         }
 
-        private void BusCommand(Action<SheetEditor, string> change)
+        private void ShowBusPanel() => BusMembers.Show(_session);
+
+        // a change tried on a picked bus (taken or refused) brings the window's buttons up to date
+        private void AfterBus(bool busPicked)
         {
-            if (_session == null || !_session.Selected.StartsWith("bus:", StringComparison.Ordinal))
-                return;
-            try
-            {
-                change(_session.Editor, _session.Selected.Substring(4));
-            }
-            catch (SheetEditException ex)
-            {
-                StatusText.Text = ex.Message;
-            }
-            ShowEditState();
+            if (busPicked)
+                ShowEditState();
         }
 
-        private void OnBusAdd(object? sender, RoutedEventArgs e) => BusCommand((ed, bus) => ed.AddBusMember(bus, (BusAddBox.Text ?? "").Trim()));
+        private void OnBusAdd(object? sender, RoutedEventArgs e) => AfterBus(BusMembers.AddTyped(_session));
 
-        private void OnBusRemove(object? sender, RoutedEventArgs e)
-            => BusCommand((ed, bus) =>
-            {
-                if (BusMemberList.SelectedItem is string key)
-                    ed.RemoveBusMember(bus, key);
-            });
+        private void OnBusRemove(object? sender, RoutedEventArgs e) => AfterBus(BusMembers.RemovePicked(_session));
 
-        private void OnBusDelete(object? sender, RoutedEventArgs e) => BusCommand((ed, bus) => ed.DeleteBus(bus));
+        private void OnBusDelete(object? sender, RoutedEventArgs e) => AfterBus(BusMembers.DeleteBus(_session));
 
-        private void OnBusRedraw(object? sender, RoutedEventArgs e)
-            => BusCommand((ed, bus) =>
-            {
-                Canvas.Tool?.StartBusPath(bus);
-                StatusText.Text = Canvas.Tool?.Message ?? "";
-            });
+        private void OnBusRedraw(object? sender, RoutedEventArgs e) => AfterBus(BusMembers.RedrawPath(_session, Canvas.Tool));
 
         private void OnExit(object? sender, RoutedEventArgs e) => Close();
 
