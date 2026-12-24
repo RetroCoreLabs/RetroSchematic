@@ -220,7 +220,11 @@ namespace RetroSchematic.Desktop
                 return;
             }
             StatusText.Text = said;
-            _session.Select(SheetSession.WholeOf(owner));
+            // the signal that was set is picked ("net:KEY", as a click on its wire picks it), so
+            // Details shows the value. A pin is no chip and no block: asking for "the whole thing
+            // it is part of" gave nothing and cleared what was picked (found 2026-12-24)
+            string key = _session.SignalAt(owner);
+            _session.Select(key.Length == 0 ? "" : "net:" + key);
             AfterSimChange();
         }
 

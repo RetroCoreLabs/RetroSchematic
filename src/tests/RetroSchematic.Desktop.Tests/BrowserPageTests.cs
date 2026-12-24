@@ -1,0 +1,372 @@
+//
+// SPDX-License-Identifier: MIT
+// Copyright (c) 1985-2026 Ronny Hansen
+// RetroCore Labs — https://github.com/RetroCoreLabs
+//
+
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.IO.Compression;
+using System.Text;
+using System.Threading.Tasks;
+using Avalonia;
+using Avalonia.Controls;
+using Avalonia.Controls.Primitives;
+using Avalonia.Headless.NUnit;
+using Avalonia.Interactivity;
+using Avalonia.Threading;
+using Avalonia.VisualTree;
+using NUnit.Framework;
+using RetroSchematic.Browser;
+using RetroSchematic.Model;
+using RetroSchematic.Render;
+
+namespace RetroSchematic.Desktop.Tests
+{
+    /// <summary>
+    /// The web page's view (RetroSchematic.Browser, MainView) in a headless window. It is the
+    /// page's own source, built here for the desktop; its data comes from the cards and the
+    /// catalogue beside the tests through <see cref="FolderPageData"/>, where a browser fetches
+    /// them from the web server. What only a browser has (the fetch over the network, the
+    /// download dialog, the in-memory files) is not run here.
+    /// </summary>
+    [TestFixture]
+    public class BrowserPageTests
+    {
+        private const string DemoCard = "demo/demo-gates.rsc";
+        private const string Card1050 = "nord-10/1050-sync-modem-buffer.rsc";
+        private const string Card3207 = "nd-100/3207-scsi-floppy.rsc";
+
+        [AvaloniaTest]
+        public async Task TheStart_ListsTheCards_AndOpensTheCardNamedInTheAddress()
+        {
+            FolderPageData data = new("?card=" + DemoCard);
+            try
+            {
+                Window w = await ShowAsync(data);
+                MainView view = (MainView)w.Content!;
+                Assert.That(view.Cards.ItemCount, Is.GreaterThan(10), "one row per card and per machine heading");
+                Assert.That(view.Session, Is.Not.Null, view.Status);
+                Assert.That(view.Status, Does.StartWith(DemoCard + ":"), view.Status);
+                Assert.That(File.Exists(data.Root + "/sheets/" + DemoCard), Is.True, "the card's file was fetched into the page's folder");
+                Assert.That(ButtonCalled(view, "Step").IsEnabled, Is.True);
+                Assert.That(ButtonCalled(view, "Delete").IsEnabled, Is.False, "greyed outside edit mode");
+                w.Close();
+            }
+            finally
+            {
+                data.Remove();
+            }
+        }
+
+        [AvaloniaTest]
+        public async Task ACardThatIsNotInTheList_IsSaidOnTheStatusLine()
+        {
+            FolderPageData data = new("?card=demo/no-such-card.rsc");
+            try
+            {
+                Window w = await ShowAsync(data);
+                MainView view = (MainView)w.Content!;
+                Assert.That(view.Session, Is.Null);
+                Assert.That(view.Status, Is.EqualTo("The address names the card demo/no-such-card.rsc, which is not in the card list."));
+                w.Close();
+            }
+            finally
+            {
+                data.Remove();
+            }
+        }
+
+        [AvaloniaTest]
+        public async Task APick_ShowsThePartInDetails()
+        {
+            FolderPageData data = new("?card=" + DemoCard);
+            try
+            {
+                Window w = await ShowAsync(data);
+                MainView view = (MainView)w.Content!;
+                view.Session!.Select("part:1A");
+                // 1A is a 7400: the part card's pin table has its 14 pins
+                Assert.That(view.Details.PinRows.Count, Is.EqualTo(14));
+                view.Session!.Select("net:NAB_0");
+                Assert.That(view.Details.SignalKey, Is.EqualTo("NAB_0"));
+                w.Close();
+            }
+            finally
+            {
+                data.Remove();
+            }
+        }
+
+        [AvaloniaTest]
+        public async Task Simulation_StepSetAPinAndReset()
+        {
+            FolderPageData data = new("?card=" + DemoCard);
+            try
+            {
+                Window w = await ShowAsync(data);
+                MainView view = (MainView)w.Content!;
+                Assert.That(ButtonCalled(view, "Reset").IsEnabled, Is.False);
+
+                Click(ButtonCalled(view, "Step"));
+                Assert.That(view.Status, Does.StartWith("Simulating: 10 ns"), view.Status);
+                Assert.That(ButtonCalled(view, "Reset").IsEnabled, Is.True);
+                Assert.That(view.Session!.ValueOf("NAB_0"), Is.Not.EqualTo(SignalValue.NotSimulated));
+
+                // a click on a connector pin sets it and picks its signal: Details shows the value
+                view.SimClick("pin:P.10");
+                string key = view.Session!.SignalAt("pin:P.10");
+                Assert.That(view.Session!.Selected, Is.EqualTo("net:" + key));
+                Assert.That(view.Details.PlainText, Does.Contain("Value: 1"), view.Details.PlainText);
+
+                // the card stays read-only while it is simulated
+                ToggleButton edit = (ToggleButton)ButtonCalled(view, "Edit");
+                edit.IsChecked = true;
+                Assert.That(edit.IsChecked, Is.False);
+                Assert.That(view.Session!.EditMode, Is.False);
+                Assert.That(view.Status, Does.StartWith("The sheet is read-only while it is simulated"), view.Status);
+
+                Click(ButtonCalled(view, "Run"));
+                Assert.That(ButtonCalled(view, "Pause").IsEnabled, Is.True);
+                Assert.That(ButtonCalled(view, "Run").IsEnabled, Is.False);
+                Click(ButtonCalled(view, "Pause"));
+                Assert.That(ButtonCalled(view, "Run").IsEnabled, Is.True);
+
+                Click(ButtonCalled(view, "Reset"));
+                Assert.That(view.Status, Is.EqualTo("Simulation ended."));
+                Assert.That(view.Session!.ValueOf("NAB_0"), Is.EqualTo(SignalValue.NotSimulated));
+                Assert.That(ButtonCalled(view, "Reset").IsEnabled, Is.False);
+                w.Close();
+            }
+            finally
+            {
+                data.Remove();
+            }
+        }
+
+        [AvaloniaTest]
+        public async Task EditMode_DeleteUndo_AndTheDownloadIsTheChangedCard()
+        {
+            FolderPageData data = new("?card=" + DemoCard);
+            try
+            {
+                Window w = await ShowAsync(data);
+                MainView view = (MainView)w.Content!;
+                ((ToggleButton)ButtonCalled(view, "Edit")).IsChecked = true;
+                Assert.That(view.Session!.EditMode, Is.True);
+                Assert.That(ButtonCalled(view, "Delete").IsEnabled, Is.True);
+
+                view.Session!.Select("part:3A");
+                Click(ButtonCalled(view, "Delete"));
+                Assert.That(view.Status, Is.EqualTo("Deleted 3A."));
+                Assert.That(view.Session!.Editor.FindPart("3A"), Is.Null);
+                Click(ButtonCalled(view, "Undo"));
+                Assert.That(view.Session!.Editor.FindPart("3A"), Is.Not.Null);
+
+                view.Session!.Select("part:5A");
+                Click(ButtonCalled(view, "Delete"));
+                Click(ButtonCalled(view, "Download card"));
+                await SettleAsync(view);
+                Assert.That(view.Status, Does.StartWith("demo-gates.rsc handed to the browser as a download"), view.Status);
+                Assert.That(data.DownloadName, Is.EqualTo("demo-gates.rsc"));
+                Netlist saved = NetlistReader.Parse(data.DownloadText);
+                Assert.That(Has(saved, "5A"), Is.False, "the deleted chip is not in the downloaded card");
+                Assert.That(Has(saved, "3A"), Is.True);
+                w.Close();
+            }
+            finally
+            {
+                data.Remove();
+            }
+        }
+
+        [AvaloniaTest]
+        public async Task APhotoNamedInTheAddress_IsFetchedAndShown()
+        {
+            // entry 1 of the "show" picker is the drawing, 2 the card's one original page, 3 its first photo
+            FolderPageData data = new("?card=" + Card1050 + "&show=3");
+            try
+            {
+                Window w = await ShowAsync(data);
+                MainView view = (MainView)w.Content!;
+                Assert.That(view.Session, Is.Not.Null, view.Status);
+                Assert.That(File.Exists(data.Root + "/sheets/nord-10/1050-sync-modem-buffer-files/photos/322049-component-side-I-old.jpg"), Is.True, view.Status);
+                Assert.That(ButtonCalled(view, "Chips").IsEnabled, Is.True, view.Status);
+                Assert.That(ButtonCalled(view, "Edit").IsEnabled, Is.False, "the drawing is not in view");
+                Assert.That(ButtonCalled(view, "Step").IsEnabled, Is.False, "the drawing is not in view");
+                w.Close();
+            }
+            finally
+            {
+                data.Remove();
+            }
+        }
+
+        [AvaloniaTest]
+        public async Task TheWholeCardView_ListsTheBlocks_AndATickFoldsOne()
+        {
+            FolderPageData data = new("?card=" + Card3207);
+            try
+            {
+                Window w = await ShowAsync(data);
+                MainView view = (MainView)w.Content!;
+                Assert.That(view.Session, Is.Not.Null, view.Status);
+                ((ToggleButton)ButtonCalled(view, "Whole card")).IsChecked = true;
+                w.UpdateLayout();
+                CheckBox tick = TickCalled(view, "DIFF_SCSI");
+                Assert.That(tick.IsChecked, Is.True);
+                tick.IsChecked = false;
+                Assert.That(view.Status, Is.EqualTo("Block DIFF_SCSI is folded into a small box."));
+                // the page folds the block after the tick's own handler has returned (a posted job)
+                Dispatcher.UIThread.RunJobs();
+                Assert.That(view.Session!.HiddenBlocks.Contains("DIFF_SCSI"), Is.True);
+                w.Close();
+            }
+            finally
+            {
+                data.Remove();
+            }
+        }
+
+        // The page in a window, with its start (card list, catalogue, the card named in the address) finished.
+        private static async Task<Window> ShowAsync(FolderPageData data)
+        {
+            Window w = new() { Width = 1600, Height = 900, Content = new MainView(data) };
+            w.Show();
+            await SettleAsync((MainView)w.Content!);
+            w.UpdateLayout();
+            return w;
+        }
+
+        // Waits for the work the page started, and for the work that work started (the start opens
+        // the card named in the address, the card picks its entry in the "show" picker).
+        private static async Task SettleAsync(MainView view)
+        {
+            Task work;
+            do
+            {
+                work = view.Work;
+                await work;
+            }
+            while (!ReferenceEquals(work, view.Work));
+        }
+
+        private static void Click(Button button) => button.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+
+        // The button with this text, wherever the frame put it (the tool row is built by RetroFrame).
+        private static Button ButtonCalled(MainView view, string text)
+        {
+            using IEnumerator<Visual> all = view.GetVisualDescendants().GetEnumerator();
+            while (all.MoveNext())
+            {
+                if (all.Current is Button b && b.Content is string s && s == text)
+                    return b;
+            }
+            throw new AssertionException("The page has no button called " + text + ".");
+        }
+
+        // The tick box of a block in the "Blocks on the plane" list.
+        private static CheckBox TickCalled(MainView view, string block)
+        {
+            using IEnumerator<Visual> all = view.GetVisualDescendants().GetEnumerator();
+            while (all.MoveNext())
+            {
+                if (all.Current is CheckBox c && c.Content is TextBlock t && t.Text == block)
+                    return c;
+            }
+            throw new AssertionException("The page has no tick box for the block " + block + ".");
+        }
+
+        private static bool Has(Netlist n, string reference)
+        {
+            for (int i = 0; i < n.Parts.Count; i++)
+            {
+                if (n.Parts[i].Ref == reference)
+                    return true;
+            }
+            return false;
+        }
+
+        /// <summary>
+        /// The page's data taken from the cards and the catalogue beside the tests: the card list
+        /// and the catalogue zip are made as the publish step makes them, a card or picture is
+        /// read from the sheets folder. The page keeps what it fetched in a folder of its own
+        /// under the test work folder, removed by <see cref="Remove"/>.
+        /// </summary>
+        private sealed class FolderPageData : IPageData
+        {
+            private static readonly string Source = TestContext.CurrentContext.TestDirectory;
+
+            // made once: reading every card of the library takes a while
+            private static byte[]? _cards;
+            private static byte[]? _catalog;
+
+            public FolderPageData(string query)
+            {
+                Query = query;
+                Root = Path.Combine(TestContext.CurrentContext.WorkDirectory, "pagedata", Guid.NewGuid().ToString("N")).Replace('\\', '/');
+            }
+
+            public string Root { get; }
+
+            public string Query { get; }
+
+            public string DownloadName { get; private set; } = "";
+
+            public string DownloadText { get; private set; } = "";
+
+            public Task<byte[]> FetchAsync(string relative)
+            {
+                if (relative == "cards.txt")
+                    return Task.FromResult(_cards ??= Cards());
+                if (relative == "catalog.zip")
+                    return Task.FromResult(_catalog ??= Catalog());
+                // a file that is not there fails as a fetch of a missing file does: the page reports it
+                return Task.FromResult(File.ReadAllBytes(Path.Combine(Source, relative)));
+            }
+
+            public void Download(string name, string text)
+            {
+                DownloadName = name;
+                DownloadText = text;
+            }
+
+            public void Remove()
+            {
+                if (Directory.Exists(Root))
+                    Directory.Delete(Root, true);
+            }
+
+            private static byte[] Cards()
+            {
+                string sheets = Path.Combine(Source, "sheets");
+                List<string> problems = new();
+                List<CardEntry> cards = CardLibrary.Scan(sheets, problems);
+                return Encoding.UTF8.GetBytes(CardIndex.Write(cards, sheets));
+            }
+
+            // every catalogue JSON file under its path in catalog/, as the publish step zips them
+            private static byte[] Catalog()
+            {
+                string folder = Path.Combine(Source, "catalog");
+                string[] files = Directory.GetFiles(folder, "*.json", SearchOption.AllDirectories);
+                using MemoryStream ms = new();
+                using (ZipArchive zip = new(ms, ZipArchiveMode.Create, leaveOpen: true))
+                {
+                    for (int i = 0; i < files.Length; i++)
+                    {
+                        string name = Path.GetRelativePath(folder, files[i]).Replace('\\', '/');
+                        if (name.StartsWith("symbols/", StringComparison.Ordinal))
+                            continue;
+                        ZipArchiveEntry entry = zip.CreateEntry(name);
+                        using Stream to = entry.Open();
+                        byte[] bytes = File.ReadAllBytes(files[i]);
+                        to.Write(bytes, 0, bytes.Length);
+                    }
+                }
+                return ms.ToArray();
+            }
+        }
+    }
+}

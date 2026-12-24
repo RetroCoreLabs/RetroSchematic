@@ -38,7 +38,7 @@ namespace RetroSchematic.Browser
             DrawingColours.Register();
 
             if (ApplicationLifetime is ISingleViewApplicationLifetime single)
-                single.MainView = new MainView();
+                single.MainView = new MainView(new WebPageData());
 
             base.OnFrameworkInitializationCompleted();
         }

@@ -63,7 +63,7 @@ namespace RetroSchematic.Desktop.Tests
             RetroSchematic.Tests.TestCards.DeleteCopies();
             // the folders the window tests make their copies in; each test deletes its own
             // files, and the empty folders go here
-            string[] folders = { "packed", "pagetest" };
+            string[] folders = { "packed", "pagetest", "pagedata" };
             for (int i = 0; i < folders.Length; i++)
             {
                 string folder = Path.Combine(TestContext.CurrentContext.WorkDirectory, folders[i]);

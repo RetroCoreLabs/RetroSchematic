@@ -97,6 +97,23 @@ namespace RetroSchematic.Desktop.Tests
         }
 
         [AvaloniaTest]
+        public void AClick_OnAConnectorPin_PicksItsSignal_SoDetailsShowsTheValueSet()
+        {
+            // 2026-12-24: the click cleared what was picked instead (a pin is no chip or block),
+            // so Details went back to the board and the value just set was not shown
+            MainWindow w = new();
+            w.Show();
+            w.OpenSheet(Demo);
+            w.SimStep();
+            w.SimClick("pin:P.10");
+            string key = w.Session!.SignalAt("pin:P.10");
+            Assert.That(key, Is.Not.Empty, "the demo card's pin P.10 is on a signal");
+            Assert.That(w.Session!.Selected, Is.EqualTo("net:" + key));
+            Assert.That(w.Details.PlainText, Does.Contain("Value: 1"), w.Details.PlainText);
+            w.Close();
+        }
+
+        [AvaloniaTest]
         public void OpeningAnotherSheet_ClosesTheOldSheetsSideWindows()
         {
             MainWindow w = new();

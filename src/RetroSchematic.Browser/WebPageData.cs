@@ -1,0 +1,61 @@
+//
+// SPDX-License-Identifier: MIT
+// Copyright (c) 1985-2026 Ronny Hansen
+// RetroCore Labs — https://github.com/RetroCoreLabs
+// RetroSchematic - viewer for Norsk Data circuit diagrams
+//
+
+using System;
+using System.Net.Http;
+using System.Threading.Tasks;
+
+namespace RetroSchematic.Browser
+{
+    /// <summary>
+    /// The page's data in a browser: files come from <c>data/</c> beside the page on the web
+    /// server, are kept in the page's in-memory files, and a download goes to the browser.
+    /// </summary>
+    internal sealed class WebPageData : IPageData
+    {
+        private readonly HttpClient _http = new();
+
+        /// <summary>
+        /// The folder in the page's in-memory files.
+        /// </summary>
+        public string Root => "/data";
+
+        /// <summary>
+        /// The query of the page's address.
+        /// </summary>
+        public string Query => Program.Query;
+
+        /// <summary>
+        /// Fetches one file from <c>data/</c> on the web server. Each part of the name is escaped
+        /// on its own, so a space or a # in a file name does not cut the address short.
+        /// </summary>
+        /// <param name="relative">
+        /// The file's name under <c>data/</c>.
+        /// </param>
+        /// <returns>
+        /// The file's bytes.
+        /// </returns>
+        public Task<byte[]> FetchAsync(string relative)
+        {
+            string[] parts = relative.Split('/');
+            for (int i = 0; i < parts.Length; i++)
+                parts[i] = Uri.EscapeDataString(parts[i]);
+            return _http.GetByteArrayAsync(Program.BaseUrl + "data/" + string.Join('/', parts));
+        }
+
+        /// <summary>
+        /// Hands a text file to the browser as a download.
+        /// </summary>
+        /// <param name="name">
+        /// The file name to save under.
+        /// </param>
+        /// <param name="text">
+        /// The file's text.
+        /// </param>
+        public void Download(string name, string text) => BrowserFiles.Download(name, text);
+    }
+}

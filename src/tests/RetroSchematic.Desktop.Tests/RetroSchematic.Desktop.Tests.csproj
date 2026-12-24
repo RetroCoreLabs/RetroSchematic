@@ -11,6 +11,18 @@
     <Compile Include="..\RetroSchematic.Tests\TestCards.cs" Link="TestCards.cs" />
   </ItemGroup>
   <ItemGroup>
+    <!-- The web page's own view (RetroSchematic.Browser), the one copy of it, built here for the
+         desktop so BrowserPageTests can run it in a headless window: the page project itself is
+         built for a browser and no test can load it. Left out are the three files that only work
+         in a browser (Program, App, BrowserFiles) and WebPageData, which talks to them; the tests
+         give the view the repository's own files through IPageData instead. The shared controls
+         the page links in as source come from the desktop program here. -->
+    <Compile Include="..\..\RetroSchematic.Browser\MainView.axaml.cs" Link="Browser\MainView.axaml.cs" />
+    <Compile Include="..\..\RetroSchematic.Browser\BoardInfoPanel.cs" Link="Browser\BoardInfoPanel.cs" />
+    <Compile Include="..\..\RetroSchematic.Browser\IPageData.cs" Link="Browser\IPageData.cs" />
+    <AvaloniaXaml Include="..\..\RetroSchematic.Browser\MainView.axaml" Link="Browser\MainView.axaml" />
+  </ItemGroup>
+  <ItemGroup>
     <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />
     <PackageReference Include="NUnit" Version="4.5.1" />
     <PackageReference Include="NUnit3TestAdapter" Version="5.0.0" />

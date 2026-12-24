@@ -37,7 +37,7 @@ namespace RetroSchematic.Browser
     /// <para>
     /// The model and layout code read files with the ordinary file calls. In a browser those
     /// work on files held in memory, so this view fetches what is needed from the web server
-    /// first and writes it under <see cref="DataRoot"/> with the same folder layout as
+    /// first and writes it under <see cref="_root"/> with the same folder layout as
     /// <c>src/</c>: the whole catalogue once at the start (one zip file), a card's file when the
     /// card is opened, a picture when it is first shown.
     /// </para>
@@ -53,9 +53,12 @@ namespace RetroSchematic.Browser
     /// </remarks>
     internal sealed partial class MainView : UserControl
     {
-        // where the fetched files are kept in the page's in-memory files; data/ on the web server
-        // has the same layout under it
-        private const string DataRoot = "/data";
+        // where the data comes from (the web server in a browser, the repository's files in a test)
+        private readonly IPageData _data;
+
+        // where the fetched files are kept (the page's in-memory files in a browser); data/ on the
+        // web server has the same layout under it
+        private readonly string _root;
 
         // the first entry of the "show" picker
         private const string DrawingEntry = "Drawing";
@@ -64,7 +67,6 @@ namespace RetroSchematic.Browser
         private const string DrawingTab = "drawing";
         private const string PageTabStart = "page:";
 
-        private readonly HttpClient _http = new();
         private readonly ComboBox _shows = new() { MinWidth = 260, VerticalAlignment = VerticalAlignment.Center };
         private readonly Button _fit = new() { Content = "Fit", VerticalAlignment = VerticalAlignment.Center };
 
@@ -83,6 +85,15 @@ namespace RetroSchematic.Browser
         // in edit mode: remove what is picked, and the chip type a click on empty paper places
         private readonly Button _delete = new() { Content = "Delete", VerticalAlignment = VerticalAlignment.Center, IsEnabled = false };
         private readonly ComboBox _placeType = new() { MinWidth = 130, VerticalAlignment = VerticalAlignment.Center, IsEnabled = false };
+
+        // the simulation of the card shown: Run lets time go on by itself, Step moves it one step,
+        // Reset ends it. All the logic is in SheetSimulation (Render library), as in the desktop window
+        private readonly Button _simRun = new() { Content = "Run", VerticalAlignment = VerticalAlignment.Center, IsEnabled = false };
+        private readonly Button _simPause = new() { Content = "Pause", VerticalAlignment = VerticalAlignment.Center, IsEnabled = false };
+        private readonly Button _simStep = new() { Content = "Step", VerticalAlignment = VerticalAlignment.Center, IsEnabled = false };
+        private readonly Button _simReset = new() { Content = "Reset", VerticalAlignment = VerticalAlignment.Center, IsEnabled = false };
+        private SheetSimulation? _simulation;
+        private DispatcherTimer? _simTimer;
 
         // on a board photo: draw the box of every chip, not only the one under the pointer and the one picked
         private readonly ToggleButton _chips = new() { Content = "Chips", VerticalAlignment = VerticalAlignment.Center, IsEnabled = false };
@@ -154,6 +165,23 @@ namespace RetroSchematic.Browser
         private SheetSession? _session;
         private bool _started;
 
+        /// <summary>
+        /// All the work the page has started that waits for data (the start, opening a card,
+        /// showing a picture, a download). The page's tests wait for it; it never fails, because
+        /// a failure is written to the status line.
+        /// </summary>
+        internal Task Work { get; private set; } = Task.CompletedTask;
+
+        // Adds a piece of started work to Work. The work is started first (it is the argument) and
+        // may start more work before it comes back (the start opens the card named in the address),
+        // so Work is read after that and nothing started is lost.
+        private void Track(Task work) => Work = Task.WhenAll(Work, work);
+
+        /// <summary>
+        /// The card shown, or null before one is opened.
+        /// </summary>
+        internal SheetSession? Session => _session;
+
         // the status line of the card opened last (size and times), kept in front of a picture's line
         private string _opened = "";
 
@@ -164,8 +192,10 @@ namespace RetroSchematic.Browser
         /// <summary>
         /// Builds the view; the data is fetched once the view is on the page.
         /// </summary>
-        public MainView()
+        internal MainView(IPageData data)
         {
+            _data = data;
+            _root = data.Root;
             // makes the named parts of MainView.axaml (Frame, Cards, PartsList, Details, PageTabs, ...)
             InitializeComponent();
 
@@ -187,6 +217,11 @@ namespace RetroSchematic.Browser
             ToolTip.SetTip(_undo, "Take back the last change");
             ToolTip.SetTip(_redo, "Make the change taken back again");
             Tools.AddGroup("Blocks", false, _up, _wholeCard);
+            Tools.AddGroup("Simulate", false, _simRun, _simPause, _simStep, _simReset);
+            ToolTip.SetTip(_simRun, "Start the simulation and let time go on by itself; click a connector pin or a signal to set it");
+            ToolTip.SetTip(_simPause, "Stop time; the values stay on the drawing");
+            ToolTip.SetTip(_simStep, "Start the simulation if none runs, then move time on by one step");
+            ToolTip.SetTip(_simReset, "End the simulation: the colours go and editing comes back");
             Tools.AddGroup("On photos", false, _chips, _corners, _fingers, _grid);
             ToolTip.SetTip(_fingers, "Name the gold fingers of the card edge: point at one for its pin and signal, click to pick the signal");
             ToolTip.SetTip(_grid, "Draw the board's grid on the photo: column numbers and row letters");
@@ -213,6 +248,11 @@ namespace RetroSchematic.Browser
             _redo.Click += OnRedo;
             _download.Click += OnDownload;
             _delete.Click += OnDelete;
+            _simRun.Click += OnSimRun;
+            _simPause.Click += OnSimPause;
+            _simStep.Click += OnSimStep;
+            _simReset.Click += OnSimReset;
+            _canvas.SimulationClicked += OnSimClick;
             _placeType.SelectionChanged += OnPlaceTypePicked;
             _up.Click += OnUp;
             _canvas.InstanceOpened += OnInstanceOpened;
@@ -225,8 +265,9 @@ namespace RetroSchematic.Browser
         }
 
         // the text of the frame's bottom row
-        private string Status
+        internal string Status
         {
+            get => Frame.StatusText ?? "";
             set => Frame.StatusText = value;
         }
 
@@ -236,12 +277,17 @@ namespace RetroSchematic.Browser
         /// <param name="e">
         /// The event data.
         /// </param>
-        protected override async void OnAttachedToVisualTree(VisualTreeAttachmentEventArgs e)
+        protected override void OnAttachedToVisualTree(VisualTreeAttachmentEventArgs e)
         {
             base.OnAttachedToVisualTree(e);
             if (_started)
                 return;
             _started = true;
+            Track(StartAndReportAsync());
+        }
+
+        private async Task StartAndReportAsync()
+        {
             try
             {
                 await StartAsync();
@@ -266,7 +312,7 @@ namespace RetroSchematic.Browser
             byte[] zip = await FetchAsync("catalog.zip");
             long fetched = watch.ElapsedMilliseconds;
             using (MemoryStream ms = new(zip, writable: false))
-                ZipFile.ExtractToDirectory(ms, DataRoot + "/catalog", overwriteFiles: true);
+                ZipFile.ExtractToDirectory(ms, _root + "/catalog", overwriteFiles: true);
             long unpacked = watch.ElapsedMilliseconds;
 
             // one row per card, under a heading row for each machine; a heading cannot be picked
@@ -310,9 +356,9 @@ namespace RetroSchematic.Browser
         }
 
         // One value of the page address's query ("?card=a&show=2"), unescaped, or null when it is not there.
-        private static string? QueryValue(string name)
+        private string? QueryValue(string name)
         {
-            string[] pairs = Program.Query.TrimStart('?').Split('&');
+            string[] pairs = _data.Query.TrimStart('?').Split('&');
             for (int i = 0; i < pairs.Length; i++)
             {
                 int eq = pairs[i].IndexOf('=');
@@ -323,11 +369,16 @@ namespace RetroSchematic.Browser
         }
 
         // A card was picked in the card picker.
-        private async void OnCardPicked(object? sender, SelectionChangedEventArgs e)
+        private void OnCardPicked(object? sender, SelectionChangedEventArgs e)
         {
             int index = Cards.SelectedIndex;
             if (index < 0 || index >= _cardFiles.Count || _cardFiles[index] is not string file)
                 return;
+            Track(OpenAndReportAsync(file));
+        }
+
+        private async Task OpenAndReportAsync(string file)
+        {
             try
             {
                 await OpenCardAsync(file);
@@ -343,7 +394,7 @@ namespace RetroSchematic.Browser
         {
             Status = "Opening " + relative + " ...";
             Stopwatch watch = Stopwatch.StartNew();
-            string path = DataRoot + "/sheets/" + relative;
+            string path = _root + "/sheets/" + relative;
             long size = await FetchToFileAsync(path);
             long fetched = watch.ElapsedMilliseconds;
 
@@ -351,7 +402,7 @@ namespace RetroSchematic.Browser
             await Dispatcher.UIThread.InvokeAsync(static () => { }, DispatcherPriority.Background);
 
             watch.Restart();
-            SheetSession session = new(path, SymbolStyle.NorskData, DataRoot + "/catalog");
+            SheetSession session = new(path, SymbolStyle.NorskData, _root + "/catalog");
             long laidOut = watch.ElapsedMilliseconds;
 
             Show(session);
@@ -372,6 +423,9 @@ namespace RetroSchematic.Browser
         // tabs, the lists and the Details panel. The same steps as the desktop window's Show.
         private void Show(SheetSession session)
         {
+            // a simulation belongs to the card it was started on
+            if (_simulation != null)
+                EndSimulation("Simulation ended.");
             if (_session != null)
             {
                 _session.SelectionChanged -= OnSelectionChanged;
@@ -623,6 +677,15 @@ namespace RetroSchematic.Browser
             if (_settingEdit || _session == null)
                 return;
             bool on = _edit.IsChecked == true;
+            if (on && _simulation != null)
+            {
+                // the sheet stays read-only while it is simulated (Reset ends the simulation)
+                _settingEdit = true;
+                _edit.IsChecked = false;
+                _settingEdit = false;
+                Status = "The sheet is read-only while it is simulated: press Reset to end the simulation first.";
+                return;
+            }
             _session.SetEditMode(on);
             if (!on && _canvas.Tool != null)
                 _canvas.Tool.Cancel();
@@ -647,11 +710,15 @@ namespace RetroSchematic.Browser
         // Download card: the card is saved to its in-memory file by the same code as the desktop
         // program's Save (checked by reading it back), and that file's text goes to the browser as
         // a download under the card's own file name.
-        private async void OnDownload(object? sender, RoutedEventArgs e)
+        private void OnDownload(object? sender, RoutedEventArgs e)
         {
             if (_session == null || _session.SheetPath == null)
                 return;
-            SheetSession session = _session;
+            Track(DownloadAsync(_session));
+        }
+
+        private async Task DownloadAsync(SheetSession session)
+        {
             _download.IsEnabled = false;
             try
             {
@@ -664,7 +731,7 @@ namespace RetroSchematic.Browser
                 session.Editor.Save(session.SheetPath!);
                 string text = File.ReadAllText(session.SheetPath!);
                 string name = Path.GetFileName(session.SheetPath!);
-                BrowserFiles.Download(name, text);
+                _data.Download(name, text);
                 Status = name + " handed to the browser as a download (" + (text.Length / 1024).ToString(CultureInfo.InvariantCulture)
                     + " KB, file revision " + (session.Editor.Root.File?.Revision ?? 0).ToString(CultureInfo.InvariantCulture)
                     + "). Put it over the same file in the repository's sheets folder to keep the changes.";
@@ -722,6 +789,8 @@ namespace RetroSchematic.Browser
             _redo.IsEnabled = drawing && on && _session!.Editor.CanRedo;
             _download.IsEnabled = drawing && (on || changed);
             _delete.IsEnabled = drawing && on;
+            // the simulation buttons follow the same things: a card, and the drawing in view
+            ShowSimButtons();
             _placeType.IsEnabled = drawing && on && _session!.Editor.Catalog != null;
             // leaving edit mode puts the place tool away
             if (!on && _placeType.SelectedIndex > 0)
@@ -907,9 +976,159 @@ namespace RetroSchematic.Browser
             string key = session.SignalAt(owner);
             SignalInfo? info = key.Length == 0 ? null : session.SignalInfoOf(key);
             if (info != null)
+            {
                 Details.ShowSignal(info);
+                ShowSimulationDetails(key);
+            }
             else
                 Details.ShowText("Details", session.Describe());
+        }
+
+        // Run: starts the simulation if none is running and lets time go on by itself, one step every
+        // 100 ms (the desktop window's pace).
+        private void OnSimRun(object? sender, RoutedEventArgs e)
+        {
+            if (!EnsureSimulation())
+                return;
+            if (_simTimer == null)
+            {
+                _simTimer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(100) };
+                _simTimer.Tick += OnSimTick;
+            }
+            _simTimer.Start();
+            ShowSimButtons();
+        }
+
+        // Pause: time stops; the values stay on the drawing.
+        private void OnSimPause(object? sender, RoutedEventArgs e)
+        {
+            _simTimer?.Stop();
+            ShowSimButtons();
+        }
+
+        // Step: starts the simulation if none is running, then moves time on by one step.
+        private void OnSimStep(object? sender, RoutedEventArgs e)
+        {
+            if (!EnsureSimulation())
+                return;
+            _simulation!.Step();
+            AfterSimChange();
+        }
+
+        private void OnSimReset(object? sender, RoutedEventArgs e) => EndSimulation("Simulation ended.");
+
+        // Ends the simulation: the colours go, and editing comes back as it was.
+        private void EndSimulation(string said)
+        {
+            _simTimer?.Stop();
+            if (_simulation != null)
+            {
+                _simulation.Stop();
+                _simulation = null;
+                Status = said;
+            }
+            _canvas.SimulationClicks = false;
+            ShowSimButtons();
+            ShowEditButtons();
+            if (_session != null)
+                ShowDetails(_session, _session.Selected);
+        }
+
+        // A left click on the drawing while the simulation runs: the connector pin or signal hit is
+        // set (0, 1, released in turn), and the signal is picked so Details shows its value.
+        private void OnSimClick(string owner) => SimClick(owner);
+
+        /// <summary>
+        /// Sets the input a simulation click hit (a connector pin or a signal) and picks its
+        /// signal, so Details shows the value. The same as the desktop window's SimClick.
+        /// </summary>
+        /// <param name="owner">
+        /// What the click hit, as the drawing names it.
+        /// </param>
+        internal void SimClick(string owner)
+        {
+            if (_simulation == null || _session == null)
+                return;
+            string said = _simulation.Toggle(owner);
+            if (said.Length == 0)
+            {
+                Status = "Not an input: click a connector pin or a signal to set it.";
+                return;
+            }
+            Status = said;
+            // the signal that was set is picked ("net:KEY", as a click on its wire picks it), so
+            // Details shows the value. A pin is no chip and no block: asking for "the whole thing
+            // it is part of" gave nothing and cleared what was picked (found 2026-12-24)
+            string key = _session.SignalAt(owner);
+            _session.Select(key.Length == 0 ? "" : "net:" + key);
+            AfterSimChange();
+        }
+
+        private bool EnsureSimulation()
+        {
+            if (_session == null || !_canvas.IsVisible)
+                return false;
+            if (_simulation != null)
+                return true;
+            if (_canvas.Tool != null)
+                _canvas.Tool.Cancel();
+            // with delays, the desktop window's starting choice
+            _simulation = new SheetSimulation(_session, SimMode.Delays);
+            _canvas.SimulationClicks = true;
+            ShowEditButtons();
+            AfterSimChange();
+            return true;
+        }
+
+        private void OnSimTick(object? sender, EventArgs e)
+        {
+            if (_simulation == null)
+            {
+                _simTimer?.Stop();
+                return;
+            }
+            _simulation.Step();
+            AfterSimChange();
+        }
+
+        // After time moved or an input was set: the status line, Details and the buttons.
+        private void AfterSimChange()
+        {
+            if (_simulation == null)
+                return;
+            Status = _simulation.Status();
+            if (_session != null && _session.Selected.Length > 0)
+                ShowDetails(_session, _session.Selected);
+            ShowSimButtons();
+        }
+
+        private void ShowSimButtons()
+        {
+            bool drawing = _session != null && _canvas.IsVisible;
+            bool running = _simTimer != null && _simTimer.IsEnabled;
+            _simRun.IsEnabled = drawing && !running;
+            _simPause.IsEnabled = running;
+            _simStep.IsEnabled = drawing;
+            _simReset.IsEnabled = _simulation != null;
+        }
+
+        // The simulation's card under a signal shown in Details (the desktop window's words).
+        private void ShowSimulationDetails(string key)
+        {
+            if (_simulation == null || key.Length == 0)
+                return;
+            SignalValue v = _simulation.ValueOf(key);
+            if (v == SignalValue.NotSimulated)
+                return;
+            string word = v switch
+            {
+                SignalValue.Zero => "0",
+                SignalValue.One => "1",
+                SignalValue.NotDriven => "Z (nothing drives it)",
+                SignalValue.Conflict => "X (two drivers fight)",
+                _ => "X (not known)",
+            };
+            Details.AddSimulation(word + " at " + _simulation.TimeText(), _simulation.WhyUnknown(key));
         }
 
         // The Details panel's Board info button: the board's description and a row per original page
@@ -1024,7 +1243,7 @@ namespace RetroSchematic.Browser
         }
 
         // An entry was picked in the "show" picker.
-        private async void OnShowPicked(object? sender, SelectionChangedEventArgs e)
+        private void OnShowPicked(object? sender, SelectionChangedEventArgs e)
         {
             int index = _shows.SelectedIndex;
             if (_session == null || index < 0 || index >= _showFiles.Count)
@@ -1035,9 +1254,14 @@ namespace RetroSchematic.Browser
                 ShowDrawing();
                 return;
             }
+            Track(ShowPictureAndReportAsync(_session, file));
+        }
+
+        private async Task ShowPictureAndReportAsync(SheetSession session, string file)
+        {
             try
             {
-                await ShowPictureAsync(_session, file);
+                await ShowPictureAsync(session, file);
             }
             catch (Exception ex)
             {
@@ -1093,10 +1317,10 @@ namespace RetroSchematic.Browser
             Netlist n = session.Editor.Root;
             try
             {
-                _template = BoardTemplate.Find(DataRoot + "/catalog", PhotoBoard.TemplateId(n));
+                _template = BoardTemplate.Find(_root + "/catalog", PhotoBoard.TemplateId(n));
                 // the connector the board type's gold fingers belong to names each finger's pin
                 string? conn = _template?.EdgeFingers?.Connector;
-                _fingerPins = conn == null ? null : ConnectorCatalog.Load(DataRoot + "/catalog", n.Sheet.Bus ?? MachineBus.Unknown).Get(conn);
+                _fingerPins = conn == null ? null : ConnectorCatalog.Load(_root + "/catalog", n.Sheet.Bus ?? MachineBus.Unknown).Get(conn);
             }
             catch (Exception ex) when (ex is NetlistException || ex is IOException)
             {
@@ -1306,29 +1530,22 @@ namespace RetroSchematic.Browser
             Status = message;
         }
 
-        // Makes sure the file at a path under DataRoot is in the in-memory files, fetching it from the
+        // Makes sure the file at a path under _root is in the in-memory files, fetching it from the
         // same place under data/ on the web server when it is not. Returns the file's size in bytes.
         private async Task<long> FetchToFileAsync(string path)
         {
             if (File.Exists(path))
                 return new FileInfo(path).Length;
-            if (!path.StartsWith(DataRoot + "/", StringComparison.Ordinal))
+            if (!path.StartsWith(_root + "/", StringComparison.Ordinal))
                 throw new InvalidOperationException("The file " + path + " is outside the data this page can fetch.");
-            byte[] bytes = await FetchAsync(path.Substring(DataRoot.Length + 1));
+            byte[] bytes = await FetchAsync(path.Substring(_root.Length + 1));
             Directory.CreateDirectory(Path.GetDirectoryName(path)!);
             File.WriteAllBytes(path, bytes);
             return bytes.Length;
         }
 
-        // Fetches one file from data/ on the web server. Each part of the name is escaped on its own,
-        // so a space or a # in a file name does not cut the address short.
-        private Task<byte[]> FetchAsync(string relative)
-        {
-            string[] parts = relative.Split('/');
-            for (int i = 0; i < parts.Length; i++)
-                parts[i] = Uri.EscapeDataString(parts[i]);
-            return _http.GetByteArrayAsync(Program.BaseUrl + "data/" + string.Join('/', parts));
-        }
+        // Fetches one file of the page's data (data/ on the web server).
+        private Task<byte[]> FetchAsync(string relative) => _data.FetchAsync(relative);
 
         // A time for the status line.
         private static string Ms(long ms) => ms.ToString(CultureInfo.InvariantCulture) + " ms";
