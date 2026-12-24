@@ -25,6 +25,8 @@ bottom row, theme button) is RetroFrame's, as in the desktop program.
 | Left click on a chip on a board photo | pick that chip, as a click on the drawing does; the photo stays in view |
 | **Chips** (with a board photo in view) | a box with its position code on every chip of the photo |
 | **Corners** (with a board photo in view) | the board's outline on the photo; the status line says whether it is saved with the card or found in the picture |
+| **Fingers** (with a board photo in view) | the gold fingers of the card edge with pin number and signal; point at one for what it does, click to pick and trace its signal |
+| **Grid** (with a board photo in view) | the board's grid: column numbers and row letters. Rows the card has not saved are marked with a question mark, and the status line says what they come from |
 | **Board info...** in **Details** (nothing picked) | under it: the board's description, and a row for every original page and photo with a **Show** button |
 | **Edit** | the drawing takes changes, as in the desktop program's edit mode: drag a part to move it; **Undo** and **Redo** step back and forward |
 | **Download card** | the card as it is now, as a file in the browser's downloads, under the card's own file name |
@@ -54,7 +56,7 @@ what the drawing itself takes with the mouse), the simulation, and the review an
 On a board photo the page draws the boxes of the chips
 read from the drawing, each at its place in the board's grid; the chips the desktop program finds
 in the photo itself are not marked (the finder is part of the page reader, which has no browser
-build), and neither are the edge fingers and the grid lines. The block ticks of the whole-card
+build), and the grid's row lines cannot be dragged. The block ticks of the whole-card
 view are not remembered between visits.
 
 The status line at the bottom gives the size of what was fetched and the time each step took.

@@ -7,6 +7,7 @@
 using System;
 using System.Collections.Generic;
 using System.Globalization;
+using RetroSchematic.Desktop.Controls;
 using RetroSchematic.Model;
 using RetroSchematic.Render;
 
@@ -81,73 +82,25 @@ namespace RetroSchematic.Desktop
         // gold fingers (12 mm, as measured on 1002 and 1050)
         private List<GridRow> RowsOf(Netlist? n)
         {
-            if (n?.Pcb?.Rows is { Count: > 0 } stored)
-                return stored;
-            List<GridRow> start = new();
-            if (_pcbTemplate == null || n == null)
-                return start;
-            string letters = n.Sheet.Bus == MachineBus.Nd100 ? "ABCDEFGHJ" : "ABCDE";
-            // first choice: rows suggested from the drawing's chip codes and the photo chips (Ronny, 2026-12-11)
-            List<GridRow>? suggested = SuggestedRows(n, letters, out string from);
-            if (suggested != null)
+            // the rule (stored rows, else rows suggested from the drawing's chip codes paired with the
+            // chips of the shown component photo, else an even split) is in Controls/PhotoBoard.cs,
+            // which the web page uses too
+            BoardPhoto? front = null;
+            if (n != null)
             {
+                List<int> mine = PhotosOf(n, BoardSide.Component);
+                if (mine.Count > 0)
+                    front = n.Photos![mine[Math.Clamp(PhotoShown(BoardSide.Component), 0, mine.Count - 1)]];
+            }
+            List<GridRow> rows = PhotoBoard.Rows(n, _pcbTemplate, front, _frontCorners, _frontScale, out string from);
+            // what the lines come from is kept only when the card has no rows of its own, as before
+            if (from.Length > 0)
                 RowsShownFrom = from;
-                return suggested;
-            }
-            RowsShownFrom = "an even split below the gold fingers" + from;
-            double top = 12, step = (_pcbTemplate.Size.HeightMm - top) / letters.Length;
-            for (int i = 0; i < letters.Length; i++)
-                start.Add(new GridRow { Name = letters[i].ToString(), FromMm = Math.Round(top + (i * step), 1), ToMm = Math.Round(top + ((i + 1) * step), 1) });
-            return start;
-        }
-
-        // rows from the drawing's chip codes paired with the photo chips of the shown component
-        // photo, column by column (BoardCheck.RowsFromDrawing); null when that gives too little
-        private List<GridRow>? SuggestedRows(Netlist n, string letters, out string from)
-        {
-            from = "";
-            List<int> mine = PhotosOf(n, BoardSide.Component);
-            if (mine.Count == 0 || _frontCorners == null || _pcbTemplate == null)
-                return null;
-            List<PhotoChip>? chips = n.Photos![mine[Math.Clamp(PhotoShown(BoardSide.Component), 0, mine.Count - 1)]].Chips;
-            List<(int Column, double YMm)> at = new();
-            for (int i = 0; chips != null && i < chips.Count; i++)
-            {
-                PhotoChip c = chips[i];
-                if (c.State == ReviewState.Rejected)
-                    continue;
-                // the column from where the box sits on the board, not from its stored code: a chip
-                // drawn by hand or added through MCP may have no code yet (card 1056, 2026-12-14)
-                GridPoint mm = PcbGrid.FromPhoto(_frontCorners, _pcbTemplate.Size, false, _frontScale, new GridPoint(c.X + (c.Width / 2.0), c.Y + (c.Height / 2.0)));
-                if (!BoardCheck.ColumnOf(PhotoCut.CodeAt(_pcbTemplate, n.Pcb, mm), out int col))
-                    continue;
-                at.Add((col, mm.Y));
-            }
-            List<GridRow>? rows = BoardCheck.RowsFromDrawing(BoardCheck.DrawingCodes(n), at, letters, out int used, out double worst, out string outside);
-            if (rows == null)
-            {
-                if (outside.Length > 0)
-                    from = " (rows fitted to the drawing's codes were refused: they leave the photo chip " + outside + " outside every row)";
-                return null;
-            }
-            from = "suggested from the drawing: " + used.ToString(CultureInfo.InvariantCulture) + " chips paired with their drawing code, furthest "
-                + worst.ToString("0.0", CultureInfo.InvariantCulture) + " mm from its row middle";
             return rows;
         }
 
-        // where each row line is, mm: the top of the first row, the middle between two rows
-        // (rows may overlap on purpose), the bottom of the last row
-        private static double[] RowLines(List<GridRow> rows)
-        {
-            double[] y = new double[rows.Count + 1];
-            if (rows.Count == 0)
-                return y;
-            y[0] = rows[0].FromMm;
-            for (int i = 1; i < rows.Count; i++)
-                y[i] = (rows[i - 1].ToMm + rows[i].FromMm) / 2;
-            y[rows.Count] = rows[^1].ToMm;
-            return y;
-        }
+        // where each row line is, mm (Controls/PhotoBoard.cs)
+        private static double[] RowLines(List<GridRow> rows) => PhotoBoard.RowLines(rows);
 
         // moves a line: both rows beside it move their edge by the same amount, so an overlap
         // stays as it was; a line never passes its neighbours

@@ -349,44 +349,13 @@ namespace RetroSchematic.Desktop
         // board and the row letters left and right of it; rows only when the sheet knows them
         private void BuildGrid(ImageView view, Netlist n, GridPoint[]? corners, bool solder, PhotoScale? scale)
         {
-            List<(GridPoint From, GridPoint To)> lines = new();
-            List<(GridPoint At, string Text)> labels = new();
-            view.GridLines = lines;
-            view.GridLabels = labels;
-            List<(GridPoint From, GridPoint To)> rowLineList = new();
-            view.GridRowLines = rowLineList;
-            GridColumns? cols = _pcbTemplate?.ColumnsFor(n.Pcb?.Generation);
-            if (corners == null || cols == null || _pcbTemplate == null)
-                return;
-            BoardSize size = _pcbTemplate.Size;
-            double w = size.WidthMm, h = size.HeightMm, out1 = 4;
-            GridPoint P(double x, double y) => PcbGrid.ToPhoto(corners, size, solder, scale, new GridPoint(x, y));
-            GridPoint c0 = P(cols.CentreMm(cols.First, w), h / 2), c1 = P(cols.CentreMm(cols.First + 1, w), h / 2);
-            view.GridPitch = Math.Sqrt(((c1.X - c0.X) * (c1.X - c0.X)) + ((c1.Y - c0.Y) * (c1.Y - c0.Y)));
-            for (int c = cols.First; c <= cols.Last; c++)
-            {
-                double x = cols.CentreMm(c, w);
-                double edge = x + (cols.PitchMm / 2 * (string.Equals(cols.CountFrom, "right", StringComparison.Ordinal) ? -1 : 1));
-                if (c < cols.Last)
-                    lines.Add((P(edge, 0), P(edge, h)));
-                string t = c.ToString(System.Globalization.CultureInfo.InvariantCulture);
-                labels.Add((P(x, -out1), t));
-                labels.Add((P(x, h + out1), t));
-            }
-            // the rows: the card's own, or starting lines marked "A?" until a person drags them
-            // into place (MainWindow.BoardRows.cs); a line at the top and bottom of the rows too,
-            // so each one can be dragged
-            List<GridRow> rows = GridRows;
+            // the drawing of the grid is in Controls/PhotoBoard.cs, which the web page uses too. The rows:
+            // the card's own, or starting lines marked "A?" until a person drags them into place
+            // (MainWindow.BoardRows.cs). They are asked for only when there is a grid to draw, as before.
+            bool grid = corners != null && _pcbTemplate?.ColumnsFor(n.Pcb?.Generation) != null;
+            List<GridRow> rows = grid ? GridRows : new List<GridRow>();
             string mark = RowsStored || _dragRows != null ? "" : "?";
-            for (int r = 0; r < rows.Count; r++)
-            {
-                double mid = (rows[r].FromMm + rows[r].ToMm) / 2;
-                labels.Add((P(-out1, mid), rows[r].Name + mark));
-                labels.Add((P(w + out1, mid), rows[r].Name + mark));
-            }
-            double[] rowLines = RowLines(rows);
-            for (int r = 0; rows.Count > 0 && r < rowLines.Length; r++)
-                rowLineList.Add((P(0, rowLines[r]), P(w, rowLines[r])));
+            PhotoBoard.BuildGrid(view, _pcbTemplate, n, corners, solder, scale, rows, mark);
         }
 
         private void OnToggleBoardGrid(object? sender, RoutedEventArgs e) => SetBoardGrid(TbBoardGrid.IsChecked == true);
@@ -533,27 +502,9 @@ namespace RetroSchematic.Desktop
             }
         }
 
-        // the card's signal on each backplane pin (P.n or P.x.n): pin to its name and owner
-        private Dictionary<int, (string Name, string Owner)> PinNames(Netlist n)
-        {
-            Dictionary<int, (string, string)> names = new();
-            for (int i = 0; i < n.Nets.Count; i++)
-            {
-                List<PinReference> pins = n.Nets[i].Pins;
-                for (int j = 0; j < pins.Count; j++)
-                {
-                    string at = pins[j].At;
-                    int dot = at.LastIndexOf('.');
-                    if (dot <= 0 || at[0] != 'P' || !ConnectorPins.IsConnector(at.Substring(0, dot)))
-                        continue;
-                    // plain numbers only: the finger model is a one-row card edge (NORD-10, 0-99),
-                    // so a row pin of an ND-100 plug (P.C.a17) is not a finger and is skipped
-                    if (int.TryParse(at.AsSpan(dot + 1), System.Globalization.NumberStyles.None, System.Globalization.CultureInfo.InvariantCulture, out int pin))
-                        names[pin] = (_session!.NameOf(n.Nets[i]), "net:" + SheetLayout.NetKey(n.Nets[i]));
-                }
-            }
-            return names;
-        }
+        // the card's signal on each backplane pin (P.n or P.x.n): pin to its name and owner. The
+        // rule is in Controls/PhotoBoard.cs, which the web page uses too
+        private Dictionary<int, (string Name, string Owner)> PinNames(Netlist n) => PhotoBoard.PinNames(_session!, n);
 
         // the chips stored on the component photo shown, and its place in the sheet's photo list
         private (int Index, BoardPhoto? Photo) FrontPhoto()

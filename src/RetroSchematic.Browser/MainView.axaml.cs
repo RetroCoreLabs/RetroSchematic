@@ -86,6 +86,18 @@ namespace RetroSchematic.Browser
         // on a board photo: draw the board's outline, the four corners the chip boxes are placed from
         private readonly ToggleButton _corners = new() { Content = "Corners", VerticalAlignment = VerticalAlignment.Center, IsEnabled = false };
 
+        // on a board photo: name the gold fingers of the card edge with their pins and signals
+        private readonly ToggleButton _fingers = new() { Content = "Fingers", VerticalAlignment = VerticalAlignment.Center, IsEnabled = false };
+
+        // on a board photo: draw the board's grid, the column numbers and the row letters
+        private readonly ToggleButton _grid = new() { Content = "Grid", VerticalAlignment = VerticalAlignment.Center, IsEnabled = false };
+
+        // the edge fingers of the photo shown, the pins of the connector they belong to, and what
+        // the grid's rows come from when the card has none stored
+        private List<EdgeFinger> _photoFingers = new();
+        private ConnectorInfo? _fingerPins;
+        private string _rowsFrom = "";
+
         // where the outline of the photo shown came from: saved with the card, found in the picture, or the whole picture
         private string _cornersFrom = "";
         private readonly SchematicCanvas _canvas = new();
@@ -166,7 +178,9 @@ namespace RetroSchematic.Browser
             RightStack.Children.Add(_boardInfo);
             Tools.AddGroup("Edit", false, _edit, _undo, _redo, _download);
             Tools.AddGroup("Blocks", false, _up, _wholeCard);
-            Tools.AddGroup("On photos", false, _chips, _corners);
+            Tools.AddGroup("On photos", false, _chips, _corners, _fingers, _grid);
+            ToolTip.SetTip(_fingers, "Name the gold fingers of the card edge: point at one for its pin and signal, click to pick the signal");
+            ToolTip.SetTip(_grid, "Draw the board's grid on the photo: column numbers and row letters");
             ToolTip.SetTip(_corners, "Draw the board's outline on the photo: the four corners the chip boxes are placed from");
             Tools.AddGroup("Zoom", false, _fit);
             ToolTip.SetTip(_chips, "Draw a box on every chip of the board photo");
@@ -183,6 +197,8 @@ namespace RetroSchematic.Browser
             _chips.IsCheckedChanged += OnChipsToggled;
             _wholeCard.IsCheckedChanged += OnWholeCardToggled;
             _corners.IsCheckedChanged += OnCornersToggled;
+            _fingers.IsCheckedChanged += OnFingersToggled;
+            _grid.IsCheckedChanged += OnGridToggled;
             _edit.IsCheckedChanged += OnEditToggled;
             _undo.Click += OnUndo;
             _redo.Click += OnRedo;
@@ -579,6 +595,8 @@ namespace RetroSchematic.Browser
             ShowDetails(session, owner);
             // the picked chip keeps its frame on a board photo; a pick on the whole-card view carries its block
             _image.PickedRef = owner.StartsWith("part:", StringComparison.Ordinal) ? session.PartRefOf(owner) : "";
+            // a picked signal marks its gold finger on a photo
+            _image.PickedNet = owner.StartsWith("net:", StringComparison.Ordinal) ? owner : "";
             _image.InvalidateVisual();
             _syncingLists = true;
             PartsList.SelectedIndex = _partOwners.IndexOf(owner);
@@ -1027,10 +1045,14 @@ namespace RetroSchematic.Browser
             _foundCorners.Clear();
             _template = null;
             _templateProblem = "";
+            _fingerPins = null;
             Netlist n = session.Editor.Root;
             try
             {
                 _template = BoardTemplate.Find(DataRoot + "/catalog", PhotoBoard.TemplateId(n));
+                // the connector the board type's gold fingers belong to names each finger's pin
+                string? conn = _template?.EdgeFingers?.Connector;
+                _fingerPins = conn == null ? null : ConnectorCatalog.Load(DataRoot + "/catalog", n.Sheet.Bus ?? MachineBus.Unknown).Get(conn);
             }
             catch (Exception ex) when (ex is NetlistException || ex is IOException)
             {
@@ -1057,6 +1079,15 @@ namespace RetroSchematic.Browser
             _chips.IsEnabled = false;
             _corners.IsEnabled = false;
             _cornersFrom = "";
+            _photoFingers = new List<EdgeFinger>();
+            _image.Fingers = null;
+            _image.HotPin = -1;
+            _image.GridLines = null;
+            _image.GridRowLines = null;
+            _image.GridLabels = null;
+            _fingers.IsEnabled = false;
+            _grid.IsEnabled = false;
+            _rowsFrom = "";
             Netlist n = session.Editor.Root;
             BoardPhoto? photo = null;
             for (int i = 0; n.Photos != null && i < n.Photos.Count && photo == null; i++)
@@ -1082,6 +1113,24 @@ namespace RetroSchematic.Browser
             _image.ShowBoxes = _chips.IsChecked == true;
             _image.PickedRef = session.Selected.StartsWith("part:", StringComparison.Ordinal) ? session.PartRefOf(session.Selected) : "";
             _chips.IsEnabled = _photoBoxes.Count > 0;
+
+            // the gold fingers, when the board type has their layout (as the desktop window's Side does)
+            if (_template.EdgeFingers != null)
+                _photoFingers = EdgeFingerMap.Build(_template.EdgeFingers, n.Pcb?.Fingers, _template.Size, corners, photo.Side,
+                    PhotoBoard.PinNames(session, n), _fingerPins?.PinMap, scale);
+            _image.Fingers = _photoFingers;
+            _image.ShowFingers = _fingers.IsChecked == true;
+            _image.PickedNet = session.Selected.StartsWith("net:", StringComparison.Ordinal) ? session.Selected : "";
+            _fingers.IsEnabled = _photoFingers.Count > 0;
+
+            // the grid. Its rows are the card's own, or (marked with a question mark) rows suggested
+            // from the drawing's codes and the chips marked on this photo when it is a component side,
+            // else an even split. The rule is the desktop window's (Controls/PhotoBoard.cs).
+            bool front = photo.Side == BoardSide.Component;
+            List<GridRow> rows = PhotoBoard.Rows(n, _template, front ? photo : null, front ? corners : null, front ? scale : null, out _rowsFrom);
+            PhotoBoard.BuildGrid(_image, _template, n, corners, !front, scale, rows, _rowsFrom.Length == 0 ? "" : "?");
+            _image.ShowGrid = _grid.IsChecked == true;
+            _grid.IsEnabled = true;
             return " " + _photoBoxes.Count.ToString(CultureInfo.InvariantCulture) + " chip boxes, board outline " + from
                 + (from == PhotoBoard.Saved ? "" : " (may be off)") + ": point at a chip for its name, click to pick it.";
         }
@@ -1104,9 +1153,46 @@ namespace RetroSchematic.Browser
                     : "No board outline is saved for this photo and none was found in it: the whole picture is used.";
         }
 
+        // The Fingers button: the gold fingers of the card edge drawn with their pins.
+        private void OnFingersToggled(object? sender, RoutedEventArgs e)
+        {
+            _image.ShowFingers = _fingers.IsChecked == true;
+            if (_fingers.IsChecked != true)
+                _image.HotPin = -1;
+            _image.InvalidateVisual();
+            if (_fingers.IsChecked == true)
+                Status = _photoFingers.Count.ToString(CultureInfo.InvariantCulture) + " gold fingers: point at one for its pin and signal, click to pick the signal.";
+        }
+
+        // The Grid button: the board's columns and rows drawn on the photo.
+        private void OnGridToggled(object? sender, RoutedEventArgs e)
+        {
+            _image.ShowGrid = _grid.IsChecked == true;
+            _image.InvalidateVisual();
+            if (_grid.IsChecked == true)
+                Status = _rowsFrom.Length == 0 ? "Board grid: the rows saved with the card."
+                    : "Board grid: this card has no rows saved. The rows marked with a question mark are " + _rowsFrom + ".";
+        }
+
         // The pointer moved over the picture: the chip box under it is drawn and named.
         private void OnPhotoMoved(GridPoint p)
         {
+            // a finger wins over a chip box when the fingers are shown (as in the desktop window)
+            EdgeFinger? f = _fingers.IsChecked == true ? EdgeFingerMap.At(_photoFingers, p) : null;
+            int hotPin = f?.Pin ?? -1;
+            if (_image.HotPin != hotPin)
+            {
+                _image.HotPin = hotPin;
+                if (f != null)
+                {
+                    _image.HotRef = null;
+                    ToolTip.SetTip(_image, f.Label);
+                    Status = f.Label;
+                }
+                _image.InvalidateVisual();
+            }
+            if (f != null)
+                return;
             PcbBox? b = PcbOverlay.At(_photoBoxes, p);
             if (_image.HotRef == b?.Ref)
                 return;
@@ -1121,6 +1207,19 @@ namespace RetroSchematic.Browser
         // Back and Forward); a switch block shows in Details. The photo stays in view.
         private void OnPhotoClicked(GridPoint p)
         {
+            // a finger with a signal of the card on it: that signal is picked and traced; the photo stays
+            EdgeFinger? f = _fingers.IsChecked == true && _session != null ? EdgeFingerMap.At(_photoFingers, p) : null;
+            if (f != null)
+            {
+                if (f.NetOwner != null)
+                {
+                    _session!.PickAndTrace(f.NetOwner);
+                    _image.PickedNet = f.NetOwner;
+                    _image.InvalidateVisual();
+                }
+                Status = f.Label;
+                return;
+            }
             PcbBox? b = PcbOverlay.At(_photoBoxes, p);
             if (b == null || _session == null)
                 return;
@@ -1140,6 +1239,8 @@ namespace RetroSchematic.Browser
             _canvas.IsVisible = true;
             _chips.IsEnabled = false;
             _corners.IsEnabled = false;
+            _fingers.IsEnabled = false;
+            _grid.IsEnabled = false;
             _wholeCard.IsEnabled = true;
             _up.IsEnabled = _session != null && _session.Editor.LevelPath.Count > 0 && !_session.WholeCard;
             // after the drawing control is visible again: the edit buttons belong to the drawing
