@@ -2,8 +2,8 @@
   "format": "nd-netlist",
   "formatVersion": 1,
   "file": {
-    "revision": 5,
-    "modified": "2026-11-29T22:49:54Z"
+    "revision": 6,
+    "modified": "2026-12-24T10:48:45Z"
   },
   "sheet": {
     "id": "4A03",
@@ -243,32 +243,51 @@
       "kind": "chip",
       "score": 0.31,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "rejected",
+      "comment": "a box over the wires and switch Z17 beside receiver 3B; not a chip"
     },
     {
       "source": 1,
-      "x": 1060,
-      "y": 686,
-      "width": 69,
-      "height": 74,
+      "x": 1068,
+      "y": 631,
+      "width": 62,
+      "height": 122,
       "kind": "gate",
       "gate": "not",
+      "code": "15B",
+      "readBy": "a person, 2026-12-24",
       "score": 0.413,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "half of the dual line receiver; no type at the symbol, the parts list says 10 pk DM8820A for the ten B positions; the catalogue has no 8820A file, type left empty",
+      "found": {
+        "x": 1060,
+        "y": 686,
+        "width": 69,
+        "height": 74
+      }
     },
     {
       "source": 1,
-      "x": 332,
-      "y": 2239,
-      "width": 77,
-      "height": 63,
+      "x": 348,
+      "y": 2245,
+      "width": 51,
+      "height": 64,
       "kind": "gate",
       "gate": "nand",
-      "code": "3C",
+      "code": "13C",
+      "type": "75452",
+      "readBy": "a person, 2026-12-24",
       "score": 0.609,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "half of the dual driver, drawn with a pointed output side; SN75452B is written at the symbol and in the parts list (1 pk), the note says it is normally not mounted",
+      "found": {
+        "x": 332,
+        "y": 2239,
+        "width": 77,
+        "height": 63
+      }
     },
     {
       "source": 1,
@@ -280,33 +299,51 @@
       "gate": "buffer",
       "score": 0.365,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "rejected",
+      "comment": "a box over the terminate switch Z2 (17A6); switches are not boxed"
     },
     {
       "source": 1,
-      "x": 1742,
-      "y": 437,
-      "width": 63,
-      "height": 58,
+      "x": 1746,
+      "y": 370,
+      "width": 61,
+      "height": 121,
       "kind": "gate",
       "gate": "not",
       "code": "11D",
+      "type": "8831",
+      "readBy": "a person, 2026-12-24",
       "score": 0.328,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "half of the line driver pack used as a two-wire driver; no type at the symbol, typed from the parts list (10 pk DM8831 for the ten D positions)",
+      "found": {
+        "x": 1742,
+        "y": 437,
+        "width": 63,
+        "height": 58
+      }
     },
     {
       "source": 1,
-      "x": 3029,
-      "y": 1643,
-      "width": 65,
-      "height": 55,
+      "x": 3041,
+      "y": 1583,
+      "width": 62,
+      "height": 120,
       "kind": "gate",
       "gate": "not",
-      "code": "6A",
+      "code": "1B",
+      "readBy": "a person, 2026-12-24",
       "score": 0.341,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "half of the dual line receiver; no type at the symbol, the parts list says 10 pk DM8820A for the ten B positions; the catalogue has no 8820A file, type left empty",
+      "found": {
+        "x": 3029,
+        "y": 1643,
+        "width": 65,
+        "height": 55
+      }
     },
     {
       "source": 1,
@@ -319,212 +356,354 @@
       "code": "17A",
       "score": 0.512,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "rejected",
+      "comment": "a box over the terminate switch Z4 (17A2); switches are not boxed"
     },
     {
       "source": 1,
-      "x": 3049,
-      "y": 1172,
-      "width": 49,
-      "height": 69,
+      "x": 3046,
+      "y": 1111,
+      "width": 60,
+      "height": 122,
       "kind": "gate",
       "gate": "not",
-      "code": "11A",
+      "code": "1B",
+      "readBy": "a person, 2026-12-24",
       "score": 0.313,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "half of the dual line receiver; no type at the symbol, the parts list says 10 pk DM8820A for the ten B positions; the catalogue has no 8820A file, type left empty",
+      "found": {
+        "x": 3049,
+        "y": 1172,
+        "width": 49,
+        "height": 69
+      }
     },
     {
       "source": 1,
-      "x": 1728,
-      "y": 1162,
-      "width": 59,
-      "height": 57,
+      "x": 1739,
+      "y": 1106,
+      "width": 63,
+      "height": 120,
       "kind": "gate",
       "gate": "not",
+      "code": "9B",
+      "readBy": "a person, 2026-12-24",
       "score": 0.303,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "half of the dual line receiver; no type at the symbol, the parts list says 10 pk DM8820A for the ten B positions; the catalogue has no 8820A file, type left empty",
+      "found": {
+        "x": 1728,
+        "y": 1162,
+        "width": 59,
+        "height": 57
+      }
     },
     {
       "source": 1,
-      "x": 1743,
-      "y": 1308,
-      "width": 55,
-      "height": 61,
+      "x": 1739,
+      "y": 1311,
+      "width": 62,
+      "height": 120,
       "kind": "gate",
       "gate": "not",
       "code": "9D",
+      "type": "8831",
+      "readBy": "a person, 2026-12-24",
       "score": 0.328,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "half of the line driver pack used as a two-wire driver; no type at the symbol, typed from the parts list (10 pk DM8831 for the ten D positions)",
+      "found": {
+        "x": 1743,
+        "y": 1308,
+        "width": 55,
+        "height": 61
+      }
     },
     {
       "source": 1,
-      "x": 342,
-      "y": 2065,
-      "width": 56,
-      "height": 59,
+      "x": 351,
+      "y": 2068,
+      "width": 48,
+      "height": 63,
       "kind": "gate",
       "gate": "nand",
-      "code": "3C",
+      "code": "13C",
+      "type": "75452",
+      "readBy": "a person, 2026-12-24",
       "score": 0.374,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "half of the dual driver, drawn with a pointed output side; SN75452B is written at the symbol and in the parts list (1 pk), the note says it is normally not mounted",
+      "found": {
+        "x": 342,
+        "y": 2065,
+        "width": 56,
+        "height": 59
+      }
     },
     {
       "source": 1,
-      "x": 3060,
-      "y": 220,
-      "width": 44,
-      "height": 69,
+      "x": 3051,
+      "y": 169,
+      "width": 63,
+      "height": 122,
       "kind": "gate",
       "gate": "not",
-      "code": "13B",
+      "code": "3B",
+      "readBy": "a person, 2026-12-24",
       "score": 0.32,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "half of the dual line receiver; no type at the symbol, the parts list says 10 pk DM8820A for the ten B positions; the catalogue has no 8820A file, type left empty",
+      "found": {
+        "x": 3060,
+        "y": 220,
+        "width": 44,
+        "height": 69
+      }
     },
     {
       "source": 1,
-      "x": 1063,
-      "y": 1780,
-      "width": 54,
-      "height": 52,
+      "x": 1057,
+      "y": 1777,
+      "width": 63,
+      "height": 121,
       "kind": "gate",
       "gate": "not",
-      "code": "3D",
+      "code": "13D",
+      "type": "8831",
+      "readBy": "a person, 2026-12-24",
       "score": 0.342,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "half of the line driver pack used as a two-wire driver; no type at the symbol, typed from the parts list (10 pk DM8831 for the ten D positions)",
+      "found": {
+        "x": 1063,
+        "y": 1780,
+        "width": 54,
+        "height": 52
+      }
     },
     {
       "source": 1,
       "x": 388,
-      "y": 843,
-      "width": 51,
-      "height": 46,
+      "y": 833,
+      "width": 64,
+      "height": 120,
       "kind": "gate",
       "gate": "buffer",
       "code": "19D",
+      "type": "8831",
+      "readBy": "a person, 2026-12-24",
       "score": 0.488,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "half of the line driver pack used as a two-wire driver; no type at the symbol, typed from the parts list (10 pk DM8831 for the ten D positions)",
+      "found": {
+        "x": 388,
+        "y": 843,
+        "width": 51,
+        "height": 46
+      }
     },
     {
       "source": 1,
-      "x": 419,
+      "x": 390,
       "y": 626,
-      "width": 38,
-      "height": 55,
+      "width": 62,
+      "height": 121,
       "kind": "gate",
       "gate": "not",
-      "code": "19A",
+      "code": "19B",
+      "readBy": "a person, 2026-12-24",
       "score": 0.391,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "half of the dual line receiver; no type at the symbol, the parts list says 10 pk DM8820A for the ten B positions; the catalogue has no 8820A file, type left empty",
+      "found": {
+        "x": 419,
+        "y": 626,
+        "width": 38,
+        "height": 55
+      }
     },
     {
       "source": 1,
-      "x": 1746,
-      "y": 852,
-      "width": 47,
-      "height": 44,
+      "x": 1743,
+      "y": 841,
+      "width": 61,
+      "height": 121,
       "kind": "gate",
       "gate": "not",
       "code": "11D",
+      "type": "8831",
+      "readBy": "a person, 2026-12-24",
       "score": 0.445,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "half of the line driver pack used as a two-wire driver; no type at the symbol, typed from the parts list (10 pk DM8831 for the ten D positions)",
+      "found": {
+        "x": 1746,
+        "y": 852,
+        "width": 47,
+        "height": 44
+      }
     },
     {
       "source": 1,
-      "x": 1738,
-      "y": 1793,
-      "width": 46,
-      "height": 43,
+      "x": 1735,
+      "y": 1781,
+      "width": 61,
+      "height": 120,
       "kind": "gate",
       "gate": "buffer",
+      "code": "9D",
+      "type": "8831",
+      "readBy": "a person, 2026-12-24",
       "score": 0.346,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "half of the line driver pack used as a two-wire driver; no type at the symbol, typed from the parts list (10 pk DM8831 for the ten D positions)",
+      "found": {
+        "x": 1738,
+        "y": 1793,
+        "width": 46,
+        "height": 43
+      }
     },
     {
       "source": 1,
-      "x": 391,
-      "y": 1313,
-      "width": 44,
-      "height": 44,
+      "x": 385,
+      "y": 1304,
+      "width": 62,
+      "height": 121,
       "kind": "gate",
       "gate": "buffer",
-      "code": "15B",
+      "code": "17D",
+      "type": "8831",
+      "readBy": "a person, 2026-12-24",
       "score": 0.377,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "half of the line driver pack used as a two-wire driver; no type at the symbol, typed from the parts list (10 pk DM8831 for the ten D positions)",
+      "found": {
+        "x": 391,
+        "y": 1313,
+        "width": 44,
+        "height": 44
+      }
     },
     {
       "source": 1,
-      "x": 1067,
-      "y": 1317,
-      "width": 45,
-      "height": 43,
+      "x": 1063,
+      "y": 1307,
+      "width": 62,
+      "height": 121,
       "kind": "gate",
       "gate": "buffer",
-      "code": "3D",
+      "code": "13D",
+      "type": "8831",
+      "readBy": "a person, 2026-12-24",
       "score": 0.319,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "half of the line driver pack used as a two-wire driver; no type at the symbol, typed from the parts list (10 pk DM8831 for the ten D positions)",
+      "found": {
+        "x": 1067,
+        "y": 1317,
+        "width": 45,
+        "height": 43
+      }
     },
     {
       "source": 1,
-      "x": 387,
-      "y": 1786,
-      "width": 46,
-      "height": 42,
+      "x": 382,
+      "y": 1773,
+      "width": 60,
+      "height": 122,
       "kind": "gate",
       "gate": "buffer",
-      "code": "7D",
+      "code": "17D",
+      "type": "8831",
+      "readBy": "a person, 2026-12-24",
       "score": 0.478,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "half of the line driver pack used as a two-wire driver; no type at the symbol, typed from the parts list (10 pk DM8831 for the ten D positions)",
+      "found": {
+        "x": 387,
+        "y": 1786,
+        "width": 46,
+        "height": 42
+      }
     },
     {
       "source": 1,
-      "x": 3077,
-      "y": 435,
-      "width": 34,
-      "height": 53,
+      "x": 3052,
+      "y": 375,
+      "width": 60,
+      "height": 122,
       "kind": "gate",
       "gate": "not",
       "code": "3D",
+      "type": "8831",
+      "readBy": "a person, 2026-12-24",
       "score": 0.308,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "half of the line driver pack used as a two-wire driver; no type at the symbol, typed from the parts list (10 pk DM8831 for the ten D positions)",
+      "found": {
+        "x": 3077,
+        "y": 435,
+        "width": 34,
+        "height": 53
+      }
     },
     {
       "source": 1,
-      "x": 1088,
+      "x": 1059,
       "y": 1573,
-      "width": 36,
-      "height": 50,
+      "width": 63,
+      "height": 119,
       "kind": "gate",
       "gate": "not",
       "code": "13B",
       "score": 0.42,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "half of the dual line receiver; no type at the symbol, the parts list says 10 pk DM8820A for the ten B positions; the catalogue has no 8820A file, type left empty",
+      "found": {
+        "x": 1088,
+        "y": 1573,
+        "width": 36,
+        "height": 50
+      }
     },
     {
       "source": 1,
-      "x": 390,
-      "y": 370,
-      "width": 46,
-      "height": 39,
+      "x": 392,
+      "y": 363,
+      "width": 63,
+      "height": 120,
       "kind": "gate",
       "gate": "not",
+      "code": "19D",
+      "type": "8831",
+      "readBy": "a person, 2026-12-24",
       "score": 0.428,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "half of the line driver pack used as a two-wire driver; no type at the symbol, typed from the parts list (10 pk DM8831 for the ten D positions)",
+      "found": {
+        "x": 390,
+        "y": 370,
+        "width": 46,
+        "height": 39
+      }
     },
     {
       "source": 1,
@@ -536,20 +715,30 @@
       "gate": "not",
       "score": 0.427,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "rejected",
+      "comment": "a piece of line receiver half 1B; the whole symbol has its own box"
     },
     {
       "source": 1,
-      "x": 2386,
-      "y": 1857,
-      "width": 41,
-      "height": 42,
+      "x": 2387,
+      "y": 1785,
+      "width": 63,
+      "height": 121,
       "kind": "gate",
       "gate": "not",
       "code": "5D",
+      "type": "8831",
+      "readBy": "a person, 2026-12-24",
       "score": 0.302,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "half of the line driver pack used as a two-wire driver; no type at the symbol, typed from the parts list (10 pk DM8831 for the ten D positions)",
+      "found": {
+        "x": 2386,
+        "y": 1857,
+        "width": 41,
+        "height": 42
+      }
     },
     {
       "source": 1,
@@ -561,33 +750,50 @@
       "gate": "not",
       "score": 0.355,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "rejected",
+      "comment": "a piece of line receiver half 15B; the whole symbol has its own box"
     },
     {
       "source": 1,
-      "x": 2392,
-      "y": 1327,
-      "width": 44,
-      "height": 38,
+      "x": 2391,
+      "y": 1316,
+      "width": 63,
+      "height": 119,
       "kind": "gate",
       "gate": "buffer",
       "code": "5D",
+      "type": "8831",
+      "readBy": "a person, 2026-12-24",
       "score": 0.387,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "half of the line driver pack used as a two-wire driver; no type at the symbol, typed from the parts list (10 pk DM8831 for the ten D positions)",
+      "found": {
+        "x": 2392,
+        "y": 1327,
+        "width": 44,
+        "height": 38
+      }
     },
     {
       "source": 1,
-      "x": 413,
-      "y": 1103,
-      "width": 35,
-      "height": 46,
+      "x": 387,
+      "y": 1098,
+      "width": 61,
+      "height": 121,
       "kind": "gate",
       "gate": "not",
       "code": "17B",
       "score": 0.315,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "half of the dual line receiver; no type at the symbol, the parts list says 10 pk DM8820A for the ten B positions; the catalogue has no 8820A file, type left empty",
+      "found": {
+        "x": 413,
+        "y": 1103,
+        "width": 35,
+        "height": 46
+      }
     },
     {
       "source": 1,
@@ -600,20 +806,28 @@
       "code": "5D",
       "score": 0.409,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "rejected",
+      "comment": "a piece of line driver half 5D; the whole symbol has its own box"
     },
     {
       "source": 1,
-      "x": 1775,
-      "y": 169,
-      "width": 36,
-      "height": 43,
+      "x": 1748,
+      "y": 164,
+      "width": 61,
+      "height": 121,
       "kind": "gate",
       "gate": "not",
       "code": "11B",
       "score": 0.336,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "half of the dual line receiver; no type at the symbol, the parts list says 10 pk DM8820A for the ten B positions; the catalogue has no 8820A file, type left empty",
+      "found": {
+        "x": 1775,
+        "y": 169,
+        "width": 36,
+        "height": 43
+      }
     },
     {
       "source": 1,
@@ -625,7 +839,8 @@
       "gate": "not",
       "score": 0.339,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "rejected",
+      "comment": "a piece of line driver half 17D; the whole symbol has its own box"
     },
     {
       "source": 1,
@@ -638,32 +853,51 @@
       "code": "3D",
       "score": 0.356,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "rejected",
+      "comment": "a piece of line driver half 3D; the whole symbol has its own box"
     },
     {
       "source": 1,
-      "x": 3078,
-      "y": 644,
-      "width": 32,
-      "height": 45,
+      "x": 3049,
+      "y": 641,
+      "width": 61,
+      "height": 121,
       "kind": "gate",
       "gate": "not",
+      "code": "3B",
+      "readBy": "a person, 2026-12-24",
       "score": 0.364,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "half of the dual line receiver; no type at the symbol, the parts list says 10 pk DM8820A for the ten B positions; the catalogue has no 8820A file, type left empty",
+      "found": {
+        "x": 3078,
+        "y": 644,
+        "width": 32,
+        "height": 45
+      }
     },
     {
       "source": 1,
-      "x": 3045,
-      "y": 857,
-      "width": 42,
-      "height": 34,
+      "x": 3048,
+      "y": 847,
+      "width": 60,
+      "height": 121,
       "kind": "gate",
       "gate": "not",
       "code": "3D",
+      "type": "8831",
+      "readBy": "a person, 2026-12-24",
       "score": 0.377,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "half of the line driver pack used as a two-wire driver; no type at the symbol, typed from the parts list (10 pk DM8831 for the ten D positions)",
+      "found": {
+        "x": 3045,
+        "y": 857,
+        "width": 42,
+        "height": 34
+      }
     },
     {
       "source": 1,
@@ -675,71 +909,116 @@
       "gate": "not",
       "score": 0.329,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "rejected",
+      "comment": "a box over a pin number beside line driver 5D"
     },
     {
       "source": 1,
-      "x": 3041,
-      "y": 1329,
-      "width": 43,
-      "height": 33,
+      "x": 3043,
+      "y": 1319,
+      "width": 61,
+      "height": 119,
       "kind": "gate",
       "gate": "not",
-      "code": "11A",
+      "code": "1D",
+      "type": "8831",
+      "readBy": "a person, 2026-12-24",
       "score": 0.345,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "half of the line driver pack used as a two-wire driver; no type at the symbol, typed from the parts list (10 pk DM8831 for the ten D positions)",
+      "found": {
+        "x": 3041,
+        "y": 1329,
+        "width": 43,
+        "height": 33
+      }
+    },
+    {
+      "source": 1,
+      "x": 2397,
+      "y": 374,
+      "width": 64,
+      "height": 120,
+      "kind": "gate",
+      "gate": "not",
+      "code": "7D",
+      "type": "8831",
+      "readBy": "a person, 2026-12-24",
+      "score": 0.418,
+      "finder": "det-L3, 2026-11-29",
+      "state": "fixed",
+      "comment": "half of the line driver pack used as a two-wire driver; no type at the symbol, typed from the parts list (10 pk DM8831 for the ten D positions)",
+      "found": {
+        "x": 2395,
+        "y": 385,
+        "width": 44,
+        "height": 32
+      }
     },
     {
       "source": 1,
       "x": 2395,
-      "y": 385,
-      "width": 44,
-      "height": 32,
+      "y": 845,
+      "width": 62,
+      "height": 120,
       "kind": "gate",
       "gate": "not",
-      "code": "15A",
-      "score": 0.418,
+      "code": "7D",
+      "type": "8831",
+      "readBy": "a person, 2026-12-24",
+      "score": 0.41,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "half of the line driver pack used as a two-wire driver; no type at the symbol, typed from the parts list (10 pk DM8831 for the ten D positions)",
+      "found": {
+        "x": 2393,
+        "y": 858,
+        "width": 43,
+        "height": 32
+      }
     },
     {
       "source": 1,
       "x": 2393,
-      "y": 858,
-      "width": 43,
-      "height": 32,
-      "kind": "gate",
-      "gate": "not",
-      "code": "7D",
-      "score": 0.41,
-      "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
-    },
-    {
-      "source": 1,
-      "x": 2396,
-      "y": 1167,
-      "width": 36,
-      "height": 38,
+      "y": 1108,
+      "width": 62,
+      "height": 122,
       "kind": "gate",
       "gate": "not",
       "code": "5B",
       "score": 0.33,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "half of the dual line receiver; no type at the symbol, the parts list says 10 pk DM8820A for the ten B positions; the catalogue has no 8820A file, type left empty",
+      "found": {
+        "x": 2396,
+        "y": 1167,
+        "width": 36,
+        "height": 38
+      }
     },
     {
       "source": 1,
-      "x": 1065,
-      "y": 849,
-      "width": 41,
-      "height": 33,
+      "x": 1066,
+      "y": 837,
+      "width": 63,
+      "height": 122,
       "kind": "gate",
       "gate": "not",
+      "code": "15D",
+      "type": "8831",
+      "readBy": "a person, 2026-12-24",
       "score": 0.332,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "half of the line driver pack used as a two-wire driver; no type at the symbol, typed from the parts list (10 pk DM8831 for the ten D positions)",
+      "found": {
+        "x": 1065,
+        "y": 849,
+        "width": 41,
+        "height": 33
+      }
     },
     {
       "source": 1,
@@ -752,7 +1031,8 @@
       "code": "11D",
       "score": 0.475,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "rejected",
+      "comment": "a piece of line driver half 11D; the whole symbol has its own box"
     },
     {
       "source": 1,
@@ -765,7 +1045,8 @@
       "code": "11D",
       "score": 0.366,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "rejected",
+      "comment": "a piece of line driver half 11D; the whole symbol has its own box"
     },
     {
       "source": 1,
@@ -778,7 +1059,8 @@
       "code": "3D",
       "score": 0.329,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "rejected",
+      "comment": "a piece of line driver half 13D; the whole symbol has its own box"
     },
     {
       "source": 1,
@@ -790,7 +1072,153 @@
       "gate": "not",
       "score": 0.4,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "rejected",
+      "comment": "a piece of line driver half 19D; the whole symbol has its own box"
+    },
+    {
+      "source": 1,
+      "x": 394,
+      "y": 155,
+      "width": 63,
+      "height": 121,
+      "kind": "gate",
+      "code": "19B",
+      "readBy": "a person, 2026-12-24",
+      "score": 0,
+      "state": "added",
+      "comment": "kind: other; half of the dual line receiver; no type at the symbol, the parts list says 10 pk DM8820A for the ten B positions; the catalogue has no 8820A file, type left empty"
+    },
+    {
+      "source": 1,
+      "x": 1075,
+      "y": 159,
+      "width": 60,
+      "height": 122,
+      "kind": "gate",
+      "code": "15B",
+      "readBy": "a person, 2026-12-24",
+      "score": 0,
+      "state": "added",
+      "comment": "kind: other; half of the dual line receiver; no type at the symbol, the parts list says 10 pk DM8820A for the ten B positions; the catalogue has no 8820A file, type left empty"
+    },
+    {
+      "source": 1,
+      "x": 1070,
+      "y": 365,
+      "width": 63,
+      "height": 121,
+      "kind": "gate",
+      "code": "15D",
+      "type": "8831",
+      "readBy": "a person, 2026-12-24",
+      "score": 0,
+      "state": "added",
+      "comment": "kind: other; half of the line driver pack used as a two-wire driver; no type at the symbol, typed from the parts list (10 pk DM8831 for the ten D positions)"
+    },
+    {
+      "source": 1,
+      "x": 2401,
+      "y": 168,
+      "width": 62,
+      "height": 120,
+      "kind": "gate",
+      "code": "7B",
+      "readBy": "a person, 2026-12-24",
+      "score": 0,
+      "state": "added",
+      "comment": "kind: other; half of the dual line receiver; no type at the symbol, the parts list says 10 pk DM8820A for the ten B positions; the catalogue has no 8820A file, type left empty"
+    },
+    {
+      "source": 1,
+      "x": 1744,
+      "y": 635,
+      "width": 62,
+      "height": 120,
+      "kind": "gate",
+      "code": "11B",
+      "readBy": "a person, 2026-12-24",
+      "score": 0,
+      "state": "added",
+      "comment": "kind: other; half of the dual line receiver; no type at the symbol, the parts list says 10 pk DM8820A for the ten B positions; the catalogue has no 8820A file, type left empty"
+    },
+    {
+      "source": 1,
+      "x": 2396,
+      "y": 640,
+      "width": 63,
+      "height": 119,
+      "kind": "gate",
+      "code": "7B",
+      "readBy": "a person, 2026-12-24",
+      "score": 0,
+      "state": "added",
+      "comment": "kind: other; half of the dual line receiver; no type at the symbol, the parts list says 10 pk DM8820A for the ten B positions; the catalogue has no 8820A file, type left empty"
+    },
+    {
+      "source": 1,
+      "x": 1064,
+      "y": 1102,
+      "width": 62,
+      "height": 121,
+      "kind": "gate",
+      "code": "13B",
+      "readBy": "a person, 2026-12-24",
+      "score": 0,
+      "state": "added",
+      "comment": "kind: other; half of the dual line receiver; no type at the symbol, the parts list says 10 pk DM8820A for the ten B positions; the catalogue has no 8820A file, type left empty"
+    },
+    {
+      "source": 1,
+      "x": 381,
+      "y": 1568,
+      "width": 63,
+      "height": 121,
+      "kind": "gate",
+      "code": "17B",
+      "readBy": "a person, 2026-12-24",
+      "score": 0,
+      "state": "added",
+      "comment": "kind: other; half of the dual line receiver; no type at the symbol, the parts list says 10 pk DM8820A for the ten B positions; the catalogue has no 8820A file, type left empty"
+    },
+    {
+      "source": 1,
+      "x": 1736,
+      "y": 1575,
+      "width": 62,
+      "height": 121,
+      "kind": "gate",
+      "code": "9B",
+      "readBy": "a person, 2026-12-24",
+      "score": 0,
+      "state": "added",
+      "comment": "kind: other; half of the dual line receiver; no type at the symbol, the parts list says 10 pk DM8820A for the ten B positions; the catalogue has no 8820A file, type left empty"
+    },
+    {
+      "source": 1,
+      "x": 2389,
+      "y": 1579,
+      "width": 62,
+      "height": 121,
+      "kind": "gate",
+      "code": "5B",
+      "readBy": "a person, 2026-12-24",
+      "score": 0,
+      "state": "added",
+      "comment": "kind: other; half of the dual line receiver; no type at the symbol, the parts list says 10 pk DM8820A for the ten B positions; the catalogue has no 8820A file, type left empty"
+    },
+    {
+      "source": 1,
+      "x": 3040,
+      "y": 1788,
+      "width": 62,
+      "height": 120,
+      "kind": "gate",
+      "code": "1D",
+      "type": "8831",
+      "readBy": "a person, 2026-12-24",
+      "score": 0,
+      "state": "added",
+      "comment": "kind: other; half of the line driver pack used as a two-wire driver; no type at the symbol, typed from the parts list (10 pk DM8831 for the ten D positions)"
     }
   ]
 }
