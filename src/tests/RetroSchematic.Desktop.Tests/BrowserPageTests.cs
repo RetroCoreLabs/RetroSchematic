@@ -19,6 +19,7 @@ using Avalonia.Threading;
 using Avalonia.VisualTree;
 using NUnit.Framework;
 using RetroSchematic.Browser;
+using RetroSchematic.Desktop.Controls;
 using RetroSchematic.Model;
 using RetroSchematic.Render;
 
@@ -137,6 +138,101 @@ namespace RetroSchematic.Desktop.Tests
                 Assert.That(view.Status, Is.EqualTo("Simulation ended."));
                 Assert.That(view.Session!.ValueOf("NAB_0"), Is.EqualTo(SignalValue.NotSimulated));
                 Assert.That(ButtonCalled(view, "Reset").IsEnabled, Is.False);
+                w.Close();
+            }
+            finally
+            {
+                data.Remove();
+            }
+        }
+
+        [AvaloniaTest]
+        public async Task LogicOnly_IsTheModeOfTheNextRun_AndARunningOneStartsAgainAtZero()
+        {
+            FolderPageData data = new("?card=" + DemoCard);
+            try
+            {
+                Window w = await ShowAsync(data);
+                MainView view = (MainView)w.Content!;
+                ToggleButton logicOnly = (ToggleButton)ButtonCalled(view, "Logic only");
+                logicOnly.IsChecked = true;
+                Assert.That(view.Simulation, Is.Null, "the switch alone starts nothing");
+                Click(ButtonCalled(view, "Step"));
+                Assert.That(view.Simulation!.Sim.Mode, Is.EqualTo(SimMode.LogicOnly));
+                Assert.That(view.Simulation!.Sim.NowPs, Is.GreaterThan(0));
+                logicOnly.IsChecked = false;
+                Assert.That(view.Simulation!.Sim.Mode, Is.EqualTo(SimMode.Delays));
+                Assert.That(view.Simulation!.Sim.NowPs, Is.EqualTo(0), "a running simulation starts again at 0 in the new mode");
+                w.Close();
+            }
+            finally
+            {
+                data.Remove();
+            }
+        }
+
+        [AvaloniaTest]
+        public async Task TheSignalPlot_UnderTheDrawing_DrawsThePickedSignalsWaveform()
+        {
+            FolderPageData data = new("?card=" + DemoCard);
+            try
+            {
+                Window w = await ShowAsync(data);
+                MainView view = (MainView)w.Content!;
+                Assert.That(view.Plot, Is.Null);
+                ((ToggleButton)ButtonCalled(view, "Plot")).IsChecked = true;
+                w.UpdateLayout();
+                Assert.That(view.Plot, Is.Not.Null);
+                Assert.That(view.Plot!.IsEffectivelyVisible, Is.True);
+                Assert.That(view.Plot!.Pick("NAB_0"), Is.True);
+                Assert.That(view.Plot!.Pick("NO_SUCH_SIGNAL"), Is.False);
+
+                // the plot's own Step button is the page's Step: one click, one step of 10 ns
+                Click(view.Plot!.StepButton);
+                Assert.That(view.Simulation!.Sim.NowPs, Is.EqualTo(10_000));
+                view.SimClick("pin:P.10");
+                view.SimClick("pin:P.11");
+                Click(view.Plot!.StepButton);
+                Click(view.Plot!.StepButton);
+                Assert.That(view.Plot!.Plot.Rows, Is.EqualTo(1));
+                Assert.That(view.Plot!.Plot.EndPs, Is.EqualTo(30_000));
+                // X from power on, then 0 once both inputs are high (as in the desktop's plot window test)
+                Assert.That(view.Plot!.Plot.WaveOf(0).Count, Is.EqualTo(2));
+                Assert.That(view.Plot!.Plot.WaveOf(0)[1].Value, Is.EqualTo(SimValue.Low));
+
+                // the bus panel takes the plot's place: one of the two at a time
+                ((ToggleButton)ButtonCalled(view, "Bus panel")).IsChecked = true;
+                w.UpdateLayout();
+                Assert.That(((ToggleButton)ButtonCalled(view, "Plot")).IsChecked, Is.False);
+                Assert.That(view.Plot!.GetVisualParent(), Is.Null, "the plot is taken out of the page while the bus panel is shown");
+                Assert.That(view.BusPanel!.IsEffectivelyVisible, Is.True);
+                w.Close();
+            }
+            finally
+            {
+                data.Remove();
+            }
+        }
+
+        [AvaloniaTest]
+        public async Task TheBusPanel_SetAddress_DrivesTheCardsAddressLines()
+        {
+            FolderPageData data = new("?card=" + Card1050);
+            try
+            {
+                Window w = await ShowAsync(data);
+                MainView view = (MainView)w.Content!;
+                ((ToggleButton)ButtonCalled(view, "Bus panel")).IsChecked = true;
+                w.UpdateLayout();
+                BusPanel panel = view.BusPanel!;
+                Assert.That(panel.Bus, Is.EqualTo(MachineBus.Nord10), "the card's bus field picks the bus");
+                panel.Address.Text = "0o103";
+                Click(panel.SetAddressButton);
+                Assert.That(panel.Output.Text, Does.Contain("BA = 0o103 (0x43) on 10 lines"), panel.Output.Text);
+                // bit 0 is 1, so the active-low line BA0 is low; bit 2 is 0, so BA2 is high
+                Assert.That(view.Session!.ValueOf("BA0_0"), Is.EqualTo(SignalValue.Zero));
+                Assert.That(view.Session!.ValueOf("BA2_0"), Is.EqualTo(SignalValue.One));
+                Assert.That(view.Status, Does.StartWith("Simulating:"), view.Status);
                 w.Close();
             }
             finally

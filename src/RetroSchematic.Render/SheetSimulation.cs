@@ -132,6 +132,40 @@ namespace RetroSchematic.Render
         }
 
         /// <summary>
+        /// Runs simulator steps for the bus panel: names the bus first when it is not named yet,
+        /// runs the steps, and says in words what they did.
+        /// </summary>
+        /// <param name="bus">
+        /// The bus picked in the panel.
+        /// </param>
+        /// <param name="script">
+        /// The steps.
+        /// </param>
+        /// <returns>
+        /// What the steps did, with every failed check and every timing limit broken so far; or
+        /// why a step was refused.
+        /// </returns>
+        public string RunBusSteps(MachineBus bus, string script)
+        {
+            string said;
+            try
+            {
+                string head = Sim.Bus == null || Sim.Bus.Machine != bus ? "bus " + (bus == MachineBus.Nd100 ? "nd-100" : "nord-10") + "\n" : "";
+                SimScriptResult r = RunSteps(head + script);
+                said = r.Steps + (r.Failures.Count > 0 ? "FAILED:\n" + string.Join("\n", r.Failures) : "");
+                // every limit broken so far is shown in the panel too, not only counted
+                for (int i = 0; i < Sim.TimingFaults.Count; i++)
+                    said += "\n" + Sim.TimingFaults[i].ToString();
+            }
+            catch (ArgumentException e)
+            {
+                // a refused step is shown in the panel, not hidden
+                said = "Refused: " + e.Message;
+            }
+            return said;
+        }
+
+        /// <summary>
         /// Ends the simulation: the colours go and the sheet gets back the edit state it had.
         /// </summary>
         public void Stop()

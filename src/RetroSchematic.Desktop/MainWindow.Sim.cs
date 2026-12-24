@@ -7,6 +7,7 @@
 using System;
 using Avalonia.Interactivity;
 using Avalonia.Threading;
+using RetroSchematic.Desktop.Controls;
 using RetroSchematic.Model;
 using RetroSchematic.Render;
 
@@ -18,7 +19,7 @@ namespace RetroSchematic.Desktop
     /// Logic only) and the bus panel. All the logic is in
     /// <see cref="SheetSimulation"/> (Render library); this only calls it.
     /// </summary>
-    public partial class MainWindow
+    public partial class MainWindow : ISimulationHost
     {
         // while running, one step each tick
         private DispatcherTimer? _simTimer;
@@ -101,21 +102,9 @@ namespace RetroSchematic.Desktop
         {
             if (!EnsureSimulation())
                 return "No sheet is open.";
-            string said;
-            try
-            {
-                string head = _simulation!.Sim.Bus == null || _simulation.Sim.Bus.Machine != bus ? "bus " + (bus == MachineBus.Nd100 ? "nd-100" : "nord-10") + "\n" : "";
-                SimScriptResult r = _simulation.RunSteps(head + script);
-                said = r.Steps + (r.Failures.Count > 0 ? "FAILED:\n" + string.Join("\n", r.Failures) : "");
-                // every limit broken so far is shown in the panel too, not only counted
-                for (int i = 0; i < _simulation.Sim.TimingFaults.Count; i++)
-                    said += "\n" + _simulation.Sim.TimingFaults[i].ToString();
-            }
-            catch (ArgumentException e)
-            {
-                // a refused step is shown in the panel, not hidden
-                said = "Refused: " + e.Message;
-            }
+            // the steps themselves are run by the simulation (SheetSimulation.RunBusSteps), the
+            // one copy the web page uses too
+            string said = _simulation!.RunBusSteps(bus, script);
             AfterSimChange();
             StatusText.Text = _simulation!.Status();
             return said;

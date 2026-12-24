@@ -7,22 +7,20 @@
 using System;
 using Avalonia;
 using Avalonia.Controls;
-using Avalonia.Layout;
-using Avalonia.Media;
+using RetroSchematic.Desktop.Controls;
 using RetroSchematic.Model;
 
 namespace RetroSchematic.Desktop
 {
     /// <summary>
-    /// The bus panel: drives the simulated card's bus from address and value boxes. Write and
-    /// Read play the IOX cycle of the bus catalogue; Set address, Set data, Let data go and Read
-    /// data drive or read whole line groups; Strobe pulses one bus signal. Every button runs
-    /// simulator script steps, so the drawing colours and the signal plot follow.
+    /// The bus panel in a window of its own: drives the simulated card's bus from address and
+    /// value boxes. The panel itself is <see cref="BusPanel"/>, which the web page shows too;
+    /// this window puts the main window's named commands on its buttons.
     /// </summary>
     public sealed class BusPanelWindow : Window
     {
         private readonly MainWindow _main;
-        private readonly ComboBox _bus = new() { ItemsSource = new[] { "NORD-10", "ND-100" }, MinWidth = 110 };
+        private readonly BusPanel _panel;
 
         /// <summary>
         /// Opens over the main window for the sheet shown; the bus starts as the sheet's bus field.
@@ -38,93 +36,49 @@ namespace RetroSchematic.Desktop
             Width = 760;
             Height = 520;
             this.Bind(BackgroundProperty, this.GetResourceObservable("UiWindowBrush"));
-            MachineBus sheetBus = main.Session?.Netlist.Sheet.Bus ?? MachineBus.Unknown;
-            _bus.SelectedIndex = sheetBus == MachineBus.Nd100 ? 1 : 0;
 
-            Address = new TextBox { Text = "0o100", Width = 120 };
-            Value = new TextBox { Text = "0", Width = 120 };
-            Strobe = new TextBox { Text = "IOXE", Width = 120 };
-            StrobeNs = new TextBox { Text = "500", Width = 70 };
-            Output = UiFonts.Mono(new TextBox { IsReadOnly = true, AcceptsReturn = true, TextWrapping = TextWrapping.Wrap });
-
-            Button write = Make("Write", "IOX write: plays the bus catalogue's IOX write cycle with the address and value");
-            _main.Bind("ui.bus-panel.write", write, (s, e) => DoWrite());
-            Button read = Make("Read", "IOX read: plays the bus catalogue's IOX read cycle with the address; the value read is shown");
-            _main.Bind("ui.bus-panel.read", read, (s, e) => DoRead());
-            Button setAddress = Make("Set address", "Drive the address lines (BA on NORD-10, BD on ND-100) with the address");
-            _main.Bind("ui.bus-panel.set-address", setAddress, (s, e) => DoSetAddress());
-            Button setData = Make("Set data", "Drive the data lines BD with the value");
-            _main.Bind("ui.bus-panel.set-data", setData, (s, e) => DoSetData());
-            Button letGo = Make("Let data go", "Stop driving BD (Z), so the card's own drive can be read");
-            _main.Bind("ui.bus-panel.let-data-go", letGo, (s, e) => Steps("set BD = Z"));
-            Button readData = Make("Read data", "Read BD as a number; X and Z bits are named");
-            _main.Bind("ui.bus-panel.read-data", readData, (s, e) => Steps("read BD"));
-            Button strobe = Make("Strobe", "Pulse the bus signal: its active level for the time in ns, then not active");
-            _main.Bind("ui.bus-panel.strobe", strobe, (s, e) => DoStrobe());
-
-            StackPanel row1 = Row();
+            _panel = new BusPanel(main);
+            _main.Bind("ui.bus-panel.write", _panel.WriteButton, (s, e) => DoWrite());
+            _main.Bind("ui.bus-panel.read", _panel.ReadButton, (s, e) => DoRead());
+            _main.Bind("ui.bus-panel.set-address", _panel.SetAddressButton, (s, e) => DoSetAddress());
+            _main.Bind("ui.bus-panel.set-data", _panel.SetDataButton, (s, e) => DoSetData());
+            _main.Bind("ui.bus-panel.let-data-go", _panel.LetDataGoButton, (s, e) => Steps("set BD = Z"));
+            _main.Bind("ui.bus-panel.read-data", _panel.ReadDataButton, (s, e) => Steps("read BD"));
+            _main.Bind("ui.bus-panel.strobe", _panel.StrobeButton, (s, e) => DoStrobe());
             // the buttons carry the main window's named commands while this window is open
-            Closed += (s, e) => _main.Unbind(write, read, setAddress, setData, letGo, readData, strobe);
-            row1.Children.Add(Label("Bus"));
-            row1.Children.Add(_bus);
-            row1.Children.Add(Label("Address"));
-            row1.Children.Add(Address);
-            row1.Children.Add(Label("Value"));
-            row1.Children.Add(Value);
-            StackPanel row2 = Row();
-            row2.Children.Add(write);
-            row2.Children.Add(read);
-            row2.Children.Add(setAddress);
-            row2.Children.Add(setData);
-            row2.Children.Add(letGo);
-            row2.Children.Add(readData);
-            StackPanel row3 = Row();
-            row3.Children.Add(Label("Signal"));
-            row3.Children.Add(Strobe);
-            row3.Children.Add(Label("ns"));
-            row3.Children.Add(StrobeNs);
-            row3.Children.Add(strobe);
-
-            DockPanel root = new();
-            StackPanel top = new() { Orientation = Orientation.Vertical };
-            top.Children.Add(row1);
-            top.Children.Add(row2);
-            top.Children.Add(row3);
-            DockPanel.SetDock(top, Dock.Top);
-            root.Children.Add(top);
-            root.Children.Add(new Border { Margin = new Thickness(10), Child = Output });
-            Content = root;
+            Closed += (s, e) => _main.Unbind(_panel.WriteButton, _panel.ReadButton, _panel.SetAddressButton, _panel.SetDataButton, _panel.LetDataGoButton, _panel.ReadDataButton, _panel.StrobeButton);
+            Content = _panel;
         }
 
         /// <summary>
         /// The address box: 0x, 0o, 0b or decimal.
         /// </summary>
-        public TextBox Address { get; }
+        public TextBox Address => _panel.Address;
 
         /// <summary>
         /// The value box: 0x, 0o, 0b or decimal.
         /// </summary>
-        public TextBox Value { get; }
+        public TextBox Value => _panel.Value;
 
         /// <summary>
         /// The bus signal the Strobe button pulses.
         /// </summary>
-        public TextBox Strobe { get; }
+        public TextBox Strobe => _panel.Strobe;
 
         /// <summary>
         /// How long the strobe is active, in ns.
         /// </summary>
-        public TextBox StrobeNs { get; }
+        public TextBox StrobeNs => _panel.StrobeNs;
 
         /// <summary>
         /// What the last button did, or why it was refused.
         /// </summary>
-        public TextBox Output { get; }
+        public TextBox Output => _panel.Output;
 
         /// <summary>
         /// The bus picked: NORD-10 or ND-100.
         /// </summary>
-        public MachineBus Bus => _bus.SelectedIndex == 1 ? MachineBus.Nd100 : MachineBus.Nord10;
+        public MachineBus Bus => _panel.Bus;
 
         /// <summary>
         /// Picks the bus, as the box would.
@@ -132,32 +86,32 @@ namespace RetroSchematic.Desktop
         /// <param name="bus">
         /// NORD-10 or ND-100.
         /// </param>
-        public void PickBus(MachineBus bus) => _bus.SelectedIndex = bus == MachineBus.Nd100 ? 1 : 0;
+        public void PickBus(MachineBus bus) => _panel.PickBus(bus);
 
         /// <summary>
         /// Write: an IOX write of the value to the address.
         /// </summary>
-        public void DoWrite() => Steps("iox write " + Address.Text + " " + Value.Text);
+        public void DoWrite() => _panel.DoWrite();
 
         /// <summary>
         /// Read: an IOX read of the address.
         /// </summary>
-        public void DoRead() => Steps("iox read " + Address.Text);
+        public void DoRead() => _panel.DoRead();
 
         /// <summary>
         /// Set address: the address lines get the address.
         /// </summary>
-        public void DoSetAddress() => Steps("set " + AddressGroup() + " = " + Address.Text + "\nstable");
+        public void DoSetAddress() => _panel.DoSetAddress();
 
         /// <summary>
         /// Set data: BD gets the value.
         /// </summary>
-        public void DoSetData() => Steps("set BD = " + Value.Text + "\nstable");
+        public void DoSetData() => _panel.DoSetData();
 
         /// <summary>
         /// Strobe: the signal is active for the time given.
         /// </summary>
-        public void DoStrobe() => Steps("pulse " + Strobe.Text + " " + StrobeNs.Text + " ns\nstable");
+        public void DoStrobe() => _panel.DoStrobe();
 
         /// <summary>
         /// Runs steps on the main window's simulation with the bus picked, and shows what they did.
@@ -165,23 +119,6 @@ namespace RetroSchematic.Desktop
         /// <param name="script">
         /// The steps.
         /// </param>
-        public void Steps(string script)
-        {
-            Output.Text = _main.BusSteps(Bus, script);
-        }
-
-        // ND-100 has no separate address lines: the address goes on BD (ND-06.016.01 Appendix F)
-        private string AddressGroup() => Bus == MachineBus.Nd100 ? "BD" : "BA";
-
-        private static Button Make(string text, string tip)
-        {
-            Button b = new() { Content = text };
-            ToolTip.SetTip(b, tip);
-            return b;
-        }
-
-        private static StackPanel Row() => new() { Orientation = Orientation.Horizontal, Spacing = 8, Margin = new Thickness(10, 8, 10, 0) };
-
-        private static TextBlock Label(string text) => new() { Text = text, VerticalAlignment = VerticalAlignment.Center };
+        public void Steps(string script) => _panel.Steps(script);
     }
 }

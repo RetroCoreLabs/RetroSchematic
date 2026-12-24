@@ -74,6 +74,12 @@
     <Compile Include="..\RetroSchematic.Desktop\Controls\SideRows.cs" Link="Desktop\Controls\SideRows.cs" />
     <Compile Include="..\RetroSchematic.Desktop\Controls\PhotoBoard.cs" Link="Desktop\Controls\PhotoBoard.cs" />
     <Compile Include="..\RetroSchematic.Desktop\UiCommand.cs" Link="Desktop\UiCommand.cs" />
+    <!-- the simulation's signal plot and bus panel, which the desktop program shows in windows of their own -->
+    <Compile Include="..\RetroSchematic.Desktop\Controls\ISimulationHost.cs" Link="Desktop\Controls\ISimulationHost.cs" />
+    <Compile Include="..\RetroSchematic.Desktop\Controls\SignalPlotPanel.cs" Link="Desktop\Controls\SignalPlotPanel.cs" />
+    <Compile Include="..\RetroSchematic.Desktop\Controls\BusPanel.cs" Link="Desktop\Controls\BusPanel.cs" />
+    <Compile Include="..\RetroSchematic.Desktop\Controls\WaveView.cs" Link="Desktop\Controls\WaveView.cs" />
+    <Compile Include="..\RetroSchematic.Desktop\UiFonts.cs" Link="Desktop\UiFonts.cs" />
   </ItemGroup>
   <ItemGroup>
     <!-- The desktop program's own style and icon files, the one copy of them; App.axaml loads them
@@ -131,6 +137,12 @@
     <Copy SourceFiles="@(WebSheetFile)" DestinationFiles="@(WebSheetFile->'$(WebDataDir)sheets\%(RecursiveDir)%(Filename)%(Extension)')" SkipUnchangedFiles="true" />
     <!-- data/files.txt was the card list of the first step (file names only); cards.txt took its place -->
     <Delete Files="$(WebDataDir)files.txt" />
+    <!-- The command-line program's packages are fetched first: a publish of this project fetches
+         only this project's own, and on a machine that never built the command-line program (the
+         GitHub job) its build stopped with NETSDK1004, "assets file not found" (2026-12-24). The
+         fetch runs as its own step with an id of its own, so the build after it reads the project
+         again with the fetched files in place. -->
+    <MSBuild Projects="..\RetroSchematic.Cli\RetroSchematic.Cli.csproj" Targets="Restore" Properties="Configuration=$(Configuration);MSBuildRestoreSessionId=$([System.Guid]::NewGuid())" />
     <MSBuild Projects="..\RetroSchematic.Cli\RetroSchematic.Cli.csproj" Targets="Build" Properties="Configuration=$(Configuration)" />
     <!-- The three paths are written out in full with the slashes of the machine that builds: the
          text of a command is handed to the shell as it is, and a Linux shell (the GitHub job that

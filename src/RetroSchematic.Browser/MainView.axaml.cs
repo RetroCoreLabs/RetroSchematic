@@ -51,7 +51,7 @@ namespace RetroSchematic.Browser
     /// <see cref="NavHistory"/>) and by <see cref="SideRows"/>, as in the desktop window.
     /// </para>
     /// </remarks>
-    internal sealed partial class MainView : UserControl
+    internal sealed partial class MainView : UserControl, ISimulationHost
     {
         // where the data comes from (the web server in a browser, the repository's files in a test)
         private readonly IPageData _data;
@@ -92,6 +92,13 @@ namespace RetroSchematic.Browser
         private readonly Button _simPause = new() { Content = "Pause", VerticalAlignment = VerticalAlignment.Center, IsEnabled = false };
         private readonly Button _simStep = new() { Content = "Step", VerticalAlignment = VerticalAlignment.Center, IsEnabled = false };
         private readonly Button _simReset = new() { Content = "Reset", VerticalAlignment = VerticalAlignment.Center, IsEnabled = false };
+
+        // logic only: every gate answers at once, no delays; off is the desktop program's starting choice
+        private readonly ToggleButton _simLogicOnly = new() { Content = "Logic only", VerticalAlignment = VerticalAlignment.Center, IsEnabled = false };
+
+        // under the drawing: the signal plot, or the bus panel (one at a time)
+        private readonly ToggleButton _simPlot = new() { Content = "Plot", VerticalAlignment = VerticalAlignment.Center, IsEnabled = false };
+        private readonly ToggleButton _simBus = new() { Content = "Bus panel", VerticalAlignment = VerticalAlignment.Center, IsEnabled = false };
         private SheetSimulation? _simulation;
         private DispatcherTimer? _simTimer;
 
@@ -119,7 +126,16 @@ namespace RetroSchematic.Browser
         private readonly ImageView _image = new() { IsVisible = false };
 
         // the page every tab shows: the drawing control and the picture view, one of them visible
-        private readonly Panel _drawingPage = new();
+        // the drawing (or a picture) on top; under it, when asked for, the signal plot or the bus
+        // panel with a bar to drag between them
+        private readonly Grid _drawingPage = new() { RowDefinitions = new RowDefinitions("*,Auto,0") };
+        private readonly GridSplitter _simSplit = new() { Height = 4, IsVisible = false, ResizeDirection = GridResizeDirection.Rows };
+        private readonly Border _simArea = new() { IsVisible = false };
+        private SignalPlotPanel? _plot;
+        private BusPanel? _busPanel;
+
+        // the height the plot or the bus panel opens with
+        private const double SimAreaHeight = 300;
 
         // Back and Forward through the picks, traces and page changes, as in the desktop window
         private readonly NavHistory _history = new();
@@ -180,7 +196,22 @@ namespace RetroSchematic.Browser
         /// <summary>
         /// The card shown, or null before one is opened.
         /// </summary>
-        internal SheetSession? Session => _session;
+        public SheetSession? Session => _session;
+
+        /// <summary>
+        /// The simulation running on the card shown, or null when none is.
+        /// </summary>
+        public SheetSimulation? Simulation => _simulation;
+
+        /// <summary>
+        /// The signal plot under the drawing, or null until the Plot button has shown it once.
+        /// </summary>
+        internal SignalPlotPanel? Plot => _plot;
+
+        /// <summary>
+        /// The bus panel under the drawing, or null until the Bus panel button has shown it once.
+        /// </summary>
+        internal BusPanel? BusPanel => _busPanel;
 
         // the status line of the card opened last (size and times), kept in front of a picture's line
         private string _opened = "";
@@ -201,6 +232,11 @@ namespace RetroSchematic.Browser
 
             _drawingPage.Children.Add(_canvas);
             _drawingPage.Children.Add(_image);
+            Grid.SetRow(_simSplit, 1);
+            Grid.SetRow(_simArea, 2);
+            _drawingPage.Children.Add(_simSplit);
+            _drawingPage.Children.Add(_simArea);
+            _simArea.Bind(Border.BackgroundProperty, _simArea.GetResourceObservable("UiWindowBrush"));
 
             // at the right end of the tab strip: what the tab shows (the drawing, an original page, a photo)
             StackPanel tools = new() { Orientation = Orientation.Horizontal, Spacing = 8, Margin = new Thickness(8, 0) };
@@ -217,7 +253,10 @@ namespace RetroSchematic.Browser
             ToolTip.SetTip(_undo, "Take back the last change");
             ToolTip.SetTip(_redo, "Make the change taken back again");
             Tools.AddGroup("Blocks", false, _up, _wholeCard);
-            Tools.AddGroup("Simulate", false, _simRun, _simPause, _simStep, _simReset);
+            Tools.AddGroup("Simulate", false, _simRun, _simPause, _simStep, _simReset, _simLogicOnly, _simPlot, _simBus);
+            ToolTip.SetTip(_simLogicOnly, "Simulate the logic only: every gate answers at once, without delays. A running simulation starts again at 0");
+            ToolTip.SetTip(_simPlot, "Show the signal plot under the drawing: pick signals and see their levels over time");
+            ToolTip.SetTip(_simBus, "Show the bus panel under the drawing: drive the card's bus with an address and a value");
             ToolTip.SetTip(_simRun, "Start the simulation and let time go on by itself; click a connector pin or a signal to set it");
             ToolTip.SetTip(_simPause, "Stop time; the values stay on the drawing");
             ToolTip.SetTip(_simStep, "Start the simulation if none runs, then move time on by one step");
@@ -253,6 +292,9 @@ namespace RetroSchematic.Browser
             _simStep.Click += OnSimStep;
             _simReset.Click += OnSimReset;
             _canvas.SimulationClicked += OnSimClick;
+            _simLogicOnly.IsCheckedChanged += OnLogicOnlyToggled;
+            _simPlot.IsCheckedChanged += OnSimPlotToggled;
+            _simBus.IsCheckedChanged += OnSimBusToggled;
             _placeType.SelectionChanged += OnPlaceTypePicked;
             _up.Click += OnUp;
             _canvas.InstanceOpened += OnInstanceOpened;
@@ -445,6 +487,9 @@ namespace RetroSchematic.Browser
             session.DrawingChanged += OnDrawingChanged;
             session.Editor.Changed += OnCardChanged;
             FillPlaceTypes(session);
+            // the plot lists this card's signals, the bus panel starts on this card's bus
+            _plot?.Reload();
+            _busPanel?.Reload();
             // the board information shown belongs to the card before
             _boardInfo.Hide();
             // and so do the block ticks: a card just opened shows its drawing, not the whole-card plane
@@ -984,9 +1029,17 @@ namespace RetroSchematic.Browser
                 Details.ShowText("Details", session.Describe());
         }
 
-        // Run: starts the simulation if none is running and lets time go on by itself, one step every
-        // 100 ms (the desktop window's pace).
-        private void OnSimRun(object? sender, RoutedEventArgs e)
+        private void OnSimRun(object? sender, RoutedEventArgs e) => SimRun();
+
+        private void OnSimPause(object? sender, RoutedEventArgs e) => SimPause();
+
+        private void OnSimStep(object? sender, RoutedEventArgs e) => SimStep();
+
+        /// <summary>
+        /// Run: starts the simulation if none is running and lets time go on by itself, one step
+        /// every 100 ms (the desktop window's pace).
+        /// </summary>
+        public void SimRun()
         {
             if (!EnsureSimulation())
                 return;
@@ -999,20 +1052,104 @@ namespace RetroSchematic.Browser
             ShowSimButtons();
         }
 
-        // Pause: time stops; the values stay on the drawing.
-        private void OnSimPause(object? sender, RoutedEventArgs e)
+        /// <summary>
+        /// Pause: time stops; the values stay on the drawing.
+        /// </summary>
+        public void SimPause()
         {
             _simTimer?.Stop();
             ShowSimButtons();
         }
 
-        // Step: starts the simulation if none is running, then moves time on by one step.
-        private void OnSimStep(object? sender, RoutedEventArgs e)
+        /// <summary>
+        /// Step: starts the simulation if none is running, then moves time on by one step.
+        /// </summary>
+        public void SimStep()
         {
             if (!EnsureSimulation())
                 return;
             _simulation!.Step();
             AfterSimChange();
+        }
+
+        /// <summary>
+        /// Runs simulator steps for the bus panel: starts the simulation if none runs, runs the
+        /// steps, and updates the colours, Details and the plot. The same as the desktop window's.
+        /// </summary>
+        /// <param name="bus">
+        /// The bus picked in the panel.
+        /// </param>
+        /// <param name="script">
+        /// The steps.
+        /// </param>
+        /// <returns>
+        /// What the steps did, or why they were refused.
+        /// </returns>
+        public string BusSteps(MachineBus bus, string script)
+        {
+            if (!EnsureSimulation())
+                return "No card's drawing is in view.";
+            string said = _simulation!.RunBusSteps(bus, script);
+            AfterSimChange();
+            return said;
+        }
+
+        // Logic only (every gate at once) or with delays. A running simulation starts again at 0 in
+        // the new mode, as in the desktop program.
+        private void OnLogicOnlyToggled(object? sender, RoutedEventArgs e)
+        {
+            if (_simulation == null)
+                return;
+            _simulation.Sim.SetMode(SimModeChoice);
+            // starts again at 0 and clears the change and conflict records the colours read
+            _simulation.Reset();
+            AfterSimChange();
+        }
+
+        // the mode the next run uses, and the running one
+        private SimMode SimModeChoice => _simLogicOnly.IsChecked == true ? SimMode.LogicOnly : SimMode.Delays;
+
+        private void OnSimPlotToggled(object? sender, RoutedEventArgs e)
+        {
+            if (_simPlot.IsChecked == true)
+            {
+                if (_plot == null)
+                {
+                    _plot = new SignalPlotPanel(this);
+                    _plot.WireButtons();
+                }
+                // one at a time: the plot takes the bus panel's place
+                _simBus.IsChecked = false;
+                _simArea.Child = _plot;
+                _plot.Refresh();
+            }
+            ShowSimArea();
+        }
+
+        private void OnSimBusToggled(object? sender, RoutedEventArgs e)
+        {
+            if (_simBus.IsChecked == true)
+            {
+                if (_busPanel == null)
+                {
+                    _busPanel = new BusPanel(this);
+                    _busPanel.WireButtons();
+                }
+                _simPlot.IsChecked = false;
+                _simArea.Child = _busPanel;
+            }
+            ShowSimArea();
+        }
+
+        // The area under the drawing is there while one of its two buttons is down.
+        private void ShowSimArea()
+        {
+            bool on = _simPlot.IsChecked == true || _simBus.IsChecked == true;
+            if (on == _simArea.IsVisible)
+                return;
+            _simArea.IsVisible = on;
+            _simSplit.IsVisible = on;
+            _drawingPage.RowDefinitions[2].Height = new GridLength(on ? SimAreaHeight : 0);
         }
 
         private void OnSimReset(object? sender, RoutedEventArgs e) => EndSimulation("Simulation ended.");
@@ -1030,6 +1167,7 @@ namespace RetroSchematic.Browser
             _canvas.SimulationClicks = false;
             ShowSimButtons();
             ShowEditButtons();
+            _plot?.Refresh();
             if (_session != null)
                 ShowDetails(_session, _session.Selected);
         }
@@ -1072,8 +1210,7 @@ namespace RetroSchematic.Browser
                 return true;
             if (_canvas.Tool != null)
                 _canvas.Tool.Cancel();
-            // with delays, the desktop window's starting choice
-            _simulation = new SheetSimulation(_session, SimMode.Delays);
+            _simulation = new SheetSimulation(_session, SimModeChoice);
             _canvas.SimulationClicks = true;
             ShowEditButtons();
             AfterSimChange();
@@ -1099,6 +1236,7 @@ namespace RetroSchematic.Browser
             Status = _simulation.Status();
             if (_session != null && _session.Selected.Length > 0)
                 ShowDetails(_session, _session.Selected);
+            _plot?.Refresh();
             ShowSimButtons();
         }
 
@@ -1109,6 +1247,15 @@ namespace RetroSchematic.Browser
             _simRun.IsEnabled = drawing && !running;
             _simPause.IsEnabled = running;
             _simStep.IsEnabled = drawing;
+            _simLogicOnly.IsEnabled = drawing;
+            _simPlot.IsEnabled = drawing;
+            _simBus.IsEnabled = drawing;
+            // a picture is in view: the plot and the bus panel have nothing to show
+            if (!drawing)
+            {
+                _simPlot.IsChecked = false;
+                _simBus.IsChecked = false;
+            }
             _simReset.IsEnabled = _simulation != null;
         }
 

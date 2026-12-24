@@ -35,6 +35,9 @@ bottom row, theme button) is RetroFrame's, as in the desktop program.
 | **Run**, **Pause** | lets time go on by itself, one step every 100 ms, and stops it; the values stay on the drawing |
 | A click on the drawing while simulating | on a connector pin or a signal: sets it to 1, the next click to 0; its signal is picked, and Details shows a **Simulation** card with the value and, for a signal that is not known, why |
 | **Reset** | ends the simulation: the colours go, and the next Run or Step starts again at time 0 |
+| **Logic only** | simulates the logic only: every gate answers at once, without delays. A running simulation starts again at time 0 in the new mode |
+| **Plot** | shows the signal plot under the drawing: pick signals in its list and see each one's level over time; it has its own Run, Pause, Step, Zoom in, Zoom out and Fit |
+| **Bus panel** | shows the bus panel under the drawing: drive the card's bus with an address and a value (Write, Read, Set address, Set data, Let data go, Read data, Strobe); the box under the buttons says what each did |
 | **Download card** | the card as it is now, as a file in the browser's downloads, under the card's own file name |
 | **Parts** / **Signals** lists | pick by name: the same as a click on the drawing (a signal is traced), and the view moves to show it |
 | Search box | lists matching parts, signals and pins (write a pin as 11D.3) under **Found** |
@@ -56,13 +59,17 @@ names its pictures by their place beside it, so it belongs next to the card's ow
 card's pictures it has not shown yet, because a save checks that every linked picture is there.
 Opening another card, or loading the page again, drops changes that were not downloaded.
 
-The simulation is the desktop program's own (the same code), with delays. A card is read-only
-while it is simulated: Edit is refused until Reset. Opening another card ends the simulation.
+The simulation is the desktop program's own (the same code). A card is read-only while it is
+simulated: Edit is refused until Reset. Opening another card ends the simulation. The signal plot
+and the bus panel are the desktop program's own too; there each is a window, here they share the
+area under the drawing, one at a time.
+
+When the tool row is wider than the window, the last groups are behind the **more** button at its
+right end.
 
 Not in the page: the desktop program's dialogs and editors for changing a card (the part and
-signal editors, buses, blocks made from a selection, importing pages and photos), the
-simulation's other parts (the choice of logic only without delays, the signal plot, the bus
-panel), and the review and reading tools.
+signal editors, buses, blocks made from a selection, importing pages and photos), and the
+review and reading tools.
 On a board photo the page draws the boxes of the chips
 read from the drawing, each at its place in the board's grid; the chips the desktop program finds
 in the photo itself are not marked (the finder is part of the page reader, which has no browser
@@ -106,8 +113,8 @@ the disk does not work, because a browser does not load program files that way.
 The page project is built for a browser, so no test can load it. Its view (`MainView`) is
 therefore also built into the window tests (`tests/RetroSchematic.Desktop.Tests`, the same source
 file, linked in), and `BrowserPageTests` runs it there in a window without a display: the start
-and the card named in the address, a pick, the simulation, edit mode with Delete, Undo and
-Download card, a photo, and the block ticks. The tests give the view the cards and the catalogue
+and the card named in the address, a pick, the simulation with logic only, the signal plot and
+the bus panel, edit mode with Delete, Undo and Download card, a photo, and the block ticks. The tests give the view the cards and the catalogue
 from the repository through the same door a browser uses for the web server (`IPageData`).
 
 What only a browser has is not covered by those tests: the fetch over the network, the browser's
