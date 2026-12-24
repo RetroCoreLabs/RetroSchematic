@@ -2,8 +2,8 @@
   "format": "nd-netlist",
   "formatVersion": 1,
   "file": {
-    "revision": 4,
-    "modified": "2026-11-29T22:43:12Z"
+    "revision": 5,
+    "modified": "2026-12-24T05:12:37Z"
   },
   "sheet": {
     "id": "2A48",
@@ -69,42 +69,64 @@
   "reviewBoxes": [
     {
       "source": 1,
-      "x": 2125,
-      "y": 826,
-      "width": 90,
-      "height": 679,
+      "x": 2127,
+      "y": 913,
+      "width": 94,
+      "height": 188,
       "kind": "chip",
       "code": "16B",
       "type": "7474",
       "score": 0.821,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "half of a 7474, 7474 written in the box",
+      "found": {
+        "x": 2125,
+        "y": 826,
+        "width": 90,
+        "height": 679
+      }
     },
     {
       "source": 1,
-      "x": 1799,
-      "y": 1570,
-      "width": 96,
-      "height": 488,
+      "x": 1801,
+      "y": 1628,
+      "width": 95,
+      "height": 364,
       "kind": "chip",
       "code": "13C",
-      "type": "7475",
+      "type": "74175",
+      "readBy": "a person, 2026-12-24",
       "score": 0.851,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "74175 written in the box; the parts list has only 1 pk 74175 but 18A and 13C both carry it",
+      "found": {
+        "x": 1799,
+        "y": 1570,
+        "width": 96,
+        "height": 488
+      }
     },
     {
       "source": 1,
-      "x": 1116,
-      "y": 301,
-      "width": 108,
-      "height": 418,
+      "x": 1121,
+      "y": 327,
+      "width": 95,
+      "height": 363,
       "kind": "chip",
       "code": "18A",
       "type": "74175",
       "score": 0.598,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "74175 written in the box; the parts list has only 1 pk 74175 but 18A and 13C both carry it",
+      "found": {
+        "x": 1116,
+        "y": 301,
+        "width": 108,
+        "height": 418
+      }
     },
     {
       "source": 1,
@@ -115,7 +137,8 @@
       "kind": "chip",
       "score": 0.596,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "rejected",
+      "comment": "no symbol here: covers signal names and text between the one-shots"
     },
     {
       "source": 1,
@@ -126,7 +149,8 @@
       "kind": "chip",
       "score": 0.855,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "rejected",
+      "comment": "no symbol here: covers signal names and text between the one-shots"
     },
     {
       "source": 1,
@@ -137,9 +161,12 @@
       "kind": "gate",
       "gate": "other",
       "code": "16B",
+      "type": "7474",
+      "readBy": "carried from chip box 1 at 16B, settled by a person",
       "score": 0.312,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "rejected",
+      "comment": "chip 16B found as a gate; the chip has its own chip box"
     },
     {
       "source": 1,
@@ -150,33 +177,56 @@
       "kind": "gate",
       "gate": "other",
       "code": "16B",
+      "type": "7474",
+      "readBy": "carried from chip box 1 at 16B, settled by a person",
       "score": 0.473,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "rejected",
+      "comment": "chip 16B found as a gate; the chip has its own chip box"
     },
     {
       "source": 1,
-      "x": 2958,
-      "y": 270,
-      "width": 65,
-      "height": 183,
+      "x": 2959,
+      "y": 192,
+      "width": 64,
+      "height": 334,
       "kind": "gate",
       "gate": "and-or-invert",
+      "code": "16C",
+      "type": "74S64",
+      "readBy": "a person, 2026-12-24",
       "score": 0.835,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "AND-OR-INVERT, 74S64 written under the symbol",
+      "found": {
+        "x": 2958,
+        "y": 270,
+        "width": 65,
+        "height": 183
+      }
     },
     {
       "source": 1,
-      "x": 1416,
-      "y": 1763,
-      "width": 61,
-      "height": 189,
+      "x": 1413,
+      "y": 1689,
+      "width": 65,
+      "height": 330,
       "kind": "gate",
       "gate": "and-or-invert",
+      "code": "13B",
+      "type": "74S64",
+      "readBy": "a person, 2026-12-24",
       "score": 0.836,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "AND-OR-INVERT, 74S64 written under the symbol",
+      "found": {
+        "x": 1416,
+        "y": 1763,
+        "width": 61,
+        "height": 189
+      }
     },
     {
       "source": 1,
@@ -189,7 +239,8 @@
       "code": "9A",
       "score": 0.63,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "rejected",
+      "comment": "a piece of chip 9A found as a gate; the chip has its own chip box"
     },
     {
       "source": 1,
@@ -202,7 +253,8 @@
       "code": "1A",
       "score": 0.72,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "rejected",
+      "comment": "a piece of chip 11A found as a gate; the chip has its own chip box"
     },
     {
       "source": 1,
@@ -215,7 +267,8 @@
       "code": "9B",
       "score": 0.546,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "rejected",
+      "comment": "a piece of chip 9B found as a gate; the chip has its own chip box"
     },
     {
       "source": 1,
@@ -228,20 +281,30 @@
       "code": "7A",
       "score": 0.617,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "rejected",
+      "comment": "a piece of chip 7A found as a gate; the chip has its own chip box"
     },
     {
       "source": 1,
       "x": 2398,
-      "y": 2201,
-      "width": 63,
+      "y": 2204,
+      "width": 64,
       "height": 66,
       "kind": "gate",
       "gate": "and",
       "code": "11C",
+      "type": "7408",
+      "readBy": "a person, 2026-12-24",
       "score": 0.402,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "AND gate; type from the parts list",
+      "found": {
+        "x": 2398,
+        "y": 2201,
+        "width": 63,
+        "height": 66
+      }
     },
     {
       "source": 1,
@@ -254,7 +317,8 @@
       "code": "1A",
       "score": 0.641,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "rejected",
+      "comment": "a piece of chip 11A found as a gate; the chip has its own chip box"
     },
     {
       "source": 1,
@@ -267,31 +331,52 @@
       "code": "7B",
       "score": 0.711,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "rejected",
+      "comment": "a piece of chip 7B found as a gate; the chip has its own chip box"
     },
     {
       "source": 1,
-      "x": 1657,
-      "y": 1715,
-      "width": 58,
-      "height": 69,
+      "x": 1653,
+      "y": 1719,
+      "width": 63,
+      "height": 65,
       "kind": "gate",
       "gate": "and",
+      "code": "11C",
+      "type": "7408",
+      "readBy": "a person, 2026-12-24",
       "score": 0.387,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "AND gate; type from the parts list",
+      "found": {
+        "x": 1657,
+        "y": 1715,
+        "width": 58,
+        "height": 69
+      }
     },
     {
       "source": 1,
-      "x": 1657,
-      "y": 1835,
-      "width": 57,
-      "height": 69,
+      "x": 1654,
+      "y": 1836,
+      "width": 63,
+      "height": 68,
       "kind": "gate",
       "gate": "and",
+      "code": "11C",
+      "type": "7408",
+      "readBy": "a person, 2026-12-24",
       "score": 0.332,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "AND gate; type from the parts list",
+      "found": {
+        "x": 1657,
+        "y": 1835,
+        "width": 57,
+        "height": 69
+      }
     },
     {
       "source": 1,
@@ -304,7 +389,8 @@
       "code": "9B",
       "score": 0.816,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "rejected",
+      "comment": "a piece of chip 7B found as a gate; the chip has its own chip box"
     },
     {
       "source": 1,
@@ -317,7 +403,8 @@
       "code": "7B",
       "score": 0.465,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "rejected",
+      "comment": "a piece of chip 7B found as a gate; the chip has its own chip box"
     },
     {
       "source": 1,
@@ -330,7 +417,8 @@
       "code": "7A",
       "score": 0.787,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "rejected",
+      "comment": "a piece of chip 7A found as a gate; the chip has its own chip box"
     },
     {
       "source": 1,
@@ -343,7 +431,8 @@
       "code": "9B",
       "score": 0.691,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "rejected",
+      "comment": "a piece of chip 9B found as a gate; the chip has its own chip box"
     },
     {
       "source": 1,
@@ -356,7 +445,8 @@
       "code": "9A",
       "score": 0.507,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "rejected",
+      "comment": "a piece of chip 9A found as a gate; the chip has its own chip box"
     },
     {
       "source": 1,
@@ -369,7 +459,8 @@
       "code": "7A",
       "score": 0.91,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "rejected",
+      "comment": "a piece of chip 7A found as a gate; the chip has its own chip box"
     },
     {
       "source": 1,
@@ -382,7 +473,8 @@
       "code": "9B",
       "score": 0.684,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "rejected",
+      "comment": "a piece of chip 9B found as a gate; the chip has its own chip box"
     },
     {
       "source": 1,
@@ -395,7 +487,8 @@
       "code": "7B",
       "score": 0.598,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "rejected",
+      "comment": "a piece of chip 7B found as a gate; the chip has its own chip box"
     },
     {
       "source": 1,
@@ -408,7 +501,8 @@
       "code": "1A",
       "score": 0.679,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "rejected",
+      "comment": "a piece of chip 11A found as a gate; the chip has its own chip box"
     },
     {
       "source": 1,
@@ -421,7 +515,8 @@
       "code": "1A",
       "score": 0.553,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "rejected",
+      "comment": "a piece of chip 11A found as a gate; the chip has its own chip box"
     },
     {
       "source": 1,
@@ -434,7 +529,8 @@
       "code": "7B",
       "score": 0.872,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "rejected",
+      "comment": "a piece of chip 9B found as a gate; the chip has its own chip box"
     },
     {
       "source": 1,
@@ -447,7 +543,8 @@
       "code": "9A",
       "score": 0.851,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "rejected",
+      "comment": "a piece of chip 9A found as a gate; the chip has its own chip box"
     },
     {
       "source": 1,
@@ -460,7 +557,8 @@
       "code": "9B",
       "score": 0.895,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "rejected",
+      "comment": "a piece of chip 9B found as a gate; the chip has its own chip box"
     },
     {
       "source": 1,
@@ -473,20 +571,30 @@
       "code": "7A",
       "score": 0.65,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "rejected",
+      "comment": "a piece of chip 7A found as a gate; the chip has its own chip box"
     },
     {
       "source": 1,
-      "x": 3072,
-      "y": 671,
-      "width": 59,
-      "height": 55,
+      "x": 3081,
+      "y": 667,
+      "width": 63,
+      "height": 67,
       "kind": "gate",
       "gate": "and",
       "code": "11C",
+      "type": "7408",
+      "readBy": "a person, 2026-12-24",
       "score": 0.514,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "AND gate; type from the parts list",
+      "found": {
+        "x": 3072,
+        "y": 671,
+        "width": 59,
+        "height": 55
+      }
     },
     {
       "source": 1,
@@ -499,7 +607,8 @@
       "code": "9A",
       "score": 0.903,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "rejected",
+      "comment": "a piece of chip 9A found as a gate; the chip has its own chip box"
     },
     {
       "source": 1,
@@ -512,20 +621,30 @@
       "code": "7B",
       "score": 0.907,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "rejected",
+      "comment": "a piece of chip 7B found as a gate; the chip has its own chip box"
     },
     {
       "source": 1,
-      "x": 2573,
-      "y": 1114,
-      "width": 42,
-      "height": 73,
+      "x": 2575,
+      "y": 1119,
+      "width": 35,
+      "height": 67,
       "kind": "gate",
       "gate": "nand",
       "code": "2A",
+      "type": "7400",
+      "readBy": "a person, 2026-12-24",
       "score": 0.853,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "NAND gate; type from the parts list",
+      "found": {
+        "x": 2573,
+        "y": 1114,
+        "width": 42,
+        "height": 73
+      }
     },
     {
       "source": 1,
@@ -538,32 +657,52 @@
       "code": "5A",
       "score": 0.337,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "rejected",
+      "comment": "covers a pin number and wire beside gate 5A, not the gate; the gate has its own box"
     },
     {
       "source": 1,
-      "x": 2638,
-      "y": 1303,
-      "width": 34,
-      "height": 85,
+      "x": 2636,
+      "y": 1296,
+      "width": 33,
+      "height": 91,
       "kind": "gate",
       "gate": "nand",
+      "code": "19C",
+      "type": "7410",
+      "readBy": "a person, 2026-12-24",
       "score": 0.739,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "three-input NAND gate; type from the parts list",
+      "found": {
+        "x": 2638,
+        "y": 1303,
+        "width": 34,
+        "height": 85
+      }
     },
     {
       "source": 1,
-      "x": 2426,
-      "y": 2037,
-      "width": 41,
-      "height": 68,
+      "x": 2429,
+      "y": 2036,
+      "width": 33,
+      "height": 63,
       "kind": "gate",
       "gate": "nor",
-      "code": "4D",
+      "code": "4B",
+      "type": "7402",
+      "readBy": "a person, 2026-12-24",
       "score": 0.55,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "NOR gate; type from the parts list",
+      "found": {
+        "x": 2426,
+        "y": 2037,
+        "width": 41,
+        "height": 68
+      }
     },
     {
       "source": 1,
@@ -576,7 +715,8 @@
       "code": "7A",
       "score": 0.703,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "rejected",
+      "comment": "a piece of chip 7A found as a gate; the chip has its own chip box"
     },
     {
       "source": 1,
@@ -589,7 +729,8 @@
       "code": "9A",
       "score": 0.6,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "rejected",
+      "comment": "a piece of chip 9A found as a gate; the chip has its own chip box"
     },
     {
       "source": 1,
@@ -602,45 +743,74 @@
       "code": "7B",
       "score": 0.638,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "rejected",
+      "comment": "a piece of chip 7B found as a gate; the chip has its own chip box"
     },
     {
       "source": 1,
-      "x": 487,
-      "y": 2177,
-      "width": 39,
-      "height": 68,
+      "x": 492,
+      "y": 2180,
+      "width": 34,
+      "height": 62,
       "kind": "gate",
       "gate": "not",
       "code": "11B",
+      "type": "7414",
+      "readBy": "a person, 2026-12-24",
       "score": 0.308,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "inverter, no type in the box; the parts list has 3 pk 7414 and no other inverter",
+      "found": {
+        "x": 487,
+        "y": 2177,
+        "width": 39,
+        "height": 68
+      }
     },
     {
       "source": 1,
-      "x": 2428,
-      "y": 1895,
-      "width": 36,
-      "height": 70,
+      "x": 2427,
+      "y": 1897,
+      "width": 35,
+      "height": 67,
       "kind": "gate",
       "gate": "nor",
       "code": "4B",
+      "type": "7402",
+      "readBy": "a person, 2026-12-24",
       "score": 0.831,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "NOR gate; type from the parts list",
+      "found": {
+        "x": 2428,
+        "y": 1895,
+        "width": 36,
+        "height": 70
+      }
     },
     {
       "source": 1,
-      "x": 1088,
-      "y": 2174,
+      "x": 1089,
+      "y": 2173,
       "width": 34,
-      "height": 73,
+      "height": 71,
       "kind": "gate",
       "gate": "nand",
+      "code": "2A",
+      "type": "7400",
+      "readBy": "a person, 2026-12-24",
       "score": 0.866,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "NAND gate; type from the parts list",
+      "found": {
+        "x": 1088,
+        "y": 2174,
+        "width": 34,
+        "height": 73
+      }
     },
     {
       "source": 1,
@@ -653,72 +823,118 @@
       "code": "1A",
       "score": 0.527,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "rejected",
+      "comment": "a piece of chip 11A found as a gate; the chip has its own chip box"
     },
     {
       "source": 1,
-      "x": 2428,
-      "y": 1576,
-      "width": 29,
-      "height": 82,
+      "x": 2425,
+      "y": 1572,
+      "width": 36,
+      "height": 93,
       "kind": "gate",
       "gate": "nor",
       "code": "9C",
+      "type": "7427",
+      "readBy": "a person, 2026-12-24",
       "score": 0.639,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "three-input NOR gate; type from the parts list",
+      "found": {
+        "x": 2428,
+        "y": 1576,
+        "width": 29,
+        "height": 82
+      }
     },
     {
       "source": 1,
-      "x": 548,
+      "x": 547,
       "y": 1291,
       "width": 35,
-      "height": 65,
+      "height": 67,
       "kind": "gate",
       "gate": "nor",
       "code": "7C",
+      "type": "7402",
+      "readBy": "a person, 2026-12-24",
       "score": 0.77,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "NOR gate; type from the parts list",
+      "found": {
+        "x": 548,
+        "y": 1291,
+        "width": 35,
+        "height": 65
+      }
     },
     {
       "source": 1,
-      "x": 1714,
-      "y": 2163,
-      "width": 35,
-      "height": 63,
+      "x": 1713,
+      "y": 2162,
+      "width": 36,
+      "height": 64,
       "kind": "gate",
       "gate": "not",
       "code": "5A",
+      "type": "7414",
+      "readBy": "a person, 2026-12-24",
       "score": 0.543,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "inverter, no type in the box; the parts list has 3 pk 7414 and no other inverter",
+      "found": {
+        "x": 1714,
+        "y": 2163,
+        "width": 35,
+        "height": 63
+      }
     },
     {
       "source": 1,
-      "x": 2911,
+      "x": 2908,
       "y": 1713,
-      "width": 33,
-      "height": 66,
+      "width": 34,
+      "height": 65,
       "kind": "gate",
       "gate": "not",
       "code": "18C",
+      "type": "7414",
+      "readBy": "a person, 2026-12-24",
       "score": 0.559,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "inverter, no type in the box; the parts list has 3 pk 7414 and no other inverter",
+      "found": {
+        "x": 2911,
+        "y": 1713,
+        "width": 33,
+        "height": 66
+      }
     },
     {
       "source": 1,
-      "x": 1627,
-      "y": 2159,
+      "x": 1626,
+      "y": 2125,
       "width": 31,
-      "height": 70,
+      "height": 114,
       "kind": "gate",
       "gate": "nor",
       "code": "9C",
+      "type": "7427",
+      "readBy": "a person, 2026-12-24",
       "score": 0.535,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "three-input NOR gate; type from the parts list",
+      "found": {
+        "x": 1627,
+        "y": 2159,
+        "width": 31,
+        "height": 70
+      }
     },
     {
       "source": 1,
@@ -731,228 +947,550 @@
       "code": "9B",
       "score": 0.515,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "rejected",
+      "comment": "a piece of chip 9B found as a gate; the chip has its own chip box"
     },
     {
       "source": 1,
-      "x": 1565,
-      "y": 1603,
-      "width": 34,
-      "height": 62,
+      "x": 1563,
+      "y": 1600,
+      "width": 36,
+      "height": 65,
       "kind": "gate",
       "gate": "nor",
       "code": "7C",
+      "type": "7402",
+      "readBy": "a person, 2026-12-24",
       "score": 0.753,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "NOR gate; type from the parts list",
+      "found": {
+        "x": 1565,
+        "y": 1603,
+        "width": 34,
+        "height": 62
+      }
     },
     {
       "source": 1,
-      "x": 459,
-      "y": 1460,
-      "width": 39,
-      "height": 53,
+      "x": 456,
+      "y": 1449,
+      "width": 34,
+      "height": 70,
       "kind": "gate",
       "gate": "not",
       "code": "5A",
+      "type": "7414",
+      "readBy": "a person, 2026-12-24",
       "score": 0.558,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "inverter, no type in the box; the parts list has 3 pk 7414 and no other inverter",
+      "found": {
+        "x": 459,
+        "y": 1460,
+        "width": 39,
+        "height": 53
+      }
     },
     {
       "source": 1,
-      "x": 279,
-      "y": 1135,
-      "width": 38,
-      "height": 54,
+      "x": 277,
+      "y": 1126,
+      "width": 36,
+      "height": 72,
       "kind": "gate",
       "gate": "not",
       "code": "11B",
+      "type": "7414",
+      "readBy": "a person, 2026-12-24",
       "score": 0.745,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "inverter, no type in the box; the parts list has 3 pk 7414 and no other inverter",
+      "found": {
+        "x": 279,
+        "y": 1135,
+        "width": 38,
+        "height": 54
+      }
     },
     {
       "source": 1,
-      "x": 2430,
-      "y": 1747,
-      "width": 32,
-      "height": 64,
+      "x": 2428,
+      "y": 1743,
+      "width": 33,
+      "height": 70,
       "kind": "gate",
       "gate": "nor",
       "code": "4B",
+      "type": "7402",
+      "readBy": "a person, 2026-12-24",
       "score": 0.766,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "NOR gate; type from the parts list",
+      "found": {
+        "x": 2430,
+        "y": 1747,
+        "width": 32,
+        "height": 64
+      }
     },
     {
       "source": 1,
-      "x": 1738,
-      "y": 560,
-      "width": 39,
-      "height": 52,
+      "x": 1737,
+      "y": 554,
+      "width": 35,
+      "height": 68,
       "kind": "gate",
       "gate": "not",
       "code": "5A",
+      "type": "7414",
+      "readBy": "a person, 2026-12-24",
       "score": 0.556,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "inverter, no type in the box; the parts list has 3 pk 7414 and no other inverter",
+      "found": {
+        "x": 1738,
+        "y": 560,
+        "width": 39,
+        "height": 52
+      }
     },
     {
       "source": 1,
       "x": 3113,
-      "y": 880,
-      "width": 33,
-      "height": 61,
+      "y": 877,
+      "width": 34,
+      "height": 67,
       "kind": "gate",
       "gate": "nor",
       "code": "4B",
+      "type": "7402",
+      "readBy": "a person, 2026-12-24",
       "score": 0.743,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "NOR gate; type from the parts list",
+      "found": {
+        "x": 3113,
+        "y": 880,
+        "width": 33,
+        "height": 61
+      }
     },
     {
       "source": 1,
-      "x": 1715,
-      "y": 1331,
-      "width": 32,
-      "height": 62,
+      "x": 1712,
+      "y": 1329,
+      "width": 35,
+      "height": 67,
       "kind": "gate",
       "gate": "not",
       "code": "18C",
+      "type": "7414",
+      "readBy": "a person, 2026-12-24",
       "score": 0.591,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "inverter, no type in the box; the parts list has 3 pk 7414 and no other inverter",
+      "found": {
+        "x": 1715,
+        "y": 1331,
+        "width": 32,
+        "height": 62
+      }
     },
     {
       "source": 1,
-      "x": 907,
-      "y": 1133,
-      "width": 38,
-      "height": 52,
+      "x": 905,
+      "y": 1126,
+      "width": 34,
+      "height": 69,
       "kind": "gate",
       "gate": "not",
       "code": "11B",
+      "type": "7414",
+      "readBy": "a person, 2026-12-24",
       "score": 0.529,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "inverter, no type in the box; the parts list has 3 pk 7414 and no other inverter",
+      "found": {
+        "x": 907,
+        "y": 1133,
+        "width": 38,
+        "height": 52
+      }
     },
     {
       "source": 1,
-      "x": 2727,
-      "y": 1316,
-      "width": 37,
-      "height": 53,
+      "x": 2725,
+      "y": 1311,
+      "width": 36,
+      "height": 67,
       "kind": "gate",
       "gate": "not",
       "code": "5A",
+      "type": "7414",
+      "readBy": "a person, 2026-12-24",
       "score": 0.554,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "inverter, no type in the box; the parts list has 3 pk 7414 and no other inverter",
+      "found": {
+        "x": 2727,
+        "y": 1316,
+        "width": 37,
+        "height": 53
+      }
     },
     {
       "source": 1,
       "x": 1565,
-      "y": 1855,
-      "width": 36,
-      "height": 54,
+      "y": 1848,
+      "width": 33,
+      "height": 72,
       "kind": "gate",
       "gate": "not",
       "code": "11B",
+      "type": "7414",
+      "readBy": "a person, 2026-12-24",
       "score": 0.546,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "inverter, no type in the box; the parts list has 3 pk 7414 and no other inverter",
+      "found": {
+        "x": 1565,
+        "y": 1855,
+        "width": 36,
+        "height": 54
+      }
     },
     {
       "source": 1,
-      "x": 548,
-      "y": 1521,
-      "width": 36,
-      "height": 52,
+      "x": 546,
+      "y": 1517,
+      "width": 35,
+      "height": 65,
       "kind": "gate",
       "gate": "not",
       "code": "5A",
+      "type": "7414",
+      "readBy": "a person, 2026-12-24",
       "score": 0.521,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "inverter, no type in the box; the parts list has 3 pk 7414 and no other inverter",
+      "found": {
+        "x": 548,
+        "y": 1521,
+        "width": 36,
+        "height": 52
+      }
     },
     {
       "source": 1,
-      "x": 1714,
-      "y": 1159,
+      "x": 1711,
+      "y": 1153,
       "width": 33,
-      "height": 55,
+      "height": 67,
       "kind": "gate",
       "gate": "not",
       "code": "18C",
+      "type": "7414",
+      "readBy": "a person, 2026-12-24",
       "score": 0.671,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "inverter, no type in the box; the parts list has 3 pk 7414 and no other inverter",
+      "found": {
+        "x": 1714,
+        "y": 1159,
+        "width": 33,
+        "height": 55
+      }
     },
     {
       "source": 1,
-      "x": 2545,
-      "y": 676,
-      "width": 34,
-      "height": 53,
+      "x": 2542,
+      "y": 671,
+      "width": 35,
+      "height": 67,
       "kind": "gate",
       "gate": "not",
       "code": "11B",
+      "type": "7414",
+      "readBy": "a person, 2026-12-24",
       "score": 0.575,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "inverter, no type in the box; the parts list has 3 pk 7414 and no other inverter",
+      "found": {
+        "x": 2545,
+        "y": 676,
+        "width": 34,
+        "height": 53
+      }
     },
     {
       "source": 1,
-      "x": 2908,
-      "y": 1541,
+      "x": 2906,
+      "y": 1533,
       "width": 35,
-      "height": 51,
+      "height": 66,
       "kind": "gate",
       "gate": "not",
       "code": "18C",
+      "type": "7414",
+      "readBy": "a person, 2026-12-24",
       "score": 0.675,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "inverter, no type in the box; the parts list has 3 pk 7414 and no other inverter",
+      "found": {
+        "x": 2908,
+        "y": 1541,
+        "width": 35,
+        "height": 51
+      }
     },
     {
       "source": 1,
-      "x": 2875,
-      "y": 903,
-      "width": 37,
-      "height": 46,
+      "x": 2873,
+      "y": 889,
+      "width": 36,
+      "height": 71,
       "kind": "gate",
       "gate": "not",
       "code": "11B",
+      "type": "7414",
+      "readBy": "a person, 2026-12-24",
       "score": 0.697,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "inverter, no type in the box; the parts list has 3 pk 7414 and no other inverter",
+      "found": {
+        "x": 2875,
+        "y": 903,
+        "width": 37,
+        "height": 46
+      }
     },
     {
       "source": 1,
-      "x": 2910,
-      "y": 1452,
-      "width": 32,
-      "height": 53,
+      "x": 2906,
+      "y": 1445,
+      "width": 36,
+      "height": 65,
       "kind": "gate",
       "gate": "not",
       "code": "18C",
+      "type": "7414",
+      "readBy": "a person, 2026-12-24",
       "score": 0.647,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "inverter, no type in the box; the parts list has 3 pk 7414 and no other inverter",
+      "found": {
+        "x": 2910,
+        "y": 1452,
+        "width": 32,
+        "height": 53
+      }
     },
     {
       "source": 1,
-      "x": 2910,
-      "y": 1629,
-      "width": 33,
-      "height": 51,
+      "x": 2906,
+      "y": 1622,
+      "width": 36,
+      "height": 66,
       "kind": "gate",
       "gate": "not",
-      "code": "8C",
+      "code": "18C",
+      "type": "7414",
+      "readBy": "a person, 2026-12-24",
       "score": 0.688,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "inverter, no type in the box; the parts list has 3 pk 7414 and no other inverter",
+      "found": {
+        "x": 2910,
+        "y": 1629,
+        "width": 33,
+        "height": 51
+      }
+    },
+    {
+      "source": 1,
+      "x": 454,
+      "y": 207,
+      "width": 65,
+      "height": 362,
+      "kind": "chip",
+      "code": "9A",
+      "type": "8098",
+      "readBy": "a person, 2026-12-24",
+      "score": 0,
+      "state": "added",
+      "comment": "no type in the box; the parts list has 5 pk 8098 and no other bus driver"
+    },
+    {
+      "source": 1,
+      "x": 1470,
+      "y": 201,
+      "width": 65,
+      "height": 365,
+      "kind": "chip",
+      "code": "7A",
+      "type": "8098",
+      "readBy": "a person, 2026-12-24",
+      "score": 0,
+      "state": "added",
+      "comment": "no type in the box; the parts list has 5 pk 8098 and no other bus driver"
+    },
+    {
+      "source": 1,
+      "x": 2125,
+      "y": 196,
+      "width": 64,
+      "height": 368,
+      "kind": "chip",
+      "code": "11A",
+      "type": "8098",
+      "readBy": "a person, 2026-12-24",
+      "score": 0,
+      "state": "added",
+      "comment": "no type in the box; the parts list has 5 pk 8098 and no other bus driver"
+    },
+    {
+      "source": 1,
+      "x": 455,
+      "y": 684,
+      "width": 64,
+      "height": 241,
+      "kind": "chip",
+      "code": "9B",
+      "type": "8098",
+      "readBy": "a person, 2026-12-24",
+      "score": 0,
+      "state": "added",
+      "comment": "the upper four drivers of this drawn box, marked 9B at the top; the lower two are marked 7B; no type in the box; the parts list has 5 pk 8098 and no other bus driver"
+    },
+    {
+      "source": 1,
+      "x": 455,
+      "y": 921,
+      "width": 64,
+      "height": 125,
+      "kind": "chip",
+      "code": "7B",
+      "type": "8098",
+      "readBy": "a person, 2026-12-24",
+      "score": 0,
+      "state": "added",
+      "comment": "the lower two drivers of this drawn box, marked 7B at the bottom; the upper four are marked 9B; no type in the box; the parts list has 5 pk 8098 and no other bus driver"
+    },
+    {
+      "source": 1,
+      "x": 1470,
+      "y": 679,
+      "width": 65,
+      "height": 243,
+      "kind": "chip",
+      "code": "7B",
+      "type": "8098",
+      "readBy": "a person, 2026-12-24",
+      "score": 0,
+      "state": "added",
+      "comment": "the upper four drivers of this drawn box, marked 7B at the top; the lower two are marked 9B; no type in the box; the parts list has 5 pk 8098 and no other bus driver"
+    },
+    {
+      "source": 1,
+      "x": 1472,
+      "y": 918,
+      "width": 63,
+      "height": 124,
+      "kind": "chip",
+      "code": "9B",
+      "type": "8098",
+      "readBy": "a person, 2026-12-24",
+      "score": 0,
+      "state": "added",
+      "comment": "the lower two drivers of this drawn box, marked 9B at the bottom; the upper four are marked 7B; no type in the box; the parts list has 5 pk 8098 and no other bus driver"
+    },
+    {
+      "source": 1,
+      "x": 2128,
+      "y": 1213,
+      "width": 93,
+      "height": 184,
+      "kind": "chip",
+      "code": "16B",
+      "type": "7474",
+      "readBy": "a person, 2026-12-24",
+      "score": 0,
+      "state": "added",
+      "comment": "half of a 7474, 7474 written in the box"
+    },
+    {
+      "source": 1,
+      "x": 757,
+      "y": 1333,
+      "width": 95,
+      "height": 188,
+      "kind": "chip",
+      "code": "2C",
+      "type": "74123",
+      "readBy": "a person, 2026-12-24",
+      "score": 0,
+      "state": "added",
+      "comment": "half of a 74123, no type in the box; type from the parts list"
+    },
+    {
+      "source": 1,
+      "x": 1204,
+      "y": 1331,
+      "width": 93,
+      "height": 184,
+      "kind": "chip",
+      "code": "2C",
+      "type": "74123",
+      "readBy": "a person, 2026-12-24",
+      "score": 0,
+      "state": "added",
+      "comment": "half of a 74123, no type in the box; type from the parts list"
+    },
+    {
+      "source": 1,
+      "x": 458,
+      "y": 1785,
+      "width": 95,
+      "height": 184,
+      "kind": "chip",
+      "code": "4C",
+      "type": "74123",
+      "readBy": "a person, 2026-12-24",
+      "score": 0,
+      "state": "added",
+      "comment": "half of a 74123, no type in the box; type from the parts list"
+    },
+    {
+      "source": 1,
+      "x": 759,
+      "y": 1783,
+      "width": 93,
+      "height": 183,
+      "kind": "chip",
+      "code": "4C",
+      "type": "74123",
+      "readBy": "a person, 2026-12-24",
+      "score": 0,
+      "state": "added",
+      "comment": "half of a 74123, no type in the box; type from the parts list"
     }
   ]
 }
