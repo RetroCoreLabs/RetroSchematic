@@ -1,0 +1,93 @@
+<Project Sdk="Microsoft.NET.Sdk.WebAssembly">
+  <!--
+    RetroSchematic in a web browser: the same Avalonia drawing control and picture view as the
+    desktop program (their source files are linked in below, not copied), in one page, read-only.
+    The page is static files, so it can be served from GitHub Pages.
+
+    Not in RetroSchematic.slnx yet: building it needs the .NET "wasm-tools" workload, which the
+    build workflow does not install. Build it on its own:
+
+        dotnet publish RetroSchematic.Browser -c Release -nodeReuse:false
+
+    The page is then in bin/Release/net10.0-browser/publish/wwwroot, with the cards and the
+    catalogue beside it in data/ (the WebData target below).
+
+    Left out on purpose: the page reader (ONNX Runtime has no browser build in its .NET package)
+    and the MCP server (a web page cannot listen on a port).
+  -->
+  <PropertyGroup>
+    <TargetFramework>net10.0-browser</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>RetroSchematic.Browser</RootNamespace>
+    <AssemblyName>RetroSchematic.Browser</AssemblyName>
+    <!-- the JavaScript import and export code the compiler writes needs it -->
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
+    <!-- Published with every library whole, as the desktop program is. The publish step that strips
+         unused code out of the download ("trimming") was tried on 2026-12-24 and reports two real
+         problems, so it is off until both are fixed where they are (docs/BUGS.md B56):
+           - RetroFrame.Avalonia, ThemeManager.LoadAppColourFiles reads JSON through reflection
+             (IL2026): stripped, reading a user's own colour file could fail;
+           - Avalonia.Controls.DataGrid, TypeHelper.GetPropertyOrIndexer finds properties by name
+             through reflection (IL2070): stripped, a grid column could lose its property.
+         The cost of leaving it off is a bigger download. -->
+    <PublishTrimmed>false</PublishTrimmed>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- the same Avalonia version as the desktop program -->
+    <PackageReference Include="Avalonia.Browser" Version="12.1.3" />
+    <PackageReference Include="Avalonia.Controls.DataGrid" Version="12.1.2" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="12.1.3" />
+    <PackageReference Include="Avalonia.Fonts.Inter" Version="12.1.3" />
+    <PackageReference Include="RetroFrame.Avalonia" Version="0.1.0-local.*" />
+    <!-- No PDF reader in the page (docs/BUGS.md B57). RetroSchematic.Render brings PDFtoImage, whose
+         browser build brings this package: PDFium as a native library, plus a build setting
+         (WasmEnableExceptionHandling=false) that switches the whole page to the older way of
+         handling errors. Avalonia's drawing engine (SkiaSharp 3.119.4) is built for the newer way,
+         and the link then fails with "undefined symbol: __wasm_longjmp" (measured 2026-12-24 with
+         llvm-nm: pdfium.a asks for emscripten_longjmp, libSkiaSharp.a for __wasm_longjmp). Naming
+         the package here with its assets left out keeps both the library and the setting out.
+         Every page of every card in src/sheets is a PNG or JPG picture; a PDF page would get a
+         plain message from MainView and, if rendering were called, a loud "library not found". -->
+    <PackageReference Include="Sungaila.PDFium.BlazorWebAssembly" Version="134.0.6982" ExcludeAssets="all" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\RetroSchematic.Model\RetroSchematic.Model.csproj" />
+    <ProjectReference Include="..\RetroSchematic.Render\RetroSchematic.Render.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- The desktop program's own controls, the one copy of them: a change there is a change here. -->
+    <Compile Include="..\RetroSchematic.Desktop\Controls\SchematicCanvas.cs" Link="Desktop\Controls\SchematicCanvas.cs" />
+    <Compile Include="..\RetroSchematic.Desktop\Controls\ImageView.cs" Link="Desktop\Controls\ImageView.cs" />
+    <Compile Include="..\RetroSchematic.Desktop\Controls\FindMark.cs" Link="Desktop\Controls\FindMark.cs" />
+    <Compile Include="..\RetroSchematic.Desktop\ThemeBrushes.cs" Link="Desktop\ThemeBrushes.cs" />
+    <Compile Include="..\RetroSchematic.Desktop\Themes\DrawingColours.cs" Link="Desktop\Themes\DrawingColours.cs" />
+  </ItemGroup>
+
+  <!--
+    The data the page reads, put beside the published page:
+      data/catalog.zip   every catalogue JSON file (chips, signals, connectors, boards, passives,
+                         candidates) in one file; the page unpacks it into its in-memory files
+      data/sheets/...    the cards and their pictures, as they are in src/sheets; a card's file is
+                         fetched when it is opened, a picture when it is first shown
+      data/files.txt     every file under data/sheets, one per line: a web server gives no folder
+                         listing, so this is how the page knows which cards there are
+    catalog/symbols (17 MB of pictures) is not sent: nothing the page shows reads it.
+  -->
+  <Target Name="WebData" AfterTargets="Publish">
+    <PropertyGroup>
+      <WebDataDir>$(PublishDir)wwwroot\data\</WebDataDir>
+      <CatalogStage>$(MSBuildProjectDirectory)\$(IntermediateOutputPath)catalog-stage\</CatalogStage>
+    </PropertyGroup>
+    <ItemGroup>
+      <WebCatalogFile Include="..\catalog\**\*.json" Exclude="..\catalog\symbols\**" />
+      <WebSheetFile Include="..\sheets\**\*" />
+    </ItemGroup>
+    <RemoveDir Directories="$(CatalogStage)" />
+    <Copy SourceFiles="@(WebCatalogFile)" DestinationFiles="@(WebCatalogFile->'$(CatalogStage)%(RecursiveDir)%(Filename)%(Extension)')" />
+    <MakeDir Directories="$(WebDataDir)" />
+    <ZipDirectory SourceDirectory="$(CatalogStage)" DestinationFile="$(WebDataDir)catalog.zip" Overwrite="true" />
+    <Copy SourceFiles="@(WebSheetFile)" DestinationFiles="@(WebSheetFile->'$(WebDataDir)sheets\%(RecursiveDir)%(Filename)%(Extension)')" SkipUnchangedFiles="true" />
+    <WriteLinesToFile File="$(WebDataDir)files.txt" Lines="@(WebSheetFile->'%(RecursiveDir)%(Filename)%(Extension)')" Overwrite="true" />
+  </Target>
+</Project>

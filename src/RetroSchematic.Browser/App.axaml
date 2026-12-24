@@ -1,0 +1,12 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="RetroSchematic.Browser.App">
+  <!-- The same styles, in the same order, as the desktop program's App.axaml; the theme is chosen
+       at run time by RetroFrame's ThemeManager (App.axaml.cs). -->
+  <Application.Styles>
+    <FluentTheme />
+    <!-- the DataGrid styles must be included or a DataGrid does not draw at all -->
+    <StyleInclude Source="avares://Avalonia.Controls.DataGrid/Themes/Fluent.xaml"/>
+    <StyleInclude Source="avares://RetroFrame.Avalonia/Styles/RetroFrame.axaml"/>
+  </Application.Styles>
+</Application>

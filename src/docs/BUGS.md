@@ -1820,3 +1820,48 @@ has no row I) or something else in the code text.
 
 Needed: a position code with the row letter I is accepted on a card whose drawing uses it; then the
 two boxes on card 1108 get their code.
+
+## B56 - the web page (RetroSchematic.Browser) is published with every library whole: stripping unused code reports two real problems (opened 2026-12-24)
+
+Found when `RetroSchematic.Browser` (the Avalonia viewer built for a web browser) was first
+published. A browser build normally has the code nothing uses stripped out of its libraries
+("trimming"), which makes the download smaller. With it on, the publish stops (warnings are errors
+in this repository) on two libraries that reach code through reflection, which the stripping step
+cannot follow:
+
+- `RetroFrame.Avalonia`, `ThemeManager.LoadAppColourFiles`: reads a user's colour file with
+  `JsonSerializer.Deserialize(String, JsonSerializerOptions)` (IL2026). The cause is in the
+  RetroFrame repository.
+- `Avalonia.Controls.DataGrid` 12.1.2, `TypeHelper.GetPropertyOrIndexer`: finds a property by its
+  name (IL2070). The cause is in the Avalonia package.
+
+So `PublishTrimmed` is `false` in `RetroSchematic.Browser.csproj`. Measured that way on 2026-12-24:
+the program part of the page is 212 files, 42.2 MB as they are, 15.9 MB gzip, 12.0 MB brotli.
+How much smaller it would be stripped is not measured: the publish never got that far.
+
+Needed: RetroFrame reads its JSON through a source-generated context (no reflection); for the data
+grid, either a version of the package whose reflection is marked for the stripping step, or a
+written decision that the page keeps that one library whole. Then stripping goes on and the size is
+measured again.
+
+## B57 - the web page (RetroSchematic.Browser) has no PDF reader: PDFium's browser package cannot be linked with Avalonia's drawing engine (opened 2026-12-24)
+
+`RetroSchematic.Render` shows a PDF page through the PDFtoImage package. Its browser build brings
+`Sungaila.PDFium.BlazorWebAssembly` 134.0.6982: PDFium as a native library (`pdfium.a`) and a build
+setting, `WasmEnableExceptionHandling=false`, that puts the whole page on the older way of
+handling errors in native code. Avalonia 12.1.3 draws with SkiaSharp 3.119.4, whose browser library
+is built for the newer way. The link then fails:
+
+    error : undefined symbol: __wasm_longjmp
+
+Measured with `llvm-nm` on the three native libraries in the link: `pdfium.a` asks for
+`emscripten_longjmp` (the older way), `libSkiaSharp.a` asks for `__wasm_longjmp` (the newer way),
+`libHarfBuzzSharp.a` for neither.
+
+So the browser project names the PDFium package with its assets left out: no PDF library and not
+that setting. A sheet page that is a PDF gets a message in the page ("... is a PDF page; this page
+shows pictures only so far"). Every page of every card in `sheets/` is a PNG or JPG picture today
+(checked 2026-12-24: the folder holds no `.pdf` file), so no card loses a page by this.
+
+Needed, before a card with a PDF page is put on the web page: a PDFium browser library built for
+the newer way, or the build makes a picture of every PDF page for the web copy of the data.

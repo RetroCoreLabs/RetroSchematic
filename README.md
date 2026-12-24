@@ -102,6 +102,7 @@ double-click (File menu, current Windows user only).
 |---|---|
 | `RetroSchematic.Cli` (`retroschematic`) | command line: check a sheet, write it as SVG, wire statistics |
 | [`RetroSchematic.Desktop`](src/RetroSchematic.Desktop/README.md) (`RetroSchematic`) | the viewer and editor window; while it runs it is also the MCP server on `http://127.0.0.1:5720/mcp` (many clients at once, all on the window's open sheet) |
+| [`RetroSchematic.Browser`](src/RetroSchematic.Browser/README.md) | the viewer as a web page, read-only: the desktop program's drawing control and picture view compiled to run in a browser, served as static files |
 | `RetroSchematic.Mcp` (a library, no program of its own) | the MCP tools and the HTTP server code the window program runs: read, trace and change sheets with the same rules as the window (see [the viewer](src/RetroSchematic.Desktop/README.md#mcp-server)) |
 
 ## Status
