@@ -2,8 +2,8 @@
   "format": "nd-netlist",
   "formatVersion": 1,
   "file": {
-    "revision": 5,
-    "modified": "2026-11-29T22:46:58Z"
+    "revision": 6,
+    "modified": "2026-12-24T08:53:08Z"
   },
   "sheet": {
     "id": "2A81",
@@ -219,149 +219,254 @@
     {
       "source": 1,
       "x": 1584,
-      "y": 1132,
-      "width": 71,
-      "height": 412,
+      "y": 1183,
+      "width": 63,
+      "height": 355,
       "kind": "chip",
       "code": "11B",
+      "type": "8097",
+      "readBy": "a person, 2026-12-24",
       "score": 0.795,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "bus driver, 8097 written at its foot",
+      "found": {
+        "x": 1584,
+        "y": 1132,
+        "width": 71,
+        "height": 412
+      }
     },
     {
       "source": 1,
-      "x": 1878,
-      "y": 1146,
-      "width": 72,
-      "height": 385,
+      "x": 1881,
+      "y": 1185,
+      "width": 62,
+      "height": 353,
       "kind": "chip",
       "code": "9B",
+      "type": "8097",
+      "readBy": "a person, 2026-12-24",
       "score": 0.788,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
-    },
-    {
-      "source": 1,
-      "x": 1879,
-      "y": 718,
-      "width": 69,
-      "height": 305,
-      "kind": "chip",
-      "code": "5B",
-      "score": 0.773,
-      "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
-    },
-    {
-      "source": 1,
-      "x": 2476,
-      "y": 264,
-      "width": 67,
-      "height": 283,
-      "kind": "chip",
-      "code": "1A",
-      "score": 0.557,
-      "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
-    },
-    {
-      "source": 1,
-      "x": 1585,
-      "y": 270,
-      "width": 67,
-      "height": 281,
-      "kind": "chip",
-      "code": "1B",
-      "type": "7417",
-      "score": 0.512,
-      "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "bus driver, 8097 written at its foot",
+      "found": {
+        "x": 1878,
+        "y": 1146,
+        "width": 72,
+        "height": 385
+      }
     },
     {
       "source": 1,
       "x": 1882,
-      "y": 265,
+      "y": 712,
       "width": 63,
-      "height": 282,
+      "height": 357,
       "kind": "chip",
-      "code": "3B",
-      "score": 0.743,
+      "code": "5B",
+      "type": "8097",
+      "readBy": "a person, 2026-12-24",
+      "score": 0.773,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "bus driver, 8097 written at its foot",
+      "found": {
+        "x": 1879,
+        "y": 718,
+        "width": 69,
+        "height": 305
+      }
     },
     {
       "source": 1,
-      "x": 2467,
-      "y": 1204,
-      "width": 78,
-      "height": 221,
+      "x": 2475,
+      "y": 243,
+      "width": 63,
+      "height": 356,
       "kind": "chip",
       "code": "1A",
-      "type": "7413",
+      "type": "8097",
+      "readBy": "a person, 2026-12-24",
+      "score": 0.557,
+      "finder": "det-L3, 2026-11-29",
+      "state": "fixed",
+      "comment": "bus driver, 8097 written at its foot",
+      "found": {
+        "x": 2476,
+        "y": 264,
+        "width": 67,
+        "height": 283
+      }
+    },
+    {
+      "source": 1,
+      "x": 1585,
+      "y": 243,
+      "width": 64,
+      "height": 356,
+      "kind": "chip",
+      "code": "1B",
+      "type": "8097",
+      "readBy": "a person, 2026-12-24",
+      "score": 0.512,
+      "finder": "det-L3, 2026-11-29",
+      "state": "fixed",
+      "comment": "bus driver, 8097 written at its foot",
+      "found": {
+        "x": 1585,
+        "y": 270,
+        "width": 67,
+        "height": 281
+      }
+    },
+    {
+      "source": 1,
+      "x": 1883,
+      "y": 243,
+      "width": 63,
+      "height": 356,
+      "kind": "chip",
+      "code": "3B",
+      "type": "8097",
+      "readBy": "a person, 2026-12-24",
+      "score": 0.743,
+      "finder": "det-L3, 2026-11-29",
+      "state": "fixed",
+      "comment": "bus driver, 8097 written at its foot",
+      "found": {
+        "x": 1882,
+        "y": 265,
+        "width": 63,
+        "height": 282
+      }
+    },
+    {
+      "source": 1,
+      "x": 2473,
+      "y": 1183,
+      "width": 63,
+      "height": 355,
+      "kind": "chip",
+      "code": "11A",
+      "type": "8097",
+      "readBy": "a person, 2026-12-24",
       "score": 0.479,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
-    },
-    {
-      "source": 1,
-      "x": 2773,
-      "y": 257,
-      "width": 59,
-      "height": 289,
-      "kind": "chip",
-      "code": "3A",
-      "type": "7411",
-      "score": 0.754,
-      "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
-    },
-    {
-      "source": 1,
-      "x": 1584,
-      "y": 751,
-      "width": 68,
-      "height": 237,
-      "kind": "chip",
-      "code": "7B",
-      "score": 0.784,
-      "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
-    },
-    {
-      "source": 1,
-      "x": 2775,
-      "y": 1200,
-      "width": 54,
-      "height": 291,
-      "kind": "chip",
-      "code": "9A",
-      "score": 0.837,
-      "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
-    },
-    {
-      "source": 1,
-      "x": 1499,
-      "y": 2151,
-      "width": 84,
-      "height": 183,
-      "kind": "chip",
-      "code": "3E",
-      "score": 0.302,
-      "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "bus driver, 8097 written at its foot",
+      "found": {
+        "x": 2467,
+        "y": 1204,
+        "width": 78,
+        "height": 221
+      }
     },
     {
       "source": 1,
       "x": 2770,
-      "y": 736,
-      "width": 69,
-      "height": 212,
+      "y": 240,
+      "width": 64,
+      "height": 358,
+      "kind": "chip",
+      "code": "3A",
+      "type": "8097",
+      "readBy": "a person, 2026-12-24",
+      "score": 0.754,
+      "finder": "det-L3, 2026-11-29",
+      "state": "fixed",
+      "comment": "bus driver, 8097 written at its foot",
+      "found": {
+        "x": 2773,
+        "y": 257,
+        "width": 59,
+        "height": 289
+      }
+    },
+    {
+      "source": 1,
+      "x": 1584,
+      "y": 713,
+      "width": 64,
+      "height": 356,
+      "kind": "chip",
+      "code": "7B",
+      "type": "8097",
+      "readBy": "a person, 2026-12-24",
+      "score": 0.784,
+      "finder": "det-L3, 2026-11-29",
+      "state": "fixed",
+      "comment": "bus driver, 8097 written at its foot",
+      "found": {
+        "x": 1584,
+        "y": 751,
+        "width": 68,
+        "height": 237
+      }
+    },
+    {
+      "source": 1,
+      "x": 2769,
+      "y": 1184,
+      "width": 62,
+      "height": 354,
+      "kind": "chip",
+      "code": "9A",
+      "type": "8097",
+      "readBy": "a person, 2026-12-24",
+      "score": 0.837,
+      "finder": "det-L3, 2026-11-29",
+      "state": "fixed",
+      "comment": "bus driver, 8097 written at its foot",
+      "found": {
+        "x": 2775,
+        "y": 1200,
+        "width": 54,
+        "height": 291
+      }
+    },
+    {
+      "source": 1,
+      "x": 1493,
+      "y": 2150,
+      "width": 92,
+      "height": 184,
+      "kind": "chip",
+      "code": "3E",
+      "type": "74S74",
+      "readBy": "a person, 2026-12-24",
+      "score": 0.302,
+      "finder": "det-L3, 2026-11-29",
+      "state": "fixed",
+      "comment": "half of a dual flip-flop, 74S74 written in the box",
+      "found": {
+        "x": 1499,
+        "y": 2151,
+        "width": 84,
+        "height": 183
+      }
+    },
+    {
+      "source": 1,
+      "x": 2769,
+      "y": 711,
+      "width": 64,
+      "height": 358,
       "kind": "chip",
       "code": "5A",
+      "type": "8097",
+      "readBy": "a person, 2026-12-24",
       "score": 0.487,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "bus driver, 8097 written at its foot",
+      "found": {
+        "x": 2770,
+        "y": 736,
+        "width": 69,
+        "height": 212
+      }
     },
     {
       "source": 1,
@@ -374,19 +479,29 @@
       "type": "7417",
       "score": 0.478,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "rejected",
+      "comment": "line receiver half 17C found as a chip; the halves of line drivers and receivers are boxed as gates and it has its own gate box"
     },
     {
       "source": 1,
-      "x": 2479,
-      "y": 758,
-      "width": 60,
-      "height": 232,
+      "x": 2474,
+      "y": 711,
+      "width": 62,
+      "height": 357,
       "kind": "chip",
       "code": "7A",
+      "type": "8097",
+      "readBy": "a person, 2026-12-24",
       "score": 0.728,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "bus driver, 8097 written at its foot",
+      "found": {
+        "x": 2479,
+        "y": 758,
+        "width": 60,
+        "height": 232
+      }
     },
     {
       "source": 1,
@@ -398,7 +513,8 @@
       "code": "13B",
       "score": 0.416,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "rejected",
+      "comment": "line receiver half 13B found as a chip; the halves of line drivers and receivers are boxed as gates and it has its own gate box"
     },
     {
       "source": 1,
@@ -410,7 +526,8 @@
       "code": "7C",
       "score": 0.491,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "rejected",
+      "comment": "line receiver half 17C found as a chip; the halves of line drivers and receivers are boxed as gates and it has its own gate box"
     },
     {
       "source": 1,
@@ -423,7 +540,8 @@
       "type": "7413",
       "score": 0.371,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "rejected",
+      "comment": "line receiver half 13C found as a chip; the halves of line drivers and receivers are boxed as gates and it has its own gate box"
     },
     {
       "source": 1,
@@ -435,7 +553,8 @@
       "code": "13C",
       "score": 0.36,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "rejected",
+      "comment": "line receiver half 13C found as a chip; the halves of line drivers and receivers are boxed as gates and it has its own gate box"
     },
     {
       "source": 1,
@@ -447,7 +566,8 @@
       "code": "3E",
       "score": 0.393,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "rejected",
+      "comment": "line receiver half 13E found as a chip; the halves of line drivers and receivers are boxed as gates and it has its own gate box"
     },
     {
       "source": 1,
@@ -459,7 +579,8 @@
       "code": "17B",
       "score": 0.527,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "rejected",
+      "comment": "line receiver half 17B found as a chip; the halves of line drivers and receivers are boxed as gates and it has its own gate box"
     },
     {
       "source": 1,
@@ -471,7 +592,8 @@
       "code": "17B",
       "score": 0.571,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "rejected",
+      "comment": "line receiver half 17B found as a chip; the halves of line drivers and receivers are boxed as gates and it has its own gate box"
     },
     {
       "source": 1,
@@ -484,7 +606,8 @@
       "type": "8820",
       "score": 0.345,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "rejected",
+      "comment": "line receiver half 9E found as a chip; the halves of line drivers and receivers are boxed as gates and it has its own gate box"
     },
     {
       "source": 1,
@@ -497,7 +620,8 @@
       "type": "8820",
       "score": 0.398,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "rejected",
+      "comment": "line receiver half 17E found as a chip; the halves of line drivers and receivers are boxed as gates and it has its own gate box"
     },
     {
       "source": 1,
@@ -509,7 +633,8 @@
       "code": "7E",
       "score": 0.317,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "rejected",
+      "comment": "line receiver half 17E found as a chip; the halves of line drivers and receivers are boxed as gates and it has its own gate box"
     },
     {
       "source": 1,
@@ -521,7 +646,8 @@
       "code": "7A",
       "score": 0.331,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "rejected",
+      "comment": "piece of line receiver 17A found as a chip; the whole half has its own gate box"
     },
     {
       "source": 1,
@@ -533,7 +659,8 @@
       "code": "3B",
       "score": 0.387,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "rejected",
+      "comment": "piece of line receiver 13B found as a chip; the whole half has its own gate box"
     },
     {
       "source": 1,
@@ -546,7 +673,8 @@
       "type": "7413",
       "score": 0.313,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "rejected",
+      "comment": "piece of line receiver 13A found as a chip; the whole half has its own gate box"
     },
     {
       "source": 1,
@@ -559,7 +687,8 @@
       "type": "7413",
       "score": 0.321,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "rejected",
+      "comment": "piece of line receiver 13E found as a chip; the whole half has its own gate box"
     },
     {
       "source": 1,
@@ -571,7 +700,8 @@
       "code": "17A",
       "score": 0.572,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "rejected",
+      "comment": "piece of line receiver 17A found as a chip; the whole half has its own gate box"
     },
     {
       "source": 1,
@@ -582,9 +712,12 @@
       "kind": "gate",
       "gate": "other",
       "code": "3E",
+      "type": "74S74",
+      "readBy": "carried from chip box 11 at 3E, settled by a person",
       "score": 0.565,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "rejected",
+      "comment": "flip-flop half 3E found as a gate; it has its own chip box"
     },
     {
       "source": 1,
@@ -595,9 +728,12 @@
       "kind": "gate",
       "gate": "other",
       "code": "3E",
+      "type": "74S74",
+      "readBy": "carried from chip box 11 at 3E, settled by a person",
       "score": 0.309,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "rejected",
+      "comment": "flip-flop half 3E found as a gate; it has its own chip box"
     },
     {
       "source": 1,
@@ -608,22 +744,34 @@
       "kind": "gate",
       "gate": "buffer",
       "code": "1A",
+      "type": "8097",
+      "readBy": "carried from chip box 4 at 1A, settled by a person",
       "score": 0.333,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "rejected",
+      "comment": "piece of bus driver 1A found as a gate; the chip has its own box"
     },
     {
       "source": 1,
-      "x": 865,
-      "y": 1702,
-      "width": 81,
-      "height": 80,
+      "x": 876,
+      "y": 1652,
+      "width": 63,
+      "height": 121,
       "kind": "gate",
       "gate": "not",
       "code": "19A",
+      "type": "8831",
+      "readBy": "a person, 2026-12-24",
       "score": 0.32,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "half of a line driver (box with two diagonals, plus and minus outputs); 8831 is written above the top and bottom driver of each column; type from the parts list (10 pk 8831: 15A, 15B, 15C, 15E, 19E, 19C, 19B, 19A, 11E, 7E)",
+      "found": {
+        "x": 865,
+        "y": 1702,
+        "width": 81,
+        "height": 80
+      }
     },
     {
       "source": 1,
@@ -636,123 +784,196 @@
       "code": "13C",
       "score": 0.354,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "rejected",
+      "comment": "piece of line receiver 13C found as a gate; the whole half has its own gate box"
     },
     {
       "source": 1,
-      "x": 284,
-      "y": 1474,
-      "width": 67,
-      "height": 73,
+      "x": 290,
+      "y": 1416,
+      "width": 62,
+      "height": 121,
       "kind": "gate",
       "gate": "not",
+      "code": "15C",
+      "type": "8831",
+      "readBy": "a person, 2026-12-24",
       "score": 0.307,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "half of a line driver (box with two diagonals, plus and minus outputs); 8831 is written above the top and bottom driver of each column; type from the parts list (10 pk 8831: 15A, 15B, 15C, 15E, 19E, 19C, 19B, 19A, 11E, 7E)",
+      "found": {
+        "x": 284,
+        "y": 1474,
+        "width": 67,
+        "height": 73
+      }
     },
     {
       "source": 1,
-      "x": 3268,
-      "y": 1211,
-      "width": 67,
-      "height": 69,
+      "x": 3267,
+      "y": 1212,
+      "width": 63,
+      "height": 63,
       "kind": "gate",
       "gate": "or",
       "code": "5D",
+      "type": "7432",
+      "readBy": "a person, 2026-12-24",
       "score": 0.386,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "OR gate (box with an X half and a triangle half); type from the parts list (1 pk 7432)",
+      "found": {
+        "x": 3268,
+        "y": 1211,
+        "width": 67,
+        "height": 69
+      }
     },
     {
       "source": 1,
-      "x": 285,
-      "y": 771,
-      "width": 66,
-      "height": 70,
+      "x": 291,
+      "y": 711,
+      "width": 63,
+      "height": 122,
       "kind": "gate",
       "gate": "not",
       "code": "15B",
+      "type": "8831",
+      "readBy": "a person, 2026-12-24",
       "score": 0.341,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "half of a line driver (box with two diagonals, plus and minus outputs); 8831 is written above the top and bottom driver of each column; type from the parts list (10 pk 8831: 15A, 15B, 15C, 15E, 19E, 19C, 19B, 19A, 11E, 7E)",
+      "found": {
+        "x": 285,
+        "y": 771,
+        "width": 66,
+        "height": 70
+      }
     },
     {
       "source": 1,
-      "x": 1112,
-      "y": 1886,
-      "width": 67,
-      "height": 65,
+      "x": 1110,
+      "y": 1887,
+      "width": 64,
+      "height": 120,
       "kind": "gate",
       "gate": "not",
       "code": "9E",
       "score": 0.401,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "half of a line receiver (box with two diagonals); 8820A is written above the top and bottom receiver of each column; type from the parts list (9 pk 8820A: 13A, 13B, 13C, 13E, 17E, 17C, 17B, 17A, 9E); the catalogue has no 8820A file, type left empty",
+      "found": {
+        "x": 1112,
+        "y": 1886,
+        "width": 67,
+        "height": 65
+      }
     },
     {
       "source": 1,
-      "x": 531,
-      "y": 466,
-      "width": 53,
-      "height": 80,
+      "x": 526,
+      "y": 476,
+      "width": 64,
+      "height": 122,
       "kind": "gate",
       "gate": "not",
       "code": "13A",
       "score": 0.414,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "half of a line receiver (box with two diagonals); 8820A is written above the top and bottom receiver of each column; type from the parts list (9 pk 8820A: 13A, 13B, 13C, 13E, 17E, 17C, 17B, 17A, 9E); the catalogue has no 8820A file, type left empty",
+      "found": {
+        "x": 531,
+        "y": 466,
+        "width": 53,
+        "height": 80
+      }
     },
     {
       "source": 1,
-      "x": 527,
-      "y": 1411,
-      "width": 60,
-      "height": 70,
+      "x": 526,
+      "y": 1416,
+      "width": 61,
+      "height": 121,
       "kind": "gate",
       "gate": "not",
       "code": "13C",
       "score": 0.452,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "half of a line receiver (box with two diagonals); 8820A is written above the top and bottom receiver of each column; type from the parts list (9 pk 8820A: 13A, 13B, 13C, 13E, 17E, 17C, 17B, 17A, 9E); the catalogue has no 8820A file, type left empty",
+      "found": {
+        "x": 527,
+        "y": 1411,
+        "width": 60,
+        "height": 70
+      }
     },
     {
       "source": 1,
-      "x": 3269,
-      "y": 1329,
-      "width": 64,
-      "height": 65,
+      "x": 3267,
+      "y": 1330,
+      "width": 62,
+      "height": 63,
       "kind": "gate",
       "gate": "or",
       "code": "5D",
+      "type": "7432",
+      "readBy": "a person, 2026-12-24",
       "score": 0.376,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "OR gate (box with an X half and a triangle half); type from the parts list (1 pk 7432)",
+      "found": {
+        "x": 3269,
+        "y": 1329,
+        "width": 64,
+        "height": 65
+      }
     },
     {
       "source": 1,
-      "x": 1116,
-      "y": 708,
-      "width": 59,
-      "height": 68,
+      "x": 1114,
+      "y": 712,
+      "width": 63,
+      "height": 122,
       "kind": "gate",
       "gate": "not",
       "code": "17C",
       "score": 0.522,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "half of a line receiver (box with two diagonals); 8820A is written above the top and bottom receiver of each column; type from the parts list (9 pk 8820A: 13A, 13B, 13C, 13E, 17E, 17C, 17B, 17A, 9E); the catalogue has no 8820A file, type left empty",
+      "found": {
+        "x": 1116,
+        "y": 708,
+        "width": 59,
+        "height": 68
+      }
     },
     {
       "source": 1,
-      "x": 1117,
-      "y": 1177,
-      "width": 58,
-      "height": 68,
+      "x": 1114,
+      "y": 1183,
+      "width": 62,
+      "height": 121,
       "kind": "gate",
       "gate": "not",
       "code": "17B",
       "score": 0.336,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "half of a line receiver (box with two diagonals); 8820A is written above the top and bottom receiver of each column; type from the parts list (9 pk 8820A: 13A, 13B, 13C, 13E, 17E, 17C, 17B, 17A, 9E); the catalogue has no 8820A file, type left empty",
+      "found": {
+        "x": 1117,
+        "y": 1177,
+        "width": 58,
+        "height": 68
+      }
     },
     {
       "source": 1,
@@ -763,35 +984,56 @@
       "kind": "gate",
       "gate": "buffer",
       "code": "1B",
+      "type": "8097",
+      "readBy": "carried from chip box 5 at 1B, settled by a person",
       "score": 0.41,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "rejected",
+      "comment": "piece of bus driver 1B found as a gate; the chip has its own box"
     },
     {
       "source": 1,
-      "x": 3270,
-      "y": 1095,
-      "width": 64,
+      "x": 3269,
+      "y": 1096,
+      "width": 61,
       "height": 61,
       "kind": "gate",
       "gate": "or",
       "code": "5D",
+      "type": "7432",
+      "readBy": "a person, 2026-12-24",
       "score": 0.389,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "OR gate (box with an X half and a triangle half); type from the parts list (1 pk 7432)",
+      "found": {
+        "x": 3270,
+        "y": 1095,
+        "width": 64,
+        "height": 61
+      }
     },
     {
       "source": 1,
-      "x": 3271,
-      "y": 1447,
+      "x": 3268,
+      "y": 1448,
       "width": 61,
-      "height": 63,
+      "height": 62,
       "kind": "gate",
       "gate": "or",
       "code": "5D",
+      "type": "7432",
+      "readBy": "a person, 2026-12-24",
       "score": 0.379,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "OR gate (box with an X half and a triangle half); type from the parts list (1 pk 7432)",
+      "found": {
+        "x": 3271,
+        "y": 1447,
+        "width": 61,
+        "height": 63
+      }
     },
     {
       "source": 1,
@@ -802,9 +1044,12 @@
       "kind": "gate",
       "gate": "buffer",
       "code": "1A",
+      "type": "8097",
+      "readBy": "carried from chip box 4 at 1A, settled by a person",
       "score": 0.568,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "rejected",
+      "comment": "piece of bus driver 1A found as a gate; the chip has its own box"
     },
     {
       "source": 1,
@@ -815,73 +1060,120 @@
       "kind": "gate",
       "gate": "buffer",
       "code": "11B",
+      "type": "8097",
+      "readBy": "carried from chip box 1 at 11B, settled by a person",
       "score": 0.481,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "rejected",
+      "comment": "piece of bus driver 11B found as a gate; the chip has its own box"
     },
     {
       "source": 1,
-      "x": 1666,
-      "y": 2280,
+      "x": 1668,
+      "y": 2284,
       "width": 54,
-      "height": 68,
+      "height": 62,
       "kind": "gate",
       "gate": "nand",
+      "code": "2D",
+      "type": "7437",
+      "readBy": "a person, 2026-12-24",
       "score": 0.302,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "pointed driver gate with the code inside; type from the parts list: 5D is drawn as the OR gate (7432), which leaves the 1 pk 7437 NAND buffer for 2D; the pins fit",
+      "found": {
+        "x": 1666,
+        "y": 2280,
+        "width": 54,
+        "height": 68
+      }
     },
     {
       "source": 1,
-      "x": 2674,
-      "y": 1738,
-      "width": 56,
-      "height": 64,
+      "x": 2677,
+      "y": 1741,
+      "width": 52,
+      "height": 62,
       "kind": "gate",
       "gate": "nand",
-      "code": "3C",
+      "code": "2D",
+      "type": "7437",
+      "readBy": "a person, 2026-12-24",
       "score": 0.35,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "pointed driver gate with the code inside; type from the parts list: 5D is drawn as the OR gate (7432), which leaves the 1 pk 7437 NAND buffer for 2D; the pins fit",
+      "found": {
+        "x": 2674,
+        "y": 1738,
+        "width": 56,
+        "height": 64
+      }
     },
     {
       "source": 1,
-      "x": 527,
-      "y": 1645,
-      "width": 54,
-      "height": 66,
+      "x": 524,
+      "y": 1653,
+      "width": 63,
+      "height": 119,
       "kind": "gate",
       "gate": "not",
-      "code": "3E",
+      "code": "13E",
+      "readBy": "a person, 2026-12-24",
       "score": 0.419,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "half of a line receiver (box with two diagonals); 8820A is written above the top and bottom receiver of each column; type from the parts list (9 pk 8820A: 13A, 13B, 13C, 13E, 17E, 17C, 17B, 17A, 9E); the catalogue has no 8820A file, type left empty",
+      "found": {
+        "x": 527,
+        "y": 1645,
+        "width": 54,
+        "height": 66
+      }
     },
     {
       "source": 1,
-      "x": 1119,
-      "y": 472,
-      "width": 53,
-      "height": 67,
+      "x": 1116,
+      "y": 477,
+      "width": 61,
+      "height": 122,
       "kind": "gate",
       "gate": "not",
-      "code": "7C",
+      "code": "17C",
+      "readBy": "a person, 2026-12-24",
       "score": 0.441,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "half of a line receiver (box with two diagonals); 8820A is written above the top and bottom receiver of each column; type from the parts list (9 pk 8820A: 13A, 13B, 13C, 13E, 17E, 17C, 17B, 17A, 9E); the catalogue has no 8820A file, type left empty",
+      "found": {
+        "x": 1119,
+        "y": 472,
+        "width": 53,
+        "height": 67
+      }
     },
     {
       "source": 1,
-      "x": 875,
-      "y": 1477,
-      "width": 53,
-      "height": 67,
+      "x": 878,
+      "y": 1416,
+      "width": 62,
+      "height": 122,
       "kind": "gate",
       "gate": "not",
-      "code": "9A",
+      "code": "19A",
+      "type": "8831",
+      "readBy": "a person, 2026-12-24",
       "score": 0.355,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "half of a line driver (box with two diagonals, plus and minus outputs); 8831 is written above the top and bottom driver of each column; type from the parts list (10 pk 8831: 15A, 15B, 15C, 15E, 19E, 19C, 19B, 19A, 11E, 7E)",
+      "found": {
+        "x": 875,
+        "y": 1477,
+        "width": 53,
+        "height": 67
+      }
     },
     {
       "source": 1,
@@ -892,48 +1184,72 @@
       "kind": "gate",
       "gate": "buffer",
       "code": "1A",
+      "type": "8097",
+      "readBy": "carried from chip box 4 at 1A, settled by a person",
       "score": 0.601,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "rejected",
+      "comment": "piece of bus driver 11A found as a gate; the chip has its own box"
     },
     {
       "source": 1,
-      "x": 1120,
-      "y": 945,
-      "width": 52,
-      "height": 66,
+      "x": 1113,
+      "y": 947,
+      "width": 63,
+      "height": 122,
       "kind": "gate",
       "gate": "not",
       "code": "17B",
       "score": 0.397,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "half of a line receiver (box with two diagonals); 8820A is written above the top and bottom receiver of each column; type from the parts list (9 pk 8820A: 13A, 13B, 13C, 13E, 17E, 17C, 17B, 17A, 9E); the catalogue has no 8820A file, type left empty",
+      "found": {
+        "x": 1120,
+        "y": 945,
+        "width": 52,
+        "height": 66
+      }
     },
     {
       "source": 1,
-      "x": 531,
-      "y": 710,
-      "width": 53,
-      "height": 64,
+      "x": 526,
+      "y": 711,
+      "width": 62,
+      "height": 122,
       "kind": "gate",
       "gate": "not",
       "code": "13B",
       "score": 0.395,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "half of a line receiver (box with two diagonals); 8820A is written above the top and bottom receiver of each column; type from the parts list (9 pk 8820A: 13A, 13B, 13C, 13E, 17E, 17C, 17B, 17A, 9E); the catalogue has no 8820A file, type left empty",
+      "found": {
+        "x": 531,
+        "y": 710,
+        "width": 53,
+        "height": 64
+      }
     },
     {
       "source": 1,
-      "x": 1119,
+      "x": 1113,
       "y": 1418,
-      "width": 52,
-      "height": 65,
+      "width": 61,
+      "height": 120,
       "kind": "gate",
       "gate": "not",
       "code": "17A",
       "score": 0.37,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "half of a line receiver (box with two diagonals); 8820A is written above the top and bottom receiver of each column; type from the parts list (9 pk 8820A: 13A, 13B, 13C, 13E, 17E, 17C, 17B, 17A, 9E); the catalogue has no 8820A file, type left empty",
+      "found": {
+        "x": 1119,
+        "y": 1418,
+        "width": 52,
+        "height": 65
+      }
     },
     {
       "source": 1,
@@ -944,61 +1260,97 @@
       "kind": "gate",
       "gate": "buffer",
       "code": "7B",
+      "type": "8097",
+      "readBy": "carried from chip box 9 at 7B, settled by a person",
       "score": 0.466,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "rejected",
+      "comment": "piece of bus driver 7B found as a gate; the chip has its own box"
     },
     {
       "source": 1,
-      "x": 531,
-      "y": 1183,
-      "width": 53,
-      "height": 62,
+      "x": 526,
+      "y": 1180,
+      "width": 61,
+      "height": 123,
       "kind": "gate",
       "gate": "not",
-      "code": "3C",
+      "code": "13C",
+      "readBy": "a person, 2026-12-24",
       "score": 0.384,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "half of a line receiver (box with two diagonals); 8820A is written above the top and bottom receiver of each column; type from the parts list (9 pk 8820A: 13A, 13B, 13C, 13E, 17E, 17C, 17B, 17A, 9E); the catalogue has no 8820A file, type left empty",
+      "found": {
+        "x": 531,
+        "y": 1183,
+        "width": 53,
+        "height": 62
+      }
     },
     {
       "source": 1,
-      "x": 531,
-      "y": 1887,
-      "width": 52,
-      "height": 63,
+      "x": 524,
+      "y": 1884,
+      "width": 62,
+      "height": 122,
       "kind": "gate",
       "gate": "not",
-      "code": "3E",
+      "code": "13E",
+      "readBy": "a person, 2026-12-24",
       "score": 0.324,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "half of a line receiver (box with two diagonals); 8820A is written above the top and bottom receiver of each column; type from the parts list (9 pk 8820A: 13A, 13B, 13C, 13E, 17E, 17C, 17B, 17A, 9E); the catalogue has no 8820A file, type left empty",
+      "found": {
+        "x": 531,
+        "y": 1887,
+        "width": 52,
+        "height": 63
+      }
     },
     {
       "source": 1,
-      "x": 1519,
-      "y": 1956,
-      "width": 62,
-      "height": 51,
+      "x": 1524,
+      "y": 1886,
+      "width": 61,
+      "height": 122,
       "kind": "gate",
       "gate": "buffer",
       "code": "7E",
+      "type": "8831",
+      "readBy": "a person, 2026-12-24",
       "score": 0.402,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "half of a line driver (box with two diagonals, plus and minus outputs); 8831 is written above the top and bottom driver of each column; type from the parts list (10 pk 8831: 15A, 15B, 15C, 15E, 19E, 19C, 19B, 19A, 11E, 7E)",
+      "found": {
+        "x": 1519,
+        "y": 1956,
+        "width": 62,
+        "height": 51
+      }
     },
     {
       "source": 1,
-      "x": 534,
-      "y": 945,
-      "width": 46,
-      "height": 67,
+      "x": 525,
+      "y": 947,
+      "width": 63,
+      "height": 122,
       "kind": "gate",
       "gate": "not",
-      "code": "3B",
+      "code": "13B",
+      "readBy": "a person, 2026-12-24",
       "score": 0.399,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "half of a line receiver (box with two diagonals); 8820A is written above the top and bottom receiver of each column; type from the parts list (9 pk 8820A: 13A, 13B, 13C, 13E, 17E, 17C, 17B, 17A, 9E); the catalogue has no 8820A file, type left empty",
+      "found": {
+        "x": 534,
+        "y": 945,
+        "width": 46,
+        "height": 67
+      }
     },
     {
       "source": 1,
@@ -1009,85 +1361,143 @@
       "kind": "gate",
       "gate": "buffer",
       "code": "7A",
+      "type": "8097",
+      "readBy": "carried from chip box 14 at 7A, settled by a person",
       "score": 0.51,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "rejected",
+      "comment": "piece of bus driver 7A found as a gate; the chip has its own box"
     },
     {
       "source": 1,
-      "x": 1120,
-      "y": 1658,
-      "width": 51,
-      "height": 57,
+      "x": 1112,
+      "y": 1653,
+      "width": 62,
+      "height": 120,
       "kind": "gate",
       "gate": "not",
-      "code": "7A",
+      "code": "17A",
+      "readBy": "a person, 2026-12-24",
       "score": 0.324,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "half of a line receiver (box with two diagonals); 8820A is written above the top and bottom receiver of each column; type from the parts list (9 pk 8820A: 13A, 13B, 13C, 13E, 17E, 17C, 17B, 17A, 9E); the catalogue has no 8820A file, type left empty",
+      "found": {
+        "x": 1120,
+        "y": 1658,
+        "width": 51,
+        "height": 57
+      }
     },
     {
       "source": 1,
-      "x": 1521,
-      "y": 1720,
-      "width": 57,
-      "height": 51,
+      "x": 1523,
+      "y": 1652,
+      "width": 63,
+      "height": 121,
       "kind": "gate",
       "gate": "buffer",
       "code": "7E",
+      "type": "8831",
+      "readBy": "a person, 2026-12-24",
       "score": 0.323,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "half of a line driver (box with two diagonals, plus and minus outputs); 8831 is written above the top and bottom driver of each column; type from the parts list (10 pk 8831: 15A, 15B, 15C, 15E, 19E, 19C, 19B, 19A, 11E, 7E); 8831 written above",
+      "found": {
+        "x": 1521,
+        "y": 1720,
+        "width": 57,
+        "height": 51
+      }
     },
     {
       "source": 1,
       "x": 2677,
-      "y": 1662,
+      "y": 1653,
       "width": 50,
-      "height": 55,
+      "height": 60,
       "kind": "gate",
       "gate": "nand",
       "code": "2D",
+      "type": "7437",
+      "readBy": "a person, 2026-12-24",
       "score": 0.593,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "pointed driver gate with the code inside; type from the parts list: 5D is drawn as the OR gate (7432), which leaves the 1 pk 7437 NAND buffer for 2D; the pins fit",
+      "found": {
+        "x": 2677,
+        "y": 1662,
+        "width": 50,
+        "height": 55
+      }
     },
     {
       "source": 1,
-      "x": 883,
-      "y": 953,
-      "width": 54,
-      "height": 50,
+      "x": 878,
+      "y": 947,
+      "width": 63,
+      "height": 122,
       "kind": "gate",
       "gate": "not",
       "code": "19B",
+      "type": "8831",
+      "readBy": "a person, 2026-12-24",
       "score": 0.316,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "half of a line driver (box with two diagonals, plus and minus outputs); 8831 is written above the top and bottom driver of each column; type from the parts list (10 pk 8831: 15A, 15B, 15C, 15E, 19E, 19C, 19B, 19A, 11E, 7E)",
+      "found": {
+        "x": 883,
+        "y": 953,
+        "width": 54,
+        "height": 50
+      }
     },
     {
       "source": 1,
-      "x": 288,
-      "y": 1661,
-      "width": 52,
-      "height": 50,
+      "x": 289,
+      "y": 1651,
+      "width": 63,
+      "height": 121,
       "kind": "gate",
       "gate": "not",
+      "code": "15E",
+      "type": "8831",
+      "readBy": "a person, 2026-12-24",
       "score": 0.407,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "half of a line driver (box with two diagonals, plus and minus outputs); 8831 is written above the top and bottom driver of each column; type from the parts list (10 pk 8831: 15A, 15B, 15C, 15E, 19E, 19C, 19B, 19A, 11E, 7E)",
+      "found": {
+        "x": 288,
+        "y": 1661,
+        "width": 52,
+        "height": 50
+      }
     },
     {
       "source": 1,
-      "x": 1818,
-      "y": 2306,
-      "width": 54,
-      "height": 46,
+      "x": 1812,
+      "y": 2302,
+      "width": 60,
+      "height": 60,
       "kind": "gate",
       "gate": "and",
+      "code": "2D",
+      "type": "7437",
+      "readBy": "a person, 2026-12-24",
       "score": 0.319,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "pointed driver gate with the code inside; type from the parts list: 5D is drawn as the OR gate (7432), which leaves the 1 pk 7437 NAND buffer for 2D; the pins fit",
+      "found": {
+        "x": 1818,
+        "y": 2306,
+        "width": 54,
+        "height": 46
+      }
     },
     {
       "source": 1,
@@ -1100,72 +1510,118 @@
       "code": "19A",
       "score": 0.431,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "rejected",
+      "comment": "piece of line driver 19A found as a gate; the whole half has its own gate box"
+    },
+    {
+      "source": 1,
+      "x": 877,
+      "y": 1885,
+      "width": 62,
+      "height": 122,
+      "kind": "gate",
+      "gate": "not",
+      "code": "11E",
+      "type": "8831",
+      "readBy": "a person, 2026-12-24",
+      "score": 0.521,
+      "finder": "det-L3, 2026-11-29",
+      "state": "fixed",
+      "comment": "half of a line driver (box with two diagonals, plus and minus outputs); 8831 is written above the top and bottom driver of each column; type from the parts list (10 pk 8831: 15A, 15B, 15C, 15E, 19E, 19C, 19B, 19A, 11E, 7E)",
+      "found": {
+        "x": 878,
+        "y": 1893,
+        "width": 48,
+        "height": 51
+      }
+    },
+    {
+      "source": 1,
+      "x": 3266,
+      "y": 1742,
+      "width": 33,
+      "height": 64,
+      "kind": "gate",
+      "gate": "nor",
+      "code": "7C",
+      "type": "74S02",
+      "readBy": "a person, 2026-12-24",
+      "score": 0.361,
+      "finder": "det-L3, 2026-11-29",
+      "state": "fixed",
+      "comment": "NOR gate with S for Schottky drawn below; type from the parts list (1 pk 74S02)",
+      "found": {
+        "x": 3255,
+        "y": 1736,
+        "width": 40,
+        "height": 61
+      }
+    },
+    {
+      "source": 1,
+      "x": 292,
+      "y": 475,
+      "width": 62,
+      "height": 123,
+      "kind": "gate",
+      "gate": "not",
+      "code": "15A",
+      "type": "8831",
+      "readBy": "a person, 2026-12-24",
+      "score": 0.567,
+      "finder": "det-L3, 2026-11-29",
+      "state": "fixed",
+      "comment": "half of a line driver (box with two diagonals, plus and minus outputs); 8831 is written above the top and bottom driver of each column; type from the parts list (10 pk 8831: 15A, 15B, 15C, 15E, 19E, 19C, 19B, 19A, 11E, 7E)",
+      "found": {
+        "x": 294,
+        "y": 487,
+        "width": 48,
+        "height": 47
+      }
     },
     {
       "source": 1,
       "x": 878,
-      "y": 1893,
-      "width": 48,
-      "height": 51,
+      "y": 1181,
+      "width": 63,
+      "height": 123,
       "kind": "gate",
       "gate": "not",
-      "code": "1E",
-      "score": 0.521,
-      "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
-    },
-    {
-      "source": 1,
-      "x": 3255,
-      "y": 1736,
-      "width": 40,
-      "height": 61,
-      "kind": "gate",
-      "gate": "nor",
-      "code": "7C",
-      "score": 0.361,
-      "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
-    },
-    {
-      "source": 1,
-      "x": 294,
-      "y": 487,
-      "width": 48,
-      "height": 47,
-      "kind": "gate",
-      "gate": "not",
-      "code": "15A",
-      "score": 0.567,
-      "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
-    },
-    {
-      "source": 1,
-      "x": 879,
-      "y": 1190,
-      "width": 46,
-      "height": 48,
-      "kind": "gate",
-      "gate": "not",
-      "code": "9B",
+      "code": "19B",
+      "type": "8831",
+      "readBy": "a person, 2026-12-24",
       "score": 0.374,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "half of a line driver (box with two diagonals, plus and minus outputs); 8831 is written above the top and bottom driver of each column; type from the parts list (10 pk 8831: 15A, 15B, 15C, 15E, 19E, 19C, 19B, 19A, 11E, 7E)",
+      "found": {
+        "x": 879,
+        "y": 1190,
+        "width": 46,
+        "height": 48
+      }
     },
     {
       "source": 1,
-      "x": 1670,
-      "y": 2140,
-      "width": 37,
-      "height": 59,
+      "x": 1671,
+      "y": 2138,
+      "width": 34,
+      "height": 64,
       "kind": "gate",
       "gate": "nor",
       "code": "7C",
+      "type": "74S02",
+      "readBy": "a person, 2026-12-24",
       "score": 0.448,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "NOR gate with S for Schottky drawn below; type from the parts list (1 pk 74S02)",
+      "found": {
+        "x": 1670,
+        "y": 2140,
+        "width": 37,
+        "height": 59
+      }
     },
     {
       "source": 1,
@@ -1176,138 +1632,232 @@
       "kind": "gate",
       "gate": "not",
       "code": "9A",
+      "type": "8097",
+      "readBy": "carried from chip box 10 at 9A, settled by a person",
       "score": 0.525,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "rejected",
+      "comment": "piece of line driver 19A found as a gate; the whole half has its own gate box"
     },
     {
       "source": 1,
-      "x": 881,
-      "y": 257,
-      "width": 49,
-      "height": 42,
+      "x": 879,
+      "y": 242,
+      "width": 63,
+      "height": 122,
       "kind": "gate",
       "gate": "buffer",
-      "code": "9E",
+      "code": "19E",
+      "type": "8831",
+      "readBy": "a person, 2026-12-24",
       "score": 0.326,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "half of a line driver (box with two diagonals, plus and minus outputs); 8831 is written above the top and bottom driver of each column; type from the parts list (10 pk 8831: 15A, 15B, 15C, 15E, 19E, 19C, 19B, 19A, 11E, 7E)",
+      "found": {
+        "x": 881,
+        "y": 257,
+        "width": 49,
+        "height": 42
+      }
     },
     {
       "source": 1,
-      "x": 2533,
-      "y": 1800,
-      "width": 34,
-      "height": 60,
+      "x": 2531,
+      "y": 1799,
+      "width": 35,
+      "height": 66,
       "kind": "gate",
       "gate": "not",
       "code": "3C",
+      "type": "7414",
+      "readBy": "a person, 2026-12-24",
       "score": 0.43,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "inverter; type from the parts list (1 pk 7414, the only inverter pack)",
+      "found": {
+        "x": 2533,
+        "y": 1800,
+        "width": 34,
+        "height": 60
+      }
     },
     {
       "source": 1,
-      "x": 292,
-      "y": 1896,
-      "width": 43,
-      "height": 47,
+      "x": 289,
+      "y": 1884,
+      "width": 62,
+      "height": 123,
       "kind": "gate",
       "gate": "not",
       "code": "15E",
+      "type": "8831",
+      "readBy": "a person, 2026-12-24",
       "score": 0.384,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "half of a line driver (box with two diagonals, plus and minus outputs); 8831 is written above the top and bottom driver of each column; type from the parts list (10 pk 8831: 15A, 15B, 15C, 15E, 19E, 19C, 19B, 19A, 11E, 7E)",
+      "found": {
+        "x": 292,
+        "y": 1896,
+        "width": 43,
+        "height": 47
+      }
     },
     {
       "source": 1,
-      "x": 3124,
-      "y": 1815,
-      "width": 43,
-      "height": 46,
+      "x": 3149,
+      "y": 1800,
+      "width": 34,
+      "height": 65,
       "kind": "gate",
       "gate": "and-or-invert",
       "code": "7C",
+      "type": "74S02",
+      "readBy": "a person, 2026-12-24",
       "score": 0.312,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "NOR gate with S for Schottky drawn below; type from the parts list (1 pk 74S02)",
+      "found": {
+        "x": 3124,
+        "y": 1815,
+        "width": 43,
+        "height": 46
+      }
     },
     {
       "source": 1,
-      "x": 2681,
-      "y": 1833,
-      "width": 34,
-      "height": 58,
+      "x": 2679,
+      "y": 1828,
+      "width": 35,
+      "height": 66,
       "kind": "gate",
       "gate": "not",
       "code": "3C",
+      "type": "7414",
+      "readBy": "a person, 2026-12-24",
       "score": 0.56,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "inverter; type from the parts list (1 pk 7414, the only inverter pack)",
+      "found": {
+        "x": 2681,
+        "y": 1833,
+        "width": 34,
+        "height": 58
+      }
     },
     {
       "source": 1,
-      "x": 875,
-      "y": 2197,
-      "width": 55,
-      "height": 35,
+      "x": 877,
+      "y": 2121,
+      "width": 61,
+      "height": 122,
       "kind": "gate",
       "gate": "buffer",
+      "code": "11E",
+      "type": "8831",
+      "readBy": "a person, 2026-12-24",
       "score": 0.343,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "half of a line driver (box with two diagonals, plus and minus outputs); 8831 is written above the top and bottom driver of each column; type from the parts list (10 pk 8831: 15A, 15B, 15C, 15E, 19E, 19C, 19B, 19A, 11E, 7E)",
+      "found": {
+        "x": 875,
+        "y": 2197,
+        "width": 55,
+        "height": 35
+      }
     },
     {
       "source": 1,
-      "x": 3151,
-      "y": 1682,
-      "width": 30,
-      "height": 64,
+      "x": 3150,
+      "y": 1683,
+      "width": 33,
+      "height": 65,
       "kind": "gate",
       "gate": "nor",
       "code": "7C",
+      "type": "74S02",
+      "readBy": "a person, 2026-12-24",
       "score": 0.624,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "NOR gate with S for Schottky drawn below; type from the parts list (1 pk 74S02)",
+      "found": {
+        "x": 3151,
+        "y": 1682,
+        "width": 30,
+        "height": 64
+      }
     },
     {
       "source": 1,
-      "x": 294,
-      "y": 955,
-      "width": 40,
-      "height": 47,
+      "x": 291,
+      "y": 946,
+      "width": 62,
+      "height": 122,
       "kind": "gate",
       "gate": "not",
       "code": "15B",
+      "type": "8831",
+      "readBy": "a person, 2026-12-24",
       "score": 0.34,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "half of a line driver (box with two diagonals, plus and minus outputs); 8831 is written above the top and bottom driver of each column; type from the parts list (10 pk 8831: 15A, 15B, 15C, 15E, 19E, 19C, 19B, 19A, 11E, 7E)",
+      "found": {
+        "x": 294,
+        "y": 955,
+        "width": 40,
+        "height": 47
+      }
     },
     {
       "source": 1,
-      "x": 293,
-      "y": 1192,
-      "width": 42,
-      "height": 44,
+      "x": 290,
+      "y": 1181,
+      "width": 64,
+      "height": 122,
       "kind": "gate",
       "gate": "not",
       "code": "15C",
+      "type": "8831",
+      "readBy": "a person, 2026-12-24",
       "score": 0.405,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "half of a line driver (box with two diagonals, plus and minus outputs); 8831 is written above the top and bottom driver of each column; type from the parts list (10 pk 8831: 15A, 15B, 15C, 15E, 19E, 19C, 19B, 19A, 11E, 7E)",
+      "found": {
+        "x": 293,
+        "y": 1192,
+        "width": 42,
+        "height": 44
+      }
     },
     {
       "source": 1,
-      "x": 1378,
-      "y": 2215,
-      "width": 33,
-      "height": 55,
+      "x": 1375,
+      "y": 2212,
+      "width": 34,
+      "height": 65,
       "kind": "gate",
       "gate": "not",
       "code": "3C",
+      "type": "7414",
+      "readBy": "a person, 2026-12-24",
       "score": 0.564,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "inverter; type from the parts list (1 pk 7414, the only inverter pack)",
+      "found": {
+        "x": 1378,
+        "y": 2215,
+        "width": 33,
+        "height": 55
+      }
     },
     {
       "source": 1,
@@ -1320,70 +1870,116 @@
       "code": "15B",
       "score": 0.4,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "rejected",
+      "comment": "piece of line driver 15B found as a gate; the whole half has its own gate box"
     },
     {
       "source": 1,
-      "x": 883,
-      "y": 489,
-      "width": 39,
-      "height": 42,
+      "x": 880,
+      "y": 477,
+      "width": 62,
+      "height": 122,
       "kind": "gate",
       "gate": "not",
       "code": "19C",
+      "type": "8831",
+      "readBy": "a person, 2026-12-24",
       "score": 0.474,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "half of a line driver (box with two diagonals, plus and minus outputs); 8831 is written above the top and bottom driver of each column; type from the parts list (10 pk 8831: 15A, 15B, 15C, 15E, 19E, 19C, 19B, 19A, 11E, 7E)",
+      "found": {
+        "x": 883,
+        "y": 489,
+        "width": 39,
+        "height": 42
+      }
     },
     {
       "source": 1,
-      "x": 882,
-      "y": 722,
-      "width": 39,
-      "height": 42,
+      "x": 879,
+      "y": 713,
+      "width": 63,
+      "height": 120,
       "kind": "gate",
       "gate": "not",
+      "code": "19C",
+      "type": "8831",
+      "readBy": "a person, 2026-12-24",
       "score": 0.436,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "half of a line driver (box with two diagonals, plus and minus outputs); 8831 is written above the top and bottom driver of each column; type from the parts list (10 pk 8831: 15A, 15B, 15C, 15E, 19E, 19C, 19B, 19A, 11E, 7E)",
+      "found": {
+        "x": 882,
+        "y": 722,
+        "width": 39,
+        "height": 42
+      }
     },
     {
       "source": 1,
-      "x": 3386,
-      "y": 925,
-      "width": 32,
-      "height": 51,
+      "x": 3383,
+      "y": 919,
+      "width": 30,
+      "height": 61,
       "kind": "gate",
       "gate": "not",
       "code": "3C",
+      "type": "7414",
+      "readBy": "a person, 2026-12-24",
       "score": 0.573,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "inverter; type from the parts list (1 pk 7414, the only inverter pack)",
+      "found": {
+        "x": 3386,
+        "y": 925,
+        "width": 32,
+        "height": 51
+      }
     },
     {
       "source": 1,
-      "x": 294,
-      "y": 250,
-      "width": 40,
-      "height": 38,
+      "x": 293,
+      "y": 241,
+      "width": 62,
+      "height": 123,
       "kind": "gate",
       "gate": "buffer",
+      "code": "15A",
+      "type": "8831",
+      "readBy": "a person, 2026-12-24",
       "score": 0.361,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "half of a line driver (box with two diagonals, plus and minus outputs); 8831 is written above the top and bottom driver of each column; type from the parts list (10 pk 8831: 15A, 15B, 15C, 15E, 19E, 19C, 19B, 19A, 11E, 7E)",
+      "found": {
+        "x": 294,
+        "y": 250,
+        "width": 40,
+        "height": 38
+      }
     },
     {
       "source": 1,
-      "x": 528,
-      "y": 248,
-      "width": 36,
-      "height": 42,
+      "x": 527,
+      "y": 242,
+      "width": 63,
+      "height": 121,
       "kind": "gate",
       "gate": "buffer",
       "code": "13A",
       "score": 0.307,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "half of a line receiver (box with two diagonals); 8820A is written above the top and bottom receiver of each column; type from the parts list (9 pk 8820A: 13A, 13B, 13C, 13E, 17E, 17C, 17B, 17A, 9E); the catalogue has no 8820A file, type left empty",
+      "found": {
+        "x": 528,
+        "y": 248,
+        "width": 36,
+        "height": 42
+      }
     },
     {
       "source": 1,
@@ -1396,7 +1992,8 @@
       "code": "19B",
       "score": 0.375,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "rejected",
+      "comment": "piece of line driver 19B found as a gate; the whole half has its own gate box"
     },
     {
       "source": 1,
@@ -1408,7 +2005,8 @@
       "gate": "not",
       "score": 0.424,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "rejected",
+      "comment": "piece of line driver 15C found as a gate; the whole half has its own gate box"
     },
     {
       "source": 1,
@@ -1420,7 +2018,8 @@
       "gate": "not",
       "score": 0.377,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "rejected",
+      "comment": "piece of line driver 11E found as a gate; the whole half has its own gate box"
     },
     {
       "source": 1,
@@ -1433,7 +2032,8 @@
       "code": "7E",
       "score": 0.353,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "rejected",
+      "comment": "piece of line driver 7E found as a gate; the whole half has its own gate box"
     },
     {
       "source": 1,
@@ -1446,7 +2046,117 @@
       "code": "7E",
       "score": 0.324,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "rejected",
+      "comment": "piece of line driver 7E found as a gate; the whole half has its own gate box"
+    },
+    {
+      "source": 1,
+      "x": 1999,
+      "y": 1652,
+      "width": 269,
+      "height": 92,
+      "kind": "chip",
+      "code": "1C",
+      "type": "8553",
+      "readBy": "a person, 2026-12-24",
+      "score": 0,
+      "state": "added",
+      "comment": "DM8553 written in the box"
+    },
+    {
+      "source": 1,
+      "x": 1997,
+      "y": 1917,
+      "width": 269,
+      "height": 92,
+      "kind": "chip",
+      "code": "5C",
+      "type": "8553",
+      "readBy": "a person, 2026-12-24",
+      "score": 0,
+      "state": "added",
+      "comment": "DM8553 written in the box"
+    },
+    {
+      "source": 1,
+      "x": 1999,
+      "y": 2182,
+      "width": 268,
+      "height": 92,
+      "kind": "chip",
+      "code": "9C",
+      "type": "8553",
+      "readBy": "a person, 2026-12-24",
+      "score": 0,
+      "state": "added",
+      "comment": "DM8553 written in the box"
+    },
+    {
+      "source": 1,
+      "x": 3155,
+      "y": 802,
+      "width": 93,
+      "height": 178,
+      "kind": "chip",
+      "code": "3E",
+      "type": "74S74",
+      "readBy": "a person, 2026-12-24",
+      "score": 0,
+      "state": "added",
+      "comment": "half of a dual flip-flop, 74S74 written in the box"
+    },
+    {
+      "source": 1,
+      "x": 289,
+      "y": 2122,
+      "width": 62,
+      "height": 121,
+      "kind": "gate",
+      "code": "19E",
+      "type": "8831",
+      "readBy": "a person, 2026-12-24",
+      "score": 0,
+      "state": "added",
+      "comment": "kind: other; half of a line driver (box with two diagonals, plus and minus outputs); 8831 is written above the top and bottom driver of each column; type from the parts list (10 pk 8831: 15A, 15B, 15C, 15E, 19E, 19C, 19B, 19A, 11E, 7E)"
+    },
+    {
+      "source": 1,
+      "x": 525,
+      "y": 2121,
+      "width": 61,
+      "height": 122,
+      "kind": "gate",
+      "code": "17E",
+      "readBy": "a person, 2026-12-24",
+      "score": 0,
+      "state": "added",
+      "comment": "kind: other; half of a line receiver (box with two diagonals); 8820A is written above the top and bottom receiver of each column; type from the parts list (9 pk 8820A: 13A, 13B, 13C, 13E, 17E, 17C, 17B, 17A, 9E); the catalogue has no 8820A file, type left empty"
+    },
+    {
+      "source": 1,
+      "x": 1116,
+      "y": 241,
+      "width": 61,
+      "height": 123,
+      "kind": "gate",
+      "code": "17E",
+      "readBy": "a person, 2026-12-24",
+      "score": 0,
+      "state": "added",
+      "comment": "kind: other; half of a line receiver (box with two diagonals); 8820A is written above the top and bottom receiver of each column; type from the parts list (9 pk 8820A: 13A, 13B, 13C, 13E, 17E, 17C, 17B, 17A, 9E); the catalogue has no 8820A file, type left empty"
+    },
+    {
+      "source": 1,
+      "x": 1110,
+      "y": 2122,
+      "width": 63,
+      "height": 121,
+      "kind": "gate",
+      "code": "9E",
+      "readBy": "a person, 2026-12-24",
+      "score": 0,
+      "state": "added",
+      "comment": "kind: other; half of a line receiver (box with two diagonals); 8820A is written above the top and bottom receiver of each column; type from the parts list (9 pk 8820A: 13A, 13B, 13C, 13E, 17E, 17C, 17B, 17A, 9E); the catalogue has no 8820A file, type left empty"
     }
   ]
 }
