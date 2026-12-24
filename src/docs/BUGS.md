@@ -1803,3 +1803,20 @@ Found on cards 1003 and 1005, the first cards where gate boxes were added throug
 Needed: the symbol of an added gate box in its own field, set by a parameter of `add_review_box`
 and `set_review_box` and kept when the comment changes; and a symbol name for exclusive-OR, in the
 review, the finder's classes and the training export together.
+
+## B55 - the review refuses the position code 17I (row letter I) that card 1108 has (opened 2026-12-24)
+
+Found on card 1108 (remote byte, sheet 4A08, drawing 1108 C and D part B). The drawing has a row of
+dashed optocoupler frames with the position codes 17A, 17B, 17C, 17D, 17E, 17F, 17G, 17H, 17I and,
+on revision C, 17J. So this card uses the row letter I.
+
+- `set_review_box` with the code `17I` answers "'17I' is not a position code (such as 5E or
+  4-5CD)". The same call with 17H and with 17J is accepted.
+- The two boxes round the frame 17I (one on page 2, one on page 4) are therefore stored with no
+  position code; their comment says which frame they are.
+
+Not looked at yet: where the rule sits and whether it is the row letter I as such (the ND-100 grid
+has no row I) or something else in the code text.
+
+Needed: a position code with the row letter I is accepted on a card whose drawing uses it; then the
+two boxes on card 1108 get their code.
