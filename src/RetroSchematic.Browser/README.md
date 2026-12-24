@@ -33,6 +33,7 @@ bottom row, theme button) is RetroFrame's, as in the desktop program.
 | **Grid** (with a board photo in view) | the board's grid: column numbers and row letters. Rows the card has not saved are marked with a question mark, and the status line says what they come from |
 | **Board info...** in **Details** (nothing picked) | under it: the board's description, and a row for every original page and photo with a **Show** button |
 | **Edit** | the drawing takes changes, as in the desktop program's edit mode (the same pointer handling): drag a part to move it, drag from a pin to a pin to connect them; **Undo** and **Redo** step back and forward |
+| **Edit** with a board photo in view | the photo takes changes by dragging, as in the desktop program: a corner of the outline (**Corners** on), a row line of the grid (**Grid** on, on a photo of the component side), the row of gold fingers sideways (**Fingers** on), a chip box (**Chips** on: inside it to move it, at a corner to size it, at a corner with Shift to turn it). Each is saved in the card when the drag ends; **Undo** takes it back |
 | **Delete** (edit mode) | removes the part, wire or signal that is picked |
 | The **Place chip** picker (edit mode) | pick a chip type, then click on empty paper: a chip of that type is placed there with the next free position code; **(none)** goes back to picking |
 | **Turn chip** (edit mode, a chip picked) | a small menu: draw the chip turned round, never turn it, or let the layout decide |
@@ -144,7 +145,8 @@ the bus panel, edit mode with Delete, Undo and Download card, turning a chip, fi
 adding a passive part, making a bus and clicking out its path, making a block, renaming a signal
 and setting its drive and pull-up, a signal's description and tags, a part's and a pin's confidence
 and note, a bus's signals added and removed, a switch block set, the right-click menu on a block and
-its port, the board's facts and a connector, a photo, and the block ticks. The tests give the view the cards and the catalogue
+its port, the board's facts and a connector, a corner, a row line and a chip box dragged on a
+board photo, a photo, and the block ticks. The tests give the view the cards and the catalogue
 from the repository through the same door a browser uses for the web server (`IPageData`).
 
 What only a browser has is not covered by those tests: the fetch over the network, the browser's

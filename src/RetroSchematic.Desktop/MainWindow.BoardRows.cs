@@ -26,20 +26,22 @@ namespace RetroSchematic.Desktop
     /// </remarks>
     public partial class MainWindow
     {
-        // the row lines being dragged: index into RowLines, and the rows while dragging
-        private int _dragRowLine = -1;
-        private List<GridRow>? _dragRows;
+        // the drags on the photos (corners, row lines, fingers, chip boxes) and the storing of the
+        // rows are PhotoEdit's, the one copy the web page uses too; made at first use
+        private PhotoEdit? _photoEdit;
+
+        private PhotoEdit PhotoEdits => _photoEdit ??= new PhotoEdit(this);
 
         /// <summary>
         /// Gets the board rows the grid shows for the open card: the stored ones, or the starting
         /// lines when the card has none (see <see cref="RowsStored"/>).
         /// </summary>
-        public List<GridRow> GridRows => _dragRows ?? RowsOf(_session?.Editor.Root);
+        public List<GridRow> GridRows => PhotoEdits.Rows;
 
         /// <summary>
         /// Gets a value indicating whether the open card has its own board rows stored.
         /// </summary>
-        public bool RowsStored => _session?.Editor.Root.Pcb?.Rows is { Count: > 0 };
+        public bool RowsStored => PhotoEdits.RowsStored;
 
         /// <summary>
         /// Gets what the row lines shown come from when the card has no rows stored: the suggestion from
@@ -47,19 +49,32 @@ namespace RetroSchematic.Desktop
         /// </summary>
         public string RowsShownFrom { get; private set; } = "";
 
+        /// <inheritdoc/>
+        SheetSession? IPhotoEditHost.Session => _session;
+
+        /// <inheritdoc/>
+        BoardTemplate? IPhotoEditHost.Template => _pcbTemplate;
+
+        /// <inheritdoc/>
+        bool IPhotoEditHost.OutlineShown => TbBoardCorners.IsChecked == true;
+
+        /// <inheritdoc/>
+        bool IPhotoEditHost.GridShown => TbBoardGrid.IsChecked == true;
+
+        /// <inheritdoc/>
+        bool IPhotoEditHost.FingersShown => ShowEdgeFingers;
+
+        /// <inheritdoc/>
+        bool IPhotoEditHost.BoxesShown => ShowChipBoxes;
+
+        /// <inheritdoc/>
+        ConnectorInfo? IPhotoEditHost.FingerPins => _fingerPins;
+
         /// <summary>
         /// Stores the row lines shown as the card's rows (the suggestion from the drawing, after Ronny
         /// looked at it), as a drag does.
         /// </summary>
-        public void AcceptRows()
-        {
-            if (RowsStored)
-                throw new SheetEditException("This card has its board rows stored already; drag a line to move one.");
-            List<GridRow> rows = Copy(GridRows);
-            if (rows.Count == 0)
-                throw new SheetEditException("No board rows to store: the card has no board type.");
-            StoreRows(rows, "the lines shown accepted (" + RowsShownFrom + ")");
-        }
+        public void AcceptRows() => PhotoEdits.AcceptRows();
 
         /// <summary>
         /// Moves one row line to a new place on the board and stores the rows, as a drag on the
@@ -71,12 +86,45 @@ namespace RetroSchematic.Desktop
         /// <param name="mm">
         /// The new place, mm from the board's top edge.
         /// </param>
-        public void SetRowLine(int line, double mm)
+        public void SetRowLine(int line, double mm) => PhotoEdits.SetRowLine(line, mm);
+
+        /// <inheritdoc/>
+        ImageView IPhotoEditHost.ViewOf(BoardSide side) => side == BoardSide.Component ? FrontView : BackView;
+
+        /// <inheritdoc/>
+        GridPoint[]? IPhotoEditHost.CornersOf(BoardSide side) => BoardCorners(side);
+
+        /// <inheritdoc/>
+        PhotoScale? IPhotoEditHost.ScaleOf(BoardSide side) => ScaleOf(side);
+
+        /// <inheritdoc/>
+        int IPhotoEditHost.PhotoIndexOf(BoardSide side)
         {
-            List<GridRow> rows = Copy(GridRows);
-            MoveRowLine(rows, line, mm);
-            StoreRows(rows, "row line " + line.ToString(CultureInfo.InvariantCulture) + " set to " + mm.ToString("0.0", CultureInfo.InvariantCulture) + " mm");
+            if (_session == null)
+                return -1;
+            List<int> mine = PhotosOf(_session.Editor.Root, side);
+            return mine.Count == 0 ? -1 : mine[Math.Clamp(PhotoShown(side), 0, mine.Count - 1)];
         }
+
+        /// <inheritdoc/>
+        List<PcbBox> IPhotoEditHost.BoxesOf(BoardSide side) => side == BoardSide.Component ? _frontBoxes : _backBoxes;
+
+        /// <inheritdoc/>
+        List<EdgeFinger> IPhotoEditHost.FingersOf(BoardSide side) => side == BoardSide.Component ? _frontFingers : _backFingers;
+
+        /// <inheritdoc/>
+        List<GridRow> IPhotoEditHost.RowsShown() => RowsOf(_session?.Editor.Root);
+
+        /// <inheritdoc/>
+        void IPhotoEditHost.PhotoRefresh(bool buttons)
+        {
+            RefreshPcb();
+            if (buttons)
+                ShowEditState();
+        }
+
+        /// <inheritdoc/>
+        void IPhotoEditHost.PhotoSay(string text) => StatusText.Text = text;
 
         // the stored rows, or the starting lines: the board's letters split evenly below the
         // gold fingers (12 mm, as measured on 1002 and 1050)
@@ -99,166 +147,5 @@ namespace RetroSchematic.Desktop
             return rows;
         }
 
-        // where each row line is, mm (Controls/PhotoBoard.cs)
-        private static double[] RowLines(List<GridRow> rows) => PhotoBoard.RowLines(rows);
-
-        // moves a line: both rows beside it move their edge by the same amount, so an overlap
-        // stays as it was; a line never passes its neighbours
-        private static void MoveRowLine(List<GridRow> rows, int line, double mm)
-        {
-            double[] y = RowLines(rows);
-            if (line < 0 || line >= y.Length)
-                throw new SheetEditException("There is no row line " + line + "; lines 0 to " + (y.Length - 1) + ".");
-            double low = line > 0 ? y[line - 1] + 1 : 0, high = line < y.Length - 1 ? y[line + 1] - 1 : double.MaxValue;
-            double d = Math.Round(Math.Clamp(mm, low, high), 1) - y[line];
-            if (line > 0)
-                rows[line - 1].ToMm = Math.Round(rows[line - 1].ToMm + d, 1);
-            if (line < rows.Count)
-                rows[line].FromMm = Math.Round(rows[line].FromMm + d, 1);
-        }
-
-        private static List<GridRow> Copy(List<GridRow> rows)
-        {
-            List<GridRow> c = new(rows.Count);
-            for (int i = 0; i < rows.Count; i++)
-                c.Add(new GridRow { Name = rows[i].Name, FromMm = rows[i].FromMm, ToMm = rows[i].ToMm });
-            return c;
-        }
-
-        // a press near a row line (grid shown, edit mode) starts a row drag
-        private bool StartRowDrag(GridPoint p, double nearPx)
-        {
-            if (TbBoardGrid.IsChecked != true || BoardCorners(_dragSide) == null)
-                return false;
-            GridPoint mm = ToBoard(p);
-            if (mm.X < -5 || mm.X > _pcbTemplate!.Size.WidthMm + 5)
-                return false;
-            GridPoint a = ToBoard(new GridPoint(p.X, p.Y - nearPx)), b = ToBoard(new GridPoint(p.X, p.Y + nearPx));
-            double near = Math.Max(1, Math.Abs(b.Y - a.Y) / 2);
-            double[] y = RowLines(GridRows);
-            int best = -1;
-            for (int i = 0; i < y.Length; i++)
-            {
-                if (Math.Abs(y[i] - mm.Y) <= near && (best < 0 || Math.Abs(y[i] - mm.Y) < Math.Abs(y[best] - mm.Y)))
-                    best = i;
-            }
-            if (best < 0)
-                return false;
-            _dragMode = "row";
-            _dragRowLine = best;
-            _dragRows = Copy(GridRows);
-            return true;
-        }
-
-        private void MoveRowDrag(GridPoint p)
-        {
-            MoveRowLine(_dragRows!, _dragRowLine, ToBoard(p).Y);
-            RefreshPcb();
-        }
-
-        private void EndRowDrag()
-        {
-            List<GridRow> rows = _dragRows!;
-            int line = _dragRowLine;
-            _dragRows = null;
-            _dragRowLine = -1;
-            StoreRows(rows, "row line " + line.ToString(CultureInfo.InvariantCulture) + " dragged");
-        }
-
-        // stores the rows in the card's pcb section, keeping everything else there; one undo step
-        private void StoreRows(List<GridRow> rows, string what)
-        {
-            if (_session == null)
-                throw new InvalidOperationException("No card is open.");
-            Netlist n = _session.Editor.Root;
-            PcbLayout pcb = n.Pcb == null ? new PcbLayout { Template = _pcbTemplate?.Id } : NetlistReader.Clone(n.Pcb);
-            pcb.Rows = rows;
-            string photo = "";
-            List<int> mine = PhotosOf(n, BoardSide.Component);
-            if (mine.Count > 0)
-                photo = n.Photos![mine[Math.Clamp(PhotoShown(BoardSide.Component), 0, mine.Count - 1)]].File;
-            pcb.RowsSource = new DescriptionSource
-            {
-                Kind = SourceKind.Inferred,
-                Document = photo.Length > 0 ? "component-side photo " + photo : "component-side photo",
-                Place = what.StartsWith("the lines shown accepted (suggested", StringComparison.Ordinal)
-                    ? "row lines suggested from the drawing's chip codes paired with the photo chips, accepted by a person in the window"
-                    : "row lines dragged by hand in the window into the gaps between the chip rows",
-                Confidence = Confidence.Inferred,
-            };
-            _session.Editor.SetPcb(pcb);
-            RecodePhotoChips();
-            RefreshPcb();
-            ShowEditState();
-            StatusText.Text = "Saved the board rows (" + what + "): " + RowsText(rows) + ".";
-        }
-
-        // the rows changed: the chips not checked yet on the component photo shown get their
-        // position code again (a chip found before the rows were set had only its column, "7?");
-        // chips a person decided on are kept as they are
-        private void RecodePhotoChips()
-        {
-            Netlist n = _session!.Editor.Root;
-            List<int> mine = PhotosOf(n, BoardSide.Component);
-            if (mine.Count == 0 || _frontCorners == null || _pcbTemplate == null)
-                return;
-            int index = mine[Math.Clamp(PhotoShown(BoardSide.Component), 0, mine.Count - 1)];
-            List<PhotoChip>? chips = n.Photos![index].Chips;
-            List<PhotoChip> again = new();
-            // decided chips whose code nobody settled (none, or only the column: "7?") get their code
-            // too - a box accepted or added before the rows were set kept "?" for ever (found
-            // 2026-12-14 on card 1056, whose 31 chips were boxed before it had rows)
-            List<(PhotoChip Chip, string Code)> settle = new();
-            for (int i = 0; chips != null && i < chips.Count; i++)
-            {
-                PhotoChip c = chips[i];
-                if (c.State != ReviewState.NotChecked)
-                {
-                    if (c.State != ReviewState.Rejected && (c.Code == null || c.Code.EndsWith('?')))
-                    {
-                        GridPoint at = PcbGrid.FromPhoto(_frontCorners, _pcbTemplate.Size, false, _frontScale, new GridPoint(c.X + (c.Width / 2.0), c.Y + (c.Height / 2.0)));
-                        string full = PhotoCut.CodeAt(_pcbTemplate, n.Pcb, at);
-                        if (full.Length > 0 && full != c.Code)
-                            settle.Add((c, full));
-                    }
-                    continue;
-                }
-                GridPoint mm = PcbGrid.FromPhoto(_frontCorners, _pcbTemplate.Size, false, _frontScale, new GridPoint(c.X + (c.Width / 2.0), c.Y + (c.Height / 2.0)));
-                string code = PhotoCut.CodeAt(_pcbTemplate, n.Pcb, mm);
-                again.Add(new PhotoChip
-                {
-                    X = c.X,
-                    Y = c.Y,
-                    Width = c.Width,
-                    Height = c.Height,
-                    Code = code.Length == 0 ? null : code,
-                    Cells = CellsUnder(c.X, c.Y, c.Width, c.Height),
-                    Type = c.Type,
-                    Print = c.Print,
-                    PrintBy = c.PrintBy,
-                    Comment = c.Comment,
-                });
-            }
-            if (again.Count == 0 && settle.Count == 0)
-                return;
-            // one undo step: StorePhotoChips keeps the decided chips (the same objects) and takes the
-            // snapshot first, so the codes set on them just after are taken back by the same undo
-            _session.Editor.StorePhotoChips(index, again);
-            for (int i = 0; i < settle.Count; i++)
-                settle[i].Chip.Code = settle[i].Code;
-        }
-
-        private static string RowsText(List<GridRow> rows)
-        {
-            System.Text.StringBuilder sb = new();
-            for (int i = 0; i < rows.Count; i++)
-            {
-                if (i > 0)
-                    sb.Append(", ");
-                sb.Append(rows[i].Name).Append(' ').Append(rows[i].FromMm.ToString("0.#", CultureInfo.InvariantCulture))
-                  .Append('-').Append(rows[i].ToMm.ToString("0.#", CultureInfo.InvariantCulture));
-            }
-            return sb.ToString();
-        }
     }
 }

@@ -359,9 +359,8 @@ namespace RetroSchematic.Desktop
         {
             if (_pcbTemplate == null || _session == null || _frontCorners == null)
                 return null;
-            GridPoint a = PcbGrid.FromPhoto(_frontCorners, _pcbTemplate.Size, false, _frontScale, new GridPoint(x + (w / 5), y + (h / 5)));
-            GridPoint b = PcbGrid.FromPhoto(_frontCorners, _pcbTemplate.Size, false, _frontScale, new GridPoint(x + (w * 4 / 5), y + (h * 4 / 5)));
-            return PhotoCheck.CellsOf(PhotoCut.CodeAt(_pcbTemplate, _session.Editor.Root.Pcb, a), PhotoCut.CodeAt(_pcbTemplate, _session.Editor.Root.Pcb, b));
+            // the rule itself has one copy, in Controls/PhotoEdit.cs, which the web page uses too
+            return Controls.PhotoEdit.CellsUnder(_pcbTemplate, _session.Editor.Root.Pcb, _frontCorners, _frontScale, x, y, w, h);
         }
 
         private WindowReply ControlSet(string argument)

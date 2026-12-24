@@ -812,6 +812,71 @@ namespace RetroSchematic.Desktop.Tests
         }
 
         [AvaloniaTest]
+        public async Task EditMode_OnABoardPhoto_ACornerARowLineAndAChipBoxAreDragged()
+        {
+            FolderPageData data = new("?card=" + Card1050 + "&show=3");
+            try
+            {
+                Window w = await ShowAsync(data);
+                MainView view = (MainView)w.Content!;
+                ImageView picture = view.Picture;
+                GridPoint corner = picture.Outline![0];
+                Assert.That(picture.EditStart!(corner, false), Is.False, "read-only: a drag edits nothing");
+                ((ToggleButton)ButtonCalled(view, "Edit")).IsChecked = true;
+                Assert.That(picture.EditStart!(corner, false), Is.False, "the outline is not shown: its corners are not there to drag");
+
+                // a corner of the board's outline
+                ((ToggleButton)ButtonCalled(view, "Corners")).IsChecked = true;
+                Assert.That(picture.EditStart!(corner, false), Is.True);
+                GridPoint moved = new(corner.X + 7, corner.Y + 5);
+                picture.EditMove!(moved);
+                picture.EditEnd!();
+                Assert.That(view.Status, Does.StartWith("Saved the board corners of "), view.Status);
+                // the outline is drawn again from the card, where the corner came back as 52.8 for 52.83
+                Assert.That(picture.Outline![0].X, Is.EqualTo(moved.X).Within(0.1));
+                Assert.That(picture.Outline![0].Y, Is.EqualTo(moved.Y).Within(0.1));
+                Assert.That(ButtonCalled(view, "Download card").IsEnabled, Is.True, "the card has a change to download");
+                Click(ButtonCalled(view, "Undo"));
+                Assert.That(picture.Outline![0].X, Is.EqualTo(corner.X).Within(0.1), "Undo puts the corner back on the photo");
+                ((ToggleButton)ButtonCalled(view, "Corners")).IsChecked = false;
+
+                // a row line of the grid: the second line, moved down a little
+                ((ToggleButton)ButtonCalled(view, "Grid")).IsChecked = true;
+                List<GridRow> before = view.PhotoEdits.Rows;
+                Assert.That(before.Count, Is.GreaterThan(1));
+                double edge = before[0].ToMm;
+                (GridPoint From, GridPoint To) line = picture.GridRowLines![1];
+                GridPoint on = new((line.From.X + line.To.X) / 2, (line.From.Y + line.To.Y) / 2);
+                Assert.That(picture.EditStart!(on, false), Is.True);
+                picture.EditMove!(new GridPoint(on.X, on.Y + ((picture.GridRowLines![2].From.Y - line.From.Y) / 4)));
+                picture.EditEnd!();
+                Assert.That(view.Status, Does.StartWith("Saved the board rows (row line 1 dragged): "), view.Status);
+                Assert.That(view.PhotoEdits.RowsStored, Is.True);
+                Assert.That(view.Session!.Editor.Root.Pcb!.Rows![0].ToMm, Is.GreaterThan(edge), "the first row is taller now");
+                ((ToggleButton)ButtonCalled(view, "Grid")).IsChecked = false;
+
+                // a chip box, moved sideways: it is then set by hand
+                ((ToggleButton)ButtonCalled(view, "Chips")).IsChecked = true;
+                PcbBox box = picture.Boxes![0];
+                GridPoint centre = new((box.Corners[0].X + box.Corners[2].X) / 2, (box.Corners[0].Y + box.Corners[2].Y) / 2);
+                Assert.That(picture.EditStart!(centre, false), Is.True);
+                picture.EditMove!(new GridPoint(centre.X + 12, centre.Y));
+                picture.EditEnd!();
+                Assert.That(view.Status, Is.EqualTo("Saved the box of " + box.Ref + " (set by hand; it now wins over the grid cell)."));
+                List<ChipBox> saved = view.Session.Editor.Root.Pcb!.Boxes!;
+                bool found = false;
+                for (int i = 0; i < saved.Count; i++)
+                    found |= saved[i].Ref == box.Ref;
+                Assert.That(found, Is.True, "the card holds the box");
+                w.Close();
+            }
+            finally
+            {
+                data.Remove();
+            }
+        }
+
+        [AvaloniaTest]
         public async Task APhotoNamedInTheAddress_IsFetchedAndShown()
         {
             // entry 1 of the "show" picker is the drawing, 2 the card's one original page, 3 its first photo
@@ -823,7 +888,9 @@ namespace RetroSchematic.Desktop.Tests
                 Assert.That(view.Session, Is.Not.Null, view.Status);
                 Assert.That(File.Exists(data.Root + "/sheets/nord-10/1050-sync-modem-buffer-files/photos/322049-component-side-I-old.jpg"), Is.True, view.Status);
                 Assert.That(ButtonCalled(view, "Chips").IsEnabled, Is.True, view.Status);
-                Assert.That(ButtonCalled(view, "Edit").IsEnabled, Is.False, "the drawing is not in view");
+                // a board photo takes changes too (its corners, the row lines, a chip box), so edit
+                // mode is offered on it since 2026-12-25; the simulation still needs the drawing
+                Assert.That(ButtonCalled(view, "Edit").IsEnabled, Is.True, "a board photo can be edited");
                 Assert.That(ButtonCalled(view, "Step").IsEnabled, Is.False, "the drawing is not in view");
                 w.Close();
             }

@@ -51,7 +51,7 @@ namespace RetroSchematic.Browser
     /// <see cref="NavHistory"/>) and by <see cref="SideRows"/>, as in the desktop window.
     /// </para>
     /// </remarks>
-    internal sealed partial class MainView : UserControl, ISimulationHost, IDrawingMenuHost, IBoardPanelHost
+    internal sealed partial class MainView : UserControl, ISimulationHost, IDrawingMenuHost, IBoardPanelHost, IPhotoEditHost
     {
         // where the data comes from (the web server in a browser, the repository's files in a test)
         private readonly IPageData _data;
@@ -136,6 +136,17 @@ namespace RetroSchematic.Browser
         private List<EdgeFinger> _photoFingers = new();
         private ConnectorInfo? _fingerPins;
         private string _rowsFrom = "";
+
+        // the board photo in the picture view now (null for an original page or no picture), its
+        // place in the card's list of photos, and where the board is on it: what the edit drags
+        // on the photo work from
+        private BoardPhoto? _shownPhoto;
+        private int _shownPhotoIndex = -1;
+        private GridPoint[]? _shownCorners;
+        private PhotoScale? _shownScale;
+
+        // the edit drags on a board photo (corners, row lines, fingers, chip boxes): the desktop program's own
+        private readonly PhotoEdit _photoEdit;
 
         // where the outline of the photo shown came from: saved with the card, found in the picture, or the whole picture
         private string _cornersFrom = "";
@@ -437,6 +448,10 @@ namespace RetroSchematic.Browser
             _up.Click += OnUp;
             _canvas.InstanceOpened += OnInstanceOpened;
             _canvas.MenuRequested += OnMenuRequested;
+            _photoEdit = new PhotoEdit(this);
+            _image.EditStart = OnPhotoEditStart;
+            _image.EditMove = _photoEdit.Move;
+            _image.EditEnd = _photoEdit.End;
             _image.PictureMoved += OnPhotoMoved;
             _image.PictureClicked += OnPhotoClicked;
             _canvas.ToolMessage += OnToolMessage;
@@ -889,12 +904,15 @@ namespace RetroSchematic.Browser
         {
             _canvas.Tool?.Undo();
             OnToolMessage(_canvas.Tool?.Message ?? "");
+            // a change made on a board photo is taken back there too
+            RefreshPhoto(false);
         }
 
         private void OnRedo(object? sender, RoutedEventArgs e)
         {
             _canvas.Tool?.Redo();
             OnToolMessage(_canvas.Tool?.Message ?? "");
+            RefreshPhoto(false);
         }
 
         // Download card: the card is saved to its in-memory file by the same code as the desktop
@@ -974,10 +992,13 @@ namespace RetroSchematic.Browser
             bool drawing = _canvas.IsVisible;
             bool on = _session != null && _session.EditMode;
             bool changed = _session != null && _session.Editor.Modified;
-            _edit.IsEnabled = drawing;
-            _undo.IsEnabled = drawing && on && _session!.Editor.CanUndo;
-            _redo.IsEnabled = drawing && on && _session!.Editor.CanRedo;
-            _download.IsEnabled = drawing && (on || changed);
+            // a board photo takes changes too (its corners, the row lines, the fingers, a chip box),
+            // so edit mode, Undo, Redo and the download are there with the drawing or a photo in view
+            bool photo = _image.IsVisible && _shownPhoto != null;
+            _edit.IsEnabled = drawing || photo;
+            _undo.IsEnabled = (drawing || photo) && on && _session!.Editor.CanUndo;
+            _redo.IsEnabled = (drawing || photo) && on && _session!.Editor.CanRedo;
+            _download.IsEnabled = (drawing || photo) && (on || changed);
             _delete.IsEnabled = drawing && on;
             // the same rules as the desktop window's Edit menu
             bool editing = drawing && on;
@@ -2095,13 +2116,21 @@ namespace RetroSchematic.Browser
             _fingers.IsEnabled = false;
             _grid.IsEnabled = false;
             _rowsFrom = "";
+            _shownPhoto = null;
+            _shownPhotoIndex = -1;
+            _shownCorners = null;
+            _shownScale = null;
             Netlist n = session.Editor.Root;
             BoardPhoto? photo = null;
             for (int i = 0; n.Photos != null && i < n.Photos.Count && photo == null; i++)
             {
                 if (string.Equals(n.Photos[i].File, file, StringComparison.Ordinal))
+                {
                     photo = n.Photos[i];
+                    _shownPhotoIndex = i;
+                }
             }
+            _shownPhoto = photo;
             if (photo == null || _image.Bitmap == null)
                 return "";
             if (_template == null || _template.ColumnsFor(n.Pcb?.Generation) == null)
@@ -2111,6 +2140,8 @@ namespace RetroSchematic.Browser
             // the photo's own two scales place the grid only from saved corners: found corners or
             // the whole picture are not the board's measured outline (as in the desktop window)
             PhotoScale? scale = from == PhotoBoard.Saved ? photo.Scale : null;
+            _shownCorners = corners;
+            _shownScale = scale;
             _photoBoxes = PcbOverlay.Build(n, _template, corners, photo.Side == BoardSide.Solder, scale);
             _image.Boxes = _photoBoxes;
             _image.Outline = corners;
@@ -2135,12 +2166,100 @@ namespace RetroSchematic.Browser
             // else an even split. The rule is the desktop window's (Controls/PhotoBoard.cs).
             bool front = photo.Side == BoardSide.Component;
             List<GridRow> rows = PhotoBoard.Rows(n, _template, front ? photo : null, front ? corners : null, front ? scale : null, out _rowsFrom);
-            PhotoBoard.BuildGrid(_image, _template, n, corners, !front, scale, rows, _rowsFrom.Length == 0 ? "" : "?");
+            // a row line that is being dragged: the rows are the person's own, where they are now
+            if (_photoEdit.RowsDragged)
+                rows = _photoEdit.Rows;
+            PhotoBoard.BuildGrid(_image, _template, n, corners, !front, scale, rows, _rowsFrom.Length == 0 || _photoEdit.RowsDragged ? "" : "?");
             _image.ShowGrid = _grid.IsChecked == true;
             _grid.IsEnabled = true;
             return " " + _photoBoxes.Count.ToString(CultureInfo.InvariantCulture) + " chip boxes, board outline " + from
                 + (from == PhotoBoard.Saved ? "" : " (may be off)") + ": point at a chip for its name, click to pick it.";
         }
+
+        // A drag on the picture in edit mode: on a board photo it may move a corner of the outline,
+        // a row line, the gold fingers or a chip box (Controls/PhotoEdit.cs); an original page takes none.
+        private bool OnPhotoEditStart(GridPoint p, bool shift) => _shownPhoto != null && _photoEdit.Start(_shownPhoto.Side, p, shift);
+
+        /// <inheritdoc/>
+        SheetSession? IPhotoEditHost.Session => _session;
+
+        /// <inheritdoc/>
+        BoardTemplate? IPhotoEditHost.Template => _template;
+
+        /// <inheritdoc/>
+        bool IPhotoEditHost.OutlineShown => _corners.IsChecked == true;
+
+        // the page shows one photo at a time, and the rows are measured on the component side
+        // (the chips found on that photo get their codes from them): row lines are dragged there
+        /// <inheritdoc/>
+        bool IPhotoEditHost.GridShown => _grid.IsChecked == true && _shownPhoto != null && _shownPhoto.Side == BoardSide.Component;
+
+        /// <inheritdoc/>
+        bool IPhotoEditHost.FingersShown => _fingers.IsChecked == true;
+
+        /// <inheritdoc/>
+        bool IPhotoEditHost.BoxesShown => _chips.IsChecked == true;
+
+        /// <inheritdoc/>
+        ConnectorInfo? IPhotoEditHost.FingerPins => _fingerPins;
+
+        /// <inheritdoc/>
+        string IPhotoEditHost.RowsShownFrom => _rowsFrom;
+
+        /// <inheritdoc/>
+        ImageView IPhotoEditHost.ViewOf(BoardSide side) => _image;
+
+        /// <inheritdoc/>
+        GridPoint[]? IPhotoEditHost.CornersOf(BoardSide side) => _shownPhoto != null && _shownPhoto.Side == side ? _shownCorners : null;
+
+        /// <inheritdoc/>
+        PhotoScale? IPhotoEditHost.ScaleOf(BoardSide side) => _shownPhoto != null && _shownPhoto.Side == side ? _shownScale : null;
+
+        /// <inheritdoc/>
+        int IPhotoEditHost.PhotoIndexOf(BoardSide side) => _shownPhoto != null && _shownPhoto.Side == side ? _shownPhotoIndex : -1;
+
+        /// <inheritdoc/>
+        List<PcbBox> IPhotoEditHost.BoxesOf(BoardSide side) => _photoBoxes;
+
+        /// <inheritdoc/>
+        List<EdgeFinger> IPhotoEditHost.FingersOf(BoardSide side) => _photoFingers;
+
+        /// <inheritdoc/>
+        List<GridRow> IPhotoEditHost.RowsShown()
+        {
+            if (_session == null || _shownPhoto == null)
+                return new List<GridRow>();
+            bool front = _shownPhoto.Side == BoardSide.Component;
+            return PhotoBoard.Rows(_session.Editor.Root, _template, front ? _shownPhoto : null, front ? _shownCorners : null, front ? _shownScale : null, out _rowsFrom);
+        }
+
+        /// <inheritdoc/>
+        void IPhotoEditHost.PhotoRefresh(bool buttons) => RefreshPhoto(buttons);
+
+        /// <inheritdoc/>
+        void IPhotoEditHost.PhotoSay(string text) => Status = text;
+
+        // Draws what is over the board photo in view again from the card (after an edit drag, Undo or Redo).
+        private void RefreshPhoto(bool buttons)
+        {
+            if (_session != null && _shownPhoto != null && _image.IsVisible)
+            {
+                ShowPhotoBoxes(_session, _shownPhoto.File);
+                _image.InvalidateVisual();
+            }
+            if (buttons)
+                ShowEditButtons();
+        }
+
+        /// <summary>
+        /// The picture view, with what is drawn over a board photo.
+        /// </summary>
+        internal ImageView Picture => _image;
+
+        /// <summary>
+        /// The edit drags on the board photo in view.
+        /// </summary>
+        internal PhotoEdit PhotoEdits => _photoEdit;
 
         // The Chips button: every chip box drawn, or only the one under the pointer and the one picked.
         private void OnChipsToggled(object? sender, RoutedEventArgs e)

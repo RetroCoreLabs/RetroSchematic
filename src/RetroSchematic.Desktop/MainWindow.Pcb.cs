@@ -71,15 +71,6 @@ namespace RetroSchematic.Desktop
         // panel 0.7, and the drag edge still moves it
         private GridLength _photoCheckWidth = new(0.7, GridUnitType.Star);
 
-        // a drag in edit mode: "move", "size", "turn" a box, or "corner" of the outline
-        private string _dragMode = "";
-        private BoardSide _dragSide;
-        private GridPoint _dragFrom;
-        private Model.ChipBox? _dragOriginal, _dragBox;
-        private int _dragCorner = -1;
-        private GridPoint[]? _dragCorners;
-        private double _fingerShift;
-
         /// <summary>
         /// True when the chip boxes are drawn on the PCB photos.
         /// </summary>
@@ -354,7 +345,7 @@ namespace RetroSchematic.Desktop
             // (MainWindow.BoardRows.cs). They are asked for only when there is a grid to draw, as before.
             bool grid = corners != null && _pcbTemplate?.ColumnsFor(n.Pcb?.Generation) != null;
             List<GridRow> rows = grid ? GridRows : new List<GridRow>();
-            string mark = RowsStored || _dragRows != null ? "" : "?";
+            string mark = RowsStored || PhotoEdits.RowsDragged ? "" : "?";
             PhotoBoard.BuildGrid(view, _pcbTemplate, n, corners, solder, scale, rows, mark);
         }
 
@@ -1084,69 +1075,7 @@ namespace RetroSchematic.Desktop
         /// <returns>
         /// True when the drag edits something.
         /// </returns>
-        public bool StartPcbDrag(BoardSide side, GridPoint p, bool shift)
-        {
-            _dragMode = "";
-            if (_session == null || _session.Editor.ReadOnly || _pcbTemplate == null)
-                return false;
-            ImageView view = side == BoardSide.Component ? FrontView : BackView;
-            double near = ImageView.HandleSize / Math.Max(1e-9, view.ScreenPerPixel);
-            GridPoint[]? corners = BoardCorners(side);
-            _dragSide = side;
-            _dragFrom = p;
-            if (TbBoardCorners.IsChecked == true && corners != null)
-            {
-                for (int i = 0; i < 4; i++)
-                {
-                    if (Math.Abs(corners[i].X - p.X) <= near && Math.Abs(corners[i].Y - p.Y) <= near)
-                    {
-                        _dragMode = "corner";
-                        _dragCorner = i;
-                        _dragCorners = (GridPoint[])corners.Clone();
-                        return true;
-                    }
-                }
-            }
-            if (StartRowDrag(p, near))
-                return true;
-            if (ShowEdgeFingers && _pcbTemplate.EdgeFingers != null && EdgeFingerMap.At(side == BoardSide.Component ? _frontFingers : _backFingers, p) != null)
-            {
-                // a drag on a finger moves the whole row sideways (this sheet's correction)
-                _dragMode = "fingers";
-                _fingerShift = 0;
-                return true;
-            }
-            if (!ShowChipBoxes)
-                return false;
-            PcbBox? b = PcbOverlay.At(side == BoardSide.Component ? _frontBoxes : _backBoxes, p);
-            if (b == null)
-            {
-                // a press near a corner just outside the box still sizes it
-                List<PcbBox> all = side == BoardSide.Component ? _frontBoxes : _backBoxes;
-                for (int i = 0; i < all.Count && b == null; i++)
-                {
-                    for (int k = 0; k < all[i].Corners.Length; k++)
-                    {
-                        if (Math.Abs(all[i].Corners[k].X - p.X) <= near && Math.Abs(all[i].Corners[k].Y - p.Y) <= near)
-                            b = all[i];
-                    }
-                }
-            }
-            if (b == null)
-                return false;
-            _dragOriginal = BoxOf(b);
-            _dragBox = NetlistReader.Clone(_dragOriginal);
-            _dragMode = "move";
-            for (int k = 0; k < b.Corners.Length; k++)
-            {
-                if (Math.Abs(b.Corners[k].X - p.X) <= near && Math.Abs(b.Corners[k].Y - p.Y) <= near)
-                {
-                    _dragMode = shift ? "turn" : "size";
-                    _dragCorner = k;
-                }
-            }
-            return true;
-        }
+        public bool StartPcbDrag(BoardSide side, GridPoint p, bool shift) => PhotoEdits.Start(side, p, shift); // the drags are PhotoEdit's (Controls/PhotoEdit.cs)
 
         /// <summary>
         /// The edit drag moved to a photo point: the box or corner follows (shown at once; saved
@@ -1155,160 +1084,13 @@ namespace RetroSchematic.Desktop
         /// <param name="p">
         /// The point in the photo's pixels.
         /// </param>
-        public void MovePcbDrag(GridPoint p)
-        {
-            if (_dragMode.Length == 0 || _pcbTemplate == null)
-                return;
-            ImageView view = _dragSide == BoardSide.Component ? FrontView : BackView;
-            if (_dragMode == "fingers")
-            {
-                _fingerShift = ToBoard(p).X - ToBoard(_dragFrom).X;
-                view.Fingers = EdgeFingerMap.Build(_pcbTemplate.EdgeFingers!, DraggedFingers(), _pcbTemplate.Size, BoardCorners(_dragSide)!, _dragSide, PinNames(_session!.Editor.Root), _fingerPins?.PinMap, ScaleOf(_dragSide));
-                view.InvalidateVisual();
-                return;
-            }
-            if (_dragMode == "row")
-            {
-                MoveRowDrag(p);
-                return;
-            }
-            if (_dragMode == "corner")
-            {
-                _dragCorners![_dragCorner] = p;
-                view.Outline = _dragCorners;
-                view.InvalidateVisual();
-                return;
-            }
-            GridPoint a = ToBoard(_dragFrom), b = ToBoard(p);
-            Model.ChipBox o = _dragOriginal!, box = _dragBox!;
-            double dx = b.X - a.X, dy = b.Y - a.Y;
-            if (_dragMode == "move")
-            {
-                box.XMm = o.XMm + dx;
-                box.YMm = o.YMm + dy;
-            }
-            else if (_dragMode == "size")
-            {
-                // the drag in the box's own turned axes; the far corner stays where it is
-                GridPoint[] oc = PcbGrid.BoxCorners(o);
-                GridPoint far = oc[(_dragCorner + 2) % 4];
-                double rad = o.RotationDeg * Math.PI / 180, cos = Math.Cos(rad), sin = Math.Sin(rad);
-                double vx = b.X - far.X, vy = b.Y - far.Y;
-                double lw = Math.Abs((vx * cos) + (vy * sin)), lh = Math.Abs((-vx * sin) + (vy * cos));
-                box.WidthMm = Math.Max(1, lw);
-                box.HeightMm = Math.Max(1, lh);
-                box.XMm = (far.X + b.X) / 2;
-                box.YMm = (far.Y + b.Y) / 2;
-            }
-            else
-            {
-                double from = Math.Atan2(a.Y - o.YMm, a.X - o.XMm), to = Math.Atan2(b.Y - o.YMm, b.X - o.XMm);
-                box.RotationDeg = Math.Round(o.RotationDeg + ((to - from) * 180 / Math.PI), 1);
-            }
-            // show the box where it is now, in place of the one in the list
-            List<PcbBox> list = _dragSide == BoardSide.Component ? _frontBoxes : _backBoxes;
-            GridPoint[]? corners = BoardCorners(_dragSide);
-            for (int i = 0; corners != null && i < list.Count; i++)
-            {
-                if (list[i].Ref != box.Ref)
-                    continue;
-                GridPoint[] mm = PcbGrid.BoxCorners(box);
-                GridPoint[] px = new GridPoint[4];
-                for (int k = 0; k < 4; k++)
-                    px[k] = PcbGrid.ToPhoto(corners, _pcbTemplate.Size, _dragSide == BoardSide.Solder, ScaleOf(_dragSide), mm[k]);
-                list[i] = new PcbBox { Ref = list[i].Ref, Owner = list[i].Owner, Type = list[i].Type, Function = list[i].Function, Corners = px, BoardCorners = mm, ByHand = true };
-            }
-            view.Boxes = list;
-            view.InvalidateVisual();
-        }
+        public void MovePcbDrag(GridPoint p) => PhotoEdits.Move(p);
 
         /// <summary>
         /// Ends the edit drag: saves the box (it now wins over the grid cell) or the photo's
         /// corners into the sheet, one undo step.
         /// </summary>
-        public void EndPcbDrag()
-        {
-            string mode = _dragMode;
-            _dragMode = "";
-            if (_session == null || mode.Length == 0)
-                return;
-            try
-            {
-                if (mode == "row")
-                {
-                    EndRowDrag();
-                    return;
-                }
-                if (mode == "fingers")
-                {
-                    FingerAdjust a = DraggedFingers();
-                    a.FirstCentreMm = Math.Round(a.FirstCentreMm ?? 0, 2);
-                    _session.Editor.SetFingerAdjust(a);
-                    StatusText.Text = "Saved the finger position: finger 0 centred " + a.FirstCentreMm.Value.ToString("0.00", System.Globalization.CultureInfo.InvariantCulture) + " mm from the left edge (this sheet only).";
-                }
-                else if (mode == "corner")
-                {
-                    Netlist n = _session.Editor.Root;
-                    List<int> mine = PhotosOf(n, _dragSide);
-                    int index = mine[Math.Clamp(PhotoShown(_dragSide), 0, mine.Count - 1)];
-                    _session.Editor.SetPhotoCorners(index, _dragCorners);
-                    StatusText.Text = "Saved the board corners of " + n.Photos![index].File + ".";
-                }
-                else if (_dragBox != null)
-                {
-                    _dragBox.XMm = Math.Round(_dragBox.XMm, 2);
-                    _dragBox.YMm = Math.Round(_dragBox.YMm, 2);
-                    _dragBox.WidthMm = Math.Round(_dragBox.WidthMm, 2);
-                    _dragBox.HeightMm = Math.Round(_dragBox.HeightMm, 2);
-                    _session.Editor.SetChipBox(_dragBox);
-                    StatusText.Text = "Saved the box of " + _dragBox.Ref + " (set by hand; it now wins over the grid cell).";
-                }
-            }
-            catch (SheetEditException ex)
-            {
-                StatusText.Text = ex.Message;
-            }
-            RefreshPcb();
-            ShowEditState();
-        }
-
-        // the sheet's finger correction with the drag added (ToBoard already turns a drag on
-        // the solder photo round)
-        private FingerAdjust DraggedFingers()
-        {
-            FingerAdjust? old = _session!.Editor.Root.Pcb?.Fingers;
-            double first = old?.FirstCentreMm ?? _pcbTemplate!.EdgeFingers!.FirstCentreMm;
-            return new FingerAdjust { FirstCentreMm = first + _fingerShift, PitchMm = old?.PitchMm };
-        }
-
-        // a box as a hand-set box: the saved one, else the grid cell as an upright box
-        private Model.ChipBox BoxOf(PcbBox b)
-        {
-            List<Model.ChipBox>? saved = _session!.Editor.Root.Pcb?.Boxes;
-            for (int i = 0; saved != null && i < saved.Count; i++)
-            {
-                if (string.Equals(saved[i].Ref, b.Ref, StringComparison.OrdinalIgnoreCase))
-                    return NetlistReader.Clone(saved[i]);
-            }
-            double x0 = double.MaxValue, y0 = double.MaxValue, x1 = double.MinValue, y1 = double.MinValue;
-            for (int i = 0; i < b.BoardCorners.Length; i++)
-            {
-                x0 = Math.Min(x0, b.BoardCorners[i].X);
-                y0 = Math.Min(y0, b.BoardCorners[i].Y);
-                x1 = Math.Max(x1, b.BoardCorners[i].X);
-                y1 = Math.Max(y1, b.BoardCorners[i].Y);
-            }
-            return new Model.ChipBox { Ref = b.Ref, XMm = (x0 + x1) / 2, YMm = (y0 + y1) / 2, WidthMm = x1 - x0, HeightMm = y1 - y0 };
-        }
-
-        // a photo point as a board point in mm: the reverse of the mapping the boxes are drawn
-        // with (the photo's two measured scales when it has them, else the corner blend), so a
-        // photo shown turned a quarter (3207: the long side upright) drags the right way
-        private GridPoint ToBoard(GridPoint p)
-        {
-            GridPoint[] c = BoardCorners(_dragSide)!;
-            return PcbGrid.FromPhoto(c, _pcbTemplate!.Size, _dragSide == BoardSide.Solder, ScaleOf(_dragSide), p);
-        }
+        public void EndPcbDrag() => PhotoEdits.End();
 
         // the measured scale used on a side's photo, or null
         private PhotoScale? ScaleOf(BoardSide side) => side == BoardSide.Component ? _frontScale : _backScale;

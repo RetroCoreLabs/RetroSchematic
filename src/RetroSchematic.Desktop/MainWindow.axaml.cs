@@ -28,7 +28,7 @@ namespace RetroSchematic.Desktop
     /// and its <see cref="SheetEditor"/>; what a click means, what is lit, what the details say
     /// and every change to the sheet all come from the library.
     /// </summary>
-    public partial class MainWindow : Window, IDrawingMenuHost
+    public partial class MainWindow : Window, IDrawingMenuHost, IPhotoEditHost
     {
         // Back / Forward history, and true while going back or forward (so that is not noted)
         private readonly NavHistory _history = new();

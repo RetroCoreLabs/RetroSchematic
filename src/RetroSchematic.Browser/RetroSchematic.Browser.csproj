@@ -97,6 +97,8 @@
     <Compile Include="..\RetroSchematic.Desktop\Controls\IDrawingMenuHost.cs" Link="Desktop\Controls\IDrawingMenuHost.cs" />
     <Compile Include="..\RetroSchematic.Desktop\Controls\BoardPanel.cs" Link="Desktop\Controls\BoardPanel.cs" />
     <Compile Include="..\RetroSchematic.Desktop\Controls\IBoardPanelHost.cs" Link="Desktop\Controls\IBoardPanelHost.cs" />
+    <Compile Include="..\RetroSchematic.Desktop\Controls\PhotoEdit.cs" Link="Desktop\Controls\PhotoEdit.cs" />
+    <Compile Include="..\RetroSchematic.Desktop\Controls\IPhotoEditHost.cs" Link="Desktop\Controls\IPhotoEditHost.cs" />
     <Compile Include="..\RetroSchematic.Desktop\Controls\WaveView.cs" Link="Desktop\Controls\WaveView.cs" />
     <Compile Include="..\RetroSchematic.Desktop\UiFonts.cs" Link="Desktop\UiFonts.cs" />
   </ItemGroup>
