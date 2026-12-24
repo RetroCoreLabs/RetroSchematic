@@ -2,8 +2,8 @@
   "format": "nd-netlist",
   "formatVersion": 1,
   "file": {
-    "revision": 4,
-    "modified": "2026-11-29T22:41:43Z"
+    "revision": 5,
+    "modified": "2026-12-24T03:10:05Z"
   },
   "sheet": {
     "id": "1034",
@@ -78,57 +78,133 @@
       "code": "15C",
       "score": 0.361,
       "finder": "det-A, 2026-11-29",
-      "state": "not-checked"
+      "state": "rejected",
+      "comment": "the output wire of gate 14B and the foot of the 1 k resistor found as a gate"
     },
     {
       "source": 1,
-      "x": 1933,
-      "y": 2169,
-      "width": 99,
-      "height": 125,
+      "x": 1952,
+      "y": 2181,
+      "width": 97,
+      "height": 130,
       "kind": "gate",
       "gate": "and-or-invert",
       "code": "14B",
       "score": 0.43,
       "finder": "det-A, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "box with a second bar and a pointed right end, two inputs, 1 k pull-up on the output; no type is written and the drawing has no parts list, so the type is left empty",
+      "found": {
+        "x": 1933,
+        "y": 2169,
+        "width": 99,
+        "height": 125
+      }
     },
     {
       "source": 1,
-      "x": 1638,
-      "y": 2184,
-      "width": 99,
-      "height": 110,
+      "x": 1655,
+      "y": 2181,
+      "width": 98,
+      "height": 130,
       "kind": "gate",
       "gate": "and-or-invert",
-      "code": "4B",
+      "code": "14B",
+      "readBy": "a person, 2026-12-24",
       "score": 0.314,
       "finder": "det-A, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "box with a second bar and a pointed right end, two inputs, 1 k pull-up on the output; no type is written and the drawing has no parts list, so the type is left empty",
+      "found": {
+        "x": 1638,
+        "y": 2184,
+        "width": 99,
+        "height": 110
+      }
     },
     {
       "source": 1,
-      "x": 1763,
-      "y": 1241,
-      "width": 88,
-      "height": 109,
+      "x": 1771,
+      "y": 1233,
+      "width": 61,
+      "height": 128,
       "kind": "gate",
       "gate": "nand",
+      "code": "12B",
+      "readBy": "a person, 2026-12-24",
       "score": 0.374,
       "finder": "det-A, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "plain two-input box (NAND) marked with an S beside it; no type is written and the drawing has no parts list, so the type is left empty",
+      "found": {
+        "x": 1763,
+        "y": 1241,
+        "width": 88,
+        "height": 109
+      }
     },
     {
       "source": 1,
-      "x": 1180,
-      "y": 1226,
-      "width": 69,
-      "height": 88,
+      "x": 1178,
+      "y": 1208,
+      "width": 63,
+      "height": 125,
       "kind": "gate",
       "gate": "nand",
+      "code": "12B",
+      "readBy": "a person, 2026-12-24",
       "score": 0.641,
       "finder": "det-A, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "plain two-input box (NAND) marked with an S beside it; no type is written and the drawing has no parts list, so the type is left empty",
+      "found": {
+        "x": 1180,
+        "y": 1226,
+        "width": 69,
+        "height": 88
+      }
+    },
+    {
+      "source": 1,
+      "x": 823,
+      "y": 433,
+      "width": 181,
+      "height": 723,
+      "kind": "chip",
+      "code": "5A",
+      "type": "8097",
+      "readBy": "a person, 2026-12-24",
+      "score": 0,
+      "state": "added",
+      "comment": "written 8097; three on the drawing: 5A, 6B, 8A; the drawing has no parts list"
+    },
+    {
+      "source": 1,
+      "x": 827,
+      "y": 1386,
+      "width": 181,
+      "height": 719,
+      "kind": "chip",
+      "code": "6B",
+      "type": "8097",
+      "readBy": "a person, 2026-12-24",
+      "score": 0,
+      "state": "added",
+      "comment": "written 8097; three on the drawing: 5A, 6B, 8A; the drawing has no parts list"
+    },
+    {
+      "source": 1,
+      "x": 829,
+      "y": 2335,
+      "width": 183,
+      "height": 723,
+      "kind": "chip",
+      "code": "8A",
+      "type": "8097",
+      "readBy": "a person, 2026-12-24",
+      "score": 0,
+      "state": "added",
+      "comment": "written 8097; three on the drawing: 5A, 6B, 8A; the drawing has no parts list"
     }
   ]
 }

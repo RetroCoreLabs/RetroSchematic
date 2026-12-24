@@ -584,8 +584,14 @@ namespace RetroSchematic.Tests
                     bool has = false, hasGate = false;
                     for (int b = 0; n.ReviewBoxes != null && b < n.ReviewBoxes.Count; b++)
                     {
-                        has |= n.ReviewBoxes[b].Source == s && n.ReviewBoxes[b].Kind == "chip";
-                        hasGate |= n.ReviewBoxes[b].Source == s && n.ReviewBoxes[b].Kind == "gate";
+                        // a box a person added (state added) is not one the finder found, so it does not
+                        // make the page one where the finder found a chip or a gate: card 1034's page had no
+                        // finder chip box, got its three 8097 added by hand on 2026-12-24, and this count
+                        // dropped from 13 to 12 while the finder had found nothing more
+                        if (n.ReviewBoxes[b].Source != s || n.ReviewBoxes[b].State == ReviewState.Added)
+                            continue;
+                        has |= n.ReviewBoxes[b].Kind == "chip";
+                        hasGate |= n.ReviewBoxes[b].Kind == "gate";
                     }
                     pagesWithout += has ? 0 : 1;
                     pagesWithoutGate += hasGate ? 0 : 1;
