@@ -8,7 +8,7 @@
 using System.Collections.Generic;
 using Avalonia.Controls;
 using Avalonia.Interactivity;
-using Avalonia.Layout;
+using RetroSchematic.Desktop.Controls;
 using RetroSchematic.Render;
 
 namespace RetroSchematic.Desktop
@@ -21,10 +21,7 @@ namespace RetroSchematic.Desktop
     /// </summary>
     public partial class MakeBlockWindow : Window
     {
-        private readonly SheetSession? _session;
-        private readonly List<string> _members = new();
-        private readonly List<PlannedPort> _ports = new();
-        private readonly List<TextBox> _names = new();
+        private readonly MakeBlockPanel _panel;
 
         /// <summary>
         /// For the designer only.
@@ -32,6 +29,7 @@ namespace RetroSchematic.Desktop
         public MakeBlockWindow()
         {
             InitializeComponent();
+            _panel = Host(new MakeBlockPanel(null, new List<string>()));
         }
 
         /// <summary>
@@ -46,33 +44,28 @@ namespace RetroSchematic.Desktop
         public MakeBlockWindow(SheetSession session, List<string> members)
         {
             InitializeComponent();
-            _session = session;
-            _members.AddRange(members);
-            MembersText.Text = members.Count + " picked: " + string.Join(", ", members);
-            _ports.AddRange(session.Editor.PlanBlock(members));
-            for (int i = 0; i < _ports.Count; i++)
-            {
-                TextBox name = new() { Text = _ports[i].Name, Width = 150 };
-                string what = _ports[i].ToString();
-                what = what.Substring(_ports[i].Name.Length).Trim();
-                DockPanel row = new();
-                DockPanel.SetDock(name, Dock.Left);
-                row.Children.Add(name);
-                row.Children.Add(new TextBlock { Text = what, Margin = new Avalonia.Thickness(8, 0, 0, 0), VerticalAlignment = VerticalAlignment.Center });
-                PortList.Children.Add(row);
-                _names.Add(name);
-            }
+            _panel = Host(new MakeBlockPanel(session, members));
         }
+
+        /// <summary>
+        /// The Make block button.
+        /// </summary>
+        public Button OkButton => _panel.OkButton;
+
+        /// <summary>
+        /// The Cancel button.
+        /// </summary>
+        public Button CancelButton => _panel.CancelButton;
 
         /// <summary>
         /// The new instance's name once the block is made; null otherwise.
         /// </summary>
-        public string? Created { get; private set; }
+        public string? Created => _panel.Created;
 
         /// <summary>
         /// The name boxes of the ports, in port order (for tests).
         /// </summary>
-        public IReadOnlyList<TextBox> PortNames => _names;
+        public IReadOnlyList<TextBox> PortNames => _panel.PortNames;
 
         /// <summary>
         /// Makes the block with the name and port names typed. On a refusal the reason is shown
@@ -81,25 +74,7 @@ namespace RetroSchematic.Desktop
         /// <returns>
         /// True when the block was made.
         /// </returns>
-        public bool TryCreate()
-        {
-            if (_session == null)
-                return false;
-            for (int i = 0; i < _ports.Count; i++)
-                _ports[i].Name = (_names[i].Text ?? "").Trim();
-            try
-            {
-                Created = _session.Editor.MakeBlock((NameBox.Text ?? "").Trim(), null, _members, _ports);
-                _session.ClearPicked();
-                _session.Select("inst:" + Created);
-                return true;
-            }
-            catch (SheetEditException e)
-            {
-                ProblemText.Text = e.Message;
-                return false;
-            }
-        }
+        public bool TryCreate() => _panel.TryCreate();
 
         /// <summary>
         /// The dialog's main button; the main window puts it on a named command.
@@ -110,11 +85,7 @@ namespace RetroSchematic.Desktop
         /// <param name="e">
         /// The event data.
         /// </param>
-        internal void OnOk(object? sender, RoutedEventArgs e)
-        {
-            if (TryCreate())
-                Close();
-        }
+        internal void OnOk(object? sender, RoutedEventArgs e) => _panel.Ok();
 
         /// <summary>
         /// The dialog's Cancel button; the main window puts it on a named command.
@@ -125,6 +96,26 @@ namespace RetroSchematic.Desktop
         /// <param name="e">
         /// The event data.
         /// </param>
-        internal void OnCancel(object? sender, RoutedEventArgs e) => Close();
+        internal void OnCancel(object? sender, RoutedEventArgs e) => _panel.Cancel();
+
+        // The panel is the window's content. Its boxes keep the names they had when they were
+        // written in the XAML, so FindControl still finds them. Enter and Escape press the
+        // panel's two buttons here, in a dialog; the web page does not give them those keys.
+        private MakeBlockPanel Host(MakeBlockPanel panel)
+        {
+            // the scope the XAML loader left is closed for new names, and it is empty (the XAML
+            // names nothing any more), so the window gets a new one for the panel's boxes
+            NameScope scope = new();
+            NameScope.SetNameScope(this, scope);
+            scope.Register("NameBox", panel.NameBox);
+            scope.Register("ProblemText", panel.ProblemText);
+            scope.Register("OkButton", panel.OkButton);
+            scope.Register("CancelButton", panel.CancelButton);
+            panel.OkButton.IsDefault = true;
+            panel.CancelButton.IsCancel = true;
+            panel.Closed += Close;
+            Content = panel;
+            return panel;
+        }
     }
 }

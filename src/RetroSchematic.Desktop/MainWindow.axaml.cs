@@ -1232,19 +1232,13 @@ namespace RetroSchematic.Desktop
         /// </param>
         public void TurnPickedChip(bool? turned)
         {
-            if (_session == null || !_session.Selected.StartsWith("part:", StringComparison.Ordinal))
+            if (_session == null)
                 return;
-            string reference = _session.Selected.Substring(5);
-            try
-            {
-                bool now = _session.Editor.TurnPart(reference, turned);
-                string how = turned == null ? "the layout decides" : turned.Value ? "turned round by hand" : "never turned";
-                StatusText.Text = reference + ": " + how + "; it is drawn " + (now ? "turned round." : "the normal way.");
-            }
-            catch (SheetEditException ex)
-            {
-                StatusText.Text = ex.Message;
-            }
+            // the action and its words are in EditActions, the one copy the web page uses too
+            string said = EditActions.TurnPickedChip(_session, turned);
+            if (said.Length == 0)
+                return;
+            StatusText.Text = said;
             ShowEditState();
         }
 
@@ -1256,27 +1250,13 @@ namespace RetroSchematic.Desktop
 
         private void WireCommand(bool fix)
         {
-            if (_session == null || !_session.Selected.StartsWith("net:", StringComparison.Ordinal))
+            if (_session == null)
                 return;
-            string key = _session.Selected.Substring(4);
-            try
-            {
-                if (fix)
-                {
-                    _session.FixWire(key);
-                    StatusText.Text = "The wire of " + key + " is fixed; it is saved with the sheet.";
-                }
-                else
-                {
-                    Net n = _session.Editor.FindNetByKey(key)!;
-                    _session.Editor.ClearWirePath(n.Name, n.Active == ActiveLevel.None ? null : n.Active);
-                    StatusText.Text = "The wire of " + key + " is routed automatically again.";
-                }
-            }
-            catch (SheetEditException ex)
-            {
-                StatusText.Text = ex.Message;
-            }
+            // the action and its words are in EditActions, the one copy the web page uses too
+            string said = EditActions.WireOfPickedSignal(_session, fix);
+            if (said.Length == 0)
+                return;
+            StatusText.Text = said;
             ShowEditState();
         }
 

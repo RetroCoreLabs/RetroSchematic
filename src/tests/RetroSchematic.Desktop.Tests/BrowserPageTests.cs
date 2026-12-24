@@ -278,6 +278,180 @@ namespace RetroSchematic.Desktop.Tests
         }
 
         [AvaloniaTest]
+        public async Task EditMode_TurnChip_FixWire_AndRouteAgain_FollowWhatIsPicked()
+        {
+            FolderPageData data = new("?card=" + Card1050);
+            try
+            {
+                Window w = await ShowAsync(data);
+                MainView view = (MainView)w.Content!;
+                Button turn = ButtonCalled(view, "Turn chip");
+                Button fix = ButtonCalled(view, "Fix wire");
+                Button free = ButtonCalled(view, "Route again");
+                view.Session!.Select("part:17A");
+                Assert.That(turn.IsEnabled, Is.False, "read-only: nothing to turn");
+                ((ToggleButton)ButtonCalled(view, "Edit")).IsChecked = true;
+                Assert.That(turn.IsEnabled, Is.True, "edit mode and a chip picked");
+                Assert.That(fix.IsEnabled, Is.False, "no signal picked");
+
+                view.TurnPickedChip(true);
+                Assert.That(view.Status, Is.EqualTo("17A: turned round by hand; it is drawn turned round."));
+                Assert.That(view.Session.Drawing.Turned.Contains("17A"), Is.True);
+                Click(ButtonCalled(view, "Undo"));
+                Assert.That(view.Session.Drawing.Turned.Contains("17A"), Is.False, "one undo step");
+
+                string key = view.Session.SignalKeys("")[0];
+                view.Session.Select("net:" + key);
+                Assert.That(turn.IsEnabled, Is.False, "a signal is picked, no chip");
+                Assert.That(fix.IsEnabled, Is.True);
+                Assert.That(free.IsEnabled, Is.True);
+                Click(fix);
+                Assert.That(view.Status, Is.EqualTo("The wire of " + key + " is fixed; it is saved with the sheet."));
+                Click(free);
+                Assert.That(view.Status, Is.EqualTo("The wire of " + key + " is routed automatically again."));
+                w.Close();
+            }
+            finally
+            {
+                data.Remove();
+            }
+        }
+
+        [AvaloniaTest]
+        public async Task EditMode_AddPassivePart_IsAskedForUnderTheDrawing()
+        {
+            FolderPageData data = new("?card=" + Card1050);
+            try
+            {
+                Window w = await ShowAsync(data);
+                MainView view = (MainView)w.Content!;
+                Button passive = ButtonCalled(view, "Passive part");
+                Assert.That(passive.IsEnabled, Is.False, "read-only");
+                Assert.That(view.OpenAddPassive(), Is.Null);
+                Assert.That(view.Status, Is.EqualTo("Switch on edit mode to add a passive part."));
+                ((ToggleButton)ButtonCalled(view, "Edit")).IsChecked = true;
+
+                Click(passive);
+                // the panel just put under the drawing gets its buttons at the next layout
+                w.UpdateLayout();
+                Button add = ButtonCalled(view, "Add");
+                AddPassivePanel panel = Above<AddPassivePanel>(add);
+                panel.Fill("R", "", "", "1k", "");
+                Click(add);
+                Assert.That(panel.Problem, Is.Not.Empty, "no name and nothing served: refused, the panel stays");
+                Assert.That(TopLevel.GetTopLevel(add), Is.Not.Null);
+                panel.Fill("R", "R99", "", "1k", "5%");
+                Click(add);
+                Assert.That(view.Status, Is.EqualTo("Added R99."));
+                Assert.That(TopLevel.GetTopLevel(add), Is.Null, "the panel is gone");
+                Part p = view.Session!.Editor.FindPart("R99")!;
+                Assert.That(p.Value, Is.EqualTo("1k"));
+                Assert.That(p.Tolerance, Is.EqualTo("5%"));
+
+                // Cancel adds nothing, and leaving edit mode takes an open panel away
+                Click(passive);
+                // the panel just put under the drawing gets its buttons at the next layout
+                w.UpdateLayout();
+                Click(ButtonCalled(view, "Cancel"));
+                Assert.That(view.Status, Is.EqualTo("Added R99."), "Cancel says nothing new");
+                Click(passive);
+                // the panel just put under the drawing gets its buttons at the next layout
+                w.UpdateLayout();
+                Button again = ButtonCalled(view, "Add");
+                ((ToggleButton)ButtonCalled(view, "Edit")).IsChecked = false;
+                Assert.That(TopLevel.GetTopLevel(again), Is.Null, "read-only again: the panel is gone");
+                w.Close();
+            }
+            finally
+            {
+                data.Remove();
+            }
+        }
+
+        [AvaloniaTest]
+        public async Task EditMode_NewBus_TicksByPattern_ThenThePathIsClickedOut()
+        {
+            FolderPageData data = new("?card=" + Card1050);
+            try
+            {
+                Window w = await ShowAsync(data);
+                MainView view = (MainView)w.Content!;
+                Assert.That(view.OpenNewBus(), Is.Null);
+                Assert.That(view.Status, Is.EqualTo("Switch on edit mode to make a bus."));
+                ((ToggleButton)ButtonCalled(view, "Edit")).IsChecked = true;
+
+                Click(ButtonCalled(view, "New bus"));
+                // the panel just put under the drawing gets its buttons at the next layout
+                w.UpdateLayout();
+                Button ok = ButtonCalled(view, "OK, then click the path");
+                NewBusPanel panel = Above<NewBusPanel>(ok);
+                List<string> keys = view.Session!.SignalKeys("");
+                panel.NameBox.Text = "B";
+                Click(ok);
+                Assert.That(panel.ProblemText.Text, Is.Not.Empty, "no signal ticked: refused, the panel stays");
+                panel.TickPattern(keys[0] + " " + keys[1]);
+                Assert.That(panel.Ticked.Count, Is.EqualTo(2));
+                Click(ok);
+                Assert.That(TopLevel.GetTopLevel(ok), Is.Null, "the panel is gone");
+
+                EditTool tool = view.Tool!;
+                Assert.That(tool.BusPathFor, Is.EqualTo("B"), "the made bus starts its path");
+                Assert.That(view.Status, Is.EqualTo(tool.Message));
+                // a free strip at the bottom right of the drawing: two clicks, then the last again
+                double x = view.Session.Drawing.Width - 30, y1 = view.Session.Drawing.Height - 150, y2 = view.Session.Drawing.Height - 30;
+                tool.PointerDown(x, y1);
+                tool.PointerDown(x + 4, y2);
+                tool.PointerDown(x + 4, y2);
+                Assert.That(tool.BusPathFor, Is.Null, "the second click on the last point finishes");
+                Assert.That(view.Session.Editor.FindBus("B")!.Path.Count, Is.EqualTo(2));
+                Assert.That(view.Session.Selected, Is.EqualTo("bus:B"));
+                w.Close();
+            }
+            finally
+            {
+                data.Remove();
+            }
+        }
+
+        [AvaloniaTest]
+        public async Task EditMode_MakeBlock_FromThePickedParts()
+        {
+            FolderPageData data = new("?card=" + Card1050);
+            try
+            {
+                Window w = await ShowAsync(data);
+                MainView view = (MainView)w.Content!;
+                string before = Hierarchy.Connections(view.Session!.Editor.Root);
+                ((ToggleButton)ButtonCalled(view, "Edit")).IsChecked = true;
+                Click(ButtonCalled(view, "Make block"));
+                Assert.That(view.Status, Is.EqualTo("Pick the parts first: Ctrl-click them, or drag a box round them."));
+
+                view.Session.TogglePick("part:13A");
+                view.Session.TogglePick("part:15A");
+                Click(ButtonCalled(view, "Make block"));
+                // the panel just put under the drawing gets its buttons at the next layout
+                w.UpdateLayout();
+                Button make = ButtonCalled(view, "Make block", 2);
+                MakeBlockPanel panel = Above<MakeBlockPanel>(make);
+                Click(make);
+                Assert.That(panel.ProblemText.Text, Is.Not.Empty, "no name: refused, the panel stays");
+                panel.NameBox.Text = "modem";
+                panel.PortNames[0].Text = "FIRST";
+                Click(make);
+                Assert.That(view.Status, Is.EqualTo("Made instance U1. Double-click it to open it."));
+                Assert.That(TopLevel.GetTopLevel(make), Is.Null, "the panel is gone");
+                Assert.That(view.Session.Selected, Is.EqualTo("inst:U1"));
+                Assert.That(Hierarchy.FindBlock(view.Session.Editor.Root, "modem")!.Ports[0].Name, Is.EqualTo("FIRST"));
+                Assert.That(Hierarchy.Connections(view.Session.Editor.Root), Is.EqualTo(before), "what is joined to what is unchanged");
+                w.Close();
+            }
+            finally
+            {
+                data.Remove();
+            }
+        }
+
+        [AvaloniaTest]
         public async Task APhotoNamedInTheAddress_IsFetchedAndShown()
         {
             // entry 1 of the "show" picker is the drawing, 2 the card's one original page, 3 its first photo
@@ -351,15 +525,30 @@ namespace RetroSchematic.Desktop.Tests
         private static void Click(Button button) => button.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
 
         // The button with this text, wherever the frame put it (the tool row is built by RetroFrame).
-        private static Button ButtonCalled(MainView view, string text)
+        private static Button ButtonCalled(MainView view, string text) => ButtonCalled(view, text, 1);
+
+        // The same, for a text two buttons carry: the first is the one in the tool row, the second
+        // the one of the panel under the drawing (Make block).
+        private static Button ButtonCalled(MainView view, string text, int which)
         {
+            int seen = 0;
             using IEnumerator<Visual> all = view.GetVisualDescendants().GetEnumerator();
             while (all.MoveNext())
             {
-                if (all.Current is Button b && b.Content is string s && s == text)
+                if (all.Current is Button b && b.Content is string s && s == text && ++seen == which)
                     return b;
             }
-            throw new AssertionException("The page has no button called " + text + ".");
+            throw new AssertionException("The page has no button number " + which + " called " + text + ".");
+        }
+
+        // The panel a button is in.
+        private static T Above<T>(Visual below)
+            where T : class
+        {
+            Visual? v = below;
+            while (v != null && v is not T)
+                v = v.GetVisualParent();
+            return v as T ?? throw new AssertionException("The control is not inside a " + typeof(T).Name + ".");
         }
 
         // The tick box of a block in the "Blocks on the plane" list.

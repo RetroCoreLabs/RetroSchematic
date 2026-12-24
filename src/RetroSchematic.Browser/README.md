@@ -3,7 +3,11 @@
 The viewer as a web page: the same Avalonia drawing control and picture view as
 [the desktop program](../RetroSchematic.Desktop/README.md), compiled to run inside a browser.
 The page is only static files, so it can be served from GitHub Pages or from any folder on a web
-server. It is read-only.
+server. A card opens read-only; in edit mode the changes stay in the page, and Download card
+saves the changed card file to the reader's computer.
+
+It runs at <https://retrocorelabs.github.io/RetroSchematic/app/>, with every card of this
+repository.
 
 The controls are not copied: the project links the desktop program's own source files (the
 drawing control, the picture view, the Details panel, the list rows, the style and icon files),
@@ -31,6 +35,12 @@ bottom row, theme button) is RetroFrame's, as in the desktop program.
 | **Edit** | the drawing takes changes, as in the desktop program's edit mode (the same pointer handling): drag a part to move it, drag from a pin to a pin to connect them; **Undo** and **Redo** step back and forward |
 | **Delete** (edit mode) | removes the part, wire or signal that is picked |
 | The **Place chip** picker (edit mode) | pick a chip type, then click on empty paper: a chip of that type is placed there with the next free position code; **(none)** goes back to picking |
+| **Turn chip** (edit mode, a chip picked) | a small menu: draw the chip turned round, never turn it, or let the layout decide |
+| **Fix wire** / **Route again** (edit mode, a signal picked) | Fix wire keeps the signal's wire path as it is drawn now, so it is saved with the card; Route again lets the program route it by itself again |
+| **Draw wire** (edit mode) | draw a wire path by hand on the drawing |
+| **Passive part** (edit mode) | asks under the drawing for a resistor, capacitor, diode, strap, resistor pack or DIP switch: its type, its name or the part it serves, its value and tolerance |
+| **New bus** (edit mode) | asks under the drawing for the bus name and its signals (tick them, or tick by pattern such as `BD*_0`); after OK, click out the bus's path on the drawing, and click the last point again to finish |
+| **Make block** (edit mode) | makes a block from the picked parts (Ctrl-click them, or drag a box round them): asks under the drawing for the block's name and shows the ports it gets, each name editable |
 | **Step** | starts the simulation of the card if none runs and moves time on by one step (10 ns); the wires take the colours of their values, and the bottom row says the time and how many signals are not known yet |
 | **Run**, **Pause** | lets time go on by itself, one step every 100 ms, and stops it; the values stay on the drawing |
 | A click on the drawing while simulating | on a connector pin or a signal: sets it to 1, the next click to 0; its signal is picked, and Details shows a **Simulation** card with the value and, for a signal that is not known, why |
@@ -67,9 +77,12 @@ area under the drawing, one at a time.
 When the tool row is wider than the window, the last groups are behind the **more** button at its
 right end.
 
-Not in the page: the desktop program's dialogs and editors for changing a card (the part and
-signal editors, buses, blocks made from a selection, importing pages and photos), and the
-review and reading tools.
+What the desktop program asks for in a dialog (a passive part, a new bus, a block), the page asks
+for in a panel under the drawing; it is the same panel, with the same rules and the same refusals.
+
+Not in the page: the editors in the desktop program's right panel (a signal's name, level, drive
+and pull-up; a part's and a pin's confidence and note; the list of a bus's signals), dissolving a
+block and moving its ports, importing pages and photos, and the review and reading tools.
 On a board photo the page draws the boxes of the chips
 read from the drawing, each at its place in the board's grid; the chips the desktop program finds
 in the photo itself are not marked (the finder is part of the page reader, which has no browser
@@ -101,6 +114,12 @@ memory. For a quick look, `-p:RunAOTCompilation=false` gives the same page in ab
 then opens a card several times slower ([BUGS.md](../docs/BUGS.md), B56, has the numbers). The
 publish prints one known warning, IL2104 for `Avalonia.Controls.DataGrid` (same entry).
 
+The page on the site is built by GitHub: the workflow **Web page**
+(`.github/workflows/web-page.yml`) is started by hand, publishes the page as above, packs it with
+the cards and the catalogue and stores the result on the pre-release `web-page`. The
+documentation workflow unpacks that file into the site's `app/` folder each time it runs. So a
+push changes the documentation only; the page changes when the Web page workflow is run again.
+
 The publish also builds the command-line program and runs its `card-index` command to write the
 card list.
 
@@ -114,7 +133,8 @@ The page project is built for a browser, so no test can load it. Its view (`Main
 therefore also built into the window tests (`tests/RetroSchematic.Desktop.Tests`, the same source
 file, linked in), and `BrowserPageTests` runs it there in a window without a display: the start
 and the card named in the address, a pick, the simulation with logic only, the signal plot and
-the bus panel, edit mode with Delete, Undo and Download card, a photo, and the block ticks. The tests give the view the cards and the catalogue
+the bus panel, edit mode with Delete, Undo and Download card, turning a chip, fixing a wire path,
+adding a passive part, making a bus and clicking out its path, making a block, a photo, and the block ticks. The tests give the view the cards and the catalogue
 from the repository through the same door a browser uses for the web server (`IPageData`).
 
 What only a browser has is not covered by those tests: the fetch over the network, the browser's

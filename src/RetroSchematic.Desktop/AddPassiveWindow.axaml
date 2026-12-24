@@ -8,26 +8,6 @@
        drawing gives no name), its value and tolerance. The part is made by
        SheetEditor.AddPassive in the library, which also refuses what is wrong. Every colour is a
        {DynamicResource} brush of RetroFrame's theme. -->
-  <DockPanel Margin="10">
-    <Border DockPanel.Dock="Bottom" Classes="dialog-buttons">
-      <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="6">
-        <Button x:Name="OkButton" Classes="accent" Content="Add" IsDefault="True"/>
-        <Button x:Name="CancelButton" Content="Cancel" IsCancel="True"/>
-      </StackPanel>
-    </Border>
-    <TextBlock x:Name="ProblemText" DockPanel.Dock="Bottom" TextWrapping="Wrap"/>
-    <StackPanel Spacing="6">
-      <TextBlock Text="Type: R, C, C-POL, D, STRAP, RN-SIP-n or SW-DIP-n"/>
-      <TextBox x:Name="TypeBox" PlaceholderText="e.g. R"/>
-      <TextBlock Text="Name on the drawing (empty when it has none)"/>
-      <TextBox x:Name="NameBox" PlaceholderText="e.g. R12"/>
-      <TextBlock Text="Part it serves (needed when it has no name)"/>
-      <TextBox x:Name="ServesBox" PlaceholderText="e.g. 15E"/>
-      <TextBlock Text="Value and tolerance as written (may be empty)"/>
-      <StackPanel Orientation="Horizontal" Spacing="6">
-        <TextBox x:Name="ValueBox" Width="170" PlaceholderText="e.g. 1k"/>
-        <TextBox x:Name="ToleranceBox" Width="170" PlaceholderText="e.g. 5%"/>
-      </StackPanel>
-    </StackPanel>
-  </DockPanel>
+  <!-- A frame around Controls/AddPassivePanel.cs, which the code-behind puts in as the content:
+       the fields, the buttons and the work are the panel's, shared with the web page. -->
 </Window>

@@ -8,7 +8,7 @@
 using System.Collections.Generic;
 using Avalonia.Controls;
 using Avalonia.Interactivity;
-using RetroSchematic.Model;
+using RetroSchematic.Desktop.Controls;
 using RetroSchematic.Render;
 
 namespace RetroSchematic.Desktop
@@ -22,8 +22,7 @@ namespace RetroSchematic.Desktop
     /// </summary>
     public partial class NewBusWindow : Window
     {
-        private readonly SheetSession? _session;
-        private readonly HashSet<string> _ticked = new(System.StringComparer.Ordinal);
+        private readonly NewBusPanel _panel;
 
         /// <summary>
         /// For the designer only.
@@ -31,102 +30,65 @@ namespace RetroSchematic.Desktop
         public NewBusWindow()
         {
             InitializeComponent();
+            _panel = Host(new NewBusPanel(null));
         }
 
         /// <summary>
-        /// The dialog for one open sheet.
+        /// Creates the dialog for a session.
         /// </summary>
         /// <param name="session">
-        /// The sheet the bus goes on.
+        /// The open sheet.
         /// </param>
         public NewBusWindow(SheetSession session)
         {
             InitializeComponent();
-            _session = session;
-            FillList();
+            _panel = Host(new NewBusPanel(session));
         }
 
         /// <summary>
-        /// The name of the bus made, or null when the dialog was cancelled.
+        /// The button that makes the bus.
         /// </summary>
-        public string? Created { get; private set; }
+        public Button OkButton => _panel.OkButton;
 
         /// <summary>
-        /// The signals ticked now, as keys (BD15_0).
+        /// The Cancel button.
         /// </summary>
-        public IReadOnlyCollection<string> Ticked => _ticked;
+        public Button CancelButton => _panel.CancelButton;
 
         /// <summary>
-        /// Ticks every signal a pattern matches (as the Tick button does).
+        /// The button that ticks every signal the pattern matches.
+        /// </summary>
+        public Button PatternButton => _panel.PatternButton;
+
+        /// <summary>
+        /// The new bus name once it is made; null otherwise.
+        /// </summary>
+        public string? Created => _panel.Created;
+
+        /// <summary>
+        /// The signal keys ticked now.
+        /// </summary>
+        public IReadOnlyCollection<string> Ticked => _panel.Ticked;
+
+        /// <summary>
+        /// Ticks every signal a pattern matches (the Tick button does this).
         /// </summary>
         /// <param name="pattern">
-        /// The pattern, such as BD*_0.
+        /// The pattern, e.g. <c>BD*_0</c> or <c>IDATA0-7</c>.
         /// </param>
-        public void TickPattern(string pattern)
-        {
-            if (_session == null)
-                return;
-            List<Net> found = _session.Editor.MatchSignals(pattern);
-            for (int i = 0; i < found.Count; i++)
-                _ticked.Add(SheetLayout.NetKey(found[i]));
-            ProblemText.Text = found.Count == 0 ? "No signal matches \"" + pattern + "\"." : "";
-            FillList();
-        }
+        public void TickPattern(string pattern) => _panel.TickPattern(pattern);
 
         /// <summary>
-        /// Makes the bus (as OK does). On a refusal the reason is shown and the dialog stays open.
+        /// Makes the bus with the name typed and the signals ticked. On a refusal the reason is
+        /// shown and nothing changes.
         /// </summary>
         /// <returns>
         /// True when the bus was made.
         /// </returns>
-        public bool TryCreate()
-        {
-            if (_session == null)
-                return false;
-            try
-            {
-                _session.Editor.CreateBus((NameBox.Text ?? "").Trim(), new List<string>(_ticked), null);
-                Created = (NameBox.Text ?? "").Trim();
-                return true;
-            }
-            catch (SheetEditException e)
-            {
-                ProblemText.Text = e.Message;
-                return false;
-            }
-        }
-
-        private void FillList()
-        {
-            if (_session == null)
-                return;
-            List<string> keys = _session.SignalKeys(FilterBox.Text ?? "");
-            List<CheckBox> boxes = new();
-            for (int i = 0; i < keys.Count; i++)
-            {
-                CheckBox box = new() { Content = keys[i], Tag = keys[i], IsChecked = _ticked.Contains(keys[i]) };
-                box.IsCheckedChanged += OnTick;
-                boxes.Add(box);
-            }
-            SignalList.ItemsSource = boxes;
-            CountText.Text = _ticked.Count + " ticked";
-        }
-
-        private void OnTick(object? sender, RoutedEventArgs e)
-        {
-            if (sender is not CheckBox box || box.Tag is not string key)
-                return;
-            if (box.IsChecked == true)
-                _ticked.Add(key);
-            else
-                _ticked.Remove(key);
-            CountText.Text = _ticked.Count + " ticked";
-        }
-
-        private void OnFilter(object? sender, TextChangedEventArgs e) => FillList();
+        public bool TryCreate() => _panel.TryCreate();
 
         /// <summary>
-        /// The dialog's Tick button (ticks the lines the pattern names); the main window puts it on a named command.
+        /// The dialog's Tick button; the main window puts it on a named command.
         /// </summary>
         /// <param name="sender">
         /// The button.
@@ -134,7 +96,7 @@ namespace RetroSchematic.Desktop
         /// <param name="e">
         /// The event data.
         /// </param>
-        internal void OnPattern(object? sender, RoutedEventArgs e) => TickPattern(PatternBox.Text ?? "");
+        internal void OnPattern(object? sender, RoutedEventArgs e) => _panel.TickTyped();
 
         /// <summary>
         /// The dialog's main button; the main window puts it on a named command.
@@ -145,11 +107,7 @@ namespace RetroSchematic.Desktop
         /// <param name="e">
         /// The event data.
         /// </param>
-        internal void OnOk(object? sender, RoutedEventArgs e)
-        {
-            if (TryCreate())
-                Close();
-        }
+        internal void OnOk(object? sender, RoutedEventArgs e) => _panel.Ok();
 
         /// <summary>
         /// The dialog's Cancel button; the main window puts it on a named command.
@@ -160,6 +118,27 @@ namespace RetroSchematic.Desktop
         /// <param name="e">
         /// The event data.
         /// </param>
-        internal void OnCancel(object? sender, RoutedEventArgs e) => Close();
+        internal void OnCancel(object? sender, RoutedEventArgs e) => _panel.Cancel();
+
+        // The panel is the window's content. Its boxes keep the names they had when they were
+        // written in the XAML, so FindControl still finds them. Enter and Escape press the
+        // panel's two buttons here, in a dialog; the web page does not give them those keys.
+        private NewBusPanel Host(NewBusPanel panel)
+        {
+            // the scope the XAML loader left is closed for new names, and it is empty (the XAML
+            // names nothing any more), so the window gets a new one for the panel's boxes
+            NameScope scope = new();
+            NameScope.SetNameScope(this, scope);
+            scope.Register("NameBox", panel.NameBox);
+            scope.Register("ProblemText", panel.ProblemText);
+            scope.Register("OkButton", panel.OkButton);
+            scope.Register("CancelButton", panel.CancelButton);
+            scope.Register("PatternButton", panel.PatternButton);
+            panel.OkButton.IsDefault = true;
+            panel.CancelButton.IsCancel = true;
+            panel.Closed += Close;
+            Content = panel;
+            return panel;
+        }
     }
 }

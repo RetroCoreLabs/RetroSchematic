@@ -6,6 +6,7 @@
 
 using Avalonia.Controls;
 using Avalonia.Interactivity;
+using RetroSchematic.Desktop.Controls;
 using RetroSchematic.Render;
 
 namespace RetroSchematic.Desktop
@@ -17,7 +18,7 @@ namespace RetroSchematic.Desktop
     /// </summary>
     public partial class AddPassiveWindow : Window
     {
-        private readonly SheetSession? _session;
+        private readonly AddPassivePanel _panel;
 
         /// <summary>
         /// For the designer only.
@@ -25,86 +26,69 @@ namespace RetroSchematic.Desktop
         public AddPassiveWindow()
         {
             InitializeComponent();
+            _panel = Host(new AddPassivePanel(null));
         }
 
         /// <summary>
-        /// The dialog for one open sheet.
+        /// Creates the dialog for a session.
         /// </summary>
         /// <param name="session">
-        /// The sheet the part goes on.
+        /// The open sheet.
         /// </param>
         public AddPassiveWindow(SheetSession session)
         {
             InitializeComponent();
-            _session = session;
+            _panel = Host(new AddPassivePanel(session));
         }
 
         /// <summary>
-        /// The reference of the part added, or null when nothing was added.
+        /// The Add button.
         /// </summary>
-        public string? Added { get; private set; }
+        public Button OkButton => _panel.OkButton;
 
         /// <summary>
-        /// The reason shown for the last refusal, or empty.
+        /// The Cancel button.
         /// </summary>
-        public string Problem => ProblemText.Text ?? "";
+        public Button CancelButton => _panel.CancelButton;
 
         /// <summary>
-        /// Fills the fields (as typing does; for the tests).
+        /// The new part's reference once it is added; null otherwise.
+        /// </summary>
+        public string? Added => _panel.Added;
+
+        /// <summary>
+        /// The reason the last try was refused; empty when it was not.
+        /// </summary>
+        public string Problem => _panel.Problem;
+
+        /// <summary>
+        /// Fills the fields (the tests and scripts use this).
         /// </summary>
         /// <param name="type">
-        /// The type, such as R.
+        /// The catalogue type.
         /// </param>
         /// <param name="name">
-        /// The name on the drawing, or empty.
+        /// The name on the drawing; empty for none.
         /// </param>
         /// <param name="serves">
-        /// The part it serves, or empty.
+        /// The part it serves; empty for none.
         /// </param>
         /// <param name="value">
-        /// The value, or empty.
+        /// The value as written; empty for none.
         /// </param>
         /// <param name="tolerance">
-        /// The tolerance, or empty.
+        /// The tolerance as written; empty for none.
         /// </param>
         public void Fill(string type, string name, string serves, string value, string tolerance)
-        {
-            TypeBox.Text = type;
-            NameBox.Text = name;
-            ServesBox.Text = serves;
-            ValueBox.Text = value;
-            ToleranceBox.Text = tolerance;
-        }
+            => _panel.Fill(type, name, serves, value, tolerance);
 
         /// <summary>
-        /// Adds the part (as the Add button does). On a refusal the reason is shown.
+        /// Adds the part with what is typed. On a refusal the reason is shown and nothing changes.
         /// </summary>
         /// <returns>
         /// True when the part was added.
         /// </returns>
-        public bool TryAdd()
-        {
-            if (_session == null)
-                return false;
-            try
-            {
-                Added = _session.Editor.AddPassive(Field(TypeBox) ?? "", Field(NameBox), Field(ServesBox), Field(ValueBox), Field(ToleranceBox));
-                ProblemText.Text = "";
-                return true;
-            }
-            catch (SheetEditException e)
-            {
-                ProblemText.Text = e.Message;
-                return false;
-            }
-        }
-
-        // an empty field means "not given"
-        private static string? Field(TextBox box)
-        {
-            string t = (box.Text ?? "").Trim();
-            return t.Length == 0 ? null : t;
-        }
+        public bool TryAdd() => _panel.TryAdd();
 
         /// <summary>
         /// The dialog's main button; the main window puts it on a named command.
@@ -115,11 +99,7 @@ namespace RetroSchematic.Desktop
         /// <param name="e">
         /// The event data.
         /// </param>
-        internal void OnOk(object? sender, RoutedEventArgs e)
-        {
-            if (TryAdd())
-                Close();
-        }
+        internal void OnOk(object? sender, RoutedEventArgs e) => _panel.Ok();
 
         /// <summary>
         /// The dialog's Cancel button; the main window puts it on a named command.
@@ -130,6 +110,28 @@ namespace RetroSchematic.Desktop
         /// <param name="e">
         /// The event data.
         /// </param>
-        internal void OnCancel(object? sender, RoutedEventArgs e) => Close();
+        internal void OnCancel(object? sender, RoutedEventArgs e) => _panel.Cancel();
+
+        // The panel is the window's content. Its boxes keep the names they had when they were
+        // written in the XAML, so FindControl still finds them. Enter and Escape press the
+        // panel's two buttons here, in a dialog; the web page does not give them those keys.
+        private AddPassivePanel Host(AddPassivePanel panel)
+        {
+            // the scope the XAML loader left is closed for new names, and it is empty (the XAML
+            // names nothing any more), so the window gets a new one for the panel's boxes
+            NameScope scope = new();
+            NameScope.SetNameScope(this, scope);
+            scope.Register("TypeBox", panel.TypeBox);
+            scope.Register("NameBox", panel.NameBox);
+            scope.Register("ServesBox", panel.ServesBox);
+            scope.Register("ProblemText", panel.ProblemText);
+            scope.Register("OkButton", panel.OkButton);
+            scope.Register("CancelButton", panel.CancelButton);
+            panel.OkButton.IsDefault = true;
+            panel.CancelButton.IsCancel = true;
+            panel.Closed += Close;
+            Content = panel;
+            return panel;
+        }
     }
 }

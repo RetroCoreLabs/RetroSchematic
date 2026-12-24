@@ -86,6 +86,19 @@ namespace RetroSchematic.Browser
         private readonly Button _delete = new() { Content = "Delete", VerticalAlignment = VerticalAlignment.Center, IsEnabled = false };
         private readonly ComboBox _placeType = new() { MinWidth = 130, VerticalAlignment = VerticalAlignment.Center, IsEnabled = false };
 
+        // in edit mode, on what is picked: turn the chip (a small menu with the three choices), keep
+        // the signal's wire path as drawn, or let it be routed automatically again
+        private readonly Button _turn = new() { Content = "Turn chip", VerticalAlignment = VerticalAlignment.Center, IsEnabled = false };
+        private readonly Button _fixWire = new() { Content = "Fix wire", VerticalAlignment = VerticalAlignment.Center, IsEnabled = false };
+        private readonly Button _freeWire = new() { Content = "Route again", VerticalAlignment = VerticalAlignment.Center, IsEnabled = false };
+
+        // in edit mode: draw a wire path by hand, and the three things asked for in a panel under
+        // the drawing (the desktop program asks for them in a dialog)
+        private readonly Button _drawWire = new() { Content = "Draw wire", VerticalAlignment = VerticalAlignment.Center, IsEnabled = false };
+        private readonly Button _passive = new() { Content = "Passive part", VerticalAlignment = VerticalAlignment.Center, IsEnabled = false };
+        private readonly Button _newBus = new() { Content = "New bus", VerticalAlignment = VerticalAlignment.Center, IsEnabled = false };
+        private readonly Button _makeBlock = new() { Content = "Make block", VerticalAlignment = VerticalAlignment.Center, IsEnabled = false };
+
         // the simulation of the card shown: Run lets time go on by itself, Step moves it one step,
         // Reset ends it. All the logic is in SheetSimulation (Render library), as in the desktop window
         private readonly Button _simRun = new() { Content = "Run", VerticalAlignment = VerticalAlignment.Center, IsEnabled = false };
@@ -134,8 +147,19 @@ namespace RetroSchematic.Browser
         private SignalPlotPanel? _plot;
         private BusPanel? _busPanel;
 
+        // the panel under the drawing that asks for something now (null when none does), and which
+        // of the three it is
+        private Control? _asking;
+        private bool _areaAsks;
+        private AddPassivePanel? _passivePanel;
+        private NewBusPanel? _newBusPanel;
+        private MakeBlockPanel? _makeBlockPanel;
+
         // the height the plot or the bus panel opens with
         private const double SimAreaHeight = 300;
+
+        // the height a panel that asks for something opens with: room for its four fields and buttons
+        private const double AskAreaHeight = 380;
 
         // Back and Forward through the picks, traces and page changes, as in the desktop window
         private readonly NavHistory _history = new();
@@ -223,6 +247,12 @@ namespace RetroSchematic.Browser
         /// <summary>
         /// Builds the view; the data is fetched once the view is on the page.
         /// </summary>
+        /// <summary>
+        /// The drawing's edit tool (hand wire, bus path, place, move); null before a card is open.
+        /// The tests click out a bus path through it.
+        /// </summary>
+        internal EditTool? Tool => _canvas.Tool;
+
         internal MainView(IPageData data)
         {
             _data = data;
@@ -248,6 +278,26 @@ namespace RetroSchematic.Browser
             RightStack.Children.Add(_boardInfo);
             Tools.AddGroup("Edit", false, _edit, _undo, _redo, _delete, _download);
             Tools.AddGroup("Place chip", false, _placeType);
+            Tools.AddGroup("Picked", false, _turn, _fixWire, _freeWire);
+            Tools.AddGroup("Add", false, _drawWire, _passive, _newBus, _makeBlock);
+            MenuItem turnRound = new() { Header = "Turned round" };
+            MenuItem turnNever = new() { Header = "Never turned" };
+            MenuItem turnAuto = new() { Header = "The layout decides" };
+            turnRound.Click += OnTurnRound;
+            turnNever.Click += OnTurnNever;
+            turnAuto.Click += OnTurnAuto;
+            MenuFlyout turnMenu = new();
+            turnMenu.Items.Add(turnRound);
+            turnMenu.Items.Add(turnNever);
+            turnMenu.Items.Add(turnAuto);
+            _turn.Flyout = turnMenu;
+            ToolTip.SetTip(_turn, "Turn the picked chip round, never turn it, or let the layout decide");
+            ToolTip.SetTip(_fixWire, "Keep the picked signal's wire path as it is drawn now; it is saved with the card");
+            ToolTip.SetTip(_freeWire, "Route the picked signal automatically again");
+            ToolTip.SetTip(_drawWire, "Draw a wire path by hand: click a pin, then the corners, then the pin it ends on");
+            ToolTip.SetTip(_passive, "Add a passive part: a resistor, capacitor, diode, strap, resistor pack or DIP switch");
+            ToolTip.SetTip(_newBus, "Make a bus of signals, then click out its path on the drawing");
+            ToolTip.SetTip(_makeBlock, "Make a block from the picked parts: Ctrl-click them, or drag a box round them");
             ToolTip.SetTip(_delete, "Remove the part, wire or signal that is picked");
             ToolTip.SetTip(_placeType, "Pick a chip type, then click on empty paper to place one; (none) goes back to picking");
             ToolTip.SetTip(_undo, "Take back the last change");
@@ -287,6 +337,12 @@ namespace RetroSchematic.Browser
             _redo.Click += OnRedo;
             _download.Click += OnDownload;
             _delete.Click += OnDelete;
+            _fixWire.Click += OnFixWire;
+            _freeWire.Click += OnFreeWire;
+            _drawWire.Click += OnDrawWire;
+            _passive.Click += OnAddPassive;
+            _newBus.Click += OnNewBus;
+            _makeBlock.Click += OnMakeBlock;
             _simRun.Click += OnSimRun;
             _simPause.Click += OnSimPause;
             _simStep.Click += OnSimStep;
@@ -490,6 +546,8 @@ namespace RetroSchematic.Browser
             // the plot lists this card's signals, the bus panel starts on this card's bus
             _plot?.Reload();
             _busPanel?.Reload();
+            // a panel that asks for something asks about the card before
+            EndAsking();
             // the board information shown belongs to the card before
             _boardInfo.Hide();
             // and so do the block ticks: a card just opened shows its drawing, not the whole-card plane
@@ -709,6 +767,8 @@ namespace RetroSchematic.Browser
             // a picked signal marks its gold finger on a photo
             _image.PickedNet = owner.StartsWith("net:", StringComparison.Ordinal) ? owner : "";
             _image.InvalidateVisual();
+            // Turn chip, Fix wire and Route again follow what is picked
+            ShowEditButtons();
             _syncingLists = true;
             PartsList.SelectedIndex = _partOwners.IndexOf(owner);
             NetsList.SelectedIndex = _netOwners.IndexOf(owner);
@@ -834,6 +894,20 @@ namespace RetroSchematic.Browser
             _redo.IsEnabled = drawing && on && _session!.Editor.CanRedo;
             _download.IsEnabled = drawing && (on || changed);
             _delete.IsEnabled = drawing && on;
+            // the same rules as the desktop window's Edit menu
+            bool editing = drawing && on;
+            bool plane = _session != null && _session.WholeCard;
+            bool netPicked = editing && _session!.Selected.StartsWith("net:", StringComparison.Ordinal);
+            _fixWire.IsEnabled = netPicked;
+            _freeWire.IsEnabled = netPicked;
+            _drawWire.IsEnabled = editing && !plane;
+            _turn.IsEnabled = editing && !plane && _session!.Selected.StartsWith("part:", StringComparison.Ordinal);
+            _passive.IsEnabled = editing;
+            _newBus.IsEnabled = editing;
+            _makeBlock.IsEnabled = editing;
+            // a panel that asks for a change goes when changes are not taken any more
+            if (!editing)
+                EndAsking();
             // the simulation buttons follow the same things: a card, and the drawing in view
             ShowSimButtons();
             _placeType.IsEnabled = drawing && on && _session!.Editor.Catalog != null;
@@ -867,6 +941,195 @@ namespace RetroSchematic.Browser
         {
             _canvas.Tool?.DeleteSelected();
             OnToolMessage(_canvas.Tool?.Message ?? "");
+        }
+
+        /// <summary>
+        /// Turns the picked chip round by hand (true), never turns it (false), or lets the layout
+        /// decide (null). The Turn chip button's three choices; the work is the desktop program's
+        /// own (<see cref="EditActions.TurnPickedChip"/>).
+        /// </summary>
+        /// <param name="turned">
+        /// True, false or null as above.
+        /// </param>
+        internal void TurnPickedChip(bool? turned)
+        {
+            if (_session == null)
+                return;
+            string said = EditActions.TurnPickedChip(_session, turned);
+            if (said.Length == 0)
+                return;
+            Status = said;
+            ShowEditButtons();
+        }
+
+        private void OnTurnRound(object? sender, RoutedEventArgs e) => TurnPickedChip(true);
+
+        private void OnTurnNever(object? sender, RoutedEventArgs e) => TurnPickedChip(false);
+
+        private void OnTurnAuto(object? sender, RoutedEventArgs e) => TurnPickedChip(null);
+
+        private void OnFixWire(object? sender, RoutedEventArgs e) => WireOfPicked(true);
+
+        private void OnFreeWire(object? sender, RoutedEventArgs e) => WireOfPicked(false);
+
+        // Fix wire and Route again; the work is the desktop program's own (EditActions)
+        private void WireOfPicked(bool fix)
+        {
+            if (_session == null)
+                return;
+            string said = EditActions.WireOfPickedSignal(_session, fix);
+            if (said.Length == 0)
+                return;
+            Status = said;
+            ShowEditButtons();
+        }
+
+        // starts drawing a wire path by hand on the drawing; the status line follows the tool
+        private void OnDrawWire(object? sender, RoutedEventArgs e)
+        {
+            if (_canvas.Tool == null)
+                return;
+            _canvas.Tool.StartHandWire();
+            Status = _canvas.Tool.Message;
+            _canvas.Focus();
+        }
+
+        private void OnAddPassive(object? sender, RoutedEventArgs e) => OpenAddPassive();
+
+        private void OnNewBus(object? sender, RoutedEventArgs e) => OpenNewBus();
+
+        private void OnMakeBlock(object? sender, RoutedEventArgs e) => OpenMakeBlock();
+
+        /// <summary>
+        /// Shows the panel that asks for a passive part under the drawing.
+        /// </summary>
+        /// <returns>
+        /// The panel, already shown, or null outside edit mode.
+        /// </returns>
+        internal AddPassivePanel? OpenAddPassive()
+        {
+            if (_session == null || _session.Editor.ReadOnly)
+            {
+                Status = "Switch on edit mode to add a passive part.";
+                return null;
+            }
+            AddPassivePanel panel = new(_session);
+            panel.WireButtons();
+            panel.Closed += OnPassiveClosed;
+            Ask("Add passive part", panel);
+            _passivePanel = panel;
+            return panel;
+        }
+
+        private void OnPassiveClosed()
+        {
+            string? added = _passivePanel?.Added;
+            EndAsking();
+            if (added != null)
+                Status = "Added " + added + ".";
+            ShowEditButtons();
+        }
+
+        /// <summary>
+        /// Shows the panel that asks for a new bus under the drawing; when the bus is made, the
+        /// drawing starts taking the clicks of its path.
+        /// </summary>
+        /// <returns>
+        /// The panel, already shown, or null outside edit mode.
+        /// </returns>
+        internal NewBusPanel? OpenNewBus()
+        {
+            if (_session == null || _session.Editor.ReadOnly)
+            {
+                Status = "Switch on edit mode to make a bus.";
+                return null;
+            }
+            NewBusPanel panel = new(_session);
+            panel.WireButtons();
+            panel.Closed += OnNewBusClosed;
+            Ask("New bus", panel);
+            _newBusPanel = panel;
+            return panel;
+        }
+
+        private void OnNewBusClosed()
+        {
+            string? created = _newBusPanel?.Created;
+            EndAsking();
+            if (created != null && _canvas.Tool != null)
+            {
+                _canvas.Tool.StartBusPath(created);
+                OnToolMessage(_canvas.Tool.Message);
+            }
+            ShowEditButtons();
+        }
+
+        /// <summary>
+        /// Shows the panel that asks for a block made from the picked parts under the drawing.
+        /// </summary>
+        /// <returns>
+        /// The panel, already shown, or null outside edit mode or with nothing picked.
+        /// </returns>
+        internal MakeBlockPanel? OpenMakeBlock()
+        {
+            if (_session == null || _session.Editor.ReadOnly)
+            {
+                Status = "Switch on edit mode to make a block.";
+                return null;
+            }
+            List<string> members = _session.PickedMembers();
+            if (members.Count == 0)
+            {
+                Status = "Pick the parts first: Ctrl-click them, or drag a box round them.";
+                return null;
+            }
+            MakeBlockPanel panel = new(_session, members);
+            panel.WireButtons();
+            panel.Closed += OnMakeBlockClosed;
+            Ask("Make block", panel);
+            _makeBlockPanel = panel;
+            return panel;
+        }
+
+        private void OnMakeBlockClosed()
+        {
+            string? created = _makeBlockPanel?.Created;
+            EndAsking();
+            if (created != null)
+                Status = "Made instance " + created + ". Double-click it to open it.";
+            ShowEditButtons();
+        }
+
+        // Puts a panel that asks for something under the drawing, with its name over it (in the
+        // desktop program the name is the dialog's title). It takes the place of the signal plot,
+        // the bus panel or another such panel.
+        private void Ask(string title, Control panel)
+        {
+            EndAsking();
+            DockPanel all = new();
+            TextBlock name = new() { Text = title, FontSize = 15, Margin = new Thickness(10, 8, 10, 0) };
+            DockPanel.SetDock(name, Dock.Top);
+            all.Children.Add(name);
+            all.Children.Add(panel);
+            _asking = all;
+            _simPlot.IsChecked = false;
+            _simBus.IsChecked = false;
+            _simArea.Child = all;
+            ShowSimArea();
+        }
+
+        // Takes the panel that asks for something away (nothing happens when there is none).
+        private void EndAsking()
+        {
+            if (_asking == null)
+                return;
+            if (ReferenceEquals(_simArea.Child, _asking))
+                _simArea.Child = null;
+            _asking = null;
+            _passivePanel = null;
+            _newBusPanel = null;
+            _makeBlockPanel = null;
+            ShowSimArea();
         }
 
         // The Whole card button: every block of the card on one plane, or back to the card's drawing.
@@ -1118,7 +1381,8 @@ namespace RetroSchematic.Browser
                     _plot = new SignalPlotPanel(this);
                     _plot.WireButtons();
                 }
-                // one at a time: the plot takes the bus panel's place
+                // one at a time: the plot takes the bus panel's place, and that of a panel that asks
+                EndAsking();
                 _simBus.IsChecked = false;
                 _simArea.Child = _plot;
                 _plot.Refresh();
@@ -1135,21 +1399,27 @@ namespace RetroSchematic.Browser
                     _busPanel = new BusPanel(this);
                     _busPanel.WireButtons();
                 }
+                EndAsking();
                 _simPlot.IsChecked = false;
                 _simArea.Child = _busPanel;
             }
             ShowSimArea();
         }
 
-        // The area under the drawing is there while one of its two buttons is down.
+        // The area under the drawing is there while one of its two buttons is down, or a panel asks
+        // for something there.
         private void ShowSimArea()
         {
-            bool on = _simPlot.IsChecked == true || _simBus.IsChecked == true;
-            if (on == _simArea.IsVisible)
+            bool on = _simPlot.IsChecked == true || _simBus.IsChecked == true || _asking != null;
+            bool asks = _asking != null;
+            // the height is set when the area comes, goes or changes kind; in between it is the
+            // reader's own (the bar above the area can be dragged)
+            if (on == _simArea.IsVisible && asks == _areaAsks)
                 return;
+            _areaAsks = asks;
             _simArea.IsVisible = on;
             _simSplit.IsVisible = on;
-            _drawingPage.RowDefinitions[2].Height = new GridLength(on ? SimAreaHeight : 0);
+            _drawingPage.RowDefinitions[2].Height = new GridLength(!on ? 0 : asks ? AskAreaHeight : SimAreaHeight);
         }
 
         private void OnSimReset(object? sender, RoutedEventArgs e) => EndSimulation("Simulation ended.");
