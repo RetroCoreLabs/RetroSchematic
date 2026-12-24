@@ -80,6 +80,10 @@ namespace RetroSchematic.Browser
         private readonly Button _redo = new() { Content = "Redo", VerticalAlignment = VerticalAlignment.Center, IsEnabled = false };
         private readonly Button _download = new() { Content = "Download card", VerticalAlignment = VerticalAlignment.Center, IsEnabled = false };
 
+        // in edit mode: remove what is picked, and the chip type a click on empty paper places
+        private readonly Button _delete = new() { Content = "Delete", VerticalAlignment = VerticalAlignment.Center, IsEnabled = false };
+        private readonly ComboBox _placeType = new() { MinWidth = 130, VerticalAlignment = VerticalAlignment.Center, IsEnabled = false };
+
         // on a board photo: draw the box of every chip, not only the one under the pointer and the one picked
         private readonly ToggleButton _chips = new() { Content = "Chips", VerticalAlignment = VerticalAlignment.Center, IsEnabled = false };
 
@@ -176,7 +180,12 @@ namespace RetroSchematic.Browser
             // the frame's tool row, in named groups as the desktop window has them (UI style guide section 18)
             RightStack.Children.Add(BuildBlockCard());
             RightStack.Children.Add(_boardInfo);
-            Tools.AddGroup("Edit", false, _edit, _undo, _redo, _download);
+            Tools.AddGroup("Edit", false, _edit, _undo, _redo, _delete, _download);
+            Tools.AddGroup("Place chip", false, _placeType);
+            ToolTip.SetTip(_delete, "Remove the part, wire or signal that is picked");
+            ToolTip.SetTip(_placeType, "Pick a chip type, then click on empty paper to place one; (none) goes back to picking");
+            ToolTip.SetTip(_undo, "Take back the last change");
+            ToolTip.SetTip(_redo, "Make the change taken back again");
             Tools.AddGroup("Blocks", false, _up, _wholeCard);
             Tools.AddGroup("On photos", false, _chips, _corners, _fingers, _grid);
             ToolTip.SetTip(_fingers, "Name the gold fingers of the card edge: point at one for its pin and signal, click to pick the signal");
@@ -203,6 +212,8 @@ namespace RetroSchematic.Browser
             _undo.Click += OnUndo;
             _redo.Click += OnRedo;
             _download.Click += OnDownload;
+            _delete.Click += OnDelete;
+            _placeType.SelectionChanged += OnPlaceTypePicked;
             _up.Click += OnUp;
             _canvas.InstanceOpened += OnInstanceOpened;
             _image.PictureMoved += OnPhotoMoved;
@@ -379,6 +390,7 @@ namespace RetroSchematic.Browser
             session.SelectionChanged += OnSelectionChanged;
             session.DrawingChanged += OnDrawingChanged;
             session.Editor.Changed += OnCardChanged;
+            FillPlaceTypes(session);
             // the board information shown belongs to the card before
             _boardInfo.Hide();
             // and so do the block ticks: a card just opened shows its drawing, not the whole-card plane
@@ -709,6 +721,38 @@ namespace RetroSchematic.Browser
             _undo.IsEnabled = drawing && on && _session!.Editor.CanUndo;
             _redo.IsEnabled = drawing && on && _session!.Editor.CanRedo;
             _download.IsEnabled = drawing && (on || changed);
+            _delete.IsEnabled = drawing && on;
+            _placeType.IsEnabled = drawing && on && _session!.Editor.Catalog != null;
+            // leaving edit mode puts the place tool away
+            if (!on && _placeType.SelectedIndex > 0)
+                _placeType.SelectedIndex = 0;
+        }
+
+        // The chip types of the catalogue, with "(none)" first (as the desktop window's chip box).
+        private void FillPlaceTypes(SheetSession session)
+        {
+            List<string> types = new() { "(none)" };
+            if (session.Editor.Catalog != null)
+                types.AddRange(session.Editor.Catalog.Types());
+            _placeType.ItemsSource = types;
+            _placeType.SelectedIndex = 0;
+        }
+
+        // A chip type was picked: the next click on empty paper places one. "(none)" ends placing.
+        private void OnPlaceTypePicked(object? sender, SelectionChangedEventArgs e)
+        {
+            if (_canvas.Tool == null)
+                return;
+            _canvas.Tool.PlaceType = _placeType.SelectedIndex > 0 ? _placeType.SelectedItem as string : null;
+            if (_canvas.Tool.PlaceType != null)
+                Status = "Click on the sheet to place a " + _canvas.Tool.PlaceType + ".";
+        }
+
+        // The Delete button: what is picked is removed (the edit tool says what, or why not).
+        private void OnDelete(object? sender, RoutedEventArgs e)
+        {
+            _canvas.Tool?.DeleteSelected();
+            OnToolMessage(_canvas.Tool?.Message ?? "");
         }
 
         // The Whole card button: every block of the card on one plane, or back to the card's drawing.

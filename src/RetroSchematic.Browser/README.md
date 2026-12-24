@@ -28,7 +28,9 @@ bottom row, theme button) is RetroFrame's, as in the desktop program.
 | **Fingers** (with a board photo in view) | the gold fingers of the card edge with pin number and signal; point at one for what it does, click to pick and trace its signal |
 | **Grid** (with a board photo in view) | the board's grid: column numbers and row letters. Rows the card has not saved are marked with a question mark, and the status line says what they come from |
 | **Board info...** in **Details** (nothing picked) | under it: the board's description, and a row for every original page and photo with a **Show** button |
-| **Edit** | the drawing takes changes, as in the desktop program's edit mode: drag a part to move it; **Undo** and **Redo** step back and forward |
+| **Edit** | the drawing takes changes, as in the desktop program's edit mode (the same pointer handling): drag a part to move it, drag from a pin to a pin to connect them; **Undo** and **Redo** step back and forward |
+| **Delete** (edit mode) | removes the part, wire or signal that is picked |
+| The **Place chip** picker (edit mode) | pick a chip type, then click on empty paper: a chip of that type is placed there with the next free position code; **(none)** goes back to picking |
 | **Download card** | the card as it is now, as a file in the browser's downloads, under the card's own file name |
 | **Parts** / **Signals** lists | pick by name: the same as a click on the drawing (a signal is traced), and the view moves to show it |
 | Search box | lists matching parts, signals and pins (write a pin as 11D.3) under **Found** |
@@ -50,9 +52,9 @@ names its pictures by their place beside it, so it belongs next to the card's ow
 card's pictures it has not shown yet, because a save checks that every linked picture is there.
 Opening another card, or loading the page again, drops changes that were not downloaded.
 
-Not in the page: the desktop program's dialogs and editors for changing a card (placing parts,
-drawing wires, the part and signal editors, importing pages and photos; edit mode here takes
-what the drawing itself takes with the mouse), the simulation, and the review and reading tools.
+Not in the page: the desktop program's dialogs and editors for changing a card (the part and
+signal editors, buses, blocks made from a selection, importing pages and photos), the
+simulation, and the review and reading tools.
 On a board photo the page draws the boxes of the chips
 read from the drawing, each at its place in the board's grid; the chips the desktop program finds
 in the photo itself are not marked (the finder is part of the page reader, which has no browser
