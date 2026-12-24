@@ -33,5 +33,19 @@ namespace RetroSchematic.Browser
         /// </param>
         [JSImport("globalThis.retroSchematicDownload")]
         internal static partial void Download(string name, string text);
+
+        /// <summary>
+        /// Hands a file that is not text (a PNG picture) to the browser as a download. The bytes
+        /// cross to the browser as base64 text; the JavaScript side
+        /// (<c>retroSchematicDownloadBytes</c> in <c>wwwroot/main.js</c>) turns them back.
+        /// </summary>
+        /// <param name="name">
+        /// The file name the browser offers.
+        /// </param>
+        /// <param name="base64">
+        /// The file's bytes as base64 text.
+        /// </param>
+        [JSImport("globalThis.retroSchematicDownloadBytes")]
+        internal static partial void DownloadBytes(string name, string base64);
     }
 }

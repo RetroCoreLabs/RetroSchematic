@@ -49,6 +49,8 @@ bottom row, theme button) is RetroFrame's, as in the desktop program.
 | The switch fields under Details (edit mode, a switch block picked in the Parts list or on a photo) | what the block sets, the bit a lever that is on gives, the usual setting, and for each lever its signal, its bit and how it is set; **Save switch** stores them |
 | Right-click on the drawing | a menu: **Make block...** when parts are picked, **Open** and **Dissolve into this level** on a block, the edge and the place along it on a port pin of a block, **Up one level** inside a block |
 | **Board facts** (edit mode) | under the drawing: the board's facts (machine, card and part number, title, print and ECO version, size, layers, note) with **Save board facts**; each connector with **Save connector** and **Remove**, and **Add a connector**; the original pages and the photos, each with **Remove** |
+| **Export** | a small menu: the drawing as an SVG or a PNG picture, or the card for KiCad (a netlist and a schematic), Logisim, Verilog, or Verilog for an FPGA. The same exports as the desktop program's; each file goes to the browser's downloads |
+| **Modern symbols**, **Pin numbers**, **Positions**, **Port arrows**, **Supply ports**, **Buses** | the desktop program's View switches: what the drawing shows. They hold for every card of the visit; a card with a value of its own keeps it, and a switch then changes the card |
 | **Step** | starts the simulation of the card if none runs and moves time on by one step (10 ns); the wires take the colours of their values, and the bottom row says the time and how many signals are not known yet |
 | **Run**, **Pause** | lets time go on by itself, one step every 100 ms, and stops it; the values stay on the drawing |
 | A click on the drawing while simulating | on a connector pin or a signal: sets it to 1, the next click to 0; its signal is picked, and Details shows a **Simulation** card with the value and, for a signal that is not known, why |
@@ -88,13 +90,23 @@ right end.
 What the desktop program asks for in a dialog (a passive part, a new bus, a block), the page asks
 for in a panel under the drawing; it is the same panel, with the same rules and the same refusals.
 
-Not in the page: importing and replacing original pages and photos (the page hands back the card
-file alone, so a new picture would have no way into the repository), and the review and reading
-tools.
-On a board photo the page draws the boxes of the chips
-read from the drawing, each at its place in the board's grid; the chips the desktop program finds
-in the photo itself are not marked (the finder is part of the page reader, which has no browser
-build), and the grid's row lines cannot be dragged. The block ticks of the whole-card
+Not in the page, all of them in the desktop program:
+
+- importing and replacing original pages and photos (the page hands back the card file alone, so
+  a new picture would have no way into the repository);
+- the reading tools: reading a page, checking the chip boxes of a page, and finding and checking
+  the chips on a board photo. On a board photo the page draws the boxes of the chips read from
+  the drawing, each at its place in the board's grid; the chips the desktop program finds in the
+  photo itself are not marked (the finder is part of the page reader, which has no browser build);
+- storing the suggested row lines of a board with one click (a row line can be dragged);
+- a sheet's other layouts, the card overview, and splitting crowded pages;
+- a new sheet, adding a page, moving a part to another page, and filling in the board's facts
+  from the ND PCB catalogue;
+- the report of bus use over all cards;
+- the scan of the original page behind the drawing;
+- opening a card file from this computer, and the settings.
+
+The block ticks of the whole-card
 view are not remembered between visits.
 
 The status line at the bottom gives the size of what was fetched and the time each step took.
@@ -146,7 +158,7 @@ adding a passive part, making a bus and clicking out its path, making a block, r
 and setting its drive and pull-up, a signal's description and tags, a part's and a pin's confidence
 and note, a bus's signals added and removed, a switch block set, the right-click menu on a block and
 its port, the board's facts and a connector, a corner, a row line and a chip box dragged on a
-board photo, a photo, and the block ticks. The tests give the view the cards and the catalogue
+board photo, the exports, the View switches, a photo, and the block ticks. The tests give the view the cards and the catalogue
 from the repository through the same door a browser uses for the web server (`IPageData`).
 
 What only a browser has is not covered by those tests: the fetch over the network, the browser's

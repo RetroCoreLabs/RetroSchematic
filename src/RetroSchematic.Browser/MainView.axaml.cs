@@ -100,6 +100,25 @@ namespace RetroSchematic.Browser
         private readonly Button _makeBlock = new() { Content = "Make block", VerticalAlignment = VerticalAlignment.Center, IsEnabled = false };
         private readonly Button _boardFacts = new() { Content = "Board facts", VerticalAlignment = VerticalAlignment.Center, IsEnabled = false };
 
+        // the desktop program's exports, each handed to the browser as a download
+        private readonly Button _export = new() { Content = "Export", VerticalAlignment = VerticalAlignment.Center, IsEnabled = false };
+
+        // the desktop program's View switches: what the drawing shows
+        private readonly ToggleButton _modern = new() { Content = "Modern symbols", VerticalAlignment = VerticalAlignment.Center, IsEnabled = false };
+        private readonly ToggleButton _pinNumbers = new() { Content = "Pin numbers", VerticalAlignment = VerticalAlignment.Center, IsEnabled = false };
+        private readonly ToggleButton _positions = new() { Content = "Positions", VerticalAlignment = VerticalAlignment.Center, IsEnabled = false };
+        private readonly ToggleButton _portArrows = new() { Content = "Port arrows", VerticalAlignment = VerticalAlignment.Center, IsEnabled = false };
+        private readonly ToggleButton _supplyPorts = new() { Content = "Supply ports", VerticalAlignment = VerticalAlignment.Center, IsEnabled = false };
+        private readonly ToggleButton _showBuses = new() { Content = "Buses", VerticalAlignment = VerticalAlignment.Center, IsEnabled = false };
+
+        // the View switches as they stand for every card shown in this visit (a card's own values
+        // win over them, as in the desktop program), and the one switch the card file has no value for
+        private DisplaySettings _viewDefaults = new();
+        private bool _showSupply = true;
+
+        // true while the View switches are set from the card, so that does not count as a click
+        private bool _settingView;
+
         // the board panel under the drawing while it is open (the desktop program's Board window)
         private BoardPanel? _boardPanel;
 
@@ -370,7 +389,16 @@ namespace RetroSchematic.Browser
             Tools.AddGroup("Place chip", false, _placeType);
             Tools.AddGroup("Picked", false, _turn, _fixWire, _freeWire);
             Tools.AddGroup("Add", false, _drawWire, _passive, _newBus, _makeBlock);
-            Tools.AddGroup("Card", false, _boardFacts);
+            Tools.AddGroup("Card", false, _boardFacts, _export);
+            ToolTip.SetTip(_export, "The drawing as an SVG or PNG picture, or the card for KiCad, Logisim or Verilog: a file in the browser's downloads");
+            MenuFlyout exportMenu = new();
+            exportMenu.Items.Add(ExportItem("Drawing as SVG", OnExportSvg));
+            exportMenu.Items.Add(ExportItem("Drawing as PNG", OnExportPng));
+            exportMenu.Items.Add(ExportItem("KiCad", OnExportKiCad));
+            exportMenu.Items.Add(ExportItem("Logisim", OnExportLogisim));
+            exportMenu.Items.Add(ExportItem("Verilog", OnExportVerilog));
+            exportMenu.Items.Add(ExportItem("Verilog for an FPGA", OnExportVerilogFpga));
+            _export.Flyout = exportMenu;
             ToolTip.SetTip(_boardFacts, "Change the board's facts and its connectors, and take an original page or a photo off the card");
             _boardFacts.Click += OnBoardFacts;
             MenuItem turnRound = new() { Header = "Turned round" };
@@ -396,6 +424,19 @@ namespace RetroSchematic.Browser
             ToolTip.SetTip(_undo, "Take back the last change");
             ToolTip.SetTip(_redo, "Make the change taken back again");
             Tools.AddGroup("Blocks", false, _up, _wholeCard);
+            Tools.AddGroup("View", false, _modern, _pinNumbers, _positions, _portArrows, _supplyPorts, _showBuses);
+            ToolTip.SetTip(_modern, "Draw the gates with modern symbols; off draws them as Norsk Data did in 1976");
+            ToolTip.SetTip(_pinNumbers, "Write the pin number at every pin");
+            ToolTip.SetTip(_positions, "Write each chip's position on the board (13D) at its symbol");
+            ToolTip.SetTip(_portArrows, "Draw an arrow at each port of a block, in the direction its signal goes");
+            ToolTip.SetTip(_supplyPorts, "Draw the block ports that carry only supply lines (GND, +5V, H)");
+            ToolTip.SetTip(_showBuses, "Draw the buses; off draws each of their signals as a wire of its own");
+            _modern.IsCheckedChanged += OnViewSwitch;
+            _pinNumbers.IsCheckedChanged += OnViewSwitch;
+            _positions.IsCheckedChanged += OnViewSwitch;
+            _portArrows.IsCheckedChanged += OnViewSwitch;
+            _supplyPorts.IsCheckedChanged += OnViewSwitch;
+            _showBuses.IsCheckedChanged += OnViewSwitch;
             Tools.AddGroup("Simulate", false, _simRun, _simPause, _simStep, _simReset, _simLogicOnly, _simPlot, _simBus);
             ToolTip.SetTip(_simLogicOnly, "Simulate the logic only: every gate answers at once, without delays. A running simulation starts again at 0");
             ToolTip.SetTip(_simPlot, "Show the signal plot under the drawing: pick signals and see their levels over time");
@@ -630,6 +671,7 @@ namespace RetroSchematic.Browser
                 _session.PageChanged -= OnPageChanged;
             }
             _session = session;
+            ApplyView(session);
             _history.Clear();
             LoadBoardType(session);
             // a card just opened shows its drawing at the top level
@@ -1012,6 +1054,14 @@ namespace RetroSchematic.Browser
             _newBus.IsEnabled = editing;
             _makeBlock.IsEnabled = editing;
             _boardFacts.IsEnabled = editing;
+            bool card = _session != null && drawing;
+            _export.IsEnabled = card;
+            _modern.IsEnabled = card;
+            _pinNumbers.IsEnabled = card;
+            _positions.IsEnabled = card;
+            _portArrows.IsEnabled = card;
+            _supplyPorts.IsEnabled = card;
+            _showBuses.IsEnabled = card;
             // a panel that asks for a change goes when changes are not taken any more
             if (!editing)
                 EndAsking();
@@ -1462,6 +1512,142 @@ namespace RetroSchematic.Browser
         }
 
         private void OnMenuRequested(string owner) => ShowDrawingMenu(owner);
+
+        private static MenuItem ExportItem(string text, EventHandler<RoutedEventArgs> click)
+        {
+            MenuItem item = new() { Header = text };
+            item.Click += click;
+            return item;
+        }
+
+        private void OnExportSvg(object? sender, RoutedEventArgs e) => Export(CardExportKind.Svg);
+
+        private void OnExportKiCad(object? sender, RoutedEventArgs e) => Export(CardExportKind.KiCad);
+
+        private void OnExportLogisim(object? sender, RoutedEventArgs e) => Export(CardExportKind.Logisim);
+
+        private void OnExportVerilog(object? sender, RoutedEventArgs e) => Export(CardExportKind.Verilog);
+
+        private void OnExportVerilogFpga(object? sender, RoutedEventArgs e) => Export(CardExportKind.VerilogFpga);
+
+        private void OnExportPng(object? sender, RoutedEventArgs e) => ExportPng();
+
+        /// <summary>
+        /// Makes one of the desktop program's exports of the card shown and hands each of its
+        /// files to the browser as a download (KiCad gives two: the netlist and the schematic).
+        /// </summary>
+        /// <param name="kind">
+        /// The export.
+        /// </param>
+        internal void Export(CardExportKind kind)
+        {
+            if (_session == null)
+                return;
+            string name = CardExports.SuggestedName(_session, kind);
+            List<CardExportFile> files = CardExports.Make(_session, kind, Path.GetFileNameWithoutExtension(name), out string summary);
+            if (files.Count == 0)
+            {
+                // refused: the summary is the whole line, with the reasons
+                Status = summary;
+                return;
+            }
+            string handed = name;
+            _data.Download(name, files[0].Text);
+            for (int i = 1; i < files.Count; i++)
+            {
+                string beside = Path.ChangeExtension(name, files[i].Extension);
+                _data.Download(beside, files[i].Text);
+                handed += " and " + beside;
+            }
+            Status = handed + " handed to the browser as " + (files.Count == 1 ? "a download" : "downloads") + summary + ".";
+        }
+
+        /// <summary>
+        /// Hands the drawing shown to the browser as a PNG picture, drawn at twice its size as the
+        /// desktop program's Export PNG does.
+        /// </summary>
+        internal void ExportPng()
+        {
+            if (_session == null)
+                return;
+            string name = _session.Netlist.Sheet.Id + ".png";
+            // the drawing's own export writes a file; the page has only its in-memory files
+            string path = Path.Combine(Path.GetTempPath(), "export-" + name);
+            try
+            {
+                _canvas.ExportPng(path, 2);
+                byte[] bytes = File.ReadAllBytes(path);
+                _data.Download(name, bytes);
+                Status = name + " handed to the browser as a download (" + (bytes.Length / 1024).ToString(CultureInfo.InvariantCulture) + " KB).";
+            }
+            catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException)
+            {
+                Status = "Could not export " + name + ": " + ex.Message;
+            }
+            finally
+            {
+                if (File.Exists(path))
+                    File.Delete(path);
+            }
+        }
+
+        // A View switch was clicked. The rule is the desktop program's: a value the card has of its
+        // own is turned over in the card (a change to download); else the value for every card of
+        // this visit is. Symbols and supply ports have no value in a card.
+        private void OnViewSwitch(object? sender, RoutedEventArgs e)
+        {
+            if (_settingView || _session == null)
+                return;
+            try
+            {
+                if (ReferenceEquals(sender, _modern))
+                    _viewDefaults.Symbols = _modern.IsChecked == true ? SymbolStyle.Modern : SymbolStyle.NorskData;
+                else if (ReferenceEquals(sender, _supplyPorts))
+                    _showSupply = _supplyPorts.IsChecked == true;
+                else
+                {
+                    DisplayOption option = ReferenceEquals(sender, _pinNumbers) ? DisplayOption.PinNumbers
+                        : ReferenceEquals(sender, _positions) ? DisplayOption.BoardPositions
+                        : ReferenceEquals(sender, _portArrows) ? DisplayOption.PortArrows : DisplayOption.Buses;
+                    if (_session.ToggleSheetValue(option))
+                    {
+                        ShowEditButtons();
+                        Status = "Changed this card's own setting (Download card keeps it).";
+                    }
+                    else if (option == DisplayOption.PinNumbers)
+                        _viewDefaults.PinNumbers = !_viewDefaults.PinNumbers;
+                    else if (option == DisplayOption.BoardPositions)
+                        _viewDefaults.BoardPositions = !_viewDefaults.BoardPositions;
+                    else if (option == DisplayOption.PortArrows)
+                        _viewDefaults.PortArrows = !_viewDefaults.PortArrows;
+                    else
+                        _viewDefaults.Buses = !_viewDefaults.Buses;
+                }
+            }
+            catch (SheetEditException ex)
+            {
+                Status = ex.Message;
+            }
+            ApplyView(_session);
+        }
+
+        // Gives a card the View switches as they stand and makes the buttons show what applies to
+        // it (the card's own values win), as the desktop window's ApplyDisplay does.
+        private void ApplyView(SheetSession session)
+        {
+            session.SetDefaults(_viewDefaults);
+            session.SetShowSupplyPorts(_showSupply);
+            DisplaySettings d = session.Display;
+            _settingView = true;
+            _modern.IsChecked = d.Symbols == SymbolStyle.Modern;
+            _pinNumbers.IsChecked = d.PinNumbers;
+            _positions.IsChecked = d.BoardPositions;
+            _portArrows.IsChecked = d.PortArrows;
+            _supplyPorts.IsChecked = _showSupply;
+            _showBuses.IsChecked = d.Buses;
+            _settingView = false;
+            _canvas.InvalidateVisual();
+        }
 
         /// <summary>
         /// Opens the board panel under the drawing (the Board facts button): the board's facts

@@ -28,6 +28,25 @@ globalThis.retroSchematicDownload = (name, text) => {
     globalThis.retroSchematicLastDownload = { name: name, length: text.length };
 };
 
+// The same for a file that is not text (the drawing as a PNG picture): the program hands the bytes
+// over as base64 text (BrowserFiles.DownloadBytes), and they are turned back into bytes here.
+globalThis.retroSchematicDownloadBytes = (name, base64) => {
+    const text = atob(base64);
+    const bytes = new Uint8Array(text.length);
+    for (let i = 0; i < text.length; i++)
+        bytes[i] = text.charCodeAt(i);
+    const url = URL.createObjectURL(new Blob([bytes], { type: 'application/octet-stream' }));
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = name;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 10000);
+    // kept so a test can see what was handed over last
+    globalThis.retroSchematicLastDownload = { name: name, length: bytes.length };
+};
+
 const runtime = await dotnet.create();
 const config = runtime.getConfig();
 const base = new URL('.', document.baseURI).href;

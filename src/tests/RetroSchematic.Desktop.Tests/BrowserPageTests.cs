@@ -877,6 +877,91 @@ namespace RetroSchematic.Desktop.Tests
         }
 
         [AvaloniaTest]
+        public async Task Export_HandsTheDesktopProgramsExportsToTheBrowser()
+        {
+            FolderPageData data = new("?card=" + Card1050);
+            try
+            {
+                Window w = await ShowAsync(data);
+                MainView view = (MainView)w.Content!;
+                Assert.That(ButtonCalled(view, "Export").IsEnabled, Is.True);
+                string id = view.Session!.Netlist.Sheet.Id;
+
+                view.Export(CardExportKind.Svg);
+                Assert.That(data.DownloadName, Is.EqualTo(id + "-nd.svg"));
+                Assert.That(data.DownloadText, Does.StartWith("<").And.Contain("<svg"));
+                Assert.That(view.Status, Is.EqualTo(id + "-nd.svg handed to the browser as a download."));
+
+                data.Downloads.Clear();
+                view.Export(CardExportKind.KiCad);
+                Assert.That(data.Downloads, Is.EqualTo(new List<string> { id + ".net", id + ".kicad_sch" }), view.Status);
+                Assert.That(data.DownloadText, Does.Contain("kicad_sch"));
+                Assert.That(view.Status, Does.StartWith(id + ".net and " + id + ".kicad_sch handed to the browser as downloads: ").And.Contain(" parts, "));
+
+                view.Export(CardExportKind.Logisim);
+                Assert.That(data.DownloadName, Is.EqualTo(id + ".circ"), view.Status);
+                view.Export(CardExportKind.Verilog);
+                Assert.That(data.DownloadName, Is.EqualTo(id + ".v"), view.Status);
+                Assert.That(data.DownloadText, Does.Contain("module"));
+                view.Export(CardExportKind.VerilogFpga);
+                Assert.That(view.Status, Does.Contain("extra inputs of the top module"), view.Status);
+
+                view.ExportPng();
+                Assert.That(data.DownloadName, Is.EqualTo(id + ".png"), view.Status);
+                // a PNG file starts with the bytes 137 'P' 'N' 'G'
+                Assert.That(data.DownloadBytes.Length, Is.GreaterThan(1000));
+                Assert.That(data.DownloadBytes[1], Is.EqualTo((byte)'P'));
+                Assert.That(data.DownloadBytes[2], Is.EqualTo((byte)'N'));
+                Assert.That(data.DownloadBytes[3], Is.EqualTo((byte)'G'));
+                w.Close();
+            }
+            finally
+            {
+                data.Remove();
+            }
+        }
+
+        [AvaloniaTest]
+        public async Task TheViewSwitches_ChangeWhatTheDrawingShows()
+        {
+            FolderPageData data = new("?card=" + Card1050);
+            try
+            {
+                Window w = await ShowAsync(data);
+                MainView view = (MainView)w.Content!;
+                ToggleButton pins = (ToggleButton)ButtonCalled(view, "Pin numbers");
+                ToggleButton modern = (ToggleButton)ButtonCalled(view, "Modern symbols");
+                ToggleButton supply = (ToggleButton)ButtonCalled(view, "Supply ports");
+                Assert.That(pins.IsEnabled, Is.True);
+                Assert.That(pins.IsChecked, Is.True, "the buttons show what the drawing shows");
+                Assert.That(modern.IsChecked, Is.False);
+                Assert.That(supply.IsChecked, Is.True);
+
+                pins.IsChecked = false;
+                Assert.That(view.Session!.Display.PinNumbers, Is.False);
+                modern.IsChecked = true;
+                Assert.That(view.Session.Display.Symbols, Is.EqualTo(SymbolStyle.Modern));
+                supply.IsChecked = false;
+                Assert.That(view.Session.ShowSupplyPorts, Is.False);
+                ((ToggleButton)ButtonCalled(view, "Positions")).IsChecked = false;
+                Assert.That(view.Session.Display.BoardPositions, Is.False);
+                ((ToggleButton)ButtonCalled(view, "Port arrows")).IsChecked = false;
+                Assert.That(view.Session.Display.PortArrows, Is.False);
+                ((ToggleButton)ButtonCalled(view, "Buses")).IsChecked = false;
+                Assert.That(view.Session.Display.Buses, Is.False);
+                Assert.That(view.Session.Editor.Modified, Is.False, "a view switch does not change the card");
+
+                pins.IsChecked = true;
+                Assert.That(view.Session.Display.PinNumbers, Is.True);
+                w.Close();
+            }
+            finally
+            {
+                data.Remove();
+            }
+        }
+
+        [AvaloniaTest]
         public async Task APhotoNamedInTheAddress_IsFetchedAndShown()
         {
             // entry 1 of the "show" picker is the drawing, 2 the card's one original page, 3 its first photo
@@ -1042,6 +1127,19 @@ namespace RetroSchematic.Desktop.Tests
             {
                 DownloadName = name;
                 DownloadText = text;
+                Downloads.Add(name);
+            }
+
+            // every name handed over, in order (KiCad hands over two files)
+            public List<string> Downloads { get; } = new();
+
+            public byte[] DownloadBytes { get; private set; } = System.Array.Empty<byte>();
+
+            public void Download(string name, byte[] bytes)
+            {
+                DownloadName = name;
+                DownloadBytes = bytes;
+                Downloads.Add(name);
             }
 
             public void Remove()

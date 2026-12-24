@@ -57,5 +57,16 @@ namespace RetroSchematic.Browser
         /// The file's text.
         /// </param>
         public void Download(string name, string text) => BrowserFiles.Download(name, text);
+
+        /// <summary>
+        /// Hands a picture to the browser as a download.
+        /// </summary>
+        /// <param name="name">
+        /// The file name to save under.
+        /// </param>
+        /// <param name="bytes">
+        /// The picture file's bytes.
+        /// </param>
+        public void Download(string name, byte[] bytes) => BrowserFiles.DownloadBytes(name, System.Convert.ToBase64String(bytes));
     }
 }

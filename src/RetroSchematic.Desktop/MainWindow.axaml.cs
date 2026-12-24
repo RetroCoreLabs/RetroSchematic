@@ -1006,14 +1006,15 @@ namespace RetroSchematic.Desktop
             {
                 Title = "Save as SVG",
                 DefaultExtension = "svg",
-                SuggestedFileName = _session.Netlist.Sheet.Id + (_session.Style == SymbolStyle.NorskData ? "-nd" : "-modern") + ".svg",
+                SuggestedFileName = CardExports.SuggestedName(_session, CardExportKind.Svg),
             });
             string? path = file?.TryGetLocalPath();
             if (path == null)
                 return;
             try
             {
-                File.WriteAllText(path, SvgRenderer.Write(_session.Drawing, DrawingColours.Current()));
+                // the text is CardExports', the one copy the web page uses too
+                File.WriteAllText(path, CardExports.Make(_session, CardExportKind.Svg, "", out _)[0].Text);
                 StatusText.Text = "Saved " + path;
             }
             catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException)
@@ -1046,96 +1047,48 @@ namespace RetroSchematic.Desktop
             }
         }
 
-        private async void OnExportKiCad(object? sender, RoutedEventArgs e)
+        private void OnExportKiCad(object? sender, RoutedEventArgs e) => ExportText(CardExportKind.KiCad, "Export to KiCad (netlist; the schematic goes beside it)", "net");
+
+        private void OnExportLogisim(object? sender, RoutedEventArgs e) => ExportText(CardExportKind.Logisim, "Export to Logisim", "circ");
+
+        private void OnExportVerilog(object? sender, RoutedEventArgs e) => ExportText(CardExportKind.Verilog, "Export to Verilog", "v");
+
+        private void OnExportVerilogSynthesis(object? sender, RoutedEventArgs e) => ExportText(CardExportKind.VerilogFpga, "Export to Verilog for an FPGA", "v");
+
+        // An export to KiCad, Logisim or Verilog: asks where, makes the files (CardExports, the one
+        // copy the web page uses too; the same exports as the command line's export and the MCP
+        // tools) and writes them. KiCad's schematic goes beside its netlist.
+        private async void ExportText(CardExportKind kind, string title, string extension)
         {
             if (_session == null)
                 return;
             IStorageFile? file = await StorageProvider.SaveFilePickerAsync(new FilePickerSaveOptions
             {
-                Title = "Export to KiCad (netlist; the schematic goes beside it)",
-                DefaultExtension = "net",
-                SuggestedFileName = _session.Netlist.Sheet.Id + ".net",
+                Title = title,
+                DefaultExtension = extension,
+                SuggestedFileName = CardExports.SuggestedName(_session, kind),
             });
             string? path = file?.TryGetLocalPath();
             if (path == null)
                 return;
-            // the same export as the command line's export --kicad and the MCP tool export_kicad
-            ExportDesign design = ExportDesign.Build(_session.Editor.Root, _session.Editor.Catalog);
+            List<CardExportFile> files = CardExports.Make(_session, kind, Path.GetFileNameWithoutExtension(path), out string summary);
+            if (files.Count == 0)
+            {
+                // refused: the summary is the whole line, with the reasons
+                StatusText.Text = summary;
+                return;
+            }
             try
             {
-                string sch = Path.ChangeExtension(path, ".kicad_sch");
-                File.WriteAllText(path, KiCadExport.Netlist(design));
-                File.WriteAllText(sch, KiCadExport.Schematic(design, Path.GetFileNameWithoutExtension(sch)));
-                StatusText.Text = "Exported " + path + " and " + sch + ": " + design.Parts.Count + " parts, " + design.Nets.Count + " signals";
-            }
-            catch (ExportException ex)
-            {
-                StatusText.Text = "Not exported (" + ex.Lines.Count + "): " + string.Join("; ", ex.Lines);
-            }
-            catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException)
-            {
-                StatusText.Text = "Could not export " + path + ": " + ex.Message;
-            }
-        }
-
-        private async void OnExportLogisim(object? sender, RoutedEventArgs e)
-        {
-            if (_session == null)
-                return;
-            IStorageFile? file = await StorageProvider.SaveFilePickerAsync(new FilePickerSaveOptions
-            {
-                Title = "Export to Logisim",
-                DefaultExtension = "circ",
-                SuggestedFileName = _session.Netlist.Sheet.Id + ".circ",
-            });
-            string? path = file?.TryGetLocalPath();
-            if (path == null)
-                return;
-            // the same export as the command line's export --logisim and the MCP tool export_logisim
-            ExportDesign design = ExportDesign.Build(_session.Editor.Root, _session.Editor.Catalog);
-            try
-            {
-                LogisimResult result = LogisimExport.Write(design);
-                File.WriteAllText(path, result.Text);
-                StatusText.Text = "Exported " + path + ": " + result.Mapped.Count + " TTL library parts, " + result.Built.Count + " subcircuits built from chip files, " + result.Subcircuits.Count + " empty subcircuits";
-            }
-            catch (ExportException ex)
-            {
-                StatusText.Text = "Not exported (" + ex.Lines.Count + "): " + string.Join("; ", ex.Lines);
-            }
-            catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException)
-            {
-                StatusText.Text = "Could not export " + path + ": " + ex.Message;
-            }
-        }
-
-        private void OnExportVerilog(object? sender, RoutedEventArgs e) => ExportVerilog(VerilogForm.Simulation);
-
-        private void OnExportVerilogSynthesis(object? sender, RoutedEventArgs e) => ExportVerilog(VerilogForm.Synthesis);
-
-        private async void ExportVerilog(VerilogForm form)
-        {
-            if (_session == null)
-                return;
-            IStorageFile? file = await StorageProvider.SaveFilePickerAsync(new FilePickerSaveOptions
-            {
-                Title = form == VerilogForm.Synthesis ? "Export to Verilog for an FPGA" : "Export to Verilog",
-                DefaultExtension = "v",
-                SuggestedFileName = _session.Netlist.Sheet.Id + ".v",
-            });
-            string? path = file?.TryGetLocalPath();
-            if (path == null)
-                return;
-            // the same export as the command line's export --verilog and the MCP tool export_verilog
-            try
-            {
-                VerilogResult result = VerilogExport.Write(_session.Editor.Root, _session.Editor.Catalog, form);
-                File.WriteAllText(path, result.Text);
-                StatusText.Text = "Exported " + path + ": " + result.Stubs.Count + " chip types or parts not fully modelled, " + result.Warnings.Count + " warnings" + (form == VerilogForm.Synthesis ? ", " + result.Inputs.Count + " extra inputs of the top module" : "");
-            }
-            catch (ExportException ex)
-            {
-                StatusText.Text = "Not exported (" + ex.Lines.Count + "): " + string.Join("; ", ex.Lines);
+                File.WriteAllText(path, files[0].Text);
+                string written = path;
+                for (int i = 1; i < files.Count; i++)
+                {
+                    string beside = Path.ChangeExtension(path, files[i].Extension);
+                    File.WriteAllText(beside, files[i].Text);
+                    written += " and " + beside;
+                }
+                StatusText.Text = "Exported " + written + summary;
             }
             catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException)
             {
