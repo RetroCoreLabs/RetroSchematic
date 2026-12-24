@@ -2,8 +2,8 @@
   "format": "nd-netlist",
   "formatVersion": 1,
   "file": {
-    "revision": 5,
-    "modified": "2026-11-29T22:39:51Z"
+    "revision": 6,
+    "modified": "2026-12-24T00:11:00Z"
   },
   "sheet": {
     "id": "2A13",
@@ -1515,279 +1515,450 @@
   "reviewBoxes": [
     {
       "source": 1,
-      "x": 2751,
-      "y": 1145,
-      "width": 94,
-      "height": 474,
+      "x": 2753,
+      "y": 1202,
+      "width": 89,
+      "height": 358,
       "kind": "chip",
-      "code": "6C",
-      "type": "7497",
+      "code": "16C",
+      "type": "8097",
+      "readBy": "a person, 2026-12-24",
       "score": 0.72,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "written DM 8097",
+      "found": {
+        "x": 2751,
+        "y": 1145,
+        "width": 94,
+        "height": 474
+      }
     },
     {
       "source": 1,
-      "x": 901,
-      "y": 1653,
-      "width": 91,
-      "height": 449,
+      "x": 902,
+      "y": 1708,
+      "width": 88,
+      "height": 352,
       "kind": "chip",
       "code": "8C",
+      "type": "8097",
+      "readBy": "a person, 2026-12-24",
       "score": 0.652,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "written DM 8097",
+      "found": {
+        "x": 901,
+        "y": 1653,
+        "width": 91,
+        "height": 449
+      }
     },
     {
       "source": 1,
-      "x": 2222,
-      "y": 222,
-      "width": 96,
-      "height": 417,
+      "x": 2225,
+      "y": 257,
+      "width": 87,
+      "height": 353,
       "kind": "chip",
       "code": "4A",
       "type": "74174",
       "score": 0.638,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "found": {
+        "x": 2222,
+        "y": 222,
+        "width": 96,
+        "height": 417
+      }
     },
     {
       "source": 1,
-      "x": 3073,
-      "y": 715,
-      "width": 91,
-      "height": 430,
+      "x": 3077,
+      "y": 757,
+      "width": 88,
+      "height": 355,
       "kind": "chip",
       "code": "12A",
       "type": "8097",
       "score": 0.734,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "written DM 8097",
+      "found": {
+        "x": 3073,
+        "y": 715,
+        "width": 91,
+        "height": 430
+      }
     },
     {
       "source": 1,
-      "x": 2431,
-      "y": 1618,
-      "width": 94,
-      "height": 408,
+      "x": 2430,
+      "y": 1710,
+      "width": 88,
+      "height": 350,
       "kind": "chip",
-      "code": "1D",
+      "code": "10B",
+      "type": "8097",
+      "readBy": "a person, 2026-12-24",
       "score": 0.448,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "written DM 8097",
+      "found": {
+        "x": 2431,
+        "y": 1618,
+        "width": 94,
+        "height": 408
+      }
     },
     {
       "source": 1,
-      "x": 1075,
-      "y": 1030,
-      "width": 94,
-      "height": 400,
+      "x": 1078,
+      "y": 1053,
+      "width": 89,
+      "height": 359,
       "kind": "chip",
-      "code": "4C",
+      "code": "14C",
       "type": "8097",
+      "readBy": "a person, 2026-12-24",
       "score": 0.724,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "written DM 8097",
+      "found": {
+        "x": 1075,
+        "y": 1030,
+        "width": 94,
+        "height": 400
+      }
     },
     {
       "source": 1,
-      "x": 1079,
-      "y": 134,
-      "width": 86,
-      "height": 401,
+      "x": 1078,
+      "y": 167,
+      "width": 89,
+      "height": 353,
       "kind": "chip",
+      "code": "10A",
+      "type": "8097",
+      "readBy": "a person, 2026-12-24",
       "score": 0.604,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "written DM 8097",
+      "found": {
+        "x": 1079,
+        "y": 134,
+        "width": 86,
+        "height": 401
+      }
     },
     {
       "source": 1,
-      "x": 2221,
-      "y": 1142,
-      "width": 91,
-      "height": 377,
+      "x": 2225,
+      "y": 1143,
+      "width": 87,
+      "height": 357,
       "kind": "chip",
       "code": "4C",
-      "type": "7417",
+      "type": "74174",
+      "readBy": "a person, 2026-12-24",
       "score": 0.679,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "found": {
+        "x": 2221,
+        "y": 1142,
+        "width": 91,
+        "height": 377
+      }
     },
     {
       "source": 1,
-      "x": 2219,
-      "y": 695,
-      "width": 93,
-      "height": 365,
+      "x": 2225,
+      "y": 697,
+      "width": 87,
+      "height": 356,
       "kind": "chip",
       "code": "4B",
       "type": "74174",
       "score": 0.812,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "found": {
+        "x": 2219,
+        "y": 695,
+        "width": 93,
+        "height": 365
+      }
     },
     {
       "source": 1,
-      "x": 1669,
-      "y": 1693,
-      "width": 91,
-      "height": 371,
+      "x": 1667,
+      "y": 1710,
+      "width": 87,
+      "height": 352,
       "kind": "chip",
       "code": "6B",
       "type": "74118",
       "score": 0.632,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "found": {
+        "x": 1669,
+        "y": 1693,
+        "width": 91,
+        "height": 371
+      }
     },
     {
       "source": 1,
-      "x": 1966,
-      "y": 1668,
-      "width": 79,
-      "height": 412,
+      "x": 1960,
+      "y": 1710,
+      "width": 88,
+      "height": 352,
       "kind": "chip",
       "code": "8B",
       "type": "8097",
       "score": 0.746,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "written DM 8097",
+      "found": {
+        "x": 1966,
+        "y": 1668,
+        "width": 79,
+        "height": 412
+      }
     },
     {
       "source": 1,
-      "x": 2961,
-      "y": 219,
-      "width": 82,
-      "height": 382,
+      "x": 2955,
+      "y": 255,
+      "width": 92,
+      "height": 325,
       "kind": "chip",
       "code": "16A",
       "type": "7442",
       "score": 0.794,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "found": {
+        "x": 2961,
+        "y": 219,
+        "width": 82,
+        "height": 382
+      }
     },
     {
       "source": 1,
       "x": 845,
-      "y": 147,
-      "width": 83,
-      "height": 375,
+      "y": 167,
+      "width": 87,
+      "height": 353,
       "kind": "chip",
-      "code": "4A",
+      "code": "14A",
       "type": "74174",
+      "readBy": "a person, 2026-12-24",
       "score": 0.79,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "found": {
+        "x": 845,
+        "y": 147,
+        "width": 83,
+        "height": 375
+      }
     },
     {
       "source": 1,
-      "x": 849,
-      "y": 984,
-      "width": 81,
-      "height": 365,
+      "x": 845,
+      "y": 1053,
+      "width": 87,
+      "height": 359,
       "kind": "chip",
       "code": "12C",
       "type": "74174",
       "score": 0.499,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "found": {
+        "x": 849,
+        "y": 984,
+        "width": 81,
+        "height": 365
+      }
     },
     {
       "source": 1,
-      "x": 1900,
-      "y": 407,
-      "width": 92,
-      "height": 319,
+      "x": 1902,
+      "y": 462,
+      "width": 88,
+      "height": 325,
       "kind": "chip",
       "code": "2A",
+      "type": "7442",
+      "readBy": "a person, 2026-12-24",
       "score": 0.412,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "found": {
+        "x": 1900,
+        "y": 407,
+        "width": 92,
+        "height": 319
+      }
     },
     {
       "source": 1,
-      "x": 845,
-      "y": 562,
-      "width": 90,
-      "height": 319,
+      "x": 843,
+      "y": 610,
+      "width": 89,
+      "height": 353,
       "kind": "chip",
-      "code": "4B",
+      "code": "14B",
+      "type": "74174",
+      "readBy": "a person, 2026-12-24",
       "score": 0.326,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "found": {
+        "x": 845,
+        "y": 562,
+        "width": 90,
+        "height": 319
+      }
     },
     {
       "source": 1,
-      "x": 1081,
-      "y": 600,
-      "width": 84,
-      "height": 331,
+      "x": 1078,
+      "y": 610,
+      "width": 89,
+      "height": 355,
       "kind": "chip",
       "code": "12B",
+      "type": "8097",
+      "readBy": "a person, 2026-12-24",
       "score": 0.647,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "written DM 8097",
+      "found": {
+        "x": 1081,
+        "y": 600,
+        "width": 84,
+        "height": 331
+      }
     },
     {
       "source": 1,
-      "x": 577,
-      "y": 1056,
-      "width": 90,
-      "height": 300,
+      "x": 580,
+      "y": 1053,
+      "width": 88,
+      "height": 359,
       "kind": "chip",
-      "code": "9C",
+      "code": "10C",
+      "type": "8097",
+      "readBy": "a person, 2026-12-24",
       "score": 0.529,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "written DM 8097",
+      "found": {
+        "x": 577,
+        "y": 1056,
+        "width": 90,
+        "height": 300
+      }
     },
     {
       "source": 1,
-      "x": 1905,
-      "y": 1009,
-      "width": 81,
-      "height": 315,
+      "x": 1902,
+      "y": 995,
+      "width": 88,
+      "height": 327,
       "kind": "chip",
       "code": "2C",
+      "type": "7442",
+      "readBy": "a person, 2026-12-24",
       "score": 0.769,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "found": {
+        "x": 1905,
+        "y": 1009,
+        "width": 81,
+        "height": 315
+      }
     },
     {
       "source": 1,
       "x": 3077,
-      "y": 1568,
-      "width": 83,
-      "height": 300,
+      "y": 1560,
+      "width": 88,
+      "height": 325,
       "kind": "chip",
       "code": "18A",
+      "type": "8831",
+      "readBy": "a person, 2026-12-24",
       "score": 0.839,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "written DM 8831",
+      "found": {
+        "x": 3077,
+        "y": 1568,
+        "width": 83,
+        "height": 300
+      }
     },
     {
       "source": 1,
-      "x": 309,
-      "y": 543,
-      "width": 35,
-      "height": 71,
+      "x": 315,
+      "y": 525,
+      "width": 30,
+      "height": 115,
       "kind": "gate",
       "gate": "nand",
-      "code": "8C",
+      "code": "18C",
+      "type": "7425",
+      "readBy": "a person, 2026-12-24",
       "score": 0.528,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "4-input NOR with strobe: 7425 (1 pk in the parts list: 18C)",
+      "found": {
+        "x": 309,
+        "y": 543,
+        "width": 35,
+        "height": 71
+      }
     },
     {
       "source": 1,
-      "x": 309,
-      "y": 750,
-      "width": 34,
-      "height": 73,
+      "x": 315,
+      "y": 728,
+      "width": 30,
+      "height": 117,
       "kind": "gate",
       "gate": "nor",
       "code": "18C",
+      "type": "7425",
+      "readBy": "a person, 2026-12-24",
       "score": 0.505,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "4-input NOR with strobe: 7425 (1 pk in the parts list: 18C)",
+      "found": {
+        "x": 309,
+        "y": 750,
+        "width": 34,
+        "height": 73
+      }
     },
     {
       "source": 1,
@@ -1798,9 +1969,12 @@
       "kind": "gate",
       "gate": "not",
       "code": "8A",
+      "type": "7414",
+      "readBy": "a person, 2026-12-24",
       "score": 0.64,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "accepted",
+      "comment": "inverter drawn with a bar: 7414 (1 pk in the parts list: 8A)"
     },
     {
       "source": 1,
@@ -1811,9 +1985,12 @@
       "kind": "gate",
       "gate": "not",
       "code": "8A",
+      "type": "7414",
+      "readBy": "a person, 2026-12-24",
       "score": 0.573,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "accepted",
+      "comment": "inverter drawn with a bar: 7414 (1 pk in the parts list: 8A)"
     },
     {
       "source": 1,
@@ -1824,9 +2001,12 @@
       "kind": "gate",
       "gate": "not",
       "code": "8A",
+      "type": "7414",
+      "readBy": "a person, 2026-12-24",
       "score": 0.648,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "accepted",
+      "comment": "inverter drawn with a bar: 7414 (1 pk in the parts list: 8A)"
     },
     {
       "source": 1,
@@ -1837,9 +2017,12 @@
       "kind": "gate",
       "gate": "not",
       "code": "8A",
+      "type": "7414",
+      "readBy": "a person, 2026-12-24",
       "score": 0.711,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "accepted",
+      "comment": "inverter drawn with a bar: 7414 (1 pk in the parts list: 8A)"
     },
     {
       "source": 1,
@@ -1850,9 +2033,39 @@
       "kind": "gate",
       "gate": "not",
       "code": "8A",
+      "type": "7414",
+      "readBy": "a person, 2026-12-24",
       "score": 0.717,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "accepted",
+      "comment": "inverter drawn with a bar: 7414 (1 pk in the parts list: 8A)"
+    },
+    {
+      "source": 1,
+      "x": 608,
+      "y": 1708,
+      "width": 89,
+      "height": 352,
+      "kind": "chip",
+      "code": "6C",
+      "type": "74118",
+      "readBy": "a person, 2026-12-24",
+      "score": 0,
+      "state": "added"
+    },
+    {
+      "source": 1,
+      "x": 1810,
+      "y": 875,
+      "width": 58,
+      "height": 30,
+      "kind": "gate",
+      "code": "8A",
+      "type": "7414",
+      "readBy": "a person, 2026-12-24",
+      "score": 0,
+      "state": "added",
+      "comment": "kind: not; inverter drawn with a bar: 7414 (1 pk in the parts list: 8A); drawn turned, input 3 on top, output 4 below"
     }
   ]
 }
