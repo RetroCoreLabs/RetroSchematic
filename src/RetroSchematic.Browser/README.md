@@ -20,6 +20,7 @@ bottom row, theme button) is RetroFrame's, as in the desktop program.
 | Left click on the drawing | pick a part, gate, signal or pin; its facts show in **Details** on the right |
 | Double click on a block's box | the inside of that block; **Up one level** goes back |
 | **Whole card** | every block of the card that holds chips, drawn on one plane |
+| A tick under **Blocks on the plane** (right panel, whole-card view) | that block drawn in full, or folded into a small box; **Show all** and **Fold all** set every tick |
 | Point at a chip on a board photo | its box, position, type and what it does (in the tip and the status line) |
 | Left click on a chip on a board photo | pick that chip, as a click on the drawing does; the photo stays in view |
 | **Chips** (with a board photo in view) | a box with its position code on every chip of the photo |
@@ -53,8 +54,8 @@ what the drawing itself takes with the mouse), the simulation, and the review an
 On a board photo the page draws the boxes of the chips
 read from the drawing, each at its place in the board's grid; the chips the desktop program finds
 in the photo itself are not marked (the finder is part of the page reader, which has no browser
-build), and neither are the edge fingers and the grid lines. The whole-card view has no list to
-fold single blocks away.
+build), and neither are the edge fingers and the grid lines. The block ticks of the whole-card
+view are not remembered between visits.
 
 The status line at the bottom gives the size of what was fetched and the time each step took.
 

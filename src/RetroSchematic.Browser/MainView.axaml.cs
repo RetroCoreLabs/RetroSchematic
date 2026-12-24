@@ -107,6 +107,12 @@ namespace RetroSchematic.Browser
         private bool _settingWholeCard;
         private bool _settingEdit;
 
+        // under the Details sections, on the whole-card view: one tick per block of the card. A block
+        // without its tick is folded into a small box on the plane (as in the desktop window's list)
+        private readonly StackPanel _blockTicks = new() { Spacing = 2 };
+        private readonly Border _blockCard = new() { IsVisible = false };
+        private bool _fillingBlocks;
+
         // under the Details sections: the board information, shown by the Board info button
         private readonly BoardInfoPanel _boardInfo = new();
         private bool _fillingTabs;
@@ -156,6 +162,7 @@ namespace RetroSchematic.Browser
             PageTabs.Tools = tools;
 
             // the frame's tool row, in named groups as the desktop window has them (UI style guide section 18)
+            RightStack.Children.Add(BuildBlockCard());
             RightStack.Children.Add(_boardInfo);
             Tools.AddGroup("Edit", false, _edit, _undo, _redo, _download);
             Tools.AddGroup("Blocks", false, _up, _wholeCard);
@@ -358,6 +365,9 @@ namespace RetroSchematic.Browser
             session.Editor.Changed += OnCardChanged;
             // the board information shown belongs to the card before
             _boardInfo.Hide();
+            // and so do the block ticks: a card just opened shows its drawing, not the whole-card plane
+            _blockTicks.Children.Clear();
+            _blockCard.IsVisible = false;
             // a card just opened is read-only
             _settingEdit = true;
             _edit.IsChecked = false;
@@ -698,6 +708,75 @@ namespace RetroSchematic.Browser
                 : "The card's drawing.";
         }
 
+        // Builds the box that holds the block ticks, in the look of the Details panel's sections.
+        private Border BuildBlockCard()
+        {
+            TextBlock head = new() { Text = "Blocks on the plane", Margin = new Thickness(10, 6, 10, 0) };
+            head.Classes.Add("detail-title");
+            Button all = new() { Content = "Show all" };
+            Button none = new() { Content = "Fold all" };
+            all.Click += OnBlocksShowAll;
+            none.Click += OnBlocksFoldAll;
+            ToolTip.SetTip(all, "Draw every block in full");
+            ToolTip.SetTip(none, "Fold every block into a small box");
+            StackPanel buttons = new() { Orientation = Orientation.Horizontal, Spacing = 6, Margin = new Thickness(0, 6, 0, 0) };
+            buttons.Children.Add(all);
+            buttons.Children.Add(none);
+            StackPanel body = new();
+            body.Classes.Add("detail-body");
+            body.Children.Add(_blockTicks);
+            body.Children.Add(buttons);
+            StackPanel inner = new();
+            inner.Children.Add(head);
+            inner.Children.Add(body);
+            _blockCard.Child = inner;
+            _blockCard.Classes.Add("detail-card");
+            return _blockCard;
+        }
+
+        // One tick per block of the card, shown on the whole-card view only. Filled again whenever the
+        // plane is drawn again, so a block folded by its corner switch on the plane loses its tick too.
+        private void FillBlockTicks(SheetSession session)
+        {
+            _blockTicks.Children.Clear();
+            _blockCard.IsVisible = session.WholeCard;
+            if (!session.WholeCard)
+                return;
+            _fillingBlocks = true;
+            List<string> blocks = session.CardBlocks();
+            for (int i = 0; i < blocks.Count; i++)
+            {
+                // the name goes in as a text block: a plain string would lose its underscores, which a
+                // tick box reads as keyboard-shortcut marks (DIFF_SCSI was shown as DIFFSCSI)
+                CheckBox c = new() { Content = new TextBlock { Text = blocks[i] }, Tag = blocks[i], IsChecked = !session.HiddenBlocks.Contains(blocks[i]) };
+                c.IsCheckedChanged += OnBlockTicked;
+                _blockTicks.Children.Add(c);
+            }
+            _fillingBlocks = false;
+        }
+
+        private void OnBlockTicked(object? sender, RoutedEventArgs e)
+        {
+            if (_fillingBlocks || _session == null || sender is not CheckBox c || c.Tag is not string block)
+                return;
+            bool shown = c.IsChecked == true;
+            // the plane is drawn again, which fills this list again: after this handler has returned
+            SheetSession session = _session;
+            Dispatcher.UIThread.Post(() => session.SetBlockShown(block, shown));
+            Status = shown ? "Block " + block + " is drawn in full." : "Block " + block + " is folded into a small box.";
+        }
+
+        private void OnBlocksShowAll(object? sender, RoutedEventArgs e)
+        {
+            _session?.SetHiddenBlocks(Array.Empty<string>());
+        }
+
+        private void OnBlocksFoldAll(object? sender, RoutedEventArgs e)
+        {
+            if (_session != null)
+                _session.SetHiddenBlocks(_session.CardBlocks());
+        }
+
         // A block's box was double clicked on the drawing: its inside is shown.
         private void OnInstanceOpened(string owner)
         {
@@ -734,6 +813,7 @@ namespace RetroSchematic.Browser
             _up.IsEnabled = _canvas.IsVisible && session.Editor.LevelPath.Count > 0 && !session.WholeCard;
             // the drawn pages belong to the top level: inside a block there is one Drawing tab
             FillPageTabs();
+            FillBlockTicks(session);
             FillLists();
             ShowDetails(session, session.Selected);
         }
