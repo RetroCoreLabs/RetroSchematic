@@ -65,7 +65,10 @@ namespace RetroSchematic.Desktop.Controls
         /// </summary>
         public const double UnderlayOpacity = 0.35;
 
-        private const double MinZoom = 0.1;
+        // how far out the drawing zooms: 2 percent, the same as the picture control (ImageView). It was
+        // 10 percent until 2026-12-24, and Fit then showed only a part of a big card's whole-card plane
+        // (card 3207: 11640 units wide, 6.7 percent in a 782 wide window)
+        private const double MinZoom = 0.02;
         private const double MaxZoom = 20;
         // text smaller than this many screen pixels is not drawn (it cannot be read anyway)
         private const double MinTextPixels = 2.5;

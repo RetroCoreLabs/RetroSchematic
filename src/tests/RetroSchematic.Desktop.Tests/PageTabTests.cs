@@ -115,6 +115,28 @@ namespace RetroSchematic.Desktop.Tests
             w.Close();
         }
 
+        // Fit must show the whole plane of a big card. Card 3207's plane is more than ten times the
+        // window each way; the drawing control once refused to zoom out below 10 percent, and Fit then
+        // showed a part of the plane only (found 2026-12-24 in the web page, same control).
+        [AvaloniaTest]
+        public void Card3207_WholeCardView_Fit_ShowsTheWholePlane()
+        {
+            MainWindow w = new();
+            w.Show();
+            w.OpenSheet(Sheet3207);
+            w.ShowView(MainWindow.ViewCard);
+            Assert.That(w.Session!.WholeCard, Is.True);
+            RetroSchematic.Desktop.Controls.SchematicCanvas canvas = w.FindControl<RetroSchematic.Desktop.Controls.SchematicCanvas>("Canvas")!;
+            canvas.FitToWindow();
+            Assert.That(canvas.Bounds.Width, Is.GreaterThan(0));
+            Assert.That(canvas.Bounds.Height, Is.GreaterThan(0));
+            Assert.That(w.Session.Drawing.Width * canvas.Zoom, Is.LessThanOrEqualTo(canvas.Bounds.Width + 0.001),
+                "plane " + w.Session.Drawing.Width + " wide at zoom " + canvas.Zoom + " in " + canvas.Bounds.Width);
+            Assert.That(w.Session.Drawing.Height * canvas.Zoom, Is.LessThanOrEqualTo(canvas.Bounds.Height + 0.001),
+                "plane " + w.Session.Drawing.Height + " high at zoom " + canvas.Zoom + " in " + canvas.Bounds.Height);
+            w.Close();
+        }
+
         [AvaloniaTest]
         public void Card3207_WholeCardView_TicksFoldBlocks_AreRemembered_AndTheArrowsSkipHiddenBlocks()
         {
