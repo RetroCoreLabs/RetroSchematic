@@ -62,6 +62,18 @@
     <Compile Include="..\RetroSchematic.Desktop\Controls\FindMark.cs" Link="Desktop\Controls\FindMark.cs" />
     <Compile Include="..\RetroSchematic.Desktop\ThemeBrushes.cs" Link="Desktop\ThemeBrushes.cs" />
     <Compile Include="..\RetroSchematic.Desktop\Themes\DrawingColours.cs" Link="Desktop\Themes\DrawingColours.cs" />
+    <Compile Include="..\RetroSchematic.Desktop\Controls\DetailsPanel.cs" Link="Desktop\Controls\DetailsPanel.cs" />
+    <Compile Include="..\RetroSchematic.Desktop\Controls\SideList.cs" Link="Desktop\Controls\SideList.cs" />
+    <Compile Include="..\RetroSchematic.Desktop\Controls\SideRows.cs" Link="Desktop\Controls\SideRows.cs" />
+    <Compile Include="..\RetroSchematic.Desktop\UiCommand.cs" Link="Desktop\UiCommand.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- The desktop program's own style and icon files, the one copy of them; App.axaml loads them
+         from this program under Styles/. -->
+    <AvaloniaXaml Include="..\RetroSchematic.Desktop\Styles\Icons.axaml" Link="Styles\Icons.axaml" />
+    <AvaloniaXaml Include="..\RetroSchematic.Desktop\Styles\AppStyles.axaml" Link="Styles\AppStyles.axaml" />
+    <AvaloniaXaml Include="..\RetroSchematic.Desktop\Styles\Details.axaml" Link="Styles\Details.axaml" />
+    <AvaloniaXaml Include="..\RetroSchematic.Desktop\Styles\SideList.axaml" Link="Styles\SideList.axaml" />
   </ItemGroup>
 
   <!--

@@ -5,20 +5,30 @@ The viewer as a web page: the same Avalonia drawing control and picture view as
 The page is only static files, so it can be served from GitHub Pages or from any folder on a web
 server. It is read-only.
 
-The controls are not copied: the project links the desktop program's own source files
-(`Controls/SchematicCanvas.cs`, `Controls/ImageView.cs` and the helpers they need), so a change
-there is a change here.
+The controls are not copied: the project links the desktop program's own source files (the
+drawing control, the picture view, the Details panel, the list rows, the style and icon files),
+so a change there is a change here. The frame round them (left panel, tab strip, right panel,
+bottom row, theme button) is RetroFrame's, as in the desktop program.
 
 ## What it shows
 
 | Do this | To get |
 |---|---|
-| Pick a card in **Card** | the card's drawing, laid out by the same code as the desktop program |
-| Pick an entry in **Show** | the drawing, one of the card's original pages, or a photo of the board |
+| Pick a card in the picker in the title row | the card's drawing, laid out by the same code as the desktop program |
+| Click a page tab | that drawn page of the card |
+| Pick an entry in the picker at the right end of the tabs | the drawing, one of the card's original pages, or a photo of the board |
+| Left click on the drawing | pick a part, gate, signal or pin; its facts show in **Details** on the right |
+| **Parts** / **Signals** lists | pick by name: the same as a click on the drawing (a signal is traced), and the view moves to show it |
+| Search box | lists matching parts, signals and pins (write a pin as 11D.3) under **Found** |
+| A pin row or a signal row in **Details** | centre the drawing on that pin, or pick that signal |
+| The arrows at the top of **Details** | Back and Forward through the picks, traces and page changes |
 | Mouse wheel | zoom round the pointer |
 | Right or middle button drag | move the drawing or the picture |
-| Left click on the drawing | pick a part, gate, signal or pin |
 | **Fit** | the whole drawing or picture in view |
+| The theme button in the bottom row | another theme |
+
+Not in the page: everything that changes a card (it is read-only), the whole-card view, the
+simulation, the Board window, the chip boxes on the photos, and the review and reading tools.
 
 The status line at the bottom gives the size of what was fetched and the time each step took.
 

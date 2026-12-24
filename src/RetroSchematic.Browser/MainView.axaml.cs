@@ -1,0 +1,724 @@
+//
+// SPDX-License-Identifier: MIT
+// Copyright (c) 1985-2026 Ronny Hansen
+// RetroCore Labs — https://github.com/RetroCoreLabs
+// RetroSchematic - viewer for Norsk Data circuit diagrams
+//
+
+using System;
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.Globalization;
+using System.IO;
+using System.IO.Compression;
+using System.Net.Http;
+using System.Threading.Tasks;
+using Avalonia;
+using Avalonia.Controls;
+using Avalonia.Interactivity;
+using Avalonia.Layout;
+using Avalonia.Threading;
+using RetroFrame.Avalonia.Themes;
+using RetroSchematic.Desktop.Controls;
+using RetroSchematic.Model;
+using RetroSchematic.Render;
+
+namespace RetroSchematic.Browser
+{
+    /// <summary>
+    /// The one view of the web page, laid out as the desktop window is (MainView.axaml): the card
+    /// picker, the left panel with the search box and the Parts, Signals and Found lists, the drawn
+    /// pages as tabs with a picker for what to show (the drawing, an original page or a board
+    /// photo), the Details panel with Back and Forward, and the status line. The drawing control,
+    /// the picture view, the Details panel and the list rows are the desktop program's own.
+    /// </summary>
+    /// <remarks>
+    /// <para>
+    /// The model and layout code read files with the ordinary file calls. In a browser those
+    /// work on files held in memory, so this view fetches what is needed from the web server
+    /// first and writes it under <see cref="DataRoot"/> with the same folder layout as
+    /// <c>src/</c>: the whole catalogue once at the start (one zip file), a card's file when the
+    /// card is opened, a picture when it is first shown.
+    /// </para>
+    /// <para>
+    /// The status line gives the time each step took, so the speed in a browser can be read off
+    /// the page.
+    /// </para>
+    /// <para>
+    /// This view only joins the parts: what a pick shows, what a search finds, where Back goes
+    /// and what a list row says are worked out by the library (<see cref="SheetSession"/>,
+    /// <see cref="NavHistory"/>) and by <see cref="SideRows"/>, as in the desktop window.
+    /// </para>
+    /// </remarks>
+    internal sealed partial class MainView : UserControl
+    {
+        // where the fetched files are kept in the page's in-memory files; data/ on the web server
+        // has the same layout under it
+        private const string DataRoot = "/data";
+
+        // the first entry of the "show" picker
+        private const string DrawingEntry = "Drawing";
+
+        // the key of the one tab of a card without drawn pages, and the start of a drawn page's tab key
+        private const string DrawingTab = "drawing";
+        private const string PageTabStart = "page:";
+
+        private readonly HttpClient _http = new();
+        private readonly ComboBox _shows = new() { MinWidth = 260, VerticalAlignment = VerticalAlignment.Center };
+        private readonly Button _fit = new() { Content = "Fit", VerticalAlignment = VerticalAlignment.Center };
+        private readonly SchematicCanvas _canvas = new();
+        private readonly ImageView _image = new() { IsVisible = false };
+
+        // the page every tab shows: the drawing control and the picture view, one of them visible
+        private readonly Panel _drawingPage = new();
+
+        // Back and Forward through the picks, traces and page changes, as in the desktop window
+        private readonly NavHistory _history = new();
+
+        // the owner behind each row of the three lists
+        private readonly List<string> _partOwners = new();
+        private readonly List<string> _netOwners = new();
+        private readonly List<string> _foundOwners = new();
+
+        // true while the code fills or selects in a list or the tabs, so that is not taken for a pick
+        private bool _syncingLists;
+        private bool _fillingTabs;
+        private bool _navigating;
+
+        // every card file under data/sheets, with forward slashes, in the order of the card picker
+        private readonly List<string> _cardFiles = new();
+
+        // the picture file behind each entry of the "show" picker; null for the drawing
+        private readonly List<string?> _showFiles = new();
+
+        private SheetSession? _session;
+        private bool _started;
+
+        // the status line of the card opened last (size and times), kept in front of a picture's line
+        private string _opened = "";
+
+        // the entry of the "show" picker (1 = the drawing) the page's address asked for; used once,
+        // for the card the address named
+        private int _showAtStart = 1;
+
+        /// <summary>
+        /// Builds the view; the data is fetched once the view is on the page.
+        /// </summary>
+        public MainView()
+        {
+            // makes the named parts of MainView.axaml (Frame, Cards, PartsList, Details, PageTabs, ...)
+            InitializeComponent();
+
+            _drawingPage.Children.Add(_canvas);
+            _drawingPage.Children.Add(_image);
+
+            // at the right end of the tab strip: what the tab shows, and Fit
+            StackPanel tools = new() { Orientation = Orientation.Horizontal, Spacing = 8, Margin = new Thickness(8, 0) };
+            tools.Children.Add(_shows);
+            tools.Children.Add(_fit);
+            PageTabs.Tools = tools;
+            PageTabs.Open(DrawingTab, "Drawing", _drawingPage, userCanClose: false);
+            PageTabs.Selected += OnPageTabPicked;
+
+            _shows.SelectionChanged += OnShowPicked;
+            _fit.Click += OnFit;
+            _canvas.ToolMessage += OnToolMessage;
+            Details.PinClicked += CentreOnPin;
+            Details.SignalClicked += OnDetailsSignalClicked;
+            Status = "Loading ...";
+        }
+
+        // the text of the frame's bottom row
+        private string Status
+        {
+            set => Frame.StatusText = value;
+        }
+
+        /// <summary>
+        /// Starts fetching the card list and the catalogue the first time the view is shown.
+        /// </summary>
+        /// <param name="e">
+        /// The event data.
+        /// </param>
+        protected override async void OnAttachedToVisualTree(VisualTreeAttachmentEventArgs e)
+        {
+            base.OnAttachedToVisualTree(e);
+            if (_started)
+                return;
+            _started = true;
+            try
+            {
+                await StartAsync();
+            }
+            catch (Exception ex)
+            {
+                // reported on the page: there is no other place a web page can say it
+                Status = "The data could not be loaded: " + ex.Message;
+            }
+        }
+
+        // Fetches the file list and the catalogue, then fills the card picker.
+        private async Task StartAsync()
+        {
+            Stopwatch watch = Stopwatch.StartNew();
+            Status = "Fetching the card list and the catalogue ...";
+
+            string list = System.Text.Encoding.UTF8.GetString(await FetchAsync("files.txt"));
+            string[] lines = list.Split('\n');
+            for (int i = 0; i < lines.Length; i++)
+            {
+                string line = lines[i].Trim().Replace('\\', '/');
+                if (line.EndsWith(SheetFile.TextEnding, StringComparison.OrdinalIgnoreCase) || SheetFile.IsZipPath(line))
+                    _cardFiles.Add(line);
+            }
+            _cardFiles.Sort(StringComparer.OrdinalIgnoreCase);
+
+            byte[] zip = await FetchAsync("catalog.zip");
+            long fetched = watch.ElapsedMilliseconds;
+            using (MemoryStream ms = new(zip, writable: false))
+                ZipFile.ExtractToDirectory(ms, DataRoot + "/catalog", overwriteFiles: true);
+            long unpacked = watch.ElapsedMilliseconds;
+
+            List<string> names = new(_cardFiles.Count);
+            for (int i = 0; i < _cardFiles.Count; i++)
+                names.Add(_cardFiles[i]);
+            Cards.ItemsSource = names;
+            Cards.PlaceholderText = "Pick a card";
+            Status = _cardFiles.Count.ToString(CultureInfo.InvariantCulture) + " cards. Catalogue: "
+                + (zip.Length / 1024).ToString(CultureInfo.InvariantCulture) + " KB fetched in " + Ms(fetched)
+                + ", unpacked in " + Ms(unpacked - fetched) + ".";
+
+            // a card named in the page's address is opened at once; picking it in the picker opens
+            // it (OnCardPicked), and its "show" entry is chosen when the card is there
+            string? card = QueryValue("card");
+            if (card != null)
+            {
+                int index = _cardFiles.IndexOf(card);
+                if (index < 0)
+                    Status = "The address names the card " + card + ", which is not in the card list.";
+                else
+                {
+                    _showAtStart = int.TryParse(QueryValue("show"), NumberStyles.None, CultureInfo.InvariantCulture, out int show) ? show : 1;
+                    Cards.SelectedIndex = index;
+                }
+            }
+        }
+
+        // One value of the page address's query ("?card=a&show=2"), unescaped, or null when it is not there.
+        private static string? QueryValue(string name)
+        {
+            string[] pairs = Program.Query.TrimStart('?').Split('&');
+            for (int i = 0; i < pairs.Length; i++)
+            {
+                int eq = pairs[i].IndexOf('=');
+                if (eq > 0 && string.Equals(pairs[i].Substring(0, eq), name, StringComparison.Ordinal))
+                    return Uri.UnescapeDataString(pairs[i].Substring(eq + 1));
+            }
+            return null;
+        }
+
+        // A card was picked in the card picker.
+        private async void OnCardPicked(object? sender, SelectionChangedEventArgs e)
+        {
+            int index = Cards.SelectedIndex;
+            if (index < 0 || index >= _cardFiles.Count)
+                return;
+            try
+            {
+                await OpenCardAsync(_cardFiles[index]);
+            }
+            catch (Exception ex)
+            {
+                Status = "The card could not be opened: " + ex.Message;
+            }
+        }
+
+        // Fetches the card's file if it is not here yet, lays the card out and shows its drawing.
+        private async Task OpenCardAsync(string relative)
+        {
+            Status = "Opening " + relative + " ...";
+            Stopwatch watch = Stopwatch.StartNew();
+            string path = DataRoot + "/sheets/" + relative;
+            long size = await FetchToFileAsync(path);
+            long fetched = watch.ElapsedMilliseconds;
+
+            // let the status line paint before the layout holds the page (a browser page has one thread)
+            await Dispatcher.UIThread.InvokeAsync(static () => { }, DispatcherPriority.Background);
+
+            watch.Restart();
+            SheetSession session = new(path, SymbolStyle.NorskData, DataRoot + "/catalog");
+            long laidOut = watch.ElapsedMilliseconds;
+
+            Show(session);
+            ShowDrawing();
+            Dispatcher.UIThread.Post(_canvas.FitToWindow, DispatcherPriority.Loaded);
+
+            Netlist n = session.Editor.Root;
+            _opened = relative + ": " + (size / 1024).ToString(CultureInfo.InvariantCulture) + " KB, fetched in " + Ms(fetched)
+                + ", read and laid out in " + Ms(laidOut) + ", " + session.Drawing.Items.Count.ToString(CultureInfo.InvariantCulture)
+                + " drawing steps, " + (n.Sources?.Count ?? 0).ToString(CultureInfo.InvariantCulture) + " original page(s), "
+                + (n.Photos?.Count ?? 0).ToString(CultureInfo.InvariantCulture) + " photo(s).";
+            Status = _opened;
+            // last: picking an entry other than the drawing starts fetching its picture
+            FillShows(n);
+        }
+
+        // Makes a sheet the one shown: listens to it, hands it to the drawing control, and fills the
+        // tabs, the lists and the Details panel. The same steps as the desktop window's Show.
+        private void Show(SheetSession session)
+        {
+            if (_session != null)
+            {
+                _session.SelectionChanged -= OnSelectionChanged;
+                _session.DrawingChanged -= OnDrawingChanged;
+                _session.PageChanged -= OnPageChanged;
+            }
+            _session = session;
+            _history.Clear();
+            session.SelectionChanged += OnSelectionChanged;
+            session.DrawingChanged += OnDrawingChanged;
+            session.PageChanged += OnPageChanged;
+            _canvas.Session = session;
+            FillPageTabs();
+            FillLists();
+            ShowDetails(session, "");
+            Record(session);
+        }
+
+        // One tab per drawn page, or one "Drawing" tab for a card without pages; every tab shows the
+        // same page (the drawing control), the tab picks which drawn page it draws.
+        private void FillPageTabs()
+        {
+            if (_session == null)
+                return;
+            PageSet? set = _session.Pages;
+            _fillingTabs = true;
+            try
+            {
+                List<string> keep = new();
+                string shown;
+                if (set == null)
+                {
+                    keep.Add(DrawingTab);
+                    PageTabs.CloseAllExcept(keep);
+                    PageTabs.Open(DrawingTab, "Drawing", _drawingPage, userCanClose: false);
+                    shown = DrawingTab;
+                }
+                else
+                {
+                    for (int i = 0; i < set.Pages.Count; i++)
+                        keep.Add(PageTabStart + i.ToString(CultureInfo.InvariantCulture));
+                    PageTabs.CloseAllExcept(keep);
+                    for (int i = 0; i < set.Pages.Count; i++)
+                    {
+                        DrawnPage page = set.Pages[i];
+                        string title = page.Title.Length > 28 ? page.Title.Substring(0, 27) + "..." : page.Title;
+                        string key = PageTabStart + i.ToString(CultureInfo.InvariantCulture);
+                        PageTabs.Open(key, page.Id + "  " + title, _drawingPage, userCanClose: false);
+                        PageTabs.SetTitle(key, page.Id + "  " + title);
+                        PageTabs.SetDetail(key, page.Title);
+                    }
+                    shown = PageTabStart + _session.PageIndex.ToString(CultureInfo.InvariantCulture);
+                }
+                PageTabs.Show(shown);
+            }
+            finally
+            {
+                _fillingTabs = false;
+            }
+        }
+
+        // A tab was picked: draw that page, and go back to the drawing if a picture was shown.
+        private void OnPageTabPicked(string? key)
+        {
+            if (_fillingTabs || _session == null || key == null)
+                return;
+            if (key.StartsWith(PageTabStart, StringComparison.Ordinal)
+                && int.TryParse(key.AsSpan(PageTabStart.Length), NumberStyles.None, CultureInfo.InvariantCulture, out int index))
+                _session.SetPage(index);
+            _shows.SelectedIndex = 0;
+        }
+
+        // The sheet went to another drawn page (a tab, a pick in a list, Back or Forward).
+        private void OnPageChanged(SheetSession session)
+        {
+            FillPageTabs();
+            // another page is another drawing: show all of it
+            _canvas.FitToWindow();
+            // a page change is a step in the Back / Forward history
+            Record(session);
+            Status = "Page " + (session.CurrentPage?.Id ?? "") + ": " + (session.CurrentPage?.Title ?? "");
+        }
+
+        // Fills the Parts and Signals lists from the sheet, then the Found list from the search text.
+        private void FillLists()
+        {
+            _syncingLists = true;
+            _partOwners.Clear();
+            _netOwners.Clear();
+            List<SideRow> parts = new();
+            List<SideRow> nets = new();
+            Netlist n = _session!.Netlist;
+            for (int i = 0; i < n.Parts.Count; i++)
+            {
+                SideRow row = SideRows.Part(n.Parts[i]);
+                parts.Add(row);
+                _partOwners.Add(row.Owner);
+            }
+            // the switch blocks: not chips, so they are not on the drawing; picked here
+            List<SwitchBlock>? switches = _session.Editor.Root.Switches;
+            for (int i = 0; switches != null && i < switches.Count; i++)
+            {
+                SideRow row = SideRows.Switch(switches[i]);
+                parts.Add(row);
+                _partOwners.Add(row.Owner);
+            }
+            for (int i = 0; i < n.Nets.Count; i++)
+            {
+                string owner = "net:" + SheetLayout.NetKey(n.Nets[i]);
+                nets.Add(SideRows.Signal(_session, n.Nets[i], owner));
+                _netOwners.Add(owner);
+            }
+            PartsList.ItemTemplate = SideList.Parts;
+            NetsList.ItemTemplate = SideList.Signals;
+            PartsList.ItemsSource = parts;
+            NetsList.ItemsSource = nets;
+            _syncingLists = false;
+            FillFound();
+        }
+
+        // Fills the Found list with what the search text finds on the sheet.
+        private void FillFound()
+        {
+            _syncingLists = true;
+            _foundOwners.Clear();
+            List<SideRow> shown = new();
+            if (_session != null)
+            {
+                List<string> found = _session.Search(SearchBox.Text ?? "");
+                for (int i = 0; i < found.Count; i++)
+                {
+                    _foundOwners.Add(found[i]);
+                    shown.Add(SideRows.Found(_session, found[i]));
+                }
+            }
+            FoundList.ItemTemplate = SideList.Found;
+            FoundList.ItemsSource = shown;
+            SearchClear.IsVisible = !string.IsNullOrEmpty(SearchBox.Text);
+            _syncingLists = false;
+        }
+
+        // The search text changed: find again and show the Found list.
+        private void OnSearchChanged(object? sender, TextChangedEventArgs e)
+        {
+            FillFound();
+            if (!string.IsNullOrWhiteSpace(SearchBox.Text))
+                ListTabs.SelectedItem = FoundTab;
+        }
+
+        // The button in the search box that empties it.
+        private void OnSearchClear(object? sender, RoutedEventArgs e)
+        {
+            SearchBox.Text = "";
+            SearchBox.Focus();
+        }
+
+        // A row of the Parts list was picked. A switch block is not on the drawing: only Details shows it.
+        private void OnPartPicked(object? sender, SelectionChangedEventArgs e)
+        {
+            if (_syncingLists || _session == null || PartsList.SelectedIndex < 0)
+                return;
+            string owner = _partOwners[PartsList.SelectedIndex];
+            if (owner.StartsWith(SideRows.SwitchOwner, StringComparison.Ordinal))
+                ShowDetails(_session, owner);
+            else
+                PickFromList(owner);
+        }
+
+        // A row of the Signals list was picked.
+        private void OnNetPicked(object? sender, SelectionChangedEventArgs e)
+        {
+            if (!_syncingLists && _session != null && NetsList.SelectedIndex >= 0)
+                PickFromList(_netOwners[NetsList.SelectedIndex]);
+        }
+
+        // A row of the Found list was picked.
+        private void OnFoundPicked(object? sender, SelectionChangedEventArgs e)
+        {
+            if (!_syncingLists && _session != null && FoundList.SelectedIndex >= 0)
+                PickFromList(_foundOwners[FoundList.SelectedIndex]);
+        }
+
+        // A signal row of the Details panel was clicked: the same as picking it in the Signals list.
+        private void OnDetailsSignalClicked(string netKey) => PickFromList("net:" + netKey);
+
+        // Picks an item by name, as a click on the drawing does (a signal is traced), and moves the
+        // view to show it.
+        private void PickFromList(string owner)
+        {
+            if (_session == null)
+                return;
+            _shows.SelectedIndex = 0;
+            _session.PickAndTrace(owner);
+            if (_session.Traced.Length > 0)
+                Status = "Tracing " + _session.TracedName + ": " + _session.TracedPins().Count.ToString(CultureInfo.InvariantCulture) + " pins.";
+            if (_session.AreaOf(owner, out double[] area, out DrawPoint first))
+                _canvas.ShowArea(area, first);
+        }
+
+        // A pin row of the Details panel was clicked: the drawing is centred on that pin.
+        private void CentreOnPin(string at)
+        {
+            if (_session != null && _session.Drawing.Pins.TryGetValue(at, out DrawPoint p))
+                _canvas.CentreOn(p.X, p.Y);
+        }
+
+        // Something was picked on the drawing or by name: a history step, the Details panel, and the
+        // lists kept in step.
+        private void OnSelectionChanged(SheetSession session, string owner)
+        {
+            Record(session);
+            ShowDetails(session, owner);
+            _syncingLists = true;
+            PartsList.SelectedIndex = _partOwners.IndexOf(owner);
+            NetsList.SelectedIndex = _netOwners.IndexOf(owner);
+            _syncingLists = false;
+        }
+
+        // The drawing was made again (another page, another level): the lists and Details follow.
+        private void OnDrawingChanged(SheetSession session)
+        {
+            FillLists();
+            ShowDetails(session, session.Selected);
+        }
+
+        // Shows what an owner is in the Details panel. The same order of cases as the desktop
+        // window's ShowDetails, without its editors (the page is read-only) and its simulation.
+        private void ShowDetails(SheetSession session, string owner)
+        {
+            if (owner.Length == 0)
+            {
+                Details.ShowBoard(session.Editor.Root, BoardWindowNotHere);
+                return;
+            }
+            if (owner.StartsWith(SideRows.SwitchOwner, StringComparison.Ordinal) && session.Editor.FindSwitch(owner.Substring(SideRows.SwitchOwner.Length)) is SwitchBlock sw)
+            {
+                Details.ShowSwitch(sw);
+                return;
+            }
+            if (owner.StartsWith("part:", StringComparison.Ordinal) && session.PartInfoOf(owner.Substring(5)) is PartInfo part)
+            {
+                Details.ShowPart(part);
+                return;
+            }
+            if (SignalList.Of(session, owner) is SignalList list)
+            {
+                Details.ShowList(list);
+                return;
+            }
+            string key = session.SignalAt(owner);
+            SignalInfo? info = key.Length == 0 ? null : session.SignalInfoOf(key);
+            if (info != null)
+                Details.ShowSignal(info);
+            else
+                Details.ShowText("Details", session.Describe());
+        }
+
+        // The Details panel's button into the Board window, which the web page does not have yet.
+        private void BoardWindowNotHere()
+        {
+            Status = "The Board window is not in the web page yet; it is in the desktop program.";
+        }
+
+        private void OnBack(object? sender, RoutedEventArgs e) => Navigate(back: true);
+
+        private void OnForward(object? sender, RoutedEventArgs e) => Navigate(back: false);
+
+        // Keeps the view of the place being left, so going back to it puts the view back too.
+        private void KeepView()
+        {
+            NavPlace? cur = _history.Current;
+            if (cur == null)
+                return;
+            Avalonia.Point c = _canvas.ViewCentre;
+            cur.CentreX = c.X;
+            cur.CentreY = c.Y;
+            cur.Zoom = _canvas.Zoom;
+            cur.HasView = true;
+        }
+
+        // Notes the place shown now as a new history step (unless going back or forward).
+        private void Record(SheetSession session)
+        {
+            if (_navigating)
+                return;
+            NavPlace now = session.PlaceNow();
+            NavPlace? cur = _history.Current;
+            if (cur != null && !cur.SameAs(now))
+                KeepView();
+            _history.Push(now);
+            ShowNav();
+        }
+
+        // Goes one step back or forward in the history, with the view that step had.
+        private void Navigate(bool back)
+        {
+            if (_session == null || (back ? !_history.CanBack : !_history.CanForward))
+                return;
+            KeepView();
+            NavPlace p = back ? _history.Back()! : _history.Forward()!;
+            _navigating = true;
+            try
+            {
+                _session.GoTo(p);
+            }
+            finally
+            {
+                _navigating = false;
+            }
+            _shows.SelectedIndex = 0;
+            if (p.HasView)
+                _canvas.SetView(p.CentreX, p.CentreY, p.Zoom);
+            ShowNav();
+        }
+
+        // The Back and Forward buttons: on when there is somewhere to go, naming where.
+        private void ShowNav()
+        {
+            NavPlace? b = _history.BackPlace;
+            NavPlace? f = _history.ForwardPlace;
+            DetailsBack.IsEnabled = b != null;
+            DetailsForward.IsEnabled = f != null;
+            ToolTip.SetTip(DetailsBack, b == null ? "Back" : "Back to " + b.Label);
+            ToolTip.SetTip(DetailsForward, f == null ? "Forward" : "Forward to " + f.Label);
+        }
+
+        // Fills the "show" picker: the drawing, then every original page, then every board photo.
+        private void FillShows(Netlist n)
+        {
+            List<string> names = new();
+            _showFiles.Clear();
+            names.Add(DrawingEntry);
+            _showFiles.Add(null);
+            for (int i = 0; n.Sources != null && i < n.Sources.Count; i++)
+            {
+                SourcePage page = n.Sources[i];
+                names.Add("Original " + (i + 1).ToString(CultureInfo.InvariantCulture) + ": " + (string.IsNullOrEmpty(page.Title) ? page.File : page.Title));
+                _showFiles.Add(page.File);
+            }
+            for (int i = 0; n.Photos != null && i < n.Photos.Count; i++)
+            {
+                BoardPhoto photo = n.Photos[i];
+                names.Add((photo.Side == BoardSide.Component ? "PCB front: " : "PCB back: ") + photo.File);
+                _showFiles.Add(photo.File);
+            }
+            _shows.ItemsSource = names;
+            _shows.SelectedIndex = Math.Clamp(_showAtStart, 1, names.Count) - 1;
+            _showAtStart = 1;
+        }
+
+        // An entry was picked in the "show" picker.
+        private async void OnShowPicked(object? sender, SelectionChangedEventArgs e)
+        {
+            int index = _shows.SelectedIndex;
+            if (_session == null || index < 0 || index >= _showFiles.Count)
+                return;
+            string? file = _showFiles[index];
+            if (file == null)
+            {
+                ShowDrawing();
+                return;
+            }
+            try
+            {
+                await ShowPictureAsync(_session, file);
+            }
+            catch (Exception ex)
+            {
+                Status = "The picture could not be shown: " + ex.Message;
+            }
+        }
+
+        // Fetches one of the card's pictures if it is not here yet and shows it in the picture view.
+        private async Task ShowPictureAsync(SheetSession session, string file)
+        {
+            if (SheetAttachments.IsPdf(file))
+            {
+                Status = file + " is a PDF page; this page shows pictures only so far.";
+                return;
+            }
+            string? path = session.Editor.Files.PathOf(file);
+            if (path == null)
+            {
+                Status = "The card does not say where " + file + " is.";
+                return;
+            }
+            path = path.Replace('\\', '/');
+            Status = "Fetching " + file + " ...";
+            Stopwatch watch = Stopwatch.StartNew();
+            long size = await FetchToFileAsync(path);
+            long fetched = watch.ElapsedMilliseconds;
+
+            watch.Restart();
+            _image.SetPicture(File.ReadAllBytes(path), "");
+            long decoded = watch.ElapsedMilliseconds;
+
+            _canvas.IsVisible = false;
+            _image.IsVisible = true;
+            Dispatcher.UIThread.Post(_image.Fit, DispatcherPriority.Loaded);
+            Status = _opened + "   |   " + file + ": " + (size / 1024).ToString(CultureInfo.InvariantCulture) + " KB, fetched in " + Ms(fetched)
+                + ", decoded in " + Ms(decoded) + (_image.Bitmap == null ? ". " + _image.EmptyText : ", "
+                + _image.Bitmap.PixelSize.Width.ToString(CultureInfo.InvariantCulture) + " x "
+                + _image.Bitmap.PixelSize.Height.ToString(CultureInfo.InvariantCulture) + " pixels.");
+        }
+
+        // Shows the drawing control and hides the picture view.
+        private void ShowDrawing()
+        {
+            _image.IsVisible = false;
+            _canvas.IsVisible = true;
+        }
+
+        // The Fit button: the whole drawing, or the whole picture, in view.
+        private void OnFit(object? sender, RoutedEventArgs e)
+        {
+            if (_image.IsVisible)
+                _image.Fit();
+            else
+                _canvas.FitToWindow();
+        }
+
+        // What the drawing control's tool says (a pick, a refusal) goes to the status line.
+        private void OnToolMessage(string message)
+        {
+            Status = message;
+        }
+
+        // Makes sure the file at a path under DataRoot is in the in-memory files, fetching it from the
+        // same place under data/ on the web server when it is not. Returns the file's size in bytes.
+        private async Task<long> FetchToFileAsync(string path)
+        {
+            if (File.Exists(path))
+                return new FileInfo(path).Length;
+            if (!path.StartsWith(DataRoot + "/", StringComparison.Ordinal))
+                throw new InvalidOperationException("The file " + path + " is outside the data this page can fetch.");
+            byte[] bytes = await FetchAsync(path.Substring(DataRoot.Length + 1));
+            Directory.CreateDirectory(Path.GetDirectoryName(path)!);
+            File.WriteAllBytes(path, bytes);
+            return bytes.Length;
+        }
+
+        // Fetches one file from data/ on the web server. Each part of the name is escaped on its own,
+        // so a space or a # in a file name does not cut the address short.
+        private Task<byte[]> FetchAsync(string relative)
+        {
+            string[] parts = relative.Split('/');
+            for (int i = 0; i < parts.Length; i++)
+                parts[i] = Uri.EscapeDataString(parts[i]);
+            return _http.GetByteArrayAsync(Program.BaseUrl + "data/" + string.Join('/', parts));
+        }
+
+        // A time for the status line.
+        private static string Ms(long ms) => ms.ToString(CultureInfo.InvariantCulture) + " ms";
+    }
+}

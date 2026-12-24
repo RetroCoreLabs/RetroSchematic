@@ -1839,10 +1839,27 @@ So `PublishTrimmed` is `false` in `RetroSchematic.Browser.csproj`. Measured that
 the program part of the page is 212 files, 42.2 MB as they are, 15.9 MB gzip, 12.0 MB brotli.
 How much smaller it would be stripped is not measured: the publish never got that far.
 
+**What it costs: speed, not only size.** Compiling the program ahead of time for the browser
+(`RunAOTCompilation`) is refused while stripping is off ("AOT is not supported without IL trimming
+(PublishTrimmed=true required)"), so the page runs its .NET code in the slower step-by-step way.
+Measured on 2026-12-24 in a headless Chrome on the development machine, "read and laid out" from
+the page's own status line:
+
+| Card | Page as published (stripping off) | Measurement build (stripped, compiled ahead of time) | Command-line program, whole run |
+|---|---|---|---|
+| 1050 sync modem buffer, 184 KB, 5233 drawing steps | 9.8 s | 1.9 s | 1.4 to 1.6 s |
+| 3207 SCSI and floppy, 1.1 MB, page 1 | 3.1 s | not measured | 1.0 s |
+
+The measurement build was made once with `-p:RunAOTCompilation=true -p:PublishTrimmed=true
+-p:TreatWarningsAsErrors=false` and not kept: 52 program files, 42.5 MB as they are, 13.8 MB gzip,
+9.4 MB brotli, published in 10.5 minutes (the page as published takes about 4). In that build the
+drawing, the lists, a pick and the Details panel were seen to work; the two warned-about code
+paths were not tried.
+
 Needed: RetroFrame reads its JSON through a source-generated context (no reflection); for the data
 grid, either a version of the package whose reflection is marked for the stripping step, or a
-written decision that the page keeps that one library whole. Then stripping goes on and the size is
-measured again.
+written decision that the page keeps that one library whole. Then stripping and ahead-of-time
+compiling go on, and size and speed are measured again.
 
 ## B57 - the web page (RetroSchematic.Browser) has no PDF reader: PDFium's browser package cannot be linked with Avalonia's drawing engine (opened 2026-12-24)
 

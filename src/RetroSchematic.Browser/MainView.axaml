@@ -1,0 +1,69 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:f="using:RetroFrame.Avalonia.Controls"
+             xmlns:c="using:RetroSchematic.Desktop.Controls"
+             x:Class="RetroSchematic.Browser.MainView"
+             Background="{DynamicResource UiWindowBrush}">
+  <!-- The same frame as the desktop window (RetroFrame AppFrame; UI style guide sections 1, 2 and 18), with the
+       parts a read-only web page has: the card picker in the title row, the left panel (search, parts, signals,
+       finds), the drawing as pages of the shared tab strip, the right panel (Details), the bottom row. The left
+       and right panels are the desktop window's markup (MainWindow.axaml), with the same names and style
+       classes. Every colour is a {DynamicResource} brush of RetroFrame's theme or a drawing colour. -->
+  <!-- the Details column is wider than the frame's 280: a part's pin table has four columns, and a web page has
+       no saved width from last time to start from -->
+  <f:AppFrame x:Name="Frame" AppName="RetroSchematic" RightPanelWidth="400">
+    <!-- what is being looked at: the card -->
+    <f:AppFrame.TitleSubject>
+      <ComboBox x:Name="Cards" MinWidth="380" VerticalAlignment="Center" Margin="0,0,8,0"
+                PlaceholderText="Loading the card list ..." SelectionChanged="OnCardPicked"/>
+    </f:AppFrame.TitleSubject>
+    <!-- left: search, and the sheet's parts and signals -->
+    <f:AppFrame.SidePanel>
+      <DockPanel>
+        <!-- the search box: a magnifier, the text, a button that empties it -->
+        <Border DockPanel.Dock="Top" Classes="side-search">
+          <DockPanel>
+            <Path DockPanel.Dock="Left" Classes="side-search-icon" Data="{StaticResource IconSearch}"/>
+            <Button x:Name="SearchClear" DockPanel.Dock="Right" Classes="side-clear" IsVisible="False"
+                    ToolTip.Tip="Clear the search" Click="OnSearchClear">
+              <Path Data="{StaticResource IconClear}"/>
+            </Button>
+            <TextBox x:Name="SearchBox" Classes="side-search-text"
+                     PlaceholderText="Search part, signal or pin (11D.3)" TextChanged="OnSearchChanged"/>
+          </DockPanel>
+        </Border>
+        <TabControl x:Name="ListTabs" Classes="side-tabs">
+          <TabItem Header="Parts">
+            <ListBox x:Name="PartsList" Classes="side-list" SelectionChanged="OnPartPicked"/>
+          </TabItem>
+          <TabItem Header="Signals">
+            <ListBox x:Name="NetsList" Classes="side-list" SelectionChanged="OnNetPicked"/>
+          </TabItem>
+          <TabItem Header="Found" x:Name="FoundTab">
+            <ListBox x:Name="FoundList" Classes="side-list" SelectionChanged="OnFoundPicked"/>
+          </TabItem>
+        </TabControl>
+      </DockPanel>
+    </f:AppFrame.SidePanel>
+    <!-- right: what the picked item is -->
+    <f:AppFrame.RightPanel>
+      <DockPanel Margin="10">
+        <DockPanel DockPanel.Dock="Top" Margin="0,0,0,8">
+          <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Spacing="2">
+            <Button x:Name="DetailsBack" Classes="detail-nav" IsEnabled="False" ToolTip.Tip="Back" ToolTip.ShowOnDisabled="True" Click="OnBack"><Path Classes="detail-icon" Data="{StaticResource IconBack}"/></Button>
+            <Button x:Name="DetailsForward" Classes="detail-nav" IsEnabled="False" ToolTip.Tip="Forward" ToolTip.ShowOnDisabled="True" Click="OnForward"><Path Classes="detail-icon" Data="{StaticResource IconForward}"/></Button>
+          </StackPanel>
+          <TextBlock Classes="section" Text="Details" VerticalAlignment="Center"/>
+        </DockPanel>
+        <ScrollViewer>
+          <c:DetailsPanel x:Name="Details" Margin="0,0,6,0"/>
+        </ScrollViewer>
+      </DockPanel>
+    </f:AppFrame.RightPanel>
+    <!-- the drawing: one tab per drawn page; what a tab shows (the drawing, an original page, a board
+         photo) is picked at the right end of the tab strip -->
+    <f:AppFrame.Work>
+      <f:PageTabs x:Name="PageTabs"/>
+    </f:AppFrame.Work>
+  </f:AppFrame>
+</UserControl>

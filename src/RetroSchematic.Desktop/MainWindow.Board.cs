@@ -27,7 +27,7 @@ namespace RetroSchematic.Desktop
         /// <summary>
         /// The owner name of a switch block in the parts list: "switch:" and its board position.
         /// </summary>
-        public const string SwitchOwner = "switch:";
+        public const string SwitchOwner = Controls.SideRows.SwitchOwner;
 
         // the switch block shown in Details, or empty
         private string _pickedSwitch = "";

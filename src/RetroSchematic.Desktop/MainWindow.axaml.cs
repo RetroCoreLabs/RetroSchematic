@@ -280,7 +280,7 @@ namespace RetroSchematic.Desktop
             {
                 // board position | type | what it does here (muted)
                 Part p = n.Parts[i];
-                parts.Add(new SideRow { Main = p.Ref, Second = p.Type, Muted = p.Function, Owner = "part:" + p.Ref });
+                parts.Add(SideRows.Part(p));
                 _partOwners.Add("part:" + p.Ref);
             }
             // the switch blocks: not chips, so they are not on the drawing; picked here
@@ -288,7 +288,7 @@ namespace RetroSchematic.Desktop
             for (int i = 0; switches != null && i < switches.Count; i++)
             {
                 SwitchBlock sw = switches[i];
-                parts.Add(new SideRow { Main = sw.Ref, Second = "switch", Muted = sw.Function, Owner = SwitchOwner + sw.Ref });
+                parts.Add(SideRows.Switch(sw));
                 _partOwners.Add(SwitchOwner + sw.Ref);
             }
             for (int i = 0; i < n.Nets.Count; i++)
@@ -306,19 +306,9 @@ namespace RetroSchematic.Desktop
             FillFound();
         }
 
-        // a signal row: name in the chosen style | active level | pin count (muted)
-        private SideRow SignalRow(Net net, string owner)
-        {
-            string? level = net.Active == ActiveLevel.Low ? "low" : net.Active == ActiveLevel.High ? "high" : null;
-            int pins = net.Pins.Count;
-            return new SideRow
-            {
-                Main = _session!.NameOf(net),
-                Badge = level,
-                Muted = pins.ToString(CultureInfo.InvariantCulture) + (pins == 1 ? " pin" : " pins"),
-                Owner = owner,
-            };
-        }
+        // a signal row: name in the chosen style | active level | pin count (muted); built by
+        // Controls/SideRows.cs, which the web page (RetroSchematic.Browser) uses too
+        private SideRow SignalRow(Net net, string owner) => SideRows.Signal(_session!, net, owner);
 
         private void FillFound()
         {
@@ -340,62 +330,9 @@ namespace RetroSchematic.Desktop
             _syncingLists = false;
         }
 
-        // a found item: kind icon | name | where it is (muted)
-        private SideRow FoundRow(string owner)
-        {
-            // on a card with several pages the row says which page(s) it is on
-            SideRow row = FoundRowOnly(owner);
-            string page = _session!.PageLabelOf(owner);
-            if (page.Length == 0)
-                return row;
-            return new SideRow
-            {
-                Icon = row.Icon,
-                Main = row.Main,
-                Second = row.Second,
-                Badge = row.Badge,
-                Muted = string.IsNullOrEmpty(row.Muted) ? page : row.Muted + ", " + page,
-                Owner = row.Owner,
-            };
-        }
-
-        private SideRow FoundRowOnly(string owner)
-        {
-            Netlist n = _session!.Netlist;
-            if (owner.StartsWith("part:", StringComparison.Ordinal))
-            {
-                string reference = owner.Substring(5);
-                for (int i = 0; i < n.Parts.Count; i++)
-                {
-                    if (n.Parts[i].Ref == reference)
-                        return new SideRow { Icon = "IconPlaceChip", Main = reference, Muted = n.Parts[i].Type + (n.Parts[i].Function == null ? "" : ", " + n.Parts[i].Function), Owner = owner };
-                }
-                return new SideRow { Icon = "IconPlaceChip", Main = reference, Muted = "part", Owner = owner };
-            }
-            if (owner.StartsWith("net:", StringComparison.Ordinal))
-            {
-                Net? net = _session.Editor.FindNetByKey(owner.Substring(4));
-                if (net != null)
-                    return new SideRow { Icon = "IconSignal", Main = _session.NameOf(net), Muted = "signal, " + net.Pins.Count.ToString(CultureInfo.InvariantCulture) + " pins", Owner = owner };
-                return new SideRow { Icon = "IconSignal", Main = owner.Substring(4), Muted = "signal", Owner = owner };
-            }
-            if (owner.StartsWith("pin:", StringComparison.Ordinal))
-            {
-                // a pin: where it is is the signal on it
-                string at = owner.Substring(4);
-                for (int i = 0; i < n.Nets.Count; i++)
-                {
-                    List<PinReference> pins = n.Nets[i].Pins;
-                    for (int j = 0; j < pins.Count; j++)
-                    {
-                        if (pins[j].At == at)
-                            return new SideRow { Icon = "IconPinNumbers", Main = at, Muted = "pin on " + _session.NameOf(n.Nets[i]), Owner = owner };
-                    }
-                }
-                return new SideRow { Icon = "IconPinNumbers", Main = at, Muted = "pin", Owner = owner };
-            }
-            return new SideRow { Main = owner, Owner = owner };
-        }
+        // a found item: kind icon | name | where it is (muted); built by Controls/SideRows.cs, which
+        // the web page (RetroSchematic.Browser) uses too
+        private SideRow FoundRow(string owner) => SideRows.Found(_session!, owner);
 
         private void OnSearchClear(object? sender, RoutedEventArgs e)
         {
