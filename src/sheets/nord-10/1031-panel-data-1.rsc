@@ -2,8 +2,8 @@
   "format": "nd-netlist",
   "formatVersion": 1,
   "file": {
-    "revision": 5,
-    "modified": "2026-11-29T22:41:27Z"
+    "revision": 6,
+    "modified": "2026-12-24T02:45:19Z"
   },
   "sheet": {
     "id": "2A31",
@@ -203,155 +203,247 @@
   "reviewBoxes": [
     {
       "source": 1,
-      "x": 470,
-      "y": 1892,
-      "width": 89,
-      "height": 453,
+      "x": 467,
+      "y": 1936,
+      "width": 95,
+      "height": 362,
       "kind": "chip",
       "code": "10B",
-      "type": "7474",
+      "type": "74191",
+      "readBy": "a person, 2026-12-24",
       "score": 0.796,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "written 74191",
+      "found": {
+        "x": 470,
+        "y": 1892,
+        "width": 89,
+        "height": 453
+      }
     },
     {
       "source": 1,
-      "x": 791,
-      "y": 1380,
-      "width": 108,
-      "height": 332,
+      "x": 795,
+      "y": 1370,
+      "width": 95,
+      "height": 362,
       "kind": "chip",
-      "code": "2A",
+      "code": "12A",
+      "type": "7475",
+      "readBy": "a person, 2026-12-24",
       "score": 0.744,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "written 7475",
+      "found": {
+        "x": 791,
+        "y": 1380,
+        "width": 108,
+        "height": 332
+      }
     },
     {
       "source": 1,
-      "x": 1077,
-      "y": 1900,
-      "width": 90,
-      "height": 380,
+      "x": 1069,
+      "y": 1917,
+      "width": 94,
+      "height": 363,
       "kind": "chip",
       "code": "8B",
       "type": "74175",
       "score": 0.685,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "written 74175; the parts list has 4 pk 74175: 18C, 8C, 14B, 8B; also marked PANC",
+      "found": {
+        "x": 1077,
+        "y": 1900,
+        "width": 90,
+        "height": 380
+      }
     },
     {
       "source": 1,
-      "x": 2294,
-      "y": 1045,
-      "width": 80,
-      "height": 426,
+      "x": 2286,
+      "y": 1095,
+      "width": 94,
+      "height": 331,
       "kind": "chip",
       "code": "4A",
       "type": "7442",
       "score": 0.898,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "written 7442",
+      "found": {
+        "x": 2294,
+        "y": 1045,
+        "width": 80,
+        "height": 426
+      }
     },
     {
       "source": 1,
-      "x": 794,
-      "y": 277,
-      "width": 88,
-      "height": 385,
+      "x": 790,
+      "y": 274,
+      "width": 95,
+      "height": 364,
       "kind": "chip",
       "code": "18C",
       "type": "74175",
       "score": 0.773,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "written 74175; the parts list has 4 pk 74175: 18C, 8C, 14B, 8B",
+      "found": {
+        "x": 794,
+        "y": 277,
+        "width": 88,
+        "height": 385
+      }
     },
     {
       "source": 1,
-      "x": 1298,
-      "y": 1381,
-      "width": 111,
-      "height": 290,
+      "x": 1304,
+      "y": 1367,
+      "width": 95,
+      "height": 362,
       "kind": "chip",
-      "code": "4B",
+      "code": "14B",
+      "type": "74175",
+      "readBy": "a person, 2026-12-24",
       "score": 0.486,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "written 74175; the parts list has 4 pk 74175: 18C, 8C, 14B, 8B",
+      "found": {
+        "x": 1298,
+        "y": 1381,
+        "width": 111,
+        "height": 290
+      }
     },
     {
       "source": 1,
-      "x": 468,
-      "y": 1349,
-      "width": 84,
-      "height": 377,
+      "x": 462,
+      "y": 1402,
+      "width": 96,
+      "height": 273,
       "kind": "chip",
       "code": "14A",
       "score": 0.83,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "written 9318; no catalogue file for 9318, type left empty",
+      "found": {
+        "x": 468,
+        "y": 1349,
+        "width": 84,
+        "height": 377
+      }
     },
     {
       "source": 1,
-      "x": 2293,
+      "x": 2288,
       "y": 1626,
-      "width": 81,
-      "height": 384,
+      "width": 94,
+      "height": 363,
       "kind": "chip",
       "code": "6A",
       "type": "74174",
       "score": 0.942,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "written 74174",
+      "found": {
+        "x": 2293,
+        "y": 1626,
+        "width": 81,
+        "height": 384
+      }
     },
     {
       "source": 1,
       "x": 1061,
-      "y": 279,
-      "width": 98,
-      "height": 309,
+      "y": 272,
+      "width": 94,
+      "height": 364,
       "kind": "chip",
       "code": "16C",
+      "type": "74157",
+      "readBy": "a person, 2026-12-24",
       "score": 0.618,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "written 74157",
+      "found": {
+        "x": 1061,
+        "y": 279,
+        "width": 98,
+        "height": 309
+      }
     },
     {
       "source": 1,
-      "x": 797,
-      "y": 844,
-      "width": 90,
-      "height": 317,
+      "x": 793,
+      "y": 809,
+      "width": 94,
+      "height": 362,
       "kind": "chip",
       "code": "8C",
       "type": "74175",
       "score": 0.639,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "written 74175; the parts list has 4 pk 74175: 18C, 8C, 14B, 8B",
+      "found": {
+        "x": 797,
+        "y": 844,
+        "width": 90,
+        "height": 317
+      }
     },
     {
       "source": 1,
-      "x": 1068,
-      "y": 818,
-      "width": 77,
-      "height": 368,
+      "x": 1063,
+      "y": 807,
+      "width": 94,
+      "height": 363,
       "kind": "chip",
       "code": "10C",
-      "type": "7417",
+      "type": "74157",
+      "readBy": "a person, 2026-12-24",
       "score": 0.89,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "written 74157",
+      "found": {
+        "x": 1068,
+        "y": 818,
+        "width": 77,
+        "height": 368
+      }
     },
     {
       "source": 1,
-      "x": 1584,
-      "y": 1341,
-      "width": 76,
-      "height": 370,
+      "x": 1573,
+      "y": 1365,
+      "width": 94,
+      "height": 333,
       "kind": "chip",
       "code": "10A",
       "type": "7445",
       "score": 0.898,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "written 7445",
+      "found": {
+        "x": 1584,
+        "y": 1341,
+        "width": 76,
+        "height": 370
+      }
     },
     {
       "source": 1,
@@ -362,31 +454,50 @@
       "kind": "chip",
       "score": 0.412,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "rejected",
+      "comment": "the wires and signal names between two one-shot halves found as a chip"
     },
     {
       "source": 1,
-      "x": 458,
-      "y": 782,
-      "width": 72,
-      "height": 368,
+      "x": 460,
+      "y": 841,
+      "width": 64,
+      "height": 244,
       "kind": "chip",
       "code": "18B",
+      "type": "8097",
+      "readBy": "a person, 2026-12-24",
       "score": 0.822,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "one part of the buffer package 18B, written 8097; the parts list has 2 pk 8097: 16B, 18B",
+      "found": {
+        "x": 458,
+        "y": 782,
+        "width": 72,
+        "height": 368
+      }
     },
     {
       "source": 1,
-      "x": 1580,
-      "y": 1864,
-      "width": 77,
-      "height": 340,
+      "x": 1576,
+      "y": 1882,
+      "width": 94,
+      "height": 276,
       "kind": "chip",
       "code": "8A",
+      "type": "7483",
+      "readBy": "a person, 2026-12-24",
       "score": 0.833,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "written 7483",
+      "found": {
+        "x": 1580,
+        "y": 1864,
+        "width": 77,
+        "height": 340
+      }
     },
     {
       "source": 1,
@@ -397,7 +508,8 @@
       "kind": "chip",
       "score": 0.311,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "rejected",
+      "comment": "the wires and signal names between two one-shot halves found as a chip"
     },
     {
       "source": 1,
@@ -408,31 +520,50 @@
       "kind": "chip",
       "score": 0.434,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "rejected",
+      "comment": "the wires and signal names between two one-shot halves found as a chip"
     },
     {
       "source": 1,
-      "x": 804,
-      "y": 1982,
-      "width": 83,
-      "height": 290,
+      "x": 799,
+      "y": 1933,
+      "width": 95,
+      "height": 364,
       "kind": "chip",
       "code": "6B",
+      "type": "8123",
+      "readBy": "a person, 2026-12-24",
       "score": 0.854,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "written 8123",
+      "found": {
+        "x": 804,
+        "y": 1982,
+        "width": 83,
+        "height": 290
+      }
     },
     {
       "source": 1,
-      "x": 1301,
-      "y": 284,
-      "width": 66,
-      "height": 339,
+      "x": 1300,
+      "y": 287,
+      "width": 64,
+      "height": 365,
       "kind": "chip",
       "code": "12C",
+      "type": "7417",
+      "readBy": "a person, 2026-12-24",
       "score": 0.675,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "four open-collector buffers drawn as one box, written 7417; the parts list has 2 pk 7417: 12C, 14C; four of the six buffers are used",
+      "found": {
+        "x": 1301,
+        "y": 284,
+        "width": 66,
+        "height": 339
+      }
     },
     {
       "source": 1,
@@ -443,56 +574,92 @@
       "kind": "chip",
       "score": 0.326,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "rejected",
+      "comment": "the wires and signal names between two one-shot halves found as a chip"
     },
     {
       "source": 1,
-      "x": 1994,
-      "y": 291,
-      "width": 78,
-      "height": 255,
+      "x": 1985,
+      "y": 327,
+      "width": 94,
+      "height": 186,
       "kind": "chip",
       "code": "2A",
+      "type": "74123",
+      "readBy": "a person, 2026-12-24",
       "score": 0.315,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "one half of the one-shot 2A; no type in the box; the parts list has 4 pk 74123: 2A, 4B, 4C, 6C",
+      "found": {
+        "x": 1994,
+        "y": 291,
+        "width": 78,
+        "height": 255
+      }
     },
     {
       "source": 1,
-      "x": 1303,
-      "y": 838,
-      "width": 61,
-      "height": 320,
+      "x": 1301,
+      "y": 821,
+      "width": 65,
+      "height": 362,
       "kind": "chip",
-      "code": "4C",
+      "code": "14C",
+      "type": "7417",
+      "readBy": "a person, 2026-12-24",
       "score": 0.656,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "four open-collector buffers drawn as one box, written 7417; the parts list has 2 pk 7417: 12C, 14C; four of the six buffers are used",
+      "found": {
+        "x": 1303,
+        "y": 838,
+        "width": 61,
+        "height": 320
+      }
     },
     {
       "source": 1,
-      "x": 458,
-      "y": 291,
-      "width": 64,
-      "height": 295,
+      "x": 457,
+      "y": 307,
+      "width": 65,
+      "height": 245,
       "kind": "chip",
       "code": "16B",
-      "type": "7489",
+      "type": "8097",
+      "readBy": "a person, 2026-12-24",
       "score": 0.911,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "one part of the buffer package 16B, written 8097 on the large part; the parts list has 2 pk 8097: 16B, 18B",
+      "found": {
+        "x": 458,
+        "y": 291,
+        "width": 64,
+        "height": 295
+      }
     },
     {
       "source": 1,
-      "x": 1069,
-      "y": 1410,
-      "width": 59,
-      "height": 145,
+      "x": 1066,
+      "y": 1399,
+      "width": 65,
+      "height": 241,
       "kind": "chip",
-      "code": "16B",
+      "code": "18B",
+      "type": "8097",
+      "readBy": "a person, 2026-12-24",
       "score": 0.525,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "one part of the buffer package 18B, written 8097; the parts list has 2 pk 8097: 16B, 18B",
+      "found": {
+        "x": 1069,
+        "y": 1410,
+        "width": 59,
+        "height": 145
+      }
     },
     {
       "source": 1,
@@ -504,58 +671,208 @@
       "gate": "buffer",
       "score": 0.327,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "rejected",
+      "comment": "the pin number 14 and a wire corner beside 4C found as a gate"
     },
     {
       "source": 1,
-      "x": 362,
-      "y": 2323,
-      "width": 48,
-      "height": 55,
+      "x": 379,
+      "y": 2325,
+      "width": 36,
+      "height": 64,
       "kind": "gate",
       "gate": "nor",
+      "code": "12B",
+      "type": "7402",
+      "readBy": "a person, 2026-12-24",
       "score": 0.363,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "box with X (NOR); the parts list has 1 pk 7402",
+      "found": {
+        "x": 362,
+        "y": 2323,
+        "width": 48,
+        "height": 55
+      }
     },
     {
       "source": 1,
-      "x": 262,
-      "y": 2312,
-      "width": 31,
-      "height": 60,
+      "x": 259,
+      "y": 2311,
+      "width": 34,
+      "height": 64,
       "kind": "gate",
       "gate": "nor",
       "code": "12B",
+      "type": "7402",
+      "readBy": "a person, 2026-12-24",
       "score": 0.523,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "box with X (NOR); the parts list has 1 pk 7402",
+      "found": {
+        "x": 262,
+        "y": 2312,
+        "width": 31,
+        "height": 60
+      }
     },
     {
       "source": 1,
-      "x": 1432,
-      "y": 2303,
-      "width": 29,
-      "height": 63,
+      "x": 1429,
+      "y": 2301,
+      "width": 35,
+      "height": 67,
       "kind": "gate",
       "gate": "nor",
       "code": "12B",
+      "type": "7402",
+      "readBy": "a person, 2026-12-24",
       "score": 0.626,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "box with X (NOR); the parts list has 1 pk 7402",
+      "found": {
+        "x": 1432,
+        "y": 2303,
+        "width": 29,
+        "height": 63
+      }
     },
     {
       "source": 1,
-      "x": 1313,
-      "y": 2319,
-      "width": 28,
-      "height": 63,
+      "x": 1309,
+      "y": 2317,
+      "width": 35,
+      "height": 67,
       "kind": "gate",
       "gate": "nor",
       "code": "12B",
+      "type": "7402",
+      "readBy": "a person, 2026-12-24",
       "score": 0.631,
       "finder": "det-L3, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "box with X (NOR); the parts list has 1 pk 7402",
+      "found": {
+        "x": 1313,
+        "y": 2319,
+        "width": 28,
+        "height": 63
+      }
+    },
+    {
+      "source": 1,
+      "x": 1066,
+      "y": 1399,
+      "width": 65,
+      "height": 241,
+      "kind": "chip",
+      "code": "16B",
+      "type": "8097",
+      "readBy": "a person, 2026-12-24",
+      "score": 0,
+      "state": "added",
+      "comment": "one part of the buffer package 16B, written 8097 on the large part; the parts list has 2 pk 8097: 16B, 18B"
+    },
+    {
+      "source": 1,
+      "x": 2282,
+      "y": 325,
+      "width": 92,
+      "height": 182,
+      "kind": "chip",
+      "code": "2A",
+      "type": "74123",
+      "readBy": "a person, 2026-12-24",
+      "score": 0,
+      "state": "added",
+      "comment": "one half of the one-shot 2A; no type in the box; the parts list has 4 pk 74123: 2A, 4B, 4C, 6C"
+    },
+    {
+      "source": 1,
+      "x": 2579,
+      "y": 323,
+      "width": 95,
+      "height": 186,
+      "kind": "chip",
+      "code": "4B",
+      "type": "74123",
+      "readBy": "a person, 2026-12-24",
+      "score": 0,
+      "state": "added",
+      "comment": "one half of the one-shot 4B; no type in the box; the parts list has 4 pk 74123: 2A, 4B, 4C, 6C"
+    },
+    {
+      "source": 1,
+      "x": 2878,
+      "y": 322,
+      "width": 96,
+      "height": 186,
+      "kind": "chip",
+      "code": "4B",
+      "type": "74123",
+      "readBy": "a person, 2026-12-24",
+      "score": 0,
+      "state": "added",
+      "comment": "one half of the one-shot 4B; no type in the box; the parts list has 4 pk 74123: 2A, 4B, 4C, 6C"
+    },
+    {
+      "source": 1,
+      "x": 1986,
+      "y": 683,
+      "width": 94,
+      "height": 185,
+      "kind": "chip",
+      "code": "4C",
+      "type": "74123",
+      "readBy": "a person, 2026-12-24",
+      "score": 0,
+      "state": "added",
+      "comment": "one half of the one-shot 4C; no type in the box; the parts list has 4 pk 74123: 2A, 4B, 4C, 6C"
+    },
+    {
+      "source": 1,
+      "x": 2283,
+      "y": 680,
+      "width": 92,
+      "height": 181,
+      "kind": "chip",
+      "code": "4C",
+      "type": "74123",
+      "readBy": "a person, 2026-12-24",
+      "score": 0,
+      "state": "added",
+      "comment": "one half of the one-shot 4C; no type in the box; the parts list has 4 pk 74123: 2A, 4B, 4C, 6C"
+    },
+    {
+      "source": 1,
+      "x": 2580,
+      "y": 679,
+      "width": 95,
+      "height": 185,
+      "kind": "chip",
+      "code": "6C",
+      "type": "74123",
+      "readBy": "a person, 2026-12-24",
+      "score": 0,
+      "state": "added",
+      "comment": "one half of the one-shot 6C; no type in the box; the parts list has 4 pk 74123: 2A, 4B, 4C, 6C"
+    },
+    {
+      "source": 1,
+      "x": 2883,
+      "y": 677,
+      "width": 92,
+      "height": 185,
+      "kind": "chip",
+      "code": "6C",
+      "type": "74123",
+      "readBy": "a person, 2026-12-24",
+      "score": 0,
+      "state": "added",
+      "comment": "one half of the one-shot 6C; no type in the box; the parts list has 4 pk 74123: 2A, 4B, 4C, 6C"
     }
   ]
 }
