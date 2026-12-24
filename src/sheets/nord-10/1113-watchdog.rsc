@@ -2,8 +2,8 @@
   "format": "nd-netlist",
   "formatVersion": 1,
   "file": {
-    "revision": 5,
-    "modified": "2026-11-29T22:51:41Z"
+    "revision": 6,
+    "modified": "2026-12-24T12:49:00Z"
   },
   "sheet": {
     "id": "4A13",
@@ -216,27 +216,45 @@
   "reviewBoxes": [
     {
       "source": 1,
-      "x": 2321,
-      "y": 1184,
-      "width": 103,
-      "height": 275,
+      "x": 2323,
+      "y": 1161,
+      "width": 94,
+      "height": 297,
       "kind": "chip",
       "code": "18A",
+      "type": "VP12",
+      "readBy": "a person, 2026-12-24",
       "score": 0.359,
       "finder": "det-A, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "DC-DC converter, VP 12/12 written in the box",
+      "found": {
+        "x": 2321,
+        "y": 1184,
+        "width": 103,
+        "height": 275
+      }
     },
     {
       "source": 1,
-      "x": 515,
-      "y": 364,
-      "width": 116,
-      "height": 199,
+      "x": 525,
+      "y": 221,
+      "width": 93,
+      "height": 532,
       "kind": "chip",
       "code": "6A",
+      "type": "8160",
+      "readBy": "a person, 2026-12-24",
       "score": 0.365,
       "finder": "det-A, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "comparator, type written in the box",
+      "found": {
+        "x": 515,
+        "y": 364,
+        "width": 116,
+        "height": 199
+      }
     },
     {
       "source": 1,
@@ -249,7 +267,8 @@
       "code": "1B",
       "score": 0.428,
       "finder": "det-A, 2026-11-29",
-      "state": "not-checked"
+      "state": "rejected",
+      "comment": "the wire loop into pin 13 of the counter half 2B, no symbol"
     },
     {
       "source": 1,
@@ -261,7 +280,8 @@
       "gate": "and",
       "score": 0.587,
       "finder": "det-A, 2026-11-29",
-      "state": "not-checked"
+      "state": "rejected",
+      "comment": "the 1k pull-up resistor on pin 9 of the comparator 6A, not a gate"
     },
     {
       "source": 1,
@@ -274,7 +294,8 @@
       "code": "4B",
       "score": 0.426,
       "finder": "det-A, 2026-11-29",
-      "state": "not-checked"
+      "state": "rejected",
+      "comment": "wires and levers 1 and 2 of the switch block 4B, not a gate"
     },
     {
       "source": 1,
@@ -287,7 +308,8 @@
       "code": "12A",
       "score": 0.317,
       "finder": "det-A, 2026-11-29",
-      "state": "not-checked"
+      "state": "rejected",
+      "comment": "the two crossing wires between the NAND buffers 12A, no symbol"
     },
     {
       "source": 1,
@@ -300,7 +322,8 @@
       "code": "4B",
       "score": 0.41,
       "finder": "det-A, 2026-11-29",
-      "state": "not-checked"
+      "state": "rejected",
+      "comment": "wires and levers 2 and 3 of the switch block 4B, not a gate"
     },
     {
       "source": 1,
@@ -313,33 +336,52 @@
       "code": "2D",
       "score": 0.442,
       "finder": "det-A, 2026-11-29",
-      "state": "not-checked"
+      "state": "rejected",
+      "comment": "a corner of the shift register 12B with its pins 1 and 2; the chip has its own box"
     },
     {
       "source": 1,
-      "x": 2101,
+      "x": 2115,
       "y": 1015,
-      "width": 65,
-      "height": 58,
+      "width": 48,
+      "height": 61,
       "kind": "gate",
       "gate": "and-or-invert",
       "code": "6B",
+      "type": "7438",
+      "readBy": "a person, 2026-12-24",
       "score": 0.346,
       "finder": "det-A, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "open-collector NAND buffer, pointed box with a double line, the symbol of the 7438 in ND-13.003.01; the parts list has 1 pk 7438",
+      "found": {
+        "x": 2101,
+        "y": 1015,
+        "width": 65,
+        "height": 58
+      }
     },
     {
       "source": 1,
-      "x": 1190,
-      "y": 748,
-      "width": 53,
-      "height": 64,
+      "x": 1199,
+      "y": 751,
+      "width": 54,
+      "height": 61,
       "kind": "gate",
       "gate": "and-or-invert",
       "code": "6B",
+      "type": "7438",
+      "readBy": "a person, 2026-12-24",
       "score": 0.489,
       "finder": "det-A, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "open-collector NAND buffer, pointed box with a double line, the symbol of the 7438 in ND-13.003.01; the parts list has 1 pk 7438",
+      "found": {
+        "x": 1190,
+        "y": 748,
+        "width": 53,
+        "height": 64
+      }
     },
     {
       "source": 1,
@@ -352,45 +394,74 @@
       "code": "12A",
       "score": 0.438,
       "finder": "det-A, 2026-11-29",
-      "state": "not-checked"
+      "state": "rejected",
+      "comment": "the two crossing wires between the NAND buffers 12A, no symbol"
     },
     {
       "source": 1,
-      "x": 2118,
-      "y": 1547,
+      "x": 2113,
+      "y": 1545,
       "width": 50,
       "height": 60,
       "kind": "gate",
       "gate": "nand",
       "code": "6B",
+      "type": "7438",
+      "readBy": "a person, 2026-12-24",
       "score": 0.324,
       "finder": "det-A, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "open-collector NAND buffer, pointed box with a double line, the symbol of the 7438 in ND-13.003.01; the parts list has 1 pk 7438",
+      "found": {
+        "x": 2118,
+        "y": 1547,
+        "width": 50,
+        "height": 60
+      }
     },
     {
       "source": 1,
-      "x": 1373,
-      "y": 326,
-      "width": 41,
-      "height": 53,
-      "kind": "gate",
-      "gate": "nand",
-      "score": 0.544,
-      "finder": "det-A, 2026-11-29",
-      "state": "not-checked"
-    },
-    {
-      "source": 1,
-      "x": 1727,
-      "y": 1298,
-      "width": 36,
-      "height": 48,
+      "x": 1376,
+      "y": 323,
+      "width": 32,
+      "height": 61,
       "kind": "gate",
       "gate": "nand",
       "code": "8B",
+      "type": "74132",
+      "readBy": "a person, 2026-12-24",
+      "score": 0.544,
+      "finder": "det-A, 2026-11-29",
+      "state": "fixed",
+      "comment": "Schmitt-trigger NAND, box with the top and bottom lines drawn past it, the symbol of the 74132 in ND-13.003.01; the parts list has 1 pk 74132",
+      "found": {
+        "x": 1373,
+        "y": 326,
+        "width": 41,
+        "height": 53
+      }
+    },
+    {
+      "source": 1,
+      "x": 1729,
+      "y": 1293,
+      "width": 31,
+      "height": 62,
+      "kind": "gate",
+      "gate": "nand",
+      "code": "8B",
+      "type": "74132",
+      "readBy": "a person, 2026-12-24",
       "score": 0.353,
       "finder": "det-A, 2026-11-29",
-      "state": "not-checked"
+      "state": "fixed",
+      "comment": "Schmitt-trigger NAND, box with the top and bottom lines drawn past it, the symbol of the 74132 in ND-13.003.01; the parts list has 1 pk 74132",
+      "found": {
+        "x": 1727,
+        "y": 1298,
+        "width": 36,
+        "height": 48
+      }
     },
     {
       "source": 1,
@@ -402,7 +473,175 @@
       "gate": "and-or-invert",
       "score": 0.304,
       "finder": "det-A, 2026-11-29",
-      "state": "not-checked"
+      "state": "rejected",
+      "comment": "pin number 9 under the shift register 12B, no symbol"
+    },
+    {
+      "source": 1,
+      "x": 525,
+      "y": 836,
+      "width": 91,
+      "height": 533,
+      "kind": "chip",
+      "code": "8A",
+      "type": "8160",
+      "readBy": "a person, 2026-12-24",
+      "score": 0,
+      "state": "added",
+      "comment": "comparator, type written in the box"
+    },
+    {
+      "source": 1,
+      "x": 1348,
+      "y": 719,
+      "width": 90,
+      "height": 240,
+      "kind": "chip",
+      "code": "2B",
+      "type": "74393",
+      "readBy": "a person, 2026-12-24",
+      "score": 0,
+      "state": "added",
+      "comment": "counter half, pins 1, 2 and 3-6; no type at the symbol, typed from the parts list (1 pk 74393, the only counter)"
+    },
+    {
+      "source": 1,
+      "x": 1346,
+      "y": 1044,
+      "width": 92,
+      "height": 238,
+      "kind": "chip",
+      "code": "2B",
+      "type": "74393",
+      "readBy": "a person, 2026-12-24",
+      "score": 0,
+      "state": "added",
+      "comment": "counter half, pins 13, 12 and 11-8; no type at the symbol, typed from the parts list (1 pk 74393, the only counter)"
+    },
+    {
+      "source": 1,
+      "x": 2057,
+      "y": 485,
+      "width": 480,
+      "height": 92,
+      "kind": "chip",
+      "code": "12B",
+      "type": "74164",
+      "readBy": "a person, 2026-12-24",
+      "score": 0,
+      "state": "added",
+      "comment": "shift register, type written in the box"
+    },
+    {
+      "source": 1,
+      "x": 2325,
+      "y": 956,
+      "width": 167,
+      "height": 122,
+      "kind": "chip",
+      "code": "10A",
+      "readBy": "a person, 2026-12-24",
+      "score": 0,
+      "state": "added",
+      "comment": "optocoupler, MCA 2-55 written above the box; the catalogue has no MCA 2-55 file, type left empty"
+    },
+    {
+      "source": 1,
+      "x": 731,
+      "y": 471,
+      "width": 47,
+      "height": 60,
+      "kind": "gate",
+      "code": "6B",
+      "type": "7438",
+      "readBy": "a person, 2026-12-24",
+      "score": 0,
+      "state": "added",
+      "comment": "kind: nand; open-collector NAND buffer, pointed box with a double line, the symbol of the 7438 in ND-13.003.01; the parts list has 1 pk 7438"
+    },
+    {
+      "source": 1,
+      "x": 2116,
+      "y": 230,
+      "width": 49,
+      "height": 52,
+      "kind": "gate",
+      "code": "12A",
+      "type": "7437",
+      "readBy": "a person, 2026-12-24",
+      "score": 0,
+      "state": "added",
+      "comment": "kind: nand; NAND buffer, pointed box, the symbol of the 7437 in ND-13.003.01; the parts list has 1 pk 7437"
+    },
+    {
+      "source": 1,
+      "x": 2116,
+      "y": 355,
+      "width": 55,
+      "height": 60,
+      "kind": "gate",
+      "code": "12A",
+      "type": "7437",
+      "readBy": "a person, 2026-12-24",
+      "score": 0,
+      "state": "added",
+      "comment": "kind: nand; NAND buffer, pointed box, the symbol of the 7437 in ND-13.003.01; the parts list has 1 pk 7437"
+    },
+    {
+      "source": 1,
+      "x": 2355,
+      "y": 237,
+      "width": 48,
+      "height": 60,
+      "kind": "gate",
+      "code": "12A",
+      "type": "7437",
+      "readBy": "a person, 2026-12-24",
+      "score": 0,
+      "state": "added",
+      "comment": "kind: nand; NAND buffer, pointed box, the symbol of the 7437 in ND-13.003.01; the parts list has 1 pk 7437"
+    },
+    {
+      "source": 1,
+      "x": 2354,
+      "y": 341,
+      "width": 55,
+      "height": 60,
+      "kind": "gate",
+      "code": "12A",
+      "type": "7437",
+      "readBy": "a person, 2026-12-24",
+      "score": 0,
+      "state": "added",
+      "comment": "kind: nand; NAND buffer, pointed box, the symbol of the 7437 in ND-13.003.01; the parts list has 1 pk 7437"
+    },
+    {
+      "source": 1,
+      "x": 731,
+      "y": 587,
+      "width": 33,
+      "height": 63,
+      "kind": "gate",
+      "code": "8B",
+      "type": "74132",
+      "readBy": "a person, 2026-12-24",
+      "score": 0,
+      "state": "added",
+      "comment": "kind: nand; Schmitt-trigger NAND, box with the top and bottom lines drawn past it, the symbol of the 74132 in ND-13.003.01; the parts list has 1 pk 74132"
+    },
+    {
+      "source": 1,
+      "x": 1199,
+      "y": 956,
+      "width": 33,
+      "height": 61,
+      "kind": "gate",
+      "code": "8B",
+      "type": "74132",
+      "readBy": "a person, 2026-12-24",
+      "score": 0,
+      "state": "added",
+      "comment": "kind: nand; Schmitt-trigger NAND, box with the top and bottom lines drawn past it, the symbol of the 74132 in ND-13.003.01; the parts list has 1 pk 74132"
     }
   ]
 }
