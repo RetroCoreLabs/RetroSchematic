@@ -37,19 +37,22 @@ namespace RetroSchematic.Tests
         public void ReadChipBoxes_PutsThePageReadersCodeAndTypeOnTheBoxes_AndKeepsAPersonsReading()
         {
             // a card nobody has checked yet: 2026-12-11 moved from 1057 to 1109, because Ronny checked
-            // every box of 1057 (round 1) and a checked box is left as it is; 1109 is checked in round 2
-            string card = Path.Combine(TestContext.CurrentContext.TestDirectory, "sheets", "nord-10", "1109-parallel-byte-output.rsc");
+            // every box of 1057 (round 1) and a checked box is left as it is; 1109 is checked in round 2.
+            // 2026-12-24 moved from 1109 to 1050: the boxes of 1109 are checked now (its box 3 is no
+            // longer the finder's box 1820,193 93x387). Card 1050 (sheet 2A50) is the worked example
+            // that the box review never touches, so its boxes stay not checked.
+            string card = Sheet2A50;
             SheetTools t = new(TestContext.CurrentContext.TestDirectory);
             t.OpenSheet(card, true);
-            // box 2 (9D, a 7451 by the reader) read by a person first: it must stay as the person left it
-            t.SetReviewBox(2, "not-checked", null, 0, 0, 0, 0, null, "9D", "7400");
+            // box 1 (15B, a 74157 by the reader) read by a person first: it must stay as the person left it
+            t.SetReviewBox(1, "not-checked", null, 0, 0, 0, 0, null, "15B", "7400");
             string r = t.ReadChipBoxes(1);
             Assert.That(r, Does.StartWith("Source page 1: "), r);
             Assert.That(r, Does.Contain(" left as they are"), r);
             string list = t.ListReviewBoxes();
-            Assert.That(list, Does.Contain("chip 9D 7400,"), list);
-            // box 3, a 74174, takes the reader's type
-            Assert.That(list, Does.Contain("box 1820,193 93x387, chip 5D 74174"), list);
+            Assert.That(list, Does.Contain("chip 15B 7400,"), list);
+            // box 5, a 74153, takes the reader's type
+            Assert.That(list, Does.Contain("box 2635,1449 94x364, chip 5D 74153"), list);
         }
 
         [Test]
