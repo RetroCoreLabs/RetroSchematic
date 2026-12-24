@@ -12,6 +12,7 @@ using Avalonia.Controls;
 using Avalonia.Interactivity;
 using Avalonia.Layout;
 using Avalonia.Platform.Storage;
+using RetroSchematic.Desktop.Controls;
 using RetroSchematic.Desktop.Themes;
 using RetroSchematic.Model;
 using RetroSchematic.Render;
@@ -402,22 +403,10 @@ namespace RetroSchematic.Desktop
 
         private static string? Clean(string? text) => string.IsNullOrWhiteSpace(text) ? null : text.Trim();
 
-        private static TextBox Box(string? text, string placeholder)
-        {
-            TextBox t = new() { Text = text ?? "", PlaceholderText = placeholder, TextWrapping = Avalonia.Media.TextWrapping.Wrap };
-            return t;
-        }
+        // the one copy is the facts editor's, which the web page has too
+        private static TextBox Box(string? text, string placeholder) => FactsEditor.Box(text, placeholder);
 
-        private static Grid Labelled(string label, Control c)
-        {
-            Grid g = new() { ColumnSpacing = 6 };
-            g.ColumnDefinitions.Add(new ColumnDefinition(new GridLength(80)));
-            g.ColumnDefinitions.Add(new ColumnDefinition(1, GridUnitType.Star));
-            TextBlock l = new() { Text = label, VerticalAlignment = VerticalAlignment.Center };
-            Grid.SetColumn(c, 1);
-            g.Children.Add(l);
-            g.Children.Add(c);
-            return g;
-        }
+        // the one copy is the facts editor's, which the web page has too
+        private static Grid Labelled(string label, Control c) => FactsEditor.Labelled(label, c);
     }
 }

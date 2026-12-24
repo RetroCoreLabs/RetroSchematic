@@ -147,6 +147,13 @@ namespace RetroSchematic.Browser
         private SignalPlotPanel? _plot;
         private BusPanel? _busPanel;
 
+        // in edit mode, in the right panel under Details: the picked signal's name, level, drive and
+        // pull-up, and the picked part's and pin's confidence and note. The fields and the work are
+        // the desktop program's own (FactsEditor); the two panels have the layout of its window's
+        private readonly StackPanel _signalFactsPanel = new() { IsVisible = false, Margin = new Thickness(0, 8, 0, 0), Spacing = 4 };
+        private readonly StackPanel _partFactsPanel = new() { IsVisible = false, Margin = new Thickness(0, 8, 0, 0), Spacing = 4 };
+        private readonly FactsEditor _facts;
+
         // the panel under the drawing that asks for something now (null when none does), and which
         // of the three it is
         private Control? _asking;
@@ -253,6 +260,21 @@ namespace RetroSchematic.Browser
         /// </summary>
         internal EditTool? Tool => _canvas.Tool;
 
+        /// <summary>
+        /// The editor of the picked signal's and part's facts (edit mode), for the tests.
+        /// </summary>
+        internal FactsEditor Facts => _facts;
+
+        /// <summary>
+        /// The panel with the picked signal's fields; visible in edit mode with a signal picked.
+        /// </summary>
+        internal StackPanel SignalFactsPanel => _signalFactsPanel;
+
+        /// <summary>
+        /// The panel with the picked part's and pin's fields; visible in edit mode with a part picked.
+        /// </summary>
+        internal StackPanel PartFactsPanel => _partFactsPanel;
+
         internal MainView(IPageData data)
         {
             _data = data;
@@ -274,6 +296,13 @@ namespace RetroSchematic.Browser
             PageTabs.Tools = tools;
 
             // the frame's tool row, in named groups as the desktop window has them (UI style guide section 18)
+            _facts = new FactsEditor(_signalFactsPanel, _partFactsPanel);
+            _facts.Said += OnFactsSaid;
+            _facts.ButtonMade += OnFactsButtonMade;
+            // under the Details rows, as in the desktop window: the frame's right panel is one
+            // scrolling area, so the fields are reached by scrolling down past the rows
+            RightStack.Children.Add(_signalFactsPanel);
+            RightStack.Children.Add(_partFactsPanel);
             RightStack.Children.Add(BuildBlockCard());
             RightStack.Children.Add(_boardInfo);
             Tools.AddGroup("Edit", false, _edit, _undo, _redo, _delete, _download);
@@ -795,6 +824,8 @@ namespace RetroSchematic.Browser
             if (!on && _canvas.Tool != null)
                 _canvas.Tool.Cancel();
             ShowEditButtons();
+            // the fact editors come with edit mode and go with it
+            ShowFacts(_session, _session.Selected);
             Status = on
                 ? "Edit mode. Changes stay in this page only: Download card saves the changed card file to this computer."
                 : (_session.Editor.Modified ? "Read-only again. The card has changes that are not downloaded yet." : "Read-only.");
@@ -961,6 +992,68 @@ namespace RetroSchematic.Browser
             Status = said;
             ShowEditButtons();
         }
+
+        // Fills the two fact editors for what is picked, or hides them: the signal's for a signal
+        // or anything of one, the part's for a part; both only in edit mode. The same rule as the
+        // desktop window's.
+        private void ShowFacts(SheetSession session, string owner)
+        {
+            string key = session.Editor.ReadOnly || owner.Length == 0 ? "" : session.SignalAt(owner);
+            Net? n = key.Length == 0 ? null : session.Editor.FindNetByKey(key);
+            _facts.ShowSignal(session, n, key);
+            _facts.ShowPart(session, owner);
+        }
+
+        /// <summary>
+        /// Saves the signal fields into the picked signal (the Save signal button).
+        /// </summary>
+        /// <returns>
+        /// True when every change was taken; false when one was refused (the status line says why).
+        /// </returns>
+        internal bool SaveSignalFacts() => AfterFactsSave(_facts.SaveSignal(_session));
+
+        /// <summary>
+        /// Saves the part's confidence and note into the picked part (the Save part button).
+        /// </summary>
+        /// <returns>
+        /// True when taken; false when refused (the status line says why).
+        /// </returns>
+        internal bool SavePartFacts() => AfterFactsSave(_facts.SavePart(_session));
+
+        /// <summary>
+        /// Saves the pin's confidence and note into the pin picked in the fields (the Save pin button).
+        /// </summary>
+        /// <returns>
+        /// True when taken; false when refused (the status line says why).
+        /// </returns>
+        internal bool SavePinFacts() => AfterFactsSave(_facts.SavePin(_session));
+
+        // a save that got as far as the card (taken or refused) brings the buttons up to date
+        private bool AfterFactsSave(bool taken)
+        {
+            if (_facts.Tried)
+                ShowEditButtons();
+            return taken;
+        }
+
+        private void OnFactsSaid(string text) => Status = text;
+
+        // each time the editor is filled it makes its save button anew
+        private void OnFactsButtonMade(string which, Button button)
+        {
+            if (which == FactsEditor.SignalButton)
+                button.Click += OnSaveSignal;
+            else if (which == FactsEditor.PartButton)
+                button.Click += OnSavePart;
+            else if (which == FactsEditor.PinButton)
+                button.Click += OnSavePin;
+        }
+
+        private void OnSaveSignal(object? sender, RoutedEventArgs e) => SaveSignalFacts();
+
+        private void OnSavePart(object? sender, RoutedEventArgs e) => SavePartFacts();
+
+        private void OnSavePin(object? sender, RoutedEventArgs e) => SavePinFacts();
 
         private void OnTurnRound(object? sender, RoutedEventArgs e) => TurnPickedChip(true);
 
@@ -1261,6 +1354,7 @@ namespace RetroSchematic.Browser
         // window's ShowDetails, without its editors (the page is read-only) and its simulation.
         private void ShowDetails(SheetSession session, string owner)
         {
+            ShowFacts(session, owner);
             if (owner.Length == 0)
             {
                 Details.ShowBoard(session.Editor.Root, ShowBoardInfo);

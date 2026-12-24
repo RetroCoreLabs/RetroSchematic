@@ -83,6 +83,11 @@
     <Compile Include="..\RetroSchematic.Desktop\Controls\AddPassivePanel.cs" Link="Desktop\Controls\AddPassivePanel.cs" />
     <Compile Include="..\RetroSchematic.Desktop\Controls\NewBusPanel.cs" Link="Desktop\Controls\NewBusPanel.cs" />
     <Compile Include="..\RetroSchematic.Desktop\Controls\MakeBlockPanel.cs" Link="Desktop\Controls\MakeBlockPanel.cs" />
+    <Compile Include="..\RetroSchematic.Desktop\Controls\FactsEditor.cs" Link="Desktop\Controls\FactsEditor.cs" />
+    <Compile Include="..\RetroSchematic.Desktop\Controls\FactsSaidHandler.cs" Link="Desktop\Controls\FactsSaidHandler.cs" />
+    <Compile Include="..\RetroSchematic.Desktop\Controls\FactsButtonHandler.cs" Link="Desktop\Controls\FactsButtonHandler.cs" />
+    <Compile Include="..\RetroSchematic.Desktop\Controls\SignalFactsFields.cs" Link="Desktop\Controls\SignalFactsFields.cs" />
+    <Compile Include="..\RetroSchematic.Desktop\Controls\PartFactsFields.cs" Link="Desktop\Controls\PartFactsFields.cs" />
     <Compile Include="..\RetroSchematic.Desktop\Controls\WaveView.cs" Link="Desktop\Controls\WaveView.cs" />
     <Compile Include="..\RetroSchematic.Desktop\UiFonts.cs" Link="Desktop\UiFonts.cs" />
   </ItemGroup>

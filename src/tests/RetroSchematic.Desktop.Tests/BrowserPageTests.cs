@@ -452,6 +452,103 @@ namespace RetroSchematic.Desktop.Tests
         }
 
         [AvaloniaTest]
+        public async Task EditMode_ASignalIsRenamed_AndItsDriveAndPullUpSet_WithTheFileRulesChecked()
+        {
+            FolderPageData data = new("?card=" + Card1050);
+            try
+            {
+                Window w = await ShowAsync(data);
+                MainView view = (MainView)w.Content!;
+                view.Session!.Select("net:BD0_0");
+                Assert.That(view.SignalFactsPanel.IsVisible, Is.False, "read-only: no editor");
+                ((ToggleButton)ButtonCalled(view, "Edit")).IsChecked = true;
+                Assert.That(view.SignalFactsPanel.IsVisible, Is.True, "edit mode brings the editor for what is picked");
+                Assert.That(view.Facts.SignalFacts.Drive.SelectedIndex, Is.EqualTo(4), "three-state bus");
+
+                // a pull-up on a three-state line: refused, with the reason on the status line
+                view.Facts.SignalFacts.PullUp.Text = "1k to +5V";
+                w.UpdateLayout();
+                Click(ButtonCalled(view, "Save signal"));
+                Assert.That(view.Status, Does.Contain("open-collector"));
+                Assert.That(view.Session.Editor.FindNetByKey("BD0_0")!.PullUp, Is.Null);
+
+                // open-collector shared with a pull-up, and renamed to active high
+                view.Facts.SignalFacts.Drive.SelectedIndex = 2;
+                view.Facts.SignalFacts.Name.Text = "DB0";
+                view.Facts.SignalFacts.Level.SelectedIndex = 0;
+                Assert.That(view.SaveSignalFacts(), Is.True, view.Status);
+                Assert.That(view.Status, Is.EqualTo("Saved signal DB0_1."));
+                Net n = view.Session.Editor.FindNetByKey("DB0_1")!;
+                Assert.That(n.Drive, Is.EqualTo(LineDrive.OpenCollector));
+                Assert.That(n.PullUp, Is.EqualTo("1k to +5V"));
+                Assert.That(view.Session.Selected, Is.EqualTo("net:DB0_1"), "the pick follows the rename");
+                Assert.That(view.Session.Editor.FindNetByKey("BD0_0"), Is.Null);
+                Click(ButtonCalled(view, "Undo"));
+                Assert.That(view.Session.Editor.FindNetByKey("DB0_1"), Is.Null, "the rename is its own undo step");
+                Assert.That(view.Session.Editor.FindNetByKey("BD0_0")!.PullUp, Is.EqualTo("1k to +5V"));
+
+                ((ToggleButton)ButtonCalled(view, "Edit")).IsChecked = false;
+                Assert.That(view.SignalFactsPanel.IsVisible, Is.False, "read-only again: the editor is gone");
+                w.Close();
+            }
+            finally
+            {
+                data.Remove();
+            }
+        }
+
+        [AvaloniaTest]
+        public async Task EditMode_APartsAndAPinsConfidenceAndNoteAreSet()
+        {
+            FolderPageData data = new("?card=" + Card1050);
+            try
+            {
+                Window w = await ShowAsync(data);
+                MainView view = (MainView)w.Content!;
+                ((ToggleButton)ButtonCalled(view, "Edit")).IsChecked = true;
+                view.Session!.Select("part:13E");
+                Assert.That(view.PartFactsPanel.IsVisible, Is.True);
+                Assert.That(view.SignalFactsPanel.IsVisible, Is.False, "a part is picked, no signal");
+                view.Facts.PartFacts.Confidence.SelectedIndex = 1;
+                view.Facts.PartFacts.Note.Text = "socketed";
+                w.UpdateLayout();
+                // the fields have a place in the right panel, under the Details rows (the panel is
+                // one scrolling area, in the desktop window too)
+                Assert.That(view.PartFactsPanel.Bounds.Height, Is.GreaterThan(100), "the fields have a place");
+                Assert.That(view.PartFactsPanel.Bounds.Y, Is.GreaterThan(view.FindControl<Control>("Details")!.Bounds.Y), "under Details");
+                Click(ButtonCalled(view, "Save part"));
+                Assert.That(view.Status, Is.EqualTo("Saved part 13E."));
+                Assert.That(view.Session.Editor.FindPart("13E")!.Confidence, Is.EqualTo(Confidence.Inferred));
+                Assert.That(view.Session.Editor.FindPart("13E")!.Note, Is.EqualTo("socketed"));
+
+                int at = -1;
+                for (int i = 0; i < view.Facts.PartFacts.Pin.ItemCount; i++)
+                {
+                    if (((string)view.Facts.PartFacts.Pin.Items[i]!).StartsWith("13E.4 ", StringComparison.Ordinal))
+                        at = i;
+                }
+                Assert.That(at, Is.GreaterThanOrEqualTo(0), "pin 13E.4 is in the list");
+                view.Facts.PartFacts.Pin.SelectedIndex = at;
+                view.Facts.PartFacts.PinConfidence.SelectedIndex = 2;
+                Click(ButtonCalled(view, "Save pin"));
+                Assert.That(view.Status, Is.EqualTo("Saved pin 13E.4."));
+                Net smn3 = view.Session.Editor.FindNet("SMN3")!;
+                Confidence c = Confidence.Read;
+                for (int i = 0; i < smn3.Pins.Count; i++)
+                {
+                    if (smn3.Pins[i].At == "13E.4")
+                        c = smn3.Pins[i].Confidence;
+                }
+                Assert.That(c, Is.EqualTo(Confidence.Open));
+                w.Close();
+            }
+            finally
+            {
+                data.Remove();
+            }
+        }
+
+        [AvaloniaTest]
         public async Task APhotoNamedInTheAddress_IsFetchedAndShown()
         {
             // entry 1 of the "show" picker is the drawing, 2 the card's one original page, 3 its first photo

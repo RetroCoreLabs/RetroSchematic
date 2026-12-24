@@ -568,7 +568,8 @@ namespace RetroSchematic.Desktop
         private string _editedSignal = "";
 
         private static readonly string[] s_sourceKinds = { "the drawing", "a manual", "a reading document", "inferred" };
-        private static readonly string[] s_confidences = { "read", "inferred", "open" };
+        // the one copy is the facts editor's, which the web page has too
+        private static readonly string[] s_confidences = FactsEditor.Confidences;
 
         /// <summary>
         /// Shows the signal's description, source and notes for editing when the sheet is in edit

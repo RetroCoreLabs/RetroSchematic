@@ -41,6 +41,8 @@ bottom row, theme button) is RetroFrame's, as in the desktop program.
 | **Passive part** (edit mode) | asks under the drawing for a resistor, capacitor, diode, strap, resistor pack or DIP switch: its type, its name or the part it serves, its value and tolerance |
 | **New bus** (edit mode) | asks under the drawing for the bus name and its signals (tick them, or tick by pattern such as `BD*_0`); after OK, click out the bus's path on the drawing, and click the last point again to finish |
 | **Make block** (edit mode) | makes a block from the picked parts (Ctrl-click them, or drag a box round them): asks under the drawing for the block's name and shows the ports it gets, each name editable |
+| The signal fields under Details (edit mode, a signal picked) | the signal's name, its subscript (1 = active when high, 0 = active when low), what drives the line and how sure that is, and its pull-up; **Save signal** stores them, and a change the card file's rules refuse is said on the status line |
+| The part fields under Details (edit mode, a part picked) | how sure the part's reading is and a note on it (**Save part**); for one of its pins, how sure that pin is and a note on it (**Save pin**) |
 | **Step** | starts the simulation of the card if none runs and moves time on by one step (10 ns); the wires take the colours of their values, and the bottom row says the time and how many signals are not known yet |
 | **Run**, **Pause** | lets time go on by itself, one step every 100 ms, and stops it; the values stay on the drawing |
 | A click on the drawing while simulating | on a connector pin or a signal: sets it to 1, the next click to 0; its signal is picked, and Details shows a **Simulation** card with the value and, for a signal that is not known, why |
@@ -80,9 +82,9 @@ right end.
 What the desktop program asks for in a dialog (a passive part, a new bus, a block), the page asks
 for in a panel under the drawing; it is the same panel, with the same rules and the same refusals.
 
-Not in the page: the editors in the desktop program's right panel (a signal's name, level, drive
-and pull-up; a part's and a pin's confidence and note; the list of a bus's signals), dissolving a
-block and moving its ports, importing pages and photos, and the review and reading tools.
+Not in the page: three editors of the desktop program's right panel (a signal's description,
+source and notes; the list of a bus's signals; a switch's setting), dissolving a block and moving
+its ports, importing pages and photos, and the review and reading tools.
 On a board photo the page draws the boxes of the chips
 read from the drawing, each at its place in the board's grid; the chips the desktop program finds
 in the photo itself are not marked (the finder is part of the page reader, which has no browser
@@ -134,7 +136,8 @@ therefore also built into the window tests (`tests/RetroSchematic.Desktop.Tests`
 file, linked in), and `BrowserPageTests` runs it there in a window without a display: the start
 and the card named in the address, a pick, the simulation with logic only, the signal plot and
 the bus panel, edit mode with Delete, Undo and Download card, turning a chip, fixing a wire path,
-adding a passive part, making a bus and clicking out its path, making a block, a photo, and the block ticks. The tests give the view the cards and the catalogue
+adding a passive part, making a bus and clicking out its path, making a block, renaming a signal
+and setting its drive and pull-up, a part's and a pin's confidence and note, a photo, and the block ticks. The tests give the view the cards and the catalogue
 from the repository through the same door a browser uses for the web server (`IPageData`).
 
 What only a browser has is not covered by those tests: the fetch over the network, the browser's
