@@ -17,6 +17,10 @@
       <ComboBox x:Name="Cards" MinWidth="380" VerticalAlignment="Center" Margin="0,0,8,0"
                 PlaceholderText="Loading the card list ..." SelectionChanged="OnCardPicked"/>
     </f:AppFrame.TitleSubject>
+    <!-- under the title row: the buttons, in named groups as in the desktop window; filled in code -->
+    <f:AppFrame.ToolRow>
+      <f:ToolRow x:Name="Tools"/>
+    </f:AppFrame.ToolRow>
     <!-- left: search, and the sheet's parts and signals -->
     <f:AppFrame.SidePanel>
       <DockPanel>
@@ -56,7 +60,10 @@
           <TextBlock Classes="section" Text="Details" VerticalAlignment="Center"/>
         </DockPanel>
         <ScrollViewer>
-          <c:DetailsPanel x:Name="Details" Margin="0,0,6,0"/>
+          <!-- the Details sections, and under them the board information when its button asks for it -->
+          <StackPanel x:Name="RightStack" Spacing="6" Margin="0,0,6,0">
+            <c:DetailsPanel x:Name="Details"/>
+          </StackPanel>
         </ScrollViewer>
       </DockPanel>
     </f:AppFrame.RightPanel>

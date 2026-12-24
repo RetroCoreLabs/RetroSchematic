@@ -22,7 +22,11 @@ bottom row, theme button) is RetroFrame's, as in the desktop program.
 | **Whole card** | every block of the card that holds chips, drawn on one plane |
 | Point at a chip on a board photo | its box, position, type and what it does (in the tip and the status line) |
 | Left click on a chip on a board photo | pick that chip, as a click on the drawing does; the photo stays in view |
-| **Chips** (shown with a board photo) | a box with its position code on every chip of the photo |
+| **Chips** (with a board photo in view) | a box with its position code on every chip of the photo |
+| **Corners** (with a board photo in view) | the board's outline on the photo; the status line says whether it is saved with the card or found in the picture |
+| **Board info...** in **Details** (nothing picked) | under it: the board's description, and a row for every original page and photo with a **Show** button |
+| **Edit** | the drawing takes changes, as in the desktop program's edit mode: drag a part to move it; **Undo** and **Redo** step back and forward |
+| **Download card** | the card as it is now, as a file in the browser's downloads, under the card's own file name |
 | **Parts** / **Signals** lists | pick by name: the same as a click on the drawing (a signal is traced), and the view moves to show it |
 | Search box | lists matching parts, signals and pins (write a pin as 11D.3) under **Found** |
 | A pin row or a signal row in **Details** | centre the drawing on that pin, or pick that signal |
@@ -32,8 +36,21 @@ bottom row, theme button) is RetroFrame's, as in the desktop program.
 | **Fit** | the whole drawing or picture in view |
 | The theme button in the bottom row | another theme |
 
-Not in the page: everything that changes a card (it is read-only), the simulation, the Board
-window, and the review and reading tools. On a board photo the page draws the boxes of the chips
+The buttons are in the tool row under the title row, in named groups as in the desktop program;
+a button that does not apply to what is in view is greyed out.
+
+A changed card is kept in the page only. Nothing is written to the web server, and a page cannot
+write to a disk: **Download card** is the one way out. The file it gives is written by the same
+code as the desktop program's Save, with the file's revision number raised by one. Put it over
+the same file in `src/sheets` of a checkout to keep the changes (and commit it there). The file
+names its pictures by their place beside it, so it belongs next to the card's own `-files` folder. Before the first download the page fetches the
+card's pictures it has not shown yet, because a save checks that every linked picture is there.
+Opening another card, or loading the page again, drops changes that were not downloaded.
+
+Not in the page: the desktop program's dialogs and editors for changing a card (placing parts,
+drawing wires, the part and signal editors, importing pages and photos; edit mode here takes
+what the drawing itself takes with the mouse), the simulation, and the review and reading tools.
+On a board photo the page draws the boxes of the chips
 read from the drawing, each at its place in the board's grid; the chips the desktop program finds
 in the photo itself are not marked (the finder is part of the page reader, which has no browser
 build), and neither are the edge fingers and the grid lines. The whole-card view has no list to

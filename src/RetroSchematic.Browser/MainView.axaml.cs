@@ -72,10 +72,22 @@ namespace RetroSchematic.Browser
         private readonly ToggleButton _wholeCard = new() { Content = "Whole card", VerticalAlignment = VerticalAlignment.Center };
 
         // on the drawing of a card with blocks: back out of the block that was opened by a double click
-        private readonly Button _up = new() { Content = "Up one level", VerticalAlignment = VerticalAlignment.Center, IsVisible = false };
+        private readonly Button _up = new() { Content = "Up one level", VerticalAlignment = VerticalAlignment.Center, IsEnabled = false };
+
+        // on the drawing: edit mode, its undo and redo, and the changed card as a download
+        private readonly ToggleButton _edit = new() { Content = "Edit", VerticalAlignment = VerticalAlignment.Center };
+        private readonly Button _undo = new() { Content = "Undo", VerticalAlignment = VerticalAlignment.Center, IsEnabled = false };
+        private readonly Button _redo = new() { Content = "Redo", VerticalAlignment = VerticalAlignment.Center, IsEnabled = false };
+        private readonly Button _download = new() { Content = "Download card", VerticalAlignment = VerticalAlignment.Center, IsEnabled = false };
 
         // on a board photo: draw the box of every chip, not only the one under the pointer and the one picked
-        private readonly ToggleButton _chips = new() { Content = "Chips", VerticalAlignment = VerticalAlignment.Center, IsVisible = false };
+        private readonly ToggleButton _chips = new() { Content = "Chips", VerticalAlignment = VerticalAlignment.Center, IsEnabled = false };
+
+        // on a board photo: draw the board's outline, the four corners the chip boxes are placed from
+        private readonly ToggleButton _corners = new() { Content = "Corners", VerticalAlignment = VerticalAlignment.Center, IsEnabled = false };
+
+        // where the outline of the photo shown came from: saved with the card, found in the picture, or the whole picture
+        private string _cornersFrom = "";
         private readonly SchematicCanvas _canvas = new();
         private readonly ImageView _image = new() { IsVisible = false };
 
@@ -93,6 +105,10 @@ namespace RetroSchematic.Browser
         // true while the code fills or selects in a list or the tabs, so that is not taken for a pick
         private bool _syncingLists;
         private bool _settingWholeCard;
+        private bool _settingEdit;
+
+        // under the Details sections: the board information, shown by the Board info button
+        private readonly BoardInfoPanel _boardInfo = new();
         private bool _fillingTabs;
         private bool _navigating;
 
@@ -134,17 +150,24 @@ namespace RetroSchematic.Browser
             _drawingPage.Children.Add(_canvas);
             _drawingPage.Children.Add(_image);
 
-            // at the right end of the tab strip: what the tab shows, and Fit
+            // at the right end of the tab strip: what the tab shows (the drawing, an original page, a photo)
             StackPanel tools = new() { Orientation = Orientation.Horizontal, Spacing = 8, Margin = new Thickness(8, 0) };
-            tools.Children.Add(_up);
-            tools.Children.Add(_wholeCard);
             tools.Children.Add(_shows);
-            tools.Children.Add(_chips);
+            PageTabs.Tools = tools;
+
+            // the frame's tool row, in named groups as the desktop window has them (UI style guide section 18)
+            RightStack.Children.Add(_boardInfo);
+            Tools.AddGroup("Edit", false, _edit, _undo, _redo, _download);
+            Tools.AddGroup("Blocks", false, _up, _wholeCard);
+            Tools.AddGroup("On photos", false, _chips, _corners);
+            ToolTip.SetTip(_corners, "Draw the board's outline on the photo: the four corners the chip boxes are placed from");
+            Tools.AddGroup("Zoom", false, _fit);
+            ToolTip.SetTip(_chips, "Draw a box on every chip of the board photo");
             ToolTip.SetTip(_wholeCard, "Every block of the card drawn on one plane");
             ToolTip.SetTip(_up, "Leave the block shown and go back to the level above it");
-            tools.Children.Add(_fit);
-            ToolTip.SetTip(_chips, "Draw a box on every chip of the board photo");
-            PageTabs.Tools = tools;
+            ToolTip.SetTip(_edit, "Let the drawing take changes. Nothing is saved on the web: Download card gives the changed file");
+            ToolTip.SetTip(_download, "Save the card as it is now to this computer's downloads");
+            ToolTip.SetTip(_fit, "The whole drawing or picture in view");
             PageTabs.Open(DrawingTab, "Drawing", _drawingPage, userCanClose: false);
             PageTabs.Selected += OnPageTabPicked;
 
@@ -152,6 +175,11 @@ namespace RetroSchematic.Browser
             _fit.Click += OnFit;
             _chips.IsCheckedChanged += OnChipsToggled;
             _wholeCard.IsCheckedChanged += OnWholeCardToggled;
+            _corners.IsCheckedChanged += OnCornersToggled;
+            _edit.IsCheckedChanged += OnEditToggled;
+            _undo.Click += OnUndo;
+            _redo.Click += OnRedo;
+            _download.Click += OnDownload;
             _up.Click += OnUp;
             _canvas.InstanceOpened += OnInstanceOpened;
             _image.PictureMoved += OnPhotoMoved;
@@ -314,6 +342,7 @@ namespace RetroSchematic.Browser
             {
                 _session.SelectionChanged -= OnSelectionChanged;
                 _session.DrawingChanged -= OnDrawingChanged;
+                _session.Editor.Changed -= OnCardChanged;
                 _session.PageChanged -= OnPageChanged;
             }
             _session = session;
@@ -323,9 +352,17 @@ namespace RetroSchematic.Browser
             _settingWholeCard = true;
             _wholeCard.IsChecked = false;
             _settingWholeCard = false;
-            _up.IsVisible = false;
+            _up.IsEnabled = false;
             session.SelectionChanged += OnSelectionChanged;
             session.DrawingChanged += OnDrawingChanged;
+            session.Editor.Changed += OnCardChanged;
+            // the board information shown belongs to the card before
+            _boardInfo.Hide();
+            // a card just opened is read-only
+            _settingEdit = true;
+            _edit.IsChecked = false;
+            _settingEdit = false;
+            ShowEditButtons();
             session.PageChanged += OnPageChanged;
             _canvas.Session = session;
             FillPageTabs();
@@ -539,6 +576,113 @@ namespace RetroSchematic.Browser
             _syncingLists = false;
         }
 
+        // The Edit button: the drawing takes changes (edit mode), or refuses every change (read-only).
+        // The same switch as the desktop window's edit mode, without its dialogs and editors.
+        private void OnEditToggled(object? sender, RoutedEventArgs e)
+        {
+            if (_settingEdit || _session == null)
+                return;
+            bool on = _edit.IsChecked == true;
+            _session.SetEditMode(on);
+            if (!on && _canvas.Tool != null)
+                _canvas.Tool.Cancel();
+            ShowEditButtons();
+            Status = on
+                ? "Edit mode. Changes stay in this page only: Download card saves the changed card file to this computer."
+                : (_session.Editor.Modified ? "Read-only again. The card has changes that are not downloaded yet." : "Read-only.");
+        }
+
+        private void OnUndo(object? sender, RoutedEventArgs e)
+        {
+            _canvas.Tool?.Undo();
+            OnToolMessage(_canvas.Tool?.Message ?? "");
+        }
+
+        private void OnRedo(object? sender, RoutedEventArgs e)
+        {
+            _canvas.Tool?.Redo();
+            OnToolMessage(_canvas.Tool?.Message ?? "");
+        }
+
+        // Download card: the card is saved to its in-memory file by the same code as the desktop
+        // program's Save (checked by reading it back), and that file's text goes to the browser as
+        // a download under the card's own file name.
+        private async void OnDownload(object? sender, RoutedEventArgs e)
+        {
+            if (_session == null || _session.SheetPath == null)
+                return;
+            SheetSession session = _session;
+            _download.IsEnabled = false;
+            try
+            {
+                // Save checks that every picture the card links to is where the card says, as it
+                // does on a disk. The page fetches a picture only when it is shown, so the ones not
+                // shown yet are fetched first; Save then runs unchanged.
+                await FetchLinkedFilesAsync(session);
+                if (session != _session)
+                    return;
+                session.Editor.Save(session.SheetPath!);
+                string text = File.ReadAllText(session.SheetPath!);
+                string name = Path.GetFileName(session.SheetPath!);
+                BrowserFiles.Download(name, text);
+                Status = name + " handed to the browser as a download (" + (text.Length / 1024).ToString(CultureInfo.InvariantCulture)
+                    + " KB, file revision " + (session.Editor.Root.File?.Revision ?? 0).ToString(CultureInfo.InvariantCulture)
+                    + "). Put it over the same file in the repository's sheets folder to keep the changes.";
+            }
+            catch (Exception ex) when (ex is SheetEditException || ex is NetlistException || ex is IOException || ex is HttpRequestException)
+            {
+                Status = "The card could not be saved for download: " + ex.Message;
+            }
+            finally
+            {
+                // the button was greyed while the pictures were fetched; back to what the card's state says
+                ShowEditButtons();
+            }
+        }
+
+        // Fetches every original page and photo the card links to that is not in the page's memory yet.
+        private async Task FetchLinkedFilesAsync(SheetSession session)
+        {
+            Netlist n = session.Editor.Root;
+            List<string> files = new();
+            for (int i = 0; n.Sources != null && i < n.Sources.Count; i++)
+                files.Add(n.Sources[i].File);
+            for (int i = 0; n.Photos != null && i < n.Photos.Count; i++)
+                files.Add(n.Photos[i].File);
+            for (int i = 0; i < files.Count; i++)
+            {
+                string? path = session.Editor.Files.PathOf(files[i]);
+                if (path == null)
+                    continue;
+                path = path.Replace('\\', '/');
+                if (File.Exists(path))
+                    continue;
+                Status = "Fetching the card's pictures before saving: " + (i + 1).ToString(CultureInfo.InvariantCulture) + " of "
+                    + files.Count.ToString(CultureInfo.InvariantCulture) + " ...";
+                await FetchToFileAsync(path);
+            }
+        }
+
+        // The card was changed, or a change was undone: the buttons follow.
+        private void OnCardChanged(SheetEditor editor)
+        {
+            ShowEditButtons();
+        }
+
+        // The buttons stay in the tool row and are greyed out when they do not apply, as in the desktop
+        // window. Undo and Redo work in edit mode when there is something to undo or redo; Download card
+        // works in edit mode, and after it for as long as the card has changes that were not downloaded.
+        private void ShowEditButtons()
+        {
+            bool drawing = _canvas.IsVisible;
+            bool on = _session != null && _session.EditMode;
+            bool changed = _session != null && _session.Editor.Modified;
+            _edit.IsEnabled = drawing;
+            _undo.IsEnabled = drawing && on && _session!.Editor.CanUndo;
+            _redo.IsEnabled = drawing && on && _session!.Editor.CanRedo;
+            _download.IsEnabled = drawing && (on || changed);
+        }
+
         // The Whole card button: every block of the card on one plane, or back to the card's drawing.
         private void OnWholeCardToggled(object? sender, RoutedEventArgs e)
         {
@@ -587,7 +731,7 @@ namespace RetroSchematic.Browser
         private void OnDrawingChanged(SheetSession session)
         {
             // inside a block there is a way back up (Back, Forward and a pick on a photo change the level too)
-            _up.IsVisible = _canvas.IsVisible && session.Editor.LevelPath.Count > 0 && !session.WholeCard;
+            _up.IsEnabled = _canvas.IsVisible && session.Editor.LevelPath.Count > 0 && !session.WholeCard;
             // the drawn pages belong to the top level: inside a block there is one Drawing tab
             FillPageTabs();
             FillLists();
@@ -600,7 +744,7 @@ namespace RetroSchematic.Browser
         {
             if (owner.Length == 0)
             {
-                Details.ShowBoard(session.Editor.Root, BoardWindowNotHere);
+                Details.ShowBoard(session.Editor.Root, ShowBoardInfo);
                 return;
             }
             if (owner.StartsWith(SideRows.SwitchOwner, StringComparison.Ordinal) && session.Editor.FindSwitch(owner.Substring(SideRows.SwitchOwner.Length)) is SwitchBlock sw)
@@ -626,10 +770,28 @@ namespace RetroSchematic.Browser
                 Details.ShowText("Details", session.Describe());
         }
 
-        // The Details panel's button into the Board window, which the web page does not have yet.
-        private void BoardWindowNotHere()
+        // The Details panel's Board info button: the board's description and a row per original page
+        // and photo, under the Details sections. Read-only; the desktop's Board window also edits them.
+        private void ShowBoardInfo()
         {
-            Status = "The Board window is not in the web page yet; it is in the desktop program.";
+            if (_session == null)
+                return;
+            _boardInfo.Show(_session.Editor.Root, OnBoardInfoShow);
+            Status = "Board info: " + _boardInfo.PageRows.ToString(CultureInfo.InvariantCulture) + " original page(s), "
+                + _boardInfo.PhotoRows.ToString(CultureInfo.InvariantCulture) + " photo(s). Show opens one.";
+        }
+
+        // A row's Show button in the board information: the same as picking it in the Show picker.
+        private void OnBoardInfoShow(string file)
+        {
+            for (int i = 0; i < _showFiles.Count; i++)
+            {
+                if (_showFiles[i] == file)
+                {
+                    _shows.SelectedIndex = i;
+                    return;
+                }
+            }
         }
 
         private void OnBack(object? sender, RoutedEventArgs e) => Navigate(back: true);
@@ -768,8 +930,9 @@ namespace RetroSchematic.Browser
 
             _canvas.IsVisible = false;
             _image.IsVisible = true;
-            _wholeCard.IsVisible = false;
-            _up.IsVisible = false;
+            _wholeCard.IsEnabled = false;
+            _up.IsEnabled = false;
+            ShowEditButtons();
             Dispatcher.UIThread.Post(_image.Fit, DispatcherPriority.Loaded);
             Status = _opened + "   |   " + file + ": " + (size / 1024).ToString(CultureInfo.InvariantCulture) + " KB, fetched in " + Ms(fetched)
                 + ", decoded in " + Ms(decoded) + (_image.Bitmap == null ? ". " + _image.EmptyText : ", "
@@ -811,7 +974,9 @@ namespace RetroSchematic.Browser
             _image.Outline = null;
             _image.HotRef = null;
             ToolTip.SetTip(_image, null);
-            _chips.IsVisible = false;
+            _chips.IsEnabled = false;
+            _corners.IsEnabled = false;
+            _cornersFrom = "";
             Netlist n = session.Editor.Root;
             BoardPhoto? photo = null;
             for (int i = 0; n.Photos != null && i < n.Photos.Count && photo == null; i++)
@@ -830,9 +995,13 @@ namespace RetroSchematic.Browser
             PhotoScale? scale = from == PhotoBoard.Saved ? photo.Scale : null;
             _photoBoxes = PcbOverlay.Build(n, _template, corners, photo.Side == BoardSide.Solder, scale);
             _image.Boxes = _photoBoxes;
+            _image.Outline = corners;
+            _image.ShowOutline = _corners.IsChecked == true;
+            _cornersFrom = from;
+            _corners.IsEnabled = true;
             _image.ShowBoxes = _chips.IsChecked == true;
             _image.PickedRef = session.Selected.StartsWith("part:", StringComparison.Ordinal) ? session.PartRefOf(session.Selected) : "";
-            _chips.IsVisible = _photoBoxes.Count > 0;
+            _chips.IsEnabled = _photoBoxes.Count > 0;
             return " " + _photoBoxes.Count.ToString(CultureInfo.InvariantCulture) + " chip boxes, board outline " + from
                 + (from == PhotoBoard.Saved ? "" : " (may be off)") + ": point at a chip for its name, click to pick it.";
         }
@@ -842,6 +1011,17 @@ namespace RetroSchematic.Browser
         {
             _image.ShowBoxes = _chips.IsChecked == true;
             _image.InvalidateVisual();
+        }
+
+        // The Corners button: the board's outline drawn on the photo, with where it came from.
+        private void OnCornersToggled(object? sender, RoutedEventArgs e)
+        {
+            _image.ShowOutline = _corners.IsChecked == true;
+            _image.InvalidateVisual();
+            if (_corners.IsChecked == true && _cornersFrom.Length > 0)
+                Status = _cornersFrom == PhotoBoard.Saved ? "Board outline on this photo: the corners saved with the card."
+                    : _cornersFrom == PhotoBoard.Found ? "Board outline on this photo: found in the picture by the program, not saved with the card."
+                    : "No board outline is saved for this photo and none was found in it: the whole picture is used.";
         }
 
         // The pointer moved over the picture: the chip box under it is drawn and named.
@@ -876,11 +1056,14 @@ namespace RetroSchematic.Browser
         // Shows the drawing control and hides the picture view.
         private void ShowDrawing()
         {
-            _wholeCard.IsVisible = true;
-            _up.IsVisible = _session != null && _session.Editor.LevelPath.Count > 0 && !_session.WholeCard;
-            _chips.IsVisible = false;
             _image.IsVisible = false;
             _canvas.IsVisible = true;
+            _chips.IsEnabled = false;
+            _corners.IsEnabled = false;
+            _wholeCard.IsEnabled = true;
+            _up.IsEnabled = _session != null && _session.Editor.LevelPath.Count > 0 && !_session.WholeCard;
+            // after the drawing control is visible again: the edit buttons belong to the drawing
+            ShowEditButtons();
         }
 
         // The Fit button: the whole drawing, or the whole picture, in view.
