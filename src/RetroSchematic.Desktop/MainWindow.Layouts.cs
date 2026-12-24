@@ -8,6 +8,7 @@ using System.Collections.Generic;
 using Avalonia.Controls;
 using Avalonia.Interactivity;
 using RetroSchematic.Model;
+using RetroSchematic.Desktop.Controls;
 using RetroSchematic.Render;
 
 namespace RetroSchematic.Desktop
@@ -25,7 +26,7 @@ namespace RetroSchematic.Desktop
         /// <param name="name">
         /// The layout's name.
         /// </param>
-        public void ChooseLayout(string name) => LayoutStep(e => e.ChooseLayout(name), "Layout shown: ");
+        public void ChooseLayout(string name) => LayoutStep(s => LayoutActions.Choose(s, name));
 
         /// <summary>
         /// Adds a layout with no places (everything drawn automatically) and shows it.
@@ -33,7 +34,7 @@ namespace RetroSchematic.Desktop
         /// <param name="name">
         /// The new layout's name.
         /// </param>
-        public void AddLayout(string name) => LayoutStep(e => e.AddLayout(name), "New layout shown, every place drawn automatically: ");
+        public void AddLayout(string name) => LayoutStep(s => LayoutActions.Add(s, name));
 
         /// <summary>
         /// Copies the layout shown under a new name and shows the copy.
@@ -41,7 +42,7 @@ namespace RetroSchematic.Desktop
         /// <param name="name">
         /// The copy's name.
         /// </param>
-        public void CopyLayout(string name) => LayoutStep(e => e.CopyLayout(name), "Copy shown: ");
+        public void CopyLayout(string name) => LayoutStep(s => LayoutActions.Copy(s, name));
 
         /// <summary>
         /// Renames the layout shown.
@@ -49,12 +50,12 @@ namespace RetroSchematic.Desktop
         /// <param name="newName">
         /// The new name.
         /// </param>
-        public void RenameLayout(string newName) => LayoutStep(e => e.RenameLayout(e.ShownLayout, newName), "Layout renamed: ");
+        public void RenameLayout(string newName) => LayoutStep(s => LayoutActions.Rename(s, newName));
 
         /// <summary>
         /// Deletes the layout shown and shows its neighbour.
         /// </summary>
-        public void DeleteLayout() => LayoutStep(e => e.DeleteLayout(e.ShownLayout), "Layout deleted; shown: ");
+        public void DeleteLayout() => LayoutStep(LayoutActions.Delete);
 
         // the Layout submenu, made again from the sheet's layouts
         private void FillLayoutMenu()
@@ -122,23 +123,16 @@ namespace RetroSchematic.Desktop
 
         private void OnDeleteLayout(object? sender, RoutedEventArgs e) => DeleteLayout();
 
-        // runs one change; a refusal is said in the status line
-        private void LayoutStep(LayoutChange change, string done)
+        // runs one change (LayoutActions, the one copy the web page uses too); what was done, or
+        // the refusal, is said in the status line
+        private void LayoutStep(LayoutChange change)
         {
             if (_session == null)
                 return;
-            try
-            {
-                change(_session.Editor);
-                StatusText.Text = done + _session.Editor.ShownLayout + ".";
-            }
-            catch (SheetEditException ex)
-            {
-                StatusText.Text = ex.Message;
-            }
+            StatusText.Text = change(_session);
             ShowEditState();
         }
 
-        private delegate void LayoutChange(SheetEditor editor);
+        private delegate string LayoutChange(SheetSession session);
     }
 }

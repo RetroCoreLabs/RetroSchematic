@@ -16,6 +16,7 @@ using Avalonia.Interactivity;
 using Avalonia.Layout;
 using Avalonia.Media;
 using Avalonia.Media.Imaging;
+using RetroSchematic.Desktop.Controls;
 using RetroSchematic.Model;
 using RetroSchematic.Render;
 
@@ -282,11 +283,10 @@ namespace RetroSchematic.Desktop
             if (_session == null || !CardPages.HasPages(_session.Editor.Root))
                 return;
             bool split = _session.Editor.Root.PageLayout != PageLayoutMode.Split;
-            _session.SetPageLayout(split ? PageLayoutMode.Split : PageLayoutMode.AsOriginal);
+            // the change and the words are EditActions', the one copy the web page uses too
+            string done = EditActions.SplitPages(_session, split);
             FillPageTabs();
-            StatusText.Text = split
-                ? "Crowded pages are split automatically: " + _session.PageCount.ToString(CultureInfo.InvariantCulture) + " drawn pages."
-                : "One drawn page per original page.";
+            StatusText.Text = done;
         }
 
         /// <summary>

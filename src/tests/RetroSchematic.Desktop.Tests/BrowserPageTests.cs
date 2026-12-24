@@ -878,6 +878,84 @@ namespace RetroSchematic.Desktop.Tests
         }
 
         [AvaloniaTest]
+        public async Task SplitPages_DrawsACrowdedPageAsSeveral_AndBackAgain()
+        {
+            FolderPageData data = new("?card=" + Card1050);
+            try
+            {
+                Window w = await ShowAsync(data);
+                MainView view = (MainView)w.Content!;
+                ToggleButton split = (ToggleButton)ButtonCalled(view, "Split pages");
+                Assert.That(split.IsEnabled, Is.True, "card 1050 has a pages list");
+                Assert.That(split.IsChecked, Is.False);
+
+                split.IsChecked = true;
+                Assert.That(view.Session!.Editor.Root.PageLayout, Is.EqualTo(PageLayoutMode.Split));
+                Assert.That(view.Status, Is.EqualTo("Crowded pages are split automatically: " + view.Session.PageCount + " drawn pages."));
+                Assert.That(split.IsChecked, Is.True);
+
+                split.IsChecked = false;
+                Assert.That(view.Session.Editor.Root.PageLayout, Is.Not.EqualTo(PageLayoutMode.Split));
+                Assert.That(view.Status, Is.EqualTo("One drawn page per original page."));
+                w.Close();
+            }
+            finally
+            {
+                data.Remove();
+            }
+        }
+
+        [AvaloniaTest]
+        public async Task Layouts_AreShownAddedRenamedAndDeleted()
+        {
+            FolderPageData data = new("?card=" + Card1050);
+            try
+            {
+                Window w = await ShowAsync(data);
+                MainView view = (MainView)w.Content!;
+                // read-only: a layout is drawing only
+                Click(ButtonCalled(view, "Layouts"));
+                w.UpdateLayout();
+                ComboBox shown = Above<LayoutsPanel>(ButtonCalled(view, "New empty layout")).Shown;
+                TextBox name = Above<LayoutsPanel>(shown).NameField;
+                string first = view.Session!.Editor.ShownLayout;
+                Assert.That(shown.SelectedItem, Is.EqualTo(first));
+                Assert.That(shown.ItemCount, Is.EqualTo(1));
+                Assert.That(ButtonCalled(view, "Delete this layout").IsEnabled, Is.False, "a sheet keeps at least one layout");
+
+                name.Text = "auto";
+                Click(ButtonCalled(view, "New empty layout"));
+                Assert.That(view.Status, Is.EqualTo("New layout shown, every place drawn automatically: auto."));
+                Assert.That(shown.ItemCount, Is.EqualTo(2));
+                Assert.That(shown.SelectedItem, Is.EqualTo("auto"));
+
+                // a name that is taken is refused, in the card's own words
+                Click(ButtonCalled(view, "Copy this layout"));
+                Assert.That(view.Session.Editor.LayoutNames.Count, Is.EqualTo(2), view.Status);
+
+                name.Text = "second";
+                Click(ButtonCalled(view, "Rename this layout"));
+                Assert.That(view.Status, Is.EqualTo("Layout renamed: second."));
+                Assert.That(shown.SelectedItem, Is.EqualTo("second"));
+
+                shown.SelectedIndex = 0;
+                Assert.That(view.Session.Editor.ShownLayout, Is.EqualTo(first));
+                Assert.That(view.Status, Is.EqualTo("Layout shown: " + first + "."));
+
+                shown.SelectedIndex = 1;
+                w.UpdateLayout();
+                Click(ButtonCalled(view, "Delete this layout"));
+                Assert.That(view.Session.Editor.LayoutNames, Is.EqualTo(new List<string> { first }), view.Status);
+                Assert.That(shown.ItemCount, Is.EqualTo(1));
+                w.Close();
+            }
+            finally
+            {
+                data.Remove();
+            }
+        }
+
+        [AvaloniaTest]
         public async Task ScanBehind_FetchesTheOriginalPageAndDrawsItUnderTheDrawing()
         {
             FolderPageData data = new("?card=" + Card1050);

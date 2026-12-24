@@ -5,6 +5,7 @@
 //
 
 using System;
+using System.Globalization;
 using RetroSchematic.Model;
 using RetroSchematic.Render;
 
@@ -13,10 +14,31 @@ namespace RetroSchematic.Desktop.Controls
     /// <summary>
     /// The edit actions that need no dialog, with the words for the status line: turn the picked
     /// chip, fix the picked signal's wire path or route it automatically again, dissolve a block,
-    /// and move a port of a block. One copy for the desktop window and the web page.
+    /// move a port of a block, and split a card's crowded pages. One copy for the desktop window and the web page.
     /// </summary>
     public static class EditActions
     {
+        /// <summary>
+        /// Draws the crowded pages of a card with pages as several drawn pages, or goes back to
+        /// one drawn page for each original page. Kept in the card.
+        /// </summary>
+        /// <param name="session">
+        /// The sheet shown; a card with a pages list.
+        /// </param>
+        /// <param name="split">
+        /// True to split the crowded pages.
+        /// </param>
+        /// <returns>
+        /// What was done.
+        /// </returns>
+        public static string SplitPages(SheetSession session, bool split)
+        {
+            session.SetPageLayout(split ? PageLayoutMode.Split : PageLayoutMode.AsOriginal);
+            return split
+                ? "Crowded pages are split automatically: " + session.PageCount.ToString(CultureInfo.InvariantCulture) + " drawn pages."
+                : "One drawn page per original page.";
+        }
+
         /// <summary>
         /// Turns the picked chip round by hand (true), never turns it (false), or lets the layout
         /// decide (null). One undo step; kept in the layout shown.

@@ -104,6 +104,10 @@ namespace RetroSchematic.Browser
         // the desktop program's exports, each handed to the browser as a download
         private readonly Button _export = new() { Content = "Export", VerticalAlignment = VerticalAlignment.Center, IsEnabled = false };
 
+        // the sheet's layouts (the desktop program's Layout menu), in a panel under the drawing
+        private readonly Button _layouts = new() { Content = "Layouts", VerticalAlignment = VerticalAlignment.Center, IsEnabled = false };
+        private LayoutsPanel? _layoutsPanel;
+
         // the desktop program's View switches: what the drawing shows
         private readonly ToggleButton _modern = new() { Content = "Modern symbols", VerticalAlignment = VerticalAlignment.Center, IsEnabled = false };
         private readonly ToggleButton _pinNumbers = new() { Content = "Pin numbers", VerticalAlignment = VerticalAlignment.Center, IsEnabled = false };
@@ -112,6 +116,7 @@ namespace RetroSchematic.Browser
         private readonly ToggleButton _supplyPorts = new() { Content = "Supply ports", VerticalAlignment = VerticalAlignment.Center, IsEnabled = false };
         private readonly ToggleButton _showBuses = new() { Content = "Buses", VerticalAlignment = VerticalAlignment.Center, IsEnabled = false };
         private readonly ToggleButton _scanBehind = new() { Content = "Scan behind", VerticalAlignment = VerticalAlignment.Center, IsEnabled = false };
+        private readonly ToggleButton _splitPages = new() { Content = "Split pages", VerticalAlignment = VerticalAlignment.Center, IsEnabled = false };
 
         // the original page drawn faded under the drawing, and which of the card's pages it is (-1: none)
         private Bitmap? _scan;
@@ -398,7 +403,9 @@ namespace RetroSchematic.Browser
             Tools.AddGroup("Place chip", false, _placeType);
             Tools.AddGroup("Picked", false, _turn, _fixWire, _freeWire);
             Tools.AddGroup("Add", false, _drawWire, _passive, _newBus, _makeBlock);
-            Tools.AddGroup("Card", false, _boardFacts, _export);
+            Tools.AddGroup("Card", false, _boardFacts, _export, _layouts);
+            ToolTip.SetTip(_layouts, "The sheet's layouts: show another set of places for the parts and wires, or add, copy, rename or delete one");
+            _layouts.Click += OnLayouts;
             ToolTip.SetTip(_export, "The drawing as an SVG or PNG picture, or the card for KiCad, Logisim or Verilog: a file in the browser's downloads");
             MenuFlyout exportMenu = new();
             exportMenu.Items.Add(ExportItem("Drawing as SVG", OnExportSvg));
@@ -433,7 +440,9 @@ namespace RetroSchematic.Browser
             ToolTip.SetTip(_undo, "Take back the last change");
             ToolTip.SetTip(_redo, "Make the change taken back again");
             Tools.AddGroup("Blocks", false, _up, _wholeCard);
-            Tools.AddGroup("View", false, _modern, _pinNumbers, _positions, _portArrows, _supplyPorts, _showBuses, _scanBehind);
+            Tools.AddGroup("View", false, _modern, _pinNumbers, _positions, _portArrows, _supplyPorts, _showBuses, _scanBehind, _splitPages);
+            ToolTip.SetTip(_splitPages, "Draw a crowded page as several drawn pages; off draws one page for each original page");
+            _splitPages.IsCheckedChanged += OnSplitPages;
             ToolTip.SetTip(_scanBehind, "Draw the original page faded behind the drawing, to compare the two");
             _scanBehind.IsCheckedChanged += OnScanBehind;
             ToolTip.SetTip(_modern, "Draw the gates with modern symbols; off draws them as Norsk Data did in 1976");
@@ -1075,15 +1084,23 @@ namespace RetroSchematic.Browser
             _acceptRows.IsEnabled = photo && on && _grid.IsChecked == true && _shownPhoto!.Side == BoardSide.Component && !_photoEdit.RowsStored;
             bool card = _session != null && drawing;
             _scanBehind.IsEnabled = card;
+            // only a card with a pages list has pages to split (the desktop window's rule)
+            bool paged = card && CardPages.HasPages(_session!.Editor.Root);
+            _settingView = true;
+            _splitPages.IsEnabled = paged;
+            _splitPages.IsChecked = paged && _session!.Editor.Root.PageLayout == PageLayoutMode.Split;
+            _settingView = false;
             _export.IsEnabled = card;
+            _layouts.IsEnabled = card;
             _modern.IsEnabled = card;
             _pinNumbers.IsEnabled = card;
             _positions.IsEnabled = card;
             _portArrows.IsEnabled = card;
             _supplyPorts.IsEnabled = card;
             _showBuses.IsEnabled = card;
-            // a panel that asks for a change goes when changes are not taken any more
-            if (!editing)
+            // a panel that asks for a change goes when changes are not taken any more; the layouts
+            // panel stays while the drawing is in view, since a layout is drawing only
+            if (!editing && (_layoutsPanel == null || !card))
                 EndAsking();
             // the bus panel follows what is picked and the bus's signals as they are now (the
             // desktop window brings it up to date at the same moments)
@@ -1421,6 +1438,7 @@ namespace RetroSchematic.Browser
             _makeBlockPanel = null;
             _boardPanel?.Release();
             _boardPanel = null;
+            _layoutsPanel = null;
             ShowSimArea();
         }
 
@@ -1700,6 +1718,35 @@ namespace RetroSchematic.Browser
 
         private void OnBoardFacts(object? sender, RoutedEventArgs e) => OpenBoardFacts();
 
+        private void OnLayouts(object? sender, RoutedEventArgs e) => OpenLayouts();
+
+        /// <summary>
+        /// Opens the layouts panel under the drawing (the Layouts button). A layout is drawing
+        /// only, so it is there without edit mode too, as in the desktop program.
+        /// </summary>
+        /// <returns>
+        /// The panel, or null when no card is shown.
+        /// </returns>
+        internal LayoutsPanel? OpenLayouts()
+        {
+            if (_session == null)
+                return null;
+            LayoutsPanel panel = new(_session);
+            panel.Said += OnLayoutSaid;
+            panel.Closed += EndAsking;
+            Ask("Layouts - " + _session.Editor.Root.Sheet.Id, panel);
+            _layoutsPanel = panel;
+            return panel;
+        }
+
+        // a layout change was tried: its words on the status line, and the buttons up to date
+        // (a change of layout is a change of the card, to download)
+        private void OnLayoutSaid(string text)
+        {
+            Status = text;
+            ShowEditButtons();
+        }
+
         private void OnBoardClose(object? sender, RoutedEventArgs e) => EndAsking();
 
         // a change tried in the board panel: its words on the status line, the buttons and Details up to date
@@ -1810,6 +1857,17 @@ namespace RetroSchematic.Browser
             // the scan behind the drawing follows the page shown and the drawing's new size
             if (_scanBehind.IsChecked == true)
                 Track(ShowScanAsync(session, false));
+        }
+
+        // Split pages: the desktop program's switch (EditActions.SplitPages); the page tabs follow.
+        private void OnSplitPages(object? sender, RoutedEventArgs e)
+        {
+            if (_settingView || _session == null || !CardPages.HasPages(_session.Editor.Root))
+                return;
+            string done = EditActions.SplitPages(_session, _splitPages.IsChecked == true);
+            FillPageTabs();
+            ShowEditButtons();
+            Status = done;
         }
 
         private void OnScanBehind(object? sender, RoutedEventArgs e)
