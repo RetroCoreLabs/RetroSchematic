@@ -28,7 +28,7 @@ namespace RetroSchematic.Desktop
     /// and its <see cref="SheetEditor"/>; what a click means, what is lit, what the details say
     /// and every change to the sheet all come from the library.
     /// </summary>
-    public partial class MainWindow : Window
+    public partial class MainWindow : Window, IDrawingMenuHost
     {
         // Back / Forward history, and true while going back or forward (so that is not noted)
         private readonly NavHistory _history = new();
@@ -1546,15 +1546,7 @@ namespace RetroSchematic.Desktop
         {
             if (_session == null)
                 return;
-            try
-            {
-                _session.Editor.DissolveInstance(instance);
-                StatusText.Text = "Dissolved " + instance + " into this level.";
-            }
-            catch (SheetEditException e)
-            {
-                StatusText.Text = e.Message;
-            }
+            StatusText.Text = EditActions.DissolveInstance(_session, instance);
             ShowEditState();
         }
 
@@ -1584,61 +1576,35 @@ namespace RetroSchematic.Desktop
         {
             if (_session == null)
                 return null;
-            bool editing = !_session.Editor.ReadOnly;
-            string whole = SheetSession.WholeOf(owner);
-            ContextMenu menu = new();
-            if (editing && _session.PickedMembers().Count > 0)
-            {
-                MenuItem make = new() { Header = "Make block..." };
-                make.Click += (s, a) => RunCommand("ui.edit.make-block-from-the-picked");
-                menu.Items.Add(make);
-            }
-            if (whole.StartsWith("inst:", StringComparison.Ordinal))
-            {
-                string name = whole.Substring(5);
-                MenuItem open = new() { Header = "Open " + name };
-                // the menu exists only while open: its items run the named commands by value
-                open.Click += (s, a) => RunCommand("ui.block.open " + name);
-                menu.Items.Add(open);
-                MenuItem dissolve = new() { Header = "Dissolve " + name + " into this level", IsEnabled = editing };
-                dissolve.Click += (s, a) => RunCommand("ui.block.dissolve " + name);
-                menu.Items.Add(dissolve);
-            }
-            // a port pin: which edge of the box it sits on, and its place along that edge
-            if (editing && owner.StartsWith("port:", StringComparison.Ordinal))
-            {
-                int colon = owner.IndexOf(':', 5);
-                BlockInstance? inst = colon < 0 ? null : Hierarchy.FindInstance(_session.Netlist.Instances, owner.Substring(5, colon - 5));
-                string port = colon < 0 ? "" : owner.Substring(colon + 1);
-                string[] edges = { "left", "right", "top", "bottom" };
-                for (int i = 0; inst != null && i < edges.Length; i++)
-                {
-                    string edgeName = edges[i];
-                    MenuItem edge = new() { Header = "Put port " + port + " on the " + edges[i] + " edge" };
-                    edge.Click += (s, a) => RunCommand("ui.block.port-edge " + inst.Name + " " + port + " " + edgeName);
-                    menu.Items.Add(edge);
-                }
-                if (inst != null)
-                {
-                    MenuItem earlier = new() { Header = "Move port " + port + " one place earlier" };
-                    earlier.Click += (s, a) => RunCommand("ui.block.port-earlier " + inst.Name + " " + port);
-                    menu.Items.Add(earlier);
-                    MenuItem later = new() { Header = "Move port " + port + " one place later" };
-                    later.Click += (s, a) => RunCommand("ui.block.port-later " + inst.Name + " " + port);
-                    menu.Items.Add(later);
-                }
-            }
-            if (_session.Editor.LevelPath.Count > 0)
-            {
-                MenuItem up = new() { Header = "Up one level" };
-                up.Click += (s, a) => RunCommand("ui.edit.up-one-level");
-                menu.Items.Add(up);
-            }
-            if (menu.Items.Count == 0)
+            // the entries are DrawingMenu's, the one copy the web page uses too; here each one
+            // runs its named command (IDrawingMenuHost below)
+            ContextMenu? menu = DrawingMenu.Build(_session, owner, this);
+            if (menu == null)
                 return null;
             menu.Open(Canvas);
             return menu;
         }
+
+        // the menu exists only while open: its entries run the named commands by value
+
+        /// <inheritdoc/>
+        void IDrawingMenuHost.MenuMakeBlock() => RunCommand("ui.edit.make-block-from-the-picked");
+
+        /// <inheritdoc/>
+        void IDrawingMenuHost.MenuOpenBlock(string instance) => RunCommand("ui.block.open " + instance);
+
+        /// <inheritdoc/>
+        void IDrawingMenuHost.MenuDissolveBlock(string instance) => RunCommand("ui.block.dissolve " + instance);
+
+        /// <inheritdoc/>
+        void IDrawingMenuHost.MenuPortEdge(string instance, string port, string edge) => RunCommand("ui.block.port-edge " + instance + " " + port + " " + edge);
+
+        /// <inheritdoc/>
+        void IDrawingMenuHost.MenuPortAlong(string instance, string port, int step)
+            => RunCommand((step < 0 ? "ui.block.port-earlier " : "ui.block.port-later ") + instance + " " + port);
+
+        /// <inheritdoc/>
+        void IDrawingMenuHost.MenuUpOneLevel() => RunCommand("ui.edit.up-one-level");
 
         private void ShowLevelBar()
         {
@@ -1665,20 +1631,6 @@ namespace RetroSchematic.Desktop
                 });
                 LevelBar.Children.Add(level);
             }
-        }
-
-        private void PortCommand(Action change)
-        {
-            try
-            {
-                change();
-                StatusText.Text = "Port moved.";
-            }
-            catch (SheetEditException e)
-            {
-                StatusText.Text = e.Message;
-            }
-            ShowEditState();
         }
 
         private void OnMakeBlock(object? sender, RoutedEventArgs e) => OpenMakeBlockDialog();

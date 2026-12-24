@@ -33,15 +33,27 @@ namespace RetroSchematic.Desktop
         // the switch block shown in Details, or empty
         private string _pickedSwitch = "";
 
-        private TextBox? _swFunction;
-        private ComboBox? _swOnMeans;
-        private TextBox? _swTypical;
-        private readonly List<TextBox> _swSignals = new();
-        private readonly List<TextBox> _swBits = new();
-        private readonly List<ComboBox> _swSettings = new();
+        // the switch editor is SwitchEditor, the one copy the web page uses too, over the window's
+        // own panel; made at first use, when the XAML is loaded
+        private SwitchEditor? _switches;
 
-        private static readonly string[] OnMeansValues = { "0", "1", "open" };
-        private static readonly string[] SettingValues = { "on", "off", "open" };
+        private SwitchEditor Switches => _switches ??= MakeSwitches();
+
+        private SwitchEditor MakeSwitches()
+        {
+            SwitchEditor editor = new(SwitchPanel);
+            editor.Said += OnFactsSaid;
+            editor.ButtonMade += OnSwitchButtonMade;
+            return editor;
+        }
+
+        // each time the editor is filled it makes its save button anew: the command lets go of
+        // the old button and takes the new one
+        private void OnSwitchButtonMade(string which, Button button)
+        {
+            DetachAll("ui.details.save-switch");
+            Bind("ui.details.save-switch", button, OnSwitchSave);
+        }
 
         /// <summary>
         /// The switch block shown in Details, or empty.
@@ -73,52 +85,7 @@ namespace RetroSchematic.Desktop
             _syncingLists = false;
         }
 
-        private void ShowSwitchEditor(SwitchBlock s)
-        {
-            SwitchPanel.Children.Clear();
-            _swSignals.Clear();
-            _swBits.Clear();
-            _swSettings.Clear();
-            SwitchPanel.IsVisible = _session != null && !_session.Editor.ReadOnly;
-            if (!SwitchPanel.IsVisible)
-                return;
-            SwitchPanel.Children.Add(new TextBlock { Text = "Edit switch " + s.Ref, Classes = { "section" } });
-            _swFunction = Box(s.Function, "What the block sets");
-            SwitchPanel.Children.Add(_swFunction);
-            _swOnMeans = new ComboBox { ItemsSource = OnMeansValues, SelectedItem = s.OnMeans ?? "open", HorizontalAlignment = HorizontalAlignment.Stretch };
-            ToolTip.SetTip(_swOnMeans, "The bit a lever that is on (closed) gives: 0, 1, or open when not known");
-            SwitchPanel.Children.Add(Labelled("On means", _swOnMeans));
-            _swTypical = Box(s.Typical, "The usual setting, and where that comes from");
-            SwitchPanel.Children.Add(_swTypical);
-            for (int i = 0; i < s.LeverCount; i++)
-            {
-                SwitchLever? l = LeverOf(s, i + 1);
-                TextBox sig = Box(l?.Signal, "signal");
-                TextBox bit = Box(l?.Bit, "bit");
-                ComboBox set = new() { ItemsSource = SettingValues, SelectedItem = l?.Setting ?? "open", MinWidth = 74 };
-                Grid g = new() { ColumnSpacing = 4 };
-                g.ColumnDefinitions.Add(new ColumnDefinition(new GridLength(52)));
-                g.ColumnDefinitions.Add(new ColumnDefinition(1, GridUnitType.Star));
-                g.ColumnDefinitions.Add(new ColumnDefinition(1, GridUnitType.Star));
-                g.ColumnDefinitions.Add(new ColumnDefinition(GridLength.Auto));
-                TextBlock name = new() { Text = "Lever " + (i + 1).ToString(CultureInfo.InvariantCulture), VerticalAlignment = VerticalAlignment.Center };
-                Grid.SetColumn(sig, 1);
-                Grid.SetColumn(bit, 2);
-                Grid.SetColumn(set, 3);
-                g.Children.Add(name);
-                g.Children.Add(sig);
-                g.Children.Add(bit);
-                g.Children.Add(set);
-                SwitchPanel.Children.Add(g);
-                _swSignals.Add(sig);
-                _swBits.Add(bit);
-                _swSettings.Add(set);
-            }
-            Button save = new() { Content = "Save switch" };
-            DetachAll("ui.details.save-switch");
-            Bind("ui.details.save-switch", save, OnSwitchSave);
-            SwitchPanel.Children.Add(save);
-        }
+        private void ShowSwitchEditor(SwitchBlock s) => Switches.Show(_session, s);
 
         /// <summary>
         /// Saves the switch editor's values into the sheet (edit mode; undoable). Levers keep
@@ -126,35 +93,9 @@ namespace RetroSchematic.Desktop
         /// </summary>
         public void SaveSwitch()
         {
-            if (_session == null || _pickedSwitch.Length == 0 || _swFunction == null)
-                return;
-            SwitchBlock? old = _session.Editor.FindSwitch(_pickedSwitch);
-            if (old == null)
-                return;
-            SwitchBlock s = NetlistReader.Clone(old);
-            s.Function = Clean(_swFunction.Text);
-            s.OnMeans = _swOnMeans?.SelectedItem as string;
-            s.Typical = Clean(_swTypical?.Text);
-            List<SwitchLever> levers = new();
-            for (int i = 0; i < _swSignals.Count; i++)
-            {
-                SwitchLever l = LeverOf(s, i + 1) ?? new SwitchLever { Number = i + 1, Confidence = Confidence.Open };
-                l.Signal = Clean(_swSignals[i].Text);
-                l.Bit = Clean(_swBits[i].Text);
-                l.Setting = _swSettings[i].SelectedItem as string;
-                levers.Add(l);
-            }
-            s.Levers = levers;
-            try
-            {
-                _session.Editor.SetSwitch(s);
-                StatusText.Text = "Saved switch " + s.Ref + ".";
-            }
-            catch (SheetEditException ex)
-            {
-                StatusText.Text = ex.Message;
-            }
-            ShowEditState();
+            // only for the switch block that is shown in Details now
+            if (_pickedSwitch.Length > 0 && Switches.Save(_session))
+                ShowEditState();
         }
 
         private void OnSwitchSave(object? sender, RoutedEventArgs e) => SaveSwitch();
@@ -390,18 +331,6 @@ namespace RetroSchematic.Desktop
                 Buttons = new[] { "Import" },
             });
         }
-
-        private static SwitchLever? LeverOf(SwitchBlock s, int number)
-        {
-            for (int i = 0; i < s.Levers.Count; i++)
-            {
-                if (s.Levers[i].Number == number)
-                    return s.Levers[i];
-            }
-            return null;
-        }
-
-        private static string? Clean(string? text) => string.IsNullOrWhiteSpace(text) ? null : text.Trim();
 
         // the one copy is the facts editor's, which the web page has too
         private static TextBox Box(string? text, string placeholder) => FactsEditor.Box(text, placeholder);

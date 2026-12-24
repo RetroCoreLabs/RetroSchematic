@@ -6,6 +6,7 @@
 //
 
 using System;
+using RetroSchematic.Desktop.Controls;
 using RetroSchematic.Model;
 using RetroSchematic.Render;
 
@@ -136,11 +137,10 @@ namespace RetroSchematic.Desktop
             string[] w = value.Split(' ', StringSplitOptions.RemoveEmptyEntries);
             if (w.Length != 3)
                 return "ui.block.port-edge needs instance, port and edge, for example: U2 A left.";
-            string[] edges = { "left", "right", "top", "bottom" };
-            int side = Array.IndexOf(edges, w[2].ToLowerInvariant());
+            int side = Array.IndexOf(DrawingMenu.Edges, w[2].ToLowerInvariant());
             if (side < 0)
                 return "The edge is left, right, top or bottom, not " + w[2] + ".";
-            return PortChange(w[0], w[1], (block, port) => _session!.Editor.SetPortPosition(block, port, (PortSide)side, null));
+            return PortResult(EditActions.PortEdge(_session, w[0], w[1], (PortSide)side, out string text), text);
         }
 
         private string? RunRowLine(string value)
@@ -169,17 +169,18 @@ namespace RetroSchematic.Desktop
             string[] w = value.Split(' ', StringSplitOptions.RemoveEmptyEntries);
             if (w.Length != 2)
                 return "Give the instance and the port, for example: U2 A.";
-            return PortChange(w[0], w[1], (block, port) => _session!.Editor.MovePortAlong(block, port, step));
+            return PortResult(EditActions.PortAlong(_session, w[0], w[1], step, out string text), text);
         }
 
-        private string? PortChange(string instance, string port, Action<string, string> change)
+        // a port move's answer (the move itself is EditActions', the one copy the web page uses
+        // too): refused before it reached the card, the reason goes back to the command's caller;
+        // otherwise the words go on the status line and the window's buttons are brought up to date
+        private string? PortResult(bool tried, string text)
         {
-            if (_session == null || _session.Editor.ReadOnly)
-                return "Moving a port needs edit mode.";
-            BlockInstance? inst = Hierarchy.FindInstance(_session.Netlist.Instances, instance);
-            if (inst == null)
-                return "There is no instance " + instance + " on this level.";
-            PortCommand(() => change(inst.Block, port));
+            if (!tried)
+                return text;
+            StatusText.Text = text;
+            ShowEditState();
             return null;
         }
     }

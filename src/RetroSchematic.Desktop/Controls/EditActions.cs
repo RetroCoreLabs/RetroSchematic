@@ -11,9 +11,9 @@ using RetroSchematic.Render;
 namespace RetroSchematic.Desktop.Controls
 {
     /// <summary>
-    /// The Edit menu's actions on the picked chip or signal that need no dialog, with the words
-    /// for the status line: turn the chip, fix the signal's wire path, route it automatically
-    /// again. One copy for the desktop window and the web page.
+    /// The edit actions that need no dialog, with the words for the status line: turn the picked
+    /// chip, fix the picked signal's wire path or route it automatically again, dissolve a block,
+    /// and move a port of a block. One copy for the desktop window and the web page.
     /// </summary>
     public static class EditActions
     {
@@ -80,6 +80,123 @@ namespace RetroSchematic.Desktop.Controls
             {
                 return ex.Message;
             }
+        }
+
+        /// <summary>
+        /// Puts the inside of a block back on the level shown (undoable).
+        /// </summary>
+        /// <param name="session">
+        /// The sheet shown.
+        /// </param>
+        /// <param name="instance">
+        /// The block's name on this level, such as U1.
+        /// </param>
+        /// <returns>
+        /// What was done, or why it was refused.
+        /// </returns>
+        public static string DissolveInstance(SheetSession session, string instance)
+        {
+            try
+            {
+                session.Editor.DissolveInstance(instance);
+                return "Dissolved " + instance + " into this level.";
+            }
+            catch (SheetEditException e)
+            {
+                return e.Message;
+            }
+        }
+
+        /// <summary>
+        /// Puts a port of a block on an edge of its box (undoable).
+        /// </summary>
+        /// <param name="session">
+        /// The sheet shown; null is refused like a read-only one.
+        /// </param>
+        /// <param name="instance">
+        /// The block's name on this level.
+        /// </param>
+        /// <param name="port">
+        /// The port's name.
+        /// </param>
+        /// <param name="side">
+        /// The edge.
+        /// </param>
+        /// <param name="text">
+        /// What was done, or why it was refused.
+        /// </param>
+        /// <returns>
+        /// True when the change got as far as the card (taken or refused there); false when it
+        /// was refused before that (no edit mode, no such block on this level).
+        /// </returns>
+        public static bool PortEdge(SheetSession? session, string instance, string port, PortSide side, out string text)
+        {
+            BlockInstance? inst = PortInstance(session, instance, out text);
+            if (inst == null)
+                return false;
+            try
+            {
+                session!.Editor.SetPortPosition(inst.Block, port, side, null);
+                text = "Port moved.";
+            }
+            catch (SheetEditException e)
+            {
+                text = e.Message;
+            }
+            return true;
+        }
+
+        /// <summary>
+        /// Moves a port of a block along its edge (undoable).
+        /// </summary>
+        /// <param name="session">
+        /// The sheet shown; null is refused like a read-only one.
+        /// </param>
+        /// <param name="instance">
+        /// The block's name on this level.
+        /// </param>
+        /// <param name="port">
+        /// The port's name.
+        /// </param>
+        /// <param name="step">
+        /// -1 for one place earlier, 1 for one place later.
+        /// </param>
+        /// <param name="text">
+        /// What was done, or why it was refused.
+        /// </param>
+        /// <returns>
+        /// True when the change got as far as the card, as for <see cref="PortEdge"/>.
+        /// </returns>
+        public static bool PortAlong(SheetSession? session, string instance, string port, int step, out string text)
+        {
+            BlockInstance? inst = PortInstance(session, instance, out text);
+            if (inst == null)
+                return false;
+            try
+            {
+                session!.Editor.MovePortAlong(inst.Block, port, step);
+                text = "Port moved.";
+            }
+            catch (SheetEditException e)
+            {
+                text = e.Message;
+            }
+            return true;
+        }
+
+        // the block a port move is for, or null with the reason it cannot be made
+        private static BlockInstance? PortInstance(SheetSession? session, string instance, out string text)
+        {
+            text = "";
+            if (session == null || session.Editor.ReadOnly)
+            {
+                text = "Moving a port needs edit mode.";
+                return null;
+            }
+            BlockInstance? inst = Hierarchy.FindInstance(session.Netlist.Instances, instance);
+            if (inst == null)
+                text = "There is no instance " + instance + " on this level.";
+            return inst;
         }
     }
 }

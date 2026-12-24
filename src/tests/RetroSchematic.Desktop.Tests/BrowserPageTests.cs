@@ -414,6 +414,64 @@ namespace RetroSchematic.Desktop.Tests
         }
 
         [AvaloniaTest]
+        public async Task EditMode_ASwitchBlockPickedInThePartsList_IsSet()
+        {
+            FolderPageData data = new("?card=" + Card1050);
+            try
+            {
+                Window w = await ShowAsync(data);
+                MainView view = (MainView)w.Content!;
+                ListBox parts = view.FindControl<ListBox>("PartsList")!;
+                int row = -1;
+                for (int i = 0; i < view.PartOwners.Count; i++)
+                {
+                    if (view.PartOwners[i] == "switch:15E")
+                        row = i;
+                }
+                Assert.That(row, Is.GreaterThanOrEqualTo(0), "the switch block is a row of the Parts list");
+                parts.SelectedIndex = row;
+                Assert.That(view.SwitchPanel.IsVisible, Is.False, "read-only: no editor");
+
+                // edit mode brings the editor for the block Details shows, without picking it again
+                ((ToggleButton)ButtonCalled(view, "Edit")).IsChecked = true;
+                Assert.That(view.SwitchPanel.IsVisible, Is.True);
+                List<ComboBox> settings = new();
+                Collect(view.SwitchPanel, settings);
+                // the first combo box is "on means", then one per lever
+                Assert.That(settings.Count, Is.EqualTo(5));
+                settings[1].SelectedItem = "off";
+                w.UpdateLayout();
+                Click(ButtonCalled(view, "Save switch"));
+                Assert.That(view.Status, Is.EqualTo("Saved switch 15E."));
+                SwitchBlock sw = view.Session!.Editor.FindSwitch("15E")!;
+                Assert.That(sw.Levers[0].Setting, Is.EqualTo("off"));
+                Assert.That(sw.Levers[0].Confidence, Is.EqualTo(Confidence.Read), "the reading's confidence is kept");
+                Assert.That(ButtonCalled(view, "Download card").IsEnabled, Is.True, "the card has a change to download");
+                Assert.That(view.SwitchPanel.IsVisible, Is.True, "the block stays shown after the save");
+
+                // read-only again: the editor goes
+                ((ToggleButton)ButtonCalled(view, "Edit")).IsChecked = false;
+                Assert.That(view.SwitchPanel.IsVisible, Is.False);
+                w.Close();
+            }
+            finally
+            {
+                data.Remove();
+            }
+        }
+
+        private static void Collect(Control c, List<ComboBox> into)
+        {
+            if (c is ComboBox cb)
+                into.Add(cb);
+            if (c is Panel p)
+            {
+                for (int i = 0; i < p.Children.Count; i++)
+                    Collect(p.Children[i], into);
+            }
+        }
+
+        [AvaloniaTest]
         public async Task ABusPicked_ShowsItsSignals_AndTheyAreAddedAndRemoved()
         {
             FolderPageData data = new("?card=" + Card1050);
@@ -504,6 +562,66 @@ namespace RetroSchematic.Desktop.Tests
             {
                 data.Remove();
             }
+        }
+
+        [AvaloniaTest]
+        public async Task TheRightClickMenu_OpensABlock_MovesItsPort_AndDissolvesIt()
+        {
+            FolderPageData data = new("?card=" + Card1050);
+            try
+            {
+                Window w = await ShowAsync(data);
+                MainView view = (MainView)w.Content!;
+                Assert.That(view.ShowDrawingMenu("part:13A"), Is.Null, "read-only, top level, a chip: nothing to offer");
+                string before = Hierarchy.Connections(view.Session!.Editor.Root);
+                ((ToggleButton)ButtonCalled(view, "Edit")).IsChecked = true;
+                view.Session.Editor.MakeBlock("modem", null, new List<string> { "13A", "15A" }, null);
+                Assert.That(view.Session!.Netlist.Instances!.Count, Is.EqualTo(1));
+                string inst = view.Session.Netlist.Instances![0].Name;
+                string port = Hierarchy.FindBlock(view.Session.Editor.Root, "modem")!.Ports[0].Name;
+
+                // on a port pin: the four edges and the two moves along the edge
+                ContextMenu portMenu = view.ShowDrawingMenu("port:" + inst + ":" + port)!;
+                ItemCalled(portMenu, "Put port " + port + " on the top edge").RaiseEvent(new RoutedEventArgs(MenuItem.ClickEvent));
+                portMenu.Close();
+                Assert.That(view.Status, Is.EqualTo("Port moved."));
+                Assert.That(Hierarchy.FindBlock(view.Session.Editor.Root, "modem")!.Ports[0].Side, Is.EqualTo(PortSide.Top));
+
+                // on the block: Open, then Up one level from inside it
+                ContextMenu menu = view.ShowDrawingMenu("inst:" + inst)!;
+                ItemCalled(menu, "Open " + inst).RaiseEvent(new RoutedEventArgs(MenuItem.ClickEvent));
+                menu.Close();
+                Assert.That(view.Session.Editor.LevelPath.Count, Is.EqualTo(1));
+                ContextMenu inside = view.ShowDrawingMenu("")!;
+                ItemCalled(inside, "Up one level").RaiseEvent(new RoutedEventArgs(MenuItem.ClickEvent));
+                inside.Close();
+                Assert.That(view.Session.Editor.LevelPath.Count, Is.EqualTo(0));
+
+                // Dissolve puts the two chips back; what is joined to what is as before the block
+                menu = view.ShowDrawingMenu("inst:" + inst)!;
+                ItemCalled(menu, "Dissolve " + inst + " into this level").RaiseEvent(new RoutedEventArgs(MenuItem.ClickEvent));
+                menu.Close();
+                Assert.That(view.Status, Is.EqualTo("Dissolved " + inst + " into this level."));
+                Assert.That(Hierarchy.FindInstance(view.Session.Netlist.Instances, inst), Is.Null);
+                Assert.That(Hierarchy.Connections(view.Session.Editor.Root), Is.EqualTo(before));
+                w.Close();
+            }
+            finally
+            {
+                data.Remove();
+            }
+        }
+
+        // the entry of a menu with this text; the test fails when there is none
+        private static MenuItem ItemCalled(ContextMenu menu, string header)
+        {
+            for (int i = 0; i < menu.Items.Count; i++)
+            {
+                if (menu.Items[i] is MenuItem m && (string?)m.Header == header)
+                    return m;
+            }
+            Assert.Fail("The menu has no entry " + header);
+            return null!;
         }
 
         [AvaloniaTest]

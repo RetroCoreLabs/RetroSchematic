@@ -92,6 +92,9 @@
     <Compile Include="..\RetroSchematic.Desktop\Controls\SignalTextFields.cs" Link="Desktop\Controls\SignalTextFields.cs" />
     <Compile Include="..\RetroSchematic.Desktop\Controls\BusMembersEditor.cs" Link="Desktop\Controls\BusMembersEditor.cs" />
     <Compile Include="..\RetroSchematic.Desktop\Controls\BusMembersFields.cs" Link="Desktop\Controls\BusMembersFields.cs" />
+    <Compile Include="..\RetroSchematic.Desktop\Controls\SwitchEditor.cs" Link="Desktop\Controls\SwitchEditor.cs" />
+    <Compile Include="..\RetroSchematic.Desktop\Controls\DrawingMenu.cs" Link="Desktop\Controls\DrawingMenu.cs" />
+    <Compile Include="..\RetroSchematic.Desktop\Controls\IDrawingMenuHost.cs" Link="Desktop\Controls\IDrawingMenuHost.cs" />
     <Compile Include="..\RetroSchematic.Desktop\Controls\WaveView.cs" Link="Desktop\Controls\WaveView.cs" />
     <Compile Include="..\RetroSchematic.Desktop\UiFonts.cs" Link="Desktop\UiFonts.cs" />
   </ItemGroup>

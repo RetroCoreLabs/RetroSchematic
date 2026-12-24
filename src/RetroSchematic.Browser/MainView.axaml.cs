@@ -51,7 +51,7 @@ namespace RetroSchematic.Browser
     /// <see cref="NavHistory"/>) and by <see cref="SideRows"/>, as in the desktop window.
     /// </para>
     /// </remarks>
-    internal sealed partial class MainView : UserControl, ISimulationHost
+    internal sealed partial class MainView : UserControl, ISimulationHost, IDrawingMenuHost
     {
         // where the data comes from (the web server in a browser, the repository's files in a test)
         private readonly IPageData _data;
@@ -159,6 +159,13 @@ namespace RetroSchematic.Browser
 
         // with a bus picked: its signals, with Add, Remove picked, Redraw path and Delete bus
         private readonly BusMembersEditor _busMembers = new(new BusMembersFields());
+
+        // with a switch block shown in Details: what it sets and its levers (edit mode)
+        private readonly SwitchEditor _switches = new(new StackPanel { IsVisible = false, Margin = new Thickness(0, 8, 0, 0), Spacing = 4 });
+
+        // what Details shows now; a switch block is not a pick on the drawing, so this is the
+        // only place that knows one is shown
+        private string _shownOwner = "";
 
         // the panel under the drawing that asks for something now (null when none does), and which
         // of the three it is
@@ -291,6 +298,17 @@ namespace RetroSchematic.Browser
         /// </summary>
         internal BusMembersFields BusMembers => _busMembers.Fields;
 
+        /// <summary>
+        /// The panel of the switch fields (edit mode, a switch block shown in Details).
+        /// </summary>
+        internal StackPanel SwitchPanel => _switches.Panel;
+
+        /// <summary>
+        /// What each row of the Parts list stands for, in the list's order ("part:13D",
+        /// "switch:15E").
+        /// </summary>
+        internal IReadOnlyList<string> PartOwners => _partOwners;
+
         internal MainView(IPageData data)
         {
             _data = data;
@@ -328,6 +346,9 @@ namespace RetroSchematic.Browser
             _busMembers.Fields.RedrawPath.Click += OnBusRedraw;
             _busMembers.Fields.DeleteBus.Click += OnBusDelete;
             RightStack.Children.Add(_busMembers.Fields.Panel);
+            _switches.Said += OnFactsSaid;
+            _switches.ButtonMade += OnSwitchButtonMade;
+            RightStack.Children.Add(_switches.Panel);
             RightStack.Children.Add(BuildBlockCard());
             RightStack.Children.Add(_boardInfo);
             Tools.AddGroup("Edit", false, _edit, _undo, _redo, _delete, _download);
@@ -408,6 +429,7 @@ namespace RetroSchematic.Browser
             _placeType.SelectionChanged += OnPlaceTypePicked;
             _up.Click += OnUp;
             _canvas.InstanceOpened += OnInstanceOpened;
+            _canvas.MenuRequested += OnMenuRequested;
             _image.PictureMoved += OnPhotoMoved;
             _image.PictureClicked += OnPhotoClicked;
             _canvas.ToolMessage += OnToolMessage;
@@ -850,7 +872,7 @@ namespace RetroSchematic.Browser
                 _canvas.Tool.Cancel();
             ShowEditButtons();
             // the fact editors come with edit mode and go with it
-            ShowFacts(_session, _session.Selected);
+            ShowFacts(_session, _shownOwner.StartsWith(SideRows.SwitchOwner, StringComparison.Ordinal) ? _shownOwner : _session.Selected);
             Status = on
                 ? "Edit mode. Changes stay in this page only: Download card saves the changed card file to this computer."
                 : (_session.Editor.Modified ? "Read-only again. The card has changes that are not downloaded yet." : "Read-only.");
@@ -1031,7 +1053,28 @@ namespace RetroSchematic.Browser
             _facts.ShowSignal(session, n, key);
             _facts.ShowPart(session, owner);
             _signalText.Show(session, n, key);
+            _switches.Show(session, owner.StartsWith(SideRows.SwitchOwner, StringComparison.Ordinal)
+                ? session.Editor.FindSwitch(owner.Substring(SideRows.SwitchOwner.Length)) : null);
         }
+
+        /// <summary>
+        /// Saves the switch fields into the switch block shown in Details (the Save switch button).
+        /// </summary>
+        internal void SaveSwitch()
+        {
+            // the save draws the sheet again, and Details then follows the drawing's pick, which a
+            // switch block is not: the block is kept here and shown again, as it is now
+            string owner = _shownOwner;
+            if (!owner.StartsWith(SideRows.SwitchOwner, StringComparison.Ordinal) || !_switches.Save(_session))
+                return;
+            ShowEditButtons();
+            ShowDetails(_session!, owner);
+        }
+
+        private void OnSwitchSave(object? sender, RoutedEventArgs e) => SaveSwitch();
+
+        // the editor makes its save button anew for each switch block it shows
+        private void OnSwitchButtonMade(string which, Button button) => button.Click += OnSwitchSave;
 
         /// <summary>
         /// Saves the signal text fields into the picked signal (the Save signal text button).
@@ -1365,6 +1408,69 @@ namespace RetroSchematic.Browser
         }
 
         // A block's box was double clicked on the drawing: its inside is shown.
+        /// <summary>
+        /// Opens the right-click menu for a point on the drawing: Make block when parts are
+        /// picked, Open and Dissolve on a block, the edge and place of a port on a port pin, Up
+        /// one level inside a block. The desktop program's own menu.
+        /// </summary>
+        /// <param name="owner">
+        /// What was under the pointer.
+        /// </param>
+        /// <returns>
+        /// The menu, or null when it would be empty.
+        /// </returns>
+        internal ContextMenu? ShowDrawingMenu(string owner)
+        {
+            if (_session == null)
+                return null;
+            ContextMenu? menu = DrawingMenu.Build(_session, owner, this);
+            if (menu == null)
+                return null;
+            menu.Open(_canvas);
+            return menu;
+        }
+
+        private void OnMenuRequested(string owner) => ShowDrawingMenu(owner);
+
+        /// <inheritdoc/>
+        void IDrawingMenuHost.MenuMakeBlock() => OpenMakeBlock();
+
+        /// <inheritdoc/>
+        void IDrawingMenuHost.MenuOpenBlock(string instance) => OnInstanceOpened("inst:" + instance);
+
+        /// <inheritdoc/>
+        void IDrawingMenuHost.MenuDissolveBlock(string instance)
+        {
+            if (_session == null)
+                return;
+            Status = EditActions.DissolveInstance(_session, instance);
+            ShowEditButtons();
+        }
+
+        /// <inheritdoc/>
+        void IDrawingMenuHost.MenuPortEdge(string instance, string port, string edge)
+        {
+            int side = Array.IndexOf(DrawingMenu.Edges, edge);
+            if (side < 0)
+                return;
+            AfterPort(EditActions.PortEdge(_session, instance, port, (PortSide)side, out string text), text);
+        }
+
+        /// <inheritdoc/>
+        void IDrawingMenuHost.MenuPortAlong(string instance, string port, int step)
+            => AfterPort(EditActions.PortAlong(_session, instance, port, step, out string text), text);
+
+        /// <inheritdoc/>
+        void IDrawingMenuHost.MenuUpOneLevel() => OnUp(null, new RoutedEventArgs());
+
+        // a port move's words go on the status line; one that reached the card brings the buttons up to date
+        private void AfterPort(bool tried, string text)
+        {
+            Status = text;
+            if (tried)
+                ShowEditButtons();
+        }
+
         private void OnInstanceOpened(string owner)
         {
             if (_session == null)
@@ -1409,6 +1515,7 @@ namespace RetroSchematic.Browser
         // window's ShowDetails, without its editors (the page is read-only) and its simulation.
         private void ShowDetails(SheetSession session, string owner)
         {
+            _shownOwner = owner;
             ShowFacts(session, owner);
             if (owner.Length == 0)
             {
