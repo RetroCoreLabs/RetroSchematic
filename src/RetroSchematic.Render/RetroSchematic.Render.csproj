@@ -1,6 +1,11 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <RootNamespace>RetroSchematic.Render</RootNamespace>
+    <!-- The web page (RetroSchematic.Browser) has the code nothing uses stripped out of its libraries
+         ("trimming"). This turns on the compiler's checks for code that step cannot follow
+         (reflection, JSON read without generated code), so such code fails THIS build, and not the
+         web page's publish later. -->
+    <IsTrimmable>true</IsTrimmable>
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="..\RetroSchematic.Model\RetroSchematic.Model.csproj" />

@@ -67,6 +67,9 @@ namespace RetroSchematic.Cli
             "retroschematic review-finish <src> [steps]                export every checked box of every card as training pages (the held-out\n" +
             "    pages apart) and start a training round in the background (default 2000 steps; 0 = export only)\n" +
             "retroschematic review-status <src> [round]                how a training round is going, and its old and new numbers when done\n" +
+            "retroschematic card-index <sheets> <out.txt>             list every card under the sheets folder with its machine, number,\n" +
+            "    title, pages and parts as one text file (one card per line, tabs between the fields); the web page reads it\n" +
+            "    to fill its card picker; a card file that cannot be read is named and the command ends with exit 1\n" +
             "retroschematic readings check <folder>                   check a card's reading files (pNN.txt; docs/3207-readings/README.md)\n" +
             "retroschematic readings sheet <folder> <sheet>            check them and write every read block into the sheet (saved,\n" +
             "    file stamp raised); the same as tools/card-readings.py check / sheet\n";
@@ -83,11 +86,52 @@ namespace RetroSchematic.Cli
             return folders.Old;
         }
 
+        // card-index <sheets> <out.txt>: every card under the folder as one line of text (CardIndex in the Model).
+        // A card that cannot be read would be missing from the web page's picker without anybody seeing it, so it
+        // is an error here: each one is named and nothing is written.
+        private static int WriteCardIndex(string[] args)
+        {
+            if (args.Length != 3)
+            {
+                Console.Error.Write(Help);
+                return 2;
+            }
+
+            if (!Directory.Exists(args[1]))
+            {
+                Console.Error.WriteLine($"{args[1]}: there is no such folder");
+                return 1;
+            }
+
+            List<string> problems = new();
+            List<CardEntry> cards = CardLibrary.Scan(args[1], problems);
+            if (problems.Count > 0)
+            {
+                for (int i = 0; i < problems.Count; i++)
+                    Console.Error.WriteLine(problems[i]);
+                Console.Error.WriteLine($"{problems.Count} card file(s) cannot be read: no index written");
+                return 1;
+            }
+
+            try
+            {
+                File.WriteAllText(args[2], CardIndex.Write(cards, args[1]));
+            }
+            catch (Exception e) when (e is IOException or UnauthorizedAccessException)
+            {
+                Console.Error.WriteLine($"{args[2]}: cannot be written: {e.Message}");
+                return 1;
+            }
+
+            Console.WriteLine($"{cards.Count} cards -> {args[2]}");
+            return 0;
+        }
+
         /// <summary>
         /// Entry point.
         /// </summary>
         /// <param name="args">
-        /// The command (check, stats, pack, import-board, render, to-pages, pages or readings) and its
+        /// The command (check, stats, pack, import-board, render, to-pages, pages, card-index or readings) and its
         /// file names and options.
         /// </param>
         /// <returns>
@@ -132,6 +176,10 @@ namespace RetroSchematic.Cli
             // reading files are not a sheet: handled before a sheet is read
             if (args[0] == "readings")
                 return Readings(args);
+
+            // the card index is made from the whole library folder, not one sheet
+            if (args[0] == "card-index")
+                return WriteCardIndex(args);
 
             // the box review works on the whole library, not one sheet
             if (args[0] == "review-progress" || args[0] == "review-finish" || args[0] == "review-status")

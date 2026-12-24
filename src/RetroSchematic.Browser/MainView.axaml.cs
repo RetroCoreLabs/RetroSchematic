@@ -15,6 +15,7 @@ using System.Net.Http;
 using System.Threading.Tasks;
 using Avalonia;
 using Avalonia.Controls;
+using Avalonia.Controls.Primitives;
 using Avalonia.Interactivity;
 using Avalonia.Layout;
 using Avalonia.Threading;
@@ -66,6 +67,15 @@ namespace RetroSchematic.Browser
         private readonly HttpClient _http = new();
         private readonly ComboBox _shows = new() { MinWidth = 260, VerticalAlignment = VerticalAlignment.Center };
         private readonly Button _fit = new() { Content = "Fit", VerticalAlignment = VerticalAlignment.Center };
+
+        // on the drawing: every block of the card on one plane, as the desktop program's Whole card view
+        private readonly ToggleButton _wholeCard = new() { Content = "Whole card", VerticalAlignment = VerticalAlignment.Center };
+
+        // on the drawing of a card with blocks: back out of the block that was opened by a double click
+        private readonly Button _up = new() { Content = "Up one level", VerticalAlignment = VerticalAlignment.Center, IsVisible = false };
+
+        // on a board photo: draw the box of every chip, not only the one under the pointer and the one picked
+        private readonly ToggleButton _chips = new() { Content = "Chips", VerticalAlignment = VerticalAlignment.Center, IsVisible = false };
         private readonly SchematicCanvas _canvas = new();
         private readonly ImageView _image = new() { IsVisible = false };
 
@@ -82,14 +92,26 @@ namespace RetroSchematic.Browser
 
         // true while the code fills or selects in a list or the tabs, so that is not taken for a pick
         private bool _syncingLists;
+        private bool _settingWholeCard;
         private bool _fillingTabs;
         private bool _navigating;
 
-        // every card file under data/sheets, with forward slashes, in the order of the card picker
-        private readonly List<string> _cardFiles = new();
+        // the card file (its path under data/sheets, with forward slashes) behind each row of the card
+        // picker; null for a row that is a machine's heading
+        private readonly List<string?> _cardFiles = new();
 
         // the picture file behind each entry of the "show" picker; null for the drawing
         private readonly List<string?> _showFiles = new();
+
+        // the board type of the card shown (catalog/boards), or null, and then why there is none
+        private BoardTemplate? _template;
+        private string _templateProblem = "";
+
+        // the chip boxes of the board photo shown, in the photo's pixels; empty for an original page
+        private List<PcbBox> _photoBoxes = new();
+
+        // the board outline found in each photo of the card shown that has no saved corners (null: none found)
+        private readonly Dictionary<string, GridPoint[]?> _foundCorners = new(StringComparer.Ordinal);
 
         private SheetSession? _session;
         private bool _started;
@@ -114,14 +136,26 @@ namespace RetroSchematic.Browser
 
             // at the right end of the tab strip: what the tab shows, and Fit
             StackPanel tools = new() { Orientation = Orientation.Horizontal, Spacing = 8, Margin = new Thickness(8, 0) };
+            tools.Children.Add(_up);
+            tools.Children.Add(_wholeCard);
             tools.Children.Add(_shows);
+            tools.Children.Add(_chips);
+            ToolTip.SetTip(_wholeCard, "Every block of the card drawn on one plane");
+            ToolTip.SetTip(_up, "Leave the block shown and go back to the level above it");
             tools.Children.Add(_fit);
+            ToolTip.SetTip(_chips, "Draw a box on every chip of the board photo");
             PageTabs.Tools = tools;
             PageTabs.Open(DrawingTab, "Drawing", _drawingPage, userCanClose: false);
             PageTabs.Selected += OnPageTabPicked;
 
             _shows.SelectionChanged += OnShowPicked;
             _fit.Click += OnFit;
+            _chips.IsCheckedChanged += OnChipsToggled;
+            _wholeCard.IsCheckedChanged += OnWholeCardToggled;
+            _up.Click += OnUp;
+            _canvas.InstanceOpened += OnInstanceOpened;
+            _image.PictureMoved += OnPhotoMoved;
+            _image.PictureClicked += OnPhotoClicked;
             _canvas.ToolMessage += OnToolMessage;
             Details.PinClicked += CentreOnPin;
             Details.SignalClicked += OnDetailsSignalClicked;
@@ -163,15 +197,9 @@ namespace RetroSchematic.Browser
             Stopwatch watch = Stopwatch.StartNew();
             Status = "Fetching the card list and the catalogue ...";
 
-            string list = System.Text.Encoding.UTF8.GetString(await FetchAsync("files.txt"));
-            string[] lines = list.Split('\n');
-            for (int i = 0; i < lines.Length; i++)
-            {
-                string line = lines[i].Trim().Replace('\\', '/');
-                if (line.EndsWith(SheetFile.TextEnding, StringComparison.OrdinalIgnoreCase) || SheetFile.IsZipPath(line))
-                    _cardFiles.Add(line);
-            }
-            _cardFiles.Sort(StringComparer.OrdinalIgnoreCase);
+            // the card list the publish step wrote: machine, number and title of every card, sorted
+            // by machine and then by sheet number, as the desktop program's card library lists them
+            List<CardEntry> cards = CardIndex.Read(System.Text.Encoding.UTF8.GetString(await FetchAsync("cards.txt")));
 
             byte[] zip = await FetchAsync("catalog.zip");
             long fetched = watch.ElapsedMilliseconds;
@@ -179,12 +207,27 @@ namespace RetroSchematic.Browser
                 ZipFile.ExtractToDirectory(ms, DataRoot + "/catalog", overwriteFiles: true);
             long unpacked = watch.ElapsedMilliseconds;
 
-            List<string> names = new(_cardFiles.Count);
-            for (int i = 0; i < _cardFiles.Count; i++)
-                names.Add(_cardFiles[i]);
-            Cards.ItemsSource = names;
+            // one row per card, under a heading row for each machine; a heading cannot be picked
+            List<ComboBoxItem> rows = new(cards.Count + 8);
+            string family = "";
+            for (int i = 0; i < cards.Count; i++)
+            {
+                CardEntry c = cards[i];
+                if (!string.Equals(c.Family, family, StringComparison.Ordinal))
+                {
+                    family = c.Family;
+                    rows.Add(new ComboBoxItem { Content = family, IsEnabled = false, FontWeight = Avalonia.Media.FontWeight.Bold });
+                    _cardFiles.Add(null);
+                }
+
+                // a card without a title is called by its file name
+                string title = c.Title.Length > 0 ? c.Title : c.File.Substring(c.File.LastIndexOf('/') + 1);
+                rows.Add(new ComboBoxItem { Content = c.Number + "   " + title });
+                _cardFiles.Add(c.File);
+            }
+            Cards.ItemsSource = rows;
             Cards.PlaceholderText = "Pick a card";
-            Status = _cardFiles.Count.ToString(CultureInfo.InvariantCulture) + " cards. Catalogue: "
+            Status = cards.Count.ToString(CultureInfo.InvariantCulture) + " cards. Catalogue: "
                 + (zip.Length / 1024).ToString(CultureInfo.InvariantCulture) + " KB fetched in " + Ms(fetched)
                 + ", unpacked in " + Ms(unpacked - fetched) + ".";
 
@@ -221,11 +264,11 @@ namespace RetroSchematic.Browser
         private async void OnCardPicked(object? sender, SelectionChangedEventArgs e)
         {
             int index = Cards.SelectedIndex;
-            if (index < 0 || index >= _cardFiles.Count)
+            if (index < 0 || index >= _cardFiles.Count || _cardFiles[index] is not string file)
                 return;
             try
             {
-                await OpenCardAsync(_cardFiles[index]);
+                await OpenCardAsync(file);
             }
             catch (Exception ex)
             {
@@ -275,6 +318,12 @@ namespace RetroSchematic.Browser
             }
             _session = session;
             _history.Clear();
+            LoadBoardType(session);
+            // a card just opened shows its drawing at the top level
+            _settingWholeCard = true;
+            _wholeCard.IsChecked = false;
+            _settingWholeCard = false;
+            _up.IsVisible = false;
             session.SelectionChanged += OnSelectionChanged;
             session.DrawingChanged += OnDrawingChanged;
             session.PageChanged += OnPageChanged;
@@ -333,6 +382,8 @@ namespace RetroSchematic.Browser
         {
             if (_fillingTabs || _session == null || key == null)
                 return;
+            // a page tab shows one drawn page: the whole-card view is left first
+            _wholeCard.IsChecked = false;
             if (key.StartsWith(PageTabStart, StringComparison.Ordinal)
                 && int.TryParse(key.AsSpan(PageTabStart.Length), NumberStyles.None, CultureInfo.InvariantCulture, out int index))
                 _session.SetPage(index);
@@ -479,15 +530,66 @@ namespace RetroSchematic.Browser
         {
             Record(session);
             ShowDetails(session, owner);
+            // the picked chip keeps its frame on a board photo; a pick on the whole-card view carries its block
+            _image.PickedRef = owner.StartsWith("part:", StringComparison.Ordinal) ? session.PartRefOf(owner) : "";
+            _image.InvalidateVisual();
             _syncingLists = true;
             PartsList.SelectedIndex = _partOwners.IndexOf(owner);
             NetsList.SelectedIndex = _netOwners.IndexOf(owner);
             _syncingLists = false;
         }
 
+        // The Whole card button: every block of the card on one plane, or back to the card's drawing.
+        private void OnWholeCardToggled(object? sender, RoutedEventArgs e)
+        {
+            bool on = _wholeCard.IsChecked == true;
+            if (_settingWholeCard || _session == null || on == _session.WholeCard)
+                return;
+            // the plane is a drawing: a picture shown gives way to it
+            _shows.SelectedIndex = 0;
+            _session.SetWholeCard(on);
+            Dispatcher.UIThread.Post(_canvas.FitToWindow, DispatcherPriority.Loaded);
+            Status = on
+                ? "Whole card: " + _session.CardBlocks().Count.ToString(CultureInfo.InvariantCulture) + " block(s) with chips on one plane."
+                : "The card's drawing.";
+        }
+
+        // A block's box was double clicked on the drawing: its inside is shown.
+        private void OnInstanceOpened(string owner)
+        {
+            if (_session == null)
+                return;
+            string instance = owner.Substring(5);
+            try
+            {
+                _session.OpenInstance(instance);
+                // another level is another drawing: show all of it
+                Dispatcher.UIThread.Post(_canvas.FitToWindow, DispatcherPriority.Loaded);
+                Status = "Inside " + instance + ". Up one level goes back.";
+            }
+            catch (SheetEditException ex)
+            {
+                Status = ex.Message;
+            }
+        }
+
+        // The Up one level button.
+        private void OnUp(object? sender, RoutedEventArgs e)
+        {
+            if (_session == null || _session.Editor.LevelPath.Count == 0)
+                return;
+            _session.LeaveInstance();
+            Dispatcher.UIThread.Post(_canvas.FitToWindow, DispatcherPriority.Loaded);
+            Status = _session.Editor.LevelPath.Count == 0 ? "At the top level." : "Inside " + string.Join("/", _session.Editor.LevelPath) + ".";
+        }
+
         // The drawing was made again (another page, another level): the lists and Details follow.
         private void OnDrawingChanged(SheetSession session)
         {
+            // inside a block there is a way back up (Back, Forward and a pick on a photo change the level too)
+            _up.IsVisible = _canvas.IsVisible && session.Editor.LevelPath.Count > 0 && !session.WholeCard;
+            // the drawn pages belong to the top level: inside a block there is one Drawing tab
+            FillPageTabs();
             FillLists();
             ShowDetails(session, session.Selected);
         }
@@ -662,19 +764,121 @@ namespace RetroSchematic.Browser
             watch.Restart();
             _image.SetPicture(File.ReadAllBytes(path), "");
             long decoded = watch.ElapsedMilliseconds;
+            string boxes = ShowPhotoBoxes(session, file);
 
             _canvas.IsVisible = false;
             _image.IsVisible = true;
+            _wholeCard.IsVisible = false;
+            _up.IsVisible = false;
             Dispatcher.UIThread.Post(_image.Fit, DispatcherPriority.Loaded);
             Status = _opened + "   |   " + file + ": " + (size / 1024).ToString(CultureInfo.InvariantCulture) + " KB, fetched in " + Ms(fetched)
                 + ", decoded in " + Ms(decoded) + (_image.Bitmap == null ? ". " + _image.EmptyText : ", "
                 + _image.Bitmap.PixelSize.Width.ToString(CultureInfo.InvariantCulture) + " x "
-                + _image.Bitmap.PixelSize.Height.ToString(CultureInfo.InvariantCulture) + " pixels.");
+                + _image.Bitmap.PixelSize.Height.ToString(CultureInfo.InvariantCulture) + " pixels." + boxes);
+        }
+
+        // Finds the board type of the card (the column and row grid its chips stand in), which places
+        // the chip boxes on its photos. The same steps as the desktop window's RefreshPcb.
+        private void LoadBoardType(SheetSession session)
+        {
+            _foundCorners.Clear();
+            _template = null;
+            _templateProblem = "";
+            Netlist n = session.Editor.Root;
+            try
+            {
+                _template = BoardTemplate.Find(DataRoot + "/catalog", PhotoBoard.TemplateId(n));
+            }
+            catch (Exception ex) when (ex is NetlistException || ex is IOException)
+            {
+                _templateProblem = ex.Message;
+            }
+            if (_template != null || _templateProblem.Length == 0)
+            {
+                string why = PhotoBoard.Problem(n, _template);
+                if (why.Length > 0)
+                    _templateProblem = why;
+            }
+        }
+
+        // Puts the chip boxes on the picture just shown when it is one of the card's board photos: every
+        // chip and switch block read from the drawing, at its place in the board's grid. An original
+        // page gets none. Returns what to add to the status line.
+        private string ShowPhotoBoxes(SheetSession session, string file)
+        {
+            _photoBoxes = new List<PcbBox>();
+            _image.Boxes = null;
+            _image.Outline = null;
+            _image.HotRef = null;
+            ToolTip.SetTip(_image, null);
+            _chips.IsVisible = false;
+            Netlist n = session.Editor.Root;
+            BoardPhoto? photo = null;
+            for (int i = 0; n.Photos != null && i < n.Photos.Count && photo == null; i++)
+            {
+                if (string.Equals(n.Photos[i].File, file, StringComparison.Ordinal))
+                    photo = n.Photos[i];
+            }
+            if (photo == null || _image.Bitmap == null)
+                return "";
+            if (_template == null || _template.ColumnsFor(n.Pcb?.Generation) == null)
+                return " No chip boxes: " + _templateProblem;
+
+            GridPoint[] corners = PhotoBoard.Corners(photo, _image.Bitmap, _template, _foundCorners, out string from);
+            // the photo's own two scales place the grid only from saved corners: found corners or
+            // the whole picture are not the board's measured outline (as in the desktop window)
+            PhotoScale? scale = from == PhotoBoard.Saved ? photo.Scale : null;
+            _photoBoxes = PcbOverlay.Build(n, _template, corners, photo.Side == BoardSide.Solder, scale);
+            _image.Boxes = _photoBoxes;
+            _image.ShowBoxes = _chips.IsChecked == true;
+            _image.PickedRef = session.Selected.StartsWith("part:", StringComparison.Ordinal) ? session.PartRefOf(session.Selected) : "";
+            _chips.IsVisible = _photoBoxes.Count > 0;
+            return " " + _photoBoxes.Count.ToString(CultureInfo.InvariantCulture) + " chip boxes, board outline " + from
+                + (from == PhotoBoard.Saved ? "" : " (may be off)") + ": point at a chip for its name, click to pick it.";
+        }
+
+        // The Chips button: every chip box drawn, or only the one under the pointer and the one picked.
+        private void OnChipsToggled(object? sender, RoutedEventArgs e)
+        {
+            _image.ShowBoxes = _chips.IsChecked == true;
+            _image.InvalidateVisual();
+        }
+
+        // The pointer moved over the picture: the chip box under it is drawn and named.
+        private void OnPhotoMoved(GridPoint p)
+        {
+            PcbBox? b = PcbOverlay.At(_photoBoxes, p);
+            if (_image.HotRef == b?.Ref)
+                return;
+            _image.HotRef = b?.Ref;
+            ToolTip.SetTip(_image, b?.Label);
+            if (b != null)
+                Status = b.Label;
+            _image.InvalidateVisual();
+        }
+
+        // A click on the picture: the chip there is picked as a click on the drawing picks it (Details,
+        // Back and Forward); a switch block shows in Details. The photo stays in view.
+        private void OnPhotoClicked(GridPoint p)
+        {
+            PcbBox? b = PcbOverlay.At(_photoBoxes, p);
+            if (b == null || _session == null)
+                return;
+            if (b.Owner.StartsWith(SideRows.SwitchOwner, StringComparison.Ordinal))
+                ShowDetails(_session, b.Owner);
+            else
+                _session.PickChip(b.Owner);
+            _image.PickedRef = b.Ref;
+            _image.InvalidateVisual();
+            Status = b.Label;
         }
 
         // Shows the drawing control and hides the picture view.
         private void ShowDrawing()
         {
+            _wholeCard.IsVisible = true;
+            _up.IsVisible = _session != null && _session.Editor.LevelPath.Count > 0 && !_session.WholeCard;
+            _chips.IsVisible = false;
             _image.IsVisible = false;
             _canvas.IsVisible = true;
         }

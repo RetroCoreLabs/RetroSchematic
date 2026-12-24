@@ -448,7 +448,7 @@ namespace RetroSchematic.Desktop
             Netlist n = _session.Editor.Root;
             _pcbTemplate = null;
             _pcbProblem = "";
-            string? id = n.Pcb?.Template ?? (n.Board?.NdSystem == "NORD-10" ? "nord10-card" : n.Board?.NdSystem == "ND-100" ? "nd100-card" : null);
+            string? id = PhotoBoard.TemplateId(n);
             try
             {
                 string? catalog = ChipCatalog.Find(_session.SheetPath ?? AppContext.BaseDirectory) ?? ChipCatalog.Find(AppContext.BaseDirectory);
@@ -460,12 +460,14 @@ namespace RetroSchematic.Desktop
             {
                 _pcbProblem = ex.Message;
             }
-            if (_pcbTemplate == null && _pcbProblem.Length == 0)
-                _pcbProblem = id == null ? "The sheet names no board type (pcb.template, or the board's ND machine)." : "There is no board type file catalog/boards/" + id + ".json.";
-            else if (_pcbTemplate != null && _pcbTemplate.ColumnsFor(n.Pcb?.Generation) == null)
-                _pcbProblem = n.Pcb?.Generation == null && _pcbTemplate.Generations != null
-                    ? "The board type " + _pcbTemplate.Id + " has several grids: the sheet names none (pcb.generation)."
-                    : "The board type " + _pcbTemplate.Id + " has no columns" + (n.Pcb?.Generation == null ? "" : " for generation " + n.Pcb.Generation) + " (open).";
+            // no board type, or one without a grid for this card: the sentences are in Controls/PhotoBoard.cs,
+            // which the web page uses too. A read error caught above stays when there is no board type at all.
+            if (_pcbTemplate != null || _pcbProblem.Length == 0)
+            {
+                string why = PhotoBoard.Problem(n, _pcbTemplate);
+                if (why.Length > 0)
+                    _pcbProblem = why;
+            }
             Side(BoardSide.Component);
             Side(BoardSide.Solder);
             // the photo piece under Chip info follows the new corners and rows at once
@@ -491,30 +493,13 @@ namespace RetroSchematic.Desktop
             BoardPhoto? photo = mine.Count == 0 ? null : n.Photos![mine[Math.Clamp(PhotoShown(side), 0, mine.Count - 1)]];
             GridPoint[]? corners = null;
             string from = "";
+            // saved in the card, else found in the photo (once per file, kept in _foundCorners), else the
+            // whole picture: the rule is in Controls/PhotoBoard.cs, which the web page uses too
             if (photo != null && view.Bitmap != null)
-            {
-                if (photo.Corners != null && photo.Corners.Count == 4)
-                {
-                    corners = new GridPoint[4];
-                    for (int i = 0; i < 4; i++)
-                        corners[i] = new GridPoint(photo.Corners[i].X, photo.Corners[i].Y);
-                    from = "saved";
-                }
-                else if (_pcbTemplate != null && Found(photo.File, view.Bitmap, _pcbTemplate.Size) is GridPoint[] found)
-                {
-                    corners = found;
-                    from = "found";
-                }
-                else
-                {
-                    PixelSize s = view.Bitmap.PixelSize;
-                    corners = new[] { new GridPoint(0, 0), new GridPoint(s.Width, 0), new GridPoint(s.Width, s.Height), new GridPoint(0, s.Height) };
-                    from = "whole picture";
-                }
-            }
+                corners = PhotoBoard.Corners(photo, view.Bitmap, _pcbTemplate, _foundCorners, out from);
             // the photo's own two scales place the grid only from saved corners: found corners
             // or the whole picture are not the board's measured outline
-            PhotoScale? scale = from == "saved" ? photo!.Scale : null;
+            PhotoScale? scale = from == PhotoBoard.Saved ? photo!.Scale : null;
             List<PcbBox> boxes = corners != null && _pcbTemplate?.ColumnsFor(n.Pcb?.Generation) != null
                 ? PcbOverlay.Build(n, _pcbTemplate, corners, side == BoardSide.Solder, scale)
                 : new List<PcbBox>();
@@ -1097,41 +1082,6 @@ namespace RetroSchematic.Desktop
                 marks.Add(new FindMark { Id = i + 1, X = found[i].X, Y = found[i].Y, Width = found[i].Width, Height = found[i].Height, Label = code, Sure = false, Picked = pickedCode.Length > 0 && code == pickedCode });
             }
             return marks;
-        }
-
-        // the board found in a photo (on a small copy of it), or null; kept per file
-        private GridPoint[]? Found(string file, Bitmap bitmap, BoardSize size)
-        {
-            if (_foundCorners.TryGetValue(file, out GridPoint[]? known))
-                return known;
-            GridPoint[]? result = null;
-            PixelSize full = bitmap.PixelSize;
-            int w = Math.Min(600, full.Width);
-            int h = Math.Max(1, (int)Math.Round((double)full.Height * w / full.Width));
-            using (Bitmap small = bitmap.CreateScaledBitmap(new PixelSize(w, h), BitmapInterpolationMode.LowQuality))
-            {
-                int stride = w * 4;
-                byte[] pixels = new byte[stride * h];
-                GCHandle pin = GCHandle.Alloc(pixels, GCHandleType.Pinned);
-                try
-                {
-                    small.CopyPixels(new PixelRect(0, 0, w, h), pin.AddrOfPinnedObject(), pixels.Length, stride);
-                }
-                finally
-                {
-                    pin.Free();
-                }
-                GridPoint[]? c = PcbGrid.FindOutline(pixels, w, h, stride, size);
-                if (c != null)
-                {
-                    double k = (double)full.Width / w;
-                    result = new GridPoint[4];
-                    for (int i = 0; i < 4; i++)
-                        result[i] = new GridPoint(c[i].X * k, c[i].Y * k);
-                }
-            }
-            _foundCorners[file] = result;
-            return result;
         }
 
         private void WirePcbViews()

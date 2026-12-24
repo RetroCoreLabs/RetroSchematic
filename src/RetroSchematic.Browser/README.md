@@ -14,10 +14,15 @@ bottom row, theme button) is RetroFrame's, as in the desktop program.
 
 | Do this | To get |
 |---|---|
-| Pick a card in the picker in the title row | the card's drawing, laid out by the same code as the desktop program |
+| Pick a card in the picker in the title row (card number and title, under a heading for each machine) | the card's drawing, laid out by the same code as the desktop program |
 | Click a page tab | that drawn page of the card |
 | Pick an entry in the picker at the right end of the tabs | the drawing, one of the card's original pages, or a photo of the board |
 | Left click on the drawing | pick a part, gate, signal or pin; its facts show in **Details** on the right |
+| Double click on a block's box | the inside of that block; **Up one level** goes back |
+| **Whole card** | every block of the card that holds chips, drawn on one plane |
+| Point at a chip on a board photo | its box, position, type and what it does (in the tip and the status line) |
+| Left click on a chip on a board photo | pick that chip, as a click on the drawing does; the photo stays in view |
+| **Chips** (shown with a board photo) | a box with its position code on every chip of the photo |
 | **Parts** / **Signals** lists | pick by name: the same as a click on the drawing (a signal is traced), and the view moves to show it |
 | Search box | lists matching parts, signals and pins (write a pin as 11D.3) under **Found** |
 | A pin row or a signal row in **Details** | centre the drawing on that pin, or pick that signal |
@@ -27,8 +32,12 @@ bottom row, theme button) is RetroFrame's, as in the desktop program.
 | **Fit** | the whole drawing or picture in view |
 | The theme button in the bottom row | another theme |
 
-Not in the page: everything that changes a card (it is read-only), the whole-card view, the
-simulation, the Board window, the chip boxes on the photos, and the review and reading tools.
+Not in the page: everything that changes a card (it is read-only), the simulation, the Board
+window, and the review and reading tools. On a board photo the page draws the boxes of the chips
+read from the drawing, each at its place in the board's grid; the chips the desktop program finds
+in the photo itself are not marked (the finder is part of the page reader, which has no browser
+build), and neither are the edge fingers and the grid lines. The whole-card view has no list to
+fold single blocks away.
 
 The status line at the bottom gives the size of what was fetched and the time each step took.
 
@@ -49,6 +58,15 @@ is not in `RetroSchematic.slnx`, because the build workflow does not install tha
 dotnet publish RetroSchematic.Browser -c Release -nodeReuse:false
 ```
 
+The publish strips unused code out of the libraries and compiles the program ahead of time, which
+is what makes the page fast. It takes about 10 minutes and its last step needs several GB of free
+memory. For a quick look, `-p:RunAOTCompilation=false` gives the same page in about 2 minutes; it
+then opens a card several times slower ([BUGS.md](../docs/BUGS.md), B56, has the numbers). The
+publish prints one known warning, IL2104 for `Avalonia.Controls.DataGrid` (same entry).
+
+The publish also builds the command-line program and runs its `card-index` command to write the
+card list.
+
 The page is then in `RetroSchematic.Browser/bin/Release/net10.0-browser/publish/wwwroot`. Serve
 that folder with any static web server and open `index.html`; opening the file straight from
 the disk does not work, because a browser does not load program files that way.
@@ -61,7 +79,7 @@ the same folder layout as `src/`. The publish step puts the data beside the page
 
 | File | What it is | When it is fetched |
 |---|---|---|
-| `data/files.txt` | every file under `data/sheets`, one per line; a web server gives no folder listing, so this is how the page knows which cards there are | at the start |
+| `data/cards.txt` | every card with its machine, number, title, pages and parts, one per line (written by `retroschematic card-index`); a web server gives no folder listing, so this is how the page knows which cards there are and what to call them | at the start |
 | `data/catalog.zip` | every catalogue JSON file (chips, signals, connectors, boards, passives, candidates) in one file | at the start |
 | `data/sheets/...` | the cards and their pictures, as they are in `src/sheets` | a card's file when it is opened, a picture when it is first shown |
 
@@ -72,6 +90,5 @@ the same folder layout as `src/`. The publish step puts the data beside the page
 - **PDF pages.** The PDF library cannot be linked together with Avalonia's drawing engine
   ([BUGS.md](../docs/BUGS.md), B57). Every page of every card in `src/sheets` is a PNG or JPG
   picture.
-- **Stripping unused code out of the download.** It reports two real problems in libraries the
-  page uses ([BUGS.md](../docs/BUGS.md), B56), so every library is published whole: 42.2 MB as
-  files, 15.9 MB with gzip (measured 2026-12-24).
+- **Smaller copies of the board photos.** A photo is sent as it is in the card library (1.8 MB on
+  average). A smaller copy would not show the print on the chips.

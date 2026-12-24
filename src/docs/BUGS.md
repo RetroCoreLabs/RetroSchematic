@@ -1821,45 +1821,68 @@ has no row I) or something else in the code text.
 Needed: a position code with the row letter I is accepted on a card whose drawing uses it; then the
 two boxes on card 1108 get their code.
 
-## B56 - the web page (RetroSchematic.Browser) is published with every library whole: stripping unused code reports two real problems (opened 2026-12-24)
+## B56 - the web page (RetroSchematic.Browser): stripping unused code still warns about Avalonia's data grid (opened 2026-12-24)
 
-Found when `RetroSchematic.Browser` (the Avalonia viewer built for a web browser) was first
-published. A browser build normally has the code nothing uses stripped out of its libraries
-("trimming"), which makes the download smaller. With it on, the publish stops (warnings are errors
-in this repository) on two libraries that reach code through reflection, which the stripping step
-cannot follow:
+A browser build has the code nothing uses stripped out of its libraries ("trimming"). It makes the
+download smaller, and .NET refuses to compile the program ahead of time without it ("AOT is not
+supported without IL trimming (PublishTrimmed=true required)"). Ahead-of-time code is what makes the
+page fast. The stripping step cannot follow code that reaches things through reflection, and warns.
 
-- `RetroFrame.Avalonia`, `ThemeManager.LoadAppColourFiles`: reads a user's colour file with
-  `JsonSerializer.Deserialize(String, JsonSerializerOptions)` (IL2026). The cause is in the
-  RetroFrame repository.
-- `Avalonia.Controls.DataGrid` 12.1.2, `TypeHelper.GetPropertyOrIndexer`: finds a property by its
-  name (IL2070). The cause is in the Avalonia package.
+When the page was first published, on 2026-12-24, it warned about two libraries:
 
-So `PublishTrimmed` is `false` in `RetroSchematic.Browser.csproj`. Measured that way on 2026-12-24:
-the program part of the page is 212 files, 42.2 MB as they are, 15.9 MB gzip, 12.0 MB brotli.
-How much smaller it would be stripped is not measured: the publish never got that far.
+- `RetroFrame.Avalonia`, `ThemeManager.LoadAppColourFiles` and four more calls: the theme and colour
+  files were read and written with `JsonSerializer` through reflection (IL2026). **Fixed the same day
+  in the RetroFrame repository** (its commit `28af4eb`, on its branch `avalonia-12`): the compiler now
+  writes that JSON code (`ThemeJsonContext`), and RetroFrame's own build has the check on
+  (`IsTrimmable`), where it failed on exactly those five calls before the fix and is clean after it.
+- `Avalonia.Controls.DataGrid` 12.1.2 (the newest version on 2026-12-24),
+  `TypeHelper.GetPropertyOrIndexer`: finds a row's properties by their names (IL2070). **Still open.**
+  The cause is in the Avalonia package and cannot be fixed here.
 
-**What it costs: speed, not only size.** Compiling the program ahead of time for the browser
-(`RunAOTCompilation`) is refused while stripping is off ("AOT is not supported without IL trimming
-(PublishTrimmed=true required)"), so the page runs its .NET code in the slower step-by-step way.
-Measured on 2026-12-24 in a headless Chrome on the development machine, "read and laid out" from
-the page's own status line:
+What is done about it in this repository (2026-12-24):
 
-| Card | Page as published (stripping off) | Measurement build (stripped, compiled ahead of time) | Command-line program, whole run |
-|---|---|---|---|
-| 1050 sync modem buffer, 184 KB, 5233 drawing steps | 9.8 s | 1.9 s | 1.4 to 1.6 s |
-| 3207 SCSI and floppy, 1.1 MB, page 1 | 3.1 s | not measured | 1.0 s |
+- `PublishTrimmed` and `RunAOTCompilation` are on in `RetroSchematic.Browser.csproj`.
+- `RetroSchematic.Model` and `RetroSchematic.Render` have `IsTrimmable` on, so the compiler checks
+  our own code for the same kind of fault at every build, as an error. Both are clean.
+- Every library's findings are reported one by one and are errors, except this one library: the
+  target `OneWarningForTheDataGrid` in the project file makes the data grid's findings one line,
+  IL2104, which is let through as a warning (the reason is written beside it). Tried both ways on
+  2026-12-24: with the exception the publish passes and prints that one warning; with the exception
+  pointed at a name that does not exist, the same four IL2070 findings stop the publish. So a
+  finding in any other library, RetroFrame included, cannot pass unseen.
+  The page has no data grid in it: no file of the project and none of the desktop files it links
+  names one, and RetroFrame only loads its style rules for one (checked by search, 2026-12-24). So
+  the warned method is not run by the page as it is today.
 
-The measurement build was made once with `-p:RunAOTCompilation=true -p:PublishTrimmed=true
--p:TreatWarningsAsErrors=false` and not kept: 52 program files, 42.5 MB as they are, 13.8 MB gzip,
-9.4 MB brotli, published in 10.5 minutes (the page as published takes about 4). In that build the
-drawing, the lists, a pick and the Details panel were seen to work; the two warned-about code
-paths were not tried.
+Still open: **the data grid warning.** It goes when a version of `Avalonia.Controls.DataGrid` has
+that method marked for the stripping step, or when RetroFrame stops bringing the package into a page
+that has no grid. Until then: a data grid put into the page later must be tried in the stripped
+page before it is trusted.
 
-Needed: RetroFrame reads its JSON through a source-generated context (no reflection); for the data
-grid, either a version of the package whose reflection is marked for the stripping step, or a
-written decision that the page keeps that one library whole. Then stripping and ahead-of-time
-compiling go on, and size and speed are measured again.
+Good to know when a publish fails: the ahead-of-time publish ends with the tool `wasm-opt`, which
+needs several GB of free memory. On 2026-12-24 that step died four times in a row (exit code
+3221226505) while the development machine had about 5 GB of commit memory free; the free memory was
+logged falling from 5.7 GB to 147 MB in the seconds before one of them died. Limiting the tool to
+one processor core (`BINARYEN_CORES=1`) did not help. With 33 GB free the same publish went through
+(8.6 minutes). In the same hour a full test run failed in seven tests for the same reason (Java,
+the picture decoder and .NET each said they could not get memory) and passed with memory free.
+
+Measured on 2026-12-24 in a headless Chrome on the development machine. "Read and laid out" is from
+the page's own status line; the sizes are of exactly the program files the page loaded.
+
+| Build | Program files | As they are | gzip | Card 1050 read and laid out (184 KB, 5233 drawing steps) |
+|---|---|---|---|---|
+| Every library whole, run step by step (the first page) | 209 | 42.2 MB | 15.9 MB | 9.8 s |
+| Stripped, run step by step (`-p:RunAOTCompilation=false`) | 52 | 19.1 MB | 7.0 MB | 6.9 s |
+| **Stripped, compiled ahead of time (the project's settings now)** | 52 | 44.2 MB | 13.6 MB | **1.4 s** |
+| The command-line program on the same machine, whole run | - | - | - | 1.4 to 1.6 s |
+
+Card 3207 (1.1 MB, page 1): 3.1 s with every library whole, 0.8 s in a first ahead-of-time build
+made the same day, 1.0 s for the whole command-line run.
+
+In the stripped, ahead-of-time page these were seen to work: the card picker, the drawing, the three
+lists, the Details panel, the frame and the theme, a board photo with its chip boxes, a pick on the
+photo. An ahead-of-time publish takes 9 to 10 minutes (the step-by-step one about 2).
 
 ## B57 - the web page (RetroSchematic.Browser) has no PDF reader: PDFium's browser package cannot be linked with Avalonia's drawing engine (opened 2026-12-24)
 
