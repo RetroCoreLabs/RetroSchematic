@@ -1,0 +1,102 @@
+name: Web page
+
+# Builds RetroSchematic for the web browser (src/RetroSchematic.Browser) and stores the built
+# page, with the cards and the catalogue it reads, as one file on the release "web-page". The
+# docs workflow (docs.yml) puts that file's content on the site under app/, so the page is at
+# https://retrocorelabs.github.io/RetroSchematic/app/ beside the documentation.
+#
+# Started by hand only (Actions -> Web page -> Run workflow): the build compiles the program
+# ahead of time and takes much longer than the other jobs. The page on the site stays as it was
+# built here until this job is run again; a push does not change it.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  # creates and replaces the release that holds the built page
+  contents: write
+  # starts the docs workflow at the end, so the new page goes on the site
+  actions: write
+
+concurrency:
+  group: web-page
+  cancel-in-progress: false
+
+env:
+  # The RetroFrame branch, tag or commit this build uses. The page's publish checks every library
+  # for code the stripping step cannot follow, and RetroFrame passes that check from this branch
+  # on (its theme files are read by generated JSON code there). When that is on RetroFrame's main
+  # branch, set this to main, as build.yml has it.
+  RETROFRAME_REF: avalonia-12
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: src
+    steps:
+      # The page shows Git LFS files: the pictures of the drawing pages and the board photos.
+      # Without lfs: true they would be stored as small pointer text files, with a green build.
+      - uses: actions/checkout@v7
+        with:
+          lfs: true
+      - uses: actions/setup-dotnet@v6
+        with:
+          global-json-file: src/global.json
+      # the WebAssembly build tools; they are not part of the .NET SDK itself
+      - name: Install the WebAssembly build tools
+        run: dotnet workload install wasm-tools
+      # RetroFrame is not on nuget.org yet: packed into a folder feed, as build.yml does.
+      - uses: actions/checkout@v7
+        with:
+          repository: RetroCoreLabs/RetroFrame
+          ref: ${{ env.RETROFRAME_REF }}
+          path: retroframe
+      - name: Pack RetroFrame into a feed folder
+        shell: bash
+        working-directory: .
+        run: |
+          set -e
+          stamp=$(date -u +%Y%m%d%H%M%S)
+          dotnet pack retroframe/src/RetroFrame.slnx -c Release -nodeReuse:false -o "$RUNNER_TEMP/localfeed" -p:VersionSuffix="local.$stamp"
+          dotnet nuget update source local --source "$RUNNER_TEMP/localfeed" --configfile src/nuget.config
+          ls "$RUNNER_TEMP/localfeed"
+      - name: Publish the page
+        run: dotnet publish RetroSchematic.Browser -c Release -nodeReuse:false
+      # The page with everything it reads, in one file. The publish also writes a .br and a .gz
+      # copy of every program file for web servers that hand those out; GitHub Pages compresses
+      # by itself and never reads them, so they are left out of the file.
+      - name: Pack the page into one file
+        shell: bash
+        run: |
+          set -e
+          page=RetroSchematic.Browser/bin/Release/net10.0-browser/publish/wwwroot
+          test -f "$page/index.html"
+          test -f "$page/data/cards.txt"
+          test -f "$page/data/catalog.zip"
+          echo "$GITHUB_SHA" > "$page/built-from.txt"
+          tar -cf "$RUNNER_TEMP/web-page.tar" --exclude='*.br' --exclude='*.gz' -C "$page" .
+          ls -l "$RUNNER_TEMP/web-page.tar"
+      # One release, made again on every run: the tag moves to the commit the page was built from.
+      # It is marked as a pre-release so the program's own newest release stays "Latest".
+      - name: Store the page on the release web-page
+        shell: bash
+        working-directory: .
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -e
+          if gh release view web-page --repo "$GITHUB_REPOSITORY" > /dev/null 2>&1; then
+            gh release delete web-page --repo "$GITHUB_REPOSITORY" --cleanup-tag --yes
+          fi
+          gh release create web-page "$RUNNER_TEMP/web-page.tar" --repo "$GITHUB_REPOSITORY" \
+            --target "$GITHUB_SHA" --prerelease \
+            --title "RetroSchematic for the web browser" \
+            --notes "The built files of RetroSchematic for the web browser, with the cards and the catalogue it reads. This is not a download for a person: the documentation site takes its app/ folder from this file. Open the page at https://retrocorelabs.github.io/RetroSchematic/app/ . The desktop program is in the releases named v and a number."
+      - name: Put the new page on the site
+        shell: bash
+        working-directory: .
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run docs.yml --repo "$GITHUB_REPOSITORY" --ref master

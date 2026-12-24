@@ -132,6 +132,14 @@
     <!-- data/files.txt was the card list of the first step (file names only); cards.txt took its place -->
     <Delete Files="$(WebDataDir)files.txt" />
     <MSBuild Projects="..\RetroSchematic.Cli\RetroSchematic.Cli.csproj" Targets="Build" Properties="Configuration=$(Configuration)" />
-    <Exec Command="dotnet &quot;..\RetroSchematic.Cli\bin\$(Configuration)\net10.0\retroschematic.dll&quot; card-index &quot;..\sheets&quot; &quot;$(WebDataDir)cards.txt&quot;" />
+    <!-- The three paths are written out in full with the slashes of the machine that builds: the
+         text of a command is handed to the shell as it is, and a Linux shell (the GitHub job that
+         builds the page) does not read a backslash as a folder separator. -->
+    <PropertyGroup>
+      <CardIndexTool>$([MSBuild]::NormalizePath('$(MSBuildProjectDirectory)', '..', 'RetroSchematic.Cli', 'bin', '$(Configuration)', 'net10.0', 'retroschematic.dll'))</CardIndexTool>
+      <CardIndexSheets>$([MSBuild]::NormalizeDirectory('$(MSBuildProjectDirectory)', '..', 'sheets'))</CardIndexSheets>
+      <CardIndexFile>$([MSBuild]::NormalizePath('$(MSBuildProjectDirectory)', '$(WebDataDir)', 'cards.txt'))</CardIndexFile>
+    </PropertyGroup>
+    <Exec Command="dotnet &quot;$(CardIndexTool)&quot; card-index &quot;$(CardIndexSheets.TrimEnd('\').TrimEnd('/'))&quot; &quot;$(CardIndexFile)&quot;" />
   </Target>
 </Project>
