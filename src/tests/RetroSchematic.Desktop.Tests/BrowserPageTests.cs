@@ -37,6 +37,7 @@ namespace RetroSchematic.Desktop.Tests
     {
         private const string DemoCard = "demo/demo-gates.rsc";
         private const string Card1050 = "nord-10/1050-sync-modem-buffer.rsc";
+        private const string Card1056 = "nord-10/1056-process-input.rsc";
         private const string Card3207 = "nd-100/3207-scsi-floppy.rsc";
 
         [AvaloniaTest]
@@ -868,6 +869,66 @@ namespace RetroSchematic.Desktop.Tests
                 for (int i = 0; i < saved.Count; i++)
                     found |= saved[i].Ref == box.Ref;
                 Assert.That(found, Is.True, "the card holds the box");
+                w.Close();
+            }
+            finally
+            {
+                data.Remove();
+            }
+        }
+
+        [AvaloniaTest]
+        public async Task ScanBehind_FetchesTheOriginalPageAndDrawsItUnderTheDrawing()
+        {
+            FolderPageData data = new("?card=" + Card1050);
+            try
+            {
+                Window w = await ShowAsync(data);
+                MainView view = (MainView)w.Content!;
+                ToggleButton scan = (ToggleButton)ButtonCalled(view, "Scan behind");
+                Assert.That(scan.IsEnabled, Is.True);
+                Assert.That(view.Drawing.Underlay, Is.Null);
+
+                scan.IsChecked = true;
+                await view.Work;
+                Assert.That(view.Status, Does.StartWith("Page 1 behind the drawing. "), view.Status);
+                Assert.That(view.Drawing.Underlay, Is.Not.Null);
+                Assert.That(view.Drawing.UnderlayBox.Width, Is.GreaterThan(0));
+
+                scan.IsChecked = false;
+                await view.Work;
+                Assert.That(view.Drawing.Underlay, Is.Null);
+                w.Close();
+            }
+            finally
+            {
+                data.Remove();
+            }
+        }
+
+        [AvaloniaTest]
+        public async Task AcceptRows_StoresTheRowLinesShownOnABoardPhoto()
+        {
+            // card 1056 has a photo of its component side and no rows stored, as the desktop's BoardRowsTests use it
+            FolderPageData data = new("?card=" + Card1056 + "&show=3");
+            try
+            {
+                Window w = await ShowAsync(data);
+                MainView view = (MainView)w.Content!;
+                Button accept = ButtonCalled(view, "Accept rows");
+                Assert.That(view.PhotoEdits.RowsStored, Is.False, "this test needs a card whose rows are not stored yet");
+                Assert.That(accept.IsEnabled, Is.False, "read-only");
+                ((ToggleButton)ButtonCalled(view, "Edit")).IsChecked = true;
+                Assert.That(accept.IsEnabled, Is.False, "the grid is not shown");
+                ((ToggleButton)ButtonCalled(view, "Grid")).IsChecked = true;
+                Assert.That(accept.IsEnabled, Is.True);
+                int shown = view.PhotoEdits.Rows.Count;
+
+                w.UpdateLayout();
+                Click(accept);
+                Assert.That(view.PhotoEdits.RowsStored, Is.True, view.Status);
+                Assert.That(view.Session!.Editor.Root.Pcb!.Rows!.Count, Is.EqualTo(shown));
+                Assert.That(accept.IsEnabled, Is.False, "stored: nothing left to accept");
                 w.Close();
             }
             finally

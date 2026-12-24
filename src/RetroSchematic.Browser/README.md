@@ -50,6 +50,8 @@ bottom row, theme button) is RetroFrame's, as in the desktop program.
 | Right-click on the drawing | a menu: **Make block...** when parts are picked, **Open** and **Dissolve into this level** on a block, the edge and the place along it on a port pin of a block, **Up one level** inside a block |
 | **Board facts** (edit mode) | under the drawing: the board's facts (machine, card and part number, title, print and ECO version, size, layers, note) with **Save board facts**; each connector with **Save connector** and **Remove**, and **Add a connector**; the original pages and the photos, each with **Remove** |
 | **Export** | a small menu: the drawing as an SVG or a PNG picture, or the card for KiCad (a netlist and a schematic), Logisim, Verilog, or Verilog for an FPGA. The same exports as the desktop program's; each file goes to the browser's downloads |
+| **Scan behind** | the original page drawn faded behind the drawing, to compare the two. The scan is fitted to the drawing's frame, so the lining up is approximate |
+| **Accept rows** (edit mode, on a photo of the component side with **Grid** on) | stores the row lines shown as the board's rows, when the card has none stored |
 | **Modern symbols**, **Pin numbers**, **Positions**, **Port arrows**, **Supply ports**, **Buses** | the desktop program's View switches: what the drawing shows. They hold for every card of the visit; a card with a value of its own keeps it, and a switch then changes the card |
 | **Step** | starts the simulation of the card if none runs and moves time on by one step (10 ns); the wires take the colours of their values, and the bottom row says the time and how many signals are not known yet |
 | **Run**, **Pause** | lets time go on by itself, one step every 100 ms, and stops it; the values stay on the drawing |
@@ -98,12 +100,10 @@ Not in the page, all of them in the desktop program:
   the chips on a board photo. On a board photo the page draws the boxes of the chips read from
   the drawing, each at its place in the board's grid; the chips the desktop program finds in the
   photo itself are not marked (the finder is part of the page reader, which has no browser build);
-- storing the suggested row lines of a board with one click (a row line can be dragged);
 - a sheet's other layouts, the card overview, and splitting crowded pages;
 - a new sheet, adding a page, moving a part to another page, and filling in the board's facts
   from the ND PCB catalogue;
 - the report of bus use over all cards;
-- the scan of the original page behind the drawing;
 - opening a card file from this computer, and the settings.
 
 The block ticks of the whole-card

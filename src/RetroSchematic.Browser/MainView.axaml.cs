@@ -18,6 +18,7 @@ using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
 using Avalonia.Interactivity;
 using Avalonia.Layout;
+using Avalonia.Media.Imaging;
 using Avalonia.Threading;
 using RetroFrame.Avalonia.Themes;
 using RetroSchematic.Desktop.Controls;
@@ -110,6 +111,14 @@ namespace RetroSchematic.Browser
         private readonly ToggleButton _portArrows = new() { Content = "Port arrows", VerticalAlignment = VerticalAlignment.Center, IsEnabled = false };
         private readonly ToggleButton _supplyPorts = new() { Content = "Supply ports", VerticalAlignment = VerticalAlignment.Center, IsEnabled = false };
         private readonly ToggleButton _showBuses = new() { Content = "Buses", VerticalAlignment = VerticalAlignment.Center, IsEnabled = false };
+        private readonly ToggleButton _scanBehind = new() { Content = "Scan behind", VerticalAlignment = VerticalAlignment.Center, IsEnabled = false };
+
+        // the original page drawn faded under the drawing, and which of the card's pages it is (-1: none)
+        private Bitmap? _scan;
+        private int _scanSource = -1;
+
+        // on a board photo of the component side: stores the row lines shown as the card's rows
+        private readonly Button _acceptRows = new() { Content = "Accept rows", VerticalAlignment = VerticalAlignment.Center, IsEnabled = false };
 
         // the View switches as they stand for every card shown in this visit (a card's own values
         // win over them, as in the desktop program), and the one switch the card file has no value for
@@ -424,7 +433,9 @@ namespace RetroSchematic.Browser
             ToolTip.SetTip(_undo, "Take back the last change");
             ToolTip.SetTip(_redo, "Make the change taken back again");
             Tools.AddGroup("Blocks", false, _up, _wholeCard);
-            Tools.AddGroup("View", false, _modern, _pinNumbers, _positions, _portArrows, _supplyPorts, _showBuses);
+            Tools.AddGroup("View", false, _modern, _pinNumbers, _positions, _portArrows, _supplyPorts, _showBuses, _scanBehind);
+            ToolTip.SetTip(_scanBehind, "Draw the original page faded behind the drawing, to compare the two");
+            _scanBehind.IsCheckedChanged += OnScanBehind;
             ToolTip.SetTip(_modern, "Draw the gates with modern symbols; off draws them as Norsk Data did in 1976");
             ToolTip.SetTip(_pinNumbers, "Write the pin number at every pin");
             ToolTip.SetTip(_positions, "Write each chip's position on the board (13D) at its symbol");
@@ -445,7 +456,9 @@ namespace RetroSchematic.Browser
             ToolTip.SetTip(_simPause, "Stop time; the values stay on the drawing");
             ToolTip.SetTip(_simStep, "Start the simulation if none runs, then move time on by one step");
             ToolTip.SetTip(_simReset, "End the simulation: the colours go and editing comes back");
-            Tools.AddGroup("On photos", false, _chips, _corners, _fingers, _grid);
+            Tools.AddGroup("On photos", false, _chips, _corners, _fingers, _grid, _acceptRows);
+            ToolTip.SetTip(_acceptRows, "Store the row lines shown (marked with a question mark) as the board's rows; a line can still be dragged after");
+            _acceptRows.Click += OnAcceptRows;
             ToolTip.SetTip(_fingers, "Name the gold fingers of the card edge: point at one for its pin and signal, click to pick the signal");
             ToolTip.SetTip(_grid, "Draw the board's grid on the photo: column numbers and row letters");
             ToolTip.SetTip(_corners, "Draw the board's outline on the photo: the four corners the chip boxes are placed from");
@@ -671,7 +684,11 @@ namespace RetroSchematic.Browser
                 _session.PageChanged -= OnPageChanged;
             }
             _session = session;
+            // the scan behind the drawing belonged to the card shown before
+            DropScan();
             ApplyView(session);
+            if (_scanBehind.IsChecked == true)
+                Track(ShowScanAsync(session, false));
             _history.Clear();
             LoadBoardType(session);
             // a card just opened shows its drawing at the top level
@@ -1054,7 +1071,10 @@ namespace RetroSchematic.Browser
             _newBus.IsEnabled = editing;
             _makeBlock.IsEnabled = editing;
             _boardFacts.IsEnabled = editing;
+            // the row lines shown are a suggestion until stored: with the grid on a component-side photo, in edit mode
+            _acceptRows.IsEnabled = photo && on && _grid.IsChecked == true && _shownPhoto!.Side == BoardSide.Component && !_photoEdit.RowsStored;
             bool card = _session != null && drawing;
+            _scanBehind.IsEnabled = card;
             _export.IsEnabled = card;
             _modern.IsEnabled = card;
             _pinNumbers.IsEnabled = card;
@@ -1563,6 +1583,11 @@ namespace RetroSchematic.Browser
         }
 
         /// <summary>
+        /// Gets the drawing, for tests that look at what is drawn behind it.
+        /// </summary>
+        internal SchematicCanvas Drawing => _canvas;
+
+        /// <summary>
         /// Hands the drawing shown to the browser as a PNG picture, drawn at twice its size as the
         /// desktop program's Export PNG does.
         /// </summary>
@@ -1782,6 +1807,94 @@ namespace RetroSchematic.Browser
             FillBlockTicks(session);
             FillLists();
             ShowDetails(session, session.Selected);
+            // the scan behind the drawing follows the page shown and the drawing's new size
+            if (_scanBehind.IsChecked == true)
+                Track(ShowScanAsync(session, false));
+        }
+
+        private void OnScanBehind(object? sender, RoutedEventArgs e)
+        {
+            if (_session != null)
+                Track(ShowScanAsync(_session, true));
+        }
+
+        // Draws (or takes away) the original page under the drawing for the page shown now: the
+        // desktop window's rule (MainWindow.Scan.cs), with the picture fetched first. The status
+        // line is told when asked, or when another page is loaded.
+        private async Task ShowScanAsync(SheetSession session, bool tell)
+        {
+            if (_scanBehind.IsChecked != true)
+            {
+                DropScan();
+                return;
+            }
+            Netlist n = session.Editor.Root;
+            int source = (session.CurrentPage?.Source ?? 1) - 1;
+            if (n.Sources == null || n.Sources.Count == 0)
+            {
+                DropScan();
+                _scanBehind.IsChecked = false;
+                Status = "This card has no original page to show behind the drawing.";
+                return;
+            }
+            if (source < 0 || source >= n.Sources.Count)
+                source = 0;
+            if (_scan == null || _scanSource != source)
+            {
+                tell = true;
+                DropScan();
+                string file = n.Sources[source].File;
+                string? path = session.Editor.Files.PathOf(file);
+                if (SheetAttachments.IsPdf(file) || path == null)
+                {
+                    _scanBehind.IsChecked = false;
+                    Status = path == null ? "The card does not say where " + file + " is." : file + " is a PDF page; this page shows pictures only so far.";
+                    return;
+                }
+                path = path.Replace('\\', '/');
+                try
+                {
+                    await FetchToFileAsync(path);
+                }
+                catch (Exception ex) when (ex is HttpRequestException || ex is IOException)
+                {
+                    _scanBehind.IsChecked = false;
+                    Status = "The original page could not be fetched: " + ex.Message;
+                    return;
+                }
+                // another card, or the switch turned off, while the picture was on its way
+                if (session != _session || _scanBehind.IsChecked != true)
+                    return;
+                using (MemoryStream m = new(File.ReadAllBytes(path)))
+                    _scan = new Bitmap(m);
+                _scanSource = source;
+            }
+            PartFrame box = ScanUnderlay.Fit(session.Drawing, _scan.PixelSize.Width, _scan.PixelSize.Height);
+            _canvas.SetUnderlay(_scan, box);
+            if (tell)
+                Status = "Page " + (source + 1).ToString(CultureInfo.InvariantCulture) + " behind the drawing. " + ScanUnderlay.Note;
+        }
+
+        private void DropScan()
+        {
+            _canvas.SetUnderlay(null, default);
+            _scan?.Dispose();
+            _scan = null;
+            _scanSource = -1;
+        }
+
+        // Accept rows: the row lines shown become the card's rows, as a drag of one does.
+        private void OnAcceptRows(object? sender, RoutedEventArgs e)
+        {
+            try
+            {
+                _photoEdit.AcceptRows();
+            }
+            catch (SheetEditException ex)
+            {
+                Status = ex.Message;
+            }
+            ShowEditButtons();
         }
 
         // Shows what an owner is in the Details panel. The same order of cases as the desktop
@@ -2481,6 +2594,8 @@ namespace RetroSchematic.Browser
         {
             _image.ShowGrid = _grid.IsChecked == true;
             _image.InvalidateVisual();
+            // Accept rows is there only while the grid is shown
+            ShowEditButtons();
             if (_grid.IsChecked == true)
                 Status = _rowsFrom.Length == 0 ? "Board grid: the rows saved with the card."
                     : "Board grid: this card has no rows saved. The rows marked with a question mark are " + _rowsFrom + ".";
