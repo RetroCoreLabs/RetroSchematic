@@ -51,7 +51,7 @@ namespace RetroSchematic.Browser
     /// <see cref="NavHistory"/>) and by <see cref="SideRows"/>, as in the desktop window.
     /// </para>
     /// </remarks>
-    internal sealed partial class MainView : UserControl, ISimulationHost, IDrawingMenuHost
+    internal sealed partial class MainView : UserControl, ISimulationHost, IDrawingMenuHost, IBoardPanelHost
     {
         // where the data comes from (the web server in a browser, the repository's files in a test)
         private readonly IPageData _data;
@@ -98,6 +98,10 @@ namespace RetroSchematic.Browser
         private readonly Button _passive = new() { Content = "Passive part", VerticalAlignment = VerticalAlignment.Center, IsEnabled = false };
         private readonly Button _newBus = new() { Content = "New bus", VerticalAlignment = VerticalAlignment.Center, IsEnabled = false };
         private readonly Button _makeBlock = new() { Content = "Make block", VerticalAlignment = VerticalAlignment.Center, IsEnabled = false };
+        private readonly Button _boardFacts = new() { Content = "Board facts", VerticalAlignment = VerticalAlignment.Center, IsEnabled = false };
+
+        // the board panel under the drawing while it is open (the desktop program's Board window)
+        private BoardPanel? _boardPanel;
 
         // the simulation of the card shown: Run lets time go on by itself, Step moves it one step,
         // Reset ends it. All the logic is in SheetSimulation (Render library), as in the desktop window
@@ -355,6 +359,9 @@ namespace RetroSchematic.Browser
             Tools.AddGroup("Place chip", false, _placeType);
             Tools.AddGroup("Picked", false, _turn, _fixWire, _freeWire);
             Tools.AddGroup("Add", false, _drawWire, _passive, _newBus, _makeBlock);
+            Tools.AddGroup("Card", false, _boardFacts);
+            ToolTip.SetTip(_boardFacts, "Change the board's facts and its connectors, and take an original page or a photo off the card");
+            _boardFacts.Click += OnBoardFacts;
             MenuItem turnRound = new() { Header = "Turned round" };
             MenuItem turnNever = new() { Header = "Never turned" };
             MenuItem turnAuto = new() { Header = "The layout decides" };
@@ -983,6 +990,7 @@ namespace RetroSchematic.Browser
             _passive.IsEnabled = editing;
             _newBus.IsEnabled = editing;
             _makeBlock.IsEnabled = editing;
+            _boardFacts.IsEnabled = editing;
             // a panel that asks for a change goes when changes are not taken any more
             if (!editing)
                 EndAsking();
@@ -1320,6 +1328,8 @@ namespace RetroSchematic.Browser
             _passivePanel = null;
             _newBusPanel = null;
             _makeBlockPanel = null;
+            _boardPanel?.Release();
+            _boardPanel = null;
             ShowSimArea();
         }
 
@@ -1431,6 +1441,62 @@ namespace RetroSchematic.Browser
         }
 
         private void OnMenuRequested(string owner) => ShowDrawingMenu(owner);
+
+        /// <summary>
+        /// Opens the board panel under the drawing (the Board facts button): the board's facts
+        /// and connectors to change, and the original pages and photos to take off the card.
+        /// </summary>
+        /// <returns>
+        /// The panel, or null when no card is shown or changes are not taken.
+        /// </returns>
+        internal BoardPanel? OpenBoardFacts()
+        {
+            if (_session == null || _session.Editor.ReadOnly)
+                return null;
+            BoardPanel panel = new(_session, this);
+            panel.Said += OnBoardSaid;
+            Button close = new() { Content = "Close", HorizontalAlignment = HorizontalAlignment.Right, Margin = new Thickness(10, 4, 10, 0) };
+            close.Click += OnBoardClose;
+            DockPanel all = new();
+            DockPanel.SetDock(close, Dock.Top);
+            all.Children.Add(close);
+            all.Children.Add(panel);
+            Ask("Board - " + _session.Editor.Root.Sheet.Id, all);
+            _boardPanel = panel;
+            return panel;
+        }
+
+        private void OnBoardFacts(object? sender, RoutedEventArgs e) => OpenBoardFacts();
+
+        private void OnBoardClose(object? sender, RoutedEventArgs e) => EndAsking();
+
+        // a change tried in the board panel: its words on the status line, the buttons and Details up to date
+        private void OnBoardSaid(string text)
+        {
+            Status = text;
+            ShowEditButtons();
+            if (_session != null && _shownOwner.Length == 0)
+                ShowDetails(_session, "");
+        }
+
+        /// <inheritdoc/>
+        bool IBoardPanelHost.FilesOnThisComputer => false;
+
+        // the page has no named commands: the panel keeps its own clicks
+        /// <inheritdoc/>
+        bool IBoardPanelHost.BindButton(Button button, string command, string? value, EventHandler<RoutedEventArgs> click) => false;
+
+        /// <inheritdoc/>
+        void IBoardPanelHost.UnbindButtons(Control[] buttons)
+        {
+        }
+
+        // nothing is imported in the page (FilesOnThisComputer is false), so the panel never asks
+        /// <inheritdoc/>
+        Task<string?> IBoardPanelHost.PickFileAsync(string title, string[] patterns) => Task.FromResult<string?>(null);
+
+        /// <inheritdoc/>
+        Task<string?> IBoardPanelHost.AskPagesAsync(string file, int count) => Task.FromResult<string?>(null);
 
         /// <inheritdoc/>
         void IDrawingMenuHost.MenuMakeBlock() => OpenMakeBlock();

@@ -47,6 +47,7 @@ bottom row, theme button) is RetroFrame's, as in the desktop program.
 | The bus panel under Details (a bus picked) | the bus's signals in a list; **Add** puts the signal typed in the box on the bus, **Remove picked** takes the picked one off, **Redraw path** lets the path be clicked out again, **Delete bus** removes the bus and leaves its signals |
 | The switch fields under Details (edit mode, a switch block picked in the Parts list or on a photo) | what the block sets, the bit a lever that is on gives, the usual setting, and for each lever its signal, its bit and how it is set; **Save switch** stores them |
 | Right-click on the drawing | a menu: **Make block...** when parts are picked, **Open** and **Dissolve into this level** on a block, the edge and the place along it on a port pin of a block, **Up one level** inside a block |
+| **Board facts** (edit mode) | under the drawing: the board's facts (machine, card and part number, title, print and ECO version, size, layers, note) with **Save board facts**; each connector with **Save connector** and **Remove**, and **Add a connector**; the original pages and the photos, each with **Remove** |
 | **Step** | starts the simulation of the card if none runs and moves time on by one step (10 ns); the wires take the colours of their values, and the bottom row says the time and how many signals are not known yet |
 | **Run**, **Pause** | lets time go on by itself, one step every 100 ms, and stops it; the values stay on the drawing |
 | A click on the drawing while simulating | on a connector pin or a signal: sets it to 1, the next click to 0; its signal is picked, and Details shows a **Simulation** card with the value and, for a signal that is not known, why |
@@ -86,7 +87,9 @@ right end.
 What the desktop program asks for in a dialog (a passive part, a new bus, a block), the page asks
 for in a panel under the drawing; it is the same panel, with the same rules and the same refusals.
 
-Not in the page: importing pages and photos, and the review and reading tools.
+Not in the page: importing and replacing original pages and photos (the page hands back the card
+file alone, so a new picture would have no way into the repository), and the review and reading
+tools.
 On a board photo the page draws the boxes of the chips
 read from the drawing, each at its place in the board's grid; the chips the desktop program finds
 in the photo itself are not marked (the finder is part of the page reader, which has no browser
@@ -141,7 +144,7 @@ the bus panel, edit mode with Delete, Undo and Download card, turning a chip, fi
 adding a passive part, making a bus and clicking out its path, making a block, renaming a signal
 and setting its drive and pull-up, a signal's description and tags, a part's and a pin's confidence
 and note, a bus's signals added and removed, a switch block set, the right-click menu on a block and
-its port, a photo, and the block ticks. The tests give the view the cards and the catalogue
+its port, the board's facts and a connector, a photo, and the block ticks. The tests give the view the cards and the catalogue
 from the repository through the same door a browser uses for the web server (`IPageData`).
 
 What only a browser has is not covered by those tests: the fetch over the network, the browser's

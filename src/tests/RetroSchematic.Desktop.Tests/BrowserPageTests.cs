@@ -565,6 +565,58 @@ namespace RetroSchematic.Desktop.Tests
         }
 
         [AvaloniaTest]
+        public async Task EditMode_BoardFacts_AConnector_AndAPhotoTakenOff()
+        {
+            FolderPageData data = new("?card=" + Card1050);
+            try
+            {
+                Window w = await ShowAsync(data);
+                MainView view = (MainView)w.Content!;
+                Assert.That(ButtonCalled(view, "Board facts").IsEnabled, Is.False, "read-only");
+                Assert.That(view.OpenBoardFacts(), Is.Null);
+                ((ToggleButton)ButtonCalled(view, "Edit")).IsChecked = true;
+                Click(ButtonCalled(view, "Board facts"));
+                w.UpdateLayout();
+                BoardPanel panel = Above<BoardPanel>(ButtonCalled(view, "Save board facts"));
+                Assert.That(panel.Fields.Number.Text, Is.EqualTo("322049"));
+                Assert.That(panel.Thumbnails.Count, Is.EqualTo(0), "the page shows the rows without small pictures");
+
+                // a wrong value is refused with the reason, a right one saved
+                panel.Fields.Width.Text = "wide";
+                Click(ButtonCalled(view, "Save board facts"));
+                Assert.That(view.Status, Is.EqualTo("The width is a number of millimetres, more than 0."));
+                panel.Fields.Layers.Text = "4";
+                w.UpdateLayout();
+                Click(ButtonCalled(view, "Save board facts"));
+                Assert.That(view.Status, Is.EqualTo("Saved the board facts."));
+                Assert.That(view.Session!.Editor.Root.Board!.Specifications!.Layers, Is.EqualTo(4));
+                Assert.That(ButtonCalled(view, "Download card").IsEnabled, Is.True, "the card has a change to download");
+
+                // the card's one connector is marked not used
+                Assert.That(panel.ConnectorRows.Count, Is.EqualTo(1));
+                panel.ConnectorRows[0].Used.IsChecked = false;
+                w.UpdateLayout();
+                Click(ButtonCalled(view, "Save connector"));
+                Assert.That(view.Session.Editor.Root.Connectors![0].Used, Is.False);
+
+                // a photo is taken off the card; nothing is imported in the page
+                int photos = view.Session.Editor.Root.Photos!.Count;
+                Assert.That(panel.RemovePhoto(photos - 1), Is.True, panel.Message);
+                Assert.That(view.Session.Editor.Root.Photos!.Count, Is.EqualTo(photos - 1));
+                Assert.That(view.Status, Is.EqualTo("Removed the photo."));
+
+                w.UpdateLayout();
+                Click(ButtonCalled(view, "Close"));
+                Assert.That(TopLevel.GetTopLevel(panel), Is.Null, "the panel is gone");
+                w.Close();
+            }
+            finally
+            {
+                data.Remove();
+            }
+        }
+
+        [AvaloniaTest]
         public async Task TheRightClickMenu_OpensABlock_MovesItsPort_AndDissolvesIt()
         {
             FolderPageData data = new("?card=" + Card1050);

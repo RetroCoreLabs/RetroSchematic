@@ -326,13 +326,7 @@ namespace RetroSchematic.Desktop
         /// <returns>
         /// The text.
         /// </returns>
-        public static string PageTitle(SourcePage s, int index)
-        {
-            string t = s.Title ?? Path.GetFileName(s.File);
-            if (s.PdfPage != null)
-                t += " (PDF page " + s.PdfPage.Value.ToString(System.Globalization.CultureInfo.InvariantCulture) + ")";
-            return (index + 1).ToString(System.Globalization.CultureInfo.InvariantCulture) + ". " + t;
-        }
+        public static string PageTitle(SourcePage s, int index) => Controls.BoardPanel.PageTitle(s, index); // the one copy is the board panel's, which the web page has too
 
         private void ShowPage(int index)
         {

@@ -22,9 +22,11 @@ namespace RetroSchematic.Browser
     /// <remarks>
     /// <para>
     /// The desktop program has a Board window where these are also changed (pages and photos
-    /// imported from disk, connectors edited). The page cannot read the reader's disk, so it lists
-    /// the same facts and rows without the editing. The short board facts (machine, card number,
-    /// size, connectors, switches) are in the Details panel's Board section above this one.
+    /// imported from disk, connectors edited). The page has that window's content too, under the
+    /// drawing in edit mode (the Board facts button), without the importing: it hands back the
+    /// card file alone. This panel is the read-only list with the Show buttons. The short board
+    /// facts (machine, card number, size, connectors, switches) are in the Details panel's Board
+    /// section above this one.
     /// </para>
     /// </remarks>
     internal sealed class BoardInfoPanel : StackPanel
