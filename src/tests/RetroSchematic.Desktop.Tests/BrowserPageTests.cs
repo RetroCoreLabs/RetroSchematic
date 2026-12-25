@@ -1081,6 +1081,108 @@ namespace RetroSchematic.Desktop.Tests
         }
 
         [AvaloniaTest]
+        public async Task CheckChips_ShowsTheStoredChips_AndTakesVerdictsTypedFieldsAndBoxes()
+        {
+            // card 1056 stores the chips found on the photo of its component side
+            FolderPageData data = new("?card=" + Card1056 + "&show=3");
+            try
+            {
+                Window w = await ShowAsync(data);
+                MainView view = (MainView)w.Content!;
+                ImageView picture = view.Picture;
+                ToggleButton check = (ToggleButton)ButtonCalled(view, "Check chips");
+                Assert.That(check.IsEnabled, Is.False, "read-only");
+                int photo = -1;
+                Netlist n = view.Session!.Editor.Root;
+                for (int i = 0; i < n.Photos!.Count && photo < 0; i++)
+                {
+                    if (n.Photos[i].Side == BoardSide.Component && n.Photos[i].Chips != null)
+                        photo = i;
+                }
+                Assert.That(photo, Is.GreaterThanOrEqualTo(0));
+                int stored = n.Photos[photo].Chips!.Count, shown = 0;
+                for (int i = 0; i < stored; i++)
+                    shown += n.Photos[photo].Chips![i].State == ReviewState.Rejected ? 0 : 1;
+                Assert.That(picture.Finds, Is.Not.Null, "the stored chips are marked on the photo, read-only too");
+                Assert.That(picture.Finds!.Count, Is.EqualTo(shown), "rejected chips are not marked");
+
+                ((ToggleButton)ButtonCalled(view, "Edit")).IsChecked = true;
+                Assert.That(check.IsEnabled, Is.True);
+                check.IsChecked = true;
+                PhotoCheckPanel panel = view.PhotoCheckPanel!;
+                Assert.That(panel.Summary, Does.StartWith(stored + " chips: "));
+                Assert.That(panel.List.ItemCount, Is.EqualTo(stored));
+                Assert.That(panel.ChipText, Is.EqualTo("No chip picked."));
+
+                // a pick in the list: the chip is named, its fields filled, and it is marked as picked
+                panel.List.SelectedIndex = 2;
+                int chip = view.PhotoChecks.Picked;
+                Assert.That(chip, Is.GreaterThanOrEqualTo(0));
+                Assert.That(panel.ChipText, Does.StartWith("Chip " + (chip + 1) + " at "));
+                bool marked = false;
+                for (int i = 0; i < picture.Finds!.Count; i++)
+                    marked |= picture.Finds[i].Picked && picture.Finds[i].Id == chip + 1;
+                Assert.That(marked, Is.True);
+
+                // a type typed and the field left: kept on the chip, the verdict unchanged
+                ReviewState before = view.Session.Editor.Root.Photos![photo].Chips![chip].State;
+                panel.Type.Text = "7400";
+                view.PhotoChecks.KeepEdits();
+                Assert.That(view.Status, Does.StartWith("Kept what was typed for chip " + (chip + 1)), view.Status);
+                Assert.That(view.Session.Editor.Root.Photos![photo].Chips![chip].Type, Is.EqualTo("7400"));
+                Assert.That(view.Session.Editor.Root.Photos![photo].Chips![chip].State, Is.EqualTo(before));
+
+                // a verdict, and the same taken back
+                view.PhotoChecks.Pick(chip);
+                w.UpdateLayout();
+                Click(ButtonCalled(view, "Reject (R)"));
+                Assert.That(view.Session.Editor.Root.Photos![photo].Chips![chip].State, Is.EqualTo(ReviewState.Rejected), view.Status);
+                view.PhotoChecks.Pick(chip);
+                w.UpdateLayout();
+                Click(ButtonCalled(view, "Not checked (U)"));
+                Assert.That(view.Session.Editor.Root.Photos![photo].Chips![chip].State, Is.EqualTo(ReviewState.NotChecked), view.Status);
+                Assert.That(view.PhotoChecks.Picked, Is.EqualTo(chip), "taking a verdict back keeps the chip picked");
+
+                // Fix box: a drag inside the picked box moves it
+                PhotoChip c = view.Session.Editor.Root.Photos![photo].Chips![chip];
+                int x = c.X, y = c.Y;
+                w.UpdateLayout();
+                Click(ButtonCalled(view, "Fix box (F)"));
+                GridPoint inside = new(c.X + (c.Width / 2.0), c.Y + (c.Height / 2.0));
+                Assert.That(picture.EditStart!(inside, false), Is.True);
+                picture.EditMove!(new GridPoint(inside.X + 6, inside.Y + 4));
+                picture.EditEnd!();
+                c = view.Session.Editor.Root.Photos![photo].Chips![chip];
+                Assert.That(view.Status, Does.StartWith("Chip " + (chip + 1) + " fixed at "), view.Status);
+                Assert.That(c.X, Is.EqualTo(x + 6));
+                Assert.That(c.Y, Is.EqualTo(y + 4));
+                Assert.That(c.State, Is.EqualTo(ReviewState.Fixed));
+
+                // Add chip: a drag draws the box of a new chip
+                w.UpdateLayout();
+                Click(ButtonCalled(view, "Add chip"));
+                Assert.That(picture.EditStart!(new GridPoint(40, 40), false), Is.True);
+                picture.EditMove!(new GridPoint(100, 70));
+                picture.EditEnd!();
+                Assert.That(view.Status, Does.StartWith("Chip " + (stored + 1) + " added at "), view.Status);
+                Assert.That(view.Session.Editor.Root.Photos![photo].Chips!.Count, Is.EqualTo(stored + 1));
+                Assert.That(panel.List.ItemCount, Is.EqualTo(stored + 1));
+                Assert.That(ButtonCalled(view, "Download card").IsEnabled, Is.True);
+
+                // closed: no chip is marked as picked any more
+                check.IsChecked = false;
+                Assert.That(view.PhotoCheckPanel, Is.Null);
+                for (int i = 0; i < picture.Finds!.Count; i++)
+                    Assert.That(picture.Finds[i].Picked, Is.False);
+                w.Close();
+            }
+            finally
+            {
+                data.Remove();
+            }
+        }
+
+        [AvaloniaTest]
         public async Task ZoomInAndZoomOut_ChangeTheDrawingsZoom()
         {
             FolderPageData data = new("?card=" + Card1050);

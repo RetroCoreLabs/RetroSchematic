@@ -53,7 +53,7 @@ namespace RetroSchematic.Browser
     /// <see cref="NavHistory"/>) and by <see cref="SideRows"/>, as in the desktop window.
     /// </para>
     /// </remarks>
-    internal sealed partial class MainView : UserControl, ISimulationHost, IDrawingMenuHost, IBoardPanelHost, IPhotoEditHost, IBusUseHost
+    internal sealed partial class MainView : UserControl, ISimulationHost, IDrawingMenuHost, IBoardPanelHost, IPhotoEditHost, IBusUseHost, IPhotoChipCheckHost
     {
         // where the data comes from (the web server in a browser, the repository's files in a test)
         private readonly IPageData _data;
@@ -141,6 +141,12 @@ namespace RetroSchematic.Browser
         // the original page drawn faded under the drawing, and which of the card's pages it is (-1: none)
         private Bitmap? _scan;
         private int _scanSource = -1;
+
+        // the check of the chips stored on a photo of the component side (the desktop program's
+        // photo chip check): its state and rules, its button and its panel under the photo
+        private readonly PhotoChipCheck _photoCheck;
+        private readonly ToggleButton _checkChips = new() { Content = "Check chips", VerticalAlignment = VerticalAlignment.Center, IsEnabled = false };
+        private PhotoCheckPanel? _photoCheckPanel;
 
         // on a board photo of the component side: stores the row lines shown as the card's rows
         private readonly Button _acceptRows = new() { Content = "Accept rows", VerticalAlignment = VerticalAlignment.Center, IsEnabled = false };
@@ -381,6 +387,7 @@ namespace RetroSchematic.Browser
         {
             _data = data;
             _root = data.Root;
+            _photoCheck = new PhotoChipCheck(this);
             // makes the named parts of MainView.axaml (Frame, Cards, PartsList, Details, PageTabs, ...)
             InitializeComponent();
 
@@ -490,7 +497,10 @@ namespace RetroSchematic.Browser
             ToolTip.SetTip(_simPause, "Stop time; the values stay on the drawing");
             ToolTip.SetTip(_simStep, "Start the simulation if none runs, then move time on by one step");
             ToolTip.SetTip(_simReset, "End the simulation: the colours go and editing comes back");
-            Tools.AddGroup("On photos", false, _chips, _corners, _fingers, _grid, _acceptRows);
+            Tools.AddGroup("On photos", false, _chips, _corners, _fingers, _grid, _acceptRows, _checkChips);
+            ToolTip.SetTip(_checkChips, "Check the chips stored on this photo one by one: accept, reject, fix the box, add a box");
+            _checkChips.IsCheckedChanged += OnCheckChips;
+            KeyDown += OnCheckKeys;
             ToolTip.SetTip(_acceptRows, "Store the row lines shown (marked with a question mark) as the board's rows; a line can still be dragged after");
             _acceptRows.Click += OnAcceptRows;
             ToolTip.SetTip(_fingers, "Name the gold fingers of the card edge: point at one for its pin and signal, click to pick the signal");
@@ -553,8 +563,8 @@ namespace RetroSchematic.Browser
             _canvas.MenuRequested += OnMenuRequested;
             _photoEdit = new PhotoEdit(this);
             _image.EditStart = OnPhotoEditStart;
-            _image.EditMove = _photoEdit.Move;
-            _image.EditEnd = _photoEdit.End;
+            _image.EditMove = OnPhotoEditMove;
+            _image.EditEnd = OnPhotoEditEnd;
             _image.PictureMoved += OnPhotoMoved;
             _image.PictureClicked += OnPhotoClicked;
             _canvas.ToolMessage += OnToolMessage;
@@ -1124,6 +1134,10 @@ namespace RetroSchematic.Browser
             _boardFacts.IsEnabled = editing;
             _pages.IsEnabled = editing;
             // the row lines shown are a suggestion until stored: with the grid on a component-side photo, in edit mode
+            // the chip check takes changes: in edit mode, on a photo of the component side
+            _checkChips.IsEnabled = photo && on && _shownPhoto!.Side == BoardSide.Component;
+            if (!_checkChips.IsEnabled && _photoCheckPanel != null)
+                _checkChips.IsChecked = false;
             _acceptRows.IsEnabled = photo && on && _grid.IsChecked == true && _shownPhoto!.Side == BoardSide.Component && !_photoEdit.RowsStored;
             bool card = _session != null && drawing;
             _scanBehind.IsEnabled = card;
@@ -1144,7 +1158,7 @@ namespace RetroSchematic.Browser
             _showBuses.IsEnabled = card;
             // a panel that asks for a change goes when changes are not taken any more; the layouts
             // panel stays while the drawing is in view, since a layout is drawing only
-            if (!editing && ((_layoutsPanel == null && _overviewPanel == null && _busUsePanel == null) || !card))
+            if (!editing && _photoCheckPanel == null && ((_layoutsPanel == null && _overviewPanel == null && _busUsePanel == null) || !card))
                 EndAsking();
             // the bus panel follows what is picked and the bus's signals as they are now (the
             // desktop window brings it up to date at the same moments)
@@ -1486,6 +1500,16 @@ namespace RetroSchematic.Browser
             _overviewPanel = null;
             _busUsePanel?.Release();
             _busUsePanel = null;
+            if (_photoCheckPanel != null)
+            {
+                _photoCheckPanel = null;
+                _checkChips.IsChecked = false;
+                _photoCheck.Picked = -1;
+                _photoCheck.FixArmed = false;
+                _photoCheck.AddArmed = false;
+                // the picked mark goes from the photo
+                RefreshPhoto(false);
+            }
             ShowSimArea();
         }
 
@@ -2743,6 +2767,7 @@ namespace RetroSchematic.Browser
         {
             _photoBoxes = new List<PcbBox>();
             _image.Boxes = null;
+            _image.Finds = null;
             _image.Outline = null;
             _image.HotRef = null;
             ToolTip.SetTip(_image, null);
@@ -2773,6 +2798,10 @@ namespace RetroSchematic.Browser
                 }
             }
             _shownPhoto = photo;
+            // the chips stored on a photo of the component side are marked on it, each with its
+            // position and its confirmed type (the desktop window marks them the same way)
+            if (photo != null && photo.Side == BoardSide.Component && photo.Chips != null)
+                _image.Finds = _photoCheck.StoredMarks(photo.Chips, "");
             if (photo == null || _image.Bitmap == null)
                 return "";
             if (_template == null || _template.ColumnsFor(n.Pcb?.Generation) == null)
@@ -2820,7 +2849,165 @@ namespace RetroSchematic.Browser
 
         // A drag on the picture in edit mode: on a board photo it may move a corner of the outline,
         // a row line, the gold fingers or a chip box (Controls/PhotoEdit.cs); an original page takes none.
-        private bool OnPhotoEditStart(GridPoint p, bool shift) => _shownPhoto != null && _photoEdit.Start(_shownPhoto.Side, p, shift);
+        // Fix and Add chip of the chip check take a drag while armed; any other drag goes to the
+        // board edits (corners, row lines, fingers, chip boxes), as in the desktop window.
+        private bool OnPhotoEditStart(GridPoint p, bool shift)
+            => _photoCheck.StartDrag(p) || (_shownPhoto != null && _photoEdit.Start(_shownPhoto.Side, p, shift));
+
+        private void OnPhotoEditMove(GridPoint p)
+        {
+            if (_photoCheck.Dragging)
+                _photoCheck.MoveDrag(p);
+            else
+                _photoEdit.Move(p);
+        }
+
+        private void OnPhotoEditEnd()
+        {
+            if (_photoCheck.Dragging)
+                _photoCheck.EndDrag();
+            else
+                _photoEdit.End();
+        }
+
+        /// <summary>
+        /// The check of the chips stored on the photo in view.
+        /// </summary>
+        internal PhotoChipCheck PhotoChecks => _photoCheck;
+
+        /// <summary>
+        /// The chip check's panel, or null while it is closed.
+        /// </summary>
+        internal PhotoCheckPanel? PhotoCheckPanel => _photoCheckPanel;
+
+        // The Check chips button: the check's panel under the photo, opened or closed.
+        private void OnCheckChips(object? sender, RoutedEventArgs e)
+        {
+            bool on = _checkChips.IsChecked == true;
+            if (on == (_photoCheckPanel != null))
+                return;
+            if (!on)
+            {
+                EndAsking();
+                return;
+            }
+            if (_session == null || _shownPhoto == null || _shownPhoto.Side != BoardSide.Component)
+            {
+                _checkChips.IsChecked = false;
+                return;
+            }
+            PhotoCheckPanel panel = new(_photoCheck);
+            panel.Closed += EndAsking;
+            Ask("Check the chips on the photo", panel);
+            _photoCheckPanel = panel;
+            _photoCheck.Pick(-1);
+        }
+
+        // A, R, U, N and F in the chip check, as in the desktop program; not while a text is typed.
+        private void OnCheckKeys(object? sender, Avalonia.Input.KeyEventArgs e)
+        {
+            if (_photoCheckPanel == null || e.Source is TextBox || e.KeyModifiers != Avalonia.Input.KeyModifiers.None)
+                return;
+            switch (e.Key)
+            {
+                case Avalonia.Input.Key.N:
+                    _photoCheck.Next();
+                    _photoCheck.Zoom();
+                    break;
+                case Avalonia.Input.Key.A when _photoCheck.Picked >= 0:
+                    _photoCheck.SetState(ReviewState.Accepted);
+                    break;
+                case Avalonia.Input.Key.R when _photoCheck.Picked >= 0:
+                    _photoCheck.SetState(ReviewState.Rejected);
+                    break;
+                case Avalonia.Input.Key.U when _photoCheck.Picked >= 0:
+                    _photoCheck.SetState(ReviewState.NotChecked);
+                    break;
+                case Avalonia.Input.Key.F when _photoCheck.Picked >= 0:
+                    _photoCheck.ArmFix();
+                    break;
+                default:
+                    return;
+            }
+            e.Handled = true;
+        }
+
+        /// <inheritdoc/>
+        SheetSession? IPhotoChipCheckHost.Session => _session;
+
+        /// <inheritdoc/>
+        int IPhotoChipCheckHost.CheckPhotoIndex => _shownPhoto != null && _shownPhoto.Side == BoardSide.Component ? _shownPhotoIndex : -1;
+
+        /// <inheritdoc/>
+        BoardPhoto? IPhotoChipCheckHost.CheckPhoto => _shownPhoto != null && _shownPhoto.Side == BoardSide.Component ? _shownPhoto : null;
+
+        /// <inheritdoc/>
+        bool IPhotoChipCheckHost.CheckOpen => _photoCheckPanel != null;
+
+        /// <inheritdoc/>
+        BoardTemplate? IPhotoChipCheckHost.Template => _template;
+
+        /// <inheritdoc/>
+        GridPoint[]? IPhotoChipCheckHost.Corners => _shownCorners;
+
+        /// <inheritdoc/>
+        PhotoScale? IPhotoChipCheckHost.Scale => _shownScale;
+
+        /// <inheritdoc/>
+        double IPhotoChipCheckHost.ScreenPerPixel => _image.ScreenPerPixel;
+
+        /// <inheritdoc/>
+        string IPhotoChipCheckHost.TypeText => _photoCheckPanel?.Type.Text ?? "";
+
+        /// <inheritdoc/>
+        string IPhotoChipCheckHost.CodeText => _photoCheckPanel?.Code.Text ?? "";
+
+        /// <inheritdoc/>
+        string IPhotoChipCheckHost.CommentText => _photoCheckPanel?.Comment.Text ?? "";
+
+        /// <inheritdoc/>
+        IReadOnlyList<FindMark>? IPhotoChipCheckHost.Marks => _image.Finds;
+
+        /// <inheritdoc/>
+        string? IPhotoChipCheckHost.CellsUnder(double x, double y, double w, double h)
+        {
+            if (_template == null || _session == null || _shownCorners == null)
+                return null;
+            return PhotoEdit.CellsUnder(_template, _session.Editor.Root.Pcb, _shownCorners, _shownScale, x, y, w, h);
+        }
+
+        /// <inheritdoc/>
+        void IPhotoChipCheckHost.ShowMarks(List<FindMark> marks)
+        {
+            _image.Finds = marks;
+            _image.InvalidateVisual();
+        }
+
+        /// <inheritdoc/>
+        void IPhotoChipCheckHost.ZoomTo(double x, double y, double w, double h) => _image.ZoomTo(x, y, w, h);
+
+        /// <inheritdoc/>
+        void IPhotoChipCheckHost.CheckSay(string text) => Status = text;
+
+        /// <inheritdoc/>
+        void IPhotoChipCheckHost.CheckChanged() => ShowEditButtons();
+
+        /// <inheritdoc/>
+        void IPhotoChipCheckHost.CheckBar()
+        {
+            if (_photoCheckPanel == null || _session == null || _shownPhoto == null || _shownPhotoIndex < 0)
+                return;
+            PhotoCheckRow? row = _photoCheckPanel.Fill(_session.Editor.Root, _shownPhotoIndex, _session.Editor.Catalog);
+            // the picked chip in Details, as a picked chip on the drawing is
+            if (row != null && _photoCheck.Picked >= 0)
+            {
+                PhotoChip c = _session.Editor.Root.Photos![_shownPhotoIndex].Chips![_photoCheck.Picked];
+                Details.ShowText(PhotoChipCheck.DetailsTitle(_photoCheck.Picked, c), PhotoChipCheck.DetailsBody(c, row));
+            }
+        }
+
+        /// <inheritdoc/>
+        void IPhotoChipCheckHost.CheckRedraw() => RefreshPhoto(false);
 
         /// <inheritdoc/>
         SheetSession? IPhotoEditHost.Session => _session;
@@ -2990,6 +3177,9 @@ namespace RetroSchematic.Browser
                 Status = f.Label;
                 return;
             }
+            // in the chip check a click picks the stored chip under it
+            if (_photoCheckPanel != null && _photoCheck.PickAt(p))
+                return;
             PcbBox? b = PcbOverlay.At(_photoBoxes, p);
             if (b == null || _session == null)
                 return;

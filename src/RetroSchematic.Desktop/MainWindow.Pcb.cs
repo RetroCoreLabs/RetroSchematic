@@ -53,8 +53,17 @@ namespace RetroSchematic.Desktop
         // the chip bodies found per photo file (ChipFinder)
         private readonly Dictionary<string, List<(int X, int Y, int Width, int Height)>> _foundChips = new(StringComparer.Ordinal);
 
-        // the chip picked on the component photo for the photo check, -1 for none
-        private int _photoChipPicked = -1;
+        // the photo chip check's state and logic (Controls/PhotoChipCheck.cs), made when first used
+        private PhotoChipCheck? _photoChecks;
+
+        private PhotoChipCheck PhotoChecks => _photoChecks ??= new PhotoChipCheck(this);
+
+        // the chip picked on the component photo for the photo check, -1 for none; kept by the shared check
+        private int _photoChipPicked
+        {
+            get => PhotoChecks.Picked;
+            set => PhotoChecks.Picked = value;
+        }
 
         // true while the photo check list is filled, so its selection change is not a pick
         private bool _fillingPhotoCheck;
@@ -510,43 +519,13 @@ namespace RetroSchematic.Desktop
             return (i, n.Photos![i]);
         }
 
-        // picks the smallest stored chip under a point of the front photo
-        private bool PickPhotoChipAt(GridPoint p)
-        {
-            (_, BoardPhoto? photo) = FrontPhoto();
-            if (photo?.Chips == null)
-                return false;
-            int best = -1;
-            long bestArea = long.MaxValue;
-            for (int i = 0; i < photo.Chips.Count; i++)
-            {
-                PhotoChip c = photo.Chips[i];
-                long area = (long)c.Width * c.Height;
-                if (p.X >= c.X && p.X <= c.X + c.Width && p.Y >= c.Y && p.Y <= c.Y + c.Height && area < bestArea)
-                {
-                    best = i;
-                    bestArea = area;
-                }
-            }
-            if (best < 0)
-                return false;
-            PickPhotoChip(best);
-            return true;
-        }
+        // the photo chip check's picking, verdicts, typed fields, Next, Clear and the Fix and Add
+        // chip drags are Controls/PhotoChipCheck.cs, the one copy the web page uses too; the
+        // members here keep their names and hand on to it
+        private bool PickPhotoChipAt(GridPoint p) => PhotoChecks.PickAt(p);
 
         // picks one stored chip of the front photo: the bar shows it, the photo marks it
-        private void PickPhotoChip(int index)
-        {
-            KeepPhotoChipEdits();
-            (_, BoardPhoto? photo) = FrontPhoto();
-            int now = photo?.Chips != null && index >= 0 && index < photo.Chips.Count ? index : -1;
-            // Fix stays on for the chip being fixed, and ends when another chip is picked
-            if (now != _photoChipPicked)
-                _photoFixArmed = false;
-            _photoChipPicked = now;
-            ShowPhotoChipBar();
-            RefreshPcb();
-        }
+        private void PickPhotoChip(int index) => PhotoChecks.Pick(index);
 
         // the photo check panel on the right (same place and parts as the chip-box check on the
         // drawing): shown on the PCB front when the sheet has a component photo; it lists the
@@ -582,17 +561,11 @@ namespace RetroSchematic.Desktop
                 PhotoCheckFilter.ItemsSource = new[] { "all", "not checked", "accepted", "rejected", "fixed", "added" };
                 PhotoCheckFilter.SelectedIndex = 0;
             }
-            int all = photo.Chips?.Count ?? 0, left = 0, accepted = 0, rejected = 0;
-            for (int i = 0; i < all; i++)
-            {
-                ReviewState st = photo.Chips![i].State;
-                left += st == ReviewState.NotChecked ? 1 : 0;
-                accepted += st == ReviewState.Accepted ? 1 : 0;
-                rejected += st == ReviewState.Rejected ? 1 : 0;
-            }
+            int all = photo.Chips?.Count ?? 0;
+            // the counts are PhotoChipCheck's words, the one copy the web page uses too
             PhotoCheckSummary.Text = all == 0
                 ? "No chips stored on this photo yet: Find chips looks for them."
-                : all + " chips: " + left + " not checked, " + accepted + " accepted, " + rejected + " rejected. Click a chip on the photo or in the list; A accepts, R rejects, F fixes the box, U takes it back, N goes to the next. Ctrl+S saves.";
+                : PhotoChipCheck.Counts(photo) + " Click a chip on the photo or in the list; A accepts, R rejects, F fixes the box, U takes it back, N goes to the next. Ctrl+S saves.";
             FillPhotoCheckList(photo);
             if (_photoChipPicked < 0 || _photoChipPicked >= all)
             {
@@ -610,12 +583,12 @@ namespace RetroSchematic.Desktop
             PhotoChip c = photo.Chips![_photoChipPicked];
             (int at, _) = FrontPhoto();
             PhotoCheckRow row = PhotoCheck.Compare(_session!.Editor.Root, at, _session.Editor.Catalog)[_photoChipPicked];
-            PhotoChipText.Text = "Chip " + (_photoChipPicked + 1) + " at " + (c.Code ?? "?") + (c.Cells != null && c.Cells != c.Code ? " (covers " + c.Cells + ")" : "") + ": " + ReviewBoxes.Word(c.State);
-            PhotoChipMatch.Text = (row.Type.Length == 0 ? "Type unknown" : row.Type + (row.TypeFromPrint ? " (read off the print, not confirmed)" : " (confirmed)"))
-                + (row.Title.Length > 0 ? ": " + row.Title : "") + ". Drawing: " + (row.Drawing.Length == 0 ? "no chip at these cells" : row.Drawing) + ".";
+            // the three lines about the picked chip are PhotoChipCheck's words too
+            PhotoChipText.Text = PhotoChipCheck.ChipLine(_photoChipPicked, c);
+            PhotoChipMatch.Text = PhotoChipCheck.MatchLine(row);
             // a photo that does not match the drawing is said plainly, in the fault colour
             PhotoChipWarning.IsVisible = row.Match == PhotoMatch.Differs;
-            PhotoChipWarning.Text = row.Match == PhotoMatch.Differs ? "DIFFERS: the photo shows " + row.Type + ", the drawing has " + row.Drawing + " at this place." : "";
+            PhotoChipWarning.Text = PhotoChipCheck.WarningLine(row);
             PhotoChipType.Text = c.Type ?? row.Type;
             // the code ND gave the chip: the drawing's, when the drawing has a chip at these cells
             PhotoChipCode.Text = c.State != ReviewState.NotChecked || row.DrawingCode.Length == 0 ? c.Code ?? "" : row.DrawingCode;
@@ -638,37 +611,9 @@ namespace RetroSchematic.Desktop
             {
                 string filter = PhotoCheckFilter.SelectedItem as string ?? "all";
                 bool hide = PhotoCheckHideAccepted.IsChecked == true;
-                List<PhotoChipRow> rows = new();
-                PhotoChipRow? pick = null;
                 (int index, _) = FrontPhoto();
-                List<PhotoCheckRow> check = PhotoCheck.Compare(_session!.Editor.Root, index, _session.Editor.Catalog);
-                for (int i = 0; i < check.Count; i++)
-                {
-                    PhotoChip c = check[i].Chip;
-                    string word = ReviewBoxes.Word(c.State).Replace('-', ' ');
-                    if ((filter != "all" && word != filter) || (hide && c.State == ReviewState.Accepted))
-                        continue;
-                    string code = c.Code ?? "";
-                    string key = code.Length > 1 && char.IsLetter(code[^1]) ? code[^1] + code.Substring(0, code.Length - 1).PadLeft(3) : code;
-                    PhotoCheckRow k = check[i];
-                    PhotoChipRow r = new()
-                    {
-                        Chip = i + 1,
-                        Code = code,
-                        CodeKey = key,
-                        Cells = c.Cells ?? "",
-                        Type = k.Type + (k.TypeFromPrint ? "?" : ""),
-                        Title = k.Title,
-                        Drawing = k.Drawing,
-                        Match = PhotoCheck.Word(k.Match),
-                        Print = c.Print ?? "",
-                        State = word,
-                        Comment = c.Comment ?? "",
-                    };
-                    rows.Add(r);
-                    if (i == _photoChipPicked)
-                        pick = r;
-                }
+                // the rows are PhotoChipCheck's, the one copy the web page uses too
+                List<PhotoChipRow> rows = PhotoChipCheck.Rows(_session!.Editor.Root, index, _session.Editor.Catalog, filter, hide, _photoChipPicked, out PhotoChipRow? pick);
                 PhotoCheckList.ItemsSource = rows;
                 PhotoCheckList.SelectedItem = pick;
                 if (pick != null)
@@ -686,22 +631,8 @@ namespace RetroSchematic.Desktop
         {
             if (_session == null)
                 return;
-            System.Text.StringBuilder sb = new();
-            sb.Append("Position: ").Append(c.Code ?? "?").Append('\n');
-            sb.Append("Verdict: ").Append(ReviewBoxes.Word(c.State)).Append('\n');
-            sb.Append("Type confirmed: ").Append(c.Type ?? "none yet").Append('\n');
-            if (c.Print != null)
-                sb.Append("Print on the chip: ").Append(c.Print).Append("\n  read by ").Append(c.PrintBy ?? "?").Append('\n');
-            if (c.Cells != null)
-                sb.Append("Covers the cells: ").Append(c.Cells).Append('\n');
-            if (row.Type.Length > 0)
-                sb.Append('\n').Append(row.Type).Append(": ").Append(row.Title.Length > 0 ? row.Title : "not in the chip catalogue").Append('\n');
-            sb.Append("\nOn the drawing at these cells: ").Append(row.Drawing.Length == 0 ? "no chip read yet" : row.Drawing).Append('\n');
-            sb.Append("Photo against drawing: ").Append(PhotoCheck.Word(row.Match)).Append('\n');
-            sb.Append("\nBox on the photo: ").Append(c.X).Append(", ").Append(c.Y).Append(", ").Append(c.Width).Append(" x ").Append(c.Height).Append(" px");
-            if (c.Comment != null)
-                sb.Append("\nComment: ").Append(c.Comment);
-            Details.ShowText("Photo chip " + (_photoChipPicked + 1) + " at " + (c.Code ?? "?"), sb.ToString());
+            // the words are PhotoChipCheck's, the one copy the web page uses too
+            Details.ShowText(PhotoChipCheck.DetailsTitle(_photoChipPicked, c), PhotoChipCheck.DetailsBody(c, row));
         }
 
         // the picked chip's case with its pins on the right of the panel, from the catalogue
@@ -779,94 +710,44 @@ namespace RetroSchematic.Desktop
         }
 
         // zooms the front photo on the picked chip
-        private void ZoomToPhotoChip()
-        {
-            (_, BoardPhoto? photo) = FrontPhoto();
-            if (photo?.Chips == null || _photoChipPicked < 0)
-                return;
-            PhotoChip c = photo.Chips[_photoChipPicked];
-            FrontView.ZoomTo(c.X, c.Y, c.Width, c.Height);
-        }
+        private void ZoomToPhotoChip() => PhotoChecks.Zoom();
 
-        private void SetPhotoChipState(ReviewState state)
-        {
-            (int index, BoardPhoto? photo) = FrontPhoto();
-            if (_session == null || photo?.Chips == null || _photoChipPicked < 0)
-                return;
-            string type = (PhotoChipType.Text ?? "").Trim();
-            string code = (PhotoChipCode.Text ?? "").Trim();
-            try
-            {
-                _session.Editor.SetPhotoChip(index, _photoChipPicked, new PhotoChip { Type = state == ReviewState.Accepted && type.Length > 0 ? type : null, Code = state == ReviewState.Accepted && code.Length > 0 ? code : null, Comment = (PhotoChipComment.Text ?? "").Trim() }, state);
-            }
-            catch (SheetEditException ex)
-            {
-                StatusText.Text = ex.Message;
-                return;
-            }
-            _photoChipShown = -1;
-            ShowEditState();
-            if (state == ReviewState.NotChecked)
-                PickPhotoChip(_photoChipPicked);
-            else
-            {
-                // the photo follows to the next chip, as a pick in the list does (Ronny, 2026-12-14:
-                // Reject went on in the list but the photo stayed where it was)
-                NextPhotoChip();
-                ZoomToPhotoChip();
-            }
-        }
+        private void SetPhotoChipState(ReviewState state) => PhotoChecks.SetState(state);
 
         private void OnPhotoChipFieldLeft(object? sender, RoutedEventArgs e) => KeepPhotoChipEdits();
 
-        // the chip the panel shows and the texts it was filled with (-1: none)
-        private int _photoChipShown = -1;
-        private string? _shownType;
-        private string? _shownCode;
-        private string? _shownComment;
+        // the chip the panel shows and the texts it was filled with (-1: none); kept by the shared check
+        private int _photoChipShown
+        {
+            get => PhotoChecks.Shown;
+            set => PhotoChecks.Shown = value;
+        }
+
+        private string? _shownType
+        {
+            get => PhotoChecks.ShownType;
+            set => PhotoChecks.ShownType = value;
+        }
+
+        private string? _shownCode
+        {
+            get => PhotoChecks.ShownCode;
+            set => PhotoChecks.ShownCode = value;
+        }
+
+        private string? _shownComment
+        {
+            get => PhotoChecks.ShownComment;
+            set => PhotoChecks.ShownComment = value;
+        }
 
         // a code, type or comment typed into the panel is stored on the chip when the person moves on
         // (Next, another chip, Save, leaving the box) without a verdict; the verdict stays as it was.
         // Before, only Accept stored them and Next threw them away (Ronny lost his edits, 2026-12-14)
-        private void KeepPhotoChipEdits()
-        {
-            (int index, BoardPhoto? photo) = FrontPhoto();
-            int chip = _photoChipShown;
-            if (_session == null || photo?.Chips == null || chip < 0 || chip >= photo.Chips.Count)
-                return;
-            string type = (PhotoChipType.Text ?? "").Trim();
-            string code = (PhotoChipCode.Text ?? "").Trim();
-            string comment = (PhotoChipComment.Text ?? "").Trim();
-            bool typeChanged = type != (_shownType ?? "").Trim();
-            bool codeChanged = code != (_shownCode ?? "").Trim();
-            bool commentChanged = comment != (_shownComment ?? "").Trim();
-            if (!typeChanged && !codeChanged && !commentChanged)
-                return;
-            // null keeps the stored value, empty removes it
-            _session.Editor.SetPhotoChip(index, chip, new PhotoChip { Type = typeChanged ? type : null, Code = codeChanged ? code : null, Comment = commentChanged ? comment : null }, null);
-            _shownType = PhotoChipType.Text;
-            _shownCode = PhotoChipCode.Text;
-            _shownComment = PhotoChipComment.Text;
-            ShowEditState();
-            StatusText.Text = "Kept what was typed for chip " + (chip + 1).ToString(System.Globalization.CultureInfo.InvariantCulture) + " (its verdict is unchanged). Ctrl+Z takes it back.";
-        }
+        private void KeepPhotoChipEdits() => PhotoChecks.KeepEdits();
 
         // the next chip not checked after the one picked, round to the start
-        private void NextPhotoChip()
-        {
-            (_, BoardPhoto? photo) = FrontPhoto();
-            int all = photo?.Chips?.Count ?? 0;
-            for (int k = 1; k <= all; k++)
-            {
-                int i = (_photoChipPicked + k + all) % all;
-                if (photo!.Chips![i].State == ReviewState.NotChecked)
-                {
-                    PickPhotoChip(i);
-                    return;
-                }
-            }
-            PickPhotoChip(-1);
-        }
+        private void NextPhotoChip() => PhotoChecks.Next();
 
         private void OnPhotoChipFind(object? sender, RoutedEventArgs e)
         {
@@ -881,19 +762,7 @@ namespace RetroSchematic.Desktop
 
         // the finder's boxes that miss the chips (card 1056: all 15 on bare board, Ronny 2026-12-12) are
         // taken off so the person starts clean with Add chip; decided chips stay
-        private void OnPhotoChipClear(object? sender, RoutedEventArgs e)
-        {
-            (int index, BoardPhoto? photo) = FrontPhoto();
-            if (index < 0 || photo == null || _session == null)
-                return;
-            int before = photo.Chips?.Count ?? 0;
-            _session.Editor.StorePhotoChips(index, new List<PhotoChip>());
-            int gone = before - (_session.Editor.Root.Photos![index].Chips?.Count ?? 0);
-            ShowEditState();
-            PickPhotoChip(-1);
-            RefreshPcb();
-            StatusText.Text = "Removed " + gone.ToString(System.Globalization.CultureInfo.InvariantCulture) + " boxes not checked from this photo; Add chip draws the chips. Ctrl+Z takes it back, Ctrl+S saves.";
-        }
+        private void OnPhotoChipClear(object? sender, RoutedEventArgs e) => PhotoChecks.Clear();
 
         private void OnPhotoChipAccept(object? sender, RoutedEventArgs e) => SetPhotoChipState(ReviewState.Accepted);
 
@@ -1003,17 +872,8 @@ namespace RetroSchematic.Desktop
             }
             if (stored != null)
             {
-                for (int i = 0; i < stored.Count; i++)
-                {
-                    PhotoChip c = stored[i];
-                    if (c.State == ReviewState.Rejected)
-                        continue;
-                    // on the photo only the position and the confirmed type: the print is long and would cover
-                    // the chips beside it; it is in the check list and in Details
-                    string label = (c.Code ?? "?") + (c.Type != null ? " " + c.Type : "");
-                    marks.Add(new FindMark { Id = i + 1, X = c.X, Y = c.Y, Width = c.Width, Height = c.Height, Label = label, Sure = c.State != ReviewState.NotChecked, Picked = (pickedCode.Length > 0 && c.Code == pickedCode) || (pickedCode.Length == 0 && i == _photoChipPicked) });
-                }
-                return marks;
+                // the marks of the stored chips are PhotoChipCheck's, the one copy the web page uses too
+                return PhotoChecks.StoredMarks(stored, pickedCode);
             }
             List<(int X, int Y, int Width, int Height)> found = FoundChips(file, bitmap, corners);
             for (int i = 0; i < found.Count; i++)

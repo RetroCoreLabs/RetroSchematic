@@ -105,6 +105,9 @@
     <Compile Include="..\RetroSchematic.Desktop\Controls\CardOverviewRow.cs" Link="Desktop\Controls\CardOverviewRow.cs" />
     <Compile Include="..\RetroSchematic.Desktop\Controls\BusUsePanel.cs" Link="Desktop\Controls\BusUsePanel.cs" />
     <Compile Include="..\RetroSchematic.Desktop\Controls\IBusUseHost.cs" Link="Desktop\Controls\IBusUseHost.cs" />
+    <Compile Include="..\RetroSchematic.Desktop\Controls\PhotoChipCheck.cs" Link="Desktop\Controls\PhotoChipCheck.cs" />
+    <Compile Include="..\RetroSchematic.Desktop\Controls\IPhotoChipCheckHost.cs" Link="Desktop\Controls\IPhotoChipCheckHost.cs" />
+    <Compile Include="..\RetroSchematic.Desktop\PhotoChipRow.cs" Link="Desktop\PhotoChipRow.cs" />
     <Compile Include="..\RetroSchematic.Desktop\Controls\CardExportFile.cs" Link="Desktop\Controls\CardExportFile.cs" />
     <Compile Include="..\RetroSchematic.Desktop\Controls\CardExportKind.cs" Link="Desktop\Controls\CardExportKind.cs" />
     <Compile Include="..\RetroSchematic.Desktop\Controls\WaveView.cs" Link="Desktop\Controls\WaveView.cs" />
