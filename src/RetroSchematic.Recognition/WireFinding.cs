@@ -35,6 +35,11 @@ namespace RetroSchematic.Recognition
         public int ThroughBox { get; set; }
 
         /// <summary>
+        /// The number of straight pieces left out because they are strokes of letters or digits.
+        /// </summary>
+        public int LetterStrokes { get; set; }
+
+        /// <summary>
         /// The number of crossings without a dot: two lines that cross and are not joined.
         /// </summary>
         public int PlainCrossings { get; set; }

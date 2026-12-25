@@ -241,24 +241,28 @@ wires of an original page once the chips are placed. It changes nothing in the c
 - The pin-number reader reads the digits written beside each wire end on a box, with the
   letter network.
 - The numbers read at all the ends of one part are then matched to the pins that chip has,
-  each pin once. An end gets a pin only when the reading is sure, and on a gate symbol the
-  pins must all belong to one gate of the chip.
+  each pin once. An end gets a pin only when the reading is sure. A gate symbol is matched as
+  a whole to one gate of its chip (each gate is drawn once), so the other pins of the symbol
+  settle a number that is misread or missing. A pin that two wire ends on different wires
+  both read is given to neither.
+- A straight stroke of a letter or digit is not a wire: a piece of line whose whole blob of
+  ink is no bigger than a letter is left out.
 
 Measured 2026-12-25 on the page of card 1050, the one scanned page whose connections are
-known: 359 wires reach a box; 76 chip pairs lie on one wire and 65 of them are joined in the
-saved card (10 of the other 11 have a box whose position code is wrong; the boxes of that card
+known: 338 wires reach a box; 75 chip pairs lie on one wire and 67 of them are joined in the
+saved card (each of the other 8 has a box whose position code is wrong; the boxes of that card
 are not checked). With pin numbers, and with the position codes of that page's boxes read
-off the drawing for the measurement: 228 of 431 wire ends get a pin, 24 pin pairs, 21 right
-(the three wrong ones are at boxes with a wrong outline). On card 1002, against the pin numbers a person checked there: 13 ends got a pin, 10 right.
+off the drawing for the measurement: 201 of 408 wire ends get a pin, 22 pin pairs, 17 right.
+On card 1002, against the pin numbers a person checked there: 6 ends got a pin, 5 right.
 That is not good enough to write into a card, so no command does.
 
 Most connections on a Norsk Data drawing are made by name, not by a drawn line: a wire leaves
 a pin and ends in the open with the name of its signal beside it. `SignalNameReader` reads
 the name at each open end of a wire that runs across the page, and the small level digit
-after it, with the letter network. Measured the same day on the same page: 497 names read;
-of the 126 on a wire whose pin has a named signal in the saved card, the name is right on 40
-and name and level on 36. When letters and digits that look alike in handwriting count as one
-(O, Q and 0; I and 1; S and 5; G and 6), 67 and 56. The reader is in the code and measured by
+after it, with the letter network. Measured the same day on the same page: 373 names read;
+of the 114 on a wire whose pin has a named signal in the saved card, the name is right on 43
+and name and level on 40. When letters and digits that look alike in handwriting count as one
+(O, Q and 0; I and 1; S and 5; G and 6), 71 and 61. The reader is in the code and measured by
 a test; no command uses it yet.
 
 The boxes are in the pixels of the stored page picture. Whole chips (finder kind `chip`) and

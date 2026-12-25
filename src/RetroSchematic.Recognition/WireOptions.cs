@@ -37,6 +37,12 @@ namespace RetroSchematic.Recognition
         public int OutlineBand { get; set; } = 14;
 
         /// <summary>
+        /// The largest width and height of a blob of ink that is a letter or a digit. A straight
+        /// piece in such a blob is a stroke of the letter, not a wire.
+        /// </summary>
+        public int LetterSize { get; set; } = 44;
+
+        /// <summary>
         /// How far apart a line end and another line may be and still be joined.
         /// </summary>
         public int JoinGap { get; set; } = 3;

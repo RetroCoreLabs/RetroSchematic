@@ -122,16 +122,16 @@ namespace RetroSchematic.Tests
             TestContext.Out.WriteLine("chip pairs " + pairs + ", right " + right + ", a box without a known chip " + unknown);
             for (int i = 0; i < wrong.Count; i++)
                 TestContext.Out.WriteLine("wrong: " + wrong[i]);
-            // measured 2026-12-25: 359 wires reach a box, 60 of them reach two or more boxes, and of
-            // the 76 chip pairs those give, 65 are joined in the saved card. Ten of the 11 others
-            // have a box at one end whose position code is wrong on this page (the boxes of this
-            // card are the finder's, not checked: 11E read as 11B, 13B as 13A, 17C as 17A, 11D as
-            // 1D); the last is one chip against itself. The earlier trial joined 5.9 % of the
-            // pin pairs. First version: 98 pairs, 79 right; then a line cut in two by a line
-            // that crosses it stopped counting as a joint there, which took out wrong joins.
-            Assert.That(wires, Is.EqualTo(359));
-            Assert.That(pairs, Is.EqualTo(76));
-            Assert.That(right, Is.EqualTo(65));
+            // measured 2026-12-25: 338 wires reach a box, 57 of them reach two or more boxes, and of
+            // the 75 chip pairs those give, 67 are joined in the saved card. Each of the 8 others
+            // has a box at one end whose position code is wrong on this page (the boxes of this
+            // card are the finder's, not checked: 11E read as 11B, 13B as 13A, 17C as 17A). The
+            // earlier trial joined 5.9 % of the pin pairs. How it got here: 98 pairs with 79
+            // right at first; a line cut in two by a line that crosses it stopped counting as a
+            // joint there (76 and 65); strokes of letters stopped counting as wires (75 and 67).
+            Assert.That(wires, Is.EqualTo(338));
+            Assert.That(pairs, Is.EqualTo(75));
+            Assert.That(right, Is.EqualTo(67));
         }
 
         // The finder's boxes on card 1050 are not checked, and many carry a wrong position code
@@ -265,17 +265,17 @@ namespace RetroSchematic.Tests
             }
             TestContext.Out.WriteLine("names read at open ends " + names.Count + "; on a wire whose pin has a named signal in the card " + withKey + ": name right " + nameRight + ", name and level right " + bothRight + ", a level read " + levelRead
                 + "; right when look-alikes count as one (O Q 0, I 1, S 5, G 6): name " + alike + ", name and level " + alikeLevel);
-            // measured 2026-12-25, the first name reader: 497 names read; 126 of them stand on a
+            // measured 2026-12-25, the first name reader: 373 names read; 114 of them stand on a
             // wire whose settled pin has a named signal in the saved card. The name is right on
-            // 40, name and level on 36; with look-alikes taken as one, 67 and 56. Part of the
+            // 43, name and level on 40; with look-alikes taken as one, 71 and 61. Part of the
             // misses are a wrong key (the pin of the wire was settled wrongly), the rest are
             // letters the letter network misreads (M as H, D as O) and names cut short.
-            Assert.That(names.Count, Is.EqualTo(497));
-            Assert.That(withKey, Is.EqualTo(126));
-            Assert.That(nameRight, Is.EqualTo(40));
-            Assert.That(bothRight, Is.EqualTo(36));
-            Assert.That(alike, Is.EqualTo(67));
-            Assert.That(alikeLevel, Is.EqualTo(56));
+            Assert.That(names.Count, Is.EqualTo(373));
+            Assert.That(withKey, Is.EqualTo(114));
+            Assert.That(nameRight, Is.EqualTo(43));
+            Assert.That(bothRight, Is.EqualTo(40));
+            Assert.That(alike, Is.EqualTo(71));
+            Assert.That(alikeLevel, Is.EqualTo(61));
         }
 
         [Test]
@@ -353,14 +353,15 @@ namespace RetroSchematic.Tests
             for (int i = 0; i < wrong.Count; i++)
                 TestContext.Out.WriteLine("wrong: " + wrong[i]);
             // measured 2026-12-25, pin numbers read by the letter network, the boxes with the
-            // codes read on the page: 431 wire ends on boxes, 228 get a pin, 22 wires join two or
-            // more of them, 24 pin pairs, 21 right. Not good enough to write into a card. The
-            // three wrong pairs are at boxes whose outline is wrong (the box of 1C reaches over
-            // its own pin numbers); the outlines are still the finder's. With the finder's own
-            // codes it was 201 settled, 19 pairs, 16 right.
-            Assert.That(settled, Is.EqualTo(228));
-            Assert.That(pairs, Is.EqualTo(24));
-            Assert.That(right, Is.EqualTo(21));
+            // codes read on the page: 408 wire ends on boxes, 201 get a pin, 18 wires join two or
+            // more of them, 22 pin pairs, 17 right. Not good enough to write into a card. An
+            // earlier version had 24 pairs with 21 right, but it gave a pin that two wire ends
+            // read to one of them by a toss-up (the build machine tossed the other way and the
+            // test failed there); now neither end gets it, and a gate symbol is matched to a
+            // gate of its chip as a whole.
+            Assert.That(settled, Is.EqualTo(201));
+            Assert.That(pairs, Is.EqualTo(22));
+            Assert.That(right, Is.EqualTo(17));
         }
 
         /// <summary>
@@ -442,11 +443,11 @@ namespace RetroSchematic.Tests
             for (int i = 0; i < wrong.Count; i++)
                 TestContext.Out.WriteLine("wrong: " + wrong[i]);
             // measured 2026-12-25: the card is drawn as wide register slices that are not placed
-            // as chips (codes such as 15-16BC), so only 44 wire ends lie on a placed part and 24
-            // of those have a checked pin number near: 13 settled, 10 right, 3 wrong
-            Assert.That(withKey, Is.EqualTo(24));
-            Assert.That(settled, Is.EqualTo(13));
-            Assert.That(right, Is.EqualTo(10));
+            // as chips (codes such as 15-16BC), so only 25 wire ends lie on a placed part and 13
+            // of those have a checked pin number near: 6 settled, 5 right, 1 wrong
+            Assert.That(withKey, Is.EqualTo(13));
+            Assert.That(settled, Is.EqualTo(6));
+            Assert.That(right, Is.EqualTo(5));
         }
     }
 }

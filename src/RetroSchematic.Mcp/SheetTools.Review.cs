@@ -253,7 +253,7 @@ namespace RetroSchematic.Mcp
         /// <returns>
         /// What was found, and the pins each wire joins.
         /// </returns>
-        [McpServerTool(Name = "read_wires"), Description("Find the wires on an original page of the open card (straight lines outside the chip and gate boxes, joined at corners, T joints and dotted crossings) and settle the chip pin at each wire end from the number written beside it, matched against the pins the chip has. Needs the chips placed with their boxes (place_checked_chips). Returns the counts and the pins each wire joins; changes nothing in the card. A first version: on the one scanned page whose connections are known 21 of 24 pin pairs were right, so check what it reports before using it. Also `retroschematic read-wires <sheet> [source]`.")]
+        [McpServerTool(Name = "read_wires"), Description("Find the wires on an original page of the open card (straight lines outside the chip and gate boxes, joined at corners, T joints and dotted crossings) and settle the chip pin at each wire end from the number written beside it, matched against the pins the chip has. Needs the chips placed with their boxes (place_checked_chips). Returns the counts and the pins each wire joins; changes nothing in the card. A first version: on the one scanned page whose connections are known 17 of 22 pin pairs were right, so check what it reports before using it. Also `retroschematic read-wires <sheet> [source]`.")]
         public string ReadWires([Description("The source page: its number in list_sources")] int source = 1)
         {
             SheetEditor e = Open();

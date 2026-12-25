@@ -55,6 +55,32 @@ namespace RetroSchematic.Recognition
             Collect(ImageOps.OpenBar(ink, w, h, o.MinLength, true), w, h, true, o, pieces);
             Collect(ImageOps.OpenBar(ink, w, h, o.MinLength, false), w, h, false, o, pieces);
 
+            // A straight stroke of a letter or digit is not a wire: a piece whose whole blob of
+            // ink is no bigger than a letter. A wire is joined to more ink than that (a box, a
+            // dot, a signal mark, other wires).
+            List<Blob> blobs = ImageOps.Components(ink, w, h, out int[] labels);
+            for (int i = 0; i < pieces.Count; i++)
+            {
+                Piece p = pieces[i];
+                int mx = (p.X1 + p.X2) / 2, my = (p.Y1 + p.Y2) / 2;
+                int label = 0;
+                // the ink of the piece at its middle; the mean line can lie a pixel off the ink
+                for (int d = 0; d <= 2 && label == 0; d++)
+                {
+                    for (int sign = -1; sign <= 1 && label == 0; sign += 2)
+                    {
+                        int x = p.Horizontal ? mx : mx + (sign * d), y = p.Horizontal ? my + (sign * d) : my;
+                        if (x >= 0 && x < w && y >= 0 && y < h)
+                            label = labels[(y * w) + x];
+                    }
+                }
+                if (label > 0 && blobs[label - 1].W <= o.LetterSize && blobs[label - 1].H <= o.LetterSize)
+                {
+                    p.Dropped = true;
+                    found.LetterStrokes++;
+                }
+            }
+
             // a piece against the boxes: dropped (part of a box), ending at a box, or free
             int margin = o.BoxMargin;
             for (int i = 0; i < pieces.Count; i++)

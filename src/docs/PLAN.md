@@ -11,8 +11,8 @@ by the program from the scanned pages. Where it stands: 4 cards are drawn; 120 c
 their chips placed from the checked boxes (3,687 chips) and no wire; 63 cards have boxes that
 are not all checked (6,389 boxes). The wire reader is measured in
 [CARD-LIBRARY.md](CARD-LIBRARY.md), "Reading the wires": on the one scanned page whose
-connections are known it gets 21 of 24 pin pairs right and settles a pin at 228 of 431 wire
-ends; a signal name is read right at 40 of 126 open ends (67 when look-alike letters count as
+connections are known it gets 17 of 22 pin pairs right and settles a pin at 201 of 408 wire
+ends; a signal name is read right at 43 of 114 open ends (71 when look-alike letters count as
 one). Nothing of it is written into a card. In this order:
 
 1. A page to measure on that can be trusted. Card 1050 is the only scanned page with known
@@ -21,8 +21,8 @@ one). Nothing of it is written into a card. In this order:
    carries the right codes of 35 boxes for the measurement; the outlines are still wrong).
    Check the 93 boxes of card 1050 in the window (the tests that need them unchecked read them from a kept
    copy), then measure again. A second measuring page: draw one more small card by hand.
-2. Pin numbers at wire ends. 97 of 431 ends have no number found and 65 a number that fits no
-   free pin. The letter network was trained on position codes and chip types, not on pin
+2. Pin numbers at wire ends. 95 of 408 ends have no number found, and 73 read a pin number
+   that another wire end of the same part reads too. The letter network was trained on position codes and chip types, not on pin
    numbers; the checked pin numbers are 404 on one card (1002). More checked pin numbers are
    needed before a network for them can be trained and tested on a card it has not seen:
    check the 769 of card 3094 and the pin boxes of two more cards in the window.
