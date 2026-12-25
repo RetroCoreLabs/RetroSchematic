@@ -20,6 +20,7 @@ bottom row, theme button) is RetroFrame's, as in the desktop program.
 |---|---|
 | Pick a card in the picker in the title row (card number and title, under a heading for each machine) | the card's drawing, laid out by the same code as the desktop program |
 | Type in the search box beside the picker (a card number, or words of the title, the machine or the file name) | the picker keeps only the cards that hold every word; Enter opens the first |
+| Pick an entry in the filter between the search box and the picker | the picker keeps only the cards that have come that far: drawn, not drawn with the chips checked on the scan, not drawn with chips marked but not all checked, not drawn with a scan only, or nothing yet. Each entry shows its number of cards, and a drawn card has "(drawn)" at the end of its row |
 | Open a card that is not redrawn yet (no parts, no wires in its file) | a note on the empty drawing that says so, with a button that shows the card's scanned original page |
 | Click a page tab | that drawn page of the card |
 | Pick an entry in the picker at the right end of the tabs | the drawing, one of the card's original pages, or a photo of the board |
@@ -191,7 +192,7 @@ the same folder layout as `src/`. The publish step puts the data beside the page
 
 | File | What it is | When it is fetched |
 |---|---|---|
-| `data/cards.txt` | every card with its machine, number, title, pages and parts, one per line (written by `retroschematic card-index`); a web server gives no folder listing, so this is how the page knows which cards there are and what to call them | at the start |
+| `data/cards.txt` | every card with its machine, number, title, pages, parts, scanned pages, chip boxes and boxes not checked, one per line (written by `retroschematic card-index`); a web server gives no folder listing, so this is how the page knows which cards there are and what to call them | at the start |
 | `data/catalog.zip` | every catalogue JSON file (chips, signals, connectors, boards, passives, candidates) in one file | at the start |
 | `data/sheets/...` | the cards and their pictures, as they are in `src/sheets` | a card's file when it is opened, a picture when it is first shown |
 

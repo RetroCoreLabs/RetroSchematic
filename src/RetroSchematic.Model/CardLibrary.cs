@@ -60,6 +60,31 @@ namespace RetroSchematic.Model
         public int Parts { get; init; }
 
         /// <summary>
+        /// The number of scanned original pages the file links to or holds.
+        /// </summary>
+        public int Scans { get; init; }
+
+        /// <summary>
+        /// The number of chip boxes marked on the scanned original pages.
+        /// </summary>
+        public int Boxes { get; init; }
+
+        /// <summary>
+        /// How many of <see cref="Boxes"/> nobody has checked yet.
+        /// </summary>
+        public int BoxesNotChecked { get; init; }
+
+        /// <summary>
+        /// How far the work on the card has come, from the counts above: a drawing, chip boxes
+        /// all checked, chip boxes not all checked, scans only, or nothing.
+        /// </summary>
+        public CardStage Stage => Parts > 0 ? CardStage.Drawn
+            : Boxes > 0 && BoxesNotChecked == 0 ? CardStage.ChipsChecked
+            : Boxes > 0 ? CardStage.ChipsMarked
+            : Scans > 0 ? CardStage.ScanOnly
+            : CardStage.Nothing;
+
+        /// <summary>
         /// What the card file has: photos of both sides, original pages, our drawing, an I/O
         /// description (<see cref="CardFacts.Detect"/>).
         /// </summary>
@@ -139,6 +164,9 @@ namespace RetroSchematic.Model
                         ? UnknownFamily : n.Sheet.Machine!,
                     Pages = n.Pages == null || n.Pages.Count == 0 ? 1 : n.Pages.Count,
                     Parts = CountParts(n),
+                    Scans = n.Sources?.Count ?? 0,
+                    Boxes = n.ReviewBoxes?.Count ?? 0,
+                    BoxesNotChecked = CountNotChecked(n),
                     Facts = CardFacts.Detect(n),
                 });
             }
@@ -189,6 +217,17 @@ namespace RetroSchematic.Model
             if (c == 0)
                 c = string.Compare(a.File, b.File, StringComparison.OrdinalIgnoreCase);
             return c;
+        }
+
+        private static int CountNotChecked(Netlist n)
+        {
+            int count = 0;
+            for (int i = 0; n.ReviewBoxes != null && i < n.ReviewBoxes.Count; i++)
+            {
+                if (n.ReviewBoxes[i].State == ReviewState.NotChecked)
+                    count++;
+            }
+            return count;
         }
 
         private static int CountParts(Netlist n)

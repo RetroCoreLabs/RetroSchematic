@@ -682,6 +682,7 @@ namespace RetroSchematic.Browser
 
             _allCards.Clear();
             _allCards.AddRange(cards);
+            FillCardFilter();
             FillCardPicker(CardSearch.Text ?? "");
             Status = cards.Count.ToString(CultureInfo.InvariantCulture) + " cards. Catalogue: "
                 + (zip.Length / 1024).ToString(CultureInfo.InvariantCulture) + " KB fetched in " + Ms(fetched)
@@ -716,6 +717,55 @@ namespace RetroSchematic.Browser
             return null;
         }
 
+        // the stages in the order of the filter's entries after "All cards"
+        private static readonly CardStage[] FilterStages = { CardStage.Drawn, CardStage.ChipsChecked, CardStage.ChipsMarked, CardStage.ScanOnly, CardStage.Nothing };
+
+        // What a stage is called in the filter and at the end of a picker row.
+        private static string StageName(CardStage stage) => stage switch
+        {
+            CardStage.Drawn => "drawn",
+            CardStage.ChipsChecked => "not drawn, chips checked on the scan",
+            CardStage.ChipsMarked => "not drawn, chips marked, not all checked",
+            CardStage.ScanOnly => "not drawn, scan only",
+            _ => "nothing yet",
+        };
+
+        // Fills the filter beside the search box: all cards, then one entry per stage with its number of cards.
+        private void FillCardFilter()
+        {
+            Span<int> counts = stackalloc int[FilterStages.Length];
+            for (int i = 0; i < _allCards.Count; i++)
+                counts[Array.IndexOf(FilterStages, _allCards[i].Stage)]++;
+            List<string> names = new(FilterStages.Length + 1);
+            names.Add("All cards (" + _allCards.Count.ToString(CultureInfo.InvariantCulture) + ")");
+            for (int i = 0; i < FilterStages.Length; i++)
+            {
+                string name = StageName(FilterStages[i]);
+                names.Add(char.ToUpperInvariant(name[0]) + name.Substring(1) + " (" + counts[i].ToString(CultureInfo.InvariantCulture) + ")");
+            }
+            _fillingCards = true;
+            try
+            {
+                CardFilter.ItemsSource = names;
+                CardFilter.SelectedIndex = 0;
+            }
+            finally
+            {
+                _fillingCards = false;
+            }
+        }
+
+        // Another entry was picked in the filter: the picker keeps the cards of that stage.
+        private void OnCardFilterPicked(object? sender, SelectionChangedEventArgs e)
+        {
+            if (_fillingCards || _allCards.Count == 0)
+                return;
+            int matches = FillCardPicker(CardSearch.Text ?? "");
+            Status = matches.ToString(CultureInfo.InvariantCulture) + " of " + _allCards.Count.ToString(CultureInfo.InvariantCulture)
+                + " cards" + (CardFilter.SelectedIndex > 0 ? " are " + StageName(FilterStages[CardFilter.SelectedIndex - 1]) : "")
+                + ((CardSearch.Text ?? "").Trim().Length > 0 ? " and match the search" : "") + ".";
+        }
+
         // Fills the card picker with the cards that hold every word of the search text (in the card's
         // number, sheet number, title, machine or file name; upper and lower case are the same), one row
         // per card under a heading row for each machine. A heading cannot be picked. The card that is
@@ -731,7 +781,8 @@ namespace RetroSchematic.Browser
             for (int i = 0; i < _allCards.Count; i++)
             {
                 CardEntry c = _allCards[i];
-                bool all = true;
+                // the filter beside the search box: only the cards that have come that far
+                bool all = CardFilter.SelectedIndex <= 0 || c.Stage == FilterStages[CardFilter.SelectedIndex - 1];
                 for (int w = 0; w < words.Length && all; w++)
                 {
                     all = c.Number.Contains(words[w], StringComparison.OrdinalIgnoreCase)
@@ -751,7 +802,8 @@ namespace RetroSchematic.Browser
 
                 // a card without a title is called by its file name
                 string title = c.Title.Length > 0 ? c.Title : c.File.Substring(c.File.LastIndexOf('/') + 1);
-                rows.Add(new ComboBoxItem { Content = c.Number + "   " + title });
+                // a card with a drawing says so in its row: most cards have none yet
+                rows.Add(new ComboBoxItem { Content = c.Number + "   " + title + (c.Stage == CardStage.Drawn ? "   (drawn)" : "") });
                 if (string.Equals(c.File, _openedFile, StringComparison.Ordinal))
                     picked = _cardFiles.Count;
                 _cardFiles.Add(c.File);
@@ -767,7 +819,7 @@ namespace RetroSchematic.Browser
             {
                 _fillingCards = false;
             }
-            Cards.PlaceholderText = words.Length == 0 ? "Pick a card"
+            Cards.PlaceholderText = words.Length == 0 && CardFilter.SelectedIndex <= 0 ? "Pick a card"
                 : matches == 0 ? "No card matches"
                 : matches.ToString(CultureInfo.InvariantCulture) + (matches == 1 ? " card matches: pick it here" : " cards match: pick one here");
             return matches;

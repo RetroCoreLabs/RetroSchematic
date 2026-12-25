@@ -19,6 +19,9 @@
         <TextBox x:Name="CardSearch" Width="230" VerticalAlignment="Center"
                  PlaceholderText="Find a card: number or words" TextChanged="OnCardSearchChanged" KeyDown="OnCardSearchKey"
                  ToolTip.Tip="Type a card number or words of its title. The list beside it keeps the cards that hold every word; Enter opens the first"/>
+        <!-- how far a card has come: a drawing, chips checked or marked on the scan, a scan only, nothing -->
+        <ComboBox x:Name="CardFilter" MinWidth="200" VerticalAlignment="Center" SelectionChanged="OnCardFilterPicked"
+                  ToolTip.Tip="Keep only the cards that have come this far: with a drawing, with the chips checked or marked on the scan, with a scan only, or with nothing yet"/>
         <ComboBox x:Name="Cards" MinWidth="380" VerticalAlignment="Center"
                   PlaceholderText="Loading the card list ..." SelectionChanged="OnCardPicked"/>
       </StackPanel>

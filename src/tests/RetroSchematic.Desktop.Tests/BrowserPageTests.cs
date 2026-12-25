@@ -122,6 +122,55 @@ namespace RetroSchematic.Desktop.Tests
         }
 
         [AvaloniaTest]
+        public async Task TheCardFilter_KeepsTheCardsOfOneStage()
+        {
+            FolderPageData data = new("");
+            try
+            {
+                Window w = await ShowAsync(data);
+                MainView view = (MainView)w.Content!;
+                int all = view.Cards.ItemCount;
+                ComboBox filter = view.FindControl<ComboBox>("CardFilter")!;
+                Assert.That(filter.ItemCount, Is.EqualTo(6), "all cards and the five stages");
+                Assert.That((string)filter.Items[1]!, Does.StartWith("Drawn ("));
+
+                // drawn: far fewer rows, and card 1050 is among them
+                filter.SelectedIndex = 1;
+                Assert.That(view.Cards.ItemCount, Is.LessThan(20));
+                Assert.That(view.Status, Does.Contain("cards are drawn"), view.Status);
+                bool has1050 = false, has1124 = false;
+                for (int i = 0; i < view.Cards.ItemCount; i++)
+                {
+                    string row = (string)((ComboBoxItem)view.Cards.Items[i]!).Content!;
+                    has1050 |= row.StartsWith("1050 ", System.StringComparison.Ordinal) && row.EndsWith("(drawn)", System.StringComparison.Ordinal);
+                    has1124 |= row.StartsWith("1124 ", System.StringComparison.Ordinal);
+                }
+                Assert.That(has1050, Is.True);
+                Assert.That(has1124, Is.False, "card 1124 has no drawing");
+
+                // chips checked on the scan: card 1124 is there, card 1050 is not
+                filter.SelectedIndex = 2;
+                has1050 = has1124 = false;
+                for (int i = 0; i < view.Cards.ItemCount; i++)
+                {
+                    string row = (string)((ComboBoxItem)view.Cards.Items[i]!).Content!;
+                    has1050 |= row.StartsWith("1050 ", System.StringComparison.Ordinal);
+                    has1124 |= row.StartsWith("1124 ", System.StringComparison.Ordinal);
+                }
+                Assert.That(has1124, Is.True);
+                Assert.That(has1050, Is.False);
+
+                filter.SelectedIndex = 0;
+                Assert.That(view.Cards.ItemCount, Is.EqualTo(all), "every card is back");
+                w.Close();
+            }
+            finally
+            {
+                data.Remove();
+            }
+        }
+
+        [AvaloniaTest]
         public async Task ACardThatIsNotRedrawn_SaysSoOnTheDrawing_AndItsButtonShowsTheOriginalPage()
         {
             FolderPageData data = new("?card=" + Card1124);
