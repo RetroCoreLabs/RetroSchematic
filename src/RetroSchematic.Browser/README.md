@@ -134,7 +134,8 @@ index.html?card=nd-100/3022-n-100-n-500-interface.rsc&show=2   entry 2 of its Sh
 
 ## Build it
 
-The build needs the .NET `wasm-tools` workload (`dotnet workload install wasm-tools`). The project
+The build needs the .NET WebAssembly workloads, the SDK's own and the one for .NET 10, which the
+page is built for (`dotnet workload install wasm-tools wasm-tools-net10`). The project
 is not in `RetroSchematic.slnx`, because the build workflow does not install that workload.
 
 ```powershell
