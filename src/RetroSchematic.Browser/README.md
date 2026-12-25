@@ -59,6 +59,7 @@ bottom row, theme button) is RetroFrame's, as in the desktop program.
 | **Layouts** | a panel under the drawing with the sheet's layouts: pick the one to show, add an empty one, and copy, rename or delete the one shown. A layout is one set of places for the parts and wires, so this needs no edit mode; **Download card** keeps the change |
 | **Split pages** | draws a crowded page of a card with a pages list as several drawn pages; off draws one page for each original page |
 | **Settings** | the desktop program's settings as a tab: **Appearance** (the theme, applied at once), **Display** (how every card is drawn, what the card in view draws its own way, the machine bus, and the fixed numbers; kept by **Save**) and **About**. A value changed for the card in view is a change to the card, kept by **Download card** |
+| **Check boxes** (edit mode, on an original page) | the desktop program's check of the boxes stored on the card's original pages (chips, gates, pin numbers, position codes), in a panel under the page: the list with its filters by state and kind, **Hide accepted** and **Least certain first**, the picked box and what was read in it, the code and type or the text to type for it, a comment, and **Accept (A)**, **Reject (R)**, **Not checked (U)**, **Next (N)**, **Fix (F)** (then drag on the page; Esc ends) and **Add chip (C)**, **Add gate (G)**, **Add pin (P)**, **Add code (K)** (then drag a box). A click on a box on the page picks it; a box on another page shows that page |
 | **Check chips** (edit mode, on a photo of the component side) | the desktop program's check of the chips stored on the photo, in a panel under it: the list of chips with a filter, the picked chip compared with the drawing, the code, type and comment to type for it, and **Accept (A)**, **Reject (R)**, **Not checked (U)**, **Next (N)**, **Fix box (F)** (then drag on the photo: inside the box moves it, at a corner sizes it, elsewhere draws the right box), **Add chip** (then drag a box round a chip that has none) and **Clear unchecked**. A click on a chip on the photo picks it |
 | **Scan behind** | the original page drawn faded behind the drawing, to compare the two. The scan is fitted to the drawing's frame, so the lining up is approximate |
 | **Accept rows** (edit mode, on a photo of the component side with **Grid** on) | stores the row lines shown as the board's rows, when the card has none stored |
@@ -107,11 +108,14 @@ Not in the page, all of them in the desktop program:
 - importing and replacing original pages and photos, and filling in the board's facts from the
   ND PCB catalogue, which brings photos with it (the page hands back the card file alone, so a
   new picture would have no way into the repository);
-- the tools that read pictures: reading a drawing page, checking the chip boxes of a page, and
-  finding the chips in a board photo. They are the page reader's work, and the reader has no
-  browser build. What is already stored in a card is shown and can be checked: on a photo of the
-  component side the stored chips are marked, each with its position and confirmed type, beside
-  the boxes of the chips read from the drawing;
+- the tools that read pictures: reading a drawing page and finding the chips in a board photo.
+  They are the page reader's work, and the reader has no browser build. What is already stored
+  in a card is shown and can be checked: the boxes on its original pages, and on a photo of the
+  component side (with **Chips** on) the stored chips, each with its position and confirmed
+  type, beside the boxes of the chips read from the drawing;
+- in the box check of an original page, what the desktop program shows about the chip a box
+  stands at (its pins, its picture, the piece of the board photo) and the reader's guesses at
+  the chip type;
 - in the chip check, the picture of the chip's case with its pins and the chip's print taken
   apart.
 

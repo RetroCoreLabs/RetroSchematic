@@ -27,7 +27,7 @@ namespace RetroSchematic.Desktop
         private const string NoPart = "(none)";
 
         // the smallest box a drag draws, page pixels; a smaller drag is taken as a slip
-        private const double MinDrawnBox = 4;
+        private const double MinDrawnBox = Controls.PageBoxCheck.MinDrawnBox;
 
         private string _boxDragMode = "";
         private int _boxDragIndex = -1;

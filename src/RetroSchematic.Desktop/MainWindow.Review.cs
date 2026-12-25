@@ -29,9 +29,17 @@ namespace RetroSchematic.Desktop
     /// </summary>
     public partial class MainWindow
     {
-        private const string FilterAll = "All boxes";
-        private const string KindAll = "All kinds";
-        private const string KindSettle = "to settle";
+        private const string FilterAll = PageBoxCheck.FilterAll;
+        private const string KindAll = PageBoxCheck.KindAll;
+        private const string KindSettle = PageBoxCheck.KindSettle;
+
+        // the check of the boxes on the original pages: which box is picked, the verdicts, Fix and
+        // Add, the next box, the list's order and the marks on the page. One copy for this window
+        // and the web page (Controls/PageBoxCheck.cs); the members below keep their names and
+        // hand on. Made at first use: this part of the class has no constructor of its own.
+        private PageBoxCheck? _pageChecks;
+
+        private PageBoxCheck PageChecks => _pageChecks ??= new PageBoxCheck(this);
 
         // the pin groups' see-through colours from the theme (input, output, power, other), the
         // same ones the pin grid's cells use; looked up when used, so a theme change follows
@@ -44,11 +52,21 @@ namespace RetroSchematic.Desktop
         private readonly List<ReviewRow> _reviewShown = new();
         private DataGridCollectionView? _reviewView;
 
-        private int _reviewPicked;
-        private bool _reviewFixArmed;
+        private int _reviewPicked
+        {
+            get => PageChecks.Picked;
+            set => PageChecks.Picked = value;
+        }
+
+        private bool _reviewFixArmed => PageChecks.FixArmed;
 
         // the kind of box the next drag adds (chip or gate), empty when none
-        private string _reviewAddKind = "";
+        private string _reviewAddKind
+        {
+            get => PageChecks.AddKind;
+            set => PageChecks.AddKind = value;
+        }
+
         private string _reviewChipShown = "";
         // the position code, photo and corners the photo piece was cut for, so it is cut once
         private string _reviewPhotoShown = "";
@@ -64,15 +82,17 @@ namespace RetroSchematic.Desktop
         private double _chipWidth = 400;
 
         // what the user was warned about and may accept with a second try: box and text
-        private string _reviewWarned = "";
+        private string _reviewWarned
+        {
+            get => PageChecks.Warned;
+            set => PageChecks.Warned = value;
+        }
+
 
         // the picked chip's pins not settled, for the hints in the pin grid
         private List<ShortPin> _reviewOpenPins = new();
         private bool _fillingReview;
-        private string _reviewDragMode = "";
-        private GridPoint _reviewDragFrom;
-        private ReviewRect? _reviewDragOriginal;
-        private ReviewRect? _reviewDragNow;
+        private string _reviewDragMode => PageChecks.DragMode;
 
         /// <summary>
         /// Gets a value indicating whether the chip-box review is shown (Original view, a sheet
@@ -131,15 +151,11 @@ namespace RetroSchematic.Desktop
         /// <param name="index">
         /// The box, 1 = first.
         /// </param>
-        public void PickReviewBox(int index)
+        public void PickReviewBox(int index) => PageChecks.Pick(index);
+
+        // The window's part of a pick: the fields, the list and the page follow the box picked.
+        void IPageBoxCheckHost.CheckPicked(int index, ReviewBox b)
         {
-            List<ReviewBox>? boxes = _session?.Editor.Root.ReviewBoxes;
-            if (boxes == null || index < 1 || index > boxes.Count)
-                return;
-            _reviewPicked = index;
-            ShowFixArmed(false);
-            _reviewAddKind = "";
-            ReviewBox b = boxes[index - 1];
             ReviewComment.Text = b.Comment ?? "";
             ReviewTextRow.IsVisible = ReviewBoxes.IsText(b.Kind);
             ReviewText.Text = b.Text ?? "";
@@ -176,14 +192,7 @@ namespace RetroSchematic.Desktop
         /// <returns>
         /// True when it was stored.
         /// </returns>
-        public bool SetPickedReview(ReviewState state)
-        {
-            if (_session == null || _reviewPicked == 0)
-                return false;
-            if (state == ReviewState.Fixed)
-                throw new ArgumentException("A fix needs the new box: use FixPickedReviewBox.", nameof(state));
-            return StoreReview(state, null);
-        }
+        public bool SetPickedReview(ReviewState state) => PageChecks.SetPicked(state);
 
         /// <summary>
         /// Stores the picked review box as fixed, with the box given (picture pixels) and the
@@ -195,33 +204,12 @@ namespace RetroSchematic.Desktop
         /// <returns>
         /// True when it was stored.
         /// </returns>
-        public bool FixPickedReviewBox(ReviewRect box)
-        {
-            if (_session == null || _reviewPicked == 0 || !StoreReview(ReviewState.Fixed, box, false))
-                return false;
-            // the box stays picked and Fix stays on: one drag per corner or edge is normal, and
-            // the person moves on with Accept or Next when the box is right (Ronny, 2026-12-10)
-            ShowFixArmed(true);
-            ShowReading();
-            ReadStatus.Text = "Box " + _reviewPicked.ToString(CultureInfo.InvariantCulture) + " stored as fixed. Drag again to change it; Accept or Next when it is right.";
-            return true;
-        }
+        public bool FixPickedReviewBox(ReviewRect box) => PageChecks.FixPicked(box);
 
         /// <summary>
         /// Arms Fix for the picked box, as the Fix button does: the next drag on the page sets it.
         /// </summary>
-        public void ArmReviewFix()
-        {
-            if (_reviewPicked == 0)
-            {
-                ReadStatus.Text = "Pick a box in the list first.";
-                return;
-            }
-            ShowFixArmed(true);
-            _reviewAddKind = "";
-            ShowReading();
-            ReadStatus.Text = "Drag on the page: inside the box moves it, at a corner sizes it, elsewhere draws the right box.";
-        }
+        public void ArmReviewFix() => PageChecks.ArmFix();
 
         /// <summary>
         /// Arms the next drag on the page to add a box the finder missed.
@@ -229,24 +217,98 @@ namespace RetroSchematic.Desktop
         /// <param name="kind">
         /// <c>chip</c> or <c>gate</c>.
         /// </param>
-        public void ArmReviewAdd(string kind)
+        public void ArmReviewAdd(string kind) => PageChecks.ArmAdd(kind);
+
+        // The window's part of Add: the list shows the kind of box about to be drawn, the comment
+        // is emptied and no line of the list is picked.
+        void IPageBoxCheckHost.CheckAdding(string kind)
         {
-            if (!ReviewOn)
-                return;
-            ShowFixArmed(false);
-            _reviewPicked = 0;
-            _reviewAddKind = kind;
             // a drawn box must be in the list it is picked from
             if (ReviewBoxes.IsText(kind) != ShowsText)
                 FilterReviewKind(ReviewBoxes.IsText(kind) ? KindSettle : null);
             ReviewComment.Text = "";
             FillFields(ReviewPicked, new List<(string, string)> { ("Box", "drawing a new " + kind + " box") });
-            ReadStatus.Text = "Drag a box round the " + kind + " the finder missed, edge to edge.";
             _fillingReview = true;
             ReviewList.SelectedItem = null;
             _fillingReview = false;
-            ShowReading();
         }
+
+        /// <inheritdoc/>
+        SheetSession? IPageBoxCheckHost.Session => _session;
+
+        /// <inheritdoc/>
+        bool IPageBoxCheckHost.CheckOpen => ReviewOn;
+
+        /// <inheritdoc/>
+        int IPageBoxCheckHost.ShownSource => ShownSource;
+
+        /// <inheritdoc/>
+        double IPageBoxCheckHost.ScreenPerPixel => OriginalView.ScreenPerPixel;
+
+        /// <inheritdoc/>
+        string IPageBoxCheckHost.KindFilter => ReviewKindFilter.SelectedItem as string ?? KindAll;
+
+        /// <inheritdoc/>
+        string IPageBoxCheckHost.StateFilter => ReviewFilter.SelectedItem as string ?? FilterAll;
+
+        /// <inheritdoc/>
+        bool IPageBoxCheckHost.HideAccepted => ReviewHideAccepted.IsChecked == true;
+
+        /// <inheritdoc/>
+        bool IPageBoxCheckHost.LeastCertain => ReviewLeastCertain.IsChecked == true;
+
+        /// <inheritdoc/>
+        bool IPageBoxCheckHost.SortedByColumn => _reviewView?.SortDescriptions.Count > 0;
+
+        /// <inheritdoc/>
+        List<int> IPageBoxCheckHost.ListedBoxes()
+        {
+            List<int> shown = new();
+            for (int i = 0; i < (_reviewView?.Count ?? 0); i++)
+                shown.Add(((ReviewRow)_reviewView!.GetItemAt(i)).Box);
+            return shown;
+        }
+
+        /// <inheritdoc/>
+        string? IPageBoxCheckHost.CommentText => ReviewComment.Text;
+
+        /// <inheritdoc/>
+        string? IPageBoxCheckHost.TextText => ReviewText.Text;
+
+        /// <inheritdoc/>
+        string? IPageBoxCheckHost.CodeText => ReviewCode.Text;
+
+        /// <inheritdoc/>
+        string? IPageBoxCheckHost.TypeText => ReviewType.Text;
+
+        /// <inheritdoc/>
+        void IPageBoxCheckHost.CheckSay(string text) => ReadStatus.Text = text;
+
+        /// <inheritdoc/>
+        void IPageBoxCheckHost.CheckSayMore(string text) => ReadStatus.Text += text;
+
+        /// <inheritdoc/>
+        void IPageBoxCheckHost.CheckChanged() => ShowEditState();
+
+        /// <inheritdoc/>
+        void IPageBoxCheckHost.CheckList() => FillReviewList();
+
+        /// <inheritdoc/>
+        void IPageBoxCheckHost.CheckRedraw() => ShowReading();
+
+        /// <inheritdoc/>
+        void IPageBoxCheckHost.CheckFixShown(bool on) => ReviewFix.Content = on ? "Fixing (Esc ends)" : "Fix";
+
+        /// <inheritdoc/>
+        void IPageBoxCheckHost.CheckWarning(string text)
+        {
+            ReviewWarning.Text = text;
+            ReviewWarning.IsVisible = text.Length > 0;
+        }
+
+        /// <inheritdoc/>
+        void IPageBoxCheckHost.CheckFocusText() => ReviewText.Focus();
+
 
         /// <summary>
         /// Adds a box a person drew on the shown page and picks it, so its comment can be written.
@@ -260,32 +322,7 @@ namespace RetroSchematic.Desktop
         /// <returns>
         /// The number of the new box, or 0 when it was refused (the status text says why).
         /// </returns>
-        public int AddReviewBox(string kind, ReviewRect box)
-        {
-            if (_session == null)
-                return 0;
-            int index;
-            try
-            {
-                index = _session.Editor.AddDrawnReviewBox(ShownSource, kind, ReviewComment.Text, box);
-            }
-            catch (SheetEditException ex)
-            {
-                ReadStatus.Text = ex.Message;
-                return 0;
-            }
-            _reviewAddKind = "";
-            ReadStatus.Text = "Review box " + index.ToString(CultureInfo.InvariantCulture) + " added (" + kind + ").";
-            ShowEditState();
-            FillReviewList();
-            PickReviewBox(index);
-            if (ReviewBoxes.IsText(kind))
-            {
-                ReadStatus.Text += " Type its text and press Enter.";
-                ReviewText.Focus();
-            }
-            return index;
-        }
+        public int AddReviewBox(string kind, ReviewRect box) => PageChecks.AddBox(kind, box);
 
         /// <summary>
         /// Starts a Fix drag at a picture point; false when Fix is not armed (the drag then moves
@@ -297,42 +334,7 @@ namespace RetroSchematic.Desktop
         /// <returns>
         /// True when the review takes the drag.
         /// </returns>
-        public bool StartReviewDrag(GridPoint p)
-        {
-            _reviewDragMode = "";
-            List<ReviewBox>? boxes = _session?.Editor.Root.ReviewBoxes;
-            if (ReviewOn && _reviewAddKind.Length > 0)
-            {
-                _reviewDragFrom = p;
-                _reviewDragNow = new ReviewRect { X = p.X, Y = p.Y };
-                _reviewDragMode = "draw";
-                return true;
-            }
-            if (!ReviewOn || !_reviewFixArmed || boxes == null || _reviewPicked < 1 || _reviewPicked > boxes.Count)
-                return false;
-            ReviewBox b = boxes[_reviewPicked - 1];
-            if (b.Source != ShownSource)
-                return false;
-            _reviewDragFrom = p;
-            _reviewDragOriginal = new ReviewRect { X = b.X, Y = b.Y, Width = b.Width, Height = b.Height };
-            _reviewDragNow = new ReviewRect { X = b.X, Y = b.Y, Width = b.Width, Height = b.Height };
-            double near = ImageView.HandleSize / Math.Max(1e-9, OriginalView.ScreenPerPixel);
-            double[] cx = { b.X, b.X + b.Width, b.X + b.Width, b.X };
-            double[] cy = { b.Y, b.Y, b.Y + b.Height, b.Y + b.Height };
-            for (int n = 0; n < 4; n++)
-            {
-                if (Math.Abs(cx[n] - p.X) <= near && Math.Abs(cy[n] - p.Y) <= near)
-                {
-                    // the corner across from the one pressed stays where it is
-                    _reviewDragMode = "size";
-                    _reviewDragFrom = new GridPoint(cx[(n + 2) % 4], cy[(n + 2) % 4]);
-                    return true;
-                }
-            }
-            bool inside = p.X >= b.X && p.X <= b.X + b.Width && p.Y >= b.Y && p.Y <= b.Y + b.Height;
-            _reviewDragMode = inside ? "move" : "draw";
-            return true;
-        }
+        public bool StartReviewDrag(GridPoint p) => PageChecks.StartDrag(p);
 
         /// <summary>
         /// Moves the Fix drag to a picture point.
@@ -340,52 +342,12 @@ namespace RetroSchematic.Desktop
         /// <param name="p">
         /// The picture point.
         /// </param>
-        public void MoveReviewDrag(GridPoint p)
-        {
-            ReviewRect? now = _reviewDragNow;
-            if (now == null || _reviewDragMode.Length == 0)
-                return;
-            if (_reviewDragMode == "move")
-            {
-                now.X = _reviewDragOriginal!.X + (p.X - _reviewDragFrom.X);
-                now.Y = _reviewDragOriginal.Y + (p.Y - _reviewDragFrom.Y);
-            }
-            else
-            {
-                // draw and size: the box between the fixed point and the mouse
-                now.X = Math.Min(_reviewDragFrom.X, p.X);
-                now.Y = Math.Min(_reviewDragFrom.Y, p.Y);
-                now.Width = Math.Abs(p.X - _reviewDragFrom.X);
-                now.Height = Math.Abs(p.Y - _reviewDragFrom.Y);
-            }
-            ShowReading();
-        }
+        public void MoveReviewDrag(GridPoint p) => PageChecks.MoveDrag(p);
 
         /// <summary>
         /// Ends the Fix drag: the box dragged is stored as the fixed box.
         /// </summary>
-        public void EndReviewDrag()
-        {
-            ReviewRect? now = _reviewDragNow;
-            _reviewDragMode = "";
-            _reviewDragNow = null;
-            if (now == null)
-                return;
-            now.X = Math.Round(now.X);
-            now.Y = Math.Round(now.Y);
-            now.Width = Math.Round(now.Width);
-            now.Height = Math.Round(now.Height);
-            if (now.Width < MinDrawnBox || now.Height < MinDrawnBox)
-            {
-                ReadStatus.Text = "The box is too small; drag a larger box.";
-                ShowReading();
-                return;
-            }
-            if (_reviewAddKind.Length > 0)
-                AddReviewBox(_reviewAddKind, now);
-            else
-                FixPickedReviewBox(now);
-        }
+        public void EndReviewDrag() => PageChecks.EndDrag();
 
         private void OnReviewToggle(object? sender, RoutedEventArgs e)
         {
@@ -418,20 +380,10 @@ namespace RetroSchematic.Desktop
         /// Ends Fix for the picked box, as Esc, another button or another pick does: the frame is
         /// drawn as a plain pick again and a drag moves the view.
         /// </summary>
-        public void EndReviewFix()
-        {
-            if (!_reviewFixArmed)
-                return;
-            ShowFixArmed(false);
-            ShowReading();
-        }
+        public void EndReviewFix() => PageChecks.EndFix();
 
         // Fix on or off, and the Fix button says which; the page is drawn again by the caller
-        private void ShowFixArmed(bool on)
-        {
-            _reviewFixArmed = on;
-            ReviewFix.Content = on ? "Fixing (Esc ends)" : "Fix";
-        }
+        private void ShowFixArmed(bool on) => PageChecks.SetFix(on);
 
         // a click on any button but Fix itself ends Fix (Ronny, 2026-12-11)
         private void OnAnyButtonClick(object? sender, RoutedEventArgs e)
@@ -469,107 +421,24 @@ namespace RetroSchematic.Desktop
         private void OnReviewLeastCertain(object? sender, RoutedEventArgs e) => FillReviewList();
 
         // stores a verdict on the picked box and, when moveOn, picks the next box not checked
-        private bool StoreReview(ReviewState state, ReviewRect? box, bool moveOn = true)
-        {
-            int index = _reviewPicked;
-            ReviewBox picked = _session!.Editor.Root.ReviewBoxes![index - 1];
-            if (state == ReviewState.Accepted && picked.State == ReviewState.Fixed)
-            {
-                // Accept on a box fixed by hand keeps the box drawn: accepting it means it is
-                // right now, with the code and type in the fields (an accepted state would put
-                // the finder's own box back; Ronny lost a fix that way, 2026-12-10)
-                state = ReviewState.Fixed;
-                box = new ReviewRect { X = picked.X, Y = picked.Y, Width = picked.Width, Height = picked.Height };
-            }
-            int before = _session!.Editor.Root.ReviewBoxes?.Count ?? 0;
-            try
-            {
-                // the comment field as it is: empty removes a comment
-                (string? code, string? type) = ReadingToStore(index);
-                ReadStatus.Text = _session.Editor.SetReviewBox(index, state, ReviewComment.Text ?? "", box, TextToStore(index, state), code, type);
-            }
-            catch (SheetEditException ex)
-            {
-                ReadStatus.Text = ex.Message;
-                return false;
-            }
-            ShowFixArmed(false);
-            // a box drawn by hand and taken away: the numbers after it moved down
-            bool removed = (_session.Editor.Root.ReviewBoxes?.Count ?? 0) < before;
-            if (removed)
-                _reviewPicked = 0;
-            // least certain first, or a list sorted by a column, goes on down the list as shown
-            int next = !moveOn ? 0 : !removed && (ReviewLeastCertain.IsChecked == true || _reviewView?.SortDescriptions.Count > 0) ? NextListed(index) : NextNotChecked(index);
-            ShowEditState();
-            FillReviewList();
-            if (removed)
-                ShowReading();
-            if (next > 0)
-                PickReviewBox(next);
-            else if (!removed)
-                PickReviewBox(index);
-            // nothing of this kind left: say so, never jump to a kind the list hides
-            string kindShown = ReviewKindFilter.SelectedItem as string ?? KindAll;
-            if (moveOn && next == 0 && (kindShown == ReviewBoxes.KindChip || kindShown == ReviewBoxes.KindGate))
-                ReadStatus.Text += " All " + kindShown + " boxes are checked; pick another kind in the list's kind box to go on.";
-            return true;
-        }
+        private bool StoreReview(ReviewState state, ReviewRect? box, bool moveOn = true) => PageChecks.Store(state, box, moveOn);
 
         // the next box not checked after this one in the list as shown, else 0
-        private int NextListed(int after)
-        {
-            List<ReviewBox>? boxes = _session?.Editor.Root.ReviewBoxes;
-            List<int> shown = new();
-            for (int i = 0; i < (_reviewView?.Count ?? 0); i++)
-                shown.Add(((ReviewRow)_reviewView!.GetItemAt(i)).Box);
-            int start = shown.IndexOf(after);
-            for (int k = 1; boxes != null && k <= shown.Count; k++)
-            {
-                int i = shown[(start + k) % shown.Count];
-                if (i != after && ReviewBoxes.Waits(boxes[i - 1]))
-                    return i;
-            }
-            return 0;
-        }
+        private int NextListed(int after) => PageChecks.NextListed(after);
 
         // stable order by the finder's score, lowest first; boxes drawn by hand have no score and
         // come last
-        private void SortLeastCertain(List<ReviewBox> boxes)
-        {
-            for (int i = 1; i < _reviewRows.Count; i++)
-            {
-                int row = _reviewRows[i];
-                double key = ScoreKey(boxes[row - 1]);
-                int k = i - 1;
-                while (k >= 0 && ScoreKey(boxes[_reviewRows[k] - 1]) > key)
-                {
-                    _reviewRows[k + 1] = _reviewRows[k];
-                    k--;
-                }
-                _reviewRows[k + 1] = row;
-            }
-        }
+        private void SortLeastCertain(List<ReviewBox> boxes) => PageBoxCheck.SortLeastCertain(_reviewRows, boxes);
 
-        private static double ScoreKey(ReviewBox b) => b.State == ReviewState.Added ? 2 : b.Score;
+        private static double ScoreKey(ReviewBox b) => PageBoxCheck.ScoreKey(b);
 
         // the code and type fields of a chip or gate box: null for a field the person left as
         // stored (so a verdict alone does not mark the reading as a person's), the field as it is
         // when changed (empty removes it)
-        private (string? Code, string? Type) ReadingToStore(int index)
-        {
-            ReviewBox b = _session!.Editor.Root.ReviewBoxes![index - 1];
-            if (ReviewBoxes.IsText(b.Kind))
-                return (null, null);
-            string code = (ReviewCode.Text ?? "").Trim().ToUpperInvariant(), type = (ReviewType.Text ?? "").Trim();
-            return (code == (b.Code ?? "") ? null : code, type == (b.Type ?? "") ? null : type);
-        }
+        private (string? Code, string? Type) ReadingToStore(int index) => PageChecks.ReadingToStore(index);
 
         // the text field, for a verdict that says the box holds a pin number or a code
-        private string? TextToStore(int index, ReviewState state)
-        {
-            ReviewBox b = _session!.Editor.Root.ReviewBoxes![index - 1];
-            return ReviewBoxes.IsText(b.Kind) && state is ReviewState.Accepted or ReviewState.Fixed ? ReviewText.Text ?? "" : null;
-        }
+        private string? TextToStore(int index, ReviewState state) => PageChecks.TextToStore(index, state);
 
         private void OnReviewTextChanged(object? sender, TextChangedEventArgs e) => ShowReviewChip();
 
@@ -929,34 +798,12 @@ namespace RetroSchematic.Desktop
 
         // accepts the picked box; a pin number the chip already has elsewhere is warned about first
         // and accepted only when the user accepts it once more
-        private void AcceptPicked()
-        {
-            string text = (ReviewText.Text ?? "").Trim();
-            string key = _reviewPicked.ToString(CultureInfo.InvariantCulture) + " " + text;
-            string warning = WarningNow();
-            if (warning.Length > 0 && _reviewWarned != key)
-            {
-                _reviewWarned = key;
-                ReviewWarning.Text = warning + " Accept once more to keep it all the same.";
-                ReviewWarning.IsVisible = true;
-                return;
-            }
-            SetPickedReview(ReviewState.Accepted);
-        }
+        private void AcceptPicked() => PageChecks.Accept();
 
-        private string WarningNow()
-        {
-            int count = _session?.Editor.Root.ReviewBoxes?.Count ?? 0;
-            return _reviewPicked < 1 || _reviewPicked > count ? "" : PinOwners.TwiceWarning(_session!.Editor.Root, _reviewPicked, ReviewText.Text ?? "");
-        }
+        private string WarningNow() => PageChecks.WarningNow();
 
         // shown while the text is typed, before anything is accepted
-        private void ShowWarning()
-        {
-            _reviewWarned = "";
-            ReviewWarning.Text = WarningNow();
-            ReviewWarning.IsVisible = ReviewWarning.Text.Length > 0;
-        }
+        private void ShowWarning() => PageChecks.ShowWarning();
 
         // the chip's pins that are not settled yet
         private void FillShortlist(bool known)
@@ -1014,25 +861,10 @@ namespace RetroSchematic.Desktop
         }
 
         // pin numbers and codes are shown only when asked for: a page has hundreds
-        private bool ShowsText => ReviewKindFilter.SelectedItem as string is ReviewBoxes.KindPin or ReviewBoxes.KindCode or KindSettle;
+        private bool ShowsText => PageChecks.ShowsText;
 
         // the first box after this one (round to the start) that is not checked, else 0
-        private int NextNotChecked(int after)
-        {
-            List<ReviewBox>? boxes = _session?.Editor.Root.ReviewBoxes;
-            int count = boxes?.Count ?? 0;
-            string kindPicked = ReviewKindFilter.SelectedItem as string ?? KindAll;
-            string? kind = kindPicked == KindAll || kindPicked == KindSettle ? null : kindPicked;
-            for (int k = 1; k <= count; k++)
-            {
-                int i = ((after - 1 + k) % count) + 1;
-                // only a box of the kind the list shows: a hidden box would be zoomed to with
-                // nothing drawn (Ronny, card 1057, 2026-12-10)
-                if (ReviewBoxes.Waits(boxes![i - 1]) && ReviewBoxes.IsText(boxes[i - 1].Kind) == ShowsText && (kind == null || boxes[i - 1].Kind == kind))
-                    return i;
-            }
-            return 0;
-        }
+        private int NextNotChecked(int after) => PageChecks.NextNotChecked(after);
 
         // the list: every box of the card (or of one state), in page and file order
         private void FillReviewList()
@@ -1053,25 +885,7 @@ namespace RetroSchematic.Desktop
                 _reviewRows.Clear();
                 Netlist? n = _session?.Editor.Root;
                 List<ReviewBox>? boxes = n?.ReviewBoxes;
-                string filter = ReviewFilter.SelectedItem as string ?? FilterAll;
-                bool byState = ReviewBoxes.TryParse(filter, out ReviewState want);
-                string kindPicked = ReviewKindFilter.SelectedItem as string ?? KindAll;
-                string? kind = kindPicked == KindAll || kindPicked == KindSettle ? null : kindPicked;
-                bool text = ShowsText;
-                bool hide = ReviewHideAccepted.IsChecked == true;
-                for (int s = 1; boxes != null && s <= (n!.Sources?.Count ?? 0); s++)
-                {
-                    for (int i = 0; i < boxes.Count; i++)
-                    {
-                        ReviewBox b = boxes[i];
-                        if (b.Source != s || (byState && b.State != want) || (!byState && hide && b.State == ReviewState.Accepted) || (kind != null && b.Kind != kind)
-                            || ReviewBoxes.IsText(b.Kind) != text || (kindPicked == KindSettle && b.Ask == null))
-                            continue;
-                        _reviewRows.Add(i + 1);
-                    }
-                }
-                if (boxes != null && ReviewLeastCertain.IsChecked == true)
-                    SortLeastCertain(boxes);
+                _reviewRows.AddRange(PageChecks.Rows());
                 _reviewShown.Clear();
                 for (int i = 0; i < _reviewRows.Count; i++)
                     _reviewShown.Add(RowOf(_reviewRows[i], boxes![_reviewRows[i] - 1]));
@@ -1085,10 +899,7 @@ namespace RetroSchematic.Desktop
                     _reviewView.Refresh();
                 }
                 ShowPickedRow();
-                ReviewSummary.Text = n == null ? "" : boxes == null || boxes.Count == 0
-                    ? "This card has no chip boxes to check (retroschematic premark-boxes, or the MCP tool premark_review_boxes, makes them)."
-                    : kindPicked == KindSettle ? ReviewBoxes.Summary(n, ReviewBoxes.KindPin) + "; " + ReviewBoxes.Summary(n, ReviewBoxes.KindCode) + "."
-                    : ReviewBoxes.Summary(n, kind) + ".\n" + ReviewBoxes.TrainingLine(n);
+                ReviewSummary.Text = PageChecks.Summary();
                 if (_reviewPicked > (boxes?.Count ?? 0))
                     _reviewPicked = 0;
                 if (_reviewPicked == 0)
@@ -1157,134 +968,20 @@ namespace RetroSchematic.Desktop
 
         // the review boxes of a page as marks: the picked one in the pick colour, a checked one
         // solid, one not checked dashed; the label says the code read and the state
-        private List<FindMark> ReviewMarks(int source)
-        {
-            List<FindMark> marks = new();
-            List<ReviewBox>? boxes = _session?.Editor.Root.ReviewBoxes;
-            for (int i = 0; boxes != null && i < boxes.Count; i++)
-            {
-                ReviewBox b = boxes[i];
-                if (b.Source != source || ReviewBoxes.IsText(b.Kind) != ShowsText || (ReviewKindFilter.SelectedItem as string == KindSettle && b.Ask == null))
-                    continue;
-                bool picked = i + 1 == _reviewPicked;
-                double x = b.X, y = b.Y, w = b.Width, h = b.Height;
-                if (picked && _reviewDragNow != null)
-                {
-                    x = _reviewDragNow.X;
-                    y = _reviewDragNow.Y;
-                    w = _reviewDragNow.Width;
-                    h = _reviewDragNow.Height;
-                }
-                marks.Add(new FindMark
-                {
-                    Id = i + 1,
-                    X = x,
-                    Y = y,
-                    Width = w,
-                    Height = h,
-                    Label = (i + 1).ToString(CultureInfo.InvariantCulture) + " " + (b.Text ?? b.Code ?? "?") + " " + ShortState(b.State),
-                    Sure = b.State != ReviewState.NotChecked,
-                    Picked = picked,
-                    Editing = picked && _reviewFixArmed,
-                });
-            }
-            // the box being drawn for a chip or gate the finder missed
-            if (_reviewAddKind.Length > 0 && _reviewDragNow != null && source == ShownSource)
-            {
-                marks.Add(new FindMark
-                {
-                    Id = 0,
-                    X = _reviewDragNow.X,
-                    Y = _reviewDragNow.Y,
-                    Width = _reviewDragNow.Width,
-                    Height = _reviewDragNow.Height,
-                    Label = "new " + _reviewAddKind,
-                    Sure = true,
-                    Picked = true,
-                });
-            }
-            return marks;
-        }
+        private List<FindMark> ReviewMarks(int source) => PageChecks.Marks(source);
 
         // a click on the page while checking: the smallest review box under it is picked
-        private void ClickReviewBox(double x, double y)
-        {
-            List<ReviewBox>? boxes = _session?.Editor.Root.ReviewBoxes;
-            int best = 0;
-            double area = double.MaxValue;
-            for (int i = 0; boxes != null && i < boxes.Count; i++)
-            {
-                ReviewBox b = boxes[i];
-                if (b.Source != ShownSource || ReviewBoxes.IsText(b.Kind) != ShowsText || x < b.X || x > b.X + b.Width || y < b.Y || y > b.Y + b.Height)
-                    continue;
-                if (b.Width * b.Height < area)
-                {
-                    area = b.Width * b.Height;
-                    best = i + 1;
-                }
-            }
-            if (best > 0)
-                PickReviewBox(best);
-        }
+        private void ClickReviewBox(double x, double y) => PageChecks.ClickAt(x, y);
 
-        private static string ShortState(ReviewState s) => s switch
-        {
-            ReviewState.Accepted => "ok",
-            ReviewState.Rejected => "rejected",
-            ReviewState.Fixed => "fixed",
-            ReviewState.Added => "added",
-            _ => "",
-        };
+        private static string ShortState(ReviewState s) => PageBoxCheck.ShortState(s);
 
-        private static string Line(int index, ReviewBox b)
-            => string.Create(CultureInfo.InvariantCulture,
-                $"{index}  page {b.Source}  {b.Kind}{(b.Gate != null ? " " + b.Gate : "")}  {b.Text ?? b.Code ?? (ReviewBoxes.IsText(b.Kind) ? "(no text)" : "(no code)")} {b.Type ?? ""}  {b.Score:0.00}  {ReviewBoxes.Word(b.State)}{(b.Comment != null ? "  *" : "")}");
+        private static string Line(int index, ReviewBox b) => PageBoxCheck.Line(index, b);
 
-        private static ReviewRow RowOf(int index, ReviewBox b)
-        {
-            bool text = ReviewBoxes.IsText(b.Kind);
-            return new ReviewRow
-            {
-                Box = index,
-                Text = (text ? b.Text : b.Code) ?? "",
-                Chip = text ? b.Code ?? "" : "",
-                Type = b.Type ?? "",
-                // the list's column is narrow: "to check" for a box nobody decided on yet (a UX review
-                // of the panel, 2026-12-11, found "not-checked" made the column too wide)
-                State = b.State == ReviewState.NotChecked ? "to check" : ReviewBoxes.Word(b.State),
-                Kind = b.Kind + (b.Gate != null ? " " + b.Gate : ""),
-                Page = b.Source,
-                Score = b.Score,
-                Comment = b.Comment ?? "",
-                Line = Line(index, b),
-            };
-        }
+        private static ReviewRow RowOf(int index, ReviewBox b) => PageBoxCheck.RowOf(index, b);
 
         // the fields of the picked box in one line, for the control answers
-        private static string DescribeLine(int index, ReviewBox b)
-        {
-            List<(string Label, string Value)> fields = Describe(index, b);
-            StringBuilder sb = new();
-            for (int i = 0; i < fields.Count; i++)
-                sb.Append(i == 0 ? "" : "; ").Append(fields[i].Label).Append(' ').Append(fields[i].Value);
-            return sb.ToString();
-        }
+        private static string DescribeLine(int index, ReviewBox b) => PageBoxCheck.DescribeLine(index, b);
 
-        private static List<(string Label, string Value)> Describe(int index, ReviewBox b)
-        {
-            List<(string Label, string Value)> fields = new()
-            {
-                ("Box", string.Create(CultureInfo.InvariantCulture, $"{index}, page {b.Source}, ") + (b.Kind == ReviewBoxes.KindPin ? "pin number" : b.Kind == ReviewBoxes.KindCode ? "position code" : b.Kind + (b.Gate != null ? " (" + b.Gate + ")" : ""))),
-            };
-            fields[0] = ("Box", fields[0].Value + ", " + ReviewBoxes.Word(b.State));
-            if (ReviewBoxes.IsText(b.Kind))
-            {
-                fields.Add(("Why asked", b.Ask ?? "both readers agreed"));
-                return fields;
-            }
-            fields.Add(("Read", "code " + (b.Code ?? "none") + ", type " + (b.Type ?? "none")));
-            fields.Add(("Score", b.Score.ToString("0.00", CultureInfo.InvariantCulture) + (b.Found != null ? "; the finder's own box is kept" : "")));
-            return fields;
-        }
+        private static List<(string Label, string Value)> Describe(int index, ReviewBox b) => PageBoxCheck.Describe(index, b);
     }
 }

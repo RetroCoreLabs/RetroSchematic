@@ -67,24 +67,7 @@ namespace RetroSchematic.Desktop
         /// <returns>
         /// The box picked (1 = first), or 0 when every box in the list is checked.
         /// </returns>
-        public int PickNextUnchecked()
-        {
-            List<ReviewBox>? boxes = _session?.Editor.Root.ReviewBoxes;
-            if (boxes == null || _reviewRows.Count == 0)
-                return 0;
-            int start = _reviewRows.IndexOf(_reviewPicked);
-            for (int k = 1; k <= _reviewRows.Count; k++)
-            {
-                int row = (start + k + _reviewRows.Count) % _reviewRows.Count;
-                int index = _reviewRows[row];
-                if (ReviewBoxes.Waits(boxes[index - 1]))
-                {
-                    PickReviewBox(index);
-                    return index;
-                }
-            }
-            return 0;
-        }
+        public int PickNextUnchecked() => PageChecks.PickNextUnchecked(_reviewRows);
 
         /// <summary>
         /// Saves the open card file to the file it came from.

@@ -55,7 +55,7 @@ namespace RetroSchematic.Browser
     /// <see cref="NavHistory"/>) and by <see cref="SideRows"/>, as in the desktop window.
     /// </para>
     /// </remarks>
-    internal sealed partial class MainView : UserControl, ISimulationHost, IDrawingMenuHost, IBoardPanelHost, IPhotoEditHost, IBusUseHost, IPhotoChipCheckHost
+    internal sealed partial class MainView : UserControl, ISimulationHost, IDrawingMenuHost, IBoardPanelHost, IPhotoEditHost, IBusUseHost, IPhotoChipCheckHost, IPageBoxCheckHost
     {
         // where the data comes from (the web server in a browser, the repository's files in a test)
         private readonly IPageData _data;
@@ -149,6 +149,18 @@ namespace RetroSchematic.Browser
         private readonly PhotoChipCheck _photoCheck;
         private readonly ToggleButton _checkChips = new() { Content = "Check chips", VerticalAlignment = VerticalAlignment.Center, IsEnabled = false };
         private PhotoCheckPanel? _photoCheckPanel;
+
+        // the check of the boxes stored on the card's original pages (the desktop program's check
+        // on its Original view): its state and rules, its button and its panel under the page
+        private readonly PageBoxCheck _pageCheck;
+        private readonly ToggleButton _checkBoxes = new() { Content = "Check boxes", VerticalAlignment = VerticalAlignment.Center, IsEnabled = false };
+        private PageCheckPanel? _pageCheckPanel;
+
+        // the original page in view (1 = the card's first), 0 when the view shows something else
+        private int _shownSource;
+
+        // the box to zoom to once the page being fetched is in view, or null
+        private Rect? _zoomWhenShown;
 
         // on a board photo of the component side: stores the row lines shown as the card's rows
         private readonly Button _acceptRows = new() { Content = "Accept rows", VerticalAlignment = VerticalAlignment.Center, IsEnabled = false };
@@ -400,6 +412,7 @@ namespace RetroSchematic.Browser
             _data = data;
             _root = data.Root;
             _photoCheck = new PhotoChipCheck(this);
+            _pageCheck = new PageBoxCheck(this);
             // the settings of earlier visits, or the desktop program's defaults
             _viewDefaults = UiSettings.Instance.ToDefaults();
             _showSupply = UiSettings.Instance.ShowSupplyPorts;
@@ -445,10 +458,10 @@ namespace RetroSchematic.Browser
             Tools.AddGroup("Place chip", false, _placeType);
             Tools.AddGroup("Picked", false, _turn, _fixWire, _freeWire);
             Tools.AddGroup("Add", false, _drawWire, _passive, _newBus, _makeBlock);
-            Tools.AddGroup("Card", false, _boardFacts, _export, _layouts);
+            // one group: two groups of the same name stood as "Card" twice in the row's "more" menu
+            Tools.AddGroup("Card", false, _boardFacts, _export, _layouts, _overview, _pages);
             ToolTip.SetTip(_layouts, "The sheet's layouts: show another set of places for the parts and wires, or add, copy, rename or delete one");
             _layouts.Click += OnLayouts;
-            Tools.AddGroup("Card", false, _overview, _pages);
             ToolTip.SetTip(_pages, "Give the sheet a pages list, add a page, or put the picked part on another page");
             _pages.Click += OnPages;
             ToolTip.SetTip(_overview, "The card's pages, each with its count of chips and parts and the original page it was read from; click one to draw it");
@@ -513,6 +526,9 @@ namespace RetroSchematic.Browser
             ToolTip.SetTip(_simStep, "Start the simulation if none runs, then move time on by one step");
             ToolTip.SetTip(_simReset, "End the simulation: the colours go and editing comes back");
             Tools.AddGroup("On photos", false, _chips, _corners, _fingers, _grid, _acceptRows, _checkChips);
+            Tools.AddGroup("On pages", false, _checkBoxes);
+            ToolTip.SetTip(_checkBoxes, "Check the boxes stored on the card's original pages one by one (chips, gates, pin numbers, codes): accept, reject, fix the box, add a box");
+            _checkBoxes.IsCheckedChanged += OnCheckBoxes;
             ToolTip.SetTip(_checkChips, "Check the chips stored on this photo one by one: accept, reject, fix the box, add a box");
             _checkChips.IsCheckedChanged += OnCheckChips;
             KeyDown += OnCheckKeys;
@@ -1138,10 +1154,12 @@ namespace RetroSchematic.Browser
             // a board photo takes changes too (its corners, the row lines, the fingers, a chip box),
             // so edit mode, Undo, Redo and the download are there with the drawing or a photo in view
             bool photo = _image.IsVisible && _shownPhoto != null;
-            _edit.IsEnabled = drawing || photo;
-            _undo.IsEnabled = (drawing || photo) && on && _session!.Editor.CanUndo;
-            _redo.IsEnabled = (drawing || photo) && on && _session!.Editor.CanRedo;
-            _download.IsEnabled = (drawing || photo) && (on || changed);
+            // and so does an original page of the card: the boxes stored on it are checked there
+            bool page = _image.IsVisible && _shownSource > 0;
+            _edit.IsEnabled = drawing || photo || page;
+            _undo.IsEnabled = (drawing || photo || page) && on && _session!.Editor.CanUndo;
+            _redo.IsEnabled = (drawing || photo || page) && on && _session!.Editor.CanRedo;
+            _download.IsEnabled = (drawing || photo || page) && (on || changed);
             _delete.IsEnabled = drawing && on;
             // the same rules as the desktop window's Edit menu
             bool editing = drawing && on;
@@ -1161,6 +1179,10 @@ namespace RetroSchematic.Browser
             _checkChips.IsEnabled = photo && on && _shownPhoto!.Side == BoardSide.Component;
             if (!_checkChips.IsEnabled && _photoCheckPanel != null)
                 _checkChips.IsChecked = false;
+            // the box check takes changes: in edit mode, on an original page of the card
+            _checkBoxes.IsEnabled = on && _image.IsVisible && _shownSource > 0;
+            if (!_checkBoxes.IsEnabled && _pageCheckPanel != null)
+                _checkBoxes.IsChecked = false;
             _acceptRows.IsEnabled = photo && on && _grid.IsChecked == true && _shownPhoto!.Side == BoardSide.Component && !_photoEdit.RowsStored;
             bool card = _session != null && drawing;
             _scanBehind.IsEnabled = card;
@@ -1181,7 +1203,7 @@ namespace RetroSchematic.Browser
             _showBuses.IsEnabled = card;
             // a panel that asks for a change goes when changes are not taken any more; the layouts
             // panel stays while the drawing is in view, since a layout is drawing only
-            if (!editing && _photoCheckPanel == null && ((_layoutsPanel == null && _overviewPanel == null && _busUsePanel == null) || !card))
+            if (!editing && _photoCheckPanel == null && _pageCheckPanel == null && ((_layoutsPanel == null && _overviewPanel == null && _busUsePanel == null) || !card))
                 EndAsking();
             // the bus panel follows what is picked and the bus's signals as they are now (the
             // desktop window brings it up to date at the same moments)
@@ -1523,6 +1545,18 @@ namespace RetroSchematic.Browser
             _overviewPanel = null;
             _busUsePanel?.Release();
             _busUsePanel = null;
+            bool checking = _pageCheckPanel != null || _photoCheckPanel != null;
+            if (_pageCheckPanel != null)
+            {
+                _pageCheckPanel = null;
+                _checkBoxes.IsChecked = false;
+                _pageCheck.Picked = 0;
+                _pageCheck.SetFix(false);
+                _pageCheck.AddKind = "";
+                // the boxes go from the page
+                _image.Finds = null;
+                _image.InvalidateVisual();
+            }
             if (_photoCheckPanel != null)
             {
                 _photoCheckPanel = null;
@@ -1532,6 +1566,12 @@ namespace RetroSchematic.Browser
                 _photoCheck.AddArmed = false;
                 // the picked mark goes from the photo
                 RefreshPhoto(false);
+            }
+            if (checking)
+            {
+                // the marks of a check are drawn only while it is open, or with the Chips switch
+                ShowMarksOrNot();
+                _image.InvalidateVisual();
             }
             ShowSimArea();
         }
@@ -2916,6 +2956,12 @@ namespace RetroSchematic.Browser
             _up.IsEnabled = false;
             ShowEditButtons();
             Dispatcher.UIThread.Post(_image.Fit, DispatcherPriority.Loaded);
+            if (_zoomWhenShown is Rect zoom)
+            {
+                // the page is fitted once it has its size, then zoomed to the box that was picked
+                _zoomWhenShown = null;
+                Dispatcher.UIThread.Post(() => _image.ZoomTo(zoom.X, zoom.Y, zoom.Width, zoom.Height), DispatcherPriority.Background);
+            }
             Status = _opened + "   |   " + file + ": " + (size / 1024).ToString(CultureInfo.InvariantCulture) + " KB, fetched in " + Ms(fetched)
                 + ", decoded in " + Ms(decoded) + (_image.Bitmap == null ? ". " + _image.EmptyText : ", "
                 + _image.Bitmap.PixelSize.Width.ToString(CultureInfo.InvariantCulture) + " x "
@@ -2978,6 +3024,16 @@ namespace RetroSchematic.Browser
             _shownCorners = null;
             _shownScale = null;
             Netlist n = session.Editor.Root;
+            // which of the card's original pages this is, if any; the box check draws its boxes on it
+            _shownSource = 0;
+            for (int i = 0; n.Sources != null && i < n.Sources.Count && _shownSource == 0; i++)
+            {
+                if (string.Equals(n.Sources[i].File, file, StringComparison.Ordinal))
+                    _shownSource = i + 1;
+            }
+            if (_pageCheckPanel != null && _shownSource > 0)
+                _image.Finds = _pageCheck.Marks(_shownSource);
+            ShowMarksOrNot();
             BoardPhoto? photo = null;
             for (int i = 0; n.Photos != null && i < n.Photos.Count && photo == null; i++)
             {
@@ -2991,7 +3047,10 @@ namespace RetroSchematic.Browser
             // the chips stored on a photo of the component side are marked on it, each with its
             // position and its confirmed type (the desktop window marks them the same way)
             if (photo != null && photo.Side == BoardSide.Component && photo.Chips != null)
+            {
                 _image.Finds = _photoCheck.StoredMarks(photo.Chips, "");
+                _chips.IsEnabled = _image.Finds.Count > 0;
+            }
             if (photo == null || _image.Bitmap == null)
                 return "";
             if (_template == null || _template.ColumnsFor(n.Pcb?.Generation) == null)
@@ -3009,9 +3068,11 @@ namespace RetroSchematic.Browser
             _image.ShowOutline = _corners.IsChecked == true;
             _cornersFrom = from;
             _corners.IsEnabled = true;
-            _image.ShowBoxes = _chips.IsChecked == true;
+            ShowMarksOrNot();
             _image.PickedRef = session.Selected.StartsWith("part:", StringComparison.Ordinal) ? session.PartRefOf(session.Selected) : "";
-            _chips.IsEnabled = _photoBoxes.Count > 0;
+            // the Chips switch draws two kinds of box: the chips read from the drawing, and the
+            // chips stored on the photo itself (a card with no drawing read yet has only those)
+            _chips.IsEnabled = _photoBoxes.Count > 0 || (_image.Finds != null && _image.Finds.Count > 0);
 
             // the gold fingers, when the board type has their layout (as the desktop window's Side does)
             if (_template.EdgeFingers != null)
@@ -3042,11 +3103,13 @@ namespace RetroSchematic.Browser
         // Fix and Add chip of the chip check take a drag while armed; any other drag goes to the
         // board edits (corners, row lines, fingers, chip boxes), as in the desktop window.
         private bool OnPhotoEditStart(GridPoint p, bool shift)
-            => _photoCheck.StartDrag(p) || (_shownPhoto != null && _photoEdit.Start(_shownPhoto.Side, p, shift));
+            => _pageCheck.StartDrag(p) || _photoCheck.StartDrag(p) || (_shownPhoto != null && _photoEdit.Start(_shownPhoto.Side, p, shift));
 
         private void OnPhotoEditMove(GridPoint p)
         {
-            if (_photoCheck.Dragging)
+            if (_pageCheck.DragMode.Length > 0)
+                _pageCheck.MoveDrag(p);
+            else if (_photoCheck.Dragging)
                 _photoCheck.MoveDrag(p);
             else
                 _photoEdit.Move(p);
@@ -3054,7 +3117,9 @@ namespace RetroSchematic.Browser
 
         private void OnPhotoEditEnd()
         {
-            if (_photoCheck.Dragging)
+            if (_pageCheck.DragMode.Length > 0)
+                _pageCheck.EndDrag();
+            else if (_photoCheck.Dragging)
                 _photoCheck.EndDrag();
             else
                 _photoEdit.End();
@@ -3090,13 +3155,21 @@ namespace RetroSchematic.Browser
             panel.Closed += EndAsking;
             Ask("Check the chips on the photo", panel);
             _photoCheckPanel = panel;
+            ShowMarksOrNot();
             _photoCheck.Pick(-1);
         }
 
         // A, R, U, N and F in the chip check, as in the desktop program; not while a text is typed.
         private void OnCheckKeys(object? sender, Avalonia.Input.KeyEventArgs e)
         {
-            if (_photoCheckPanel == null || e.Source is TextBox || e.KeyModifiers != Avalonia.Input.KeyModifiers.None)
+            if (e.Source is TextBox || e.KeyModifiers != Avalonia.Input.KeyModifiers.None)
+                return;
+            if (_pageCheckPanel != null)
+            {
+                e.Handled = OnPageCheckKey(e.Key);
+                return;
+            }
+            if (_photoCheckPanel == null)
                 return;
             switch (e.Key)
             {
@@ -3121,6 +3194,185 @@ namespace RetroSchematic.Browser
             }
             e.Handled = true;
         }
+
+        // A key in the box check, as in the desktop program. Returns whether the key was one of its own.
+        private bool OnPageCheckKey(Avalonia.Input.Key key)
+        {
+            switch (key)
+            {
+                case Avalonia.Input.Key.A:
+                    _pageCheck.Accept();
+                    return true;
+                case Avalonia.Input.Key.R:
+                    _pageCheck.SetPicked(ReviewState.Rejected);
+                    return true;
+                case Avalonia.Input.Key.U:
+                    _pageCheck.SetPicked(ReviewState.NotChecked);
+                    return true;
+                case Avalonia.Input.Key.F:
+                    _pageCheck.ArmFix();
+                    return true;
+                case Avalonia.Input.Key.C:
+                    _pageCheck.ArmAdd(ReviewBoxes.KindChip);
+                    return true;
+                case Avalonia.Input.Key.G:
+                    _pageCheck.ArmAdd(ReviewBoxes.KindGate);
+                    return true;
+                case Avalonia.Input.Key.P:
+                    _pageCheck.ArmAdd(ReviewBoxes.KindPin);
+                    return true;
+                case Avalonia.Input.Key.K:
+                    _pageCheck.ArmAdd(ReviewBoxes.KindCode);
+                    return true;
+                case Avalonia.Input.Key.N:
+                    _pageCheckPanel!.Next();
+                    return true;
+                case Avalonia.Input.Key.Escape:
+                    if (!_pageCheck.FixArmed)
+                        return false;
+                    _pageCheck.EndFix();
+                    Status = "Fix ended.";
+                    return true;
+                default:
+                    return false;
+            }
+        }
+
+        /// <summary>
+        /// The check of the boxes stored on the card's original pages.
+        /// </summary>
+        internal PageBoxCheck PageChecks => _pageCheck;
+
+        /// <summary>
+        /// The box check's panel, or null while it is closed.
+        /// </summary>
+        internal PageCheckPanel? PageCheckPanel => _pageCheckPanel;
+
+        // The Check boxes button: the check's panel under the original page, opened or closed.
+        private void OnCheckBoxes(object? sender, RoutedEventArgs e)
+        {
+            bool on = _checkBoxes.IsChecked == true;
+            if (on == (_pageCheckPanel != null))
+                return;
+            if (!on)
+            {
+                EndAsking();
+                return;
+            }
+            if (_session == null || _shownSource == 0)
+            {
+                _checkBoxes.IsChecked = false;
+                return;
+            }
+            PageCheckPanel panel = new(_pageCheck, this);
+            panel.Closed += EndAsking;
+            Ask("Check the boxes on the original pages", panel);
+            _pageCheckPanel = panel;
+            panel.Fill();
+            ShowPageBoxes();
+        }
+
+        // Draws the stored boxes of the original page in view while the check is open.
+        private void ShowPageBoxes()
+        {
+            if (_pageCheckPanel == null || _shownSource == 0 || !_image.IsVisible)
+                return;
+            _image.Finds = _pageCheck.Marks(_shownSource);
+            ShowMarksOrNot();
+            _image.InvalidateVisual();
+        }
+
+        /// <inheritdoc/>
+        SheetSession? IPageBoxCheckHost.Session => _session;
+
+        /// <inheritdoc/>
+        bool IPageBoxCheckHost.CheckOpen => _pageCheckPanel != null && _shownSource > 0;
+
+        /// <inheritdoc/>
+        int IPageBoxCheckHost.ShownSource => _shownSource;
+
+        /// <inheritdoc/>
+        double IPageBoxCheckHost.ScreenPerPixel => _image.ScreenPerPixel;
+
+        /// <inheritdoc/>
+        string IPageBoxCheckHost.KindFilter => _pageCheckPanel?.KindFilter ?? PageBoxCheck.KindAll;
+
+        /// <inheritdoc/>
+        string IPageBoxCheckHost.StateFilter => _pageCheckPanel?.StateFilter ?? PageBoxCheck.FilterAll;
+
+        /// <inheritdoc/>
+        bool IPageBoxCheckHost.HideAccepted => _pageCheckPanel?.HideAccepted == true;
+
+        /// <inheritdoc/>
+        bool IPageBoxCheckHost.LeastCertain => _pageCheckPanel?.LeastCertain == true;
+
+        /// <inheritdoc/>
+        bool IPageBoxCheckHost.SortedByColumn => false;
+
+        /// <inheritdoc/>
+        string? IPageBoxCheckHost.CommentText => _pageCheckPanel?.Comment.Text;
+
+        /// <inheritdoc/>
+        string? IPageBoxCheckHost.TextText => _pageCheckPanel?.Text.Text;
+
+        /// <inheritdoc/>
+        string? IPageBoxCheckHost.CodeText => _pageCheckPanel?.Code.Text;
+
+        /// <inheritdoc/>
+        string? IPageBoxCheckHost.TypeText => _pageCheckPanel?.Type.Text;
+
+        /// <inheritdoc/>
+        List<int> IPageBoxCheckHost.ListedBoxes() => _pageCheckPanel == null ? new List<int>() : new List<int>(_pageCheckPanel.Rows);
+
+        /// <inheritdoc/>
+        void IPageBoxCheckHost.CheckPicked(int index, ReviewBox b)
+        {
+            _pageCheckPanel?.ShowPicked(index, b);
+            double x = b.X, y = b.Y, w = b.Width, h = b.Height;
+            if (b.Source != _shownSource && _session != null)
+            {
+                // a box on another page: that page is shown, and zoomed to the box once it is in view
+                string? file = b.Source >= 1 && b.Source <= (_session.Editor.Root.Sources?.Count ?? 0) ? _session.Editor.Root.Sources![b.Source - 1].File : null;
+                for (int i = 0; file != null && i < _showFiles.Count; i++)
+                {
+                    if (_showFiles[i] == file)
+                    {
+                        _zoomWhenShown = new Rect(x, y, w, h);
+                        _shows.SelectedIndex = i;
+                        return;
+                    }
+                }
+            }
+            _image.ZoomTo(x, y, w, h);
+            ShowPageBoxes();
+        }
+
+        /// <inheritdoc/>
+        void IPageBoxCheckHost.CheckAdding(string kind) => _pageCheckPanel?.Adding(kind);
+
+        /// <inheritdoc/>
+        void IPageBoxCheckHost.CheckSay(string text) => Status = text;
+
+        /// <inheritdoc/>
+        void IPageBoxCheckHost.CheckSayMore(string text) => Status += text;
+
+        /// <inheritdoc/>
+        void IPageBoxCheckHost.CheckChanged() => ShowEditButtons();
+
+        /// <inheritdoc/>
+        void IPageBoxCheckHost.CheckList() => _pageCheckPanel?.Fill();
+
+        /// <inheritdoc/>
+        void IPageBoxCheckHost.CheckRedraw() => ShowPageBoxes();
+
+        /// <inheritdoc/>
+        void IPageBoxCheckHost.CheckFixShown(bool on) => _pageCheckPanel?.ShowFix(on);
+
+        /// <inheritdoc/>
+        void IPageBoxCheckHost.CheckWarning(string text) => _pageCheckPanel?.ShowWarning(text);
+
+        /// <inheritdoc/>
+        void IPageBoxCheckHost.CheckFocusText() => _pageCheckPanel?.FocusText();
 
         /// <inheritdoc/>
         SheetSession? IPhotoChipCheckHost.Session => _session;
@@ -3170,6 +3422,7 @@ namespace RetroSchematic.Browser
         void IPhotoChipCheckHost.ShowMarks(List<FindMark> marks)
         {
             _image.Finds = marks;
+            ShowMarksOrNot();
             _image.InvalidateVisual();
         }
 
@@ -3283,8 +3536,18 @@ namespace RetroSchematic.Browser
         // The Chips button: every chip box drawn, or only the one under the pointer and the one picked.
         private void OnChipsToggled(object? sender, RoutedEventArgs e)
         {
-            _image.ShowBoxes = _chips.IsChecked == true;
+            ShowMarksOrNot();
             _image.InvalidateVisual();
+        }
+
+        // Whether the picture view draws its boxes and marks: with the Chips switch on, and always
+        // while a check is open on the picture in view, as the desktop window does (the picture
+        // view draws the marks of a check only with this on; without it the stored chips and
+        // boxes were in the list and not on the picture).
+        private void ShowMarksOrNot()
+        {
+            _image.ShowBoxes = _chips.IsChecked == true || (_photoCheckPanel != null && _shownPhoto != null)
+                || (_pageCheckPanel != null && _shownSource > 0);
         }
 
         // The Corners button: the board's outline drawn on the photo, with where it came from.
@@ -3367,6 +3630,12 @@ namespace RetroSchematic.Browser
                 Status = f.Label;
                 return;
             }
+            // in the box check a click picks the smallest stored box under it
+            if (_pageCheckPanel != null && _shownSource > 0)
+            {
+                _pageCheck.ClickAt(p.X, p.Y);
+                return;
+            }
             // in the chip check a click picks the stored chip under it
             if (_photoCheckPanel != null && _photoCheck.PickAt(p))
                 return;
@@ -3387,6 +3656,7 @@ namespace RetroSchematic.Browser
         {
             _image.IsVisible = false;
             _canvas.IsVisible = true;
+            _shownSource = 0;
             _chips.IsEnabled = false;
             _corners.IsEnabled = false;
             _fingers.IsEnabled = false;

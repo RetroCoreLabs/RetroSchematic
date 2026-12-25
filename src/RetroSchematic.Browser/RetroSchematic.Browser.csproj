@@ -108,6 +108,9 @@
     <Compile Include="..\RetroSchematic.Desktop\Controls\PhotoChipCheck.cs" Link="Desktop\Controls\PhotoChipCheck.cs" />
     <Compile Include="..\RetroSchematic.Desktop\Controls\IPhotoChipCheckHost.cs" Link="Desktop\Controls\IPhotoChipCheckHost.cs" />
     <Compile Include="..\RetroSchematic.Desktop\PhotoChipRow.cs" Link="Desktop\PhotoChipRow.cs" />
+    <Compile Include="..\RetroSchematic.Desktop\Controls\PageBoxCheck.cs" Link="Desktop\Controls\PageBoxCheck.cs" />
+    <Compile Include="..\RetroSchematic.Desktop\Controls\IPageBoxCheckHost.cs" Link="Desktop\Controls\IPageBoxCheckHost.cs" />
+    <Compile Include="..\RetroSchematic.Desktop\ReviewRow.cs" Link="Desktop\ReviewRow.cs" />
     <!-- the desktop program's settings and its Display settings page -->
     <Compile Include="..\RetroSchematic.Desktop\Themes\UiSettings.cs" Link="Desktop\Themes\UiSettings.cs" />
     <Compile Include="..\RetroSchematic.Desktop\Themes\UiSettingsJsonContext.cs" Link="Desktop\Themes\UiSettingsJsonContext.cs" />

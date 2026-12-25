@@ -1110,11 +1110,20 @@ namespace RetroSchematic.Desktop.Tests
                     shown += n.Photos[photo].Chips![i].State == ReviewState.Rejected ? 0 : 1;
                 Assert.That(picture.Finds, Is.Not.Null, "the stored chips are marked on the photo, read-only too");
                 Assert.That(picture.Finds!.Count, Is.EqualTo(shown), "rejected chips are not marked");
+                // read-only they are drawn with the Chips switch, which is there for them even on a
+                // card that has no chips read from its drawing
+                Assert.That(picture.ShowBoxes, Is.False);
+                ToggleButton chips = (ToggleButton)ButtonCalled(view, "Chips");
+                Assert.That(chips.IsEnabled, Is.True);
+                chips.IsChecked = true;
+                Assert.That(picture.ShowBoxes, Is.True);
+                chips.IsChecked = false;
 
                 ((ToggleButton)ButtonCalled(view, "Edit")).IsChecked = true;
                 Assert.That(check.IsEnabled, Is.True);
                 check.IsChecked = true;
                 PhotoCheckPanel panel = view.PhotoCheckPanel!;
+                Assert.That(picture.ShowBoxes, Is.True, "the picture view draws the marks only with this on");
                 Assert.That(panel.Summary, Does.StartWith(stored + " chips: "));
                 Assert.That(panel.List.ItemCount, Is.EqualTo(stored));
                 Assert.That(panel.ChipText, Is.EqualTo("No chip picked."));
@@ -1179,6 +1188,7 @@ namespace RetroSchematic.Desktop.Tests
                 Assert.That(view.PhotoCheckPanel, Is.Null);
                 for (int i = 0; i < picture.Finds!.Count; i++)
                     Assert.That(picture.Finds[i].Picked, Is.False);
+                Assert.That(picture.ShowBoxes, Is.False, "closed: the marks are drawn with the Chips switch only");
                 w.Close();
             }
             finally
@@ -1232,6 +1242,112 @@ namespace RetroSchematic.Desktop.Tests
                 UiSettings.Instance.PinNumbers = pins;
                 UiSettings.Instance.NameStyle = names;
                 UiSettings.Instance.Save();
+                data.Remove();
+            }
+        }
+
+        [AvaloniaTest]
+        public async Task CheckBoxes_ListsTheStoredBoxesOfAnOriginalPage_AndTakesVerdictsAndBoxes()
+        {
+            // entry 2 of the "show" picker is card 1050's one original page, which has boxes stored
+            FolderPageData data = new("?card=" + Card1050 + "&show=2");
+            try
+            {
+                Window w = await ShowAsync(data);
+                MainView view = (MainView)w.Content!;
+                ImageView picture = view.Picture;
+                ToggleButton check = (ToggleButton)ButtonCalled(view, "Check boxes");
+                Assert.That(check.IsEnabled, Is.False, "read-only");
+                Assert.That(ButtonCalled(view, "Edit").IsEnabled, Is.True, "edit mode can be turned on with an original page in view");
+                List<ReviewBox> boxes = view.Session!.Editor.Root.ReviewBoxes!;
+                int stored = boxes.Count, parts = 0, first = 0;
+                for (int i = 0; i < stored; i++)
+                {
+                    if (ReviewBoxes.IsText(boxes[i].Kind))
+                        continue;
+                    parts++;
+                    if (first == 0)
+                        first = i + 1;
+                }
+                Assert.That(parts, Is.GreaterThan(0));
+
+                ((ToggleButton)ButtonCalled(view, "Edit")).IsChecked = true;
+                Assert.That(check.IsEnabled, Is.True);
+                check.IsChecked = true;
+                PageCheckPanel panel = view.PageCheckPanel!;
+                // chip and gate boxes are listed and drawn; pin numbers and codes only when asked for
+                Assert.That(panel.List.ItemCount, Is.EqualTo(parts));
+                Assert.That(picture.Finds, Is.Not.Null);
+                Assert.That(picture.Finds!.Count, Is.EqualTo(parts));
+                Assert.That(picture.ShowBoxes, Is.True, "the picture view draws the boxes only with this on");
+                Assert.That(panel.Summary, Does.Contain(parts.ToString(System.Globalization.CultureInfo.InvariantCulture)));
+
+                // a pick in the list: the box is described, its fields filled, and it is marked as picked
+                panel.List.SelectedIndex = 0;
+                Assert.That(view.PageChecks.Picked, Is.EqualTo(first));
+                Assert.That(panel.PickedText, Does.StartWith("Box: " + first + ", page 1, "));
+                Assert.That(panel.Code.Text, Is.EqualTo(boxes[first - 1].Code ?? ""));
+                bool marked = false;
+                for (int i = 0; i < picture.Finds!.Count; i++)
+                    marked |= picture.Finds[i].Picked && picture.Finds[i].Id == first;
+                Assert.That(marked, Is.True);
+
+                // a verdict with a type typed for it, and the same taken back
+                panel.Type.Text = "7400";
+                w.UpdateLayout();
+                Click(ButtonCalled(view, "Reject (R)"));
+                ReviewBox b = view.Session.Editor.Root.ReviewBoxes![first - 1];
+                Assert.That(b.State, Is.EqualTo(ReviewState.Rejected), view.Status);
+                Assert.That(b.Type, Is.EqualTo("7400"));
+                view.PageChecks.Pick(first);
+                w.UpdateLayout();
+                Click(ButtonCalled(view, "Not checked (U)"));
+                Assert.That(view.Session.Editor.Root.ReviewBoxes![first - 1].State, Is.EqualTo(ReviewState.NotChecked), view.Status);
+
+                // Fix: a drag inside the picked box moves it, and the box stays picked
+                view.PageChecks.Pick(first);
+                b = view.Session.Editor.Root.ReviewBoxes![first - 1];
+                double x = b.X, y = b.Y;
+                w.UpdateLayout();
+                Click(ButtonCalled(view, "Fix (F)"));
+                GridPoint inside = new(b.X + (b.Width / 2.0), b.Y + (b.Height / 2.0));
+                Assert.That(picture.EditStart!(inside, false), Is.True);
+                picture.EditMove!(new GridPoint(inside.X + 6, inside.Y + 4));
+                picture.EditEnd!();
+                b = view.Session.Editor.Root.ReviewBoxes![first - 1];
+                Assert.That(view.Status, Does.StartWith("Box " + first + " stored as fixed."), view.Status);
+                Assert.That(b.X, Is.EqualTo(x + 6));
+                Assert.That(b.Y, Is.EqualTo(y + 4));
+                Assert.That(b.State, Is.EqualTo(ReviewState.Fixed));
+                Assert.That(view.PageChecks.Picked, Is.EqualTo(first));
+
+                // Add chip: a drag draws the box of a new chip, which is picked
+                w.UpdateLayout();
+                Click(ButtonCalled(view, "Add chip (C)"));
+                Assert.That(picture.EditStart!(new GridPoint(40, 40), false), Is.True);
+                picture.EditMove!(new GridPoint(100, 70));
+                picture.EditEnd!();
+                Assert.That(view.Session.Editor.Root.ReviewBoxes!.Count, Is.EqualTo(stored + 1), view.Status);
+                Assert.That(view.PageChecks.Picked, Is.EqualTo(stored + 1));
+                Assert.That(panel.List.ItemCount, Is.EqualTo(parts + 1));
+                Assert.That(ButtonCalled(view, "Download card").IsEnabled, Is.True);
+
+                // pin numbers and codes come when the list asks for them
+                panel.Kind.SelectedItem = ReviewBoxes.KindPin;
+                int pins = 0;
+                for (int i = 0; i < stored; i++)
+                    pins += boxes[i].Kind == ReviewBoxes.KindPin ? 1 : 0;
+                Assert.That(panel.List.ItemCount, Is.EqualTo(pins));
+
+                // closed: the boxes go from the page
+                check.IsChecked = false;
+                Assert.That(view.PageCheckPanel, Is.Null);
+                Assert.That(picture.Finds, Is.Null);
+                Assert.That(picture.ShowBoxes, Is.False);
+                w.Close();
+            }
+            finally
+            {
                 data.Remove();
             }
         }

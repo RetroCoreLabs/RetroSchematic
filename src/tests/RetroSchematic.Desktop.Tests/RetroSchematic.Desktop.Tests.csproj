@@ -22,6 +22,7 @@
     <Compile Include="..\..\RetroSchematic.Browser\LayoutsPanel.cs" Link="Browser\LayoutsPanel.cs" />
     <Compile Include="..\..\RetroSchematic.Browser\PagesPanel.cs" Link="Browser\PagesPanel.cs" />
     <Compile Include="..\..\RetroSchematic.Browser\PhotoCheckPanel.cs" Link="Browser\PhotoCheckPanel.cs" />
+    <Compile Include="..\..\RetroSchematic.Browser\PageCheckPanel.cs" Link="Browser\PageCheckPanel.cs" />
     <Compile Include="..\..\RetroSchematic.Browser\PageSettings.cs" Link="Browser\PageSettings.cs" />
     <Compile Include="..\..\RetroSchematic.Browser\PageCommand.cs" Link="Browser\PageCommand.cs" />
     <Compile Include="..\..\RetroSchematic.Browser\IPageData.cs" Link="Browser\IPageData.cs" />
