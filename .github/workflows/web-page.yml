@@ -23,11 +23,10 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  # The RetroFrame branch, tag or commit this build uses. The page's publish checks every library
-  # for code the stripping step cannot follow, and RetroFrame passes that check from this branch
-  # on (its theme files are read by generated JSON code there). When that is on RetroFrame's main
-  # branch, set this to main, as build.yml has it.
-  RETROFRAME_REF: avalonia-12
+  # The RetroFrame branch, tag or commit this build uses: main, as build.yml has it. The page's
+  # publish checks every library for code the stripping step cannot follow; RetroFrame passes
+  # that check since its theme files are read by generated JSON code, which is on its main branch.
+  RETROFRAME_REF: main
 
 jobs:
   build:
