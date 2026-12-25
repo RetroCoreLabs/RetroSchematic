@@ -25,6 +25,11 @@ namespace RetroSchematic.Desktop.Themes
         public const int RecentMax = 10;
 
         /// <summary>
+        /// The settings file's name.
+        /// </summary>
+        internal const string FileName = "ui-settings.json";
+
+        /// <summary>
         /// The folder the file is read from and written to: set at start to the data root's Settings folder (AppFiles),
         /// or by a test to a folder of its own, so a test run never touches the user's own preferences. Null means the
         /// roaming application folder older versions used.
@@ -200,7 +205,7 @@ namespace RetroSchematic.Desktop.Themes
             {
                 string file = GetSettingsPath();
                 Directory.CreateDirectory(Path.GetDirectoryName(file)!);
-                File.WriteAllText(file, JsonSerializer.Serialize(this, UiSettingsJsonContext.Default.UiSettings));
+                File.WriteAllText(file, ToJson());
                 return null;
             }
             catch (IOException e)
@@ -216,13 +221,22 @@ namespace RetroSchematic.Desktop.Themes
         /// <summary>
         /// For tests: forget the loaded settings so the next use reads them again.
         /// </summary>
+        /// <summary>
+        /// Gives the settings as the text of the settings file. The web page keeps this text in
+        /// the browser between visits.
+        /// </summary>
+        /// <returns>
+        /// The JSON text.
+        /// </returns>
+        internal string ToJson() => JsonSerializer.Serialize(this, UiSettingsJsonContext.Default.UiSettings);
+
         internal static void Reset() => s_instance = null;
 
         private static string GetSettingsPath()
         {
             string dir = DirectoryOverride ?? Path.Combine(
                 Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "RetroSchematic");
-            return Path.Combine(dir, "ui-settings.json");
+            return Path.Combine(dir, FileName);
         }
 
         private static UiSettings Load()

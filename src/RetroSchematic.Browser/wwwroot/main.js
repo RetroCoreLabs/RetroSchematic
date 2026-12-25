@@ -47,6 +47,27 @@ globalThis.retroSchematicDownloadBytes = (name, base64) => {
     globalThis.retroSchematicLastDownload = { name: name, length: bytes.length };
 };
 
+// The settings are kept in the browser's own storage for this site, so they are there at the next
+// visit. A browser with storage turned off keeps nothing: reading then gives nothing (the settings
+// start at their defaults), and the program is told why when it hands something over to keep, and
+// says so on its status line.
+globalThis.retroSchematicKept = (name) => {
+    try {
+        return localStorage.getItem(name);
+    } catch (e) {
+        console.warn('RetroSchematic: the settings could not be read from the browser: ' + e);
+        return null;
+    }
+};
+globalThis.retroSchematicKeep = (name, text) => {
+    try {
+        localStorage.setItem(name, text);
+        return '';
+    } catch (e) {
+        return String(e);
+    }
+};
+
 const runtime = await dotnet.create();
 const config = runtime.getConfig();
 const base = new URL('.', document.baseURI).href;

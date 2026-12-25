@@ -47,5 +47,32 @@ namespace RetroSchematic.Browser
         /// </param>
         [JSImport("globalThis.retroSchematicDownloadBytes")]
         internal static partial void DownloadBytes(string name, string base64);
+
+        /// <summary>
+        /// Reads a text the browser kept for this site (its local storage).
+        /// </summary>
+        /// <param name="name">
+        /// The name it was kept under.
+        /// </param>
+        /// <returns>
+        /// The text, or null when nothing is kept under that name.
+        /// </returns>
+        [JSImport("globalThis.retroSchematicKept")]
+        internal static partial string? Kept(string name);
+
+        /// <summary>
+        /// Hands a text to the browser to keep for this site (its local storage).
+        /// </summary>
+        /// <param name="name">
+        /// The name to keep it under.
+        /// </param>
+        /// <param name="text">
+        /// The text.
+        /// </param>
+        /// <returns>
+        /// Empty when kept, else the browser's own words for why not (storage turned off or full).
+        /// </returns>
+        [JSImport("globalThis.retroSchematicKeep")]
+        internal static partial string Keep(string name, string text);
     }
 }

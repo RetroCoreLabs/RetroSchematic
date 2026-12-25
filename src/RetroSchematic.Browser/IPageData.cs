@@ -65,5 +65,30 @@ namespace RetroSchematic.Browser
         /// The picture file's bytes.
         /// </param>
         void Download(string name, byte[] bytes);
+
+        /// <summary>
+        /// Gives a text kept on this computer at an earlier visit.
+        /// </summary>
+        /// <param name="name">
+        /// The name it was kept under.
+        /// </param>
+        /// <returns>
+        /// The text, or null when nothing is kept under that name.
+        /// </returns>
+        string? Kept(string name);
+
+        /// <summary>
+        /// Keeps a short text on this computer for the next visit (the settings).
+        /// </summary>
+        /// <param name="name">
+        /// The name to keep it under.
+        /// </param>
+        /// <param name="text">
+        /// The text.
+        /// </param>
+        /// <returns>
+        /// Null when kept, else why it could not be kept.
+        /// </returns>
+        string? Keep(string name, string text);
     }
 }

@@ -19,7 +19,9 @@ using Avalonia.Threading;
 using Avalonia.VisualTree;
 using NUnit.Framework;
 using RetroSchematic.Browser;
+using RetroSchematic.Desktop;
 using RetroSchematic.Desktop.Controls;
+using RetroSchematic.Desktop.Themes;
 using RetroSchematic.Model;
 using RetroSchematic.Render;
 
@@ -38,6 +40,9 @@ namespace RetroSchematic.Desktop.Tests
         private const string DemoCard = "demo/demo-gates.rsc";
         private const string Card1050 = "nord-10/1050-sync-modem-buffer.rsc";
         private const string Card1056 = "nord-10/1056-process-input.rsc";
+
+        // the name card 3207's folded blocks are remembered under: its file under the data folder
+        private const string HiddenKey3207 = "sheets/" + Card3207;
         private const string Card3207 = "nd-100/3207-scsi-floppy.rsc";
 
         [AvaloniaTest]
@@ -1183,6 +1188,55 @@ namespace RetroSchematic.Desktop.Tests
         }
 
         [AvaloniaTest]
+        public async Task Settings_OpensTheDisplayPage_AndASavedChoiceIsAppliedAndKept()
+        {
+            FolderPageData data = new("?card=" + Card1050);
+            bool pins = UiSettings.Instance.PinNumbers;
+            string names = UiSettings.Instance.NameStyle;
+            try
+            {
+                Window w = await ShowAsync(data);
+                MainView view = (MainView)w.Content!;
+                ToggleButton pinNumbers = (ToggleButton)ButtonCalled(view, "Pin numbers");
+                Assert.That(pinNumbers.IsChecked, Is.EqualTo(pins), "the View switch starts at the setting");
+
+                Click(ButtonCalled(view, "Settings"));
+                Assert.That(view.SettingsOpen, Is.True);
+                SettingsPage page = view.OpenSettings();
+                // pin numbers for every card turned over, and the ND way of writing active-low names
+                page.DefaultControls["pins"].SelectedIndex = pins ? 1 : 0;
+                page.DefaultControls["names"].SelectedIndex = 2;
+                view.SettingsTab!.SaveCommand!.Execute(null);
+
+                Assert.That(view.SettingsOpen, Is.False, "Save closes the tab");
+                Assert.That(UiSettings.Instance.PinNumbers, Is.EqualTo(!pins));
+                Assert.That(pinNumbers.IsChecked, Is.EqualTo(!pins), "the card in view is drawn by the new setting");
+                Assert.That(view.Session!.Display.NameStyle, Is.EqualTo(SignalNameStyle.Subscript));
+                // handed to the browser to keep, and what was kept is what a next visit reads back
+                Assert.That(data.KeptTexts.ContainsKey(PageSettings.UiName), Is.True);
+                Assert.That(data.KeptTexts.ContainsKey(PageSettings.NumbersName), Is.True);
+                string folder = Path.Combine(data.Root, "kept-settings");
+                PageSettings.Restore(data, folder);
+                Assert.That(File.ReadAllText(Path.Combine(folder, "ui-settings.json")), Does.Contain("\"NameStyle\": \"subscript\""));
+                Assert.That(File.Exists(Path.Combine(folder, "settings.json")), Is.True);
+
+                // a View switch is a setting too: kept at once
+                data.KeptTexts.Clear();
+                pinNumbers.IsChecked = pins;
+                Assert.That(UiSettings.Instance.PinNumbers, Is.EqualTo(pins));
+                Assert.That(data.KeptTexts.ContainsKey(PageSettings.UiName), Is.True);
+                w.Close();
+            }
+            finally
+            {
+                UiSettings.Instance.PinNumbers = pins;
+                UiSettings.Instance.NameStyle = names;
+                UiSettings.Instance.Save();
+                data.Remove();
+            }
+        }
+
+        [AvaloniaTest]
         public async Task ZoomInAndZoomOut_ChangeTheDrawingsZoom()
         {
             FolderPageData data = new("?card=" + Card1050);
@@ -1400,6 +1454,9 @@ namespace RetroSchematic.Desktop.Tests
         public async Task TheViewSwitches_ChangeWhatTheDrawingShows()
         {
             FolderPageData data = new("?card=" + Card1050);
+            DisplaySettings before = UiSettings.Instance.ToDefaults();
+            string? theme = UiSettings.Instance.Theme;
+            bool supplyBefore = UiSettings.Instance.ShowSupplyPorts;
             try
             {
                 Window w = await ShowAsync(data);
@@ -1432,6 +1489,12 @@ namespace RetroSchematic.Desktop.Tests
             }
             finally
             {
+                // a View switch is a setting for every card, saved at once: the settings the other
+                // tests read are put back as they were
+                UiSettings.Instance.FromDefaults(before);
+                UiSettings.Instance.Theme = theme;
+                UiSettings.Instance.ShowSupplyPorts = supplyBefore;
+                UiSettings.Instance.Save();
                 data.Remove();
             }
         }
@@ -1478,10 +1541,21 @@ namespace RetroSchematic.Desktop.Tests
                 // the page folds the block after the tick's own handler has returned (a posted job)
                 Dispatcher.UIThread.RunJobs();
                 Assert.That(view.Session!.HiddenBlocks.Contains("DIFF_SCSI"), Is.True);
+                // remembered in the settings, which the browser keeps: folded again at the next look
+                Assert.That(UiSettings.Instance.HiddenBlocks[HiddenKey3207], Is.EqualTo(new List<string> { "DIFF_SCSI" }));
+                Assert.That(data.KeptTexts[PageSettings.UiName], Does.Contain("DIFF_SCSI"));
+                view.Session.SetHiddenBlocks(new List<string>());
+                ((ToggleButton)ButtonCalled(view, "Whole card")).IsChecked = false;
+                UiSettings.Instance.HiddenBlocks[HiddenKey3207] = new List<string> { "DIFF_SCSI" };
+                ((ToggleButton)ButtonCalled(view, "Whole card")).IsChecked = true;
+                Assert.That(view.Session.HiddenBlocks.Contains("DIFF_SCSI"), Is.True);
                 w.Close();
             }
             finally
             {
+                // the next run starts with nothing folded
+                UiSettings.Instance.HiddenBlocks.Remove(HiddenKey3207);
+                UiSettings.Instance.Save();
                 data.Remove();
             }
         }
@@ -1615,6 +1689,17 @@ namespace RetroSchematic.Desktop.Tests
                 DownloadName = name;
                 DownloadBytes = bytes;
                 Downloads.Add(name);
+            }
+
+            // what the page handed over to keep for the next visit, by name
+            public Dictionary<string, string> KeptTexts { get; } = new(System.StringComparer.Ordinal);
+
+            public string? Kept(string name) => KeptTexts.TryGetValue(name, out string? text) ? text : null;
+
+            public string? Keep(string name, string text)
+            {
+                KeptTexts[name] = text;
+                return null;
             }
 
             public void Remove()

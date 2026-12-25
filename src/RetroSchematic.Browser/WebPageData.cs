@@ -68,5 +68,15 @@ namespace RetroSchematic.Browser
         /// The picture file's bytes.
         /// </param>
         public void Download(string name, byte[] bytes) => BrowserFiles.DownloadBytes(name, System.Convert.ToBase64String(bytes));
+
+        /// <inheritdoc/>
+        public string? Kept(string name) => BrowserFiles.Kept(name);
+
+        /// <inheritdoc/>
+        public string? Keep(string name, string text)
+        {
+            string problem = BrowserFiles.Keep(name, text);
+            return problem.Length == 0 ? null : problem;
+        }
     }
 }

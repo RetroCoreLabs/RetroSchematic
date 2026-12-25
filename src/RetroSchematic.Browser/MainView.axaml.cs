@@ -22,7 +22,9 @@ using Avalonia.Media.Imaging;
 using Avalonia.Platform.Storage;
 using Avalonia.Threading;
 using RetroFrame.Avalonia.Themes;
+using RetroSchematic.Desktop;
 using RetroSchematic.Desktop.Controls;
+using RetroSchematic.Desktop.Themes;
 using RetroSchematic.Model;
 using RetroSchematic.Render;
 
@@ -155,6 +157,16 @@ namespace RetroSchematic.Browser
         // win over them, as in the desktop program), and the one switch the card file has no value for
         private DisplaySettings _viewDefaults = new();
         private bool _showSupply = true;
+
+        // the Settings tab (the desktop program's Display page in RetroFrame's settings tab), or
+        // null while it is closed
+        private const string SettingsKey = "settings";
+        private readonly Button _settings = new() { Content = "Settings", VerticalAlignment = VerticalAlignment.Center };
+        private SettingsPage? _settingsPage;
+        private RetroFrame.Avalonia.Controls.SettingsTab? _settingsTab;
+
+        // the theme in use before a card with a theme of its own was shown, to go back to
+        private string? _themeBefore;
 
         // true while the View switches are set from the card, so that does not count as a click
         private bool _settingView;
@@ -388,6 +400,9 @@ namespace RetroSchematic.Browser
             _data = data;
             _root = data.Root;
             _photoCheck = new PhotoChipCheck(this);
+            // the settings of earlier visits, or the desktop program's defaults
+            _viewDefaults = UiSettings.Instance.ToDefaults();
+            _showSupply = UiSettings.Instance.ShowSupplyPorts;
             // makes the named parts of MainView.axaml (Frame, Cards, PartsList, Details, PageTabs, ...)
             InitializeComponent();
 
@@ -507,7 +522,10 @@ namespace RetroSchematic.Browser
             ToolTip.SetTip(_grid, "Draw the board's grid on the photo: column numbers and row letters");
             ToolTip.SetTip(_corners, "Draw the board's outline on the photo: the four corners the chip boxes are placed from");
             Tools.AddGroup("Zoom", false, _fit, _zoomIn, _zoomOut);
-            Tools.AddGroup("File", false, _new, _openFile, _busUse);
+            Tools.AddGroup("File", false, _new, _openFile, _busUse, _settings);
+            ToolTip.SetTip(_settings, "The settings: the theme, how every card is drawn, what this card draws its own way, and the fixed numbers");
+            _settings.Click += OnSettings;
+            PageTabs.Closed += OnPageTabClosed;
             ToolTip.SetTip(_busUse, "Bus use, all cards: every backplane signal each card uses and the chip pins it reaches. Fetches every card first");
             _busUse.Click += OnBusUse;
             ToolTip.SetTip(_new, "Start a new, empty sheet: for any machine, or a card for the NORD-10 or the ND-100 bus");
@@ -796,6 +814,9 @@ namespace RetroSchematic.Browser
             {
                 List<string> keep = new();
                 string shown;
+                // an open Settings tab stays over a change of card or page
+                if (_settingsPage != null)
+                    keep.Add(SettingsKey);
                 if (set == null)
                 {
                     keep.Add(DrawingTab);
@@ -819,7 +840,8 @@ namespace RetroSchematic.Browser
                     }
                     shown = PageTabStart + _session.PageIndex.ToString(CultureInfo.InvariantCulture);
                 }
-                PageTabs.Show(shown);
+                if (_settingsPage == null || PageTabs.SelectedKey != SettingsKey)
+                    PageTabs.Show(shown);
             }
             finally
             {
@@ -830,7 +852,8 @@ namespace RetroSchematic.Browser
         // A tab was picked: draw that page, and go back to the drawing if a picture was shown.
         private void OnPageTabPicked(string? key)
         {
-            if (_fillingTabs || _session == null || key == null)
+            // the Settings tab is no drawing
+            if (_fillingTabs || _session == null || key == null || key == SettingsKey)
                 return;
             // a page tab shows one drawn page: the whole-card view is left first
             _wholeCard.IsChecked = false;
@@ -1521,6 +1544,9 @@ namespace RetroSchematic.Browser
                 return;
             // the plane is a drawing: a picture shown gives way to it
             _shows.SelectedIndex = 0;
+            // the blocks folded at the last look at this card are folded again
+            if (on)
+                _session.SetHiddenBlocks(SavedHiddenBlocks(_session));
             _session.SetWholeCard(on);
             Dispatcher.UIThread.Post(_canvas.FitToWindow, DispatcherPriority.Loaded);
             Status = on
@@ -1562,6 +1588,8 @@ namespace RetroSchematic.Browser
             _blockCard.IsVisible = session.WholeCard;
             if (!session.WholeCard)
                 return;
+            // a tick or a corner switch on the drawing changed what is folded: remembered
+            SaveHiddenBlocks(session);
             _fillingBlocks = true;
             List<string> blocks = session.CardBlocks();
             for (int i = 0; i < blocks.Count; i++)
@@ -1584,6 +1612,41 @@ namespace RetroSchematic.Browser
             SheetSession session = _session;
             Dispatcher.UIThread.Post(() => session.SetBlockShown(block, shown));
             Status = shown ? "Block " + block + " is drawn in full." : "Block " + block + " is folded into a small box.";
+        }
+
+        // The name a card's folded blocks are remembered under: its file under the data folder.
+        private string? CardKey(SheetSession session)
+            => session.SheetPath == null ? null : Path.GetRelativePath(_root, session.SheetPath).Replace('\\', '/').ToLowerInvariant();
+
+        // The blocks folded when this card's whole-card view was last used; none for a first look.
+        private List<string> SavedHiddenBlocks(SheetSession session)
+        {
+            string? key = CardKey(session);
+            if (key != null && UiSettings.Instance.HiddenBlocks.TryGetValue(key, out List<string>? saved))
+                return saved;
+            return new List<string>();
+        }
+
+        // Remembers the card's folded blocks in the settings, as the desktop program does; nothing
+        // is written when they are as remembered.
+        private void SaveHiddenBlocks(SheetSession session)
+        {
+            string? key = CardKey(session);
+            if (key == null)
+                return;
+            // a set has no index to walk, so foreach is used here
+            List<string> hidden = new();
+            foreach (string b in session.HiddenBlocks)
+                hidden.Add(b);
+            hidden.Sort(StringComparer.Ordinal);
+            List<string> before = SavedHiddenBlocks(session);
+            bool same = before.Count == hidden.Count;
+            for (int i = 0; same && i < hidden.Count; i++)
+                same = string.Equals(before[i], hidden[i], StringComparison.Ordinal);
+            if (same)
+                return;
+            UiSettings.Instance.HiddenBlocks[key] = hidden;
+            SaveSettings();
         }
 
         private void OnBlocksShowAll(object? sender, RoutedEventArgs e)
@@ -1742,7 +1805,117 @@ namespace RetroSchematic.Browser
             {
                 Status = ex.Message;
             }
+            // a value for every card is a setting: kept for the next visit, as the desktop program
+            // saves a View switch
+            UiSettings u = UiSettings.Instance;
+            if (u.NdSymbols != (_viewDefaults.Symbols == SymbolStyle.NorskData) || u.PinNumbers != _viewDefaults.PinNumbers
+                || u.BoardPositions != _viewDefaults.BoardPositions || u.PortArrows != _viewDefaults.PortArrows
+                || u.ShowBuses != _viewDefaults.Buses || u.ShowSupplyPorts != _showSupply)
+            {
+                u.NdSymbols = _viewDefaults.Symbols == SymbolStyle.NorskData;
+                u.PinNumbers = _viewDefaults.PinNumbers;
+                u.BoardPositions = _viewDefaults.BoardPositions;
+                u.PortArrows = _viewDefaults.PortArrows;
+                u.ShowBuses = _viewDefaults.Buses;
+                u.ShowSupplyPorts = _showSupply;
+                SaveSettings();
+            }
             ApplyView(_session);
+        }
+
+        // Saves the settings and hands them to the browser to keep; a problem goes on the status line.
+        private void SaveSettings()
+        {
+            string? problem = UiSettings.Instance.Save() ?? PageSettings.Keep(_data);
+            if (problem != null)
+                Status = problem;
+        }
+
+        /// <summary>
+        /// Opens Settings as a tab of the page strip, as the desktop program does: Appearance
+        /// first (the theme, which applies at once), then Display (the desktop program's own
+        /// page: how every card is drawn, what this card draws its own way, the fixed numbers;
+        /// kept by Save), About last.
+        /// </summary>
+        /// <returns>
+        /// The Display section's page; the one already open when the tab is open.
+        /// </returns>
+        internal SettingsPage OpenSettings()
+        {
+            if (_settingsPage != null)
+            {
+                PageTabs.Show(SettingsKey);
+                return _settingsPage;
+            }
+            SettingsPage page = new(_session);
+            page.Applied += OnSettingsApplied;
+            page.CloseRequested += CloseSettings;
+            RetroFrame.Avalonia.Controls.SettingsTab tab = new()
+            {
+                About = "RetroSchematic - Norsk Data card schematics, read from the drawings\n\n"
+                    + "The web page: the desktop program's drawing, lists and tools in a browser.\n\n"
+                    + "Copyright (c) 1985-2026 Ronny Hansen\nRetroCore Labs - https://github.com/RetroCoreLabs",
+                SaveCommand = new PageCommand(SaveAndCloseSettings),
+                CancelCommand = new PageCommand(CloseSettings),
+            };
+            tab.Sections.Add(new RetroFrame.Avalonia.Controls.SettingsSection { Title = "Display", Content = page });
+            _settingsPage = page;
+            _settingsTab = tab;
+            PageTabs.Open(SettingsKey, "Settings", tab);
+            return page;
+        }
+
+        /// <summary>
+        /// Gets a value indicating whether the Settings tab is open.
+        /// </summary>
+        internal bool SettingsOpen => _settingsPage != null;
+
+        /// <summary>
+        /// Gets the Settings tab's content with its Save and Cancel, or null while it is closed.
+        /// </summary>
+        internal RetroFrame.Avalonia.Controls.SettingsTab? SettingsTab => _settingsTab;
+
+        private void OnSettings(object? sender, RoutedEventArgs e) => OpenSettings();
+
+        // The Settings tab's Save button.
+        private void SaveAndCloseSettings()
+        {
+            _settingsPage?.ApplyChoices();
+            CloseSettings();
+        }
+
+        // Closes the Settings tab, if it is open.
+        private void CloseSettings()
+        {
+            if (_settingsPage == null)
+                return;
+            _settingsPage = null;
+            _settingsTab = null;
+            PageTabs.Close(SettingsKey);
+        }
+
+        // The Settings tab was closed with its own close button.
+        private void OnPageTabClosed(string key)
+        {
+            if (key == SettingsKey)
+            {
+                _settingsPage = null;
+                _settingsTab = null;
+            }
+        }
+
+        // The settings were saved: the card in view is drawn by them, and the browser keeps them.
+        private void OnSettingsApplied()
+        {
+            SettingsPage? page = _settingsPage;
+            _viewDefaults = UiSettings.Instance.ToDefaults();
+            _showSupply = UiSettings.Instance.ShowSupplyPorts;
+            if (_session != null)
+                ApplyView(_session);
+            ShowEditButtons();
+            string? problem = page?.SaveProblem ?? PageSettings.Keep(_data);
+            if (problem != null)
+                Status = problem;
         }
 
         // Gives a card the View switches as they stand and makes the buttons show what applies to
@@ -1760,6 +1933,23 @@ namespace RetroSchematic.Browser
             _supplyPorts.IsChecked = _showSupply;
             _showBuses.IsChecked = d.Buses;
             _settingView = false;
+            _canvas.TracePulse = d.TracePulse;
+            // a card with a theme of its own shows in it; the saved choice is not changed, and the
+            // next card without one goes back to the theme that was in use
+            string? own = session.SheetDisplay?.Theme;
+            if (!string.IsNullOrEmpty(own))
+            {
+                if (!string.Equals(ThemeManager.Instance.ActiveThemeId, own, StringComparison.OrdinalIgnoreCase))
+                {
+                    _themeBefore ??= ThemeManager.Instance.ActiveThemeId;
+                    ThemeManager.Instance.Apply(own, persist: false);
+                }
+            }
+            else if (_themeBefore != null)
+            {
+                ThemeManager.Instance.Apply(_themeBefore, persist: false);
+                _themeBefore = null;
+            }
             _canvas.InvalidateVisual();
         }
 

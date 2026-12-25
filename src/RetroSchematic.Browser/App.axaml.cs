@@ -22,6 +22,18 @@ namespace RetroSchematic.Browser
         /// <summary>
         /// Loads the styles of App.axaml.
         /// </summary>
+        // the place the page runs in, made at start
+        private static WebPageData? _data;
+
+        // the theme picked in Settings > Appearance: kept with the other settings
+        private static void SaveTheme(string choice)
+        {
+            UiSettings.Instance.Theme = choice;
+            UiSettings.Instance.Save();
+            if (_data != null)
+                PageSettings.Keep(_data);
+        }
+
         public override void Initialize()
         {
             AvaloniaXamlLoader.Load(this);
@@ -32,13 +44,29 @@ namespace RetroSchematic.Browser
         /// </summary>
         public override void OnFrameworkInitializationCompleted()
         {
-            // no saved choice and nothing to save to: the page follows the browser's light or dark
+            // the settings of earlier visits, kept by the browser, go back into the two files the
+            // desktop program's settings are read from, before anything reads them
+            _data = new WebPageData();
+            string folder = _data.Root + "/settings";
+            UiSettings.DirectoryOverride = folder;
+            RetroSchematic.Model.ToolSettings.DirectoryOverride = folder;
+            PageSettings.Restore(_data, folder);
+            string? numbersProblem = RetroSchematic.Model.ToolSettings.LoadDefaultFile();
+
+            // the saved theme choice; with none the page follows the browser's light or dark
             // setting, as the desktop program's first run follows Windows
-            ThemeManager.Instance.Initialize(this, null, null);
+            ThemeManager.Instance.Initialize(this, UiSettings.Instance.Theme, SaveTheme);
             DrawingColours.Register();
 
             if (ApplicationLifetime is ISingleViewApplicationLifetime single)
-                single.MainView = new MainView(new WebPageData());
+            {
+                MainView view = new(_data);
+                // a settings text that could not be read is named; the defaults are used
+                string? problem = UiSettings.Instance.LoadProblem ?? numbersProblem;
+                if (problem != null)
+                    view.Status = problem;
+                single.MainView = view;
+            }
 
             base.OnFrameworkInitializationCompleted();
         }
