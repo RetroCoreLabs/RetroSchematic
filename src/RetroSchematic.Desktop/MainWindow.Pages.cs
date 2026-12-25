@@ -306,46 +306,21 @@ namespace RetroSchematic.Desktop
             _overviewFrom = from;
             OverviewPanel.Children.Clear();
             DetachAll("ui.page.show-drawn");
-            OverviewPanel.Children.Add(Text(n.Sheet.Id + "  " + n.Sheet.Title, true));
-            if (n.Board?.Title != null || n.Board?.PartNumber != null)
-                OverviewPanel.Children.Add(Text("Board: " + (n.Board!.Title ?? "") + (n.Board.PartNumber == null ? "" : "  (part " + n.Board.PartNumber + ")"), false));
+            // the words of the title, the board line and the page rows are CardOverview's, the
+            // one copy the web page uses too
+            OverviewPanel.Children.Add(Text(CardOverview.Title(n), true));
+            string? board = CardOverview.BoardLine(n);
+            if (board != null)
+                OverviewPanel.Children.Add(Text(board, false));
 
-            OverviewPanel.Children.Add(Text(CardPages.HasPages(n)
-                ? "Pages (" + n.Pages!.Count.ToString(CultureInfo.InvariantCulture) + ")"
-                : "Pages: this sheet has no pages list (File > Convert to a card with pages)", true));
-            Dictionary<string, string> partPages = CardPages.PartPages(n);
-            for (int p = 0; n.Pages != null && p < n.Pages.Count; p++)
+            OverviewPanel.Children.Add(Text(CardOverview.PagesHeading(n, " (File > Convert to a card with pages)"), true));
+            List<CardOverviewRow> rows = CardOverview.Pages(n);
+            for (int r = 0; r < rows.Count; r++)
             {
-                CardPage page = n.Pages[p];
-                int chips = 0, parts = 0;
-                for (int i = 0; i < n.Parts.Count; i++)
-                {
-                    if (partPages[n.Parts[i].Ref] != page.Id)
-                        continue;
-                    parts++;
-                    if (!PassiveParts.IsPassive(n.Parts[i].Type))
-                        chips++;
-                }
-                string line = page.Id + ".  " + (page.Title ?? "(no title)");
-                if (page.SheetNumber != null)
-                    line += "   sheet " + page.SheetNumber;
-                line += "   " + chips.ToString(CultureInfo.InvariantCulture) + " chips, " + parts.ToString(CultureInfo.InvariantCulture) + " parts";
-                if (page.Source != null && n.Sources != null && page.Source <= n.Sources.Count)
-                    line += "   read from " + PageTitle(n.Sources[page.Source.Value - 1], page.Source.Value - 1);
-                Button b = new() { Content = line, HorizontalAlignment = HorizontalAlignment.Stretch, HorizontalContentAlignment = HorizontalAlignment.Left };
-                int first = set.FirstOfCardPage(page.Id);
-                Bind("ui.page.show-drawn", b, page.Id, (s, a) => ShowDrawnPage(Math.Max(0, first)));
+                Button b = new() { Content = rows[r].Text, HorizontalAlignment = HorizontalAlignment.Stretch, HorizontalContentAlignment = HorizontalAlignment.Left };
+                int index = rows[r].DrawnPage;
+                Bind("ui.page.show-drawn", b, rows[r].PageId, (s, a) => ShowDrawnPage(index));
                 OverviewPanel.Children.Add(b);
-                // a split page: its drawn pages under it
-                for (int d = 0; d < set.Pages.Count; d++)
-                {
-                    if (set.Pages[d].CardPage != page.Id || set.Pages[d].Id == page.Id)
-                        continue;
-                    int index = d;
-                    Button sub = new() { Content = "      drawn page " + set.Pages[d].Id + ": " + set.Pages[d].Parts.Count.ToString(CultureInfo.InvariantCulture) + " parts", HorizontalAlignment = HorizontalAlignment.Left };
-                    Bind("ui.page.show-drawn", sub, set.Pages[d].Id, (s, a) => ShowDrawnPage(index));
-                    OverviewPanel.Children.Add(sub);
-                }
             }
 
             OverviewPanel.Children.Add(Text("Board photos", true));

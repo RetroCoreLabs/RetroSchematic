@@ -50,6 +50,9 @@ bottom row, theme button) is RetroFrame's, as in the desktop program.
 | Right-click on the drawing | a menu: **Make block...** when parts are picked, **Open** and **Dissolve into this level** on a block, the edge and the place along it on a port pin of a block, **Up one level** inside a block |
 | **Board facts** (edit mode) | under the drawing: the board's facts (machine, card and part number, title, print and ECO version, size, layers, note) with **Save board facts**; each connector with **Save connector** and **Remove**, and **Add a connector**; the original pages and the photos, each with **Remove** |
 | **Export** | a small menu: the drawing as an SVG or a PNG picture, or the card for KiCad (a netlist and a schematic), Logisim, Verilog, or Verilog for an FPGA. The same exports as the desktop program's; each file goes to the browser's downloads |
+| **Open file** | opens a card file from this computer, such as one saved earlier with **Download card**. A file named as one of the site's cards takes that card's place for the visit, with its original pages and photos from the site; any other file is opened without pictures |
+| **Zoom in**, **Zoom out** | zoom about the middle of the drawing or picture, beside **Fit** |
+| **Overview** | a panel under the drawing with the card's title, its board, and a button for each of its pages (its count of chips and parts, and the original page it was read from) that draws that page. The desktop program's overview also shows the board photos small; here they are in the Show list |
 | **Layouts** | a panel under the drawing with the sheet's layouts: pick the one to show, add an empty one, and copy, rename or delete the one shown. A layout is one set of places for the parts and wires, so this needs no edit mode; **Download card** keeps the change |
 | **Split pages** | draws a crowded page of a card with a pages list as several drawn pages; off draws one page for each original page |
 | **Scan behind** | the original page drawn faded behind the drawing, to compare the two. The scan is fitted to the drawing's frame, so the lining up is approximate |
@@ -102,11 +105,10 @@ Not in the page, all of them in the desktop program:
   the chips on a board photo. On a board photo the page draws the boxes of the chips read from
   the drawing, each at its place in the board's grid; the chips the desktop program finds in the
   photo itself are not marked (the finder is part of the page reader, which has no browser build);
-- the card overview (the list of a card's pages with their chip counts, and its photos small);
 - a new sheet, adding a page, moving a part to another page, and filling in the board's facts
   from the ND PCB catalogue;
 - the report of bus use over all cards;
-- opening a card file from this computer, and the settings.
+- the settings.
 
 The block ticks of the whole-card
 view are not remembered between visits.

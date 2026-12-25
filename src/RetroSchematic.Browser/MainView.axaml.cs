@@ -19,6 +19,7 @@ using Avalonia.Controls.Primitives;
 using Avalonia.Interactivity;
 using Avalonia.Layout;
 using Avalonia.Media.Imaging;
+using Avalonia.Platform.Storage;
 using Avalonia.Threading;
 using RetroFrame.Avalonia.Themes;
 using RetroSchematic.Desktop.Controls;
@@ -70,6 +71,11 @@ namespace RetroSchematic.Browser
 
         private readonly ComboBox _shows = new() { MinWidth = 260, VerticalAlignment = VerticalAlignment.Center };
         private readonly Button _fit = new() { Content = "Fit", VerticalAlignment = VerticalAlignment.Center };
+        private readonly Button _zoomIn = new() { Content = "Zoom in", VerticalAlignment = VerticalAlignment.Center };
+        private readonly Button _zoomOut = new() { Content = "Zoom out", VerticalAlignment = VerticalAlignment.Center };
+
+        // opens a card file from this computer, such as one handed over earlier by Download card
+        private readonly Button _openFile = new() { Content = "Open file", VerticalAlignment = VerticalAlignment.Center };
 
         // on the drawing: every block of the card on one plane, as the desktop program's Whole card view
         private readonly ToggleButton _wholeCard = new() { Content = "Whole card", VerticalAlignment = VerticalAlignment.Center };
@@ -107,6 +113,10 @@ namespace RetroSchematic.Browser
         // the sheet's layouts (the desktop program's Layout menu), in a panel under the drawing
         private readonly Button _layouts = new() { Content = "Layouts", VerticalAlignment = VerticalAlignment.Center, IsEnabled = false };
         private LayoutsPanel? _layoutsPanel;
+
+        // the card overview (the desktop program's Overview view): the card's pages, each a button
+        private readonly Button _overview = new() { Content = "Overview", VerticalAlignment = VerticalAlignment.Center, IsEnabled = false };
+        private StackPanel? _overviewPanel;
 
         // the desktop program's View switches: what the drawing shows
         private readonly ToggleButton _modern = new() { Content = "Modern symbols", VerticalAlignment = VerticalAlignment.Center, IsEnabled = false };
@@ -406,6 +416,9 @@ namespace RetroSchematic.Browser
             Tools.AddGroup("Card", false, _boardFacts, _export, _layouts);
             ToolTip.SetTip(_layouts, "The sheet's layouts: show another set of places for the parts and wires, or add, copy, rename or delete one");
             _layouts.Click += OnLayouts;
+            Tools.AddGroup("Card", false, _overview);
+            ToolTip.SetTip(_overview, "The card's pages, each with its count of chips and parts and the original page it was read from; click one to draw it");
+            _overview.Click += OnOverview;
             ToolTip.SetTip(_export, "The drawing as an SVG or PNG picture, or the card for KiCad, Logisim or Verilog: a file in the browser's downloads");
             MenuFlyout exportMenu = new();
             exportMenu.Items.Add(ExportItem("Drawing as SVG", OnExportSvg));
@@ -471,7 +484,14 @@ namespace RetroSchematic.Browser
             ToolTip.SetTip(_fingers, "Name the gold fingers of the card edge: point at one for its pin and signal, click to pick the signal");
             ToolTip.SetTip(_grid, "Draw the board's grid on the photo: column numbers and row letters");
             ToolTip.SetTip(_corners, "Draw the board's outline on the photo: the four corners the chip boxes are placed from");
-            Tools.AddGroup("Zoom", false, _fit);
+            Tools.AddGroup("Zoom", false, _fit, _zoomIn, _zoomOut);
+            Tools.AddGroup("File", false, _openFile);
+            ToolTip.SetTip(_zoomIn, "Zoom in on the middle of the drawing or picture");
+            ToolTip.SetTip(_zoomOut, "Zoom out from the middle of the drawing or picture");
+            ToolTip.SetTip(_openFile, "Open a card file from this computer, such as one saved earlier with Download card");
+            _zoomIn.Click += OnZoomIn;
+            _zoomOut.Click += OnZoomOut;
+            _openFile.Click += OnOpenFile;
             ToolTip.SetTip(_chips, "Draw a box on every chip of the board photo");
             ToolTip.SetTip(_wholeCard, "Every block of the card drawn on one plane");
             ToolTip.SetTip(_up, "Leave the block shown and go back to the level above it");
@@ -1092,6 +1112,7 @@ namespace RetroSchematic.Browser
             _settingView = false;
             _export.IsEnabled = card;
             _layouts.IsEnabled = card;
+            _overview.IsEnabled = card;
             _modern.IsEnabled = card;
             _pinNumbers.IsEnabled = card;
             _positions.IsEnabled = card;
@@ -1100,7 +1121,7 @@ namespace RetroSchematic.Browser
             _showBuses.IsEnabled = card;
             // a panel that asks for a change goes when changes are not taken any more; the layouts
             // panel stays while the drawing is in view, since a layout is drawing only
-            if (!editing && (_layoutsPanel == null || !card))
+            if (!editing && ((_layoutsPanel == null && _overviewPanel == null) || !card))
                 EndAsking();
             // the bus panel follows what is picked and the bus's signals as they are now (the
             // desktop window brings it up to date at the same moments)
@@ -1439,6 +1460,7 @@ namespace RetroSchematic.Browser
             _boardPanel?.Release();
             _boardPanel = null;
             _layoutsPanel = null;
+            _overviewPanel = null;
             ShowSimArea();
         }
 
@@ -1719,6 +1741,60 @@ namespace RetroSchematic.Browser
         private void OnBoardFacts(object? sender, RoutedEventArgs e) => OpenBoardFacts();
 
         private void OnLayouts(object? sender, RoutedEventArgs e) => OpenLayouts();
+
+        private void OnOverview(object? sender, RoutedEventArgs e) => OpenOverview();
+
+        /// <summary>
+        /// Opens the card overview under the drawing (the Overview button): the card's title, its
+        /// board, and a button for each of its pages that draws that page. The words are the
+        /// desktop program's (<see cref="CardOverview"/>).
+        /// </summary>
+        /// <returns>
+        /// The panel, or null when no card is shown.
+        /// </returns>
+        internal StackPanel? OpenOverview()
+        {
+            if (_session == null)
+                return null;
+            Netlist n = _session.Editor.Root;
+            StackPanel panel = new() { Spacing = 4, Margin = new Thickness(10, 8) };
+            Button close = new() { Content = "Close", HorizontalAlignment = HorizontalAlignment.Right };
+            close.Click += OnBoardClose;
+            panel.Children.Add(close);
+            panel.Children.Add(new TextBlock { Text = CardOverview.Title(n), TextWrapping = Avalonia.Media.TextWrapping.Wrap });
+            string? board = CardOverview.BoardLine(n);
+            if (board != null)
+                panel.Children.Add(new TextBlock { Text = board, TextWrapping = Avalonia.Media.TextWrapping.Wrap });
+            panel.Children.Add(new TextBlock { Text = CardOverview.PagesHeading(n, ""), TextWrapping = Avalonia.Media.TextWrapping.Wrap });
+            List<CardOverviewRow> rows = CardOverview.Pages(n);
+            for (int i = 0; i < rows.Count; i++)
+            {
+                Button b = new() { Content = rows[i].Text, Tag = rows[i].DrawnPage, HorizontalAlignment = HorizontalAlignment.Stretch, HorizontalContentAlignment = HorizontalAlignment.Left };
+                b.Click += OnOverviewPage;
+                panel.Children.Add(b);
+            }
+            int photos = n.Photos?.Count ?? 0;
+            panel.Children.Add(new TextBlock
+            {
+                Text = photos == 0 ? "No board photos." : "Board photos: " + photos.ToString(CultureInfo.InvariantCulture) + ". Each is in the Show list over the drawing.",
+                TextWrapping = Avalonia.Media.TextWrapping.Wrap,
+            });
+            ScrollViewer scroll = new() { Content = panel };
+            Ask("Overview", scroll);
+            _overviewPanel = panel;
+            return panel;
+        }
+
+        // A page of the overview was clicked: that drawn page is shown, as a page tab does it.
+        private void OnOverviewPage(object? sender, RoutedEventArgs e)
+        {
+            if (_session == null || sender is not Button b || b.Tag is not int index)
+                return;
+            _wholeCard.IsChecked = false;
+            _session.SetPage(index);
+            _shows.SelectedIndex = 0;
+            Status = "Drawn page " + (index + 1).ToString(CultureInfo.InvariantCulture) + " of " + _session.PageCount.ToString(CultureInfo.InvariantCulture) + ".";
+        }
 
         /// <summary>
         /// Opens the layouts panel under the drawing (the Layouts button). A layout is drawing
@@ -2733,6 +2809,99 @@ namespace RetroSchematic.Browser
         }
 
         // The Fit button: the whole drawing, or the whole picture, in view.
+        private void OnZoomIn(object? sender, RoutedEventArgs e) => ZoomBy(1.25);
+
+        private void OnZoomOut(object? sender, RoutedEventArgs e) => ZoomBy(1 / 1.25);
+
+        // Zooms what is in view about its middle, by the desktop program's step (its Zoom in and Zoom out).
+        private void ZoomBy(double factor)
+        {
+            if (_image.IsVisible)
+                _image.ZoomCentre(factor);
+            else
+                _canvas.ZoomAt(new Avalonia.Point(_canvas.Bounds.Width / 2, _canvas.Bounds.Height / 2), factor);
+        }
+
+        // Open file: the browser's own file picker, then the card is opened from the text read.
+        private async void OnOpenFile(object? sender, RoutedEventArgs e)
+        {
+            TopLevel? top = TopLevel.GetTopLevel(this);
+            if (top == null)
+                return;
+            try
+            {
+                IReadOnlyList<IStorageFile> files = await top.StorageProvider.OpenFilePickerAsync(new FilePickerOpenOptions
+                {
+                    Title = "Open a card file",
+                    AllowMultiple = false,
+                });
+                if (files.Count == 0)
+                    return;
+                string text;
+                await using (Stream stream = await files[0].OpenReadAsync())
+                using (StreamReader reader = new(stream))
+                    text = await reader.ReadToEndAsync();
+                await OpenLocalCardAsync(files[0].Name, text);
+            }
+            catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException)
+            {
+                Status = "The file could not be read: " + ex.Message;
+            }
+        }
+
+        /// <summary>
+        /// Opens a card from the text of a file on the reader's computer.
+        /// </summary>
+        /// <remarks>
+        /// <para>
+        /// A file named as one of the site's cards (what Download card hands over) takes that
+        /// card's place for the rest of the visit, so its original pages and photos are fetched
+        /// from the site as before. Any other file is opened without pictures: the page has no
+        /// way to read the folder beside it. A file that is not a card leaves everything as it was.
+        /// </para>
+        /// </remarks>
+        /// <param name="name">
+        /// The file's name, without a folder.
+        /// </param>
+        /// <param name="text">
+        /// The file's whole text.
+        /// </param>
+        /// <returns>
+        /// A task that ends when the card is shown or refused.
+        /// </returns>
+        internal async Task OpenLocalCardAsync(string name, string text)
+        {
+            name = Path.GetFileName(name);
+            string? relative = null;
+            for (int i = 0; i < _cardFiles.Count && relative == null; i++)
+            {
+                if (_cardFiles[i] is string listed && string.Equals(Path.GetFileName(listed), name, StringComparison.OrdinalIgnoreCase))
+                    relative = listed;
+            }
+            bool known = relative != null;
+            relative ??= "local/" + name;
+            string path = _root + "/sheets/" + relative;
+            // what was there is put back when the file turns out not to be a card
+            byte[]? before = File.Exists(path) ? File.ReadAllBytes(path) : null;
+            Directory.CreateDirectory(Path.GetDirectoryName(path)!);
+            File.WriteAllText(path, text);
+            try
+            {
+                await OpenCardAsync(relative);
+                Status = name + " opened from this computer. " + (known
+                    ? "It takes the place of the site's card of that name for this visit; its original pages and photos come from the site."
+                    : "It is not one of the site's cards, so its original pages and photos are not here.");
+            }
+            catch (Exception ex) when (ex is NetlistException || ex is SheetEditException || ex is IOException || ex is ArgumentException || ex is System.Text.Json.JsonException)
+            {
+                if (before != null)
+                    File.WriteAllBytes(path, before);
+                else
+                    File.Delete(path);
+                Status = name + " could not be opened as a card: " + ex.Message;
+            }
+        }
+
         private void OnFit(object? sender, RoutedEventArgs e)
         {
             if (_image.IsVisible)

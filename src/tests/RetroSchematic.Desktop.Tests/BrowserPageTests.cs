@@ -906,6 +906,109 @@ namespace RetroSchematic.Desktop.Tests
         }
 
         [AvaloniaTest]
+        public async Task OpenFile_OpensACardFromItsText_AndRefusesAFileThatIsNotACard()
+        {
+            FolderPageData data = new("?card=" + Card1050);
+            try
+            {
+                Window w = await ShowAsync(data);
+                MainView view = (MainView)w.Content!;
+                Assert.That(ButtonCalled(view, "Open file").IsEnabled, Is.True);
+                // a changed card, as Download card hands it over
+                ((ToggleButton)ButtonCalled(view, "Split pages")).IsChecked = true;
+                Click(ButtonCalled(view, "Download card"));
+                await view.Work;
+                string name = data.DownloadName;
+                string text = data.DownloadText;
+                Assert.That(text, Does.Contain("split"), view.Status);
+                SheetSession first = view.Session!;
+
+                // not a card: everything stays as it was, and nothing is left behind
+                await view.OpenLocalCardAsync("notes.rsc", "these are not the words of a card");
+                Assert.That(view.Status, Does.StartWith("notes.rsc could not be opened as a card: "));
+                Assert.That(view.Session, Is.SameAs(first));
+                Assert.That(File.Exists(Path.Combine(Path.GetDirectoryName(Path.GetDirectoryName(first.SheetPath!))!, "local", "notes.rsc")), Is.False);
+
+                // under a name the site does not have: opened, without pictures
+                await view.OpenLocalCardAsync("my-copy.rsc", text);
+                Assert.That(view.Session, Is.Not.SameAs(first));
+                Assert.That(view.Session!.SheetPath!.Replace('\\', '/'), Does.EndWith("/sheets/local/my-copy.rsc"));
+                Assert.That(view.Session.Editor.Root.PageLayout, Is.EqualTo(PageLayoutMode.Split));
+                Assert.That(view.Status, Does.StartWith("my-copy.rsc opened from this computer. It is not one of the site's cards"));
+
+                // under the site's name: it takes that card's place, pictures from the site
+                await view.OpenLocalCardAsync(name, text);
+                Assert.That(view.Session!.SheetPath!.Replace('\\', '/'), Does.EndWith("/sheets/" + Card1050));
+                Assert.That(view.Session.Editor.Root.PageLayout, Is.EqualTo(PageLayoutMode.Split));
+                Assert.That(view.Status, Does.StartWith(name + " opened from this computer. It takes the place of the site's card"));
+                w.Close();
+            }
+            finally
+            {
+                data.Remove();
+            }
+        }
+
+        [AvaloniaTest]
+        public async Task ZoomInAndZoomOut_ChangeTheDrawingsZoom()
+        {
+            FolderPageData data = new("?card=" + Card1050);
+            try
+            {
+                Window w = await ShowAsync(data);
+                MainView view = (MainView)w.Content!;
+                w.UpdateLayout();
+                double before = view.Drawing.Zoom;
+                Click(ButtonCalled(view, "Zoom in"));
+                Assert.That(view.Drawing.Zoom, Is.EqualTo(before * 1.25).Within(before * 0.001));
+                Click(ButtonCalled(view, "Zoom out"));
+                Assert.That(view.Drawing.Zoom, Is.EqualTo(before).Within(before * 0.001));
+                w.Close();
+            }
+            finally
+            {
+                data.Remove();
+            }
+        }
+
+        [AvaloniaTest]
+        public async Task Overview_ListsTheCardsPages_AndAPageButtonDrawsIt()
+        {
+            FolderPageData data = new("?card=" + Card1050);
+            try
+            {
+                Window w = await ShowAsync(data);
+                MainView view = (MainView)w.Content!;
+                Click(ButtonCalled(view, "Overview"));
+                StackPanel panel = view.OpenOverview()!;
+                Netlist n = view.Session!.Editor.Root;
+                List<string> texts = new();
+                List<Button> pages = new();
+                for (int i = 0; i < panel.Children.Count; i++)
+                {
+                    if (panel.Children[i] is TextBlock t)
+                        texts.Add(t.Text ?? "");
+                    else if (panel.Children[i] is Button b && b.Tag is int)
+                        pages.Add(b);
+                }
+                Assert.That(texts[0], Is.EqualTo(n.Sheet.Id + "  " + n.Sheet.Title));
+                Assert.That(texts, Does.Contain("Pages (" + n.Pages!.Count + ")"));
+                Assert.That(pages.Count, Is.EqualTo(n.Pages.Count));
+                Assert.That((string)pages[0].Content!, Does.StartWith(n.Pages[0].Id + ".  ").And.Contain(" chips, ").And.Contain(" parts"));
+
+                w.UpdateLayout();
+                Click(pages[0]);
+                Assert.That(view.Session.PageIndex, Is.EqualTo(0));
+                Assert.That(view.Status, Is.EqualTo("Drawn page 1 of " + view.Session.PageCount + "."));
+                w.Close();
+            }
+            finally
+            {
+                data.Remove();
+            }
+        }
+
+        [AvaloniaTest]
         public async Task Layouts_AreShownAddedRenamedAndDeleted()
         {
             FolderPageData data = new("?card=" + Card1050);
