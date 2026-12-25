@@ -84,6 +84,9 @@ namespace RetroSchematic.Browser
         {
             _check = check;
             Margin = new Thickness(10, 6);
+            // the compact rows of the side lists (Styles/SideList.axaml): the list has little height
+            // under the picture, and rows of the standard height left two or three in view
+            _list.Classes.Add("side-list");
             _filter.ItemsSource = new[] { "all", "not checked", "accepted", "rejected", "fixed", "added" };
             _filter.SelectedIndex = 0;
             _warning.Bind(TextBlock.ForegroundProperty, _warning.GetResourceObservable("UiFaultTextBrush"));

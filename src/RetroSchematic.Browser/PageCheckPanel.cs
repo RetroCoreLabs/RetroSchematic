@@ -93,6 +93,9 @@ namespace RetroSchematic.Browser
             _check = check;
             _host = host;
             Margin = new Thickness(10, 6);
+            // the compact rows of the side lists (Styles/SideList.axaml): the list has little height
+            // under the picture, and rows of the standard height left two or three in view
+            _list.Classes.Add("side-list");
             _state.ItemsSource = new[] { PageBoxCheck.FilterAll, "not-checked", "accepted", "rejected", "fixed", "added" };
             _state.SelectedIndex = 0;
             _kind.ItemsSource = new[] { PageBoxCheck.KindAll, ReviewBoxes.KindChip, ReviewBoxes.KindGate, PageBoxCheck.KindSettle, ReviewBoxes.KindPin, ReviewBoxes.KindCode };
