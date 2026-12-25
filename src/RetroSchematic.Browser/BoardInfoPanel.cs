@@ -206,7 +206,8 @@ namespace RetroSchematic.Browser
 
         private static TextBlock Text(string text, string cls)
         {
-            TextBlock t = new() { Text = text, TextWrapping = TextWrapping.Wrap };
+            // selectable, so a fact can be dragged over and copied (Ctrl+C)
+            SelectableTextBlock t = new() { Text = text, TextWrapping = TextWrapping.Wrap };
             t.Classes.Add(cls);
             return t;
         }

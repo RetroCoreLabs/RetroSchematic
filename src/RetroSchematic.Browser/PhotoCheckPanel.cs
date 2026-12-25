@@ -34,15 +34,15 @@ namespace RetroSchematic.Browser
     internal sealed class PhotoCheckPanel : DockPanel
     {
         private readonly PhotoChipCheck _check;
-        private readonly TextBlock _summary = new() { TextWrapping = TextWrapping.Wrap };
+        private readonly SelectableTextBlock _summary = new() { TextWrapping = TextWrapping.Wrap };
         private readonly ComboBox _filter = new() { MinWidth = 130, VerticalAlignment = VerticalAlignment.Center };
         private readonly CheckBox _hideAccepted = new() { Content = "Hide accepted", VerticalAlignment = VerticalAlignment.Center };
         private readonly Button _clear = new() { Content = "Clear unchecked", VerticalAlignment = VerticalAlignment.Center };
         private readonly Button _close = new() { Content = "Close", VerticalAlignment = VerticalAlignment.Center };
         private readonly ListBox _list = UiFonts.Mono(new ListBox());
-        private readonly TextBlock _chipText = new() { TextWrapping = TextWrapping.Wrap, FontWeight = FontWeight.Bold };
-        private readonly TextBlock _match = new() { TextWrapping = TextWrapping.Wrap };
-        private readonly TextBlock _warning = new() { TextWrapping = TextWrapping.Wrap, FontWeight = FontWeight.Bold, IsVisible = false };
+        private readonly SelectableTextBlock _chipText = new() { TextWrapping = TextWrapping.Wrap, FontWeight = FontWeight.Bold };
+        private readonly SelectableTextBlock _match = new() { TextWrapping = TextWrapping.Wrap };
+        private readonly SelectableTextBlock _warning = new() { TextWrapping = TextWrapping.Wrap, FontWeight = FontWeight.Bold, IsVisible = false };
         private readonly TextBox _code = new() { MinWidth = 70, VerticalAlignment = VerticalAlignment.Center };
         private readonly TextBox _type = new() { MinWidth = 90, VerticalAlignment = VerticalAlignment.Center };
         private readonly TextBox _comment = new() { MinWidth = 220, VerticalAlignment = VerticalAlignment.Center };

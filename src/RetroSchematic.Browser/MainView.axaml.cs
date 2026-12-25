@@ -318,7 +318,12 @@ namespace RetroSchematic.Browser
 
         // over the Drawing view of a card that has nothing drawn: says so, with a button to the original pages
         private readonly Border _emptyNote = new() { IsVisible = false, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center, MaxWidth = 520 };
-        private readonly TextBlock _emptyText = new() { TextWrapping = Avalonia.Media.TextWrapping.Wrap, FontSize = 15 };
+        // texts a person may want to copy are selectable (SelectableTextBlock): drag over them, then Ctrl+C
+        private readonly SelectableTextBlock _emptyText = new() { TextWrapping = Avalonia.Media.TextWrapping.Wrap, FontSize = 15 };
+        // "where am I" over the drawing of a card drawn in blocks: the card, then each block entered,
+        // the last one being the level in view; a click on an earlier one goes back up to it
+        private readonly Border _where = new() { IsVisible = false, HorizontalAlignment = HorizontalAlignment.Left, VerticalAlignment = VerticalAlignment.Top, Margin = new Thickness(8), Padding = new Thickness(8, 4) };
+        private readonly StackPanel _whereParts = new() { Orientation = Orientation.Horizontal, Spacing = 6 };
         private readonly Button _emptyShow = new() { Content = "Show the original pages", HorizontalAlignment = HorizontalAlignment.Left, Margin = new Thickness(0, 10, 0, 0) };
 
         // the picture file behind each entry of the "show" picker; null for the drawing
@@ -443,6 +448,9 @@ namespace RetroSchematic.Browser
             _emptyNote.Classes.Add("detail-card");
             _emptyShow.Click += OnEmptyShow;
             _drawingPage.Children.Add(_emptyNote);
+            _where.Child = _whereParts;
+            _where.Classes.Add("detail-card");
+            _drawingPage.Children.Add(_where);
             Grid.SetRow(_simSplit, 1);
             Grid.SetRow(_simArea, 2);
             _drawingPage.Children.Add(_simSplit);
@@ -878,14 +886,17 @@ namespace RetroSchematic.Browser
         /// </summary>
         internal bool EmptyNoteShown => _emptyNote.IsVisible;
 
-        // The note over the Drawing view of a card with nothing drawn (no parts and no gates at its top
-        // level): what the card file does hold, and a button to its original pages. Not in edit mode,
-        // where an empty sheet is where the drawing starts.
+        // The note over the Drawing view of a card with nothing drawn (no parts, no gates and no blocks
+        // at its top level): what the card file does hold, and a button to its original pages. Not in
+        // edit mode, where an empty sheet is where the drawing starts. A card drawn in blocks (3207)
+        // has only block boxes at its top level, and those are a drawing: the note said "not redrawn
+        // yet" on it until the blocks were counted (seen on the live page, 2026-12-25).
         private void ShowEmptyNote()
         {
             bool empty = _canvas.IsVisible && _session != null && !_session.EditMode && !_session.WholeCard
                 && _session.Editor.LevelPath.Count == 0
-                && _session.Editor.Root.Parts.Count == 0 && _session.Editor.Root.Gates.Count == 0;
+                && _session.Editor.Root.Parts.Count == 0 && _session.Editor.Root.Gates.Count == 0
+                && (_session.Editor.Root.Instances?.Count ?? 0) == 0;
             if (empty)
             {
                 int pages = _session!.Editor.Root.Sources?.Count ?? 0;
@@ -900,6 +911,104 @@ namespace RetroSchematic.Browser
                 _emptyShow.IsVisible = pages > 0;
             }
             _emptyNote.IsVisible = empty;
+        }
+
+        /// <summary>
+        /// The "where am I" line over the drawing as one text ("3207 SCSI/FLOPPY > U1 > U4"), or an
+        /// empty text while it is not shown.
+        /// </summary>
+        internal string WhereText { get; private set; } = "";
+
+        /// <summary>
+        /// Goes back up to a level of the "where am I" line: 0 is the card's top level, 1 the first
+        /// block entered, and so on. Does what a click on that part of the line does.
+        /// </summary>
+        /// <param name="level">
+        /// How many blocks deep the level to show is.
+        /// </param>
+        internal void GoToLevel(int level)
+        {
+            if (_session == null || level < 0)
+                return;
+            if (_session.WholeCard)
+            {
+                // the first part of the line on the whole-card view: back to the card's top level
+                _session.SetWholeCard(false);
+            }
+            while (_session.Editor.LevelPath.Count > level)
+                _session.LeaveInstance();
+            Dispatcher.UIThread.Post(_canvas.FitToWindow, DispatcherPriority.Loaded);
+            Status = _session.Editor.LevelPath.Count == 0 ? "At the top level." : "Inside " + string.Join("/", _session.Editor.LevelPath) + ".";
+        }
+
+        // The "where am I" line: shown over the drawing of a card that has blocks, at its top level, inside
+        // a block and on the whole-card view. A card with no blocks has one level, so it has no line.
+        private void ShowWhere()
+        {
+            SheetSession? session = _session;
+            bool blocks = session != null && ((session.Editor.Root.Instances?.Count ?? 0) > 0 || session.Editor.LevelPath.Count > 0);
+            if (!_canvas.IsVisible || session == null || !blocks)
+            {
+                _where.IsVisible = false;
+                WhereText = "";
+                return;
+            }
+            Sheet sheet = session.Editor.Root.Sheet;
+            string card = (sheet.Id + "  " + sheet.Title).Trim();
+            if (card.Length == 0)
+                card = "Card";
+            IReadOnlyList<string> path = session.Editor.LevelPath;
+            _whereParts.Children.Clear();
+            System.Text.StringBuilder text = new(card);
+            if (session.WholeCard)
+            {
+                _whereParts.Children.Add(WhereStep(card, 0));
+                _whereParts.Children.Add(WhereArrow());
+                _whereParts.Children.Add(WhereHere("whole card, every block on one plane"));
+                text.Append(" > whole card");
+            }
+            else if (path.Count == 0)
+            {
+                _whereParts.Children.Add(WhereHere(card + "  (top level: click a block to open it)"));
+            }
+            else
+            {
+                _whereParts.Children.Add(WhereStep(card, 0));
+                for (int i = 0; i < path.Count; i++)
+                {
+                    _whereParts.Children.Add(WhereArrow());
+                    _whereParts.Children.Add(i == path.Count - 1 ? WhereHere(path[i]) : WhereStep(path[i], i + 1));
+                    text.Append(" > ").Append(path[i]);
+                }
+            }
+            WhereText = text.ToString();
+            _where.IsVisible = true;
+        }
+
+        // A level above the one in view: a button that goes back up to it.
+        private Button WhereStep(string name, int level)
+        {
+            Button b = new() { Content = name, Tag = level, Padding = new Thickness(6, 1), VerticalAlignment = VerticalAlignment.Center };
+            ToolTip.SetTip(b, "Go back up to " + name);
+            b.Click += OnWhereStep;
+            return b;
+        }
+
+        // The level in view, in bold; selectable so it can be copied.
+        private static SelectableTextBlock WhereHere(string name)
+        {
+            return new SelectableTextBlock { Text = name, FontWeight = Avalonia.Media.FontWeight.SemiBold, VerticalAlignment = VerticalAlignment.Center };
+        }
+
+        private static TextBlock WhereArrow()
+        {
+            return new TextBlock { Text = ">", VerticalAlignment = VerticalAlignment.Center };
+        }
+
+        private void OnWhereStep(object? sender, RoutedEventArgs e)
+        {
+            if (sender is Button b && b.Tag is int level)
+                GoToLevel(level);
         }
 
         // A card was picked in the card picker.
@@ -1344,6 +1453,7 @@ namespace RetroSchematic.Browser
         {
             // the note over an empty drawing follows the same changes (another view, edit mode, a part placed)
             ShowEmptyNote();
+            ShowWhere();
             bool drawing = _canvas.IsVisible;
             bool on = _session != null && _session.EditMode;
             bool changed = _session != null && _session.Editor.Modified;
@@ -2420,11 +2530,11 @@ namespace RetroSchematic.Browser
             Button close = new() { Content = "Close", HorizontalAlignment = HorizontalAlignment.Right };
             close.Click += OnBoardClose;
             panel.Children.Add(close);
-            panel.Children.Add(new TextBlock { Text = CardOverview.Title(n), TextWrapping = Avalonia.Media.TextWrapping.Wrap });
+            panel.Children.Add(new SelectableTextBlock { Text = CardOverview.Title(n), TextWrapping = Avalonia.Media.TextWrapping.Wrap });
             string? board = CardOverview.BoardLine(n);
             if (board != null)
-                panel.Children.Add(new TextBlock { Text = board, TextWrapping = Avalonia.Media.TextWrapping.Wrap });
-            panel.Children.Add(new TextBlock { Text = CardOverview.PagesHeading(n, ""), TextWrapping = Avalonia.Media.TextWrapping.Wrap });
+                panel.Children.Add(new SelectableTextBlock { Text = board, TextWrapping = Avalonia.Media.TextWrapping.Wrap });
+            panel.Children.Add(new SelectableTextBlock { Text = CardOverview.PagesHeading(n, ""), TextWrapping = Avalonia.Media.TextWrapping.Wrap });
             List<CardOverviewRow> rows = CardOverview.Pages(n);
             for (int i = 0; i < rows.Count; i++)
             {
@@ -2433,7 +2543,7 @@ namespace RetroSchematic.Browser
                 panel.Children.Add(b);
             }
             int photos = n.Photos?.Count ?? 0;
-            panel.Children.Add(new TextBlock
+            panel.Children.Add(new SelectableTextBlock
             {
                 Text = photos == 0 ? "No board photos." : "Board photos: " + photos.ToString(CultureInfo.InvariantCulture) + ". Each is in the Show list over the drawing.",
                 TextWrapping = Avalonia.Media.TextWrapping.Wrap,
@@ -2584,6 +2694,7 @@ namespace RetroSchematic.Browser
         {
             // inside a block there is a way back up (Back, Forward and a pick on a photo change the level too)
             _up.IsEnabled = _canvas.IsVisible && session.Editor.LevelPath.Count > 0 && !session.WholeCard;
+            ShowWhere();
             // the drawn pages belong to the top level: inside a block there is one Drawing tab
             FillPageTabs();
             FillBlockTicks(session);

@@ -82,8 +82,10 @@
     <Setter Property="Spacing" Value="6"/>
   </Style>
 
-  <!-- text: the big name, labels muted on the left, values on the right -->
-  <Style Selector="TextBlock.detail-name">
+  <!-- text: the big name, labels muted on the left, values on the right. The name, the values and
+       the muted texts are texts a person may want to copy, so the panel makes them selectable
+       (SelectableTextBlock, a kind of TextBlock): the selectors say :is(TextBlock) to reach both -->
+  <Style Selector=":is(TextBlock).detail-name">
     <Setter Property="Foreground" Value="{DynamicResource UiTextBrush}"/>
     <Setter Property="FontFamily" Value="{DynamicResource UiFont}"/>
     <Setter Property="FontSize" Value="20"/>
@@ -97,19 +99,19 @@
     <Setter Property="VerticalAlignment" Value="Top"/>
     <Setter Property="Margin" Value="0,1,10,0"/>
   </Style>
-  <Style Selector="TextBlock.detail-value">
+  <Style Selector=":is(TextBlock).detail-value">
     <Setter Property="Foreground" Value="{DynamicResource UiTextBrush}"/>
     <Setter Property="FontFamily" Value="{DynamicResource UiFont}"/>
     <Setter Property="FontSize" Value="{DynamicResource UiTextBody}"/>
     <Setter Property="TextWrapping" Value="Wrap"/>
   </Style>
-  <Style Selector="TextBlock.detail-muted">
+  <Style Selector=":is(TextBlock).detail-muted">
     <Setter Property="Foreground" Value="{DynamicResource UiTextSecondaryBrush}"/>
     <Setter Property="FontFamily" Value="{DynamicResource UiFont}"/>
     <Setter Property="FontSize" Value="{DynamicResource UiTextSmall}"/>
     <Setter Property="TextWrapping" Value="Wrap"/>
   </Style>
-  <Style Selector="TextBlock.detail-mono">
+  <Style Selector=":is(TextBlock).detail-mono">
     <Setter Property="FontFamily" Value="{DynamicResource UiMonoFont}"/>
   </Style>
 

@@ -21,11 +21,13 @@ bottom row, theme button) is RetroFrame's, as in the desktop program.
 | Pick a card in the picker in the title row (card number and title, under a heading for each machine) | the card's drawing, laid out by the same code as the desktop program |
 | Type in the search box beside the picker (a card number, or words of the title, the machine or the file name) | the picker keeps only the cards that hold every word; Enter opens the first |
 | Pick an entry in the filter between the search box and the picker | the picker keeps only the cards that have come that far: drawn, not drawn with the chips checked on the scan, not drawn with chips marked but not all checked, not drawn with a scan only, or nothing yet. Each entry shows its number of cards, and a drawn card has "(drawn)" at the end of its row |
-| Open a card that is not redrawn yet (no parts, no wires in its file) | a note on the empty drawing that says so, with a button that shows the card's scanned original page |
+| Open a card that is not redrawn yet (no parts, no blocks and no wires in its file) | a note on the empty drawing that says so, with a button that shows the card's scanned original page |
 | Click a page tab | that drawn page of the card |
 | Pick an entry in the picker at the right end of the tabs | the drawing, one of the card's original pages, or a photo of the board |
 | Left click on the drawing | pick a part, gate, signal or pin; its facts show in **Details** on the right |
 | Double click on a block's box | the inside of that block; **Up one level** goes back |
+| The line at the top left of the drawing (a card drawn in blocks) | where the view is: the card, then each block entered, the level in view in bold; a click on an earlier part goes back up to it |
+| Drag over a text (the status line, the Details panel, the notes and the texts of the panels), then Ctrl+C | copies the text |
 | **Whole card** | every block of the card that holds chips, drawn on one plane |
 | A tick under **Blocks on the plane** (right panel, whole-card view) | that block drawn in full, or folded into a small box; **Show all** and **Fold all** set every tick |
 | Point at a chip on a board photo | its box, position, type and what it does (in the tip and the status line) |

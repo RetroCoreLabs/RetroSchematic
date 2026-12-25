@@ -88,7 +88,7 @@ namespace RetroSchematic.Browser
             named.Children.Add(_copy);
             named.Children.Add(_rename);
             Children.Add(named);
-            Children.Add(new TextBlock
+            Children.Add(new SelectableTextBlock
             {
                 Text = "A layout is one set of places for the parts and wires; the connections are the same in all of them. A new empty layout starts with every place drawn automatically.",
                 TextWrapping = Avalonia.Media.TextWrapping.Wrap,

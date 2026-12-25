@@ -708,9 +708,10 @@ namespace RetroSchematic.Desktop.Controls
             return p;
         }
 
+        // Selectable, so a name, a value or a note can be dragged over and copied (Ctrl+C).
         private static TextBlock Text(string text, string cls)
         {
-            TextBlock t = new() { Text = text, TextWrapping = TextWrapping.Wrap };
+            SelectableTextBlock t = new() { Text = text, TextWrapping = TextWrapping.Wrap };
             if (cls.Length > 0)
                 t.Classes.Add(cls);
             return t;

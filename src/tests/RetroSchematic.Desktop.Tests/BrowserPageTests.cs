@@ -194,6 +194,50 @@ namespace RetroSchematic.Desktop.Tests
             }
         }
 
+        /// <summary>
+        /// Card 3207 is drawn in blocks: its top level holds block boxes and no chips. That is a
+        /// drawing, so the note "not redrawn yet" stays away (it showed on the live page), and a line
+        /// over the drawing says where in the blocks the view is, with a way back up.
+        /// </summary>
+        [AvaloniaTest]
+        public async Task ACardDrawnInBlocks_HasNoNote_AndALineSaysWhereTheViewIs()
+        {
+            FolderPageData data = new("?card=" + Card3207);
+            try
+            {
+                Window w = await ShowAsync(data);
+                MainView view = (MainView)w.Content!;
+                Assert.That(view.Session, Is.Not.Null, view.Status);
+                Netlist root = view.Session!.Editor.Root;
+                Assert.That(root.Parts, Is.Empty, "card 3207 has no chips at its top level");
+                Assert.That(root.Instances, Is.Not.Null.And.Not.Empty, "its top level holds blocks");
+                Assert.That(view.EmptyNoteShown, Is.False, "blocks are a drawing");
+                string card = (root.Sheet.Id + "  " + root.Sheet.Title).Trim();
+                Assert.That(view.WhereText, Is.EqualTo(card), "at the top level the line names the card");
+
+                string inst = root.Instances![0].Name;
+                view.Session.OpenInstance(inst);
+                await SettleAsync(view);
+                Assert.That(view.Session.Editor.LevelPath, Is.EqualTo(new List<string> { inst }));
+                Assert.That(view.WhereText, Is.EqualTo(card + " > " + inst), "inside a block the line names the block");
+                Assert.That(view.EmptyNoteShown, Is.False);
+
+                // the card's part of the line goes back to the top level
+                ButtonCalled(view, card).RaiseEvent(new Avalonia.Interactivity.RoutedEventArgs(Button.ClickEvent));
+                await SettleAsync(view);
+                Assert.That(view.Session.Editor.LevelPath, Is.Empty);
+                Assert.That(view.WhereText, Is.EqualTo(card));
+                w.Close();
+            }
+            finally
+            {
+                data.Remove();
+            }
+        }
+
+        /// <summary>
+        /// A card with no blocks has one level, so no line about levels is over its drawing.
+        /// </summary>
         [AvaloniaTest]
         public async Task ACardWithADrawing_HasNoNoteOnIt()
         {
@@ -204,6 +248,7 @@ namespace RetroSchematic.Desktop.Tests
                 MainView view = (MainView)w.Content!;
                 Assert.That(view.Session, Is.Not.Null, view.Status);
                 Assert.That(view.EmptyNoteShown, Is.False);
+                Assert.That(view.WhereText, Is.Empty, "card 1050 has no blocks");
                 w.Close();
             }
             finally

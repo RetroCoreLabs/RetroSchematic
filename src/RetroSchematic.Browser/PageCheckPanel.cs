@@ -38,15 +38,15 @@ namespace RetroSchematic.Browser
     {
         private readonly PageBoxCheck _check;
         private readonly IPageBoxCheckHost _host;
-        private readonly TextBlock _summary = new() { TextWrapping = TextWrapping.Wrap };
+        private readonly SelectableTextBlock _summary = new() { TextWrapping = TextWrapping.Wrap };
         private readonly ComboBox _state = new() { MinWidth = 120, VerticalAlignment = VerticalAlignment.Center };
         private readonly ComboBox _kind = new() { MinWidth = 110, VerticalAlignment = VerticalAlignment.Center };
         private readonly CheckBox _hideAccepted = new() { Content = "Hide accepted", VerticalAlignment = VerticalAlignment.Center };
         private readonly CheckBox _leastCertain = new() { Content = "Least certain first", VerticalAlignment = VerticalAlignment.Center };
         private readonly Button _close = new() { Content = "Close", VerticalAlignment = VerticalAlignment.Center };
         private readonly ListBox _list = UiFonts.Mono(new ListBox());
-        private readonly TextBlock _picked = new() { TextWrapping = TextWrapping.Wrap };
-        private readonly TextBlock _warning = new() { TextWrapping = TextWrapping.Wrap, FontWeight = FontWeight.Bold, IsVisible = false };
+        private readonly SelectableTextBlock _picked = new() { TextWrapping = TextWrapping.Wrap };
+        private readonly SelectableTextBlock _warning = new() { TextWrapping = TextWrapping.Wrap, FontWeight = FontWeight.Bold, IsVisible = false };
         private readonly StackPanel _readingRow = new() { Orientation = Orientation.Horizontal, Spacing = 8, IsVisible = false };
         private readonly StackPanel _textRow = new() { Orientation = Orientation.Horizontal, Spacing = 8, IsVisible = false };
         private readonly TextBox _code = new() { MinWidth = 70, VerticalAlignment = VerticalAlignment.Center };
