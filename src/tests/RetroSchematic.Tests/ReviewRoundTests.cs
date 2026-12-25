@@ -124,7 +124,7 @@ namespace RetroSchematic.Tests
         [Test]
         public void HeldOut_TheStoredFileOfTheRepository_FollowsItsRule()
         {
-            // src/tests/RetroSchematic.Tests/bin/Debug/net10.0 -> src
+            // src/tests/RetroSchematic.Tests/bin/Debug/net11.0 -> src
             string src = Path.GetFullPath(Path.Combine(TestContext.CurrentContext.TestDirectory, "..", "..", "..", "..", ".."));
             string file = Path.Combine(src, "tools", "recognition", "data", "review-heldout.json");
             Assert.That(File.Exists(file), Is.True, file);

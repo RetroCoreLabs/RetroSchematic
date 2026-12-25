@@ -16,6 +16,9 @@
     and the MCP server (a web page cannot listen on a port).
   -->
   <PropertyGroup>
+    <!-- .NET 10, while the rest of the repository is .NET 11: the Skia and HarfBuzz libraries Avalonia
+         draws with have no build for .NET 11's WebAssembly tool chain (docs/BUGS.md B58).
+         RetroSchematic.Model and RetroSchematic.Render are built for both versions for this project. -->
     <TargetFramework>net10.0-browser</TargetFramework>
     <OutputType>Exe</OutputType>
     <RootNamespace>RetroSchematic.Browser</RootNamespace>
@@ -188,7 +191,7 @@
          text of a command is handed to the shell as it is, and a Linux shell (the GitHub job that
          builds the page) does not read a backslash as a folder separator. -->
     <PropertyGroup>
-      <CardIndexTool>$([MSBuild]::NormalizePath('$(MSBuildProjectDirectory)', '..', 'RetroSchematic.Cli', 'bin', '$(Configuration)', 'net10.0', 'retroschematic.dll'))</CardIndexTool>
+      <CardIndexTool>$([MSBuild]::NormalizePath('$(MSBuildProjectDirectory)', '..', 'RetroSchematic.Cli', 'bin', '$(Configuration)', 'net11.0', 'retroschematic.dll'))</CardIndexTool>
       <CardIndexSheets>$([MSBuild]::NormalizeDirectory('$(MSBuildProjectDirectory)', '..', 'sheets'))</CardIndexSheets>
       <CardIndexFile>$([MSBuild]::NormalizePath('$(MSBuildProjectDirectory)', '$(WebDataDir)', 'cards.txt'))</CardIndexFile>
     </PropertyGroup>

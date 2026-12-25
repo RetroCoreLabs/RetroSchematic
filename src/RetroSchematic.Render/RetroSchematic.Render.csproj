@@ -5,6 +5,11 @@
          ("trimming"). This turns on the compiler's checks for code that step cannot follow
          (reflection, JSON read without generated code), so such code fails THIS build, and not the
          web page's publish later. -->
+    <!-- Built for .NET 11, as the rest of the repository, and for .NET 10 as well, because the web page
+         (RetroSchematic.Browser) uses this library and has to stay on .NET 10 (docs/BUGS.md B58).
+         TargetFramework from Directory.Build.props is emptied, or it would win over the list. -->
+    <TargetFramework></TargetFramework>
+    <TargetFrameworks>net11.0;net10.0</TargetFrameworks>
     <IsTrimmable>true</IsTrimmable>
   </PropertyGroup>
   <ItemGroup>

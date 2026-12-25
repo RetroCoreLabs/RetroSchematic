@@ -14,8 +14,14 @@
   <f:AppFrame x:Name="Frame" AppName="RetroSchematic" RightPanelWidth="400">
     <!-- what is being looked at: the card -->
     <f:AppFrame.TitleSubject>
-      <ComboBox x:Name="Cards" MinWidth="380" VerticalAlignment="Center" Margin="0,0,8,0"
-                PlaceholderText="Loading the card list ..." SelectionChanged="OnCardPicked"/>
+      <!-- a search box that narrows the picker to the cards holding every word typed, and the picker -->
+      <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center" Margin="0,0,8,0">
+        <TextBox x:Name="CardSearch" Width="230" VerticalAlignment="Center"
+                 PlaceholderText="Find a card: number or words" TextChanged="OnCardSearchChanged" KeyDown="OnCardSearchKey"
+                 ToolTip.Tip="Type a card number or words of its title. The list beside it keeps the cards that hold every word; Enter opens the first"/>
+        <ComboBox x:Name="Cards" MinWidth="380" VerticalAlignment="Center"
+                  PlaceholderText="Loading the card list ..." SelectionChanged="OnCardPicked"/>
+      </StackPanel>
     </f:AppFrame.TitleSubject>
     <!-- under the title row: the buttons, in named groups as in the desktop window; filled in code -->
     <f:AppFrame.ToolRow>

@@ -19,6 +19,8 @@ bottom row, theme button) is RetroFrame's, as in the desktop program.
 | Do this | To get |
 |---|---|
 | Pick a card in the picker in the title row (card number and title, under a heading for each machine) | the card's drawing, laid out by the same code as the desktop program |
+| Type in the search box beside the picker (a card number, or words of the title, the machine or the file name) | the picker keeps only the cards that hold every word; Enter opens the first |
+| Open a card that is not redrawn yet (no parts, no wires in its file) | a note on the empty drawing that says so, with a button that shows the card's scanned original page |
 | Click a page tab | that drawn page of the card |
 | Pick an entry in the picker at the right end of the tabs | the drawing, one of the card's original pages, or a photo of the board |
 | Left click on the drawing | pick a part, gate, signal or pin; its facts show in **Details** on the right |
@@ -135,7 +137,8 @@ index.html?card=nd-100/3022-n-100-n-500-interface.rsc&show=2   entry 2 of its Sh
 ## Build it
 
 The build needs the .NET WebAssembly workloads, the SDK's own and the one for .NET 10, which the
-page is built for (`dotnet workload install wasm-tools wasm-tools-net10`). The project
+page is built for (`dotnet workload install wasm-tools wasm-tools-net10`). The rest of the
+repository is built for .NET 11; the page cannot be yet ([BUGS.md](../docs/BUGS.md), B58). The project
 is not in `RetroSchematic.slnx`, because the build workflow does not install that workload.
 
 ```powershell

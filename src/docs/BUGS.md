@@ -1905,3 +1905,31 @@ shows pictures only so far"). Every page of every card in `sheets/` is a PNG or 
 
 Needed, before a card with a PDF page is put on the web page: a PDFium browser library built for
 the newer way, or the build makes a picture of every PDF page for the web copy of the data.
+
+## B58 - the web page (RetroSchematic.Browser) cannot be built for .NET 11: SkiaSharp's browser library has no build for its tool chain (opened 2026-12-25)
+
+The repository's programs were moved to .NET 11 on 2026-12-25 (`Directory.Build.props`). The web
+page was moved with them and its publish then failed in the link step:
+
+    error : undefined symbol: saveSetjmp
+    error : undefined symbol: testSetjmp
+
+What was measured:
+
+- .NET 11 links a web page with Emscripten 6.0.2 (the folder name of its tool pack, and the paths
+  in the publish log). .NET 10 used 3.1.56.
+- Avalonia 12.1.3 draws with SkiaSharp 3.119.4. Its browser package holds `libSkiaSharp.a` built
+  for Emscripten 2.0.23, 3.1.7, 3.1.12, 3.1.34 and 3.1.56, and the link took the 3.1.56 one.
+- `llvm-nm` on that file: it asks for `saveSetjmp` (9 places) and `testSetjmp` (9 places).
+  `libHarfBuzzSharp.a` 8.3.1.3 asks for neither.
+- On nuget.org the same day: SkiaSharp.NativeAssets.WebAssembly 4.159.0 holds a build for
+  Emscripten 6.0.2, but Avalonia.Skia asks for SkiaSharp 3.119.4 up to its newest version, 12.2.2.
+
+So the page stays on .NET 10 (`net10.0-browser`), built with the .NET 11 SDK and the tool set
+`wasm-tools-net10`, as it was before the move. `RetroSchematic.Model` and `RetroSchematic.Render`
+are built for both .NET 11 and .NET 10, because the page uses them. Putting SkiaSharp 4 under an
+Avalonia that was built for SkiaSharp 3 was not tried: Avalonia does not offer that pairing.
+
+Needed: an Avalonia whose drawing package asks for a SkiaSharp with a browser build for .NET 11's
+tool chain. Then: `net11.0-browser` in the page's project, `wasm-tools` alone in the Web page
+workflow, and the second target taken out of the two libraries again.

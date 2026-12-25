@@ -307,6 +307,20 @@ namespace RetroSchematic.Browser
         // picker; null for a row that is a machine's heading
         private readonly List<string?> _cardFiles = new();
 
+        // every card of the list, whatever the search box holds (the picker's rows are the ones that match)
+        private readonly List<CardEntry> _allCards = new();
+
+        // the file of the card that is open, as the card list names it; empty before the first
+        private string _openedFile = "";
+
+        // true while the picker's rows are replaced, so the picker's own selection change opens nothing
+        private bool _fillingCards;
+
+        // over the Drawing view of a card that has nothing drawn: says so, with a button to the original pages
+        private readonly Border _emptyNote = new() { IsVisible = false, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center, MaxWidth = 520 };
+        private readonly TextBlock _emptyText = new() { TextWrapping = Avalonia.Media.TextWrapping.Wrap, FontSize = 15 };
+        private readonly Button _emptyShow = new() { Content = "Show the original pages", HorizontalAlignment = HorizontalAlignment.Left, Margin = new Thickness(0, 10, 0, 0) };
+
         // the picture file behind each entry of the "show" picker; null for the drawing
         private readonly List<string?> _showFiles = new();
 
@@ -421,6 +435,14 @@ namespace RetroSchematic.Browser
 
             _drawingPage.Children.Add(_canvas);
             _drawingPage.Children.Add(_image);
+            // on top of the drawing, in the look of a Details section
+            StackPanel emptyParts = new() { Margin = new Thickness(16) };
+            emptyParts.Children.Add(_emptyText);
+            emptyParts.Children.Add(_emptyShow);
+            _emptyNote.Child = emptyParts;
+            _emptyNote.Classes.Add("detail-card");
+            _emptyShow.Click += OnEmptyShow;
+            _drawingPage.Children.Add(_emptyNote);
             Grid.SetRow(_simSplit, 1);
             Grid.SetRow(_simArea, 2);
             _drawingPage.Children.Add(_simSplit);
@@ -658,26 +680,9 @@ namespace RetroSchematic.Browser
                 ZipFile.ExtractToDirectory(ms, _root + "/catalog", overwriteFiles: true);
             long unpacked = watch.ElapsedMilliseconds;
 
-            // one row per card, under a heading row for each machine; a heading cannot be picked
-            List<ComboBoxItem> rows = new(cards.Count + 8);
-            string family = "";
-            for (int i = 0; i < cards.Count; i++)
-            {
-                CardEntry c = cards[i];
-                if (!string.Equals(c.Family, family, StringComparison.Ordinal))
-                {
-                    family = c.Family;
-                    rows.Add(new ComboBoxItem { Content = family, IsEnabled = false, FontWeight = Avalonia.Media.FontWeight.Bold });
-                    _cardFiles.Add(null);
-                }
-
-                // a card without a title is called by its file name
-                string title = c.Title.Length > 0 ? c.Title : c.File.Substring(c.File.LastIndexOf('/') + 1);
-                rows.Add(new ComboBoxItem { Content = c.Number + "   " + title });
-                _cardFiles.Add(c.File);
-            }
-            Cards.ItemsSource = rows;
-            Cards.PlaceholderText = "Pick a card";
+            _allCards.Clear();
+            _allCards.AddRange(cards);
+            FillCardPicker(CardSearch.Text ?? "");
             Status = cards.Count.ToString(CultureInfo.InvariantCulture) + " cards. Catalogue: "
                 + (zip.Length / 1024).ToString(CultureInfo.InvariantCulture) + " KB fetched in " + Ms(fetched)
                 + ", unpacked in " + Ms(unpacked - fetched) + ".";
@@ -711,9 +716,145 @@ namespace RetroSchematic.Browser
             return null;
         }
 
+        // Fills the card picker with the cards that hold every word of the search text (in the card's
+        // number, sheet number, title, machine or file name; upper and lower case are the same), one row
+        // per card under a heading row for each machine. A heading cannot be picked. The card that is
+        // open stays picked when it is among them.
+        private int FillCardPicker(string search)
+        {
+            string[] words = search.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+            List<ComboBoxItem> rows = new(_allCards.Count + 8);
+            _cardFiles.Clear();
+            string family = "";
+            int matches = 0;
+            int picked = -1;
+            for (int i = 0; i < _allCards.Count; i++)
+            {
+                CardEntry c = _allCards[i];
+                bool all = true;
+                for (int w = 0; w < words.Length && all; w++)
+                {
+                    all = c.Number.Contains(words[w], StringComparison.OrdinalIgnoreCase)
+                        || c.Id.Contains(words[w], StringComparison.OrdinalIgnoreCase)
+                        || c.Title.Contains(words[w], StringComparison.OrdinalIgnoreCase)
+                        || c.Family.Contains(words[w], StringComparison.OrdinalIgnoreCase)
+                        || c.File.Contains(words[w], StringComparison.OrdinalIgnoreCase);
+                }
+                if (!all)
+                    continue;
+                if (!string.Equals(c.Family, family, StringComparison.Ordinal))
+                {
+                    family = c.Family;
+                    rows.Add(new ComboBoxItem { Content = family, IsEnabled = false, FontWeight = Avalonia.Media.FontWeight.Bold });
+                    _cardFiles.Add(null);
+                }
+
+                // a card without a title is called by its file name
+                string title = c.Title.Length > 0 ? c.Title : c.File.Substring(c.File.LastIndexOf('/') + 1);
+                rows.Add(new ComboBoxItem { Content = c.Number + "   " + title });
+                if (string.Equals(c.File, _openedFile, StringComparison.Ordinal))
+                    picked = _cardFiles.Count;
+                _cardFiles.Add(c.File);
+                matches++;
+            }
+            _fillingCards = true;
+            try
+            {
+                Cards.ItemsSource = rows;
+                Cards.SelectedIndex = picked;
+            }
+            finally
+            {
+                _fillingCards = false;
+            }
+            Cards.PlaceholderText = words.Length == 0 ? "Pick a card"
+                : matches == 0 ? "No card matches"
+                : matches.ToString(CultureInfo.InvariantCulture) + (matches == 1 ? " card matches: pick it here" : " cards match: pick one here");
+            return matches;
+        }
+
+        // The text in the card search box changed: the picker keeps the cards that match.
+        private void OnCardSearchChanged(object? sender, TextChangedEventArgs e)
+        {
+            if (_allCards.Count == 0)
+                return;
+            string text = CardSearch.Text ?? "";
+            int matches = FillCardPicker(text);
+            if (text.Trim().Length > 0)
+                Status = matches == 0 ? "No card has \"" + text.Trim() + "\" in its number, title, machine or file name."
+                    : matches.ToString(CultureInfo.InvariantCulture) + " of " + _allCards.Count.ToString(CultureInfo.InvariantCulture)
+                        + " cards match. Enter opens the first; the list beside the search box has them all.";
+        }
+
+        // Enter in the card search box opens the first card that matches.
+        private void OnCardSearchKey(object? sender, Avalonia.Input.KeyEventArgs e)
+        {
+            if (e.Key != Avalonia.Input.Key.Enter)
+                return;
+            e.Handled = true;
+            OpenFirstMatch();
+        }
+
+        /// <summary>
+        /// Opens the first card the search box's text leaves in the picker, as Enter in the box does.
+        /// </summary>
+        /// <returns>
+        /// True when there was a card to open.
+        /// </returns>
+        internal bool OpenFirstMatch()
+        {
+            for (int i = 0; i < _cardFiles.Count; i++)
+            {
+                if (_cardFiles[i] != null)
+                {
+                    Cards.SelectedIndex = i;
+                    return true;
+                }
+            }
+            return false;
+        }
+
+        // The button on the note over an empty drawing: the first original page, as its entry in the Show picker.
+        private void OnEmptyShow(object? sender, RoutedEventArgs e)
+        {
+            if (_showFiles.Count > 1)
+                _shows.SelectedIndex = 1;
+        }
+
+        /// <summary>
+        /// True while the note "this card is not redrawn yet" is over the Drawing view.
+        /// </summary>
+        internal bool EmptyNoteShown => _emptyNote.IsVisible;
+
+        // The note over the Drawing view of a card with nothing drawn (no parts and no gates at its top
+        // level): what the card file does hold, and a button to its original pages. Not in edit mode,
+        // where an empty sheet is where the drawing starts.
+        private void ShowEmptyNote()
+        {
+            bool empty = _canvas.IsVisible && _session != null && !_session.EditMode && !_session.WholeCard
+                && _session.Editor.LevelPath.Count == 0
+                && _session.Editor.Root.Parts.Count == 0 && _session.Editor.Root.Gates.Count == 0;
+            if (empty)
+            {
+                int pages = _session!.Editor.Root.Sources?.Count ?? 0;
+                int photos = _session.Editor.Root.Photos?.Count ?? 0;
+                _emptyText.Text = pages > 0
+                    ? "This card is not redrawn yet. Its file holds " + pages.ToString(CultureInfo.InvariantCulture)
+                        + (pages == 1 ? " scanned original page" : " scanned original pages")
+                        + (photos > 0 ? " and " + photos.ToString(CultureInfo.InvariantCulture) + (photos == 1 ? " board photo" : " board photos") : "")
+                        + ", but no parts and no wires, so there is nothing to draw here. The original pages are also in the picker at the right end of the tab strip."
+                    : "This card is not redrawn yet, and its file holds no scanned original page either" + (photos > 0 ? ". Its board photos are in the picker at the right end of the tab strip." : ".");
+                _emptyShow.Content = pages == 1 ? "Show the original page" : "Show the original pages";
+                _emptyShow.IsVisible = pages > 0;
+            }
+            _emptyNote.IsVisible = empty;
+        }
+
         // A card was picked in the card picker.
         private void OnCardPicked(object? sender, SelectionChangedEventArgs e)
         {
+            if (_fillingCards)
+                return;
             int index = Cards.SelectedIndex;
             if (index < 0 || index >= _cardFiles.Count || _cardFiles[index] is not string file)
                 return;
@@ -753,6 +894,7 @@ namespace RetroSchematic.Browser
             Dispatcher.UIThread.Post(_canvas.FitToWindow, DispatcherPriority.Loaded);
 
             Netlist n = session.Editor.Root;
+            _openedFile = relative;
             _opened = relative + ": " + (size / 1024).ToString(CultureInfo.InvariantCulture) + " KB, fetched in " + Ms(fetched)
                 + ", read and laid out in " + Ms(laidOut) + ", " + session.Drawing.Items.Count.ToString(CultureInfo.InvariantCulture)
                 + " drawing steps, " + (n.Sources?.Count ?? 0).ToString(CultureInfo.InvariantCulture) + " original page(s), "
@@ -1148,6 +1290,8 @@ namespace RetroSchematic.Browser
         // works in edit mode, and after it for as long as the card has changes that were not downloaded.
         private void ShowEditButtons()
         {
+            // the note over an empty drawing follows the same changes (another view, edit mode, a part placed)
+            ShowEmptyNote();
             bool drawing = _canvas.IsVisible;
             bool on = _session != null && _session.EditMode;
             bool changed = _session != null && _session.Editor.Modified;
@@ -2036,7 +2180,7 @@ namespace RetroSchematic.Browser
         /// </returns>
         internal async Task<BusUsePanel?> OpenBusUseAsync()
         {
-            if (_cardFiles.Count == 0)
+            if (_allCards.Count == 0)
             {
                 Status = "The list of cards is not here yet.";
                 return null;
@@ -2046,15 +2190,15 @@ namespace RetroSchematic.Browser
             string firstProblem = "";
             try
             {
-                for (int i = 0; i < _cardFiles.Count; i++)
+                // every card of the list, not only the ones the search box leaves in the picker
+                for (int i = 0; i < _allCards.Count; i++)
                 {
-                    if (_cardFiles[i] is not string file)
-                        continue;
+                    string file = _allCards[i].File;
                     string path = _root + "/sheets/" + file;
                     if (File.Exists(path))
                         continue;
                     Status = "Bus use: fetching the cards, " + (i + 1).ToString(CultureInfo.InvariantCulture) + " of "
-                        + _cardFiles.Count.ToString(CultureInfo.InvariantCulture) + " ...";
+                        + _allCards.Count.ToString(CultureInfo.InvariantCulture) + " ...";
                     try
                     {
                         await FetchToFileAsync(path);
@@ -3732,10 +3876,10 @@ namespace RetroSchematic.Browser
         {
             name = Path.GetFileName(name);
             string? relative = null;
-            for (int i = 0; i < _cardFiles.Count && relative == null; i++)
+            for (int i = 0; i < _allCards.Count && relative == null; i++)
             {
-                if (_cardFiles[i] is string listed && string.Equals(Path.GetFileName(listed), name, StringComparison.OrdinalIgnoreCase))
-                    relative = listed;
+                if (string.Equals(Path.GetFileName(_allCards[i].File), name, StringComparison.OrdinalIgnoreCase))
+                    relative = _allCards[i].File;
             }
             bool known = relative != null;
             relative ??= "local/" + name;

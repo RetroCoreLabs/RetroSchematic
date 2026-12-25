@@ -45,7 +45,8 @@ jobs:
           global-json-file: src/global.json
       # the WebAssembly build tools; they are not part of the .NET SDK itself. The SDK is 11 and
       # the page is built for .NET 10, which has its own set of the tools: without wasm-tools-net10
-      # the publish stops with NETSDK1147
+      # the publish stops with NETSDK1147. The page stays on .NET 10 while the rest of the
+      # repository is on .NET 11: docs/BUGS.md B58
       - name: Install the WebAssembly build tools
         run: dotnet workload install wasm-tools wasm-tools-net10
       # RetroFrame is not on nuget.org yet: packed into a folder feed, as build.yml does.

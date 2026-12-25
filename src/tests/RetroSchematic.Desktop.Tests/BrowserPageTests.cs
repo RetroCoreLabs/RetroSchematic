@@ -40,6 +40,7 @@ namespace RetroSchematic.Desktop.Tests
         private const string DemoCard = "demo/demo-gates.rsc";
         private const string Card1050 = "nord-10/1050-sync-modem-buffer.rsc";
         private const string Card1056 = "nord-10/1056-process-input.rsc";
+        private const string Card1124 = "nord-10/1124-pertec-mt-control-b.rsc";
 
         // the name card 3207's folded blocks are remembered under: its file under the data folder
         private const string HiddenKey3207 = "sheets/" + Card3207;
@@ -59,6 +60,101 @@ namespace RetroSchematic.Desktop.Tests
                 Assert.That(File.Exists(data.Root + "/sheets/" + DemoCard), Is.True, "the card's file was fetched into the page's folder");
                 Assert.That(ButtonCalled(view, "Step").IsEnabled, Is.True);
                 Assert.That(ButtonCalled(view, "Delete").IsEnabled, Is.False, "greyed outside edit mode");
+                w.Close();
+            }
+            finally
+            {
+                data.Remove();
+            }
+        }
+
+        [AvaloniaTest]
+        public async Task TheCardSearch_KeepsTheCardsWithEveryWord_AndEnterOpensTheFirst()
+        {
+            FolderPageData data = new("");
+            try
+            {
+                Window w = await ShowAsync(data);
+                MainView view = (MainView)w.Content!;
+                int all = view.Cards.ItemCount;
+                TextBox search = view.FindControl<TextBox>("CardSearch")!;
+
+                search.Text = "1050 modem";
+
+                // the box raises its text-changed event from the dispatcher, a moment after the text is set
+
+                Avalonia.Threading.Dispatcher.UIThread.RunJobs();
+                Assert.That(view.Cards.ItemCount, Is.EqualTo(2), "the machine heading and card 1050");
+                Assert.That(view.Status, Does.StartWith("1 of "), view.Status);
+                Assert.That(view.OpenFirstMatch(), Is.True);
+                await SettleAsync(view);
+                Assert.That(view.Status, Does.StartWith(Card1050 + ":"), view.Status);
+
+                // upper and lower case are the same, and a word may come from the machine's name
+                search.Text = "nord-10 MODEM";
+                // the box raises its text-changed event from the dispatcher, a moment after the text is set
+                Avalonia.Threading.Dispatcher.UIThread.RunJobs();
+                Assert.That(view.Cards.ItemCount, Is.GreaterThan(1));
+                Assert.That(view.Cards.SelectedIndex, Is.GreaterThan(0), "the open card stays picked among the matches");
+
+                search.Text = "no such card anywhere";
+
+                // the box raises its text-changed event from the dispatcher, a moment after the text is set
+
+                Avalonia.Threading.Dispatcher.UIThread.RunJobs();
+                Assert.That(view.Cards.ItemCount, Is.EqualTo(0));
+                Assert.That(view.OpenFirstMatch(), Is.False);
+                Assert.That(view.Status, Does.StartWith("No card has"), view.Status);
+                Assert.That(view.Session, Is.Not.Null, "the open card stays open");
+
+                search.Text = "";
+
+                // the box raises its text-changed event from the dispatcher, a moment after the text is set
+
+                Avalonia.Threading.Dispatcher.UIThread.RunJobs();
+                Assert.That(view.Cards.ItemCount, Is.EqualTo(all), "every card is back");
+                w.Close();
+            }
+            finally
+            {
+                data.Remove();
+            }
+        }
+
+        [AvaloniaTest]
+        public async Task ACardThatIsNotRedrawn_SaysSoOnTheDrawing_AndItsButtonShowsTheOriginalPage()
+        {
+            FolderPageData data = new("?card=" + Card1124);
+            try
+            {
+                Window w = await ShowAsync(data);
+                MainView view = (MainView)w.Content!;
+                Assert.That(view.Session, Is.Not.Null, view.Status);
+                Assert.That(view.Session!.Editor.Root.Parts, Is.Empty, "card 1124 has no parts in its file");
+                Assert.That(view.EmptyNoteShown, Is.True);
+
+                ButtonCalled(view, "Show the original pages").RaiseEvent(new Avalonia.Interactivity.RoutedEventArgs(Button.ClickEvent));
+                await SettleAsync(view);
+                Assert.That(view.EmptyNoteShown, Is.False, "an original page is in view, not the drawing");
+                Assert.That(view.Status, Does.Contain("pixels"), view.Status);
+                w.Close();
+            }
+            finally
+            {
+                data.Remove();
+            }
+        }
+
+        [AvaloniaTest]
+        public async Task ACardWithADrawing_HasNoNoteOnIt()
+        {
+            FolderPageData data = new("?card=" + Card1050);
+            try
+            {
+                Window w = await ShowAsync(data);
+                MainView view = (MainView)w.Content!;
+                Assert.That(view.Session, Is.Not.Null, view.Status);
+                Assert.That(view.EmptyNoteShown, Is.False);
                 w.Close();
             }
             finally
