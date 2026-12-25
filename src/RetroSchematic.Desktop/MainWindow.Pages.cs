@@ -368,20 +368,12 @@ namespace RetroSchematic.Desktop
             return t;
         }
 
+        // The three page actions and their words are EditActions', the one copy the web page uses too.
         private void OnConvertToPages(object? sender, RoutedEventArgs e)
         {
             if (_session == null)
                 return;
-            try
-            {
-                StatusText.Text = _session.Editor.ConvertToPages()
-                    ? "The card now has pages (format version 3): everything is on page 1. Save to keep it."
-                    : "The card has pages already.";
-            }
-            catch (SheetEditException ex)
-            {
-                StatusText.Text = ex.Message;
-            }
+            StatusText.Text = EditActions.ConvertToPages(_session, "Save");
             FillPageTabs();
             ShowEditState();
         }
@@ -393,18 +385,10 @@ namespace RetroSchematic.Desktop
             string? title = await AskLine("New page", "The new page's title, as in its title block:", "");
             if (title == null)
                 return;
-            try
-            {
-                string id = _session.Editor.AddPage(title);
-                int index = _session.Pages?.FirstOfCardPage(id) ?? -1;
-                if (index >= 0)
-                    ShowDrawnPage(index);
-                StatusText.Text = "Added page " + id + ". Chips placed now go on it.";
-            }
-            catch (SheetEditException ex)
-            {
-                StatusText.Text = ex.Message;
-            }
+            string done = EditActions.AddPage(_session, title, out int index);
+            if (index >= 0)
+                ShowDrawnPage(index);
+            StatusText.Text = done;
             ShowEditState();
         }
 
@@ -416,16 +400,7 @@ namespace RetroSchematic.Desktop
             string? page = await AskLine("Put " + reference + " on a page", "The id of the page to put " + reference + " on:", "");
             if (page == null)
                 return;
-            try
-            {
-                System.Collections.Generic.List<string> dropped = _session.Editor.SetPartPage(reference, page);
-                StatusText.Text = reference + " is on page " + page + " now."
-                    + (dropped.Count == 0 ? "" : " Fixed wire paths dropped (they ended on the old page): " + string.Join(", ", dropped) + ".");
-            }
-            catch (SheetEditException ex)
-            {
-                StatusText.Text = ex.Message;
-            }
+            StatusText.Text = EditActions.PartToPage(_session, page);
             ShowEditState();
         }
 

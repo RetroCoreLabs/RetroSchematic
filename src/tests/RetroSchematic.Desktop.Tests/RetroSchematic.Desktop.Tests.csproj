@@ -20,6 +20,7 @@
     <Compile Include="..\..\RetroSchematic.Browser\MainView.axaml.cs" Link="Browser\MainView.axaml.cs" />
     <Compile Include="..\..\RetroSchematic.Browser\BoardInfoPanel.cs" Link="Browser\BoardInfoPanel.cs" />
     <Compile Include="..\..\RetroSchematic.Browser\LayoutsPanel.cs" Link="Browser\LayoutsPanel.cs" />
+    <Compile Include="..\..\RetroSchematic.Browser\PagesPanel.cs" Link="Browser\PagesPanel.cs" />
     <Compile Include="..\..\RetroSchematic.Browser\IPageData.cs" Link="Browser\IPageData.cs" />
     <AvaloniaXaml Include="..\..\RetroSchematic.Browser\MainView.axaml" Link="Browser\MainView.axaml" />
   </ItemGroup>

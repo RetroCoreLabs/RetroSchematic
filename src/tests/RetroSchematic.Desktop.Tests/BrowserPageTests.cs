@@ -950,6 +950,85 @@ namespace RetroSchematic.Desktop.Tests
         }
 
         [AvaloniaTest]
+        public async Task New_StartsAnEmptySheetInEditMode_AndThePagesPanelGivesItPages()
+        {
+            FolderPageData data = new("?card=" + Card1050);
+            try
+            {
+                Window w = await ShowAsync(data);
+                MainView view = (MainView)w.Content!;
+                Assert.That(ButtonCalled(view, "Pages").IsEnabled, Is.False, "read-only");
+                await view.NewSheetAsync(MachineBus.Nd100);
+                Assert.That(view.Status, Does.StartWith("New sheet. Pick a chip to place."), view.Status);
+                Netlist n = view.Session!.Editor.Root;
+                Assert.That(n.Sheet.Id, Is.EqualTo("NEW"));
+                Assert.That(n.Parts.Count, Is.EqualTo(0));
+                Assert.That(view.Session.EditMode, Is.True);
+                Assert.That(((ToggleButton)ButtonCalled(view, "Edit")).IsChecked, Is.True);
+
+                // the pages panel: a pages list, then a second page
+                w.UpdateLayout();
+                Click(ButtonCalled(view, "Pages"));
+                w.UpdateLayout();
+                Click(ButtonCalled(view, "Convert to a card with pages"));
+                Assert.That(view.Status, Is.EqualTo("The card now has pages (format version 3): everything is on page 1. Download card to keep it."));
+                Assert.That(view.Session.Editor.Root.Pages!.Count, Is.EqualTo(1));
+                PagesPanel panel = Above<PagesPanel>(ButtonCalled(view, "Add a page"));
+                panel.TitleField.Text = "Bus drivers";
+                Click(ButtonCalled(view, "Add a page"));
+                Assert.That(view.Status, Does.StartWith("Added page ").And.EndWith(". Chips placed now go on it."), view.Status);
+                Assert.That(view.Session.Editor.Root.Pages!.Count, Is.EqualTo(2));
+                Assert.That(view.Session.Editor.Root.Pages[1].Title, Is.EqualTo("Bus drivers"));
+
+                // no part picked: said, nothing changed
+                panel.PageField.Text = "2";
+                Click(ButtonCalled(view, "Put the picked part on this page"));
+                Assert.That(view.Status, Is.EqualTo("Pick a part on the drawing first."));
+
+                // the new sheet has a name to be handed over under
+                Click(ButtonCalled(view, "Download card"));
+                await view.Work;
+                Assert.That(data.DownloadName, Is.EqualTo("new-design.rsc"), view.Status);
+                w.Close();
+            }
+            finally
+            {
+                data.Remove();
+            }
+        }
+
+        [AvaloniaTest]
+        public async Task PutThePickedPartOnAPage_MovesIt()
+        {
+            FolderPageData data = new("?card=" + Card1050);
+            try
+            {
+                Window w = await ShowAsync(data);
+                MainView view = (MainView)w.Content!;
+                ((ToggleButton)ButtonCalled(view, "Edit")).IsChecked = true;
+                PagesPanel panel = view.OpenPages()!;
+                w.UpdateLayout();
+                panel.TitleField.Text = "Second page";
+                Click(ButtonCalled(view, "Add a page"));
+                string second = view.Session!.Editor.Root.Pages![1].Id;
+                view.Session.SetPage(0);
+                string reference = view.Session.Editor.Root.Parts[0].Ref;
+                view.Session.Select("part:" + reference);
+
+                panel.PageField.Text = second;
+                w.UpdateLayout();
+                Click(ButtonCalled(view, "Put the picked part on this page"));
+                Assert.That(view.Status, Does.StartWith(reference + " is on page " + second + " now."), view.Status);
+                Assert.That(CardPages.PartPages(view.Session.Editor.Root)[reference], Is.EqualTo(second));
+                w.Close();
+            }
+            finally
+            {
+                data.Remove();
+            }
+        }
+
+        [AvaloniaTest]
         public async Task ZoomInAndZoomOut_ChangeTheDrawingsZoom()
         {
             FolderPageData data = new("?card=" + Card1050);

@@ -14,10 +14,96 @@ namespace RetroSchematic.Desktop.Controls
     /// <summary>
     /// The edit actions that need no dialog, with the words for the status line: turn the picked
     /// chip, fix the picked signal's wire path or route it automatically again, dissolve a block,
-    /// move a port of a block, and split a card's crowded pages. One copy for the desktop window and the web page.
+    /// move a port of a block, split a card's crowded pages, give a sheet a pages list, add a page
+    /// and put the picked part on another page. One copy for the desktop window and the web page.
     /// </summary>
     public static class EditActions
     {
+        /// <summary>
+        /// Gives a sheet a pages list, with everything on page 1.
+        /// </summary>
+        /// <param name="session">
+        /// The sheet shown.
+        /// </param>
+        /// <param name="keep">
+        /// How the change is kept, as the program says it: "Save" or "Download card".
+        /// </param>
+        /// <returns>
+        /// What was done, or why it was refused.
+        /// </returns>
+        public static string ConvertToPages(SheetSession session, string keep)
+        {
+            try
+            {
+                return session.Editor.ConvertToPages()
+                    ? "The card now has pages (format version 3): everything is on page 1. " + keep + " to keep it."
+                    : "The card has pages already.";
+            }
+            catch (SheetEditException ex)
+            {
+                return ex.Message;
+            }
+        }
+
+        /// <summary>
+        /// Adds a page to a card with pages.
+        /// </summary>
+        /// <param name="session">
+        /// The sheet shown.
+        /// </param>
+        /// <param name="title">
+        /// The new page's title, as in its title block.
+        /// </param>
+        /// <param name="drawnPage">
+        /// The drawn page to show now (the new page), or -1 when none was added.
+        /// </param>
+        /// <returns>
+        /// What was done, or why it was refused.
+        /// </returns>
+        public static string AddPage(SheetSession session, string title, out int drawnPage)
+        {
+            drawnPage = -1;
+            try
+            {
+                string id = session.Editor.AddPage(title);
+                drawnPage = session.Pages?.FirstOfCardPage(id) ?? -1;
+                return "Added page " + id + ". Chips placed now go on it.";
+            }
+            catch (SheetEditException ex)
+            {
+                return ex.Message;
+            }
+        }
+
+        /// <summary>
+        /// Puts the picked part on another page of the card.
+        /// </summary>
+        /// <param name="session">
+        /// The sheet shown, with a part picked.
+        /// </param>
+        /// <param name="page">
+        /// The id of the page to put it on.
+        /// </param>
+        /// <returns>
+        /// What was done, or why it was refused; empty when no part is picked.
+        /// </returns>
+        public static string PartToPage(SheetSession session, string page)
+        {
+            if (!session.Selected.StartsWith("part:", StringComparison.Ordinal))
+                return "";
+            string reference = session.Selected.Substring(5);
+            try
+            {
+                System.Collections.Generic.List<string> dropped = session.Editor.SetPartPage(reference, page);
+                return reference + " is on page " + page + " now."
+                    + (dropped.Count == 0 ? "" : " Fixed wire paths dropped (they ended on the old page): " + string.Join(", ", dropped) + ".");
+            }
+            catch (SheetEditException ex)
+            {
+                return ex.Message;
+            }
+        }
+
         /// <summary>
         /// Draws the crowded pages of a card with pages as several drawn pages, or goes back to
         /// one drawn page for each original page. Kept in the card.

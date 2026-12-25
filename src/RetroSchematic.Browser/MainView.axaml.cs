@@ -114,6 +114,12 @@ namespace RetroSchematic.Browser
         private readonly Button _layouts = new() { Content = "Layouts", VerticalAlignment = VerticalAlignment.Center, IsEnabled = false };
         private LayoutsPanel? _layoutsPanel;
 
+        // the page actions of edit mode, in a panel under the drawing
+        private readonly Button _pages = new() { Content = "Pages", VerticalAlignment = VerticalAlignment.Center, IsEnabled = false };
+
+        // a new, empty sheet (the desktop program's File > New)
+        private readonly Button _new = new() { Content = "New", VerticalAlignment = VerticalAlignment.Center };
+
         // the card overview (the desktop program's Overview view): the card's pages, each a button
         private readonly Button _overview = new() { Content = "Overview", VerticalAlignment = VerticalAlignment.Center, IsEnabled = false };
         private StackPanel? _overviewPanel;
@@ -416,7 +422,9 @@ namespace RetroSchematic.Browser
             Tools.AddGroup("Card", false, _boardFacts, _export, _layouts);
             ToolTip.SetTip(_layouts, "The sheet's layouts: show another set of places for the parts and wires, or add, copy, rename or delete one");
             _layouts.Click += OnLayouts;
-            Tools.AddGroup("Card", false, _overview);
+            Tools.AddGroup("Card", false, _overview, _pages);
+            ToolTip.SetTip(_pages, "Give the sheet a pages list, add a page, or put the picked part on another page");
+            _pages.Click += OnPages;
             ToolTip.SetTip(_overview, "The card's pages, each with its count of chips and parts and the original page it was read from; click one to draw it");
             _overview.Click += OnOverview;
             ToolTip.SetTip(_export, "The drawing as an SVG or PNG picture, or the card for KiCad, Logisim or Verilog: a file in the browser's downloads");
@@ -485,7 +493,13 @@ namespace RetroSchematic.Browser
             ToolTip.SetTip(_grid, "Draw the board's grid on the photo: column numbers and row letters");
             ToolTip.SetTip(_corners, "Draw the board's outline on the photo: the four corners the chip boxes are placed from");
             Tools.AddGroup("Zoom", false, _fit, _zoomIn, _zoomOut);
-            Tools.AddGroup("File", false, _openFile);
+            Tools.AddGroup("File", false, _new, _openFile);
+            ToolTip.SetTip(_new, "Start a new, empty sheet: for any machine, or a card for the NORD-10 or the ND-100 bus");
+            MenuFlyout newMenu = new();
+            newMenu.Items.Add(ExportItem("New sheet", OnNewSheet));
+            newMenu.Items.Add(ExportItem("New NORD-10 card", OnNewNord10));
+            newMenu.Items.Add(ExportItem("New ND-100 card", OnNewNd100));
+            _new.Flyout = newMenu;
             ToolTip.SetTip(_zoomIn, "Zoom in on the middle of the drawing or picture");
             ToolTip.SetTip(_zoomOut, "Zoom out from the middle of the drawing or picture");
             ToolTip.SetTip(_openFile, "Open a card file from this computer, such as one saved earlier with Download card");
@@ -1100,6 +1114,7 @@ namespace RetroSchematic.Browser
             _newBus.IsEnabled = editing;
             _makeBlock.IsEnabled = editing;
             _boardFacts.IsEnabled = editing;
+            _pages.IsEnabled = editing;
             // the row lines shown are a suggestion until stored: with the grid on a component-side photo, in edit mode
             _acceptRows.IsEnabled = photo && on && _grid.IsChecked == true && _shownPhoto!.Side == BoardSide.Component && !_photoEdit.RowsStored;
             bool card = _session != null && drawing;
@@ -1743,6 +1758,72 @@ namespace RetroSchematic.Browser
         private void OnLayouts(object? sender, RoutedEventArgs e) => OpenLayouts();
 
         private void OnOverview(object? sender, RoutedEventArgs e) => OpenOverview();
+
+        private void OnPages(object? sender, RoutedEventArgs e) => OpenPages();
+
+        /// <summary>
+        /// Opens the pages panel under the drawing (the Pages button, edit mode).
+        /// </summary>
+        /// <returns>
+        /// The panel, or null when no card is shown or changes are not taken.
+        /// </returns>
+        internal PagesPanel? OpenPages()
+        {
+            if (_session == null || _session.Editor.ReadOnly)
+                return null;
+            PagesPanel panel = new(_session);
+            panel.Said += OnPagesSaid;
+            panel.Closed += EndAsking;
+            Ask("Pages - " + _session.Editor.Root.Sheet.Id, panel);
+            return panel;
+        }
+
+        // a page action was tried: the new page is shown, the tabs and buttons follow, and the
+        // words go on the status line last (showing a page writes there too)
+        private void OnPagesSaid(string text, int drawnPage)
+        {
+            if (drawnPage >= 0 && _session != null)
+                _session.SetPage(drawnPage);
+            FillPageTabs();
+            ShowEditButtons();
+            Status = text;
+        }
+
+        private void OnNewSheet(object? sender, RoutedEventArgs e) => Track(NewSheetAsync(MachineBus.Unknown));
+
+        private void OnNewNord10(object? sender, RoutedEventArgs e) => Track(NewSheetAsync(MachineBus.Nord10));
+
+        private void OnNewNd100(object? sender, RoutedEventArgs e) => Track(NewSheetAsync(MachineBus.Nd100));
+
+        /// <summary>
+        /// Starts a new, empty sheet and switches edit mode on, as the desktop program's File >
+        /// New does. The sheet is the same (<see cref="SheetEditor.NewSheet"/>); here it gets a
+        /// file name at once, new-design.rsc, the name Download card hands it over under.
+        /// </summary>
+        /// <param name="bus">
+        /// Which machine bus the card is for; it picks the bus catalogues.
+        /// </param>
+        /// <returns>
+        /// A task that ends when the sheet is shown.
+        /// </returns>
+        internal async Task NewSheetAsync(MachineBus bus)
+        {
+            const string relative = "local/new-design.rsc";
+            string path = _root + "/sheets/" + relative;
+            Directory.CreateDirectory(Path.GetDirectoryName(path)!);
+            File.WriteAllText(path, NetlistReader.Write(SheetEditor.NewSheet("NEW", "New design", bus)));
+            try
+            {
+                await OpenCardAsync(relative);
+            }
+            catch (Exception ex) when (ex is NetlistException || ex is SheetEditException || ex is IOException)
+            {
+                Status = "The new sheet could not be made: " + ex.Message;
+                return;
+            }
+            _edit.IsChecked = true;
+            Status = "New sheet. Pick a chip to place." + (_session?.BusWarning == null ? "" : " " + _session.BusWarning);
+        }
 
         /// <summary>
         /// Opens the card overview under the drawing (the Overview button): the card's title, its
