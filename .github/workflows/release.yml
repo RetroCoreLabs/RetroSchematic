@@ -210,24 +210,18 @@ jobs:
           ls -la "$PKG" "$PKG/cli" "$BIN/models"
 
       # macOS only shows an icon for a .app bundle (RetroTerm does the same): Info.plist from
-      # src/packaging/macos/, and an .icns drawn from src/assets/RetroSchematic.svg at every size
-      # of the iconset, 16 to 1024.
+      # src/packaging/macos/, and the ready-made icon file src/assets/RetroSchematic.icns. The
+      # icon is not drawn here, so no drawing tool has to be installed on the build machine.
+      # src/assets/README.md says how the icon file is made again when the drawing changes.
       - name: macOS - finish RetroSchematic.app
         if: runner.os == 'macOS'
         run: |
           set -e
-          brew install librsvg
           app="$PKG/RetroSchematic.app"
           mkdir -p "$app/Contents/Resources"
           sed "s/__VERSION__/$VERSION/g" packaging/macos/Info.plist > "$app/Contents/Info.plist"
           plutil -lint "$app/Contents/Info.plist"
-          iconset=out/RetroSchematic.iconset
-          mkdir -p "$iconset"
-          for s in 16 32 128 256 512; do
-            rsvg-convert -w $s -h $s assets/RetroSchematic.svg -o "$iconset/icon_${s}x${s}.png"
-            rsvg-convert -w $((s*2)) -h $((s*2)) assets/RetroSchematic.svg -o "$iconset/icon_${s}x${s}@2x.png"
-          done
-          iconutil -c icns "$iconset" -o "$app/Contents/Resources/RetroSchematic.icns"
+          cp assets/RetroSchematic.icns "$app/Contents/Resources/RetroSchematic.icns"
           ls -la "$app/Contents" "$app/Contents/Resources"
 
       # The SDK signs a macOS program when it is published on a Mac; this signs the three again

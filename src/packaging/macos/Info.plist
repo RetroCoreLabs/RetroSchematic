@@ -5,8 +5,8 @@
      replaces __VERSION__ with the version from the tag.
 
      CFBundleExecutable is the file in Contents/MacOS/ that macOS starts (the viewer), and
-     CFBundleIconFile is RetroSchematic.icns in Contents/Resources/, which the workflow draws from
-     src/assets/RetroSchematic.svg. Without the bundle and this file a macOS program has no icon:
+     CFBundleIconFile is RetroSchematic.icns in Contents/Resources/, which the workflow copies from
+     src/assets/RetroSchematic.icns (made from the drawing src/assets/RetroSchematic.svg). Without the bundle and this file a macOS program has no icon:
      Finder and the Dock only read an icon out of a .app.
 
      The bundle identifier is reverse-DNS on the GitHub Pages host, because there is no domain of
