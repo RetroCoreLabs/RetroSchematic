@@ -435,6 +435,12 @@ namespace RetroSchematic.Tests
                 else
                     wrong.Add(e.Part + " at " + at.X + "," + at.Y + " " + at.Side + ": checked " + key + ", settled " + e.Pin + " (read " + e.Text + ", sure " + e.Sure.ToString("0.00", System.Globalization.CultureInfo.InvariantCulture) + ")");
             }
+            // the pictures cut for a pin-number network: one for each end, in the same order
+            List<byte[]> crops = PinNumberReader.Crops(page, r.Wires);
+            Assert.That(crops.Count, Is.EqualTo(r.Ends.Count));
+            for (int i = 0; i < crops.Count; i++)
+                Assert.That(crops[i].Length, Is.EqualTo(PinNumberReader.CropWidth * PinNumberReader.CropHeight));
+
             TestContext.Out.WriteLine("wire ends on boxes with a part " + ends + ", of them with a checked pin number near " + withKey);
             TestContext.Out.WriteLine("read right with nothing else known " + textRight + "; settled " + settled + ", right " + right + ", wrong " + (settled - right) + "; not settled " + open);
             // a Dictionary has no index to loop over

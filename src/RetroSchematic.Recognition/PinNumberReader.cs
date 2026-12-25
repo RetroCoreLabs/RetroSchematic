@@ -36,6 +36,16 @@ namespace RetroSchematic.Recognition
         private const int Across = 32;
 
         /// <summary>
+        /// The width of the picture cut at a wire end for the pin-number network.
+        /// </summary>
+        public const int CropWidth = 64;
+
+        /// <summary>
+        /// The height of the picture cut at a wire end for the pin-number network.
+        /// </summary>
+        public const int CropHeight = 48;
+
+        /// <summary>
         /// Reads the number at every wire end that lies on a box.
         /// </summary>
         /// <param name="page">
@@ -104,6 +114,62 @@ namespace RetroSchematic.Recognition
                 readings.Add(new PinNumberReading(picked[k].Wire, picked[k].End, n, chances));
             }
             return readings;
+        }
+
+        /// <summary>
+        /// Cuts the picture of the place where the pin number stands, for every wire end on a
+        /// box, in the order <see cref="Read"/> gives its readings. The pictures are what a
+        /// pin-number network is trained on and reads.
+        /// </summary>
+        /// <param name="page">
+        /// The page the wires were found on.
+        /// </param>
+        /// <param name="wires">
+        /// The wires of the page.
+        /// </param>
+        /// <returns>
+        /// One picture for each end: <see cref="CropWidth"/> by <see cref="CropHeight"/> grey
+        /// values, row by row, 255 white, cut from the page at the analyser's scale. The wire
+        /// end lies at a fixed place in it for each side of the box.
+        /// </returns>
+        public static List<byte[]> Crops(GreyImage page, WireFinding wires)
+        {
+            GreyImage g = ImageOps.StretchContrast(page);
+            double size = PageAnalyser.LetterSize(g);
+            double f = Math.Clamp(PageAnalyser.TargetLetterSize / size, 0.33, 3.0);
+            if (Math.Abs(f - 1.0) <= 0.1)
+                f = 1.0;
+            if (f != 1.0)
+                g = ImageOps.Scale(g, f);
+            List<byte[]> crops = new();
+            for (int wi = 0; wi < wires.Wires.Count; wi++)
+            {
+                WireGroup wire = wires.Wires[wi];
+                for (int e = 0; e < wire.Ends.Count; e++)
+                {
+                    WireEnd end = wire.Ends[e];
+                    if (end.Box < 0)
+                        continue;
+                    int ex = (int)Math.Round(end.X * f), ey = (int)Math.Round(end.Y * f);
+                    // the corner of the picture: the number stands on the side the wire comes
+                    // from, above a wire that runs across and beside one that runs up or down
+                    int x0 = end.Side == 'L' ? ex - 56 : end.Side == 'R' ? ex - 8 : ex - 32;
+                    int y0 = end.Side == 'T' ? ey - 40 : end.Side == 'B' ? ey - 8 : ey - 36;
+                    byte[] crop = new byte[CropWidth * CropHeight];
+                    for (int y = 0; y < CropHeight; y++)
+                    {
+                        for (int x = 0; x < CropWidth; x++)
+                        {
+                            int px = x0 + x, py = y0 + y;
+                            crop[(y * CropWidth) + x] = px >= 0 && px < g.Width && py >= 0 && py < g.Height
+                                ? g.Pixels[(py * g.Width) + px]
+                                : (byte)255;
+                        }
+                    }
+                    crops.Add(crop);
+                }
+            }
+            return crops;
         }
 
         // The digit pieces of the number at a wire end: the pieces in the window beside the end,

@@ -25,7 +25,12 @@ one). Nothing of it is written into a card. In this order:
    that another wire end of the same part reads too. The letter network was trained on position codes and chip types, not on pin
    numbers; the checked pin numbers are 404 on one card (1002). More checked pin numbers are
    needed before a network for them can be trained and tested on a card it has not seen:
-   check the 769 of card 3094 and the pin boxes of two more cards in the window.
+   check the 769 of card 3094 and the pin boxes of two more cards in the window. A first
+   network was trained without checked data (tools/recognition/scripts/pinnum.py, on the
+   pins the wire reader settles itself on 119 cards): on cards kept out it agrees with the
+   wire reader at 88 % of the ends, and nothing independent measures it where the letter
+   network fails, so it is not in the program. `retroschematic read-wires --crops` writes
+   the pictures it trains on.
 3. Signal names at open wire ends. Read the names on wires that run up and down too; read the
    number in the circle of a backplane pin (the circle is joined to the wire, the digits in
    it are loose); train the letter network on names (M read as H, D as O are the common

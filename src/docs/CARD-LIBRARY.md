@@ -231,6 +231,9 @@ fits") gives nothing.
 
 `read_wires` (and `retroschematic read-wires <sheet> [source] [--ends <out.tsv>]`) reads the
 wires of an original page once the chips are placed. It changes nothing in the card: it reports.
+The command can also write one line per wire end (`--ends`) and the picture of the place
+where the pin number stands at each of those ends (`--crops`), for looking at the readings
+and for training a network (tools/recognition/scripts/pinnum.py).
 
 - The wire finder takes the straight horizontal and vertical lines outside the chip and gate
   boxes and joins them at corners, at T joints, and at crossings that carry a dot. Two lines

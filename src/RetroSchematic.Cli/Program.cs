@@ -45,10 +45,11 @@ namespace RetroSchematic.Cli
             "retroschematic place-checked <sheet>                     make a part for every chip position whose checked boxes on the\n" +
             "    original pages agree on one chip type the catalogue has, and tie the boxes to it; no wire is made;\n" +
             "    positions it cannot place are listed with the reason (docs/CARD-LIBRARY.md, \"From checked boxes to chips\")\n" +
-            "retroschematic read-wires <sheet> [source] [--ends <out.tsv>]  find the wires on the card's original pages (all, or one;\n" +
+            "retroschematic read-wires <sheet> [source] [--ends <out.tsv>] [--crops <out.bin>]  find the wires on the card's original pages (all, or one;\n" +
             "    1 = first) and settle the chip pin at each wire end from the number written beside it; prints what was found\n" +
             "    and the pins each wire joins; changes nothing in the sheet. --ends writes one line per wire end (tabs between\n" +
-            "    the fields) for looking at the readings and for training (docs/CARD-LIBRARY.md, \"Reading the wires\")\n" +
+            "    the fields) for looking at the readings and for training (docs/CARD-LIBRARY.md, \"Reading the wires\");\n" +
+            "    --crops writes the picture of the pin-number place at each of those ends (64 by 48 grey values each, in the order of the lines)\n" +
             "retroschematic render <sheet.rsc> <out.svg> [nd|modern] [--theme <name>] [--no-buses] [--names slash|tilde|subscript]\n" +
             "    [--page <id>|all] [--split] [--as-original]\n" +
             "    draw it as SVG (default: nd symbols, the Light theme, buses drawn, /NAME for active low; a card with\n" +
@@ -816,10 +817,14 @@ namespace RetroSchematic.Cli
             string path = args[1];
             int only = 0;
             string? endsFile = null;
+            string? cropsFile = null;
+            using MemoryStream crops = new();
             for (int i = 2; i < args.Length; i++)
             {
                 if (args[i] == "--ends" && i + 1 < args.Length)
                     endsFile = args[++i];
+                else if (args[i] == "--crops" && i + 1 < args.Length)
+                    cropsFile = args[++i];
                 else if (!int.TryParse(args[i], NumberStyles.None, CultureInfo.InvariantCulture, out only) || only < 1)
                 {
                     Console.Error.Write(Help);
@@ -863,7 +868,15 @@ namespace RetroSchematic.Cli
                     return 1;
                 }
                 System.Collections.Generic.List<WirePart> parts = WireReader.PartsOf(netlist, s, catalog);
-                WireReading r = WireReader.Read(GreyImage.FromEncoded(picture), parts, analyser);
+                GreyImage page = GreyImage.FromEncoded(picture);
+                WireReading r = WireReader.Read(page, parts, analyser);
+                if (cropsFile != null)
+                {
+                    // one picture per line of the table, in the same order
+                    System.Collections.Generic.List<byte[]> cut = PinNumberReader.Crops(page, r.Wires);
+                    for (int i = 0; i < cut.Count; i++)
+                        crops.Write(cut[i], 0, cut[i].Length);
+                }
                 for (int i = 0; i < r.Ends.Count; i++)
                 {
                     WirePinEnd end = r.Ends[i];
@@ -899,6 +912,8 @@ namespace RetroSchematic.Cli
             }
             if (endsFile != null)
                 File.WriteAllText(endsFile, table.ToString());
+            if (cropsFile != null)
+                File.WriteAllBytes(cropsFile, crops.ToArray());
             return 0;
         }
 

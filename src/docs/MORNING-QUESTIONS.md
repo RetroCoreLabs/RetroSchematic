@@ -61,6 +61,11 @@ type and that rule serves it, the chip is now placed: 179 more chips on 28 cards
 What the answer changes: the order. Either the most used types first (most chips placed per
 file), or the types that finish whole cards first.
 
+One more thing to settle there: a type with a letter after the number (74LS163A on 16
+positions, 74LS257A on 8, 8820A on 69) is not served from the file without the letter
+(74163, 8820). Whether the part with the letter has the same pins has to be read in its
+datasheet, type by type; nothing was assumed.
+
 ## 6. The 63 cards whose boxes are not all checked were not touched
 
 Those cards hold 6,389 chip and gate boxes that nobody has checked. Checking them means
