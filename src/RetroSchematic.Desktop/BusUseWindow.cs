@@ -7,12 +7,11 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
-using System.Text;
 using System.Threading.Tasks;
 using Avalonia.Controls;
-using Avalonia.Layout;
-using Avalonia.Media;
+using Avalonia.Interactivity;
 using Avalonia.Platform.Storage;
+using RetroSchematic.Desktop.Controls;
 using RetroSchematic.Model;
 using RetroSchematic.Render;
 
@@ -24,21 +23,23 @@ namespace RetroSchematic.Desktop
     /// card's blocks, with what the pin does. Clicking a chip opens its card, goes into its block
     /// and picks it. The list can be saved as a Markdown report.
     /// </summary>
-    public sealed class BusUseWindow : Window
+    /// <remarks>
+    /// <para>
+    /// The window is a frame: its content is <see cref="BusUsePanel"/>, which the web page shows
+    /// too. The window gives the panel what a desktop program has: the main window's named
+    /// commands and a place on disk for the report.
+    /// </para>
+    /// </remarks>
+    public sealed class BusUseWindow : Window, IBusUseHost
     {
         private readonly MainWindow _main;
-        private readonly ComboBox _bus = new() { Width = 220 };
-        private readonly ListBox _signals = UiFonts.Mono(new ListBox());
-        private readonly ListBox _chips = UiFonts.Mono(new ListBox());
-        private readonly TextBlock _status = new() { TextWrapping = TextWrapping.Wrap };
-        private readonly List<BusSignalUse> _all = new();
-        private readonly List<BusSignalUse> _shown = new();
+        private readonly BusUsePanel _panel;
 
         /// <summary>
-        /// Opens over the main window and reads every card.
+        /// Builds the window and reads the cards.
         /// </summary>
         /// <param name="main">
-        /// The main window, used to show a chip that is clicked.
+        /// The main window: its open sheet, its catalogue, and where a clicked chip is shown.
         /// </param>
         public BusUseWindow(MainWindow main)
         {
@@ -48,173 +49,93 @@ namespace RetroSchematic.Desktop
             Width = 1100;
             Height = 820;
             this.Bind(BackgroundProperty, this.GetResourceObservable("UiWindowBrush"));
-
-            _bus.ItemsSource = new[] { "All buses", "ND-100 (plugs A, B, C)", "NORD-10 (edge fingers)" };
-            _bus.SelectedIndex = 0;
-            _bus.SelectionChanged += (s, e) => Fill();
-            Button save = new() { Content = "Save report as Markdown..." };
-            _main.Bind("ui.bus-use.save-report", save, async (s, e) => await SaveReport());
-            Button reload = new() { Content = "Read the cards again" };
-            _main.Bind("ui.bus-use.read-again", reload, (s, e) => Load());
-            StackPanel bar = new() { Orientation = Orientation.Horizontal, Spacing = 10, Margin = new Avalonia.Thickness(10) };
-            bar.Children.Add(_bus);
-            bar.Children.Add(reload);
-            bar.Children.Add(save);
+            _panel = new BusUsePanel(this);
+            Content = _panel;
             // the buttons carry the main window's named commands while this window is open
-            Closed += (s, e) => _main.Unbind(save, reload);
-
-            _signals.SelectionChanged += (s, e) => ShowChips();
-            _chips.DoubleTapped += (s, e) => GoToChip();
-            _chips.Tapped += (s, e) => GoToChip();
-
-            Grid grid = new() { RowDefinitions = new RowDefinitions("Auto,Auto,*,Auto,*,Auto"), Margin = new Avalonia.Thickness(10, 0, 10, 10) };
-            TextBlock head1 = new() { Text = "Signals: card, label as printed, backplane pin(s), bus catalogue name, D = the card drives it, R = the card reads it", Margin = new Avalonia.Thickness(0, 4) };
-            TextBlock head2 = new() { Text = "Chip pins of the picked signal (click one to show it on its card): block, part, type, pin, pin name, what it does", Margin = new Avalonia.Thickness(0, 8, 0, 4) };
-            Grid.SetRow(bar, 0);
-            Grid.SetRow(head1, 1);
-            Grid.SetRow(_signals, 2);
-            Grid.SetRow(head2, 3);
-            Grid.SetRow(_chips, 4);
-            Grid.SetRow(_status, 5);
-            grid.Children.Add(bar);
-            grid.Children.Add(head1);
-            grid.Children.Add(_signals);
-            grid.Children.Add(head2);
-            grid.Children.Add(_chips);
-            grid.Children.Add(_status);
-            Content = grid;
-            Load();
+            Closed += (s, e) => _panel.Release();
         }
 
         /// <summary>
-        /// The signals of every card read, before the bus filter.
+        /// Gets every signal found, all cards and buses.
         /// </summary>
-        public IReadOnlyList<BusSignalUse> All => _all;
+        public IReadOnlyList<BusSignalUse> All => _panel.All;
 
         /// <summary>
-        /// The lines in the signal list, as shown.
+        /// Gets the signals listed now (after the bus filter).
         /// </summary>
-        public IReadOnlyList<BusSignalUse> Shown => _shown;
+        public IReadOnlyList<BusSignalUse> Shown => _panel.Shown;
 
         /// <summary>
-        /// The status line text.
+        /// Gets the status line's text.
         /// </summary>
-        public string Status => _status.Text ?? "";
+        public string Status => _panel.Status;
+
+        /// <inheritdoc/>
+        SheetSession? IBusUseHost.Session => _main.Session;
+
+        /// <inheritdoc/>
+        string? IBusUseHost.CatalogFolder => ChipCatalog.Find(AppContext.BaseDirectory);
 
         /// <summary>
-        /// Picks the bus filter: 0 all, 1 ND-100, 2 NORD-10.
+        /// Picks the bus filter.
         /// </summary>
         /// <param name="index">
-        /// The filter.
+        /// 0 = all buses, 1 = ND-100, 2 = NORD-10.
         /// </param>
-        public void PickBus(int index) => _bus.SelectedIndex = index;
+        public void PickBus(int index) => _panel.PickBus(index);
 
         /// <summary>
-        /// Reads every card: the sheets under the repository's <c>sheets</c> folder, and the open
-        /// sheet as it is on screen (unsaved edits included). When one card is in several files
-        /// (2A50 with and without blocks), the file with the shortest name is used and the status
-        /// line says so.
+        /// Reads the cards and fills the list.
         /// </summary>
-        public void Load()
-        {
-            _all.Clear();
-            StringBuilder note = new();
-            SheetSession? open = _main.Session;
-            string? catalogFolder = open?.Editor.Catalog?.Folder ?? ChipCatalog.Find(AppContext.BaseDirectory);
-            ChipCatalog? catalog = catalogFolder == null ? null : new ChipCatalog(catalogFolder);
-            // the library beside the catalogue, with the open sheet as it is on screen in place
-            // of its file (BusUse.OfLibrary, shared with the MCP server)
-            _all.AddRange(BusUse.OfLibrary(CardLibrary.FolderBeside(catalogFolder), catalog, open?.Editor.Root, open?.SheetPath, note, out int cardCount));
-            _status.Text = cardCount + " card(s), " + _all.Count + " backplane signals. " + note;
-            Fill();
-        }
-
-        private void Fill()
-        {
-            _shown.Clear();
-            List<string> lines = new();
-            int pick = _bus.SelectedIndex;
-            for (int i = 0; i < _all.Count; i++)
-            {
-                BusSignalUse u = _all[i];
-                if ((pick == 1 && u.Bus != MachineBus.Nd100) || (pick == 2 && u.Bus != MachineBus.Nord10))
-                    continue;
-                _shown.Add(u);
-                lines.Add(string.Format(System.Globalization.CultureInfo.InvariantCulture, "{0,-6} {1,-12} {2,-22} {3,-12} {4}{5}",
-                    u.Card, u.Signal, string.Join(" ", u.BackplanePins), u.CatalogueName ?? "", u.Driven ? "D" : "-", u.Received ? "R" : "-"));
-            }
-            _signals.ItemsSource = lines;
-            _chips.ItemsSource = Array.Empty<string>();
-        }
-
-        private void ShowChips()
-        {
-            int i = _signals.SelectedIndex;
-            if (i < 0 || i >= _shown.Count)
-            {
-                _chips.ItemsSource = Array.Empty<string>();
-                return;
-            }
-            List<string> lines = new();
-            BusSignalUse u = _shown[i];
-            for (int k = 0; k < u.Chips.Count; k++)
-            {
-                BusChipPin c = u.Chips[k];
-                lines.Add(string.Format(System.Globalization.CultureInfo.InvariantCulture, "{0,-28} {1,-7} {2,-12} {3,-4} {4,-7} {5}",
-                    c.Path.Length == 0 ? "(top)" : c.Path, c.Part, c.Type + (c.ReadFrom != null ? "*" : ""), c.Pin, c.PinName, BusUse.RoleText(c)));
-            }
-            if (u.Chips.Count == 0)
-                lines.Add("No chip pin on this signal (a supply, or not read yet).");
-            _chips.ItemsSource = lines;
-        }
+        public void Load() => _panel.Load();
 
         /// <summary>
-        /// Shows the picked chip on its card in the main window.
+        /// Opens the picked chip's card, goes into its block and picks the chip.
         /// </summary>
-        public void GoToChip()
-        {
-            int i = _signals.SelectedIndex, k = _chips.SelectedIndex;
-            if (i < 0 || i >= _shown.Count || k < 0 || k >= _shown[i].Chips.Count)
-                return;
-            BusSignalUse u = _shown[i];
-            _main.ShowBusChip(u.SheetFile, u.Chips[k].Path, u.Chips[k].Part);
-        }
+        public void GoToChip() => _panel.GoToChip();
 
         /// <summary>
-        /// Picks a signal and one of its chips (for tests and for keyboard use).
+        /// Picks a signal and one of its chip pins.
         /// </summary>
         /// <param name="signal">
-        /// The index in <see cref="Shown"/>.
+        /// The signal's place in the list shown.
         /// </param>
         /// <param name="chip">
-        /// The index in its chip list.
+        /// The chip pin's place in the signal's list.
         /// </param>
-        public void Pick(int signal, int chip)
-        {
-            _signals.SelectedIndex = signal;
-            _chips.SelectedIndex = chip;
-        }
+        public void Pick(int signal, int chip) => _panel.Pick(signal, chip);
 
-        private async Task SaveReport()
+        /// <inheritdoc/>
+        void IBusUseHost.BindButton(Button button, string command, EventHandler<RoutedEventArgs> click)
+            => _main.Bind(command, button, (s, e) => click(s, e));
+
+        /// <inheritdoc/>
+        void IBusUseHost.UnbindButtons(Control[] buttons) => _main.Unbind(buttons);
+
+        /// <inheritdoc/>
+        void IBusUseHost.ShowBusChip(string sheetFile, string path, string part) => _main.ShowBusChip(sheetFile, path, part);
+
+        /// <inheritdoc/>
+        async Task<string?> IBusUseHost.SaveReportAsync(string suggestedName, string markdown)
         {
             IStorageFile? file = await StorageProvider.SaveFilePickerAsync(new FilePickerSaveOptions
             {
                 Title = "Save the bus use report",
-                SuggestedFileName = "BUS-USE.md",
+                SuggestedFileName = suggestedName,
                 DefaultExtension = "md",
                 FileTypeChoices = new[] { new FilePickerFileType("Markdown") { Patterns = new[] { "*.md" } } },
             });
             string? path = file?.TryGetLocalPath();
             if (path == null)
-                return;
+                return null;
             try
             {
-                File.WriteAllText(path, BusUse.ToMarkdown(new List<BusSignalUse>(_shown)));
-                _status.Text = "Saved " + path;
+                File.WriteAllText(path, markdown);
+                return "Saved " + path;
             }
             catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException)
             {
-                _status.Text = "Could not save " + path + ": " + ex.Message;
+                return "Could not save " + path + ": " + ex.Message;
             }
         }
     }

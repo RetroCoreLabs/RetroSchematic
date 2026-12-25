@@ -1029,6 +1029,58 @@ namespace RetroSchematic.Desktop.Tests
         }
 
         [AvaloniaTest]
+        public async Task BusUse_ReadsEveryCard_AndAClickOnAChipOpensItsCard()
+        {
+            FolderPageData data = new("?card=" + Card1050);
+            try
+            {
+                Window w = await ShowAsync(data);
+                MainView view = (MainView)w.Content!;
+                BusUsePanel panel = (await view.OpenBusUseAsync())!;
+                Assert.That(view.Status, Does.StartWith("Bus use: ").And.Contain(" card(s), ").And.Contain(" backplane signals."), view.Status);
+                bool nd100 = false, nord10 = false;
+                for (int i = 0; i < panel.All.Count; i++)
+                {
+                    nd100 |= panel.All[i].Bus == MachineBus.Nd100;
+                    nord10 |= panel.All[i].Card == "2A50";
+                }
+                Assert.That(nd100 && nord10, Is.True, "cards of both buses are read: " + panel.Status);
+
+                // a chip pin of a card that is not the one shown: its card is opened and the chip picked
+                panel.PickBus(1);
+                int signal = -1;
+                for (int i = 0; i < panel.Shown.Count && signal < 0; i++)
+                {
+                    Assert.That(panel.Shown[i].Bus, Is.EqualTo(MachineBus.Nd100));
+                    if (panel.Shown[i].Chips.Count > 0)
+                        signal = i;
+                }
+                Assert.That(signal, Is.GreaterThanOrEqualTo(0), "an ND-100 card has a bus signal that reaches a chip");
+                BusChipPin chip = panel.Shown[signal].Chips[0];
+                SheetSession before = view.Session!;
+                panel.Pick(signal, 0);
+                panel.GoToChip();
+                await view.Work;
+                Assert.That(view.Session, Is.Not.SameAs(before), view.Status);
+                Assert.That(view.Session!.SheetPath!.Replace('\\', '/'), Is.EqualTo(panel.Shown[signal].SheetFile.Replace('\\', '/')));
+                Assert.That(view.Session.Selected, Is.EqualTo("part:" + chip.Part));
+                Assert.That(view.Status, Does.StartWith("Bus use: part " + chip.Part), view.Status);
+
+                // the report is about all cards: it is still there, and its report is handed over
+                w.UpdateLayout();
+                Click(ButtonCalled(view, "Save report as Markdown..."));
+                Assert.That(data.DownloadName, Is.EqualTo("BUS-USE.md"));
+                Assert.That(data.DownloadText, Does.StartWith("# Backplane bus use per card").And.Contain(panel.Shown[signal].Card));
+                Assert.That(panel.Status, Is.EqualTo("BUS-USE.md handed to the browser as a download."));
+                w.Close();
+            }
+            finally
+            {
+                data.Remove();
+            }
+        }
+
+        [AvaloniaTest]
         public async Task ZoomInAndZoomOut_ChangeTheDrawingsZoom()
         {
             FolderPageData data = new("?card=" + Card1050);

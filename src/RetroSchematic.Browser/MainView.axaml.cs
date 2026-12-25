@@ -53,7 +53,7 @@ namespace RetroSchematic.Browser
     /// <see cref="NavHistory"/>) and by <see cref="SideRows"/>, as in the desktop window.
     /// </para>
     /// </remarks>
-    internal sealed partial class MainView : UserControl, ISimulationHost, IDrawingMenuHost, IBoardPanelHost, IPhotoEditHost
+    internal sealed partial class MainView : UserControl, ISimulationHost, IDrawingMenuHost, IBoardPanelHost, IPhotoEditHost, IBusUseHost
     {
         // where the data comes from (the web server in a browser, the repository's files in a test)
         private readonly IPageData _data;
@@ -113,6 +113,10 @@ namespace RetroSchematic.Browser
         // the sheet's layouts (the desktop program's Layout menu), in a panel under the drawing
         private readonly Button _layouts = new() { Content = "Layouts", VerticalAlignment = VerticalAlignment.Center, IsEnabled = false };
         private LayoutsPanel? _layoutsPanel;
+
+        // the report of bus use over all cards (the desktop program's Bus use window), under the drawing
+        private readonly Button _busUse = new() { Content = "Bus use", VerticalAlignment = VerticalAlignment.Center };
+        private BusUsePanel? _busUsePanel;
 
         // the page actions of edit mode, in a panel under the drawing
         private readonly Button _pages = new() { Content = "Pages", VerticalAlignment = VerticalAlignment.Center, IsEnabled = false };
@@ -493,7 +497,9 @@ namespace RetroSchematic.Browser
             ToolTip.SetTip(_grid, "Draw the board's grid on the photo: column numbers and row letters");
             ToolTip.SetTip(_corners, "Draw the board's outline on the photo: the four corners the chip boxes are placed from");
             Tools.AddGroup("Zoom", false, _fit, _zoomIn, _zoomOut);
-            Tools.AddGroup("File", false, _new, _openFile);
+            Tools.AddGroup("File", false, _new, _openFile, _busUse);
+            ToolTip.SetTip(_busUse, "Bus use, all cards: every backplane signal each card uses and the chip pins it reaches. Fetches every card first");
+            _busUse.Click += OnBusUse;
             ToolTip.SetTip(_new, "Start a new, empty sheet: for any machine, or a card for the NORD-10 or the ND-100 bus");
             MenuFlyout newMenu = new();
             newMenu.Items.Add(ExportItem("New sheet", OnNewSheet));
@@ -746,8 +752,10 @@ namespace RetroSchematic.Browser
             // the plot lists this card's signals, the bus panel starts on this card's bus
             _plot?.Reload();
             _busPanel?.Reload();
-            // a panel that asks for something asks about the card before
-            EndAsking();
+            // a panel that asks for something asks about the card before; the bus use report is
+            // about all cards and stays (a click on one of its chips opens that chip's card)
+            if (_busUsePanel == null)
+                EndAsking();
             // the board information shown belongs to the card before
             _boardInfo.Hide();
             // and so do the block ticks: a card just opened shows its drawing, not the whole-card plane
@@ -1136,7 +1144,7 @@ namespace RetroSchematic.Browser
             _showBuses.IsEnabled = card;
             // a panel that asks for a change goes when changes are not taken any more; the layouts
             // panel stays while the drawing is in view, since a layout is drawing only
-            if (!editing && ((_layoutsPanel == null && _overviewPanel == null) || !card))
+            if (!editing && ((_layoutsPanel == null && _overviewPanel == null && _busUsePanel == null) || !card))
                 EndAsking();
             // the bus panel follows what is picked and the bus's signals as they are now (the
             // desktop window brings it up to date at the same moments)
@@ -1476,6 +1484,8 @@ namespace RetroSchematic.Browser
             _boardPanel = null;
             _layoutsPanel = null;
             _overviewPanel = null;
+            _busUsePanel?.Release();
+            _busUsePanel = null;
             ShowSimArea();
         }
 
@@ -1760,6 +1770,124 @@ namespace RetroSchematic.Browser
         private void OnOverview(object? sender, RoutedEventArgs e) => OpenOverview();
 
         private void OnPages(object? sender, RoutedEventArgs e) => OpenPages();
+
+        private void OnBusUse(object? sender, RoutedEventArgs e) => Track(OpenBusUseAsync());
+
+        /// <summary>
+        /// Opens the bus use report under the drawing (the Bus use button). The report reads
+        /// every card, so the cards not fetched yet are fetched first; the status line counts them.
+        /// </summary>
+        /// <returns>
+        /// The panel, or null when the card list is not here yet.
+        /// </returns>
+        internal async Task<BusUsePanel?> OpenBusUseAsync()
+        {
+            if (_cardFiles.Count == 0)
+            {
+                Status = "The list of cards is not here yet.";
+                return null;
+            }
+            _busUse.IsEnabled = false;
+            int failed = 0;
+            string firstProblem = "";
+            try
+            {
+                for (int i = 0; i < _cardFiles.Count; i++)
+                {
+                    if (_cardFiles[i] is not string file)
+                        continue;
+                    string path = _root + "/sheets/" + file;
+                    if (File.Exists(path))
+                        continue;
+                    Status = "Bus use: fetching the cards, " + (i + 1).ToString(CultureInfo.InvariantCulture) + " of "
+                        + _cardFiles.Count.ToString(CultureInfo.InvariantCulture) + " ...";
+                    try
+                    {
+                        await FetchToFileAsync(path);
+                    }
+                    catch (Exception ex) when (ex is HttpRequestException || ex is IOException)
+                    {
+                        // the report is made of the cards that came; the status line says which did not
+                        failed++;
+                        if (firstProblem.Length == 0)
+                            firstProblem = file + ": " + ex.Message;
+                    }
+                }
+            }
+            finally
+            {
+                _busUse.IsEnabled = true;
+            }
+            BusUsePanel panel = new(this);
+            Button close = new() { Content = "Close", HorizontalAlignment = HorizontalAlignment.Right, Margin = new Thickness(10, 4, 10, 0) };
+            close.Click += OnBoardClose;
+            DockPanel all = new();
+            DockPanel.SetDock(close, Dock.Top);
+            all.Children.Add(close);
+            all.Children.Add(panel);
+            Ask("Bus use - all cards", all);
+            _busUsePanel = panel;
+            Status = failed == 0 ? "Bus use: " + panel.Status
+                : "Bus use: " + failed.ToString(CultureInfo.InvariantCulture) + " card(s) could not be fetched and are not in the report (" + firstProblem + ").";
+            return panel;
+        }
+
+        /// <inheritdoc/>
+        SheetSession? IBusUseHost.Session => _session;
+
+        /// <inheritdoc/>
+        string? IBusUseHost.CatalogFolder => _root + "/catalog";
+
+        /// <inheritdoc/>
+        void IBusUseHost.BindButton(Button button, string command, EventHandler<RoutedEventArgs> click) => button.Click += click;
+
+        /// <inheritdoc/>
+        void IBusUseHost.UnbindButtons(Control[] buttons)
+        {
+            // the page has no named commands: the buttons were never bound
+        }
+
+        /// <inheritdoc/>
+        void IBusUseHost.ShowBusChip(string sheetFile, string path, string part) => Track(ShowBusChipAsync(sheetFile, path, part));
+
+        /// <inheritdoc/>
+        Task<string?> IBusUseHost.SaveReportAsync(string suggestedName, string markdown)
+        {
+            _data.Download(suggestedName, markdown);
+            return Task.FromResult<string?>(suggestedName + " handed to the browser as a download.");
+        }
+
+        // A chip of the bus use report was clicked: its card is opened when another is shown, then
+        // the chip is shown inside its block and picked (BusUsePanel.ShowChip, as the desktop does).
+        private async Task ShowBusChipAsync(string sheetFile, string path, string part)
+        {
+            string wanted = sheetFile.Replace('\\', '/');
+            string shown = (_session?.SheetPath ?? "").Replace('\\', '/');
+            if (wanted.Length > 0 && !string.Equals(wanted, shown, StringComparison.OrdinalIgnoreCase))
+            {
+                string start = _root + "/sheets/";
+                if (!wanted.StartsWith(start, StringComparison.OrdinalIgnoreCase))
+                {
+                    Status = "Bus use: " + sheetFile + " is not one of the page's cards.";
+                    return;
+                }
+                try
+                {
+                    await OpenCardAsync(wanted.Substring(start.Length));
+                }
+                catch (Exception ex) when (ex is NetlistException || ex is SheetEditException || ex is IOException || ex is HttpRequestException)
+                {
+                    Status = "Bus use: the card could not be opened: " + ex.Message;
+                    return;
+                }
+            }
+            if (_session == null)
+                return;
+            _wholeCard.IsChecked = false;
+            _shows.SelectedIndex = 0;
+            Status = BusUsePanel.ShowChip(_session, path, part);
+            ShowEditButtons();
+        }
 
         /// <summary>
         /// Opens the pages panel under the drawing (the Pages button, edit mode).

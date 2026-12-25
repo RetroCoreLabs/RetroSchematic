@@ -226,26 +226,8 @@ namespace RetroSchematic.Desktop
             }
             if (_session == null)
                 return;
-            while (_session.LevelNames().Count > 1)
-                _session.LeaveInstance();
-            try
-            {
-                if (path.Length > 0)
-                {
-                    string[] steps = path.Split('/');
-                    for (int i = 0; i < steps.Length; i++)
-                        _session.OpenInstance(steps[i]);
-                }
-            }
-            catch (SheetEditException ex)
-            {
-                // the block path came from the report, which may be older than the sheet
-                StatusText.Text = "Bus use: " + ex.Message;
-                ShowEditState();
-                return;
-            }
-            _session.Select("part:" + part);
-            StatusText.Text = "Bus use: part " + part + (path.Length > 0 ? " inside " + path : "") + ".";
+            // into the chip's blocks and the chip picked: BusUsePanel.ShowChip, the one copy the web page uses too
+            StatusText.Text = BusUsePanel.ShowChip(_session, path, part);
             ShowEditState();
         }
 

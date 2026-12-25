@@ -103,6 +103,8 @@
     <Compile Include="..\RetroSchematic.Desktop\Controls\LayoutActions.cs" Link="Desktop\Controls\LayoutActions.cs" />
     <Compile Include="..\RetroSchematic.Desktop\Controls\CardOverview.cs" Link="Desktop\Controls\CardOverview.cs" />
     <Compile Include="..\RetroSchematic.Desktop\Controls\CardOverviewRow.cs" Link="Desktop\Controls\CardOverviewRow.cs" />
+    <Compile Include="..\RetroSchematic.Desktop\Controls\BusUsePanel.cs" Link="Desktop\Controls\BusUsePanel.cs" />
+    <Compile Include="..\RetroSchematic.Desktop\Controls\IBusUseHost.cs" Link="Desktop\Controls\IBusUseHost.cs" />
     <Compile Include="..\RetroSchematic.Desktop\Controls\CardExportFile.cs" Link="Desktop\Controls\CardExportFile.cs" />
     <Compile Include="..\RetroSchematic.Desktop\Controls\CardExportKind.cs" Link="Desktop\Controls\CardExportKind.cs" />
     <Compile Include="..\RetroSchematic.Desktop\Controls\WaveView.cs" Link="Desktop\Controls\WaveView.cs" />
