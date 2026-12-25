@@ -42,6 +42,9 @@ namespace RetroSchematic.Cli
             "retroschematic premark-boxes <sheet>                     run the chip finder on every original page and store the\n" +
             "    chip and gate boxes of each kind the page has none of yet, as not checked; boxes already there and\n" +
             "    their verdicts are kept (docs/CARD-LIBRARY.md, \"Checking the chip boxes\")\n" +
+            "retroschematic place-checked <sheet>                     make a part for every chip position whose checked boxes on the\n" +
+            "    original pages agree on one chip type the catalogue has, and tie the boxes to it; no wire is made;\n" +
+            "    positions it cannot place are listed with the reason (docs/CARD-LIBRARY.md, \"From checked boxes to chips\")\n" +
             "retroschematic render <sheet.rsc> <out.svg> [nd|modern] [--theme <name>] [--no-buses] [--names slash|tilde|subscript]\n" +
             "    [--page <id>|all] [--split] [--as-original]\n" +
             "    draw it as SVG (default: nd symbols, the Light theme, buses drawn, /NAME for active low; a card with\n" +
@@ -68,7 +71,7 @@ namespace RetroSchematic.Cli
             "    pages apart) and start a training round in the background (default 2000 steps; 0 = export only)\n" +
             "retroschematic review-status <src> [round]                how a training round is going, and its old and new numbers when done\n" +
             "retroschematic card-index <sheets> <out.txt>             list every card under the sheets folder with its machine, number,\n" +
-            "    title, pages and parts as one text file (one card per line, tabs between the fields); the web page reads it\n" +
+            "    title, pages, parts, scans, chip boxes and wired signals as one text file (one card per line, tabs between the fields); the web page reads it\n" +
             "    to fill its card picker; a card file that cannot be read is named and the command ends with exit 1\n" +
             "retroschematic readings check <folder>                   check a card's reading files (pNN.txt; docs/3207-readings/README.md)\n" +
             "retroschematic readings sheet <folder> <sheet>            check them and write every read block into the sheet (saved,\n" +
@@ -257,6 +260,8 @@ namespace RetroSchematic.Cli
                         return ReadTextBoxes(args, netlist);
                     case "premark-boxes":
                         return PremarkBoxes(args[1], netlist);
+                    case "place-checked":
+                        return PlaceChecked(args[1], netlist);
 
                     case "measure-photo":
                         return MeasurePhoto(args, netlist);
@@ -795,6 +800,35 @@ namespace RetroSchematic.Cli
             if (added > 0)
                 e.Save(path);
             Console.WriteLine($"{(added > 0 ? "Wrote" : "Unchanged")} {path}: {added} box(es) added; {ReviewBoxes.Summary(e.Root)}");
+            return 0;
+        }
+
+        // Makes the parts of the card from its checked chip and gate boxes; saves when anything changed.
+        private static int PlaceChecked(string path, Netlist netlist)
+        {
+            string? cat = ChipCatalog.FindForSheet(path);
+            if (cat == null)
+            {
+                Console.Error.WriteLine($"{path}: no chip catalogue found for the sheet, so no part can be made.");
+                return 1;
+            }
+            SheetEditor e = new(netlist, new ChipCatalog(cat)) { Files = SheetAttachments.Load(path), ReadOnly = false };
+            PlaceCheckedResult r;
+            try
+            {
+                r = e.PlaceCheckedChips();
+            }
+            catch (SheetEditException ex)
+            {
+                Console.Error.WriteLine($"{path}: {ex.Message}");
+                return 1;
+            }
+            bool changed = r.Placed.Count > 0 || r.BoxesTied > 0;
+            if (changed)
+                e.Save(path);
+            for (int i = 0; i < r.Skipped.Count; i++)
+                Console.WriteLine($"{path}: left {r.Skipped[i]}");
+            Console.WriteLine($"{(changed ? "Wrote" : "Unchanged")} {path}: {r.Summary()}");
             return 0;
         }
 

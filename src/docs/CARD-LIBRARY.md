@@ -206,6 +206,19 @@ From an agent: the MCP tools `list_review_boxes` (all, one page, one state, or o
 kinds (chip, gate) the page has no review boxes of yet; boxes already there are never marked
 again or changed, so no verdict is replaced.
 
+### From checked boxes to chips
+
+`place_checked_chips` (and `retroschematic place-checked <sheet>`) turns the checked boxes into
+the card's parts in one step. A chip or gate box counts when it was accepted, fixed or added and
+has a position code. Every position whose boxes agree on one chip type the catalogue has becomes
+a part (marked inferred), and its boxes are tied to it. No wire is made: the card then holds its
+chips with every pin unconnected, until the wires are read.
+
+Nothing is guessed. A position is left without a part, and listed with the reason, when no box
+of it has a chip type, when its boxes name two types, when the catalogue has no such chip, when
+the code is not a board position, or when the card already has another chip type there. Running
+it again places only what is new.
+
 The boxes are in the pixels of the stored page picture. Whole chips (finder kind `chip`) and
 single gate symbols (finder kind `gate`: NAND, NOR, inverter, AND, OR, and-or-invert, buffer,
 other) are marked; passive parts, circled pins and dots are not in the review. For a gate box,

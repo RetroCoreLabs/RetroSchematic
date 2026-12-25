@@ -60,6 +60,12 @@ namespace RetroSchematic.Model
         public int Parts { get; init; }
 
         /// <summary>
+        /// The number of signals that connect at least one pin, on the top level and in every
+        /// block. Zero on a card whose chips are placed and whose wires are not read.
+        /// </summary>
+        public int Wired { get; init; }
+
+        /// <summary>
         /// The number of scanned original pages the file links to or holds.
         /// </summary>
         public int Scans { get; init; }
@@ -75,10 +81,11 @@ namespace RetroSchematic.Model
         public int BoxesNotChecked { get; init; }
 
         /// <summary>
-        /// How far the work on the card has come, from the counts above: a drawing, chip boxes
-        /// all checked, chip boxes not all checked, scans only, or nothing.
+        /// How far the work on the card has come, from the counts above: a drawing, chips placed
+        /// with no wire, chip boxes all checked, chip boxes not all checked, scans only, or nothing.
         /// </summary>
-        public CardStage Stage => Parts > 0 ? CardStage.Drawn
+        public CardStage Stage => Parts > 0 && Wired > 0 ? CardStage.Drawn
+            : Parts > 0 ? CardStage.ChipsPlaced
             : Boxes > 0 && BoxesNotChecked == 0 ? CardStage.ChipsChecked
             : Boxes > 0 ? CardStage.ChipsMarked
             : Scans > 0 ? CardStage.ScanOnly
@@ -164,6 +171,7 @@ namespace RetroSchematic.Model
                         ? UnknownFamily : n.Sheet.Machine!,
                     Pages = n.Pages == null || n.Pages.Count == 0 ? 1 : n.Pages.Count,
                     Parts = CountParts(n),
+                    Wired = WiredSignals(n),
                     Scans = n.Sources?.Count ?? 0,
                     Boxes = n.ReviewBoxes?.Count ?? 0,
                     BoxesNotChecked = CountNotChecked(n),
@@ -226,6 +234,36 @@ namespace RetroSchematic.Model
             {
                 if (n.ReviewBoxes[i].State == ReviewState.NotChecked)
                     count++;
+            }
+            return count;
+        }
+
+        /// <summary>
+        /// Counts the signals of a card that connect at least one pin, on the top level and in
+        /// every block. Zero means the card has no wire at all.
+        /// </summary>
+        /// <param name="n">
+        /// The card.
+        /// </param>
+        /// <returns>
+        /// The number of such signals.
+        /// </returns>
+        public static int WiredSignals(Netlist n)
+        {
+            int count = 0;
+            for (int i = 0; i < n.Nets.Count; i++)
+            {
+                if (n.Nets[i].Pins.Count > 0)
+                    count++;
+            }
+            for (int b = 0; n.Blocks != null && b < n.Blocks.Count; b++)
+            {
+                List<Net> nets = n.Blocks[b].Nets;
+                for (int i = 0; i < nets.Count; i++)
+                {
+                    if (nets[i].Pins.Count > 0)
+                        count++;
+                }
             }
             return count;
         }

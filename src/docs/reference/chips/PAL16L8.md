@@ -71,7 +71,8 @@ How to read this chip: put it in a device programmer that supports the type and 
 
 ## Used on sheets
 
-No sheet in this repository uses this chip yet.
+- [3043](https://github.com/RetroCoreLabs/RetroSchematic/blob/master/src/sheets/nd-100/3043-n-100-15mhz-smd-control.rsc) N-100 15MHZ SMD CONTROL: 12A, 25G, 27E
+- [3044](https://github.com/RetroCoreLabs/RetroSchematic/blob/master/src/sheets/nd-100/3044-n-100-15mhz-smd-data.rsc) N-100 15MHZ SMD DATA: 20H
 
 ??? abstract "The catalogue file, PAL16L8.json"
 

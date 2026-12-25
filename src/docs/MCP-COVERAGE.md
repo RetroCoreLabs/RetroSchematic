@@ -131,6 +131,7 @@ same pins, and `ReadFrom` still says which file they come from.
 | Chip-box review panel: Chip info (fields, pin grid, chip picture, own window), the shortlist, the warning for a pin number twice on a chip, sorting, Hide accepted | not a tool: screen only (`set_review_box` gives no such warning) |
 | Chip-box review panel: Least certain first | not a tool: screen order only (`list_review_boxes` gives every score) |
 | Chip-box review: pre-mark the chip and gate boxes of each kind a page has none of (also `retroschematic premark-boxes`) | `premark_review_boxes` |
+| From checked boxes to chips: a part for every position whose checked boxes agree on one chip type, no wires (also `retroschematic place-checked`) | `place_checked_chips` |
 
 ## The command-line tool
 

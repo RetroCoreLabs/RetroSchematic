@@ -87,12 +87,12 @@ namespace RetroSchematic.Tests
         {
             List<CardEntry> cards = new()
             {
-                new CardEntry { File = Path.Combine(Sheets, "nd-100", "9999-made-up.rsc"), Family = "ND-100", Number = "9999", Id = "9Z99", Title = "Made up", Pages = 3, Parts = 41, Scans = 2, Boxes = 30, BoxesNotChecked = 4 },
+                new CardEntry { File = Path.Combine(Sheets, "nd-100", "9999-made-up.rsc"), Family = "ND-100", Number = "9999", Id = "9Z99", Title = "Made up", Pages = 3, Parts = 41, Wired = 12, Scans = 2, Boxes = 30, BoxesNotChecked = 4 },
             };
 
             string text = CardIndex.Write(cards, Sheets);
 
-            Assert.That(text, Is.EqualTo(CardIndex.Header + "\nnd-100/9999-made-up.rsc\tND-100\t9999\t9Z99\tMade up\t3\t41\t2\t30\t4\n"));
+            Assert.That(text, Is.EqualTo(CardIndex.Header + "\nnd-100/9999-made-up.rsc\tND-100\t9999\t9Z99\tMade up\t3\t41\t2\t30\t4\t12\n"));
         }
 
         [Test]
@@ -138,7 +138,7 @@ namespace RetroSchematic.Tests
         [Test]
         public void LinesEndingInCarriageReturnLineFeedAreRead()
         {
-            List<CardEntry> back = CardIndex.Read(CardIndex.Header + "\r\nnd-100/a.rsc\tND-100\t1\t1A\tTitle\t2\t3\t1\t20\t5\r\n");
+            List<CardEntry> back = CardIndex.Read(CardIndex.Header + "\r\nnd-100/a.rsc\tND-100\t1\t1A\tTitle\t2\t3\t1\t20\t5\t7\r\n");
 
             Assert.That(back.Count, Is.EqualTo(1));
             Assert.That(back[0].Parts, Is.EqualTo(3));
@@ -146,12 +146,14 @@ namespace RetroSchematic.Tests
             Assert.That(back[0].Scans, Is.EqualTo(1));
             Assert.That(back[0].Boxes, Is.EqualTo(20));
             Assert.That(back[0].BoxesNotChecked, Is.EqualTo(5));
+            Assert.That(back[0].Wired, Is.EqualTo(7));
         }
 
         [Test]
         public void TheStageIsReadFromTheCounts()
         {
-            Assert.That(new CardEntry { Parts = 1, Scans = 1, Boxes = 9, BoxesNotChecked = 9 }.Stage, Is.EqualTo(CardStage.Drawn), "a drawing wins over everything else");
+            Assert.That(new CardEntry { Parts = 1, Wired = 1, Scans = 1, Boxes = 9, BoxesNotChecked = 9 }.Stage, Is.EqualTo(CardStage.Drawn), "a drawing wins over everything else");
+            Assert.That(new CardEntry { Parts = 40, Wired = 0, Scans = 1, Boxes = 9, BoxesNotChecked = 0 }.Stage, Is.EqualTo(CardStage.ChipsPlaced), "chips and not one wire is not a drawing");
             Assert.That(new CardEntry { Scans = 1, Boxes = 9, BoxesNotChecked = 0 }.Stage, Is.EqualTo(CardStage.ChipsChecked));
             Assert.That(new CardEntry { Scans = 1, Boxes = 9, BoxesNotChecked = 1 }.Stage, Is.EqualTo(CardStage.ChipsMarked));
             Assert.That(new CardEntry { Scans = 3 }.Stage, Is.EqualTo(CardStage.ScanOnly));
@@ -175,10 +177,13 @@ namespace RetroSchematic.Tests
             Assert.That(drawn, Is.Not.Null);
             Assert.That(drawn!.Stage, Is.EqualTo(CardStage.Drawn));
             Assert.That(marked, Is.Not.Null);
-            Assert.That(marked!.Parts, Is.EqualTo(0));
+            // 2026-12-25: its chips were placed from the checked boxes (15 of its 23 positions
+            // have a chip type); it has no wire yet
+            Assert.That(marked!.Parts, Is.EqualTo(15));
+            Assert.That(marked.Wired, Is.EqualTo(0));
             Assert.That(marked.Scans, Is.EqualTo(3));
             Assert.That(marked.Boxes, Is.GreaterThan(0));
-            Assert.That(marked.Stage, Is.EqualTo(CardStage.ChipsChecked), "every box of card 1124 was checked on 2026-12-24");
+            Assert.That(marked.Stage, Is.EqualTo(CardStage.ChipsPlaced), "every box of card 1124 was checked on 2026-12-24; chips and no wire is not a drawing");
         }
 
         [Test]
@@ -192,7 +197,7 @@ namespace RetroSchematic.Tests
         [Test]
         public void ALineWithTooFewFieldsIsRefusedAndNamed()
         {
-            FormatException? e = Assert.Throws<FormatException>(() => CardIndex.Read(CardIndex.Header + "\nnd-100/a.rsc\tND-100\t1\t1A\tTitle\t2\t3\t0\t0\t0\nnd-100/b.rsc\tND-100\n"));
+            FormatException? e = Assert.Throws<FormatException>(() => CardIndex.Read(CardIndex.Header + "\nnd-100/a.rsc\tND-100\t1\t1A\tTitle\t2\t3\t0\t0\t0\t0\nnd-100/b.rsc\tND-100\n"));
             Assert.That(e!.Message, Does.Contain("line 3"));
             Assert.That(e.Message, Does.Contain("2 fields"));
         }

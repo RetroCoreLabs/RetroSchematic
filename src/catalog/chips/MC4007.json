@@ -177,7 +177,7 @@
   "timing": [
     {
       "from": "X*",
-      "to": "Q0_*",
+      "to": "/Q0_*",
       "edge": "PHL",
       "minNs": null,
       "typNs": 11.5,
@@ -186,7 +186,7 @@
     },
     {
       "from": "X*",
-      "to": "Q0_*",
+      "to": "/Q0_*",
       "edge": "PLH",
       "minNs": null,
       "typNs": 14.0,
@@ -195,7 +195,7 @@
     },
     {
       "from": "X*",
-      "to": "Q1_*",
+      "to": "/Q1_*",
       "edge": "PHL",
       "minNs": null,
       "typNs": 15.5,
@@ -204,7 +204,7 @@
     },
     {
       "from": "X*",
-      "to": "Q1_*",
+      "to": "/Q1_*",
       "edge": "PLH",
       "minNs": null,
       "typNs": 19.0,
@@ -213,7 +213,7 @@
     },
     {
       "from": "X*",
-      "to": "Q2_*",
+      "to": "/Q2_*",
       "edge": "PHL",
       "minNs": null,
       "typNs": 11.5,
@@ -222,7 +222,7 @@
     },
     {
       "from": "X*",
-      "to": "Q2_*",
+      "to": "/Q2_*",
       "edge": "PLH",
       "minNs": null,
       "typNs": 14.0,
@@ -231,7 +231,7 @@
     },
     {
       "from": "X*",
-      "to": "Q3_*",
+      "to": "/Q3_*",
       "edge": "PHL",
       "minNs": null,
       "typNs": 15.5,
@@ -240,7 +240,7 @@
     },
     {
       "from": "X*",
-      "to": "Q3_*",
+      "to": "/Q3_*",
       "edge": "PLH",
       "minNs": null,
       "typNs": 19.0,
@@ -249,7 +249,7 @@
     },
     {
       "from": "Y*",
-      "to": "Q0_*",
+      "to": "/Q0_*",
       "edge": "PHL",
       "minNs": null,
       "typNs": 11.5,
@@ -258,7 +258,7 @@
     },
     {
       "from": "Y*",
-      "to": "Q0_*",
+      "to": "/Q0_*",
       "edge": "PLH",
       "minNs": null,
       "typNs": 14.0,
@@ -267,7 +267,7 @@
     },
     {
       "from": "Y*",
-      "to": "Q1_*",
+      "to": "/Q1_*",
       "edge": "PHL",
       "minNs": null,
       "typNs": 11.5,
@@ -276,7 +276,7 @@
     },
     {
       "from": "Y*",
-      "to": "Q1_*",
+      "to": "/Q1_*",
       "edge": "PLH",
       "minNs": null,
       "typNs": 14.0,
@@ -285,7 +285,7 @@
     },
     {
       "from": "Y*",
-      "to": "Q2_*",
+      "to": "/Q2_*",
       "edge": "PHL",
       "minNs": null,
       "typNs": 15.5,
@@ -294,7 +294,7 @@
     },
     {
       "from": "Y*",
-      "to": "Q2_*",
+      "to": "/Q2_*",
       "edge": "PLH",
       "minNs": null,
       "typNs": 19.0,
@@ -303,7 +303,7 @@
     },
     {
       "from": "Y*",
-      "to": "Q3_*",
+      "to": "/Q3_*",
       "edge": "PHL",
       "minNs": null,
       "typNs": 15.5,
@@ -312,7 +312,7 @@
     },
     {
       "from": "Y*",
-      "to": "Q3_*",
+      "to": "/Q3_*",
       "edge": "PLH",
       "minNs": null,
       "typNs": 19.0,
@@ -321,7 +321,7 @@
     },
     {
       "from": "/E*",
-      "to": "Q0_*",
+      "to": "/Q0_*",
       "edge": "PHL",
       "minNs": null,
       "typNs": 13.5,
@@ -330,7 +330,7 @@
     },
     {
       "from": "/E*",
-      "to": "Q0_*",
+      "to": "/Q0_*",
       "edge": "PLH",
       "minNs": null,
       "typNs": 14.5,
@@ -339,7 +339,7 @@
     },
     {
       "from": "/E*",
-      "to": "Q1_*",
+      "to": "/Q1_*",
       "edge": "PHL",
       "minNs": null,
       "typNs": 13.5,
@@ -348,7 +348,7 @@
     },
     {
       "from": "/E*",
-      "to": "Q1_*",
+      "to": "/Q1_*",
       "edge": "PLH",
       "minNs": null,
       "typNs": 14.5,
@@ -357,7 +357,7 @@
     },
     {
       "from": "/E*",
-      "to": "Q2_*",
+      "to": "/Q2_*",
       "edge": "PHL",
       "minNs": null,
       "typNs": 13.5,
@@ -366,7 +366,7 @@
     },
     {
       "from": "/E*",
-      "to": "Q2_*",
+      "to": "/Q2_*",
       "edge": "PLH",
       "minNs": null,
       "typNs": 14.5,
@@ -375,7 +375,7 @@
     },
     {
       "from": "/E*",
-      "to": "Q3_*",
+      "to": "/Q3_*",
       "edge": "PHL",
       "minNs": null,
       "typNs": 13.5,
@@ -384,7 +384,7 @@
     },
     {
       "from": "/E*",
-      "to": "Q3_*",
+      "to": "/Q3_*",
       "edge": "PLH",
       "minNs": null,
       "typNs": 14.5,

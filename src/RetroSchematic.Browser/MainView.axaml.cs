@@ -726,12 +726,13 @@ namespace RetroSchematic.Browser
         }
 
         // the stages in the order of the filter's entries after "All cards"
-        private static readonly CardStage[] FilterStages = { CardStage.Drawn, CardStage.ChipsChecked, CardStage.ChipsMarked, CardStage.ScanOnly, CardStage.Nothing };
+        private static readonly CardStage[] FilterStages = { CardStage.Drawn, CardStage.ChipsPlaced, CardStage.ChipsChecked, CardStage.ChipsMarked, CardStage.ScanOnly, CardStage.Nothing };
 
         // What a stage is called in the filter and at the end of a picker row.
         private static string StageName(CardStage stage) => stage switch
         {
             CardStage.Drawn => "drawn",
+            CardStage.ChipsPlaced => "chips placed, not wired",
             CardStage.ChipsChecked => "not drawn, chips checked on the scan",
             CardStage.ChipsMarked => "not drawn, chips marked, not all checked",
             CardStage.ScanOnly => "not drawn, scan only",
@@ -810,8 +811,13 @@ namespace RetroSchematic.Browser
 
                 // a card without a title is called by its file name
                 string title = c.Title.Length > 0 ? c.Title : c.File.Substring(c.File.LastIndexOf('/') + 1);
-                // a card with a drawing says so in its row: most cards have none yet
-                rows.Add(new ComboBoxItem { Content = c.Number + "   " + title + (c.Stage == CardStage.Drawn ? "   (drawn)" : "") });
+                // a card with a drawing says so in its row, and so does one that has its chips and
+                // no wires, so that nobody takes it for a finished drawing
+                rows.Add(new ComboBoxItem
+                {
+                    Content = c.Number + "   " + title + (c.Stage == CardStage.Drawn ? "   (drawn)"
+                        : c.Stage == CardStage.ChipsPlaced ? "   (chips placed, not wired)" : ""),
+                });
                 if (string.Equals(c.File, _openedFile, StringComparison.Ordinal))
                     picked = _cardFiles.Count;
                 _cardFiles.Add(c.File);
@@ -947,7 +953,10 @@ namespace RetroSchematic.Browser
         {
             SheetSession? session = _session;
             bool blocks = session != null && ((session.Editor.Root.Instances?.Count ?? 0) > 0 || session.Editor.LevelPath.Count > 0);
-            if (!_canvas.IsVisible || session == null || !blocks)
+            // chips and not one wire: the chips were placed from the checked boxes; the line says
+            // so, so that nobody takes the card for a finished drawing
+            bool noWires = session != null && session.Editor.Root.Parts.Count > 0 && CardLibrary.WiredSignals(session.Editor.Root) == 0;
+            if (!_canvas.IsVisible || session == null || (!blocks && !noWires))
             {
                 _where.IsVisible = false;
                 WhereText = "";
@@ -957,6 +966,14 @@ namespace RetroSchematic.Browser
             string card = (sheet.Id + "  " + sheet.Title).Trim();
             if (card.Length == 0)
                 card = "Card";
+            if (!blocks)
+            {
+                _whereParts.Children.Clear();
+                _whereParts.Children.Add(WhereHere(card + "  (chips placed from the checked boxes; the wires are not read yet)"));
+                WhereText = card + " (chips placed, not wired)";
+                _where.IsVisible = true;
+                return;
+            }
             IReadOnlyList<string> path = session.Editor.LevelPath;
             _whereParts.Children.Clear();
             System.Text.StringBuilder text = new(card);

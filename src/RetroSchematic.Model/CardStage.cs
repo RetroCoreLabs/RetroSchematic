@@ -13,15 +13,24 @@ namespace RetroSchematic.Model
     /// <remarks>
     /// <para>
     /// A card file does not say whether its drawing holds every chip of the card, so a card with
-    /// a drawing is <see cref="Drawn"/> whether the drawing is finished or not.
+    /// chips and at least one wire is <see cref="Drawn"/> whether the drawing is finished or not.
+    /// A card with chips and no wire at all is <see cref="ChipsPlaced"/>: its chips were placed
+    /// from the checked boxes and its wires are not read yet.
     /// </para>
     /// </remarks>
     public enum CardStage
     {
         /// <summary>
-        /// The file holds a drawing: at least one part, on the top level or in a block.
+        /// The file holds a drawing: at least one part, on the top level or in a block, and at
+        /// least one signal that connects a pin.
         /// </summary>
         Drawn,
+
+        /// <summary>
+        /// The file holds parts and no signal that connects a pin: the chips are placed, the
+        /// wires are not read.
+        /// </summary>
+        ChipsPlaced,
 
         /// <summary>
         /// No drawing. Chips are marked with boxes on the scanned original pages, and every box

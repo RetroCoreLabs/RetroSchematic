@@ -45,7 +45,8 @@ Same brochure and series as VP12/12.
 
 ## Used on sheets
 
-No sheet in this repository uses this chip yet.
+- [2A45](https://github.com/RetroCoreLabs/RetroSchematic/blob/master/src/sheets/nord-10/1045-cdc-3000-channel-x-mitters-and-receivers.rsc) CDC 3000 CHANNEL X-MITTERS AND RECEIVERS FOR NORD: 1D, 6D
+- [2A80](https://github.com/RetroCoreLabs/RetroSchematic/blob/master/src/sheets/nord-10/1080-smd-unit-control.rsc) SMD UNIT CONTROL: 1-2C, 6-7C
 
 ??? abstract "The catalogue file, VP5.json"
 

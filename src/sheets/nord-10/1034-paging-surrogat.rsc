@@ -1,9 +1,9 @@
 {
   "format": "nd-netlist",
-  "formatVersion": 1,
+  "formatVersion": 3,
   "file": {
-    "revision": 5,
-    "modified": "2026-12-24T03:10:05Z"
+    "revision": 6,
+    "modified": "2026-12-25T20:00:56Z"
   },
   "sheet": {
     "id": "1034",
@@ -17,7 +17,29 @@
     },
     "note": "Card file: original page(s) and facts only, no drawing of ours yet (docs/CARD-LIBRARY.md)."
   },
-  "parts": [],
+  "parts": [
+    {
+      "ref": "5A",
+      "type": "8097",
+      "confidence": "inferred",
+      "note": "Placed from the checked boxes on the original pages.",
+      "page": "1"
+    },
+    {
+      "ref": "6B",
+      "type": "8097",
+      "confidence": "inferred",
+      "note": "Placed from the checked boxes on the original pages.",
+      "page": "1"
+    },
+    {
+      "ref": "8A",
+      "type": "8097",
+      "confidence": "inferred",
+      "note": "Placed from the checked boxes on the original pages.",
+      "page": "1"
+    }
+  ],
   "gates": [],
   "nets": [],
   "board": {
@@ -34,6 +56,49 @@
         "pdfPage": 43,
         "dpi": 300
       }
+    }
+  ],
+  "pages": [
+    {
+      "id": "1",
+      "title": "PAGING SURROGAT",
+      "source": 1,
+      "sheetNumber": "1034"
+    }
+  ],
+  "symbolBoxes": [
+    {
+      "source": 1,
+      "x": 823,
+      "y": 433,
+      "width": 181,
+      "height": 723,
+      "kind": "chip",
+      "ref": "5A",
+      "by": "tool",
+      "score": 0
+    },
+    {
+      "source": 1,
+      "x": 827,
+      "y": 1386,
+      "width": 181,
+      "height": 719,
+      "kind": "chip",
+      "ref": "6B",
+      "by": "tool",
+      "score": 0
+    },
+    {
+      "source": 1,
+      "x": 829,
+      "y": 2335,
+      "width": 183,
+      "height": 723,
+      "kind": "chip",
+      "ref": "8A",
+      "by": "tool",
+      "score": 0
     }
   ],
   "card": {

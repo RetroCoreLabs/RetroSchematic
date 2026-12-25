@@ -224,7 +224,7 @@
       "conditions": "VCC 5 V, TA 25 C, RL 400 ohm, CL 50 pF"
     },
     {
-      "from": "M, N",
+      "from": "/M, /N",
       "to": "1Q, 2Q, 3Q, 4Q",
       "edge": "PZH",
       "minNs": 7,
@@ -233,7 +233,7 @@
       "conditions": "VCC 5 V, TA 25 C, RL 400 ohm, CL 50 pF"
     },
     {
-      "from": "M, N",
+      "from": "/M, /N",
       "to": "1Q, 2Q, 3Q, 4Q",
       "edge": "PZL",
       "minNs": 7,
@@ -242,7 +242,7 @@
       "conditions": "VCC 5 V, TA 25 C, RL 400 ohm, CL 50 pF"
     },
     {
-      "from": "M, N",
+      "from": "/M, /N",
       "to": "1Q, 2Q, 3Q, 4Q",
       "edge": "PHZ",
       "minNs": 3,
@@ -251,7 +251,7 @@
       "conditions": "VCC 5 V, TA 25 C, RL 400 ohm, CL 5 pF"
     },
     {
-      "from": "M, N",
+      "from": "/M, /N",
       "to": "1Q, 2Q, 3Q, 4Q",
       "edge": "PLZ",
       "minNs": 3,

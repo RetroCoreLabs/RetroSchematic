@@ -66,7 +66,7 @@ Times are in ns (1.1 us = 1100 ns).
 
 ## Used on sheets
 
-No sheet in this repository uses this chip yet.
+- [2A20](https://github.com/RetroCoreLabs/RetroSchematic/blob/master/src/sheets/nord-10/1020-teletype-buffer.rsc) TELETYPE BUFFER: 18B, 19A
 
 ??? abstract "The catalogue file, MCT2.json"
 

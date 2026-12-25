@@ -131,7 +131,8 @@ namespace RetroSchematic.Desktop.Tests
                 MainView view = (MainView)w.Content!;
                 int all = view.Cards.ItemCount;
                 ComboBox filter = view.FindControl<ComboBox>("CardFilter")!;
-                Assert.That(filter.ItemCount, Is.EqualTo(6), "all cards and the five stages");
+                Assert.That(filter.ItemCount, Is.EqualTo(7), "all cards and the six stages");
+                Assert.That((string)filter.Items[2]!, Does.StartWith("Chips placed, not wired ("));
                 Assert.That((string)filter.Items[1]!, Does.StartWith("Drawn ("));
 
                 // drawn: far fewer rows, and card 1050 is among them
@@ -146,16 +147,16 @@ namespace RetroSchematic.Desktop.Tests
                     has1124 |= row.StartsWith("1124 ", System.StringComparison.Ordinal);
                 }
                 Assert.That(has1050, Is.True);
-                Assert.That(has1124, Is.False, "card 1124 has no drawing");
+                Assert.That(has1124, Is.False, "card 1124 has chips and no wire: that is not a drawing");
 
-                // chips checked on the scan: card 1124 is there, card 1050 is not
+                // chips placed, not wired: card 1124 is there and its row says so, card 1050 is not
                 filter.SelectedIndex = 2;
                 has1050 = has1124 = false;
                 for (int i = 0; i < view.Cards.ItemCount; i++)
                 {
                     string row = (string)((ComboBoxItem)view.Cards.Items[i]!).Content!;
                     has1050 |= row.StartsWith("1050 ", System.StringComparison.Ordinal);
-                    has1124 |= row.StartsWith("1124 ", System.StringComparison.Ordinal);
+                    has1124 |= row.StartsWith("1124 ", System.StringComparison.Ordinal) && row.EndsWith("(chips placed, not wired)", System.StringComparison.Ordinal);
                 }
                 Assert.That(has1124, Is.True);
                 Assert.That(has1050, Is.False);
@@ -170,8 +171,16 @@ namespace RetroSchematic.Desktop.Tests
             }
         }
 
+        /// <summary>
+        /// A card whose chips were placed from the checked boxes and that has no wire yet opens as
+        /// a drawing of its chips, with a line at the top left that says the wires are not read, so
+        /// that nobody takes it for a finished drawing.
+        /// </summary>
+        /// <returns>
+        /// The task of the test.
+        /// </returns>
         [AvaloniaTest]
-        public async Task ACardThatIsNotRedrawn_SaysSoOnTheDrawing_AndItsButtonShowsTheOriginalPage()
+        public async Task ACardWithChipsAndNoWires_SaysSoOverItsDrawing()
         {
             FolderPageData data = new("?card=" + Card1124);
             try
@@ -179,10 +188,33 @@ namespace RetroSchematic.Desktop.Tests
                 Window w = await ShowAsync(data);
                 MainView view = (MainView)w.Content!;
                 Assert.That(view.Session, Is.Not.Null, view.Status);
-                Assert.That(view.Session!.Editor.Root.Parts, Is.Empty, "card 1124 has no parts in its file");
+                Assert.That(view.Session!.Editor.Root.Parts.Count, Is.EqualTo(15), "card 1124 has the 15 chips placed on 2026-12-25");
+                Assert.That(view.EmptyNoteShown, Is.False, "its chips are drawn");
+                Assert.That(view.WhereText, Does.EndWith("(chips placed, not wired)"));
+                w.Close();
+            }
+            finally
+            {
+                data.Remove();
+            }
+        }
+
+        [AvaloniaTest]
+        public async Task ACardThatIsNotRedrawn_SaysSoOnTheDrawing_AndItsButtonShowsTheOriginalPage()
+        {
+            // 2026-12-25 moved from card 1124 to 1056: the chips of 1124 are placed now; card 1056
+            // has boxes that are not all checked, so nothing is placed on it
+            FolderPageData data = new("?card=" + Card1056);
+            try
+            {
+                Window w = await ShowAsync(data);
+                MainView view = (MainView)w.Content!;
+                Assert.That(view.Session, Is.Not.Null, view.Status);
+                Assert.That(view.Session!.Editor.Root.Parts, Is.Empty, "card 1056 has no parts in its file");
                 Assert.That(view.EmptyNoteShown, Is.True);
 
-                ButtonCalled(view, "Show the original pages").RaiseEvent(new Avalonia.Interactivity.RoutedEventArgs(Button.ClickEvent));
+                // card 1056 has one scanned page, so the button names one page
+                ButtonCalled(view, "Show the original page").RaiseEvent(new Avalonia.Interactivity.RoutedEventArgs(Button.ClickEvent));
                 await SettleAsync(view);
                 Assert.That(view.EmptyNoteShown, Is.False, "an original page is in view, not the drawing");
                 Assert.That(view.Status, Does.Contain("pixels"), view.Status);

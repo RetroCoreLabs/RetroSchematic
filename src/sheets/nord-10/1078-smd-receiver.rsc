@@ -1,9 +1,9 @@
 {
   "format": "nd-netlist",
-  "formatVersion": 1,
+  "formatVersion": 3,
   "file": {
-    "revision": 6,
-    "modified": "2026-12-24T08:29:47Z"
+    "revision": 7,
+    "modified": "2026-12-25T20:01:24Z"
   },
   "sheet": {
     "id": "2A78",
@@ -17,7 +17,64 @@
     },
     "note": "Card file: original page(s) and facts only, no drawing of ours yet (docs/CARD-LIBRARY.md)."
   },
-  "parts": [],
+  "parts": [
+    {
+      "ref": "5D",
+      "type": "7497",
+      "confidence": "inferred",
+      "note": "Placed from the checked boxes on the original pages.",
+      "page": "1"
+    },
+    {
+      "ref": "12C",
+      "type": "74174",
+      "confidence": "inferred",
+      "note": "Placed from the checked boxes on the original pages.",
+      "page": "1"
+    },
+    {
+      "ref": "12B",
+      "type": "8098",
+      "confidence": "inferred",
+      "note": "Placed from the checked boxes on the original pages.",
+      "page": "1"
+    },
+    {
+      "ref": "10D",
+      "type": "74123",
+      "confidence": "inferred",
+      "note": "Placed from the checked boxes on the original pages.",
+      "page": "1"
+    },
+    {
+      "ref": "8D",
+      "type": "DC1035T",
+      "confidence": "inferred",
+      "note": "Placed from the checked boxes on the original pages.",
+      "page": "1"
+    },
+    {
+      "ref": "12A",
+      "type": "8098",
+      "confidence": "inferred",
+      "note": "Placed from the checked boxes on the original pages.",
+      "page": "1"
+    },
+    {
+      "ref": "8C",
+      "type": "74S74",
+      "confidence": "inferred",
+      "note": "Placed from the checked boxes on the original pages.",
+      "page": "1"
+    },
+    {
+      "ref": "5C",
+      "type": "74S74",
+      "confidence": "inferred",
+      "note": "Placed from the checked boxes on the original pages.",
+      "page": "1"
+    }
+  ],
   "gates": [],
   "nets": [],
   "board": {
@@ -139,6 +196,258 @@
         "pdfPage": 94,
         "dpi": 300
       }
+    }
+  ],
+  "pages": [
+    {
+      "id": "1",
+      "title": "SMD RECEIVER",
+      "source": 1,
+      "sheetNumber": "2A78"
+    }
+  ],
+  "symbolBoxes": [
+    {
+      "source": 2,
+      "x": 2007,
+      "y": 1677,
+      "width": 95,
+      "height": 359,
+      "kind": "chip",
+      "ref": "5D",
+      "by": "tool",
+      "score": 0.804
+    },
+    {
+      "source": 1,
+      "x": 2030,
+      "y": 1671,
+      "width": 95,
+      "height": 359,
+      "kind": "chip",
+      "ref": "5D",
+      "by": "tool",
+      "score": 0
+    },
+    {
+      "source": 2,
+      "x": 388,
+      "y": 1223,
+      "width": 93,
+      "height": 359,
+      "kind": "chip",
+      "ref": "12C",
+      "by": "tool",
+      "score": 0.746
+    },
+    {
+      "source": 1,
+      "x": 396,
+      "y": 1215,
+      "width": 93,
+      "height": 359,
+      "kind": "chip",
+      "ref": "12C",
+      "by": "tool",
+      "score": 0
+    },
+    {
+      "source": 2,
+      "x": 393,
+      "y": 692,
+      "width": 63,
+      "height": 360,
+      "kind": "chip",
+      "ref": "12B",
+      "by": "tool",
+      "score": 0.861
+    },
+    {
+      "source": 1,
+      "x": 401,
+      "y": 682,
+      "width": 63,
+      "height": 360,
+      "kind": "chip",
+      "ref": "12B",
+      "by": "tool",
+      "score": 0
+    },
+    {
+      "source": 2,
+      "x": 915,
+      "y": 2141,
+      "width": 96,
+      "height": 183,
+      "kind": "chip",
+      "ref": "10D",
+      "by": "tool",
+      "score": 0.349
+    },
+    {
+      "source": 1,
+      "x": 930,
+      "y": 1840,
+      "width": 96,
+      "height": 183,
+      "kind": "chip",
+      "ref": "10D",
+      "by": "tool",
+      "score": 0
+    },
+    {
+      "source": 1,
+      "x": 928,
+      "y": 2139,
+      "width": 96,
+      "height": 183,
+      "kind": "chip",
+      "ref": "10D",
+      "by": "tool",
+      "score": 0
+    },
+    {
+      "source": 2,
+      "x": 917,
+      "y": 1844,
+      "width": 96,
+      "height": 183,
+      "kind": "chip",
+      "ref": "10D",
+      "by": "tool",
+      "score": 0
+    },
+    {
+      "source": 2,
+      "x": 898,
+      "y": 223,
+      "width": 93,
+      "height": 302,
+      "kind": "chip",
+      "ref": "8D",
+      "by": "tool",
+      "score": 0.574
+    },
+    {
+      "source": 1,
+      "x": 910,
+      "y": 210,
+      "width": 93,
+      "height": 302,
+      "kind": "chip",
+      "ref": "8D",
+      "by": "tool",
+      "score": 0
+    },
+    {
+      "source": 2,
+      "x": 398,
+      "y": 221,
+      "width": 63,
+      "height": 357,
+      "kind": "chip",
+      "ref": "12A",
+      "by": "tool",
+      "score": 0.537
+    },
+    {
+      "source": 1,
+      "x": 406,
+      "y": 207,
+      "width": 63,
+      "height": 357,
+      "kind": "chip",
+      "ref": "12A",
+      "by": "tool",
+      "score": 0
+    },
+    {
+      "source": 2,
+      "x": 1445,
+      "y": 1553,
+      "width": 94,
+      "height": 183,
+      "kind": "chip",
+      "ref": "8C",
+      "by": "tool",
+      "score": 0.358
+    },
+    {
+      "source": 1,
+      "x": 1465,
+      "y": 1222,
+      "width": 95,
+      "height": 181,
+      "kind": "chip",
+      "ref": "8C",
+      "by": "tool",
+      "score": 0
+    },
+    {
+      "source": 1,
+      "x": 1463,
+      "y": 1546,
+      "width": 94,
+      "height": 183,
+      "kind": "chip",
+      "ref": "8C",
+      "by": "tool",
+      "score": 0
+    },
+    {
+      "source": 2,
+      "x": 1448,
+      "y": 1231,
+      "width": 95,
+      "height": 181,
+      "kind": "chip",
+      "ref": "8C",
+      "by": "tool",
+      "score": 0
+    },
+    {
+      "source": 2,
+      "x": 1441,
+      "y": 1965,
+      "width": 94,
+      "height": 184,
+      "kind": "chip",
+      "ref": "5C",
+      "by": "tool",
+      "score": 0.316
+    },
+    {
+      "source": 1,
+      "x": 568,
+      "y": 1837,
+      "width": 93,
+      "height": 185,
+      "kind": "chip",
+      "ref": "5C",
+      "by": "tool",
+      "score": 0
+    },
+    {
+      "source": 1,
+      "x": 1459,
+      "y": 1961,
+      "width": 94,
+      "height": 184,
+      "kind": "chip",
+      "ref": "5C",
+      "by": "tool",
+      "score": 0
+    },
+    {
+      "source": 2,
+      "x": 559,
+      "y": 1841,
+      "width": 93,
+      "height": 185,
+      "kind": "chip",
+      "ref": "5C",
+      "by": "tool",
+      "score": 0
     }
   ],
   "card": {

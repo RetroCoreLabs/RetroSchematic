@@ -24,11 +24,12 @@ namespace RetroSchematic.Model
     /// </para>
     /// <para>
     /// The file is plain text. The first line is <see cref="Header"/>. Every other line is one
-    /// card: ten fields with a tab between them, in this order: the card file (its path under
+    /// card: eleven fields with a tab between them, in this order: the card file (its path under
     /// the library folder, written with forward slashes), the machine family, the card number, the
     /// sheet number, the title, the number of drawn pages, the number of parts, the number of
-    /// scanned original pages, the number of chip boxes marked on them, and how many of those
-    /// boxes are not checked yet. The last four say how far the card has come
+    /// scanned original pages, the number of chip boxes marked on them, how many of those
+    /// boxes are not checked yet, and the number of signals that connect a pin. The last five
+    /// say how far the card has come
     /// (<see cref="CardEntry.Stage"/>). A tab or a line
     /// break inside a field is written as a space, so a line is always one card.
     /// </para>
@@ -38,12 +39,12 @@ namespace RetroSchematic.Model
         /// <summary>
         /// The first line of an index file. A file that starts with anything else is not read.
         /// </summary>
-        public const string Header = "retroschematic-card-index 2";
+        public const string Header = "retroschematic-card-index 3";
 
         /// <summary>
         /// The number of fields on a card line.
         /// </summary>
-        public const int Fields = 10;
+        public const int Fields = 11;
 
         /// <summary>
         /// Writes the cards as index text.
@@ -81,7 +82,8 @@ namespace RetroSchematic.Model
                 sb.Append(c.Parts.ToString(CultureInfo.InvariantCulture)).Append('\t');
                 sb.Append(c.Scans.ToString(CultureInfo.InvariantCulture)).Append('\t');
                 sb.Append(c.Boxes.ToString(CultureInfo.InvariantCulture)).Append('\t');
-                sb.Append(c.BoxesNotChecked.ToString(CultureInfo.InvariantCulture)).Append('\n');
+                sb.Append(c.BoxesNotChecked.ToString(CultureInfo.InvariantCulture)).Append('\t');
+                sb.Append(c.Wired.ToString(CultureInfo.InvariantCulture)).Append('\n');
             }
 
             return sb.ToString();
@@ -100,7 +102,7 @@ namespace RetroSchematic.Model
         /// </returns>
         /// <exception cref="FormatException">
         /// The first line is not <see cref="Header"/>, or a card line does not have
-        /// <see cref="Fields"/> fields, or one of the five counts is not a number. The message names
+        /// <see cref="Fields"/> fields, or one of the six counts is not a number. The message names
         /// the line.
         /// </exception>
         public static List<CardEntry> Read(string text)
@@ -137,7 +139,8 @@ namespace RetroSchematic.Model
                     || !int.TryParse(line[parts[6]], NumberStyles.None, CultureInfo.InvariantCulture, out int partCount)
                     || !int.TryParse(line[parts[7]], NumberStyles.None, CultureInfo.InvariantCulture, out int scans)
                     || !int.TryParse(line[parts[8]], NumberStyles.None, CultureInfo.InvariantCulture, out int boxes)
-                    || !int.TryParse(line[parts[9]], NumberStyles.None, CultureInfo.InvariantCulture, out int notChecked))
+                    || !int.TryParse(line[parts[9]], NumberStyles.None, CultureInfo.InvariantCulture, out int notChecked)
+                    || !int.TryParse(line[parts[10]], NumberStyles.None, CultureInfo.InvariantCulture, out int wired))
                     throw new FormatException("Card index line " + lineNumber.ToString(CultureInfo.InvariantCulture) + ": a count (pages, parts, scans, chip boxes, boxes not checked) is not a number.");
                 cards.Add(new CardEntry
                 {
@@ -151,6 +154,7 @@ namespace RetroSchematic.Model
                     Scans = scans,
                     Boxes = boxes,
                     BoxesNotChecked = notChecked,
+                    Wired = wired,
                 });
             }
 

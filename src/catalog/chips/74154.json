@@ -342,7 +342,7 @@
       "conditions": "3 levels of logic; VCC 5 V, TA 25 C, CL 15 pF, RL 400 ohm"
     },
     {
-      "from": "G1, G2",
+      "from": "/G1, /G2",
       "to": "any",
       "edge": "PLH",
       "minNs": null,
@@ -351,7 +351,7 @@
       "conditions": "VCC 5 V, TA 25 C, CL 15 pF, RL 400 ohm"
     },
     {
-      "from": "G1, G2",
+      "from": "/G1, /G2",
       "to": "any",
       "edge": "PHL",
       "minNs": null,

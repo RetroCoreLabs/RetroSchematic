@@ -226,6 +226,24 @@ namespace RetroSchematic.Mcp
         }
 
         /// <summary>
+        /// Makes a part for every chip position of the open card whose checked boxes agree on one
+        /// chip type, and ties the boxes to it. No wire is made.
+        /// </summary>
+        /// <returns>
+        /// What was placed, and each position left without a part with the reason.
+        /// </returns>
+        [McpServerTool(Name = "place_checked_chips"), Description("Make a part for every chip position of the open card whose checked chip and gate boxes on the original pages (accepted, fixed or added, with a position code) agree on one chip type the catalogue has, and tie those boxes to the part (edit mode; undoable, one step). No wire is made: the pins stay unconnected. A position is left alone and listed with the reason when no box of it has a type, its boxes name two types, the catalogue has no such chip, the code is not a board position, or the card already has another type there. Safe to run again: it places only what is new. Also `retroschematic place-checked <sheet>`. Then save_sheet.")]
+        public string PlaceCheckedChips()
+            => Run(e =>
+            {
+                PlaceCheckedResult r = e.PlaceCheckedChips();
+                StringBuilder sb = new(r.Summary());
+                for (int i = 0; i < r.Skipped.Count; i++)
+                    sb.Append("\nLeft ").Append(r.Skipped[i]);
+                return sb.ToString();
+            });
+
+        /// <summary>
         /// Pre-marks the chip and gate boxes of every original page of the open card, for each
         /// kind the page has none of yet.
         /// </summary>

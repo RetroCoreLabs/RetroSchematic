@@ -1,9 +1,9 @@
 {
   "format": "nd-netlist",
-  "formatVersion": 1,
+  "formatVersion": 3,
   "file": {
-    "revision": 6,
-    "modified": "2026-12-24T06:49:43Z"
+    "revision": 7,
+    "modified": "2026-12-25T20:01:15Z"
   },
   "sheet": {
     "id": "2A64",
@@ -17,8 +17,816 @@
     },
     "note": "Card file: original page(s) and facts only, no drawing of ours yet (docs/CARD-LIBRARY.md)."
   },
-  "parts": [],
-  "gates": [],
+  "parts": [
+    {
+      "ref": "10C",
+      "type": "74164",
+      "confidence": "inferred",
+      "note": "Placed from the checked boxes on the original pages.",
+      "page": "1"
+    },
+    {
+      "ref": "12C",
+      "type": "74164",
+      "confidence": "inferred",
+      "note": "Placed from the checked boxes on the original pages.",
+      "page": "1"
+    },
+    {
+      "ref": "2B",
+      "type": "7496",
+      "confidence": "inferred",
+      "note": "Placed from the checked boxes on the original pages.",
+      "page": "1"
+    },
+    {
+      "ref": "18B",
+      "type": "74123",
+      "confidence": "inferred",
+      "note": "Placed from the checked boxes on the original pages.",
+      "page": "1"
+    },
+    {
+      "ref": "4A",
+      "type": "7496",
+      "confidence": "inferred",
+      "note": "Placed from the checked boxes on the original pages.",
+      "page": "1"
+    },
+    {
+      "ref": "2A",
+      "type": "7496",
+      "confidence": "inferred",
+      "note": "Placed from the checked boxes on the original pages.",
+      "page": "1"
+    },
+    {
+      "ref": "18A",
+      "type": "7474",
+      "confidence": "inferred",
+      "note": "Placed from the checked boxes on the original pages.",
+      "page": "1"
+    },
+    {
+      "ref": "8B",
+      "type": "7408",
+      "confidence": "inferred",
+      "note": "Placed from the checked boxes on the original pages.",
+      "page": "1"
+    },
+    {
+      "ref": "2C",
+      "type": "7400",
+      "confidence": "inferred",
+      "note": "Placed from the checked boxes on the original pages.",
+      "page": "1"
+    },
+    {
+      "ref": "6B",
+      "type": "7400",
+      "confidence": "inferred",
+      "note": "Placed from the checked boxes on the original pages.",
+      "page": "1"
+    },
+    {
+      "ref": "16A",
+      "type": "7408",
+      "confidence": "inferred",
+      "note": "Placed from the checked boxes on the original pages.",
+      "page": "1"
+    },
+    {
+      "ref": "4B",
+      "type": "7410",
+      "confidence": "inferred",
+      "note": "Placed from the checked boxes on the original pages.",
+      "page": "1"
+    },
+    {
+      "ref": "6A",
+      "type": "7400",
+      "confidence": "inferred",
+      "note": "Placed from the checked boxes on the original pages.",
+      "page": "1"
+    },
+    {
+      "ref": "4C",
+      "type": "7404",
+      "confidence": "inferred",
+      "note": "Placed from the checked boxes on the original pages.",
+      "page": "1"
+    },
+    {
+      "ref": "14A",
+      "type": "7400",
+      "confidence": "inferred",
+      "note": "Placed from the checked boxes on the original pages.",
+      "page": "1"
+    },
+    {
+      "ref": "12A",
+      "type": "7420",
+      "confidence": "inferred",
+      "note": "Placed from the checked boxes on the original pages.",
+      "page": "1"
+    },
+    {
+      "ref": "14B",
+      "type": "7404",
+      "confidence": "inferred",
+      "note": "Placed from the checked boxes on the original pages.",
+      "page": "1"
+    },
+    {
+      "ref": "10B",
+      "type": "74132",
+      "confidence": "inferred",
+      "note": "Placed from the checked boxes on the original pages.",
+      "page": "1"
+    },
+    {
+      "ref": "16C",
+      "type": "7400",
+      "confidence": "inferred",
+      "note": "Placed from the checked boxes on the original pages.",
+      "page": "1"
+    },
+    {
+      "ref": "8A",
+      "type": "7404",
+      "confidence": "inferred",
+      "note": "Placed from the checked boxes on the original pages.",
+      "page": "1"
+    },
+    {
+      "ref": "14C",
+      "type": "7402",
+      "confidence": "inferred",
+      "note": "Placed from the checked boxes on the original pages.",
+      "page": "1"
+    },
+    {
+      "ref": "18C",
+      "type": "7474",
+      "confidence": "inferred",
+      "note": "Placed from the checked boxes on the original pages.",
+      "page": "1"
+    },
+    {
+      "ref": "6C",
+      "type": "7474",
+      "confidence": "inferred",
+      "note": "Placed from the checked boxes on the original pages.",
+      "page": "1"
+    },
+    {
+      "ref": "8C",
+      "type": "74123",
+      "confidence": "inferred",
+      "note": "Placed from the checked boxes on the original pages.",
+      "page": "1"
+    }
+  ],
+  "gates": [
+    {
+      "id": "8B/1",
+      "part": "8B",
+      "kind": "and",
+      "inputs": [
+        1,
+        2
+      ],
+      "output": 3,
+      "confidence": "inferred"
+    },
+    {
+      "id": "8B/2",
+      "part": "8B",
+      "kind": "and",
+      "inputs": [
+        4,
+        5
+      ],
+      "output": 6,
+      "confidence": "inferred"
+    },
+    {
+      "id": "8B/3",
+      "part": "8B",
+      "kind": "and",
+      "inputs": [
+        9,
+        10
+      ],
+      "output": 8,
+      "confidence": "inferred"
+    },
+    {
+      "id": "8B/4",
+      "part": "8B",
+      "kind": "and",
+      "inputs": [
+        12,
+        13
+      ],
+      "output": 11,
+      "confidence": "inferred"
+    },
+    {
+      "id": "2C/1",
+      "part": "2C",
+      "kind": "nand",
+      "inputs": [
+        1,
+        2
+      ],
+      "output": 3,
+      "confidence": "inferred"
+    },
+    {
+      "id": "2C/2",
+      "part": "2C",
+      "kind": "nand",
+      "inputs": [
+        4,
+        5
+      ],
+      "output": 6,
+      "confidence": "inferred"
+    },
+    {
+      "id": "2C/3",
+      "part": "2C",
+      "kind": "nand",
+      "inputs": [
+        9,
+        10
+      ],
+      "output": 8,
+      "confidence": "inferred"
+    },
+    {
+      "id": "2C/4",
+      "part": "2C",
+      "kind": "nand",
+      "inputs": [
+        12,
+        13
+      ],
+      "output": 11,
+      "confidence": "inferred"
+    },
+    {
+      "id": "6B/1",
+      "part": "6B",
+      "kind": "nand",
+      "inputs": [
+        1,
+        2
+      ],
+      "output": 3,
+      "confidence": "inferred"
+    },
+    {
+      "id": "6B/2",
+      "part": "6B",
+      "kind": "nand",
+      "inputs": [
+        4,
+        5
+      ],
+      "output": 6,
+      "confidence": "inferred"
+    },
+    {
+      "id": "6B/3",
+      "part": "6B",
+      "kind": "nand",
+      "inputs": [
+        9,
+        10
+      ],
+      "output": 8,
+      "confidence": "inferred"
+    },
+    {
+      "id": "6B/4",
+      "part": "6B",
+      "kind": "nand",
+      "inputs": [
+        12,
+        13
+      ],
+      "output": 11,
+      "confidence": "inferred"
+    },
+    {
+      "id": "16A/1",
+      "part": "16A",
+      "kind": "and",
+      "inputs": [
+        1,
+        2
+      ],
+      "output": 3,
+      "confidence": "inferred"
+    },
+    {
+      "id": "16A/2",
+      "part": "16A",
+      "kind": "and",
+      "inputs": [
+        4,
+        5
+      ],
+      "output": 6,
+      "confidence": "inferred"
+    },
+    {
+      "id": "16A/3",
+      "part": "16A",
+      "kind": "and",
+      "inputs": [
+        9,
+        10
+      ],
+      "output": 8,
+      "confidence": "inferred"
+    },
+    {
+      "id": "16A/4",
+      "part": "16A",
+      "kind": "and",
+      "inputs": [
+        12,
+        13
+      ],
+      "output": 11,
+      "confidence": "inferred"
+    },
+    {
+      "id": "4B/1",
+      "part": "4B",
+      "kind": "nand",
+      "inputs": [
+        3,
+        4,
+        5
+      ],
+      "output": 6,
+      "confidence": "inferred"
+    },
+    {
+      "id": "4B/2",
+      "part": "4B",
+      "kind": "nand",
+      "inputs": [
+        9,
+        10,
+        11
+      ],
+      "output": 8,
+      "confidence": "inferred"
+    },
+    {
+      "id": "4B/3",
+      "part": "4B",
+      "kind": "nand",
+      "inputs": [
+        1,
+        2,
+        13
+      ],
+      "output": 12,
+      "confidence": "inferred"
+    },
+    {
+      "id": "6A/1",
+      "part": "6A",
+      "kind": "nand",
+      "inputs": [
+        1,
+        2
+      ],
+      "output": 3,
+      "confidence": "inferred"
+    },
+    {
+      "id": "6A/2",
+      "part": "6A",
+      "kind": "nand",
+      "inputs": [
+        4,
+        5
+      ],
+      "output": 6,
+      "confidence": "inferred"
+    },
+    {
+      "id": "6A/3",
+      "part": "6A",
+      "kind": "nand",
+      "inputs": [
+        9,
+        10
+      ],
+      "output": 8,
+      "confidence": "inferred"
+    },
+    {
+      "id": "6A/4",
+      "part": "6A",
+      "kind": "nand",
+      "inputs": [
+        12,
+        13
+      ],
+      "output": 11,
+      "confidence": "inferred"
+    },
+    {
+      "id": "4C/1",
+      "part": "4C",
+      "kind": "not",
+      "inputs": [
+        1
+      ],
+      "output": 2,
+      "confidence": "inferred"
+    },
+    {
+      "id": "4C/2",
+      "part": "4C",
+      "kind": "not",
+      "inputs": [
+        3
+      ],
+      "output": 4,
+      "confidence": "inferred"
+    },
+    {
+      "id": "4C/3",
+      "part": "4C",
+      "kind": "not",
+      "inputs": [
+        5
+      ],
+      "output": 6,
+      "confidence": "inferred"
+    },
+    {
+      "id": "4C/4",
+      "part": "4C",
+      "kind": "not",
+      "inputs": [
+        9
+      ],
+      "output": 8,
+      "confidence": "inferred"
+    },
+    {
+      "id": "4C/5",
+      "part": "4C",
+      "kind": "not",
+      "inputs": [
+        11
+      ],
+      "output": 10,
+      "confidence": "inferred"
+    },
+    {
+      "id": "4C/6",
+      "part": "4C",
+      "kind": "not",
+      "inputs": [
+        13
+      ],
+      "output": 12,
+      "confidence": "inferred"
+    },
+    {
+      "id": "14A/1",
+      "part": "14A",
+      "kind": "nand",
+      "inputs": [
+        1,
+        2
+      ],
+      "output": 3,
+      "confidence": "inferred"
+    },
+    {
+      "id": "14A/2",
+      "part": "14A",
+      "kind": "nand",
+      "inputs": [
+        4,
+        5
+      ],
+      "output": 6,
+      "confidence": "inferred"
+    },
+    {
+      "id": "14A/3",
+      "part": "14A",
+      "kind": "nand",
+      "inputs": [
+        9,
+        10
+      ],
+      "output": 8,
+      "confidence": "inferred"
+    },
+    {
+      "id": "14A/4",
+      "part": "14A",
+      "kind": "nand",
+      "inputs": [
+        12,
+        13
+      ],
+      "output": 11,
+      "confidence": "inferred"
+    },
+    {
+      "id": "12A/1",
+      "part": "12A",
+      "kind": "nand",
+      "inputs": [
+        1,
+        2,
+        4,
+        5
+      ],
+      "output": 6,
+      "confidence": "inferred"
+    },
+    {
+      "id": "12A/2",
+      "part": "12A",
+      "kind": "nand",
+      "inputs": [
+        9,
+        10,
+        12,
+        13
+      ],
+      "output": 8,
+      "confidence": "inferred"
+    },
+    {
+      "id": "14B/1",
+      "part": "14B",
+      "kind": "not",
+      "inputs": [
+        1
+      ],
+      "output": 2,
+      "confidence": "inferred"
+    },
+    {
+      "id": "14B/2",
+      "part": "14B",
+      "kind": "not",
+      "inputs": [
+        3
+      ],
+      "output": 4,
+      "confidence": "inferred"
+    },
+    {
+      "id": "14B/3",
+      "part": "14B",
+      "kind": "not",
+      "inputs": [
+        5
+      ],
+      "output": 6,
+      "confidence": "inferred"
+    },
+    {
+      "id": "14B/4",
+      "part": "14B",
+      "kind": "not",
+      "inputs": [
+        9
+      ],
+      "output": 8,
+      "confidence": "inferred"
+    },
+    {
+      "id": "14B/5",
+      "part": "14B",
+      "kind": "not",
+      "inputs": [
+        11
+      ],
+      "output": 10,
+      "confidence": "inferred"
+    },
+    {
+      "id": "14B/6",
+      "part": "14B",
+      "kind": "not",
+      "inputs": [
+        13
+      ],
+      "output": 12,
+      "confidence": "inferred"
+    },
+    {
+      "id": "10B/1",
+      "part": "10B",
+      "kind": "nand",
+      "inputs": [
+        1,
+        2
+      ],
+      "output": 3,
+      "confidence": "inferred"
+    },
+    {
+      "id": "10B/2",
+      "part": "10B",
+      "kind": "nand",
+      "inputs": [
+        4,
+        5
+      ],
+      "output": 6,
+      "confidence": "inferred"
+    },
+    {
+      "id": "10B/3",
+      "part": "10B",
+      "kind": "nand",
+      "inputs": [
+        9,
+        10
+      ],
+      "output": 8,
+      "confidence": "inferred"
+    },
+    {
+      "id": "10B/4",
+      "part": "10B",
+      "kind": "nand",
+      "inputs": [
+        12,
+        13
+      ],
+      "output": 11,
+      "confidence": "inferred"
+    },
+    {
+      "id": "16C/1",
+      "part": "16C",
+      "kind": "nand",
+      "inputs": [
+        1,
+        2
+      ],
+      "output": 3,
+      "confidence": "inferred"
+    },
+    {
+      "id": "16C/2",
+      "part": "16C",
+      "kind": "nand",
+      "inputs": [
+        4,
+        5
+      ],
+      "output": 6,
+      "confidence": "inferred"
+    },
+    {
+      "id": "16C/3",
+      "part": "16C",
+      "kind": "nand",
+      "inputs": [
+        9,
+        10
+      ],
+      "output": 8,
+      "confidence": "inferred"
+    },
+    {
+      "id": "16C/4",
+      "part": "16C",
+      "kind": "nand",
+      "inputs": [
+        12,
+        13
+      ],
+      "output": 11,
+      "confidence": "inferred"
+    },
+    {
+      "id": "8A/1",
+      "part": "8A",
+      "kind": "not",
+      "inputs": [
+        1
+      ],
+      "output": 2,
+      "confidence": "inferred"
+    },
+    {
+      "id": "8A/2",
+      "part": "8A",
+      "kind": "not",
+      "inputs": [
+        3
+      ],
+      "output": 4,
+      "confidence": "inferred"
+    },
+    {
+      "id": "8A/3",
+      "part": "8A",
+      "kind": "not",
+      "inputs": [
+        5
+      ],
+      "output": 6,
+      "confidence": "inferred"
+    },
+    {
+      "id": "8A/4",
+      "part": "8A",
+      "kind": "not",
+      "inputs": [
+        9
+      ],
+      "output": 8,
+      "confidence": "inferred"
+    },
+    {
+      "id": "8A/5",
+      "part": "8A",
+      "kind": "not",
+      "inputs": [
+        11
+      ],
+      "output": 10,
+      "confidence": "inferred"
+    },
+    {
+      "id": "8A/6",
+      "part": "8A",
+      "kind": "not",
+      "inputs": [
+        13
+      ],
+      "output": 12,
+      "confidence": "inferred"
+    },
+    {
+      "id": "14C/1",
+      "part": "14C",
+      "kind": "nor",
+      "inputs": [
+        2,
+        3
+      ],
+      "output": 1,
+      "confidence": "inferred"
+    },
+    {
+      "id": "14C/2",
+      "part": "14C",
+      "kind": "nor",
+      "inputs": [
+        5,
+        6
+      ],
+      "output": 4,
+      "confidence": "inferred"
+    },
+    {
+      "id": "14C/3",
+      "part": "14C",
+      "kind": "nor",
+      "inputs": [
+        8,
+        9
+      ],
+      "output": 10,
+      "confidence": "inferred"
+    },
+    {
+      "id": "14C/4",
+      "part": "14C",
+      "kind": "nor",
+      "inputs": [
+        11,
+        12
+      ],
+      "output": 13,
+      "confidence": "inferred"
+    }
+  ],
   "nets": [],
   "board": {
     "number": "1064",
@@ -139,6 +947,1554 @@
         "pdfPage": 78,
         "dpi": 300
       }
+    }
+  ],
+  "pages": [
+    {
+      "id": "1",
+      "title": "HP TIMING B",
+      "source": 1,
+      "sheetNumber": "2A64"
+    }
+  ],
+  "symbolBoxes": [
+    {
+      "source": 1,
+      "x": 2050,
+      "y": 809,
+      "width": 125,
+      "height": 485,
+      "kind": "chip",
+      "ref": "10C",
+      "by": "tool",
+      "score": 0.718
+    },
+    {
+      "source": 2,
+      "x": 2128,
+      "y": 796,
+      "width": 122,
+      "height": 478,
+      "kind": "chip",
+      "ref": "10C",
+      "by": "tool",
+      "score": 0.701
+    },
+    {
+      "source": 1,
+      "x": 1723,
+      "y": 1722,
+      "width": 126,
+      "height": 488,
+      "kind": "chip",
+      "ref": "12C",
+      "by": "tool",
+      "score": 0.585
+    },
+    {
+      "source": 2,
+      "x": 1801,
+      "y": 1694,
+      "width": 123,
+      "height": 480,
+      "kind": "chip",
+      "ref": "12C",
+      "by": "tool",
+      "score": 0.49
+    },
+    {
+      "source": 1,
+      "x": 1715,
+      "y": 241,
+      "width": 127,
+      "height": 306,
+      "kind": "chip",
+      "ref": "2B",
+      "by": "tool",
+      "score": 0.429
+    },
+    {
+      "source": 2,
+      "x": 1806,
+      "y": 235,
+      "width": 123,
+      "height": 301,
+      "kind": "chip",
+      "ref": "2B",
+      "by": "tool",
+      "score": 0.566
+    },
+    {
+      "source": 1,
+      "x": 1360,
+      "y": 1260,
+      "width": 95,
+      "height": 185,
+      "kind": "chip",
+      "ref": "18B",
+      "by": "tool",
+      "score": 0.44
+    },
+    {
+      "source": 2,
+      "x": 1451,
+      "y": 1236,
+      "width": 93,
+      "height": 182,
+      "kind": "chip",
+      "ref": "18B",
+      "by": "tool",
+      "score": 0.402
+    },
+    {
+      "source": 1,
+      "x": 366,
+      "y": 1835,
+      "width": 127,
+      "height": 308,
+      "kind": "chip",
+      "ref": "4A",
+      "by": "tool",
+      "score": 0.64
+    },
+    {
+      "source": 2,
+      "x": 473,
+      "y": 1793,
+      "width": 123,
+      "height": 303,
+      "kind": "chip",
+      "ref": "4A",
+      "by": "tool",
+      "score": 0.66
+    },
+    {
+      "source": 1,
+      "x": 545,
+      "y": 1473,
+      "width": 127,
+      "height": 308,
+      "kind": "chip",
+      "ref": "2A",
+      "by": "tool",
+      "score": 0.354
+    },
+    {
+      "source": 2,
+      "x": 651,
+      "y": 1439,
+      "width": 123,
+      "height": 303,
+      "kind": "chip",
+      "ref": "2A",
+      "by": "tool",
+      "score": 0
+    },
+    {
+      "source": 1,
+      "x": 1512,
+      "y": 1634,
+      "width": 96,
+      "height": 187,
+      "kind": "chip",
+      "ref": "18A",
+      "by": "tool",
+      "score": 0.4
+    },
+    {
+      "source": 1,
+      "x": 1056,
+      "y": 829,
+      "width": 95,
+      "height": 185,
+      "kind": "chip",
+      "ref": "18A",
+      "by": "tool",
+      "score": 0.589
+    },
+    {
+      "source": 2,
+      "x": 1596,
+      "y": 1606,
+      "width": 93,
+      "height": 182,
+      "kind": "chip",
+      "ref": "18A",
+      "by": "tool",
+      "score": 0.543
+    },
+    {
+      "source": 2,
+      "x": 1157,
+      "y": 807,
+      "width": 92,
+      "height": 183,
+      "kind": "chip",
+      "ref": "18A",
+      "by": "tool",
+      "score": 0.542
+    },
+    {
+      "source": 1,
+      "x": 2236,
+      "y": 2129,
+      "width": 66,
+      "height": 64,
+      "kind": "gate",
+      "ref": "8B",
+      "gate": 1,
+      "gateKind": "and",
+      "by": "tool",
+      "score": 0.462
+    },
+    {
+      "source": 1,
+      "x": 932,
+      "y": 274,
+      "width": 65,
+      "height": 68,
+      "kind": "gate",
+      "ref": "8B",
+      "gate": 2,
+      "gateKind": "and",
+      "by": "tool",
+      "score": 0.458
+    },
+    {
+      "source": 1,
+      "x": 569,
+      "y": 186,
+      "width": 66,
+      "height": 67,
+      "kind": "gate",
+      "ref": "8B",
+      "gate": 3,
+      "gateKind": "and",
+      "by": "tool",
+      "score": 0.498
+    },
+    {
+      "source": 2,
+      "x": 1040,
+      "y": 261,
+      "width": 64,
+      "height": 65,
+      "kind": "gate",
+      "ref": "8B",
+      "gate": 4,
+      "gateKind": "and",
+      "by": "tool",
+      "score": 0.388
+    },
+    {
+      "source": 2,
+      "x": 2301,
+      "y": 2097,
+      "width": 65,
+      "height": 64,
+      "kind": "gate",
+      "ref": "8B",
+      "gateKind": "and",
+      "by": "tool",
+      "score": 0.427
+    },
+    {
+      "source": 2,
+      "x": 687,
+      "y": 171,
+      "width": 63,
+      "height": 64,
+      "kind": "gate",
+      "ref": "8B",
+      "gateKind": "and",
+      "by": "tool",
+      "score": 0.541
+    },
+    {
+      "source": 1,
+      "x": 2288,
+      "y": 510,
+      "width": 34,
+      "height": 66,
+      "kind": "gate",
+      "ref": "2C",
+      "gate": 1,
+      "gateKind": "nand",
+      "by": "tool",
+      "score": 0.336
+    },
+    {
+      "source": 1,
+      "x": 2135,
+      "y": 286,
+      "width": 36,
+      "height": 66,
+      "kind": "gate",
+      "ref": "2C",
+      "gate": 2,
+      "gateKind": "nand",
+      "by": "tool",
+      "score": 0.361
+    },
+    {
+      "source": 1,
+      "x": 2137,
+      "y": 496,
+      "width": 35,
+      "height": 64,
+      "kind": "gate",
+      "ref": "2C",
+      "gate": 3,
+      "gateKind": "nand",
+      "by": "tool",
+      "score": 0.43
+    },
+    {
+      "source": 2,
+      "x": 2217,
+      "y": 281,
+      "width": 35,
+      "height": 65,
+      "kind": "gate",
+      "ref": "2C",
+      "gate": 4,
+      "gateKind": "nand",
+      "by": "tool",
+      "score": 0.458
+    },
+    {
+      "source": 2,
+      "x": 2365,
+      "y": 501,
+      "width": 32,
+      "height": 63,
+      "kind": "gate",
+      "ref": "2C",
+      "gateKind": "nand",
+      "by": "tool",
+      "score": 0.314
+    },
+    {
+      "source": 2,
+      "x": 2217,
+      "y": 487,
+      "width": 34,
+      "height": 64,
+      "kind": "gate",
+      "ref": "2C",
+      "gateKind": "nand",
+      "by": "tool",
+      "score": 0.593
+    },
+    {
+      "source": 1,
+      "x": 327,
+      "y": 459,
+      "width": 36,
+      "height": 65,
+      "kind": "gate",
+      "ref": "6B",
+      "gate": 1,
+      "gateKind": "nand",
+      "by": "tool",
+      "score": 0.426
+    },
+    {
+      "source": 1,
+      "x": 2923,
+      "y": 895,
+      "width": 35,
+      "height": 66,
+      "kind": "gate",
+      "ref": "6B",
+      "gate": 2,
+      "gateKind": "nand",
+      "by": "tool",
+      "score": 0.405
+    },
+    {
+      "source": 1,
+      "x": 933,
+      "y": 517,
+      "width": 36,
+      "height": 66,
+      "kind": "gate",
+      "ref": "6B",
+      "gate": 3,
+      "gateKind": "nand",
+      "by": "tool",
+      "score": 0.494
+    },
+    {
+      "source": 1,
+      "x": 3044,
+      "y": 909,
+      "width": 34,
+      "height": 67,
+      "kind": "gate",
+      "ref": "6B",
+      "gate": 4,
+      "gateKind": "nand",
+      "by": "tool",
+      "score": 0.434
+    },
+    {
+      "source": 2,
+      "x": 447,
+      "y": 436,
+      "width": 35,
+      "height": 65,
+      "kind": "gate",
+      "ref": "6B",
+      "gateKind": "nand",
+      "by": "tool",
+      "score": 0.392
+    },
+    {
+      "source": 2,
+      "x": 3100,
+      "y": 901,
+      "width": 34,
+      "height": 64,
+      "kind": "gate",
+      "ref": "6B",
+      "gateKind": "nand",
+      "by": "tool",
+      "score": 0.36
+    },
+    {
+      "source": 2,
+      "x": 2982,
+      "y": 886,
+      "width": 35,
+      "height": 64,
+      "kind": "gate",
+      "ref": "6B",
+      "gateKind": "nand",
+      "by": "tool",
+      "score": 0.303
+    },
+    {
+      "source": 2,
+      "x": 1040,
+      "y": 497,
+      "width": 35,
+      "height": 66,
+      "kind": "gate",
+      "ref": "6B",
+      "gateKind": "nand",
+      "by": "tool",
+      "score": 0.543
+    },
+    {
+      "source": 1,
+      "x": 2891,
+      "y": 566,
+      "width": 66,
+      "height": 67,
+      "kind": "gate",
+      "ref": "16A",
+      "gate": 1,
+      "gateKind": "and",
+      "by": "tool",
+      "score": 0.482
+    },
+    {
+      "source": 1,
+      "x": 1178,
+      "y": 1351,
+      "width": 66,
+      "height": 67,
+      "kind": "gate",
+      "ref": "16A",
+      "gate": 2,
+      "gateKind": "and",
+      "by": "tool",
+      "score": 0.401
+    },
+    {
+      "source": 1,
+      "x": 664,
+      "y": 951,
+      "width": 65,
+      "height": 65,
+      "kind": "gate",
+      "ref": "16A",
+      "gate": 3,
+      "gateKind": "and",
+      "by": "tool",
+      "score": 0.521
+    },
+    {
+      "source": 1,
+      "x": 482,
+      "y": 935,
+      "width": 65,
+      "height": 68,
+      "kind": "gate",
+      "ref": "16A",
+      "gate": 4,
+      "gateKind": "and",
+      "by": "tool",
+      "score": 0.512
+    },
+    {
+      "source": 2,
+      "x": 772,
+      "y": 925,
+      "width": 64,
+      "height": 63,
+      "kind": "gate",
+      "ref": "16A",
+      "gateKind": "and",
+      "by": "tool",
+      "score": 0.401
+    },
+    {
+      "source": 2,
+      "x": 594,
+      "y": 908,
+      "width": 64,
+      "height": 66,
+      "kind": "gate",
+      "ref": "16A",
+      "gateKind": "and",
+      "by": "tool",
+      "score": 0.491
+    },
+    {
+      "source": 2,
+      "x": 2954,
+      "y": 561,
+      "width": 64,
+      "height": 65,
+      "kind": "gate",
+      "ref": "16A",
+      "gateKind": "and",
+      "by": "tool",
+      "score": 0.45
+    },
+    {
+      "source": 2,
+      "x": 1272,
+      "y": 1323,
+      "width": 64,
+      "height": 65,
+      "kind": "gate",
+      "ref": "16A",
+      "gateKind": "and",
+      "by": "tool",
+      "score": 0.442
+    },
+    {
+      "source": 1,
+      "x": 721,
+      "y": 276,
+      "width": 35,
+      "height": 97,
+      "kind": "gate",
+      "ref": "4B",
+      "gate": 1,
+      "gateKind": "nand",
+      "by": "tool",
+      "score": 0.301
+    },
+    {
+      "source": 2,
+      "x": 833,
+      "y": 261,
+      "width": 35,
+      "height": 94,
+      "kind": "gate",
+      "ref": "4B",
+      "gate": 2,
+      "gateKind": "nand",
+      "by": "tool",
+      "score": 0.325
+    },
+    {
+      "source": 1,
+      "x": 722,
+      "y": 487,
+      "width": 35,
+      "height": 97,
+      "kind": "gate",
+      "ref": "4B",
+      "gate": 3,
+      "by": "tool",
+      "score": 0
+    },
+    {
+      "source": 1,
+      "x": 2137,
+      "y": 376,
+      "width": 35,
+      "height": 96,
+      "kind": "gate",
+      "ref": "4B",
+      "by": "tool",
+      "score": 0
+    },
+    {
+      "source": 2,
+      "x": 833,
+      "y": 467,
+      "width": 35,
+      "height": 95,
+      "kind": "gate",
+      "ref": "4B",
+      "by": "tool",
+      "score": 0
+    },
+    {
+      "source": 2,
+      "x": 2217,
+      "y": 369,
+      "width": 34,
+      "height": 94,
+      "kind": "gate",
+      "ref": "4B",
+      "by": "tool",
+      "score": 0
+    },
+    {
+      "source": 1,
+      "x": 1064,
+      "y": 2105,
+      "width": 34,
+      "height": 67,
+      "kind": "gate",
+      "ref": "6A",
+      "gate": 1,
+      "gateKind": "nand",
+      "by": "tool",
+      "score": 0.33
+    },
+    {
+      "source": 1,
+      "x": 372,
+      "y": 2258,
+      "width": 33,
+      "height": 63,
+      "kind": "gate",
+      "ref": "6A",
+      "gate": 2,
+      "gateKind": "nand",
+      "by": "tool",
+      "score": 0.333
+    },
+    {
+      "source": 1,
+      "x": 877,
+      "y": 1489,
+      "width": 34,
+      "height": 62,
+      "kind": "gate",
+      "ref": "6A",
+      "gate": 3,
+      "gateKind": "nand",
+      "by": "tool",
+      "score": 0.303
+    },
+    {
+      "source": 1,
+      "x": 944,
+      "y": 2089,
+      "width": 34,
+      "height": 66,
+      "kind": "gate",
+      "ref": "6A",
+      "gate": 4,
+      "gateKind": "nand",
+      "by": "tool",
+      "score": 0.525
+    },
+    {
+      "source": 2,
+      "x": 472,
+      "y": 2209,
+      "width": 35,
+      "height": 65,
+      "kind": "gate",
+      "ref": "6A",
+      "gateKind": "nand",
+      "by": "tool",
+      "score": 0.368
+    },
+    {
+      "source": 2,
+      "x": 1035,
+      "y": 2048,
+      "width": 34,
+      "height": 64,
+      "kind": "gate",
+      "ref": "6A",
+      "gateKind": "nand",
+      "by": "tool",
+      "score": 0.539
+    },
+    {
+      "source": 2,
+      "x": 978,
+      "y": 1455,
+      "width": 34,
+      "height": 65,
+      "kind": "gate",
+      "ref": "6A",
+      "gateKind": "nand",
+      "by": "tool",
+      "score": 0.308
+    },
+    {
+      "source": 2,
+      "x": 1153,
+      "y": 2063,
+      "width": 34,
+      "height": 66,
+      "kind": "gate",
+      "ref": "6A",
+      "gateKind": "nand",
+      "by": "tool",
+      "score": 0.322
+    },
+    {
+      "source": 1,
+      "x": 2137,
+      "y": 585,
+      "width": 34,
+      "height": 62,
+      "kind": "gate",
+      "ref": "4C",
+      "gate": 1,
+      "gateKind": "not",
+      "by": "tool",
+      "score": 0.337
+    },
+    {
+      "source": 1,
+      "x": 2803,
+      "y": 882,
+      "width": 35,
+      "height": 64,
+      "kind": "gate",
+      "ref": "4C",
+      "gate": 2,
+      "gateKind": "not",
+      "by": "tool",
+      "score": 0.517
+    },
+    {
+      "source": 1,
+      "x": 1926,
+      "y": 421,
+      "width": 35,
+      "height": 67,
+      "kind": "gate",
+      "ref": "4C",
+      "gate": 3,
+      "gateKind": "not",
+      "by": "tool",
+      "score": 0.711
+    },
+    {
+      "source": 1,
+      "x": 1925,
+      "y": 301,
+      "width": 36,
+      "height": 66,
+      "kind": "gate",
+      "ref": "4C",
+      "gate": 4,
+      "gateKind": "not",
+      "by": "tool",
+      "score": 0.564
+    },
+    {
+      "source": 1,
+      "x": 2157,
+      "y": 1618,
+      "width": 34,
+      "height": 67,
+      "kind": "gate",
+      "ref": "4C",
+      "gate": 5,
+      "gateKind": "not",
+      "by": "tool",
+      "score": 0.529
+    },
+    {
+      "source": 2,
+      "x": 2012,
+      "y": 294,
+      "width": 34,
+      "height": 65,
+      "kind": "gate",
+      "ref": "4C",
+      "gate": 6,
+      "gateKind": "not",
+      "by": "tool",
+      "score": 0.574
+    },
+    {
+      "source": 2,
+      "x": 2012,
+      "y": 412,
+      "width": 34,
+      "height": 65,
+      "kind": "gate",
+      "ref": "4C",
+      "gateKind": "not",
+      "by": "tool",
+      "score": 0.605
+    },
+    {
+      "source": 2,
+      "x": 2865,
+      "y": 872,
+      "width": 35,
+      "height": 63,
+      "kind": "gate",
+      "ref": "4C",
+      "gateKind": "not",
+      "by": "tool",
+      "score": 0.586
+    },
+    {
+      "source": 2,
+      "x": 2217,
+      "y": 574,
+      "width": 32,
+      "height": 66,
+      "kind": "gate",
+      "ref": "4C",
+      "gateKind": "not",
+      "by": "tool",
+      "score": 0.629
+    },
+    {
+      "source": 1,
+      "x": 330,
+      "y": 878,
+      "width": 35,
+      "height": 66,
+      "kind": "gate",
+      "ref": "14A",
+      "gate": 1,
+      "gateKind": "nand",
+      "by": "tool",
+      "score": 0.326
+    },
+    {
+      "source": 1,
+      "x": 941,
+      "y": 1997,
+      "width": 34,
+      "height": 67,
+      "kind": "gate",
+      "ref": "14A",
+      "gate": 2,
+      "gateKind": "nand",
+      "by": "tool",
+      "score": 0.408
+    },
+    {
+      "source": 1,
+      "x": 330,
+      "y": 998,
+      "width": 36,
+      "height": 64,
+      "kind": "gate",
+      "ref": "14A",
+      "gate": 3,
+      "gateKind": "nand",
+      "by": "tool",
+      "score": 0.344
+    },
+    {
+      "source": 1,
+      "x": 1237,
+      "y": 962,
+      "width": 35,
+      "height": 67,
+      "kind": "gate",
+      "ref": "14A",
+      "gate": 4,
+      "gateKind": "nand",
+      "by": "tool",
+      "score": 0.419
+    },
+    {
+      "source": 2,
+      "x": 1035,
+      "y": 1957,
+      "width": 33,
+      "height": 65,
+      "kind": "gate",
+      "ref": "14A",
+      "gateKind": "nand",
+      "by": "tool",
+      "score": 0.333
+    },
+    {
+      "source": 2,
+      "x": 446,
+      "y": 968,
+      "width": 35,
+      "height": 63,
+      "kind": "gate",
+      "ref": "14A",
+      "gateKind": "nand",
+      "by": "tool",
+      "score": 0.358
+    },
+    {
+      "source": 2,
+      "x": 1334,
+      "y": 941,
+      "width": 34,
+      "height": 64,
+      "kind": "gate",
+      "ref": "14A",
+      "gateKind": "nand",
+      "by": "tool",
+      "score": 0.403
+    },
+    {
+      "source": 2,
+      "x": 447,
+      "y": 849,
+      "width": 34,
+      "height": 64,
+      "kind": "gate",
+      "ref": "14A",
+      "gateKind": "nand",
+      "by": "tool",
+      "score": 0.551
+    },
+    {
+      "source": 1,
+      "x": 844,
+      "y": 799,
+      "width": 36,
+      "height": 127,
+      "kind": "gate",
+      "ref": "12A",
+      "gate": 1,
+      "gateKind": "nand",
+      "by": "tool",
+      "score": 0.415
+    },
+    {
+      "source": 1,
+      "x": 941,
+      "y": 1846,
+      "width": 35,
+      "height": 128,
+      "kind": "gate",
+      "ref": "12A",
+      "gate": 2,
+      "gateKind": "nand",
+      "by": "tool",
+      "score": 0.349
+    },
+    {
+      "source": 2,
+      "x": 950,
+      "y": 776,
+      "width": 35,
+      "height": 125,
+      "kind": "gate",
+      "ref": "12A",
+      "by": "tool",
+      "score": 0
+    },
+    {
+      "source": 2,
+      "x": 1036,
+      "y": 1809,
+      "width": 33,
+      "height": 125,
+      "kind": "gate",
+      "ref": "12A",
+      "by": "tool",
+      "score": 0
+    },
+    {
+      "source": 1,
+      "x": 2746,
+      "y": 1704,
+      "width": 35,
+      "height": 66,
+      "kind": "gate",
+      "ref": "14B",
+      "gate": 1,
+      "gateKind": "not",
+      "by": "tool",
+      "score": 0.53
+    },
+    {
+      "source": 1,
+      "x": 2265,
+      "y": 1933,
+      "width": 35,
+      "height": 65,
+      "kind": "gate",
+      "ref": "14B",
+      "gate": 2,
+      "gateKind": "not",
+      "by": "tool",
+      "score": 0.536
+    },
+    {
+      "source": 1,
+      "x": 328,
+      "y": 668,
+      "width": 35,
+      "height": 66,
+      "kind": "gate",
+      "ref": "14B",
+      "gate": 3,
+      "gateKind": "not",
+      "by": "tool",
+      "score": 0.59
+    },
+    {
+      "source": 1,
+      "x": 238,
+      "y": 864,
+      "width": 35,
+      "height": 64,
+      "kind": "gate",
+      "ref": "14B",
+      "gate": 4,
+      "gateKind": "not",
+      "by": "tool",
+      "score": 0.719
+    },
+    {
+      "source": 1,
+      "x": 2922,
+      "y": 686,
+      "width": 35,
+      "height": 66,
+      "kind": "gate",
+      "ref": "14B",
+      "gate": 5,
+      "gateKind": "not",
+      "by": "tool",
+      "score": 0.578
+    },
+    {
+      "source": 1,
+      "x": 238,
+      "y": 983,
+      "width": 35,
+      "height": 64,
+      "kind": "gate",
+      "ref": "14B",
+      "gate": 6,
+      "gateKind": "not",
+      "by": "tool",
+      "score": 0.705
+    },
+    {
+      "source": 2,
+      "x": 355,
+      "y": 952,
+      "width": 34,
+      "height": 64,
+      "kind": "gate",
+      "ref": "14B",
+      "gateKind": "not",
+      "by": "tool",
+      "score": 0.536
+    },
+    {
+      "source": 2,
+      "x": 356,
+      "y": 835,
+      "width": 35,
+      "height": 63,
+      "kind": "gate",
+      "ref": "14B",
+      "gateKind": "not",
+      "by": "tool",
+      "score": 0.587
+    },
+    {
+      "source": 2,
+      "x": 2803,
+      "y": 1683,
+      "width": 34,
+      "height": 64,
+      "kind": "gate",
+      "ref": "14B",
+      "gateKind": "not",
+      "by": "tool",
+      "score": 0.559
+    },
+    {
+      "source": 2,
+      "x": 446,
+      "y": 643,
+      "width": 35,
+      "height": 65,
+      "kind": "gate",
+      "ref": "14B",
+      "gateKind": "not",
+      "by": "tool",
+      "score": 0.623
+    },
+    {
+      "source": 2,
+      "x": 2331,
+      "y": 1903,
+      "width": 34,
+      "height": 65,
+      "kind": "gate",
+      "ref": "14B",
+      "gateKind": "not",
+      "by": "tool",
+      "score": 0.551
+    },
+    {
+      "source": 2,
+      "x": 2984,
+      "y": 679,
+      "width": 34,
+      "height": 65,
+      "kind": "gate",
+      "ref": "14B",
+      "gateKind": "not",
+      "by": "tool",
+      "score": 0.638
+    },
+    {
+      "source": 1,
+      "x": 449,
+      "y": 308,
+      "width": 35,
+      "height": 66,
+      "kind": "gate",
+      "ref": "10B",
+      "gate": 1,
+      "gateKind": "nand",
+      "by": "tool",
+      "score": 0.315
+    },
+    {
+      "source": 1,
+      "x": 1028,
+      "y": 1365,
+      "width": 33,
+      "height": 65,
+      "kind": "gate",
+      "ref": "10B",
+      "gate": 2,
+      "gateKind": "nand",
+      "by": "tool",
+      "score": 0.314
+    },
+    {
+      "source": 2,
+      "x": 1126,
+      "y": 1337,
+      "width": 33,
+      "height": 66,
+      "kind": "gate",
+      "ref": "10B",
+      "gate": 3,
+      "gateKind": "nand",
+      "by": "tool",
+      "score": 0.318
+    },
+    {
+      "source": 2,
+      "x": 568,
+      "y": 289,
+      "width": 34,
+      "height": 65,
+      "kind": "gate",
+      "ref": "10B",
+      "gate": 4,
+      "by": "tool",
+      "score": 0
+    },
+    {
+      "source": 1,
+      "x": 2505,
+      "y": 1689,
+      "width": 35,
+      "height": 67,
+      "kind": "gate",
+      "ref": "16C",
+      "gate": 1,
+      "gateKind": "nand",
+      "by": "tool",
+      "score": 0.31
+    },
+    {
+      "source": 1,
+      "x": 2506,
+      "y": 1855,
+      "width": 36,
+      "height": 67,
+      "kind": "gate",
+      "ref": "16C",
+      "gate": 2,
+      "gateKind": "nand",
+      "by": "tool",
+      "score": 0.48
+    },
+    {
+      "source": 2,
+      "x": 2567,
+      "y": 1830,
+      "width": 34,
+      "height": 64,
+      "kind": "gate",
+      "ref": "16C",
+      "gate": 3,
+      "gateKind": "nand",
+      "by": "tool",
+      "score": 0.378
+    },
+    {
+      "source": 2,
+      "x": 2567,
+      "y": 1667,
+      "width": 34,
+      "height": 64,
+      "kind": "gate",
+      "ref": "16C",
+      "gate": 4,
+      "gateKind": "nand",
+      "by": "tool",
+      "score": 0.319
+    },
+    {
+      "source": 1,
+      "x": 699,
+      "y": 1834,
+      "width": 34,
+      "height": 67,
+      "kind": "gate",
+      "ref": "8A",
+      "gate": 1,
+      "gateKind": "not",
+      "by": "tool",
+      "score": 0.573
+    },
+    {
+      "source": 1,
+      "x": 159,
+      "y": 2244,
+      "width": 36,
+      "height": 66,
+      "kind": "gate",
+      "ref": "8A",
+      "gate": 2,
+      "gateKind": "not",
+      "by": "tool",
+      "score": 0.557
+    },
+    {
+      "source": 1,
+      "x": 304,
+      "y": 1746,
+      "width": 35,
+      "height": 67,
+      "kind": "gate",
+      "ref": "8A",
+      "gate": 3,
+      "gateKind": "not",
+      "by": "tool",
+      "score": 0.624
+    },
+    {
+      "source": 1,
+      "x": 1387,
+      "y": 961,
+      "width": 36,
+      "height": 66,
+      "kind": "gate",
+      "ref": "8A",
+      "gate": 4,
+      "gateKind": "not",
+      "by": "tool",
+      "score": 0.55
+    },
+    {
+      "source": 1,
+      "x": 757,
+      "y": 1473,
+      "width": 36,
+      "height": 67,
+      "kind": "gate",
+      "ref": "8A",
+      "gate": 5,
+      "gateKind": "not",
+      "by": "tool",
+      "score": 0.52
+    },
+    {
+      "source": 2,
+      "x": 263,
+      "y": 2192,
+      "width": 36,
+      "height": 65,
+      "kind": "gate",
+      "ref": "8A",
+      "gate": 6,
+      "gateKind": "not",
+      "by": "tool",
+      "score": 0.593
+    },
+    {
+      "source": 2,
+      "x": 800,
+      "y": 1795,
+      "width": 33,
+      "height": 64,
+      "kind": "gate",
+      "ref": "8A",
+      "gateKind": "not",
+      "by": "tool",
+      "score": 0.636
+    },
+    {
+      "source": 2,
+      "x": 860,
+      "y": 1439,
+      "width": 35,
+      "height": 65,
+      "kind": "gate",
+      "ref": "8A",
+      "gateKind": "not",
+      "by": "tool",
+      "score": 0.602
+    },
+    {
+      "source": 2,
+      "x": 1481,
+      "y": 941,
+      "width": 34,
+      "height": 64,
+      "kind": "gate",
+      "ref": "8A",
+      "gateKind": "not",
+      "by": "tool",
+      "score": 0.569
+    },
+    {
+      "source": 2,
+      "x": 414,
+      "y": 1704,
+      "width": 34,
+      "height": 65,
+      "kind": "gate",
+      "ref": "8A",
+      "gateKind": "not",
+      "by": "tool",
+      "score": 0.696
+    },
+    {
+      "source": 1,
+      "x": 2155,
+      "y": 1482,
+      "width": 36,
+      "height": 66,
+      "kind": "gate",
+      "ref": "14C",
+      "gate": 1,
+      "gateKind": "nor",
+      "by": "tool",
+      "score": 0.739
+    },
+    {
+      "source": 1,
+      "x": 2626,
+      "y": 1705,
+      "width": 34,
+      "height": 66,
+      "kind": "gate",
+      "ref": "14C",
+      "gate": 2,
+      "gateKind": "nor",
+      "by": "tool",
+      "score": 0.431
+    },
+    {
+      "source": 1,
+      "x": 2386,
+      "y": 1946,
+      "width": 35,
+      "height": 66,
+      "kind": "gate",
+      "ref": "14C",
+      "gate": 3,
+      "gateKind": "nor",
+      "by": "tool",
+      "score": 0.525
+    },
+    {
+      "source": 2,
+      "x": 2685,
+      "y": 1682,
+      "width": 34,
+      "height": 64,
+      "kind": "gate",
+      "ref": "14C",
+      "gate": 4,
+      "gateKind": "nor",
+      "by": "tool",
+      "score": 0.46
+    },
+    {
+      "source": 2,
+      "x": 2450,
+      "y": 1916,
+      "width": 34,
+      "height": 66,
+      "kind": "gate",
+      "ref": "14C",
+      "gateKind": "nor",
+      "by": "tool",
+      "score": 0.586
+    },
+    {
+      "source": 2,
+      "x": 2228,
+      "y": 1590,
+      "width": 33,
+      "height": 66,
+      "kind": "gate",
+      "ref": "14C",
+      "gateKind": "nor",
+      "by": "tool",
+      "score": 0.709
+    },
+    {
+      "source": 2,
+      "x": 2229,
+      "y": 1462,
+      "width": 33,
+      "height": 60,
+      "kind": "gate",
+      "ref": "14C",
+      "gateKind": "nor",
+      "by": "tool",
+      "score": 0.653
+    },
+    {
+      "source": 1,
+      "x": 2324,
+      "y": 1556,
+      "width": 95,
+      "height": 185,
+      "kind": "chip",
+      "ref": "18C",
+      "by": "tool",
+      "score": 0
+    },
+    {
+      "source": 1,
+      "x": 2327,
+      "y": 2217,
+      "width": 94,
+      "height": 186,
+      "kind": "chip",
+      "ref": "18C",
+      "by": "tool",
+      "score": 0
+    },
+    {
+      "source": 2,
+      "x": 2391,
+      "y": 1534,
+      "width": 92,
+      "height": 182,
+      "kind": "chip",
+      "ref": "18C",
+      "by": "tool",
+      "score": 0
+    },
+    {
+      "source": 2,
+      "x": 2390,
+      "y": 2186,
+      "width": 92,
+      "height": 183,
+      "kind": "chip",
+      "ref": "18C",
+      "by": "tool",
+      "score": 0
+    },
+    {
+      "source": 1,
+      "x": 2859,
+      "y": 237,
+      "width": 95,
+      "height": 187,
+      "kind": "chip",
+      "ref": "6C",
+      "by": "tool",
+      "score": 0
+    },
+    {
+      "source": 2,
+      "x": 2925,
+      "y": 238,
+      "width": 93,
+      "height": 182,
+      "kind": "chip",
+      "ref": "6C",
+      "by": "tool",
+      "score": 0
+    },
+    {
+      "source": 1,
+      "x": 2322,
+      "y": 927,
+      "width": 93,
+      "height": 187,
+      "kind": "chip",
+      "ref": "8C",
+      "by": "tool",
+      "score": 0
+    },
+    {
+      "source": 1,
+      "x": 2322,
+      "y": 1228,
+      "width": 96,
+      "height": 184,
+      "kind": "chip",
+      "ref": "8C",
+      "by": "tool",
+      "score": 0
+    },
+    {
+      "source": 2,
+      "x": 2394,
+      "y": 914,
+      "width": 92,
+      "height": 184,
+      "kind": "chip",
+      "ref": "8C",
+      "by": "tool",
+      "score": 0
+    },
+    {
+      "source": 2,
+      "x": 2392,
+      "y": 1211,
+      "width": 92,
+      "height": 181,
+      "kind": "chip",
+      "ref": "8C",
+      "by": "tool",
+      "score": 0
     }
   ],
   "card": {

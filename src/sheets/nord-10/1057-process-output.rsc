@@ -1,9 +1,9 @@
 {
   "format": "nd-netlist",
-  "formatVersion": 1,
+  "formatVersion": 3,
   "file": {
-    "revision": 18,
-    "modified": "2026-12-23T13:47:02Z"
+    "revision": 19,
+    "modified": "2026-12-25T20:01:11Z"
   },
   "sheet": {
     "id": "2A57",
@@ -17,7 +17,36 @@
     },
     "note": "Card file: original page(s) and facts only, no drawing of ours yet (docs/CARD-LIBRARY.md)."
   },
-  "parts": [],
+  "parts": [
+    {
+      "ref": "5A",
+      "type": "74174",
+      "confidence": "inferred",
+      "note": "Placed from the checked boxes on the original pages.",
+      "page": "1"
+    },
+    {
+      "ref": "9A",
+      "type": "8160",
+      "confidence": "inferred",
+      "note": "Placed from the checked boxes on the original pages.",
+      "page": "1"
+    },
+    {
+      "ref": "3A",
+      "type": "74174",
+      "confidence": "inferred",
+      "note": "Placed from the checked boxes on the original pages.",
+      "page": "1"
+    },
+    {
+      "ref": "5D",
+      "type": "8098",
+      "confidence": "inferred",
+      "note": "Placed from the checked boxes on the original pages.",
+      "page": "1"
+    }
+  ],
   "gates": [],
   "nets": [],
   "board": {
@@ -1158,6 +1187,60 @@
         "confidence": "read",
         "quote": "picture nd-322056-6.jpg on the board's page"
       }
+    }
+  ],
+  "pages": [
+    {
+      "id": "1",
+      "title": "PROCESS-OUTPUT",
+      "source": 1,
+      "sheetNumber": "2A57"
+    }
+  ],
+  "symbolBoxes": [
+    {
+      "source": 1,
+      "x": 1042,
+      "y": 783,
+      "width": 91,
+      "height": 342,
+      "kind": "chip",
+      "ref": "5A",
+      "by": "tool",
+      "score": 0.948
+    },
+    {
+      "source": 1,
+      "x": 500,
+      "y": 927,
+      "width": 93,
+      "height": 524,
+      "kind": "chip",
+      "ref": "9A",
+      "by": "tool",
+      "score": 0.431
+    },
+    {
+      "source": 1,
+      "x": 1043,
+      "y": 304,
+      "width": 84,
+      "height": 349,
+      "kind": "chip",
+      "ref": "3A",
+      "by": "tool",
+      "score": 0.926
+    },
+    {
+      "source": 1,
+      "x": 510,
+      "y": 1667,
+      "width": 49,
+      "height": 353,
+      "kind": "chip",
+      "ref": "5D",
+      "by": "tool",
+      "score": 0.774
     }
   ],
   "card": {

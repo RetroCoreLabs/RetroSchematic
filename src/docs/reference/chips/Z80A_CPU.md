@@ -142,7 +142,7 @@ Card 3207 position 20F. The sheet describes both Z80-CPU (2.5 MHz) and Z80A-CPU 
 
 ## Used on sheets
 
-No sheet in this repository uses this chip yet.
+- [3027](https://github.com/RetroCoreLabs/RetroSchematic/blob/master/src/sheets/nd-100/3027-n-100-floppy-disc-controller.rsc) N-100 FLOPPY DISC CONTROLLER: 21G
 
 ??? abstract "The catalogue file, Z80A_CPU.json"
 

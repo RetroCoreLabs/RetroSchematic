@@ -680,8 +680,15 @@ IO1..IO8; 8820 `IN-*, IN+*` -> `OUT*`; MC4007 `X*`, `Y*`, `/E*` -> `Q0_*`..`Q3_*
 IF (the input diode current) -> from ANODE, CATHODE; TMS6010 ROD -> RO1..RO8; 2107B tCF from CE
 (the edge is in `edge`).
 
-**Still loose: 7 entries, none used on a card.** Their page does not name the pins, and nothing
-was guessed:
+**Still loose: 7 entries.** Their page does not name the pins, and nothing was guessed. Until
+2026-12-25 no card used these chips. On that day the chips of 120 cards were placed from their
+checked boxes, which put the 7450 on 15 positions (cards 1005, 1019, 1020, 1022, 1028, 1030, 1033,
+1046, 1054, 1058 and more) and the 8553 on 4 (card 1081 at 1C, 5C, 9C; card 1118 at 19A). The
+simulator gives these paths its 1 ns unit delay, so a simulation of those cards is not exact in
+time there. `ChipTimingTests.EveryTimingEntry_OfEveryChipOnACardSheet_NamesExactPins` names the
+two entries (`OpenInB23`) and fails on any other loose entry. The same run showed two files whose
+entries had lost their active-low bar when the bars were added to the pin names (74155: /2C, /2G,
+/1Y0../2Y3; 74154: /G1, /G2); those are put right, no figure changed.
 - 7450 "7460 expander input -> 1Y" (2): the input is on another chip, not a pin of this one.
 - 7494 "preset (PEn with Pn) -> QD" (1): page 7-88 says only "output from preset"; which preset
   pins (PE1, PE2, P1D, P2D) is not on the page.
