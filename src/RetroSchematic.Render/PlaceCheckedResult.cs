@@ -30,6 +30,12 @@ namespace RetroSchematic.Render
         public List<string> Skipped { get; } = new();
 
         /// <summary>
+        /// The positions placed with the chip type the check comment names, because no box of
+        /// the position carries a type.
+        /// </summary>
+        public List<string> TypedFromComment { get; } = new();
+
+        /// <summary>
         /// How many checked chip and gate boxes carry no position code, so they belong to no chip.
         /// </summary>
         public int BoxesWithoutCode { get; set; }
@@ -48,6 +54,8 @@ namespace RetroSchematic.Render
         public string Summary()
         {
             string text = "Placed " + Placed.Count + (Placed.Count == 1 ? " chip" : " chips") + " from the checked boxes";
+            if (TypedFromComment.Count > 0)
+                text += " (" + TypedFromComment.Count + " with the chip type the check comment names)";
             if (AlreadyThere.Count > 0)
                 text += "; " + AlreadyThere.Count + " already there";
             if (Skipped.Count > 0)

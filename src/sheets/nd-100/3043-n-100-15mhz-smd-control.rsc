@@ -2,8 +2,8 @@
   "format": "nd-netlist",
   "formatVersion": 3,
   "file": {
-    "revision": 13,
-    "modified": "2026-12-25T20:00:29Z"
+    "revision": 14,
+    "modified": "2026-12-25T21:37:25Z"
   },
   "sheet": {
     "id": "3043",
@@ -512,6 +512,244 @@
       "type": "74F112",
       "confidence": "inferred",
       "note": "Placed from the checked boxes on the original pages.",
+      "page": "1"
+    },
+    {
+      "ref": "26E",
+      "type": "74151",
+      "confidence": "inferred",
+      "note": "Placed from the checked boxes on the original pages; the chip type is the one the check comment names.",
+      "page": "1"
+    },
+    {
+      "ref": "13H",
+      "type": "74S280",
+      "confidence": "inferred",
+      "note": "Placed from the checked boxes on the original pages; the chip type is the one the check comment names.",
+      "page": "1"
+    },
+    {
+      "ref": "15H",
+      "type": "74S280",
+      "confidence": "inferred",
+      "note": "Placed from the checked boxes on the original pages; the chip type is the one the check comment names.",
+      "page": "1"
+    },
+    {
+      "ref": "5H",
+      "type": "74S280",
+      "confidence": "inferred",
+      "note": "Placed from the checked boxes on the original pages; the chip type is the one the check comment names.",
+      "page": "1"
+    },
+    {
+      "ref": "3H",
+      "type": "74S280",
+      "confidence": "inferred",
+      "note": "Placed from the checked boxes on the original pages; the chip type is the one the check comment names.",
+      "page": "1"
+    },
+    {
+      "ref": "7H",
+      "type": "74S280",
+      "confidence": "inferred",
+      "note": "Placed from the checked boxes on the original pages; the chip type is the one the check comment names.",
+      "page": "1"
+    },
+    {
+      "ref": "17G",
+      "type": "74S280",
+      "confidence": "inferred",
+      "note": "Placed from the checked boxes on the original pages; the chip type is the one the check comment names.",
+      "page": "1"
+    },
+    {
+      "ref": "8H",
+      "type": "74S280",
+      "confidence": "inferred",
+      "note": "Placed from the checked boxes on the original pages; the chip type is the one the check comment names.",
+      "page": "1"
+    },
+    {
+      "ref": "9H",
+      "type": "74S280",
+      "confidence": "inferred",
+      "note": "Placed from the checked boxes on the original pages; the chip type is the one the check comment names.",
+      "page": "1"
+    },
+    {
+      "ref": "2H",
+      "type": "74175",
+      "confidence": "inferred",
+      "note": "Placed from the checked boxes on the original pages; the chip type is the one the check comment names.",
+      "page": "1"
+    },
+    {
+      "ref": "4H",
+      "type": "74175",
+      "confidence": "inferred",
+      "note": "Placed from the checked boxes on the original pages; the chip type is the one the check comment names.",
+      "page": "1"
+    },
+    {
+      "ref": "12H",
+      "type": "74175",
+      "confidence": "inferred",
+      "note": "Placed from the checked boxes on the original pages; the chip type is the one the check comment names.",
+      "page": "1"
+    },
+    {
+      "ref": "16G",
+      "type": "74175",
+      "confidence": "inferred",
+      "note": "Placed from the checked boxes on the original pages; the chip type is the one the check comment names.",
+      "page": "1"
+    },
+    {
+      "ref": "6H",
+      "type": "74175",
+      "confidence": "inferred",
+      "note": "Placed from the checked boxes on the original pages; the chip type is the one the check comment names.",
+      "page": "1"
+    },
+    {
+      "ref": "14G",
+      "type": "74175",
+      "confidence": "inferred",
+      "note": "Placed from the checked boxes on the original pages; the chip type is the one the check comment names.",
+      "page": "1"
+    },
+    {
+      "ref": "12G",
+      "type": "74175",
+      "confidence": "inferred",
+      "note": "Placed from the checked boxes on the original pages; the chip type is the one the check comment names.",
+      "page": "1"
+    },
+    {
+      "ref": "4G",
+      "type": "74175",
+      "confidence": "inferred",
+      "note": "Placed from the checked boxes on the original pages; the chip type is the one the check comment names.",
+      "page": "1"
+    },
+    {
+      "ref": "14H",
+      "type": "74175",
+      "confidence": "inferred",
+      "note": "Placed from the checked boxes on the original pages; the chip type is the one the check comment names.",
+      "page": "1"
+    },
+    {
+      "ref": "6G",
+      "type": "74175",
+      "confidence": "inferred",
+      "note": "Placed from the checked boxes on the original pages; the chip type is the one the check comment names.",
+      "page": "1"
+    },
+    {
+      "ref": "16H",
+      "type": "74175",
+      "confidence": "inferred",
+      "note": "Placed from the checked boxes on the original pages; the chip type is the one the check comment names.",
+      "page": "1"
+    },
+    {
+      "ref": "10G",
+      "type": "74175",
+      "confidence": "inferred",
+      "note": "Placed from the checked boxes on the original pages; the chip type is the one the check comment names.",
+      "page": "1"
+    },
+    {
+      "ref": "10B",
+      "type": "7420",
+      "confidence": "inferred",
+      "note": "Placed from the checked boxes on the original pages; the chip type is the one the check comment names.",
+      "page": "1"
+    },
+    {
+      "ref": "28G",
+      "type": "74163",
+      "confidence": "inferred",
+      "note": "Placed from the checked boxes on the original pages; the chip type is the one the check comment names.",
+      "page": "1"
+    },
+    {
+      "ref": "28F",
+      "type": "74163",
+      "confidence": "inferred",
+      "note": "Placed from the checked boxes on the original pages; the chip type is the one the check comment names.",
+      "page": "1"
+    },
+    {
+      "ref": "28E",
+      "type": "74163",
+      "confidence": "inferred",
+      "note": "Placed from the checked boxes on the original pages; the chip type is the one the check comment names.",
+      "page": "1"
+    },
+    {
+      "ref": "28D",
+      "type": "74163",
+      "confidence": "inferred",
+      "note": "Placed from the checked boxes on the original pages; the chip type is the one the check comment names.",
+      "page": "1"
+    },
+    {
+      "ref": "25E",
+      "type": "74163",
+      "confidence": "inferred",
+      "note": "Placed from the checked boxes on the original pages; the chip type is the one the check comment names.",
+      "page": "1"
+    },
+    {
+      "ref": "10A",
+      "type": "74163",
+      "confidence": "inferred",
+      "note": "Placed from the checked boxes on the original pages; the chip type is the one the check comment names.",
+      "page": "1"
+    },
+    {
+      "ref": "11A",
+      "type": "74163",
+      "confidence": "inferred",
+      "note": "Placed from the checked boxes on the original pages; the chip type is the one the check comment names.",
+      "page": "1"
+    },
+    {
+      "ref": "2A",
+      "type": "74163",
+      "confidence": "inferred",
+      "note": "Placed from the checked boxes on the original pages; the chip type is the one the check comment names.",
+      "page": "1"
+    },
+    {
+      "ref": "1A",
+      "type": "74163",
+      "confidence": "inferred",
+      "note": "Placed from the checked boxes on the original pages; the chip type is the one the check comment names.",
+      "page": "1"
+    },
+    {
+      "ref": "9G",
+      "type": "74175",
+      "confidence": "inferred",
+      "note": "Placed from the checked boxes on the original pages; the chip type is the one the check comment names.",
+      "page": "1"
+    },
+    {
+      "ref": "8C",
+      "type": "7442",
+      "confidence": "inferred",
+      "note": "Placed from the checked boxes on the original pages; the chip type is the one the check comment names.",
+      "page": "1"
+    },
+    {
+      "ref": "9B",
+      "type": "7442",
+      "confidence": "inferred",
+      "note": "Placed from the checked boxes on the original pages; the chip type is the one the check comment names.",
       "page": "1"
     }
   ],
@@ -1058,6 +1296,32 @@
         13
       ],
       "output": 11,
+      "confidence": "inferred"
+    },
+    {
+      "id": "10B/1",
+      "part": "10B",
+      "kind": "nand",
+      "inputs": [
+        1,
+        2,
+        4,
+        5
+      ],
+      "output": 6,
+      "confidence": "inferred"
+    },
+    {
+      "id": "10B/2",
+      "part": "10B",
+      "kind": "nand",
+      "inputs": [
+        9,
+        10,
+        12,
+        13
+      ],
+      "output": 8,
       "confidence": "inferred"
     }
   ],
@@ -2894,6 +3158,382 @@
       "height": 130,
       "kind": "chip",
       "ref": "20D",
+      "by": "tool",
+      "score": 0
+    },
+    {
+      "source": 3,
+      "x": 1037,
+      "y": 700,
+      "width": 128,
+      "height": 290,
+      "kind": "chip",
+      "ref": "26E",
+      "by": "tool",
+      "score": 0.543
+    },
+    {
+      "source": 5,
+      "x": 1055,
+      "y": 1390,
+      "width": 65,
+      "height": 315,
+      "kind": "chip",
+      "ref": "13H",
+      "by": "tool",
+      "score": 0.337
+    },
+    {
+      "source": 5,
+      "x": 1060,
+      "y": 1770,
+      "width": 65,
+      "height": 315,
+      "kind": "chip",
+      "ref": "15H",
+      "by": "tool",
+      "score": 0.302
+    },
+    {
+      "source": 5,
+      "x": 685,
+      "y": 2530,
+      "width": 65,
+      "height": 320,
+      "kind": "chip",
+      "ref": "5H",
+      "by": "tool",
+      "score": 0.402
+    },
+    {
+      "source": 5,
+      "x": 680,
+      "y": 2150,
+      "width": 65,
+      "height": 320,
+      "kind": "chip",
+      "ref": "3H",
+      "by": "tool",
+      "score": 0.459
+    },
+    {
+      "source": 5,
+      "x": 1050,
+      "y": 1010,
+      "width": 65,
+      "height": 315,
+      "kind": "chip",
+      "ref": "7H",
+      "by": "tool",
+      "score": 0.355
+    },
+    {
+      "source": 5,
+      "x": 1060,
+      "y": 2150,
+      "width": 65,
+      "height": 315,
+      "kind": "chip",
+      "ref": "17G",
+      "by": "tool",
+      "score": 0.328
+    },
+    {
+      "source": 5,
+      "x": 1045,
+      "y": 625,
+      "width": 65,
+      "height": 320,
+      "kind": "chip",
+      "ref": "8H",
+      "by": "tool",
+      "score": 0.492
+    },
+    {
+      "source": 5,
+      "x": 1065,
+      "y": 2530,
+      "width": 65,
+      "height": 315,
+      "kind": "chip",
+      "ref": "9H",
+      "by": "tool",
+      "score": 0.31
+    },
+    {
+      "source": 5,
+      "x": 1590,
+      "y": 690,
+      "width": 62,
+      "height": 285,
+      "kind": "chip",
+      "ref": "2H",
+      "by": "tool",
+      "score": 0.404
+    },
+    {
+      "source": 5,
+      "x": 1600,
+      "y": 1830,
+      "width": 62,
+      "height": 285,
+      "kind": "chip",
+      "ref": "4H",
+      "by": "tool",
+      "score": 0.547
+    },
+    {
+      "source": 5,
+      "x": 2190,
+      "y": 685,
+      "width": 65,
+      "height": 285,
+      "kind": "chip",
+      "ref": "12H",
+      "by": "tool",
+      "score": 0.38
+    },
+    {
+      "source": 5,
+      "x": 2205,
+      "y": 2205,
+      "width": 65,
+      "height": 285,
+      "kind": "chip",
+      "ref": "16G",
+      "by": "tool",
+      "score": 0.555
+    },
+    {
+      "source": 5,
+      "x": 1605,
+      "y": 2590,
+      "width": 65,
+      "height": 285,
+      "kind": "chip",
+      "ref": "6H",
+      "by": "tool",
+      "score": 0.399
+    },
+    {
+      "source": 5,
+      "x": 2200,
+      "y": 1445,
+      "width": 60,
+      "height": 285,
+      "kind": "chip",
+      "ref": "14G",
+      "by": "tool",
+      "score": 0.454
+    },
+    {
+      "source": 5,
+      "x": 2195,
+      "y": 1065,
+      "width": 65,
+      "height": 285,
+      "kind": "chip",
+      "ref": "12G",
+      "by": "tool",
+      "score": 0.359
+    },
+    {
+      "source": 5,
+      "x": 1595,
+      "y": 1450,
+      "width": 65,
+      "height": 285,
+      "kind": "chip",
+      "ref": "4G",
+      "by": "tool",
+      "score": 0.372
+    },
+    {
+      "source": 5,
+      "x": 2200,
+      "y": 1825,
+      "width": 65,
+      "height": 285,
+      "kind": "chip",
+      "ref": "14H",
+      "by": "tool",
+      "score": 0.619
+    },
+    {
+      "source": 5,
+      "x": 1605,
+      "y": 2210,
+      "width": 60,
+      "height": 285,
+      "kind": "chip",
+      "ref": "6G",
+      "by": "tool",
+      "score": 0.348
+    },
+    {
+      "source": 5,
+      "x": 2210,
+      "y": 2585,
+      "width": 60,
+      "height": 285,
+      "kind": "chip",
+      "ref": "16H",
+      "by": "tool",
+      "score": 0.502
+    },
+    {
+      "source": 5,
+      "x": 2800,
+      "y": 680,
+      "width": 65,
+      "height": 285,
+      "kind": "chip",
+      "ref": "10G",
+      "by": "tool",
+      "score": 0.687
+    },
+    {
+      "source": 6,
+      "x": 2191,
+      "y": 1373,
+      "width": 31,
+      "height": 84,
+      "kind": "gate",
+      "ref": "10B",
+      "gate": 1,
+      "gateKind": "nand",
+      "by": "tool",
+      "score": 0.734
+    },
+    {
+      "source": 3,
+      "x": 692,
+      "y": 1125,
+      "width": 98,
+      "height": 277,
+      "kind": "chip",
+      "ref": "28G",
+      "by": "tool",
+      "score": 0
+    },
+    {
+      "source": 3,
+      "x": 693,
+      "y": 1528,
+      "width": 97,
+      "height": 257,
+      "kind": "chip",
+      "ref": "28F",
+      "by": "tool",
+      "score": 0
+    },
+    {
+      "source": 3,
+      "x": 695,
+      "y": 1878,
+      "width": 97,
+      "height": 257,
+      "kind": "chip",
+      "ref": "28E",
+      "by": "tool",
+      "score": 0
+    },
+    {
+      "source": 3,
+      "x": 697,
+      "y": 2228,
+      "width": 98,
+      "height": 257,
+      "kind": "chip",
+      "ref": "28D",
+      "by": "tool",
+      "score": 0
+    },
+    {
+      "source": 3,
+      "x": 2335,
+      "y": 1940,
+      "width": 95,
+      "height": 265,
+      "kind": "chip",
+      "ref": "25E",
+      "by": "tool",
+      "score": 0
+    },
+    {
+      "source": 5,
+      "x": 635,
+      "y": 625,
+      "width": 90,
+      "height": 260,
+      "kind": "chip",
+      "ref": "10A",
+      "by": "tool",
+      "score": 0
+    },
+    {
+      "source": 5,
+      "x": 635,
+      "y": 980,
+      "width": 95,
+      "height": 250,
+      "kind": "chip",
+      "ref": "11A",
+      "by": "tool",
+      "score": 0
+    },
+    {
+      "source": 5,
+      "x": 640,
+      "y": 1325,
+      "width": 95,
+      "height": 255,
+      "kind": "chip",
+      "ref": "2A",
+      "by": "tool",
+      "score": 0
+    },
+    {
+      "source": 5,
+      "x": 645,
+      "y": 1675,
+      "width": 95,
+      "height": 255,
+      "kind": "chip",
+      "ref": "1A",
+      "by": "tool",
+      "score": 0
+    },
+    {
+      "source": 5,
+      "x": 2800,
+      "y": 1060,
+      "width": 65,
+      "height": 285,
+      "kind": "chip",
+      "ref": "9G",
+      "by": "tool",
+      "score": 0
+    },
+    {
+      "source": 6,
+      "x": 1528,
+      "y": 1505,
+      "width": 65,
+      "height": 355,
+      "kind": "chip",
+      "ref": "8C",
+      "by": "tool",
+      "score": 0
+    },
+    {
+      "source": 6,
+      "x": 1910,
+      "y": 2080,
+      "width": 65,
+      "height": 378,
+      "kind": "chip",
+      "ref": "9B",
       "by": "tool",
       "score": 0
     }

@@ -219,6 +219,40 @@ of it has a chip type, when its boxes name two types, when the catalogue has no 
 the code is not a board position, or when the card already has another chip type there. Running
 it again places only what is new.
 
+One more source for the type: when no box of a position has a type, the check comments of its
+boxes are read. The type is taken from them only when they name exactly one chip type and a
+comment says outright that the catalogue has no file for it ("the catalogue has no 74S86 file",
+"74LS164 (no catalogue file)"), and the catalogue serves that type from the plain part's file
+(74S86 from 7486). The part's note then says the type came from the check comment. A comment
+that names a type for another reason ("not 8160", "the pins are those of a 7451", "either type
+fits") gives nothing.
+
+### Reading the wires (first version)
+
+`read_wires` (and `retroschematic read-wires <sheet> [source] [--ends <out.tsv>]`) reads the
+wires of an original page once the chips are placed. It changes nothing in the card: it reports.
+
+- The wire finder takes the straight horizontal and vertical lines outside the chip and gate
+  boxes and joins them at corners, at T joints, and at crossings that carry a dot. Two lines
+  that cross without a dot are not joined. A line along a side of a box, just outside it, is
+  the drawn outline of that chip and not a wire; a wire that ends on it ends at that chip. A
+  group of lines that closes a loop is the outline of a part with no box (a resistor, a
+  table) and is not taken as a wire.
+- The pin-number reader reads the digits written beside each wire end on a box, with the
+  letter network.
+- The numbers read at all the ends of one part are then matched to the pins that chip has,
+  each pin once. An end gets a pin only when the reading is sure, and on a gate symbol the
+  pins must all belong to one gate of the chip.
+
+Measured 2026-12-25 on the page of card 1050, the one scanned page whose connections are
+known: 359 wires reach a box; 76 chip pairs lie on one wire and 65 of them are joined in the
+saved card (10 of the other 11 have a box whose position code is wrong; the boxes of that card
+are not checked). With pin numbers: 201 of 433 wire ends get a pin, 19 pin pairs, 16 right.
+On card 1002, against the pin numbers a person checked there: 13 ends got a pin, 10 right.
+That is not good enough to
+write into a card, so no command does. The signal names at open wire ends are not read yet,
+and most connections on a Norsk Data drawing are made by name, not by a drawn line.
+
 The boxes are in the pixels of the stored page picture. Whole chips (finder kind `chip`) and
 single gate symbols (finder kind `gate`: NAND, NOR, inverter, AND, OR, and-or-invert, buffer,
 other) are marked; passive parts, circled pins and dots are not in the review. For a gate box,

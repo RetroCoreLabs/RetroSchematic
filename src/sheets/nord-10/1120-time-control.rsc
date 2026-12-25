@@ -2,8 +2,8 @@
   "format": "nd-netlist",
   "formatVersion": 3,
   "file": {
-    "revision": 7,
-    "modified": "2026-12-25T20:01:45Z"
+    "revision": 8,
+    "modified": "2026-12-25T21:39:20Z"
   },
   "sheet": {
     "id": "4A20",
@@ -289,6 +289,20 @@
       "type": "7410",
       "confidence": "inferred",
       "note": "Placed from the checked boxes on the original pages.",
+      "page": "1"
+    },
+    {
+      "ref": "6E",
+      "type": "7411",
+      "confidence": "inferred",
+      "note": "Placed from the checked boxes on the original pages; the chip type is the one the check comment names.",
+      "page": "1"
+    },
+    {
+      "ref": "8B",
+      "type": "7411",
+      "confidence": "inferred",
+      "note": "Placed from the checked boxes on the original pages; the chip type is the one the check comment names.",
       "page": "1"
     }
   ],
@@ -1508,6 +1522,78 @@
         13
       ],
       "output": 12,
+      "confidence": "inferred"
+    },
+    {
+      "id": "6E/1",
+      "part": "6E",
+      "kind": "and",
+      "inputs": [
+        1,
+        2,
+        13
+      ],
+      "output": 12,
+      "confidence": "inferred"
+    },
+    {
+      "id": "6E/2",
+      "part": "6E",
+      "kind": "and",
+      "inputs": [
+        3,
+        4,
+        5
+      ],
+      "output": 6,
+      "confidence": "inferred"
+    },
+    {
+      "id": "6E/3",
+      "part": "6E",
+      "kind": "and",
+      "inputs": [
+        9,
+        10,
+        11
+      ],
+      "output": 8,
+      "confidence": "inferred"
+    },
+    {
+      "id": "8B/1",
+      "part": "8B",
+      "kind": "and",
+      "inputs": [
+        1,
+        2,
+        13
+      ],
+      "output": 12,
+      "confidence": "inferred"
+    },
+    {
+      "id": "8B/2",
+      "part": "8B",
+      "kind": "and",
+      "inputs": [
+        3,
+        4,
+        5
+      ],
+      "output": 6,
+      "confidence": "inferred"
+    },
+    {
+      "id": "8B/3",
+      "part": "8B",
+      "kind": "and",
+      "inputs": [
+        9,
+        10,
+        11
+      ],
+      "output": 8,
       "confidence": "inferred"
     }
   ],
@@ -3065,6 +3151,70 @@
       "gate": 3,
       "by": "tool",
       "score": 0
+    },
+    {
+      "source": 1,
+      "x": 1652,
+      "y": 816,
+      "width": 59,
+      "height": 90,
+      "kind": "gate",
+      "ref": "6E",
+      "gate": 1,
+      "gateKind": "and",
+      "by": "tool",
+      "score": 0.365
+    },
+    {
+      "source": 1,
+      "x": 326,
+      "y": 558,
+      "width": 57,
+      "height": 94,
+      "kind": "gate",
+      "ref": "6E",
+      "gate": 2,
+      "gateKind": "and",
+      "by": "tool",
+      "score": 0.328
+    },
+    {
+      "source": 1,
+      "x": 1657,
+      "y": 258,
+      "width": 57,
+      "height": 93,
+      "kind": "gate",
+      "ref": "6E",
+      "gate": 3,
+      "by": "tool",
+      "score": 0
+    },
+    {
+      "source": 1,
+      "x": 2619,
+      "y": 1635,
+      "width": 57,
+      "height": 93,
+      "kind": "gate",
+      "ref": "8B",
+      "gate": 1,
+      "gateKind": "and",
+      "by": "tool",
+      "score": 0.389
+    },
+    {
+      "source": 1,
+      "x": 351,
+      "y": 1518,
+      "width": 57,
+      "height": 93,
+      "kind": "gate",
+      "ref": "8B",
+      "gate": 2,
+      "gateKind": "and",
+      "by": "tool",
+      "score": 0.46
     }
   ],
   "card": {

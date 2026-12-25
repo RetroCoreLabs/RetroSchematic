@@ -2,8 +2,8 @@
   "format": "nd-netlist",
   "formatVersion": 3,
   "file": {
-    "revision": 7,
-    "modified": "2026-12-25T20:01:46Z"
+    "revision": 8,
+    "modified": "2026-12-25T21:39:21Z"
   },
   "sheet": {
     "id": "2B96",
@@ -184,6 +184,13 @@
       "type": "7489",
       "confidence": "inferred",
       "note": "Placed from the checked boxes on the original pages.",
+      "page": "1"
+    },
+    {
+      "ref": "19E",
+      "type": "74S258",
+      "confidence": "inferred",
+      "note": "Placed from the checked boxes on the original pages; the chip type is the one the check comment names.",
       "page": "1"
     }
   ],
@@ -838,6 +845,17 @@
       "ref": "3E",
       "by": "tool",
       "score": 0
+    },
+    {
+      "source": 2,
+      "x": 2185,
+      "y": 1337,
+      "width": 87,
+      "height": 358,
+      "kind": "chip",
+      "ref": "19E",
+      "by": "tool",
+      "score": 0.902
     }
   ],
   "card": {

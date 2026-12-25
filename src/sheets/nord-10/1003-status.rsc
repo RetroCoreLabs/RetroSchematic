@@ -2,8 +2,8 @@
   "format": "nd-netlist",
   "formatVersion": 3,
   "file": {
-    "revision": 8,
-    "modified": "2026-12-25T20:00:32Z"
+    "revision": 9,
+    "modified": "2026-12-25T21:37:30Z"
   },
   "sheet": {
     "id": "2A03",
@@ -163,6 +163,55 @@
       "type": "74S00",
       "confidence": "inferred",
       "note": "Placed from the checked boxes on the original pages.",
+      "page": "1"
+    },
+    {
+      "ref": "14B",
+      "type": "74151",
+      "confidence": "inferred",
+      "note": "Placed from the checked boxes on the original pages; the chip type is the one the check comment names.",
+      "page": "1"
+    },
+    {
+      "ref": "12C",
+      "type": "74151",
+      "confidence": "inferred",
+      "note": "Placed from the checked boxes on the original pages; the chip type is the one the check comment names.",
+      "page": "1"
+    },
+    {
+      "ref": "9D",
+      "type": "74151",
+      "confidence": "inferred",
+      "note": "Placed from the checked boxes on the original pages; the chip type is the one the check comment names.",
+      "page": "1"
+    },
+    {
+      "ref": "19D",
+      "type": "74151",
+      "confidence": "inferred",
+      "note": "Placed from the checked boxes on the original pages; the chip type is the one the check comment names.",
+      "page": "1"
+    },
+    {
+      "ref": "16C",
+      "type": "7451",
+      "confidence": "inferred",
+      "note": "Placed from the checked boxes on the original pages; the chip type is the one the check comment names.",
+      "page": "1"
+    },
+    {
+      "ref": "19B",
+      "type": "7451",
+      "confidence": "inferred",
+      "note": "Placed from the checked boxes on the original pages; the chip type is the one the check comment names.",
+      "page": "1"
+    },
+    {
+      "ref": "12D",
+      "type": "7486",
+      "confidence": "inferred",
+      "note": "Placed from the checked boxes on the original pages; the chip type is the one the check comment names.",
       "page": "1"
     }
   ],
@@ -984,6 +1033,142 @@
       "gateKind": "nand",
       "by": "tool",
       "score": 0.741
+    },
+    {
+      "source": 1,
+      "x": 1374,
+      "y": 837,
+      "width": 108,
+      "height": 238,
+      "kind": "chip",
+      "ref": "14B",
+      "by": "tool",
+      "score": 0.441
+    },
+    {
+      "source": 1,
+      "x": 1564,
+      "y": 1284,
+      "width": 107,
+      "height": 238,
+      "kind": "chip",
+      "ref": "12C",
+      "by": "tool",
+      "score": 0.489
+    },
+    {
+      "source": 1,
+      "x": 1510,
+      "y": 1922,
+      "width": 107,
+      "height": 238,
+      "kind": "chip",
+      "ref": "9D",
+      "by": "tool",
+      "score": 0.324
+    },
+    {
+      "source": 1,
+      "x": 2017,
+      "y": 305,
+      "width": 107,
+      "height": 238,
+      "kind": "chip",
+      "ref": "19D",
+      "by": "tool",
+      "score": 0.413
+    },
+    {
+      "source": 1,
+      "x": 458,
+      "y": 1095,
+      "width": 64,
+      "height": 109,
+      "kind": "gate",
+      "ref": "16C",
+      "gateKind": "and-or-invert",
+      "by": "tool",
+      "score": 0.323
+    },
+    {
+      "source": 1,
+      "x": 3112,
+      "y": 713,
+      "width": 52,
+      "height": 113,
+      "kind": "gate",
+      "ref": "16C",
+      "gateKind": "and-or-invert",
+      "by": "tool",
+      "score": 0.319
+    },
+    {
+      "source": 1,
+      "x": 1914,
+      "y": 1494,
+      "width": 53,
+      "height": 106,
+      "kind": "gate",
+      "ref": "19B",
+      "gateKind": "nand",
+      "by": "tool",
+      "score": 0.518
+    },
+    {
+      "source": 1,
+      "x": 1802,
+      "y": 711,
+      "width": 40,
+      "height": 92,
+      "kind": "gate",
+      "ref": "19B",
+      "gateKind": "and-or-invert",
+      "by": "tool",
+      "score": 0.718
+    },
+    {
+      "source": 1,
+      "x": 1671,
+      "y": 455,
+      "width": 53,
+      "height": 50,
+      "kind": "gate",
+      "ref": "12D",
+      "by": "tool",
+      "score": 0
+    },
+    {
+      "source": 1,
+      "x": 1646,
+      "y": 612,
+      "width": 53,
+      "height": 53,
+      "kind": "gate",
+      "ref": "12D",
+      "by": "tool",
+      "score": 0
+    },
+    {
+      "source": 1,
+      "x": 1347,
+      "y": 1340,
+      "width": 54,
+      "height": 52,
+      "kind": "gate",
+      "ref": "12D",
+      "by": "tool",
+      "score": 0
+    },
+    {
+      "source": 1,
+      "x": 1347,
+      "y": 1444,
+      "width": 54,
+      "height": 53,
+      "kind": "gate",
+      "ref": "12D",
+      "by": "tool",
+      "score": 0
     }
   ],
   "card": {

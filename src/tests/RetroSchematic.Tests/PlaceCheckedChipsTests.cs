@@ -109,6 +109,41 @@ namespace RetroSchematic.Tests
             Assert.That(r.Summary(), Is.EqualTo("Placed 0 chips from the checked boxes; 3 positions left without a chip; 1 box has no position code."));
         }
 
+        // a box with no type and a check comment
+        private static ReviewBox Noted(double x, string code, string comment)
+        {
+            ReviewBox b = Box("chip", x, code, null, ReviewState.Accepted);
+            b.Comment = comment;
+            return b;
+        }
+
+        [Test]
+        public void ATypeInTheCheckComment_IsTakenOnlyWhereTheCommentSaysTheCatalogueLacksIt()
+        {
+            SheetEditor e = Card(
+                // taken: the comment says why the type is not on the box, and the catalogue
+                // serves a Schottky part from the plain part's file
+                Noted(10, "4B", "written 74S153 (5 pk in the parts list: 4A, 2A, 2B, 4B, 4C); the chip catalogue has no 74S153 file, so the type is left empty"),
+                Noted(100, "22H", "74LS164 shift register (no catalogue file) - checked 2026-12-23"),
+                // not taken: each of these was placed wrongly by the first run without the rule
+                Noted(200, "16D", "HM7685 PROM, not 8160; type not in the chip catalogue yet"),
+                Noted(300, "2A", "inverter drawn with one diagonal; the parts list has only 4 pk 7414 for the four inverter packs, type left empty"),
+                Noted(400, "1A", "74161/163 written in the box: either type fits, type left empty"),
+                Noted(500, "14B", "the pins 2, 3, 4, 5 to 6 are those of a 7451; no type at the symbol"),
+                // not taken: two types named
+                Noted(600, "14A", "half of a DM8820A line receiver; the chip catalogue has 8820 but no 8820A file"));
+            PlaceCheckedResult r = e.PlaceCheckedChips();
+
+            Assert.That(r.Placed, Is.EqualTo(new List<string> { "4B", "22H" }));
+            Assert.That(r.TypedFromComment, Is.EqualTo(new List<string> { "4B", "22H" }));
+            Assert.That(e.FindPart("4B")!.Type, Is.EqualTo("74153"));
+            Assert.That(e.FindPart("4B")!.Note, Does.Contain("the chip type is the one the check comment names"));
+            Assert.That(e.FindPart("22H")!.Type, Is.EqualTo("74164"));
+            Assert.That(r.Skipped.Count, Is.EqualTo(5));
+            Assert.That(r.Skipped[4], Is.EqualTo("14A: no box of it has a chip type, and its comments name more than one"));
+            Assert.That(r.Summary(), Does.StartWith("Placed 2 chips from the checked boxes (2 with the chip type the check comment names); 5 positions"));
+        }
+
         [Test]
         public void ASecondRun_PlacesNothingNew_AndAnotherTypeThereIsLeft()
         {

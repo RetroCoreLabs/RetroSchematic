@@ -45,6 +45,10 @@ namespace RetroSchematic.Cli
             "retroschematic place-checked <sheet>                     make a part for every chip position whose checked boxes on the\n" +
             "    original pages agree on one chip type the catalogue has, and tie the boxes to it; no wire is made;\n" +
             "    positions it cannot place are listed with the reason (docs/CARD-LIBRARY.md, \"From checked boxes to chips\")\n" +
+            "retroschematic read-wires <sheet> [source] [--ends <out.tsv>]  find the wires on the card's original pages (all, or one;\n" +
+            "    1 = first) and settle the chip pin at each wire end from the number written beside it; prints what was found\n" +
+            "    and the pins each wire joins; changes nothing in the sheet. --ends writes one line per wire end (tabs between\n" +
+            "    the fields) for looking at the readings and for training (docs/CARD-LIBRARY.md, \"Reading the wires\")\n" +
             "retroschematic render <sheet.rsc> <out.svg> [nd|modern] [--theme <name>] [--no-buses] [--names slash|tilde|subscript]\n" +
             "    [--page <id>|all] [--split] [--as-original]\n" +
             "    draw it as SVG (default: nd symbols, the Light theme, buses drawn, /NAME for active low; a card with\n" +
@@ -262,6 +266,8 @@ namespace RetroSchematic.Cli
                         return PremarkBoxes(args[1], netlist);
                     case "place-checked":
                         return PlaceChecked(args[1], netlist);
+                    case "read-wires":
+                        return ReadWires(args, netlist);
 
                     case "measure-photo":
                         return MeasurePhoto(args, netlist);
@@ -803,6 +809,99 @@ namespace RetroSchematic.Cli
             return 0;
         }
 
+        // read-wires <sheet> [source] [--ends <out.tsv>]: the wires of the original pages and the pin
+        // at each wire end. Reads only; the sheet is not changed.
+        private static int ReadWires(string[] args, Netlist netlist)
+        {
+            string path = args[1];
+            int only = 0;
+            string? endsFile = null;
+            for (int i = 2; i < args.Length; i++)
+            {
+                if (args[i] == "--ends" && i + 1 < args.Length)
+                    endsFile = args[++i];
+                else if (!int.TryParse(args[i], NumberStyles.None, CultureInfo.InvariantCulture, out only) || only < 1)
+                {
+                    Console.Error.Write(Help);
+                    return 2;
+                }
+            }
+            string? cat = ChipCatalog.FindForSheet(path);
+            if (cat == null)
+            {
+                Console.Error.WriteLine($"{path}: no chip catalogue found for the sheet.");
+                return 1;
+            }
+            ChipCatalog catalog = new(cat);
+            SheetEditor e = new(netlist, catalog) { Files = SheetAttachments.Load(path) };
+            int sources = netlist.Sources?.Count ?? 0;
+            if (only > sources)
+            {
+                Console.Error.WriteLine($"{path}: source {only} does not exist: the card has {sources} source page(s).");
+                return 1;
+            }
+            System.Collections.Generic.Dictionary<string, string> typeOf = new(StringComparer.Ordinal);
+            for (int i = 0; i < netlist.Parts.Count; i++)
+                typeOf[netlist.Parts[i].Ref] = netlist.Parts[i].Type;
+            System.Text.StringBuilder table = new("source\tx\ty\tside\tkind\tpart\ttype\tread\tpin\tsure\twire\tloop\tboxX\tboxY\tboxW\tboxH\tgates\twhy\n");
+            using PageAnalyser analyser = new(PageAnalyser.DefaultModelsDir);
+            for (int s = only > 0 ? only : 1; s <= (only > 0 ? only : sources); s++)
+            {
+                byte[] picture;
+                try
+                {
+                    picture = e.SourcePicture(s, 300, out int? dpi);
+                    if (dpi != null)
+                    {
+                        Console.Error.WriteLine($"{path}: source {s} is a PDF page; left out (the boxes hold picture pixels only).");
+                        continue;
+                    }
+                }
+                catch (SheetEditException ex)
+                {
+                    Console.Error.WriteLine($"{path}: source {s}: {ex.Message}");
+                    return 1;
+                }
+                System.Collections.Generic.List<WirePart> parts = WireReader.PartsOf(netlist, s, catalog);
+                WireReading r = WireReader.Read(GreyImage.FromEncoded(picture), parts, analyser);
+                for (int i = 0; i < r.Ends.Count; i++)
+                {
+                    WirePinEnd end = r.Ends[i];
+                    WireEnd at = r.Wires.Wires[end.Wire].Ends[end.End];
+                    WirePart part = parts[end.Box];
+                    table.Append(s).Append('\t').Append(at.X).Append('\t').Append(at.Y).Append('\t').Append(at.Side).Append('\t')
+                        .Append(part.Gate ? "gate" : "chip").Append('\t').Append(end.Part ?? "").Append('\t')
+                        .Append(end.Part != null && typeOf.TryGetValue(end.Part, out string? t) ? t : "").Append('\t')
+                        .Append(end.Text).Append('\t').Append(end.Pin).Append('\t')
+                        .Append(end.Sure.ToString("0.000", CultureInfo.InvariantCulture)).Append('\t').Append(end.Wire).Append('\t')
+                        .Append(r.Wires.Wires[end.Wire].HasLoop ? 1 : 0).Append('\t')
+                        .Append(part.Box.X).Append('\t').Append(part.Box.Y).Append('\t').Append(part.Box.Width).Append('\t').Append(part.Box.Height).Append('\t');
+                    // the gates of the chip as "1,2>3;4,5>6", and its other signal pins after "|"
+                    if (part.Chip != null)
+                    {
+                        for (int g = 0; g < part.Chip.Gates.Count; g++)
+                            table.Append(g > 0 ? ";" : "").Append(string.Join(",", part.Chip.Gates[g].Inputs)).Append('>').Append(part.Chip.Gates[g].Output);
+                        table.Append('|');
+                        bool any = false;
+                        for (int k = 0; k < part.Chip.Pins.Count; k++)
+                        {
+                            if (part.Chip.Pins[k].Role == "power" || part.Chip.Pins[k].Role == "ground")
+                                continue;
+                            table.Append(any ? "," : "").Append(part.Chip.Pins[k].Number);
+                            any = true;
+                        }
+                    }
+                    table.Append('\t').Append(end.Why).Append('\n');
+                }
+                Console.WriteLine($"{path}: source {s}: {parts.Count} chip and gate boxes, {r.Summary()}");
+                for (int i = 0; i < r.Joined.Count; i++)
+                    Console.WriteLine("  " + string.Join(" - ", r.Joined[i]));
+            }
+            if (endsFile != null)
+                File.WriteAllText(endsFile, table.ToString());
+            return 0;
+        }
+
         // Makes the parts of the card from its checked chip and gate boxes; saves when anything changed.
         private static int PlaceChecked(string path, Netlist netlist)
         {
@@ -828,6 +927,12 @@ namespace RetroSchematic.Cli
                 e.Save(path);
             for (int i = 0; i < r.Skipped.Count; i++)
                 Console.WriteLine($"{path}: left {r.Skipped[i]}");
+            for (int i = 0; i < r.TypedFromComment.Count; i++)
+            {
+                // the type the comment names and the chip file that serves it, to be read by a person
+                Part? placed = netlist.Parts.Find(part => part.Ref == r.TypedFromComment[i]);
+                Console.WriteLine($"{path}: {r.TypedFromComment[i]} placed as {placed?.Type}, the type its check comment names");
+            }
             Console.WriteLine($"{(changed ? "Wrote" : "Unchanged")} {path}: {r.Summary()}");
             return 0;
         }

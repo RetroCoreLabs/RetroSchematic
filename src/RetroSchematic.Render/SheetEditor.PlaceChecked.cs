@@ -7,6 +7,7 @@
 using System;
 using System.Collections.Generic;
 using System.Globalization;
+using System.Text.RegularExpressions;
 using RetroSchematic.Model;
 
 namespace RetroSchematic.Render
@@ -19,6 +20,14 @@ namespace RetroSchematic.Render
     /// </summary>
     public sealed partial class SheetEditor
     {
+        // a date in a check comment, as 2026-12-23: its year is not a chip type
+        private static readonly Regex DateInComment = new(@"\b\d{4}-\d{2}-\d{2}\b", RegexOptions.Compiled);
+
+        // a chip type as it is written in a check comment
+        private static readonly Regex TypeInComment = new(
+            @"\b(?:SN|DM|MC|TMS|AM|N|D)?(?:(?:74|54)(?:ALS|AS|LS|HCT|HC|S|H|L|F)?\d{2,3}A?|\d{4,5}[A-Z]?(?:-\d)?)\b",
+            RegexOptions.Compiled | RegexOptions.IgnoreCase);
+
         /// <summary>
         /// Makes a part for every chip position the checked boxes give a type for, and ties the
         /// boxes of that position to it (as <see cref="AcceptFind"/> does for one find).
@@ -108,7 +117,9 @@ namespace RetroSchematic.Render
                         Ref = code,
                         Type = chip.Id,
                         Confidence = Confidence.Inferred,
-                        Note = "Placed from the checked boxes on the original pages.",
+                        Note = result.TypedFromComment.Contains(code)
+                            ? "Placed from the checked boxes on the original pages; the chip type is the one the check comment names."
+                            : "Placed from the checked boxes on the original pages.",
                         Page = PageOfSource(own[0].Source),
                     });
                     for (int g = 0; g < chip.Gates.Count; g++)
@@ -187,17 +198,29 @@ namespace RetroSchematic.Render
                     return null;
                 }
             }
+            bool fromComment = false;
             if (type == null)
             {
-                result.Skipped.Add(code + ": no box of it has a chip type");
-                return null;
+                // No box carries a type. The person who checked the boxes may have written the
+                // type in the comment because the catalogue had no file of that exact name;
+                // the catalogue also serves a family part from the plain part's file.
+                type = TypeNamedInComments(own, out int named);
+                if (type == null)
+                {
+                    result.Skipped.Add(code + (named > 1 ? ": no box of it has a chip type, and its comments name more than one"
+                        : ": no box of it has a chip type"));
+                    return null;
+                }
+                fromComment = true;
             }
             ChipInfo? chip = Catalog!.Get(type);
             if (chip == null)
             {
-                result.Skipped.Add(code + ": the catalogue has no chip file with pins for " + type);
+                result.Skipped.Add(code + ": the catalogue has no chip file with pins for " + type
+                    + (fromComment ? " (the type named in the check comment)" : ""));
                 return null;
             }
+
             Part? there = FindPart(code);
             if (there != null)
             {
@@ -217,7 +240,72 @@ namespace RetroSchematic.Render
                 result.Skipped.Add(code + ": " + e.Message);
                 return null;
             }
+            if (fromComment)
+                result.TypedFromComment.Add(code);
             return chip;
+        }
+
+        // The one chip type the comments of a position's boxes name, or null when they name none
+        // or more than one. A type is a word with digits as chip types are written: 7400, 74LS253,
+        // 74S153, DM8820A, MC75113L, 2147-3. Dates, position codes and counts are not types.
+        //
+        // A comment is free text, so a type in it is taken only when the comment says outright
+        // why the box has no type: that the catalogue has no file for this type ("no 74S86 file",
+        // "no catalogue file", "not in the chip catalogue"). A comment that names a type for any
+        // other reason ("not 8160", "the pins are those of a 7451", "either type fits") gives
+        // nothing: the first run without this rule placed an 8160 where the comment said
+        // "HM7685 PROM, not 8160".
+        private static string? TypeNamedInComments(List<ReviewBox> own, out int named)
+        {
+            string? type = OneTypeIn(own, out named);
+            if (type == null)
+                return null;
+            bool lacks = false;
+            for (int k = 0; k < own.Count; k++)
+            {
+                string? comment = own[k].Comment;
+                if (string.IsNullOrEmpty(comment) || comment.IndexOf(type, StringComparison.OrdinalIgnoreCase) < 0)
+                    continue;
+                if (comment.Contains("not " + type, StringComparison.OrdinalIgnoreCase)
+                    || comment.Contains("either", StringComparison.OrdinalIgnoreCase))
+                    return null;
+                lacks |= comment.Contains("no " + type + " file", StringComparison.OrdinalIgnoreCase)
+                    || comment.Contains("no " + type + " catalogue file", StringComparison.OrdinalIgnoreCase)
+                    || comment.Contains("no catalogue file", StringComparison.OrdinalIgnoreCase)
+                    || comment.Contains("(no file", StringComparison.OrdinalIgnoreCase)
+                    || comment.Contains("not in the chip catalogue", StringComparison.OrdinalIgnoreCase)
+                    || comment.Contains("not in chip catalogue", StringComparison.OrdinalIgnoreCase);
+            }
+            return lacks ? type : null;
+        }
+
+        // the one type word in the comments of a position's boxes, or null
+        private static string? OneTypeIn(List<ReviewBox> own, out int named)
+        {
+            string? type = null;
+            named = 0;
+            for (int k = 0; k < own.Count; k++)
+            {
+                string? comment = own[k].Comment;
+                if (string.IsNullOrEmpty(comment))
+                    continue;
+                string text = DateInComment.Replace(comment, " ");
+                MatchCollection found = TypeInComment.Matches(text);
+                for (int m = 0; m < found.Count; m++)
+                {
+                    string t = found[m].Value.ToUpperInvariant();
+                    if (type == null)
+                    {
+                        type = t;
+                        named = 1;
+                    }
+                    else if (!string.Equals(type, t, StringComparison.Ordinal))
+                    {
+                        named++;
+                    }
+                }
+            }
+            return named == 1 ? type : null;
         }
 
         // true when the card already stores a symbol box at this review box's place

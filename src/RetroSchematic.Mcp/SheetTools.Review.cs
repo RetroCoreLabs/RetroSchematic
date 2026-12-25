@@ -244,6 +244,44 @@ namespace RetroSchematic.Mcp
             });
 
         /// <summary>
+        /// Reads the wires of one original page of the open card and the chip pin at each wire end.
+        /// Changes nothing in the card.
+        /// </summary>
+        /// <param name="source">
+        /// The original page, 1 = first.
+        /// </param>
+        /// <returns>
+        /// What was found, and the pins each wire joins.
+        /// </returns>
+        [McpServerTool(Name = "read_wires"), Description("Find the wires on an original page of the open card (straight lines outside the chip and gate boxes, joined at corners, T joints and dotted crossings) and settle the chip pin at each wire end from the number written beside it, matched against the pins the chip has. Needs the chips placed with their boxes (place_checked_chips). Returns the counts and the pins each wire joins; changes nothing in the card. A first version: on the one scanned page whose connections are known 16 of 19 pin pairs were right, so check what it reports before using it. Also `retroschematic read-wires <sheet> [source]`.")]
+        public string ReadWires([Description("The source page: its number in list_sources")] int source = 1)
+        {
+            SheetEditor e = Open();
+            if (e.Catalog == null)
+                throw new McpException("Refused: no chip catalogue is open.");
+            byte[] picture;
+            int? dpi;
+            try
+            {
+                picture = e.SourcePicture(source, ReadDpi, out dpi);
+            }
+            catch (SheetEditException ex)
+            {
+                throw new McpException("Refused: " + ex.Message, ex);
+            }
+            if (dpi != null)
+                throw new McpException("Refused: source " + source + " is a PDF page (the boxes hold picture pixels only).");
+            List<WirePart> parts = WireReader.PartsOf(e.Root, source, e.Catalog);
+            _analyser ??= new PageAnalyser(PageAnalyser.DefaultModelsDir);
+            WireReading r = WireReader.Read(GreyImage.FromEncoded(picture), parts, _analyser);
+            StringBuilder sb = new();
+            sb.Append("Source ").Append(source).Append(": ").Append(parts.Count).Append(" chip and gate boxes, ").Append(r.Summary()).Append('.');
+            for (int i = 0; i < r.Joined.Count; i++)
+                sb.Append('\n').Append(string.Join(" - ", r.Joined[i]));
+            return sb.ToString();
+        }
+
+        /// <summary>
         /// Pre-marks the chip and gate boxes of every original page of the open card, for each
         /// kind the page has none of yet.
         /// </summary>

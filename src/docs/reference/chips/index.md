@@ -18,7 +18,7 @@ symbol drawings, and the sheets that use the chip. The file format is in
 | [7400](7400.md) | Quadruple 2-input NAND gate | DIP-14 | 154 |
 | [7401](7401.md) | Quadruple 2-input NAND gate with open collector output | DIP-14 |  |
 | [7402](7402.md) | Quadruple 2-input NOR gate | DIP-14 | 95 |
-| [7403](7403.md) | Quadruple 2-input NAND gate with open collector output | DIP-14 | 7 |
+| [7403](7403.md) | Quadruple 2-input NAND gate with open collector output | DIP-14 | 8 |
 | [7404](7404.md) | Hex inverter | DIP-14 | 134 |
 | [7405](7405.md) | Hex inverter with open collector output | DIP-14 |  |
 | [7406](7406.md) | Hex inverter buffer/driver with open-collector high-voltage output | DIP-14 |  |
@@ -28,7 +28,7 @@ symbol drawings, and the sheets that use the chip. The file format is in
 | [7410](7410.md) | Triple 3-input NAND gate | DIP-14 | 48 |
 | [74100](74100.md) | 8-bit bistable latches | DIP-24 | 2 |
 | [74107](74107.md) | Dual J-K master-slave flip-flop | DIP-14 | 20 |
-| [7411](7411.md) | Triple 3-input positive-AND gates | DIP-14 | 2 |
+| [7411](7411.md) | Triple 3-input positive-AND gates | DIP-14 | 15 |
 | [74118](74118.md) | Hex set-reset latches with common reset | DIP-16 | 9 |
 | [74120](74120.md) | Pulse synchronizer | DIP-16 | 16 |
 | [74121](74121.md) | Monostable multivibrator | DIP-14 | 1 |
@@ -36,35 +36,35 @@ symbol drawings, and the sheets that use the chip. The file format is in
 | [74125](74125.md) | Quadruple bus buffers with 3-state outputs | DIP-14 | 14 |
 | [7413](7413.md) | Dual 4-input NAND Schmitt trigger | DIP-14 | 12 |
 | [74132](74132.md) | Quadruple 2-input positive NAND Schmitt trigger | DIP-14 | 23 |
-| [74138](74138.md) | 3-line to 8-line decoder/demultiplexer | DIP-16 | 15 |
+| [74138](74138.md) | 3-line to 8-line decoder/demultiplexer | DIP-16 | 16 |
 | [74139](74139.md) | Dual 2-line to 4-line decoders/demultiplexers | DIP-16 | 3 |
 | [7414](7414.md) | Hex Schmitt-trigger inverter | DIP-14 | 41 |
 | [74148](74148.md) | 8-line-to-3-line priority encoder (equal to 9318) | DIP-16 | 1 |
 | [74150](74150.md) | Data selector/multiplexer 16-1 | DIP-24 |  |
-| [74151](74151.md) | Data selector/multiplexer 8-1 | DIP-16 | 22 |
-| [74153](74153.md) | Dual 4-line-to-1-line data selector/multiplexer | DIP-16 | 58 |
+| [74151](74151.md) | Data selector/multiplexer 8-1 | DIP-16 | 36 |
+| [74153](74153.md) | Dual 4-line-to-1-line data selector/multiplexer | DIP-16 | 74 |
 | [74154](74154.md) | 4-line-to-16-line decoder/demultiplexer | DIP-24 | 5 |
-| [74155](74155.md) | Dual 2-line-to-4-line decoder/demultiplexer (74156 is equal) | DIP-16 | 22 |
+| [74155](74155.md) | Dual 2-line-to-4-line decoder/demultiplexer (74156 is equal) | DIP-16 | 24 |
 | [74157](74157.md) | Quadruple 2-line-to-1-line data selector/multiplexer (74158 has inverted output) | DIP-16 | 111 |
 | [7416](7416.md) | Hex inverter buffer/driver with open-collector high-voltage output | DIP-14 | 10 |
-| [74161](74161.md) | Synchronous 4-bit counter | DIP-16 | 44 |
-| [74163](74163.md) | Fully synchronous binary counter | DIP-16 | 33 |
-| [74164](74164.md) | 8-bit shift register | DIP-14 | 16 |
+| [74161](74161.md) | Synchronous 4-bit counter | DIP-16 | 47 |
+| [74163](74163.md) | Fully synchronous binary counter | DIP-16 | 47 |
+| [74164](74164.md) | 8-bit shift register | DIP-14 | 23 |
 | [74165](74165.md) | 8-bit shift register | DIP-16 | 10 |
 | [74166](74166.md) | 8-bit shift register | DIP-16 |  |
 | [7417](7417.md) | Hex buffer/driver with open-collector high-voltage output | DIP-14 | 9 |
 | [74170](74170.md) | 4-by-4 register file | DIP-16 | 23 |
 | [74173](74173.md) | 4-bit D-type register with tri-state outputs | DIP-16 | 1 |
-| [74174](74174.md) | Hex D-flip-flop | DIP-16 | 74 |
-| [74175](74175.md) | Quadruple D-type flip-flop with clear | DIP-16 | 79 |
+| [74174](74174.md) | Hex D-flip-flop | DIP-16 | 79 |
+| [74175](74175.md) | Quadruple D-type flip-flop with clear | DIP-16 | 92 |
 | [74181](74181.md) | Arithmetic logic unit/function generator | DIP-24 | 4 |
-| [74182](74182.md) | Look-ahead carry generator | DIP-16 | 1 |
+| [74182](74182.md) | Look-ahead carry generator | DIP-16 | 2 |
 | [74191](74191.md) | Synchronous up/down counter | DIP-16 | 44 |
-| [74193](74193.md) | Up/down binary counter | DIP-16 | 21 |
+| [74193](74193.md) | Up/down binary counter | DIP-16 | 33 |
 | [74195](74195.md) | 4-bit parallel-access shift register | DIP-16 |  |
 | [74198](74198.md) | 8-bit shift register | DIP-24 | 3 |
 | [74199](74199.md) | 8-bit shift register | DIP-24 | 4 |
-| [7420](7420.md) | Dual 4-input NAND gate | DIP-14 | 34 |
+| [7420](7420.md) | Dual 4-input NAND gate | DIP-14 | 42 |
 | [74200](74200.md) | 256 bit RAM | DIP-16 | 16 |
 | [74221](74221.md) | Dual monostable multivibrator (pin compatible with 74123) | DIP-16 | 14 |
 | [74240](74240.md) | Octal buffer and line driver with 3-state outputs, inverting | DIP-20 | 6 |
@@ -74,24 +74,24 @@ symbol drawings, and the sheets that use the chip. The file format is in
 | [74260](74260.md) | Dual 5-input positive-NOR gates | DIP-14 | 1 |
 | [7427](7427.md) | Triple 3-input NOR gate | DIP-14 | 2 |
 | [74273](74273.md) | Octal D-type flip-flop with clear | DIP-20 | 6 |
-| [74279](74279.md) | Quadruple S-R latches | DIP-16 | 6 |
+| [74279](74279.md) | Quadruple S-R latches | DIP-16 | 10 |
 | [7428](7428.md) | Quadruple 2-input NOR buffer | DIP-14 | 1 |
 | [74298](74298.md) | Quadruple 2-input multiplexer with storage | DIP-16 | 7 |
-| [7430](7430.md) | 8-input NAND gate | DIP-14 | 28 |
+| [7430](7430.md) | 8-input NAND gate | DIP-14 | 30 |
 | [7432](7432.md) | Quadruple 2-input OR gate | DIP-14 | 57 |
 | [7433](7433.md) | Quadruple 2-input NOR buffer with open-collector | DIP-14 |  |
 | [7437](7437.md) | Quadruple 2-input NAND buffer | DIP-14 | 42 |
 | [74373](74373.md) | Octal D-type transparent latches with 3-state outputs | DIP-20 |  |
-| [74374](74374.md) | Octal D-type edge-triggered flip-flops with 3-state outputs | DIP-20 | 16 |
-| [7438](7438.md) | Quadruple 2-input NAND buffer with open-collector | DIP-14 | 39 |
+| [74374](74374.md) | Octal D-type edge-triggered flip-flops with 3-state outputs | DIP-20 | 24 |
+| [7438](7438.md) | Quadruple 2-input NAND buffer with open-collector | DIP-14 | 40 |
 | [74393](74393.md) | Dual 4-bit binary ripple counter | DIP-14 | 13 |
 | [7440](7440.md) | Dual 4-input NAND buffer | DIP-14 |  |
-| [7442](7442.md) | 4-line-to-10-line decoder (1-of-10) | DIP-16 | 40 |
+| [7442](7442.md) | 4-line-to-10-line decoder (1-of-10) | DIP-16 | 43 |
 | [7445](7445.md) | BCD to decimal decoder/driver with open-collector outputs | DIP-16 | 3 |
 | [74461](74461.md) | 8-bit counter with 3-state outputs | DIP-24 |  |
 | [74469](74469.md) | 8-bit up/down counter with 3-state outputs | DIP-24 |  |
 | [7450](7450.md) | 2x2 AND-OR-INVERT (7450 - 7451 - 7460) | DIP-14 | 15 |
-| [7451](7451.md) | Dual 2-wide 2-input AND-OR-INVERT gate | DIP-14 | 19 |
+| [7451](7451.md) | Dual 2-wide 2-input AND-OR-INVERT gate | DIP-14 | 29 |
 | [7453](7453.md) | 4x2 AND-OR-INVERT (7453 - 7454) | DIP-14 |  |
 | [74629](74629.md) | Dual voltage-controlled oscillator with enable and range inputs | DIP-16 |  |
 | [7470](7470.md) | J-K flip-flop | DIP-14 |  |
@@ -101,13 +101,13 @@ symbol drawings, and the sheets that use the chip. The file format is in
 | [7475](7475.md) | Quadruple bistable latch | DIP-16 | 17 |
 | [7476](7476.md) | Dual J-K flip-flop with preset and clear | DIP-16 | 7 |
 | [7483](7483.md) | 4-bit binary full-adder | DIP-16 | 9 |
-| [7485](7485.md) | 4-bit comparator | DIP-16 | 15 |
-| [7486](7486.md) | Quadruple 2-input exclusive-OR element | DIP-14 | 15 |
+| [7485](7485.md) | 4-bit comparator | DIP-16 | 27 |
+| [7486](7486.md) | Quadruple 2-input exclusive-OR element | DIP-14 | 23 |
 | [7489](7489.md) | 64-bit read/write memory | DIP-16 | 4 |
 | [7490](7490.md) | Decade counter | DIP-14 | 3 |
 | [7493](7493.md) | 4-bit binary counter | DIP-14 | 1 |
 | [7494](7494.md) | 4-bit shift register | DIP-16 |  |
-| [7495](7495.md) | 4-bit right-shift, left-shift register | DIP-14 | 9 |
+| [7495](7495.md) | 4-bit right-shift, left-shift register | DIP-14 | 10 |
 | [7496](7496.md) | 5-bit shift register | DIP-16 | 4 |
 | [7497](7497.md) | Synchronous 6-bit binary rate multiplier | DIP-16 | 9 |
 | [74F00](74F00.md) | Quadruple 2-input NAND gate | DIP-14 | 3 |
@@ -171,21 +171,21 @@ symbol drawings, and the sheets that use the chip. The file format is in
 | [74S04](74S04.md) | Hex inverter | DIP-14 | 13 |
 | [74S08](74S08.md) | Quadruple 2-input AND gate | DIP-14 | 2 |
 | [74S10](74S10.md) | Triple 3-input NAND gate | DIP-14 | 8 |
-| [74S112](74S112.md) | Dual J-K negative-edge-triggered flip-flop with preset and clear | DIP-16 | 14 |
-| [74S114](74S114.md) | Dual J-K negative-edge-triggered flip-flop with preset, common clear and common clock | DIP-14 |  |
+| [74S112](74S112.md) | Dual J-K negative-edge-triggered flip-flop with preset and clear | DIP-16 | 15 |
+| [74S114](74S114.md) | Dual J-K negative-edge-triggered flip-flop with preset, common clear and common clock | DIP-14 | 1 |
 | [74S132](74S132.md) | Quadruple 2-input positive NAND Schmitt trigger | DIP-14 | 2 |
 | [74S133](74S133.md) | 13-input positive NAND gate | DIP-16 | 5 |
 | [74S157](74S157.md) | Quadruple 2-line-to-1-line data selector/multiplexer, Schottky | DIP-16 | 46 |
 | [74S175](74S175.md) | Quadruple D-type flip-flop with clear | DIP-16 | 25 |
 | [74S200](74S200.md) | 256 bit RAM | DIP-16 |  |
-| [74S240](74S240.md) | Octal buffer and line driver with 3-state outputs, inverting | DIP-20 | 37 |
+| [74S240](74S240.md) | Octal buffer and line driver with 3-state outputs, inverting | DIP-20 | 38 |
 | [74S244](74S244.md) | Octal buffer and line driver with 3-state outputs, non-inverting | DIP-20 |  |
-| [74S258](74S258.md) | Quadruple 2-line-to-1-line data selector multiplexer with tri-state outputs | DIP-16 | 1 |
+| [74S258](74S258.md) | Quadruple 2-line-to-1-line data selector multiplexer with tri-state outputs | DIP-16 | 2 |
 | [74S260](74S260.md) | Dual 5-input positive-NOR gates | DIP-14 | 7 |
-| [74S280](74S280.md) | 9-bit odd/even parity generator/checker | DIP-14 | 12 |
+| [74S280](74S280.md) | 9-bit odd/even parity generator/checker | DIP-14 | 20 |
 | [74S32](74S32.md) | Quadruple 2-input OR gate | DIP-14 | 1 |
 | [74S373](74S373.md) | Octal D-type transparent latches with 3-state outputs | DIP-20 |  |
-| [74S374](74S374.md) | Octal D-type edge-triggered flip-flops with 3-state outputs | DIP-20 | 16 |
+| [74S374](74S374.md) | Octal D-type edge-triggered flip-flops with 3-state outputs | DIP-20 | 17 |
 | [74S51](74S51.md) | Dual 2-wide 2-input AND-OR-INVERT gate | DIP-14 | 6 |
 | [74S64](74S64.md) | 4-2-3-2-input AND-OR-invert gates | DIP-14 | 52 |
 | [74S74](74S74.md) | Dual D-type edge-triggered flip-flop | DIP-14 | 42 |
@@ -202,7 +202,7 @@ symbol drawings, and the sheets that use the chip. The file format is in
 | [8093](8093.md) | Tri-state quad buffer | DIP-14 |  |
 | [8095](8095.md) | Tri-state hex buffer | DIP-16 | 13 |
 | [8096](8096.md) | Tri-state hex inverter | DIP-16 | 8 |
-| [8097](8097.md) | TRI-STATE hex buffer, non-inverting | DIP-16 | 146 |
+| [8097](8097.md) | TRI-STATE hex buffer, non-inverting | DIP-16 | 147 |
 | [8098](8098.md) | TRI-STATE hex inverter (inverting buffer) | DIP-16 | 84 |
 | [8123](8123.md) | TRI-STATE quad 2-input data selector/multiplexer | DIP-16 | 12 |
 | [8160](8160.md) | 6-bit equality comparator, open-collector output | DIP-16 | 29 |
@@ -212,7 +212,7 @@ symbol drawings, and the sheets that use the chip. The file format is in
 | [8599](8599.md) | TRI-STATE 64-bit RAM (16 x 4), outputs inverted | DIP-16 | 22 |
 | [8820](8820.md) | Dual differential line receiver with strobe and on-chip termination | DIP-14 | 33 |
 | [8831](8831.md) | TRI-STATE line driver, quad single-ended or dual differential | DIP-16 | 185 |
-| [8833](8833.md) | Quad TRI-STATE party-line (bus) transceiver, non-inverting | DIP-16 | 15 |
+| [8833](8833.md) | Quad TRI-STATE party-line (bus) transceiver, non-inverting | DIP-16 | 21 |
 | [8835](8835.md) | Quad TRI-STATE party-line (bus) transceiver, inverting | DIP-16 | 49 |
 | [AD558](AD558.md) | Complete 8-bit digital-to-analog converter with input latch, reference and output amplifier | DIP-16 | 2 |
 | [AM29864](AM29864.md) | 9-bit bus transceiver, inverting, 3-state | DIP-24 |  |

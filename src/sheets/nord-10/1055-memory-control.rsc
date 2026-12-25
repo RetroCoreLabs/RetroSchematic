@@ -2,8 +2,8 @@
   "format": "nd-netlist",
   "formatVersion": 3,
   "file": {
-    "revision": 7,
-    "modified": "2026-12-25T20:01:10Z"
+    "revision": 8,
+    "modified": "2026-12-25T21:38:30Z"
   },
   "sheet": {
     "id": "2A55",
@@ -226,6 +226,20 @@
       "type": "74123",
       "confidence": "inferred",
       "note": "Placed from the checked boxes on the original pages.",
+      "page": "1"
+    },
+    {
+      "ref": "13B",
+      "type": "7451",
+      "confidence": "inferred",
+      "note": "Placed from the checked boxes on the original pages; the chip type is the one the check comment names.",
+      "page": "1"
+    },
+    {
+      "ref": "10A",
+      "type": "7420",
+      "confidence": "inferred",
+      "note": "Placed from the checked boxes on the original pages; the chip type is the one the check comment names.",
       "page": "1"
     }
   ],
@@ -1084,6 +1098,32 @@
         13
       ],
       "output": 12,
+      "confidence": "inferred"
+    },
+    {
+      "id": "10A/1",
+      "part": "10A",
+      "kind": "nand",
+      "inputs": [
+        1,
+        2,
+        4,
+        5
+      ],
+      "output": 6,
+      "confidence": "inferred"
+    },
+    {
+      "id": "10A/2",
+      "part": "10A",
+      "kind": "nand",
+      "inputs": [
+        9,
+        10,
+        12,
+        13
+      ],
+      "output": 8,
       "confidence": "inferred"
     }
   ],
@@ -2326,6 +2366,56 @@
       "ref": "1D",
       "by": "tool",
       "score": 0
+    },
+    {
+      "source": 1,
+      "x": 2945,
+      "y": 1653,
+      "width": 65,
+      "height": 127,
+      "kind": "gate",
+      "ref": "13B",
+      "gateKind": "nand",
+      "by": "tool",
+      "score": 0.375
+    },
+    {
+      "source": 1,
+      "x": 2943,
+      "y": 1471,
+      "width": 65,
+      "height": 129,
+      "kind": "gate",
+      "ref": "13B",
+      "gateKind": "and-or-invert",
+      "by": "tool",
+      "score": 0.481
+    },
+    {
+      "source": 1,
+      "x": 2568,
+      "y": 187,
+      "width": 34,
+      "height": 125,
+      "kind": "gate",
+      "ref": "10A",
+      "gate": 1,
+      "gateKind": "nand",
+      "by": "tool",
+      "score": 0.549
+    },
+    {
+      "source": 1,
+      "x": 2717,
+      "y": 201,
+      "width": 34,
+      "height": 127,
+      "kind": "gate",
+      "ref": "10A",
+      "gate": 2,
+      "gateKind": "nand",
+      "by": "tool",
+      "score": 0.43
     }
   ],
   "card": {
