@@ -247,11 +247,19 @@ wires of an original page once the chips are placed. It changes nothing in the c
 Measured 2026-12-25 on the page of card 1050, the one scanned page whose connections are
 known: 359 wires reach a box; 76 chip pairs lie on one wire and 65 of them are joined in the
 saved card (10 of the other 11 have a box whose position code is wrong; the boxes of that card
-are not checked). With pin numbers: 201 of 433 wire ends get a pin, 19 pin pairs, 16 right.
-On card 1002, against the pin numbers a person checked there: 13 ends got a pin, 10 right.
-That is not good enough to
-write into a card, so no command does. The signal names at open wire ends are not read yet,
-and most connections on a Norsk Data drawing are made by name, not by a drawn line.
+are not checked). With pin numbers, and with the position codes of that page's boxes read
+off the drawing for the measurement: 228 of 431 wire ends get a pin, 24 pin pairs, 21 right
+(the three wrong ones are at boxes with a wrong outline). On card 1002, against the pin numbers a person checked there: 13 ends got a pin, 10 right.
+That is not good enough to write into a card, so no command does.
+
+Most connections on a Norsk Data drawing are made by name, not by a drawn line: a wire leaves
+a pin and ends in the open with the name of its signal beside it. `SignalNameReader` reads
+the name at each open end of a wire that runs across the page, and the small level digit
+after it, with the letter network. Measured the same day on the same page: 497 names read;
+of the 126 on a wire whose pin has a named signal in the saved card, the name is right on 40
+and name and level on 36. When letters and digits that look alike in handwriting count as one
+(O, Q and 0; I and 1; S and 5; G and 6), 67 and 56. The reader is in the code and measured by
+a test; no command uses it yet.
 
 The boxes are in the pixels of the stored page picture. Whole chips (finder kind `chip`) and
 single gate symbols (finder kind `gate`: NAND, NOR, inverter, AND, OR, and-or-invert, buffer,

@@ -134,25 +134,60 @@ namespace RetroSchematic.Tests
             Assert.That(right, Is.EqualTo(65));
         }
 
-        // The finder's boxes on card 1050 are not checked, and some carry a wrong position code.
-        // These are the ones seen wrong on the page while the wires were measured (2026-12-25):
-        // a point inside the box, and the code written there on the drawing. The card itself is
-        // not changed: its boxes stay as the finder left them (other tests need that).
-        private static readonly (int X, int Y, string Code)[] CodesReadOnThePage =
+        // The finder's boxes on card 1050 are not checked, and many carry a wrong position code
+        // or none. These are the codes written on the drawing at those boxes, read off the page
+        // box by box while the wires were measured (2026-12-25), by the box's place in the
+        // card's list. An empty code is a box that is no symbol (it lies over pin numbers). The
+        // card itself is not changed: its boxes stay as the finder left them (other tests need
+        // that). The outlines are not put right here: three boxes lie on chip 7A, one box
+        // spans the lower 3C and 1D.
+        private static readonly Dictionary<int, string> CodesReadOnThePage = new()
         {
-            (2545, 135, "11E"), (2545, 225, "11E"), (375, 565, "11E"),
-            (1235, 1260, "1B"), (1235, 1345, "1B"), (1235, 1435, "1B"), (1235, 1520, "1B"),
-            (2115, 1100, "13B"), (2115, 1160, "13B"),
-            (205, 2150, "11D"), (205, 2215, "11D"), (205, 2290, "11D"),
+            [20] = "3B",
+            [44] = "3B",
+            [33] = "3B",
+            [21] = "11A",
+            [22] = "11A",
+            [23] = "11A",
+            [32] = "1B",
+            [36] = "1B",
+            [40] = "1B",
+            [48] = "1B",
+            [35] = "15A",
+            [92] = "15A",
+            [37] = "17C",
+            [42] = "17C",
+            [49] = "17C",
+            [85] = "17C",
+            [39] = "17B",
+            [47] = "17B",
+            [45] = "",
+            [51] = "11D",
+            [84] = "11D",
+            [54] = "13A",
+            [55] = "13A",
+            [58] = "13A",
+            [76] = "13A",
+            [63] = "11E",
+            [67] = "11E",
+            [79] = "11E",
+            [64] = "7B",
+            [82] = "9B",
+            [71] = "17A",
+            [87] = "19A",
+            [83] = "13B",
+            [90] = "13B",
+            [91] = "13B",
         };
 
-        [Test]
-        public void ThePinsTheWiresOfCard1050Join_AreJoinedInTheSavedCard_Measured()
+        // Card 1050 as the wire reader is given it: the saved card, its page, and its chip and
+        // gate boxes with the codes read on the page.
+        private static List<WirePart> Card1050(out Netlist n, out GreyImage page, out Dictionary<string, string> typeOf)
         {
-            Netlist n = NetlistReader.ReadFile(Path.Combine(Dir, "1050-sync-modem-buffer.rsc"));
-            GreyImage page = GreyImage.FromFile(Path.Combine(Dir, "1050-sync-modem-buffer-files", "sources", "2A50-sync-modem-buffer-1050-p64.png"));
+            n = NetlistReader.ReadFile(Path.Combine(Dir, "1050-sync-modem-buffer.rsc"));
+            page = GreyImage.FromFile(Path.Combine(Dir, "1050-sync-modem-buffer-files", "sources", "2A50-sync-modem-buffer-1050-p64.png"));
             ChipCatalog catalog = new(ChipCatalog.Find(Path.Combine(Dir, "1050-sync-modem-buffer.rsc"))!);
-            Dictionary<string, string> typeOf = new(StringComparer.Ordinal);
+            typeOf = new(StringComparer.Ordinal);
             for (int i = 0; i < n.Parts.Count; i++)
                 typeOf[n.Parts[i].Ref] = n.Parts[i].Type;
             List<WirePart> parts = new();
@@ -161,16 +196,92 @@ namespace RetroSchematic.Tests
                 ReviewBox b = n.ReviewBoxes[i];
                 if (b.Source != 1 || (b.Kind != ReviewBoxes.KindChip && b.Kind != ReviewBoxes.KindGate) || b.State == ReviewState.Rejected)
                     continue;
-                string? code = b.Code;
-                for (int c = 0; c < CodesReadOnThePage.Length; c++)
-                {
-                    (int x, int y, string onPage) = CodesReadOnThePage[c];
-                    if (x >= b.X && x <= b.X + b.Width && y >= b.Y && y <= b.Y + b.Height)
-                        code = onPage;
-                }
+                string? code = CodesReadOnThePage.TryGetValue(i, out string? onPage) ? onPage : b.Code;
+                if (code != null && code.Length == 0)
+                    continue;
                 ChipInfo? chip = code != null && typeOf.TryGetValue(code, out string? type) ? catalog.Get(type) : null;
                 parts.Add(new WirePart(new WireBox((int)b.X, (int)b.Y, (int)b.Width, (int)b.Height), chip == null ? null : code, chip, b.Kind == ReviewBoxes.KindGate));
             }
+            return parts;
+        }
+
+        /// <summary>
+        /// The signal names read at the open ends of card 1050's wires, against the name of the
+        /// signal the saved card has on the pins of the same wire.
+        /// </summary>
+        [Test]
+        public void TheNamesReadAtOpenWireEndsOfCard1050_AgainstTheSignalOfThePinOnThatWire_Measured()
+        {
+            List<WirePart> parts = Card1050(out Netlist n, out GreyImage page, out _);
+            using PageAnalyser analyser = new(PageAnalyser.DefaultModelsDir);
+            WireReading r = WireReader.Read(page, parts, analyser);
+            List<SignalNameReading> names = SignalNameReader.Read(page, r.Wires, analyser);
+
+            Dictionary<string, int> netOf = new(StringComparer.Ordinal);
+            for (int i = 0; i < n.Nets.Count; i++)
+            {
+                for (int k = 0; k < n.Nets[i].Pins.Count; k++)
+                    netOf[n.Nets[i].Pins[k].At] = i;
+            }
+            // the signal of each wire, from its settled pins; -1 none, -2 pins of two signals
+            int[] netOfWire = new int[r.Wires.Wires.Count];
+            Array.Fill(netOfWire, -1);
+            for (int i = 0; i < r.Ends.Count; i++)
+            {
+                WirePinEnd e = r.Ends[i];
+                if (e.Pin == 0 || !netOf.TryGetValue(e.Part + "." + e.Pin, out int net))
+                    continue;
+                netOfWire[e.Wire] = netOfWire[e.Wire] == -1 || netOfWire[e.Wire] == net ? net : -2;
+            }
+
+            int withKey = 0, nameRight = 0, bothRight = 0, levelRead = 0, alike = 0, alikeLevel = 0;
+            for (int i = 0; i < names.Count; i++)
+            {
+                SignalNameReading name = names[i];
+                int net = netOfWire[name.Wire];
+                if (net < 0)
+                    continue;
+                Net key = n.Nets[net];
+                // a signal the card names after a pin (N_11E_3) has no name on the drawing
+                if (key.Name.StartsWith("N_", StringComparison.Ordinal))
+                    continue;
+                withKey++;
+                bool same = name.Text == key.Name;
+                bool level = name.Level == (key.Active == ActiveLevel.High ? '1' : '0');
+                if (name.Level != ' ')
+                    levelRead++;
+                if (same)
+                    nameRight++;
+                if (same && level)
+                    bothRight++;
+                if (SignalNameReader.LookAlike(name.Text, key.Name))
+                {
+                    alike++;
+                    if (level)
+                        alikeLevel++;
+                }
+                WireEnd at = r.Wires.Wires[name.Wire].Ends[name.End];
+                TestContext.Out.WriteLine((same ? (level ? "right " : "name  ") : "wrong ") + at.X + "," + at.Y + " " + at.Side + " read " + name.Text + " level '" + name.Level + "' sure " + name.Sure.ToString("0.00", System.Globalization.CultureInfo.InvariantCulture) + " | card " + key.Name + " active " + key.Active);
+            }
+            TestContext.Out.WriteLine("names read at open ends " + names.Count + "; on a wire whose pin has a named signal in the card " + withKey + ": name right " + nameRight + ", name and level right " + bothRight + ", a level read " + levelRead
+                + "; right when look-alikes count as one (O Q 0, I 1, S 5, G 6): name " + alike + ", name and level " + alikeLevel);
+            // measured 2026-12-25, the first name reader: 497 names read; 126 of them stand on a
+            // wire whose settled pin has a named signal in the saved card. The name is right on
+            // 40, name and level on 36; with look-alikes taken as one, 67 and 56. Part of the
+            // misses are a wrong key (the pin of the wire was settled wrongly), the rest are
+            // letters the letter network misreads (M as H, D as O) and names cut short.
+            Assert.That(names.Count, Is.EqualTo(497));
+            Assert.That(withKey, Is.EqualTo(126));
+            Assert.That(nameRight, Is.EqualTo(40));
+            Assert.That(bothRight, Is.EqualTo(36));
+            Assert.That(alike, Is.EqualTo(67));
+            Assert.That(alikeLevel, Is.EqualTo(56));
+        }
+
+        [Test]
+        public void ThePinsTheWiresOfCard1050Join_AreJoinedInTheSavedCard_Measured()
+        {
+            List<WirePart> parts = Card1050(out Netlist n, out GreyImage page, out Dictionary<string, string> typeOf);
 
             using PageAnalyser analyser = new(PageAnalyser.DefaultModelsDir);
             WireReading r = WireReader.Read(page, parts, analyser);
@@ -241,13 +352,15 @@ namespace RetroSchematic.Tests
             TestContext.Out.WriteLine("pin pairs between chips in the saved card: " + keyPairs);
             for (int i = 0; i < wrong.Count; i++)
                 TestContext.Out.WriteLine("wrong: " + wrong[i]);
-            // measured 2026-12-25, pin numbers read by the letter network: 433 wire ends on boxes,
-            // 201 get a pin, 17 wires join two or more of them, 19 pin pairs, 16 right. Not good
-            // enough to write into a card. Many boxes of this card carry a wrong code or outline
-            // (they are the finder's, not checked), so this number is lower than the reader's own.
-            Assert.That(settled, Is.EqualTo(201));
-            Assert.That(pairs, Is.EqualTo(19));
-            Assert.That(right, Is.EqualTo(16));
+            // measured 2026-12-25, pin numbers read by the letter network, the boxes with the
+            // codes read on the page: 431 wire ends on boxes, 228 get a pin, 22 wires join two or
+            // more of them, 24 pin pairs, 21 right. Not good enough to write into a card. The
+            // three wrong pairs are at boxes whose outline is wrong (the box of 1C reaches over
+            // its own pin numbers); the outlines are still the finder's. With the finder's own
+            // codes it was 201 settled, 19 pairs, 16 right.
+            Assert.That(settled, Is.EqualTo(228));
+            Assert.That(pairs, Is.EqualTo(24));
+            Assert.That(right, Is.EqualTo(21));
         }
 
         /// <summary>

@@ -61,7 +61,28 @@ type and that rule serves it, the chip is now placed: 179 more chips on 28 cards
 What the answer changes: the order. Either the most used types first (most chips placed per
 file), or the types that finish whole cards first.
 
-## 6. Positions drawn as two-position codes
+## 6. The 63 cards whose boxes are not all checked were not touched
+
+Those cards hold 6,389 chip and gate boxes that nobody has checked. Checking them means
+looking at each box on the scan and setting its position code and chip type. That was not
+done: question 1 asks whether a check made by an AI session counts at all, and the window
+program was not running, so there was no way to do it through the program.
+
+What the answer changes: if such checks count, an AI session checks those boxes through the
+window program, card by card, and the chips are placed as on the other 120. If they do not,
+Ronny checks them in the window.
+
+## 7. A name that can be read two ways
+
+A hand-written zero and a capital O are the same shape, so no reader can tell CLE0 from CLEO,
+or BD0 from BDO, from the ink alone. The name reader can match two such names as the same
+signal, but it cannot know which spelling to store.
+
+What the answer changes: either a rule (letters first, digits last: BD0, and a signal list for
+the names that end in a letter O), or the name is stored as read and marked for a person to
+confirm.
+
+## 8. Positions drawn as two-position codes
 
 Eight boxes carry a code such as `15-16BC` or `1AB` (cards 1002 and 1045): one symbol on the
 drawing that stands for a part across two board positions. The card format takes one position

@@ -2,7 +2,50 @@
 
 Outstanding work only. Finished items are deleted.
 
-**Next:** checked cards in rounds of five, step 1 (below). Chips with behaviour in the catalogue all have a test against their datasheet table; the 8820 has no table (its strobe level is read from the transistor drawing, see its unknown list), and AD558, AM9517, HP5082-7433, ICL7660, the three PALs, TL061, VP5 and Z80A CTC have no behaviour yet.
+**Next:** chips and wires on every card, step 1 (the section just below). Open questions for Ronny are in [MORNING-QUESTIONS.md](MORNING-QUESTIONS.md).
+
+## Chips and wires on every card (Ronny, 2026-12-25)
+
+The goal: as many controller cards as possible with a complete drawing, chips and wires, read
+by the program from the scanned pages. Where it stands: 4 cards are drawn; 120 cards have
+their chips placed from the checked boxes (3,687 chips) and no wire; 63 cards have boxes that
+are not all checked (6,389 boxes). The wire reader is measured in
+[CARD-LIBRARY.md](CARD-LIBRARY.md), "Reading the wires": on the one scanned page whose
+connections are known it gets 21 of 24 pin pairs right and settles a pin at 228 of 431 wire
+ends; a signal name is read right at 40 of 126 open ends (67 when look-alike letters count as
+one). Nothing of it is written into a card. In this order:
+
+1. A page to measure on that can be trusted. Card 1050 is the only scanned page with known
+   connections, and its chip and gate boxes are the finder's own, with wrong position codes
+   and outlines; that holds every number down and hides the reader's own faults (the test
+   carries the right codes of 35 boxes for the measurement; the outlines are still wrong).
+   Check the 93 boxes of card 1050 in the window (the tests that need them unchecked read them from a kept
+   copy), then measure again. A second measuring page: draw one more small card by hand.
+2. Pin numbers at wire ends. 97 of 431 ends have no number found and 65 a number that fits no
+   free pin. The letter network was trained on position codes and chip types, not on pin
+   numbers; the checked pin numbers are 404 on one card (1002). More checked pin numbers are
+   needed before a network for them can be trained and tested on a card it has not seen:
+   check the 769 of card 3094 and the pin boxes of two more cards in the window.
+3. Signal names at open wire ends. Read the names on wires that run up and down too; read the
+   number in the circle of a backplane pin (the circle is joined to the wire, the digits in
+   it are loose); train the letter network on names (M read as H, D as O are the common
+   misses) once checked names exist; decide with Ronny how a name that can be read two ways
+   (CLE0 or CLEO) is stored.
+4. From readings to a card: a step in the editor that writes the read wires and names into
+   the card as connections marked inferred, with the command, the MCP tool, the window
+   command and tests, and a stage for a card whose wires are read in part, so that it is not
+   shown as drawn. Only when steps 1 to 3 give a measured accuracy Ronny accepts.
+5. Parts with no box: resistors, capacitors, switches, the connector. The wire finder leaves
+   a closed loop of lines alone; nothing reads what it is.
+6. Chips still not placed on the 120 cards, 1,866 positions: 1,080 have no chip type
+   anywhere, 434 name one type in the check comment that the catalogue has no file for
+   (8820A 69, 75110 23, 74LS253 23, DM6305 17, 74LS163A 16, 2147 and 2147-3 32, 74S201 15),
+   241 name more than one type in their comments, 21 have boxes with two types, and the rest
+   have a code that is no board position. Chip files are made from the datasheets, most used
+   first.
+7. The 63 cards whose boxes are not all checked, and card 1125 (left out, see the questions).
+
+**After that:** checked cards in rounds of five, step 1 (below). Chips with behaviour in the catalogue all have a test against their datasheet table; the 8820 has no table (its strobe level is read from the transistor drawing, see its unknown list), and AD558, AM9517, HP5082-7433, ICL7660, the three PALs, TL061, VP5 and Z80A CTC have no behaviour yet.
 
 ## Board photos on the round-of-five cards: finder, rows, corners (2026-12-12)
 
@@ -359,15 +402,16 @@ The engine and its MCP tools are in `Model/Sim/` and docs/MCP-COVERAGE.md. Still
 - memory contents: a PROM's or PAL's fuse map, when one is found, given to the simulator (a RAM
   holds its written words);
 
-## 10. Web version (low priority - last)
+## 10. Web version - what is still open
 
-Not yet, owner 2026-11-29.
+The viewer runs in a browser from GitHub Pages (the Avalonia browser target, read-only, the
+same libraries as the desktop program); the Web page workflow is started by hand. Open:
 
-- How the tools split the work: content (cards, chips, signals, metadata) is made and edited
-  in the Avalonia desktop app, together with an LLM through the MCP server. The web version is
-  for looking only - read-only for now.
-- A WebAssembly build (Blazor, or Avalonia's browser target if that turns out to fit better -
-  not decided), reusing the same libraries, published on GitHub Pages: pick a card from a list
-  of controllers, load its packed .rsx sheet, and show the same viewer as the desktop app
-  (drawing, trace, Details, chips, signals, metadata, original page, PCB photos).
-
+- The tool row is longer than the window at 1600 pixels wide.
+- "Bus use" fetches every card before it shows anything.
+- The Display page of Settings shows words that are true for the desktop program only.
+- The pre-release named "web-page" shows on the Releases page.
+- Whether the page stays under the size limit of GitHub Pages as cards get photos is not
+  measured.
+- The status line was made selectable in RetroFrame; that it is so on the live page is not
+  checked.
