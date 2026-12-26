@@ -18,7 +18,7 @@ not these scripts.
 
 ## Running
 
-- Python 3.11 with torch, opencv-python-headless, onnx, onnxruntime, PyMuPDF; run with `-I`.
+- Python 3.11 or newer with torch, opencv-python-headless, onnx, onnxruntime, onnxscript, PyMuPDF; run with `-I`.
 - The scripts read the repository's own files relative to their own place. The work folder
   (rendered pages, generated pages, runs, models in training) is NOT in the repository: set
   `RECOG_WORK` to a folder of your own (a temporary folder, never a drive root) for the shell
@@ -34,6 +34,16 @@ not these scripts.
 the window. The MCP tool `review_finish` (or `retroschematic review-finish <src>`) exports the
 boxes and starts it; the held-out pages are fixed in `data/review-heldout.json`. The whole
 procedure is in `src/docs/manual-verify.md`.
+
+## The chip type network
+
+`scripts/typenet.py` trains and measures the network that gives a chip or gate box its type from
+its drawn shape (`models/types-A.onnx`, run by `TypeNet.cs`). Labels are the checked boxes with a
+type in the card files; cards 1026, 1041, 1042, 1056, 1057, 1050 and 3207 are kept out for
+measuring. `typenet.py eval <model.onnx>` measures a network, `typenet.py train <out.onnx>
+[passes]` trains one. The script that made `types-A` was never kept; this one is written new
+(2026-12-26). Measured that day on the cards kept out: `types-A` 103 right of 162, a network
+trained by this script 166 right of 171. The new network is not in the program.
 
 ## The photo chip finder (trained)
 

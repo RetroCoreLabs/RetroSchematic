@@ -87,7 +87,7 @@ Where each training is written down:
 | The same, retrained from boxes a person or an agent checked in the window | `docs/manual-verify.md` (the whole procedure) and `tools/recognition/README.md`, "Training from the checked review boxes": `retroschematic review-finish <src>` exports the boxes and starts `scripts/reviewround.py`; the pages kept out for measuring are in `tools/recognition/data/review-heldout.json` |
 | Letters and digits (`letters-A.onnx`) | `scripts/train3.py`, labels in `tools/recognition/data/labels-nearby/` and `data/labels/` |
 | Chips on board photos (`photo-chips-A.onnx`) | `tools/recognition/README.md`, "The photo chip finder": `scripts/photonet.py harvest`, `train`, `eval`, `export` |
-| Chip type of a box (`types-A.onnx`) | `models/README.md` says what it was trained on. NO training script for it was found in `tools/recognition/scripts/`; find out how it was made before retraining it |
+| Chip type of a box (`types-A.onnx`) | `scripts/typenet.py` (see below). The script that made `types-A.onnx` on 2026-12-10 was never put in the repository; `typenet.py` is written new from what `TypeNet.cs` and `models/README.md` say |
 | Pin numbers at wire ends (not in the program) | see below |
 
 The pin-number network, trained once on 2026-12-26 and not put in the program:
@@ -102,9 +102,25 @@ The pin-number network, trained once on 2026-12-26 and not put in the program:
    a pin number read by an agent with its place on the page. Using them as labels and as the
    test is the next step; nobody has done it.
 
+The chip type network, trained again on 2026-12-26 and NOT put in the program:
+
+1. From `src`: `python -I tools/recognition/scripts/typenet.py eval models/types-A.onnx`
+   measures the network the program uses on the cards kept out of training (1026, 1041, 1042,
+   1056, 1057, 1050, 3207): 172 checked boxes, 162 of a type it knows, 103 right; at least
+   95 % sure at 41, all 41 right.
+2. `python -I tools/recognition/scripts/typenet.py train <work>/types-B.onnx 25` trains on
+   every checked chip and gate box with a type on all other cards (8,164 boxes, 96 types with
+   5 boxes or more; about two minutes with a graphics card) and prints the same measurement:
+   171 of a type it knows, 166 right; at least 95 % sure at 133, 132 right.
+3. Not done: putting it in the program. It has more classes than `types-A.txt`, the export
+   writes a second file beside the network (`.onnx.data`), the shrink of the crop in the
+   script is not proven to match the program's own, and the program's tests pin what
+   `types-A` reads (`TypeGuesserTests`, `ReaderQualityTests`). One of its 133 sure answers is
+   wrong, so look at that box before trusting the 95 % limit.
+
 What a training needs on the machine:
 
-- Python with torch, opencv-python-headless, onnx, onnxruntime, PyMuPDF and numpy; run the
+- Python with torch, opencv-python-headless, onnx, onnxruntime, onnxscript, PyMuPDF and numpy; run the
   scripts with `python -I`.
   On the Linux machine this work was handed to, these are installed in the environment
   `~/.venvs/nd-schematics` (use `~/.venvs/nd-schematics/bin/python -I`); torch there sees the
@@ -113,7 +129,11 @@ What a training needs on the machine:
   pages, generated pages and models in training go there.
 - For the ND-100 work pages only: the four source books as PDF files, named by the variables
   `ND100_BINDER`, `ND120_CPU`, `ND_SCSI` and `ND100_IOSYS` (`scripts/books.py` says which book
-  each is). They are not in this repository. The NORD-10 card pages are in `sheets/`.
+  each is). They are not in this repository. The NORD-10 card pages are in `sheets/`, and so
+  are all 24 pages of the SCSI book (card 3207) as pictures. On the Linux machine, files that
+  look like three of the books are in the sibling repositories `nd-120` (`DesignDocuments`:
+  the 3202 rev D drawings, `Other/Binder-1.pdf`) and `NDInsight` (the NORD-100 Input Output
+  System manual); nobody has opened them to confirm they are the right books and page numbers.
 - Never train on the test pages: 2A50 page 64 (card 1050) and SCSI card 3207 sheets 6, 13
   and 21.
 - A kept model goes into `models/` with its entry in `models/README.md`, then the full tests.
