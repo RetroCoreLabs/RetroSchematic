@@ -50,8 +50,9 @@ run, G last.
   for a person; [card-readings/OPEN-POINTS.md](card-readings/OPEN-POINTS.md) is its output for
   all 75 read cards (769 lines). MORNING-QUESTIONS.md 19 points at it and names the kinds of
   point that come back on most cards.
-- B2 open: this page's "Chips and wires on every card" section still says 4 cards are drawn;
-  HANDOVER.md: card 1097's reading check gives 56 problems, cards 1002 and 1034 are in no list.
+- B2 done 2026-12-26: the "Chips and wires on every card" section has the counts of today
+  (67 cards with chips and wires, 39 with chips and no wire, 60 with no chips). HANDOVER.md is
+  brought up to date at the end of the night.
 
 ### C. Chip type network (`typenet.py`, a new network `types-B`)
 
@@ -131,9 +132,14 @@ run, G last.
   (MORNING-QUESTIONS.md 20). 1068 (14 problems) and 1034 (16 problems) wait for chip types
   that are not printed (MORNING-QUESTIONS.md 18). Both suites after the nine cards were
   written: 2157 model tests passed and 23 skipped, 181 window tests passed.
-- F2 open: the reading tool writes cards with more than one page.
-- F3 open: the 25 two-page cards, the 4 three-page cards and 1108. Started 2026-12-26 with
-  1045, 1090, 1096 and 1122 (one reading file per page, one `pins.tsv`).
+- F2 waiting for Ronny: the reading tool already merges the pages of one card by net name
+  (it does so for card 3207). What blocks is another thing: on the three two-page cards read
+  so far the two pages are two prints of the whole card (MORNING-QUESTIONS.md 24), so a card
+  is written from one page, and which one is Ronny's call.
+- F3 waiting for Ronny (the same question). Read on 2026-12-26, a file per page, not written:
+  1096 (prints C and D; 4 latch types differ), 1090 (prints V and F,G,H; each page alone 0
+  problems), 1045 (two prints with other chip positions; problems of its own on each page).
+  1122 is being read.
 
 ### G. Later
 
@@ -146,9 +152,12 @@ run, G last.
 ## Chips and wires on every card (Ronny, 2026-12-25)
 
 The goal: as many controller cards as possible with a complete drawing, chips and wires, read
-by the program from the scanned pages. Where it stands: 4 cards are drawn; 120 cards have
-their chips placed from the checked boxes (3,687 chips) and no wire; 63 cards have boxes that
-are not all checked (6,389 boxes). The wire reader is measured in
+by the program from the scanned pages. Where it stands, counted in `sheets/nord-10` on 2026-12-26 (166 cards): 67 cards
+have chips and wires (3,127 chips), read pin by pin from the page and written with
+`tools/card-readings.py` (HANDOVER.md says how); 39 cards have their chips placed from the
+checked boxes (1,013 chips) and no wire; 60 cards have no chips, and 61 cards have boxes that
+are not all checked (5,766 boxes). (On 2026-12-25 it was 4 cards drawn, 120 with chips and no
+wire, 63 not all checked.) The wire reader is measured in
 [CARD-LIBRARY.md](CARD-LIBRARY.md), "Reading the wires": on the one scanned page whose
 connections are known it gets 17 of 22 pin pairs right and settles a pin at 201 of 408 wire
 ends; a signal name is read right at 43 of 114 open ends (71 when look-alike letters count as

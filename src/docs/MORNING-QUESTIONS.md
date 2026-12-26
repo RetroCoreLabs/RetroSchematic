@@ -300,3 +300,31 @@ list says 7447) is the card that needs it.
 Question: is open-collector the right way to write BI/RBO, or does the format get a word for
 an output with a pull-up that can be pulled low from outside?
 
+## 24. The "two-page" cards read so far are two prints of the same card, not two halves
+
+Three cards with two pages were read on 2026-12-26, and on all three each page draws the
+whole card; no wire passes from one page to the other.
+
+- Card 1096 (DMA address): book page 110 is "1096.C", book page 111 is "1096.D" (with the
+  line "OPPDAT. TOM ECO 10-523-524 Endr.! D 31.7.78"). They differ in two places: the four
+  latches 7D, 7C, 7A and 17B print 7475 on C and 74LS75 on D (the parts list on D still says
+  "4 7475"), and D draws 9D pin 14 to plug circle 5, named AC16 level 0, where C draws
+  nothing. The card file's board facts name print D.
+- Card 1090 (MPM control): page 1 is "1090/V", last change 13/5-77; page 2 is "1090, F,G,H",
+  last change 28.7.78. The wiring differs at 11D, 14B, 9D, 9B, 3C and 19B (12 pins); page 2
+  has three more gates.
+- Card 1045 (CDC 3000 channel): page 1 is 2A45/I, last change 15.3.74; page 2 has one more
+  change line, "Pk.pos. og term.nr. endrett 15.11.74": the same circuit with other chip
+  positions (page 1: 1A to 6D; page 2: 5A to 5E, 9A to 9E, 12A to 12E, 16A to 16E). The card
+  file's placed chips mix the positions of both pages; no single card has all of them.
+
+Done meanwhile: every page is read into a file of its own (`docs/card-readings/<card>/p01.txt`
+and `p02.txt`). Read alone, each page of 1090 checks with 0 problems; 1096 differs only in
+the four latch types; 1045 has problems of its own on each page (position 1A printed at two
+chips on page 1, VP5 pins the chip file does not have, MC75113L has no chip file). The check
+of a whole folder merges the pages and so lists the differences as problems. No card is
+written. No more cards with two pages are started until this is answered.
+
+Question: is the card the newest print, with the older print kept as a second source only?
+If yes, the reading tool gets a way to write a card from one chosen page, and the older
+page's reading stays beside it for comparing.
