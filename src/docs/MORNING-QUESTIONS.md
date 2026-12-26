@@ -298,8 +298,8 @@ rule that a plain 7455 means the 74H55 file?
 ## 23. A 7447 chip file is ready, with points about how it is written
 
 Made from TI TTL Data Book 1976 pages 7-22 to 7-28 (the book lists only the SN7447A; the
-figures are a revision set "A", the plain part has pins and function only). It waits in
-`docs/card-readings/_agents/chips/7447.json` and is not in the catalogue yet. Points to
+figures are a revision set "A", the plain part has pins and function only). It waited in
+`docs/card-readings/_agents/chips/` and is `catalog/chips/7447.json` since the answer below. Points to
 decide before it goes in: the pin BI/RBO is an output with its own pull-up that is also an
 input (the format has no word for it; written open-collector), and the segment formulas read
 the level of that pin of the same chip. Card 1029 (12A and 10A, printed "MSD 047", the parts
@@ -413,4 +413,14 @@ Came up:
 - Round R001's file was written as two files (a small `.onnx` and its weights beside it); the
   step that puts a round in use copies one. Put right in the scripts
   (`tools/recognition/scripts/onefile.py`); the networks' output was proved unchanged.
-
+- Chip cases (question 17) are built: one file, a `cases` list, the case picked by the case
+  letter in the written type (75361P). Card 1060's reading has it and checks clean; the card
+  itself is not written because placed 15A is 74132 and the page prints 74S132, which waits
+  for a board photo like card 1074.
+- The 7447 (question 23): the data book page shows a resistor from BI/RBO to VCC inside the
+  chip, so the pin has a kind of its own, `open-collector-pull-up`, handled as an open
+  collector whose line is high with no resistor on the card. `catalog/chips/7447.json` is in
+  the catalogue; four simulator tests hold it against the function table.
+- Card 1029 has 12A and 10A typed MSD047, as the boxes print. The parts list prints "2 pk MSD
+  047 (7447)". Nothing changed on the card. Question: does the card write 7447 (worked out
+  from the parts list), or does the catalogue learn that MSD047 is the 7447 file?

@@ -332,7 +332,7 @@ namespace RetroSchematic.Model
 
         /// <summary>
         /// "totem-pole", "open-collector" or "three-state" (and the chip file's other output
-        /// types: "open-collector-high-voltage", "open-emitter").
+        /// types: "open-collector-high-voltage", "open-collector-pull-up", "open-emitter").
         /// </summary>
         public string Type { get; init; } = "";
 
@@ -679,7 +679,7 @@ namespace RetroSchematic.Model
                 if (pinNames.IndexOf(o.Pin) < 0)
                     errors.Add("output " + o.Pin + " is not a pin of the chip");
                 CheckFormula(o.Formula, names, o.Pin, errors);
-                if (o.Type is not ("totem-pole" or "passive" or "open-collector" or "open-collector-high-voltage" or "three-state" or "open-emitter"))
+                if (o.Type is not ("totem-pole" or "passive" or "open-collector" or "open-collector-high-voltage" or "open-collector-pull-up" or "three-state" or "open-emitter"))
                     errors.Add(o.Pin + ": output type \"" + o.Type + "\" is not known");
                 if (o.OutputEnable != null)
                 {

@@ -496,7 +496,7 @@ namespace RetroSchematic.Render
         public static LineDrive? DriveOf(string outputType) => outputType switch
         {
             "totem-pole" => LineDrive.TotemPole,
-            "open-collector" => LineDrive.OpenCollector,
+            "open-collector" or "open-collector-pull-up" => LineDrive.OpenCollector,
             "open-collector-high-voltage" => LineDrive.OpenCollectorHighVoltage,
             "three-state" => LineDrive.ThreeState,
             _ => null,

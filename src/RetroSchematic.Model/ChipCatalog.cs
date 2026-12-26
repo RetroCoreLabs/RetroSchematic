@@ -55,7 +55,8 @@ namespace RetroSchematic.Model
         public string Role { get; set; } = "";
 
         /// <summary>
-        /// For an output: "totem-pole", "open-collector", "open-collector-high-voltage" or
+        /// For an output: "totem-pole", "open-collector", "open-collector-high-voltage",
+        /// "open-collector-pull-up" (an open collector with a pull-up resistor inside the chip) or
         /// "three-state"; empty when the file does not say or the pin is not an output.
         /// </summary>
         public string OutputType { get; set; } = "";
@@ -139,6 +140,19 @@ namespace RetroSchematic.Model
         public string? Revision { get; set; }
 
         /// <summary>
+        /// The case the pins are numbered for, when the type as written names one of the file's
+        /// other cases by the maker's letter (<c>P</c> for a 75361P: the 8-pin case of
+        /// 75361.json); null for the file's main case (catalog/chips/FORMAT.md, Cases).
+        /// </summary>
+        public string? Case { get; set; }
+
+        /// <summary>
+        /// The other cases the chip's file lists, each a type of its own to write on a card (the
+        /// file's id followed by the case's letter); empty for a chip with one case.
+        /// </summary>
+        public List<ChipCase> Cases { get; } = new();
+
+        /// <summary>
         /// The structured behaviour (the file's <c>behaviour</c> object), or null when the file
         /// has none.
         /// </summary>
@@ -218,7 +232,9 @@ namespace RetroSchematic.Model
             => (sheetPath == null ? null : Find(sheetPath)) ?? Find(AppContext.BaseDirectory);
 
         /// <summary>
-        /// The chip types that have a file, sorted by name.
+        /// The chip types that have a file, sorted by name, and for a file that lists several
+        /// cases each other case as a type of its own: the file's name followed by the case's
+        /// letter (75361P beside 75361), the name a card writes to get that case's pin numbers.
         /// </summary>
         /// <returns>
         /// The chip types, such as 7400.
@@ -231,7 +247,21 @@ namespace RetroSchematic.Model
                 return result;
             string[] files = Directory.GetFiles(dir, "*.json");
             for (int i = 0; i < files.Length; i++)
-                result.Add(Path.GetFileNameWithoutExtension(files[i]));
+            {
+                string name = Path.GetFileNameWithoutExtension(files[i]);
+                result.Add(name);
+                // few files list cases: the text is looked at before it is parsed
+                string json = File.ReadAllText(files[i]);
+                if (!json.Contains("\"cases\"", StringComparison.Ordinal))
+                    continue;
+                using JsonDocument doc = JsonDocument.Parse(json);
+                List<ChipCase> cases = ChipCases.Read(doc.RootElement);
+                for (int c = 0; c < cases.Count; c++)
+                {
+                    if (!result.Contains(name + cases[c].Name))
+                        result.Add(name + cases[c].Name);
+                }
+            }
             result.Sort(StringComparer.Ordinal);
             return result;
         }
@@ -266,12 +296,15 @@ namespace RetroSchematic.Model
             // slash (SN74LS00N, VP12/12); the exact name was tried first and wins (FORMAT.md, Names)
             if (info == null)
             {
-                List<string> forms = NameForms(type);
+                // a form made by dropping a package suffix carries that suffix: when the file
+                // found lists a case of that name (75361P -> 75361.json, case P), the pins are
+                // that case's (FORMAT.md, Cases)
+                List<(string Form, string? Suffix)> forms = Forms(type);
                 for (int i = 0; i < forms.Count && info == null; i++)
                 {
-                    info = Resolve(forms[i]);
+                    info = Resolve(forms[i].Form, forms[i].Suffix);
                     if (info != null)
-                        info.ReadFrom ??= forms[i];
+                        info.ReadFrom ??= forms[i].Form;
                 }
             }
             _cache[type] = info;
@@ -293,6 +326,18 @@ namespace RetroSchematic.Model
         /// </returns>
         public static List<string> NameForms(string type)
         {
+            List<(string Form, string? Suffix)> forms = Forms(type);
+            List<string> names = new();
+            for (int i = 0; i < forms.Count; i++)
+                names.Add(forms[i].Form);
+            return names;
+        }
+
+        // NameForms, each form with the package suffix that was dropped to make it (null when
+        // none was): the suffix is the maker's letter for the case, which picks a case of a
+        // chip file that lists several (ChipCases)
+        private static List<(string Form, string? Suffix)> Forms(string type)
+        {
             List<string> bases = new() { type };
             int slash = type.IndexOf('/');
             if (slash > 0)
@@ -308,21 +353,22 @@ namespace RetroSchematic.Model
                         bases.Add(noDash);
                 }
             }
-            List<string> result = new();
+            List<(string Form, string? Suffix)> result = new();
             for (int b = 0; b < bases.Count; b++)
             {
                 string n = bases[b];
                 if (b > 0)
-                    AddOnce(result, n);
+                    AddOnce(result, n, null);
                 string? noPrefix = WithoutPrefix(n);
-                string? noSuffix = WithoutSuffix(n);
+                string? noSuffix = WithoutSuffix(n, out string? suffix);
                 if (noPrefix != null)
-                    AddOnce(result, noPrefix);
+                    AddOnce(result, noPrefix, null);
                 if (noSuffix != null)
-                    AddOnce(result, noSuffix);
-                string? both = noPrefix == null ? null : WithoutSuffix(noPrefix);
+                    AddOnce(result, noSuffix, suffix);
+                string? bothSuffix = null;
+                string? both = noPrefix == null ? null : WithoutSuffix(noPrefix, out bothSuffix);
                 if (both != null)
-                    AddOnce(result, both);
+                    AddOnce(result, both, bothSuffix);
             }
             return result;
         }
@@ -340,10 +386,16 @@ namespace RetroSchematic.Model
         /// </summary>
         public static readonly string[] PackageSuffixes = { "CP", "N", "J", "W", "D", "P", "L" };
 
-        private static void AddOnce(List<string> list, string name)
+        private static void AddOnce(List<(string Form, string? Suffix)> list, string name, string? suffix)
         {
-            if (name.Length > 0 && !list.Contains(name))
-                list.Add(name);
+            if (name.Length == 0)
+                return;
+            for (int i = 0; i < list.Count; i++)
+            {
+                if (list[i].Form == name)
+                    return;
+            }
+            list.Add((name, suffix));
         }
 
         private static string? WithoutPrefix(string type)
@@ -357,8 +409,9 @@ namespace RetroSchematic.Model
             return null;
         }
 
-        private static string? WithoutSuffix(string type)
+        private static string? WithoutSuffix(string type, out string? suffix)
         {
+            suffix = null;
             for (int i = 0; i < PackageSuffixes.Length; i++)
             {
                 string s = PackageSuffixes[i];
@@ -368,19 +421,24 @@ namespace RetroSchematic.Model
                 // a digit before the suffix (7400N), or a revision letter after a digit (74LS74AN)
                 char c = type[rest - 1];
                 if (char.IsAsciiDigit(c) || (char.IsAsciiLetterUpper(c) && rest >= 2 && char.IsAsciiDigit(type[rest - 2])))
+                {
+                    suffix = s;
                     return type.Substring(0, rest);
+                }
             }
             return null;
         }
 
         // the file for one exact name: its own, a revision set, the plain or the Schottky file
-        private ChipInfo? Resolve(string type)
+        // caseName: the package suffix dropped from the written type to get this name, or null;
+        // a file that lists a case of that name is read as that case
+        private ChipInfo? Resolve(string type, string? caseName = null)
         {
             ChipInfo? info = null;
             string path = Path.Combine(Folder, "chips", type + ".json");
             // a type with a path character in it is not a chip name; never read outside the folder
             if (type.Length > 0 && type.IndexOfAny(Path.GetInvalidFileNameChars()) < 0 && File.Exists(path))
-                info = Parse(File.ReadAllText(path));
+                info = ParseAs(File.ReadAllText(path), caseName);
             // a revision of a part (74LS74A) with no file of its own: the part's file (74LS74.json)
             // when its revisions list names this exact type; the revision's set then gives the
             // timing, limits, electrical figures and sources that differ (FORMAT.md, Revisions)
@@ -396,7 +454,7 @@ namespace RetroSchematic.Model
                         string? letter = RevisionNamed(json, type);
                         if (letter != null)
                         {
-                            info = Parse(json);
+                            info = ParseAs(json, caseName);
                             if (info != null)
                             {
                                 info.ReadFrom = rev.Value.Base;
@@ -415,7 +473,7 @@ namespace RetroSchematic.Model
                 if (File.Exists(plainPath))
                 {
                     string json = File.ReadAllText(plainPath);
-                    info = Parse(json);
+                    info = ParseAs(json, caseName);
                     if (info != null)
                     {
                         info.ReadFrom = plain;
@@ -434,7 +492,7 @@ namespace RetroSchematic.Model
                 if (File.Exists(schottkyPath))
                 {
                     string json = File.ReadAllText(schottkyPath);
-                    info = Parse(json);
+                    info = ParseAs(json, caseName);
                     if (info != null)
                     {
                         info.ReadFrom = schottky;
@@ -696,6 +754,10 @@ namespace RetroSchematic.Model
             }
             if (root.TryGetProperty("behaviour", out JsonElement be) && be.ValueKind == JsonValueKind.Object)
                 info.Behaviour = ChipBehaviour.Parse(be);
+            // the case this text was made for (ChipCases.Apply writes it), and the cases listed
+            if (root.TryGetProperty("case", out JsonElement madeFor) && madeFor.ValueKind == JsonValueKind.String)
+                info.Case = madeFor.GetString();
+            info.Cases.AddRange(ChipCases.Read(root));
             return info;
         }
 
@@ -771,6 +833,14 @@ namespace RetroSchematic.Model
         private static bool IsFamily(string family)
             => family == "LS" || family == "S" || family == "F" || family == "ALS" || family == "AS" || family == "L"
                 || family == "H" || family == "HC" || family == "HCT" || family == "PCT";
+
+        // The file as the case the written type names, or as it is when the type names none
+        // or the file lists no such case (a 7400N is the 7400 file's main case)
+        private static ChipInfo? ParseAs(string json, string? caseName)
+        {
+            string? asCase = caseName == null ? null : ChipCases.Apply(json, caseName);
+            return Parse(asCase ?? json);
+        }
 
         private static bool IsPassiveOutput(string output, List<ChipPin> pins)
         {

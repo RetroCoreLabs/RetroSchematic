@@ -60,7 +60,7 @@ checks it.
 | `input` | ordinary logic input | `schmitt: true` if it is a Schmitt trigger input |
 | `clock` | input whose EDGE makes something happen | `edge`: `rising` or `falling` |
 | `enable` | input that switches outputs on or off | `active`: `high`/`low`; `controls`: the output pin numbers; `whenInactive`: what those outputs do when it is not active: `float` (three-state, Z), `low`, `high`, or `hold` |
-| `output` | logic output | `outputType`: `totem-pole`, `open-collector`, `open-collector-high-voltage`, `three-state`, `open-emitter`, `passive` (a tap of a passive delay line: no supply, the input level later) |
+| `output` | logic output | `outputType`: `totem-pole`, `open-collector`, `open-collector-high-voltage`, `open-collector-pull-up` (an open collector with a pull-up resistor inside the chip: the line is high when nothing pulls it low, with no resistor on the card, and other parts may pull it low, so the pin is also read as an input; the 7447's BI/RBO), `three-state`, `open-emitter`, `passive` (a tap of a passive delay line: no supply, the input level later) |
 | `analog` | not a logic pin (timing resistor/capacitor, reference) | `text` |
 | `nc` | not connected | |
 
@@ -258,6 +258,48 @@ plain part runs with the 1 ns unit delay and says so. Files with a revisions set
 Files whose source names a part with a letter that was not moved (TL061C, MC14536B, 2532B) are
 left as they are: whether that letter is a revision of the same part was not checked.
 
+## Cases
+
+One chip file per chip, also when the maker sells it in several cases with different pin
+numbers. The file's top-level `package` and the `pin` numbers of `pins` are the main case. Each
+other case is a set in the `cases` list that gives, by pin name, the number every pin has in that
+case. Roles, formulas, behaviour, timing and revisions are the chip's and are stored once
+(owner's decision, 2026-12-26: a second file for the same chip would store all of that twice).
+
+```json
+"package": "DIP-14",
+"cases": [
+  {"case": "P", "package": "DIP-8",
+   "sources": [{"document": "TI The Interface Circuits Data Book 2nd ed. 1974", "pages": "5-15", "familyUsed": "SN75361A"}],
+   "pins": {"1A": 1, "E": 2, "2A": 3, "GND": 4, "VCC2": 5, "2Y": 6, "1Y": 7, "VCC1": 8}}
+]
+```
+
+| field | meaning |
+|---|---|
+| `case` | the maker's letter for the case, the one written after the type; one of the package suffixes of Names below, so the written type finds it |
+| `package` | the case in the words of the top-level `package` field |
+| `sources` | the datasheet page the pin numbers were read from (always at least one) |
+| `pins` | pin name to pin number in this case; a pin drawn with a bar is named `/NAME`; a name the chip has on several pins (two GND pins) has a list of numbers, in the order the file lists those pins |
+| `nc` | optional: the pin numbers of this case with nothing inside |
+| `text` | optional: a few plain words about the case |
+
+Every pin of the file that is not `nc` must have a number in every case; the main case's `nc`
+pins are its own and are left out of another case.
+
+**A card picks the case by the type it writes**: the file's id (with a revision letter, if any)
+followed by the case's letter. `75361P` is the 8-pin case of `75361.json`, `75361AP` its
+revision A in that case; `75361`, `75361N` and `75361J` are the main case. No other field on the
+part says the case. `ChipCases.Apply` gives the file as it reads for a case: the pins carry the
+case's numbers, and so does every place the file names a pin by number (`functions[].output`, a
+pin's `controls`, an `enabledBy` written as a number), so every reader of a chip file works on a
+case without knowing of cases. `ChipInfo.Case` names the case, `ChipInfo.Cases` lists the file's
+other cases, `ChipCatalog.Types()` and `list_chips` list each as a type, and `get_chip` says
+which case the pin numbers are. `tools/card-readings.py` follows the same rule (`case_pins`).
+Where the drawing prints the type without the letter and the drawn pin numbers show the case,
+the part is written with the letter and marked as worked out (card 1060, position 16B-C).
+Files with cases (2026-12-26): 75361 (P). `ChipCaseTests` checks every case of every file.
+
 ## Names
 
 A drawing's type finds its file in this order (`ChipCatalog.Get`); the first that gives a file wins,
@@ -268,7 +310,8 @@ so an exact file always wins:
 3. the plain or the Schottky file of a 74 family part (see Naming the pins of a timing entry);
 4. the other forms of the name (`ChipCatalog.NameForms`), each tried by steps 1-3: the part before
    a slash (`VP12/12` -> `VP12`), then without a maker's prefix, without a package suffix, and
-   without both (`SN74LS00N` -> `74LS00N`, `SN74LS00`, `74LS00`); a name with dashes is then
+   without both (`SN74LS00N` -> `74LS00N`, `SN74LS00`, `74LS00`); when the file found lists a
+   case named by the suffix that was dropped, the chip is read as that case (see Cases); a name with dashes is then
    tried the same way with the dashes taken out (`DC10-35T` -> `DC1035T`).
 
 Maker prefixes (dropped only when a digit follows): `SN`, `DM`, `MC`, `N` (owner's list,

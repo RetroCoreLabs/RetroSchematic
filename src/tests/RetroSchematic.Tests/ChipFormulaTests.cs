@@ -182,7 +182,9 @@ namespace RetroSchematic.Tests
             // and 9318: 416 -> 433 read
             // 2026-12-26: 74180 added from the TI 1976 data book (2: SUM EVEN and SUM ODD); TMS6011
             // and TIXL113 have no formulas: 433 -> 435 read
-            Assert.That(read, Is.EqualTo(435));
+            // 2026-12-26: 7447 added from the TI 1976 data book (8: BI/RBO and the seven
+            // segment outputs): 435 -> 443 read
+            Assert.That(read, Is.EqualTo(443));
             // 2026-11-29: 74118 filled from the TI 1984 data book; its one functions entry is
             // "Q = latch state" in words, as the 74279's is (its behaviour is in "stored"):
             // 424 -> 425 refused

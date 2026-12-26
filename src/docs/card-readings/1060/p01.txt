@@ -50,14 +50,14 @@ part 19B 74221
 part 15A 74S132
 part 19A 74S00
 part 13A 7402
-part 16B-C 75361
+part 16B-C 75361P
 note 11B: drawn as two boxes (pins 1, 2-10 and pins 12-15). The type in the upper box is smudged and reads 8093 or 8098; the parts list prints "4 - DM 8098" and no 8093, and 3B, 9B, 15B are the other three. Written 8098, on the inferred line.
 note 5A: the box prints 8097 with (95) above it.
 note 19B: drawn as two boxes; each prints 221 (and 300ns / 150 ns). The parts list prints "1 - 74221". Written 74221, on the inferred line.
 note 15A: the first gate (pins 2, 1, 3) has S132 printed under it. The parts list prints "1 - 74132" (the list writes the S of the other types: 74S00, 74S74, 74S112). The type is written as printed at the gate, 74S132. The two disagree.
 note 19A: the first gate (pins 2, 1, 3) has S printed under it; the parts list prints "1 pk. 74S00". On the inferred line.
 note 13A: four boxes with a cross, no type printed; the parts list prints "1 - 7402" and the pins 2,3-1 5,6-4 8,9-10 11,12-13 fit. On the inferred line.
-note 16B-C: the box prints 16 B/C inside and 75361 under it. The drawing uses pins 1, 2, 3 (inputs), 5 (+13V), 6, 7 (outputs), 8 (+5V with a star). The catalogue file 75361 describes a 14-pin case with other pin numbers.
+note 16B-C: the box prints 16 B/C inside and 75361 under it. The drawing uses pins 1, 2, 3 (inputs), 5 (+13V), 6, 7 (outputs), 8 (+5V with a star). The maker's page (TI Interface Circuits Data Book 1974, printed 5-15) draws two cases: 14 pins (J or N) and 8 pins (P: 1A on 1, E on 2, 2A on 3, GND 4, VCC2 5, 2Y 6, 1Y 7, VCC1 8). The pins drawn here are the 8-pin case's, so the part is written 75361P, the type with the maker's letter for that case; the P is worked out from the pin numbers, the drawing prints 75361 only.
 note 17A and 17B are each drawn as two boxes (one flip-flop each).
 
 # ---- the card edge (circled numbers) ----
@@ -374,6 +374,6 @@ note Circles 95 and 94 carry the text -5V; 89 and 88 "+5V St.by" with the diamon
 note No supply pins of the TTL chips are drawn on this page; none are written.
 
 inferred 6D 4C 4D 2C 2D 8D 8C 10D 12C 12D 10C 16C 14C 14D 18C 16D 18D
-inferred 11B 19B 19A 13A Z Q-13B-2
+inferred 11B 19B 19A 13A Z Q-13B-2 16B-C
 inferred 6C.11 R-17A-1.1 R-19B-1.2 R-19B-2.2 16B-C.8
 inferred 3A.4 3A.11 1A.4 1A.11

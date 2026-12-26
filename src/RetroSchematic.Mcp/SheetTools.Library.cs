@@ -174,8 +174,23 @@ namespace RetroSchematic.Mcp
             ChipInfo chip = cat.Get(type.Trim()) ?? throw new McpException("The catalogue (" + cat.Folder + ") has no chip file for " + type + " (nor for its plain or Schottky 74 type). It must be added from its datasheet.");
             StringBuilder sb = new();
             sb.Append(chip.Id).Append(": ").Append(chip.Title).Append('\n');
-            if (chip.ReadFrom != null)
+            if (chip.Case != null)
+            {
+                // the type names one of the file's other cases by the maker's letter (75361P)
+                sb.Append("Case ").Append(chip.Case).Append(chip.Package.Length > 0 ? " (" + chip.Package + ")" : "").Append(" of ").Append(chip.ReadFrom ?? chip.Id)
+                    .Append(".json: the pin numbers below are this case's\n");
+            }
+            else if (chip.ReadFrom != null)
+            {
                 sb.Append("Pins and logic from ").Append(chip.ReadFrom).Append(".json (same family number, timing not the same)\n");
+            }
+            if (chip.Case == null && chip.Cases.Count > 0)
+            {
+                sb.Append("Main case").Append(chip.Package.Length > 0 ? " " + chip.Package : "").Append(". Other cases, each a type of its own with its own pin numbers:");
+                for (int i = 0; i < chip.Cases.Count; i++)
+                    sb.Append(' ').Append(chip.ReadFrom ?? chip.Id).Append(chip.Cases[i].Name).Append(" (").Append(chip.Cases[i].Package).Append(')');
+                sb.Append('\n');
+            }
             sb.Append("Pins:\n");
             for (int i = 0; i < chip.Pins.Count; i++)
             {

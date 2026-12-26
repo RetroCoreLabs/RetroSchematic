@@ -34,6 +34,10 @@ Work in progress, handed from one machine to another. Everything needed is in th
    normal way. The page reader's version is 10. `RecognitionTests` (the program against the
    Python prototype) runs on the networks of the prototype's day, so `det-L3-before-R001.onnx`
    and `types-A.onnx` are needed by those tests. `models/README.md` has every measurement.
+7a. A chip sold in several cases is ONE chip file with a `cases` list; a card writes the type
+   with the maker's case letter (`75361P`) to get that case's pin numbers
+   (catalog/chips/FORMAT.md, Cases). An output with a pull-up resistor inside the chip is
+   `open-collector-pull-up` (the 7447's BI/RBO). Both on Ronny's word, 2026-12-26.
 7. A card the book has twice (an older and a newer print, each the whole card) is the NEWEST
    print (Ronny, question 24). Each reading file of such a card has a `print NAME` line, the
    older ones `print NAME older`; `tools/card-readings.py` writes the card from the newest and
@@ -204,11 +208,13 @@ is in `docs/PLAN.md`.
 The list with what is done, measured and waiting is the "Night work list" in `docs/PLAN.md`.
 In short:
 
-- Waiting for Ronny (the questions are in `docs/MORNING-QUESTIONS.md`): the second case of
-  the 75361 (17), the chip types that are not printed (18, 20), which print a two-page card
-  follows (24), the 7455 of card 1092 (22), the 7447 chip file (23; it waits in
-  `docs/card-readings/_agents/chips/7447.json`), the three networks (21, 25, 26), whether a
-  check by an AI session counts for the boxes of the partly checked cards.
+- Answered by Ronny on 2026-12-26 and done (questions 17, 21 to 26; each answer is written
+  under its question in `docs/MORNING-QUESTIONS.md`, and section 27 says what was done).
+- Waiting for a board photo to be read (Ronny's rule: a placed chip's type changes only
+  then): cards 1074 (2A, 2B), 1060 (15A), 1096 (7D, 7C, 7A, 17B), 1054 (16B), and the chip
+  types that are not printed (18, 20).
+- Waiting for Ronny: what MSD047 on card 1029 is in the catalogue (27), and whether a check
+  by an AI session counts for the boxes of the partly checked cards.
 - Chip and part files still missing: a crystal (cards 1021, 1027, 1097), 2N4921 (1060),
   MRRQ1BR relay (1107), switch blocks, MC75113L (1045), 643-1, 9334 and IM-6402 (1122), and
   the list in `docs/MORNING-QUESTIONS.md` section 5. `VP5.json` lacks pins 13, 14, 15 and 24,

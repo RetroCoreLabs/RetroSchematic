@@ -115,6 +115,44 @@ def parse_file(path):
 _pincache = {}
 
 
+# the package suffixes a written type may end in (ChipCatalog.PackageSuffixes): the maker's
+# letter for the case
+CASE_SUFFIXES = ('CP', 'N', 'J', 'W', 'D', 'P', 'L')
+
+
+def case_pins(ctype):
+    """{pin number: role} for a type written with the letter of one of its file's other cases
+    (75361P: the 8-pin case of 75361.json), and the file used; (None, None) when the type names
+    no such case. A chip file holds the chip once, with the pin numbers of its main case, and
+    a "cases" list gives each other case's numbers by pin name (catalog/chips/FORMAT.md, Cases;
+    the same rule as ChipCases.Apply in RetroSchematic.Model/ChipCases.cs)."""
+    for sfx in CASE_SUFFIXES:
+        base = ctype[:-len(sfx)]
+        if not ctype.endswith(sfx) or len(base) < 2:
+            continue
+        # the file of the part, or of the part without its revision letter (75361AP)
+        for nm in (base, base[:-1] if base[-1].isalpha() and base[-2].isdigit() else None):
+            p = os.path.join(CHIPS, nm + '.json') if nm else None
+            if not p or not os.path.exists(p):
+                continue
+            d = json.load(open(p, encoding='utf-8'))
+            if nm != base and not any(r.get('part') == base for r in d.get('revisions', [])):
+                continue
+            for c in d.get('cases', []):
+                if c.get('case') != sfx:
+                    continue
+                left = {k: (list(v) if isinstance(v, list) else [v]) for k, v in c['pins'].items()}
+                pins = {}
+                for x in d['pins']:
+                    key = ('/' if x.get('inverted') else '') + x.get('name', '')
+                    if left.get(key):
+                        pins[int(left[key].pop(0))] = x.get('role', '')
+                for n in c.get('nc', []):
+                    pins[int(n)] = 'nc'
+                return pins, nm
+    return (None, None)
+
+
 def chip_pins(ctype):
     """{pin number: role} from the catalogue, the file used, or (None, None)."""
     if ctype in _pincache:
@@ -131,7 +169,10 @@ def chip_pins(ctype):
     if m:
         names.append(('74' + m.group(2), False))
         names.append(('74S' + m.group(2), False))
-    found = (None, None)
+    found = case_pins(ctype)
+    if found[0] is not None:
+        _pincache[ctype] = found
+        return found
     for nm, revision in names:
         p = os.path.join(CHIPS, nm + '.json')
         if os.path.exists(p):

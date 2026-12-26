@@ -525,7 +525,9 @@ namespace RetroSchematic.Model
                     on = "o" + kk;
             }
             string t = bo.Type;
-            if (t == "open-collector" || t == "open-collector-high-voltage")
+            // open-collector-pull-up drives as an open collector; its pull-up inside the chip makes
+            // the line 1 when no driver is enabled, which is what a wired AND line already is here
+            if (t == "open-collector" || t == "open-collector-high-voltage" || t == "open-collector-pull-up")
             {
                 body.Append("  assign p").Append(num).Append(" = 1'b0; // open collector: drives only a 0\n");
                 body.Append("  assign p").Append(num).Append("_e = ").Append(on == "1'b1" ? "" : on + " & ").Append("~").Append(val).Append(";\n");

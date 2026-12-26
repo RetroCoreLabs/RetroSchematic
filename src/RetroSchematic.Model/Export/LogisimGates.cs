@@ -224,7 +224,7 @@ namespace RetroSchematic.Model
                 if (oe.When.Length > 0)
                     on = And(on, Parse(oe.When, false));
             }
-            bool openCollector = bo.Type == "open-collector" || bo.Type == "open-collector-high-voltage";
+            bool openCollector = bo.Type == "open-collector" || bo.Type == "open-collector-high-voltage" || bo.Type == "open-collector-pull-up";
             bool openEmitter = bo.Type == "open-emitter";
             if (openCollector || openEmitter)
             {

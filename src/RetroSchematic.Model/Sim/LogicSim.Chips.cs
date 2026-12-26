@@ -223,7 +223,9 @@ namespace RetroSchematic.Model
                     Type = bo.Type switch
                     {
                         "totem-pole" or "passive" => TotemPole,
-                        "open-collector" or "open-collector-high-voltage" => OpenCollector,
+                        // open-collector-pull-up: an open collector with a pull-up resistor inside
+                        // the chip (the line's pull-up is added below, at the driver)
+                        "open-collector" or "open-collector-high-voltage" or "open-collector-pull-up" => OpenCollector,
                         "open-emitter" => OpenEmitter,
                         "three-state" => ThreeState,
                         _ => throw new InvalidDataException("Chip " + info.Id + ": output type " + bo.Type + " is not known."),
@@ -250,6 +252,11 @@ namespace RetroSchematic.Model
                     o.Disabled = oe.Disabled == "0" ? (byte)0 : oe.Disabled == "1" ? (byte)1 : (byte)3;
                 }
                 o.Driver = AddDriver(c.PinNet[pin], o.Type, chipIndex, p.Ref + "." + info.Pins[pin].Number.ToString(CultureInfo.InvariantCulture) + " (" + bo.Pin + ")", dNet, dType, dChip, dName);
+                // an open collector with its own pull-up resistor inside the chip (the 7447's
+                // BI/RBO pin, 2.4 kohm nominal to VCC: TI TTL Data Book 1976, page 7-26): the
+                // line is high when nothing pulls it low, with no resistor on the card
+                if (bo.Type == "open-collector-pull-up")
+                    _nets[c.PinNet[pin]].WeakUp.Add("pull-up inside " + p.Ref + "." + info.Pins[pin].Number.ToString(CultureInfo.InvariantCulture) + " (" + bo.Pin + ")");
                 list.Add(o);
             }
             // an output pin of the chip file with no behaviour entry drives X

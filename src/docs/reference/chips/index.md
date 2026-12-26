@@ -2,7 +2,7 @@
 
 # Chips
 
-Every chip in the chip catalogue (`catalog/chips`), 267 files. Each page holds the
+Every chip in the chip catalogue (`catalog/chips`), 268 files. Each page holds the
 pins, functions and timing read from the datasheet, with the page they came from, the
 symbol drawings, and the sheets that use the chip. The file format is in
 [the chip catalogue format](../../../catalog/chips/FORMAT.md).
@@ -97,6 +97,7 @@ symbol drawings, and the sheets that use the chip. The file format is in
 | [7445](7445.md) | BCD to decimal decoder/driver with open-collector outputs | DIP-16 | 3 |
 | [74461](74461.md) | 8-bit counter with 3-state outputs | DIP-24 |  |
 | [74469](74469.md) | 8-bit up/down counter with 3-state outputs | DIP-24 |  |
+| [7447](7447.md) | BCD to seven-segment decoder/driver with open-collector outputs | DIP-16 |  |
 | [7450](7450.md) | 2x2 AND-OR-INVERT (7450 - 7451 - 7460) | DIP-14 | 15 |
 | [7451](7451.md) | Dual 2-wide 2-input AND-OR-INVERT gate | DIP-14 | 20 |
 | [7453](7453.md) | 4x2 AND-OR-INVERT (7453 - 7454) | DIP-14 |  |

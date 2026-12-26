@@ -323,6 +323,10 @@ namespace RetroSchematic.Model
 
             public void Output(string at, string type)
             {
+                // an open collector with its own pull-up resistor inside the chip (7447 BI/RBO):
+                // the line has its pull-up, so "nothing pulls the line up" does not apply
+                if (type == "open-collector-pull-up")
+                    Resistor = true;
                 // a passive output (a resistor inside a chip) neither drives nor fights
                 if (type == "passive")
                     return;

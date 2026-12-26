@@ -29,7 +29,14 @@ run, G last.
 - A2 done 2026-12-26: `nuget.config` names the package folder `../../localfeed` with forward
   slashes (Linux did not read the backslashes as a path). A plain Release build of the
   solution on Linux: 0 warnings, 0 errors. Not tried on Windows (MORNING-QUESTIONS.md 16).
-- A3 waiting for Ronny: the maker's page (TI Interface Circuits Data Book 1974, printed 5-15)
+- A3 done 2026-12-26 on Ronny's answer (what is right in the structure): one chip file holds
+  every case. `catalog/chips/75361.json` has a `cases` list with the 8-pin P case, read from
+  the same page; a card picks a case by writing the type with the maker's case letter
+  (`75361P`), and `ChipCases.Apply` gives the file as that case, so no other code knows of
+  cases (catalog/chips/FORMAT.md, Cases; `ChipCaseTests`, 7 tests). The reading of card 1060
+  has 16B-C as 75361P and checks with 0 problems; the card is NOT written, because its placed
+  15A is 74132 and the page prints 74S132 (a placed type waits for a board photo). Before the
+  answer it read: waiting for Ronny: the maker's page (TI Interface Circuits Data Book 1974, printed 5-15)
   has two cases, 14 pins (J or N) and 8 pins (P), and card 1060 draws the 8-pin one pin for
   pin. The chip format holds one case per file. How a second case is stored is a format
   decision (MORNING-QUESTIONS.md 17); card 1060 waits for it.
@@ -144,7 +151,8 @@ run, G last.
   (MORNING-QUESTIONS.md, the questions on cards 1001, 1097 and 1121). What the new chip type
   network says of them is under C5, as a hint only.
 - E3 open. Done 2026-12-26: 7447 is made from TI TTL Data Book 1976 pages 7-22 to 7-28 and
-  waits in `docs/card-readings/_agents/chips/7447.json` (MORNING-QUESTIONS.md 23). 7455: no
+  is in the catalogue since the same day (`catalog/chips/7447.json`, BI/RBO as
+  `open-collector-pull-up`; MORNING-QUESTIONS.md 23 and 27). 7455: no
   maker's book lists a plain 7455, only 74H55, 74L55 and 74LS55; `74H55.json` exists
   (MORNING-QUESTIONS.md 22). Still missing: a crystal, 2N4921, the MRRQ1BR relay, switch
   blocks, and MORNING-QUESTIONS.md section 5.

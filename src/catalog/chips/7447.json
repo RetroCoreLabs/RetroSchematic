@@ -37,7 +37,7 @@
       "pin": 4,
       "name": "BI/RBO",
       "role": "output",
-      "outputType": "open-collector",
+      "outputType": "open-collector-pull-up",
       "text": "blanking input and ripple-blanking output on one pin, wire-AND logic (function table, page 7-23). As an input: a low put on it turns every segment output off regardless of any other input (note 2). As an output: it goes low when RBI and A, B, C, D are low with LT high (note 3). An internal resistor, 2.4 kohm nominal, pulls it towards VCC (equivalent of BI/RBO, page 7-26)"
     },
     {
@@ -178,10 +178,9 @@
     "Typical and minimum switching times: the table gives maximum only.",
     "Switching times from the B, C, D, LT and BI/RBO inputs: the table gives turn-off and turn-on time from the A input and from the RBI input only.",
     "Switching time from RBI to the BI/RBO pin (ripple-blanking output): not in the table.",
-    "IOH of the segment outputs a to g as a source current does not apply (open collector); outputHighMaxCurrentMa is null.",
-    "Output type of BI/RBO: the format has no word for an output with its own pull-up resistor that is also an input. It is written open-collector because the datasheet calls it wire-AND logic; the equivalent circuit on page 7-26 shows a 2.4 kohm nominal resistor to VCC, so the pin is high when nothing pulls it low."
+    "IOH of the segment outputs a to g as a source current does not apply (open collector); outputHighMaxCurrentMa is null."
   ],
-  "notes": "The 1976 book lists the SN7447A, no plain SN7447. Packages J and N (table, page 7-22). The pinout and the function table name the pins without bars: the pinout draws a circle at LT, BI/RBO, RBI and at each segment output. The segment formulas give the level of the pin: 0 (low) is the table's ON, 1 (high) is OFF. The pins a, b, c, d (segment outputs) and A, B, C, D (BCD inputs) differ only in the size of the letter, as in the datasheet. Codes 10 to 15 give the patterns of the function table (15 is blank). The blanking input can be pulsed to control lamp intensity (description, page 7-23). The datasheet gives no minimum switching times; the path-delay function uses 0 ns for the minimum.",
+  "notes": "The 1976 book lists the SN7447A, no plain SN7447. Packages J and N (table, page 7-22). The pinout and the function table name the pins without bars: the pinout draws a circle at LT, BI/RBO, RBI and at each segment output. The segment formulas give the level of the pin: 0 (low) is the table's ON, 1 (high) is OFF. The pins a, b, c, d (segment outputs) and A, B, C, D (BCD inputs) differ only in the size of the letter, as in the datasheet. Codes 10 to 15 give the patterns of the function table (15 is blank). The blanking input can be pulsed to control lamp intensity (description, page 7-23). The datasheet gives no minimum switching times; the path-delay function uses 0 ns for the minimum. BI/RBO is written open-collector-pull-up: the datasheet calls it wire-AND logic, and the equivalent circuit on page 7-26 shows a 2.4 kohm nominal resistor from the pin to VCC, so the pin is high when nothing pulls it low and needs no resistor on the card (owner's decision 2026-12-26: a pin kind of its own, not plain open-collector).",
   "behaviour": {
     "kind": "logic",
     "source": "7-22, 7-23, 7-25 (PDF pages 21, 22, 24) - TI The TTL Data Book for Design Engineers, 2nd ed. 1976",
@@ -189,7 +188,7 @@
       {
         "pin": "BI/RBO",
         "formula": "BI/RBO = NOT (LT AND RBI' AND D' AND C' AND B' AND A')",
-        "type": "open-collector",
+        "type": "open-collector-pull-up",
         "source": "7-23 function table (PDF page 22) - TI The TTL Data Book for Design Engineers, 2nd ed. 1976 (row RBI and note 3; wire-AND, footnote)"
       },
       {

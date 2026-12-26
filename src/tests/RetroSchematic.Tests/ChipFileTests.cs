@@ -26,6 +26,8 @@ namespace RetroSchematic.Tests
         private static readonly HashSet<string> OutputTypes = new()
         {
             "totem-pole", "open-collector", "open-collector-high-voltage", "three-state", "open-emitter", "passive",
+            // an open collector with a pull-up resistor inside the chip (FORMAT.md, Pins; 2026-12-26)
+            "open-collector-pull-up",
         };
 
         [Test]

@@ -499,7 +499,9 @@ namespace RetroSchematic.Model
                 string v = "v" + k.ToString(CultureInfo.InvariantCulture);
                 string t = outs[k].Type;
                 body.Append("  assign p").Append(num).Append(" = ");
-                if (t == "open-collector" || t == "open-collector-high-voltage")
+                if (t == "open-collector-pull-up")
+                    body.Append(v).Append(" ? 1'bz : 1'b0; // open collector, lets go for a 1\n  assign (weak1, highz0) p").Append(num).Append(" = 1'b1; // its pull-up resistor inside the chip\n");
+                else if (t == "open-collector" || t == "open-collector-high-voltage")
                     body.Append("(").Append(v).Append(" === 1'b1) ? 1'bz : ").Append(v).Append("; // open collector: lets go for a 1\n");
                 else if (t == "open-emitter")
                     body.Append("(").Append(v).Append(" === 1'b0) ? 1'bz : ").Append(v).Append("; // open emitter: lets go for a 0\n");
