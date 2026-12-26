@@ -2,8 +2,8 @@
   "format": "nd-netlist",
   "formatVersion": 3,
   "file": {
-    "revision": 15,
-    "modified": "2026-12-25T23:42:50Z"
+    "revision": 16,
+    "modified": "2026-12-26T00:09:23Z"
   },
   "sheet": {
     "id": "3022",
@@ -608,6 +608,34 @@
     {
       "ref": "2B",
       "type": "8838",
+      "confidence": "inferred",
+      "note": "Placed from the checked boxes on the original pages; the chip type is the one the check comment names.",
+      "page": "1"
+    },
+    {
+      "ref": "19E",
+      "type": "74LS158",
+      "confidence": "inferred",
+      "note": "Placed from the checked boxes on the original pages; the chip type is the one the check comment names.",
+      "page": "1"
+    },
+    {
+      "ref": "25H",
+      "type": "74LS158",
+      "confidence": "inferred",
+      "note": "Placed from the checked boxes on the original pages; the chip type is the one the check comment names.",
+      "page": "1"
+    },
+    {
+      "ref": "13F",
+      "type": "74LS266",
+      "confidence": "inferred",
+      "note": "Placed from the checked boxes on the original pages; the chip type is the one the check comment names.",
+      "page": "1"
+    },
+    {
+      "ref": "12F",
+      "type": "74LS266",
       "confidence": "inferred",
       "note": "Placed from the checked boxes on the original pages; the chip type is the one the check comment names.",
       "page": "1"
@@ -1937,6 +1965,50 @@
       "ref": "2B",
       "by": "tool",
       "score": 0.611
+    },
+    {
+      "source": 3,
+      "x": 2160,
+      "y": 480,
+      "width": 86,
+      "height": 335,
+      "kind": "chip",
+      "ref": "19E",
+      "by": "tool",
+      "score": 0.826
+    },
+    {
+      "source": 5,
+      "x": 1297,
+      "y": 390,
+      "width": 83,
+      "height": 340,
+      "kind": "chip",
+      "ref": "25H",
+      "by": "tool",
+      "score": 0.357
+    },
+    {
+      "source": 4,
+      "x": 1657,
+      "y": 1770,
+      "width": 58,
+      "height": 225,
+      "kind": "chip",
+      "ref": "13F",
+      "by": "tool",
+      "score": 0
+    },
+    {
+      "source": 4,
+      "x": 1657,
+      "y": 2080,
+      "width": 58,
+      "height": 225,
+      "kind": "chip",
+      "ref": "12F",
+      "by": "tool",
+      "score": 0
     }
   ],
   "card": {

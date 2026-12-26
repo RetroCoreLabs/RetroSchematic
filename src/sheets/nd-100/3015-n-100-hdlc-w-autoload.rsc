@@ -2,8 +2,8 @@
   "format": "nd-netlist",
   "formatVersion": 3,
   "file": {
-    "revision": 12,
-    "modified": "2026-12-25T23:42:48Z"
+    "revision": 13,
+    "modified": "2026-12-26T00:09:18Z"
   },
   "sheet": {
     "id": "3015",
@@ -657,6 +657,27 @@
     {
       "ref": "12B",
       "type": "74LS257A",
+      "confidence": "inferred",
+      "note": "Placed from the checked boxes on the original pages; the chip type is the one the check comment names.",
+      "page": "1"
+    },
+    {
+      "ref": "3G",
+      "type": "8578",
+      "confidence": "inferred",
+      "note": "Placed from the checked boxes on the original pages; the chip type is the one the check comment names.",
+      "page": "1"
+    },
+    {
+      "ref": "5E",
+      "type": "8578",
+      "confidence": "inferred",
+      "note": "Placed from the checked boxes on the original pages; the chip type is the one the check comment names.",
+      "page": "1"
+    },
+    {
+      "ref": "6E",
+      "type": "8578",
       "confidence": "inferred",
       "note": "Placed from the checked boxes on the original pages; the chip type is the one the check comment names.",
       "page": "1"
@@ -2949,6 +2970,39 @@
       "height": 340,
       "kind": "chip",
       "ref": "12B",
+      "by": "tool",
+      "score": 0
+    },
+    {
+      "source": 1,
+      "x": 2578,
+      "y": 808,
+      "width": 82,
+      "height": 452,
+      "kind": "chip",
+      "ref": "3G",
+      "by": "tool",
+      "score": 0.81
+    },
+    {
+      "source": 2,
+      "x": 2173,
+      "y": 330,
+      "width": 110,
+      "height": 285,
+      "kind": "chip",
+      "ref": "5E",
+      "by": "tool",
+      "score": 0
+    },
+    {
+      "source": 2,
+      "x": 2178,
+      "y": 640,
+      "width": 105,
+      "height": 273,
+      "kind": "chip",
+      "ref": "6E",
       "by": "tool",
       "score": 0
     }

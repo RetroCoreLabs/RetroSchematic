@@ -2,8 +2,8 @@
   "format": "nd-netlist",
   "formatVersion": 3,
   "file": {
-    "revision": 9,
-    "modified": "2026-12-25T21:37:30Z"
+    "revision": 10,
+    "modified": "2026-12-26T00:31:32Z"
   },
   "sheet": {
     "id": "2A03",
@@ -167,49 +167,49 @@
     },
     {
       "ref": "14B",
-      "type": "74151",
+      "type": "74S151",
       "confidence": "inferred",
       "note": "Placed from the checked boxes on the original pages; the chip type is the one the check comment names.",
       "page": "1"
     },
     {
       "ref": "12C",
-      "type": "74151",
+      "type": "74S151",
       "confidence": "inferred",
       "note": "Placed from the checked boxes on the original pages; the chip type is the one the check comment names.",
       "page": "1"
     },
     {
       "ref": "9D",
-      "type": "74151",
+      "type": "74S151",
       "confidence": "inferred",
       "note": "Placed from the checked boxes on the original pages; the chip type is the one the check comment names.",
       "page": "1"
     },
     {
       "ref": "19D",
-      "type": "74151",
+      "type": "74S151",
       "confidence": "inferred",
       "note": "Placed from the checked boxes on the original pages; the chip type is the one the check comment names.",
       "page": "1"
     },
     {
       "ref": "16C",
-      "type": "7451",
+      "type": "74H51",
       "confidence": "inferred",
       "note": "Placed from the checked boxes on the original pages; the chip type is the one the check comment names.",
       "page": "1"
     },
     {
       "ref": "19B",
-      "type": "7451",
+      "type": "74H51",
       "confidence": "inferred",
       "note": "Placed from the checked boxes on the original pages; the chip type is the one the check comment names.",
       "page": "1"
     },
     {
       "ref": "12D",
-      "type": "7486",
+      "type": "74S86",
       "confidence": "inferred",
       "note": "Placed from the checked boxes on the original pages; the chip type is the one the check comment names.",
       "page": "1"

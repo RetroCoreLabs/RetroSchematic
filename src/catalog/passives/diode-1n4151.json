@@ -1,0 +1,31 @@
+{
+  "catalogFormat": "nd-passive",
+  "catalogFormatVersion": 1,
+  "id": "diode-1n4151",
+  "title": "Diode 1N4151, high speed switching",
+  "type": "1N4151",
+  "readingTypes": "1N4151",
+  "pins": [
+    {
+      "pin": 1,
+      "name": "A",
+      "text": "anode"
+    },
+    {
+      "pin": 2,
+      "name": "K",
+      "text": "cathode"
+    }
+  ],
+  "pinNumberingConfidence": "inferred",
+  "values": "",
+  "datasheet": "Fairchild Diode Data Book 1978, page 3-72",
+  "sources": [
+    {
+      "document": "Fairchild Diode Data Book, 1978: 1N4151, 1N4152, 1N4153, 1N4154 high speed diodes, silicon planar epitaxial",
+      "url": "https://bitsavers.mirrorservice.org/components/fairchild/_dataBooks/1978_Fairchild_Diode_Data_Book.pdf",
+      "pages": "3-72 (PDF page 145)"
+    }
+  ],
+  "note": "Datasheet: DO-35 glass case; working inverse voltage 50 V (breakdown 75 V min at 5 uA); forward current 300 mA continuous, 100 mA average rectified; forward voltage 1.0 V max at 50 mA; reverse recovery 2 ns max (10 mA, -6 V, 100 ohm). The datasheet numbers no pins: pin 1 anode and pin 2 cathode is the diode convention of this catalogue (diode.json), not the datasheet's."
+}

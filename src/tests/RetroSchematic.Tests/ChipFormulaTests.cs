@@ -176,7 +176,13 @@ namespace RetroSchematic.Tests
             // 2026-12-26: thirteen files added from their datasheets for the chips the checked
             // boxes name (2147, 6305, 74253, 7454, 74LS54, 74LS161, 74LS163, 74LS257, 74S201,
             // 75110, 8837, 8838, and the A set in 8820): 408 -> 416 read
-            Assert.That(read, Is.EqualTo(416));
+            // 2026-12-26: twelve more files from their datasheets for types the check comments
+            // name (74S158, 74LS158, 74S299, 74194, 74LS490, 74LS266, 74LS208, 9403, 9318, 3341,
+            // 2942, 8578); those with formulas a reader takes are the two 74158 files, 74LS266
+            // and 9318: 416 -> 433 read
+            // 2026-12-26: 74180 added from the TI 1976 data book (2: SUM EVEN and SUM ODD); TMS6011
+            // and TIXL113 have no formulas: 433 -> 435 read
+            Assert.That(read, Is.EqualTo(435));
             // 2026-11-29: 74118 filled from the TI 1984 data book; its one functions entry is
             // "Q = latch state" in words, as the 74279's is (its behaviour is in "stored"):
             // 424 -> 425 refused
@@ -193,7 +199,10 @@ namespace RetroSchematic.Tests
             // of the plain files' "QA,QB,QC,QD = counter state"), 74S201 (1, the memory in
             // words), 75110 (2, "Y on (low) = ..."), 8837 (2) and 8838 (2), written per receiver
             // as OUTn / BUSn: 460 -> 471 refused
-            Assert.That(refused, Is.EqualTo(471));
+            // 2026-12-26: the same twelve files; refused are texts in words: 74194 (1,
+            // "QA..QD = Q[0..3]"), 74LS208 (4, the memory in words), 74LS490 (2, "counter bits"),
+            // 74S299 (3, the register bits and the three-state note): 471 -> 481 refused
+            Assert.That(refused, Is.EqualTo(481));
         }
     }
 }

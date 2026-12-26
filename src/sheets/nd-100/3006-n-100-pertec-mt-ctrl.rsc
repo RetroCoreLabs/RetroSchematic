@@ -2,8 +2,8 @@
   "format": "nd-netlist",
   "formatVersion": 3,
   "file": {
-    "revision": 9,
-    "modified": "2026-12-25T23:42:47Z"
+    "revision": 10,
+    "modified": "2026-12-26T00:09:14Z"
   },
   "sheet": {
     "id": "3006",
@@ -461,6 +461,41 @@
     {
       "ref": "11B",
       "type": "74LS257",
+      "confidence": "inferred",
+      "note": "Placed from the checked boxes on the original pages; the chip type is the one the check comment names.",
+      "page": "1"
+    },
+    {
+      "ref": "10G",
+      "type": "74LS158",
+      "confidence": "inferred",
+      "note": "Placed from the checked boxes on the original pages; the chip type is the one the check comment names.",
+      "page": "1"
+    },
+    {
+      "ref": "2G",
+      "type": "74LS158",
+      "confidence": "inferred",
+      "note": "Placed from the checked boxes on the original pages; the chip type is the one the check comment names.",
+      "page": "1"
+    },
+    {
+      "ref": "10C",
+      "type": "9403",
+      "confidence": "inferred",
+      "note": "Placed from the checked boxes on the original pages; the chip type is the one the check comment names.",
+      "page": "1"
+    },
+    {
+      "ref": "14H",
+      "type": "74LS299",
+      "confidence": "inferred",
+      "note": "Placed from the checked boxes on the original pages; the chip type is the one the check comment names.",
+      "page": "1"
+    },
+    {
+      "ref": "13G",
+      "type": "74LS299",
       "confidence": "inferred",
       "note": "Placed from the checked boxes on the original pages; the chip type is the one the check comment names.",
       "page": "1"
@@ -1666,6 +1701,61 @@
       "ref": "11B",
       "by": "tool",
       "score": 0.816
+    },
+    {
+      "source": 2,
+      "x": 873,
+      "y": 265,
+      "width": 75,
+      "height": 291,
+      "kind": "chip",
+      "ref": "10G",
+      "by": "tool",
+      "score": 0.864
+    },
+    {
+      "source": 2,
+      "x": 929,
+      "y": 1208,
+      "width": 89,
+      "height": 244,
+      "kind": "chip",
+      "ref": "2G",
+      "by": "tool",
+      "score": 0.349
+    },
+    {
+      "source": 3,
+      "x": 1342,
+      "y": 327,
+      "width": 104,
+      "height": 350,
+      "kind": "chip",
+      "ref": "10C",
+      "by": "tool",
+      "score": 0.774
+    },
+    {
+      "source": 3,
+      "x": 1955,
+      "y": 1150,
+      "width": 79,
+      "height": 383,
+      "kind": "chip",
+      "ref": "14H",
+      "by": "tool",
+      "score": 0.714
+    },
+    {
+      "source": 3,
+      "x": 1942,
+      "y": 598,
+      "width": 85,
+      "height": 447,
+      "kind": "chip",
+      "ref": "13G",
+      "by": "tool",
+      "score": 0.348
     }
   ],
   "card": {

@@ -61,6 +61,10 @@ namespace RetroSchematic.Tests
                 ("4116R_001_102", "bourns-4100r-1", 16),
                 ("1N4148", "diode-1n4148", 2),
                 ("2N3906", "transistor-2n3906", 3),
+                ("2N3904", "transistor-2n3904", 3),
+                ("2N2221", "transistor-2n2221", 3),
+                ("1N4151", "diode-1n4151", 2),
+                ("LAMP", "lamp", 2),
                 ("STRAP", "strap", 2),
                 ("STR2", "strap", 2),
                 ("TESTPOINT", "test-point", 1),
@@ -96,7 +100,7 @@ namespace RetroSchematic.Tests
         [Test]
         public void ReadingPassiveFiles_ForARealPart_NameTheirDatasheet()
         {
-            string[] ids = { "bourns-4600x-101", "bourns-4600x-102", "bourns-4600x-104", "bourns-4100r-1", "diode-1n4148", "transistor-2n3906" };
+            string[] ids = { "bourns-4600x-101", "bourns-4600x-102", "bourns-4600x-104", "bourns-4100r-1", "diode-1n4148", "transistor-2n3906", "transistor-2n3904", "transistor-2n2221", "diode-1n4151" };
             for (int i = 0; i < ids.Length; i++)
             {
                 string path = Path.Combine(Catalog, "passives", ids[i] + ".json");

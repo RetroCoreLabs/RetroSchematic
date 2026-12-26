@@ -1,0 +1,283 @@
+{
+  "catalogFormat": "nd-chip",
+  "catalogFormatVersion": 1,
+  "id": "74S158",
+  "family": "74S",
+  "title": "Quadruple 2-line-to-1-line data selector/multiplexer, inverted outputs, Schottky",
+  "package": "DIP-16",
+  "sources": [
+    {
+      "document": "TI The TTL Data Book for Design Engineers, 2nd ed. (1976), section 7, TYPES SN54157, SN54L157, SN54LS157, SN54LS158, SN54S157, SN54S158, SN74157, SN74L157, SN74LS157, SN74LS158, SN74S157, SN74S158, bulletin DL-S 7611847 (March 1974, revised October 1976)",
+      "url": "https://bitsavers.mirrorservice.org/components/ti/_dataBooks/1976_TI_The_TTL_Data_Book_2ed/07.pdf",
+      "pages": "book pages 7-181 (function table and pin drawing of the 'LS158 and 'S158), 7-183 ('LS158, 'S158 block diagram), 7-187 (SN74S158 figures) (PDF pages 180, 182, 186)",
+      "familyUsed": "SN74S158"
+    }
+  ],
+  "pins": [
+    {
+      "pin": 16,
+      "name": "VCC",
+      "role": "power",
+      "voltage": "+5 V"
+    },
+    {
+      "pin": 8,
+      "name": "GND",
+      "role": "ground"
+    },
+    {
+      "pin": 1,
+      "name": "SELECT",
+      "role": "input",
+      "text": "low selects the A inputs, high the B inputs (page 7-181)"
+    },
+    {
+      "pin": 15,
+      "name": "STROBE",
+      "inverted": true,
+      "role": "enable",
+      "active": "low",
+      "controls": [
+        "4",
+        "7",
+        "9",
+        "12"
+      ],
+      "whenInactive": "high",
+      "text": "strobe, common to all four sections, active low; while it is high every Y output is high (function table, page 7-181)"
+    },
+    {
+      "pin": 2,
+      "name": "1A",
+      "role": "input",
+      "text": "input A of section 1: 1Y is its complement while SELECT is low (function table, page 7-181)"
+    },
+    {
+      "pin": 3,
+      "name": "1B",
+      "role": "input",
+      "text": "input B of section 1: 1Y is its complement while SELECT is high (function table, page 7-181)"
+    },
+    {
+      "pin": 4,
+      "name": "1Y",
+      "role": "output",
+      "outputType": "totem-pole",
+      "text": "output of section 1, inverted data: the complement of the A or B input picked by SELECT; high while STROBE is high (function table, page 7-181)"
+    },
+    {
+      "pin": 5,
+      "name": "2A",
+      "role": "input",
+      "text": "input A of section 2: 2Y is its complement while SELECT is low (function table, page 7-181)"
+    },
+    {
+      "pin": 6,
+      "name": "2B",
+      "role": "input",
+      "text": "input B of section 2: 2Y is its complement while SELECT is high (function table, page 7-181)"
+    },
+    {
+      "pin": 7,
+      "name": "2Y",
+      "role": "output",
+      "outputType": "totem-pole",
+      "text": "output of section 2, inverted data: the complement of the A or B input picked by SELECT; high while STROBE is high (function table, page 7-181)"
+    },
+    {
+      "pin": 11,
+      "name": "3A",
+      "role": "input",
+      "text": "input A of section 3: 3Y is its complement while SELECT is low (function table, page 7-181)"
+    },
+    {
+      "pin": 10,
+      "name": "3B",
+      "role": "input",
+      "text": "input B of section 3: 3Y is its complement while SELECT is high (function table, page 7-181)"
+    },
+    {
+      "pin": 9,
+      "name": "3Y",
+      "role": "output",
+      "outputType": "totem-pole",
+      "text": "output of section 3, inverted data: the complement of the A or B input picked by SELECT; high while STROBE is high (function table, page 7-181)"
+    },
+    {
+      "pin": 14,
+      "name": "4A",
+      "role": "input",
+      "text": "input A of section 4: 4Y is its complement while SELECT is low (function table, page 7-181)"
+    },
+    {
+      "pin": 13,
+      "name": "4B",
+      "role": "input",
+      "text": "input B of section 4: 4Y is its complement while SELECT is high (function table, page 7-181)"
+    },
+    {
+      "pin": 12,
+      "name": "4Y",
+      "role": "output",
+      "outputType": "totem-pole",
+      "text": "output of section 4, inverted data: the complement of the A or B input picked by SELECT; high while STROBE is high (function table, page 7-181)"
+    }
+  ],
+  "functions": [
+    {
+      "output": "4",
+      "formula": "1Y = NOT (/STROBE' AND ((SELECT' AND 1A) OR (SELECT AND 1B)))",
+      "text": "1Y is the complement of 1A when SELECT is low and of 1B when SELECT is high; STROBE high forces it high."
+    },
+    {
+      "output": "7",
+      "formula": "2Y = NOT (/STROBE' AND ((SELECT' AND 2A) OR (SELECT AND 2B)))",
+      "text": "2Y is the complement of 2A when SELECT is low and of 2B when SELECT is high; STROBE high forces it high."
+    },
+    {
+      "output": "9",
+      "formula": "3Y = NOT (/STROBE' AND ((SELECT' AND 3A) OR (SELECT AND 3B)))",
+      "text": "3Y is the complement of 3A when SELECT is low and of 3B when SELECT is high; STROBE high forces it high."
+    },
+    {
+      "output": "12",
+      "formula": "4Y = NOT (/STROBE' AND ((SELECT' AND 4A) OR (SELECT AND 4B)))",
+      "text": "4Y is the complement of 4A when SELECT is low and of 4B when SELECT is high; STROBE high forces it high."
+    }
+  ],
+  "state": null,
+  "electrical": {
+    "outputLowMaxCurrentMa": 20,
+    "outputHighMaxCurrentMa": -1,
+    "outputMaxVoltageV": null,
+    "inputSchmitt": false,
+    "notes": "SN74S158 (7-187): VCC 4.75 to 5.25 V, TA 0 to 70 C. VOH 2.7 V min (3.4 V typical) at -1 mA, VOL 0.5 V max at 20 mA. S or G input: IIH 100 uA, IIL -4 mA max; A or B input: IIH 50 uA, IIL -2 mA max (an S or G input is two loads). Supply current 39 mA typical, 61 mA max."
+  },
+  "timing": [
+    {
+      "from": "*A, *B",
+      "to": "*Y",
+      "edge": "PLH",
+      "minNs": null,
+      "typNs": 4,
+      "maxNs": 6,
+      "conditions": "VCC 5 V, TA 25 C, CL 15 pF, RL 280 ohm"
+    },
+    {
+      "from": "*A, *B",
+      "to": "*Y",
+      "edge": "PHL",
+      "minNs": null,
+      "typNs": 4,
+      "maxNs": 6,
+      "conditions": "VCC 5 V, TA 25 C, CL 15 pF, RL 280 ohm"
+    },
+    {
+      "from": "/STROBE",
+      "to": "1Y, 2Y, 3Y, 4Y",
+      "edge": "PLH",
+      "minNs": null,
+      "typNs": 6.5,
+      "maxNs": 11.5,
+      "conditions": "VCC 5 V, TA 25 C, CL 15 pF, RL 280 ohm"
+    },
+    {
+      "from": "/STROBE",
+      "to": "1Y, 2Y, 3Y, 4Y",
+      "edge": "PHL",
+      "minNs": null,
+      "typNs": 7,
+      "maxNs": 12,
+      "conditions": "VCC 5 V, TA 25 C, CL 15 pF, RL 280 ohm"
+    },
+    {
+      "from": "SELECT",
+      "to": "1Y, 2Y, 3Y, 4Y",
+      "edge": "PLH",
+      "minNs": null,
+      "typNs": 8,
+      "maxNs": 12,
+      "conditions": "VCC 5 V, TA 25 C, CL 15 pF, RL 280 ohm"
+    },
+    {
+      "from": "SELECT",
+      "to": "1Y, 2Y, 3Y, 4Y",
+      "edge": "PHL",
+      "minNs": null,
+      "typNs": 8,
+      "maxNs": 12,
+      "conditions": "VCC 5 V, TA 25 C, CL 15 pF, RL 280 ohm"
+    }
+  ],
+  "timingLimits": [],
+  "unknown": [
+    "No minimum propagation delays printed."
+  ],
+  "notes": "This file describes the 74S158 (inverted outputs); the 74S157 is the same part with true outputs. Function table rows (strobe, select, A, B -> Y): H X X X -> H; L L L X -> H; L L H X -> L; L H X L -> H; L H X H -> L. The pin drawing has the same pin numbers as the '157 types, with an inverting circle on each Y output; inside the package outline pin 15 is G behind an inverting circle and pin 1 is S, and the block diagram names them STROBE G and SELECT S. The datasheet lists no plain SN74158: its '158 types are only the 'LS158 and the 'S158.",
+  "behaviour": {
+    "kind": "logic",
+    "source": "book pages 7-181, 7-183, 7-187 (PDF pages 180, 182, 186) - TI The TTL Data Book for Design Engineers",
+    "outputs": [
+      {
+        "pin": "1Y",
+        "formula": "1Y = NOT (/STROBE' AND ((SELECT' AND 1A) OR (SELECT AND 1B)))",
+        "type": "totem-pole",
+        "outputEnable": {
+          "pins": [
+            {
+              "pin": "/STROBE",
+              "active": "low"
+            }
+          ],
+          "disabled": "1"
+        },
+        "source": "book pages 7-181, 7-183, 7-187 (PDF pages 180, 182, 186) - TI The TTL Data Book for Design Engineers"
+      },
+      {
+        "pin": "2Y",
+        "formula": "2Y = NOT (/STROBE' AND ((SELECT' AND 2A) OR (SELECT AND 2B)))",
+        "type": "totem-pole",
+        "outputEnable": {
+          "pins": [
+            {
+              "pin": "/STROBE",
+              "active": "low"
+            }
+          ],
+          "disabled": "1"
+        },
+        "source": "book pages 7-181, 7-183, 7-187 (PDF pages 180, 182, 186) - TI The TTL Data Book for Design Engineers"
+      },
+      {
+        "pin": "3Y",
+        "formula": "3Y = NOT (/STROBE' AND ((SELECT' AND 3A) OR (SELECT AND 3B)))",
+        "type": "totem-pole",
+        "outputEnable": {
+          "pins": [
+            {
+              "pin": "/STROBE",
+              "active": "low"
+            }
+          ],
+          "disabled": "1"
+        },
+        "source": "book pages 7-181, 7-183, 7-187 (PDF pages 180, 182, 186) - TI The TTL Data Book for Design Engineers"
+      },
+      {
+        "pin": "4Y",
+        "formula": "4Y = NOT (/STROBE' AND ((SELECT' AND 4A) OR (SELECT AND 4B)))",
+        "type": "totem-pole",
+        "outputEnable": {
+          "pins": [
+            {
+              "pin": "/STROBE",
+              "active": "low"
+            }
+          ],
+          "disabled": "1"
+        },
+        "source": "book pages 7-181, 7-183, 7-187 (PDF pages 180, 182, 186) - TI The TTL Data Book for Design Engineers"
+      }
+    ]
+  }
+}

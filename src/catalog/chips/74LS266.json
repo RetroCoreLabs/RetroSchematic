@@ -1,0 +1,209 @@
+{
+  "catalogFormat": "nd-chip",
+  "catalogFormatVersion": 1,
+  "id": "74LS266",
+  "family": "74LS",
+  "title": "Quadruple 2-input exclusive-NOR gates with open-collector outputs",
+  "package": "DIP-14",
+  "sources": [
+    {
+      "document": "TI The TTL Data Book for Design Engineers, 2nd ed. 1976, section 7 (MSI/LSI data sheets), SN54LS266/SN74LS266 (bulletin DL-S 7611843, December 1972, revised October 1976)",
+      "url": "https://bitsavers.mirrorservice.org/components/ti/_dataBooks/1976_TI_The_TTL_Data_Book_2ed/07.pdf",
+      "pages": "7-386, 7-387 (PDF pages 385, 386)",
+      "familyUsed": "SN74LS266"
+    }
+  ],
+  "pins": [
+    {
+      "pin": 1,
+      "name": "1A",
+      "role": "input",
+      "text": "input of exclusive-NOR gate 1"
+    },
+    {
+      "pin": 2,
+      "name": "1B",
+      "role": "input",
+      "text": "input of exclusive-NOR gate 1"
+    },
+    {
+      "pin": 3,
+      "name": "1Y",
+      "role": "output",
+      "outputType": "open-collector",
+      "text": "open-collector output of gate 1: high (off) when both inputs are at the same level, low when they differ (function table, page 7-386)"
+    },
+    {
+      "pin": 4,
+      "name": "2Y",
+      "role": "output",
+      "outputType": "open-collector",
+      "text": "open-collector output of gate 2: high (off) when both inputs are at the same level, low when they differ (function table, page 7-386)"
+    },
+    {
+      "pin": 5,
+      "name": "2A",
+      "role": "input",
+      "text": "input of exclusive-NOR gate 2"
+    },
+    {
+      "pin": 6,
+      "name": "2B",
+      "role": "input",
+      "text": "input of exclusive-NOR gate 2"
+    },
+    {
+      "pin": 7,
+      "name": "GND",
+      "role": "ground"
+    },
+    {
+      "pin": 8,
+      "name": "3A",
+      "role": "input",
+      "text": "input of exclusive-NOR gate 3"
+    },
+    {
+      "pin": 9,
+      "name": "3B",
+      "role": "input",
+      "text": "input of exclusive-NOR gate 3"
+    },
+    {
+      "pin": 10,
+      "name": "3Y",
+      "role": "output",
+      "outputType": "open-collector",
+      "text": "open-collector output of gate 3: high (off) when both inputs are at the same level, low when they differ (function table, page 7-386)"
+    },
+    {
+      "pin": 11,
+      "name": "4Y",
+      "role": "output",
+      "outputType": "open-collector",
+      "text": "open-collector output of gate 4: high (off) when both inputs are at the same level, low when they differ (function table, page 7-386)"
+    },
+    {
+      "pin": 12,
+      "name": "4A",
+      "role": "input",
+      "text": "input of exclusive-NOR gate 4"
+    },
+    {
+      "pin": 13,
+      "name": "4B",
+      "role": "input",
+      "text": "input of exclusive-NOR gate 4"
+    },
+    {
+      "pin": 14,
+      "name": "VCC",
+      "role": "power",
+      "voltage": "+5 V"
+    }
+  ],
+  "functions": [
+    {
+      "output": "3",
+      "formula": "1Y = NOT (1A XOR 1B)",
+      "text": "1Y is high when 1A and 1B are at the same level, low when they differ. Open collector: high means the output is off."
+    },
+    {
+      "output": "4",
+      "formula": "2Y = NOT (2A XOR 2B)",
+      "text": "2Y is high when 2A and 2B are at the same level, low when they differ. Open collector: high means the output is off."
+    },
+    {
+      "output": "10",
+      "formula": "3Y = NOT (3A XOR 3B)",
+      "text": "3Y is high when 3A and 3B are at the same level, low when they differ. Open collector: high means the output is off."
+    },
+    {
+      "output": "11",
+      "formula": "4Y = NOT (4A XOR 4B)",
+      "text": "4Y is high when 4A and 4B are at the same level, low when they differ. Open collector: high means the output is off."
+    }
+  ],
+  "state": null,
+  "timing": [
+    {
+      "from": "*A, *B",
+      "to": "*Y",
+      "edge": "PLH",
+      "minNs": null,
+      "typNs": 18,
+      "maxNs": 30,
+      "conditions": "VCC 5 V, TA 25 C, CL 15 pF, RL 2 kohm, other input low"
+    },
+    {
+      "from": "*A, *B",
+      "to": "*Y",
+      "edge": "PHL",
+      "minNs": null,
+      "typNs": 18,
+      "maxNs": 30,
+      "conditions": "VCC 5 V, TA 25 C, CL 15 pF, RL 2 kohm, other input low"
+    },
+    {
+      "from": "*A, *B",
+      "to": "*Y",
+      "edge": "PLH",
+      "minNs": null,
+      "typNs": 18,
+      "maxNs": 30,
+      "conditions": "VCC 5 V, TA 25 C, CL 15 pF, RL 2 kohm, other input high"
+    },
+    {
+      "from": "*A, *B",
+      "to": "*Y",
+      "edge": "PHL",
+      "minNs": null,
+      "typNs": 18,
+      "maxNs": 30,
+      "conditions": "VCC 5 V, TA 25 C, CL 15 pF, RL 2 kohm, other input high"
+    }
+  ],
+  "timingLimits": [],
+  "electrical": {
+    "outputLowMaxCurrentMa": 8,
+    "outputHighMaxCurrentMa": null,
+    "outputMaxVoltageV": 5.5,
+    "inputSchmitt": false,
+    "notes": "SN74LS266 (page 7-387): VCC 4.75-5.25 V, TA 0-70 C. Open-collector outputs: high-level output voltage up to 5.5 V, IOL 8 mA; off-state output current IOH max 100 uA at 5.5 V. VOL typ 0.25 V, max 0.4 V at 4 mA; typ 0.35 V, max 0.5 V at 8 mA. VIH min 2 V, VIL max 0.8 V. IIH max 40 uA at 2.7 V, IIL max -0.8 mA at 0.4 V (twice a standard LS input). ICC typ 8 mA, max 13 mA."
+  },
+  "unknown": [
+    "No minimum propagation delays printed.",
+    "IOH as a source current does not apply (open collector); outputHighMaxCurrentMa is null."
+  ],
+  "notes": "The outputs may be tied together with one pull-up resistor for a multiple-bit comparison: the joined line is high only when every gate sees equal inputs (description, page 7-386). The 1976 book lists this part only as 'LS266; it has no plain SN74266. The datasheet gives no minimum propagation delays; the path-delay function uses 0 ns for the minimum.",
+  "behaviour": {
+    "kind": "logic",
+    "source": "7-386, 7-387 (PDF pages 385, 386) - TI The TTL Data Book 2nd ed. 1976",
+    "outputs": [
+      {
+        "pin": "1Y",
+        "formula": "1Y = NOT (1A XOR 1B)",
+        "type": "open-collector",
+        "source": "7-386, 7-387 (PDF pages 385, 386) - TI The TTL Data Book 2nd ed. 1976 (function table and positive logic line)"
+      },
+      {
+        "pin": "2Y",
+        "formula": "2Y = NOT (2A XOR 2B)",
+        "type": "open-collector",
+        "source": "7-386, 7-387 (PDF pages 385, 386) - TI The TTL Data Book 2nd ed. 1976 (function table and positive logic line)"
+      },
+      {
+        "pin": "3Y",
+        "formula": "3Y = NOT (3A XOR 3B)",
+        "type": "open-collector",
+        "source": "7-386, 7-387 (PDF pages 385, 386) - TI The TTL Data Book 2nd ed. 1976 (function table and positive logic line)"
+      },
+      {
+        "pin": "4Y",
+        "formula": "4Y = NOT (4A XOR 4B)",
+        "type": "open-collector",
+        "source": "7-386, 7-387 (PDF pages 385, 386) - TI The TTL Data Book 2nd ed. 1976 (function table and positive logic line)"
+      }
+    ]
+  }
+}

@@ -2,8 +2,8 @@
   "format": "nd-netlist",
   "formatVersion": 3,
   "file": {
-    "revision": 8,
-    "modified": "2026-12-25T23:43:55Z"
+    "revision": 9,
+    "modified": "2026-12-26T00:11:09Z"
   },
   "sheet": {
     "id": "4A12",
@@ -189,6 +189,34 @@
     {
       "ref": "16A",
       "type": "8820A",
+      "confidence": "inferred",
+      "note": "Placed from the checked boxes on the original pages; the chip type is the one the check comment names.",
+      "page": "1"
+    },
+    {
+      "ref": "7D",
+      "type": "3341",
+      "confidence": "inferred",
+      "note": "Placed from the checked boxes on the original pages; the chip type is the one the check comment names.",
+      "page": "1"
+    },
+    {
+      "ref": "13D",
+      "type": "3341",
+      "confidence": "inferred",
+      "note": "Placed from the checked boxes on the original pages; the chip type is the one the check comment names.",
+      "page": "1"
+    },
+    {
+      "ref": "9D",
+      "type": "3341",
+      "confidence": "inferred",
+      "note": "Placed from the checked boxes on the original pages; the chip type is the one the check comment names.",
+      "page": "1"
+    },
+    {
+      "ref": "11D",
+      "type": "3341",
       "confidence": "inferred",
       "note": "Placed from the checked boxes on the original pages; the chip type is the one the check comment names.",
       "page": "1"
@@ -1558,6 +1586,94 @@
       "gateKind": "not",
       "by": "tool",
       "score": 0.33
+    },
+    {
+      "source": 1,
+      "x": 1808,
+      "y": 230,
+      "width": 121,
+      "height": 244,
+      "kind": "chip",
+      "ref": "7D",
+      "by": "tool",
+      "score": 0.799
+    },
+    {
+      "source": 2,
+      "x": 1740,
+      "y": 175,
+      "width": 122,
+      "height": 242,
+      "kind": "chip",
+      "ref": "7D",
+      "by": "tool",
+      "score": 0.733
+    },
+    {
+      "source": 1,
+      "x": 2513,
+      "y": 232,
+      "width": 121,
+      "height": 243,
+      "kind": "chip",
+      "ref": "13D",
+      "by": "tool",
+      "score": 0.737
+    },
+    {
+      "source": 2,
+      "x": 2447,
+      "y": 179,
+      "width": 121,
+      "height": 241,
+      "kind": "chip",
+      "ref": "13D",
+      "by": "tool",
+      "score": 0.524
+    },
+    {
+      "source": 1,
+      "x": 2043,
+      "y": 233,
+      "width": 120,
+      "height": 240,
+      "kind": "chip",
+      "ref": "9D",
+      "by": "tool",
+      "score": 0.636
+    },
+    {
+      "source": 2,
+      "x": 1975,
+      "y": 177,
+      "width": 122,
+      "height": 240,
+      "kind": "chip",
+      "ref": "9D",
+      "by": "tool",
+      "score": 0.499
+    },
+    {
+      "source": 1,
+      "x": 2275,
+      "y": 234,
+      "width": 122,
+      "height": 240,
+      "kind": "chip",
+      "ref": "11D",
+      "by": "tool",
+      "score": 0.606
+    },
+    {
+      "source": 2,
+      "x": 2208,
+      "y": 177,
+      "width": 122,
+      "height": 242,
+      "kind": "chip",
+      "ref": "11D",
+      "by": "tool",
+      "score": 0.483
     }
   ],
   "card": {

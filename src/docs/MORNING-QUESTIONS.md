@@ -3,19 +3,6 @@
 Questions that came up during work and did not stop it. Each says what the thing is, what was
 done meanwhile, and what the answer changes. An answered question is taken out of this page.
 
-## 1. Do the box checks made by an AI session count as checked by a person?
-
-On 120 cards every chip and gate box is marked as checked. Many of those checks were made by an
-AI session on 2026-12-23 and 2026-12-24 (the box comments say so), not by a person at the screen.
-The chips placed on 2026-12-25 come from those boxes, and the training of the finders uses
-checked boxes as its right answers.
-
-Done meanwhile: the boxes are used as they are. Every chip placed from them is marked
-"inferred" in the card, with a note that says where it came from.
-
-What the answer changes: if they do not count, the 120 cards go back to "not all checked" for
-training, and a person checks them in the window before they are used as right answers.
-
 ## 2. Card 1125 was left out of the chip placing
 
 The file of card 1125 (transceiver data) had a change in the working folder that was not made by
@@ -95,3 +82,90 @@ per part, so nothing was placed.
 
 What the answer changes: how such a part is named in a card (one part with a two-position
 reference, or two parts).
+
+## 9. Cards read whole by AI sessions: what to spot-check
+
+The cards with chips and wires added on 2026-12-26 were read from the drawing by AI sessions
+into reading files and written by `tools/card-readings.py`. Each passes the card check. Nobody
+compared them wire by wire against the drawing afterwards. The card check lists advisory lines
+on several (a signal nothing drives, an open-collector output with no pull-up); these were not
+gone through one by one.
+
+Which cards, and what each reading left open, is in each card's note (the Notes panel).
+
+Question: is the card check enough for these to count as drawn, or does Ronny want to look at
+some wires on each first?
+
+## 10. Gate chips whose type is printed nowhere
+
+Cards 1121 (panel control) and 1017 (drum timing) have no parts list and print no type at the
+gate symbols. A two-input NAND symbol fits 7400, 7403, 7437 and 7438; an inverter fits 7404,
+7405, 7406 and 7416.
+
+- 1121: 14 gate chips have no type in the card file. The card is not written; it waits.
+- 1017: the checked boxes carry types for its 10 gate chips (7400, 7404, 7451). The card is
+  written with those types marked as worked out.
+
+- 1097 (process console control): four inverter chips (3C, 9A, 13D, 15C) are drawn alike with
+  no type. The parts list has three 7404 and one 7414 and does not say which position holds
+  the 7414. The card is read but not written; it waits.
+
+Question: where do the types in 1017's checked boxes come from, and can the board photos of
+1121 and 1097 settle theirs?
+
+## 11. Two kinds of written chip name the catalogue does not look up
+
+- `AM2942` (6 positions): the catalogue has `2942`, but AM is not in the list of maker's
+  letters dropped from the front of a name (SN, DM, MC, N - the owner's list).
+- `2147-3` (16 positions): the catalogue has `2147`; the -3 is a speed grade.
+
+Question: add AM to the list, and let a dash with a number at the end fall back to the plain
+part (pins the same, the part keeps its written name)?
+
+## 12. MCA2-55 optocoupler (cards 1113 and 1057)
+
+No maker's datasheet prints the name MCA2-55. The Monsanto 1977 catalogue has an MCA255
+(photo-Darlington, 6 pins) whose pins fit drawing 1113. That the two are one part is not
+proved, so no file is written and both cards list the part as having no file.
+
+Question: take MCA2-55 to be the MCA255?
+
+## 13. Findings in existing catalogue files, not changed
+
+- `74148.json` says input 0 is the double load; Fairchild's sheet for the same-pin 9318 says
+  input 0 is one load and inputs 1-7 and EI are two. The TI page has not been read.
+- A 74L54 on a drawing would be served from `7454.json`, whose pins differ from the L part.
+  No card names a 74L54 today.
+- `VP5.json` has pins 1, 12, 11, 10 only; card 1080 also draws 24, 13, 14, 15.
+- `8833.json` and `8835.json` carry working notes in their text.
+- 74S299 pins 8 and 17 are printed QA' and QH' on the datasheet; the file names them
+  `QA PRIME` and `QH PRIME` because a prime mark is not allowed in a pin name.
+- Card 3044: a check comment gives a 74LS266 gate as inputs 9, 10 and output 8; the datasheet
+  has 8, 9 and 10. The box has not been looked at.
+- Card 3013, box 202 (18B, half of a 74LS490) is stored as a gate box, not a chip box.
+
+## 14. Points on cards written on 2026-12-26
+
+- Card 1020 (teletype buffer): the parts list says 2 packs of 7400, and three positions are
+  typed 7400 on the drawing.
+- Card 1049 (magtape control B): the resistor packs are typed `220OHM/330OHM`, a name made from
+  the parts-list line; no part file has that name.
+- Card 1042 (digital output register): position 16C is typed 7400 from the print on the board
+  photo, marked as worked out.
+- Card 1098 (device switch): 41 resistor ends go to supply bars with no text and are left open.
+- Card 1107 (disc sequence): the relay under 19A is written as `K-19A-1`, type `MRRQ1BR` (the
+  sixth letter could be B or 8). The card format has no letter for a relay and there is no part
+  file for it.
+- Card 1061 (HP parity): eight lines enter chip 12C with no pin number printed; they are named
+  in a note and not connected.
+- Card 1092 (buffered DMA register): the supply end of ten pull-up resistors is a bar with no
+  text and is left open; the 7455 at 2D and 4D has no chip file.
+- Card 1097: the parts list prints "2 7417" where the two 74175 belong, and 2 diodes where
+  three are drawn.
+
+Question: which of these should be settled from the board, and what should a relay be called?
+
+## 15. Chip types corrected on placed chips: the count reported earlier was too high
+
+The message of the change `647907a` says 168 placed chips got the type the drawing writes.
+63 of those, on 17 cards, were not saved by that run; they are saved now.

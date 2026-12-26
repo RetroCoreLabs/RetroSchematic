@@ -2,8 +2,8 @@
   "format": "nd-netlist",
   "formatVersion": 3,
   "file": {
-    "revision": 8,
-    "modified": "2026-12-25T21:38:38Z"
+    "revision": 9,
+    "modified": "2026-12-26T00:32:01Z"
   },
   "sheet": {
     "id": "2A62",
@@ -174,49 +174,49 @@
     },
     {
       "ref": "4D",
-      "type": "74151",
+      "type": "74S151",
       "confidence": "inferred",
       "note": "Placed from the checked boxes on the original pages; the chip type is the one the check comment names.",
       "page": "1"
     },
     {
       "ref": "10D",
-      "type": "74151",
+      "type": "74S151",
       "confidence": "inferred",
       "note": "Placed from the checked boxes on the original pages; the chip type is the one the check comment names.",
       "page": "1"
     },
     {
       "ref": "19C",
-      "type": "74151",
+      "type": "74S151",
       "confidence": "inferred",
       "note": "Placed from the checked boxes on the original pages; the chip type is the one the check comment names.",
       "page": "1"
     },
     {
       "ref": "19B",
-      "type": "74151",
+      "type": "74S151",
       "confidence": "inferred",
       "note": "Placed from the checked boxes on the original pages; the chip type is the one the check comment names.",
       "page": "1"
     },
     {
       "ref": "1D",
-      "type": "7451",
+      "type": "74H51",
       "confidence": "inferred",
       "note": "Placed from the checked boxes on the original pages; the chip type is the one the check comment names.",
       "page": "1"
     },
     {
       "ref": "7C",
-      "type": "7451",
+      "type": "74H51",
       "confidence": "inferred",
       "note": "Placed from the checked boxes on the original pages; the chip type is the one the check comment names.",
       "page": "1"
     },
     {
       "ref": "13C",
-      "type": "7486",
+      "type": "74S86",
       "confidence": "inferred",
       "note": "Placed from the checked boxes on the original pages; the chip type is the one the check comment names.",
       "page": "1"

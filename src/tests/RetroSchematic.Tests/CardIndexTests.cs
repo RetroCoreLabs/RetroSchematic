@@ -179,7 +179,9 @@ namespace RetroSchematic.Tests
             Assert.That(marked, Is.Not.Null);
             // 2026-12-25: its chips were placed from the checked boxes (15 of its 23 positions
             // have a chip type); it has no wire yet
-            Assert.That(marked!.Parts, Is.EqualTo(15));
+            // 2026-12-26: two more of its positions have a chip file now (the 74S158 file was
+            // added from the TI 1976 data book): 15 -> 17
+            Assert.That(marked!.Parts, Is.EqualTo(17));
             Assert.That(marked.Wired, Is.EqualTo(0));
             Assert.That(marked.Scans, Is.EqualTo(3));
             Assert.That(marked.Boxes, Is.GreaterThan(0));

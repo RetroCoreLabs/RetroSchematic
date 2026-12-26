@@ -141,6 +141,11 @@ namespace RetroSchematic.Render
                 }
                 else
                 {
+                    // a part placed before under the name of the file its pins were read from
+                    // (ChipFor listed it in Retyped) gets the type the drawing writes
+                    Part there = FindPart(code)!;
+                    if (!string.Equals(there.Type, stored[code], StringComparison.OrdinalIgnoreCase))
+                        there.Type = stored[code];
                     result.AlreadyThere.Add(code);
                 }
 
@@ -234,8 +239,9 @@ namespace RetroSchematic.Render
                     && string.Equals(there.Type, chip.Id, StringComparison.OrdinalIgnoreCase)
                     && there.Note != null && there.Note.StartsWith(PlacedNote, StringComparison.Ordinal))
                 {
-                    there.Type = carries;
+                    // the part is changed with the others, after the undo step is made
                     result.Retyped.Add(code + ": " + chip.Id + " -> " + carries);
+                    return chip;
                 }
                 if (!string.Equals(there.Type, carries, StringComparison.OrdinalIgnoreCase))
                 {

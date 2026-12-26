@@ -1,0 +1,22 @@
+{
+  "catalogFormat": "nd-passive",
+  "catalogFormatVersion": 1,
+  "id": "lamp",
+  "title": "Indicator lamp",
+  "type": "LAMP",
+  "readingTypes": "LAMP",
+  "pins": [
+    {
+      "pin": 1,
+      "name": "1"
+    },
+    {
+      "pin": 2,
+      "name": "2"
+    }
+  ],
+  "pinNumberingConfidence": "read",
+  "values": "",
+  "datasheet": "none found: the drawing gives no type number",
+  "note": "Drawn as a circle with a cross. A lamp has no polarity; which end is pin 1 does not matter. Not read from any part's datasheet."
+}

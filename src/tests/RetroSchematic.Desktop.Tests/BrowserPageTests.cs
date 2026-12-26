@@ -136,8 +136,10 @@ namespace RetroSchematic.Desktop.Tests
                 Assert.That((string)filter.Items[1]!, Does.StartWith("Drawn ("));
 
                 // drawn: far fewer rows, and card 1050 is among them
+                // 2026-12-26: the limit was 20 when 4 cards were drawn; 30 are now (26 NORD-10
+                // cards read from their pages), so the check is "fewer than half of all"
                 filter.SelectedIndex = 1;
-                Assert.That(view.Cards.ItemCount, Is.LessThan(20));
+                Assert.That(view.Cards.ItemCount, Is.LessThan(all / 2));
                 Assert.That(view.Status, Does.Contain("cards are drawn"), view.Status);
                 bool has1050 = false, has1124 = false;
                 for (int i = 0; i < view.Cards.ItemCount; i++)
@@ -188,7 +190,7 @@ namespace RetroSchematic.Desktop.Tests
                 Window w = await ShowAsync(data);
                 MainView view = (MainView)w.Content!;
                 Assert.That(view.Session, Is.Not.Null, view.Status);
-                Assert.That(view.Session!.Editor.Root.Parts.Count, Is.EqualTo(15), "card 1124 has the 15 chips placed on 2026-12-25");
+                Assert.That(view.Session!.Editor.Root.Parts.Count, Is.EqualTo(17), "card 1124 has the 15 chips placed on 2026-12-25 and the two 74S158 placed on 2026-12-26");
                 Assert.That(view.EmptyNoteShown, Is.False, "its chips are drawn");
                 Assert.That(view.WhereText, Does.EndWith("(chips placed, not wired)"));
                 w.Close();

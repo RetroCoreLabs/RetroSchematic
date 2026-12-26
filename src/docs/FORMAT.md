@@ -379,6 +379,11 @@ that count (else "has no pin").
 | `41nnR_001_vvv` (Bourns 4100R DIP, circuit 1) | `bourns-4100r-1`: resistor k from pin k to nn+1-k | nn |
 | `1N4148` | `diode-1n4148`: 1 = anode, 2 = cathode | 2 |
 | `2N3906` | `transistor-2n3906`: 1 = emitter, 2 = base, 3 = collector | 3 |
+| `2N3904` | `transistor-2n3904`: 1 = emitter, 2 = base, 3 = collector | 3 |
+| `2N2221` | `transistor-2n2221`: 1 = emitter, 2 = base, 3 = collector | 3 |
+| `1N4151` | `diode-1n4151`: 1 = anode, 2 = cathode | 2 |
+| `LAMP` | `lamp`: no polarity | 2 |
+| `R`, `C` (no value printed on the drawing) | `resistor`, `capacitor` | 2 |
 | `STRAP`, `STR2` | `strap` | 2 |
 | `TESTPOINT` | `test-point` | 1 |
 | `YELLOW`, `RED`, `GREEN` | `led`: 1 = anode, 2 = cathode | 2 |

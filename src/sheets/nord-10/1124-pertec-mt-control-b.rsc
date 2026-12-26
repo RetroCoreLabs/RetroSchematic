@@ -2,8 +2,8 @@
   "format": "nd-netlist",
   "formatVersion": 3,
   "file": {
-    "revision": 7,
-    "modified": "2026-12-25T19:59:17Z"
+    "revision": 8,
+    "modified": "2026-12-26T00:11:18Z"
   },
   "sheet": {
     "id": "4A24",
@@ -121,6 +121,20 @@
       "type": "74123",
       "confidence": "inferred",
       "note": "Placed from the checked boxes on the original pages.",
+      "page": "1"
+    },
+    {
+      "ref": "6A",
+      "type": "74S158",
+      "confidence": "inferred",
+      "note": "Placed from the checked boxes on the original pages; the chip type is the one the check comment names.",
+      "page": "1"
+    },
+    {
+      "ref": "8A",
+      "type": "74S158",
+      "confidence": "inferred",
+      "note": "Placed from the checked boxes on the original pages; the chip type is the one the check comment names.",
       "page": "1"
     }
   ],
@@ -1924,6 +1938,72 @@
       "height": 180,
       "kind": "chip",
       "ref": "4C",
+      "by": "tool",
+      "score": 0
+    },
+    {
+      "source": 2,
+      "x": 633,
+      "y": 217,
+      "width": 88,
+      "height": 356,
+      "kind": "chip",
+      "ref": "6A",
+      "by": "tool",
+      "score": 0.712
+    },
+    {
+      "source": 3,
+      "x": 601,
+      "y": 147,
+      "width": 92,
+      "height": 356,
+      "kind": "chip",
+      "ref": "6A",
+      "by": "tool",
+      "score": 0.674
+    },
+    {
+      "source": 1,
+      "x": 638,
+      "y": 219,
+      "width": 93,
+      "height": 360,
+      "kind": "chip",
+      "ref": "6A",
+      "by": "tool",
+      "score": 0
+    },
+    {
+      "source": 2,
+      "x": 631,
+      "y": 687,
+      "width": 88,
+      "height": 356,
+      "kind": "chip",
+      "ref": "8A",
+      "by": "tool",
+      "score": 0.578
+    },
+    {
+      "source": 3,
+      "x": 596,
+      "y": 617,
+      "width": 90,
+      "height": 356,
+      "kind": "chip",
+      "ref": "8A",
+      "by": "tool",
+      "score": 0.5
+    },
+    {
+      "source": 1,
+      "x": 639,
+      "y": 692,
+      "width": 92,
+      "height": 360,
+      "kind": "chip",
+      "ref": "8A",
       "by": "tool",
       "score": 0
     }

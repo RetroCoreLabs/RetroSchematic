@@ -1,0 +1,888 @@
+{
+  "catalogFormat": "nd-chip",
+  "catalogFormatVersion": 1,
+  "id": "74S299",
+  "family": "74S",
+  "title": "8-bit universal shift/storage register with three-state outputs",
+  "package": "DIP-20",
+  "sources": [
+    {
+      "document": "TI The TTL Data Book for Design Engineers, 2nd ed. 1976, SN54LS299/SN54S299/SN74LS299/SN74S299 (bulletin DL-S 7612115, Mar 1974, rev. Oct 1976)",
+      "url": "https://bitsavers.mirrorservice.org/components/ti/_dataBooks/1976_TI_The_TTL_Data_Book_2ed/07.pdf",
+      "pages": "7-437, 7-438, 7-441, 7-442 (PDF pages 436, 437, 440, 441)",
+      "familyUsed": "SN74S299"
+    }
+  ],
+  "pins": [
+    {
+      "pin": 20,
+      "name": "VCC",
+      "role": "power",
+      "voltage": "+5 V"
+    },
+    {
+      "pin": 10,
+      "name": "GND",
+      "role": "ground"
+    },
+    {
+      "pin": 1,
+      "name": "S0",
+      "role": "input",
+      "text": "function select: S1,S0 = low,low hold; low,high shift right; high,low shift left; high,high load, which also puts the eight input/output pins in the high-impedance state (function table and description, page 7-437)"
+    },
+    {
+      "pin": 19,
+      "name": "S1",
+      "role": "input",
+      "text": "function select, see S0 (function table, page 7-437)"
+    },
+    {
+      "pin": 2,
+      "name": "G1",
+      "inverted": true,
+      "role": "enable",
+      "active": "low",
+      "controls": [
+        "7",
+        "13",
+        "6",
+        "14",
+        "5",
+        "15",
+        "4",
+        "16"
+      ],
+      "whenInactive": "float",
+      "text": "output control, active low: when G1 or G2 is high the eight input/output pins are in the high-impedance state; shifting, loading and clearing go on as before (function table, page 7-437)"
+    },
+    {
+      "pin": 3,
+      "name": "G2",
+      "inverted": true,
+      "role": "enable",
+      "active": "low",
+      "controls": [
+        "7",
+        "13",
+        "6",
+        "14",
+        "5",
+        "15",
+        "4",
+        "16"
+      ],
+      "whenInactive": "float",
+      "text": "output control, active low, see G1 (function table, page 7-437)"
+    },
+    {
+      "pin": 11,
+      "name": "SR",
+      "role": "input",
+      "text": "shift-right serial input: goes into stage A at the rising clock edge while S0 is high and S1 is low (function table, page 7-437)"
+    },
+    {
+      "pin": 18,
+      "name": "SL",
+      "role": "input",
+      "text": "shift-left serial input: goes into stage H at the rising clock edge while S0 is low and S1 is high (function table, page 7-437)"
+    },
+    {
+      "pin": 12,
+      "name": "CLOCK",
+      "role": "clock",
+      "edge": "rising",
+      "text": "clock: shift or load on the rising edge (function table, page 7-437)"
+    },
+    {
+      "pin": 9,
+      "name": "CLEAR",
+      "inverted": true,
+      "role": "input",
+      "async": true,
+      "active": "low",
+      "text": "direct overriding clear, active low: clears the register at once, whether the outputs are enabled or off (page 7-437)"
+    },
+    {
+      "pin": 7,
+      "name": "A/QA",
+      "role": "output",
+      "outputType": "three-state",
+      "enabledBy": [
+        "2",
+        "3"
+      ],
+      "text": "input/output of stage A: drives the stage's bit while G1 and G2 are low and S0, S1 are not both high; with S0 and S1 both high it is the parallel data input, loaded at the rising clock edge (function table, page 7-437)"
+    },
+    {
+      "pin": 13,
+      "name": "B/QB",
+      "role": "output",
+      "outputType": "three-state",
+      "enabledBy": [
+        "2",
+        "3"
+      ],
+      "text": "input/output of stage B: drives the stage's bit while G1 and G2 are low and S0, S1 are not both high; with S0 and S1 both high it is the parallel data input, loaded at the rising clock edge (function table, page 7-437)"
+    },
+    {
+      "pin": 6,
+      "name": "C/QC",
+      "role": "output",
+      "outputType": "three-state",
+      "enabledBy": [
+        "2",
+        "3"
+      ],
+      "text": "input/output of stage C: drives the stage's bit while G1 and G2 are low and S0, S1 are not both high; with S0 and S1 both high it is the parallel data input, loaded at the rising clock edge (function table, page 7-437)"
+    },
+    {
+      "pin": 14,
+      "name": "D/QD",
+      "role": "output",
+      "outputType": "three-state",
+      "enabledBy": [
+        "2",
+        "3"
+      ],
+      "text": "input/output of stage D: drives the stage's bit while G1 and G2 are low and S0, S1 are not both high; with S0 and S1 both high it is the parallel data input, loaded at the rising clock edge (function table, page 7-437)"
+    },
+    {
+      "pin": 5,
+      "name": "E/QE",
+      "role": "output",
+      "outputType": "three-state",
+      "enabledBy": [
+        "2",
+        "3"
+      ],
+      "text": "input/output of stage E: drives the stage's bit while G1 and G2 are low and S0, S1 are not both high; with S0 and S1 both high it is the parallel data input, loaded at the rising clock edge (function table, page 7-437)"
+    },
+    {
+      "pin": 15,
+      "name": "F/QF",
+      "role": "output",
+      "outputType": "three-state",
+      "enabledBy": [
+        "2",
+        "3"
+      ],
+      "text": "input/output of stage F: drives the stage's bit while G1 and G2 are low and S0, S1 are not both high; with S0 and S1 both high it is the parallel data input, loaded at the rising clock edge (function table, page 7-437)"
+    },
+    {
+      "pin": 4,
+      "name": "G/QG",
+      "role": "output",
+      "outputType": "three-state",
+      "enabledBy": [
+        "2",
+        "3"
+      ],
+      "text": "input/output of stage G: drives the stage's bit while G1 and G2 are low and S0, S1 are not both high; with S0 and S1 both high it is the parallel data input, loaded at the rising clock edge (function table, page 7-437)"
+    },
+    {
+      "pin": 16,
+      "name": "H/QH",
+      "role": "output",
+      "outputType": "three-state",
+      "enabledBy": [
+        "2",
+        "3"
+      ],
+      "text": "input/output of stage H: drives the stage's bit while G1 and G2 are low and S0, S1 are not both high; with S0 and S1 both high it is the parallel data input, loaded at the rising clock edge (function table, page 7-437)"
+    },
+    {
+      "pin": 8,
+      "name": "QA PRIME",
+      "role": "output",
+      "outputType": "totem-pole",
+      "text": "output of stage A that is always on, for cascading; the datasheet writes it QA with a prime (function table, page 7-437)"
+    },
+    {
+      "pin": 17,
+      "name": "QH PRIME",
+      "role": "output",
+      "outputType": "totem-pole",
+      "text": "output of stage H that is always on, for cascading; the datasheet writes it QH with a prime (function table, page 7-437)"
+    }
+  ],
+  "functions": [
+    {
+      "output": "7,13,6,14,5,15,4,16",
+      "formula": "A/QA..H/QH = (/G1' AND /G2' AND NOT (S0 AND S1)) ? Q[0..7] : Z",
+      "text": "Each input/output pin drives its register bit while both output controls are low and the register is not in load mode; otherwise it is high impedance and can be driven from outside."
+    },
+    {
+      "output": "8",
+      "formula": "QA PRIME = Q[0]",
+      "text": "Stage A, always driven."
+    },
+    {
+      "output": "17",
+      "formula": "QH PRIME = Q[7]",
+      "text": "Stage H, always driven."
+    }
+  ],
+  "state": {
+    "bits": 8,
+    "changesOn": "rising edge of CLOCK",
+    "rules": [
+      "CLEAR' low: all eight bits = low at once, whether the outputs are enabled or off",
+      "CLOCK low (no edge): hold",
+      "S1=L, S0=L: hold",
+      "S1=L, S0=H: shift right (A toward H): A = SR, B = QAn, ..., H = QGn",
+      "S1=H, S0=L: shift left (H toward A): H = SL, G = QHn, ..., A = QBn",
+      "S1=H, S0=H: the input/output pins go to high impedance and the levels put on them are loaded into A..H at the clock edge",
+      "G1' or G2' high: the input/output pins are high impedance; shifting, loading and clearing are not affected"
+    ]
+  },
+  "electrical": {
+    "outputLowMaxCurrentMa": 20,
+    "outputHighMaxCurrentMa": -6.5,
+    "outputMaxVoltageV": null,
+    "inputSchmitt": false,
+    "notes": "SN74S299: VCC 4.75-5.25 V, TA 0-70 C. The figures are for the input/output pins QA to QH; the QA' and QH' outputs: IOL 6 mA, IOH -0.5 mA."
+  },
+  "timing": [
+    {
+      "from": "CLOCK",
+      "to": "QA PRIME, QH PRIME",
+      "edge": "PLH",
+      "minNs": null,
+      "typNs": 12,
+      "maxNs": 20,
+      "conditions": "VCC 5 V, TA 25 C, CL 15 pF, RL 1 kohm"
+    },
+    {
+      "from": "CLOCK",
+      "to": "QA PRIME, QH PRIME",
+      "edge": "PHL",
+      "minNs": null,
+      "typNs": 13,
+      "maxNs": 20,
+      "conditions": "VCC 5 V, TA 25 C, CL 15 pF, RL 1 kohm"
+    },
+    {
+      "from": "/CLEAR",
+      "to": "QA PRIME, QH PRIME",
+      "edge": "PHL",
+      "minNs": null,
+      "typNs": 14,
+      "maxNs": 21,
+      "conditions": "VCC 5 V, TA 25 C, CL 15 pF, RL 1 kohm"
+    },
+    {
+      "from": "CLOCK",
+      "to": "A/QA, B/QB, C/QC, D/QD, E/QE, F/QF, G/QG, H/QH",
+      "edge": "PLH",
+      "minNs": null,
+      "typNs": 15,
+      "maxNs": 21,
+      "conditions": "VCC 5 V, TA 25 C, CL 45 pF, RL 280 ohm"
+    },
+    {
+      "from": "CLOCK",
+      "to": "A/QA, B/QB, C/QC, D/QD, E/QE, F/QF, G/QG, H/QH",
+      "edge": "PHL",
+      "minNs": null,
+      "typNs": 15,
+      "maxNs": 21,
+      "conditions": "VCC 5 V, TA 25 C, CL 45 pF, RL 280 ohm"
+    },
+    {
+      "from": "/CLEAR",
+      "to": "A/QA, B/QB, C/QC, D/QD, E/QE, F/QF, G/QG, H/QH",
+      "edge": "PHL",
+      "minNs": null,
+      "typNs": 16,
+      "maxNs": 24,
+      "conditions": "VCC 5 V, TA 25 C, CL 45 pF, RL 280 ohm"
+    },
+    {
+      "from": "/G1, /G2",
+      "to": "A/QA, B/QB, C/QC, D/QD, E/QE, F/QF, G/QG, H/QH",
+      "edge": "PZH",
+      "minNs": null,
+      "typNs": 10,
+      "maxNs": 18,
+      "conditions": "VCC 5 V, TA 25 C, CL 45 pF, RL 280 ohm"
+    },
+    {
+      "from": "/G1, /G2",
+      "to": "A/QA, B/QB, C/QC, D/QD, E/QE, F/QF, G/QG, H/QH",
+      "edge": "PZL",
+      "minNs": null,
+      "typNs": 12,
+      "maxNs": 18,
+      "conditions": "VCC 5 V, TA 25 C, CL 45 pF, RL 280 ohm"
+    },
+    {
+      "from": "/G1, /G2",
+      "to": "A/QA, B/QB, C/QC, D/QD, E/QE, F/QF, G/QG, H/QH",
+      "edge": "PHZ",
+      "minNs": null,
+      "typNs": 7,
+      "maxNs": 12,
+      "conditions": "VCC 5 V, TA 25 C, CL 5 pF, RL 280 ohm"
+    },
+    {
+      "from": "/G1, /G2",
+      "to": "A/QA, B/QB, C/QC, D/QD, E/QE, F/QF, G/QG, H/QH",
+      "edge": "PLZ",
+      "minNs": null,
+      "typNs": 7,
+      "maxNs": 12,
+      "conditions": "VCC 5 V, TA 25 C, CL 5 pF, RL 280 ohm"
+    }
+  ],
+  "timingLimits": [
+    {
+      "what": "clock frequency",
+      "pin": "CLOCK",
+      "minMHz": 50,
+      "typMHz": 70,
+      "text": "recommended fclock 0 to 50 MHz",
+      "ref": null
+    },
+    {
+      "what": "pulse width high",
+      "pin": "CLOCK",
+      "minNs": 10,
+      "ref": null
+    },
+    {
+      "what": "pulse width low",
+      "pin": "CLOCK",
+      "minNs": 10,
+      "ref": null
+    },
+    {
+      "what": "pulse width low",
+      "pin": "/CLEAR",
+      "minNs": 10,
+      "ref": null
+    },
+    {
+      "what": "setup",
+      "pin": "S0",
+      "ref": "CLOCK rising",
+      "minNs": 15,
+      "text": "select setup time"
+    },
+    {
+      "what": "setup",
+      "pin": "S1",
+      "ref": "CLOCK rising",
+      "minNs": 15,
+      "text": "select setup time"
+    },
+    {
+      "what": "setup",
+      "pin": "SR (high-level data)",
+      "ref": "CLOCK rising",
+      "minNs": 7
+    },
+    {
+      "what": "setup",
+      "pin": "SR (low-level data)",
+      "ref": "CLOCK rising",
+      "minNs": 5
+    },
+    {
+      "what": "setup",
+      "pin": "SL (high-level data)",
+      "ref": "CLOCK rising",
+      "minNs": 7
+    },
+    {
+      "what": "setup",
+      "pin": "SL (low-level data)",
+      "ref": "CLOCK rising",
+      "minNs": 5
+    },
+    {
+      "what": "setup",
+      "pin": "A/QA (high-level data)",
+      "ref": "CLOCK rising",
+      "minNs": 7
+    },
+    {
+      "what": "setup",
+      "pin": "A/QA (low-level data)",
+      "ref": "CLOCK rising",
+      "minNs": 5
+    },
+    {
+      "what": "setup",
+      "pin": "B/QB (high-level data)",
+      "ref": "CLOCK rising",
+      "minNs": 7
+    },
+    {
+      "what": "setup",
+      "pin": "B/QB (low-level data)",
+      "ref": "CLOCK rising",
+      "minNs": 5
+    },
+    {
+      "what": "setup",
+      "pin": "C/QC (high-level data)",
+      "ref": "CLOCK rising",
+      "minNs": 7
+    },
+    {
+      "what": "setup",
+      "pin": "C/QC (low-level data)",
+      "ref": "CLOCK rising",
+      "minNs": 5
+    },
+    {
+      "what": "setup",
+      "pin": "D/QD (high-level data)",
+      "ref": "CLOCK rising",
+      "minNs": 7
+    },
+    {
+      "what": "setup",
+      "pin": "D/QD (low-level data)",
+      "ref": "CLOCK rising",
+      "minNs": 5
+    },
+    {
+      "what": "setup",
+      "pin": "E/QE (high-level data)",
+      "ref": "CLOCK rising",
+      "minNs": 7
+    },
+    {
+      "what": "setup",
+      "pin": "E/QE (low-level data)",
+      "ref": "CLOCK rising",
+      "minNs": 5
+    },
+    {
+      "what": "setup",
+      "pin": "F/QF (high-level data)",
+      "ref": "CLOCK rising",
+      "minNs": 7
+    },
+    {
+      "what": "setup",
+      "pin": "F/QF (low-level data)",
+      "ref": "CLOCK rising",
+      "minNs": 5
+    },
+    {
+      "what": "setup",
+      "pin": "G/QG (high-level data)",
+      "ref": "CLOCK rising",
+      "minNs": 7
+    },
+    {
+      "what": "setup",
+      "pin": "G/QG (low-level data)",
+      "ref": "CLOCK rising",
+      "minNs": 5
+    },
+    {
+      "what": "setup",
+      "pin": "H/QH (high-level data)",
+      "ref": "CLOCK rising",
+      "minNs": 7
+    },
+    {
+      "what": "setup",
+      "pin": "H/QH (low-level data)",
+      "ref": "CLOCK rising",
+      "minNs": 5
+    },
+    {
+      "what": "setup",
+      "pin": "/CLEAR inactive-state",
+      "ref": "CLOCK rising",
+      "minNs": 10,
+      "text": "from CLEAR going high to the rising clock edge"
+    },
+    {
+      "what": "hold",
+      "pin": "S0",
+      "ref": "CLOCK rising",
+      "minNs": 5,
+      "text": "select hold time"
+    },
+    {
+      "what": "hold",
+      "pin": "S1",
+      "ref": "CLOCK rising",
+      "minNs": 5,
+      "text": "select hold time"
+    },
+    {
+      "what": "hold",
+      "pin": "SR",
+      "ref": "CLOCK rising",
+      "minNs": 5,
+      "text": "data hold time"
+    },
+    {
+      "what": "hold",
+      "pin": "SL",
+      "ref": "CLOCK rising",
+      "minNs": 5,
+      "text": "data hold time"
+    },
+    {
+      "what": "hold",
+      "pin": "A/QA",
+      "ref": "CLOCK rising",
+      "minNs": 5,
+      "text": "data hold time"
+    },
+    {
+      "what": "hold",
+      "pin": "B/QB",
+      "ref": "CLOCK rising",
+      "minNs": 5,
+      "text": "data hold time"
+    },
+    {
+      "what": "hold",
+      "pin": "C/QC",
+      "ref": "CLOCK rising",
+      "minNs": 5,
+      "text": "data hold time"
+    },
+    {
+      "what": "hold",
+      "pin": "D/QD",
+      "ref": "CLOCK rising",
+      "minNs": 5,
+      "text": "data hold time"
+    },
+    {
+      "what": "hold",
+      "pin": "E/QE",
+      "ref": "CLOCK rising",
+      "minNs": 5,
+      "text": "data hold time"
+    },
+    {
+      "what": "hold",
+      "pin": "F/QF",
+      "ref": "CLOCK rising",
+      "minNs": 5,
+      "text": "data hold time"
+    },
+    {
+      "what": "hold",
+      "pin": "G/QG",
+      "ref": "CLOCK rising",
+      "minNs": 5,
+      "text": "data hold time"
+    },
+    {
+      "what": "hold",
+      "pin": "H/QH",
+      "ref": "CLOCK rising",
+      "minNs": 5,
+      "text": "data hold time"
+    }
+  ],
+  "unknown": [
+    "No minimum propagation delays printed.",
+    "The figures in this file are the SN74S299's. The SN74LS299 on the same pages has the same pins and function table but other figures (page 7-439, 7-440, marked as a design goal there); they are not in this file."
+  ],
+  "notes": "Four modes: hold, shift right, shift left, load. The eight data pins are inputs and outputs in one; QA' and QH' (pins 8 and 17, named QA PRIME and QH PRIME here because a pin name holds no prime mark) are always on, for cascading.",
+  "behaviour": {
+    "kind": "logic",
+    "source": "7-437, 7-438, 7-441, 7-442 (PDF pages 436, 437, 440, 441) - TI The TTL Data Book for Design Engineers",
+    "stored": [
+      {
+        "name": "FA",
+        "kind": "flip-flop",
+        "next": "FA = (S1 AND S0 AND A/QA) OR (NOT S1 AND S0 AND SR) OR (S1 AND NOT S0 AND FB) OR (NOT S1 AND NOT S0 AND FA)",
+        "clock": {
+          "pin": "CLOCK",
+          "edge": "rising"
+        },
+        "clear": {
+          "pin": "/CLEAR",
+          "active": "low"
+        },
+        "source": "7-437, 7-438, 7-441, 7-442 (PDF pages 436, 437, 440, 441) - TI The TTL Data Book for Design Engineers (function table, page 7-437: hold, shift right, shift left, load)"
+      },
+      {
+        "name": "FB",
+        "kind": "flip-flop",
+        "next": "FB = (S1 AND S0 AND B/QB) OR (NOT S1 AND S0 AND FA) OR (S1 AND NOT S0 AND FC) OR (NOT S1 AND NOT S0 AND FB)",
+        "clock": {
+          "pin": "CLOCK",
+          "edge": "rising"
+        },
+        "clear": {
+          "pin": "/CLEAR",
+          "active": "low"
+        },
+        "source": "7-437, 7-438, 7-441, 7-442 (PDF pages 436, 437, 440, 441) - TI The TTL Data Book for Design Engineers (function table, page 7-437: hold, shift right, shift left, load)"
+      },
+      {
+        "name": "FC",
+        "kind": "flip-flop",
+        "next": "FC = (S1 AND S0 AND C/QC) OR (NOT S1 AND S0 AND FB) OR (S1 AND NOT S0 AND FD) OR (NOT S1 AND NOT S0 AND FC)",
+        "clock": {
+          "pin": "CLOCK",
+          "edge": "rising"
+        },
+        "clear": {
+          "pin": "/CLEAR",
+          "active": "low"
+        },
+        "source": "7-437, 7-438, 7-441, 7-442 (PDF pages 436, 437, 440, 441) - TI The TTL Data Book for Design Engineers (function table, page 7-437: hold, shift right, shift left, load)"
+      },
+      {
+        "name": "FD",
+        "kind": "flip-flop",
+        "next": "FD = (S1 AND S0 AND D/QD) OR (NOT S1 AND S0 AND FC) OR (S1 AND NOT S0 AND FE) OR (NOT S1 AND NOT S0 AND FD)",
+        "clock": {
+          "pin": "CLOCK",
+          "edge": "rising"
+        },
+        "clear": {
+          "pin": "/CLEAR",
+          "active": "low"
+        },
+        "source": "7-437, 7-438, 7-441, 7-442 (PDF pages 436, 437, 440, 441) - TI The TTL Data Book for Design Engineers (function table, page 7-437: hold, shift right, shift left, load)"
+      },
+      {
+        "name": "FE",
+        "kind": "flip-flop",
+        "next": "FE = (S1 AND S0 AND E/QE) OR (NOT S1 AND S0 AND FD) OR (S1 AND NOT S0 AND FF) OR (NOT S1 AND NOT S0 AND FE)",
+        "clock": {
+          "pin": "CLOCK",
+          "edge": "rising"
+        },
+        "clear": {
+          "pin": "/CLEAR",
+          "active": "low"
+        },
+        "source": "7-437, 7-438, 7-441, 7-442 (PDF pages 436, 437, 440, 441) - TI The TTL Data Book for Design Engineers (function table, page 7-437: hold, shift right, shift left, load)"
+      },
+      {
+        "name": "FF",
+        "kind": "flip-flop",
+        "next": "FF = (S1 AND S0 AND F/QF) OR (NOT S1 AND S0 AND FE) OR (S1 AND NOT S0 AND FG) OR (NOT S1 AND NOT S0 AND FF)",
+        "clock": {
+          "pin": "CLOCK",
+          "edge": "rising"
+        },
+        "clear": {
+          "pin": "/CLEAR",
+          "active": "low"
+        },
+        "source": "7-437, 7-438, 7-441, 7-442 (PDF pages 436, 437, 440, 441) - TI The TTL Data Book for Design Engineers (function table, page 7-437: hold, shift right, shift left, load)"
+      },
+      {
+        "name": "FG",
+        "kind": "flip-flop",
+        "next": "FG = (S1 AND S0 AND G/QG) OR (NOT S1 AND S0 AND FF) OR (S1 AND NOT S0 AND FH) OR (NOT S1 AND NOT S0 AND FG)",
+        "clock": {
+          "pin": "CLOCK",
+          "edge": "rising"
+        },
+        "clear": {
+          "pin": "/CLEAR",
+          "active": "low"
+        },
+        "source": "7-437, 7-438, 7-441, 7-442 (PDF pages 436, 437, 440, 441) - TI The TTL Data Book for Design Engineers (function table, page 7-437: hold, shift right, shift left, load)"
+      },
+      {
+        "name": "FH",
+        "kind": "flip-flop",
+        "next": "FH = (S1 AND S0 AND H/QH) OR (NOT S1 AND S0 AND FG) OR (S1 AND NOT S0 AND SL) OR (NOT S1 AND NOT S0 AND FH)",
+        "clock": {
+          "pin": "CLOCK",
+          "edge": "rising"
+        },
+        "clear": {
+          "pin": "/CLEAR",
+          "active": "low"
+        },
+        "source": "7-437, 7-438, 7-441, 7-442 (PDF pages 436, 437, 440, 441) - TI The TTL Data Book for Design Engineers (function table, page 7-437: hold, shift right, shift left, load)"
+      }
+    ],
+    "outputs": [
+      {
+        "pin": "A/QA",
+        "formula": "A/QA = FA",
+        "type": "three-state",
+        "outputEnable": {
+          "pins": [
+            {
+              "pin": "/G1",
+              "active": "low"
+            },
+            {
+              "pin": "/G2",
+              "active": "low"
+            }
+          ],
+          "when": "NOT (S0 AND S1)",
+          "disabled": "Z"
+        },
+        "source": "7-437, 7-438, 7-441, 7-442 (PDF pages 436, 437, 440, 441) - TI The TTL Data Book for Design Engineers (function table and description, page 7-437; block diagram, page 7-438)"
+      },
+      {
+        "pin": "B/QB",
+        "formula": "B/QB = FB",
+        "type": "three-state",
+        "outputEnable": {
+          "pins": [
+            {
+              "pin": "/G1",
+              "active": "low"
+            },
+            {
+              "pin": "/G2",
+              "active": "low"
+            }
+          ],
+          "when": "NOT (S0 AND S1)",
+          "disabled": "Z"
+        },
+        "source": "7-437, 7-438, 7-441, 7-442 (PDF pages 436, 437, 440, 441) - TI The TTL Data Book for Design Engineers (function table and description, page 7-437; block diagram, page 7-438)"
+      },
+      {
+        "pin": "C/QC",
+        "formula": "C/QC = FC",
+        "type": "three-state",
+        "outputEnable": {
+          "pins": [
+            {
+              "pin": "/G1",
+              "active": "low"
+            },
+            {
+              "pin": "/G2",
+              "active": "low"
+            }
+          ],
+          "when": "NOT (S0 AND S1)",
+          "disabled": "Z"
+        },
+        "source": "7-437, 7-438, 7-441, 7-442 (PDF pages 436, 437, 440, 441) - TI The TTL Data Book for Design Engineers (function table and description, page 7-437; block diagram, page 7-438)"
+      },
+      {
+        "pin": "D/QD",
+        "formula": "D/QD = FD",
+        "type": "three-state",
+        "outputEnable": {
+          "pins": [
+            {
+              "pin": "/G1",
+              "active": "low"
+            },
+            {
+              "pin": "/G2",
+              "active": "low"
+            }
+          ],
+          "when": "NOT (S0 AND S1)",
+          "disabled": "Z"
+        },
+        "source": "7-437, 7-438, 7-441, 7-442 (PDF pages 436, 437, 440, 441) - TI The TTL Data Book for Design Engineers (function table and description, page 7-437; block diagram, page 7-438)"
+      },
+      {
+        "pin": "E/QE",
+        "formula": "E/QE = FE",
+        "type": "three-state",
+        "outputEnable": {
+          "pins": [
+            {
+              "pin": "/G1",
+              "active": "low"
+            },
+            {
+              "pin": "/G2",
+              "active": "low"
+            }
+          ],
+          "when": "NOT (S0 AND S1)",
+          "disabled": "Z"
+        },
+        "source": "7-437, 7-438, 7-441, 7-442 (PDF pages 436, 437, 440, 441) - TI The TTL Data Book for Design Engineers (function table and description, page 7-437; block diagram, page 7-438)"
+      },
+      {
+        "pin": "F/QF",
+        "formula": "F/QF = FF",
+        "type": "three-state",
+        "outputEnable": {
+          "pins": [
+            {
+              "pin": "/G1",
+              "active": "low"
+            },
+            {
+              "pin": "/G2",
+              "active": "low"
+            }
+          ],
+          "when": "NOT (S0 AND S1)",
+          "disabled": "Z"
+        },
+        "source": "7-437, 7-438, 7-441, 7-442 (PDF pages 436, 437, 440, 441) - TI The TTL Data Book for Design Engineers (function table and description, page 7-437; block diagram, page 7-438)"
+      },
+      {
+        "pin": "G/QG",
+        "formula": "G/QG = FG",
+        "type": "three-state",
+        "outputEnable": {
+          "pins": [
+            {
+              "pin": "/G1",
+              "active": "low"
+            },
+            {
+              "pin": "/G2",
+              "active": "low"
+            }
+          ],
+          "when": "NOT (S0 AND S1)",
+          "disabled": "Z"
+        },
+        "source": "7-437, 7-438, 7-441, 7-442 (PDF pages 436, 437, 440, 441) - TI The TTL Data Book for Design Engineers (function table and description, page 7-437; block diagram, page 7-438)"
+      },
+      {
+        "pin": "H/QH",
+        "formula": "H/QH = FH",
+        "type": "three-state",
+        "outputEnable": {
+          "pins": [
+            {
+              "pin": "/G1",
+              "active": "low"
+            },
+            {
+              "pin": "/G2",
+              "active": "low"
+            }
+          ],
+          "when": "NOT (S0 AND S1)",
+          "disabled": "Z"
+        },
+        "source": "7-437, 7-438, 7-441, 7-442 (PDF pages 436, 437, 440, 441) - TI The TTL Data Book for Design Engineers (function table and description, page 7-437; block diagram, page 7-438)"
+      },
+      {
+        "pin": "QA PRIME",
+        "formula": "QA PRIME = FA",
+        "type": "totem-pole",
+        "source": "7-437, 7-438, 7-441, 7-442 (PDF pages 436, 437, 440, 441) - TI The TTL Data Book for Design Engineers"
+      },
+      {
+        "pin": "QH PRIME",
+        "formula": "QH PRIME = FH",
+        "type": "totem-pole",
+        "source": "7-437, 7-438, 7-441, 7-442 (PDF pages 436, 437, 440, 441) - TI The TTL Data Book for Design Engineers"
+      }
+    ]
+  }
+}

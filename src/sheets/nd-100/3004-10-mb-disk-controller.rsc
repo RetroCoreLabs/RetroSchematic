@@ -2,8 +2,8 @@
   "format": "nd-netlist",
   "formatVersion": 3,
   "file": {
-    "revision": 10,
-    "modified": "2026-12-25T23:42:47Z"
+    "revision": 11,
+    "modified": "2026-12-26T00:09:13Z"
   },
   "sheet": {
     "id": "3004",
@@ -412,6 +412,62 @@
     {
       "ref": "11B",
       "type": "74LS257",
+      "confidence": "inferred",
+      "note": "Placed from the checked boxes on the original pages; the chip type is the one the check comment names.",
+      "page": "1"
+    },
+    {
+      "ref": "2G",
+      "type": "74LS158",
+      "confidence": "inferred",
+      "note": "Placed from the checked boxes on the original pages; the chip type is the one the check comment names.",
+      "page": "1"
+    },
+    {
+      "ref": "10G",
+      "type": "74LS158",
+      "confidence": "inferred",
+      "note": "Placed from the checked boxes on the original pages; the chip type is the one the check comment names.",
+      "page": "1"
+    },
+    {
+      "ref": "8E",
+      "type": "9403",
+      "confidence": "inferred",
+      "note": "Placed from the checked boxes on the original pages; the chip type is the one the check comment names.",
+      "page": "1"
+    },
+    {
+      "ref": "10C",
+      "type": "9403",
+      "confidence": "inferred",
+      "note": "Placed from the checked boxes on the original pages; the chip type is the one the check comment names.",
+      "page": "1"
+    },
+    {
+      "ref": "8C",
+      "type": "9403",
+      "confidence": "inferred",
+      "note": "Placed from the checked boxes on the original pages; the chip type is the one the check comment names.",
+      "page": "1"
+    },
+    {
+      "ref": "10E",
+      "type": "9403",
+      "confidence": "inferred",
+      "note": "Placed from the checked boxes on the original pages; the chip type is the one the check comment names.",
+      "page": "1"
+    },
+    {
+      "ref": "14H",
+      "type": "74LS299",
+      "confidence": "inferred",
+      "note": "Placed from the checked boxes on the original pages; the chip type is the one the check comment names.",
+      "page": "1"
+    },
+    {
+      "ref": "13G",
+      "type": "74LS299",
       "confidence": "inferred",
       "note": "Placed from the checked boxes on the original pages; the chip type is the one the check comment names.",
       "page": "1"
@@ -1242,6 +1298,94 @@
       "ref": "11B",
       "by": "tool",
       "score": 0.636
+    },
+    {
+      "source": 3,
+      "x": 941,
+      "y": 1155,
+      "width": 80,
+      "height": 358,
+      "kind": "chip",
+      "ref": "2G",
+      "by": "tool",
+      "score": 0.755
+    },
+    {
+      "source": 3,
+      "x": 882,
+      "y": 207,
+      "width": 85,
+      "height": 341,
+      "kind": "chip",
+      "ref": "10G",
+      "by": "tool",
+      "score": 0.514
+    },
+    {
+      "source": 4,
+      "x": 1349,
+      "y": 1935,
+      "width": 115,
+      "height": 366,
+      "kind": "chip",
+      "ref": "8E",
+      "by": "tool",
+      "score": 0.669
+    },
+    {
+      "source": 4,
+      "x": 1354,
+      "y": 316,
+      "width": 96,
+      "height": 388,
+      "kind": "chip",
+      "ref": "10C",
+      "by": "tool",
+      "score": 0.796
+    },
+    {
+      "source": 4,
+      "x": 1347,
+      "y": 896,
+      "width": 110,
+      "height": 301,
+      "kind": "chip",
+      "ref": "8C",
+      "by": "tool",
+      "score": 0.734
+    },
+    {
+      "source": 4,
+      "x": 1353,
+      "y": 1425,
+      "width": 98,
+      "height": 321,
+      "kind": "chip",
+      "ref": "10E",
+      "by": "tool",
+      "score": 0.756
+    },
+    {
+      "source": 4,
+      "x": 1968,
+      "y": 1174,
+      "width": 77,
+      "height": 368,
+      "kind": "chip",
+      "ref": "14H",
+      "by": "tool",
+      "score": 0.615
+    },
+    {
+      "source": 4,
+      "x": 1966,
+      "y": 701,
+      "width": 80,
+      "height": 290,
+      "kind": "chip",
+      "ref": "13G",
+      "by": "tool",
+      "score": 0.329
     }
   ],
   "card": {

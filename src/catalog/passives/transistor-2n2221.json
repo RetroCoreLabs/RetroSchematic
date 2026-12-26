@@ -1,0 +1,36 @@
+{
+  "catalogFormat": "nd-passive",
+  "catalogFormatVersion": 1,
+  "id": "transistor-2n2221",
+  "title": "Transistor 2N2221, NPN switching and amplifier",
+  "type": "2N2221",
+  "readingTypes": "2N2221",
+  "pins": [
+    {
+      "pin": 1,
+      "name": "E",
+      "text": "emitter"
+    },
+    {
+      "pin": 2,
+      "name": "B",
+      "text": "base"
+    },
+    {
+      "pin": 3,
+      "name": "C",
+      "text": "collector"
+    }
+  ],
+  "pinNumberingConfidence": "read",
+  "values": "",
+  "datasheet": "Motorola Discrete Semiconductor data library 1974, volume 1, pages 2-252 and 2-259",
+  "sources": [
+    {
+      "document": "Motorola Semiconductor Data Library, Discrete Semiconductor Series A, Volume 1 (to 1N5000, 2N5000), 1974: 2N2218S,AS, 2N2219S,AS, 2N2221,A, 2N2222,A, 2N5581, 2N5582 NPN silicon switching and amplifier transistors",
+      "url": "https://bitsavers.mirrorservice.org/components/motorola/_dataBooks/1974_Motorola_Discrete_Semiconductor_Series_A_Vol1_to_1N5000_2N5000.pdf",
+      "pages": "2-252, 2-253, 2-259 (PDF pages 381, 382, 388)"
+    }
+  ],
+  "note": "Datasheet: TO-18 metal can, case 22 style 1, pin 1 emitter, 2 base, 3 collector (outline dimensions, page 2-259); VCEO 30 V, VCB 60 V, IC 800 mA, hFE 40 to 120 at 150 mA. Whether the ND drawing's pin numbers are the case's pin numbers is what the card reading says, not this file."
+}

@@ -1,0 +1,373 @@
+{
+  "catalogFormat": "nd-chip",
+  "catalogFormatVersion": 1,
+  "id": "8578",
+  "family": "bipolar-PROM",
+  "title": "256-bit (32 x 8) TTL programmable read-only memory, three-state outputs",
+  "package": "DIP-16",
+  "sources": [
+    {
+      "document": "National Semiconductor Memory Databook 1976: DM7578/DM8578 TRI-STATE 256-bit programmable read only memory",
+      "url": "https://www.bitsavers.org/components/national/_dataBooks/1976_National_Memory_Databook.pdf",
+      "pages": "pdf 151-153 (printed 5-18..5-20)",
+      "familyUsed": "DM8578 (0..70 C)"
+    }
+  ],
+  "pins": [
+    {
+      "pin": 1,
+      "name": "Y1",
+      "role": "output",
+      "outputType": "three-state",
+      "enabledBy": "G",
+      "text": "output Y1; three-state"
+    },
+    {
+      "pin": 2,
+      "name": "Y2",
+      "role": "output",
+      "outputType": "three-state",
+      "enabledBy": "G",
+      "text": "output Y2; three-state"
+    },
+    {
+      "pin": 3,
+      "name": "Y3",
+      "role": "output",
+      "outputType": "three-state",
+      "enabledBy": "G",
+      "text": "output Y3; three-state"
+    },
+    {
+      "pin": 4,
+      "name": "Y4",
+      "role": "output",
+      "outputType": "three-state",
+      "enabledBy": "G",
+      "text": "output Y4; three-state"
+    },
+    {
+      "pin": 5,
+      "name": "Y5",
+      "role": "output",
+      "outputType": "three-state",
+      "enabledBy": "G",
+      "text": "output Y5; three-state"
+    },
+    {
+      "pin": 6,
+      "name": "Y6",
+      "role": "output",
+      "outputType": "three-state",
+      "enabledBy": "G",
+      "text": "output Y6; three-state"
+    },
+    {
+      "pin": 7,
+      "name": "Y7",
+      "role": "output",
+      "outputType": "three-state",
+      "enabledBy": "G",
+      "text": "output Y7; three-state"
+    },
+    {
+      "pin": 8,
+      "name": "GND",
+      "role": "ground"
+    },
+    {
+      "pin": 9,
+      "name": "Y8",
+      "role": "output",
+      "outputType": "three-state",
+      "enabledBy": "G",
+      "text": "output Y8; three-state"
+    },
+    {
+      "pin": 10,
+      "name": "A",
+      "role": "input",
+      "text": "binary select input A; the five select inputs A-E pick one of the 32 words"
+    },
+    {
+      "pin": 11,
+      "name": "B",
+      "role": "input",
+      "text": "binary select input B; the five select inputs A-E pick one of the 32 words"
+    },
+    {
+      "pin": 12,
+      "name": "C",
+      "role": "input",
+      "text": "binary select input C; the five select inputs A-E pick one of the 32 words"
+    },
+    {
+      "pin": 13,
+      "name": "D",
+      "role": "input",
+      "text": "binary select input D; the five select inputs A-E pick one of the 32 words"
+    },
+    {
+      "pin": 14,
+      "name": "E",
+      "role": "input",
+      "text": "binary select input E; the five select inputs A-E pick one of the 32 words"
+    },
+    {
+      "pin": 15,
+      "name": "G",
+      "role": "enable",
+      "inverted": true,
+      "active": "low",
+      "controls": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "9"
+      ],
+      "whenInactive": "float",
+      "text": "enable (drawn G with a circle at the pin): a low level reads the addressed word out; a high level holds all eight outputs in the high impedance state"
+    },
+    {
+      "pin": 16,
+      "name": "VCC",
+      "role": "power",
+      "voltage": "+5 V",
+      "text": "+5 V; DM8578 4.75..5.25 V"
+    }
+  ],
+  "functions": [
+    {
+      "output": "1-7,9",
+      "formula": null,
+      "text": "Y1-Y8 give the 8-bit word addressed by the select inputs A-E while G is low; high impedance while G is high."
+    }
+  ],
+  "state": {
+    "bits": 256,
+    "organisation": "32 x 8",
+    "type": "fuse PROM (nichrome links)",
+    "write": "Not in circuit: programming opens nichrome links, one bit at a time, with a 20..22 V pulse on the output while G is high (programming procedure, page 5-20); it cannot be undone. Before programming every one of the 256 bits gives a high output; programming a bit makes its output low for good (general description, page 5-18).",
+    "contents": "The contents are programmed for each card and are not part of this file; this file describes the blank part."
+  },
+  "electrical": {
+    "outputLowMaxCurrentMa": 12,
+    "outputHighMaxCurrentMa": -5.2,
+    "outputMaxVoltageV": null,
+    "inputSchmitt": false,
+    "notes": "DM8578 (page 5-19): VCC 4.75..5.25 V, 0..70 C, IOL 12 mA, IOH -5.2 mA (DM7578: 4.5..5.5 V, -55..+125 C, IOH -2.0 mA). VIH 2 V min, VIL 0.8 V max, input clamp -1.5 V at -12 mA; VOH 2.4 V min, VOL 0.4 V max; off-state output current 40 uA at 2.4 V, -40 uA at 0.5 V; input current 1 mA max at 5.5 V, IIH 40 uA at 2.4 V, IIL -1 mA at 0.4 V; short circuit output current -30..-70 mA; ICC 82 typ, 110 max mA (all inputs at 4.5 V, outputs open). The mask-programmed DM7598/DM8598 is a direct replacement. The feature list says: pin compatible with SN74188A."
+  },
+  "timing": [
+    {
+      "from": "A, B, C, D, E",
+      "to": "Y1, Y2, Y3, Y4, Y5, Y6, Y7, Y8",
+      "edge": "PLH",
+      "minNs": null,
+      "typNs": 35,
+      "maxNs": 50,
+      "conditions": "from select to any output; VCC 5 V, TA 25 C, RL 400 ohm, CL 50 pF",
+      "symbol": "tPLH"
+    },
+    {
+      "from": "A, B, C, D, E",
+      "to": "Y1, Y2, Y3, Y4, Y5, Y6, Y7, Y8",
+      "edge": "PHL",
+      "minNs": null,
+      "typNs": 35,
+      "maxNs": 50,
+      "conditions": "from select to any output; VCC 5 V, TA 25 C, RL 400 ohm, CL 50 pF",
+      "symbol": "tPHL"
+    },
+    {
+      "from": "/G",
+      "to": "Y1, Y2, Y3, Y4, Y5, Y6, Y7, Y8",
+      "edge": "PZH",
+      "minNs": null,
+      "typNs": 19,
+      "maxNs": 35,
+      "conditions": "output enable time to high level; VCC 5 V, TA 25 C, RL 400 ohm, CL 50 pF",
+      "symbol": "tZH"
+    },
+    {
+      "from": "/G",
+      "to": "Y1, Y2, Y3, Y4, Y5, Y6, Y7, Y8",
+      "edge": "PZL",
+      "minNs": null,
+      "typNs": 17,
+      "maxNs": 35,
+      "conditions": "output enable time to low level; VCC 5 V, TA 25 C, RL 400 ohm, CL 50 pF",
+      "symbol": "tZL"
+    },
+    {
+      "from": "/G",
+      "to": "Y1, Y2, Y3, Y4, Y5, Y6, Y7, Y8",
+      "edge": "PHZ",
+      "minNs": null,
+      "typNs": 11,
+      "maxNs": 35,
+      "conditions": "output disable time from high level; VCC 5 V, TA 25 C, RL 400 ohm, CL 5 pF",
+      "symbol": "tHZ"
+    },
+    {
+      "from": "/G",
+      "to": "Y1, Y2, Y3, Y4, Y5, Y6, Y7, Y8",
+      "edge": "PLZ",
+      "minNs": null,
+      "typNs": 21,
+      "maxNs": 35,
+      "conditions": "output disable time from low level; VCC 5 V, TA 25 C, RL 400 ohm, CL 5 pF",
+      "symbol": "tLZ"
+    }
+  ],
+  "timingLimits": [],
+  "unknown": [
+    "Which select input is the least significant address bit: the datasheet says the memory is addressed in 5-bit binary and names the inputs A, B, C, D, E under 'binary select', but prints no table giving their weights. The memory of the behaviour lists them A first.",
+    "Which output is which bit of the word: the outputs are only named Y1 to Y8.",
+    "The bit pattern stored in a card's PROMs: card specific.",
+    "No minimum propagation delays are printed."
+  ],
+  "notes": "The enable input is printed G with no bar; the connection diagram draws the inverting circle at the pin and the description says a low level enables the outputs, so the pin is stored as inverted, as TBP18S030 stores the same pin. The memory of the behaviour has no defined contents.",
+  "behaviour": {
+    "kind": "logic",
+    "source": "pdf 151-153 (printed 5-18..5-20) - National Semiconductor Memory Databook 1976, DM7578/DM8578",
+    "memory": {
+      "name": "M",
+      "words": 32,
+      "width": 8,
+      "address": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "source": "pdf 151-153 (printed 5-18..5-20) - National Semiconductor Memory Databook 1976, DM7578/DM8578: read-only in circuit; contents card specific; the order of the select inputs A-E as address bits is not stated by the datasheet"
+    },
+    "outputs": [
+      {
+        "pin": "Y1",
+        "formula": "Y1 = M1",
+        "type": "three-state",
+        "outputEnable": {
+          "pins": [
+            {
+              "pin": "/G",
+              "active": "low"
+            }
+          ],
+          "disabled": "Z"
+        },
+        "source": "pdf 151-153 (printed 5-18..5-20) - National Semiconductor Memory Databook 1976, DM7578/DM8578: general description: a low level at the enable input reads the word; taken high it holds all eight outputs in the high impedance state"
+      },
+      {
+        "pin": "Y2",
+        "formula": "Y2 = M2",
+        "type": "three-state",
+        "outputEnable": {
+          "pins": [
+            {
+              "pin": "/G",
+              "active": "low"
+            }
+          ],
+          "disabled": "Z"
+        },
+        "source": "pdf 151-153 (printed 5-18..5-20) - National Semiconductor Memory Databook 1976, DM7578/DM8578: general description: a low level at the enable input reads the word; taken high it holds all eight outputs in the high impedance state"
+      },
+      {
+        "pin": "Y3",
+        "formula": "Y3 = M3",
+        "type": "three-state",
+        "outputEnable": {
+          "pins": [
+            {
+              "pin": "/G",
+              "active": "low"
+            }
+          ],
+          "disabled": "Z"
+        },
+        "source": "pdf 151-153 (printed 5-18..5-20) - National Semiconductor Memory Databook 1976, DM7578/DM8578: general description: a low level at the enable input reads the word; taken high it holds all eight outputs in the high impedance state"
+      },
+      {
+        "pin": "Y4",
+        "formula": "Y4 = M4",
+        "type": "three-state",
+        "outputEnable": {
+          "pins": [
+            {
+              "pin": "/G",
+              "active": "low"
+            }
+          ],
+          "disabled": "Z"
+        },
+        "source": "pdf 151-153 (printed 5-18..5-20) - National Semiconductor Memory Databook 1976, DM7578/DM8578: general description: a low level at the enable input reads the word; taken high it holds all eight outputs in the high impedance state"
+      },
+      {
+        "pin": "Y5",
+        "formula": "Y5 = M5",
+        "type": "three-state",
+        "outputEnable": {
+          "pins": [
+            {
+              "pin": "/G",
+              "active": "low"
+            }
+          ],
+          "disabled": "Z"
+        },
+        "source": "pdf 151-153 (printed 5-18..5-20) - National Semiconductor Memory Databook 1976, DM7578/DM8578: general description: a low level at the enable input reads the word; taken high it holds all eight outputs in the high impedance state"
+      },
+      {
+        "pin": "Y6",
+        "formula": "Y6 = M6",
+        "type": "three-state",
+        "outputEnable": {
+          "pins": [
+            {
+              "pin": "/G",
+              "active": "low"
+            }
+          ],
+          "disabled": "Z"
+        },
+        "source": "pdf 151-153 (printed 5-18..5-20) - National Semiconductor Memory Databook 1976, DM7578/DM8578: general description: a low level at the enable input reads the word; taken high it holds all eight outputs in the high impedance state"
+      },
+      {
+        "pin": "Y7",
+        "formula": "Y7 = M7",
+        "type": "three-state",
+        "outputEnable": {
+          "pins": [
+            {
+              "pin": "/G",
+              "active": "low"
+            }
+          ],
+          "disabled": "Z"
+        },
+        "source": "pdf 151-153 (printed 5-18..5-20) - National Semiconductor Memory Databook 1976, DM7578/DM8578: general description: a low level at the enable input reads the word; taken high it holds all eight outputs in the high impedance state"
+      },
+      {
+        "pin": "Y8",
+        "formula": "Y8 = M8",
+        "type": "three-state",
+        "outputEnable": {
+          "pins": [
+            {
+              "pin": "/G",
+              "active": "low"
+            }
+          ],
+          "disabled": "Z"
+        },
+        "source": "pdf 151-153 (printed 5-18..5-20) - National Semiconductor Memory Databook 1976, DM7578/DM8578: general description: a low level at the enable input reads the word; taken high it holds all eight outputs in the high impedance state"
+      }
+    ]
+  }
+}

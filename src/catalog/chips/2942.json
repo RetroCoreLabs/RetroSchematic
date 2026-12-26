@@ -1,0 +1,644 @@
+{
+  "catalogFormat": "nd-chip",
+  "catalogFormatVersion": 1,
+  "id": "2942",
+  "family": "2900",
+  "title": "Am2942 programmable timer/counter and DMA address generator, two 8-bit counters with registers, 22 pins",
+  "package": "DIP-22",
+  "sources": [
+    {
+      "document": "AMD Bipolar Microprocessor Logic and Interface Data Book 1983: Am2942 Programmable Timer/Counter DMA Address Generator",
+      "url": "https://www.bitsavers.org/components/amd/_dataBooks/1983_AMD_Bipolar_Microprocessor_Logic_and_Interface.pdf",
+      "pages": "pdf 455-464 (printed 5-294..5-303): first page and block diagram pdf 455, pin diagrams pdf 456, DC characteristics pdf 457, switching characteristics pdf 458, architecture and control register pdf 459, instructions pdf 460, function table pdf 461, control modes pdf 462, test loads pdf 463, applications pdf 464",
+      "familyUsed": "Am2942DC, Am2942PC (commercial, 0..70 C)"
+    }
+  ],
+  "pins": [
+    {
+      "pin": 1,
+      "name": "WCI",
+      "inverted": true,
+      "role": "input",
+      "active": "low",
+      "text": "Word Counter carry input: when the Word Counter is enabled and WCI is low it counts on the low-to-high edge of CLOCK; also picks which Word Counter value makes DONE high in control modes 0 and 1 (figure 1)"
+    },
+    {
+      "pin": 2,
+      "name": "WCO",
+      "inverted": true,
+      "role": "output",
+      "outputType": "totem-pole",
+      "text": "Word Counter carry output, for joining counters into longer ones; in control mode 3 it tells that the last data word is being transferred"
+    },
+    {
+      "pin": 3,
+      "name": "ACI",
+      "inverted": true,
+      "role": "input",
+      "active": "low",
+      "text": "Address Counter carry input: when the Address Counter is enabled and ACI is low it counts up or down on the low-to-high edge of CLOCK"
+    },
+    {
+      "pin": 4,
+      "name": "D0",
+      "role": "output",
+      "outputType": "three-state",
+      "enabledBy": "OED",
+      "text": "data line 0, both ways: input for the load and write instructions; output of the data multiplexer (Address Counter, Word Counter or Control Register) while OED is low"
+    },
+    {
+      "pin": 5,
+      "name": "D1",
+      "role": "output",
+      "outputType": "three-state",
+      "enabledBy": "OED",
+      "text": "data line 1, both ways: input for the load and write instructions; output of the data multiplexer (Address Counter, Word Counter or Control Register) while OED is low"
+    },
+    {
+      "pin": 6,
+      "name": "D2",
+      "role": "output",
+      "outputType": "three-state",
+      "enabledBy": "OED",
+      "text": "data line 2, both ways: input for the load and write instructions; output of the data multiplexer (Address Counter, Word Counter or Control Register) while OED is low"
+    },
+    {
+      "pin": 7,
+      "name": "D3",
+      "role": "output",
+      "outputType": "three-state",
+      "enabledBy": "OED",
+      "text": "data line 3, both ways: input for the load and write instructions; output of the data multiplexer (Address Counter, Word Counter or Control Register) while OED is low"
+    },
+    {
+      "pin": 8,
+      "name": "IE",
+      "inverted": true,
+      "role": "input",
+      "active": "low",
+      "text": "Instruction Enable: low lets I0-I2 pick the instruction; high disables I0-I2, and the part then does ENABLE COUNTERS (with I3 low the Address Counter is at the data multiplexer output, with I3 high the Word Counter)"
+    },
+    {
+      "pin": 9,
+      "name": "OED",
+      "inverted": true,
+      "role": "enable",
+      "active": "low",
+      "controls": [
+        "4",
+        "5",
+        "6",
+        "7",
+        "16",
+        "17",
+        "18",
+        "19"
+      ],
+      "whenInactive": "float",
+      "text": "data output enable: low puts the data multiplexer output Y0-Y7 on D0-D7; high leaves D0-D7 in high impedance (figure 2)"
+    },
+    {
+      "pin": 10,
+      "name": "CLOCK",
+      "role": "clock",
+      "edge": "rising",
+      "text": "clock (CP): the Address Register, Address Counter, Word Count Register, Word Counter and Control Register all change on its low-to-high edge"
+    },
+    {
+      "pin": 11,
+      "name": "GND",
+      "role": "ground"
+    },
+    {
+      "pin": 12,
+      "name": "I0",
+      "role": "input",
+      "text": "instruction input bit 0"
+    },
+    {
+      "pin": 13,
+      "name": "I1",
+      "role": "input",
+      "text": "instruction input bit 1"
+    },
+    {
+      "pin": 14,
+      "name": "I2",
+      "role": "input",
+      "text": "instruction input bit 2"
+    },
+    {
+      "pin": 15,
+      "name": "I3",
+      "role": "input",
+      "text": "instruction input bit 3: tied low the part does the eight DMA instructions (the Am2940 set), tied high the eight timer/counter instructions"
+    },
+    {
+      "pin": 16,
+      "name": "D4",
+      "role": "output",
+      "outputType": "three-state",
+      "enabledBy": "OED",
+      "text": "data line 4, both ways: input for the load instructions; output of the data multiplexer while OED is low"
+    },
+    {
+      "pin": 17,
+      "name": "D5",
+      "role": "output",
+      "outputType": "three-state",
+      "enabledBy": "OED",
+      "text": "data line 5, both ways: input for the load instructions; output of the data multiplexer while OED is low"
+    },
+    {
+      "pin": 18,
+      "name": "D6",
+      "role": "output",
+      "outputType": "three-state",
+      "enabledBy": "OED",
+      "text": "data line 6, both ways: input for the load instructions; output of the data multiplexer while OED is low"
+    },
+    {
+      "pin": 19,
+      "name": "D7",
+      "role": "output",
+      "outputType": "three-state",
+      "enabledBy": "OED",
+      "text": "data line 7, both ways: input for the load instructions; output of the data multiplexer while OED is low"
+    },
+    {
+      "pin": 20,
+      "name": "ACO",
+      "inverted": true,
+      "role": "output",
+      "outputType": "totem-pole",
+      "text": "Address Counter carry output, for joining counters into longer addresses"
+    },
+    {
+      "pin": 21,
+      "name": "DONE",
+      "role": "output",
+      "outputType": "open-collector",
+      "text": "transfer complete, open collector so several parts can be wired together: high at the end of the transfer as figure 1 defines for control modes 0, 1 and 2; always low in control mode 3"
+    },
+    {
+      "pin": 22,
+      "name": "VCC",
+      "role": "power",
+      "voltage": "+5 V",
+      "text": "+5 V +-5% (Am2942DC)"
+    }
+  ],
+  "functions": [
+    {
+      "output": "4-7,16-19",
+      "formula": null,
+      "text": "D0-D7 are driven only while OED is low, with the data multiplexer output Y0-Y7. The instruction picks what that is (figure 4): the Control Register for READ CONTROL REGISTER and WRITE CONTROL REGISTER T/C (bits 0-2; Y3-Y7 are high during READ CONTROL REGISTER), the Word Counter for READ WORD COUNTER, LOAD ADDRESS, READ WORD COUNTER T/C, LOAD ADDRESS T/C, REINITIALIZE WORD COUNTER and with IE high and I3 high, all bits forced high for WRITE CONTROL REGISTER, LOAD WORD COUNT and LOAD WORD COUNT T/C, and the Address Counter for the others."
+    },
+    {
+      "output": "20",
+      "formula": null,
+      "text": "ACO, active low: carry out of the 8-bit Address Counter with full look-ahead; it follows ACI within 20 ns. The applications page ties WCO to ACI to make one 16-bit counter out of the two (figure 7)."
+    },
+    {
+      "output": "2",
+      "formula": null,
+      "text": "WCO, active low: carry out of the 8-bit Word Counter; it follows WCI within 20 ns. In control mode 3 it tells that the last data word is being transferred."
+    },
+    {
+      "output": "21",
+      "formula": null,
+      "text": "DONE (figure 1). Control mode 0: high when the Word Counter = 1 with WCI low, or = 0 with WCI high. Control mode 1: high when the Word Counter + 1 = the Word Count Register with WCI low, or the Word Counter = the Word Count Register with WCI high. Control mode 2: high when the Word Counter = the Address Counter. Control mode 3: always low."
+    }
+  ],
+  "state": {
+    "type": "two 8-bit counters with their registers, and a 3-bit control register",
+    "organisation": "Control Register (3 bits CR2 CR1 CR0), Address Counter (8 bits, up/down) with Address Register (8 bits), Word Counter (8 bits) with Word Count Register (8 bits)",
+    "bits": 35,
+    "changesOn": "low-to-high edge of CLOCK",
+    "rules": [
+      "Control Register: CR1 CR0 give the control mode: LL = 0 Word Count Equals Zero (Word Counter counts down), LH = 1 Word Count Compare (counts up), HL = 2 Address Compare (figure 1 prints 'decrement' for the Word Counter, and the control mode text says the Word Counter is always disabled in this mode and only holds the final address), HH = 3 Word Counter Carry Out (counts up). CR2 low: the Address Counter counts up; high: it counts down (figure 1).",
+      "Counting: an enabled counter whose carry input (ACI or WCI) is low counts on the low-to-high edge of CLOCK.",
+      "Instructions are I3 I2 I1 I0 with IE low (figures 3 and 4). In what follows 'hold' means the register or counter keeps its contents and does not count.",
+      "0 WRITE CONTROL REGISTER: D0-D2 go into the Control Register (D3-D7 do not matter); everything else holds.",
+      "1 READ CONTROL REGISTER, 2 READ WORD COUNTER, 3 READ ADDRESS COUNTER: everything holds; the named one is at the data multiplexer output.",
+      "4 REINITIALIZE COUNTERS: Address Register goes into the Address Counter; in control modes 0, 2 and 3 the Word Count Register goes into the Word Counter, in control mode 1 the Word Counter is set to zero.",
+      "5 LOAD ADDRESS: D0-D7 go into both the Address Register and the Address Counter; the word side holds.",
+      "6 LOAD WORD COUNT: D0-D7 go into the Word Count Register; in control modes 0, 2 and 3 into the Word Counter too, in control mode 1 the Word Counter is set to zero; the address side holds.",
+      "7 ENABLE COUNTERS: in control modes 0, 1 and 3 both counters are enabled; in control mode 2 the Address Counter is enabled and the Word Counter holds.",
+      "IE high with I3 low: the same as 7 ENABLE COUNTERS.",
+      "8 WRITE CONTROL REGISTER, T/C: D0-D2 go into the Control Register; both counters are enabled.",
+      "9 REINITIALIZE ADDRESS COUNTER: Address Register goes into the Address Counter; the Word Counter is enabled.",
+      "A READ WORD COUNTER, T/C and B READ ADDRESS COUNTER, T/C: both counters are enabled; the named counter is at the data multiplexer output.",
+      "C REINITIALIZE ADDRESS AND WORD COUNTERS: Address Register goes into the Address Counter; Word Count Register goes into the Word Counter (control modes 0, 2, 3) or the Word Counter is set to zero (control mode 1).",
+      "D LOAD ADDRESS, T/C: D0-D7 go into both the Address Register and the Address Counter; the Word Counter is enabled.",
+      "E LOAD WORD COUNT, T/C: as instruction 6, but the Address Counter is enabled.",
+      "F REINITIALIZE WORD COUNTER: Word Count Register goes into the Word Counter (control modes 0, 2, 3) or the Word Counter is set to zero (control mode 1); the Address Counter is enabled.",
+      "IE high with I3 high: in control modes 0, 1 and 3 both counters are enabled; in control mode 2 the Address Counter is enabled and the Word Counter holds; the Word Counter is at the data multiplexer output.",
+      "Control mode 2: the first memory address is loaded into the Address Register and Counter and the last one into the Word Count Register and Word Counter, which then only holds it; DONE comes when the Address Counter equals the Word Counter.",
+      "Control mode 3: the Word Count Register and Word Counter are loaded with the two's complement of the number of words; WCO tells the last word."
+    ]
+  },
+  "electrical": {
+    "outputLowMaxCurrentMa": 24,
+    "outputHighMaxCurrentMa": -2.6,
+    "outputMaxVoltageV": null,
+    "inputSchmitt": false,
+    "notes": "Commercial Am2942DC (page 5-296): VCC 4.75..5.25 V, 0..70 C. VOL 0.5 V max at IOL 24 mA on D0-D7 and DONE, at IOL 12 mA on WCO and ACO; VOH 2.4 V min at IOH -2.6 mA. VIH 2.0 V min, VIL 0.8 V max, input clamp -1.5 V at -18 mA. IIL -0.15 mA (D0-D7), -0.8 mA (all others) at 0.5 V; IIH 150 uA (D0-D7), 40 uA (all others) at 2.7 V; 1.0 mA at 5.5 V. DONE leakage 250 uA at 5.5 V. Off-state D0-D7 current -150 uA at 0.5 V, 150 uA at 2.4 V. Short circuit current -30..-85 mA. ICC 155 typ, 250 max mA at 25 C; 265 mA max over 0..70 C. Military figures (Am2942DM, FM: IOL 16 and 8 mA, IOH -1.0 mA, and table II of the switching characteristics) are on the same pages and are not copied here. Test loads (page 5-302): D0-D7 three-state load R1 220 ohm, 1K; ACO and WCO R1 470 ohm, R2 2.4K; DONE open-collector load R1 270 ohm."
+  },
+  "timing": [
+    {
+      "from": "/ACI",
+      "to": "/ACO",
+      "edge": "PLH",
+      "minNs": null,
+      "typNs": null,
+      "maxNs": 20,
+      "conditions": "Am2942PC, DC: 0..70 C, VCC 4.75..5.25 V, CL 50 pF, measured at 1.5 V; guaranteed (table I.B)"
+    },
+    {
+      "from": "/ACI",
+      "to": "/ACO",
+      "edge": "PHL",
+      "minNs": null,
+      "typNs": null,
+      "maxNs": 20,
+      "conditions": "Am2942PC, DC: 0..70 C, VCC 4.75..5.25 V, CL 50 pF, measured at 1.5 V; guaranteed (table I.B)"
+    },
+    {
+      "from": "/WCI",
+      "to": "/WCO",
+      "edge": "PLH",
+      "minNs": null,
+      "typNs": null,
+      "maxNs": 20,
+      "conditions": "Am2942PC, DC: 0..70 C, VCC 4.75..5.25 V, CL 50 pF, measured at 1.5 V; guaranteed (table I.B)"
+    },
+    {
+      "from": "/WCI",
+      "to": "/WCO",
+      "edge": "PHL",
+      "minNs": null,
+      "typNs": null,
+      "maxNs": 20,
+      "conditions": "Am2942PC, DC: 0..70 C, VCC 4.75..5.25 V, CL 50 pF, measured at 1.5 V; guaranteed (table I.B)"
+    },
+    {
+      "from": "/WCI",
+      "to": "DONE",
+      "edge": "PLH",
+      "minNs": null,
+      "typNs": null,
+      "maxNs": 46,
+      "conditions": "only in control modes 0 and 1 (note 1); Am2942PC, DC: 0..70 C, VCC 4.75..5.25 V, CL 50 pF, measured at 1.5 V; guaranteed (table I.B)"
+    },
+    {
+      "from": "/WCI",
+      "to": "DONE",
+      "edge": "PHL",
+      "minNs": null,
+      "typNs": null,
+      "maxNs": 46,
+      "conditions": "only in control modes 0 and 1 (note 1); Am2942PC, DC: 0..70 C, VCC 4.75..5.25 V, CL 50 pF, measured at 1.5 V; guaranteed (table I.B)"
+    },
+    {
+      "from": "I0, I1, I2, I3",
+      "to": "D0, D1, D2, D3, D4, D5, D6, D7",
+      "edge": "PLH",
+      "minNs": null,
+      "typNs": null,
+      "maxNs": 37,
+      "conditions": "Am2942PC, DC: 0..70 C, VCC 4.75..5.25 V, CL 50 pF, measured at 1.5 V; guaranteed (table I.B)"
+    },
+    {
+      "from": "I0, I1, I2, I3",
+      "to": "D0, D1, D2, D3, D4, D5, D6, D7",
+      "edge": "PHL",
+      "minNs": null,
+      "typNs": null,
+      "maxNs": 37,
+      "conditions": "Am2942PC, DC: 0..70 C, VCC 4.75..5.25 V, CL 50 pF, measured at 1.5 V; guaranteed (table I.B)"
+    },
+    {
+      "from": "/IE",
+      "to": "D0, D1, D2, D3, D4, D5, D6, D7",
+      "edge": "PLH",
+      "minNs": null,
+      "typNs": null,
+      "maxNs": 37,
+      "conditions": "Am2942PC, DC: 0..70 C, VCC 4.75..5.25 V, CL 50 pF, measured at 1.5 V; guaranteed (table I.B)"
+    },
+    {
+      "from": "/IE",
+      "to": "D0, D1, D2, D3, D4, D5, D6, D7",
+      "edge": "PHL",
+      "minNs": null,
+      "typNs": null,
+      "maxNs": 37,
+      "conditions": "Am2942PC, DC: 0..70 C, VCC 4.75..5.25 V, CL 50 pF, measured at 1.5 V; guaranteed (table I.B)"
+    },
+    {
+      "from": "CLOCK",
+      "to": "/ACO",
+      "edge": "PLH",
+      "minNs": null,
+      "typNs": null,
+      "maxNs": 58,
+      "conditions": "Am2942PC, DC: 0..70 C, VCC 4.75..5.25 V, CL 50 pF, measured at 1.5 V; guaranteed (table I.B)"
+    },
+    {
+      "from": "CLOCK",
+      "to": "/ACO",
+      "edge": "PHL",
+      "minNs": null,
+      "typNs": null,
+      "maxNs": 58,
+      "conditions": "Am2942PC, DC: 0..70 C, VCC 4.75..5.25 V, CL 50 pF, measured at 1.5 V; guaranteed (table I.B)"
+    },
+    {
+      "from": "CLOCK",
+      "to": "/WCO",
+      "edge": "PLH",
+      "minNs": null,
+      "typNs": null,
+      "maxNs": 58,
+      "conditions": "Am2942PC, DC: 0..70 C, VCC 4.75..5.25 V, CL 50 pF, measured at 1.5 V; guaranteed (table I.B)"
+    },
+    {
+      "from": "CLOCK",
+      "to": "/WCO",
+      "edge": "PHL",
+      "minNs": null,
+      "typNs": null,
+      "maxNs": 58,
+      "conditions": "Am2942PC, DC: 0..70 C, VCC 4.75..5.25 V, CL 50 pF, measured at 1.5 V; guaranteed (table I.B)"
+    },
+    {
+      "from": "CLOCK",
+      "to": "DONE",
+      "edge": "PLH",
+      "minNs": null,
+      "typNs": null,
+      "maxNs": 85,
+      "conditions": "only in control modes 0, 1 and 2 (note 2); Am2942PC, DC: 0..70 C, VCC 4.75..5.25 V, CL 50 pF, measured at 1.5 V; guaranteed (table I.B)"
+    },
+    {
+      "from": "CLOCK",
+      "to": "DONE",
+      "edge": "PHL",
+      "minNs": null,
+      "typNs": null,
+      "maxNs": 85,
+      "conditions": "only in control modes 0, 1 and 2 (note 2); Am2942PC, DC: 0..70 C, VCC 4.75..5.25 V, CL 50 pF, measured at 1.5 V; guaranteed (table I.B)"
+    },
+    {
+      "from": "CLOCK",
+      "to": "D0, D1, D2, D3, D4, D5, D6, D7",
+      "edge": "PLH",
+      "minNs": null,
+      "typNs": null,
+      "maxNs": 59,
+      "conditions": "Am2942PC, DC: 0..70 C, VCC 4.75..5.25 V, CL 50 pF, measured at 1.5 V; guaranteed (table I.B)"
+    },
+    {
+      "from": "CLOCK",
+      "to": "D0, D1, D2, D3, D4, D5, D6, D7",
+      "edge": "PHL",
+      "minNs": null,
+      "typNs": null,
+      "maxNs": 59,
+      "conditions": "Am2942PC, DC: 0..70 C, VCC 4.75..5.25 V, CL 50 pF, measured at 1.5 V; guaranteed (table I.B)"
+    },
+    {
+      "from": "/OED",
+      "to": "D0, D1, D2, D3, D4, D5, D6, D7",
+      "edge": "PZX",
+      "minNs": null,
+      "typNs": null,
+      "maxNs": 25,
+      "conditions": "enable time; Am2942PC, DC: 0..70 C, VCC 4.75..5.25 V, CL 50 pF (table I.D)"
+    },
+    {
+      "from": "/OED",
+      "to": "D0, D1, D2, D3, D4, D5, D6, D7",
+      "edge": "PXZ",
+      "minNs": null,
+      "typNs": null,
+      "maxNs": 25,
+      "conditions": "disable time; Am2942PC, DC: 0..70 C, VCC 4.75..5.25 V, CL 5 pF (table I.D)"
+    }
+  ],
+  "timingLimits": [
+    {
+      "what": "setup",
+      "pin": "D0",
+      "ref": "CLOCK rising",
+      "minNs": 24
+    },
+    {
+      "what": "hold",
+      "pin": "D0",
+      "ref": "CLOCK rising",
+      "minNs": 6
+    },
+    {
+      "what": "setup",
+      "pin": "D1",
+      "ref": "CLOCK rising",
+      "minNs": 24
+    },
+    {
+      "what": "hold",
+      "pin": "D1",
+      "ref": "CLOCK rising",
+      "minNs": 6
+    },
+    {
+      "what": "setup",
+      "pin": "D2",
+      "ref": "CLOCK rising",
+      "minNs": 24
+    },
+    {
+      "what": "hold",
+      "pin": "D2",
+      "ref": "CLOCK rising",
+      "minNs": 6
+    },
+    {
+      "what": "setup",
+      "pin": "D3",
+      "ref": "CLOCK rising",
+      "minNs": 24
+    },
+    {
+      "what": "hold",
+      "pin": "D3",
+      "ref": "CLOCK rising",
+      "minNs": 6
+    },
+    {
+      "what": "setup",
+      "pin": "D4",
+      "ref": "CLOCK rising",
+      "minNs": 24
+    },
+    {
+      "what": "hold",
+      "pin": "D4",
+      "ref": "CLOCK rising",
+      "minNs": 6
+    },
+    {
+      "what": "setup",
+      "pin": "D5",
+      "ref": "CLOCK rising",
+      "minNs": 24
+    },
+    {
+      "what": "hold",
+      "pin": "D5",
+      "ref": "CLOCK rising",
+      "minNs": 6
+    },
+    {
+      "what": "setup",
+      "pin": "D6",
+      "ref": "CLOCK rising",
+      "minNs": 24
+    },
+    {
+      "what": "hold",
+      "pin": "D6",
+      "ref": "CLOCK rising",
+      "minNs": 6
+    },
+    {
+      "what": "setup",
+      "pin": "D7",
+      "ref": "CLOCK rising",
+      "minNs": 24
+    },
+    {
+      "what": "hold",
+      "pin": "D7",
+      "ref": "CLOCK rising",
+      "minNs": 6
+    },
+    {
+      "what": "setup",
+      "pin": "I0",
+      "ref": "CLOCK rising",
+      "minNs": 46
+    },
+    {
+      "what": "hold",
+      "pin": "I0",
+      "ref": "CLOCK rising",
+      "minNs": 5
+    },
+    {
+      "what": "setup",
+      "pin": "I1",
+      "ref": "CLOCK rising",
+      "minNs": 46
+    },
+    {
+      "what": "hold",
+      "pin": "I1",
+      "ref": "CLOCK rising",
+      "minNs": 5
+    },
+    {
+      "what": "setup",
+      "pin": "I2",
+      "ref": "CLOCK rising",
+      "minNs": 46
+    },
+    {
+      "what": "hold",
+      "pin": "I2",
+      "ref": "CLOCK rising",
+      "minNs": 5
+    },
+    {
+      "what": "setup",
+      "pin": "I3",
+      "ref": "CLOCK rising",
+      "minNs": 46
+    },
+    {
+      "what": "hold",
+      "pin": "I3",
+      "ref": "CLOCK rising",
+      "minNs": 5
+    },
+    {
+      "what": "setup",
+      "pin": "/ACI",
+      "ref": "CLOCK rising",
+      "minNs": 30
+    },
+    {
+      "what": "hold",
+      "pin": "/ACI",
+      "ref": "CLOCK rising",
+      "minNs": 4
+    },
+    {
+      "what": "setup",
+      "pin": "/WCI",
+      "ref": "CLOCK rising",
+      "minNs": 30
+    },
+    {
+      "what": "hold",
+      "pin": "/WCI",
+      "ref": "CLOCK rising",
+      "minNs": 3
+    },
+    {
+      "what": "setup",
+      "pin": "/IE",
+      "ref": "CLOCK rising",
+      "minNs": 46
+    },
+    {
+      "what": "hold",
+      "pin": "/IE",
+      "ref": "CLOCK rising",
+      "minNs": 5
+    },
+    {
+      "what": "pulse width low",
+      "pin": "CLOCK",
+      "ref": null,
+      "minNs": 23,
+      "text": "minimum clock low time (table I.C)"
+    },
+    {
+      "what": "pulse width high",
+      "pin": "CLOCK",
+      "ref": null,
+      "minNs": 34,
+      "text": "minimum clock high time (table I.C)"
+    },
+    {
+      "what": "clock frequency",
+      "pin": "CLOCK",
+      "minMHz": 17,
+      "typMHz": 25,
+      "text": "table I.C prints 'maximum clock frequency 17 MHz' in the guaranteed commercial table; 25 MHz is the typical count frequency of the first page"
+    }
+  ],
+  "unknown": [
+    "The exact counts at which ACO and WCO are low are not written out: the datasheet says only 'full look-ahead carry generation' and that the carry inputs and outputs allow cascading.",
+    "The contents of the registers and counters at power-on are not stated; the part has no reset pin.",
+    "The highest voltage the pull-up of the open-collector DONE output may go to is not given as a recommended figure (the leakage is measured at 5.5 V; the maximum rating for outputs in the high state is VCC max).",
+    "The switching tables give one figure per path, not one per direction of the output edge; the same figure is entered for both edges. No typical or minimum delays are printed."
+  ],
+  "notes": "The Am2942 is the 22-pin version of the Am2940 with address and data on the same eight lines; instructions 0-7 are the Am2940 instructions. The connection diagram names pin 10 CLOCK; the switching tables call it CP. The instruction enable pin is printed as I with a bar and a subscript E. A 28-pad Chip-Pak (L-28-1) with other pin numbers is on the same page and is not described here.",
+  "behaviour": {
+    "kind": "none",
+    "reason": "A programmable counter pair: 35 stored bits steered by sixteen instructions, four control modes and two carry chains. The datasheet gives it as a function table and words (figures 1, 3 and 4, pages 5-298..5-301) but does not write out when the carry outputs ACO and WCO are low, nor the power-on contents, so a pin-level model would need guesses. The words are in pins[].text, functions and state."
+  }
+}

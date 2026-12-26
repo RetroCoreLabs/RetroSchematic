@@ -1,0 +1,413 @@
+{
+  "catalogFormat": "nd-chip",
+  "catalogFormatVersion": 1,
+  "id": "74194",
+  "family": "74",
+  "title": "4-bit bidirectional universal shift register",
+  "package": "DIP-16",
+  "sources": [
+    {
+      "document": "TI The TTL Data Book for Design Engineers, 2nd ed. 1976, SN54194/SN54LS194A/SN54S194/SN74194/SN74LS194A/SN74S194 (bulletin DL-S 7611866, Mar 1974, rev. Oct 1976)",
+      "url": "https://bitsavers.mirrorservice.org/components/ti/_dataBooks/1976_TI_The_TTL_Data_Book_2ed/07.pdf",
+      "pages": "7-316, 7-317, 7-318, 7-320, 7-323 (PDF pages 315, 316, 317, 319, 322)",
+      "familyUsed": "SN74194"
+    }
+  ],
+  "pins": [
+    {
+      "pin": 16,
+      "name": "VCC",
+      "role": "power",
+      "voltage": "+5 V"
+    },
+    {
+      "pin": 8,
+      "name": "GND",
+      "role": "ground"
+    },
+    {
+      "pin": 1,
+      "name": "CLEAR",
+      "inverted": true,
+      "role": "input",
+      "async": true,
+      "active": "low",
+      "text": "direct overriding clear, active low: sets QA..QD low at once, whatever the other inputs are (function table, page 7-316)"
+    },
+    {
+      "pin": 2,
+      "name": "R",
+      "role": "input",
+      "text": "shift-right serial input (marked R in the logic symbol): goes into QA at the rising clock edge while S0 is high and S1 is low (function table, page 7-316)"
+    },
+    {
+      "pin": 3,
+      "name": "A",
+      "role": "input",
+      "text": "parallel data input A: loaded into QA at the rising clock edge while S0 and S1 are both high (function table, page 7-316)"
+    },
+    {
+      "pin": 4,
+      "name": "B",
+      "role": "input",
+      "text": "parallel data input B: loaded into QB at the rising clock edge while S0 and S1 are both high (function table, page 7-316)"
+    },
+    {
+      "pin": 5,
+      "name": "C",
+      "role": "input",
+      "text": "parallel data input C: loaded into QC at the rising clock edge while S0 and S1 are both high (function table, page 7-316)"
+    },
+    {
+      "pin": 6,
+      "name": "D",
+      "role": "input",
+      "text": "parallel data input D: loaded into QD at the rising clock edge while S0 and S1 are both high (function table, page 7-316)"
+    },
+    {
+      "pin": 7,
+      "name": "L",
+      "role": "input",
+      "text": "shift-left serial input (marked L in the logic symbol): goes into QD at the rising clock edge while S0 is low and S1 is high (function table, page 7-316)"
+    },
+    {
+      "pin": 9,
+      "name": "S0",
+      "role": "input",
+      "text": "mode control: S1,S0 = high,high load; low,high shift right; high,low shift left; low,low do nothing (function table, page 7-316)"
+    },
+    {
+      "pin": 10,
+      "name": "S1",
+      "role": "input",
+      "text": "mode control, see S0; on the SN74194 change S0 and S1 only while CLOCK is high (page 7-316)"
+    },
+    {
+      "pin": 11,
+      "name": "CLOCK",
+      "role": "clock",
+      "edge": "rising",
+      "text": "clock: load or shift on the rising edge (function table, page 7-316)"
+    },
+    {
+      "pin": 15,
+      "name": "QA",
+      "role": "output",
+      "outputType": "totem-pole",
+      "text": "output of stage A (function table, page 7-316)"
+    },
+    {
+      "pin": 14,
+      "name": "QB",
+      "role": "output",
+      "outputType": "totem-pole",
+      "text": "output of stage B (function table, page 7-316)"
+    },
+    {
+      "pin": 13,
+      "name": "QC",
+      "role": "output",
+      "outputType": "totem-pole",
+      "text": "output of stage C (function table, page 7-316)"
+    },
+    {
+      "pin": 12,
+      "name": "QD",
+      "role": "output",
+      "outputType": "totem-pole",
+      "text": "output of stage D (function table, page 7-316)"
+    }
+  ],
+  "functions": [
+    {
+      "output": "15,14,13,12",
+      "formula": "QA..QD = Q[0..3]",
+      "text": "Register bits."
+    }
+  ],
+  "state": {
+    "bits": 4,
+    "changesOn": "rising edge of CLOCK",
+    "rules": [
+      "CLEAR' low: QA..QD = low at once",
+      "CLOCK low (no edge): hold",
+      "S1=H, S0=H: parallel load QA..QD = A..D at the clock edge; the serial inputs do nothing",
+      "S1=L, S0=H: shift right (QA toward QD): QA = R, QB = QAn, QC = QBn, QD = QCn",
+      "S1=H, S0=L: shift left (QD toward QA): QD = L, QC = QDn, QB = QCn, QA = QBn",
+      "S1=L, S0=L: clock inhibited, hold",
+      "SN74194: change the mode inputs only while CLOCK is high"
+    ]
+  },
+  "electrical": {
+    "outputLowMaxCurrentMa": 16,
+    "outputHighMaxCurrentMa": -0.8,
+    "outputMaxVoltageV": null,
+    "inputSchmitt": false,
+    "notes": "SN74194: VCC 4.75-5.25 V, TA 0-70 C."
+  },
+  "timing": [
+    {
+      "from": "/CLEAR",
+      "to": "QA, QB, QC, QD",
+      "edge": "PHL",
+      "minNs": null,
+      "typNs": 19,
+      "maxNs": 30,
+      "conditions": "VCC 5 V, TA 25 C, CL 15 pF, RL 400 ohm"
+    },
+    {
+      "from": "CLOCK",
+      "to": "QA, QB, QC, QD",
+      "edge": "PLH",
+      "minNs": null,
+      "typNs": 14,
+      "maxNs": 22,
+      "conditions": "VCC 5 V, TA 25 C, CL 15 pF, RL 400 ohm"
+    },
+    {
+      "from": "CLOCK",
+      "to": "QA, QB, QC, QD",
+      "edge": "PHL",
+      "minNs": null,
+      "typNs": 17,
+      "maxNs": 26,
+      "conditions": "VCC 5 V, TA 25 C, CL 15 pF, RL 400 ohm"
+    }
+  ],
+  "timingLimits": [
+    {
+      "what": "clock frequency",
+      "pin": "CLOCK",
+      "minMHz": 25,
+      "typMHz": 36,
+      "text": "recommended fclock 0 to 25 MHz",
+      "ref": null
+    },
+    {
+      "what": "pulse width",
+      "pin": "CLOCK",
+      "minNs": 20,
+      "ref": null,
+      "text": "width of clock pulse; the page does not say which level"
+    },
+    {
+      "what": "pulse width low",
+      "pin": "/CLEAR",
+      "minNs": 20,
+      "ref": null
+    },
+    {
+      "what": "setup",
+      "pin": "S0",
+      "ref": "CLOCK rising",
+      "minNs": 30,
+      "text": "mode-control setup time"
+    },
+    {
+      "what": "setup",
+      "pin": "S1",
+      "ref": "CLOCK rising",
+      "minNs": 30,
+      "text": "mode-control setup time"
+    },
+    {
+      "what": "setup",
+      "pin": "R",
+      "ref": "CLOCK rising",
+      "minNs": 20,
+      "text": "serial and parallel data setup time"
+    },
+    {
+      "what": "setup",
+      "pin": "L",
+      "ref": "CLOCK rising",
+      "minNs": 20,
+      "text": "serial and parallel data setup time"
+    },
+    {
+      "what": "setup",
+      "pin": "A",
+      "ref": "CLOCK rising",
+      "minNs": 20,
+      "text": "serial and parallel data setup time"
+    },
+    {
+      "what": "setup",
+      "pin": "B",
+      "ref": "CLOCK rising",
+      "minNs": 20,
+      "text": "serial and parallel data setup time"
+    },
+    {
+      "what": "setup",
+      "pin": "C",
+      "ref": "CLOCK rising",
+      "minNs": 20,
+      "text": "serial and parallel data setup time"
+    },
+    {
+      "what": "setup",
+      "pin": "D",
+      "ref": "CLOCK rising",
+      "minNs": 20,
+      "text": "serial and parallel data setup time"
+    },
+    {
+      "what": "setup",
+      "pin": "/CLEAR inactive-state",
+      "ref": "CLOCK rising",
+      "minNs": 25,
+      "text": "from CLEAR going high to the rising clock edge"
+    },
+    {
+      "what": "hold",
+      "pin": "S0",
+      "ref": "CLOCK rising",
+      "minNs": 0,
+      "text": "hold time at any input"
+    },
+    {
+      "what": "hold",
+      "pin": "S1",
+      "ref": "CLOCK rising",
+      "minNs": 0,
+      "text": "hold time at any input"
+    },
+    {
+      "what": "hold",
+      "pin": "R",
+      "ref": "CLOCK rising",
+      "minNs": 0,
+      "text": "hold time at any input"
+    },
+    {
+      "what": "hold",
+      "pin": "L",
+      "ref": "CLOCK rising",
+      "minNs": 0,
+      "text": "hold time at any input"
+    },
+    {
+      "what": "hold",
+      "pin": "A",
+      "ref": "CLOCK rising",
+      "minNs": 0,
+      "text": "hold time at any input"
+    },
+    {
+      "what": "hold",
+      "pin": "B",
+      "ref": "CLOCK rising",
+      "minNs": 0,
+      "text": "hold time at any input"
+    },
+    {
+      "what": "hold",
+      "pin": "C",
+      "ref": "CLOCK rising",
+      "minNs": 0,
+      "text": "hold time at any input"
+    },
+    {
+      "what": "hold",
+      "pin": "D",
+      "ref": "CLOCK rising",
+      "minNs": 0,
+      "text": "hold time at any input"
+    }
+  ],
+  "unknown": [
+    "No minimum propagation delays printed.",
+    "The width of the clock pulse (20 ns) is given without saying whether it is the high or the low part.",
+    "The figures in this file are the SN74194's. The SN74LS194A and SN74S194 on the same pages, and the 74F194, have the same pins and function table but other figures; they are not in this file."
+  ],
+  "notes": "Four modes: load, shift right, shift left, do nothing. The Fairchild 54F/74F194 has the same pins under other names (MR, DSR, P0-P3, DSL, S0, S1, CP, Q3-Q0 on pins 1-7 and 9-15) and the same mode table (Fairchild FAST Data Book 1985, pages 4-132, 4-133).",
+  "behaviour": {
+    "kind": "logic",
+    "source": "7-316, 7-317, 7-318, 7-320, 7-323 (PDF pages 315, 316, 317, 319, 322) - TI The TTL Data Book for Design Engineers",
+    "stored": [
+      {
+        "name": "FA",
+        "kind": "flip-flop",
+        "next": "FA = (S1 AND S0 AND A) OR (NOT S1 AND S0 AND R) OR (S1 AND NOT S0 AND FB) OR (NOT S1 AND NOT S0 AND FA)",
+        "clock": {
+          "pin": "CLOCK",
+          "edge": "rising"
+        },
+        "clear": {
+          "pin": "/CLEAR",
+          "active": "low"
+        },
+        "source": "7-316, 7-317, 7-318, 7-320, 7-323 (PDF pages 315, 316, 317, 319, 322) - TI The TTL Data Book for Design Engineers (function table, page 7-316: load, shift right, shift left, inhibit)"
+      },
+      {
+        "name": "FB",
+        "kind": "flip-flop",
+        "next": "FB = (S1 AND S0 AND B) OR (NOT S1 AND S0 AND FA) OR (S1 AND NOT S0 AND FC) OR (NOT S1 AND NOT S0 AND FB)",
+        "clock": {
+          "pin": "CLOCK",
+          "edge": "rising"
+        },
+        "clear": {
+          "pin": "/CLEAR",
+          "active": "low"
+        },
+        "source": "7-316, 7-317, 7-318, 7-320, 7-323 (PDF pages 315, 316, 317, 319, 322) - TI The TTL Data Book for Design Engineers (function table, page 7-316: load, shift right, shift left, inhibit)"
+      },
+      {
+        "name": "FC",
+        "kind": "flip-flop",
+        "next": "FC = (S1 AND S0 AND C) OR (NOT S1 AND S0 AND FB) OR (S1 AND NOT S0 AND FD) OR (NOT S1 AND NOT S0 AND FC)",
+        "clock": {
+          "pin": "CLOCK",
+          "edge": "rising"
+        },
+        "clear": {
+          "pin": "/CLEAR",
+          "active": "low"
+        },
+        "source": "7-316, 7-317, 7-318, 7-320, 7-323 (PDF pages 315, 316, 317, 319, 322) - TI The TTL Data Book for Design Engineers (function table, page 7-316: load, shift right, shift left, inhibit)"
+      },
+      {
+        "name": "FD",
+        "kind": "flip-flop",
+        "next": "FD = (S1 AND S0 AND D) OR (NOT S1 AND S0 AND FC) OR (S1 AND NOT S0 AND L) OR (NOT S1 AND NOT S0 AND FD)",
+        "clock": {
+          "pin": "CLOCK",
+          "edge": "rising"
+        },
+        "clear": {
+          "pin": "/CLEAR",
+          "active": "low"
+        },
+        "source": "7-316, 7-317, 7-318, 7-320, 7-323 (PDF pages 315, 316, 317, 319, 322) - TI The TTL Data Book for Design Engineers (function table, page 7-316: load, shift right, shift left, inhibit)"
+      }
+    ],
+    "outputs": [
+      {
+        "pin": "QA",
+        "formula": "QA = FA",
+        "type": "totem-pole",
+        "source": "7-316, 7-317, 7-318, 7-320, 7-323 (PDF pages 315, 316, 317, 319, 322) - TI The TTL Data Book for Design Engineers"
+      },
+      {
+        "pin": "QB",
+        "formula": "QB = FB",
+        "type": "totem-pole",
+        "source": "7-316, 7-317, 7-318, 7-320, 7-323 (PDF pages 315, 316, 317, 319, 322) - TI The TTL Data Book for Design Engineers"
+      },
+      {
+        "pin": "QC",
+        "formula": "QC = FC",
+        "type": "totem-pole",
+        "source": "7-316, 7-317, 7-318, 7-320, 7-323 (PDF pages 315, 316, 317, 319, 322) - TI The TTL Data Book for Design Engineers"
+      },
+      {
+        "pin": "QD",
+        "formula": "QD = FD",
+        "type": "totem-pole",
+        "source": "7-316, 7-317, 7-318, 7-320, 7-323 (PDF pages 315, 316, 317, 319, 322) - TI The TTL Data Book for Design Engineers"
+      }
+    ]
+  }
+}

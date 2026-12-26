@@ -2,8 +2,8 @@
   "format": "nd-netlist",
   "formatVersion": 3,
   "file": {
-    "revision": 8,
-    "modified": "2026-12-25T21:37:33Z"
+    "revision": 9,
+    "modified": "2026-12-26T00:09:39Z"
   },
   "sheet": {
     "id": "2A06",
@@ -160,42 +160,49 @@
     },
     {
       "ref": "15D",
-      "type": "74153",
+      "type": "74S153",
       "confidence": "inferred",
       "note": "Placed from the checked boxes on the original pages; the chip type is the one the check comment names.",
       "page": "1"
     },
     {
       "ref": "11C",
-      "type": "74153",
+      "type": "74S153",
       "confidence": "inferred",
       "note": "Placed from the checked boxes on the original pages; the chip type is the one the check comment names.",
       "page": "1"
     },
     {
       "ref": "13C",
-      "type": "74153",
+      "type": "74S153",
       "confidence": "inferred",
       "note": "Placed from the checked boxes on the original pages; the chip type is the one the check comment names.",
       "page": "1"
     },
     {
       "ref": "9C",
-      "type": "74153",
+      "type": "74S153",
       "confidence": "inferred",
       "note": "Placed from the checked boxes on the original pages; the chip type is the one the check comment names.",
       "page": "1"
     },
     {
       "ref": "9D",
-      "type": "74153",
+      "type": "74S153",
       "confidence": "inferred",
       "note": "Placed from the checked boxes on the original pages; the chip type is the one the check comment names.",
       "page": "1"
     },
     {
       "ref": "15C",
-      "type": "74153",
+      "type": "74S153",
+      "confidence": "inferred",
+      "note": "Placed from the checked boxes on the original pages; the chip type is the one the check comment names.",
+      "page": "1"
+    },
+    {
+      "ref": "5D",
+      "type": "74S158",
       "confidence": "inferred",
       "note": "Placed from the checked boxes on the original pages; the chip type is the one the check comment names.",
       "page": "1"
@@ -1029,6 +1036,17 @@
       "ref": "15C",
       "by": "tool",
       "score": 0.492
+    },
+    {
+      "source": 1,
+      "x": 745,
+      "y": 1548,
+      "width": 89,
+      "height": 355,
+      "kind": "chip",
+      "ref": "5D",
+      "by": "tool",
+      "score": 0.754
     }
   ],
   "card": {

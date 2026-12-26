@@ -337,7 +337,11 @@ namespace RetroSchematic.Model
         /// <c>-102</c> or <c>-104</c> by circuit, the pin count from the name.
         /// - A Bourns 4100R DIP of circuit 1 (<c>4116R_001_102</c>):
         /// <c>bourns-4100r-1</c>, the pin count from the name.
-        /// - <c>1N4148</c> and <c>2N3906</c>: their own files, 2 and 3 pins.
+        /// - <c>1N4148</c>, <c>1N4151</c>, <c>2N3906</c>, <c>2N3904</c> and <c>2N2221</c>: their own
+        /// files, 2 pins for a diode and 3 for a transistor.
+        /// - <c>LAMP</c>: <c>lamp</c>, 2 pins.
+        /// - <c>R</c> or <c>C</c> (no value printed on the drawing): <c>resistor</c> or
+        /// <c>capacitor</c>, 2 pins.
         /// - <c>STRAP</c> or <c>STR2</c>: <c>strap</c>, 2 pins.
         /// - <c>TESTPOINT</c>: <c>test-point</c>, 1 pin.
         /// - An LED printed by its colour (<c>YELLOW</c>, <c>RED</c>,
@@ -393,6 +397,22 @@ namespace RetroSchematic.Model
                 case "2N3906":
                     catalogueId = "transistor-2n3906";
                     pinCount = 3;
+                    return true;
+                case "2N3904":
+                    catalogueId = "transistor-2n3904";
+                    pinCount = 3;
+                    return true;
+                case "2N2221":
+                    catalogueId = "transistor-2n2221";
+                    pinCount = 3;
+                    return true;
+                case "1N4151":
+                    catalogueId = "diode-1n4151";
+                    pinCount = 2;
+                    return true;
+                case "LAMP":
+                    catalogueId = "lamp";
+                    pinCount = 2;
                     return true;
                 case "STRAP":
                 case "STR2":

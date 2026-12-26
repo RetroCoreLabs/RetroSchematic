@@ -13,7 +13,9 @@ nav:
       - "25LS2521": src/docs/reference/chips/25LS2521.md
       - "27512": src/docs/reference/chips/27512.md
       - "2764_2": src/docs/reference/chips/2764_2.md
+      - "2942": src/docs/reference/chips/2942.md
       - "3101": src/docs/reference/chips/3101.md
+      - "3341": src/docs/reference/chips/3341.md
       - "6305": src/docs/reference/chips/6305.md
       - "7400": src/docs/reference/chips/7400.md
       - "7401": src/docs/reference/chips/7401.md
@@ -57,10 +59,12 @@ nav:
       - "74173": src/docs/reference/chips/74173.md
       - "74174": src/docs/reference/chips/74174.md
       - "74175": src/docs/reference/chips/74175.md
+      - "74180": src/docs/reference/chips/74180.md
       - "74181": src/docs/reference/chips/74181.md
       - "74182": src/docs/reference/chips/74182.md
       - "74191": src/docs/reference/chips/74191.md
       - "74193": src/docs/reference/chips/74193.md
+      - "74194": src/docs/reference/chips/74194.md
       - "74195": src/docs/reference/chips/74195.md
       - "74198": src/docs/reference/chips/74198.md
       - "74199": src/docs/reference/chips/74199.md
@@ -149,16 +153,19 @@ nav:
       - "74LS148": src/docs/reference/chips/74LS148.md
       - "74LS153": src/docs/reference/chips/74LS153.md
       - "74LS157": src/docs/reference/chips/74LS157.md
+      - "74LS158": src/docs/reference/chips/74LS158.md
       - "74LS161": src/docs/reference/chips/74LS161.md
       - "74LS163": src/docs/reference/chips/74LS163.md
       - "74LS165": src/docs/reference/chips/74LS165.md
       - "74LS175": src/docs/reference/chips/74LS175.md
       - "74LS20": src/docs/reference/chips/74LS20.md
+      - "74LS208": src/docs/reference/chips/74LS208.md
       - "74LS221": src/docs/reference/chips/74LS221.md
       - "74LS240": src/docs/reference/chips/74LS240.md
       - "74LS244": src/docs/reference/chips/74LS244.md
       - "74LS245": src/docs/reference/chips/74LS245.md
       - "74LS257": src/docs/reference/chips/74LS257.md
+      - "74LS266": src/docs/reference/chips/74LS266.md
       - "74LS27": src/docs/reference/chips/74LS27.md
       - "74LS273": src/docs/reference/chips/74LS273.md
       - "74LS32": src/docs/reference/chips/74LS32.md
@@ -167,6 +174,7 @@ nav:
       - "74LS393": src/docs/reference/chips/74LS393.md
       - "74LS461": src/docs/reference/chips/74LS461.md
       - "74LS469": src/docs/reference/chips/74LS469.md
+      - "74LS490": src/docs/reference/chips/74LS490.md
       - "74LS51": src/docs/reference/chips/74LS51.md
       - "74LS54": src/docs/reference/chips/74LS54.md
       - "74LS642_1": src/docs/reference/chips/74LS642_1.md
@@ -182,6 +190,7 @@ nav:
       - "74S132": src/docs/reference/chips/74S132.md
       - "74S133": src/docs/reference/chips/74S133.md
       - "74S157": src/docs/reference/chips/74S157.md
+      - "74S158": src/docs/reference/chips/74S158.md
       - "74S175": src/docs/reference/chips/74S175.md
       - "74S200": src/docs/reference/chips/74S200.md
       - "74S201": src/docs/reference/chips/74S201.md
@@ -190,6 +199,7 @@ nav:
       - "74S258": src/docs/reference/chips/74S258.md
       - "74S260": src/docs/reference/chips/74S260.md
       - "74S280": src/docs/reference/chips/74S280.md
+      - "74S299": src/docs/reference/chips/74S299.md
       - "74S32": src/docs/reference/chips/74S32.md
       - "74S373": src/docs/reference/chips/74S373.md
       - "74S374": src/docs/reference/chips/74S374.md
@@ -217,6 +227,7 @@ nav:
       - "8214": src/docs/reference/chips/8214.md
       - "8551": src/docs/reference/chips/8551.md
       - "8553": src/docs/reference/chips/8553.md
+      - "8578": src/docs/reference/chips/8578.md
       - "8599": src/docs/reference/chips/8599.md
       - "8820": src/docs/reference/chips/8820.md
       - "8831": src/docs/reference/chips/8831.md
@@ -224,6 +235,8 @@ nav:
       - "8835": src/docs/reference/chips/8835.md
       - "8837": src/docs/reference/chips/8837.md
       - "8838": src/docs/reference/chips/8838.md
+      - "9318": src/docs/reference/chips/9318.md
+      - "9403": src/docs/reference/chips/9403.md
       - "AD558": src/docs/reference/chips/AD558.md
       - "AM29864": src/docs/reference/chips/AM29864.md
       - "AM7990": src/docs/reference/chips/AM7990.md
@@ -251,10 +264,12 @@ nav:
       - "TBP24S10": src/docs/reference/chips/TBP24S10.md
       - "TBP24S41": src/docs/reference/chips/TBP24S41.md
       - "TIL113": src/docs/reference/chips/TIL113.md
+      - "TIXL113": src/docs/reference/chips/TIXL113.md
       - "TL061": src/docs/reference/chips/TL061.md
       - "TMM2063P_10": src/docs/reference/chips/TMM2063P_10.md
       - "TMS4030": src/docs/reference/chips/TMS4030.md
       - "TMS6010": src/docs/reference/chips/TMS6010.md
+      - "TMS6011": src/docs/reference/chips/TMS6011.md
       - "VP12": src/docs/reference/chips/VP12.md
       - "VP5": src/docs/reference/chips/VP5.md
       - "Z80A_CPU": src/docs/reference/chips/Z80A_CPU.md

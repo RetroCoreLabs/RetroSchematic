@@ -1,0 +1,481 @@
+{
+  "catalogFormat": "nd-chip",
+  "catalogFormatVersion": 1,
+  "id": "3341",
+  "family": "MOS-memory",
+  "title": "64-word x 4-bit first-in first-out (FIFO) serial memory, MOS",
+  "package": "DIP-16",
+  "sources": [
+    {
+      "document": "Fairchild MOS/CCD Data Book 1975: 3341/3341A 64-word x 4-bit first-in first-out serial memory",
+      "url": "https://www.bitsavers.org/components/fairchild/_dataBooks/1975_Fairchild_MOS_CCD_Data_Book.pdf",
+      "pages": "pdf 52-55 (printed 3-35..3-38)",
+      "familyUsed": "3341DC (commercial, 0..70 C)"
+    }
+  ],
+  "pins": [
+    {
+      "pin": 1,
+      "name": "VGG",
+      "role": "power",
+      "voltage": "-12 V",
+      "text": "-12 V power supply, +-5%"
+    },
+    {
+      "pin": 2,
+      "name": "IR",
+      "role": "output",
+      "outputType": "totem-pole",
+      "text": "Input Ready: high when the first word place is empty and the FIFO can take a word; goes low when a word is entered; stays low while the memory is full"
+    },
+    {
+      "pin": 3,
+      "name": "SI",
+      "role": "input",
+      "text": "Shift In: the data on D0-D3 is entered into the first word place when IR and SI are both high; the word moves on when IR and SI are both low"
+    },
+    {
+      "pin": 4,
+      "name": "D0",
+      "role": "input",
+      "text": "data input 0"
+    },
+    {
+      "pin": 5,
+      "name": "D1",
+      "role": "input",
+      "text": "data input 1"
+    },
+    {
+      "pin": 6,
+      "name": "D2",
+      "role": "input",
+      "text": "data input 2"
+    },
+    {
+      "pin": 7,
+      "name": "D3",
+      "role": "input",
+      "text": "data input 3"
+    },
+    {
+      "pin": 8,
+      "name": "VDD",
+      "role": "ground",
+      "text": "0 V power supply"
+    },
+    {
+      "pin": 9,
+      "name": "MR",
+      "inverted": true,
+      "role": "input",
+      "active": "low",
+      "async": true,
+      "text": "Master Reset: low clears the control logic (the FIFO is then empty); the data outputs Q0-Q3 are not changed by it"
+    },
+    {
+      "pin": 10,
+      "name": "Q3",
+      "role": "output",
+      "outputType": "totem-pole",
+      "text": "data output 3; valid only while OR is high"
+    },
+    {
+      "pin": 11,
+      "name": "Q2",
+      "role": "output",
+      "outputType": "totem-pole",
+      "text": "data output 2; valid only while OR is high"
+    },
+    {
+      "pin": 12,
+      "name": "Q1",
+      "role": "output",
+      "outputType": "totem-pole",
+      "text": "data output 1; valid only while OR is high"
+    },
+    {
+      "pin": 13,
+      "name": "Q0",
+      "role": "output",
+      "outputType": "totem-pole",
+      "text": "data output 0; valid only while OR is high"
+    },
+    {
+      "pin": 14,
+      "name": "OR",
+      "role": "output",
+      "outputType": "totem-pole",
+      "text": "Output Ready: high when a valid word is at Q0-Q3; goes low when the word is taken; stays low while the memory is empty"
+    },
+    {
+      "pin": 15,
+      "name": "SO",
+      "role": "input",
+      "text": "Shift Out: the word at the outputs is taken when OR and SO are both high; the next word moves into the last place when OR and SO are both low"
+    },
+    {
+      "pin": 16,
+      "name": "VSS",
+      "role": "power",
+      "voltage": "+5 V",
+      "text": "+5 V power supply, +-5%"
+    }
+  ],
+  "functions": [
+    {
+      "output": "10-13",
+      "formula": null,
+      "text": "Q0-Q3 give the oldest word in the memory (the word in the last word place). They keep that word until OR and SO are both low, then show the next word if there is one. They are valid only while OR is high."
+    },
+    {
+      "output": "2",
+      "formula": null,
+      "text": "IR is high when the first word place can take a word. With IR and SI both high the word on D0-D3 is entered and IR goes low; when IR and SI are both low the word moves to the second place if that is empty, and IR goes high again. If the memory is full IR stays low."
+    },
+    {
+      "output": "14",
+      "formula": null,
+      "text": "OR goes high when a word has reached the last word place. With OR and SO both high OR goes low; when OR and SO are both low the word in the place before (if it is full) moves into the last place and OR goes high again. If the memory is empty OR stays low."
+    }
+  ],
+  "state": {
+    "bits": 256,
+    "organisation": "64 words of 4 bits, first in first out; the block diagram draws a FIFO input stage, a 62-word x 4-bit main register and a FIFO output stage",
+    "type": "FIFO serial memory, no clock: input and output are independent",
+    "changesOn": "SI and IR both high (a word enters), SO and OR both high (a word leaves), MR low (reset); words move toward the output by themselves",
+    "rules": [
+      "Entering: the four bits on D0-D3 go into the first word place when IR and SI are both high. IR then goes low. The word stays in the first place until IR and SI are both low; then it moves to the second place if that place is empty, and IR goes high to say a new word can be entered. If the memory is full IR stays low.",
+      "Moving: once a word is in the second place, every full place passes its word to the empty place after it by on-chip control. Words pile up at the output end and empty places move back to the input end.",
+      "Bubble-through time tBT: the time for the first word to go from the input to the output of an empty FIFO, or for the first empty place to go from the output to the input of a full FIFO: 32 us max (3341), 16 us max (3341A). Note 5: when the FIFO is full this is the time from the high-to-low change of OR to the low-to-high change of IR.",
+      "Leaving: when a word has reached the last place OR goes high and the word is at Q0-Q3. The word is taken when OR and SO are both high; OR then goes low, and the outputs keep the word until OR and SO are both low. Then the word of the place before (if it is full) moves into the last place and OR goes high again. If the memory is empty OR stays low.",
+      "Full and empty: IR low for at least tBT means completely full; OR low for at least tBT means completely empty.",
+      "Reset: MR low clears the control logic. When MR goes high again OR stays low, and IR goes high if SI was low. MR does not change Q0-Q3, so the outputs count as valid only while OR is high. MR overrides all other control functions and disables SI and SO while it is low (note 7).",
+      "Joining parts: the expansion drawing (page 3-38) joins parts end to end with OR of one part to SI of the next and IR of the next part to SO of the one before, Q0-Q3 to D0-D3. Its note: Composite Shift In should be low when Master Reset goes high."
+    ]
+  },
+  "electrical": {
+    "outputLowMaxCurrentMa": 1.6,
+    "outputHighMaxCurrentMa": -0.3,
+    "outputMaxVoltageV": null,
+    "inputSchmitt": false,
+    "notes": "DC characteristics (page 3-36), VSS +5 V +-5%, VGG -12 V +-5%, VDD 0 V: VOL 0.4 V max at IOL 1.6 mA; VOH VSS-1.0 V min at IOH 0.3 mA; VIH VSS-1.0 V min; VIL 0.8 V max. Every input (D0-D3, MR, SI, SO) has a switched pull-up to VSS on the chip: a TTL driver need only reach 2.2 V going high (input pull-up initiation voltage 2.0 V max at VSS 4.75 V, 2.2 V max at VSS 5.25 V), and going low it must sink the input barrier current, 1.6 mA max at 2 V, after which the input current drops to the leakage figure, 30 uA max at 0 V. Input high current 250 uA (printed in the MIN column) at VSS-1.0 V. Peak input current voltage point VSS-1.5 V. VGG current 12 mA max, VDD current 45 mA max, power 450 mW max (3341DC and 3341ADC; 16 mA, 60 mA and 600 mW for the 3341DL and 3341DM). Input capacitance 7.0 pF max (data and control lines), MR 15 pF max (3341) or 7.0 pF max (3341A). Absolute maximum: all pins except VDD -20..+0.3 V and VDD -7.0..+0.3 V, both with respect to VSS. Note 6 under the AC table reads '1 TTL load +20 pF'."
+  },
+  "timing": [
+    {
+      "from": "SI",
+      "to": "IR",
+      "edge": "PHL",
+      "minNs": 90,
+      "typNs": 300,
+      "maxNs": 550,
+      "conditions": "Input Ready HIGH time: from the rising edge of IR or SI, whichever comes later, until IR goes low (figure 1, note A); 3341 DC, DL, DM column, VSS +5 V +-5%, VDD 0 V, VGG -12 V +-5%",
+      "symbol": "tIRH"
+    },
+    {
+      "from": "SI",
+      "to": "IR",
+      "edge": "PLH",
+      "minNs": 138,
+      "typNs": 300,
+      "maxNs": 550,
+      "conditions": "Input Ready LOW time: from the falling edge of IR or SI, whichever comes later, until IR goes high (figure 1, note B); 3341 DC, DL, DM column, VSS +5 V +-5%, VDD 0 V, VGG -12 V +-5%",
+      "symbol": "tIRL"
+    },
+    {
+      "from": "SO",
+      "to": "OR",
+      "edge": "PHL",
+      "minNs": 90,
+      "typNs": 300,
+      "maxNs": 500,
+      "conditions": "Output Ready HIGH time: from the rising edge of OR or SO, whichever comes later, until OR goes low (figure 2, note G); 3341 DC, DL, DM column, VSS +5 V +-5%, VDD 0 V, VGG -12 V +-5%",
+      "symbol": "tORH"
+    },
+    {
+      "from": "SO",
+      "to": "OR",
+      "edge": "PLH",
+      "minNs": 170,
+      "typNs": 450,
+      "maxNs": 850,
+      "conditions": "Output Ready LOW time: from the falling edge of OR or SO, whichever comes later, until OR goes high (figure 2, note H); 3341 DC, DL, DM column, VSS +5 V +-5%, VDD 0 V, VGG -12 V +-5%",
+      "symbol": "tORL"
+    },
+    {
+      "from": "SO",
+      "to": "Q0, Q1, Q2, Q3",
+      "edge": "PLH",
+      "minNs": 75,
+      "typNs": null,
+      "maxNs": null,
+      "conditions": "Data Valid after SI or OR: the outputs stay stable at least this long after the falling edge of OR or SO, whichever comes later (figure 2, note J); 3341 DC, DL, DM column, VSS +5 V +-5%, VDD 0 V, VGG -12 V +-5%",
+      "symbol": "tDV"
+    },
+    {
+      "from": "SO",
+      "to": "Q0, Q1, Q2, Q3",
+      "edge": "PHL",
+      "minNs": 75,
+      "typNs": null,
+      "maxNs": null,
+      "conditions": "Data Valid after SI or OR: the outputs stay stable at least this long after the falling edge of OR or SO, whichever comes later (figure 2, note J); 3341 DC, DL, DM column, VSS +5 V +-5%, VDD 0 V, VGG -12 V +-5%",
+      "symbol": "tDV"
+    }
+  ],
+  "timingLimits": [
+    {
+      "what": "pulse width high",
+      "pin": "SI",
+      "ref": null,
+      "minNs": 100,
+      "symbol": "tOVH",
+      "text": "control overlap HIGH time: SI and IR must both be high for this long, counted from the rising edge of IR or SI, whichever comes later (figure 1, note K)"
+    },
+    {
+      "what": "pulse width low",
+      "pin": "SI",
+      "ref": null,
+      "minNs": 100,
+      "symbol": "tOVL",
+      "text": "control overlap LOW time: SI and IR must both be low for this long, counted from the falling edge of IR or SI, whichever comes later (figure 1, note L)"
+    },
+    {
+      "what": "pulse width high",
+      "pin": "SO",
+      "ref": null,
+      "minNs": 100,
+      "symbol": "tOVH",
+      "text": "control overlap HIGH time: SO and OR must both be high for this long (figure 2; note 4: the control signals are IR, SI, OR and SO)"
+    },
+    {
+      "what": "pulse width low",
+      "pin": "SO",
+      "ref": null,
+      "minNs": 100,
+      "symbol": "tOVL",
+      "text": "control overlap LOW time: SO and OR must both be low for this long (figure 2; note 4)"
+    },
+    {
+      "what": "hold",
+      "pin": "D0",
+      "ref": "SI rising",
+      "minNs": 400,
+      "symbol": "tDH",
+      "text": "data input stable time (figure 1); note F: data must be stable for tDH or tIRH, whichever is shorter"
+    },
+    {
+      "what": "hold",
+      "pin": "D1",
+      "ref": "SI rising",
+      "minNs": 400,
+      "symbol": "tDH",
+      "text": "data input stable time (figure 1); note F: data must be stable for tDH or tIRH, whichever is shorter"
+    },
+    {
+      "what": "hold",
+      "pin": "D2",
+      "ref": "SI rising",
+      "minNs": 400,
+      "symbol": "tDH",
+      "text": "data input stable time (figure 1); note F: data must be stable for tDH or tIRH, whichever is shorter"
+    },
+    {
+      "what": "hold",
+      "pin": "D3",
+      "ref": "SI rising",
+      "minNs": 400,
+      "symbol": "tDH",
+      "text": "data input stable time (figure 1); note F: data must be stable for tDH or tIRH, whichever is shorter"
+    },
+    {
+      "what": "delay",
+      "pin": "D0-D3",
+      "ref": "SI rising",
+      "minNs": null,
+      "maxNs": 25,
+      "symbol": "tDD",
+      "text": "data input delay time: the latest the data may become stable after the rising edge of IR or SI, whichever comes later (figure 1, note C)"
+    },
+    {
+      "what": "pulse width low",
+      "pin": "/MR",
+      "ref": null,
+      "minNs": 400,
+      "symbol": "tMRW",
+      "text": "master reset pulse width; note 7: MR overrides all other control functions and disables SI and SO while it resets the control logic"
+    }
+  ],
+  "revisions": [
+    {
+      "revision": "A",
+      "part": "3341A",
+      "sources": [
+        {
+          "document": "Fairchild MOS/CCD Data Book 1975: 3341/3341A 64-word x 4-bit first-in first-out serial memory",
+          "url": "https://www.bitsavers.org/components/fairchild/_dataBooks/1975_Fairchild_MOS_CCD_Data_Book.pdf",
+          "pages": "pdf 54 (printed 3-37), AC characteristics, column 3341A DC",
+          "familyUsed": "3341ADC"
+        }
+      ],
+      "timing": [
+        {
+          "from": "SI",
+          "to": "IR",
+          "edge": "PHL",
+          "minNs": 50,
+          "typNs": null,
+          "maxNs": 400,
+          "conditions": "Input Ready HIGH time: from the rising edge of IR or SI, whichever comes later, until IR goes low (figure 1, note A); 3341A DC column, VSS +5 V +-5%, VDD 0 V, VGG -12 V +-5%",
+          "symbol": "tIRH"
+        },
+        {
+          "from": "SI",
+          "to": "IR",
+          "edge": "PLH",
+          "minNs": 100,
+          "typNs": null,
+          "maxNs": 550,
+          "conditions": "Input Ready LOW time: from the falling edge of IR or SI, whichever comes later, until IR goes high (figure 1, note B); 3341A DC column, VSS +5 V +-5%, VDD 0 V, VGG -12 V +-5%",
+          "symbol": "tIRL"
+        },
+        {
+          "from": "SO",
+          "to": "OR",
+          "edge": "PHL",
+          "minNs": 70,
+          "typNs": null,
+          "maxNs": 450,
+          "conditions": "Output Ready HIGH time: from the rising edge of OR or SO, whichever comes later, until OR goes low (figure 2, note G); 3341A DC column, VSS +5 V +-5%, VDD 0 V, VGG -12 V +-5%",
+          "symbol": "tORH"
+        },
+        {
+          "from": "SO",
+          "to": "OR",
+          "edge": "PLH",
+          "minNs": 70,
+          "typNs": null,
+          "maxNs": 550,
+          "conditions": "Output Ready LOW time: from the falling edge of OR or SO, whichever comes later, until OR goes high (figure 2, note H); 3341A DC column, VSS +5 V +-5%, VDD 0 V, VGG -12 V +-5%",
+          "symbol": "tORL"
+        },
+        {
+          "from": "SO",
+          "to": "Q0, Q1, Q2, Q3",
+          "edge": "PLH",
+          "minNs": 75,
+          "typNs": null,
+          "maxNs": null,
+          "conditions": "Data Valid after SI or OR: the outputs stay stable at least this long after the falling edge of OR or SO, whichever comes later (figure 2, note J); 3341A DC column, VSS +5 V +-5%, VDD 0 V, VGG -12 V +-5%",
+          "symbol": "tDV"
+        },
+        {
+          "from": "SO",
+          "to": "Q0, Q1, Q2, Q3",
+          "edge": "PHL",
+          "minNs": 75,
+          "typNs": null,
+          "maxNs": null,
+          "conditions": "Data Valid after SI or OR: the outputs stay stable at least this long after the falling edge of OR or SO, whichever comes later (figure 2, note J); 3341A DC column, VSS +5 V +-5%, VDD 0 V, VGG -12 V +-5%",
+          "symbol": "tDV"
+        }
+      ],
+      "timingLimits": [
+        {
+          "what": "pulse width high",
+          "pin": "SI",
+          "ref": null,
+          "minNs": 80,
+          "symbol": "tOVH",
+          "text": "control overlap HIGH time: SI and IR must both be high for this long, counted from the rising edge of IR or SI, whichever comes later (figure 1, note K)"
+        },
+        {
+          "what": "pulse width low",
+          "pin": "SI",
+          "ref": null,
+          "minNs": 80,
+          "symbol": "tOVL",
+          "text": "control overlap LOW time: SI and IR must both be low for this long, counted from the falling edge of IR or SI, whichever comes later (figure 1, note L)"
+        },
+        {
+          "what": "pulse width high",
+          "pin": "SO",
+          "ref": null,
+          "minNs": 80,
+          "symbol": "tOVH",
+          "text": "control overlap HIGH time: SO and OR must both be high for this long (figure 2; note 4: the control signals are IR, SI, OR and SO)"
+        },
+        {
+          "what": "pulse width low",
+          "pin": "SO",
+          "ref": null,
+          "minNs": 80,
+          "symbol": "tOVL",
+          "text": "control overlap LOW time: SO and OR must both be low for this long (figure 2; note 4)"
+        },
+        {
+          "what": "hold",
+          "pin": "D0",
+          "ref": "SI rising",
+          "minNs": 200,
+          "symbol": "tDH",
+          "text": "data input stable time (figure 1); note F: data must be stable for tDH or tIRH, whichever is shorter"
+        },
+        {
+          "what": "hold",
+          "pin": "D1",
+          "ref": "SI rising",
+          "minNs": 200,
+          "symbol": "tDH",
+          "text": "data input stable time (figure 1); note F: data must be stable for tDH or tIRH, whichever is shorter"
+        },
+        {
+          "what": "hold",
+          "pin": "D2",
+          "ref": "SI rising",
+          "minNs": 200,
+          "symbol": "tDH",
+          "text": "data input stable time (figure 1); note F: data must be stable for tDH or tIRH, whichever is shorter"
+        },
+        {
+          "what": "hold",
+          "pin": "D3",
+          "ref": "SI rising",
+          "minNs": 200,
+          "symbol": "tDH",
+          "text": "data input stable time (figure 1); note F: data must be stable for tDH or tIRH, whichever is shorter"
+        },
+        {
+          "what": "delay",
+          "pin": "D0-D3",
+          "ref": "SI rising",
+          "minNs": null,
+          "maxNs": 0,
+          "symbol": "tDD",
+          "text": "data input delay time: the latest the data may become stable after the rising edge of IR or SI, whichever comes later (figure 1, note C)"
+        },
+        {
+          "what": "pulse width low",
+          "pin": "/MR",
+          "ref": null,
+          "minNs": 400,
+          "symbol": "tMRW",
+          "text": "master reset pulse width; note 7: MR overrides all other control functions and disables SI and SO while it resets the control logic"
+        }
+      ]
+    }
+  ],
+  "unknown": [
+    "The output circuit is not drawn. The DC table gives a driven high level (VSS-1.0 V at 0.3 mA) and a driven low level (0.4 V at 1.6 mA), so the outputs are written as totem-pole, meaning they drive both ways.",
+    "The output currents are the test currents of the VOH and VOL rows; the datasheet prints no separate recommended maximum.",
+    "tDA, Data Output Available Time, 0 ns min for both parts: figure 2 draws it between the rising edge of OR and the outputs being valid, but no note says which of the two comes first.",
+    "No row of the AC table cites note 6 (1 TTL load + 20 pF), so which figures that load belongs to is not stated.",
+    "The AC table heading prints VGG = 12 V without the minus sign; the DC table and the pin names say -12 V.",
+    "The contents of the memory and the level of Q0-Q3 at power-on are not stated."
+  ],
+  "notes": "One datasheet covers the 3341 and the faster 3341A (1 MHz shift-in and shift-out rate); the pins and the function are the same and only the AC figures differ, which are in the revision A set. The top-level figures are the 3341 DC, DL, DM column. The 3341A differs in MR input capacitance too (7.0 pF against 15 pF).",
+  "behaviour": {
+    "kind": "none",
+    "reason": "A FIFO with no clock: 64 word places that pass words on by themselves, with handshake outputs (IR, OR) whose levels depend on how full the memory is and on the bubble-through time. The datasheet describes this in words and two timing figures (pages 3-36, 3-37); stored bits clocked by a pin, as this format models them, cannot carry it. The words are in pins[].text, functions and state."
+  }
+}

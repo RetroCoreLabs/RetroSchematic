@@ -937,7 +937,7 @@ namespace RetroSchematic.Cli
                 Console.Error.WriteLine($"{path}: {ex.Message}");
                 return 1;
             }
-            bool changed = r.Placed.Count > 0 || r.BoxesTied > 0;
+            bool changed = r.Placed.Count > 0 || r.BoxesTied > 0 || r.Retyped.Count > 0;
             if (changed)
                 e.Save(path);
             for (int i = 0; i < r.Retyped.Count; i++)

@@ -2,8 +2,8 @@
   "format": "nd-netlist",
   "formatVersion": 3,
   "file": {
-    "revision": 8,
-    "modified": "2026-12-25T21:38:29Z"
+    "revision": 9,
+    "modified": "2026-12-26T00:31:53Z"
   },
   "sheet": {
     "id": "2A54",
@@ -181,7 +181,7 @@
     },
     {
       "ref": "16B",
-      "type": "74S114",
+      "type": "74114",
       "confidence": "inferred",
       "note": "Placed from the checked boxes on the original pages; the chip type is the one the check comment names.",
       "page": "1"

@@ -147,6 +147,9 @@ namespace RetroSchematic.Tests
             Assert.That(again.Retyped, Is.EqualTo(new List<string> { "4B: 74153 -> 74S153" }));
             Assert.That(e.FindPart("4B")!.Type, Is.EqualTo("74S153"));
             Assert.That(again.Summary(), Does.Contain("1 given the type the drawing writes"));
+            // one undo step takes the type back to what it was before the run
+            e.Undo();
+            Assert.That(e.FindPart("4B")!.Type, Is.EqualTo("74153"));
             Assert.That(r.Skipped.Count, Is.EqualTo(5));
             Assert.That(r.Skipped[4], Is.EqualTo("14A: no box of it has a chip type, and its comments name more than one"));
             Assert.That(r.Summary(), Does.StartWith("Placed 2 chips from the checked boxes (2 with the chip type the check comment names); 5 positions"));

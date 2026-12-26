@@ -161,6 +161,9 @@ namespace RetroSchematic.Tests
                 "7496|CLEAR", "8831|B_DIS1", "8831|B_DIS2", "8831|A_DIS1", "8831|A_DIS2",
                 "8833|RECEIVER_DISABLE", "8833|DRIVER_DISABLE", "8835|RECEIVER_DISABLE", "8835|DRIVER_DISABLE",
                 "TMS6010|ROD", "TMS6010|SFD",
+                // 2026-12-26: the TMS6011 file is written from the same sheet the TMS6010 pins were
+                // checked on (TI 1975 Semiconductor Memory Data Book, printed pages 152-157)
+                "TMS6011|ROD", "TMS6011|SFD",
             };
             string[] files = Directory.GetFiles(Chips, "*.json");
             Array.Sort(files, StringComparer.Ordinal);

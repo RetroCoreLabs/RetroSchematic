@@ -117,7 +117,8 @@ def chip_pins(ctype):
 PASSIVES = os.path.join(HERE, '..', 'catalog', 'passives')
 _BOURNS_4600 = re.compile(r'^46(\d\d)X_?(101|102|104)_')
 _BOURNS_4100 = re.compile(r'^41(\d\d)R_?0*(1)_')
-_PASSIVE_NAMED = {'1N4148': ('diode-1n4148', 2), '2N3906': ('transistor-2n3906', 3), 'STRAP': ('strap', 2),
+_PASSIVE_NAMED = {'1N4148': ('diode-1n4148', 2), '2N3906': ('transistor-2n3906', 3), '2N3904': ('transistor-2n3904', 3), '2N2221': ('transistor-2n2221', 3), '1N4151': ('diode-1n4151', 2), 'LAMP': ('lamp', 2),
+                  'STRAP': ('strap', 2),
                   'STR2': ('strap', 2), 'TESTPOINT': ('test-point', 1), 'YELLOW': ('led', 2), 'RED': ('led', 2),
                   'GREEN': ('led', 2)}
 

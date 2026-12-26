@@ -2,8 +2,8 @@
   "format": "nd-netlist",
   "formatVersion": 3,
   "file": {
-    "revision": 8,
-    "modified": "2026-12-25T21:38:35Z"
+    "revision": 9,
+    "modified": "2026-12-26T00:31:57Z"
   },
   "sheet": {
     "id": "2A60",
@@ -265,14 +265,14 @@
     },
     {
       "ref": "3A",
-      "type": "74193",
+      "type": "74L193",
       "confidence": "inferred",
       "note": "Placed from the checked boxes on the original pages; the chip type is the one the check comment names.",
       "page": "1"
     },
     {
       "ref": "1A",
-      "type": "74193",
+      "type": "74L193",
       "confidence": "inferred",
       "note": "Placed from the checked boxes on the original pages; the chip type is the one the check comment names.",
       "page": "1"

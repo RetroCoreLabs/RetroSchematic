@@ -1,0 +1,509 @@
+{
+  "catalogFormat": "nd-chip",
+  "catalogFormatVersion": 1,
+  "id": "74LS490",
+  "family": "74LS",
+  "title": "Dual 4-bit decade counter",
+  "package": "DIP-16",
+  "sources": [
+    {
+      "document": "TI The TTL Data Book for Design Engineers, 2nd ed. 1976, section 7 (MSI/LSI data sheets), SN54490/SN54LS490/SN74490/SN74LS490 (bulletin DL-S 7612089, October 1976; pages 7-524, 7-525 marked TENTATIVE DATA)",
+      "url": "https://bitsavers.mirrorservice.org/components/ti/_dataBooks/1976_TI_The_TTL_Data_Book_2ed/07.pdf",
+      "pages": "7-520, 7-521, 7-524, 7-525 (PDF pages 519, 520, 523, 524)",
+      "familyUsed": "SN74LS490"
+    }
+  ],
+  "pins": [
+    {
+      "pin": 1,
+      "name": "1CLOCK",
+      "role": "clock",
+      "edge": "falling",
+      "text": "clock of decade counter 1: the counter steps on the high-to-low edge (block diagram, page 7-521; setup times are given to the falling edge, page 7-524)"
+    },
+    {
+      "pin": 2,
+      "name": "1CLEAR",
+      "role": "input",
+      "async": true,
+      "active": "high",
+      "controls": [
+        "3",
+        "5",
+        "6",
+        "7"
+      ],
+      "text": "direct clear of counter 1, active high: high resets all four outputs low (function table, page 7-520)"
+    },
+    {
+      "pin": 3,
+      "name": "1QA",
+      "role": "output",
+      "outputType": "totem-pole",
+      "text": "output QA of decade counter 1, lowest bit (BCD count sequence, page 7-520)"
+    },
+    {
+      "pin": 4,
+      "name": "1SET-TO-9",
+      "role": "input",
+      "async": true,
+      "active": "high",
+      "controls": [
+        "3",
+        "5",
+        "6",
+        "7"
+      ],
+      "text": "direct set-to-9 of counter 1, active high: high sets QA and QD high, QB and QC low (function table, page 7-520)"
+    },
+    {
+      "pin": 5,
+      "name": "1QB",
+      "role": "output",
+      "outputType": "totem-pole",
+      "text": "output QB of decade counter 1 (BCD count sequence, page 7-520)"
+    },
+    {
+      "pin": 6,
+      "name": "1QC",
+      "role": "output",
+      "outputType": "totem-pole",
+      "text": "output QC of decade counter 1 (BCD count sequence, page 7-520)"
+    },
+    {
+      "pin": 7,
+      "name": "1QD",
+      "role": "output",
+      "outputType": "totem-pole",
+      "text": "output QD of decade counter 1, top bit (BCD count sequence, page 7-520)"
+    },
+    {
+      "pin": 8,
+      "name": "GND",
+      "role": "ground"
+    },
+    {
+      "pin": 9,
+      "name": "2QD",
+      "role": "output",
+      "outputType": "totem-pole",
+      "text": "output QD of decade counter 2, top bit (BCD count sequence, page 7-520)"
+    },
+    {
+      "pin": 10,
+      "name": "2QC",
+      "role": "output",
+      "outputType": "totem-pole",
+      "text": "output QC of decade counter 2 (BCD count sequence, page 7-520)"
+    },
+    {
+      "pin": 11,
+      "name": "2QB",
+      "role": "output",
+      "outputType": "totem-pole",
+      "text": "output QB of decade counter 2 (BCD count sequence, page 7-520)"
+    },
+    {
+      "pin": 12,
+      "name": "2SET-TO-9",
+      "role": "input",
+      "async": true,
+      "active": "high",
+      "controls": [
+        "13",
+        "11",
+        "10",
+        "9"
+      ],
+      "text": "direct set-to-9 of counter 2, active high: high sets QA and QD high, QB and QC low (function table, page 7-520)"
+    },
+    {
+      "pin": 13,
+      "name": "2QA",
+      "role": "output",
+      "outputType": "totem-pole",
+      "text": "output QA of decade counter 2, lowest bit (BCD count sequence, page 7-520)"
+    },
+    {
+      "pin": 14,
+      "name": "2CLEAR",
+      "role": "input",
+      "async": true,
+      "active": "high",
+      "controls": [
+        "13",
+        "11",
+        "10",
+        "9"
+      ],
+      "text": "direct clear of counter 2, active high: high resets all four outputs low (function table, page 7-520)"
+    },
+    {
+      "pin": 15,
+      "name": "2CLOCK",
+      "role": "clock",
+      "edge": "falling",
+      "text": "clock of decade counter 2: the counter steps on the high-to-low edge (block diagram, page 7-521; setup times are given to the falling edge, page 7-524)"
+    },
+    {
+      "pin": 16,
+      "name": "VCC",
+      "role": "power",
+      "voltage": "+5 V"
+    }
+  ],
+  "functions": [
+    {
+      "output": "3,5,6,7",
+      "formula": "1QA..1QD = counter 1 bits",
+      "text": "BCD count 0 to 9, QA least significant."
+    },
+    {
+      "output": "13,11,10,9",
+      "formula": "2QA..2QD = counter 2 bits",
+      "text": "BCD count 0 to 9, QA least significant."
+    }
+  ],
+  "state": {
+    "bits": 8,
+    "changesOn": "falling edge of 1CLOCK / 2CLOCK (each counter separately)",
+    "rules": [
+      "nCLEAR high, nSET-TO-9 low: QA QB QC QD = L L L L at once",
+      "nCLEAR low, nSET-TO-9 high: QA QB QC QD = H L L H at once (count 9)",
+      "nCLEAR low, nSET-TO-9 low: count; QD QC QB QA step 0,1,2,3,4,5,6,7,8,9 and back to 0, one step per falling edge of nCLOCK",
+      "Inside (block diagram): QA toggles on the falling edge of CLOCK, QB on the falling edge of QA while QD is low, QC on the falling edge of QB, QD on the falling edge of QA while QD is high or QB and QC are both high"
+    ]
+  },
+  "electrical": {
+    "outputLowMaxCurrentMa": 8,
+    "outputHighMaxCurrentMa": -0.4,
+    "outputMaxVoltageV": null,
+    "inputSchmitt": false,
+    "notes": "SN74LS490 (page 7-524): VCC 4.75-5.25 V, TA 0-70 C. VOH min 2.7 V, typ 3.4 V. VOL typ 0.25 V, max 0.4 V at 4 mA; typ 0.35 V, max 0.5 V at 8 mA. IIL: clear and set-to-9 -0.4 mA, clock -1.6 mA at 0.4 V. IIH: clear and set-to-9 20 uA, clock 40 uA at 2.7 V. ICC typ 15 mA, max 26 mA. Buffered outputs."
+  },
+  "timing": [
+    {
+      "from": "*CLOCK",
+      "to": "*QA",
+      "edge": "PLH",
+      "minNs": null,
+      "typNs": 12,
+      "maxNs": 20,
+      "conditions": "VCC 5 V, TA 25 C, CL 15 pF, RL 2 kohm"
+    },
+    {
+      "from": "*CLOCK",
+      "to": "*QA",
+      "edge": "PHL",
+      "minNs": null,
+      "typNs": 13,
+      "maxNs": 20,
+      "conditions": "VCC 5 V, TA 25 C, CL 15 pF, RL 2 kohm"
+    },
+    {
+      "from": "*CLOCK",
+      "to": "*QB, *QD",
+      "edge": "PLH",
+      "minNs": null,
+      "typNs": 24,
+      "maxNs": 39,
+      "conditions": "VCC 5 V, TA 25 C, CL 15 pF, RL 2 kohm"
+    },
+    {
+      "from": "*CLOCK",
+      "to": "*QB, *QD",
+      "edge": "PHL",
+      "minNs": null,
+      "typNs": 26,
+      "maxNs": 39,
+      "conditions": "VCC 5 V, TA 25 C, CL 15 pF, RL 2 kohm"
+    },
+    {
+      "from": "*CLOCK",
+      "to": "*QC",
+      "edge": "PLH",
+      "minNs": null,
+      "typNs": 32,
+      "maxNs": 54,
+      "conditions": "VCC 5 V, TA 25 C, CL 15 pF, RL 2 kohm"
+    },
+    {
+      "from": "*CLOCK",
+      "to": "*QC",
+      "edge": "PHL",
+      "minNs": null,
+      "typNs": 36,
+      "maxNs": 54,
+      "conditions": "VCC 5 V, TA 25 C, CL 15 pF, RL 2 kohm"
+    },
+    {
+      "from": "*CLEAR",
+      "to": "*QA, *QB, *QC, *QD",
+      "edge": "PHL",
+      "minNs": null,
+      "typNs": 24,
+      "maxNs": 39,
+      "conditions": "VCC 5 V, TA 25 C, CL 15 pF, RL 2 kohm"
+    },
+    {
+      "from": "*SET-TO-9",
+      "to": "*QA, *QD",
+      "edge": "PLH",
+      "minNs": null,
+      "typNs": 24,
+      "maxNs": 39,
+      "conditions": "VCC 5 V, TA 25 C, CL 15 pF, RL 2 kohm"
+    },
+    {
+      "from": "*SET-TO-9",
+      "to": "*QB, *QC",
+      "edge": "PHL",
+      "minNs": null,
+      "typNs": 20,
+      "maxNs": 36,
+      "conditions": "VCC 5 V, TA 25 C, CL 15 pF, RL 2 kohm"
+    }
+  ],
+  "timingLimits": [
+    {
+      "what": "clock frequency",
+      "pin": "CLOCK",
+      "minMHz": 25,
+      "typMHz": 35,
+      "text": "recommended count frequency 0-25 MHz; fmax min 25, typ 35 MHz"
+    },
+    {
+      "what": "pulse width",
+      "pin": "CLOCK",
+      "minNs": 20,
+      "text": "tw (any input); the level is not stated"
+    },
+    {
+      "what": "pulse width",
+      "pin": "CLEAR",
+      "minNs": 20,
+      "text": "tw (any input); the level is not stated"
+    },
+    {
+      "what": "pulse width",
+      "pin": "SET-TO-9",
+      "minNs": 20,
+      "text": "tw (any input); the level is not stated"
+    },
+    {
+      "what": "setup",
+      "pin": "CLEAR inactive",
+      "ref": "CLOCK falling",
+      "minNs": 25
+    },
+    {
+      "what": "setup",
+      "pin": "SET-TO-9 inactive",
+      "ref": "CLOCK falling",
+      "minNs": 25
+    }
+  ],
+  "unknown": [
+    "What the outputs do while CLEAR and SET-TO-9 of one counter are both high: the function table has no such row.",
+    "No minimum propagation delays printed.",
+    "The switching and electrical pages of the 'LS490 (7-524, 7-525) are marked TENTATIVE DATA.",
+    "The minimum pulse width of 20 ns is given for 'any input' without saying high or low."
+  ],
+  "notes": "Each half is a complete decade counter with one clock: unlike the 7490 there is no separate divide-by-two and divide-by-five input. The stored bits follow the functional block diagram on page 7-521, which gives the BCD count sequence of page 7-520. The same sheet covers the plain SN74490 with the same pin assignment (page 7-520); its figures are on pages 7-522 and 7-523 and are not in this file. The datasheet gives no minimum propagation delays; the path-delay function uses 0 ns for the minimum.",
+  "behaviour": {
+    "kind": "logic",
+    "source": "7-520, 7-521, 7-524, 7-525 (PDF pages 519, 520, 523, 524) - TI The TTL Data Book 2nd ed. 1976",
+    "stored": [
+      {
+        "name": "1FA",
+        "kind": "counter",
+        "next": "1FA = NOT 1FA",
+        "clock": {
+          "pin": "1CLOCK",
+          "edge": "falling"
+        },
+        "set": {
+          "pin": "1SET-TO-9",
+          "active": "high"
+        },
+        "clear": {
+          "pin": "1CLEAR",
+          "active": "high"
+        },
+        "whenSetAndClear": "not stated: the clear/set-to-9 function table has no row with 1CLEAR and 1SET-TO-9 both high",
+        "source": "7-520, 7-521, 7-524, 7-525 (PDF pages 519, 520, 523, 524) - TI The TTL Data Book 2nd ed. 1976 (functional block diagram, page 7-521: flip-flop QA toggles on the falling edge of CLOCK; SET-TO-9 presets it, CLEAR clears it)"
+      },
+      {
+        "name": "1FB",
+        "kind": "counter",
+        "next": "1FB = NOT 1FB",
+        "clock": {
+          "when": "1FA AND NOT 1FD",
+          "edge": "falling"
+        },
+        "async": [
+          {
+            "when": "1CLEAR OR 1SET-TO-9",
+            "value": "0"
+          }
+        ],
+        "source": "7-520, 7-521, 7-524, 7-525 (PDF pages 519, 520, 523, 524) - TI The TTL Data Book 2nd ed. 1976 (functional block diagram, page 7-521: flip-flop QB toggles on the falling edge of QA AND QD-bar; it is cleared by CLEAR or by SET-TO-9)"
+      },
+      {
+        "name": "1FC",
+        "kind": "counter",
+        "next": "1FC = NOT 1FC",
+        "clock": {
+          "when": "1FB",
+          "edge": "falling"
+        },
+        "async": [
+          {
+            "when": "1CLEAR OR 1SET-TO-9",
+            "value": "0"
+          }
+        ],
+        "source": "7-520, 7-521, 7-524, 7-525 (PDF pages 519, 520, 523, 524) - TI The TTL Data Book 2nd ed. 1976 (functional block diagram, page 7-521: flip-flop QC toggles on the falling edge of QB; it is cleared by CLEAR or by SET-TO-9)"
+      },
+      {
+        "name": "1FD",
+        "kind": "counter",
+        "next": "1FD = NOT 1FD",
+        "clock": {
+          "when": "1FA AND (1FD OR (1FB AND 1FC))",
+          "edge": "falling"
+        },
+        "set": {
+          "pin": "1SET-TO-9",
+          "active": "high"
+        },
+        "clear": {
+          "pin": "1CLEAR",
+          "active": "high"
+        },
+        "whenSetAndClear": "not stated: the clear/set-to-9 function table has no row with 1CLEAR and 1SET-TO-9 both high",
+        "source": "7-520, 7-521, 7-524, 7-525 (PDF pages 519, 520, 523, 524) - TI The TTL Data Book 2nd ed. 1976 (functional block diagram, page 7-521: flip-flop QD toggles on the falling edge of QA AND NOT (QB-bar AND QD-bar OR QC-bar AND QD-bar), which is QA AND (QD OR QB AND QC); SET-TO-9 presets it, CLEAR clears it)"
+      },
+      {
+        "name": "2FA",
+        "kind": "counter",
+        "next": "2FA = NOT 2FA",
+        "clock": {
+          "pin": "2CLOCK",
+          "edge": "falling"
+        },
+        "set": {
+          "pin": "2SET-TO-9",
+          "active": "high"
+        },
+        "clear": {
+          "pin": "2CLEAR",
+          "active": "high"
+        },
+        "whenSetAndClear": "not stated: the clear/set-to-9 function table has no row with 2CLEAR and 2SET-TO-9 both high",
+        "source": "7-520, 7-521, 7-524, 7-525 (PDF pages 519, 520, 523, 524) - TI The TTL Data Book 2nd ed. 1976 (functional block diagram, page 7-521: flip-flop QA toggles on the falling edge of CLOCK; SET-TO-9 presets it, CLEAR clears it)"
+      },
+      {
+        "name": "2FB",
+        "kind": "counter",
+        "next": "2FB = NOT 2FB",
+        "clock": {
+          "when": "2FA AND NOT 2FD",
+          "edge": "falling"
+        },
+        "async": [
+          {
+            "when": "2CLEAR OR 2SET-TO-9",
+            "value": "0"
+          }
+        ],
+        "source": "7-520, 7-521, 7-524, 7-525 (PDF pages 519, 520, 523, 524) - TI The TTL Data Book 2nd ed. 1976 (functional block diagram, page 7-521: flip-flop QB toggles on the falling edge of QA AND QD-bar; it is cleared by CLEAR or by SET-TO-9)"
+      },
+      {
+        "name": "2FC",
+        "kind": "counter",
+        "next": "2FC = NOT 2FC",
+        "clock": {
+          "when": "2FB",
+          "edge": "falling"
+        },
+        "async": [
+          {
+            "when": "2CLEAR OR 2SET-TO-9",
+            "value": "0"
+          }
+        ],
+        "source": "7-520, 7-521, 7-524, 7-525 (PDF pages 519, 520, 523, 524) - TI The TTL Data Book 2nd ed. 1976 (functional block diagram, page 7-521: flip-flop QC toggles on the falling edge of QB; it is cleared by CLEAR or by SET-TO-9)"
+      },
+      {
+        "name": "2FD",
+        "kind": "counter",
+        "next": "2FD = NOT 2FD",
+        "clock": {
+          "when": "2FA AND (2FD OR (2FB AND 2FC))",
+          "edge": "falling"
+        },
+        "set": {
+          "pin": "2SET-TO-9",
+          "active": "high"
+        },
+        "clear": {
+          "pin": "2CLEAR",
+          "active": "high"
+        },
+        "whenSetAndClear": "not stated: the clear/set-to-9 function table has no row with 2CLEAR and 2SET-TO-9 both high",
+        "source": "7-520, 7-521, 7-524, 7-525 (PDF pages 519, 520, 523, 524) - TI The TTL Data Book 2nd ed. 1976 (functional block diagram, page 7-521: flip-flop QD toggles on the falling edge of QA AND NOT (QB-bar AND QD-bar OR QC-bar AND QD-bar), which is QA AND (QD OR QB AND QC); SET-TO-9 presets it, CLEAR clears it)"
+      }
+    ],
+    "outputs": [
+      {
+        "pin": "1QA",
+        "formula": "1QA = 1FA",
+        "type": "totem-pole",
+        "source": "7-520, 7-521, 7-524, 7-525 (PDF pages 519, 520, 523, 524) - TI The TTL Data Book 2nd ed. 1976"
+      },
+      {
+        "pin": "1QB",
+        "formula": "1QB = 1FB",
+        "type": "totem-pole",
+        "source": "7-520, 7-521, 7-524, 7-525 (PDF pages 519, 520, 523, 524) - TI The TTL Data Book 2nd ed. 1976"
+      },
+      {
+        "pin": "1QC",
+        "formula": "1QC = 1FC",
+        "type": "totem-pole",
+        "source": "7-520, 7-521, 7-524, 7-525 (PDF pages 519, 520, 523, 524) - TI The TTL Data Book 2nd ed. 1976"
+      },
+      {
+        "pin": "1QD",
+        "formula": "1QD = 1FD",
+        "type": "totem-pole",
+        "source": "7-520, 7-521, 7-524, 7-525 (PDF pages 519, 520, 523, 524) - TI The TTL Data Book 2nd ed. 1976"
+      },
+      {
+        "pin": "2QA",
+        "formula": "2QA = 2FA",
+        "type": "totem-pole",
+        "source": "7-520, 7-521, 7-524, 7-525 (PDF pages 519, 520, 523, 524) - TI The TTL Data Book 2nd ed. 1976"
+      },
+      {
+        "pin": "2QB",
+        "formula": "2QB = 2FB",
+        "type": "totem-pole",
+        "source": "7-520, 7-521, 7-524, 7-525 (PDF pages 519, 520, 523, 524) - TI The TTL Data Book 2nd ed. 1976"
+      },
+      {
+        "pin": "2QC",
+        "formula": "2QC = 2FC",
+        "type": "totem-pole",
+        "source": "7-520, 7-521, 7-524, 7-525 (PDF pages 519, 520, 523, 524) - TI The TTL Data Book 2nd ed. 1976"
+      },
+      {
+        "pin": "2QD",
+        "formula": "2QD = 2FD",
+        "type": "totem-pole",
+        "source": "7-520, 7-521, 7-524, 7-525 (PDF pages 519, 520, 523, 524) - TI The TTL Data Book 2nd ed. 1976"
+      }
+    ]
+  }
+}
