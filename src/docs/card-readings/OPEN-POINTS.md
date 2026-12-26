@@ -448,16 +448,10 @@ Made by `python -I tools/card-readings.py open-points docs/card-readings/<card> 
 - Each driver symbol: the two inputs (12 and 10, or 4 and 6) are joined at a dot on the line from the name; the two pins at the bottom (14 and 15, or 1 and 2) are joined and go to a ground symbol.
 - Supply bars: the bar over R-11D-1 is marked +5V (read). The top ends of R-8B-1, R-8B-2, R-9C-1, R-2A-1, R-4B-1, R-5C-1, R-5C-2 and R-14B-1 are bare bars with no text. They are written on +5V as inferred: it is the same sign as the bar marked +5V, and no other positive supply is named on the page.
 
-## 1045 (CDC_3000_CHANNEL_XMITTERS_AND_RECEIVERS) - reading check: 55 problem(s)
+## 1045 (CDC_3000_CHANNEL_XMITTERS_AND_RECEIVERS) - reading check: 8 problem(s)
 
-- Pins left open: 1A.1, 1B.1, 2A.1, 2B.1, 3A.1, 3B.1, 4C.1, 5C.1, 6B.1, 6C.1, 9C.12, 9C.13, 9E.1, 9E.2, 9E.10, R-2C-1.1
-- Worked out, not read as printed: 30 pins, 38 part types
-- TWO DRAWINGS OF ONE CARD, NOT TWO PAGES OF ONE CIRCUIT. Page 1 (title block 2A45/I, last change line "Paafort pk.pos og term.nr 15.3.74") and page 2 (title block 2A45, one more change line "Pk.pos. og term.nr. endrett 15.11.74") draw the same circuit, wire for wire, with the same circled plug numbers, but with other chip positions (page 1: 1A-6D; page 2: 5A-5E, 9A-9E, 12A-12E, 16A-16E, 1A/B, 1C/D). No wire passes from one page to the other: there are no printed signal names, no page-to-page marks, and every circle number of page 1 is drawn again on page 2. Read together as one card, every plug pin and the positions 5A, 5B, 5C are in two different places: the check reports that, and it cannot be put right from the drawing. Which drawing fits the board is OPEN (page 2 carries the later date).
-- POSITION 1A IS PRINTED AT TWO DIFFERENT CHIPS: over the first line driver (pins 3, 4, 5, 6, 1, 12, 11; to circles 56 and 57) and over the first two line receivers (pins 2, 1, 4, 5 and 11, 12, 9, 8; circles 58, 59, 32 and 62, 63, 33). One of the two prints is wrong; the drawing does not say which (position 4A is printed nowhere on the page, the list counts 5 receiver packs and 10 driver packs, and without a second 1A the page has 4 receiver positions and 9 driver positions). No part line is written for 1A; the pins of both symbols are written as drawn, so pins 1, 11 and 12 of 1A stand in two places and the check reports position 1A. OPEN: needs the board.
-- -5V at the ten line drivers (pin 1 of 1A, 1B, 2A, 2B, 3A, 3B, 4C, 5C, 6C, 6B): the name -5V is printed at two different wires on this page, the output of converter 1D ("-5V for 5 X-mitters + 3 receivers") and the output of converter 6D ("-5V for 5 X-mitters + 2 receivers"), and the page does not say which five drivers hang on which. All ten pins are on the open line. (Page 2 prints the list of positions for each converter, but with the positions of page 2.)
-- 4D pin 6 (output of the gate with inputs 5 and 4): the number is a blot that reads 6 or 8; the same gate prints 5 and 4, and the 7408 gate with pins 4 and 5 has output 6. On the inferred line.
-- H: a 22 ohm resistor hangs from a short bar; its lower end goes to a dot with a diamond and the name H, and on to circle 4. H is printed with no level digit, at this one driving wire and at the bottom pin (5 or 8) of each of the ten receivers; they are joined by the name.
-- The bar over the 22 ohm resistor has NO text on this page (page 2 prints +5V there). The upper end of the resistor is on the open line. The resistor has no printed name and is not in the parts list of this page; it is named R-2C-1 after the single 2C gate drawn under it.
+- Pins left open: 9C.12, 9C.13, 9E.1, 9E.2, 9E.10
+- Worked out, not read as printed: 28 pins, 20 part types
 - TWO DRAWINGS OF ONE CARD, NOT TWO PAGES OF ONE CIRCUIT. Page 1 (title block 2A45/I, last change line "Paafort pk.pos og term.nr 15.3.74") and page 2 (title block 2A45, one more change line "Pk.pos. og term.nr. endrett 15.11.74") draw the same circuit, wire for wire, with the same circled plug numbers, but with other chip positions (page 1: 1A-6D; page 2: 5A-5E, 9A-9E, 12A-12E, 16A-16E, 1A/B, 1C/D). No wire passes from one page to the other: there are no printed signal names, no page-to-page marks, and every circle number of page 1 is drawn again on page 2. Read together as one card, every plug pin and the positions 5A, 5B, 5C are in two different places: the check reports that, and it cannot be put right from the drawing. Which drawing fits the board is OPEN (page 2 carries the later date).
 - This page is faded: many small pin numbers are broken up. A number that could not be read is either worked out from the other printed pins of the SAME gate (inferred line, with a note) or left out (open line or a note). Nothing is taken from page 1.
 - Receiver inputs: the + input carries pin 2 (or 11) and the - input pin 1 (or 12) as printed; the catalogue file 75107 calls pins 1 and 12 the non-inverting inputs. Written as printed.
@@ -620,10 +614,10 @@ Made by `python -I tools/card-readings.py open-points docs/card-readings/<card> 
 - Spare resistor: a 4,7k resistor is drawn from a bare bar to a small open ring with the text 17B6. The page prints "1 stk. BECKMAN 4,7k" under circle 29 and "76 term." beside it. No type or position of that resistor pack is printed apart from the text 17B6, so the pack is not written as a part; the three 4,7k resistors that are drawn on wires (at circles 57, 75 and 54) are written as single resistors R-17D-1, R-19C-1 and R-1A-1, and the spare one is not written.
 - OPEN: whether the four 4,7k resistors are the one Beckman pack at position 17B, and which pack pins they are.
 
-## 1060 (4K_RAM) - reading check: 1 problem(s)
+## 1060 (4K_RAM) - reading check: 0 problem(s)
 
 - Pins left open: 6C.18, 15B.6, 15B.12, 19A.1, R-11A-1.1, R-11A-2.1
-- Worked out, not read as printed: 9 pins, 23 part types
+- Worked out, not read as printed: 9 pins, 24 part types
 - Lines with no pin number, by name. Data in: DI1 6D, DI2 4C, DI3 4D, DI4 2C, DI5 2D, DI6 8D, DI7 8C, DI8 10D, DI9 12C, DI10 12D, DI11 10C, DI12 16C, DI13 14C, DI14 14D, DI15 18C, DI16 16D, DI17 18D (first bottom wire of each). WRITE~ (second bottom wire) and GND (third bottom wire) of all 17. Chip enable (fourth bottom wire): CE1 to 4C, 2C, 8C, 10D, 12D, 10C, 16C, 14C, 18C; CE2 to 6D, 4D, 2D, 8D, 12C, 14D, 16D, 18D. Address: the brace A at each of the 17. Top wires: two short wires up from each of the 17, ending with no text.
 - 6C pin 1: the wire goes up to the text VBB. 6C pin 18: a short wire up with no text at its end: open.
 - 11B: drawn as two boxes (pins 1, 2-10 and pins 12-15). The type in the upper box is smudged and reads 8093 or 8098; the parts list prints "4 - DM 8098" and no 8093, and 3B, 9B, 15B are the other three. Written 8098, on the inferred line.
@@ -873,27 +867,10 @@ Made by `python -I tools/card-readings.py open-points docs/card-readings/<card> 
 - 13B pin 1 is printed YREQ with level digit 1 (a clear upright stroke), where 13C pin 1 is printed XREQ with level digit 0. Nothing else on the page is named YREQ level 1; the gate 3C pin 6 makes YREQ level 0. Written as printed: the net YREQ holds 13B pin 1 alone. OPEN for a person: whether the 1 is a drawing slip for 0.
 - R-11C-2 and R-11C-4 (2,2K) go up from the busy line to a bare bar with no text: left open, not put on +5V.
 
-## 1090 (MPM_CONTROL) - reading check: 12 problem(s)
+## 1090 (MPM_CONTROL) - reading check: 0 problem(s)
 
 - Pins left open: 9D.13, 14D.1, 16A.12, 19D.4, R-6D-1.1, R-7A-1.1
-- Worked out, not read as printed: 19 pins, 25 part types
-- How wires go from place to place on this page: by printed signal names (a name at a wire end, or a name beside an open diamond on a wire) and by circled plug pin numbers. There are no page-to-page marks.
-- Level digits: most are printed as a small ring that the scan has filled to a round blob (REQR, ALBAA, TIMEOUT ...); a 1 is a short upright stroke (CLRE, BUSY, OSC). A round blob is read as 0. Clear open rings: DR at circle 44, BDR, WRITE, BWRITE, and the typed REQA/REQB/REQC/REQD at the inverters 3C.
-- C-14B-1: the first digit of the value is blotted on this page and reads 5 or 6 ("580pF" or "680pF"). The other page (the same drawing in a later print) prints 680pF clearly; written 680PF and marked worked out. The parts list has 220pF and 2200pF and no 680pF.
-- R-19B-1 (the upper of the two resistors at the transistor): its value is blotted and reads 3.3k or 3.9k; the lower one reads 3.3k and the parts list has 2 of 3,3 kohm and no 3,9 kohm. Written 3.3KOHM and marked worked out.
-- R-6D-1 (1k on the REQC line): its upper end is a bare bar with no text. Left open, not put on +5V.
-- On the lines of REQA, REQB (at 6B) and REQD (at 6D) a small U-shaped mark stands on a short stub with a dot on the line, with no text, where the lines of REQR and REQC have a drawn 1k resistor. No part is written for the three marks. The parts list counts 7 of 1 kohm; 4 are drawn as resistors (REQR, REQC, the H source, circle 42). OPEN: whether the three marks are the other three 1k resistors.
-- Each of the five request lines, and each of the five outputs ALBAR, ALBAA, ALBAB, ALBAC, ALBAD, has a short branch that ends in an open diamond with no name. Nothing is written for them.
-- 3C pin 6: the printed number is blotted and reads 5 or 6; the same inverter has input 5, and the 7414 has output 6 for input 5.
-- AR with level digit 0 is printed at two different wires: at plug circle 4, which is on the wire of BAR (circle 8, 17D pin 5), and at the diamond on the output of 17D pin 6. The inputs that carry only the name AR (19D pin 4, 14D pin 1, 9D pin 13) are left open.
-- DR with level digit 0 is printed at two different wires: at plug circle 44, which is on the wire of BDR (circle 52), and at the diamond on the output of 14D pin 8. The input that carries only the name DR (16A pin 12) is left open.
-- The input name at 16A pins 4 and 5 is printed DATALOCK (level 0); the output of 19D pin 6 and the input 10A pin 1 are printed DATLOCK (level 0). Two spellings, so they are not joined; DATALOCK~ has no driver in this reading. OPEN: whether they are one signal.
-- C-14B-1: its upper end goes to a mark of three bars getting shorter upward (a ground symbol drawn upside down), with no text. Put on GND and marked worked out.
-- 19D: pin 1 on top (RESDATA), pin 4 at the bottom (AR, left open), pin 2 carries the text GND.
-- R-7A-1 (1k to the diamond named H): its upper end is a bare bar with no text. Left open.
-- BA16T7~: the name under circle 42; its fifth character reads T or 1 (BA16T7 or BA1617), level digit 0.
-- 19B pin 3: the printed number has a blot on top and reads 3 or 9; the gate has output 1 and input 2, and the 7402 gate with those has input 3.
-- 11D pin 3 (the input named CLRE on the first half): the printed number is blotted and reads 3 or 9. Pin 9 is printed clearly at the other half; of the pins of this half (1, 2, 4, 6 printed) the 74S74 leaves 3 and 5, and the print cannot be a 5.
+- Worked out, not read as printed: 8 pins, 11 part types
 - How wires go from place to place on this page: by printed signal names (a name at a wire end, or a name beside an open diamond on a wire) and by circled plug pin numbers. There are no page-to-page marks.
 - Level digits: most are printed as a small ring that the scan has filled to a round blob (REQR, ALBAA, TIMEOUT ...); a 1 is a short upright stroke (CLRE, BUSY, OSC). A round blob is read as 0. Clear open rings: DR at circle 44, BDR, WRITE, BWRITE, and the typed REQA/REQB/REQC/REQD at the inverters 3C.
 - R-6D-1 (1k on the REQC line): its upper end is a bare bar with no text. Left open, not put on +5V.
@@ -922,18 +899,12 @@ Made by `python -I tools/card-readings.py open-points docs/card-readings/<card> 
 - 2E: +5V is printed at pins 1 and 24. Pins 11 and 14 (joined by a bracket), 12 and 13 are on one rail to a ground symbol. Pins 10 and 15 are joined and go to a name flag printed +12V. OPEN: the 3341 print -12V at pin 1, and no -12V source is drawn; in the catalogue file of VP12 pins 10 and 15 are the minus end of output 1 and 11 and 14 the plus end, which with the plus end grounded gives minus 12 volts. The sign printed at 2E looks like a plus in the scan. The two are written as printed and NOT joined.
 - The supply end of every pull-up resistor (nine 1K and the 10K at 4E) is a bare bar with no text, and no bar on this page carries a text (the +5V at 2E is a text on a wire). Left open. Pin 1 of each resistor = the bar end, pin 2 = the signal end. Capacitors: pin 1 = the signal end, pin 2 = the ground end (C-4E-1: pin 1 on 4E pin 14, pin 2 on pin 15).
 - OPEN (type of 2A): 2A has six one-input symbols 1>2 3>4 5>6 9>8 11>10 13>12, drawn differently from 2B, 6C and 10C (a plain box with one slanted line, no bar). Every 2A output drawn has a 1K resistor to a supply bar, and two outputs (12 and 8) are wired together, which is how open-collector outputs are used. The parts list has no inverter type other than 7414 (4 pk), so 2A is written 7414 from the list only; the drawing itself does not show which inverter it is.
+- 2D and 4D are written 74H55, worked out, on the owner's word (2026-12-26). The parts list prints "2pk 7455". Four data books were read for a plain 7455 (TI TTL Data Book 1976, National 1976, Signetics 1978, Fairchild 1978): each lists the 74H55, three also the 74L55 or 74LS55, none a plain 7455. TI page 5-19 gives the 74H55 inputs A to D on pins 1 to 4, E to H on 10 to 13 and the output on 8, the pins drawn here. The page of card 1077 prints "7455 endr. t. 74H55 2.10.78".
 
-## 1096 (DMA_ADDRESS) - reading check: 4 problem(s)
+## 1096 (DMA_ADDRESS) - reading check: 0 problem(s)
 
 - Pins left open: none
-- Worked out, not read as printed: 0 pins, 23 part types
-- 7B: the type under the box with pins 2, 4, 6, 10 reads 8037 or 8097 (third digit blotted). The other box marked 7B (pins 12, 14, 11, 13, 15) prints 8097 clearly, and the parts list has 8097 and no 8037. Written 8097.
-- 8831 gates: the minus row of a box runs from the upper input (6 or 10) to the upper output (5 or 11), the plus row from the lower input (4 or 12) to the lower output (3 or 13). Both inputs of a box are tied together on the drawing. What the minus and plus rows do is not printed; kind other.
-- 8831 pins 1, 2 and 14, 15: under each box a small frame hangs from two lines; the number left of the frame (1 or 14) belongs to its left line, the number inside (2 or 15) to its right line. The frame goes by a dot to a small ground mark drawn sideways. Both pins are written on GND.
-- 15A: the frames under both 15A boxes are drawn the same way and go to the same ground mark, but NO pin numbers are printed at them. No pins are written for those four lines (they would be 1, 2 and 14, 15 by the other nine chips; that is not printed here).
-- 1D, 1C, 1A, 9D: each LA line passes over the line that joins pins 11, 8, 3 and 1 on its way to pin 7, 4 or 16; the joints of that line are the heavy dots at the wires of pins 8, 3 and 1 (and the corner at pin 11). The LA crossings have no dot: not joined. The joining line of 1D runs on down to the dot at the wire of 1C pin 11, so 1D and 1C share the one 1k resistor drawn under 1C; 1A and 9D have one each.
-- The wire from each latch output (pins 1, 14, 11, 8 of 7D, 7C, 17B) carries a diamond with the LA name and runs on to the output selector pin 3, 6, 13, 10; for 7A the diamond ends the wire, and 9A gets LA8 to LA11 on lines that carry only the name. The LA line to selector pin 3, 6, 13 or 10 touches the bottom of the circle above it (32, 33, 34, 36 ...) with no dot: not joined.
-- 15C pin 12 ends in a diamond with the text "To pins 7 and/or 9 on all DM8831". No pin 7 or 9 is drawn at any 8831 box, and "and/or" does not say which pins of which chip: no 8831 pin is put on this net. OPEN: pins 7 and 9 of the ten 8831.
+- Worked out, not read as printed: 0 pins, 12 part types
 - 7B: the type under the box with pins 2, 4, 6, 10 reads 80, a blotted digit, 7. The other box marked 7B (pins 12, 14, 11, 13, 15) prints 8097 on this page. 3B and 5B: 8097 with rough digits, readable.
 - 8831 gates: the minus row of a box runs from the upper input (6 or 10) to the upper output (5 or 11), the plus row from the lower input (4 or 12) to the lower output (3 or 13). Both inputs of a box are tied together on the drawing. What the minus and plus rows do is not printed; kind other.
 - 8831 pins 1, 2 and 14, 15: under each box a small frame hangs from two lines; the number left of the frame (1 or 14) belongs to its left line, the number inside (2 or 15) to its right line. The frame goes by a dot to a small ground mark drawn sideways. Both pins are written on GND.

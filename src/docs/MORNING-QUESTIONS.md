@@ -455,6 +455,9 @@ carries SN74LS75N at all four places.
 | 7C | ![7C on board D](card-readings/1096/board-photo/1096-7C-photo5-D.jpg)<br>read: SN74LS75N, F 7910 | ![7C on board C](card-readings/1096/board-photo/1096-7C-photo1-C.jpg)<br>read: N7475B, 7510 |
 | 7D | ![7D on board D](card-readings/1096/board-photo/1096-7D-photo5-D.jpg)<br>read: SN74LS75N, F 7910 | ![7D on board C](card-readings/1096/board-photo/1096-7D-photo1-C.jpg)<br>read: SN7475N, 7413 |
 
+**Ronny, 2026-12-26: "Ronny looks first".** Nothing changes until Ronny has looked at the
+cut-outs.
+
 What a yes changes: the four placed chips become 74LS75 (the card is its newest print, D), and
 card 1096 can be written from its reading. `catalog/chips` has `7475.json` and no file for
 74LS75 yet: one is needed first, from a data book page.
@@ -474,6 +477,10 @@ What a yes changes: 15A stays 74132 in the card file, the reading's 15A goes fro
 74132 with the three boards as the reason and the printed `S132` kept in a note, and card 1060
 can be written.
 
+**Ronny, 2026-12-26: "Yes, plain 74132".** Done: the reading has 15A as 74132 with the note;
+card 1060 is written from it (66 parts, 12 gates, 155 nets; `retroschematic check`: 0
+problems). No placed chip changed its type.
+
 ### Card 1054: 16B is a 74118, not the printed 74114
 
 The page and its parts list print 74114. The pin numbers drawn at the box do not fit the 74114
@@ -483,6 +490,9 @@ and fit `74118.json` pin for pin (question 20 and the note of the reading). The 
 | Place | Photo nd-322053-1 |
 |---|---|
 | 16B | ![16B](card-readings/1054/board-photo/1054-16B-photo1-VII.jpg)<br>read: SN74118N, UK 7823 |
+
+**Ronny, 2026-12-26: "Ronny looks first".** Nothing changes until Ronny has looked at the
+cut-out.
 
 What a yes changes: 16B becomes 74118 in the reading and in the card file (marked as read from
 the photo, with the printed 74114 kept in a note), and card 1054 can be written.
@@ -495,6 +505,28 @@ file: 14A carries `F 74132PC` where the card file has 7400; there is a chip at 1
 | 14A | 12A | 14C | 16C |
 |---|---|---|---|
 | ![14A](card-readings/1054/board-photo/1054-14A-photo1-VII.jpg) | ![12A](card-readings/1054/board-photo/1054-12A-photo1-VII.jpg) | ![14C](card-readings/1054/board-photo/1054-14C-photo1-VII.jpg) | ![16C](card-readings/1054/board-photo/1054-16C-photo1-VII.jpg) |
+
+**Ronny, 2026-12-26: "Compare with the drawing".** Done, nothing changed in any file:
+
+| Place | The drawing (2A54, book page 68) | The card file | The photo (board `1054/VII`) |
+|---|---|---|---|
+| 14A | No type printed. Three two-input gates carry 14A, each drawn with a thick bar along the top and one along the bottom, which the six plain 7400 places do not have. The parts list has no line left for it: its `6 pk 7400` are used up by the six plain places. One of the three has a 150 ohm resistor and a 10 uF capacitor between its output and the inputs of the next. The reading leaves the type open. | 7400 (placed from a checked box; the reading does not back it) | A 14-pin chip printed `F 74132PC`, `7835`, `INDONESIA` |
+| 12A | One resistor printed `12A 2,2K`. The parts list prints `2 pk 2,2K BECKMAN` with no places. | no part at 12A (the reading has the single resistor R-12A-1) | A blue 14-pin part; print worn: a date mark `7946` is readable, the type line is not |
+| 14C | One resistor printed `2,2K 14C`. | no part at 14C (the reading has R-14C-1) | A blue 14-pin part of the same look as 12A; no print readable |
+
+What this says, as far as it goes:
+
+- 12A and 14C: the drawing, its parts list and the photo agree that a part sits at each
+  place: the two packs of 2.2 kohm resistors. The card file has no part there because only one
+  resistor of each pack is drawn. That the two blue parts ARE the Beckman packs is worked out
+  from the place and the count, not read: their type print is gone.
+- 14A: on this board the chip is a 74132 (four two-input gates with hysteresis, pins as the
+  7400). The drawing's parts list has no 74132, so the photographed board (version VII, date
+  mark 1978) and the drawing may not be the same version: the card file names no version for
+  the drawing. The 7400 in the card file comes from a checked box and is backed by neither the
+  drawing nor the photo.
+
+Question for Ronny (with the 16B one above): is 14A the 74132 the board carries?
 
 ### Card 1074: the photo does not settle 2A and 2B
 

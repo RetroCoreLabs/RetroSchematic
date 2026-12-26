@@ -34,8 +34,10 @@ run, G last.
   the same page; a card picks a case by writing the type with the maker's case letter
   (`75361P`), and `ChipCases.Apply` gives the file as that case, so no other code knows of
   cases (catalog/chips/FORMAT.md, Cases; `ChipCaseTests`, 7 tests). The reading of card 1060
-  has 16B-C as 75361P and checks with 0 problems; the card is NOT written, because its placed
-  15A is 74132 and the page prints 74S132 (a placed type waits for a board photo). Before the
+  has 16B-C as 75361P and checks with 0 problems; the card was not written then, because its placed
+  15A is 74132 and the page prints 74S132 (a placed type waits for a board photo). Later the
+  same day the chip at 15A was read on three board photos as SN74132N, Ronny said yes, and
+  card 1060 is written (66 parts, 12 gates, 155 nets, check 0 problems). Before the
   answer it read: waiting for Ronny: the maker's page (TI Interface Circuits Data Book 1974, printed 5-15)
   has two cases, 14 pins (J or N) and 8 pins (P), and card 1060 draws the 8-pin one pin for
   pin. The chip format holds one case per file. How a second case is stored is a format

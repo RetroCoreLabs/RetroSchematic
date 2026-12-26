@@ -13,7 +13,7 @@ Work in progress, handed from one machine to another. Everything needed is in th
    are not; run the window suite with a time limit and with test names shown
    (`--logger "console;verbosity=normal"`) to see where it stands.
 2. The readings of every card are in `docs/card-readings/<card>/`. Read and NOT written into
-   card files: 1001, 1060, 1097, 1121, 1074, 1054, 1066, 1068, 1034, and the cards with two
+   card files: 1001, 1097, 1121, 1074, 1054, 1066, 1068, 1034, and the cards with two
    pages 1096, 1090, 1045, 1122. Each waits for an answer from Ronny
    (`docs/MORNING-QUESTIONS.md`, questions 17, 18, 20 and 24). What every reading left open
    is in `docs/card-readings/OPEN-POINTS.md`.
@@ -102,7 +102,7 @@ Read, reading check passes, NOT written into the card file:
 - 1097: four inverter chips (3C, 9A, 13D, 15C) drawn alike; the list has three 7404 and one
   7414 and does not say which. Its reading check shows 56 problems, all for those positions.
 - 1121: 14 gate chips with no type printed and no parts list.
-- 1060: reading check shows 1 problem: the card draws the 75361 as an 8-pin part. The maker's
+- 1060: WRITTEN on 2026-12-26 (66 parts, 12 gates, 155 nets, `retroschematic check` 0 problems), after Ronny said yes to the plain 74132 at 15A read on three board photos. Before that the reading check showed 1 problem: the card draws the 75361 as an 8-pin part. The maker's
   page (TI Interface Circuits Data Book 1974, printed 5-15) has two cases, 14 pins (J or N)
   and 8 pins (P: 1A 1, E 2, 2A 3, GND 4, VCC2 5, 2Y 6, 1Y 7, VCC1 8), and the card draws the
   8-pin one. The chip format holds one case per file: question 17.
@@ -213,8 +213,9 @@ In short:
 - Board photos read on 2026-12-26 (Ronny's rule: a placed chip's type changes only after a
   board photo is read; Ronny chose "an AI session reads, Ronny confirms"): the print on the
   chips of cards 1096 (7A, 17B, 7C, 7D), 1060 (15A) and 1054 (16B) is read, with a cut-out
-  picture of each chip, in `docs/MORNING-QUESTIONS.md` section 28. No card file changed.
-  **Waiting for Ronny's yes or no on each of the three.** Card 1074's photo shows a board that
+  picture of each chip, in `docs/MORNING-QUESTIONS.md` section 28. Ronny's answers the same
+  day: 1060 yes (15A is the plain 74132; the card is written); 1096 and 1054: "Ronny looks
+  first", so **those two wait until Ronny has looked at the cut-outs**. Card 1074's photo shows a board that
   is not built as the drawing is drawn, so 2A and 2B stay open. The chip types that are not
   printed (18, 20) still wait.
 - MSD047 (card 1029, 12A and 10A): by Ronny's answer `catalog/chips/7447.json` answers to the
