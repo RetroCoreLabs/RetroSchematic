@@ -1,0 +1,269 @@
+# Card 1011 IO DATA (NORD-10), sheet 2A11/II, one drawing page (book page 14). Title block: IO DATA 1011/II.
+# Read from the page picture 1011-io-data-files/sources/2A11-p14.png (300 dpi) in enlarged tiles.
+# Names: the small 0 after a name is written as a tilde (BD0~ = BD0 with level digit 0); level digit 1 = no tilde.
+block IO_DATA
+page 1
+
+# ---- chips (every type is printed in or at its box: DM 8831, DM 8820, 74175, (74157) in round brackets) ----
+part 2D 74175 310 1123 90 352
+part 4D 74175 310 1562 90 358
+part 6D 74175 310 2005 90 355
+part 8D 74175 1388 172 90 356
+part 2A 8831 705 1152 88 320
+part 4A 8831 705 1590 88 325
+part 6A 8831 705 2035 88 320
+part 8A 8831 1772 200 88 325
+part 2C 74157 1093 1150 90 350
+part 4C 74157 1093 1587 90 358
+part 6C 74157 1093 2030 90 355
+part 8C 74157 2157 197 88 356
+part 2B 8831 1392 1147 90 323
+part 4B 8831 1392 1587 90 325
+part 6B 8831 1392 2030 90 323
+part 8B 8831 2452 195 91 328
+part 12A 8831 550 205 92 325
+part 12B 8831 551 682 92 323
+part 12C 8831 1390 677 88 323
+part 12D 8831 2245 673 88 325
+part 16A 8831 1922 1147 90 323
+part 16B 8831 1922 1585 90 327
+part 16C 8831 1922 2032 90 323
+part 16D 8831 2725 1147 92 321
+part 14A 8820 882 203 90 327
+part 14B 8820 882 680 90 323
+part 14C 8820 1715 675 88 325
+part 14D 8820 2575 670 90 327
+part 18A 8820 2248 1147 89 321
+part 18B 8820 2248 1585 89 325
+part 18C 8820 2248 2030 89 323
+part 18D 8820 3060 1140 92 325
+
+# ---- the card edge (circled numbers) ----
+part P NORD10-CARD-EDGE
+note The circled numbers are written as pins of P with no connector file: the names printed at circles 4-55 are this card's own (BD0 at 4, BD3 at 10, IB0 at 11, IB12 at 5), not the bus names the file nord10-io-card-backplane gives those pin numbers (BD0 at 10, BIOXE at 11), so the card does not sit in an I/O bus position.
+
+# ---- resistors ----
+part R-2D-1 1KOHM
+part R-2D-2 1KOHM
+part R7 1KOHM
+part R8 1KOHM
+part R-2A-1 1KOHM
+part R-8A-1 1KOHM
+part R-4B-1 1KOHM
+part R-14D-1 1KOHM
+note Resistor pins: pin 1 = the end at the supply bar, pin 2 = the end at the signal wire. The drawing prints no pin numbers for them.
+note R-2D-1 (1K, from a bar printed +5V to the IB0 wire at 2D pin 5) and R-2D-2 (1K, from a bar printed +5V to the IB2 wire at 2D pin 12): each has a name printed beside it that is blotted against the chip outline and reads R5 or R6 (or R8); it is not settled, so they carry automatic names.
+note R7 (1K, from a bar printed +5V to the IB6 wire at 4D pin 12): the name reads R7, the 7 touches the chip outline. R8 (1K, lying, from the IB13 wire at 8B pin 5 to a bar printed +5V): name and value clear.
+note R-2A-1: 1K from a bar printed +5V to the BD0 wire at 2A pin 3. No name printed.
+note R-8A-1: 1K from the BD12 wire at 8A pin 3 up to a bare bar with no text. Its bar end is OPEN.
+note R-4B-1: 1K between 4B pin 5 (IB5, circle 17) and 4B pin 13 (IB6, circle 25). Its lower end has a dot on the IB6 wire. Its upper end is a short thick bar that touches the IB5 wire from below, with no dot. OPEN: whether that bar is a supply bar (a pull-up on IB6, drawn tight against the wire above) or the resistor is joined to IB5. The upper end is left open.
+note R-14D-1: printed 1K ohm, alone at the right of the page beside 14D, from a bar printed +5V to a diamond printed 1. It is named after the nearest chip (14D pins 4 and 10 are on the net 1).
+note At each of the other 14 BD outputs (2A pins 5, 13, 11; 4A pins 3, 5, 13, 11; 6A pins 3, 5, 13, 11; 8A pins 5, 13, 11) the wire has a dot with a short stub up to a small U-shaped mark, and no resistor box. The title block prints "16 motstander a 1K inntegnet" (16 resistors of 1K drawn in, 13.7.73). OPEN: whether each U mark stands for a 1K pull-up like the two drawn at BD0 and BD12. No part is written for them.
+
+# ---- IB bus in: four 74175 latches, clocked by IBS ----
+net IB0~: 2D.5
+net IB1~: 2D.4
+net IB2~: 2D.12
+net IB3~: 2D.13
+net IB4~: 4D.5
+net IB5~: 4D.4
+net IB6~: 4D.12
+net IB7~: 4D.13
+net IB8~: 6D.5
+net IB9~: 6D.4
+net IB10~: 6D.12
+net IB11~: 6D.13
+net IB12~: 8D.5
+net IB13~: 8D.4
+net IB14~: 8D.12
+net IB15~: 8D.13
+net IBS: P.49 2D.9 4D.9 6D.9 8D.9
+net 1: 2D.1 4D.1 6D.1 8D.1
+note IBS (level 1): circle 49 goes to a diamond with no name of its own; IBS (level 1) is printed at pin 9 of 2D, 4D, 6D and 8D. Joined by name.
+
+# ---- latch outputs IBX, to the BD drivers 2A, 4A, 6A, 8A (enabled by LINPUT) ----
+net IBX0~: 2D.7 2A.4
+net IBX1~: 2D.2 2A.6
+net IBX2~: 2D.10 2A.12
+net IBX3~: 2D.15 2A.10
+net IBX4~: 4D.7 4A.4
+net IBX5~: 4D.2 4A.6
+net IBX6~: 4D.10 4A.12
+net IBX7~: 4D.15 4A.10
+net IBX8~: 6D.7 6A.4
+net IBX9~: 6D.2 6A.6
+net IBX10~: 6D.10 6A.12
+net IBX11~: 6D.15 6A.10
+net IBX12~: 8D.7 8A.4
+net IBX13~: 8D.2 8A.6
+net IBX14~: 8D.10 8A.12
+net IBX15~: 8D.15 8A.10
+net LINPUT: P.37 2A.1 2A.15 4A.1 4A.15 6A.1 6A.15 8A.1 8A.15
+note LINPUT (level 1): circle 37 carries the two names LINPUT and, in round brackets, BINPUT (both level 1); its wire goes to 8A pins 1 and 15 and to a diamond with no name. LINPUT (level 1) is printed at pins 1 and 15 of 2A, 4A, 6A. Joined by name; BINPUT is the second name at the circle.
+note The level digit at the diamonds IBX4, IBX5, IBX6 (at 4A) is a small open ring like a c; read as 0, as at every other IBX diamond.
+net GND: 2A.2 2A.14 2A.7 2A.9 4A.2 4A.14 4A.7 4A.9 6A.2 6A.14 6A.7 6A.9 8A.2 8A.14 8A.7 8A.9
+note 2A, 4A, 6A, 8A and 2B, 4B, 6B, 8B: the two pins on top go to the text GND; pins 7 and 9 are joined by a small box and go to a ground symbol. All written as GND.
+note 6A: the two pins on top (to GND) are printed 2 and 15, and the two at the bottom (to LINPUT) are printed 1 and 15, so 15 is printed twice. On 2A, 4A and 8A, drawn the same way, the top pins are 2 and 14. The top right pin of 6A is written as pin 14 (inferred); 6A pin 15 is on LINPUT as printed at the bottom.
+
+# ---- BD bus (circles 4-34, even) and the selectors 2C, 4C, 6C, 8C ----
+net BD0~: 2A.3 P.4 2C.5 R-2A-1.2
+net BD1~: 2A.5 P.6 2C.2
+net BD2~: 2A.13 P.8 2C.11
+net BD3~: 2A.11 P.10 2C.14
+net BD4~: 4A.3 P.12 4C.5
+net BD5~: 4A.5 P.14 4C.2
+net BD6~: 4A.13 P.16 4C.11
+net BD7~: 4A.11 P.18 4C.14
+net BD8~: 6A.3 P.20 6C.5
+net BD9~: 6A.5 P.22 6C.2
+net BD10~: 6A.13 P.24 6C.11
+net BD11~: 6A.11 P.26 6C.14
+net BD12~: 8A.3 P.28 8C.5 R-8A-1.2
+net BD13~: 8A.5 P.30 8C.2
+net BD14~: 8A.13 P.32 8C.11
+net BD15~: 8A.11 P.34 8C.14
+net RBD0~: 2C.6
+net RBD1~: 2C.3
+net RBD2~: 2C.10
+net RBD3~: 2C.13
+net RBD4~: 4C.6
+net RBD5~: 4C.3
+net RBD6~: 4C.10
+net RBD7~: 4C.13
+net RBD8~: 6C.6
+net RBD9~: 6C.3
+net RBD10~: 6C.10
+net RBD11~: 6C.13
+net RBD12~: 8C.6
+net RBD13~: 8C.3
+net RBD14~: 8C.10
+net RBD15~: 8C.13
+net ECON: P.53 2C.1 4C.1 6C.1 8C.1
+net GND: 2C.15 4C.15 6C.15 8C.15
+note ECON (level 1): circle 53 goes to a diamond printed ECON; ECON (level 1) is printed at pin 1 of 2C, 4C, 6C, 8C. Pin 15 of each goes to the text GND.
+
+# ---- selector outputs to the IB drivers 2B, 4B, 6B, 8B (enabled by IORE) ----
+net 2C_7: 2C.7 2B.4
+net 2C_4: 2C.4 2B.6
+net 2C_9: 2C.9 2B.12
+net 2C_12: 2C.12 2B.10
+net 4C_7: 4C.7 4B.4
+net 4C_4: 4C.4 4B.6
+net 4C_9: 4C.9 4B.12
+net 4C_12: 4C.12 4B.10
+net 6C_7: 6C.7 6B.4
+net 6C_4: 6C.4 6B.6
+net 6C_9: 6C.9 6B.12
+net 6C_12: 6C.12 6B.10
+net 8C_7: 8C.7 8B.4
+net 8C_4: 8C.4 8B.6
+net 8C_9: 8C.9 8B.12
+net 8C_12: 8C.12 8B.10
+net IB0~: 2B.3 P.11 R-2D-1.2
+net IB1~: 2B.5 P.19
+net IB2~: 2B.13 P.27 R-2D-2.2
+net IB3~: 2B.11 P.35
+net IB4~: 4B.3 P.9
+net IB5~: 4B.5 P.17
+net IB6~: 4B.13 P.25 R7.2 R-4B-1.2
+net IB7~: 4B.11 P.33
+net IB8~: 6B.3 P.7
+net IB9~: 6B.5 P.15
+net IB10~: 6B.13 P.23
+net IB11~: 6B.11 P.31
+net IB12~: 8B.3 P.5
+net IB13~: 8B.5 P.13 R8.2
+net IB14~: 8B.13 P.21
+net IB15~: 8B.11 P.29
+net IORE~: P.45 2B.1 2B.15 4B.1 4B.15 6B.1 6B.15 8B.1 8B.15
+net GND: 2B.2 2B.14 2B.7 2B.9 4B.2 4B.14 4B.7 4B.9 6B.2 6B.14 6B.7 6B.9 8B.2 8B.14 8B.7 8B.9
+note IORE (level 0): circle 45 carries IORE and, in round brackets under it, INPUT (level 0); the level digit of IORE at the circle is blotted by the circle. Its wire goes to 6B pins 1 and 15 (dot, and a diamond with no name) and, from a dot, up one long wire to dots at 4B pins 1 and 15 and 2B pins 1 and 15. At 8B pins 1 and 15 a diamond is printed IORE (level 0) with (INPUT, level 0) under it: joined by name.
+note The long IORE wire crosses the wires from 4C to 4B pins 4, 6, 12, 10 and from 6C to 6B pins 4, 6, 12, 10. The crossings have no dot of the size of the joints on this page (some show a slight thickening of the ink): not joined.
+note IBn (level 0) is printed at the inputs of the latches and at the circles on the outputs of 2B-8B: joined by name.
+
+# ---- ED line drivers 12A-12D, 16A-16D (enabled by EINPUT) and line receivers 14A-14D, 18A-18D ----
+net IBX0~: 12A.4 12A.6
+net IBX4~: 12A.12 12A.10
+net ED0L~: 12A.3 P.58 14A.3
+net ED0L: 12A.5 P.59 14A.1 14A.2
+net ED4L~: 12A.13 P.66 14A.11
+net ED4L: 12A.11 P.67 14A.13 14A.12
+net RBD0~: 14A.6
+net RBD4~: 14A.8
+net IBX1~: 12B.4 12B.6
+net IBX5~: 12B.12 12B.10
+net ED1L~: 12B.3 P.60 14B.3
+net ED1L: 12B.5 P.61 14B.1 14B.2
+net ED5L~: 12B.13 P.68 14B.11
+net ED5L: 12B.11 P.69 14B.13 14B.12
+net RBD1~: 14B.6
+net RBD5~: 14B.8
+net IBX2~: 12C.4 12C.6
+net IBX6~: 12C.12 12C.10
+net ED2L~: 12C.3 P.62 14C.3
+net ED2L: 12C.5 P.63 14C.1 14C.2
+net ED6L~: 12C.13 P.70 14C.11
+net ED6L: 12C.11 P.71 14C.13 14C.12
+net RBD2~: 14C.6
+net RBD6~: 14C.8
+net IBX3~: 12D.4 12D.6
+net IBX7~: 12D.12 12D.10
+net ED3L~: 12D.3 P.64 14D.3
+net ED3L: 12D.5 P.65 14D.1 14D.2
+net ED7L~: 12D.13 P.72 14D.11
+net ED7L: 12D.11 P.73 14D.13 14D.12
+net RBD3~: 14D.6
+net RBD7~: 14D.8
+net IBX8~: 16A.4 16A.6
+net IBX12~: 16A.12 16A.10
+net ED8L~: 16A.3 P.74 18A.3
+net ED8L: 16A.5 P.75 18A.1 18A.2
+net ED12L~: 16A.13 P.82 18A.11
+net ED12L: 16A.11 P.83 18A.13 18A.12
+net RBD8~: 18A.6
+net RBD12~: 18A.8
+net IBX9: 16B.4 16B.6
+net IBX13~: 16B.12 16B.10
+net ED9L~: 16B.3 P.76 18B.3
+net ED9L: 16B.5 P.77 18B.1 18B.2
+net ED13L~: 16B.13 P.84 18B.11
+net ED13L: 16B.11 P.85 18B.13 18B.12
+net RBD9~: 18B.6
+net RBD13~: 18B.8
+net IBX10~: 16C.4 16C.6
+net IBX14~: 16C.12 16C.10
+net ED10L~: 16C.3 P.78 18C.3
+net ED10L: 16C.5 P.79 18C.1 18C.2
+net ED14L~: 16C.13 P.86 18C.11
+net ED14L: 16C.11 P.87 18C.13 18C.12
+net RBD10~: 18C.6
+net RDB14~: 18C.8
+net IBX11~: 16D.4 16D.6
+net IBX15~: 16D.12 16D.10
+net ED11L~: 16D.3 P.80 18D.3
+net ED11L: 16D.5 P.81 18D.1 18D.2
+net ED15L~: 16D.13 P.88 18D.11
+net ED15L: 16D.11 P.89 18D.13 18D.12
+net RBD11~: 18D.6
+net RBD15~: 18D.8
+net EINPUT: P.41 12A.2 12A.15 12B.2 12B.15 12C.2 12C.15 12D.2 12D.15 16A.2 16A.15 16C.2 16C.15 16D.2 16D.15
+net INPUT: 16B.2 16B.15
+net 1: 12A.7 12B.7 12C.7 12D.7 16A.7 16B.7 16C.7 16D.7 14A.4 14A.10 14B.4 14B.10 14C.4 14C.10 14D.4 14D.10 18A.4 18A.10 18B.4 18B.10 18C.4 18C.10 18D.4 18D.10
+net GND: 12A.1 12A.14 12A.9 12B.1 12B.14 12B.9 12C.1 12C.14 12C.9 12D.1 12D.14 12D.9 16A.1 16A.14 16A.9 16B.1 16B.14 16B.9 16C.1 16C.14 16C.9 16D.1 16D.14 16D.9
+note Each ED pair: the driver output with level 0 (pins 3 and 13) goes through its circle to receiver pin 3 or 11; the output with level 1 (pins 5 and 11) goes through its circle to receiver pin 1 or 13, where a small box joins pin 2 to pin 1 and pin 12 to pin 13 (dot on the wire).
+note EINPUT (level 1): circle 41 goes to a dot; from it one wire to a diamond with no name, one to 12A pins 2 and 15, one down to 12B pins 2 and 15. EINPUT (level 1) is printed at pins 2 and 15 of 12C, 12D, 16A, 16C, 16D: joined by name.
+note 16B pins 2 and 15: the name printed is INPUT (level 1), with no E before it. OPEN: whether it is EINPUT with the E left out. It is kept as its own net INPUT; no other end on the page carries that name with level 1.
+note 16B pins 4 and 6: the name printed is IBX9 with no level digit; the diamond at 6D pin 2 is IBX9 with level 0. The names differ, so 16B pins 4 and 6 are kept as the net IBX9, apart from IBX9~. OPEN: whether the digit is left out.
+note 18C pin 8: the diamond is printed RDB14 (level 0); the input of 8C pin 10 is printed RBD14 (level 0). The names differ, so they are two nets, RDB14~ and RBD14~. OPEN: whether RDB14 is a slip of the pen for RBD14.
+note RBDn (level 0): each receiver output goes to a diamond with the name; the same name is printed at the B input of the selectors. Joined by name.
+note 12A-12D, 16A-16D: the two pins on top (1, 14) go to the text GND; pin 9 goes to a ground symbol; pin 7 goes to a wire printed 1.
+
+# ---- the signal printed 1, and the supply ends of the resistors ----
+net 1: R-14D-1.2
+net +5V: R-2D-1.1 R-2D-2.1 R7.1 R8.1 R-2A-1.1 R-14D-1.1
+note The signal printed as the digit 1 is written as the net 1: the diamond under R-14D-1, pin 1 of the four 74175, pin 7 of the eight ED drivers and pins 4 and 10 of the eight DM 8820. At 2D the 1 stands close after the text +5V of R-2D-1; the wire of pin 1 starts at the 1, not at the bar.
+note No supply pins of the chips are drawn on this page; none are written.
+note Parts list on the page: 4 pk 74157, 4 pk 74175, 8 pk DM8820, 16 pk DM8831, 32 pk, 69 Term. The drawing has those 32 chips and 69 circles (16 BD, 16 IB, 32 ED, and 37, 41, 45, 49, 53).
+
+open R-8A-1.1 R-4B-1.1
+inferred 6A.14

@@ -1,0 +1,426 @@
+# Card 1019 RACK CONTROL 1 (NORD-10), sheet 2A19, revision 1019/IV, one drawing page (book page 23).
+# Read from the page picture 1019-rack-control-1-files/sources/2A19-p23.png (300 dpi) in enlarged tiles.
+# Names: the small 0 after a name is written as a tilde (EBLOCK~ = EBLOCK with level digit 0); level digit 1 = no tilde.
+block RACK_CONTROL_1
+page 1
+
+# ---- chips ----
+# type printed in the box: 2A, 19C (74153), 2B, 2D, 4D, 4C (74S157), 8D (74118)
+part 2A 74153
+part 19C 74153
+part 2B 74S157
+part 2D 74S157
+part 4D 74S157
+part 4C 74S157
+part 8D 74118
+# type from the printed parts list (each symbol kind fits one line of the list)
+part 14A 8820A
+part 14B 8820A
+part 12B 8820A
+part 12A 8820A
+part 14C 8831
+part 16A 8831
+part 16B 8831
+part 10A 7400
+part 10B 7400
+part 8A 7400
+part 8B 7400
+part 6C 7400
+part 8C 7400
+part 10D 7402
+part 2C 7404
+part 4B 7404
+part 12C 7404
+part 12D 7404
+part 6A 7414
+part 6B 7414
+part 4A 7437
+part 10C 7437
+part 6D 7450
+note Parts list on the page: 6 pk 7400, 1 pk 7402, 4 pk 7404, 2 pk 7414, 2 pk 7437, 1 pk 7450, 1 pk 74118, 2 pk 74153, 4 pk 74S157, 4 pk DM8820A, 3 pk DM8831; "30 pk + 1 bryterpakke" (one switch pack).
+note Types from the parts list: plain 2-input box = 7400 (10A, 10B, 8A, 8B, 6C, 8C: six positions, 6 pk); box with a cross = 7402 (10D); inverter box = 7404 (2C, 4B, 12C, 12D); inverter box with the two Schmitt strokes = 7414 (6A, 6B); 2-input box with a pointed end = 7437 (4A, 10C); double AND box with a cross = 7450 (6D); line receiver box with three inputs and a strobe = DM8820A (14A, 14B, 12B, 12A); line driver box with two outputs = DM8831 (14C, 16A, 16B). The drawn pin numbers fit each chip file. These refs are on the inferred line.
+note DM8820A is written 8820A and DM8831 is written 8831.
+
+# ---- the card's edge plug (circled numbers) ----
+part P NORD10-CARD-EDGE
+note Circled numbers 5 to 83. The names at the circles are the card's own (32 = EDE, 33 = IDENT, 35 = GRANT, 37 = IOXE, 58 to 83 = the line signals to the next rack), not the I/O bus names of nord10-io-card-backplane, so no connector file is named. No supply circle is drawn.
+
+# ---- resistors, capacitor, lamps ----
+part R-14A-1 220OHM
+part R-14A-2 220OHM
+part R-14A-3 220OHM
+part R-14A-4 220OHM
+part R-14B-1 220OHM
+part R-14B-2 220OHM
+part R-14B-3 220OHM
+part R-14B-4 220OHM
+part R-12B-1 220OHM
+part R-12B-2 220OHM
+part R-12B-3 220OHM
+part R-12B-4 220OHM
+part R-12A-1 220OHM
+part R-12A-2 220OHM
+part R-12A-3 220OHM
+part R-12A-4 220OHM
+part R-14A-5 1KOHM
+part R-2D-1 1KOHM
+part R-6B-1 1KOHM
+part R-6B-2 1KOHM
+part R-8A-1 1KOHM
+part R-6A-1 1KOHM
+part R-19C-1 220OHM
+part C-19C-1 100PF
+part R-12D-1 270OHM
+part R-12D-2 270OHM
+part R-12D-3 270OHM
+part R-12D-4 270OHM
+part L-12D-1 LAMP
+part L-12D-2 LAMP
+part L-12D-3 LAMP
+part L-12D-4 LAMP
+note The 16 resistors at the line receivers: the value is printed once, "16x220 ohm", at the first one (14A, EI10L); the other 15 are drawn with no value. All 16 are written 220OHM from that text. Each receiver half has two: one from a ground symbol to the L line with level digit 1 (-1, -3 of each chip), one from the text +5V to the L line with level digit 0 (-2, -4).
+note No resistor, capacitor or lamp has a printed name; the names are made from the chip each one serves. Pin 1 of each resistor is the supply end (or the end towards the driver for R-19C-1 and R-12D-n), pin 2 the signal end. Lamp pin 1 = the resistor end, pin 2 = the +5V rail.
+
+# ---- gates ----
+gate 10A/11 nand 13,12>11
+gate 10A/8 nand 10,9>8
+gate 10A/3 nand 2,1>3
+gate 10A/6 nand 4,5>6
+gate 10B/11 nand 13,12>11
+gate 10B/8 nand 10,9>8
+gate 10B/3 nand 1,2>3
+gate 10B/6 nand 4,5>6
+gate 8A/11 nand 13,12>11
+gate 8A/8 nand 10,9>8
+gate 8A/3 nand 2,1>3
+gate 8A/6 nand 5,4>6
+gate 8B/11 nand 13,12>11
+gate 8B/8 nand 10,9>8
+gate 8B/3 nand 2,1>3
+gate 8B/6 nand 5,4>6
+gate 6C/3 nand 1,2>3
+gate 6C/6 nand 4,5>6
+gate 6C/11 nand 12,13>11
+gate 6C/8 nand 9,10>8
+gate 8C/11 nand 12,13>11
+gate 8C/3 nand 1,2>3
+gate 8C/6 nand 4,5>6
+gate 8C/8 nand 9,10>8
+gate 10D/1 nor 2,3>1
+gate 10D/4 nor 5,6>4
+gate 10D/10 nor 8,9>10
+gate 10D/13 nor 11,12>13
+gate 2C/2 not 1>2
+gate 2C/8 not 9>8
+gate 2C/12 not 13>12
+gate 2C/10 not 11>10
+gate 2C/4 not 3>4
+gate 2C/6 not 5>6
+gate 4B/2 not 1>2
+gate 4B/4 not 3>4
+gate 4B/8 not 9>8
+gate 4B/6 not 5>6
+gate 4B/12 not 13>12
+gate 4B/10 not 11>10
+gate 12C/10 not 11>10
+gate 12C/2 not 1>2
+gate 12C/4 not 3>4
+gate 12D/8 not 9>8
+gate 12D/6 not 5>6
+gate 12D/4 not 3>4
+gate 12D/12 not 13>12
+gate 12D/10 not 11>10
+gate 12D/2 not 1>2
+gate 6A/12 not 13>12
+gate 6A/8 not 9>8
+gate 6A/2 not 1>2
+gate 6A/10 not 11>10
+gate 6A/4 not 3>4
+gate 6B/6 not 5>6
+gate 6B/10 not 11>10
+gate 6B/12 not 13>12
+gate 6B/8 not 9>8
+gate 6B/2 not 1>2
+gate 6B/4 not 3>4
+gate 4A/11 nand 12,13>11
+gate 4A/6 nand 5,4>6
+gate 4A/3 nand 1,2>3
+gate 4A/8 nand 9,10>8
+gate 10C/6 nand 4,5>6
+gate 10C/8 nand 10,9>8
+gate 10C/11 nand 12,13>11
+gate 10C/3 nand 1,2>3
+gate 6D/6 and-or-invert 5,4,2,3>6
+gate 6D/8 and-or-invert 9,10,1,13>8
+
+# ---- line receivers from the next rack (left column) ----
+net EI10L: P.72 14A.13 14A.12 R-14A-1.2
+net EI10L~: P.73 14A.11 R-14A-2.2
+net EI10~: 14A.8 10A.13
+net LI10~: 10A.12
+net INT10: 10A.11 P.41
+net EI11L: P.70 14A.1 14A.2 R-14A-3.2
+net EI11L~: P.71 14A.3 R-14A-4.2
+net EI11~: 14A.6 10A.10
+net LI11~: 10A.9
+net INT11: 10A.8 P.43
+net EI12L: P.68 14B.13 14B.12 R-14B-1.2
+net EI12L~: P.69 14B.11 R-14B-2.2
+net EI12~: 14B.8 10B.13
+net LI12~: 10B.12
+net INT12: 10B.11 P.44
+net EI13L: P.66 14B.1 14B.2 R-14B-3.2
+net EI13L~: P.67 14B.3 R-14B-4.2
+net EI13~: 14B.6 10B.10
+net LI13~: 10B.9
+net INT13: 10B.8 P.45
+net EI15L: P.64 12B.13 12B.12 R-12B-1.2
+net EI15L~: P.65 12B.11 R-12B-2.2
+net 12B_8: 12B.8 10B.1
+net LI15~: 10B.2
+net INT15: 10B.3 P.47
+net EREQL: P.62 12B.1 12B.2 R-12B-3.2
+net EREQL~: P.63 12B.3 R-12B-4.2
+net EREQ~: 12B.6 10B.4
+net LREQ~: 10B.5
+net REQ: 10B.6 P.49
+net ECONL: P.60 12A.13 12A.12 R-12A-1.2
+net ECONL~: P.61 12A.11 R-12A-2.2
+net ECON~: 12A.8 10A.2
+net LCON~: 10A.1
+net CON: 10A.3 P.40
+net EINL: P.58 12A.1 12A.2 R-12A-3.2
+net EINL~: P.59 12A.3 R-12A-4.2
+net ECON: 12A.4
+net EIN~: 12A.6 10A.4
+net LIN~: 10A.5
+net IN: 10A.6 P.39
+net GND: R-14A-1.1 R-14A-3.1 R-14B-1.1 R-14B-3.1 R-12B-1.1 R-12B-3.1 R-12A-1.1 R-12A-3.1
+net +5V: R-14A-2.1 R-14A-4.1 R-14B-2.1 R-14B-4.1 R-12B-2.1 R-12B-4.1 R-12A-2.1 R-12A-4.1
+net EBLOCK~: 14A.10 14A.4 14B.10 14B.4 12B.10 12B.4 12A.10 R-14A-5.2
+note Each receiver half: the L line with level digit 1 goes to the minus input and, by a dot, to the pin under it (13 and 12, or 1 and 2); the L line with level digit 0 goes to the plus input (11 or 3). Output 8 or 6 goes to a flag (EI10 ... EIN, level 0) and to a 7400 gate of 10A or 10B, whose other input carries the L name (LI10 ... LIN, level 0).
+note EBLOCK (level 0): one wire with the name joins pin 10 of the upper half and pin 4 of the lower half of 14A, of 14B and of 12B. On 12A the name goes to pin 10 only; pin 4 of 12A carries the name ECON with level digit 1.
+note 12B pin 8 (the EI15 receiver) goes to 10B pin 1 only; no flag and no name is drawn on it (the other seven outputs have a flag). It is named after its pin.
+note Circle 66 at EI13L (level 1): the second digit is blotted and reads 5 or 6; 65 is the clearly printed circle of EI15L (level 0), 64 and 67 are its neighbours. Written 66; P.66 is on the inferred line.
+note Circle 41 at INT10: the second digit is drawn like a J; the circles under it are 43, 44, 45, 47. Written 41; P.41 is on the inferred line.
+note 12A lower half: pin number 1 is faint (a single stroke) above the wire; 2, 3, 4 and 6 are clear.
+
+# ---- line drivers to the next rack ----
+net EIOXE: 16B.4 16B.6
+net EIOXEL: 16B.3 P.76
+net EIOXEL~: 16B.5 P.77
+net GND: 16B.1 16B.2
+net EGRANT: 16B.10 16B.12
+net EGRANTL: 16B.13 P.78
+net EGRANTL~: 16B.11 P.79
+net GND: 16B.14 16B.15
+net EIDENT: 14C.10 14C.12
+net EIDENTL: 14C.13 P.74
+net EIDENTL~: 14C.11 P.75
+net DRY: 16A.4 16A.6
+net EDRYL: 16A.3 P.82
+net EDRYL~: 16A.5 P.83
+net MCL: 16A.10 16A.12
+net EMCL: 16A.13 P.80
+net EMCL~: 16A.11 P.81
+note 14C and both halves of 16A: two legs leave the bottom of the box, are joined and go to a ground symbol; no pin numbers are printed at them, so no pins are written (on 16B the same legs are numbered 1, 2 and 14, 15).
+note 16A lower half: the number at the lower output is blotted (reads 7 or 11); the other pins of that half are 10, 12 and 13, so it is 11. 16A.11 is on the inferred line.
+
+# ---- the five switches and their 1k resistors ----
+net EPRIOR~: R-2D-1.2
+net CB~: 6B.5 R-6B-1.2
+net CB: 6B.6
+net CE~: 6B.11 R-6B-2.2
+net CE: 6B.10
+net BBLOCK~: P.29 R-8A-1.2 8A.13 8A.10 8B.13 8B.10 8B.2 8A.2 8A.5 8B.5
+open R-14A-5.1 R-2D-1.1 R-6B-1.1 R-6B-2.1 R-8A-1.1 R-6A-1.1
+note Five single switches are drawn, each from a ground symbol to a line: EBLOCK (level 0), EPRIOR (level 0), the input of 6B pin 5 (flag CB, level 0), the input of 6B pin 11 (flag CE, level 0) and BBLOCK (level 0). All five are drawn open. No position, lever number or pin number is printed at any of them (the parts list says "+ 1 bryterpakke"), so no switch part is written.
+note Each switch line has a 1k resistor up to a short supply bar with no text (at 6B pin 5 the resistor ends at the top of the page with no bar at all). The supply ends are on the open line: R-14A-5.1 (EBLOCK), R-2D-1.1 (EPRIOR), R-6B-1.1 (CB), R-6B-2.1 (CE), R-8A-1.1 (BBLOCK), R-6A-1.1 (BI10).
+note A table on the page: CB=0 LOCAL IOXE FOR IR10=0, ADD IDENT8=0; CB=1 LOCAL IOXE FOR IR10=1, ADD IDENT8=1; CE=0 EXT IOXE FOR IR10=1, ADD IDENT8=1; CE=1 EXT IOXE FOR IR10=X, NO ADD OF IDENT8.
+
+# ---- bus receivers (Schmitt inverters) and the BBLOCK gates ----
+net BI10~: P.26 6A.13 R-6A-1.2
+net 6A_12: 6A.12 8A.12
+net LI10~: 8A.11
+net BI11~: P.30 6A.9
+net 6A_8: 6A.8 8A.9
+net LI11~: 8A.8
+net BI12~: P.34 6B.13
+net 6B_12: 6B.12 8B.12
+net LI12~: 8B.11
+net BI13~: P.38 6B.9
+net 6B_8: 6B.8 8B.9
+net LI13~: 8B.8
+net BI15~: P.42 6B.1
+net 6B_2: 6B.2 8B.1
+net LI15~: 8B.3
+net BCON~: P.22 6A.1
+net 6A_2: 6A.2 8A.1
+net LCON~: 8A.3
+net BIN~: P.14 6A.11
+net BIN: 6A.10 8A.4
+net LIN~: 8A.6
+net BREQ~: P.46 6B.3
+net 6B_4: 6B.4 8B.4
+net LREQ~: 8B.6
+note BBLOCK (level 0): the switch line, circle 29 and the flag meet in one dot; from it one line runs down the page with a dot at the upper input of each of the eight gates (8A pins 13, 10, 2, 5 and 8B pins 13, 10, 2, 5). The inverter outputs cross that line with no dot.
+note The BI10 gate: the number at the upper input of the 8A gate is blotted (reads 8); output 11 and the other input 12 are clear, so it is 13. The number at the 6A input is drawn like 11; output 12 is clear, and 11 is the clearly printed input of the BIN inverter of 6A, so it is 13. 8A.13 and 6A.13 are on the inferred line.
+note At BI10 a 1k resistor to a supply bar is drawn on the inverter input. At the other seven inputs (BI11, BI12, BI13, BI15, BCON, BIN, BREQ) a short stub with a fork at its top stands on the input line at the same place, with no resistor drawn and no text. OPEN: whether each fork stands for a 1k resistor of its own. No part is written for them.
+
+# ---- IDENT8 ----
+net CB: 6C.1
+net LIDENT: 6C.2
+net 6C_3: 6C.3 6C.12
+net CE~: 6C.4
+net EIDENT: 6C.5
+net 6C_6: 6C.6 6C.13
+net 6C_11: 6C.11 12C.1
+net ID8~: 12C.2 P.55
+
+# ---- interrupt select: 2A, 2B, 2D ----
+net LA0: P.7 2A.14
+net LA1: P.5 2A.2
+net LI13~: 2A.3
+net LI12~: 2A.4
+net LI11~: 2A.5
+net LI10~: 2A.6
+net EI13~: 2A.13
+net EI12~: 2A.12
+net EI11~: 2A.11
+net EI10~: 2A.10
+net 2A_7: 2A.7 2C.1
+net 2C_2: 2C.2 2B.13
+net 2A_9: 2A.9 2C.9
+net 2C_8: 2C.8 2B.10
+net GND: 2A.1 2A.15
+net LID: 2B.2 2D.12
+net EID: 2B.5 2D.9
+net GND: 2B.3 2B.6 2B.15
+net LINT: 2B.14 2B.12 2D.13 2C.11
+net EINT: 2B.11 2B.9 2C.13 2D.11
+net LIDENT: 2B.4
+net EIDENT: 2B.7
+net IDENT~: P.33 2B.1 4B.1
+net 4B_2: 4B.2 4B.3
+net 4B_4: 4B.4 2D.15
+net 2C_12: 2C.12 2D.14
+net 2C_10: 2C.10 2D.10
+net EPRIOR~: 2D.1
+note 2B pin 12 goes to a flag printed LINT with no level digit; the same name with level digit 1 is printed at 2B pin 14. They are written as one signal LINT. 2B pin 9 goes to a flag EINT (level 1), the name at 2B pin 11.
+note Between 2B and 2D: the line from 2B pin 9 has a dot on a vertical line that goes up to 2C pin 13 and down to the EINT flag, with a dot where the line to 2D pin 11 leaves it. The line from 2B pin 12 crosses that vertical with no dot and has a dot on a second vertical, which has a dot where the line to 2D pin 13 leaves it and goes on down to 2C pin 11; it crosses the line to 2D pin 11 with no dot.
+note 2B, 2D, 4D, 4C: the two numbers under the box are 1 and 15, each printed left of its line. 2D and 4C: pin 1 = EPRIOR (level 0), pin 15 = the output of the second 4B inverter.
+note 2D and 4C: only pins 14, 13, 11, 10 (inputs), 12, 9 (outputs), 1 and 15 are drawn. 2A pin 7: the digit is drawn like a 2 with a stroke; 2 is the clearly printed select pin on top of the box, so it is read as 7.
+
+# ---- grant select: 4D, 4C ----
+net LGR: 4D.2 4C.12
+net EGR: 4D.5 4C.9
+net GND: 4D.3 4D.6 4D.15
+net LRQ: 4D.14 4D.12 4C.13 2C.5
+net ERQ: 4D.11 4D.9 2C.3 4C.11
+net LREQ~: 8C.1 8C.2
+net 8C_3: 8C.3 4D.13
+net EREQ: 4B.5
+net 4B_6: 4B.6 4D.10
+net LGRANT: 4D.4 4B.9
+net LGRANT~: 4B.8 P.27
+net EGRANT: 4D.7
+net GRANT~: P.35 4D.1 4B.13
+net 4B_12: 4B.12 4B.11
+net 4B_10: 4B.10 4C.15
+net 2C_4: 2C.4 4C.14
+net 2C_6: 2C.6 4C.10
+net EPRIOR~: 4C.1
+note 4B pin 5: the name at the wire is printed EREQ with no level digit. The receiver output flag is EREQ with level digit 0 (written EREQ~). OPEN: whether the two are one wire. The pin is written on a signal EREQ of its own, as printed.
+note Between 4D and 4C the wires run as between 2B and 2D: 4D pin 9, 2C pin 3, 4C pin 11 and the flag ERQ (level 1) are one wire; 4D pin 12, 4C pin 13, 2C pin 5 and the flag LRQ (level 1) are one wire.
+
+# ---- LA10, ECON, EAE, MAE, EDE, BDE ----
+net LA10: P.15 6A.3
+net LA10~: 6A.4
+net ECON~: 12C.11
+net ECON: 12C.10 10C.5
+net EGRANT: 10C.4
+net EAE~: 10C.6 P.52 10C.10
+net LGRANT: 6C.9
+net LCON~: 8C.12 8C.13
+net 8C_11: 8C.11 6C.10
+net 6C_8: 6C.8 10C.9
+net MAE: 10C.8 P.48
+net BIN: 4A.12
+net BBLOCK~: 4A.13
+net BDE~: 4A.11 P.36
+net EGRANT: 19C.14
+net ECON: R-19C-1.1
+net 19C_2: R-19C-1.2 C-19C-1.1 19C.2
+net GND: C-19C-1.2 19C.5 19C.1 19C.15
+net EIN~: 19C.6 19C.4 19C.3
+net EDE~: 19C.7
+open P.32
+note Circle 32 EDE (level 0) is drawn twice. In the middle of the page a wire with the name EIN (level 0) goes straight to circle 32. At the right 19C pin 7 goes to circle 32. EIN (level 0) is the output of 12A pin 6, so the two drawings would tie two outputs together. The 19C part is in another lettering (typed) than the rest of the page. OPEN: which of the two is on the card of this revision. P.32 is on the open line and 19C pin 7 is alone on EDE~.
+note 19C: a bracket joins pins 6, 4 and 3, with a dot where the EIN (level 0) wire meets it at pin 4. The wire from the ground symbol runs to pin 5 and crosses the bracket with no dot. The number at pin 4 is blotted; it stands between 5 and 3. 19C.4 is on the inferred line.
+note 19C top: pin 14 = EGRANT (level 1); pin 2 = ECON (level 1) through 220 ohm, with 100 pF from pin 2 to a ground symbol.
+note LA10 (level 1): from circle 15 a dot, one branch to 6A pin 3, the other down to a flag with no name printed.
+note 10C pin 6: a dot on the wire to circle 52 (EAE, level 0), with a branch down to 10C pin 10.
+
+# ---- IOXE ----
+net CB: 6D.5
+net LA10: 6D.4 6D.13
+net CB~: 6D.2
+net LA10~: 6D.3
+net 6D_6: 6D.6 10D.3
+net CE: 6D.9 6D.10
+net CE~: 6D.1
+net 6D_8: 6D.8 10D.6
+net IOXE~: P.37 10D.2 10D.5
+net LIOXE: 10D.1
+net EIOXE: 10D.4
+note IOXE (level 0) comes down from circle 37 with a dot at the branch to 10D pin 2 and goes on to 10D pin 5; it crosses the wire from 6D pin 6 to 10D pin 3 with no dot.
+
+# ---- bus drivers ----
+net LIDENT: 4A.5 4A.4
+net BIDENT~: 4A.6 P.8
+net LGRANT: 4A.1 4A.2
+net BGRANT~: 4A.3 P.10
+net LIOXE: 4A.9 4A.10
+net BIOXE~: 4A.8 P.12
+net DRY: P.51 10C.12 10C.13
+net BDRY~: 10C.11 P.50
+net MCL: P.53 10C.1 10C.2
+net BMCL~: 10C.3 P.54
+note DRY (level 1, circle 51) and MCL (level 1, circle 53): each has a dot with a branch down to a flag with no name printed.
+
+# ---- error lamps: 8D ----
+net LIDENT: 8C.4
+net EIDENT: 8C.5
+net 8C_6: 8C.6 8D.6
+net LGRANT: 8C.9
+net EGRANT: 8C.10
+net 8C_8: 8C.8 8D.10
+net LCON~: 10D.8
+net ECON~: 10D.9
+net 10D_10: 10D.10 12D.11
+net 12D_10: 12D.10 8D.12
+net LIN~: 10D.11
+net EIN~: 10D.12
+net 10D_13: 10D.13 12D.1
+net 12D_2: 12D.2 8D.15
+net MCL: 12C.3
+net 12C_4: 12C.4 8D.9
+net 8D_5: 8D.5 12D.9
+net 12D_8: 12D.8 R-12D-1.1
+net R-12D-1_2: R-12D-1.2 L-12D-1.1
+net 8D_11: 8D.11 12D.5
+net 12D_6: 12D.6 R-12D-2.1
+net R-12D-2_2: R-12D-2.2 L-12D-2.1
+net 8D_13: 8D.13 12D.3
+net 12D_4: 12D.4 R-12D-3.1
+net R-12D-3_2: R-12D-3.2 L-12D-3.1
+net 8D_14: 8D.14 12D.13
+net 12D_12: 12D.12 R-12D-4.1
+net R-12D-4_2: R-12D-4.2 L-12D-4.1
+net +5V: L-12D-1.2 L-12D-2.2 L-12D-3.2 L-12D-4.2
+note The names at 8C pins 4, 5, 9 and 10 are printed LIDENT, EIDENT, LGRANT and EGRANT with no level digit; they are written on the signals of those names with level digit 1.
+note The four lamps (circle with a cross) carry the texts IDENT ERROR (L-12D-1, from 8D pin 5), GRANT ERROR (L-12D-2, pin 11), CONNECT ERROR (L-12D-3, pin 13) and INPUT ERROR (L-12D-4, pin 14). Their far ends are on one rail that ends at the text +5V.
+note No supply pins of the chips are drawn on this page; none are written.
+
+inferred 14A 14B 12B 12A 14C 16A 16B 10A 10B 8A 8B 6C 8C 10D 2C 4B 12C 12D 6A 6B 4A 10C 6D
+inferred P.66 P.41 16A.11 8A.13 6A.13 19C.4

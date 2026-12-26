@@ -1,0 +1,363 @@
+# Card 1053 DRIVE CONTROL MODULE (NORD-10), sheet 2A53, one drawing page (book page 67).
+# Read from the page picture 1053-drive-control-module-files/sources/2A53-p67.png (300 dpi) in enlarged tiles.
+# Names: the small 0 after a name is written as a tilde (MODE3~ = MODE 3 with level digit 0); level digit 1 = no tilde.
+# A space in a printed name is written as an underscore (SYSTEM CLEAR = SYSTEM_CLEAR).
+block DRIVE_CONTROL_MODULE
+page 1
+
+# ---- chips with the type printed in or under the box ----
+part 10C 74123
+part 12C 74123
+part 2C 74123
+part 6C 74123
+part 8C 74123
+part 6B 7474
+part 16C 74157 3071 454 94 360
+
+# ---- gate chips: no type at the symbols, the type is from the printed parts list ----
+part 4A 7400
+part 4B 7400
+part 4C 7400
+part 6A 7400
+part 8A 7400
+part 8B 7400
+part 10B 7404
+part 2A 7408
+part 2B 7408
+part 14C 7414
+part 18A 7428
+part 18B 7437
+part 18C 7437
+part 10A 7486
+note Parts list on the page: 6 pk 7400, 1 7404, 2 7408, 1 7414, 1 7428, 2 7437, 1 7474, 1 7486, 5 74123, 1 74157 = 21 pk. The 21 positions drawn give the same counts.
+note Gate types are not printed at the symbols. They are settled by the symbol shape, the printed pin numbers against the catalogue pinout, and the count in the parts list: plain box = 7400 (4A 4B 4C 6A 8A 8B, 24 gates drawn = 6 packs); box with a pointed end = 7437 (18B 18C); box with a crossed field and a pointed end, output on pins 1, 4, 10, 13 = 7428 (18A); box with a triangle in a second field = 7408 (2A 2B); box with the = sign = 7486 (10A); triangle in a box = inverter: 10B has six (1>2, 3>4, 5>6, 9>8, 11>10, 13>12) = the one 7404; 14C has five, each drawn with a line over and under the box, = the one 7414.
+note 74123: each half is drawn as its own box marked with the position and 123. 12C has only one half drawn (pins 1, 2, 3, 13, 14, 15); its other half is not on the page. 14C gate 11>10 is not on the page. 6B pin 5 is not on the page.
+
+# ---- the circled numbers ----
+part P NORD10-CARD-EDGE
+note Circled numbers 5 to 95 are plug pins. The names printed at them (MODE 0-7, WEN0, CIP0, RDA0, WCD0 ...) are the card's own, not the I/O bus names that catalog/connectors/nord10-io-card-backplane.json gives pins 6-55, and no supply pin is drawn at a circle. So no connector file is named; the pins are written P.<n>.
+
+# ---- passive parts (no reference printed on the drawing; named after the chip they stand at) ----
+part C-10C-1 10NF
+part R-10C-1 4.7KOHM
+part R-10C-2 50KOHM
+part C-10C-2 1NF
+part R-10C-3 22KOHM
+part C-12C-1 22NF
+part R-12C-1 4.7KOHM
+part R-12C-2 50KOHM
+part C-2C-1 100PF
+part R-2C-1 22KOHM
+part C-2C-2 100PF
+part R-2C-2 22KOHM
+part D-6C-1 1N4148
+part C-6C-1 1UF
+part R-6C-1 4.7KOHM
+part R-6C-2 50KOHM
+part C-6C-2 47NF
+part R-6C-3 4.7KOHM
+part R-6C-4 50KOHM
+part C-8C-1 10NF
+part R-8C-1 4.7KOHM
+part R-8C-2 50KOHM
+part C-8C-2 22NF
+part R-8C-3 4.7KOHM
+part R-8C-4 50KOHM
+part R-16C-1 330OHM
+part R-16C-2 470OHM
+part R-14C-1 330OHM
+part R-14C-2 470OHM
+part R-10B-1 1KOHM
+part R-VB1-1 1KOHM
+part R-VB2-1 1KOHM
+part R-VB3-1 1KOHM
+part R-VB4-1 1KOHM
+note Every 50k resistor is drawn with an arrow through it (a variable resistor), two ends only. It is written as a plain 50KOHM resistor.
+note R-VB1-1 to R-VB4-1 stand at no chip: they are the four 1k resistors at the bottom of the page from +5V to the lines VB1, VB2, VB3, VB4, and are named after the line each one feeds.
+note Resistor pins: pin 1 is the left end as drawn (the upper end of a resistor drawn upright), pin 2 the right or lower end. Capacitor pins: pin 1 the end on the first timing pin (6 or 14), pin 2 the end on the second (7 or 15). The drawing prints no pin numbers for them.
+
+# ---- gates (pin numbers printed at every gate; box = the checked box in the card file) ----
+gate 2A/3 and 1,2>3 623 1284 63 65
+gate 2A/11 and 13,12>11 624 914 63 66
+gate 2B/3 and 1,2>3 1839 894 64 65
+gate 2B/8 and 10,9>8 1838 1102 65 63
+gate 2B/11 and 12,13>11 1958 983 63 66
+gate 4A/3 nand 1,2>3 534 1004 35 64
+gate 4A/6 nand 4,5>6 505 752 36 64
+gate 4A/8 nand 10,9>8 595 709 34 63
+gate 4A/11 nand 12,13>11 506 664 35 64
+gate 4B/3 nand 1,2>3 534 1093 34 63
+gate 4B/6 nand 5,4>6 1839 998 34 65
+gate 4B/8 nand 10,9>8 325 1180 35 66
+gate 4B/11 nand 13,12>11 1569 1013 35 65
+gate 4C/3 nand 1,2>3 2165 1117 35 62
+gate 4C/6 nand 4,5>6 2166 997 34 66
+gate 4C/8 nand 9,10>8 1836 1229 36 65
+gate 4C/11 nand 12,13>11 2077 1159 34 65
+gate 6A/3 nand 1,2>3 3249 558 34 67
+gate 6A/6 nand 4,5>6 681 1108 35 62
+gate 6A/8 nand 9,10>8 1764 573 34 66
+gate 6A/11 nand 12,13>11 1614 457 35 65
+gate 8A/3 nand 1,2>3 2561 1371 35 64
+gate 8A/6 nand 4,5>6 771 1299 34 63
+gate 8A/8 nand 9,10>8 2768 1475 35 63
+gate 8A/11 nand 12,13>11 2561 1490 35 64
+gate 8B/3 nand 1,2>3 1884 470 34 65
+gate 8B/6 nand 5,4>6 1973 352 33 65
+gate 8B/8 nand 10,9>8 2063 278 34 65
+gate 8B/11 nand 13,12>11 1974 204 34 64
+gate 10A/3 other 2,1>3 2439 1725 66 65
+gate 10A/6 other 5,4>6 327 797 63 65
+gate 10A/8 other 10,9>8 2331 263 65 65
+gate 10A/11 other 12,13>11 2561 1253 65 65
+gate 10B/2 not 1>2 1615 219 35 65
+gate 10B/4 not 3>4 1764 337 34 66
+gate 10B/6 not 5>6 1614 337 35 66
+gate 10B/8 not 9>8 533 1176 35 69
+gate 10B/10 not 11>10 2268 1861 34 64
+gate 10B/12 not 13>12 3010 940 34 67
+gate 14C/2 not 1>2 3216 1221 34 65
+gate 14C/4 not 3>4 3249 643 36 69
+gate 14C/6 not 5>6 3216 1457 34 64
+gate 14C/8 not 9>8 3216 1574 33 65
+gate 14C/12 not 13>12 3216 1337 35 64
+gate 18A/1 nor 3,2>1 951 1404 49 60
+gate 18A/4 nor 5,6>4 951 1316 50 59
+gate 18A/10 nor 8,9>10 3131 958 46 62
+gate 18A/13 nor 11,12>13 3130 1076 49 61
+gate 18B/3 nand 1,2>3 2509 515 50 63
+gate 18B/6 nand 4,5>6 2562 1608 48 62
+gate 18C/3 nand 1,2>3 2508 722 45 62
+gate 18C/6 nand 5,4>6 773 1418 48 62
+gate 18C/8 nand 9,10>8 2507 901 49 61
+gate 18C/11 nand 12,13>11 954 693 47 63
+
+# ---- BIT CLOCK oscillator (10C both halves, 6B second half) ----
+net SYSTEM_CLEAR~: P.17 10C.10 6B.13
+net BCB: 10C.13 10C.9 6B.11
+net 10C_12: 10C.12 10C.2
+net BCA: 10C.5
+net GND: 10C.1
+net VB2: 10C.11 10C.3 6B.10
+net 10C_6: 10C.6 C-10C-1.1
+net 10C_7: 10C.7 C-10C-1.2 R-10C-1.1
+net R-10C-1_2: R-10C-1.2 R-10C-2.1
+net +5V: R-10C-2.2
+net 10C_14: 10C.14 C-10C-2.1
+net 10C_15: 10C.15 C-10C-2.2 R-10C-3.1
+net +5V: R-10C-3.2
+net BIT_CLOCK: 6B.9
+net BIT_CLOCK~: 6B.8 6B.12 P.32
+nc 10C.4
+note 10C left box: pins 6, 7 (10nF, 4,7k, 50k, "~76 us"), 10, 9, 12, 5 printed. The pin under the box, to VB2, is printed 1. Pin 1 belongs to the other half of a 74123 (it is drawn there, to ground). All other pins of this box are of the second half, whose clear is pin 11, and the same place under the box is printed 11 on 2C, 6C and 8C. So it is written 10C.11, inferred; the printed digit is 1.
+note 10C right box: pins 14, 15 (1nF, 22k, "~8 us"), 2, 1 (ground), 3 (VB2), 13 printed. The short stub at the upper right has no number; this half's two outputs are 13 and 4, and 13 is printed at the lower right, so the stub is written as 10C.4 not connected.
+note 6B upper box (pins 8-12 printed): the wire into the bottom of the box, from the SYSTEM CLEAR line, has no pin number. The lower 6B box prints 1 (clear of the first half) at the same place, and 13 is the only pin of the second half not printed, so it is written 6B.13, inferred.
+note 6B pin 8 goes round over the top of the box to pin 12. Its wire crosses the wire of pin 9 with no dot: not joined. A blot sits on the top left corner of the box beside the 12; it is on no wire.
+note SYSTEM CLEAR line: circle 17, dot, 10C pin 10; down from the dot to a second dot, right to the bottom pin of 6B, and on down to a diamond with no name.
+note BIT CLOCK: the name stands between two ends, the digit 1 at the diamond on 6B pin 9 and the digit 0 at circle 32 (6B pin 8, which also has a diamond with no name).
+
+# ---- write data (4A, 10A, 6B first half, 2A, 18C) ----
+net WRITE_BIT~: P.5 10A.5
+net MODE4~: 10A.4
+net 10A_6: 10A.6 4A.5
+net BIT_CLOCK: 4A.13
+net BIT_CLOCK~: 4A.4
+net WL~: 6B.6 4A.12 18C.12 18C.13
+net 4A_11: 4A.11 4A.10
+net 4A_6: 4A.6 4A.9
+net 4A_8: 4A.8 6B.2
+net BCA: 6B.3
+net VB2: 6B.4
+net 2A_11: 2A.11 6B.1
+net SYSTEM_CLEAR~: 2A.13
+net 4A_3: 4A.3 2A.12
+net MODE1~: P.38 4A.1 4A.2 4B.1
+net WDA: 18C.11 P.91
+note WL: 6B pin 6 to a dot with the diamond WL0; from the dot up to a second dot (to 18C pins 12 and 13) and on up and round to 4A pin 12. The line has a short break in the print between the two dots.
+note MODE 1: circle 38, dot, 4A pin 1; down to 4A pin 2 (the joint there is drawn as a small ring, with the line to pin 2 starting at it) and on down to 4B pin 1.
+
+# ---- write enable and write current (4B, 10B, 6A, 2A, 8A, 18C, 18A) ----
+net MODE0~: P.21 4B.2
+net WRITE_ACTION: 4B.3 6A.4 2A.1
+net MODE7~: 4B.10
+net WES~: 4B.9
+net 4B_8: 4B.8 10B.9 8A.5
+net WRITE_ENABLED~: 10B.8 6A.5 P.30
+net WRITE_PROTECT_VIOLATION~: 6A.6 P.23
+net DRIVE_FAIL~: 2A.2
+net 2A_3: 2A.3 8A.4
+net 8A_6: 8A.6 18A.5 18A.3
+net MODE3: 18C.4 18C.5 18A.6
+net 18C_6: 18C.6 18A.2
+net WCD0: 18A.4 P.85
+net WCD1: 18A.1 P.65
+note WRITE ACTION1 is printed over the wire from 4B pin 3 with an arrow down onto it. The wire from its dot down to 2A pin 1 crosses the WRITE ENABLED line (10B pin 8) with no dot: not joined.
+note The wire to 18A pin 6 (MODE 3 1, from the dot at 18C pin 5) crosses the wire from 8A pin 6 down to 18A pin 3 with no dot: not joined.
+
+# ---- mode decoding and read data (10B, 6A, 8B, 10A) ----
+net 10B_1: P.36 10B.1
+net 10B_2: 10B.2 8B.12 10B.3
+net MODE7~: 10B.4 8B.5
+net MODE3~: P.25 10B.5 6A.12
+net MODE3: 10B.6 6A.9
+net WL~: 8B.13
+net READL0~: 6A.13
+net READL1~: 6A.10
+net 6A_11: 6A.11 8B.1
+net 6A_8: 6A.8 8B.2
+net 8B_3: 8B.3 8B.4
+net 8B_11: 8B.11 8B.10
+net 8B_6: 8B.6 8B.9
+net LEVEL~: 8B.8 10A.9
+net MODE4: 10A.10
+net READ_BIT~: 10A.8 P.45
+note MODE 7 0 is printed twice on wires that are not the same: at circle 36 (into inverter 10B pin 1) and at the diamond on 10B pin 4, two inverters later. The wire at circle 36 is named 10B_1 after its pin so that the two do not merge by name; the name printed at circle 36 is MODE 7 0.
+note 4B pin 10 is printed MODE 7 0 with a bare wire end. It is put on the net of the diamond (10B pin 4) and not on circle 36, because a diamond is what marks a wire that goes on elsewhere on this page (circle 25, MODE 3 0, has its own diamond; circle 36 has none). That is worked out, not printed: 4B.10 is inferred.
+note MODE 3: circle 25, a dot with a line up to a diamond with no name, a second dot with a line down to 6A pin 12, then 10B pin 5. 10B pin 6 goes to a dot with the diamond MODE3 1 and on down to 6A pin 9; that wire crosses the wire 6A pin 11 - 8B pin 1 with no dot: not joined.
+
+# ---- READ BIT AVAIL (12C) ----
+net TRANS: 12C.2
+net READ_BIT_AVAIL~: 12C.13 12C.1 P.51
+net VB3: 12C.3
+net 12C_14: 12C.14 C-12C-1.1
+net 12C_15: 12C.15 C-12C-1.2 R-12C-1.1
+net R-12C-1_2: R-12C-1.2 R-12C-2.1
+net +5V: R-12C-2.2
+nc 12C.4
+note 12C: 22nF, 4,7k, 50k, "~126 us". Pin 13 goes to circle 51 and from a dot down, left and up to pin 1. The stub at the upper right has no number: written 12C.4 not connected, as on 10C.
+
+# ---- plug drivers (18B, 18C) ----
+net MODE2~: P.46 18B.1 18B.2
+net LCK: 18B.3 P.81
+net MODE3: 18C.1 18C.2
+net SLT0: 18C.3 P.83
+net MODE3~: 18C.9 18C.10
+net SLT1: 18C.8 P.64
+note Gates with both inputs on one wire (18B 1,2; 18C 1,2; 18C 9,10; 18C 12,13; 18C 4,5; 6A 1,2; 4C 9,10): the wire splits at a dot into two short lines to the two pins, one number over the upper line and one between the lines.
+
+# ---- drive select multiplexer (16C) ----
+net WEN0~: P.75 16C.2 R-16C-1.2
+net +5V: R-16C-1.1
+net WEN1~: P.61 16C.3
+net CIP0~: P.73 16C.5
+net CIP1~: P.60 16C.6
+net BEOT0: 16C.11
+net BEOT1: 16C.10
+net SIDEA0~: P.71 16C.14
+net SIDEA1~: P.59 16C.13 R-16C-2.1
+net GND: R-16C-2.2 16C.15
+net MODE3: 16C.1
+net WES~: 16C.4
+net 16C_7: 16C.7 6A.1 6A.2
+net DRIVE_FAIL~: 6A.3 P.20
+net 16C_9: 16C.9 14C.3
+net BOTS~: 14C.4 P.22
+net SIDEA~: 16C.12 P.31
+note 16C pins 11 and 10 are printed BEOT0 and BEOT1 with no level digit; the diamonds on 14C pins 2 and 12 are printed BEOT0 1 and BEOT1 1. They are joined as the same signals; 16C.11 and 16C.10 are inferred for the missing digit.
+note Line ends at the plug: a 330 ohm resistor up to a supply bar is drawn on the line of circle 75 only, and a 470 ohm resistor down to ground on the line of circle 59 only. The lines of circles 61, 73, 60 and 71 each have the same dot with a short stroke up and down through it, and no resistor drawn. OPEN: whether each stroke stands for a 330 ohm and a 470 ohm resistor of its own (and whether 75 also has the 470 and 59 the 330). No part is written for them.
+note DRIVE FAIL 0: 6A pin 3 to a dot, circle 20, and a diamond with no name.
+
+# ---- direction and speed (10A, 8A, 18B, 10B, 18A) ----
+net MODE4~: P.44 8A.1 10A.13
+net VB1: 10A.12 10A.2
+net MODE4: 10A.11
+net REVERSE: 8A.3 10B.13 18A.12
+net MODE5~: P.33 8A.12
+net DRIVE_FAIL~: 8A.9
+net 8A_11: 8A.11 8A.10
+net RUN~: 8A.8 18A.9 18A.11
+net MODE6~: P.35 18B.4
+net FST: 18B.6 P.89
+net MAN_REWIND~: P.16 R-10B-1.2 10B.11
+net +5V: R-10B-1.1
+net 10B_10: 10B.10 10A.1
+net 10A_3: 10A.3 18B.5 8A.13 8A.2
+net 10B_12: 10B.12 18A.8
+net REV: 18A.10 P.95
+net FWD: 18A.13 P.93
+note The upright line at the left of 8A and 18B is two wires. The upper one: 10A pin 13, a dot with the diamond MODE 4 0, down to the dot on the line circle 44 - 8A pin 1, and it ends there. The lower one starts at 8A pin 2 (a gap of about 20 pixels below the dot) and runs down past dots to 8A pin 13 and 18B pin 5 to 10A pin 3.
+note That lower wire crosses the line circle 33 - 8A pin 12 and the line circle 35 - 18B pin 4. No dot at 35. At 33 there is a speck about 4 pixels wide on the crossing, less than half the size of the dots on this page (9 to 13 pixels), and the wire is thin and broken there: read as not joined.
+note REVERSE, RUN 0, REV, FWD and FST: REVERSE, REV, FWD and FST are printed with no level digit.
+
+# ---- plug receivers (14C) ----
+net BET0~: P.79 14C.1 R-14C-1.2 R-14C-2.1
+net +5V: R-14C-1.1
+net GND: R-14C-2.2
+net BEOT0: 14C.2
+net BET1~: P.63 14C.13
+net BEOT1: 14C.12
+net RDA0: P.77 14C.5
+net READL0~: 14C.6
+net RDA1: P.62 14C.9
+net READL1~: 14C.8
+net VB4: P.87
+note Circle 79 has both resistors drawn: 330 ohm up to a supply bar and 470 ohm down to ground. The lines of circles 63, 77 and 62 have only the dot with a stroke through it (see the note at 16C): OPEN, no part written.
+note Circle 87: the line is printed VB4 at its open left end, and RGT0 1 is printed below right of the circle. The net is named VB4 (the driven end, through the 1k resistor from +5V); RGT0 1 is the name at the plug.
+
+# ---- TRANS (2C both halves, 4B) ----
+net VB2: 2C.2 2C.3 2C.11
+net LEVEL~: 2C.1 2C.10
+net GND: 2C.9
+net 2C_14: 2C.14 C-2C-1.1
+net 2C_15: 2C.15 C-2C-1.2 R-2C-1.1
+net +5V: R-2C-1.2
+net 2C_6: 2C.6 C-2C-2.1
+net 2C_7: 2C.7 C-2C-2.2 R-2C-2.1
+net +5V: R-2C-2.2
+net 2C_4: 2C.4 4B.13
+net 2C_12: 2C.12 4B.12
+net TRANS: 4B.11 4B.4 2B.10
+nc 2C.13 2C.5
+note 2C upper box: 100pF, 22k, "~0,8 us"; lower box: 100pF, 22k, no time printed. The stub at the lower right of each box has no number: the upper half's outputs are 4 (printed) and 13, the lower half's 12 (printed) and 5, so the stubs are written 2C.13 and 2C.5 not connected.
+
+# ---- read fail detection (8C, 6C, 4B, 2B, 4C) ----
+net VB3: 8C.10 8C.11 8C.2 8C.3 6C.2 6C.3 6C.10 6C.11
+net TRANS: 8C.9 8C.1 6C.1
+net 8C_6: 8C.6 C-8C-1.1
+net 8C_7: 8C.7 C-8C-1.2 R-8C-1.1
+net R-8C-1_2: R-8C-1.2 R-8C-2.1
+net +5V: R-8C-2.2
+net HALF_MINUS: 8C.5 4B.5
+net 8C_14: 8C.14 C-8C-2.1
+net 8C_15: 8C.15 C-8C-2.2 R-8C-3.1
+net R-8C-3_2: R-8C-3.2 R-8C-4.1
+net +5V: R-8C-4.2
+net THREE_QUART~: 8C.4 2B.9
+net 6C_14: 6C.14 C-6C-2.1
+net 6C_15: 6C.15 C-6C-2.2 R-6C-3.1
+net R-6C-3_2: R-6C-3.2 R-6C-4.1
+net +5V: R-6C-4.2
+net FULL_PLUS: 6C.13 2B.2
+net DRIVE_FAIL~: 2B.1
+net 4B_6: 4B.6 2B.13
+net 2B_3: 2B.3 2B.12
+net 2B_11: 2B.11 4C.4 4C.12
+net 2B_8: 2B.8 4C.13
+net 4C_11: 4C.11 4C.2
+net READ_FAIL_DETECTED: 4C.6 4C.1 4C.9 4C.10
+net 4C_3: 4C.3 4C.5
+net 4C_8: 4C.8 D-6C-1.2
+net 6C_6: 6C.6 D-6C-1.1 C-6C-1.1
+net 6C_7: 6C.7 C-6C-1.2 R-6C-1.1
+net R-6C-1_2: R-6C-1.2 R-6C-2.1
+net +5V: R-6C-2.2
+net GND: 6C.9
+net READ_FAIL~: 6C.12 P.6
+nc 8C.12 8C.13 6C.5 6C.4
+note 8C left box (pins 6, 7, 10, 9, 11, 5; 10nF, 4,7k, 50k, "~48 us"): stub at the upper right = 8C.12. 8C right box (pins 14, 15, 2, 1, 3, 4; 22nF, 4,7k, 50k, "~126 us"): stub at the lower right = 8C.13. 6C lower box (pins 14, 15, 2, 1, 3, 13; 47nF, 4,7k, 50k, "~248 us"): stub at the upper right = 6C.4. 6C upper box (pins 6, 7, 10, 9, 11, 12; "~5 ms"): stub at the lower right = 6C.5. None of the stubs has a printed number; each is the one output of its half that is not printed.
+note 4C pins 4,5>6 and 1,2>3 are cross coupled with two slanted lines that cross with no dot: pin 6 to pin 1 (dot with the diamond READ FAIL DETECTED 1) and pin 3 to pin 5.
+note D-6C-1 (1N4148): the bar of the symbol is toward 4C pin 8 and the triangle points at it, so pin 2 (cathode) is on 4C pin 8 and pin 1 (anode) on the line of 6C pin 6.
+note C-6C-1 (1 uF) is drawn with one plate as a bracket (a polarised capacitor), the bracket on the side of 6C pin 6; no + sign is printed.
+
+# ---- the VB lines ----
+net +5V: R-VB1-1.1 R-VB2-1.1 R-VB3-1.1 R-VB4-1.1
+net VB1: R-VB1-1.2
+net VB2: R-VB2-1.2
+net VB3: R-VB3-1.2
+net VB4: R-VB4-1.2
+note +5V is printed at the bar over the four 1k resistors and at the bar of the 1k resistor on circle 16. The bars at the end of every timing resistor chain and over the two 330 ohm resistors have no text; they are the same bar, so those ends are placed on +5V as inferred.
+note VB1 to VB4 are each +5V through 1k; they are written as signals, not supplies. The names are printed VB1-VB4 at the diamonds and with a small B2, B3 at the chips.
+note No supply pins of the chips are drawn on this page; none are written. Ground is drawn as a ground symbol at 10C pin 1, 2C pin 9, 6C pin 9, 16C pin 15 and under the two 470 ohm resistors.
+
+inferred 10C.11 6B.13 4B.10 16C.11 16C.10
+inferred R-10C-2.2 R-10C-3.2 R-12C-2.2 R-2C-1.2 R-2C-2.2 R-6C-2.2 R-6C-4.2 R-8C-2.2 R-8C-4.2 R-16C-1.1 R-14C-1.1

@@ -1,0 +1,272 @@
+# Card 1001 MAIN ARITHMETIC (NORD-10), sheet 2A01, revision 1001/II, one drawing page (book page 4).
+# Read from the page picture 1001-main-arithmetic-files/sources/2A01-p4.png (300 dpi) in enlarged tiles.
+# Names: the small 0 after a name is written as a tilde (SUM0~ = SUM0 with level digit 0); level digit 1 = no tilde.
+# The 16 eight-input selectors are NOT in this file: their type cannot be read (see the notes); their reading waits in selectors-waiting.txt.
+block MAIN_ARITHMETIC
+page 1
+
+# ---- chips with the type printed in the box ----
+part 16-17D 74198 486 370 108 334
+part 3-4D 74198 831 372 108 332
+part 15-16B 74100 1308 375 106 334
+part 18-19B 74100 1783 378 106 333
+part 3-4B 74181 2198 385 108 474
+part 6-7B 74181 2673 388 106 473
+part 9-10B 74181 1945 1000 108 474
+part 12-13B 74181 2413 1003 108 474
+part 6D 74174 2998 1020 84 316
+part 10D 74174 2996 1437 84 318
+part 14D 74174 2583 1622 80 320
+part 1B 74182 1843 1665 78 318
+part 6C 7442 2238 1545 78 292
+part 14C 7442 2236 1889 78 294
+
+# ---- gate packs: no type at the symbols, type from the printed parts list ----
+part 1A 7437
+part 8C 7437
+part 12C 7437
+inferred 1A 8C 12C
+note 1A, 8C, 12C: every gate symbol carries only its position code (1 over A, 8 over C, 12 over C). The type 7437 is from the parts list printed on the page (3 pk 7437): three positions, each drawn as four two-input symbols with a pointed front, pins 1,2>3 4,5>6 9,10>8 12,13>11, which fit the catalogue pinout.
+
+# ---- the card plug (circled numbers) ----
+part P NORD10-CARD-EDGE
+note P: the circled numbers. The names printed at circles 4-55 are the card's own (S0-S3, SHC0-SHC4, SUM0-SUM15, MIR12-MIR15 ...), not the I/O bus names of catalog/connectors/nord10-io-card-backplane.json, and no supply circle is drawn: the position is not an I/O bus position, so no connector line is written. 85 circles are drawn; the page prints "85 term.".
+
+# ---- resistor ----
+part R-6D-1 R
+note R-6D-1: a resistor box from the ACKL wire (between 6D pin 9 and the diamond) to a bar with the text +5V. No value and no name printed. Pin 1 = the ACKL end, pin 2 = the +5V end.
+
+# ---- gates ----
+gate 1A/8 nand 9,10>8
+gate 1A/6 nand 4,5>6
+gate 1A/3 nand 1,2>3
+gate 1A/11 nand 12,13>11
+gate 8C/8 nand 9,10>8
+gate 8C/11 nand 12,13>11
+gate 8C/3 nand 1,2>3
+gate 8C/6 nand 4,5>6
+gate 12C/8 nand 9,10>8
+gate 12C/11 nand 12,13>11
+gate 12C/3 nand 1,2>3
+gate 12C/6 nand 4,5>6
+note Every gate has its two inputs tied: one number stands above a small box and the other inside it; the top edge of the box is the wire of the upper number, the bottom edge the wire of the number inside, and the left edge joins both to the incoming wire.
+
+# ---- shift register 16/17D and 3/4D (74198) ----
+net SHM~: P.46 16-17D.22
+net SHX~: P.16 3-4D.2
+net SHKL: P.17 16-17D.11 3-4D.11
+net SHS0: P.15 16-17D.1 3-4D.1
+net SHS1: P.20 16-17D.23 3-4D.23
+net SH0~: 3-4D.4 P.14
+net SH1~: 3-4D.6
+net SH2~: 3-4D.8
+net SH3~: 3-4D.10
+net SH4~: 3-4D.14
+net SH5~: 3-4D.16
+net SH6~: 3-4D.18 P.56
+net SH7~: 3-4D.20 16-17D.2
+net SH8~: 16-17D.4 3-4D.22
+net SH9~: 16-17D.6
+net SH10~: 16-17D.8
+net SH11~: 16-17D.10
+net SH12~: 16-17D.14
+net SH13~: 16-17D.16
+net SH14~: 16-17D.18
+net SH15~: 16-17D.20 P.95
+note 16/17D and 3/4D: pin 2 and pin 22 are drawn on top, pins 11, 1, 23 below. Below 16/17D the wire of pin 11 ends in a dot on the SHKL wire (circle 17), the wire of pin 1 in a dot on the SHS0 wire (circle 15), the wire of pin 23 in a dot on the SHS1 wire (circle 20); the three wires run on to pins 11, 1, 23 of 3/4D.
+note Below 16/17D the pin 1 wire crosses the SHKL wire with no dot. The pin 23 wire crosses the SHKL wire and the SHS0 wire: the crossing with SHKL has more ink than a plain crossing but is smaller than the dots beside it (looked at 8 times enlarged); it is read as NOT joined. A short line also joins the pin 1 and pin 23 wires just under the number 23 (it looks like a box round the 23); it is read as part of the number box, not as a wire.
+note SH15~: pin 20 of 16/17D to circle 95 and to a diamond. SH0~: pin 4 of 3/4D to circle 14. SH6~ carries circle 56 where it enters the selector 8D (pin 3 there). SH7~ also goes to pin 2 of 16/17D, SH8~ to pin 22 of 3/4D (by name).
+
+# ---- ALU sum outputs: to the plug, the shift registers and the AC registers ----
+net SUM0~: 3-4B.9 P.25 3-4D.3 6D.14
+net SUM1~: 3-4B.10 P.33 3-4D.5 6D.3
+net SUM2~: 3-4B.11 P.41 3-4D.7 6D.4
+net SUM3~: 3-4B.13 P.49 3-4D.9 6D.11
+net SUM4~: 6-7B.9 P.27 3-4D.15 6D.6
+net SUM5~: 6-7B.10 P.35 3-4D.17 6D.13
+net SUM6~: 6-7B.11 P.43 3-4D.19 10D.3
+net SUM7~: 6-7B.13 P.51 3-4D.21 10D.4
+net SUM8~: 9-10B.9 P.29 16-17D.3 10D.13
+net SUM9~: 9-10B.10 P.37 16-17D.5 10D.14
+net SUM10~: 9-10B.11 P.45 16-17D.7 14D.3
+net SUM11~: 9-10B.13 P.53 16-17D.9 14D.4
+net SUM12~: 12-13B.9 P.31 16-17D.15 14D.11
+net SUM13~: 12-13B.10 P.39 16-17D.17 14D.6
+net SUM14~: 12-13B.11 P.47 16-17D.19 14D.14
+net SUM15~: 12-13B.13 P.55 16-17D.21 14D.13
+note Each sum output (pins 9, 10, 11, 13 of the four 74181) goes to its circle and, from a dot, to a diamond; the other ends are joined by name.
+
+# ---- ALU inputs ----
+net A0~: 3-4B.1
+net A1~: 3-4B.22
+net A2~: 3-4B.20
+net A3~: 3-4B.18
+net A4~: 6-7B.1
+net A5~: 6-7B.22
+net A6~: 6-7B.20
+net A7~: 6-7B.18
+net A8~: 9-10B.1
+net A9~: 9-10B.22
+net A10~: 9-10B.20
+net A11~: 9-10B.18
+net A12~: 12-13B.1
+net A13~: 12-13B.22
+net A14~: 12-13B.20
+net A15~: 12-13B.18
+net M: P.38 3-4B.8 6-7B.8 9-10B.8 12-13B.8
+net C0: P.12 1B.13 3-4B.7
+net C4: 1B.12 6-7B.7
+net C8: 1B.11 9-10B.7
+net C12: 1B.9 12-13B.7
+net C16: 12-13B.16 P.59
+net S0~: P.7 1A.9 1A.10
+net S0: 1A.8 3-4B.6 6-7B.6 9-10B.6 12-13B.6
+net S1~: P.5 1A.4 1A.5
+net S1: 1A.6 3-4B.5 6-7B.5 9-10B.5 12-13B.5
+net S2~: P.4 1A.1 1A.2
+net S2: 1A.3 3-4B.4 6-7B.4 9-10B.4 12-13B.4
+net S3~: P.6 1A.12 1A.13
+net S3: 1A.11 3-4B.3 6-7B.3 9-10B.3 12-13B.3
+net ZERO: 3-4B.14 6-7B.14 9-10B.14 12-13B.14 P.58
+net P3~: 3-4B.15 1B.4
+net G3~: 3-4B.17 1B.3
+net P7~: 6-7B.15 1B.2
+net G7~: 6-7B.17 1B.1
+net P11~: 9-10B.15 1B.15
+net G11~: 9-10B.17 1B.14
+net GND: 1B.6 1B.5
+note 74181 data pins as the drawing prints them: pin 2 = B0, 1 = A0, 23 = B1, 22 = A1, 21 = B2, 20 = A2, 19 = B3, 18 = A3 of each chip (each number stands above its wire). The catalogue file 74181 names pins 2, 23, 21, 19 A0-A3 and pins 1, 22, 20, 18 B0-B3: the drawing's B lines are on the chip's A inputs and its A lines on the chip's B inputs. Written as drawn.
+note ZERO: pin 14 of 12/13B goes to circle 58 (ZERO, level 1); the wires named ZR0, ZR1, ZR2 (pin 14 of 3/4B, 6/7B, 9/10B, each ending in a diamond with that name) are drawn onto the same wire, two with a dot and ZR2 at the corner. One net, named ZERO; ZR0, ZR1, ZR2 are the names at the three other outputs.
+note 12/13B: pin 16 to circle 59 (C16, level 1). Pins 15 and 17 are not drawn on this chip. M: circle 38 to pin 8 of 3/4B and a diamond; M at pin 8 of the three others by name. C0: circle 12 to pin 13 of 1B (dot) and a diamond; C0 at pin 7 of 3/4B by name.
+note 1B: pins 6 and 5 are joined at the left and go to a ground symbol (dot at the corner).
+
+# ---- A register 15/16B and 18/19B (74100) ----
+net AA0~: P.62 15-16B.2
+net A0~: 15-16B.5
+net AA1~: P.70 15-16B.10
+net A1~: 15-16B.9
+net AA2~: P.78 15-16B.11
+net A2~: 15-16B.8
+net AA3~: P.86 15-16B.22
+net A3~: 15-16B.19
+net AA4~: P.64 15-16B.3
+net A4~: 15-16B.4
+net AA5~: P.72 15-16B.16
+net A5~: 15-16B.17
+net AA6~: P.80 15-16B.15
+net A6~: 15-16B.18
+net AA7~: P.88 15-16B.21
+net A7~: 15-16B.20
+net AA8~: P.66 18-19B.21
+net A8~: 18-19B.20
+net AA9~: P.74 18-19B.2
+net A9~: 18-19B.5
+net AA10~: P.82 18-19B.11
+net A10~: 18-19B.8
+net AA11~: P.90 18-19B.10
+net A11~: 18-19B.9
+net AA12~: P.68 18-19B.3
+net A12~: 18-19B.4
+net AA13~: P.76 18-19B.22
+net A13~: 18-19B.19
+net AA14~: P.84 18-19B.15
+net A14~: 18-19B.18
+net AA15~: P.92 18-19B.16
+net A15~: 18-19B.17 P.60
+net AKL~: P.57 12C.9 12C.10 12C.12 12C.13
+net 12C_8: 12C.8 12C.11 15-16B.12 15-16B.23 18-19B.12 18-19B.23
+note AKL~ (circle 57) goes to pins 9 and 10 of one 12C gate and, by a wire under the A register, to pins 12 and 13 of a second 12C gate. The output pin 8 goes to pins 12 and 23 of 15/16B and by a wire on to a dot at the output pin 11 of the second gate, which goes to pins 12 and 23 of 18/19B: the two gate outputs are drawn joined, one net with two drivers. The wire from pin 23 of 15/16B down to that wire crosses the AKL wire with no dot.
+note A15~: pin 17 of 18/19B also goes to circle 60 (dot on the wire).
+
+# ---- AC registers 6D, 10D, 14D (74174) ----
+net AC0~: 6D.15 P.13
+net AC1~: 6D.2
+net AC2~: 6D.5
+net AC3~: 6D.10
+net AC4~: 6D.7
+net AC5~: 6D.12
+net AC6~: 10D.2
+net AC7~: 10D.5
+net AC8~: 10D.12
+net AC9~: 10D.15
+net AC10~: 14D.2
+net AC11~: 14D.5
+net AC12~: 14D.10
+net AC13~: 14D.7
+net AC14~: 14D.15
+net AC15~: 14D.12 P.50
+net ACKL: P.22 6D.9 R-6D-1.1 10D.9 14D.9
+net +5V: R-6D-1.2
+open 10D.6 10D.11
+nc 10D.7 10D.10
+note 10D pins 6 and 11: the wires carry the names SUM10 and SUM11 (level 0) in round brackets; the same names without brackets are at 14D pins 3 and 4. OPEN: whether the bracketed wires are connected. They are left out of SUM10~ and SUM11~. 10D pins 7 and 10 end in diamonds with the text N.C.
+note ACKL: circle 22 to pin 9 of 6D (a dotted stub under the box with the 9 beside it, dot on the wire), on to a diamond, with the resistor to +5V from a dot between them; ACKL at pin 9 of 10D and 14D by name. AC15~: pin 12 of 14D to circle 50 and a diamond. AC0~: pin 15 of 6D to circle 13.
+
+# ---- BH decoders 6C and 14C (7442) ----
+net MIR12: P.26 6C.15 14C.15
+net MIR13: P.24 6C.14 14C.14
+net MIR14: P.23 6C.13 14C.13
+net MIR15: P.32 8C.4 8C.5 6C.12
+net 8C_6: 8C.6 14C.12
+net BH0~: 6C.1
+net BH8~: 14C.1
+net BH1~: 6C.2
+net BH9~: 14C.2
+net BH2~: 6C.3
+net BH10~: 14C.3
+net BH3~: 6C.4
+net BH11~: 14C.4
+net BH4~: 6C.5
+net BH12~: 14C.5
+net BH5~: 6C.6
+net BH13~: 14C.6
+net BH6~: 6C.7
+net BH14~: 14C.7
+net BH7~: 6C.9
+net BH15~: 14C.9
+note 6C and 14C: below output pin 9 each box has two more short stubs to the right with no number and no name. They are not written as pins.
+note MIR15 (circle 32): a dot before the 8C gate; one wire goes up to pin 12 of 6C, the gate (pins 4, 5) gives pin 6 to pin 12 of 14C. MIR12-MIR14 have a diamond each at 6C and are at 14C by name.
+
+# ---- select and shift-count gates ----
+net SL0~: P.36 8C.9 8C.10
+net SL0: 8C.8
+net SL1~: P.44 8C.12 8C.13
+net SL1: 8C.11
+net SL2~: P.30 8C.1 8C.2
+net SL2: 8C.3
+net SHC5~: P.54 12C.1 12C.2
+net 12C_3: 12C.3 12C.4 12C.5
+net ASHC5~: 12C.6
+
+# ---- wires of the selector field that reach parts of this file ----
+net B0~: 3-4B.2 P.65
+net B1~: 3-4B.23 P.73
+net B2~: 3-4B.21 P.81
+net B3~: 3-4B.19 P.89
+net B4~: 6-7B.2 P.67
+net B5~: 6-7B.23 P.75
+net B6~: 6-7B.21 P.83
+net B7~: 6-7B.19 P.91
+net B8~: 9-10B.2 P.69
+net B9~: 9-10B.23 P.77
+net B10~: 9-10B.21 P.85
+net B11~: 9-10B.19 P.93
+net B12~: 12-13B.2 P.63
+net B13~: 12-13B.23 P.71
+net B14~: 12-13B.21 P.79
+net B15~: 12-13B.19 P.87 P.61
+net SHC0~: P.8
+net SHC1~: P.9
+net SHC2~: P.10
+net SHC3~: P.19
+net SHC4~: P.21
+net BC15~: P.11
+net BC0~: P.94
+note B0~ ... B15~: each selector output (pin 5) goes to a diamond with the name Bn and, from a dot, round the box to its pins 13 and 12, where the circle printed BBn (level 0) is on the same wire. Bn and BBn are one wire: the net has the name at the output, BBn is the name at the circle. B15 also has circle 61 on the loop wire. The page prints "Selector doubles as latch for BB."
+note SHC0-SHC4 (circles 8, 9, 10, 19, 21), BC15 (circle 11) and BC0 (circle 94) go only to selector pins (see selectors-waiting.txt).
+
+# ---- the 16 selectors: left out ----
+note Selectors 1C, 1D, 1E, (3E), 5E, 7E, 8D, 9E, 11E, 12D, 13E, 15E, 17E, 19E, 19D, 19C: the type printed in each box and in the parts list (16 of them) reads 74151 or 74251; the third digit is written over at all 16 boxes and in the list (looked at 5 times enlarged, all 16 side by side). Not picked, so no part lines are written and their pins are in no net here. Every pin number and wire of the 16 was read and is in selectors-waiting.txt in the reading folder, ready to add when the type is known (board photo).
+note The selector of B3 (between 1E and the 74181 9/10B): its position code reads 3E or 9E, the first digit has its upper loop filled in. 9E is written clearly at the selector of B7. It is called 3E in selectors-waiting.txt and pins.tsv for that reason only.
+note No supply pins of the chips are drawn on this page; none are written.
+note Parts list on the page: 3 pk 7437, 2 7442, 2 74100, 16 74151 or 74251, 3 74174, 4 74181, 1 74182, 2 74198, 33 pk. The drawing shows the same counts.

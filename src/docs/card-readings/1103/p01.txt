@@ -1,0 +1,404 @@
+# Card 1103 DIFF. TRANCEIVER (NORD-10), sheet 4A03, one drawing page (book page 118).
+# Read from the page picture 1103-diff-tranceiver-files/sources/4A03-p118.png (300 dpi) in 3x close-ups, one per cell.
+# Names: the small 0 after a name is written as a tilde (LD1~ = LD1 with level digit 0); level digit 1 = no tilde.
+block DIFF_TRANCEIVER
+page 1
+
+# ---- chips: no type is printed at the line receiver and line driver symbols; the printed parts list says
+# ---- "10 pk. DM8820A, 10 DM8831, 1 SN75452B, 5 SWITCH, 26 pk." SN75452B is printed at both 13C symbols.
+part 19B 8820A
+part 17B 8820A
+part 15B 8820A
+part 13B 8820A
+part 11B 8820A
+part 9B 8820A
+part 7B 8820A
+part 5B 8820A
+part 3B 8820A
+part 1B 8820A
+part 19D 8831
+part 17D 8831
+part 15D 8831
+part 13D 8831
+part 11D 8831
+part 9D 8831
+part 7D 8831
+part 5D 8831
+part 3D 8831
+part 1D 8831
+part 13C 75452
+
+# ---- the card's one 0-99 connector (circled numbers) ----
+part P NORD10_IO_CARD
+
+# ---- switch blocks: printed only as position and lever at each lever (17A7 = block 17A, lever 7) ----
+part 17A SW-DIP-8
+part 13A SW-DIP-8
+part 9A SW-DIP-8
+part 5A SW-DIP-8
+part 2A SW-DIP-8
+
+# ---- resistors and capacitors, names as printed ----
+part R1 10KOHM
+part R2 10KOHM
+part R3 10KOHM
+part R4 10KOHM
+part R5 10KOHM
+part R6 10KOHM
+part R7 10KOHM
+part R8 10KOHM
+part R9 10KOHM
+part R10 10KOHM
+part R11 10KOHM
+part R12 10KOHM
+part R13 10KOHM
+part R14 10KOHM
+part R15 10KOHM
+part R16 10KOHM
+part R17 10KOHM
+part R18 10KOHM
+part R19 10KOHM
+part R20 10KOHM
+part R21 10KOHM
+part R22 10KOHM
+part R23 560OHM
+part R24 560OHM
+part R25 1KOHM
+part C1 C
+part C2 C
+part C3 C
+part C4 C
+part C5 C
+part C6 C
+part C7 C
+part C8 C
+part C9 C
+part C10 C
+part C11 C
+part C12 C
+part C13 C
+part C14 C
+part C15 C
+part C16 C
+part C17 C
+part C18 C
+part C19 C
+part C20 C
+
+# ---- gates. A receiver half is one symbol: inputs -, terminate, +, strobe, response time; one output.
+# ---- A driver half is one symbol with two inputs and two outputs; it is written as the two drivers it holds,
+# ---- each with its input, the two disable pins and the mode pin. Boxes: the checked boxes of the card file.
+gate 19B/8 other 13,12,11,10,9>8 394 155 63 121
+gate 19D/13 other 12,15,14,9>13
+gate 19D/11 other 10,15,14,9>11
+gate 19B/6 other 1,2,3,4,5>6 390 626 62 121
+gate 19D/3 other 4,2,1,7>3
+gate 19D/5 other 6,2,1,7>5
+gate 17B/8 other 13,12,11,10,9>8 387 1098 61 121
+gate 17D/13 other 12,15,14,9>13
+gate 17D/11 other 10,15,14,9>11
+gate 17B/6 other 1,2,3,4,5>6 381 1568 63 121
+gate 17D/3 other 4,2,1,7>3
+gate 17D/5 other 6,2,1,7>5
+gate 15B/8 other 13,12,11,10,9>8 1075 159 60 122
+gate 15D/13 other 12,15,14,9>13
+gate 15D/11 other 10,15,14,9>11
+gate 15B/6 other 1,2,3,4,5>6 1068 631 62 122
+gate 15D/3 other 4,2,1,7>3
+gate 15D/5 other 6,2,1,7>5
+gate 13B/8 other 13,12,11,10,9>8 1064 1102 62 121
+gate 13D/13 other 12,15,14,9>13
+gate 13D/11 other 10,15,14,9>11
+gate 13B/6 other 1,2,3,4,5>6 1059 1573 63 119
+gate 13D/3 other 4,2,1,7>3
+gate 13D/5 other 6,2,1,7>5
+gate 11B/8 other 13,12,11,10,9>8 1748 164 61 121
+gate 11D/13 other 12,15,14,9>13
+gate 11D/11 other 10,15,14,9>11
+gate 11B/6 other 1,2,3,4,5>6 1744 635 62 120
+gate 11D/3 other 4,2,1,7>3
+gate 11D/5 other 6,2,1,7>5
+gate 9B/8 other 13,12,11,10,9>8 1739 1106 63 120
+gate 9D/13 other 12,15,14,9>13
+gate 9D/11 other 10,15,14,9>11
+gate 9B/6 other 1,2,3,4,5>6 1736 1575 62 121
+gate 9D/3 other 4,2,1,7>3
+gate 9D/5 other 6,2,1,7>5
+gate 7B/8 other 13,12,11,10,9>8 2401 168 62 120
+gate 7D/13 other 12,15,14,9>13
+gate 7D/11 other 10,15,14,9>11
+gate 7B/6 other 1,2,3,4,5>6 2396 640 63 119
+gate 7D/3 other 4,2,1,7>3
+gate 7D/5 other 6,2,1,7>5
+gate 5B/8 other 13,12,11,10,9>8 2393 1108 62 122
+gate 5D/13 other 12,15,14,9>13
+gate 5D/11 other 10,15,14,9>11
+gate 5B/6 other 1,2,3,4,5>6 2389 1579 62 121
+gate 5D/3 other 4,2,1,7>3
+gate 5D/5 other 6,2,1,7>5
+gate 3B/8 other 13,12,11,10,9>8 3051 169 63 122
+gate 3D/13 other 12,15,14,9>13
+gate 3D/11 other 10,15,14,9>11
+gate 3B/6 other 1,2,3,4,5>6 3049 641 61 121
+gate 3D/3 other 4,2,1,7>3
+gate 3D/5 other 6,2,1,7>5
+gate 1B/8 other 13,12,11,10,9>8 3046 1111 60 122
+gate 1D/13 other 12,15,14,9>13
+gate 1D/11 other 10,15,14,9>11
+gate 1B/6 other 1,2,3,4,5>6 3041 1583 62 120
+gate 1D/3 other 4,2,1,7>3
+gate 1D/5 other 6,2,1,7>5
+gate 13C/3 nand 1,2>3 351 2068 48 63
+gate 13C/5 nand 6,7>5 348 2245 51 64
+
+# channel 1: receiver 19B, driver 19D, transmit switch T1 = 17A lever 7, terminate switch Z1 = 17A lever 8
+net TD1: P.43 19B.8 19D.12 19D.10
+net LD1: 19B.11 19D.13 P.95
+net LD1~: 19B.13 19D.11 17A.9 P.94
+net 19B_12: 19B.12 17A.8
+net 19B_10: 19B.10 19D.14 R1.2 17A.10
+net A~: 17A.7
+net B~: 19D.15
+net H: 19D.9
+net 19B_9: 19B.9 C1.1
+net GND: C1.2 P.42
+# channel 2: receiver 19B, driver 19D, transmit switch T2 = 17A lever 5, terminate switch Z2 = 17A lever 6
+net TD2: P.41 19B.6 19D.4 19D.6
+net LD2: 19B.3 19D.3 P.93
+net LD2~: 19B.1 19D.5 17A.11 P.92
+net 19B_2: 19B.2 17A.6
+net 19B_4: 19B.4 19D.1 R2.2 17A.12
+net A~: 17A.5
+net B~: 19D.2
+net H: 19D.7
+net 19B_5: 19B.5 C2.1
+net GND: C2.2 P.40
+# channel 3: receiver 17B, driver 17D, transmit switch T3 = 17A lever 3, terminate switch Z3 = 17A lever 4
+net TD3: P.39 17B.8 17D.12 17D.10
+net LD3: 17B.11 17D.13 P.91
+net LD3~: 17B.13 17D.11 17A.13 P.90
+net 17B_12: 17B.12 17A.4
+net 17B_10: 17B.10 17D.14 R3.2 17A.14
+net A~: 17A.3
+net B~: 17D.15
+net H: 17D.9
+net 17B_9: 17B.9 C3.1
+net GND: C3.2 P.38
+# channel 4: receiver 17B, driver 17D, transmit switch T4 = 17A lever 1, terminate switch Z4 = 17A lever 2
+net TD4: P.37 17B.6 17D.4 17D.6
+net LD4: 17B.3 17D.3 P.89
+net LD4~: 17B.1 17D.5 17A.15 P.88
+net 17B_2: 17B.2 17A.2
+net 17B_4: 17B.4 17D.1 R4.2 17A.16
+net A~: 17A.1
+net B~: 17D.2
+net H: 17D.7
+net 17B_5: 17B.5 C4.1
+net GND: C4.2 P.36
+# channel 5: receiver 15B, driver 15D, transmit switch T5 = 13A lever 7, terminate switch Z5 = 13A lever 8
+net TD5: P.35 15B.8 15D.12 15D.10
+net LD5: 15B.11 15D.13 P.87
+net LD5~: 15B.13 15D.11 13A.9 P.86
+net 15B_12: 15B.12 13A.8
+net 15B_10: 15B.10 15D.14 R5.2 13A.10
+net A~: 13A.7
+net B~: 15D.15
+net H: 15D.9
+net 15B_9: 15B.9 C5.1
+net GND: C5.2 P.34
+# channel 6: receiver 15B, driver 15D, transmit switch T6 = 13A lever 5, terminate switch Z6 = 13A lever 6
+net TD6: P.33 15B.6 15D.4 15D.6
+net LD6: 15B.3 15D.3 P.85
+net LD6~: 15B.1 15D.5 13A.11 P.84
+net 15B_2: 15B.2 13A.6
+net 15B_4: 15B.4 15D.1 R6.2 13A.12
+net A~: 13A.5
+net B~: 15D.2
+net H: 15D.7
+net 15B_5: 15B.5 C6.1
+net GND: C6.2 P.32
+# channel 7: receiver 13B, driver 13D, transmit switch T7 = 13A lever 3, terminate switch Z7 = 13A lever 4
+net TD7: P.31 13B.8 13D.12 13D.10
+net LD7: 13B.11 13D.13 P.83
+net LD7~: 13B.13 13D.11 13A.13 P.82
+net 13B_12: 13B.12 13A.4
+net 13B_10: 13B.10 13D.14 R7.2 13A.14
+net A~: 13A.3
+net B~: 13D.15
+net H: 13D.9
+net 13B_9: 13B.9 C7.1
+net GND: C7.2 P.30
+# channel 8: receiver 13B, driver 13D, transmit switch T8 = 13A lever 1, terminate switch Z8 = 13A lever 2
+net TD8: P.29 13B.6 13D.4 13D.6
+net LD8: 13B.3 13D.3 P.81
+net LD8~: 13B.1 13D.5 13A.15 P.80
+net 13B_2: 13B.2 13A.2
+net 13B_4: 13B.4 13D.1 R8.2 13A.16
+net A~: 13A.1
+net B~: 13D.2
+net H: 13D.7
+net 13B_5: 13B.5 C8.1
+net GND: C8.2 P.28
+# channel 9: receiver 11B, driver 11D, transmit switch T9 = 9A lever 7, terminate switch Z9 = 9A lever 8
+net TD9: P.27 11B.8 11D.12 11D.10
+net LD9: 11B.11 11D.13 P.79
+net LD9~: 11B.13 11D.11 9A.9 P.78
+net 11B_12: 11B.12 9A.8
+net 11B_10: 11B.10 11D.14 R9.2 9A.10
+net A~: 9A.7
+net B~: 11D.15
+net H: 11D.9
+net 11B_9: 11B.9 C9.1
+net GND: C9.2 P.26
+# channel 10: receiver 11B, driver 11D, transmit switch T10 = 9A lever 5, terminate switch Z10 = 9A lever 6
+net TD10: P.25 11B.6 11D.4 11D.6
+net LD10: 11B.3 11D.3 P.77
+net LD10~: 11B.1 11D.5 9A.11 P.76
+net 11B_2: 11B.2 9A.6
+net 11B_4: 11B.4 11D.1 R10.2 9A.12
+net A~: 9A.5
+net B~: 11D.2
+net H: 11D.7
+net 11B_5: 11B.5 C10.1
+net GND: C10.2 P.24
+# channel 11: receiver 9B, driver 9D, transmit switch T11 = 9A lever 3, terminate switch Z11 = 9A lever 4
+net TD11: P.23 9B.8 9D.12 9D.10
+net LD11: 9B.11 9D.13 P.75
+net LD11~: 9B.13 9D.11 9A.13 P.74
+net 9B_12: 9B.12 9A.4
+net 9B_10: 9B.10 9D.14 R11.2 9A.14
+net A~: 9A.3
+net B~: 9D.15
+net H: 9D.9
+net 9B_9: 9B.9 C11.1
+net GND: C11.2 P.22
+# channel 12: receiver 9B, driver 9D, transmit switch T12 = 9A lever 1, terminate switch Z12 = 9A lever 2
+net TD12: P.21 9B.6 9D.4 9D.6
+net LD12: 9B.3 9D.3 P.73
+net LD12~: 9B.1 9D.5 9A.15 P.72
+net 9B_2: 9B.2 9A.2
+net 9B_4: 9B.4 9D.1 R12.2 9A.16
+net A~: 9A.1
+net B~: 9D.2
+net H: 9D.7
+net 9B_5: 9B.5 C12.1
+net GND: C12.2 P.20
+# channel 13: receiver 7B, driver 7D, transmit switch T13 = 5A lever 7, terminate switch Z13 = 5A lever 8
+net TD13: P.19 7B.8 7D.12 7D.10
+net LD13: 7B.11 7D.13 P.71
+net LD13~: 7B.13 7D.11 5A.9 P.70
+net 7B_12: 7B.12 5A.8
+net 7B_10: 7B.10 7D.14 R13.2 5A.10
+net A~: 5A.7
+net B~: 7D.15
+net H: 7D.9
+net 7B_9: 7B.9 C13.1
+net GND: C13.2 P.18
+# channel 14: receiver 7B, driver 7D, transmit switch T14 = 5A lever 5, terminate switch Z14 = 5A lever 6
+net TD14: P.17 7B.6 7D.4 7D.6
+net LD14: 7B.3 7D.3 P.69
+net LD14~: 7B.1 7D.5 5A.11 P.68
+net 7B_2: 7B.2 5A.6
+net 7B_4: 7B.4 7D.1 R14.2 5A.12
+net A~: 5A.5
+net B~: 7D.2
+net H: 7D.7
+net 7B_5: 7B.5 C14.1
+net GND: C14.2 P.16
+# channel 15: receiver 5B, driver 5D, transmit switch T15 = 5A lever 3, terminate switch Z15 = 5A lever 4
+net TD15: P.15 5B.8 5D.12 5D.10
+net LD15: 5B.11 5D.13 P.67
+net LD15~: 5B.13 5D.11 5A.13 P.66
+net 5B_12: 5B.12 5A.4
+net 5B_10: 5B.10 5D.14 R15.2 5A.14
+net A~: 5A.3
+net B~: 5D.15
+net H: 5D.9
+net 5B_9: 5B.9 C15.1
+net GND: C15.2 P.14
+# channel 16: receiver 5B, driver 5D, transmit switch T16 = 5A lever 1, terminate switch Z16 = 5A lever 2
+net TD16: P.13 5B.6 5D.4 5D.6
+net LD16: 5B.3 5D.3 P.65
+net LD16~: 5B.1 5D.5 5A.15 P.64
+net 5B_2: 5B.2 5A.2
+net 5B_4: 5B.4 5D.1 R16.2 5A.16
+net A~: 5A.1
+net B~: 5D.2
+net H: 5D.7
+net 5B_5: 5B.5 C16.1
+net GND: C16.2 P.12
+# channel 17: receiver 3B, driver 3D, transmit switch T17 = 2A lever 7, terminate switch Z17 = 2A lever 8
+net TD17: P.11 3B.8 3D.12 3D.10
+net LD17: 3B.11 3D.13 P.63
+net LD17~: 3B.13 3D.11 2A.9 P.62
+net 3B_12: 3B.12 2A.8
+net 3B_10: 3B.10 3D.14 R17.2 2A.10
+net A~: 2A.7
+net B~: 3D.15
+net H: 3D.9
+net 3B_9: 3B.9 C17.1
+net GND: C17.2 P.10
+# channel 18: receiver 3B, driver 3D, transmit switch T18 = 2A lever 5, terminate switch Z18 = 2A lever 6
+net TD18: P.9 3B.6 3D.4 3D.6
+net LD18: 3B.3 3D.3 P.61
+net LD18~: 3B.1 3D.5 2A.11 P.60
+net 3B_2: 3B.2 2A.6
+net 3B_4: 3B.4 3D.1 R18.2 2A.12
+net A~: 2A.5
+net B~: 3D.2
+net H: 3D.7
+net 3B_5: 3B.5 C18.1
+net GND: C18.2 P.8
+# channel 19: receiver 1B, driver 1D, transmit switch T19 = 2A lever 3, terminate switch Z19 = 2A lever 4
+net TD19: P.7 1B.8 1D.12 1D.10
+net LD19: 1B.11 1D.13 P.59
+net LD19~: 1B.13 1D.11 2A.13 P.58
+net 1B_12: 1B.12 2A.4
+net 1B_10: 1B.10 1D.14 R19.2 2A.14
+net A~: 2A.3
+net B~: 1D.15
+net H: 1D.9
+net 1B_9: 1B.9 C19.1
+net GND: C19.2 P.6
+# channel 20: receiver 1B, driver 1D, transmit switch T20 = 2A lever 1, terminate switch Z20 = 2A lever 2
+net TD20: P.5 1B.6 1D.4 1D.6
+net LD20: 1B.3 1D.3 P.57
+net LD20~: 1B.1 1D.5 2A.15 P.56
+net 1B_2: 1B.2 2A.2
+net 1B_4: 1B.4 1D.1 R20.2 2A.16
+net A~: 2A.1
+net B~: 1D.2
+net H: 1D.7
+net 1B_5: 1B.5 C20.1
+net GND: C20.2 P.4
+
+# ---- EXTERNAL CONTROL SIGNALS ----
+net B: P.47 13C.1 13C.2 R22.2
+net B~: 13C.3 R24.2
+net A: P.45 13C.6 13C.7 R21.2
+net A~: 13C.5 R23.2
+net H: R25.2
+net GND: P.46 P.44
+
+open R1.1 R2.1 R3.1 R4.1 R5.1 R6.1 R7.1 R8.1 R9.1 R10.1 R11.1 R12.1 R13.1 R14.1 R15.1 R16.1 R17.1 R18.1 R19.1 R20.1
+open R21.1 R22.1 R23.1 R24.1 R25.1
+inferred 17A.1 17A.2 17A.3 17A.4 17A.5 17A.6 17A.7 17A.8 17A.9 17A.10 17A.11 17A.12 17A.13 17A.14 17A.15 17A.16 13A.1 13A.2 13A.3 13A.4 13A.5 13A.6 13A.7 13A.8 13A.9 13A.10 13A.11 13A.12 13A.13 13A.14 13A.15 13A.16 9A.1 9A.2 9A.3 9A.4 9A.5 9A.6 9A.7 9A.8 9A.9 9A.10 9A.11 9A.12 9A.13 9A.14 9A.15 9A.16 5A.1 5A.2 5A.3 5A.4 5A.5 5A.6 5A.7 5A.8 5A.9 5A.10 5A.11 5A.12 5A.13 5A.14 5A.15 5A.16 2A.1 2A.2 2A.3 2A.4 2A.5 2A.6 2A.7 2A.8 2A.9 2A.10 2A.11 2A.12 2A.13 2A.14 2A.15 2A.16
+
+note The 20 cells are drawn alike in two forms. Odd channels (rows 1 and 3 of the page) use the half of the chips with receiver pins 9, 13, 12, 11, 8, 10 and driver pins 15, 14, 12, 10, 13, 11, 9; even channels (rows 2 and 4) use receiver pins 5, 1, 2, 3, 6, 4 and driver pins 2, 1, 4, 6, 3, 5, 7. Every pin number in the nets is printed at its wire, and each was read in its own cell.
+note Chip types: the receiver and driver symbols carry a position code only. 8820 for the ten B positions and 8831 for the ten D positions come from the printed parts list (10 pk. DM8820A, 10 DM8831); the drawn pin numbers fit the catalogue files 8820 (per half: IN-, TERM, IN+, STROBE, RESP, OUT) and 8831 (per half: two inputs, two outputs, two disable pins, mode). 13C carries the print SN75452B at both symbols; pins 1, 2 > 3 and 6, 7 > 5 fit the catalogue file 75452.
+note In every cell: the wire of receiver output (pin 8 or 6) runs down the left side to both driver inputs and to the TD circle, with dots at the upper driver input and at the TD wire. It CROSSES the wire from the transmit switch to the strobe pin and the B wire with no dot: not joined. (The crossings were compared with the dots of the same cell in close-up; a dot is clearly larger than a plain crossing.)
+note In every cell: the wire from receiver pin 13 or 1 (the - input) runs right, down past a dot where the terminate switch ends, and on to a dot on the LD~ wire. It CROSSES the LD wire (level 1) with no dot: not joined.
+note Transmit switch T<n>: left end on the wire named A with level digit 0, right end on a dot that joins the resistor R<n>, the receiver strobe pin (10 or 4) and one driver disable pin (14 or 1). This wire has no name on the drawing; it is named after the strobe pin.
+note The wire named B with level digit 0 goes straight to the other driver disable pin (15 or 2) in every cell, with no switch.
+note Resistors R1-R20 carry no value at the symbol; 10KOHM is from the parts list line "22 stk. 10k (R1-R22)". R21 and R22 have 10k printed beside them, R23 and R24 560 ohm, R25 1k.
+note OPEN: the upper end of every resistor (R1-R25, pin 1) ends in a bare bar with no text. Nothing on this page says which supply the bar is, so pin 1 of each is on the open lines. Pin 1 = the bar end, pin 2 = the other end; the drawing prints no resistor pin numbers.
+note Capacitors C1-C20: no value is printed anywhere on the page (parts list: "20 capacitors (C1-C20)"), so the type is written C. Each is drawn from the receiver response-time pin (9 or 5) to a ground symbol turned on its side. Pin 1 = the chip end, pin 2 = the ground end; the drawing prints no capacitor pin numbers. Every C name carries a star: "* C1-20 ARE NORMALLY NOT MOUNTED. (NEEDED ONLY UNDER HEAVY NOISE CONDITION)".
+note Second starred text on the page: "* SN75452B AND R24-R25 ARE NORMALLY NOT MOUNTED. (A0 IS GROUNDED BY STRAP X. B0 IS GROUNDED BY STRAP Y. IN ROW 2 ON CARD)." Straps X and Y are not drawn, so no part and no net is written for them. The text names R24-R25, while the two 560 ohm resistors at the SN75452B outputs are printed R23 and R24 and R25 is the 1k resistor to H: the page disagrees with itself here, nothing is corrected.
+note Switch blocks: the page prints, at each lever, the block position and the lever number in one piece (17A7 = block 17A lever 7). Blocks 17A, 13A, 9A, 5A, 2A, levers 1-8 each: odd levers are the transmit switches T, even levers the terminate switches Z (channel 1: T1 = 17A7, Z1 = 17A8; channel 4: T4 = 17A1, Z4 = 17A2, and so on in each column). The type SW-DIP-8 is not printed (parts list: "5 SWITCH"); eight levers is the highest lever number printed. No pin numbers of the blocks are printed: pins are placed by the catalogue rule lever k = pin k and pin 17-k, pin k on the left end as drawn. Which end is which pin is NOT read; all switch pins are on the inferred line. Every lever is drawn open.
+note Switch setting table on the page: "TRANSMIT-SWITCH (T) OPEN: ALWAYS RECEIVE (A, B HAS NO EFFECT). TRANSMIT-SWITCH (T) CLOSED: A B = 1 1 TRANSMIT (NORMAL CASE), 1 0 DISABLE, 0 1 RECEIVE, 0 0 RECEIVE. TERMINATE-SWITCH (Z) SHOULD BE CLOSED IN THE RECEIVE END ONLY".
+note H: the mode pin (9 or 7) of every driver half ends at the letter H; in the control corner R25 (1k) runs from a bare bar to a diamond named H. Written as one signal H. No level digit is printed.
+note EXTERNAL CONTROL SIGNALS: circle 47 is named B with level digit 1 and goes to 13C pin 2, with a dot from which a wire goes up to pin 1 and R22; the output pin 3 has a dot to R24 and ends at a diamond named B with level digit 0. Circle 45 (A, level digit 1) the same way to 13C pins 7 and 6 and R21; output pin 5 with R23 to the diamond A with level digit 0.
+note Circled pins with a ground symbol and no name: one beside every TD circle (42, 40, 38, 36, 34 ... 4, the even numbers 4-42) and 46 and 44 in the control corner. Written on GND.
+note Connector: the only NORD-10 connector file in the catalogue, nord10-io-card-backplane, is used for the circled numbers. The names on this card (TD, LD, A, B on pins 4-47 and 56-95) are NOT the bus names that file gives for an I/O card slot. OPEN: which plug and which slot wiring this card has.
+note No supply pins of the chips are drawn on this page; none are written.
+note Title block: DIFF. TRANCEIVER 1103, sheet 4A03, A/S NORSK DATA-ELEKTRONIKK, Tegn 17.6.75.

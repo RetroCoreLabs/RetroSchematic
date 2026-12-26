@@ -1,0 +1,359 @@
+# Card 1025 TIME COUNTER (NORD-10), sheet 2A25, one drawing page (title block: TIME COUNTER 1025/V).
+# Read from the page picture 1025-time-counter-files/sources/2A25-p32.png (3507 x 2496 pixels, 300 dpi)
+# in 42 enlarged crops at 3x and closer crops at 5x to 12x of every unclear spot. No OCR text was used.
+# Names: the small 0 after a name is written as a tilde (MCL~ = MCL with level digit 0); level digit 1 = no tilde.
+# Box positions on part and gate lines are in pixels of the full page picture (x y w h), from the checked boxes of the card file.
+block TIME_COUNTER
+page 1
+
+# ---- chips with the type printed in or under the box ----
+part 2A 74S175 769 627 94 367
+part 8D 74S112
+part 4D 74123
+part 2B 7413
+part 12D 7432
+part 4B 74S11
+part 12B 74S11
+part 4C 74S64
+# ---- chips with only a family letter (S, H) or nothing printed: type from the symbol, the pin numbers and the parts list ----
+part 6A 74S64
+part 16C 74S64
+part 8B 74S64
+part 6B 74S11
+part 14B 74H51
+part 18A 74H51
+part 10B 74S00
+part 18B 74S00
+part 10A 74S00
+part 8A 74S10
+part 16A 74S10
+part 4A 74S04
+part 18C 74S04
+part 10C 7400
+part 8C 7400
+part 18D 7400
+part 12A 7402
+part 6D 7404
+part 16B 7404
+part 6C 7410
+part 14D 7410
+part 10D 7420
+part 14A 7438
+part 16D 7425
+inferred 6A 16C 8B 6B 14B 18A 10B 18B 10A 8A 16A 4A 18C 10C 8C 18D 12A 6D 16B 6C 14D 10D 14A 16D
+note Parts list on the page: 1 pk 7425, 3 pk 7400, 3 pk 74S00, 1 pk 7402, 3 pk 7404, 2 pk 74S04, 2 pk 7410, 2 pk 74S10, 3 pk 74S11, 1 pk 7413, 1 pk 7420, 1 pk 7432, 1 pk 7438, 2 pk 74H51, 4 pk 74S64, 1 pk 74S112, 1 pk 74123, 1 pk 74S175, sum 33 pk; 2 stk 2N3904; 52 term.
+note Types worked out (the refs on the inferred line): each symbol kind fits one line of the parts list and the drawn pin numbers fit that chip. Plain 2-input box with S = 74S00 (10B, 18B, 10A), without S = 7400 (10C, 8C, 18D); 3-input box with S = 74S10 (8A, 16A), without = 7410 (6C, 14D); 4-input box = 7420 (10D); box with X = 7402 (12A); inverter with S = 74S04 (4A, 18C), without = 7404 (6D, 16B); 3-input AND with S = 74S11 (6B; 4B and 12B have it printed); and-or-invert block with S = 74S64 (16C, 8B; 4C has S64 printed); and-or-invert with H = 74H51 (14B, 18A); 4-input NOR with a strobe pin 3 = 7425 (16D); the gate with a second bar and pointed end = 7438 (14A).
+note 6A prints S54 under the symbol. The parts list has no 74S54 and four 74S64; the pins of 6A (11,1,12,13 / 2,3 / 4,6,5 / 9,10 to 8) are the 74S64 pins, so it is written 74S64 as worked out.
+note The parts list has 3 pk 7404; the page draws two positions (6D and 16B). The third is not on the drawing and is not written.
+note 4D prints 123 in both boxes (no 74); the parts list has 1 pk 74123.
+note 8D is drawn as two boxes, each printed 74S112; 4D as two boxes; 2A as one box.
+
+# ---- the card's edge connector: every circled number on the page is one of its pins ----
+part P NORD10-CARD-EDGE
+note The names at the circles are the card's own (MCL, RKL, TC0, T3, AAKL ...), not the I/O bus names of nord10-io-card-backplane, so no connector line is written: the pins are P.<n> of a connector not known yet. 50 circles are drawn; the page prints "52 term.".
+
+# ---- parts with no printed reference, named after the chip position they stand at ----
+part R-12A-1 15KOHM
+part R-12A-2 2.7KOHM
+part R-12A-3 270OHM
+part R-12A-4 2.7KOHM
+part C-12A-1 22UF
+part D-12A-1 1N4151
+part Q-12A-1 2N3904
+part Q-12A-2 2N3904
+part R-16B-1 220OHM
+part C-16B-1 150PF
+part R-12D-1 220OHM
+part C-12D-1 150PF
+part R-2B-1 500OHM
+part C-2B-1 68PF
+part R-6D-1 100OHM
+part R-10B-1 470OHM
+part C-10B-1 100PF
+part R-4D-1 15KOHM
+part R-4D-2 5.6KOHM
+part C-4D-1 68PF
+part R-14B-1 560OHM
+part R-16B-2 100OHM
+part C-18D-1 C
+part R-18A-1 150OHM
+part R-16B-3 220OHM
+part C-16A-1 C
+note Resistor values printed without a unit are written as ohms: 220 (R-16B-1, R-12D-1, R-16B-3), 100 (R-6D-1, R-16B-2), 470 (R-10B-1), 560 (R-14B-1), 15K (R-12A-1, R-4D-1), 2,7K (R-12A-2), 5,6k (R-4D-2). Printed with the ohm sign: 270, 2,7K (R-12A-4), 500, 150.
+note R-2B-1 500 ohm is drawn as a variable resistor (an arrow through it), two ends only.
+note C-18D-1 and C-16A-1: the drawing prints 100 beside each with no unit, so they are written C.
+note C-12A-1 22uF is drawn with one straight plate (the 15K side, pin 1) and one bracket plate (the transistor side, pin 2); no plus sign printed.
+note Transistor pins: 1 emitter, 2 base, 3 collector (no pin numbers on the drawing). Diode D-12A-1: 1 anode (the ground end), 2 cathode (the bar, at the base line). The type 2N3904 is printed at both transistors (the second cut by a wire: 2N390.), 1N4151 under the diode.
+
+# ---- gates ----
+gate 12A/13 nor 11,12>13 862 298 34 76
+gate 12A/10 nor 9,8>10 981 472 37 65
+gate 12A/1 nor 3,2>1 3095 372 34 64
+gate 12A/4 nor 6,5>4 3030 1149 35 65
+gate 14A/3 nand 1,2>3 977 198 50 64
+gate 14A/11 nand 12,13>11 977 329 50 66
+gate 16B/2 not 1>2 832 483 36 71
+gate 16B/6 not 5>6 2552 1330 33 62
+gate 16B/12 not 13>12 1331 2211 33 63
+gate 16B/4 not 3>4 2087 1965 32 64
+gate 16B/8 not 9>8 2369 1927 37 71
+gate 6D/2 not 1>2 3096 248 34 65
+gate 6D/6 not 5>6 1010 1143 33 86
+gate 18C/2 not 1>2 406 1551 32 65
+gate 18C/4 not 3>4 496 2230 33 66
+gate 18C/8 not 9>8 2581 681 36 77
+gate 4A/12 not 13>12 947 599 32 65
+gate 4A/2 not 1>2 1008 657 34 62
+gate 4A/6 not 5>6 966 706 33 63
+gate 4A/4 not 3>4 1017 746 35 64
+gate 4A/8 not 9>8 949 801 31 72
+gate 4A/10 not 11>10 947 884 33 64
+gate 10B/8 nand 9,10>8 408 446 32 66
+gate 10B/11 nand 12,13>11 559 566 33 66
+gate 10B/3 nand 1,2>3 1186 1089 34 66
+gate 10B/6 nand 4,5>6 1899 1135 34 67
+gate 18B/6 nand 4,5>6 710 1475 34 68
+gate 18B/11 nand 12,13>11 557 1564 34 70
+gate 18B/3 nand 2,1>3 1447 1501 35 67
+gate 18B/8 nand 9,10>8 2251 540 34 68
+gate 10A/3 nand 1,2>3 1097 1309 34 66
+gate 10A/6 nand 5,4>6 1447 1621 35 66
+gate 10C/11 nand 12,13>11 1654 187 34 67
+gate 10C/8 nand 9,10>8 3236 851 36 64
+gate 10C/3 nand 2,1>3 2194 1463 32 69
+gate 10C/6 nand 4,5>6 2193 1585 34 66
+gate 8C/3 nand 1,2>3 2015 1449 34 67
+gate 8C/6 nand 4,5>6 2014 1599 34 66
+gate 8C/11 nand 13,12>11 2340 1449 35 67
+gate 8C/8 nand 9,10>8 2341 1599 34 67
+gate 18D/6 nand 4,5>6 2732 1315 35 65
+gate 8A/6 nand 3,5,4>6 408 567 34 96
+gate 8A/12 nand 1,13,2>12 1007 1292 35 97
+gate 8A/8 nand 9,10,11>8 1899 1029 34 103
+gate 16A/12 nand 13,1,2>12 2222 1841 34 94
+gate 16A/6 nand 4,3,5>6 1478 2042 34 96
+gate 6C/6 nand 3,5,4>6 3094 494 36 96
+gate 6C/8 nand 11,10,9>8 3094 675 35 97
+gate 14D/6 nand 3,5,4>6 2029 2045 35 98
+gate 14D/12 nand 1,2,13>12 2177 2046 33 93
+gate 14D/8 nand 9,10,11>8 1076 2304 33 97
+gate 10D/8 nand 10,9,13,12>8 799 1775 34 127
+gate 10D/6 nand 4,5,2,1>6 405 2184 37 128
+gate 2B/6 nand 1,2,4,5>6 770 1044 32 124
+gate 2B/8 nand 9,10,12,13>8 918 1045 35 127
+gate 16D/6 nor 1,2,4,5,3>6 2133 629 33 131
+gate 12D/8 or 9,10>8 1447 279 64 66
+gate 12D/6 or 4,5>6 409 2035 65 65
+gate 12D/11 or 12,13>11 941 2015 66 68
+gate 12D/3 or 1,2>3 1850 1997 64 67
+gate 4B/12 and 1,2,13>12 1452 602 64 97
+gate 4B/6 and 5,3,4>6 1450 752 66 98
+gate 4B/8 and 11,10,9>8 1447 1353 65 95
+gate 6B/6 and 5,3,4>6 1450 903 65 96
+gate 6B/12 and 1,2,13>12 1448 1052 66 98
+gate 6B/8 and 10,11,9>8 1448 1201 65 98
+gate 12B/6 and 5,3,4>6 918 1670 64 97
+gate 12B/12 and 1,2,13>12 1605 2291 66 96
+gate 12B/8 and 10,9,11>8 1938 2257 64 97
+gate 6A/8 and-or-invert 11,1,12,13,2,3,4,6,5,9,10>8 407 717 65 337
+gate 4C/8 and-or-invert 11,13,12,1,3,2,5,4,6,9,10>8 405 1108 64 332
+gate 16C/8 and-or-invert 5,6,4,3,2,12,1,13,11,9,10>8 2400 556 66 336
+gate 8B/8 and-or-invert 12,1,11,13,9,10,6,5,4,2,3>8 2048 881 63 335
+gate 14B/6 and-or-invert 4,5,3,2>6 2283 343 63 122
+gate 14B/8 and-or-invert 10,9,1,13>8 2178 2259 64 127
+gate 18A/8 and-or-invert 9,10,1,13>8 3237 959 68 131
+gate 18A/6 and-or-invert 3,2,4,5>6 1154 2089 62 131
+note 16D: the fifth input, pin 3, is the strobe of the 7425, drawn at the bottom of the symbol and tied to the line 1.
+note 8A pin 13 (gate TC0~, T3, TC2~ to pin 12): the number at the middle input is blotted and looks like 11. Pin 11 is drawn at the other 8A gate (9, 10, 11 to 8, all on DBL~); pins 1, 2 and 12 are printed here, and the third input of that 7410 gate is 13. Written as 13, on the inferred line.
+note 18D pin 4 (gate to pin 6): the number at the upper input reads 9 (or a 4 drawn closed). Pins 5 and 6 are printed; the 7400 gate with inputs 5 and output 6 has 4 as its other input. Written as 4, on the inferred line.
+inferred 8A.13 18D.4
+
+# ---- power-on clear (top left) ----
+net +5V: R-12A-1.1 R-12A-2.1 R-12A-3.1
+net R-12A-1_2: R-12A-1.2 C-12A-1.1
+net Q-12A-1_2: C-12A-1.2 D-12A-1.2 Q-12A-1.2
+net GND: D-12A-1.1 R-12A-4.2 Q-12A-2.1
+net Q-12A-1_3: Q-12A-1.3 R-12A-2.2
+net Q-12A-1_1: Q-12A-1.1 R-12A-4.1 Q-12A-2.2
+net Q-12A-2_3: Q-12A-2.3 R-12A-3.2 12A.11 12A.12
+net 12A_13: 12A.13 14A.1 14A.2 14A.12 14A.13 12A.9
+net MCL~: 14A.3 14A.11 P.47 16B.1
+net 16B_2: 16B.2 R-16B-1.1
+net 12A_8: R-16B-1.2 C-16B-1.1 12A.8
+net GND: C-16B-1.2
+net TCLR~: 12A.10 2A.1 8D.15
+note +5V rail at the top left: the text +5V at the rail and again at the top of each of the three resistors.
+note The two outputs of 14A (pins 3 and 11) are joined by a wire with a dot at each: one line MCL~ to circle 47 and to a diamond MCL~.
+
+# ---- the three-bit time counter 2A and its inverters 4A ----
+net WT: 10B.9 6A.9 4C.3 8D.7
+net WT~: 8A.3 6A.3 6A.4 4C.1 8D.9
+net TC0: 4A.12 10B.10 6A.2 4B.5 6B.5 18B.2
+net TC0~: 4A.2 P.9 4B.1 6B.1 8A.1
+net TC1: 4A.4 P.14 6A.10 6B.3 6B.4 6B.2 6B.10 6B.11
+net TC1~: 4A.6 8A.5 4B.2 4B.3 4B.4 4B.11 4B.10 18B.1 10A.5
+net TC2: 4A.10 4C.2 14B.3 6B.9 4B.9 10A.4
+net TC2~: 4A.8 P.13 8A.4 4B.13 6B.13 14B.5 8A.2 12A.5 16A.2
+net 10B_8: 10B.8 10B.12
+net 8A_6: 8A.6 10B.13
+net 10B_11: 10B.11 2A.4
+net 6A_8: 6A.8 2A.5
+net 4C_8: 4C.8 2A.12
+net 2A_3: 2A.3 4A.13
+net 2A_2: 2A.2 4A.1
+net 2A_6: 2A.6 4A.5
+net 2A_7: 2A.7 4A.3
+net 2A_11: 2A.11 4A.9
+net 2A_10: 2A.10 4A.11
+net RET3~: 12B.6 6A.1 6A.12 6A.13 4C.13 4C.12
+net RET5~: 18B.6 6A.5 4C.5 4C.6
+net T3: 6B.12 P.12 6A.11 4C.11 6D.1 8A.13
+net T5: 4B.8 6A.6 4C.4 12A.2 14B.1 14B.13
+net T4: 6B.8 4C.9 4C.10 16C.9 18A.4 18A.5
+note 2A: pin 1 TCLR~ at the top, pin 9 OSC at the bottom; D inputs 4, 5, 12 on the left; outputs 3, 2, 6, 7, 11, 10 on the right. Pins 13, 14, 15 (the fourth flip-flop) are not on the drawing.
+note 4A outputs as printed: pin 12 = diamond TC0 (level 1); pin 2 = circle 9 TC0 level 0 and a diamond; pin 6 = diamond TC1 level 0 (typed text) and a small diamond; pin 4 = circle 14 TC1 level 1 (typed text) and a diamond; pin 8 = circle 13 TC2 level 0 and a diamond; pin 10 = diamond TC2 level 1.
+note The names TC1 level 0 (at 4A pin 6) and TC1 level 1 (at circle 14, 4A pin 4) are in another typeface than the rest of the page (put in later). They are written as printed. What the drawing shows for the three bits: bit 0: 2A pin 2 to 4A pin 1, output named TC0 level 0, and 2A pin 3 to 4A pin 13, output named level 1; bit 1: 2A pin 6 to 4A pin 5, output named level 0, and 2A pin 7 to 4A pin 3, output named level 1; bit 2: 2A pin 11 to 4A pin 9, output named level 0, and 2A pin 10 to 4A pin 11, output named level 1. So bit 0 takes its level 0 name from the other one of the two outputs of its flip-flop than bits 1 and 2 do. Nothing is changed for that.
+note The wire from 4A pin 6 to the TC1 level 0 diamond is faint (partly rubbed out) between the gate and the first corner; it is read as one wire.
+note 6A pins 3 and 4 are joined at a dot on the WT~ line (pin 4 is in the next group of the block). 4C: pin 5 is joined to pin 6 (RET5~) by a wire round pin 4; the T5 line crosses that wire with no dot and goes to pin 4.
+note Circle 12 is on the output of 6B pin 12 together with the diamond T3.
+
+# ---- oscillator ----
+net 2B_1: 2B.1 2B.2 2B.4 2B.5 R-2B-1.1 C-2B-1.1
+net GND: C-2B-1.2
+net 2B_6: 2B.6 R-2B-1.2 2B.9 2B.10 2B.12 2B.13
+net 2B_8: 2B.8 6D.5 10B.1
+net 6D_6: 6D.6 R-6D-1.1
+net 10B_2: R-6D-1.2 C-10B-1.1 10B.2 R-10B-1.2
+net +5V: R-10B-1.1
+net GND: C-10B-1.2
+net OSC: 10B.3 2A.9 8D.13
+note The wire from 2B pin 8 to 10B pin 1 crosses the wire from the 470 ohm resistor down to 10B pin 2 with no dot: not joined. The OSC line to 8D pin 13 crosses the wire from 16C pin 8 down to 8D pin 11 with no dot: not joined.
+
+# ---- time decode ----
+net T0: 4B.12 4D.2 12D.12 12D.13
+net T1: 4B.6 10C.12 12D.9 12D.10 6C.4 6C.11
+net T2: 6B.6 16C.3
+net T1~: 18B.3 P.75 18B.9
+net T5~: 10A.6 P.39 18B.10 4D.10
+net 8A_12: 8A.12 10A.1 10A.2
+net T3B: 10A.3 12A.3 16C.12 8C.13 8C.10 14D.10 14D.11 14D.13 14B.10
+note T3B: printed T3 with level digit 1 and then the letter B (T3,B); written T3B.
+
+# ---- clocks out ----
+net 12D_8: 12D.8 R-12D-1.1
+net 10C_13: R-12D-1.2 C-12D-1.1 10C.13
+net GND: C-12D-1.2
+net RKL: 10C.11 P.45
+net SHKL: 6D.2 P.15
+net CPKL: 12A.1 P.57
+net MIR24~: P.25 6C.3 8C.2
+net MIR24: P.27 6C.9 8C.5
+net BMIR31~: P.94 6C.5 6C.10
+net AAKL~: 6C.6 P.69
+net BAKL~: 6C.8 P.71
+net WREN: P.5 8C.1 8C.4
+net 8C_3: 8C.3 10C.2
+net 8C_6: 8C.6 10C.5
+net 10C_3: 10C.3 8C.12
+net 10C_6: 10C.6 8C.9
+net ACKL: 8C.11 P.31
+net BCKL: 8C.8 P.29
+note BMIR31~ at circle 94: the level digit is small and touches the circle; it is read as 0.
+
+# ---- the line 1 (logic high) ----
+net +5V: R-14B-1.1
+net 1: R-14B-1.2 4D.3 4D.11 8D.14 8D.10 16D.3
+note The line 1: 560 ohm from +5V to a diamond printed 1 with level digit 1. The same text stands at 4D pin 3, 8D pins 14 and 10 (with the level digit) and at 4D pin 11 and 16D pin 3 (a plain 1).
+
+# ---- wait logic: 4D first half, 14B, 16D, 16C, 8B, 8D second half ----
+net IND~: P.32 P.36 4D.1 8B.9
+net 4D_15: 4D.15 R-4D-1.1
+net +5V: R-4D-1.2
+net 4D_4: 4D.4 14B.4
+net MIRDRY: P.66 8B.13 8B.2 14B.2
+net 14B_6: 14B.6 16C.5 16C.4
+net 18B_8: 18B.8 16C.6
+net BERQ~: P.74 16D.1
+net EGRANT~: P.72 16D.2
+net BINT: 10D.6 18C.3 16D.4
+net BINT~: 18C.4 16C.11 10D.10
+net GND: 16D.5 16C.10
+net 16D_6: 16D.6 16C.2
+net 8B_8: 8B.8 16C.1
+net 16C_8: 16C.8 18C.9 8D.11
+net 18C_8: 18C.8 8D.12
+net TRAIO~: 12D.6 8B.12
+net TR0~: P.50 8B.1
+net IGRANT~: P.68 8B.11
+net DBL~: P.43 12B.5 8A.9 8A.10 8A.11 18A.2 12B.10
+net 8A_8: 8A.8 8B.10
+net FIND~: P.44 10B.4 10B.5
+net 10B_6: 10B.6 8B.6 8B.5
+net IDRY: P.82 8B.4 8B.3 16B.3
+inferred 8B.2 14B.2
+note MIRDRY / WT5~: the line of circle 66 (MIRDRY, level 1) to 8B pin 13 has a dot; a thin wire goes down from it, past pins 9 and 10, to a dot on the wire of 8B pin 2 and on to a diamond printed WT5 with level digit 0. So one wire carries two names; the net has the name at the circle, and 14B pin 2 (printed WT5 level 0) is on it by that name. Two things are not plain on the scan, so 8B pin 2 and 14B pin 2 are on the inferred line: (1) right under the dot the thin wire has a gap of about 3 pixels; (2) where it meets the wire of 8B pin 9 (IND~) that wire makes a small hump over it with a blot on its left side; it is read as a hump over the wire (not joined), not as a dot. It crosses the wires of 8B pins 10, 5 and 4 with no dot.
+note 4D first half: pin 2 = T0, pin 1 = IND~, pin 3 = the line 1, pin 15 through 15K to +5V, pin 4 to 14B pin 4. No capacitor and no pin 14 or 13 are drawn at this half.
+note IND~: circle 32 and circle 36 are joined at a dot; circle 36 has no name of its own.
+note 16C: the wire from 14B pin 6 has a dot at pin 5 and goes on down to pin 4; the wire from 18B pin 8 to pin 6 crosses it with no dot. 8B: the output of 10B pin 6 has a dot and goes to pins 6 and 5; IDRY (circle 82) goes to pins 4 and 3 and to a diamond with no name.
+note 8D second half: pin 14 and pin 10 on the line 1, pin 12 from 18C pin 8, pin 13 OSC, pin 11 from 16C pin 8; pin 7 is printed WT level 1 and pin 9 WT level 0 (as printed).
+note 16D pin 5 and 16C pin 10 carry the text GND.
+
+# ---- 4D second half, 10C, 18A, 8D first half ----
+net 4D_6: 4D.6 C-4D-1.1
+net 4D_7: 4D.7 C-4D-1.2 R-4D-2.1
+open R-4D-2.2
+net 4D_12: 4D.12 10C.10
+net MIR31: P.92 16A.13 10C.9
+net 10C_8: 10C.8 18A.9
+net TCB: 12A.4 18A.10 18A.1
+net TRUE: P.91 18A.13
+net 18A_8: 18A.8 P.67
+net PRIVINT~: P.30 18B.4 4D.9
+net 8D_6: 8D.6 12A.6
+net MPCKL: 16A.6 P.53 16B.5 18D.4
+net 16B_6: 16B.6 R-16B-2.1
+net 18D_5: R-16B-2.2 C-18D-1.1 18D.5
+net GND: C-18D-1.2
+net 18D_6: 18D.6 8D.4
+note R-4D-2 (5,6k) goes from 4D pin 7 to a bare bar with no text: left open, not put on +5V.
+note 4D second half is printed 200ns and 123; 68 pF between pins 6 and 7.
+note 18A_8: circle 67 is printed MPCLD with a filled blot where the level digit stands; the level cannot be read, so the net is named after its driver.
+note 8D first half: only pin 15 (TCLR~), pin 6 (to 12A pin 6) and pin 4 (from 18D pin 6) are drawn; pins 1, 2, 3 and 5 are not on the drawing.
+note PRIVINT~ at circle 30 is in the typed typeface; at 4D pin 9 it is hand-lettered.
+
+# ---- returns, jumps, interrupts (left and bottom) ----
+net ROM30: P.93 18C.1
+net 18C_2: 18C.2 18B.12
+net ROM31: P.95 18B.13
+net NJUMP~: 18B.11 18B.5 10D.13
+net TRRIR~: P.64 10D.9 14D.5 12B.13
+net FETCH~: P.40 10D.12 14D.4 12B.1 12B.2
+net 10D_8: 10D.8 12B.4 12B.3
+net TR14~: P.52 12D.4
+net TRA~: P.63 12D.5
+net INT~: P.48 10D.4 10D.5
+net OPCOM~: P.38 10D.2
+net OPINT~: P.37 10D.1
+net 12D_11: 12D.11 R-18A-1.1
+net 18A_3: R-18A-1.2 18A.3
+net ROMRQ: 18A.6 P.90 16A.4 16B.13
+net 16B_12: 16B.12 R-16B-3.1
+net 16A_5: R-16B-3.2 C-16A-1.1 16A.5
+net GND: C-16A-1.2
+net ACTLOOP~: 16A.12 16B.9 16C.13 10C.1 10C.4 16A.3 12B.9
+net ACTLOOP: 16B.8 P.21 14D.9
+net SHCKL: 14D.8 P.65
+net TERM~: P.77 16A.1
+net TRR~: P.62 12D.1
+net TR11~: P.54 12D.2
+net 12D_3: 12D.3 14D.3
+net 14D_6: 14D.6 14D.2
+net 16B_4: 16B.4 14D.1
+net CIKL: 14D.12 P.28
+net 12B_12: 12B.12 12B.11
+net 12B_8: 12B.8 14B.9
+net MIRKL: 14B.8 P.41
+note MIRKL: besides circle 41 the output of 14B pin 8 goes to a small circle with a slash through it and no number or name (drawn like a test point). No part is written for it.
+note Diamonds with no name stand on the wires of circles 30 (PRIVINT~), 43 (DBL~), 64 (TRRIR~), 5 (WREN), 25 (MIR24~), 27 (MIR24), 92 (MIR31), 82 (IDRY), on the outputs to circles 9, 14, 13, 75, 39 and 53, and on 4A pin 6.
+note Circle 21 is on the ACTLOOP line (16B pin 8) with no name of its own beside it.
+note No supply pins of the TTL chips are drawn on this page; none are written.

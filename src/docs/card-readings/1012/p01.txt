@@ -1,0 +1,312 @@
+# Card 1012 RACK DRIVER (NORD-10), sheet 2A12/II, one drawing page (book page 15).
+# Read from the page picture 1012-rack-driver-files/sources/2A12-p15.png (300 dpi) in enlarged tiles.
+# Names: the small 0 after a name is written as a tilde (BD0~ = BD0 with level digit 0); level digit 1 = no tilde.
+block RACK_DRIVER
+page 1
+
+# ---- chips with the type printed in the box ----
+part 6A 8831 476 1066 91 325
+part 6B 8831 775 1066 90 325
+part 8A 8831 1400 1066 90 325
+part 8B 8831 1787 1066 88 325
+part 8C 7483 2200 447 90 446
+part 8D 74S158 2495 447 90 448
+part 4D 8599 2763 447 150 446
+part 4C 8551 3092 447 151 446
+part 2B 74175 2350 1068 90 350
+part 4B 74175 2350 1508 90 357
+part 4A 7485 2737 1123 90 357
+part 2A 7485 3213 1123 90 357
+part 2D 8123 2440 1985 90 358
+
+# ---- line receivers drawn as two small boxes each (one input pair, one output): DM8820A from the parts list ----
+part 12C 8820A
+part 16C 8820A
+part 14C 8820A
+part 18C 8820A
+part 12A 8820A
+part 16A 8820A
+part 14A 8820A
+part 18A 8820A
+part 10A 8820A
+
+# ---- line drivers drawn as two small boxes each (one input, one output pair): DM8831 from the parts list ----
+part 12D 8831
+part 16D 8831
+part 14D 8831
+part 18D 8831
+part 12B 8831
+part 16B 8831
+part 14B 8831
+part 18B 8831
+part 10B 8831
+
+# ---- gates: types from the parts list ----
+part 2C 7437
+part 10C 7404
+part 10D 7402
+
+note Parts list printed on the page: 1 pk 7402, 1 7404, 1 7437, 1 7483, 2 7485, 1 74S158, 2 74175, 1 DM8123, 1 DM8551, 1 DM8599, 9 DM8820A, 13 DM8831; 34 pk; 80 term. Above it: "1 of 1K resistor package". The reading has the same 34 chips and 80 circled plug pins.
+note Types printed in the box: 8831 in 6A, 6B, 8A, 8B; 7483 in 8C; 74S158 in 8D; 8599 in 4D; 8551 in 4C; 74175 in 2B and 4B; 7485 in 4A and 2A; 8123 in 2D.
+note Types NOT printed at the symbol, taken from the parts list (on the inferred line). Each kind of symbol with no type is drawn at exactly as many positions as one line of the list, and the pin numbers printed at every one fit the catalogue file. Receiver boxes (two inputs marked - and +, a third pin between them, one output, one pin under the box) at 12C, 16C, 14C, 18C, 12A, 16A, 14A, 18A, 10A: 9 = DM8820A, written 8820A as the list prints it (pins 1, 2, 3, 4, 6 and 13, 12, 11, 10, 8). Driver boxes (one input on two pins, two outputs, two pins under the box) at 12D, 16D, 14D, 18D, 12B, 16B, 14B, 18B, 10B: with the four boxes that print 8831 these make 13 = DM8831 (pins 4, 6, 5, 3, 2, 1 and 10, 12, 11, 13, 14, 15). The four two-input gates marked 2C: 7437 (pins 9,10>8 4,5>6 1,2>3 12,13>11). The six boxes with one diagonal marked 10C: 7404 (pins 13>12 1>2 3>4 9>8 5>6 11>10). The four boxes with a cross marked 10D: 7402 (pins 2,3>1 5,6>4 8,9>10 11,12>13).
+note The 8831 and 8820A boxes have no gate lines; their pins are in the nets.
+note No supply pins of the chips (+5V and ground of the package) are drawn on this page; none are written.
+
+# ---- the plug (circled numbers) ----
+part P NORD10-CARD-EDGE
+note The circled numbers are written as pins of P with no connector file: the names printed at the circles are this card's own (BD0 at 20, BD1 at 22, BA0 at 40, RBR at 36, EDE at 32, BDE at 34), not the bus names the file nord10-io-card-backplane gives those pin numbers (BD7 at 20, BD9 at 22, BA6 at 40, BA3 at 36, BA0 at 32, BA2 at 34), and no supply circle is drawn. 80 circles are read, the same number as the 80 term. of the parts list.
+
+# ---- resistors ----
+part R-6C-12 1KOHM
+part R-6C-9 1KOHM
+part R-6C-13 1KOHM
+part R-6C-3 1KOHM
+part R-6C-7 1KOHM
+part R-6C-1 1KOHM
+part R-6C-5 1KOHM
+part R-6C-4 1KOHM
+part R-6C-8 1KOHM
+part R-6C-10 1KOHM
+part R-6C-11 1KOHM
+part R-6C-2 1KOHM
+part R-4D-1 10KOHM
+note 6C: an empty box at the left edge with 6C in it and the text "13 - 1K RESISTORS" above it; the parts list prints "1 of 1K resistor package". No pin numbers of the package are printed anywhere, so the package is not written as a part. Each resistor of it that is drawn carries a small number from 1 to 13; it is written as the single resistor R-6C-<that number>. Pin 1 is the supply end, pin 2 the end on the signal line (the drawing prints no pin numbers for them).
+note Drawn as a full resistor box: number 12 (on the ID8 line at circle 53, no value printed at it), 9 "1k" (BD0 line), 13 "1k" (circle 55 line), 3 "1k" (BA0 line), 7 "1k" (the joined pins 1, 3, 8, 10 of 8C), 1 "1k" (to the flag with the Greek letter gamma). The supply end of 7 and of 1 carries the text +5V. The supply end of 12, 9, 13 and 3 is a bare bar with no text: those four pins are OPEN.
+note Drawn only as a dot on the line with a short stem to a small U-shaped mark and a number beside it: 5 (BD1 line), 4 (BD2 line), 8 (BD3 line), 10 (BA1 line), 11 (BA2 line; the number is small and reads like an M), 2 (BA3 line). They are written as resistors of the package 6C because the number is one of the same series 1-13; that they are 1k resistors is worked out, not printed at them (inferred line). Their other end is not drawn: OPEN. Number 6 of the series is not found on the page.
+note R-6C-12: the value is not printed at it; 1k comes from the text "13 - 1K RESISTORS" at 6C (inferred line).
+note R-4D-1: a resistor box with the text 10k and no number, from a bar with the text +5V to the wire of 4D pin 1 (circle 47, BA11). The change list prints "10k i forb. m. 4D1 tegn. 13.11.73" (10k in connection with 4D1 drawn in).
+
+# ---- gates (pin numbers printed at every gate) ----
+gate 2C/8 nand 9,10>8
+gate 2C/6 nand 4,5>6
+gate 2C/3 nand 1,2>3
+gate 2C/11 nand 12,13>11
+gate 10C/12 not 13>12
+gate 10C/2 not 1>2
+gate 10C/4 not 3>4
+gate 10C/8 not 9>8
+gate 10C/6 not 5>6
+gate 10C/10 not 11>10
+gate 10D/1 nor 2,3>1
+gate 10D/4 nor 5,6>4
+gate 10D/10 nor 8,9>10
+gate 10D/13 nor 11,12>13
+
+# ---- data bits 0 and 1: MD lines, receivers 12C, drivers 12D, 16D, receivers 16C ----
+net MD0L: P.68 12C.1 12C.2 12D.5 10B.11
+net MD0L~: P.69 12C.3 12D.3 10B.13
+net MD1L: P.70 12C.13 12C.12 12D.11
+net MD1L~: P.71 12C.11 12D.13
+net LD0~: 12C.6 16D.4 16D.6 12D.4 12D.6 16C.6 6A.11 6B.12
+net LD1~: 12C.8 16D.12 16D.10 12D.12 12D.10 16C.8 6A.5 6B.4
+net MIN~: 12C.4 12C.10 12D.2 12D.14
+net 10C_12: 10C.12 12D.1
+net ED0L: P.88 16D.5 16C.1 16C.2
+net ED0L~: P.89 16D.3 16C.3
+net ED1L: P.90 16D.11 16C.13 16C.12
+net ED1L~: P.91 16D.13 16C.11
+net EIN: 16D.2 16D.14 16C.4 16C.10
+net GND: 16D.1 16D.15 12D.15
+net GND: 10B.12 10B.10
+net ID8~: P.53 R-6C-12.2 10B.14 10B.15 10C.13
+note Each receiver: the - input and the pin between the inputs (2 or 12) are joined by a dot and a branch on the line with level 1 (MD0L to 12C pins 1 and 2, and so on); the + input is on the line with level 0.
+note The line of circle 68 (MD0L) has a dot at 12C pin 1 and runs down to a dot on the wire from 10B pin 11 to 12D pin 5; the line of circle 69 (MD0L~) runs down to a dot on the wire from 10B pin 13 to 12D pin 3. So the outputs 13 and 11 of the left half of 10B are on the MD0L pair together with the outputs 3 and 5 of 12D, as drawn.
+note 10B left half: inputs 12 and 10 are joined by a dot and go to a ground symbol (change list: "10B12,10 til GND istf." the gamma flag, 1.10.73). Pins 14 and 15 under the box are joined by a dot and go to the line of circle 53.
+note Circle 53: the name reads ID8 with level 0 (the first letter is a bare stroke, I or 1).
+note 12D pin 1 goes down and left to the output 12 of the 10C inverter; that wire crosses the MD1L and MD1L~ lines with no dot. 12D pin 2 is on the MIN~ wire that comes down from 12C pins 4 and 10 (dots).
+note 16D pin 14 runs left and down to 16C pins 4 and 10 (dots) and the name EIN, level 1; 16D pin 2 carries the name EIN (level 1) only.
+
+# ---- data bits 2 and 3: receivers 14C, drivers 14D, 18D, receivers 18C ----
+net MD2L: P.72 14D.5 14C.1 14C.2
+net MD2L~: P.73 14D.3 14C.3
+net MD3L: P.74 14D.11 14C.13 14C.12
+net MD3L~: P.75 14D.13 14C.11
+net LD2~: 6A.3 6B.6 14D.6 14D.4 18C.6 14C.6 18D.6 18D.4
+net LD3~: 6A.13 6B.10 14D.10 14D.12 18C.8 14C.8 18D.10 18D.12
+net MIN~: 14D.2 14D.14 14C.4 14C.10
+net ED2L: P.92 18C.1 18C.2 18D.5
+net ED2L~: P.93 18C.3 18D.3
+net ED3L: P.94 18C.13 18C.12 18D.11
+net ED3L~: P.95 18C.11
+net EIN: 18C.4 18C.10 18D.2 18D.14
+net GND: 14D.1 14D.15 18D.1 18D.15
+open 18D.13
+note 18D pin 13: its wire runs right and up and ends in a dot on the line of circle 94 (ED3L, level 1), beside the dot of the wire from 18D pin 11 on the same line; it crosses the line of circle 95 (ED3L, level 0) with no dot. As drawn the two outputs 11 and 13 of the pair would be tied together on ED3L and circle 95 would have no driver. At the seven other pairs of the page the second output is on the level 0 line (16D pin 13 on circle 91, 18B pin 13 on circle 85). The pin is left OPEN and not put on either line.
+
+# ---- data bus drivers 6A (BD to LD) and 6B (LD to BD) ----
+net BD0~: P.20 6B.13 R-6C-9.2 6A.10
+net BD1~: P.22 6B.3 R-6C-5.2 6A.6
+net BD2~: P.24 6B.5 R-6C-4.2 6A.4
+net BD3~: P.26 6B.11 R-6C-8.2 6A.12
+net RBR: 6A.2 6A.14
+net BDE~: 6A.1 6A.15
+net BIN: 6B.2 6B.14
+net GND: 6A.7 6A.9 6B.7 6B.9 6B.1 6B.15
+note 6A, 6B, 8A, 8B: pins 7 and 9 are joined by a dot and go to a ground symbol. The numbers of the pins above and below a box stand to the left of their own wire.
+note Each BD line (circles 20, 22, 24, 26) has a dot with a branch to an open diamond with no name; the inputs of 6A carry the names BD0 ... BD3 (level 0).
+
+# ---- address bits 0 and 1: receivers 12A, drivers 12B, 16B, receivers 16A ----
+net MA0L: P.58 12A.1 12A.2 12B.5
+net MA0L~: P.59 12A.3 12B.3
+net MA1L: P.60 12A.13 12A.12 12B.11
+net MA1L~: P.61 12A.11 12B.13
+net MAE~: 12A.4 12A.10 12B.2 12B.14
+net LA0~: 12A.6 16B.6 16B.4 2C.9 2C.10 12B.6 12B.4 16A.6 8A.13 8B.10
+net LA1~: 12A.8 16B.10 16B.12 2C.5 2C.4 12B.10 12B.12 16A.8 8A.3 8B.6
+net LA0: 2C.8 P.8
+net LA1: 2C.6 P.9
+net EA0L: P.78 16B.5 16A.1 16A.2
+net EA0L~: P.79 16B.3 16A.3
+net EA1L: P.80 16B.11 16A.13 16A.12
+net EA1L~: P.81 16B.13 16A.11
+net EAE: 16B.2 16B.14 16A.4 16A.10
+net GND: 12B.1 12B.15 16B.1 16B.15
+note LA0, LA1, LA2, LA3 (level 1): each 2C output goes to its circle (8, 9, 14, 15) and to an open diamond.
+
+# ---- address bits 2 and 3: receivers 14A, drivers 14B, 18B, receivers 18A ----
+net MA2L: P.62 14B.5 14A.1 14A.2
+net MA2L~: P.63 14B.3 14A.3
+net MA3L: P.64 14B.11 14A.13 14A.12
+net MA3L~: P.65 14B.13 14A.11
+net MAE~: 14B.2 14B.14 14A.4 14A.10
+net LA2~: 8A.5 8B.4 2C.1 2C.2 14B.6 14B.4 18A.6 14A.6 18B.6 18B.4
+net LA3~: 8A.11 8B.12 2C.12 2C.13 14B.10 14B.12 18A.8 14A.8 18B.10 18B.12
+net LA2: 2C.3 P.14
+net LA3: 2C.11 P.15
+net EA2L: P.82 18A.1 18A.2 18B.5
+net EA2L~: P.83 18A.3 18B.3
+net EA3L: P.84 18A.13 18A.12 18B.11
+net EA3L~: P.85 18A.11 18B.13
+net EAE: 18A.4 18A.10 18B.2 18B.14
+net GND: 14B.1 14B.15 18B.1 18B.15
+note The MAE~ wire to 14B pin 2 crosses the MA2L and MA2L~ lines with no dot.
+
+# ---- address bus drivers 8A (BA to LA) and 8B (LA to BA) ----
+net BA0~: P.40 8B.11 R-6C-3.2 8A.12
+net BA1~: P.42 8B.5 R-6C-10.2 8A.4
+net BA2~: P.44 8B.3 R-6C-11.2 8A.6
+net BA3~: P.46 8B.13 R-6C-2.2 8A.10
+net BAE~: 8A.2 8A.14
+net BAE: 8B.2 8B.14
+net GND: 8A.7 8A.9 8A.1 8A.15 8B.7 8B.9 8B.1 8B.15
+note 8B stands in a dashed frame with the text "Removed on card for bits 12-15 (B4)".
+note 8A pin 10: the name reads BA3 with a 3 drawn like a 5 or an S; it is the fourth of the row BA0, BA1, BA2 and no BA5 is on the page. Written BA3~, inferred.
+note The LA0~ vertical ends in a dot on the wire from 8A pin 13 to 8B pin 10, the LA1~ vertical in a dot on the wire from 8A pin 3 to 8B pin 6. The LA2~ vertical starts at 2C pins 1 and 2 below them; it is a different wire.
+
+# ---- the two halves at the top right: 10A and the right half of 10B (circles with no names) ----
+net 10A_13: P.76 10A.13 10A.12
+net 10A_11: P.77 10A.11
+net 10A_8: 10A.8 P.54
+net EAE: 10A.10
+net 10B_6: P.55 R-6C-13.2 10B.6 10B.4
+net 10B_5: 10B.5 P.56
+net 10B_3: 10B.3 P.57
+net 10B_1: P.48 10B.1 10B.2
+note Circles 76, 77, 54, 55, 56, 57 and 48 have no name printed; their nets are named after a pin. 10B pins 1 and 2 are joined by a dot on the wire of circle 48.
+
+# ---- adder 8C, selector 8D, memory 4D, register 4C ----
+net LA3~: 8C.16 4C.3
+net LA2~: 8C.4 4C.4
+net LA1~: 8C.7 4C.5
+net LA0~: 8C.11 4C.6
+net 8C_1: 8C.1 8C.3 8C.8 8C.10 R-6C-7.2
+net +5V: R-6C-7.1 R-4D-1.1 R-6C-1.1
+net CY4~: P.38 8C.14
+net CY0~: P.39 8C.13
+net 8C_15: 8C.15 8D.13
+net 8C_2: 8C.2 8D.3
+net 8C_6: 8C.6 8D.6
+net 8C_9: 8C.9 8D.10
+net LD3~: 8D.14
+net LD2~: 8D.2
+net LD1~: 8D.5
+net LD0~: 8D.11
+net SD~: P.29 8D.1
+net 8D_12: 8D.12 4D.10
+net 8D_4: 8D.4 4D.12
+net 8D_7: 8D.7 4D.4
+net 8D_9: 8D.9 4D.6
+net WE~: P.25 4D.3
+net BA11~: P.47 4D.1 R-4D-1.2
+net BA12~: P.41 4D.15
+net BA13~: P.43 4D.14
+net BA14~: P.45 4D.13
+net CA3~: 4D.9 4C.14
+net CA2~: 4D.11 4C.13
+net CA1~: 4D.5 4C.12
+net CA0~: 4D.7 4C.11
+net ME~: P.23 4C.1 4C.2
+net SH~: P.27 4C.7
+net GND: 8D.15 4D.2 4C.9 4C.10
+open 4C.15
+note 8C: pins 1, 3, 8 and 10 are joined by dots on one vertical wire that goes through the 1k resistor numbered 7 to a bar with the text +5V.
+note 4C pin 15: a wire up and to the right that ends in a bold plus sign with no text. No voltage or name is printed: OPEN.
+note 4C pins 1 and 2 are joined by a dot on the wire of circle 23 (ME, level 0); pins 9 and 10 are joined by a dot and go to a ground symbol. 4D pin 2 goes to a ground symbol.
+note The outputs of 4C end in open diamonds LA3 ... LA0 (level 0), the same names as the LA lines between 8A and 8B.
+
+# ---- registers 2B, 4B, comparators 4A, 2A, selector 2D ----
+net LD0~: 2B.13 4B.13 2D.9
+net LD1~: 2B.12 4B.12 2D.12
+net LD2~: 2B.5 4B.5 2D.4
+net LD3~: 2B.4 4B.4 2D.7
+net UP0: 2B.14 2A.10
+net UP0~: 2B.15 2D.11
+net UP1: 2B.11 2A.12
+net UP1~: 2B.10 2D.14
+net UP2: 2B.6 2A.13
+net UP2~: 2B.7 2D.2
+net UP3: 2B.3 2A.15
+net UP3~: 2B.2 2D.5
+net UPW~: P.17 2B.9
+net LP0: 4B.14 4A.10
+net LP1: 4B.11 4A.12
+net LP2: 4B.6 4A.13
+net LP3: 4B.3 4A.15
+net LPW~: P.19 4B.9
+net LA0: 4A.9 2A.9
+net LA1: 4A.11 2A.11
+net LA2: 4A.14 2A.14
+net LA3: 4A.1 2A.1
+net LLA4: 4A.5 P.12
+net LEA4: 4A.6 P.10
+net LEA0: P.11 4A.3
+net LLA0: P.13 4A.4
+net UEA4: 2A.6 P.6
+net UGA4: 2A.7 P.4
+net UGA0: P.5 2A.2
+net UEA0: P.7 2A.3
+net PSEL~: P.21 2D.1
+net CA0~: 2D.10
+net CA1~: 2D.13
+net CA2~: 2D.3
+net CA3~: 2D.6
+net RBR~: 2D.15
+
+# ---- enable logic (10D, 10C) ----
+net RBR~: P.36 10D.2 10D.3
+net RBR: 10D.1 10D.5
+net EDE~: P.32 10C.1
+net EIN: 10C.2 10D.6
+net 10D_4: 10D.4 10D.8 10D.9
+net 10D_10: 10D.10 10D.11
+net BDE~: P.34 10C.3
+net BIN: 10C.4 10D.12
+net MIN~: 10D.13
+net MAE: P.51 10C.9
+net MAE~: 10C.8 P.50
+net BAE~: P.49 10C.5
+net BAE: 10C.6
+net EAE~: P.52 10C.11
+net EAE: 10C.10
+net GAMMA: R-6C-1.2
+note GAMMA: the 1k resistor numbered 1 goes from a bar with the text +5V to an open diamond with the Greek letter gamma; no other end on the page carries that letter (the change list says 10B pins 12 and 10 went to ground in its place).
+note RBR~ (circle 36), BDE~ (circle 34) and BAE~ (circle 49) each have a branch to an open diamond with no name.
+note 10D pins 8 and 9 are joined by a dot on the output of 10D pin 4.
+
+open R-6C-12.1 R-6C-9.1 R-6C-13.1 R-6C-3.1
+open R-6C-5.1 R-6C-4.1 R-6C-8.1 R-6C-10.1 R-6C-11.1 R-6C-2.1
+inferred 12C 16C 14C 18C 12A 16A 14A 18A 10A
+inferred 12D 16D 14D 18D 12B 16B 14B 18B 10B
+inferred 2C 10C 10D
+inferred R-6C-12 R-6C-5 R-6C-4 R-6C-8 R-6C-10 R-6C-11 R-6C-2
+inferred 8A.10

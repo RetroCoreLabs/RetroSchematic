@@ -1,0 +1,311 @@
+# Card 1104 CALCOMP PLOTTER/500 (NORD-10), sheet 4A04, one drawing page (book page 119).
+# Read from the page picture 1104-calcomp-plotter-500-files/sources/4A04-p119.png (300 dpi) in enlarged tiles.
+# Names: the small 0 after a name is written as a tilde (BA1~ = BA1 with level digit 0); level digit 1 = no tilde.
+block CALCOMP_PLOTTER_500
+page 1
+
+# ---- chips with the type printed in the box ----
+part 10D 74155 343 193 93 298
+part 1D 74S157 1197 111 95 356
+part 7A 8160 337 603 93 532
+part 10A 8160 331 1278 93 531
+part 9C 7474
+part 4B 8097 1819 759 64 358
+part 4A 8097 327 1924 63 358
+part 7B 8098 1814 1258 64 356
+part 12D 8098 1809 1759 64 356
+part 12B 74175 2355 500 92 385
+part 14D 74123
+part 10B 74123
+part 18-19D VP12 1340 1229 181 93
+
+# ---- gates with no type at the symbol: the type is from the printed parts list ----
+part 1B 7408
+part 6C 7408
+part 1C 7432
+part 1A 7438
+part 13C 7450
+part 17C 7410
+part 15C 7410
+part 15B 7420
+part 4C 74132
+part 17B 7400
+part 19C 7400
+note Types from the parts list (none is printed at these symbols): 2 pk 7408 = 1B and 6C (AND symbol, pins 1,2-3 4,5-6 9,10-8 12,13-11); 1 pk 7432 = 1C (OR symbol); 1 pk 7438 = 1A (the one gate with a pointed output, on the bus line BINT10); 1 pk 7450 = 13C (pins 1,13,9,10-8 and 2,3,4,5-6 fit the catalogue); 2 pk 7410 = 17C and 15C (three inputs, pins 1,2,13-12 3,4,5-6 9,10,11-8); 1 pk 7420 = 15B (four inputs, pins 1,2,4,5-6 9,10,12,13-8).
+note 4C, 17B, 19C are two-input NAND symbols; the list has 2 pk 7400 and 1 pk 74132 for them. The three 4C gates are drawn with a bar past the box at the top and at the bottom edge and each stands after a capacitor or doubled inputs; 17B and 19C are plain boxes. 4C is written 74132 and 17B, 19C 7400 for that reason: worked out from the symbol and the list, not printed.
+note The parts list on the page: 2 pk 7400, 2 pk 7410, 1 pk 7420, 1 pk 7450, 2 pk 7408, 1 pk 7432, 1 pk 7438, 1 pk 7474, 2 pk 74123, 1 pk 74132, 1 pk 74155, 1 pk 74S157, 1 pk 74175, 2 pk 8097, 2 pk 8098, 2 pk 8160, 1 pk 1K 16pins, 1 pk VP12; 6 stk 680 ohm 1/2W, 6 stk 560 ohm, 2 stk 1K, 1 stk 10K, 2 stk 27K, 1 stk 33K, 1 stk 0,47uF, 1 stk 15uF, 1 stk 470pF, 3 stk 1000pF, 6 stk 2N3904. The chips read on the page add up to this list.
+
+# ---- the card's one 0-99 connector (circled numbers) ----
+part P NORD10_IO_CARD
+connector P nord10-io-card-backplane the circled numbers: bus pins 6-55 (the names printed at them are the bus names of the catalogue file) and the card's own plotter cable pins 84-95
+
+# ---- switch blocks (dashed boxes) ----
+part 8D SW-DIP-8
+part 4D SW-DIP-8
+
+# ---- resistors, capacitors, transistors ----
+part R-7A-1 1KOHM
+part R-10D-1 1KOHM
+part R-8D-1 1KOHM
+part R-4D-1 1KOHM
+part R-14D-1 27KOHM
+part R-14D-2 33KOHM
+part R-10B-1 10KOHM
+part R-10B-2 27KOHM
+part C-1A-1 470PF
+part C-1B-1 1000PF
+part C-6C-1 1000PF
+part C-10B-1 1000PF
+part C-14D-1 0.47UF
+part C-14D-2 15UF
+part TR1 2N3904
+part TR2 2N3904
+part TR3 2N3904
+part TR4 2N3904
+part TR5 2N3904
+part TR6 2N3904
+part R-TR1-1 560OHM
+part R-TR1-2 680OHM
+part R-TR2-1 R
+part R-TR2-2 R
+part R-TR3-1 R
+part R-TR3-2 R
+part R-TR4-1 R
+part R-TR4-2 R
+part R-TR5-1 R
+part R-TR5-2 R
+part R-TR6-1 R
+part R-TR6-2 R
+note TR1-TR6 are the names printed at the six transistors. 2N3904 is printed under TR1 only; the type of TR2-TR6 is from the parts list (6 stk 2N3904). The drawing prints no pin numbers: pin 1 = emitter (the lead with the arrow), 2 = base, 3 = collector.
+note R-TRn-1 is the resistor between the gate output and the base (pin 1 = gate end, pin 2 = base end); R-TRn-2 is the resistor from the collector up to the supply (pin 1 = supply end, pin 2 = collector end). Values are printed at TR1 only: 560 ohm 1/4 W at the base resistor; at the collector resistor the print is smudged, it reads 6?0 ohm 1/2 W with the middle digit lost, written 680OHM because the list has 6 stk 680 ohm 1/2W. The ten resistors at TR2-TR6 have no value printed (the list has 6 stk 680 ohm 1/2W and 6 stk 560 ohm).
+note R-10D-1 stands alone on the page (near x 1880, y 250): a bar, 1K, and the label H. It makes the level H that every H input on the page uses. It is named after 10D, the first chip with an H input; the drawing gives it no name.
+
+# ---- gates ----
+gate 1B/3 and 1,2>3
+gate 1B/6 and 4,5>6
+gate 1B/11 and 12,13>11
+gate 6C/3 and 1,2>3
+gate 6C/6 and 4,5>6
+gate 6C/8 and 9,10>8
+gate 6C/11 and 12,13>11
+gate 1C/3 or 1,2>3
+gate 1C/6 or 4,5>6
+gate 1C/8 or 9,10>8
+gate 1A/3 nand 1,2>3
+gate 4C/3 nand 1,2>3
+gate 4C/6 nand 4,5>6
+gate 4C/8 nand 9,10>8
+gate 13C/8 and-or-invert 1,13,9,10>8
+gate 13C/6 and-or-invert 2,3,4,5>6
+gate 17C/12 nand 1,2,13>12
+gate 17C/6 nand 3,4,5>6
+gate 17C/8 nand 9,10,11>8
+gate 15C/12 nand 1,2,13>12
+gate 15C/8 nand 9,10,11>8
+gate 15B/6 nand 1,2,4,5>6
+gate 15B/8 nand 9,10,12,13>8
+gate 19C/3 nand 1,2>3
+gate 19C/6 nand 4,5>6
+gate 17B/3 nand 1,2>3
+gate 17B/6 nand 4,5>6
+gate 17B/8 nand 9,10>8
+gate 17B/11 nand 12,13>11
+
+supply +12V output of the voltage converter 18-19D (pins 14 and 11), to the collector resistors of the plotter drivers
+
+# ---- device select: comparators 7A, 10A and the device number switch 8D ----
+net BA2~: P.34 7A.2
+net BA3~: P.36 7A.4
+net BA4~: P.37 7A.6
+net BA5~: P.38 7A.11
+net BA6~: P.40 7A.13
+net BA7~: P.41 7A.15
+net BA8~: P.42 10A.2
+net BA9~: P.44 10A.4
+net BIOXE~: P.11 10A.5
+net DN2~: 7A.1 8D.1 R-8D-1.2
+net DN3~: 7A.3 8D.2
+net DN4~: 7A.5 8D.3
+net DN5~: 7A.10 8D.4
+net DN6~: 7A.12 8D.5
+net DN7~: 7A.14 8D.6
+net DN8~: 10A.1 8D.7
+net DN9~: 10A.3 8D.8
+net GND: 7A.7 10A.6 10A.10 10A.11 10A.12 10A.13 10A.14 10A.15 10A.7
+net GND: 8D.16 8D.15 8D.14 8D.13 8D.12 8D.11 8D.10 8D.9
+net DEQL: 7A.9 10A.9 R-7A-1.2
+net +5V: R-7A-1.1 R-8D-1.1
+note 7A: the pin number at the DN7 line is a blot; the pins above and below it are 13 and 15 and the line is the A input beside B input 15, so it is written 14 (inferred). 10A: the number between 11 and 13 on the ground rail is a blot, written 12 (inferred).
+note 10A: pin 6 (the B input beside BIOXE on pin 5) and pins 10-15 hang on one rail at the left of the chip; the rail goes down to a dot where the wire from pin 7 joins, and on to a ground symbol.
+note DEQL: 7A pin 9 goes right to the label DEQL 1 with a 1K resistor up to a bar; a wire from the same dot runs down the page and turns in to 10A pin 9. The two comparator outputs are one wire.
+note 8D: eight levers in a dashed box. The numbers 1-8 printed on the lines at the right side are read as the pin numbers of the block (4D beside it prints 16 down to 9 the same way). The left ends are all on a rail to a ground symbol; no numbers are printed there, so pins 16-9 are placed by the catalogue rule (lever k = pin k and pin 17-k) and are on the inferred line. Drawn closed: levers 4 (DN5) and 7 (DN8); the others open.
+note 8D lever 7: the line from the right contact stops about 10 pixels short of the dashed edge, where the DN8 line with the printed 7 starts. Read as one line with a break in the scan; the printed pin number 7 is on the DN8 line itself.
+note Pull-ups at the switches: one 1K resistor to a bar is drawn on the DN2 line (8D) and one on the ID0 line (4D), and the text MOTSTANDS-PAKKE (resistor pack) stands between the two blocks; the list has 1 pk 1K 16pins. No resistor, dot or stub is drawn on the other fourteen switch lines. OPEN: whether each of those lines has a pull-up from the pack, and the pack's pins. Only the two drawn resistors are written, as single parts.
+note Bars: no bar on this page has a text. The bar ends of the 1K resistors and of the timing resistors of 14D and 10B are placed on +5V as inferred: the level H for the TTL inputs is made from such a bar through 1K, and +5 is printed only at 18-19D pins 1 and 24.
+
+# ---- address decode 10D and the delayed DEQL ----
+net BA1~: P.33 10D.3
+net BBA0~: 10D.13 4B.3 1D.6
+net GND: 10D.15 10D.14
+net DEDEQL~: 10D.2 4C.3
+net H: 10D.1 R-10D-1.2
+net +5V: R-10D-1.1
+net BAINT~: 10D.12 12D.12
+net CW~: 10D.7 9C.3 9C.11 1C.4
+net RS~: 10D.6 4B.15 12D.1
+net DW~: 10D.5 12B.9
+net DR~: 10D.4 7B.1
+nc 10D.9 10D.10 10D.11
+net DEQL: 6C.4 6C.5 4C.1
+net 6C_6: 6C.6 4C.2 C-6C-1.1
+net GND: C-6C-1.2
+note 10D: pins 9, 10, 11 are short stubs with their numbers. Pins 15 and 14 are joined and go to a ground symbol.
+note DEDEQL: DEQL goes to 6C pins 4 and 5 (joined at a dot) and from the dot at pin 4 up and over to 4C pin 1; 6C pin 6 goes to 4C pin 2 with 1000 pF to ground.
+
+# ---- bus receivers 4B and the interrupt answer 12D ----
+net BA0~: P.32 4B.2
+net BD0~: P.10 4B.4 4B.11 4A.9 7B.3
+net BD2~: P.13 4B.6 4A.13 7B.7
+net BD4~: P.16 4B.10 4A.5
+net BBD0~: 4B.5 9C.2 12B.4
+net BBD2~: 4B.7 9C.12 12B.12
+net BBD4~: 4B.9 1C.5
+net INTEN~: 9C.5 4B.12
+net RFT~: 9C.8 4B.14
+net BD3~: P.14 4B.13 12B.13 4A.3 7B.9
+net GND: 4B.1 12D.15
+net BAINT: 12D.11 1B.4
+nc 12D.2 12D.3
+note 4B: pin 1 goes to a ground symbol, pin 15 to RS 0. 12D: pin 15 to a ground symbol, pin 1 to RS 0; pins 2 and 3 are short stubs; the other pins of 12D are not on the drawing.
+
+# ---- interrupt: enable flip-flop 9C, ident ----
+net IDR~: 4C.6 6C.12 4A.1 4A.15
+net 6C_11: 6C.11 9C.4
+net H: 9C.1 9C.13
+net INTEN: 9C.6 1B.1
+net RFT: 9C.9 1B.2 10B.9
+net OPC~: 10B.4 6C.2
+net 6C_3: 6C.3 9C.10
+net 1B_3: 1B.3 1B.5 1A.1 1A.2 C-1A-1.1
+net GND: C-1A-1.2
+net BINT10~: 1A.3 P.27
+net 1B_6: 1B.6 1D.13
+net TINT: 1D.12 1D.2 1D.5 1D.11 1D.14 1C.1
+net GND: 1D.3 1D.15
+net DEQL: 1D.10
+net INIDENT~: P.7 1D.1 1C.2
+net OUTIDENT~: 1C.3 P.6
+net GRANT~: P.9 P.8
+net 1D_4: 1D.4 1B.12 1B.13 4C.4
+net 1B_11: 1B.11 4C.5 C-1B-1.1
+net GND: C-1B-1.2
+net INPUT: 1D.7 7B.12
+net 1D_9: 1D.9 4C.10 4C.9
+net CON~: 4C.8 7B.15
+net BMC2~: P.55 6C.10
+net 1C_6: 1C.6 6C.9
+net CL~: 6C.8 6C.13 6C.1
+note 9C first half (pins 1-6): pin 4 from 6C pin 11, pin 2 BBD0 0, pin 3 CW 0, pin 5 to the label INTEN 0, pin 6 to INTEN 1, pin 1 H. Second half: pin 13 H, 11 CW 0, 12 BBD2 0, 8 (printed Q with a bar) RFT 0, 9 (Q) RFT 1, 10 from 6C pin 3.
+note 1D: GND is printed as a word at pin 3; pin 15 goes to a ground symbol. Pin 1 (select) hangs on the INIDENT line from circle 7 at a dot; the line goes on to 1C pin 2.
+note 1D_4: 1D pin 4 goes to 1B pin 13 and, at a dot, up to 1B pin 12 and on up to y 91, where the line stops. The line to 4C pin 4 starts 15 pixels to the right and 6 above that end (x 1366, y 85) and runs over 1B to 4C. The corner between the two ends is not on the scan. They are written as one wire; 4C pin 4 is on the inferred line.
+note CL: the label at the output 6C pin 8 looks like GL 0 (the first letter has a bar like a G); the inputs 6C pins 13 and 1 print CL 0 and no other GL is on the page. Written as one signal CL~; 6C pin 8 is on the inferred line.
+note BMC2~: printed BMC2 with level 0 at circle 55 (the last sign looks like a 2, not an L). The connector catalogue names pin 55 BMCL.
+note GRANT: circles 9 and 8 are joined by one wire with GRANT 0 printed on it; nothing else on the card is on it.
+note The pointed gate 1A has pins 1 and 2 joined at a dot; 470 pF goes from the same wire to a ground symbol.
+
+# ---- ident code: switch 4D and bus driver 4A ----
+net ID0~: 4D.16 R-4D-1.2 4A.10
+net ID1~: 4D.15 4A.12
+net ID2~: 4D.14 4A.14
+net ID3~: 4D.13 4A.2
+net ID4~: 4D.12 4A.4
+net ID5~: 4D.11 4A.6
+net ID6~: 4D.10 4D.9
+net GND: 4D.1 4D.2 4D.3 4D.4 4D.5 4D.6 4D.7 4D.8
+net +5V: R-4D-1.1
+net BD1~: P.12 4A.11 12B.5 7B.5
+net BD5~: 4A.7 P.17
+note 4D: eight levers in a dashed box; the pin numbers 15, 14, 13, 12, 11, 10, 9 are printed at the lines on the right side. The number at the top line (ID0) is smudged; it is written 16 from the row below it (inferred). The left ends are all on a rail to a ground symbol with no numbers: pins 1-8 are placed by the catalogue rule and are on the inferred line. Drawn closed: levers 1 (ID0) and 4 (ID3); the page prints 11 with a small 8 (octal 11) beside the bracket round ID0-ID7.
+note ID6 and ID7: the lines with pin numbers 10 and 9 are joined by a bracket at their left end and do NOT reach the right contacts of levers 7 and 8 (no contact dot is drawn there; the left contacts of both levers are on the ground rail). One wire with two names; it is written ID6~ and ID7~ is the second name. Nothing else on the page uses ID6 or ID7.
+note 4A: pins 1 and 15 are joined at a dot and go to IDR 0.
+
+# ---- command register 12B and read back 7B ----
+net H: 12B.1 7B.14
+net C1: 12B.3 7B.2 17C.1 15B.10
+net C1~: 12B.2 17C.4 15B.4
+net C2: 12B.6 7B.4 13C.1 13C.4 13C.5 17C.13 17C.5
+net C2~: 12B.7
+net C3: 12B.11 7B.6 15C.1 15B.12 15B.5
+net C3~: 12B.10 17C.10
+net C4: 12B.14 7B.10 13C.10 13C.2 13C.3 17C.11 15C.13
+net BINPUT~: 7B.11 P.15
+net BCON~: 7B.13 P.23
+note 12B: outputs printed Q with a bar on pins 3, 6, 11, 14 carry C1 1, C2 1, C3 1, C4 1; outputs printed Q on pins 2, 7, 10 carry C1 0, C2 0, C3 0. Pin 15 is not on the drawing. C2 0 is a label at pin 7 only; nothing else on the page uses it.
+
+# ---- timing: one-shots 14D and 10B ----
+net DS: 10B.5 13C.13 13C.9 15C.10 15C.11 17C.2 17C.3 17C.9 15C.2 15B.9 15B.1
+net 13C_8: 13C.8 14D.1
+net H: 14D.2 14D.3 14D.10 14D.11 10B.2 10B.3 10B.10 10B.11
+net T2: 14D.13 1C.10
+net T4: 14D.5 1C.9
+net 14D_14: 14D.14 C-14D-1.1
+net 14D_15: 14D.15 C-14D-1.2 R-14D-1.1
+net +5V: R-14D-1.2 R-14D-2.2 R-10B-1.2 R-10B-2.2
+net 1C_8: 1C.8 10B.1
+net 10B_15: 10B.15 R-10B-1.1
+net 10B_6: 10B.6 C-10B-1.1
+net 10B_7: 10B.7 C-10B-1.2 R-10B-2.1
+net 13C_6: 13C.6 15C.9 15B.2 15B.13
+net 15C_8: 15C.8 14D.9
+net 14D_6: 14D.6 C-14D-2.1
+net 14D_7: 14D.7 C-14D-2.2 R-14D-2.1
+note 14D first half (pins 1, 2, 3, 13, 14, 15): 0,47 uF between pins 14 and 15, 27K from pin 15 to a bar, with the text IF HIGHER SPEED ADJUST THIS and an arrow at the 27K. Second half (pins 9, 10, 11, 5, 6, 7): 15 uF between 6 and 7, 33K from 7 to a bar. The title block has the change note "10 uF endr. t. 15 uF" (5.11.75).
+note 10B first half (pins 1, 2, 3, 4, 15): only a 10K resistor from pin 15 to a bar is drawn; no capacitor and no pin 14 are on the drawing. Second half (pins 9, 10, 11, 5, 6, 7): 1000 pF between 6 and 7, 27K from 7 to a bar.
+note The capacitors print no plus sign; pin 1 of each timing capacitor is the end on the lower pin number.
+note DS: the line from the label DS 1 at the top right runs down the page past all six driver gates (17C pin 2, 17C pin 3, 17C pin 9, 15C pin 2, 15B pin 9, and at its end 15B pin 1), each joined at a dot or T joint. It crosses the C1, C2, C3, C4 lines and the line to 15B pin 13 with no dot (the ink at every crossing was measured: a thin crossing, no blob): not joined.
+
+# ---- plotter drivers ----
+net 17C_12: 17C.12 19C.1 19C.2
+net 19C_3: 19C.3 R-TR1-1.1
+net TR1_2: R-TR1-1.2 TR1.2
+net CARRIAGE_RIGHT~: TR1.3 R-TR1-2.2 P.95
+net 17C_6: 17C.6 17B.1 17B.2
+net 17B_3: 17B.3 R-TR2-1.1
+net TR2_2: R-TR2-1.2 TR2.2
+net CARRIAGE_LEFT~: TR2.3 R-TR2-2.2 P.93
+net 17C_8: 17C.8 19C.4 19C.5
+net 19C_6: 19C.6 R-TR3-1.1
+net TR3_2: R-TR3-1.2 TR3.2
+net DRUM_DOWN~: TR3.3 R-TR3-2.2 P.91
+net 15C_12: 15C.12 17B.12 17B.13
+net 17B_11: 17B.11 R-TR4-1.1
+net TR4_2: R-TR4-1.2 TR4.2
+net DRUM_UP~: TR4.3 R-TR4-2.2 P.89
+net 15B_8: 15B.8 17B.4 17B.5
+net 17B_6: 17B.6 R-TR5-1.1
+net TR5_2: R-TR5-1.2 TR5.2
+net PEN_DOWN~: TR5.3 R-TR5-2.2 P.87
+net 15B_6: 15B.6 17B.10 17B.9
+net 17B_8: 17B.8 R-TR6-1.1
+net TR6_2: R-TR6-1.2 TR6.2
+net PEN_UP~: TR6.3 R-TR6-2.2 P.85
+net +12V: R-TR2-2.1 R-TR3-2.1 R-TR4-2.1 R-TR5-2.1 R-TR6-2.1
+net GND: TR1.1 TR2.1 TR3.1 TR4.1 TR5.1 TR6.1 P.94 P.92 P.90 P.88 P.86 P.84
+open R-TR1-2.1
+note R-TR1-2 pin 1: the collector resistor of TR1 ends in a bare bar at the top edge of the page with no text; the five other collector resistors end in a bar with +12V printed. OPEN which supply the TR1 bar is.
+note Output pins printed unclear: the number at the output of 17C (inputs 3, 4, 5), of 19C (inputs 4, 5) and of 17B (inputs 4, 5) reads as a 5 or a 6. Each is written 6, the output the catalogue gives for those inputs; the three pins are on the inferred line.
+note The names at circles 95, 93, 91, 89, 87, 85 are printed in two lines with level 0: CARRIAGE RIGHT, CARRIAGE LEFT, DRUM DOWN, DRUM UP, PEN DOWN, PEN UP. Each circle below them (94, 92, 90, 88, 86, 84) has no name and goes to a ground symbol.
+
+# ---- voltage converter ----
+net +5V: 18-19D.1 18-19D.24
+net GND: 18-19D.15 18-19D.10 18-19D.13 18-19D.12
+net +12V: 18-19D.14 18-19D.11
+note 18-19D is printed VP 12 with the position 18/19D in the box. +5 is printed at pins 24 and 1; pins 15 and 10 each go to a ground symbol; pins 13 and 12 are joined at a dot and go to a ground symbol; pins 14 and 11 are joined at a dot at the label +12V.
+note No supply pins of the TTL chips are drawn on this page; none are written.
+
+inferred 7A.14 10A.12 4D.16 4C.4 6C.8 17C.6 19C.6 17B.6
+inferred 8D.9 8D.10 8D.11 8D.12 8D.13 8D.14 8D.15 8D.16
+inferred 4D.1 4D.2 4D.3 4D.4 4D.5 4D.6 4D.7 4D.8
+inferred R-7A-1.1 R-10D-1.1 R-8D-1.1 R-4D-1.1 R-14D-1.2 R-14D-2.2 R-10B-1.2 R-10B-2.2
+note ID3 line: a small blob sits on the line between the 4D box and the label, with no wire leaving it; not read as a joint.
+inferred 4C 17B 19C

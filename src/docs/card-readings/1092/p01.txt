@@ -1,0 +1,367 @@
+# Card 1092 BUFFERED DMA REGISTER, NORD-10 drawing 2A92 (book page 103), one page.
+# Read pin by pin from the original page picture. Nothing from OCR text.
+block BUFFERED_DMA_REGISTER
+page 1
+
+# ---- the card edge: circled numbers ----
+part P NORD10-CARD-EDGE
+
+# ---- chips with the type printed in the box ----
+part 12D 74298
+part 14D 74298
+part 16D 74298
+part 18D 74298
+part 12E 3341
+part 14E 3341
+part 16E 3341
+part 18E 3341
+part 4A 74157
+part 6A 74157
+part 8A 74157
+part 10A 74157
+part 4B 7495
+part 6B 7495
+part 8B 7495
+part 10B 7495
+part 12A 8551
+part 14A 8551
+part 16A 8551
+part 18A 8551
+part 12B 74191
+part 14B 74191
+part 16B 74191
+part 18B 74191
+part 12C 74191
+part 14C 74191
+part 16C 74191
+part 18C 74191
+part 4C 74158
+part 2E VP12
+part 6E 7474
+part 4E 74123
+
+# ---- chips and gates with no type at the symbol: type from the printed parts list, the symbol and the pin numbers ----
+part 8D 7474
+part 2C 7474
+part 8C 7420
+part 8E 7420
+part 10E 7425
+part 10D 7402
+part 6D 7400
+part 2B 7414
+part 6C 7414
+part 10C 7414
+part 2A 7414
+part 2D 7455
+part 4D 7455
+
+# ---- resistors and capacitors (no reference printed) ----
+part R-4A-1 1KOHM
+part R-8A-1 1KOHM
+part R-2A-1 1KOHM
+part R-2A-2 1KOHM
+part R-2A-3 1KOHM
+part R-2A-4 1KOHM
+part R-2A-5 1KOHM
+part R-6E-1 1KOHM
+part R-12C-1 1KOHM
+part R-4E-1 10KOHM
+part C-10C-1 220PF
+part C-10C-2 220PF
+part C-8C-1 C
+part C-8C-2 1000PF
+part C-4E-1 22PF
+part C-2B-1 C
+
+supply -12V printed -12V at pin 1 of each 3341
+supply +12V printed at the joined pins 10 and 15 of the VP12 at 2E, with a name flag
+
+# ---- gates ----
+gate 10C/12 not 13>12
+gate 10C/10 not 11>10
+gate 10C/8 not 9>8
+gate 10C/6 not 5>6
+gate 10C/2 not 1>2
+gate 10C/4 not 3>4
+gate 2B/2 not 1>2
+gate 2B/4 not 3>4
+gate 2B/8 not 9>8
+gate 2B/6 not 5>6
+gate 2B/10 not 11>10
+gate 2B/12 not 13>12
+gate 6C/12 not 13>12
+gate 6C/8 not 9>8
+gate 6C/10 not 11>10
+gate 6C/2 not 1>2
+gate 6C/4 not 3>4
+gate 6C/6 not 5>6
+gate 2A/2 not 1>2
+gate 2A/4 not 3>4
+gate 2A/10 not 11>10
+gate 2A/12 not 13>12
+gate 2A/6 not 5>6
+gate 2A/8 not 9>8
+gate 6D/3 nand 1,2>3
+gate 6D/6 nand 4,5>6
+gate 6D/8 nand 10,9>8
+gate 6D/11 nand 13,12>11
+gate 10D/1 nor 2,3>1
+gate 10D/4 nor 5,6>4
+gate 10D/13 nor 12,11>13
+gate 10D/10 nor 9,8>10
+gate 10E/6 nor 1,2,4,5>6
+gate 10E/8 nor 13,12,10,9>8
+gate 8E/6 nand 5,4,2,1>6
+gate 8E/8 nand 9,10,12,13>8
+gate 8C/6 nand 4,1,5,2>6
+gate 8C/8 nand 10,12,9,13>8
+gate 4D/8 and-or-invert 13,12,11,10,1,2,3,4>8
+gate 2D/8 and-or-invert 13,12,11,10,1,2,3,4>8
+
+# ---- memory data bus MDB0-15, card edge 59-89 (odd) ----
+net MDB0: P.59 12D.6 12A.6 12B.15 12C.15
+net MDB1: P.61 12D.5 12A.5 12B.1 12C.1
+net MDB2: P.63 12D.1 12A.4 12B.10 12C.10
+net MDB3: P.65 12D.2 12A.3 12B.9 12C.9
+net MDB4: P.67 14D.6 14A.6 14B.15 14C.15
+net MDB5: P.69 14D.5 14A.5 14B.1 14C.1
+net MDB6: P.71 14D.1 14A.4 14B.10 14C.10
+net MDB7: P.73 14D.2 14A.3 14B.9 14C.9
+net MDB8: P.75 16D.6 16A.6 16B.15 16C.15
+net MDB9: P.77 16D.5 16A.5 16B.1 16C.1
+net MDB10: P.79 16D.1 16A.4 16B.10 16C.10
+net MDB11: P.81 16D.2 16A.3 16B.9 16C.9
+net MDB12: P.83 18D.6 18A.6 18B.15 18C.15
+net MDB13: P.85 18D.5 18A.5 18B.1 18C.1
+net MDB14: P.87 18D.1 18A.4 18B.10 18C.10
+net MDB15: P.89 18D.2 18A.3 18B.9 18C.9
+note Each MDB line from its circle has a dot with a short bracket to a name flag (a diamond) and goes on to the 74298 pin. The 8551 outputs carry the same names at name flags, and the 74191 inputs carry the names as text: joined by name.
+
+# ---- shift register outputs S0-15 ----
+net S0: 4B.13 12D.7 8A.11
+net S1: 4B.12 12D.9 8A.5
+net S2: 4B.11 12D.4 8A.14
+net S3: 4B.10 12D.3 8A.2 6B.1
+net S4: 6B.13 14D.7 10A.11
+net S5: 6B.12 14D.9 10A.5
+net S6: 6B.11 14D.4 10A.14
+net S7: 6B.10 14D.3 10A.2 8B.1
+net S8: 8B.13 16D.7 P.34
+net S9: 8B.12 16D.9 P.35
+net S10: 8B.11 16D.4 P.36
+net S11: 8B.10 16D.3 P.37 10B.1
+net S12: 10B.13 18D.7 P.38
+net S13: 10B.12 18D.9 P.39
+net S14: 10B.11 18D.4 P.40
+net S15: 10B.10 18D.3 P.41
+note S8 to S15 also go to the circles 34 to 41, each from a dot on the output wire of 8B and 10B.
+
+# ---- 74298 to 3341, and the 3341 outputs D0-15 ----
+net 12D_12: 12D.12 12E.4
+net 12D_13: 12D.13 12E.5
+net 12D_14: 12D.14 12E.6
+net 12D_15: 12D.15 12E.7
+net 14D_12: 14D.12 14E.4
+net 14D_13: 14D.13 14E.5
+net 14D_14: 14D.14 14E.6
+net 14D_15: 14D.15 14E.7
+net 16D_12: 16D.12 16E.4
+net 16D_13: 16D.13 16E.5
+net 16D_14: 16D.14 16E.6
+net 16D_15: 16D.15 16E.7
+net 18D_12: 18D.12 18E.4
+net 18D_13: 18D.13 18E.5
+net 18D_14: 18D.14 18E.6
+net 18D_15: 18D.15 18E.7
+net D0: 12E.13 4A.10 12A.11
+net D1: 12E.12 4A.6 12A.12
+net D2: 12E.11 4A.13 12A.13
+net D3: 12E.10 4A.3 12A.14
+net D4: 14E.13 6A.10 14A.11
+net D5: 14E.12 6A.6 14A.12
+net D6: 14E.11 6A.13 14A.13
+net D7: 14E.10 6A.3 14A.14
+net D8: 16E.13 8A.10 16A.11
+net D9: 16E.12 8A.6 16A.12
+net D10: 16E.11 8A.13 16A.13
+net D11: 16E.10 8A.3 16A.14
+net D12: 18E.13 10A.10 18A.11
+net D13: 18E.12 10A.6 18A.12
+net D14: 18E.11 10A.13 18A.13
+net D15: 18E.10 10A.3 18A.14
+net -12V: 12E.1 14E.1 16E.1 18E.1
+net SI: 12E.3 14E.3 16E.3 18E.3 8D.8
+net SOT: 12E.15 14E.15 16E.15 18E.15 8D.6
+net MR~: 12E.9 14E.9 16E.9 18E.9 2B.10
+net IR1: 12E.2 10E.1 8E.1
+net OR1: 12E.14 10E.13 8E.13
+net IR2: 14E.2 10E.2 8E.2
+net OR2: 14E.14 10E.12 8E.12
+net IR3: 16E.2 10E.4 8E.4
+net OR3: 16E.14 10E.10 8E.10
+net IR4: 18E.2 10E.5 8E.5
+net OR4: 18E.14 10E.9 8E.9
+net READ: 12D.10 14D.10 16D.10 18D.10 6C.2 6C.3 2D.13 4D.13
+net CLB~: 12D.11 14D.11 16D.11 18D.11 4C.9
+note 12E prints GND:8 +5V:16 and FAIRCHILD 3341 in the box. The second output of 12D and 14D looks like 11 in the scan; the same place on 16D and 18D reads 13, and pin 11 is the clock (CLB~) at the bottom of each box: written 13.
+
+# ---- 74157 selectors and 7495 shift registers ----
+net SR0: P.10 4A.11
+net SR1: P.11 4A.5
+net SR2: P.12 4A.14
+net SR3: P.13 4A.2
+net SR4: P.14 6A.11
+net SR5: P.15 6A.5
+net SR6: P.16 6A.14
+net SR7: P.17 6A.2
+net 4A_9: 4A.9 4B.2
+net 4A_7: 4A.7 4B.3
+net 4A_12: 4A.12 4B.4
+net 4A_4: 4A.4 4B.5
+net 6A_9: 6A.9 6B.2
+net 6A_7: 6A.7 6B.3
+net 6A_12: 6A.12 6B.4
+net 6A_4: 6A.4 6B.5
+net 8A_9: 8A.9 8B.2
+net 8A_7: 8A.7 8B.3
+net 8A_12: 8A.12 8B.4
+net 8A_4: 8A.4 8B.5
+net 10A_9: 10A.9 10B.2
+net 10A_7: 10A.7 10B.3
+net 10A_12: 10A.12 10B.4
+net 10A_4: 10A.4 10B.5
+net SEL1: P.6 4A.1 6A.1 R-4A-1.2
+net SEL2: 8A.1 R-8A-1.2
+net 10A_1: 10A.1 P.7
+note SEL2 with level digit 1 is printed at pin 1 of 8A, on a wire that only goes on to a 1K resistor. Pin 1 of 10A goes to circle 7; that wire has a name flag (a diamond) with NO name printed, and no name at the circle. Circle 6 has SEL1 printed and the same flag. OPEN: whether circle 7 is SEL2 is not printed, so the two are kept apart.
+net GND: 4A.15 6A.15 8A.15 10A.15
+net SL~: P.4 2A.1
+net SL: 2A.2 R-2A-2.2 4B.9 6B.9 8B.9 10B.9
+net PL: 2A.4 R-2A-1.2 4B.8 6B.8 8B.8 10B.8
+open 2A.3
+note 2A pin 3 comes from a half-erased circle at the top edge of the page; no number and no name can be read. Its output pin 4 is PL (name flag). The PL wire down to 4B pin 8 crosses the SL wire with no dot: not joined.
+net DRQ: P.18 4B.1
+net SHTE~: P.9 4B.6 6B.6 8B.6 10B.6
+
+# ---- MC, MR, word counter ----
+net MCM~: P.58 10C.13
+net MC: 10C.12 10C.11
+net MC~: 10C.10 P.54 6D.2
+net WCS~: P.55 6D.1 12B.11 14B.11 16B.11 18B.11 12C.11 14C.11 16C.11 18C.11
+net MR: 6D.3 2B.11 10D.2 10D.5 10D.12 2A.9
+net DWC~: P.48 12B.14 14B.14 16B.14 18B.14
+net M0: 12B.12 8C.4
+net M1: 14B.12 8C.1
+net M2: 16B.12 8C.5
+net M3: 18B.12 8C.2
+net WCZ~: 8C.6 P.46 C-8C-1.1
+net GND: C-8C-1.2 12B.4 12C.4
+net 12B_13: 12B.13 14B.4
+net 14B_13: 14B.13 16B.4
+net 16B_13: 16B.13 18B.4
+net 12C_13: 12C.13 14C.4
+net 14C_13: 14C.13 16C.4
+net 16C_13: 16C.13 18C.4
+net H: R-12C-1.2 12B.5 14B.5 16B.5 18B.5 12C.5 14C.5 16C.5 18C.5 8D.13 8D.1 6E.10 4E.3
+nc 12B.3 12B.2 12B.6 12B.7
+note 12B: the four outputs 3, 2, 6, 7 are short stubs with their numbers and no wire on. The other seven 74191 have no output stubs drawn. Pin 13 of 18B and of 18C is not drawn.
+note Under each 74191 the wire of pin 5 (to H) crosses the wire of pin 4, and the long wire from pin 13 of the chip above crosses it too. The crossings show only a thickening as wide as the line; the real joints on the page are clear round dots. Read as NOT joined. The same for the M2 and R2 output wires where the pin 13 wire passes.
+note H: a 1K resistor from a bare supply bar (no text) down to a name flag H. H is printed at pin 5 of all eight 74191, pin 13 and pin 1 of 8D, pin 10 of 6E, and under 4E.
+note M2 with level digit 1 is the output of 16B pin 12. The name at circle 5 is M2 with a level digit half under the circle; it is curved like a 0 and is written M2~, which keeps it apart from M2.
+
+# ---- data ready, device input, enables of the 8551 ----
+net DATA_READY~: P.62 C-10C-1.1 10C.9
+net GND: C-10C-1.2 C-10C-2.2
+net DRY: 10C.8 10C.5 2C.3 4C.11
+net DRY~: 10C.6 6D.12
+net DINPUT~: P.64 10C.1
+net 10C_2: 10C.2 6D.13
+net EN~: 6D.11 2B.1 16A.1 16A.2 18A.1 18A.2
+net 2B_2: 2B.2 2B.3
+net DEN~: 2B.4 12A.1 12A.2 14A.1 14A.2
+net SSOT: 2A.10 R-2A-5.2 12A.7 14A.7 16A.7 18A.7
+net GND: 12A.9 12A.10 12A.15 14A.9 14A.10 14A.15 16A.9 16A.10 16A.15 18A.9 18A.10 18A.15
+note 8551: pins 9 and 10 of each are joined and go to a ground arrow; pin 15 of all four is on one rail that ends in ground arrows at 12A and under 18A.
+
+# ---- request counter ----
+net RRQ~: P.94 C-10C-2.1 10C.3
+net RRQ: 10C.4 12C.14 14C.14 16C.14 18C.14
+net 12C_12: 12C.12 8C.10
+net R1: 14C.12 8C.12
+net R2: 16C.12 8C.9
+net R3: 18C.12 8C.13
+net RQCZ~: 8C.8 P.50 C-8C-2.1 2B.13
+net GND: C-8C-2.2
+net RQCZ: 2B.12 10D.9
+note 12C pin 12 goes by a wire to 8C pin 10; no name is printed on it (the three others are R1, R2, R3).
+note 2B: six inverter symbols. Read clearly: 1>2 and 3>4 (DEN chain), 9>8 (BRBUSY), 5>6 (DCS). At the MR inverter the input reads 11 and the output is too faint; at the RQCZ inverter the output reads 12 and the input is 11 or 13. With the two pairs left on the chip that gives 11>10 at MR and 13>12 at RQCZ. Pins 10 and 13 are on the inferred line.
+
+# ---- 2D, 4D, reset, device request ----
+net CLSOT: 4C.12 8D.3 2D.12
+net RQF: 6E.9 2D.11 2D.3 4D.12 4D.2 6E.3
+net EMPTY: 6C.10 2D.10 4C.3
+net WRITE: 6C.4 2D.1 4D.1 6E.2 4C.1
+net DCS: 2B.6 C-2B-1.1 2D.2 4C.6
+net GND: C-2B-1.2 4C.15
+net FULL: 6C.8 2D.4 4C.2
+net 2D_8: 2D.8 P.31
+note The name at circle 31 is cut by the frame line of the page and cannot be read (four or five letters, level digit 0). The net is left without a name.
+net WRITE_CORE: P.68 6C.1
+net RESET~: 10D.10 2C.1 4D.11 4D.3 6E.13
+net FULL~: 6D.6 6C.9 4D.10
+net EMPTY~: 6D.8 6C.11 4D.4
+net 4D_8: 4D.8 2C.4
+net XMR: 6C.6 10D.8
+net RB~: 4C.4 4E.2 2C.2
+nc 2C.5
+net 2C_6: 2C.6 2A.5
+net DEVICE_REQUEST~: 2A.6 R-2A-3.2 P.66
+net BRBUSY~: P.90 2B.9
+net 2B_8: 2B.8 2A.13
+net 2A_12: 2A.12 2A.8 R-2A-4.2 6C.5
+note 2A pin 12 and 2A pin 8 are wired together (a dot) with one 1K resistor to a bare supply bar, and go to 6C pin 5. 2C pin 5 is a short stub with its number and no wire.
+
+# ---- request flip-flop, FIFO full and empty ----
+net IRQ: P.29 6C.13
+net IRQ~: 6C.12 6E.11 4C.14
+net M2~: P.5 6E.12 R-6E-1.2
+net 10E_6: 10E.6 10D.3
+net 10D_1: 10D.1 8D.10
+net DL~: 8E.6 8D.12 6D.4
+net CLSI: 4C.7 8D.11
+net 8D_9: 8D.9 6D.5
+net 10E_8: 10E.8 10D.6
+net 10D_4: 10D.4 8D.4
+net DS~: 8E.8 8D.2 6D.10
+net 8D_5: 8D.5 6D.9 2A.11
+note Printed under FULL~: "(either fifo full)"; under EMPTY~: "(either fifo empty)" (small hand text, partly unclear).
+
+# ---- one-shot 4E, 74158 at 4C, DCS ----
+net CLS: 4E.13 4C.13 4C.5 10D.11
+net 10D_13: 10D.13 6E.1
+net 6E_5: 6E.5 4E.1
+net 4E_14: 4E.14 C-4E-1.1
+net 4E_15: 4E.15 C-4E-1.2 R-4E-1.2
+net DCS~: P.19 2B.5 4C.10
+open 6E.4
+note 6E pin 4 (bottom of the second 6E box, the one with 7474 printed): its wire carries the name DRY, but the level digit lies on the frame line of the page and cannot be read (DRY or DRY~). Left open.
+note 4E prints only 123 in the box (the list has 1 pk 74123). Pin 2 is RB~, pin 1 comes from 6E pin 5, pins 14 and 15 are on top with 22pF between them and 10K from pin 15 to a bare supply bar, pin 13 is the output CLS. A small rectangle is drawn inside the box from pin 1 down to the bottom edge, where one more pin goes to H; its number is not readable (it looks like 3 or 11). With pins 1 and 2 used, pin 3 is the clear of that half: written 3, on the inferred line.
+note C-2B-1: a capacitor from the DCS wire (after 2B pin 6) to a ground arrow; its value text cannot be read. C-8C-1 at WCZ~: the value reads ?00pF, first digit unclear. Both are written C, no value.
+
+# ---- VP12 at 2E ----
+net +5V: 2E.1 2E.24
+net GND: 2E.11 2E.14 2E.12 2E.13
+net +12V: 2E.10 2E.15
+note 2E: +5V is printed at pins 1 and 24. Pins 11 and 14 (joined by a bracket), 12 and 13 are on one rail to a ground symbol. Pins 10 and 15 are joined and go to a name flag printed +12V. OPEN: the 3341 print -12V at pin 1, and no -12V source is drawn; in the catalogue file of VP12 pins 10 and 15 are the minus end of output 1 and 11 and 14 the plus end, which with the plus end grounded gives minus 12 volts. The sign printed at 2E looks like a plus in the scan. The two are written as printed and NOT joined.
+
+# ---- supply ends of the pull-up resistors ----
+open R-4A-1.1 R-8A-1.1 R-2A-1.1 R-2A-2.1 R-2A-3.1 R-2A-4.1 R-2A-5.1 R-6E-1.1 R-12C-1.1 R-4E-1.1
+note The supply end of every pull-up resistor (nine 1K and the 10K at 4E) is a bare bar with no text, and no bar on this page carries a text (the +5V at 2E is a text on a wire). Left open. Pin 1 of each resistor = the bar end, pin 2 = the signal end. Capacitors: pin 1 = the signal end, pin 2 = the ground end (C-4E-1: pin 1 on 4E pin 14, pin 2 on pin 15).
+
+# ---- types and pins that are worked out, not printed ----
+inferred 8D 2C 8C 8E 10E 10D 6D 2B 6C 10C 2A 2D 4D 4E
+inferred 2B.10 2B.13 4E.3
+note Types from the printed parts list (1pk 7400, 1pk 7402, 4pk 7414, 2pk 7420, 1pk 7425, 2pk 7455, 3pk 7474, 4pk 7495, 1pk 74123, 4pk 74157, 1pk 74158, 8pk 74191, 4pk 74298, 4pk 3341, 4pk 8551, 1pk VP12 = 45 pk) with the symbol and the pin numbers: 8C and 8E plain four-input boxes 1,2,4,5>6 and 9,10,12,13>8 = the two 7420; 10E the same pins with a cross in the box = the 7425; 10D two-input boxes with a cross, 2,3>1 5,6>4 8,9>10 11,12>13 = the 7402; 6D plain two-input boxes 1,2>3 4,5>6 9,10>8 12,13>11 = the 7400; 2B, 6C, 10C one-input boxes with a pointed front and a bar, six each = three of the four 7414; 8D and 2C flip-flop boxes with pins 1 to 6 and 8 to 13 = two of the three 7474 (6E has 7474 printed); 2D and 4D two four-input AND parts into one crossed box, 1,2,3,4 and 10,11,12,13 > 8 = the two 7455.
+note OPEN (type of 2A): 2A has six one-input symbols 1>2 3>4 5>6 9>8 11>10 13>12, drawn differently from 2B, 6C and 10C (a plain box with one slanted line, no bar). Every 2A output drawn has a 1K resistor to a supply bar, and two outputs (12 and 8) are wired together, which is how open-collector outputs are used. The parts list has no inverter type other than 7414 (4 pk), so 2A is written 7414 from the list only; the drawing itself does not show which inverter it is.
+note No catalogue file: 7455 (2D, 4D) and 74158 (4C). 74158 is printed in the box of 4C; its pins as drawn: 1 = WRITE, 15 to ground, inputs 2,3 > 4 (RB~), 5,6 > 7 (CLSI), 11,10 > 9 (CLB~), 14,13 > 12 (CLSOT).
+note Text on the page: "Paafort VII (ingen rettelser) 30/3/77/KK"; "Ny pk. pos. + endr. til III 13.6.75"; at the right edge "Innganger paa 74298 pkr. endr." with a date. Title block: BUFFERED DMA REGISTER 1092, drawing 2A92.

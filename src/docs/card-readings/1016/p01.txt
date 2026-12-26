@@ -1,0 +1,210 @@
+# Card 1016, NORD-10 DRUM CONTROL, sheet 2A16 (title block: DRUM CONTROL 1016/III), one drawing page.
+# Read from the page picture 2A16-p20.png (3507 x 2496 pixels, 300 dpi) in 20 tiles at 2x and
+# enlarged crops at 4x to 8x of every unclear spot. No OCR text was used.
+# Names: the level digit after a name is written the way the readings README asks: a name printed
+# with a small 1 is written plain (S0), a name printed with a small 0 gets a tilde (S4~).
+# Box positions on part and gate lines are in pixels of the full page picture (x y w h).
+block TOP
+page 1
+
+# ---- chips, type as printed in or beside the box ----
+part 9A 7485 487 259 118 351
+part 5A 7485 1107 264 118 351
+part 11A 8095 2957 450 90 354
+part 13A 8095 2953 980 89 356
+part 17A 74151 565 1799 120 269
+part 3C 74123 482 933 89 176
+part 9C 74123 2048 271 89 175
+part 5C 74107 1044 937 88 177
+# ---- chips with no type printed at the symbol: type from the pin numbers and the parts list ----
+part 9B 7486
+part 7A 7404
+part 3A 7404
+part 5B 7404
+part 3B 7402
+part 11B 7410
+part 7B 7430
+part 7C 7452
+# ---- the card's edge connector: every circled number on the page is one of its pins ----
+part P NORD10-CARD-EDGE
+# ---- parts with no printed reference; the names R.., RP.., C.., L.. are made up for this reading ----
+part R1 10KOHM
+part R2 33KOHM
+part R3 33KOHM
+part R4 270OHM
+part R5 1KOHM
+part R6 1KOHM
+part RP0 1KOHM
+part RP1 1KOHM
+part RP2 1KOHM
+part RP3 1KOHM
+part RP4 1KOHM
+part RP5 1KOHM
+part RP6 1KOHM
+part RP7 1KOHM
+part C1 4.7NF
+part C2 4700PF
+part C3 6.8UF
+part C4 6.8UF
+part C5 220PF
+part L1 LAMP
+part L2 LAMP
+
+# ---- gates ----
+gate 7A/12 not 13>12 308 755 29 58
+gate 7A/2 not 1>2 2017 533 29 58
+gate 7A/8 not 9>8 2254 388 29 59
+gate 7A/10 not 11>10 3126 1607 29 56
+gate 3A/8 not 9>8 1312 499 28 58
+gate 3A/6 not 5>6 1367 965 29 60
+gate 3A/12 not 13>12 1365 1206 30 59
+gate 3A/2 not 1>2 2216 1347 29 59
+gate 3A/4 not 3>4 2216 1451 28 60
+gate 5B/2 not 1>2 481 1227 29 59
+gate 5B/8 not 9>8 1364 1324 30 60
+gate 5B/12 not 13>12 1363 1444 30 59
+gate 5B/4 not 3>4 1480 1445 30 60
+gate 5B/10 not 11>10 2190 916 28 59
+gate 5B/6 not 5>6 2213 1644 29 60
+gate 3B/13 nor 11,12>13 661 949 28 58
+gate 3B/1 nor 2,3>1 2074 812 28 59
+gate 3B/10 nor 8,9>10 952 1804 29 61
+gate 9B/11 other 12,13>11 425 669 58 57
+gate 9B/3 other 1,2>3 1046 673 58 57
+gate 11B/6 nand 3,4,5>6 2070 1329 28 91
+gate 11B/8 nand 9,10,11>8 2067 1628 28 88
+gate 11B/12 nand 1,2,13>12 1069 1910 29 89
+gate 7B/8 nand 1,2,3,4,5,6,11,12>8 3009 1516 30 237
+gate 7C/8 and-or-invert 4,3,2,13,1,5,9,10>8 1871 270 59 233
+
+# ---- sector compare: 9A compares S0-S3 with DA0-DA3, 9B with S4 and DA4 ----
+net S0: P.16 9A.10 5A.10 11A.6
+net S1: P.18 9A.12 5A.12 11A.4
+net S2: P.20 9A.13 5A.13 11A.12
+net S3: P.32 9A.15 5A.15 11A.2
+net S4: P.36 7A.13 11A.14
+net S4~: 7A.12 9B.12 9B.2
+net DA0: P.40 9A.9
+net DA1: P.41 9A.11
+net DA2: P.42 9A.14
+net DA3: P.43 9A.1
+net DA4: P.44 9B.13
+net 9B_11: 9B.11 9A.3
+net EQUAL: 9A.6 P.38
+net 9B_3: 9B.3 5A.3
+net 5A_6: 5A.6 3A.9
+net SECT0~: 3A.8 7C.5
+
+# ---- start one-shots ----
+net START: P.39 3C.2 5B.1 3C.10 5B.13
+net STARTD~: 5B.2 C2.1 3B.12 3B.3
+net 3C_13: 3C.13 3B.11
+net CLEAR~: 3B.13 P.12
+net 3C_14: 3C.14 C1.1
+net 3C_15: 3C.15 C1.2 R1.1
+net 3C_6: 3C.6 C3.2
+net 3C_7: 3C.7 C3.1 R2.1
+net 3C_5: 3C.5 3B.2
+net SB4: 3B.1 5B.11
+net TIME OUT~: 5B.10 P.25 11B.5 7B.11
+net VB: 3A.6 3C.3 3C.11 5C.11
+
+# ---- clock fail ----
+net CI~: P.22 5B.9 5C.10
+net CI: 5B.8 7C.4 7C.2 7C.1
+net BIO~: P.33 7C.3
+net WO~: P.34 7C.13
+net STP: 5C.5 7C.9
+net SECT31~: P.14 3A.13
+net SECT31: 3A.12 7C.10
+net 7C_8: 7C.8 9C.10
+net TEST: P.21 7A.1
+net 7A_2: 7A.2 9C.11
+net 9C_6: 9C.6 C4.2
+net 9C_7: 9C.7 C4.1 R3.1
+net CLOCK FAIL~: 9C.12 11B.11
+net 9C_5: 9C.5 7A.9
+net CL.FAIL IND~: 7A.8 P.61
+
+# ---- sector read-back and indicator drivers ----
+net MDB0: 11A.7 P.51
+net MDB1: 11A.5 P.52
+net MDB2: 11A.11 P.53
+net MDB3: 11A.3 P.54
+net MDB4: 11A.13 P.55
+net RSECT~: P.35 11A.1 11A.15
+net M0~: P.6 13A.6
+net M1~: P.7 13A.2 3B.9
+net M2~: P.8 13A.12
+net M3~: P.9 13A.10
+net READ IND~: 13A.7 P.63
+net WRITE IND~: 13A.3 P.65
+net SYST.ERR.IND~: 13A.5 P.67
+net PARITY IND~: 13A.11 P.69
+net COMPARE IND~: 13A.9 P.71
+
+# ---- system error and system fail ----
+net 11B_6: 11B.6 3A.1 3A.3
+net SYST.ERR~: 3A.2 P.4 P.5 13A.4
+net 3A_4: 3A.4 L2.1
+net L2_2: L2.2 R4.1
+net DMUV: P.31 11B.10 R5.1
+net POWER VALID: P.45 11B.9 R6.1
+net 11B_8: 11B.8 5B.5
+net SYST.FAIL~: 5B.6 P.26 11B.4 7B.2
+net SB5~: 11B.12 P.24 C5.1 11B.3 7B.12
+net SB8~: P.27 7B.1
+net SB9~: P.28 7B.3
+net SB10~: P.29 7B.4
+net SB11~: P.30 7B.6 7B.5
+net 7B_8: 7B.8 7A.11
+net ERROR~: 7A.10 P.37
+net OP.IND~: 5B.12 5B.3 P.59
+net 5B_4: 5B.4 L1.1
+
+# ---- protect ----
+net DA8: P.46 17A.11
+net DA9: P.47 17A.10
+net DA10: P.48 17A.9
+net DA11: P.49 3B.8
+net PROT0~: P.77 17A.4 RP0.1
+net PROT1~: P.79 17A.3 RP1.1
+net PROT2~: P.81 17A.2 RP2.1
+net PROT3~: P.83 17A.1 RP3.1
+net PROT4~: P.85 17A.15 RP4.1
+net PROT5~: P.87 17A.14 RP5.1
+net PROT6~: P.89 17A.13 RP6.1
+net PROT7~: P.91 17A.12 RP7.1
+net 17A_6: 17A.6 11B.13
+net 3B_10: 3B.10 11B.2
+net PE: P.50 11B.1
+
+# ---- supplies ----
+net GND: 9A.2 9A.4 5A.9 5A.11 5A.14 5A.1 5A.2 5A.4 9B.1 3C.1 3C.9 5C.8 3A.5 9C.9 13A.1 13A.15 17A.7
+net GND: C2.2 C5.2 L1.2
+net GND: P.56 P.60 P.62 P.64 P.66 P.68 P.70 P.72 P.78 P.80 P.82 P.84 P.86 P.88 P.90 P.92
+net +5V: P.73 P.75 R4.2
+net +5V: R1.2 R2.2 R3.2 R5.2 R6.2 RP0.2 RP1.2 RP2.2 RP3.2 RP4.2 RP5.2 RP6.2 RP7.2
+
+open 5C.9
+nc 17A.5
+inferred 9C.11
+inferred R1.2 R2.2 R3.2 R5.2 R6.2 RP0.2
+inferred RP1.1 RP1.2 RP2.1 RP2.2 RP3.1 RP3.2 RP4.1 RP4.2 RP5.1 RP5.2 RP6.1 RP6.2 RP7.1 RP7.2
+
+note OPEN 5C.9 (clock of the flip-flop half drawn as 5C): the wire carries the name SECT31 with NO level digit after it. The page has both SECT31~ (edge pin 14 and 3A.13) and SECT31 (3A.12 and 7C.10), so the drawing does not say which of the two this pin is on.
+note INFERRED 9C.11: the wire from 7A.2 enters the bottom of the 9C box beside the corner marked 123 and has no pin number printed. The same place on both halves of 3C is the clear pin (printed 3 and 11), and every other pin drawn on 9C (5, 6, 7, 9, 10, 12) is of the second half of the 74123 in the catalogue file, whose clear pin is 11.
+note INFERRED +5V on R1.2, R2.2, R3.2, R5.2, R6.2 and RP0.2: these resistors end in a bare bar with no text. The same bar is labelled +5V at the 270 ohm resistor (R4) and at edge pins 73 and 75.
+note INFERRED RP1 to RP7: only one resistor, marked 1k, is drawn, from the bar to the PROT0~ line (RP0). Between each PROT line and the next there is a small Y-shaped mark with a dot on the lower line. Read here as "the same resistor again" on each of the seven lines below, a 1k from the line to +5V. The parts list has "1 stk. BECKMAN 1k", which fits one resistor pack; the pack's own pin numbers are not on the drawing, and whether R5 and R6 are in the same pack is not shown.
+note 7C: the symbol is a box cut into four parts on the left with the crossed box on the right, one output (8). The parts hold the wire pairs 4 and 3, 2 and 13, 1 and 5, 9 and 10. No type is printed at the symbol; 7452 is the only type in the parts list that no other symbol uses. There is no catalogue file 7452. The file 74H52 has other pin groups (1,2 / 3,4,5 / 10,11 / 12,13 and pin 9 alone) and is an AND-OR without the inversion, so it does not fit the drawing as it is. The kind and-or-invert is the shape of the symbol only; the chip's real function needs its datasheet.
+note 9B: box with a middle line and an equals-like mark; pins 12,13 to 11 and 1,2 to 3 fit the 7486 file (exclusive-OR), 1 pk 7486 in the parts list. Kind written as other because the format has no exclusive-OR kind.
+note 3C and 9C carry 123 in a corner of the box (74123). Both halves of 3C are drawn (pins 1,2,3,13,14,15 and 5,6,7,9,10,11); of 9C only one half. 5C carries 74107, one half drawn. 17A carries 74151.
+note Pin numbers under the 7485 boxes (2, 3, 4) and under the 8095 boxes (1, 15): each number stands to the left of its own wire. On 9A and 5A the wire of 2 runs under the box of 3 to the dot on the wire of 4 and so to ground, crossing the wire of 3 with no dot; the wire of 3 goes to the 9B gate.
+note 17A.5 (marked 1 inside the box) is drawn as a short stub with nothing on it. 17A.6 (marked 0 inside the box) goes to 11B.13.
+note Edge pin 25 carries the name SB6~ and is on the TIME OUT~ wire. Edge pin 26 carries the name SB7~ and is on the SYST.FAIL~ wire. Edge pin 24 carries SB5~ and (PROTECT). Edge pins 4 and 5 are both on the SYST.ERR~ wire; the name R BUSY~ stands between the two circles. Edge pin 67 carries SYST.ERR.IND~ and under it (RESET BUSY~).
+note BIO~ and WO~: the letter O and the digit 0 look the same in this hand; the names may be BI0~ and W0~.
+note Lamps (circle with a cross): L1 between 5B.4 and ground, with the text START (small 1) above it; L2 between 3A.4 and R4 (270 ohm to +5V), with the text SYST. ERROR under it. The parts list names no lamp.
+note Capacitors: C1 4.7nF between 3C.14 and 3C.15 with R1 10k, text 30 us; C2 4700pF from STARTD~ to ground; C3 6.8uF between 3C.6 (marked -) and 3C.7 (marked +) with R2 33k, text 60 ms; C4 6.8uF between 9C.6 and 9C.7 with R3 33k, text 60 ms, no polarity marks; C5 220pF from SB5~ to ground. For C3 and C4 pin 1 is the end at pin 7 of the one-shot, pin 2 the end at pin 6.
+note Parts list on the page: 1 stk. BECKMAN 1k; 1 stk. 270 ohm, 1 10k, 1 33k; 1 stk. 4,7uF, 2 6,8uF, 1 220pF; 76 term.; 1 pk. 7402, 3 7404, 1 7410, 1 7430, 1 7452, 2 7485, 1 7486, 1 74107, 2 74123, 2 DM8095; 15 pk. Differences from the drawing, none settled here: the drawing has 16 chips (17A 74151 is not in the list); two 33k are drawn, one listed; 4.7nF and 4700pF are drawn, the list has one 4,7uF and no nF or pF value but 220pF.
+note Pins that are not on the drawing at all (no wire, no number): 7A 3,4,5,6; 3A 10,11; 3B 4,5,6; 9B 4,5,6,8,9,10; the first half of 9C (1,2,3,4,13,14,15); the first half of 5C (1,2,3,4,12,13) and 5C.6; the other outputs of the drawn one-shot halves (3C.4, 3C.12); 9A and 5A 5,7; every chip's supply pins.
+note Title block: DRUM CONTROL 1016/III, sheet 2A16, A/S NORSK DATA-ELEKTRONIKK; drawn 9.4.73; changes 13.4.73 "Paafoert pakkepos. og pinnenr.", 14.5.73 "Inntegn. 16 term.nr. tilknyttet GND", 18.11.75 "OPPDAT. T.O.M. ECO NR. 10-293 III".

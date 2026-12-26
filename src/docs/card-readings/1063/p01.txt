@@ -1,0 +1,233 @@
+# Card 1063 HP TIMING A (NORD-10), sheet 2A63, one drawing page (book page 76), revision 1063/V.
+# Read from the page picture 1063-hp-timing-a-files/sources/2A63-p76.png (300 dpi) in enlarged tiles.
+# Names: the small 0 after a name is written as a tilde (CF~ = CF with level digit 0); level digit 1 = no tilde.
+block HP_TIMING_A
+page 1
+
+# ---- chips with the type printed in the box ----
+part 1A 7496 448 1518 120 296
+part 5D 74161 953 768 88 358
+part 7D 74161 1518 944 90 358
+part 10D 74161 1514 344 89 360
+part 13D 74161 2409 939 90 358
+part 4C 7497 2019 341 89 360
+part 13C 7497 2024 941 89 358
+part 13A 74174 2851 422 89 361
+part 16A 7442 3060 538 89 332
+
+# ---- chips with no type printed at the symbol (type from the page's parts list, see the notes) ----
+part 7C 74123
+part 16C 74123
+part 7B 7474
+part 13B 7474
+part 1B 7454
+part 4B 74132
+part 10C 7400
+part 16B 7400
+part 10B 7402
+part 4A 7404
+part 7A 7404
+part 10A 7404
+inferred 7C 16C 7B 13B 1B 4B 10C 16B 10B 4A 7A 10A
+note Parts list printed on the page: 2 pk 7400, 1 7402, 3 7404, 1 7454, 2 7474, 1 7496, 2 7497, 2 74123, 1 74132, 4 74161, 1 7442, 1 74174, 21 pk. The types of 7C, 16C, 7B, 13B, 1B, 4B, 10C, 16B, 10B, 4A, 7A and 10A are not printed at their symbols; they come from this list and the pin numbers drawn.
+note 7C and 16C: two boxes each, a one-shot with its capacitor and resistor on top; pins 14, 15, 2, 1, 3, 13 and 6, 7, 10, 9, 11, 12, 5 fit the 74123, the only one-shot in the list (2 of them).
+note 7B and 13B: flip-flop boxes with pins 13, 11, 12, 10, 9 or 8 and 1, 3, 2, 5; they fit the 7474 (2 in the list).
+note 1B: box cut into four parts with the crossed box on the right, pin pairs 1 and 13, 2 and 3, 4 and 5, 9 and 10, output 8; fits the 7454 (1 in the list).
+note 10B: four crossed gate boxes with pins 5,6>4, 2,3>1, 8,9>10, 11,12>13; fits the 7402 (1 in the list).
+note 4A, 7A, 10A: inverter boxes; 3 pk 7404 in the list.
+note 4B, 10C, 16B: plain gate boxes with NAND pin numbers. The list has 2 pk 7400 and 1 pk 74132. The four 4B gates are drawn with an extra bar at the top right and the bottom left of the box, which the 10C and 16B gates do not have, and two of them are the oscillators; 4B is written 74132 and 10C, 16B 7400 on that ground. It is not printed.
+
+# ---- the card's plug (circled numbers) ----
+part P NORD10-CARD-EDGE
+note The names printed at the circles (WC at 4, M1 at 9, SD8 at 21 ...) are the card's own, not the I/O bus names of nord10-io-card-backplane, and no supply pin is drawn; no connector line is written.
+
+# ---- resistors and capacitors (none has a name on the drawing) ----
+part R-4B-1 500OHM
+part R-4B-2 100OHM
+part C-4B-1 100NF
+part R-4B-3 500OHM
+part R-4B-4 100OHM
+part C-4B-2 100NF
+part C-7C-1 330PF
+part R-7C-1 33KOHM
+part C-7C-2 4700PF
+part R-7C-2 5.6KOHM
+part C-16C-1 10UF
+part R-16C-1 10KOHM
+part C-16C-2 1UF
+part R-16C-2 10KOHM
+part R-10C-1 1.5KOHM
+part R-4A-1 1.5KOHM
+part R-7A-1 1.5KOHM
+part R-1A-1 1KOHM
+part R-10C-2 1.5KOHM
+note R-4B-1 and R-4B-3 are drawn as a resistor with an arrow through it and the text 0-500 ohm (adjustable); the reading format has no adjustable resistor, so they are written 500OHM. Pin 1 = the end at the gate inputs, pin 2 = the end at the 100 ohm resistor.
+note C-16C-1 (10 uF) and C-16C-2 (1 uF) are drawn with one plate as a bracket (polarised); the bracket plate is on the side of pin 14 (upper box) and pin 6 (lower box). Pin 1 = that side, pin 2 = the side of pin 15 or 7.
+note R-10C-2: the 1.5k resistor drawn alone at the lower right from a bar with the text +5V to a signal diamond H. It stands at no chip; it is named after 10C, the gate drawn nearest above it.
+note Texts beside the timing parts: 27,8 us (45 ips) at the 800 BPI oscillator, 40 us (45 ips) at the 556 BPI oscillator, (3,3 us) at 7C upper, (10 us) at 7C lower, (50 ms) at 16C upper, (3,3 ms) at 16C lower.
+
+# ---- gates ----
+gate 4B/6 nand 4,5>6
+gate 4B/3 nand 1,2>3
+gate 4B/11 nand 12,13>11
+gate 4B/8 nand 9,10>8
+gate 1B/8 and-or-invert 1,13,2,3,4,5,9,10>8
+gate 10C/3 nand 1,2>3
+gate 10C/6 nand 4,5>6
+gate 10C/8 nand 9,10>8
+gate 10C/11 nand 12,13>11
+gate 16B/6 nand 4,5>6
+gate 10B/4 nor 5,6>4
+gate 10B/1 nor 2,3>1
+gate 10B/10 nor 8,9>10
+gate 10B/13 nor 11,12>13
+gate 4A/10 not 11>10
+gate 4A/6 not 5>6
+gate 4A/4 not 3>4
+gate 7A/12 not 13>12
+gate 7A/10 not 11>10
+gate 7A/2 not 1>2
+gate 7A/4 not 3>4
+gate 10A/8 not 9>8
+gate 10A/12 not 13>12
+gate 10A/10 not 11>10
+gate 10A/6 not 5>6
+
+# ---- 800 BPI oscillator ----
+net 4B_4: 4B.4 4B.5 R-4B-1.1 C-4B-1.1
+net R-4B-1_2: R-4B-1.2 R-4B-2.1
+net 4B_6: 4B.6 R-4B-2.2 4B.1 4B.2
+net 800BPI: 4B.3 1B.1 10D.2 7D.2
+note 800BPI is printed with no level digit (diamond at 4B pin 3 and the text at pin 2 of 10D and 7D).
+
+# ---- 556 BPI oscillator ----
+net 4B_12: 4B.12 4B.13 R-4B-3.1 C-4B-2.1
+net R-4B-3_2: R-4B-3.2 R-4B-4.1
+net 4B_11: 4B.11 R-4B-4.2 4B.9 4B.10
+net 4B_8: 4B.8 1B.10 5D.2
+note 4B_8 has no name at the wire; the text beside the gates says 556 BPI oscillator. The wire from 4B pin 8 has a dot before 1B pin 10 and runs down and round to 5D pin 2; it crosses the H wire of 5D pins 9, 7, 10 with no dot.
+
+# ---- clock select and WC ----
+net SD8: 10C.3 P.31 1B.13
+note SD8: the wire from 10C pin 3 goes to circle 31, printed SB13 digit 1 with (800 BPI) under it, and through a dot to a diamond printed SD8 digit 1. The net takes the name used inside the card.
+net 2BPI: 7D.13 1B.4
+net SD2: 7A.10 1B.5
+net SD5: 4A.10 1B.9
+net 1B_8: 1B.8 7C.2
+net WC: 7C.13 P.4
+net 7C_14: 7C.14 C-7C-1.1
+net 7C_15: 7C.15 C-7C-1.2 R-7C-1.1
+net SD8~: P.21 R-10C-1.1 10C.1
+net TEST: P.23 7A.13
+net 7A_12: 7A.12 10C.2
+net SD5~: P.37 R-4A-1.1 4A.11
+net SD2~: P.41 R-7A-1.1 7A.11
+
+# ---- dividers ----
+net MOVE: 16B.6 16C.10 10D.1 5D.1
+net CLK: 10D.11 13C.9 13D.2
+net DCLK: 5D.12 4C.9
+nc 10D.14 10D.13 10D.12 7D.14 7D.12 7D.11
+note 10D and 7D: pins 14, 13, 12 (10D) and 14, 12, 11 (7D) are drawn as short stubs with nothing on them. 5D: only pins 1, 9, 2, 7, 10 and 12 are drawn. 13D: pins 11 to 14 are not drawn.
+note 7D pin 1 is joined by a bracket to the vertical wire of pins 3, 4, 5, 6, 9, which ends in a dot on the H wire. On 10D the same vertical wire carries pins 3, 4, 5, 6, 9 and pin 1 goes to MOVE. The 800BPI wire to pin 2 crosses that vertical wire with no dot on both chips.
+
+# ---- enable write ----
+net M1~: P.9 10B.5
+net CF~: P.55 16B.5 10B.6 10A.9
+note CF~: circle 55 is printed CFOW digit 0; the same wire has a dot and a diamond printed CF digit 0. The net takes the name used inside the card.
+net 10B_4: 10B.4 10B.2
+net ENCR: 7B.5 10B.3
+net 10B_1: 10B.1 4C.13
+net CR~: P.20 16B.4 7A.1
+note CR~: the wire from circle 20 (CR digit 0) has a dot and a diamond with no text beside it; 7A pin 1 has the text CR digit 0.
+net CR: 7A.2 7B.1 4C.1
+net 4C_6: 4C.6 7B.11 4A.5
+net CF: 10A.8 13D.1 7B.13 10C.13 13B.13
+net ENABLE WRITE: 7B.9 P.54
+net CLCR~: 4A.6 P.45
+net CCR~: P.43 7A.3
+net 7A_4: 7A.4 7B.3
+
+# ---- end gap ----
+net M4~: P.11 10B.8 10C.9
+net M6~: P.13 10A.5 10C.10
+note M4~ and M6~: each wire from its circle has a dot and a diamond with no text; 10C pins 9 and 10 have the texts M4 digit 0 and M6 digit 0. (WRITE EOF GAP) is printed under M4, (WRITE SKIP) under M6.
+net 10C_8: 10C.8 10C.12
+net 10C_11: 10C.11 13C.13
+net 13C_6: 13C.6 13D.7 13D.10
+net DL~: 16C.12 13D.9
+net CARRY: 13D.15 13B.11 10C.4
+net EGAP~: 13B.8 10B.9
+note 13B: EGAP is written in the box and a 0 stands inside at pin 8.
+net ENEF: 10B.10 P.52
+net 10A_6: 10A.6 10C.5
+net SKIPG~: 10C.6 P.50
+
+# ---- 13A, 16A ----
+net MDB7: P.72 13A.3
+net MDB8: P.74 13A.4
+net MDB9: P.76 13A.6
+net MDB10: P.78 13A.11
+net ODD: 13A.2 P.46
+net EVEN: 13A.5 P.35
+note ODD has (Odd no. of records) and EVEN has (Even parity) printed after the name.
+net 13A_7: 13A.7 16A.15
+net 13A_10: 13A.10 16A.14
+net LCW~: P.56 10A.13
+net 10A_12: 10A.12 13A.9
+net HP UNIT 0~: 16A.1 P.82
+net HP UNIT 1~: 16A.2 P.84
+net HP UNIT 2~: 16A.3 P.87
+net HP UNIT 3~: 16A.4 P.91
+note HP UNIT is printed once, at circle 82, followed by 0 with level digit 0; circles 84, 87 and 91 have only 1, 2, 3 with level digit 0 under it.
+note 13A: pins 1, 13, 14, 12, 15 are not drawn. 16A: only pins 15, 14, 13, 12 and 1 to 4 are drawn.
+
+# ---- RCT, 1A ----
+net RCT: P.19 7C.9
+net RCTD~: 7C.12 P.14
+net RCTD: 7C.5 1A.1
+net 7C_6: 7C.6 C-7C-2.1
+net 7C_7: 7C.7 C-7C-2.2 R-7C-2.1
+net 1A_9: 1A.9 R-1A-1.1
+net CTME: 1A.14 P.12
+note 1A: a 2 is written inside the box at pin 14. Only pins 8, 9, 14, 1 and 16 are drawn.
+net EOB: P.49 4A.3
+net 4A_4: 4A.4 1A.16
+net M0~: P.7 10A.11
+net WRITE CORE: 10A.10 P.81
+note WRITE CORE at circle 81 has no level digit.
+
+# ---- 16C ----
+net CFLP: P.47 16C.2
+net 16C_14: 16C.14 C-16C-1.1
+net 16C_15: 16C.15 C-16C-1.2 R-16C-1.1
+net 16C_13: 16C.13 10B.12
+net 16C_6: 16C.6 C-16C-2.1
+net 16C_7: 16C.7 C-16C-2.2 R-16C-2.1
+net 16C_5: 16C.5 10B.11
+net DELAY~: 10B.13 P.48
+
+# ---- circle with no wire ----
+net STP: P.33
+note STP: circle 33 with the text STP digit 1 stands alone at the right of the page; no wire is drawn to it.
+
+# ---- H, +5V, GND ----
+net H: R-10C-2.2 7C.3 7C.10 7C.11 16C.3 16C.11 7B.2 7B.12 7B.10 13B.12 13B.10
+net H: 10D.3 10D.4 10D.5 10D.6 10D.9 10D.7 10D.10
+net H: 7D.1 7D.3 7D.4 7D.5 7D.6 7D.9 7D.7 7D.10
+net H: 5D.9 5D.7 5D.10
+net H: 4C.4 4C.12 13C.1 13C.12 13D.4 13D.6
+net +5V: R-10C-2.1
+net +5V: R-7C-1.2 R-7C-2.2 R-16C-1.2 R-16C-2.2 R-10C-1.2 R-4A-1.2 R-7A-1.2 R-1A-1.2
+inferred R-7C-1.2 R-7C-2.2 R-16C-1.2 R-16C-2.2 R-10C-1.2 R-4A-1.2 R-7A-1.2 R-1A-1.2
+note Supply bars: the timing resistors of 7C and 16C, the three 1.5k resistors at SD8, SD5, SD2 and the 1k resistor at 1A pin 9 each end in a short bar across the lead with no text. The same bar at the 1.5k resistor of H is marked +5V, so these ends are written on +5V as inferred.
+net GND: C-4B-1.2 C-4B-2.2 7C.1 16C.1 16C.9 16A.13 16A.12
+net GND: 1B.2 1B.3 1A.8 13D.3 13D.5
+net GND: 4C.14 4C.15 4C.2 4C.3 4C.11 4C.10
+net GND: 13C.4 13C.14 13C.15 13C.2 13C.3 13C.11 13C.10
+note GND: the capacitors of the oscillators, 7C pin 1, 16C pins 1 and 9 and 16A pins 13, 12 end in a ground symbol; the others end at the text GND.
+note 4C: a vertical wire left of the box joins pins 14 (corner), 15, 2, 3 (dots), 11 and 10 (dots) and ends at the text GND. The H wire to pin 12 crosses it with no dot. Pin 4 has its own wire to H and pin 1 its own wire to CR.
+note 13C: the same vertical wire starts at pin 4 (corner) and joins pins 14, 15, 2, 3, 11, 10 (dots) down to GND. The H wires to pin 1 and to pin 12 cross it with no dot, so pin 1 and pin 12 are written on H and pin 4 on GND. The crossing at pin 1 lies 30 pixels under the corner of pin 4; in close-up there is no dot on it.
+note 13D: pin 3 goes by a corner down to a dot on the GND wire of pin 5; pin 4 goes by a corner down to a dot on the H wire of pin 6 and crosses the GND wire with no dot.
+note 5D: the H wire has a dot before pin 9 and runs down and round to pins 7 and 10 (dot).
+note Drawn but not parts: two timing sketches (CF and ENABLE WRITE with "delay (45 ips)"; CF and EGAP with "~3000 800 BPI pulses, 83 ms (45 ips)") and the text "Delay: 9 ms for 9-tracks only 45 ips (adjust by adjusting 556 BPI oscillator), 10 ms for 7-tracks".

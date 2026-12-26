@@ -1,0 +1,260 @@
+# Card 1004 MEMORY DATA (NORD-10), sheet 2A04, one drawing page (book page 7).
+# Read from the page picture 1004-memory-data-files/sources/2A04-p7.png (300 dpi) in enlarged tiles.
+# Names: the level mark 0 after a name (printed as a filled dot on this page) is written as a tilde (IB0~); level digit 1 = no tilde.
+block MEMORY_DATA
+page 1
+
+# ---- chips: DM 8831 is printed in the box; the gate types come from the printed parts list ----
+part 15A 8831 1505 432 150 330
+part 15B 8831 1505 878 150 327
+part 18A 8831 1505 1325 150 325
+part 18B 8831 1505 1770 150 325
+part 5D 8831 2192 1878 150 330
+part 2A 7404
+part 5A 7404
+part 8A 7404
+part 8B 7438
+part 8C 7438
+part 12A 7438
+part 12B 7438
+part 12C 7438
+part 2B 74S86
+part 2C 74S86
+part 5B 74S86
+part 5C 74S86
+part 2D 7437
+
+# ---- the circled numbers: the card's plug ----
+part P NORD10-CARD-EDGE
+
+# ---- gates (pin numbers printed at every gate) ----
+gate 2A/12 not 13>12
+gate 8A/6 not 5>6
+gate 5A/4 not 3>4
+gate 5A/12 not 13>12
+gate 2A/6 not 5>6
+gate 8A/8 not 9>8
+gate 5A/6 not 5>6
+gate 5A/10 not 11>10
+gate 2A/4 not 3>4
+gate 2A/8 not 9>8
+gate 8A/2 not 1>2
+gate 5A/8 not 9>8
+gate 2A/2 not 1>2
+gate 2A/10 not 11>10
+gate 8A/4 not 3>4
+gate 5A/2 not 1>2
+gate 8A/10 not 11>10
+gate 8A/12 not 13>12
+gate 8B/3 nand 1,2>3
+gate 8B/6 nand 5,4>6
+gate 8B/11 nand 13,12>11
+gate 8B/8 nand 9,10>8
+gate 8C/11 nand 13,12>11
+gate 8C/8 nand 9,10>8
+gate 12C/6 nand 5,4>6
+gate 12C/3 nand 1,2>3
+gate 12B/6 nand 5,4>6
+gate 12B/3 nand 1,2>3
+gate 12A/6 nand 5,4>6
+gate 12A/3 nand 1,2>3
+gate 12A/11 nand 13,12>11
+gate 12A/8 nand 9,10>8
+gate 12B/11 nand 13,12>11
+gate 12B/8 nand 9,10>8
+gate 12C/8 nand 9,10>8
+gate 12C/11 nand 13,12>11
+gate 2B/11 other 13,12>11
+gate 2B/3 other 1,2>3
+gate 2B/6 other 4,5>6
+gate 2B/8 other 10,9>8
+gate 2C/3 other 1,2>3
+gate 2C/6 other 5,4>6
+gate 2C/8 other 9,10>8
+gate 2C/11 other 12,13>11
+gate 5B/8 other 9,10>8
+gate 5B/11 other 13,12>11
+gate 5B/3 other 1,2>3
+gate 5B/6 other 4,5>6
+gate 5C/6 other 4,5>6
+gate 5C/8 other 9,10>8
+gate 5C/11 other 13,12>11
+gate 5C/3 other 1,2>3
+gate 2D/8 nand 9,10>8
+gate 2D/3 nand 1,2>3
+gate 2D/11 nand 12,13>11
+
+# ---- left column: IB bus in, inverters, open-collector NAND gates to the MD lines ----
+net IB0~: P.7 2A.13
+net D0: 2A.12 8B.1
+net MD0~: 8B.3 P.56
+net IB1~: P.11 8A.5
+net D1: 8A.6 8B.5
+net MD1~: 8B.6 P.57
+net IB2~: P.15 5A.3
+net D2: 5A.4 8B.13
+net MD2~: 8B.11 P.58
+net IB3~: P.19 5A.13
+net D3: 5A.12 8B.9
+net MD3~: 8B.8 P.59
+net IB4~: P.6 2A.5
+net D4: 2A.6 8C.13
+net MD4~: 8C.11 P.60
+net IB5~: P.10 8A.9
+net D5: 8A.8 8C.9
+net MD5~: 8C.8 P.61
+net IB6~: P.14 5A.5
+net D6: 5A.6 12C.5
+net MD6~: 12C.6 P.62
+net IB7~: P.18 5A.11
+net D7: 5A.10 12C.1
+net MD7~: 12C.3 P.63
+net IB8~: P.5 2A.3
+net D8: 2A.4 12B.5
+net MD8~: 12B.6 P.64
+net IB9~: P.9 2A.9
+net D9: 2A.8 12B.1
+net MD9~: 12B.3 P.65
+net IB10~: P.13 8A.1
+net D10: 8A.2 12A.5
+net MD10~: 12A.6 P.66
+net IB11~: P.17 5A.9
+net D11: 5A.8 12A.1
+net MD11~: 12A.3 P.67
+net IB12~: P.4 2A.1
+net D12: 2A.2 12A.13
+net MD12~: 12A.11 P.68
+net IB13~: P.8 2A.11
+net D13: 2A.10 12A.9
+net MD13~: 12A.8 P.69
+net IB14~: P.12 8A.3
+net D14: 8A.4 12B.13
+net MD14~: 12B.11 P.70
+net IB15~: P.16 5A.1
+net D15: 5A.2 12B.9
+net MD15~: 12B.8 P.71
+net M16~: 8A.11
+net 8A_10: 8A.10 12C.9
+net MD16~: 12C.8 P.72
+net M17~: 8A.13
+net 8A_12: 8A.12 12C.13
+net MD17~: 12C.11 P.73
+net MDE: 8B.2 8B.4 8B.12 8B.10 8C.12 8C.10 12C.4 12C.2 12B.4 12B.2 12A.4 12A.2 12A.12 12A.10 12B.12 12B.10 12C.10 12C.12
+note Left column, 18 rows alike: circle - inverter - NAND - circle. Rows 0-15: the inverter output goes to the upper NAND input and, from a dot, to a flag with the name D0 ... D15 (level digit 1). Rows 16 and 17 start at the names M16 and M17 (level 0) with no circle and have no flag; their inverter outputs are named after the pins 8A_10 and 8A_12.
+note MDE (level digit 1) comes in at the bottom of the column and runs up one vertical line with a dot at the lower input of every NAND; at the top it turns into pin 2 of the first 8B gate. It crosses the D lines with no dot: not joined. Some dots and line pieces of this column are faint in the print (rows 3, 5, 12, 13); the lines were followed in close-up.
+note The circles on the left are 7, 11, 15, 19, 6, 10, 14, 18, 5, 9, 13, 17, 4, 8, 12, 16 for IB0 ... IB15, as printed.
+
+# ---- middle: MB lines through DM 8831 drivers to the IB bus ----
+net MB0~: P.76 15A.4
+net IB0~: 15A.3
+net MB1~: P.77 15A.6
+net IB1~: 15A.5
+net MB2~: P.78 15A.10
+net IB2~: 15A.11
+net MB3~: P.79 15A.12
+net IB3~: 15A.13
+net GND: 15A.2 15A.14 15A.7 15A.9
+net MBE~: 15A.1 15A.15
+net MB4~: P.80 15B.4
+net IB4~: 15B.3
+net MB5~: P.81 15B.6
+net IB5~: 15B.5
+net MB6~: P.82 15B.10
+net IB6~: 15B.11
+net MB7~: P.83 15B.12
+net IB7~: 15B.13
+net GND: 15B.2 15B.14 15B.7 15B.9
+net MBE~: 15B.1 15B.15
+net MB8~: P.84 18A.4
+net IB8~: 18A.3
+net MB9~: P.85 18A.6
+net IB9~: 18A.5
+net MB10~: P.86 18A.10
+net IB10~: 18A.11
+net MB11~: P.87 18A.12
+net IB11~: 18A.13
+net GND: 18A.2 18A.14 18A.7 18A.9
+net MBE~: 18A.1 18A.15
+net MB12~: P.88 18B.4
+net IB12~: 18B.3
+net MB13~: P.89 18B.6
+net IB13~: 18B.5
+net MB14~: P.90 18B.10
+net IB14~: 18B.11
+net MB15~: P.91 18B.12
+net IB15~: 18B.13
+net GND: 18B.2 18B.14 18B.7 18B.9
+net MBE~: 18B.1 18B.15
+note Each 8831: pins 2 and 14 are joined above the box and go to a ground symbol; pins 7 and 9 are joined and go to a ground symbol; pins 1 and 15 are joined below the box to the name MBE (level 0). The outputs end in flags IB0 ... IB15 (level 0).
+note Resistor network on the MB lines, NOT written as parts: at 15A one resistor symbol stands on the MB0 line (a dot on the line), its upper end on a short bar with no text. Below it a chain of small hook marks runs across MB1, MB2 and MB3, and the same hook marks stand on every other MB line (MB4-MB15 at 15B, 18A, 18B and MB16, MB17 at 5D), each with a dot on the line. No value, no type, no position code and no pin numbers are printed at any of them. The parts list has 2 H-988-470 and 2 H-988-390, which may be these; the list does not say which is where. OPEN: what each MB line is tied to, through what value, and to which supply.
+
+# ---- parity: exclusive-OR tree ----
+net D0: 2B.13
+net D1: 2B.12
+net D2: 2B.1
+net D3: 2B.2
+net D4: 2B.4
+net D5: 2B.5
+net D6: 2B.10
+net D7: 2B.9
+net D8: 5B.9
+net D9: 5B.10
+net D10: 5B.13
+net D11: 5B.12
+net D12: 5B.1
+net D13: 5B.2
+net D14: 5B.4
+net D15: 5B.5
+net 2B_11: 2B.11 2C.1
+net 2B_3: 2B.3 2C.2
+net 2B_6: 2B.6 2C.5
+net 2B_8: 2B.8 2C.4
+net 2C_3: 2C.3 5C.4
+net 2C_6: 2C.6 5C.5
+net 5B_8: 5B.8 2C.9
+net 5B_11: 5B.11 2C.10
+net 5B_3: 5B.3 2C.12
+net 5B_6: 5B.6 2C.13
+net 2C_8: 2C.8 5C.1
+net 2C_11: 2C.11 5C.2
+net M16~: 5C.6 5C.9
+net IB16~: 5C.10
+net PYE1: 5C.8 P.45
+net M17~: 5C.3 5C.12
+net IB17~: 5C.13
+net PYE2: 5C.11 P.51
+note 5C pin 6 goes to a dot; from it one line up to the flag M16 (level 0) and one down to 5C pin 9. 5C pin 3 goes to a dot; from it one line up to 5C pin 12 and one down to the flag M17 (level 0). PYE1 and PYE2 carry level digit 1.
+note The exclusive-OR boxes (a box with a middle line and an equals mark) are written kind other: the format has no exclusive-OR kind.
+
+# ---- enables ----
+net MDE~: P.41 2D.9 2D.10
+net MDE: 2D.8
+net BMBE1~: P.49 2D.1 2D.2
+net 2D_3: 2D.3 2D.12
+net BMBE2: P.47 2D.13
+net MBE~: 2D.11
+note 2D: three gates drawn (pins 9,10>8; 1,2>3; 12,13>11); the fourth gate of the chip (4,5>6) is not on the page. The level mark after BMBE1 at circle 49 is a small ring, read as 0; BMBE2 at circle 47 has the digit 1.
+note Left of the MDE gate a gate symbol is drawn with two input lines, no code, no pin numbers and its output on an empty circle. It is not written as a part.
+
+# ---- 5D: MB16, MB17 and the parity bits to IB16, IB17 ----
+net MB16~: P.92 5D.4
+net MB17~: P.93 5D.6
+net M16~: 5D.10
+net M17~: 5D.12
+net IB16~: 5D.3 5D.11
+net IB17~: 5D.5 5D.13
+net GND: 5D.2 5D.14 5D.7 5D.9
+net MBE~: 5D.1
+net 5D_15: 5D.15 P.43
+note 5D: pin 3 goes to a dot and on to the flag IB16; from the dot a line down to pin 11. That line crosses the pin 5 line with no dot: not joined. Pin 5 goes to a dot and on to the flag IB17; from the dot a line down to pin 13. Pin 1 goes to the name MBE (level 0). Pin 15 goes alone to circle 43, where no name is printed.
+
+# ---- ground circles ----
+net GND: P.54 P.55 P.74 P.75 P.94 P.95
+note Circles 54+55, 74+75 and 94+95: each pair joined at a dot and taken to a ground symbol.
+
+inferred 2A 5A 8A 8B 8C 12A 12B 12C 2B 2C 5B 5C 2D
+note Types not printed at the symbol, from the parts list and the symbol shape, each checked with the drawn pin numbers against the catalogue pinout: boxes with a triangle 2A, 5A, 8A = the 3 pk 7404 (all six inverters of each drawn); pointed gates with a second bar at the input side 8B, 8C, 12A, 12B, 12C = the 5 pk 7438 (18 gates drawn; 8C has only pins 13,12>11 and 9,10>8 on the page); boxes with an equals mark 2B, 2C, 5B, 5C = the 4 pk 74S86 (all four gates of each drawn); pointed gates without the second bar, code 2D = the 1 pk 7437.
+note Parts list printed on the page: 3 pk 7404, 1 7437, 5 7438, 4 74S86, 5 DM 8831, 2 H-988-470, 2 H-988-390; 22 pk; 64 term. The chips in this reading are 18 of the 22; the four H-988 packs are not written as parts (see the resistor network note). The reading has 64 circled plug pins, the same number as the 64 term. of the list.
+note Connector: the circles run from 4 to 95, the names at them are the card's own (IB, MD, MB, MDE, BMBE, PYE) and ground is drawn on 54, 55, 74, 75, 94, 95; that does not fit the I/O bus position file. So the plug is NORD10-CARD-EDGE with no connector line.
+note No supply pins of the chips (+5V, and pin 8 of the 8831) are drawn on this page; none are written.
+note Title block: MEMORY DATA 1004, 2A04, A/S NORSK DATA-ELEKTRONIKK; drawn 10.1.73; changes 17.1.73 (Ajourfort, pafort pakkepos. og term.nr.) and 29.6.73 (Term.nr. MD0-MD17 forandr.).

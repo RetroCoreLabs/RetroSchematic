@@ -1,0 +1,219 @@
+# Card 1010 I/O ADDRESS (NORD-10), sheet 2A10, revision 1010/VI, one drawing page (book page 13).
+# Read from the page picture 1010-i-o-address-files/sources/2A10-p13.png (300 dpi) in enlarged tiles.
+# Names: the small 0 after a name is written as a tilde (IR0~ = IR0 with level digit 0); level digit 1 = no tilde.
+block IO_ADDRESS
+page 1
+
+# ---- chips ----
+part 12A 8831 333 183 92 324
+part 10A 8820 722 181 92 324
+part 6A 8831 1020 180 94 324
+part 16A 8831 336 594 92 332
+part 14A 8820 723 592 93 332
+part 12B 8831 338 1014 92 325
+part 10B 8820 726 1011 92 326
+part 6B 8831 1024 1010 93 326
+part 16B 8831 340 1425 92 326
+part 14B 8820 728 1423 91 326
+part 12C 8831 1466 178 93 325
+part 10C 8820 1853 176 91 325
+part 6C 8831 2150 176 91 323
+part 16C 8831 1468 589 92 331
+part 14C 8820 1855 587 91 331
+part 18A 8820 1857 1005 91 328
+part 8A 8831 2154 1003 91 328
+part 18B 8820 1858 1418 92 325
+part 18C 8820 1861 1828 91 326
+part 8B 8831 2158 1828 92 325
+part 2A 74175 2715 171 93 354
+part 4A 8831 3134 168 91 324
+part 2B 74175 2717 641 93 362
+part 4B 8831 3136 640 90 331
+part 2C 74175 2720 1120 93 353
+part 4C 8831 3140 1117 91 326
+part 8C 7404
+note Types printed in the box: DM8831 at 12A, 6A, 12C, 6C, 4A; DM8820 at 10A, 10C; 74175 at 2A, 2B, 2C. They are written 8831, 8820, 74175.
+note Types NOT printed at the symbol, taken from the printed parts list (1 pk 7404, 3 - 74175, 9 - DM8820, 14 - DM8831, 27 pk): 16A, 12B, 16B, 16C, 6B, 8A, 8B, 4B, 4C are 8831 (boxes drawn like 12A, 6A and 4A, with pins up to 15; 14 such boxes on the page = 14 on the list); 14A, 10B, 14B, 14C, 18A, 18B, 18C are 8820 (boxes drawn like 10A with pins 1-4, 6, 8, 10-13; 9 such boxes = 9 on the list); 8C is the 7404 (six inverter symbols all marked 8C, pins 1-2, 3-4, 5-6, 9-8, 11-10, 13-12; the only 7404 on the list). Their refs are on an inferred line.
+
+# ---- the card edge (circled numbers 4 to 93) ----
+part P NORD10-CARD-EDGE
+note The circled numbers carry this card's own names (IB at 5-19, IR at 4, 8, 12, 16, CIKL 20, IREN 21, BA at 22-44 even, MR at 23-57 odd, EADR 54, EA..L at 58-93), not the I/O bus names of nord10-io-card-backplane, and no supply circle is drawn: no connector line is written.
+
+# ---- resistors ----
+part R-18C-1 220OHM
+part R-18C-2 220OHM
+part R-18C-3 220OHM
+part R-18C-4 220OHM
+part R-16B-1 1KOHM
+part R-2A-1 R
+note R-18C-1 to R-18C-4: four resistors drawn left of 18C, each with 220 ohm printed beside it and no reference. 1 = from the line of circle 91 (EA16L, 18C pin 3) to a ground mark; 2 = from the line of circle 90 (EA16L~, 18C pins 2 and 1) to a bar with the text +5V; 3 = from the line of circle 93 (EA17L, 18C pin 11) to a ground mark; 4 = from the line of circle 92 (EA17L~, 18C pins 13 and 12) to a bar with the text +5V. Pin 1 is the supply end, pin 2 the signal end. The title block has the line 'Tegn. 4 stk. 220 ohm' (27.9.73).
+note The ground mark at R-18C-1 and R-18C-3 is drawn on its side with no text: a long bar on the wire, a shorter bar and a dot. It is read as the ground symbol turned a quarter; the two pins are on GND as inferred.
+note R-16B-1: a resistor with 1k printed beside it, drawn alone in the empty space below 16B (no reference, no chip beside it). Its upper end (pin 1) is a bare T bar with no text: OPEN, not written as +5V. Its lower end (pin 2) goes to a signal diamond with the name 1 and level digit 1.
+note R-2A-1: a resistor with no value and no reference, from a bare T bar with no text (pin 1, OPEN) down to a dot on the line of circle 7 (IB0~) to 2A pin 4 (pin 2).
+note The other eleven IB lines (circles 11, 15, 19 to 2A; 6, 10, 14, 18 to 2B; 5, 9, 13, 17 to 2C) each have a dot with a short stem up to a small U-shaped fork, where the IB0 line has the resistor R-2A-1. No part and no text is drawn there. OPEN: whether each fork stands for a resistor like R-2A-1. No part is written for them.
+
+# ---- gates (pin numbers printed at every inverter) ----
+gate 8C/2 not 1>2
+gate 8C/8 not 9>8
+gate 8C/4 not 3>4
+gate 8C/6 not 5>6
+gate 8C/12 not 13>12
+gate 8C/10 not 11>10
+note The 8831 and 8820 boxes have no gate lines; their pins are in the nets.
+
+# ---- line drivers (8831) from IR to the EA..L pairs, and their receivers (8820) ----
+net EA0L: 12A.5 P.59 10A.3
+net EA0L~: 12A.3 P.58 10A.2 10A.1
+net EA1L: 12A.11 P.61 10A.11
+net EA1L~: 12A.13 P.60 10A.13 10A.12
+net EA2L: 16A.5 P.63 14A.3
+net EA2L~: 16A.3 P.62 14A.2 14A.1
+net EA3L: 16A.11 P.65 14A.11
+net EA3L~: 16A.13 P.64 14A.13 14A.12
+net EA4L: 12B.5 P.67 10B.3
+net EA4L~: 12B.3 P.66 10B.2 10B.1
+net EA5L: 12B.11 P.69 10B.11
+net EA5L~: 12B.13 P.68 10B.13 10B.12
+net EA6L: 16B.5 P.71 14B.3
+net EA6L~: 16B.3 P.70 14B.2 14B.1
+net EA7L: 16B.11 P.73 14B.11
+net EA7L~: 16B.13 P.72 14B.13 14B.12
+net EA8L: 12C.5 P.75 10C.3
+net EA8L~: 12C.3 P.74 10C.2 10C.1
+net EA9L: 12C.11 P.77 10C.11
+net EA9L~: 12C.13 P.76 10C.13 10C.12
+net EA10L: 16C.5 P.79 14C.3
+net EA10L~: 16C.3 P.78 14C.2 14C.1
+net EA11L: 16C.11 P.81 14C.11
+net EA11L~: 16C.13 P.80 14C.13 14C.12
+net 16C_10: 16C.10 16C.12
+note 16C pins 10 and 12 are joined (dot) and the wire ends in a short stub to the left with NO name printed, where the five boxes drawn like it print the IR name (IR1, IR3, IR5, IR7, IR9). OPEN: what the stub goes to; it is not written as IR11~.
+note Each 8831 of this group: pins 6 and 4 joined on one IR line, pins 10 and 12 joined on the next; pin 7 to the name 1 (level 1); pin 9 to a ground symbol; pins 1 and 14 on the wire with the text GND (14 in a small box beside the 1); pins 2 and 15 on the wire with the name ENABLE, level 1 (15 in a small box beside the 2). A number in a small box beside another pin number is a second pin on the same wire.
+note Each 8820: pin 1 is joined to pin 2 by a dot and a branch, pin 12 to pin 13 the same way; pins 4 and 10 (10 in a small box) on the name 1 (level 1). 16B pin 10 is blotted but readable.
+net EA12L: P.83 18A.3
+net EA12L~: P.82 18A.2 18A.1
+net EA13L: P.85 18A.11
+net EA13L~: P.84 18A.13 18A.12
+net EA14L: P.87 18B.3
+net EA14L~: P.86 18B.2 18B.1
+net EA15L: P.89 18B.11
+net EA15L~: P.88 18B.13 18B.12
+net EA16L: P.91 18C.3 R-18C-1.2
+net EA16L~: P.90 18C.2 18C.1 R-18C-2.2
+net EA17L: P.93 18C.11 R-18C-3.2
+net EA17L~: P.92 18C.13 18C.12 R-18C-4.2
+net +5V: R-18C-2.1 R-18C-4.1
+
+# ---- drivers (8831) to the MR lines ----
+net 10A_6: 10A.6 6A.4
+net 10A_8: 10A.8 6A.6
+net 14A_6: 14A.6 6A.12
+net 14A_8: 14A.8 6A.10
+net MR0: 6A.3 P.23
+net MR1: 6A.5 P.25
+net MR2: 6A.13 P.27
+net MR3: 6A.11 P.29
+net 10B_6: 10B.6 6B.4
+net 10B_8: 10B.8 6B.6
+net 14B_6: 14B.6 6B.12
+net 14B_8: 14B.8 6B.10
+net MR4: 6B.3 P.31
+net MR5: 6B.5 P.33
+net MR6: 6B.13 P.35
+net MR7: 6B.11 P.37
+net 10C_6: 10C.6 6C.4
+net 10C_8: 10C.8 6C.6
+net 14C_6: 14C.6 6C.12
+net 14C_8: 14C.8 6C.10
+net MR8: 6C.3 P.39
+net MR9: 6C.5 P.41
+net MR10: 6C.13 P.43
+net MR11: 6C.11 P.45
+net 18A_6: 18A.6 8A.4
+net 18A_8: 18A.8 8A.6
+net 18B_6: 18B.6 8A.12
+net 18B_8: 18B.8 8A.10
+net MR12: 8A.3 P.47
+net MR13: 8A.5 P.49
+net MR14: 8A.13 P.51
+net MR15: 8A.11 P.53
+net 18C_6: 18C.6 8B.12
+net 18C_8: 18C.8 8B.10
+net MR16: 8B.13 P.55
+net MR17: 8B.11 P.57
+note 6A, 6B, 6C, 8A, 8B: pins 7 and 9 joined (a small box round the 9 under the 7) and down to a ground symbol; pins 1 and 14 on the text GND; pins 2 and 15 on the name ENAB, level 0. 8B draws only pins 12, 10 (inputs), 13, 11 (outputs), 7, 9, 1, 14, 2, 15; its pins 3, 4, 5, 6 are not on the drawing.
+note 8B bottom: the boxed number beside the 2 is blotted and reads 13 or 15. Pin 13 is printed clearly as an output of the same box (to circle 55), and the other thirteen boxes of this kind print 2 and 15 there, so it is 15: on the inferred line.
+
+# ---- INPUT REGISTER (74175) and the drivers to BA ----
+net IB0~: P.7 2A.4 R-2A-1.2
+net IB1~: P.11 2A.5
+net IB2~: P.15 2A.13
+net IB3~: P.19 2A.12
+net IB4~: P.6 2B.4
+net IB5~: P.10 2B.5
+net IB6~: P.14 2B.13
+net IB7~: P.18 2B.12
+net IB8~: P.5 2C.4
+net IB9~: P.9 2C.5
+net IB10~: P.13 2C.13
+net IB11~: P.17 2C.12
+net BA0~: 4A.3 P.22
+net BA1~: 4A.5 P.24
+net BA2~: 4A.13 P.26
+net BA3~: 4A.11 P.28
+net BA4~: 4B.3 P.30
+net BA5~: 4B.5 P.32
+net BA6~: 4B.13 P.34
+net BA7~: 4B.11 P.36
+net BA8~: 4C.3 P.38
+net BA9~: 4C.5 P.40
+net BA10~: 4C.13 P.42
+net BA11~: 4C.11 P.44
+net IR0~: 2A.2 12A.6 12A.4 4A.4
+net IR1~: 2A.7 12A.10 12A.12 4A.6
+net IR2~: 2A.15 16A.6 16A.4 4A.12
+net IR3~: 2A.10 16A.10 16A.12 4A.10
+net IR4~: 2B.2 12B.6 12B.4 4B.4
+net IR5~: 2B.7 12B.10 12B.12 4B.6
+net IR6~: 2B.15 16B.6 16B.4 4B.12
+net IR7~: 2B.10 16B.10 16B.12 4B.10
+net IR8~: 2C.2 12C.6 12C.4 4C.4
+net IR9~: 2C.7 12C.10 12C.12 4C.6
+net IR10~: 2C.15 16C.6 16C.4 4C.12
+net IR11~: 2C.10 4C.10
+net IR2: 2A.14 P.8
+net IR3: 2A.11 P.12
+net IR4: 2B.3 P.16
+net IR5: 2B.6 P.4
+note The level digit after IB, IR (at the diamonds and at the driver inputs), BA and ENAB is a small filled blob in this scan; it is read as 0. The digit 1 is clear where it is printed (IR2, IR3, IR4, IR5 at circles 8, 12, 16, 4; MR; ENABLE; CIKL; EADR; IREN), and the open 0 is clear at the EA..L names.
+note 2A, 2B, 2C outputs to the diamonds IR0~ ... IR11~ are pins 2, 7, 15, 10; the same names are printed at the wire ends at the 8831 inputs (12A ... 16C pins 6+4 and 10+12, and 4A, 4B, 4C pins 4, 6, 12, 10). 2A pin 14 and 11, 2B pin 3 and 6 go to circles 8, 12, 16, 4 with level digit 1. Pin 1 of each 74175 is on the name 1 (level 1); pin 9 carries the name CIKL, level 1.
+note 4A, 4B, 4C: top wire with the text GND to pins 2 and 14 (14 boxed), bottom wire with the text GND to pins 1 and 15 (15 boxed); pins 7 and 9 joined to a ground symbol.
+
+# ---- control inverters 8C ----
+net EADR: P.54 8C.1
+net 8C_9: P.20 8C.9
+net 8C_8: 8C.8 8C.3
+net CIKL: 8C.4
+net IREN: P.21 8C.13 8C.11
+net ENABLE: 8C.12
+net 8C_10: 8C.10
+note CIKL, level 1, is printed at TWO different wires: at circle 20 (the input of 8C pin 9) and at the diamond on 8C pin 4, two inverters later. The circle 20 wire is written 8C_9, the diamond wire CIKL. The clock pins 2A.9, 2B.9, 2C.9 carry only the name: they are OPEN, on neither wire. (Seen on this page: every signal made on the card ends in a diamond, and the names at circles have none.)
+note ENABLE, level 1, is printed at TWO diamonds: on 8C pin 12 and on 8C pin 10, two inverters with their inputs (13 and 11) joined on IREN from circle 21. Joining them would tie two outputs together, so they are kept apart: ENABLE is 8C pin 12, 8C_10 is 8C pin 10. The enable pins 2 and 15 of 12A, 16A, 12B, 16B, 12C, 16C carry only the name: they are OPEN, on neither wire.
+note The name 1 (the digit 1 with level digit 1) is at two diamonds: the output of 8C pin 6 (input pin 5 to a ground symbol) and the lower end of the 1k resistor R-16B-1. One is an output and one a resistor, and nothing on the page shows them apart, so both are in the net 1 with every input that carries the name. OPEN: whether they are one wire on the board.
+net ENAB~: 8C.2 6A.2 6A.15 6B.2 6B.15 6C.2 6C.15 8A.2 8A.15 8B.2 8B.15
+net GND: 12A.1 12A.14 12A.9 16A.1 16A.14 16A.9 12B.1 12B.14 12B.9 16B.1 16B.14 16B.9 12C.1 12C.14
+net GND: 12C.9 16C.1 16C.14 16C.9 6A.1 6A.14 6A.7 6A.9 6B.1 6B.14 6B.7 6B.9 6C.1 6C.14
+net GND: 6C.7 6C.9 8A.1 8A.14 8A.7 8A.9 8B.1 8B.14 8B.7 8B.9 4A.2 4A.14 4A.1 4A.15
+net GND: 4A.7 4A.9 4B.2 4B.14 4B.1 4B.15 4B.7 4B.9 4C.2 4C.14 4C.1 4C.15 4C.7 4C.9
+net GND: 8C.5
+net 1: 12A.7 10A.4 10A.10 16A.7 14A.4 14A.10 12B.7 10B.4 10B.10 16B.7 14B.4 14B.10 12C.7 10C.4
+net 1: 10C.10 16C.7 14C.4 14C.10 18A.4 18A.10 18B.4 18B.10 18C.4 18C.10 2A.1 2B.1 2C.1 8C.6
+net 1: R-16B-1.2
+note GND holds the wires with the text GND (pins 1 and 14 of the 8831 boxes; 2, 14, 1, 15 of 4A, 4B, 4C) and the pins drawn to a ground symbol (pin 9 of 12A ... 16C; pins 7 and 9 of 6A ... 8B and 4A ... 4C; 8C pin 5).
+note No supply pins of the chips are drawn on this page; none are written.
+net GND: R-18C-1.1 R-18C-3.1
+
+open 12A.2 12A.15 16A.2 16A.15 12B.2 12B.15 16B.2 16B.15 12C.2 12C.15 16C.2 16C.15 2A.9 2B.9
+open 2C.9 R-16B-1.1 R-2A-1.1
+inferred 16A 12B 16B 16C 6B 8A 8B 4B 4C 14A 10B 14B 14C 18A 18B 18C 8C
+inferred 8B.15 R-18C-1.1 R-18C-3.1

@@ -1,0 +1,344 @@
+# Card 1031 PANEL DATA 1 (NORD-10), sheet 2A31, one drawing page (book page 38), revision 1031/IV.
+# Read from the page picture 1031-panel-data-1-files/sources/2A31-p38.png (300 dpi) in enlarged tiles.
+# Names: the small 0 (a filled dot) after a name is written as a tilde (PB0~); level digit 1 = no tilde.
+block PANEL_DATA_1
+page 1
+
+# ---- chips (type printed in the box) ----
+part 16B 8097
+part 18B 8097
+part 18C 74175
+part 8C 74175
+part 16C 74157
+part 10C 74157
+part 12C 7417
+part 14C 7417
+part 14A 9318
+part 12A 7475
+part 14B 74175
+part 10A 7445
+part 10B 74191
+part 6B 8123
+part 8B 74175
+part 8A 7483
+part 4A 7442
+part 6A 74174
+# ---- chips with no type at the symbol (type from the printed parts list) ----
+part 2A 74123
+part 4B 74123
+part 4C 74123
+part 6C 74123
+part 12B 7402
+note 2A, 4B, 4C, 6C: eight one-shot halves drawn as eight boxes with only the position in them. The parts list has 4 pk 74123 and no other one-shot; the drawn pins (first half 1, 2, 14, 15, 4; second half 9, 10, 6, 7, 12) fit the 74123 catalogue file. Type from the parts list.
+note 12B: four boxes with an X (NOR) marked 12B, no type. The parts list has 1 pk 7402 and no other gate type; the drawn pins (2,3>1 5,6>4 8,9>10 11,12>13) fit the 7402 catalogue file. Type from the parts list.
+note 16B and 18B are each drawn in two places: four buffers at the left (pins 2-3, 4-5, 6-7, 10-9, enable pin 1) and two buffers in the middle of the page (pins 14-13, 12-11, enable pin 15), the two middle parts drawn as one box split in two. The type 8097 is printed in the left boxes and at the foot of the split box.
+note 8B carries the text PANC in its box, above the type 74175.
+note Parts list on the page: 8 stk. 1N4151, 8 15uF, 8 27K ohm, 8 1K ohm, 16 2,2K ohm, 3 4700pF; 1 pk. 7402, 2 7417, 1 7442, 1 7445, 1 7475, 1 7483, 4 74123, 2 74157, 1 74174, 4 74175, 1 74191, 2 8097, 1 8123, 1 9318; 23 pk. The 23 chips drawn match it.
+
+# ---- the card's edge plug (circled numbers) ----
+part P NORD10-CARD-EDGE
+note Plug: the circles run from 5 to 95 and the names at circles 6-55 are the card's own (T9, LS, EXAM, PLE, TP13, CSB, CARRY, LC0-LC3, CPUR, RO/7, ION, PON, UP, STEP, PL0-PL3, DDW0-DDW4, MCL, DW0-DW7, W0, W1), not the I/O bus names of nord10-io-card-backplane. So the plug is NORD10-CARD-EDGE with no connector line. No +5V circle is drawn; ground is drawn on the circles 80, 82, 84, 86, 88, 90, 92 and 94.
+
+# ---- resistors, capacitors, diodes ----
+part R-16B-1 2.2KOHM
+part R-18B-1 R
+part R-14A-1 2.2KOHM
+part R-18C-1 1KOHM
+part R-8C-1 R
+part R-4A-1 1KOHM
+part C-14A-1 4700PF
+part C-14A-2 4700PF
+part C-14A-3 4700PF
+part C-2A-1 15UF
+part C-2A-2 15UF
+part C-4B-1 15UF
+part C-4B-2 15UF
+part C-4C-1 15UF
+part C-4C-2 15UF
+part C-6C-1 15UF
+part C-6C-2 15UF
+part R-2A-1 27KOHM
+part R-2A-2 27KOHM
+part R-4B-1 27KOHM
+part R-4B-2 27KOHM
+part R-4C-1 27KOHM
+part R-4C-2 27KOHM
+part R-6C-1 27KOHM
+part R-6C-2 27KOHM
+part D-2A-1 1N4151
+part D-2A-2 1N4151
+part D-4B-1 1N4151
+part D-4B-2 1N4151
+part D-4C-1 1N4151
+part D-4C-2 1N4151
+part D-6C-1 1N4151
+part D-6C-2 1N4151
+note THE U SIGN: a small U standing on a dot of a line, in a column under a drawn resistor box, with no value and no resistor box of its own. No part is written for a U sign. The lines that carry one: W1, W2, W3 (16B pins 4, 6, 10), W5, W6, W7 (18B pins 4, 6, 10), the seven RW lines under RW7 (14A pins 11, 12, 13, 1, 2, 3, 4), and the PB lines at 18C pins 5, 12, 13 and 8C pins 5, 12, 13. OPEN: whether each U sign stands for a resistor like the box above it.
+note 2,2K: the value is printed at the box on the W0 line (R-16B-1) and at the box on the RW7 line (R-14A-1). The box on the W4 line (R-18B-1) has no value printed: type R. The parts list has 16 x 2,2K, which equals these 3 boxes plus the 13 U signs on the W and RW lines.
+note 1K: the value is printed at the box on the PB0 line (R-18C-1, at 18C pin 4) and at the resistor from +5V to the signal 1 (R-4A-1). The box on the PB4 line (R-8C-1, at 8C pin 4) has no value printed: type R. With the six U signs on the other PB lines that makes nine places against 8 x 1K in the parts list. OPEN.
+note Pull-up resistors: pin 1 = the upper end, pin 2 = the end on the signal line. The upper ends of the boxes R-16B-1, R-18B-1, R-14A-1, R-18C-1 and R-8C-1 are bare bars with no text: these pin 1 ends are on the open line.
+note R-4A-1: printed 1K, standing alone in the middle of the page, from the text +5V (pin 1) down to a diamond printed 1 with level digit 1 (pin 2). It is named after the nearest chip.
+note 4700pF: printed once, above the capacitor on the line 14A pin 9 - 12A pin 7 (C-14A-1). The same symbol hangs on the line 14A pin 7 - 12A pin 6 (C-14A-2) and on 14A pin 6 - 12A pin 3 (C-14A-3), each to a ground symbol, with no value; the parts list has 3 x 4700pF and no other part for them, so they are written 4700PF with their refs on the inferred line. Pin 1 = the line, pin 2 = ground.
+note One-shot timing parts, drawn alike at all eight halves: a capacitor from the first drawn top pin (14 or 6) to a dot; from the dot a diode down to the second top pin (15 or 7), triangle pointing down to the bar at the pin (anode at the dot, cathode at the pin); from the dot a resistor to the right, ending in a bare bar with no text. 15uF and 27K are printed at the first half of 2A only; no diode type is printed. The parts list has 8 x 15uF, 8 x 27K ohm and 8 stk. 1N4151 and nothing else for these places, so all are written with those types; every ref except C-2A-1 and R-2A-1 is on the inferred line.
+note Capacitor C-x-n: pin 1 = the end at the chip pin 14 or 6, pin 2 = the dot. No polarity mark is read. Resistor R-x-n (27K): pin 1 = the bare bar (open), pin 2 = the dot. Diode D-x-n: pin 1 anode = the dot, pin 2 cathode = chip pin 15 or 7.
+
+# ---- gates ----
+gate 16B/3 buffer 2>3
+gate 16B/5 buffer 4>5
+gate 16B/7 buffer 6>7
+gate 16B/9 buffer 10>9
+gate 16B/13 buffer 14>13
+gate 16B/11 buffer 12>11
+gate 18B/3 buffer 2>3
+gate 18B/5 buffer 4>5
+gate 18B/7 buffer 6>7
+gate 18B/9 buffer 10>9
+gate 18B/11 buffer 12>11
+gate 18B/13 buffer 14>13
+gate 12C/12 buffer 13>12
+gate 12C/6 buffer 5>6
+gate 12C/8 buffer 9>8
+gate 12C/10 buffer 11>10
+gate 14C/2 buffer 1>2
+gate 14C/4 buffer 3>4
+gate 14C/8 buffer 9>8
+gate 14C/10 buffer 11>10
+gate 12B/13 nor 11,12>13
+gate 12B/1 nor 2,3>1
+gate 12B/4 nor 5,6>4
+gate 12B/10 nor 8,9>10
+
+# ---- switch word in: W0-W7 through 16B and 18B to the PB lines ----
+net W0~: P.54 16B.2 R-16B-1.2
+net W1~: P.55 16B.4
+net W2~: P.56 16B.6
+net W3~: P.57 16B.10
+net W4~: P.58 18B.2 R-18B-1.2
+net W5~: P.59 18B.4
+net W6~: P.60 18B.6
+net W7~: P.61 18B.10
+net T9~: P.6 16B.1 18B.1
+note T9~: circle 6 with level digit 0 goes to 16B pin 1 and on to a diamond; 18B pin 1 carries the text T9 with level digit 0. Under both is printed (T5) with level digit 0 in brackets; the page says "( ) follows ECO for 1033/III".
+net PB0~: 16B.3 P.81 R-18C-1.2 18C.4
+net PB1~: 16B.5 P.83 18C.5
+net PB2~: 16B.7 P.85 18C.12
+net PB3~: 16B.9 P.87 18C.13
+net PB4~: 18B.3 P.89 R-8C-1.2 8C.4
+net PB5~: 18B.5 P.91 8C.5
+net PB6~: 18B.7 P.93 8C.12
+net PB7~: 18B.9 P.95 8C.13
+note PB lines: PB0 with level digit 0 is printed above circle 81 and PB4 above circle 89. The circles 83, 85, 87 carry only 1, 2, 3 with level digit 0 and the circles 91, 93, 95 only 5, 6, 7: read as PB1-PB3 and PB5-PB7. Each of the eight lines has a diamond on a dot behind its circle.
+note 18B at the left: the numbers at the first and the last output are blotted and read 3 or 9 both. Inputs 2, 4, 6, 10 and the outputs 5 and 7 are clear; in the 8097 catalogue file input 2 drives 3 and input 10 drives 9 (as printed clearly at 16B, drawn the same way). Pins 18B.3 and 18B.9 are on the inferred line.
+open R-16B-1.1 R-18B-1.1
+open R-18C-1.1 R-8C-1.1
+
+# ---- the two 74175 registers, the selectors and the lamp drivers WL0-WL7 ----
+net 1: R-4A-1.2 18C.1 8C.1
+net +5V: R-4A-1.1
+net LS: P.7 18C.9 8C.9
+note LS (level digit 1): circle 7 to 18C pin 9 and a diamond; 8C pin 9 carries the text LS.
+net 18C_2: 18C.2 16C.3
+net 18C_7: 18C.7 16C.6
+net 18C_10: 18C.10 16C.10
+net 18C_15: 18C.15 16C.13
+net 8C_2: 8C.2 10C.3
+net 8C_7: 8C.7 10C.6
+net 8C_10: 8C.10 10C.10
+net 8C_15: 8C.15 10C.13
+net D0~: 16C.2
+net D1~: 16C.5
+net D2~: 16C.11
+net D3~: 16C.14
+net D4~: 10C.2
+net D5~: 10C.5
+net D6~: 10C.11
+net D7~: 10C.14
+net GND: 16C.15 10C.15
+net LE: P.5 16C.1 10C.1
+note LE (level digit 1): circle 5 to 16C pin 1 and a diamond; 10C pin 1 carries the text LE. Pin 15 of each 74157 is drawn in a small box with a line to the text GND.
+note 10C pin 15: the number in the small box at the GND line is blotted and reads 13 or 15. 13 is printed clearly at the D input of the fourth selector of the same chip, and 16C, drawn the same way, prints 15 there. Pin 10C.15 is on the inferred line.
+note 16C and 10C inputs: the two numbers of a pair stand one above the other, each above its own wire (2 at the D line, 3 at the line from the register, and so on).
+net 16C_4: 16C.4 12C.13
+net 16C_7: 16C.7 12C.5
+net 16C_9: 16C.9 12C.9
+net 16C_12: 16C.12 12C.11
+net 10C_4: 10C.4 14C.1
+net 10C_7: 10C.7 14C.3
+net 10C_9: 10C.9 14C.9
+net 10C_12: 10C.12 14C.11
+net WL0~: 12C.12 P.62
+net WL1~: 12C.6 P.63
+net WL2~: 12C.8 P.64
+net WL3~: 12C.10 P.65
+net WL4~: 14C.2 P.66
+net WL5~: 14C.4 P.67
+net WL6~: 14C.8 P.68
+net WL7~: 14C.10 P.69
+note 12C and 14C: under the four numbered buffers each box has two more stubs on each side with no number and nothing on them (the two buffers not used). No pin is written for them.
+
+# ---- row switches RW0-RW7: priority encoder 14A, latch 12A, buffers to PB0, PB1, PB2, PB7 ----
+net RW7~: P.77 14A.10 R-14A-1.2
+net RW0~: P.70 14A.11
+net RW6~: P.76 14A.12
+net RW4~: P.74 14A.13
+net RW5~: P.75 14A.1
+net RW1~: P.71 14A.2
+net RW2~: P.72 14A.3
+net RW3~: P.73 14A.4
+note RW lines: the circles stand in two columns (77, 76, 75, 72 and 70, 74, 71, 73) and the names beside them in one; each name is at the height of its circle. Top to bottom the lines reach 14A pins 10, 11, 12, 13, 1, 2, 3, 4 as written. The lines of the left column pass between the circles of the right column without ending there.
+open R-14A-1.1
+net GND: 14A.5
+net 14A_9: 14A.9 C-14A-1.1 12A.7
+net 14A_7: 14A.7 C-14A-2.1 12A.6
+net 14A_6: 14A.6 C-14A-3.1 12A.3
+net GND: C-14A-1.2 C-14A-2.2 C-14A-3.2
+net RO/7~: 14A.14 P.20
+note RO/7 with level digit 0 is printed at circle 20 (letter R, a round letter O or digit 0, a slash, 7).
+net 14A_15: 14A.15 12A.4 12A.13
+note 12A: pins 4 and 13 are drawn under the box, 13 in a small box, joined by a dot to the line from 14A pin 15.
+net 12A_9: 12A.9 16B.14
+net 12A_10: 12A.10 16B.12
+net 12A_15: 12A.15 18B.12
+net EXAM~: P.8 18B.14
+net T13~: 16B.15 18B.15
+net 6B_15: P.11 6B.15
+note T13 with level digit 0 is printed clearly at 16B pin 15 and at 18B pin 15. At circle 11 (to 6B pin 15 and a diamond) the name reads T1 plus a blotted third digit, then level digit 0. It is not joined to T13: the net is named 6B_15 after its pin. OPEN: which signal circle 11 carries.
+net PB0~: 16B.13 14B.4
+net PB1~: 16B.11 14B.5
+net PB2~: 18B.11 14B.12
+net PB7~: 18B.13 14B.13
+note The four buffer outputs in the middle each have a dot with a diamond printed PB0, PB1, PB2, PB7 (level digit 0).
+net 1: 14B.1
+net TP1: P.78 14B.9
+note TP1 (level digit 1) at circle 78; (PACS) with level digit 1 is printed under it in brackets.
+net 14B_3: 14B.3 10A.15
+net 14B_6: 14B.6 10A.14
+net 14B_11: 14B.11 10A.13
+net CPUR~: P.19 10A.12
+net DW7~: 10A.1 P.53
+net DW0~: 10A.2 P.46
+net DW6~: 10A.3 P.52
+net DW4~: 10A.4 P.50
+net DW5~: 10A.5 P.49
+net DW1~: 10A.6 P.47
+net DW2~: 10A.7 P.48
+net DW3~: 10A.9 P.51
+note 10A outputs: the circles stand in two columns (53, 52, 49, 48 and 46, 50, 47, 51); the lines to the right column pass between the circles of the left one.
+
+# ---- counter 10B, selector 6B, register 8B, adder 8A ----
+net MCL~: P.38 10B.11
+net STEP: P.24 10B.14
+net UP: P.23 10B.5
+net CARRY: 10B.12 P.14 12B.11
+net PLE: P.9 6B.1 12B.12
+net 12B_13: 12B.13 12B.2 12B.3
+net 12B_1: 12B.1 10B.4
+note CARRY (level digit 1): 10B pin 12 to circle 14 and a diamond; 12B pin 11 carries the text CARRY. PLE (level digit 1): circle 9 to 6B pin 1 and a diamond; 12B pin 12 carries the text PLE.
+note 10B: only pins 11, 14, 4, 5, 12 and the outputs 3, 2, 6, 7 are drawn; the four data inputs are not on the drawing.
+net 10B_3: 10B.3 6B.2
+net 10B_2: 10B.2 6B.5
+net 10B_6: 10B.6 6B.14
+net 10B_7: 10B.7 6B.11
+net PL0~: 6B.3 6A.2 P.26
+net PL1~: 6B.6 6A.5 P.27
+net PL2~: 6B.13 6A.7 P.28
+net PL3~: 6B.10 6A.10 P.29
+net PB3~: 6B.4 8B.4
+net PB4~: 6B.7 8B.5
+net PB5~: 6B.12 8B.13
+net PB6~: 6B.9 8B.12
+note Each of the four 6B outputs has a dot with a diamond printed PB3, PB4, PB5, PB6 (level digit 0).
+net 1: 8B.1
+net TP13: P.10 8B.9
+net 8B_3: 8B.3 8A.11
+net 8B_6: 8B.6 8A.7 12B.6
+net 8B_14: 8B.14 8A.4 12B.5
+net 8B_11: 8B.11 8A.16
+net 8B_10: 8B.10 12B.8
+net 12B_4: 12B.4 12B.9
+net 12B_10: 12B.10 8A.8 8A.3
+net GND: 8A.13 8A.10 8A.1
+note 8A: the text GND goes to pin 10 through a dot; from the dot a line runs down to pin 1. It crosses the lines of pins 11, 7 and 4 with no dot: not joined. Pin 13 has its own line to a text GND.
+note The line up from 12B pin 10 has a dot on the line of 8A pin 3 and ends at pin 8; it crosses the lines of pins 16, 1, 4 and 7 with no dot: not joined. The lines down from the dots on 8B pin 6 and 8B pin 14 to 12B pins 6 and 5 cross the lines of 8B pins 14, 11 and 10 with no dot: not joined.
+net DDW0: 8A.9 P.33
+net DDW1: 8A.6 P.34
+net DDW2: 8A.2 P.35
+net DDW3: 8A.15 P.36
+net DDW4: 8A.14 P.37
+
+# ---- column decoder 4A and the eight one-shots ----
+net LC0~: P.15 4A.15
+net LC1~: P.16 4A.14
+net LC2~: P.17 4A.13
+net LC3: P.18 4A.12
+note LC0, LC1, LC2 carry level digit 0; LC3 at circle 18 carries level digit 1.
+net C7~: 4A.1 6C.9
+net C6~: 4A.2 6C.1
+net C5~: 4A.3 4C.9
+net C4~: 4A.4 4C.1
+net C3~: 4A.5 4B.9
+net C2~: 4A.6 4B.1
+net C1~: 4A.7 2A.9
+net C0~: 4A.9 2A.1
+note 4A: each of the eight numbered outputs ends in a diamond with its name; under them are two more stubs with no number and nothing on them. No pin is written for those two.
+net CSB: P.13 2A.2 2A.10 4B.2 4B.10 4C.2 4C.10 6C.2 6C.10
+note CSB (level digit 1): circle 13 to one rail under each row of one-shots, with a branch up to pin 2 or 10 of every half. The C lines to pins 1 and 9 cross those branches with no dot: not joined.
+net D0~: 2A.4
+net D1~: 2A.12
+net D2~: 4B.4
+net D3~: 4B.12
+net D4~: 4C.4
+net D5~: 4C.12
+net D6~: 6C.4
+net D7~: 6C.12
+net 2A_14: 2A.14 C-2A-1.1
+net C-2A-1_2: C-2A-1.2 D-2A-1.1 R-2A-1.2
+net 2A_15: 2A.15 D-2A-1.2
+net 2A_6: 2A.6 C-2A-2.1
+net C-2A-2_2: C-2A-2.2 D-2A-2.1 R-2A-2.2
+net 2A_7: 2A.7 D-2A-2.2
+net 4B_14: 4B.14 C-4B-1.1
+net C-4B-1_2: C-4B-1.2 D-4B-1.1 R-4B-1.2
+net 4B_15: 4B.15 D-4B-1.2
+net 4B_6: 4B.6 C-4B-2.1
+net C-4B-2_2: C-4B-2.2 D-4B-2.1 R-4B-2.2
+net 4B_7: 4B.7 D-4B-2.2
+net 4C_14: 4C.14 C-4C-1.1
+net C-4C-1_2: C-4C-1.2 D-4C-1.1 R-4C-1.2
+net 4C_15: 4C.15 D-4C-1.2
+net 4C_6: 4C.6 C-4C-2.1
+net C-4C-2_2: C-4C-2.2 D-4C-2.1 R-4C-2.2
+net 4C_7: 4C.7 D-4C-2.2
+net 6C_14: 6C.14 C-6C-1.1
+net C-6C-1_2: C-6C-1.2 D-6C-1.1 R-6C-1.2
+net 6C_15: 6C.15 D-6C-1.2
+net 6C_6: 6C.6 C-6C-2.1
+net C-6C-2_2: C-6C-2.2 D-6C-2.1 R-6C-2.2
+net 6C_7: 6C.7 D-6C-2.2
+open R-2A-1.1 R-2A-2.1 R-4B-1.1 R-4B-2.1 R-4C-1.1 R-4C-2.1 R-6C-1.1 R-6C-2.1
+
+# ---- register 6A ----
+net 1: 6A.1
+net PB0~: 6A.3
+net PB1~: 6A.4
+net PB2~: 6A.6
+net PB3~: 6A.11
+net PB4~: 6A.13
+net PB5~: 6A.14
+net PLS: P.12 6A.9
+net ION: 6A.12 P.21
+net PON: 6A.15 P.22
+note 6A: outputs 2, 5, 7, 10 go to circles 26-29 (PL0-PL3, level digit 0), each with a dot and a diamond; outputs 12 and 15 go to circles 21 (ION) and 22 (PON), level digit 1.
+note The signal 1 (level digit 1) is printed at pin 1 of 18C, 8C, 14B, 8B and 6A, and at the diamond under the 1K resistor from +5V.
+
+# ---- ground circles ----
+net GND: P.80 P.82 P.84 P.86 P.88 P.90 P.92 P.94
+note Circles 80, 82, 84, 86, 88, 90, 92, 94 stand in a column at the right, each joined to one line down to a ground symbol; no name is printed.
+note No supply pins of the chips are drawn on this page; none are written.
+
+inferred 2A 4B 4C 6C 12B
+inferred C-14A-2 C-14A-3
+inferred C-2A-2 C-4B-1 C-4B-2 C-4C-1 C-4C-2 C-6C-1 C-6C-2
+inferred R-2A-2 R-4B-1 R-4B-2 R-4C-1 R-4C-2 R-6C-1 R-6C-2
+inferred D-2A-1 D-2A-2 D-4B-1 D-4B-2 D-4C-1 D-4C-2 D-6C-1 D-6C-2
+inferred 18B.3 18B.9 10C.15

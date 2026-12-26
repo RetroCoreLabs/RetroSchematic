@@ -1,0 +1,338 @@
+# Card 1036 DISC TRANSCEIVER (NORD-10), sheet 2A36, print 1036/IV, one drawing page (book page 45).
+# Read from the page picture 1036-disc-transceiver-files/sources/2A36-p45.png (300 dpi) in enlarged tiles and
+# crops at 3x to 12x of every unclear spot. No OCR text was used.
+# Names: the small 0 after a name is written as a tilde (TAS~ = TAS with level digit 0); level digit 1 = no tilde.
+# A name printed in two words is written with an underscore (WRITE GATE 0 = WRITE_GATE~).
+block DISC_TRANSCEIVER
+page 1
+
+# ---- chips ----
+part 2C 74163 381 227 124 335
+part 6D 7442 1310 1458 93 335
+part 4A 7474 2675 117 94 186
+part 4C 74123
+part 2A 74123 2706 1100 96 184
+part 2B 7402
+part 6C 7400
+part 4B 7404
+part 9C 7404
+part 9D 7404
+part 13A 75154
+part 6B 75154
+part 13D 75450 442 688 421 257
+part 13C 75450 440 1016 424 255
+part 17C 75450 443 1342 422 257
+part 17B 75450 443 1670 425 258
+part 17A 75450 447 1999 420 260
+part 9A 75450 1515 148 420 257
+part 9B 75450 1515 477 421 257
+part 11D 75450 1516 805 421 256
+part 13B 75450 1516 1132 421 256
+part 17D 75450 1517 1458 421 257
+part 17E 75450 1518 1786 421 257
+part 2D 10MHZ 174 271 122 125
+note Types printed at the symbol: 74163 (2C), 7442 (6D), 7474 (4A), 123 (both halves of 4C, written here 74123), 75154 (at the 13A symbol after RRD), 75450N (once, between the two halves of 13D; the catalogue file is 75450).
+note Types NOT printed at the symbol, taken from the printed parts list (1 pk 7400, 1 pk 7402, 3 pk 7404, 2 pk 74123, 2 pk 75154, 11 pk 75450N; 23 pk in all) together with the symbol shape and the pin numbers: 2A (one-shot box, pins 6 7 9 10 11 12 as 4C), 2B (boxes with X, pins of the 7402), 6C (plain boxes, pins of the 7400), 4B 9C 9D (boxes with a triangle, pins of the 7404), 6B (the same symbol as 13A), and the ten 75450 drawn as empty dashed outlines (13C 17C 17B 17A 9A 9B 11D 13B 17D 17E).
+inferred 2A 2B 6C 4B 9C 9D 6B 13C 17C 17B 17A 9A 9B 11D 13B 17D 17E
+note 2D is the crystal oscillator (box with a cross, CRYSTAL OSC, 10MHZ printed under it; X-TAL OSC in the parts list). Small text inside the box and a mark at its output wire cannot be read on this scan, so no pin number of 2D is known and its output is written as net 2C_2 with the pin of 2C alone.
+
+# ---- the card plug (circled numbers) ----
+part P NORD10-CARD-EDGE
+note The names at circles 6-55 (C1, WD, DA5-DA15, MB9, MB10, TAS, RTZ ...) are the card's own, not the I/O bus names of nord10-io-card-backplane, and no supply circle is drawn: no connector line.
+
+# ---- gates ----
+gate 2B/4 nor 5,6>4
+gate 2B/1 nor 2,3>1
+gate 2B/13 nor 11,12>13
+gate 2B/10 nor 8,9>10
+gate 6C/3 nand 1,2>3
+gate 6C/6 nand 4,5>6
+gate 6C/8 nand 9,10>8
+gate 6C/11 nand 12,13>11
+gate 4B/2 not 1>2
+gate 4B/4 not 3>4
+gate 4B/12 not 13>12
+gate 4B/6 not 5>6
+gate 4B/8 not 9>8
+gate 4B/10 not 11>10
+gate 9C/2 not 1>2
+gate 9C/4 not 3>4
+gate 9C/10 not 11>10
+gate 9C/12 not 13>12
+gate 9C/6 not 5>6
+gate 9C/8 not 9>8
+gate 9D/2 not 1>2
+gate 9D/4 not 3>4
+gate 9D/12 not 13>12
+gate 9D/8 not 9>8
+gate 13A/13 not 4>13
+gate 13A/12 not 5>12
+gate 13A/11 not 6>11
+gate 13A/10 not 7>10
+gate 6B/13 not 4>13
+gate 6B/12 not 5>12
+gate 6B/11 not 6>11
+note Each 75154 symbol (box with an open triangle) has a short line drawn on from its top edge to the right and one from its bottom edge to the left; they end in nothing and carry no number. The threshold pins (1 2 3 14) and pin 9 of 13A and 6B are not drawn.
+
+gate 13D/3 nand 1,2>3
+gate 13D/12 nand 1,13>12
+gate 11D/12 nand 1,13>12
+note 75450: each half is a NAND gate (pin 1 with 2 to 3, pin 1 with 13 to 12) and a transistor (base 4, collector 5, emitter 6; base 11, collector 10, emitter 9). 13D is drawn in full: gate boxes with pins 2 1 3 and 13 12, transistor boxes with pins 4 5 and 11 10, and between gate and transistor two 180 ohm resistors with a 220 pF capacitor to ground from their middle. The other ten are empty dashed outlines of the same shape with only the pin numbers 2 1 3 4 5 and 13 12 11 10.
+note Printed NOTE on the page: On all 75450N pin 6 and 9 should be connected to pin 7 (GND). So pins 6 and 9 of all eleven are on GND; at 13D the numbers 6 and 9 are printed at the stubs to circles 60 and 62, at the other chips of the left column the stubs to the circles are drawn without a number.
+note 9B: only the half with pins 13 12 11 10 is drawn (and pin 1 on VB); its other half (2 3 4 5) is not drawn. The title block says: 3 Term. flyttet fra 9B til 17A.
+
+# ---- resistors, capacitors, transistors, test points ----
+part R-4A-1 10KOHM
+part R-2C-1 1KOHM
+part R-13D-1 180OHM
+part R-13D-2 180OHM
+part R-13D-3 180OHM
+part R-13D-4 180OHM
+part C-13D-1 220PF
+part C-13D-2 220PF
+part R-13D-5 100OHM
+part R-13D-6 R
+note R-13D-6 (pull-up at TA1, circle 63) is drawn as a resistor to a supply bar with no value printed; the one above it at TA0 is printed 100 ohm.
+part R-9A-5 100OHM
+note Only 13D draws its filter (two 180 ohm resistors and a 220 pF capacitor to ground between gate output and transistor base, in each half). The other ten 75450 (13C 17C 17B 17A 9A 9B 11D 13B 17D 17E) are empty dashed outlines with the pin numbers 3 4 and 12 11 printed and nothing drawn between them, so no filter parts, no pins 3 4 12 11 and no gates are written for them (11D pin 12 is kept: its wire to the flag WRITE GATE 1 is drawn, with its gate). The parts list count suggests the same filter is fitted at every driver half in use: 42 stk 180 ohm and 21 stk 220 pF are two and one for each of the 21 halves (ten chips with two halves, 9B with one).
+part Q-13A-1 2N2221
+part R-13A-1 100OHM
+part R-13A-2 470OHM
+part Q-6B-1 2N2221
+part R-6B-1 100OHM
+part R-6B-2 470OHM
+part Q-6B-2 2N2221
+part R-6B-3 100OHM
+part R-6B-4 470OHM
+part Q-13A-2 2N2221
+part R-13A-3 100OHM
+part R-13A-4 470OHM
+part Q-13A-3 2N2221
+part R-13A-5 100OHM
+part R-13A-6 470OHM
+part Q-13A-4 2N2221
+part R-13A-7 100OHM
+part R-13A-8 470OHM
+part Q-6B-3 2N2221
+part R-6B-5 100OHM
+part R-6B-6 470OHM
+note Transistor pins are written 1 = emitter, 2 = base, 3 = collector. Each 2N2221 is drawn the same way: base at the circled input with 100 ohm to +5V, collector to +5V, emitter to the 75154 input with 470 ohm to ground.
+part C-4C-1 47PF
+part R-4C-1 4.7KOHM
+part R-4C-2 50KOHM
+note R-4C-2 is drawn as a resistor with an arrow through it (adjustable), printed 0-50K; the parts list has 1 stk pot 40K. Written as two pins, the wiper is not drawn apart.
+part R-4C-3 33KOHM
+part C-2A-1 2.2UF
+part R-2A-1 10KOHM
+part TP1 TESTPOINT
+part TP2 TESTPOINT
+part TP3 TESTPOINT
+note TP1 TP2 TP3 are the circles with a stroke printed Testpunkt 1, Testpunkt 2, Testpunkt 3.
+note Supply bars: a short bar across the end of a wire is printed +5V at the three bars of the RRD input and at R-2A-1; the same bar with no text is taken as +5V at every other resistor and transistor. Ground is the usual three-line symbol.
+note VB is the far end of the 10 K resistor R-4A-1 from +5V (drawn top right with a flag VB); every pin printed VB is on it.
+
+# ---- clock and write data ----
+net 2C_2: 2C.2
+net VB: R-4A-1.2 2C.7 2C.10 2C.1
+net +5V: R-4A-1.1 R-2C-1.1
+net 2C_9: R-2C-1.2 2C.9
+net 2C_14: 2C.14 2B.5 2B.3
+net 2C_11: 2C.11 2B.6 4B.1
+inferred 2B.3
+note The wire from 2C pin 14 turns down, has a dot at the wire to 2B pin 5 and runs on down across the wire from 2C pin 11 (to 2B pin 6) to 2B pin 3. At that crossing there is a small blob, smaller than the two dots beside it; joining there would tie outputs 14 and 11 of 2C together, so it is read as a crossing and 2B pin 3 is on 2C_14 (inferred).
+net C1: 2B.4 P.25 2B.8
+note C1 (level 1): 2B pin 4 goes to circle 25 and to a flag C1; the flag C1 comes back at 2B pin 8.
+net 4B_2: 4B.2 2B.2
+net 2B_1: 2B.1 4B.3
+net 4B_4: 4B.4 2B.11
+net WD~: P.33 2B.12
+net 2B_13: 2B.13 2B.9
+net 2B_10: 2B.10 6C.1 6C.2
+inferred 6C.1
+note 6C pin 1: the number at the upper input of this gate is a blot; the lower input is printed 2 and the output 3, both inputs are on the wire from 2B pin 10.
+net 6C_3: 6C.3 6C.4
+net WRITE_GATE: 11D.12 6C.5
+net DATA_WRITE~: 6C.6 13B.13
+
+# ---- address and control drivers, left column ----
+net DA6: P.34 9D.1
+net 9D_2: 9D.2 13D.2
+net 13D_3: 13D.3 R-13D-1.1
+net C-13D-1_1: R-13D-1.2 C-13D-1.1 R-13D-2.1
+net 13D_4: R-13D-2.2 13D.4
+net TA0~: 13D.5 R-13D-5.2 P.61
+net DA7: P.36 9D.3
+inferred P.36
+note DA7: the circled number reads 36 (the second digit has a closed lower loop) but could be taken for 35; inferred.
+net 9D_4: 9D.4 13D.13
+net 13D_12: 13D.12 R-13D-3.1
+net C-13D-2_1: R-13D-3.2 C-13D-2.1 R-13D-4.1
+net 13D_11: R-13D-4.2 13D.11
+net TA1~: 13D.10 R-13D-6.2 P.63
+net +5V: R-13D-5.1 R-13D-6.1
+net GND: C-13D-1.2 C-13D-2.2 13D.6 13D.9 P.60 P.62
+net VB: 13D.1
+
+net DA8: P.38 9C.1
+net DA9: P.40 9C.3
+net VB: 13C.1
+net 9C_2: 9C.2 13C.2
+net TA2~: 13C.5 P.65
+net GND: 13C.6 P.64
+net 9C_4: 9C.4 13C.13
+net TA3~: 13C.10 P.67
+net GND: 13C.9 P.66
+net DA10: P.42 9C.11
+net DA11: P.44 9C.13
+inferred 9C.13
+note 9C at DA11: the output is printed 12; the number at the input is damaged (12 or 13). On a 7404 the gate with output 12 has input 13: inferred.
+net VB: 17C.1
+net 9C_10: 9C.10 17C.2
+net TA4~: 17C.5 P.75
+net GND: 17C.6 P.74
+net 9C_12: 9C.12 17C.13
+net TA5~: 17C.10 P.77
+net GND: 17C.9 P.76
+net DA12: 9C.5
+net DA13: P.48 9D.13
+open P.46
+note DA12: the circled number reads 45, or 46 with the loop of the 6 not closed. Circle 45 is printed clearly at WRITE GATE 0, and the DA circles run 34 36 38 40 42 44 .. 48 50 52, so this one is most likely 46, but that is not what can be read: left open, DA12 has 9C pin 5 alone.
+net VB: 17B.1
+net 9C_6: 9C.6 17B.2
+net TA6~: 17B.5 P.79
+net GND: 17B.6 P.78
+net 9D_12: 9D.12 17B.13
+net TA7~: 17B.10 P.87
+net GND: 17B.9 P.86
+net DA14: P.50 9D.9
+net VB: 17A.1
+net 9D_8: 9D.8 17A.13
+net TA8~: 17A.10 P.89
+net GND: 17A.9 P.88
+net DRTZ~: 17A.5 P.91
+net GND: 17A.6 P.90
+net RTZ~: P.13 17A.2
+
+# ---- drivers, middle column ----
+net DA5: P.32 4B.13
+net DA15: P.52 9C.9
+net VB: 9A.1
+net 4B_12: 4B.12 9A.2
+net DHS0~: 9A.5 P.56
+net GND: 9A.6
+net 9C_8: 9C.8 9A.13
+net DHS1~: 9A.10 P.57
+net GND: 9A.9
+net DHS0~: R-9A-5.2
+net +5V: R-9A-5.1
+net VB: 9B.1
+net TAS~: P.31 9B.13 2A.9
+note TAS~ (circle 31) goes to 9B pin 13 and to a flag with no name beside it; TAS 0 is printed at the wire to 2A pin 9.
+net DTAS~: 9B.10 P.59
+net GND: 9B.9 P.58
+net GND: 9B.6
+net WRITE_GATE~: P.45 11D.13
+net ERASE_GATE~: P.43 11D.2
+net VB: 11D.1
+net DWG~: 11D.10
+net GND: 11D.9
+net DEG~: 11D.5 P.69
+net GND: 11D.6
+open P.68
+note DWG~: its circle reads 69, the same as the circle of DEG~ under it (clearly 69). The circles round it run 68 69 70 71, so it is most likely 68 with the lower loop of the 8 lost, but that cannot be read: left open, DWG~ has 11D pin 10 alone.
+note WRITE_GATE (level 1) is the flag at 11D pin 12 (the output of the gate half), and it comes back at 6C pin 5.
+net READ_GATE~: P.17 13B.2
+net VB: 13B.1
+net DRG~: 13B.5 P.71
+net GND: 13B.6
+net DWD~: 13B.10 P.70
+net GND: 13B.9
+net MB9: P.28 6D.15
+net MB10: P.30 6D.14
+net GND: 6D.13 6D.12
+net VB: 17D.1
+net 6D_1: 6D.1 17D.13
+net US1~: 17D.10 P.92
+net GND: 17D.9
+net 6D_2: 6D.2 17D.2
+net US2~: 17D.5 P.93
+net GND: 17D.6
+net VB: 17E.1
+net 6D_3: 6D.3 17E.13
+net US3~: 17E.10 P.94
+net GND: 17E.9
+net 6D_4: 6D.4 17E.2
+net US4~: 17E.5 P.95
+net GND: 17E.6
+inferred 13C.6 13C.9 17C.6 17C.9 17B.6 17B.9 17A.9 17A.6 9A.6 9A.9 9B.9 9B.6 11D.9 11D.6 13B.6 13B.9 17D.9 17D.6 17E.9 17E.6
+note At every driver output except TA0, TA1 and DHS0 a small fork-shaped mark stands on the wire dot before the circle, where TA0 and DHS0 have their 100 ohm pull-up and TA1 a resistor with no value (18 marks: TA2-TA8, DRTZ, DHS1, DTAS, DWG, DEG, DRG, DWD, US1-US4). What the mark stands for is not printed; no part is written for it. The parts list has 22 stk 100 ohm; 9 are drawn with the value (7 at the transistors, TA0, DHS0).
+note Circles 60 62 64 66 74 76 78 86 88 90 and 58 each end at a short bar inside the outline of their driver, beside the output above them; at 13D the bar carries the emitter pin number (6, 9). They are the ground returns of the lines and are on GND with the emitters.
+
+# ---- receivers, right column ----
+net RRD~: P.72 R-13A-1.2 Q-13A-1.2
+net +5V: R-13A-1.1 Q-13A-1.3
+net 13A_4: Q-13A-1.1 R-13A-2.1 13A.4
+net GND: R-13A-2.2
+net 13A_13: 13A.13 4A.12 TP1.1
+net VB: 4A.13 4A.10
+net RS~: 4C.12 4A.11
+net RD: 4A.9 P.21 TP3.1
+net CRC~: P.73 R-6B-1.2 Q-6B-1.2
+net +5V: R-6B-1.1 Q-6B-1.3
+net 6B_6: Q-6B-1.1 R-6B-2.1 6B.6
+net GND: R-6B-2.2
+net 6B_11: 6B.11 4C.10
+net GND: 4C.9 4C.1
+net VB: 4C.11 4C.3
+net 4C_6: 4C.6 C-4C-1.1
+net 4C_7: 4C.7 C-4C-1.2 R-4C-1.1
+net R-4C-1_2: R-4C-1.2 R-4C-2.1
+net +5V: R-4C-2.2 R-4C-3.1
+net 4C_15: R-4C-3.2 4C.15
+net 4C_5: 4C.5 4C.2 TP2.1
+inferred 4C.5
+note 4C pin 5: the number at the lower right output of the left half is a hook that reads as a 5 without its top bar; 5 is an output of the half that has pins 9 10 11 6 7 12. Inferred.
+note 4C: the half with pins 1 2 3 15 4 has no capacitor drawn and its pin 14 is not drawn; pin 13 of that half is not drawn either. The output pin 4 has a small circle inside the box.
+net RC~: 4C.4 P.15
+note RC~ is printed with (READ CLOCK) under it; ONCYL~ with (ON CYLINDER); DIERR~ with (DISC ERROR).
+net CREADY~: P.80 R-6B-3.2 Q-6B-2.2
+net +5V: R-6B-3.1 Q-6B-2.3
+net 6B_5: Q-6B-2.1 R-6B-4.1 6B.5
+net GND: R-6B-4.2
+net 6B_12: 6B.12 4B.9
+net READY~: 4B.8 P.47
+net CEYL~: P.81 R-13A-3.2 Q-13A-2.2
+note CEYL~ is the name as it reads on the page (C E Y L).
+net +5V: R-13A-3.1 Q-13A-2.3
+net 13A_6: Q-13A-2.1 R-13A-4.1 13A.6
+net GND: R-13A-4.2
+net 13A_11: 13A.11 6C.9
+net VB: 2A.10 2A.11
+net 2A_6: 2A.6 C-2A-1.1
+net 2A_7: 2A.7 C-2A-1.2 R-2A-1.1
+net +5V: R-2A-1.2
+net 2A_12: 2A.12 6C.10
+net ONCYL~: 6C.8 P.23
+net FAULT~: P.82 P.83 R-13A-5.2 Q-13A-3.2
+note Circles 82 (FAULT 0) and 83 (SEEK ERROR 0) are joined on one wire at the base of the transistor; the net has the upper name.
+net +5V: R-13A-5.1 Q-13A-3.3
+net 13A_7: Q-13A-3.1 R-13A-6.1 13A.7
+net GND: R-13A-6.2
+net 13A_10: 13A.10 6C.13 6C.12
+net DIERR~: 6C.11 P.26
+note Circle 26 is printed DIERR 0 , SB7 0: two names on one wire, the first is used.
+net SECTOR~: P.84 R-13A-7.2 Q-13A-4.2
+net +5V: R-13A-7.1 Q-13A-4.3
+net 13A_5: Q-13A-4.1 R-13A-8.1 13A.5
+net GND: R-13A-8.2
+net 13A_12: 13A.12 4B.5
+net SECTOR_CLOCK~: 4B.6 P.6
+net CART_INDEX~: P.85 R-6B-5.2 Q-6B-3.2
+net +5V: R-6B-5.1 Q-6B-3.3
+net 6B_4: Q-6B-3.1 R-6B-6.1 6B.4
+net GND: R-6B-6.2
+net 6B_13: 6B.13 4B.11
+net IND~: 4B.10 P.8
+
+note Parts list against the drawing: 4 stk 10K (2 drawn: VB and 2A), 42 stk 180 ohm and 21 stk 220 pF (4 and 2 drawn, at 13D), 1 stk 1K (drawn at 2C pin 9), 22 stk 100 ohm (9 drawn with the value), 7 stk 2N2221 (7 drawn), 7 stk 470 ohm (7 drawn), 1 stk pot 40K (drawn 0-50K), 1 stk 22K (not found; a 33K is drawn at 4C pin 15), 1 kond 2.2 uF (drawn at 2A). Drawn but not in the list: 47 pF and 4.7K at 4C.
+

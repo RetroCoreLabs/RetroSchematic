@@ -1,0 +1,312 @@
+# Card 1017 DRUM TIMING (NORD-10), sheet 2A17, title block DRUM TIMING 1017/III, one drawing page (book page 21).
+# Read from the page picture 1017-drum-timing-files/sources/2A17-p21.png (3507 x 2496 pixels, 300 dpi) in 20 tiles
+# at 2x and enlarged crops at 4x to 8x of every unclear spot. No OCR text was used.
+# Names: the level digit after a name is written the way the readings README asks: a small 1 = the plain name (DW0),
+# a small 0 = a tilde (CC0~). Box positions on gate lines are in pixels of the full page picture (x y w h).
+block DRUM_TIMING
+page 1
+
+# ---- chips with the type written in the box ----
+part 7A 7476
+part 7B 7476
+part 5B 7476
+part 5A 7476
+part 9C 74123
+part 13C 74123
+part 17C 74123
+part 15C 74123
+part 13A 74107
+part 13B 74107
+part 9B 7474
+# ---- gate chips: no type printed at any gate symbol and no parts list on the page (see the notes) ----
+part 3A 7430
+part 3B 7404
+part 9A 7404
+part 3C 7400
+part 11C 7400
+part 15A 7400
+part 17B 74132
+part 7C 7413
+part 5C 7432
+part 11A 7451
+# ---- the card's edge connector: every circled number on the page is one of its pins ----
+part P NORD10-CARD-EDGE
+# ---- resistors and capacitors with a printed name ----
+part R1 15KOHM
+part R2 10KOHM
+part R3 4.7KOHM
+part R4 4.7KOHM
+part R5 330OHM
+part R6 390OHM
+part R7 390OHM
+part R8 390OHM
+part R9 390OHM
+part R10 4.7KOHM
+part R11 4.7KOHM
+part R12 4.7KOHM
+part R13 10KOHM
+part C1 68PF
+part C2 68PF
+part C3 68PF
+part C5 510PF
+# ---- variable resistors, named on the drawing by a board position ----
+part 5D 50KOHM
+part 19D 50KOHM
+part 17D 50KOHM
+part 15D 50KOHM
+# ---- resistors with no printed name ----
+part R-13A-1 1KOHM
+part R-7C-1 120OHM
+# ---- test points ----
+part TP1 TESTPOINT
+part TP2 TESTPOINT
+part TP3 TESTPOINT
+part TP4 TESTPOINT
+part TP5 TESTPOINT
+
+note Chip types in boxes: 7476 is written in the top and the bottom box of the column of eight flip-flop boxes (CC0 at 7A, CC7 at 5A); the six boxes between carry a position only (7A, 7B, 7B, 5B, 5B, 5A) and the pin numbers of all eight fit the two halves of a 7476. 123 is written in a corner of all eight one-shot boxes (74123). 74107 is written in the boxes of 13A and 13B, 7474 in both boxes of 9B.
+note Gate types: this page has no parts list and no type at any gate symbol. The types are worked out from the symbol shape and the printed pin numbers against the catalogue: 3A eight inputs 1,2,3,4,5,6,11,12 to 8 = 7430; 7C four inputs 9,10,12,13>8 and 1,2,4,5>6 in a box whose top edge runs on to the right and bottom edge to the left (Schmitt mark) = 7413; 17B two-input boxes with the same mark, 1,2>3 4,5>6 9,10>8 12,13>11 = 74132; 5C box with a cross and a triangle, 1,2>3 4,5>6 9,10>8 12,13>11 = 7432; 11A two AND parts and a cross, 2,3,4,5>6 and 1,13,9,10>8 = 7451; 3C, 11C, 15A plain two-input boxes 1,2>3 4,5>6 9,10>8 12,13>11 = 7400; 3B, 9A one-input boxes with a triangle, 1>2 3>4 5>6 9>8 11>10 13>12 = 7404. All ten are on the inferred line.
+note OPEN (type): the plain boxes 3C, 11C, 15A fit every two-input NAND with this pinout (7400, 7403, 7437, 7438), the inverters 3B, 9A every inverter with this pinout (7404, 7405, 7406, 7416), and 11A fits 7450 as well as 7451. Nothing on the page tells them apart; 7400, 7404 and 7451 are the types the card file's checked boxes carry. To be settled from the board photo.
+note 5D, 19D, 17D, 15D: each is a resistor symbol with an arrow through it and the text 0-50k, with a board position printed above it instead of an R name. Drawn with two ends only (one to the 4.7k resistor, one to the supply bar). Written as 50KOHM because the reading format has no variable resistor type; pin 1 = the end at the 4.7k resistor, pin 2 = the end at the bar.
+note R-13A-1 (1k, Vcc to VB) and R-7C-1 (120 ohm, at circle 79) have no name printed; they are named after the nearest chip position on the page, which says nothing about where they sit on the board.
+note Resistors and capacitors: pin 1 is the end at the signal or chip pin, pin 2 the end at the supply, ground or the next part in the chain, except R-13A-1 (pin 1 = Vcc) and R5, C1, C2, C3 (pins as in their nets). No pin numbers are printed for any of them.
+note Test points as printed: Testpunkt 1 (TP1), Testpunkt 2 (TP2), Testpunkt 3 with (C53) under it (TP3), Testpunkt 4 with (Q53) above it (TP4), Testp.5(D53) (TP5).
+note There is no C4 on the page (C1, C2, C3, C5 only) and no R with a number above 13.
+
+# ---- gates, pin numbers printed at every gate ----
+gate 3A/8 nand 12,2,11,5,4,3,1,6>8 1023 189 33 236
+gate 3B/12 not 13>12 1142 280 33 60
+gate 3B/10 not 11>10 1749 2057 32 60
+gate 3B/2 not 1>2 2340 1583 31 54
+gate 3B/8 not 9>8 2425 2002 33 61
+gate 3B/6 not 5>6 2693 1465 32 58
+gate 3B/4 not 3>4 2753 1139 32 59
+gate 9A/6 not 5>6 1309 1757 31 58
+gate 9A/8 not 9>8 2137 1345 33 56
+gate 9A/12 not 13>12 2137 1495 33 55
+gate 9A/10 not 11>10 2425 2122 33 56
+gate 9A/2 not 1>2 2575 1601 32 56
+gate 9A/4 not 3>4 2962 729 33 58
+gate 3C/3 nand 1,2>3 1043 2039 30 59
+gate 3C/8 nand 10,9>8 1190 2027 30 58
+gate 3C/11 nand 13,12>11 1190 2115 31 60
+gate 3C/6 nand 5,4>6 1338 2100 30 60
+gate 11C/3 nand 1,2>3 1140 602 30 58
+gate 11C/6 nand 4,5>6 1287 705 31 62
+gate 11C/11 nand 12,13>11 1138 970 31 58
+gate 11C/8 nand 10,9>8 1285 1073 32 60
+gate 15A/3 nand 1,2>3 1900 1580 30 57
+gate 15A/6 nand 5,4>6 2018 1491 31 60
+gate 15A/8 nand 10,9>8 2458 1593 31 64
+gate 17B/8 nand 10,9>8 1139 719 31 58
+gate 17B/11 nand 13,12>11 1138 1085 32 58
+gate 17B/3 nand 2,1>3 957 1455 31 58
+gate 17B/6 nand 4,5>6 1900 1475 30 60
+gate 7C/8 nand 9,10,12,13>8 1193 1725 29 122
+gate 7C/6 nand 5,1,4,2>6 1897 1940 31 118
+gate 5C/3 or 2,1>3 1291 265 59 60
+gate 5C/11 or 12,13>11 1637 970 65 63
+gate 5C/6 or 4,5>6 2075 1803 62 62
+gate 5C/8 or 9,10>8 2395 2239 62 61
+gate 11A/6 and-or-invert 4,5,2,3>6 1989 1313 61 120
+gate 11A/8 and-or-invert 10,9,13,1>8 1897 1760 61 120
+note 11A: the upper AND part of the gate to pin 6 has pins 4 and 5, the lower 2 and 3; of the gate to pin 8 the upper has 10 and 9, the lower 13 and 1.
+
+# ---- the pulled-up high level VB ----
+net +5V: R-13A-1.1
+net VB: R-13A-1.2 7A.2 7B.7 5B.2 5A.2 5A.7
+net VB: 9C.11 9C.3 13C.2 13C.3 13C.11 13A.8 13A.11
+net VB: 17C.3 17C.11 15C.3 15C.11 13A.13 13B.13 13B.10 9B.4 9B.10 9B.13
+note VB: at the top right a 1k resistor runs from a bar marked Vcc to a diamond marked VB. Every preset, clear, J, K or B input held high on this page ends at the text VB. Vcc is written as +5V.
+
+# ---- the CC counter column, 7476 halves CC0 to CC7 ----
+net CLEAR CC~: P.42 7A.8 7A.3 7B.3 7B.8 5B.3 5B.8 5A.3 5A.8
+net COUNT CC: P.43 7A.6 7A.1 7B.1 7B.6 5B.1 5B.6 5A.1 5A.6
+net PRE~: P.32 7A.7 7B.2 5B.7
+net DW0: P.34 7A.12 7A.9
+net DW1: P.35 7A.16 7A.4
+net DW2: P.36 7B.16 7B.4
+net DW3: P.37 7B.12 7B.9
+net DW4: P.38 5B.16 5B.4
+net DW5: P.39 5B.12 5B.9
+net DW6: P.40 5A.16 5A.4
+net DW7: P.41 5A.12 5A.9
+net CC0~: 7A.10 3A.12
+net CC1~: 7A.14 3A.2
+net CC2~: 7B.14 3A.11
+net CC3~: 7B.10 3A.5
+net CC4~: 5B.14 3A.4
+net CC5~: 5B.10 3A.3
+net CC6~: 5A.14 3A.1
+net CC7~: 5A.10 3A.6
+net SR0: 7A.11 P.10
+net SR1: 7A.15 P.11
+net SR2: 7B.15 P.12
+net SR3: 7B.11 P.13
+net SR4: 5B.15 P.14
+net SR5: 5B.11 P.15
+net SR6: 5A.15 P.16
+net SR7: 5A.11 P.17
+note CC column: the clear rail (CLEAR CC~ from circle 42) runs down the right side of the boxes with a dot at the branch to each top pin (8 or 3) and ends at CC7 pin 8; it crosses every output wire (10, 11, 14, 15) with no dot. The count rail (COUNT CC from circle 43) runs down the left side with a dot at each branch to pin 6 or 1 and ends at CC7 pin 6.
+note CC column: at every box the J and K pins (12 and 9, or 16 and 4) are joined by a bracket whose lower end has a dot on the DW wire. The clock wire (pin 6 or 1) crosses that bracket; the crossing shows only the small blob of two crossing lines, much smaller than the dots on the page, so it is read as not joined. The DW wires and the PRE~ wire from circle 32 cross the count rail with no dot.
+note PRE~: circle 32 to 7A pin 7 (CC0) with a diamond after it; the same name is printed at 7B pin 2 (CC2) and 5B pin 7 (CC5). The other five preset pins go to VB.
+note DW7: the wire from circle 41 has a diamond; the name DW7 with digit 1 is printed again at 13B pin 1 and at 15A pin 9.
+
+# ---- parity check ----
+net 3A_8: 3A.8 3B.13
+net 3B_12: 3B.12 5C.1
+net CHECK PARITY~: P.33 5C.2
+net SB9~: 5C.3 P.28
+note SB9~ at circle 28 has the text (READ PAR.ERR.) under it.
+
+# ---- phase B and phase A inputs, one-shots 9C ----
+net TOC~: 13A.6 11C.1
+net TOC: 13A.5 11C.12
+net TEST: P.22 9A.11 11C.2 11C.13 13A.10 11A.3 15A.2
+net M15~: 9A.10 17B.9 17B.12 17B.2 17B.5 11A.5
+note TEST / M15: circle 22 is printed TEST with digit 1; the same wire carries a diamond named M15 with digit 1, and its inverse from 9A pin 10 is named M15 with digit 0. Every pin printed M15 digit 1 on the page is written on the net TEST (the name at the circle).
+net ØB: P.91 R6.1 17B.10
+net 11C_3: 11C.3 11C.4
+net 17B_8: 17B.8 11C.5
+net 11C_6: 11C.6 9C.10
+net 9C_7: 9C.7 R1.1
+net +5V: R1.2
+net CB~: 9C.12 P.24
+net CB: 9C.5 7C.4 13A.12 13B.12 13B.9
+net ØA: P.93 R7.1 17B.13
+net 11C_11: 11C.11 11C.10
+net 17B_11: 17B.11 11C.9
+net 11C_8: 11C.8 9C.2
+net 9C_15: 9C.15 R2.1
+net +5V: R2.2
+net 9C_4: 9C.4 5C.12 5C.13
+net SL~: 5C.11 P.5
+net CBD: 9C.13 P.20 17C.2 15C.2 15A.1
+net GND: P.92 P.94 R6.2 R7.2 9C.9 9C.1
+note 9C upper box: only pin 7 is drawn at the top, with R1 15k to a bar; no capacitor and no pin 6. 9C lower box: only pin 15, with R2 10k to a bar; no capacitor and no pin 14.
+note One-shot boxes (9C, 13C, 17C, 15C): the lower input goes to a small box inside the symbol (pins 1 and 9, the A inputs of the catalogue), the upper input to the plain edge (pins 2 and 10, B); the clear pin (3 or 11) leaves the bottom edge beside the text 123.
+note ØA and ØB are printed with a slashed O (digit 1 after both).
+
+# ---- index pulse, one-shots 13C ----
+net INDEX: P.89 R8.1 17B.1
+net 17B_3: 17B.3 13C.1
+net 13C_14: 13C.14 C3.1
+net 13C_15: 13C.15 C3.2 R3.1
+net R3_2: R3.2 5D.1
+net +5V: 5D.2
+net 13C_4: 13C.4 13C.10
+net 13C_6: 13C.6 C2.1
+net 13C_7: 13C.7 C2.2 R4.1
+net +5V: R4.2
+net CI~: 13C.12 P.23
+net GND: P.90 R8.2 13C.9
+
+# ---- oscillator 7C and the TOC flip-flop 13A ----
+net 7C_9: 7C.9 7C.10 7C.12 7C.13 R5.1 C5.1
+net 7C_8: 7C.8 R5.2 9A.5
+net 9A_6: 9A.6 13A.9
+net GND: C5.2
+note Oscillator: the four inputs of 7C (9, 10, 12, 13) each have a dot on one vertical wire; that wire goes up to R5 330 and down to C5 510pF to ground; the other end of R5 has a dot on the output wire of 7C pin 8.
+note 13A lower box (TOC): pins 11 and 8 are joined by a bracket with a dot at pin 8 where the VB wire arrives. The wire from 9A pin 6 to pin 9 crosses that bracket with only the small blob of a crossing, not a dot: read as not joined. Pin 10 is printed M15 digit 1.
+
+# ---- CW0, B0 and TD ----
+net CW0: P.21 3C.1 3C.2 3C.12
+net 3C_3: 3C.3 3C.9
+net B0: P.7 3B.9 3C.13
+net B0~: 3B.8 3C.10
+net 3C_8: 3C.8 3C.5
+net 3C_11: 3C.11 3C.4
+net TD: 3C.6 11A.2
+
+# ---- the DA pins and the ground pins ----
+net DA5: P.73 P.45
+net DA6: P.57 P.46
+net DA7: P.59 P.47
+net DA8: P.61 P.48
+net DA9: P.63 P.49
+net DA10: P.65 P.50
+net DA11: P.67 P.51
+net DA12: P.69 P.52
+net DA13: P.71 P.53
+net GND: P.72 P.56 P.58 P.60 P.62 P.64 P.66 P.68 P.70 P.74 P.78
+note DA rows: each row is a circle on the ground rail (72, 56, 58, 60, 62, 64, 66, 68, 70), the name with digit 1, then the circles of that name joined by a wire. No chip is on any DA wire.
+note OPEN: the DA5 row is drawn 73 - 45 - 65, and the DA10 row 65 - 50. Both circles read 65 in close-up (compared side by side at 8x). If both are pin 65, DA5 and DA10 are one wire. They are NOT joined here: P.65 is written on DA10 only and the third circle of the DA5 row is left out. To be settled from another source (the plug list or the board).
+
+# ---- read data: NRZ, READ CLOCK, the DR flip-flops 9B ----
+net NRZ: P.87 11A.4
+net 11A_6: 11A.6 9A.9
+net 9A_8: 9A.8 9B.2
+net READ CLOCK: P.85 R9.1 17B.4
+net 17B_6: 17B.6 15A.5
+net 15A_3: 15A.3 15A.4
+net 15A_6: 15A.6 9A.13 TP4.1
+net RC~: 9A.12 9B.3 5C.10
+net M1~: P.6 9B.1 3B.1
+net DR: 9B.5 9B.12 11A.10
+net DR~: 9B.6 11A.13
+net DBC: 15C.5 TP2.1 9B.11
+net 9B_8: 9B.8 3B.5
+net DRD: 3B.6 P.19
+net 3B_2: 3B.2 15A.10
+net DW7: 13B.1 3B.3 15A.9
+net 15A_8: 15A.8 9A.1
+net DATA WRITE: 9A.2 P.75
+net GND: P.88 P.86 R9.2 P.76
+note 9B left box: pin 3 leaves to the left, turns down and ends in a dot on the wire from 9A pin 12, which carries the name RC digit 0 and a diamond. Pin 1 leaves the bottom and ends in a dot on the M1~ wire from circle 6 to 3B pin 1.
+
+# ---- arc and data-bit one-shots 17C and 15C ----
+net 17C_15: 17C.15 R10.1
+net R10_2: R10.2 19D.1
+net +5V: 19D.2
+net 17C_4: 17C.4 17C.10
+net 17C_6: 17C.6 C1.1
+net 17C_7: 17C.7 C1.2 R11.1
+net R11_2: R11.2 17D.1
+net +5V: 17D.2
+net ARC: 17C.5 TP1.1 5C.9
+net 15C_15: 15C.15 R12.1
+net R12_2: R12.2 15D.1
+net +5V: 15D.2
+net 15C_4: 15C.4 15C.10
+net 15C_7: 15C.7 R13.1
+net +5V: R13.2
+net GND: 17C.1 17C.9 15C.1 15C.9
+net SB8~: 5C.8 P.26
+note 17C left box: only pin 15, R10 4.7k and 19D to a bar, no capacitor. 17C right box (ARC written in it): C1 68pF between pins 6 and 7, R11 4.7k and 17D from pin 7 to a bar. 15C left box: only pin 15, R12 4.7k and 15D to a bar. 15C right box (DBC written in it): only pin 7, R13 10k to a bar.
+note SB8~ at circle 26 has the text (BIT TRANSF.) under it.
+
+# ---- write data: NC, WD, compare error ----
+net W0+W65: P.31 9A.3 13A.1
+net 9A_4: 9A.4 13A.4
+net NC~: 13A.2 7C.5
+net 3B_4: 3B.4 13B.4
+net 13B_2: 13B.2 13B.11
+net 13B_3: 13B.3 13B.8
+net WD~: 13B.6 11A.9
+net WD: 13B.5 11A.1
+net 11A_8: 11A.8 5C.4
+net WRITE EN: P.18 7C.1 TP5.1
+net M3~: P.8 3B.11
+net 3B_10: 3B.10 7C.2
+net 7C_6: 7C.6 5C.5
+net SB10~: 5C.6 P.29
+note W0+W65 at circle 31 has no level digit.
+note TP5: its wire comes down to a dot on the WRITE EN wire at 7C pin 1 and crosses the NC~ wire to pin 5 with no dot.
+note SB10~ at circle 29 has the text (COMP.ERR.) under it.
+
+# ---- plug pins with no chip on them ----
+net DMUV: P.30 P.79 P.95 R-7C-1.1
+net +5V: R-7C-1.2
+net POWER VALID: P.44 P.81
+net WRITE ENABLE: P.83
+net READ EN: P.4 TP3.1
+net GND: P.80 P.82 P.84
+note DMUV: circles 79, 30 and 95 are joined by one wire with two dots; the 120 ohm resistor goes from that wire up to a bar. Circle 30 is printed DMUV digit 1; circle 95 is printed MI digit 0 with (WRITE SYNC CLEAR 0) above it. Two names with opposite level digits on one wire; the net is written DMUV. The name at circle 95 is MI with a serifed I, not the M1 of circle 6 (compared in close-up), and it is not joined to M1~.
+note WRITE ENABLE digit 1 stands at circle 83 with no wire drawn. WRITE EN digit 1 at circle 18 is a different name and a different pin; they are not joined.
+note Supply bars: the timing resistors (R1, R2, R4, R13, 5D, 19D, 17D, 15D) and the 120 ohm resistor each end in a short bar across the lead with no text. The same bar at the 1k resistor is marked Vcc, so these ends are written on +5V as inferred.
+note Ground: every ground is drawn with the ground symbol; circles 72, 56, 58, 60, 62, 64, 66, 68, 70, 74, 78, 76, 80, 82, 84, 86, 88, 90, 92, 94 go to it. The title block notes "Inntegn. 18 term. nr. tilknyttet GND" (14.5.73).
+note Connector: the circles run from 4 to 95 and the names at 10-55 are the card's own (SR0, DW0, CLEAR CC ...), not bus names; no supply pin is drawn at a circle. So the plug is NORD10-CARD-EDGE with no connector line.
+note Pins that are not on the drawing at all: 13A.3, 9B.9, the fourth gate of 15A (11, 12, 13), 9C.6 and 9C.14, 17C.14, 15C.6 and 15C.14, 7C.3 and 7C.11, 3A.9, 3A.10, 3A.13, 11A.11, 11A.12, every chip's supply pins.
+
+inferred 3A 3B 9A 3C 11C 15A 17B 7C 5C 11A
+inferred R1.2 R2.2 R4.2 R13.2 5D.2 19D.2 17D.2 15D.2 R-7C-1.2

@@ -1,0 +1,565 @@
+# Card 1109 PARALLEL BYTE OUTPUT (NORD-10), sheet 4A09, print 1109.C, one drawing page (book page 126).
+# Read from the page picture 1109-parallel-byte-output-files/sources/4A09-p126.png (300 dpi) in enlarged tiles.
+# Names: the small 0 after a name is written as a tilde (BA2~ = BA2 with level digit 0); level digit 1 = no tilde.
+block PARALLEL_BYTE_OUTPUT
+page 1
+
+# ---- chips with the type printed in the box ----
+part 7C 8160 525 208 92 535
+part 19A 74155 994 724 91 296
+part 17A 8097
+part 5D 74174 1817 205 94 358
+part 1E 74174 1819 734 91 357
+part 4A 8098 2354 203 62 362
+part 3B 8098
+part 13A 8097
+part 5C 74174 2829 321 92 357
+part 5B 8098 3184 319 62 358
+part 8A 7404 2562 734 63 355
+part 10A 74174 2694 734 94 355
+part 10B 7416 2858 733 63 356
+part 6A 8097 3183 732 64 355
+part 9D 74S157 411 1296 90 357
+part 2A 8098
+part 15A 8097 3157 1557 60 351
+part 11D 74155 1674 1910 91 297
+part 12B 74153 2297 1895 92 297
+
+# ---- chips and gates with NO type on the drawing (the page has no parts list): see the note on types ----
+part 13C 7486
+part 13D 7425
+part 15D 7404
+part 16E 74132
+part 18B 7408
+part 15B 7414
+part 3D 7404
+part 3C 7404
+part 5E 7486
+part 3E 7486
+part 9C 7438
+part 19C 7432
+part 1D 74123
+part 16C 7451
+part 18D 7410
+part 19E 7474
+part 11C 7486
+note TYPES NOT ON THE DRAWING: 13C, 13D, 15D, 16E, 18B, 15B, 3D, 3C, 5E, 3E, 9C, 19C, 1D, 16C, 18D, 19E, 11C carry no type on the page and the page has no parts list. Their types are taken from the chip prints already stored with the old component-side photo in the card file (read there by an AI reader, not by this reading), placed by board position: the 36 photo chips sort into the rows A-E and columns 1-19 and every one of the 36 positions is a position code on this drawing. Every pin number printed at these symbols fits the catalogue file of the type (7486 1,2-3 4,5-6 9,10-8 12,13-11; 7425 1,2,4,5 with strobe 3 to 6 and 9,10,12,13 with strobe 11 to 8; 7404/7414 1-2 3-4 5-6 9-8 11-10 13-12; 74132/7408/7432/7438 1,2-3 4,5-6 9,10-8 12,13-11; 7410 1,2,13-12 and 3,4,5-6; 7451 1,13,9,10-8 and 2,3,4,5-6; 7474 and 74123 as printed in the boxes). The symbol shapes agree: 15B and 16E carry the extra bar under the symbol (7414 and 74132 have hysteresis inputs), 9C is the pointed double-line symbol. The photo was not looked at again in this reading.
+note 5B: the type text in the box reads 809 and a smudged last digit (the card file says the same and types it 8098). Written 8098.
+note 2A, 3B, 13A, 17A are each drawn in two places, 19E and 1D each as two halves in two places; no box is given on their part lines.
+
+# ---- the card's one 0-99 connector (circled numbers) ----
+part P NORD10_IO_CARD
+connector P nord10-io-card-backplane the circled numbers: bus pins 6-55 and the card's own cable pins 56-95 (DEVICE CONNECTION, XBUSY, DMA lines, GND TERMINALS)
+note Connector: catalog/connectors/nord10-io-card-backplane.json is used. No supply pin of the plug (0-3, 96-99) is drawn on this page, so nothing on the page disagrees with that file; every bus circle drawn is in 6-55 and every cable circle in 56-95.
+
+# ---- switch blocks (dashed boxes with numbered levers) ----
+part 7D SW-DIP-8
+part 1B SW-DIP-8
+part 7B SW-DIP-7
+
+# ---- resistors and capacitors (no reference names are printed; named after the chip they stand at) ----
+part R-7C-1 1KOHM
+part R-7C-2 1KOHM
+part R-15B-1 1KOHM
+part R-16E-1 100OHM
+part C-16E-1 470PF
+part R-16E-2 100OHM
+part C-16E-2 680PF
+part R-9C-1 100OHM
+part C-9C-1 1NF
+part R-1D-1 33KOHM
+part C-1D-1 10NF
+part R-15B-2 100OHM
+part C-15B-1 1UF
+part R-13C-1 100OHM
+part C-13C-1 C
+part R-11D-1 100OHM
+part C-11D-1 C
+part R-1D-2 33KOHM
+part C-1D-2 1NF
+part R-7B-1 1KOHM
+part R-7B-2 R
+part R-7B-3 R
+part R-7B-4 R
+part R-7B-5 R
+part R-7B-6 R
+part R-7B-7 R
+part R-1B-1 R
+part R-1B-2 R
+part R-1B-3 R
+part R-1B-4 R
+part R-1B-5 R
+part R-1B-6 R
+part R-1B-7 R
+part R-1B-8 R
+part R-12B-1 R
+part R-12B-2 R
+part R-12B-3 R
+part R-12B-4 R
+part R-12B-5 R
+part R-12B-6 R
+part R-15B-3 R
+part R-15B-4 R
+part R-15B-5 560OHM
+part R-15B-6 680OHM
+note THE U SIGN: a small U standing on a dot of a line, and the same sign upside down hanging under a dot. At circle 75 the U carries a plus sign and the text 560 ohm, and the upside-down sign ends in a ground symbol with the text 680 ohm: so the U is a resistor up to plus and the upside-down sign a resistor down. Each sign is written as one resistor. Type R = no value is printed at that sign.
+note Resistors with no value printed (type R): R-7B-2 to R-7B-7 (only the first U of that column carries 1K), R-1B-1 (a drawn resistor box to a supply bar, no text) and R-1B-2 to R-1B-8 (U signs), R-12B-1 to R-12B-6 (the U and upside-down signs at circles 59, 60, 61), R-15B-3 and R-15B-4 (at circle 95, with a plus sign and a ground symbol but no values).
+note C-13C-1 and C-11D-1: the page prints 4700 at each with no unit. The value is not settled by the drawing, so the type is C (a capacitor with no value). OPEN: the unit of 4700.
+note Pin 1 of every resistor is the end written first below (the supply or driver end is said per part), pin 2 the other; the drawing prints no resistor or capacitor pin numbers. Capacitors: pin 1 the signal end, pin 2 the ground end (C-1D-1: pin 1 at 1D pin 14; C-1D-2: pin 1 at 1D pin 6). No capacitor has a polarity mark.
+
+# ---- gates (pin numbers printed at every gate; boxes are the checked boxes of the card file) ----
+gate 13C/3 other 2,1>3 526 827 61 62
+gate 13C/11 other 12,13>11 527 915 61 62
+gate 13C/8 other 9,10>8 2084 1296 64 61
+gate 13C/6 other 4,5>6 2485 1753 63 58
+gate 13D/6 other 2,4,1,5,3>6 702 901 33 120
+gate 13D/8 other 9,10,12,13,11>8 1140 2205 32 119
+gate 15D/2 not 1>2 526 1003 31 62
+gate 15D/4 not 3>4 290 1590 33 64
+gate 15D/10 not 11>10 557 1886 32 60
+gate 15D/6 not 5>6 703 1986 33 63
+gate 15D/8 not 9>8 1314 1913 34 60
+gate 15D/12 not 13>12 1905 1647 34 62
+gate 16E/6 nand 5,4>6 891 928 32 63
+gate 16E/11 nand 12,13>11 703 1297 32 62
+gate 16E/3 nand 1,2>3 1612 1397 33 62
+gate 18B/11 and 13,12>11 1141 1031 61 63
+gate 18B/3 and 2,1>3 261 1414 62 63
+gate 18B/6 and 4,5>6 1728 1383 63 62
+gate 18B/8 and 10,9>8 261 2294 63 63
+gate 15B/2 not 1>2 994 414 32 62
+gate 15B/12 not 13>12 1169 1106 32 60
+gate 15B/6 not 5>6 1604 1562 32 61
+gate 15B/8 not 9>8 1819 1558 33 61
+gate 15B/4 not 3>4 3184 1231 34 62
+gate 15B/10 not 11>10 2826 1411 34 63
+gate 3D/2 not 1>2 1552 149 33 61
+gate 3D/4 not 3>4 1552 236 33 62
+gate 3D/6 not 5>6 1553 325 33 62
+gate 3D/12 not 13>12 1553 414 33 61
+gate 3D/8 not 9>8 1997 855 32 60
+gate 3D/10 not 11>10 2085 1384 33 60
+gate 3C/6 not 5>6 1553 502 33 62
+gate 3C/4 not 3>4 1554 591 32 60
+gate 3C/2 not 1>2 1569 738 34 62
+gate 3C/12 not 13>12 1527 796 32 63
+gate 3C/10 not 11>10 1555 914 33 61
+gate 3C/8 not 9>8 1555 1001 32 62
+gate 5E/8 other 9,10>8 2085 146 62 63
+gate 5E/6 other 4,5>6 2085 235 63 62
+gate 5E/3 other 1,2>3 2085 323 63 63
+gate 5E/11 other 12,13>11 2086 500 62 62
+gate 3E/11 other 12,13>11 2085 412 63 62
+gate 3E/8 other 9,10>8 2086 589 63 62
+gate 3E/6 other 4,5>6 2086 679 62 60
+gate 3E/3 other 1,2>3 2086 765 62 62
+gate 9C/6 nand 4,5>6 704 1380 41 66
+gate 9C/3 nand 1,2>3 704 1472 44 63
+gate 9C/11 nand 12,13>11 792 2002 35 61
+gate 19C/6 or 4,5>6 556 1648 62 63
+gate 19C/3 or 2,1>3 2084 1707 63 60
+gate 19C/8 or 10,9>8 557 1987 62 63
+gate 18D/12 nand 1,13,2>12 380 1843 30 92
+gate 18D/6 nand 3,5,4>6 380 1961 30 87
+gate 16C/8 and-or-invert 1,13,9,10>8 1113 1858 59 116
+gate 16C/6 and-or-invert 4,5,3,2>6 2485 1574 63 123
+gate 11C/3 other 1,2>3 1910 1894 62 63
+gate 11C/11 other 13,12>11 1910 1984 62 62
+gate 11C/6 other 4,5>6 1910 2073 62 60
+gate 11C/8 other 9,10>8 1909 2159 64 62
+gate 8A/2 not 1>2
+gate 8A/10 not 11>10
+gate 8A/6 not 5>6
+gate 8A/4 not 3>4
+gate 8A/8 not 9>8
+gate 8A/12 not 13>12
+gate 10B/8 not 9>8
+gate 10B/12 not 13>12
+gate 10B/4 not 3>4
+gate 10B/10 not 11>10
+gate 10B/2 not 1>2
+gate 10B/6 not 5>6
+note Gate kinds: 13C, 5E, 3E, 11C are the box with a middle line and an equals-like mark (exclusive OR), written other because the format has no exclusive-OR kind. 13D is the crossed box with four inputs and a fifth wire into the bottom (the strobe, pins 3 and 11), written other. 8A and 10B are each drawn as one block with a diagonal, six numbered pairs. No gate lines are written for the three-state drivers 8097 and 8098 (blocks 17A, 13A, 6A, 15A, 4A, 3B, 5B, 2A).
+note 18B/3 (inputs 2 and 1, output 3, in IDENT CONTROL): the code printed in this symbol reads 16 B, with the same 6 as in the three 16 E symbols and unlike the 8 in the three other 18 B symbols. The photo chip list in the card file has no chip at position 16B, and 18B (7408) has exactly this gate free (the other three symbols use 4,5-6, 13,12-11 and 10,9-8). It is written as a gate of 18B and its three pins are on the inferred line. OPEN: whether the drawing means 16B.
+
+# ---- ADDRESS DECODING ----
+net BA2~: P.34 7C.1
+net BA3~: P.36 7C.3
+net BA4~: P.37 7C.5
+net BA5~: P.38 7C.10
+net BA6~: P.40 7C.12
+net BA7~: P.41 7C.14
+net BA8~: P.42 13C.2
+net BA9~: P.44 13C.12
+net 7C_2: 7C.2 7D.16 R-7C-1.2
+net 7C_4: 7C.4 7D.15
+net 7C_6: 7C.6 7D.14
+net 7C_11: 7C.11 7D.13
+net 7C_13: 7C.13 7D.12
+net 7C_15: 7C.15 7D.11
+net 13C_1: 13C.1 7D.10
+net 13C_13: 13C.13 7D.9
+net GND: 7D.1 7D.2 7D.3 7D.4 7D.5 7D.6 7D.7 7D.8 7C.7
+net +5V: R-7C-1.1 R-7C-2.1 R-15B-1.1
+net MATCH: 7C.9 R-7C-2.2 15D.1
+net 15D_2: 15D.2 13D.1
+net 13C_3: 13C.3 13D.2
+net 13C_11: 13C.11 13D.4
+net BIOXE~: P.11 13D.5
+net H: 13D.3 19A.1
+net DEQL: 13D.6 16E.5 R-16E-1.1
+net 16E_4: R-16E-1.2 16E.4 C-16E-1.1
+net GND: C-16E-1.2
+net 16E_6: 16E.6 19A.2
+net BA1~: P.33 19A.3
+net BA0~: P.32 17A.14
+net A0~: 17A.13 19A.13
+net GND: 17A.15 19A.15
+net INT10~: 19A.14
+net RQIDENT~: 19A.12
+net CW~: 19A.7 15B.13
+net SR~: 19A.6
+net 19A_5: 19A.5 18B.13
+net DR~: 19A.4
+net DMACT~: P.58 R-15B-1.2 18B.12 15B.1
+net DW~: 18B.11
+net DMACT: 15B.2
+net CW: 15B.12
+net INGRANT~: P.9 P.8
+nc 19A.9 19A.10 19A.11
+note 7D: eight levers numbered 1-8 at their right ends. Left ends all on one rail that goes down to a ground symbol and to 7C pin 7. Right end of lever 1 = 7C pin 2, 2 = pin 4, 3 = pin 6, 4 = pin 11, 5 = pin 13, 6 = pin 15, 7 = 13C pin 1, 8 = 13C pin 13. All eight levers are drawn open.
+note 7D, 1B and 7B: the drawing prints lever numbers only (7B: SS1-SS7), no pin numbers of the switch blocks. The pins are placed by the catalogue rule (lever k = pin k and pin 2n+1-k), pin k on the left end; which end of a lever is which pin is NOT read. All switch pins are on the inferred line for that reason.
+note The names DV2 to DV9 (level digit 0) are printed at the left end of the eight switch lines of 7D, where each line leaves the ground rail. They cannot name the rail (eight names on one wire); whether each names the line from the lever to the comparator is not settled by the drawing, so those lines are named after their pins (7C_2 ... 13C_13). OPEN.
+note 1k pull-ups at 7D: a full 1K resistor to a supply bar is drawn only on the line of 7C pin 2. Each of the other seven switch lines (7C pins 4, 6, 11, 13, 15 and 13C pins 1, 13) has a dot with a short stub upward at the same x, and no resistor drawn. OPEN: whether each stub stands for a 1K pull-up of its own. No part is written for them.
+note The lead of R-7C-1 crosses the BA2 line (7C pin 1) with no dot: not joined. The BA lines cross the switch box and the ground rail with no dot.
+note Supply bars: the top ends of R-7C-1, R-7C-2, R-15B-1, R-1B-1 and the far ends of R-1D-1 and R-1D-2 are bare bars with no text; no bar on this page carries a text. They are written on +5V as inferred: each of these resistors pulls a logic line up (7C pin 9 is an open-collector output in the catalogue; switch lines to ground; the timing resistor of a 74123), and +5V is the only positive supply this plug has in the connector file. The U signs with a plus sign (circles 75 and 95) and the U signs with no mark are written on +5V the same way, also inferred.
+note 13D pin 3 (strobe of the first half) and 19A pin 1 carry the letter H. All wire ends marked H on the page are one net H; nothing on the page shows what holds H high. OPEN.
+note 19A: the outputs 2Y0, 2Y1, 2Y2 are short stubs with the names printed in the box and no pin numbers; the pins 9, 10, 11 on the nc line come from those names and the 74155 catalogue file.
+note DEQL: 13D pin 6 goes to 16E pin 5 direct and through 100 ohm to 16E pin 4, with 470 pF from pin 4 to ground (50-80ns printed under it).
+note INGRANT (circle 9) and OUTGRANT (circle 8), both with level digit 0, are joined by one wire with nothing else on it. The net is named INGRANT~, the name at the end the grant comes in.
+note 17A pin 15 goes to a ground symbol; 19A pin 15 carries the text GND.
+
+# ---- DATA REGISTER ----
+net BD0~: P.10 3D.1 4A.3
+net BD1~: P.12 3D.3 4A.5
+net BD2~: P.13 3D.5 4A.7
+net BD3~: P.14 3D.13 4A.9
+net BD4~: P.16 3C.5 4A.11
+net BD5~: P.17 3C.3 4A.13
+net BD6~: P.18 3C.1 3B.11
+net BD7~: P.20 3C.13 3B.13
+net BD8~: P.21 3C.11
+net BD9~: P.22 3C.9
+net D0: 3D.2 5D.3
+net D1: 3D.4 5D.4
+net D2: 3D.6 5D.6
+net D3: 3D.12 5D.14
+net D4: 3C.6 5D.11
+net D5: 3C.4 5D.13
+net D6: 3C.2 1E.13
+net D7: 3C.12 1E.14
+net D8: 3C.10
+net D9: 3C.8
+net CLEAR~: 5D.1 1E.1
+net DW~: 5D.9 1E.9
+net 5D_2: 5D.2 5E.9
+net 5D_5: 5D.5 5E.4
+net 5D_7: 5D.7 5E.1
+net 5D_15: 5D.15 3E.12
+net 5D_10: 5D.10 5E.12
+net 5D_12: 5D.12 3E.9
+net 1E_12: 1E.12 3E.4
+net 1E_15: 1E.15 3E.1
+net 3D_8: 3D.8 5E.10 5E.5 5E.2 3E.13 5E.13 3E.10 3E.5 3E.2
+net DOP~: 3D.9
+net DAT0: 5E.8 4A.2
+net DAT1: 5E.6 4A.4
+net DAT2: 5E.3 4A.6
+net DAT3: 3E.11 4A.10
+net DAT4: 5E.11 4A.12
+net DAT5: 3E.8 4A.14
+net DAT6: 3E.6 3B.12
+net DAT7: 3E.3 3B.14
+net DR~: 4A.1 4A.15 3B.15
+nc 1E.3 1E.4 1E.6 1E.11 1E.2 1E.5 1E.7 1E.10
+note Every BD input line (circles 10-30) has a dot just before the inverter with a small hook going up and to the right that ends open. It is not a part and joins nothing; what it stands for is not known. OPEN.
+note 1E: only pins 1, 9, 13, 12, 14, 15 are printed. Four more stubs are drawn on each side with no numbers and nothing on them; the pins 3, 4, 6, 11 (inputs) and 2, 5, 7, 10 (outputs) on the nc line are the ones left over in the 74174 catalogue file. Which stub is which pin is not read.
+note The second inputs of all eight exclusive-OR gates (5E pins 10, 5, 2, 13 and 3E pins 13, 10, 5, 2) are on one rail from 3D pin 8; 3D pin 9 ends at the name DOP with level digit 0.
+note The wires from 5D and 1E to the first inputs of the exclusive-OR gates cross that rail with no dot.
+
+# ---- CONTROL-STATUS REGISTER ----
+net INTEN~: 13A.12
+net RFT~: 13A.14
+net BD0~: 13A.11
+net BD3~: 13A.13
+net SR~: 13A.15 5B.1 5B.15 6A.1 6A.15
+net CLEAR~: 5C.1 10A.1
+net CW: 5C.9 10A.9
+net D3: 5C.11
+net D6: 5C.3
+net D7: 5C.14
+net D8: 5C.13
+net D9: 5C.6
+net TEST: 5C.10
+net MODEA: 5C.2 5B.6
+net MODEB: 5C.15 5B.10
+net FUNCA: 5C.12 5B.12
+net FUNCB: 5C.7 5B.14
+net ACTIVE: 5B.2
+net STS: 5B.4
+net BD2~: 5B.3
+net BD5~: 5B.5
+net BD6~: 5B.7
+net BD7~: 5B.9
+net BD8~: 5B.11
+net BD9~: 5B.13
+net BD10~: P.24 8A.1 6A.3
+net BD11~: P.25 8A.11 6A.5
+net BD12~: P.26 8A.5 6A.7
+net BD13~: P.28 8A.3 6A.9
+net BD14~: P.29 8A.9 6A.11
+net BD15~: P.30 8A.13 6A.13
+net 8A_2: 8A.2 10A.14
+net 8A_10: 8A.10 10A.11
+net 8A_6: 8A.6 10A.4
+net 8A_4: 8A.4 10A.13
+net 8A_8: 8A.8 10A.6
+net 8A_12: 8A.12 10A.3
+net 10A_15: 10A.15 10B.9
+net 10A_10: 10A.10 10B.13
+net 10A_5: 10A.5 10B.3
+net 10A_12: 10A.12 10B.11
+net 10A_7: 10A.7 10B.1
+net 10A_2: 10A.2 10B.5
+net HAS: 10B.8 R-7B-1.2 7B.14 6A.2
+net SOP~: 10B.12 R-7B-2.2 7B.13 6A.4
+net DOP~: 10B.4 R-7B-3.2 7B.12 6A.6
+net ROP~: 10B.10 R-7B-4.2 7B.11 6A.10
+net FOP~: 10B.2 R-7B-5.2 7B.10 6A.12
+net I1P~: 10B.6 R-7B-6.2 7B.9 6A.14
+net SXB~: 7B.8 R-7B-7.2
+net GND: 7B.1 7B.2 7B.3 7B.4 7B.5 7B.6 7B.7
+net +5V: R-7B-1.1 R-7B-2.1 R-7B-3.1 R-7B-4.1 R-7B-5.1 R-7B-6.1 R-7B-7.1
+nc 5C.4 5C.5
+note 5C: one stub on each side at the top with no number and nothing on it; the pins 4 (input) and 5 (output) on the nc line are the ones left over in the 74174 catalogue file.
+note 7B: seven levers named SS1-SS7. Left ends all on one rail that ends at the text GND. Right end of SS1 = the line 10B pin 8 - 6A pin 2 (HAS), SS2 = 10B pin 12 - 6A pin 4 (SOP), SS3 = 10B pin 4 - 6A pin 6 (DOP), SS4 = 10B pin 10 - 6A pin 10 (ROP), SS5 = 10B pin 2 - 6A pin 12 (FOP), SS6 = 10B pin 6 - 6A pin 14 (I1P), SS7 = the line SXB, which has a U sign and no other driver on the page. All seven levers are drawn open.
+note Each of the six lines from 10B has a U sign on a dot at the 10B end (R-7B-1 to R-7B-6; 1K is printed at the first only) and a net-label diamond below the dot with the name under it: HAS (level digit 1), SOP, DOP, ROP, FOP, I1P (level digit 0). SXB has the U sign R-7B-7.
+note I1P is written as printed: a letter I, the digit 1 and a P, both at 10B pin 6 and at 13C pin 9.
+note SR (level 0) goes to 13A pin 15, to 5B pins 1 and 15 and on down to 6A pins 1 and 15.
+
+# ---- IDENT CONTROL ----
+net INT: 9D.14 9D.2 9D.5 9D.11 9D.9 19C.4
+net GND: 9D.13 9D.15
+net DEQL: 18B.2 9D.6
+net A0~: 18B.1
+net 18B_3: 18B.3 9D.3
+net RQIDENT~: 15D.3
+net 15D_4: 15D.4 9D.10
+net INIDENT~: P.7 9D.1 19C.5
+net 9D_12: 9D.12 16E.12 R-16E-2.1
+net 16E_13: R-16E-2.2 16E.13 C-16E-2.1
+net GND: C-16E-2.2
+net IDR~: 16E.11
+net 9D_4: 9D.4 9C.5 9C.4
+net BIN~: 9C.6 P.15
+net 9D_7: 9D.7 9C.1 R-9C-1.1
+net 9C_2: R-9C-1.2 9C.2 C-9C-1.1
+net GND: C-9C-1.2
+net BCON~: 9C.3 P.23
+net OUTIDENT~: 19C.6 P.6
+note 9D: the name INT (level digit 1) is printed on the wire into pin 14, which goes on by dots to pins 2 and 5 and round the corner to pin 11, and again at the diamond on the output pin 9: one net, the selector holds itself. The ground wire to pin 13 and the wires to pins 3 and 6 cross that rail with no dot.
+note 9D pin 1 = INIDENT (circle 7), pin 15 to a ground symbol; the INIDENT wire crosses the pin 15 wire with no dot and goes on to 19C pin 5.
+note OUT IDENT is printed with a gap at circle 6; written OUTIDENT~. The text at circle 23 is read BCON with level digit 0, the text at circle 15 BIN with level digit 0.
+note 9D pin 12 goes to 16E pin 12 direct and through 100 ohm to 16E pin 13 with 680 pF to ground (70-100ns); 9D pin 7 goes to 9C pin 1 direct and through 100 ohm to 9C pin 2 with 1 nF to ground (70-100ns).
+
+# ---- IDENT READ ----
+net 2A_2: 2A.2 1B.16 R-1B-1.2
+net 2A_4: 2A.4 1B.15 R-1B-2.2
+net 2A_6: 2A.6 1B.14 R-1B-3.2
+net 2A_10: 2A.10 1B.13 R-1B-4.2
+net 3B_2: 3B.2 1B.12 R-1B-5.2
+net 3B_4: 3B.4 1B.11 R-1B-6.2
+net 3B_6: 3B.6 1B.10 R-1B-7.2
+net 3B_10: 3B.10 1B.9 R-1B-8.2
+net GND: 1B.1 1B.2 1B.3 1B.4 1B.5 1B.6 1B.7 1B.8
+net +5V: R-1B-1.1 R-1B-2.1 R-1B-3.1 R-1B-4.1 R-1B-5.1 R-1B-6.1 R-1B-7.1 R-1B-8.1
+net BD0~: 2A.3
+net BD1~: 2A.5
+net BD2~: 2A.7
+net BD3~: 2A.9
+net BD4~: 3B.3
+net BD5~: 3B.5
+net BD6~: 3B.7
+net BD7~: 3B.9
+net IDR~: 2A.1 3B.1
+note 1B: eight levers numbered 1-8 at their right ends. Left ends all on one rail that goes down to a ground symbol. Right end of lever 1 = 2A pin 2, 2 = pin 4, 3 = pin 6, 4 = pin 10, 5 = 3B pin 2, 6 = pin 4, 7 = pin 6, 8 = pin 10. All eight levers are drawn open.
+note The names ID0 to ID7 (level digit 1) are printed at the left end of the eight switch lines of 1B, at the ground rail, the same way as DV2-DV9 at 7D. The lines are named after their pins. OPEN, as at 7D.
+note Pull-ups at 1B: lever 1's line has a drawn resistor up to a supply bar (R-1B-1, no value); each of the other seven lines has a U sign on a dot (R-1B-2 to R-1B-8).
+
+# ---- INITIALIZE ----
+net BMCL~: P.55 18B.4
+net D4: 16E.1
+net CW: 16E.2
+net 16E_3: 16E.3 18B.5
+net CLEAR~: 18B.6 1D.1
+net H: 1D.2 1D.3
+net 1D_14: 1D.14 C-1D-1.1
+net 1D_15: 1D.15 C-1D-1.2 R-1D-1.1
+net +5V: R-1D-1.2
+net INIT~: 1D.4
+net INIT: 1D.13 13C.10 3D.11
+net I1P~: 13C.9
+net INIP~: 13C.8
+net DMAINIT~: 3D.10 P.57
+note 1D first half (80-120 us printed in the box): A = pin 1 from 18B pin 6 (the same wire carries the diamond CLEAR, level 0); B = pin 2 on H, and the H wire goes on round the box to pin 3 at the bottom. 10 nF between pins 14 and 15, 33K from pin 15 to a supply bar. Q-bar pin 4 = INIT level 0, Q pin 13 = INIT level 1.
+
+# ---- TEST ----
+net RACT~: 15B.5
+net 15B_6: 15B.6 R-15B-2.1
+net 15B_9: R-15B-2.2 C-15B-1.1 15B.9
+net GND: C-15B-1.2
+net 15B_8: 15B.8 16C.4
+net TEST: 16C.5 15D.13
+net 15D_12: 15D.12 16C.3
+note TEST: 15B pin 6 through 100 ohm to 15B pin 9, with 1 uF from pin 9 to ground (50-70 us printed). The TEST wire (level 1) has a dot: up to 16C pin 5 and on to 15D pin 13.
+
+# ---- READY ----
+net RDY~: 19C.2
+net XRDY~: 19C.1
+net 19C_3: 19C.3 R-13C-1.1
+net 13C_4: R-13C-1.2 C-13C-1.1 13C.4
+net GND: C-13C-1.2
+net ROP~: 13C.5
+net 13C_6: 13C.6 16C.2
+net READY~: 16C.6
+
+# ---- XBUSY ----
+net XB2: P.59 R-12B-1.2 R-12B-4.1
+net XB1: P.60 R-12B-2.2 R-12B-5.1
+net XB0: P.61 R-12B-3.2 R-12B-6.1
+open R-12B-1.1 R-12B-2.1 R-12B-3.1 R-12B-4.2 R-12B-5.2 R-12B-6.2
+note XBUSY: each of the circles 59 (XB2), 60 (XB1), 61 (XB0), level digit 1, has a dot with a U sign above (R-12B-1, -2, -3) and an upside-down sign below (R-12B-4, -5, -6), then a diamond. The far ends of these six signs carry no plus sign, no ground symbol and no value, so they are on the open line.
+
+# ---- DEVICE CONNECTION ----
+net RDY: P.95 R-15B-3.2 R-15B-4.1 15B.3
+net +5V: R-15B-3.1 R-15B-5.1
+net GND: R-15B-4.2 R-15B-6.2
+net RDY~: 15B.4
+net STS~: P.75 R-15B-5.2 R-15B-6.1 15B.11
+net STS: 15B.10
+net STROBE: 17A.6
+net STR: 17A.7 P.93
+net DAT7: 17A.4
+net DA7: 17A.5 P.91
+net DAT6: 17A.2
+net DA6: 17A.3 P.89
+net GND: 17A.1 15A.1 15A.15 2A.15 13A.1
+net DAT5: 15A.2
+net DA5: 15A.3 P.87
+net DAT4: 15A.12
+net DA4: 15A.11 P.85
+net DAT3: 15A.10
+net DA3: 15A.9 P.83
+net DAT2: 15A.6
+net DA2: 15A.7 P.81
+net DAT1: 15A.4
+net DA1: 15A.5 P.79
+net DAT0: 15A.14
+net DA0: 15A.13 P.77
+net MODEA: 2A.12
+net MODA~: 2A.11 P.73
+net MODEB: 2A.14
+net MODB~: 2A.13 P.71
+net INIP~: 13A.10
+net INI~: 13A.9 P.69
+net FUNC1: 13A.6
+net FUN1: 13A.7 P.67
+net FUNC2: 13A.4
+net FUN2: 13A.5 P.65
+net FUNC3: 13A.2
+net FUN3: 13A.3 P.63
+net GND: P.94 P.92 P.90 P.88 P.86 P.84 P.82 P.80 P.78 P.76 P.74 P.72 P.70 P.68 P.66 P.64 P.62
+note GND TERMINALS is printed as a list, 94-92-90-88-86-84-82-80-78-76-74-72-70-68-66-64-62, with no circles and no wires; the seventeen pins are written on GND from that list.
+note Circle 95 = RDY level 1, with a U sign with a plus sign above (R-15B-3) and an upside-down sign to a ground symbol below (R-15B-4), no values. Circle 75 = STS level 0, with U, plus sign and 560 ohm (R-15B-5) and the upside-down sign to a ground symbol with 680 ohm (R-15B-6).
+note Names at the circles: STR, DA7-DA0, FUN1-FUN3 with level digit 1; MODA, MODB, INI with level digit 0.
+note 17A pin 1, 15A pins 1 and 15 are on one wire to a ground symbol; 2A pin 15 and 13A pin 1 each go to a ground symbol.
+
+# ---- INTERRUPT CONTROL ----
+net READY~: 18D.13 18D.1
+net 18D_12: 18D.12 18D.3
+net RFT~: 18D.6 18D.2 15D.11 19C.10
+net RACT~: 18D.5
+net INIT~: 18D.4
+net DMA_BUSY~: 15D.10 P.56
+net INTEN~: 19E.6 19C.9
+net INT10~: 19C.8 15D.5
+net 15D_6: 15D.6 9C.12 9C.13
+net BI10~: 9C.11 P.27
+net H: 19E.4
+net D0: 19E.2
+net CW~: 19E.3
+net 18B_8: 18B.8 19E.1
+net IDR~: 18B.10
+net CLEAR~: 18B.9
+note 18D: two three-input gates cross-coupled: 18D pin 12 to pin 3, pin 6 to pin 2. The page prints, with an arrow at pin 12: This signal is not always = RFT1.
+note The wire from 18D pin 6 has dots to 15D pin 11, to 19C pin 10 and down to the diamond RFT level 0 (STATUS3). The wire from 19E pin 6 (INTEN level 0, STATUS0) goes up to 19C pin 9; it crosses the RFT wire with no dot and does not meet the wire up to 15D pin 11 (checked in close-up).
+note DMA BUSY is printed with a gap at circle 56 (level digit 0); written DMA_BUSY~.
+note 19E first half: PR pin 4 on H, D pin 2, CK pin 3, CLR pin 1, Q-bar pin 6. Its Q output has the letter Q in the box and no wire or number.
+
+# ---- ACTIVATE ----
+net DMACT: 16C.1 16C.13
+net D2: 16C.9
+net CW: 16C.10
+net 16C_8: 16C.8 19E.10
+net GND: 19E.12 11D.14 12B.1
+net ACTEND~: 19E.11 1D.12
+net 13D_8: 13D.8 19E.13
+net READY~: 13D.9
+net INIT: 13D.10 13D.12 13D.13
+net HAS: 13D.11 1D.9
+net 19E_9: 19E.9 15D.9 1D.10
+net RACT~: 15D.8
+net ACT~: 19E.8 R-11D-1.1
+net 11D_15: R-11D-1.2 C-11D-1.1 11D.15
+net GND: C-11D-1.2
+net H: 1D.11
+net 1D_6: 1D.6 C-1D-2.1
+net 1D_7: 1D.7 C-1D-2.2 R-1D-2.1
+net +5V: R-1D-2.2
+net FUNCB: 11D.3 12B.2
+net FUNCA: 11D.13 12B.14
+net 11D_9: 11D.9 11C.2
+net 11D_10: 11D.10 11C.13
+net 11D_11: 11D.11 11C.4
+net 11D_12: 11D.12 11C.9
+net SOP~: 11C.1
+net FOP~: 11C.12 11C.5 11C.10
+net STROBE: 11C.3 12B.6
+net FUNC1: 11C.11 12B.5
+net FUNC2: 11C.6 12B.4
+net FUNC3: 11C.8 12B.3
+net SXB~: 12B.15
+net XB0: 12B.10
+net XB1: 12B.11
+net XB2: 12B.12 12B.13
+net ACTIVE: 12B.7
+net XRDY~: 12B.9
+nc 11D.1 11D.2 11D.4 11D.5 11D.6 11D.7
+note 19E second half: PR pin 10 from 16C pin 8, D pin 12 to a ground symbol, CK pin 11 = ACTEND level 0, CLR pin 13 from 13D pin 8. Q pin 9 has a dot: up to 15D pin 9 and down and across to 1D pin 10. Q-bar pin 8 = ACT level 0; its wire crosses the pin 9 wire with no dot (checked in close-up), then a dot: up and across through 100 ohm to 11D pin 15 with 4700 to ground (300-500ns).
+note 1D second half (8-12 us printed in the box): A = pin 9 = HAS, B = pin 10, pin 11 on H; 1 nF between pins 6 and 7, 33K from pin 7 to a supply bar; Q-bar pin 12 = ACTEND level 0. Its Q output has the letter Q in the box and no wire or number.
+note 13D second half: pin 9 = READY level 0; pins 10, 12, 13 joined on INIT level 1; the strobe pin 11 comes up from a dot on the HAS wire.
+note 11D: only the half 2G (pin 14, to a ground symbol), 2C (pin 15), 2Y0-2Y3 (pins 9, 10, 11, 12) and the selects B (pin 3) and A (pin 13) are printed. The other half is two stubs on the left and four on the right with no numbers and nothing on them; the pins 1, 2 and 4, 5, 6, 7 on the nc line are the ones left over in the 74155 catalogue file.
+note FOP level 0 runs up a rail to 11C pins 10, 5 and 12; the wires from 11D pins 11 and 12 cross that rail with no dot.
+note STROBE level 1 at 11C pin 3 has a second name under it in brackets: (FUNC0 level 1). ACTIVE has (STATUS 2) under it.
+note 12B: 1G pin 1 to a ground symbol, 2G pin 15 = SXB level 0; pins 12 and 13 joined on XB2.
+note No supply pins of the chips are drawn on this page; none are written.
+
+inferred 7D.1 7D.2 7D.3 7D.4 7D.5 7D.6 7D.7 7D.8 7D.9 7D.10 7D.11 7D.12 7D.13 7D.14 7D.15 7D.16
+inferred 1B.1 1B.2 1B.3 1B.4 1B.5 1B.6 1B.7 1B.8 1B.9 1B.10 1B.11 1B.12 1B.13 1B.14 1B.15 1B.16
+inferred 7B.1 7B.2 7B.3 7B.4 7B.5 7B.6 7B.7 7B.8 7B.9 7B.10 7B.11 7B.12 7B.13 7B.14
+inferred 18B.1 18B.2 18B.3
+inferred R-7C-1.1 R-7C-2.1 R-15B-1.1 R-1D-1.2 R-1D-2.2 R-1B-1.1
+inferred R-7B-1.1 R-7B-2.1 R-7B-3.1 R-7B-4.1 R-7B-5.1 R-7B-6.1 R-7B-7.1
+inferred R-1B-2.1 R-1B-3.1 R-1B-4.1 R-1B-5.1 R-1B-6.1 R-1B-7.1 R-1B-8.1
+inferred R-15B-3.1 R-15B-5.1
+inferred 3C 3D 15D 15B 18B 13C 11C 3E 5E 13D 16E 9C 19C 16C 18D 19E 1D

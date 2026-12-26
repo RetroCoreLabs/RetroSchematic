@@ -1,0 +1,338 @@
+# Card 1080 SMD UNIT CONTROL (NORD-10), sheet 2A80, one drawing page (book page 96), title block "1080/V,F".
+# Read from the page picture 1080-smd-unit-control-files/sources/2A80-p96.png (300 dpi) in enlarged tiles.
+# Names: the small 0 after a name is written as a tilde (ST0~ = ST0 with level digit 0); level digit 1 = no tilde.
+block SMD_UNIT_CONTROL
+page 1
+
+# ---- chips with the type written in the box ----
+part 10A 7485 1512 1047 118 353
+part 8B 7485 2125 1902 116 353
+part 10B 74191 1515 457 88 354
+part 8A 74174 1509 1665 89 353
+part 4A 7445 2131 194 88 324
+part 12C DC1035T 1073 485 89 294
+part 2A 7474 1656 2136 86 176
+part 1-2C VP5 2600 1579 89 176
+part 6-7C VP5 2440 1899 89 174
+
+# ---- chips with no type in the box: type from the printed parts list and the pin numbers ----
+part 4C 74123
+part 14B 74123
+part 12B 7403
+part 2B 7403
+part 12A 7400
+part 14A 7402
+part 6A 7404
+part 6B 7410
+part 4B 7451
+part 18A 75110
+part 18B 75107
+part 16C 75107
+part 18C 75107
+part 16A 75108
+
+# ---- the card's one 0-99 connector (circled numbers) ----
+part P NORD10_IO_CARD
+
+# ---- switch block (dashed box marked 9C, levers 1-3) ----
+part 9C SW-DIP-3
+
+# ---- line receiver input networks (no names printed; named after the receiver they serve) ----
+part R-18B-1 82OHM
+part R-18B-2 82OHM
+part R-18B-3 470OHM
+part R-18B-4 470OHM
+part R-18B-5 2.7KOHM
+part R-18B-6 2.7KOHM
+part R-18B-7 82OHM
+part R-18B-8 82OHM
+part R-18B-9 470OHM
+part R-18B-10 470OHM
+part R-16A-1 82OHM
+part R-16A-2 82OHM
+part R-16A-3 470OHM
+part R-16A-4 470OHM
+part R-16A-5 82OHM
+part R-16A-6 82OHM
+part R-16A-7 470OHM
+part R-16A-8 470OHM
+part R-16C-1 2.7KOHM
+part R-16C-2 2.7KOHM
+part R-16C-3 82OHM
+part R-16C-4 82OHM
+part R-16C-5 470OHM
+part R-16C-6 470OHM
+part R-16C-7 82OHM
+part R-16C-8 82OHM
+part R-16C-9 470OHM
+part R-16C-10 470OHM
+part R-18C-1 82OHM
+part R-18C-2 82OHM
+part R-18C-3 470OHM
+part R-18C-4 470OHM
+
+# ---- other resistors and capacitors ----
+part R-4A-1 1.5KOHM
+part R-8B-1 1KOHM
+part R-H-1 1KOHM
+part C-H-1 10UF
+part C-P-1 10UF
+part C-4C-1 100PF
+part R-4C-1 33KOHM
+part C-4C-2 1000PF
+part C-4C-3 0.1UF
+part R-4C-2 22KOHM
+part C-14B-1 56PF
+part R-14B-1 5.6KOHM
+
+# ---- gates (pin numbers printed at every gate) ----
+gate 12B/3 nand 1,2>3
+gate 12B/6 nand 4,5>6
+gate 12B/8 nand 9,10>8
+gate 12B/11 nand 12,13>11
+gate 2B/6 nand 4,5>6
+gate 12A/3 nand 1,2>3
+gate 12A/11 nand 12,13>11
+gate 14A/1 nor 2,3>1
+gate 6A/2 not 1>2
+gate 6A/4 not 3>4
+gate 6A/6 not 5>6
+gate 6A/8 not 9>8
+gate 6A/10 not 11>10
+gate 6A/12 not 13>12
+gate 6B/12 nand 13,1,2>12
+gate 6B/6 nand 3,4,5>6
+gate 4B/8 and-or-invert 1,13,9,10>8
+
+supply -5V the minus 5 volt line: plug pins 58 and 59, the minus output (pin 10 and 15) of the two VP5 converters 1-2C and 6-7C, and the 2,7k resistors on the USL and SEEKEL lines
+
+note Parts list as printed: 2 pk VP5, 1 7400, 1 7402, 2 7403, 1 7404, 1 7410, 1 7445, 1 7451, 2 7485, 2 74123, 1 74191, 1 7474, 3 75107, 1 75108, 1 75110, 1 DC10-35T, 1 SWITCH, Total: 23 pk. The list has no 74174 line, but 8A is drawn with 74174 written in its box: 24 positions are drawn (the 23 of the list and 8A).
+note Line receivers 18B, 16A, 16C, 18C: no type is written at any of them. The parts list has 3 pk 75107 and 1 pk 75108. 16A is the one pack drawn with a double line after the triangle (the open-collector mark of this drawing style, as on the 7403 gates) and its two outputs go straight to plug pins 22 and 20; the other three are drawn with a plain box round the code. From that 16A is written as the 75108 and 18B, 16C, 18C as 75107. This is worked out, not printed. The two types have the same pins.
+note 18A: no type written; a box with a triangle and plus and minus outputs, pins 1, 2, 3 to 13, 12 and 5, 6, 4, 10 to 8, 9 fit the 75110 (1 pk in the parts list).
+note 12C: DC10-35T is written in the box; the catalogue file is DC1035T.
+note 4C and 14B: no type in the box; pins 1, 2, 3, 4, 13, 14, 15 and 9, 10, 11, 5, 6, 7 fit the 74123 (2 pk in the parts list). 14B has one half drawn.
+note The plug: the card file's connector catalogue has one NORD-10 connector, nord10-io-card-backplane, and it is used here for the pin numbers only. The names printed at circles 4-55 on this page (ST0-ST7, M4, M5, M6, DA0-DA3, US0-US2, MC, TRANSFER, EQUAL, M6C, WRC, RDD, RC, SI, SB7, WD) are not the I/O bus names of that file.
+
+# ---- SERVO CLOCK receiver 18B (pins 1, 2, 4) and write clock driver 18A (pins 1, 2, 3, 13, 12) ----
+net SERCL: P.91 R-18B-1.1 R-18B-3.1
+net SERCL~: P.90 R-18B-2.1 R-18B-4.1
+net GND: R-18B-1.2 R-18B-2.2
+net 18B_1: R-18B-3.2 18B.1
+net 18B_2: R-18B-4.2 18B.2
+net H: 18B.5 18B.6
+net SERC: 18B.4 12B.2 12C.1 14B.2
+net GND: 12C.7
+net DSERC: 12C.11 18A.1 18A.2
+net H: 18A.3
+net WRCL: 18A.13 P.93
+net WRCL~: 18A.12 P.92
+net US: 12B.1
+net WRC~: 12B.3 P.17
+note Every line receiver input pair is drawn the same way: the line from the circle has a dot where an 82 ohm resistor goes to a ground symbol, then a 470 ohm resistor in series to the receiver pin. Resistor pin 1 is the line end, pin 2 the ground, supply or receiver end. The drawing prints no names or pin numbers for the resistors.
+note 18B pins 1 (plus) and 2 (minus): SERCL level 1 to pin 1, level 0 to pin 2. Pins 5 and 6 each on a line marked H.
+note 18A pins 1 and 2 are joined by a bracket with a dot on the DSERC line; pin 3 on H.
+note SERC is printed with level digit 1 at the diamond after 18B pin 4, at 12C pin 1 and at 14B pin 2; the wire from 18B pin 4 also runs down to 12B pin 2.
+
+# ---- UNIT SELECTED receiver 18B (pins 12, 11, 8, 9) ----
+net USL: P.83 R-18B-5.1 R-18B-7.1 R-18B-9.1
+net USL~: P.82 R-18B-6.1 R-18B-8.1 R-18B-10.1
+net -5V: R-18B-5.2
+net +5V: R-18B-6.2
+net GND: R-18B-7.2 R-18B-8.2
+net 18B_12: R-18B-9.2 18B.12
+net 18B_11: R-18B-10.2 18B.11
+net H: 18B.8
+net US: 18B.9
+note USL: besides the 82 and 470 ohm, a 2,7k from the level 1 line up to a bar marked -5V and a 2,7k from the level 0 line down to a bar marked +5V. The same is drawn on the SEEKEL pair.
+
+# ---- READ DATA and READ CLOCK receiver 16A ----
+net RDDL: P.89 R-16A-1.1 R-16A-3.1
+net RDDL~: P.88 R-16A-2.1 R-16A-4.1
+net GND: R-16A-1.2 R-16A-2.2
+net 16A_2: R-16A-3.2 16A.2
+net 16A_1: R-16A-4.2 16A.1
+net US: 16A.5
+net H: 16A.6
+net RDD~: 16A.4 P.22
+net RCL: P.87 R-16A-5.1 R-16A-7.1
+net RCL~: P.86 R-16A-6.1 R-16A-8.1
+net GND: R-16A-5.2 R-16A-6.2
+net 16A_11: R-16A-7.2 16A.11
+net 16A_12: R-16A-8.2 16A.12
+net US: 16A.8
+net RC~: 16A.9 P.20
+note 16A: here the level 1 line goes to the minus input (pin 2, pin 11) and the level 0 line to the plus input (pin 1, pin 12), the other way round from 18B pins 1, 2. Strobe pins 5 and 8 on US level 1, pin 6 on H.
+
+# ---- SEEK END and SECTOR receiver 16C ----
+net SEEKEL: P.85 R-16C-1.1 R-16C-3.1 R-16C-5.1
+net SEEKEL~: P.84 R-16C-2.1 R-16C-4.1 R-16C-6.1
+net -5V: R-16C-1.2
+net +5V: R-16C-2.2
+net GND: R-16C-3.2 R-16C-4.2
+net 16C_1: R-16C-5.2 16C.1
+net 16C_2: R-16C-6.2 16C.2
+net SEEKE: 16C.4 2A.3
+net SECTL: P.81 R-16C-7.1 R-16C-9.1
+net SECTL~: P.80 R-16C-8.1 R-16C-10.1
+net GND: R-16C-7.2 R-16C-8.2
+net 16C_11: R-16C-9.2 16C.11
+net 16C_12: R-16C-10.2 16C.12
+net H: 16C.8 16C.6
+net SECT~: 16C.9 6A.1 12A.1
+open 16C.5
+note 16C pin 5 (the strobe of the half with pins 1, 2, 4) is not drawn at the SEEKE receiver: that half shows only pins 1, 2 and 4. Pin 6 is drawn at the SECT half, on H.
+
+# ---- INDEX receiver 18C (one half drawn) ----
+net INDEXL: P.79 R-18C-1.1 R-18C-3.1
+net INDEXL~: P.78 R-18C-2.1 R-18C-4.1
+net GND: R-18C-1.2 R-18C-2.2
+net 18C_2: R-18C-3.2 18C.2
+net 18C_1: R-18C-4.2 18C.1
+net H: 18C.5
+net INDEX~: 18C.4 10B.11 12A.2
+open 18C.6
+note 18C: pins 2 (minus, level 1 line), 1 (plus, level 0 line), 5 (H) and 4 are drawn. Pin 6, the strobe shared by both halves, is not drawn; the second half (pins 8, 9, 11, 12) is not on the page.
+
+# ---- WRITE DATA driver 18A (pins 5, 6, 4, 10, 8, 9) ----
+net WD: P.16 18A.5 18A.6
+net H: 18A.4 18A.10
+net WDL: 18A.8 P.95
+net WDL~: 18A.9 P.94
+note 18A pins 5 and 6 are joined by a bracket on the WD line from circle 16.
+
+# ---- sector counter 10B and sector compare 10A ----
+net GND: 10B.15 10B.10 10B.9 10B.4 10B.5
+net H: 10B.1
+net SECT: 6A.2 10B.14
+net SC0: 10B.3 10A.10
+net SC1: 10B.2 10A.12
+net SC2: 10B.6 10A.13
+net SC3: 10B.7 10A.15
+net D0: 8A.2 10A.9
+net D1: 8A.5 10A.11
+net D2: 8A.7 10A.14
+net D3: 8A.10 10A.1
+net H: 10A.3
+net CSEC: 10A.6 6B.5 4C.9 C-4C-2.1
+note 10B: pin 15 to a ground symbol; pins 10 and 9 joined to a ground symbol; pins 4 and 5 are the two sides of a small bracket under the box that runs to a ground symbol (4 printed left of the left side, 5 inside the bracket left of the right side).
+
+# ---- seek complete decoder 4A ----
+net S0: 4A.15
+net S1: 4A.14
+net S2: 4A.13
+net SEEKC~: 4C.4 4A.12
+net ST0~: 4A.1 R-4A-1.2 P.4
+net ST1~: 4A.2 P.18
+net ST2~: 4A.3 P.5
+net ST3~: 4A.4 P.19
+net ST4~: 4A.5 P.11
+net ST5~: 4A.6 P.13
+net ST6~: 4A.7 P.14
+net ST7~: 4A.9 P.15
+net +5V: R-4A-1.1
+note The name at 4A pin 14 reads S1 with level digit 1; two small marks stand before the S (specks, not a letter that can be read).
+note 1,5k pull-up: one full resistor from a bare bar down to a dot on the ST0 line. On each of the seven other ST lines (ST1-ST7) a short open-topped stub with a dot on the line is drawn at the same x. OPEN: whether each stub stands for a 1,5k pull-up of its own. No part is written for the stubs.
+note The bar above the 1,5k has no text. The same bar is marked +5V at the 1k of the H line on this page, so R-4A-1 pin 1 is placed on +5V as inferred.
+
+# ---- M6, MC, TRANSFER, data register 8A ----
+net M6~: P.12 6A.9
+net 6A_8: 6A.8 2B.5
+net SEEKC: 4C.13 2B.4
+net M6C~: 2B.6 P.55
+net MC~: P.54 6A.11
+net 6A_10: 6A.10 4B.1 4B.13
+net M5~: P.24 6A.5 14A.3
+net CU~: 12A.11 14A.2
+net 14A_1: 14A.1 4B.10
+net TRANSFER: P.53 4B.9
+net 4B_8: 4B.8 8A.1
+net DA0: P.38 8A.3
+net DA1: P.39 8A.4
+net DA2: P.40 8A.6
+net DA3: P.41 8A.11
+net M4~: P.10 6A.3
+net M4: 6A.4 8A.13 6B.13
+net CU: 6B.1
+net 6A_6: 6A.6 6B.2
+net 6B_12: 6B.12 6A.13
+net 6A_12: 6A.12 8A.9
+net ECOM: 8A.12 2A.1 6B.4
+note 4B: pins 1 and 13 joined by a bracket on the wire from 6A pin 10; pin 10 from 14A pin 1; pin 9 from circle 53. One half of the pack is drawn.
+note M5 level 0 is printed at circle 24 and again at 14A pin 3. At circle 24 the wire has a dot before 6A pin 5 and a branch down to a diamond with no name beside it; it is taken as the M5 level 0 label that 14A pin 3 picks up.
+note The text (Initiate seek) is printed over M4 level 0 at circle 10.
+note 8A: pins 1, 2, 3, 4, 5, 6, 7, 9, 10, 11, 12, 13 are drawn. Pins 14 and 15 (the sixth flip-flop in the 74174 catalogue file) are not on the drawing and are not written.
+note 6B pin 13 is the lower side of a bracket from the dot on the M4 level 1 wire after 6A pin 4.
+
+# ---- seek flip-flop 2A, seek complete one-shot 4C (pins 1, 2, 3, 4, 13, 14, 15) ----
+net H: 2A.2 2A.4
+net SEEKF: 2A.5 6B.3
+net 6B_6: 6B.6 4C.1
+net H: 4C.2 4C.3
+net 4C_14: 4C.14 C-4C-3.1
+net 4C_15: 4C.15 C-4C-3.2 R-4C-2.1
+net +5V: R-4C-2.2
+note 2A: one half of the 7474 drawn (pins 1, 2, 3, 4, 5). Pin 4 is joined to the H line of pin 2 by a wire round the corner of the box, with a dot.
+note 4C lower half: 650 us is printed beside the 0,1 uF (pins 14-15) and the 22k from pin 15 to a bar marked +5V.
+
+# ---- sector equal one-shot 4C (pins 9, 10, 11, 5, 6, 7) ----
+net H: 4C.10 4C.11
+net 4C_6: 4C.6 C-4C-1.1
+net 4C_7: 4C.7 C-4C-1.2 R-4C-1.1
+net +5V: R-4C-1.2
+net GND: C-4C-2.2
+net 4C_5: 4C.5 12B.10
+net CU: 12B.9
+net EQUAL~: 12B.8 P.52
+note 4C upper half: 100 pF between pins 6 and 7, 33k from pin 7 to a bar marked +5V; a 1000 pF from the dot on the CSEC line at pin 9 to a ground symbol.
+note The name at 12B pin 9 reads CU with a small hooked mark after it, not the small circle used for level 0 on this page; read as level 1.
+
+# ---- unit compare 8B and unit number switch 9C ----
+net US0: P.45 8B.10
+net US1: P.47 8B.12
+net US2: P.49 8B.13
+net S0: 8B.9 9C.6 R-8B-1.2
+net S1: 8B.11 9C.5
+net S2: 8B.14 9C.4
+net +5V: R-8B-1.1
+net GND: 9C.1 9C.2 9C.3 8B.15 8B.1
+net H: 8B.3
+net CU: 8B.6 12A.13 12A.12
+note 9C: a dashed box with three levers numbered 1, 2, 3. Left end of each lever on a ground symbol, right end on the line of 8B pin 9 (lever 1), pin 11 (lever 2), pin 14 (lever 3). All three levers are drawn the same, slanted off their right contact. The drawing prints lever numbers only; the pins are placed by the catalogue rule (lever k = pin k and pin 2n+1-k), pin k on the ground end; which end is which pin is NOT read, so every switch pin is on the inferred line. That the block has three levers and no more is what the drawing shows; the parts list says 1 SWITCH and no type.
+note S0, S1, S2 with level digit 1 are printed left of the dashed box, each beside its lever row, with no line drawn to the text. The same names are printed at 4A pins 15, 14, 13. The lever lines (8B pins 9, 11, 14) are joined to 4A pins 15, 14, 13 on that reading of where the text belongs: 4A pins 15, 14, 13 are on the inferred line.
+note US0, US1, US2 (circles 45, 47, 49) go to 8B pins 10, 12, 13; each has a dot and a branch up to a diamond with no name beside it.
+note 1k pull-up: one full resistor from a bare bar down to a dot on the line of 8B pin 9; its lead crosses the US0 line with no dot (not joined). On the lines of 8B pins 11 and 14 a short stub with a dot is drawn at the same x. OPEN: whether each stub stands for a 1k pull-up of its own. No part is written for the stubs. The bar has no text; placed on +5V as inferred.
+note 8B pins 15 and 1 are joined and go to a ground symbol; 12A pins 13 and 12 are joined by a bracket on the wire from 8B pin 6.
+
+# ---- SI and SB7 ----
+net SI: 12A.3 12B.12
+net US: 12B.13 12B.4
+net SI~: 12B.11 P.36
+net GND: 14B.1
+net H: 14B.3
+net 14B_14: 14B.14 C-14B-1.1
+net 14B_15: 14B.15 C-14B-1.2 R-14B-1.1
+net +5V: R-14B-1.2
+net 14B_4: 14B.4 12B.5
+net SB7~: 12B.6 P.26
+note The name at circle 26 is read SB7 with level digit 0; its third sign is shaped like the 7 of ST7 on this page, but a T cannot be ruled out.
+note 14B: 150 ns is printed beside the 56 pF (pins 14-15); the 5,6k goes from pin 15 to a bare bar with no text, placed on +5V as inferred.
+
+# ---- the H line, supplies, converters ----
+net +5V: R-H-1.1
+net H: R-H-1.2 C-H-1.1
+net GND: C-H-1.2
+net -5V: P.58 P.59 C-P-1.2
+net GND: P.56 P.57 C-P-1.1
+net +5V: 1-2C.1 6-7C.1
+net GND: 1-2C.12 1-2C.11 6-7C.12 6-7C.11
+net -5V: 1-2C.10 6-7C.10
+note H: a 1k from a bar marked +5V to the H diamond, and a 10 uF from H to a ground symbol. C-H-1 pin 1 is the flat plate (the H end), pin 2 the U-shaped plate (the ground end); which plate is plus is not printed.
+note Circles 58 and 59 are joined and marked -5V, circles 56 and 57 are joined and marked GND, with a 10 uF between the two wires. C-P-1 pin 1 is the flat plate (the GND wire), pin 2 the U-shaped plate (the -5V wire).
+note VP5 1-2C and 6-7C are drawn alike. Left side: pins 1 and 24 joined by a bracket on a wire marked 5V (no sign printed; written +5V); pins 12 and 13 joined by a bracket to a ground symbol. Right side: pins 11 and 14 joined by a bracket to a ground symbol; pins 10 and 15 joined by a bracket to a wire marked -5V. The catalogue file VP5 has only pins 1, 12, 11 and 10, so pins 24, 13, 14 and 15 cannot be written into the nets; they are read on the drawing (and are in pins.tsv).
+note No supply pins of the TTL chips or of the line receivers and driver are drawn on this page; none are written.
+note R-H-1, C-H-1 and C-P-1 serve no chip position; H stands for the H line, P for the plug.
+
+inferred 9C.1 9C.2 9C.3 9C.4 9C.5 9C.6
+inferred 4A.15 4A.14 4A.13
+inferred R-4A-1.1 R-8B-1.1 R-14B-1.2
+inferred 18B 16C 18C 16A

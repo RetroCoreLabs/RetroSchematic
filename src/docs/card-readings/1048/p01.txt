@@ -1,0 +1,379 @@
+# Card 1048 MAGTAPE CONTROL A (NORD-10), sheet 2A48, card version 1048/IV, one drawing page (book page 62).
+# Read from the page picture 1048-magtape-control-a-files/sources/2A48-p62.png (300 dpi) in enlarged tiles.
+# Names: the small 0 after a name is written as a tilde (WCZ~ = WCZ with level digit 0); level digit 1 = no tilde.
+# A space in a printed name is written as an underscore (WRITE TA = WRITE_TA).
+block MAGTAPE_CONTROL_A
+page 1
+
+# ---- chips ----
+part 9A 8098 454 207 65 362
+part 9B 8098
+part 7A 8098 1470 201 65 365
+part 7B 8098
+part 11A 8098 2125 196 64 368
+part 18A 74175 1121 327 95 363
+part 13C 74175 1801 1628 95 364
+part 16B 7474
+part 16C 74S64 2959 192 64 334
+part 13B 74S64 1413 1689 65 330
+part 2C 74123
+part 4C 74123
+part 11C 7408
+part 2A 7400
+part 19C 7410
+part 4B 7402
+part 7C 7402
+part 9C 7427
+part 11B 7414
+part 5A 7414
+part 18C 7414
+note Types: 74175 (18A, 13C), 7474 (16B) and 74S64 (16C, 13B) are printed at the symbol. Every other type comes from the page's parts list (1 pk 7410, 1 pk 7400, 2 pk 7402, 1 pk 7408, 3 pk 7414, 1 pk 7427, 1 pk 7474, 2 pk 74S64, 2 pk 74123, 1 pk 74175, 5 pk 8098, 20 pk) and the pin numbers at each symbol, which fit that type's catalogue file.
+note The parts list prints 1 pk 74175, but the drawing has 74175 printed in two boxes with two position codes, 18A and 13C. Not settled here.
+note The five 8098 are drawn as four tall boxes. 9A, 7A and 11A are one box each. The box at the left under 9A holds four drivers marked 9B (pins 4-5, 2-3, 10-9, 6-7, enable pin 1 at the top) and, under a line across the box, two drivers marked 7B (pins 14-13, 12-11, enable pin 15 at the bottom). The box under 7A holds four drivers marked 7B (enable pin 1 at the top) and two marked 9B (pins 12-11, 14-13, enable pin 15 at the bottom).
+
+# ---- the card's 0-99 plug (circled numbers) ----
+part P NORD10-CARD-EDGE
+note No connector line: the names printed at circles 10-55 are the card's own (DA0 at 37, DW0 at 29, WCZ at 44 ...), not the bus names of nord10-io-card-backplane.json, so this card does not sit in an I/O bus position. No supply circles are drawn.
+
+# ---- resistors, capacitors, lamps ----
+part R-5A-1 220OHM
+part C-5A-1 10NF
+part R-2C-1 33KOHM
+part C-2C-1 2200PF
+part R-2C-2 15KOHM
+part R-2C-3 1KOHM
+part C-4C-1 1000PF
+part R-4C-1 10KOHM
+part C-4C-2 330PF
+part R-4C-2 10KOHM
+part R-11B-1 220OHM
+part R-11B-2 330OHM
+part R-11A-1 R
+part L-18C-1 LAMP
+part L-18C-2 LAMP
+part L-18C-3 LAMP
+part L-18C-4 LAMP
+note R-11A-1: a resistor with no value printed, drawn below 11A between a bar marked +5V and the label H. It is the pull-up of every input marked H on the page.
+note The page's list of other parts prints: 4 1K, 4 Lamper, 1 15K, 2 10K, 1 33K, 330pF, 1000pF, 2200pF, 3 220 ohm, 3 330 ohm. Drawn on the page: one 1K, four lamps, one 15K, two 10K, one 33K, the three capacitors and a 10nF that is not on the list, two 220 ohm, one 330 ohm, and the resistor with no value. OPEN: where the other 1K, 220 ohm and 330 ohm resistors are.
+note The supply end of R-2C-1, R-2C-2, R-2C-3, R-4C-1, R-4C-2 is a bare bar with no text. The same bar carries the text +5V at R-11A-1, so they are placed on +5V as inferred. The upper end of R-11B-1 is faded in the scan and is placed on +5V as inferred for the same reason (R-11B-2 below it goes to a ground symbol).
+
+# ---- gates ----
+gate 9A/5 other 4>5
+gate 9A/7 other 6>7
+gate 9A/11 other 12>11
+gate 9A/13 other 14>13
+gate 9A/9 other 10>9
+gate 9B/5 other 4>5
+gate 9B/3 other 2>3
+gate 9B/9 other 10>9
+gate 9B/7 other 6>7
+gate 9B/11 other 12>11
+gate 9B/13 other 14>13
+gate 7A/5 other 4>5
+gate 7A/7 other 6>7
+gate 7A/11 other 12>11
+gate 7A/13 other 14>13
+gate 7A/9 other 10>9
+gate 7B/5 other 4>5
+gate 7B/3 other 2>3
+gate 7B/9 other 10>9
+gate 7B/7 other 6>7
+gate 7B/13 other 14>13
+gate 7B/11 other 12>11
+gate 11A/5 other 4>5
+gate 11A/3 other 2>3
+gate 11A/7 other 6>7
+gate 11A/13 other 14>13
+gate 11A/11 other 12>11
+gate 16C/8 and-or-invert 12,13,11,1,3,2,5,6,4,9,10>8
+gate 13B/8 and-or-invert 5,6,4,2,3,1,13,11,12,9,10>8
+gate 11C/3 and 2,1>3
+gate 11C/11 and 12,13>11
+gate 11C/8 and 9,10>8
+gate 11C/6 and 4,5>6
+gate 2A/11 nand 12,13>11
+gate 2A/8 nand 10,9>8
+gate 19C/8 nand 10,11,9>8
+gate 4B/13 nor 11,12>13
+gate 4B/10 nor 8,9>10
+gate 4B/4 nor 6,5>4
+gate 4B/1 nor 3,2>1
+gate 7C/1 nor 2,3>1
+gate 7C/13 nor 12,11>13
+gate 9C/6 nor 4,5,3>6
+gate 9C/12 nor 1,2,13>12
+gate 11B/8 not 9>8
+gate 11B/10 not 11>10
+gate 11B/12 not 13>12
+gate 11B/2 not 1>2
+gate 11B/6 not 5>6
+gate 11B/4 not 3>4
+gate 5A/8 not 9>8
+gate 5A/2 not 1>2
+gate 5A/4 not 3>4
+gate 5A/6 not 5>6
+gate 5A/12 not 13>12
+gate 18C/2 not 1>2
+gate 18C/12 not 13>12
+gate 18C/4 not 3>4
+gate 18C/6 not 5>6
+gate 18C/8 not 9>8
+gate 18C/10 not 11>10
+
+# ---- 9A, and 9B / 7B in the box under it: DA lines to FIS lines ----
+net DA0: P.37 9A.4
+net DA1: P.36 9A.6
+net DA6: P.43 9A.12
+net DA7: P.42 9A.14
+net DA8: P.45 9A.10
+net FIS00~: 9A.5 P.69
+net FIS01~: 9A.7 P.71
+net FIS06~: 9A.11 P.81
+net FIS07~: 9A.13 P.83
+net FIS08~: 9A.9 P.85
+net ENCOM: 9A.15 9A.1 9B.1
+net DA2: P.39 9B.4
+net DA3: P.38 9B.2
+net DA4: P.41 9B.10
+net DA5: P.40 9B.6
+net FIS02~: 9B.5 P.73
+net FIS03~: 9B.3 P.75
+net FIS04~: 9B.9 P.77
+net FIS05~: 9B.7 P.79
+net FRWUC: 7B.14
+net FRWUC~: 7B.13 P.93
+net FREWC: 7B.12
+net FREWC~: 7B.11 P.87
+net GND: 7B.15
+net GND: P.68 P.70 P.80 P.82 P.84 P.72 P.74 P.76 P.92 P.86
+note 9A pins 14 and 13 are blurred on the scan (they read as "14" and "13" only with the pinout beside them); the other eight numbers of 9A are clear.
+note Ground rail right of the FIS circles: circles 68, 70, 80, 82, 84, 72, 74, 76, a circle printed 77, 92 and 86, down to a ground symbol. The circle printed 77 on the rail is NOT written: 77 is also printed on the FIS04 line of 9B pin 9, and a plug pin cannot be both. OPEN: which number the rail circle between 76 and 92 really is.
+note Each FIS line and each of DA2-DA5 carries an open diamond (the name goes on elsewhere on the page).
+
+# ---- 18A ----
+net T3~: 18A.1
+net WCZ: 18A.4
+net 18A_2: 18A.2 18A.5
+net 18A_7: 18A.7 18A.12
+net LWD: 18A.10 7A.10
+net CL: 18A.9
+note 18A is drawn as three stacked parts. The wire from pin 2 goes right, down and back along the dividing line to the small box marked 5 on the left side; the wire from pin 7 goes the same way to the small box marked 12. Pins 3, 6, 11, 13, 14, 15 are not on the drawing.
+
+# ---- 7A, and 7B / 9B in the box under it: DW lines to FIS lines ----
+net DW0: P.29 7A.4
+net DW1: P.27 7A.6
+net DW6: P.35 7A.12
+net DW7: P.34 7A.14
+net FIS07~: 7A.5
+net FIS06~: 7A.7
+net FIS01~: 7A.11
+net FIS00~: 7A.13
+net FIS08~: 7A.9
+net ENCOM~: 7A.15 7A.1 7B.1
+net DW5: P.31 7B.4
+net DW4: P.32 7B.2
+net DW3: P.28 7B.10
+net DW2: P.33 7B.6
+net FIS02~: 7B.5
+net FIS03~: 7B.3
+net FIS04~: 7B.9
+net FIS05~: 7B.7
+net WSWCP: 9B.12
+net FSWCP~: 9B.11 P.91
+net FCCKP: 9B.14
+net FCCKP~: 9B.13 P.89
+net GND: 9B.15 P.90 P.88
+note The name at circle 35 (7A pin 12) is written DW6: its last digit can be read as 5 or 6 on the scan, DW5 is printed clearly at circle 31, and the two are different wires.
+note The FIS lines are driven by 9A/9B (enable ENCOM) and by 7A/7B (enable ENCOM~): two three-state drivers on each line, joined by name (open diamonds on both).
+note WSWCP (9B pin 12) and FSWCP (4B pin 10) are printed with different first letters and are kept as two signals. OPEN: whether they are one wire.
+
+# ---- 11A ----
+net GND: 11A.1 11A.12 11A.15
+net DA12: P.49 11A.4
+net DA13: P.48 11A.2
+net DA14: P.51 11A.6
+net MCLP: 11A.14
+net FSLT0~: 11A.5 P.63
+net FSLT1~: 11A.3 P.65
+net FSLT2~: 11A.7 P.67
+net FMCLP~: 11A.13 P.95
+net SL~: 11A.11 P.12
+net GND: P.62 P.64 P.66
+note Circle 12 carries two names, SL with level 0 and under it SHTE with level 0. The net is called SL~.
+note Ground column right of 11A: circles 62, 64, 66 and a fourth circle that is also printed 64. The fourth is NOT written. OPEN: its real number.
+
+# ---- 16C ----
+net DCL: 16C.12 16C.13 16C.1
+net WRITE: 16C.11 16C.6
+net CL: 16C.3
+net READ: 16C.2
+net FB~: 16C.5
+net GND: 16C.4 16C.10 16C.9
+net PL~: 16C.8 P.13
+note 16C: the top wire is a loop from the DCL line of pin 13 up to the pin above it; that pin's number is a blot. It is written as pin 12, the only pin left in the four-input group (1, 11, 12, 13). The lowest group: the number 9 is printed with no wire visible, a short stub rises from the dot on the GND line of the pin below, whose number is smudged (read as 10). Pins 12, 9 and 10 are on the inferred line.
+
+# ---- small gates, top right ----
+net WRITE~: 5A.9
+net WRITE_TA: 5A.8 P.15
+net DATA_READY~: P.53 11B.13
+nc 11B.12
+net FB~: 11C.2
+net WRITE: 11C.1
+net SEL1: 11C.3 P.11
+net WCZ~: P.44 11B.1
+net WCZ: 11B.2 4B.12
+net DMA~: 4B.11
+net 4B_13: 4B.13 P.10
+net +5V: R-11A-1.1
+net H: R-11A-1.2
+note 11B pin 12 ends at the text N.C.
+note Circle 11 carries two names, SEL1 with level 1 and SEL2 with level 1. The net is called SEL1. The pin numbers 1 and 3 of this 11C gate are smudged.
+note 4B_13 is printed M2 with a star and level 0 at circle 10, with the text (To 1014). It is named after its driver so that it does not join M2~ of circle 8, which is another wire.
+note DMA~ at 4B pin 11 is printed DMA with level 0; the output of 13C is printed DMA1 with level 0. Kept as two signals as printed. OPEN: whether they are one wire.
+
+# ---- 16B ----
+net ENCOM: 16B.13
+net CL~: 16B.11
+net FB~: 16B.12 16B.8
+net FB: 16B.9
+net H: 16B.10 16B.2 16B.4
+net ST: 16B.1
+net T3~: 16B.3
+net ENCOM~: 16B.6
+net ENCOM: 16B.5
+net ENCOM~: 2A.12 2A.13
+net 2A_11: 2A.11 P.5
+note 2A_11 is printed ENCOM with level 1 at circle 5. It is the output of 2A pin 11; ENCOM is also the output of 16B pin 5 (with an open diamond). Joining them would tie two outputs together, so the wire to circle 5 is named after its driver. OPEN: which of the two feeds 9A, 9B and 16B pin 13.
+
+# ---- 19C, 5A, lamps ----
+net DCL: 19C.10
+net FB~: 19C.11
+net WCZ~: 19C.9
+net DWC~: 19C.8 5A.5 P.46 P.20
+net IRQ: 5A.6 P.26
+note DWC~: circle 46 is printed DWC with level 0 and circle 20 DCS with level 0; both are on the output wire of 19C pin 8.
+note 5A pin 6 at circle 26: the number is smudged and can be read as 5 or 6; the input of the same gate is a clear 5.
+net ENCOM~: 18C.3
+net WRITE~: 18C.5
+net READ~: 18C.9
+net CL~: 18C.11
+net 18C_4: 18C.4 L-18C-1.1
+net 18C_6: 18C.6 L-18C-2.1
+net 18C_8: 18C.8 L-18C-3.1
+net 18C_10: 18C.10 L-18C-4.1
+net GND: L-18C-1.2 L-18C-2.2 L-18C-3.2 L-18C-4.2
+note Four lamps (circle with a cross), one on each of 18C pins 4, 6, 8, 10, the other ends on one rail to a ground symbol. No pin numbers printed: pin 1 = the gate end, pin 2 = the ground end.
+
+# ---- READ0 gates, clock inverters ----
+net READ~: 11B.9 11B.11
+net WRITE_CORE: 11B.8 P.55
+net READ_TA: 11B.10 P.17
+note Circle 55 carries WRITE CORE with level 1 and under it the text WRITE 1022. The wires at 11B pins 11 and 10 are faded near the gate.
+net CL~: P.19 18C.1
+net CL: 18C.2
+net DCL~: P.21 18C.13
+net DCL: 18C.12
+
+# ---- start, 2C ----
+net START: P.30 R-5A-1.1
+net 5A_1: R-5A-1.2 C-5A-1.1 5A.1
+net GND: C-5A-1.2
+net 5A_2: 5A.2 7C.3 5A.3 2C.1
+net ST: 5A.4
+net 7C_2: P.6 7C.2
+net ST0: 7C.1
+note 7C_2: circle 6 is printed MC with a small digit that can be read as 0 or 2, and has an open diamond with no name. It is NOT joined to MC~ of circle 47 because that digit is not settled. OPEN.
+note ST0 is printed S T and a third sign that is 0 or the letter O, then level 1, at 7C pin 1 and at 13C pin 1. ST with level 1 (5A pin 4, 16B pin 1) is another signal.
+net MCLP~: 2C.2 2C.12
+net T1~: 2C.4
+net 2C_15: 2C.15 R-2C-1.1
+net +5V: R-2C-1.2
+net H: 2C.3
+net 2C_6: 2C.6 C-2C-1.1
+net 2C_7: 2C.7 C-2C-1.2 R-2C-2.1
+net +5V: R-2C-2.2
+net MCLP: 2C.5
+net H: 2C.10 2C.11
+net MC~: P.47 2C.9 R-2C-3.2
+net +5V: R-2C-3.1
+note 2C, half with pins 1, 2, 3, 4, 15: text 200nsec at pin 4; 33K from pin 15 to the bar; no capacitor and no pin 14 drawn. Half with pins 9, 10, 11, 5, 12, 6, 7: text 10 usec in the box; 2200pF between pins 6 and 7, 15K from pin 7 to the bar; 1K from the MC line of pin 9 to a bar.
+
+# ---- 4C ----
+net 4C_6: 4C.6 C-4C-1.1
+net 4C_7: 4C.7 C-4C-1.2 R-4C-1.1
+net +5V: R-4C-1.2
+net T2~: 4C.12
+net T1~: 4C.10
+net GND: 4C.9 4C.1
+net H: 4C.11 4C.3
+net 4C_14: 4C.14 C-4C-2.1
+net 4C_15: 4C.15 C-4C-2.2 R-4C-2.1
+net +5V: R-4C-2.2
+net T3~: 4C.4
+net T2~: 4C.2
+note 4C, half with pins 9, 10, 11, 12, 6, 7: text 3 usek, 1000pF between pins 6 and 7, 10K from pin 7 to the bar. Half with pins 1, 2, 3, 4, 14, 15: text 1 usec, 330pF between pins 14 and 15, 10K from pin 15 to the bar.
+
+# ---- 13B, 7C, 11C, 11B, 13C ----
+net DA3: 13B.5 13B.6 13B.10 11C.13
+net FWENS~: P.57 13B.4
+net FONLS~: P.59 13B.2 13B.3
+net DA2: 13B.1 13B.13 13B.9
+net FBUTS: 13B.11 13B.12
+net 13B_8: 13B.8 13C.13
+net GND: P.56 P.58
+note 13B: one wire marked "11, 12" carries FBUTS to both pins. The pin joined to pin 1 by a bracket on the DA2 line has a number that reads 11 or 13; it is written 13, the only pin left in the four-input group, and is on the inferred line.
+note On the lines of circles 57 and 59, left of 13B, a short line crosses each wire with a cup or arch sign at its ends: one cup above the line of 57, an arch and a cup facing each other between the two lines, an arch below the line of 59. They look like places for wire links, drawn open. Not written as parts. OPEN: what they are. FONLS carries the text (on line).
+net DA4: 7C.12
+net DA5: 7C.11
+net 7C_13: 7C.13 13C.4 11C.12 11C.9
+net 11C_11: 11C.11 13C.5 11B.5
+net 11B_6: 11B.6 11C.10
+net 11C_8: 11C.8 13C.12
+net ST0: 13C.1
+net T1~: 13C.9
+net DMA1~: 13C.3
+net WRITE~: 13C.6
+net WRITE: 13C.7
+net READ~: 13C.11
+net READ: 13C.10
+net LEG~: 13C.14
+net LEG: 13C.15
+note The wire down from 7C pin 13 has dots at the line to 13C pin 4 and at 11C pin 12, then crosses the DA3 line to 11C pin 13 and the wire from 11C pin 11 to 11B pin 5 with no dot (not joined) and ends at 11C pin 9.
+note 13C outputs: each has a small 0 or 1 inside the box edge and the pin number outside. 0 6, 1 7, 0 11, 1 10, 0 14, 1 15 are clear. The first, marked 0 and named DMA1 with level 0, has a number that cannot be read; it is written as pin 3 (the inverted output of the first flip-flop, as the other 0 outputs are) on the inferred line. Pin 2 is not on the drawing.
+
+# ---- right-hand NOR gates ----
+net TEST: P.22 9C.4
+net LEG~: 9C.5
+net T2~: 9C.3 4B.8 4B.6 4B.3
+net FCCKP: 9C.6
+net M1~: P.7 4B.9
+net FSWCP: 4B.10
+net M2~: P.8 4B.5
+net FREWC: 4B.4
+net M3~: P.9 4B.2
+net FRWUC: 4B.1
+note Circle 8 carries the text (from 1013). The 4B gate at circle 9 is badly faded: the input number 3, the output number 1 and the names T2 (level 0), M3 and FRWUC are there, the wire from circle 9 and the lower input number are gone. 4B pin 2 is the only pin left of that gate and is on the inferred line.
+net WCZ: 11C.4
+nc 11C.5 11C.6
+note 11C pin 5 comes from the text N.C. and pin 6 ends at the text N.C.
+
+# ---- bottom row ----
+net GND: P.60
+net FBUTS~: P.61 R-11B-1.2 R-11B-2.1
+net +5V: R-11B-1.1
+net GND: R-11B-2.2
+open 11B.3 11B.4
+note The 11B inverter from FBUTS~ (circle 61) to FBUTS: the numbers printed at it read 11 at the input (with a sign like a 4 above it) and 10 at the output, the same numbers as the 11B gate from READ~ to circle 17, where they are clear. A pin cannot be on two wires. The one gate of 11B not used elsewhere on the page is 3 to 4; its pins are left OPEN and are in no net. So FBUTS~ has no gate input and FBUTS no driver in this reading. The text 220 ohm is printed twice beside R-11B-1 (the print is doubled there).
+net FCCKP: 2A.10
+net WRITE: 2A.9
+net SIMWCL~: 2A.8 P.4
+net T3~: 9C.1
+net MC~: 9C.2
+net LEG: 9C.13
+net 9C_12: 9C.12 5A.13
+net SB5~: 5A.12 P.25
+note The 9C gate to 5A pin 13 is faded and its T3 name is printed twice, one above the other. The name at pin 2 reads MC or MO with level 0; it is put on MC~ as inferred (there is no other name like it on the page).
+note No supply pins of the chips are drawn on this page; none are written.
+
+inferred 16C.12 16C.9 16C.10 13B.13 13C.3 4B.2 9C.2
+inferred R-2C-1.2 R-2C-2.2 R-2C-3.1 R-4C-1.2 R-4C-2.2 R-11B-1.1

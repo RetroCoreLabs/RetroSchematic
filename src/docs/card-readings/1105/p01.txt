@@ -1,0 +1,236 @@
+# Card 1105 CALCOMP PLOTTER/900 (NORD-10), sheet 4A05, one drawing page (book page 120), title block "1105 B".
+# Read from the page picture 1105-calcomp-plotter-900-files/sources/4A05-p120.png (300 dpi) in enlarged tiles.
+# Names: the small 0 after a name is written as a tilde (BA1~ = BA1 with level digit 0); level digit 1 = no tilde.
+block CALCOMP_PLOTTER_900
+page 1
+
+# ---- chips (type printed in the box) ----
+part 10D 74155 344 240 89 293
+part 1D 74S157 1193 155 88 354
+part 7A 8160 339 650 90 528
+part 10A 8160 335 1324 89 528
+part 9C 7474
+part 4B 8097 1807 804 59 353
+part 4A 8097 2606 1307 59 352
+part 7B 8098 1801 1303 60 352
+part 12D 8098 1797 1802 60 353
+part 12B 74175 2346 543 89 382
+part 11C 74123
+part 16A 8831
+part 14A 8831
+part 12A 8831
+part 16D 8820A
+
+# ---- gate packs (no type at the symbols; types from the printed parts list) ----
+part 1B 7408
+part 6C 7408
+part 1C 7432
+part 4C 74132
+part 1A 7438
+
+# ---- the card's one 0-99 connector (circled numbers) ----
+part P NORD10_IO_CARD
+connector P nord10-io-card-backplane the circled numbers: bus pins 6-55 and the card's own plug pins 75-95 (the plotter lines)
+
+# ---- the two dashed boxes with 16 numbered pins ----
+part 8D SW-DIP-8
+part 4D SW-DIP-8
+
+# ---- resistors and capacitors (no names printed) ----
+part R-7A-1 1KOHM
+part R-16A-1 1KOHM
+part R-8D-1 1KOHM
+part R-4D-1 1KOHM
+part R-11C-1 10KOHM
+part R-11C-2 22KOHM
+part C-11C-1 510PF
+part R-16D-1 330OHM
+part C-1B-1 1000PF
+part C-1A-1 470PF
+part C-6C-1 1000PF
+
+# ---- gates (pin numbers printed at every gate) ----
+gate 1B/3 and 1,2>3
+gate 1B/6 and 4,5>6
+gate 1B/11 and 12,13>11
+gate 6C/8 and 9,10>8
+gate 6C/11 and 12,13>11
+gate 6C/3 and 1,2>3
+gate 6C/6 and 4,5>6
+gate 1C/3 or 1,2>3
+gate 1C/6 or 4,5>6
+gate 4C/6 nand 4,5>6
+gate 4C/8 nand 9,10>8
+gate 4C/3 nand 1,2>3
+gate 1A/3 nand 1,2>3
+
+note Parts list as printed: 2 pk 7408, 1 pk 7432, 1 pk 7438, 1 pk 7474, 1 pk 74123, 1 pk 74132, 1 pk 74155, 1 pk 74S157, 1 pk 74175, 2 pk 8097, 2 pk 8098, 2 pk 8160, 1 pk 8820A, 3 pk 8831, 1 pk 1K 16pins; 21 pk, 40 Term. Loose parts: 2 stk 1K, 1 stk 10K, 1 stk 22K, 1 stk 330 ohm, 1 stk 470pF, 1 stk 510pF, 2 stk 1000pF. The 20 chip positions read on the page plus the 1K pack make 21.
+note Gate types: the AND symbols at 1B and 6C (2 pk 7408), the OR symbols at 1C (1 pk 7432), the small boxes with a bar at the top right and the bottom left at 4C (1 pk 74132, the only two-input NAND pack in the list) and the pointed symbol at 1A (1 pk 7438). All printed pin numbers fit the shared 7400-family pinout.
+note 16D: 8820A is printed at the first half. The printed pins fit the catalogue file 8820 (1 IN-1, 3 IN+1, 4 STROBE1, 6 OUT1; 13 IN-2, 11 IN+2, 10 STROBE2, 8 OUT2). The type is written as printed.
+note 8831 is printed at the first half of 16A only; 14A and 12A are drawn with the same symbol (parts list: 3 pk 8831).
+
+# ---- REGISTER DECODE (10D) ----
+net BA1~: P.33 10D.3
+net BBA0~: 4B.3 10D.13 1D.6
+net GND: 10D.15 10D.14
+net DEDEQL~: 4C.3 10D.2
+net H: 10D.1
+net BAINT~: 10D.12 12D.12
+net CW~: 10D.7 9C.3 9C.11 1C.4
+net RS~: 10D.6 4B.15 12D.1
+net DW~: 10D.5 12B.9
+net DR~: 10D.4 7B.1
+nc 10D.9 10D.10 10D.11
+note 10D: pins 9, 10 and 11 are short stubs with their numbers printed. Pins 3 and 13 enter at the top of the box.
+note GRANT~ (circles 9 and 8): one wire with the name on it between the two circles, nothing else on the card.
+net GRANT~: P.9 P.8
+
+# ---- IDENT / INTERRUPT (1D, 1B, 1C, 1A, 4C) ----
+net TINT: 1D.12 1D.2 1D.5 1D.11 1D.14 1C.1
+net GND: 1D.3 1D.15
+net DEQL: 7A.9 10A.9 R-7A-1.2 1D.10 6C.4 6C.5 4C.1
+net 1B_6: 1B.6 1D.13
+net 1D_4: 1D.4 1B.12 1B.13 4C.4
+net 1B_11: 1B.11 C-1B-1.1 4C.5
+net GND: C-1B-1.2
+net IDR~: 4C.6 6C.12 4A.1 4A.15
+net INPUT: 1D.7 7B.12
+net 1D_9: 1D.9 4C.10 4C.9
+net CON~: 4C.8 7B.15
+net INIDENT~: P.7 1D.1 1C.2
+net OUTIDENT~: 1C.3 P.6
+net BAINT: 12D.11 1B.4
+net INTEN: 9C.6 1B.1
+net RFT: 9C.9 1B.2 11C.9
+net 1B_3: 1B.3 1B.5 1A.1 1A.2 C-1A-1.1
+net GND: C-1A-1.2
+net BINT10~: 1A.3 P.27
+note 1D: pin 3 carries the printed text GND; pin 15 goes to a ground symbol; pin 1 (below the box) goes down to the INIDENT~ wire at a dot.
+note 1D pin 4 goes to 1B pins 12 and 13 (two dots) and from the upper dot up, right and down to 4C pin 4. 1B pin 11 goes to 4C pin 5, with 1000pF to ground at a dot on the way.
+note 1B pin 3: a dot, from it up to 1B pin 5, and right, then down to a dot: from that dot right to 1A pins 1 and 2 (joined at a dot) and down through 470pF to ground.
+
+# ---- DEVICE SELECT (7A, 10A, 8D, 6C, 4C) ----
+net DN2~: 8D.1 7A.1 R-8D-1.2
+net DN3~: 8D.2 7A.3
+net DN4~: 8D.3 7A.5
+net DN5~: 8D.4 7A.10
+net DN6~: 8D.5 7A.12
+net DN7~: 8D.6 7A.14
+net DN8~: 8D.7 10A.1
+net DN9~: 8D.8 10A.3
+net BA2~: P.34 7A.2
+net BA3~: P.36 7A.4
+net BA4~: P.37 7A.6
+net BA5~: P.38 7A.11
+net BA6~: P.40 7A.13
+net BA7~: P.41 7A.15
+net BA8~: P.42 10A.2
+net BA9~: P.44 10A.4
+net BIOXE~: P.11 10A.5
+net GND: 7A.7
+net GND: 10A.6 10A.10 10A.11 10A.12 10A.13 10A.14 10A.15 10A.7
+net GND: 8D.16 8D.15 8D.14 8D.13 8D.12 8D.11 8D.10 8D.9
+net +5V: R-7A-1.1 R-8D-1.1
+net 6C_6: 6C.6 C-6C-1.1 4C.2
+net GND: C-6C-1.2
+note DEQL: 7A pin 9 and 10A pin 9 are joined by one wire (down the page from the dot at 7A pin 9), with one 1K to a supply bar and the name DEQL with level digit 1.
+note 10A: pins 6, 10, 11, 12, 13, 14 and 15 all go to one rail on the left of the box, which goes down to pin 7 and a ground symbol.
+note DEQL goes to 6C pins 4 and 5 (two dots) and from the upper dot up, right and down to 4C pin 1. 6C pin 6 goes to 4C pin 2, with 1000pF to ground at a dot on the way. 4C pin 3 is DEDEQL~.
+note 8D: a dashed box with the position code 8D over it. Pins 16 to 9 are printed down its left side, each on a wire to the ground rail; pins 1 to 8 are printed on the wires that leave its right side to DN2~ ... DN9~. Inside, each row is two dots. The two dots are joined by a line in the rows 13-4 (DN5~) and 10-7 (DN8~); the other six rows are open. The pin pairs fit the catalogue rule of an 8-lever switch block (lever k = pin k and pin 17-k). OPEN: whether the part is a switch block or a strap field; the parts list names no part for it.
+note The name at 8D pin 5 is smudged; it is read DN6~ from its place between DN5~ and DN7~ and from 7A pin 12, where DN6 is clear.
+note The wire to 8D pin 14 stops a little short of the dashed box; it is read as joined, like the other seven.
+note 1K at the switch blocks: one 1K resistor to a supply bar is drawn on the DN2~ wire (at 8D) and one on the ID0~ wire (at 4D). The text MOTSTANDS-PAKKE (resistor pack) stands under and between the two, and the parts list has "1 pk 1K 16pins" beside "2 stk 1K" (the two single 1K: at DEQL and at H). No pin number and no position of the pack is printed. OPEN: the pack's position and pins, and whether each of the other wires DN3~ ... DN9~ and ID1~ ... ID7~ has a 1K of the pack; no resistor and no stub is drawn on them. The two drawn resistors are written as R-8D-1 and R-4D-1.
+note The supply ends of the 1K, 10K and 22K resistors are bare bars with no text. The same bar carries the text 5V at 16D pin 11, so they are placed on +5V as inferred.
+
+# ---- CONTROL WORD (9C, 6C, 1C) ----
+net CL~: 6C.8 6C.13 6C.1
+net 6C_11: 6C.11 9C.4
+net BBD0~: 4B.5 9C.2 12B.4
+net INTEN~: 9C.5 4B.12
+net H: 9C.1 9C.13
+net BBD2~: 4B.7 9C.12 12B.12
+net RFT~: 9C.8 4B.14
+net 6C_3: 6C.3 9C.10
+net OPC~: 11C.4 6C.2
+net BBD4~: 4B.9 1C.5
+net 1C_6: 1C.6 6C.9
+net BMC2~: P.55 6C.10
+note 9C, upper half: pin 5 carries INTEN with level digit 0 and pin 6 INTEN with level digit 1, as printed. Lower half: pin 8 RFT with 0, pin 9 RFT with 1.
+note BMC2~: the name at circle 55 is read letter by letter as BMC2 with level digit 0; the fourth sign has the round top of a 2 and is not drawn like the L of CL or DEQL on this page. The connector catalogue names pin 55 BMCL.
+
+# ---- BUS RECEIVERS AND DRIVERS (4B, 7B, 12D, 4A) ----
+net BA0~: P.32 4B.2
+net BD0~: P.10 4B.4 4B.11 7B.3 4A.9
+net BD1~: P.12 12B.5 7B.5 4A.11
+net BD2~: P.13 4B.6 7B.7 4A.13
+net BD3~: P.14 12B.13 4B.13 7B.9 4A.3
+net BD4~: P.16 4B.10 12D.3 4A.5
+net BD5~: 4A.7 P.17
+net GND: 4B.1 12D.15
+net C1: 12B.3 7B.2 16A.4 16A.6
+net C2: 12B.6 7B.4 16A.12 16A.10
+net C3: 12B.11 7B.6 14A.4 14A.6
+net C4: 12B.14 7B.10 14A.12 14A.10
+net BINPUT~: 7B.11 P.15
+net H: 7B.14 12B.1
+net BCON~: 7B.13 P.23
+net RDY~: 16D.8 12D.2
+note BD0~ ... BD4~: the wires that end in the name with an open diamond and the wires at the circles 10, 12, 13, 14, 16 carry the same name and level and are one signal each (bus receiver inputs and bus driver outputs).
+note 4B: pin 1 to a ground symbol, pin 15 to RS~. 12D: pin 15 to a ground symbol, pin 1 to RS~. 7B: pin 1 DR~, pin 15 CON~. 4A: pins 1 and 15 joined at two dots to IDR~.
+note 12D: only pins 2, 3, 12, 11, 15 and 1 are drawn. 12B: pins 2, 7, 10 and 15 are not drawn.
+
+# ---- IDENT CODE (4D, 4A) ----
+net ID0~: 4D.16 4A.10 R-4D-1.2
+net ID1~: 4D.15 4A.12
+net ID2~: 4D.14 4A.14
+net ID3~: 4D.13 4A.2
+net ID4~: 4D.12 4A.4
+net ID5~: 4D.11 4A.6
+net ID6~: 4D.10 4D.9
+net GND: 4D.1 4D.2 4D.3 4D.4 4D.5 4D.6 4D.7 4D.8
+net +5V: R-4D-1.1
+note 4D: a dashed box like 8D. The code over it is read 4D; its second sign has a tail like a Q. Pins 1 to 8 are printed down the left side, each on a wire to the ground rail; pins 16 to 11 are printed at the right side on the wires to ID0~ ... ID5~. The two dots are joined by a line in the rows 1-16 (ID0~) and 4-13 (ID3~); the rows 2-15, 3-14, 5-12 and 6-11 are open.
+note 4D pins 10 and 9: the wires of ID6~ and ID7~ are joined to each other by a bracket at the right side of the box and have no dot towards pins 7 and 8. Both names end in an open diamond and go nowhere else on the page. The one wire is written ID6~; ID7~ is the second name on it.
+
+# ---- PLOTTER TIMING (11C) ----
+net XPR: 16D.6 11C.2
+net GND: 11C.1
+net H: 11C.3 11C.10 11C.11
+net 11C_15: 11C.15 R-11C-1.2
+net 11C_6: 11C.6 C-11C-1.1
+net 11C_7: 11C.7 C-11C-1.2 R-11C-2.2
+net +5V: R-11C-1.1 R-11C-2.1
+net XC: 11C.5 12A.4 12A.6
+note 11C, upper box (pins 15, 4, 2, 1, 3): only a 10K from pin 15 to a supply bar is drawn; no capacitor and no pin 14. Lower box (pins 6, 7, 10, 9, 5, 11): 510pF between pins 6 and 7, 22K from pin 7 to a supply bar, and the text 3 us.
+note XC: the name at 11C pin 5 and at the inputs of 12A is XC with level digit 1. It is not the plotter line XC1 at circle 95, which is XC1 with level digit 1.
+
+# ---- PLOTTER LINES (16A, 14A, 12A, 16D) ----
+net H: R-16A-1.2 16A.7 14A.7 12A.7 16D.4 16D.10
+net +5V: R-16A-1.1
+net XC1: 16A.3 P.95
+net XC1~: 16A.5 P.94
+net XC2: 16A.13 P.93
+net XC2~: 16A.11 P.92
+net XC3: 14A.3 P.91
+net XC3~: 14A.5 P.90
+net XC4: 14A.13 P.89
+net XC4~: 14A.11 P.88
+net XCS: 12A.3 P.85
+net XCS~: 12A.5 P.84
+net GND: 16A.2 16A.1 16A.15 16A.14 14A.1 14A.2 14A.15 14A.14 12A.2 12A.1
+net 16D_3: P.83 16D.3
+net XPR~: P.82 16D.1
+net 16D_13: 16D.13 R-16D-1.1
+net R-16D-1_2: R-16D-1.2 P.77
+net +5V: 16D.11
+net GND: P.76 P.75
+note H: one 1K from a supply bar to the name H with an open diamond, drawn alone at the top of the page; it is named R-16A-1 after the nearest chip that uses H. H is printed at 10D pin 1, 9C pins 1 and 13, 12B pin 1, 7B pin 14, 11C pins 3, 10 and 11, the pins 7 of 16A, 14A and 12A, and 16D pins 4 and 10.
+note 16A, 14A, 12A: each symbol has one input wire that splits at a dot to two input pins, two output pins to two circles, and two pins under the box joined and taken to a ground symbol. Pin 7 with H is drawn at the first symbol of each chip only. Pin 9 is not drawn anywhere.
+note 16A pin 6 is inferred: the digit at the lower input of the first 16A symbol reads like a 5, and 5 is printed at the lower output of the same symbol. The same place on 14A and 12A is a clear 6, and pin 6 is an input in the catalogue file.
+note 14A pin 10 is inferred: at the lower input of the second 14A symbol only a 1 can be read, the second digit runs into the box line. 12 and 13 are printed at the upper input and output; the same place on the second 16A symbol is a clear 10.
+note 16D_3 is printed XPR with level digit 1 at circle 83. It is an input of line receiver 16D (pin 3) and is NOT the same wire as the signal XPR inside the card, which is the output of 16D pin 6 to 11C pin 2. It is named after its pin so that the two do not merge by name. Circle 82 is XPR with level digit 0, to 16D pin 1.
+note 16D second half: pin 13 through 330 ohm to circle 77 (no name printed at 77); pin 11 to a bar with the text 5V; output pin 8 is RDY~. Circles 76 and 75 each go to a ground symbol and carry no name.
+note No supply pins of the chips are drawn on this page; none are written. No circle 0-3 or 96-99 is drawn.
+
+inferred R-7A-1.1 R-8D-1.1 R-4D-1.1 R-11C-1.1 R-11C-2.1 R-16A-1.1
+inferred 16A.6 14A.10

@@ -1,0 +1,368 @@
+# Card 1035 MEMORY CONTROL (NORD-10), sheet 2A35/II, one drawing page (book page 44).
+# Read from the page picture 1035-memory-control-files/sources/2A35-p44.png (300 dpi) in enlarged tiles.
+# Names: the small 0 after a name is written as a tilde (TRA~ = TRA with level digit 0); level digit 1 = no tilde.
+block MEMORY_CONTROL
+page 1
+
+# ---- chips with the type printed in the box ----
+part 12A 74157 434 595 93 360
+part 15-16A 74154 673 697 93 507
+part 16C 7474
+part 18A 7474
+part 6D 74S74
+part 12D 74123
+part 4D 74S64 2658 749 64 333
+
+# ---- chips with no type at the symbol: type from the printed parts list, the symbol kind and the pin numbers ----
+part 19D 74S64 416 2014 62 331
+part 8D 7430
+part 8B 7430
+part 14C 7432
+part 4C 7425
+part 2B 7402
+part 10D 7402
+part 19B 7402
+part 6C 74S20
+part 6A 7420
+part 4B 7420
+part 14B 7413
+part 2A 7400
+part 6B 7400
+part 8C 7400
+part 10A 74S00
+part 4A 7404
+part 12C 7404
+part 16B 7404
+part 2C 7404
+part 8A 7410
+part 10B 7410
+part 19C 7410
+part 12B 7437
+part 10C 74H51
+
+# ---- the card's edge plug (circled numbers) ----
+part P NORD10-CARD-EDGE
+
+# ---- resistors, capacitors, diode (no names printed; named after the chip they stand at) ----
+part R-8C-1 R
+part R-8C-2 R
+part C-8C-1 220PF
+part R-2C-1 R
+part R-2C-2 R
+part R-14B-1 220OHM
+part D-14B-1 1N4151
+part C-14B-1 820PF
+part R-12D-1 10KOHM
+part C-12D-1 C
+part R-12D-2 22KOHM
+part C-12D-2 C
+part R-16B-1 R
+
+# ---- gates (pin numbers printed at every gate) ----
+gate 10B/12 nand 13,1,2>12
+gate 10B/6 nand 3,4,5>6
+gate 12C/2 not 1>2
+gate 12C/12 not 13>12
+gate 12C/4 not 3>4
+gate 12C/8 not 9>8
+gate 12C/10 not 11>10
+gate 16B/12 not 13>12
+gate 16B/10 not 11>10
+gate 16B/8 not 9>8
+gate 16B/2 not 1>2
+gate 16B/6 not 5>6
+gate 16B/4 not 3>4
+gate 14B/8 nand 12,9,10,13>8
+gate 14B/6 nand 1,4,5,2>6
+gate 2A/3 nand 2,1>3
+gate 2A/6 nand 5,4>6
+gate 2A/8 nand 9,10>8
+gate 2A/11 nand 13,12>11
+gate 6B/11 nand 12,13>11
+gate 6B/3 nand 2,1>3
+gate 6B/8 nand 9,10>8
+gate 6B/6 nand 5,4>6
+gate 6A/8 nand 9,10,12,13>8
+gate 6A/6 nand 4,2,5,1>6
+gate 8A/12 nand 13,2,1>12
+gate 8A/6 nand 3,5,4>6
+gate 8A/8 nand 10,11,9>8
+gate 8C/11 nand 12,13>11
+gate 8C/8 nand 10,9>8
+gate 8C/6 nand 5,4>6
+gate 8C/3 nand 2,1>3
+gate 19B/10 nor 9,8>10
+gate 19B/4 nor 6,5>4
+gate 4A/10 not 11>10
+gate 4A/8 not 9>8
+gate 4A/12 not 13>12
+gate 4A/2 not 1>2
+gate 4A/6 not 5>6
+gate 4A/4 not 3>4
+gate 4C/6 other 4,2,5,1,3>6
+gate 4C/8 other 9,10,12,13,11>8
+gate 6C/6 nand 1,4,2,5>6
+gate 6C/8 nand 10,9,12,13>8
+gate 2C/4 not 3>4
+gate 2C/6 not 5>6
+gate 2C/2 not 1>2
+gate 2C/12 not 13>12
+gate 2C/10 not 11>10
+gate 4B/6 nand 5,4,1,2>6
+gate 4B/8 nand 12,13,9,10>8
+gate 8D/8 nand 1,2,4,3,5,6,11,12>8
+gate 8B/8 nand 1,2,3,4,12,5,6,11>8
+gate 10A/11 nand 13,12>11
+gate 10A/3 nand 1,2>3
+gate 10A/6 nand 4,5>6
+gate 10A/8 nand 9,10>8
+gate 4D/8 and-or-invert 11,13,1,12,4,5,6,2,3,9,10>8
+gate 19D/8 and-or-invert 1,11,12,13,2,3,4,5,6,9,10>8
+gate 10C/6 and-or-invert 3,2,4,5>6
+gate 10C/8 and-or-invert 9,10,1,13>8
+gate 10D/13 nor 11,12>13
+gate 10D/10 nor 9,8>10
+gate 10D/4 nor 6,5>4
+gate 10D/1 nor 3,2>1
+gate 14C/3 or 1,2>3
+gate 14C/6 or 5,4>6
+gate 14C/11 or 13,12>11
+gate 14C/8 or 9,10>8
+gate 12B/3 nand 1,2>3
+gate 12B/11 nand 13,12>11
+gate 12B/8 nand 10,9>8
+gate 2B/13 nor 11,12>13
+gate 2B/4 nor 5,6>4
+gate 2B/1 nor 2,3>1
+gate 19C/6 nand 5,4,3>6
+gate 19C/12 nand 1,13,2>12
+gate 19C/8 nand 11,9,10>8
+
+note Parts list on the page: 3 pk 7400, 1 74S00, 2 7402, 4 7404, 2 7410, 1 7413, 2 7420, 1 74S20, 1 7425, 2 7430, 1 7432, 1 7437, 1 74H51, 2 74S64, 2 7474, 1 74S74, 1 74123, 1 74154, 1 74157; "30 pk", "88 term.". Title block: MEMORY CONTROL 1035/II, 2A35/II, "OPPDATERT T.O.M. ECO NR. 10.103", drawn 21.1.74, "Erst. 1035/II av 5.6.73".
+note The drawing shows 32 positions, the list 30 packs. The two over: boxes with a cross (NOR) stand at three positions (2B, 10D, 19B) and the list has 2 pk 7402; plain three-input boxes stand at three positions (8A, 10B, 19C) and the list has 2 pk 7410. OPEN: the list and the drawing do not agree on these two counts. Each of these symbol kinds fits one list line only and the drawn pins fit that chip, so all six are written 7402 and 7410.
+note Types not printed at the symbol (the refs are on the inferred line): two-input plain boxes 2A, 6B, 8C = 7400 (3 in the list); 10A = 74S00 (an S is printed under three of its four gates, not under the gate with pins 13, 12, 11); boxes with a triangle 4A, 12C, 16B, 2C = 7404 (4 in the list); 6C = 74S20 (S printed under both gates); plain four-input boxes 6A, 4B = 7420; 14B = 7413: both gates of 14B are drawn with the top line run out to the right and the bottom line run out to the left of the box, unlike 6A and 4B, and the list has one 7413; 8D, 8B eight-input boxes = 7430; 14C box with a cross half and a triangle half = 7432; 4C box with a cross, four inputs and a fifth pin on the short side (3, 11) = 7425; 12B two-input box with a pointed end = 7437; 10C two-wide and-or-invert with an H printed in the box = 74H51; 19D the same symbol as 4D (which has S64 printed under it) = 74S64 (2 in the list).
+note 12D: both halves have 123 printed in the box (74123 in the list). 4D has S64 printed under it (74S64 in the list). These two are on the inferred line as well, because the full type is not what is printed at the symbol. 6D has 74S74 printed in both halves, 16C and 18A have 7474.
+note 4C is the 7425 NOR with strobe: four inputs on the left, the strobe on the short side under the box (pin 3 of the upper gate, pin 11 of the lower gate), written kind other with the strobe as the last input.
+note P: the names at the circles are the card's own (MIR, TR, IR, PT lines), not the I/O bus names, so no connector line is written.
+note No supply pins of the chips are drawn on this page; none are written.
+note Diamonds: an open diamond at a line end marks a line that goes on elsewhere on the page under its name. Many circle lines carry a diamond with no second name; the name at the circle is used.
+
+# ---- top left: RCRY0, MIR31, the TR decoder ----
+net MIR31: P.93 16B.13
+net MIR31~: 16B.12 10B.13 12C.13 6C.10 8D.4 8B.1
+net MIR21~: P.28 10B.1
+net MIR23: P.31 10B.2 8A.4 8A.10 6B.1
+net 10B_12: 10B.12 12C.1
+net RCRY0: 12C.2 P.50
+net MIR4: P.21 14B.12 12A.3
+net MIR5: P.24 14B.9 12A.10
+net MIR6: P.23 14B.10 12A.6
+net MIR7: P.25 14B.13 12A.13
+net 14B_8: 14B.8 12A.1
+net IR0: P.58 12A.2
+net IR1: P.61 12A.11
+net IR2: P.60 12A.5
+net IR3: P.63 12A.14
+net GND: 12A.15
+net 12A_4: 12A.4 15-16A.23
+net 12A_9: 12A.9 15-16A.22
+net 12A_7: 12A.7 15-16A.21
+net 12A_12: 12A.12 15-16A.20
+net 12C_12: 12C.12 15-16A.18
+net 2A_6: 2A.6 15-16A.19
+net 2A_3: 2A.3 2A.4
+net TR0~: 15-16A.1 P.51 19C.4
+net TR1~: 15-16A.2 14C.2 14C.4
+net TR2~: 15-16A.3 P.56
+net TR3~: 15-16A.4 P.94
+net TR4~: 15-16A.5 P.80
+net TR5~: 15-16A.6 P.76
+net TR6~: 15-16A.7 P.86
+net TR7~: 15-16A.8 P.77
+net TR8~: 15-16A.9 P.79
+net TR9~: 15-16A.10 P.71
+net TR10~: 15-16A.11 P.70
+net TR11~: 15-16A.13 P.55
+net TR12~: 15-16A.14 14C.12 14C.10 19C.2
+net TR13~: 15-16A.15 P.68
+net TR14~: 15-16A.16 P.53 19B.5
+note 15-16A: the names TR0 to TR14 (all level 0) stand in one column right of the staggered circles, one per output line from pin 1 down to pin 16 (no pin 12, the ground pin). Pins 2 (TR1) and 14 (TR12) end in a diamond with no circle. Pin 17 is not on the drawing.
+note 12A pin 15 is drawn on a small tab under the box with the text GND.
+
+# ---- IND, WRITE, READ, RDWR ----
+net MIR22: P.29 6B.12 8A.9 8B.3
+net MIR23~: P.32 6B.13 8B.2
+net 6B_11: 6B.11 6A.9
+net DDBL~: P.44 8A.13 6A.10
+net MIR21: P.33 8A.2 6A.12 8B.4
+net SIR9: P.34 8A.1 6A.13
+net IND~: 6A.8 P.37 10A.2
+net 8A_12: 8A.12 8A.3 8A.11 6B.2
+net MIR22~: P.30 8A.5
+net WRITE~: 8A.6 P.95 6B.9 4A.3 10C.13 10A.9
+net READ~: 8A.8 P.91
+net RDWR~: 6B.3 6C.2 6B.4
+note Circle 37 has no name of its own; it is on the output of 6A pin 8 together with the diamond IND (level 0).
+
+# ---- DRY, IDRY ----
+net 8C_12: P.43 8C.12 R-8C-2.2
+net MDRY~: P.39 8C.13 R-8C-1.2
+net DRY: 8C.11 16C.3 C-8C-1.1 12D.2
+net GND: C-8C-1.2
+net EGRANT~: 4C.8 P.73 16C.2 4B.1 8D.2 12B.2
+net IDRY: 16C.5
+net IDRY~: 16C.6 19B.9 19C.9
+net 19B_10: 19B.10 P.83
+net CONNECT: 2C.12 14B.2 19B.8 8C.4
+net CLDRY~: 19C.6
+open R-8C-1.1 R-8C-2.1
+note Circle 43 has the text N.C. beside it and no signal name; it is wired to 8C pin 12 and to a resistor. The line is named after the pin.
+note R-8C-1 and R-8C-2: two resistors side by side with no value, each up to its own short bar with no text. The left one (R-8C-1) goes down across the line of circle 43 with no dot to a dot on the line of circle 39 (MDRY, level 0); the right one (R-8C-2) ends in a dot on the line of circle 43. Their bar ends are left open: no supply is printed there.
+note C-8C-1 220pF: from the line of 8C pin 11 (diamond DRY, level 1) to a ground symbol; pin 1 = the signal end.
+note The line CLDRY (level 0) runs to the bottom edge of the first half of 16C (the half with pins 4, 2, 3, 5, 6). No pin number is printed there, so no pin of 16C is written on CLDRY~.
+note IDRY with level digit 1 is printed at two wires: at the diamond on 16C pin 5 and at circle 83 on the output of 19B pin 10. They are two outputs and are kept apart: the first is IDRY, the second is named 19B_10. The input 10D pin 3 carries only the name IDRY (level 1) and is left open, not put on either.
+open 10D.3
+
+# ---- IOSOURCE, HSEL ----
+net MIR0: P.19 4A.11
+net MIR0~: 4A.10 6A.4 4C.4
+net MIR1: P.18 6A.2 4A.13
+net MIR2: P.20 4A.9 4C.5
+net 4A_8: 4A.8 6A.5
+net MIR3: P.22 6A.1 4A.1
+net IOSOURCE~: 6A.6 2A.2 6C.4 12C.11 19C.13
+net 4A_12: 4A.12 4C.2
+net 4A_2: 4A.2 4C.1
+net DBL~: P.42 4C.3
+net 4C_6: 4C.6 4A.5
+net HSEL~: 4A.6 P.10
+
+# ---- BERQ, T123, T23, AEN, IGRANT ----
+net FIND~: 10A.6 P.45 6C.1 6B.5
+net IODEST~: P.6 6C.5 2A.1 6B.10 12C.9
+net 6C_6: 6C.6 6C.9
+net BERQ~: 6C.8 P.75 2C.3 4D.13
+net TC0~: P.8 2A.9 4D.11
+net T123: 2A.8 6C.12 6C.13 2A.5 6D.11
+net TC1: P.15 2A.13 2B.6
+net TC2~: P.12 2A.12 2B.11 2B.5 4B.12 4B.13
+net T23~: 2A.11 2C.5 2A.10 10D.8 4B.9 4B.10
+net T23: 2C.6 8D.1 4B.2 18A.13
+net BERQ: 2C.4 4B.4 12B.1
+net 6B_8: 6B.8 4B.5
+net AEN~: 4B.6 P.17
+net 6B_6: 6B.6 8D.3
+net OPINT~: P.38 8D.5
+net OPCOM~: P.40 8D.6
+net INT~: P.46 8D.11 8D.12
+net IGRANT~: 8D.8 P.69 19C.5 10D.6
+net +5V: R-2C-1.1 R-2C-2.1
+net 1: R-2C-1.2 16C.4 12D.3 12D.11 18A.4 16C.10 16C.12
+net VB: R-2C-2.2 6D.10 4C.11
+note R-2C-1 and R-2C-2: two resistors with no value at the top right, each from a bar with +5V printed over it down to a diamond: the first to the diamond named 1 with level digit 1 (the logic-one line, written as net 1), the second to the diamond VB. They carry no name and no position; named after 2C, the nearest chip symbol.
+
+# ---- EXT, GRANT, EGRANT, EFIN ----
+net GRANT~: 6D.6 P.16 10A.13
+net ERQ~: P.13 10A.12 12C.3
+net 10A_11: 10A.11 6D.13 6D.12
+net EXT: 6D.9 4D.6 4C.10
+net 12C_4: 12C.4 4D.12 4D.4
+net CONNECT~: P.7 2C.1 2C.13 4D.1 4D.5
+net GND: 4D.2 4D.3 4D.9 4D.10 6D.2
+net 4D_8: 4D.8 6D.4
+net EDRY~: 12D.12
+net 16B_6: 16B.6 P.4
+net GRANT: 6D.5 4C.9 14B.1
+net MCL~: P.47 10B.3 10B.4 10B.5
+net 10B_6: 10B.6 10D.11
+net MOR~: P.27 8C.2
+net IOERR~: P.11 8C.1
+net 8C_3: 8C.3 10D.12
+net 10D_13: 10D.13 6D.1
+net DMADRY~: 12D.4 12D.10 8C.10
+net EFIN~: 8C.6 8C.9 14B.4
+net 8C_8: 8C.8 4C.12 4C.13 8C.5
+open 6D.3
+note 6D pin 6 carries two names: DMAGRANT (level 0) at circle 16 and GRANT (level 0) at the diamond. The net is written GRANT~, the name the other ends on the page use.
+note EDRY with level digit 0 is printed at two wires: at the diamond on 12D pin 12 and at circle 4 on the output of 16B pin 6 (16B inverts 12D pin 5). They are two outputs and are kept apart: the first is EDRY~, the second is named 16B_6. The input 6D pin 3 carries only the name EDRY (level 0) and is left open, not put on either.
+note 4D: pin 1 goes left to a vertical line that runs down to the dot on the CONNECT (level 0) line of pin 5; that vertical line crosses the line from 12C pin 4 with no dot. 12C pin 4 goes to pin 12 with a dot and a bracket down to pin 4. Pins 2, 3, 9, 10 are joined by dots on one vertical line with the text GND.
+note 8D pins 11 and 12, 8B pins 5, 6, 11, 10B pins 3, 4, 5, 6C pins 12 and 13, 4B pins 12 and 13 and pins 9 and 10, 4C pins 12 and 13, 19D pins 11, 12, 13 and pins 4, 5 and pins 9, 10: joined by a bracket drawn left of the pin numbers.
+
+# ---- TRR, TRA and the lines made from them ----
+net 12C_8: 12C.8 12B.13
+net 12B_3: 12B.3 10D.9
+net 10D_10: 10D.10 12B.12 12B.10
+net 12C_10: 12C.10 12B.9
+net TRR~: 12B.11 P.62 14C.5 14C.9
+net TRA~: 12B.8 P.64 14C.1 14C.13 19B.6
+net STSRD~: 14C.3 P.52 P.26
+net TRRSTS~: 14C.6 P.78
+net MPCRD~: 14C.11 P.35
+net TRRIR~: 14C.8 P.65
+net 19B_4: 19B.4 16B.11
+net 16B_10: 16B.10 19C.3
+note Circle 52 has no name of its own; it is on the output of 14C pin 3 together with circle 26 (STSRD, level 0).
+
+# ---- PERM ----
+net PT15: P.82 19D.1
+net WRITE: 4A.4 P.92 10C.3 19D.11 19D.12 19D.13
+net PT14: P.72 19D.2
+net 19D_3: 19D.3
+net FIND: 10A.3 10A.4 10A.5 19D.4 19D.5
+net PT13: P.74 19D.6
+net SHADOW~: P.87 16B.3
+net 16B_4: 16B.4 19D.9 19D.10
+net PERM~: 19D.8 P.84
+note 19D pin 3 comes from a two-input plain box (NAND symbol) left of 19D with the pin numbers 13 (READ, level 0), 12 (IND, level 0) and output 11. The position code in that box cannot be read: a faint first sign that looks like a 1 or a 4, a small mark under it, and a clear D. All four gates of 2A, 6B, 8C and 10A are drawn elsewhere on the page, and pins 13, 12, 11 are used at each of them. The gate and its part are NOT written; its inputs are not put on READ~ and IND~; the line into 19D pin 3 is written as 19D_3 alone. OPEN: which chip this gate is.
+note 19D: the lines of pins 11, 12, 13, of pin 3 and of pin 5 are drawn faint and broken in this scan.
+
+# ---- DMA request, the two one-shots ----
+net 2C_2: 2C.2 R-14B-1.1 D-14B-1.2
+net 14B_5: 14B.5 R-14B-1.2 D-14B-1.1 C-14B-1.1
+net GND: C-14B-1.2
+net 14B_6: 14B.6 16B.9 12D.1
+net DMARQ: 16B.8 10C.5 10C.9
+net 12D_14: 12D.14 C-12D-1.1
+net 12D_15: 12D.15 C-12D-1.2 R-12D-1.1
+net 12D_6: 12D.6 C-12D-2.1
+net 12D_7: 12D.7 C-12D-2.2 R-12D-2.1
+net GND: 12D.9
+net 12D_5: 12D.5 16B.5
+open R-12D-1.2 R-12D-2.2
+note R-14B-1 (220 ohm printed), D-14B-1 (1N4151 printed) and C-14B-1 (820pF printed) stand between 2C pin 2 and 14B pin 5 with no names. The diode is drawn under the resistor, across it, bar on the left and triangle pointing left: cathode (pin 2) on the 2C pin 2 side, anode (pin 1) on the 14B pin 5 side. The capacitor goes from the 14B pin 5 side to a ground symbol (pin 1 = the signal end).
+note 12D: at each half a capacitor is drawn with dashed lines between the two top pins (14 and 15, 6 and 7), no value printed; written C-12D-1 and C-12D-2 with type C (pin 1 on 14 and on 6). A resistor (10k at the first half, 22k at the second) goes from the dot at pin 15 and at pin 7 to a short bar with no text; those bar ends are left open: no supply is printed there.
+note 12D pins 3 and 11 are drawn on small tabs under the boxes, each to the name 1 with level digit 1. 12D pin 9 carries the text GND. 12D pin 13 is not on the drawing.
+
+# ---- T4, FETCH, CPCRY0, FIND ----
+net 2B_4: 2B.4 2B.3 2B.2 2B.12
+net T4: 2B.13 18A.3
+net 2B_1: 2B.1 8B.12
+net CPLD~: P.66 8B.5 8B.6 8B.11
+net FETCH~: 8B.8 P.41 P.5 10D.5 10A.1
+net 10D_4: 10D.4 18A.2
+net CPCRY0: 18A.5 P.54
+net 4B_8: 4B.8 18A.1
+note The output of 8B pin 8 goes to two circles with two names: 41 FETCH (level 0) and 5 CYCL3 (level 0). The net is written FETCH~; CYCL3 is the name at circle 5 on the same wire.
+
+# ---- IRQE, RDRY, MIRDRY ----
+net RGRANT~: P.36 18A.10
+net 18A_8: 18A.8 10D.2
+net IRQE: 10D.1 10C.2 10C.1 10A.10
+net ROMDRY~: P.89 16B.1 R-16B-1.2
+net RDRY: 16B.2 16C.11
+net MIRDRY: 16C.9 P.67
+net ROMRQ: P.90 16C.13
+open R-16B-1.1
+note R-16B-1: a resistor with no value from the line of circle 89 (ROMDRY, level 0) up to a short bar with no text; the bar end is left open: no supply is printed there.
+
+# ---- SIC, SOC, HKL ----
+net INPUT~: P.9 2C.11 10C.10
+net 2C_10: 2C.10 10C.4
+net SIC~: 10C.6 P.48
+net SOC~: 10C.8 P.49
+net 10A_8: 10A.8 19C.1
+net 19C_12: 19C.12 19C.11
+net T3: P.14 19C.10
+net HKL~: 19C.8 P.88
+
+inferred 19D 8D 8B 14C 4C 2B 10D 19B 6C 6A 4B 14B 2A 6B 8C 10A 4A 12C 16B 2C 8A 10B 19C 12B 10C 12D 4D

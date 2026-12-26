@@ -1,0 +1,306 @@
+# Card 1032 PANEL DATA 2 (NORD-10), sheet 2A32, print 1032/IV, one drawing page (book page 39).
+# Read from the page picture 1032-panel-data-2-files/sources/2A32-p39.png (300 dpi) in enlarged tiles and
+# crops at 3x to 8x of every unclear spot. No OCR text was used.
+# Names: the small 0 after a name (drawn as a filled dot or a small ring) is written as a tilde
+# (W8~ = W8 with level digit 0); level digit 1 = no tilde.
+block PANEL_DATA_2
+page 1
+
+# ---- chips ----
+part 10A 8097
+part 12A 8097
+part 16A 74175 800 169 96 362
+part 18A 74175 801 643 95 363
+part 16B 74157 1160 167 94 363
+part 18B 74157 1160 642 93 364
+part 10B 7417 1428 181 64 365
+part 12B 7417 1428 655 64 364
+part 14A 9318 471 1148 95 272
+part 14B 7475 800 1117 96 361
+part 10C 7445 1160 1146 94 332
+part 6A 74157 471 1575 94 363
+part 4A 74161 801 1590 95 363
+part 4B 74161 1160 1589 94 363
+part 6B 7485 1428 1586 125 366
+part 12C 7442 2053 995 94 333
+part 8B 74157 2054 1586 92 364
+part 8C 74123
+part 6C 74123
+part 18C 74123
+part 16C 74123
+part 2A 7410
+part 2B 7410
+part 2C 7402
+part 8A 7420
+note Types printed at the symbol: 8097 (10A and 12A, at both drawn parts of each), 74175 (16A 18A), 74157 (16B 18B 6A 8B), 7417 (10B 12B), 9318 (14A), 7475 (14B), 7445 (10C), 74161 (4A 4B), 7485 (6B), 7442 (12C).
+note Types NOT printed at the symbol, taken from the printed parts list together with the symbol shape and the pin numbers: 8C 6C 18C 16C (eight one-shot boxes, two per position, pins 6 7 9 10 12 and 14 15 1 2 4; the list has 4 pk 74123 and no other one-shot), 2A 2B (plain boxes with three inputs, pins 1 2 13 to 12, 3 4 5 to 6, 9 10 11 to 8; 2 pk 7410), 2C (boxes with X, pins 5 6 to 4, 2 3 to 1, 8 9 to 10; 1 pk 7402), 8A (plain boxes with four inputs, pins 1 2 4 5 to 6 and 9 10 12 13 to 8; 1 pk 7420).
+inferred 8C 6C 18C 16C 2A 2B 2C 8A
+note Parts list on the page: 8 stk 1N4151, 8 stk 15 uF, 8 stk 27 Kohm, 17 stk 2.2 Kohm, 8 stk 1 Kohm; 1 pk 7402, 2 pk 7410, 2 pk 7417 (7407), 1 pk 7442, 1 pk 7445, 1 pk 7475, 1 pk 7485, 4 pk 74123, 4 pk 74157, 2 pk 74161, 2 pk 74175, 2 pk 8097, 1 pk 9318, 1 pk 7420; 25 pk. The 25 positions written here give the same counts.
+note 10A and 12A are each drawn in two places: the part with pins 2 4 6 10 to 3 5 7 9 and enable pin 1 (top left), and the part with pins 14 12 to 13 11 (10A) or 14 to 13 (12A) and enable pin 15 (bottom right).
+note 10B and 12B (7417) are each drawn as one tall box with the inputs on the left and the outputs on the right, no gate symbols. 10B has two more stubs on each side under pins 5 and 6, 12B one more on each side under pins 3 and 4; they carry no pin number and end in nothing.
+
+# ---- the card plug (circled numbers) ----
+part P NORD10-CARD-EDGE
+note The names at circles 5-55 (LE, T9, EXM, OSC, TC0, TC1, CSB, LC0-LC3, CE, CPUR, DECODE, NOOP, PL0-PL3, IDLE, ADREN, DW8-DW15, W8, W9) are the card's own, not the I/O bus names of nord10-io-card-backplane, and no supply circle with a +5V text is drawn: no connector line.
+
+# ---- gates ----
+gate 2B/6 nand 3,4,5>6
+gate 2B/8 nand 9,10,11>8
+gate 2B/12 nand 1,2,13>12
+gate 2A/6 nand 3,4,5>6
+gate 2A/12 nand 1,2,13>12
+gate 2A/8 nand 9,10,11>8
+gate 2C/4 nor 5,6>4
+gate 2C/1 nor 2,3>1
+gate 2C/10 nor 8,9>10
+gate 8A/6 nand 1,2,4,5>6
+gate 8A/8 nand 9,10,12,13>8
+
+# ---- resistors, capacitors, diodes ----
+part R-10A-1 2.2KOHM
+part R-12A-1 2.2KOHM
+part R-16A-1 1KOHM
+part R-18A-1 R
+part R-14A-1 2.2KOHM
+part R-12B-1 2.2KOHM
+part R-8A-1 1KOHM
+part R-8A-2 1KOHM
+part C-14A-1 4700PF
+part C-14A-2 C
+part C-14A-3 C
+part C-8C-1 15UF
+part D-8C-1 1N4151
+part R-8C-1 27KOHM
+part C-8C-2 15UF
+part D-8C-2 1N4151
+part R-8C-2 27KOHM
+part C-6C-1 15UF
+part D-6C-1 1N4151
+part R-6C-1 27KOHM
+part C-6C-2 15UF
+part D-6C-2 1N4151
+part R-6C-2 27KOHM
+part C-18C-1 15UF
+part D-18C-1 1N4151
+part R-18C-1 27KOHM
+part C-18C-2 15UF
+part D-18C-2 1N4151
+part R-18C-2 27KOHM
+part C-16C-1 15UF
+part D-16C-1 1N4151
+part R-16C-1 27KOHM
+part C-16C-2 15UF
+part D-16C-2 1N4151
+part R-16C-2 27KOHM
+note Resistor pins: pin 1 is the end on the signal line, pin 2 the end on the supply bar. Diode pins: 1 anode, 2 cathode. No reference is printed at any of these parts; they are named after the chip position they stand at. R-8A-1 and R-8A-2 stand in free space right of the 8A gates (the 1k resistors that make ALPHA1 and BETA1).
+note Supply bars: +5V is printed at the bar of R-10A-1 (W8) and of R-12A-1 (W12) only. Every other resistor ends on a short bar with no text (R-16A-1, R-18A-1, R-14A-1, R-8A-1, R-8A-2 and the eight 27 K resistors): those ends are open, not put on +5V.
+note R-18A-1 (at PB12, circle 89) is drawn as a resistor with no value printed; the one in the same place of the row above (R-16A-1 at PB8) is printed 1K.
+note R-12B-1 is the fork mark on the EXMP wire at 12B pin 4: a small U on a stem, printed 2.2K beside it. Its upper end is the open fork, with no supply text: open.
+note The same fork mark with NO value stands on 19 more wires, and no part is written for those: W9 W10 W11 (circles 55 56 57), W13 W14 W15 (59 60 61), the wires to 16A pins 5 12 13 (circles 83 85 87), the wires to 18A pins 5 12 13 (circles 91 93 95), and the wires to 14A pins 11 12 13 1 2 3 4 (circles 75 76 77 70 72 73 71). The parts list has 17 stk 2.2 Kohm: the three drawn 2.2K resistors, the EXMP fork and the 13 forks under a 2.2K resistor (3 + 3 + 7) are 17. The list has 8 stk 1 Kohm: in the two PB rows there are R-16A-1 (1K), R-18A-1 (no value) and six forks, 8 in all; R-8A-1 and R-8A-2 (1k) are two more than the list.
+note C-14A-1 (on the wire from 14A pin 9) is printed 4700pF. C-14A-2 and C-14A-3 (on the wires from 14A pins 7 and 6) are drawn the same with no value printed. C-14A-1 and C-14A-2 end in a ground symbol; C-14A-3 ends in a filled mark pointing down that is not the same symbol: its far end is open. The parts list has no 4700 pF line.
+note Each one-shot half has the same timing parts: the 15 uF capacitor from the first timing pin (6 or 14) to a dot, the 1N4151 diode from that dot (anode) down to the second timing pin (7 or 15, cathode), and the 27 K resistor from the dot to a bar with no text. 15uF and 27K are printed at all eight; the diode type comes from the parts list (8 stk 1N4151, the only diode line).
+inferred D-8C-1 D-8C-2 D-6C-1 D-6C-2 D-18C-1 D-18C-2 D-16C-1 D-16C-2
+
+# ---- W8-W11 buffer 10A, register 16A, selector 16B, drivers 10B ----
+net W8~: P.54 10A.2 R-10A-1.1
+net +5V: R-10A-1.2
+net W9~: P.55 10A.4
+net W10~: P.56 10A.6
+net W11~: P.57 10A.10
+net T9~: P.6 10A.1 12A.1
+note T9~ is printed T9 0 with (T5 0) under it, at circle 6 and again at 12A pin 1. The page note says: ( ) follows ECO for 1033/III, 15.11.74.
+net PB8~: 10A.3 P.81 16A.4 R-16A-1.1
+open R-16A-1.2
+net PB9~: 10A.5 P.83 16A.5
+net PB10~: 10A.7 P.85 16A.12
+net PB11~: 10A.9 P.87 16A.13
+net ALPHA1: 16A.1 18A.1 R-8A-1.1
+open R-8A-1.2
+note ALPHA1 is printed as the Greek letter alpha followed by 1 and the level digit 1; BETA1 is the Greek letter beta followed by 1 and the level digit 1. Written in Latin letters here.
+net LS: P.78 16A.9 18A.9
+net L8~: 16A.2 16B.3
+net L9~: 16A.7 16B.6
+net L10~: 16A.10 16B.13
+net L11~: 16A.15 16B.10
+net D8~: 8C.12 16B.2
+net D9~: 6C.12 16B.5
+net D10~: 6C.4 16B.14
+net D11~: 8C.4 16B.11
+net LE: 2A.12 P.5 16B.1 18B.1
+net GND: 16B.15 18B.15
+net 16B_4: 16B.4 10B.13
+net 16B_7: 16B.7 10B.9
+net 16B_12: 16B.12 10B.11
+net 16B_9: 16B.9 10B.5
+net WL8~: 10B.12 P.62
+net WL9~: 10B.8 P.63
+net WL10~: 10B.10 P.64
+net WL11~: 10B.6 P.65
+
+# ---- W12-W15 buffer 12A, register 18A, selector 18B, drivers 12B ----
+net W12~: P.58 12A.2 R-12A-1.1
+net +5V: R-12A-1.2
+net W13~: P.59 12A.4
+net W14~: P.60 12A.6
+net W15~: P.61 12A.10
+net PB12~: 12A.3 P.89 18A.4 R-18A-1.1
+open R-18A-1.2
+net 13~: 12A.5 P.91 18A.5
+net 14~: 12A.7 P.93 18A.12
+net 15~: 12A.9 P.95 18A.13
+note The wires from 12A pins 5, 7 and 9 (circles 91, 93, 95) are printed 13 0, 14 0 and 15 0 with no letters, where the wire above them is printed PB12 0 and the row above PB8 0 to PB11 0. Each of the three has a flag (at pin 5 and pin 7 the flag stands beside the name, at pin 9 the flag hangs under the wire with no text). The flags PB13 0, PB14 0 and PB15 0 are at 10A pins 13 and 11 and 12A pin 13. The names are not the same as printed, so the nets are kept apart here: 13~ 14~ 15~ and PB13~ PB14~ PB15~. OPEN: whether 13 0 is PB13 0 with the letters left out.
+net L12~: 18A.2 18B.3 6A.3
+net L13~: 18A.7 18B.6 6A.6
+net L14~: 18A.10 18B.13 6A.13
+net L15~: 18A.15 18B.10 6A.10
+net D12~: 18C.12 18B.2
+net D13~: 16C.12 18B.5
+net D14~: 16C.4 18B.14
+net D15~: 18C.4 18B.11
+net 18B_4: 18B.4 12B.13
+net 18B_7: 18B.7 12B.9
+net 18B_12: 18B.12 12B.11
+net 18B_9: 18B.9 12B.5
+net WL12~: 12B.12 P.66
+net WL13~: 12B.8 P.67
+net WL14~: 12B.10 P.68
+net WL15~: 12B.6 P.69
+net EXMP~: 12B.4 R-12B-1.1 14B.2
+open R-12B-1.2
+nc 12B.3
+note 12B pin 3 (the input of the buffer that drives EXMP 0) is a short stub with its number and nothing on it.
+
+# ---- priority encoder 14A, latch 14B, decoder 10C ----
+net 14A_10: P.74 14A.10 R-14A-1.1
+open R-14A-1.2
+net 14A_11: P.75 14A.11
+net 14A_12: P.76 14A.12
+net 14A_13: P.77 14A.13
+net 14A_1: P.70 14A.1
+net 14A_2: P.72 14A.2
+net 14A_3: P.73 14A.3
+net 14A_4: P.71 14A.4
+note The eight inputs of 14A come from circles 74 75 76 77 70 72 73 71 (pins 10 11 12 13 1 2 3 4); no name is printed at any of them. The wire of circle 71 (14A pin 4) also has a flag with no text; nothing on the page can be matched to it. OPEN.
+net GND: 14A.5
+net 14A_9: 14A.9 C-14A-1.1 14B.7
+net 14A_7: 14A.7 C-14A-2.1 14B.3
+net 14A_6: 14A.6 C-14A-3.1 14B.6
+net GND: C-14A-1.2 C-14A-2.2
+open C-14A-3.2
+net R8/15~: 14A.14 P.79
+net 14A_15: 14A.15 14B.4 14B.13
+net RC0~: 14B.9 10C.15 2B.1 2B.3 8B.3
+net RC1~: 14B.15 10C.14 2B.2 2B.4 8B.6
+net RC2~: 14B.10 10C.13 2B.5 2A.4 2A.2 8A.9 8B.10
+open 14B.8 14B.14 14B.11
+note 14B (7475) outputs: the wires to 10C pins 15, 14, 13 (flags RC0 0, RC1 0, RC2 0) leave the box at pins 9, 15 and 10. Above each, the pin of the other output of the same latch (8, 14, 11) has a short line that runs right, bends down and ends in a dot on that wire. Read as drawn, that ties the two outputs of one latch (Q and not-Q on the 7475) together. ND's own symbol of the 7475 (ND-13.003.01) draws each latch's two outputs as two stacked numbered lines, 0 over 1. What the bend and dot mean here is not settled from the page: pins 8, 14 and 11 are left open, pins 9, 15 and 10 are on the nets.
+net EXM~: 14B.16 P.8
+net CPUR: P.23 10C.12
+net DW12~: 10C.1 P.50
+net DW13~: 10C.2 P.51
+net DW14~: 10C.3 P.52
+net DW15~: 10C.4 P.53
+net DW8~: 10C.5 P.46
+net DW10~: 10C.6 P.48
+net DW11~: 10C.7 P.49
+net DW9~: 10C.9 P.47
+
+# ---- selector 6A, registers 4A 4B, comparator 6B ----
+net ACTLEV~: 2B.6 6A.1 2A.10 2A.9 8A.13
+net PL0~: P.26 6A.2 8A.1
+net PL1~: P.27 6A.5 8A.4
+net PL2~: P.28 6A.14 8A.2
+net PL3~: P.29 6A.11 8A.5
+net GND: 6A.15
+net 6A_4: 6A.4 4A.3
+net 6A_7: 6A.7 4A.4
+net 6A_12: 6A.12 4A.5
+net 6A_9: 6A.9 4A.6
+net BETA1: 4A.1 4B.1 6B.3 8B.2 R-8A-2.1
+open R-8A-2.2
+net GND: 4A.9 4A.7 4A.10 4B.9 4B.7 4B.10
+note 4A and 4B: GND is printed at pin 9; from the dot there a line runs down the left side of the pin 2 field to the joined fields 7 and 10 under the box. The wire to pin 2 crosses that line with no dot.
+net 2B_8: 2B.8 2C.6 2C.3 4A.2 4B.2
+net LC0~: 4A.14 P.15 4B.3 6B.1 12C.15
+net LC1~: 4A.13 P.16 4B.4 6B.14 12C.14
+net LC2~: 4A.12 P.17 4B.5 6B.11 12C.13
+net LC3~: 4A.11 4B.6 6B.9 12C.12 2C.8 2C.9
+net 4B_14: 4B.14 6B.15
+net 4B_13: 4B.13 6B.13
+net 4B_12: 4B.12 6B.12
+net 4B_11: 4B.11 6B.10
+inferred 6B.13
+note 6B pin 13: the number at the wire from 4B pin 13 is a blot in which 1 and 3 can be made out. The other inputs of 6B are printed 15 1 14 12 11 10 9 and 3; of the data inputs of the 7485 only 13 is left.
+net EQUAL: 6B.6 2A.5
+net LC3: 2C.10 P.18
+
+# ---- clock and control gates (bottom left) ----
+net OSC: P.10 2B.9
+net TC0: P.11 2B.10
+net TC1: P.12 2B.13
+inferred 2B.13
+note 2B pin 13: the number at the wire from circle 12 (TC1) is heavy with ink and reads 13; the other pins of this gate are printed 1, 2 and 12, and on the 7410 the third input of that gate is 13.
+net 2B_12: 2B.12 2B.11
+net CPUR~: P.21 2A.3 2A.1 8A.12
+net DECODE~: P.22 2A.11 8A.10
+net 2A_8: 2A.8 2A.13
+net 2A_6: 2A.6 2C.5 2C.2
+net CSA: 2C.4 8C.10 6C.10 6C.2 8C.2 18C.10 16C.10 16C.2 18C.2
+net CSB: 2C.1 P.13
+note CPUR is on the page with both levels: CPUR 0 at circle 21 (to 2A pins 3 and 1 and 8A pin 12) and CPUR 1 at circle 23 (to 10C pin 12). They are two wires.
+
+# ---- decoder 12C and the eight one-shots ----
+net C15~: 12C.1 18C.1
+net C14~: 12C.2 16C.1
+net C13~: 12C.3 16C.9
+net C12~: 12C.4 18C.9
+net C11~: 12C.5 8C.1
+net C10~: 12C.6 6C.1
+net C9~: 12C.7 6C.9
+net C8~: 12C.9 8C.9
+note 12C has two more output stubs under pin 9 with no number and nothing on them.
+note One-shots: the half with pins 6 7 12 has CSA on pin 10 and the C wire on pin 9; the half with pins 14 15 4 has CSA on pin 2 and the C wire on pin 1. The clear pins (3 and 11) and the other outputs (13 and 5) are not drawn. Row 1 left to right: 8C (C8, D8), 6C (C9, D9), 6C (C10, D10), 8C (C11, D11). Row 2: 18C (C12, D12), 16C (C13, D13), 16C (C14, D14), 18C (C15, D15).
+net 8C_6: 8C.6 C-8C-1.1
+net C-8C-1_2: C-8C-1.2 D-8C-1.1 R-8C-1.1
+net 8C_7: 8C.7 D-8C-1.2
+net 8C_14: 8C.14 C-8C-2.1
+net C-8C-2_2: C-8C-2.2 D-8C-2.1 R-8C-2.1
+net 8C_15: 8C.15 D-8C-2.2
+net 6C_6: 6C.6 C-6C-1.1
+net C-6C-1_2: C-6C-1.2 D-6C-1.1 R-6C-1.1
+net 6C_7: 6C.7 D-6C-1.2
+net 6C_14: 6C.14 C-6C-2.1
+net C-6C-2_2: C-6C-2.2 D-6C-2.1 R-6C-2.1
+net 6C_15: 6C.15 D-6C-2.2
+net 18C_6: 18C.6 C-18C-1.1
+net C-18C-1_2: C-18C-1.2 D-18C-1.1 R-18C-1.1
+net 18C_7: 18C.7 D-18C-1.2
+net 18C_14: 18C.14 C-18C-2.1
+net C-18C-2_2: C-18C-2.2 D-18C-2.1 R-18C-2.1
+net 18C_15: 18C.15 D-18C-2.2
+net 16C_6: 16C.6 C-16C-1.1
+net C-16C-1_2: C-16C-1.2 D-16C-1.1 R-16C-1.1
+net 16C_7: 16C.7 D-16C-1.2
+net 16C_14: 16C.14 C-16C-2.1
+net C-16C-2_2: C-16C-2.2 D-16C-2.1 R-16C-2.1
+net 16C_15: 16C.15 D-16C-2.2
+open R-8C-1.2 R-8C-2.2 R-6C-1.2 R-6C-2.2 R-18C-1.2 R-18C-2.2 R-16C-1.2 R-16C-2.2
+
+# ---- gates 8A, selector 8B, PB13-PB15 drivers ----
+net IDLE~: 8A.6 P.30
+net ADREN~: 8A.8 P.31
+net NOOP~: P.24 8B.1
+net GND: 8B.5 8B.11 8B.15
+nc 8B.14 8B.13
+note 8B pins 14 and 13 are two short stubs with their numbers and nothing on them; the output of that part (pin 12) is not drawn.
+net 8B_4: 8B.4 10A.14
+net 8B_7: 8B.7 10A.12
+net 8B_9: 8B.9 12A.14
+inferred 8B.9
+note 8B pin 9: the number at the lowest output (the wire to 12A pin 14) reads 3 or 9. Pin 3 is printed at the RC0 input of the same box, and the output of the part with inputs 11 and 10 is 9 on the 74157.
+net CE~: P.20 10A.15 12A.15
+net PB13~: 10A.13
+net PB14~: 10A.11
+net PB15~: 12A.13
+net GND: P.80 P.82 P.84 P.86 P.88 P.90 P.92 P.94
+note Circles 80 82 84 86 88 90 92 94 stand in a column on one line that ends in the ground symbol.

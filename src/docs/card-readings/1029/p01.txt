@@ -1,0 +1,298 @@
+# Card 1029 PANEL CONTROL 1 (NORD-10), sheet 2A29, one drawing page (book page 36), title block 1029/VI.
+# Read from the page picture 1029-panel-control-1-files/sources/2A29-p36.png (300 dpi) in enlarged tiles.
+# Names: the small 0 (or filled dot) after a name is written as a tilde (UPW~ = UPW with level digit 0); level digit 1 = no tilde.
+block PANEL_CONTROL_1
+page 1
+
+# ---- chips with the type printed in the box ----
+part 14C 7475
+part 10B 74120
+part 4C 74107
+part 18A 74161
+part 18B 7442
+part 6B 74161
+part 4B 7442
+part 4A 74153
+part 2A 74153
+part 12A MSD047
+part 10A MSD047
+part 2C 74123
+part 16B 74123
+part 16A 74123
+note 2C, 16B, 16A: the box prints 123 only; the parts list prints 3 - 74123. 12A, 10A: the box prints MSD 047; the parts list prints 2 - MSD 047 (7447).
+note 14C and 10B are each drawn as two boxes with the same position code (two halves of one chip).
+
+# ---- gate chips: no type at the symbols, taken from the printed parts list ----
+part 12B 74132
+part 18C 7486
+part 8B 7402
+part 6A 7404
+part 2B 7404
+part 16C 7438
+part 8A 7416
+part 14A 7416
+part 14B 7416
+inferred 12B 18C 8B 6A 2B 16C 8A 14A 14B
+note Gate types come from the parts list (1 pk 7402, 2 - 7404, 3 - 7416 (el. 06), 1 - 7438, 1 - 7486, 1 - 74132), one list line for each symbol kind: 12B is the box marked with a hysteresis sign and B (74132), 18C the exclusive-or box (7486), 8B the nor box (7402), 6A and 2B the inverters (7404), 16C the pointed two-input gate (7438), 8A, 14A, 14B the pointed one-input gate (7416). The drawn pin numbers fit each chip file.
+note 8A, 14A, 14B: the parts list prints "7416 (el. 06)", that is 7416 or 7406. The drawing does not say which is fitted; 7416 is written as the list prints it first.
+
+# ---- the card's edge plug (circled numbers) ----
+part P NORD10-CARD-EDGE
+note Plug: the circles run from 6 to 95 and the names at circles 6-55 are the card's own (T5, LS, TP13, PLE, TP1, T13, PLS, CARRY, OSC, TC0, TC1, CE, CPUR, UP, STEP, ION, PON, TEST, IDLE, ADREN, DD0-DD4, DOW, UPW, MWA-MWG); they are not the I/O bus names of nord10-io-card-backplane, and +5V is drawn on 46 and 56, ground on 92 and 94, which does not fit that file. So the plug is NORD10-CARD-EDGE with no connector line.
+
+# ---- resistors, capacitors, diodes (no names printed; named after the chip they stand at) ----
+part R-12B-1 2.2KOHM
+part R-12B-2 R
+part R-12B-3 10KOHM
+part R-14C-1 1KOHM
+part C-18C-1 10NF
+part R-18C-1 1KOHM
+part C-18C-2 10NF
+part R-18C-2 1KOHM
+part C-2C-1 33PF
+part R-2C-1 10KOHM
+part C-2C-2 10PF
+part R-2C-2 8.2KOHM
+part C-16B-1 15UF
+part R-16B-1 27KOHM
+part D-16B-1 1N4151
+part C-16B-2 C
+part R-16B-2 R
+part D-16B-2 1N4151
+part C-16A-1 C
+part R-16A-1 R
+part D-16A-1 1N4151
+part C-16A-2 C
+part R-16A-2 R
+part D-16A-2 1N4151
+inferred D-16B-1 D-16B-2 D-16A-1 D-16A-2
+note The four diodes carry no type on the drawing; the parts list prints 4 stk. 1N4151 and four diodes are drawn (one at each one-shot of 16B and 16A). Pin 1 = anode = the end at the resistor-capacitor joint, pin 2 = cathode (the bar) = the end at the chip pin.
+note Values: 15 uF and 27K are printed at the first one-shot of 16B only; the other three one-shots (16B pins 14/15, 16A pins 6/7, 16A pins 14/15) are drawn the same with no value, so those parts are written R and C. The parts list prints 6 stk. 27K, 4 stk. 15 uF, 2 stk. 2,2K, 1 stk. 10K, 3 stk. 1K.
+note The parts list and the drawing do not agree on resistors: the drawing shows two 10K (at 2C and at 12B pins 1, 2) and one 8,2K (at 2C), the list prints 1 stk. 10K and no 8,2K; the list prints 6 stk. 27K, the drawing has four resistors at the 16B/16A one-shots. OPEN.
+note The 15 uF capacitors are drawn with a bracket-shaped plate on the chip-pin side (pins 6 and 14) and a flat plate on the joint side; no plus sign is printed. Pin 1 = the end at the chip pin 6 or 14, pin 2 = the joint.
+note R-12B-1 and R-12B-2: each is drawn as a small U-shaped sign standing on the UPW~ and DOW~ line with a dot; 2.2K is printed over the upper one only, the lower one has no value (written R). The other end of the sign joins nothing on the page: pin 1 is open.
+
+# ---- gates (pin numbers printed at every gate) ----
+gate 12B/8 nand 9,10>8
+gate 12B/11 nand 12,13>11
+gate 12B/3 nand 1,2>3
+gate 12B/6 nand 4,5>6
+gate 18C/11 other 13,12>11
+gate 18C/3 other 1,2>3
+gate 18C/6 other 5,4>6
+gate 18C/8 other 9,10>8
+gate 8B/10 nor 8,9>10
+gate 8B/1 nor 2,3>1
+gate 8B/4 nor 6,5>4
+gate 6A/10 not 11>10
+gate 6A/2 not 1>2
+gate 6A/6 not 5>6
+gate 6A/12 not 13>12
+gate 6A/8 not 9>8
+gate 6A/4 not 3>4
+gate 2B/6 not 5>6
+gate 2B/10 not 11>10
+gate 2B/8 not 9>8
+gate 2B/4 not 3>4
+gate 2B/2 not 1>2
+gate 2B/12 not 13>12
+gate 16C/3 nand 1,2>3
+gate 16C/6 nand 4,5>6
+gate 16C/8 nand 10,9>8
+gate 16C/11 nand 13,12>11
+gate 8A/4 not 3>4
+gate 8A/10 not 11>10
+gate 8A/2 not 1>2
+gate 8A/12 not 13>12
+gate 14A/4 not 3>4
+gate 14A/10 not 11>10
+gate 14A/2 not 1>2
+gate 14A/12 not 13>12
+gate 14A/6 not 5>6
+gate 14A/8 not 9>8
+gate 14B/4 not 3>4
+gate 14B/10 not 11>10
+gate 14B/2 not 1>2
+gate 14B/12 not 13>12
+gate 14B/6 not 5>6
+gate 14B/8 not 9>8
+
+# ---- UP / DOWN switch latch (top left) ----
+net UPW~: P.66 R-12B-1.2 12B.9 10B.14
+net DOW~: P.67 R-12B-2.2 12B.13 10B.13
+net 12B_8: 12B.8 12B.12 14C.6
+net 12B_11: 12B.11 12B.10
+net PP1: 10B.10 14C.4
+net UP: 14C.10 P.23 16C.10
+net DOWN: 14C.11 16C.12
+open R-12B-1.1 R-12B-2.1
+note The UPW~ line (circle 66) and the DOW~ line (circle 67) each also end in an off-page flag with no name.
+note 12B latch: the output of pin 8 runs to 14C pin 6 and crosses down to pin 12; the output of pin 11 crosses up to pin 10. The two diagonals cross with no dot.
+
+# ---- UPW / DOW edge detector and step pulse ----
+net UPW: P.44 C-18C-1.1 R-18C-1.2 18C.13
+net DOW: P.42 C-18C-2.1 R-18C-2.2 18C.12
+net GND: C-18C-1.2 C-18C-2.2
+open R-18C-1.1 R-18C-2.1
+note R-18C-1 (1k, from the UPW line up) and R-18C-2 (1k, from the DOW line down) each end on a bare bar with no text: open. The two 10 nF capacitors end on ground signs.
+net 18C_11: 18C.11 10B.4 10B.12
+net TC2: 6B.12 10B.5 4B.14
+net TC3: 6B.11 10B.11 4B.13
+net 10B_9: 10B.9 10B.2 10B.3
+net STEP: 10B.7 P.24
+net 10B_6: 10B.6 4C.9
+net CARRY: P.14 4C.8 6A.1
+net 6A_2: 6A.2 4C.11
+net PLE: 4C.5 P.9 16C.9 16C.13
+nc 4C.6
+note 4C: only pins 8, 9, 11, 6, 5 are drawn (one half of the 74107); pin 6 is a short stub. The wire from CARRY down to 6A pin 1 crosses the pin 9 wire with no dot.
+
+# ---- the 1 level ----
+net 1: R-14C-1.2 10B.1 10B.15 18A.1 6B.1 6B.9 6B.7 6B.10 12A.3 12A.5 10A.3 10A.5
+open R-14C-1.1
+note The signal printed 1 with level digit 1 comes from a 1k resistor drawn alone at the top of the page (written R-14C-1, 14C being the nearest chip); its upper end is a bare bar with no text: open.
+
+# ---- A / B registers, compare ----
+net PCR0~: P.89 18A.6
+net PCR1~: P.91 18A.5
+net A0~: 18A.11 18A.4 18C.1 18B.15
+net A1~: 18A.12 18A.3 18C.5 18B.14
+net B0~: 18A.13 18C.2
+net B1~: 18A.14 18C.4
+net OSCA: 2C.5 6A.5 2B.5 18A.2 8B.3
+net GND: 18A.9 18A.7 18A.10 18B.12
+net 18C_3: 18C.3 8B.8
+net 18C_6: 18C.6 8B.9
+net EQUAL: 8B.10 6A.9
+net 6A_8: 6A.8 8B.2
+net STR: 8B.1 16B.10 16B.2 16A.10 16A.2
+note 18A and 6B, pins 9 and 2: the pin 9 wire leaves the box above the pin 2 wire, turns down and crosses the pin 2 wire with no dot. On 18A pin 9 goes to the GND line (dot) and pin 2 is OSCA; on 6B pin 9 goes to the 1 line (dot) and pin 2 is OSCL~.
+net PON: P.27 18B.13 14A.5 14A.9
+net C3~: 18B.5 16A.1
+net C2~: 18B.6 16A.9
+net C1~: 18B.7 16B.1
+net C0~: 18B.9 16B.9
+nc 18B.1 18B.2 18B.3 18B.4
+note 18B: pins 1, 2, 3, 4 are short stubs; pins 10 and 11 are not drawn.
+
+# ---- one-shots 16B, 16A (D0-D3) ----
+net 16B_6: 16B.6 C-16B-1.1
+net C-16B-1_2: C-16B-1.2 R-16B-1.1 D-16B-1.1
+net 16B_7: 16B.7 D-16B-1.2
+net 16B_14: 16B.14 C-16B-2.1
+net C-16B-2_2: C-16B-2.2 R-16B-2.1 D-16B-2.1
+net 16B_15: 16B.15 D-16B-2.2
+net 16A_6: 16A.6 C-16A-1.1
+net C-16A-1_2: C-16A-1.2 R-16A-1.1 D-16A-1.1
+net 16A_7: 16A.7 D-16A-1.2
+net 16A_14: 16A.14 C-16A-2.1
+net C-16A-2_2: C-16A-2.2 R-16A-2.1 D-16A-2.1
+net 16A_15: 16A.15 D-16A-2.2
+open R-16B-1.2 R-16B-2.2 R-16A-1.2 R-16A-2.2
+note The four timing resistors of 16B and 16A end on bare bars with no text: open.
+note 16B and 16A inputs: the STR wire comes up from the rail under the boxes to the upper pin of each pair (10, 2, 10, 2) and crosses the C0~ - C3~ wire with no dot; C0~ - C3~ go to the lower pin (9, 1, 9, 1).
+net D0: 16B.5 14B.3 14B.11
+net D1: 16B.13 14B.1 14B.13
+net D2: 16A.5 14A.3 14A.11
+net D3: 16A.13 14A.1 14A.13
+net WL20~: 14B.4 14B.10 P.79
+net WL21~: 14B.2 14B.12 P.78
+net WL22~: 14A.4 14A.10 P.77
+net WL23~: 14A.2 14A.12 P.76
+note Texts at the lamp outputs: WL20 USER IND, WL21 PROT. USER IND, WL22 SYST., WL23 PROT.SYST., WL24 INTERRUPT, WL25 PAGING, WL26 IDLE, WL27 TEST.
+
+# ---- lamp drivers ----
+net ION: P.26 8A.1 8A.13
+net ION~: 8A.2 8A.12 P.72 8B.5
+note The output of 8A pins 2 and 12 carries two names: WL24 with level digit 0 at circle 72 and ION with level digit 0 at a flag. The net is written ION~ (the name the input 8B pin 5 carries).
+net WL25~: 14A.6 14A.8 P.73
+net TEST: P.28 14B.5 14B.9
+net WL27~: 14B.6 14B.8 P.75
+net IDLE~: P.29 8B.6
+net 8B_4: 8B.4 8A.3 8A.11
+net WL26~: 8A.4 8A.10 P.74
+net ADREN~: P.31 6A.11
+net 6A_10: 6A.10 16C.1 16C.5
+net PB6~: P.86 14C.2
+net PB7~: P.87 14C.3
+net PLS: 4A.9 P.12 14C.13
+net 14C_16: 14C.16 16C.2
+net 14C_15: 14C.15 16C.4
+net WL16~: 16C.3 P.80
+net WL17~: 16C.6 P.81
+net WL30~: 16C.8 P.82
+net WL31~: 16C.11 P.83
+note The wire from 6A pin 10 down to 16C pin 5 crosses the wires 14C pin 16 - 16C pin 2 and 14C pin 15 - 16C pin 4 with no dot.
+
+# ---- display decoders ----
+net DD0: P.33 12A.7
+net DD1: P.34 12A.1
+net DD2: P.35 12A.2
+net DD3: P.36 12A.6
+net LWA~: 12A.13 P.61
+net LWB~: 12A.12 P.64
+net LWC~: 12A.11 P.62
+net LWD~: 12A.10 P.63
+net LWE~: 12A.9 P.57
+net LWF~: 12A.15 P.60
+net LWG~: 12A.14 P.65
+net DD4: P.37 10A.7
+net GND: 10A.1 10A.2 10A.6
+net MWA~: 10A.13 P.51
+net MWB~: 10A.12 P.54
+net MWC~: 10A.11 P.52
+net MWD~: 10A.10 P.53
+net MWE~: 10A.9 P.47
+net MWF~: 10A.15 P.50
+net MWG~: 10A.14 P.55
+net +5V: P.46 P.56 R-12B-3.1
+net GND: P.92 P.94
+
+# ---- oscillator 2C ----
+net 2C_14: 2C.14 C-2C-1.1
+net 2C_15: 2C.15 C-2C-1.2 R-2C-1.1
+net 2C_6: 2C.6 C-2C-2.1
+net 2C_7: 2C.7 C-2C-2.2 R-2C-2.1
+open R-2C-1.2 R-2C-2.2
+note R-2C-1 (10K) and R-2C-2 (8,2K) end on bare bars with no text: open. At the first half the joint of the 33 pF capacitor, the 10K resistor and the pin 15 wire is a small ring, and the pin 15 wire is faint.
+net 2C_4: 2C.4 2C.10
+net GND: 2C.1 2C.9
+net OSCA~: 2C.12 2C.2 6A.13 4A.1 4A.15 2A.1 2A.15
+net OSC~: 6A.6 P.95
+net OSCL~: 2B.6 6B.2
+net OSC: 6A.12 P.16
+note The OSCA~ wire from 2C pin 12 runs down, crosses the 2C pin 5 wire (OSCA) with no dot, joins the wire from 2C pin 2 at a dot and ends at 6A pin 13.
+
+# ---- time counter 6B, decoder 4B ----
+net TC0: 6B.14 P.17 2B.11 12B.4
+net TC1: 6B.13 P.18 4B.15 12B.5
+net TC0~: 2B.10 4B.12 2A.6 2A.5
+net T1~: 4B.1 18C.9
+inferred 4B.1
+note T1 at 4B pin 1: the level digit is a small blot; it is taken as 0 because the same name is printed T1 with a clear 0 at 18C pin 9 and no other T1 output is drawn.
+net T5~: 4B.3 2B.9
+net T9~: 4B.5 18C.10
+net T13~: 4B.7 P.11 2B.1
+net CC~: 4B.10 P.93
+nc 4B.2 4B.4 4B.6 4B.9 4B.11
+net T5: 2B.8 2B.3 4A.4 4A.12 4A.13 2A.4 2A.12
+net 2B_4: 2B.4 P.6
+note 2B_4: circle 6 is printed T5 with level digit 0. It is the output of 2B pin 4 and not the same wire as T5~ from 4B pin 3 (which feeds 2B pin 9); it is named after its driver so that the two outputs do not merge by name.
+net T13: 2B.2 4A.3 2A.3 2A.10 2A.11 2A.13
+nc 2B.13 2B.12
+note 2B 13 > 12: drawn with a short stub on each side, joined to nothing.
+net CE~: 12B.6 P.20 6A.3
+net CE: 6A.4 4A.10 4A.11
+net T1+T9: 18C.8 4A.6 4A.5
+
+# ---- PTEST, selectors 4A and 2A ----
+net 12B_1: 12B.1 12B.2 R-12B-3.2
+net PTEST: 12B.3 4A.2 2A.2
+note The line of 12B pins 1 and 2 (10K to +5V, +5V printed) goes on to the left through two small rings joined by a line and ends on a ground sign. The rings carry no text; no part is written for them and the line is NOT put on GND. OPEN: what the two rings are (terminals of a link or a switch). The parts list prints 63 term.
+net CPUR: P.22 4A.14 2A.14
+net TP1: 4A.7 P.10
+note Circle 10 prints TP1 and under it (PACS), both level digit 1.
+net LS: 2A.7 P.7
+net TP13: 2A.9 P.8
+note The CPUR line at circle 22 and the PLS line at circle 12 each also end in an off-page flag with no name; so do TC0 (circle 17), TC1 (circle 18), T13~ (circle 11) and PLE (circle 9).
+note No supply pins of the chips are drawn on this page; none are written.

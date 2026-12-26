@@ -1,0 +1,363 @@
+# Card 1006 OR LOGIC (NORD-10), sheet 2A06, one drawing page (book page 9). Title block: OR LOGIC 1006/III, 1006/IV.
+# Read from the page picture 1006-or-logic-files/sources/2A06-p9.png (300 dpi) in enlarged tiles, every stacked pin box at 4x.
+# Names: the small 0 after a name is written as a tilde (ROM31~ = ROM31 with level digit 0); level digit 1 = no tilde.
+block OR_LOGIC
+page 1
+
+# ---- chips with the type printed in the box ----
+part 13C 74S153 1758 315 90 300
+part 11C 74S153 2202 318 89 302
+part 15C 74S153 1750 1370 89 298
+part 15D 74S153 2195 1372 89 298
+part 9C 74S153 1745 1960 90 293
+part 9D 74S153 2188 1965 90 295
+part 7A 74S157 1193 795 88 363
+part 3B 74157 1755 800 89 362
+part 5D 74S158 745 1548 89 355
+part 5C 74175 2739 321 88 364
+part 7B 74175 2735 807 89 361
+part 7C 74175 2198 802 89 360
+part 15A 74175 2730 1290 89 355
+
+# ---- gates: no type printed at the symbol; type from the symbol, the family letter under it and the printed parts list ----
+part 13A 74S64
+part 13B 74S64
+part 13D 74S64
+part 11D 74S64
+part 9A 74S64
+part 9B 74S64
+part 3C 74S64
+part 11B 74H55
+part 17B 74H21
+part 11A 74S04
+part 15B 74S10
+part 5A 7437
+part 5B 7437
+part 7D 7425
+inferred 13A 13B 13D 11D 9A 9B 3C 11B 17B 11A 15B 5A 5B 7D
+note Parts list printed on the page: 1 pk 74S04, 1 74S10, 1 74H21, 1 7425, 2 7437, 1 74H55, 7 74S64, 6 74S153, 1 74157, 1 74S157, 1 74S158, 4 74175, 27 pk; 76 term.
+note Types not printed at the symbol (the refs on the inferred line): the seven AND-OR-INVERT symbols with S under them (13A, 13B, 13D, 11D, 9A, 9B, 3C; input groups of 4, 2, 3 and 2 pins: 1,11,12,13 / 9,10 / 4,5,6 / 2,3, output 8) are the list's 7 74S64. 11B: two 4-input ANDs into a NOR, H under it, pins 1-4 and 10-13 to 8: the list's 74H55. 17B: two 4-input AND symbols (1,2,4,5 to 6 with H under it; 9,10,12,13 to 8): the list's 74H21. 11A: six inverters with S under them (9-8, 5-6, 13-12, 11-10, 3-4, 1-2): the list's 74S04. 15B: three 3-input NANDs with S under them (3,4,5 to 6; 1,2,13 to 12; 9,10,11 to 8): the list's 74S10. 5A, 5B: 2-input gate symbols with no letter (1,2-3; 4,5-6; 9,10-8; 12,13-11): the list's 2 7437, the only 2-input gate type on the list. 7D: 4-input NOR symbols (1,2,4,5 to 6 with pin 3 at the bottom; 13 to 8 with pin 11 at the bottom): the list's 7425. Each type is the only one on the list that fits its symbol and pin numbers.
+
+# ---- the card's edge plug (circled numbers) ----
+part P NORD10-CARD-EDGE
+note Plug: the circles run from 4 to 95 and the names at circles 6-55 are the card's own (ROM, MIR, MIRKL, MCL, LEV, SL, TC1, ASH0, CJARG, DBL, BMSRC, ALT, LSEL); they are not the I/O bus names of nord10-io-card-backplane. So the plug is NORD10-CARD-EDGE with no connector line. No supply circles are drawn.
+
+# ---- resistors (no reference printed at them) ----
+part R-11C-1 1KOHM
+part R-7D-1 1KOHM
+part R-7D-2 1KOHM
+note Three 1k resistors are drawn: R-11C-1 at the top between 11C and 5C, from +5V down to a diamond named 1 with level digit 1; R-7D-1 from +5V to 7D pin 13 (the 7D symbol left of 3C); R-7D-2 from +5V to the dot on the line named 1 at 7D pin 3 (the 7D symbol at circle 51). Pin 1 of each is the +5V end; the drawing prints no pin numbers on resistors.
+note Margin text on the page: "Fjernet 1 stk. 1k (R3). 11/7/77" (one 1k, R3, removed) and "Paafoert 1006/IV (ingen rettelser) 9.12.75"; title block change line: "1k i forb. m. 7D13, paafoert II" 19.12.74. The drawing does not show which of the three drawn 1k resistors is R3, so all three are written as drawn. OPEN: which one was removed.
+
+# ---- gates ----
+gate 11A/8 not 9>8 453 303 35 62
+gate 11A/6 not 5>6 452 423 36 56
+gate 11A/12 not 13>12 449 543 42 55
+gate 11A/10 not 11>10 449 665 35 64
+gate 11A/4 not 3>4 450 790 33 57
+gate 11A/2 not 1>2 448 910 35 56
+gate 13A/8 and-or-invert 1,12,11,13,10,9,6,5,4,3,2>8 901 305 61 332
+gate 11B/8 and-or-invert 1,2,3,4,10,11,12,13>8 1197 308 61 240
+gate 13B/8 and-or-invert 1,13,12,11,10,9,6,5,4,3,2>8 1463 310 61 335
+gate 13D/8 and-or-invert 11,12,13,1,10,9,6,5,4,3,2>8 1190 1363 59 327
+gate 11D/8 and-or-invert 13,1,12,11,10,9,6,5,4,3,2>8 1453 1365 62 328
+gate 9A/8 and-or-invert 11,13,12,1,10,9,6,5,4,3,2>8 1183 1953 60 326
+gate 9B/8 and-or-invert 1,13,12,11,10,9,6,5,4,3,2>8 1449 1955 60 326
+gate 3C/8 and-or-invert 1,13,12,11,10,9,6,5,4,3,2>8 589 1948 60 325
+gate 15B/6 nand 3,4,5>6 897 713 32 94
+gate 15B/12 nand 1,2,13>12 445 1280 30 91
+gate 15B/8 nand 11,10,9>8 594 1356 30 90
+gate 17B/8 and 9,10,12,13>8 893 1125 63 120
+gate 17B/6 and 1,2,4,5>6 1893 1727 61 117
+gate 5A/3 nand 1,2>3 2978 340 48 61
+gate 5A/6 nand 4,5>6 2978 430 48 61
+gate 5A/8 nand 9,10>8 2978 521 48 61
+gate 5A/11 nand 12,13>11 2978 612 48 61
+gate 5B/3 nand 1,2>3 2973 826 50 61
+gate 5B/6 nand 4,5>6 2973 916 50 61
+gate 5B/8 nand 9,10>8 2973 1007 50 61
+gate 5B/11 nand 12,13>11 245 1981 45 62
+gate 7D/6 nor 1,2,5,4>6 2501 1729 33 118
+gate 7D/8 nor 13>8 385 1869 36 119
+note 7D, the symbol left of 3C: only pin 13 is drawn as an input (to the 1k), pin 8 as the output and pin 11 at the bottom of the symbol. Pins 9, 10 and 12 of that gate are not on the drawing; they are in no net.
+note How the stacked pins are read: a pin number stands above its wire. A small box drawn round a number is a loop of wire from the dot on the line next to it to that pin, so the boxed pin is on the same line. On the chips, a pin at the top or bottom edge has its number left of its wire.
+
+# ---- ROM bits 15-18, 30, 31 and their inverters (left edge) ----
+net ROM31: P.95 11A.9
+net ROM31~: 11A.8
+net ROM30: P.93 11A.5
+net ROM30~: 11A.6
+net ROM18: P.56 11A.13
+net ROM18~: 11A.12
+net ROM17: P.54 11A.11
+net ROM17~: 11A.10
+net ROM16: P.52 11A.3
+net ROM16~: 11A.4
+net ROM15: P.50 11A.1
+net ROM15~: 11A.2
+note Each of the six lines from the circles 95, 93, 56, 54, 52, 50 has a dot with a diamond before its inverter (the level 1 name is used elsewhere on the page); each inverter output ends in a diamond with the level 0 name.
+
+# ---- MIRD0-3: 13A, 11B, 13B select for 13C and 11C ----
+net ROM30: 13A.1 13A.12
+net IR0~: P.68 13A.11
+net IR2~: P.72 13A.13
+net ROM31: 13A.10 13A.9
+net ROM15: 13A.6 13A.5 13A.4
+net ROM16~: 13A.3
+net ROM18~: 13A.2
+net 13A_8: 13A.8 13C.14 11C.14
+net ROM31~: 11B.1 11B.12
+net ROM30~: 11B.2
+net ROM18~: 11B.3
+net ROM16: 11B.4 11B.10
+net ROM17~: 11B.11
+net ROM30: 11B.13
+net 11B_8: 11B.8 13B.1 13B.13 13B.12 13B.11 13C.2 11C.2
+net IR0: P.60 13B.10 13B.9
+net IR1: P.62 13B.6 13B.5 13B.4
+net IR2: 13B.3 13B.2
+net 13B_8: 13B.8 13C.1 13C.15 11C.11 11C.1
+net GND: 13C.6
+net IR0: 13C.5
+net ROM0: P.6 13C.4
+net IR3: P.66 13C.3
+net 1: 13C.10
+net IR1: 13C.11
+net ROM1: P.8 13C.12
+net IR4: P.75 13C.13
+net MIRD0: 13C.7
+net MIRD1: 13C.9
+net 1: 11C.6 11C.10
+net IR2: 11C.5
+net ROM2: P.10 11C.4
+net IR5: P.76 11C.3
+net ROM3: P.12 11C.12
+net GND: 11C.13 11C.15
+net MIRD2: 11C.7
+net MIRD3: 11C.9
+net +5V: R-11C-1.1
+net 1: R-11C-1.2
+note 13C: pins 1 and 15 both have a dot on the line from 13B pin 8. 11C: pin 1 is the end of that line, pin 15 goes to GND, and pin 11 is on the same line through a dot under circle 12.
+note 13C pin 13: in the scan there is a gap of about 7 px between circle 75 and the dot with the diamond, and one of about 18 px between that dot and the wire into pin 13; all are on one height, drawn like circle 66 on pin 3. The line is taken as faded in the scan, so 13C.13 is on the inferred line.
+inferred 13C.13
+
+# ---- MIRD4-6: 15B, 17B and 7A ----
+net ROM31~: 15B.3
+net ROM18: 15B.4
+net ROM15~: 15B.5
+net 15B_6: 15B.6 7A.1
+net IR0: 7A.2
+net ROM4: P.14 7A.3
+net IR1: 7A.5
+net ROM5: P.30 7A.6
+net IR2: P.64 7A.11
+net ROM6: P.32 7A.10
+net MIRD4: 7A.4
+net MIRD5: 7A.7
+net MIRD6: 7A.9
+net ROM16: 17B.9
+net 1: 17B.10
+net ROM18: 17B.12
+net IR6: 17B.13
+net 17B_8: 17B.8 7A.15
+note 7A: pins 14, 13 and 12 (the fourth selector) are not on the drawing. 3B: pins 14, 13 and 12 are not on the drawing.
+
+# ---- shift lines: 3B ----
+net MIR7: 3B.1
+net TC1: P.15 3B.2
+net MIR4~: 3B.3
+net GND: 3B.5 3B.11 3B.15
+net MIR5~: 3B.6
+net MIR6~: 3B.10
+net SL0~: 3B.4 P.33
+net SL1~: 3B.7 P.49
+net SL2~: 3B.9 P.31
+
+# ---- MIR register 0-3: 5C and the 5A drivers ----
+net MCL~: P.47 5C.1 7C.1 7B.1 15A.1
+net MIRKL: P.41 5C.9 7C.9 7B.9 15A.9
+net MIRD0: 5C.4
+net MIRD1: 5C.5
+net MIRD2: 5C.12
+net MIRD3: 5C.13
+net MIR0~: 5C.3 5A.1 5A.2
+net MIR0: 5C.2
+net 5A_3: 5A.3 P.19
+net 5C_6: 5C.6 5A.4 5A.5
+net MIR1: 5A.6 P.18
+net 5C_11: 5C.11 5A.9 5A.10
+net MIR2: 5A.8 P.20
+net 5C_14: 5C.14 5A.12 5A.13
+net MIR3: 5A.11 P.22
+note 5C: pin 3 goes to a diamond named MIR0 level 0 and to 5A pins 1 and 2; pin 2 ends in a diamond named MIR0 level 1. Circle 19 on 5A pin 3 is also printed MIR0 level 1. These are two wires with two drivers (5C pin 2 and 5A pin 3), so the wire at circle 19 is named 5A_3 after its driver and the name MIR0 stays on the diamond at 5C pin 2.
+note 5C pins 7, 10 and 15 are not on the drawing. The circles 47 (MCL level 0) and 41 (MIRKL level 1) have a dot with a diamond; the name alone is printed at pins 1 and 9 of 7C, 7B and 15A.
+
+# ---- MIR register 4-7: 7B and the 5B drivers ----
+net MIRD4: 7B.4
+net MIRD5: 7B.5
+net MIRD6: 7B.12
+net ROM7: P.34 7B.13
+net MIR4~: 7B.3 5B.1 5B.2
+net MIR4: 7B.2
+net 5B_3: 5B.3 P.21
+net MIR5~: 7B.6 5B.4 5B.5
+net MIR5: 5B.6 P.24
+net MIR6~: 7B.11 5B.9 5B.10
+net MIR6: 7B.10
+net 5B_8: 5B.8 P.23
+net MIR7~: 7B.14
+net MIR7: 7B.15 P.25
+note 7B: pin 2 ends in a diamond named MIR4 level 1 and pin 10 in a diamond named MIR6 level 1; the circles 21 (5B pin 3) and 23 (5B pin 8) are printed MIR4 level 1 and MIR6 level 1 too. Two wires with two drivers each, so the wires at the circles are named 5B_3 and 5B_8 and the names MIR4 and MIR6 stay on the diamonds at 7B pins 2 and 10. MIR5 level 1 is printed only at circle 24 (5B pin 6); 7B pin 7 is not on the drawing.
+
+# ---- MIRD8-11: 13D, 11D select for 15C and 15D; 17B ----
+net ROM16: 13D.11
+net ROM17: 13D.12
+net ROM18: 13D.13 13D.1
+net ROM31: 13D.10 13D.9
+net ROM16~: 13D.6 13D.5
+net ROM17~: 13D.4 13D.3
+net ROM18~: 13D.2
+net 13D_8: 13D.8 15C.14 15D.14
+net ROM30: 11D.13
+net ROM17: 11D.1 11D.5
+net IR0~: 11D.12
+net IR2~: 11D.11
+net GND: 11D.10 11D.9 11D.3 11D.2
+net ROM16: 11D.6
+net ROM18: 11D.4
+net 11D_8: 11D.8 15C.2 15D.2
+net IR3: 15C.6
+net GND: 15C.5 15C.1 15C.15
+net ROM8: P.36 15C.4
+net IR0: 15C.3
+net IR4: 15C.10
+net IR1: 15C.11 15C.13
+net ROM9: P.38 15C.12
+net MIRD8: 15C.7
+net MIRD9: 15C.9
+net IR5: 15D.6
+net IR1: 15D.5
+net ROM10: P.40 15D.4
+net IR2: 15D.3
+net GND: 15D.10 15D.1 15D.15
+net 1: 15D.11
+net ROM11: P.42 15D.12
+net MIRD10: 15D.7
+net MIRD11: 15D.9
+net ROM18~: 17B.1
+net IR0~: 17B.2
+net IR1~: P.70 17B.4
+net IR2~: 17B.5
+net 17B_6: 17B.6 15D.13
+note 13D: ROM17 level 0 comes in at the middle of the left side of the box round the 3; that side joins the pin 4 wire above it and the pin 3 wire below it, so pins 4 and 3 are both on ROM17 level 0. Pins 6 and 5 are both on ROM16 level 0 the same way.
+
+# ---- MIR register 8-11: 15A ----
+net MIRD8: 15A.4
+net MIRD9: 15A.5
+net MIRD10: 15A.12
+net MIRD11: 15A.13
+net MIR8~: 15A.3 P.86
+net MIR8: 15A.2 P.87
+net MIR9~: 15A.6 P.88
+net MIR9: 15A.7 P.73
+net MIR10: 15A.10 P.83
+net MIR11: 15A.15 P.85
+note 15A pins 11 and 14 are not on the drawing.
+
+# ---- MIRD12-15: 9A, 9B select for 9C and 9D ----
+net ROM31~: 9A.11
+net ROM16~: 9A.13
+net ROM17~: 9A.12
+net ROM18: 9A.1
+net ROM16: 9A.10
+net ROM18~: 9A.9
+net GND: 9A.6 9A.5 9A.4 9A.3 9A.2
+net 9A_8: 9A.8 9C.14 9D.14
+net GND: 9B.1 9B.13 9B.12 9B.11 9B.6 9B.5 9B.4
+net ROM16: 9B.10
+net ROM18~: 9B.9
+net ROM31: 9B.3
+net ROM18: 9B.2
+net 9B_8: 9B.8 9C.2 9D.2
+net IR3: 9C.6
+net ROM12: P.44 9C.5 9C.3
+net IR8: P.78 9C.4
+net IR4: 9C.10
+net IR9: P.79 9C.11 9C.12
+net ROM13: P.46 9C.13
+net GND: 9C.1 9C.15
+net MIRD12: 9C.7
+net MIRD13: 9C.9
+net IR5: 9D.6 9D.11
+net IR10: P.80 9D.5 9D.4
+net ROM14: P.48 9D.3
+net IR6: P.77 9D.10
+net ROM15: 9D.12 9D.13
+net GND: 9D.1 9D.15
+net MIRD14: 9D.7
+net MIRD15: 9D.9
+note 9C pins 5, 4, 3: the line from circle 44 has a dot and goes into pin 5; from that dot a line goes down and into pin 3. The line from circle 78 goes into pin 4 and CROSSES that down line with no dot (looked at pixel by pixel: no blob at the crossing): not joined. So pins 5 and 3 are on circle 44 and pin 4 on circle 78. The name ROM12 level 1 stands under circle 44 and IR8 level 1 under circle 78. On the other five 74S153 the ROM bit is on pin 4 or 12; here the drawing has it on 5 and 3.
+note 9C pins 11 and 12: the line from circle 79 (IR9) has a dot with a diamond, then a second dot at the corner of the box round the 12; pin 11 and pin 12 are both on it.
+
+# ---- MIR register 12-15: 7C ----
+net MIRD12: 7C.4
+net MIRD13: 7C.5
+net MIRD14: 7C.12
+net MIRD15: 7C.13
+net MIR12: 7C.2 P.29
+net MIR13: 7C.7 P.27
+net MIR14: 7C.10 P.26
+net MIR15~: 7C.14 P.17
+net MIR15: 7C.15 P.28
+note 7C pins 3, 6 and 11 are not on the drawing. The lines to the circles 29, 27, 26 and 28 each have a dot with a diamond.
+
+# ---- level select: 5D, 7D, 5B ----
+net LSEL~: P.55 5D.1 5B.12
+net MIR12: 5D.2
+net PIL0: P.57 5D.3
+net MIR13: 5D.5
+net PIL1: P.59 5D.6
+net MIR14: 5D.11
+net PIL2: P.61 5D.10
+net MIR15: 5D.14
+net PIL3: P.71 5D.13
+net LEV0~: 5D.4 P.37
+net LEV1~: 5D.7 P.39
+net LEV2~: 5D.9 P.84
+net LEV3~: 5D.12 P.82
+net MOPC: P.4 5B.13
+net 5B_11: 5B.11 7D.11
+net +5V: R-7D-1.1
+net 7D_13: R-7D-1.2 7D.13
+net 7D_8: 7D.8 5D.15
+
+# ---- BRXAD: 15B ----
+net IR9: 15B.1 15B.2
+net DBL~: P.43 15B.13
+net 15B_12: 15B.12 15B.11
+net CJARG~: P.35 15B.10
+net IR10: 15B.9
+net BRXAD~: 15B.8 P.91
+
+# ---- ALT: 3C ----
+open 3C.1 3C.13 3C.12
+net ASH0~: P.13 3C.11
+net GND: 3C.10 3C.9
+net BSH15~: P.81 3C.6
+net MIR0~: 3C.5 3C.4
+net MIR31~: P.94 3C.3 3C.2
+net ALT: 3C.8 P.53
+
+# ---- BMSRC: 7D ----
+open 7D.1
+net MIR5~: 7D.2
+open 7D.5
+net MIR7~: 7D.4
+net BMSRC: 7D.6 P.51
+net 1: 7D.3 R-7D-2.2
+net +5V: R-7D-2.1
+note 7D at circle 51: the input pins are printed 1, 2, 5, 4 from the top (MIR4 level 1, MIR5 level 0, MIR6 level 1, MIR7 level 0); pin 3 leaves the bottom of the symbol to a dot on the line named 1, which goes on through the 1k to +5V.
+note OPEN: the names MIR0, MIR4 and MIR6 (level 1) are each printed at two wires on the page: the diamond at the register output (5C pin 2, 7B pin 2, 7B pin 10) and the circle at the 7437 driver output (19 on 5A pin 3, 21 on 5B pin 3, 23 on 5B pin 8). The drawing does not say which of the two the inputs 3C pins 1, 13, 12 (printed MIR0 level 1; pin 1 has the dot, 13 and 12 are looped to it) and 7D pins 1 and 5 (printed MIR4 level 1 and MIR6 level 1) take, so these five pins are on open lines and in no net.
+note The line named 1 (level digit 1) is printed at 13C pin 10, 11C pins 6 and 10, 15D pin 11, 17B pin 10 and 7D pin 3, and at the diamond under R-11C-1; all are one net named 1.
+note No supply pins of the chips are drawn on this page; none are written. GND is printed as the word GND at each pin or pin group.
+note The page prints "76 term." beside the parts list. This reading has 77 circles, each number once: 4, 6, 8, 10, 12-15, 17-44, 46-57, 59-62, 64, 66, 68, 70-73, 75-88, 91, 93-95. OPEN: why the printed count is one lower (supply terminals are not drawn, and the note may be older than the last change to the page).

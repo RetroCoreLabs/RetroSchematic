@@ -1,0 +1,516 @@
+# Card 1047 CDC LINE PRINTER INTERFACE (NORD-10), sheet 2A47, one drawing page (book page 61). Title block: CDC LINE PRINTER INTERFACE 1047/III.
+# Read from the page picture 1047-cdc-line-printer-interface-files/sources/2A47-p61.png (300 dpi) in enlarged tiles.
+# Names: the small 0 after a name is written as a tilde (BA0~ = BA0 with level digit 0); level digit 1 = no tilde.
+block CDC_LINE_PRINTER_INTERFACE
+page 1
+
+# ---- chips with the type printed in the box ----
+part 1A 74155
+part 19C 74155
+part 19B 74157
+part 3C 74157
+part 12C 74S157
+part 17B 74153
+part 19A 74174
+part 15B 74174
+part 17A 8098
+part 15A 8098
+part 3A 8098
+part 5A 8098
+part 8A 8097
+part 3B 8097
+part 5B 8097
+part 8C 8123
+part 5C 8123
+part 2D 74123
+
+# ---- chips and gates with no type at the symbol (type from the printed parts list and the symbol's shape) ----
+part 1C 7474
+part 18D 7474
+part 8B 7400
+part 10C 7402
+part 6D 7402
+part 15C 74S04
+part 1B 7408
+part 17C 7408
+part 12A 7414
+part 12B 7420
+part 10B 7430
+part 4D 7432
+part 15D 7438
+part 10A 7486
+inferred 1C 18D 8B 10C 6D 15C 1B 17C 12A 12B 10B 4D 15D 10A
+note Parts list as printed: 1 pk 7400, 2 7402, 1 74S04, 2 7408, 1 7414, 1 7420, 1 7430, 1 7432 (the 3 is drawn like a 9), 1 7438, 2 7474, 1 7486, 1 74123, 1 74153, 2 74155, 2 74157, 1 74S157, 2 74174, 3 8097, 4 8098, 2 8123, Totalt 32 pk. The 32 positions read on the page add up to this list, type by type.
+note Types from the list: 1C and 18D are flip-flop boxes with 7474 pins (two halves each); 8B plain NAND boxes; 10C and 6D boxes with an X (NOR); 15C boxes with one diagonal and a triangle (inverter; the list has one 74S04 and no 7404); 1B and 17C AND boxes; 12A small boxes with a bar above and below on the filtered cable inputs (the list's one 7414; pins 1-2, 5-6, 9-8, 11-10, 13-12 fit); 12B four-input NAND; 10B eight-input NAND; 4D OR boxes; 15D rounded open-collector NAND; 10A boxes with an equal sign (exclusive OR). Pin numbers of every gate fit the catalogue pinout of its type.
+note 2D: both halves print 123 in the box corner; written 74123 as the parts list has it. 8A prints 8097 with (8095) under it. 17A and 15A print (96) beside 8098.
+
+# ---- the card's one 0-99 connector (circled numbers) ----
+part P NORD10_IO_CARD
+connector P nord10-io-card-backplane the circled numbers: bus pins 6-55 and the card's own cable pins 62-95 (line printer)
+note Connector: the names printed at circles 6-55 (BD0-BD9, BD11, BD12, BIOX, BINPUT, BCON, BINT10, BA0-BA9, BMCL, IDENT 7/6, GRANT 9/8) are the bus names catalog/connectors/nord10-io-card-backplane.json gives those pins (the page prints BIOX where the file says BIOXE). No supply circle is drawn.
+
+# ---- straps of the strap field (drawn as open switches, named on the page) ----
+part D2 STRAP
+part D3 STRAP
+part D4 STRAP
+part D5 STRAP
+part I3 STRAP
+part I4 STRAP
+part I5 STRAP
+
+# ---- resistors and capacitors (no reference printed; named after the chip they stand at) ----
+part R-1A-1 1KOHM
+part R-10A-1 1KOHM
+part R-2D-1 33KOHM
+part C-2D-1 0.1UF
+part R-2D-2 33KOHM
+part C-2D-2 1000PF
+part C-12C-1 100PF
+part C-12C-2 100PF
+part R-15D-1 1.5KOHM
+part R-19C-1 5.6KOHM
+part R-5A-1 220OHM
+part C-5A-1 330PF
+part R-12A-1 47OHM
+part C-12A-1 330PF
+part R-12A-2 47OHM
+part C-12A-2 330PF
+part R-12A-3 47OHM
+part C-12A-3 330PF
+part R-12A-4 47OHM
+part C-12A-4 330PF
+
+# ---- gates (pin numbers printed at every gate) ----
+gate 10A/6 other 4,5>6
+gate 10A/11 other 13,12>11
+gate 10A/3 other 1,2>3
+gate 10A/8 other 10,9>8
+gate 10B/8 nand 1,11,2,12,3,4,5,6>8
+gate 10C/1 nor 3,2>1
+gate 10C/4 nor 6,5>4
+gate 10C/10 nor 9,8>10
+gate 10C/13 nor 12,11>13
+gate 15C/12 not 13>12
+gate 15C/8 not 9>8
+gate 15C/4 not 3>4
+gate 15C/6 not 5>6
+gate 15C/2 not 1>2
+gate 15C/10 not 11>10
+gate 1B/8 and 9,10>8
+gate 1B/6 and 5,4>6
+gate 1B/3 and 2,1>3
+gate 1B/11 and 13,12>11
+gate 17C/6 and 5,4>6
+gate 17C/8 and 10,9>8
+gate 17C/11 and 12,13>11
+gate 17C/3 and 2,1>3
+gate 8B/8 nand 10,9>8
+gate 8B/11 nand 12,13>11
+gate 8B/6 nand 4,5>6
+gate 12B/6 nand 1,2,4,5>6
+gate 12B/8 nand 10,13,9,12>8
+gate 4D/11 or 13,12>11
+gate 4D/6 or 5,4>6
+gate 4D/8 or 9,10>8
+gate 4D/3 or 2,1>3
+gate 6D/13 nor 11,12>13
+gate 6D/1 nor 2,3>1
+gate 15D/3 nand 1,2>3
+gate 15D/6 nand 4,5>6
+gate 15D/11 nand 12,13>11
+gate 12A/10 not 11>10
+gate 12A/6 not 5>6
+gate 12A/12 not 13>12
+gate 12A/2 not 1>2
+gate 12A/8 not 9>8
+
+# ---- the H line ----
+net +5V: R-1A-1.1
+net H: R-1A-1.2
+note H: a 1 kohm resistor from a bare bar down to a diamond named H (top left of the page). Every input marked H is on this line. The bar carries no text; the same bar is printed +5V at the 1k resistor of 10A, so it is placed on +5V as inferred.
+
+# ---- register select (1A) ----
+net BA0~: P.32 1A.13
+net BA1~: P.33 1A.3
+net DEQL~: 1A.15 1A.14
+net GND: 1A.2
+net H: 1A.1
+net WC~: 1A.9
+net RS~: 1A.10
+net 1A_11: 1A.11 15C.13
+net WD: 15C.12
+net RD~: 1A.12
+net BAINT~: 1A.4
+note 1A: pins 15 and 14 are joined by a dot on the DEQL~ line. Pins 5, 6, 7 are not on the drawing.
+
+# ---- device number (10A, 10B, 10C) ----
+net BA2~: P.34 10A.4
+net BA3~: P.36 10A.13
+net BA4~: P.37 10A.1
+net BA5~: P.38 10A.10
+net BA6~: P.40 10B.3
+net BA7~: P.41 10B.4
+net BA9~: P.44 10B.5
+net BA8~: P.42 10C.2
+net BIOX~: P.11 10C.3
+net 10C_1: 10C.1 10B.6
+net 10A_6: 10A.6 10B.1
+net 10A_11: 10A.11 10B.11
+net 10A_3: 10A.3 10B.2
+net 10A_8: 10A.8 10B.12
+net DEQL~: 10B.8
+net +5V: R-10A-1.1
+net 10A_5: 10A.5 R-10A-1.2 D2.2
+net 10A_12: 10A.12 D3.2
+net 10A_2: 10A.2 D4.2
+net 10A_9: 10A.9 D5.2
+open D2.1 D3.1 D4.1 D5.1
+note Straps D2-D5 (text on the page: Strappefelt, D2... dev.no; Standard dev.no. 430): each is drawn as an open switch. Its right contact is a dot joined to the second input of its 10A gate (pin 5, 12, 2, 9); that end is written as pin 2. Its left end is a short line with only the name (D2 with level digit 1 ...) and nothing else on it: written as pin 1 and OPEN, the drawing does not say where it goes.
+note At D2 and at D5 a ground symbol is drawn on the short line between the strap contact and the gate pin (10A pin 5 and 10A pin 9); at D3 and D4 there is none. This looks like the standard strapping 430 drawn in (bits 2 and 5 low). It is NOT written as a ground connection, because the 1 kohm pull-up to +5V hangs on the same point of pin 5; the two pins are kept as their own lines. OPEN: whether the ground symbols are fixed wiring or the strap setting.
+note 1k pull-up: a full 1 kohm resistor from +5V is drawn only down to the point of 10A pin 5. It crosses the BA2~ line (pin 4) with no dot: not joined. The points of pins 12, 2 and 9 each have a short stub upward at the same x and no resistor drawn. OPEN: whether each stub stands for a 1 kohm pull-up of its own. No part is written for them.
+note 10B inputs from the top: pin 1 = 10A pin 6, 11 = 10A pin 11, 2 = 10A pin 3, 12 = 10A pin 8, 3 = BA6~, 4 = BA7~, 5 = BA9~, 6 = 10C pin 1.
+
+# ---- STROB flip-flop and RFT ----
+net WC~: 10C.6
+net A2~: 10C.5
+net 10C_4: 10C.4 1B.9
+net INH: 15C.9
+net 15C_8: 15C.8 17C.5
+net RFT: 17C.4 1B.3
+net 17C_6: 17C.6 1B.10
+net 1B_8: 1B.8 1C.3
+net H: 1C.4 1C.2
+net STROB: 1C.5
+net 1C_6: 1C.6 1B.2
+net 1B_6: 1B.6 1C.1 1B.1
+net ENCHREQ: 1B.5
+net MCP~: 1B.4
+net RS~: 1B.13
+net TERD~: 1B.12
+net TERDRS~: 1B.11
+note 1C STROB half: pin 4 on top (H), pin 1 at the bottom, joined by a dot to the line from 1B pin 6 to 1B pin 1.
+
+# ---- interrupt enable flip-flops (18D) and TEST (1C) ----
+net H: 18D.1 18D.13 1C.13
+net WC~: 18D.3 18D.11 1C.11
+net A0~: 18D.2
+net A1~: 18D.12
+net A3~: 1C.12
+net INTRFT: 18D.6
+net INTERR: 18D.8
+net TEST: 1C.8
+net 17C_8: 17C.8 18D.4
+net 17C_11: 17C.11 18D.10
+net CL~: 17C.10 17C.12 1C.10
+net 8B_8: 8B.8 17C.9
+net 8B_11: 8B.11 17C.13
+net IDR: 8B.10 8B.12
+net RFT: 8B.9
+net ERR: 8B.13
+
+# ---- CHSIM one-shot (2D, 10 ms) and 3C ----
+net 2D_6: 2D.6 C-2D-1.1
+net 2D_7: 2D.7 C-2D-1.2 R-2D-1.1
+net +5V: R-2D-1.2
+net CHSIM: 2D.12
+net STROB: 2D.10
+net GND: 2D.9
+net H: 2D.11
+net STROB: 3C.5
+net GND: 3C.6 3C.15
+net ENSTROB: 3C.7
+net H: 3C.2
+net RD~: 3C.3
+net TERD~: 3C.4
+net CHREQ: 3C.14
+net CHSIM: 3C.13
+net ENCHREQ: 3C.12
+net TEST: 3C.1
+note 2D upper half: 0,1 uF between pins 6 and 7; 33 kohm from pin 7 to a bare bar (placed on +5V as inferred); the text 10 ms under it. 3C pins 9, 10, 11 are not on the drawing.
+
+# ---- data register (19B, 19A, 17A) ----
+net LF~: 19B.14
+net A0~: 19B.13
+net H: 19B.5 19B.11 19B.2
+net A1~: 19B.6
+net A2~: 19B.10
+net A3~: 19B.3
+net ILLCC~: 19B.1
+net GND: 19B.15
+net 19B_12: 19B.12 19A.11
+net 19B_7: 19B.7 19A.6
+net 19B_9: 19B.9 19A.4
+net 19B_4: 19B.4 19A.3
+net A4~: 19A.13
+net B5~: 19A.14
+net H: 19A.1
+net WD: 19A.9
+net 19A_10: 19A.10 17A.10
+net 19A_7: 19A.7 17A.6
+net 19A_5: 19A.5 17A.4
+net 19A_2: 19A.2 17A.2
+net 19A_12: 19A.12 17A.12
+net 19A_15: 19A.15 17A.14
+net GND: 17A.1 17A.15
+net LP0: 17A.9 P.95
+net LP1: 17A.7 P.93
+net LP2: 17A.5 P.91
+net LP3: 17A.3 P.89
+net LP4: 17A.11 P.87
+net LP5: 17A.13 P.85
+note 17A outputs: each line has a dot with a branch up to a diamond with no text of its own; the name LP0-LP5 (level digit 1) is printed at the circle on the same line.
+
+# ---- identification (8A) and the ground pins of the cable ----
+net IDR~: 8A.1 8A.15
+net H: 8A.2 8A.4
+net GND: 8A.6
+net E0: 8A.3
+net E1: 8A.5
+net E2: 8A.7
+net E3: 8A.9
+net E4: 8A.13
+net E5: 8A.11
+net 8A_10: 8A.10 I3.2
+net 8A_14: 8A.14 I4.2
+net 8A_12: 8A.12 I5.2
+net GND: I3.1 I4.1 I5.1
+net GND: P.94 P.92 P.90 P.88 P.86 P.84 P.68 P.62 P.64 P.82 P.78 P.72
+note Straps I3, I4, I5 (Strappefelt: I3, I4, I5 Id.no; Standard Id.no. 3): each drawn as an open switch whose right contact is a dot joined to 8A pin 10, 14, 12 (written as pin 2). The left end is a short line with the text (GND) I3 (level digit 1) before it and no wire to anything; it is placed on GND from that printed (GND), as inferred.
+note At each of 8A pins 10, 14 and 12 a small fork symbol (a U on a stem) stands on the line. It has no value and no text. OPEN: what it is (it stands where a pull-up would be). No part is written for it.
+note Ground rail: circles 94, 92, 90, then 88, 86, 84, 68, 62, 64, 82, 78, 72 on one line down to a ground symbol. The fifth circle of the lower group is printed 62, and 62 is printed again at the LOAD IMAG return; by the order (68, .., 64 beside 69, 67, 65) one would expect 66 there. Written as printed: P.62.
+note 8A pin 14 is smudged; it is the input beside output 13, and 10 and 12 are the other two, so it is read as 14.
+
+# ---- interrupt and ident (12C, 15D, 10C, 4D) ----
+net INT~: 12C.14 12C.5 12C.2
+net H: 12C.13
+net IDR~: 12C.12 C-12C-1.1 15C.3
+net GND: C-12C-1.2
+net IDR: 15C.4
+net TERDRS~: 12C.6
+net INPUT~: 12C.7
+net DEQL~: 12C.3
+net CON~: 12C.4 C-12C-2.1
+net GND: C-12C-2.2
+net INT: 12C.11 12C.9 15C.5 4D.5
+net INT~: 15C.6
+net 10C_10: 10C.10 12C.10
+net BAINT~: 10C.9
+net INTW~: 10C.8 15D.3 15D.6 R-15D-1.1
+net +5V: R-15D-1.2
+net RFT: 15D.1
+net INTRFT: 15D.2
+net ERR: 15D.4
+net INTERR: 15D.5
+net IDENT~: P.7 12C.1 4D.4
+net 4D_6: 4D.6 P.6
+net GRANT~: P.9 P.8
+net GND: 12C.15
+net INTW~: 15C.1
+net 15C_2: 15C.2 15D.12 15D.13
+net BINT10~: 15D.11 P.27
+note INTW~: the outputs of 15D pin 3 and 15D pin 6 are joined on one line (open-collector gates) with a 1,5 kohm resistor to a bare bar (placed on +5V as inferred).
+note Circle 6 has no name printed (output of 4D pin 6). GRANT~ joins circles 9 and 8 with one wire and nothing else.
+
+# ---- status and ident read-back (8C, 5C) ----
+net INTRFT: 8C.11
+net LP0: 8C.10
+net E0: 8C.9
+net INTERR: 8C.5
+net LP1: 8C.6
+net E1: 8C.7
+net GND: 8C.2
+net LP2: 8C.3
+net E2: 8C.4
+net RFT: 8C.14
+net LP3: 8C.13
+net E3: 8C.12
+net RS~: 8C.1
+net DEQL~: 8C.15
+net ERR: 5C.5
+net LP4: 5C.6
+net E4: 5C.7
+net NOREADY: 5C.2
+net LP5: 5C.3
+net E5: 5C.4
+net LOADIM: 5C.14
+net LP6: 5C.13
+net E6: 5C.12
+net GND: 5C.11
+net LP7: 5C.10
+net E7: 5C.9
+net RS~: 5C.1
+net DEQL~: 5C.15
+
+# ---- character decode (8B, 12B, 4D, 10C, 19C, 17B, 6D) ----
+net A5~: 8B.4
+net A6~: 8B.5
+net SPE~: 8B.6 10C.12
+net A3~: 10C.11
+net LINC: 10C.13
+net A4~: 12B.1 12B.2
+net A5~: 12B.4
+net A6~: 12B.5
+net ILLCC~: 12B.6 4D.13
+net A3~: 4D.12
+net CC~: 4D.11
+net A0~: 19C.13
+net A1~: 19C.3
+net A2~: 19C.15 19C.1
+net CC~: 19C.14 19C.2
+net CR~: 19C.11 R-19C-1.2
+net +5V: R-19C-1.1
+net FF~: 19C.12
+net LF~: 19C.6
+net HT~: 19C.5 15C.11
+net HT: 15C.10
+net ILLCC~: 17B.14
+net SPE~: 17B.2
+net FF~: 17B.6 17B.4
+net LINC: 17B.5
+net A5~: 17B.3
+net B5~: 17B.7
+net HT: 17B.10 17B.12 17B.1
+net GND: 17B.11 17B.15
+net H: 17B.13
+net B9~: 17B.9
+net CR~: 12B.10
+net FF~: 12B.13
+net LF~: 12B.9
+net HT~: 12B.12
+net OKCC: 12B.8
+net ILLCC~: 6D.11
+net OKCC: 6D.12
+net ILLCA: 6D.13
+note CR~: the line from 19C pin 11 carries two dots close together (strap points; the page says CR~ kan strappes), then the dot of a 5,6 kohm resistor up to a bare bar (placed on +5V as inferred), then the name. The line is drawn unbroken, so pin 11 is on CR~. OPEN: what the two strap points are strapped to.
+note 12B pins 1 and 2 are joined by a dot on the A4~ line. 19C pins 4, 7, 9, 10 are not on the drawing.
+
+# ---- control register and cable drivers (15B, 15A) ----
+net H: 15B.1
+net A6~: 15B.4
+net A7~: 15B.6
+net BD8~: 15B.3
+net B9~: 15B.13
+net ILLCA: 15B.11
+net INH: 15B.10
+net WD: 15B.9
+net 15B_5: 15B.5 15A.2
+net 15B_7: 15B.7 15A.4
+net 15B_2: 15B.2 15A.6
+net 15B_12: 15B.12 15A.10
+net ENSTROB: 15A.14
+net MCP: 15A.12
+net GND: 15A.1 15A.15
+net LP6: 15A.3
+net LP7: 15A.5
+net LP8: 15A.7
+net P_69: P.69
+net P_67: P.67
+net P_65: P.65
+net LCB: 15A.9 P.83
+net LSTROB~: 15A.13 P.79
+net LMCP~: 15A.11 P.73
+note LP6, LP7, LP8: the line from 15A pin 3, 5, 7 ends in a dot with a branch up to a diamond; then there is a GAP, and a second dot with a line to circle 69, 67, 65. The name LP6, LP7, LP8 (level digit 1) is printed at the circle. The two dots look like strap points; no strap is drawn. The chip side (with the diamond) is written as LP6, LP7, LP8, because the diamond is what carries the name to 5C and 5A; the circles are kept apart as P_69, P_67, P_65. The pins 15A.3, 15A.5, 15A.7 are on the inferred line for this reason.
+note 15B pins 14 and 15 are not on the drawing.
+
+# ---- bus drivers and receivers (3A, 3B, 5A, 5B) ----
+net DEINPUT~: 3A.1
+net E0: 3A.2
+net E1: 3A.4
+net E2: 3A.6
+net E3: 3A.10
+net LINE_READY: 3A.12
+net INH: 3A.14
+net RS~: 3A.15
+net BD0~: 3A.3 P.10 3B.2
+net BD1~: 3A.5 P.12 3B.4
+net BD2~: 3A.7 P.13 3B.6
+net BD3~: 3A.9 P.14 3B.10
+net BD11~: 3A.11 P.25
+net BD12~: 3A.13 P.26
+net GND: 3B.1 3B.14
+net A0~: 3B.3
+net A1~: 3B.5
+net A2~: 3B.7
+net A3~: 3B.9
+net INPUT~: 3B.12
+net BINPUT~: 3B.11 P.15
+net BCON~: 3B.13 P.23
+net CON~: 3B.15
+net INPUT~: R-5A-1.1
+net DEINPUT~: R-5A-1.2 C-5A-1.2 5A.1
+open C-5A-1.1
+net E4: 5A.2
+net E5: 5A.4
+net E6: 5A.6
+net E7: 5A.10
+net LP8: 5A.12
+net LCB: 5A.14
+net TERD~: 5A.15
+net BD4~: 5A.3 P.16 5B.2
+net BD5~: 5A.5 P.17 5B.4
+net BD6~: 5A.7 P.18 5B.6
+net BD7~: 5A.9 P.20 5B.10
+net BD8~: 5A.11 P.21
+net BD9~: 5A.13 P.22
+net GND: 5B.1 5B.14 5B.12
+net A4~: 5B.3
+net A5~: 5B.5
+net A6~: 5B.7
+net A7~: 5B.9
+net E6: 5B.13
+net E7: 5B.11
+net IDR~: 5B.15
+note LINE_READY is printed LINE READY (two words, level digit 1); LOADIM is printed LOAD IM and LOADIM; the cable names below are printed READY, LINE READY, LOAD IMAG, CHREQ, each with level digit 0.
+note DEINPUT~: INPUT~ through 220 ohm to the point of 3A pin 1 and 5A pin 1; a 330 pF capacitor goes from that point up and to the left and ends in a small mark of two short bars with no text. OPEN: what that end (C-5A-1 pin 1) is tied to.
+note 5B pins 14 and 12 are joined by a dot and go to a ground symbol.
+
+# ---- cable inputs (12A) ----
+net READY~: P.75 R-12A-1.1
+net 12A_11: R-12A-1.2 C-12A-1.1 12A.11
+net GND: C-12A-1.2 P.74
+net 12A_10: 12A.10 12A.5
+net NOREADY: 12A.6
+net LINE_READY~: P.71 R-12A-2.1
+net 12A_13: R-12A-2.2 C-12A-2.1 12A.13
+net GND: C-12A-2.2 P.70
+net LINE_READY: 12A.12
+net LOAD_IMAG~: P.63 R-12A-3.1
+net 12A_1: R-12A-3.2 C-12A-3.1 12A.1
+net GND: C-12A-3.2 P.62
+net 12A_2: 12A.2
+net CHREQ~: P.81 R-12A-4.1
+net 12A_9: R-12A-4.2 C-12A-4.1 12A.9
+net GND: C-12A-4.2 P.80
+net CHREQ: 12A.8
+note Each cable input: circle, 47 ohm, then a point with 330 pF to ground and the 12A input; the circle under it (74, 70, 62, 80) goes to the same ground point.
+note LOAD IM: the line from 12A pin 2 ends in a dot. After a GAP a second dot starts the line named LOADIM (level digit 1); from that dot a line goes down through another dot to a ground symbol. The page says LOAD IM kan str. til GND (can be strapped to ground). So 12A pin 2 is NOT joined to LOADIM on the drawing, and LOADIM is drawn to ground through strap points. LOADIM is kept as its own line and not written on GND. OPEN: which of the two straps (to 12A pin 2, to ground) is fitted.
+
+# ---- ERR, master clear, MCP one-shot (2D, 7 us) ----
+net NOREADY: 4D.2
+net LOADIM: 4D.1
+net ERR: 4D.3
+net ILLCC~: 6D.2
+net LOADIM: 6D.3
+nc 6D.1
+net A4~: 4D.9
+net WC~: 4D.10
+net 4D_8: 4D.8 17C.2
+net BMCL~: P.55 17C.1
+net CL~: 17C.3
+net 2D_14: 2D.14 C-2D-2.1
+net 2D_15: 2D.15 C-2D-2.2 R-2D-2.1
+net +5V: R-2D-2.2
+net MCP~: 2D.4
+net MCP: 2D.13
+net H: 2D.2 2D.3
+net CL~: 2D.1
+note 4D pin 3 (ERR): the printed digit at the output is closed at the top and looks like a 9; pin 9 is the A4~ input of another 4D gate, and the inputs here are 2 and 1, so it is pin 3. On the inferred line.
+note 6D pin 1 (inputs ILLCC~ and LOADIM): the output is a short line that ends with no name and no part.
+note 2D lower half (MCP): 1000 pF between pins 14 and 15; 33 kohm from pin 15 to a bare bar (placed on +5V as inferred); the text 7 us under it.
+note No supply pins of the chips are drawn on this page; none are written.
+note Strap field text on the page (dashed box): Strappefelt; D2, D3, D4, D5 dev.no. (the first two letters look like P2, P3); I3, I4, I5 Id.no.; CR~ kan strappes; LOAD IM kan str. til GND; Standard dev.no. 430, Id.no. 3. Beside it: SPE~ = 0 A = 0-37; ILCC~ = 0 A = 0-17; CC~ = 0 A = 10-17; ILLCA = 1 A = 0-17 untatt CR, LF, FF, HT; LINC = 1 A = 10-17, 30-37.
+
+inferred R-1A-1.1 R-2D-1.2 R-2D-2.2 R-15D-1.2 R-19C-1.1
+inferred I3.1 I4.1 I5.1
+inferred 15A.3 15A.5 15A.7
+inferred 4D.3

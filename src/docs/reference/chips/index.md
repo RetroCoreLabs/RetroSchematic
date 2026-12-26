@@ -18,7 +18,7 @@ symbol drawings, and the sheets that use the chip. The file format is in
 | [2942](2942.md) | Am2942 programmable timer/counter and DMA address generator, two 8-bit counters with registers, 22 pins | DIP-22 |  |
 | [3101](3101.md) | 64-bit (16 x 4) bipolar RAM, open-collector outputs | DIP-16 |  |
 | [3341](3341.md) | 64-word x 4-bit first-in first-out (FIFO) serial memory, MOS | DIP-16 | 8 |
-| [6305](6305.md) | 2048-bit (512 x 4) Schottky TTL programmable read-only memory, open-collector outputs | DIP-16 | 17 |
+| [6305](6305.md) | 2048-bit (512 x 4) Schottky TTL programmable read-only memory, open-collector outputs | DIP-16 | 48 |
 | [7400](7400.md) | Quadruple 2-input NAND gate | DIP-14 | 161 |
 | [7401](7401.md) | Quadruple 2-input NAND gate with open collector output | DIP-14 |  |
 | [7402](7402.md) | Quadruple 2-input NOR gate | DIP-14 | 95 |

@@ -1,0 +1,166 @@
+# Card 1113 WATCHDOG (NORD-10), sheet 4A13, one drawing page (book page 131).
+# Read from the page picture 1113-watchdog-files/sources/4A13-p131.png (300 dpi) in enlarged tiles.
+# Names: the small 0 after a name is written as a tilde (BA0~ = BA0 with level digit 0); level digit 1 = no tilde.
+block WATCHDOG
+page 1
+
+# ---- chips (types as printed in the box, or from the printed parts list for the gates) ----
+part 6A 8160 525 221 93 532
+part 8A 8160 525 836 91 533
+part 6B 7438
+part 8B 74132
+part 2B 74393
+part 12A 7437
+part 12B 74164 2057 485 480 92
+part 10A MCA2-55 2325 956 167 122
+part 18A VP12 2323 1161 94 297
+
+# ---- the card's one 0-99 connector (circled numbers) ----
+part P NORD10_IO_CARD
+connector P nord10-io-card-backplane the circled numbers: bus pins 6-55 and the card's own plug pins 56-61 (PLUG LIST)
+
+# ---- switch blocks (dashed boxes with numbered levers) ----
+part 4A SW-DIP-10
+part 4B SW-DIP-7
+
+# ---- resistors, capacitor, transistor, lamp ----
+part R-6A-1 1KOHM
+part R-6A-2 1KOHM
+part R-2B-1 1KOHM
+part R-12B-1 1KOHM
+part RT 3.3KOHM
+part R-8B-1 330OHM
+part C-8B-1 22UF
+part Q-8B-1 2N3904
+part R-12A-1 220OHM
+part L-12A-1 LAMP
+part R-10A-1 82OHM
+part R-10A-2 680KOHM
+part R-6B-1 220OHM
+
+# ---- gates (pin numbers printed at every gate) ----
+gate 6B/3 nand 1,2>3
+gate 6B/6 nand 4,5>6
+gate 6B/8 nand 9,10>8
+gate 6B/11 nand 12,13>11
+gate 8B/6 nand 4,5>6
+gate 8B/11 nand 12,13>11
+gate 8B/3 nand 1,2>3
+gate 8B/8 nand 9,10>8
+gate 12A/11 nand 12,13>11
+gate 12A/8 nand 9,10>8
+gate 12A/3 nand 1,2>3
+gate 12A/6 nand 4,5>6
+
+supply +24V output 1 plus of the DC-DC converter 18A, to plug pin 59
+supply COMMON output 2 minus of the DC-DC converter 18A, to plug pin 58; not the card's logic ground
+note +12V on this card is the middle point of the converter 18A (pins 10, 15, 3, 22) to plug pin 60, isolated from the bus; it is not a bus supply.
+
+# ---- DEVICE SELECT ----
+net BA0~: P.32 6A.2
+net BA1~: P.33 6A.4
+net BA2~: P.34 6A.6
+net BA3~: P.36 6A.14
+net BA4~: P.37 6A.12
+net BA5~: P.38 6A.10
+net BA6~: P.40 8A.2
+net BA7~: P.41 8A.4
+net BA8~: P.42 8A.6
+net BA9~: P.44 8A.10
+net BIOXE~: P.11 8A.15
+net 6A_1: 6A.1 4A.20 R-6A-1.2
+net 6A_3: 6A.3 4A.19
+net 6A_5: 6A.5 4A.18
+net 6A_15: 6A.15 4A.17
+net 6A_13: 6A.13 4A.16
+net 6A_11: 6A.11 4A.15
+net 8A_1: 8A.1 4A.14
+net 8A_3: 8A.3 4A.13
+net 8A_5: 8A.5 4A.12
+net 8A_11: 8A.11 4A.11
+net GND: 4A.1 4A.2 4A.3 4A.4 4A.5 4A.6 4A.7 4A.8 4A.9 4A.10
+net GND: 6A.7 8A.14 8A.13 8A.12 8A.7
+net 6A_9: 6A.9 8A.9 R-6A-2.2 6B.1 6B.2 8B.4 8B.5
+net BCON~: 6B.3 P.23
+net DEQL~: 8B.6
+net IDENT: P.7 P.6
+net GRANT: P.9 P.8
+net +5V: R-6A-1.1 R-6A-2.1
+note 4A: ten levers numbered 1-10, left ends all on the ground rail, right end of lever k on the B input of bit k-1 (levers 1-6 to 6A pins 1,3,5,15,13,11; levers 7-10 to 8A pins 1,3,5,11). Drawn closed: 3, 4, 5, 10; drawn open: 1, 2, 6, 7, 8, 9. The page also prints DEVICE NUMBER 1034 under FIXED STRAPS.
+note 4A and 4B: the drawing prints lever numbers only, no pin numbers of the switch block. The pins are placed by the catalogue rule (lever k = pin k and pin 2n+1-k), pin k on the left end; which end of a lever is which pin is NOT read. All switch pins are on the inferred line for that reason.
+note 1k pull-ups: a full 1k resistor to a supply bar is drawn only on the line of 6A pin 1. Each of the other nine switch lines (6A pins 3,5,15,13,11 and 8A pins 1,3,5,11) has a dot with a short stub upward at the same x, and no resistor drawn. OPEN: whether each stub stands for a 1k pull-up of its own. No part is written for them.
+note The parts list prints "1 1K RESISTOR" among the 10 packs; the drawing shows four 1k resistors (at 6A pin 1, 6A pin 9, 2B pin 1, 12B pin 9) and gives no position for a pack. OPEN: whether the four (and the nine stubs) are one pack. They are written as four single resistors.
+note The supply ends of the four 1k resistors are bare bars with no text. The same bar carries +5V at the lamp and at the oscillator on this page, so they are placed on +5V as inferred.
+note 6A pin 2 (BA0~) line and the lead of R-6A-1 cross with no dot: not joined. BIOXE~ and every BA line cross the ground rail with no dot: not joined.
+note 8A: pin 15 = BIOXE~, pin 14 = ground; pins 13 and 12 both to ground.
+note IDENT (circles 7 and 6) and GRANT (circles 9 and 8): each pair joined by one wire with the name on it, nothing else on the card. No level digit printed.
+
+# ---- 12,5 HZ OSCILLATOR ----
+net C-8B-1_1: C-8B-1.1 Q-8B-1.2 RT.1
+net +5V: Q-8B-1.3
+net 8B_13: Q-8B-1.1 R-8B-1.1 8B.13 8B.12
+net GND: C-8B-1.2 R-8B-1.2
+net OSC: 8B.11 RT.2
+note Oscillator: 22uF (plus end up) from the base line to ground; RT 3,3k "Adjust frequency" from the base line to OSC (the wire on its right side is dashed with an arrow on it); 2N3904 collector to +5V, emitter to 330 ohm to ground and to 8B pins 13 and 12 (joined).
+note The +5V wire down to the collector CROSSES the base/RT line with no dot (compared in close-up with the dotted joints on the page): not joined.
+note Q-8B-1 pins are named E, B, C after the transistor symbol; the drawing prints no pin numbers and the catalogue has no 2N3904 file.
+
+# ---- WATCH TIME GENERATE ----
+net OSC: 6B.4
+net VOV~: 6B.5 8B.8
+net 6B_6: 6B.6 R-2B-1.2 2B.1
+net +5V: R-2B-1.1
+net DEQL~: 8B.2
+net BMCL~: P.55 8B.1
+net 8B_3: 8B.3 2B.2 2B.12
+net 2B_4: 2B.4 4B.1
+net 2B_5: 2B.5 4B.2
+net 2B_6: 2B.6 2B.13 4B.3
+net 2B_11: 2B.11 4B.4
+net 2B_10: 2B.10 4B.5
+net 2B_9: 2B.9 4B.6
+net 2B_8: 2B.8 4B.7
+net 8B_9: 8B.9 8B.10 4B.14 4B.13 4B.12 4B.11 4B.10 4B.9 4B.8
+nc 2B.3
+note 2B: two halves drawn as two boxes, both marked 2B, no type in the box (74393 from the parts list; pins 1 CK, 2 RES, 3-6 QA-QD and 13 CK, 12 RES, 11-8 QA-QD fit the catalogue). Pin 3 (QA of the first half) is a short stub.
+note 4B: seven levers numbered 1-7. Left ends: lever 1 = 2B pin 4, 2 = pin 5, 3 = pin 6 (also to pin 13), 4 = pin 11, 5 = pin 10, 6 = pin 9, 7 = pin 8. Right ends all on one rail to 8B pins 9 and 10; the rail carries the texts T1-T7 beside the levers (the watch times of the table), which are not signal names. Drawn closed: lever 5 only. The page prints WATCH TIME 2.5 s under FIXED STRAPS.
+
+# ---- LOGIC PROBE ----
+net VOV~: 12A.13
+net 12A_11: 12A.11 12A.2 12A.10
+net 12A_8: 12A.8 12A.5 12A.12
+net 12B_13: 12B.13 12A.9
+net ALARM~: 12A.3 12A.4 12B.1 12B.2
+net ALARM: 12A.6 12A.1 R-12A-1.1
+net R-12A-1_2: R-12A-1.2 L-12A-1.2
+net +5V: L-12A-1.1
+net 12B_9: 12B.9 R-12B-1.2
+net +5V: R-12B-1.1
+net OSC: 12B.8
+nc 12B.12 12B.11 12B.10 12B.6 12B.5 12B.4 12B.3
+note 12B: outputs QG, QF, QE, QD, QC, QB, QA are short stubs with the names printed in the box and no pin numbers; the pins 12, 11, 10, 6, 5, 4, 3 on the nc line come from those names and the 74164 catalogue file. Only pins 13, 1, 2, 9, 8 are printed.
+note The wire from 12A pin 3 down to 12B pins 1 and 2 crosses the 220 ohm - lamp wire with no dot: not joined.
+note L-12A-1 is drawn as a lamp (circle with a cross) with the text ON = OK, between +5V and the 220 ohm resistor on 12A pin 6. No type, colour or pin numbers printed; pin 1 = the +5V end, pin 2 = the resistor end.
+
+# ---- DEVICE CONNECTION ----
+net ALARM~: 6B.9 6B.10
+net 6B_8: 6B.8 R-10A-1.1
+net R-10A-1_2: R-10A-1.2 10A.2
+net +5V: 10A.1 18A.1 18A.24 R-6B-1.1
+net BARK: 10A.5 P.61
+net 10A_6: 10A.6 R-10A-2.1
+net COMMON: 10A.4 R-10A-2.2 18A.2 18A.23 P.58
+net +24V: 18A.11 18A.14 P.59
+net +12V: 18A.10 18A.15 18A.3 18A.22 P.60
+net GND: 18A.12 18A.13 P.56
+net ALARM: 6B.12 6B.13
+net 6B_11: 6B.11 R-6B-1.2 P.57
+note 6B_11 is printed ALARM with level digit 0 at circle 57 (PLUG LIST: ALARM, POL. 0, pin 57). It is the output of 6B pin 11 with a 220 ohm pull-up to +5V, and is NOT the same wire as the ALARM~ signal inside the card (12A pin 3, which feeds 6B pins 9 and 10). It is named after its driver so that the two do not merge by name.
+note The wire from 10A pin 4 down to COMMON crosses the +24V and +12V wires with no dot: not joined.
+note 10A MCA2-55: pins 1, 2 (diode), 5, 4, 6 printed; pin 3 is not on the drawing.
+note P.56 is drawn to a ground symbol with the text GND; 18A pins 12 and 13 carry the text GND; the device select and oscillator grounds are ground symbols. All are written as GND.
+note No supply pins of the TTL chips are drawn on this page; none are written.
+
+inferred 4A.1 4A.2 4A.3 4A.4 4A.5 4A.6 4A.7 4A.8 4A.9 4A.10 4A.11 4A.12 4A.13 4A.14 4A.15 4A.16 4A.17 4A.18 4A.19 4A.20
+inferred 4B.1 4B.2 4B.3 4B.4 4B.5 4B.6 4B.7 4B.8 4B.9 4B.10 4B.11 4B.12 4B.13 4B.14
+inferred R-6A-1.1 R-6A-2.1 R-2B-1.1 R-12B-1.1

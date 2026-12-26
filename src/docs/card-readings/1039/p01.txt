@@ -1,0 +1,323 @@
+# Card 1039 DISC TIMING (NORD-10), sheet 2A39, revision 1039/V, one drawing page (book page 49).
+# Read from the page picture 1039-disc-timing-files/sources/2A39-p49.png (300 dpi) in enlarged tiles.
+# Names: the small 0 after a name is written as a tilde (BC0~ = BC0 with level digit 0); level digit 1 = no tilde.
+block DISC_TIMING
+page 1
+
+# ---- chips with the type printed in the box ----
+part 4C 74163 440 251 119 324
+part 6C 74163 442 754 118 323
+part 8C 74163 444 1254 118 324
+part 16-17D 74199 2947 278 118 475
+part 16-17B 74199 2948 886 118 473
+part 12A 8095 1787 1041 61 353
+
+# ---- chips with no type at the symbol: type from the printed parts list and the symbol's shape ----
+part 14D 74123
+part 10A 7454
+part 4A 7432
+part 4B 7404
+part 4D 7404
+part 6A 7404
+part 17D 7404
+part 6B 7451
+part 6D 7451
+part 8A 7451
+part 8B 7420
+part 12B 7420
+part 10B 7430
+part 10C 7430
+part 12C 7430
+part 8D 7408
+part 10D 7400
+part 14A 7400
+part 12D 7402
+part 14B 7402
+part 14C 7402
+part 17A 7486
+inferred 14D 10A 4A 4B 4D 6A 17D 6B 6D 8A 8B 12B 10B 10C 12C 8D 10D 14A 12D 14B 14C 17A
+note Parts list printed on the page: 2 pk 7400, 3 7402, 4 7404, 1 7408, 2 7420, 3 7430, 1 7432, 3 7451, 1 7454, 1 7486, 1 74123, 3 74163, 2 74199, 1 DM8095, 28 pk. The drawing has 28 chip positions and every count fits: 7400 = 10D 14A; 7402 = 12D 14B 14C; 7404 = 4B 4D 6A 17D; 7408 = 8D; 7420 = 8B 12B; 7430 = 10B 10C 12C; 7432 = 4A; 7451 = 6B 6D 8A; 7454 = 10A; 7486 = 17A; 74123 = 14D; 74163 = 4C 6C 8C; 74199 = 16-17D 16-17B; DM8095 = 12A.
+note Types of the parts on the inferred line are not printed at their symbols. Each comes from the parts list: every symbol shape on the page (plain 2-input box, box with X, box with triangle, box plus triangle half, 4-input box, 8-input box, X half plus triangle half, split box with two AND groups and X, split box with four AND groups and X, box with equals sign, one-shot box) has exactly one type in the list, and the pin numbers drawn at every symbol fit that type's catalogue pinout.
+note 12A: the box prints (8097) above 8095; the parts list prints DM8095. Pins 1 and 15 (the two enables) fit the 8095.
+note 16-17D and 16-17B: the drawing prints the positions as 16/17D and 16/17B.
+
+# ---- the card's edge plug (circled numbers) ----
+part P NORD10-CARD-EDGE
+note The edge plug is written NORD10-CARD-EDGE with no connector line: the names at the circled pins are the card's own (M0~ on 6, PH1 on 7, RC~ on 14, CLBC~ on 28, B0~ on 36, ground on 52 and 53) and not the I/O bus names of catalog/connectors/nord10-io-card-backplane.json, so that file does not describe this card's position.
+
+# ---- resistors and capacitors ----
+part R1 22KOHM
+part R2 1KOHM
+part R3 1KOHM
+part C1 560PF
+part R-14D-1 33KOHM
+part C-12D-1 220PF
+note R1, R2, R3 and C1 are printed names. The 33k resistor at 14D pin 15 and the 220pF capacitor at 12D pin 4 have no printed name.
+note The far ends of R1 (22k), R2 (1k), R3 (1k) and the 33k resistor are bare supply bars with no text. They are placed on +5V as inferred (a pull-up bar; the page prints no supply name anywhere).
+note The text 3us is printed above C1 and R1 at the second half of 14D (the pulse time).
+
+# ---- gates (pin numbers printed at every gate) ----
+gate 4B/12 not 13>12
+gate 4B/4 not 3>4
+gate 4B/10 not 11>10
+gate 4B/8 not 9>8
+gate 4B/2 not 1>2
+gate 4B/6 not 5>6
+gate 4D/12 not 13>12
+gate 4D/2 not 1>2
+gate 4D/8 not 9>8
+gate 4D/6 not 5>6
+gate 4D/4 not 3>4
+gate 4D/10 not 11>10
+gate 6A/12 not 13>12
+gate 6A/4 not 3>4
+gate 6A/6 not 5>6
+gate 6A/2 not 1>2
+gate 6A/8 not 9>8
+gate 6A/10 not 11>10
+gate 17D/12 not 13>12
+gate 17D/6 not 5>6
+gate 17D/2 not 1>2
+gate 8D/3 and 1,2>3
+gate 8D/8 and 10,9>8
+gate 8D/6 and 4,5>6
+gate 8D/11 and 13,12>11
+gate 8B/8 nand 13,12,10,9>8
+gate 8B/6 nand 5,2,4,1>6
+gate 12B/8 nand 9,13,12,10>8
+gate 12B/6 nand 1,2,5,4>6
+gate 10B/8 nand 5,4,6,2,1,3,11,12>8
+gate 10C/8 nand 6,1,5,4,3,2,12,11>8
+gate 12C/8 nand 1,3,11,5,4,2,12,6>8
+gate 4A/3 or 1,2>3
+gate 4A/11 or 13,12>11
+gate 4A/8 or 10,9>8
+gate 4A/6 or 4,5>6
+gate 12D/1 nor 2,3>1
+gate 12D/4 nor 6,5>4
+gate 12D/10 nor 9,8>10
+gate 12D/13 nor 12,11>13
+gate 14C/1 nor 2,3>1
+gate 14C/13 nor 11,12>13
+gate 14C/4 nor 6,5>4
+gate 14C/10 nor 9,8>10
+gate 14B/1 nor 2,3>1
+gate 14B/13 nor 12,11>13
+gate 14B/10 nor 9,8>10
+gate 14B/4 nor 5,6>4
+gate 10D/3 nand 2,1>3
+gate 10D/11 nand 13,12>11
+gate 10D/8 nand 10,9>8
+gate 10D/6 nand 4,5>6
+gate 14A/3 nand 2,1>3
+gate 6D/6 and-or-invert 5,4,2,3>6
+gate 6B/6 and-or-invert 4,5,3,2>6
+gate 6B/8 and-or-invert 10,9,1,13>8
+gate 8A/6 and-or-invert 2,3,4,5>6
+gate 8A/8 and-or-invert 9,10,13,1>8
+gate 10A/8 and-or-invert 3,2,4,5,9,10,1,13>8
+gate 17A/3 other 2,1>3
+gate 17A/6 other 4,5>6
+gate 17A/8 other 9,10>8
+gate 17A/11 other 12,13>11
+
+# ---- pull-up lines VB1, VB2 ----
+net VB1: R2.2 4C.7 4C.10 4C.9 6C.9 8C.9
+net VB2: R3.2 14D.11
+net +5V: R2.1 R3.1 R1.2 R-14D-1.2
+
+# ---- bit counters 4C, 6C, 8C ----
+net CL: 6A.6 4D.13 10D.2
+net CP~: 4D.12 4C.2 6C.2 8C.2
+net CLBC~: P.28 8D.1
+net SECT~: P.34 8D.2
+net CLBC*~: 8D.3 4C.1 6C.1 8C.1 4D.11
+note CLBC*~ is printed CLBC with level digit 0 and a star: the output of 8D pin 3 (CLBC~ from circle 28 ANDed with SECT~ from circle 34). It is a different wire from CLBC~ at circle 28.
+net BC0: 4C.14 4B.13 8B.5 10B.5 8A.13
+net BC0~: 4B.12 8B.13 8A.9
+net BC1: 4C.13 4B.3 10B.4
+net BC1~: 4B.4 8B.12 8B.2
+net BC2: 4C.12 4B.11 10B.6
+net BC2~: 4B.10 8B.10 8B.4
+net 4C_11: 4C.11 4B.9
+net BC3~: 4B.8 8B.9 8B.1 10B.2
+note 4C pin 11 goes only to 4B pin 9 and has no name flag (no BC3 with level digit 1 is printed on the page).
+net BCY1: 4C.15 6C.7 6C.10 P.31 12B.9 10C.6
+note BCY1 also carries the name B15 (level digit 1) at circle 31; the net takes the name at the driver 4C pin 15.
+net BC4: 6C.14 4B.1 12B.13 10B.1 8A.1
+net BC4~: 4B.2 8A.10
+net BC5: 6C.13 4B.5 12B.12
+net BC5~: 4B.6 10B.3
+net BC6: 6C.12 12B.10 10B.11
+net BC7: 6C.11 10B.12 8D.9
+net BCY2: 6C.15 8C.7 8C.10 10C.1
+net BC8: 8C.14 10C.3 10C.2 10C.12 10C.11
+net BC9: 8C.13 10C.4
+net BC10: 8C.12 10C.5
+note 10C: pins 2, 12 and 11 are drawn as three small boxed numbers under pin 3, joined to the BC8 line by dots.
+note 8C pins 11 and 15, and the data inputs (pins 3, 4, 5, 6) of all three 74163 are not on the drawing.
+
+# ---- bit count decodes ----
+net B0~: 8B.8 P.36
+net B1~: 8B.6 P.35
+net B127~: 12B.8 P.39
+net B215~: 10B.8 P.37 17D.13
+net B215: 17D.12 10A.2
+net B2047~: 10C.8 P.26
+net SEARCH: 8D.8 P.49
+
+# ---- phases ----
+net PH1: P.7 4A.1
+net PH4: P.13 4A.2 12D.3
+net PH2: P.9 4A.13
+net PH5: P.15 4A.12 12B.1
+net PH3: P.11 4A.10
+net PH6: P.17 4A.9
+net PH7: P.19 12D.2 10A.1 10A.13
+note The wires from circles 13 (PH4), 15 (PH5), 19 (PH7), 24 and 12 (M3~) each have a flag with no name printed at it; the names are those at the circles.
+net PH14: 4A.3 8D.10 10A.3
+net PH25: 4A.11 4A.4 6D.4 10A.4
+net PH36: 4A.8 4A.5 10A.9 10D.5
+net PH2356: 4A.6 4D.1 10D.1 6D.2
+net PH2356~: 4D.2 10D.9
+net PH47~: 12D.1 12D.6
+net CLCC: 10D.3 16-17D.13 16-17B.13
+
+# ---- indicator drivers 12A ----
+net M0~: P.6 12A.2
+net M1~: P.8 12A.4
+net M2~: P.10 12A.6
+net M3~: P.12 12A.10 12D.12
+net CLEAR: P.41 12A.12
+net RBUSY~: P.4 12A.14
+net READ IND~: 12A.3 P.54
+net WRITE IND~: 12A.5 P.55
+net PARITY IND~: 12A.7 P.60
+net COMP IND~: 12A.9 P.61
+net OP IND~: 12A.11 P.62
+net ERROR IND~: 12A.13 P.63
+note COMP IND~ and OP IND~ are printed COMP. IND and OP. IND (with a full stop).
+net GND: 12A.1 12A.15 P.52 P.53
+
+# ---- one-shots 14D ----
+net 14D_2: P.24 14D.2
+note Circle 24 has no name printed; its wire goes to 14D pin 2 and to a flag with no name.
+net GND: 14D.1
+net 14D_15: 14D.15 R-14D-1.1
+net C1*: 14D.13 6B.5
+note C1* is printed C1 with level digit 1 and a star, at 14D pin 13 and at 6B pin 5.
+open 14D.3
+note 14D pin 3: a wire leaves the bottom of the box, turns left and ends with no name, no dot and no part (the second half's pin 11 is drawn the same way and ends at the name VB2). OPEN: where pin 3 goes.
+note 14D first half: no capacitor is drawn and pin 14 is not on the drawing; only the 33k resistor on pin 15.
+net MS~: P.51 14A.2
+net MIS~: P.33 14A.1
+net 14A_3: 14A.3 14D.10
+net ON CYL~: P.22 14D.9
+net 14D_6: 14D.6 C1.1
+net 14D_7: 14D.7 C1.2 R1.1
+net TAS~: 14D.12 P.30
+
+# ---- clock select ----
+net TEST: P.23 6A.1 6B.10 6B.4
+net TEST~: 6A.2 6B.3 6B.1
+net RC~: P.14 6A.3
+net 6A_4: 6A.4 6B.2
+net 6B_6: 6B.6 6A.13
+net 6A_12: 6A.12 8A.3
+net C1: 8A.4
+note 8A pin 4 is printed C1 with level digit 1 and NO star. No other end with that name is on the page (the one-shot output is C1 with a star, the shift register output is CC1). It is kept as a net of its own with one pin; OPEN: whether it is meant to be C1* or CC1.
+net CL~: 8A.6 P.21 6A.5
+
+# ---- read data select ----
+net 8A_8: 8A.8 6A.9
+net 6A_8: 6A.8 6B.9
+net RD: P.20 6B.13
+net 6B_8: 6B.8 12D.8 6A.11
+net DRD: 6A.10 P.18
+net READ DATA: 12D.10 6D.3 17A.10
+note READ DATA is printed with level digit 1 at 12D pin 10 and at 6D pin 3, and with no level digit at 17A pin 10; taken as one signal.
+
+# ---- read gate / write ----
+net READ GATE~: P.16 12D.5 4D.3 8A.5 12D.9 8D.4 10D.4
+note READ GATE~ (circle 16) also carries the name WRITE with level digit 1 on a flag on the same wire. The net takes the name at the circle; the ends printed WRITE (8A pin 5, 12D pin 9, 10D pin 4 with level digit 1, 8D pin 4 with no level digit) are on this net.
+net READ: 4D.4 8A.2 12B.2
+
+# ---- write data, compare ----
+net DW7: P.25 10A.5
+net WD~: 10A.8 P.32 4D.9
+net 4D_8: 4D.8 8D.5 17A.9
+net WRITE DATA: 8D.6 6D.5
+note WRITE DATA is printed with no level digit at the flag on 8D pin 6 and with level digit 1 at 6D pin 5; taken as one signal.
+net 17A_8: 17A.8 12B.5
+net SL~: P.5 4D.5
+net 4D_6: 4D.6 12B.4
+net 12B_6: 12B.6 12D.11
+net 12D_13: 12D.13 17D.1
+net SB10~: 17D.2 P.29
+note SB10~ at circle 29 has (COMP. ERROR) printed under it; SB9~ at circle 27 has (READ PAR ERR).
+
+# ---- check shift register 16-17D, 16-17B ----
+net 6D_6: 6D.6 17D.5
+net 17D_6: 17D.6 17A.2
+net T15: 8D.11 17A.1
+net CT: 17A.3 16-17D.3 17A.4 17A.12
+net CC1: 16-17D.6 14C.3 17A.5
+net 17A_6: 17A.6 16-17D.7
+net C0: 16-17D.4 14C.2 16-17D.5
+net C2: 16-17D.8 14C.11 16-17D.9
+net C3: 16-17D.10 14C.12 16-17D.16
+net C4: 16-17D.15 14C.6 16-17D.18
+net C5: 16-17D.17 14C.5 16-17D.20
+net C6: 16-17D.19 14C.9 16-17D.22
+net C7: 16-17D.21 14C.8 16-17B.3
+net C8: 16-17B.4 14B.2 16-17B.5
+net C9: 16-17B.6 14B.3 16-17B.7
+net C10: 16-17B.8 14B.12 16-17B.9
+net C11: 16-17B.10 14B.11 16-17B.16
+net C12: 16-17B.15 14B.9 16-17B.18
+net C13: 16-17B.17 14B.8 16-17B.20
+net C14: 16-17B.19 14B.5 17A.13
+net 17A_11: 17A.11 16-17B.22
+net C15: 16-17B.21 14B.6 8D.13 10A.10
+net GND: 16-17D.1 16-17D.2 16-17D.11 16-17D.23 16-17B.1 16-17B.2 16-17B.11 16-17B.23
+note 74199 pins: 1 and 2 of each chip are joined and go to a ground symbol; pins 11 and 23 of the two chips are joined chip to chip, pin 11 to the ground symbol on the left and pin 23 to the one on the right. The pin 13 line (CLCC) crosses the left ground line with no dot: not joined.
+net CLEC~: 10D.8 16-17D.14 16-17B.14
+net 4D_10: 4D.10 10D.10
+net 10D_6: 10D.6 8D.12
+net C01~: 14C.1 12C.1
+net C23~: 14C.13 12C.3
+net C45~: 14C.4 12C.11
+net C67~: 14C.10 12C.5
+net C89~: 14B.1 12C.4
+net C101~: 14B.13 12C.2
+net C123~: 14B.10 12C.12
+net C145~: 14B.4 12C.6
+net 12C_8: 12C.8 10D.13
+net 12D_4: 12D.4 10D.12 C-12D-1.1
+net GND: C-12D-1.2
+net SB9~: 10D.11 P.27
+
+# ---- circled pins with a name and no wire (left edge of the page) ----
+net DHS0~: P.57
+net DHS1~: P.59
+net DWG~: P.65
+net DEG~: P.67
+net DWD~: P.69
+net DRG~: P.71
+net RRD~: P.73
+net CRC~: P.75
+net CREADY~: P.77
+net CEYL~: P.79
+net FAULT~: P.81
+net SEEK ERR~: P.83
+net SECTOR~: P.85
+net CART INDEX~: P.87
+net US1~: P.89
+net US2~: P.91
+net US3~: P.93
+net US4~: P.95
+note Circles 57, 59, 65, 67, 69, 71, 73, 75, 77, 79, 81, 83, 85, 87, 89, 91, 93 and 95 stand in a column at the left edge, each with a name and level digit 0 and no wire to anything on the page. The revision text says "Inntegn.: 57-:95. 10/3-75" (drawn in: 57 to 95).
+note The name at circle 79 is read letter by letter as CEYL; the second letter may be a badly formed C (CCYL). Not settled from the page.
+note No supply pins of the chips are drawn on this page; none are written.
+
+inferred R1.2 R2.1 R3.1 R-14D-1.2

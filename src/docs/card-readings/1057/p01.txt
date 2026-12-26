@@ -1,0 +1,383 @@
+# Card 1057 PROCESS-OUTPUT (NORD-10), sheet 2A57, print 1057/III, one drawing page (book page 71).
+# Read from the page picture 1057-process-output-files/sources/2A57-p71.png (300 dpi) in enlarged tiles.
+# Names: the small 0 after a name is written as a tilde (BA0~ = BA0 with level digit 0); level digit 1 = no tilde.
+block PROCESS_OUTPUT
+page 1
+
+# ---- chips (type printed in the box: 8160, 74174, 8098; 3D and the inverters from the printed parts list) ----
+part 9B 8160 503 243 90 534
+part 9A 8160 503 923 91 531
+part 5D 8098 505 1661 60 361
+part 3A 74174 1040 300 90 357
+part 5A 74174 1041 774 90 356
+part 7A 74174 1041 1246 90 354
+part 3D 74123 1043 1778 90 182
+part 3B 7406
+part 5B 7406
+part 7B 7406
+
+# ---- the card's one 0-99 connector (circled numbers) ----
+part P NORD10_IO_CARD
+connector P nord10-io-card-backplane the circled numbers: bus pins 6-55 and the card's own plug pins 60-93 (the 17 isolated outputs)
+
+# ---- the 17 optocouplers MCA2-55, each with RA (100 ohm), RB (680 kohm), RC (1/2 W, no value printed) and a 55 V zener D ----
+part MCA0 MCA2-55 1485 198 207 102
+part R-MCA0-1 100OHM
+part R-MCA0-2 680KOHM
+part R-MCA0-3 R
+part D-MCA0-1 55V_ZENER
+part MCA1 MCA2-55 2196 297 208 121
+part R-MCA1-1 100OHM
+part R-MCA1-2 680KOHM
+part R-MCA1-3 R
+part D-MCA1-1 55V_ZENER
+part 18C MCA2-55
+part R-18C-1 100OHM
+part R-18C-2 680KOHM
+part R-18C-3 R
+part D-18C-1 55V_ZENER
+part 18D MCA2-55
+part R-18D-1 100OHM
+part R-18D-2 680KOHM
+part R-18D-3 R
+part D-18D-1 55V_ZENER
+part 18E MCA2-55
+part R-18E-1 100OHM
+part R-18E-2 680KOHM
+part R-18E-3 R
+part D-18E-1 55V_ZENER
+part 15A MCA2-55
+part R-15A-1 100OHM
+part R-15A-2 680KOHM
+part R-15A-3 R
+part D-15A-1 55V_ZENER
+part 15B MCA2-55
+part R-15B-1 100OHM
+part R-15B-2 680KOHM
+part R-15B-3 R
+part D-15B-1 55V_ZENER
+part 15C MCA2-55
+part R-15C-1 100OHM
+part R-15C-2 680KOHM
+part R-15C-3 R
+part D-15C-1 55V_ZENER
+part 15D MCA2-55
+part R-15D-1 100OHM
+part R-15D-2 680KOHM
+part R-15D-3 R
+part D-15D-1 55V_ZENER
+part 15E MCA2-55
+part R-15E-1 100OHM
+part R-15E-2 680KOHM
+part R-15E-3 R
+part D-15E-1 55V_ZENER
+part 12E MCA2-55
+part R-12E-1 100OHM
+part R-12E-2 680KOHM
+part R-12E-3 R
+part D-12E-1 55V_ZENER
+part 12A MCA2-55
+part R-12A-1 100OHM
+part R-12A-2 680KOHM
+part R-12A-3 R
+part D-12A-1 55V_ZENER
+part 12B MCA2-55
+part R-12B-1 100OHM
+part R-12B-2 680KOHM
+part R-12B-3 R
+part D-12B-1 55V_ZENER
+part 12C MCA2-55
+part R-12C-1 100OHM
+part R-12C-2 680KOHM
+part R-12C-3 R
+part D-12C-1 55V_ZENER
+part 12D MCA2-55
+part R-12D-1 100OHM
+part R-12D-2 680KOHM
+part R-12D-3 R
+part D-12D-1 55V_ZENER
+part 9D MCA2-55
+part R-9D-1 100OHM
+part R-9D-2 680KOHM
+part R-9D-3 R
+part D-9D-1 55V_ZENER
+part 9E MCA2-55
+part R-9E-1 100OHM
+part R-9E-2 680KOHM
+part R-9E-3 R
+part D-9E-1 55V_ZENER
+
+# ---- other resistors, capacitor, diode, switch block, link ----
+part R-9B-1 1KOHM
+part R-9B-2 1KOHM
+part R-5D-1 1KOHM
+part R-3D-1 33KOHM
+part C-3D-1 33UF
+part D-3D-1 1N4148
+part S-9B-1 SW-DIP-8
+part W-9A-1 STRAP
+
+# ---- gates: 17 inverters, pin numbers printed at every one ----
+gate 3B/6 not 5>6
+gate 3B/4 not 3>4
+gate 3B/2 not 1>2
+gate 3B/8 not 9>8
+gate 3B/10 not 11>10
+gate 3B/12 not 13>12
+gate 5B/6 not 5>6
+gate 5B/4 not 3>4
+gate 5B/2 not 1>2
+gate 5B/8 not 9>8
+gate 5B/10 not 11>10
+gate 5B/12 not 13>12
+gate 7B/6 not 5>6
+gate 7B/4 not 3>4
+gate 7B/2 not 1>2
+gate 7B/8 not 9>8
+gate 7B/10 not 11>10
+
+# ---- device select ----
+net BA0~: P.32 9B.5
+net BA1~: P.33 9B.3
+net BA2~: P.34 9B.1
+net BA3~: P.36 9B.11
+net BA4~: P.37 9B.13
+net BA5~: P.38 9B.15
+net BA6~: P.40 9A.3
+net BA7~: P.41 9A.5
+net BA8~: P.42 9A.11
+net BA9~: P.44 9A.13
+net BIOXE~: P.11 9A.1
+net 9B_6: 9B.6 R-9B-1.2
+net +5V: R-9B-1.1 R-9B-2.1
+net 9B_4: 9B.4
+net 9B_2: 9B.2
+net 9B_10: 9B.10
+net 9B_12: 9B.12
+net 9B_14: 9B.14
+net 9A_4: 9A.4
+net 9A_6: 9A.6
+net 9A_10: 9A.10
+net 9A_12: 9A.12 W-9A-1.1
+net GND: W-9A-1.2
+net GND: 9B.7 9A.2 9A.15 9A.14 9A.7
+net DEQL: 9B.9 9A.9 R-9B-2.2
+open S-9B-1.1 S-9B-1.2 S-9B-1.3 S-9B-1.4 S-9B-1.5 S-9B-1.6 S-9B-1.7 S-9B-1.8 S-9B-1.9 S-9B-1.10 S-9B-1.11 S-9B-1.12 S-9B-1.13 S-9B-1.14 S-9B-1.15 S-9B-1.16
+note Switches: eight switches are drawn, each from a ground symbol to the B input beside a BA line: 9B pins 6 (BA0), 4 (BA1), 2 (BA2), 10 (BA3), 12 (BA4), 14 (BA5) and 9A pins 4 (BA6), 6 (BA7). All eight are drawn open. The parts list prints "1 brytere (8 stk.)", one block of 8 switches. The drawing prints no position code, no lever numbers and no pin numbers for it, so which lever serves which line is NOT read: all 16 pins of S-9B-1 are on the open line, and the eight B-input lines are written without the switch. The name S-9B-1 is made here, not printed.
+note 9A pin 10 (beside BA8): the line ends in a contact dot, then a gap with no lever, then a second contact dot to a ground symbol. Drawn as a fixed open place, not a switch. No part is written; 9A pin 10 has nothing else on it but the stub named below.
+note 9A pin 12 (beside BA9): the two contact dots are joined by a straight line, to a ground symbol. Written as the link W-9A-1 (a name made here); its two pins carry no printed numbers and are on the inferred line.
+note 1k pull-ups: a full 1k resistor to +5V is drawn only on the line of 9B pin 6. The lead of that resistor crosses the BA0 line (9B pin 5) with no dot: not joined. Each of the other nine B-input lines (9B pins 4, 2, 10, 12, 14 and 9A pins 4, 6, 10, 12) has a dot with a short stub upward at the same x and no resistor drawn. OPEN: whether each stub stands for a 1k pull-up of its own. No part is written for them.
+note The parts list prints "1 1k x 15" among the 12 packs; the drawing shows three 1k resistors (at 9B pin 6, at the DEQL line of 9B pin 9 and 9A pin 9, at 5D pin 14), each with +5V printed at its far end, and gives no position for a pack. OPEN: whether the three (and the nine stubs) are that one pack. They are written as three single resistors.
+note 9B pin 7 goes to a ground symbol. 9A pins 2, 15, 14 and 7 are joined on one wire (dots at 15, 14 and 7) to a ground symbol.
+note DEQL: 9B pin 9 and 9A pin 9 are joined by one wire (dots at both), with the 1k to +5V at 9B pin 9 and the name DEQL with level digit 1 at a diamond.
+note IDENT (circles 7 and 6) and GRANT (circles 9 and 8): each pair joined by one wire with the name on it, nothing else on the card. No level digit printed.
+net IDENT: P.7 P.6
+net GRANT: P.9 P.8
+
+# ---- 5D, the control buffers ----
+net GND: 5D.1
+net MCL~: P.55 5D.10
+net MCL: 5D.9 5D.2
+net HMCL~: 5D.3
+net DEQL: 5D.4
+net DEQL~: 5D.5 5D.6 5D.15
+net BDEQ: 5D.7
+net 5D_14: 5D.14 R-5D-1.2
+net +5V: R-5D-1.1
+net BCON~: 5D.13 P.23
+nc 5D.12 5D.11
+note 5D: pin 1 has the text GND, pin 15 (under the box) the name DEQL with level digit 0. Pins 12 and 11 are short stubs with nothing on them. Pin 14 has a 1k to +5V and nothing else.
+
+# ---- the three registers and the SET one-shot ----
+net BD0~: P.10 3A.3
+net BD1~: P.12 3A.4
+net BD2~: P.13 3A.6
+net BD3~: P.14 3A.14
+net BD4~: P.16 3A.13
+net BD5~: P.17 3A.11
+net BD6~: P.18 5A.3
+net BD7~: P.20 5A.4
+net BD8~: P.21 5A.6
+net BD9~: P.22 5A.14
+net BD10~: P.24 5A.13
+net BD11~: P.25 5A.11
+net BD12~: P.26 7A.3
+net BD13~: P.28 7A.4
+net BD14~: P.29 7A.6
+net BD15~: P.30 7A.11
+net BDEQ: 3A.9 5A.9 7A.9 3D.2
+net HMCL~: 3A.1 5A.1 7A.1 3D.3
+net 3A_2: 3A.2 3B.5
+net 3A_5: 3A.5 3B.3
+net 3A_7: 3A.7 3B.1
+net 3A_15: 3A.15 3B.9
+net 3A_12: 3A.12 3B.11
+net 3A_10: 3A.10 3B.13
+net 5A_2: 5A.2 5B.5
+net 5A_5: 5A.5 5B.3
+net 5A_7: 5A.7 5B.1
+net 5A_15: 5A.15 5B.9
+net 5A_12: 5A.12 5B.11
+net 5A_10: 5A.10 5B.13
+net 7A_2: 7A.2 7B.5
+net 7A_5: 7A.5 7B.3
+net 7A_7: 7A.7 7B.1
+net 7A_10: 7A.10 7B.9
+nc 7A.13 7A.14 7A.12 7A.15
+net GND: 3D.1
+net 3D_13: 3D.13 7B.11
+net 3D_14: 3D.14 C-3D-1.1
+net C-3D-1_2: C-3D-1.2 R-3D-1.1 D-3D-1.1
+net 3D_15: D-3D-1.2 3D.15
+net +5V: R-3D-1.2
+nc 3D.4
+note 3A pin 1 and 5A pin 1 are joined by one wire with a dot where the name HMCL (level digit 0) comes in; 5A pin 9 and 7A pin 9 the same with BDEQ (level digit 1). 3A pin 9, 7A pin 1, 3D pin 2 and 3D pin 3 each carry the name at the pin.
+note 7A: pins 13 and 14 (inputs) and 12 and 15 (outputs) are short stubs with their numbers printed and nothing on them.
+note 3D: no type in the box; 74123 from the parts list ("1 74123"), and the printed pins 1, 2, 3, 4, 13, 14, 15 fit one half of the catalogue file (1A, 1B, 1CLR, inverted 1Q, 1Q, 1Cext, 1Rext/Cext). Pin 1 has the text GND. Pin 4 is a short stub with a 0 inside the box. The text "0,3 sec." stands beside the box.
+note 3D timing parts: 33 uF from pin 14 to a dotted joint; from the joint a 33k to a bare bar, and the diode 1N4148 down to pin 15 (triangle pointing at pin 15: anode at the joint, cathode at pin 15). The capacitor is drawn with one plate as a thin hollow box (pin 14 side) and one as a line; no plus sign is printed. The bare bar at the far end of the 33k has no text; the same bar carries the text 5V at the optocouplers, so it is placed on +5V as inferred.
+
+# ---- the 17 isolated outputs ----
+supply +5V printed 5V at pin 1 of the two optocouplers drawn in full, +5V at the three 1k resistors
+net 3B_6: 3B.6 R-MCA0-1.1
+net R-MCA0-1_2: R-MCA0-1.2 MCA0.2
+net +5V: MCA0.1
+net MCA0_5: MCA0.5 D-MCA0-1.2 R-MCA0-3.1
+net D0: R-MCA0-3.2 P.93
+net D0~: MCA0.4 D-MCA0-1.1 R-MCA0-2.2 P.92
+net MCA0_6: MCA0.6 R-MCA0-2.1
+net 3B_4: 3B.4 R-MCA1-1.1
+net R-MCA1-1_2: R-MCA1-1.2 MCA1.2
+net +5V: MCA1.1
+net MCA1_5: MCA1.5 D-MCA1-1.2 R-MCA1-3.1
+net D1: R-MCA1-3.2 P.91
+net D1~: MCA1.4 D-MCA1-1.1 R-MCA1-2.2 P.90
+net MCA1_6: MCA1.6 R-MCA1-2.1
+net 3B_2: 3B.2 R-18C-1.1
+net R-18C-1_2: R-18C-1.2 18C.2
+net +5V: 18C.1
+net 18C_5: 18C.5 D-18C-1.2 R-18C-3.1
+net D2: R-18C-3.2 P.89
+net D2~: 18C.4 D-18C-1.1 R-18C-2.2 P.88
+net 18C_6: 18C.6 R-18C-2.1
+net 3B_8: 3B.8 R-18D-1.1
+net R-18D-1_2: R-18D-1.2 18D.2
+net +5V: 18D.1
+net 18D_5: 18D.5 D-18D-1.2 R-18D-3.1
+net D3: R-18D-3.2 P.87
+net D3~: 18D.4 D-18D-1.1 R-18D-2.2 P.86
+net 18D_6: 18D.6 R-18D-2.1
+net 3B_10: 3B.10 R-18E-1.1
+net R-18E-1_2: R-18E-1.2 18E.2
+net +5V: 18E.1
+net 18E_5: 18E.5 D-18E-1.2 R-18E-3.1
+net D4: R-18E-3.2 P.85
+net D4~: 18E.4 D-18E-1.1 R-18E-2.2 P.84
+net 18E_6: 18E.6 R-18E-2.1
+net 3B_12: 3B.12 R-15A-1.1
+net R-15A-1_2: R-15A-1.2 15A.2
+net +5V: 15A.1
+net 15A_5: 15A.5 D-15A-1.2 R-15A-3.1
+net D5: R-15A-3.2 P.83
+net D5~: 15A.4 D-15A-1.1 R-15A-2.2 P.82
+net 15A_6: 15A.6 R-15A-2.1
+net 5B_6: 5B.6 R-15B-1.1
+net R-15B-1_2: R-15B-1.2 15B.2
+net +5V: 15B.1
+net 15B_5: 15B.5 D-15B-1.2 R-15B-3.1
+net D6: R-15B-3.2 P.81
+net D6~: 15B.4 D-15B-1.1 R-15B-2.2 P.80
+net 15B_6: 15B.6 R-15B-2.1
+net 5B_4: 5B.4 R-15C-1.1
+net R-15C-1_2: R-15C-1.2 15C.2
+net +5V: 15C.1
+net 15C_5: 15C.5 D-15C-1.2 R-15C-3.1
+net D7: R-15C-3.2 P.79
+net D7~: 15C.4 D-15C-1.1 R-15C-2.2 P.78
+net 15C_6: 15C.6 R-15C-2.1
+net 5B_2: 5B.2 R-15D-1.1
+net R-15D-1_2: R-15D-1.2 15D.2
+net +5V: 15D.1
+net 15D_5: 15D.5 D-15D-1.2 R-15D-3.1
+net D8: R-15D-3.2 P.77
+net D8~: 15D.4 D-15D-1.1 R-15D-2.2 P.76
+net 15D_6: 15D.6 R-15D-2.1
+net 5B_8: 5B.8 R-15E-1.1
+net R-15E-1_2: R-15E-1.2 15E.2
+net +5V: 15E.1
+net 15E_5: 15E.5 D-15E-1.2 R-15E-3.1
+net D9: R-15E-3.2 P.75
+net D9~: 15E.4 D-15E-1.1 R-15E-2.2 P.74
+net 15E_6: 15E.6 R-15E-2.1
+net 5B_10: 5B.10 R-12E-1.1
+net R-12E-1_2: R-12E-1.2 12E.2
+net +5V: 12E.1
+net 12E_5: 12E.5 D-12E-1.2 R-12E-3.1
+net D10: R-12E-3.2 P.73
+net D10~: 12E.4 D-12E-1.1 R-12E-2.2 P.72
+net 12E_6: 12E.6 R-12E-2.1
+net 5B_12: 5B.12 R-12A-1.1
+net R-12A-1_2: R-12A-1.2 12A.2
+net +5V: 12A.1
+net 12A_5: 12A.5 D-12A-1.2 R-12A-3.1
+net D11: R-12A-3.2 P.71
+net D11~: 12A.4 D-12A-1.1 R-12A-2.2 P.70
+net 12A_6: 12A.6 R-12A-2.1
+net 7B_6: 7B.6 R-12B-1.1
+net R-12B-1_2: R-12B-1.2 12B.2
+net +5V: 12B.1
+net 12B_5: 12B.5 D-12B-1.2 R-12B-3.1
+net D12: R-12B-3.2 P.69
+net D12~: 12B.4 D-12B-1.1 R-12B-2.2 P.68
+net 12B_6: 12B.6 R-12B-2.1
+net 7B_4: 7B.4 R-12C-1.1
+net R-12C-1_2: R-12C-1.2 12C.2
+net +5V: 12C.1
+net 12C_5: 12C.5 D-12C-1.2 R-12C-3.1
+net D13: R-12C-3.2 P.67
+net D13~: 12C.4 D-12C-1.1 R-12C-2.2 P.66
+net 12C_6: 12C.6 R-12C-2.1
+net 7B_2: 7B.2 R-12D-1.1
+net R-12D-1_2: R-12D-1.2 12D.2
+net +5V: 12D.1
+net 12D_5: 12D.5 D-12D-1.2 R-12D-3.1
+net D14: R-12D-3.2 P.65
+net D14~: 12D.4 D-12D-1.1 R-12D-2.2 P.64
+net 12D_6: 12D.6 R-12D-2.1
+net 7B_8: 7B.8 R-9D-1.1
+net R-9D-1_2: R-9D-1.2 9D.2
+net +5V: 9D.1
+net 9D_5: 9D.5 D-9D-1.2 R-9D-3.1
+net D15: R-9D-3.2 P.63
+net D15~: 9D.4 D-9D-1.1 R-9D-2.2 P.62
+net 9D_6: 9D.6 R-9D-2.1
+net 7B_10: 7B.10 R-9E-1.1
+net R-9E-1_2: R-9E-1.2 9E.2
+net +5V: 9E.1
+net 9E_5: 9E.5 D-9E-1.2 R-9E-3.1
+net SET: R-9E-3.2 P.61
+net SET~: 9E.4 D-9E-1.1 R-9E-2.2 P.60
+net 9E_6: 9E.6 R-9E-2.1
+note Optocouplers: two are drawn in full, with the bit numbers 0 and 1 inside and the type MCA2-55 over the box; pins 1, 2, 5, 4, 6 are printed at both. Pin 1 has the text 5V at a bar, pin 2 comes from the 100 ohm RA, pin 5 goes to a dot with the zener D and on through RC to the circle with level digit 1, pin 4 goes to a dot with the other end of the zener, RB and the circle with level digit 0, pin 6 goes to RB. The zener is drawn with its bar at the pin 5 wire and its point at the pin 4 wire (cathode at pin 5, anode at pin 4). Pin 3 is not on the drawing.
+note The drawing prints NO board position for the two optocouplers drawn in full. They are named MCA0 and MCA1 here after the bit number in the box. OPEN: their positions.
+note The other 15 are two dashed boxes: "8 x MCA2-55, RB, D" with bit and position 2 18C, 4 18E, 6 15B, 8 15D, 10 12E, 12 12B, 14 12D, SET 9E, and "7 x MCA2-55, RB, D" with 3 18D, 5 15A, 7 15C, 9 15E, 11 12A, 13 12C, 15 9D. Per row the drawing shows: one wire in from an RA at the left edge, at the right edge one wire through a resistor to the odd circle (level digit 1) and one wire to the even circle (level digit 0). No pin numbers are printed in the boxes. The pins 1, 2, 4, 5, 6 of these 15, their RB and their zener are placed as in the two drawn in full and are on the inferred line. The wires of bits 1, 3, 5, 7, 9, 11, 13, 15 run across the left dashed box to the right one.
+note RA is printed at the first resistor (after 3B pin 6) and at the last (after 7B pin 10); RC at the two optocouplers drawn in full. The others are the same symbol with no text. The parts list prints "17 stk. MCA2-55, 17 100 ohm RA, 17 RC 1/2 W, 17 680 kohm RB, 17 zener-dioder D 55V, 1 1N4148". RC has no value on the page: its type is written RC_1/2W. The names R-..-1 (RA), R-..-2 (RB), R-..-3 (RC) and D-..-1 (zener) are made here.
+note D0 and D0~ (and so on to D15, SET) are the two ends of one isolated output: the name with level digit 1 at the odd circle (the pin 5 side, after RC), with level digit 0 at the even circle (the pin 4 side). They are two wires, not one signal and its inverse.
+note Parts list, chips: "3 pk 7406 (7416), 1 74123, 3 74174, 1 DM8098, 2 DM8160, 1 1k x 15, 1 brytere (8 stk.), 12 pk." The inverters 3B, 5B, 7B have no type at the symbols; 7406 is from the list, and the printed pin pairs 1>2, 3>4, 5>6, 9>8, 11>10, 13>12 fit the catalogue file. 7B has five inverters drawn (no 13>12).
+note No supply pins of the TTL chips are drawn on this page; none are written.
+
+inferred W-9A-1.1 W-9A-1.2 R-3D-1.2
+inferred 18C.1 18C.2 18C.4 18C.5 18C.6 R-18C-2.1 R-18C-2.2 D-18C-1.1 D-18C-1.2
+inferred 18D.1 18D.2 18D.4 18D.5 18D.6 R-18D-2.1 R-18D-2.2 D-18D-1.1 D-18D-1.2
+inferred 18E.1 18E.2 18E.4 18E.5 18E.6 R-18E-2.1 R-18E-2.2 D-18E-1.1 D-18E-1.2
+inferred 15A.1 15A.2 15A.4 15A.5 15A.6 R-15A-2.1 R-15A-2.2 D-15A-1.1 D-15A-1.2
+inferred 15B.1 15B.2 15B.4 15B.5 15B.6 R-15B-2.1 R-15B-2.2 D-15B-1.1 D-15B-1.2
+inferred 15C.1 15C.2 15C.4 15C.5 15C.6 R-15C-2.1 R-15C-2.2 D-15C-1.1 D-15C-1.2
+inferred 15D.1 15D.2 15D.4 15D.5 15D.6 R-15D-2.1 R-15D-2.2 D-15D-1.1 D-15D-1.2
+inferred 15E.1 15E.2 15E.4 15E.5 15E.6 R-15E-2.1 R-15E-2.2 D-15E-1.1 D-15E-1.2
+inferred 12E.1 12E.2 12E.4 12E.5 12E.6 R-12E-2.1 R-12E-2.2 D-12E-1.1 D-12E-1.2
+inferred 12A.1 12A.2 12A.4 12A.5 12A.6 R-12A-2.1 R-12A-2.2 D-12A-1.1 D-12A-1.2
+inferred 12B.1 12B.2 12B.4 12B.5 12B.6 R-12B-2.1 R-12B-2.2 D-12B-1.1 D-12B-1.2
+inferred 12C.1 12C.2 12C.4 12C.5 12C.6 R-12C-2.1 R-12C-2.2 D-12C-1.1 D-12C-1.2
+inferred 12D.1 12D.2 12D.4 12D.5 12D.6 R-12D-2.1 R-12D-2.2 D-12D-1.1 D-12D-1.2
+inferred 9D.1 9D.2 9D.4 9D.5 9D.6 R-9D-2.1 R-9D-2.2 D-9D-1.1 D-9D-1.2
+inferred 9E.1 9E.2 9E.4 9E.5 9E.6 R-9E-2.1 R-9E-2.2 D-9E-1.1 D-9E-1.2

@@ -1,0 +1,201 @@
+# Card 1001: the 16 selectors, read but NOT part of the reading (type 74151 or 74251, not readable).
+# Same line format as p01.txt. To use: put the type in the part lines and add these lines to p01.txt;
+# the nets join the nets of the same name there. Pin numbers are printed at every pin listed.
+part 1C TYPE-NOT-READ 480 932 108 240
+part 1D TYPE-NOT-READ 825 932 108 240
+part 1E TYPE-NOT-READ 1172 932 108 240
+part 3E TYPE-NOT-READ 1515 937 108 240
+part 5E TYPE-NOT-READ 480 1310 106 240
+part 7E TYPE-NOT-READ 825 1310 106 240
+part 8D TYPE-NOT-READ 1172 1310 106 240
+part 9E TYPE-NOT-READ 1515 1315 106 237
+part 11E TYPE-NOT-READ 475 1682 108 240
+part 12D TYPE-NOT-READ 822 1682 108 240
+part 13E TYPE-NOT-READ 1166 1689 106 240
+part 15E TYPE-NOT-READ 1510 1692 106 240
+part 17E TYPE-NOT-READ 473 2055 108 240
+part 19E TYPE-NOT-READ 820 2055 106 240
+part 19D TYPE-NOT-READ 1163 2059 106 240
+part 19C TYPE-NOT-READ 1508 2062 106 240
+net SHC0~: 1C.4
+net SH0~: 1C.3
+net BH0~: 1C.2
+net AC0~: 1C.1
+net AC1~: 1C.15
+net BC15~: 1C.14
+net B0~: 1C.13 1C.12 1C.5
+net SL0: 1C.11
+net SL1: 1C.10
+net SL2: 1C.9
+net GND: 1C.7
+net SHC1~: 1D.4
+net SH1~: 1D.3
+net BH1~: 1D.2
+net AC1~: 1D.1
+net AC2~: 1D.15
+net AC0~: 1D.14
+net B1~: 1D.13 1D.12 1D.5
+net SL0: 1D.11
+net SL1: 1D.10
+net SL2: 1D.9
+net GND: 1D.7
+net SHC2~: 1E.4
+net SH2~: 1E.3
+net BH2~: 1E.2
+net AC2~: 1E.1
+net AC3~: 1E.15
+net AC1~: 1E.14
+net B2~: 1E.13 1E.12 1E.5
+net SL0: 1E.11
+net SL1: 1E.10
+net SL2: 1E.9
+net GND: 1E.7
+net SHC3~: 3E.4
+net SH3~: 3E.3
+net BH3~: 3E.2
+net AC3~: 3E.1
+net AC4~: 3E.15
+net AC2~: 3E.14
+net B3~: 3E.13 3E.12 3E.5
+net SL0: 3E.11
+net SL1: 3E.10
+net SL2: 3E.9
+net GND: 3E.7
+net SHC4~: 5E.4
+net SH4~: 5E.3
+net BH4~: 5E.2
+net AC4~: 5E.1
+net AC5~: 5E.15
+net AC3~: 5E.14
+net B4~: 5E.13 5E.12 5E.5
+net SL0: 5E.11
+net SL1: 5E.10
+net SL2: 5E.9
+net GND: 5E.7
+net ASHC5~: 7E.4
+net SH5~: 7E.3
+net BH5~: 7E.2
+net AC5~: 7E.1
+net AC6~: 7E.15
+net AC4~: 7E.14
+net B5~: 7E.13 7E.12 7E.5
+net SL0: 7E.11
+net SL1: 7E.10
+net SL2: 7E.9
+net GND: 7E.7
+net ASHC5~: 8D.4
+net SH6~: 8D.3
+net BH6~: 8D.2
+net AC6~: 8D.1
+net AC7~: 8D.15
+net AC5~: 8D.14
+net B6~: 8D.13 8D.12 8D.5
+net SL0: 8D.11
+net SL1: 8D.10
+net SL2: 8D.9
+net GND: 8D.7
+net ASHC5~: 9E.4
+net SH7~: 9E.3
+net BH7~: 9E.2
+net AC7~: 9E.1
+net AC8~: 9E.15
+net AC6~: 9E.14
+net B7~: 9E.13 9E.12 9E.5
+net SL0: 9E.11
+net SL1: 9E.10
+net SL2: 9E.9
+net GND: 9E.7
+net ASHC5~: 11E.4
+net SH8~: 11E.3
+net BH8~: 11E.2
+net AC8~: 11E.1
+net AC9~: 11E.15
+net AC7~: 11E.14
+net B8~: 11E.13 11E.12 11E.5
+net SL0: 11E.11
+net SL1: 11E.10
+net SL2: 11E.9
+net GND: 11E.7
+net ASHC5~: 12D.4
+net SH9~: 12D.3
+net BH9~: 12D.2
+net AC9~: 12D.1
+net AC10~: 12D.15
+net AC8~: 12D.14
+net B9~: 12D.13 12D.12 12D.5
+net SL0: 12D.11
+net SL1: 12D.10
+net SL2: 12D.9
+net GND: 12D.7
+net ASHC5~: 13E.4
+net SH10~: 13E.3
+net BH10~: 13E.2
+net AC10~: 13E.1
+net AC11~: 13E.15
+net AC9~: 13E.14
+net B10~: 13E.13 13E.12 13E.5
+net SL0: 13E.11
+net SL1: 13E.10
+net SL2: 13E.9
+net GND: 13E.7
+net ASHC5~: 15E.4
+net SH11~: 15E.3
+net BH11~: 15E.2
+net AC11~: 15E.1
+net AC12~: 15E.15
+net AC10~: 15E.14
+net B11~: 15E.13 15E.12 15E.5
+net SL0: 15E.11
+net SL1: 15E.10
+net SL2: 15E.9
+net GND: 15E.7
+net ASHC5~: 17E.4
+net SH12~: 17E.3
+net BH12~: 17E.2
+net AC12~: 17E.1
+net AC13~: 17E.15
+net AC11~: 17E.14
+net B12~: 17E.13 17E.12 17E.5
+net SL0: 17E.11
+net SL1: 17E.10
+net SL2: 17E.9
+net 17E_7: 17E.7
+net ASHC5~: 19E.4
+net SH13~: 19E.3
+net BH13~: 19E.2
+net AC13~: 19E.1
+net AC14~: 19E.15
+net AC12~: 19E.14
+net B13~: 19E.13 19E.12 19E.5
+net SL0: 19E.11
+net SL1: 19E.10
+net SL2: 19E.9
+net 17E_7: 19E.7
+net ASHC5~: 19D.4
+net SH14~: 19D.3
+net BH14~: 19D.2
+net AC14~: 19D.1
+net AC15~: 19D.15
+net AC13~: 19D.14
+net B14~: 19D.13 19D.12 19D.5
+net SL0: 19D.11
+net SL1: 19D.10
+net SL2: 19D.9
+net 17E_7: 19D.7
+net ASHC5~: 19C.4
+net SH15~: 19C.3
+net BH15~: 19C.2
+net AC15~: 19C.1
+net BC0~: 19C.15
+net AC14~: 19C.14
+net B15~: 19C.13 19C.12 19C.5
+net SL0: 19C.11
+net SL1: 19C.10
+net SL2: 19C.9
+net 17E_7: 19C.7
+note Selector inputs, top to bottom at each box: pin 4, 3, 2, 1, 15, 14 (each number above its wire), then 13 above a small box and 12 inside it. The top edge of that box is the wire of pin 13, the bottom edge the wire of pin 12, and its left edge runs down into the loop from the output pin 5; the BBn circle is on the pin 12 wire. Looked at 8 times enlarged at 1C, 4 times at the B3 selector, 3 times at 19C; the other 13 are drawn the same way.
+note Pins 9, 10, 11 on top of each box: pin 9 on the SL2 wire, pin 10 on SL1, pin 11 on SL0 (dots, or the wire turning down at the last box of a row). Each row of four has its own three wires with the names SL0, SL1, SL2 (level 1) at the left end.
+note Pin 7 below each box goes to a wire along the row. In rows 1 to 3 (1C to 15E) that wire ends at the left in a ground symbol. In row 4 (17E, 19E, 19D, 19C) it ends at the left in a short upright bar with a small mark, not the ground symbol of the other rows: OPEN whether that is ground; the four pins are in the net 17E_7.
+note The loop from pin 5 to pins 13 and 12 crosses the pin 7 wire twice at every selector. The crossings have no dot like the dots at pin 7; at 1C and 17E the left crossing has more ink than a plain crossing. Read as NOT joined (the loop has its own line just under the pin 7 wire).
+note 8D: ASHC5 goes to pin 4 by a stepped wire; circle 56 is on the SH6 wire to pin 3. 1C pin 14: BC15 (circle 11). 19C pin 15: BC0 (circle 94). 19C: circle 61 is on the loop wire from pin 5.
+note The B3 selector is called 3E here; its code reads 3E or 9E (see p01.txt).

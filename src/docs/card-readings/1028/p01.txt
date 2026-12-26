@@ -1,0 +1,420 @@
+# Card 1028 INTERRUPT CONTROL (NORD-10), sheet 2A28, one drawing page (book page 35).
+# Read from the page picture 1028-interrupt-control-files/sources/2A28-p35.png (300 dpi) in enlarged tiles.
+# Names: the small 0 after a name is written as a tilde (MCL~ = MCL with level digit 0); level digit 1 = no tilde.
+block INTERRUPT_CONTROL
+page 1
+
+# ---- chips with the type printed in the box ----
+part 15C 74174
+part 7C 74174
+part 9D 9318
+part 11D 9318
+part 13D 7474
+part 17D 7474
+part 15D 7474
+part 7D 7474
+part 5D 7474
+part 13B 7474
+part 7A 74157
+part 1D 74175
+part 1C 8831
+
+# ---- chips and gates with no type at the symbol: type from the printed parts list ----
+part 19A 74123
+part 9C 7400
+part 11C 7400
+part 5C 7400
+part 19C 7400
+part 15A 7400
+part 7B 7402
+part 5B 7402
+part 17A 7402
+part 13C 7402
+part 1A 7403
+part 3A 7404
+part 9A 7404
+part 3B 7408
+part 13A 7410
+part 15B 7420
+part 19D 7430
+part 1B 7432
+part 11B 7432
+part 17C 7432
+part 3D 7450
+part 5A 7450
+part 11A 74S64
+inferred 19A 9C 11C 5C 19C 15A 7B 5B 17A 13C 1A 3A 9A 3B 13A 15B 19D 1B 11B 17C 3D 5A 11A
+note Parts list as printed: 5 pk 7400, 4 7402, 1 7403, 2 7404, 1 7408, 1 7410, 1 7420, 1 7430, 3 7432, 2 7450, 1 74S64, 6 7474, 1 74123, 1 74157, 2 74174, 1 74175, 1 8831, 2 9318, sum 36 pk. Beside it: "1 stk. BECKMAN 4,7k" and "71 term.".
+note Types from the parts list (no type printed at these symbols): each symbol kind is drawn at as many positions as its list line has packs, and the printed pin numbers fit the chip file. Plain two-input box = 7400 at 9C, 11C, 5C, 19C, 15A (5); box with X = 7402 at 7B, 5B, 17A, 13C (4); two-input box with a double line at the output = 7403 at 1A (1); box with a triangle = 7404 at 3A, 9A (2); box with a triangle half = 7408 at 3B (1); three-input plain box = 7410 at 13A (1); four-input plain box = 7420 at 15B (1); eight-input plain box = 7430 at 19D (1); box with an X half and a triangle half = 7432 at 1B, 11B, 17C (3); two-by-two AND-OR box = 7450 at 3D, 5A (2); the four-group AND-OR box = 74S64 at 11A (1); the two one-shot boxes marked 19A = 74123 (1).
+note 11A: the list line reads 74S64 with a handwritten S that looks like a 5. The pins drawn (1, 12, 13, 11 in one group, 10, 9 in the next, 4, 5, 6, 2, 3 in the last two, output 8) are the pins of the 74S64 file.
+note The parts list line "1 stk. BECKMAN 4,7k" has no symbol with that name or value on the page. OPEN: what it is and where it sits. The one resistor with no value (at circle 75, OK) is written as R; nothing printed ties it to that list line.
+note The count "71 term." fits: 71 circled plug pins are drawn.
+
+# ---- the card's plug (circled numbers) ----
+part P NORD10-CARD-EDGE
+note The names printed at circles 10-55 are this card's own (IOERR 10, IB14 12, PFAIL 13, IB2 14, T3 15 ...), not the I/O bus names of nord10-io-card-backplane: no connector line.
+
+# ---- resistors and capacitors (no names printed) ----
+part R-1B-1 820OHM
+part R-3A-1 100OHM
+part C-3A-1 100PF
+part R-3A-2 100OHM
+part C-3A-2 100PF
+part C-19A-1 C
+part R-19A-1 10KOHM
+part C-19A-2 4.7NF
+part R-19A-2 33KOHM
+part R-19C-1 R
+note C-19A-1: the drawing prints "100" with no unit beside it; written as C.
+note R-19C-1: no value printed. It goes from the OK line at circle 75 up to a bare bar.
+
+# ---- gates ----
+gate 9C/11 nand 12,13>11
+gate 9C/6 nand 4,5>6
+gate 9C/8 nand 9,10>8
+gate 11C/6 nand 4,5>6
+gate 11C/8 nand 9,10>8
+gate 11C/3 nand 1,2>3
+gate 11C/11 nand 12,13>11
+gate 5C/8 nand 9,10>8
+gate 5C/6 nand 4,5>6
+gate 19C/11 nand 12,13>11
+gate 19C/6 nand 4,5>6
+gate 19C/8 nand 9,10>8
+gate 19C/3 nand 2,1>3
+gate 15A/11 nand 12,13>11
+gate 15A/3 nand 1,2>3
+gate 15A/6 nand 4,5>6
+gate 7B/13 nor 12,11>13
+gate 7B/10 nor 8,9>10
+gate 7B/1 nor 2,3>1
+gate 5B/10 nor 8,9>10
+gate 5B/13 nor 12,11>13
+gate 5B/1 nor 3,2>1
+gate 5B/4 nor 6,5>4
+gate 17A/10 nor 9,8>10
+gate 17A/13 nor 11,12>13
+gate 17A/1 nor 2,3>1
+gate 13C/1 nor 2,3>1
+gate 13C/13 nor 12,11>13
+gate 13C/10 nor 8,9>10
+gate 13C/4 nor 5,6>4
+gate 1A/3 nand 1,2>3
+gate 3A/6 not 5>6
+gate 3A/12 not 13>12
+gate 3A/2 not 1>2
+gate 3A/4 not 3>4
+gate 3A/10 not 11>10
+gate 9A/8 not 9>8
+gate 9A/12 not 13>12
+gate 9A/2 not 1>2
+gate 9A/10 not 11>10
+gate 9A/4 not 3>4
+gate 9A/6 not 5>6
+gate 3B/8 and 10,9>8
+gate 3B/3 and 1,2>3
+gate 3B/11 and 12,13>11
+gate 13A/12 nand 1,13,2>12
+gate 13A/8 nand 10,11,9>8
+gate 15B/8 nand 12,13,10,9>8
+gate 15B/6 nand 2,1,4,5>6
+gate 19D/8 nand 1,2,3,4,6,5,11,12>8
+gate 1B/6 or 5,4>6
+gate 1B/3 or 2,1>3
+gate 1B/11 or 12,13>11
+gate 11B/3 or 1,2>3
+gate 11B/11 or 12,13>11
+gate 11B/8 or 10,9>8
+gate 17C/8 or 9,10>8
+gate 17C/6 or 4,5>6
+gate 17C/11 or 12,13>11
+gate 3D/8 and-or-invert 1,13,9,10>8
+gate 3D/6 and-or-invert 3,2,4,5>6
+gate 5A/6 and-or-invert 2,3,4,5>6
+gate 5A/8 and-or-invert 13,1,9,10>8
+gate 11A/8 and-or-invert 1,12,13,11,10,9,4,5,6,2,3>8
+
+# ---- interrupt enable registers 15C and 7C ----
+net MCL~: P.47 15C.1 7C.1
+net IB1: P.86 15C.11
+net IB2: P.80 15C.4
+net IB3: P.82 15C.13
+net IB4: P.78 15C.6
+net IB5: P.76 15C.3
+net IE1: 15C.10
+net IE2: 15C.5
+net IE3: 15C.12
+net IE4: 15C.7
+net IE5: 15C.2
+net IEKL: 15C.9 7C.9
+net IB6: P.44 7C.11
+net IB7: P.42 7C.13
+net IB8: P.34 7C.4
+net IB9: P.32 7C.3
+net IB10: P.30 7C.6
+net IE6: 7C.10
+net IE7: 7C.12
+net IE8: 7C.5
+net IE9: 7C.2
+net IE10: 7C.7
+note The MCL~ line at circle 47 goes on past 15C pin 1 to a diamond with the letter B beside it. OPEN: what the B stands for; no other B is on the page.
+note A diamond on a line marks a signal whose name is used at other places on the page; it is not a part.
+
+# ---- priority encoders 9D and 11D ----
+net GND: 9D.5
+net 1: 9D.4 9D.3 9D.2 9D.1 9D.13 11D.10
+net ID10~: 9D.12
+net ID9~: 9D.11
+net ID8~: 9D.10
+net ID7~: 11D.4
+net ID6~: 11D.3
+net ID5~: 11D.2
+net ID4~: 11D.1
+net ID3~: 11D.13
+net ID2~: 11D.12
+net ID1~: 11D.11
+net 9D_15: 9D.15 11D.5
+net 9D_14: 9D.14 9C.12 9C.13
+net IIC3: 9C.11 P.92
+net 9D_7: 9D.7 9C.4
+net 11D_7: 11D.7 9C.5
+net IIC1: 9C.6 P.90
+net 11D_6: 11D.6 11C.4 11C.5
+net IIC2: 11C.6 P.93
+net 11D_9: 11D.9 9C.10
+net 9D_9: 9D.9 9C.9
+net IIC0: 9C.8 P.91
+net 11D_15: 11D.15 11C.9
+net IINT~: 11C.8 P.25
+note 9D pin 6 and 9D pin 15's use: pin 6 is not drawn at 9D. The lines from 9D pins 7 and 9 cross the lines of 11D pins 6, 7 and 9 with no dot (compared in close-up with the dot at 11C pin 5): not joined.
+note ID5 at 11D pin 2 is printed with an open ring as level digit, the other ID names with a filled dot; both are read as 0.
+
+# ---- interrupt detect flip-flops 13D, 17D, 15D, 7D, 5D ----
+net IE1: 13D.10
+net 1: 13D.12 13D.2 17D.2 17D.12 15D.2 15D.12 7D.12 7D.2 5D.12 5D.2
+net TRAIIC~: 13D.11 13D.3 17D.3 17D.11 15D.3 15D.11 7D.11 7D.3 5D.11 5D.3
+net ID1~: 13D.9
+net MCALL~: 13D.13
+net IE2: 13D.4
+net ID2~: 13D.5
+net MPV~: 13D.1
+net IE3: 17D.4
+net ID3~: 17D.5
+net PF~: P.57 17D.1
+net IE4: 17D.10
+net ID4~: 17D.9 11C.1 11C.2
+net ROR~: P.50 17D.13
+net ID4: 11C.3
+net IE5: 15D.4
+net ID5~: 15D.5 9A.9
+net ID5: 9A.8
+net Z~: P.56 15D.1
+net IE6: 15D.10
+net ID6~: 15D.9
+net PRIV~: 15D.13
+net IE7: 7D.10
+net ID7~: 7D.9
+net IOERR~: P.10 7D.13
+net IE8: 7D.4
+net ID8~: 7D.5
+net PERR~: P.38 7D.1
+net IE9: 5D.10
+net ID9~: 5D.9
+net MOR~: P.18 5D.13
+net IE10: 5D.4
+net ID10~: 5D.5
+net PFAIL~: P.13 R-1B-1.1 1B.5
+net +5V: R-1B-1.2
+net SI~: 1B.4
+net 1B_6: 1B.6 5D.1
+note The three clock lines (to 13D/17D, to 15D/7D, to 5D) each carry the name TRAIIC with level 0 at the bottom and join only the clock pins (3 and 11) with dots. The MCALL, IE, MPV, PF, Z, PRIV, IOERR, MOR lines and the "1" lines cross them with no dot (close-up): not joined.
+note The other outputs of the 7474 halves (pins 6 and 8) are not drawn.
+
+# ---- 7A and the operator lines ----
+net CYCL3~: P.5 7A.15 3A.5
+net CDIFF: 7A.12 7A.14
+net DIFF~: P.52 9A.13
+net 9A_12: 9A.12 7A.13
+net ID5: 7A.11 7A.10
+net CID5: 7A.9
+net 7A_4: 7A.4 7A.2 9A.3
+net OPCOM~: 9A.4 P.39
+net STOP~: P.36 9A.1
+net 9A_2: 9A.2 7A.3
+net 7A_7: 7A.7 7A.5 9A.5
+net OPINT~: 9A.6 P.40
+net COINC~: P.43 9A.11
+net 9A_10: 9A.10 7A.6
+net 3A_6: 3A.6 R-3A-1.1
+net 3A_13: R-3A-1.2 3A.13 C-3A-1.1
+net GND: C-3A-1.2
+net 3A_12: 3A.12 7A.1
+note 7A: each of the outputs 12, 4 and 7 is drawn back round the box to the first input of its own pair (14, 2, 5); the second inputs 13, 3, 6 come from the 9A inverters. The line from 3A pin 12 up to pin 1 crosses the two return loops below the box with no dot: not joined.
+note C-3A-1 and C-3A-2 end on a ground symbol.
+
+# ---- 1D, 3D, 5C, 1C ----
+net IB0: P.84 3D.1
+net ION: 1D.7 3D.13
+net ION~: 1D.6 P.45 1C.4 3D.9
+net IB1: 5C.9 5C.10
+net 5C_8: 5C.8 3D.10
+net 3D_8: 3D.8 1D.5
+net IB2: 3D.3
+net PON: 1D.2 3D.2
+net PON~: 1D.3 P.37 1C.6 3D.4
+net IB3: 5C.4 5C.5
+net 5C_6: 5C.6 3D.5
+net 3D_6: 3D.6 1D.4
+net MCL~: 1D.1
+net IB4: 1D.13
+net IB5: 1D.12
+net MCALL~: 1D.14
+net MOPC: 1D.10 P.4
+net 17C_8: 17C.8 1D.9
+net STSRD~: P.26 1C.1
+net GND: 1C.2 1C.7 1C.9 1C.14
+net IB15~: 1C.3 1C.13 P.16
+net IB14~: 1C.5 P.12
+net QCY3~: 1C.12
+net PGSE~: 1C.15
+note 1D: outputs 15 and 11 are not drawn. 1C: pins 10 and 11 are not drawn; pins 2 and 14 carry the text GND, pins 7 and 9 are joined and go to a ground symbol. The line from 1C pin 13 up to the dot at pin 3 crosses the line of pin 5 with no dot: not joined.
+
+# ---- the part inside the dashed frame ("This part is only used on machines with paging system") ----
+net 19A_14: 19A.14 C-19A-1.1
+net 19A_15: 19A.15 C-19A-1.2 R-19A-1.1
+net 1: 19A.2 19A.3
+net IGRANT~: P.70 19A.1 15A.12 15A.13
+net STARTP~: 19A.4 19A.10 P.83
+net GND: 19A.9
+net 15A_11: 15A.11 19A.11
+net 19A_6: 19A.6 C-19A-2.1
+net 19A_7: 19A.7 C-19A-2.2 R-19A-2.1
+net PSTR~: 19A.12 P.85
+net OK: P.75 R-19C-1.1 19C.12 19C.13
+net OK~: 19C.11 15B.13 15B.12
+net PSTR~: 15B.10
+net PON: 15B.9
+net MPV~: 15B.8
+open R-19A-1.2 R-19A-2.2 R-19C-1.2
+note R-19A-1 (10k), R-19A-2 (33k) and R-19C-1 each end on a bare bar with no text: left open, not put on +5V.
+note 19A: the outputs used are the ones marked 0 in the box (pins 4 and 12); the outputs marked 1 have no line and no pin number. Circles 83 and 85 have no name of their own: they sit on the STARTP and PSTR lines. 19A pin 9 goes to a ground symbol.
+note A dashed frame is drawn round the lower left part of the page (it starts above the two 19A boxes and runs down past the MDRY gates to 13B and circle 60); the text in it says "This part is only used on machines with paging system". Which gates are inside was not followed gate by gate.
+
+# ---- TRIO and PRIV ----
+net TR14~: P.53 7B.12 7B.2 7B.3
+net PCR1~: P.89 3B.10
+net PON: 3B.9
+net 3B_8: 3B.8 7B.11 5A.3 5A.4
+net 7B_13: 7B.13 7B.8 7B.9
+net TRIO~: 7B.10 P.58
+net 7B_1: 7B.1 5A.2
+net PJMP: P.79 5A.5
+net PRIV~: 5A.6
+note The TR14 line down to 7B pins 2 and 3 crosses the 3B pin 8 line with no dot, and the 7B pin 1 line up to 5A pin 2 crosses it with no dot (close-up): not joined.
+
+# ---- INT ----
+net PE14: P.27 15A.1
+net PIL1: P.59 13A.10
+net PIL2: P.61 13A.11
+net PIL3: P.71 13A.9
+net 13A_8: 13A.8 15A.2
+net IIE~: 15A.3 15A.4 15A.5
+net 15A_6: 15A.6 11A.4 11A.11 11A.10
+net ID6~: 19D.1 19D.2 19D.3
+net ID3~: 19D.4
+net ID4~: 19D.6
+net ID2~: 19D.5
+net ID7~: 19D.11
+net ID9~: 19D.12
+net 19D_8: 19D.8 11A.1 11A.13
+net CID5: 11A.9
+net ID4: 11A.6
+net CDIFF: 11A.2 11A.3
+net 11A_8: 11A.8 11B.1
+net ION~: 11B.2
+net INT~: 11B.3 P.49
+note 11A: the bracket from the dot at pin 1 goes down to pin 13; the SI line to pin 12 crosses that bracket with no dot (close-up). Pins 11 and 10 are joined by a bracket and come from 15A pin 6, which also goes to pin 4. Pins 2 and 3 are joined at CDIFF.
+
+# ---- SI ----
+net 3A_11: P.35 3A.11
+net 3A_10: 3A.10 1B.12 1B.13
+net SI~: 1B.11 P.63 11C.12 11C.13 13A.1 13A.2
+net 11C_11: 11C.11
+net T3: P.15 13A.13
+net PILKL: 13A.12 P.66
+open 11C.10 11A.12 11A.5
+note The name SI with level 1 is printed at TWO different wires: at circle 35 (the line into 3A pin 11) and at the diamond on the output of 11C pin 11 (SI~ inverted again). They are kept apart and each is named after a pin (3A_11, 11C_11). The three inputs that only carry the name SI with level 1 (11C pin 10, 11A pin 12, 11A pin 5) are left open: the drawing does not say which of the two wires they are on. The diamond (the page's mark for a name used elsewhere) is on the 11C pin 11 wire and not at circle 35.
+note The T3 line from circle 15 to 13A pin 13 crosses the bracket that joins 13A pins 1 and 2 with no dot: not joined.
+
+# ---- IEKL, IS, INTRD, TRAIIC ----
+net TR4~: P.81 17C.9 19C.5 19C.10 15B.4
+net TRR~: 17C.10 17C.4
+net TR5~: 17C.5
+net IEKL: 17C.6
+net TR6~: P.87 19C.4 15B.1
+net TR7~: P.77 19C.9 15B.2
+net IS1: 19C.6 P.73
+net IS0: 19C.8 P.68
+net TR5~: P.74 15B.5 13C.11
+net 15B_6: 15B.6 19C.2
+net 13C_1: 13C.1 19C.1
+net INTRD~: 19C.3 P.72
+net TRA~: P.69 13C.2 13C.3 13C.12
+net 13C_13: 13C.13 13C.8 13C.9 13C.5 13C.6
+net TRAIIC~: 13C.10 13C.4
+note TRAIIC: the outputs of 13C pin 10 and 13C pin 4 are drawn joined at one dot, and both gates have all inputs on 13C pin 13: two gates in parallel on one line, as drawn.
+note The TRA line from circle 69 crosses the TR5 line that runs down to 13C pin 11 with no dot: not joined.
+
+# ---- MDRY ----
+net ION~: 5B.8
+net IIE~: 5B.9
+net 5B_10: 5B.10 3B.2 3B.13
+net IE7: 3B.1
+net 3B_3: 3B.3 5B.12
+net IOERR~: 5B.11
+net 5B_13: 5B.13 1B.2
+net IE9: 3B.12
+net 3B_11: 3B.11 5B.3
+net MOR~: 5B.2
+net 5B_1: 5B.1 1B.1
+net 1B_3: 1B.3 1A.1 1A.2
+net MDRY~: 1A.3 P.41
+
+# ---- TRRPCR, WPCR, SHADOW ----
+net TR3~: P.95 17A.9
+net TRR~: P.67 17A.8
+net TRRPCR: 17A.10 P.64 3A.1
+net 3A_2: 3A.2 3A.3
+net 3A_4: 3A.4 R-3A-2.1
+net 5A_13: R-3A-2.2 C-3A-2.1 5A.13
+net GND: C-3A-2.2
+net IB2~: P.14 5A.1
+net FETCH~: P.46 5B.6
+net OK~: 5B.5
+net 5B_4: 5B.4 5A.9
+net SHADOW: 17A.13 17A.2
+net PSTR~: 17A.3
+net 17A_1: 17A.1 5A.10
+net WPCR~: 5A.8 P.65
+net SHADOW~: P.88 17A.11 17A.12
+
+# ---- 13B ----
+net 1: 13B.10 13B.13 13B.1
+net CYCL3~: 13B.12
+net PGSKL: 13B.11
+net QCY3~: 13B.9
+net MPV~: 11B.12
+net PF~: 11B.13
+net 11B_11: 11B.11 13B.4
+net TRA~: 17C.12
+net TR3~: 17C.13
+net PGSE~: 17C.11 13B.3 P.62
+net 13B_5: 13B.5 11B.10
+net STARTP~: 11B.9
+net PGSKL: 11B.8 P.60
+nc 13B.2
+inferred 17C.13
+note 17C pin 13: the name is TR3 and its level digit is a blot (a filled blob with a tail). It is read as 0: the 0 digits on this page are filled dots and the 1 digits are thin strokes, and the only other TR3 on the page is TR3 with level 0 at circle 95. Marked as worked out.
+note 13B pin 2 (the D input of the half with pins 1-5) is a short line that ends in nothing: no name, no dot.
+note 13B: the outputs 6 and 8 are not drawn. Circle 60 has no name of its own: it sits on the PGSKL line.
+note No supply pins of the chips are drawn on this page; none are written.

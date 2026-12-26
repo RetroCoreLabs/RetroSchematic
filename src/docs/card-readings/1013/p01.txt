@@ -1,0 +1,308 @@
+# Card 1013 DEVICE-REGISTERS (NORD-10), sheet 2A13, one drawing page (book page 16), title block 1013/IV.
+# Read from the page picture 1013-device-registers-files/sources/2A13-p16.png (300 dpi) in enlarged tiles.
+# Names: the small 0 after a name is written as a tilde (LBLOCK~ = LBLOCK with level digit 0); level digit 1 = no tilde.
+block DEVICE_REGISTERS
+page 1
+
+# ---- chips (type printed in the box) ----
+part 14A 74174
+part 14B 74174
+part 12C 74174
+part 4A 74174
+part 4B 74174
+part 4C 74174
+part 10A 8097
+part 12B 8097
+part 10C 8097
+part 14C 8097
+part 12A 8097
+part 16C 8097
+part 8C 8097
+part 8B 8097
+part 10B 8097
+part 2A 7442
+part 2C 7442
+part 16A 7442
+part 6C 74118
+part 6B 74118
+part 18A 8831
+# ---- gates (no type printed at the symbol; from the parts list) ----
+part 8A 7414
+part 18C 7425
+
+# ---- the card's 0-99 plug (circled numbers) ----
+part P NORD10-CARD-EDGE
+
+# ---- resistors and the capacitor ----
+part R-14A-1 1KOHM
+part R-18A-1 1KOHM
+part R-6C-1 1KOHM
+part R-6B-1 1KOHM
+part C-18A-1 1000PF
+
+note Parts list on the page: 1 pk 7400, 1 pk 7414, 1 pk 7425, 3 pk 7442, 2 pk 74118, 6 pk 74174, 9 pk DM8097, 1 pk DM8831; 24 pk. The drawing shows 23 of them: 7414 8A; 7425 18C; 7442 2A 2C 16A; 74118 6C 6B; 74174 14A 14B 12C 4A 4B 4C; DM8097 10A 12B 10C 14C 12A 16C 8C 8B 10B; DM8831 18A. No 7400 gate is drawn anywhere on the page, so no 7400 part is written. The list names no resistors and no capacitor.
+note 8A: six inverter symbols drawn as a box with a triangle and a bar, each marked 8A, no type printed. The pin pairs printed (1-2, 3-4, 5-6, 9-8, 11-10, and 12 at an output) are those of a hex inverter; the parts list has one line that fits (1 pk 7414). Type from the parts list.
+note 18C: two symbols drawn as a tall box with a cross, each marked 18C, four inputs on the left, one line into the bottom and one output; pins 1, 2, 4, 5, bottom 3, output 6 and 9, 10, 12, 13, bottom 11, output 8 fit the 7425 file (inputs, strobe, output). The parts list has one line that fits (1 pk 7425). Type from the parts list. The gates are written kind other: four inputs and the strobe.
+note Plug: the circles run from 4 to 92 and the names at circles 5-56 are the card's own (MSP, M0-M15, COMPL, TEST, SB5-SB14, RSECT, MIS, ERROR, START, DA0-DA15, PE, WCS, LCW); they are not the I/O bus names of nord10-io-card-backplane. So the plug is NORD10-CARD-EDGE with no connector line. No supply circles are drawn.
+note No supply pins of the chips are drawn on this page; none are written.
+
+gate 8A/2 not 1>2
+gate 8A/4 not 3>4
+gate 8A/6 not 5>6
+gate 8A/8 not 9>8
+gate 8A/10 not 11>10
+gate 8A/12 not 13>12
+gate 18C/6 other 1,2,4,5,3>6
+gate 18C/8 other 9,10,12,13,11>8
+
+# ---- the logical one ----
+net +5V: R-14A-1.1 R-18A-1.1
+net 1: R-14A-1.2 R-18A-1.2 18A.7 18A.9
+net 1: 14A.1 14B.1 12C.1 4A.1 4B.1 4C.1 18C.3 18C.11
+note The signal 1 with level digit 1 is drawn twice with a 1k resistor to +5V and a diamond: top left of the page (resistor R-14A-1, no chip beside it; named after 14A, the nearest chip that uses the signal) and at 18A pins 7 and 9 (R-18A-1). Both carry the same name and level, so they are one net here with two resistors. The name stands at 14A pin 1, at the wire between 14B pin 1 and 12C pin 1, between 4A pin 1 and 4B pin 1, at 4C pin 1 and at 18C pin 3.
+note 18C pin 11 (the bottom line of the second 18C symbol) goes to a 1 printed with NO level digit. It is written on the net 1 because the format writes level 1 with no mark; the digit itself is not on the page.
+
+# ---- MCM inverter ----
+net MCM~: P.58 8A.13
+nc 8A.12
+note 8A gate at circle 58 (MCM, level 0): the output carries the number 12 and the text NC with a dashed line running right. The number at the input reads 11, but 11 is printed at the input of the 8A gate that drives RDA (output 10) and the pin paired with output 12 on a hex inverter is 13. So the input is written 8A pin 13, inferred.
+
+# ---- PE gate and RDA gate ----
+net A12: 18C.1
+net A13: 18C.2
+net A14: 18C.4
+net A15: 18C.5
+net PE: 18C.6 P.54
+net MIS~: 18C.9
+net TEST~: 18C.10 18C.12 18C.13
+net 18C_8: 18C.8 8A.11
+net RDA~: 8A.10
+note Second 18C symbol: TEST (level 0) goes to pin 10 and from two dots on to pins 12 and 13. The level digit of MIS at pin 9 is blotted; it reads 0, the same as the MIS at circle 35.
+
+# ---- memory data bus in, low six bits: 14A to 10A ----
+net MDB0: P.59 14A.3
+net MDB1: P.61 14A.4
+net MDB2: P.63 14A.6
+net MDB3: P.65 14A.14
+net MDB4: P.67 14A.13
+net MDB5: P.69 14A.11
+net LBLOCK~: 14A.9 14B.9 12C.9
+net 14A_2: 14A.2 10A.2
+net 14A_5: 14A.5 10A.4
+net 14A_7: 14A.7 10A.6
+net 14A_15: 14A.15 10A.14
+net 14A_12: 14A.12 10A.12
+net 14A_10: 14A.10 10A.10
+net DA0: 10A.3 P.38
+net DA1: 10A.5 P.39
+net DA2: 10A.7 P.40
+net DA3: 10A.13 P.41
+net DA4: 10A.11 P.42
+net DA5: 10A.9 P.43
+net GND: 10A.1 10A.15
+note 14A pin 14 (the MDB3 input): the number is a blot. The other five inputs read 3, 4, 6, 13, 11 and the output on the same row reads 15, whose input on a 74174 is 14. Inferred.
+note Each of the lines at circles 59-89 (MDB0-MDB15) and at circles 38-53 (DA0-DA15), and the line of 4B pin 7 at circle 5 (MSP), has a dot with a short wire to a diamond with no name beside it. A diamond says the signal goes on elsewhere under its name; nothing more is written for them.
+
+# ---- bits 6-9: 14B to 12B ----
+net MDB6: P.71 14B.3
+net MDB7: P.73 14B.4
+net MDB8: P.75 14B.6
+net MDB9: P.77 14B.14
+net 14B_2: 14B.2 12B.2
+net 14B_5: 14B.5 12B.4
+net 14B_7: 14B.7 12B.6
+net 14B_15: 14B.15 12B.14
+net DA6: 12B.3 P.44
+net DA7: 12B.5 P.45
+net DA8: 12B.7 P.46
+net DA9: 12B.13 P.47
+net GND: 12B.1 12B.15
+note 14B and 12B: only four of the six stages are drawn. 14B pins 13, 12, 11, 10 and 12B pins 12, 11, 10, 9 are not on the drawing.
+
+# ---- bits 10-15: 10C to 12C to 14C ----
+net MDB10: P.79 10C.2
+net MDB11: P.81 10C.4
+net MDB12: P.83 10C.6
+net MDB13: P.85 10C.14
+net MDB14: P.87 10C.12
+net MDB15: P.89 10C.10
+net GND: 10C.1 10C.15
+net 10C_3: 10C.3 12C.3
+net MB11: 10C.5 12C.4
+net MB12: 10C.7 12C.6
+net MB13: 10C.13 12C.14
+net MB14: 10C.11 12C.13
+net MB15: 10C.9 12C.11
+net 12C_2: 12C.2 14C.2
+net 12C_5: 12C.5 14C.4
+net A12: 12C.7 14C.6
+net A13: 12C.15 14C.14
+net A14: 12C.12 14C.12
+net A15: 12C.10 14C.10
+net DA10: 14C.3 P.48
+net DA11: 14C.5 P.49
+net DA12: 14C.7 P.50
+net DA13: 14C.13 P.51
+net DA14: 14C.11 P.52
+net DA15: 14C.9 P.53
+net GND: 14C.1 14C.15
+note 10C pin 1 and pin 15 are joined under the box and go to a ground symbol; the same at 10A, 12B and 14C.
+note 14C: the numbers at the three lower inputs and at the lowest output are blots under the signal names A13, A14, A15 (what is seen: a blot, a blotted 12, a blotted 10, and a blotted 9 at the output). The upper inputs read 2, 4, 6 and the outputs 3, 5, 7, 13, 11; on an 8097 the inputs of outputs 13, 11 and the last output are 14, 12, 10 and 9. Pins 14, 12, 10 and 9 are inferred.
+note The wire from 10C pin 3 to 12C pin 3 and the wires from 12C pins 2 and 5 to 14C pins 2 and 4 carry no name.
+
+# ---- decoders 2A and 2C, registers 4A, 4B, 4C ----
+net MB11: 2A.15 2C.15
+net MB12: 2A.14 2C.14
+net MB13: 2A.13 2C.13
+net MB14: 2A.12 8A.3
+net 8A_4: 8A.4 2C.12
+net 2A_1: 2A.1 4A.14
+net 2A_2: 2A.2 4A.3
+net 2A_3: 2A.3 4A.13
+net 2A_4: 2A.4 4A.4
+net 2A_5: 2A.5 4A.11
+net 2A_6: 2A.6 4A.6
+net 2A_7: 2A.7 4B.3
+net 2A_9: 2A.9 4B.4
+net 2A_10: 2A.10 4B.13
+net 2A_11: 2A.11 4B.14
+net 2C_3: 2C.3 4C.3
+net 2C_4: 2C.4 4C.14
+net 2C_5: 2C.5 4C.4
+net 2C_6: 2C.6 4C.13
+net 2C_7: 2C.7 4C.6
+net 2C_9: 2C.9 4C.11
+net LCW: 4A.9 4B.9 4C.9 8A.2
+net LCW~: 8A.1
+net M0~: 4A.15 P.6
+net M1~: 4A.2 P.7
+net M2~: 4A.12 P.8
+net M3~: 4A.5 P.9
+net M4~: 4A.10 P.10
+net M5~: 4A.7 P.11
+net M6~: 4B.2 P.12
+net M7~: 4B.5 P.13
+net M8~: 4B.12 P.14
+net M9~: 4B.15 P.15
+net MB15: 4B.6
+net MDB3: 4B.11
+net MSP: 4B.7 P.5
+net 4B_10: 4B.10 8A.9
+net TEST~: 8A.8 8A.5
+net TEST: 8A.6 P.23
+net M10~: 4C.2 P.16
+net M11~: 4C.15 P.17
+net M12~: 4C.5 P.18
+net M13~: 4C.12 P.19
+net M14~: 4C.7 P.20
+net M15~: 4C.10 P.21
+note 2C: only outputs 3, 4, 5, 6, 7, 9 are drawn; pins 1, 2, 10, 11 are not on the drawing. MB14 goes from a dot on the wire to 2A pin 12 down into the 8A inverter (pin 3 on top, pin 4 below), whose output goes to 2C pin 12.
+note MB15 at 4B pin 6 is printed with NO level digit. It is written on the net MB15 (level 1, the name at 10C pin 9) because the format writes level 1 with no mark; the digit itself is not on the page.
+note The ten wires from 2A and the six from 2C run side by side in steps and do not cross each other; each was followed from its number at the decoder to its number at the register.
+
+# ---- function decoder 16A ----
+net DR0: P.76 16A.15
+net DR1: P.78 16A.14
+net DR2: P.80 16A.13
+net DEQL~: P.82 16A.12
+net RSECT~: 16A.3 P.34
+net LBLOCK~: 16A.4
+net RSTAT~: 16A.5
+net LCW~: 16A.6 P.56
+net MIS~: 16A.7 P.35
+net WCS~: 16A.9 P.55
+note 16A: the numbers at the DR0 and DR1 inputs are blots (the first looks like a 6 or 15, the second cannot be read); DR2 reads 13 and DEQL 12. A 7442 has its four inputs on 15, 14, 13, 12 and no other pin is free on that side, so DR0 is written pin 15 and DR1 pin 14, inferred. Which of the two is 15 and which is 14 follows only from the order down the box.
+note 16A pin 6 goes to a dot; from it one wire goes to a diamond with LCW (level 0) and one up and right to circle 56, also LCW (level 0). Pin 7 goes to circle 35 MIS (level 0) and from a dot to a diamond with no name. The page prints (READ SECTOR) under RSECT and (LOAD WORD COUNT) under WCS. Pins 1, 2, 10, 11 of 16A are not on the drawing.
+
+# ---- read back DA to MDB: 12A, 10B, 16C (enable RDA) ----
+net DA0: 12A.2
+net DA1: 12A.4
+net DA2: 12A.6
+net DA3: 12A.14
+net DA4: 12A.12
+net DA5: 12A.10
+net MDB0: 12A.3
+net MDB1: 12A.5
+net MDB2: 12A.7
+net MDB3: 12A.13
+net MDB4: 12A.11
+net MDB5: 12A.9
+net RDA~: 12A.1 12A.15 16C.1 16C.15 10B.1 10B.15
+net DA6: 10B.2
+net DA7: 10B.6
+net DA8: 10B.10
+net DA9: 10B.14
+net MDB6: 10B.3
+net MDB7: 10B.7
+net MDB8: 10B.9
+net MDB9: 10B.13
+net DA10: 16C.2
+net DA11: 16C.4
+net DA12: 16C.6
+net DA13: 16C.14
+net DA14: 16C.12
+net DA15: 16C.10
+net MDB10: 16C.3
+net MDB11: 16C.5
+net MDB12: 16C.7
+net MDB13: 16C.13
+net MDB14: 16C.11
+net MDB15: 16C.9
+note 10B: below the DA9 row the box has two more input lines on the left and two more output lines on the right, each output ending in a diamond; none of the four has a pin number or a name. They are not written as pins.
+
+# ---- status in: 6C to 8C, 6B to 8B (enable RSTAT) ----
+net CF~: P.72 6C.9 6B.9
+net SB10~: P.29 6C.15 R-6C-1.2
+net SB11~: P.30 6C.12
+net SB12~: P.31 6C.10
+net +5V: R-6C-1.1 R-6B-1.1
+net 6C_14: 6C.14 8C.2
+net 6C_13: 6C.13 8C.4
+net 6C_11: 6C.11 8C.6
+net SB13: P.32 8C.14
+net SB14: P.33 8C.12
+net MSP: 8C.10
+net MDB10: 8C.3
+net MDB11: 8C.5
+net MDB12: 8C.7
+net MDB13: 8C.13
+net MDB14: 8C.11
+net MDB15: 8C.9
+net RSTAT~: 8C.1 8C.15 8B.1 8B.15
+net SB5~: P.24 6B.4 R-6B-1.2
+net SB6~: P.25 6B.1
+net SB7~: P.26 6B.12
+net SB8~: P.27 6B.10
+net SB9~: P.28 6B.15
+net ERROR~: P.36 6B.6
+net 6B_3: 6B.3 8B.12
+net 6B_2: 6B.2 8B.2
+net 6B_13: 6B.13 8B.4
+net 6B_11: 6B.11 8B.6
+net 6B_14: 6B.14 8B.14
+net ERR: 6B.5
+net MDB5: 8B.11
+net MDB6: 8B.3
+net MDB7: 8B.5
+net MDB8: 8B.7
+net MDB9: 8B.13
+note 1k pull-ups on the SB lines: a full 1k resistor to +5V is drawn only on SB10 (at 6C pin 15) and on SB5 (at 6B pin 4). Each of SB11, SB12 (6C) and SB6, SB7, SB8, SB9 (6B) has a dot with a short stub upward ending in a small fork, at the same x as the resistor, and no resistor drawn. OPEN: whether each stub stands for a 1k resistor of its own. No part is written for them. ERROR (circle 36) and SB13, SB14 have no stub.
+note The text 6A stands above the CF wire, over the +5V and 1K of the resistor at 6C pin 15. No part with that position is drawn and the parts list has no resistor line. OPEN: whether 6A is the board position of the resistors (a pack) or what is left of a removed part. The two drawn resistors are named after the chips they stand at (R-6C-1, R-6B-1).
+note CF (level 0): circle 72 to a dot above 6C, down to 6C pin 9, and on to a diamond with no name; at 6B the name CF with level 0 goes to pin 9.
+note 6C: three of the six latches are drawn (inputs 15, 12, 10, outputs 14, 13, 11). 8B: five stages are drawn (pins 10 and 9 are not on the drawing).
+
+# ---- bus drivers 18A ----
+net ERR: 18A.6
+net COMPL~: P.22 18A.4
+net RBUSY~: P.4 18A.12
+net BSTART~: P.92 18A.10 C-18A-1.1
+net BERROR~: 18A.5 P.86
+net BCOMPL~: 18A.3 P.88
+net BRBUSY~: 18A.13 P.90
+net START: 18A.11 P.37
+net GND: 18A.2 18A.1 18A.14 18A.15 C-18A-1.2
+note 18A: pins 2 and 1 are joined above the box and go to a small ground symbol drawn sideways; pins 14 and 15 are joined under the box and go to a ground symbol. Pins 7 and 9 are joined and go to the 1k resistor to +5V and the diamond 1 (level 1).
+note C-18A-1 1000pF: from a dot on the BSTART line at 18A pin 10 down to a small ground symbol (a bar with a shorter mark under it).
+
+inferred 8A 18C
+inferred 8A.13 14A.14 16A.15 16A.14 14C.14 14C.12 14C.10 14C.9

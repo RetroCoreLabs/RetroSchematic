@@ -1,0 +1,286 @@
+# Card 1052 WRITE CONTROL MODULE (NORD-10), sheet 2A52, one drawing page (book page 66).
+# Read from the page picture 1052-write-control-module-files/sources/2A52-p66.png (300 dpi) in enlarged tiles.
+# Names: this page prints the level as (H) or (L) after a name, not as a small 1 or 0. (L) is written as a
+# tilde (MODE_0~ = MODE 0(L)), (H) as no mark (FLAG_0 = FLAG 0(H)). Three names carry a small 0 instead
+# (BSTART, LOAD CW, RBUSY): also a tilde. A space in a printed name is written as an underscore.
+block WRITE_CONTROL_MODULE
+page 1
+
+# ---- chips with the type printed in the box ----
+part 6A 7474
+part 2B 7474
+part 8B 7474
+part 8C 7474
+part 2A 74107
+part 4A 74107
+part 4B 74107
+part 6B 74107
+part 19B 74161 1330 1154 93 359
+part 18A 74161 1331 1684 94 361
+part 14C 74194 2161 116 124 243
+part 16C 74194 2161 529 125 243
+part 16D 74194 2162 943 125 242
+part 15A 7475 2643 346 95 362
+part 16B 7475 2644 821 95 358
+part 12A 7475 3119 225 94 363
+part 13B 7475 3119 699 93 361
+part 18D 74123
+note Each 7474, 74107 and 74123 half is drawn as its own box with the position and the type (the one-shots print 123).
+
+# ---- gate chips: no type at the symbols, the type is from the printed parts list ----
+part 18C 7400
+part 11C 7400
+part 5D 7400
+part 3C 7400
+part 1C 7402
+part 14D 7408
+part 8D 7408
+part 11D 7432
+part 6C 7437
+part 2D 7437
+part 9A 7454
+part 10B 7454
+note Parts list on the page: 4 pk 7400, 1 pk 7402, 2 pk 7408, 1 pk 7432, 2 pk 7437, 2 pk 7454, 4 pk 7474, 4 pk 7475, 4 pk 74107, 1 pk 74123, 2 pk 74161, 3 pk 74194 = 30 pk. The 30 positions written here give the same counts.
+note Gate types are not printed at the symbols. They are settled by the symbol shape, the printed pin numbers against the catalogue pinout, and the count in the parts list: plain box = 7400 (18C 11C 5D 3C, 14 gates drawn = 4 packs); box with a cross, output on pins 1, 4, 10 = 7402 (1C); box followed by a field with a pointed mark = 7408 (14D 8D, 8 gates = 2 packs); crossed box followed by a field with a pointed mark = 7432 (11D); box with a pointed end = 7437 (6C 2D); tall box with four pairs of inputs and a crossed field, output pin 8, pairs 1-13, 2-3, 4-5, 9-10 = 7454 (9A 10B).
+note 18D and the box marked 8D: the page draws two one-shot boxes with 123 in them. The one with pins 1, 2, 3, 4, 13, 14, 15 is marked 18D. The one with pins 5, 6, 7, 9, 10, 11, 12 (the bit clock one-shot) is marked 8D. 8D is also printed in four AND gates that use pins 1-6 and 8-13 (a whole 7408), and the parts list has only 1 pk 74123. So the second box is written here as the other half of 18D, and its seven pins are on the inferred line. The printed mark 8D on that box is taken as a slip of the drawing; this is worked out, not read.
+
+# ---- the circled numbers ----
+part P NORD10-CARD-EDGE
+note Circled numbers 5 to 92 are plug pins. The names printed at them (FLAG 0-7, MODE 0-7, SET FLAG 2-6, MDB0-15, LOAD MODE, BIT CLOCK ...) are the card's own, not the I/O bus names that catalog/connectors/nord10-io-card-backplane.json gives pins 6-55, and no supply pin is drawn at a circle. So no connector file is named; the pins are written P.<n>.
+
+# ---- resistors and capacitors (no reference printed; named after the chip they stand at) ----
+part R-14C-1 1KOHM
+part R-14C-2 1KOHM
+part R-14C-3 R
+part C-18D-1 100PF
+part R-18D-1 4.7KOHM
+part C-18D-2 100PF
+part R-18D-2 22KOHM
+note R-14C-1, R-14C-2, R-14C-3: three resistors drawn on their own in the free field left of 14C, each from a T bar at the top (pin 1) down to a name diamond (pin 2): VB1, VB2, VB3. 1K is printed at the first two; nothing is printed at the third (type R).
+note The T bar at the top of the three resistors, the bar at the far end of the two one-shot resistors and the T bar on 14C pin 2 carry no text, and no supply name is printed anywhere on this page. Which supply the bar is, is not read: those six pins are on the open line.
+note C-18D-1 100pF between 18D pins 14 and 15, R-18D-1 4,7K from pin 15 to a bar, the text ~0,2 us beside it. C-18D-2 100pF between pins 6 and 7, R-18D-2 22K from pin 7 to a bar, the text ~0,8 us beside it (the box marked 8D).
+
+# ---- gates (pin numbers printed at every gate) ----
+gate 18C/8 nand 9,10>8
+gate 18C/6 nand 4,5>6
+gate 18C/3 nand 1,2>3
+gate 18C/11 nand 12,13>11
+gate 11C/6 nand 5,4>6
+gate 11C/8 nand 9,10>8
+gate 11C/11 nand 12,13>11
+gate 11C/3 nand 2,1>3
+gate 5D/11 nand 12,13>11
+gate 5D/3 nand 2,1>3
+gate 3C/6 nand 4,5>6
+gate 3C/3 nand 1,2>3
+gate 3C/8 nand 9,10>8
+gate 3C/11 nand 13,12>11
+gate 1C/10 nor 9,8>10
+gate 1C/4 nor 6,5>4
+gate 1C/1 nor 2,3>1
+gate 14D/6 and 5,4>6
+gate 14D/3 and 2,1>3
+gate 14D/11 and 13,12>11
+gate 14D/8 and 10,9>8
+gate 8D/6 and 4,5>6
+gate 8D/3 and 1,2>3
+gate 8D/11 and 13,12>11
+gate 8D/8 and 9,10>8
+gate 11D/11 or 13,12>11
+gate 11D/8 or 9,10>8
+gate 11D/3 or 1,2>3
+gate 6C/3 nand 1,2>3
+gate 6C/6 nand 4,5>6
+gate 6C/11 nand 12,13>11
+gate 2D/8 nand 9,10>8
+gate 2D/11 nand 12,13>11
+gate 2D/3 nand 1,2>3
+gate 9A/8 and-or-invert 3,2,5,4,10,9,1,13>8
+gate 10B/8 and-or-invert 1,13,5,4,10,9,3,2>8
+
+# ---- the data lines MDB0-15 (circles 59-89) ----
+net MDB0: P.59 6A.12 2A.8 12A.2
+net MDB1: P.61 6A.2 2A.1 12A.3
+net MDB2: P.63 2B.12 4A.8 12A.6 3C.5
+net MDB3: P.65 2B.2 4A.1 12A.7
+net MDB4: P.67 8B.2 4B.1 13B.2
+net MDB5: P.69 8B.12 4B.8 13B.6 3C.13
+net MDB6: P.71 8C.2 6B.1 13B.7 3C.9
+net MDB7: P.73 8C.12 13B.3
+net MDB8: P.75 15A.3
+net MDB9: P.77 15A.6
+net MDB10: P.79 15A.7
+net MDB11: P.81 15A.2
+net MDB12: P.83 16B.2
+net MDB13: P.85 16B.6
+net MDB14: P.87 16B.7
+net MDB15: P.89 16B.3
+note MDB0-MDB15 are printed at the circles 59, 61 ... 89 (odd numbers), each with an arrow to a number 0-15 under one brace named LOAD DATA X (H). Everywhere else on the page these lines are named LOAD DATA n (H) (written LOAD-DATA at 3C). Two names on one wire: the nets carry the name at the circle, MDBn; LOAD DATA n (H) is the same wire.
+note At 15A, 16B, 12A and 13B the inputs are written as a number under a brace LOAD DATA x (H), the outputs as a number under a brace ENABLE FLAG x (H) (15A, 16B) or WRITE-WORD x (H) (12A, 13B). At 9A and 10B each pair of inputs has the same number twice; an arrow names the upper line of a pair ENABLE FLAG x (H) and the lower line FLAG x (H).
+
+# ---- the pull-up names ----
+net VB1: R-14C-1.2 6A.10 6A.4 2B.4
+net VB2: R-14C-2.2 19B.7 19B.10 18A.3 18A.4 18A.5 18A.6 18A.9 18A.10 14C.3 16C.4 8D.4 16D.6 18D.10
+net VB3: R-14C-3.2 8B.4 8C.4 8C.10 6B.8 18D.11
+net VB: 18D.3
+note 18D pin 3 is printed VB with no number after it. Which of VB1, VB2, VB3 it is, is not printed; it is kept as its own name VB.
+
+# ---- MODE register (7474, left column) ----
+net LOAD_A: 6C.3 6A.11 6A.3 2B.11 2B.3 8B.3 8B.11 8C.3 8C.11 6B.9 15A.4 15A.13 16B.4 16B.13
+net WRITE-CLEAR~: 2D.11 6A.13 6A.1 2B.13 2B.1 8B.1 8B.13 8C.1 8C.13 6B.10 19B.1 14C.1 16C.1 16D.1
+net SETM~: 3C.6 2B.10 8B.10
+net MODE_0~: 6A.8 P.20
+net MODE_1~: 6A.6 P.38
+net MODE_2~: 2B.8 P.46
+net MODE_3~: 2B.6 P.24
+net MODE_4~: 8B.6 P.44 11C.10 11C.12
+net MODE_5~: 8B.8 P.33
+net MODE_6~: 8C.6 P.34
+net MODE_7~: 8C.8 P.36
+net MODE_0: 8D.5 14D.4 14D.1 14D.12 14D.9
+net MODE_4: 11C.5 11C.1
+nc 6A.9 6A.5 2B.9 2B.5 8B.5 8B.9 8C.5 8C.9
+note The clock line of 6A and 2B (pins 11, 3, 11, 3) is one vertical line that ends at the name LOAD A(H) at 2B pin 3; the clock line of 8B and 8C (pins 3, 11, 3, 11) is a second vertical line that ends at LOAD A(H) at 8C pin 11. The two are joined by the name only.
+note The clear line (6A 13 and 1, 2B 13 and 1, 8B 1 and 13, 8C 1 and 13) is one vertical line down to the name WRITE-CLEAR(L) at 8C pin 13. The VB1, VB3, SETM and data lines cross the two vertical lines with no dot: not joined. The joints are the big dots only.
+note The Q outputs of the eight 7474 halves (6A 9 and 5, 2B 9 and 5, 8B 5 and 9, 8C 5 and 9) are drawn as short lines to the right that end with no name: all eight are written as unconnected stubs. MODE 0(H) (at 8D 5 and four 14D gates) and MODE 4(H) (at 11C 5 and 1) are used on the page and nothing on it is drawn or named as their source: those two nets have no driver in this reading. Reasoning only, NOT written into a net: 6A pin 9 is the Q of the half whose Q-bar is named MODE 0(L), and 8B pin 5 the Q of the half whose Q-bar is MODE 4(L), so they may be the sources. OPEN until a wire list or the board settles it.
+note MODE 7(L) at circle 36 has (TEST) printed under it. WRITE-CLEAR is printed WRITE CLEAR(L) without the hyphen at 6B pin 10; LOAD A is printed LOADA(H) at 6B and at the 7475s.
+
+# ---- FLAG register (74107, second column) ----
+net LOAD_D: 6C.11 2A.9 2A.12 4A.9 4A.12 4B.12 4B.9 6B.12 18D.2
+net SET_FLAG_0~: 11D.8 2A.10
+net SET_FLAG_1~: 11D.3 2A.13
+net SET_FLAG_2~: P.49 4A.10 1C.2 1C.3
+net SET_FLAG_3~: P.50 4A.13
+net SET_FLAG_4~: P.47 4B.13
+net SET_FLAG_5~: P.41 4B.10
+net SET_FLAG_6~: P.43 6B.13
+net GND: 2A.11 2A.4 4A.11 4A.4 4B.4 4B.11 6B.4 6B.11
+net FLAG_0: 2A.6 9A.2
+net FLAG_0~: 2A.5 P.7
+net FLAG_1: 2A.2 9A.4
+net FLAG_1~: 2A.3 P.8
+net FLAG_2: 4A.6 9A.9
+net FLAG_2~: 4A.5 P.9
+net FLAG_3: 4A.2 9A.13
+net FLAG_3~: 4A.3 P.10
+net FLAG_4: 4B.2 10B.13
+net FLAG_4~: 4B.3 P.11
+net FLAG_5: 4B.6 10B.4
+net FLAG_5~: 4B.5 P.12
+net FLAG_6: 6B.2 10B.9
+net FLAG_6~: 6B.3 P.13
+net FLAG_7: 6B.6 10B.2 1C.9 3C.2
+net FLAG_7~: 6B.5 P.14 1C.5
+note The clock line of 2A and 4A (pins 9, 12, 9, 12) is one vertical line with the name LOAD D(H) on a dot; the clock line of 4B and the first 6B half (pins 12, 9, 12) is a second one with LOAD D(H) on a dot. Joined by the name only. The SET FLAG, ground and data lines cross them with no dot.
+note SET FLAG 0(L) has (WORD CLOCK) printed under it at 11D pin 8, SET FLAG 1(L) has (LATE RESPONSE) at 11D pin 3. SET FLAG 2-6 come from the circles 49, 50, 47, 41, 43. The second 6B half (FLAG 7) has WRITE CLEAR(L) on its clear pin 10, LOADA(H) on its clock pin 9 and VB3 on J pin 8.
+note 6B first half has K printed inside at pin 4 and Q inside at pin 2 (the others print nothing inside). Pin 2 is Q-bar in the catalogue file; the letter in the box is noted, the pin number is what is read.
+
+# ---- ENABLE FLAG latches and the enabled-flag gate ----
+net ENABLE_FLAG_0: 15A.15 9A.3
+net ENABLE_FLAG_1: 15A.10 9A.5
+net ENABLE_FLAG_2: 15A.9 9A.10
+net ENABLE_FLAG_3: 15A.16 9A.1
+net ENABLE_FLAG_4: 16B.16 10B.1
+net ENABLE_FLAG_5: 16B.10 10B.5
+net ENABLE_FLAG_6: 16B.9 10B.10
+net ENABLE_FLAG_7: 16B.15 10B.3
+net 9A_8: 9A.8 8D.13
+net 10B_8: 10B.8 8D.12
+net ENABLED_FLAG_ON~: 8D.11 5D.12 5D.13
+net 5D_11: 5D.11 18A.1 18C.13
+note 15A pin 13 and 16B pin 4 are joined by one vertical line with LOADA(H) on a dot; 15A pin 4 and 16B pin 13 each have their own LOADA(H). The same at 12A and 13B with LOAD B(H).
+note ENABLED FLAG ON(L) at 5D pins 12 and 13 has a small pulse shape drawn before the gate.
+
+# ---- state counter 19B and STATE 11 ----
+net GND: 19B.3 19B.4 19B.5 19B.6
+net 19B_14: 19B.14 18C.9
+net 19B_13: 19B.13 18C.10
+net 19B_12: 19B.12 18C.4 18C.5
+net 18C_6: 18C.6 18C.1
+net 19B_11: 19B.11 18C.2
+net 18C_8: 18C.8 11D.13
+net 18C_3: 18C.3 11D.12
+net STATE_11~: 11D.11 19B.9 11D.9 11C.4 11C.9
+net BSTART~: P.92 1C.8
+net 1C_10: 1C.10 18C.12
+net OPERATION_COMPLETE~: 18C.11 P.88
+
+# ---- late response counter 18A ----
+net QA: 18A.14 8D.1 11D.1
+net QD: 18A.11 8D.2 5D.2
+net 8D_3: 8D.3 18A.7
+net 5D_3: 5D.3 11D.2
+nc 18A.13 18A.12
+note 18A: pins 3, 4, 5, 6 on one vertical line named VB2; pin 9 goes left, down to a dot on a line named VB2, which runs right to pin 10. Pin 7 is a vertical line from the box down to 8D pin 3; it CROSSES that VB2 line. The mark at the crossing is as small as at the plain crossings of the page (pin 2's line crosses the pin 9 line the same way) and far smaller than the dot beside it, so it is read as not joined: pin 7 = 8D pin 3, pin 10 = VB2. At 19B the same place has a real dot: 19B pins 7 and 10 are both on VB2.
+note 18A pins 13 and 12 are short lines to the right with no name.
+
+# ---- bit clock one-shot (the box marked 8D, written 18D) ----
+net BIT_CLOCK~: P.32 18D.9
+net WRITE-BIT_CLOCK: 18D.5 5D.1
+net WRITE-BIT_CLOCK~: 18D.12 19B.2 18A.2 14C.11 16C.11 16D.11 11D.10
+net 18D_6: 18D.6 C-18D-2.1
+net 18D_7: 18D.7 C-18D-2.2 R-18D-2.2
+
+# ---- shift register 14C, 16C, 16D ----
+net S1: 11C.6 14C.10 16C.10 16D.10
+net S0: 11C.8 14C.9 16C.9 16D.9
+net WRITE-WORD_0: 12A.16 14C.4
+net WRITE-WORD_1: 12A.15 14C.5
+net WRITE-WORD_2: 12A.10 14C.6
+net WRITE-WORD_3: 12A.9 16C.3
+net WRITE-WORD_4: 13B.16 14D.5
+net WRITE-WORD_5: 13B.10 14D.2
+net WRITE-WORD_6: 13B.9 14D.13
+net WRITE-WORD_7: 13B.15 14D.10
+net LOAD_B: 6C.6 12A.4 12A.13 13B.4 13B.13
+net 8D_6: 8D.6 16C.5
+net 14D_6: 14D.6 16C.6
+net 14D_3: 14D.3 16D.3
+net 14D_11: 14D.11 16D.4
+net 14D_8: 14D.8 16D.5
+net 14C_12: 14C.12 16C.2
+net 16C_15: 16C.15 14C.7
+net 16C_12: 16C.12 16D.2
+net 16D_15: 16D.15 16C.7
+net GND: 16D.7
+net WRITE-DATA_00: 14C.15 11C.13
+net WRITE-DATA_11: 16D.12 11C.2
+net 11C_11: 11C.11 8D.9
+net 11C_3: 11C.3 8D.10
+net WRITE-BIT~: 8D.8 P.5
+note 14C: the names S1(H) and S0(H) stand at the top left of the box with a short line each, and pins 9 and 10 have a short line up from the box; the scan is white between them (the page edge is damaged there). At 16C and 16D the same two names are drawn in full: S0(H) to pin 9, S1(H) to pin 10. 14C pins 9 and 10 are placed the same way, as inferred.
+note 14C pin 2 goes up to a T bar (see the note on the bars): open. 16D pin 7 goes to a ground symbol.
+note MODE 0(H) is one vertical line with dots to 14D pins 4, 1, 12, 9 and a corner into 8D pin 5. The line of 14C pin 12 to 16C pin 2 crosses the line of 14C pin 7 to 16C pin 15 with no dot; the same between 16C and 16D.
+note A table on the page: S0 L, S1 L = (INHIBIT); S0 L, S1 H = SHIFT LEFT (FORWARD); S0 H, S1 L = SHIFT RIGHT (REVERSE); S0 H, S1 H = LOAD.
+note WRITE-DATA 00(H) and 11(H) at 11C pins 13 and 2 are written as 00 and 11 under a brace WRITE-DATA x(H).
+
+# ---- SETM, RBUSY ----
+net LOAD_CW~: P.28 1C.6
+net 1C_4: 1C.4 3C.4
+net 1C_1: 1C.1 3C.1
+net RBUSY~: 3C.3 P.90
+
+# ---- clear sub-flag one-shot 18D ----
+net GND: 18D.1
+net 18D_14: 18D.14 C-18D-1.1
+net 18D_15: 18D.15 C-18D-1.2 R-18D-1.2
+net 18D_13: 18D.13 3C.10 3C.12
+net CLEAR_SUBFLAG_4-7~: 3C.8 P.25
+net CLEAR_SUBFLAG_0-3~: 3C.11 P.21
+nc 18D.4
+note 18D pin 4 is a short line to the right with no name (the text ~0,2 us stands above it). The line from pin 13 goes down past the LOAD-DATA6 line (no dot) to a dot at 3C pin 10 and on to 3C pin 12.
+
+# ---- clears and the load strobes ----
+net MASTER_CLEAR~: P.58 2D.9 2D.10
+net 2D_8: 2D.8 2D.12 2D.13 2D.1 2D.2
+net SYSTEM_CLEAR~: 2D.3 P.17
+net LOAD_MODE~: P.26 6C.1 6C.2
+net LOAD_WRITE-WORD~: P.27 6C.4 6C.5
+net CLEAR_FLAGS_MASKED~: P.29 6C.12 6C.13
+
+open R-14C-1.1 R-14C-2.1 R-14C-3.1 R-18D-1.1 R-18D-2.1 14C.2
+note No supply pins of the chips are drawn on this page; none are written.
+
+inferred 18C 11C 5D 3C 1C 14D 8D 11D 6C 2D 9A 10B
+inferred 18D.5 18D.6 18D.7 18D.9 18D.10 18D.11 18D.12
+inferred 14C.9 14C.10

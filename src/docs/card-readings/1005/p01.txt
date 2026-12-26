@@ -1,0 +1,335 @@
+# Card 1005 MEMORY ADDRESS (NORD-10), sheet 2A05, one drawing page (book page 8), title block 1005/IV.
+# Read from the page picture 1005-memory-address-files/sources/2A05-p8.png (300 dpi) in enlarged tiles.
+# Names: the small 0 after a name is written as a tilde (MA0~ = MA0 with level digit 0); level digit 1 = no tilde.
+block MEMORY_ADDRESS
+page 1
+
+# ---- chips with the type printed in the box ----
+part 8D 74175 1047 130 91 298
+part 8C 74175 1047 517 91 296
+part 8B 74175 1047 902 91 297
+part 8A 74175 1046 1289 91 297
+part 6B 74175 1046 1672 91 297
+part 6A 74175 1045 2055 91 314
+part 6D 74157 1347 128 93 312
+part 6C 74157 1347 517 93 311
+part 2D 8831 1590 130 120 298
+part 2C 8831 1590 517 120 296
+part 2B 8831 1590 902 120 297
+part 2A 8831 1590 1289 120 295
+part 4E 7474 2705 1183 89 177
+
+# ---- gates with the type printed at the symbol or under the column ----
+part 14D 7409
+part 14A 7416
+part 10B 7416
+part 10C 7416
+part 10D 7416
+
+# ---- chips and gates with no type printed at the symbol (from the parts list, see the notes) ----
+part 18A 74123
+part 18B 74123
+part 18C 74123
+part 18D 74123
+part 10A 7425
+part 12A 7437
+part 12B 7402
+part 12D 7402
+part 12C 7400
+part 14B 7410
+part 14C 7450
+
+# ---- the card's one 0-99 plug (circled numbers) ----
+part P NORD10-CARD-EDGE
+
+# ---- resistors, capacitors, lamp ----
+part R1 4.7KOHM
+part R2 10KOHM
+part R3 5.6KOHM
+part R4 3.3KOHM
+part R5 1KOHM
+part R6 10KOHM
+part R7 5.6KOHM
+part R8 10KOHM
+part R9 10KOHM
+part R10 R
+part R11 R
+part R12 4.7KOHM
+part R13 220OHM
+part R14 R
+part R15 R
+part R16 1KOHM
+part R17 1KOHM
+part R18 1KOHM
+part R-12D-1 220OHM
+part C1 100PF
+part C2 C
+part C-18A-1 C
+part C-18A-2 C
+part C-18B-1 C
+part C-18C-1 C
+part C-18D-1 C
+part C-12D-1 330PF
+part L-14D-1 LAMP
+
+inferred 18A 18B 18C 18D 10A 12A 12B 12D 12C 14B 14C 10B 10C 10D
+note Parts list as printed on the page: 1 pk. 7474, 1 pk 7437, 1 7400, 2 7402, 1 7409, 1 7410, 4 7416, 1 7425, 1 7450, 4 74123, 2 74157, 6 74175, 4 DM8831; 29 pk. The reading has the same counts: 7474 4E; 7437 12A; 7400 12C; 7402 12B 12D; 7409 14D; 7410 14B; 7416 10B 10C 10D 14A; 7425 10A; 7450 14C; 74123 18A 18B 18C 18D; 74157 6C 6D; 74175 6A 6B 8A 8B 8C 8D; DM8831 2A 2B 2C 2D. The list names no resistors, capacitors or lamp.
+note Types printed on the page: 74175 in the boxes 8D, 8C, 8B, 8A, 6B, 6A; 74157 in 6D, 6C; DM8831 in 2D, 2C, 2B, 2A (written 8831); 7474 in 4E; 7409 under the upper 14D gate; 7416 once, under the last gate (14A) of the column of sixteen drivers on the left. 10B, 10C and 10D are in that column, drawn the same way, with no type at their own symbols: they are on the inferred line.
+note Types NOT printed at the symbol, taken from the parts list by the kind of symbol and the drawn pin numbers against the catalogue pinout: one-shot boxes with a capacitor and resistor on pins 14, 15 and 6, 7 = 74123 (18A, 18B, 18C, 18D; 4 in the list); four-input boxes with a cross and a fifth pin on the short side (3, 11) = 7425 (10A); two-input boxes with a cross, output pins 1, 4, 13 = 7402 (12B, 12D; 2 in the list); three-input plain boxes, pins 9, 10, 11 to 8 and 1, 2, 13 to 12 and 3, 4, 5 to 6 = 7410 (14B); box of two two-input halves and a cross, pins 1, 13, 10, 9 to 8 and 2, 3, 4, 5 to 6 = 7450 (14C).
+note 12C and 12A: both are two-input NAND gates with the same pin numbers (1, 2 to 3; 4, 5 to 6; 9, 10 to 8; 12, 13 to 11), and the list has one 7400 and one 7437. 12C is drawn as a plain box, 12A as a box with a pointed output side (the driver shape, as the 7416 drivers); 12A drives plug pins 89, 91 and 92. On that the plain box 12C is written 7400 and the pointed 12A 7437. The pin numbers alone cannot tell the two apart.
+
+# ---- gates (pin numbers printed at every gate) ----
+gate 10D/12 not 13>12
+gate 10D/6 not 5>6
+gate 10D/10 not 11>10
+gate 10D/4 not 3>4
+gate 10C/12 not 13>12
+gate 10C/6 not 5>6
+gate 10C/10 not 11>10
+gate 10C/4 not 3>4
+gate 10B/12 not 13>12
+gate 10B/6 not 5>6
+gate 10B/10 not 11>10
+gate 10B/4 not 3>4
+gate 14A/2 not 1>2
+gate 14A/12 not 13>12
+gate 14A/10 not 11>10
+gate 14A/8 not 9>8
+gate 14D/8 and 9,10>8
+gate 14D/11 and 12,13>11
+gate 10A/6 other 1,2,4,5,3>6
+gate 10A/8 other 9,10,12,13,11>8
+gate 12A/6 nand 4,5>6
+gate 12A/8 nand 9,10>8
+gate 12A/3 nand 1,2>3
+gate 12A/11 nand 12,13>11
+gate 12B/1 nor 2,3>1
+gate 12B/4 nor 5,6>4
+gate 12B/13 nor 11,12>13
+gate 12D/4 nor 5,6>4
+gate 12D/1 nor 2,3>1
+gate 12D/13 nor 11,12>13
+gate 12C/6 nand 4,5>6
+gate 12C/11 nand 12,13>11
+gate 12C/8 nand 9,10>8
+gate 12C/3 nand 1,2>3
+gate 14B/8 nand 9,10,11>8
+gate 14B/12 nand 1,2,13>12
+gate 14B/6 nand 3,4,5>6
+gate 14C/8 and-or-invert 1,13,10,9>8
+gate 14C/6 and-or-invert 2,3,4,5>6
+note 10A is the 7425 NOR with strobe: the four inputs on the left, the strobe drawn on the short side between the two symbols (pin 3 of the upper gate, pin 11 of the lower gate), written kind other with the strobe as the last input.
+
+# ---- the sixteen address drivers (left column) ----
+net MR0: P.22 10D.13 8D.4
+net MR1: P.23 10D.5 8D.5
+net MR2: P.24 10D.11 8D.12
+net MR3: P.25 10D.3 8D.13
+net MR4: P.26 10C.13 8C.4
+net MR5: P.27 10C.5 8C.5
+net MR6: P.28 10C.11 8C.12
+net MR7: P.29 10C.3 8C.13
+net MR8: P.30 10B.13 8B.4
+net MR9: P.31 10B.5 8B.5
+net MR10: P.32 10B.11 8B.12
+net MR11: P.33 10B.3 8B.13
+net MR12: P.34 14A.1 8A.4
+net MR13: P.35 14A.13 8A.5
+net MR14: P.36 14A.11 8A.12
+net MR15: P.37 14A.9 8A.13 10A.2 10A.12
+net MR16: P.38 6B.4 10A.4 10A.10
+net MR17: P.39 6B.5 10A.5 10A.9
+net MA0~: 10D.12 P.57
+net MA1~: 10D.6 P.59
+net MA2~: 10D.10 P.61
+net MA3~: 10D.4 P.63
+net MA4~: 10C.12 P.65
+net MA5~: 10C.6 P.67
+net MA6~: 10C.10 P.69
+net MA7~: 10C.4 P.71
+net MA8~: 10B.12 P.73
+net MA9~: 10B.6 P.75
+net MA10~: 10B.10 P.77
+net MA11~: 10B.4 P.79
+net MA12~: 14A.2 P.81
+net MA13~: 14A.12 P.83
+net MA14~: 14A.10 P.85
+net MA15~: 14A.8 P.87
+note Each MR line from its circle (22 to 37) has a dot and a branch to an open diamond with no name of its own: the net label of that MR signal. The same names with level digit 1 are printed at the D inputs of 8D, 8C, 8B, 8A; MR15, MR16 and MR17 are also printed at the 10A inputs. MR16 (circle 38) and MR17 (circle 39) have a diamond at 6B pins 4 and 5.
+note The position code over the driver of MR11 is smudged; it stands between two symbols marked 10B and 14A and its pins 3 and 4 are the pair the three other 10B gates leave free. The digits 1 (14A, MR12) and 5, 6 (10B, MR9) are faint.
+
+# ---- the constant 1 ----
+net 1: R18.1 R5.1 R17.1 8D.1 8C.1 8B.1 8A.1 6B.1 6A.1 10A.3 10A.11 18D.2 18D.3 18A.3 18A.11 18B.3 18B.11 18C.11
+open R18.2 R5.2 R17.2
+note The signal printed as the digit 1 with level digit 1 is written as the net 1. Three 1k resistors (R18, R5, R17) each go from a bare bar to a diamond printed 1 (level 1).
+note Bare bars: fifteen resistors end in a short bar with no text (R18, R5, R17, R15, R16, R12, R1, R2, R4, R6, R8, R9, R7, R10, R3). No bar on this page carries a supply name; the only printed supply text is +5V at the lamp, which has no bar. The bar ends are left open and not written on +5V.
+
+# ---- address register 8D, 8C, 8B, 8A and the page bits ----
+net PEAS: 12D.4 8D.9 8C.9 8B.9 8A.9 6B.9 12C.5
+net 8D_3: 8D.3 6D.2
+net 8D_6: 8D.6 6D.5
+net 8D_11: 8D.11 6D.11
+net 8D_14: 8D.14 6D.14
+net PST0~: 6B.3 6D.3
+net PST1~: 6B.6 6D.6
+net PST2~: 6B.10 6D.10
+net PST3~: 6B.15 6D.13
+open 6D.1
+note 6D pin 1: the name at the wire end is damaged by a mark in the scan: a T, a second letter that cannot be read, a gap, and the level digit 0. At the same place 6C pin 1 is printed TR13 (level 0). Left open.
+net GND: 6D.15 6C.15
+net 6D_4: 6D.4 2D.4
+net 6D_7: 6D.7 2D.6
+net 6D_9: 6D.9 2D.10
+net 6D_12: 6D.12 2D.12
+net GND: 2D.2 2D.14 2D.7 2D.9
+net TRE~: 12B.13 2D.1 2D.15 2C.1 2C.15 2B.1 2B.15 2A.1 2A.15
+net IB0~: 2D.3 P.7
+net IB1~: 2D.5 P.11
+net IB2~: 2D.11 P.15
+net IB3~: 2D.13 P.19
+net 8C_3: 8C.3 6C.2
+net 8C_6: 8C.6 6C.5
+net 8C_11: 8C.11 6C.11
+net 8C_14: 8C.14 6C.14
+note 8C upper output: the digit has its top filled in the scan and looks like a 2 at first; enlarged it has the middle stroke of a 3, like the 3 at 8D, 8B and 8A.
+net PST4~: 6A.3 6C.3
+net PST5~: 6A.6 6C.6
+net BLOCK~: 14B.8 14B.13 6C.10 18A.2
+net PST7~: 6A.14 6C.13
+net TR13~: P.53 12B.6 6C.1 14B.9 2B.2 2B.14 2A.2 2A.14
+net 6C_4: 6C.4 2C.4
+net 6C_7: 6C.7 2C.6
+net 6C_9: 6C.9 2C.10
+net 6C_12: 6C.12 2C.12
+net GND: 2C.2 2C.14 2C.7 2C.9
+net IB4~: 2C.3 P.6
+net IB5~: 2C.5 P.10
+net IB6~: 2C.11 P.14
+net IB7~: 2C.13 P.18
+net 8B_3: 8B.3 2B.4
+net 8B_6: 8B.6 2B.6
+net 8B_11: 8B.11 2B.10
+net 8B_14: 8B.14 2B.12
+net GND: 2B.7 2B.9
+net IB8~: 2B.3 P.5
+net IB9~: 2B.5 P.9
+net IB10~: 2B.11 P.13
+net IB11~: 2B.13 P.17
+net 8A_3: 8A.3 2A.4
+net 8A_6: 8A.6 2A.6
+net 8A_11: 8A.11 2A.10
+net 8A_14: 8A.14 2A.12
+net GND: 2A.7 2A.9
+net IB12~: 2A.3 P.4
+net IB13~: 2A.5 P.8
+net IB14~: 2A.11 P.12
+net IB15~: 2A.13 P.16
+note DM8831 boxes: pins 2 and 14 are drawn together at the top (2D and 2C to a ground sign, 2B and 2A to TR13 level 0), pins 7 and 9 together at the lower left to a ground sign, pins 1 and 15 together at the bottom to TRE (level 0).
+net FETCH~: P.43 6B.12
+net DMA_GRANT~: P.20 6B.13
+note Circle 20 is printed DMA GRANT (two words, level 0); written DMA_GRANT~.
+nc 6B.11 6B.14 6A.11
+inferred 6B.10
+note 6B outputs: pins 11 and 14 are short stubs. The pin with the diamond PST2 (level 0) has a smudged number that reads 10 or 12; pin 12 is printed at the FETCH input on the left side of the same box, so it is written 10 (inferred).
+net PYE1: P.44 14C.1 6A.4
+net PYE2: P.50 14C.9 6A.5
+net GND: 6A.12 6A.13
+net PYS: 18A.5 6A.9 4E.11
+note 6A: pins 12 and 13 are joined and go to a ground sign; pin 11 is a short stub.
+
+# ---- NDRY, RESET and the lamp (lower left) ----
+net DRW~: 18B.12 14D.10
+net DRM~: P.93 14D.9 R15.1 R14.1
+net GND: R14.2
+open R15.2
+net NDRY~: 14D.8 R16.1 P.41 18D.1 18A.1
+open R16.2
+note The line of DRW (level 0) to 14D pin 10 crosses the upright wire between R15 and R14 with no dot: not joined. That upright wire has its dot on the line of circle 93 (DRM, level 0) to pin 9. R15 and R14 have no value printed.
+note The 1 (level 1) line to 18D pin 2 crosses the wire from 14D pin 8 down to 18D pin 1 with no dot: not joined.
+net 18D_14: 18D.14 C-18D-1.1
+net 18D_15: 18D.15 C-18D-1.2 R12.1
+open R12.2
+net RESET~: 18D.4 18C.3 14C.2
+nc 18D.13
+note C-18D-1: the capacitor between 18D pins 14 and 15 is printed 100 with no unit: written with type C.
+net UA: 12C.11 12C.9 12C.10 14D.12 14D.13 18B.2
+net 14D_11: 14D.11 R13.1
+net R13_2: R13.2 L-14D-1.2
+net +5V: L-14D-1.1
+note R13 is printed 220 with no unit; its name under it is smudged (R, then 1 and 3; no other resistor on the page is R13). L-14D-1 is drawn as a lamp (circle with a cross) with the text "MEMORY IDLE", between the text +5V and R13. Pin 1 = the +5V end, pin 2 = the resistor end; no pin numbers printed.
+
+# ---- one-shots 18A, 18B, 18C ----
+net 18A_14: 18A.14 C-18A-1.1
+net 18A_15: 18A.15 C-18A-1.2 R1.1
+net 18A_4: 18A.4 18A.10
+net 18A_6: 18A.6 C-18A-2.1
+net 18A_7: 18A.7 C-18A-2.2 R2.1
+net GND: 18A.9 18B.9 18C.9 18C.1
+open R1.2 R2.2
+net LSIC: 10A.6 12A.5 14B.3 14B.4
+net UA~: 12C.8 14B.5 12A.4 12A.10
+net 14B_6: 14B.6 18B.1
+net 18B_14: 18B.14 C1.1
+net 18B_15: 18B.15 C1.2 R4.1
+net 18B_4: 18B.4 18B.10
+net 18B_6: 18B.6 C-18B-1.1
+net 18B_7: 18B.7 C-18B-1.2 R6.1
+open R4.2 R6.2
+nc 18B.5
+net SIC~: P.49 10A.1 12C.1
+net SOC~: P.51 10A.13 12C.2 12D.5
+net 12C_3: 12C.3 18C.2
+net 18C_14: 18C.14 C2.1
+net 18C_15: 18C.15 C2.2 R8.1
+net 18C_4: 18C.4 18C.10
+net 18C_6: 18C.6 C-18C-1.1
+net 18C_7: 18C.7 C-18C-1.2 R9.1
+open R8.2 R9.2
+net TIMEOUT: 18C.5 14C.3
+note Capacitors: pin 1 is the end at the one-shot's pin 14 or 6, pin 2 the end at pin 15 or 7 (the dot where the resistor joins). Resistors: pin 1 is the end on the signal line, pin 2 the other end. The drawing prints no pin numbers for them.
+note Four capacitors are printed with the digit 0 as their value and no name: at 18A pins 14-15 (C-18A-1), 18A pins 6-7 (C-18A-2), 18B pins 6-7 (C-18B-1), 18C pins 6-7 (C-18C-1). Written with type C. C1 is printed 100pF. C2 is printed with three digits and pF; the middle digit is damaged (650pF or 680pF), so it is written with type C.
+note R6 is printed 10k-R6 (value first). 18B pin 5 is a short stub. 18D pin 13 is a short stub.
+note 18C pin 3 is printed RESET with an open ring as level digit (0), the same signal as the RESET (level 0) diamond at 18D pin 4.
+
+# ---- upper right: SIC, SOC, TRE, BLOCK ----
+net SICM~: 12A.6 P.89
+net SOCM~: 12A.8 P.91
+net BME2: 10A.8 12A.9 P.46
+note The UA (level 0) wire comes down to a dot at 12A pin 4 and on to 12A pin 10; it crosses the LSIC line and the wire to 12A pin 5 with no dot. 10A pin 6 has a dot from which one wire goes up to the diamond LSIC (level 1) and one down to 12A pin 5.
+net TR11~: P.54 12B.3
+net TRA~: P.55 12B.2 12B.5
+net 12B_1: 12B.1 12B.12
+net 12B_4: 12B.4 12B.11
+net MCL~: P.47 14B.10 12A.1 12A.2
+net BLOCK: 14B.12 14B.11 12D.6
+net MOR~: 14C.6 P.21 14B.1
+net PYE~: 4E.9 P.42 14B.2
+note 14B upper and lower gate are cross-coupled by two crossed wires: pin 8 (BLOCK level 0) to pin 13, pin 12 (BLOCK level 1) to pin 11.
+net 12A_3: 12A.3 12A.12 12A.13
+net ELC~: 12A.11 P.92
+
+# ---- PYE flip-flop ----
+net 16BIT~: P.52 R7.1 12C.4
+open R7.2
+net 12C_6: 12C.6 12D.2 12D.3
+net 12D_1: 12D.1 14C.13 14C.10
+net 14C_8: 14C.8 4E.12
+net 4E_10: 4E.10 R-12D-1.2 C-12D-1.1
+net 4E_8: 4E.8 12D.11
+net 12D_13: 12D.13 R-12D-1.1
+net GND: 12D.12 C-12D-1.2 14C.4 14C.5
+note The wire from 12D pin 1 down to 14C pins 13 and 10 crosses the PYE1 line (circle 44 to 14C pin 1) with no dot: not joined.
+note 4E: one half drawn (pins 12, 11, 10 at the top, 9, 8). Pin 10 goes right and down to the dot between the 220 ohm resistor and the 330pF capacitor at 12D pin 13; the capacitor's other end is a ground sign. The resistor (printed 220 with an ohm sign) and the capacitor have no printed names.
+note 14C lower half: pins 4 and 5 are joined and go to a ground sign.
+
+# ---- UA ----
+net UAE~: P.45 R3.1 12C.13
+net UAM~: P.95 P.48 R10.1 R11.1 12C.12
+net GND: R11.2
+open R3.2 R10.2
+note Circle 95 is printed UAM (level 0) and circle 48 BMBE1 (level 0); they are on one wire (two dots on the line to 12C pin 12). The net is called UAM~. R10 (to a bar) and R11 (to a ground sign) meet on that line; R10's wire crosses the UAE line with no dot. R3 5.6k is on the UAE line. R10 and R11 have no value printed.
+net GND: P.40
+note Circle 40 is printed MDE1 (level 0) and goes straight to a ground sign; nothing else is on it.
+note No supply pins of the chips are drawn on this page; none are written.
+note Connector: the names printed at circles 4-55 are this card's own (IB0-IB15 on 4-19, DMA GRANT 20, MOR 21, MR0-MR17 on 22-39, MDE1 40, NDRY 41, PYE 42, FETCH 43, PYE1 44, UAE 45, BME2 46, MCL 47, BMBE1 48, SIC 49, PYE2 50, SOC 51, 16BIT 52, TR13 53, TR11 54, TRA 55), not the I/O bus names of catalog/connectors/nord10-io-card-backplane.json, so no connector line is written. Circles 57-87 (odd) are MA0-MA15, 89 SICM, 91 SOCM, 92 ELC, 93 DRM, 95 UAM.
+note Title block as printed: MEMORY ADDRESS 1005/IV, 2A05, A/S NORSK DATA-ELEKTRONIKK. Rows: Pafort pakkepos. og term.nr. 1.6.73; Forandr. f. II t. III 18.12.74; OPPDATERT T.O.M. ECO.NO.10-149 16.10.74; above the frame Ajourf. III til IV. 10.4.75/TAA.

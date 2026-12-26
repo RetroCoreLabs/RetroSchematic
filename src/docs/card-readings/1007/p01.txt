@@ -1,0 +1,329 @@
+# Card 1007 DECODING (NORD-10), sheet 2A07, one drawing page (book page 10), title block 1007/V.
+# Read from the page picture 1007-decoding-files/sources/2A07-p10.png (300 dpi) in enlarged tiles.
+# Names: the small 0 (or filled dot) after a name is written as a tilde (MIR20~); level digit 1 = no tilde.
+block DECODING
+page 1
+
+# ---- chips with the type printed in the box ----
+part 12C 74175 470 257 89 355
+part 8B 74175 468 730 89 353
+part 12B 74175 467 1202 89 358
+part 14B 74175 467 1680 89 358
+part 4B 74157 1505 230 88 355
+part 16B 74157 2035 230 88 355
+part 16C 74151 1270 1795 118 267
+part 14C 7474
+part 14-15A 74154 2497 1268 87 510
+
+# ---- gate symbols: no type printed at them, type from the printed parts list (see the note) ----
+part 10B 74H51
+part 6B 74H51
+part 18B 74S64
+part 19D 74S64
+part 2B 74H55
+part 1D 7425
+part 8C 7400
+part 4C 7400
+part 18A 7400
+part 6C 7410
+part 4A 7410
+part 6A 7404
+part 8A 7432
+part 10A 7432
+part 12A 7432
+inferred 10B 6B 18B 19D 2B 1D 8C 4C 18A 6C 4A 6A 8A 10A 12A
+note Types of the gate symbols: none is printed at a symbol. The page's parts list prints 1 pk 7425, 3 pk 7400, 1 7404, 2 7410, 3 7432, 2 74H51, 1 74H55, 2 74S64, 1 7474, 1 74151, 1 74154, 2 74157, 4 74175, 24 pk in all. Each symbol shape is drawn at exactly as many positions as one list line has packs, and the pin numbers printed at the symbols fit that type's catalogue pins: 2-input plain box at 8C, 4C, 18A (pins 1,2>3 4,5>6 9,10>8 12,13>11) = 7400; 3-input plain box at 6C, 4A (1,2,13>12 3,4,5>6 9,10,11>8) = 7410; box with a diagonal at 6A (1>2 3>4 5>6 9>8 11>10 13>12) = 7404; crossed box with a triangle box at 8A, 10A, 12A (pins as 7432) = 7432; crossed box with four inputs and a fifth pin at the bottom at 1D (1,2,4,5 and 3 > 6; 13,12,10,9 and 11 > 8) = 7425; two-part box with crossed box at 10B, 6B (2,3,4,5>6 and 1,13,9,10>8) = 74H51; four-part box with crossed box at 18B, 19D (1,13,12,11 / 10,9 / 6,5,4 / 2,3 > 8) = 74S64; two-part box of four and four at 2B (1,2,3,4 / 10,11,12,13 > 8) = 74H55. The list's line for the 74S64 is written 74S64 with an S that looks like a 5.
+note 14-15A: the drawing writes 14/15 A in the box.
+
+# ---- the card's edge connector (circled numbers) ----
+part P NORD10-CARD-EDGE
+note P: the names printed at the circles are the card's own (ROM19 ... MIR31, S0 ... S3, WD ... WSSTS), not the I/O bus names of catalog/connectors/nord10-io-card-backplane.json, and no supply pin is drawn at a circle. No connector line is written.
+
+# ---- resistors and the capacitor ----
+part R-1D-1 180OHM
+part C1 C
+part R-16C-1 1KOHM
+note C1: the name C1 is printed at the capacitor. Two values are printed beside it: N10 : 220pF and N10/5 : 22pF (the last sign of N10/5 may be an S). The value depends on the machine, so the type is written C with no value. Pin 1 = the end on the line to 1D pins 9 and 10, pin 2 = the end on the ground symbol.
+note R-1D-1: 180 ohm, no name printed; pin 1 = the TC2 end, pin 2 = the end at C1 and 1D. R-16C-1: 1k, no name printed, drawn below 16C at circle 62; pin 1 = the upper end, pin 2 = the end on the line of circle 62.
+
+# ---- gates ----
+gate 10B/8 and-or-invert 1,13,9,10>8
+gate 10B/6 and-or-invert 2,3,4,5>6
+gate 6B/8 and-or-invert 1,13,9,10>8
+gate 6B/6 and-or-invert 2,3,4,5>6
+gate 18B/8 and-or-invert 1,13,12,11,10,9,6,5,4,2,3>8
+gate 19D/8 and-or-invert 1,10,9,6,5,4,3,2>8
+gate 2B/8 and-or-invert 1,2,3,4,10,11,12,13>8
+gate 1D/8 nor 13,12,10,9>8
+gate 1D/6 nor 1,2,4,5>6
+gate 8C/6 nand 4,5>6
+gate 8C/8 nand 9,10>8
+gate 8C/11 nand 12,13>11
+gate 8C/3 nand 1,2>3
+gate 4C/3 nand 1,2>3
+gate 4C/6 nand 4,5>6
+gate 4C/8 nand 10,9>8
+gate 4C/11 nand 13,12>11
+gate 18A/3 nand 1,2>3
+gate 18A/6 nand 4,5>6
+gate 18A/11 nand 12,13>11
+gate 18A/8 nand 9,10>8
+gate 6C/12 nand 1,2,13>12
+gate 6C/8 nand 11,10,9>8
+gate 6C/6 nand 3,4,5>6
+gate 4A/8 nand 9,10,11>8
+gate 4A/6 nand 3,4,5>6
+gate 4A/12 nand 1,2,13>12
+gate 6A/2 not 1>2
+gate 6A/4 not 3>4
+gate 6A/6 not 5>6
+gate 6A/8 not 9>8
+gate 6A/10 not 11>10
+gate 6A/12 not 13>12
+gate 8A/11 or 12,13>11
+gate 8A/8 or 10,9>8
+gate 8A/3 or 2,1>3
+gate 8A/6 or 4,5>6
+gate 10A/3 or 2,1>3
+gate 10A/6 or 4,5>6
+gate 10A/8 or 10,9>8
+gate 10A/11 or 13,12>11
+gate 12A/6 or 4,5>6
+gate 12A/3 or 2,1>3
+gate 12A/11 or 12,13>11
+gate 12A/8 or 9,10>8
+note 1D: each gate has a fifth pin drawn at the bottom of the symbol (11 on the upper gate, 3 on the lower); both go to the text 1. They are in the net 1 and not in the gate lines.
+note 19D: only pins 1, 10, 9, 6, 5, 4, 3, 2 and 8 are drawn; pins 11, 12, 13 are not on the drawing.
+
+# ---- the register: 12C, 8B, 12B, 14B ----
+net MCL~: P.46 12C.1 8B.1 12B.1 14B.1
+net MIRKL: P.40 12C.9 8B.9 12B.9 14B.9
+net ROM19: P.58 12C.13
+net ROM20: P.59 8B.4
+net ROM21: P.60 8B.5
+net ROM22: P.61 8B.12
+net ROM23: P.64 8B.13
+net ROM24: P.65 12B.4
+net ROM25: P.66 12B.5
+net ROM26: P.68 12B.12
+net ROM27: P.69 12B.13
+net ROM28: P.70 14B.4
+net ROM29: P.74 14B.5
+net ROM30: P.92 14B.12
+net ROM31: P.94 14B.13
+net MIR19: 12C.15 P.72
+net MIR20~: 8B.3
+net MIR20: 8B.2
+net MIR21~: 8B.6 P.28
+net MIR21: 8B.7 P.33
+net MIR22~: 8B.11 P.30
+net MIR22: 8B.10 P.29
+net MIR23~: 8B.14 P.32
+net MIR23: 8B.15 P.31
+net MIR24~: 12B.3 P.22
+net MIR24: 12B.2 P.27
+net MIR25~: 12B.6
+net MIR25: 12B.7
+net MIR26~: 12B.11
+net MIR26: 12B.10
+net MIR27~: 12B.14
+net MIR27: 12B.15
+net MIR28~: 14B.3
+net MIR28: 14B.2
+net MIR29~: 14B.6 P.88
+net MIR29: 14B.7 P.90
+net MIR30~: 14B.11
+net MIR30: 14B.10
+net MIR31~: 14B.14 P.93
+net MIR31: 14B.15 P.86 18A.1 18A.2
+net BMIR31~: 18A.3 P.95
+note 12C: only pins 1, 13, 15 and 9 are drawn; the other three flip-flops of the chip are not on the drawing.
+note Circles 93 and 86 have no name printed at them: 93 hangs on the line of 14B pin 14 (MIR31 with digit 0), 86 on the line of 14B pin 15 (MIR31 with digit 1). The wire down from pin 14 crosses the pin 15 line with no dot.
+note The open diamonds on the page (at MCL, MIRKL, the MIR outputs, TC1, TC2, AT3, WREN, DTC1, WSTS, ACTLOOP, CPSEL, T5, DDBL, CPDEST, STSDEST, SHDEST, 1) are name flags on a wire; no part is written for them.
+note Lines drawn touching a circle they pass: the line to circle 28 runs along the top of circle 33, 30 along 29, 32 along 31, 22 along 27, 88 along 90; the MIR30 line to 10A pin 12 runs along the bottom of circle 50; 14-15A pin 10's line along the top of circle 6; pin 14's line along the top of circle 18; the corner of pin 16's line touches the bottom of circle 18. Each circle has its own line entering at its side with its own name, so the touching lines are read as passing, not joined. This is a reading of the drawing style, not of a printed mark.
+
+# ---- S0 ... S3 (4B) and its gates 10B, 6B ----
+net ALT: P.52 4B.1 16B.1
+net MIR26: 10B.1
+net MIR29~: 10B.13 6B.13
+net MIR29: 10B.9 6B.9 16B.2
+net MIR27: 10B.10
+net MIR21: 10B.2
+net MIR24~: 10B.3 6B.3
+net MIR24: 10B.4 6B.4 16B.3
+net MIR22: 10B.5
+net MIR25: 6B.1
+net MIR28: 6B.10
+net MIR20: 6B.2
+net MIR23: 6B.5
+net 10B_8: 10B.8 4B.11
+net 10B_6: 10B.6 4B.10
+net 6B_8: 6B.8 4B.14
+net 6B_6: 6B.6 4B.13
+net MIR25~: 4B.2
+net MIR20~: 4B.3
+net MIR26~: 4B.5
+net MIR21~: 4B.6
+net S0~: 4B.4 P.11
+net S1~: 4B.7 P.7
+net S2~: 4B.9 P.5
+net S3~: 4B.12 P.9
+net GND: 4B.15 16B.15
+
+# ---- ARM, CRSEL (16B) ----
+net MIR27~: 16B.5
+net MIR22~: 16B.6
+net MIR28~: 16B.11
+net MIR23~: 16B.10
+net ARM: 16B.4 P.41
+net CRSEL0~: 16B.7 P.71
+net CRSEL1~: 16B.9 P.73
+note 16B: pins 14, 13 and 12 (the fourth section) are not on the drawing. Pin 15 of 4B and of 16B goes to a ground symbol.
+
+# ---- RLD (18B) ----
+net CPDEST~: 18B.1
+net MIR23~: 18B.13
+net MIR22: 18B.12
+net MIR31~: 18B.11 18B.6
+net GND: 18B.10 18B.9 18B.2 18B.3
+net MIR21: 18B.5
+net CPSEL~: 18B.4
+net RLD~: 18B.8 P.51
+note 18B: the text GND goes to pin 9 with a dot and a bracket up to pin 10, and to pin 3 with a bracket up to pin 2.
+
+# ---- shift signals: 6A, 6C, 4C, 8C ----
+net SHDEST~: 6A.9
+net 6A_8: 6A.8 6C.13 6C.11
+net MIR24: 6C.1
+net MIR24~: 6C.9
+net WREN: 6C.2 6C.10
+net 6C_12: 6C.12 8C.4 8C.12
+net 6C_8: 6C.8 8C.10 4C.10
+net MIR15: P.26 4C.1
+net MIR15~: P.16 4C.5
+net ACTLOOP: P.20 4C.2 4C.4
+net 4C_3: 4C.3 8C.13 8C.9
+net 4C_6: 4C.6 4C.9 8C.5
+net BSHS1: 8C.6 P.12
+net ASHS0: 8C.8 P.25
+net BSHS0: 8C.11 P.21
+net ASHS1: 4C.8 P.13
+net MIR22: 4C.13
+net MIR23~: 4C.12
+net CPSEL~: 4C.11 P.17
+note The line of 6A pin 8 crosses the WREN wire (down from 6C pin 2 to pin 10) with no dot and has its dot further right, where the wire to 6C pin 11 leaves. The wires down from 6C pin 12, 6C pin 8, 4C pin 3 and 4C pin 6 cross each other's lines with no dot; each has one dot, on its own line.
+
+# ---- CPLD, TC2 ----
+net TC2~: P.10 4A.5 4A.1 4A.2 4A.13
+net TC2: 4A.12 6A.13 R-1D-1.1
+net 6A_12: 6A.12 8C.1
+net CPDEST~: 6A.11
+net CPDEST: 6A.10 8C.2 16C.1 16C.2
+net CPLD~: 8C.3 P.67
+
+# ---- DBL, DDBL: 16C, 14C ----
+net MIR23: 16C.9
+net MIR22: 16C.10
+net MIR21: 16C.11
+net SIR9: P.34 16C.3 16C.14 16C.12
+net GND: 16C.4 16C.15 16C.13
+net 16C_6: 16C.6 14C.2
+net 14C_6: 14C.6 16C.7
+net T1~: P.75 14C.3
+net T5~: P.36 14C.4 14C.10
+net DBL~: 14C.5 P.42 14C.12
+net AT3~: 14C.11
+net DDBL~: 14C.9 P.44 6C.5
+net 1: P.62 R-16C-1.2 14C.1 14C.13
+open R-16C-1.1
+note R-16C-1 pin 1 ends at a short bar with no text; the page prints no supply name anywhere. It is left open.
+note 16C data pins, read from the dots: SIR9 goes to pin 3 (dot) and down a wire to pin 14 (dot) and pin 12 (corner); GND goes to pin 13 (dot) and up a wire to pin 15 (dot) and pin 4 (corner); CPDEST goes to pin 1 (dot) and round a corner to pin 2. The two wires cross the other pin lines with no dot. Pin 5 is not on the drawing.
+note 14C: two halves drawn as two boxes, both marked 14C and 7474. Pin 8 is not on the drawing. The wire from pin 6 down to the 16C pin 7 line crosses the line 1 (pin 1 to pin 13) with no dot. The wire from circle 42 down to pin 5 crosses the T5 line with no dot.
+note The net 1 is printed as the digit 1 with level digit 1 at circle 62, at 14C pin 1 and at 1D pin 3; at 1D pin 11 it is printed as a 1 with no level digit. All four are written as the net 1.
+net SI: 18A.6 P.37
+net MIR30~: 18A.4
+net MIR20: 18A.5
+
+# ---- WREN and the 74154 ----
+net TRUE: P.91 12A.9
+net BMSRC: P.50 10A.13
+net MIR30: 10A.12
+net 10A_11: 10A.11 12A.10
+net 12A_8: 12A.8 6C.3
+net MIR31~: 6C.4
+net 6C_6: 6C.6 6A.1 14-15A.19 14-15A.18
+net WREN: 6A.2 P.4
+net MIR8: P.85 14-15A.23
+net MIR9: P.77 14-15A.22
+net MIR10: P.81 14-15A.21
+net MIR11: P.84 14-15A.20
+net 14-15A_2: 14-15A.2 10A.1
+net CPDEST~: 14-15A.3
+net 14-15A_4: 14-15A.4 12A.5
+net 14-15A_5: 14-15A.5 8A.13
+net 14-15A_6: 14-15A.6 10A.5
+net 14-15A_7: 14-15A.7 8A.9
+net 14-15A_8: 14-15A.8 12A.1
+net STSDEST~: 14-15A.9
+net SHDEST~: 14-15A.10
+net IODEST~: 14-15A.11 P.6
+net 14-15A_13: 14-15A.13 10A.9
+net 14-15A_14: 14-15A.14 8A.1
+net DEST15~: 14-15A.15 P.18
+net 14-15A_16: 14-15A.16 8A.5
+net 14-15A_17: 14-15A.17 12A.13
+note 14-15A: pin 1 (output 0) is not on the drawing. Circle 4 has no name of its own; it hangs on the WREN line after 6A pin 2.
+
+# ---- AT3 and the W outputs ----
+net TC1: P.14 4A.3
+net TC0~: P.8 4A.4
+net AT3~: 4A.6 10A.2 12A.4 8A.12 10A.4 8A.10 12A.2 10A.10 8A.2 8A.4 12A.12
+net WD~: 10A.3 P.47
+net WB~: 12A.6 P.56
+net WL~: 8A.11 P.39
+net WA~: 10A.6 P.45
+net WT~: 8A.8 P.38
+net WX~: 12A.3 P.57
+net WSHC~: 10A.8 P.49
+net WSCR~: 8A.3 P.35
+net WSP~: 8A.6 P.43
+net WSSTS~: 12A.11 P.63
+note The AT3 wire runs down past all ten OR gates with a dot at each gate's AT3 input; it crosses the ten 74154 output lines with no dot.
+
+# ---- LSEL: 1D, 6A, 2B ----
+net TC1: 6A.3
+net 6A_4: 6A.4 6A.5
+net DTC1: 6A.6 2B.13 1D.13 1D.12
+net 1D_9: R-1D-1.2 C1.1 1D.10 1D.9
+net GND: C1.2
+net 1: 1D.11
+net 1D_8: 1D.8 2B.1
+net MIR20~: 2B.2
+net MIR31~: 2B.3 2B.10
+net MIR30: 2B.4 2B.11
+net MIR20: 2B.12
+net LSEL~: 2B.8 P.54
+note 2B: MIR31 (digit 0) goes to pin 3 and down a wire to pin 10. MIR30 goes to pin 11 with a dot and up the side of the small box to pin 4; that side crosses the pin 10 line with no dot.
+note 1D upper gate: DTC1 goes to pin 12 with a dot and a bracket up to pin 13; the line from the 180 ohm resistor and C1 goes to pin 9 with a dot and a bracket up to pin 10.
+
+# ---- SKL: 4A, 19D, 18A ----
+net AT3~: 4A.9 4A.10 4A.11
+net 4A_8: 4A.8 19D.9 19D.4 19D.3
+net GND: 19D.1
+net ACTLOOP: 19D.10
+net MIR19: 19D.6
+net WREN: 19D.5
+net WSTS: 18A.11 18A.9 18A.10 19D.2
+net SKL~: 19D.8 P.87
+net TRRSTS~: P.79 18A.12
+net STSDEST~: 18A.13
+net WSTS~: 18A.8 P.83
+note 19D: the line of 4A pin 8 goes to pin 4 with a dot; from the dot a wire goes up to pin 9 and down to pin 3. It crosses the MIR19 (pin 6) and WREN (pin 5) lines with no dot.
+
+# ---- PJMP: 1D ----
+net MIR31~: 1D.1
+net MIR28~: 1D.2
+net T5~: 1D.4 1D.5
+net 1: 1D.3
+net PJMP: 1D.6 P.78
+note No supply pins of the chips are drawn on this page; none are written.

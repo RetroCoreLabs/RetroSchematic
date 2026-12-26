@@ -1,0 +1,326 @@
+# Card 1038 DISC SEQUENCE (NORD-10), sheet 2A38, one drawing page (book page 48), revision 1038/IV.
+# Read from the page picture 1038-disc-sequence-files/sources/2A38-p48.png (300 dpi) in enlarged tiles.
+# Names: the small 0 after a name is written as a tilde (SC~ = SC with level digit 0); level digit 1 = no tilde.
+block DISC_SEQUENCE
+page 1
+
+# ---- chips with the type printed in the box ----
+part 8A 74165
+part 12A 74165
+part 10B 74161
+part 1D 74161
+part 4B 74164
+part 13C 8097
+part 19B 7474
+part 15A 7485
+part 13B 7485
+part 5A 7485
+
+# ---- chips and gates with no type printed at the symbol (type from the page's parts list and the pin numbers) ----
+part 16D 74123
+part 19D 74123
+part 10C 7474
+part 7B 7413
+part 2A 7430
+part 19C 7486
+part 1B 7400
+part 1C 7400
+part 4D 7400
+part 7C 7400
+part 13D 7402
+part 16C 7402
+part 7D 7402
+part 4C 7404
+part 10D 7404
+part 16B 7404
+part 18A 7404
+inferred 16D 19D 10C 7B 2A 19C 1B 1C 4D 7C 13D 16C 7D 4C 10D 16B 18A
+note Parts list printed on the page: 4 pk 7400, 3 7402, 4 7404, 1 7413, 1 7430, 2 7474, 3 7485, 1 7486, 2 74123, 2 74161, 1 74164, 2 74165, 1 8097, 27 pk. The reading has the same 27 chips.
+note Types not printed at the symbol are settled by the symbol, the pin numbers and the parts list: plain two-input boxes with pins 1,2>3 4,5>6 9,10>8 12,13>11 = 7400 (1B, 1C, 4D, 7C: four on the list); boxes with X and pins 2,3>1 5,6>4 8,9>10 11,12>13 = 7402 (13D, 16C, 7D: three); boxes with a triangle = 7404 (4C, 10D, 16B, 18A: four, all six inverters of each drawn); 7B two four-input boxes with pins 1,2,4,5>6 and 9,10,12,13>8 = the one 7413; 2A eight inputs 1,2,3,4,5,6,11,12>8 = the one 7430; 19C boxes with an equals sign, pins 1,2>3 and 4,5>6 = the one 7486; 16D and 19D boxes with outputs marked 0 and 1 and timing parts on pins 6,7 / 14,15 = the two 74123; 10C boxes with pins 1,2,3,4,6 and 13,12,11,10,8,9 = the second 7474 (19B has 7474 printed).
+
+# ---- the card's 0-99 plug (circled numbers) ----
+part P NORD10-CARD-EDGE
+note No connector line: the names printed at circles 5-55 are the card's own (PH1, DA0, CL, READ GATE ...), not the I/O bus names, and ground is drawn on circles 56, 58, 64-78 (even), 80-94 (even), so the plug does not fit nord10-io-card-backplane. The pins are P.<n> of a connector not known yet.
+
+# ---- resistors and capacitors (no reference printed; named after the chip they stand at) ----
+part R-7B-1 390OHM
+part C-7B-1 2.2UF
+part C-16D-1 100PF
+part R-16D-1 22KOHM
+part C-16D-2 100PF
+part R-16D-2 47KOHM
+part R-19D-1 18KOHM
+part R-19D-2 15KOHM
+part R-18A-1 1KOHM
+part C-13B-1 220PF
+part R-4B-1 1KOHM
+part R-4B-2 1KOHM
+note R-4B-1 and R-4B-2 are the two 1k resistors drawn alone above 4B (right of 1D): R-4B-1 from a supply bar to VB, R-4B-2 from +5V (printed) to circle 5. They stand at no chip; they are named after 4B, the nearest chip box.
+note Resistor pin 1 = the supply-bar end, pin 2 = the signal end. Capacitor pins: C-7B-1 pin 1 = the oscillator line, pin 2 = ground; C-16D-1 pin 1 = 16D pin 6, pin 2 = 16D pin 7; C-16D-2 pin 1 = 16D pin 14, pin 2 = 16D pin 15; C-13B-1 pin 1 = 13B pin 5, pin 2 = ground. No pin numbers and no polarity are printed for them.
+note Supply bars: the upper ends of R-16D-1 (22K), R-16D-2 (47K), R-19D-1 (18K), R-19D-2 (15k), R-18A-1 (1k at PROT0) and R-4B-1 (1k to VB) are bare bars with no text. The same bar has +5V printed over it at R-4B-2 on this page, so the six are placed on +5V as inferred.
+
+# ---- gates (pin numbers printed at every gate) ----
+gate 7B/8 nand 10,12,13,9>8
+gate 7B/6 nand 1,2,4,5>6
+gate 2A/8 nand 3,4,2,1,5,12,6,11>8
+gate 19C/3 other 1,2>3
+gate 19C/6 other 4,5>6
+gate 1B/11 nand 12,13>11
+gate 1B/8 nand 10,9>8
+gate 1B/6 nand 4,5>6
+gate 1B/3 nand 2,1>3
+gate 1C/6 nand 5,4>6
+gate 1C/8 nand 9,10>8
+gate 1C/3 nand 2,1>3
+gate 1C/11 nand 13,12>11
+gate 4D/3 nand 1,2>3
+gate 4D/8 nand 9,10>8
+gate 4D/11 nand 12,13>11
+gate 4D/6 nand 4,5>6
+gate 7C/8 nand 9,10>8
+gate 7C/6 nand 5,4>6
+gate 7C/3 nand 2,1>3
+gate 7C/11 nand 12,13>11
+gate 13D/10 nor 9,8>10
+gate 13D/4 nor 6,5>4
+gate 13D/13 nor 12,11>13
+gate 13D/1 nor 3,2>1
+gate 16C/1 nor 3,2>1
+gate 16C/4 nor 5,6>4
+gate 16C/10 nor 9,8>10
+gate 16C/13 nor 11,12>13
+gate 7D/1 nor 2,3>1
+gate 7D/13 nor 12,11>13
+gate 7D/4 nor 5,6>4
+gate 4C/10 not 11>10
+gate 4C/6 not 5>6
+gate 4C/2 not 1>2
+gate 4C/4 not 3>4
+gate 4C/12 not 13>12
+gate 4C/8 not 9>8
+gate 10D/6 not 5>6
+gate 10D/4 not 3>4
+gate 10D/2 not 1>2
+gate 10D/12 not 13>12
+gate 10D/8 not 9>8
+gate 10D/10 not 11>10
+gate 16B/4 not 3>4
+gate 16B/6 not 5>6
+gate 16B/8 not 9>8
+gate 16B/10 not 11>10
+gate 16B/12 not 13>12
+gate 16B/2 not 1>2
+gate 18A/8 not 9>8
+gate 18A/10 not 11>10
+gate 18A/6 not 5>6
+gate 18A/4 not 3>4
+gate 18A/12 not 13>12
+gate 18A/2 not 1>2
+note 7D: three of its four gates are drawn (outputs 1, 4, 13); the gate 8,9>10 is not on the page.
+
+# ---- sector clock: test oscillator (1,2 ms, about 800 Hz) and the two one-shots 16D ----
+net 7B_10: 7B.10 7B.12 7B.13 C-7B-1.1 R-7B-1.1
+net GND: C-7B-1.2
+net 7B_8: 7B.8 R-7B-1.2 10D.5
+net TEST: P.23 7B.9 10D.3 13D.5 16C.3
+net TEST~: 10D.4 4D.5
+net 10D_6: 10D.6 13D.9
+net SECTOR CLOCK~: P.9 13D.6
+net 13D_4: 13D.4 13D.8
+net SCP~: 13D.10 16D.9 16D.1 19D.9
+net VB: 16D.10 16D.11 16D.2 16D.3
+net 16D_6: 16D.6 C-16D-1.1
+net 16D_7: 16D.7 C-16D-1.2 R-16D-1.2
+net +5V: R-16D-1.1 R-16D-2.1
+net SC~: 16D.12 P.32 10B.2 13D.11 10C.1 1D.1
+net SC: 16D.5 16C.12
+net 16D_14: 16D.14 C-16D-2.1
+net 16D_15: 16D.15 C-16D-2.2 R-16D-2.2
+net EXT. SECT: 16D.13 19D.1 4B.1 4B.2
+note Oscillator: 7B pins 10, 12 and 13 are joined (two dots) to the 2,2 uF capacitor (other end on a ground symbol) and to the 390 ohm resistor; the other end of the resistor is on the output 7B pin 8 (dot) and 10D pin 5. The fourth input, pin 9, is TEST with level digit 1. The page prints "1,2 ms ~800Hz" beside it.
+note Circle 32 is printed SECT with level digit 0; it is on the same wire as SC~ (the 0 output, pin 12, of the first 16D half). The net has the name at the driver's diamond, SC~.
+note 16D first half: pins 6 and 7 with 100 pF between them and 22K from pin 7 to a supply bar; inputs pin 9 (from 13D pin 10) and pin 10 (VB), pin 11 VB; outputs marked 0 (pin 12) and 1 (pin 5). Second half: pins 14 and 15 with 100 pF and 47K; inputs pin 1 (the SCP~ wire, dot) and pin 2 (VB), pin 3 VB; output marked 1 = pin 13 = EXT. SECT; the output marked 0 has no wire and no number (pin 4 is not on the page).
+note EXT. SECT is printed "EXT. SECT" with level digit 1 at 16D pin 13 and at 19D pin 1, and "EXT SECT" with level digit 1 at 4B pins 1 and 2 (joined by a dot); read as one name.
+note VB is the name on the diamond below R-4B-1 (1k from a supply bar): a high level through 1k. Every VB end on the page is joined by that name.
+
+# ---- sector counter 10B, fifth bit 10C, read-back buffer 13C ----
+net IND~: P.11 16C.2
+net 16C_1: 16C.1 16B.3
+net CI~: 16B.4 10B.1 10C.13
+net GND: 10B.3 10B.4 10B.5 10B.6
+net SC0: 10B.14 7B.1 13C.2 5A.9
+net SC1: 10B.13 7B.2 13C.4 5A.11
+net SC2: 10B.12 7B.4 13C.6 5A.14
+net SC3: 10B.11 18A.11 13C.12 5A.1
+net 18A_10: 18A.10 7B.5
+net SS~: 7B.6 16C.5
+net SC4~: 10C.8 10C.12 16C.6 19C.5
+net 16C_4: 16C.4 16B.5
+net S23~: 16B.6 10B.9 13D.12
+net SCC: 10B.15 13D.3
+net VB: 10B.7 10B.10 10C.10
+net 13D_13: 13D.13 13D.2
+net 13D_1: 13D.1 10C.11
+net SC4: 10C.9 13C.10
+net MDB0: 13C.3 P.60
+net MDB1: 13C.5 P.61
+net MDB2: 13C.7 P.62
+net MDB3: 13C.11 P.63
+net MDB4: 13C.9 P.73
+net RSECT~: P.35 13C.1 13C.15
+note 10B: pins 3, 4, 5, 6 on one rail (three dots) to a ground symbol. The diamond S23~ is on the wire from 16B pin 6 to 10B pin 9 (dot).
+note 13C: five of the six buffers are drawn (2>3, 4>5, 6>7, 12>11, 10>9); pins 14 and 13 are not on the page. Pins 1 and 15 are joined (dot) to circle 35 RSECT~.
+
+# ---- latch 19B ----
+net VB: 19B.1 19B.4 19B.13 19B.10
+net LCW~: P.54 19B.3 19B.11
+net MDB9: P.75 19B.2
+net MB9: 19B.5 P.28
+net MDB10: P.77 19B.12
+net MB10: 19B.9 P.30
+note The wire from the LCW~ dot up to 19B pin 3 crosses the MDB9 line with no dot: not joined.
+
+# ---- sector compare 5A, one-shot 19D first half ----
+net DA0: P.38 8A.11 5A.10
+net DA1: P.39 8A.12 5A.12
+net DA2: P.40 8A.13 5A.13
+net DA3: P.41 8A.14 5A.15
+net DA4: P.42 8A.3 19C.4
+net DA5: P.43 8A.4
+net DA6: P.44 8A.5
+net DA7: P.45 8A.6
+net GND: 5A.2 5A.4
+net 19C_6: 19C.6 5A.3
+net 5A_6: 5A.6 19D.2 7C.2
+net 19D_15: 19D.15 R-19D-1.2
+net +5V: R-19D-1.1 R-19D-2.1
+net VB: 19D.3
+net 19D_13: 19D.13 7C.4
+net ON CYLINDER: 4D.6 10D.9 P.33 7C.5 1D.7
+net ON CYLINDER~: 10D.8 P.12 7D.6
+net ON CYL~: P.22 4D.4
+net EQUAL~: 7C.6 P.37
+net READ GATE~: P.17 4C.5 1C.4 7D.5
+net 7D_4: 7D.4 7C.1
+net COMPA~: 7C.3 7D.2
+note 5A bottom: three lines at pins 2, 3, 4 (each number left of its line). Pins 2 and 4 are joined by a cross line with a dot at pin 4 to a ground symbol; the line of pin 3 crosses that line with no dot and goes down to 19C pin 6.
+note 19D first half: 18K from pin 15 to a supply bar; no capacitor and no pin 14 are drawn. Second half: 15k from pin 7 to a supply bar; no capacitor and no pin 6 are drawn.
+note Circle 33 is printed SB14 with level digit 1; it is on the wire of 4D pin 6 (dot), which carries the diamond ON CYLINDER with level digit 1. The net has the driver's name. Circle 22 is printed "ON CYL." with level digit 0 and is the input 4D pin 4: kept as its own name ON CYL~. Circle 12 has no name of its own; it is on the wire of 10D pin 8 with the diamond ON CYLINDER and level digit 0.
+
+# ---- address shift register 8A, 12A and address compare ----
+net PH2~: 18A.8 8A.15 12A.15
+net GND: 8A.10
+net PH1E~: 1C.11 8A.1 12A.1 2A.3 2A.4
+net CL~: P.21 8A.2 12A.2 7D.12 16C.8
+net 8A_9: 8A.9 12A.10
+net DA8: P.46 12A.11 15A.9
+net DA9: P.47 12A.12 15A.11
+net DA10: P.48 12A.13 15A.14
+net DA11: P.49 12A.14 15A.1
+net DA12: P.50 12A.3 13B.9
+net DA13: P.51 12A.4 13B.11
+net DA14: P.52 12A.5 13B.14
+net DA15: P.53 12A.6 13B.1
+net 12A_9: 12A.9 19C.1
+net DRD: P.19 19C.2
+net EQUAL BIT~: 19C.3 7D.11
+net 7D_13: 7D.13 4D.2
+net CLA~: 4D.3 1D.2 10D.1
+net VB: 1D.9 10C.4
+net E15: 1D.15 10C.2
+net 10D_2: 10D.2 10C.3
+net 10C_6: 10C.6 7C.9
+net 7D_1: 7D.1 7C.10
+net 10D_12: 10D.12 7D.3
+net SB8~: 7C.8 P.27
+inferred 10C.2
+note 10C pin 2 carries the name E15 with no level digit; 1D pin 15 is E15 with level digit 1 and is the only other E15 on the page. Pin 2 is put on E15 as inferred.
+note 8A pin 10 goes to a ground symbol drawn sideways (the same symbol as at the 220 pF capacitor). 8A pin 1 (PH1E~, dot) and pin 2 (CL~, dot) run down to 12A pins 1 and 2; the pin 1 line crosses the CL~ line with no dot. 8A pin 9 goes round to 12A pin 10.
+note 8A, 12A and 13B: at the top and bottom edges each pin number stands left of its line.
+note Circle 27 SB8~ has the text (ADDRESS MISMATCH); circle 25 SB5~ has the text (PROTECT VIOLATION).
+
+# ---- phase logic: 4B shift register, 2A, 19D second half ----
+net PH1: 4B.3 P.6 1C.13
+net PH2: 4B.4 P.8 18A.9 4D.1 1D.10 1B.12
+net PH3: 4B.5 P.10 10D.13 1B.9
+net PH4: 4B.6 P.13 1B.5
+net PH5: 4B.10 P.14 4D.10
+net PH6: 4B.11 P.16 1B.1
+net PH7: 4B.12 P.18 4D.13
+net PH8: 4B.13 P.20
+net B215~: P.36 4C.11
+net 4C_10: 4C.10 1C.5
+net 1C_6: 1C.6 1C.2
+net 4C_6: 4C.6 1C.9
+net ONES CATCH~: P.31 4C.1
+net 4C_2: 4C.2 1C.10
+net 1C_8: 1C.8 1C.1
+net EG: 1C.3 1C.12 1B.4
+net B15: P.29 1B.13 1B.10 1B.2
+net 1B_11: 1B.11 2A.2
+net 1B_8: 1B.8 2A.1
+net 1B_6: 1B.6 2A.5
+net B2047~: P.24 4C.3
+net 4C_4: 4C.4 4D.9
+net 4D_8: 4D.8 2A.12
+net 1B_3: 1B.3 2A.6
+net B1~: P.34 4C.13
+net 4C_12: 4C.12 4D.12
+net 4D_11: 4D.11 2A.11
+net 2A_8: 2A.8 4C.9
+net CLBC~: 4C.8 P.26 16C.9
+net 16C_10: 16C.10 16C.11
+net 16C_13: 16C.13 4B.8
+net CLP~: 19D.12 4B.9
+net VB: 19D.10 19D.11
+net 19D_7: 19D.7 R-19D-2.2
+net VB: R-4B-1.2
+net +5V: R-4B-1.1 R-4B-2.1
+net SEL1: R-4B-2.2 P.5
+note Circle 5 has two names printed, SEL1 and SEL2, both with level digit 1; it is one pin with a 1k resistor to +5V. The net is named SEL1.
+note 2A inputs from the top: pins 3 and 4 (both on PH1E~, dot), 2, 1, 5, 12, 6, 11.
+note The name at 1D pin 10 is PH2 with level digit 1 (the digit is smudged).
+
+# ---- write protect compare 15A, 13B ----
+net PROT0~: P.81 18A.5 R-18A-1.2
+net +5V: R-18A-1.1
+net 18A_6: 18A.6 15A.10
+net PROT1~: P.83 18A.3
+net 18A_4: 18A.4 15A.12
+net PROT2~: P.85 18A.13
+net 18A_12: 18A.12 15A.13
+net PROT3~: P.87 18A.1
+net 18A_2: 18A.2 15A.15
+net 15A_5: 15A.5 13B.4
+net 15A_6: 15A.6 13B.3
+net 15A_7: 15A.7 13B.2
+net PROT4~: P.89 16B.9
+net 16B_8: 16B.8 13B.10
+net PROT5~: P.91 16B.11
+net 16B_10: 16B.10 13B.12
+net PROT6~: P.93 16B.13
+net 16B_12: 16B.12 13B.13
+net PROT7~: P.95 16B.1
+net 16B_2: 16B.2 13B.15
+net 13B_5: 13B.5 C-13B-1.1 7C.12
+net GND: C-13B-1.2
+net M1~: P.7 10D.11
+net 10D_10: 10D.10 7C.13
+net SB5~: 7C.11 P.25
+note 1k pull-ups on the PROT lines: a full 1k resistor to a supply bar is drawn only on PROT0~ (circle 81). Each of PROT1~ ... PROT7~ (circles 83, 85, 87, 89, 91, 93, 95) has a dot with a short stub upward and no resistor drawn. OPEN: whether each stub stands for a 1k pull-up of its own. No part is written for them.
+note 15A: the cascade inputs (pins 2, 3, 4) are not on the page. Its outputs A>B pin 5, A=B pin 6, A<B pin 7 go to 13B pins 4, 3, 2 (three lines followed one by one; they do not cross).
+
+# ---- ground circles and circles with a name and no wire ----
+net GND: P.56 P.58 P.64 P.66 P.68 P.70 P.72 P.74 P.76 P.78
+net GND: P.80 P.82 P.84 P.86 P.88 P.90 P.92 P.94
+net OP.IND~: P.69
+net ERROR IND~: P.71
+net FORMAT ON~: P.79
+net READ IND~: P.59
+net WRITE IND~: P.57
+net PARITY IND~: P.65
+net COMP IND~: P.67
+note Circles 69 OP.IND, 71 ERROR IND, 79 FORMAT ON, 59 READ IND, 57 WRITE IND, 65 PARITY IND, 67 COMP IND (all level digit 0) are drawn as a list at the left with no wire to anything on the card.
+note No supply pins of the chips are drawn on this page; none are written. Diamonds without text on DA0-DA4, DA8-DA15, CL~, READ GATE~, B15 and PH1-PH7 only mark that the signal is used elsewhere on the page.
+
+inferred R-16D-1.1 R-16D-2.1 R-19D-1.1 R-19D-2.1 R-18A-1.1 R-4B-1.1

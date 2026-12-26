@@ -1,0 +1,314 @@
+# Card 1098 DEVICE SWITCH (NORD-10), sheet 2A98, one drawing page (book page 113).
+# Read from the page picture 1098-device-switch-files/sources/2A98-p113.png (300 dpi) in enlarged tiles.
+# Names: the small 0 after a name is written as a tilde (IN0~ = IN0 with level digit 0); level digit 1 = no tilde (SELB = SELB with digit 1).
+block DEVICE_SWITCH
+page 1
+
+# ---- decoders (dual 1-of-4, one half per bit) ----
+part 18C MC4007
+part 16C MC4007
+part 14C MC4007
+part 12C MC4007
+part 10C MC4007
+part 8C MC4007
+part 6C MC4007
+# ---- three-state bus drivers ----
+part 18A 74125
+part 18B 74125
+part 16A 74125
+part 16B 74125
+part 14A 74125
+part 14B 74125
+part 12A 74125
+part 12B 74125
+part 10A 74125
+part 10B 74125
+part 8A 74125
+part 8B 74125
+part 6A 74125
+part 6B 74125
+part 3A 7437
+# ---- the circled numbers ----
+part P NORD10-CARD-EDGE
+
+# ---- resistors and the lamp (no names printed; named after the chip they stand at) ----
+part R-18A-1 1KOHM
+part R-18B-1 1KOHM
+part R-18C-1 10KOHM
+part R-18A-2 1KOHM
+part R-18B-2 1KOHM
+part R-18C-2 10KOHM
+part R-16A-1 1KOHM
+part R-16B-1 1KOHM
+part R-16C-1 10KOHM
+part R-16A-2 1KOHM
+part R-16B-2 1KOHM
+part R-16C-2 10KOHM
+part R-14A-1 1KOHM
+part R-14B-1 1KOHM
+part R-14C-1 10KOHM
+part R-14A-2 1KOHM
+part R-14B-2 1KOHM
+part R-14C-2 10KOHM
+part R-12A-1 1KOHM
+part R-12B-1 1KOHM
+part R-12C-1 10KOHM
+part R-12A-2 1KOHM
+part R-12B-2 1KOHM
+part R-12C-2 10KOHM
+part R-10A-1 1KOHM
+part R-10B-1 1KOHM
+part R-10C-1 10KOHM
+part R-10A-2 1KOHM
+part R-10B-2 1KOHM
+part R-10C-2 10KOHM
+part R-8A-1 1KOHM
+part R-8B-1 1KOHM
+part R-8C-1 10KOHM
+part R-8A-2 1KOHM
+part R-8B-2 1KOHM
+part R-8C-2 10KOHM
+part R-6A-1 1KOHM
+part R-6B-1 1KOHM
+part R-6C-1 10KOHM
+part R-3A-1 1KOHM
+part R-3A-2 180OHM
+part L-3A-1 LAMP
+
+# ---- gates ----
+gate 18A/11 buffer 12>11
+gate 18A/8 buffer 9>8
+gate 18B/11 buffer 12>11
+gate 18B/8 buffer 9>8
+gate 18A/3 buffer 2>3
+gate 18A/6 buffer 5>6
+gate 18B/3 buffer 2>3
+gate 18B/6 buffer 5>6
+gate 16A/11 buffer 12>11
+gate 16A/8 buffer 9>8
+gate 16B/11 buffer 12>11
+gate 16B/8 buffer 9>8
+gate 16A/3 buffer 2>3
+gate 16A/6 buffer 5>6
+gate 16B/3 buffer 2>3
+gate 16B/6 buffer 5>6
+gate 14A/11 buffer 12>11
+gate 14A/8 buffer 9>8
+gate 14B/11 buffer 12>11
+gate 14B/8 buffer 9>8
+gate 14A/3 buffer 2>3
+gate 14A/6 buffer 5>6
+gate 14B/3 buffer 2>3
+gate 14B/6 buffer 5>6
+gate 12A/11 buffer 12>11
+gate 12A/8 buffer 9>8
+gate 12B/11 buffer 12>11
+gate 12B/8 buffer 9>8
+gate 12A/3 buffer 2>3
+gate 12A/6 buffer 5>6
+gate 12B/3 buffer 2>3
+gate 12B/6 buffer 5>6
+gate 10A/11 buffer 12>11
+gate 10A/8 buffer 9>8
+gate 10B/11 buffer 12>11
+gate 10B/8 buffer 9>8
+gate 10A/3 buffer 2>3
+gate 10A/6 buffer 5>6
+gate 10B/3 buffer 2>3
+gate 10B/6 buffer 5>6
+gate 8A/11 buffer 12>11
+gate 8A/8 buffer 9>8
+gate 8B/11 buffer 12>11
+gate 8B/8 buffer 9>8
+gate 8A/3 buffer 2>3
+gate 8A/6 buffer 5>6
+gate 8B/3 buffer 2>3
+gate 8B/6 buffer 5>6
+gate 6A/11 buffer 12>11
+gate 6A/8 buffer 9>8
+gate 6B/11 buffer 12>11
+gate 6B/8 buffer 9>8
+gate 6A/3 buffer 2>3
+gate 6A/6 buffer 5>6
+gate 6B/3 buffer 2>3
+gate 6B/6 buffer 5>6
+gate 3A/3 nand 1,2>3
+gate 3A/6 nand 4,5>6
+gate 3A/8 nand 9,10>8
+gate 3A/11 nand 12,13>11
+
+# ---- the 13 switched bits ----
+# bit 0
+net D0: P.95 18A.12 18A.8 18B.12 18B.8
+net A0: 18A.11 18A.9 R-18A-1.2 P.55
+net B0: 18B.11 18B.9 R-18B-1.2 P.29
+net 18C_12: 18C.12 18A.13
+net 18C_13: 18C.13 18A.10
+net 18C_14: 18C.14 18B.13
+net 18C_15: 18C.15 18B.10
+net IN0~: 18C.10 R-18C-1.2
+# bit 1
+net D1: P.93 18A.2 18A.6 18B.2 18B.6
+net A1: 18A.3 18A.5 R-18A-2.2 P.53
+net B1: 18B.3 18B.5 R-18B-2.2 P.27
+net 18C_4: 18C.4 18A.1
+net 18C_3: 18C.3 18A.4
+net 18C_2: 18C.2 18B.1
+net 18C_1: 18C.1 18B.4
+net IN1~: 18C.6 R-18C-2.2
+# bit 2
+net D2: P.91 16A.12 16A.8 16B.12 16B.8
+net A2: 16A.11 16A.9 R-16A-1.2 P.51
+net B2: 16B.11 16B.9 R-16B-1.2 P.25
+net 16C_12: 16C.12 16A.13
+net 16C_13: 16C.13 16A.10
+net 16C_14: 16C.14 16B.13
+net 16C_15: 16C.15 16B.10
+net IN2~: 16C.10 R-16C-1.2
+# bit 3
+net D3: P.89 16A.2 16A.6 16B.2 16B.6
+net A3: 16A.3 16A.5 R-16A-2.2 P.49
+net B3: 16B.3 16B.5 R-16B-2.2 P.23
+net 16C_4: 16C.4 16A.1
+net 16C_3: 16C.3 16A.4
+net 16C_2: 16C.2 16B.1
+net 16C_1: 16C.1 16B.4
+net IN3~: 16C.6 R-16C-2.2
+# bit 4
+net D4: P.87 14A.12 14A.8 14B.12 14B.8
+net A4: 14A.11 14A.9 R-14A-1.2 P.47
+net B4: 14B.11 14B.9 R-14B-1.2 P.21
+net 14C_12: 14C.12 14A.13
+net 14C_13: 14C.13 14A.10
+net 14C_14: 14C.14 14B.13
+net 14C_15: 14C.15 14B.10
+net IN4~: 14C.10 R-14C-1.2
+# bit 5
+net D5: P.85 14A.2 14A.6 14B.2 14B.6
+net A5: 14A.3 14A.5 R-14A-2.2 P.45
+net B5: 14B.3 14B.5 R-14B-2.2 P.19
+net 14C_4: 14C.4 14A.1
+net 14C_3: 14C.3 14A.4
+net 14C_2: 14C.2 14B.1
+net 14C_1: 14C.1 14B.4
+net IN5~: 14C.6 R-14C-2.2
+# bit 6
+net D6: P.83 12A.12 12A.8 12B.12 12B.8
+net A6: 12A.11 12A.9 R-12A-1.2 P.43
+net B6: 12B.11 12B.9 R-12B-1.2 P.17
+net 12C_12: 12C.12 12A.13
+net 12C_13: 12C.13 12A.10
+net 12C_14: 12C.14 12B.13
+net 12C_15: 12C.15 12B.10
+net IN6~: 12C.10 R-12C-1.2
+# bit 7
+net D7: P.81 12A.2 12A.6 12B.2 12B.6
+net A7: 12A.3 12A.5 R-12A-2.2 P.41
+net B7: 12B.3 12B.5 R-12B-2.2 P.15
+net 12C_4: 12C.4 12A.1
+net 12C_3: 12C.3 12A.4
+net 12C_2: 12C.2 12B.1
+net 12C_1: 12C.1 12B.4
+net IN7~: 12C.6 R-12C-2.2
+# bit 8
+net D8: P.79 10A.12 10A.8 10B.12 10B.8
+net A8: 10A.11 10A.9 R-10A-1.2 P.39
+net B8: 10B.11 10B.9 R-10B-1.2 P.13
+net 10C_12: 10C.12 10A.13
+net 10C_13: 10C.13 10A.10
+net 10C_14: 10C.14 10B.13
+net 10C_15: 10C.15 10B.10
+net IN8~: 10C.10 R-10C-1.2
+# bit 9
+net D9: P.77 10A.2 10A.6 10B.2 10B.6
+net A9: 10A.3 10A.5 R-10A-2.2 P.37
+net B9: 10B.3 10B.5 R-10B-2.2 P.11
+net 10C_4: 10C.4 10A.1
+net 10C_3: 10C.3 10A.4
+net 10C_2: 10C.2 10B.1
+net 10C_1: 10C.1 10B.4
+net IN9~: 10C.6 R-10C-2.2
+# bit 10
+net D10: P.75 8A.12 8A.8 8B.12 8B.8
+net A10: 8A.11 8A.9 R-8A-1.2 P.35
+net B10: 8B.11 8B.9 R-8B-1.2 P.9
+net 8C_12: 8C.12 8A.13
+net 8C_13: 8C.13 8A.10
+net 8C_14: 8C.14 8B.13
+net 8C_15: 8C.15 8B.10
+net IN10~: 8C.10 R-8C-1.2
+# bit 11
+net D11: P.73 8A.2 8A.6 8B.2 8B.6
+net A11: 8A.3 8A.5 R-8A-2.2 P.33
+net B11: 8B.3 8B.5 R-8B-2.2 P.7
+net 8C_4: 8C.4 8A.1
+net 8C_3: 8C.3 8A.4
+net 8C_2: 8C.2 8B.1
+net 8C_1: 8C.1 8B.4
+net IN11~: 8C.6 R-8C-2.2
+# bit 12
+net D12: P.71 6A.12 6A.8 6B.12 6B.8
+net A12: 6A.11 6A.9 R-6A-1.2 P.31
+net B12: 6B.11 6B.9 R-6B-1.2 P.5
+net 6C_12: 6C.12 6A.13
+net 6C_13: 6C.13 6A.10
+net 6C_14: 6C.14 6B.13
+net 6C_15: 6C.15 6B.10
+net IN12~: 6C.10 R-6C-1.2
+
+# ---- select line ----
+net SELB~: P.59 R-3A-1.2 3A.1 3A.2
+net SELB: 3A.3 3A.4 3A.5 18C.9 18C.7 16C.9 16C.7 14C.9 14C.7 12C.9 12C.7 10C.9 10C.7 8C.9 8C.7 6C.9
+net 3A_6: 3A.6 R-3A-2.1
+net R-3A-2_2: R-3A-2.2 L-3A-1.2
+
+# ---- ground ----
+net GND: 18C.11 18C.5 16C.11 16C.5 14C.11 14C.5 12C.11 12C.5 10C.11 10C.5 8C.11 8C.5 6C.11
+net GND: P.94 P.92 P.90 P.88 P.86 P.84 P.82 P.80 P.78 P.76 P.74 P.72 P.70 P.68 P.66 P.64 P.62 P.60
+net GND: P.58 P.56
+net GND: P.54 P.52 P.50 P.48 P.46 P.44 P.42 P.40 P.38 P.36 P.34 P.32 P.30 P.28 P.26 P.24 P.22 P.20 P.18 P.16 P.14 P.12 P.10 P.8 P.6 P.4
+
+# ---- circles with a name and no wire ----
+net D13: P.69
+net D14: P.67
+net D15: P.65
+net D16: P.63
+net D17: P.61
+net D18: P.57
+
+# ---- SPARE (bottom left of the page) ----
+net ENABLE~: 6A.1
+nc 6A.2 6A.3 6A.5 6A.6 6A.4
+nc 6B.2 6B.3 6B.1 6B.5 6B.6 6B.4
+nc 3A.9 3A.10 3A.8 3A.12 3A.13 3A.11
+nc 6C.6 6C.7 6C.5 6C.4 6C.3 6C.2 6C.1
+
+open R-18A-1.1 R-18B-1.1 R-18C-1.1 R-18A-2.1 R-18B-2.1 R-18C-2.1 R-16A-1.1 R-16B-1.1 R-16C-1.1 R-16A-2.1 R-16B-2.1 R-16C-2.1 R-14A-1.1 R-14B-1.1 R-14C-1.1 R-14A-2.1 R-14B-2.1 R-14C-2.1 R-12A-1.1 R-12B-1.1
+open R-12C-1.1 R-12A-2.1 R-12B-2.1 R-12C-2.1 R-10A-1.1 R-10B-1.1 R-10C-1.1 R-10A-2.1 R-10B-2.1 R-10C-2.1 R-8A-1.1 R-8B-1.1 R-8C-1.1 R-8A-2.1 R-8B-2.1 R-8C-2.1 R-6A-1.1 R-6B-1.1 R-6C-1.1
+open R-3A-1.1 L-3A-1.1
+inferred 16C 12C 8C
+inferred 18A 18B 16A 16B 14A 14B 12A 12B 10A 10B 8A 8B 6A 6B 3A
+inferred 16B.8
+
+note Parts list printed on the page: 1 pk. 7437, 14 - 74125 (DM 8093), 7 - MC4007, 2 - SWITCH, 24 pk. Dated 14.4.75 in the title block.
+note MC4007 is printed under the box of 18C, 14C, 10C and 6C (top row). 16C, 12C and 8C carry only the position code; their type is from the parts list (7 MC4007) and the same pin numbers, so they are on the inferred line.
+note No type is printed at any driver symbol. 18A, 18B, 16A, 16B, 14A, 14B, 12A, 12B, 10A, 10B, 8A, 8B, 6A, 6B are written 74125 from the parts list (14 - 74125, with DM 8093 in brackets after it); the pin numbers at every symbol (2,3,1 / 5,6,4 / 9,8,10 / 12,11,13) fit the 74125 file. 3A is written 7437 from the parts list (1 pk. 7437); pins 1,2,3 / 4,5,6 / 9,10,8 / 12,13,11 fit. All 15 are on the inferred line.
+note Driver symbol: a square with a triangle in it and a small box under it that holds the number of the enable pin; the wire leaves that small box at its lower left. Gate lines give the data input and the output only; the enable pin (13, 10, 1 or 4) is in a net of its own with one decoder output.
+note Each bit n is drawn the same way: D line (circle on the left) to the input of one A driver and one B driver and to the output of the two drivers that point back; A line and B line (circles on the right) each to one driver output, one driver input and a 1k resistor. Decoder output 0 enables D to A, output 1 A to D, output 2 D to B, output 3 B to D (pin numbers as printed). The page prints a table MC 4007 DECODING: B A = L L A-INPUT, L H A-OUTPUT, H L B-INPUT, H H B-OUTPUT.
+note The D line of every bit runs down past the three enable wires of its own cell (to pins 13/1 of the A driver, 10/4 of the A driver, 13/1 of the B driver). Compared in close-up in all 13 cells: the joints of the D line (at pin 12/2, at pin 8/6, at pin 12/2 of the B driver) have a large round dot, the three places where it passes an enable wire have none. Read as not joined.
+note SELB: the name SELB with digit 1 is printed three times: at a diamond on the wire from 3A pin 3, at the left end of a long wire along the bottom of the page, and at a wire into 6C pin 9. They are one signal by name. The bottom wire goes up in three vertical lines: to pin 9 and pin 7 of 18C and 16C, of 14C and 12C, of 10C and 8C. Each pin 9 and pin 7 joint has a large dot (the top one of each line is a corner).
+note Each SELB vertical line passes the D wires of the lower three bits of its column, the wire into decoder pin 10 or 6 and the ground wire of pin 11 or 5 of each cell below the first. Compared in close-up: none of these has a dot. Read as not joined. The same at 6C: the SELB wire up to pin 9 passes the ground wire of pin 11 with no dot.
+note Decoder pin 11 (upper half, letter E in the box) and pin 5 (lower half) of every used half go left to a ground symbol.
+note IN0 to IN12 (digit 0): the name stands under a switch lever. The lever is drawn open, its left contact goes to a ground symbol, its right end to the wire of the decoder A input (pin 10 or 6) with a 10k resistor up to a bar. The net of the decoder pin is written with that name.
+note SWITCHES: 13 levers IN0-IN12 and one lever SELB (digit 0, between ground and the wire of circle 59) are drawn, 14 in all. The parts list has 2 - SWITCH. The page prints no position code, no type, no lever number and no pin number for them, so no switch part is written and the ground side of each lever is not in any net. OPEN: which lever is on which of the two switch blocks and on which pins.
+note SUPPLY BARS: every 1k and 10k resistor and the lamp end in a short bar (T). No bar on this page carries a text, and no +5V is printed anywhere on the page. The bar end of each of the 40 resistors and of the lamp is therefore on the open lines, not on +5V.
+note Resistors: 26 of 1k (one on each A and B line), 13 of 10k (one on each IN line), 1 of 1k on the SELB~ line, 1 of 180 ohm (printed 180 with the ohm sign) between 3A pin 6 and the lamp. None has a printed name; they are not in the parts list. Whether they are single resistors or packs is not on the page.
+note Names: R-18A-1 is on A0 and R-18A-2 on A1, R-18B-1 on B0 and R-18B-2 on B1, R-18C-1 on IN0 and R-18C-2 on IN1; the same for the other positions (16: bits 2, 3; 14: bits 4, 5; 12: bits 6, 7; 10: bits 8, 9; 8: bits 10, 11; 6: bit 12 only).
+note SELB~ : circle 59 with the name SELB and digit 0 under it; the same wire has the 1k resistor, the SELB switch lever and 3A pins 1 and 2 (joined by a bracket with a dot). 3A pin 3 goes to the SELB diamond and to pins 4 and 5 (joined by a bracket). 3A pin 6 goes through the 180 ohm resistor to a lamp (circle with a cross) with the text "SELECT B"; the other lamp end is a bar. L-3A-1 pin 1 = the bar end, pin 2 = the resistor end.
+note Circles: no connector is named on the page. The names at the circles are the card's own (D0-D18, A0-A12, B0-B12, SELB), so the plug is written NORD10-CARD-EDGE with no connector line. D, A and B names carry no level digit.
+note Ground circles: every signal circle has an even-numbered circle under it that goes to a ground symbol: 94 down to 60 and 58, 56 on the D side; 54 down to 4 on the A and B side.
+note D13 (69), D14 (67), D15 (65), D16 (63), D17 (61), D18 (57): a circle with a name and no wire drawn; each is a net of that one pin. Their ground circles 68, 66, 64, 62, 60, 56 are drawn to ground.
+note SPARE: the page draws under the word SPARE two drivers 6A (pins 2,3,1 and 5,6,4), two drivers 6B (2,3,1 and 5,6,4), two gates 3A (9,10,8 and 12,13,11) and one decoder half with pins 6, 7, 5 and 4, 3, 2, 1 and no position code. All their wires are short stubs. The stub of 6A pin 1 carries the name ENABLE with digit 0; it is written as a net of that one pin.
+note The spare decoder half has no position code and no type printed. It is written as the lower half of 6C because 6C is the only decoder of which the page uses one half only (pins 10, 9, 11, 12-15); that is worked out, not printed.
+note 16B pin 8 (bit 2, the B driver that points back to D2): the number at the output is smudged and reads as 6 or 8. The same symbol prints 9 at its input and 10 at its enable, which is the third gate of a 74125 (output 8). On the inferred line.
+note No supply pins of the chips are drawn on this page; none are written.

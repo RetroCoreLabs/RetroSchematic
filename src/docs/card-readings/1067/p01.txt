@@ -1,0 +1,204 @@
+# Card 1067 4K PROM MEMORY (NORD-10), sheet 2A67, print 1067/II, one drawing page (book page 80).
+# Read from the page picture 1067-4k-prom-memory-files/sources/2A67-p80.png (300 dpi) in enlarged tiles.
+# Names: the small 0 after a name is written as a tilde (EN~ = EN with level digit 0); level digit 1 = no tilde.
+block 4K_PROM_MEMORY
+page 1
+
+# ---- PROMs: DM6305 is printed in the box 5B only ----
+part 5B 6305 176 817 305 155
+part 7B 6305 176 1025 305 120
+part 9B 6305 176 1193 305 125
+part 11B 6305 176 1371 305 124
+part 13B 6305 176 1548 305 121
+part 15B 6305 175 1727 306 125
+part 17B 6305 176 1904 305 126
+part 19B 6305 177 2173 305 154
+part 5C 6305 688 815 306 155
+part 7C 6305 688 1023 306 120
+part 9C 6305 688 1191 305 127
+part 11C 6305 688 1369 305 126
+part 13C 6305 688 1547 305 124
+part 15C 6305 688 1725 305 125
+part 17C 6305 688 1902 305 128
+part 19C 6305 689 2170 305 156
+part 5D 6305 1201 813 305 155
+part 7D 6305 1201 1021 304 123
+part 9D 6305 1201 1190 304 124
+part 11D 6305 1201 1367 303 124
+part 13D 6305 1201 1544 303 125
+part 15D 6305 1201 1721 303 127
+part 17D 6305 1201 1900 304 126
+part 19D 6305 1200 2169 305 153
+part 5E 6305 1709 811 302 156
+part 7E 6305 1709 1019 302 120
+part 9E 6305 1708 1187 303 125
+part 11E 6305 1708 1365 303 124
+part 13E 6305 1708 1543 303 124
+part 15E 6305 1707 1720 304 126
+part 17E 6305 1708 1898 303 126
+part 19E 6305 1708 2165 304 156
+note PROM type: DM6305 is printed in box 5B only, written 6305 as the catalogue file is named. The other 31 boxes are drawn the same with no type; the parts list prints "4-32 6305" and no other memory, so they are written 6305 with their refs on the inferred line.
+
+# ---- chips with the type printed in the box ----
+part 1B 8831 627 249 94 335
+part 1C 8831 1140 248 96 334
+part 1A 8831 1648 247 95 333
+part 1E 8831 2154 245 94 334
+part 3D 8098 2692 243 65 364
+part 3B 8098 2993 242 64 364
+part 3C 8098 3294 241 66 365
+part 3E 8098 3294 687 65 363
+part 7A 8160 2660 720 95 531
+part 9A 7442 2872 1331 95 332
+part 13A 74221
+note 13A: two boxes, both marked 13A with 74 221 printed in each; the upper one prints 80 ns, the lower one 100 ns.
+
+# ---- gates: type from the parts list ----
+part 11A 7437
+part 15A 7438
+note Gate types are not printed at the symbols; they come from the parts list on the page (1 pk 7437, 1 7438, 1 7442, 1 74221, 4 8098, 1 8160, 4 8831, 4-32 6305, 2 R-pk 15*680 ohm = 47 pk; and 5-33 stk. sokler). Box with a pointed right end = 7437 (11A, four gates drawn); the same box with a second upright line inside = 7438 (15A, four gates drawn). Each symbol kind fits one list line and the printed pin numbers 1,2>3 4,5>6 9,10>8 12,13>11 fit both catalogue files. 11A and 15A are on the inferred line.
+gate 11A/3 nand 1,2>3
+gate 11A/6 nand 4,5>6
+gate 11A/8 nand 9,10>8
+gate 11A/11 nand 12,13>11
+gate 15A/3 nand 1,2>3
+gate 15A/6 nand 4,5>6
+gate 15A/8 nand 9,10>8
+gate 15A/11 nand 12,13>11
+
+# ---- the circled numbers (card edge) ----
+part P NORD10-CARD-EDGE
+note Circled pins: 4-19 (IB0-IB15), 22-39 (MR0-MR17), 41 (MDRY), 50 and 51 (SOC), 52 (16 bit). These names are not the I/O bus names that connectors/nord10-io-card-backplane gives those numbers, and circles 4 and 5 lie outside its bus pins, so no connector line is written: the pins are P.<n> of a card edge not known yet. No supply circle is drawn.
+
+# ---- switch block and single resistors ----
+part 3A SW-DIP-8
+part R-13A-1 5.6KOHM
+part R-13A-2 10KOHM
+note 3A: six levers, no frame. The drawing prints the block pin at each contact: 3A3/3A14, 3A4/3A13, 3A5/3A12, 3A6/3A11, 3A7/3A10, 3A8/3A9 (left contact / right contact). These pairs each add up to 17, which is the SW-DIP-8 rule (lever k = pin k and pin 17-k); the type itself is not printed and the parts list has no switch line (it has 33 sockets for 32 PROMs), so 3A is on the inferred line. OPEN: whether 3A is a switch block or a socket with straps. Levers 1 and 2 (pins 1, 2, 16, 15) are not drawn. All six levers are drawn open, lifted off the right contact.
+note R-13A-1 (5,6k) and R-13A-2 (10k) are made names: the drawing prints only the values. R-13A-1 goes from 13A pin 7 to a bar marked +5V, R-13A-2 from 13A pin 15 to a bar marked +5V.
+
+# ---- resistor packs 1D and 5A: NOT written as parts ----
+note Resistor packs: the parts list prints "2 R-pk. 15*680 ohm" and no type. Each pull-up on the page carries a pack position and pin (5A12 = pack 5A pin 12). No type is printed, so no part is written for 1D and 5A and their pins are in no net. What the page shows, each resistor from a +5V bar to the line named: 5A12 1B_10, 5A11 1B_6, 5A10 1B_12, 5A9 1B_4; 1D15 1C_10, 1D1 1C_6, 1D14 1C_12, 1D2 1C_4; 1D12 1A_10, 1D4 1A_4, 1D13 1A_12, 1D3 1A_6; 1D11 1E_10, 1D6 1E_6, 1D10 1E_12, 1D7 1E_4; 5A2 7A_2; 5A5 DEQL; 5A6 13A_11. The value 680 ohm is printed once over each group of four and at 5A6; 5A2 and 5A5 are resistor boxes with no value at them. OPEN: the pack type and its +5V pin (no number printed at the +5V end).
+note Fork marks: on the lines 7A_4, 7A_6, 7A_10, 7A_12 and 7A_14 a small U-shaped mark stands on a short stub, at the place where the line 7A_2 has the resistor 5A2 to +5V. No resistor box and no +5V is drawn there; the texts 5A3, 5A4, 5A13, 5A14, 5A15 stand beside them. No part is written for them. OPEN: whether each mark stands for a 680 ohm pull-up from pack 5A.
+
+# ---- memory address drivers ----
+net MR0: P.22 3B.4 3B.6
+net MR1: P.23 3C.4 3C.6
+net MR2: P.24 3D.6 3D.10
+net MR3: P.25 3D.2 3D.4
+net MR4: P.26 3E.2 3E.4
+net MR5: P.27 3B.14 3B.12
+net MR6: P.28 3C.14 3C.12
+net MR7: P.29 3D.14 3D.12
+net MR8: P.30 3E.14 3E.12
+net A0~: 3B.5 3B.7 5B.5 5C.5 5D.5 5E.5 19B.5 19C.5 19D.5 19E.5
+net A1~: 3C.5 3C.7 5B.6 5C.6 5D.6 5E.6 19B.6 19C.6 19D.6 19E.6
+net A2~: 3D.7 3D.9 5B.7 5C.7 5D.7 5E.7 19B.7 19C.7 19D.7 19E.7
+net A3~: 3D.3 3D.5 5B.4 5C.4 5D.4 5E.4 19B.4 19C.4 19D.4 19E.4
+net A4~: 3E.3 3E.5 5B.3 5C.3 5D.3 5E.3 19B.3 19C.3 19D.3 19E.3
+net A5~: 3B.13 3B.11 5B.2 5C.2 5D.2 5E.2 19B.2 19C.2 19D.2 19E.2
+net A6~: 3C.13 3C.11 5B.1 5C.1 5D.1 5E.1 19B.1 19C.1 19D.1 19E.1
+net A7~: 3D.13 3D.11 5B.15 5C.15 5D.15 5E.15 19B.15 19C.15 19D.15 19E.15
+net A8~: 3E.13 3E.11 5B.14 5C.14 5D.14 5E.14 19B.14 19C.14 19D.14 19E.14
+net GND: 3D.1 3D.15 3B.1 3B.15 3C.1 3C.15 3E.1 3E.15
+note 8098 drivers: each address bit uses two of the six drivers side by side: the two inputs are joined by a bracket with a dot on the line from the circle, the two outputs by a bracket with a dot on the line to the name. 3B and 3C draw two pairs, 3D three, 3E two; the other pins of 3B (2, 3, 10, 9), 3C (2, 3, 10, 9) and 3E (6, 7, 10, 9) are not drawn.
+note 8098 enables: pins 1 and 15 of each go to the text GND (the text at 3C pin 1 is blotted and reads GRD). 3B pin 15, 3C pin 15 and 3E pin 1 are on one line with dots that starts at a GND text.
+note Address pins of the PROMs: the names A8 ... A0 (level digit 0) and the pin numbers 14, 15, 1, 2, 3, 4, 7, 6, 5 are printed above 5B, 5C, 5D, 5E and 19B, 19C, 19D, 19E only; the same name joins them to the driver outputs. The 24 PROMs between (7 to 17) have no address line drawn at all, so no address pin is written for them (216 address pins are not in this reading).
+
+# ---- chip select ----
+net MR9: P.31 9A.15
+net MR10: P.32 9A.14
+net MR11: P.33 9A.13
+net GND: 9A.12
+net S0~: 9A.1 5B.13 5C.13 5D.13 5E.13
+net S1~: 9A.2 7B.13 7C.13 7D.13 7E.13
+net S2~: 9A.3 9B.13 9C.13 9D.13 9E.13
+net S3~: 9A.4 11B.13 11C.13 11D.13 11E.13
+net S4~: 9A.5 13B.13 13C.13 13D.13 13E.13
+net S5~: 9A.6 15B.13 15C.13 15D.13 15E.13
+net S6~: 9A.7 17B.13 17C.13 17D.13 17E.13
+net S7~: 9A.9 19B.13 19C.13 19D.13 19E.13
+note 9A: outputs 1-7 and 9 go to the names S0 ... S7 (level digit 0); the same name is printed at pin 13 of each PROM, S0 at row 5 down to S7 at row 19, in all four columns. Two more stubs stand under pin 9 on the right side with no pin number and no name: no pin is written for them.
+
+# ---- PROM outputs and bus drivers ----
+net 1B_4: 1B.4 5B.12 7B.12 9B.12 11B.12 13B.12 15B.12 17B.12 19B.12
+net 1B_12: 1B.12 5B.11 7B.11 9B.11 11B.11 13B.11 15B.11 17B.11 19B.11
+net 1B_6: 1B.6 5B.10 7B.10 9B.10 11B.10 13B.10 15B.10 17B.10 19B.10
+net 1B_10: 1B.10 5B.9 7B.9 9B.9 11B.9 13B.9 15B.9 17B.9 19B.9
+net IB4~: 1B.3 P.6
+net IB6~: 1B.13 P.14
+net IB0~: 1B.5 P.7
+net IB2~: 1B.11 P.15
+net 1C_4: 1C.4 5C.12 7C.12 9C.12 11C.12 13C.12 15C.12 17C.12 19C.12
+net 1C_12: 1C.12 5C.11 7C.11 9C.11 11C.11 13C.11 15C.11 17C.11 19C.11
+net 1C_6: 1C.6 5C.10 7C.10 9C.10 11C.10 13C.10 15C.10 17C.10 19C.10
+net 1C_10: 1C.10 5C.9 7C.9 9C.9 11C.9 13C.9 15C.9 17C.9 19C.9
+net IB13~: 1C.3 P.8
+net IB15~: 1C.13 P.16
+net IB9~: 1C.5 P.9
+net IB11~: 1C.11 P.17
+net 1A_6: 1A.6 5D.12 7D.12 9D.12 11D.12 13D.12 15D.12 17D.12 19D.12
+net 1A_12: 1A.12 5D.11 7D.11 9D.11 11D.11 13D.11 15D.11 17D.11 19D.11
+net 1A_4: 1A.4 5D.10 7D.10 9D.10 11D.10 13D.10 15D.10 17D.10 19D.10
+net 1A_10: 1A.10 5D.9 7D.9 9D.9 11D.9 13D.9 15D.9 17D.9 19D.9
+net IB12~: 1A.5 P.4
+net IB14~: 1A.13 P.12
+net IB8~: 1A.3 P.5
+net IB10~: 1A.11 P.13
+net 1E_4: 1E.4 5E.12 7E.12 9E.12 11E.12 13E.12 15E.12 17E.12 19E.12
+net 1E_12: 1E.12 5E.11 7E.11 9E.11 11E.11 13E.11 15E.11 17E.11 19E.11
+net 1E_6: 1E.6 5E.10 7E.10 9E.10 11E.10 13E.10 15E.10 17E.10 19E.10
+net 1E_10: 1E.10 5E.9 7E.9 9E.9 11E.9 13E.9 15E.9 17E.9 19E.9
+net IB5~: 1E.3 P.10
+net IB7~: 1E.13 P.18
+net IB1~: 1E.5 P.11
+net IB3~: 1E.11 P.19
+net EN~: 1B.2 1B.14 1C.2 1C.14 1A.2 1A.14 1E.2 1E.14
+net GND: 1B.1 1B.15 1B.7 1B.9 1C.1 1C.15 1C.7 1C.9 1A.1 1A.15 1A.7 1A.9 1E.1 1E.15 1E.7 1E.9
+note PROM output lines: in each column four upright lines run from the four inputs of the 8831 down past the eight PROMs. The line of pin 12 of every PROM ends with a dot on the first upright line, pin 11 on the second, pin 10 on the third, pin 9 on the fourth, crossing the lines before it with no dot (the end of each of the 128 lines was measured on the picture: each stops on its own upright line). At the bottom PROM (row 19) the four upright lines turn the corner into its pins. The lines carry no names; each is named after the 8831 input it reaches.
+note 19B, 19D, 19E pin 10: the printed number 10 stands on the start of the line, which shows a short gap there; the line is read as one.
+note 8831: pins 2 and 14 carry the name EN with level digit 0, pins 1 and 15 a ground symbol, pins 7 and 9 are joined and go to a ground symbol (1B prints 9 above 7, the other three 7 above 9). Outputs to the circles: IB names with level digit 0.
+
+# ---- device select ----
+net MR12: P.34 7A.1
+net MR13: P.35 7A.3
+net MR14: P.36 7A.5
+net MR15: P.37 7A.11
+net MR16: P.38 7A.13
+net MR17: P.39 7A.15
+net 7A_2: 7A.2 3A.14
+net 7A_4: 7A.4 3A.13
+net 7A_6: 7A.6 3A.12
+net 7A_10: 7A.10 3A.11
+net 7A_12: 7A.12 3A.10
+net 7A_14: 7A.14 3A.9
+net GND: 3A.3 3A.4 3A.5 3A.6 3A.7 3A.8 7A.7
+net DEQL: 7A.9 11A.5
+note 7A: the left contacts of the six levers (3A3 ... 3A8) stand on one rail that ends in a ground symbol; pin 7 goes to a ground symbol. DEQL (level digit 1) is printed at pin 9 and at 11A pin 5.
+
+# ---- enable and timing ----
+net SOC~: P.50 P.51 11A.1 11A.2
+net 11A_3: 11A.3 11A.4
+net EN~: 11A.6 11A.9 11A.10
+net EN: 11A.8 13A.10 13A.3 15A.4 15A.5 15A.2
+net GND: 13A.9 13A.1
+net CYCL~: 13A.12 13A.2
+net 13A_7: 13A.7 R-13A-1.2
+net 13A_15: 13A.15 R-13A-2.2
+net +5V: R-13A-1.1 R-13A-2.1
+net 13A_11: 13A.11
+net 13A_13: 13A.13 15A.1
+net 16BIT~: 15A.6 P.52
+net MDRY~: 15A.3 P.41
+nc 13A.6 13A.14
+nc 11A.12 11A.13 11A.11 15A.9 15A.10 15A.8 15A.12 15A.13 15A.11
+note SOC (level digit 0) is printed between circles 50 and 51: the line from circle 50 joins the line from circle 51 with a dot, then goes to 11A pins 1 and 2 (joined by a bracket).
+note 16BIT~ is printed "16 bit" with level digit 0 at circle 52; the space is left out of the name.
+note 13A: pins 6 and 14 are short stubs with a number and nothing on them (no capacitor is drawn). Pin 11 goes through the pack resistor 5A6 (680 ohm) to +5V; the resistor is not a part (see the resistor pack note), so 13A_11 has one pin. Pin 12 has a 0 printed inside the box at it.
+note Three spare gates are drawn with pin numbers and short stubs, nothing on them: 15A 9,10>8, 15A 12,13>11 and 11A 12,13>11.
+note No supply pins of the chips are drawn on this page; none are written.
+
+inferred 7B 9B 11B 13B 15B 17B 19B 5C 7C 9C 11C 13C 15C 17C 19C 5D 7D 9D 11D 13D 15D 17D 19D 5E 7E 9E 11E 13E 15E 17E 19E
+inferred 11A 15A 3A
+inferred 13B.10
+note 13B pin 10: the number in the cell is blotted (a 1 and a smeared round figure). It stands between the printed 11 and 9, where every other PROM on the page prints 10, and its line ends on the third upright line as pin 10 does elsewhere: written 10, on the inferred line.

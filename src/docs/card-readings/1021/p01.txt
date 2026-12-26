@@ -1,0 +1,345 @@
+# Card 1021 RACK CONTROL 2 (NORD-10), sheet 2A21, revision 1021/IV, one drawing page (book page 25).
+# Read from the page picture 1021-rack-control-2-files/sources/2A21-p25.png (300 dpi) in enlarged tiles.
+# Names: the small 0 after a name is written as a tilde (BMPX~ = BMPX with level digit 0); level digit 1 = no tilde.
+block RACK_CONTROL_2
+page 1
+
+# ---- chips with the type printed in the box ----
+part 3C 74161 2788 215 91 366
+part 3B 74161 3057 213 91 367
+part 5A 7442 3062 798 90 324
+part 19D 74S74 1747 883 92 180
+part 12D 74123
+# ---- chips with no type at the symbol (type from the printed parts list, see the note) ----
+part 15D 74123
+part 8D 7474
+part 17A 8820
+part 17B 8820
+part 17C 8820
+part 15A 8831
+part 15B 8831
+part 15C 8831
+part 17D 8831
+part 8A 7400
+part 8B 7402
+part 12C 7402
+part 5B 7404
+part 5C 7404
+part 12A 7404
+part 12B 7404
+part 10C 7413
+part 5D 7425
+part 8C 7430
+part 3A 7437
+part 3D X-TAL
+
+# ---- the card's edge plug (circled numbers 4 to 83) ----
+part P NORD10-CARD-EDGE
+
+# ---- resistors, capacitor, diode, lamps, strap ----
+part R-17B-1 1KOHM
+part R-3C-1 1KOHM
+part R-3C-2 1KOHM
+part R-5C-1 1KOHM
+part R-12D-1 10KOHM
+part R-12D-2 10KOHM
+part R-15D-1 22KOHM
+part R-12B-1 1KOHM
+part R-10C-1 220OHM
+part C-10C-1 1000PF
+part D-10C-1 1N4151
+part W-12B-1 STRAP
+part LED1 LAMP
+part LED2 LAMP
+
+note Parts list as printed on the page: 1 pk 74S74, 1 pk 7400, 2 7402, 4 7404, 1 7413, 1 7425, 1 7430, 1 7437, 1 7442, 1 7474, 2 74123, 2 74161, 3 DM8820, 4 DM8831, 1 X-TAL, sum 26 pk. The positions on the page add up to the same 26.
+note Types printed in the box: 74161 (3C, 3B), 7442 (5A), 74S74 (19D), and 123 in both boxes of 12D (written 74123, the list's line). No type is printed at any other symbol; those types come from the parts list, where each symbol kind fits one line only, and the drawn pin numbers fit the catalogue pins: 15D same one-shot symbol as 12D with pins 15, 4, 13, 2, 1, 3 (74123, 2 in the list); 8D two flip-flop boxes with pins 1, 2, 3, 4, 5, 6 and 13, 12, 11, 10, 9, 8 (7474); 17A, 17B, 17C line receiver halves with two inputs, strobe and one output, pins 1, 2, 3, 4, 6 and 13, 12, 11, 10, 8 (DM8820, 3 in the list); 15A, 15B, 15C, 17D line driver halves with one input pair and two outputs, pins 4, 6, 3, 5 and 10, 12, 11, 13 (DM8831, 4 in the list); 8A plain two-input boxes (7400); 8B, 12C two-input boxes with a cross (7402, 2 in the list); 5B, 5C, 12A, 12B inverters, 24 drawn (7404, 4 in the list); 10C box with four inputs and the two short edge strokes (7413); 5D tall boxes with a cross, four inputs and a pin under the box (7425); 8C tall box with eight inputs (7430); 3A two-input boxes with a pointed end (7437). These refs are on the inferred line.
+note 3D: a box with the texts 3D, X-TAL and a frequency in KHz of which the digits are blotted (reads 4815,2 or 4915,2 KHz). One wire leaves it, with the pin number 8 printed. The type is written X-TAL as the box and the parts list print it; the frequency is left out because it reads two ways.
+note LED1 and LED2: each is drawn as a circle with a cross (the lamp symbol) with the name LED1, LED2 above it, between an inverter output and a ground symbol. No type, colour or pin numbers are printed. Written as LAMP (the symbol drawn); pin 1 = the inverter end, pin 2 = the ground end. Both refs are on the inferred line.
+note Circled pins: the names the drawing prints at circles 4 to 55 are the card's own (LA1 at 4, LA0 at 5, BFQ1 at 6, UGA16 at 10, BIOXE at 22, BMPX at 24 ...), not the I/O bus names of nord10-io-card-backplane, so the plug is written as NORD10-CARD-EDGE with no connector line. No supply pin of the plug is drawn.
+note No supply pins of the chips are drawn on this page; none are written.
+note Resistor pins: pin 1 = the supply end (the bar), pin 2 = the signal end. R-10C-1: pin 1 = the 12B pin 2 end, pin 2 = the 10C pin 5 end.
+note A diamond with no name on a wire that also has a circle (at 17B pin 6, 17B pin 8, 17C pin 8, circle 22, circle 41, 19D pin 6) is the mark that the circle's name is used elsewhere on the page.
+
+# ---- gates (pin numbers printed at every gate) ----
+gate 17B/6 other 1,2,3,4>6
+gate 17B/8 other 13,12,11,10>8
+gate 17A/6 other 1,2,3,4>6
+gate 17C/6 other 3,2,1,4>6
+gate 17C/8 other 11,12,13,10>8
+gate 15B/3 other 4>3
+gate 15B/5 other 6>5
+gate 15B/13 other 10>13
+gate 15B/11 other 12>11
+gate 17D/3 other 4>3
+gate 17D/5 other 6>5
+gate 17D/13 other 10>13
+gate 17D/11 other 12>11
+gate 15A/3 other 4>3
+gate 15A/5 other 6>5
+gate 15A/13 other 10>13
+gate 15A/11 other 12>11
+gate 15C/5 other 4>5
+gate 15C/3 other 6>3
+gate 15C/11 other 10>11
+gate 15C/13 other 12>13
+gate 8A/8 nand 9,10>8
+gate 8A/3 nand 1,2>3
+gate 8A/11 nand 12,13>11
+gate 8A/6 nand 4,5>6
+gate 8B/4 nor 5,6>4
+gate 8B/10 nor 8,9>10
+gate 8B/13 nor 12,11>13
+gate 8B/1 nor 2,3>1
+gate 12C/4 nor 5,6>4
+gate 12C/10 nor 8,9>10
+gate 12C/1 nor 3,2>1
+gate 12C/13 nor 11,12>13
+gate 5B/6 not 5>6
+gate 5B/10 not 11>10
+gate 5B/2 not 1>2
+gate 5B/4 not 3>4
+gate 5B/12 not 13>12
+gate 5B/8 not 9>8
+gate 5C/12 not 13>12
+gate 5C/4 not 3>4
+gate 5C/6 not 5>6
+gate 5C/2 not 1>2
+gate 5C/10 not 11>10
+gate 5C/8 not 9>8
+gate 12A/2 not 1>2
+gate 12A/4 not 3>4
+gate 12A/10 not 11>10
+gate 12A/6 not 5>6
+gate 12A/8 not 9>8
+gate 12A/12 not 13>12
+gate 12B/4 not 3>4
+gate 12B/10 not 11>10
+gate 12B/8 not 9>8
+gate 12B/2 not 1>2
+gate 12B/6 not 5>6
+gate 12B/12 not 13>12
+gate 10C/6 nand 1,2,5,4>6
+gate 5D/8 other 12,13,9,10,11>8
+gate 5D/6 other 5,4,2,1,3>6
+gate 8C/8 nand 11,2,12,5,3,6,1,4>8
+gate 3A/6 nand 5,4>6
+gate 3A/8 nand 10,9>8
+gate 3A/3 nand 1,2>3
+gate 3A/11 nand 12,13>11
+note 15A, 15B, 15C, 17D: each half is one box with one wire in that forks to two input pins and two outputs. The drawing does not show which input belongs to which output, so the two inputs of a half are joined and a gate is written for each output with the input drawn at the same height. 15C is drawn with the minus side on top (inputs 4, 6 to outputs 5, 3; inputs 10, 12 to outputs 11, 13).
+note 5D: the pin under each box (11 and 3) is the fifth input of the half, written into the gate with kind other.
+
+# ---- the two pull-up lines ----
+net +5V: R-17B-1.1 R-3C-1.1 R-3C-2.1
+net 1: R-17B-1.2 17B.4 17A.4 17C.4
+net GAMMA: R-3C-1.2 R-3C-2.2
+note 1: one 1k resistor from a bar with the text +5V to a diamond with the digit 1; the same 1 is at pin 4 of 17B, 17A and 17C (first half). The page text says pin 4 of 17B, 17A and 17C was changed from DGR to 1 (29.11.74).
+note GAMMA: two 1k resistors, each from a bar with the text +5V, joined to one diamond. The name at the diamond is a hooked sign like the Greek letter gamma, clearly drawn differently from the 1 of the other pull-up; it is written GAMMA. Under the two resistors the text L42/B35 is printed. The same sign is at 12D pins 3 and 11, 8D pins 2, 4, 12, 10, 5D pins 11 and 3, and the left rails of 3C and 3B.
+
+# ---- line receivers (left column) ----
+net IOXEL: P.76 17B.1 17B.2
+net IOXEL~: P.77 17B.3
+net IOXE~: 17B.6 P.36
+net GRANTL: P.78 17B.13 17B.12
+net GRANTL~: P.79 17B.11
+net GRANT~: 17B.8 P.34
+net DGR~: 17B.10 17C.10
+net IDENTL: P.74 17A.1 17A.2
+net IDENTL~: P.75 17A.3
+net IDENT~: 17A.6 P.32
+net DRYL: P.82 17C.3
+net DRYL~: P.83 17C.2 17C.1
+net DR: 17C.6
+net MCLL: P.80 17C.11
+net MCLL~: P.81 17C.12 17C.13
+net MCL: 17C.8 P.52
+
+# ---- line drivers ----
+net REQ: P.48 15B.4 15B.6
+net MREQL: 15B.3 P.62
+net MREQL~: 15B.5 P.63
+net INT10: P.40 17D.4 17D.6
+net MINT10L: 17D.3 P.72
+net MINT10L~: 17D.5 P.73
+net INT11: P.42 17D.10 17D.12
+net MINT11L: 17D.13 P.70
+net MINT11L~: 17D.11 P.71
+net INT12: P.45 15A.4 15A.6
+net MINT12L: 15A.3 P.68
+net MINT12L~: 15A.5 P.69
+net INT13: P.44 15A.10 15A.12
+net MINT13L: 15A.13 P.66
+net MINT13L~: 15A.11 P.67
+net INT15: P.46 15B.10 15B.12
+net MINT15L: 15B.13 P.64
+net MINT15L~: 15B.11 P.65
+net CN~: 15C.4 15C.6
+net MCONL: 15C.5 P.60
+net MCONL~: 15C.3 P.61
+net INP~: 15C.10 15C.12
+net INL: 15C.11 P.58
+net INL~: 15C.13 P.59
+
+# ---- BMPX, LGRANT, BAE, ME ----
+net BMPX~: P.24 R-5C-1.2 5C.13
+net BMPX: 5C.12 8B.5 8A.9
+net LGRANT~: P.26 8B.6 8B.8
+net 8B_4: 8B.4 12B.3
+net BAE~: 12B.4 P.49
+net BBLOCK~: P.28 8A.10
+net 8A_8: 8A.8 8B.9
+net ME: 8B.10 5B.9
+net ME~: 5B.8 P.23
+open R-5C-1.1
+note R-5C-1: 1K from the wire of circle 24 (dot) up to a bare bar with no text. The bar end is open.
+note BMPX with level digit 0 is printed at TWO different wires: at circle 24 (the input of inverter 5C pin 13, with the 1K resistor), and at a diamond on the output of 8A pin 8 (the gate of BMPX level 1 and BBLOCK). The two are kept apart: the circle's wire is BMPX~, the gate's wire is named 8A_8 after its pin. The two inputs that only carry the name BMPX level 0 (12D pin 1 and 5D pin 4) are on the open line. Seen on the page: circle 24 has no diamond, and every other circle whose name is used elsewhere has one; the diamond with this name is the one at 8A pin 8. Which wire the two inputs are on is for the owner to settle.
+open 12D.1 5D.4
+
+# ---- SD, the two one-shots 12D, WE ----
+net BA15~: P.51 12C.5
+net BIOXE~: P.22 12C.6
+net 12C_4: 12C.4 12D.2 12A.1
+net SD~: 12A.2 P.29
+net 12D_15: 12D.15 R-12D-1.2
+net 12D_4: 12D.4 12D.10
+net GND: 12D.9
+net 12D_7: 12D.7 R-12D-2.2
+net GAMMA: 12D.3 12D.11
+net SMPX: 12D.5 8B.11
+open R-12D-1.1 R-12D-2.1
+note 12D: two boxes, both marked 12D, 123 printed in each. First box: pin 15 on top to a 10K resistor to a bare bar, pin 4 (upper right) to pin 10 of the second box, pins 2 and 1 on the left, pin 3 under the box. Second box: pin 7 on top to a 10K resistor to a bare bar, pin 10 and pin 9 (to a ground symbol) on the left, pin 11 under the box, pin 5 on the right beside the digit 1 printed in the box (a 0 is printed at the upper right, with no wire). No capacitor is drawn at either box and pins 14, 6, 13, 12 are not on the drawing. The bar ends of the two 10K resistors carry no text and are open.
+net ME: 3A.5
+net DRY: 3A.4
+net 3A_6: 3A.6 5C.11
+net 5C_10: 5C.10 8B.12
+net WE~: 8B.13 P.25
+
+# ---- MCL, the two flip-flops 8D, the lamps, DGR ----
+net MCL: 8B.2
+net DPR: 8B.3
+net MCL~: 8B.1 8D.1 8D.13
+net UGA16: P.10 8D.3
+net GAMMA: 8D.2 8D.4 8D.12 8D.10
+net 8D_6: 8D.6 12B.11
+net 12B_10: 12B.10 LED1.1
+net GND: LED1.2 LED2.2
+net APV1: 8D.5
+net LLA16: P.12 8D.11
+net 8D_8: 8D.8 12B.9
+net 12B_8: 12B.8 LED2.1
+net 8D_9: 8D.9 12C.8
+net APV: 12C.9
+net DGR~: 12C.10
+note 8D: two boxes, both marked 8D, with APV1 and APV2 printed inside. First: pin 1 on top from the MCL level 0 wire (dot), 3 from circle 10, 2 and 4 joined to GAMMA, 6 to 12B pin 11, 5 to a diamond APV1 level 1. Second: pin 13 on top from the name MCL level 0, 11 from circle 12, 12 and 10 joined to GAMMA, 8 to 12B pin 9, 9 to 12C pin 8.
+note UGA16: the name at circle 10. Its second letter is blotted: it reads G or 6 and may be an L written over (the name at circle 12 is LLA16, with two clear L). Written UGA16. OPEN: the second letter.
+note APV: the name at 12C pin 9 is printed APV with level digit 1. The output of 8D pin 5 carries the name APV1 with level digit 1 (and APV1 is printed in that box). The two names are not the same text, so they are not joined: 12C pin 9 is alone on APV, and 8D pin 5 alone on APV1. OPEN: whether APV at 12C pin 9 is the APV1 output.
+
+# ---- address inverters, device compare ----
+net LA3: P.15 5B.5
+net A3: 5B.6 8C.2
+net LA4: P.9 5C.3
+net A4: 5C.4 8C.12
+net LA5: P.7 5C.5
+net A5: 5C.6 8C.5
+net LA6: P.17 5B.11
+net A6: 5B.10 8C.3
+net LA7: P.19 5B.1
+net A7: 5B.2 8C.6
+net LA8: P.11 5C.1
+net A8: 5C.2 8C.1
+net LA9: P.13 5B.3
+net A9: 5B.4 8C.4
+net LA2: P.21 5B.13
+net 5B_12: 5B.12 8C.11
+net 8C_8: 8C.8 5D.13
+net IOXE~: 5D.12
+net LA10~: P.14 5D.9
+net DPR: 5D.10
+net GAMMA: 5D.11 5D.3
+net DEQL: 5D.8 5C.9
+net DEQL~: 5C.8
+note The line of circle 19 (LA7), inverter 5B pins 1 and 2 and the name A7 is drawn over a rubbed-out patch; the numbers read 19, 1, 2 and A7.
+note A3 to A9 are printed with level digit 1 at the inverter outputs (inputs LA3 to LA9 also level 1), and written as printed.
+
+# ---- 19D ----
+net DR: 19D.3
+net GND: 19D.2
+net GRANT: 19D.4
+net DRY: 19D.6 P.50
+note 19D: one box (74S74 printed in it) with pin 3 (DR), pin 2 to a ground symbol, pin 4 under the box (GRANT level 1) and pin 6 to circle 50 (DRY level 1) and a diamond. Pins 1 and 5 are not on the drawing.
+
+# ---- PSEL, INP, 5A ----
+net PSEL~: 5A.3 P.20 12B.5
+net 12B_6: 12B.6 12C.3
+net IN: P.38 12C.2
+net INP~: 12C.1
+net LA0: P.5 5A.15
+net LA1: P.4 5A.14
+net DPR: 5A.13
+net DEQL~: 5A.12
+net LPW~: 5A.2 P.18
+net UPW~: 5A.4 P.16
+note 5A: pins 15, 14, 13, 12 on the left and 2, 3, 4 on the right; pin 3 goes to circle 20 and, from a dot, to a diamond PSEL level 0. No name is printed at circle 20 itself.
+
+# ---- RBR ----
+net INP~: 5D.5
+net BIOXE~: 5D.2
+net CN~: 5D.1
+net 5D_6: 5D.6 3A.10
+net BMPX: 3A.9
+net 3A_8: 3A.8 8A.5
+net PSEL~: 8A.4
+net 8A_6: 8A.6 12A.5
+net RBR~: 12A.6 P.37
+
+# ---- CON, CN, SH ----
+net CON: P.41 8A.1 12A.3 10C.1 10C.2
+net LGRANT~: 8A.2 12A.11
+net 8A_3: 8A.3 8A.12
+net 10C_6: 10C.6 8A.13 12A.9
+net 8A_11: 8A.11 12C.12
+net DEQL: 12C.11
+net CN~: 12C.13
+net SH~: 12A.8 P.27
+net 12A_4: 12A.4 12B.1
+net 12B_2: 12B.2 R-10C-1.1 D-10C-1.2
+net 10C_5: R-10C-1.2 D-10C-1.1 C-10C-1.1 10C.5
+net GND: C-10C-1.2
+net 12A_10: 12A.10 10C.4
+note CON: the letter N of this hand looks like an H (the same shape as the N of LGRANT beside it); the name at 12A pin 3 and at 10C pins 1, 2 is read CON level 1, the name at circle 41.
+note D-10C-1 (1N4151 printed above it) is drawn over the 220 resistor, bar on the left and triangle pointing left: cathode (pin 2) on the 12B pin 2 side, anode (pin 1) on the 10C pin 5 side. The 1000pF capacitor goes from the 10C pin 5 side to a ground symbol (pin 1 = the signal end, pin 2 = ground).
+note 10C: one half drawn, pins 1 and 2 joined (dot) to the name CON, pin 5, pin 4, output 6. The output goes to a dot; from it one wire goes up to 8A pin 13 and one goes right, round the 15D box, to 12A pin 9. That wire passes the short stub of 15D pin 4 without touching it.
+
+# ---- the strap, DPR ----
+net GND: W-12B-1.1
+net 12B_13: W-12B-1.2 R-12B-1.2 12B.13
+net DPR: 12B.12
+open R-12B-1.1
+note W-12B-1: two small circles with a gap between them, the text Strap at them and Disable protect control with an arrow to the gap. Left circle to a ground symbol (pin 1), right circle to a dot on the wire of 12B pin 13 (pin 2), where a 1K resistor goes up to a bare bar with no text (that end is open). The strap is drawn open.
+
+# ---- frequency divider 3D, 3C, 3B, the BFQ buffers ----
+net 3C_2: 3D.8 3C.2 3B.2
+net GAMMA: 3C.1 3C.3 3C.4 3C.5 3C.6 3C.9
+net GAMMA: 3B.1 3B.3 3B.4 3B.5 3B.6 3B.9
+net 3C_7: 3C.7 3C.10
+net 3C_15: 3C.15 3B.7 3B.10
+net FQ2~: 3C.11 3A.12 3A.13
+net FQ1~: 3B.11 3A.1 3A.2
+net BFQ1~: 3A.3 P.6
+net BFQ2~: 3A.11 P.8
+note 3C and 3B: pin 1 on top and pins 3, 4, 5, 6, 9 on the left are on one rail that starts at the GAMMA sign. Pin 2 of 3C comes from 3D pin 8; from a dot at 3D pin 8 the same wire goes down, right and up to pin 2 of 3B. Pin 15 of 3C goes right, down and right to pins 7 and 10 of 3B (drawn under the box, joined with a dot).
+note The wire from 3C pin 15 to 3B pins 7 and 10 crosses the wire from 3D pin 8 to 3B pin 2. That piece is drawn over a rubbed-out patch; no dot like the ones at the pins is seen at the crossing, so the two are not joined.
+note 3C pins 7 and 10 (under the box, joined with a dot) go left to a sign that is blotted: it looks like the GAMMA sign with a stroke over it. The name cannot be read for sure, so the two pins are written as their own line 3C_7 and are not put on GAMMA. OPEN: the name at 3C pins 7 and 10.
+
+# ---- one-shot 15D, GRANT ----
+net ME: 15D.2
+net GND: 15D.1
+net 15D_15: 15D.15 R-15D-1.2
+net GRANT~: 12A.13
+net GRANT: 12A.12 15D.3
+open R-15D-1.1
+nc 15D.4 15D.13
+note 15D: one box, no type in it; pin 15 on top to a 22K resistor to a bare bar with no text (that end is open), pin 2 (ME level 1), pin 1 to a ground symbol, pin 3 under the box to the GRANT level 1 wire (dot), pins 4 and 13 on the right as short stubs with nothing on them (a 0 and a 1 printed in the box beside them). No capacitor is drawn.
+
+inferred 15D 8D 17A 17B 17C 15A 15B 15C 17D 8A 8B 12C 5B 5C 12A 12B 10C 5D 8C 3A LED1 LED2

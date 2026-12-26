@@ -1,0 +1,355 @@
+# Card 1026 PUNCH INTERFACE (NORD-10), sheet 2A26, revision 1026/IV, one drawing page (book page 33).
+# Read from the page picture 1026-punch-interface-files/sources/2A26-p33.png (300 dpi) in enlarged tiles.
+# Names: the small 0 after a name is written as a tilde (BA0~); level digit 1 = no tilde (CW_1 is written CW).
+block PUNCH_INTERFACE
+page 1
+
+# ---- chips with the type printed in the box ----
+part 6A 74155 399 473 95 302
+part 4C 7474 877 321 93 186
+part 10B 7474
+part 8B 74S157 2247 315 94 362
+part 6B 8831 2964 341 96 332
+part 8C 8831 2968 872 94 330
+part 10C 8831 2971 1402 93 338
+part 16C 74157 2340 876 94 358
+part 18B 74157 797 1808 93 364
+part 12C 74153 2343 1406 94 309
+part 14C 74153 2347 1887 94 309
+part 14B 74175 1448 1204 95 394
+part 16B 74175 1451 1774 95 397
+# ---- chips and gates with no type (or only "123") at the symbol: type from the printed parts list ----
+part 18C 74123
+part 10A 7430
+part 8A 7486
+part 12A 7408
+part 2B 7408
+part 4A 7432
+part 14A 7402
+part 16A 7402
+part 6C 7438
+part 4B 74S04
+part 12B 74S04
+part 18A 74132
+note Parts list printed on the page: 2 pk 7402, 2 74S04, 2 7408, 1 7430, 1 7432, 1 7438, 2 7474, 1 7486, 1 74123, 2 74153, 1 74155, 2 74157, 1 74S157, 2 74175, 1 74132, 3 8831; 25 pk. The parts above add up to this list, every type and count.
+note Types from the parts list and the symbol shape (no type printed at the symbol): 10A eight-input plain box = the one 7430; 8A boxes with an equals mark = the one 7486; 12A and 2B boxes with a triangle half = the two 7408; 4A boxes with an X half and a triangle half = the one 7432; 14A and 16A boxes with an X = the two 7402; 6C box with a second bar and a pointed end = the one 7438; 4B and 12B boxes with a triangle = the two 74S04 (one 4B gate has an S printed under it); 18A plain boxes with a bar over and under = the one 74132. 18C prints only 123 in its two boxes = the one 74123. The pin numbers printed at every one of these fit the catalogue pinout of the type.
+
+# ---- the card's one 0-99 connector (circled numbers) ----
+part P NORD10_IO_CARD
+connector P nord10-io-card-backplane the circled numbers: bus pins 6-55 (the names printed at them are the bus names of the catalogue file) and the card's own cable pins 74-95 to the punch (CH.1-CH.8, SPROCKET CH.9, START, PR, and the even pins 74-94 on ground)
+
+# ---- resistors and capacitors (no reference printed on the drawing) ----
+part R-6A-1 1KOHM
+part R-14B-1 1KOHM
+part C-8B-1 100PF
+part C-8B-2 100PF
+part C-12A-1 1000PF
+part C-2B-1 1000PF
+part C-18C-1 0.1UF
+part R-18C-1 39KOHM
+part C-18C-2 1UF
+part R-18C-2 39KOHM
+part R-18A-1 220OHM
+part C-18A-1 2.2UF
+note Resistor and capacitor pins: pin 1 is the end named first in its note below, pin 2 the other end. The drawing prints no pin numbers for them.
+note R-14B-1: 1k from +5V (pin 1) to the signal H (pin 2), drawn alone in the middle of the page; it is named after 14B, one of the chips whose H input it feeds. R-6A-1: 1k from +5V (pin 1) to 6A pin 1 (pin 2).
+
+# ---- gates (pin numbers printed at every gate) ----
+gate 12A/11 and 13,12>11
+gate 12A/8 and 10,9>8
+gate 12A/6 and 4,5>6
+gate 12A/3 and 2,1>3
+gate 2B/11 and 12,13>11
+gate 4A/8 or 9,10>8
+gate 4A/6 or 5,4>6
+gate 4A/3 or 2,1>3
+gate 4A/11 or 12,13>11
+gate 4B/10 not 11>10
+gate 4B/6 not 5>6
+gate 4B/4 not 3>4
+gate 4B/8 not 9>8
+gate 4B/2 not 1>2
+gate 12B/4 not 3>4
+gate 12B/12 not 13>12
+gate 12B/6 not 5>6
+gate 12B/2 not 1>2
+gate 12B/10 not 11>10
+gate 12B/8 not 9>8
+gate 18A/6 nand 5,4>6
+gate 18A/3 nand 1,2>3
+gate 18A/11 nand 12,13>11
+gate 18A/8 nand 10,9>8
+gate 8A/3 other 1,2>3
+gate 8A/6 other 4,5>6
+gate 8A/8 other 10,9>8
+gate 8A/11 other 13,12>11
+gate 10A/8 nand 12,5,6,4,3,2,1,11>8
+gate 6C/3 nand 2,1>3
+gate 6C/6 nand 5,4>6
+gate 14A/4 nor 5,6>4
+gate 14A/1 nor 2,3>1
+gate 14A/13 nor 11,12>13
+gate 14A/10 nor 8,9>10
+gate 16A/4 nor 5,6>4
+gate 16A/1 nor 2,3>1
+gate 16A/13 nor 11,12>13
+gate 16A/10 nor 8,9>10
+
+# ---- register select (6A) and control word ----
+net BA0~: P.32 6A.13
+net BA1~: P.33 6A.3
+net GND: 6A.15 6A.14
+net DEQL~: 6A.2
+net 6A_1: 6A.1 R-6A-1.2
+net +5V: R-6A-1.1
+net BAINT~: 6A.12
+net 6A_7: 6A.7 12B.3
+net CW: 12B.4 18A.4
+net BD2: 18A.5
+net WACT~: 18A.6 4C.4
+net SR~: 6A.6
+net DW~: 6A.5
+net DR~: 6A.4
+net CL~: 4C.1
+net BUSYCL: 4C.3
+net GND: 4C.2
+net BUSY~: 4C.6
+net BUSY: 4C.5
+net SR~: 12A.10
+net TDR~: 12A.9
+net TDRSR~: 12A.8
+net IDR~: 12A.4
+net TDR~: 12A.5
+net IDRTDR~: 12A.6 C-12A-1.1
+net GND: C-12A-1.2
+note 4C: only one half of the 7474 is drawn (pins 1-6). Pin 1 clear = CL~, pin 3 clock = BUSYCL_1, pin 2 D = GND, pin 4 preset = WACT~, pin 6 = BUSY~, pin 5 = BUSY_1.
+note The wire of 12B pin 4 has a dot before 18A pin 4, with a branch down to a flag named CW_1.
+
+# ---- interrupt and test flip-flops (10B) ----
+net CL~: 12A.13
+net IDR~: 12A.12
+net 12A_11: 12A.11 10B.13
+net CW: 10B.11
+net BD0: 10B.12
+net H: 10B.10
+net INTRFT~: 10B.8
+net INTRFT: 10B.9
+net CL~: 10B.1
+net CW: 10B.3
+net BD3: 10B.2
+net H: 10B.4
+net TEST: 10B.5
+net +5V: R-14B-1.1
+net H: R-14B-1.2
+note TEST is printed with no level digit, at 10B pin 5 and at 18B pin 1.
+note INTRFT_1 (10B pin 9) is a flag used nowhere else on the page.
+
+# ---- device number compare (8A, 10A) ----
+net BA2~: P.34 8A.1
+net LEN: 8A.2
+net 8A_3: 8A.3 10A.12
+net BA3~: P.36 8A.4
+net LN0: 8A.5
+net 8A_6: 8A.6 10A.5
+net BA4~: P.37 8A.10
+net LN1: 8A.9
+net 8A_8: 8A.8 10A.6
+net BA5~: P.38 8A.13
+net LN2: 8A.12
+net 8A_11: 8A.11 10A.4
+net BA6~: P.40 10A.3
+net BA7~: P.41 10A.2
+net BA9~: P.44 10A.1
+net BA8~: P.42 4A.12
+net BIOXE~: P.11 4A.13
+net 4A_11: 4A.11 4B.9
+net 4B_8: 4B.8 10A.11
+net DEQL~: 10A.8
+note LEN, LN0, LN1, LN2: printed with no level digit at the second input of each 8A gate; the wire ends at the name, nothing else on the page carries these names. The fourth is lettered so that it can be read LH2 or LN2; it is written LN2 after LN0 and LN1 beside it.
+note 10A: the pin numbers down the left side are 12, 5, 6, 4, 3, 2, 1, 11. The third is lettered between a 5 and a 6; the 5 is clear on the line above and 6 is the only input of the 7430 not printed elsewhere, so pin 6 is on the inferred line.
+
+# ---- CL, interrupt request ----
+net BD4: 18A.1
+net CW: 18A.2
+net 18A_3: 18A.3 12A.2
+net BNCL~: P.55 12A.1
+net CL~: 12A.3
+net INTRFT~: 4A.5
+net BUSY: 4A.4
+net INTW~: 4A.6 4B.3
+net 4B_4: 4B.4 6C.2
+net DEQL~: 6C.1
+net BINT10~: 6C.3 P.27
+nc 4B.1 4B.2 6C.5 6C.4 6C.6
+note The name at circle 55 is lettered BNCL with level digit 0; the bus catalogue names pin 55 BMCL. The net keeps the name as drawn.
+note One 4B inverter (pins 1, 2) and one 6C gate (pins 5, 4, 6) are drawn alone with short open stubs: spare gates.
+
+# ---- ident and bus control (8B, 6B) ----
+net INTW~: 4A.9
+net BAINT~: 4A.10
+net 4A_8: 4A.8 4B.11
+net 4B_10: 4B.10 8B.10
+net INT: 8B.11
+net INT~: 8B.2 8B.5 8B.14
+net H: 8B.3
+net TDRSR~: 8B.6
+net DEQL~: 8B.13
+net IDR~: 8B.4 C-8B-1.1
+net INPUT~: 8B.7
+net CON~: 8B.12 C-8B-2.1
+net GND: C-8B-1.2 C-8B-2.2 8B.15
+net INT: 8B.9 4B.5 4A.2
+net INT~: 4B.6
+net P_7: P.7 8B.1 4A.1
+net OUTIDENT~: 4A.3 P.6
+net OUTGRANT~: P.9 P.8
+net CON~: 6B.1 6B.2 6B.4
+net INPUT~: 6B.6
+net GND: 6B.7 6B.9
+net BCON~: 6B.3 P.23
+net BINPUT~: 6B.5 P.15
+note Circle 7 has no name printed; its wire goes to 8B pin 1 (select) and 4A pin 1. Circle 9 has no name printed; one wire joins it to circle 8 OUTGRANT~ and to nothing else.
+note The wire of 8B pin 9 has a dot: branches up to a flag INT_1, to 4B pin 5, and down to 4A pin 2. 8B pin 11 is a separate short line with the name INT_1.
+
+# ---- read multiplexers (16C, 12C, 14C) ----
+net IDENT4~: 16C.2
+net DA4~: 16C.3
+net SDA4~: 16C.4
+net IDENT5~: 16C.5
+net DA5~: 16C.6
+net SDA5~: 16C.7
+net IDENT6~: 16C.14
+net DA6~: 16C.13
+net SDA6~: 16C.12
+net IDENT7~: 16C.11
+net DA7~: 16C.10
+net SDA7~: 16C.9
+net IDR~: 16C.1
+net GND: 16C.15
+net SR~: 12C.14
+net TDR~: 12C.2
+net GND: 12C.6 12C.10 12C.1 12C.15
+net DA0~: 12C.5
+net INTRFT~: 12C.4
+net IDENT0~: 12C.3
+net DA1~: 12C.11
+net H: 12C.12
+net IDENT1~: 12C.13
+net SDA0~: 12C.7
+net SDA1~: 12C.9
+net SR~: 14C.14
+net TDR~: 14C.2
+net GND: 14C.6 14C.10 14C.1 14C.15
+net DA2~: 14C.5
+net BUSY~: 14C.4
+net IDENT2~: 14C.3
+net DA3~: 14C.11
+net BUSY: 14C.12
+net IDENT3~: 14C.13
+net SDA2~: 14C.7
+net SDA3~: 14C.9
+note IDENT0~ to IDENT7~: each is a name at one multiplexer input and nowhere else on the page; no strap, switch or source is drawn for them.
+
+# ---- bus drivers and receivers (8C, 10C, 12B) ----
+net INPUT~: 2B.12 2B.13
+net DEINPUT~: 2B.11 C-2B-1.1 8C.2 8C.14
+net GND: C-2B-1.2
+net GND: 8C.1 8C.7 8C.9 8C.15
+net SDA0~: 8C.4
+net SDA1~: 8C.6
+net SDA2~: 8C.12
+net SDA3~: 8C.10
+net BD0~: 8C.3 P.10 12B.13
+net BD0: 12B.12
+net BD1~: 8C.5 P.12
+net BD2~: 8C.13 P.13 12B.5
+net BD2: 12B.6
+net BD3~: 8C.11 P.14 12B.1
+net BD3: 12B.2
+net IDRTDR~: 10C.2 10C.14
+net GND: 10C.1 10C.7 10C.9 10C.15
+net SDA4~: 10C.4
+net SDA5~: 10C.6
+net SDA6~: 10C.12
+net SDA7~: 10C.10
+net BD4~: 10C.3 P.16 12B.11
+net BD4: 12B.10
+net BD5~: 10C.5 P.17
+net BD6~: 10C.13 P.18
+net BD7~: 10C.11 P.20
+note The wires of 8C pin 5 (BD1~), 10C pin 5 (BD5~), 10C pin 13 (BD6~) and 10C pin 11 (BD7~) each have a dot and a branch to a flag with NO name printed. The registers 14B and 16B take BD1~, BD5~, BD6~ and BD7~ by name (level digit 0) at their D inputs; those join by the name at the circles.
+
+# ---- data registers and punch drivers (14B, 16B, 14A, 16A) ----
+net H: 14B.1
+net BD0: 14B.4
+net BD1~: 14B.5
+net BD2: 14B.12
+net BD3: 14B.13
+net DW~: 14B.9
+net DA0~: 14B.3 14A.5
+net DA1~: 14B.7 14A.2
+net DA2~: 14B.11 14A.11
+net DA3~: 14B.14 14A.8
+net H: 16B.1
+net BD4: 16B.4
+net BD5~: 16B.5
+net BD6~: 16B.12
+net BD7~: 16B.13
+net DW~: 16B.9
+net DA4~: 16B.3 16A.5
+net DA5~: 16B.7 16A.2
+net DA6~: 16B.10 16A.11
+net DA7~: 16B.15 16A.8
+net DATEN~: 14A.6 14A.3 14A.12 14A.9 16A.6 16A.3 16A.12 16A.9 12B.9
+net CH.1: 14A.4 P.77
+net CH.2: 14A.1 P.79
+net CH.3: 14A.13 P.81
+net CH.4: 14A.10 P.83
+net CH.5: 16A.4 P.85
+net CH.6: 16A.1 P.87
+net CH.7: 16A.13 P.89
+net CH.8: 16A.10 P.91
+net SPROCKET CH.9: 12B.8 P.93 P.75
+note 14B and 16B: the output pins used are 14B 3, 7, 11, 14 and 16B 3, 7, 10, 15, with a 0 or 1 printed inside the box at each (14B: 0, 1, 0, 0; 16B: 0, 1, 1, 1). Bits 1, 5, 6, 7 are clocked from the bus line with level digit 0 and taken from the true output, the others from the line with level digit 1 and the inverted output.
+note One vertical wire carries DATEN~ from the name at the bottom up to the second input of all eight NOR gates (dots at 14A pins 3, 12, 9 and 16A pins 6, 3, 12, 9; a corner at 14A pin 6) and to 12B pin 9. The DA wires to 14A pin 2 and 16A pins 5, 2, 11, 8 cross it with no dot.
+note 12B pin 8 goes to circle 93 named SPROCKET CH.9 and, from a dot, to circle 75 named START: one wire, two names. CH.1 to CH.8, SPROCKET CH.9 and START have no level digit.
+note Between 16A pin 9 and DATEN~ the vertical wire has two more dots with nothing joined to them, and beside them a loose dot with the text GND. No line goes from that dot or text to anything. OPEN: what it marks (it looks like the rest of a change to the drawing).
+
+# ---- strobe one-shots and busy clock (18C, 18B, 18A) ----
+net H: 18C.2
+net WACT~: 18C.1
+net 18C_14: 18C.14 C-18C-1.1
+net 18C_15: 18C.15 C-18C-1.2 R-18C-1.1
+net +5V: R-18C-1.2
+net STBTS~: 18C.4 18B.5
+net H: 18C.10
+net STBTS~: 18C.9
+net 18C_6: 18C.6 C-18C-2.1
+net 18C_7: 18C.7 C-18C-2.2 R-18C-2.1
+net +5V: R-18C-2.2
+net 18C_12: 18C.12 18B.13
+net H: 18B.2 18B.6
+net DR~: 18B.3
+net TDR~: 18B.4
+net DATEN~: 18B.7
+net 18A_8: 18A.8 18B.14
+net BUSYCL: 18B.12
+net TEST: 18B.1
+net GND: 18B.15
+net PR: P.95 R-18A-1.1
+net 18A_12: R-18A-1.2 18A.12 18A.13 C-18A-1.1
+net GND: C-18A-1.2
+net 18A_11: 18A.11 18A.9 18A.10
+net GND: P.74 P.76 P.78 P.80 P.82 P.84 P.86 P.88 P.90 P.92 P.94
+note 18C: two boxes, each with 123 printed; the upper one prints 1,3 ms (pins 14, 15, 2, 1, 4), the lower one 13 ms (pins 6, 7, 10, 9, 12). C-18C-1 0,1 uF between pins 14 (its pin 1) and 15; R-18C-1 39k from pin 15 (its pin 1). C-18C-2 1 uF between pins 6 (its pin 1) and 7; R-18C-2 39k from pin 7 (its pin 1). The clear pins 3 and 11 and the outputs 13 and 5 are not on the drawing.
+note The far end of each 39k resistor is a bare bar with no text (the upper one has a pen stroke running on to the right). The same bar is drawn with the text +5V at the two 1k resistors on this page, so the two ends are placed on +5V as inferred.
+note 18B pins 14 and 13: the wire from 18A pin 8 comes up the left side of a small box and turns in at its top to pin 14; the wire from 18C pin 12 comes in from the left, crosses that wire with no dot and goes on as the bottom of the small box to pin 13. They are kept apart: joined they would tie the outputs 18A pin 8 and 18C pin 12 together.
+note From the dot that joins 18A pins 9 and 10 (fed by 18A pin 11) a wire goes up and to the right and ends in a dot in open paper, about 25 pixels short of the wire of 18A pin 8, which has two dots of its own there with nothing joined. Drawn not touching; not joined. OPEN: what it was (it looks like the rest of a change to the drawing).
+note PR_1 is printed above circle 95. R-18A-1 220 ohm from circle 95 (its pin 1) to 18A pins 12 and 13 (joined by two dots); C-18A-1 2,2 uF from that point (its pin 1) to a ground symbol, drawn as a polarised capacitor.
+note Circles 74, 76, 78, 80, 82, 84, 86, 88, 90, 92, 94 are all on one rail that ends in a ground symbol.
+note C-8B-1 and C-8B-2 100 pF from 8B pins 4 and 12 (their pin 1) to ground; C-12A-1 1000 pF from 12A pin 6 to ground; C-2B-1 1000 pF from 2B pin 11 to ground.
+note Ground is drawn as the text GND at chip inputs and as ground symbols at 8B pin 15, 16C pin 15, 18B pin 15 and the capacitors; all are written GND. No supply pins of the chips are drawn on this page; none are written.
+
+inferred 10A.6
+inferred R-18C-1.2 R-18C-2.2
+inferred 18C 10A 8A 12A 2B 4A 14A 16A 6C 4B 12B 18A

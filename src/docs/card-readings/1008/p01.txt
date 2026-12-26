@@ -1,0 +1,453 @@
+# Card 1008 INTERRUPT REGISTERS (NORD-10), sheet 2A08, one drawing page (book page 11), title block "1008, 1008/II".
+# Read from the page picture 1008-interrupt-registers-files/sources/2A08-p11.png (300 dpi) in enlarged tiles.
+# Names: the small 0 after a name is written as a tilde (IB0~ = IB0 with level digit 0); level digit 1 = no tilde.
+block INTERRUPT_REGISTERS
+page 1
+
+# ---- chips with the type printed in the box ----
+part 11D 74174 475 112 89 353
+part 15E 74174 858 112 90 353
+part 18E 74174 858 585 90 353
+part 9D 74174 857 1055 89 352
+part 2E 74174 853 1527 91 355
+part 13A 74175 1263 1885 88 355
+part 9A 74175 1618 1442 88 355
+part 7B 9318 1447 295 89 265
+part 13B 9318 1447 1000 89 265
+part 11B 7485 2025 1977 120 355
+part 18D 74153 2475 150 88 295
+part 18C 74153 2797 150 89 297
+part 15D 74153 2472 565 89 290
+part 15C 74153 2797 683 89 292
+part 5C 74153 2470 975 89 290
+part 5D 74153 2795 1152 89 293
+part 2D 74153 2468 1385 88 295
+part 2C 74153 2792 1622 90 296
+part 18A 8831 3180 152 89 328
+part 15A 8831 3180 597 89 323
+part 5A 8831 3178 1035 88 323
+part 2A 8831 3175 1477 88 323
+part 7A 8831 2060 1445 86 325
+
+# ---- chips and gates with no type printed at the symbol (type from the parts list, see the note) ----
+part 8E 7474
+part 4E 7474
+part 6E 7474
+part 10E 7432
+part 12E 7432
+part 7C 7400
+part 7D 7400
+part 13C 7400
+part 13D 7400
+part 9B 7400
+part 18B 7404
+part 15B 7404
+part 5B 7404
+part 2B 7404
+part 11A 7404
+inferred 8E 4E 6E 10E 12E 7C 7D 13C 13D 9B 18B 15B 5B 2B 11A
+note Types not printed at the symbol: the parts list on the page prints 5 pk 7400, 5 7404, 2 7432, 3 7474, 1 7485, 8 pk 74153, 5 74174, 2 74175, 5 8831, 2 9318, total 38 pk. Each kind of symbol with no type is drawn at exactly as many positions as one line of the list: the plain two-input gate boxes at 7C, 7D, 13C, 13D, 9B (5 = 7400; pins 1,2>3 4,5>6 9,10>8 12,13>11), the inverter boxes at 18B, 15B, 5B, 2B, 11A (5 = 7404; pins 1>2 3>4 5>6 9>8 11>10 13>12), the boxes with a cross and a half box at 10E, 12E (2 = 7432; same pin sets as the 7400) and the flip-flop boxes at 8E, 4E, 6E (3 = 7474; pins 4, 2, 3, 5, 1 and 10, 12, 11, 9, 13). The pin numbers printed at every one of them fit the catalogue file of that type.
+
+# ---- the card's 0-99 plug (circled numbers) ----
+part P NORD10-CARD-EDGE
+note The circled numbers carry the card's own names (PI10 on 28, IB0 on 7, IS0 on 65 ...), not the I/O bus names of nord10-io-card-backplane, so no connector line is written.
+
+# ---- the one resistor on the page ----
+part R-18A-1 1KOHM
+note R-18A-1: drawn as an oblong with 1k beside it, between a bare bar above it and the line named H that goes to 18A pin 9 (dot on the line). The bar has no text and no bar on this page is named, so its pin 1 is left open. Pin 2 = the H end.
+open R-18A-1.1
+
+# ---- gates (pin numbers printed at every gate) ----
+gate 10E/11 or 12,13>11
+gate 10E/3 or 1,2>3
+gate 10E/8 or 9,10>8
+gate 10E/6 or 4,5>6
+gate 12E/8 or 9,10>8
+gate 12E/3 or 1,2>3
+gate 12E/11 or 12,13>11
+gate 12E/6 or 4,5>6
+gate 7C/3 nand 1,2>3
+gate 7C/6 nand 4,5>6
+gate 7C/8 nand 9,10>8
+gate 7C/11 nand 12,13>11
+gate 7D/3 nand 1,2>3
+gate 7D/6 nand 4,5>6
+gate 7D/8 nand 9,10>8
+gate 7D/11 nand 12,13>11
+gate 13C/3 nand 1,2>3
+gate 13C/6 nand 4,5>6
+gate 13C/8 nand 9,10>8
+gate 13C/11 nand 12,13>11
+gate 13D/3 nand 1,2>3
+gate 13D/6 nand 4,5>6
+gate 13D/8 nand 9,10>8
+gate 13D/11 nand 12,13>11
+gate 9B/3 nand 1,2>3
+gate 9B/11 nand 12,13>11
+gate 9B/6 nand 4,5>6
+gate 9B/8 nand 9,10>8
+gate 18B/6 not 5>6
+gate 18B/8 not 9>8
+gate 18B/2 not 1>2
+gate 18B/12 not 13>12
+gate 18B/4 not 3>4
+gate 18B/10 not 11>10
+gate 15B/12 not 13>12
+gate 15B/2 not 1>2
+gate 15B/8 not 9>8
+gate 15B/6 not 5>6
+gate 15B/10 not 11>10
+gate 15B/4 not 3>4
+gate 5B/6 not 5>6
+gate 5B/8 not 9>8
+gate 5B/2 not 1>2
+gate 5B/12 not 13>12
+gate 5B/4 not 3>4
+gate 5B/10 not 11>10
+gate 2B/12 not 13>12
+gate 2B/2 not 1>2
+gate 2B/8 not 9>8
+gate 2B/6 not 5>6
+gate 2B/10 not 11>10
+gate 2B/4 not 3>4
+gate 11A/4 not 3>4
+gate 11A/6 not 5>6
+gate 11A/8 not 9>8
+gate 11A/12 not 13>12
+gate 11A/10 not 11>10
+
+# ---- the line named 1 with level digit 1 (a fixed high) ----
+net GND: 11A.3
+net 1: 11A.4
+net 1: 11D.1 15E.1 18E.1 9D.1 2E.1
+net 1: 8E.13 8E.1 4E.1 6E.13 4E.13 6E.1
+net 1: 15C.3 5C.13 5D.3 2D.13 2C.13 2C.3
+net 1: 5A.9 2A.9 11B.3
+note The name printed is the digit 1 with level digit 1. It is made by inverter 11A pins 3 to 4, whose input is drawn to a ground symbol; every other end carries the name only.
+
+# ---- PD register: 15E, 11D, and the six flip-flops 8E, 4E, 6E ----
+net IB0: 15E.4
+net IB1: 15E.13
+net IB2: 15E.6
+net IB3: 15E.11
+net IB4: 15E.14
+net IB5: 15E.3
+net IB6: 11D.13
+net IB7: 11D.14
+net IB8: 11D.3
+net IB9: 11D.4
+net IB10: 8E.12
+net IB11: 8E.2
+net IB12: 4E.2
+net IB13: 6E.12
+net IB14: 4E.12
+net IB15: 6E.2
+net PD0: 15E.5
+net PD1: 15E.12
+net PD2: 15E.7
+net PD3: 15E.10
+net PD4: 15E.15
+net PD5: 15E.2
+net PD6: 11D.12
+net PD7: 11D.15
+net PD8: 11D.2
+net PD9: 11D.5
+net PD10: 8E.9
+net PD11: 8E.5
+net PD12: 4E.5
+net PD13: 6E.9
+net PD14: 4E.9
+net PD15: 6E.5
+net 12E_3: 12E.3 12E.11 11D.9 15E.9 8E.11 8E.3 4E.3 6E.11 4E.11 6E.3
+note 12E_3 is the clock line of the PD register; it has no name on the drawing. The outputs of two gates of 12E, pin 3 and pin 11, are both drawn onto it (pin 3 with a dot on the long vertical line, pin 11 by a line round to the same vertical). Both gates have the same two inputs, TR6~ and TRR~. Written as drawn.
+note The clock vertical carries a dot at 8E pin 11, 8E pin 3, 4E pin 3, 6E pin 11, 4E pin 11 and 6E pin 3. The IB10 to IB15 lines and the lines from the OR gates to the preset pins cross it with no dot: not joined.
+net PI10~: P.28 10E.12
+net PI11~: P.32 10E.1
+net PI12~: P.22 10E.10
+net PI13~: P.34 P.36 10E.4
+net PI15~: P.30 12E.9
+net IINT~: P.24 4E.10
+net SI~: P.63 10E.13 10E.2 10E.9 10E.5 12E.10
+note SI~: circle 63 with an open diamond, on a long vertical line with dots at 10E pin 2, 10E pin 9 and at the circle's own line; its top end turns to 10E pin 13 and its bottom end to 10E pin 5. 12E pin 10 carries the name SI with level digit 0 only. The lines from circle 32 to 10E pin 1 and from circle 22 to 10E pin 10 cross the vertical with no dot: not joined.
+note PI13~: circles 34 and 36 are joined by a dot and go to 10E pin 4; the name stands at circle 34. That joint is not on the SI~ vertical, which ends above it at pin 5.
+note The 10E gate at pins 12, 13, 11 is drawn very faint; its three pin numbers can be read.
+net 10E_11: 10E.11 8E.10
+net 10E_3: 10E.3 8E.4
+net 10E_8: 10E.8 4E.4
+net 10E_6: 10E.6 6E.10
+net 12E_8: 12E.8 6E.4
+note IINT~ (circle 24) goes straight to 4E pin 10 with no gate. The 7474 outputs on pins 6 and 8 are not drawn at any of the six halves; they are not written.
+net TR6~: P.86 12E.1 12E.13
+net TRR~: P.66 12E.2 12E.12 12E.4
+net TR7~: P.76 12E.5
+net PEKL: 12E.6 2E.9
+note PEKL (12E pin 6, open diamond, 2E pin 9) and PIEKL (18E pin 9 and 9D pin 9) are two different names as printed. They are kept as two signals. PIEKL has no driver and no circle on this page.
+
+# ---- PE register: 18E, 9D, 2E ----
+net IB0: 18E.4
+net IB1: 18E.13
+net IB2: 18E.6
+net IB3: 18E.11
+net IB4: 18E.14
+net IB5: 18E.3
+net IB6: 9D.13
+net IB7: 9D.14
+net IB8: 9D.3
+net IB9: 9D.4
+net IB10: 9D.6
+net IB11: 9D.11
+net IB12: 2E.13
+net IB13: 2E.4
+net IB14: 2E.14
+net IB15: 2E.3
+net PE0: 18E.5
+net PE1: 18E.12
+net PE2: 18E.7
+net PE3: 18E.10
+net PE4: 18E.15
+net PE5: 18E.2
+net PE6: 9D.12
+net PE7: 9D.15
+net PE8: 9D.2
+net PE9: 9D.5
+net PE10: 9D.7
+net PE11: 9D.10
+net PE12: 2E.12
+net PE13: 2E.5
+net PE14: 2E.15 P.26
+net PE15: 2E.2
+net PIEKL: 18E.9 9D.9
+note 2E: above pin 13 two short stubs are drawn on the left side and two on the right, with no pin numbers and nothing on them (the two flip-flops not used). No pins are written for them.
+note PE14: the line from 2E pin 15 has a dot before its diamond, with a branch to circle 26.
+
+# ---- priority: sixteen NAND gates into the two 9318 ----
+net PD15: 7C.1
+net PE15: 7C.2
+net PD14: 7C.4
+net PE14: 7C.5
+net PD13: 7D.1
+net PE13: 7D.2
+net PD12: 7D.4
+net PE12: 7D.5
+net PD11: 7D.10
+net PE11: 7D.9
+net PD10: 7D.13
+net PE10: 7D.12
+net PD9: 7C.10
+net PE9: 7C.9
+net PD8: 7C.13
+net PE8: 7C.12
+net PD7: 13C.1
+net PE7: 13C.2
+net PD6: 13C.4
+net PE6: 13C.5
+net PD5: 13D.1
+net PE5: 13D.2
+net PD4: 13D.4
+net PE4: 13D.5
+net PD3: 13D.10
+net PE3: 13D.9
+net PD2: 13D.13
+net PE2: 13D.12
+net PD1: 13C.10
+net PE1: 13C.9
+net PD0: 13C.13
+net PE0: 13C.12
+net 7C_3: 7C.3 7B.4
+net 7C_6: 7C.6 7B.3
+net 7D_3: 7D.3 7B.2
+net 7D_6: 7D.6 7B.1
+net 7D_8: 7D.8 7B.13
+net 7D_11: 7D.11 7B.12
+net 7C_8: 7C.8 7B.11
+net 7C_11: 7C.11 7B.10
+net 13C_3: 13C.3 13B.4
+net 13C_6: 13C.6 13B.3
+net 13D_3: 13D.3 13B.2
+net 13D_6: 13D.6 13B.1
+net 13D_8: 13D.8 13B.13
+net 13D_11: 13D.11 13B.12
+net 13C_8: 13C.8 13B.11
+net 13C_11: 13C.11 13B.10
+net GND: 7B.5
+net 7B_15: 7B.15 13B.5
+net PK3~: 7B.14 9B.1 9B.2
+net AK2~: 7B.6 9B.13
+net AK1~: 7B.7 9B.5
+net AK0~: 7B.9 9B.9
+net BK2~: 13B.6 9B.12
+net BK1~: 13B.7 9B.4
+net BK0~: 13B.9 9B.10
+nc 13B.15
+note 7B pin 5 goes up and round to a ground symbol. 7B pin 15 goes straight down to 13B pin 5. 13B pin 15 is a short stub that ends. 13B pin 14 is not drawn.
+note 9B pins 1 and 2 are joined at the gate (a small box round the 2, dot on the PK3~ line).
+net PIK3: 9B.3
+net PIK2: 9B.11
+net PIK1: 9B.6
+net PIK0: 9B.8
+note PIK0 to PIK3 (outputs of 9B, open diamonds) and PK0 to PK3 (inputs of 9A and of 11B, open diamonds at 9A) are different names as printed. They are kept as different signals: nothing on the page joins PIKn to PKn.
+
+# ---- PIL register 9A, PVL register 13A, comparator 11B ----
+net MCL~: P.38 P.46 P.64 13A.1 9A.1
+note MCL~: circles 38, 46 and 64 meet in one dot above 13A pin 1; 9A pin 1 carries the name only. The first letter is drawn like an H with a slanted middle stroke and is read as M.
+net PILKL: P.67 9A.9 13A.9
+net PK0: 9A.13 11B.10
+net PK1: 9A.4 11B.12
+net PK2: 9A.12 11B.14
+net PK3: 9A.5 11B.1
+net 9A_14: 9A.14 11A.11 7A.12
+net 9A_3: 9A.3 11A.13 7A.4
+net 9A_11: 9A.11 11A.9 7A.10
+net 9A_6: 9A.6 11A.5 7A.6
+net 9A_15: 9A.15 11B.9
+net 9A_2: 9A.2 11B.11
+net 9A_10: 9A.10 11B.13
+net 9A_7: 9A.7 11B.15
+note The four lines from 9A pins 14, 3, 11, 6 each have one dot where a vertical goes up to an inverter of 11A, and go on to 7A. The four lines from 9A pins 15, 2, 10, 7 go down to 11B and cross the others with no dot.
+net PIL0: 11A.10 P.57
+net PIL1: 11A.12 P.59
+net PIL2: 11A.8 P.61
+net PIL3: 11A.6 P.71
+net PIL0~: 13A.5
+net PIL1~: 13A.4
+net PIL2~: 13A.12
+net PIL3~: 13A.13
+note 13A inputs are named PIL0 to PIL3 with level digit 0; the circles 57, 59, 61, 71 carry PIL0 to PIL3 with level digit 1. Different levels, so different signals; nothing on the page joins them.
+net PVL0: 13A.6
+net PVL1: 13A.3
+net PVL2: 13A.11
+net PVL3: 13A.14
+net GND: 11B.2 11B.4
+net DIFF~: 11B.6 P.53
+note 11B top: the pins 2, 3, 4 stand in a row, each number to the left of its own wire (the way the 74153 and 8831 pins 1/15, 2/14, 14/15 are drawn on this page). The GND line has a dot at the wire of pin 2 and runs on over the top to the wire of pin 4; the line named 1 comes down between them to the wire of pin 3.
+net ST5RD~: P.27 7A.15 7A.1
+net GND: 7A.2 7A.7 7A.9 7A.14
+net IB8~: 7A.13
+net IB9~: 7A.3
+net IB10~: 7A.11
+net IB11~: 7A.5
+note 7A: pin 2 to a ground symbol, pin 1 to the name ST5RD~; pins 7 and 9 joined (box round the 9) and down to the GND line with pin 14; pin 15 to circle 27. Its four outputs carry the same names as the outputs of 5A.
+
+# ---- read selectors (74153) and bus drivers (8831) ----
+net IS0: P.65 18D.14
+net IS1: P.72 18D.2
+note Circle 65: the paper's punch hole cuts the top of the circle and of its second digit. The digit has no closed loop (every 9 in a circle on this page has one), so it is read as 5; a 9 cannot be ruled out fully. Between the circle and the start of its line there is a gap of about 25 pixels in the damaged place. The line goes on to a dot above 18D pin 14 and an open diamond; the line of circle 72 has a dot above pin 2 and goes on to a second diamond, crossing the pin 14 wire with no dot.
+net IS0: 18C.14 18C.13 15D.14 15C.14 5C.14 5D.14 2D.14 2C.14
+net IS1: 18C.2 15D.2 15C.2 5C.2 5C.3 5D.2 2D.2 2C.2
+note 18C pin 13 carries the name IS0 and 5C pin 3 the name IS1, as data inputs. Read as printed.
+net IIC0: P.90 18C.6
+net IIC1: P.91 18C.10
+net IIC2: P.92 18D.6
+net IIC3: P.93 18D.10
+net PE0: 18C.5
+net PD0: 18C.4
+net PE1: 18C.11
+net PD1: 18C.12
+net PE2: 18D.5
+net PD2: 18D.4
+net PE3: 18D.11
+net PD3: 18D.12
+net PVL0: 18D.13
+net PE4: 15D.11
+net PD4: 15D.12
+net PVL1: 15D.13
+net PE5: 15D.5
+net PD5: 15D.4
+net PVL2: 15D.3
+net PE6: 15C.11
+net PD6: 15C.12
+net PVL3: 15C.13
+net PE7: 15C.5
+net PD7: 15C.4
+net PE8: 5C.5
+net PD8: 5C.4
+net PE9: 5C.11
+net PD9: 5C.12
+net PE10: 5D.5
+net PD10: 5D.4
+net PE11: 5D.11
+net PD11: 5D.12
+net PE12: 2D.11
+net PD12: 2D.12
+net PE13: 2D.5
+net PD13: 2D.4
+net PE14: 2C.11
+net PD14: 2C.12
+net PE15: 2C.5
+net PD15: 2C.4
+net GND: 18D.3 18D.1 18D.15
+net GND: 18C.3 18C.1 18C.15
+net GND: 15D.10 15D.6 15D.1 15D.15
+net GND: 15C.10 15C.6 15C.1 15C.15
+net GND: 5C.6 5C.10 5C.1 5C.15
+net GND: 5D.6 5D.10 5D.13 5D.1 5D.15
+net GND: 2D.10 2D.6 2D.3 2D.1 2D.15
+net GND: 2C.10 2C.6 2C.1 2C.15
+note Every 74153: pins 1 and 15 stand in a row under the box, the GND line has a dot at the wire of pin 1 and runs on to the wire of pin 15. Pins 2 and 14 stand in a row above the box, IS1 on the wire of pin 2 and IS0 on the wire of pin 14.
+net 18C_7: 18C.7 18B.3
+net 18B_4: 18B.4 18A.4
+net 18C_9: 18C.9 18B.11
+net 18B_10: 18B.10 18A.12
+net 18D_7: 18D.7 18A.6
+net 18D_9: 18D.9 18A.10
+net 15D_9: 15D.9 15A.10
+net 15D_7: 15D.7 15A.6
+net 15C_9: 15C.9 15B.11
+net 15B_10: 15B.10 15A.12
+net 15C_7: 15C.7 15B.3
+net 15B_4: 15B.4 15A.4
+net 5C_7: 5C.7 5B.3
+net 5B_4: 5B.4 5A.4
+net 5C_9: 5C.9 5B.11
+net 5B_10: 5B.10 5A.12
+net 5D_7: 5D.7 5A.6
+net 5D_9: 5D.9 5A.10
+net 2D_9: 2D.9 2A.10
+net 2D_7: 2D.7 2A.6
+net 2C_9: 2C.9 2B.11
+net 2B_10: 2B.10 2A.12
+net 2C_7: 2C.7 2B.3
+net 2B_4: 2B.4 2A.4
+net INTRD~: P.73 2A.15 2A.1 5A.15 5A.1 15A.15 15A.1 18A.15 18A.1
+note INTRD~: circle 73 with an open diamond, dot under 2A pin 15. From there one vertical line runs up the page: each 8831's pin 15 line meets the name INTRD~ in a dot and goes on to pin 1 of the 8831 below it. 18A pin 1 carries the name only.
+net GND: 18A.2 18A.7 18A.14
+net GND: 15A.2 15A.7 15A.14
+net GND: 5A.2 5A.7 5A.14
+net GND: 2A.2 2A.7 2A.14
+net H: 18A.9 R-18A-1.2 15A.9
+note H: the name H (no level digit) stands on the line of 18A pin 9, where the 1k resistor meets it, and at 15A pin 9. 5A pin 9 and 2A pin 9 carry the name 1 with level digit 1 instead.
+net IB0~: 18A.3 P.7 18B.5
+net IB1~: 18A.13 P.11 18B.9
+net IB2~: 18A.5 P.15 18B.1
+net IB3~: 18A.11 P.19 18B.13
+net IB4~: 15A.11 P.6 15B.13
+net IB5~: 15A.5 P.10 15B.1
+net IB6~: 15A.13 P.14 15B.9
+net IB7~: 15A.3 P.18 15B.5
+net IB8~: 5A.3 P.5 5B.5
+net IB9~: 5A.13 P.9 5B.9
+net IB10~: 5A.5 P.13 5B.1
+net IB11~: 5A.11 P.17 5B.13
+net IB12~: 2A.11 P.4 2B.13
+net IB13~: 2A.5 P.8 2B.1
+net IB14~: 2A.13 P.12 2B.9
+net IB15~: 2A.3 P.16 2B.5
+note Each 8831 output goes to its circle through a dot with a branch to an open diamond. The inverter inputs in the middle of the page (18B, 15B, 5B, 2B) carry the names IB0 to IB15 with level digit 0 only.
+net IB0: 18B.6 P.85
+net IB1: 18B.8 P.87
+net IB2: 18B.2 P.81
+net IB3: 18B.12 P.83
+net IB4: 15B.12 P.79
+net IB5: 15B.2 P.77
+net IB6: 15B.8 P.45
+net IB7: 15B.6 P.43
+net IB8: 5B.6 P.35
+net IB9: 5B.8 P.33
+net IB10: 5B.2 P.31
+net IB11: 5B.12 P.29
+net IB12: 2B.12
+net IB13: 2B.2
+net IB14: 2B.8 P.23
+net IB15: 2B.6 P.25
+note IB12 (2B pin 12) and IB13 (2B pin 2) end in an open diamond with no circle; the other fourteen go to a circle through a dot with a branch to a diamond.
+note No supply pins of the chips are drawn on this page; none are written.

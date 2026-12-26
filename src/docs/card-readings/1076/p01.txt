@@ -1,0 +1,321 @@
+# Card 1076 SMD TIMING (NORD-10), sheet 2A76, print 1076/VII, one drawing page (book page 91).
+# Read from the page picture 1076-smd-timing-files/sources/2A76-p91.png (300 dpi) in enlarged tiles.
+# Names: the small 0 after a name is written as a tilde (CL~ = CL with level digit 0); level digit 1 = no tilde.
+block SMD_TIMING
+page 1
+
+# ---- chips with the type printed in (or under) the box ----
+part 18A 74S163 408 202 122 330
+part 15B 74S163 405 703 122 331
+part 10A 74S163 402 1205 122 330
+part 5B 74163 398 1704 124 331
+part 8A 74S163 1595 416 93 358
+part 6A 7442 1919 418 91 327
+part 4C 74S151 1887 977 122 271
+part 11-12D 74199 2948 211 123 479
+part 15-16D 74199 2945 862 123 476
+part 7D 7474 1320 1827 93 185
+part 7B 74S64 1117 1219 63 332
+
+# ---- gate packs: no type at the symbol, type from the printed parts list ----
+part 7C 74S51
+part 5D 74S51
+part 9C 74S20
+part 9D 74S86
+part 18B 74S04
+part 15A 7404
+part 11B 7404
+part 2C 7404
+part 13A 7402
+part 18D 7402
+part 15C 7402
+part 13B 7400
+part 13C 7400
+part 3A 7400
+part 3B 7400
+part 9B 7410
+part 3D 7410
+part 18C 7430
+part 11C 7432
+inferred 7C 5D 9C 9D 18B 15A 11B 2C 13A 18D 15C 13B 13C 3A 3B 9B 3D 18C 11C
+note Parts list printed on the page: 1 pk 74S04, 4 7400, 3 7402, 3 7404, 2 7410, 1 74S20, 1 7430, 1 7432, 1 7442, 2 74S51, 1 74S64, 1 7474, 1 74S86, 1 74S151, 1 74163, 4 74S163, 2 74199, Totalt 30 pk. The 30 positions read on the page add up to this list.
+note Types of the gate packs come from that list and the symbol, not from a type printed at the symbol: AND-OR-INVERT halves with an S at the foot = 74S51 (7C, 5D; pins 2,3,4,5>6 and 10,9,13,1>8 fit the 7451); four-input NAND with an S = 74S20 (9C); box with an equal sign and an S = 74S86 (9D); inverters with an S = 74S04 (18B, all six gates used: 1>2, 3>4, 5>6, 9>8, 11>10, 13>12) and without = 7404 (15A, 11B, 2C); box with an X = 7402 (13A, 18D, 15C; pins 2,3>1 5,6>4 8,9>10 11,12>13); plain two-input box = 7400 (13B, 13C, 3A, 3B); three-input box = 7410 (9B, 3D); eight-input box = 7430 (18C); X box with half box = 7432 (11C).
+note 7B: 74S64 is printed under the box. 5B is printed 74163 (no S); the other four counters are printed 74S163.
+
+# ---- the card's 0-99 plug (circled numbers) ----
+part P NORD10-CARD-EDGE
+note Connector: the circles on this page run from 11 to 46 and the names printed at them are the card's own (M3, PH1-PH8, TD, SB9, SB10, SEC, SYNCHC, B15, B31 ...), not the bus names of nord10-io-card-backplane; no supply pin is drawn at a circle. So the plug is NORD10-CARD-EDGE with no connector line.
+
+# ---- the pull-up for H ----
+part R-7D-1 1KOHM
+part C-7D-1 10UF
+note R-7D-1 (printed 1k) and C-7D-1 (printed 10 uF) carry no name and no position on the drawing; they stand alone at the foot of the page, below 7D, and are named after that chip. The capacitor is drawn with one plate as an open bar (the upper one, on H) and no + sign printed; pin 1 = the H end, pin 2 = the ground end.
+net +5V: R-7D-1.1
+net H: R-7D-1.2 C-7D-1.1
+net GND: C-7D-1.2
+
+# ---- gates (pin numbers printed at every gate) ----
+gate 15A/10 not 11>10 586 143 35 65
+gate 15A/8 not 9>8 674 381 34 64
+gate 15A/12 not 13>12 613 560 36 61
+gate 15A/6 not 5>6 967 899 34 63
+gate 18B/10 not 11>10 231 466 34 66
+gate 18B/2 not 1>2 611 705 35 65
+gate 18B/12 not 13>12 670 823 32 65
+gate 18B/4 not 3>4 2537 196 34 65
+gate 18B/8 not 9>8 2681 729 33 64
+gate 18B/6 not 5>6 3267 1379 35 64
+gate 11B/2 not 1>2 1272 149 34 64
+gate 11B/4 not 3>4 936 1504 33 64
+gate 11B/10 not 11>10 2450 427 31 62
+gate 11B/8 not 9>8 2566 427 35 65
+gate 2C/8 not 9>8 992 1885 33 64
+gate 2C/2 not 1>2 1733 2287 33 63
+gate 2C/6 not 5>6 1968 2213 34 63
+gate 2C/10 not 11>10 2177 1653 35 65
+gate 9B/8 nand 11,9,10>8 1152 206 34 94
+gate 9B/6 nand 3,4,5>6 1151 369 35 94
+gate 3D/12 nand 2,1,13>12 1172 1813 34 93
+gate 3D/6 nand 4,5,3>6 1851 2197 35 95
+gate 13B/11 nand 13,12>11 1150 590 34 64
+gate 13B/3 nand 1,2>3 1146 1091 35 64
+gate 13C/6 nand 4,5>6 2858 742 34 65
+gate 13C/11 nand 12,13>11 3148 1379 35 64
+gate 3A/11 nand 13,12>11 1974 1359 33 65
+gate 3A/8 nand 10,9>8 1973 1477 35 65
+gate 3A/6 nand 5,4>6 1972 1594 34 64
+gate 3A/3 nand 1,2>3 1970 1829 34 65
+gate 3B/8 nand 9,10>8 2087 2052 35 62
+gate 9C/8 nand 10,12,13,9>8 1148 707 35 125
+gate 9C/6 nand 2,1,4,5>6 2410 1173 37 121
+gate 18C/8 nand 4,3,12,11,5,1,6,2>8 1969 1946 35 242
+gate 13A/1 nor 3,2>1 1271 296 34 64
+gate 13A/10 nor 9,8>10 1148 914 34 66
+gate 13A/13 nor 11,12>13 1382 1343 35 63
+gate 13A/4 nor 5,6>4 1261 1739 35 65
+gate 18D/1 nor 2,3>1 3244 257 31 62
+gate 18D/4 nor 6,5>4 3243 375 31 62
+gate 18D/10 nor 9,8>10 3243 493 31 63
+gate 18D/13 nor 12,11>13 3242 614 33 62
+gate 15C/4 nor 6,5>4 3240 906 34 66
+gate 15C/1 nor 3,2>1 3240 1025 33 63
+gate 15C/10 nor 9,8>10 3239 1143 33 64
+gate 15C/13 nor 12,11>13 3239 1262 35 62
+gate 11C/6 or 4,5>6 2123 1051 62 66
+gate 11C/8 or 10,9>8 2766 1421 64 65
+gate 11C/11 or 13,12>11 3031 1510 63 65
+gate 11C/3 or 1,2>3 2384 1871 63 65
+gate 9D/6 other 4,5>6 2654 211 62 60
+gate 9D/3 other 1,2>3 2771 329 64 65
+gate 9D/8 other 10,9>8 2767 1274 63 64
+gate 9D/11 other 13,12>11 992 1797 67 63
+gate 7C/6 and-or-invert 2,3,4,5>6 1622 990 64 124
+gate 7C/8 and-or-invert 10,9,13,1>8 2388 166 63 122
+gate 5D/8 and-or-invert 10,9,1,13>8 457 2177 63 123
+gate 7B/8 and-or-invert 11,12,1,13,10,9,4,6,5,2,3>8 1117 1219 63 332
+note 9D: the four gates are exclusive OR (box with an equal sign); the gate kinds of the format have no exclusive OR, so they are written other.
+note 7C/6 = NOT(2 AND 3 OR 4 AND 5); 7C/8 = NOT(10 AND 9 OR 13 AND 1); 5D/8 = NOT(10 AND 9 OR 1 AND 13), the groups as the dividing line in each box shows. 7B: the dividing lines in the box make the groups 11,12,1,13 / 10,9 / 4,6,5 / 2,3, which is the 74S64.
+
+# ---- bit counter (18A, 15B, 10A, 5B) ----
+net H: 18A.7 18A.10 18A.9 15B.10 15B.9 10A.9 5B.9
+net CL: 18B.11 18B.8 13C.4
+net CL~: 18B.10 18A.2 15B.2 10A.2 5B.2
+net 18B_9: P.33 18B.9
+net CLBC~: 18A.1 15B.1 10A.1 5B.1
+net BC0: 18A.14 15A.11
+net BC0~: 15A.10
+net BC1: 18A.13
+net BC2: 18A.12
+net 18A_11: 18A.11 15A.9
+net BC3~: 15A.8
+net BCY1: 18A.15 15A.13 15B.7 10A.7 5B.7
+net B15~: 15A.12 P.45
+net BC4: 15B.14 18B.1
+net BC4~: 18B.2
+net BC5: 15B.13
+net 15B_12: 15B.12 18B.13
+net BC6~: 18B.12
+net BC7: 15B.11
+net BCY2: 15B.15 10A.10
+net BC8: 10A.14
+net BCY3: 10A.15 5B.10
+net BC12: 5B.14
+note 18B_9: circle 33 prints CL with level digit 0 and its wire goes to 18B pin 9 only, with no diamond. The output of 18B pin 10 is ALSO printed CL 0, with a diamond, and is wired to 18A pin 2. The two are different wires (plug pin 33 > 18B 9/8 > CL 1 > 18B 11/10 > CL 0); joining them by name would tie the output 18B pin 10 to the plug pin. Every other end printed CL 0 (15B, 10A, 5B pin 2, 7D pin 3, 11C pin 4) is put on the net with the diamond; the net at the plug is named after 18B pin 9.
+note 18A pin 11 runs to 15A pin 9 with no name on it (the name BC3 0 is at the inverter output); 15B pin 12 runs to 18B pin 13 with no name (BC6 0 at the output). BC6 0 ends at its diamond; no other end on the page carries that name.
+note 18A: the H wire meets pin 7 with a dot and goes on to pin 10. 15B: pin 7 comes down from the BCY1 wire (dot at 18A pin 15 and at 15A pin 13); pin 10 has its own short wire to an H. 10A and 5B: pin 7 is printed BCY1 1, pin 10 comes from the carry of the counter above.
+note Not on the drawing: the data inputs 3, 4, 5, 6 of the five counters, outputs 13, 12, 11 of 10A and 5B, pin 15 of 5B, and every supply pin. None are written.
+
+# ---- decoding of the bit counter ----
+net BC8: 9B.11
+net BC7: 9B.9
+net BC3~: 9B.10
+net GB~: 9B.8 11B.1 13A.3
+net GB: 11B.2
+net BC2: 9B.3
+net BC1: 9B.4
+net BC0: 9B.5
+net B7~: 9B.6 P.43 13A.2
+net B391: 13A.1
+net BCY1: 13B.13 9C.10 13B.1
+net BC4: 13B.12
+net B31~: 13B.11 P.40 13A.8
+net BCY2: 9C.12 13B.2
+net BCY3: 9C.13
+net BC12: 9C.9
+net B8191~: 9C.8 P.44
+net BC5: 15A.5
+net 15A_6: 15A.6 13A.9
+net B63: 13A.10 P.46
+net B255~: 13B.3 P.42
+net BC0~: 5D.10
+net BC4~: 5D.9
+net BC0: 5D.1
+net BC4: 5D.13
+net TD~: 5D.8 P.21
+note GB 0 carries the text (Bit 384-391). The second letter of GB is drawn like the B of BC, and is read as B, not 8. B7 0 at the diamond after 9B pin 6 is drawn like 87; the same signal is printed B7 0 at 4C pin 13.
+
+# ---- phase counter 8A, decoder 6A, selector 4C ----
+net H: 8A.7 8A.10 8A.9
+net CLB~: 11C.6 8A.2
+net SEC~: P.39 8A.1 4C.12
+net P1: 8A.14 6A.15 4C.11
+net P2: 8A.13 6A.14 4C.10
+net P3: 8A.12 6A.13 4C.9
+net GND: 6A.12 4C.7
+net PH1~: 6A.1 P.12
+net PH2~: 6A.2 P.14
+net PH3~: 6A.3 P.27
+net PH4~: 6A.4 P.18
+net PH5~: 6A.5 P.20
+net PH6~: 6A.6 P.22
+net PH7~: 6A.7 P.24
+net PH8~: 6A.9 P.26
+net B391: 7C.2
+net RG~: P.16 2C.1 7C.3
+net RG: 2C.2 7C.4
+net SYNCHC: P.35 7C.5
+net 7C_6: 7C.6 4C.4 4C.1
+net B31~: 4C.3
+net B15~: 4C.2 4C.14
+net B8191~: 4C.15
+net B7~: 4C.13
+net CLBC~: 4C.5 11C.5
+net CL~: 11C.4
+note 8A: H meets pin 7 with a dot and goes on to pin 10. Outputs 11 and 15 and the data inputs are not drawn.
+note 6A: the circles 12, 14, 27, 18, 20, 22, 24, 26 are staggered in two columns and the lines of pins 2, 4, 6 pass close under the circles of the pins above; each line ends at its own circle. Outputs 10 and 11 are not drawn. Pin 12 (input D) goes to a ground symbol.
+note 4C: the wire from 7C pin 6 forks at a dot to pins 4 and 1. Pin 7 goes to a ground symbol. Pin 6 is not drawn.
+
+# ---- phase gates ----
+net PH1~: 3A.13
+net PH4~: 3A.12 3A.1
+net PH14: 3A.11 P.15
+net PH2~: 3A.10 9C.2
+net PH5~: 3A.9 9C.4
+net PH25: 3A.8
+net PH3~: 3A.5 9C.1
+net PH6~: 3A.4 9C.5
+net PH36: 3A.6 2C.11
+net PH36~: 2C.10
+net PH7~: 3A.2
+net PH47: 3A.3
+net PH2356: 9C.6
+
+# ---- write data (7B) and compare error (7D) ----
+net GB: 7B.11 7B.12 7B.13
+net PH14: 7B.1
+net PH25: 7B.10
+net DW7: P.41 7B.9
+net PH36: 7B.4
+net C15: 7B.6 7B.5
+net PH7~: 11B.3
+net 11B_4: 11B.4 7B.2 7B.3
+net 7B_8: 7B.8 13A.12 13A.11 P.23
+net WD: 13A.13 P.17
+inferred 13A.11 P.23
+note 7B inputs: a bracket joins pins 11 and 12 and runs down (dot at 12) to the GB 1 wire at pin 13 (dot); the PH14 1 wire to pin 1 crosses that bracket with no dot. Pins 6 and 5 are joined by a bracket on C15 1; pins 2 and 3 by a bracket on the wire from 11B pin 4.
+note 7B_8, OPEN: the wire from 7B pin 8 runs to 13A pin 12. Circle 23 stands on that wire: its outline touches the wire from above (checked in the picture's pixels: no gap), there is no dot, and a short wire goes from the circle to 13A pin 11. Circle 23 has no name. Read here as one wire (7B pin 8, 13A pins 11 and 12, plug pin 23), because a plug pin with no name of its own that only feeds a gate input is found nowhere else on the page; 13A.11 and P.23 are marked inferred for that reason. The other reading is that plug pin 23 is a separate input to 13A pin 11.
+net DW7: 9D.13
+net RDD: 9D.12
+net 9D_11: 9D.11 3D.2
+net RG: 3D.1
+net PH5~: 2C.9
+net 2C_8: 2C.8 3D.13
+net 3D_12: 3D.12 7D.2
+net M3~: P.11 13A.5
+net PH36: 13A.6
+net 13A_4: 13A.4 7D.4
+net CL~: 7D.3
+net H: 7D.1
+net SB10~: 7D.5 P.31
+note SB10 0 at circle 31 carries the text (COMPARE ERROR). 7D: only this half of the 7474 is drawn (pins 1, 2, 3, 4, 5).
+
+# ---- read data ----
+net RD: P.19 P.29 11B.11
+net 11B_10: 11B.10 11B.9
+net RDD: 11B.8
+note RD: circle 19 is printed DRD 1; circles 19 and 29 are joined at a dot and the wire ends in a diamond printed RD 1, the name the input of 11B pin 11 carries. Circle 29 has no name of its own. The net is written RD.
+
+# ---- error check register (11-12D, 15-16D) ----
+net WD: 7C.10
+net PH25: 7C.9
+net PH2356: 7C.13
+net RDD: 7C.1
+net 7C_8: 7C.8 18B.3
+net 18B_4: 18B.4 9D.4
+net T15: 18B.6 9D.5
+net CT: 9D.6 9D.1 11-12D.3 9D.10
+net C1: 9D.2
+net 9D_3: 9D.3 11-12D.7
+net C0: 11-12D.4 18D.2 11-12D.5
+net C1: 11-12D.6 18D.3
+net C2: 11-12D.8 18D.6 11-12D.9
+net C3: 11-12D.10 18D.5 11-12D.16
+net C4: 11-12D.15 18D.9 11-12D.18
+net C5: 11-12D.17 18D.8 11-12D.20
+net C6: 11-12D.19 18D.12 11-12D.22
+net C7: 11-12D.21 18D.11 15-16D.3
+net C8: 15-16D.4 15C.6 15-16D.5
+net C9: 15-16D.6 15C.5 15-16D.7
+net C10: 15-16D.8 15C.3 15-16D.9
+net C11: 15-16D.10 15C.2 15-16D.16
+net C12: 15-16D.15 15C.9 15-16D.18
+net C13: 15-16D.17 15C.8 15-16D.20
+net C14: 15-16D.19 15C.12 9D.9
+net 9D_8: 9D.8 15-16D.22
+net C15: 15-16D.21 15C.11 13C.12
+net C01~: 18D.1 18C.4
+net C23~: 18D.4 18C.3
+net C45~: 18D.10 18C.12
+net C67~: 18D.13 18C.11
+net C89~: 15C.4 18C.5
+net C101~: 15C.1 18C.1
+net C123~: 15C.10 18C.6
+net C145~: 15C.13 18C.2
+net PH2356: 13C.5 11C.9
+net 13C_6: 13C.6 11-12D.13 15-16D.13
+net GND: 11-12D.1 11-12D.2 11-12D.11 11-12D.23 15-16D.11 15-16D.23 15-16D.1 15-16D.2
+net CLBC~: 11C.10
+net CLEC~: 11C.8 15-16D.14 11-12D.14
+net RG: 11C.13
+net PH36~: 11C.12
+net 11C_11: 11C.11 13C.13
+net 13C_11: 13C.11 18B.5
+note Between the two 74199: three wires run from pins 13, 11, 23 of 11-12D straight down to pins 13, 11, 23 of 15-16D (each number stands left of its wire). The wire of pin 13 takes 13C pin 6 at a dot; the wire of pin 11 has a dot with a wire to a ground symbol, which crosses the wire of pin 23; the wire of pin 23 has its own dot and wire to a second ground symbol. Both end in ground, so the crossing changes nothing.
+note 11-12D pins 1 and 2 are joined at a dot to a ground symbol above the chip; 15-16D pins 1 and 2 the same below the chip. CLEC 0 goes to pin 14 of both (dot on the wire from 11C pin 8 under 15-16D; printed name at 11-12D).
+note 11-12D pin 8: the wire is not inked for the first 25 pixels beside the chip edge; it starts at the dot of the C2 1 diamond and the branch to 18D pin 6, at the height of the printed 8.
+note 9D pin 6 (CT 1): the wire turns down to 9D pin 1 and goes on to a dot with the CT 1 diamond and to 11-12D pin 3.
+
+# ---- parity error ----
+net PH47: 3D.4
+net BC2: 3D.5
+net RG: 3D.3
+net 3D_6: 3D.6 2C.5
+net 2C_6: 2C.6 3B.10
+net 18C_8: 18C.8 3B.9
+net SB9~: 3B.8 P.30
+note SB9 0 at circle 30 carries the text (PARITY ERROR). The RG 1 wire from 2C pin 2 has a dot with a branch up to 3D pin 3.
+
+# ---- the spare OR gate ----
+open 11C.1 11C.2
+nc 11C.3
+note 11C pins 1 and 2 each end in a filled dot with the text "Brukt til gjennomføring" (used for a feed-through) and no name; what they join on the board is not on the drawing, so both are open. Pin 3 is a short stub.

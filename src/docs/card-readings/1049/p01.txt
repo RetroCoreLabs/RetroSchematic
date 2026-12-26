@@ -1,0 +1,328 @@
+# Card 1049 MAGTAPE CONTROL B (NORD-10), sheet 2A49, one drawing page (book page 63), title block 1049/II.
+# Read from the page picture 1049-magtape-control-b-files/sources/2A49-p63.png (300 dpi) in enlarged tiles.
+# Names: the small 0 after a name is written as a tilde (SD0~ = SD0 with level digit 0); level digit 1 = no tilde.
+block MAGTAPE_CONTROL_B
+page 1
+
+# ---- chips with the type printed in the box ----
+part 2A 74S158 536 177 96 363
+part 4A 74S158 536 651 97 363
+part 4B 74191 1080 174 96 364
+part 14B 74175 1081 649 95 363
+part 12C 74161 1083 1741 95 364
+part 10A 8098 538 1213 66 361
+part 12A 8097 1081 1210 66 362
+part 18A 7474 2274 791 94 185
+part 18B 74123
+part 2C 74123
+part 4C 74123
+part 6C 74123
+part 6B 74S64 1860 1782 64 332
+
+# ---- gate chips: no type at the symbol, type from the printed parts list ----
+part 6A 7414
+part 8B 7414
+part 16C 7414
+part 2B 74132
+part 10C 74132
+part 12B 74132
+part 14C 74132
+part 16B 74132
+part 8A 7413
+part 8C 7402
+part 10B 7432
+
+# ---- the two resistor packs of the parts list line "2 - 220 ohm/330 ohm" ----
+part 14A 220OHM/330OHM
+part 16A 220OHM/330OHM
+
+# ---- the card's edge connector: every circled number on the page is one of its pins ----
+part P NORD10-CARD-EDGE
+
+# ---- resistors and capacitors (no reference printed: named after the chip they stand at) ----
+part R-16B-1 1KOHM
+part C-16B-1 1000PF
+part R-10A-1 1KOHM
+part R-8B-1 1KOHM
+part R-8B-2 1KOHM
+part R-2B-1 1KOHM
+part R-10B-1 560OHM
+part C-18B-1 1000PF
+part R-18B-1 10KOHM
+part R-18B-2 33KOHM
+part C-2C-1 4700PF
+part R-2C-1 33KOHM
+part R-2C-2 33KOHM
+part C-4C-1 2200PF
+part R-4C-1 33KOHM
+part R-4C-2 33KOHM
+part R-6C-1 33KOHM
+part R-6C-2 33KOHM
+
+# ---- gates (pin numbers printed at every gate) ----
+gate 6A/2 not 1>2
+gate 6A/4 not 3>4
+gate 6A/6 not 5>6
+gate 6A/8 not 9>8
+gate 6A/10 not 11>10
+gate 6A/12 not 13>12
+gate 8B/2 not 1>2
+gate 8B/4 not 3>4
+gate 8B/6 not 5>6
+gate 8B/10 not 11>10
+gate 8B/12 not 13>12
+gate 16C/2 not 1>2
+gate 16C/4 not 3>4
+gate 16C/6 not 5>6
+gate 16C/10 not 11>10
+gate 16C/12 not 13>12
+gate 2B/3 nand 1,2>3
+gate 2B/6 nand 4,5>6
+gate 2B/8 nand 9,10>8
+gate 2B/11 nand 12,13>11
+gate 10C/3 nand 1,2>3
+gate 10C/6 nand 4,5>6
+gate 10C/8 nand 9,10>8
+gate 10C/11 nand 12,13>11
+gate 12B/3 nand 1,2>3
+gate 12B/6 nand 4,5>6
+gate 12B/8 nand 9,10>8
+gate 14C/3 nand 1,2>3
+gate 14C/6 nand 4,5>6
+gate 14C/8 nand 9,10>8
+gate 14C/11 nand 12,13>11
+gate 16B/3 nand 1,2>3
+gate 16B/6 nand 4,5>6
+gate 16B/8 nand 9,10>8
+gate 16B/11 nand 12,13>11
+gate 8A/6 nand 1,2,4,5>6
+gate 8A/8 nand 9,10,12,13>8
+gate 8C/1 nor 2,3>1
+gate 8C/4 nor 5,6>4
+gate 8C/10 nor 8,9>10
+gate 8C/13 nor 11,12>13
+gate 10B/3 or 1,2>3
+gate 10B/6 or 4,5>6
+gate 10B/8 or 9,10>8
+gate 6B/8 and-or-invert 1,11,12,13,9,10,4,5,6,2,3>8
+
+note Types: 74S158 (2A, 4A), 74191, 74175, 74161, 8098, 8097, 7474, 123 (each half of 18B, 2C, 4C, 6C) and 74S64 are printed in or under the symbol. The gates carry only their position. Their types come from the printed parts list: it has one inverter type (3 x 7414: 6A, 8B, 16C), one two-input NAND type (5 x 74132: 2B, 10C, 12B, 14C, 16B), 1 x 7413 (8A, two four-input NAND gates, pins 1,2,4,5>6 and 9,10,12,13>8), 1 x 7402 (8C, the X boxes, pins 2,3>1 5,6>4 8,9>10 11,12>13) and 1 x 7432 (10B, X box plus half box). Every drawn pin number fits the catalogue pinout of the type.
+note Parts list on the page: 1 stk. 560 ohm, 2 1k, 1 10k, 7 33k, 2 1000pF, 1 2200pF, 1 4700pF; 1 pk. 7432, 1 7402, 1 7413, 3 7414, 1 7474, 1 74S64, 4 74123, 5 74132, 2 74S158, 1 74161, 1 74175, 1 74191, 1 8097, 1 8098, 2 220 ohm/330 ohm; 26 pk. The 26 chips and packs drawn match it. Difference, not settled here: FIVE 1k resistors are drawn (oscillator, RSECT~, H, RBUSY~, MSP), the list has two.
+note 14A and 16A: the parts list line "2 - 220 ohm/330 ohm" and the texts 14A8, 16A6 ... beside the lines from the edge connector. At 14A8 the pack's inside is drawn out once: 220 ohm from the line up to a supply bar and 330 ohm from the line down to ground. At every other such line the same place carries a U mark above and an upside-down U mark below the dot, with the pack and pin beside it. Each pack pin is written on its line; the supply and ground pins of the packs are not drawn and not written. Drawn pins: 14A 1, 2, 3, 4, 5, 6, 8, 9, 10, 11, 12, 13; 16A 4, 5, 6, 8, 9, 10, 11, 12.
+note The edge connector: the names printed at circles 10-55 are the card's own (SR0-SR7 on 10-17, CL~ 18, WRITETA 19, MDB0-MDB8 on 43-46 and 51-55 ...), not the I/O bus names of nord10-io-card-backplane, so no connector line is written.
+note Level digits: most are a filled dot, a few are a small open ring (FRDP3, FRDS, FCLRG, READCL at 16B pin 11, S3SIWCL at 10C pin 4, SIMWCL at circle 5). Both are read as the digit 0.
+
+# ---- READ DATA: FRDP0-7 through the two 74S158 to SR0-7 ----
+net FRDP0~: P.79 14A.8 2A.3
+net FRDP1~: P.81 16A.6 2A.6
+net FRDP2~: P.83 16A.5 2A.10
+net FRDP3~: P.85 16A.4 2A.13
+net FRDP4~: P.87 16A.12 4A.3
+net FRDP5~: P.89 16A.11 4A.6
+net FRDP6~: P.91 16A.10 4A.10
+net FRDP7~: P.93 16A.9 4A.13
+net GND: P.78 P.80 P.82 P.84 P.86 P.88 P.90 P.92
+net SD0~: 4B.2 2A.2 4A.2
+net SD1~: 4B.3 2A.5 4A.5
+net SD2~: 4B.6 2A.11 4A.11
+net SD3~: 4B.7 2A.14 4A.14
+net SR0: 2A.4 P.10
+net SR1: 2A.7 P.11
+net SR2: 2A.9 P.12
+net SR3: 2A.12 P.13
+net SR4: 4A.4 P.14
+net SR5: 4A.7 P.15
+net SR6: 4A.9 P.16
+net SR7: 4A.12 P.17
+net TEST~: 8B.4 2A.1 4A.1
+net GND: 2A.15 4A.15
+note Circles 78, 80, 82, 84, 86, 88, 90, 92 stand on one rail that ends in a ground symbol; the name FRDPn stands between the even and the odd circle and the signal wire leaves the odd circle (79 ... 93).
+
+# ---- the simulate counter 4B, the two flip-flops of 14B and their oscillator ----
+net H: 4B.15 4B.1 4B.10 4B.9 4B.5
+net ENSIM: 4B.11 14B.1 16B.9
+net 10C_3: 10C.3 4B.14
+net GND: 4B.4
+net Y~: 14B.6 14B.4 10C.1 8C.12
+net X: 14B.2 14B.5 10C.2 8C.11
+net SIMCL: 8C.13
+net 16B_10: 16B.10 R-16B-1.1 C-16B-1.1
+net 16B_8: 16B.8 R-16B-1.2 16C.5
+net 16C_6: 16C.6 14B.9
+net GND: C-16B-1.2
+note 4B: the drawing puts SD0 on pin 2, SD1 on pin 3, SD2 on pin 6, SD3 on pin 7 (written as drawn). Pin 4 carries the text GND, pin 5 the text H.
+note 14B: only pins 1, 4, 5, 2, 6, 9 are drawn; the box prints 1 at pin 2 and 0 at pin 6. The names x and y are written in small letters on the page.
+note Oscillator: 1k between 16B pin 10 and 16B pin 8; 1000pF from 16B pin 10 to ground. The ENSIM line to 16B pin 9 CROSSES the wire from the resistor down to the capacitor with no dot (the joint at pin 10 just above has a clear dot): not joined.
+
+# ---- status drivers 10A (8098) and 12A (8097) ----
+net RSECT~: P.34 R-10A-1.2 10A.1 10A.15 12A.1 12A.15
+net +5V: R-10A-1.1
+net FWENS~: P.47 10A.2
+net FONLS~: P.48 10A.4
+net FBUTS~: P.49 10A.6
+net MDB1: 10A.3 P.44
+net MDB0: 10A.5 P.43
+net MDB2: 10A.7 P.45
+net MDB3: 10A.9 P.46
+net MDB4: 10A.11 P.51
+net VF1: 12C.14 12A.2
+net VF2: 12C.13 12A.4
+net VF3: 12C.12 12A.6
+net VF4: 12C.11 12A.10
+net MDB5: 12A.3 P.52
+net MDB6: 12A.5 P.53
+net MDB7: 12A.7 P.54
+net MDB8: 12A.9 P.55
+note 10A: FWENS~ on pin 2 drives MDB1 (circle 44) and FONLS~ on pin 4 drives MDB0 (circle 43), as drawn. Pins 13, 14 of 10A and 11-14 of 12A are not drawn.
+
+# ---- the two latches of 14C and the counter 12C ----
+net FCRES~: P.57 14A.6 14C.1
+net 14C_3: 14C.3 14C.4
+net FCRE~: 14C.6 14C.2 10A.10
+net CF~: P.50 12C.1 14C.5 14C.13
+net FLRES~: P.59 14A.5 14C.9
+net 14C_8: 14C.8 14C.12
+net FLRE~: 14C.11 14C.10 10A.12
+net GND: P.56 P.58 P.60
+net VFRES~: P.61 14A.4 12C.2
+net H: 12C.9 12C.10
+net 12C_15: 12C.15 16C.13
+net 16C_12: 16C.12 12C.7
+open 12C.3 12C.4 12C.5 12C.6
+note 12C: four short stubs with no number and no wire are drawn on the left side of the box. The chip's four pins that are nowhere else on the drawing are 3, 4, 5, 6, but no number is printed at the stubs, so the four pins are OPEN.
+note The name VFRES~ stands between circle 61 (the signal, with 14A4) and circle 60 (to ground); FWDS~ stands the same way between 77 and 76.
+
+# ---- status lines from the tape unit ----
+net GND: P.62 P.64 P.66 P.68
+net FGDBS~: P.63 14A.3 6A.1
+net SB6~: 6A.2 P.25 8A.2
+net FFMDS~: P.65 14A.2 8B.13
+net 8B_12: 8B.12 6A.3
+net SB7~: 6A.4 P.26 8A.4
+net FCHDS~: P.67 14A.1 6A.9
+net 6A_8: 6A.8 6A.5
+net SB8~: 6A.6 P.27 8A.5
+net FFOTS~: P.69 14A.13 8B.11
+net 8B_10: 8B.10 6A.13
+net SB9~: 6A.12 P.28 8A.9 8A.10
+net SB5~: P.24 8A.1
+net SB11~: P.30 8A.12
+net SB12~: 12B.3 P.31 8A.13
+net 8A_6: 8A.6 8C.6
+net 8A_8: 8A.8 8C.5
+net ERROR~: 8C.4 P.36
+net WCZ: 6A.10 12B.1 10B.10
+net RCL: 10C.8 12B.2 6B.10
+net WCZ~: P.41 6A.11 10C.13
+note A dark blot stands just above the output wire of 12B pin 3 (SB12~); nothing readable in it.
+
+# ---- ENSIM ----
+net READTA: P.21 6B.9 8C.8
+net WRITETA: P.19 6B.3 8C.9
+net ENSB10~: 8C.10 8C.3 10B.9
+net TEST: P.22 8B.3 10C.12 4C.9
+net 10C_11: 10C.11 8C.2
+net ENSIM: 8C.1 16C.1
+net ENSIM~: 16C.2 16B.1
+
+# ---- SB14, SIMRCL ----
+net GND: P.70
+net FFBYS~: P.71 14A.12 16B.2
+net 16B_3: 16B.3 18B.9 16C.3 18B.1
+net H: 18B.10 18B.11 18B.2 18B.3 18A.1
+net 18B_6: 18B.6 C-18B-1.1
+net 18B_7: 18B.7 C-18B-1.2 R-18B-1.1
+net +5V: R-18B-1.2
+net 18B_12: 18B.12 18A.3
+net GND: 18A.2
+net 16C_4: 16C.4 18A.4
+net SB14~: 18A.6 8B.1 2B.12 2B.2
+net SB14: 8B.2 P.33
+net 18B_15: 18B.15 R-18B-2.1
+net +5V: R-18B-2.2
+net 18B_13: 18B.13 12B.5
+net DA15: P.40 12B.4
+net SIMRCL~: 12B.6 10C.10
+note 18B: the upper half (pins 9, 10, 11, 12, 6, 7) carries the text 4 us, with 1000pF between pins 6 and 7 and 10k from pin 7 to a supply bar; the lower half (pins 1, 2, 3, 13, 15) carries 200 ns, with 33k from pin 15 to a supply bar and no capacitor drawn. Pin 14 is not drawn.
+note 18A: only the half with pins 1, 2, 3, 4, 6 is drawn.
+
+# ---- H and RBUSY ----
+net +5V: R-8B-1.1 R-8B-2.1
+net H: R-8B-1.2
+net RBUSY~: R-8B-2.2 P.6
+note R-8B-1 and R-8B-2 stand alone on the page, between the 14B oscillator and 18B, each from a bar with the text +5V; they are named after the nearest symbol (the 8B inverter of TEST). R-8B-1 ends in a label diamond with the name H: it is the pull-up of every H input on the page. R-8B-2 ends at circle 6, RBUSY~, and nothing else is on that wire.
+
+# ---- the write clock one-shots 2C and 4C ----
+net SIMWCL~: P.5 2C.2 4C.2 12B.9
+net GND: 2C.1 2C.9
+net H: 2C.3 2C.11 4C.3 4C.11
+net 2C_14: 2C.14 C-2C-1.1
+net 2C_15: 2C.15 C-2C-1.2 R-2C-1.1
+net +5V: R-2C-1.2
+net 2C_4: 2C.4 2C.10
+net 2C_7: 2C.7 R-2C-2.1
+net +5V: R-2C-2.2
+net 2C_5: 2C.5 4C.1
+net 4C_14: 4C.14 C-4C-1.1
+net 4C_15: 4C.15 C-4C-1.2 R-4C-1.1
+net +5V: R-4C-1.2
+net 4C_4: 4C.4 4C.10
+net 4C_7: 4C.7 R-4C-2.1
+net +5V: R-4C-2.2
+net 4C_12: 4C.12 12B.10
+net 12B_8: 12B.8 16C.11
+net S3SIWCL~: 16C.10 10C.4
+note 2C and 4C: four boxes marked 2C A, 2C B, 4C C, 4C D. 2C A (pins 1, 2, 3, 4, 14, 15) 40 us with 4700pF and 33k; 2C B (pins 9, 10, 11, 5, 7) 200 ns with 33k; 4C C (pins 1, 2, 3, 4, 14, 15) 20 us with 2200pF and 33k; 4C D (pins 9, 10, 11, 12, 7) 200 ns with 33k. The 200 ns halves have no capacitor drawn and pin 6 is not drawn. The box prints 0 at pins 4 and 12 and 1 at pin 5.
+note The name at circle 5 looks like SINWCL, with N; at 4C pin 2 and at 12B pin 9 it is SIMWCL. The wire from circle 5 goes only to 2C pin 2 and a label diamond. They are written as one signal, SIMWCL~.
+
+# ---- CL and DLC ----
+net GND: P.76
+net FWDS~: P.77 14A.9 10C.5
+net 10C_6: 10C.6 6B.2
+net READCL~: 16B.11 10C.9
+net GND: 6B.1 6B.11 6B.12 6B.13
+net SIMCL: 6B.4
+net ENSIM: 6B.5 6B.6
+net CL~: 6B.8 P.18 6C.2
+net GND: 6C.1 6C.9
+net H: 6C.3 6C.11
+net 6C_15: 6C.15 R-6C-1.1
+net +5V: R-6C-1.2
+net 6C_4: 6C.4 6C.10
+net 6C_7: 6C.7 R-6C-2.1
+net +5V: R-6C-2.2
+net 6C_5: 6C.5 8B.5
+net DLC~: 8B.6 P.20
+note 6B (74S64): the inputs are a stack of numbered places, each number above its own wire. Pin 1 carries the text GND; a wire runs from that line down the left of the places 11, 12 and 13, with a dot at 11 and at 12 and a corner into 13: pins 1, 11, 12, 13 are all on ground. Pin 9 is the wire from circle 21; pin 10 is the wire from 10C pin 8 (RCL); pin 4 SIMCL; pin 5 ENSIM with a dot and a corner into pin 6; pin 2 the wire from 10C pin 6; pin 3 the wire from circle 19.
+note The name READTA stands above circle 21 beside the place of 6B pin 13; it is read as the name of circle 21 (the circle has a label diamond and no other name, and pin 13 is on the ground wire). WRITETA stands under circle 19.
+note 6C: first half (pins 1, 2, 3, 4, 15) and second half (pins 9, 10, 11, 5, 7), both 200 ns with 33k to a supply bar and no capacitor drawn.
+
+# ---- SB13, COMPL, SB10 ----
+net GND: P.72
+net FTBYS~: P.73 14A.11 2B.13
+net SB13: 2B.11 P.32 2B.9
+net MSP: P.4 R-2B-1.1 2B.1
+net GND: R-2B-1.2
+net 2B_3: 2B.3 2B.10
+net 2B_8: 2B.8 2B.4
+net ENCOM: P.7 2B.5
+net COMPL~: 2B.6 P.23 10B.2
+net 10B_8: 10B.8 10B.1
+net SB10~: 10B.3 P.29
+note Circle 29 carries SB10~ and under it the text (Underflow).
+
+# ---- READCL ----
+net GND: P.74 P.94
+net FRDS~: P.75 14A.10 16B.4 16B.5
+net 16B_6: 16B.6 16B.13
+net DA11: P.42 R-10B-1.2 10B.4
+net GND: R-10B-1.1
+net FCLRG~: P.95 16A.8 10B.5
+net 10B_6: 10B.6 16B.12
+note The wire from circle 95 to 10B pin 5 runs along the bottom of circle 42 and touches its outline; it is not the wire of circle 42 (that one leaves the circle at its middle to 10B pin 4 and the 560 ohm resistor to ground).
+
+note Supply bars: R-10A-1, R-18B-1, R-18B-2, R-2C-1, R-2C-2, R-4C-1, R-4C-2, R-6C-1, R-6C-2 and the 220 ohm drawn at 14A8 end in a bare bar with no text. The same bar carries the text +5V at R-8B-1 and R-8B-2, so they are placed on +5V as inferred.
+note Ground: 4B pin 4 and 6B pin 1 carry the text GND; every other ground is a ground symbol. All are written as GND.
+note No supply pins of the chips are drawn on this page; none are written. Not drawn at all: the gates 8B 9>8, 16C 9>8, 12B 12,13>11, 10B 12,13>11, the second half of 18A, two flip-flops of 14B.
+
+inferred R-10A-1.1 R-18B-1.2 R-18B-2.2 R-2C-1.2 R-2C-2.2 R-4C-1.2 R-4C-2.2 R-6C-1.2 R-6C-2.2

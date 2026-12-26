@@ -1,0 +1,501 @@
+# Card 1097 PROCESS CONSOLE CONTROL (NORD-10), sheet 2A97, title block 1097/IV, one drawing page (book page 112).
+# Read from the page picture 1097-process-console-control-files/sources/2A97-p112.png (300 dpi) in enlarged tiles.
+# Names: the small 0 after a name is written as a tilde (RDA~ = RDA with level digit 0); level digit 1 = no tilde.
+block PROCESS_CONSOLE_CONTROL
+page 1
+
+note Parts list as printed on the page: 2 pk 7400, 1 7402, 3 7404, 1 7408, 1 7410, 1 7414, 1 7437, 2 7442, 1 7450, 1 7485, 1 74107, 1 74120, 1 pk 74123, 2 74157, 4 74161, 2 7417, 1 75150, 1 75154, 1 DM8097, 2 DM8599, 1 TMS6010, 1 X-TAL, 1 VP 12/12, Total: 33 pk; 2 stk TIL 113; 2 diodes. The line "2 7417" stands where the two 74175 (1B and 3B, type printed in their boxes) belong; no 7417 symbol is on the page. Three diodes 1N4151 are drawn; the list says 2.
+
+# ---- chips with the type printed in the box ----
+part 11B 74157 283 103 91 361
+part 11A 74157 279 642 91 360
+part 10-11C-D TMS6010 721 223 94 813
+part 9B 8097 1135 407 63 364
+part 1B 74175 1608 202 92 364
+part 3B 74175 1604 712 92 361
+part 5B 7442 2080 203 91 336
+part 5A 7442 2076 714 91 330
+part 7B 8599 2580 208 152 242
+part 7A 8599 2577 716 152 242
+part 15A 75154 3198 840 66 271
+part 3D 74161 275 1149 92 364
+part 1D 74161 599 1150 92 366
+part 1C 74161 1012 1154 93 363
+part 1A 74161 1366 1156 92 364
+part 18-19D VP12 2515 1101 93 302
+part 17B 75150 2572 1493 63 241
+part 19A TIL113 2959 1257 152 93
+part 17A TIL113 2955 1703 154 93
+part 3A 7485 743 1690 91 356
+part 5D 74107
+part 13C 74120
+part 7C 74123
+note 7A and 7B print DM 8599, 9B prints 8097, 15A prints 75 154, 17B prints 75 150, the converter prints VP 12/12 and its position 18-19 D, the UART prints TMS 6010 and its position 10-11/C-D. 5D and 13C are each drawn as two boxes, both with the type printed.
+note 7C is drawn as two boxes. The lower one prints 123 in its corner, the upper one prints no type. The pins printed (1, 2, 3, 13, 14, 15 and 9, 10, 11, 5, 6, 7) fit the 74123 of the parts list. 7C is on the inferred line.
+
+# ---- gates: no type is printed at any gate symbol ----
+part 5C 7400
+part 13B 7400
+part 17C 7402
+part 13A 7408
+part 15B 7410
+part 15D 7450
+part 19C 7437
+note Gate types come from the parts list and the pin numbers at the symbols, not from a print at the symbol: plain boxes with two inputs at 5C and 13B = the 2 pk 7400; boxes with a cross at 17C (pins 2,3-1 5,6-4 8,9-10 11,12-13) = the 1 pk 7402; a box followed by the inverter mark at 13A = the 1 pk 7408; three-input boxes at 15B = the 1 pk 7410; the two four-input halves with a cross at 15D (pins 2,3,4,5-6 and 1,13,9,10-8) = the 1 pk 7450; the four gates with a pointed output at 19C = the 1 pk 7437. All are on the inferred line.
+
+# ---- the four inverter packs: TYPE NOT SETTLED, part lines left out on purpose ----
+# part 3C  <7404 or 7414>
+# part 9A  <7404 or 7414>
+# part 13D <7404 or 7414>
+# part 15C <7404 or 7414>
+note OPEN: the types of 3C, 9A, 13D and 15C. All four are drawn with the same one-input inverter symbol and no type. The parts list has 3 pk 7404 and 1 pk 7414 for them and does not say which position has the 7414; both chips have the same pins. No type is picked here: the four part lines are left as comments, so the check reports their pins as pins of no part until the board photo settles the types. Their gates and nets are read in full below.
+
+# ---- crystal oscillator ----
+part 7D 4915.2KHZ 155 1657 120 180
+note 7D is a box with the position 7D and the text 4915,2 KHz in it (X-TAL in the parts list). One wire leaves it, with the pin number 8 printed. The type is written as the frequency printed; it is no chip type. 7D is on the inferred line.
+
+# ---- the card's 0-99 plug (circled numbers) ----
+part P NORD10-CARD-EDGE
+note The names printed at the circles 10-55 are the card's own (X0-X15, Y0-Y7, B0-B6, BD0-BD5 with DI1-DI6, DI7, BLANK, CLEAR, DISPLAY, STB), and circles 4-7 carry clocks. They are not the I/O bus names of catalog/connectors/nord10-io-card-backplane, so no connector line is written.
+
+# ---- resistors, capacitors, diodes, transistor ----
+part R-13D-1 100OHM
+part C-13D-1 330PF
+part R-1B-1 10KOHM
+part C-1B-1 10UF
+part C-7C-1 33UF
+part R-7C-1 33KOHM
+part D-7C-1 1N4151
+part C-7C-2 10NF
+part R-7C-2 27KOHM
+part R-19A-1 560OHM
+part R-19A-2 1KOHM
+part R-19A-3 270KOHM
+part D-19A-1 1N4151
+part R-17B-1 1KOHM
+part R-17A-1 100OHM
+part R-17A-2 560OHM
+part R-17A-3 270KOHM
+part Q-17A-1 2N3906
+part D-17A-1 1N4151
+part R-13C-1 1KOHM
+part R-11A-1 R
+part C-19C-1 10UF
+note No resistor, capacitor, diode or transistor has a name on the drawing; the names here are made after the chip each stands at. Diode pins: 1 = anode, 2 = cathode. Transistor pins: 1 = emitter, 2 = base, 3 = collector (read from the symbol; the drawing prints no pin numbers).
+note R-11A-1 is the resistor on the LOCK line at circle 60: no value is printed at it.
+
+# ---- gates (pin numbers printed at every gate) ----
+gate 13D/6 not 5>6
+gate 13D/8 not 9>8
+gate 13D/2 not 1>2
+gate 13D/4 not 3>4
+gate 13D/10 not 11>10
+gate 9A/2 not 1>2
+gate 9A/6 not 5>6
+gate 9A/10 not 11>10
+gate 9A/12 not 13>12
+gate 9A/4 not 3>4
+gate 3C/12 not 13>12
+gate 3C/6 not 5>6
+gate 3C/10 not 11>10
+gate 3C/2 not 1>2
+gate 3C/8 not 9>8
+gate 3C/4 not 3>4
+gate 15C/8 not 9>8
+gate 15C/2 not 1>2
+gate 15C/6 not 5>6
+gate 15C/4 not 3>4
+gate 15C/12 not 13>12
+gate 15C/10 not 11>10
+gate 5C/11 nand 12,13>11
+gate 5C/3 nand 2,1>3
+gate 5C/6 nand 5,4>6
+gate 5C/8 nand 9,10>8
+gate 13B/11 nand 12,13>11
+gate 13B/3 nand 2,1>3
+gate 13B/6 nand 4,5>6
+gate 13B/8 nand 9,10>8
+gate 17C/10 nor 9,8>10
+gate 17C/1 nor 3,2>1
+gate 17C/13 nor 12,11>13
+gate 17C/4 nor 6,5>4
+gate 13A/11 and 12,13>11
+gate 13A/8 and 10,9>8
+gate 13A/3 and 2,1>3
+gate 13A/6 and 4,5>6
+gate 15B/12 nand 2,13,1>12
+gate 15B/6 nand 5,4,3>6
+gate 15B/8 nand 10,9,11>8
+gate 15D/6 and-or-invert 5,4,2,3>6
+gate 15D/8 and-or-invert 9,10,1,13>8
+gate 19C/3 nand 1,2>3
+gate 19C/6 nand 4,5>6
+gate 19C/8 nand 10,9>8
+gate 19C/11 nand 13,12>11
+note 15D: each half is drawn as a box split in two, the upper part with two inputs and the lower part with two. Upper half: 5 and 4 in the upper part, 2 and 3 in the lower, output 6. Lower half: 9 and 10 in the upper part, 1 and 13 in the lower, output 8.
+
+supply +12V output of the voltage converter 18-19D (pins 3 and 22), to 17B pin 13
+supply -12V output of the voltage converter 18-19D (pins 10 and 15), to the UART pin 2 and 17B pin 10
+
+# ---- data to the UART: two 74157 ----
+net B0: P.50 11B.14
+net B1: P.53 11B.11
+net B2: P.49 11B.5
+net B3: P.51 11B.2
+net B4: P.54 11A.5
+net B5: P.55 11A.2
+net B6: P.52 11A.14
+net BD0: 11B.13
+net BD1: 11B.10
+net BD2: 11B.6
+net BD3: 11B.3
+net BD4: 11A.6
+net BD5: 11A.3
+net BD6: 11A.13
+net BD7: 11A.10
+net LOCK: 11A.11 P.60 R-11A-1.1
+net +5V: R-11A-1.2
+net TEST: 11B.1 11A.1
+net GND: 11B.15 11A.15
+net D0: 11B.12 10-11C-D.26
+net D1: 11B.9 10-11C-D.27
+net D2: 11B.7 10-11C-D.28
+net D3: 11B.4 10-11C-D.29
+net D4: 11A.7 10-11C-D.30
+net D5: 11A.4 10-11C-D.31
+net D6: 11A.12 10-11C-D.32
+net D7: 11A.9 10-11C-D.33
+note The far end of R-11A-1 is a bare bar with no text. The same bar carries the text +5V at five other resistors on this page, so it is placed on +5V as inferred.
+note The wires of D6 and D7 into the UART (pins 32 and 33) are very faint on the scan; the names and the pin numbers are readable.
+
+# ---- the UART 10-11C-D ----
+net +5V: 10-11C-D.1
+net GND: 10-11C-D.3 10-11C-D.4 10-11C-D.16 10-11C-D.21
+net -12V: 10-11C-D.2
+net 1: 10-11C-D.34 10-11C-D.35 10-11C-D.36 10-11C-D.37 10-11C-D.38 10-11C-D.39
+net 10-11C-D_40: 10-11C-D.40 10-11C-D.17 P.6 P.4
+net C6: P.7
+net C11: P.5
+net DS~: 10-11C-D.23
+net SI: 10-11C-D.20
+net RDA~: 10-11C-D.18
+net SO: 10-11C-D.25
+net TBMT: 10-11C-D.22
+net DA: 10-11C-D.19
+net RD0: 10-11C-D.12 9B.12
+net RD1: 10-11C-D.11 9B.10
+net RD2: 10-11C-D.10 9B.6
+net RD3: 10-11C-D.9 9B.4
+net RD4: 10-11C-D.8 9B.2
+net RD5: 10-11C-D.7 9B.14
+net RD6: 10-11C-D.6 9A.1
+net RD7: 10-11C-D.5 9A.13
+nc 10-11C-D.24 10-11C-D.15 10-11C-D.14 10-11C-D.13
+note The signal printed 1 with level digit 1 is written as the net 1. It is made by inverter 3C pins 5-6 with its input on a ground symbol.
+note Circles 6 and 4 are joined by a dotted wire that goes to the UART pins 40 and 17; no name is printed on it. Circle 7 carries C6 and circle 5 carries C11. The text 19,2 KHz stands above circles 7 and 6 and (1,76 KHz) under circles 5 and 4.
+
+# ---- received data to the card's BD lines ----
+net BD0: 9B.11 P.37
+net BD1: 9B.9 P.36
+net BD2: 9B.7 P.39
+net BD3: 9B.5 P.38
+net BD4: 9B.3 P.34
+net BD5: 9B.13 P.35
+net GND: 9B.1 9B.15
+net BD6~: 9A.2 9A.5
+net BD6: 9A.6 P.41
+net BD5: 9A.11
+net BD5~: 9A.10
+net 9A_12: 9A.12 9A.3
+net BD7: 9A.4
+note At circles 37, 36, 39, 38, 34 and 35 two names are printed: (DI1) to (DI6) with level digit 1 above, BD0 to BD5 under. Each wire also has a name flag with no text. The nets are written BD0-BD5. At circle 41 the name printed is DI7; the same wire carries the flag BD6 at the output of 9A pin 6, and the net is written BD6.
+
+# ---- received-data-available delay, 13D ----
+net DA: 13D.5
+net 13D_6: 13D.6 13D.9
+net 13D_8: 13D.8 R-13D-1.1
+net 13D_1: R-13D-1.2 13D.1 C-13D-1.1
+net GND: C-13D-1.2
+net RDA~: 13D.2 13D.3
+net RDA: 13D.4
+
+# ---- control register 1B ----
+net 1B_1: 1B.1 R-1B-1.1 C-1B-1.1
+net +5V: R-1B-1.2
+net GND: C-1B-1.2
+net BD0: 1B.4
+net BD1: 1B.5
+net BD2: 1B.12
+net BD3: 1B.13
+net BLANK: 1B.2 P.40
+net CLEAR~: 1B.6 P.43
+net SOUND: 1B.10
+net TEST~: 1B.14
+net TEST: 1B.15
+net INST~: 17C.9
+net BD5: 17C.8
+net 17C_10: 17C.10 1B.9
+nc 1B.3 1B.7 1B.11
+note The far end of R-1B-1 (10k) is a bare bar with no text; placed on +5V as inferred, as for R-11A-1. C-1B-1 (10 uF) is drawn with one plate as a line (the 1B pin 1 side, pin 1) and one as an open box (the ground side, pin 2); no plus sign is printed.
+
+# ---- address register 3B and decoders 5B, 5A ----
+net 1: 3B.1
+net BD0: 3B.4
+net BD1: 3B.5
+net BD2: 3B.12
+net BD3: 3B.13
+net A0: 3B.2
+net A1: 3B.7
+net A2: 3B.10
+net A3: 3B.15
+net AS: 3B.9
+nc 3B.3 3B.6 3B.11 3B.14
+net AR0: 5B.15 5A.15
+net AR1: 5B.14 5A.14
+net AR2: 5B.13 5A.13
+net AR3: 3C.13 5C.2
+net AR3~: 3C.12 5C.12
+net LDRIV: 5C.13 5C.1
+net 5C_11: 5C.11 5B.12
+net 5C_3: 5C.3 5A.12
+net X0~: 5B.1 P.21
+net X1~: 5B.2 P.18
+net X2~: 5B.3 P.19
+net X3~: 5B.4 P.20
+net X4~: 5B.5 P.23
+net X5~: 5B.6 P.22
+net X6~: 5B.7 P.25
+net X7~: 5B.9 P.24
+net X8~: 5A.1 P.17
+net X9~: 5A.2 P.14
+net X10~: 5A.3 P.15
+net X11~: 5A.4 P.12
+net X12~: 5A.5 P.13
+net X13~: 5A.6 P.10
+net X14~: 5A.7 P.11
+net X15~: 5A.9 P.16
+
+# ---- Y drivers 7B, 7A ----
+net AR0: 7B.15 7A.15
+net AR1: 7B.14 7A.14
+net AR2: 7B.13 7A.13
+net AR3: 7B.1 7A.1
+net BD0: 7B.12
+net BD1: 7B.10
+net BD2: 7B.6
+net BD3: 7B.4
+net BD4: 7A.10
+net BD5: 7A.12
+net BD6: 7A.6
+net BD7: 7A.4
+net Y0~: 7B.11 P.30
+net Y1~: 7B.9 P.31
+net Y2~: 7B.7 P.27
+net Y3~: 7B.5 P.26
+net Y4~: 7A.9 P.33
+net Y5~: 7A.11 P.32
+net Y6~: 7A.7 P.29
+net Y7~: 7A.5 P.28
+net GND: 7B.2 7A.2
+net WRITE~: 7B.3 7A.3
+
+# ---- line receiver 15A ----
+net +5V: 15A.15
+net 15A_2: 15A.2 15A.3
+net RECEIVED_DATA: P.79 15A.4
+net DATA_SET_READY: P.78 15A.5
+net 19A_5: 15A.7
+net SIM: 15A.13
+net DSRDY~: 15A.12
+net SIC: 15A.10
+net GND: 15A.8
+nc 15A.1 15A.6 15A.14
+note 15A pins 2 and 3 are joined by one wire whose free end carries the text OPEN (no level digit, no name flag). It is written as the net 15A_2.
+note Circle 79 prints RECEIVED DATA and circle 78 prints DATA SET READY, with no level digit; the nets are written with underscores for the spaces.
+
+# ---- counters ----
+net 1: 3C.6
+net GND: 3C.5
+net 1: 3D.1 3D.3 3D.4 3D.5 3D.6 3D.9 3D.7 3D.10
+net OS1: 3D.2
+net C2: 3D.12
+net C3: 3D.11 3C.11 5C.4
+net 1: 1D.1 1D.3 1D.4 1D.5 1D.6 1D.9 1D.7 1D.10
+net 3C_10: 3C.10 1D.2
+net C6: 1D.12 1C.2
+net C7: 1D.11 1A.2
+net 1D_15: 1D.15 5C.5
+net 5C_6: 5C.6 3C.9
+net SP: 3C.8
+net 1: 1C.1 1C.3 1C.5 1C.7 1C.10
+net GND: 1C.4 1C.6
+net RESET~: 1C.9 3C.2
+net C11: 1C.11
+net 1C_15: 1C.15 3C.1
+net 1: 1A.1 1A.3 1A.4 1A.5 1A.6 1A.9 1A.7 1A.10
+net AR0: 1A.14
+net AR1: 1A.13
+net AR2: 1A.12
+net AR3: 1A.11
+net 7D_8: 7D.8 5D.9
+net 1: 5D.10 5D.11 5D.8
+net OSC: 5D.5
+note The clock input of 3D (pin 2) carries a name that reads OS1 with level digit 1; the output of 5D pin 5 carries OSC with level digit 1. As printed the two names differ in their third character, so they are written as two nets, OS1 and OSC. OPEN: whether the drawing means one signal.
+note The wire from 7D pin 8 to 5D pin 9 crosses the vertical wire that joins 5D pins 11 and 8 to the net 1; there is no dot at the crossing (there is one at pin 11): not joined.
+note 3D, 1D and 1A: pins 3, 4, 5, 6 and 9 each run to one vertical wire that comes down from the net 1 at pin 1. 1C: pin 3 runs to the wire of pin 1; pins 4 and 6 carry the text GND and pin 5 the name 1.
+
+# ---- comparator 3A ----
+net AR0: 3A.15
+net A0: 3A.1
+net AR1: 3A.13
+net A1: 3A.14
+net AR2: 3A.12
+net A2: 3A.11
+net AR3: 3A.10
+net A3: 3A.9
+net AR=A: 3A.6
+net 1: 3A.3
+
+# ---- loudspeaker driver 19C ----
+net AR3: 19C.1 19C.4 19C.10 19C.13
+net SOUND: 19C.2 19C.5 19C.9 19C.12
+net 19C_3: 19C.3 19C.6 19C.8 19C.11 P.94
+net P_95: P.95 C-19C-1.1
+net GND: C-19C-1.2
+note The four outputs of 19C are joined on one wire to circle 94. The text LOUD SPEAKER (600 Hz) stands beside circles 94 and 95 and is not on a wire. Circle 95 goes through C-19C-1 (10 uF, the plate drawn as a line on the circle side = pin 1, the open-box plate on the ground side = pin 2) to a ground symbol.
+
+# ---- one-shot 7C, first half (LDRIV) ----
+net C7: 7C.2
+net GND: 7C.1
+net 1: 7C.3
+net LDRIV: 7C.13
+net 7C_14: 7C.14 C-7C-2.1
+net 7C_15: 7C.15 C-7C-2.2 R-7C-2.1
+net +5V: R-7C-2.2
+
+# ---- one-shot 7C, second half (REP) ----
+net KDRY: 7C.10
+net REPC~: 7C.9
+net 1: 7C.11
+net REP: 7C.5
+net 7C_6: 7C.6 C-7C-1.1
+net C-7C-1_2: C-7C-1.2 R-7C-1.1 D-7C-1.1
+net 7C_7: 7C.7 D-7C-1.2
+net +5V: R-7C-1.2
+note Timing parts of the second half: 33 uF from pin 6 to a dotted joint; from the joint the 33k to +5V and the diode 1N4151 down to pin 7 (triangle pointing at pin 7: anode at the joint, cathode at pin 7). The capacitor is drawn with an open-box plate on the pin 6 side (pin 1) and a line plate on the joint side (pin 2); no plus sign is printed.
+
+# ---- LEXP flip-flop 5D and gates ----
+net WRITE~: 5D.13
+net 1: 5D.4 5D.1
+net AS: 5D.12 17C.4
+net LEXP~: 5D.2
+net LEXP: 5D.3
+net INST~: 17C.6
+net BD5~: 17C.5
+net BD6~: 13A.12
+net LEXP~: 13A.13
+net 13A_11: 13A.11 13B.13
+net RDA: 13B.12
+net DISPLAY~: 13B.11 P.42
+net RDA: 15B.2
+net BD6: 15B.13
+net LEXP~: 15B.1
+net INST~: 15B.12
+note The wire from 17C pin 4 up to 5D pin 12 crosses the wire of 5D pin 1 with no dot: not joined.
+
+# ---- data strobe and serial input select, 15D ----
+net KDRY: 15D.5
+net TBMT: 15D.4
+net RDA: 15D.2
+net TEST: 15D.3
+net DS~: 15D.6
+net SIM: 15D.9
+net DSRDY: 15D.10 15C.8
+net SIC: 15D.1
+net DSRDY~: 15D.13 15C.9
+net 15D_8: 15D.8 13D.11
+net SI: 13D.10
+
+# ---- WRITE and KDRY, 13C ----
+net RDA: 13B.2
+net LEXP~: 13B.1
+net 13B_3: 13B.3 13C.4
+net AR=A: 13A.10
+net SP: 13A.9
+net 13A_8: 13A.8 13C.5
+net RDA: 13B.4
+net LEXP: 13B.5
+net 13B_6: 13B.6 13C.2 13C.3
+net WRITE~: 13C.7
+net SE: 13C.1 13C.15 R-13C-1.2
+net +5V: R-13C-1.1
+net REP: 17C.3
+net STB~: P.48 17C.2
+net 17C_1: 17C.1 15C.1 15B.4
+net 15C_2: 15C.2 13B.9
+net SP: 13B.10 15B.5
+net 13B_8: 13B.8 13C.12
+net C2: 13C.11
+net TEST~: 15B.3
+net 15B_6: 15B.6 13C.13 13C.14
+net KDRY: 13C.10
+note 13C, upper box: a short stub with no pin number leaves the right side under pin 7. It is not written.
+
+# ---- repeat control ----
+net D1: 17C.12
+net D2: 17C.11
+net INHREP~: 17C.13 15B.10 P.74
+net D4: 15B.9
+net D6: 15B.11
+net REPC~: 15B.8
+net GND: P.75 P.61
+note Circles 75 and 61 each go to a ground symbol, with no name.
+
+# ---- voltage converter 18-19D ----
+net +5V: 18-19D.1 18-19D.24
+net GND: 18-19D.12 18-19D.13 18-19D.11 18-19D.14 18-19D.2 18-19D.23
+net -12V: 18-19D.10 18-19D.15
+net +12V: 18-19D.3 18-19D.22
+note 18-19D: the pins are drawn in pairs, one number above the other in a small box. Pins 12 and 13 carry the text GND; pins 11 and 14, and pins 2 and 23, each go to a ground symbol. Pins 10 and 15 carry the name flag -12V, pins 3 and 22 the flag +12V.
+
+# ---- current loop input, 19A ----
+net ILINE: P.92 R-19A-1.1
+net 19A_1: R-19A-1.2 19A.1 D-19A-1.2
+net ILINE~: P.93 19A.2 D-19A-1.1
+net 19A_5: 19A.5 R-19A-2.2
+net +5V: R-19A-2.1
+net 19A_6: 19A.6 R-19A-3.1
+net GND: R-19A-3.2 19A.4
+note D-19A-1 is drawn as a triangle pointing up with the bar on top: anode on the wire of circle 93 (and 19A pin 2), cathode on the joint of the 560 ohm resistor and 19A pin 1.
+
+# ---- line driver 17B ----
+net +12V: 17B.13
+net -12V: 17B.10
+net 17B_2: 17B.2 R-17B-1.2
+net +5V: R-17B-1.1
+net TDM: 17B.3
+net GND: 17B.4 17B.5 P.83
+net TRANSM_DATA: 17B.12 P.81
+net REQUEST_TO_SEND: 17B.11 P.80 P.82
+note Circle 81 prints TRANSM. DATA. The output 17B pin 11 goes to circle 80 (REQUEST TO SEND) and by a dotted joint to circle 82 (DATA TERM READY): one wire with two names; the net takes the name at circle 80. Circle 83 goes to a ground symbol with no name.
+note 17B: two short stubs with no pin number leave the right side, one above pin 12 and one under pin 11. They are not written.
+
+# ---- current loop output, 17A ----
+net SO: 13A.2 13A.1
+net TDM: 13A.3 13A.4 13A.5
+net 13A_6: 13A.6 R-17A-1.1
+net 17A_1: R-17A-1.2 17A.1
+net GND: 17A.2
+net 17A_5: 17A.5 R-17A-2.1 Q-17A-1.2
+net OLINE: R-17A-2.2 Q-17A-1.1 D-17A-1.2 P.90
+net OLINE~: 17A.4 Q-17A-1.3 D-17A-1.1 P.91 R-17A-3.2
+net 17A_6: 17A.6 R-17A-3.1
+note 2N3906 at 17A: the base goes to the joint of 17A pin 5 and the left end of the 560 ohm resistor; the leg with the arrow (emitter) goes up to the wire of circle 90 at the right end of the 560 ohm resistor; the other leg (collector) goes down to the wire of circle 91. D-17A-1 is a triangle pointing up with the bar on top: anode on the wire of circle 91, cathode on the wire of circle 90. The 270k goes from 17A pin 6 round to a dot on the wire of pin 4 and circle 91.
+
+# ---- SPARE (dashed box): gates drawn with stubs only ----
+nc 3C.3 3C.4 15C.5 15C.6 15C.3 15C.4 15C.13 15C.12 15C.11 15C.10 5C.9 5C.10 5C.8
+
+note No supply pins of the TTL chips are drawn on this page; none are written.
+
+inferred 5C 13B 17C 13A 15B 15D 19C 7C 7D
+inferred R-11A-1.2 R-1B-1.2
