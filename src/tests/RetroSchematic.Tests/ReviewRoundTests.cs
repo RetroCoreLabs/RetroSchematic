@@ -239,6 +239,21 @@ namespace RetroSchematic.Tests
                 Assert.That(root.GetProperty("rejected").GetArrayLength(), Is.GreaterThan(0));
             }
 
+            // one chip box of 1002 marked as checked by an AI session: the normal export takes the
+            // page as before; an export of a person's checks only leaves the page's chips out
+            // (owner's decision 2026-12-26: such a check counts, and can be left out)
+            SheetEditor ai = new(NetlistReader.ReadFile(f2), null) { Files = SheetAttachments.Load(f2), OpenedFile = f2 };
+            int chip = ai.Root.ReviewBoxes!.FindIndex(b => b.Kind == ReviewBoxes.KindChip && b.Source == 1) + 1;
+            ai.SetReviewBox(chip, ReviewState.Accepted, null, null, checkedBy: ReviewBoxes.ByAiSession);
+            Assert.That(ai.Root.ReviewBoxes[chip - 1].CheckedBy, Does.StartWith("an AI session, 20"));
+            ai.Save(f2);
+            ReviewExport.Run(ReviewProgress.Scan(Lib, problems), h, train, held);
+            using (JsonDocument d = JsonDocument.Parse(File.ReadAllText(p2 + ".json")))
+                Assert.That(d.RootElement.GetProperty("labelled").GetRawText(), Is.EqualTo("[\"chip\", \"gate\", \"pinnum\", \"poscode\"]"));
+            ReviewExport.Run(ReviewProgress.Scan(Lib, problems), h, train, held, personOnly: true);
+            using (JsonDocument d = JsonDocument.Parse(File.ReadAllText(p2 + ".json")))
+                Assert.That(d.RootElement.GetProperty("labelled").GetRawText(), Is.EqualTo("[\"gate\", \"pinnum\", \"poscode\"]"));
+
             // a verdict taken back is gone from the next export
             SetAll(Card("1002-registers"), null, ReviewState.NotChecked);
             ReviewExport.Run(ReviewProgress.Scan(Lib, problems), h, train, held);

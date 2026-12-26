@@ -155,6 +155,17 @@ namespace RetroSchematic.Model
         public string? Comment { get; set; }
 
         /// <summary>
+        /// Gets or sets who gave the box its state when it was not a person in the app, and when
+        /// (<c>an AI session, 2026-12-26</c>); null for a person's check and for a box not checked.
+        /// </summary>
+        /// <remarks>
+        /// Such a check counts like a person's (owner's decision 2026-12-26), and the mark lets it
+        /// be told apart, left out of a training round (<see cref="ReviewExport.Run"/>) or looked
+        /// over later. A person who sets the box's state in the app takes the mark away.
+        /// </remarks>
+        public string? CheckedBy { get; set; }
+
+        /// <summary>
         /// The finder's own box, kept when the box was fixed by hand; null otherwise.
         /// </summary>
         public ReviewRect? Found { get; set; }
@@ -191,6 +202,16 @@ namespace RetroSchematic.Model
         /// The kind of a box round a whole chip.
         /// </summary>
         public const string KindChip = "chip";
+
+        /// <summary>
+        /// Who checks a box through the MCP tools when the caller does not say (<see cref="Stamp"/>).
+        /// </summary>
+        public const string ByAiSession = "an AI session";
+
+        /// <summary>
+        /// The word for a person's own check: it leaves no mark.
+        /// </summary>
+        public const string ByPerson = "a person";
 
         /// <summary>
         /// The kind of a box round a pin number.
@@ -374,6 +395,26 @@ namespace RetroSchematic.Model
         }
 
         /// <summary>
+        /// The mark stored as <see cref="ReviewBox.CheckedBy"/> for a check by <paramref name="who"/>.
+        /// </summary>
+        /// <param name="who">
+        /// Who checks: <see cref="ByPerson"/>, nothing, or another name such as <see cref="ByAiSession"/>.
+        /// </param>
+        /// <param name="day">
+        /// The day of the check.
+        /// </param>
+        /// <returns>
+        /// Null for a person (no mark), else the name and the day: <c>an AI session, 2026-12-26</c>.
+        /// </returns>
+        public static string? Stamp(string? who, DateTimeOffset day)
+        {
+            string w = (who ?? "").Replace('\n', ' ').Trim();
+            if (w.Length == 0 || w.StartsWith(ByPerson, StringComparison.OrdinalIgnoreCase))
+                return null;
+            return w + ", " + day.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
+        }
+
+        /// <summary>
         /// Checks the review boxes of a card: each names a source page the card has, has a width
         /// and height above 0, a kind, a score from 0 to 1, and keeps the finder's own box
         /// exactly when it was fixed.
@@ -419,6 +460,8 @@ namespace RetroSchematic.Model
                     throw new NetlistException(where + " keeps a found box but is not fixed.");
                 if (b.Found != null && (!(b.Found.Width > 0) || !(b.Found.Height > 0)))
                     throw new NetlistException(where + ": the found box needs a width and a height above 0.");
+                if (b.CheckedBy != null && b.State == ReviewState.NotChecked)
+                    throw new NetlistException(where + " says who checked it (checkedBy) but is not checked.");
             }
         }
 
@@ -441,10 +484,14 @@ namespace RetroSchematic.Model
         /// <param name="box">
         /// For <see cref="ReviewState.Fixed"/>: the box as it should be; else null.
         /// </param>
+        /// <param name="checkedBy">
+        /// The mark for a check that is not a person's (<see cref="Stamp"/>), or null for a person:
+        /// stored as <see cref="ReviewBox.CheckedBy"/>, so a person's check takes an older mark away.
+        /// </param>
         /// <exception cref="ArgumentException">
         /// The box does not exist, or a fix has no box (or a box with no size).
         /// </exception>
-        public static void Set(Netlist n, int index, ReviewState state, string? comment, ReviewRect? box)
+        public static void Set(Netlist n, int index, ReviewState state, string? comment, ReviewRect? box, string? checkedBy = null)
         {
             int count = n.ReviewBoxes?.Count ?? 0;
             if (index < 1 || index > count)
@@ -452,7 +499,7 @@ namespace RetroSchematic.Model
             ReviewBox b = n.ReviewBoxes![index - 1];
             if (b.State == ReviewState.Added)
             {
-                SetAdded(n, index, state, comment, box);
+                SetAdded(n, index, state, comment, box, checkedBy);
                 return;
             }
             if (state == ReviewState.Added)
@@ -477,6 +524,7 @@ namespace RetroSchematic.Model
                 b.Found = null;
             }
             b.State = state;
+            b.CheckedBy = state == ReviewState.NotChecked ? null : checkedBy;
             if (comment != null)
                 b.Comment = comment.Trim().Length == 0 ? null : comment.Trim();
         }
@@ -496,7 +544,7 @@ namespace RetroSchematic.Model
         /// </returns>
         public static string Summary(Netlist n, string? kind = null)
         {
-            int nc = 0, ac = 0, rj = 0, fx = 0, ad = 0, chips = 0, gates = 0, count = 0;
+            int nc = 0, ac = 0, rj = 0, fx = 0, ad = 0, chips = 0, gates = 0, count = 0, marked = 0;
             List<ReviewBox> list = n.ReviewBoxes ?? new List<ReviewBox>();
             for (int i = 0; i < list.Count; i++)
             {
@@ -508,6 +556,8 @@ namespace RetroSchematic.Model
                     gates++;
                 else
                     chips++;
+                if (list[i].CheckedBy != null)
+                    marked++;
                 switch (list[i].State)
                 {
                     case ReviewState.Accepted:
@@ -530,7 +580,7 @@ namespace RetroSchematic.Model
             string head = kind != null
                 ? string.Create(CultureInfo.InvariantCulture, $"{count} {kind} boxes")
                 : string.Create(CultureInfo.InvariantCulture, $"{count} boxes ({chips} chip, {gates} gate)");
-            return string.Create(CultureInfo.InvariantCulture, $"{head}: {nc} not checked, {ac} accepted, {rj} rejected, {fx} fixed{(ad > 0 ? string.Create(CultureInfo.InvariantCulture, $", {ad} added") : "")}");
+            return string.Create(CultureInfo.InvariantCulture, $"{head}: {nc} not checked, {ac} accepted, {rj} rejected, {fx} fixed{(ad > 0 ? string.Create(CultureInfo.InvariantCulture, $", {ad} added") : "")}{(marked > 0 ? string.Create(CultureInfo.InvariantCulture, $"; {marked} of the checked not by a person") : "")}");
         }
 
         /// <summary>
@@ -605,10 +655,13 @@ namespace RetroSchematic.Model
         /// <returns>
         /// The number of the new box, 1 = first.
         /// </returns>
+        /// <param name="checkedBy">
+        /// The mark when the box is not drawn by a person (<see cref="Stamp"/>), or null.
+        /// </param>
         /// <exception cref="ArgumentException">
         /// The box has no width or height.
         /// </exception>
-        public static int Add(Netlist n, int source, string kind, string? comment, ReviewRect box)
+        public static int Add(Netlist n, int source, string kind, string? comment, ReviewRect box, string? checkedBy = null)
         {
             if (!(box.Width > 0) || !(box.Height > 0))
                 throw new ArgumentException("An added box needs a width and a height above 0.", nameof(box));
@@ -625,13 +678,14 @@ namespace RetroSchematic.Model
                 // a drawn pin or code box is shown among those to settle until its text is typed, and after
                 Ask = IsText(kind) ? "drawn by hand" : null,
                 Comment = string.IsNullOrWhiteSpace(comment) ? null : comment.Trim(),
+                CheckedBy = checkedBy,
             });
             return n.ReviewBoxes.Count;
         }
 
         // a box a person drew: accepted only stores the comment, fixed gives it a new box, not
         // checked takes it away; there is no finder's box to reject
-        private static void SetAdded(Netlist n, int index, ReviewState state, string? comment, ReviewRect? box)
+        private static void SetAdded(Netlist n, int index, ReviewState state, string? comment, ReviewRect? box, string? checkedBy)
         {
             ReviewBox b = n.ReviewBoxes![index - 1];
             if (state == ReviewState.Rejected)
@@ -652,6 +706,7 @@ namespace RetroSchematic.Model
                 b.Width = box.Width;
                 b.Height = box.Height;
             }
+            b.CheckedBy = checkedBy;
             if (comment != null)
                 b.Comment = comment.Trim().Length == 0 ? null : comment.Trim();
         }

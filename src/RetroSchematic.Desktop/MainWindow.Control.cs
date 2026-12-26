@@ -384,13 +384,23 @@ namespace RetroSchematic.Desktop
                 ReviewCode.Text = cd == "-" ? "" : cd;
             if (v.TryGetValue("type", out string? ty) && ty.Length > 0)
                 ReviewType.Text = ty == "-" ? "" : ty;
-            bool done = box != null ? FixPickedReviewBox(box) : SetPickedReview(state);
+            // asked for from outside the app: the box is marked with who checks (by=), unless a person
+            bool done;
+            PageChecks.CheckedBy = v.TryGetValue("by", out string? by) ? by : null;
+            try
+            {
+                done = box != null ? FixPickedReviewBox(box) : SetPickedReview(state);
+            }
+            finally
+            {
+                PageChecks.CheckedBy = null;
+            }
             if (!done)
                 return WindowReply.FromError(ReadStatus.Text ?? "The verdict was not stored.");
             return WindowReply.FromText(string.Create(CultureInfo.InvariantCulture, $"Box {index} is {ReviewBoxes.Word(state)} in the window (not saved yet: save_sheet).\n") + ReviewStateText());
         }
 
-        // lines key=value: source, kind, comment, x, y, width, height
+        // lines key=value: source, kind, comment, x, y, width, height, by
         private WindowReply ControlAdd(string argument)
         {
             if (_session == null)
@@ -416,7 +426,16 @@ namespace RetroSchematic.Desktop
             if (ReviewBoxes.IsText(kind) != ShowsText)
                 FilterReviewKind(ReviewBoxes.IsText(kind) ? KindSettle : null);
             ReviewComment.Text = v.TryGetValue("comment", out string? c) ? c : "";
-            int index = AddReviewBox(kind, new ReviewRect { X = Num(v, "x"), Y = Num(v, "y"), Width = Num(v, "width"), Height = Num(v, "height") });
+            int index;
+            PageChecks.CheckedBy = v.TryGetValue("by", out string? by) ? by : null;
+            try
+            {
+                index = AddReviewBox(kind, new ReviewRect { X = Num(v, "x"), Y = Num(v, "y"), Width = Num(v, "width"), Height = Num(v, "height") });
+            }
+            finally
+            {
+                PageChecks.CheckedBy = null;
+            }
             if (index == 0)
                 return WindowReply.FromError(ReadStatus.Text ?? "The box was not added.");
             return WindowReply.FromText(string.Create(CultureInfo.InvariantCulture, $"Box {index} is added in the window (not saved yet: save_sheet).\n") + ReviewStateText());

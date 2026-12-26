@@ -88,6 +88,9 @@ namespace RetroSchematic.Mcp
         /// <param name="type">
         /// A chip or gate box: the catalogue chip type read; empty keeps it, '-' removes it.
         /// </param>
+        /// <param name="checkedBy">
+        /// Who checks: stored on the box with the day unless it is a person.
+        /// </param>
         /// <returns>
         /// What was done.
         /// </returns>
@@ -101,7 +104,8 @@ namespace RetroSchematic.Mcp
             [Description("fixed only: height, page pixels")] double height = 0,
             [Description("pin or code box: the text read (13, 5E); empty = keep")] string? text = null,
             [Description("chip or gate box: the position code written at it (13D); empty = keep, '-' = remove")] string? code = null,
-            [Description("chip or gate box: the chip type written at it, as the catalogue names it (74LS165); empty = keep, '-' = remove")] string? type = null)
+            [Description("chip or gate box: the chip type written at it, as the catalogue names it (74LS165); empty = keep, '-' = remove")] string? type = null,
+            [Description("Who makes this check. Default 'an AI session': the box is marked with it and the day, so the check can be told from a person's, left out of a training round, or looked over later. 'a person' only when a person made the check and this call just passes it on: no mark")] string checkedBy = ReviewBoxes.ByAiSession)
         {
             // the window owns a card it has open: the verdict goes into the window's memory, so
             // the two never hold different verdicts for the same file
@@ -110,7 +114,7 @@ namespace RetroSchematic.Mcp
             {
                 if (!ReviewBoxes.TryParse(state, out ReviewState ws))
                     throw new McpException("state is accepted, rejected, fixed or not-checked.");
-                string arg = string.Create(CultureInfo.InvariantCulture, $"box={index}\nstate={ReviewBoxes.Word(ws)}\ncomment={(comment ?? "").Replace('\n', ' ')}\ntext={(text ?? "").Replace('\n', ' ')}\ncode={(code ?? "").Replace('\n', ' ')}\ntype={(type ?? "").Replace('\n', ' ')}\nx={x}\ny={y}\nwidth={width}\nheight={height}");
+                string arg = string.Create(CultureInfo.InvariantCulture, $"box={index}\nstate={ReviewBoxes.Word(ws)}\ncomment={(comment ?? "").Replace('\n', ' ')}\ntext={(text ?? "").Replace('\n', ' ')}\ncode={(code ?? "").Replace('\n', ' ')}\ntype={(type ?? "").Replace('\n', ' ')}\nx={x}\ny={y}\nwidth={width}\nheight={height}\nby={(checkedBy ?? "").Replace('\n', ' ')}");
                 return "The " + win + " has this card open, so the verdict was made there: " + AskOk(win, WindowTopics.ReviewSet, arg).GetAwaiter().GetResult();
             }
             return Run(e =>
@@ -119,7 +123,7 @@ namespace RetroSchematic.Mcp
                     throw new McpException("state is accepted, rejected, fixed or not-checked.");
                 ReviewRect? box = st == ReviewState.Fixed ? new ReviewRect { X = x, Y = y, Width = width, Height = height } : null;
                 string? c = string.IsNullOrEmpty(comment) ? null : comment.Trim() == "-" ? "" : comment;
-                return e.SetReviewBox(index, st, c, box, string.IsNullOrWhiteSpace(text) ? null : text, KeepOrRemove(code), KeepOrRemove(type)) + " " + ReviewBoxes.Summary(e.Root) + ".";
+                return e.SetReviewBox(index, st, c, box, string.IsNullOrWhiteSpace(text) ? null : text, KeepOrRemove(code), KeepOrRemove(type), checkedBy) + " " + ReviewBoxes.Summary(e.Root) + ".";
             });
         }
 
@@ -147,6 +151,9 @@ namespace RetroSchematic.Mcp
         /// <param name="comment">
         /// The comment.
         /// </param>
+        /// <param name="checkedBy">
+        /// Who adds the box: stored on it with the day unless it is a person.
+        /// </param>
         /// <returns>
         /// What was done.
         /// </returns>
@@ -157,18 +164,19 @@ namespace RetroSchematic.Mcp
             [Description("Top edge, page pixels")] double y,
             [Description("Width")] double width,
             [Description("Height")] double height,
-            [Description("A comment; for a gate 'kind: nor' names the symbol")] string? comment = null)
+            [Description("A comment; for a gate 'kind: nor' names the symbol")] string? comment = null,
+            [Description("Who adds the box. Default 'an AI session': the box is marked with it and the day. 'a person' only when a person drew it and this call just passes it on: no mark")] string checkedBy = ReviewBoxes.ByAiSession)
         {
             string k = (kind ?? "").Trim().ToLowerInvariant();
             string? win = _path == null || Window == null ? null : WindowWithFile(_path).GetAwaiter().GetResult();
             if (win != null)
             {
-                string arg = string.Create(CultureInfo.InvariantCulture, $"source={source}\nkind={k}\ncomment={(comment ?? "").Replace('\n', ' ')}\nx={x}\ny={y}\nwidth={width}\nheight={height}");
+                string arg = string.Create(CultureInfo.InvariantCulture, $"source={source}\nkind={k}\ncomment={(comment ?? "").Replace('\n', ' ')}\nx={x}\ny={y}\nwidth={width}\nheight={height}\nby={(checkedBy ?? "").Replace('\n', ' ')}");
                 return "The " + win + " has this card open, so the box was added there: " + AskOk(win, WindowTopics.ReviewAdd, arg).GetAwaiter().GetResult();
             }
             return Run(e =>
             {
-                int index = e.AddDrawnReviewBox(source, k, comment, new ReviewRect { X = x, Y = y, Width = width, Height = height });
+                int index = e.AddDrawnReviewBox(source, k, comment, new ReviewRect { X = x, Y = y, Width = width, Height = height }, checkedBy);
                 return string.Create(CultureInfo.InvariantCulture, $"Review box {index} is added. ") + ReviewBoxes.Summary(e.Root) + ".";
             });
         }
@@ -393,6 +401,8 @@ namespace RetroSchematic.Mcp
                     sb.Append(", asked: ").Append(b.Ask);
                 if (b.Comment != null)
                     sb.Append(", comment: ").Append(b.Comment);
+                if (b.CheckedBy != null)
+                    sb.Append(", checked by ").Append(b.CheckedBy);
                 sb.Append('\n');
             }
             return sb.ToString();

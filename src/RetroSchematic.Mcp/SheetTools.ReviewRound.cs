@@ -214,13 +214,17 @@ namespace RetroSchematic.Mcp
         /// <param name="window">
         /// The window's process number, or empty when only one runs.
         /// </param>
+        /// <param name="personOnly">
+        /// True leaves out the boxes marked as checked by someone other than a person.
+        /// </param>
         /// <returns>
         /// What was done and the next card.
         /// </returns>
         [McpServerTool(Name = "review_finish"), Description("Finish a card after the person checked its boxes: 1) save it (through the window when the window has it open, else the sheet open here); 2) export every accepted and fixed box of ALL cards so far as training pages (rejected boxes are taught as 'nothing here' on pages whose boxes of that kind are all checked), the fixed held-out pages apart (tools/recognition/data/review-heldout.json, never trained on); 3) unless iterations is 0, start a training round in the background (Python, scripts/reviewround.py) that rebuilds the detector in use, trains it further, and measures the old and the new detector on the held-out pages - see review_training_status; the new detector is NOT put in use (review_use_model, only on the owner's word); 4) say the next card.")]
         public async Task<string> ReviewFinish([Description("The card file; empty = the card open in the window (else the sheet open here)")] string? card = null,
             [Description("Training steps (batches of 8 page crops); 0 = export only, no training")] int iterations = ReviewTraining.DefaultIterations,
-            [Description("The window's process number from window_list; empty when only one window runs")] string? window = null)
+            [Description("The window's process number from window_list; empty when only one window runs")] string? window = null,
+            [Description("true = train only on what a person checked: a box marked as checked by someone else (an AI session, list_review_boxes shows 'checked by') counts as not checked, so its kind on its page is left out")] bool personOnly = false)
         {
             StringBuilder sb = new();
             ReviewTraining t = Training();
@@ -261,7 +265,9 @@ namespace RetroSchematic.Mcp
             // 2) export everything checked so far
             List<string> problems = new();
             List<ReviewCardCount> cards = ReviewProgress.Scan(t.LibraryFolder, problems);
-            ReviewExportResult ex = t.Export(cards);
+            ReviewExportResult ex = t.Export(cards, personOnly);
+            if (personOnly)
+                sb.Append("Only what a person checked: boxes marked as checked by someone else count as not checked.\n");
             sb.Append("Exported ").Append(ex.Line()).Append(" to ").Append(Path.GetDirectoryName(t.TrainFolder)).Append(".\n");
             sb.Append("Held-out pages are fixed in ").Append(t.HeldOutFile).Append(".\n");
             for (int i = 0; i < ex.Skipped.Count; i++)

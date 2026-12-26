@@ -151,8 +151,8 @@ namespace RetroSchematic.Model
             sb.Append(Review).Append(": turns the box review on or off (argument: on or off)\n");
             sb.Append(ReviewKind).Append(": shows only chip or gate boxes in the review list (argument: chip, gate or all)\n");
             sb.Append(ReviewPick).Append(": picks a review box (argument: its number, or next)\n");
-            sb.Append(ReviewSet).Append(": sets a box's verdict in the window (argument lines: box=, state=, comment=, x=, y=, width=, height=)\n");
-            sb.Append(ReviewAdd).Append(": adds a box the finder missed (argument lines: source=, kind=, comment=, x=, y=, width=, height=)\n");
+            sb.Append(ReviewSet).Append(": sets a box's verdict in the window (argument lines: box=, state=, comment=, x=, y=, width=, height=, by= who checks when not a person)\n");
+            sb.Append(ReviewAdd).Append(": adds a box the finder missed (argument lines: source=, kind=, comment=, x=, y=, width=, height=, by= who adds it when not a person)\n");
             sb.Append(ReviewState).Append(": the card file, unsaved changes, review on, kind shown, the box picked and the counts\n");
             sb.Append(Save).Append(": saves the open card file\n");
             sb.Append(UiCommands).Append(": every named command of the window (ui.thing.verb), whether it can be used now, and what it does\n");

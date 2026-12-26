@@ -549,6 +549,10 @@ namespace RetroSchematic.Tests
             Assert.That(t.SetReviewBox(3, "rejected", "two chips in one box"), Does.StartWith("Review box 3 is rejected"));
             Assert.That(t.ListReviewBoxes(state: "accepted"), Does.Contain("1: source 1, ").And.Contain("accepted, comment: right"));
             Assert.That(t.ListReviewBoxes(state: "fixed"), Does.Contain("2: source 1, box 100,200 50x300").And.Contain("finder's box"));
+            // a check through the MCP tools is marked as an AI session's unless the caller says a person made it
+            Assert.That(t.ListReviewBoxes(state: "accepted"), Does.Contain("checked by an AI session, "));
+            Assert.That(t.SetReviewBox(1, "accepted", "right", checkedBy: "a person"), Does.Not.Contain("not by a person").Or.Contain("; 2 of the checked not by a person"));
+            Assert.That(t.ListReviewBoxes(state: "accepted"), Does.Not.Contain("checked by"));
             Assert.That(t.SetReviewBox(1, "accepted", "-"), Does.Not.Contain("(right)"), "'-' removes the comment");
             Assert.Throws<ModelContextProtocol.McpException>(() => t.SetReviewBox(1, "maybe"));
             Assert.That(t.AddReviewBox(1, "chip", 50, 60, 70, 80, "missed"), Does.StartWith("Review box " + (count + 1) + " is added. "));
@@ -642,5 +646,46 @@ namespace RetroSchematic.Tests
         private const int PremarkedBoxes = 3371;
         private const int PremarkedGateBoxes = 10513;
         private const int PagesWithNoChipFound = 13;
+
+        // Owner's decision 2026-12-26: a check by an AI session counts like a person's, but is
+        // marked on the box, so it can be told apart, left out of a training round or looked over.
+        [Test]
+        public void ACheckNotByAPerson_IsMarkedOnTheBox_AndAPersonsCheckTakesTheMarkAway()
+        {
+            Netlist n = Card();
+            DateTimeOffset day = new(2026, 12, 26, 9, 0, 0, TimeSpan.Zero);
+            Assert.That(ReviewBoxes.Stamp(ReviewBoxes.ByAiSession, day), Is.EqualTo("an AI session, 2026-12-26"));
+            Assert.That(ReviewBoxes.Stamp(ReviewBoxes.ByPerson, day), Is.Null, "a person leaves no mark");
+            Assert.That(ReviewBoxes.Stamp("", day), Is.Null);
+            Assert.That(ReviewBoxes.Stamp(null, day), Is.Null);
+
+            ReviewBoxes.Set(n, 1, ReviewState.Accepted, null, null, "an AI session, 2026-12-26");
+            ReviewBoxes.Set(n, 2, ReviewState.Rejected, "a resistor", null);
+            Assert.That((n.ReviewBoxes![0].CheckedBy, n.ReviewBoxes[1].CheckedBy), Is.EqualTo(("an AI session, 2026-12-26", (string?)null)));
+            Assert.That(ReviewBoxes.Summary(n), Is.EqualTo("2 boxes (2 chip, 0 gate): 0 not checked, 1 accepted, 1 rejected, 0 fixed; 1 of the checked not by a person"));
+
+            // the mark is in the file and comes back
+            string json = NetlistReader.Write(n);
+            Assert.That(json, Does.Contain("\"checkedBy\": \"an AI session, 2026-12-26\""));
+            Assert.That(NetlistReader.Parse(json).ReviewBoxes![0].CheckedBy, Is.EqualTo("an AI session, 2026-12-26"));
+
+            // a person looks at it in the app: the mark goes
+            ReviewBoxes.Set(n, 1, ReviewState.Accepted, null, null);
+            Assert.That(n.ReviewBoxes[0].CheckedBy, Is.Null);
+            Assert.That(ReviewBoxes.Summary(n), Does.Not.Contain("not by a person"));
+
+            // un-checking takes the mark away, and a mark on a box not checked is refused
+            ReviewBoxes.Set(n, 1, ReviewState.Accepted, null, null, "an AI session, 2026-12-26");
+            ReviewBoxes.Set(n, 1, ReviewState.NotChecked, null, null, "an AI session, 2026-12-26");
+            Assert.That(n.ReviewBoxes[0].CheckedBy, Is.Null);
+            n.ReviewBoxes[0].CheckedBy = "an AI session, 2026-12-26";
+            Assert.Throws<NetlistException>(() => ReviewBoxes.Check(n));
+            n.ReviewBoxes[0].CheckedBy = null;
+
+            // a box drawn by an AI session is marked too
+            int added = ReviewBoxes.Add(n, 1, "chip", null, new ReviewRect { X = 200, Y = 10, Width = 30, Height = 90 }, "an AI session, 2026-12-26");
+            Assert.That(n.ReviewBoxes[added - 1].CheckedBy, Is.EqualTo("an AI session, 2026-12-26"));
+        }
+
     }
 }

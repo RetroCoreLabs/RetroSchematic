@@ -194,6 +194,17 @@ In the window:
 5. Save (Ctrl+S). The verdicts and comments are written into the card file.
 
 A verdict is allowed when the card is open read-only: it changes no part, pin or signal.
+
+**Who checked a box.** A check made through the MCP tools (`set_review_box`, `add_review_box`) is
+marked on the box as `an AI session` with the day (`checkedBy`, [FORMAT.md](FORMAT.md)); the
+list shows the mark in square brackets after the state, `list_review_boxes` says `checked by`,
+and the count line ends with how many of the checked boxes are not a person's. Such a check
+counts like a person's (owner's decision 2026-12-26). A person who presses Accept, Reject or Fix
+on the box in the app takes the mark away: a person has looked. A training round can leave the
+marked boxes out: `retroschematic review-finish <src> [steps] --person-only`, or `review_finish`
+with `personOnly`; a marked box then counts as not checked, so its kind on its page is not
+exported. A caller that only passes on a person's own check gives `checkedBy` as `a person`,
+and no mark is written. Checks made before 2026-12-26 carry no mark, whoever made them.
 A chip or gate the finder missed: press **Add chip** or **Add gate** and drag a box round it (state
 `added`). **Least certain first** lists the boxes by the finder's score, lowest first.
 

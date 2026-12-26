@@ -122,11 +122,14 @@ namespace RetroSchematic.Model
         /// <param name="cards">
         /// The cards (<see cref="ReviewProgress.Scan"/>).
         /// </param>
+        /// <param name="personOnly">
+        /// True leaves out the boxes a person did not check (<see cref="ReviewExport.Run"/>).
+        /// </param>
         /// <returns>
         /// What was written.
         /// </returns>
-        public ReviewExportResult Export(List<ReviewCardCount> cards)
-            => ReviewExport.Run(cards, ReviewHeldOut.Load(HeldOutFile), TrainFolder, HeldOutFolder);
+        public ReviewExportResult Export(List<ReviewCardCount> cards, bool personOnly = false)
+            => ReviewExport.Run(cards, ReviewHeldOut.Load(HeldOutFile), TrainFolder, HeldOutFolder, personOnly);
 
         /// <summary>
         /// The round still running, or null. A round runs while its status is not done or failed

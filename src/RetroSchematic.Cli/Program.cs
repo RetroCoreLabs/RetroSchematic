@@ -75,8 +75,9 @@ namespace RetroSchematic.Cli
             "    and what it did as JSON, and the watched signals as a VCD file; exit 1 when an expect step fails\n" +
             "retroschematic review-progress <src> [--all]               how far the box review has come (src: the repository's src folder)\n" +
             "    and the next card to check (docs/manual-verify.md)\n" +
-            "retroschematic review-finish <src> [steps]                export every checked box of every card as training pages (the held-out\n" +
-            "    pages apart) and start a training round in the background (default 2000 steps; 0 = export only)\n" +
+            "retroschematic review-finish <src> [steps] [--person-only] export every checked box of every card as training pages (the held-out\n" +
+            "    pages apart) and start a training round in the background (default 2000 steps; 0 = export only);\n" +
+            "    --person-only leaves out the boxes marked as checked by someone other than a person (an AI session)\n" +
             "retroschematic review-status <src> [round]                how a training round is going, and its old and new numbers when done\n" +
             "retroschematic card-index <sheets> <out.txt>             list every card under the sheets folder with its machine, number,\n" +
             "    title, pages, parts, scans, chip boxes and wired signals as one text file (one card per line, tabs between the fields); the web page reads it\n" +
@@ -489,12 +490,17 @@ namespace RetroSchematic.Cli
                 default:
                     {
                         int steps = ReviewTraining.DefaultIterations;
-                        if (args.Length > 2 && !int.TryParse(args[2], System.Globalization.NumberStyles.Integer, System.Globalization.CultureInfo.InvariantCulture, out steps))
+                        // --person-only may stand anywhere after the folder; what is left is the step count
+                        bool personOnly = Array.IndexOf(args, "--person-only") >= 2;
+                        string[] rest = Array.FindAll(args, a => a != "--person-only");
+                        if (rest.Length > 2 && !int.TryParse(rest[2], System.Globalization.NumberStyles.Integer, System.Globalization.CultureInfo.InvariantCulture, out steps))
                         {
                             Console.Error.Write(Help);
                             return 2;
                         }
-                        ReviewExportResult ex = t.Export(cards);
+                        ReviewExportResult ex = t.Export(cards, personOnly);
+                        if (personOnly)
+                            Console.WriteLine("Only what a person checked: boxes marked as checked by someone else count as not checked.");
                         Console.WriteLine("Exported " + ex.Line() + " to " + Path.GetDirectoryName(t.TrainFolder) + ".");
                         for (int i = 0; i < ex.Skipped.Count; i++)
                             Console.WriteLine("  not exported: " + ex.Skipped[i]);

@@ -43,15 +43,20 @@ namespace RetroSchematic.Render
         /// <param name="type">
         /// On a chip or gate box: the catalogue chip type read; null keeps it, empty removes it.
         /// </param>
+        /// <param name="checkedBy">
+        /// Who checks when it is not a person in the app (<see cref="ReviewBoxes.ByAiSession"/>), or
+        /// null for a person: the box is marked with it and the day (<see cref="ReviewBox.CheckedBy"/>).
+        /// </param>
         /// <returns>
         /// What was done, in words.
         /// </returns>
         /// <exception cref="SheetEditException">
         /// The box does not exist, or a fix has no box.
         /// </exception>
-        public string SetReviewBox(int index, ReviewState state, string? comment, ReviewRect? box, string? text = null, string? code = null, string? type = null)
+        public string SetReviewBox(int index, ReviewState state, string? comment, ReviewRect? box, string? text = null, string? code = null, string? type = null, string? checkedBy = null)
         {
             Netlist test = NetlistReader.Clone(Root);
+            string? mark = ReviewBoxes.Stamp(checkedBy, DateTimeOffset.Now);
             int filled;
             try
             {
@@ -59,11 +64,12 @@ namespace RetroSchematic.Render
                     ReviewBoxes.SetText(test, index, text);
                 if (code != null || type != null)
                 {
-                    // a person's own reading: who read it says so, and nothing is asked any more
+                    // a reading typed in at the check: who read it says so (a person, or the mark
+                    // of whoever checks), and nothing is asked any more
                     CheckType(type);
-                    ReviewBoxes.SetReading(test, index, code, type, "a person, " + DateTimeOffset.Now.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture), null);
+                    ReviewBoxes.SetReading(test, index, code, type, mark ?? ReviewBoxes.ByPerson + ", " + DateTimeOffset.Now.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture), null);
                 }
-                ReviewBoxes.Set(test, index, state, comment, box);
+                ReviewBoxes.Set(test, index, state, comment, box, mark);
                 // a box drawn by hand and taken back is gone: nothing to carry
                 filled = (test.ReviewBoxes?.Count ?? 0) == Root.ReviewBoxes!.Count ? FillGateTypes(test, index) : 0;
                 ReviewBoxes.Check(test);
@@ -124,16 +130,19 @@ namespace RetroSchematic.Render
         /// <returns>
         /// The number of the new box, 1 = first.
         /// </returns>
+        /// <param name="checkedBy">
+        /// Who draws the box when it is not a person in the app, or null (<see cref="SetReviewBox"/>).
+        /// </param>
         /// <exception cref="SheetEditException">
         /// The page does not exist or the box breaks a rule.
         /// </exception>
-        public int AddDrawnReviewBox(int source, string kind, string? comment, ReviewRect box)
+        public int AddDrawnReviewBox(int source, string kind, string? comment, ReviewRect box, string? checkedBy = null)
         {
             Netlist test = NetlistReader.Clone(Root);
             int index;
             try
             {
-                index = ReviewBoxes.Add(test, source, kind, comment, box);
+                index = ReviewBoxes.Add(test, source, kind, comment, box, ReviewBoxes.Stamp(checkedBy, DateTimeOffset.Now));
                 ReviewBoxes.Check(test);
             }
             catch (Exception e) when (e is ArgumentException or NetlistException)

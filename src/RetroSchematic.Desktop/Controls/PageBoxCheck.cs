@@ -41,6 +41,17 @@ namespace RetroSchematic.Desktop.Controls
         public const string FilterAll = "All boxes";
 
         /// <summary>
+        /// Gets or sets who makes the checks that follow when it is not the person at the app
+        /// (<see cref="ReviewBoxes.ByAiSession"/>); null, the normal state, for the person.
+        /// </summary>
+        /// <remarks>
+        /// The window sets it only for the length of one check asked for from outside (the MCP
+        /// tools, <c>review-set</c> and <c>review-add</c>), so such a check is marked on the box
+        /// (<see cref="ReviewBox.CheckedBy"/>) and a click in the app never is.
+        /// </remarks>
+        public string? CheckedBy { get; set; }
+
+        /// <summary>
         /// The kind filter's entry for chip and gate boxes together.
         /// </summary>
         public const string KindAll = "All kinds";
@@ -212,7 +223,7 @@ namespace RetroSchematic.Desktop.Controls
             int index;
             try
             {
-                index = session.Editor.AddDrawnReviewBox(_host.ShownSource, kind, _host.CommentText, box);
+                index = session.Editor.AddDrawnReviewBox(_host.ShownSource, kind, _host.CommentText, box, CheckedBy);
             }
             catch (SheetEditException ex)
             {
@@ -431,7 +442,7 @@ namespace RetroSchematic.Desktop.Controls
             {
                 // the comment field as it is: empty removes a comment
                 (string? code, string? type) = ReadingToStore(index);
-                _host.CheckSay(session.Editor.SetReviewBox(index, state, _host.CommentText ?? "", box, TextToStore(index, state), code, type));
+                _host.CheckSay(session.Editor.SetReviewBox(index, state, _host.CommentText ?? "", box, TextToStore(index, state), code, type, CheckedBy));
             }
             catch (SheetEditException ex)
             {
@@ -807,7 +818,7 @@ namespace RetroSchematic.Desktop.Controls
         /// </returns>
         public static string Line(int index, ReviewBox b)
             => string.Create(CultureInfo.InvariantCulture,
-                $"{index}  page {b.Source}  {b.Kind}{(b.Gate != null ? " " + b.Gate : "")}  {b.Text ?? b.Code ?? (ReviewBoxes.IsText(b.Kind) ? "(no text)" : "(no code)")} {b.Type ?? ""}  {b.Score:0.00}  {ReviewBoxes.Word(b.State)}{(b.Comment != null ? "  *" : "")}");
+                $"{index}  page {b.Source}  {b.Kind}{(b.Gate != null ? " " + b.Gate : "")}  {b.Text ?? b.Code ?? (ReviewBoxes.IsText(b.Kind) ? "(no text)" : "(no code)")} {b.Type ?? ""}  {b.Score:0.00}  {ReviewBoxes.Word(b.State)}{(b.Comment != null ? "  *" : "")}{(b.CheckedBy != null ? "  [" + b.CheckedBy + "]" : "")}");
 
         /// <summary>
         /// Gives a box as a row of the list.

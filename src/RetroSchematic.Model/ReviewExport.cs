@@ -120,10 +120,15 @@ namespace RetroSchematic.Model
         /// <param name="heldOutFolder">
         /// Where the held-out pages go.
         /// </param>
+        /// <param name="personOnly">
+        /// True leaves out what a person did not check: a box marked <see cref="ReviewBox.CheckedBy"/>
+        /// counts as not checked, so its kind on its page is not exported. False (the normal way,
+        /// owner's decision 2026-12-26) takes such checks like a person's.
+        /// </param>
         /// <returns>
         /// What was written.
         /// </returns>
-        public static ReviewExportResult Run(List<ReviewCardCount> cards, ReviewHeldOut heldOut, string trainFolder, string heldOutFolder)
+        public static ReviewExportResult Run(List<ReviewCardCount> cards, ReviewHeldOut heldOut, string trainFolder, string heldOutFolder, bool personOnly = false)
         {
             ReviewExportResult r = new();
             Empty(trainFolder);
@@ -139,7 +144,7 @@ namespace RetroSchematic.Model
                     bool held = heldOut.IsHeldOut(card.Key, s, n.Sheet.Id);
                     if (card.NotChecked == card.Total)
                         continue;
-                    Page(n, card, s, held ? heldOutFolder : trainFolder, held, r);
+                    Page(n, card, s, held ? heldOutFolder : trainFolder, held, r, personOnly);
                 }
             }
             heldOut.Save();
@@ -179,7 +184,7 @@ namespace RetroSchematic.Model
         private static readonly string[] s_reviewKinds = { ReviewBoxes.KindChip, ReviewBoxes.KindGate, ReviewBoxes.KindPin, ReviewBoxes.KindCode };
         private static readonly string[] s_classes = { "chip", "gate", "pinnum", "poscode" };
 
-        private static void Page(Netlist n, ReviewCardCount card, int source, string folder, bool held, ReviewExportResult r)
+        private static void Page(Netlist n, ReviewCardCount card, int source, string folder, bool held, ReviewExportResult r, bool personOnly)
         {
             List<ReviewBox> boxes = n.ReviewBoxes!;
             int[] notChecked = new int[4], all = new int[4];
@@ -189,7 +194,7 @@ namespace RetroSchematic.Model
                 if (boxes[i].Source != source || k < 0)
                     continue;
                 all[k]++;
-                if (!Checked(boxes[i]))
+                if (!Checked(boxes[i]) || (personOnly && boxes[i].CheckedBy != null))
                     notChecked[k]++;
             }
             bool[] done = new bool[4];

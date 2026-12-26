@@ -138,7 +138,7 @@ namespace RetroSchematic.Mcp
                 ReviewBox b = boxes[i];
                 if (b.Source != source || (b.Kind != ReviewBoxes.KindChip && b.Kind != ReviewBoxes.KindGate))
                     continue;
-                if (b.State != ReviewState.NotChecked || (b.ReadBy != null && b.ReadBy.StartsWith("a person", StringComparison.Ordinal)))
+                if (b.State != ReviewState.NotChecked || (b.ReadBy != null && (b.ReadBy.StartsWith(ReviewBoxes.ByPerson, StringComparison.Ordinal) || b.ReadBy.StartsWith(ReviewBoxes.ByAiSession, StringComparison.Ordinal))))
                 {
                     left++;
                     continue;

@@ -305,7 +305,9 @@ All are tools of the MCP server inside the RetroSchematic window, tested against
 | `review_use_model` | put a round's detector in use, only on your word |
 
 The same without an LLM, from the command line (`src` is the repository's `src` folder):
-`retroschematic review-progress <src>`, `retroschematic review-finish <src> [steps]` and
+`retroschematic review-progress <src>`, `retroschematic review-finish <src> [steps] [--person-only]`
+(`--person-only`: leave out the boxes marked as checked by an AI session, CARD-LIBRARY.md, "Who
+checked a box") and
 `retroschematic review-status <src> [round]`. The command-line `review-finish` does not save
 the window: save there first.
 

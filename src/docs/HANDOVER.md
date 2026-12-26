@@ -221,8 +221,14 @@ In short:
 - MSD047 (card 1029, 12A and 10A): by Ronny's answer `catalog/chips/7447.json` answers to the
   name (its `alsoNamed` list, `catalog/chips/FORMAT.md`, Names); the card keeps the printed
   type.
-- Waiting for Ronny: whether a check by an AI session counts for the boxes of the partly
-  checked cards.
+- A check by an AI session counts, but is marked (Ronny, 2026-12-26). The mark is built:
+  `checkedBy` on a review box, written by `set_review_box` and `add_review_box` unless the
+  caller says a person made the check, shown in the app's list and by `list_review_boxes`;
+  a person's own verdict in the app takes it away; `review-finish --person-only` (and
+  `review_finish` with `personOnly`) leaves marked boxes out of a training round
+  (`docs/CARD-LIBRARY.md`, "Who checked a box"). **Not done: the checking itself**, the boxes of
+  the 63 partly checked cards (`docs/MORNING-QUESTIONS.md` 6).
+- `models/types-A.onnx` and `types-A.txt` stay (Ronny, 2026-12-26).
 - Chip and part files still missing: a crystal (cards 1021, 1027, 1097), 2N4921 (1060),
   MRRQ1BR relay (1107), switch blocks, MC75113L (1045), 643-1, 9334 and IM-6402 (1122), and
   the list in `docs/MORNING-QUESTIONS.md` section 5. `VP5.json` lacks pins 13, 14, 15 and 24,

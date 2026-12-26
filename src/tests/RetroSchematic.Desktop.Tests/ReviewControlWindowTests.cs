@@ -112,6 +112,10 @@ namespace RetroSchematic.Desktop.Tests
                 Assert.That(set, Does.Contain("verdict was made there"));
                 Assert.That(w.Session.Editor.Root.ReviewBoxes[2].State, Is.EqualTo(ReviewState.Fixed));
                 Assert.That(w.Session.Editor.Root.ReviewBoxes[2].Comment, Is.EqualTo("too narrow"));
+                // the check came through the MCP tool, so the window marks the box as an AI session's;
+                // the verdict clicked in the window above carries no mark (owner's decision 2026-12-26)
+                Assert.That(w.Session.Editor.Root.ReviewBoxes[2].CheckedBy, Does.StartWith("an AI session, 20"));
+                Assert.That(w.Session.Editor.Root.ReviewBoxes[second - 1].CheckedBy, Is.Null);
                 // another card may not be opened over the unsaved verdicts, by either open tool
                 Assert.That(Assert.Throws<McpException>(() => Wait(t.WindowOpenCard(card)))!.Message, Does.Contain("unsaved changes"));
                 Assert.That(Assert.Throws<McpException>(() => t.OpenSheet(card))!.Message, Does.Contain("unsaved changes"));

@@ -64,6 +64,12 @@ What the answer changes: if such checks count, an AI session checks those boxes 
 window program, card by card, and the chips are placed as on the other 120. If they do not,
 Ronny checks them in the window.
 
+**Ronny, 2026-12-26: "Counts, but marked".** An AI session may check the remaining boxes; each
+such box is marked, so it can be told apart, left out of a training round, or looked over
+later. Done the same day: the mark itself (`checkedBy` on a review box, written by the MCP
+tools, shown in the app's list, `review-finish --person-only`; `docs/CARD-LIBRARY.md`, "Who
+checked a box"). NOT done yet: the checking of the boxes on the 63 cards.
+
 ## 7. A name that can be read two ways
 
 A hand-written zero and a capital O are the same shape, so no reader can tell CLE0 from CLEO,
@@ -410,6 +416,7 @@ Came up:
   print does not have. It waits for the VP5 pins to be read from a source.
 - `models/types-A.onnx` and `types-A.txt` are no longer used by the program; the prototype
   tests still run on them (and on `det-L3-before-R001.onnx`). They stay unless Ronny says go.
+  **Ronny, 2026-12-26: "Keep them".**
 - Round R001's file was written as two files (a small `.onnx` and its weights beside it); the
   step that puts a round in use copies one. Put right in the scripts
   (`tools/recognition/scripts/onefile.py`); the networks' output was proved unchanged.
