@@ -26,7 +26,8 @@ The reading format is described in docs/3207-readings/README.md. The checks:
   - a gate line names pins that are in nets, or listed on an "open" line (a pin that could not be
     settled from the drawing: left out on purpose, never guessed) or an "nc" line (drawn as a stub,
     not connected); such a pin must not be in a net;
-  - a pin on an "inferred" line (worked out, not read as printed) must be in a net.
+  - a pin on an "inferred" line (worked out, not read as printed) must be in a net; a part's
+    ref alone on an inferred line says its TYPE is worked out, not printed at it.
 Types with no catalogue file at all are listed, so they can be added from their datasheets.
 """
 import datetime
@@ -135,6 +136,11 @@ def passive_part(ctype):
         return ('bourns-4100r-' + m.group(2), int(m.group(1)))
     if ctype in _PASSIVE_NAMED:
         return _PASSIVE_NAMED[ctype]
+    # a resistor or capacitor with no value printed on the drawing
+    if ctype == 'R':
+        return ('resistor', 2)
+    if ctype == 'C':
+        return ('capacitor', 2)
     if re.match(r'^\d+(\.\d+)?V_ZENER$', ctype):
         return ('zener', 2)
     if re.match(r'^\d+(\.\d+)?MHZ$', ctype):
@@ -225,6 +231,11 @@ def merge(files):
             if p in owner:
                 problems.append('%s is marked open/nc but is in net %s (%s)' % (p, owner[p][0], owner[p][1]))
         for p in sorted(b['inferred']):
+            # a part's ref alone on an inferred line: its TYPE is worked out, not printed at it
+            if '.' not in p:
+                if p not in b['parts']:
+                    problems.append('%s is marked inferred but is not a part' % p)
+                continue
             if p not in owner:
                 problems.append('%s is marked inferred but is in no net' % p)
         b['owner'] = owner
@@ -322,6 +333,9 @@ def part_entry(ref, t, page):
         e.update(type='R', value=t)
     elif PASSIVE_C.match(t):
         e.update(type='C', value=t)
+    elif t in ('R', 'C'):
+        # no value printed on the drawing: the part with no value
+        e['type'] = t
     else:
         e['type'] = t
     e['confidence'] = 'read'
@@ -332,8 +346,15 @@ def part_entry(ref, t, page):
 def write_sheet(files, blocks, path):
     """Put every block that has a reading into the sheet file at path: its parts, gates, nets, pages
     and ports, and an instance of it in the block whose sheet draws its box (a reading with port lines).
-    The top level, the board facts and the blocks with no reading are left as they are."""
+    The top level, the board facts and the blocks with no reading are left as they are.
+
+    A card read as ONE block with no port lines, into a card file that has no blocks, is a flat
+    card: its parts, gates and nets are the card's own top level (the way card 1050 is stored).
+    The chips already placed in the card file stay and are marked read; a placed chip the reading
+    does not have, a chip with another type, or a card that already has wires stops the run:
+    nothing is overwritten."""
     d = json.load(open(path, encoding='utf-8'))
+    flat = len(blocks) == 1 and not any(r['ports'] for r in files) and not d.get('blocks')
     src_by_page = {}
     for i, s in enumerate(d.get('sources', []), 1):
         pg = s.get('original', {}).get('pdfPage')
@@ -347,7 +368,7 @@ def write_sheet(files, blocks, path):
             parent_of[bn] = (r['block'], r['ports'][bn])
     out_blocks = []
     for bn, b in blocks.items():
-        if bn in parent_of:
+        if bn in parent_of or flat:
             parts = b['parts']
             blk = {'name': bn, 'ports': [], 'parts': [], 'gates': [], 'nets': [], 'pages': []}
             for pg in b['pages']:
@@ -356,9 +377,21 @@ def write_sheet(files, blocks, path):
                     e['source'] = src_by_page[pg]
                 blk['pages'].append(e)
             conns = b['connectors']
+            # on a flat card the backplane and front connectors keep the card form of FORMAT.md:
+            # ref P or F, pins P.<n>; only other sockets become J.REF
+            plain = {ref for ref in conns if flat and ref in ('P', 'F')}
+            jconns = {ref: v for ref, v in conns.items() if ref not in plain}
             for ref in sorted(parts):
+                # a flat card's P or F with no connector line: the circled pins of a connector
+                # that is not known yet (FORMAT.md: P.<n>, F.<n>), so no part is written for it
+                if flat and ref in ('P', 'F'):
+                    continue
                 if ref not in conns:
-                    blk['parts'].append(part_entry(ref, parts[ref], b['partpage'][ref]))
+                    e = part_entry(ref, parts[ref], b['partpage'][ref])
+                    if ref in b['inferred']:
+                        e['confidence'] = 'inferred'
+                        e['note'] = 'The type is worked out, not printed at the part; the card note says how.'
+                    blk['parts'].append(e)
             for ref, ((cat, use), pg) in conns.items():
                 rows = set()
                 most = 0
@@ -368,6 +401,10 @@ def write_sheet(files, blocks, path):
                         if m:
                             rows.add(m.group(1).lower()); most = max(most, int(m.group(2)))
                 card_conns = d.setdefault('connectors', [])
+                if ref in plain:
+                    if not any(c['ref'] == ref for c in card_conns):
+                        card_conns.append({'ref': ref, 'catalog': cat, 'use': use})
+                    continue
                 card_conns[:] = [c for c in card_conns if c['ref'] != 'J.' + ref]
                 card_conns.append({'ref': 'J.' + ref, 'catalog': cat, 'use': use, 'rows': sorted(rows), 'pinsPerRow': most})
             seen = set()
@@ -397,7 +434,7 @@ def write_sheet(files, blocks, path):
                     ne['supply'] = True
                 # a pin named by a letter and a number (socket 18A: E1) is stored with the letter in
                 # lowercase, the form the file format allows (e1)
-                ne['pins'] = [{'at': pin_at(p, conns), 'confidence': 'inferred' if p in b['inferred'] else 'read'} for p in uniq]
+                ne['pins'] = [{'at': pin_at(p, jconns), 'confidence': 'inferred' if p in b['inferred'] else 'read'} for p in uniq]
                 blk['nets'].append(ne)
             # the pins drawn as stubs (nc) and the ones not settled (open) are kept as a block note
             notes = list(b['notes'])
@@ -408,7 +445,7 @@ def write_sheet(files, blocks, path):
             blk['note'] = '\n'.join(notes)
             # ports: the names on the parent sheet's port lines, in order; BD~00..BD~23 as one bus port
             names = []
-            for nm in parent_of[bn][1]:
+            for nm in (parent_of[bn][1] if bn in parent_of else []):
                 if nm not in names:
                     names.append(nm)
             bus = [nm for nm in names if re.match(r'^BD~\d\d$', nm)]
@@ -426,6 +463,36 @@ def write_sheet(files, blocks, path):
                     s.append({'net': n, 'active': act})
                 blk['ports'].append({'name': 'BD_0' if nm in bus else port_name(nm), 'direction': dr, 'directionConfidence': conf, 'note': why, 'signals': s})
             out_blocks.append(blk)
+    if flat:
+        blk = out_blocks[0]
+        for n in d.get('nets', []):
+            if n.get('pins'):
+                raise SystemExit('%s already has wires (signal %s): not overwritten' % (path, n['name']))
+        read = {e['ref']: e for e in blk['parts']}
+        kept = []
+        for e in d.get('parts', []):
+            r = read.pop(e['ref'], None)
+            if r is None:
+                raise SystemExit('%s: placed part %s (%s) is not in the reading' % (path, e['ref'], e['type']))
+            if r['type'] != e['type']:
+                raise SystemExit('%s: part %s is %s in the card file and %s in the reading' % (path, e['ref'], e['type'], r['type']))
+            e['confidence'] = r['confidence']
+            e['note'] = r.get('note', 'Type and pins read on the original page.')
+            kept.append(e)
+        d['parts'] = kept + [read[ref] for ref in sorted(read)]
+        d['gates'] = blk['gates']
+        d['nets'] = blk['nets']
+        sheet = d.setdefault('sheet', {})
+        sheet['note'] = 'Parts, gates and wires read pin by pin from the original page.' + ('\n' + blk['note'] if blk['note'] else '')
+        stamp = d.get('file') or {'revision': 0}
+        stamp['revision'] = stamp.get('revision', 0) + 1
+        stamp['modified'] = datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
+        d['file'] = stamp
+        with open(path, 'w', encoding='utf-8', newline='\n') as f:
+            json.dump(d, f, indent=2, ensure_ascii=False)
+            f.write('\n')
+        print('wrote the flat card %s: %d parts, %d gates, %d nets' % (path, len(d['parts']), len(d['gates']), len(d['nets'])))
+        return
     # instances in the parent blocks; a signal the parent level does not have yet is added there with no pins
     byname = dict(existing)
     for blk in out_blocks:

@@ -2,8 +2,8 @@
   "format": "nd-netlist",
   "formatVersion": 3,
   "file": {
-    "revision": 8,
-    "modified": "2026-12-25T21:38:56Z"
+    "revision": 9,
+    "modified": "2026-12-25T23:43:43Z"
   },
   "sheet": {
     "id": "2A89",
@@ -125,21 +125,28 @@
     },
     {
       "ref": "3C",
-      "type": "7420",
+      "type": "74S20",
       "confidence": "inferred",
       "note": "Placed from the checked boxes on the original pages; the chip type is the one the check comment names.",
       "page": "1"
     },
     {
       "ref": "9C",
-      "type": "7411",
+      "type": "74S11",
       "confidence": "inferred",
       "note": "Placed from the checked boxes on the original pages; the chip type is the one the check comment names.",
       "page": "1"
     },
     {
       "ref": "1C",
-      "type": "7411",
+      "type": "74S11",
+      "confidence": "inferred",
+      "note": "Placed from the checked boxes on the original pages; the chip type is the one the check comment names.",
+      "page": "1"
+    },
+    {
+      "ref": "10A",
+      "type": "8820A",
       "confidence": "inferred",
       "note": "Placed from the checked boxes on the original pages; the chip type is the one the check comment names.",
       "page": "1"
@@ -889,6 +896,17 @@
       "gateKind": "and",
       "by": "tool",
       "score": 0.313
+    },
+    {
+      "source": 1,
+      "x": 1043,
+      "y": 1598,
+      "width": 64,
+      "height": 122,
+      "kind": "gate",
+      "ref": "10A",
+      "by": "tool",
+      "score": 0
     }
   ],
   "card": {

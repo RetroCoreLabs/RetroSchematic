@@ -136,9 +136,17 @@ namespace RetroSchematic.Tests
 
             Assert.That(r.Placed, Is.EqualTo(new List<string> { "4B", "22H" }));
             Assert.That(r.TypedFromComment, Is.EqualTo(new List<string> { "4B", "22H" }));
-            Assert.That(e.FindPart("4B")!.Type, Is.EqualTo("74153"));
+            // the part carries the type the drawing writes, not the name of the file it is read from
+            Assert.That(e.FindPart("4B")!.Type, Is.EqualTo("74S153"));
             Assert.That(e.FindPart("4B")!.Note, Does.Contain("the chip type is the one the check comment names"));
-            Assert.That(e.FindPart("22H")!.Type, Is.EqualTo("74164"));
+            Assert.That(e.FindPart("22H")!.Type, Is.EqualTo("74LS164"));
+
+            // a part an earlier run placed under the file's name is given the drawing's type
+            e.FindPart("4B")!.Type = "74153";
+            PlaceCheckedResult again = e.PlaceCheckedChips();
+            Assert.That(again.Retyped, Is.EqualTo(new List<string> { "4B: 74153 -> 74S153" }));
+            Assert.That(e.FindPart("4B")!.Type, Is.EqualTo("74S153"));
+            Assert.That(again.Summary(), Does.Contain("1 given the type the drawing writes"));
             Assert.That(r.Skipped.Count, Is.EqualTo(5));
             Assert.That(r.Skipped[4], Is.EqualTo("14A: no box of it has a chip type, and its comments name more than one"));
             Assert.That(r.Summary(), Does.StartWith("Placed 2 chips from the checked boxes (2 with the chip type the check comment names); 5 positions"));

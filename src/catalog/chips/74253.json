@@ -1,0 +1,266 @@
+{
+  "catalogFormat": "nd-chip",
+  "catalogFormatVersion": 1,
+  "id": "74253",
+  "family": "74",
+  "title": "Dual 4-line-to-1-line data selector/multiplexer with three-state outputs",
+  "package": "DIP-16",
+  "sources": [
+    {
+      "document": "TI data sheet SN54LS253, SN54S253, SN74LS253, SN74S253 Dual 4-line to 1-line data selectors/multiplexers with 3-state outputs, SDLS147 (September 1972, revised March 1988)",
+      "url": "https://www.ti.com/lit/ds/symlink/sn74ls253.pdf",
+      "pages": "pages 1, 2, 4",
+      "familyUsed": "SN74LS253"
+    }
+  ],
+  "pins": [
+    {
+      "pin": 16,
+      "name": "VCC",
+      "role": "power",
+      "voltage": "+5 V"
+    },
+    {
+      "pin": 8,
+      "name": "GND",
+      "role": "ground"
+    },
+    {
+      "pin": 14,
+      "name": "A",
+      "role": "input",
+      "text": "select, common to both sections, least significant (function table, page 1)"
+    },
+    {
+      "pin": 2,
+      "name": "B",
+      "role": "input",
+      "text": "select, common to both sections (function table, page 1)"
+    },
+    {
+      "pin": 1,
+      "name": "1G",
+      "inverted": true,
+      "role": "enable",
+      "active": "low",
+      "controls": [
+        "7"
+      ],
+      "whenInactive": "float",
+      "text": "output control of section 1, active low; while it is high 1Y is high impedance (function table, page 1)"
+    },
+    {
+      "pin": 6,
+      "name": "1C0",
+      "role": "input",
+      "text": "data input 0 of section 1, passed to 1Y when B,A select 0"
+    },
+    {
+      "pin": 5,
+      "name": "1C1",
+      "role": "input",
+      "text": "data input 1 of section 1, passed to 1Y when B,A select 1"
+    },
+    {
+      "pin": 4,
+      "name": "1C2",
+      "role": "input",
+      "text": "data input 2 of section 1, passed to 1Y when B,A select 2"
+    },
+    {
+      "pin": 3,
+      "name": "1C3",
+      "role": "input",
+      "text": "data input 3 of section 1, passed to 1Y when B,A select 3"
+    },
+    {
+      "pin": 7,
+      "name": "1Y",
+      "role": "output",
+      "outputType": "three-state",
+      "enabledBy": "1",
+      "text": "three-state output of section 1: the data input picked by B and A while 1G is low; high impedance while 1G is high (function table, page 1)"
+    },
+    {
+      "pin": 15,
+      "name": "2G",
+      "inverted": true,
+      "role": "enable",
+      "active": "low",
+      "controls": [
+        "9"
+      ],
+      "whenInactive": "float",
+      "text": "output control of section 2, active low; while it is high 2Y is high impedance (function table, page 1)"
+    },
+    {
+      "pin": 10,
+      "name": "2C0",
+      "role": "input",
+      "text": "data input 0 of section 2, passed to 2Y when B,A select 0"
+    },
+    {
+      "pin": 11,
+      "name": "2C1",
+      "role": "input",
+      "text": "data input 1 of section 2, passed to 2Y when B,A select 1"
+    },
+    {
+      "pin": 12,
+      "name": "2C2",
+      "role": "input",
+      "text": "data input 2 of section 2, passed to 2Y when B,A select 2"
+    },
+    {
+      "pin": 13,
+      "name": "2C3",
+      "role": "input",
+      "text": "data input 3 of section 2, passed to 2Y when B,A select 3"
+    },
+    {
+      "pin": 9,
+      "name": "2Y",
+      "role": "output",
+      "outputType": "three-state",
+      "enabledBy": "15",
+      "text": "three-state output of section 2: the data input picked by B and A while 2G is low; high impedance while 2G is high (function table, page 1)"
+    }
+  ],
+  "functions": [
+    {
+      "output": "7",
+      "formula": "1Y = (B'A' AND 1C0) OR (B'A AND 1C1) OR (BA' AND 1C2) OR (BA AND 1C3), Z when /1G high",
+      "text": "When 1G is low, 1Y follows the 1C input picked by B,A; when 1G is high, 1Y is high impedance."
+    },
+    {
+      "output": "9",
+      "formula": "2Y = (B'A' AND 2C0) OR (B'A AND 2C1) OR (BA' AND 2C2) OR (BA AND 2C3), Z when /2G high",
+      "text": "When 2G is low, 2Y follows the 2C input picked by B,A; when 2G is high, 2Y is high impedance."
+    }
+  ],
+  "state": null,
+  "electrical": {
+    "outputLowMaxCurrentMa": 8,
+    "outputHighMaxCurrentMa": -2.6,
+    "outputMaxVoltageV": null,
+    "inputSchmitt": false,
+    "notes": "SN74LS253: VCC 4.75-5.25 V, IOH -2.6 mA, IOL 8 mA, TA 0-70 C. Off-state output current +/-20 uA. Low-level input current: G inputs -0.2 mA, all others -0.4 mA. SN74S253 (page 5): IOH -6.5 mA, IOL 20 mA, off-state output current +/-50 uA."
+  },
+  "timing": [
+    {
+      "from": "*C0, *C1, *C2, *C3",
+      "to": "*Y",
+      "edge": "PLH",
+      "minNs": null,
+      "typNs": 17,
+      "maxNs": 25,
+      "conditions": "VCC 5 V, TA 25 C, CL 15 pF, RL 2 kohm"
+    },
+    {
+      "from": "*C0, *C1, *C2, *C3",
+      "to": "*Y",
+      "edge": "PHL",
+      "minNs": null,
+      "typNs": 13,
+      "maxNs": 20,
+      "conditions": "VCC 5 V, TA 25 C, CL 15 pF, RL 2 kohm"
+    },
+    {
+      "from": "A, B",
+      "to": "1Y, 2Y",
+      "edge": "PLH",
+      "minNs": null,
+      "typNs": 30,
+      "maxNs": 45,
+      "conditions": "VCC 5 V, TA 25 C, CL 15 pF, RL 2 kohm"
+    },
+    {
+      "from": "A, B",
+      "to": "1Y, 2Y",
+      "edge": "PHL",
+      "minNs": null,
+      "typNs": 21,
+      "maxNs": 32,
+      "conditions": "VCC 5 V, TA 25 C, CL 15 pF, RL 2 kohm"
+    },
+    {
+      "from": "/*G",
+      "to": "*Y",
+      "edge": "PZH",
+      "minNs": null,
+      "typNs": 15,
+      "maxNs": 28,
+      "conditions": "VCC 5 V, TA 25 C, CL 15 pF, RL 2 kohm"
+    },
+    {
+      "from": "/*G",
+      "to": "*Y",
+      "edge": "PZL",
+      "minNs": null,
+      "typNs": 15,
+      "maxNs": 23,
+      "conditions": "VCC 5 V, TA 25 C, CL 15 pF, RL 2 kohm"
+    },
+    {
+      "from": "/*G",
+      "to": "*Y",
+      "edge": "PHZ",
+      "minNs": null,
+      "typNs": 27,
+      "maxNs": 41,
+      "conditions": "VCC 5 V, TA 25 C, CL 5 pF, RL 2 kohm"
+    },
+    {
+      "from": "/*G",
+      "to": "*Y",
+      "edge": "PLZ",
+      "minNs": null,
+      "typNs": 18,
+      "maxNs": 27,
+      "conditions": "VCC 5 V, TA 25 C, CL 5 pF, RL 2 kohm"
+    }
+  ],
+  "timingLimits": [],
+  "unknown": [
+    "No minimum propagation delays are printed.",
+    "The data sheet lists only the SN74LS253 and the SN74S253; it has no plain SN74253, so this file holds no figures for a standard-TTL part. The electrical and timing figures here are the SN74LS253's.",
+    "The SN74S253 switching figures (page 5 of the data sheet: data to Y 6 ns typical, 9 ns maximum, and so on) are not in the timing list, which holds one family only."
+  ],
+  "notes": "Three-state version of the 74153, with the same pin numbers. Function table rows (page 1): G'=H -> Z; G'=L: B,A = L,L -> Y = C0; L,H -> C1; H,L -> C2; H,H -> C3. Select inputs A and B are common to both sections; each section has its own output control.",
+  "behaviour": {
+    "kind": "logic",
+    "source": "pages 1, 2 - TI data sheet SDLS147, SN54LS253, SN54S253, SN74LS253, SN74S253",
+    "outputs": [
+      {
+        "pin": "1Y",
+        "formula": "1Y = (B'A' AND 1C0) OR (B'A AND 1C1) OR (BA' AND 1C2) OR (BA AND 1C3)",
+        "type": "three-state",
+        "outputEnable": {
+          "pins": [
+            {
+              "pin": "/1G",
+              "active": "low"
+            }
+          ],
+          "disabled": "Z"
+        },
+        "source": "pages 1, 2 - TI data sheet SDLS147, SN54LS253, SN54S253, SN74LS253, SN74S253"
+      },
+      {
+        "pin": "2Y",
+        "formula": "2Y = (B'A' AND 2C0) OR (B'A AND 2C1) OR (BA' AND 2C2) OR (BA AND 2C3)",
+        "type": "three-state",
+        "outputEnable": {
+          "pins": [
+            {
+              "pin": "/2G",
+              "active": "low"
+            }
+          ],
+          "disabled": "Z"
+        },
+        "source": "pages 1, 2 - TI data sheet SDLS147, SN54LS253, SN54S253, SN74LS253, SN74S253"
+      }
+    ]
+  }
+}

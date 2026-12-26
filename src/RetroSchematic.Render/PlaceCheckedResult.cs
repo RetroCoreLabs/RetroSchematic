@@ -36,6 +36,12 @@ namespace RetroSchematic.Render
         public List<string> TypedFromComment { get; } = new();
 
         /// <summary>
+        /// The parts an earlier run placed under the name of the file their pins were read from,
+        /// now given the type the drawing writes, each as "4B: 74153 -> 74S153".
+        /// </summary>
+        public List<string> Retyped { get; } = new();
+
+        /// <summary>
         /// How many checked chip and gate boxes carry no position code, so they belong to no chip.
         /// </summary>
         public int BoxesWithoutCode { get; set; }
@@ -58,6 +64,8 @@ namespace RetroSchematic.Render
                 text += " (" + TypedFromComment.Count + " with the chip type the check comment names)";
             if (AlreadyThere.Count > 0)
                 text += "; " + AlreadyThere.Count + " already there";
+            if (Retyped.Count > 0)
+                text += "; " + Retyped.Count + " given the type the drawing writes";
             if (Skipped.Count > 0)
                 text += "; " + Skipped.Count + (Skipped.Count == 1 ? " position" : " positions") + " left without a chip";
             if (BoxesWithoutCode > 0)

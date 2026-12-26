@@ -940,6 +940,8 @@ namespace RetroSchematic.Cli
             bool changed = r.Placed.Count > 0 || r.BoxesTied > 0;
             if (changed)
                 e.Save(path);
+            for (int i = 0; i < r.Retyped.Count; i++)
+                Console.WriteLine($"{path}: retyped {r.Retyped[i]}");
             for (int i = 0; i < r.Skipped.Count; i++)
                 Console.WriteLine($"{path}: left {r.Skipped[i]}");
             for (int i = 0; i < r.TypedFromComment.Count; i++)

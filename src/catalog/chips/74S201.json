@@ -1,0 +1,359 @@
+{
+  "catalogFormat": "nd-chip",
+  "catalogFormatVersion": 1,
+  "id": "74S201",
+  "family": "74S",
+  "title": "256-bit read/write memory, three-state output",
+  "package": "DIP-16",
+  "sources": [
+    {
+      "document": "Texas Instruments, The Semiconductor Memory Data Book for Design Engineers, First Edition 1975, Series 54S/74S random-access read/write memories (bulletin DL-S 7512257, May 1975): SN54S201, SN74S201 256-bit (256 x 1) RAMs with 3-state outputs",
+      "url": "https://bitsavers.mirrorservice.org/components/ti/_dataBooks/1975_TI_The_Semiconductor_Memory_Data_Book.pdf",
+      "pages": "172, 173, 174, 176, 177 (PDF pages 173, 174, 175, 177, 178)",
+      "familyUsed": "SN74S201"
+    }
+  ],
+  "pins": [
+    {
+      "pin": 1,
+      "name": "A",
+      "role": "input",
+      "text": "address input A (printed AD A): with the other seven picks one of the 256 bits; one of the four row decoder inputs H, C, B, A (pin assignment page 172, block diagram page 173)"
+    },
+    {
+      "pin": 2,
+      "name": "B",
+      "role": "input",
+      "text": "address input B (printed AD B): with the other seven picks one of the 256 bits; one of the four row decoder inputs H, C, B, A (pin assignment page 172, block diagram page 173)"
+    },
+    {
+      "pin": 3,
+      "name": "CE1",
+      "inverted": true,
+      "role": "enable",
+      "active": "low",
+      "controls": [
+        "6"
+      ],
+      "whenInactive": "float",
+      "text": "chip enable 1, active low: all three CE inputs must be low to read or write; one or more high puts the output in high impedance (function table, page 173)"
+    },
+    {
+      "pin": 4,
+      "name": "CE2",
+      "inverted": true,
+      "role": "enable",
+      "active": "low",
+      "controls": [
+        "6"
+      ],
+      "whenInactive": "float",
+      "text": "chip enable 2, active low: all three CE inputs must be low to read or write; one or more high puts the output in high impedance (function table, page 173)"
+    },
+    {
+      "pin": 5,
+      "name": "CE3",
+      "inverted": true,
+      "role": "enable",
+      "active": "low",
+      "controls": [
+        "6"
+      ],
+      "whenInactive": "float",
+      "text": "chip enable 3, active low: all three CE inputs must be low to read or write; one or more high puts the output in high impedance (function table, page 173)"
+    },
+    {
+      "pin": 6,
+      "name": "DO",
+      "inverted": true,
+      "role": "output",
+      "outputType": "three-state",
+      "enabledBy": "3,4,5,12",
+      "text": "data output, three-state (printed DO with a bar): during a read it is the complement of the data entered; high impedance while writing and while any CE input is high (function table, page 173)"
+    },
+    {
+      "pin": 7,
+      "name": "D",
+      "role": "input",
+      "text": "address input D (printed AD D): with the other seven picks one of the 256 bits; one of the four column decoder inputs G, F, E, D (pin assignment page 172, block diagram page 173)"
+    },
+    {
+      "pin": 8,
+      "name": "GND",
+      "role": "ground"
+    },
+    {
+      "pin": 9,
+      "name": "E",
+      "role": "input",
+      "text": "address input E (printed AD E): with the other seven picks one of the 256 bits; one of the four column decoder inputs G, F, E, D (pin assignment page 172, block diagram page 173)"
+    },
+    {
+      "pin": 10,
+      "name": "F",
+      "role": "input",
+      "text": "address input F (printed AD F): with the other seven picks one of the 256 bits; one of the four column decoder inputs G, F, E, D (pin assignment page 172, block diagram page 173)"
+    },
+    {
+      "pin": 11,
+      "name": "G",
+      "role": "input",
+      "text": "address input G (printed AD G): with the other seven picks one of the 256 bits; one of the four column decoder inputs G, F, E, D (pin assignment page 172, block diagram page 173)"
+    },
+    {
+      "pin": 12,
+      "name": "WE",
+      "inverted": true,
+      "role": "input",
+      "active": "low",
+      "text": "read/write input (printed R/W with a bar over the W): low together with all CE low writes the data input into the addressed bit and puts the output in high impedance; high reads (function table, page 173)"
+    },
+    {
+      "pin": 13,
+      "name": "DI",
+      "role": "input",
+      "text": "data input (printed DI, DATA IN on the block diagram): written into the addressed bit while all CE inputs and the read/write input are low (page 172)"
+    },
+    {
+      "pin": 14,
+      "name": "H",
+      "role": "input",
+      "text": "address input H (printed AD H): with the other seven picks one of the 256 bits; one of the four row decoder inputs H, C, B, A (pin assignment page 172, block diagram page 173)"
+    },
+    {
+      "pin": 15,
+      "name": "C",
+      "role": "input",
+      "text": "address input C (printed AD C): with the other seven picks one of the 256 bits; one of the four row decoder inputs H, C, B, A (pin assignment page 172, block diagram page 173)"
+    },
+    {
+      "pin": 16,
+      "name": "VCC",
+      "role": "power",
+      "voltage": "+5 V"
+    }
+  ],
+  "functions": [
+    {
+      "output": "6",
+      "formula": "/DO = NOT MEM[address] when CE1'=CE2'=CE3'=L AND R/W'=H; otherwise Z",
+      "text": "Read (all CE low, read/write high): the output is the complement of the data entered at the addressed bit. Write (all CE low, read/write low) and inhibit (one or more CE high): the output is in high impedance."
+    }
+  ],
+  "state": {
+    "bits": 256,
+    "changesOn": "while CE1, CE2, CE3 and the read/write input are all low (level-sensitive write)",
+    "rules": [
+      "256 words of 1 bit, fully decoded on the chip: 16 by 16 memory matrix, row decoder inputs H, C, B, A (pins 14, 15, 2, 1), column decoder inputs G, F, E, D (pins 11, 10, 9, 7)",
+      "Write: all CE low and read/write low: the data input is written into the addressed bit; output high impedance",
+      "Read: all CE low and read/write high: the output is the complement of the data entered",
+      "Inhibit: one or more CE high: output high impedance"
+    ]
+  },
+  "electrical": {
+    "outputLowMaxCurrentMa": 16,
+    "outputHighMaxCurrentMa": -10.3,
+    "outputMaxVoltageV": null,
+    "inputSchmitt": false,
+    "notes": "SN74S201: VCC 4.75-5.25 V, TA 0-70 C, IOH -10.3 mA, IOL 16 mA. VIH min 2 V, VIL max 0.8 V. VOH min 2.4 V, typ 2.9 V. VOL typ 0.38 V, max 0.45 V at 16 mA. P-N-P inputs: IIL max -250 uA at 0.5 V (one-eighth of a Series 54S/74S standard load), IIH max 25 uA at 2.7 V. Off-state output current max 40 uA at 2.4 V and -40 uA at 0.4 V. Short-circuit output current -30 to -100 mA. ICC typ 100 mA, max 140 mA. Absolute maximum off-state output voltage 5.5 V (page 173)."
+  },
+  "timing": [
+    {
+      "from": "A, B, C, D, E, F, G, H",
+      "to": "/DO",
+      "edge": "PLH",
+      "minNs": null,
+      "typNs": 42,
+      "maxNs": 65,
+      "conditions": "ta(ad), access time from address; one figure for both output directions. Max over VCC 4.75-5.25 V and TA 0-70 C, typ at VCC 5 V, TA 25 C; CL 30 pF, RL 300 ohm"
+    },
+    {
+      "from": "A, B, C, D, E, F, G, H",
+      "to": "/DO",
+      "edge": "PHL",
+      "minNs": null,
+      "typNs": 42,
+      "maxNs": 65,
+      "conditions": "ta(ad), access time from address; one figure for both output directions. Max over VCC 4.75-5.25 V and TA 0-70 C, typ at VCC 5 V, TA 25 C; CL 30 pF, RL 300 ohm"
+    },
+    {
+      "from": "/CE1, /CE2, /CE3",
+      "to": "/DO",
+      "edge": "PZH",
+      "minNs": null,
+      "typNs": 13,
+      "maxNs": 30,
+      "conditions": "ta(CE), access time from chip enable (enable time); one figure for both output levels. Max over VCC 4.75-5.25 V and TA 0-70 C, typ at VCC 5 V, TA 25 C; CL 30 pF, RL 300 ohm"
+    },
+    {
+      "from": "/CE1, /CE2, /CE3",
+      "to": "/DO",
+      "edge": "PZL",
+      "minNs": null,
+      "typNs": 13,
+      "maxNs": 30,
+      "conditions": "ta(CE), access time from chip enable (enable time); one figure for both output levels. Max over VCC 4.75-5.25 V and TA 0-70 C, typ at VCC 5 V, TA 25 C; CL 30 pF, RL 300 ohm"
+    },
+    {
+      "from": "/WE",
+      "to": "/DO",
+      "edge": "PZH",
+      "minNs": null,
+      "typNs": 20,
+      "maxNs": 40,
+      "conditions": "tSR, sense recovery time after the end of the write pulse; one figure for both output levels. Max over VCC 4.75-5.25 V and TA 0-70 C, typ at VCC 5 V, TA 25 C; CL 30 pF, RL 300 ohm"
+    },
+    {
+      "from": "/WE",
+      "to": "/DO",
+      "edge": "PZL",
+      "minNs": null,
+      "typNs": 20,
+      "maxNs": 40,
+      "conditions": "tSR, sense recovery time after the end of the write pulse; one figure for both output levels. Max over VCC 4.75-5.25 V and TA 0-70 C, typ at VCC 5 V, TA 25 C; CL 30 pF, RL 300 ohm"
+    },
+    {
+      "from": "/CE1, /CE2, /CE3",
+      "to": "/DO",
+      "edge": "PHZ",
+      "minNs": null,
+      "typNs": 9,
+      "maxNs": 20,
+      "conditions": "tPXZ, disable time from high or low level, from chip enable. Max over VCC 4.75-5.25 V and TA 0-70 C, typ at VCC 5 V, TA 25 C; CL 5 pF, RL 300 ohm"
+    },
+    {
+      "from": "/CE1, /CE2, /CE3",
+      "to": "/DO",
+      "edge": "PLZ",
+      "minNs": null,
+      "typNs": 9,
+      "maxNs": 20,
+      "conditions": "tPXZ, disable time from high or low level, from chip enable. Max over VCC 4.75-5.25 V and TA 0-70 C, typ at VCC 5 V, TA 25 C; CL 5 pF, RL 300 ohm"
+    },
+    {
+      "from": "/WE",
+      "to": "/DO",
+      "edge": "PHZ",
+      "minNs": null,
+      "typNs": 13,
+      "maxNs": 35,
+      "conditions": "tPXZ, disable time from high or low level, from read/write. Max over VCC 4.75-5.25 V and TA 0-70 C, typ at VCC 5 V, TA 25 C; CL 5 pF, RL 300 ohm"
+    },
+    {
+      "from": "/WE",
+      "to": "/DO",
+      "edge": "PLZ",
+      "minNs": null,
+      "typNs": 13,
+      "maxNs": 35,
+      "conditions": "tPXZ, disable time from high or low level, from read/write. Max over VCC 4.75-5.25 V and TA 0-70 C, typ at VCC 5 V, TA 25 C; CL 5 pF, RL 300 ohm"
+    }
+  ],
+  "timingLimits": [
+    {
+      "what": "pulse width low",
+      "pin": "/WE",
+      "ref": null,
+      "minNs": 65
+    },
+    {
+      "what": "setup",
+      "pin": "A, B, C, D, E, F, G, H",
+      "ref": "/WE falling (start of write pulse)",
+      "minNs": 0
+    },
+    {
+      "what": "setup",
+      "pin": "/CE1, /CE2, /CE3",
+      "ref": "/WE falling (start of write pulse)",
+      "minNs": 0
+    },
+    {
+      "what": "setup",
+      "pin": "DI",
+      "ref": "/WE rising (end of write pulse)",
+      "minNs": 65
+    },
+    {
+      "what": "hold",
+      "pin": "A, B, C, D, E, F, G, H",
+      "ref": "/WE rising (end of write pulse)",
+      "minNs": 0
+    },
+    {
+      "what": "hold",
+      "pin": "/CE1, /CE2, /CE3",
+      "ref": "/WE rising (end of write pulse)",
+      "minNs": 0
+    },
+    {
+      "what": "hold",
+      "pin": "DI",
+      "ref": "/WE rising (end of write pulse)",
+      "minNs": 0
+    }
+  ],
+  "unknown": [
+    "No minimum delays printed.",
+    "Which address input is the least significant bit: the sheet names the inputs A to H and shows H, C, B, A on the row decoder and G, F, E, D on the column decoder, but gives no weights.",
+    "Power-up content of the memory: not stated.",
+    "The sheet says the 'S201 uses inverted-cell memory elements but does not say whether the cell holds the data or its complement; only the pins are described: the output during a read is the complement of the data entered."
+  ],
+  "notes": "Texas Instruments prints the pin names as AD A to AD H, CE1 to CE3 (bar), R/W (bar over W), DI and DO (bar); here the address pins are A to H and the read/write pin is WE, as in the other memory files. The SN74S301 on the same sheet has the same pins with an open-collector output. The pin numbers are the same as in 74S200.json.",
+  "behaviour": {
+    "kind": "logic",
+    "source": "172, 173 (PDF pages 173, 174) - Texas Instruments, The Semiconductor Memory Data Book for Design Engineers, First Edition 1975",
+    "memory": {
+      "name": "M",
+      "words": 256,
+      "width": 1,
+      "address": [
+        "A",
+        "B",
+        "C",
+        "H",
+        "D",
+        "E",
+        "F",
+        "G"
+      ],
+      "dataIn": [
+        "DI"
+      ],
+      "write": {
+        "when": "NOT /CE1 AND NOT /CE2 AND NOT /CE3 AND NOT /WE",
+        "edge": "level-high"
+      },
+      "source": "172, 173 (PDF pages 173, 174) - Texas Instruments, The Semiconductor Memory Data Book for Design Engineers, First Edition 1975 (function table: read gives the complement of the data entered; kept here as the data input stored and inverted on read; row decoder H, C, B, A, column decoder G, F, E, D - bit order inside the address not given)"
+    },
+    "outputs": [
+      {
+        "pin": "/DO",
+        "formula": "/DO = NOT M1",
+        "type": "three-state",
+        "outputEnable": {
+          "pins": [
+            {
+              "pin": "/CE1",
+              "active": "low"
+            },
+            {
+              "pin": "/CE2",
+              "active": "low"
+            },
+            {
+              "pin": "/CE3",
+              "active": "low"
+            },
+            {
+              "pin": "/WE",
+              "active": "high"
+            }
+          ],
+          "disabled": "Z"
+        },
+        "source": "172, 173 (PDF pages 173, 174) - Texas Instruments, The Semiconductor Memory Data Book for Design Engineers, First Edition 1975"
+      }
+    ]
+  }
+}

@@ -8,11 +8,13 @@ nav:
     - Chips:
       - src/docs/reference/chips/index.md
       - "2107B": src/docs/reference/chips/2107B.md
+      - "2147": src/docs/reference/chips/2147.md
       - "2532": src/docs/reference/chips/2532.md
       - "25LS2521": src/docs/reference/chips/25LS2521.md
       - "27512": src/docs/reference/chips/27512.md
       - "2764_2": src/docs/reference/chips/2764_2.md
       - "3101": src/docs/reference/chips/3101.md
+      - "6305": src/docs/reference/chips/6305.md
       - "7400": src/docs/reference/chips/7400.md
       - "7401": src/docs/reference/chips/7401.md
       - "7402": src/docs/reference/chips/7402.md
@@ -69,6 +71,7 @@ nav:
       - "74244": src/docs/reference/chips/74244.md
       - "74245": src/docs/reference/chips/74245.md
       - "7425": src/docs/reference/chips/7425.md
+      - "74253": src/docs/reference/chips/74253.md
       - "74260": src/docs/reference/chips/74260.md
       - "7427": src/docs/reference/chips/7427.md
       - "74273": src/docs/reference/chips/74273.md
@@ -91,6 +94,7 @@ nav:
       - "7450": src/docs/reference/chips/7450.md
       - "7451": src/docs/reference/chips/7451.md
       - "7453": src/docs/reference/chips/7453.md
+      - "7454": src/docs/reference/chips/7454.md
       - "74629": src/docs/reference/chips/74629.md
       - "7470": src/docs/reference/chips/7470.md
       - "7472": src/docs/reference/chips/7472.md
@@ -145,6 +149,8 @@ nav:
       - "74LS148": src/docs/reference/chips/74LS148.md
       - "74LS153": src/docs/reference/chips/74LS153.md
       - "74LS157": src/docs/reference/chips/74LS157.md
+      - "74LS161": src/docs/reference/chips/74LS161.md
+      - "74LS163": src/docs/reference/chips/74LS163.md
       - "74LS165": src/docs/reference/chips/74LS165.md
       - "74LS175": src/docs/reference/chips/74LS175.md
       - "74LS20": src/docs/reference/chips/74LS20.md
@@ -152,6 +158,7 @@ nav:
       - "74LS240": src/docs/reference/chips/74LS240.md
       - "74LS244": src/docs/reference/chips/74LS244.md
       - "74LS245": src/docs/reference/chips/74LS245.md
+      - "74LS257": src/docs/reference/chips/74LS257.md
       - "74LS27": src/docs/reference/chips/74LS27.md
       - "74LS273": src/docs/reference/chips/74LS273.md
       - "74LS32": src/docs/reference/chips/74LS32.md
@@ -161,6 +168,7 @@ nav:
       - "74LS461": src/docs/reference/chips/74LS461.md
       - "74LS469": src/docs/reference/chips/74LS469.md
       - "74LS51": src/docs/reference/chips/74LS51.md
+      - "74LS54": src/docs/reference/chips/74LS54.md
       - "74LS642_1": src/docs/reference/chips/74LS642_1.md
       - "74LS74": src/docs/reference/chips/74LS74.md
       - "74LS95B": src/docs/reference/chips/74LS95B.md
@@ -176,6 +184,7 @@ nav:
       - "74S157": src/docs/reference/chips/74S157.md
       - "74S175": src/docs/reference/chips/74S175.md
       - "74S200": src/docs/reference/chips/74S200.md
+      - "74S201": src/docs/reference/chips/74S201.md
       - "74S240": src/docs/reference/chips/74S240.md
       - "74S244": src/docs/reference/chips/74S244.md
       - "74S258": src/docs/reference/chips/74S258.md
@@ -190,6 +199,7 @@ nav:
       - "75107": src/docs/reference/chips/75107.md
       - "75108": src/docs/reference/chips/75108.md
       - "75109": src/docs/reference/chips/75109.md
+      - "75110": src/docs/reference/chips/75110.md
       - "75150": src/docs/reference/chips/75150.md
       - "75154": src/docs/reference/chips/75154.md
       - "75176": src/docs/reference/chips/75176.md
@@ -212,6 +222,8 @@ nav:
       - "8831": src/docs/reference/chips/8831.md
       - "8833": src/docs/reference/chips/8833.md
       - "8835": src/docs/reference/chips/8835.md
+      - "8837": src/docs/reference/chips/8837.md
+      - "8838": src/docs/reference/chips/8838.md
       - "AD558": src/docs/reference/chips/AD558.md
       - "AM29864": src/docs/reference/chips/AM29864.md
       - "AM7990": src/docs/reference/chips/AM7990.md

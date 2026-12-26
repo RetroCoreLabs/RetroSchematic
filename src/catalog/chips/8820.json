@@ -143,7 +143,11 @@
     "Output level for open inputs not stated in the pages read.",
     "Output stage type: the schematic shows an emitter-follower pull-up with resistor and a transistor pull-down; recorded as totem-pole.",
     "The ND manual calls this part \"Tri-state line receiver\"; the DS8820 has no three-state output. The ND pinout (1 -, 2 terminate, 3 +, 4 strobe, 6 output) matches the DS8820 exactly.",
-    "Only a typical response time is printed; no tPLH/tPHL split and no maximum."
+    "Only a typical response time is printed; no tPLH/tPHL split and no maximum.",
+    "8820A: on the scan of the electrical table (printed 4-5) the decimal point did not print in some figures: \"3 6\" and \"1 8\" (input resistance min), \"2 5\" (non-inverting input resistance typ and \"1\" output voltage min), \"5 5\" (\"1\" output voltage max), \"2 1\" (strobe high level), \"5 0\" (strobe current at 5.5 V), \"4 5\" (short circuit current typ). They are written in the revision A set as 3.6, 1.8, 2.5, 5.5, 2.1, 5.0 and 4.5; the gap between the digits is where the point belongs, but the point itself is not on the page.",
+    "8820A: the delays are printed with no load and no response time capacitor named; the table says \"see waveforms\" but no waveform drawing is on the pages read (printed 4-4..4-6). Only a typical curve of the widest rejected noise pulse against the response time capacitor is printed (4-6).",
+    "8820A: no minimum propagation delays printed.",
+    "8820A: the sign of VDIFF is not defined in words on the sheet (printed 4-5 tests the \"1\" output at VDIFF = +1 V and the \"0\" output at VDIFF = -1 V)."
   ],
   "notes": "Two independent receivers. ND symbol shows one half with pin numbers of the other half in brackets.",
   "behaviour": {
@@ -175,5 +179,71 @@
         "source": "printed 3-22, schematic: STROBE is the emitter of Q5, whose base and collector sit on the node that drives Q6 (fed by R12 from V+ and pulled down by Q2). A low STROBE pulls that node low through Q5, so Q6, Q7 and Q8 turn off and Q10 pulls OUTPUT high; with STROBE high Q5 is off (strobe current -5 uA at 5.5 V, 3-23) and the receiver works normally. The strobe current of 1.0-1.4 mA at 0.4 V (3-23) is the R12 current this path takes. Read from the schematic; the text states no polarity."
       }
     ]
-  }
+  },
+  "revisions": [
+    {
+      "revision": "A",
+      "part": "8820A",
+      "sources": [
+        {
+          "document": "National Semiconductor 1974 Interface Integrated Circuits, DM7820A/DM8820A dual line receiver",
+          "url": "https://www.bitsavers.org/components/national/_dataBooks/1974_National_Interface_Integrated_Circuits.pdf",
+          "pages": "pdf 145-147 (printed 4-4..4-6)",
+          "familyUsed": "DM8820A"
+        },
+        {
+          "document": "National Semiconductor 1974 Interface Integrated Circuits, AN-83 Data Bus and Differential Line Drivers and Receivers",
+          "url": "https://www.bitsavers.org/components/national/_dataBooks/1974_National_Interface_Integrated_Circuits.pdf",
+          "pages": "pdf 394 (printed 10-63)",
+          "familyUsed": "DM7820A"
+        }
+      ],
+      "timing": [
+        {
+          "from": "IN-*, IN+*",
+          "to": "OUT*",
+          "edge": "PHL",
+          "minNs": null,
+          "typNs": 30,
+          "maxNs": 45,
+          "conditions": "VCC 5 V, TA 25 C"
+        },
+        {
+          "from": "IN-*, IN+*",
+          "to": "OUT*",
+          "edge": "PLH",
+          "minNs": null,
+          "typNs": 35,
+          "maxNs": 55,
+          "conditions": "VCC 5 V, TA 25 C"
+        },
+        {
+          "from": "STROBE*",
+          "to": "OUT*",
+          "edge": "PHL",
+          "minNs": null,
+          "typNs": 16,
+          "maxNs": 25,
+          "conditions": "VCC 5 V, TA 25 C"
+        },
+        {
+          "from": "STROBE*",
+          "to": "OUT*",
+          "edge": "PLH",
+          "minNs": null,
+          "typNs": 18,
+          "maxNs": 30,
+          "conditions": "VCC 5 V, TA 25 C"
+        }
+      ],
+      "timingLimits": [],
+      "electrical": {
+        "outputLowMaxCurrentMa": 16,
+        "outputHighMaxCurrentMa": -0.4,
+        "outputMaxVoltageV": null,
+        "inputSchmitt": false,
+        "notes": "Not a 74-style table (printed 4-5): VOL 0.4 V max (0.22 typ) at 16 mA sink; VOH 2.5 V min (4.0 typ, 5.5 max) at 400 uA source (fanout of ten TTL or DTL). Limits hold for VCC 4.5..5.5 V and 0..70 C for the DM8820A. Differential threshold: +0.06 V typ for a \"1\" output and -0.08 V typ for a \"0\" output; +-0.5 V max for common mode -3..+3 V, +-1.0 V max for common mode -15..+15 V. Strobe: high level 2.1 V min, low level 0.9 V max; 5.0 uA max (0.01 typ) at 5.5 V, -1.4 mA max (-1.0 typ) at 0.4 V. Output short circuit current -2.8..-6.7 mA (-4.5 typ) at VCC 5.5 V with the strobe at 0 V. Inverting input resistance 3.6 k min, 5 k typ; non-inverting 1.8 k min, 2.5 k typ; line termination resistance 120..250 ohm (170 typ) at 25 C. Supply current of one receiver with the output at \"0\": 10.2 mA max (6.5 typ) at 0 V common mode, 6.0 mA max (3.9 typ) at +15 V, 14.0 mA max (9.2 typ) at -15 V; both receivers alike take double. Absolute maximum: supply 8.0 V, common mode and differential input +-20 V, strobe 8.0 V, output sink 50 mA. Strobe low forces the output to \"1\" and the output is \"1\" with both inputs open (both stated in words on printed 4-4)."
+      }
+    }
+  ]
 }

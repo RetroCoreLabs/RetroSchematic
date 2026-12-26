@@ -1,0 +1,240 @@
+{
+  "catalogFormat": "nd-chip",
+  "catalogFormatVersion": 1,
+  "id": "6305",
+  "family": "bipolar-PROM",
+  "title": "2048-bit (512 x 4) Schottky TTL programmable read-only memory, open-collector outputs",
+  "package": "DIP-16",
+  "sources": [
+    {
+      "document": "Monolithic Memories Bipolar LSI Data Book, 1st edition 1978: Standard Performance Schottky Generic PROM Family 53/63XX-1",
+      "url": "http://www.bitsavers.org/components/mmi/_dataBooks/1978_MMI_Bipolar_LSI_Databook_1ed.pdf",
+      "pages": "pdf 15 (printed 2-6: description and selection guide, 6305-1 is 2K, 512x4, open collector, 16 pins, J, N, F), pdf 16 (printed 2-7: pin configuration 53/6305-1), pdf 17 (printed 2-8: absolute maximum ratings, recommended operating conditions, electrical characteristics), pdf 18 (printed 2-9: switching characteristics, standard test load, definition of waveforms)",
+      "familyUsed": "6305-1 (J, N, F)"
+    }
+  ],
+  "pins": [
+    {
+      "pin": 1,
+      "name": "A6",
+      "role": "input",
+      "text": "address input A6; A8-A0 pick one of the 512 words"
+    },
+    {
+      "pin": 2,
+      "name": "A5",
+      "role": "input",
+      "text": "address input A5; A8-A0 pick one of the 512 words"
+    },
+    {
+      "pin": 3,
+      "name": "A4",
+      "role": "input",
+      "text": "address input A4; A8-A0 pick one of the 512 words"
+    },
+    {
+      "pin": 4,
+      "name": "A3",
+      "role": "input",
+      "text": "address input A3; A8-A0 pick one of the 512 words"
+    },
+    {
+      "pin": 5,
+      "name": "A0",
+      "role": "input",
+      "text": "address input A0; A8-A0 pick one of the 512 words"
+    },
+    {
+      "pin": 6,
+      "name": "A1",
+      "role": "input",
+      "text": "address input A1; A8-A0 pick one of the 512 words"
+    },
+    {
+      "pin": 7,
+      "name": "A2",
+      "role": "input",
+      "text": "address input A2; A8-A0 pick one of the 512 words"
+    },
+    {
+      "pin": 8,
+      "name": "GND",
+      "role": "ground"
+    },
+    {
+      "pin": 9,
+      "name": "O4",
+      "role": "output",
+      "outputType": "open-collector",
+      "enabledBy": "E1",
+      "text": "open-collector data output 4: bit 4 of the addressed word while E1 is low; off (high through the pull-up) while E1 is high (waveforms, page 2-9)"
+    },
+    {
+      "pin": 10,
+      "name": "O3",
+      "role": "output",
+      "outputType": "open-collector",
+      "enabledBy": "E1",
+      "text": "open-collector data output 3: bit 3 of the addressed word while E1 is low; off (high through the pull-up) while E1 is high (waveforms, page 2-9)"
+    },
+    {
+      "pin": 11,
+      "name": "O2",
+      "role": "output",
+      "outputType": "open-collector",
+      "enabledBy": "E1",
+      "text": "open-collector data output 2: bit 2 of the addressed word while E1 is low; off (high through the pull-up) while E1 is high (waveforms, page 2-9)"
+    },
+    {
+      "pin": 12,
+      "name": "O1",
+      "role": "output",
+      "outputType": "open-collector",
+      "enabledBy": "E1",
+      "text": "open-collector data output 1: bit 1 of the addressed word while E1 is low; off (high through the pull-up) while E1 is high (waveforms, page 2-9)"
+    },
+    {
+      "pin": 13,
+      "name": "E1",
+      "role": "enable",
+      "inverted": true,
+      "active": "low",
+      "controls": [
+        "12",
+        "11",
+        "10",
+        "9"
+      ],
+      "whenInactive": "high",
+      "text": "enable (printed P/E1 with a bar over E1, page 2-7): low lets the outputs give the addressed word; high turns them off. The same pin is the program pin when the part is programmed"
+    },
+    {
+      "pin": 14,
+      "name": "A8",
+      "role": "input",
+      "text": "address input A8; A8-A0 pick one of the 512 words"
+    },
+    {
+      "pin": 15,
+      "name": "A7",
+      "role": "input",
+      "text": "address input A7; A8-A0 pick one of the 512 words"
+    },
+    {
+      "pin": 16,
+      "name": "VCC",
+      "role": "power",
+      "voltage": "+5 V",
+      "text": "+5 V +-5% (63 series, commercial)"
+    }
+  ],
+  "functions": [
+    {
+      "output": "9-12",
+      "formula": null,
+      "text": "O1-O4 give the 4-bit word addressed by A8..A0 while E1 is low; all four are off (high through the pull-ups) while E1 is high."
+    }
+  ],
+  "state": {
+    "bits": 2048,
+    "organisation": "512 x 4",
+    "type": "fuse PROM (nichrome fusible links)",
+    "write": "Not in circuit: the nichrome fuses store a logical high and are programmed to the low state (page 2-6); programming is irreversible.",
+    "contents": "The contents are programmed for each card and were not read; this file describes the blank part."
+  },
+  "electrical": {
+    "outputLowMaxCurrentMa": 16,
+    "outputHighMaxCurrentMa": null,
+    "outputMaxVoltageV": null,
+    "inputSchmitt": false,
+    "notes": "Open-collector outputs (wire-OR). Commercial (63 series), page 2-8: VCC 4.75..5.25 V, TA 0..75 C, IOL 16 mA; VIH 2.0 V min, VIL 0.8 V max, VIC -1.5 V max at -18 mA; VOL 0.50 V max at IOL max; II 1.0 mA max (4.5 V at the program pin, 5.5 V at the other inputs), IIH 40 uA max at 2.4 V, IIL -250 uA max at 0.45 V; output leakage ICEX 100 uA max at VO 2.4 V; ICC 95 typ, 130 max mA; CI 7 pF typ, CO 8 pF typ. Absolute maximum: VCC -0.5..+7.0 V, input voltage -1.5..+5.5 V, output current -100..+100 mA."
+  },
+  "timing": [
+    {
+      "from": "A0, A1, A2, A3, A4, A5, A6, A7, A8",
+      "to": "O1, O2, O3, O4",
+      "edge": "access",
+      "minNs": null,
+      "typNs": null,
+      "maxNs": 60,
+      "conditions": "6305-1, over the commercial ranges of TA and VCC; test load R1 300 ohm to VCC, R2 600 ohm and 30 pF to ground, measured at 1.5 V",
+      "symbol": "tAA"
+    },
+    {
+      "from": "/E1",
+      "to": "O1, O2, O3, O4",
+      "edge": "access",
+      "minNs": null,
+      "typNs": null,
+      "maxNs": 30,
+      "conditions": "enable access time, E1 going low; 6305-1, same test load",
+      "symbol": "tEA"
+    },
+    {
+      "from": "/E1",
+      "to": "O1, O2, O3, O4",
+      "edge": "PLH",
+      "minNs": null,
+      "typNs": null,
+      "maxNs": 30,
+      "conditions": "enable recovery time, E1 going high until a low output is off (high); 6305-1, same test load",
+      "symbol": "tER"
+    }
+  ],
+  "timingLimits": [],
+  "unknown": [
+    "The bit pattern stored in each card's PROMs: card specific and not read.",
+    "The data book lists the part as 6305-1 only. Whether the 6305 with no -1 on the older drawings (written DM6305 and MM6305 there) has the same electrical and switching figures is not known; the pins are the ones the drawings show.",
+    "Typical and minimum access times: the data book gives only maximum values.",
+    "The highest voltage the output pull-up may go to: the data book gives the leakage at 2.4 V only and no output voltage limit.",
+    "Which of O1..O4 is the least significant bit: the data book does not say; that is a matter of how each card uses the word."
+  ],
+  "notes": "Monolithic Memories 6305-1, read from the 1978 data book; the three-state version of the same part is the 6306-1 and the ROM with the same pins is the 6205-1 (page 2-6). The 256 x 4 parts 6300-1 and 6301-1 have the same pins except pin 14, which is a second enable E2 there and address A8 here (page 2-7). The memory of the behaviour has no defined contents.",
+  "behaviour": {
+    "kind": "logic",
+    "source": "pdf 15-18 (printed 2-6..2-9) - Monolithic Memories Bipolar LSI Data Book 1978, Generic PROM Family 53/63XX-1",
+    "memory": {
+      "name": "M",
+      "words": 512,
+      "width": 4,
+      "address": [
+        "A0",
+        "A1",
+        "A2",
+        "A3",
+        "A4",
+        "A5",
+        "A6",
+        "A7",
+        "A8"
+      ],
+      "source": "pdf 15-18 (printed 2-6..2-9) - Monolithic Memories Bipolar LSI Data Book 1978, Generic PROM Family 53/63XX-1: read-only in circuit; contents card specific and not read"
+    },
+    "outputs": [
+      {
+        "pin": "O1",
+        "formula": "O1 = /E1 OR M1",
+        "type": "open-collector",
+        "source": "pdf 15-18 (printed 2-6..2-9) - Monolithic Memories Bipolar LSI Data Book 1978, Generic PROM Family 53/63XX-1: pin configuration 2-7; waveforms 2-9, the output is valid after E1 goes low and off (high) after it goes high"
+      },
+      {
+        "pin": "O2",
+        "formula": "O2 = /E1 OR M2",
+        "type": "open-collector",
+        "source": "pdf 15-18 (printed 2-6..2-9) - Monolithic Memories Bipolar LSI Data Book 1978, Generic PROM Family 53/63XX-1: pin configuration 2-7; waveforms 2-9, the output is valid after E1 goes low and off (high) after it goes high"
+      },
+      {
+        "pin": "O3",
+        "formula": "O3 = /E1 OR M3",
+        "type": "open-collector",
+        "source": "pdf 15-18 (printed 2-6..2-9) - Monolithic Memories Bipolar LSI Data Book 1978, Generic PROM Family 53/63XX-1: pin configuration 2-7; waveforms 2-9, the output is valid after E1 goes low and off (high) after it goes high"
+      },
+      {
+        "pin": "O4",
+        "formula": "O4 = /E1 OR M4",
+        "type": "open-collector",
+        "source": "pdf 15-18 (printed 2-6..2-9) - Monolithic Memories Bipolar LSI Data Book 1978, Generic PROM Family 53/63XX-1: pin configuration 2-7; waveforms 2-9, the output is valid after E1 goes low and off (high) after it goes high"
+      }
+    ]
+  }
+}

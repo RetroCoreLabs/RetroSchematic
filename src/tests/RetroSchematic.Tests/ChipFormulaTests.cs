@@ -173,7 +173,10 @@ namespace RetroSchematic.Tests
             // 2026-12-09: 74LS148 (5), 74S260 (2) and 74LS165 (1) added from the TI 1976 data book for
             // the card 3094 drawing; the PALs and the TBP24S10 have no formulas: 389 -> 397 read
             // 2026-12-09: 74F138 (8) and 74LS27 (3) added for card 3094: 397 -> 408 read
-            Assert.That(read, Is.EqualTo(408));
+            // 2026-12-26: thirteen files added from their datasheets for the chips the checked
+            // boxes name (2147, 6305, 74253, 7454, 74LS54, 74LS161, 74LS163, 74LS257, 74S201,
+            // 75110, 8837, 8838, and the A set in 8820): 408 -> 416 read
+            Assert.That(read, Is.EqualTo(416));
             // 2026-11-29: 74118 filled from the TI 1984 data book; its one functions entry is
             // "Q = latch state" in words, as the 74279's is (its behaviour is in "stored"):
             // 424 -> 425 refused
@@ -185,7 +188,12 @@ namespace RetroSchematic.Tests
             // refused as the 74174's are: 446 -> 452 refused
             // 2026-12-09: 74S373 added, a copy of the 74LS373 output texts "1Q = /OC' ? L1 : Z" ... 8Q:
             // 452 -> 460 refused
-            Assert.That(refused, Is.EqualTo(460));
+            // 2026-12-26: the same thirteen files; refused are the texts in words or with a
+            // three-state note: 74253 (2, "Z when /1G high"), 74LS161 and 74LS163 (1 each, copies
+            // of the plain files' "QA,QB,QC,QD = counter state"), 74S201 (1, the memory in
+            // words), 75110 (2, "Y on (low) = ..."), 8837 (2) and 8838 (2), written per receiver
+            // as OUTn / BUSn: 460 -> 471 refused
+            Assert.That(refused, Is.EqualTo(471));
         }
     }
 }

@@ -238,6 +238,8 @@ namespace RetroSchematic.Mcp
             {
                 PlaceCheckedResult r = e.PlaceCheckedChips();
                 StringBuilder sb = new(r.Summary());
+                for (int i = 0; i < r.Retyped.Count; i++)
+                    sb.Append("\nRetyped ").Append(r.Retyped[i]);
                 for (int i = 0; i < r.Skipped.Count; i++)
                     sb.Append("\nLeft ").Append(r.Skipped[i]);
                 return sb.ToString();

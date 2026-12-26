@@ -83,7 +83,9 @@ namespace RetroSchematic.Tests
                     sets++;
                 }
             }
-            Assert.That(sets, Is.EqualTo(9));
+            // 2026-12-26: four sets added from their datasheets: 8820A (National 1974), 74LS161A
+            // and 74LS163A (TI 1976), 74LS257A (TI 1976): 9 -> 13
+            Assert.That(sets, Is.EqualTo(13));
         }
 
         private static LogicSim Run(string type)

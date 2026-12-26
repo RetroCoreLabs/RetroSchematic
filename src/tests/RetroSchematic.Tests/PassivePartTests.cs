@@ -65,6 +65,9 @@ namespace RetroSchematic.Tests
                 ("STR2", "strap", 2),
                 ("TESTPOINT", "test-point", 1),
                 ("YELLOW", "led", 2),
+                // no value printed on the drawing
+                ("R", "resistor", 2),
+                ("C", "capacitor", 2),
                 ("5.6V_ZENER", "zener", 2),
                 ("32MHZ", "oscillator", 0),
             };

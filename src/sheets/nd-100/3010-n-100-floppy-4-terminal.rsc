@@ -2,8 +2,8 @@
   "format": "nd-netlist",
   "formatVersion": 3,
   "file": {
-    "revision": 9,
-    "modified": "2026-12-25T20:00:20Z"
+    "revision": 10,
+    "modified": "2026-12-25T23:42:48Z"
   },
   "sheet": {
     "id": "3010",
@@ -239,6 +239,27 @@
       "type": "7474",
       "confidence": "inferred",
       "note": "Placed from the checked boxes on the original pages.",
+      "page": "1"
+    },
+    {
+      "ref": "1A",
+      "type": "8837",
+      "confidence": "inferred",
+      "note": "Placed from the checked boxes on the original pages; the chip type is the one the check comment names.",
+      "page": "1"
+    },
+    {
+      "ref": "16D",
+      "type": "74LS257",
+      "confidence": "inferred",
+      "note": "Placed from the checked boxes on the original pages; the chip type is the one the check comment names.",
+      "page": "1"
+    },
+    {
+      "ref": "15D",
+      "type": "74LS257",
+      "confidence": "inferred",
+      "note": "Placed from the checked boxes on the original pages; the chip type is the one the check comment names.",
       "page": "1"
     }
   ],
@@ -1148,6 +1169,51 @@
       "ref": "14H",
       "by": "tool",
       "score": 0
+    },
+    {
+      "source": 1,
+      "x": 2564,
+      "y": 309,
+      "width": 83,
+      "height": 338,
+      "kind": "chip",
+      "ref": "1A",
+      "by": "tool",
+      "score": 0.434
+    },
+    {
+      "source": 3,
+      "x": 2967,
+      "y": 601,
+      "width": 60,
+      "height": 56,
+      "kind": "gate",
+      "ref": "1A",
+      "gateKind": "or",
+      "by": "tool",
+      "score": 0.566
+    },
+    {
+      "source": 2,
+      "x": 3127,
+      "y": 1493,
+      "width": 79,
+      "height": 351,
+      "kind": "chip",
+      "ref": "16D",
+      "by": "tool",
+      "score": 0.781
+    },
+    {
+      "source": 2,
+      "x": 3125,
+      "y": 1115,
+      "width": 80,
+      "height": 319,
+      "kind": "chip",
+      "ref": "15D",
+      "by": "tool",
+      "score": 0.739
     }
   ],
   "card": {

@@ -91,10 +91,12 @@ namespace RetroSchematic.Render
             // what to do at each position, decided before anything changes, so a card with
             // nothing to place makes no undo step
             List<ChipInfo?> chips = new(codes.Count);
+            // the type each part carries, by position: the type the drawing writes
+            Dictionary<string, string> stored = new(StringComparer.Ordinal);
             bool any = false;
             for (int i = 0; i < codes.Count; i++)
             {
-                ChipInfo? chip = ChipFor(codes[i], byCode[codes[i]], result);
+                ChipInfo? chip = ChipFor(codes[i], byCode[codes[i]], result, stored);
                 chips.Add(chip);
                 any |= chip != null;
             }
@@ -115,7 +117,7 @@ namespace RetroSchematic.Render
                     Netlist.Parts.Add(new Part
                     {
                         Ref = code,
-                        Type = chip.Id,
+                        Type = stored[code],
                         Confidence = Confidence.Inferred,
                         Note = result.TypedFromComment.Contains(code)
                             ? "Placed from the checked boxes on the original pages; the chip type is the one the check comment names."
@@ -179,7 +181,7 @@ namespace RetroSchematic.Render
         }
 
         // The chip to place at a position, or null with the reason written into the result.
-        private ChipInfo? ChipFor(string code, List<ReviewBox> own, PlaceCheckedResult result)
+        private ChipInfo? ChipFor(string code, List<ReviewBox> own, PlaceCheckedResult result, Dictionary<string, string> stored)
         {
             string? type = null;
             for (int k = 0; k < own.Count; k++)
@@ -221,10 +223,21 @@ namespace RetroSchematic.Render
                 return null;
             }
 
+            string carries = StoredType(chip, type);
+            stored[code] = carries;
             Part? there = FindPart(code);
             if (there != null)
             {
-                if (!string.Equals(there.Type, chip.Id, StringComparison.OrdinalIgnoreCase))
+                // A part this step placed before under the name of the file its pins were read
+                // from (7486 for a 74S86, 8820 for an 8820A) gets the type the drawing writes.
+                if (!string.Equals(there.Type, carries, StringComparison.OrdinalIgnoreCase)
+                    && string.Equals(there.Type, chip.Id, StringComparison.OrdinalIgnoreCase)
+                    && there.Note != null && there.Note.StartsWith(PlacedNote, StringComparison.Ordinal))
+                {
+                    there.Type = carries;
+                    result.Retyped.Add(code + ": " + chip.Id + " -> " + carries);
+                }
+                if (!string.Equals(there.Type, carries, StringComparison.OrdinalIgnoreCase))
                 {
                     result.Skipped.Add(code + ": the card has a " + there.Type + " there, the boxes say " + type);
                     return null;
@@ -306,6 +319,24 @@ namespace RetroSchematic.Render
                 }
             }
             return named == 1 ? type : null;
+        }
+
+        // how the note of a part placed by this step begins
+        private const string PlacedNote = "Placed from the checked boxes on the original pages";
+
+        // The type a placed part carries. A chip read from its own file carries the file's name
+        // (DM8160 is 8160). A chip served from another file - a family part from the plain
+        // part's file (74S86 from 7486), a revision from its part's file (8820A from 8820) -
+        // carries the type as the drawing writes it, without a maker's letters in front: with
+        // the file's name the part would lose its family or letter, and run with other figures.
+        private static string StoredType(ChipInfo chip, string asked)
+        {
+            if (chip.ReadFrom == null)
+                return chip.Id;
+            int digit = 0;
+            while (digit < asked.Length && !char.IsAsciiDigit(asked[digit]))
+                digit++;
+            return digit < asked.Length ? asked.Substring(digit).ToUpperInvariant() : chip.Id;
         }
 
         // true when the card already stores a symbol box at this review box's place

@@ -1,0 +1,279 @@
+{
+  "catalogFormat": "nd-chip",
+  "catalogFormatVersion": 1,
+  "id": "75110",
+  "family": "751xx",
+  "title": "Dual line driver, 12 mA current switch",
+  "package": "DIP-14",
+  "sources": [
+    {
+      "document": "TI The Interface Circuits Data Book 2nd ed. 1974, SN55109/SN55110/SN75109/SN75110 dual line drivers (bulletin DL-S 7111224, February 1971)",
+      "url": "https://bitsavers.mirrorservice.org/components/ti/_dataBooks/1974_TI_The_Interface_Data_Book_for_Design_Engineers_Second_Edition.pdf",
+      "pages": "4-6, 4-16, 4-17 (PDF pages 70, 80, 81)",
+      "familyUsed": "SN75110"
+    },
+    {
+      "document": "TI SN55110A, SN75110A, SN75112 dual line drivers (SLLS106G, December 1975, revised November 2004)",
+      "url": "https://www.ti.com/lit/ds/symlink/sn75110a.pdf",
+      "pages": "1, 2, 5",
+      "familyUsed": "SN75110A (pin numbers and function table compared with the SN75110; no figure taken from it)"
+    }
+  ],
+  "pins": [
+    {
+      "pin": 14,
+      "name": "VCC+",
+      "role": "power",
+      "voltage": "+5 V"
+    },
+    {
+      "pin": 11,
+      "name": "VCC-",
+      "role": "power",
+      "voltage": "-5 V"
+    },
+    {
+      "pin": 7,
+      "name": "GND",
+      "role": "ground"
+    },
+    {
+      "pin": 1,
+      "name": "1A",
+      "role": "input",
+      "text": "logic input A of driver 1: with 1B picks which of 1Y, 1Z is on (truth table, page 4-16)"
+    },
+    {
+      "pin": 2,
+      "name": "1B",
+      "role": "input",
+      "text": "logic input B of driver 1: with 1A picks which of 1Y, 1Z is on (truth table, page 4-16)"
+    },
+    {
+      "pin": 5,
+      "name": "2A",
+      "role": "input",
+      "text": "logic input A of driver 2: with 2B picks which of 2Y, 2Z is on (truth table, page 4-16)"
+    },
+    {
+      "pin": 6,
+      "name": "2B",
+      "role": "input",
+      "text": "logic input B of driver 2: with 2A picks which of 2Y, 2Z is on (truth table, page 4-16)"
+    },
+    {
+      "pin": 3,
+      "name": "1C",
+      "role": "enable",
+      "active": "high",
+      "controls": [
+        "13",
+        "12"
+      ],
+      "whenInactive": "float",
+      "text": "inhibitor for driver 1: low turns both outputs of driver 1 off"
+    },
+    {
+      "pin": 4,
+      "name": "2C",
+      "role": "enable",
+      "active": "high",
+      "controls": [
+        "8",
+        "9"
+      ],
+      "whenInactive": "float",
+      "text": "inhibitor for driver 2: low turns both outputs of driver 2 off"
+    },
+    {
+      "pin": 10,
+      "name": "D",
+      "role": "enable",
+      "active": "high",
+      "controls": [
+        "13",
+        "12",
+        "8",
+        "9"
+      ],
+      "whenInactive": "float",
+      "text": "inhibitor common to both drivers: low turns all four outputs off"
+    },
+    {
+      "pin": 13,
+      "name": "1Y",
+      "role": "output",
+      "outputType": "open-collector",
+      "text": "current-switch output (sinks the on-state current when on, off = high impedance); low = on, high = off"
+    },
+    {
+      "pin": 12,
+      "name": "1Z",
+      "role": "output",
+      "outputType": "open-collector",
+      "text": "current-switch output (sinks the on-state current when on, off = high impedance); low = on, high = off"
+    },
+    {
+      "pin": 8,
+      "name": "2Y",
+      "role": "output",
+      "outputType": "open-collector",
+      "text": "current-switch output (sinks the on-state current when on, off = high impedance); low = on, high = off"
+    },
+    {
+      "pin": 9,
+      "name": "2Z",
+      "role": "output",
+      "outputType": "open-collector",
+      "text": "current-switch output (sinks the on-state current when on, off = high impedance); low = on, high = off"
+    }
+  ],
+  "functions": [
+    {
+      "output": "13,8",
+      "formula": "Y on (low) = C AND D AND NOT (A AND B); otherwise off (high)",
+      "text": "Truth table, page 4-16: with both inhibitors high, Y is on when A or B is low; when A and B are both high, Y is off and Z is on."
+    },
+    {
+      "output": "12,9",
+      "formula": "Z on (low) = C AND D AND A AND B; otherwise off (high)",
+      "text": "Complementary current output of the same driver. Either inhibitor low turns both Y and Z off."
+    }
+  ],
+  "electrical": {
+    "outputLowMaxCurrentMa": null,
+    "outputHighMaxCurrentMa": null,
+    "outputMaxVoltageV": 10,
+    "inputSchmitt": false,
+    "notes": "VCC+ 4.75-5.25 V, VCC- -4.75 to -5.25 V, TA 0-70 C. Current-mode outputs: on-state output current min 6.5 mA (VCC+ min, VCC- max), max 15 mA (VCC+ max, VCC- max); page 4-6 calls the part a 12-mA current switch. Off-state output current max 100 uA. Recommended common-mode output voltage 0 to +10 V and 0 to -3 V; absolute maximum -5 to 12 V. Any input: VIH 2 V to 5.5 V, VIL 0 to 0.8 V. Input current into A, B, 1C or 2C: high max 40 uA at 2.4 V, low max -3 mA at 0.4 V; into D: high max 80 uA, low max -6 mA. Supply current with the driver enabled: from VCC+ typ 23 mA, max 35 mA; from VCC- typ -34 mA, max -50 mA. With the driver inhibited: typ 21 mA and typ -17 mA. When only one driver is used, the other should be inhibited and/or have its outputs grounded."
+  },
+  "timing": [
+    {
+      "from": "*A, *B",
+      "to": "*Y, *Z",
+      "edge": "PLH",
+      "minNs": null,
+      "typNs": 9,
+      "maxNs": 15,
+      "conditions": "VCC+ 5 V, VCC- -5 V, TA 25 C, RL 50 ohm, CL 40 pF"
+    },
+    {
+      "from": "*A, *B",
+      "to": "*Y, *Z",
+      "edge": "PHL",
+      "minNs": null,
+      "typNs": 9,
+      "maxNs": 15,
+      "conditions": "VCC+ 5 V, VCC- -5 V, TA 25 C, RL 50 ohm, CL 40 pF"
+    },
+    {
+      "from": "*C, D",
+      "to": "*Y, *Z",
+      "edge": "PLH",
+      "minNs": null,
+      "typNs": 16,
+      "maxNs": 25,
+      "conditions": "VCC+ 5 V, VCC- -5 V, TA 25 C, RL 50 ohm, CL 40 pF"
+    },
+    {
+      "from": "*C, D",
+      "to": "*Y, *Z",
+      "edge": "PHL",
+      "minNs": null,
+      "typNs": 13,
+      "maxNs": 25,
+      "conditions": "VCC+ 5 V, VCC- -5 V, TA 25 C, RL 50 ohm, CL 40 pF"
+    }
+  ],
+  "unknown": [
+    "IOL/IOH are not meaningful for these current-switch outputs; the datasheet gives on-state current instead (recorded in notes), so both current fields are null.",
+    "No minimum propagation delays printed.",
+    "The electrical table prints no typical on-state output current for the SN75110; the 12 mA figure is from the type table and feature list on page 4-6.",
+    "The test circuits and waveforms the tables point to (test figures 16 to 20) were not read; the delay conditions are those printed in the switching table itself."
+  ],
+  "notes": "Same pins and truth table as the 75109; the two differ in on-state output current (75109 6 mA, 75110 12 mA per page 4-6) and supply current. The SN75110A has the same pin numbers and the same function table as the SN75110 (SLLS106G pages 1 and 2), so a drawing that writes 75110A uses this file's pins.",
+  "state": null,
+  "timingLimits": [],
+  "behaviour": {
+    "kind": "logic",
+    "source": "4-6, 4-16, 4-17 (PDF pages 70, 80, 81) - TI The Interface Circuits Data Book 2nd ed. 1974",
+    "outputs": [
+      {
+        "pin": "1Y",
+        "formula": "1Y = 1A AND 1B",
+        "type": "open-collector",
+        "outputEnable": {
+          "pins": [
+            {
+              "pin": "1C",
+              "active": "high"
+            },
+            {
+              "pin": "D",
+              "active": "high"
+            }
+          ],
+          "disabled": "1"
+        },
+        "source": "4-6, 4-16, 4-17 (PDF pages 70, 80, 81) - TI The Interface Circuits Data Book 2nd ed. 1974 (Y on (low) when A or B is low)"
+      },
+      {
+        "pin": "1Z",
+        "formula": "1Z = NOT (1A AND 1B)",
+        "type": "open-collector",
+        "outputEnable": {
+          "pins": [
+            {
+              "pin": "1C",
+              "active": "high"
+            },
+            {
+              "pin": "D",
+              "active": "high"
+            }
+          ],
+          "disabled": "1"
+        },
+        "source": "4-6, 4-16, 4-17 (PDF pages 70, 80, 81) - TI The Interface Circuits Data Book 2nd ed. 1974 (Z on (low) when A and B are high)"
+      },
+      {
+        "pin": "2Y",
+        "formula": "2Y = 2A AND 2B",
+        "type": "open-collector",
+        "outputEnable": {
+          "pins": [
+            {
+              "pin": "2C",
+              "active": "high"
+            },
+            {
+              "pin": "D",
+              "active": "high"
+            }
+          ],
+          "disabled": "1"
+        },
+        "source": "4-6, 4-16, 4-17 (PDF pages 70, 80, 81) - TI The Interface Circuits Data Book 2nd ed. 1974 (Y on (low) when A or B is low)"
+      },
+      {
+        "pin": "2Z",
+        "formula": "2Z = NOT (2A AND 2B)",
+        "type": "open-collector",
+        "outputEnable": {
+          "pins": [
+            {
+              "pin": "2C",
+              "active": "high"
+            },
+            {
+              "pin": "D",
+              "active": "high"
+            }
+          ],
+          "disabled": "1"
+        },
+        "source": "4-6, 4-16, 4-17 (PDF pages 70, 80, 81) - TI The Interface Circuits Data Book 2nd ed. 1974 (Z on (low) when A and B are high)"
+      }
+    ]
+  }
+}

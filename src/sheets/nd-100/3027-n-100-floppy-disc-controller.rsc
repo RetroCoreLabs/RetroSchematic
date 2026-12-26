@@ -2,8 +2,8 @@
   "format": "nd-netlist",
   "formatVersion": 3,
   "file": {
-    "revision": 12,
-    "modified": "2026-12-25T21:37:24Z"
+    "revision": 13,
+    "modified": "2026-12-25T23:42:51Z"
   },
   "sheet": {
     "id": "3027",
@@ -488,14 +488,21 @@
     },
     {
       "ref": "24G",
-      "type": "74138",
+      "type": "74S138",
       "confidence": "inferred",
       "note": "Placed from the checked boxes on the original pages; the chip type is the one the check comment names.",
       "page": "1"
     },
     {
       "ref": "4F",
-      "type": "7495",
+      "type": "74LS95",
+      "confidence": "inferred",
+      "note": "Placed from the checked boxes on the original pages; the chip type is the one the check comment names.",
+      "page": "1"
+    },
+    {
+      "ref": "14D",
+      "type": "74LS257",
       "confidence": "inferred",
       "note": "Placed from the checked boxes on the original pages; the chip type is the one the check comment names.",
       "page": "1"
@@ -1653,6 +1660,17 @@
       "ref": "4F",
       "by": "tool",
       "score": 0
+    },
+    {
+      "source": 2,
+      "x": 2705,
+      "y": 422,
+      "width": 87,
+      "height": 343,
+      "kind": "chip",
+      "ref": "14D",
+      "by": "tool",
+      "score": 0.442
     }
   ],
   "card": {

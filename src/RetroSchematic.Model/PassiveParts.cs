@@ -409,6 +409,15 @@ namespace RetroSchematic.Model
                     catalogueId = "led";
                     pinCount = 2;
                     return true;
+                // a resistor or capacitor with no value printed on the drawing
+                case "R":
+                    catalogueId = "resistor";
+                    pinCount = 2;
+                    return true;
+                case "C":
+                    catalogueId = "capacitor";
+                    pinCount = 2;
+                    return true;
             }
             if (s_zener.IsMatch(type))
             {

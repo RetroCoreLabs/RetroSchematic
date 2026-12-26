@@ -2,8 +2,8 @@
   "format": "nd-netlist",
   "formatVersion": 3,
   "file": {
-    "revision": 8,
-    "modified": "2026-12-25T20:01:21Z"
+    "revision": 9,
+    "modified": "2026-12-25T23:43:36Z"
   },
   "sheet": {
     "id": "2A74",
@@ -142,6 +142,27 @@
       "type": "8831",
       "confidence": "inferred",
       "note": "Placed from the checked boxes on the original pages.",
+      "page": "1"
+    },
+    {
+      "ref": "16A",
+      "type": "8820A",
+      "confidence": "inferred",
+      "note": "Placed from the checked boxes on the original pages; the chip type is the one the check comment names.",
+      "page": "1"
+    },
+    {
+      "ref": "16B",
+      "type": "8820A",
+      "confidence": "inferred",
+      "note": "Placed from the checked boxes on the original pages; the chip type is the one the check comment names.",
+      "page": "1"
+    },
+    {
+      "ref": "18B",
+      "type": "8820A",
+      "confidence": "inferred",
+      "note": "Placed from the checked boxes on the original pages; the chip type is the one the check comment names.",
       "page": "1"
     }
   ],
@@ -1126,6 +1147,61 @@
       "height": 123,
       "kind": "gate",
       "ref": "18A",
+      "by": "tool",
+      "score": 0
+    },
+    {
+      "source": 1,
+      "x": 1326,
+      "y": 187,
+      "width": 62,
+      "height": 121,
+      "kind": "gate",
+      "ref": "16A",
+      "by": "tool",
+      "score": 0
+    },
+    {
+      "source": 1,
+      "x": 1326,
+      "y": 394,
+      "width": 63,
+      "height": 121,
+      "kind": "gate",
+      "ref": "16A",
+      "by": "tool",
+      "score": 0
+    },
+    {
+      "source": 1,
+      "x": 1325,
+      "y": 808,
+      "width": 62,
+      "height": 123,
+      "kind": "gate",
+      "ref": "16B",
+      "by": "tool",
+      "score": 0
+    },
+    {
+      "source": 1,
+      "x": 1325,
+      "y": 599,
+      "width": 62,
+      "height": 123,
+      "kind": "gate",
+      "ref": "16B",
+      "by": "tool",
+      "score": 0
+    },
+    {
+      "source": 1,
+      "x": 1323,
+      "y": 1047,
+      "width": 63,
+      "height": 123,
+      "kind": "gate",
+      "ref": "18B",
       "by": "tool",
       "score": 0
     }

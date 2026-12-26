@@ -2,8 +2,8 @@
   "format": "nd-netlist",
   "formatVersion": 3,
   "file": {
-    "revision": 7,
-    "modified": "2026-12-25T20:01:08Z"
+    "revision": 8,
+    "modified": "2026-12-25T23:43:22Z"
   },
   "sheet": {
     "id": "2A52",
@@ -184,6 +184,20 @@
       "type": "7400",
       "confidence": "inferred",
       "note": "Placed from the checked boxes on the original pages.",
+      "page": "1"
+    },
+    {
+      "ref": "10B",
+      "type": "7454",
+      "confidence": "inferred",
+      "note": "Placed from the checked boxes on the original pages; the chip type is the one the check comment names.",
+      "page": "1"
+    },
+    {
+      "ref": "9A",
+      "type": "7454",
+      "confidence": "inferred",
+      "note": "Placed from the checked boxes on the original pages; the chip type is the one the check comment names.",
       "page": "1"
     }
   ],
@@ -1352,6 +1366,30 @@
       "gateKind": "nand",
       "by": "tool",
       "score": 0.842
+    },
+    {
+      "source": 1,
+      "x": 2525,
+      "y": 1555,
+      "width": 64,
+      "height": 240,
+      "kind": "gate",
+      "ref": "10B",
+      "gateKind": "and-or-invert",
+      "by": "tool",
+      "score": 0.762
+    },
+    {
+      "source": 1,
+      "x": 2525,
+      "y": 1261,
+      "width": 64,
+      "height": 239,
+      "kind": "gate",
+      "ref": "9A",
+      "gateKind": "and-or-invert",
+      "by": "tool",
+      "score": 0.816
     }
   ],
   "card": {
