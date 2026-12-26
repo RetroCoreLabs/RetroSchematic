@@ -2,8 +2,8 @@
   "format": "nd-netlist",
   "formatVersion": 3,
   "file": {
-    "revision": 8,
-    "modified": "2026-12-26T00:09:42Z"
+    "revision": 9,
+    "modified": "2026-12-26T01:33:49Z"
   },
   "sheet": {
     "id": "2A08",
@@ -15,356 +15,352 @@
       "document": "docs/sources/nord-10/NORD-10-drawings.pdf",
       "pdfPage": 11
     },
-    "note": "Card file: original page(s) and facts only, no drawing of ours yet (docs/CARD-LIBRARY.md)."
+    "note": "Parts, gates and wires read pin by pin from the original page.\nsheet 1: Types not printed at the symbol: the parts list on the page prints 5 pk 7400, 5 7404, 2 7432, 3 7474, 1 7485, 8 pk 74153, 5 74174, 2 74175, 5 8831, 2 9318, total 38 pk. Each kind of symbol with no type is drawn at exactly as many positions as one line of the list: the plain two-input gate boxes at 7C, 7D, 13C, 13D, 9B (5 = 7400; pins 1,2>3 4,5>6 9,10>8 12,13>11), the inverter boxes at 18B, 15B, 5B, 2B, 11A (5 = 7404; pins 1>2 3>4 5>6 9>8 11>10 13>12), the boxes with a cross and a half box at 10E, 12E (2 = 7432; same pin sets as the 7400) and the flip-flop boxes at 8E, 4E, 6E (3 = 7474; pins 4, 2, 3, 5, 1 and 10, 12, 11, 9, 13). The pin numbers printed at every one of them fit the catalogue file of that type.\nsheet 1: The circled numbers carry the card's own names (PI10 on 28, IB0 on 7, IS0 on 65 ...), not the I/O bus names of nord10-io-card-backplane, so no connector line is written.\nsheet 1: R-18A-1: drawn as an oblong with 1k beside it, between a bare bar above it and the line named H that goes to 18A pin 9 (dot on the line). The bar has no text and no bar on this page is named, so its pin 1 is left open. Pin 2 = the H end.\nsheet 1: The name printed is the digit 1 with level digit 1. It is made by inverter 11A pins 3 to 4, whose input is drawn to a ground symbol; every other end carries the name only.\nsheet 1: 12E_3 is the clock line of the PD register; it has no name on the drawing. The outputs of two gates of 12E, pin 3 and pin 11, are both drawn onto it (pin 3 with a dot on the long vertical line, pin 11 by a line round to the same vertical). Both gates have the same two inputs, TR6~ and TRR~. Written as drawn.\nsheet 1: The clock vertical carries a dot at 8E pin 11, 8E pin 3, 4E pin 3, 6E pin 11, 4E pin 11 and 6E pin 3. The IB10 to IB15 lines and the lines from the OR gates to the preset pins cross it with no dot: not joined.\nsheet 1: SI~: circle 63 with an open diamond, on a long vertical line with dots at 10E pin 2, 10E pin 9 and at the circle's own line; its top end turns to 10E pin 13 and its bottom end to 10E pin 5. 12E pin 10 carries the name SI with level digit 0 only. The lines from circle 32 to 10E pin 1 and from circle 22 to 10E pin 10 cross the vertical with no dot: not joined.\nsheet 1: PI13~: circles 34 and 36 are joined by a dot and go to 10E pin 4; the name stands at circle 34. That joint is not on the SI~ vertical, which ends above it at pin 5.\nsheet 1: The 10E gate at pins 12, 13, 11 is drawn very faint; its three pin numbers can be read.\nsheet 1: IINT~ (circle 24) goes straight to 4E pin 10 with no gate. The 7474 outputs on pins 6 and 8 are not drawn at any of the six halves; they are not written.\nsheet 1: PEKL (12E pin 6, open diamond, 2E pin 9) and PIEKL (18E pin 9 and 9D pin 9) are two different names as printed. They are kept as two signals. PIEKL has no driver and no circle on this page.\nsheet 1: 2E: above pin 13 two short stubs are drawn on the left side and two on the right, with no pin numbers and nothing on them (the two flip-flops not used). No pins are written for them.\nsheet 1: PE14: the line from 2E pin 15 has a dot before its diamond, with a branch to circle 26.\nsheet 1: 7B pin 5 goes up and round to a ground symbol. 7B pin 15 goes straight down to 13B pin 5. 13B pin 15 is a short stub that ends. 13B pin 14 is not drawn.\nsheet 1: 9B pins 1 and 2 are joined at the gate (a small box round the 2, dot on the PK3~ line).\nsheet 1: PIK0 to PIK3 (outputs of 9B, open diamonds) and PK0 to PK3 (inputs of 9A and of 11B, open diamonds at 9A) are different names as printed. They are kept as different signals: nothing on the page joins PIKn to PKn.\nsheet 1: MCL~: circles 38, 46 and 64 meet in one dot above 13A pin 1; 9A pin 1 carries the name only. The first letter is drawn like an H with a slanted middle stroke and is read as M.\nsheet 1: The four lines from 9A pins 14, 3, 11, 6 each have one dot where a vertical goes up to an inverter of 11A, and go on to 7A. The four lines from 9A pins 15, 2, 10, 7 go down to 11B and cross the others with no dot.\nsheet 1: 13A inputs are named PIL0 to PIL3 with level digit 0; the circles 57, 59, 61, 71 carry PIL0 to PIL3 with level digit 1. Different levels, so different signals; nothing on the page joins them.\nsheet 1: 11B top: the pins 2, 3, 4 stand in a row, each number to the left of its own wire (the way the 74153 and 8831 pins 1/15, 2/14, 14/15 are drawn on this page). The GND line has a dot at the wire of pin 2 and runs on over the top to the wire of pin 4; the line named 1 comes down between them to the wire of pin 3.\nsheet 1: 7A: pin 2 to a ground symbol, pin 1 to the name ST5RD~; pins 7 and 9 joined (box round the 9) and down to the GND line with pin 14; pin 15 to circle 27. Its four outputs carry the same names as the outputs of 5A.\nsheet 1: Circle 65: the paper's punch hole cuts the top of the circle and of its second digit. The digit has no closed loop (every 9 in a circle on this page has one), so it is read as 5; a 9 cannot be ruled out fully. Between the circle and the start of its line there is a gap of about 25 pixels in the damaged place. The line goes on to a dot above 18D pin 14 and an open diamond; the line of circle 72 has a dot above pin 2 and goes on to a second diamond, crossing the pin 14 wire with no dot.\nsheet 1: 18C pin 13 carries the name IS0 and 5C pin 3 the name IS1, as data inputs. Read as printed.\nsheet 1: Every 74153: pins 1 and 15 stand in a row under the box, the GND line has a dot at the wire of pin 1 and runs on to the wire of pin 15. Pins 2 and 14 stand in a row above the box, IS1 on the wire of pin 2 and IS0 on the wire of pin 14.\nsheet 1: INTRD~: circle 73 with an open diamond, dot under 2A pin 15. From there one vertical line runs up the page: each 8831's pin 15 line meets the name INTRD~ in a dot and goes on to pin 1 of the 8831 below it. 18A pin 1 carries the name only.\nsheet 1: H: the name H (no level digit) stands on the line of 18A pin 9, where the 1k resistor meets it, and at 15A pin 9. 5A pin 9 and 2A pin 9 carry the name 1 with level digit 1 instead.\nsheet 1: Each 8831 output goes to its circle through a dot with a branch to an open diamond. The inverter inputs in the middle of the page (18B, 15B, 5B, 2B) carry the names IB0 to IB15 with level digit 0 only.\nsheet 1: IB12 (2B pin 12) and IB13 (2B pin 2) end in an open diamond with no circle; the other fourteen go to a circle through a dot with a branch to a diamond.\nsheet 1: No supply pins of the chips are drawn on this page; none are written.\nPins drawn as unconnected stubs: 13B.15\nOPEN, pins not settled from the drawing (left out of every net): R-18A-1.1"
   },
   "parts": [
     {
       "ref": "13A",
       "type": "74175",
-      "confidence": "inferred",
-      "note": "Placed from the checked boxes on the original pages.",
+      "confidence": "read",
+      "note": "Type and pins read on the original page.",
       "page": "1"
     },
     {
       "ref": "9D",
       "type": "74174",
-      "confidence": "inferred",
-      "note": "Placed from the checked boxes on the original pages.",
+      "confidence": "read",
+      "note": "Type and pins read on the original page.",
       "page": "1"
     },
     {
       "ref": "11B",
       "type": "7485",
-      "confidence": "inferred",
-      "note": "Placed from the checked boxes on the original pages.",
+      "confidence": "read",
+      "note": "Type and pins read on the original page.",
       "page": "1"
     },
     {
       "ref": "18E",
       "type": "74174",
-      "confidence": "inferred",
-      "note": "Placed from the checked boxes on the original pages.",
+      "confidence": "read",
+      "note": "Type and pins read on the original page.",
       "page": "1"
     },
     {
       "ref": "2E",
       "type": "74174",
-      "confidence": "inferred",
-      "note": "Placed from the checked boxes on the original pages.",
+      "confidence": "read",
+      "note": "Type and pins read on the original page.",
       "page": "1"
     },
     {
       "ref": "11D",
       "type": "74174",
-      "confidence": "inferred",
-      "note": "Placed from the checked boxes on the original pages.",
+      "confidence": "read",
+      "note": "Type and pins read on the original page.",
       "page": "1"
     },
     {
       "ref": "9A",
       "type": "74175",
-      "confidence": "inferred",
-      "note": "Placed from the checked boxes on the original pages.",
+      "confidence": "read",
+      "note": "Type and pins read on the original page.",
       "page": "1"
     },
     {
       "ref": "15E",
       "type": "74174",
-      "confidence": "inferred",
-      "note": "Placed from the checked boxes on the original pages.",
+      "confidence": "read",
+      "note": "Type and pins read on the original page.",
       "page": "1"
     },
     {
       "ref": "15D",
       "type": "74153",
-      "confidence": "inferred",
-      "note": "Placed from the checked boxes on the original pages.",
+      "confidence": "read",
+      "note": "Type and pins read on the original page.",
       "page": "1"
     },
     {
       "ref": "18D",
       "type": "74153",
-      "confidence": "inferred",
-      "note": "Placed from the checked boxes on the original pages.",
+      "confidence": "read",
+      "note": "Type and pins read on the original page.",
       "page": "1"
     },
     {
       "ref": "15A",
       "type": "8831",
-      "confidence": "inferred",
-      "note": "Placed from the checked boxes on the original pages.",
+      "confidence": "read",
+      "note": "Type and pins read on the original page.",
       "page": "1"
     },
     {
       "ref": "5D",
       "type": "74153",
-      "confidence": "inferred",
-      "note": "Placed from the checked boxes on the original pages.",
+      "confidence": "read",
+      "note": "Type and pins read on the original page.",
       "page": "1"
     },
     {
       "ref": "15C",
       "type": "74153",
-      "confidence": "inferred",
-      "note": "Placed from the checked boxes on the original pages.",
+      "confidence": "read",
+      "note": "Type and pins read on the original page.",
       "page": "1"
     },
     {
       "ref": "18A",
       "type": "8831",
-      "confidence": "inferred",
-      "note": "Placed from the checked boxes on the original pages.",
+      "confidence": "read",
+      "note": "Type and pins read on the original page.",
       "page": "1"
     },
     {
       "ref": "7A",
       "type": "8831",
-      "confidence": "inferred",
-      "note": "Placed from the checked boxes on the original pages.",
+      "confidence": "read",
+      "note": "Type and pins read on the original page.",
       "page": "1"
     },
     {
       "ref": "2D",
       "type": "74153",
-      "confidence": "inferred",
-      "note": "Placed from the checked boxes on the original pages.",
+      "confidence": "read",
+      "note": "Type and pins read on the original page.",
       "page": "1"
     },
     {
       "ref": "2A",
       "type": "8831",
-      "confidence": "inferred",
-      "note": "Placed from the checked boxes on the original pages.",
+      "confidence": "read",
+      "note": "Type and pins read on the original page.",
       "page": "1"
     },
     {
       "ref": "18C",
       "type": "74153",
-      "confidence": "inferred",
-      "note": "Placed from the checked boxes on the original pages.",
+      "confidence": "read",
+      "note": "Type and pins read on the original page.",
       "page": "1"
     },
     {
       "ref": "5A",
       "type": "8831",
-      "confidence": "inferred",
-      "note": "Placed from the checked boxes on the original pages.",
+      "confidence": "read",
+      "note": "Type and pins read on the original page.",
       "page": "1"
     },
     {
       "ref": "5C",
       "type": "74153",
-      "confidence": "inferred",
-      "note": "Placed from the checked boxes on the original pages.",
+      "confidence": "read",
+      "note": "Type and pins read on the original page.",
       "page": "1"
     },
     {
       "ref": "2C",
       "type": "74153",
-      "confidence": "inferred",
-      "note": "Placed from the checked boxes on the original pages.",
+      "confidence": "read",
+      "note": "Type and pins read on the original page.",
       "page": "1"
     },
     {
       "ref": "4E",
       "type": "7474",
       "confidence": "inferred",
-      "note": "Placed from the checked boxes on the original pages.",
+      "note": "The type is worked out, not printed at the part; the card note says how.",
       "page": "1"
     },
     {
       "ref": "10E",
       "type": "7432",
       "confidence": "inferred",
-      "note": "Placed from the checked boxes on the original pages.",
+      "note": "The type is worked out, not printed at the part; the card note says how.",
       "page": "1"
     },
     {
       "ref": "12E",
       "type": "7432",
       "confidence": "inferred",
-      "note": "Placed from the checked boxes on the original pages.",
+      "note": "The type is worked out, not printed at the part; the card note says how.",
       "page": "1"
     },
     {
       "ref": "9B",
       "type": "7400",
       "confidence": "inferred",
-      "note": "Placed from the checked boxes on the original pages.",
+      "note": "The type is worked out, not printed at the part; the card note says how.",
       "page": "1"
     },
     {
       "ref": "7D",
       "type": "7400",
       "confidence": "inferred",
-      "note": "Placed from the checked boxes on the original pages.",
+      "note": "The type is worked out, not printed at the part; the card note says how.",
       "page": "1"
     },
     {
       "ref": "7C",
       "type": "7400",
       "confidence": "inferred",
-      "note": "Placed from the checked boxes on the original pages.",
+      "note": "The type is worked out, not printed at the part; the card note says how.",
       "page": "1"
     },
     {
       "ref": "5B",
       "type": "7404",
       "confidence": "inferred",
-      "note": "Placed from the checked boxes on the original pages.",
+      "note": "The type is worked out, not printed at the part; the card note says how.",
       "page": "1"
     },
     {
       "ref": "2B",
       "type": "7404",
       "confidence": "inferred",
-      "note": "Placed from the checked boxes on the original pages.",
+      "note": "The type is worked out, not printed at the part; the card note says how.",
       "page": "1"
     },
     {
       "ref": "18B",
       "type": "7404",
       "confidence": "inferred",
-      "note": "Placed from the checked boxes on the original pages.",
+      "note": "The type is worked out, not printed at the part; the card note says how.",
       "page": "1"
     },
     {
       "ref": "11A",
       "type": "7404",
       "confidence": "inferred",
-      "note": "Placed from the checked boxes on the original pages.",
+      "note": "The type is worked out, not printed at the part; the card note says how.",
       "page": "1"
     },
     {
       "ref": "15B",
       "type": "7404",
       "confidence": "inferred",
-      "note": "Placed from the checked boxes on the original pages.",
+      "note": "The type is worked out, not printed at the part; the card note says how.",
       "page": "1"
     },
     {
       "ref": "13D",
       "type": "7400",
       "confidence": "inferred",
-      "note": "Placed from the checked boxes on the original pages.",
+      "note": "The type is worked out, not printed at the part; the card note says how.",
       "page": "1"
     },
     {
       "ref": "13C",
       "type": "7400",
       "confidence": "inferred",
-      "note": "Placed from the checked boxes on the original pages.",
+      "note": "The type is worked out, not printed at the part; the card note says how.",
       "page": "1"
     },
     {
       "ref": "8E",
       "type": "7474",
       "confidence": "inferred",
-      "note": "Placed from the checked boxes on the original pages.",
+      "note": "The type is worked out, not printed at the part; the card note says how.",
       "page": "1"
     },
     {
       "ref": "6E",
       "type": "7474",
       "confidence": "inferred",
-      "note": "Placed from the checked boxes on the original pages.",
+      "note": "The type is worked out, not printed at the part; the card note says how.",
       "page": "1"
     },
     {
       "ref": "7B",
       "type": "9318",
-      "confidence": "inferred",
-      "note": "Placed from the checked boxes on the original pages; the chip type is the one the check comment names.",
+      "confidence": "read",
+      "note": "Type and pins read on the original page.",
       "page": "1"
     },
     {
       "ref": "13B",
       "type": "9318",
-      "confidence": "inferred",
-      "note": "Placed from the checked boxes on the original pages; the chip type is the one the check comment names.",
+      "confidence": "read",
+      "note": "Type and pins read on the original page.",
+      "page": "1"
+    },
+    {
+      "ref": "R-18A-1",
+      "type": "R",
+      "value": "1KOHM",
+      "confidence": "read",
       "page": "1"
     }
   ],
   "gates": [
     {
-      "id": "10E/1",
+      "id": "10E/11",
       "part": "10E",
       "kind": "or",
       "inputs": [
-        1,
-        2
+        12,
+        13
       ],
-      "output": 3,
-      "confidence": "inferred"
-    },
-    {
-      "id": "10E/2",
-      "part": "10E",
-      "kind": "or",
-      "inputs": [
-        4,
-        5
-      ],
-      "output": 6,
-      "confidence": "inferred"
+      "output": 11,
+      "confidence": "read"
     },
     {
       "id": "10E/3",
       "part": "10E",
       "kind": "or",
       "inputs": [
-        9,
-        10
-      ],
-      "output": 8,
-      "confidence": "inferred"
-    },
-    {
-      "id": "10E/4",
-      "part": "10E",
-      "kind": "or",
-      "inputs": [
-        12,
-        13
-      ],
-      "output": 11,
-      "confidence": "inferred"
-    },
-    {
-      "id": "12E/1",
-      "part": "12E",
-      "kind": "or",
-      "inputs": [
         1,
         2
       ],
       "output": 3,
-      "confidence": "inferred"
+      "confidence": "read"
     },
     {
-      "id": "12E/2",
-      "part": "12E",
+      "id": "10E/8",
+      "part": "10E",
+      "kind": "or",
+      "inputs": [
+        9,
+        10
+      ],
+      "output": 8,
+      "confidence": "read"
+    },
+    {
+      "id": "10E/6",
+      "part": "10E",
       "kind": "or",
       "inputs": [
         4,
         5
       ],
       "output": 6,
-      "confidence": "inferred"
+      "confidence": "read"
+    },
+    {
+      "id": "12E/8",
+      "part": "12E",
+      "kind": "or",
+      "inputs": [
+        9,
+        10
+      ],
+      "output": 8,
+      "confidence": "read"
     },
     {
       "id": "12E/3",
       "part": "12E",
       "kind": "or",
       "inputs": [
-        9,
-        10
+        1,
+        2
       ],
-      "output": 8,
-      "confidence": "inferred"
+      "output": 3,
+      "confidence": "read"
     },
     {
-      "id": "12E/4",
+      "id": "12E/11",
       "part": "12E",
       "kind": "or",
       "inputs": [
@@ -372,131 +368,54 @@
         13
       ],
       "output": 11,
-      "confidence": "inferred"
+      "confidence": "read"
     },
     {
-      "id": "9B/1",
-      "part": "9B",
-      "kind": "nand",
-      "inputs": [
-        1,
-        2
-      ],
-      "output": 3,
-      "confidence": "inferred"
-    },
-    {
-      "id": "9B/2",
-      "part": "9B",
-      "kind": "nand",
+      "id": "12E/6",
+      "part": "12E",
+      "kind": "or",
       "inputs": [
         4,
         5
       ],
       "output": 6,
-      "confidence": "inferred"
-    },
-    {
-      "id": "9B/3",
-      "part": "9B",
-      "kind": "nand",
-      "inputs": [
-        9,
-        10
-      ],
-      "output": 8,
-      "confidence": "inferred"
-    },
-    {
-      "id": "9B/4",
-      "part": "9B",
-      "kind": "nand",
-      "inputs": [
-        12,
-        13
-      ],
-      "output": 11,
-      "confidence": "inferred"
-    },
-    {
-      "id": "7D/1",
-      "part": "7D",
-      "kind": "nand",
-      "inputs": [
-        1,
-        2
-      ],
-      "output": 3,
-      "confidence": "inferred"
-    },
-    {
-      "id": "7D/2",
-      "part": "7D",
-      "kind": "nand",
-      "inputs": [
-        4,
-        5
-      ],
-      "output": 6,
-      "confidence": "inferred"
-    },
-    {
-      "id": "7D/3",
-      "part": "7D",
-      "kind": "nand",
-      "inputs": [
-        9,
-        10
-      ],
-      "output": 8,
-      "confidence": "inferred"
-    },
-    {
-      "id": "7D/4",
-      "part": "7D",
-      "kind": "nand",
-      "inputs": [
-        12,
-        13
-      ],
-      "output": 11,
-      "confidence": "inferred"
-    },
-    {
-      "id": "7C/1",
-      "part": "7C",
-      "kind": "nand",
-      "inputs": [
-        1,
-        2
-      ],
-      "output": 3,
-      "confidence": "inferred"
-    },
-    {
-      "id": "7C/2",
-      "part": "7C",
-      "kind": "nand",
-      "inputs": [
-        4,
-        5
-      ],
-      "output": 6,
-      "confidence": "inferred"
+      "confidence": "read"
     },
     {
       "id": "7C/3",
       "part": "7C",
       "kind": "nand",
       "inputs": [
+        1,
+        2
+      ],
+      "output": 3,
+      "confidence": "read"
+    },
+    {
+      "id": "7C/6",
+      "part": "7C",
+      "kind": "nand",
+      "inputs": [
+        4,
+        5
+      ],
+      "output": 6,
+      "confidence": "read"
+    },
+    {
+      "id": "7C/8",
+      "part": "7C",
+      "kind": "nand",
+      "inputs": [
         9,
         10
       ],
       "output": 8,
-      "confidence": "inferred"
+      "confidence": "read"
     },
     {
-      "id": "7C/4",
+      "id": "7C/11",
       "part": "7C",
       "kind": "nand",
       "inputs": [
@@ -504,387 +423,87 @@
         13
       ],
       "output": 11,
-      "confidence": "inferred"
+      "confidence": "read"
     },
     {
-      "id": "5B/1",
-      "part": "5B",
-      "kind": "not",
-      "inputs": [
-        1
-      ],
-      "output": 2,
-      "confidence": "inferred"
-    },
-    {
-      "id": "5B/2",
-      "part": "5B",
-      "kind": "not",
-      "inputs": [
-        3
-      ],
-      "output": 4,
-      "confidence": "inferred"
-    },
-    {
-      "id": "5B/3",
-      "part": "5B",
-      "kind": "not",
-      "inputs": [
-        5
-      ],
-      "output": 6,
-      "confidence": "inferred"
-    },
-    {
-      "id": "5B/4",
-      "part": "5B",
-      "kind": "not",
-      "inputs": [
-        9
-      ],
-      "output": 8,
-      "confidence": "inferred"
-    },
-    {
-      "id": "5B/5",
-      "part": "5B",
-      "kind": "not",
-      "inputs": [
-        11
-      ],
-      "output": 10,
-      "confidence": "inferred"
-    },
-    {
-      "id": "5B/6",
-      "part": "5B",
-      "kind": "not",
-      "inputs": [
-        13
-      ],
-      "output": 12,
-      "confidence": "inferred"
-    },
-    {
-      "id": "2B/1",
-      "part": "2B",
-      "kind": "not",
-      "inputs": [
-        1
-      ],
-      "output": 2,
-      "confidence": "inferred"
-    },
-    {
-      "id": "2B/2",
-      "part": "2B",
-      "kind": "not",
-      "inputs": [
-        3
-      ],
-      "output": 4,
-      "confidence": "inferred"
-    },
-    {
-      "id": "2B/3",
-      "part": "2B",
-      "kind": "not",
-      "inputs": [
-        5
-      ],
-      "output": 6,
-      "confidence": "inferred"
-    },
-    {
-      "id": "2B/4",
-      "part": "2B",
-      "kind": "not",
-      "inputs": [
-        9
-      ],
-      "output": 8,
-      "confidence": "inferred"
-    },
-    {
-      "id": "2B/5",
-      "part": "2B",
-      "kind": "not",
-      "inputs": [
-        11
-      ],
-      "output": 10,
-      "confidence": "inferred"
-    },
-    {
-      "id": "2B/6",
-      "part": "2B",
-      "kind": "not",
-      "inputs": [
-        13
-      ],
-      "output": 12,
-      "confidence": "inferred"
-    },
-    {
-      "id": "18B/1",
-      "part": "18B",
-      "kind": "not",
-      "inputs": [
-        1
-      ],
-      "output": 2,
-      "confidence": "inferred"
-    },
-    {
-      "id": "18B/2",
-      "part": "18B",
-      "kind": "not",
-      "inputs": [
-        3
-      ],
-      "output": 4,
-      "confidence": "inferred"
-    },
-    {
-      "id": "18B/3",
-      "part": "18B",
-      "kind": "not",
-      "inputs": [
-        5
-      ],
-      "output": 6,
-      "confidence": "inferred"
-    },
-    {
-      "id": "18B/4",
-      "part": "18B",
-      "kind": "not",
-      "inputs": [
-        9
-      ],
-      "output": 8,
-      "confidence": "inferred"
-    },
-    {
-      "id": "18B/5",
-      "part": "18B",
-      "kind": "not",
-      "inputs": [
-        11
-      ],
-      "output": 10,
-      "confidence": "inferred"
-    },
-    {
-      "id": "18B/6",
-      "part": "18B",
-      "kind": "not",
-      "inputs": [
-        13
-      ],
-      "output": 12,
-      "confidence": "inferred"
-    },
-    {
-      "id": "11A/1",
-      "part": "11A",
-      "kind": "not",
-      "inputs": [
-        1
-      ],
-      "output": 2,
-      "confidence": "inferred"
-    },
-    {
-      "id": "11A/2",
-      "part": "11A",
-      "kind": "not",
-      "inputs": [
-        3
-      ],
-      "output": 4,
-      "confidence": "inferred"
-    },
-    {
-      "id": "11A/3",
-      "part": "11A",
-      "kind": "not",
-      "inputs": [
-        5
-      ],
-      "output": 6,
-      "confidence": "inferred"
-    },
-    {
-      "id": "11A/4",
-      "part": "11A",
-      "kind": "not",
-      "inputs": [
-        9
-      ],
-      "output": 8,
-      "confidence": "inferred"
-    },
-    {
-      "id": "11A/5",
-      "part": "11A",
-      "kind": "not",
-      "inputs": [
-        11
-      ],
-      "output": 10,
-      "confidence": "inferred"
-    },
-    {
-      "id": "11A/6",
-      "part": "11A",
-      "kind": "not",
-      "inputs": [
-        13
-      ],
-      "output": 12,
-      "confidence": "inferred"
-    },
-    {
-      "id": "15B/1",
-      "part": "15B",
-      "kind": "not",
-      "inputs": [
-        1
-      ],
-      "output": 2,
-      "confidence": "inferred"
-    },
-    {
-      "id": "15B/2",
-      "part": "15B",
-      "kind": "not",
-      "inputs": [
-        3
-      ],
-      "output": 4,
-      "confidence": "inferred"
-    },
-    {
-      "id": "15B/3",
-      "part": "15B",
-      "kind": "not",
-      "inputs": [
-        5
-      ],
-      "output": 6,
-      "confidence": "inferred"
-    },
-    {
-      "id": "15B/4",
-      "part": "15B",
-      "kind": "not",
-      "inputs": [
-        9
-      ],
-      "output": 8,
-      "confidence": "inferred"
-    },
-    {
-      "id": "15B/5",
-      "part": "15B",
-      "kind": "not",
-      "inputs": [
-        11
-      ],
-      "output": 10,
-      "confidence": "inferred"
-    },
-    {
-      "id": "15B/6",
-      "part": "15B",
-      "kind": "not",
-      "inputs": [
-        13
-      ],
-      "output": 12,
-      "confidence": "inferred"
-    },
-    {
-      "id": "13D/1",
-      "part": "13D",
+      "id": "7D/3",
+      "part": "7D",
       "kind": "nand",
       "inputs": [
         1,
         2
       ],
       "output": 3,
-      "confidence": "inferred"
+      "confidence": "read"
     },
     {
-      "id": "13D/2",
-      "part": "13D",
+      "id": "7D/6",
+      "part": "7D",
       "kind": "nand",
       "inputs": [
         4,
         5
       ],
       "output": 6,
-      "confidence": "inferred"
+      "confidence": "read"
     },
     {
-      "id": "13D/3",
-      "part": "13D",
+      "id": "7D/8",
+      "part": "7D",
       "kind": "nand",
       "inputs": [
         9,
         10
       ],
       "output": 8,
-      "confidence": "inferred"
+      "confidence": "read"
     },
     {
-      "id": "13D/4",
-      "part": "13D",
+      "id": "7D/11",
+      "part": "7D",
       "kind": "nand",
       "inputs": [
         12,
         13
       ],
       "output": 11,
-      "confidence": "inferred"
-    },
-    {
-      "id": "13C/1",
-      "part": "13C",
-      "kind": "nand",
-      "inputs": [
-        1,
-        2
-      ],
-      "output": 3,
-      "confidence": "inferred"
-    },
-    {
-      "id": "13C/2",
-      "part": "13C",
-      "kind": "nand",
-      "inputs": [
-        4,
-        5
-      ],
-      "output": 6,
-      "confidence": "inferred"
+      "confidence": "read"
     },
     {
       "id": "13C/3",
       "part": "13C",
       "kind": "nand",
       "inputs": [
+        1,
+        2
+      ],
+      "output": 3,
+      "confidence": "read"
+    },
+    {
+      "id": "13C/6",
+      "part": "13C",
+      "kind": "nand",
+      "inputs": [
+        4,
+        5
+      ],
+      "output": 6,
+      "confidence": "read"
+    },
+    {
+      "id": "13C/8",
+      "part": "13C",
+      "kind": "nand",
+      "inputs": [
         9,
         10
       ],
       "output": 8,
-      "confidence": "inferred"
+      "confidence": "read"
     },
     {
-      "id": "13C/4",
+      "id": "13C/11",
       "part": "13C",
       "kind": "nand",
       "inputs": [
@@ -892,10 +511,3614 @@
         13
       ],
       "output": 11,
-      "confidence": "inferred"
+      "confidence": "read"
+    },
+    {
+      "id": "13D/3",
+      "part": "13D",
+      "kind": "nand",
+      "inputs": [
+        1,
+        2
+      ],
+      "output": 3,
+      "confidence": "read"
+    },
+    {
+      "id": "13D/6",
+      "part": "13D",
+      "kind": "nand",
+      "inputs": [
+        4,
+        5
+      ],
+      "output": 6,
+      "confidence": "read"
+    },
+    {
+      "id": "13D/8",
+      "part": "13D",
+      "kind": "nand",
+      "inputs": [
+        9,
+        10
+      ],
+      "output": 8,
+      "confidence": "read"
+    },
+    {
+      "id": "13D/11",
+      "part": "13D",
+      "kind": "nand",
+      "inputs": [
+        12,
+        13
+      ],
+      "output": 11,
+      "confidence": "read"
+    },
+    {
+      "id": "9B/3",
+      "part": "9B",
+      "kind": "nand",
+      "inputs": [
+        1,
+        2
+      ],
+      "output": 3,
+      "confidence": "read"
+    },
+    {
+      "id": "9B/11",
+      "part": "9B",
+      "kind": "nand",
+      "inputs": [
+        12,
+        13
+      ],
+      "output": 11,
+      "confidence": "read"
+    },
+    {
+      "id": "9B/6",
+      "part": "9B",
+      "kind": "nand",
+      "inputs": [
+        4,
+        5
+      ],
+      "output": 6,
+      "confidence": "read"
+    },
+    {
+      "id": "9B/8",
+      "part": "9B",
+      "kind": "nand",
+      "inputs": [
+        9,
+        10
+      ],
+      "output": 8,
+      "confidence": "read"
+    },
+    {
+      "id": "18B/6",
+      "part": "18B",
+      "kind": "not",
+      "inputs": [
+        5
+      ],
+      "output": 6,
+      "confidence": "read"
+    },
+    {
+      "id": "18B/8",
+      "part": "18B",
+      "kind": "not",
+      "inputs": [
+        9
+      ],
+      "output": 8,
+      "confidence": "read"
+    },
+    {
+      "id": "18B/2",
+      "part": "18B",
+      "kind": "not",
+      "inputs": [
+        1
+      ],
+      "output": 2,
+      "confidence": "read"
+    },
+    {
+      "id": "18B/12",
+      "part": "18B",
+      "kind": "not",
+      "inputs": [
+        13
+      ],
+      "output": 12,
+      "confidence": "read"
+    },
+    {
+      "id": "18B/4",
+      "part": "18B",
+      "kind": "not",
+      "inputs": [
+        3
+      ],
+      "output": 4,
+      "confidence": "read"
+    },
+    {
+      "id": "18B/10",
+      "part": "18B",
+      "kind": "not",
+      "inputs": [
+        11
+      ],
+      "output": 10,
+      "confidence": "read"
+    },
+    {
+      "id": "15B/12",
+      "part": "15B",
+      "kind": "not",
+      "inputs": [
+        13
+      ],
+      "output": 12,
+      "confidence": "read"
+    },
+    {
+      "id": "15B/2",
+      "part": "15B",
+      "kind": "not",
+      "inputs": [
+        1
+      ],
+      "output": 2,
+      "confidence": "read"
+    },
+    {
+      "id": "15B/8",
+      "part": "15B",
+      "kind": "not",
+      "inputs": [
+        9
+      ],
+      "output": 8,
+      "confidence": "read"
+    },
+    {
+      "id": "15B/6",
+      "part": "15B",
+      "kind": "not",
+      "inputs": [
+        5
+      ],
+      "output": 6,
+      "confidence": "read"
+    },
+    {
+      "id": "15B/10",
+      "part": "15B",
+      "kind": "not",
+      "inputs": [
+        11
+      ],
+      "output": 10,
+      "confidence": "read"
+    },
+    {
+      "id": "15B/4",
+      "part": "15B",
+      "kind": "not",
+      "inputs": [
+        3
+      ],
+      "output": 4,
+      "confidence": "read"
+    },
+    {
+      "id": "5B/6",
+      "part": "5B",
+      "kind": "not",
+      "inputs": [
+        5
+      ],
+      "output": 6,
+      "confidence": "read"
+    },
+    {
+      "id": "5B/8",
+      "part": "5B",
+      "kind": "not",
+      "inputs": [
+        9
+      ],
+      "output": 8,
+      "confidence": "read"
+    },
+    {
+      "id": "5B/2",
+      "part": "5B",
+      "kind": "not",
+      "inputs": [
+        1
+      ],
+      "output": 2,
+      "confidence": "read"
+    },
+    {
+      "id": "5B/12",
+      "part": "5B",
+      "kind": "not",
+      "inputs": [
+        13
+      ],
+      "output": 12,
+      "confidence": "read"
+    },
+    {
+      "id": "5B/4",
+      "part": "5B",
+      "kind": "not",
+      "inputs": [
+        3
+      ],
+      "output": 4,
+      "confidence": "read"
+    },
+    {
+      "id": "5B/10",
+      "part": "5B",
+      "kind": "not",
+      "inputs": [
+        11
+      ],
+      "output": 10,
+      "confidence": "read"
+    },
+    {
+      "id": "2B/12",
+      "part": "2B",
+      "kind": "not",
+      "inputs": [
+        13
+      ],
+      "output": 12,
+      "confidence": "read"
+    },
+    {
+      "id": "2B/2",
+      "part": "2B",
+      "kind": "not",
+      "inputs": [
+        1
+      ],
+      "output": 2,
+      "confidence": "read"
+    },
+    {
+      "id": "2B/8",
+      "part": "2B",
+      "kind": "not",
+      "inputs": [
+        9
+      ],
+      "output": 8,
+      "confidence": "read"
+    },
+    {
+      "id": "2B/6",
+      "part": "2B",
+      "kind": "not",
+      "inputs": [
+        5
+      ],
+      "output": 6,
+      "confidence": "read"
+    },
+    {
+      "id": "2B/10",
+      "part": "2B",
+      "kind": "not",
+      "inputs": [
+        11
+      ],
+      "output": 10,
+      "confidence": "read"
+    },
+    {
+      "id": "2B/4",
+      "part": "2B",
+      "kind": "not",
+      "inputs": [
+        3
+      ],
+      "output": 4,
+      "confidence": "read"
+    },
+    {
+      "id": "11A/4",
+      "part": "11A",
+      "kind": "not",
+      "inputs": [
+        3
+      ],
+      "output": 4,
+      "confidence": "read"
+    },
+    {
+      "id": "11A/6",
+      "part": "11A",
+      "kind": "not",
+      "inputs": [
+        5
+      ],
+      "output": 6,
+      "confidence": "read"
+    },
+    {
+      "id": "11A/8",
+      "part": "11A",
+      "kind": "not",
+      "inputs": [
+        9
+      ],
+      "output": 8,
+      "confidence": "read"
+    },
+    {
+      "id": "11A/12",
+      "part": "11A",
+      "kind": "not",
+      "inputs": [
+        13
+      ],
+      "output": 12,
+      "confidence": "read"
+    },
+    {
+      "id": "11A/10",
+      "part": "11A",
+      "kind": "not",
+      "inputs": [
+        11
+      ],
+      "output": 10,
+      "confidence": "read"
     }
   ],
-  "nets": [],
+  "nets": [
+    {
+      "name": "GND",
+      "active": "none",
+      "pins": [
+        {
+          "at": "11A.3",
+          "confidence": "read"
+        },
+        {
+          "at": "7B.5",
+          "confidence": "read"
+        },
+        {
+          "at": "11B.2",
+          "confidence": "read"
+        },
+        {
+          "at": "11B.4",
+          "confidence": "read"
+        },
+        {
+          "at": "7A.2",
+          "confidence": "read"
+        },
+        {
+          "at": "7A.7",
+          "confidence": "read"
+        },
+        {
+          "at": "7A.9",
+          "confidence": "read"
+        },
+        {
+          "at": "7A.14",
+          "confidence": "read"
+        },
+        {
+          "at": "18D.3",
+          "confidence": "read"
+        },
+        {
+          "at": "18D.1",
+          "confidence": "read"
+        },
+        {
+          "at": "18D.15",
+          "confidence": "read"
+        },
+        {
+          "at": "18C.3",
+          "confidence": "read"
+        },
+        {
+          "at": "18C.1",
+          "confidence": "read"
+        },
+        {
+          "at": "18C.15",
+          "confidence": "read"
+        },
+        {
+          "at": "15D.10",
+          "confidence": "read"
+        },
+        {
+          "at": "15D.6",
+          "confidence": "read"
+        },
+        {
+          "at": "15D.1",
+          "confidence": "read"
+        },
+        {
+          "at": "15D.15",
+          "confidence": "read"
+        },
+        {
+          "at": "15C.10",
+          "confidence": "read"
+        },
+        {
+          "at": "15C.6",
+          "confidence": "read"
+        },
+        {
+          "at": "15C.1",
+          "confidence": "read"
+        },
+        {
+          "at": "15C.15",
+          "confidence": "read"
+        },
+        {
+          "at": "5C.6",
+          "confidence": "read"
+        },
+        {
+          "at": "5C.10",
+          "confidence": "read"
+        },
+        {
+          "at": "5C.1",
+          "confidence": "read"
+        },
+        {
+          "at": "5C.15",
+          "confidence": "read"
+        },
+        {
+          "at": "5D.6",
+          "confidence": "read"
+        },
+        {
+          "at": "5D.10",
+          "confidence": "read"
+        },
+        {
+          "at": "5D.13",
+          "confidence": "read"
+        },
+        {
+          "at": "5D.1",
+          "confidence": "read"
+        },
+        {
+          "at": "5D.15",
+          "confidence": "read"
+        },
+        {
+          "at": "2D.10",
+          "confidence": "read"
+        },
+        {
+          "at": "2D.6",
+          "confidence": "read"
+        },
+        {
+          "at": "2D.3",
+          "confidence": "read"
+        },
+        {
+          "at": "2D.1",
+          "confidence": "read"
+        },
+        {
+          "at": "2D.15",
+          "confidence": "read"
+        },
+        {
+          "at": "2C.10",
+          "confidence": "read"
+        },
+        {
+          "at": "2C.6",
+          "confidence": "read"
+        },
+        {
+          "at": "2C.1",
+          "confidence": "read"
+        },
+        {
+          "at": "2C.15",
+          "confidence": "read"
+        },
+        {
+          "at": "18A.2",
+          "confidence": "read"
+        },
+        {
+          "at": "18A.7",
+          "confidence": "read"
+        },
+        {
+          "at": "18A.14",
+          "confidence": "read"
+        },
+        {
+          "at": "15A.2",
+          "confidence": "read"
+        },
+        {
+          "at": "15A.7",
+          "confidence": "read"
+        },
+        {
+          "at": "15A.14",
+          "confidence": "read"
+        },
+        {
+          "at": "5A.2",
+          "confidence": "read"
+        },
+        {
+          "at": "5A.7",
+          "confidence": "read"
+        },
+        {
+          "at": "5A.14",
+          "confidence": "read"
+        },
+        {
+          "at": "2A.2",
+          "confidence": "read"
+        },
+        {
+          "at": "2A.7",
+          "confidence": "read"
+        },
+        {
+          "at": "2A.14",
+          "confidence": "read"
+        }
+      ]
+    },
+    {
+      "name": "1",
+      "active": "high",
+      "pins": [
+        {
+          "at": "11A.4",
+          "confidence": "read"
+        },
+        {
+          "at": "11D.1",
+          "confidence": "read"
+        },
+        {
+          "at": "15E.1",
+          "confidence": "read"
+        },
+        {
+          "at": "18E.1",
+          "confidence": "read"
+        },
+        {
+          "at": "9D.1",
+          "confidence": "read"
+        },
+        {
+          "at": "2E.1",
+          "confidence": "read"
+        },
+        {
+          "at": "8E.13",
+          "confidence": "read"
+        },
+        {
+          "at": "8E.1",
+          "confidence": "read"
+        },
+        {
+          "at": "4E.1",
+          "confidence": "read"
+        },
+        {
+          "at": "6E.13",
+          "confidence": "read"
+        },
+        {
+          "at": "4E.13",
+          "confidence": "read"
+        },
+        {
+          "at": "6E.1",
+          "confidence": "read"
+        },
+        {
+          "at": "15C.3",
+          "confidence": "read"
+        },
+        {
+          "at": "5C.13",
+          "confidence": "read"
+        },
+        {
+          "at": "5D.3",
+          "confidence": "read"
+        },
+        {
+          "at": "2D.13",
+          "confidence": "read"
+        },
+        {
+          "at": "2C.13",
+          "confidence": "read"
+        },
+        {
+          "at": "2C.3",
+          "confidence": "read"
+        },
+        {
+          "at": "5A.9",
+          "confidence": "read"
+        },
+        {
+          "at": "2A.9",
+          "confidence": "read"
+        },
+        {
+          "at": "11B.3",
+          "confidence": "read"
+        }
+      ]
+    },
+    {
+      "name": "IB0",
+      "active": "high",
+      "pins": [
+        {
+          "at": "15E.4",
+          "confidence": "read"
+        },
+        {
+          "at": "18E.4",
+          "confidence": "read"
+        },
+        {
+          "at": "18B.6",
+          "confidence": "read"
+        },
+        {
+          "at": "P.85",
+          "confidence": "read"
+        }
+      ]
+    },
+    {
+      "name": "IB1",
+      "active": "high",
+      "pins": [
+        {
+          "at": "15E.13",
+          "confidence": "read"
+        },
+        {
+          "at": "18E.13",
+          "confidence": "read"
+        },
+        {
+          "at": "18B.8",
+          "confidence": "read"
+        },
+        {
+          "at": "P.87",
+          "confidence": "read"
+        }
+      ]
+    },
+    {
+      "name": "IB2",
+      "active": "high",
+      "pins": [
+        {
+          "at": "15E.6",
+          "confidence": "read"
+        },
+        {
+          "at": "18E.6",
+          "confidence": "read"
+        },
+        {
+          "at": "18B.2",
+          "confidence": "read"
+        },
+        {
+          "at": "P.81",
+          "confidence": "read"
+        }
+      ]
+    },
+    {
+      "name": "IB3",
+      "active": "high",
+      "pins": [
+        {
+          "at": "15E.11",
+          "confidence": "read"
+        },
+        {
+          "at": "18E.11",
+          "confidence": "read"
+        },
+        {
+          "at": "18B.12",
+          "confidence": "read"
+        },
+        {
+          "at": "P.83",
+          "confidence": "read"
+        }
+      ]
+    },
+    {
+      "name": "IB4",
+      "active": "high",
+      "pins": [
+        {
+          "at": "15E.14",
+          "confidence": "read"
+        },
+        {
+          "at": "18E.14",
+          "confidence": "read"
+        },
+        {
+          "at": "15B.12",
+          "confidence": "read"
+        },
+        {
+          "at": "P.79",
+          "confidence": "read"
+        }
+      ]
+    },
+    {
+      "name": "IB5",
+      "active": "high",
+      "pins": [
+        {
+          "at": "15E.3",
+          "confidence": "read"
+        },
+        {
+          "at": "18E.3",
+          "confidence": "read"
+        },
+        {
+          "at": "15B.2",
+          "confidence": "read"
+        },
+        {
+          "at": "P.77",
+          "confidence": "read"
+        }
+      ]
+    },
+    {
+      "name": "IB6",
+      "active": "high",
+      "pins": [
+        {
+          "at": "11D.13",
+          "confidence": "read"
+        },
+        {
+          "at": "9D.13",
+          "confidence": "read"
+        },
+        {
+          "at": "15B.8",
+          "confidence": "read"
+        },
+        {
+          "at": "P.45",
+          "confidence": "read"
+        }
+      ]
+    },
+    {
+      "name": "IB7",
+      "active": "high",
+      "pins": [
+        {
+          "at": "11D.14",
+          "confidence": "read"
+        },
+        {
+          "at": "9D.14",
+          "confidence": "read"
+        },
+        {
+          "at": "15B.6",
+          "confidence": "read"
+        },
+        {
+          "at": "P.43",
+          "confidence": "read"
+        }
+      ]
+    },
+    {
+      "name": "IB8",
+      "active": "high",
+      "pins": [
+        {
+          "at": "11D.3",
+          "confidence": "read"
+        },
+        {
+          "at": "9D.3",
+          "confidence": "read"
+        },
+        {
+          "at": "5B.6",
+          "confidence": "read"
+        },
+        {
+          "at": "P.35",
+          "confidence": "read"
+        }
+      ]
+    },
+    {
+      "name": "IB9",
+      "active": "high",
+      "pins": [
+        {
+          "at": "11D.4",
+          "confidence": "read"
+        },
+        {
+          "at": "9D.4",
+          "confidence": "read"
+        },
+        {
+          "at": "5B.8",
+          "confidence": "read"
+        },
+        {
+          "at": "P.33",
+          "confidence": "read"
+        }
+      ]
+    },
+    {
+      "name": "IB10",
+      "active": "high",
+      "pins": [
+        {
+          "at": "8E.12",
+          "confidence": "read"
+        },
+        {
+          "at": "9D.6",
+          "confidence": "read"
+        },
+        {
+          "at": "5B.2",
+          "confidence": "read"
+        },
+        {
+          "at": "P.31",
+          "confidence": "read"
+        }
+      ]
+    },
+    {
+      "name": "IB11",
+      "active": "high",
+      "pins": [
+        {
+          "at": "8E.2",
+          "confidence": "read"
+        },
+        {
+          "at": "9D.11",
+          "confidence": "read"
+        },
+        {
+          "at": "5B.12",
+          "confidence": "read"
+        },
+        {
+          "at": "P.29",
+          "confidence": "read"
+        }
+      ]
+    },
+    {
+      "name": "IB12",
+      "active": "high",
+      "pins": [
+        {
+          "at": "4E.2",
+          "confidence": "read"
+        },
+        {
+          "at": "2E.13",
+          "confidence": "read"
+        },
+        {
+          "at": "2B.12",
+          "confidence": "read"
+        }
+      ]
+    },
+    {
+      "name": "IB13",
+      "active": "high",
+      "pins": [
+        {
+          "at": "6E.12",
+          "confidence": "read"
+        },
+        {
+          "at": "2E.4",
+          "confidence": "read"
+        },
+        {
+          "at": "2B.2",
+          "confidence": "read"
+        }
+      ]
+    },
+    {
+      "name": "IB14",
+      "active": "high",
+      "pins": [
+        {
+          "at": "4E.12",
+          "confidence": "read"
+        },
+        {
+          "at": "2E.14",
+          "confidence": "read"
+        },
+        {
+          "at": "2B.8",
+          "confidence": "read"
+        },
+        {
+          "at": "P.23",
+          "confidence": "read"
+        }
+      ]
+    },
+    {
+      "name": "IB15",
+      "active": "high",
+      "pins": [
+        {
+          "at": "6E.2",
+          "confidence": "read"
+        },
+        {
+          "at": "2E.3",
+          "confidence": "read"
+        },
+        {
+          "at": "2B.6",
+          "confidence": "read"
+        },
+        {
+          "at": "P.25",
+          "confidence": "read"
+        }
+      ]
+    },
+    {
+      "name": "PD0",
+      "active": "high",
+      "pins": [
+        {
+          "at": "15E.5",
+          "confidence": "read"
+        },
+        {
+          "at": "13C.13",
+          "confidence": "read"
+        },
+        {
+          "at": "18C.4",
+          "confidence": "read"
+        }
+      ]
+    },
+    {
+      "name": "PD1",
+      "active": "high",
+      "pins": [
+        {
+          "at": "15E.12",
+          "confidence": "read"
+        },
+        {
+          "at": "13C.10",
+          "confidence": "read"
+        },
+        {
+          "at": "18C.12",
+          "confidence": "read"
+        }
+      ]
+    },
+    {
+      "name": "PD2",
+      "active": "high",
+      "pins": [
+        {
+          "at": "15E.7",
+          "confidence": "read"
+        },
+        {
+          "at": "13D.13",
+          "confidence": "read"
+        },
+        {
+          "at": "18D.4",
+          "confidence": "read"
+        }
+      ]
+    },
+    {
+      "name": "PD3",
+      "active": "high",
+      "pins": [
+        {
+          "at": "15E.10",
+          "confidence": "read"
+        },
+        {
+          "at": "13D.10",
+          "confidence": "read"
+        },
+        {
+          "at": "18D.12",
+          "confidence": "read"
+        }
+      ]
+    },
+    {
+      "name": "PD4",
+      "active": "high",
+      "pins": [
+        {
+          "at": "15E.15",
+          "confidence": "read"
+        },
+        {
+          "at": "13D.4",
+          "confidence": "read"
+        },
+        {
+          "at": "15D.12",
+          "confidence": "read"
+        }
+      ]
+    },
+    {
+      "name": "PD5",
+      "active": "high",
+      "pins": [
+        {
+          "at": "15E.2",
+          "confidence": "read"
+        },
+        {
+          "at": "13D.1",
+          "confidence": "read"
+        },
+        {
+          "at": "15D.4",
+          "confidence": "read"
+        }
+      ]
+    },
+    {
+      "name": "PD6",
+      "active": "high",
+      "pins": [
+        {
+          "at": "11D.12",
+          "confidence": "read"
+        },
+        {
+          "at": "13C.4",
+          "confidence": "read"
+        },
+        {
+          "at": "15C.12",
+          "confidence": "read"
+        }
+      ]
+    },
+    {
+      "name": "PD7",
+      "active": "high",
+      "pins": [
+        {
+          "at": "11D.15",
+          "confidence": "read"
+        },
+        {
+          "at": "13C.1",
+          "confidence": "read"
+        },
+        {
+          "at": "15C.4",
+          "confidence": "read"
+        }
+      ]
+    },
+    {
+      "name": "PD8",
+      "active": "high",
+      "pins": [
+        {
+          "at": "11D.2",
+          "confidence": "read"
+        },
+        {
+          "at": "7C.13",
+          "confidence": "read"
+        },
+        {
+          "at": "5C.4",
+          "confidence": "read"
+        }
+      ]
+    },
+    {
+      "name": "PD9",
+      "active": "high",
+      "pins": [
+        {
+          "at": "11D.5",
+          "confidence": "read"
+        },
+        {
+          "at": "7C.10",
+          "confidence": "read"
+        },
+        {
+          "at": "5C.12",
+          "confidence": "read"
+        }
+      ]
+    },
+    {
+      "name": "PD10",
+      "active": "high",
+      "pins": [
+        {
+          "at": "8E.9",
+          "confidence": "read"
+        },
+        {
+          "at": "7D.13",
+          "confidence": "read"
+        },
+        {
+          "at": "5D.4",
+          "confidence": "read"
+        }
+      ]
+    },
+    {
+      "name": "PD11",
+      "active": "high",
+      "pins": [
+        {
+          "at": "8E.5",
+          "confidence": "read"
+        },
+        {
+          "at": "7D.10",
+          "confidence": "read"
+        },
+        {
+          "at": "5D.12",
+          "confidence": "read"
+        }
+      ]
+    },
+    {
+      "name": "PD12",
+      "active": "high",
+      "pins": [
+        {
+          "at": "4E.5",
+          "confidence": "read"
+        },
+        {
+          "at": "7D.4",
+          "confidence": "read"
+        },
+        {
+          "at": "2D.12",
+          "confidence": "read"
+        }
+      ]
+    },
+    {
+      "name": "PD13",
+      "active": "high",
+      "pins": [
+        {
+          "at": "6E.9",
+          "confidence": "read"
+        },
+        {
+          "at": "7D.1",
+          "confidence": "read"
+        },
+        {
+          "at": "2D.4",
+          "confidence": "read"
+        }
+      ]
+    },
+    {
+      "name": "PD14",
+      "active": "high",
+      "pins": [
+        {
+          "at": "4E.9",
+          "confidence": "read"
+        },
+        {
+          "at": "7C.4",
+          "confidence": "read"
+        },
+        {
+          "at": "2C.12",
+          "confidence": "read"
+        }
+      ]
+    },
+    {
+      "name": "PD15",
+      "active": "high",
+      "pins": [
+        {
+          "at": "6E.5",
+          "confidence": "read"
+        },
+        {
+          "at": "7C.1",
+          "confidence": "read"
+        },
+        {
+          "at": "2C.4",
+          "confidence": "read"
+        }
+      ]
+    },
+    {
+      "name": "12E_3",
+      "active": "none",
+      "pins": [
+        {
+          "at": "12E.3",
+          "confidence": "read"
+        },
+        {
+          "at": "12E.11",
+          "confidence": "read"
+        },
+        {
+          "at": "11D.9",
+          "confidence": "read"
+        },
+        {
+          "at": "15E.9",
+          "confidence": "read"
+        },
+        {
+          "at": "8E.11",
+          "confidence": "read"
+        },
+        {
+          "at": "8E.3",
+          "confidence": "read"
+        },
+        {
+          "at": "4E.3",
+          "confidence": "read"
+        },
+        {
+          "at": "6E.11",
+          "confidence": "read"
+        },
+        {
+          "at": "4E.11",
+          "confidence": "read"
+        },
+        {
+          "at": "6E.3",
+          "confidence": "read"
+        }
+      ]
+    },
+    {
+      "name": "PI10",
+      "active": "low",
+      "printed": "PI10~",
+      "pins": [
+        {
+          "at": "P.28",
+          "confidence": "read"
+        },
+        {
+          "at": "10E.12",
+          "confidence": "read"
+        }
+      ]
+    },
+    {
+      "name": "PI11",
+      "active": "low",
+      "printed": "PI11~",
+      "pins": [
+        {
+          "at": "P.32",
+          "confidence": "read"
+        },
+        {
+          "at": "10E.1",
+          "confidence": "read"
+        }
+      ]
+    },
+    {
+      "name": "PI12",
+      "active": "low",
+      "printed": "PI12~",
+      "pins": [
+        {
+          "at": "P.22",
+          "confidence": "read"
+        },
+        {
+          "at": "10E.10",
+          "confidence": "read"
+        }
+      ]
+    },
+    {
+      "name": "PI13",
+      "active": "low",
+      "printed": "PI13~",
+      "pins": [
+        {
+          "at": "P.34",
+          "confidence": "read"
+        },
+        {
+          "at": "P.36",
+          "confidence": "read"
+        },
+        {
+          "at": "10E.4",
+          "confidence": "read"
+        }
+      ]
+    },
+    {
+      "name": "PI15",
+      "active": "low",
+      "printed": "PI15~",
+      "pins": [
+        {
+          "at": "P.30",
+          "confidence": "read"
+        },
+        {
+          "at": "12E.9",
+          "confidence": "read"
+        }
+      ]
+    },
+    {
+      "name": "IINT",
+      "active": "low",
+      "printed": "IINT~",
+      "pins": [
+        {
+          "at": "P.24",
+          "confidence": "read"
+        },
+        {
+          "at": "4E.10",
+          "confidence": "read"
+        }
+      ]
+    },
+    {
+      "name": "SI",
+      "active": "low",
+      "printed": "SI~",
+      "pins": [
+        {
+          "at": "P.63",
+          "confidence": "read"
+        },
+        {
+          "at": "10E.13",
+          "confidence": "read"
+        },
+        {
+          "at": "10E.2",
+          "confidence": "read"
+        },
+        {
+          "at": "10E.9",
+          "confidence": "read"
+        },
+        {
+          "at": "10E.5",
+          "confidence": "read"
+        },
+        {
+          "at": "12E.10",
+          "confidence": "read"
+        }
+      ]
+    },
+    {
+      "name": "10E_11",
+      "active": "none",
+      "pins": [
+        {
+          "at": "10E.11",
+          "confidence": "read"
+        },
+        {
+          "at": "8E.10",
+          "confidence": "read"
+        }
+      ]
+    },
+    {
+      "name": "10E_3",
+      "active": "none",
+      "pins": [
+        {
+          "at": "10E.3",
+          "confidence": "read"
+        },
+        {
+          "at": "8E.4",
+          "confidence": "read"
+        }
+      ]
+    },
+    {
+      "name": "10E_8",
+      "active": "none",
+      "pins": [
+        {
+          "at": "10E.8",
+          "confidence": "read"
+        },
+        {
+          "at": "4E.4",
+          "confidence": "read"
+        }
+      ]
+    },
+    {
+      "name": "10E_6",
+      "active": "none",
+      "pins": [
+        {
+          "at": "10E.6",
+          "confidence": "read"
+        },
+        {
+          "at": "6E.10",
+          "confidence": "read"
+        }
+      ]
+    },
+    {
+      "name": "12E_8",
+      "active": "none",
+      "pins": [
+        {
+          "at": "12E.8",
+          "confidence": "read"
+        },
+        {
+          "at": "6E.4",
+          "confidence": "read"
+        }
+      ]
+    },
+    {
+      "name": "TR6",
+      "active": "low",
+      "printed": "TR6~",
+      "pins": [
+        {
+          "at": "P.86",
+          "confidence": "read"
+        },
+        {
+          "at": "12E.1",
+          "confidence": "read"
+        },
+        {
+          "at": "12E.13",
+          "confidence": "read"
+        }
+      ]
+    },
+    {
+      "name": "TRR",
+      "active": "low",
+      "printed": "TRR~",
+      "pins": [
+        {
+          "at": "P.66",
+          "confidence": "read"
+        },
+        {
+          "at": "12E.2",
+          "confidence": "read"
+        },
+        {
+          "at": "12E.12",
+          "confidence": "read"
+        },
+        {
+          "at": "12E.4",
+          "confidence": "read"
+        }
+      ]
+    },
+    {
+      "name": "TR7",
+      "active": "low",
+      "printed": "TR7~",
+      "pins": [
+        {
+          "at": "P.76",
+          "confidence": "read"
+        },
+        {
+          "at": "12E.5",
+          "confidence": "read"
+        }
+      ]
+    },
+    {
+      "name": "PEKL",
+      "active": "high",
+      "pins": [
+        {
+          "at": "12E.6",
+          "confidence": "read"
+        },
+        {
+          "at": "2E.9",
+          "confidence": "read"
+        }
+      ]
+    },
+    {
+      "name": "PE0",
+      "active": "high",
+      "pins": [
+        {
+          "at": "18E.5",
+          "confidence": "read"
+        },
+        {
+          "at": "13C.12",
+          "confidence": "read"
+        },
+        {
+          "at": "18C.5",
+          "confidence": "read"
+        }
+      ]
+    },
+    {
+      "name": "PE1",
+      "active": "high",
+      "pins": [
+        {
+          "at": "18E.12",
+          "confidence": "read"
+        },
+        {
+          "at": "13C.9",
+          "confidence": "read"
+        },
+        {
+          "at": "18C.11",
+          "confidence": "read"
+        }
+      ]
+    },
+    {
+      "name": "PE2",
+      "active": "high",
+      "pins": [
+        {
+          "at": "18E.7",
+          "confidence": "read"
+        },
+        {
+          "at": "13D.12",
+          "confidence": "read"
+        },
+        {
+          "at": "18D.5",
+          "confidence": "read"
+        }
+      ]
+    },
+    {
+      "name": "PE3",
+      "active": "high",
+      "pins": [
+        {
+          "at": "18E.10",
+          "confidence": "read"
+        },
+        {
+          "at": "13D.9",
+          "confidence": "read"
+        },
+        {
+          "at": "18D.11",
+          "confidence": "read"
+        }
+      ]
+    },
+    {
+      "name": "PE4",
+      "active": "high",
+      "pins": [
+        {
+          "at": "18E.15",
+          "confidence": "read"
+        },
+        {
+          "at": "13D.5",
+          "confidence": "read"
+        },
+        {
+          "at": "15D.11",
+          "confidence": "read"
+        }
+      ]
+    },
+    {
+      "name": "PE5",
+      "active": "high",
+      "pins": [
+        {
+          "at": "18E.2",
+          "confidence": "read"
+        },
+        {
+          "at": "13D.2",
+          "confidence": "read"
+        },
+        {
+          "at": "15D.5",
+          "confidence": "read"
+        }
+      ]
+    },
+    {
+      "name": "PE6",
+      "active": "high",
+      "pins": [
+        {
+          "at": "9D.12",
+          "confidence": "read"
+        },
+        {
+          "at": "13C.5",
+          "confidence": "read"
+        },
+        {
+          "at": "15C.11",
+          "confidence": "read"
+        }
+      ]
+    },
+    {
+      "name": "PE7",
+      "active": "high",
+      "pins": [
+        {
+          "at": "9D.15",
+          "confidence": "read"
+        },
+        {
+          "at": "13C.2",
+          "confidence": "read"
+        },
+        {
+          "at": "15C.5",
+          "confidence": "read"
+        }
+      ]
+    },
+    {
+      "name": "PE8",
+      "active": "high",
+      "pins": [
+        {
+          "at": "9D.2",
+          "confidence": "read"
+        },
+        {
+          "at": "7C.12",
+          "confidence": "read"
+        },
+        {
+          "at": "5C.5",
+          "confidence": "read"
+        }
+      ]
+    },
+    {
+      "name": "PE9",
+      "active": "high",
+      "pins": [
+        {
+          "at": "9D.5",
+          "confidence": "read"
+        },
+        {
+          "at": "7C.9",
+          "confidence": "read"
+        },
+        {
+          "at": "5C.11",
+          "confidence": "read"
+        }
+      ]
+    },
+    {
+      "name": "PE10",
+      "active": "high",
+      "pins": [
+        {
+          "at": "9D.7",
+          "confidence": "read"
+        },
+        {
+          "at": "7D.12",
+          "confidence": "read"
+        },
+        {
+          "at": "5D.5",
+          "confidence": "read"
+        }
+      ]
+    },
+    {
+      "name": "PE11",
+      "active": "high",
+      "pins": [
+        {
+          "at": "9D.10",
+          "confidence": "read"
+        },
+        {
+          "at": "7D.9",
+          "confidence": "read"
+        },
+        {
+          "at": "5D.11",
+          "confidence": "read"
+        }
+      ]
+    },
+    {
+      "name": "PE12",
+      "active": "high",
+      "pins": [
+        {
+          "at": "2E.12",
+          "confidence": "read"
+        },
+        {
+          "at": "7D.5",
+          "confidence": "read"
+        },
+        {
+          "at": "2D.11",
+          "confidence": "read"
+        }
+      ]
+    },
+    {
+      "name": "PE13",
+      "active": "high",
+      "pins": [
+        {
+          "at": "2E.5",
+          "confidence": "read"
+        },
+        {
+          "at": "7D.2",
+          "confidence": "read"
+        },
+        {
+          "at": "2D.5",
+          "confidence": "read"
+        }
+      ]
+    },
+    {
+      "name": "PE14",
+      "active": "high",
+      "pins": [
+        {
+          "at": "2E.15",
+          "confidence": "read"
+        },
+        {
+          "at": "P.26",
+          "confidence": "read"
+        },
+        {
+          "at": "7C.5",
+          "confidence": "read"
+        },
+        {
+          "at": "2C.11",
+          "confidence": "read"
+        }
+      ]
+    },
+    {
+      "name": "PE15",
+      "active": "high",
+      "pins": [
+        {
+          "at": "2E.2",
+          "confidence": "read"
+        },
+        {
+          "at": "7C.2",
+          "confidence": "read"
+        },
+        {
+          "at": "2C.5",
+          "confidence": "read"
+        }
+      ]
+    },
+    {
+      "name": "PIEKL",
+      "active": "high",
+      "pins": [
+        {
+          "at": "18E.9",
+          "confidence": "read"
+        },
+        {
+          "at": "9D.9",
+          "confidence": "read"
+        }
+      ]
+    },
+    {
+      "name": "7C_3",
+      "active": "none",
+      "pins": [
+        {
+          "at": "7C.3",
+          "confidence": "read"
+        },
+        {
+          "at": "7B.4",
+          "confidence": "read"
+        }
+      ]
+    },
+    {
+      "name": "7C_6",
+      "active": "none",
+      "pins": [
+        {
+          "at": "7C.6",
+          "confidence": "read"
+        },
+        {
+          "at": "7B.3",
+          "confidence": "read"
+        }
+      ]
+    },
+    {
+      "name": "7D_3",
+      "active": "none",
+      "pins": [
+        {
+          "at": "7D.3",
+          "confidence": "read"
+        },
+        {
+          "at": "7B.2",
+          "confidence": "read"
+        }
+      ]
+    },
+    {
+      "name": "7D_6",
+      "active": "none",
+      "pins": [
+        {
+          "at": "7D.6",
+          "confidence": "read"
+        },
+        {
+          "at": "7B.1",
+          "confidence": "read"
+        }
+      ]
+    },
+    {
+      "name": "7D_8",
+      "active": "none",
+      "pins": [
+        {
+          "at": "7D.8",
+          "confidence": "read"
+        },
+        {
+          "at": "7B.13",
+          "confidence": "read"
+        }
+      ]
+    },
+    {
+      "name": "7D_11",
+      "active": "none",
+      "pins": [
+        {
+          "at": "7D.11",
+          "confidence": "read"
+        },
+        {
+          "at": "7B.12",
+          "confidence": "read"
+        }
+      ]
+    },
+    {
+      "name": "7C_8",
+      "active": "none",
+      "pins": [
+        {
+          "at": "7C.8",
+          "confidence": "read"
+        },
+        {
+          "at": "7B.11",
+          "confidence": "read"
+        }
+      ]
+    },
+    {
+      "name": "7C_11",
+      "active": "none",
+      "pins": [
+        {
+          "at": "7C.11",
+          "confidence": "read"
+        },
+        {
+          "at": "7B.10",
+          "confidence": "read"
+        }
+      ]
+    },
+    {
+      "name": "13C_3",
+      "active": "none",
+      "pins": [
+        {
+          "at": "13C.3",
+          "confidence": "read"
+        },
+        {
+          "at": "13B.4",
+          "confidence": "read"
+        }
+      ]
+    },
+    {
+      "name": "13C_6",
+      "active": "none",
+      "pins": [
+        {
+          "at": "13C.6",
+          "confidence": "read"
+        },
+        {
+          "at": "13B.3",
+          "confidence": "read"
+        }
+      ]
+    },
+    {
+      "name": "13D_3",
+      "active": "none",
+      "pins": [
+        {
+          "at": "13D.3",
+          "confidence": "read"
+        },
+        {
+          "at": "13B.2",
+          "confidence": "read"
+        }
+      ]
+    },
+    {
+      "name": "13D_6",
+      "active": "none",
+      "pins": [
+        {
+          "at": "13D.6",
+          "confidence": "read"
+        },
+        {
+          "at": "13B.1",
+          "confidence": "read"
+        }
+      ]
+    },
+    {
+      "name": "13D_8",
+      "active": "none",
+      "pins": [
+        {
+          "at": "13D.8",
+          "confidence": "read"
+        },
+        {
+          "at": "13B.13",
+          "confidence": "read"
+        }
+      ]
+    },
+    {
+      "name": "13D_11",
+      "active": "none",
+      "pins": [
+        {
+          "at": "13D.11",
+          "confidence": "read"
+        },
+        {
+          "at": "13B.12",
+          "confidence": "read"
+        }
+      ]
+    },
+    {
+      "name": "13C_8",
+      "active": "none",
+      "pins": [
+        {
+          "at": "13C.8",
+          "confidence": "read"
+        },
+        {
+          "at": "13B.11",
+          "confidence": "read"
+        }
+      ]
+    },
+    {
+      "name": "13C_11",
+      "active": "none",
+      "pins": [
+        {
+          "at": "13C.11",
+          "confidence": "read"
+        },
+        {
+          "at": "13B.10",
+          "confidence": "read"
+        }
+      ]
+    },
+    {
+      "name": "7B_15",
+      "active": "none",
+      "pins": [
+        {
+          "at": "7B.15",
+          "confidence": "read"
+        },
+        {
+          "at": "13B.5",
+          "confidence": "read"
+        }
+      ]
+    },
+    {
+      "name": "PK3",
+      "active": "low",
+      "printed": "PK3~",
+      "pins": [
+        {
+          "at": "7B.14",
+          "confidence": "read"
+        },
+        {
+          "at": "9B.1",
+          "confidence": "read"
+        },
+        {
+          "at": "9B.2",
+          "confidence": "read"
+        }
+      ]
+    },
+    {
+      "name": "AK2",
+      "active": "low",
+      "printed": "AK2~",
+      "pins": [
+        {
+          "at": "7B.6",
+          "confidence": "read"
+        },
+        {
+          "at": "9B.13",
+          "confidence": "read"
+        }
+      ]
+    },
+    {
+      "name": "AK1",
+      "active": "low",
+      "printed": "AK1~",
+      "pins": [
+        {
+          "at": "7B.7",
+          "confidence": "read"
+        },
+        {
+          "at": "9B.5",
+          "confidence": "read"
+        }
+      ]
+    },
+    {
+      "name": "AK0",
+      "active": "low",
+      "printed": "AK0~",
+      "pins": [
+        {
+          "at": "7B.9",
+          "confidence": "read"
+        },
+        {
+          "at": "9B.9",
+          "confidence": "read"
+        }
+      ]
+    },
+    {
+      "name": "BK2",
+      "active": "low",
+      "printed": "BK2~",
+      "pins": [
+        {
+          "at": "13B.6",
+          "confidence": "read"
+        },
+        {
+          "at": "9B.12",
+          "confidence": "read"
+        }
+      ]
+    },
+    {
+      "name": "BK1",
+      "active": "low",
+      "printed": "BK1~",
+      "pins": [
+        {
+          "at": "13B.7",
+          "confidence": "read"
+        },
+        {
+          "at": "9B.4",
+          "confidence": "read"
+        }
+      ]
+    },
+    {
+      "name": "BK0",
+      "active": "low",
+      "printed": "BK0~",
+      "pins": [
+        {
+          "at": "13B.9",
+          "confidence": "read"
+        },
+        {
+          "at": "9B.10",
+          "confidence": "read"
+        }
+      ]
+    },
+    {
+      "name": "PIK3",
+      "active": "high",
+      "pins": [
+        {
+          "at": "9B.3",
+          "confidence": "read"
+        }
+      ]
+    },
+    {
+      "name": "PIK2",
+      "active": "high",
+      "pins": [
+        {
+          "at": "9B.11",
+          "confidence": "read"
+        }
+      ]
+    },
+    {
+      "name": "PIK1",
+      "active": "high",
+      "pins": [
+        {
+          "at": "9B.6",
+          "confidence": "read"
+        }
+      ]
+    },
+    {
+      "name": "PIK0",
+      "active": "high",
+      "pins": [
+        {
+          "at": "9B.8",
+          "confidence": "read"
+        }
+      ]
+    },
+    {
+      "name": "MCL",
+      "active": "low",
+      "printed": "MCL~",
+      "pins": [
+        {
+          "at": "P.38",
+          "confidence": "read"
+        },
+        {
+          "at": "P.46",
+          "confidence": "read"
+        },
+        {
+          "at": "P.64",
+          "confidence": "read"
+        },
+        {
+          "at": "13A.1",
+          "confidence": "read"
+        },
+        {
+          "at": "9A.1",
+          "confidence": "read"
+        }
+      ]
+    },
+    {
+      "name": "PILKL",
+      "active": "high",
+      "pins": [
+        {
+          "at": "P.67",
+          "confidence": "read"
+        },
+        {
+          "at": "9A.9",
+          "confidence": "read"
+        },
+        {
+          "at": "13A.9",
+          "confidence": "read"
+        }
+      ]
+    },
+    {
+      "name": "PK0",
+      "active": "high",
+      "pins": [
+        {
+          "at": "9A.13",
+          "confidence": "read"
+        },
+        {
+          "at": "11B.10",
+          "confidence": "read"
+        }
+      ]
+    },
+    {
+      "name": "PK1",
+      "active": "high",
+      "pins": [
+        {
+          "at": "9A.4",
+          "confidence": "read"
+        },
+        {
+          "at": "11B.12",
+          "confidence": "read"
+        }
+      ]
+    },
+    {
+      "name": "PK2",
+      "active": "high",
+      "pins": [
+        {
+          "at": "9A.12",
+          "confidence": "read"
+        },
+        {
+          "at": "11B.14",
+          "confidence": "read"
+        }
+      ]
+    },
+    {
+      "name": "PK3",
+      "active": "high",
+      "pins": [
+        {
+          "at": "9A.5",
+          "confidence": "read"
+        },
+        {
+          "at": "11B.1",
+          "confidence": "read"
+        }
+      ]
+    },
+    {
+      "name": "9A_14",
+      "active": "none",
+      "pins": [
+        {
+          "at": "9A.14",
+          "confidence": "read"
+        },
+        {
+          "at": "11A.11",
+          "confidence": "read"
+        },
+        {
+          "at": "7A.12",
+          "confidence": "read"
+        }
+      ]
+    },
+    {
+      "name": "9A_3",
+      "active": "none",
+      "pins": [
+        {
+          "at": "9A.3",
+          "confidence": "read"
+        },
+        {
+          "at": "11A.13",
+          "confidence": "read"
+        },
+        {
+          "at": "7A.4",
+          "confidence": "read"
+        }
+      ]
+    },
+    {
+      "name": "9A_11",
+      "active": "none",
+      "pins": [
+        {
+          "at": "9A.11",
+          "confidence": "read"
+        },
+        {
+          "at": "11A.9",
+          "confidence": "read"
+        },
+        {
+          "at": "7A.10",
+          "confidence": "read"
+        }
+      ]
+    },
+    {
+      "name": "9A_6",
+      "active": "none",
+      "pins": [
+        {
+          "at": "9A.6",
+          "confidence": "read"
+        },
+        {
+          "at": "11A.5",
+          "confidence": "read"
+        },
+        {
+          "at": "7A.6",
+          "confidence": "read"
+        }
+      ]
+    },
+    {
+      "name": "9A_15",
+      "active": "none",
+      "pins": [
+        {
+          "at": "9A.15",
+          "confidence": "read"
+        },
+        {
+          "at": "11B.9",
+          "confidence": "read"
+        }
+      ]
+    },
+    {
+      "name": "9A_2",
+      "active": "none",
+      "pins": [
+        {
+          "at": "9A.2",
+          "confidence": "read"
+        },
+        {
+          "at": "11B.11",
+          "confidence": "read"
+        }
+      ]
+    },
+    {
+      "name": "9A_10",
+      "active": "none",
+      "pins": [
+        {
+          "at": "9A.10",
+          "confidence": "read"
+        },
+        {
+          "at": "11B.13",
+          "confidence": "read"
+        }
+      ]
+    },
+    {
+      "name": "9A_7",
+      "active": "none",
+      "pins": [
+        {
+          "at": "9A.7",
+          "confidence": "read"
+        },
+        {
+          "at": "11B.15",
+          "confidence": "read"
+        }
+      ]
+    },
+    {
+      "name": "PIL0",
+      "active": "high",
+      "pins": [
+        {
+          "at": "11A.10",
+          "confidence": "read"
+        },
+        {
+          "at": "P.57",
+          "confidence": "read"
+        }
+      ]
+    },
+    {
+      "name": "PIL1",
+      "active": "high",
+      "pins": [
+        {
+          "at": "11A.12",
+          "confidence": "read"
+        },
+        {
+          "at": "P.59",
+          "confidence": "read"
+        }
+      ]
+    },
+    {
+      "name": "PIL2",
+      "active": "high",
+      "pins": [
+        {
+          "at": "11A.8",
+          "confidence": "read"
+        },
+        {
+          "at": "P.61",
+          "confidence": "read"
+        }
+      ]
+    },
+    {
+      "name": "PIL3",
+      "active": "high",
+      "pins": [
+        {
+          "at": "11A.6",
+          "confidence": "read"
+        },
+        {
+          "at": "P.71",
+          "confidence": "read"
+        }
+      ]
+    },
+    {
+      "name": "PIL0",
+      "active": "low",
+      "printed": "PIL0~",
+      "pins": [
+        {
+          "at": "13A.5",
+          "confidence": "read"
+        }
+      ]
+    },
+    {
+      "name": "PIL1",
+      "active": "low",
+      "printed": "PIL1~",
+      "pins": [
+        {
+          "at": "13A.4",
+          "confidence": "read"
+        }
+      ]
+    },
+    {
+      "name": "PIL2",
+      "active": "low",
+      "printed": "PIL2~",
+      "pins": [
+        {
+          "at": "13A.12",
+          "confidence": "read"
+        }
+      ]
+    },
+    {
+      "name": "PIL3",
+      "active": "low",
+      "printed": "PIL3~",
+      "pins": [
+        {
+          "at": "13A.13",
+          "confidence": "read"
+        }
+      ]
+    },
+    {
+      "name": "PVL0",
+      "active": "high",
+      "pins": [
+        {
+          "at": "13A.6",
+          "confidence": "read"
+        },
+        {
+          "at": "18D.13",
+          "confidence": "read"
+        }
+      ]
+    },
+    {
+      "name": "PVL1",
+      "active": "high",
+      "pins": [
+        {
+          "at": "13A.3",
+          "confidence": "read"
+        },
+        {
+          "at": "15D.13",
+          "confidence": "read"
+        }
+      ]
+    },
+    {
+      "name": "PVL2",
+      "active": "high",
+      "pins": [
+        {
+          "at": "13A.11",
+          "confidence": "read"
+        },
+        {
+          "at": "15D.3",
+          "confidence": "read"
+        }
+      ]
+    },
+    {
+      "name": "PVL3",
+      "active": "high",
+      "pins": [
+        {
+          "at": "13A.14",
+          "confidence": "read"
+        },
+        {
+          "at": "15C.13",
+          "confidence": "read"
+        }
+      ]
+    },
+    {
+      "name": "DIFF",
+      "active": "low",
+      "printed": "DIFF~",
+      "pins": [
+        {
+          "at": "11B.6",
+          "confidence": "read"
+        },
+        {
+          "at": "P.53",
+          "confidence": "read"
+        }
+      ]
+    },
+    {
+      "name": "ST5RD",
+      "active": "low",
+      "printed": "ST5RD~",
+      "pins": [
+        {
+          "at": "P.27",
+          "confidence": "read"
+        },
+        {
+          "at": "7A.15",
+          "confidence": "read"
+        },
+        {
+          "at": "7A.1",
+          "confidence": "read"
+        }
+      ]
+    },
+    {
+      "name": "IB8",
+      "active": "low",
+      "printed": "IB8~",
+      "pins": [
+        {
+          "at": "7A.13",
+          "confidence": "read"
+        },
+        {
+          "at": "5A.3",
+          "confidence": "read"
+        },
+        {
+          "at": "P.5",
+          "confidence": "read"
+        },
+        {
+          "at": "5B.5",
+          "confidence": "read"
+        }
+      ]
+    },
+    {
+      "name": "IB9",
+      "active": "low",
+      "printed": "IB9~",
+      "pins": [
+        {
+          "at": "7A.3",
+          "confidence": "read"
+        },
+        {
+          "at": "5A.13",
+          "confidence": "read"
+        },
+        {
+          "at": "P.9",
+          "confidence": "read"
+        },
+        {
+          "at": "5B.9",
+          "confidence": "read"
+        }
+      ]
+    },
+    {
+      "name": "IB10",
+      "active": "low",
+      "printed": "IB10~",
+      "pins": [
+        {
+          "at": "7A.11",
+          "confidence": "read"
+        },
+        {
+          "at": "5A.5",
+          "confidence": "read"
+        },
+        {
+          "at": "P.13",
+          "confidence": "read"
+        },
+        {
+          "at": "5B.1",
+          "confidence": "read"
+        }
+      ]
+    },
+    {
+      "name": "IB11",
+      "active": "low",
+      "printed": "IB11~",
+      "pins": [
+        {
+          "at": "7A.5",
+          "confidence": "read"
+        },
+        {
+          "at": "5A.11",
+          "confidence": "read"
+        },
+        {
+          "at": "P.17",
+          "confidence": "read"
+        },
+        {
+          "at": "5B.13",
+          "confidence": "read"
+        }
+      ]
+    },
+    {
+      "name": "IS0",
+      "active": "high",
+      "pins": [
+        {
+          "at": "P.65",
+          "confidence": "read"
+        },
+        {
+          "at": "18D.14",
+          "confidence": "read"
+        },
+        {
+          "at": "18C.14",
+          "confidence": "read"
+        },
+        {
+          "at": "18C.13",
+          "confidence": "read"
+        },
+        {
+          "at": "15D.14",
+          "confidence": "read"
+        },
+        {
+          "at": "15C.14",
+          "confidence": "read"
+        },
+        {
+          "at": "5C.14",
+          "confidence": "read"
+        },
+        {
+          "at": "5D.14",
+          "confidence": "read"
+        },
+        {
+          "at": "2D.14",
+          "confidence": "read"
+        },
+        {
+          "at": "2C.14",
+          "confidence": "read"
+        }
+      ]
+    },
+    {
+      "name": "IS1",
+      "active": "high",
+      "pins": [
+        {
+          "at": "P.72",
+          "confidence": "read"
+        },
+        {
+          "at": "18D.2",
+          "confidence": "read"
+        },
+        {
+          "at": "18C.2",
+          "confidence": "read"
+        },
+        {
+          "at": "15D.2",
+          "confidence": "read"
+        },
+        {
+          "at": "15C.2",
+          "confidence": "read"
+        },
+        {
+          "at": "5C.2",
+          "confidence": "read"
+        },
+        {
+          "at": "5C.3",
+          "confidence": "read"
+        },
+        {
+          "at": "5D.2",
+          "confidence": "read"
+        },
+        {
+          "at": "2D.2",
+          "confidence": "read"
+        },
+        {
+          "at": "2C.2",
+          "confidence": "read"
+        }
+      ]
+    },
+    {
+      "name": "IIC0",
+      "active": "high",
+      "pins": [
+        {
+          "at": "P.90",
+          "confidence": "read"
+        },
+        {
+          "at": "18C.6",
+          "confidence": "read"
+        }
+      ]
+    },
+    {
+      "name": "IIC1",
+      "active": "high",
+      "pins": [
+        {
+          "at": "P.91",
+          "confidence": "read"
+        },
+        {
+          "at": "18C.10",
+          "confidence": "read"
+        }
+      ]
+    },
+    {
+      "name": "IIC2",
+      "active": "high",
+      "pins": [
+        {
+          "at": "P.92",
+          "confidence": "read"
+        },
+        {
+          "at": "18D.6",
+          "confidence": "read"
+        }
+      ]
+    },
+    {
+      "name": "IIC3",
+      "active": "high",
+      "pins": [
+        {
+          "at": "P.93",
+          "confidence": "read"
+        },
+        {
+          "at": "18D.10",
+          "confidence": "read"
+        }
+      ]
+    },
+    {
+      "name": "18C_7",
+      "active": "none",
+      "pins": [
+        {
+          "at": "18C.7",
+          "confidence": "read"
+        },
+        {
+          "at": "18B.3",
+          "confidence": "read"
+        }
+      ]
+    },
+    {
+      "name": "18B_4",
+      "active": "none",
+      "pins": [
+        {
+          "at": "18B.4",
+          "confidence": "read"
+        },
+        {
+          "at": "18A.4",
+          "confidence": "read"
+        }
+      ]
+    },
+    {
+      "name": "18C_9",
+      "active": "none",
+      "pins": [
+        {
+          "at": "18C.9",
+          "confidence": "read"
+        },
+        {
+          "at": "18B.11",
+          "confidence": "read"
+        }
+      ]
+    },
+    {
+      "name": "18B_10",
+      "active": "none",
+      "pins": [
+        {
+          "at": "18B.10",
+          "confidence": "read"
+        },
+        {
+          "at": "18A.12",
+          "confidence": "read"
+        }
+      ]
+    },
+    {
+      "name": "18D_7",
+      "active": "none",
+      "pins": [
+        {
+          "at": "18D.7",
+          "confidence": "read"
+        },
+        {
+          "at": "18A.6",
+          "confidence": "read"
+        }
+      ]
+    },
+    {
+      "name": "18D_9",
+      "active": "none",
+      "pins": [
+        {
+          "at": "18D.9",
+          "confidence": "read"
+        },
+        {
+          "at": "18A.10",
+          "confidence": "read"
+        }
+      ]
+    },
+    {
+      "name": "15D_9",
+      "active": "none",
+      "pins": [
+        {
+          "at": "15D.9",
+          "confidence": "read"
+        },
+        {
+          "at": "15A.10",
+          "confidence": "read"
+        }
+      ]
+    },
+    {
+      "name": "15D_7",
+      "active": "none",
+      "pins": [
+        {
+          "at": "15D.7",
+          "confidence": "read"
+        },
+        {
+          "at": "15A.6",
+          "confidence": "read"
+        }
+      ]
+    },
+    {
+      "name": "15C_9",
+      "active": "none",
+      "pins": [
+        {
+          "at": "15C.9",
+          "confidence": "read"
+        },
+        {
+          "at": "15B.11",
+          "confidence": "read"
+        }
+      ]
+    },
+    {
+      "name": "15B_10",
+      "active": "none",
+      "pins": [
+        {
+          "at": "15B.10",
+          "confidence": "read"
+        },
+        {
+          "at": "15A.12",
+          "confidence": "read"
+        }
+      ]
+    },
+    {
+      "name": "15C_7",
+      "active": "none",
+      "pins": [
+        {
+          "at": "15C.7",
+          "confidence": "read"
+        },
+        {
+          "at": "15B.3",
+          "confidence": "read"
+        }
+      ]
+    },
+    {
+      "name": "15B_4",
+      "active": "none",
+      "pins": [
+        {
+          "at": "15B.4",
+          "confidence": "read"
+        },
+        {
+          "at": "15A.4",
+          "confidence": "read"
+        }
+      ]
+    },
+    {
+      "name": "5C_7",
+      "active": "none",
+      "pins": [
+        {
+          "at": "5C.7",
+          "confidence": "read"
+        },
+        {
+          "at": "5B.3",
+          "confidence": "read"
+        }
+      ]
+    },
+    {
+      "name": "5B_4",
+      "active": "none",
+      "pins": [
+        {
+          "at": "5B.4",
+          "confidence": "read"
+        },
+        {
+          "at": "5A.4",
+          "confidence": "read"
+        }
+      ]
+    },
+    {
+      "name": "5C_9",
+      "active": "none",
+      "pins": [
+        {
+          "at": "5C.9",
+          "confidence": "read"
+        },
+        {
+          "at": "5B.11",
+          "confidence": "read"
+        }
+      ]
+    },
+    {
+      "name": "5B_10",
+      "active": "none",
+      "pins": [
+        {
+          "at": "5B.10",
+          "confidence": "read"
+        },
+        {
+          "at": "5A.12",
+          "confidence": "read"
+        }
+      ]
+    },
+    {
+      "name": "5D_7",
+      "active": "none",
+      "pins": [
+        {
+          "at": "5D.7",
+          "confidence": "read"
+        },
+        {
+          "at": "5A.6",
+          "confidence": "read"
+        }
+      ]
+    },
+    {
+      "name": "5D_9",
+      "active": "none",
+      "pins": [
+        {
+          "at": "5D.9",
+          "confidence": "read"
+        },
+        {
+          "at": "5A.10",
+          "confidence": "read"
+        }
+      ]
+    },
+    {
+      "name": "2D_9",
+      "active": "none",
+      "pins": [
+        {
+          "at": "2D.9",
+          "confidence": "read"
+        },
+        {
+          "at": "2A.10",
+          "confidence": "read"
+        }
+      ]
+    },
+    {
+      "name": "2D_7",
+      "active": "none",
+      "pins": [
+        {
+          "at": "2D.7",
+          "confidence": "read"
+        },
+        {
+          "at": "2A.6",
+          "confidence": "read"
+        }
+      ]
+    },
+    {
+      "name": "2C_9",
+      "active": "none",
+      "pins": [
+        {
+          "at": "2C.9",
+          "confidence": "read"
+        },
+        {
+          "at": "2B.11",
+          "confidence": "read"
+        }
+      ]
+    },
+    {
+      "name": "2B_10",
+      "active": "none",
+      "pins": [
+        {
+          "at": "2B.10",
+          "confidence": "read"
+        },
+        {
+          "at": "2A.12",
+          "confidence": "read"
+        }
+      ]
+    },
+    {
+      "name": "2C_7",
+      "active": "none",
+      "pins": [
+        {
+          "at": "2C.7",
+          "confidence": "read"
+        },
+        {
+          "at": "2B.3",
+          "confidence": "read"
+        }
+      ]
+    },
+    {
+      "name": "2B_4",
+      "active": "none",
+      "pins": [
+        {
+          "at": "2B.4",
+          "confidence": "read"
+        },
+        {
+          "at": "2A.4",
+          "confidence": "read"
+        }
+      ]
+    },
+    {
+      "name": "INTRD",
+      "active": "low",
+      "printed": "INTRD~",
+      "pins": [
+        {
+          "at": "P.73",
+          "confidence": "read"
+        },
+        {
+          "at": "2A.15",
+          "confidence": "read"
+        },
+        {
+          "at": "2A.1",
+          "confidence": "read"
+        },
+        {
+          "at": "5A.15",
+          "confidence": "read"
+        },
+        {
+          "at": "5A.1",
+          "confidence": "read"
+        },
+        {
+          "at": "15A.15",
+          "confidence": "read"
+        },
+        {
+          "at": "15A.1",
+          "confidence": "read"
+        },
+        {
+          "at": "18A.15",
+          "confidence": "read"
+        },
+        {
+          "at": "18A.1",
+          "confidence": "read"
+        }
+      ]
+    },
+    {
+      "name": "H",
+      "active": "high",
+      "pins": [
+        {
+          "at": "18A.9",
+          "confidence": "read"
+        },
+        {
+          "at": "R-18A-1.2",
+          "confidence": "read"
+        },
+        {
+          "at": "15A.9",
+          "confidence": "read"
+        }
+      ]
+    },
+    {
+      "name": "IB0",
+      "active": "low",
+      "printed": "IB0~",
+      "pins": [
+        {
+          "at": "18A.3",
+          "confidence": "read"
+        },
+        {
+          "at": "P.7",
+          "confidence": "read"
+        },
+        {
+          "at": "18B.5",
+          "confidence": "read"
+        }
+      ]
+    },
+    {
+      "name": "IB1",
+      "active": "low",
+      "printed": "IB1~",
+      "pins": [
+        {
+          "at": "18A.13",
+          "confidence": "read"
+        },
+        {
+          "at": "P.11",
+          "confidence": "read"
+        },
+        {
+          "at": "18B.9",
+          "confidence": "read"
+        }
+      ]
+    },
+    {
+      "name": "IB2",
+      "active": "low",
+      "printed": "IB2~",
+      "pins": [
+        {
+          "at": "18A.5",
+          "confidence": "read"
+        },
+        {
+          "at": "P.15",
+          "confidence": "read"
+        },
+        {
+          "at": "18B.1",
+          "confidence": "read"
+        }
+      ]
+    },
+    {
+      "name": "IB3",
+      "active": "low",
+      "printed": "IB3~",
+      "pins": [
+        {
+          "at": "18A.11",
+          "confidence": "read"
+        },
+        {
+          "at": "P.19",
+          "confidence": "read"
+        },
+        {
+          "at": "18B.13",
+          "confidence": "read"
+        }
+      ]
+    },
+    {
+      "name": "IB4",
+      "active": "low",
+      "printed": "IB4~",
+      "pins": [
+        {
+          "at": "15A.11",
+          "confidence": "read"
+        },
+        {
+          "at": "P.6",
+          "confidence": "read"
+        },
+        {
+          "at": "15B.13",
+          "confidence": "read"
+        }
+      ]
+    },
+    {
+      "name": "IB5",
+      "active": "low",
+      "printed": "IB5~",
+      "pins": [
+        {
+          "at": "15A.5",
+          "confidence": "read"
+        },
+        {
+          "at": "P.10",
+          "confidence": "read"
+        },
+        {
+          "at": "15B.1",
+          "confidence": "read"
+        }
+      ]
+    },
+    {
+      "name": "IB6",
+      "active": "low",
+      "printed": "IB6~",
+      "pins": [
+        {
+          "at": "15A.13",
+          "confidence": "read"
+        },
+        {
+          "at": "P.14",
+          "confidence": "read"
+        },
+        {
+          "at": "15B.9",
+          "confidence": "read"
+        }
+      ]
+    },
+    {
+      "name": "IB7",
+      "active": "low",
+      "printed": "IB7~",
+      "pins": [
+        {
+          "at": "15A.3",
+          "confidence": "read"
+        },
+        {
+          "at": "P.18",
+          "confidence": "read"
+        },
+        {
+          "at": "15B.5",
+          "confidence": "read"
+        }
+      ]
+    },
+    {
+      "name": "IB12",
+      "active": "low",
+      "printed": "IB12~",
+      "pins": [
+        {
+          "at": "2A.11",
+          "confidence": "read"
+        },
+        {
+          "at": "P.4",
+          "confidence": "read"
+        },
+        {
+          "at": "2B.13",
+          "confidence": "read"
+        }
+      ]
+    },
+    {
+      "name": "IB13",
+      "active": "low",
+      "printed": "IB13~",
+      "pins": [
+        {
+          "at": "2A.5",
+          "confidence": "read"
+        },
+        {
+          "at": "P.8",
+          "confidence": "read"
+        },
+        {
+          "at": "2B.1",
+          "confidence": "read"
+        }
+      ]
+    },
+    {
+      "name": "IB14",
+      "active": "low",
+      "printed": "IB14~",
+      "pins": [
+        {
+          "at": "2A.13",
+          "confidence": "read"
+        },
+        {
+          "at": "P.12",
+          "confidence": "read"
+        },
+        {
+          "at": "2B.9",
+          "confidence": "read"
+        }
+      ]
+    },
+    {
+      "name": "IB15",
+      "active": "low",
+      "printed": "IB15~",
+      "pins": [
+        {
+          "at": "2A.3",
+          "confidence": "read"
+        },
+        {
+          "at": "P.16",
+          "confidence": "read"
+        },
+        {
+          "at": "2B.5",
+          "confidence": "read"
+        }
+      ]
+    }
+  ],
   "board": {
     "number": "1008",
     "partNumber": "322007",
