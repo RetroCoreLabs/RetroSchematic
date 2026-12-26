@@ -72,6 +72,55 @@ the five above. Then the two-page cards (1015, 1022, 1024, 1033, 1037, 1040, 104
 three-page cards (1046, 1073, 1101, 1124) and 1108. The reading tool's one-page mode
 ("flat card") does not cover cards with more pages yet.
 
+## Training the networks
+
+The trained networks are in `models/` (git LFS: run `git lfs pull` after a clone, or the files
+are small text pointers). `models/README.md` says what each one reads, what it was trained on
+and how it measured. The program runs them itself (`RetroSchematic.Recognition`); Python is
+only for training.
+
+Where each training is written down:
+
+| Network | How to train it |
+|---|---|
+| Symbol finder for hand-drawn and for computer-drawn pages (`det-L3.onnx`, `det-A.onnx`) | `tools/recognition/README.md`, "Running an improvement round": scripts `detnet.py`, `gendet.py`, the round scripts in `tools/recognition/loop/`, every earlier round with its command in `loop/rounds.json` |
+| The same, retrained from boxes a person or an agent checked in the window | `docs/manual-verify.md` (the whole procedure) and `tools/recognition/README.md`, "Training from the checked review boxes": `retroschematic review-finish <src>` exports the boxes and starts `scripts/reviewround.py`; the pages kept out for measuring are in `tools/recognition/data/review-heldout.json` |
+| Letters and digits (`letters-A.onnx`) | `scripts/train3.py`, labels in `tools/recognition/data/labels-nearby/` and `data/labels/` |
+| Chips on board photos (`photo-chips-A.onnx`) | `tools/recognition/README.md`, "The photo chip finder": `scripts/photonet.py harvest`, `train`, `eval`, `export` |
+| Chip type of a box (`types-A.onnx`) | `models/README.md` says what it was trained on. NO training script for it was found in `tools/recognition/scripts/`; find out how it was made before retraining it |
+| Pin numbers at wire ends (not in the program) | see below |
+
+The pin-number network, trained once on 2026-12-26 and not put in the program:
+
+1. For every card, from `src`: `retroschematic read-wires <card file> --ends <work>/<card>.tsv
+   --crops <work>/<card>.bin` writes one line and one 64 by 48 grey picture per wire end.
+2. `python -I tools/recognition/scripts/pinnum.py <work> <work>/pinnum.onnx [passes]` trains on
+   the pins the wire reader settles itself and keeps every eighth card out for measuring.
+3. Result of that run: 119 cards, on the cards kept out it agrees with the wire reader at
+   1,461 of 1,662 wire ends. Nothing independent measures it where the letter network fails.
+   The `pins.tsv` files in `docs/card-readings/` are that independent measure now: each line is
+   a pin number read by an agent with its place on the page. Using them as labels and as the
+   test is the next step; nobody has done it.
+
+What a training needs on the machine:
+
+- Python with torch, opencv-python-headless, onnx, onnxruntime, PyMuPDF and numpy; run the
+  scripts with `python -I`.
+  On the Linux machine this work was handed to, these are installed in the environment
+  `~/.venvs/nd-schematics` (use `~/.venvs/nd-schematics/bin/python -I`); torch there sees the
+  graphics card (checked 2026-12-26). No training has been run on that machine yet.
+- `RECOG_WORK` set to a work folder outside the repository (never a drive root): rendered
+  pages, generated pages and models in training go there.
+- For the ND-100 work pages only: the four source books as PDF files, named by the variables
+  `ND100_BINDER`, `ND120_CPU`, `ND_SCSI` and `ND100_IOSYS` (`scripts/books.py` says which book
+  each is). They are not in this repository. The NORD-10 card pages are in `sheets/`.
+- Never train on the test pages: 2A50 page 64 (card 1050) and SCSI card 3207 sheets 6, 13
+  and 21.
+- A kept model goes into `models/` with its entry in `models/README.md`, then the full tests.
+
+What was learned so far is in `docs/RECOGNITION-LEARNINGS.md`; the outstanding recognition work
+is in `docs/PLAN.md`.
+
 ## Open work, not started
 
 - Add the open points of cards 1001 to 1067 to `docs/MORNING-QUESTIONS.md`: every agent report
