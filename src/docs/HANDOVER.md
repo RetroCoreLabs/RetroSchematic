@@ -2,26 +2,37 @@
 
 Work in progress, handed from one machine to another. Everything needed is in this repository.
 
-## Start here: six things that are easy to miss
+## Start here: eight things that are easy to miss
 
-1. The last nine cards (1025, 1027, 1028, 1029, 1030, 1031, 1032, 1035, 1067) were committed
-   WITHOUT a run of the two test suites, and the GitHub runs of the last pushes were not read.
-   Run both suites first and put right what fails.
+1. Both test suites were run on the Linux machine in the night of 2026-12-26 and pass:
+   2158 model tests passed and 23 skipped (they need KiCad, Logisim, Icarus, Verilator or
+   Yosys, which are not installed there, or are measuring runs started by hand), 181 window
+   tests passed. The GitHub runs of every push were read; the one that failed (Docs site,
+   point 8) is green again.
 2. The readings of every card are in `docs/card-readings/<card>/`. Read and NOT written into
-   card files: 1001, 1060, 1097, 1121. Cut off half way, start again: 1054, 1055, 1058, 1062,
-   1066.
+   card files: 1001, 1060, 1097, 1121, 1074, 1054, 1066, 1068, 1034, and the cards with two
+   pages 1096, 1090, 1045, 1122. Each waits for an answer from Ronny
+   (`docs/MORNING-QUESTIONS.md`, questions 17, 18, 20 and 24). What every reading left open
+   is in `docs/card-readings/OPEN-POINTS.md`.
 3. Nothing guessed goes into a card file. Check every agent report yourself before writing a
    card; what to send back is listed below and at the end of
    `docs/card-readings/_agents/CARD-BRIEF.md`.
-4. On the Linux machine: git-lfs was installed on 2026-12-26 (the page pictures and the
-   networks are real files now); the Python packages for training are in
-   `~/.venvs/nd-schematics`; dotnet 11 is at `~/dotnet11/dotnet`. No dotnet build or test of
-   this repository has been run on that machine yet.
+4. On the Linux machine: git-lfs is installed; the Python packages for training are in
+   `~/.venvs/nd-schematics`; dotnet 11 is at `~/dotnet11/dotnet`. `nuget.config` names the
+   RetroFrame package folder `../../localfeed` (seen from `src`: a folder beside the
+   repository folder); on that machine it is a link to the folder RetroCore packs RetroFrame
+   into. The forward slashes are not tried on Windows (question 16).
 5. On the Linux machine `git status` shows `McpHttpServer.cs` in the top folder deleted in the
    working tree. That is not from this work; leave it alone and ask Ronny.
-6. Two networks were trained on 2026-12-26 and measured, and are NOT in the program: the chip
-   type network (`typenet.py`) and the pin-number network (`pinnum.py`). See "Training the
-   networks".
+6. Three networks are trained and measured, and NOT in the program: the chip type network
+   (`typenet.py`, question 21), the pin-number network (`pinnum.py`, question 25; the program
+   can use one when asked to, `retroschematic read-wires --pin-net`), and nothing was done
+   to the symbol finder. See "Training the networks".
+7. The cards with two pages read so far are two prints of the whole card, not two halves
+   (question 24). No more of them are started until Ronny says which print a card follows.
+8. A new `.md` file must be added to git (`git add`) BEFORE `python -I docs-site/gen_site.py`
+   is run: the script lists tracked files only, so a page made before that is missing from
+   `docs-site/mkdocs.yml` and the Docs site run fails.
 
 ## The standing order
 
@@ -61,37 +72,40 @@ the main session looks at the maker's page itself before a chip file goes into
 
 ## State
 
-Cards with chips and wires, written and passing the card check (61): 1050, 3207, 324409, demo;
+Cards with chips and wires, written and passing the card check (70): 1050, 3207, 324409, demo;
 1113, 1016, 1103, 1057, 1079, 1080, 1102, 1105; 1109, 1104, 1048, 1049, 1053, 1041, 1039, 1038,
 1026, 1017, 1047, 1018, 1036, 1020, 1076, 1051, 1077, 1052, 1063, 1098, 1072, 1042, 1107, 1092,
-1061; 1003 to 1009; 1010 to 1014, 1019, 1021, 1023; 1025, 1027 to 1032, 1035, 1067.
-
-NOT TESTED: the last nine (1025, 1027, 1028, 1029, 1030, 1031, 1032, 1035, 1067) were committed
-with the card check at 0 problems but WITHOUT a run of the two test suites. Run both suites
-first (from `src`: `dotnet test tests/RetroSchematic.Tests -c Release -nodeReuse:false`, then
-`tests/RetroSchematic.Desktop.Tests`) and put right what fails. The run before them passed:
-2180 model tests and 181 window tests.
+1061; 1003 to 1009; 1010 to 1014, 1019, 1021, 1023; 1025, 1027 to 1032, 1035, 1067; and from
+the night of 2026-12-26: 1002, 1055, 1058, 1062, 1071, 1075, 1081, 1089, 1120. Counted in
+`sheets/nord-10` (166 cards): 67 with chips and wires, 39 with chips and no wire, 60 with no
+chips.
 
 Read, reading check passes, NOT written into the card file:
 
 - 1001: the 16 selector chips read 74151 or 74251 (third digit written over). Their pins wait
   in `docs/card-readings/1001/selectors-waiting.txt`.
 - 1097: four inverter chips (3C, 9A, 13D, 15C) drawn alike; the list has three 7404 and one
-  7414 and does not say which.
+  7414 and does not say which. Its reading check shows 56 problems, all for those positions.
 - 1121: 14 gate chips with no type printed and no parts list.
-- 1060: reading check shows 1 problem: the card draws the 75361 as an 8-pin part (pins 1, 2, 3
-  inputs, 5 on +13V, 6 and 7 outputs, 8 on +5V) and `catalog/chips/75361.json` describes a
-  14-pin case. To do: read the SN75361A pages (TI Interface Circuits Data Book 1974, printed
-  5-15 to 5-17), find out whether the chip format can hold a second case, fix at the root.
+- 1060: reading check shows 1 problem: the card draws the 75361 as an 8-pin part. The maker's
+  page (TI Interface Circuits Data Book 1974, printed 5-15) has two cases, 14 pins (J or N)
+  and 8 pins (P: 1A 1, E 2, 2A 3, GND 4, VCC2 5, 2Y 6, 1Y 7, VCC1 8), and the card draws the
+  8-pin one. The chip format holds one case per file: question 17.
+- 1074: 0 problems; the card file has 2A and 2B as 74151 and the drawn pins fit 74161
+  (question 20).
+- 1054 (14A; 16B printed 74114, pins fit 74118), 1066 (13A, 5B; 19A reads 74S00, and 74S03,
+  74S37 and 74S38 have the same pins), 1068 (14B: 8097 or 8098), 1034 (12B, 14B): chip types
+  that are not printed; the reading check shows problems for those positions only
+  (questions 18 and 20).
+- 1096, 1090, 1045: one reading file per page; the two pages are two prints of the card
+  (question 24). 1122: page 1 draws a part of print B, page 2 the whole card as print D; ten
+  positions print no type.
 
-Readings cut off half way (start these again): 1054, 1055, 1058, 1062, 1066. What is in their
-folders is unfinished.
-
-One-page cards with chips placed and no wires yet: 1068, 1071, 1074, 1075, 1081, 1089, 1120 and
-the five above. Then the two-page cards (1015, 1022, 1024, 1033, 1037, 1040, 1043, 1045, 1064,
-1070, 1078, 1083, 1090, 1093 to 1096, 1111, 1112, 1114, 1115, 1118, 1119, 1122, 1123), the
-three-page cards (1046, 1073, 1101, 1124) and 1108. The reading tool's one-page mode
-("flat card") does not cover cards with more pages yet.
+Cards with chips placed and no wires yet: the two-page cards (1015, 1022, 1024, 1033, 1037,
+1040, 1043, 1064, 1070, 1078, 1083, 1093 to 1095, 1111, 1112, 1114, 1115, 1118, 1119, 1123),
+the three-page cards (1046, 1073, 1101, 1124) and 1108. The reading tool merges the pages of
+one card by net name (as for card 3207); that is right for a card drawn over several pages
+and wrong for two prints of one card, so look at the title blocks of the pages first.
 
 ## Training the networks
 
@@ -111,33 +125,42 @@ Where each training is written down:
 | Chip type of a box (`types-A.onnx`) | `scripts/typenet.py` (see below). The script that made `types-A.onnx` on 2026-12-10 was never put in the repository; `typenet.py` is written new from what `TypeNet.cs` and `models/README.md` say |
 | Pin numbers at wire ends (not in the program) | see below |
 
-The pin-number network, trained once on 2026-12-26 and not put in the program:
+The pin-number network, trained on 2026-12-26 and not put in the program:
 
 1. For every card, from `src`: `retroschematic read-wires <card file> --ends <work>/<card>.tsv
    --crops <work>/<card>.bin` writes one line and one 64 by 48 grey picture per wire end.
-2. `python -I tools/recognition/scripts/pinnum.py <work> <work>/pinnum.onnx [passes]` trains on
-   the pins the wire reader settles itself and keeps every eighth card out for measuring.
-3. Result of that run: 119 cards, on the cards kept out it agrees with the wire reader at
-   1,461 of 1,662 wire ends. Nothing independent measures it where the letter network fails.
-   The `pins.tsv` files in `docs/card-readings/` are that independent measure now: each line is
-   a pin number read by an agent with its place on the page. Using them as labels and as the
-   test is the next step; nobody has done it.
+2. `python -I tools/recognition/scripts/pinnum.py <work> <work>/pinnum.onnx 25 --readings
+   docs/card-readings --heldout tools/recognition/data/review-heldout.json` trains with the
+   pin numbers of the `pins.tsv` files as labels (each matched to the wire end of the same
+   part within 12 pixels) and keeps out the pages every training keeps out; cards 1050 and
+   3207 are never trained on.
+3. `retroschematic read-wires <card file> --ends <out.tsv> --pin-net <work>/pinnum.onnx` reads
+   the wires with that network; the settled pins are then held against `pins.tsv`.
+4. Measured that way on the 1,702 read pins of the kept-out pages (ten cards): digit by digit,
+   as the program reads today, 936 right, 70 wrong, 696 open; with the network 1,424 right,
+   9 wrong, 269 open. Card 1036 has 8 wrong pins where it had 5, so the network is not in
+   `models/` (question 25). A second training with 40 passes was not better. The numbers per
+   card are in `docs/PLAN.md`, night work list, D6.
+5. Only 13,415 of the 22,820 read pins have a wire end within 12 pixels: at the others the
+   wire finder finds no end. That loses more pins now than the reading of the numbers.
 
 The chip type network, trained again on 2026-12-26 and NOT put in the program:
 
 1. From `src`: `python -I tools/recognition/scripts/typenet.py eval models/types-A.onnx`
    measures the network the program uses on the cards kept out of training (1026, 1041, 1042,
-   1056, 1057, 1050, 3207): 172 checked boxes, 162 of a type it knows, 103 right; at least
-   95 % sure at 41, all 41 right.
+   1056, 1057, 1050, 3207): 172 checked boxes, 162 of a type it knows, 105 right; at least
+   95 % sure at 43, all 43 right.
 2. `python -I tools/recognition/scripts/typenet.py train <work>/types-B.onnx 25` trains on
    every checked chip and gate box with a type on all other cards (8,164 boxes, 96 types with
    5 boxes or more; about two minutes with a graphics card) and prints the same measurement:
-   171 of a type it knows, 166 right; at least 95 % sure at 133, 132 right.
-3. Not done: putting it in the program. It has more classes than `types-A.txt`, the export
-   writes a second file beside the network (`.onnx.data`), the shrink of the crop in the
-   script is not proven to match the program's own, and the program's tests pin what
-   `types-A` reads (`TypeGuesserTests`, `ReaderQualityTests`). One of its 133 sure answers is
-   wrong, so look at that box before trusting the 95 % limit.
+   171 of a type it knows, 162 right; at least 95 % sure at 131, 130 right. The network is
+   saved as one file.
+3. `python -I tools/recognition/scripts/typenet.py shrink 600` proves that the script shrinks
+   a box to the same pixels as the program (`ImageOps.ResizeArea`): 0 of 600 pictures differ.
+4. Not done: putting it in the program (question 21). It has more classes than
+   `types-A.txt`, and the program's tests pin what `types-A` reads (`TypeGuesserTests`,
+   `ReaderQualityTests`). The one sure answer that is wrong is card 1041, 2A: an 8123 read as
+   74157; the two are drawn as the same box, so the shape cannot tell them apart.
 
 What a training needs on the machine:
 
@@ -145,7 +168,8 @@ What a training needs on the machine:
   scripts with `python -I`.
   On the Linux machine this work was handed to, these are installed in the environment
   `~/.venvs/nd-schematics` (use `~/.venvs/nd-schematics/bin/python -I`); torch there sees the
-  graphics card (checked 2026-12-26). No training has been run on that machine yet.
+  graphics card. Both trainings above were run there on 2026-12-26 with
+  `RECOG_WORK=~/recog-work`; the trained networks are in that folder.
 - `RECOG_WORK` set to a work folder outside the repository (never a drive root): rendered
   pages, generated pages and models in training go there.
 - For the ND-100 work pages only: the four source books as PDF files, named by the variables
@@ -162,24 +186,25 @@ What a training needs on the machine:
 What was learned so far is in `docs/RECOGNITION-LEARNINGS.md`; the outstanding recognition work
 is in `docs/PLAN.md`.
 
-## Open work, not started
+## Open work
 
-- Add the open points of cards 1001 to 1067 to `docs/MORNING-QUESTIONS.md`: every agent report
-  listed them, and each reading holds them as `note` lines.
-- Chip and part files still missing: 7447 (card 1029 prints MSD 047), a crystal (cards 1021,
-  1027, 1097), 2N4921 (1060), 7455 (1092), MRRQ1BR relay (1107), switch blocks, and the list in
-  `docs/MORNING-QUESTIONS.md` section 5.
-- A finding not checked: the drawing of card 1001 names the A and B inputs of the 74181 the
-  other way round from `catalog/chips/74181.json`. Look at the maker's page.
-- The Python reading check does not look up revision letters (8820A shows as "pins not
-  checked"); the C# card check does.
-- `tests/RetroSchematic.Tests/SymbolBoxTests.cs` fails `dotnet format --verify-no-changes`
-  (line 31); not caused by this work, not looked into.
-- The boxes on the 63 partly checked cards; the 5-box spot-check list per card; measuring the
-  program's own wire reader against the `pins.tsv` files (last measured on card 1050: 67 of 75
-  chip pairs, 201 of 408 wire ends settled, 17 of 22 pin pairs right); rebuilding
-  `docs/PLAN.md`; starting the Web page workflow by hand so the web viewer shows the new cards
-  (`gh workflow run web-page.yml --ref master`).
+The list with what is done, measured and waiting is the "Night work list" in `docs/PLAN.md`.
+In short:
+
+- Waiting for Ronny (the questions are in `docs/MORNING-QUESTIONS.md`): the second case of
+  the 75361 (17), the chip types that are not printed (18, 20), which print a two-page card
+  follows (24), the 7455 of card 1092 (22), the 7447 chip file (23; it waits in
+  `docs/card-readings/_agents/chips/7447.json`), the two networks (21, 25), whether a check by
+  an AI session counts for the boxes of the partly checked cards.
+- Chip and part files still missing: a crystal (cards 1021, 1027, 1097), 2N4921 (1060),
+  MRRQ1BR relay (1107), switch blocks, MC75113L (1045), 643-1, 9334 and IM-6402 (1122), and
+  the list in `docs/MORNING-QUESTIONS.md` section 5. `VP5.json` lacks pins 13, 14, 15 and 24,
+  which cards 1045 and 1080 print.
+- The Python reading check does not look up a pin on an `nc` line in the chip file.
+- The wire finder finds no wire end at about 4 of 10 read pins (see the pin-number network
+  above); the worst cards are 1074, 1008, 1002, 1020 and 1018.
+- The tile pictures the agents cut (`docs/card-readings/<card>/tiles/`) are on the Linux
+  machine only and are not in git.
 - Not this work's files, leave alone: `RetroSchematic.Recognition/PageAnalyser.cs`,
   `sheets/nord-10/1125-transceiver-data.rsc` and the `analysis/` folders under cards 3010, 3043
   and 3044 have changes from another session on the first machine; they are not in git.

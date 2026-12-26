@@ -97,16 +97,19 @@ namespace RetroSchematic.Recognition
         /// <param name="options">
         /// The sizes the wire finder works with; null for the defaults.
         /// </param>
+        /// <param name="pinNet">
+        /// The pin-number network, or null to read the digits one by one with the letter network.
+        /// </param>
         /// <returns>
         /// The wires, the ends and the joined pins.
         /// </returns>
-        public static WireReading Read(GreyImage page, IReadOnlyList<WirePart> parts, PageAnalyser analyser, double sure = 0.8, WireOptions? options = null)
+        public static WireReading Read(GreyImage page, IReadOnlyList<WirePart> parts, PageAnalyser analyser, double sure = 0.8, WireOptions? options = null, PinNumberNet? pinNet = null)
         {
             List<WireBox> boxes = new(parts.Count);
             for (int i = 0; i < parts.Count; i++)
                 boxes.Add(parts[i].Box);
             WireFinding wires = WireFinder.Find(page, boxes, options);
-            List<PinNumberReading> numbers = PinNumberReader.Read(page, wires, analyser);
+            List<PinNumberReading> numbers = PinNumberReader.Read(page, wires, analyser, pinNet);
             WireReading reading = new(wires);
 
             // the ends of each part

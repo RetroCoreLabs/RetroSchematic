@@ -1,0 +1,383 @@
+# Card 1096 DMA ADDRESS (NORD-10), sheet 2A96. Book page 111: the drawing marked 1096.D.
+# Read from the page picture 1096-dma-address-files/sources/2A96-p111.png (300 dpi) in enlarged tiles.
+# Names: the small 0 after a name is written as a tilde (LA0~ = LA0 with level digit 0); level digit 1 = no tilde.
+block DMA_ADDRESS
+page 2
+
+note THE TWO PAGES ARE NOT TWO PARTS OF ONE DRAWING. Book page 110 is the whole card drawn as 1096.C, book page 111 is the whole card drawn again as 1096.D (title block: "DMA ADDRESS 1096.D", sheet 2A96; page 111 has one more line above the title block, "OPPDAT. TOM ECO 10-523-524 Endr.! D 31.7.78 TEAA/BW"). Every chip, pin and wire is on both pages. No wire passes from one page to the other: there are no page-to-page marks. Inside a page, wires join by printed names (a diamond at the driven end, the bare name at the other ends) and leave the card at circled plug numbers.
+note What differs between the two pages, read pin by pin on both: (1) the four latches 7D, 7C, 7A, 17B carry 7475 in the box on page 110 and 74LS75 on page 111; (2) page 111 draws a wire from 9D pin 14 to circle 5 with the name AC16 and level digit 0, page 110 draws nothing at 9D pin 14. Nothing else differs.
+note Parts list on this page: 1 pk. 7414, 4 7475, 4 7483, 8 74157, 3 8097, 4 8599, 10 8831, 34 pk. Under it: 81 term. The list still says 7475 on this page although the four boxes say 74LS75.
+
+# ---- chips with the type printed in the box ----
+part 1D 7483 297 141 92 359
+part 3D 74157 593 143 92 358
+part 5D 8599 859 160 150 240
+part 7D 74LS75 1124 131 91 359
+part 9B 74157 1507 76 93 357
+part 1C 7483 292 762 92 357
+part 3C 74157 587 765 93 355
+part 5C 8599 853 813 149 240
+part 7C 74LS75 1118 751 91 357
+part 9C 74157 1500 784 93 358
+part 1A 7483 289 1303 93 358
+part 3A 74157 584 1304 94 358
+part 5A 8599 850 1351 149 239
+part 7A 74LS75 1113 1291 89 359
+part 9A 74157 2823 1451 92 356
+part 9D 7483 285 1836 91 360
+part 11D 74157 579 1836 94 360
+part 13D 8599 845 1883 148 241
+part 17B 74LS75 1108 1827 91 358
+part 19B 74157 1493 1768 94 359
+part 3B 8097
+part 5B 8097
+part 7B 8097
+# ---- chips with no type at the symbol: type from the parts list ----
+part 15C 7414
+part 13A 8831
+part 13B 8831
+part 11C 8831
+part 13C 8831
+part 17A 8831
+part 19A 8831
+part 11B 8831
+part 11A 8831
+part 15A 8831
+part 15B 8831
+inferred 15C 13A 13B 11C 13C 17A 19A 11B 11A 15A 15B 1A
+note 15C: three small boxes with a diagonal and a point on the output side, each marked 15C, no type printed. The parts list has one inverter package, 1 pk. 7414, and the printed pins 9 to 8, 3 to 4 and 13 to 12 fit the 7414 catalogue file. Type from the list.
+note 13A 13B 11C 13C 17A 19A 11B 11A 15A 15B: each is drawn as two small boxes (a diagonal box with a minus row and a plus row), no type printed at any of them. The parts list has 10 8831 and there are ten such positions; the text at 15C pin 12 says DM8831; the printed pins (6, 4 in, 5, 3 out, 1, 2 below; 10, 12 in, 11, 13 out, 14, 15 below) fit the 8831 catalogue file. Type from the list, written as the list prints it.
+note 1A: the type in the box reads 7, a smudge with a slanted stroke over the next digit, then 83. The box is drawn like 1D, 1C and 9D (which print 7483), the list has 4 7483 and four such boxes, and the printed pins fit the 7483 catalogue file. Type worked out, 1A is on the inferred line.
+note 7B: the type under the box with pins 2, 4, 6, 10 reads 80, a blotted digit, 7. The other box marked 7B (pins 12, 14, 11, 13, 15) prints 8097 on this page. 3B and 5B: 8097 with rough digits, readable.
+note 7B is drawn as two boxes, both marked 7B: one with pins 12, 14 in, 11, 13 out and 15 below (the write enables), one with pins 2, 4, 6, 10 in, 3, 5, 7, 9 out and 1 below (LD12 to LD15). One chip.
+
+# ---- the plug (circled numbers) ----
+part P NORD10-CARD-EDGE
+note Plug: no connector line. The names printed at circles 4 (WE), 6 (ELD), 8 (BGRANT), 10 to 30 (LD0 to LD15), 39 (MPX ADR), 43 (MPX), 47 (MPMRQ), 51 (MPMWR) are not the names catalog/connectors/nord10-io-card-backplane.json gives those pins (BFQ1, IDENT chain, GRANT chain, BD0 to BD15, BINT13, BINT15, IOTE, BSKIP), and no supply circle is drawn. Circles 32 to 54 carry BA0 to BA17, which do agree with that file.
+
+# ---- resistors and capacitor ----
+part R-1C-1 1KOHM
+part R-1A-1 1KOHM
+part R-9D-1 1KOHM
+part C-15C-1 1000PF
+note The three resistors are printed 1k; each goes from a bar with the text +5V (pin 1) to the line that joins pins 11, 8, 3 and 1 of the adder beside it (pin 2). The drawing prints no reference and no pin numbers for them. The capacitor is printed 1000pF, between a ground mark (pin 2) and the wire from circle 39 to 15C pin 3 (pin 1).
+
+# ---- gates ----
+gate 15C/8 not 9>8
+gate 15C/4 not 3>4
+gate 15C/12 not 13>12
+gate 13A/5 other 6>5
+gate 13A/3 other 4>3
+gate 13A/11 other 10>11
+gate 13A/13 other 12>13
+gate 13B/5 other 6>5
+gate 13B/3 other 4>3
+gate 13B/11 other 10>11
+gate 13B/13 other 12>13
+gate 11C/5 other 6>5
+gate 11C/3 other 4>3
+gate 11C/11 other 10>11
+gate 11C/13 other 12>13
+gate 13C/5 other 6>5
+gate 13C/3 other 4>3
+gate 13C/11 other 10>11
+gate 13C/13 other 12>13
+gate 17A/5 other 6>5
+gate 17A/3 other 4>3
+gate 17A/11 other 10>11
+gate 17A/13 other 12>13
+gate 19A/5 other 6>5
+gate 19A/3 other 4>3
+gate 19A/11 other 10>11
+gate 19A/13 other 12>13
+gate 11B/5 other 6>5
+gate 11B/3 other 4>3
+gate 11B/11 other 10>11
+gate 11B/13 other 12>13
+gate 11A/5 other 6>5
+gate 11A/3 other 4>3
+gate 11A/11 other 10>11
+gate 11A/13 other 12>13
+gate 15A/5 other 6>5
+gate 15A/3 other 4>3
+gate 15A/11 other 10>11
+gate 15A/13 other 12>13
+gate 15B/5 other 6>5
+gate 15B/3 other 4>3
+gate 15B/11 other 10>11
+gate 15B/13 other 12>13
+note 8831 gates: the minus row of a box runs from the upper input (6 or 10) to the upper output (5 or 11), the plus row from the lower input (4 or 12) to the lower output (3 or 13). Both inputs of a box are tied together on the drawing. What the minus and plus rows do is not printed; kind other.
+note Each of the three 15C boxes has a second line into its lower left corner with no pin number, no name and a free end. No pin is written for it.
+
+# ---- bits 0 to 3: adder 1D, selector 3D, memory 5D, latch 7D, output selector 9B ----
+net LA0~: 7D.1 1D.10 9B.3
+net LA1~: 7D.14 1D.7 9B.6
+net LA2~: 7D.11 1D.4 9B.13
+net LA3~: 7D.8 1D.16 9B.10
+net GND: 1D.13
+net 1C_11: 1D.11 1D.8 1D.3 1D.1
+net 1D_9: 1D.9 3D.3
+net 1D_6: 1D.6 3D.6
+net 1D_2: 1D.2 3D.13
+net 1D_15: 1D.15 3D.10
+net LD0~: 3D.2
+net LD1~: 3D.5
+net LD2~: 3D.14
+net LD3~: 3D.11
+net GRANT: 3D.1
+net GND: 3D.15 5D.2 9B.15
+net 3D_4: 3D.4 5D.4
+net 3D_7: 3D.7 5D.6
+net 3D_12: 3D.12 5D.10
+net 3D_9: 3D.9 5D.12
+net BA14~: 5D.13
+net BA13~: 5D.14
+net BA12~: 5D.15
+net BA11~: 5D.1
+net AWE~: 5D.3 7D.4 7D.13
+net 5D_5: 5D.5 7D.2
+net 5D_7: 5D.7 7D.3
+net 5D_9: 5D.9 7D.6
+net 5D_11: 5D.11 7D.7
+net SMPX: 9B.1
+net BA0~: P.32 9B.2
+net BA1~: P.33 9B.5
+net BA2~: P.34 9B.14
+net BA3~: P.36 9B.11
+net 9B_4: 9B.4 13A.6 13A.4
+net MA0: 13A.5 P.64
+net MA0~: 13A.3 P.65
+net 9B_7: 9B.7 13B.6 13B.4
+net MA1: 13B.5 P.66
+net MA1~: 13B.3 P.67
+net 9B_12: 9B.12 13B.10 13B.12
+net MA2: 13B.11 P.68
+net MA2~: 13B.13 P.69
+net 9B_9: 9B.9 13A.10 13A.12
+net MA3: 13A.11 P.70
+net MA3~: 13A.13 P.71
+
+# ---- bits 4 to 7: adder 1C, selector 3C, memory 5C, latch 7C, output selector 9C ----
+net LA4~: 7C.1 1C.10 9C.3
+net LA5~: 7C.14 1C.7 9C.6
+net LA6~: 7C.11 1C.4 9C.13
+net LA7~: 7C.8 1C.16 9C.10
+net 1C_11: 1C.11 1C.8 1C.3 1C.1 R-1C-1.2
+net +5V: R-1C-1.1
+net 1D_14: 1D.14 1C.13
+net 1C_9: 1C.9 3C.3
+net 1C_6: 1C.6 3C.6
+net 1C_2: 1C.2 3C.13
+net 1C_15: 1C.15 3C.10
+net LD4~: 3C.2
+net LD5~: 3C.5
+net LD6~: 3C.14
+net LD7~: 3C.11
+net GRANT: 3C.1
+net GND: 3C.15 5C.2 9C.15
+net 3C_4: 3C.4 5C.4
+net 3C_7: 3C.7 5C.6
+net 3C_12: 3C.12 5C.10
+net 3C_9: 3C.9 5C.12
+net BA14~: 5C.13
+net BA13~: 5C.14
+net BA12~: 5C.15
+net BA11~: 5C.1
+net AWE~: 5C.3 7C.4 7C.13
+net 5C_5: 5C.5 7C.2
+net 5C_7: 5C.7 7C.3
+net 5C_9: 5C.9 7C.6
+net 5C_11: 5C.11 7C.7
+net SMPX: 9C.1
+net BA4~: P.37 9C.2
+net BA5~: P.38 9C.5
+net BA6~: P.40 9C.14
+net BA7~: P.41 9C.11
+net 9C_4: 9C.4 11C.6 11C.4
+net MA4: 11C.5 P.72
+net MA4~: 11C.3 P.73
+net 9C_7: 9C.7 11C.10 11C.12
+net MA5: 11C.11 P.74
+net MA5~: 11C.13 P.75
+net 9C_12: 9C.12 13C.6 13C.4
+net MA6: 13C.5 P.76
+net MA6~: 13C.3 P.77
+net 9C_9: 9C.9 13C.10 13C.12
+net MA7: 13C.11 P.78
+net MA7~: 13C.13 P.79
+
+# ---- bits 8 to 11: adder 1A, selector 3A, memory 5A, latch 7A, output selector 9A ----
+net LA8~: 7A.1 1A.10 9A.3
+net LA9~: 7A.14 1A.7 9A.6
+net LA10~: 7A.11 1A.4 9A.13
+net LA11~: 7A.8 1A.16 9A.10
+net 1A_11: 1A.11 1A.8 1A.3 1A.1 R-1A-1.2
+net +5V: R-1A-1.1
+net 1C_14: 1C.14 1A.13
+net 1A_9: 1A.9 3A.3
+net 1A_6: 1A.6 3A.6
+net 1A_2: 1A.2 3A.13
+net 1A_15: 1A.15 3A.10
+net LD8~: 3A.2
+net LD9~: 3A.5
+net LD10~: 3A.14
+net LD11~: 3A.11
+net GRANT: 3A.1
+net GND: 3A.15 5A.2 9A.15
+net 3A_4: 3A.4 5A.4
+net 3A_7: 3A.7 5A.6
+net 3A_12: 3A.12 5A.10
+net 3A_9: 3A.9 5A.12
+net BA14~: 5A.13
+net BA13~: 5A.14
+net BA12~: 5A.15
+net BA11~: 5A.1
+net BWE~: 5A.3 7A.4 7A.13
+net 5A_5: 5A.5 7A.2
+net 5A_7: 5A.7 7A.3
+net 5A_9: 5A.9 7A.6
+net 5A_11: 5A.11 7A.7
+net SMPX: 9A.1
+net BA8~: P.42 9A.2
+net BA9~: P.44 9A.5
+net BA10~: P.45 9A.14
+net BA11~: P.46 9A.11
+net 9A_4: 9A.4 15A.6 15A.4
+net MA8: 15A.5 P.80
+net MA8~: 15A.3 P.81
+net 9A_7: 9A.7 15A.10 15A.12
+net MA9: 15A.11 P.82
+net MA9~: 15A.13 P.83
+net 9A_12: 9A.12 15B.6 15B.4
+net MA10: 15B.5 P.84
+net MA10~: 15B.3 P.85
+net 9A_9: 9A.9 15B.10 15B.12
+net MA11: 15B.11 P.86
+net MA11~: 15B.13 P.87
+
+# ---- bits 12 to 15: adder 9D, selector 11D, memory 13D, latch 17B, output selector 19B ----
+net LA12~: 17B.1 9D.10 19B.3
+net LA13~: 17B.14 9D.7 19B.6
+net LA14~: 17B.11 9D.4 19B.13
+net LA15~: 17B.8 9D.16 19B.10
+net 9D_11: 9D.11 9D.8 9D.3 9D.1 R-9D-1.2
+net +5V: R-9D-1.1
+net 1A_14: 1A.14 9D.13
+net AC16~: 9D.14 P.5
+net 9D_9: 9D.9 11D.3
+net 9D_6: 9D.6 11D.6
+net 9D_2: 9D.2 11D.13
+net 9D_15: 9D.15 11D.10
+net LD12~: 11D.2
+net LD13~: 11D.5
+net LD14~: 11D.14
+net LD15~: 11D.11
+net GRANT: 11D.1
+net GND: 11D.15 13D.2 19B.15
+net 11D_4: 11D.4 13D.4
+net 11D_7: 11D.7 13D.6
+net 11D_12: 11D.12 13D.10
+net 11D_9: 11D.9 13D.12
+net BA14~: 13D.13
+net BA13~: 13D.14
+net BA12~: 13D.15
+net BA11~: 13D.1
+net BWE~: 13D.3 17B.4 17B.13
+net 13D_5: 13D.5 17B.2
+net 13D_7: 13D.7 17B.3
+net 13D_9: 13D.9 17B.6
+net 13D_11: 13D.11 17B.7
+net SMPX: 19B.1
+net BA12~: P.48 19B.2
+net BA13~: P.49 19B.5
+net BA14~: P.50 19B.14
+net BA15~: P.52 19B.11
+net 19B_4: 19B.4 17A.6 17A.4
+net MA12: 17A.5 P.88
+net MA12~: 17A.3 P.89
+net 19B_7: 19B.7 17A.10 17A.12
+net MA13: 17A.11 P.90
+net MA13~: 17A.13 P.91
+net 19B_12: 19B.12 19A.6 19A.4
+net MA14: 19A.5 P.92
+net MA14~: 19A.3 P.93
+net 19B_9: 19B.9 19A.10 19A.12
+net MA15: 19A.11 P.94
+net MA15~: 19A.13 P.95
+
+net GND: 13A.1 13A.2 13A.14 13A.15 13B.1 13B.2 13B.14 13B.15 11C.1 11C.2 11C.14 11C.15 13C.1 13C.2 13C.14 13C.15
+net GND: 17A.1 17A.2 17A.14 17A.15 19A.1 19A.2 19A.14 19A.15 15B.1 15B.2 15B.14 15B.15 11B.1 11B.2 11B.14 11B.15 11A.1 11A.2 11A.14 11A.15
+note 8831 pins 1, 2 and 14, 15: under each box a small frame hangs from two lines; the number left of the frame (1 or 14) belongs to its left line, the number inside (2 or 15) to its right line. The frame goes by a dot to a small ground mark drawn sideways. Both pins are written on GND.
+note 15A: the frames under both 15A boxes are drawn the same way and go to the same ground mark, but NO pin numbers are printed at them. No pins are written for those four lines (they would be 1, 2 and 14, 15 by the other nine chips; that is not printed here).
+note 1D, 1C, 1A, 9D: each LA line passes over the line that joins pins 11, 8, 3 and 1 on its way to pin 7, 4 or 16; the joints of that line are the heavy dots at the wires of pins 8, 3 and 1 (and the corner at pin 11). The LA crossings have no dot: not joined. The joining line of 1D runs on down to the dot at the wire of 1C pin 11, so 1D and 1C share the one 1k resistor drawn under 1C; 1A and 9D have one each.
+note Carry: 1D pin 13 to a ground mark; 1D pin 14 to 1C pin 13; 1C pin 14 to 1A pin 13; 1A pin 14 to 9D pin 13. 9D pin 14 to circle 5, AC16 with level digit 0.
+note The wire from each latch output (pins 1, 14, 11, 8 of 7D, 7C, 17B) carries a diamond with the LA name and runs on to the output selector pin 3, 6, 13, 10; for 7A the diamond ends the wire, and 9A gets LA8 to LA11 on lines that carry only the name. The LA line to selector pin 3, 6, 13 or 10 touches the bottom of the circle above it (32, 33, 34, 36 ...) with no dot: not joined.
+
+# ---- BA16, BA17, memory request and write ----
+net BA16~: P.53 11B.6 11B.4
+net MA16: 11B.5 P.60
+net MA16~: 11B.3 P.61
+net BA17~: P.54 11B.10 11B.12
+net MA17: 11B.11 P.62
+net MA17~: 11B.13 P.63
+net MPMRQ~: P.47 11A.6 11A.4
+net MRQ: 11A.5 P.56
+net MRQ~: 11A.3 P.57
+net MPMWR~: P.51 11A.10 11A.12
+net MWR: 11A.11 P.58
+net MWR~: 11A.13 P.59
+net GND: P.43
+note Circle 43 carries the name MPX with level digit 0 and goes straight to a ground mark, nothing else on it. The net is GND; the name MPX~ is kept here.
+
+# ---- grant, multiplex select, write enables ----
+net BGRANT~: P.8 15C.9
+net GRANT: 15C.8 3C.1
+net MPX_ADR~: P.39 15C.3 C-15C-1.1
+net GND: C-15C-1.2
+net SMPX: 15C.4 9C.1
+note MPX_ADR~ is printed MPX ADR (two words) with level digit 0 at circle 39; the underscore stands for the space.
+net GND: 15C.13
+net 15C_12: 15C.12
+note 15C pin 12 ends in a diamond with the text "To pins 7 and/or 9 on all DM8831". No pin 7 or 9 is drawn at any 8831 box, and "and/or" does not say which pins of which chip: no 8831 pin is put on this net. OPEN: pins 7 and 9 of the ten 8831.
+net WE~: P.4 7B.12 7B.14
+net AWE~: 7B.11
+net BWE~: 7B.13
+net GND: 7B.15
+
+# ---- LA to the LD lines through 3B, 5B, 7B ----
+net LA0~: 3B.2
+net LD0~: 3B.3 P.10
+net LA1~: 3B.4
+net LD1~: 3B.5 P.12
+net LA2~: 3B.6
+net LD2~: 3B.7 P.13
+net LA3~: 3B.10
+net LD3~: 3B.9 P.14
+net LA4~: 3B.12
+net LD4~: 3B.11 P.16
+net LA5~: 3B.14
+net LD5~: 3B.13 P.17
+net LA6~: 5B.2
+net LD6~: 5B.3 P.18
+net LA7~: 5B.4
+net LD7~: 5B.5 P.20
+net LA8~: 5B.6
+net LD8~: 5B.7 P.21
+net LA9~: 5B.10
+net LD9~: 5B.9 P.22
+net LA10~: 5B.12
+net LD10~: 5B.11 P.24
+net LA11~: 5B.14
+net LD11~: 5B.13 P.25
+net LA12~: 7B.2
+net LD12~: 7B.3 P.26
+net LA13~: 7B.4
+net LD13~: 7B.5 P.28
+net LA14~: 7B.6
+net LD14~: 7B.7 P.29
+net LA15~: 7B.10
+net LD15~: 7B.9 P.30
+net ELD~: P.6 7B.1 3B.1 3B.15 5B.1 5B.15
+note ELD: circle 6 to 7B pin 1 and a diamond; the lines to 3B pins 1, 15 and 5B pins 1, 15 carry only the name ELD with level digit 0.
+note Circle 32: the upper half of the name is worn off; what is left reads as the lower halves of two letters, then 0 and the level digit 0. Page 110 prints BA0 with level digit 0 at the same circle, and circles 33, 34, 36 beside it print BA1, BA2, BA3. The net is named BA0~ from that; the pins P.32 and 9B pin 2 are read.
+note No supply pin of any chip is drawn on this page; none is written. Signal pins with no line on this page: pins 16, 15, 10, 9 of each latch (7D, 7C, 7A, 17B) and pins 7 and 9 of each 8831.

@@ -24,6 +24,28 @@ namespace RetroSchematic.Tests
         private const int MinH = 10;
         private const int MaxH = 26;
 
+        // A reading made by a pin-number network holds the chance of each whole number: its text
+        // is the best number, and any number can be asked for (WireReader does, for every pin of
+        // the chip).
+        [Test]
+        public void AReadingByThePinNumberNetwork_GivesItsBestNumberAndTheChanceOfEachNumber()
+        {
+            float[] chances = new float[PinNumberNet.Highest];
+            chances[11] = 0.7f; // pin 12
+            chances[1] = 0.2f;  // pin 2
+            chances[0] = 0.1f;  // pin 1
+            PinNumberReading r = new PinNumberReading(3, 1, chances);
+
+            Assert.That((r.Wire, r.End), Is.EqualTo((3, 1)));
+            Assert.That(r.Text, Is.EqualTo("12"));
+            Assert.That(r.Digits, Is.EqualTo(2), "the count of digits of the best number");
+            Assert.That(r.Chance(12), Is.EqualTo(0.7).Within(1e-6));
+            Assert.That(r.Chance(2), Is.EqualTo(0.2).Within(1e-6));
+            Assert.That(r.Chance(7), Is.EqualTo(0.0));
+            Assert.That(r.Chance(0), Is.EqualTo(0.0), "there is no pin 0");
+            Assert.That(r.Chance(PinNumberNet.Highest + 1), Is.EqualTo(0.0), "a number the network does not know");
+        }
+
         [Test]
         public void TheLetterNetwork_ReadsTheCheckedPinNumbersOf1002_Measured()
         {

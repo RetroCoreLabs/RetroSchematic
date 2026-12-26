@@ -17,6 +17,10 @@ namespace RetroSchematic.Recognition
         // the chance of each digit 0..9 for each piece, pieces left to right
         private readonly float[] chances;
 
+        // from the pin-number network: the chance of each whole number, number n at index n - 1;
+        // null when the digits were read one by one
+        private readonly float[]? numbers;
+
         /// <summary>
         /// Creates a reading.
         /// </summary>
@@ -41,6 +45,35 @@ namespace RetroSchematic.Recognition
         }
 
         /// <summary>
+        /// Creates a reading made by the pin-number network, which reads the number as a whole.
+        /// </summary>
+        /// <param name="wire">
+        /// The wire, an index into <see cref="WireFinding.Wires"/>.
+        /// </param>
+        /// <param name="end">
+        /// The end, an index into the wire's <see cref="WireGroup.Ends"/>.
+        /// </param>
+        /// <param name="numbers">
+        /// The chance of each number; the chance of number n is at index n - 1.
+        /// </param>
+        public PinNumberReading(int wire, int end, float[] numbers)
+        {
+            ArgumentNullException.ThrowIfNull(numbers);
+            Wire = wire;
+            End = end;
+            chances = Array.Empty<float>();
+            this.numbers = numbers;
+            int best = 0;
+            for (int i = 1; i < numbers.Length; i++)
+            {
+                if (numbers[i] > numbers[best])
+                    best = i;
+            }
+            Best = best + 1;
+            Digits = Best >= 10 ? 2 : 1;
+        }
+
+        /// <summary>
         /// The wire, an index into <see cref="WireFinding.Wires"/>.
         /// </summary>
         public int Wire { get; }
@@ -51,9 +84,13 @@ namespace RetroSchematic.Recognition
         public int End { get; }
 
         /// <summary>
-        /// The number of digit pieces found beside the wire end; 0 when no ink was found.
+        /// The number of digit pieces found beside the wire end; 0 when no ink was found. For a
+        /// reading by the pin-number network, the count of digits of its best number.
         /// </summary>
         public int Digits { get; }
+
+        // the best number of a reading by the pin-number network; 0 when the digits were read one by one
+        private int Best { get; }
 
         /// <summary>
         /// The digits as the reader would read them with nothing else known; empty when no ink.
@@ -62,6 +99,8 @@ namespace RetroSchematic.Recognition
         {
             get
             {
+                if (numbers != null)
+                    return Best.ToString(System.Globalization.CultureInfo.InvariantCulture);
                 Span<char> text = stackalloc char[Digits];
                 for (int d = 0; d < Digits; d++)
                 {
@@ -79,7 +118,8 @@ namespace RetroSchematic.Recognition
 
         /// <summary>
         /// How well a number fits the ink: the chances of its digits multiplied. Zero when the
-        /// number has another count of digits than the ink has pieces.
+        /// number has another count of digits than the ink has pieces. For a reading by the
+        /// pin-number network, the network's chance of that number.
         /// </summary>
         /// <param name="number">
         /// The number, 0 or higher.
@@ -89,6 +129,8 @@ namespace RetroSchematic.Recognition
         /// </returns>
         public double Chance(int number)
         {
+            if (numbers != null)
+                return number >= 1 && number <= numbers.Length ? numbers[number - 1] : 0;
             if (Digits == 0 || number < 0)
                 return 0;
             Span<int> ds = stackalloc int[10];

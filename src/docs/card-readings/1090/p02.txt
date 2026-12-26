@@ -1,0 +1,335 @@
+# Card 1090 MPM CONTROL (NORD-10), sheet 2A90. This file: the drawing with the title "MPM CONTROL 1090, F,G,H" (book page 102).
+# Read from the page picture sheets/nord-10/1090-mpm-control-files/sources/2A90-p102.png (300 dpi) in enlarged tiles.
+# Names: the small 0 after a name is written as a tilde (REQA~ = REQA with level digit 0); level digit 1 = no tilde.
+block MPM_CONTROL
+page 2
+
+note THE TWO PAGES ARE TWO REVISIONS OF THE WHOLE CARD, NOT TWO PAGES OF ONE DRAWING. Title block of this page: "MPM CONTROL 1090, F,G,H", sheet 2A90, last change lines "OPPDAT. T.O.M. ECO NO.10-419 (F) 5.8.77", "OPPDAT T.O.M ECO NO 10-463 + PAF G 20.1.78" and "Paf. H, iflg. ECO 10-517. 28.7.78". Title block of the other page (p01.txt): "MPM CONTROL 1090/V", the same sheet number 2A90, last change 13/5-77. Each page draws every chip of the card. Against the other page this one has: the name OK (level 1) on the output of 1D pin 6, which also goes to 14B pin 2 and 9B pin 10; 11D pin 6 as a stub; the second half of 11D with pins 10 and 13 swapped and 9 and 8 swapped; gate 9D/12 without the BUSY input; TD (level 0), made from TD (level 1) by two inverters 3C and one gate 19B, on 9D pin 9. Where the two differ the check reports the pin in two nets: that is a difference between the revisions, not a reading fault.
+note How wires go from place to place on this page: by printed signal names (a name at a wire end, or a name beside an open diamond on a wire) and by circled plug pin numbers. There are no page-to-page marks.
+note Level digits: most are printed as a small ring that the scan has filled to a round blob (REQR, ALBAA, TIMEOUT ...); a 1 is a short upright stroke (CLRE, BUSY, OSC). A round blob is read as 0. Clear open rings: DR at circle 44, BDR, WRITE, BWRITE, and the typed REQA/REQB/REQC/REQD at the inverters 3C.
+
+# ---- chips with the type printed in the box ----
+part 6B 74S175 486 188 92 358
+part 6D 74S175 482 630 93 357
+part 1B 74S175 1049 194 92 357
+part 3B 74148 781 282 92 267
+part 10A 74S157 1792 202 92 355
+part 13A 74157 2029 219 92 355
+part 7A 74157 2025 731 92 357
+part 1D 74S151 1185 1431 123 266
+part 11D 74S74
+part 19D 74S74 2877 824 93 182
+part 17B 74175 2017 1875 91 358
+part 11B DC1035T 1389 2018 93 298
+note 3B: the box prints "9318" and under it "(74148)"; the parts list has 1 pk 74148 and no 9318. Written 74148.
+note 11B: the box prints "DC 10-35T" (with a space and a dash); the catalogue file is DC1035T.
+note 11D is drawn as two boxes (two halves), both with 74S74 in the box; 19D is one box (one half), 74S74 in the box.
+note 13A and 7A print 74157 (no S); 10A prints 74S157. The parts list has 2 pk 74S157 and 1 pk 74157. Written as printed in each box.
+
+# ---- gates: no type printed at the symbol, type from the printed parts list ----
+part 3C 7414
+part 9B 74S20
+part 4A 74S20
+part 1A 74S20
+part 3D 7430
+part 9D 74S11
+part 14D 7408
+part 17D 7432
+part 19B 7402
+part 16A 7438
+part 14B 74S132
+inferred 3C 9B 4A 1A 3D 9D 14D 17D 19B 16A 14B
+note Types of the gate positions come from the parts list, one list line per symbol kind: inverter 3C = 1 pk 7414; four-input NAND 9B, 4A, 1A = 3 pk 74S20; eight-input NAND 3D = 1 pk 7430; three-input AND with an S in the symbol 9D = 1 pk 74S11; AND 14D = 1 pk 7408; OR 17D = 1 pk 7432; NOR 19B = 1 pk 7402; pointed gate 16A = 1 pk 7438; two-input NAND with bars at the box 14B = 1 pk 74S132. The drawn pin numbers of every gate fit the catalogue pins of these types.
+note Parts list as printed: 1 pk 7414, 1 pk 7402, 1 7408, 1 74S11, 3 74S20, 1 7430, 1 7432, 1 7438, 2 74S74, 1 74S132, 1 74148, 1 74S151, 2 74S157, 1 74157, 3 74S175, 1 74175, 1 DC 10-35T, total 23 pk. 1 stk 180 ohm, 4 220 ohm, 2 3,3 kohm, 2 5,6 kohm, 7 1 kohm; 1 stk 220pF, 1 2200pF; 1 stk 2N3904. 23 positions are drawn.
+
+# ---- the card plug (circled numbers) ----
+part P NORD10-CARD-EDGE
+note Plug: the supply circles do not fit the I/O bus file catalog/connectors/nord10-io-card-backplane.json (that has +5V on 0, 1, 98, 99): here 0 and 1 are printed N.C., 48 and 49 go to a diamond named 5V, 98 and 99 go to the transistor with no name, 2, 3, 96, 97 to a diamond named GND, 54 to a ground symbol. So NORD10-CARD-EDGE with no connector line.
+
+# ---- resistors, capacitors, transistor ----
+part R-6B-1 1KOHM
+part R-6D-1 1KOHM
+part R-14D-1 680OHM
+part R-16A-1 5.6KOHM
+part C-14B-1 680PF
+part R-16A-2 220OHM
+part R-16A-3 220OHM
+part R-16A-4 220OHM
+part R-7A-1 1KOHM
+part R-16A-5 1KOHM
+part Q-19B-1 2N3904
+part R-19B-1 3.3KOHM
+part R-19B-2 3.3KOHM
+part R-19B-3 180OHM
+part R-14B-1 220OHM
+part C-14B-2 2200PF
+note C-14B-1 is printed 680pF on this page. The parts list has 220pF and 2200pF and no 680pF.
+note Both resistors at the transistor are printed 3.3k. R-16A-1 is printed 5,6k; the parts list counts 2 of 5,6 kohm, one is drawn.
+note The resistors and capacitors have no printed names; they are named after the chip position they stand nearest to. Pin 1 = the supply end or the left end, pin 2 = the other end. Q-19B-1 pins: 1 emitter, 2 base, 3 collector (the drawing prints no pin numbers; the arrow is on the lower leg).
+
+# ---- gates ----
+gate 9B/6 nand 1,2,4,5>6
+gate 4A/8 nand 13,12,10,9>8
+gate 4A/6 nand 1,2,4,5>6
+gate 1A/8 nand 13,12,10,9>8
+gate 1A/6 nand 1,2,4,5>6
+gate 3C/2 not 1>2
+gate 3C/4 not 3>4
+gate 3C/6 not 5>6
+gate 3C/8 not 9>8
+gate 3C/12 not 13>12
+gate 3C/10 not 11>10
+gate 17D/6 or 4,5>6
+gate 17D/8 or 10,9>8
+gate 17D/3 or 2,1>3
+gate 14D/8 and 10,9>8
+gate 14D/3 and 1,2>3
+gate 14D/6 and 4,5>6
+gate 14D/11 and 12,13>11
+gate 19B/10 nor 8,9>10
+gate 19B/13 nor 11,12>13
+gate 19B/1 nor 3,2>1
+gate 19B/4 nor 5,6>4
+gate 16A/6 nand 4,5>6
+gate 16A/11 nand 13,12>11
+gate 16A/8 nand 9,10>8
+gate 14B/8 nand 10,9>8
+gate 14B/3 nand 1,2>3
+gate 14B/11 nand 12,13>11
+gate 14B/6 nand 4,5>6
+gate 3D/8 nand 3,1,2,4,5,6,11,12>8
+gate 9D/8 and 11,10,9>8
+gate 9D/12 and 13,1,2>12
+gate 9D/6 and 3,4,5>6
+gate 9B/8 nand 9,10,12,13>8
+
+supply 5V the name printed at the diamond on plug circles 48 and 49
+
+# ---- request latch 6B, 6D and priority coder 3B ----
+net REQR~: P.22 R-6B-1.2 6B.5
+net REQA~: P.25 6B.12
+net REQB~: P.24 6B.13
+net REQC~: P.21 R-6D-1.2 6D.12
+net REQD~: P.20 6D.13
+net +5V: R-6B-1.1
+open R-6D-1.1
+net H: 6B.1 6D.1
+net GND: 6B.4 6D.4 6D.5
+net CLRE: 6B.9 6D.9
+net 6B_7: 6B.7 3B.2
+net 6B_10: 6B.10 3B.1
+net 6B_15: 6B.15 3B.13
+net 6D_10: 6D.10 3B.12
+net 6D_15: 6D.15 3B.11
+net H: 3B.4 3B.3 3B.10
+net GND: 3B.5
+net 3B_6: 3B.6 1B.5
+net 3B_7: 3B.7 1B.12
+net 3B_9: 3B.9 1B.13
+nc 3B.15
+note R-6D-1 (1k on the REQC line): its upper end is a bare bar with no text. Left open, not put on +5V.
+note On the lines of REQA, REQB (at 6B) and REQD (at 6D) a small U-shaped mark stands on a short stub with a dot on the line, with no text, where the lines of REQR and REQC have a drawn 1k resistor. No part is written for the three marks. The parts list counts 7 of 1 kohm; 4 are drawn as resistors (REQR, REQC, the H source, circle 42). OPEN: whether the three marks are the other three 1k resistors.
+note Each of the five request lines, and each of the five outputs ALBAR, ALBAA, ALBAB, ALBAC, ALBAD, has a short branch that ends in an open diamond with no name. Nothing is written for them.
+note 6B pin 4 and 6D pins 4 and 5 go to ground symbols; 3B pin 5 carries the text GND. 3B pin 3 is a boxed number under pin 4: joined to the H line of pin 4. 3B pin 15 is a short stub.
+note Inside 6B, 6D, 1B and 17B a 1 or a 0 is printed at each output (1 at 6B pins 7, 10, 15 and 6D pins 10, 15; at 1B 0 at pins 6, 11, 14 and 1 at pins 7, 10, 15).
+
+# ---- latch 1B and the gates that make ALBAR, ALBAA-D ----
+net H: 1B.1 9B.1
+net CLAD: 1B.9
+net 1B_6: 1B.6 9B.2 4A.12
+net 1B_7: 1B.7 4A.2 1A.12 1A.2 1D.9
+net 1B_11: 1B.11 4A.4 1A.10
+net 1B_10: 1B.10 9B.4 4A.10 1A.4 1D.10
+net 1B_14: 1B.14 9B.5 4A.5 1A.5
+net 1B_15: 1B.15 4A.9 1A.9 1D.11
+net REQA~: 3C.1
+net REQB~: 3C.3
+net REQC~: 3C.5
+net REQD~: 3C.9
+net 3C_2: 3C.2 4A.13
+net 3C_4: 3C.4 4A.1
+net 3C_6: 3C.6 1A.13
+net 3C_8: 3C.8 1A.1
+net ALBAR~: 9B.6 P.14
+net ALBAA~: 4A.8 P.17
+net ALBAB~: 4A.6 P.16
+net ALBAC~: 1A.8 P.13
+net ALBAD~: 1A.6 P.12
+note The six outputs of 1B run down as six upright wires (page x about 1315, 1284, 1255, 1226, 1196, 1166 for pins 6, 7, 11, 10, 14, 15). Each gate input wire starts at one of them with a dot or a corner and crosses the others on its way to the gate. A crossing was taken as a joint only where the gate wire ends there; every other crossing would tie two outputs of 1B together. The four inverter outputs cross all of them without a joint.
+note Bottom of the bundle: the wire of 1B pin 7 turns left at page y 1323 and comes down to 1D pin 9; the wire of 1B pin 10 steps right and comes down to 1D pin 10; the wire of 1B pin 15 turns right at y 1375 and comes down to 1D pin 11. The numbers 9, 10, 11 stand left of their wires.
+
+# ---- 10A, 13A: ALBDA-D ----
+net ALBAA~: 10A.3
+net ALBAB~: 10A.6
+net ALBAC~: 10A.13
+net ALBAD~: 10A.10
+net DATLOCK~: 10A.1
+net GND: 10A.15
+net 10A_4: 10A.4 10A.2 13A.14
+net 10A_7: 10A.7 10A.5 13A.11
+net 10A_12: 10A.12 10A.14 13A.2
+net 10A_9: 10A.9 10A.11 13A.5
+net GND: 13A.13 13A.10 13A.3 13A.6 13A.1 13A.15
+net ALBDA~: 13A.12 P.51
+net ALBDB~: 13A.9 P.50
+net ALBDC~: 13A.4 P.47
+net ALBDD~: 13A.7 P.46
+inferred 10A.5 10A.14 10A.11
+note 10A: pin 2 is a boxed number whose wire goes up, over the chip and down to the dot on the wire of pin 4. Pins 5, 14 and 11 are boxed numbers; the top edge of each box is a line that runs on across the chip box and comes out on the right, where it goes down to the dot on the output wire below it (pin 7, 12, 9). Read as: each output is fed back to the input boxed beside it. Because the path runs through the chip box, pins 5, 14 and 11 are marked worked out.
+note 13A: pins 13, 10, 3, 6 and, at the bottom, 1 and 15 are on one upright wire that ends in a ground symbol.
+
+# ---- 7A: RESREQA-D ----
+net ALBAA~: 7A.2
+net ALBAB~: 7A.5
+net ALBAC~: 7A.14
+net ALBAD~: 7A.11
+net H: 7A.3 7A.6 7A.13 7A.10
+net TIMEOUT~: 7A.1
+net RESETREQ: 7A.15
+net RESREQA~: 7A.4 P.41
+net RESREQB~: 7A.7 P.40
+net RESREQC~: 7A.12 P.37
+net RESREQD~: 7A.9 P.36
+note 7A: pins 3, 6, 13 and 10 are on one upright wire to the name H. The wires of ALBAB, ALBAC and ALBAD cross that wire on their way to pins 5, 14 and 11; taken as crossings (they do not end there).
+
+# ---- BDR, DR, AR, DEDR ----
+net BDR~: P.52 R-14D-1.2 14D.10 P.44
+net +5V: R-14D-1.1
+net ALBAR~: 17D.10
+net GND: 17D.4
+net BAR~: P.8 P.4 17D.5
+net AR~: 17D.6 17D.9
+net 17D_8: 17D.8 14D.9
+net DR~: 14D.8 19B.8 19B.9
+net 19B_10: 19B.10 19B.11 19B.12
+net DEDR~: 19B.13
+net REQ~: P.5 P.10
+open 19D.4 14D.1 9D.13 16A.12
+note AR is printed at two different wires: with level digit 0 at the diamond on the output of 17D pin 6, and at plug circle 4 with a level digit that is broken on this page (it reads as a 0 with a gap; the other page prints a 0 there). Circle 4 is on the wire of BAR (circle 8, 17D pin 5). The inputs that carry only the name AR (19D pin 4, 14D pin 1, 9D pin 13) are left open.
+note DR with level digit 0 is printed at two different wires: at plug circle 44, which is on the wire of BDR (circle 52), and at the diamond on the output of 14D pin 8. The input that carries only the name DR (16A pin 12) is left open.
+note The wire circle 8 - circle 4 is named after circle 8 (BAR); the wire circle 52 - circle 44 after circle 52 (BDR).
+note REQ~: one wire from circle 5 (printed REQ, level 0) to circle 10 (printed BREQ, level 0), nothing else on it.
+note 19B pins 8 and 9, and 11 and 12: the lower number is boxed, both inputs of the gate are on the one wire.
+
+# ---- DATALOCK, RESDATA, 19D ----
+net DATALOCK~: 16A.4 16A.5
+net 16A_6: 16A.6 R-16A-1.2 C-14B-1.1 14B.10 14B.9
+net +5V: R-16A-1.1
+net GND: C-14B-1.2
+net RESDATA~: 14B.8 19D.1
+net DEDR~: 19D.3
+net GND: 19D.2
+net DATLOCK~: 19D.6
+inferred C-14B-1.2
+note The input name at 16A pins 4 and 5 is printed DATALOCK (level 0); the output of 19D pin 6 and the input 10A pin 1 are printed DATLOCK (level 0). Two spellings, so they are not joined; DATALOCK~ has no driver in this reading. OPEN: whether they are one signal.
+note C-14B-1: its upper end goes to a mark of three bars getting shorter upward (a ground symbol drawn upside down), with no text. Put on GND and marked worked out.
+note 19D: pin 1 on top (RESDATA), pin 4 at the bottom (AR, left open), pin 2 carries the text GND.
+
+# ---- BRDATE ----
+net TIMEOUT~: 16A.13
+net 16A_11: 16A.11 R-16A-2.2 R-16A-3.1
+net +5V: R-16A-2.1 R-16A-4.1
+net 16A_9: R-16A-3.2 16A.9 16A.10
+net BRDATE~: 16A.8 R-16A-4.2 P.53
+
+# ---- H source, circle 42 ----
+net H: R-7A-1.2
+open R-7A-1.1
+net +5V: R-16A-5.1
+net BA16T7~: R-16A-5.2 P.42
+note R-7A-1 (1k to the diamond named H): its upper end is a bare bar with no text. Left open.
+note BA16T7~: the name under circle 42; its fifth character reads T or 1 (BA16T7 or BA1617), level digit 0.
+
+# ---- plug supplies, CMI and the transistor ----
+net 5V: P.48 P.49
+nc P.0 P.1
+net GND: P.2 P.3 P.96 P.97 P.54
+net P_98: P.98 P.99 Q-19B-1.3 R-19B-1.2
+net CMI~: P.55 R-19B-1.1 R-19B-2.1
+net Q-19B-1_2: R-19B-2.2 Q-19B-1.2
+net MI~: Q-19B-1.1 R-19B-3.1 19B.3 19B.2
+net GND: R-19B-3.2
+net RESETREQ: 19B.1
+note Circles 0 and 1 carry the text N.C. Circles 48 and 49 are joined to a diamond named 5V (no plus sign; the resistors on the page are on bars named +5V). The two names are kept apart as printed.
+note Circles 98 and 99 are joined and go to the collector of the transistor and to one end of R-19B-1; no name is printed on that wire.
+
+# ---- 1D, 11D ----
+net H: 1D.4 1D.3 1D.12
+net REQR~: 1D.2
+net REQA~: 1D.1
+net REQB~: 1D.15
+net REQC~: 1D.14
+net REQD~: 1D.13
+net GND: 1D.7
+net OK: 1D.6 11D.2 14B.2
+net H: 11D.1 11D.4
+net CLRE: 11D.3
+nc 11D.6
+net 14B_1: 14B.1
+net 14B_3: 14B.3 11D.12
+net TIMEOUT~: 14D.2
+net 14D_3: 14D.3 11D.10 14D.4
+net BUSY~: 11D.9 14D.5
+net IDLE: 14D.6
+net TB: 11D.11
+net SETBUSY~: 11D.13
+net BUSY: 11D.8 14B.12 14B.13
+net ALREQ~: 14B.11 P.30
+inferred 11D.11
+note 11D first half: pin 6 is a short stub. A wire leaves the right edge of the box at page y 1581 and goes to 14B pin 1; NO pin number is printed where it leaves 11D, so no pin of 11D is written on it (net 14B_1 holds 14B pin 1 alone). Of the pins of this half the drawing prints 1, 2, 3, 4 and 6; the 74S74 has pin 5 besides. OPEN: a person must confirm that the wire is pin 5.
+note 11D second half on this page: pin 10 on top (from 14D pin 3), pin 12 upper left (from 14B pin 3), pin 11 (CLDE), pin 13 at the bottom (SETBUSY), pin 9 upper right (BUSY level 0), pin 8 lower right (BUSY level 1). The other page prints 13 on top, 10 at the bottom, 8 upper right and 9 lower right.
+note The output of 1D pin 6 goes to 11D pin 2 and, from a dot, down and right to the diamond named OK (level 1); from a dot on that wire a branch goes up to 14B pin 2.
+note 11D pin 11 carries the name CLDE (level 1). The drawing prints "TB1 (=CLDE1)" at 11B pin 5, so the pin is put on TB; marked worked out.
+note 1D: a 0 is printed inside the box at output pin 6. 1D pin 3 is a boxed number under pin 4 (H).
+
+# ---- 3D, 9D, delay line 11B ----
+net REQR~: 3D.3
+net REQA~: 3D.1
+net REQB~: 3D.2
+net REQC~: 3D.4
+net REQD~: 3D.5
+net H: 3D.6 3D.11 3D.12
+net 3D_8: 3D.8 9D.11
+net IDLE: 9D.10
+net TD~: 19B.4 9D.9
+net TD: 3C.13
+net 3C_12: 3C.12 3C.11
+net 3C_10: 3C.10 19B.5 19B.6
+net CLRE: 9D.8 11B.1
+net TB: 11B.5
+net TC: 11B.11
+net TD: 11B.8
+net GND: 11B.7
+nc 11B.2 11B.3 11B.4 11B.6 11B.12 11B.10 11B.9 11B.14
+note 3D: the number 6 stands on the top edge of the box drawn round the numbers 11 and 12; the wire named H enters that box. Pins 6, 11 and 12 are all on H.
+note 11B: pins 2, 3, 4, 6, 12, 10, 9 are short stubs; inside the box the delays 10, 20, 40, 60, 70 are printed at pins 2, 3, 5, 12, 11. Pin 14 has a wire to the text NC. Pin 7 goes to a ground symbol.
+
+# ---- time-out counter 17B and the oscillator ----
+net OSC: 14B.6 R-14B-1.2 17D.2
+net 14B_4: 14B.4 14B.5 R-14B-1.1 C-14B-2.1
+net GND: C-14B-2.2
+net TIMEOUT~: 17D.1 17B.14
+net 17D_3: 17D.3 9D.1 9D.2
+net BUSY: 17B.4
+net 9D_12: 9D.12 17B.1
+net 17B_2: 17B.2 17B.5
+net 17B_7: 17B.7 17B.12
+net 17B_10: 17B.10 17B.13
+inferred 17B.5 17B.12 17B.13
+note 17B: the wire from the bottom of the box to the OSC line has no pin number printed; no pin is written for it (the 74175 clock is pin 9).
+note 17B: the wire of output pin 2 goes right, down and back to the box at a line that runs across the chip box; on the left that line is the top of a box that leads down to pin 5. The same from pin 7 to pin 12 and from pin 10 to pin 13. Because the path runs through the chip box, pins 5, 12 and 13 are marked worked out. A 1 is printed inside at pins 2, 7, 10 and a 0 at pin 14.
+note The text 500 ns stands under the oscillator gate 14B pins 4, 5, 6.
+
+# ---- CLAD, SETBUSY, WRITE ----
+net TC: 9D.3
+net BUSY~: 9D.4 9D.5
+net CLAD: 9D.6
+net TD: 9B.9
+net OK: 9B.10
+net CLRE: 9B.12 9B.13
+net SETBUSY~: 9B.8
+net WRITE~: P.6 14D.12 14D.13
+net BWRITE~: 14D.11 P.15
+note 9B (gate with output 8): pin 9 = TD (level 1), pin 10 = OK (level 1); the number 12 stands on the top edge of the box drawn round 13, and the wire named CLRE enters that box: pins 12 and 13 are on CLRE.
+note 9D (gate with output 12): pin 2 is a boxed number under pin 1; both are on the wire from 17D pin 3. 19B pins 5 and 6: 6 is boxed, both on the wire from 3C pin 10.
+note No supply pins of the chips are drawn on this page; none are written.

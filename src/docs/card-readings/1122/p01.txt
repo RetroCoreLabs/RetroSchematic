@@ -1,0 +1,85 @@
+# Card 1122 4 AS. CURRENT LOOP (NORD-10), page 1 of 2: sheet 2B96, "4 AS. CURRENT LOOP 1122B TRANSMITTER PART" (book page 144).
+# Read from the page picture 1122-4-as-current-loop-transmitter-part-4-as-files/sources/2B96-p144.png in enlarged tiles.
+# The print of this page is blurred (2 and 3 look alike). Only pin numbers that read as the number written are in the nets.
+block 4_AS_CURRENT_LOOP
+page 1
+
+part 4B 8835 538 528 92 303
+part 12A 8833
+part 4C 8835
+part 10B IM-6402 1204 164 119 569
+part 7B IM-6402 1213 1243 120 579
+part 10D IM-6402 2317 150 125 573
+part 7D IM-6402 2333 1235 120 574
+part 14E 74170 1731 1727 120 247
+part 13E 74170 1734 2096 120 241
+part 16E 8098
+part 17C 643-1 1627 306 59 119
+part 16C 643-1 1637 1391 58 107
+part 14C 643-1 2743 293 59 119
+part 13C 643-1 2759 1378 59 123
+part P NORD10_IO_CARD
+connector P nord10-io-card-backplane the circled numbers: bus pins 6-55 (the printed names fit the bus names of that file) and the card's own plug pins 56-63 and 66-95
+part R-16C-1 560OHM
+part R-16C-2 560OHM
+part D-16C-1 1N4151
+part R-14C-1 R
+part R-14C-2 R
+part R-13C-1 560OHM
+part R-13C-2 560OHM
+part D-13C-1 1N4151
+
+supply +24V printed +24V at each line driver
+supply -24V the ground symbols that carry the text (-24V) at pin 8 of each line driver
+
+note How wires pass between the two pages: by printed signal names and by the circled plug numbers.
+note 13C: only TELEDYNE is printed under the box, no 643-1. The type is taken from page 2, where a dashed line from 17C (643-1 TELEDYNE) leads to the texts 16C, 14C, 13C, and from the same drawn pins as 17C, 16C, 14C on this page. On the inferred line.
+inferred 13C
+note A buffer gate at the top of the page (pin 14 in, pin 13 out, MCL~ to MCL, type 8098): its position code is blotted and cannot be read on this page. Not written here; page 2 draws 17F 14 > 13 with the same names.
+note UARTs 10B, 10D, 7B, 7D: pin numbers that are blurred are left out. Left out: 10B pins 33, 32, 29, 28, 26, 23, 24 and 34 to 39; 10D pins 33, 30, 29, 28, 26, 23, 24 and 34 to 39; 7B pins 21, 33, 32, 28, 27, 26, 25, 23, 24 and 34 to 39; 7D pins 33, 32, 28, 26, 40, 25, 23, 24, 34 and 36 to 39. The page prints EOC0-3 "(No Connection)" at pin 24 and "Even Parity" at pin 39.
+note 4B: pins 7, 1 (to circle 20) and 12 (to circle 17) read; the other pins of 4B and all pins of 4C and 12A are blurred on this page and left out (page 2 draws them clearly).
+note 14E, 13E: the data pins that read are written; the outputs (9, 7, 6, 10) end open on this page with the text SEE TIMING LOGIC; address and strobe pins are blurred and left out.
+note 16E gates: 2 > 3 (to 17C), a gate with output 7 (to 16C), 10 > 9 (to 14C), a gate with input 4 (to 13C). The other pin of the second and fourth gate is blurred; page 2 draws 6 > 7 and 4 > 5.
+gate 16E/3 buffer 2>3
+gate 16E/9 buffer 10>9
+
+net MCL: 10B.21 10D.21 7D.21
+net BD5: 10B.31 10D.31 7B.31 7D.31
+net BD4: 10B.30 7B.30 7D.30 14E.15
+net BD6: 10D.32 14E.2
+net BD3: 7B.29 7D.29 13E.1
+net BD1: 10B.27 10D.27 7D.27
+net BD7: 14E.1
+net BD0: 13E.15
+net OCLK0: 10B.40
+net OCLK2: 10D.40
+net OCLK1: 7B.40
+net BBD14~: 7D.35
+net TBMT: 10B.22 10D.22 7B.22 7D.22
+net TDATA0: 10B.25 16E.2
+net TDATA2: 10D.25 16E.10
+net TDATA3: 16E.4
+net TDAT0~: 16E.3
+net TDAT1~: 16E.7
+net TDAT2~: 16E.9
+net TDAT3~: 13C.6
+note The wires from the 16E outputs to pin 6 of the line drivers carry no name on this page; the net names TDAT0~ to TDAT3~ are the names page 2 prints at the same 16E outputs. Pin 6 reads at 13C only; at 17C, 16C, 14C the number is a blot and is left out. 13C pin 6 is joined to the 16E gate with input 4, whose output number is blurred here; page 2 prints that gate as 4 > 5 with the output name TDAT3~.
+net INPUT: 4B.7
+net BD7~: 4B.1 P.20
+net BD5~: 4B.12 P.17
+net +5V: 17C.2 16C.2 14C.2 13C.2
+note Line drivers: each has +5V on pin 2, a diode from the pin 14 node to the node of the first circle, a resistor from +24V to the first circle, a resistor from the pin 14 node to the second circle, and pin 8 to the third circle and a ground symbol with the text (-24V). Circles: 17C 92 (LINE01), 93 (LINE02), 90; 16C 84, 85, 82; 14C 76, 77, 74; 13C 68, 69, 66. 17C is written on page 2.
+note Pin 14 reads at 14C; at 16C and 13C it is blurred and left out (the node is named after the resistor). Pin 8 is a blot at 16C, 14C and 13C and is left out; the circles 82, 74, 66 are on the -24V supply by the drawn wire.
+note 14C: no values are printed at its two resistors and its diode. The resistors are written R; the diode has no type and is not written as a part (it is drawn from the pin 14 node to the node of circle 76).
+net R-16C-2_1: R-16C-2.1 D-16C-1.1
+net P_84: P.84 D-16C-1.2 R-16C-1.2
+net P_85: P.85 R-16C-2.2
+net 14C_14: 14C.14 R-14C-2.1
+net P_76: P.76 R-14C-1.2
+net P_77: P.77 R-14C-2.2
+net R-13C-2_1: R-13C-2.1 D-13C-1.1
+net P_68: P.68 D-13C-1.2 R-13C-1.2
+net P_69: P.69 R-13C-2.2
+net +24V: R-16C-1.1 R-14C-1.1 R-13C-1.1
+net -24V: P.82 P.74 P.66
+

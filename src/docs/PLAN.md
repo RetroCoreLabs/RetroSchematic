@@ -109,7 +109,24 @@ run, G last.
   with no reading; 25 passes) gives the right pin at 1,638 of the 1,702 (96 %), from the
   picture alone, with no chip pin list to help. The labels are agent readings no person has
   checked (D1).
-- D6 open: into the program only if better on the kept-out cards and every test passes.
+- D6 waiting for Ronny. Done 2026-12-26: the program can read pin numbers with the network
+  when asked to (`PinNumberNet`, `WireReader.Read(..., pinNet)`,
+  `retroschematic read-wires --pin-net <net.onnx>`); without it nothing changes. Measured in
+  the wire reader on the 1,702 read pins of the kept-out pages (ten cards): digit by digit
+  936 right, 70 wrong, 696 open; with the network 1,424 right, 9 wrong, 269 open. Right
+  and wrong per card, digit by digit then network: 1001 27/2 and 50/0, 1009 111/12 and 217/1,
+  1012 120/9 and 171/0, 1013 99/9 and 186/0, 1018 24/4 and 28/0, 1032 138/13 and 223/0,
+  1036 33/5 and 54/8, 1049 140/6 and 184/0, 1055 212/9 and 270/0, 1057 32/1 and 41/0. Card
+  1036 has more wrong pins, so the network is not in `models/` and not the program's way of
+  reading (MORNING-QUESTIONS.md 25). Tried and not better: leaving ends with no digit-sized
+  ink without a number (1,328 right, 8 wrong, 366 open), and a second training of 40 passes
+  with the readings of the night as labels too (1,438 right, 15 wrong, 249 open). Settled
+  pins at ends where the readers wrote no number within 30 pixels: 6 digit by digit, 19 with
+  the network; most are pins the readers left out (enable pins tied at the bottom of a
+  chip), three repeat a pin that is read elsewhere on the part.
+  Seen on the way: only 13,415 of the 22,820 read pins have a wire end within 12 pixels; the
+  wire finder finds no end at the others, and that now loses more pins than the reading of
+  the numbers does.
 
 ### E. Cards started and not finished
 
@@ -117,7 +134,9 @@ run, G last.
   check` gives 0 problems on each. 1054 and 1066 are read in full but wait for chip types that
   are not printed (MORNING-QUESTIONS.md 18 and 20): reading check 15 and 25 problems, for
   those positions only; not written.
-- E2 open: types not readable on 1001 (16 selectors), 1097 (four inverters), 1121 (14 gate chips).
+- E2 waiting for Ronny: the types are not printed, so they are not settled from the drawing
+  (MORNING-QUESTIONS.md, the questions on cards 1001, 1097 and 1121). What the new chip type
+  network says of them is under C5, as a hint only.
 - E3 open. Done 2026-12-26: 7447 is made from TI TTL Data Book 1976 pages 7-22 to 7-28 and
   waits in `docs/card-readings/_agents/chips/7447.json` (MORNING-QUESTIONS.md 23). 7455: no
   maker's book lists a plain 7455, only 74H55, 74L55 and 74LS55; `74H55.json` exists
@@ -139,7 +158,8 @@ run, G last.
 - F3 waiting for Ronny (the same question). Read on 2026-12-26, a file per page, not written:
   1096 (prints C and D; 4 latch types differ), 1090 (prints V and F,G,H; each page alone 0
   problems), 1045 (two prints with other chip positions; problems of its own on each page).
-  1122 is being read.
+  1122 (page 1 draws the transmitter part of print B, page 2 the whole card as print D; ten
+  positions with no printed type, 131 problems for those).
 
 ### G. Later
 

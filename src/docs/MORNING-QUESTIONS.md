@@ -318,6 +318,13 @@ whole card; no wire passes from one page to the other.
   positions (page 1: 1A to 6D; page 2: 5A to 5E, 9A to 9E, 12A to 12E, 16A to 16E). The card
   file's placed chips mix the positions of both pages; no single card has all of them.
 
+A fourth card is another kind: card 1122 (4 AS current loop). Page 1 is "1122B TRANSMITTER
+PART" and draws the transmitter part only; page 2 is "1122.D" and draws the whole card. Where
+both draw the same wire, every pin that could be read agrees. Ten positions print no type and
+neither page has a parts list (3C, 1E, 3B, 1B, 6A, 7A, 10F, 19D, 19B; 13F reads 34702 or
+94702), so the reading check shows 131 problems for those positions; 643-1, 9334 and IM-6402
+have no chip file. It waits for the board photo like the cards of question 18.
+
 Done meanwhile: every page is read into a file of its own (`docs/card-readings/<card>/p01.txt`
 and `p02.txt`). Read alone, each page of 1090 checks with 0 problems; 1096 differs only in
 the four latch types; 1045 has problems of its own on each page (position 1A printed at two
@@ -328,3 +335,23 @@ written. No more cards with two pages are started until this is answered.
 Question: is the card the newest print, with the older print kept as a second source only?
 If yes, the reading tool gets a way to write a card from one chosen page, and the older
 page's reading stays beside it for comparing.
+
+## 25. The pin-number network reads far more pins right; one card has more wrong pins
+
+The wire reader can now read the number at a wire end with a network trained on the pin
+numbers of the card readings (`retroschematic read-wires --pin-net`; off unless asked for).
+On the 1,702 read pins of the pages kept out of training: today's digit by digit reading
+settles 936 right, 70 wrong and leaves 696 open; with the network 1,424 right, 9 wrong, 269
+open. Nine of the ten cards have fewer wrong pins or none. Card 1036 (line drivers drawn as
+large boxes with a drawing inside) has 8 wrong where it had 5, and 54 right where it had 33.
+The labels are pin numbers read by agents; a sample of 48 was looked at against the pages and
+none was wrong.
+
+Done meanwhile: the code path and its measuring option are in the program; the network file
+is in the work folder of the Linux machine (`pinnum-read.onnx`, 1.9 MB), not in `models/`,
+because the rule of the night was that no card may be worse.
+
+Question: put the network in `models/` and make it the wire reader's way of reading, with
+card 1036's kind of box looked at after? The tests that pin what the wire reader reads today
+get new numbers then.
+

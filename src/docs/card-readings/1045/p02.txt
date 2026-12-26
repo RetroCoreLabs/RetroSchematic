@@ -1,0 +1,184 @@
+# Card 1045 CDC 3000 CHANNEL X-MITTERS AND RECEIVERS FOR NORD (NORD-10), sheet 2A45.
+# Read from the page picture 1045-cdc-3000-channel-x-mitters-and-receivers-files/sources/2A45-p57.png (300 dpi) in enlarged tiles.
+# No signal names with a level digit are printed on this card: only H, +5V, -5V and circled plug numbers.
+block CDC_3000_CHANNEL_XMITTERS_AND_RECEIVERS
+page 2
+
+# ---- chips: no type is printed at any gate or line symbol; types from the parts list (5 pk 7408, 5 pk 75107, 10 pk MC75113L, 20 pk, 1 stk. 22 ohm, 2 stk VP5) ----
+part 9A 7408
+part 9B 7408
+part 9C 7408
+part 9D 7408
+part 9E 7408
+part 5A 75107
+part 5B 75107
+part 5C 75107
+part 5D 75107
+part 5E 75107
+part 12A MC75113L
+part 12B MC75113L
+part 12C MC75113L
+part 12D MC75113L
+part 12E MC75113L
+part 16A MC75113L
+part 16B MC75113L
+part 16C MC75113L
+part 16D MC75113L
+part 16E MC75113L
+part 1A-B VP5 1676 1855 213 126
+part 1C-D VP5 1677 2034 214 126
+part P NORD10-CARD-EDGE
+part R-9E-1 22OHM
+inferred 9A 9B 9C 9D 9E 5A 5B 5C 5D 5E 12A 12B 12C 12D 12E 16A 16B 16C 16D 16E
+note TWO DRAWINGS OF ONE CARD, NOT TWO PAGES OF ONE CIRCUIT. Page 1 (title block 2A45/I, last change line "Paafort pk.pos og term.nr 15.3.74") and page 2 (title block 2A45, one more change line "Pk.pos. og term.nr. endrett 15.11.74") draw the same circuit, wire for wire, with the same circled plug numbers, but with other chip positions (page 1: 1A-6D; page 2: 5A-5E, 9A-9E, 12A-12E, 16A-16E, 1A/B, 1C/D). No wire passes from one page to the other: there are no printed signal names, no page-to-page marks, and every circle number of page 1 is drawn again on page 2. Read together as one card, every plug pin and the positions 5A, 5B, 5C are in two different places: the check reports that, and it cannot be put right from the drawing. Which drawing fits the board is OPEN (page 2 carries the later date).
+note This page is faded: many small pin numbers are broken up. A number that could not be read is either worked out from the other printed pins of the SAME gate (inferred line, with a note) or left out (open line or a note). Nothing is taken from page 1.
+note Types: as on page 1, no type is printed at any AND gate, line driver or line receiver; each of the three symbol kinds fits one line of the parts list (7408, 75107, MC75113L; MC75113L has no catalogue file). All these parts are on the inferred line. VP5 is printed in the two converter boxes. The position is printed inside each AND gate box (9 over a letter) and over each driver and receiver.
+note The converters are printed 1A/B and 1C/D (one position over two rows); they are written 1A-B and 1C-D because a slash cannot stand in a part name here.
+note Receiver inputs: the + input carries pin 2 (or 11) and the - input pin 1 (or 12) as printed; the catalogue file 75107 calls pins 1 and 12 the non-inverting inputs. Written as printed.
+note The circled numbers are plug pins with no names printed: the plug is NORD10-CARD-EDGE with no connector line.
+
+# ---- AND gates ----
+gate 9A/3 and 1,2>3
+gate 9B/3 and 1,2>3
+gate 9D/3 and 1,2>3
+gate 9E/3 and 1,2>3
+gate 9C/6 and 4,5>6
+gate 9D/6 and 4,5>6
+gate 9E/6 and 4,5>6
+gate 9A/8 and 9,10>8
+gate 9B/8 and 9,10>8
+gate 9C/8 and 9,10>8
+gate 9D/8 and 9,10>8
+gate 9E/8 and 9,10>8
+gate 9A/11 and 12,13>11
+gate 9B/11 and 12,13>11
+gate 9C/11 and 12,13>11
+gate 9D/11 and 12,13>11
+gate 9E/11 and 12,13>11
+
+supply 1A-B_10 minus 5 V made by the DC/DC converter 1A/B (pins 10 and 15), printed "-5V for 5 X-mitters + 3 receivers (16A,16B,16C,16D,16E,5C,5B,5A)"
+supply 1C-D_10 minus 5 V made by the DC/DC converter 1C/D (pins 10 and 15), printed "-5V for 5 X-mitters + 2 receivers (12A,12B,12C,12D,12E,5D,5E)"
+
+# ---- transmitters ----
+net P_31: P.31 9B.12
+net P_34: P.34 9A.9
+net P_35: P.35 9B.1 9B.2
+net 9B_3: 9B.3 9B.13 9A.10
+net 9B_11: 9B.11 16B.3 16B.4 16B.5 16B.6
+net 9A_8: 9A.8 12A.3 12A.4 12A.5
+net P_56: P.56 16B.12
+net P_57: P.57 16B.11
+net P_60: P.60 12A.12
+net P_61: P.61 12A.11
+net P_36: P.36 9C.9
+net P_39: P.39 9B.9
+net P_40: P.40 9C.5 9C.4
+net 9C_6: 9C.6 9C.10 9B.10
+net 9C_8: 9C.8 12C.3 12C.4 12C.5 12C.6
+net 9B_8: 9B.8 12B.3 12B.4 12B.5 12B.6
+net P_64: P.64 12C.12
+net P_65: P.65 12C.11
+net P_68: P.68 12B.12
+net P_69: P.69 12B.11
+net P_41: P.41
+net P_44: P.44 9A.13
+net P_45: P.45 9A.1 9A.2
+net 9A_3: 9A.3 9A.12
+net 9C_11: 9C.11 16C.4 16C.5
+net 9A_11: 9A.11 16A.3 16A.4 16A.5
+net P_72: P.72 16C.12
+net P_73: P.73 16C.11
+net P_76: P.76 16A.12
+net P_77: P.77 16A.11
+net P_46: P.46 9D.9
+net P_49: P.49 9D.13
+net P_50: P.50 9D.1 9D.2
+net 9D_3: 9D.3 9D.10 9D.12
+net 9D_8: 9D.8 12D.3 12D.4 12D.5
+net 9D_11: 9D.11 16D.3 16D.4 16D.5 16D.6
+net P_80: P.80 12D.12
+net P_81: P.81 12D.11
+net P_84: P.84 16D.12
+net P_85: P.85 16D.11
+net P_51: P.51 9E.9
+net P_53: P.53 9E.13
+net P_54: P.54
+net 9E_3: 9E.3 9E.12
+net 9E_8: 9E.8 12E.3 12E.4 12E.5
+net 9E_11: 9E.11 16E.3 16E.4 16E.5
+net P_88: P.88 12E.12
+net P_89: P.89 12E.11
+net P_92: P.92 16E.12
+net P_93: P.93 16E.11
+open 9C.12 9C.13 9E.10 9E.1 9E.2
+inferred 9B.13 9A.10 9A.8 9C.9 9C.10 9C.8 9B.10 9C.6 9C.11 9D.10 9E.8 9E.12 9E.11 9E.3
+note Group 4, first gate 9D (circle 46, output to 12D): 9 and 8 read; the lower input reads 1 and a closed loop with a stroke under it (10, or a 12 run together). The 7408 gate with 9 and 8 has 10: 9D.10 is on the inferred line.
+note The five transmitter groups are wired as on page 1: first circle to the upper input of the first gate, second circle to the upper input of the second gate, third circle to both inputs (joined, dot on the bracket) of the third gate, whose output goes up to a dot on the lower input line of the second gate and on round the corner to the lower input of the first gate. The second circle line CROSSES that upright line with no dot (10 times close-up of all five crossings; the thickening at the crossing of circle 49 is far smaller than the real dot beside it): not joined. In the fifth group the upright line from the third gate is faded to a row of dots.
+note Group 1, first gate (circle 31, output to 16B): the letter in the box is faded and reads like S or 5; pins 12 (upper) and 11 (output) are clear, the lower input number is a blot. Of the letters A-E only B has that outline, the person who checked the box in the card file wrote 9B, and no other gate drawn as 9B uses pins 12, 13, 11. Written 9B; pin 13 is worked out from 12 and 11 of the same gate (the 7408 gate with 12 and 11 has 13). 9B.13 is on the inferred line. OPEN for a person: the letter.
+note Group 1, second gate 9A (circle 34, output to 12A): upper input 9 is clear; the lower input reads 1 and a broken digit, the output is a faded mark. The 7408 gate with pin 9 has 10 and 8: 9A.10 and 9A.8 are on the inferred line.
+note Group 2, first gate 9C (circle 36, output to 12C): all three numbers are broken: the upper input is one digit with a loop on top (reads 9), the lower input is 1 and a broken digit, the output is one small blot (reads 8). The only 7408 gate with a one-digit input, a two-digit input and a one-digit output is 9,10>8; the gate 12,13>11 of 9C is drawn in group 3 and 4,5>6 in this group. 9C.9, 9C.10 and 9C.8 are on the inferred line.
+note Group 2, second gate 9B (circle 39, output to 12B): 9 and 8 read; the lower input is 1 and a broken digit: 9B.10 on the inferred line. Third gate 9C (circle 40): 5 and 4 read, the output number is a blot: 9C.6 on the inferred line.
+note Group 3, first gate 9C (circle 41, output to 16C): both input numbers read 1 and a broken second digit, and it cannot be seen which is 12 and which is 13; the output reads as two faded strokes (11). The gate is 12,13>11 (the other 9C gates are drawn elsewhere and both inputs have two digits), so 9C.11 is on the inferred line, but the two inputs are on the open line: the wire from circle 41 goes to the upper one and the wire 9A_3 (output of the 9A gate at circle 45) to the lower one. Net P_41 holds the circle alone for that reason.
+note Group 5, first gate 9E (circle 51, output to 12E): the upper input reads 9, the output is a faded single digit (8 or 9), and the lower input PRINTS 12 (a clear 1 and 2 in a 16 times close-up). A 7408 gate with pin 9 has inputs 9 and 10; pin 12 of 9E is the lower input of the second gate of this group. The number is not written as 12 and not corrected to 10: 9E.10 is on the open line, and the wire 9E_3 that goes to it is written without it. 9E.8 is on the inferred line (from the 9 of the same gate). OPEN for a person.
+note Group 5, second gate 9E (circle 53, output to 16E): 13 reads; the lower input reads 1 and a broken 2, the output a 1 and a faded stroke: 9E.12 and 9E.11 are on the inferred line (the 7408 gate with 13). Third gate 9E (circle 54): the box and all three numbers are faded; the output mark reads like 3, the two input numbers cannot be read. The three other gates of 9E (9,10>8  12,13>11  4,5>6) are printed elsewhere on the page, which leaves 1,2>3: 9E.3 is on the inferred line; the two inputs, joined to each other and to circle 54, are on the open line and net P_54 holds the circle alone.
+note Line drivers: four input lines numbered 3, 4, 5, 6 joined by one upright bar with the AND output, outputs 12 (+) and 11 (-), pin 1 at the bottom to -5V, as on page 1. Input numbers that are too faded to read are left out (the line is drawn and joins the same bar): the fourth line of 12A, 16A, 12D, 12E and 16E, and the first and fourth line of 16C (the first reads like 7 or a 3 with the lower half gone).
+net 1A-B_10: 16A.1 16B.1 16C.1 16D.1 16E.1
+net 1C-D_10: 12A.1 12B.1 12C.1 12D.1 12E.1
+inferred 16A.1 16B.1 16C.1 16D.1 16E.1 12A.1 12B.1 12C.1 12D.1 12E.1
+note -5V at pin 1 of the ten drivers: the name is printed at two wires (the outputs of the two converters), but this page prints the positions fed by each: 1A/B "(16A,16B,16C,16D,16E,5C,5B,5A)" and 1C/D "(12A,12B,12C,12D,12E,5D,5E)". Pin 1 of each driver is put on the converter that names it; no wire is drawn, so these ten pins are on the inferred line. The -5V pins of the receivers 5A-5E are not drawn and not written.
+
+# ---- two single AND gates ----
+net P_26: P.26 9E.4 9E.5
+net P_27: 9E.6 P.27
+net P_28: P.28 9D.4 9D.5
+net P_29: 9D.6 P.29
+
+# ---- H ----
+net +5V: R-9E-1.1
+net H: R-9E-1.2 P.4 5A.5 5B.5 5B.8 5C.5 5C.8 5D.5 5D.8 5E.5
+inferred 5A.5 5C.8 5D.8
+note H: 22 ohm from a bar marked +5V to a dot with a diamond and the name H, and on to circle 4. H (no level digit) is printed at the bottom pin of each receiver and joined by name. The resistor has no printed name ("1 stk. 22 ohm" in the parts list); it is named R-9E-1 after the single 9E gate drawn under it.
+note Receiver bottom pins (to H), top to bottom: 5A first half a faded 5 (inferred line), 5A second half a faded round digit that reads 6 or 8 (left out: both are strobe pins of the 75107 file and nothing printed settles it); 5B: the half with pins 11, 12, 9 PRINTS 5 and the half with pins 2, 1, 4 PRINTS 8 (the catalogue file has 5 with output 4 and 8 with output 9; written as printed, both are on H); 5C 5 and a faded 8 (inferred line); 5D 5 and a faded 8 (inferred line); 5E 5, and at the second half only the top of a round digit (left out).
+
+# ---- receivers ----
+net P_58: P.58 5A.2
+net P_59: P.59 5A.1
+net P_32: 5A.4 P.32
+net P_62: P.62 5A.11
+net P_63: P.63 5A.12
+net P_33: 5A.9 P.33
+net P_66: P.66 5B.11
+net P_67: P.67 5B.12
+net P_37: 5B.9 P.37
+net P_70: P.70 5B.2
+net P_71: P.71 5B.1
+net P_38: 5B.4 P.38
+net P_74: P.74 5C.2
+net P_75: P.75 5C.1
+net P_42: 5C.4 P.42
+net P_78: P.78 5C.11
+net P_79: P.79 5C.12
+net P_43: 5C.9 P.43
+net P_82: P.82 5D.2
+net P_83: P.83 5D.1
+net P_47: 5D.4 P.47
+net P_86: P.86 5D.11
+net P_87: P.87 5D.12
+net P_48: 5D.9 P.48
+net P_90: P.90 5E.2
+net P_91: P.91 5E.1
+net P_52: 5E.4 P.52
+net P_94: P.94 5E.11
+net P_95: P.95 5E.12
+net P_55: 5E.9 P.55
+inferred P.86
+note The circle on the + input (pin 11) of the second 5D receiver reads 85 with a mark inside the last digit (a 6 with its left side faded). 85 is printed clearly at the circle on pin 11 of driver 16D, so this circle is not 85; it is written 86 and is on the inferred line.
+note No supply pins of the 7408, 75107 or MC75113L chips are drawn except pin 1 of the drivers; none are written.
+
+# ---- DC/DC converters ----
+net +5V: 1A-B.1 1A-B.24 1C-D.1 1C-D.24
+net 1A-B_10: 1A-B.10 1A-B.15
+net 1C-D_10: 1C-D.10 1C-D.15
+net GND: 1A-B.11 1A-B.14 1A-B.12 1A-B.13 1C-D.11 1C-D.14 1C-D.12 1C-D.13
+note 1A/B and 1C/D are drawn alike: pins 1 and 24 on the line down from the bar marked +5V (dots); pins 10 and 15 joined by a bracket to a diamond with the -5V text; pins 11 and 14 joined by a bracket, and pins 12 and 13 joined by a bracket, both to the upright line that ends in the ground symbol. The catalogue file VP5 has only pins 1, 10, 11 and 12; pins 24, 15, 14 and 13 are written as printed and the check reports them.
+note Parts list as printed on page 2: 5 pk 7408, 5 pk 75107, 10 pk MC75113L, 20 pk, 1 stk. 22 ohm, 2 stk VP5. The page draws 5 positions 9A-9E, 5 positions 5A-5E, 10 positions 12A-12E and 16A-16E, one resistor and two converters: the counts fit.

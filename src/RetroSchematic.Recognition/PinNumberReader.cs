@@ -57,11 +57,21 @@ namespace RetroSchematic.Recognition
         /// <param name="analyser">
         /// The page analyser, for its letter network.
         /// </param>
+        /// <param name="net">
+        /// The pin-number network, or null to read the digits one by one with the letter
+        /// network. With it, every end gets the network's reading of the whole number, also an
+        /// end where no digit-sized piece of ink was found: on the pages kept out of training
+        /// (2026-12-26, 1,702 read pins) that settled 96 more pins right and one more wrong
+        /// than leaving those ends with no number.
+        /// </param>
         /// <returns>
         /// One reading per wire end on a box, in the order of the wires and their ends.
         /// </returns>
-        public static List<PinNumberReading> Read(GreyImage page, WireFinding wires, PageAnalyser analyser)
+        public static List<PinNumberReading> Read(GreyImage page, WireFinding wires, PageAnalyser analyser, PinNumberNet? net = null)
         {
+            ArgumentNullException.ThrowIfNull(page);
+            ArgumentNullException.ThrowIfNull(wires);
+            ArgumentNullException.ThrowIfNull(analyser);
             // the page as the analyser reads it: contrast stretched, letters at the trained size
             GreyImage g = ImageOps.StretchContrast(page);
             double size = PageAnalyser.LetterSize(g);
@@ -113,7 +123,26 @@ namespace RetroSchematic.Recognition
                 at0 += n;
                 readings.Add(new PinNumberReading(picked[k].Wire, picked[k].End, n, chances));
             }
+            if (net != null)
+                ReadWhole(page, wires, net, readings);
             return readings;
+        }
+
+        // Replaces the reading of every end by the network's reading of the whole number. The
+        // pictures come from Crops, in the order of the readings.
+        private static void ReadWhole(GreyImage page, WireFinding wires, PinNumberNet net, List<PinNumberReading> readings)
+        {
+            List<byte[]> crops = Crops(page, wires);
+            List<char> sides = new(readings.Count);
+            for (int i = 0; i < readings.Count; i++)
+                sides.Add(wires.Wires[readings[i].Wire].Ends[readings[i].End].Side);
+            float[] chances = net.Chances(crops, sides);
+            for (int i = 0; i < readings.Count; i++)
+            {
+                float[] own = new float[PinNumberNet.Highest];
+                Array.Copy(chances, i * PinNumberNet.Highest, own, 0, PinNumberNet.Highest);
+                readings[i] = new PinNumberReading(readings[i].Wire, readings[i].End, own);
+            }
         }
 
         /// <summary>
@@ -134,6 +163,8 @@ namespace RetroSchematic.Recognition
         /// </returns>
         public static List<byte[]> Crops(GreyImage page, WireFinding wires)
         {
+            ArgumentNullException.ThrowIfNull(page);
+            ArgumentNullException.ThrowIfNull(wires);
             GreyImage g = ImageOps.StretchContrast(page);
             double size = PageAnalyser.LetterSize(g);
             double f = Math.Clamp(PageAnalyser.TargetLetterSize / size, 0.33, 3.0);
