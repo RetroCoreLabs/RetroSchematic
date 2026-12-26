@@ -169,3 +169,52 @@ Question: which of these should be settled from the board, and what should a rel
 
 The message of the change `647907a` says 168 placed chips got the type the drawing writes.
 63 of those, on 17 cards, were not saved by that run; they are saved now.
+
+## 16. The package folder in `nuget.config` is written with forward slashes now
+
+`src/nuget.config` named the RetroFrame package folder `..\..\localfeed`. On Linux that is not
+read as a path, so no build ran there. It is `../../localfeed` now, and on the Linux machine
+that folder is a link to the packages RetroCore's build already made. A Release build and both
+test suites ran on Linux with it.
+
+Done meanwhile: the GitHub builds set their own folder, so they do not show whether Windows
+takes the forward slashes.
+
+What the answer changes: if the first build on the Windows machine fails on that line, say so;
+the line then needs a form both systems read.
+
+## 17. A chip with two cases: the 75361 on card 1060
+
+The maker's page of the SN75361A (TI Interface Circuits Data Book 1974, printed 5-15) draws two
+cases: 14 pins (J or N: 1A on 3, E on 4, 2A on 5, GND 7, VCC2 8, 2Y 10, 1Y 12, VCC1 14) and 8
+pins (P: 1A on 1, E on 2, 2A on 3, GND 4, VCC2 5, 2Y 6, 1Y 7, VCC1 8). Card 1060 draws position
+16B-C with pins 1, 2, 3 as inputs, 5 on +13V, 6 and 7 as outputs and 8 on +5V: the 8-pin case.
+`catalog/chips/75361.json` has the 14-pin case, and a chip file holds one case.
+
+Done meanwhile: nothing written. Card 1060 is read (one problem in the reading check, this one)
+and not written into its card file.
+
+Options: (a) the chip file gets a list of cases, each with its own pin numbers, and a part in
+a card says which case it is: a change to the chip format and the card format, with the check,
+FORMAT.md, the schemas, the command, the MCP tool and tests; (b) a second chip file for the
+8-pin case, and the card writes the type with the case letter (75361P), marked as worked out
+because the drawing prints 75361 only.
+
+What the answer changes: which of the two is built; card 1060 is written right after.
+
+## 18. Cards read on 2026-12-26 (night) that wait for a chip type
+
+- Card 1068 (ACM I/O): position 14B prints no type. Its pins fit 8097 and 8098 alike; the
+  parts list has 8 pk 8097 and eight other boxes print 8097, and its total (29 pk) is one less
+  than the 30 positions drawn. The card file has 14B as 8097 with the comment "8097 written in
+  the box"; nothing is written in that box.
+- Card 1066 (4K MOS RAM module): 13A (fits 7402, 7428, 7433) and 5B (fits 7400, 7403, 7437,
+  7438) print no type, and the page has no parts list. 19A prints only the letter S under a
+  plain two-input box (74S00, 74S03, 74S37 and 74S38 have the same pins); the card file has it
+  as 74S00.
+
+Done meanwhile: both are read in full; the part lines of those positions are left out, so the
+reading check shows problems for them only, and neither card is written.
+
+Question: can the board photos settle these types?
+

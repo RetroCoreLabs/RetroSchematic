@@ -40,7 +40,7 @@ part 10B 7432
 part 14B 7451
 
 # ---- the card's plug (circled numbers 4 to 95) ----
-part P NORD10_CARD_PLUG
+part P NORD10-CARD-EDGE
 
 # ---- switch blocks (boxes with four numbered levers) ----
 part 1E SW-DIP-4
@@ -49,9 +49,6 @@ part 17E SW-DIP-4
 part 19E SW-DIP-4
 
 # ---- resistor packs ----
-part 1D RESISTOR_PACK
-part 19D RESISTOR_PACK
-part R-14A-1 RESISTOR_PACK_2.2K
 
 # ---- resistors, capacitors, straps (names as printed) ----
 part R1 2.2KOHM
@@ -61,7 +58,7 @@ part R4 150OHM
 part R5 150OHM
 part R6 150OHM
 part R7 100OHM
-part R8 RESISTOR
+part R8 R
 part R9 1KOHM
 part R10 1KOHM
 part C1 1000PF
@@ -138,13 +135,13 @@ note 16C (four 2-input NAND) and 14C (three inverters) are drawn with the top ed
 note Boxes: the four numbers after a part or gate are the box on the page picture (x y width height, pixels). 14A, 16A, 6D, 8D and 8C are each drawn as more than one box; the part line carries one box only (14A the CONTINUE half, 16A the LOAD half, 6D the IB0-IB3 box, 8D the IB12-IB15 box, 8C the box at circles 63 and 61). The 8C buffer gates carry no box.
 note 8C 7417 is drawn as three boxes of two buffers each, all marked 8C; the type is printed in each box.
 note 6D and 8D: the 8097 boxes on the right are not one chip per box. Box at IB0-IB3 is all 6D (pins 6,2,4,10 in, 7,3,5,9 out, enable printed 1). The box at IB4-IB7 is split by a line: the upper half is marked 6D 8097 (pins 14,12 in, 13,11 out, enable printed 15 on top), the lower half 8D 8097 (pins 6,4 in, 7,5 out, enable printed 15 below). The box at IB12-IB15 is 8D (pins 10,14,2,12 in, 9,13,3,11 out, enable printed 1). In the catalogue file 8097 pin 1 enables pins 2,4,6,10 and pin 15 enables pins 12,14; the drawing prints 15 under the half that holds 8D pins 6 and 4 and 1 over the box that holds 8D pins 14 and 12. All four enable pins are on WIB~, so nothing changes; written as printed.
-note P: no connector line is written. The only NORD-10 connector file, nord10-io-card-backplane, is the I/O device card plug and does NOT fit this card (there pins 10-55 are I/O bus lines and 6-9 the IDENT and GRANT chains; here pins 4-19 are IB0-IB15, 20-37 MR0-MR17, 44 MCL, 46-52 PIL). OPEN: a connector file for this card's position. The type NORD10_CARD_PLUG is a made name.
+note P: no connector line is written. The only NORD-10 connector file, nord10-io-card-backplane, is the I/O device card plug and does NOT fit this card (there pins 10-55 are I/O bus lines and 6-9 the IDENT and GRANT chains; here pins 4-19 are IB0-IB15, 20-37 MR0-MR17, 44 MCL, 46-52 PIL). OPEN: a connector file for this card's position. The plug is written NORD10-CARD-EDGE, the name for a card edge whose connector file is not known.
 
 # ---- panel push buttons CONTINUE and SINGLE INSTRUCTION (14A) ----
-net SWCON: P.67 R-14A-1.12 14A.4
-net SWCON~: P.69 R-14A-1.11 14A.2 14A.3
-net SWSING: P.71 R-14A-1.6 14A.12
-net SWSING~: P.73 R-14A-1.13 14A.13 14A.14
+net SWCON: P.67 14A.4
+net SWCON~: P.69 14A.2 14A.3
+net SWSING: P.71 14A.12
+net SWSING~: P.73 14A.13 14A.14
 net STR: 14A.5 14A.11 16A.5 16A.11
 net H: R8.2 14A.1 14A.15 16A.1 16A.15
 net +5V: R8.1
@@ -158,10 +155,10 @@ note R8 has no value printed. It goes from +5V to the diamond H; H is the wire b
 note 14A_10 crosses the SINST~ wire with no dot: not joined. 10A_10 crosses the vertical wire of 18C_6 and the SINGLE wire with no dot: not joined; it runs down to 12B pin 4.
 
 # ---- push buttons LOAD and RESTART (16A) ----
-net SWLOAD: P.83 P.82 R-14A-1.1 16A.4
-net SWLOAD~: P.85 P.84 R-14A-1.2 16A.2 16A.3
-net SWREST: P.87 R-14A-1.14 16A.12
-net SWREST~: P.89 R-14A-1.15 16A.13 16A.14
+net SWLOAD: P.83 P.82 16A.4
+net SWLOAD~: P.85 P.84 16A.2 16A.3
+net SWREST: P.87 16A.12
+net SWREST~: P.89 16A.13 16A.14
 net 16A_7: 16A.7 18A.5
 net 16A_9: 16A.9 18A.2
 note Circles joined by a drawn line, two names on one wire: 82 (TWC2~) with 83 (SWLOAD1); 84 (TWC3~) with 85 (SWLOAD~); 90 (TW13~) with 91 (SWMCL~); 70 (TW7~) with 55 (TRR~); 72 (DECODE~) with 81 (SWDEC~); 47 (TR2~) with 68 (TW6~).
@@ -170,7 +167,7 @@ note 16A: outputs 6 and 10 are not drawn; the nc pins come from the catalogue fi
 
 # ---- STOP / RUN ----
 net SW_STOP~: P.65 R7.1
-net 16C_10: R7.2 R-14A-1.10 C7.1 16C.10
+net 16C_10: R7.2 C7.1 16C.10
 net GND: C7.2
 net MSTOP~: 14C.10 16C.9
 net 16C_8: 16C.8 6A.13
@@ -197,14 +194,14 @@ note The wire from the 18C pin 8 joint down to 18B pin 9 crosses the 18A pin 8 -
 note The wires at circles 49 (TR9~) and 54 (TRA~), at 51 (TR0~), at 8C pins 2/4 (MDRY~), at 4A pins 11/13 (MCL~) and at IB8~, IB9~, IB12~, IB13~ on the right each have an empty diamond on a branch: the mark of a name used elsewhere on the page. At IB10~ and IB11~ the same branch is drawn with a hook and no diamond.
 
 # ---- ENTER / DEPOSIT / SET ADDRESS / DECODE ----
-net SWENT~: P.75 R-14A-1.3 14B.13
+net SWENT~: P.75 14B.13
 net RC3: P.76 12A.11 14B.10
 net 12A_10: 12A.10 14B.1
-net SWDEP~: P.77 R-14A-1.7 14B.9
+net SWDEP~: P.77 14B.9
 net 14B_8: 14B.8 12A.9
 net EXAM+DEP~: 12A.8 12B.12
-net SWSETA~: P.79 R-14A-1.5 12B.10
-net SWDEC~: P.81 R-14A-1.4 P.72
+net SWSETA~: P.79 12B.10
+net SWDEC~: P.81 P.72
 note 12A pin 8 wire is printed (EXAM+DEP)~. The SWSETA~ wire is printed SET ADDRESS~ where it reaches 12B pin 10: one wire, two names.
 
 # ---- LOAD and RESTART latches ----
@@ -265,9 +262,9 @@ net 6A_2: 6A.2 16C.2
 net 16C_1: R6.2 C6.1 16C.1
 net GND: C6.2
 net SWMCL~: P.91 P.90 R2.1
-net 16C_13: R2.2 C2.1 R-14A-1.8 16C.13
+net 16C_13: R2.2 C2.1 16C.13
 net IMINH~: P.74 R3.1
-net 16C_12: R3.2 C3.1 R-14A-1.9 16C.12
+net 16C_12: R3.2 C3.1 16C.12
 net GND: C2.2 C3.2 P.92 P.94
 net 14C_13: R4.2 C4.1 14C.13
 net GND: C4.2
@@ -317,22 +314,22 @@ net TR10~: P.53 8A.10
 net 8A_8: 8A.8 6B.13
 net 6A_10: 6A.10 6B.12
 net WIB~: 6B.11 6D.1 6D.15 8D.15 8D.1 12D.1 12D.15
-net 6E_3: 1E.8 1D.2 6E.3
-net 6E_13: 1E.7 1D.3 6E.13
-net 6E_6: 1E.6 1D.4 6E.6
-net 6E_10: 1E.5 1D.5 6E.10
-net 8E_13: 3E.8 1D.1 8E.13
-net 8E_3: 3E.7 1D.13 8E.3
-net 8E_6: 3E.6 1D.12 8E.6
-net 8E_10: 3E.5 1D.11 8E.10
-net 12E_3: 17E.8 19D.1 12E.3
-net 12E_13: 17E.7 19D.2 12E.13
-net 12E_6: 17E.6 19D.3 12E.6
-net 12E_10: 17E.5 19D.4 12E.10
-net 14E_3: 19E.8 19D.10 14E.3
-net 14E_13: 19E.7 19D.11 14E.13
-net 14E_6: 19E.6 19D.12 14E.6
-net 14E_10: 19E.5 19D.13 14E.10
+net 6E_3: 1E.8 6E.3
+net 6E_13: 1E.7 6E.13
+net 6E_6: 1E.6 6E.6
+net 6E_10: 1E.5 6E.10
+net 8E_13: 3E.8 8E.13
+net 8E_3: 3E.7 8E.3
+net 8E_6: 3E.6 8E.6
+net 8E_10: 3E.5 8E.10
+net 12E_3: 17E.8 12E.3
+net 12E_13: 17E.7 12E.13
+net 12E_6: 17E.6 12E.6
+net 12E_10: 17E.5 12E.10
+net 14E_3: 19E.8 14E.3
+net 14E_13: 19E.7 14E.13
+net 14E_6: 19E.6 14E.6
+net 14E_10: 19E.5 14E.10
 net GND: 1E.1 1E.2 1E.3 1E.4 3E.1 3E.2 3E.3 3E.4 17E.1 17E.2 17E.3 17E.4 19E.1 19E.2 19E.3 19E.4
 net GND: 6E.15 8E.15 12E.15 14E.15
 net 6E_4: 6E.4 6D.6
@@ -362,8 +359,8 @@ net IB7~: 8D.5 P.18
 net IB14~: 8D.3 P.12
 net IB15~: 8D.11 P.16
 note 1E, 3E, 17E, 19E: four levers numbered 1-4 each, all drawn open. Left ends all on a ground rail; right end of lever k on the line to the multiplexer: 1E levers 1-4 to 6E pins 3, 13, 6, 10; 3E to 8E pins 13, 3, 6, 10; 17E to 12E pins 3, 13, 6, 10; 19E to 14E pins 3, 13, 6, 10. The drawing prints lever numbers only. The switch pins are placed by the catalogue rule (lever k = pin k and pin 9-k), pin k on the ground end; which end is which pin is NOT read, so every switch pin is on the inferred line.
-note 1D and 19D: dashed boxes with the position over them, each holding eight resistors in two groups of four under a +5V bar. No value and no type printed. The number printed at the line end of each resistor is taken as the pack pin: 1D pins 2, 3, 4, 5 on the lines of 6E pins 3, 13, 6, 10 and pins 1, 13, 12, 11 on the lines of 8E pins 13, 3, 6, 10; 19D pins 1, 2, 3, 4 on the lines of 12E pins 3, 13, 6, 10 and pins 10, 11, 12, 13 on the lines of 14E pins 3, 13, 6, 10. The +5V end has no pin number, so no pin is written for it. OPEN: the pack type and its common pin.
-note R-14A-1 is a made name for the fifteen 2,2k pull-ups to +5V on the panel switch lines. Each has a small number at its line end, 1 to 15, each number once (12, 11, 6, 13 at 14A; 3, 7, 5, 4 at the ENTER, DEPOSIT, SET ADDRESS and DECODE lines; 1, 2, 14, 15 at 16A; 10 at 16C pin 10; 8 at 16C pin 13; 9 at 16C pin 12). That is read as one resistor pack with these pins; that it is one pack is worked out, not printed, and the page prints no position for it. The +5V end has no number (pin 16 would be the guess; not written). OPEN: position, type and common pin of the pack. R1 2,2k at circle 95 has its own name and no number: a single resistor.
+note 1D and 19D: dashed boxes with the position over them, each holding eight resistors in two groups of four under a +5V bar. No value and no type printed. No part is written for them. The number printed at the line end of each resistor: 1D pins 2, 3, 4, 5 on the lines of 6E pins 3, 13, 6, 10 and pins 1, 13, 12, 11 on the lines of 8E pins 13, 3, 6, 10; 19D pins 1, 2, 3, 4 on the lines of 12E pins 3, 13, 6, 10 and pins 10, 11, 12, 13 on the lines of 14E pins 3, 13, 6, 10. The +5V end has no pin number, so no pin is written for it. OPEN: the pack type and its common pin.
+note No part is written for the fifteen 2,2k pull-ups to +5V on the panel switch lines. Each has a small number at its line end, 1 to 15, each number once (12, 11, 6, 13 at 14A; 3, 7, 5, 4 at the ENTER, DEPOSIT, SET ADDRESS and DECODE lines; 1, 2, 14, 15 at 16A; 10 at 16C pin 10; 8 at 16C pin 13; 9 at 16C pin 12). They look like one resistor pack; that is not printed, and the page prints no position for it, so no part is written. The +5V end has no number (pin 16 would be the guess; not written). OPEN: position, type and common pin of the pack. R1 2,2k at circle 95 has its own name and no number: a single resistor.
 note 74157 pins: pin 1 (select) of 6E, 8E, 12E, 14E is TR9~; pin 15 (strobe) of each is drawn to a ground symbol. The number of the A input stands at the short wire from the L name, the number of the B input at the switch line under it.
 
 # ---- circles with a name and no wire ----
@@ -394,3 +391,4 @@ note No supply pins of the chips are drawn on this page; none are written.
 inferred 1E.1 1E.2 1E.3 1E.4 1E.5 1E.6 1E.7 1E.8 3E.1 3E.2 3E.3 3E.4 3E.5 3E.6 3E.7 3E.8
 inferred 17E.1 17E.2 17E.3 17E.4 17E.5 17E.6 17E.7 17E.8 19E.1 19E.2 19E.3 19E.4 19E.5 19E.6 19E.7 19E.8
 inferred R9.1 R10.1
+note Resistor packs are NOT parts in this reading (rule: a pack with no type printed is left out and described). The numbers printed at their line ends, and the net each line reaches: 1D: 1 on 8E_13, 2 on 6E_3, 3 on 6E_13, 4 on 6E_6, 5 on 6E_10, 11 on 8E_10, 12 on 8E_6, 13 on 8E_3. 19D: 1 on 12E_3, 2 on 12E_13, 3 on 12E_6, 4 on 12E_10, 10 on 14E_3, 11 on 14E_13, 12 on 14E_6, 13 on 14E_10. The fifteen 2,2k pull-ups (no reference printed; small numbers 1 to 15 at their line ends): 1 on SWLOAD, 2 on SWLOAD~, 3 on SWENT~, 4 on SWDEC~, 5 on SWSETA~, 6 on SWSING, 7 on SWDEP~, 8 on 16C_13, 9 on 16C_12, 10 on 16C_10, 11 on SWCON~, 12 on SWCON, 13 on SWSING~, 14 on SWREST, 15 on SWREST~.

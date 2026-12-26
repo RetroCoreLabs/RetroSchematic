@@ -492,7 +492,10 @@ namespace RetroSchematic.Desktop.Tests
             // the wheel zooms the picture, dragging moves it, Fit shows it all
             Avalonia.Threading.Dispatcher.UIThread.RunJobs();
             double inPanel = picture.Zoom;
-            Avalonia.Point over = picture.TranslatePoint(new Avalonia.Point(60, 60), w)!.Value;
+            // the middle of the picture, not a fixed point: how high the picture is after the bar was
+            // dragged depends on the text heights of the machine (2026-12-26: 58 pixels on a Linux
+            // machine, so the point 60, 60 lay under the picture and the wheel reached nothing)
+            Avalonia.Point over = picture.TranslatePoint(new Avalonia.Point(picture.Bounds.Width / 2, picture.Bounds.Height / 2), w)!.Value;
             w.MouseWheel(over, new Avalonia.Vector(0, 1));
             Assert.That(picture.Zoom, Is.EqualTo(inPanel * 1.2).Within(1e-9));
             w.MouseDown(over, MouseButton.Left);

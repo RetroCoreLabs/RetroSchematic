@@ -4,6 +4,103 @@ Outstanding work only. Finished items are deleted.
 
 **Next:** chips and wires on every card, step 1 (the section just below). Open questions for Ronny are in [MORNING-QUESTIONS.md](MORNING-QUESTIONS.md).
 
+## Night work list (started 2026-12-26)
+
+The work list of the night session on the Linux machine. Each line is open, done (with the date
+and what was measured) or waiting for Ronny (the question is in
+[MORNING-QUESTIONS.md](MORNING-QUESTIONS.md)). Order: A, B, then E and F by agents while C and D
+run, G last.
+
+### A. Faults first
+
+- A1 done 2026-12-26: both suites on the Linux machine. Model tests: 2157 passed, 23 skipped,
+  0 failed (the skipped ones need KiCad, Logisim, Icarus, Verilator or Yosys, which are not
+  installed there, or are measuring runs started by hand). Window tests: 180 passed, 1 failed:
+  `ReviewWindowTests.ListPickAcceptRejectFix_AndSave` turned the wheel at the fixed point
+  60, 60 of the chip picture, and on that machine the picture is 58 pixels high after the bar
+  is dragged, so the point lay under it. The test now uses the middle of the picture and
+  passes there. The GitHub runs of the pushes up to `5845b89` are all green.
+- A2 done 2026-12-26: `nuget.config` names the package folder `../../localfeed` with forward
+  slashes (Linux did not read the backslashes as a path). A plain Release build of the
+  solution on Linux: 0 warnings, 0 errors. Not tried on Windows (MORNING-QUESTIONS.md 16).
+- A3 waiting for Ronny: the maker's page (TI Interface Circuits Data Book 1974, printed 5-15)
+  has two cases, 14 pins (J or N) and 8 pins (P), and card 1060 draws the 8-pin one pin for
+  pin. The chip format holds one case per file. How a second case is stored is a format
+  decision (MORNING-QUESTIONS.md 17); card 1060 waits for it.
+- A4 done 2026-12-26: the chip file is right. TI TTL Data Book 1976 page 7-271 prints pin 1 B0,
+  2 A0, 23 A1, 22 B1, 21 A2, 20 B2, 19 A3, 18 B3, as `catalog/chips/74181.json` has them. Card
+  1001 puts its lines named B on the chip's A inputs; that is the card, written as drawn.
+- A5 done 2026-12-26: `chip_pins` in `tools/card-readings.py` takes a revision (8820A) from the
+  `revisions` list of the part's file, the same rule as `ChipCatalog.Resolve`. All readings
+  that were at 0 problems are still at 0 (1012, 1019, 1041, 1042, 1074, 1103, 1105 use one).
+  Seen on the way, not changed: the reading check does not look up a pin on an `nc` line in
+  the chip file (card 1054 writes pin 15 of a 14-pin file there and no problem is listed).
+- A6 done 2026-12-26: reading of card 1121: the plug is `NORD10-CARD-EDGE`, R8 is `R`, and the
+  three resistor packs are no longer parts (31 pins taken out of the nets; a note lists each
+  printed number and the net its line reaches). `SW-DIP-4` is a FORMAT.md name and stays.
+  Reading check: 0 problems. The card still waits for its 14 gate chip types.
+- A7 done 2026-12-26: the seven values of the box in `SymbolBoxTests.cs` stand one per line;
+  `dotnet format --verify-no-changes` on that file ends with 0.
+- A8 waiting for Ronny: `McpHttpServer.cs` in the top folder shows as deleted on the Linux
+  machine. Not touched.
+
+### B. Records
+
+- B1 open: the open points of cards 1001 to 1067 into MORNING-QUESTIONS.md.
+- B2 open: this page's "Chips and wires on every card" section still says 4 cards are drawn;
+  HANDOVER.md: card 1097's reading check gives 56 problems, cards 1002 and 1034 are in no list.
+
+### C. Chip type network (`typenet.py`, a new network `types-B`)
+
+- C1 done 2026-12-26 on the Linux machine: types-A 162 known, 103 right, sure 41, right 41 (as
+  in HANDOVER.md). A new training run of 25 passes: 171 known, 166 right, sure 140, right 139
+  (HANDOVER.md has sure 133, right 132 from the other machine).
+- C2 open: look at the one sure answer that is wrong.
+- C3 open: prove that the script's shrink gives the program's pixels, or make it so.
+- C4 open: into the program only if no kept-out card is worse and every test passes.
+- C5 open: what it says about the untyped chips of 1097 and 1121, as a hint for Ronny only.
+
+### D. Pin-number network (`pinnum.py`)
+
+- D1 open: check a sample of the `pins.tsv` lines against the drawings; write down the error count.
+- D2 done 2026-12-26: `pinnum.py --readings docs/card-readings --heldout
+  tools/recognition/data/review-heldout.json` does all four.
+- D3 done 2026-12-26: 166 NORD-10 cards, 25,027 wire ends.
+- D4 done 2026-12-26 (the readings of 64 cards, 21,646 pin lines): 13,089 have a wire end of
+  the same part within 12 pixels. Of the rest, 5,517 have no wire end within 30 pixels though
+  the part has other ends, 2,830 are on a part the wire reader found no end for at all, 744
+  have an end 12 to 30 pixels away. So the wire reader finds no end at about 4 of 10 read
+  pins: that loss is bigger than the misread numbers. Worst cards: 1074 (1 of 182), 1008,
+  1002, 1020, 1018.
+- D5 done 2026-12-26: on the 1,702 read wire ends of the kept-out pages the wire reader
+  settles 936 right, 70 wrong and leaves 696 open. The network trained on the other pages
+  (13,089 read labels less the kept-out ones, plus the wire reader's sure labels on cards
+  with no reading; 25 passes) gives the right pin at 1,638 of the 1,702 (96 %), from the
+  picture alone, with no chip pin list to help. The labels are agent readings no person has
+  checked (D1).
+- D6 open: into the program only if better on the kept-out cards and every test passes.
+
+### E. Cards started and not finished
+
+- E1 open: read again 1054, 1055, 1058, 1062, 1066.
+- E2 open: types not readable on 1001 (16 selectors), 1097 (four inverters), 1121 (14 gate chips).
+- E3 open: missing chip and part files: 7447, 7455, a crystal, 2N4921, the MRRQ1BR relay,
+  switch blocks, and MORNING-QUESTIONS.md section 5.
+
+### F. New cards
+
+- F1 open: one-page cards 1068, 1071, 1074, 1075, 1081, 1089, 1120, and 1002 and 1034.
+- F2 open: the reading tool writes cards with more than one page.
+- F3 open: the 25 two-page cards, the 4 three-page cards and 1108.
+
+### G. Later
+
+- G1 waiting for Ronny: the boxes of the 63 partly checked cards (MORNING-QUESTIONS.md,
+  question 6: does a check by an AI session count).
+- G2 open: retrain the symbol finder from the checked boxes.
+- G3 open: the ND-100 source books in the sibling repositories, only if ND-100 pages are trained.
+- G4 open: start the Web page workflow so the web viewer shows the new cards.
+
 ## Chips and wires on every card (Ronny, 2026-12-25)
 
 The goal: as many controller cards as possible with a complete drawing, chips and wires, read

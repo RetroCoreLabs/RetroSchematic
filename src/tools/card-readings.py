@@ -98,16 +98,25 @@ def chip_pins(ctype):
     """{pin number: role} from the catalogue, the file used, or (None, None)."""
     if ctype in _pincache:
         return _pincache[ctype]
-    names = [ctype]
+    # (file name, True when the file must name this exact type in its `revisions` list)
+    names = [(ctype, False)]
+    # a revision of a part (8820A, 74LS163A) has no file of its own: it is a set in the
+    # `revisions` list of the part's file, and that set never changes the pins
+    # (catalog/chips/FORMAT.md, Revisions; the same rule as ChipCatalog.Resolve). Only one
+    # upper-case ASCII letter after a digit counts.
+    if len(ctype) >= 3 and ctype[-1] in 'ABCDEFGHIJKLMNOPQRSTUVWXYZ' and ctype[-2].isdigit():
+        names.append((ctype[:-1], True))
     m = FAMILY.match(ctype)
     if m:
-        names.append('74' + m.group(2))
-        names.append('74S' + m.group(2))
+        names.append(('74' + m.group(2), False))
+        names.append(('74S' + m.group(2), False))
     found = (None, None)
-    for nm in names:
+    for nm, revision in names:
         p = os.path.join(CHIPS, nm + '.json')
         if os.path.exists(p):
             d = json.load(open(p, encoding='utf-8'))
+            if revision and not any(r.get('part') == ctype for r in d.get('revisions', [])):
+                continue
             found = ({int(x['pin']): x.get('role', '') for x in d['pins'] if str(x['pin']).isdigit()}, nm)
             break
     _pincache[ctype] = found

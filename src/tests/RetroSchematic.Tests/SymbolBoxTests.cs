@@ -28,7 +28,13 @@ namespace RetroSchematic.Tests
 
         private static SymbolBox Chip15B() => new()
         {
-            Source = 1, X = 2219, Y = 1081, Width = 92, Height = 418, Kind = "chip", Score = 0.909,
+            Source = 1,
+            X = 2219,
+            Y = 1081,
+            Width = 92,
+            Height = 418,
+            Kind = "chip",
+            Score = 0.909,
         };
 
         private static string WithBoxes(string boxesJson)

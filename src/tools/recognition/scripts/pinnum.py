@@ -17,18 +17,70 @@ so no gate label was left and nothing independent says how the network does on t
 the letter network cannot read. It is not in the program. With pin numbers checked by a
 person (the pin boxes of cards 1002 and 3094) as labels, this script is the place to go on.
 
-Usage: pinnum.py <folder> <out.onnx> [epochs]
+With --readings the labels are the pin numbers an agent read on the drawing (the pins.tsv
+files of docs/card-readings/<card>/: source index from 0, x, y, part, pin). A line is matched
+to the nearest wire end of the same part on the same page, at most MATCH pixels away; a line
+with no such end is counted and left out. These labels do not come from the wire reader, so
+they measure it: for the ends on the pages kept out, the script prints how many the wire
+reader settled right, settled wrong and left open, next to the network's score.
+
+With --heldout the pages kept out are the ones of tools/recognition/data/review-heldout.json
+(the same pages every training keeps out), not every eighth card. Cards 1050 and 3207 hold the
+test pages (2A50 page 64, SCSI sheets 6, 13 and 21): they are never trained on, whatever the
+list says.
+
+Usage: pinnum.py <folder> <out.onnx> [epochs] [--readings <docs/card-readings>]
+                 [--heldout <review-heldout.json>] [--only-read]
+  --only-read   train on the read labels alone (default: read labels, and the wire reader's
+                own sure labels on the pages that have no reading)
 """
-import csv, glob, os, random, sys
+import csv, glob, json, os, random, sys
 import numpy as np
 import torch, torch.nn as nn, torch.nn.functional as F
 
 W, H, NC = 64, 48, 40
 SIDES = "LRTB"
+MATCH = 12          # pixels: how far a pins.tsv point may lie from the wire end it labels
+NEVER = {"1050", "3207"}  # the cards with the test pages: never trained on
+# trains on the graphics card when this PyTorch can use one; DEVICE=cpu (or cuda) sets it by hand
+DEV = os.environ.get("DEVICE") or ("cuda" if torch.cuda.is_available() else "cpu")
 
 
-def load(folder):
-    xs, ys, kinds, cards = [], [], [], []
+def read_labels(readings, card, rows):
+    """{row index: pin} from the card's pins.tsv, and how many of its lines found no wire end."""
+    path = os.path.join(readings, card, "pins.tsv")
+    if not os.path.isfile(path):
+        return None, 0
+    ends = {}
+    for i, r in enumerate(rows):
+        ends.setdefault((int(r["source"]), r["part"]), []).append((int(r["x"]), int(r["y"]), i))
+    label, taken, lost = {}, {}, 0
+    for line in open(path, encoding="utf-8"):
+        f = line.rstrip("\n").split("\t")
+        if len(f) != 5 or not f[4].isdigit():
+            continue
+        src, x, y, part, pin = int(f[0]) + 1, int(f[1]), int(f[2]), f[3], int(f[4])
+        best, bi = MATCH * MATCH + 1, -1
+        for ex, ey, i in ends.get((src, part), []):
+            d = (ex - x) * (ex - x) + (ey - y) * (ey - y)
+            if d < best:
+                best, bi = d, i
+        # one wire end takes one label: the nearest line wins, the other is counted as lost
+        if bi < 0 or (bi in taken and taken[bi] <= best):
+            lost += 1
+            continue
+        if bi in taken:
+            lost += 1
+        taken[bi] = best
+        label[bi] = pin
+    return label, lost
+
+
+def load(folder, readings=None, only_read=False):
+    """The labelled wire ends: crops with side, pins, label kinds, cards, the page of each
+    (card, source), and for a read label what the wire reader itself settled there (0 = open)."""
+    xs, ys, kinds, cards, pages, settled = [], [], [], [], [], []
+    lines = lost_all = 0
     for tsv in sorted(glob.glob(os.path.join(folder, "*.tsv"))):
         card = os.path.basename(tsv)[:-4]
         rows = list(csv.DictReader(open(tsv, encoding="utf-8"), delimiter="\t"))
@@ -70,10 +122,32 @@ def load(folder):
             if left[0] == out and side in in_sides: continue
             if left[0] != out and side in out_sides: continue
             label[open_[0]] = (left[0], "gate")
+        read, lost = read_labels(readings, card, rows) if readings else (None, 0)
+        if read is not None:
+            # a card with a reading: its read labels only, the wire reader's own are not used
+            lines += len(read) + lost; lost_all += lost
+            label = {i: (pin, "read") for i, pin in read.items()}
+        elif only_read:
+            label = {}
         for i, (pin, kind) in label.items():
             if 1 <= pin <= NC:
                 xs.append((crops[i], SIDES.index(rows[i]["side"]))); ys.append(pin - 1); kinds.append(kind); cards.append(card)
-    return xs, ys, kinds, cards
+                pages.append((card, int(rows[i]["source"])))
+                ok = rows[i]["pin"] != "0" and rows[i]["loop"] == "0"
+                settled.append(int(rows[i]["pin"]) if ok else 0)
+    if readings:
+        print("pins.tsv lines", lines, "matched to a wire end", lines - lost_all, "no wire end within", MATCH, "px:", lost_all)
+    return xs, ys, kinds, cards, pages, settled
+
+
+def held_pages(path):
+    """The (card, source) pages review-heldout.json keeps out."""
+    out = set()
+    for p in json.load(open(path, encoding="utf-8-sig"))["pages"]:
+        if p["heldOut"]:
+            name, src = p["page"].rsplit("#", 1)
+            out.add((os.path.basename(name).split("-")[0], int(src)))
+    return out
 
 
 class Net(nn.Module):
@@ -107,35 +181,54 @@ def tensor(items, train):
 
 
 def main():
-    folder, out = sys.argv[1], sys.argv[2]
-    epochs = int(sys.argv[3]) if len(sys.argv) > 3 else 20
+    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    opts = sys.argv[1:]
+    def opt(name):
+        return opts[opts.index(name) + 1] if name in opts and opts.index(name) + 1 < len(opts) else None
+    readings, heldout, only_read = opt("--readings"), opt("--heldout"), "--only-read" in opts
+    args = [a for a in args if a not in (readings, heldout)]
+    folder, out = args[0], args[1]
+    epochs = int(args[2]) if len(args) > 2 else 20
     random.seed(1); torch.manual_seed(1)
-    xs, ys, kinds, cards = load(folder)
+    xs, ys, kinds, cards, pages, settled = load(folder, readings, only_read)
     names = sorted(set(cards))
-    held = set(names[::8])  # every eighth card is kept out of training
-    tr = [i for i in range(len(xs)) if cards[i] not in held]
-    te = [i for i in range(len(xs)) if cards[i] in held]
-    print("samples", len(xs), "sure", kinds.count("sure"), "gate", kinds.count("gate"), "cards", len(names), "held out", len(held), "train", len(tr), "test", len(te))
-    net = Net(); opt = torch.optim.Adam(net.parameters(), 1e-3)
-    sched = torch.optim.lr_scheduler.CosineAnnealingLR(opt, epochs)
+    if heldout:
+        hp = held_pages(heldout)
+        is_held = [pages[i] in hp or cards[i] in NEVER for i in range(len(xs))]
+    else:
+        held = set(names[::8]) | NEVER  # every eighth card is kept out of training
+        is_held = [cards[i] in held for i in range(len(xs))]
+    tr = [i for i in range(len(xs)) if not is_held[i]]
+    te = [i for i in range(len(xs)) if is_held[i]]
+    KINDS = ("sure", "gate", "read")
+    print("samples", len(xs), " ".join("%s %d" % (k, kinds.count(k)) for k in KINDS), "cards", len(names),
+          "held-out cards", len({cards[i] for i in te}), "train", len(tr), "test", len(te), "device", DEV)
+    # the wire reader itself on the read labels kept out: the number the network has to beat
+    rd = [i for i in te if kinds[i] == "read"]
+    if rd:
+        right = sum(1 for i in rd if settled[i] == ys[i] + 1)
+        none = sum(1 for i in rd if settled[i] == 0)
+        print("wire reader on the %d read ends kept out: right %d, wrong %d, left open %d" % (len(rd), right, len(rd) - right - none, none))
+    net = Net().to(DEV); opt_ = torch.optim.Adam(net.parameters(), 1e-3)
+    sched = torch.optim.lr_scheduler.CosineAnnealingLR(opt_, epochs)
     for ep in range(epochs):
         net.train(); random.shuffle(tr); tot = 0
         for s in range(0, len(tr), 128):
             b = tr[s:s + 128]
             # a gate label counts three times: those are the numbers the letter network missed
-            w = torch.tensor([3.0 if kinds[i] == "gate" else 1.0 for i in b])
-            loss = (F.cross_entropy(net(tensor([xs[i] for i in b], True)), torch.tensor([ys[i] for i in b]), reduction="none") * w).mean()
-            opt.zero_grad(); loss.backward(); opt.step(); tot += loss.item() * len(b)
+            w = torch.tensor([3.0 if kinds[i] == "gate" else 1.0 for i in b], device=DEV)
+            loss = (F.cross_entropy(net(tensor([xs[i] for i in b], True).to(DEV)), torch.tensor([ys[i] for i in b], device=DEV), reduction="none") * w).mean()
+            opt_.zero_grad(); loss.backward(); opt_.step(); tot += loss.item() * len(b)
         sched.step()
-        net.eval(); ok = {"sure": 0, "gate": 0}; n = {"sure": 0, "gate": 0}
+        net.eval(); ok = {k: 0 for k in KINDS}; n = {k: 0 for k in KINDS}
         with torch.no_grad():
             for s in range(0, len(te), 512):
                 b = te[s:s + 512]
-                p = net(tensor([xs[i] for i in b], False)).argmax(1).tolist()
+                p = net(tensor([xs[i] for i in b], False).to(DEV)).argmax(1).tolist()
                 for i, v in zip(b, p):
                     n[kinds[i]] += 1; ok[kinds[i]] += int(v == ys[i])
-        print(f"epoch {ep + 1} loss {tot / max(1, len(tr)):.3f} held-out sure {ok['sure']}/{n['sure']} gate {ok['gate']}/{n['gate']}", flush=True)
-    net.eval()
+        print(f"epoch {ep + 1} loss {tot / max(1, len(tr)):.3f} held-out " + " ".join("%s %d/%d" % (k, ok[k], n[k]) for k in KINDS), flush=True)
+    net.eval().cpu()
     torch.onnx.export(net, torch.zeros(1, 5, H, W), out, input_names=["x"], output_names=["logits"],
                       dynamic_axes={"x": {0: "n"}, "logits": {0: "n"}}, opset_version=17)
     print("wrote", out)
