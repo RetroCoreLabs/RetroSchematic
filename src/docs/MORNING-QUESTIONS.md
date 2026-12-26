@@ -68,7 +68,40 @@ Ronny checks them in the window.
 such box is marked, so it can be told apart, left out of a training round, or looked over
 later. Done the same day: the mark itself (`checkedBy` on a review box, written by the MCP
 tools, shown in the app's list, `review-finish --person-only`; `docs/CARD-LIBRARY.md`, "Who
-checked a box"). NOT done yet: the checking of the boxes on the 63 cards.
+checked a box").
+
+**Ronny, 2026-12-26: "Three cards first".** An AI session checks three cards, Ronny looks at
+them in the app, and only then are the others started. The three are done and saved, every
+box marked `an AI session, 2026-12-26`, and every box was looked at as its own cut-out:
+
+| Card | Boxes | The finder's boxes | Added |
+|---|---|---|---|
+| `sheets/nord-10/1304-nordcom-74-sgb.rsc` | 80 | 14: 2 moved into place, 12 rejected | 31 chips, 35 gates |
+| `sheets/nord-10/1162-channel-data-driver.rsc` | 51 | 30: 26 moved into place, 4 rejected | 2 chips, 19 gates |
+| `sheets/nord-10/1156-smd-unit-control.rsc` | 51 | 43: 38 moved into place, 5 rejected | 6 chips, 2 gates |
+
+Time, by the stamps of the work files: about 5 minutes for card 1304 (the tools for the work
+were made in that time too) and about 2 and a half minutes for the other two together. Left
+after these three: 62 cards with 1,743 chip boxes and 4,763 gate boxes (cards 1050 and 1125
+are among them; card 1050 stays unchecked, it is the measuring page).
+
+What Ronny should look at on the three cards:
+
+- 1304: the drawing's gates need three 7400 packs (4A, 2E, 18A), but the 7400 and 7402 counts
+  in the parts list are cut off by the page edge, and the total of 39 leaves 4 packs for the
+  5 that 7400 and 7402 need together. The code of the two spare gates is smudged; 18A is
+  worked out from the pin numbers. The place of the 75361 is read as 4DE.
+- 1304: 7492A, 7493A and 2102-1 have no chip file by that name, so those boxes have a place
+  and a note but no type.
+- 1162: 26LS31 and 26LS32 have no chip file, so the 38 driver and receiver boxes have a place
+  and a note but no type.
+- 1156: the types of the gates, the 74123 and the line drivers and receivers come from the
+  parts list. 16B is taken as the 75108 because its symbol has the double line and the other
+  three receiver packs do not.
+
+**Ronny, 2026-12-26, on training: "Both, measured apart".** Later one round on the boxes a
+person checked and one on all checked boxes, both measured on the same kept-out pages; the
+better one is offered to Ronny with its numbers. NOT done yet.
 
 ## 7. A name that can be read two ways
 

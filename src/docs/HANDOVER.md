@@ -226,8 +226,11 @@ In short:
   caller says a person made the check, shown in the app's list and by `list_review_boxes`;
   a person's own verdict in the app takes it away; `review-finish --person-only` (and
   `review_finish` with `personOnly`) leaves marked boxes out of a training round
-  (`docs/CARD-LIBRARY.md`, "Who checked a box"). **Not done: the checking itself**, the boxes of
-  the 63 partly checked cards (`docs/MORNING-QUESTIONS.md` 6).
+  (`docs/CARD-LIBRARY.md`, "Who checked a box"). Ronny's next answer: "Three cards first". Cards
+  1304, 1162 and 1156 are checked by an AI session (182 boxes, all marked); **the other 62
+  cards wait until Ronny has looked at those three** (`docs/MORNING-QUESTIONS.md` 6).
+- Training after that: "Both, measured apart" (Ronny, 2026-12-26): one round on a person's
+  checks only, one on all checks, same kept-out pages, the better one offered with its numbers.
 - `models/types-A.onnx` and `types-A.txt` stay (Ronny, 2026-12-26).
 - Chip and part files still missing: a crystal (cards 1021, 1027, 1097), 2N4921 (1060),
   MRRQ1BR relay (1107), switch blocks, MC75113L (1045), 643-1, 9334 and IM-6402 (1122), and

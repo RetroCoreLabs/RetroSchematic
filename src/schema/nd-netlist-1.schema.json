@@ -1765,6 +1765,10 @@
             "type": "string",
             "description": "on a chip or gate box only: who read its code and type and when"
           },
+          "checkedBy": {
+            "type": "string",
+            "description": "On a checked box only, and only when the check was not made by a person in the app: who made it and the day (an AI session, 2026-12-26)."
+          },
           "text": {
             "type": "string",
             "description": "For a pin or code box: the text in it."

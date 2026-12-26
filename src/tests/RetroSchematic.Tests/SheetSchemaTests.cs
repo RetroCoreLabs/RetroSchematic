@@ -6,9 +6,11 @@
 
 using System.Collections.Generic;
 using System.IO;
+using System.Reflection;
 using System.Text;
 using System.Text.Json;
 using System.Text.Json.Nodes;
+using System.Text.Json.Serialization;
 using Json.Schema;
 using NUnit.Framework;
 using RetroSchematic.Model;
@@ -53,6 +55,24 @@ namespace RetroSchematic.Tests
             Assert.That(problems.ToString(), Is.Empty);
             Assert.That(versions[1], Is.GreaterThan(0), "a version 1 file is checked too (the demo sheet)");
             Assert.That(versions[3], Is.GreaterThan(0));
+        }
+
+        [Test]
+        public void EverySchema_KnowsEveryFieldOfAReviewBox([Values(1, 2, 3)] int version)
+        {
+            // Twice a field was added to ReviewBox and not to the schemas (readBy, then checkedBy),
+            // and nothing failed until the first card carried it. The class is the list to hold the
+            // schema to; the reader writes its names in camel case (NetlistReader).
+            JsonNode schema = JsonNode.Parse(File.ReadAllText(Path.Combine(Schemas, "nd-netlist-" + version + ".schema.json")))!;
+            JsonObject known = schema["properties"]!["reviewBoxes"]!["items"]!["properties"]!.AsObject();
+            List<string> missing = new();
+            foreach (PropertyInfo field in typeof(ReviewBox).GetProperties())
+            {
+                string name = JsonNamingPolicy.CamelCase.ConvertName(field.Name);
+                if (!field.IsDefined(typeof(JsonIgnoreAttribute)) && !known.ContainsKey(name))
+                    missing.Add(name);
+            }
+            Assert.That(missing, Is.Empty);
         }
 
         [Test]

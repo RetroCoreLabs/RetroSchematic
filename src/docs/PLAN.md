@@ -179,8 +179,9 @@ run, G last.
 
 ### G. Later
 
-- G1 waiting for Ronny: the boxes of the 63 partly checked cards (MORNING-QUESTIONS.md,
-  question 6: does a check by an AI session count).
+- G1 waiting for Ronny: the boxes of the cards not checked yet. Ronny's answers: a check by an
+  AI session counts but is marked; three cards first. Cards 1304, 1162 and 1156 are done
+  2026-12-26; the other 62 wait for Ronny's look at them (MORNING-QUESTIONS.md, question 6).
 - G2 done 2026-12-26 on Ronny's answer: round R001 is `models/det-L3.onnx`; on the 2A50 page the finds went from 432 to 376 (chips 19 to 25, gates 74 to 71). Before the answer it read: waiting for Ronny. Done 2026-12-26: one round (`retroschematic review-finish`, R001,
   2,000 steps, 23 minutes with the graphics card; 193 training pages, 23 kept out). On the
   kept-out pages, the finder in the program then the round's: chips 306 and 380 of 417 found,
