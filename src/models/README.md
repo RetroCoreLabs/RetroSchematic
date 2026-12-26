@@ -112,3 +112,14 @@ horizontal lines. Weights: `z = -5.835 - 6.460 * (spread - 0.1346) / 0.0401 + 3.
 - 2.878) / 1.092`; a page is CAD when `z > 0`. Trained on the Binder, I/O-system (hand) and
 ND-120 (CAD) pages; it called every NORD-10 page hand-drawn and every SCSI page CAD, which it
 was not trained on.
+
+## Rounds trained from the checked boxes
+
+Written by `scripts/reviewround.py` (src/docs/manual-verify.md). Numbers are on the held-out pages
+(`tools/recognition/data/review-heldout.json`), counted only against the boxes the finder made and a
+person checked: a missed chip nobody added is in no count. A round's model is not used by the app
+until the owner says so (MCP `review_use_model`).
+
+| Round | Date | Training pages | Held-out pages | Old chip F1 | New chip F1 | Old gate F1 | New gate F1 | Old pin number F1 | New pin number F1 | Old code F1 | New code F1 | Model |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| R001 | 2026-12-26 | 193 | 23 | 0.560 (306/417, 370 extra) | 0.823 (380/417, 126 extra) | 0.615 (624/825, 581 extra) | 0.883 (768/825, 146 extra) | - | - | - | - | candidate, not in use |

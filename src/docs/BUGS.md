@@ -55,6 +55,25 @@ Every later window test in the same run then fails in about 1 ms with "The given
 So one real failure shows up as 15 or more failures. Only the first failure in the list is
 the real one.
 
+**Seen again on 2026-12-26, without picture saving (open).** On the Linux machine, with the
+machine's load average between 55 and 75 from other work, a plain run of the window tests
+(`dotnet test tests/RetroSchematic.Desktop.Tests -c Release`, no `RETROSCHEMATIC_PANEL_PNG`)
+did not end: 70 minutes, one thread with 63 minutes of processor time. The same test program
+passed three times that night in 14 to 31 minutes at a load of 20 to 40. Four stack reports
+(`dotnet-stack report`) all show the test thread in the `Dispatcher.RunJobs` call that
+`Avalonia.Headless.NUnit` makes after a test method (`AvaloniaTestMethodCommand.ExecuteTestMethod`),
+running `DefaultRenderLoop.TimerTick` and `MediaContext.Render` into
+`SchematicCanvas.Render` / `DrawSheet` (`SheetSession.TraceOf`), over and over. So a signal
+was traced, each drawn frame asked for the next one (`NextPulseFrame`), and on the loaded
+machine a new frame was always waiting before `RunJobs` found the queue empty. A run with
+the test names shown stopped after two tests, and the third,
+`BlockWindowTests.Tab_CentresTheViewOnEachPlaceOfTheTracedSignal`, run alone at a load
+average of 70 did not end in 150 seconds: it traces a signal and ended with the pulse
+running. That test now switches the pulse off before it ends (`canvas.TracePulse = false`)
+and passes alone in 19 seconds at a load of 58. Still open: every other window test that ends
+with a traced signal can stop the same way on a loaded machine; a fix for all of them is to
+switch the pulse off for the whole test program and keep one test of the pulse itself.
+
 ## B2 - tag diamonds on the front connector rows had pieces missing (fixed)
 
 **What happened.** The diamonds (tags) beside the front connector rows (F.81 .. F.95) were drawn

@@ -102,6 +102,13 @@ namespace RetroSchematic.Desktop.Tests
             Assert.That(first, Does.StartWith("At ").And.Contain("(DEQL_1)"));
             canvas.RaiseEvent(new Avalonia.Input.KeyEventArgs { RoutedEvent = Avalonia.Input.InputElement.KeyDownEvent, Key = Avalonia.Input.Key.Tab });
             Assert.That(w.FindControl<TextBlock>("StatusText")!.Text, Is.Not.EqualTo(first), "the next place");
+
+            // The traced signal pulses: each drawn frame asks for the next one. The test program
+            // runs every waiting job after a test method, and on a heavily loaded machine a new
+            // frame was always waiting, so that never ended (docs/BUGS.md B1, 2026-12-26: this
+            // test alone ran until it was stopped, at a load average of 70). Nothing here looks
+            // at the pulse, so it is switched off before the test ends.
+            canvas.TracePulse = false;
         }
 
         [AvaloniaTest]

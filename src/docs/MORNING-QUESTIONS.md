@@ -355,3 +355,24 @@ Question: put the network in `models/` and make it the wire reader's way of read
 card 1036's kind of box looked at after? The tests that pin what the wire reader reads today
 get new numbers then.
 
+## 26. A training round of the symbol finder from the checked boxes: much better on the kept-out pages
+
+`retroschematic review-finish` was run once on the Linux machine (round R001, 2,000 steps,
+23 minutes with the graphics card): 193 training pages, 23 pages kept out, with 4,429 chip
+and 9,043 gate boxes as things to find and 1,469 rejected boxes. On the kept-out pages the
+finder in the program finds 306 of 417 chips with 370 extra boxes and 624 of 825 gates with
+581 extra; the round's finder finds 380 of 417 chips with 126 extra and 768 of 825 gates with
+146 extra (gate kind right at 678 where it was 612). The line is in `models/README.md`.
+
+Most of the checked boxes were checked by AI sessions, not by a person (question 6 asks
+whether such a check counts), and the count is only against boxes that were checked: a
+symbol nobody boxed is in no count.
+
+Done meanwhile: the round's finder is in the work folder of the Linux machine
+(`review/rounds/R001/det-R001.onnx` under `~/recog-work`), marked "candidate, not in use". The
+round added the pages it had not seen before to `tools/recognition/data/review-heldout.json`
+(98 lines, by the list's fixed rule; no earlier decision changed).
+
+Question: put round R001 in use (`review_use_model`)? The tests that pin what the finder in
+the program finds get new numbers then.
+

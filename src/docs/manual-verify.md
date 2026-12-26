@@ -171,7 +171,9 @@ What `review_finish` does, in order:
    Accepted, fixed and added boxes become things to find. A kind (chip, gate) counts on a page only
    when **every** box of that kind on that page is checked. On such a page, rejected boxes are
    taught as "nothing here". A page with a kind half done is left out for that kind.
-3. **Keeps the held-out pages apart.** 28 of the 245 pages are never trained on. They are
+3. **Keeps the held-out pages apart.** 28 of the 245 pages are never trained on (34 of 343
+   since 2026-12-26, when a round first ran with the cards imported after the list was made;
+   their pages were added by the same rule). They are
    only measured on, and they are the same every round. The list is in
    `src/tools/recognition/data/review-heldout.json`. It was decided once (2026-11-30) by a fixed
    rule: always sheet 2A50, plus about one page in ten picked by a hash of the page's name, not

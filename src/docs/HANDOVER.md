@@ -8,7 +8,10 @@ Work in progress, handed from one machine to another. Everything needed is in th
    2158 model tests passed and 23 skipped (they need KiCad, Logisim, Icarus, Verilator or
    Yosys, which are not installed there, or are measuring runs started by hand), 181 window
    tests passed. The GitHub runs of every push were read; the one that failed (Docs site,
-   point 8) is green again.
+   point 8) is green again. On a heavily loaded machine a window test that ends with a traced
+   signal can run without end (`docs/BUGS.md`, B1): one such test is put right, the others
+   are not; run the window suite with a time limit and with test names shown
+   (`--logger "console;verbosity=normal"`) to see where it stands.
 2. The readings of every card are in `docs/card-readings/<card>/`. Read and NOT written into
    card files: 1001, 1060, 1097, 1121, 1074, 1054, 1066, 1068, 1034, and the cards with two
    pages 1096, 1090, 1045, 1122. Each waits for an answer from Ronny
@@ -26,8 +29,9 @@ Work in progress, handed from one machine to another. Everything needed is in th
    working tree. That is not from this work; leave it alone and ask Ronny.
 6. Three networks are trained and measured, and NOT in the program: the chip type network
    (`typenet.py`, question 21), the pin-number network (`pinnum.py`, question 25; the program
-   can use one when asked to, `retroschematic read-wires --pin-net`), and nothing was done
-   to the symbol finder. See "Training the networks".
+   can use one when asked to, `retroschematic read-wires --pin-net`), and one round of the
+   symbol finder from the checked boxes (R001, question 26: 380 of 417 chips found on the
+   kept-out pages where the finder in use finds 306). See "Training the networks".
 7. The cards with two pages read so far are two prints of the whole card, not two halves
    (question 24). No more of them are started until Ronny says which print a card follows.
 8. A new `.md` file must be added to git (`git add`) BEFORE `python -I docs-site/gen_site.py`
@@ -194,8 +198,8 @@ In short:
 - Waiting for Ronny (the questions are in `docs/MORNING-QUESTIONS.md`): the second case of
   the 75361 (17), the chip types that are not printed (18, 20), which print a two-page card
   follows (24), the 7455 of card 1092 (22), the 7447 chip file (23; it waits in
-  `docs/card-readings/_agents/chips/7447.json`), the two networks (21, 25), whether a check by
-  an AI session counts for the boxes of the partly checked cards.
+  `docs/card-readings/_agents/chips/7447.json`), the three networks (21, 25, 26), whether a
+  check by an AI session counts for the boxes of the partly checked cards.
 - Chip and part files still missing: a crystal (cards 1021, 1027, 1097), 2N4921 (1060),
   MRRQ1BR relay (1107), switch blocks, MC75113L (1045), 643-1, 9334 and IM-6402 (1122), and
   the list in `docs/MORNING-QUESTIONS.md` section 5. `VP5.json` lacks pins 13, 14, 15 and 24,

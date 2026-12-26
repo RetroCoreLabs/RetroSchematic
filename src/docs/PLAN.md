@@ -20,6 +20,12 @@ run, G last.
   60, 60 of the chip picture, and on that machine the picture is 58 pixels high after the bar
   is dragged, so the point lay under it. The test now uses the middle of the picture and
   passes there. The GitHub runs of the pushes up to `5845b89` are all green.
+- A1b done 2026-12-26, with a part left open: at a load average of 55 to 75 the window suite
+  did not end (70 minutes). `BlockWindowTests.Tab_CentresTheViewOnEachPlaceOfTheTracedSignal`
+  ended with its traced signal still pulsing, and the jobs run after the test never ran out
+  (four stack reports; the test alone did not end in 150 seconds). The test switches the
+  pulse off before it ends; the suite then passed, 181 of 181, at a load of 40 to 65. Other
+  tests that end with a traced signal can stop the same way: `docs/BUGS.md`, B1.
 - A2 done 2026-12-26: `nuget.config` names the package folder `../../localfeed` with forward
   slashes (Linux did not read the backslashes as a path). A plain Release build of the
   solution on Linux: 0 warnings, 0 errors. Not tried on Windows (MORNING-QUESTIONS.md 16).
@@ -165,9 +171,15 @@ run, G last.
 
 - G1 waiting for Ronny: the boxes of the 63 partly checked cards (MORNING-QUESTIONS.md,
   question 6: does a check by an AI session count).
-- G2 open: retrain the symbol finder from the checked boxes.
-- G3 open: the ND-100 source books in the sibling repositories, only if ND-100 pages are trained.
-- G4 open: start the Web page workflow so the web viewer shows the new cards.
+- G2 waiting for Ronny. Done 2026-12-26: one round (`retroschematic review-finish`, R001,
+  2,000 steps, 23 minutes with the graphics card; 193 training pages, 23 kept out). On the
+  kept-out pages, the finder in the program then the round's: chips 306 and 380 of 417 found,
+  370 and 126 extra; gates 624 and 768 of 825 found, 581 and 146 extra. Not in use
+  (MORNING-QUESTIONS.md 26).
+- G3 not needed: no ND-100 page was trained on this night, so the source books were not
+  opened.
+- G4 done 2026-12-26: the Web page workflow was started by hand on commit `0f28ced` and
+  ended with success.
 
 ## Chips and wires on every card (Ronny, 2026-12-25)
 

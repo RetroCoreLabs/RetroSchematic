@@ -130,7 +130,11 @@ namespace RetroSchematic.Tests
             Assert.That(File.Exists(file), Is.True, file);
             using JsonDocument d = JsonDocument.Parse(File.ReadAllText(file));
             JsonElement pages = d.RootElement.GetProperty("pages");
-            Assert.That(pages.GetArrayLength(), Is.EqualTo(245));
+            // 245 pages when the list was made (2026-11-30). The first training round run on a
+            // machine that had the cards imported after that day (round R001, 2026-12-26) wrote
+            // their 98 pages into the list by the same rule, 6 of them held out: 343 and 34.
+            // No earlier line changed; the loop below proves every line still follows the rule.
+            Assert.That(pages.GetArrayLength(), Is.EqualTo(343));
             ReviewHeldOut fresh = ReviewHeldOut.Load(Path.Combine(_root, "none.json"));
             int held = 0;
             for (int i = 0; i < pages.GetArrayLength(); i++)
@@ -143,7 +147,7 @@ namespace RetroSchematic.Tests
                 if (stored)
                     held++;
             }
-            Assert.That(held, Is.EqualTo(28));
+            Assert.That(held, Is.EqualTo(34));
         }
 
         [Test]
