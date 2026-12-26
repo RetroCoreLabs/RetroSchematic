@@ -46,7 +46,10 @@ run, G last.
 
 ### B. Records
 
-- B1 open: the open points of cards 1001 to 1067 into MORNING-QUESTIONS.md.
+- B1 done 2026-12-26: `tools/card-readings.py open-points <folders>` lists what a reading left
+  for a person; [card-readings/OPEN-POINTS.md](card-readings/OPEN-POINTS.md) is its output for
+  all 75 read cards (769 lines). MORNING-QUESTIONS.md 19 points at it and names the kinds of
+  point that come back on most cards.
 - B2 open: this page's "Chips and wires on every card" section still says 4 cards are drawn;
   HANDOVER.md: card 1097's reading check gives 56 problems, cards 1002 and 1034 are in no list.
 
@@ -55,14 +58,41 @@ run, G last.
 - C1 done 2026-12-26 on the Linux machine: types-A 162 known, 103 right, sure 41, right 41 (as
   in HANDOVER.md). A new training run of 25 passes: 171 known, 166 right, sure 140, right 139
   (HANDOVER.md has sure 133, right 132 from the other machine).
-- C2 open: look at the one sure answer that is wrong.
-- C3 open: prove that the script's shrink gives the program's pixels, or make it so.
-- C4 open: into the program only if no kept-out card is worse and every test passes.
-- C5 open: what it says about the untyped chips of 1097 and 1121, as a hint for Ronny only.
+- C2 done 2026-12-26: with the exact shrink (C3) and a new run of 25 passes, types-B knows
+  171 of the 172 kept-out boxes, gets 162 right, is sure at 131 and right at 130. The one sure
+  and wrong answer is card 1041, 2A: checked as 8123 ("written 8123"), the network says 74157
+  at 99.6 %. Both are four two-way selectors drawn as the same box; only the written type
+  tells them apart (MORNING-QUESTIONS.md 21).
+- C3 done 2026-12-26: `typenet.py` shrinks with its own `resize_area`, the same sums in the
+  same order as `ImageOps.ResizeArea`; `typenet.py shrink 600` holds it against a line-for-line
+  copy of the C# loops on 600 boxes: 0 pictures differ. (torch's area shrink, used before,
+  gives other pixels.) With the exact shrink types-A scores 105 right of 162, sure 43, all 43
+  right. The network file is now saved as one file (the exporter made a second `.data` file).
+- C4 waiting for Ronny: not in the program. Card by card on the kept-out cards no card is
+  worse (right, types-A then types-B: 1026 39 and 54, 1041 32 and 42, 1042 28 and 51, 1056 5
+  and 11, 1057 1 and 4), but one sure answer is wrong where types-A has none, and the tests
+  `TypeGuesserTests` and `ReaderQualityTests` pin types-A's numbers
+  (MORNING-QUESTIONS.md 21).
+- C5 done 2026-12-26, hints only, nothing written into a card. A shape tells the kind of gate,
+  not the family or the output kind (7400, 7403, 7437 and 7438 can be drawn alike), so none of
+  this settles a type. What types-B says of the boxes with no printed type:
+  1097: 13D 7414 (five boxes, all 1.00); 3C, 9A, 15C 7404 (0.94 to 1.00). That fits the parts
+  list (3 pk 7404, 1 pk 7414).
+  1121: 6A, 12A 7404; 14C 7414; 8A, 6B, 10C, 18B 7400; 16C 74132; 10A 7402; 8B, 10B 7432;
+  18A 7410; 18C 7420; 14B 7450 (0.7) or 7451 (0.3).
+  1054: 14A 74132 (0.96, 0.98, 0.69), the bar shape; 16B 74174 (0.92), neither printed 74114
+  nor 74118. 1066: 13A 7402, 5B 7400, 19A 7400. 1068: 14B 8097 (0.95). 1034: 12B 7400,
+  14B 7438. 1001: the 16 selectors 74151 at 0.5 to 0.9 (8D: 7485 at 0.55); 74251 is not a
+  type the network knows, so this says nothing on 74151 against 74251.
 
 ### D. Pin-number network (`pinnum.py`)
 
-- D1 open: check a sample of the `pins.tsv` lines against the drawings; write down the error count.
+- D1 done 2026-12-26, by the night session and not by a person: 48 lines drawn at random from
+  the 22,820 `pins.tsv` lines of all read cards, each point drawn over its page and looked at.
+  No number is wrong. 5 of the 48 are blotted prints that fit the number written (1061 12C.4,
+  1009 10C.6, 1092 8D.2, 1011 4D.15, 1001 13E.14). 46 points lie on the wire end at the
+  outline; 2 lie on the outline a few pixels beside the wire (1081 9B.15, 1080 4B.13). With 0
+  wrong in 48 the share of wrong numbers can still be up to about 6 in 100.
 - D2 done 2026-12-26: `pinnum.py --readings docs/card-readings --heldout
   tools/recognition/data/review-heldout.json` does all four.
 - D3 done 2026-12-26: 166 NORD-10 cards, 25,027 wire ends.
@@ -82,16 +112,28 @@ run, G last.
 
 ### E. Cards started and not finished
 
-- E1 open: read again 1054, 1055, 1058, 1062, 1066.
+- E1 done 2026-12-26: 1055, 1058 and 1062 are read (0 problems) and written; `retroschematic
+  check` gives 0 problems on each. 1054 and 1066 are read in full but wait for chip types that
+  are not printed (MORNING-QUESTIONS.md 18 and 20): reading check 15 and 25 problems, for
+  those positions only; not written.
 - E2 open: types not readable on 1001 (16 selectors), 1097 (four inverters), 1121 (14 gate chips).
-- E3 open: missing chip and part files: 7447, 7455, a crystal, 2N4921, the MRRQ1BR relay,
-  switch blocks, and MORNING-QUESTIONS.md section 5.
+- E3 open. Done 2026-12-26: 7447 is made from TI TTL Data Book 1976 pages 7-22 to 7-28 and
+  waits in `docs/card-readings/_agents/chips/7447.json` (MORNING-QUESTIONS.md 23). 7455: no
+  maker's book lists a plain 7455, only 74H55, 74L55 and 74LS55; `74H55.json` exists
+  (MORNING-QUESTIONS.md 22). Still missing: a crystal, 2N4921, the MRRQ1BR relay, switch
+  blocks, and MORNING-QUESTIONS.md section 5.
 
 ### F. New cards
 
-- F1 open: one-page cards 1068, 1071, 1074, 1075, 1081, 1089, 1120, and 1002 and 1034.
+- F1 done 2026-12-26: 1002, 1071, 1075, 1081, 1089 and 1120 are read (0 problems) and
+  written; `retroschematic check` gives 0 problems on each. 1074 is read (0 problems) and not
+  written: the card file has 2A as 74151 and the drawn pins fit 74161
+  (MORNING-QUESTIONS.md 20). 1068 (14 problems) and 1034 (16 problems) wait for chip types
+  that are not printed (MORNING-QUESTIONS.md 18). Both suites after the nine cards were
+  written: 2157 model tests passed and 23 skipped, 181 window tests passed.
 - F2 open: the reading tool writes cards with more than one page.
-- F3 open: the 25 two-page cards, the 4 three-page cards and 1108.
+- F3 open: the 25 two-page cards, the 4 three-page cards and 1108. Started 2026-12-26 with
+  1045, 1090, 1096 and 1122 (one reading file per page, one `pins.tsv`).
 
 ### G. Later
 

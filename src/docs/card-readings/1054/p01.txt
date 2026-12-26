@@ -1,6 +1,6 @@
-# Card 1054 PANEL CONTROL 2 (NORD-10), sheet 2A54, revision 1054/VI, one drawing page (book page 68).
+# Card 1054 PANEL CONTROL 2 (NORD-10), sheet 2A54, one drawing page (book page 68), title block 1054/VI.
 # Read from the page picture 1054-panel-control-2-files/sources/2A54-p68.png (300 dpi) in enlarged tiles.
-# Names: the small 0 after a name is written as a tilde (SW1~ = SW1 with level digit 0); level digit 1 = no tilde.
+# Names: the small 0 after a name is written as a tilde (STOP~ = STOP with level digit 0); level digit 1 = no tilde.
 block PANEL_CONTROL_2
 page 1
 
@@ -10,35 +10,39 @@ part 12B 74120
 part 12C 74120
 part 14B 74120
 part 2C 74120
-part 4B 74107
-part 10C 74107
-part 16A 8098
-part 18A 8097
-part 16B 74114 1609 238 95 362
-# ---- chips whose type is not printed in full at the symbol (see the notes) ----
 part 2A 74123
 part 2B 74123
+part 4B 74107
+part 10C 74107
+part 16B 74114 1609 238 95 362
+part 16A 8098
+part 18A 8097
+note 10A, 12B, 12C, 14B and 2C are each drawn as two boxes (one per half), every box with its position and 74120 printed in it; the parts list has 5 pk 74120. 4B and 10C are each two boxes with 74107 printed (list: 2 pk 74107).
+note 2A and 2B: each is two boxes with the position and the text 123 printed (no 74 before it); the parts list prints 2 pk 74123. The pins printed (1, 2, 3, 4, 14, 15 and 9, 10, 11, 12, 5, 6, 7) fit the 74123 catalogue file. Written as 74123.
+note 16A: two boxes with a bus driver triangle, 8098 printed at the bottom of each (blotted at the first box, clear at the second); list: 1 pk DM8098. 18A: two boxes with 8097 printed; list: 1 pk DM8097.
+note 16B: the box prints 74114 (the 4 after 71 is plain; the parts list prints the same, 1 pk 74114), and the type is written as printed. The pins printed at the box are 15, 4, 6, 12, 10, 1 on the left, 14, 3, 5, 13, 11, 2 on the right and 9 at the bottom; the page also prints "Nr. pa pk. bein i 16B endret 26.2.75" (pin numbers at 16B changed). Every one of these pins is written as printed: 4, 6, 12, 10, 1, 9, 3, 5, 13, 11, 2 in nets, 15 and 14 on the nc line. The check reports nothing for 16B because the eleven pins in nets are numbers the 74S114 file has and none of them is a supply pin there, and the check does not look up nc pins (15, 14) in the catalogue or compare what a pin does. OPEN for a person: these numbers do NOT fit the catalogue file the check uses for a 74114 (catalog/chips/74S114.json: 14 pins, no pin 15, pin 14 = supply, pin 13 = clock, pins 5, 6, 9, 8 = outputs), and they ARE the pin numbers of the catalogue file 74118 pin for pin (set inputs 1, 4, 6, 10, 12, 15; outputs 2, 3, 5, 11, 13, 14; common reset 9). Whether the chip is a 74118 and the print 74114 is a slip is not settled here.
+
+# ---- gate chips: no type printed at the symbols, type from the parts list ----
 part 18B 7400
 part 18C 7400
 part 4C 7400
-part 6B 7400
-part 6A 7400
 part 4A 7400
-part 8B 7408
+part 6A 7400
+part 6B 7400
 part 8C 7410
+part 8B 7408
 part 8A 7432
 part 6C 7450
 part 16C 7416
-inferred 2A 2B 18B 18C 4C 6B 6A 4A 8B 8C 8A 6C 16C
-note 16B: the box prints 74114 and the parts list has 1 pk 74114. The drawn pins are inputs 4, 6, 12, 10, 1 on the left, the common input 9 at the bottom, outputs 3, 5, 13, 11, 2 on the right and two stubs 15 and 14 at the top. A line under the drawing says the pin numbers at 16B were changed 26.2.75. Type written as printed.
-note 2A and 2B: the boxes print only 123; the parts list has 2 pk 74123 and the drawn pins fit the 74123 catalogue file. Type from the list.
-note Gate symbols carry a position code and no type. Types from the printed parts list, each symbol kind fits one list line and the drawn pin numbers fit the chip: 6 pk 7400 = the six positions with plain two-input boxes (18B, 18C, 4C, 6B, 6A, 4A); 1 pk 7408 = 8B (boxes with a triangle, two inputs); 1 pk 7410 = 8C (plain boxes with three inputs); 1 pk 7432 = 8A (boxes with a cross and a triangle, two inputs); 1 pk 7450 = 6C (two input pairs and a crossed field); 1 pk 7416 = 16C (boxes with a second bar and a pointed end, one input).
-note 14A has NO part line. Its three gates are two-input boxes drawn with a bar along the top to the right and a bar along the bottom to the left, which the plain boxes of the six 7400 positions do not have. No type is printed at them and the parts list has no line left for a seventh position (6 pk 7400 against 18B, 18C, 4C, 6B, 6A, 4A; sum 25 pk). OPEN: the type of 14A. Its gates are written with the kind other.
-note Printed parts list: 6 pk 7400, 1 7408, 1 7410, 1 7416, 1 7432, 1 7450, 2 74107, 1 74114, 5 74120, 2 74123, 1 DM8097, 1 DM8098, 2 2,2K BECKMAN, sum 25 pk; and 2 stk 0,47 uF, 4 stk 10K ohm, 2 stk 1N4151.
+note Gate types come from the parts list and the pin numbers at the symbols, not from a print at the symbol: plain boxes with two inputs at 18B, 18C, 4C, 4A, 6A and 6B = the 6 pk 7400; plain boxes with three inputs at 8C (pins 9,10,11-8 3,4,5-6 1,2,13-12) = the 1 pk 7410; a box followed by the inverter mark at 8B = the 1 pk 7408; a box with a cross followed by the inverter mark at 8A = the 1 pk 7432; the two halves with two AND parts and a cross at 6C (pins 1,13,9,10-8 and 2,3,4,5-6) = the 1 pk 7450; the six boxes opening into a point at 16C (pins 9-8 5-6 1-2 3-4 11-10 13-12) = the 1 pk 7416. All are on the inferred line.
 
-# ---- the card's plug (circled numbers) ----
+# ---- 14A: TYPE NOT SETTLED, part line left out on purpose ----
+# part 14A <not known>
+note OPEN: the type of 14A. Three small gates carry the position 14A (pins 1,2-3 at SW12; 9,10-8 at POWFAIL; 4,5-6 before circle 34). Each of the three is drawn as a box with a thick bar along the top that runs out past the box to the right and a thick bar along the bottom that runs out to the left; the six plain two-input positions (18B, 18C, 4C, 4A, 6A, 6B) have no such bars. No type is printed at 14A, and the parts list (25 pk in all) has no line left for it: the 6 pk 7400 are used up by the six plain positions. The part line is left as a comment, so the check reports the 14A pins as pins of no part. The gates are written with the kind "other".
+
+# ---- the card's 0-99 plug (circled numbers) ----
 part P NORD10-CARD-EDGE
-note The names printed at the circles are the card's own (SW1 ... SW12, PB8 ... PB15, SWL1 ...), not the I/O bus names of nord10-io-card-backplane, so no connector line is written.
+note The names printed at the circles are the card's own (TC1, T13, PLS, TP1, W16, W17, CE, DECODE, CPUR, NOOP, EXAM, MCL, PFINT, POWFAIL, R8/15, R0/7, EXM at circles 8-47; SW1-SW12, SWL1-SWL10, PB8-PB15, SSTOP at 54-95). They are not the I/O bus names of catalog/connectors/nord10-io-card-backplane, so no connector line is written.
 
 # ---- resistors, capacitors, diodes ----
 part R-10A-1 2.2KOHM
@@ -46,34 +50,30 @@ part R-4C-1 1KOHM
 part R-18C-1 R
 part C-18C-1 C
 part R-18A-1 2.2KOHM
-part R-14C-1 2.2KOHM
 part R-12A-1 2.2KOHM
+part R-14C-1 2.2KOHM
 part C-2A-1 0.47UF
-part C-2A-2 0.47UF
 part R-2A-1 10KOHM
-part R-2A-2 10KOHM
 part D-2A-1 1N4151
+part C-2A-2 0.47UF
+part R-2A-2 10KOHM
 part D-2A-2 1N4151
 part R-2B-1 10KOHM
 part R-2B-2 10KOHM
 part R-14A-1 150OHM
 part C-14A-1 10UF
-inferred D-2A-1 D-2A-2
-note D-2A-1 and D-2A-2: two diode symbols with no type printed; the parts list has 2 stk 1N4151 and no other diode. Pin 1 = anode (the end on the capacitor and resistor), pin 2 = cathode (the end on 2A pin 15 and pin 7).
-note R-14C-1 and R-12A-1: two resistor symbols printed 2,2K 14C and 12A 2,2K, each from a bare bar down to one wire: 14C to the wire of the diamond H1 (level 1), 12A to the diamond H2 (level 1). 14C and 12A are the positions of the two 2,2K BECKMAN packs of the parts list; one resistor of each is drawn and no pack pin number is printed. Pin 1 = the bar end, pin 2 = the wire end.
-note R-10A-1 (2,2K on SW1 level 1 at circle 54), R-4C-1 (1K on SW2 level 1 at circle 56) and R-18A-1 (2,2K on W16 level 0 at circle 15): single resistor symbols from the line up to a bare bar. The parts list has no single 2,2K and no 1K resistor; OPEN whether the 2,2K ones are resistors of the packs 14C and 12A. Pin 1 = the bar end, pin 2 = the line end.
-note R-18C-1: a resistor symbol with no value printed, from the SW12 level 1 line (circle 75) up to a bare bar. Pin 1 = the bar end, pin 2 = the line end.
-note C-18C-1: a capacitor symbol with no value printed, drawn with dashed lines from the dot on the wire 18B pin 3 to 18C pin 13 down to a ground symbol. Its dashed line crosses the SW12 level 1 line to 18C pin 12 (also dashed there) with only a small mark, not a dot like the others: read as a crossing, not joined. OPEN: whether it is joined there. Pin 1 = the wire end, pin 2 = ground.
-note R-14A-1 (150, no unit printed, written 150OHM) and C-14A-1 (10 uF, to a ground symbol): between the first 14A gate at the bottom left and the 14A gate with pins 4, 5 and 6. Pin 1 of the resistor = the end at the first gate, pin 2 = the end on the dot with the capacitor. C-14A-1 pin 1 = the wire end, pin 2 = ground.
-note The four 10K resistors (R-2A-1, R-2A-2, R-2B-1, R-2B-2): pin 1 = the bar end, pin 2 = the end at the one-shot.
-note The supply ends of all ten resistors on bars are bare bars with no text: they are on the open line.
-open R-10A-1.1 R-4C-1.1 R-18C-1.1 R-18A-1.1 R-14C-1.1 R-12A-1.1 R-2A-1.1 R-2A-2.1 R-2B-1.1 R-2B-2.1
-note Fork marks: a small fork (a U on a short stem) stands on a dot on these lines, with no resistor box, no value, no position and no pin number: circles 55 (SW1 level 0), 57 (SW2 level 0, the fork lies on its side at the end of a branch), 58, 59 (SW3), 60, 61 (SW5), 62, 63 (SW4), 64, 65 (SW6 level 0), 66, 67 (SW8), 68, 69 (SW7), 70, 71 (SW9), 47 (POWFAIL level 0), 73 (SW10 level 0), 16 (W17 level 0) and 95 (SSTOP level 0). No part and no pin is written for them. OPEN: what the fork stands for; the drawing does not say.
+note R-12A-1: a resistor printed "12A 2,2K" from a bare bar to the diamond H2 (level 1). R-14C-1: a resistor printed "2,2K 14C" from a bare bar to the H1 rail. The parts list prints 2 pk 2,2K BECKMAN; 12A and 14C are taken to be the positions of those two packs (the list gives no positions). Only this one resistor of each is drawn; no pack pin numbers are printed. Each is written as one single resistor, pin 1 = the bar end, pin 2 = the signal end.
+note R-10A-1 (2,2K at SW1, circle 54), R-18A-1 (2,2K at W16, circle 15), R-4C-1 (1K at SW2, circle 56) and R-18C-1 (no value printed, at SW12, circle 75): each from a bare bar down to the signal line; pin 1 = the bar end, pin 2 = the signal end. OPEN: whether the two 2,2K are resistors of the packs 12A and 14C.
+note The diodes D-2A-1 and D-2A-2 are drawn as diode symbols with no type; the type 1N4151 comes from the parts list (2 stk 1N4151, the only diodes on the page). Pin 1 = anode (the end at the capacitor and 10K joint), pin 2 = cathode (the bar, at 2A pin 15 and pin 7). They are on the inferred line.
+note Every supply end of a resistor on this page is a bare bar with no text (a T bar above the pull-ups, a short upright bar at the right end of the four 10K). No bar on the page carries a voltage. All these ends are on the open line.
+note Parts list, as printed: 6 pk 7400, 1 pk 7408, 1 pk 7410, 1 pk 7416, 1 pk 7432, 1 pk 7450, 2 pk 74107, 1 pk 74114, 5 pk 74120, 2 pk 74123, 1 pk DM8097, 1 pk DM8098, 2 pk 2,2K BECKMAN = 25 pk; beside it 2 stk 0,47uF, 4 stk 10K ohm, 2 stk 1N4151. The 1K, the 150 ohm, the 10 uF, the resistor with no value, the capacitor with no value and 14A are drawn on the page and are not in the list.
+note A small fork (a short upright line with a U on top) stands on the lines of circles 55, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 16 (W17), 95 (SSTOP), 47 (POWFAIL) and 73 (SW10); at circle 57 the same fork lies on its side at the end of a branch below the line. No text or value is printed at any of them. OPEN: what the fork stands for (the lines of circles 54, 56, 15 and 75 have a drawn resistor to a bar and no fork). No part is written for the forks.
 
-# ---- gates ----
+# ---- gates (pin numbers printed at every gate; boxes are the checked boxes of the card file) ----
 gate 14A/3 other 1,2>3 167 440 33 65
+gate 14A/8 other 9,10>8 389 2126 34 60
 gate 14A/6 other 4,5>6 603 2110 31 60
-gate 4C/8 nand 10,9>8 254 453 32 67
+gate 4C/8 nand 9,10>8 254 453 32 67
 gate 4C/11 nand 12,13>11 2057 1569 34 66
 gate 4C/3 nand 1,2>3 3193 127 34 67
 gate 4C/6 nand 4,5>6 3192 247 35 65
@@ -83,65 +83,48 @@ gate 16C/2 not 1>2 2264 741 46 60
 gate 16C/4 not 3>4 2264 831 46 61
 gate 16C/10 not 11>10 2264 919 47 60
 gate 16C/12 not 13>12 3047 1390 48 60
-gate 8B/8 and 9,10>8 600 1827 64 65
-gate 8B/3 and 1,2>3 1078 1440 63 65
-gate 8B/11 and 12,13>11 1371 539 63 65
-gate 8B/6 and 4,5>6 2803 1078 65 65
-gate 8A/8 or 9,10>8 723 2213 61 61
-gate 8A/11 or 12,13>11 1078 1960 64 64
-gate 8A/6 or 4,5>6 1464 1279 65 62
-gate 8A/3 or 1,2>3 2836 1403 62 65
-gate 6A/11 nand 12,13>11 988 1899 36 67
-gate 6A/8 nand 9,10>8 1615 1293 35 66
-gate 6A/6 nand 4,5>6 1731 1925 34 66
-gate 6A/3 nand 1,2>3 2803 737 34 65
-gate 18B/6 nand 4,5>6 1109 1545 33 64
+gate 18B/3 nand 1,2>3 1579 89 34 66
 gate 18B/8 nand 9,10>8 1401 284 36 64
 gate 18B/11 nand 12,13>11 1521 300 32 61
-gate 18B/3 nand 1,2>3 1579 89 34 66
-gate 6C/8 and-or-invert 1,13,9,10>8 1197 1395 63 124
-gate 6C/6 and-or-invert 2,3,4,5>6 1702 1717 63 127
-gate 8C/8 nand 11,10,9>8 1374 1409 35 95
-gate 8C/6 nand 5,4,3>6 1374 1557 34 96
-gate 8C/12 nand 1,2,13>12 1462 847 35 95
+gate 18B/6 nand 4,5>6 1109 1545 33 64
+gate 18C/11 nand 12,13>11 1698 149 33 65
 gate 18C/8 nand 9,10>8 1462 743 34 65
-gate 18C/11 nand 13,12>11 1698 149 33 65
 gate 18C/3 nand 1,2>3 2955 1270 35 64
 gate 18C/6 nand 4,5>6 2955 1387 35 65
-gate 4A/11 nand 12,13>11 1613 1941 33 67
-gate 4A/6 nand 5,4>6 1672 2103 33 67
-gate 4A/3 nand 2,1>3 1672 2221 34 67
+gate 8B/11 and 12,13>11 1371 539 63 65
+gate 8B/3 and 1,2>3 1078 1440 63 65
+gate 8B/8 and 9,10>8 600 1827 64 65
+gate 8B/6 and 4,5>6 2803 1078 65 65
+gate 8C/12 nand 1,2,13>12 1462 847 35 95
+gate 8C/8 nand 9,10,11>8 1374 1409 35 95
+gate 8C/6 nand 3,4,5>6 1374 1557 34 96
+gate 8A/6 or 4,5>6 1464 1279 65 62
+gate 8A/11 or 12,13>11 1078 1960 64 64
+gate 8A/8 or 9,10>8 723 2213 61 61
+gate 8A/3 or 1,2>3 2836 1403 62 65
+gate 6C/8 and-or-invert 1,13,9,10>8 1197 1395 63 124
+gate 6C/6 and-or-invert 2,3,4,5>6 1702 1717 63 127
+gate 6A/8 nand 9,10>8 1615 1293 35 66
+gate 6A/11 nand 12,13>11 988 1899 36 67
+gate 6A/6 nand 4,5>6 1731 1925 34 66
+gate 6A/3 nand 1,2>3 2803 737 34 65
 gate 4A/8 nand 9,10>8 1700 1481 35 67
-gate 6B/11 nand 13,12>11 2955 944 35 66
-gate 6B/8 nand 10,9>8 2954 1062 35 65
-note Not drawn on the page: two gates of 6B (pins 1, 2, 3 and 4, 5, 6).
+gate 4A/11 nand 12,13>11 1613 1941 33 67
+gate 4A/6 nand 4,5>6 1672 2103 33 67
+gate 4A/3 nand 1,2>3 1672 2221 34 67
+gate 6B/11 nand 12,13>11 2955 944 35 66
+gate 6B/8 nand 9,10>8 2954 1062 35 65
 
-# ---- blotted pin numbers settled from the other pins of the same gate ----
-inferred 4C.8 16A.6 18B.1 18B.3 18C.11 4A.1 4A.3 8C.3 8C.6 18C.5 18C.6 4C.3 4C.6 8A.8
-note 4C.8 (inferred): the output number of the gate with inputs 10 and 9 is blotted and reads 8 or 9; 9 is printed at its lower input, the 7400 gate with inputs 9 and 10 has output 8.
-note 16A.6 (inferred): the number at the fourth input of the first 16A box reads 5 or 6; 5 is printed at the output of the first driver, and this driver's output is printed 7, which pairs with input 6 on the 8098.
-note 18B.1 and 18B.3 (inferred): the gate on MCL level 0 at the top has 2 printed at its lower input; the number at the upper input is a blot and the output number reads 3 or 7. The other three gates of 18B are printed 4, 5, 6 and 9, 10, 8 and 12, 13, 11, so this is the gate 1, 2, 3.
-note 18C.11 (inferred): the output number of the gate with inputs 13 and 12 (AUTOREST level 0) is a blot; the 7400 gate with inputs 12 and 13 has output 11.
-note 4A.1 and 4A.3 (inferred): lower gate of the CPUR latch; 2 is printed at its upper input, the lower input number is a hook-shaped blot and the output number reads 3 or 5. 5 is printed at the upper gate's input, and the 7400 gate with input 2 is 1, 2, 3.
-note 8C.3 and 8C.6 (inferred): lower gate of the RUN latch; 5 and 4 are printed at two inputs, the third input number reads 2 or 3 and the output number 5 or 6. 2 is printed at the gate 1, 2, 13, 12; the 7410 gate with inputs 4 and 5 is 3, 4, 5 to 6.
-note 18C.5 and 18C.6 (inferred): lower gate of the latch in front of circle 84; 4 is printed at its upper input, the lower input number is a blot and the output number reads 5 or 6; the 7400 gate with input 4 is 4, 5 to 6.
-note 4C.3 and 4C.6 (inferred): the PINT latch; the upper gate has 1 and 2 printed and an output number that is a blot, the lower gate has 4 and 5 printed and an output number that reads 5 or 6; the 7400 gates are 1, 2 to 3 and 4, 5 to 6.
-note 8A.8 (inferred): the output number of the gate with inputs 9 and 10 in front of circle 41 is a blot; the 7432 gate with inputs 9 and 10 has output 8.
-
-# ---- the signals H1 and H2 ----
-note H1 and H2 (level 1) each have one diamond: H1 on the wire under resistor 14C (with 2A pins 3 and 11 and 2C pin 1 on it by dots), H2 under resistor 12A. The names alone are printed at the other pins.
-net H1: R-14C-1.2 2A.3 2A.11 2C.1
-net H1: 2C.15 2B.3 2B.11 4B.1 4B.4 4B.13 4B.10
-net H2: R-12A-1.2
-net H2: 10A.1 10A.15 12B.1 12B.15 12C.1 12C.15 14B.1 14B.15
-note 4B upper half: the wire named H1 goes to pin 1; from a dot on it a wire goes up to a dot on the pin 4 wire and on round the corner to pin 13 on top of the box. It crosses the DECP wire to pin 12 with no dot: not joined.
-
-# ---- switch receivers, left column (10A, 12B, 12C) ----
+# ---- STOP (10A, first half) ----
 net SW1: P.54 R-10A-1.2 10A.4
 net TC1: P.12 10A.5
 net SW1~: P.55 10A.3 10A.2
+net H2: 10A.1
 net STOP~: 10A.7
 nc 10A.6
+note 10A first half: pin 4 = SW1 (level 1), pin 5 = TC1 (level 1; an empty diamond branches off this line), pins 3 and 2 joined to SW1 (level 0), pin 1 = H2 (level 1), pin 7 to the diamond STOP (level 0), pin 6 a short stub.
+
+# ---- CONT (14A, 4C, 16C, 10A second half) ----
 net SW12: 14A.1 14A.2
 net 14A_3: 14A.3 4C.10
 net SW2: P.56 R-4C-1.2 4C.9
@@ -150,79 +133,74 @@ net 16C_8: 16C.8 10A.12
 net SWE: 10A.11
 net START~: 10A.14
 net SW2~: P.57 10A.13
+net H2: 10A.15
 net CONT~: 10A.9
 nc 10A.10
-note 10A lower half: SW12 level 1 goes through the 14A gate 1, 2, 3 (both inputs on the one wire), then with SW2 level 1 (circle 56) through 4C 10, 9, 8 and the inverter 16C 9, 8 to pin 12. START level 0 is printed at pin 14 and at no other place on the page.
-note The line of circle 12 (TC1) has a dot with a branch to a diamond with no name.
+note The gates 14A (1,2-3), 4C (9,10-8) and 16C (9-8) before 10A pin 12 are drawn small and squeezed in. The wire into 14A pins 1 and 2 carries the name SW12 (level 1) and no circle; the circle of SW12 is 75, at 18C. They are one name and level and are written as one signal.
+note 10A second half: the numbers at the third and fourth input are blotted. The third (START, level 0) reads 14 with the 4 damaged; the fourth (SW2, level 0, circle 57) reads 12 or 13. Pins 12, 11, 9, 10 and 15 are read plainly, so by the 74120 catalogue the two left are 14 and 13; pin 12 is already the top input. Both are on the inferred line.
+note START (level 0) at 10A pin 14: no other end on the page carries START with level 0 (6A pin 8 is START level 1). It is a signal of one pin.
+
+# ---- SINST, DEP, ENT (12B, 12C) ----
 net SW3: P.58 12B.4
 net SWE: 12B.5
 net SW3~: P.59 12B.3 12B.2
+net H2: 12B.1
 net SINST~: 12B.7
 nc 12B.6
 net SW5: P.60 12C.4
 net SWE: 12C.5
 net SW5~: P.61 12C.3 12C.2
+net H2: 12C.1
 net DEP: 12C.6
 net SW4: P.62 12B.12
 net SWE: 12B.11
 net SW4~: P.63 12B.14 12B.13
+net H2: 12B.15
 net ENT: 12B.10
-note The S inputs of each 74120 half that are joined (pins 3 and 2, or 14 and 13) are drawn as a small loop from a dot on the level 0 switch line.
+note 12B second half (SW4): the numbers at the first and third input are blotted (the first is a filled blot shaped like 12, the third reads 1 and a damaged second digit). Pins 11, 13, 10 and 15 are read plainly; by the 74120 catalogue the two left are 12 and 14. Both are on the inferred line. Pins 14 and 13 are joined to SW4 (level 0).
+note 12C first half (SW5): no pin 7 is drawn. 12B second half: no pin 9 is drawn.
 
-# ---- switch receivers, second column (12C, 14B, 2C) ----
-net 12C_12: P.64 12C.12
-note Circle 64: the name printed reads SW5 with level digit 1, the same as at circle 60; the line below it (circle 65) is SW6 level 0. Circles 60 and 64 are two wires to two pins (12C pin 4 and 12C pin 12), so they are kept apart and the wire of circle 64 is named after its pin. OPEN: whether the digit at circle 64 is a blotted 6.
+# ---- SETADR, LOAD, DECP, RESTART (12C, 14B, 2C) ----
+net SW6: P.64 12C.12
 net SWE: 12C.11
 net SW6~: P.65 12C.14 12C.13
+net H2: 12C.15
 net SETADR~: 12C.9
 net SW8: P.66 14B.4
 net SWE: 14B.5
 net SW8~: P.67 14B.3 14B.2
+net H2: 14B.1
 net LOAD~: 14B.7
 net SW7: P.68 2C.12
 net TC1: 2C.11
 net SW7~: P.69 2C.13 2C.14
+net H1: 2C.15
 net DECP: 2C.10
 net SW9: P.70 14B.12
 net SWE: 14B.11
 net SW9~: P.71 14B.14 14B.13
+net H2: 14B.15
 net RESTART~: 14B.9
 nc 14B.10
+note The name at circle 64 is read SW6 (level 1): its digit has a closed lower loop like the 6 of SW6 (level 0) at circle 65 below it, and SW5 stands at circles 60 and 61.
+note 12C second half: no pin 10 is drawn. 14B first half: no pin 6 is drawn. 2C second half: no pin 9 is drawn; its pin 15 is on H1 (level 1), where the other 74120 halves have H2.
 
-# ---- one-shots 2B (SWE, SWR) ----
-net TRAPAS~: 2B.2
-net GND: 2B.1 2B.9
-net 2B_15: 2B.15 R-2B-1.2
-net 2B_7: 2B.7 R-2B-2.2
-net 2B_4: 2B.4 2B.10 8B.9
-net SWE: 2B.5
-net MCL~: 8B.10
-net SWR~: 8B.8
-note 2B: each half has one 10K resistor from its pin 15 or 7 to a bare bar; no capacitor is drawn at 2B and pins 14 and 6 are not drawn.
+# ---- H2 and H1 ----
+net H2: R-12A-1.2
+net H1: R-14C-1.2 2A.3 2A.11 2C.1
+note H1: the resistor R-14C-1 ends on a rail with dots at the wires of 2A pin 3, 2A pin 11 and 2C pin 1, and a diamond H1 (level 1) at its right end. The wire from 2A pin 2 crosses this rail twice with no dot: not joined.
 
-# ---- power fail and master clear (14A, 8A) ----
-net POWFAIL~: P.47
-net SW10~: P.73
-open R-14A-1.1
-note First 14A gate at the bottom left: the lines of circle 47 (POWFAIL level 0) and circle 73 (SW10 level 0) go to its two inputs and its output goes to resistor 150. All three pin numbers are blotted (upper input reads 2 or 12, lower input 10 or 13, output 8 or 9) and nothing printed settles them, the type of 14A not being known: no pins are written for this gate, the two lines stay with their circles only and the resistor end at the gate is on the open line.
-net 14A_4: R-14A-1.2 C-14A-1.1 14A.4 14A.5
-net GND: C-14A-1.2
-net MCL~: 14A.6 P.34 8A.9 8A.10
-net 8A_8: 8A.8 P.41
-note Circle 41 is printed MCL level 0 (to CPU). It is the output of the 8A gate 9, 10, 8, whose inputs are on the MCL level 0 line of circle 34 (output of 14A pin 6): two outputs, so the wire of circle 41 is kept apart and named after its pin. The MCL level 0 line also has a branch to a diamond with no name.
-net PFINT~: P.45 P.43
-net P_44: P.44 P.42
-note Circles 45 and 43 are joined by one line and both printed PFINT level 0; circles 44 and 42 are joined by one line with no name.
-net GND: P.94 P.46 P.40 P.28
-note Circles 94, 46 and 40 have no name and go to a ground symbol. Circle 28 is printed TEST level 1 and its wire goes to a ground symbol; it is written on GND.
-
-# ---- push button register 16B and bus drivers 16A ----
-net MCL~: 18B.1 18B.2
-net 18B_3: 18B.3 18C.13 C-18C-1.1
-net GND: C-18C-1.2
+# ---- AUTOREST (18B, 18C) ----
+net 18B_3: 18B.3 18C.13
 net SW12: P.75 R-18C-1.2 18C.12
 net AUTOREST~: 18C.11
-note The line of circle 75 (SW12 level 1) has a dot with a branch to a diamond with no name. SW12 level 1 is also printed at the 14A gate 1, 2, 3: one net.
+net GND: C-18C-1.2
+note 18B (1,2-3): both inputs are joined to the name MCL (level 0); the number at the upper input is a blot, the lower reads 2 and the output 3, so the upper is 1; this is worked out from the 7400 pins. Both pins are on the open line (see the MCL note), so pin 1 is not on the inferred line.
+note 18C (12,13-11): the output number is a blot; with 12 and 13 read at the inputs it is 11 by the 7400 pins (on the inferred line).
+note SW12 at circle 75: the line runs from the circle past a dot (a branch down to an empty diamond) to the lower end of R-18C-1 and on to 18C pin 12; between the resistor and the pin the line is faint and broken in the scan, but it is one line at one height. It is written as joined.
+note C-18C-1: a capacitor with no value, drawn faint below 18C, its lower plate on a ground symbol. Its upper lead goes up to the dot on the wire of 18C pin 13 and on its way crosses the SW12 line of pin 12, where the scan shows a small blot. OPEN: whether the capacitor is on the pin 13 wire, on the pin 12 line or on both. Pin 1 (the upper lead) is on the open line; pin 2 is on GND.
+
+# ---- the latches 16B and the drivers 16A ----
 net SINST~: 18B.9
 net CONT~: 18B.10
 net 18B_8: 18B.8 18B.12 18B.13
@@ -234,66 +212,46 @@ net AUTOREST~: 8B.13
 net 8B_11: 8B.11 16B.10
 net LOAD~: 16B.1
 net SWR~: 16B.9
-nc 16B.15 16B.14
 net 16B_3: 16B.3 16A.4
 net 16B_5: 16B.5 16A.2
 net 16B_13: 16B.13 16A.10
-net REST: 16B.11
+net REST: 16B.11 16A.12
 net 16B_2: 16B.2 16A.6
-net T13~: P.11 16A.1
+nc 16B.15 16B.14
+net T13~: P.11 16A.1 16A.15 18A.15
 net PB9~: 16A.5 P.89
 net PB11~: 16A.3 P.91
 net PB12~: 16A.9 P.92
 net PB8~: 16A.7 P.88
-net REST: 16A.12
+net PB10~: 16A.11 P.90
 net W17~: P.16 6A.1 6A.2
 net 6A_3: 6A.3 16A.14
-net T13~: 16A.15
-net PB10~: 16A.11 P.90
 net PB15~: 16A.13 P.87
-note 16A first box (pins 1, 4, 5, 2, 3, 10, 9, 6, 7): the type in its corner is blotted and reads 8095 or 8098; the second 16A box (pins 12, 11, 14, 13, 15) prints 8098 and the parts list has 1 pk DM8098.
-note Each of the lines to circles 89, 91, 92, 88 and 90 has a dot with a branch to a diamond with no name.
+note 16B pins 15 and 14 are short stubs with their numbers and nothing on them.
+note 16A first box: the number at the lowest input (the wire from 16B pin 2) reads 5, or a 6 with an open loop. 5 is printed plainly at the top output of the same box, and the output on this row is 7, whose input in the 8098 catalogue file is 6. It is written 6 and is on the inferred line.
+note Each of the four output lines of the first 16A box (circles 89, 91, 92, 88) and the line of circle 90 has a branch up to an empty diamond.
 
-# ---- bus drivers 18A ----
-net RUN~: 18C.9
-net SING~: 18C.10
-net 18C_8: 18C.8 18A.2
-net PB11~: 18A.3
-net SING: 18A.6
-net PB10~: 18A.7
-net RUN: 8C.1
-net PINT: 8C.2
-net NOOP~: 8C.13
-net 8C_12: 8C.12 18A.4
-net PB12~: 18A.5
-net CE~: P.20 18A.1
-net NOOP~: 18A.14
-net PB13~: 18A.13 P.93
-net W16~: P.15 R-18A-1.2 18A.12
-net PB14~: 18A.11 P.86
-net T13~: 18A.15
-note PB10, PB11 and PB12 (level 0) are each driven by 16A and by 18A (three-state drivers, enables T13 level 0 and CE level 0); the 18A outputs end in diamonds with the names. PB13 level 0 at circle 93 has a branch to a diamond with no name.
-note 18A first box: under the driver 4 to 5 two short stubs stand out left and right with no pin number and no wire. No pin is written for them.
-
-# ---- interrupt one-shots 2A, 2C and the PINT latch ----
+# ---- 2A, 2C and the PINT latch ----
 net 2A_14: 2A.14 C-2A-1.1
-net C-2A-1_2: C-2A-1.2 R-2A-1.2 D-2A-1.1
-net 2A_15: D-2A-1.2 2A.15
-net 2A_6: 2A.6 C-2A-2.1
-net C-2A-2_2: C-2A-2.2 R-2A-2.2 D-2A-2.1
-net 2A_7: D-2A-2.2 2A.7
+net C-2A-1_2: C-2A-1.2 R-2A-1.1 D-2A-1.1
+net 2A_15: 2A.15 D-2A-1.2
 net GND: 2A.1 2A.9
 net 2A_4: 2A.4 2A.10
-net 2A_12: 2A.12 2C.3 2C.2 2A.2
+net 2A_6: 2A.6 C-2A-2.1
+net C-2A-2_2: C-2A-2.2 R-2A-2.1 D-2A-2.1
+net 2A_7: 2A.7 D-2A-2.2
+net 2A_12: 2A.12 2C.2 2C.3 2A.2
 net 2A_5: 2A.5 2C.4
 net TC1: 2C.5
 net 2C_7: 2C.7 4C.5
 net TRAPAS~: 4C.1
 net 4C_3: 4C.3 4C.4
 net PINT: 4C.6 4C.2
-note 2A: the outputs 12 and 5 of the second half cross on their way to 2C: pin 12 goes down to the dot at 2C pins 3 and 2 and from there down and back along the bottom line to pin 2 of the first half; pin 5 goes up to 2C pin 4.
+note 2A, each half: the 0,47 uF capacitor from the first timing pin (14, 6) to a joint; from the joint a 10K to a bare upright bar and a diode down to the second timing pin (15, 7), bar end at the pin. No plus sign at the capacitors.
+note The wires of 2A pin 12 and pin 5 cross each other on their way to 2C (an X, no dot): pin 5 goes up to 2C pin 4, pin 12 goes down to a dot that joins 2C pins 2 and 3 and a wire that runs down, left along the bottom and up to 2A pin 2.
+note 2C first half: no pin 6 is drawn.
 
-# ---- lamp drivers 16C ----
+# ---- the lamp drivers 16C ----
 net RUN~: 16C.5
 net SWL1~: 16C.6 P.80
 net RUN: 16C.1
@@ -302,34 +260,92 @@ net LOADIND: 16C.3
 net SWL8~: 16C.4 P.82
 net DECODE: 16C.11
 net SWL7~: 16C.10 P.83
+note LOADIND is printed LOAD IND (level 1) at 16C pin 3 and LOADIND (level 1) at 10C pin 3; the space is left out of the name.
 
-# ---- SING latch (6B) and RRUN ----
+# ---- the drivers 18A ----
+net RUN~: 18C.9
+net SING~: 18C.10
+net 18C_8: 18C.8 18A.2
+net SING: 18A.6
+net RUN: 8C.1
+net PINT: 8C.2
+net NOOP~: 8C.13
+net 8C_12: 8C.12 18A.4
+net CE~: P.20 18A.1
+net PB11~: 18A.3
+net PB10~: 18A.7
+net PB12~: 18A.5
+net NOOP~: 18A.14
+net W16~: P.15 R-18A-1.2 18A.12
+net PB13~: 18A.13 P.93
+net PB14~: 18A.11 P.86
+note 18C pin 9: the name is RUN with a level digit that is blotted. It is a round shape, not the straight 1 printed at RUN (level 1) on 8C pin 1 just below; it is read as 0. Pin 9 is on the inferred line.
+note 18A first box: one short line on the left and one on the right near the bottom of the box, with no pin numbers and nothing on them. No pins are written for them.
+
+# ---- SING latch (6B, 8B) ----
 net SINST~: 6B.13
 net SING: 6B.11 6B.10
 net SING~: 6B.8 6B.12
 net SSTOP~: P.95 8B.4
-net MCL~: 8B.5
 net RRUN~: 8B.6 6B.9
 
-# ---- START and the RUN latch (8B, 6C, 8A, 6A, 8C, 18B) ----
+# ---- DECODE and TRAPAS (4B, 4C) ----
+net H1: 4B.1 4B.4 4B.13 4B.10
+net DECP: 4B.12
+net DECODE~: 4B.2 P.22
+net DECODE: 4B.3
+net PB8~: 4C.12 4C.13 4B.11
+net PLS: P.14 4B.9
+net PB8: 4C.11 4B.8
+net TRAPAS~: 4B.6
+note 4B first half: the wire of pin 13 loops left and down to a line with a dot at the pin 4 wire and a dot at the H1 wire of pin 1; the DECP wire of pin 12 crosses that line with no dot: not joined. 4B second half: no pin 5 is drawn.
+
+# ---- PCON (10C second half) ----
+net PB9~: 10C.8
+net TP1: 10C.9
+net PB9: 10C.11
+net SING~: 10C.10
+net PCON~: 10C.5
+
+# ---- SWL10 (8A, 18C, 16C) ----
+net PB12~: 8A.1
+net TP1~: 8A.2
+net 8A_3: 8A.3 18C.5
+net 18C_3: 18C.3 18C.4
+net 18C_6: 18C.6 18C.2 16C.13
+net SWL10~: 16C.12 P.84
+net GND: P.28
+note 18C (4,5-6): the number at the lower input (the wire from 8A pin 3) is a blot; with 4 and 6 read it is 5 by the 7400 pins (on the inferred line).
+note Circle 28 is printed TEST (level 1) and its wire ends on a ground symbol; it is written on GND.
+
+# ---- TRAPAS one-shot and SWE (2B, 8B) ----
+net TRAPAS~: 2B.2
+net GND: 2B.1 2B.9
+net H1: 2B.3 2B.11
+net 2B_15: 2B.15 R-2B-1.1
+net 2B_4: 2B.4 2B.10 8B.9
+net 2B_7: 2B.7 R-2B-2.1
+net SWE: 2B.5
+net SWR~: 8B.8
+note 2B: each half has only a 10K from its pin 15 or pin 7 to a bare upright bar; no capacitor and no pin 14 or pin 6 is drawn.
+
+# ---- START and RUN (8B, 6C, 18B, 8A, 6A, 8C) ----
 net TP1: 8B.1
 net PCON~: 8B.2
 net 8B_3: 8B.3 6C.9
-net MCL~: 6C.1
-net START: 6C.13
+net START: 6A.8 6C.13
 net PB9~: 18B.4 18B.5
 net PB9: 18B.6 6C.10
 net 6C_8: 6C.8 8A.4
-net RUN: 8C.8 8C.5 8A.5
 net 8A_6: 8A.6 6A.9 6A.10
-net START: 6A.8
-net CONT~: 8C.11 8C.10
+net CONT~: 8C.10 8C.11
+net RUN: 8C.8 8C.5 8A.5
 net RUN~: 8C.6 8C.9
 net STOP~: 8C.4
 net RRUN~: 8C.3
-note RUN latch: the output 8 of the upper 8C gate has a dot from which one wire goes up to 8A pin 5 and one down through the crossing to pin 5 of the lower gate; the output 6 of the lower gate goes up through the crossing to pin 9 of the upper gate.
+note 8C (3,4,5-6): the number at the RRUN input reads 2 or 3 and the output number is damaged. Pin 2 is the PINT input of the gate 1,2,13-12 of the same chip, and with 4 and 5 read the gate is 3,4,5-6 by the 7410 pins. Pins 3 and 6 are on the inferred line.
 
-# ---- EXAM, NOOP, CPUR, DEPOSIT (4A, 6A, 6C) ----
+# ---- EXAM, DEPOSIT, NOOP, CPUR (4A, 6C, 6A) ----
 net CPUR~: 4A.9
 net NOOP~: 4A.10
 net EXAM~: 4A.8 P.30
@@ -346,9 +362,11 @@ net R8/15~: P.9 4A.5
 net CPUR~: 4A.6 4A.2 P.21
 net R0/7~: P.10 4A.1
 net CPUR: 4A.3 4A.4 P.23
-note The lines of circles 21 (CPUR level 0) and 23 (CPUR level 1) each have a dot with a branch to a diamond with no name.
+note The gate 4,5-6 before circle 24 (NOOP level 1): the digit of its position is damaged and reads 6 or 0 over the letter A. The gate 4,5-6 of 4A is the upper gate of the CPUR latch, and 6A has its other three gates (9,10-8 1,2-3 12,13-11) elsewhere on the page with 4,5-6 free; it is written 6A. Its pins 4, 5 and 6 are on the inferred line.
+note 4A (1,2-3), the lower gate of the CPUR latch: the number at the R0/7 input and the output number are damaged (the input reads 1 or 3, the output 3 or 5). 2 is read at the other input and 4, 5, 6 at the upper gate, so they are 1 and 3 by the 7400 pins. Both are on the inferred line.
+note The lines of circles 21 and 23 each have a branch to an empty diamond.
 
-# ---- TP1, LOADIND (6A, 8A, 10C) ----
+# ---- TP1, LOADIND (6A, 8A, 10C first half) ----
 net TP1: P.13 6A.12 6A.13
 net TP1~: 6A.11 8A.12
 net PB13~: 8A.13
@@ -357,29 +375,33 @@ net GND: 10C.4
 net TP1: 10C.12
 net PB8: 10C.1
 net LOADIND: 10C.3
-note Circle 13 is printed TP1 level 1 with (PACS level 1) under it, and the diamond on its line is printed TP1 level 1 (PACS level 1); a line at the foot of the page says the bracket follows the ECO for 1033/III. The net is named TP1; PACS is the second name.
-note 10C lower half: pin 4 carries the text GND.
+note Circle 13 is printed TP1 (level 1) with (PACS level 1) under it, and the diamond on its line the same; the page says "( ) follows ECO for 1033/III". The signal is named TP1.
+note 10C pin 4 is printed GND as a word, with no ground symbol.
 
-# ---- DECODE, TRAPAS, PCON (4B, 4C, 10C) ----
-net DECP: 4B.12
-net DECODE~: 4B.2 P.22
-net DECODE: 4B.3
-net PB8~: 4B.11
-net PLS: P.14 4B.9
-net PB8~: 4C.12 4C.13
-net PB8: 4C.11 4B.8
-net TRAPAS~: 4B.6
-net PB9~: 10C.8
-net TP1: 10C.9
-net PB9: 10C.11
-net SING~: 10C.10
-net PCON~: 10C.5
+# ---- power fail and MCL (14A, 8A) ----
+net POWFAIL~: P.47 14A.9
+net SW10~: P.73 14A.10
+net 14A_8: 14A.8 R-14A-1.1
+net R-14A-1_2: R-14A-1.2 C-14A-1.1 14A.4 14A.5
+net GND: C-14A-1.2
+net MCL~: 14A.6 P.34 8A.9 8A.10
+net 8A_8: 8A.8 P.41
+# the six inputs that carry only the name MCL (level 0) are on the open line, see the MCL note
+net PFINT~: P.45 P.43
+net P_44: P.44 P.42
+net GND: P.94 P.46 P.40
+note 14A (9,10-8): the three numbers are damaged in the scan: the upper input reads 9 (or 2), the lower 10 (a 1 and a round digit), the output 8 (or 9). The other two 14A gates are read 1,2-3 and 4,5-6; this one is written 9,10-8 and its three pins are on the inferred line.
+note C-14A-1 (10 uF): from the joint after the 150 ohm down to a ground symbol; the plate on the ground side is drawn broken, no plus sign is printed. Pin 1 = the joint, pin 2 = ground.
+note 8A (9,10-8): the gate is drawn faint and its output number is damaged; with 9 and 10 read it is 8 by the 7432 pins (on the inferred line).
+note The name MCL (level 0) is printed at TWO wires: at circle 34 on the output of 14A pin 6 (this wire also feeds 8A pins 9 and 10 and has an empty diamond on a branch), and at circle 41 with the words "(to CPU)" on the output of 8A pin 8. Joining them would tie two outputs together, so the circle 41 wire is kept apart and named 8A_8. The six inputs that carry only the name MCL (level 0) - 18B pins 1 and 2, 6C pin 1, 8B pin 5, 8B pin 10, 18C pin 1 - cannot be given to one of the two wires from the print, so they are in no net and stand on the open line. The circle 34 wire is the one with the diamond, which may point to it, but that is not printed. OPEN for a person.
+note Circles 45 and 43 are joined by one wire, both printed PFINT (level 0). Circles 44 and 42 are joined by one wire with no name. Circles 94, 46 and 40 each end on a ground symbol.
+note The number in the circle at 8A pin 8 reads 41 (its second digit has a short flag); the circle at POWFAIL reads 47 (a long top bar).
+note No supply pins of the chips are drawn on this page; none are written.
 
-# ---- lamp SWL10 (8A, 18C, 16C) ----
-net PB12~: 8A.1
-net TP1~: 8A.2
-net 8A_3: 8A.3 18C.5
-net MCL~: 18C.1
-net 18C_3: 18C.3 18C.4
-net 18C_6: 18C.6 18C.2 16C.13
-net SWL10~: 16C.12 P.84
+open R-10A-1.1 R-4C-1.1 R-18C-1.1 R-18A-1.1 R-12A-1.1 R-14C-1.1 R-2A-1.2 R-2A-2.2 R-2B-1.2 R-2B-2.2
+open C-18C-1.1
+open 18B.1 18B.2 6C.1 8B.5 8B.10 18C.1
+
+inferred 18B 18C 4C 4A 6A 6B 8C 8B 8A 6C 16C D-2A-1 D-2A-2
+inferred 10A.14 10A.13 12B.12 12B.14 18C.11 16A.6 18C.9 18C.5 8C.3 8C.6 6A.4 6A.5 6A.6 4A.1 4A.3
+inferred 14A.9 14A.10 14A.8 8A.8

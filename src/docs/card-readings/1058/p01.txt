@@ -1,0 +1,382 @@
+# Card 1058 INTERRUPT CONTROL (NORD-10), sheet 2A58, one drawing page (book page 72), title block 1058/III.
+# Read from the page picture 1058-interrupt-control-files/sources/2A58-p72.png (300 dpi) in enlarged tiles.
+# Names: the small 0 after a name is written as a tilde (MCL~ = MCL with level digit 0); level digit 1 = no tilde.
+block INTERRUPT_CONTROL
+page 1
+
+# ---- chips with the type printed in the box ----
+part 15C 74174
+part 7C 74174
+part 9D 9318
+part 11D 9318
+part 13D 7474
+part 17D 7474
+part 15D 7474
+part 7D 7474
+part 5D 7474
+part 13B 7474
+part 7A 74157
+part 1D 74175
+part 1C 8831
+
+# ---- chips with no type at the symbol: type from the printed parts list (see the notes at the end) ----
+part 19A 74123
+part 9C 7400
+part 11C 7400
+part 5C 7400
+part 19C 7400
+part 15A 7400
+part 7B 7402
+part 17A 7402
+part 5B 7402
+part 13C 7402
+part 1A 7403
+part 9A 7404
+part 3A 7404
+part 3B 7408
+part 13A 7410
+part 15B 7420
+part 19D 7430
+part 1B 7432
+part 11B 7432
+part 17C 7432
+part 3D 7450
+part 5A 7450
+part 11A 74S64
+
+# ---- the circled numbers: the card's edge plug ----
+part P NORD10-CARD-EDGE
+note The circled numbers are written as pins of P with no connector line: the names printed at circles 10-55 (IOERR at 10, IB14 at 12, PFAIL at 13, IB2 at 14, T3 at 15 ...) are this card's own and not the bus names that catalog/connectors/nord10-io-card-backplane.json gives those pins. No supply circle is drawn on the page.
+
+# ---- resistors and capacitors (no reference printed: named after the chip they stand at) ----
+part R-19A-1 10KOHM
+part C-19A-1 10PF
+part R-19A-2 33KOHM
+part C-19A-2 4.7NF
+part R-15A-1 220OHM
+part C-15A-1 C
+part R-17D-1 4.7KOHM
+part R-19C-1 4.7KOHM
+part R-1A-1 4.7KOHM
+part R-1B-1 820OHM
+part R-3A-1 100OHM
+part C-3A-1 100PF
+
+# ---- gates (pin numbers printed at every gate) ----
+gate 9C/11 nand 12,13>11
+gate 9C/6 nand 4,5>6
+gate 9C/8 nand 10,9>8
+gate 9C/3 nand 1,2>3
+gate 11C/6 nand 4,5>6
+gate 11C/8 nand 9,10>8
+gate 11C/3 nand 1,2>3
+gate 11C/11 nand 12,13>11
+gate 5C/8 nand 9,10>8
+gate 5C/6 nand 4,5>6
+gate 5C/3 nand 1,2>3
+gate 19C/11 nand 12,13>11
+gate 19C/6 nand 4,5>6
+gate 19C/8 nand 10,9>8
+gate 19C/3 nand 2,1>3
+gate 15A/8 nand 9,10>8
+gate 15A/11 nand 12,13>11
+gate 15A/6 nand 4,5>6
+gate 7B/13 nor 12,11>13
+gate 7B/10 nor 8,9>10
+gate 7B/1 nor 2,3>1
+gate 17A/4 nor 6,5>4
+gate 17A/10 nor 9,8>10
+gate 17A/1 nor 2,3>1
+gate 17A/13 nor 11,12>13
+gate 5B/4 nor 6,5>4
+gate 5B/13 nor 12,11>13
+gate 5B/1 nor 3,2>1
+gate 5B/10 nor 8,9>10
+gate 13C/1 nor 2,3>1
+gate 13C/13 nor 12,11>13
+gate 13C/10 nor 8,9>10
+gate 13C/4 nor 5,6>4
+gate 1A/3 nand 2,1>3
+gate 9A/8 not 9>8
+gate 9A/12 not 13>12
+gate 9A/2 not 1>2
+gate 9A/10 not 11>10
+gate 9A/4 not 3>4
+gate 9A/6 not 5>6
+gate 3A/4 not 3>4
+gate 3A/12 not 13>12
+gate 3A/2 not 1>2
+gate 3B/8 and 9,10>8
+gate 3B/11 and 13,12>11
+gate 3B/6 and 5,4>6
+gate 3B/3 and 1,2>3
+gate 13A/8 nand 10,11,9>8
+gate 13A/6 nand 3,5,4>6
+gate 13A/12 nand 1,13,2>12
+gate 15B/8 nand 12,13,10,9>8
+gate 15B/6 nand 2,1,4,5>6
+gate 19D/8 nand 1,2,3,4,6,5,11,12>8
+gate 1B/8 or 9,10>8
+gate 1B/6 or 5,4>6
+gate 1B/3 or 2,1>3
+gate 1B/11 or 12,13>11
+gate 11B/3 or 1,2>3
+gate 11B/6 or 4,5>6
+gate 11B/8 or 10,9>8
+gate 17C/8 or 9,10>8
+gate 17C/6 or 4,5>6
+gate 17C/11 or 12,13>11
+gate 3D/8 and-or-invert 1,13,9,10>8
+gate 3D/6 and-or-invert 3,2,4,5>6
+gate 5A/6 and-or-invert 2,3,4,5>6
+gate 5A/8 and-or-invert 1,13,9,10>8
+gate 11A/8 and-or-invert 1,12,13,11,10,9,5,4,6,2,3>8
+
+# ---- interrupt enable register (15C, 7C) ----
+net MCL~: P.47 15C.1 7C.1 1D.1
+net IB1: P.86 15C.11 5C.9 5C.10
+net IB2: P.80 15C.4 3D.3
+net IB3: P.82 15C.13 5C.4 5C.5
+net IB4: P.78 15C.6 1D.13
+net IB5: P.76 15C.3 1D.12
+net IB6: P.44 7C.11
+net IB7: P.42 7C.13
+net IB8: P.34 7C.4
+net IB9: P.32 7C.3
+net IB10: P.30 7C.6
+net IE1: 15C.10 13D.10
+net IE2: 15C.5 13D.4
+net IE3: 15C.12 17D.4
+net IE4: 15C.7 17D.10
+net IE5: 15C.2 15D.4
+net IE6: 7C.10 15D.10
+net IE7: 7C.12 7D.10 3B.13
+net IE8: 7C.5 7D.4
+net IE9: 7C.2 5D.10 3B.5
+net IE10: 7C.7 5D.4
+net IEKL: 17C.6 15C.9 7C.9
+note MCL~ at circle 47: the wire also ends in a diamond with the letter B printed beside it. 15C pin 1 hangs on that wire at a dot; 7C pin 1 and 1D pin 1 carry the name MCL with level digit 0.
+note Diamonds: an open diamond at a wire end is the page's mark for a signal that is used elsewhere on the page by name. Diamonds with no name of their own stand on the wires of circles 47 (letter B), 57, 10, 5, 45, 37, 81, 87, 77, 74, 15, 95, 67 and on the output of 17C pin 11.
+note 15C pins 14 and 15, and 7C pins 14 and 15, are not on the drawing.
+
+# ---- interrupt detect flip-flops (13D, 17D, 15D, 7D, 5D) ----
+net 1: 13D.12 13D.2 17D.2 17D.12 15D.2 15D.12 7D.12 7D.2 5D.12 5D.2
+net MCALL~: 1D.14 13D.13
+net MPV~: 15B.8 13D.1 13B.4
+net PF~: P.57 17D.1 R-17D-1.1
+net ROR~: P.50 17D.13
+net Z~: P.56 15D.1
+net PRIV~: 5A.6 15D.13 11B.5
+net IOERR~: P.10 7D.13 5B.11
+net PERR~: P.38 7D.1
+net 1B_8: 1B.8 5D.13
+net 1B_6: 1B.6 5D.1
+net MOPC: 1D.10 P.4 P.94 1B.9
+net MOR~: P.18 1B.10 5B.2
+net PFAIL~: P.13 P.48 1B.5 R-1B-1.1
+net +5V: R-1B-1.2
+net SI~: 1B.11 P.63 11C.12 11C.13 13A.1 13A.2 1B.4
+net TRAIIC~: 13C.10 13C.4 13D.11 13D.3 17D.3 17D.11 15D.3 15D.11 7D.11 7D.3 5D.11 5D.3
+net ID1~: 13D.9 11D.11
+net ID2~: 13D.5 11D.12 19D.5
+net ID3~: 17D.5 11D.13 19D.4
+net ID4~: 17D.9 11D.1 19D.6 11C.1 11C.2
+net ID5~: 15D.5 11D.2 9A.9
+net ID6~: 15D.9 11D.3 19D.1 19D.2 19D.3
+net ID7~: 7D.9 11D.4 19D.11
+net ID8~: 7D.5 9D.10
+net ID9~: 5D.9 9D.11 19D.12
+net ID10~: 5D.5 9D.12
+net ID5: 9A.8 7A.11 7A.10
+net ID4: 11C.3 11A.6
+note The net 1: every pin in it has its own short line that ends at a printed digit 1 (the logic-1 level). The page does not show where that level is made.
+note Three clock columns: one vertical wire joins 13D pin 11, 13D pin 3, 17D pin 3 and 17D pin 11 and meets the name TRAIIC (level 0) at a dot at 17D pin 11; a second joins 15D pin 3, 15D pin 11, 7D pin 11, 7D pin 3 with the name TRAIIC (level 0) at 7D pin 3; a third joins 5D pin 11 and 5D pin 3 with the name TRAIIC (level 0) at 5D pin 3. Each column CROSSES the lines to the other pins of those flip-flops (the preset, data 1 and clear lines) with no dot: the joints are large round dots, the crossings have none.
+note TRAIIC~ is made by 13C pins 10 and 4: the two outputs are drawn joined at one dot before the diamond named TRAIIC (level 0). Two outputs on one wire, as drawn.
+note PF~ (circle 57): a 4,7k resistor (R-17D-1) goes from the wire up to a bare bar with no text; a small ring with an unnamed diamond sits between the resistor and the wire. The bar end R-17D-1.2 is open.
+note 1B pin 8 to 5D pin 13: the wire crosses the third clock column with no dot. A small mark like the digit 1 stands under the output of that 1B gate, beside no wire; it is not read as anything.
+note Circle 13 is printed PFAIL (level 0). Circle 48 has no name of its own; a slanted line joins it at a dot to the wire of circle 13, where the 820 ohm resistor to the text +5V also ends. The text TRAIIC (level 0) beside circle 48 belongs to the line into 5D pin 3. Both circles are in PFAIL~.
+note MOPC: the first letter is drawn like an H at 1B pin 9; at 1D pins 10 and 11 and at 13A pin 4 it reads M. One name, MOPC. Circle 4 is printed MOPC (level 1); circle 94 hangs on the same wire at a dot and has no name.
+note 15D pin 5: the wire goes on from the dot at the diamond ID5 (level 0) up to 9A pin 9; 9A pin 8 is the diamond ID5 (level 1).
+note 17D pin 9: from a dot at the diamond ID4 (level 0) a wire goes down to 11C pins 1 and 2 (joined at a dot); 11C pin 3 is the diamond ID4 (level 1).
+note Pins 6 and 8 of the 7474 halves are not on the drawing.
+
+# ---- priority encoders (9D, 11D) and the IIC outputs ----
+net GND: 9D.5
+net 1: 9D.4 9D.3 9D.2 9D.1 9D.13 11D.10
+net 9D_15: 9D.15 11D.5
+net 9D_14: 9D.14 9C.12 9C.13
+net IIC3: 9C.11 P.92
+net 11D_6: 11D.6 11C.4 11C.5
+net IIC2: 11C.6 P.93
+net 9D_7: 9D.7 9C.4
+net 11D_7: 11D.7 9C.5
+net IIC1: 9C.6 P.90
+net 11D_9: 11D.9 9C.10
+net 9D_9: 9D.9 9C.9
+net IIC0: 9C.8 P.91
+net 11D_15: 11D.15 11C.9
+net IINT~: 11C.8 P.25
+note 9D pins 4, 3, 2, 1 and 13 are joined by one vertical wire with a dot at each, and the top one ends at a printed 1. 9D pin 5 ends at the text GND.
+note The wire from 9D pin 9 down to 9C pin 9 crosses the lines of 11D pins 6, 7 and 9 with no dot; the wire from 9D pin 7 down to 9C pin 4 crosses the line of 11D pin 6 with no dot (looked at 8 times enlarged beside the real dot at 11C pins 4 and 5).
+note 9D pins 6 and 14 of 11D: 9D pin 6 and 11D pin 14 are not on the drawing.
+note SI is printed at two different wires: at circle 35 (into 3A pin 1) and at the diamond on the output 11C pin 11, which is made from SI~ . The inputs that carry only the name SI (11C pin 10, 11A pin 12, 11A pin 4) are open: the page does not say which of the two wires they take. The output wire is named 11C_11.
+
+# ---- SI, PILKL ----
+net SI: P.35 3A.1
+net 3A_2: 3A.2 1B.12 1B.13
+net 11C_11: 11C.11
+net T3: P.15 13A.13 5A.13
+net PILKL: 13A.12 P.66
+note SI~: from 1B pin 11 a dot joins circle 63 (SI, level 0), a wire up to 11C pins 12 and 13, and a wire down to 13A pin 1 (dot) and on to 13A pin 2. That wire crosses the T3 line into 13A pin 13 with no dot. 1B pin 4 carries the name SI (level 0).
+
+# ---- status register 1D, read-back 1C ----
+net IB0: P.84 3D.1
+net ION: 1D.7 3D.13
+net ION~: 1D.6 P.45 1C.4 3D.9 5B.6 11B.2
+net 5C_8: 5C.8 3D.10
+net 3D_8: 3D.8 1D.5
+net PON: 1D.2 3D.2 3B.10 15B.9
+net PON~: 1D.3 P.37 1C.6 3D.4
+net 5C_6: 5C.6 3D.5
+net 3D_6: 3D.6 1D.4
+net MOPC~: 1D.11 13A.4
+net 17C_8: 17C.8 1D.9
+net STSRD~: P.26 1C.1
+net GND: 1C.2 1C.14 1C.7 1C.9
+net IB15~: 1C.3 1C.13 P.16
+net IB14~: 1C.5 P.12
+net QCY3~: 13B.9 1C.12
+net PGSE~: 17C.11 13B.3 P.62 1C.15
+note 1C: pins 2 and 14 end at the text GND; pins 7 and 9 are joined at a dot to a ground symbol. Pin 13 goes up the right side to a dot on the pin 3 wire (circle 16) and crosses the pin 5 wire (circle 12) with no dot. Pins 10 and 11 are not on the drawing.
+note 1D pin 15 is not on the drawing.
+
+# ---- 7A latch, CYCL3 ----
+net CYCL3~: P.5 7A.15 3A.3 13B.12
+net 3A_4: 3A.4 R-3A-1.1
+net 3A_13: R-3A-1.2 3A.13 C-3A-1.1
+net GND: C-3A-1.2
+net 3A_12: 3A.12 7A.1
+net DIFF~: P.52 9A.13
+net 9A_12: 9A.12 7A.13
+net CDIFF: 7A.12 7A.14 11A.2 11A.3
+net CID5: 7A.9 11A.9
+net STOP~: P.36 9A.1
+net 9A_2: 9A.2 7A.3
+net COINC~: P.43 9A.11
+net 9A_10: 9A.10 7A.6
+net 7A_4: 7A.4 7A.2 9A.3
+net OPCOM~: 9A.4 P.39
+net 7A_7: 7A.7 7A.5 9A.5
+net OPINT~: 9A.6 P.40
+note 7A: each of the outputs 12, 4 and 7 is drawn back round the box to an input of its own section (12 to 14, 4 to 2, 7 to 5). The wire from 9A pin 2 into pin 3 and the wire from 9A pin 10 into pin 6 cross those loops with no dot. Pins 11 and 10 are joined at a dot on the line named ID5 (level 1).
+note C-3A-1 (100pF) goes from the dot between the 100 ohm resistor and 3A pin 13 to a ground symbol.
+
+# ---- interrupt request (19D, 13A, 15A, 11A, 11B) ----
+net PIL1: P.59 13A.10
+net PIL2: P.61 13A.11
+net PIL3: P.71 13A.9
+net 13A_8: 13A.8 13A.5
+net PE14: P.27 13A.3
+net IIE~: 13A.6 15A.4 15A.5 5B.5
+net 15A_6: 15A.6 11A.5 11A.11 11A.10
+net 19D_8: 19D.8 11A.1 11A.13
+net 11A_8: 11A.8 11B.1
+net INT~: 11B.3 P.49 11B.4
+net PRIVINT~: 11B.6 P.28 P.29
+note 19D: pins 1, 2 and 3 are joined by a wire down their left ends, and the line named ID6 (level 0) meets it at a dot at pin 3.
+note 11A: the pin numbers stand above their lines. Pin 1 is the wire from 19D pin 8; a short wire from the dot there goes down the left of the boxed numbers to the line under 13, so pin 13 is on the same wire; the line between them (pin 12) carries the name SI. Pins 11 and 10 are joined the same way on the wire from 15A pin 6, which also goes to pin 5. Pins 2 and 3 are joined on the line named CDIFF.
+note Circle 28 is printed PRIVINT (level 0); circle 29 hangs on the same wire at a dot and has no name.
+
+# ---- PRIV, TRIO ----
+net TR14~: P.53 7B.12 7B.2 7B.3
+net PCR1~: P.89 3B.9
+net 3B_8: 3B.8 7B.11 5A.3 5A.4
+net 7B_13: 7B.13 7B.8 7B.9
+net TRIO~: 7B.10 P.58
+net 7B_1: 7B.1 5A.2
+net PJMP: P.79 5A.5
+note The wire from 3B pin 8 to 5A pins 3 and 4 crosses the TR14 wire (down to 7B pins 2 and 3) and the wire from 7B pin 1 up to 5A pin 2 with no dot; it has dots where it goes up to 7B pin 11 and down to 5A pin 4.
+note PJMP at circle 79: the third letter is drawn like an H, as the M is elsewhere on this page.
+
+# ---- MDRY ----
+net 5B_4: 5B.4 3B.12 3B.4
+net 3B_11: 3B.11 5B.12
+net 5B_13: 5B.13 1B.2
+net 3B_6: 3B.6 5B.3
+net 5B_1: 5B.1 1B.1
+net 1B_3: 1B.3 1A.2
+net MORE: P.54 1A.1 R-1A-1.1
+net MDRY~: 1A.3 P.41
+note R-1A-1 (4,7k) goes from the dot on the MORE wire (circle 54) to a bare bar with no text: R-1A-1.2 is open.
+
+# ---- paging part (inside the dashed frame: "This part is only used on machines with paging system") ----
+net IGRANT~: P.70 19A.1 15A.9 15A.10 17A.5
+net 1: 19A.2 19A.3 19A.11
+net 19A_14: 19A.14 C-19A-1.1
+net 19A_15: 19A.15 C-19A-1.2 R-19A-1.1
+net STARTP~: 19A.4 P.83 19A.10 11B.9
+net 19A_13: 19A.13 17A.6
+net 17A_4: 17A.4 15A.12
+net 15A_8: 15A.8 R-15A-1.1
+net 15A_13: R-15A-1.2 15A.13 C-15A-1.1
+net GND: C-15A-1.2 19A.9
+net PSTR~: 15A.11 P.85 17A.3
+net 19A_6: 19A.6 C-19A-2.1
+net 19A_7: 19A.7 C-19A-2.2 R-19A-2.1
+net OK: P.75 R-19C-1.1 19C.12 19C.13
+net OK~: 19C.11 15B.12 15B.13 5B.9
+net SHPS: 17A.1 5A.10 15B.10
+net TR3~: P.95 17A.9 17C.13
+net TRR~: P.67 17A.8 17C.10 17C.4
+net TRRPCR: 17A.10 P.64 3B.1
+net IB2~: P.14 3B.2
+net 3B_3: 3B.3 5A.1
+net FETCH~: P.46 5B.8
+net 5B_10: 5B.10 5A.9
+net WPCR~: 5A.8 P.65
+net SHADOW~: P.88 17A.11 17A.12
+net SHADOW: 17A.13 17A.2
+net TRA~: P.69 13C.2 13C.3 13C.12 17C.12
+net 13B_5: 13B.5 11B.10
+net PGSKL: 11B.8 P.60 13B.11
+net 1: 13B.1 13B.10 13B.13
+net GND: 13B.2
+note 19A is drawn as two boxes, both marked 19A. First box: pins 14 and 15 on top with the 10pF capacitor between them and a 10k resistor from pin 15 to a bare bar with no text (R-19A-1.2 open); pin 1 on the input drawn with a small box (IGRANT, level 0), pin 2 at a printed 1, pin 3 at the bottom at a printed 1; the output marked 0 is pin 4, the output marked 1 is pin 13. Second box: pins 6 and 7 on top with the 4,7nF capacitor and a 33k resistor from pin 7 to a bare bar with no text (R-19A-2.2 open); pin 10 from the pin 4 wire, pin 9 (the input with the small box) to a ground symbol, pin 11 at a printed 1.
+note 19A second box: the output marked 0 has a short line with no pin number and nothing on it; the output marked 1 has no line. No pin is written for them.
+note Circle 83 has no name of its own; it hangs at a dot on the wire of 19A pin 4, whose diamond is named STARTP (level 0). Circle 85 has no name of its own; it is on the output 15A pin 11, whose diamond is named PSTR (level 0).
+note IGRANT~: from a dot on the circle 70 wire a wire goes down to a dot at 15A pin 9, on to pin 10, and from the same dot up to 17A pin 5.
+note C-15A-1 is printed 100 with no unit: written with type C. It goes from the dot between the 220 ohm resistor and 15A pin 13 to a ground symbol.
+note R-19C-1 (4,7k) goes from a dot on the OK wire (circle 75) up to a bare bar with no text: R-19C-1.2 is open.
+note The wire from 17A pin 10 down to 3B pin 1 runs along the top of circle 14 and touches its ring; circle 14 (IB2, level 0) has its own line into 3B pin 2. They are read as two wires.
+note WPCR at circle 65: the first letter is blotted and is read as W.
+note TRA~ (circle 69): the wire crosses the TR5 wire going down from circle 74 with no dot, then has dots at 13C pin 2 and pin 3 and goes on down to 13C pin 12.
+note 13B first half: pin 4 MPV (level 0), pin 2 to a ground symbol, pin 3 from 17C pin 11, pin 1 at a printed 1, pin 5 to 11B pin 10. The wire of 17C pin 11 goes on down to an unnamed diamond and to circle 62, printed PGSE (level 0). Second half: pin 10 and pin 13 at a printed 1, pin 12 CYCL3 (level 0), pin 11 PGSKL (level 1), pin 9 the diamond QCY3 (level 0).
+
+# ---- TR decode (19C, 15B, 13C, 17C) ----
+net TR4~: P.81 17C.9 19C.5 19C.10 15B.4
+net TR5~: P.74 17C.5 15B.5 13C.11
+net TR6~: P.87 19C.4 15B.1
+net TR7~: P.77 19C.9 15B.2
+net IS1: 19C.6 P.73
+net IS0: 19C.8 P.68
+net 15B_6: 15B.6 19C.2
+net 13C_1: 13C.1 19C.1
+net INTRD~: 19C.3 P.72
+net 13C_13: 13C.13 13C.8 13C.9 13C.5 13C.6
+note 13C pin 13 goes to a dot from which one wire goes up to 13C pin 9 (dot) and pin 8, and one down to pin 5 (dot) and pin 6.
+
+# ---- spare parts drawn at the bottom, beside the title block ----
+nc 9C.1 9C.2 9C.3 5C.1 5C.2 5C.3
+note Spare gates: 9C pins 1, 2 > 3 and 5C pins 1, 2 > 3 are drawn with a small open ring at the end of every pin and no wire.
+note Spare resistor: a 4,7k resistor is drawn from a bare bar to a small open ring with the text 17B6. The page prints "1 stk. BECKMAN 4,7k" under circle 29 and "76 term." beside it. No type or position of that resistor pack is printed apart from the text 17B6, so the pack is not written as a part; the three 4,7k resistors that are drawn on wires (at circles 57, 75 and 54) are written as single resistors R-17D-1, R-19C-1 and R-1A-1, and the spare one is not written.
+note OPEN: whether the four 4,7k resistors are the one Beckman pack at position 17B, and which pack pins they are.
+
+# ---- parts list and types ----
+note Parts list as printed: 5 pk 7400, 4 7402, 1 7403, 2 7404, 1 7408, 1 7410, 1 7420, 1 7430, 3 7432, 2 7450, 1 74S64, 6 7474, 1 74123, 1 74157, 2 74174, 1 74175, 1 8831, 2 9318; 36 pk.
+note Types printed in the box: 74174 (15C, 7C), 9318 (9D, 11D), 7474 (both halves of 13D, 17D, 15D, 7D, 5D, 13B), 74157 (7A), 74175 (1D), 8831 (1C).
+note Types from the parts list, each symbol kind fitting one list line and the drawn pin numbers fitting the chip: the five small boxes with two inputs 9C, 11C, 5C, 19C, 15A = 7400; the same box with three inputs 13A = 7410, four inputs 15B = 7420, eight inputs 19D = 7430; the four crossed boxes 7B, 17A, 5B, 13C = 7402; the three crossed boxes with a triangle 1B, 11B, 17C = 7432; the box with a triangle and the position printed inside 3B = 7408; the two boxes with one slanted line 9A, 3A = 7404; the one symbol drawn with two upright bars 1A = 7403; the two boxes with two input groups 3D, 5A = 7450; the box with four input groups (4, 2, 3 and 2 inputs) 11A = 74S64; the two one-shot boxes 19A = 74123.
+note No supply pins of the chips are drawn on this page; none are written.
+
+open R-19A-1.2 R-19A-2.2 R-17D-1.2 R-19C-1.2 R-1A-1.2
+open 11C.10 11A.12 11A.4
+inferred 19A 9C 11C 5C 19C 15A 7B 17A 5B 13C 1A 9A 3A 3B 13A 15B 19D 1B 11B 17C 3D 5A 11A

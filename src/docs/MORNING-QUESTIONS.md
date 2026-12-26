@@ -213,8 +213,90 @@ What the answer changes: which of the two is built; card 1060 is written right a
   plain two-input box (74S00, 74S03, 74S37 and 74S38 have the same pins); the card file has it
   as 74S00.
 
-Done meanwhile: both are read in full; the part lines of those positions are left out, so the
-reading check shows problems for them only, and neither card is written.
+- Card 1054 (panel control 2): 14A prints no type and the parts list (25 pk) has no line left
+  for it; its three gates are drawn with a thick bar at top and bottom, unlike the six 7400
+  positions. The card file has 14A as 7400.
+- Card 1034 (paging surrogat): 12B (two plain two-input boxes with a letter S outside the
+  corner) and 14B (two boxes with a bar and a pointed end, the shape ND-13.003.01 draws for
+  the 7438) print no type, and the page has no parts list.
+
+Done meanwhile: all four are read in full; the part lines of those positions are left out, so
+the reading check shows problems for them only, and none of the four is written.
 
 Question: can the board photos settle these types?
+
+## 19. What every read card left open, in one page
+
+[card-readings/OPEN-POINTS.md](card-readings/OPEN-POINTS.md) lists, for each of the 75 read
+cards, the pins left open, how many pins and types were worked out and not read as printed,
+and the readers' notes that say something is open, not readable or reads two ways. It is made
+by `tools/card-readings.py open-points` from the reading files. The same kinds of point come
+back on most cards: a resistor end on a supply bar with no text; a signal name printed at two
+wires; a plug circle or pin number that is blotted; a resistor pack with no type; small marks
+on input lines with no part drawn; a logic 1 line with no source on the page.
+
+Question: which kinds should be settled from the boards or the backwiring lists first?
+
+## 20. Card file and drawing disagree on a placed chip
+
+- Card 1074 (control receiver), 2A and 2B: the card file has 74151. The printed digit reads
+  74151 or 74161; the drawn pins (1, 9, 2, 7, 10 in; 11 and 15 out; 2A pin 15 into 2B pins 7
+  and 10) fit `74161.json` and not `74151.json`. The reading has 74161, marked as worked out.
+  `tools/card-readings.py sheet` stops on a placed part that disagrees, so the card is read
+  (0 problems) and NOT written.
+- Card 1054, 16B: printed 74114 in the box and in the parts list. The drawn pin numbers (15,
+  4, 6, 12, 10, 1 at the left; 14, 3, 5, 13, 11, 2 at the right; 9 below) do not fit the
+  14-pin file the 74114 is served from; they fit `74118.json` pin for pin. The page prints
+  "Nr. på pk. bein i 16B endret 26.2.75". Written as printed (74114).
+- Card 1068, 14B: the card file has 8097 with the comment "8097 written in the box"; nothing
+  is written in that box (question 18).
+
+Question: may the type of a placed chip be changed from a reading when the drawn pins prove
+it (1074), and what is 16B on card 1054?
+
+## 21. The chip type network trained again: one sure answer is wrong, for a reason
+
+`tools/recognition/scripts/typenet.py` now shrinks a box exactly as the program does (held
+against a line-for-line copy of the program's loops on 600 boxes: no picture differs). On the
+five cards kept out (172 checked boxes): the network in the program (`types-A`) knows the type
+of 162 and gets 105 right; it is at least 95 % sure at 43, all right. The new one (`types-B`,
+96 types) knows 171, gets 162 right, is sure at 131 and right at 130 of those.
+
+The one sure and wrong answer: card 1041, position 2A, checked as 8123 ("written 8123"); the
+network says 74157 at 99.6 %. Both are four two-way selectors drawn as the same box; only the
+written type tells them apart. A network that looks at the shape cannot do better there.
+
+Done meanwhile: `types-B` is in the work folder of the Linux machine, not in the program.
+
+Question: put it in the program with a list of types that draw alike (8123 and 74157), where
+the network's answer is never taken as sure? Or leave it out until that is measured?
+
+## 22. Card 1092 prints 7455, and no maker's book lists a plain 7455
+
+The parts list of card 1092 (buffered DMA register) prints "2pk 7455" for 2D and 4D, drawn as
+AND-OR-INVERT gates with pins 13, 12, 11, 10 and 1, 2, 3, 4 to 8. Four data books were read
+for the type (TI TTL Data Book 1976, National 1976, Signetics 1978, Fairchild 1978): each
+lists the 74H55, and TI, National and Signetics also the 74L55 or 74LS55; none lists a plain
+7455. TI page 5-19 gives the 74H55 pins A to D on 1 to 4, E to H on 10 to 13, Y on 8, the
+pins the card draws; the catalogue has `74H55.json`. The page of card 1077 prints "7455 endr.
+t. 74H55 2.10.78".
+
+Done meanwhile: nothing changed; 2D and 4D of card 1092 keep the printed type and have no
+chip file, as before.
+
+Question: write 2D and 4D of card 1092 as 74H55 (marked as worked out), or give the lookup a
+rule that a plain 7455 means the 74H55 file?
+
+## 23. A 7447 chip file is ready, with points about how it is written
+
+Made from TI TTL Data Book 1976 pages 7-22 to 7-28 (the book lists only the SN7447A; the
+figures are a revision set "A", the plain part has pins and function only). It waits in
+`docs/card-readings/_agents/chips/7447.json` and is not in the catalogue yet. Points to
+decide before it goes in: the pin BI/RBO is an output with its own pull-up that is also an
+input (the format has no word for it; written open-collector), and the segment formulas read
+the level of that pin of the same chip. Card 1029 (12A and 10A, printed "MSD 047", the parts
+list says 7447) is the card that needs it.
+
+Question: is open-collector the right way to write BI/RBO, or does the format get a word for
+an output with a pull-up that can be pulled low from outside?
 

@@ -1,0 +1,288 @@
+# Card 1075 MICROADDRESSING (NORD-10), sheet 2A75, one drawing page. Title block: MICROADDRESSING 1075, 1075/II, A/S NORSK DATA-ELEKTRONIKK.
+# Read from the page picture sheets/nord-10/1075-microaddressing-files/sources/2A75-p90.png (300 dpi) in enlarged tiles (docs/card-readings/1075/tiles), doubtful prints at 5x to 10x.
+# Names: the small 0 after a name is written as a tilde (IR6~ = IR6 with level digit 0); level digit 1 = no tilde.
+block MICROADDRESSING
+page 1
+
+# ---- chips with the type printed in the box ----
+part 2D 74175 429 188 92 359
+part 2C 74175 425 661 94 359
+part 5C 74175 421 1133 94 357
+part 5A 74175 418 1602 93 358
+part 10C 74151 1200 208 122 270
+part 10B 74S153 2256 346 94 298
+part 12B 74S153 1813 520 93 298
+part 12C 74S153 2253 846 90 299
+part 15B 74S153 1811 1021 91 300
+part 12A 74S153 2248 1464 93 299
+part 5B 74161 2581 435 185 241
+part 8B 74161 2580 935 183 242
+part 8A 74161 2574 1436 185 241
+
+# ---- bus drivers: the print in the box is blotted, the type is taken from the parts list ----
+part 2B 8098 3086 437 66 240
+part 2A 8098 3082 1439 64 238
+inferred 2B 2A
+note 2B and 2A: the type print inside each box is blotted (2A reads like 8C99, 2B the same shape); the parts list prints "2 pk DM8098" and these two are the only chips of that drawn shape, so the type is written 8098 as the list prints it without the maker's letters. Each chip is drawn in two parts: 2B at 3086,437 (pins 1 to 7, 10, 9) and at 3086,937 (pins 15, 12, 11, 14, 13); 2A at 3082,1439 (pins 1 to 7, 10, 9) and at 3086,1056 (pins 12, 11, 14, 13, 15). The box on the part line is the larger part.
+
+# ---- gates: no type printed at the symbol; type from the symbol, the letter S under it and the printed parts list ----
+part 15C 74S10
+part 18C 74S00
+part 12D 7400
+part 18D 74S11
+part 10D 7425
+part 15D 7425
+part 5D 74S64
+part 8D 74S64
+part 8C 74S64
+part 18B 74S64
+part 18A 74S64
+part 15A 74S64
+inferred 15C 18C 12D 18D 10D 15D 5D 8D 8C 18B 18A 15A
+note Gate types are not printed at the symbols; each symbol prints only its position, and an S under it when it is a Schottky part. They are taken from the parts list: 15C three gates with three inputs each and an S = the one 74S10; 18C four gates with two inputs and an S = the one 74S00; 12D three gates with two inputs and no S = the one 7400; 18D three gates with three inputs drawn with the AND triangle and an S = the one 74S11; 10D and 15D two gates each with four inputs, a strobe pin at the bottom and no S = the two 7425; 5D, 8D, 8C, 18B, 18A, 15A one gate each with eleven inputs in four groups and an S = the six 74S64. The gate kinds (nand, and, nor, and-or-invert) follow from these types.
+note Parts list as printed: 1 pk 7400, 1 pk 74S00, 1 pk 74S10, 1 pk 74S11, 2 pk 7425, 6 pk 74S64, 1 pk 74151, 5 pk 74S153, 3 pk 74161, 4 pk 74175, 2 pk DM8098; 27 pk, 75 Term. Margin text: "Paafoert 1075/II (ingen rettelser) 9.12.75". The 27 packs are the 27 parts above.
+
+# ---- plug: the circled numbers; the names at the circles are the card's own ----
+part P NORD10-CARD-EDGE
+note Plug circles read with their printed names: 4 IB12~, 5 IB8~, 6 IB4~, 7 IB0~, 8 IB13~, 9 IB9~, 10 IB5~, 11 IB1~, 12 IB14~, 13 IB10~, 14 IB6~, 15 IB2~, 16 IB15~, 17 IB11~, 18 IB7~, 19 IB3~, 20 MIR1, 21 MIR0, 22 MIR2, 23 MIR4, 24 MIR3, 25 MIR6, 26 MIR5, 27 MIR7, 28 CIKL, 32 MPCRO~, 33 CJARG~, 34 SIR9, 35 MPC0, 36 OPINT~, 37 MPC1, 38 OPCOM~, 39 MPC2, 40 FETCH~, 41 MPC3, 42 DBL~, 43 MPC4, 44 FIND~, 45 MPC5, 46 MCL~, 47 MPC6, 48 INT~, 49 MPC7, 51 MPC8, 52 MPCKL, 53 MPC9, 55 MPC10, 57 MPC11, 61 IR0, 63 IR1, 65 IR2, 66 MPCLD~, 67 IR3, 68 STSQ, 69 IR0~, 71 IR1~, 73 IR2~, 74 "GND (SM" with level digit 1, 77 IR4, 79 IR5, 81 IR6, 82 IR10, 83 IR8, 84 MIR10, 85 IR9, 86 PTSEL, 87 MIR11, 88 MIR9~, 89 MIR9~, 90 MIR29~, 91 MIR31, 92 BREN~, 93 MIR29, 94 REL~, 95 MIR31~.
+
+# ---- resistors: no reference printed ----
+part R-15C-1 1KOHM
+part R-15C-2 1KOHM
+note R-15C-1 is the 1K resistor drawn upright at x 993, y 500 to 548, left of gate 15C (pins 3, 4, 5): its top end goes to the text +5V, its bottom end to the dot on the STSQ line from plug circle 68. R-15C-2 is the 1K resistor drawn upright at x 1050, y 780 to 840, below gate 15C: its top end goes to the text +5V, its bottom end to a diamond with the name 1, level digit 1. No pin numbers are printed at a resistor: pin 1 is the +5V end.
+inferred R-15C-1.1 R-15C-1.2 R-15C-2.1 R-15C-2.2
+
+# ---- gates ----
+gate 15C/6 nand 3,4,5>6 1078 530 35 94
+gate 15C/8 nand 9,10,11>8 1729 168 34 94
+gate 15C/12 nand 2,13,1>12 1690 1580 33 94
+gate 18C/11 nand 12,13>11 1731 317 30 56
+gate 18C/8 nand 9,10>8 1846 242 34 65
+gate 18C/6 nand 5,4>6 1107 1178 32 64
+gate 18C/3 nand 1,2>3 2128 1977 34 65
+gate 18D/6 and 4,3,5>6 1077 1045 63 94
+gate 18D/8 and 9,10,11>8 1809 1433 63 93
+gate 18D/12 and 1,2,13>12 1777 1756 61 94
+gate 10D/8 nor 9,10,12,13>8 805 1485 35 127
+gate 10D/6 nor 1,2,4,5>6 803 1717 34 134
+gate 15D/6 nor 1,2,4,5>6 416 2102 33 120
+gate 15D/8 nor 9,10,12,13>8 891 2107 32 124
+gate 12D/6 nand 4,5>6 744 1929 32 67
+gate 12D/8 nand 9,10>8 859 2005 34 64
+gate 12D/11 nand 12,13>11 830 2225 32 65
+gate 5D/8 and-or-invert 1,11,12,13,9,4,5,6,2,3>8 1344 517 63 329
+gate 8D/8 and-or-invert 1,11,12,13,9,10,4,5,6,2,3>8 1342 900 61 328
+gate 8C/8 and-or-invert 1,11,12,13,9,10,4,5,6,2,3>8 1340 1282 59 328
+gate 18B/8 and-or-invert 1,11,12,13,9,10,4,5,6,2,3>8 1337 1668 61 329
+gate 18A/8 and-or-invert 1,11,12,13,9,10,4,5,6,2,3>8 1716 1931 62 333
+gate 15A/8 and-or-invert 1,11,12,13,9,10,4,5,6,2,3>8 2303 1937 63 331
+note The strobe pin of each 7425 gate is drawn at the bottom of the symbol and is in a net below, not on the gate line: 10D pin 11 and pin 3, 15D pin 3 and pin 11.
+
+# ---- the high level: +5V over a 1K resistor, named 1 ----
+net +5V: R-15C-1.1 R-15C-2.1
+net 1: R-15C-2.2
+
+# ---- registers 2D, 2C, 5C, 5A (74175): data from the IB lines, clock CIKL ----
+net CIKL: P.28 2D.9 2C.9 5C.9 5A.9
+net 1: 2D.1 2C.1 5C.1 5A.1
+net IB0~: P.7 2B.3 2D.4
+net IB1~: P.11 2B.5 2D.5
+net IB2~: P.15 2B.9 2D.13
+net IB3~: P.19 2B.7 2D.12
+net IB4~: P.6 2B.11 2C.4
+net IB5~: P.10 2B.13 2C.5
+net IB6~: P.14 2A.11 2C.13
+net IB7~: P.18 2A.13 2C.12
+net IB8~: P.5 2A.3 5C.4
+net IB9~: P.9 2A.7 5C.12
+net IB10~: P.13 2A.5 5C.5
+net IB11~: P.17 2A.9 5C.13
+net IB12~: P.4 5A.4
+net IB13~: P.8 5A.5
+net IB14~: P.12 5A.13
+net IB15~: P.16 5A.12
+note Each driver output of 2B and 2A goes to its plug circle (IB0~ to IB11~) and has a dot with a diamond that carries no name; the register inputs of 2D, 2C and 5C print the names IB0~ to IB11~ and are joined to those wires by name. IB12~ to IB15~ come from circles 4, 8, 12 and 16 straight to 5A.
+
+net CAR0: 2D.3 P.61 10B.4
+net IR0~: 2D.2 P.69
+net CAR1: 2D.6 P.63 10B.12
+net IR1~: 2D.7 P.71
+net CAR2: 2D.14 P.65 12B.4
+net IR2~: 2D.15 P.73
+net CAR3: P.67 12B.12
+inferred 2D.6
+note CAR0 to CAR5 and CAR10: the register pin's line ends in a diamond with the name CARn level 1; a line starts at the end of that name and runs to the plug circle, where the name IRn level 1 is printed (61 IR0, 63 IR1, 65 IR2, 67 IR3, 77 IR4, 79 IR5, 82 IR10). The line from the name to the circle is taken as the same wire as the diamond's. Two names on one wire: the net takes the name at the driver (CARn), IRn is the name at the circle.
+note 2D pin 6 (CAR1): the print is a blot shaped like 5 or 6; 5 is printed clearly at the IB1~ input of 2D, so it is 6.
+note 2D, the output line to the diamond CAR3 (on to circle 67): its pin number is an unreadable blot. Pins 10 and 11 are the two pins of 2D with no number printed elsewhere, so the print does not settle it: the pin is left out and net CAR3 has no register pin.
+
+net CAR4: 2C.3 P.77 12C.4
+net CAR5: 2C.6 P.79 12C.12
+net IR6: 2C.14 P.81 18D.1 15B.4
+net IR6~: 2C.15 5D.1 18D.4
+net IR7: 2C.11 15C.11 18C.12 15B.12
+net IR7~: 2C.10 5D.11 8D.13 18D.5
+inferred 2C.6
+note 2C pin 6 (CAR5): blot shaped like 5 or 6; 5 is printed clearly at the IB5~ input of 2C, so it is 6. Pins 2 and 7 of 2C are not drawn.
+note 2C pin 14 has a dot and two diamonds, IR6 and CAR6 (both level 1); a line from the name IR6 runs to circle 81 (IR6). Net IR6; 15B pin 4 prints CAR6. 2C pin 11 has two diamonds, IR7 and CAR7; net IR7; 15B pin 12 prints CAR7.
+
+net IR8: 5C.3 P.83 10C.11 12D.13 15D.2
+net IR8~: 5C.2 5D.2 5D.3 8C.13 18B.13
+net IR9: 5C.11 P.85 10C.10
+net IR9~: 5C.10 10D.5 12D.10 8D.9 8D.2 18A.13
+net CAR10: 5C.6 P.82 12A.4 15D.5 10C.9
+net IR10~: 5C.7 15D.12 8C.9 8C.3
+net IR11: 5C.14 12A.12 15C.10 18C.5 10D.13 5D.4 8D.1 8C.1 10B.10 12C.5
+net IR11~: 5C.15 18C.1 18D.3 18D.2 5D.12
+inferred 5C.6
+note 5C pin 6 (CAR10): blot shaped like 5 or 6; 5 is printed clearly at the IB10~ input of 5C, so it is 6.
+note 5C pin 2 has two diamonds, CAR8~ and IR8~ (both level 0); net IR8~; 18B pin 13 prints CAR8~. 5C pin 10 has two diamonds, CAR9~ and IR9~; net IR9~; 18A pin 13 prints CAR9~. 5C pin 14 has two diamonds, IR11 and CAR11; net IR11; 12A pin 12 prints CAR11. 5C pins 3 and 11 each have a dot with a diamond that carries no name and go on to circles 83 (IR8) and 85 (IR9).
+note The name IR10 level 1 is printed only at circle 82, on the CAR10 wire; the inputs that print IR10 (15D pin 5, 10C pin 9) are in net CAR10.
+
+net IR12: 5A.3 18C.4 18D.9 5D.5 8D.11 8C.11 12B.6
+net IR12~: 5A.2 18C.13 18D.13 10D.12 5D.13 8D.5 8D.6 8C.5 8C.6 15A.5
+net IR13: 5A.6 15C.9 18C.2 8D.10 8C.10 15A.6 12B.10 15B.5
+net IR13~: 5A.7 10D.10 5D.6 8D.12 8C.12
+net IR14: 5A.14 18D.10 18D.11 12C.6
+net IR14~: 5A.15 15A.1 15A.11
+net IR15: 5A.11 12C.10
+net IR15~: 5A.10 10D.9 15A.9
+inferred 5A.6
+note 5A pin 6 (IR13): blot shaped like 5 or 6; 5 is printed clearly at the IB13~ input of 5A, so it is 6.
+
+# ---- 10C (74151) and the STSQ gate ----
+net FETCH~: P.40 10C.3 10C.1 10C.14 10C.12
+net FIND~: P.44 10C.2 10C.15 10C.13
+net GND: 10C.4
+net PTSEL: 10C.5 P.86
+net STSQ: P.68 R-15C-1.2 15C.3 15C.4 15C.5
+net 15C_6: 15C.6 10C.7
+inferred 10C.10 P.86
+note 10C pin 10 (IR9): the print between the clear 9 and 11 on top of the box is a 1 and a blot; read as 10.
+note Plug circle at PTSEL: the second digit reads 5 or 6. Circle 85 is printed clearly at IR9 (5C pin 11), a different wire driven by another output, so this circle is 86.
+note The FIND~ line into 10C pin 13 crosses the upright FETCH~ line at about 1172,415 with a small blob, smaller than the joint dots on this page: taken as a crossing, not a joint (a joint would tie plug circles 40 and 44 together).
+
+# ---- gates 15C, 18C, 18D ----
+net 15C_8: 15C.8 18C.9
+net 18C_11: 18C.11 18C.10
+net XEP0: 18C.8 10B.5
+net 18C_6: 18C.6 8D.3 8C.2
+net 18C_3: 18C.3 15A.12
+net 18D_6: 18D.6 8D.4 8C.4
+net XEP5: 18D.8 12C.11
+net XEP10: 18D.12 12A.5
+net INT~: P.48 18B.1 18B.11 18B.10 18B.4 15C.2
+net OPINT~: P.36 18A.1 18A.11 18A.10 18A.4 15C.13
+net OPCOM~: P.38 15C.1
+net SPEC: 15C.12 10B.1 10B.15 12B.1 12B.15 12C.1 12C.15 15B.1 15B.15 12A.1 12A.15
+inferred 15C.10 15C.8 18C.10 18C.8
+note 15C gate at 1729,168: the middle input and the output print as blots (the input like 10 or 13, the output like 8 or 9). The other pins printed at 15C are 1, 2, 3, 4, 5, 6, 9, 11, 12, 13, which leaves 10 for the input and 8 for the output.
+note 18C gate at 1846,242: the lower input and the output print as blots. The other pins printed at 18C are 1, 2, 3, 4, 5, 6, 9, 11, 12, 13, which leaves 10 for the input and 8 for the output.
+note The line from 18C pin 6 to 8D pin 3 and 8C pin 2 crosses the upright line from 18D pin 6 at about 1197,1210 with no dot: not joined.
+
+# ---- 10D, 12D, 15D ----
+net 10D_8: 10D.8 10D.1 10D.2 10D.4 12D.4 12D.5
+net 1: 10D.11 10D.3
+net SIR9: 10D.6 P.34
+net CJARG~: 12D.6 P.33 12D.9 12D.12
+net RIR9: 12D.8 15D.4 15D.10
+net 12D_11: 12D.11 15D.11
+net SM: P.74 12A.10 15D.1 15D.9
+net DBL~: P.42 15D.3
+net BREN~: 15D.6 P.92
+net REL~: 15D.8 P.94
+net GND: 15D.13
+inferred 10D.10 10D.8 15D.10
+note 10D gate at 805,1485: the second input prints as 1 and a blot (10), the output as a blot shaped like 8 or 9. The other pins printed at this half are 9, 12, 13 and the strobe 11, which leaves 10 and 8.
+note 15D gate at 891,2107: the second input (RIR9) prints as 1 and a blot. The other pins printed at this half are 9, 12, 13, 11 and 8, which leaves 10.
+note 12D pin 6 goes to circle 33 (CJARG~) and has a dot with a diamond that carries no name; the same wire goes on to 12D pin 9. 12D pin 12 prints the name CJARG~ and is joined by name.
+note Plug circle 74: the text at the circle reads "GND (SM" with level digit 1. The wire from the circle has a dot with a diamond that carries no name and goes to 12A pin 10. The net is named SM, and the two 15D inputs that print SM level 1 are joined by name. The word GND at this circle is not joined to the net GND: what the text means is not printed.
+
+# ---- and-or-invert gates 5D, 8D, 8C: XEP1, XEP2, XEP3 ----
+net GND: 5D.9
+net XEP1: 5D.8 10B.11
+net XEP2: 8D.8 12B.5
+net XEP3: 8C.8 12B.11
+inferred 5D.13 5D.9 5D.4 5D.8 8D.8 8C.8
+note 5D: the fourth input (IR12~) prints like 12 or 13; 12 is printed clearly at the input above it, so it is 13. The fifth input prints as a blot that reads 9. The input IR11 prints as a blot that reads 4. The output prints as a blot shaped like 8.
+note 5D, the sixth input: a small box round a number joins it to the line of pin 9 and to GND, but the number in the box cannot be read. It is left out of the gate line and of the net GND (it would be pin 10 if the number were readable).
+note 8D and 8C: the output number prints as a blot shaped like 8; the eleven inputs print 1, 11, 12, 13, 9, 10, 4, 5, 6, 2, 3, which leaves 8.
+note Tied inputs (a small box round the lower number joins it to the line above): 5D pins 2 and 3 (IR8~), 8D pins 5 and 6 (IR12~), 8C pins 5 and 6 (IR12~).
+
+# ---- and-or-invert gates 18B, 18A, 15A: MAR8, MAR9, MPAS0 ----
+net MIR29: P.93 18A.12 18B.12 15A.2
+net MIR29~: P.90 18A.5 18B.5
+net MIR31~: P.95 18A.9 18B.9 15A.10 15A.4
+net MIR31: P.91 15A.3 10B.2 12B.2 12C.2 15B.2 12A.2
+net 18A_6: P.88 18A.6
+net 18B_6: P.89 18B.6
+net GND: 18B.2 18B.3 18A.2 18A.3
+net MAR8: 18B.8 8A.3
+net MAR9: 18A.8 8A.4
+net MPAS0: 15A.8 10B.14 12B.14 12C.14 15B.14 12A.14
+open 15A.13
+inferred 18B.8 18A.8 15A.8 15A.5
+note 18B, 18A, 15A: the output number prints as a blot (15A like 3 or 8, 18B and 18A like 8); the eleven inputs of each print 1, 11, 12, 13, 9, 10, 4, 5, 6, 2, 3, which leaves 8. 15A pin 5 (IR12~): a small blot between the printed 4 and 6; 5 is the only input number not printed elsewhere at 15A.
+note 15A pin 13: the name reads MIR31 but its level digit is blotted (a 1 with a curved mark that could be part of a 0). The end is not joined by name: 15A pin 13 is open.
+note Plug circles 88 and 89 both print the name MIR9~. Circle 88 goes only to 18A pin 6, circle 89 only to 18B pin 6; the drawing does not join the two wires, so they are kept apart as 18A_6 and 18B_6 and neither is named MIR9~.
+note Plug circle 90: the level digit of MIR29 is blotted, shaped like a 0; circle 93 prints MIR29 with a clear 1, so circle 90 is MIR29~.
+note Plug circles 36 (OPINT~), 48 (INT~), 90, 91, 93 and 95 each have a dot with a diamond that carries no name; the other inputs that print those names are joined by name.
+
+# ---- selectors 10B, 12B, 12C, 15B, 12A (74S153) ----
+net GND: 10B.6
+net MIR0: P.21 10B.3
+net MIR1: P.20 10B.13
+net 10B_7: 10B.7 5B.3
+net 10B_9: 10B.9 5B.4
+net MIR2: P.22 12B.3
+net MIR3: P.24 12B.13
+net 12B_7: 12B.7 5B.5
+net 12B_9: 12B.9 5B.6
+net MIR4: P.23 12C.3
+net MIR5: P.26 12C.13
+net 12C_7: 12C.7 8B.3
+net 12C_9: 12C.9 8B.4
+net 1: 15B.6 15B.11
+net GND: 15B.10
+net MIR6: P.25 15B.3
+net MIR7: P.27 15B.13
+net 15B_7: 15B.7 8B.5
+net 15B_9: 15B.9 8B.6
+net GND: 12A.6 12A.11
+net MIR10: P.84 12A.3
+net MIR11: P.87 12A.13
+net 12A_7: 12A.7 8A.5
+net 12A_9: 12A.9 8A.6
+inferred 12A.4 12A.3
+note 12A, third and fourth input on the left side (CAR10 and MIR10): both numbers print as blots, the upper one shaped like 4, the lower one like 3. The other pins printed at 12A are 1, 2, 5, 6, 7, 9, 10, 11, 12, 13, 14, 15, which leaves 3 and 4.
+
+# ---- counters 5B, 8B, 8A (74161) ----
+net MPCLD~: P.66 5B.9 8B.9 8A.9
+net MCL~: P.46 5B.1 8B.1 8A.1
+net MPCKL: P.52 5B.2 8B.2 8A.2
+net 1: 5B.7
+net 5B_15: 5B.15 8B.10 8B.7
+net 8B_15: 8B.15 8A.10 8A.7
+net MPC0: 5B.14 P.35 2B.2
+net MPC1: 5B.13 P.37 2B.4
+net MPC2: 5B.12 P.39 2B.10
+net MPC3: 5B.11 P.41 2B.6
+net MPC4: 8B.14 P.43 2B.12
+net MPC5: 8B.13 P.45 2B.14
+net MPC6: 8B.12 P.47 2A.12
+net MPC7: 8B.11 P.49 2A.14
+net MPC8: 8A.14 P.51 2A.2
+net MPC9: 8A.13 P.53 2A.6
+net MPC10: 8A.12 P.55 2A.4
+net MPC11: 8A.11 P.57 2A.10
+inferred 8A.2 8A.3 8A.4 8A.6
+note 5B, the middle pin on top of the box (between the printed 1 and 7): its number is an unreadable blot, so the pin is left out. Its line comes from the name 1 level 1 and has a dot from which a small box goes to pin 7: 5B pin 7 is in net 1.
+note Above 5B the upright lines of the name 1 and of MPCKL cross the level lines of MCL~ and MPCLD~ with small blobs (3 to 5 px wide; the joint dots on this page are about 8 px): taken as crossings, not joints.
+note 8A: the clock pin on top prints like 2 or 7; 7 is printed beside it, so it is 2. On the left side the first input (MAR8) prints as a blotted 3, the second (MAR9) like 4 or 6, the fourth like 5 or 6; 5 is printed clearly at the third, so the fourth is 6 and the second is 4. 8A pin 15 is not drawn.
+
+# ---- bus drivers 2B, 2A (8098): MPC0-11 to the IB lines when MPCRO~ ----
+net MPCRO~: P.32 2B.1 2B.15 2A.15 2A.1
+inferred 2B.10 2B.9 2A.11 2A.14 2A.13
+note 2B, third driver of the larger part (MPC2 to circle 15): the input prints as 1 and a blot, the output as a blot. 12 is printed at the smaller part of 2B, and the other pins printed at 2B are 1 to 7, 11, 13, 14, 15, which leaves 10 for the input and 9 for the output.
+note 2A, smaller part: the output of the driver with input 12 prints as a blot shaped like 11 or 17 (11); the second driver prints its input as a blot shaped like K and its output as a blotted 13. The other pins printed at 2A are 1 to 7, 9, 10, 12, 15, which leaves 11, 13 and 14.
+note Circle 32: the name at the circle is partly blotted (MPCRQ or MPCRO, level 0); the three other ends (2B pin 15, 2A pin 15, 2A pin 1) print MPCRO~ and are joined by name. The wire from circle 32 to 2B pin 1 has a dot with a diamond that carries no name.
+note No supply pin (+5V, GND) of any chip is drawn on this page.

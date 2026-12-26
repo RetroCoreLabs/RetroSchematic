@@ -1,0 +1,360 @@
+# Card 1071 NORD 50 DATA (NORD-10), sheet 2A71, print 1071.E,F, one drawing page (book page 84).
+# Read from the page picture 1071-nord-50-data-files/sources/2A71-p84.png (300 dpi) in enlarged tiles.
+# Names: the small 0 after a name is written as a tilde (CL~ = CL with level digit 0); level digit 1 = no tilde.
+block NORD_50_DATA
+page 1
+
+# ---- chips with the type printed in the box ----
+part 1A 74S157 2634 891 95 358
+part 5C 74155 1719 1917 92 301
+part 9D 74155 2634 479 96 300
+part 5D 8097 2160 1361 62 358
+part 9C 8097 2158 1772 63 358
+part 9B 8097 2572 1481 65 357
+part 3D 8097 3051 1481 63 357
+part 3C 7474
+part 9A 8160 2338 183 95 537
+note 1A: 74S157 is printed in the box; the parts list prints 74157.
+note 3C: two boxes, both marked 3C with 7474 printed in each (upper half pins 1-6, lower half pins 8-13).
+note 9A: the type printed in the box reads 8150 or 8160, the third digit is not clear. The parts list prints 1 pk 8160 and no 8150, and the drawn pins (1-6, 9-15 as inputs in pairs, 7 on top, 9 as the output) fit the 8160 catalogue file. Written 8160, with 9A on the inferred line.
+
+# ---- line drivers 8831 and line receivers 8820: the type is printed once, above 15D (8831) and above 13D (8820) ----
+part 15D 8831
+part 15A 8831
+part 15B 8831
+part 15C 8831
+part 19D 8831
+part 19C 8831
+part 19B 8831
+part 19A 8831
+part 11B 8831
+part 11A 8831
+part 13D 8820
+part 13A 8820
+part 13B 8820
+part 13C 8820
+part 17D 8820
+part 17C 8820
+part 17B 8820
+part 17A 8820
+part 11C 8820
+note 8831 is printed above the top box of 15D only, 8820 above the top box of 13D only. The other boxes are drawn the same with no type. The parts list prints 10 pk 8831 and 9 pk 8820; the boxes with pins 4,6 to 3,5 / 12,10 to 13,11 and enables 1,2 / 14,15 are ten positions (15D 15A 15B 15C 19D 19C 19B 19A 11B 11A), the boxes with pins 1,2,3 to 6 / 13,12,11 to 8 and strobes 4 / 10 are nine (13D 13A 13B 13C 17D 17C 17B 17A 11C). All of them but 15D and 13D are on the inferred line.
+note 11A: one box only (pins 10, 12, 11, 13, 14, 15); the other half is not drawn. 11C: one box only (pins 1, 2, 3, 4, 6); the other half is not drawn.
+
+# ---- gates: no type printed at any gate symbol; types from the parts list ----
+part 1C 7402
+part 3B 7404
+part 7D 7404
+part 7C 7404
+part 7B 7404
+part 5B 7408
+part 3A 7432
+part 11D 7437
+part 5A 7438
+part 1B 74132
+note Gate types come from the parts list on the page: 1 pk RES.1K, 1 pk 7402, 4 pk 7404, 1 pk 7408, 1 pk 7432, 1 pk 7437, 1 pk 7438, 1 pk 7474, 1 pk 74132, 2 pk 74155, 1 pk 74157, 4 pk 8097, 1 pk 8160, 9 pk 8820, 10 pk 8831 = 39 pk, 75 Term. Each symbol kind fits one list line: box with an X = 7402 (1C, four gates), box with one slanted line and a point = 7404 (3B, 7D, 7C, 7B, six gates each = 4 pk), plain box followed by the inverter box = 7408 (5B, four gates), X box followed by the inverter box = 7432 (3A, two gates drawn), box with a pointed right end = 7437 (11D, four gates), the same with a double line at the left = 7438 (5A, three gates drawn), plain box with a bar above and below = 74132 (1B, four gates). The drawn pin numbers fit each catalogue file. All ten are on the inferred line.
+gate 1C/13 nor 11,12>13
+gate 1C/4 nor 5,6>4
+gate 1C/1 nor 2,3>1
+gate 1C/10 nor 8,9>10
+gate 3B/10 not 11>10
+gate 3B/2 not 1>2
+gate 3B/4 not 3>4
+gate 3B/8 not 9>8
+gate 3B/6 not 5>6
+gate 3B/12 not 13>12
+gate 7D/4 not 3>4
+gate 7D/8 not 9>8
+gate 7D/6 not 5>6
+gate 7D/2 not 1>2
+gate 7D/10 not 11>10
+gate 7D/12 not 13>12
+gate 7C/6 not 5>6
+gate 7C/8 not 9>8
+gate 7C/4 not 3>4
+gate 7C/12 not 13>12
+gate 7C/10 not 11>10
+gate 7C/2 not 1>2
+gate 7B/8 not 9>8
+gate 7B/4 not 3>4
+gate 7B/6 not 5>6
+gate 7B/2 not 1>2
+gate 7B/12 not 13>12
+gate 7B/10 not 11>10
+gate 5B/6 and 4,5>6
+gate 5B/3 and 1,2>3
+gate 5B/11 and 12,13>11
+gate 5B/8 and 9,10>8
+gate 3A/8 or 9,10>8
+gate 3A/3 or 1,2>3
+gate 11D/3 nand 1,2>3
+gate 11D/11 nand 12,13>11
+gate 11D/8 nand 9,10>8
+gate 11D/6 nand 4,5>6
+gate 5A/6 nand 4,5>6
+gate 5A/3 nand 1,2>3
+gate 5A/11 nand 12,13>11
+gate 1B/3 nand 1,2>3
+gate 1B/11 nand 12,13>11
+gate 1B/6 nand 4,5>6
+gate 1B/8 nand 9,10>8
+
+# ---- the card's one 0-99 connector (circled numbers) ----
+part P NORD10_IO_CARD
+connector P nord10-io-card-backplane the circled numbers: bus pins 6-55 (the names printed at them are the bus names of the catalogue file) and the card's own cable pins 56-95 (LDEVC, LDEVS, LSTR, LSTOP pairs and the 16 data line pairs)
+note Connector: the names at circles 6-55 (OUTIDENT 6, INIDENT 7, OUTGRANT 8, INGRANT 9, BD0-BD15 at 10-30, IOXE 11, INPUT 15, CONNECT 23, BA0-BA9 at 32-44, LEV 12 at 35, MC 55) are the names connectors/nord10-io-card-backplane.json gives those pins. No supply circle is drawn on the page.
+
+# ---- switch blocks, resistors, capacitors, lamp ----
+part 7A SW-DIP-4
+part 1E SW-DIP-6
+part R-9A-1 1KOHM
+part R-9A-2 1KOHM
+part R-3D-1 1KOHM
+part R-11D-1 220OHM
+part C-11D-1 C
+part R-1B-1 220OHM
+part C-1B-1 330PF
+part R-1B-2 220OHM
+part C-1B-2 2200PF
+part C-3C-1 470PF
+part L-3A-1 LAMP
+note 7A: four contact pairs with the texts 7A1, 7A2, 7A3, 7A4 at the left contact, each pair joined by a drawn arc. 1E: six contact pairs with the texts 1E1 ... 1E6, no arc drawn. No type, no frame and no other number is printed; the parts list has no switch line. Written SW-DIP-4 and SW-DIP-6 after the number of pairs drawn (the card file's board facts name a switch at A7 with SW1-SW4 and one at E1 with SW1-SW6, only on print F). The number in 7A1 / 1E1 is taken as the lever number; the pins are placed by the catalogue rule (lever k = pin k and pin 2n+1-k), pin k on the left end. Which end is which pin is NOT read: all pins of 7A and 1E are on the inferred line.
+note Resistor and capacitor names are made (R-<position>-<n>): the drawing prints only values. 1K is printed at the resistors on 9A pin 15, 9A pin 9 and 3D pin 4; 220 with an ohm sign at three resistors.
+note C-11D-1: the value at the capacitor on 11D pin 2 reads 580pF or 680pF, the first digit is not clear; written with the type C. C-1B-2: the value reads 2200pF with the two 2s run together.
+note Resistor pack: the parts list prints 1 pk RES.1K and no position. The 1k resistor from +5V to the name H1 carries the text (1D13) = pack 1D pin 13. No type is printed, so no part is written for 1D and its pins are in no net. Whether the 1K resistors at 9A pin 15, 9A pin 9 and 3D pin 4 are also in that pack is OPEN: they carry no pack text and are written as three single resistors.
+note Fork marks: a small U-shaped mark on a short stub stands on the switch lines of 9A pins 13, 10, 1 and of 3D pins 6, 10, 12, 14, 2, at the place where the first line of each group (9A pin 15, 3D pin 4) has a full 1K resistor. No resistor box and no supply is drawn there. No part is written for them.
+
+# ---- bus data in: circles, inverters ----
+net BD0~: P.10 7D.3 5D.3
+net BD1~: P.12 7D.9 5D.5
+net BD2~: P.13 7D.5 5D.7
+net BD3~: P.14 7D.1 5D.9
+net BD4~: P.16 7D.11 5D.11
+net BD5~: P.17 7D.13 5D.13
+net BD6~: P.18 7C.5 9C.7
+net BD7~: P.20 7C.9 9C.9
+net BD8~: P.21 7C.3 9C.5
+net BD9~: P.22 7C.13 9C.13
+net BD10~: P.24 7C.11 9C.11
+net BD11~: P.25 7C.1 9C.3
+net BD12~: P.26 7B.9 9B.7
+net BD13~: P.28 7B.3 9B.3
+net BD14~: P.29 7B.5 9B.5
+net BD15~: P.30 7B.1 9B.9
+net BD0: 7D.4 15D.4 15D.6 3C.2
+net BD1: 7D.8 15D.12 15D.10
+net BD2: 7D.6 15A.4 15A.6 11D.4
+net BD3: 7D.2 15A.12 15A.10
+net BD4: 7D.10 15B.4 15B.6 3B.11
+net BD5: 7D.12 15B.12 15B.10
+net BD6: 7C.6 15C.4 15C.6
+net BD7: 7C.8 15C.12 15C.10
+net BD8: 7C.4 19D.4 19D.6
+net BD9: 7C.12 19D.12 19D.10
+net BD10: 7C.10 19C.4 19C.6
+net BD11: 7C.2 19C.12 19C.10
+net BD12: 7B.8 19B.4 19B.6
+net BD13: 7B.4 19B.12 19B.10
+net BD14: 7B.6 19A.4 19A.6
+net BD15: 7B.2 19A.12 19A.10
+note Each BDn line with level digit 0 goes from its circle to the inverter; a dot on it has a short hook down and to the left that ends open. The same name with level digit 0 is printed at the 8097 outputs (5D, 9C, 9B), joined by name.
+note The circle at BD4 reads 15 or 16 (the second digit is not clear). 15 is printed clearly at INPUT, and the row runs 14 (BD3), then this one, then 17 (BD5): written P.16, on the inferred line.
+note Each BDn with level digit 1 at the left edge goes to both inputs of one 8831 half (pins 4 and 6, or 12 and 10), joined by a bracket with a dot.
+
+# ---- data line pairs: 8831 out, circle, 8820 in ----
+net 15D_3: 15D.3 P.64 13D.1 13D.2
+net 15D_5: 15D.5 P.65 13D.3
+net 15D_13: 15D.13 P.66 13D.13 13D.12
+net 15D_11: 15D.11 P.67 13D.11
+net 15A_3: 15A.3 P.68 13A.1 13A.2
+net 15A_5: 15A.5 P.69 13A.3
+net 15A_13: 15A.13 P.70 13A.13 13A.12
+net 15A_11: 15A.11 P.71 13A.11
+net 15B_3: 15B.3 P.72 13B.1 13B.2
+net 15B_5: 15B.5 P.73 13B.3
+net 15B_13: 15B.13 P.74 13B.13 13B.12
+net 15B_11: 15B.11 P.75 13B.11
+net 15C_3: 15C.3 P.76 13C.1 13C.2
+net 15C_5: 15C.5 P.77 13C.3
+net 15C_13: 15C.13 P.78 13C.13 13C.12
+net 15C_11: 15C.11 P.79 13C.11
+net 19D_3: 19D.3 P.80 17D.1 17D.2
+net 19D_5: 19D.5 P.81 17D.3
+net 19D_13: 19D.13 P.82 17D.13 17D.12
+net 19D_11: 19D.11 P.83 17D.11
+net 19C_3: 19C.3 P.84 17C.1 17C.2
+net 19C_5: 19C.5 P.85 17C.3
+net 19C_13: 19C.13 P.86 17C.13 17C.12
+net 19C_11: 19C.11 P.87 17C.11
+net 19B_3: 19B.3 P.88 17B.1 17B.2
+net 19B_5: 19B.5 P.89 17B.3
+net 19B_13: 19B.13 P.90 17B.13 17B.12
+net 19B_11: 19B.11 P.91 17B.11
+net 19A_3: 19A.3 P.92 17A.1 17A.2
+net 19A_5: 19A.5 P.93 17A.3
+net 19A_13: 19A.13 P.94 17A.13 17A.12
+net 19A_11: 19A.11 P.95 17A.11
+note Data line pairs: no name is printed at circles 64-95; the nets are named after the 8831 output pin. At each 8820 the upper input line (pin 1 or 13) has a dot and a bracket down to pin 2 or 12.
+note The circle of 15D pin 13 reads 65 or 66 (the second digit is not clear). The circle straight above it, on the other wire (15D pin 5), prints 65 clearly, the circle above that 64 and the circle below 67; 66 is printed nowhere else on the page: written P.66, on the inferred line. The circle of 15C pin 3 reads 75 or 76. The circle straight above it, on the other wire (15B pin 11), prints 75 clearly, the circle above that 74 and the circle below 77; 76 is printed nowhere else on the page: written P.76, on the inferred line.
+note The lines from the circles to the 8820 inputs cross the strobe rail with no dot: not joined.
+net D0~: 13D.6 5D.2 9B.11
+net D1~: 13D.8 5D.4 3D.5
+net D2~: 13A.6 5D.6 3D.7
+net D3~: 13A.8 5D.10 3D.9 9B.13
+net D4~: 13B.6 5D.12 3D.11
+net D5~: 13B.8 5D.14 3D.13
+net D6~: 13C.6 9C.6 3D.3
+net D7~: 13C.8 9C.10
+net D8~: 17D.6 9C.4
+net D9~: 17D.8 9C.14
+net D10~: 17C.6 9C.12
+net D11~: 17C.8 9C.2
+net D12~: 17B.6 9B.6
+net D13~: 17B.8 9B.2
+net D14~: 17A.6 9B.4
+net D15~: 17A.8 9B.10
+note D0 ... D15 (level digit 0): the 8820 outputs, the 8097 inputs of 5D, 9C, 9B and the 8097 outputs of 3D (D1-D6) and 9B (pin 11 = D0, pin 13 = D3) carry the same names and are joined by name, as printed. This ties 8820 outputs to 8097 outputs.
+net 11D_3: 11D.3 15D.1 15D.2 15A.1 15A.2 15B.1 15B.2 15C.1 15C.2 19D.1 19D.2 19C.1 19C.2 19B.1 19B.2 19A.1 19A.2 15D.14 15D.15 15A.14 15A.15 15B.14 15B.15 15C.14 15C.15 19D.14 19D.15 19C.14 19C.15 19B.14 19B.15 19A.14 19A.15
+net 11D_11: 11D.11 13D.4 13D.10 13A.4 13A.10 13B.4 13B.10 13C.4 13C.10 17D.4 17D.10 17C.4 17C.10 17B.4 17B.10 17A.4 17A.10
+note 11D_3: the output of 11D pin 3 goes up to the rail left of the 8831 column; pins 1, 2 and 14, 15 of every 8831 half hang on it, and a line along the bottom carries it to the rail of 19B and 19A. 11D_11: the output of 11D pin 11 goes up the rail left of the 8820 column (pins 4 and 10), and a second line along the bottom carries it to 17B and 17A. The two bottom lines cross the other rail with no dot: not joined.
+net DEQL: 11D.1
+net 7B_10: 7B.10 R-11D-1.1
+net 11D_2: R-11D-1.2 11D.2 C-11D-1.1
+open C-11D-1.2
+note C-11D-1: the lower end of the capacitor on 11D pin 2 ends in a black blot where the other capacitors on the page have a ground symbol. Not settled: on the open line.
+net TINPUT: 7B.11
+net DR~: 11D.12
+net REGS~: 11D.13
+net GND: 11D.9 11D.10
+net H: 11D.8 11C.4
+note H: 11D pins 9 and 10 are joined to a ground symbol; the output pin 8 carries the name H and the text (To 8831 and 8820). Only 11C pin 4 is drawn with the name H. No other 8831 or 8820 pin is drawn for it, so none is written.
+
+# ---- control logic, top middle ----
+net CW~: 1C.11
+net 3B_10: 3B.10 1C.12
+net 1C_13: 1C.13 1C.6 1C.5
+net STOP~: 1C.4 5B.5
+net DR~: 1B.1
+net DW~: 1B.2
+net 1B_3: 1B.3 3B.1
+net 3B_2: 3B.2 1B.13
+net REGS~: 1B.12
+net STR: 1B.11 11B.12 11B.10
+net RUN: 3A.9 3A.10
+net 3A_8: 3A.8 L-3A-1.1
+net GND: L-3A-1.2
+note L-3A-1: a circle with a cross between 3A pin 8 and a ground symbol. No type, colour or pin numbers printed; pin 1 = the 3A end, pin 2 = the ground end.
+net LDEVC: P.56 11C.1 11C.2
+net LDEVC~: P.57 11C.3
+net COMPL~: 11C.6 5B.13
+note COMPL~ and REGS~: each has a branch from a dot on the line to a dot with the small text Plettering (Pletering). No part or pin is drawn there.
+net PDEVS: 11B.4 11B.6 1C.10 3C.11
+net LDEVS: 11B.3 P.58
+net LDEVS~: 11B.5 P.59
+net LSTR: 11B.13 P.60
+net LSTR~: 11B.11 P.61
+net CL~: 11A.10 11A.12 5B.6 5B.2 5B.12
+net LSTOP: 11A.11 P.62
+net LSTOP~: 11A.13 P.63
+net GND: 11B.1 11B.2 11B.14 11B.15 11A.14 11A.15
+note 11B and 11A: pins 1, 2 and 14, 15 of 11B and pins 14, 15 of 11A hang on one rail that ends in a ground symbol. The CL~ and STR input lines cross this rail with no dot.
+
+# ---- address, 5C ----
+net BA0~: P.32 7B.13
+net BA0: 7B.12 5C.13 1C.3
+net BA1~: P.33 5C.3
+net IFS~: 9D.6 5C.14 5C.15 5B.9
+net SR~: 5C.9 9B.15
+net CW~: 5C.10 1C.9 3C.3
+net DR~: 5C.11
+net DW~: 5C.12
+net 5C_7: 5C.7 3B.3
+net INT: 3B.4 1A.10
+net RUN: 5C.2
+net RFTIE: 5C.1
+note RUN: the text (RFT with level digit 0) stands in brackets beside the name RUN at 5C pin 2, at 9B pin 14 and at 3C pin 9. It is a second name of the same line; the net is written RUN.
+
+# ---- device select 9A, 9D ----
+net +5V: R-9A-1.1 R-9A-2.1
+net 9A_15: 9A.15 R-9A-1.2 7A.8
+net 9A_13: 9A.13 7A.7
+net 9A_10: 9A.10 7A.6
+net 9A_1: 9A.1 7A.5
+net GND: 7A.1 7A.2 7A.3 7A.4 9A.4 9A.6 9A.7
+net BA9~: P.44 9A.14
+net BA8~: P.42 9A.12
+net BA7~: P.41 9A.11
+net BA6~: P.40 9A.2
+net BA4~: P.37 9A.3
+net IOXE~: P.11 9A.5
+net 9A_9: 9A.9 R-9A-2.2 9D.3
+net BA5~: P.38 9D.13
+net GND: 9D.15
+net BA3~: P.36 9D.2
+net BA2~: P.34 9D.1
+net REGS~: 9D.11 5B.10
+note 9A: pin 7 on top goes to the text GND; pins 4 and 6 go to the text GND; the left ends of the four 7A pairs hang on one rail from the text GND. The two 1K resistors go up to bars marked +5V.
+note 9D: the line under pin 15 at the left side, joined to pin 15 by a bracket and to the text GND, has a blotted pin number that cannot be read. The numbers printed at 9D are 3, 13, 15, 11, 2, 1 and 6; of the 74155 pins left, both 14 (an input) and 8 (ground) could stand on a line to GND, so 9D own pins do not settle it. No pin is written for this line.
+note 9D: the number at the output to IFS~ is written small; it reads 6 (the same shape as the 6 at the output of gate 11D pins 4, 5). On the inferred line because it is small and not sharp.
+
+# ---- top right: clear, flip-flops, interrupt ----
+net MC~: P.55 5B.4
+net RFT: 5A.4 3C.8 C-3C-1.1 11D.5
+net RFTIE: 5A.5 3C.5
+net LEV12~: 5A.6 P.35
+net CLIE~: 5B.1 3B.12 3D.1 3D.15
+net 5B_3: 5B.3 3C.1
+net H1: 3C.4 3C.10 3C.12
+net RFTIE~: 3C.6 9B.12
+net 5B_11: 5B.11 3C.13
+net GND: C-3C-1.2
+net RUN: 3C.9 9B.14
+net 11D_6: 11D.6 1C.8
+note H1: the name H1 is at 3C pin 4 and at 3C pins 12 and 10 (joined). The line from H1 to its 1k resistor (1D13) and +5V is the pack resistor not written as a part; H1 has no supply pin in this reading.
+note 3C lower half: the line from the dot at 1C pin 10 (PDEVS) goes up and right to pin 11; a short slanted stroke and a tick stand on it, with no part and no text.
+note 1C gate with output 10: the lower input number is blotted. The upper one is 9 and the output 10; the 7402 gate with output 10 has inputs 8 and 9: written 1C.8, on the inferred line.
+
+# ---- 1A selector and the logic round it ----
+net TINT: 1A.9 1A.2 1A.5 1A.14 1A.11 3A.2
+net GND: 1A.3 1A.15
+net 1A_4: 1A.4 3B.13
+net 1C_1: 1C.1 1A.6
+net DEQL~: 5B.8 1C.2 3B.9
+net DEQL: 3B.8 1B.9 R-1B-2.1
+net 1B_10: R-1B-2.2 1B.10 C-1B-2.1
+net GND: C-1B-2.2
+net 1B_8: 1B.8 3B.5
+net 3B_6: 3B.6 1A.13
+net TINPUT: 1A.7 5A.1 5A.2
+net TCONNECT: 1A.12 5A.12 5A.13
+net INPUT~: 5A.3 P.15
+net CONNECT~: 5A.11 P.23
+net INIDENT~: P.7 1A.1 3A.1
+net OUTIDENT~: 3A.3 P.6
+net INGRANT~: P.9 P.8
+note INGRANT~ / OUTGRANT~: circle 9 (INGRANT, level digit 0) and circle 8 (OUTGRANT, level digit 0) are joined by one line with nothing else on it. One wire with two names; written INGRANT~.
+note TINPUT and TCONNECT: the name stands right of the diamond at 1A pin 7 / pin 12, and the line to 5A pins 1, 2 / 12, 13 starts right after the name. Joined by that name.
+note 1A: pin 1 at the bottom has a round dot on the INIDENT~ line, which goes on to 3A pin 1. Pin 15 goes down to a ground symbol and crosses the INIDENT~ line; the vertical line is a little thicker at the crossing, about half the width of the round dot at pin 1. Written as a crossing, not joined. OPEN: whether that thickening is a joint (it would put INIDENT~ on ground). Pin 3 carries the text GND. TINT, the output pin 9, is printed as the name at inputs 2, 5, 14 and 11.
+
+# ---- bus out: 8097 enables ----
+net TINPUT: 1B.5 R-1B-1.1
+net 1B_4: R-1B-1.2 1B.4 C-1B-1.1
+net GND: C-1B-1.2
+net IEN~: 1B.6 5D.1 5D.15 9C.1 9C.15 9B.1
+note 9B: the number at the top pin (IEN~) is blotted and reads 1 or 8. The pins printed at 9B itself are 2, 3, 4, 5, 6, 7, 9, 10, 11, 12, 13, 14, 15; the 8097 catalogue file leaves 1 (enable), 8 (GND) and 16 (VCC), and a supply pin cannot stand on the signal line IEN~: only pin 1 fits. Written 9B.1, on the inferred line.
+net 3D_4: 3D.4 R-3D-1.2 1E.12
+net 3D_6: 3D.6 1E.11
+net 3D_10: 3D.10 1E.10
+net 3D_12: 3D.12 1E.9
+net 3D_14: 3D.14 1E.8
+net 3D_2: 3D.2 1E.7
+net GND: 1E.1 1E.2 1E.3 1E.4 1E.5 1E.6
+open R-3D-1.1
+note R-3D-1: the upper end of the 1k resistor on 3D pin 4 is a bare bar with no text. Not placed on a supply: on the open line.
+note 1E: the left ends of the six pairs hang on one rail that ends in a ground symbol.
+note No supply pins of the chips are drawn on this page; none are written.
+
+inferred 9A 15A 15B 15C 19D 19C 19B 19A 11B 11A 13A 13B 13C 17D 17C 17B 17A 11C 1C 3B 7D 7C 7B 5B 3A 11D 5A 1B
+inferred 7A.1 7A.2 7A.3 7A.4 7A.5 7A.6 7A.7 7A.8
+inferred 1E.1 1E.2 1E.3 1E.4 1E.5 1E.6 1E.7 1E.8 1E.9 1E.10 1E.11 1E.12
+inferred P.16 P.66 P.76 9D.6 1C.8 9B.1

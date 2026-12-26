@@ -1,0 +1,110 @@
+# Card 1034 PAGING SURROGAT (NORD-10), one drawing page (book page 43). The title block prints PAGING SURROGAT 1034/III; the Drawing no. box is empty.
+# Read from the page picture 1034-paging-surrogat-files/sources/1034-p43.png (300 dpi) in enlarged tiles.
+# Names: the small 0 after a name is written as a tilde (IGRANT~ = IGRANT with level digit 0); level digit 1 = no tilde.
+# The page has NO parts list. Title block: DRAWN BY BBO., APPROVED BY B.S., DATE 13.11.74; "Rettet 18.11.74 B.S./BBO"; Remarks "Rettet fra II til III (ingen forandr.) 16.12.74 / TAA /" and a signature.
+block PAGING_SURROGAT
+page 1
+
+# ---- chips (type 8097 printed in each box) ----
+part 5A 8097 823 433 181 723
+part 6B 8097 827 1386 181 719
+part 8A 8097 829 2335 183 723
+
+# ---- gate chips with NO type printed: TYPE NOT SETTLED, part lines left out on purpose ----
+# part 12B <no type printed; the letter S stands beside each of its two gates>
+# part 14B <no type printed>
+note OPEN: the types of 12B and 14B. 12B: two plain two-input boxes, each with 12 and B written inside and a letter S printed outside at the lower right corner; pins 1,2-3 and 4,5-6; no type number printed. 14B: two two-input boxes with one upright bar inside and a pointed right end, each marked 14B above; pins 1,2-3 and 4,5-6; no type and no letter printed. The page has no parts list. The pins fit several chips with the same pins. No type is picked: the two part lines are left as comments, so the check reports their pins and gates as pins of no part until the board photo settles the types. Their gates and nets are read in full below.
+note 12B and 14B gate kinds: written nand from the drawn shapes as ND-13.003.01 shows them (docs/SYMBOL-CATALOG.md: the empty box is the NAND; the box with a bar before a pointed end is drawn there for the 7438 open-collector NAND buffer). The kind is taken from the shape only; no type is printed that would prove it.
+
+# ---- the card's 0-99 plug (circled numbers) ----
+part P NORD10-CARD-EDGE
+note The plug is written NORD10-CARD-EDGE with no connector line: the names printed at circles 20-37 and 39-57 are the card's own (MR0-MR17, RGRANT, PFAIL, R0-R15, MCL), not the bus names of catalog/connectors/nord10-io-card-backplane.json.
+
+# ---- resistors, capacitor, diode (no names printed; named after the chip they stand at) ----
+part R-5A-1 R
+part R-12B-1 220OHM
+part D-12B-1 1N4148
+part C-12B-1 270PF
+part R-14B-1 1KOHM
+note R-5A-1: a resistor box with NO value printed, standing in free space at the top right of the page (right of 5A), under the text +5V. Pin 1 = the +5V end, pin 2 = the lower end.
+note Resistor pins: R-12B-1 pin 1 = the end on the 12B pin 3 line, pin 2 = the end on 12B pin 5. R-14B-1 pin 1 = the +5V end, pin 2 = the end on the 14B pin 3 line. Capacitor C-12B-1: pin 1 = the end on 12B pin 5, pin 2 = the ground sign; no polarity mark. Diode D-12B-1: pin 1 anode, pin 2 cathode. No pin numbers are printed at any of these parts.
+
+# ---- gates (pin numbers printed at every gate) ----
+gate 12B/3 nand 1,2>3
+gate 12B/6 nand 4,5>6
+gate 14B/3 nand 1,2>3
+gate 14B/6 nand 4,5>6
+
+# ---- 5A: R0-R5 to MR0-MR5 ----
+net R0: P.51 5A.2
+net R1: P.48 5A.4
+net R2: P.59 5A.6
+net R3: P.56 5A.10
+net R4: P.43 5A.12
+net R5: P.42 5A.14
+net MR0: 5A.3 P.20
+net MR1: 5A.5 P.21
+net MR2: 5A.7 P.22
+net MR3: 5A.9 P.23
+net MR4: 5A.11 P.24
+net MR5: 5A.13 P.25
+net IGRANT~: P.69 5A.1 5A.15 12B.1 12B.2
+note IGRANT~ at 5A: the wire from circle 69 has a dot where a branch goes down and right to 12B pins 1 and 2 (joined by a dot), a dot at the line of 5A pin 1, a dot at the line of 5A pin 15, and ends in an open diamond.
+note The name at circle 51 is R0 with level digit 1; the tail of the digit 1 touches the 0.
+
+# ---- 6B: R6-R11 to MR6-MR11 ----
+net R6: P.53 6B.2
+net R7: P.50 6B.4
+net R8: P.45 6B.6
+net R9: P.44 6B.10
+net R10: P.55 6B.12
+net R11: P.52 6B.14
+net MR6: 6B.3 P.26
+net MR7: 6B.5 P.27
+net MR8: 6B.7 P.28
+net MR9: 6B.9 P.29
+net MR10: 6B.11 P.30
+net MR11: 6B.13 P.31
+net IGRANT~: 6B.1 6B.15
+note IGRANT~ at 6B and at 8A: a wire that starts at the printed name IGRANT with level digit 0, has a dot at the line of pin 1 and ends at pin 15. Joined to circle 69 by the name; the name is printed at one source wire only (circle 69, with the diamond).
+
+# ---- 8A: R12-R15 to MR12-MR15, ground to MR16 and MR17 ----
+net R12: P.49 8A.2
+net R13: P.46 8A.4
+net R14: P.57 8A.6
+net R15: P.54 8A.10
+net MR12: 8A.3 P.32
+net MR13: 8A.5 P.33
+net MR14: 8A.7 P.34
+net MR15: 8A.9 P.35
+net MR16: 8A.11 P.36
+net MR17: 8A.13 P.37
+net GND: 8A.12 8A.14
+net IGRANT~: 8A.1 8A.15
+note 8A pins 12 and 14: the wire from the printed text GND has a dot from which one branch goes to pin 14 and one goes up to pin 12.
+
+# ---- IGRANT to RGRANT with a delay ----
+net 12B_3: 12B.3 12B.4 R-12B-1.1 D-12B-1.2
+net 12B_5: 12B.5 R-12B-1.2 D-12B-1.1 C-12B-1.1
+net GND: C-12B-1.2
+net RGRANT~: 12B.6 P.39
+note 12B pin 3 goes straight to 12B pin 4; a dot on that wire starts a branch down, with a dot where the 220 ohm resistor goes right to 12B pin 5 and a corner below it where the 1N4148 goes right. The diode is drawn with its bar on the left (the 12B pin 3 side) and the triangle pointing at the bar from the right, so pin 2 (cathode) is on 12B_3 and pin 1 (anode) on 12B_5. The right ends of the resistor and the diode meet at dots on one upright wire that goes up to 12B pin 5 and down to the 270pF capacitor, whose other plate is on a ground sign.
+
+# ---- top right: one resistor to +5V on three plug pins; two plug pins on ground ----
+net +5V: R-5A-1.1
+net R-5A-1_2: R-5A-1.2 P.66 P.74 P.88
+net GND: P.90 P.92
+note R-5A-1_2: one wire from the lower end of the resistor, with a dot at the line to circle 66 (printed PF, level digit 0), a dot at the line to circle 74 (printed OK, level digit 1) and a corner into circle 88 (printed SHADOW, level digit 0). Three names on one wire and no driver on the card, so the net is named after the resistor pin.
+note Circles 90 (printed PCR1, level digit 0) and 92 (printed PCR0, level digit 0): the line from 90 goes left and down, the line from 92 joins it at a dot, and the wire ends in a ground sign.
+
+# ---- circle 77 to MCL ----
+net 14B_1: P.77 14B.1 14B.2
+net 14B_3: 14B.3 R-14B-1.2 14B.4 14B.5
+net +5V: R-14B-1.1
+net MCL~: 14B.6 P.47
+net GND: P.76 P.78
+net PFAIL~: P.79 P.40
+note Circle 77 has no name printed; its wire has a dot from which it goes to 14B pin 1 and down to 14B pin 2. 14B pin 3 goes right past a dot (the lower end of the 1K resistor, whose upper end is on the bar under the text +5V) to a dot from which it goes to 14B pins 4 and 5.
+note Circles 76 and 78: no name printed; each has its own wire to its own ground sign.
+note Circles 79 and 40 are joined by one straight wire; the name PFAIL with level digit 0 is printed right of circle 40. Nothing else is on that wire.
+note No supply pins of the chips are drawn on this page (8097 pins 8 and 16, the supply pins of 12B and 14B); none are written. 12B and 14B each show two gates only; no other gate of them is drawn.

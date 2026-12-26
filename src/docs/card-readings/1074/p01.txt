@@ -1,0 +1,323 @@
+# Card 1074 CONTROL RECEIVER (NORD-10), sheet 2A74, one drawing page (book page 89), title block "CONTROL RECEIVER 1074/III, D, E".
+# Read from the page picture 1074-control-receiver-files/sources/2A74-p89.png (300 dpi, black and white scan) in enlarged tiles.
+# Names: the small 0 after a name is written as a tilde (BL0~ = BL0 with level digit 0); level digit 1 = no tilde.
+# A name of two words is written with an underscore (DATA_IN~ = "DATA IN" with level digit 0).
+block CONTROL_RECEIVER
+page 1
+
+# ---- chips with the type printed in the box ----
+part 8A 8097 1884 189 65 359
+part 5A 8098 2622 191 63 359
+part 8C 74153 2178 784 91 303
+part 16C 74S157 2590 725 92 360
+part 6C 74S157 2589 1229 91 360
+# ---- 2A and 2B: the printed type reads 74151 or 74161 (see the note); written from the pin numbers ----
+part 2A 74161 3034 488 93 362
+part 2B 74161 3241 489 95 360
+# ---- gate and driver symbols with no type at the symbol: types from the printed parts list ----
+part 6B 7414
+part 8B 7414
+part 14C 7414
+part 4A 7414
+part 18C 7402
+part 4C 7432
+part 12A 8831
+part 12B 8831
+part 14A 8831
+part 14B 8831
+part 18A 8831
+part 16A 8820A
+part 16B 8820A
+part 18B 8820A
+
+# ---- the card's plug (circled numbers) ----
+part P NORD10-CARD-EDGE
+
+# ---- resistors and straps ----
+part R-6B-1 1KOHM
+part R-18C-1 1KOHM
+part R-18B-1 1KOHM
+part W-4A-1 STRAP
+part R-P-1 1KOHM
+part R-P-2 R
+part R-P-3 R
+part R-P-4 R
+part R-P-5 R
+part R-P-6 R
+part R-P-7 R
+part R-P-8 R
+part R-P-9 R
+part R-P-10 R
+part R-P-11 R
+part R-P-12 R
+part R-P-13 R
+part R-P-14 R
+part R-P-15 R
+part R-P-16 1KOHM
+
+supply VCC the text Vcc at the 1 kohm resistor that makes H; the page prints 5V and +5V at its other supply ends
+
+# ---- gates: 7414 inverters ----
+gate 6B/2 not 1>2 467 300 32 63
+gate 6B/4 not 3>4 555 301 34 63
+gate 6B/6 not 5>6 466 538 33 62
+gate 6B/8 not 9>8 555 538 34 62
+gate 6B/10 not 11>10 469 774 31 63
+gate 6B/12 not 13>12 557 775 33 62
+gate 8B/2 not 1>2 468 1012 32 64
+gate 8B/4 not 3>4 556 1012 33 64
+gate 8B/6 not 5>6 466 1250 34 62
+gate 8B/8 not 9>8 555 1251 34 65
+gate 8B/10 not 11>10 466 1487 33 62
+gate 8B/12 not 13>12 554 1487 32 62
+gate 14C/2 not 1>2 465 1723 32 62
+gate 14C/4 not 3>4 553 1723 33 65
+gate 14C/6 not 5>6 464 1960 33 62
+gate 14C/8 not 9>8 553 1959 31 61
+gate 14C/10 not 11>10 2739 918 31 63
+gate 14C/12 not 13>12 2796 1421 32 61
+gate 4A/2 not 1>2 2506 133 31 61
+gate 4A/4 not 3>4 2505 251 33 65
+gate 4A/6 not 5>6 2504 370 32 61
+gate 4A/8 not 9>8 2977 310 32 63
+gate 4A/10 not 11>10 3097 310 31 63
+# ---- gates: 7402 NOR (box with an X), 7432 OR (X box and half box) ----
+gate 18C/4 nor 6,5>4 2384 844 33 62
+gate 18C/1 nor 3,2>1 2411 1524 34 63
+gate 18C/13 nor 12,11>13 521 2249 33 61
+gate 4C/3 or 1,2>3 1767 425 63 65
+gate 4C/6 or 4,5>6 2739 1097 60 61
+gate 4C/8 or 10,9>8 2766 1598 61 62
+# ---- 8831 line driver halves: one symbol with two inputs on the left, two outputs on the right, two pins under the box ----
+gate 12A/3 other 6,4,1,2>3 704 184 64 121
+gate 12A/5 other 6,4,1,2>5 704 184 64 121
+gate 12A/13 other 10,12,14,15>13 704 420 64 124
+gate 12A/11 other 10,12,14,15>11 704 420 64 124
+gate 12B/3 other 6,4,1,2>3 706 657 61 124
+gate 12B/5 other 6,4,1,2>5 706 657 61 124
+gate 12B/13 other 10,12,14,15>13 705 894 63 124
+gate 12B/11 other 10,12,14,15>11 705 894 63 124
+gate 14A/3 other 6,4,1,2>3 704 1133 62 123
+gate 14A/5 other 6,4,1,2>5 704 1133 62 123
+gate 14A/13 other 10,12,14,15>13 703 1369 62 123
+gate 14A/11 other 10,12,14,15>11 703 1369 62 123
+gate 14B/3 other 6,4,1,2>3 702 1606 62 121
+gate 14B/5 other 6,4,1,2>5 702 1606 62 121
+gate 14B/13 other 10,12,14,15>13 702 1841 61 122
+gate 14B/11 other 10,12,14,15>11 702 1841 61 122
+gate 18A/3 other 6,4,1,2>3 1294 1402 61 121
+gate 18A/5 other 6,4,1,2>5 1294 1402 61 121
+gate 18A/13 other 10,12,14,15>13 1293 1666 60 123
+gate 18A/11 other 10,12,14,15>11 1293 1666 60 123
+# ---- 8820A line receiver halves: plus input, two joined pins at the minus input, one pin under the box, one output ----
+gate 16A/6 other 3,2,1,4>6 1326 187 62 121
+gate 16A/8 other 11,12,13,10>8 1326 394 63 121
+gate 16B/6 other 3,2,1,4>6 1325 599 62 123
+gate 16B/8 other 11,12,13,10>8 1325 808 62 123
+gate 18B/6 other 3,2,1,4>6 1323 1047 63 123
+
+note Parts list printed on the page: 2 pk 74151 (the digit after 741 reads 5 or 6), 1 pk 7402, 1 pk 7432, 4 pk 7414, 1 pk 74153, 2 pk 74S157, 1 pk 8097, 1 pk 8098, 3 pk 8820A, 5 pk 8831; "21 pk  52 Term."; under it "10 stk. 1K" with an ohm sign. The reading has: 2A 2B; 7402 18C; 7432 4C; 7414 6B 8B 14C 4A; 74153 8C; 74S157 16C 6C; 8097 8A; 8098 5A; 8820A 16A 16B 18B; 8831 12A 12B 14A 14B 18A: 21 packs. The box 4B (crystal oscillator) is not in the list.
+note Types printed in the box: 8097 (8A), 8098 (5A, faint), 74153 (8C), 74S157 (16C, 6C), and the type of 2A and 2B. No type is printed at any inverter, NOR, OR, driver or receiver symbol: those types are from the parts list, where each symbol kind fits one list line only (inverter with the two short bars = 7414, pins 1-2 3-4 5-6 9-8 11-10 13-12; X box = 7402, pins 6,5-4 3,2-1 12,11-13; X box with half box = 7432, pins 1,2-3 4,5-6 10,9-8; driver with two outputs = 8831; receiver with a plus and a minus input = 8820A). Those parts are on the inferred line.
+note 2A and 2B: the type in box 2A reads 74151, in box 2B it reads 74161, and the parts list line reads 74151 or 74161; in this scan a 6 often has an open loop and looks like a 5 (the same is seen at pin numbers that the gate pinouts prove to be 6). The pin numbers drawn are 1, 9, 2, 7, 10 on the input side and 11 and 15 as outputs: pin 11 goes to a plug circle, and pin 15 of 2A drives pins 7 and 10 of 2B. In catalog/chips/74161.json pin 15 is the ripple carry output, 11 is QD, 2 the clock, 7 and 10 the two enables, 1 clear, 9 load. In catalog/chips/74151.json pins 11, 15, 7 and 10 are all inputs, so nothing would drive the wire from 2A pin 15. The parts are written 74161 from the pin numbers and are on the inferred line. OPEN for a person: confirm 74161 on the board photo.
+note 16A, 16B, 18B: the parts list prints 8820A; the catalogue has catalog/chips/8820.json and no 8820A file.
+note Each 7414 inverter symbol has a short bar going right from its top right corner and one going left from its bottom left corner. They touch no wire and carry no text; they are taken as part of the symbol.
+
+# ---- the eight bus lines sent out as line pairs (left column) ----
+net BINPUT~: P.15 R-6B-1.2 6B.1
+net +5V: R-6B-1.1
+net DATA_IN~: 6B.2 6B.3 P.93
+net 6B_4: 6B.4 12A.1
+net BL0: 12A.2 12A.15 12B.2 12B.15 14A.2 14A.15 14B.2 14B.15
+net GND: 12A.6 12A.4 12A.10 12A.12
+net INL~: 12A.3 P.59
+net INL: 12A.5 P.58
+net BCON~: P.23 6B.5
+net 6B_6: 6B.6 6B.9
+net 6B_8: 6B.8 12A.14
+net MCON~: 12A.13 P.61
+net MCON: 12A.11 P.60
+net BREQ~: P.47 6B.11
+net 6B_10: 6B.10 6B.13
+net REQ~: 6B.12 12B.1
+net GND: 12B.6 12B.4 12B.10 12B.12
+net MREQL~: 12B.3 P.63
+net MREQL: 12B.5 P.62
+net BINT15~: P.43 8B.1
+net 8B_2: 8B.2 8B.3
+net 8B_4: 8B.4 12B.14
+net MINT15L~: 12B.13 P.65
+net MINT15L: 12B.11 P.64
+net BINT13~: P.39 8B.5
+net 8B_6: 8B.6 8B.9
+net I13~: 8B.8 14A.1
+net GND: 14A.6 14A.4 14A.10 14A.12
+net MINT13L~: 14A.3 P.67
+net MINT13L: 14A.5 P.66
+net BINT12~: P.35 8B.11
+net 8B_10: 8B.10 8B.13
+net I12~: 8B.12 14A.14
+net MINT12L~: 14A.13 P.69
+net MINT12L: 14A.11 P.68
+net BINT11~: P.31 14C.1
+net 14C_2: 14C.2 14C.3
+net I11~: 14C.4 14B.1
+net GND: 14B.6 14B.4 14B.10 14B.12
+net MINT11L~: 14B.3 P.71
+net MINT11L: 14B.5 P.70
+net BINT10~: P.27 14C.5
+net 14C_6: 14C.6 14C.9
+net I10~: 14C.8 14B.14
+net MINT10L~: 14B.13 P.73
+net MINT10L: 14B.11 P.72
+note Each driver half: the text GND goes to a dot and from there to BOTH pins on the left side of the box (6 and 4, or 10 and 12); at the lower half of 12A a ground sign also hangs on that dot. The second inverter's output goes to the left pin under the box (1 or 14), BL0 with level digit 1 to the right pin under the box (2 or 15). The upper output (3 or 13) goes to the circle with the name ending in level digit 0, the lower output (5 or 11) to the circle with level digit 1.
+note The name DATA IN with level digit 0 is printed at circle 93; the wire from it comes down to the dot between 6B pin 2 and 6B pin 3. The net is named after it.
+note 1K at BINPUT: a resistor drawn upright from the dot between circle 15 and 6B pin 1 up to the text 5V.
+note At the other seven bus inputs (BCON, BREQ, BINT15, BINT13, BINT12, BINT11, BINT10) a dot on the line between the circle and the first inverter has a short stub upward that ends in a small cup shape; no resistor, no value and no supply text is drawn there. No part is written for these seven. OPEN: what the cup stands for (the parts list prints "10 stk. 1K" and three 1 kohm resistors are drawn singly on the page).
+note REQ~, I13~, I12~, I11~, I10~: a dot on the wire from the second inverter to the driver, and a wire from it down to a label with that name.
+note Circles at MINT13L: the first digit of both numbers has an open loop and reads 5 or 6 (the pair reads 57 and 55, or 67 and 66). The eight pairs run 59/58, 61/60, 63/62, 65/64, this pair, 69/68, 71/70, 73/72, always the odd number at level digit 0; 55 is printed at BMCL and 65 and 64 at MINT15L. The pair is written 67 and 66, on the inferred line.
+note Circle at MINT12L level digit 1: the second digit is blotted and reads 3 or 8. 63 is printed clearly at the circle of MREQL level digit 0 (the upper output of the upper half of 12B), which is another wire, so this circle is not 63. Written 68, on the inferred line.
+note Blotted pin numbers settled from the other pins of the same gate, all on the inferred line: 6B pin 11 (a blot; output 10 is read), 8B pin 1 (a blot; output 2 is read), 8B pin 6 (reads 5 or 6; input 5 is read), 8B pin 8 (reads 3 or 8; input 9 is read), 8B pin 10 (reads 12 or 10; input 11 is read), 8B pin 13 (reads 12 or 13; output 12 is read beside it), 14C pin 2 (faint; input 1 is read), 14C pin 6 (a blot; input 5 is read), 14C pin 13 (a blot; output 12 is read), 12A pin 14 (second digit blotted; pin 15 beside it), 14A pin 13 (reads 12, which is also printed at the lower input of the same half; the upper output of this kind of half is 13 at 12A, 12B, 14B and 18A on this page).
+
+# ---- BL0 ----
+net +5V: R-18C-1.1
+net BL0: R-18C-1.2 18C.12 18C.11
+net BL0~: 18C.13 16A.10
+note BL0: a 1K resistor from the text 5V down to a dot that carries the label BL0 level digit 1; a wire goes down from the dot to 18C pins 12 and 11 (joined), whose output 13 carries the label BL0 level digit 0. From the same dot an arc goes left to a ground sign. The arc has no text and no part is written for it: BL0 is NOT put on ground through it. (An arc of the same shape at the top right of the page carries the text "Strap".) OPEN for a person: whether this arc is a strap, and whether it is fitted.
+
+# ---- line receivers (middle column) ----
+net IDENTL~: P.75 16A.3
+net IDENTL: P.74 16A.2 16A.1
+net H: 16A.4 16B.4 16B.10 18B.4 R-18B-1.2
+net VCC: R-18B-1.1
+net IDENT~: 16A.6 16C.1 4C.5
+net IOXEL~: P.77 16A.11
+net IOXEL: P.76 16A.12 16A.13
+net IOXE~: 16A.8 8A.2 4C.1
+net GRANTL~: P.79 16B.3
+net GRANTL: P.78 16B.2 16B.1
+net GRANT~: 16B.6 6C.1 4C.9
+net MCLL~: P.81 16B.11
+net MCLL: P.80 16B.12 16B.13
+net MCL~: 8A.6
+open 16B.8
+net DRYL~: P.83 18B.3
+net DRYL: P.82 18B.2 18B.1
+net DRY~: 18B.6 8A.4
+note Each receiver half: the circle with level digit 0 goes to the plus input (pin 3 or 11); the circle with level digit 1 goes to a dot and from there to the two pins at the minus input (2 and 1, or 12 and 13). The pin under the box (4 or 10) carries H, except at the lower half of 16A where it carries BL0 with level digit 0.
+note H: the text Vcc, a resistor with "1K" and an ohm sign, then a label H. The resistor is written R-18B-1 (it stands below 18B), pin 1 the Vcc end.
+note Receiver outputs: the number at the output of the upper half reads 5 or 6 at 16A, 16B and 18B (open loop); at the lower half it reads 8 at 16A and 5 or 9 at 16B. In catalog/chips/8820.json the outputs are pins 6 and 8, and pins 5 and 9 are the response time pins. With pins 3, 2, 1, 4 read on the same half and 5-or-6 printed at the output, only 6 is left: 16A pin 6, 16B pin 6 and 18B pin 6 are on the inferred line. 16A pin 8 is read. At the lower half of 16B (the half with pins 11, 12, 13, 10, whose output wire goes to the label MCL level digit 0) the printed number reads 5 or 9 and cannot be read as 8: that output pin is NOT put in the net MCL~; it stands on the open line as 16B.8 only because the gate line needs a pin there. OPEN for a person: which pin the page prints at that output.
+note 16B pin 3 and 18B pin 3 (the plus inputs) are blotted, reading 2 or 3; pin 2 is printed on the next line of the same half, so they are written 3, on the inferred line.
+
+# ---- box "ONLY USED BY EXTENDED BUS" ----
+net EIDENT~: 4C.6 18A.6 18A.4
+net EIDENTL~: 18A.3 P.85
+net EIDENTL: 18A.5 P.84
+net GND: 18A.1 18A.2 18A.14 18A.15
+net EGRANT~: 4C.8 18A.10 18A.12
+net EGRANTL~: 18A.13 P.87
+net EGRANTL: 18A.11 P.86
+note 18A stands inside a dashed box with the text ONLY USED BY EXTENDED BUS. Here the signal goes to both left pins of the half (6 and 4, or 10 and 12) and the text GND to both pins under the box (1 and 2, or 14 and 15).
+note 18A pin 6 reads 5 or 6 (open loop); the other pins of that half are 4, 3, 5, 1, 2, so it is written 6, on the inferred line. The circle at EGRANTL level digit 1 reads 85 or 86. 85 is printed clearly at the circle of EIDENTL level digit 0 (18A pin 3), which is another wire, so this circle is not 85. Written 86, on the inferred line.
+
+# ---- 8A bus driver ----
+net GND: 8A.1 8A.15
+net EIOXE~: 8A.3 P.19
+net BDRY~: 8A.5 P.51
+net BMCL~: 8A.7 P.55
+net 4C_3: 4C.3 8A.12
+net BIOXE~: 8A.11 P.11
+net BAIOXE~: 4C.2
+net W-4A-1_2: W-4A-1.2
+note 8A: pin 1 on top and pin 15 at the bottom both carry the text GND. Two more short lines stand on the left side of the box, one above the line of pin 12 and one below it, with no pin number and no wire: no pin is written for them.
+
+# ---- box "IN BUSSWITCH ONLY": 4A and 5A ----
+net LA0~: 4A.1
+net 4A_2: 4A.2 5A.14
+net LA1~: 4A.3
+net 4A_4: 4A.4 5A.12
+net LA10~: 4A.5
+net 4A_6: 4A.6 5A.10
+net GND: 5A.1 5A.15
+net BA0~: 5A.13 P.32 8C.14
+net BA1~: 5A.11 P.33 8C.2
+net BA10~: 5A.9 P.45 4A.9
+net 4A_8: 4A.8 4A.11 W-4A-1.1
+net 4A_10: 4A.10
+open P.20 P.21 P.25
+note Circles 20, 21 and 25 are each drawn TWICE on the page: in the dashed box IN BUSSWITCH ONLY as LA0, LA1 and LA10 (level digit 0) into 4A pins 1, 3 and 5, and in the dashed box NOT IN BUSSWITCH as BD7, BD8 and BD11 at a resistor to 5V. The two boxes are two ways of building the card. A pin can be in one net only, so P.20, P.21 and P.25 are on the open line and both sets of nets are kept without them. OPEN for a person: how the card file should hold two builds.
+note Circles 32, 33 and 45 stand on the right edge line of the box IN BUSSWITCH ONLY; the wires from 5A pins 13, 11 and 9 cross that edge to them. Beyond circles 32 and 33 are the labels BA0 and BA1 with level digit 0; beyond circle 45 the text BA10 level digit 0 is written on the wire that goes on to 4A pin 9.
+note 5A: pin 1 on top and pin 15 at the bottom carry the text GND. Pin 14 (second digit blotted), pin 13 (second digit blotted, reads 12 or 13) and pin 9 (blotted) are settled from the row they stand in: the three rows read 14-13, 12-11, 10-9, with 12, 11 and 10 clear. They are on the inferred line.
+note Strap at 4A: 4A pin 8 goes to a dot and on to 4A pin 11; from the dot a wire goes down and right to an arc with the text "Strap", which ends at a dot with the label that reads BAIOXE (net W-4A-1_2). The wire from 4A pin 10 ends in a dot in the open; a little to the right a second dot starts a wire that goes down to that same dot. So two strap places are drawn: the arc from 4A pin 8 (drawn fitted, written W-4A-1) and a gap from 4A pin 10 (drawn open, no part written). 4A pin 10 is a net of one pin for that reason.
+note The label at the strap (after W-4A-1 pin 2) reads BAIOXE, faint, and its level digit cannot be made out. An end whose level cannot be read is not joined by name: that wire is the net W-4A-1_2 and holds the strap end only. 4C pin 2 carries BAIOXE with a readable level digit 0 and is alone on the net BAIOXE~. OPEN for a person: whether the two are one signal.
+
+# ---- 2A, 2B and the oscillator box 4B ----
+net 1: 2A.1 2A.9 2A.7 2A.10 2B.1 2B.9
+net FQ2: 2A.11 P.5
+net FQ1: 2B.11 P.4
+net 2A_15: 2A.15 2B.7 2B.10
+net 4B_8: 2A.2 2B.2
+note 2A and 2B: the text "1" stands at pin 1 (on top), at pin 9, and (2A only) at pins 7 and 10 joined under the box. What makes this "1" is not drawn. 2A pin 15 goes to 2B pins 7 and 10 (joined). The other pins of 2A and 2B are not drawn. FQ2 and FQ1 are printed above circles 5 and 4 with no level digit.
+note 2B pin 1 and the pins 10 of 2A and 2B are blotted; they are read by their place (the same places as on the other box) and are on the inferred line.
+note 4B: a box with the position code 4B and two lines of faint text; the first reads like CRYSTAL OSC., the second (a frequency in MHz) cannot be read. Three pins are drawn: pin 14 at the upper right to the text +5V, pin 8 at the lower right to the wire that feeds 2A pin 2 and 2B pin 2, and one pin at the lower left (number blotted, reads 2 or 7) to a ground sign. With no readable type no part is written; the wire from its pin 8 is named 4B_8 and holds only the two counter pins.
+
+# ---- 8C, 16C: IDENT ----
+net I13~: 8C.6
+net I12~: 8C.5
+net I11~: 8C.4
+net I10~: 8C.3
+net GND: 8C.1 8C.15
+net 8C_7: 8C.7 18C.6
+net BL0: 18C.5
+net 18C_4: 18C.4 16C.10
+net TINT: 16C.14 16C.11 16C.9 4C.4
+net GND: 16C.13 16C.15
+net 16C_12: 16C.12 14C.11
+net OUTIDENT~: 14C.10 P.6
+nc 16C.2 16C.3 16C.5 16C.6
+note 8C: pins 2 (BA1 level 0) and 14 (BA0 level 0) on top; pins 6, 5, 4, 3 on the left carry I13, I12, I11, I10 (level digit 0); output pin 7; pins 1 and 15 under the box to the text GND. Four more short lines stand on the lower left side with no pin number and no wire: no pin is written for them. Pin 6 reads 5 or 6 and pin 3 reads 2 or 3; the four rows run 6, 5, 4, 3 with 5 and 4 clear, so they are on the inferred line.
+note 16C: pins 2, 3, 5 and 6 are short stubs with a number and no wire. Pin 14 and pin 11 carry TINT level digit 1, pin 13 the text GND, pin 10 the wire from 18C pin 4. Output 9 has a dot: to the label TINT level digit 1 and down to 4C pin 4. Under the box pin 1 goes down to a dot on the IDENT (level 0) wire and pin 15 to a ground sign.
+note Circle at OUTIDENT (level digit 0): the number reads 5 with a round top; the circle at FQ2 also reads 5, with a flat top, and is another wire. A 6 with an open loop looks like this in the scan. catalog/connectors/nord10-io-card-backplane.json gives pin 5 as BFQ2 and pin 6 as the IDENT chain out (OUTIDENT on sheet 2A50). It is written P.6, on the inferred line. OPEN for a person: confirm.
+note 14C pin 13 and 4C pins 4 and 6 are blotted: settled from the read pins of the same gate (14C output 12; 4C input 5) and on the inferred line.
+
+# ---- 6C: GRANT ----
+net REQ~: 18C.3
+net BL0: 18C.2
+net 18C_1: 18C.1 6C.10
+net DREQ: 6C.14 6C.11 6C.9 4C.10
+net GND: 6C.13 6C.15
+net ADDRESS_IN~: 6C.12 14C.13 P.89
+net OUTGRANT~: 14C.12 P.8
+nc 6C.2 6C.3 6C.5 6C.6
+note 6C: pins 2, 3, 5 and 6 are short stubs with a number and no wire. Pin 14 and pin 11 carry DREQ level digit 1, pin 13 the text GND, pin 10 the wire from 18C pin 1. Output 12 has a dot: to 14C pin 13 and down to circle 89 with the name ADDRESS IN level digit 0; the net is named after it. Output 9 has a dot: to the label DREQ level digit 1 and down to 4C pin 10. Under the box pin 1 goes down to a dot on the GRANT (level 0) wire and pin 15 to a ground sign.
+note 18C pin 3 (REQ) is blotted, reading 2 or 3; pin 2 is printed on the next line of the same gate. 4C pins 9 and 8 are blotted; pin 10 of the same gate is read. They are on the inferred line.
+
+# ---- box "NOT IN BUSSWITCH": sixteen resistors from the BD circles to 5V ----
+net BD0: P.10 R-P-1.1
+net BD1: P.12 R-P-2.1
+net BD2: P.13 R-P-3.1
+net BD3: P.14 R-P-4.1
+net BD4: P.16 R-P-5.1
+net BD5: P.17 R-P-6.1
+net BD6: P.18 R-P-7.1
+net BD7: R-P-8.1
+net BD8: R-P-9.1
+net BD9: P.22 R-P-10.1
+net BD10: P.24 R-P-11.1
+net BD11: R-P-12.1
+net BD12: P.26 R-P-13.1
+net BD13: P.28 R-P-14.1
+net BD14: P.29 R-P-15.1
+net BD15: P.30 R-P-16.1
+net +5V: R-P-1.2 R-P-2.2 R-P-3.2 R-P-4.2 R-P-5.2 R-P-6.2 R-P-7.2 R-P-8.2 R-P-9.2 R-P-10.2 R-P-11.2 R-P-12.2 R-P-13.2 R-P-14.2 R-P-15.2 R-P-16.2
+note Sixteen resistors in a column, each from a circle (BD0 to BD15, no level digit printed) to one upright rail that ends at the text 5V. "1K" is printed at the first (BD0) and the last (BD15) only; the fourteen between have no value printed and are written R. They have no names on the page and stand at the plug circles, so they are named R-P-1 (BD0) to R-P-16 (BD15), pin 1 the circle end.
+note The parts list prints "10 stk. 1K"; the page draws nineteen resistors (three single ones and these sixteen). OPEN: how the list count and the drawing go together.
+
+# ---- the plug ----
+note The plug is written NORD10-CARD-EDGE with no connector line. The names at circles 10 to 55 fit catalog/connectors/nord10-io-card-backplane.json for BD0-BD15 (10, 12, 13, 14, 16, 17, 18, 20, 21, 22, 24, 25, 26, 28, 29, 30), BIOXE (11), BINPUT (15), BCON (23), BINT10 (27), BINT11 (31), BA0 (32), BA1 (33), BINT12 (35), BINT13 (39), BINT15 (43), BA10 (45) and BMCL (55), but not for 19 (page: EIOXE; file: RESTART), 47 (page: BREQ; file: IOTE) and 51 (page: BDRY; file: BSKIP). No supply circle is drawn on the page.
+note No supply pins of the chips are drawn on this page; none are written.
+
+inferred 6B 8B 14C 4A 18C 4C 12A 12B 14A 14B 18A 16A 16B 18B 2A 2B
+inferred 6B.11 8B.1 8B.6 8B.8 8B.10 8B.13 14C.2 14C.6 14C.13 12A.14 14A.13
+inferred P.67 P.66 P.68 P.86 P.6
+inferred 16A.6 16B.6 18B.6 16B.3 18B.3 18A.6
+inferred 5A.14 5A.13 5A.9 4C.4 4C.6 4C.9 4C.8 8C.6 8C.3 18C.3 2B.1 2A.10 2B.10

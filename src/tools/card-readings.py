@@ -9,6 +9,11 @@ merges them per block.
     python -I tools/card-readings.py check docs/3207-readings
     python -I tools/card-readings.py json docs/3207-readings out.json
     python -I tools/card-readings.py sheet docs/3207-readings sheets/nd-100/3207-scsi-floppy.rsc
+    python -I tools/card-readings.py open-points docs/card-readings/1003 [more folders]
+
+open-points prints, as Markdown, what each reading left for a person: the pins on its "open"
+lines, the count of worked-out pins and types, and every note that says something is open, not
+known, not readable or reads two ways. It changes nothing.
 
 The reading format is described in docs/3207-readings/README.md. The checks:
   - every pin names a part listed in the same block;
@@ -540,9 +545,42 @@ def write_sheet(files, blocks, path):
     print('wrote %d blocks into %s' % (len(out_blocks), path))
 
 
+# words that mark a note as an open point for a person (open-points)
+OPEN_WORDS = re.compile(r'\bOPEN\b|\bopen\b|not known|unknown|cannot be read|can not be read|not readable|unreadable|'
+                        r'cannot be made out|not settled|left out|not printed|no text|blotted|reads? \S+ or \S+|\bor\b \d')
+
+
+def natural(ref):
+    """Sort key that puts 2A before 10A and pin 2 before pin 10."""
+    return [int(v) if v.isdigit() else v for v in re.split(r'(\d+)', ref)]
+
+
+def open_points(folders):
+    """Markdown: per reading folder, what was left for a person."""
+    for folder in folders:
+        files = [parse_file(os.path.join(folder, f)) for f in sorted(os.listdir(folder)) if re.match(r'^p\d+\.txt$', f)]
+        if not files:
+            continue
+        opens, pins, types, notes, block = set(), 0, 0, [], files[0]['block']
+        for r in files:
+            opens.update(r['open'])
+            pins += sum(1 for v in r['inferred'] if '.' in v)
+            types += sum(1 for v in r['inferred'] if '.' not in v)
+            notes.extend(n for n in r['notes'] if OPEN_WORDS.search(n))
+        print('## %s (%s)\n' % (os.path.basename(os.path.normpath(folder)), block))
+        print('- Pins left open: %s' % (', '.join(sorted(opens, key=natural)) if opens else 'none'))
+        print('- Worked out, not read as printed: %d pins, %d part types' % (pins, types))
+        for n in notes:
+            print('- ' + n)
+        print()
+
+
 def main():
     if len(sys.argv) < 3:
         raise SystemExit(__doc__)
+    if sys.argv[1] == 'open-points':
+        open_points(sys.argv[2:])
+        return 0
     folder = sys.argv[2]
     files = [parse_file(os.path.join(folder, f)) for f in sorted(os.listdir(folder)) if re.match(r'^p\d+\.txt$', f)]
     blocks, problems, missing = merge(files)

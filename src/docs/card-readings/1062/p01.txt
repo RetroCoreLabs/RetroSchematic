@@ -1,0 +1,300 @@
+# Card 1062, NORD-10 STATUS, sheet 2A62 (title block: STATUS 1062), book page 75, one drawing page.
+# Read from the page picture src/sheets/nord-10/1062-status-files/sources/2A62-p75.png
+# (3507 x 2496 pixels, 1 bit) in enlarged crops at 2x to 12x of every part of the page, and from
+# rows of the picture's own pixels where a crop did not settle a dot or a small index.
+# No OCR text was used.
+# Names: a name printed with a small 1 is written plain (TG), a name printed with a small 0 gets
+# a tilde (TG~).
+# Box positions on part and gate lines are in pixels of the full page picture (x y w h), taken
+# from the checked boxes of the card file src/sheets/nord-10/1062-status.rsc.
+block STATUS
+page 1
+
+# ---- chips, type as printed in the box ----
+part 7A 74191 548 153 123 244
+part 7B 74191 547 568 125 246
+part 4B 74151 1324 206 126 278
+part 7D 74151 2045 1955 124 276
+part 4D 74S151 1325 714 125 275
+part 19B 74S151 2045 115 123 277
+part 19C 74S151 1534 1217 126 274
+part 10D 74S151 1475 1931 125 274
+part 19A 8599 2400 175 153 247
+part 16A 8599 2488 1097 155 242
+part 9B 7475 2786 115 94 365
+part 16B 7475 2846 1038 93 359
+part 1A 8831 3143 143 94 334
+part 14B 8831 3143 1065 94 329
+part 13A 74S157 2223 875 93 362
+part 10A 74S157 2224 1362 93 364
+part 13D 74157 726 1725 93 365
+part 12B 74157 2366 1923 94 364
+part 16C 74S175 1085 1191 94 361
+part 19D 74153 312 1787 92 305
+part 16D 74153 1055 1783 95 309
+# ---- gate chips: no type is printed at the symbols; type from the pin numbers and the parts list ----
+part 4A 7410
+part 1C 7404
+part 10C 7402
+part 4C 7400
+part 1B 74S00
+part 1D 74H51
+part 7C 74H51
+part 13C 74S86
+# ---- the card's edge connector: every circled number on the page is one of its pins ----
+part P NORD10-CARD-EDGE
+# ---- the five resistors drawn, with their printed names R1 to R5 ----
+part R1 680OHM
+part R2 680OHM
+part R3 680OHM
+part R4 680OHM
+part R5 680OHM
+
+note Title block: STATUS 1062, sheet 2A62, A/S NORSK DATA-ELEKTRONIKK. Change row: "Pafort nye pk. pos. 26.8.74 B.S." (printed with the Norwegian letters). Under the block: "Erstatter 1003/II".
+note Parts list on the page: 1 pk 7400, 1 pk 74S00, 1 pk 7402, 1 pk 7404, 1 pk 7410, 2 pk 74H51, 2 pk 7475, 1 pk 74S86, 2 pk 8599, 2 pk 74151, 4 pk 74S151, 2 pk 74153, 2 pk 74S157, 2 pk 74157, 1 pk 74S175, 2 pk 74191, 2 pk DM8831; "29 pk  82 Term."; "5 Resistors of 680 ohm ea.".
+note 1A and 14B: the box text is "DM 8831".
+note P: the names at the circled numbers are this card's own (BSUM, MIR, SHC, STS, IB ...), not the names of the I/O bus, and no supply pin is drawn at a circle, so the part is the plain card edge and no connector line is given.
+note Gate chip types: none of the gate symbols carries a type. 4A (three-input gates, pins 13,2,1>12 / 5,4,3>6 / 9,10,11>8) fits the one 7410 of the parts list; 1C (one input, 1>2 3>4 5>6 9>8 11>10 13>12) the one 7404; 10C (crossed box, 2,3>1 6,5>4 9,8>10 12,11>13) the one 7402; 4C (12,13>11 4,5>6 9,10>8 2,1>3) the one 7400; 1B (same shape with a small S under the symbol, 1,2>3 5,4>6 9,10>8 12,13>11) the one 74S00; 1D and 7C (divided box with a crossed box, a small H under it) the two 74H51; 13C (box with a plus, small S under it) the one 74S86. Kind of 13C written as other because the format has no exclusive-OR kind.
+note R1 to R5: the names R1 to R5 are printed, no value is printed at the resistors. 680OHM is from the parts list line "5 Resistors of 680 ohm ea."; five are drawn. Pin 1 is the end at the bar, pin 2 the end at the signal.
+
+# ---- gates ----
+gate 4A/12 nand 13,2,1>12 934 225 36 98
+gate 4A/6 nand 5,4,3>6 933 524 36 96
+gate 4A/8 nand 9,10,11>8 784 731 36 99
+gate 10C/1 nor 2,3>1 1086 523 33 66
+gate 10C/4 nor 6,5>4 1805 266 36 66
+gate 10C/10 nor 9,8>10 1805 447 36 66
+gate 10C/13 nor 12,11>13 2165 1244 33 66
+gate 1C/4 not 3>4 1114 777 36 64
+gate 1C/6 not 5>6 1115 896 33 66
+gate 1C/8 not 9>8 312 1520 32 67
+gate 1C/2 not 1>2 1804 1424 35 64
+gate 1C/10 not 11>10 2847 1478 34 66
+gate 1C/12 not 13>12 2846 1566 32 66
+gate 4C/6 nand 4,5>6 1534 1545 35 65
+gate 4C/11 nand 12,13>11 2904 651 36 66
+gate 4C/8 nand 9,10>8 2045 1086 34 64
+gate 4C/3 nand 2,1>3 1774 1900 35 66
+gate 1B/3 nand 1,2>3 1658 910 33 66
+gate 1B/8 nand 9,10>8 458 1178 35 66
+gate 1B/11 nand 12,13>11 458 1341 35 66
+gate 1B/6 nand 5,4>6 577 1267 35 66
+gate 13C/3 other 2,1>3 1655 282 65 68
+gate 13C/11 other 13,12>11 1627 461 64 67
+gate 13C/8 other 9,10>8 1294 1279 65 65
+gate 13C/6 other 5,4>6 1293 1397 66 65
+gate 1D/6 and-or-invert 2,3,4,5>6 310 1017 64 125
+gate 1D/8 and-or-invert 9,10,13>8 3238 667 63 126
+gate 7C/6 and-or-invert 5,4,2,3>6 1805 564 64 126
+gate 7C/8 and-or-invert 9,10,1,13>8 1924 1451 66 126
+
+# ---- shift counter 7A, 7B and its zero test (4A, 10C, 4B) ----
+net BSUM0~: P.33 7A.15 12B.2
+net BSUM1~: P.34 7A.1 19B.4 19B.3 19B.2 19B.1
+net BSUM2~: P.40 7A.10 10A.11
+net BSUM3~: P.48 7A.9 10A.14
+net BSUM4~: P.35 7B.15 13A.11
+net BSUM5~: P.36 7B.1 7B.10 7B.9 13A.5
+net WSHC~: P.43 7A.11 7B.11
+net SHCKL: P.45 7A.14 7B.14
+net 4B_6: 4B.6 7A.4
+net 7A_13: 7A.13 7B.4
+net SHC0~: 7A.3 P.11 4A.13
+net SHC1~: 7A.2 P.10 4A.2
+net SHC2~: 7A.6 P.13 4A.1
+net SHC3~: 7A.7 P.21 4A.5
+net SHC4~: 7B.3 P.20 4A.4
+net SHC5~: 7B.2 P.55 4A.3
+net 7B_7: 7B.7 4A.9 4A.10 4A.11
+net 4A_8: 4A.8 7A.5 7B.5
+net 4A_12: 4A.12 10C.2
+net 4A_6: 4A.6 10C.3
+net 10C_1: 10C.1 4B.7
+net MIR3: P.24 4B.9
+net MIR2: P.28 4B.10
+net BSH6~: P.64 4B.13 4B.12
+net TERM~: 4B.5 P.65
+note SHCKL: the text at edge pin 45 has lost its first letters in the scan ("CKL" with a small 1 is left); the full name SHCKL with a small 1 is printed at the same line above 7B.
+note 7B: pins 1, 10 and 9 are joined by dots to the BSUM5~ line. Pin 6 of 7B and pin 12 of 7A and 7B have no wire drawn.
+note 4A gate 9,10,11>8: the three inputs are joined by a bracket to 7B pin 7.
+note INFERRED 10C.1: the number at the output of the 10C gate with inputs 2 and 3 is a blot; 1 is the output that goes with inputs 2 and 3 on the same symbol kind (the other three gates of 10C print 6,5>4, 9,8>10 and 12,11>13).
+note 4B_6: the line from 4B pin 6 runs up and along the top of the page to 7A pin 4; it has white gaps from the scan (about x 1069 to 1129 and x 1262 to 1377 of the page picture) and no other line is near, so it is read as one line.
+note The SHCKL wire down to 7A pin 14 and the line from 7A pin 13 up to 7B pin 4 cross other lines with no dot: not joined.
+note 4B pin 5 and pin 6: the two numbers on the right side look alike (the lower has a flat top stroke and is read as 5, the upper a round top and is read as 6).
+
+# ---- the logic-1 lines: resistors, named on the page by a 1 with a small index ----
+net +5V: R1.1 R5.1
+open R2.1 R3.1 R4.1
+net 1-1: R1.2 4B.4 4B.3 4B.14 19D.6 19D.4 19D.12 16D.4 16D.10
+net 1-2: R2.2 13C.1 10D.13
+net 1-3: R3.2 13C.13 16C.1
+note Net names 1-1, 1-2, 1-3: the page writes a 1 with a small index 1, 2 or 3 (the diamonds under R1, R2, R3 and the same mark at the chip pins). The names here are that 1 and its index with a dash between.
+note OPEN R2.1, R3.1, R4.1: +5V is printed at the bar of R1 and at the bar of R5. R2, R3 and R4 end in a bare bar with no text, so their upper ends are not placed on any net. The same bar shape carries the +5V text at R1 and R5.
+note At 19D pins 6, 4 and 12 and at 16D pin 10 the index of the 1 is a thin upright stroke, the same shape as the index at 4B pins 4 and 14, read as 1. At 13C pin 1 the index runs into the M of TERM under it; its shape is the same as the 2 at 10D pin 13, read as 2.
+note INFERRED 16D.4: the index of the 1 at this line is an upright stroke that runs into the letter M of the label under it, so its lower end cannot be seen; read as 1 from the upright part. If it is another index the pin belongs on 1-2 or 1-3.
+
+# ---- test gates 13C, 10C, 7C and the selector 19B ----
+net ASH0~: P.17 19D.11 13D.3 10D.15 10D.12 7D.1 13C.2
+net 13C_3: 13C.3 10C.5
+net ACO~: P.14 13C.12
+net 13C_11: 13C.11 10C.8
+net TG: 9B.15 10C.6 10C.9 7C.2 7C.3
+net 10C_4: 10C.4 19B.13
+net 10C_10: 10C.10 19B.14
+net 7C_6: 7C.6 19B.15
+net AZRO: P.62 7C.5 R5.2
+net BZRO: P.57 7C.4 R4.2 16C.12
+net WSTS~: P.89 19B.9 13A.1 10A.1 12B.1
+net TGSEL1: 4C.11 19B.10
+net TGSEL0: 1B.3 19B.11
+net TG~: 9B.14 19B.12 1A.6
+net 19B_5: 19B.5 19A.6
+note 19B pins 13, 14 and 15: the wires from 10C pin 4, 10C pin 10 and 7C pin 6 cross each other left of 19B with no dots; each ends in a corner on its own pin line. Read as three nets.
+note 7C gate 5,4,2,3>6: pins 2 and 3 are joined to TG. A small diamond with no name hangs on the BZRO line.
+
+# ---- overflow selector 4D ----
+net BSUM15~: P.54 16C.13 4D.11
+net A15~: P.61 4D.9
+net B15~: P.60 4D.10
+net S1~: P.9 1C.3 4D.3
+net 1C_4: 1C.4 4D.2
+net S0~: P.8 1C.5 4D.14
+net 1C_6: 1C.6 4D.13
+net ARM: P.38 4D.7
+net OFL~: 4D.6 10C.12 16C.5
+
+# ---- carry gates 1B, 1D ----
+net MIR8: P.84 1B.1
+net BMIR31~: P.90 1C.9
+net MIR31: 1C.8 1B.2 1B.12 4C.12 4C.2
+net MIR31~: 1B.10
+net ACRO: 1D.6 P.16 1B.9
+net ACR16: P.59 1B.13
+net 1B_8: 1B.8 1B.5
+net 1B_11: 1B.11 1B.4
+net BCRO: 1B.6 P.12
+net CRSEL1~: P.53 1D.3
+net CRSEL0~: P.49 1D.4 1D.5
+note MIR31~ at 1B pin 10 is a name at a wire end with no source drawn on the page. Edge pin 90 is named BMIR31~ and has a diamond with no name beside it; the two names differ, so they are kept as two nets.
+note INFERRED 1D.2: the number at the top input of the 1D gate with output 6 is a blot; the other three inputs print 3, 4 and 5, and 2 is the one input left of that half. Pins 4 and 5 are joined to CRSEL0~.
+
+# ---- small gates 1C, 4C, 7C, 10C ----
+net MIR19: P.51 1C.1 7C.1
+net MIR19~: 1C.2 7C.10 10C.11 4C.10
+net T1~: P.56 1C.11 1C.13
+net 1C_10: 1C.10 16B.4 16B.13
+net BAKL: 1C.12 9B.4
+net C: 16B.9 7C.9 4B.1
+net BCR16: P.58 7C.13 16C.4 10D.11
+net 7C_8: 7C.8 10A.3
+net MIR9: P.69 4C.13
+net MIR15: P.37 4C.4 4C.5 7D.10
+net 4C_6: 4C.6 19C.7
+net Q: 16B.16 4C.9
+net 4C_8: 4C.8 13A.10
+net 10C_13: 10C.13 13A.15
+net MIR10: P.75 4C.1
+net 4C_3: 4C.3 7D.9
+
+# ---- status bits 0 to 3: memory 19A, latch 9B, bus driver 1A ----
+net LEV3~: P.86 19A.13 16A.13
+net LEV2~: P.88 19A.14 16A.14
+net LEV1~: P.41 19A.15 16A.15
+net LEV0~: P.39 19A.1 16A.1
+net DST0~: 12B.4 19A.4
+net DST2~: 10A.9 19A.10
+net DST3~: 10A.12 19A.12
+net 19A_5: 19A.5 9B.2
+net STS1: 19A.7 P.77 9B.3
+net STS2: 19A.9 P.85 9B.7
+net STS3: 19A.11 P.93 9B.6
+net SKL~: P.82 19A.3 9B.13 16A.3
+net PM~: 9B.1 1A.4 12B.3
+net 9B_16: 9B.16 P.68
+net K~: 9B.8 1A.10 10A.10
+net Z~: 9B.11 1A.12 10A.13
+net 9B_10: 9B.10 1D.9 1D.10 1D.13
+net 1D_8: 1D.8 P.67
+net STSRD~: P.44 1A.15 14B.1 14B.15
+net IB0~: 1A.3 P.5
+net IB1~: 1A.5 P.4
+net IB2~: 1A.11 P.6
+net IB3~: 1A.13 P.7
+open 1A.1
+note 19A and 16A: inside the box a 0 is written at each input and a 1 at each output. The four LEV names at the top of 19A are partly lost in the scan (the name at pin 1 reads "LEVC"); the same four lines carry the full names at 16A and at edge pins 86, 88, 41 and 39.
+note 9B_16: edge pin 68 has no name printed. The line from 9B pin 16 to it crosses the PM~ line with no dot.
+note 1D_8: the name printed at edge pin 67 is Z with a small 0, the same name as the diamond on 9B pin 11. The drawing shows no wire between the two and both are outputs, so they are two nets here: Z~ is the 9B pin 11 net, and the net to pin 67 has the plain name 1D_8.
+note 1D gate to pin 8: pins 9, 10 and 13 are joined by a bracket to 9B pin 10. A fourth input stub under the 13 has no number and a free end. It is not given a pin here.
+note OPEN 1A.1: the line from 1A pin 1 runs up and ends free under edge pin 44 (STSRD~). The scan is damaged there: the line that should leave the circle 44 towards the diamond right of it is gone. 14B pin 1 is drawn to STSRD~, but nothing left on the page joins 1A pin 1 to it, so the pin is left open.
+
+# ---- status bits 4 to 7: selectors 13A, 10A, memory 16A, latch 16B, bus driver 14B ----
+net BSUM6~: P.42 10A.2
+net BSUM7~: P.50 10A.5
+net 7D_5: 7D.5 10A.6
+net 13A_9: 13A.9 16A.4
+net 13A_7: 13A.7 16A.6
+net 10A_4: 10A.4 16A.10
+net 10A_7: 10A.7 16A.12
+net STS4: 16A.5 P.71 16B.2
+net STS5: 16A.7 P.79 16B.6
+net STS6: 16A.9 P.87 16B.7
+net STS7: 16A.11 P.95 16B.3
+net 16B_1: 16B.1 14B.4
+net O~: 16B.11 14B.6 13A.6
+net C~: 16B.8 14B.10 4B.2 1D.2
+net M~: 16B.14 14B.12 19D.3 19D.13 16D.3 16D.13 7D.15 7D.14 7D.13 7D.12
+net IB4~: 14B.3 P.27
+net IB5~: 14B.5 P.26
+net IB6~: 14B.11 P.29
+net IB7~: 14B.13 P.32
+note O~ is the letter O with a small 0 (the diamond on 16B pin 11 and the name at 13A pin 6).
+note 13A: only pins 1, 15, 11, 10, 5, 6, 9 and 7 are drawn. 12B: only pins 1, 15, 2, 3 and 4 are drawn. 16B pins 10 and 15 and 9B pin 9 have no wire drawn.
+
+# ---- carry and overflow register 16C, selector 19C ----
+net BCKL: P.23 16C.9
+net PCR32: 16C.3 P.83 19C.1
+net 16C_2: 16C.2 19C.12
+net 16C_6: 16C.6 13C.9
+net 16C_7: 16C.7 13C.4
+net 16C_14: 16C.14 13C.10 13C.5 19C.3
+net 16C_15: 16C.15 19C.14
+net 16C_11: 16C.11 19C.4
+net 16C_10: 16C.10 19C.15
+net 13C_8: 13C.8 19C.2
+net 13C_6: 13C.6 19C.13
+net MIR14: P.22 19D.2 16D.2 19C.9
+net MIR13: P.31 19D.14 16D.14 19C.10
+net MIR12: P.30 13D.1 19C.11 7D.11
+net TRUE: 19C.6 P.91
+note INFERRED 16C.6: the number at the third output from the top on the right side of 16C looks like a 5, but 5 is printed at an input on the left side of the same box; the outputs around it print 3, 2, 7, 14, 15, 11 and 10, which leaves 6.
+note The wires between 16C, 13C and 19C cross many times; every four-way meeting there is read as a crossing, the joints are the T joints with a dot. Where the line from 13C pin 6 crosses the upright line from 16C pin 11 to 19C pin 4 (about x 1447, y 1428 of the page picture) the blot is 9 pixels wide, between a plain crossing and a dot; it is read as a crossing, because a joint there would tie two outputs together.
+
+# ---- shift input selectors 19D, 13D, 16D, 10D, 7D ----
+net BSH15~: P.94 19D.5 13D.6 16D.6 7D.4 7D.3 4B.11
+net ASH15~: P.92 19D.10 13D.5 13D.13
+net BSH0~: P.15 13D.10 13D.2 7D.2
+net 19D_7: 19D.7 13D.14
+net 19D_9: 19D.9 13D.11
+net 13D_4: 13D.4 16D.5
+net 13D_7: 13D.7 16D.11
+net BSHX~: 13D.12 P.19
+net ASHM~: 13D.9 P.47
+net BSHM~: 16D.7 P.46
+net 16D_9: 16D.9 10D.4 10D.3 10D.2 10D.1
+net MIR1: P.25 10D.9
+net BC15~: P.52 10D.10
+net ASHX~: 10D.5 P.18
+open 16D.12
+note OPEN 16D.12: the line carries a 1 whose small index runs into the letter M of the label under it and cannot be read, so it is not known which of the three logic-1 lines it is.
+note INFERRED 4B.11: the name at the line to 4B pin 11 has lost its upper half in the scan. The lower halves left fit BSH15 with a small 0 (a first letter closed at the bottom, then S, H, 15 and the 0); read as BSH15~.
+note 10D pins 4, 3, 2 and 1 are joined by a bracket with dots to the wire from 16D pin 9. 7D pins 15, 14, 13 and 12 are joined by a bracket with dots to M~; 7D pins 4 and 3 to BSH15~.
+note The lines from 13D pin 9 to edge pin 47 and from 13D pin 12 to edge pin 19 cross the GND line under 13D with no dot: not joined.
+
+# ---- ground ----
+net GND: 4B.15 19B.7 4D.4 4D.1 4D.15 4D.12 19A.2 1A.2 1A.7 1A.9 1A.14
+net GND: 16A.2 14B.2 14B.7 14B.9 14B.14 10A.15 19D.1 19D.15 13D.15 16D.1 16D.15 10D.14 10D.7 7D.7 12B.15
+note No supply pin of any chip is drawn on this page.
+
+inferred 4A 1C 10C 4C 1B 1D 7C 13C
+inferred R1 R2 R3 R4 R5
+inferred 10C.1 1D.2 16C.6 4B.11 16D.4

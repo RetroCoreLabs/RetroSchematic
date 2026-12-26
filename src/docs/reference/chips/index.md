@@ -44,7 +44,7 @@ symbol drawings, and the sheets that use the chip. The file format is in
 | [74139](74139.md) | Dual 2-line to 4-line decoders/demultiplexers | DIP-16 | 3 |
 | [7414](7414.md) | Hex Schmitt-trigger inverter | DIP-14 | 45 |
 | [74148](74148.md) | 8-line-to-3-line priority encoder (equal to 9318) | DIP-16 | 1 |
-| [74150](74150.md) | Data selector/multiplexer 16-1 | DIP-24 |  |
+| [74150](74150.md) | Data selector/multiplexer 16-1 | DIP-24 | 4 |
 | [74151](74151.md) | Data selector/multiplexer 8-1 | DIP-16 | 22 |
 | [74153](74153.md) | Dual 4-line-to-1-line data selector/multiplexer | DIP-16 | 58 |
 | [74154](74154.md) | 4-line-to-16-line decoder/demultiplexer | DIP-24 | 5 |
@@ -62,7 +62,7 @@ symbol drawings, and the sheets that use the chip. The file format is in
 | [74174](74174.md) | Hex D-flip-flop | DIP-16 | 75 |
 | [74175](74175.md) | Quadruple D-type flip-flop with clear | DIP-16 | 79 |
 | [74180](74180.md) | 9-bit odd/even parity generator/checker | DIP-14 | 2 |
-| [74181](74181.md) | Arithmetic logic unit/function generator | DIP-24 | 4 |
+| [74181](74181.md) | Arithmetic logic unit/function generator | DIP-24 | 6 |
 | [74182](74182.md) | Look-ahead carry generator | DIP-16 | 1 |
 | [74191](74191.md) | Synchronous up/down counter | DIP-16 | 44 |
 | [74193](74193.md) | Up/down binary counter | DIP-16 | 21 |

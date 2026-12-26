@@ -1,0 +1,420 @@
+# Card 1120 TIME CONTROL (NORD-10), sheet 4A20, one drawing page (book page 142), title block "TIME CONTROL 1120.B,C".
+# Read from the page picture 1120-time-control-files/sources/4A20-p142.png (300 dpi) in enlarged tiles.
+# Names: the small 0 after a name is written as a tilde (LTC0~ = LTC0 with level digit 0); level digit 1 = no tilde.
+block TIME_CONTROL
+page 1
+
+# ---- chips with the type printed in the box ----
+part 2E DC1035T 239 162 86 298
+part 2D 74S112
+part 4D 74S112
+part 14D 74S112
+part 10B 7474
+part 14A 74157 481 1938 88 357
+part 11-12A 74154 821 1759 88 510
+
+# ---- gates marked S64 and S11 (type printed in short) ----
+part 8D 74S64 620 503 57 324
+part 16A 74S64 3092 1591 58 333
+part 6E 74S11
+part 8B 74S11
+
+# ---- gates with only the letter S at the symbol (type from the parts list) ----
+part 4E 74S04
+part 2C 74S02
+part 6D 74S10
+
+# ---- gates with no type at the symbol (type from the parts list) ----
+part 6C 7400
+part 10C 7400
+part 4B 7400
+part 6B 7400
+part 18A 7400
+part 12D 7400
+part 10D 7402
+part 4C 7404
+part 6A 7404
+part 18B 7404
+part 18E 7404
+part 2A 7408
+part 16C 7408
+part 8C 7410
+part 14B 7410
+part 16B 7410
+part 18D 7410
+part 8A 7420
+part 4A 7420
+part 18C 7420
+part 10E 7420
+part 12B 7430 1822 1364 30 242
+part 14C 7432
+part 12C 7432
+part 8E 7437
+part 16D 7451
+part 2B 74132
+
+# ---- the circled numbers: pins of the card's plug ----
+part P NORD10-CARD-EDGE
+
+# ---- resistors and the capacitor ----
+part R-4E-1 47OHM
+part C-4E-1 150PF
+part R-4E-2 1KOHM
+part R-14D-1 470OHM
+part R-2B-1 1KOHM
+
+# ---- gates (pin numbers printed at every gate) ----
+gate 6C/6 nand 5,4>6
+gate 6C/8 nand 10,9>8
+gate 6C/3 nand 1,2>3
+gate 6C/11 nand 12,13>11
+gate 10C/8 nand 9,10>8
+gate 10C/11 nand 12,13>11
+gate 10C/6 nand 5,4>6
+gate 10C/3 nand 2,1>3
+gate 4B/8 nand 9,10>8
+gate 4B/3 nand 1,2>3
+gate 4B/6 nand 4,5>6
+gate 4B/11 nand 12,13>11
+gate 6B/8 nand 9,10>8
+gate 6B/11 nand 12,13>11
+gate 6B/6 nand 4,5>6
+gate 6B/3 nand 2,1>3
+gate 18A/11 nand 13,12>11
+gate 18A/8 nand 10,9>8
+gate 18A/6 nand 5,4>6
+gate 18A/3 nand 2,1>3
+gate 12D/3 nand 1,2>3
+gate 12D/6 nand 4,5>6
+gate 12D/11 nand 12,13>11
+gate 2C/10 nor 9,8>10
+gate 2C/13 nor 12,11>13
+gate 2C/4 nor 6,5>4
+gate 10D/10 nor 8,9>10
+gate 10D/4 nor 6,5>4
+gate 10D/1 nor 3,2>1
+gate 10D/13 nor 11,12>13
+gate 4E/6 not 5>6
+gate 4E/10 not 11>10
+gate 4E/4 not 3>4
+gate 4E/8 not 9>8
+gate 4E/2 not 1>2
+gate 4E/12 not 13>12
+gate 4C/8 not 9>8
+gate 4C/12 not 13>12
+gate 4C/4 not 3>4
+gate 4C/10 not 11>10
+gate 4C/2 not 1>2
+gate 6A/6 not 5>6
+gate 6A/10 not 11>10
+gate 6A/12 not 13>12
+gate 6A/2 not 1>2
+gate 6A/4 not 3>4
+gate 6A/8 not 9>8
+gate 18B/6 not 5>6
+gate 18B/12 not 13>12
+gate 18B/8 not 9>8
+gate 18B/2 not 1>2
+gate 18B/4 not 3>4
+gate 18E/4 not 3>4
+gate 18E/2 not 1>2
+gate 18E/12 not 13>12
+gate 18E/10 not 11>10
+gate 2A/8 and 10,9>8
+gate 2A/3 and 1,2>3
+gate 2A/11 and 13,12>11
+gate 2A/6 and 5,4>6
+gate 16C/6 and 5,4>6
+gate 16C/3 and 2,1>3
+gate 16C/11 and 12,13>11
+gate 16C/8 and 10,9>8
+gate 6D/6 nand 3,4,5>6
+gate 6D/8 nand 10,11,9>8
+gate 8C/8 nand 11,9,10>8
+gate 8C/12 nand 1,13,2>12
+gate 8C/6 nand 3,4,5>6
+gate 14B/12 nand 2,13,1>12
+gate 14B/8 nand 11,9,10>8
+gate 14B/6 nand 3,4,5>6
+gate 16B/12 nand 1,2,13>12
+gate 16B/6 nand 5,3,4>6
+gate 16B/8 nand 11,9,10>8
+gate 18D/8 nand 10,11,9>8
+gate 6E/6 and 5,4,3>6
+gate 6E/12 and 13,2,1>12
+gate 6E/8 and 11,10,9>8
+gate 8B/8 and 11,10,9>8
+gate 8B/12 and 13,1,2>12
+gate 8A/8 nand 12,9,10,13>8
+gate 8A/6 nand 2,1,4,5>6
+gate 4A/8 nand 9,10,13,12>8
+gate 4A/6 nand 4,2,1,5>6
+gate 18C/6 nand 2,4,1,5>6
+gate 18C/8 nand 9,10,12,13>8
+gate 10E/6 nand 1,2,5,4>6
+gate 10E/8 nand 12,9,10,13>8
+gate 12B/8 nand 11,3,4,6,5,1,2,12>8
+gate 14C/11 or 12,13>11
+gate 14C/3 or 2,1>3
+gate 14C/6 or 5,4>6
+gate 12C/8 or 9,10>8
+gate 12C/11 or 12,13>11
+gate 12C/3 or 2,1>3
+gate 8E/6 nand 5,4>6
+gate 8E/3 nand 1,2>3
+gate 8E/8 nand 9,10>8
+gate 8E/11 nand 13,12>11
+gate 2B/3 nand 1,2>3
+gate 2B/11 nand 13,12>11
+gate 16D/6 and-or-invert 2,3,4,5>6
+gate 16D/8 and-or-invert 1,13,9,10>8
+gate 8D/8 and-or-invert 13,12,1,11,10,9,4,5,6,3,2>8
+gate 16A/8 and-or-invert 11,13,12,1,2,3,6,5,4,10,9>8
+
+note Parts list as printed: 6 pk 7400, 1 74S02, 1 7402, 1 74S04, 4 7404, 2 7408, 1 DC10-35, 1 pk 74S10, 4 7410, 2 74S11, 4 7420, 1 7430, 2 7432, 1 7437, 1 pk 7451, 2 74S64, 1 7474, 3 74S112, 1 74132, 1 74154, 1 74157. That is 40 packs, and 40 positions are drawn.
+note Types printed in the box: 74S112 at 2D (two halves), 4D (two halves) and 14D (two halves); 7474 at 10B (two halves); 74157 at 14A; 74154 at 11-12A (the position is printed "11-12 A"); "DC10 -35T" at 2E, the catalogue file is DC1035T.
+note 8D and 16A: the symbol prints S64 under it, written in full as 74S64 (parts list 2 pk 74S64). 6E and 8B: the symbols print S11 (6E pins 5,4,3 to 6 and pins 13,2,1 to 12; 8B both gates); the 6E gate with pins 11,10,9 to 8 prints S only. Written in full as 74S11 (parts list 2 pk 74S11). All four are on the inferred line because the print is short.
+note 4E (six inverters, S printed under five of them; the one with pins 5 and 6 at the delay line has no S), 2C (three NOR gates marked S) and 6D (two three-input NAND gates marked S): no type number at the symbol. 74S04, 74S02 and 74S10 are the only S inverter, S NOR and S three-input NAND lines of the parts list.
+note Gates with no type and no letter at the symbol, typed from the parts list by symbol kind and count: plain two-input NAND box = 7400 (6 positions: 6C 10C 4B 6B 18A 12D, list 6 pk); NOR box with a cross = 7402 (10D, list 1); inverter = 7404 (4C 6A 18B 18E, list 4); AND = 7408 (2A 16C, list 2); three-input NAND = 7410 (8C 14B 16B 18D, list 4); four-input NAND = 7420 (8A 4A 18C 10E, list 4); the NAND with eight inputs = 7430 (12B, list 1); OR = 7432 (14C 12C, list 2); the two by two AND-OR-INVERT = 7451 (16D, list 1). 8E is drawn as the pointed box that catalog/symbols/nd1976/7437.png shows for the 7437 (list 1 pk 7437). 2B is drawn as the box with its top and bottom lines drawn past it that catalog/symbols/nd1976/74132.png shows for the 74132 (list 1 pk 74132). The drawn pin numbers of every one of these fit the catalogue pins of the type.
+note Level digits: at many names the small 0 is filled in with ink in the scan and shows as a round dot (LTC2 at 2D pin 6, FETCH at circle 41 and at 6E pin 3 and 18C pin 5, DBL at 6E pin 4, TR12 at 12C pin 9, IGRANT at 14C pin 5, T1 at circle 75, PERM, HSEL, ACTLOOP at 6D pin 6 and others). A level digit 1 is drawn as an upright stroke; the round dot is read as 0.
+note No supply pins of the chips are drawn on this page; none are written.
+note P: the circled numbers. The names printed at circles 4 to 95 are the card's own (TC2 at 11, TC1 at 13, MIR and TR lines), not the I/O bus names of catalog/connectors/nord10-io-card-backplane.json, and no supply circle is drawn: the plug is written NORD10-CARD-EDGE with no connector line.
+
+# ---- oscillator and delay line (top left) ----
+net OSC: 8E.6 2E.1 2D.13 4E.9 8C.3 10E.5
+net D40: 2E.5 4E.5 6C.9
+net 4E_6: 4E.6 R-4E-1.1
+net 4E_11: R-4E-1.2 4E.11 C-4E-1.1
+net GND: C-4E-1.2 2E.7
+net DOSC: 4E.10 8E.5 8C.9
+net D50: 2E.6 18E.3
+net D100: 2E.8 8C.11
+nc 2E.2 2E.3 2E.4 2E.12 2E.11 2E.10 2E.9 2E.14
+net 8D_8: 8D.8 8E.4
+note 2E: pin 1 on top to the OSC line; pins 2, 3, 4 (taps printed 10, 20, 30) and pins 12, 11, 10, 9 (taps 60 to 90) are short stubs; pin 5 (tap 40) is D40, pin 6 (tap 50) is D50, pin 8 at the bottom (100) is D100; pin 7 to a ground symbol; pin 14 has a line to the text N.C.
+note R-4E-1 is printed "47" with the ohm sign, between 4E pin 6 and the dot at 4E pin 11. C-4E-1 is printed "C=" (the second mark is a small blot) and 150pF, from that dot to a ground symbol.
+note The page prints "OSC1: 64-66 ns" and "u-cycle: 255-265 ns" beside the oscillator.
+note OSC: the upright line at x 857 joins the OSC diamond, the wire from 2E pin 1 (dot), 8E pin 6 (dot), 2D pin 13 (dot) and ends at 4E pin 9.
+
+# ---- 8D and its inputs ----
+net 6E_6: 6E.6 8D.11
+net MIRDRY~: 14D.9 8D.13
+net T37: 2C.13 4C.13 8D.12 8D.4 2D.1 10E.2
+net DBINT~: 16C.11 8D.1 8D.5
+net LMCL: 4E.12 8D.10 8D.9
+net IDRY~: 14D.5 8D.6
+net T1: 6E.8 6C.10 8D.3 8C.10 14B.1 14B.11
+net 2B_3: 2B.3 8D.2
+net MDRY~: P.36 R-14D-1.2 14D.1 2B.1
+net +5V: R-14D-1.1
+net 4D_9: 4D.9 2B.2
+net 8C_8: 8C.8 4D.10
+net 4C_8: 4C.8 4D.12
+net 1: R-4E-2.2 4D.14 14D.2 2D.15 2D.10 4D.15 14D.12 14D.14 10B.10 10B.13 10B.4
+net +5V: R-4E-2.1
+note Net 1: the page draws +5V, a 1k resistor and a diamond with the name "1" (below the 4D flip-flop of LTC0). Every pin on this net carries the printed name "1".
+note 8D: the box is cut in four parts: pins 13, 12, 1, 11; pins 10, 9 (joined by a dot, LMCL); pins 4, 5, 6; pins 3, 2.
+note R-14D-1 is printed 470 with the ohm sign, from the +5V bar to the dot on the MDRY line at circle 36. A diamond with no name hangs on the same dot.
+
+# ---- the state counter LTC0, LTC1, LTC2 (2D, 4D) ----
+net LTC0~: 4D.5 14D.4 2D.12 6E.1 18A.13
+net LTC0: 4D.6 4E.1 2D.11 2C.12 6D.9 6E.9 10E.9
+net LTC1: 2D.9 4D.3 6E.2 6C.5 6C.13
+net LTC1~: 2D.7 2C.8 4D.2 2C.11 6D.11 6E.10 10C.13 18A.12 16D.13 16D.9 10D.5
+net LTC2: 2D.5 4E.3 2C.9 6C.4 10C.5 6C.12 10D.6 16D.10
+net LTC2~: 2D.6 6E.13 6D.5 6D.10 6E.11 2C.5 12D.12
+net LMCL~: 8E.3 4E.13 2D.4 2D.14 4D.4 10C.9
+net RET3~: 16C.8 2D.3
+net RET7: 16C.3 2D.2
+net 4E_8: 4E.8 4D.1
+net TC2~: 4E.4 P.11
+net TC1: 2C.10 P.13
+net TC0~: 4E.2 P.6
+note 4D, the half with pins 3, 1, 2, 4, 5, 6, 15: the diamond at pin 5 (drawn at the Q mark) prints LTC0 with level digit 0, the diamond at pin 6 prints LTC0 with level digit 1. Written as printed.
+note 2D pins 15 and 10 are joined by a dot to the name "1"; 2D pin 14 and 4D pin 4 are joined by a dot to the name LMCL0.
+
+# ---- 14D ----
+net GND: 14D.3 14D.11 14A.15
+net 8C_12: 8C.12 14D.15
+net ROMRQ: 18A.11 P.91 14D.10 12D.13
+net ROMDRY~: P.87 14D.13
+note ROMRQ: the wire from 18A pin 11 carries two names, ROMRQ1 at circle 91 and T04 with level digit 0 at a diamond. 14D pin 10 prints ROMRQ1 and 12D pin 13 prints T040; both are this wire.
+note 14D: only the outputs at pins 5 and 9 are drawn; pins 6 and 7 are not on the page.
+
+# ---- decode of the states (top middle) ----
+net CPKL: 4C.12 P.57 10B.3
+net T3: 6E.12 4C.3 P.8 8C.4 4D.13 12D.5 6B.13 6B.2 18A.5
+net SHKL: 4C.4 P.12
+net SHCKL: 8C.6 P.63
+net TERM~: P.77 6D.3
+net MIR31: 10B.9 6D.4 6C.1 10D.2
+net MIR31~: 10B.8 14B.13 14B.9 16B.9 12B.6 18C.12 8B.2
+net ACTLOOP~: 6D.6 4C.11 6E.5 2A.9 10E.10 6B.10 6B.4
+net ACTLOOP: 4C.10 P.17 8C.5
+net T1~: 6D.8 P.75 10B.1
+net T5~: 6C.6 P.38
+net RKL: 6C.8 P.42
+note T5~: circle 38 prints T50 and under it (T560) in brackets.
+note The diamond at 4C pin 12 (circle 57, CPKL1) and the diamonds at circle 75 (T10), circle 8 (T31) and circle 40 (MIRKL1) have no name of their own; the name at the circle is used.
+
+# ---- MIR31 flip-flop, MPCLD, MIRKL, CIKL, MPCKL (top right) ----
+net ROM31: P.94 18A.9 10B.12
+net MIRKL: 10E.6 P.40 10B.11
+net 10C_8: 10C.8 10C.12 2C.6
+net 10C_11: 10C.11 10C.10
+net 2C_4: 2C.4 16D.3 16D.4
+net TRUE: P.81 16D.2
+net 6C_3: 6C.3 16D.5
+net MPCLD~: 16D.6 P.67
+net 10C_6: 10C.6 10C.2 6C.2
+net 10C_3: 10C.3 10C.4
+net PRIVINT~: P.28 16C.1 10C.1
+net TR11~: 11-12A.13 P.54 14C.12
+net TRR~: 8E.8 P.64 14C.13 14C.2 12C.1
+net TR12~: 11-12A.14 14C.1 14B.4 12C.9
+net 14C_11: 14C.11 12D.1
+net TRRIR~: 14C.3 16C.4 18C.4
+net 16C_6: 16C.6 12D.2 10E.1
+net 12D_3: 12D.3 12D.4
+net CIKL: 12D.6 P.14
+net DBL~: P.43 2A.4 6E.4 16C.10 2A.10 16D.1
+net 2A_8: 2A.8 10E.4
+net 18E_4: 18E.4 10E.12
+net 16D_8: 16D.8 18E.1
+net 18E_2: 18E.2 10E.13
+net MPCKL: 10E.8 P.53
+note 10C: two latches of crossed NAND gates. The crossing wires have no dot: 10C pin 8 goes to pin 12 and to 2C pin 6, pin 11 goes to pin 10; 10C pin 6 goes to pin 2 and to 6C pin 2, pin 3 goes to pin 4.
+note 16D: pins 3 and 4 are joined by a dot to 2C pin 4; pins 13 and 9 are joined by a dot to LTC10.
+
+# ---- AAKL, BAKL, ACKL, BCKL, HKL, AEN (middle right) ----
+net WRITE: 18B.8 P.90 14C.4 16A.1 16A.12 16A.13
+net 14C_6: 14C.6 14B.3
+net TRA~: 8E.11 P.68 14B.5 12C.10 12C.12
+net 14B_6: 14B.6 18A.4
+net HKL~: 18A.6 P.86
+net MIR24: P.27 6A.5 14B.10 4B.5
+net 6A_6: 6A.6 14B.2 4B.1
+net AAKL~: 14B.12 P.71
+net BAKL~: 14B.8 P.73
+net WREN: P.5 4B.2 4B.4
+net 4B_3: 4B.3 6B.9
+net 6B_8: 6B.8 6B.12
+net ACKL: 6B.11 P.31
+net 4B_6: 4B.6 6B.5
+net 6B_6: 6B.6 6B.1
+net BCKL: 6B.3 P.26
+net WRITE~: 16B.6 P.95 18B.9 4B.12 18D.9
+net IODEST~: P.7 4C.1 4B.13
+net IODEST: 4C.2 8E.9 10D.12
+net 4B_11: 4B.11 16B.11
+net T123: 18B.2 16B.10
+net T123~: 12D.11 18B.1 11-12A.18
+net AEN~: 16B.8 P.15
+note At 14B: the MIR310 line has a dot at x 1708 and goes up to pin 13 and down to pin 9; the T11 line crosses it with no dot and ends on the upright line between pins 1 and 11; the MIR24 line from circle 27 goes down at x 1590, crosses both with no dot, and reaches the dot at pin 10, from where it runs on to 4B pin 5. The wire from 6A pin 6 has a dot at pin 2 and runs up and over to 4B pin 1.
+
+# ---- interrupt and return terms (left middle) ----
+net ROM30: P.93 18B.5
+net 18B_6: 18B.6 18A.10
+net NJMP~: 18A.8 16C.2 18C.1
+net INT~: P.49 8B.11
+net OPCOM~: P.39 8B.10
+net OPINT~: P.37 8B.9
+net BINT~: 8B.8 16C.12 16C.13 18C.2 18C.13
+net 18C_6: 18C.6 16C.9
+net TR14~: 11-12A.16 P.50 8C.1
+net TR0~: 11-12A.1 P.52 8C.13
+net IGRANT~: 18C.8 P.70 10D.9 8C.2 14C.5
+net MCL~: P.47 R-2B-1.2 2B.12 2B.13
+net +5V: R-2B-1.1
+net 2B_11: 2B.11 8E.1 8E.2
+note R-2B-1 is printed 1k, from the +5V bar to the dot on the MCL line at circle 47.
+
+# ---- IND, READ, WRITE, FETCH, FIND (middle) ----
+net MIR22: P.30 16B.1 6A.13 4B.9 12B.1
+net MIR23~: P.29 6A.11 4B.10 12B.5
+net MIR23: 6A.10 16B.13 16B.5 8B.1
+net 4B_8: 4B.8 8A.10
+net DDBL~: P.44 8A.12
+net MIR21: P.32 6A.9 8A.9 12B.2
+net SIR9: P.35 8A.13
+net IND~: 8A.8 P.34 16B.2 16B.3 4D.11 4C.9 2A.12 18A.1
+net READ~: 16B.12 P.88 18D.11 18A.2
+net 6A_12: 6A.12 16B.4
+net 6C_11: 6C.11 12B.11 12B.3 12B.4
+net CPLD~: P.66 12B.12
+net CYCL3~: 12B.8 P.4 2A.1 2A.2 2A.13
+net 2A_3: 2A.3 P.41
+open 6E.3 16C.5 18C.5 10D.8
+net FIND~: 2A.11 P.45 18B.13 18D.10
+net FIND: 18B.12 16A.6 16A.5
+net 18D_8: 18D.8 18C.9
+net T23: 10D.4 8E.10 8E.13 18E.13
+net 18E_12: 18E.12 18E.11
+net 18E_10: 18E.10 18C.10
+net 10D_10: 10D.10 10B.2
+net CPCRY0: 10B.5 P.55
+net 6A_8: 6A.8 8B.13
+net RCRY0: 8B.12 P.48
+note FETCH with level digit 0 is printed at TWO different wires: at a diamond on the output of 12B pin 8 (the wire that also goes to circle 4 CYCL30, to 2A pins 1, 2 and 13), and under circle 41 on the output of 2A pin 3. The wire of 12B pin 8 is named CYCL3~ after its circle; the wire of 2A pin 3 is named 2A_3. The four inputs that carry only the name FETCH0 (6E pin 3, 16C pin 5, 18C pin 5, 10D pin 8) are open: the page does not say which of the two wires they are on.
+note 12B: pins 11, 3 and 4 are joined by two dots to 6C pin 11.
+
+# ---- PERM (16A) ----
+net PT15: P.82 16A.11
+net PT14: P.72 16A.2
+net 18A_3: 18A.3 16A.3
+net PT13: P.76 16A.4
+net SHADOW~: P.85 18B.3
+net 18B_4: 18B.4 16A.10 16A.9
+net PERM~: 16A.8 P.84
+note 16A: the box is cut in four parts: pins 11, 13, 12, 1; pins 2, 3; pins 6, 5, 4; pins 10, 9. Pins 6 and 5 are joined by a bracket with a dot to FIND1; pins 10 and 9 are joined by a bracket with a dot to 18B pin 4.
+note 16A pins 13, 12 and 1: the name WRITE1 ends at a dot (x 3063, y 1667) on an upright bracket. The bracket's lower end turns right and reaches the box under the number 1 (y 1698): pin 1 is read. Its upper end turns right under the number 13 (y 1638) but only 5 pixels of that line are left in the scan; the box edge has a small tick at that height. At the height of the dot (y 1667), under the number 12, the box edge has a small tick and no line is left between. Pins 13 and 12 are placed on WRITE from the bracket shape and the ticks, not from a whole line: they are on the inferred line. OPEN for a person: look at the paper original.
+
+# ---- transfer decode (bottom left) ----
+net MIR4: P.21 8A.2 14A.3
+net MIR5: P.24 8A.1 14A.13
+net MIR6: P.23 8A.4 14A.10
+net MIR7: P.25 8A.5 14A.6
+net 8A_6: 8A.6 14A.1
+net IR0: P.59 14A.2
+net IR1: P.61 14A.14
+net IR2: P.65 14A.11
+net IR3: P.69 14A.5
+net 14A_4: 14A.4 11-12A.23
+net 14A_7: 14A.7 11-12A.22
+net 14A_9: 14A.9 11-12A.21
+net 14A_12: 14A.12 11-12A.20
+net TR~: 10D.13 11-12A.19
+net TR1~: 11-12A.2 12C.13 12C.2
+net TR2~: 11-12A.3 P.60
+net TR3~: 11-12A.4 P.92
+net TR4~: 11-12A.5 P.80
+net TR5~: 11-12A.6 P.74
+net TR6~: 11-12A.7 P.83
+net TR7~: 11-12A.8 P.78
+net TR8~: 11-12A.9 P.56
+net TR9~: 11-12A.10 P.62
+net TR10~: 11-12A.11 P.58
+net TR13~: 11-12A.15 P.46
+note 11-12A: fifteen output lines, pins 1 to 11 and 13 to 16, each with its number above the line; the names TR00 to TR140 are printed in one column to the right of the circles, one per line in the same order. Pins 2 (TR10) and 14 (TR120) end at diamonds with no circle. Pin 17 and pin 12 are not drawn.
+note The four upright lines from the dots on MIR4 to MIR7 cross the other MIR lines and the IR lines with no dot: MIR4 to 14A pin 3, MIR5 to pin 13, MIR6 to pin 10, MIR7 to pin 6.
+
+# ---- TRR, TRA, TR, HSEL and the read strobes (bottom right) ----
+net MIR0: P.19 6A.1 4A.1
+net 6A_2: 6A.2 4A.9
+net MIR1: P.18 4A.13 4A.2
+net MIR2: P.20 6A.3
+net 6A_4: 6A.4 4A.4 4A.12
+net MIR3: P.22 4A.5 4A.10
+net 4A_8: 4A.8 10D.3
+net 10D_1: 10D.1 8E.12 10D.11
+net 4A_6: 4A.6 2A.5
+net HSEL~: 2A.6 P.9
+net MPCRD~: 12C.8 P.33
+net STSRD~: 12C.11 P.16 P.51
+net TRRSTS~: 12C.3 P.79
+note Circle 51 has no name: it is joined by a dot to the wire from 12C pin 11 to circle 16 (STSRD0).
+
+inferred 8D 16A 6E 8B
+inferred 4E 2C 6D
+inferred 6C 10C 4B 6B 18A 12D 10D 4C 6A 18B 18E 2A 16C 8C 14B 16B 18D 8A 4A 18C 10E 12B 14C 12C 8E 16D 2B
+inferred 16A.12 16A.13

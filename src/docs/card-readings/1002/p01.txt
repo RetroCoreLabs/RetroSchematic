@@ -1,0 +1,500 @@
+# Card 1002 REGISTERS (NORD-10), sheet 2A02, one drawing page (book page 5).
+# Read from the page picture 1002-registers-files/sources/2A02-p5.png (300 dpi, black and white) in enlarged tiles.
+# Names: the small 0 after a name is written as a tilde (SUM0~ = SUM0 with level digit 0); level digit 1 = no tilde.
+block REGISTERS
+page 1
+
+# ---- chips (type as printed in each box; DM8599 is written 8599, DM 8831 is written 8831) ----
+part 10D 8599 387 228 146 237
+part 12C 8599 833 228 147 240
+part 8D 8599 1277 233 150 242
+part 10E 8599 1723 237 146 241
+part 8E 8599 2167 240 144 242
+part 12E 8599 2608 245 144 245
+part 10C 8599 3048 250 148 243
+part 12D 8599 503 800 149 240
+part 8C 8599 1007 802 149 240
+part 4-5CD 74150 1806 690 150 510
+part 4-5BC 74150 2281 695 147 507
+part 15-16CD 74150 2750 698 146 507
+part 15-16BC 74150 3223 703 145 505
+part 5E 74151 284 2021 119 266
+part 3E 74151 638 2023 118 267
+part 17E 74151 990 2026 120 266
+part 15E 74151 1346 2029 118 267
+part 19A 74157 323 1249 90 356
+part 1D 74157 1297 1282 85 355
+part 8B 74157 2269 1345 85 357
+part 1A 74157 2560 1914 88 355
+part 10B 74161 1649 1344 87 356
+part 12B 74161 2928 1377 87 354
+part 18-19BC 74181 627 1279 120 535
+part 1-2BC 74181 965 1280 123 534
+part 3A 7475 2289 1914 85 350
+part 5A 8831 1844 1969 87 325
+
+# ---- inverter gates: the position code is printed over each gate, no type at the gate ----
+part 8A 7404
+part 17A 7404
+inferred 8A 17A
+note 8A and 17A: the gates are drawn as a box with two diagonals to the output side and carry only their position code. The type 7404 comes from the parts list (2 pk 7404, the only inverter line in the list) and the printed pin pairs 1-2, 3-4, 5-6, 11-10, 13-12 fit the 7404 catalogue file.
+
+# ---- the card's 0-99 plug (circled numbers); the names at the circles are the card's own, not I/O bus names ----
+part P NORD10-CARD-EDGE
+
+# ---- resistors ----
+part R-10C-1 680OHM
+part R-4-5CD-1 680OHM
+inferred R-4-5CD-1
+note R-10C-1: resistor drawn between the text +5V and the line of 10C pin 5 (SP0), value printed 680 with the ohm sign. Pin 1 = the +5V end, pin 2 = the SP0 end; no pin numbers are printed.
+note R-4-5CD-1: resistor drawn left of chip 4-5CD, value printed 680 with no unit (written 680OHM, same symbol as the 680 ohm resistor at 10C). Its top end is a bare bar with no text; its bottom end goes to a diamond with the name 1 and level digit 1. Pin 1 = the bar end, pin 2 = the diamond end; no pin numbers are printed.
+
+# ---- gates ----
+gate 8A/2 not 1>2
+gate 8A/12 not 13>12
+gate 8A/6 not 5>6
+gate 8A/4 not 3>4
+gate 8A/8 not 9>8
+gate 8A/10 not 11>10
+gate 17A/2 not 1>2
+gate 17A/4 not 3>4
+
+# ---- LEVEL lines in: circles 36, 41, 86, 87 through inverters ----
+net LEV0~: P.36 8A.1
+net LEV1~: P.41 8A.13
+net LEV2~: P.86 17A.1
+net LEV3~: P.87 17A.3
+net LEV0: 8A.2
+net LEV1: 8A.12
+net LEV2: 17A.2
+net LEV3: 17A.4
+note LEV0-LEV3 (level digit 1): the four inverter outputs run to diamonds with the names at 12D; the same four names are printed at the left ends of the four lines over the top row of seven chips, and at the left ends of the four lines over 8C (those four lines end in bare diamonds on the right). All ends are joined by name.
+note 8A gate at circle 36: the input number is a faint mark; the output is printed 2, so the input is pin 1 of the same 7404 gate. 8A gate at circle 41: the input number is blotted (reads 11 or 13), the output is printed 12, so the input is 13.
+
+# ---- the nine 16 x 4 memories (DM8599): address = LEV0-3, data in = SUM0-3 with level digit 0, write = circle ----
+net LEV0: 10D.1
+net LEV1: 10D.15
+net LEV2: 10D.14
+net LEV3: 10D.13
+net SUM0~: 10D.4
+net SUM1~: 10D.6
+net SUM2~: 10D.10
+net SUM3~: 10D.12
+net RD0: 10D.5
+net RD1: 10D.7
+net RD2: 10D.9
+net RD3: 10D.11
+net GND: 10D.2
+net WD~: P.46 10D.3
+net LEV0: 12C.1
+net LEV1: 12C.15
+net LEV2: 12C.14
+net LEV3: 12C.13
+net SUM0~: 12C.4
+net SUM1~: 12C.6
+net SUM2~: 12C.10
+net SUM3~: 12C.12
+net RB0: 12C.5
+net RB1: 12C.7
+net RB2: 12C.9
+net RB3: 12C.11
+net GND: 12C.2
+net WB~: P.60 12C.3
+net LEV0: 8D.1
+net LEV1: 8D.15
+net LEV2: 8D.14
+net LEV3: 8D.13
+net SUM0~: 8D.4
+net SUM1~: 8D.6
+net SUM2~: 8D.10
+net SUM3~: 8D.12
+net 8D_5: 8D.5
+net RL1: 8D.7
+net RL2: 8D.9
+net RL3: 8D.11
+net GND: 8D.2
+net WL~: P.38 8D.3
+net LEV0: 10E.1
+net LEV1: 10E.15
+net LEV2: 10E.14
+net LEV3: 10E.13
+net SUM0~: 10E.4
+net SUM1~: 10E.6
+net SUM2~: 10E.10
+net SUM3~: 10E.12
+net RA0: 10E.5
+net RA1: 10E.7
+net RA2: 10E.9
+net RA3: 10E.11
+net GND: 10E.2
+net WA~: P.47 10E.3
+net LEV0: 8E.1
+net LEV1: 8E.15
+net LEV2: 8E.14
+net LEV3: 8E.13
+net SUM0~: 8E.4
+net SUM1~: 8E.6
+net SUM2~: 8E.10
+net SUM3~: 8E.12
+net RT0: 8E.5
+net RT1: 8E.7
+net RT2: 8E.9
+net RT3: 8E.11
+net GND: 8E.2
+net WT~: P.39 8E.3
+net LEV0: 12E.1
+net LEV1: 12E.15
+net LEV2: 12E.14
+net LEV3: 12E.13
+net SUM0~: 12E.4
+net SUM1~: 12E.6
+net SUM2~: 12E.10
+net SUM3~: 12E.12
+net RX0: 12E.5
+net RX1: 12E.7
+net RX2: 12E.9
+net RX3: 12E.11
+net GND: 12E.2
+net WX~: P.61 12E.3
+net LEV0: 10C.1
+net LEV1: 10C.15
+net LEV2: 10C.14
+net LEV3: 10C.13
+net SUM0~: 10C.4
+net SUM1~: 10C.6
+net SUM2~: 10C.10
+net SUM3~: 10C.12
+net SP0: 10C.5 R-10C-1.2
+net SP1: 10C.7
+net SP2: 10C.9
+net SP3: 10C.11
+net GND: 10C.2
+net WSP~: P.45 10C.3
+net LEV0: 12D.1
+net LEV1: 12D.15
+net LEV2: 12D.14
+net LEV3: 12D.13
+net SUM0~: 12D.4
+net SUM1~: 12D.6
+net SUM2~: 12D.10
+net SUM3~: 12D.12
+net SSTS0: 12D.5
+net SSTS1: 12D.7
+net SSTS2: 12D.9
+net SSTS3: 12D.11
+net GND: 12D.2
+net WSSTS~: P.62 12D.3
+net LEV0: 8C.1
+net LEV1: 8C.15
+net LEV2: 8C.14
+net LEV3: 8C.13
+net SUM0~: 8C.4
+net SUM1~: 8C.6
+net SUM2~: 8C.10
+net SUM3~: 8C.12
+net SCR0: 8C.5
+net SCR1: 8C.7
+net SCR2: 8C.9
+net SCR3: 8C.11
+net GND: 8C.2
+net WSCR~: P.37 8C.3
+net +5V: R-10C-1.1
+note 8D pin 5: the name at its diamond is printed RL0 with no level digit after it (the other three outputs print RL1, RL2, RL3 with digit 1). With no level digit this end is not joined by name; the net is named 8D_5. The inputs printed RL0 with digit 1 (4-5CD pin 4, 5E pin 15) are the net RL0, which then has no driver in this reading. OPEN: whether the digit 1 is only missing in the print.
+note 10C pin 11: the name at its diamond is blotted; it is read SP3 with digit 1 (SP0, SP1, SP2 are printed clear at the other three outputs of 10C).
+note Marks at the memory outputs: every output line of the nine memories (36 lines) has a dot with a short stem up to a small U-shaped mark, with no text, except 10C pin 5 where the 680 ohm resistor to +5V stands at that place. The U marks are not written as parts. OPEN: whether each U mark stands for a 680 ohm resistor to +5V like the one drawn at 10C pin 5.
+note Memory pin 2 (to GND) and pin 3 (to the write circle): at 10D, 12C, 8D, 10E and 8E the corner where the GND line meets the pin 2 line lies on the top edge of the write circle; at 12E, 10C, 12D and 8C the same corner is drawn clear of the circle. Read the same way at all nine: pin 2 to GND, the circle to pin 3 by the line from its right side.
+note Circles at the write lines: WD 46 (the second digit has a closed loop; 45 is printed clear at WSP), WB 60 (the first digit is round with no flat top; 50 is printed clear at BSUM3), WL 38 and WT 39 (both blotted; the WL digit has two loops, the WT digit one loop and a tail), WA 47, WX 61, WSP 45, WSSTS 62, WSCR 37.
+note Blotted pin numbers at the memories, each settled from the other numbers printed at the same chip and the 8599 catalogue pins: 10D left side third number (two characters) = 10 and right side third number (one character) = 9; 10E top second number = 14, and the right side second number reads 2 or 7 where 2 is printed at the bottom of the same chip = 7; 8E top first number reads 11 or 13 where 11 is printed at the right side = 13, top second number = 14, right side third number = 9; 12E right side second number reads 2 or 7 where 2 is printed at the bottom = 7; 10C top first number reads 11 or 13 where 11 is at the right side = 13, top second = 14, right side third = 9; 12D right side fourth number = 11; 8C top second number = 14, left side third number = 10. These pins are on the inferred line.
+
+# ---- A operand selectors: four 74150, select = MIR0-3 ----
+net MIR0: P.19
+net MIR1: P.18
+net MIR2: P.20
+net MIR3: P.22
+net MIR0: 4-5CD.15
+net MIR1: 4-5CD.14
+net MIR2: 4-5CD.13
+net MIR3: 4-5CD.11
+net GND: 4-5CD.8 4-5CD.9
+net RD0: 4-5CD.7
+net CP0: 4-5CD.6
+net RB0: 4-5CD.5
+net RL0: 4-5CD.4
+net RA0: 4-5CD.3
+net RT0: 4-5CD.2
+net RX0: 4-5CD.1
+net STS0: P.68 4-5CD.23
+net H0: 4-5CD.22 4-5CD.20
+net SCR0: 4-5CD.19
+net R0: 4-5CD.18
+net SP0: 4-5CD.17
+net SSTS0: 4-5CD.16
+net AA0~: 4-5CD.10 P.65
+net MIR0: 4-5BC.15
+net MIR1: 4-5BC.14
+net MIR2: 4-5BC.13
+net MIR3: 4-5BC.11
+net GND: 4-5BC.8 4-5BC.9
+net RD1: 4-5BC.7
+net CP1: 4-5BC.6
+net RB1: 4-5BC.5
+net RL1: 4-5BC.4
+net RA1: 4-5BC.3
+net RT1: 4-5BC.2
+net RX1: 4-5BC.1
+net STS1: P.76 4-5BC.23
+net H1: 4-5BC.22 4-5BC.20
+net SCR1: 4-5BC.19
+net R1: 4-5BC.18
+net SP1: 4-5BC.17
+net SSTS1: 4-5BC.16
+net AA1~: 4-5BC.10 P.73
+net MIR0: 15-16CD.15
+net MIR1: 15-16CD.14
+net MIR2: 15-16CD.13
+net MIR3: 15-16CD.11
+net GND: 15-16CD.8 15-16CD.9
+net RD2: 15-16CD.7
+net CP2: 15-16CD.6
+net RB2: 15-16CD.5
+net RL2: 15-16CD.4
+net RA2: 15-16CD.3
+net RT2: 15-16CD.2
+net RX2: 15-16CD.1
+net STS2: P.84 15-16CD.23
+net H2: 15-16CD.22 15-16CD.20
+net SCR2: 15-16CD.19
+net R2: 15-16CD.18
+net SP2: 15-16CD.17
+net SSTS2: 15-16CD.16
+net AA2~: 15-16CD.10 P.81
+net MIR0: 15-16BC.15
+net MIR1: 15-16BC.14
+net MIR2: 15-16BC.13
+net MIR3: 15-16BC.11
+net GND: 15-16BC.8 15-16BC.9
+net RD3: 15-16BC.7
+net CP3: 15-16BC.6
+net RB3: 15-16BC.5
+net RL3: 15-16BC.4
+net RA3: 15-16BC.3
+net RT3: 15-16BC.2
+net RX3: 15-16BC.1
+net STS3: P.92 15-16BC.23
+net H3: 15-16BC.22 15-16BC.20
+net SCR3: 15-16BC.19
+net R3: 15-16BC.18
+net SP3: 15-16BC.17
+net SSTS3: 15-16BC.16
+net AA3~: 15-16BC.10 P.89
+note 74150 pins: each chip prints 11, 13, 14, 15 on top (11 to the MIR3 line, 13 to MIR2, 14 to MIR1, 15 to MIR0), 8 down to 1 and 23, 22, 20, 19, 18, 17, 16 on the left, 10 on the right and 9 under the box. No line is drawn at pin 21: the left side goes from 22 straight to 20, and both 22 and 20 carry the same name (H0, H1, H2, H3).
+note Circle at 4-5CD pin 23 (STS0): read 68; the first digit is round with no flat top, and 58 is printed clear at CPKL.
+note Blotted pin numbers at the 74150s, settled from the same chip: 15-16CD second left number (at RD2) reads 2 or 7 where 2 is printed at RT2 = 7, and the first left number (at GND) is a one-character blot = 8, the only one-character pin not printed elsewhere at that chip; the output number of 4-5CD, 15-16CD and 15-16BC is a two-character blot beginning with 1 = 10 (all other signal pins of the chip are printed, 4-5BC prints 10 readable); 15-16BC number under the box is a one-character blot = 9 (1 to 8 are printed on the left). On the inferred line.
+
+# ---- B operand selectors: four 74151, select = MIR4-6 ----
+net MIR4: P.23
+net MIR5: P.24
+net MIR6: P.25
+net MIR4: 5E.11
+net MIR5: 5E.10
+net MIR6: 5E.9
+net GND: 5E.4 5E.7
+net RD0: 5E.3
+net CP0: 5E.2
+net RB0: 5E.1
+net RL0: 5E.15
+net RA0: 5E.14
+net RT0: 5E.13
+net RX0: 5E.12
+net BB0~: 5E.6 P.67
+net MIR4: 3E.11
+net MIR5: 3E.10
+net MIR6: 3E.9
+net GND: 3E.4 3E.7
+net RD1: 3E.3
+net CP1: 3E.2
+net RB1: 3E.1
+net RL1: 3E.15
+net RA1: 3E.14
+net RT1: 3E.13
+net RX1: 3E.12
+net BB1~: P.75
+net MIR4: 17E.11
+net MIR5: 17E.10
+net MIR6: 17E.9
+net GND: 17E.4 17E.7
+net RD2: 17E.3
+net CP2: 17E.2
+net RB2: 17E.1
+net RL2: 17E.15
+net RA2: 17E.14
+net RT2: 17E.13
+net RX2: 17E.12
+net BB2~: 17E.6 P.83
+net MIR4: 15E.11
+net MIR5: 15E.10
+net MIR6: 15E.9
+net GND: 15E.4 15E.7
+net RD3: 15E.3
+net CP3: 15E.2
+net RB3: 15E.1
+net RL3: 15E.15
+net RA3: 15E.14
+net RT3: 15E.13
+net RX3: 15E.12
+net BB3~: 15E.6 P.91
+note 3E output to circle 75 (BB1 with digit 0): the pin number at the output reads 5 or 6 and neither is printed elsewhere at 3E (a 74151 has an output on pin 5 and one on pin 6). The pin is left out; the net BB1~ holds only circle 75. OPEN.
+note 15E output to circle 91: the number reads 6 or 8; 8 is the ground pin of a 74151, so it is written 6 (inferred). 5E output: read 6 (blotted). 17E output: 6, clear.
+note Blotted at the 74151s, settled from the same chip: 5E and 3E seventh left number (at RT0, RT1) is a two-character blot = 13 (12, 14 and 15 are printed beside it); 17E middle top number = 10 (9 and 11 are printed beside it). On the inferred line.
+note The label at circle 25 is read MIR6 (the last character has a closed loop at the bottom; the one at circle 24 is an open 5).
+
+# ---- R register counter 10B and its path: 19A selector, 18-19BC adder ----
+net REL~: P.95 19A.1
+net BREN~: P.94 19A.15
+net R0: 19A.2
+net RB0: 19A.3
+net R1: 19A.5
+net RB1: 19A.6
+net R2: 19A.14
+net RB2: 19A.13
+net R3: 19A.11
+net RB3: 19A.10
+net 19A_4: 19A.4 18-19BC.2
+net 19A_7: 19A.7 18-19BC.23
+net 19A_12: 19A.12 18-19BC.21
+net 19A_9: 19A.9 18-19BC.19
+net RX0: 18-19BC.1
+net RX1: 18-19BC.22
+net RX2: 18-19BC.20
+net RX3: 18-19BC.18
+net RBXC0~: P.71 18-19BC.7
+net GND: 18-19BC.8 18-19BC.5 18-19BC.4
+net 18-19BC_3: 18-19BC.6 18-19BC.3
+net BRXAD~: P.93
+net RBXC4~: 18-19BC.16 P.72
+note BRXAD (circle 93, digit 0) goes into an inverter gate drawn with no position code and no pin numbers; the gate is not written. Its output line goes up to a dot at 18-19BC pin 3 and on up to pin 6; that line is the net 18-19BC_3. The net BRXAD~ holds only circle 93.
+note 18-19BC pins 6, 5, 4, 3: the line from the unnumbered inverter (pins 3 and 6) crosses the two GND lines to pins 5 and 4. At both crossings the lines are a little thicker but there is no dot like the ones at pin 3 and at the GND branch: read as not joined.
+note 18-19BC: the top one of the four numbers 6, 5, 4, 3 reads 5 or 6; 5 is printed clear just below it at the same chip, so it is 6 (inferred). The number at the GND line on top is a one-character blot = 8, the only one-character pin not printed elsewhere at the chip (inferred). The number under the box is read 16 (the second digit has a round lower part; the same number under 1-2BC is a clear 16).
+note 19A: the number of the first output is a one-character blot and the input number at RB2 reads 11 or 13. All other signal pins of the 74157 are printed at 19A (11 at R3), which leaves 4 and 13: the output is 4 and the RB2 input is 13 (inferred).
+net 18-19BC_9: 18-19BC.9 1-2BC.1
+net 18-19BC_10: 18-19BC.10 1-2BC.22
+net 18-19BC_11: 18-19BC.11 1-2BC.20
+net 18-19BC_13: 18-19BC.13 1-2BC.18
+
+# ---- second adder 1-2BC (adds H), CP selector 1D, counter 10B ----
+net H0: 1-2BC.2
+net H1: 1-2BC.23
+net H2: 1-2BC.21
+net H3: 1-2BC.19
+net ADRC0~: P.15 1-2BC.7
+net GND: 1-2BC.8 1-2BC.5 1-2BC.4
+net 1: R-4-5CD-1.2 1-2BC.6 1-2BC.3
+open R-4-5CD-1.1
+note R-4-5CD-1 pin 1 ends on a bare bar with no text: left open. The name 1 with level digit 1 is printed at the diamond under the resistor and at 1-2BC pins 6 and 3.
+net ADRC4: 1-2BC.16 P.14
+note ADRC4 at circle 14 is printed with no level digit; the line from 1-2BC pin 16 to the circle is drawn, so nothing is joined by name.
+note 1-2BC: the number at the GND line on top is a one-character blot = 8, the only one-character pin not printed elsewhere at the chip (inferred).
+net 1-2BC_9: 1-2BC.9 1D.3
+net 1-2BC_10: 1-2BC.10 1D.6
+net 1-2BC_11: 1-2BC.11 1D.13
+net 1-2BC_13: 1-2BC.13 1D.10
+note 1D: the input on the line from 1-2BC pin 11 is PRINTED 15, clear. 15 is also printed under the box at the line to GND, so 15 stands twice at 1D. Every other signal pin of a 74157 is printed at 1D except 13, so this input is written 13 (inferred). The skill text on reading ND drawings (section 7h) records that the owner settled this pin as 13. OPEN for a person: which of the two 15s is the wrong print.
+net CPSEL~: P.16 1D.1
+net CP0: 1D.2
+net CP1: 1D.5
+net CP2: 1D.14
+net CP3: 1D.11
+net GND: 1D.15
+net 1D_4: 1D.4 10B.3
+net 1D_7: 1D.7 10B.4
+net 1D_12: 1D.12 10B.5
+net 1D_9: 1D.9 10B.6
+note 1D: the number of the fourth output is a round one-character blot = 9, the only signal pin left at the chip (inferred).
+net CPCLR~: 10B.1
+net RLD~: P.55 10B.9
+net RKL: P.44 10B.2
+net R0: 10B.14 P.49
+net R1: 10B.13 P.48
+net R2: 10B.12 P.57
+net R3: 10B.11 P.56
+net RCRY4: 10B.15 P.54
+net RCRY0: P.53 10B.7 10B.10
+note 10B: the number at the RLD line is blotted = 9, the only signal pin of a 74161 not printed elsewhere at the chip (inferred). Pins 7 and 10 under the box are joined by a dot on the line from circle 53.
+
+# ---- SUM in: selector 8B, inverters 8A; CP counter 12B ----
+net ASEL~: P.28 8B.1
+net ASUM0~: P.27 8B.2
+net BSUM0~: P.26 8B.3
+net ASUM1~: P.35 8B.5
+net BSUM1~: P.34 8B.6
+net ASUM2~: P.43 8B.14
+net BSUM2~: P.42 8B.13
+net ASUM3~: P.51 8B.11
+net BSUM3~: P.50 8B.10
+net GND: 8B.15
+net SUM0~: 8B.4 8A.5
+net SUM1~: 8B.7 8A.3
+net SUM2~: 8B.12 8A.9
+net SUM3~: 8B.9 8A.11
+net SUM0: 8A.6
+net SUM1: 8A.4
+net SUM2: 8A.8
+net SUM3: 8A.10
+note 8B: the input number at ASUM2 is blotted = 14, the only signal pin of a 74157 not printed elsewhere at the chip (inferred). Circle at BSUM2: read 42.
+note 8A gate on SUM1: input printed 3, the output number is blotted = 4, the output of the same 7404 gate. 8A gate on SUM2: the number at the input is a blot and the number at the output reads 8 or 9; the other five gates of 8A are printed (1-2, 13-12, 5-6, 3-4, 11-10), which leaves the gate 9 to 8. All on the inferred line.
+net CPCLR~: P.63 12B.1
+net SUM0: 12B.3
+net SUM1: 12B.4
+net SUM2: 12B.5
+net SUM3: 12B.6
+net CPLD~: P.66 12B.9
+net CPKL~: P.58 12B.2
+net CP0: 12B.14
+net CP1: 12B.13
+net CP2: 12B.12
+net CP3: 12B.11
+net CPCRY4: 12B.15 P.64
+net CPCRY0: P.59 12B.7 12B.10
+note CPCLR (digit 0): circle 63 runs to 12B pin 1 and on to a bare diamond; the name alone is printed at the line into 10B pin 1. One wire carries it, so 10B pin 1 is joined by name.
+note 12B: the number at the CPLD line is a one-character blot and of the number at the CPCRY4 output only the 5 stands free of the box edge. All other signal pins of the 74161 are printed at 12B, which leaves 9 and 15: the one-character blot is 9 and the number ending in 5 is 15 (inferred).
+
+# ---- AA out to IB: driver 5A, latch 3A, H selector 1A ----
+net AEN~: P.21 5A.1 5A.15
+net GND: 5A.2 5A.7 5A.9 5A.14
+net AA0~: 5A.4
+net AA1~: 5A.6
+net AA2~: 5A.10
+net AA3~: 5A.12
+net IB0~: 5A.3 P.5 3A.2
+net IB1~: 5A.5 P.9 3A.3
+net IB2~: 5A.11 P.13 3A.6
+net IB3~: 5A.13 P.17 3A.7
+note 5A: AEN (digit 0) from circle 21 goes to pin 1 and to a bare diamond; the name alone is printed at the line into pin 15. Pins 7 and 9 are joined by a bracket with a dot on the GND line. The number at the GND line under the box is blotted = 14, the only signal pin of the 8831 not printed elsewhere at the chip (inferred).
+note IB0-IB3 (digit 0): each line runs from 5A through its circle (5, 9, 13, 17) and on to the 3A input.
+net 3A_4: 3A.4 3A.13
+net HKL~: P.90
+note HKL (circle 90, digit 0) goes into an inverter gate printed 13 at the input and 12 at the output; its output line goes to a dot under 3A pin 4 and on to pin 13. The position code over this gate reads 12A or 17A and cannot be settled from the page (the second character has a curl on top like a 2 and a slanted stroke like a 7). The gate and its two pins are left out; the net 3A_4 holds the two latch pins and the net HKL~ holds only circle 90. OPEN for a person: 12A or 17A. The parts list has 2 pk 7404 and the page uses the positions 8A (six gates) and 17A (two gates) besides this one.
+net 3A_1: 3A.1 1A.2
+net 3A_14: 3A.14 1A.5
+net 3A_11: 3A.11 1A.14
+net HH3: P.7 1A.11
+net HX: P.6 1A.3 1A.6 1A.13 1A.10
+note 3A fourth output: the line of the net HH3 starts at the fourth (lowest) output on the right side of 3A, has a T joint down to circle 7 and runs on into 1A pin 11. The pin number printed at that 3A output is a blot that reads 8 or 9 (the two outputs of the fourth latch of a 7475), and no other print at 3A shuts out either. The 3A pin is left out; the net HH3 holds circle 7 and 1A pin 11. OPEN.
+note HX and HH3: the line from circle 6 (HX, digit 1) runs down past 1A; it crosses the lines into 1A pins 2, 5 and 14 with a drawn hop, has dots at the lines of pins 3, 6 and 13, and ends at pin 10. The line from the fourth 3A output (number not settled, see the note above) has a T joint down to circle 7 (HH3, digit 1) and runs on into 1A pin 11. Where the HX line crosses it there is neither a hop nor a clear dot, only a small thick spot. OPEN: whether HX and HH3 are joined there. They are written as two nets. A short tick is drawn across that 3A output line between the joint to circle 7 and that crossing; what it means is not known.
+net HSEL~: P.8 1A.1
+net GND: 1A.15
+net H0: 1A.4
+net H1: 1A.7
+net H2: 1A.12
+net H3: 1A.9
+note 1A: the number of the first output is blotted = 4, the only signal pin of a 74157 not printed elsewhere at the chip (inferred).
+
+note Parts list on the page: 2 pk of a type that is written over and cannot be read (it ends in 899), 2 pk 7404, 1 pk 7475, 9 pk DM8599, 4 pk 74150, 4 pk 74151, 4 pk 74157, 2 pk 74161, 2 pk 74181, 1 pk DM8831, total 31 pk, 71 Term. A note along the right edge says 9 pk 7489 changed to DM8599 25.9.75. The page draws 29 chips; no symbol on the page belongs to the unreadable 2 pk line. The reading has 71 circles, the same count as 71 Term.
+note No supply pins of the chips are drawn on this page; none are written. GND is printed as the text GND at each wire end.
+
+inferred 10D.10 10D.9 10E.14 10E.7 8E.13 8E.14 8E.9 12E.7 10C.13 10C.14 10C.9 12D.11 8C.14 8C.10
+inferred 15-16CD.7 15-16CD.8 4-5CD.10 15-16CD.10 15-16BC.10 15-16BC.9
+inferred 5E.13 3E.13 17E.10 15E.6
+inferred 8A.1 8A.13 8A.4 8A.9 8A.8
+inferred 19A.4 19A.13 18-19BC.6 18-19BC.8 1-2BC.8 1D.13 1D.9 10B.9
+inferred 8B.14 12B.9 12B.15 5A.14 1A.4
