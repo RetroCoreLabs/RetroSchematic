@@ -75,7 +75,7 @@ run, G last.
   copy of the C# loops on 600 boxes: 0 pictures differ. (torch's area shrink, used before,
   gives other pixels.) With the exact shrink types-A scores 105 right of 162, sure 43, all 43
   right. The network file is now saved as one file (the exporter made a second `.data` file).
-- C4 waiting for Ronny: not in the program. Card by card on the kept-out cards no card is
+- C4 done 2026-12-26 on Ronny's answer: `types-B` is in the program with the list of types drawn alike (`models/types-B-alike.txt`); page reader version 10. Before the answer it read: waiting for Ronny: not in the program. Card by card on the kept-out cards no card is
   worse (right, types-A then types-B: 1026 39 and 54, 1041 32 and 42, 1042 28 and 51, 1056 5
   and 11, 1057 1 and 4), but one sure answer is wrong where types-A has none, and the tests
   `TypeGuesserTests` and `ReaderQualityTests` pin types-A's numbers
@@ -115,7 +115,7 @@ run, G last.
   with no reading; 25 passes) gives the right pin at 1,638 of the 1,702 (96 %), from the
   picture alone, with no chip pin list to help. The labels are agent readings no person has
   checked (D1).
-- D6 waiting for Ronny. Done 2026-12-26: the program can read pin numbers with the network
+- D6 done 2026-12-26 on Ronny's answer: `models/pins-A.onnx` is the wire reader's normal way; the wire reader tests on card 1050 went from 201 pins settled and 17 of 22 pin pairs right to 284 and 39 of 40. Before the answer it read: waiting for Ronny. Done 2026-12-26: the program can read pin numbers with the network
   when asked to (`PinNumberNet`, `WireReader.Read(..., pinNet)`,
   `retroschematic read-wires --pin-net <net.onnx>`); without it nothing changes. Measured in
   the wire reader on the 1,702 read pins of the kept-out pages (ten cards): digit by digit
@@ -157,11 +157,11 @@ run, G last.
   (MORNING-QUESTIONS.md 20). 1068 (14 problems) and 1034 (16 problems) wait for chip types
   that are not printed (MORNING-QUESTIONS.md 18). Both suites after the nine cards were
   written: 2157 model tests passed and 23 skipped, 181 window tests passed.
-- F2 waiting for Ronny: the reading tool already merges the pages of one card by net name
+- F2 done 2026-12-26 on Ronny's answer: the card is the newest print; `tools/card-readings.py` has `print NAME [older]` and compares the older print with the card. Before the answer it read: waiting for Ronny: the reading tool already merges the pages of one card by net name
   (it does so for card 3207). What blocks is another thing: on the three two-page cards read
   so far the two pages are two prints of the whole card (MORNING-QUESTIONS.md 24), so a card
   is written from one page, and which one is Ronny's call.
-- F3 waiting for Ronny (the same question). Read on 2026-12-26, a file per page, not written:
+- F3 partly done 2026-12-26 on Ronny's answer: card 1090 is written from its newest print (0 problems); 1096 and 1045 wait (MORNING-QUESTIONS.md, 27). Before the answer it read: waiting for Ronny (the same question). Read on 2026-12-26, a file per page, not written:
   1096 (prints C and D; 4 latch types differ), 1090 (prints V and F,G,H; each page alone 0
   problems), 1045 (two prints with other chip positions; problems of its own on each page).
   1122 (page 1 draws the transmitter part of print B, page 2 the whole card as print D; ten
@@ -171,7 +171,7 @@ run, G last.
 
 - G1 waiting for Ronny: the boxes of the 63 partly checked cards (MORNING-QUESTIONS.md,
   question 6: does a check by an AI session count).
-- G2 waiting for Ronny. Done 2026-12-26: one round (`retroschematic review-finish`, R001,
+- G2 done 2026-12-26 on Ronny's answer: round R001 is `models/det-L3.onnx`; on the 2A50 page the finds went from 432 to 376 (chips 19 to 25, gates 74 to 71). Before the answer it read: waiting for Ronny. Done 2026-12-26: one round (`retroschematic review-finish`, R001,
   2,000 steps, 23 minutes with the graphics card; 193 training pages, 23 kept out). On the
   kept-out pages, the finder in the program then the round's: chips 306 and 380 of 417 found,
   370 and 126 extra; gates 624 and 768 of 825 found, 581 and 146 extra. Not in use

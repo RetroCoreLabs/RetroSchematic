@@ -3,6 +3,7 @@
 # Names: the small 0 after a name is written as a tilde (LA0~ = LA0 with level digit 0); level digit 1 = no tilde.
 block DMA_ADDRESS
 page 2
+print D
 
 note THE TWO PAGES ARE NOT TWO PARTS OF ONE DRAWING. Book page 110 is the whole card drawn as 1096.C, book page 111 is the whole card drawn again as 1096.D (title block: "DMA ADDRESS 1096.D", sheet 2A96; page 111 has one more line above the title block, "OPPDAT. TOM ECO 10-523-524 Endr.! D 31.7.78 TEAA/BW"). Every chip, pin and wire is on both pages. No wire passes from one page to the other: there are no page-to-page marks. Inside a page, wires join by printed names (a diamond at the driven end, the bare name at the other ends) and leave the card at circled plug numbers.
 note What differs between the two pages, read pin by pin on both: (1) the four latches 7D, 7C, 7A, 17B carry 7475 in the box on page 110 and 74LS75 on page 111; (2) page 111 draws a wire from 9D pin 14 to circle 5 with the name AC16 and level digit 0, page 110 draws nothing at 9D pin 14. Nothing else differs.

@@ -32,6 +32,12 @@ namespace RetroSchematic.Recognition
         /// </summary>
         public const int Highest = 40;
 
+        /// <summary>
+        /// The file of the network in the models folder. In use since 2026-12-26, on the owner's
+        /// word, with the measurement in <c>models/README.md</c>.
+        /// </summary>
+        public const string ModelFile = "pins-A.onnx";
+
         // the sides in the order of the network's side planes (SIDES in the training script)
         private const string Sides = "LRTB";
 
@@ -48,6 +54,22 @@ namespace RetroSchematic.Recognition
             using SessionOptions o = new SessionOptions();
             o.GraphOptimizationLevel = GraphOptimizationLevel.ORT_ENABLE_ALL;
             session = new InferenceSession(path, o);
+        }
+
+        /// <summary>
+        /// The network of a models folder, or null when the folder has none; the wire reader then
+        /// reads the numbers digit by digit.
+        /// </summary>
+        /// <param name="modelsDir">
+        /// The models folder (<see cref="PageAnalyser.DefaultModelsDir"/> in the program).
+        /// </param>
+        /// <returns>
+        /// The loaded network, which the caller disposes, or null.
+        /// </returns>
+        public static PinNumberNet? InModels(string modelsDir)
+        {
+            string path = System.IO.Path.Combine(modelsDir, ModelFile);
+            return System.IO.File.Exists(path) ? new PinNumberNet(path) : null;
         }
 
         /// <summary>

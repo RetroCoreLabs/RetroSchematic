@@ -1,22 +1,60 @@
 # Recognition models
 
-Four small neural networks that help a person read a scanned ND schematic page. They were
+Five kinds of small neural network (seven files) that help a person read a scanned ND schematic page. They were
 trained offline (Python, PyTorch) and exported to ONNX; the app runs them with ONNX Runtime on
 the CPU (`RetroSchematic.Recognition`). Git keeps them in LFS.
 
 **Everything they produce is a guess.** A find is marked `inferred` until a person (or an agent
 checking against the drawing) accepts it. They find chips and gates well, read about half the
-position codes, and do not read the tiny pin numbers at all, so wires are connected by hand
-(the wire assist in the Original view, or the MCP tool `connect_pin_on_page`).
+position codes. The pin numbers at wire ends are read by the wire reader with `pins-A.onnx`
+(below); wires are still connected by hand or from a card reading (the wire assist in the
+Original view, the MCP tool `connect_pin_on_page`, `tools/card-readings.py`).
 
 | File | What it finds | Used for |
 |---|---|---|
 | `det-L3.onnx` | symbols on a hand-drawn page | NORD-10 and ND-100 hand-drawn pages |
 | `det-A.onnx` | symbols on a CAD-drawn page | ND-120, SCSI and other computer-drawn pages |
 | `letters-A.onnx` | one handwritten or printed character | position codes, chip type text, turning the page upright |
-| `types-A.onnx` (class names in `types-A.txt`) | the chip type a chip or gate box is drawn as | a type for boxes with no written type and none from the parts list |
+| `types-B.onnx` (class names in `types-B.txt`, types drawn alike in `types-B-alike.txt`) | the chip type a chip or gate box is drawn as | a type for boxes with no written type and none from the parts list |
+| `pins-A.onnx` | the pin number written at a wire end on a chip or gate box | the wire reader (`read_wires`, `retroschematic read-wires`) |
+| `det-L3-before-R001.onnx` | the hand-drawn page finder that was in use until 2026-12-26 | nothing; kept by `review_use_model` so the step can be taken back |
+| `types-A.onnx`, `types-A.txt` | the chip type network of 2026-12-10 | nothing since 2026-12-26; still in the folder, the owner decides whether it goes |
 
-## The chip type network (`types-A`)
+## The chip type network (`types-B`, in use since 2026-12-26)
+
+- **Trained** 2026-12-26 with `tools/recognition/scripts/typenet.py train` on the checked boxes
+  of the NORD-10 cards (96 classes, in `types-B.txt`), leaving out the five hand-read cards
+  (1026, 1041, 1042, 1056, 1057), card 1050 and card 3207. Same input and output as `types-A`
+  below; the script shrinks a box with the same sums in the same order as the program
+  (`typenet.py shrink`: 600 boxes, no picture differs).
+- **Measured** on the five hand-read cards (172 checked boxes): `types-A` knows the type of
+  162 and gets 105 right, and is at least 95 % sure at 43, all right. `types-B` knows 171, gets
+  162 right, is sure at 131 and right at 130 of those. Right per card, A then B: 1026 39 / 54,
+  1041 32 / 42, 1042 28 / 51, 1056 5 / 11, 1057 1 / 4.
+- **Types drawn alike** (`types-B-alike.txt`, one group per line): the one sure and wrong
+  answer was card 1041 position 2A, an 8123 seen as 74157 at 99.6 %. Both are four two-way
+  selectors drawn as the same box; only the written type tells them apart. For a type in that
+  list the page reader never takes the network's answer, and the guess window says "drawn the
+  same as ...: read the written type". Add a group when one is measured.
+
+## The pin-number network (`pins-A`, in use since 2026-12-26)
+
+- **Input** `x`: float `[n, 5, 48, 64]`: the ink of the 64 by 48 picture the wire reader cuts
+  at a wire end (0 paper, 1 black), then one plane per side of the box in the order left,
+  right, top, bottom, all 1 for the side the wire end lies on.
+- **Output** `logits`: `[n, 40]`, one score per pin number 1 to 40.
+- **Trained** 2026-12-26 with `tools/recognition/scripts/pinnum.py` (25 passes) on the pictures
+  `retroschematic read-wires --crops` writes, with the pin numbers of
+  `docs/card-readings/<card>/pins.tsv` as labels. Those labels were read by AI sessions; 48
+  were looked at against the pages and none was wrong; no person has checked them. The pages
+  of `tools/recognition/data/review-heldout.json` were kept out, and cards 1050 and 3207.
+- **Measured** in the wire reader on the 1,702 read pins of the kept-out pages (ten cards):
+  digit by digit, the way before, 936 right, 70 wrong, 696 open; with the network 1,424 right,
+  9 wrong, 269 open. Card 1036 (line drivers drawn as large boxes with a drawing inside) has
+  8 wrong where it had 5, and 54 right where it had 33: that kind of box is open work.
+- `retroschematic read-wires --digits` reads the old way, for measuring a new network against.
+
+## The chip type network of 2026-12-10 (`types-A`, not in use)
 
 - **Input** `x`: float `[n, 1, 48, 48]`, grey, 1.0 = white paper. Each crop is the box plus
   15 % of its longer side round it (cut at the page's top and left edge), padded square with
@@ -122,4 +160,4 @@ until the owner says so (MCP `review_use_model`).
 
 | Round | Date | Training pages | Held-out pages | Old chip F1 | New chip F1 | Old gate F1 | New gate F1 | Old pin number F1 | New pin number F1 | Old code F1 | New code F1 | Model |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| R001 | 2026-12-26 | 193 | 23 | 0.560 (306/417, 370 extra) | 0.823 (380/417, 126 extra) | 0.615 (624/825, 581 extra) | 0.883 (768/825, 146 extra) | - | - | - | - | candidate, not in use |
+| R001 | 2026-12-26 | 193 | 23 | 0.560 (306/417, 370 extra) | 0.823 (380/417, 126 extra) | 0.615 (624/825, 581 extra) | 0.883 (768/825, 146 extra) | - | - | - | - | in use as det-L3.onnx since 2026-12-26 (the one before kept as det-L3-before-R001.onnx) |

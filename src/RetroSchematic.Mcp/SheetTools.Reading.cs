@@ -29,6 +29,10 @@ namespace RetroSchematic.Mcp
         private readonly Dictionary<int, (PageAnalysis Analysis, int? Dpi, string File)> _analyses = new();
         private PageAnalyser? _analyser;
 
+        // the pin-number network of the models folder, loaded at the first wire reading; null
+        // when the folder has none (the numbers are then read digit by digit)
+        private PinNumberNet? _pinNet;
+
         /// <summary>
         /// The dpi a PDF source page is rendered at for reading (the boxes then carry it).
         /// </summary>

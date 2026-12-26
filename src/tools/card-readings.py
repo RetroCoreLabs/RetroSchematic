@@ -34,6 +34,13 @@ The reading format is described in docs/3207-readings/README.md. The checks:
   - a pin on an "inferred" line (worked out, not read as printed) must be in a net; a part's
     ref alone on an inferred line says its TYPE is worked out, not printed at it.
 Types with no catalogue file at all are listed, so they can be added from their datasheets.
+
+Two prints of one card: when the book has the same card twice (an older and a newer print, each
+drawing the whole card), every file of the folder has a "print NAME" line, and all but one
+"print NAME older". The print not marked older is the card: check, json, sheet and open-points
+use that file alone. Each older print is checked by itself and compared with the card's print
+(part types, parts on one print only, pins wired differently); its problems are listed and do
+not count.
 """
 import datetime
 import json, os, re, sys
@@ -48,7 +55,7 @@ FAMILY = re.compile(r'^74(ALS|AS|LS|HCT|HC|F|S|L|H|PCT)?(\d+)$')
 
 def parse_file(path):
     """One reading file -> dict with block, page, parts, gates, nets, notes."""
-    r = {'file': os.path.basename(path), 'block': None, 'page': None, 'parts': {}, 'boxes': {}, 'gates': [], 'nets': {}, 'notes': [], 'open': set(), 'nc': set(), 'inferred': set(), 'ports': {}, 'connectors': {}, 'supplies': set()}
+    r = {'file': os.path.basename(path), 'block': None, 'page': None, 'print': None, 'older': False, 'parts': {}, 'boxes': {}, 'gates': [], 'nets': {}, 'notes': [], 'open': set(), 'nc': set(), 'inferred': set(), 'ports': {}, 'connectors': {}, 'supplies': set()}
     for n, raw in enumerate(open(path, encoding='utf-8'), 1):
         line = raw.split('#', 1)[0].strip() if not raw.lstrip().startswith('note ') else raw.strip()
         if not line:
@@ -60,6 +67,15 @@ def parse_file(path):
             r['block'] = rest
         elif word == 'page':
             r['page'] = rest
+        elif word == 'print':
+            # print NAME [older]: this file is the WHOLE card as one print of the drawing draws it
+            # (cards 1096, 1090, 1045: the book has the same card twice, an older and a newer
+            # print, not two halves). The print without "older" is the card; an older print is
+            # kept beside it for comparing and never merged into it (owner, 2026-12-26).
+            f = rest.split()
+            if not f or len(f) > 2 or (len(f) == 2 and f[1] != 'older'):
+                raise SystemExit('%s: a print line is "print NAME" or "print NAME older"' % where)
+            r['print'], r['older'] = f[0], len(f) == 2
         elif word == 'part':
             f = rest.split()
             r['parts'][f[0]] = f[1]
@@ -497,6 +513,19 @@ def write_sheet(files, blocks, path):
         d['parts'] = kept + [read[ref] for ref in sorted(read)]
         d['gates'] = blk['gates']
         d['nets'] = blk['nets']
+        if files[0]['print']:
+            # the card is one print of several (print lines): the card file has ONE page, and it
+            # shows the source the card's print was read from. The reading's page number is that
+            # source's number, so the parts and gates go on the card's one page and the page
+            # points at that source (card 1090, 2026-12-26: the parts came out on "page 2" of a
+            # card with one page, which retroschematic check refuses).
+            pages = d.get('pages', [])
+            if len(pages) != 1:
+                raise SystemExit('%s: a card read from one print of several must have one page, it has %d' % (path, len(pages)))
+            for e in d['parts'] + d['gates']:
+                if e.get('page') == files[0]['page']:
+                    e['page'] = pages[0]['id']
+            pages[0]['source'] = int(files[0]['page'])
         sheet = d.setdefault('sheet', {})
         sheet['note'] = 'Parts, gates and wires read pin by pin from the original page.' + ('\n' + blk['note'] if blk['note'] else '')
         stamp = d.get('file') or {'revision': 0}
@@ -555,10 +584,63 @@ def natural(ref):
     return [int(v) if v.isdigit() else v for v in re.split(r'(\d+)', ref)]
 
 
+def read_folder(folder):
+    """The reading files of a folder -> (the files of the card, the files of older prints).
+
+    A folder whose files have no print line is one card on several sheets: all files are the
+    card. With print lines every file is a whole card of its own print; the one print not
+    marked older is the card."""
+    files = [parse_file(os.path.join(folder, f)) for f in sorted(os.listdir(folder)) if re.match(r'^p\d+\.txt$', f)]
+    marked = [r for r in files if r['print']]
+    if not marked:
+        return files, []
+    if len(marked) != len(files):
+        raise SystemExit('%s: %s has a print line, so every file of the folder needs one' % (folder, marked[0]['file']))
+    card = [r for r in files if not r['older']]
+    if len(card) != 1:
+        raise SystemExit('%s: exactly one print is the card; %d files have a print line without "older"' % (folder, len(card)))
+    return card, [r for r in files if r['older']]
+
+
+def mates(blocks):
+    """{pin: the other pins of its net} over all blocks of a merged reading."""
+    m = {}
+    for b in blocks.values():
+        for v in b['nets'].values():
+            pins = frozenset(p for p, _ in v)
+            for q in pins:
+                m[q] = pins - {q}
+    return m
+
+
+def compare_prints(card, card_blocks, old):
+    """Prints how one older print differs from the card's print: part types and wiring."""
+    old_blocks, problems, _ = merge([old])
+    new_parts = {ref: t for b in card_blocks.values() for ref, t in b['parts'].items()}
+    old_parts = {ref: t for b in old_blocks.values() for ref, t in b['parts'].items()}
+    print('older print %s (%s), kept for comparing with print %s (%s): %d problem(s) of its own'
+          % (old['print'], old['file'], card['print'], card['file'], len(problems)))
+    for q in problems:
+        print('  older: ' + q)
+    only_old = sorted(set(old_parts) - set(new_parts), key=natural)
+    only_new = sorted(set(new_parts) - set(old_parts), key=natural)
+    if only_old:
+        print('  parts only on print %s: %s' % (old['print'], ' '.join(only_old)))
+    if only_new:
+        print('  parts only on print %s: %s' % (card['print'], ' '.join(only_new)))
+    for ref in sorted(set(old_parts) & set(new_parts), key=natural):
+        if old_parts[ref] != new_parts[ref]:
+            print('  %s: %s on print %s, %s on print %s' % (ref, old_parts[ref], old['print'], new_parts[ref], card['print']))
+    a, b = mates(old_blocks), mates(card_blocks)
+    shared = set(old_parts) & set(new_parts)
+    differ = sorted((q for q in set(a) | set(b) if q.split('.')[0] in shared and a.get(q) != b.get(q)), key=natural)
+    print('  pins of shared parts wired differently: %d%s' % (len(differ), (': ' + ' '.join(differ)) if differ else ''))
+
+
 def open_points(folders):
     """Markdown: per reading folder, what was left for a person."""
     for folder in folders:
-        files = [parse_file(os.path.join(folder, f)) for f in sorted(os.listdir(folder)) if re.match(r'^p\d+\.txt$', f)]
+        files, _ = read_folder(folder)   # the card's own print; an older print is not the card
         if not files:
             continue
         opens, pins, types, notes, block = set(), 0, 0, [], files[0]['block']
@@ -582,8 +664,14 @@ def main():
         open_points(sys.argv[2:])
         return 0
     folder = sys.argv[2]
-    files = [parse_file(os.path.join(folder, f)) for f in sorted(os.listdir(folder)) if re.match(r'^p\d+\.txt$', f)]
+    files, older = read_folder(folder)
     blocks, problems, missing = merge(files)
+    for old in older:
+        compare_prints(files[0], blocks, old)
+    if older:
+        # merge() keeps the card's supplies in a module value that write_sheet reads: an older
+        # print was merged last, so the card is merged again
+        blocks, problems, missing = merge(files)
     for bn, b in blocks.items():
         npins = sum(len(set(p for p, _ in v)) for v in b['nets'].values())
         print('block %s: sheets %s, %d parts, %d nets, %d pins, %d gates' % (bn, ','.join(b['pages']), len(b['parts']), len(b['nets']), npins, len(b['gates'])))

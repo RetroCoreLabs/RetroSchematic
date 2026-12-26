@@ -202,6 +202,8 @@ because the drawing prints 75361 only.
 
 What the answer changes: which of the two is built; card 1060 is written right after.
 
+**Answer (Ronny, 2026-12-26):** one chip file holds every case, each with its own pin numbers, and a part on a card says which case it is (Ronny asked for what is right in the structure even when it is more work; a second file would store the same chip twice).
+
 ## 18. Cards read on 2026-12-26 (night) that wait for a chip type
 
 - Card 1068 (ACM I/O): position 14B prints no type. Its pins fit 8097 and 8098 alike; the
@@ -254,6 +256,8 @@ Question: which kinds should be settled from the boards or the backwiring lists 
 Question: may the type of a placed chip be changed from a reading when the drawn pins prove
 it (1074), and what is 16B on card 1054?
 
+**Answer (Ronny, 2026-12-26):** a placed type may be changed from a reading, but ONLY after a photo of the board is looked at and the chip's own print is read. Card 1074 waits for its photo. 16B of card 1054 is settled the same way.
+
 ## 21. The chip type network trained again: one sure answer is wrong, for a reason
 
 `tools/recognition/scripts/typenet.py` now shrinks a box exactly as the program does (held
@@ -271,6 +275,8 @@ Done meanwhile: `types-B` is in the work folder of the Linux machine, not in the
 Question: put it in the program with a list of types that draw alike (8123 and 74157), where
 the network's answer is never taken as sure? Or leave it out until that is measured?
 
+**Answer (Ronny, 2026-12-26):** the new network goes into the program, with a list of types that are drawn alike (8123 and 74157 to start); for those the network's answer is never taken as sure.
+
 ## 22. Card 1092 prints 7455, and no maker's book lists a plain 7455
 
 The parts list of card 1092 (buffered DMA register) prints "2pk 7455" for 2D and 4D, drawn as
@@ -287,6 +293,8 @@ chip file, as before.
 Question: write 2D and 4D of card 1092 as 74H55 (marked as worked out), or give the lookup a
 rule that a plain 7455 means the 74H55 file?
 
+**Answer (Ronny, 2026-12-26):** 2D and 4D of card 1092 are written as 74H55, marked as worked out. No lookup rule.
+
 ## 23. A 7447 chip file is ready, with points about how it is written
 
 Made from TI TTL Data Book 1976 pages 7-22 to 7-28 (the book lists only the SN7447A; the
@@ -299,6 +307,8 @@ list says 7447) is the card that needs it.
 
 Question: is open-collector the right way to write BI/RBO, or does the format get a word for
 an output with a pull-up that can be pulled low from outside?
+
+**Answer (Ronny, 2026-12-26):** open-collector only if the pin really is open-collector inside the 7447. The maker's page shows an output with its own pull-up, so the format gets a word of its own for that kind of pin; it may be handled as open-collector electrically.
 
 ## 24. The "two-page" cards read so far are two prints of the same card, not two halves
 
@@ -336,6 +346,8 @@ Question: is the card the newest print, with the older print kept as a second so
 If yes, the reading tool gets a way to write a card from one chosen page, and the older
 page's reading stays beside it for comparing.
 
+**Answer (Ronny, 2026-12-26):** the card is the newest print; the older print's reading is kept beside it for comparing.
+
 ## 25. The pin-number network reads far more pins right; one card has more wrong pins
 
 The wire reader can now read the number at a wire end with a network trained on the pin
@@ -354,6 +366,8 @@ because the rule of the night was that no card may be worse.
 Question: put the network in `models/` and make it the wire reader's way of reading, with
 card 1036's kind of box looked at after? The tests that pin what the wire reader reads today
 get new numbers then.
+
+**Answer (Ronny, 2026-12-26):** yes: the network goes into `models/` and is the wire reader's normal way.
 
 ## 26. A training round of the symbol finder from the checked boxes: much better on the kept-out pages
 
@@ -375,4 +389,28 @@ round added the pages it had not seen before to `tools/recognition/data/review-h
 
 Question: put round R001 in use (`review_use_model`)? The tests that pin what the finder in
 the program finds get new numbers then.
+
+**Answer (Ronny, 2026-12-26):** yes: round R001 is put in use.
+
+## 27. Done on Ronny's answers of 2026-12-26, and what came up on the way
+
+Done: round R001 of the symbol finder, the chip type network `types-B` with its list of types
+drawn alike, and the pin-number network are in the program (`models/README.md`); 2D and 4D of
+card 1092 are 74H55; the reading tool knows two prints of one card (`print NAME [older]`), and
+card 1090 is written from its newest print (0 problems).
+
+Came up:
+
+- Card 1096: the newest print (D) prints 74LS75 in the boxes of 7D, 7C, 7A and 17B, and its
+  own parts list still says "4 7475". The card file has them placed as 7475. By the answer to
+  question 20 a placed type changes only after a board photo is read, so 1096 waits.
+- Card 1045: the newest print draws pins 13, 14, 15 and 24 on the two VP5 packs, and
+  `catalog/chips/VP5.json` has no such pins; MC75113L (older print only) has no chip file. Its
+  placed chips also carry positions of the older print (1B, 1C, 2A ...), which the newest
+  print does not have. It waits for the VP5 pins to be read from a source.
+- `models/types-A.onnx` and `types-A.txt` are no longer used by the program; the prototype
+  tests still run on them (and on `det-L3-before-R001.onnx`). They stay unless Ronny says go.
+- Round R001's file was written as two files (a small `.onnx` and its weights beside it); the
+  step that puts a round in use copies one. Put right in the scripts
+  (`tools/recognition/scripts/onefile.py`); the networks' output was proved unchanged.
 

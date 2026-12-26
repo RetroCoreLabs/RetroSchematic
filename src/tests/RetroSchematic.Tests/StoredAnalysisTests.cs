@@ -62,7 +62,12 @@ namespace RetroSchematic.Tests
         // 2026-12-10 (version 9): a chip or gate still without a type takes the type its drawn
         // shape shows (new chip type network models/types-A.onnx, TypeNet.cs added to the hashed
         // files), when at least 95 % sure and on the parts list; right 97 -> 100, wrong stays 8
-        private const string AnalyserSourceHash = "8f09daf91195ac5e3dc0f7edb67f95683a7d10f910b6698ed2427a1e4f688ff4";
+        // 2026-12-26 (version 10), on the owner's word: the chip type network is models/types-B.onnx
+        // (five hand-read cards: 162 of 171 known boxes right, types-A 105 of 162), and a type drawn
+        // as the same box as another type (models/types-B-alike.txt: 8123 and 74157) is never
+        // taken from the network. The symbol finder det-L3.onnx is round R001 from the same day;
+        // its file is in the stored key by its own hash (StoredAnalysis.ModelFiles)
+        private const string AnalyserSourceHash = "aabaa8a49cc5f493a98495a9f724f8cf1f0c567baff0dbac255940e4e6a7e9b5";
 
         private static readonly string[] AnalyserSources = { "PageAnalyser.cs", "Networks.cs", "ImageOps.cs", "GreyImage.cs", "PageFind.cs", "PartsListTypes.cs", "TypeNet.cs" };
 
@@ -268,7 +273,7 @@ namespace RetroSchematic.Tests
             string hash = StoredAnalysis.Hash(Encoding.UTF8.GetBytes(all.ToString()));
             Assert.That(hash, Is.EqualTo(AnalyserSourceHash),
                 "The analyser's source changed. If what it finds can change, raise StoredAnalysis.AnalyserVersion; then put this hash here.");
-            Assert.That(StoredAnalysis.AnalyserVersion, Is.EqualTo(9));
+            Assert.That(StoredAnalysis.AnalyserVersion, Is.EqualTo(10));
         }
     }
 }

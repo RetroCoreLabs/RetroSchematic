@@ -18,6 +18,7 @@ A `#` starts a comment, except on a `note` line.
 |---|---|
 | `block NAME` | the block this sheet draws the inside of (from the sheet's margin path) |
 | `page N` | the sheet number |
+| `print NAME [older]` | this file draws the WHOLE card as one print of the drawing (`print D`), for a card the book has twice; every file of the folder then has such a line. The one print without `older` is the card; a print marked `older` is checked by itself and compared with it, and is never merged into the card |
 | `part REF TYPE [x y w h]` | a part: board position (or printed name) and type as printed; the box is optional, in 300-dpi pixels of the full page, used to make training keys |
 | `gate REF/OUT KIND IN,IN>OUT` | one gate of a chip, named after its output pin; kind `nand`, `nor`, `not`, `and`, `or`, `buffer`, `and-or-invert`, `other` |
 | `net NAME: REF.PIN ...` | a signal and the pins it joins; the name as printed, a tilde for active low (`BD~00`); a net with no name on the drawing is `REF_PIN` after one of its pins. Several lines of one name, also on other sheets of the block, are one signal |

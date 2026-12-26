@@ -97,6 +97,10 @@ namespace RetroSchematic.Desktop
                 // a card that writes 74LS32 gets 74LS32, not the bare shape
                 string type = onCard.TryGetValue(shape, out string? named) ? named : shape;
                 string percent = ((int)Math.Round(top[i].P * 100)).ToString(CultureInfo.InvariantCulture) + " %";
+                // a type drawn as the same box as another type: the drawing cannot say which of
+                // them it is, so the card says so and names the others (models/types-B-alike.txt)
+                System.Collections.Generic.IReadOnlyList<string> like = s_guesser!.DrawnLike(shape);
+                string likeNote = like.Count > 0 ? "\ndrawn the same as " + string.Join(", ", like) + ": read the written type" : "";
                 // the card: the symbol on the left, 120 px high as the box above it, the words on the right
                 (Bitmap? picture, string tip) = SymbolOf(shape);
                 // the ND cut-outs are wide and flat (a 7400 is about 5 to 1), so the symbol gets the
@@ -105,7 +109,7 @@ namespace RetroSchematic.Desktop
                 face.Children.Add(SymbolPicture(picture));
                 StackPanel words = new() { Orientation = Avalonia.Layout.Orientation.Horizontal, Spacing = 12 };
                 words.Children.Add(new TextBlock { Text = type, FontSize = 20, FontWeight = Avalonia.Media.FontWeight.Bold, VerticalAlignment = Avalonia.Layout.VerticalAlignment.Center });
-                words.Children.Add(new TextBlock { Text = percent + " sure\n" + (onCard.ContainsKey(shape) ? "on this card" : "not on this card yet"), FontSize = 13, VerticalAlignment = Avalonia.Layout.VerticalAlignment.Center });
+                words.Children.Add(new TextBlock { Text = percent + " sure\n" + (onCard.ContainsKey(shape) ? "on this card" : "not on this card yet") + likeNote, FontSize = 13, VerticalAlignment = Avalonia.Layout.VerticalAlignment.Center });
                 face.Children.Add(words);
                 TextBlock key = new() { Text = (i + 1).ToString(CultureInfo.InvariantCulture), FontSize = 20, FontWeight = Avalonia.Media.FontWeight.Bold, HorizontalAlignment = Avalonia.Layout.HorizontalAlignment.Right, VerticalAlignment = Avalonia.Layout.VerticalAlignment.Top };
                 Panel card = new();

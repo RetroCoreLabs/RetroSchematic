@@ -59,14 +59,15 @@ public sealed class PageAnalyser : IDisposable
     /// </summary>
     /// <param name="modelsDir">
     /// The folder with <c>det-L3.onnx</c>, <c>det-A.onnx</c>, <c>letters-A.onnx</c> and
-    /// <c>types-A.onnx</c> (with its class list <c>types-A.txt</c>).
+    /// <c>types-B.onnx</c> (with its class list <c>types-B.txt</c> and its list of types drawn
+    /// alike, <c>types-B-alike.txt</c>).
     /// </param>
     public PageAnalyser(string modelsDir)
     {
         letters = new LetterNet(Path.Combine(modelsDir, "letters-A.onnx"));
         handDetector = new SymbolDetector(Path.Combine(modelsDir, "det-L3.onnx"));
         cadDetector = new SymbolDetector(Path.Combine(modelsDir, "det-A.onnx"));
-        types = new TypeNet(Path.Combine(modelsDir, "types-A.onnx"));
+        types = new TypeNet(Path.Combine(modelsDir, TypeNet.ModelFile));
     }
 
     /// <summary>
@@ -334,6 +335,8 @@ public sealed class PageAnalyser : IDisposable
     /// <remarks>
     /// Measured 2026-12-10 on the five hand-read NORD-10 cards: with the app's own types first and
     /// this for the rest, chip types right 97 -> 109 of 198 and wrong 8 -> 9 (counted by drawn shape).
+    /// Since 2026-12-26 the network is <c>types-B</c> (measured in <see cref="TypeNet"/>), and a type
+    /// that is drawn as the same box as another type is never taken from it.
     /// </remarks>
     /// <param name="result">
     /// The page's finds, changed in place.
@@ -367,6 +370,15 @@ public sealed class PageAnalyser : IDisposable
             }
 
             string t = types.Classes[best[i].Class];
+
+            // a type that is drawn as the same box as another type (8123 and 74157): the drawing
+            // cannot settle which it is, so the network's answer is not taken, however sure
+            // (card 1041, position 2A: an 8123 seen as 74157 at 99.6 %, 2026-12-26)
+            if (types.DrawnLike(t).Length > 0)
+            {
+                continue;
+            }
+
             string? pick = null;
             int same = 0;
             for (int j = 0; j < listed.Count; j++)

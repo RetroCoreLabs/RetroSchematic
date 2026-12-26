@@ -52,8 +52,8 @@ part 2B 7414
 part 6C 7414
 part 10C 7414
 part 2A 7414
-part 2D 7455
-part 4D 7455
+part 2D 74H55
+part 4D 74H55
 
 # ---- resistors and capacitors (no reference printed) ----
 part R-4A-1 1KOHM
@@ -361,7 +361,8 @@ note The supply end of every pull-up resistor (nine 1K and the 10K at 4E) is a b
 # ---- types and pins that are worked out, not printed ----
 inferred 8D 2C 8C 8E 10E 10D 6D 2B 6C 10C 2A 2D 4D 4E
 inferred 2B.10 2B.13 4E.3
-note Types from the printed parts list (1pk 7400, 1pk 7402, 4pk 7414, 2pk 7420, 1pk 7425, 2pk 7455, 3pk 7474, 4pk 7495, 1pk 74123, 4pk 74157, 1pk 74158, 8pk 74191, 4pk 74298, 4pk 3341, 4pk 8551, 1pk VP12 = 45 pk) with the symbol and the pin numbers: 8C and 8E plain four-input boxes 1,2,4,5>6 and 9,10,12,13>8 = the two 7420; 10E the same pins with a cross in the box = the 7425; 10D two-input boxes with a cross, 2,3>1 5,6>4 8,9>10 11,12>13 = the 7402; 6D plain two-input boxes 1,2>3 4,5>6 9,10>8 12,13>11 = the 7400; 2B, 6C, 10C one-input boxes with a pointed front and a bar, six each = three of the four 7414; 8D and 2C flip-flop boxes with pins 1 to 6 and 8 to 13 = two of the three 7474 (6E has 7474 printed); 2D and 4D two four-input AND parts into one crossed box, 1,2,3,4 and 10,11,12,13 > 8 = the two 7455.
+note Types from the printed parts list (1pk 7400, 1pk 7402, 4pk 7414, 2pk 7420, 1pk 7425, 2pk 7455, 3pk 7474, 4pk 7495, 1pk 74123, 4pk 74157, 1pk 74158, 8pk 74191, 4pk 74298, 4pk 3341, 4pk 8551, 1pk VP12 = 45 pk) with the symbol and the pin numbers: 8C and 8E plain four-input boxes 1,2,4,5>6 and 9,10,12,13>8 = the two 7420; 10E the same pins with a cross in the box = the 7425; 10D two-input boxes with a cross, 2,3>1 5,6>4 8,9>10 11,12>13 = the 7402; 6D plain two-input boxes 1,2>3 4,5>6 9,10>8 12,13>11 = the 7400; 2B, 6C, 10C one-input boxes with a pointed front and a bar, six each = three of the four 7414; 8D and 2C flip-flop boxes with pins 1 to 6 and 8 to 13 = two of the three 7474 (6E has 7474 printed); 2D and 4D two four-input AND parts into one crossed box, 1,2,3,4 and 10,11,12,13 > 8 = the two "7455" of the list, written 74H55 (next note).
 note OPEN (type of 2A): 2A has six one-input symbols 1>2 3>4 5>6 9>8 11>10 13>12, drawn differently from 2B, 6C and 10C (a plain box with one slanted line, no bar). Every 2A output drawn has a 1K resistor to a supply bar, and two outputs (12 and 8) are wired together, which is how open-collector outputs are used. The parts list has no inverter type other than 7414 (4 pk), so 2A is written 7414 from the list only; the drawing itself does not show which inverter it is.
-note No catalogue file: 7455 (2D, 4D) and 74158 (4C). 74158 is printed in the box of 4C; its pins as drawn: 1 = WRITE, 15 to ground, inputs 2,3 > 4 (RB~), 5,6 > 7 (CLSI), 11,10 > 9 (CLB~), 14,13 > 12 (CLSOT).
+note 2D and 4D are written 74H55, worked out, on the owner's word (2026-12-26). The parts list prints "2pk 7455". Four data books were read for a plain 7455 (TI TTL Data Book 1976, National 1976, Signetics 1978, Fairchild 1978): each lists the 74H55, three also the 74L55 or 74LS55, none a plain 7455. TI page 5-19 gives the 74H55 inputs A to D on pins 1 to 4, E to H on 10 to 13 and the output on 8, the pins drawn here. The page of card 1077 prints "7455 endr. t. 74H55 2.10.78".
+note No catalogue file: 74158 (4C). 74158 is printed in the box of 4C; its pins as drawn: 1 = WRITE, 15 to ground, inputs 2,3 > 4 (RB~), 5,6 > 7 (CLSI), 11,10 > 9 (CLB~), 14,13 > 12 (CLSOT).
 note Text on the page: "Paafort VII (ingen rettelser) 30/3/77/KK"; "Ny pk. pos. + endr. til III 13.6.75"; at the right edge "Innganger paa 74298 pkr. endr." with a date. Title block: BUFFERED DMA REGISTER 1092, drawing 2A92.

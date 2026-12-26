@@ -21,6 +21,17 @@ namespace RetroSchematic.Tests
     /// stored with sheet 2A50) with the detector only (DETMODE=replace FIX6 FIX7 FIX10 FIX11, det-L3,
     /// letters-A, threshold 0.3). The page was never used to train any of the networks.
     /// </summary>
+    /// <remarks>
+    /// These tests prove that the program's code does what the prototype's code did, so they run
+    /// on the networks the prototype's numbers were made with, whatever the program uses today:
+    /// the hand-drawn page finder of before round R001 (<c>models/det-L3-before-R001.onnx</c>)
+    /// and the chip type network of 2026-12-10 (<c>models/types-A.onnx</c>), put under the names
+    /// the program loads in a folder of their own (<see cref="Load"/>). On 2026-12-26 the owner
+    /// put round R001 and <c>types-B</c> in use; with those the page gives 25 chips and 71 gates
+    /// where the prototype's file has 19 and 74, and no script in the repository makes that file
+    /// again. What the networks in use find is pinned in <c>McpReadingTests</c> and measured on
+    /// the kept-out pages in <c>models/README.md</c>.
+    /// </remarks>
     [TestFixture]
     public class RecognitionTests
     {
@@ -33,17 +44,32 @@ namespace RetroSchematic.Tests
         private static PageAnalyser? analyser;
         private static GreyImage? page;
         private static JsonElement proto;
+        private static string? frozenModels;
 
         [OneTimeSetUp]
         public void Load()
         {
-            analyser = new PageAnalyser(PageAnalyser.DefaultModelsDir);
+            // the networks of the prototype's day, under the names the program loads (class remarks)
+            string models = PageAnalyser.DefaultModelsDir;
+            frozenModels = Path.Combine(Path.GetTempPath(), "retroschematic-prototype-models-" + Guid.NewGuid().ToString("N"));
+            Directory.CreateDirectory(frozenModels);
+            File.Copy(Path.Combine(models, "det-L3-before-R001.onnx"), Path.Combine(frozenModels, "det-L3.onnx"));
+            File.Copy(Path.Combine(models, "det-A.onnx"), Path.Combine(frozenModels, "det-A.onnx"));
+            File.Copy(Path.Combine(models, "letters-A.onnx"), Path.Combine(frozenModels, "letters-A.onnx"));
+            File.Copy(Path.Combine(models, "types-A.onnx"), Path.Combine(frozenModels, TypeNet.ModelFile));
+            File.Copy(Path.Combine(models, "types-A.txt"), Path.Combine(frozenModels, Path.ChangeExtension(TypeNet.ModelFile, ".txt")));
+            analyser = new PageAnalyser(frozenModels);
             page = GreyImage.FromFile(PagePng);
             proto = JsonDocument.Parse(File.ReadAllText(Path.Combine(TestContext.CurrentContext.TestDirectory, "Data", "p64-prototype.json"))).RootElement;
         }
 
         [OneTimeTearDown]
-        public void Unload() => analyser?.Dispose();
+        public void Unload()
+        {
+            analyser?.Dispose();
+            if (frozenModels != null && Directory.Exists(frozenModels))
+                Directory.Delete(frozenModels, true);
+        }
 
         /// <summary>
         /// The prototype's test crop: rows 1000-1511, columns 2000-2511 of the page.

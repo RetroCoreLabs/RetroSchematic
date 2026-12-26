@@ -51,7 +51,9 @@ namespace RetroSchematic.Desktop.Tests
 
             w.AnalyseShownPage();
             PageAnalysis a = w.Analysis!;
-            Assert.That(a.Finds.Count, Is.EqualTo(432));
+            // 376 since 2026-12-26: the hand-drawn page finder is round R001 (models/README.md,
+            // put in use on the owner's word); with the finder before it the page gave 432
+            Assert.That(a.Finds.Count, Is.EqualTo(376));
             Assert.That(w.Original.Finds!.Count, Is.EqualTo(a.Finds.Count), "every find drawn");
             Assert.That(w.Original.Boxes, Is.Empty, "no accepted box yet");
             BoardViewTests.Save(w, "reading-finds");

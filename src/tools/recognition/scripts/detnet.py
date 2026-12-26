@@ -256,4 +256,5 @@ if __name__ == "__main__":
         model = Det(); model.load_state_dict(torch.load(sys.argv[2], map_location="cpu")); model.eval()
         torch.onnx.export(model, torch.zeros(1, 1, 512, 512), sys.argv[3], input_names=["page"], output_names=["hm", "reg", "kind"],
                           dynamic_axes={"page": {2: "h", 3: "w"}, "hm": {2: "h4", 3: "w4"}, "reg": {2: "h4", 3: "w4"}, "kind": {2: "h4", 3: "w4"}}, opset_version=17)
-        print("exported", os.path.getsize(sys.argv[3]))
+        import onefile
+        print("exported", onefile.one_file(sys.argv[3]))   # one file; why is in onefile.py

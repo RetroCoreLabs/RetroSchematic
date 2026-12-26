@@ -214,7 +214,9 @@ namespace RetroSchematic.Tests
         {
             List<WirePart> parts = Card1050(out Netlist n, out GreyImage page, out _);
             using PageAnalyser analyser = new(PageAnalyser.DefaultModelsDir);
-            WireReading r = WireReader.Read(page, parts, analyser);
+            // the wire reader the way the program runs it: with the pin-number network of the models folder
+            using PinNumberNet? pinNet = PinNumberNet.InModels(PageAnalyser.DefaultModelsDir);
+            WireReading r = WireReader.Read(page, parts, analyser, pinNet: pinNet);
             List<SignalNameReading> names = SignalNameReader.Read(page, r.Wires, analyser);
 
             Dictionary<string, int> netOf = new(StringComparer.Ordinal);
@@ -270,12 +272,17 @@ namespace RetroSchematic.Tests
             // 43, name and level on 40; with look-alikes taken as one, 71 and 61. Part of the
             // misses are a wrong key (the pin of the wire was settled wrongly), the rest are
             // letters the letter network misreads (M as H, D as O) and names cut short.
+            // 2026-12-26: the pin numbers are read by the pin-number network (models/pins-A.onnx,
+            // in use on the owner's word; card 1050 is never trained on). More wire ends get a
+            // pin, so more names have a signal to be held against: 114 -> 172 with a key, name
+            // right 43 -> 75, name and level 40 -> 68, with look-alikes 71 -> 113 and 61 -> 98.
+            // The name reader itself is unchanged: still 373 names.
             Assert.That(names.Count, Is.EqualTo(373));
-            Assert.That(withKey, Is.EqualTo(114));
-            Assert.That(nameRight, Is.EqualTo(43));
-            Assert.That(bothRight, Is.EqualTo(40));
-            Assert.That(alike, Is.EqualTo(71));
-            Assert.That(alikeLevel, Is.EqualTo(61));
+            Assert.That(withKey, Is.EqualTo(172));
+            Assert.That(nameRight, Is.EqualTo(75));
+            Assert.That(bothRight, Is.EqualTo(68));
+            Assert.That(alike, Is.EqualTo(113));
+            Assert.That(alikeLevel, Is.EqualTo(98));
         }
 
         [Test]
@@ -284,7 +291,9 @@ namespace RetroSchematic.Tests
             List<WirePart> parts = Card1050(out Netlist n, out GreyImage page, out Dictionary<string, string> typeOf);
 
             using PageAnalyser analyser = new(PageAnalyser.DefaultModelsDir);
-            WireReading r = WireReader.Read(page, parts, analyser);
+            // the wire reader the way the program runs it: with the pin-number network of the models folder
+            using PinNumberNet? pinNet = PinNumberNet.InModels(PageAnalyser.DefaultModelsDir);
+            WireReading r = WireReader.Read(page, parts, analyser, pinNet: pinNet);
 
             Dictionary<string, int> netOf = new(StringComparer.Ordinal);
             int keyPairs = 0;
@@ -359,9 +368,12 @@ namespace RetroSchematic.Tests
             // read to one of them by a toss-up (the build machine tossed the other way and the
             // test failed there); now neither end gets it, and a gate symbol is matched to a
             // gate of its chip as a whole.
-            Assert.That(settled, Is.EqualTo(201));
-            Assert.That(pairs, Is.EqualTo(22));
-            Assert.That(right, Is.EqualTo(17));
+            // 2026-12-26: with the pin-number network (models/pins-A.onnx, in use on the owner's
+            // word; card 1050 is never trained on) 284 of the 408 ends get a pin, 26 wires join
+            // two or more of them, 40 pin pairs, 39 right (wrong: 3D.13 - 3E.14).
+            Assert.That(settled, Is.EqualTo(284));
+            Assert.That(pairs, Is.EqualTo(40));
+            Assert.That(right, Is.EqualTo(39));
         }
 
         /// <summary>
@@ -389,7 +401,9 @@ namespace RetroSchematic.Tests
             }
 
             using PageAnalyser analyser = new(PageAnalyser.DefaultModelsDir);
-            WireReading r = WireReader.Read(page, parts, analyser);
+            // the wire reader the way the program runs it: with the pin-number network of the models folder
+            using PinNumberNet? pinNet = PinNumberNet.InModels(PageAnalyser.DefaultModelsDir);
+            WireReading r = WireReader.Read(page, parts, analyser, pinNet: pinNet);
 
             int ends = 0, withKey = 0, settled = 0, right = 0, open = 0, textRight = 0;
             List<string> wrong = new();
@@ -451,9 +465,12 @@ namespace RetroSchematic.Tests
             // measured 2026-12-25: the card is drawn as wide register slices that are not placed
             // as chips (codes such as 15-16BC), so only 25 wire ends lie on a placed part and 13
             // of those have a checked pin number near: 6 settled, 5 right, 1 wrong
+            // 2026-12-26: with the pin-number network (models/pins-A.onnx) 8 settled, 8 right,
+            // none wrong. This card's page was not kept out of the network's training, so the
+            // number pins what the program does and is no measure of the network.
             Assert.That(withKey, Is.EqualTo(13));
-            Assert.That(settled, Is.EqualTo(6));
-            Assert.That(right, Is.EqualTo(5));
+            Assert.That(settled, Is.EqualTo(8));
+            Assert.That(right, Is.EqualTo(8));
         }
     }
 }

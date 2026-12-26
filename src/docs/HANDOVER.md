@@ -27,13 +27,20 @@ Work in progress, handed from one machine to another. Everything needed is in th
    into. The forward slashes are not tried on Windows (question 16).
 5. On the Linux machine `git status` shows `McpHttpServer.cs` in the top folder deleted in the
    working tree. That is not from this work; leave it alone and ask Ronny.
-6. Three networks are trained and measured, and NOT in the program: the chip type network
-   (`typenet.py`, question 21), the pin-number network (`pinnum.py`, question 25; the program
-   can use one when asked to, `retroschematic read-wires --pin-net`), and one round of the
-   symbol finder from the checked boxes (R001, question 26: 380 of 417 chips found on the
-   kept-out pages where the finder in use finds 306). See "Training the networks".
-7. The cards with two pages read so far are two prints of the whole card, not two halves
-   (question 24). No more of them are started until Ronny says which print a card follows.
+6. Three networks went into the program on 2026-12-26, on Ronny's word (questions 21, 25, 26):
+   round R001 of the symbol finder (`models/det-L3.onnx`; the one before is kept as
+   `det-L3-before-R001.onnx`), the chip type network `types-B` with a list of types drawn alike
+   (`models/types-B-alike.txt`), and the pin-number network `pins-A` as the wire reader's
+   normal way. The page reader's version is 10. `RecognitionTests` (the program against the
+   Python prototype) runs on the networks of the prototype's day, so `det-L3-before-R001.onnx`
+   and `types-A.onnx` are needed by those tests. `models/README.md` has every measurement.
+7. A card the book has twice (an older and a newer print, each the whole card) is the NEWEST
+   print (Ronny, question 24). Each reading file of such a card has a `print NAME` line, the
+   older ones `print NAME older`; `tools/card-readings.py` writes the card from the newest and
+   compares the older with it. Written so: 1090. Waiting: 1096 (print D prints 74LS75 where the
+   placed chips say 7475, and a placed type changes only after a board photo is read: question
+   20) and 1045 (the VP5 chip file lacks pins 13, 14, 15, 24 that the card draws, and MC75113L
+   has no file).
 8. A new `.md` file must be added to git (`git add`) BEFORE `python -I docs-site/gen_site.py`
    is run: the script lists tracked files only, so a page made before that is missing from
    `docs-site/mkdocs.yml` and the Docs site run fails.
@@ -126,13 +133,15 @@ Where each training is written down:
 | The same, retrained from boxes a person or an agent checked in the window | `docs/manual-verify.md` (the whole procedure) and `tools/recognition/README.md`, "Training from the checked review boxes": `retroschematic review-finish <src>` exports the boxes and starts `scripts/reviewround.py`; the pages kept out for measuring are in `tools/recognition/data/review-heldout.json` |
 | Letters and digits (`letters-A.onnx`) | `scripts/train3.py`, labels in `tools/recognition/data/labels-nearby/` and `data/labels/` |
 | Chips on board photos (`photo-chips-A.onnx`) | `tools/recognition/README.md`, "The photo chip finder": `scripts/photonet.py harvest`, `train`, `eval`, `export` |
-| Chip type of a box (`types-A.onnx`) | `scripts/typenet.py` (see below). The script that made `types-A.onnx` on 2026-12-10 was never put in the repository; `typenet.py` is written new from what `TypeNet.cs` and `models/README.md` say |
-| Pin numbers at wire ends (not in the program) | see below |
+| Chip type of a box (`types-B.onnx`, in use; `types-A.onnx` is the one before) | `scripts/typenet.py` (see below). The script that made `types-A.onnx` on 2026-12-10 was never put in the repository; `typenet.py` is written new from what `TypeNet.cs` and `models/README.md` say |
+| Pin numbers at wire ends (`pins-A.onnx`, in use) | see below |
 
-The pin-number network, trained on 2026-12-26 and not put in the program:
+The pin-number network, trained on 2026-12-26 and in the program since the same day. Every
+script that writes a network saves it as ONE file (`scripts/onefile.py` says why):
 
-1. For every card, from `src`: `retroschematic read-wires <card file> --ends <work>/<card>.tsv
-   --crops <work>/<card>.bin` writes one line and one 64 by 48 grey picture per wire end.
+1. For every card, from `src`: `retroschematic read-wires <card file> --digits --ends
+   <work>/<card>.tsv --crops <work>/<card>.bin` (`--digits`: the old digit by digit reading,
+   which a new network is measured against) writes one line and one 64 by 48 grey picture per wire end.
 2. `python -I tools/recognition/scripts/pinnum.py <work> <work>/pinnum.onnx 25 --readings
    docs/card-readings --heldout tools/recognition/data/review-heldout.json` trains with the
    pin numbers of the `pins.tsv` files as labels (each matched to the wire end of the same
@@ -142,8 +151,8 @@ The pin-number network, trained on 2026-12-26 and not put in the program:
    the wires with that network; the settled pins are then held against `pins.tsv`.
 4. Measured that way on the 1,702 read pins of the kept-out pages (ten cards): digit by digit,
    as the program reads today, 936 right, 70 wrong, 696 open; with the network 1,424 right,
-   9 wrong, 269 open. Card 1036 has 8 wrong pins where it had 5, so the network is not in
-   `models/` (question 25). A second training with 40 passes was not better. The numbers per
+   9 wrong, 269 open. Card 1036 has 8 wrong pins where it had 5; Ronny put the network in
+   `models/` with that known (question 25), and that kind of box is open work. A second training with 40 passes was not better. The numbers per
    card are in `docs/PLAN.md`, night work list, D6.
 5. Only 13,415 of the 22,820 read pins have a wire end within 12 pixels: at the others the
    wire finder finds no end. That loses more pins now than the reading of the numbers.

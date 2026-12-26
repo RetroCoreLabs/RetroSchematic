@@ -17,7 +17,7 @@ namespace RetroSchematic.Recognition;
 /// person checking the box (the review panel's type guesses).
 /// </summary>
 /// <remarks>
-/// It runs the same network file as the page reader (<c>models/types-A.onnx</c>) on the same crop:
+/// It runs the same network file as the page reader (<c>models/types-B.onnx</c>) on the same crop:
 /// the box plus 15 % of its longer side, made square with paper at the right and bottom, scaled to
 /// 48 by 48 and divided by 255. The crop is written out here rather than shared with the page
 /// reader's own class, so the page reader's sources (and the version of every kept analysis) stay
@@ -26,16 +26,18 @@ namespace RetroSchematic.Recognition;
 public sealed class TypeGuesser : IDisposable
 {
     private readonly InferenceSession session;
+    private readonly Dictionary<string, string[]> alike;
 
     /// <summary>
     /// Loads the type network and its class names from a models folder.
     /// </summary>
     /// <param name="modelsDir">
-    /// The folder with <c>types-A.onnx</c> and <c>types-A.txt</c>.
+    /// The folder with the network (<see cref="TypeNet.ModelFile"/>), its class names and its
+    /// list of types drawn alike.
     /// </param>
     public TypeGuesser(string modelsDir)
     {
-        string path = Path.Combine(modelsDir, "types-A.onnx");
+        string path = Path.Combine(modelsDir, TypeNet.ModelFile);
         using SessionOptions o = new SessionOptions();
         o.GraphOptimizationLevel = GraphOptimizationLevel.ORT_ENABLE_ALL;
         session = new InferenceSession(path, o);
@@ -50,7 +52,20 @@ public sealed class TypeGuesser : IDisposable
         }
 
         Classes = cls.ToArray();
+        alike = TypeNet.ReadAlike(Path.Combine(modelsDir, Path.GetFileNameWithoutExtension(TypeNet.ModelFile) + "-alike.txt"));
     }
+
+    /// <summary>
+    /// Gives the other types that are drawn as the same box as a type; the network cannot tell
+    /// them apart, so a guess of one of them needs the written type to settle it.
+    /// </summary>
+    /// <param name="shape">
+    /// A type as the network names it (<see cref="Shape"/>).
+    /// </param>
+    /// <returns>
+    /// The other types of its group; empty for a type with a drawing of its own.
+    /// </returns>
+    public IReadOnlyList<string> DrawnLike(string shape) => alike.TryGetValue(shape, out string[]? others) ? others : Array.Empty<string>();
 
     /// <summary>
     /// Gets the network's types, in the order of its outputs.

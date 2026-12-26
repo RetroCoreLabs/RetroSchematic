@@ -1,0 +1,8 @@
+# Chip types that are drawn as the same box, one group per line, types parted by a blank.
+# The chip type network cannot tell the types of a group apart: only the written type does.
+# For a type listed here the network's answer is a suggestion and is never taken as sure
+# (RetroSchematic.Recognition/TypeNet.cs, DrawnLike). Add a group when one is measured.
+#
+# 8123 and 74157: both four two-way selectors with the same pins. Measured 2026-12-26 on
+# card 1041, position 2A: checked as 8123 (written 8123), the network said 74157 at 99.6 %.
+8123 74157

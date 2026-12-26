@@ -36,7 +36,7 @@ namespace RetroSchematic.Tests
             GreyImage page = new(w, h, pixels);
             List<(int X, int Y, int W, int H)> boxes = new() { (100, 50, 60, 70), (0, 0, 40, 300), (550, 350, 60, 60), (300, 100, 200, 80) };
             string models = PageAnalyser.DefaultModelsDir;
-            using TypeNet net = new(System.IO.Path.Combine(models, "types-A.onnx"));
+            using TypeNet net = new(System.IO.Path.Combine(models, TypeNet.ModelFile));
             using TypeGuesser guesser = new(models);
             (int Class, float P)[] best = net.Best(page, boxes);
             for (int k = 0; k < boxes.Count; k++)

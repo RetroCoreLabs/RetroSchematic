@@ -230,22 +230,23 @@ fits") gives nothing.
 ### Reading the wires (first version)
 
 `read_wires` (and `retroschematic read-wires <sheet> [source] [--ends <out.tsv>] [--crops <out.bin>]
-[--pin-net <net.onnx>]`) reads the
+[--pin-net <net.onnx>] [--digits]`) reads the
 wires of an original page once the chips are placed. It changes nothing in the card: it reports.
 The command can also write one line per wire end (`--ends`) and the picture of the place
 where the pin number stands at each of those ends (`--crops`), for looking at the readings
 and for training a network (tools/recognition/scripts/pinnum.py).
 
-`--pin-net <net.onnx>` reads the number at each wire end with a pin-number network
-(`PinNumberNet`, trained by `tools/recognition/scripts/pinnum.py` on those pictures) and not
-digit by digit with the letter network. It is there for measuring such a network; the program
-itself, and `read_wires`, do not use one. Measured on 2026-12-26 on the pages kept out of
+The number at each wire end is read by the pin-number network of the models folder
+(`models/pins-A.onnx`, `PinNumberNet`, trained by `tools/recognition/scripts/pinnum.py` on
+those pictures), in the command and in `read_wires` alike, since 2026-12-26. `--pin-net
+<net.onnx>` reads with another such network, for measuring it; `--digits` reads digit by digit
+with the letter network and no pin-number network, the way before. Measured on 2026-12-26 on the pages kept out of
 training (`tools/recognition/data/review-heldout.json`), against the pin numbers read into
 `docs/card-readings/<card>/pins.tsv`, 1,702 read pins on ten cards: digit by digit the wire
 reader settles 936 right and 70 wrong and leaves 696 open; with the network 1,424 right, 9
 wrong, 269 open. Nine of the ten cards have fewer wrong pins or none; card 1036 (large boxes
-with a drawing inside) has 8 wrong where it had 5, and 54 right where it had 33. The network
-file is not in `models/` (docs/MORNING-QUESTIONS.md, question 25).
+with a drawing inside) has 8 wrong where it had 5, and 54 right where it had 33; the owner
+put the network in use with that known (docs/MORNING-QUESTIONS.md, question 25).
 
 - The wire finder takes the straight horizontal and vertical lines outside the chip and gate
   boxes and joins them at corners, at T joints, and at crossings that carry a dot. Two lines

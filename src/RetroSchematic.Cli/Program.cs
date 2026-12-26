@@ -45,13 +45,14 @@ namespace RetroSchematic.Cli
             "retroschematic place-checked <sheet>                     make a part for every chip position whose checked boxes on the\n" +
             "    original pages agree on one chip type the catalogue has, and tie the boxes to it; no wire is made;\n" +
             "    positions it cannot place are listed with the reason (docs/CARD-LIBRARY.md, \"From checked boxes to chips\")\n" +
-            "retroschematic read-wires <sheet> [source] [--ends <out.tsv>] [--crops <out.bin>] [--pin-net <net.onnx>]  find the wires on the card's original pages (all, or one;\n" +
+            "retroschematic read-wires <sheet> [source] [--ends <out.tsv>] [--crops <out.bin>] [--pin-net <net.onnx>] [--digits]  find the wires on the card's original pages (all, or one;\n" +
             "    1 = first) and settle the chip pin at each wire end from the number written beside it; prints what was found\n" +
             "    and the pins each wire joins; changes nothing in the sheet. --ends writes one line per wire end (tabs between\n" +
             "    the fields) for looking at the readings and for training (docs/CARD-LIBRARY.md, \"Reading the wires\");\n" +
             "    --crops writes the picture of the pin-number place at each of those ends (64 by 48 grey values each, in the order of the lines)\n" +
-            "    --pin-net reads the numbers with a pin-number network (trained by tools/recognition/scripts/pinnum.py) and not digit by digit,\n" +
-            "    for measuring such a network; the program itself does not use one\n" +
+            "    the numbers are read by the pin-number network of the models folder (models/pins-A.onnx, trained by\n" +
+            "    tools/recognition/scripts/pinnum.py); --pin-net reads them with another such network, for measuring it;\n" +
+            "    --digits reads them digit by digit with no network, the way of the program before 2026-12-26\n" +
             "retroschematic render <sheet.rsc> <out.svg> [nd|modern] [--theme <name>] [--no-buses] [--names slash|tilde|subscript]\n" +
             "    [--page <id>|all] [--split] [--as-original]\n" +
             "    draw it as SVG (default: nd symbols, the Light theme, buses drawn, /NAME for active low; a card with\n" +
@@ -812,7 +813,7 @@ namespace RetroSchematic.Cli
             return 0;
         }
 
-        // read-wires <sheet> [source] [--ends <out.tsv>] [--crops <out.bin>] [--pin-net <net.onnx>]: the wires of the original pages and the pin
+        // read-wires <sheet> [source] [--ends <out.tsv>] [--crops <out.bin>] [--pin-net <net.onnx>] [--digits]: the wires of the original pages and the pin
         // at each wire end. Reads only; the sheet is not changed.
         private static int ReadWires(string[] args, Netlist netlist)
         {
@@ -820,9 +821,11 @@ namespace RetroSchematic.Cli
             int only = 0;
             string? endsFile = null;
             string? cropsFile = null;
-            // a pin-number network to read the numbers with (tools/recognition/scripts/pinnum.py
-            // trains one); without it the digits are read one by one, as the program does
+            // the numbers are read by the pin-number network of the models folder, as the program
+            // does; --pin-net names another network to measure, --digits reads digit by digit
+            // with no network (what a new network is measured against)
             string? pinNetFile = null;
+            bool digits = false;
             using MemoryStream crops = new();
             for (int i = 2; i < args.Length; i++)
             {
@@ -832,6 +835,8 @@ namespace RetroSchematic.Cli
                     cropsFile = args[++i];
                 else if (args[i] == "--pin-net" && i + 1 < args.Length)
                     pinNetFile = args[++i];
+                else if (args[i] == "--digits")
+                    digits = true;
                 else if (!int.TryParse(args[i], NumberStyles.None, CultureInfo.InvariantCulture, out only) || only < 1)
                 {
                     Console.Error.Write(Help);
@@ -857,7 +862,7 @@ namespace RetroSchematic.Cli
                 typeOf[netlist.Parts[i].Ref] = netlist.Parts[i].Type;
             System.Text.StringBuilder table = new("source\tx\ty\tside\tkind\tpart\ttype\tread\tpin\tsure\twire\tloop\tboxX\tboxY\tboxW\tboxH\tgates\twhy\n");
             using PageAnalyser analyser = new(PageAnalyser.DefaultModelsDir);
-            using PinNumberNet? pinNet = pinNetFile != null ? new PinNumberNet(pinNetFile) : null;
+            using PinNumberNet? pinNet = digits ? null : pinNetFile != null ? new PinNumberNet(pinNetFile) : PinNumberNet.InModels(PageAnalyser.DefaultModelsDir);
             for (int s = only > 0 ? only : 1; s <= (only > 0 ? only : sources); s++)
             {
                 byte[] picture;

@@ -3,6 +3,7 @@
 # No signal names with a level digit are printed on this card: only H, +5V, -5V and circled plug numbers.
 block CDC_3000_CHANNEL_XMITTERS_AND_RECEIVERS
 page 2
+print 1974-11-15
 
 # ---- chips: no type is printed at any gate or line symbol; types from the parts list (5 pk 7408, 5 pk 75107, 10 pk MC75113L, 20 pk, 1 stk. 22 ohm, 2 stk VP5) ----
 part 9A 7408

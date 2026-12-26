@@ -13,14 +13,16 @@ using Microsoft.ML.OnnxRuntime.Tensors;
 namespace RetroSchematic.Recognition;
 
 /// <summary>
-/// The chip type network (<c>models/types-A.onnx</c>): the drawn shape of one chip or gate box
+/// The chip type network (<c>models/types-B.onnx</c>): the drawn shape of one chip or gate box
 /// gives its type, such as <c>7404</c>. It knows types by their drawing, so <c>74S04</c> and
 /// <c>7404</c> are one class (<see cref="Shape"/>).
 /// </summary>
 /// <remarks>
-/// Trained 2026-12-10 on 3666 boxes the app itself typed (from written type text and the parts
-/// list) on 234 NORD-10 pages; the five hand-read cards, card 1050 (2A50) and the SCSI test sheets
-/// were left out. The crop is made as in training: the box plus 15 % of its longer side on each
+/// Trained 2026-12-26 by <c>tools/recognition/scripts/typenet.py</c> on the checked boxes of the
+/// NORD-10 cards; the five hand-read cards, card 1050 (2A50) and the SCSI test sheets were left
+/// out. On the five cards (172 checked boxes) it knows the type of 171 and gets 162 right; the
+/// network before it (<c>types-A</c>, 2026-12-10) got 105 of 162. Types that are drawn as the
+/// same box (<see cref="DrawnLike"/>) it cannot tell apart. The crop is made as in training: the box plus 15 % of its longer side on each
 /// side (cut at the page's top and left edge), padded square with paper to the right and below,
 /// shrunk by area averaging to 48 x 48, paper = 1.0.
 /// </remarks>
@@ -31,10 +33,18 @@ internal sealed class TypeNet : IDisposable
     /// </summary>
     public const int Size = 48;
 
+    /// <summary>
+    /// The file of the network in the models folder. Its class names are in the <c>.txt</c> file
+    /// of the same name, and the types drawn alike in <c>types-B-alike.txt</c>.
+    /// </summary>
+    public const string ModelFile = "types-B.onnx";
+
     private readonly InferenceSession session;
+    private readonly Dictionary<string, string[]> alike;
 
     /// <summary>
-    /// Loads the network and its class names (<c>types-A.txt</c> beside it, one per line).
+    /// Loads the network, its class names (the <c>.txt</c> file beside it, one per line) and the
+    /// list of types drawn alike (<c>-alike.txt</c> beside it).
     /// </summary>
     /// <param name="path">
     /// The ONNX file.
@@ -55,6 +65,7 @@ internal sealed class TypeNet : IDisposable
         }
 
         Classes = cls.ToArray();
+        alike = ReadAlike(Path.Combine(Path.GetDirectoryName(path) ?? "", Path.GetFileNameWithoutExtension(path) + "-alike.txt"));
     }
 
     /// <summary>
@@ -92,6 +103,65 @@ internal sealed class TypeNet : IDisposable
 
         return type;
     }
+
+    /// <summary>
+    /// Reads a list of types drawn alike: one group per line, the types parted by blanks; a line
+    /// that starts with <c>#</c> is a comment.
+    /// </summary>
+    /// <param name="path">
+    /// The list file; a file that does not exist gives an empty list.
+    /// </param>
+    /// <returns>
+    /// For each listed type, the other types of its group.
+    /// </returns>
+    public static Dictionary<string, string[]> ReadAlike(string path)
+    {
+        Dictionary<string, string[]> found = new Dictionary<string, string[]>(StringComparer.Ordinal);
+        if (!File.Exists(path))
+        {
+            return found;
+        }
+
+        string[] lines = File.ReadAllLines(path);
+        for (int i = 0; i < lines.Length; i++)
+        {
+            string line = lines[i].Trim();
+            if (line.Length == 0 || line[0] == '#')
+            {
+                continue;
+            }
+
+            string[] group = line.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+            for (int j = 0; j < group.Length; j++)
+            {
+                List<string> others = new List<string>();
+                for (int k = 0; k < group.Length; k++)
+                {
+                    if (k != j)
+                    {
+                        others.Add(group[k]);
+                    }
+                }
+
+                found[group[j]] = others.ToArray();
+            }
+        }
+
+        return found;
+    }
+
+    /// <summary>
+    /// Gives the other types that are drawn as the same box as a type. The network cannot tell
+    /// such types apart (only the written type does), so its answer for one of them is a
+    /// suggestion and is never taken as sure.
+    /// </summary>
+    /// <param name="shape">
+    /// A type as the network names it (<see cref="Shape"/>).
+    /// </param>
+    /// <returns>
+    /// The other types of its group; empty for a type with a drawing of its own.
+    /// </returns>
+    public string[] DrawnLike(string shape) => alike.TryGetValue(shape, out string[]? others) ? others : Array.Empty<string>();
 
     /// <summary>
     /// Runs the network on boxes of a page.

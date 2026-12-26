@@ -321,17 +321,17 @@
     },
     {
       "ref": "2D",
-      "type": "7455",
+      "type": "74H55",
       "confidence": "inferred",
       "page": "1",
-      "note": "The type is worked out, not printed at the part; the card note says how."
+      "note": "The type is worked out: the parts list prints 7455, no maker's data book lists a plain 7455, and the 74H55 has the pins drawn here (inputs 1 to 4 and 10 to 13, output 8). Written 74H55 on the owner's word, 2026-12-26; the reading file gives the books."
     },
     {
       "ref": "4D",
-      "type": "7455",
+      "type": "74H55",
       "confidence": "inferred",
       "page": "1",
-      "note": "The type is worked out, not printed at the part; the card note says how."
+      "note": "The type is worked out: the parts list prints 7455, no maker's data book lists a plain 7455, and the 74H55 has the pins drawn here (inputs 1 to 4 and 10 to 13, output 8). Written 74H55 on the owner's word, 2026-12-26; the reading file gives the books."
     },
     {
       "ref": "C-10C-1",

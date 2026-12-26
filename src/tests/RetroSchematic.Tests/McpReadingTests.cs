@@ -65,7 +65,11 @@ namespace RetroSchematic.Tests
             // 2026-12-10: 81 -> 90 with a code; analyser version 3 reads the inside of a code-less
             // gate box (NORD-10 codes written inside small gates, B40); of the new codes 1A, 1C, 1D,
             // 3B, 7B, 13E are chips of card 1050, 2D and 7C are not (wrong)
-            Assert.That(report, Does.Contain("(19 chips, 74 gates, 90 with a code), style hand (det-L3)"));
+            // 2026-12-26: the hand-drawn page finder is round R001 (models/README.md, put in use
+            // on the owner's word; card 1050 is never trained on): 432 finds -> 376, chips 19 -> 25,
+            // gates 74 -> 71, with a code 90 -> 88. Which of the 25 chip finds are chips of the
+            // card was not counted on this page; the round is measured on the kept-out pages
+            Assert.That(report, Does.Contain("(25 chips, 71 gates, 88 with a code), style hand (det-L3)"));
             int id = FindNumber(report, "chip", "15B");
             Assert.That(id, Is.GreaterThan(0), report);
 

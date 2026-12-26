@@ -136,7 +136,7 @@ symbol drawings, and the sheets that use the chip. The file format is in
 | [74H21](74H21.md) | Dual 4-input AND gate | DIP-14 | 1 |
 | [74H52](74H52.md) | Expandable 4-wide AND-OR gates | DIP-14 | 1 |
 | [74H54](74H54.md) | Expandable 2-2-2-3-input AND-OR-INVERT gates | DIP-14 |  |
-| [74H55](74H55.md) | 2-wide 4-input AND-OR-INVERT gates | DIP-14 | 4 |
+| [74H55](74H55.md) | 2-wide 4-input AND-OR-INVERT gates | DIP-14 | 6 |
 | [74L95](74L95.md) | 4-bit parallel-access shift register | DIP-14 |  |
 | [74LS00](74LS00.md) | Quadruple 2-input NAND gate | DIP-14 | 7 |
 | [74LS02](74LS02.md) | Quadruple 2-input NOR gate | DIP-14 | 6 |

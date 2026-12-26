@@ -31,6 +31,9 @@ import fitz
 import numpy as np
 import torch, torch.nn as nn, torch.nn.functional as F
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))   # python -I leaves the script's folder out
+import onefile
+
 SIZE = 48
 HELD = {"1026", "1041", "1042", "1056", "1057", "1050", "3207"}
 SRC = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", ".."))
@@ -274,14 +277,7 @@ def main():
         report("new network", classes, net(hx), held)
     torch.onnx.export(net, torch.zeros(1, 1, SIZE, SIZE), out, input_names=["x"], output_names=["y"],
                       dynamic_axes={"x": {0: "n"}, "y": {0: "n"}}, opset_version=17)
-    # one file: this exporter puts the weights in a second file (<out>.data) beside the network;
-    # the program's models are single files (git LFS takes models/*.onnx only), so the weights
-    # are read back in and the network is saved again with them inside
-    data = out + ".data"
-    if os.path.isfile(data):
-        import onnx
-        onnx.save(onnx.load(out), out)
-        os.remove(data)
+    onefile.one_file(out)   # the program's networks are single files; why is in onefile.py
     open(os.path.splitext(out)[0] + ".txt", "w", encoding="utf-8", newline="\n").write("\n".join(classes) + "\n")
     print("wrote", out)
     return 0

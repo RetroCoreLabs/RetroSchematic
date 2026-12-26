@@ -38,6 +38,9 @@ import csv, glob, json, os, random, sys
 import numpy as np
 import torch, torch.nn as nn, torch.nn.functional as F
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))   # python -I leaves the script's folder out
+import onefile
+
 W, H, NC = 64, 48, 40
 SIDES = "LRTB"
 MATCH = 12          # pixels: how far a pins.tsv point may lie from the wire end it labels
@@ -231,6 +234,7 @@ def main():
     net.eval().cpu()
     torch.onnx.export(net, torch.zeros(1, 5, H, W), out, input_names=["x"], output_names=["logits"],
                       dynamic_axes={"x": {0: "n"}, "logits": {0: "n"}}, opset_version=17)
+    onefile.one_file(out)   # the program's networks are single files; why is in onefile.py
     print("wrote", out)
 
 

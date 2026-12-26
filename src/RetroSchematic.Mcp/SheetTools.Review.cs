@@ -275,7 +275,8 @@ namespace RetroSchematic.Mcp
                 throw new McpException("Refused: source " + source + " is a PDF page (the boxes hold picture pixels only).");
             List<WirePart> parts = WireReader.PartsOf(e.Root, source, e.Catalog);
             _analyser ??= new PageAnalyser(PageAnalyser.DefaultModelsDir);
-            WireReading r = WireReader.Read(GreyImage.FromEncoded(picture), parts, _analyser);
+            _pinNet ??= PinNumberNet.InModels(PageAnalyser.DefaultModelsDir);
+            WireReading r = WireReader.Read(GreyImage.FromEncoded(picture), parts, _analyser, pinNet: _pinNet);
             StringBuilder sb = new();
             sb.Append("Source ").Append(source).Append(": ").Append(parts.Count).Append(" chip and gate boxes, ").Append(r.Summary()).Append('.');
             for (int i = 0; i < r.Joined.Count; i++)

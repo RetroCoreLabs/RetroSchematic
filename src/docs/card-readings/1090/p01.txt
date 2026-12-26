@@ -3,6 +3,7 @@
 # Names: the small 0 after a name is written as a tilde (REQA~ = REQA with level digit 0); level digit 1 = no tilde.
 block MPM_CONTROL
 page 1
+print V older
 
 note THE TWO PAGES ARE TWO REVISIONS OF THE WHOLE CARD, NOT TWO PAGES OF ONE DRAWING. Title block of this page: "MPM CONTROL 1090/V", sheet 2A90, last change lines "NY UTG. OPPDAT. T.O.M. ECO NO.10-274. IV t.V. 18.11.75", "OPPDAT T.O.M. ECO NR 10-288 IV 4.11.75", "OPPDAT. T.O.M. ECO NR. 10-314. 8.1.75.", "TERM. 44 INNTEGNET 7.12.76." and "1 stk. 4,7k forandr. t. 680 ohm 13/5-77". Title block of the other page (p02.txt): "MPM CONTROL 1090, F,G,H", the same sheet number 2A90, last change 28.7.78. Each page draws every chip of the card. Where the two differ (11D pins 8, 9, 10, 13, the inputs of gates 14B/3, 9D/8, 9D/12, 9B/8, and the TD inverters that only the other page has) the check reports the pin in two nets: that is a difference between the revisions, not a reading fault.
 note How wires go from place to place on this page: by printed signal names (a name at a wire end, or a name beside an open diamond on a wire) and by circled plug pin numbers. There are no page-to-page marks.
