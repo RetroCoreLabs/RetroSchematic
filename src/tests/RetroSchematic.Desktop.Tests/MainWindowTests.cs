@@ -164,7 +164,7 @@ namespace RetroSchematic.Desktop.Tests
         /// <returns>
         /// How many pixels show each colour.
         /// </returns>
-        private static unsafe Counts Count(Window w, SchematicTheme p)
+        internal static unsafe Counts Count(Window w, SchematicTheme p)
         {
             Color paper = Color.Parse(p.Get(SchematicColour.Paper));
             Color ink = Color.Parse(p.Get(SchematicColour.ChipOutline));
@@ -206,7 +206,7 @@ namespace RetroSchematic.Desktop.Tests
         private static int Distance(byte r, byte g, byte b, Color c)
             => ((r - c.R) * (r - c.R)) + ((g - c.G) * (g - c.G)) + ((b - c.B) * (b - c.B));
 
-        private readonly struct Counts
+        internal readonly struct Counts
         {
             public readonly int Paper;
             public readonly int Ink;
