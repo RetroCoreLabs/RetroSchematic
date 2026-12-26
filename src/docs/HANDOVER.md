@@ -2,6 +2,27 @@
 
 Work in progress, handed from one machine to another. Everything needed is in this repository.
 
+## Start here: six things that are easy to miss
+
+1. The last nine cards (1025, 1027, 1028, 1029, 1030, 1031, 1032, 1035, 1067) were committed
+   WITHOUT a run of the two test suites, and the GitHub runs of the last pushes were not read.
+   Run both suites first and put right what fails.
+2. The readings of every card are in `docs/card-readings/<card>/`. Read and NOT written into
+   card files: 1001, 1060, 1097, 1121. Cut off half way, start again: 1054, 1055, 1058, 1062,
+   1066.
+3. Nothing guessed goes into a card file. Check every agent report yourself before writing a
+   card; what to send back is listed below and at the end of
+   `docs/card-readings/_agents/CARD-BRIEF.md`.
+4. On the Linux machine: git-lfs was installed on 2026-12-26 (the page pictures and the
+   networks are real files now); the Python packages for training are in
+   `~/.venvs/nd-schematics`; dotnet 11 is at `~/dotnet11/dotnet`. No dotnet build or test of
+   this repository has been run on that machine yet.
+5. On the Linux machine `git status` shows `McpHttpServer.cs` in the top folder deleted in the
+   working tree. That is not from this work; leave it alone and ask Ronny.
+6. Two networks were trained on 2026-12-26 and measured, and are NOT in the program: the chip
+   type network (`typenet.py`) and the pin-number network (`pinnum.py`). See "Training the
+   networks".
+
 ## The standing order
 
 Get as many controller cards as possible to a complete drawing: chips AND wires. Questions for
