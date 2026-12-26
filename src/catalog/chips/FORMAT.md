@@ -306,6 +306,7 @@ A drawing's type finds its file in this order (`ChipCatalog.Get`); the first tha
 so an exact file always wins:
 
 1. the exact name (`MC4007.json` for MC4007);
+1a. a file that lists the name in its `alsoNamed` (below): `MSD047` -> `7447.json`;
 2. a revision set of the part's file (74LS74A, see Revisions);
 3. the plain or the Schottky file of a 74 family part (see Naming the pins of a timing entry);
 4. the other forms of the name (`ChipCatalog.NameForms`), each tried by steps 1-3: the part before
@@ -313,6 +314,14 @@ so an exact file always wins:
    without both (`SN74LS00N` -> `74LS00N`, `SN74LS00`, `74LS00`); when the file found lists a
    case named by the suffix that was dropped, the chip is read as that case (see Cases); a name with dashes is then
    tried the same way with the dashes taken out (`DC10-35T` -> `DC1035T`).
+
+**Another name for the same chip.** A chip file may answer to other names than its `id`, each
+with the source that ties the name to this chip: `"alsoNamed": [{"name": "MSD047", "source":
+"NORD-10 card 1029: the parts list prints 2 - MSD 047 (7447)", "text": "..."}]`. The name is
+written as a card writes the type (no blanks). A card keeps the name its drawing prints; the
+lookup finds the file, and `ReadFrom` names it. A name that has a file of its own is that file.
+A name is never added without a source that was read (owner's decision 2026-12-26, for card
+1029). `ChipNameLookupTests` checks every entry.
 
 Maker prefixes (dropped only when a digit follows): `SN`, `DM`, `MC`, `N` (owner's list,
 2026-11-29). Package suffixes (dropped only after a digit, or after a revision letter that follows a

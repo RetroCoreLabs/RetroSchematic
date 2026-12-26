@@ -166,6 +166,10 @@ namespace RetroSchematic.Model
     {
         private readonly Dictionary<string, ChipInfo?> _cache = new(StringComparer.Ordinal);
 
+        // other name -> the id of the chip file that answers to it (the files' alsoNamed lists),
+        // read from the folder at the first lookup that needs it
+        private Dictionary<string, string>? _alsoNamed;
+
         /// <summary>
         /// Opens a catalogue folder.
         /// </summary>
@@ -430,6 +434,40 @@ namespace RetroSchematic.Model
         }
 
         // the file for one exact name: its own, a revision set, the plain or the Schottky file
+        // The other names the chip files answer to, from their alsoNamed lists. A name that is
+        // also a file's own name is left out: the exact file always wins
+        private Dictionary<string, string> AlsoNamed()
+        {
+            if (_alsoNamed != null)
+                return _alsoNamed;
+            Dictionary<string, string> found = new(StringComparer.Ordinal);
+            string dir = Path.Combine(Folder, "chips");
+            if (Directory.Exists(dir))
+            {
+                string[] files = Directory.GetFiles(dir, "*.json");
+                Array.Sort(files, StringComparer.Ordinal);
+                for (int i = 0; i < files.Length; i++)
+                {
+                    // few files have other names: the text is looked at before it is parsed
+                    string json = File.ReadAllText(files[i]);
+                    if (!json.Contains("\"alsoNamed\"", StringComparison.Ordinal))
+                        continue;
+                    using JsonDocument doc = JsonDocument.Parse(json);
+                    if (!doc.RootElement.TryGetProperty("alsoNamed", out JsonElement list) || list.ValueKind != JsonValueKind.Array)
+                        continue;
+                    string id = Path.GetFileNameWithoutExtension(files[i]);
+                    for (int k = 0; k < list.GetArrayLength(); k++)
+                    {
+                        string name = list[k].TryGetProperty("name", out JsonElement n) && n.ValueKind == JsonValueKind.String ? n.GetString() ?? "" : "";
+                        if (name.Length > 0 && !File.Exists(Path.Combine(dir, name + ".json")))
+                            found.TryAdd(name, id);
+                    }
+                }
+            }
+            _alsoNamed = found;
+            return found;
+        }
+
         // caseName: the package suffix dropped from the written type to get this name, or null;
         // a file that lists a case of that name is read as that case
         private ChipInfo? Resolve(string type, string? caseName = null)
@@ -439,6 +477,15 @@ namespace RetroSchematic.Model
             // a type with a path character in it is not a chip name; never read outside the folder
             if (type.Length > 0 && type.IndexOfAny(Path.GetInvalidFileNameChars()) < 0 && File.Exists(path))
                 info = ParseAs(File.ReadAllText(path), caseName);
+            // no file of that name: a file that lists the name in its alsoNamed (a maker's or a
+            // drawing's other name for the same chip: MSD047 on card 1029 is the 7447; FORMAT.md,
+            // Names). ReadFrom says which file it is
+            if (info == null && AlsoNamed().TryGetValue(type, out string? other))
+            {
+                info = ParseAs(File.ReadAllText(Path.Combine(Folder, "chips", other + ".json")), caseName);
+                if (info != null)
+                    info.ReadFrom = other;
+            }
             // a revision of a part (74LS74A) with no file of its own: the part's file (74LS74.json)
             // when its revisions list names this exact type; the revision's set then gives the
             // timing, limits, electrical figures and sources that differ (FORMAT.md, Revisions)

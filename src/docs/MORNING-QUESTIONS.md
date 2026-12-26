@@ -424,3 +424,86 @@ Came up:
 - Card 1029 has 12A and 10A typed MSD047, as the boxes print. The parts list prints "2 pk MSD
   047 (7447)". Nothing changed on the card. Question: does the card write 7447 (worked out
   from the parts list), or does the catalogue learn that MSD047 is the 7447 file?
+
+  **Ronny, 2026-12-26: "Catalogue: MSD047 is 7447".** Done: `catalog/chips/7447.json` has an
+  `alsoNamed` list with MSD047 and the parts list of card 1029 as its source; the catalogue
+  and `tools/card-readings.py` find the file by that name; the card keeps the type as printed
+  (`catalog/chips/FORMAT.md`, Names).
+
+## 28. The print on the real chips, read from the board photos (cards 1096, 1060, 1054, 1074)
+
+Ronny's rule (question 20): the type of a placed chip changes only after a board photo is read.
+On 2026-12-26 the component-side photos the four card files link to (norsk-data.com, the
+`photoLinks` of each card) were fetched and the print on the chips in question was read by an AI
+session. The cut-outs below are cut from those photos, turned so the print reads left to
+right, at double size. **No card file was changed.** Ronny looks at the cut-outs and says yes or
+no for each card.
+
+Positions were found from the board itself: the column numbers printed along the lower edge
+(2, 4, ... 18) and the rows of chips counted from the edge connector (A first).
+
+### Card 1096: 7A, 17B, 7C, 7D are 7475 on board C and 74LS75 on board D
+
+The card file has 7475 at the four places; print D of the drawing prints 74LS75 (question 24).
+The photos show both: the board marked `1096 C` carries plain 7475, the board marked `1096 D`
+carries SN74LS75N at all four places.
+
+| Place | Board `1096 D` (photo nd-322177-5) | Board `1096 C` (photo nd-322177-1) |
+|---|---|---|
+| 7A | ![7A on board D](card-readings/1096/board-photo/1096-7A-photo5-D.jpg)<br>read: SN74LS75N, F 7910 | ![7A on board C](card-readings/1096/board-photo/1096-7A-photo1-C.jpg)<br>read: SN7475N, 7436 |
+| 17B | ![17B on board D](card-readings/1096/board-photo/1096-17B-photo5-D.jpg)<br>read: SN74LS75N, F 7910 | ![17B on board C](card-readings/1096/board-photo/1096-17B-photo1-C.jpg)<br>read: DM7475N |
+| 7C | ![7C on board D](card-readings/1096/board-photo/1096-7C-photo5-D.jpg)<br>read: SN74LS75N, F 7910 | ![7C on board C](card-readings/1096/board-photo/1096-7C-photo1-C.jpg)<br>read: N7475B, 7510 |
+| 7D | ![7D on board D](card-readings/1096/board-photo/1096-7D-photo5-D.jpg)<br>read: SN74LS75N, F 7910 | ![7D on board C](card-readings/1096/board-photo/1096-7D-photo1-C.jpg)<br>read: SN7475N, 7413 |
+
+What a yes changes: the four placed chips become 74LS75 (the card is its newest print, D), and
+card 1096 can be written from its reading. `catalog/chips` has `7475.json` and no file for
+74LS75 yet: one is needed first, from a data book page.
+
+### Card 1060: 15A is a plain 74132 on all three photographed boards
+
+The card file has 74132; the page prints `S132` under the first gate and `1 - 74132` in the
+parts list (the reading has 74S132, as printed at the gate).
+
+| Board | 15A |
+|---|---|
+| `4K RAM 1060 VII` (photo nd-322141-5) | ![15A, photo 5](card-readings/1060/board-photo/1060-15A-photo5-VII.jpg)<br>read: SN74132N, F 7614 |
+| version VII by the photo list (photo nd-322141-3) | ![15A, photo 3](card-readings/1060/board-photo/1060-15A-photo3-VII.jpg)<br>read: SN74132N, 7731 |
+| version V by the photo list (photo nd-322141-1) | ![15A, photo 1](card-readings/1060/board-photo/1060-15A-photo1-V.jpg)<br>read: SN74132, the last letter and the date line are not clear |
+
+What a yes changes: 15A stays 74132 in the card file, the reading's 15A goes from 74S132 to
+74132 with the three boards as the reason and the printed `S132` kept in a note, and card 1060
+can be written.
+
+### Card 1054: 16B is a 74118, not the printed 74114
+
+The page and its parts list print 74114. The pin numbers drawn at the box do not fit the 74114
+and fit `74118.json` pin for pin (question 20 and the note of the reading). The board marked
+`PANEL CONTROL 2 1054/VII` carries:
+
+| Place | Photo nd-322053-1 |
+|---|---|
+| 16B | ![16B](card-readings/1054/board-photo/1054-16B-photo1-VII.jpg)<br>read: SN74118N, UK 7823 |
+
+What a yes changes: 16B becomes 74118 in the reading and in the card file (marked as read from
+the photo, with the printed 74114 kept in a note), and card 1054 can be written.
+
+Seen on the same photo and not acted on, each a difference between this board and the card
+file: 14A carries `F 74132PC` where the card file has 7400; there is a chip at 12A and one at
+14C, where the card file has none; the print of the chips at 12A, 14C and 16C cannot be read
+(paint worn off).
+
+| 14A | 12A | 14C | 16C |
+|---|---|---|---|
+| ![14A](card-readings/1054/board-photo/1054-14A-photo1-VII.jpg) | ![12A](card-readings/1054/board-photo/1054-12A-photo1-VII.jpg) | ![14C](card-readings/1054/board-photo/1054-14C-photo1-VII.jpg) | ![16C](card-readings/1054/board-photo/1054-16C-photo1-VII.jpg) |
+
+### Card 1074: the photo does not settle 2A and 2B
+
+The card file has 74151 at 2A and 2B; the drawn pins fit 74161. The only component-side photo
+(nd-322155-1, version III by the photo list) shows a wire-wrapped board marked `M-195` with
+about 29 chips. Read on it: SN74S157N (four), SN74157N (two), SN7438N (four), DM8820AN (four),
+DM8831N (four), SN7400N, SN7408N (two), N7432A (two), SN74153N, SN7404N, SN7410N, SN74123N,
+and two chips partly under wires. **No 74151 and no 74161 was read on it**, and no 7414, 8097
+or 8098, which the drawing has. The board in the photo is not built as the drawing is drawn, so
+it says nothing about 2A and 2B. They stay open.
+
+![The board in photo nd-322155-1, made smaller](card-readings/1074/board-photo/1074-board-photo1-III.jpg)

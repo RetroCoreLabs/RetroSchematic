@@ -153,6 +153,26 @@ def case_pins(ctype):
     return (None, None)
 
 
+_also = None
+
+
+def also_named():
+    """{other name: chip file id} from the alsoNamed lists of the chip files."""
+    global _also
+    if _also is None:
+        _also = {}
+        for f in sorted(os.listdir(CHIPS)):
+            if not f.endswith('.json'):
+                continue
+            text = open(os.path.join(CHIPS, f), encoding='utf-8').read()
+            if '"alsoNamed"' not in text:
+                continue
+            for e in json.loads(text).get('alsoNamed', []):
+                if e.get('name') and not os.path.exists(os.path.join(CHIPS, e['name'] + '.json')):
+                    _also.setdefault(e['name'], f[:-5])
+    return _also
+
+
 def chip_pins(ctype):
     """{pin number: role} from the catalogue, the file used, or (None, None)."""
     if ctype in _pincache:
@@ -173,6 +193,10 @@ def chip_pins(ctype):
     if found[0] is not None:
         _pincache[ctype] = found
         return found
+    # a file that answers to this name by its alsoNamed list (MSD047 -> 7447.json; the same
+    # rule as ChipCatalog.AlsoNamed), when no file has the name itself
+    if not os.path.exists(os.path.join(CHIPS, ctype + '.json')) and ctype in also_named():
+        names.insert(1, (also_named()[ctype], False))
     for nm, revision in names:
         p = os.path.join(CHIPS, nm + '.json')
         if os.path.exists(p):

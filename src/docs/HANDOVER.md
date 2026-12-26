@@ -210,11 +210,18 @@ In short:
 
 - Answered by Ronny on 2026-12-26 and done (questions 17, 21 to 26; each answer is written
   under its question in `docs/MORNING-QUESTIONS.md`, and section 27 says what was done).
-- Waiting for a board photo to be read (Ronny's rule: a placed chip's type changes only
-  then): cards 1074 (2A, 2B), 1060 (15A), 1096 (7D, 7C, 7A, 17B), 1054 (16B), and the chip
-  types that are not printed (18, 20).
-- Waiting for Ronny: what MSD047 on card 1029 is in the catalogue (27), and whether a check
-  by an AI session counts for the boxes of the partly checked cards.
+- Board photos read on 2026-12-26 (Ronny's rule: a placed chip's type changes only after a
+  board photo is read; Ronny chose "an AI session reads, Ronny confirms"): the print on the
+  chips of cards 1096 (7A, 17B, 7C, 7D), 1060 (15A) and 1054 (16B) is read, with a cut-out
+  picture of each chip, in `docs/MORNING-QUESTIONS.md` section 28. No card file changed.
+  **Waiting for Ronny's yes or no on each of the three.** Card 1074's photo shows a board that
+  is not built as the drawing is drawn, so 2A and 2B stay open. The chip types that are not
+  printed (18, 20) still wait.
+- MSD047 (card 1029, 12A and 10A): by Ronny's answer `catalog/chips/7447.json` answers to the
+  name (its `alsoNamed` list, `catalog/chips/FORMAT.md`, Names); the card keeps the printed
+  type.
+- Waiting for Ronny: whether a check by an AI session counts for the boxes of the partly
+  checked cards.
 - Chip and part files still missing: a crystal (cards 1021, 1027, 1097), 2N4921 (1060),
   MRRQ1BR relay (1107), switch blocks, MC75113L (1045), 643-1, 9334 and IM-6402 (1122), and
   the list in `docs/MORNING-QUESTIONS.md` section 5. `VP5.json` lacks pins 13, 14, 15 and 24,

@@ -64,5 +64,42 @@ namespace RetroSchematic.Tests
             Assert.That(ChipCatalog.NameForms("7400"), Is.Empty);
             Assert.That(ChipCatalog.NameForms("DC10-35T"), Is.EqualTo(new List<string> { "DC1035T" }));
         }
+
+        [Test]
+        public void ANameAFileListsAsAlsoNamed_FindsThatFile()
+        {
+            // card 1029 prints MSD 047 in the boxes of 12A and 10A, and its parts list prints
+            // "2 - MSD 047 (7447)": 7447.json answers to MSD047 (catalog/chips/FORMAT.md, Names)
+            ChipInfo? chip = new ChipCatalog(CatalogFolder).Get("MSD047");
+            Assert.That(chip, Is.Not.Null);
+            Assert.That((chip!.Id, chip.ReadFrom, chip.Pins.Count), Is.EqualTo(("7447", "7447", 16)));
+        }
+
+        [Test]
+        public void EveryAlsoNamedEntry_HasANameWithNoFileOfItsOwn_AndASource()
+        {
+            string[] files = Directory.GetFiles(Path.Combine(CatalogFolder, "chips"), "*.json");
+            ChipCatalog catalog = new(CatalogFolder);
+            int names = 0;
+            for (int f = 0; f < files.Length; f++)
+            {
+                using System.Text.Json.JsonDocument doc = System.Text.Json.JsonDocument.Parse(File.ReadAllText(files[f]));
+                if (!doc.RootElement.TryGetProperty("alsoNamed", out System.Text.Json.JsonElement list))
+                    continue;
+                string id = Path.GetFileNameWithoutExtension(files[f]);
+                for (int i = 0; i < list.GetArrayLength(); i++)
+                {
+                    string name = list[i].GetProperty("name").GetString()!;
+                    string where = id + ", also named " + name;
+                    Assert.That(name, Is.Not.Empty.And.Not.Contain(" "), where + ": written as a card writes a type");
+                    Assert.That(list[i].GetProperty("source").GetString(), Is.Not.Empty, where + ": the source that ties the name to this chip");
+                    Assert.That(File.Exists(Path.Combine(CatalogFolder, "chips", name + ".json")), Is.False, where + ": a file of its own would win");
+                    Assert.That(catalog.Get(name)?.ReadFrom, Is.EqualTo(id), where);
+                    names++;
+                }
+            }
+            // 2026-12-26: MSD047 on 7447 is the one so far
+            Assert.That(names, Is.GreaterThanOrEqualTo(1));
+        }
     }
 }

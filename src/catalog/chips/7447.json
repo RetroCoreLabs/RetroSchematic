@@ -2,6 +2,13 @@
   "catalogFormat": "nd-chip",
   "catalogFormatVersion": 1,
   "id": "7447",
+  "alsoNamed": [
+    {
+      "name": "MSD047",
+      "source": "NORD-10 card 1029 (panel control 1, drawing 2A29): the boxes of 12A and 10A print MSD 047 and the parts list of the page prints \"2 - MSD 047 (7447)\"",
+      "text": "The name the ND drawing prints for this chip. No maker's sheet under the name MSD 047 was read; the tie to the 7447 is the parts list's own bracket."
+    }
+  ],
   "family": "74",
   "title": "BCD to seven-segment decoder/driver with open-collector outputs",
   "package": "DIP-16",
