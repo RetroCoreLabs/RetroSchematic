@@ -2,8 +2,8 @@
   "format": "nd-netlist",
   "formatVersion": 1,
   "file": {
-    "revision": 4,
-    "modified": "2026-12-30T12:52:39Z"
+    "revision": 5,
+    "modified": "2026-12-30T15:22:05Z"
   },
   "sheet": {
     "id": "5111",
@@ -257,7 +257,8 @@
         "place": "http://norsk-data.com/hardware/nd-500/nd-324311.html",
         "confidence": "read",
         "quote": "picture nd-324311-B1.jpg on the board's page"
-      }
+      },
+      "catalogueFile": "324311/324311-Component Side - PCB Version B.jpg"
     },
     {
       "file": "324311-5111-control-1-files/photos/324311-solder-side-B.jpg",
@@ -270,7 +271,8 @@
         "place": "http://norsk-data.com/hardware/nd-500/nd-324311.html",
         "confidence": "read",
         "quote": "picture nd-324311-B2.jpg on the board's page"
-      }
+      },
+      "catalogueFile": "324311/324311-Solder Side - PCB Version B.jpg"
     },
     {
       "file": "324311-5111-control-1-files/photos/324311-component-side-F.jpg",
@@ -283,7 +285,8 @@
         "place": "http://norsk-data.com/hardware/nd-500/nd-324311.html",
         "confidence": "read",
         "quote": "picture nd-324311-F1.jpg on the board's page"
-      }
+      },
+      "catalogueFile": "324311/324311-Component Side - PCB Version F.jpg"
     },
     {
       "file": "324311-5111-control-1-files/photos/324311-solder-side-F.jpg",
@@ -296,7 +299,8 @@
         "place": "http://norsk-data.com/hardware/nd-500/nd-324311.html",
         "confidence": "read",
         "quote": "picture nd-324311-F2.jpg on the board's page"
-      }
+      },
+      "catalogueFile": "324311/324311-Solder Side - PCB Version F.jpg"
     },
     {
       "file": "324311-5111-control-1-files/photos/324311-component-side-M.jpg",
@@ -309,7 +313,8 @@
         "place": "http://norsk-data.com/hardware/nd-500/nd-324311.html",
         "confidence": "read",
         "quote": "picture nd-324311-M1.jpg on the board's page"
-      }
+      },
+      "catalogueFile": "324311/324311-Component Side - PCB Version M.jpg"
     },
     {
       "file": "324311-5111-control-1-files/photos/324311-solder-side-M.jpg",
@@ -322,7 +327,8 @@
         "place": "http://norsk-data.com/hardware/nd-500/nd-324311.html",
         "confidence": "read",
         "quote": "picture nd-324311-M2.jpg on the board's page"
-      }
+      },
+      "catalogueFile": "324311/324311-Solder Side - PCB Version M.jpg"
     }
   ]
 }

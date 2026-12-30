@@ -48,6 +48,17 @@ namespace RetroSchematic.Browser
         }
 
         /// <summary>
+        /// Fetches a file from another web site by its full address.
+        /// </summary>
+        /// <param name="address">
+        /// The file's full web address.
+        /// </param>
+        /// <returns>
+        /// The file's bytes.
+        /// </returns>
+        public Task<byte[]> FetchWebAsync(string address) => _http.GetByteArrayAsync(address);
+
+        /// <summary>
         /// Hands a text file to the browser as a download.
         /// </summary>
         /// <param name="name">

@@ -157,6 +157,8 @@ namespace RetroSchematic.Render
                 p.Version = cp.Version;
                 p.Variant = cp.Variant;
                 p.Caption = cp.Caption;
+                // where the same picture is in the catalogue, also for a photo the card had already
+                p.CatalogueFile = cp.CatalogueFile;
                 p.Source = new DescriptionSource { Kind = SourceKind.Catalogue, Document = PcbCatalogue.DocumentName, Place = entry.Board.SourceUrl, Confidence = Confidence.Read, Quote = cp.Original == null ? null : "picture " + cp.Original + " on the board's page" };
             }
 

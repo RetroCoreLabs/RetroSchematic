@@ -2,8 +2,8 @@
   "format": "nd-netlist",
   "formatVersion": 1,
   "file": {
-    "revision": 4,
-    "modified": "2026-12-30T12:53:38Z"
+    "revision": 5,
+    "modified": "2026-12-30T15:21:59Z"
   },
   "sheet": {
     "id": "5116",
@@ -247,7 +247,8 @@
         "place": "http://norsk-data.com/hardware/nd-500/nd-324165.html",
         "confidence": "read",
         "quote": "picture nd-324165-A1.jpg on the board's page"
-      }
+      },
+      "catalogueFile": "324165/324165-Component Side - PCB Version A.jpg"
     },
     {
       "file": "324165-5116-memory-channel-driver-files/photos/324165-solder-side-A.jpg",
@@ -260,7 +261,8 @@
         "place": "http://norsk-data.com/hardware/nd-500/nd-324165.html",
         "confidence": "read",
         "quote": "picture nd-324165-A2.jpg on the board's page"
-      }
+      },
+      "catalogueFile": "324165/324165-Solder Side - PCB Version A.jpg"
     }
   ]
 }

@@ -2,8 +2,8 @@
   "format": "nd-netlist",
   "formatVersion": 1,
   "file": {
-    "revision": 4,
-    "modified": "2026-12-30T12:52:53Z"
+    "revision": 5,
+    "modified": "2026-12-30T15:21:55Z"
   },
   "sheet": {
     "id": "5008",
@@ -314,7 +314,8 @@
         "place": "http://norsk-data.com/hardware/nd-500/nd-324152.html",
         "confidence": "read",
         "quote": "picture nd-324152-E1.jpg on the board's page"
-      }
+      },
+      "catalogueFile": "324152/324152-Component Side - PCB Version E.jpg"
     },
     {
       "file": "324152-5008-arith-1-files/photos/324152-solder-side-E.jpg",
@@ -327,7 +328,8 @@
         "place": "http://norsk-data.com/hardware/nd-500/nd-324152.html",
         "confidence": "read",
         "quote": "picture nd-324152-E2.jpg on the board's page"
-      }
+      },
+      "catalogueFile": "324152/324152-Solder Side - PCB Version E.jpg"
     }
   ]
 }

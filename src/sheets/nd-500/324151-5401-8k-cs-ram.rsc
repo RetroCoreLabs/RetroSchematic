@@ -2,8 +2,8 @@
   "format": "nd-netlist",
   "formatVersion": 1,
   "file": {
-    "revision": 4,
-    "modified": "2026-12-30T12:53:16Z"
+    "revision": 5,
+    "modified": "2026-12-30T15:21:55Z"
   },
   "sheet": {
     "id": "5401",
@@ -188,7 +188,8 @@
         "place": "http://norsk-data.com/hardware/nd-500/nd-324151.html",
         "confidence": "read",
         "quote": "picture nd-324151-C1.jpg on the board's page"
-      }
+      },
+      "catalogueFile": "324151/324151-Component Side - PCB Version C.jpg"
     },
     {
       "file": "324151-5401-8k-cs-ram-files/photos/324151-solder-side-C.jpg",
@@ -201,7 +202,8 @@
         "place": "http://norsk-data.com/hardware/nd-500/nd-324151.html",
         "confidence": "read",
         "quote": "picture nd-324151-C2.jpg on the board's page"
-      }
+      },
+      "catalogueFile": "324151/324151-Solder Side - PCB Version C.jpg"
     }
   ]
 }

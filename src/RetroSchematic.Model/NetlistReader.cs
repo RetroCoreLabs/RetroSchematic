@@ -128,9 +128,25 @@ namespace RetroSchematic.Model
             SymbolBoxes.Check(netlist);
             CardCheck.Check(netlist);
             ReviewBoxes.Check(netlist);
+            CheckPhotos(netlist);
             CheckConnectorBoxes(netlist);
             CheckLayouts(netlist);
             return netlist;
+        }
+
+        // a photo's place in the ND PCB catalogue (photos[].catalogueFile), when given, is a folder
+        // and a file name: the web address of the picture is built from it
+        private static void CheckPhotos(Netlist netlist)
+        {
+            for (int i = 0; netlist.Photos != null && i < netlist.Photos.Count; i++)
+            {
+                string? at = netlist.Photos[i].CatalogueFile;
+                if (at == null)
+                    continue;
+                string? problem = PcbCatalogue.CatalogueFileProblem(at);
+                if (problem != null)
+                    throw new NetlistException("Photo " + (i + 1).ToString(System.Globalization.CultureInfo.InvariantCulture) + " (" + netlist.Photos[i].File + "): " + problem + ".");
+            }
         }
 
         // the boxes of their own of each connector (connectors[].boxes): a name each, unique in

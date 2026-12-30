@@ -4,6 +4,7 @@
 // RetroCore Labs — https://github.com/RetroCoreLabs
 //
 
+using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Text;
@@ -222,6 +223,53 @@ namespace RetroSchematic.Tests
             Assert.That(e.Root.Photos[2].File, Is.EqualTo("photos/324159-component-side-A-TMM2068.jpg"), "a name nobody shares stays as it was");
             Assert.That(e.Files.Read(e.Root.Photos[0].File)![2], Is.EqualTo(1));
             Assert.That(e.Files.Read(e.Root.Photos[1].File)![2], Is.EqualTo(2));
+            // each photo says where it is in the catalogue: the board's folder and the catalogue's own file name
+            Assert.That(e.Root.Photos[0].CatalogueFile, Is.EqualTo("324159/a.jpg"));
+            Assert.That(e.Root.Photos[2].CatalogueFile, Is.EqualTo("324159/c.jpg"));
+            // a photo the card had already gets it too, when the board is imported again
+            e.Root.Photos[1].CatalogueFile = null;
+            e.ImportFromCatalogue(entry, null);
+            Assert.That(e.Root.Photos, Has.Count.EqualTo(3));
+            Assert.That(e.Root.Photos[1].CatalogueFile, Is.EqualTo("324159/b.jpg"));
+            // written to the card file and read back
+            Netlist back = NetlistReader.Parse(NetlistReader.Write(e.Root));
+            Assert.That(back.Photos![1].CatalogueFile, Is.EqualTo("324159/b.jpg"));
+        }
+
+        /// <summary>
+        /// The web address of a catalogue photo is the catalogue site's photo folder, the board's
+        /// folder and the file name, each escaped on its own. The first address is one the site
+        /// answered with the photo (2026-12-30).
+        /// </summary>
+        [Test]
+        public void WebAddress_IsTheSitesFolderAndTheEscapedName()
+        {
+            Assert.That(PcbCatalogue.WebAddress("324306/324306-Component Side - PCB Version E.jpg"),
+                Is.EqualTo("https://ndlib.hackercorp.no/pcb/324306/324306-Component%20Side%20-%20PCB%20Version%20E.jpg"));
+            Assert.That(PcbCatalogue.WebAddress("324159/324159-Component Side - PCB Version A IMS1423 (nd-324159-A1).jpg"),
+                Is.EqualTo("https://ndlib.hackercorp.no/pcb/324159/324159-Component%20Side%20-%20PCB%20Version%20A%20IMS1423%20%28nd-324159-A1%29.jpg"));
+            Assert.That(PcbCatalogue.CatalogueFileProblem("324306/a.jpg"), Is.Null);
+            string[] bad = { "", "a.jpg", "/a.jpg", "324306/", "a/b/c.jpg", "..\\x/a.jpg", "../a.jpg", "324306/.." };
+            for (int i = 0; i < bad.Length; i++)
+            {
+                Assert.That(PcbCatalogue.CatalogueFileProblem(bad[i]), Is.Not.Null, bad[i]);
+                Assert.Throws<ArgumentException>(() => PcbCatalogue.WebAddress(bad[i]), bad[i]);
+            }
+        }
+
+        /// <summary>
+        /// A card whose photo names a place in the catalogue that is not a folder and a file name
+        /// is refused when it is read.
+        /// </summary>
+        [Test]
+        public void ACardWithABrokenCatalogueFile_IsRefused()
+        {
+            Netlist n = SheetEditor.NewSheet("5106", "test", MachineBus.Nd500);
+            n.Photos = new List<BoardPhoto> { new() { File = "photos/a.jpg", Side = BoardSide.Component, CatalogueFile = "324306/a.jpg" } };
+            string good = NetlistReader.Write(n);
+            Assert.That(NetlistReader.Parse(good).Photos![0].CatalogueFile, Is.EqualTo("324306/a.jpg"));
+            NetlistException? ex = Assert.Throws<NetlistException>(() => NetlistReader.Parse(good.Replace("324306/a.jpg", "../a.jpg", StringComparison.Ordinal)));
+            Assert.That(ex!.Message, Does.Contain("Photo 1 (photos/a.jpg)").And.Contain("folder name and a file name"));
         }
 
         /// <summary>

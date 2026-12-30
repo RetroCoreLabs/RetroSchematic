@@ -2,8 +2,8 @@
   "format": "nd-netlist",
   "formatVersion": 1,
   "file": {
-    "revision": 4,
-    "modified": "2026-12-30T12:53:20Z"
+    "revision": 5,
+    "modified": "2026-12-30T15:22:08Z"
   },
   "sheet": {
     "id": "5120",
@@ -239,7 +239,8 @@
         "place": "http://norsk-data.com/hardware/nd-500/nd-324320.html",
         "confidence": "read",
         "quote": "picture nd-324320-A3.jpg on the board's page"
-      }
+      },
+      "catalogueFile": "324320/324320-Component Side - PCB Version A using CY7C168.jpg"
     },
     {
       "file": "324320-5120-instruction-memory-management-files/photos/324320-solder-side-A-using-CY7C168.jpg",
@@ -253,7 +254,8 @@
         "place": "http://norsk-data.com/hardware/nd-500/nd-324320.html",
         "confidence": "read",
         "quote": "picture nd-324320-A4.jpg on the board's page"
-      }
+      },
+      "catalogueFile": "324320/324320-Solder Side - PCB Version A using CY7C168.jpg"
     },
     {
       "file": "324320-5120-instruction-memory-management-files/photos/324320-component-side-A-using-IMS1423.jpg",
@@ -267,7 +269,8 @@
         "place": "http://norsk-data.com/hardware/nd-500/nd-324320.html",
         "confidence": "read",
         "quote": "picture nd-324320-A1.jpg on the board's page"
-      }
+      },
+      "catalogueFile": "324320/324320-Component Side - PCB Version A using IMS1423.jpg"
     },
     {
       "file": "324320-5120-instruction-memory-management-files/photos/324320-solder-side-A-using-IMS1423.jpg",
@@ -281,7 +284,8 @@
         "place": "http://norsk-data.com/hardware/nd-500/nd-324320.html",
         "confidence": "read",
         "quote": "picture nd-324320-A2.jpg on the board's page"
-      }
+      },
+      "catalogueFile": "324320/324320-Solder Side - PCB Version A using IMS1423.jpg"
     },
     {
       "file": "324320-5120-instruction-memory-management-files/photos/324320-component-side-A-using-TMM2068.jpg",
@@ -295,7 +299,8 @@
         "place": "http://norsk-data.com/hardware/nd-500/nd-324320.html",
         "confidence": "read",
         "quote": "picture nd-324320-A5.jpg on the board's page"
-      }
+      },
+      "catalogueFile": "324320/324320-Component Side - PCB Version A using TMM2068.jpg"
     },
     {
       "file": "324320-5120-instruction-memory-management-files/photos/324320-solder-side-A-using-TMM2068.jpg",
@@ -309,7 +314,8 @@
         "place": "http://norsk-data.com/hardware/nd-500/nd-324320.html",
         "confidence": "read",
         "quote": "picture nd-324320-A6.jpg on the board's page"
-      }
+      },
+      "catalogueFile": "324320/324320-Solder Side - PCB Version A using TMM2068.jpg"
     }
   ]
 }

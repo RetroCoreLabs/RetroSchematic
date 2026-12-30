@@ -64,6 +64,10 @@ namespace RetroSchematic.Tests
                     Assert.That(n.Board.NdSystem, Is.EqualTo("ND-500"), cards[i].File);
                     Assert.That(n.Sheet.Bus, Is.EqualTo(MachineBus.Nd500), cards[i].File);
                     Assert.That((n.Sources?.Count ?? 0) > 0 || n.Board.FactSources != null, Is.True, cards[i].File + " has pages or catalogue facts");
+                    // The page for the web browser is built without the ND-500 board photos (RetroSchematic.Browser.csproj)
+                    // and fetches each from the ND PCB catalogue's site, so every one says where it is there.
+                    for (int p = 0; n.Photos != null && p < n.Photos.Count; p++)
+                        Assert.That(PcbCatalogue.CatalogueFileProblem(n.Photos[p].CatalogueFile), Is.Null, cards[i].File + ": " + n.Photos[p].File);
                     // The I/O section is what a card does on the NORD-10 or ND-100 bus (IOX addresses, registers,
                     // DMA). An ND-500 CPU board is not on that bus, and nothing is read off its drawing yet, so it
                     // has no I/O section to demand (2026-12-30).

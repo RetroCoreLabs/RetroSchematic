@@ -2,8 +2,8 @@
   "format": "nd-netlist",
   "formatVersion": 1,
   "file": {
-    "revision": 4,
-    "modified": "2026-12-30T12:52:38Z"
+    "revision": 5,
+    "modified": "2026-12-30T15:22:02Z"
   },
   "sheet": {
     "id": "5106",
@@ -307,7 +307,8 @@
         "place": "http://norsk-data.com/hardware/nd-500/nd-324306.html",
         "confidence": "read",
         "quote": "picture nd-324306-B1.jpg on the board's page"
-      }
+      },
+      "catalogueFile": "324306/324306-Component Side - PCB Version B.jpg"
     },
     {
       "file": "324306-5106-sequencer-files/photos/324306-solder-side-B.jpg",
@@ -320,7 +321,8 @@
         "place": "http://norsk-data.com/hardware/nd-500/nd-324306.html",
         "confidence": "read",
         "quote": "picture nd-324306-B2.jpg on the board's page"
-      }
+      },
+      "catalogueFile": "324306/324306-Solder Side - PCB Version B.jpg"
     },
     {
       "file": "324306-5106-sequencer-files/photos/324306-component-side-E.jpg",
@@ -333,7 +335,8 @@
         "place": "http://norsk-data.com/hardware/nd-500/nd-324306.html",
         "confidence": "read",
         "quote": "picture nd-324306-E1.jpg on the board's page"
-      }
+      },
+      "catalogueFile": "324306/324306-Component Side - PCB Version E.jpg"
     },
     {
       "file": "324306-5106-sequencer-files/photos/324306-solder-side-E.jpg",
@@ -346,7 +349,8 @@
         "place": "http://norsk-data.com/hardware/nd-500/nd-324306.html",
         "confidence": "read",
         "quote": "picture nd-324306-E2.jpg on the board's page"
-      }
+      },
+      "catalogueFile": "324306/324306-Solder Side - PCB Version E.jpg"
     }
   ]
 }

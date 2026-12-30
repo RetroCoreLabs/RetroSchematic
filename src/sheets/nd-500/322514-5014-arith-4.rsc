@@ -2,8 +2,8 @@
   "format": "nd-netlist",
   "formatVersion": 1,
   "file": {
-    "revision": 4,
-    "modified": "2026-12-30T12:53:14Z"
+    "revision": 5,
+    "modified": "2026-12-30T15:21:53Z"
   },
   "sheet": {
     "id": "5014",
@@ -202,7 +202,8 @@
         "document": "ND PCB catalogue (pcb.json, scraped from norsk-data.com)",
         "place": "http://sintran.com/hardware/nd-500/nd-322514.html",
         "confidence": "read"
-      }
+      },
+      "catalogueFile": "322514/322514-Component Side - PCB Version D.jpg"
     },
     {
       "file": "322514-5014-arith-4-files/photos/322514-solder-side-D.jpg",
@@ -213,7 +214,8 @@
         "document": "ND PCB catalogue (pcb.json, scraped from norsk-data.com)",
         "place": "http://sintran.com/hardware/nd-500/nd-322514.html",
         "confidence": "read"
-      }
+      },
+      "catalogueFile": "322514/322514-Solder Side - PCB Version D.jpg"
     },
     {
       "file": "322514-5014-arith-4-files/photos/322514-component-side-E.jpg",
@@ -224,7 +226,8 @@
         "document": "ND PCB catalogue (pcb.json, scraped from norsk-data.com)",
         "place": "http://sintran.com/hardware/nd-500/nd-322514.html",
         "confidence": "read"
-      }
+      },
+      "catalogueFile": "322514/322514-Component Side - PCB Version E.jpg"
     },
     {
       "file": "322514-5014-arith-4-files/photos/322514-solder-side-E.jpg",
@@ -235,7 +238,8 @@
         "document": "ND PCB catalogue (pcb.json, scraped from norsk-data.com)",
         "place": "http://sintran.com/hardware/nd-500/nd-322514.html",
         "confidence": "read"
-      }
+      },
+      "catalogueFile": "322514/322514-Solder Side - PCB Version E.jpg"
     }
   ]
 }

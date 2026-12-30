@@ -2,8 +2,8 @@
   "format": "nd-netlist",
   "formatVersion": 1,
   "file": {
-    "revision": 4,
-    "modified": "2026-12-30T12:53:46Z"
+    "revision": 5,
+    "modified": "2026-12-30T15:21:58Z"
   },
   "sheet": {
     "id": "5110",
@@ -204,7 +204,8 @@
         "place": "http://norsk-data.com/hardware/nd-500/nd-324164.html",
         "confidence": "read",
         "quote": "picture nd-324164-L1.jpg on the board's page"
-      }
+      },
+      "catalogueFile": "324164/324164-Component Side - PCB Version L.jpg"
     },
     {
       "file": "324164-5110-memory-channel-control-files/photos/324164-solder-side-L.jpg",
@@ -217,7 +218,8 @@
         "place": "http://norsk-data.com/hardware/nd-500/nd-324164.html",
         "confidence": "read",
         "quote": "picture nd-324164-L2.jpg on the board's page"
-      }
+      },
+      "catalogueFile": "324164/324164-Solder Side - PCB Version L.jpg"
     },
     {
       "file": "324164-5110-memory-channel-control-files/photos/324164-component-side-T.jpg",
@@ -230,7 +232,8 @@
         "place": "http://norsk-data.com/hardware/nd-500/nd-324164.html",
         "confidence": "read",
         "quote": "picture nd-324164-T1.jpg on the board's page"
-      }
+      },
+      "catalogueFile": "324164/324164-Component Side - PCB Version T.jpg"
     },
     {
       "file": "324164-5110-memory-channel-control-files/photos/324164-solder-side-T.jpg",
@@ -243,7 +246,8 @@
         "place": "http://norsk-data.com/hardware/nd-500/nd-324164.html",
         "confidence": "read",
         "quote": "picture nd-324164-T2.jpg on the board's page"
-      }
+      },
+      "catalogueFile": "324164/324164-Solder Side - PCB Version T.jpg"
     }
   ]
 }

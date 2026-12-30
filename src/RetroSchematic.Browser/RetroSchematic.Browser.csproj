@@ -171,7 +171,13 @@
     </PropertyGroup>
     <ItemGroup>
       <WebCatalogFile Include="..\catalog\**\*.json" Exclude="..\catalog\symbols\**" />
-      <WebSheetFile Include="..\sheets\**\*" />
+      <!-- The board photos of the ND-500 cards (238 MB) are left out: with them the page would be
+           about 936 MB, and a GitHub Pages site may be 1 GB (owner's decision, 2026-12-30). Each
+           of those photos says where it is in the ND PCB catalogue (photos[].catalogueFile), and
+           the page fetches it from the catalogue's web site when it is first shown
+           (MainView.FetchToFileAsync). A test holds every ND-500 photo to that
+           (CardLibraryFilesTests). -->
+      <WebSheetFile Include="..\sheets\**\*" Exclude="..\sheets\nd-500\**\photos\**" />
     </ItemGroup>
     <RemoveDir Directories="$(CatalogStage)" />
     <Copy SourceFiles="@(WebCatalogFile)" DestinationFiles="@(WebCatalogFile->'$(CatalogStage)%(RecursiveDir)%(Filename)%(Extension)')" />

@@ -477,7 +477,9 @@ card number (several boards can share one; then the part number is needed). One 
   `PART-component-side-VERSION-VARIANT.jpg` (a .rsc: on disk in the folder its photos are in
   already, else `SHEETNAME-files/photos/`; a .rsx or an unsaved sheet: held inside). A photo
   the sheet has already (the same bytes) keeps its file. Each gets `version`, `variant`,
-  `caption` and `source`;
+  `caption`, `source` and `catalogueFile` (its folder and file name in the catalogue). Two
+  photos of one board with the same side, version and variant also carry the name of their
+  picture on the catalogue's page in the file name;
 - the catalogue's switch text goes on the switch block it names as one of its `moreSources`,
   word for word in `quote`. The catalogue writes a position row letter first (`E1`); our
   drawings write the column first (`1E`), so `E1` there is `1E` here, and the note says so.
@@ -538,6 +540,14 @@ on screen is still chosen by `display.nameStyle`.
 `solder`), `version` (print version), `variant` (which board when there are several, such as
 `old` or `new`: the PCB views have a picker for it), `caption`, `source` (where the photo came
 from) and `note`.
+`catalogueFile` (optional): the same picture in the ND PCB catalogue, as the board's folder and
+the catalogue's own file name with a forward slash between, such as
+`324306/324306-Component Side - PCB Version E.jpg`. The import from the catalogue writes it. The
+catalogue's web site keeps every photo under that name (`https://ndlib.hackercorp.no/pcb/`, then
+the folder and the file name), so a copy of the library that leaves the picture files out can
+fetch a photo there: the page for the web browser is built without the photos of the ND-500
+cards and does so. A text that is not one folder and one file name is refused when the card is
+read.
 `corners` (four `{ x, y }`, the photo's pixels): where the board's top left, top right, bottom
 right and bottom left corners are, as the chip grid sees the board (finger edge at the top). It
 is set by hand; without it the viewer looks for the board against the light background and,

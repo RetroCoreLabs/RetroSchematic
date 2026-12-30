@@ -2,8 +2,8 @@
   "format": "nd-netlist",
   "formatVersion": 1,
   "file": {
-    "revision": 5,
-    "modified": "2026-12-30T12:53:20Z"
+    "revision": 6,
+    "modified": "2026-12-30T15:22:06Z"
   },
   "sheet": {
     "id": "5112",
@@ -275,7 +275,8 @@
         "place": "http://norsk-data.com/hardware/nd-500/nd-324312.html",
         "confidence": "read",
         "quote": "picture nd-324312-C1.jpg on the board's page"
-      }
+      },
+      "catalogueFile": "324312/324312-Component Side - PCB Version C.jpg"
     },
     {
       "file": "324312-5112-memory-management-files/photos/324312-solder-side-C.jpg",
@@ -288,7 +289,8 @@
         "place": "http://norsk-data.com/hardware/nd-500/nd-324312.html",
         "confidence": "read",
         "quote": "picture nd-324312-C2.jpg on the board's page"
-      }
+      },
+      "catalogueFile": "324312/324312-Solder Side - PCB Version C.jpg"
     },
     {
       "file": "324312-5112-memory-management-files/photos/324312-component-side-K.jpg",
@@ -301,7 +303,8 @@
         "place": "http://norsk-data.com/hardware/nd-500/nd-324312.html",
         "confidence": "read",
         "quote": "picture nd-324312-K1.jpg on the board's page"
-      }
+      },
+      "catalogueFile": "324312/324312-Component Side - PCB Version K.jpg"
     },
     {
       "file": "324312-5112-memory-management-files/photos/324312-solder-side-K.jpg",
@@ -314,7 +317,8 @@
         "place": "http://norsk-data.com/hardware/nd-500/nd-324312.html",
         "confidence": "read",
         "quote": "picture nd-324312-K2.jpg on the board's page"
-      }
+      },
+      "catalogueFile": "324312/324312-Solder Side - PCB Version K.jpg"
     },
     {
       "file": "324312-5112-memory-management-files/photos/324312-component-side-Q.jpg",
@@ -327,7 +331,8 @@
         "place": "http://norsk-data.com/hardware/nd-500/nd-324312.html",
         "confidence": "read",
         "quote": "picture nd-324312-Q1.jpg on the board's page"
-      }
+      },
+      "catalogueFile": "324312/324312-Component Side - PCB Version Q.jpg"
     },
     {
       "file": "324312-5112-memory-management-files/photos/324312-solder-side-Q.jpg",
@@ -340,7 +345,8 @@
         "place": "http://norsk-data.com/hardware/nd-500/nd-324312.html",
         "confidence": "read",
         "quote": "picture nd-324312-Q2.jpg on the board's page"
-      }
+      },
+      "catalogueFile": "324312/324312-Solder Side - PCB Version Q.jpg"
     },
     {
       "file": "324312-5112-memory-management-files/photos/324312-component-side-U.jpg",
@@ -353,7 +359,8 @@
         "place": "http://norsk-data.com/hardware/nd-500/nd-324312.html",
         "confidence": "read",
         "quote": "picture nd-324312-U1.jpg on the board's page"
-      }
+      },
+      "catalogueFile": "324312/324312-Component Side - PCB Version U.jpg"
     },
     {
       "file": "324312-5112-memory-management-files/photos/324312-solder-side-U.jpg",
@@ -366,7 +373,8 @@
         "place": "http://norsk-data.com/hardware/nd-500/nd-324312.html",
         "confidence": "read",
         "quote": "picture nd-324312-U2.jpg on the board's page"
-      }
+      },
+      "catalogueFile": "324312/324312-Solder Side - PCB Version U.jpg"
     }
   ]
 }

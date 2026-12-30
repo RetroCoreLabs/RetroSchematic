@@ -2,8 +2,8 @@
   "format": "nd-netlist",
   "formatVersion": 1,
   "file": {
-    "revision": 4,
-    "modified": "2026-12-30T12:53:15Z"
+    "revision": 5,
+    "modified": "2026-12-30T15:22:00Z"
   },
   "sheet": {
     "id": "5401",
@@ -198,7 +198,8 @@
         "place": "http://norsk-data.com/hardware/nd-500/nd-324201.html",
         "confidence": "read",
         "quote": "picture nd-324201-C3.jpg on the board's page"
-      }
+      },
+      "catalogueFile": "324201/324201-Component Side - PCB Version C HM6147.jpg"
     },
     {
       "file": "324201-5401-8k-cs-ram-files/photos/324201-solder-side-C-HM6147.jpg",
@@ -212,7 +213,8 @@
         "place": "http://norsk-data.com/hardware/nd-500/nd-324201.html",
         "confidence": "read",
         "quote": "picture nd-324201-C4.jpg on the board's page"
-      }
+      },
+      "catalogueFile": "324201/324201-Solder Side - PCB Version C HM6147.jpg"
     },
     {
       "file": "324201-5401-8k-cs-ram-files/photos/324201-component-side-C-MCM6147.jpg",
@@ -226,7 +228,8 @@
         "place": "http://norsk-data.com/hardware/nd-500/nd-324201.html",
         "confidence": "read",
         "quote": "picture nd-324201-C1.jpg on the board's page"
-      }
+      },
+      "catalogueFile": "324201/324201-Component Side - PCB Version C MCM6147.jpg"
     },
     {
       "file": "324201-5401-8k-cs-ram-files/photos/324201-solder-side-C-MCM6147.jpg",
@@ -240,7 +243,8 @@
         "place": "http://norsk-data.com/hardware/nd-500/nd-324201.html",
         "confidence": "read",
         "quote": "picture nd-324201-C2.jpg on the board's page"
-      }
+      },
+      "catalogueFile": "324201/324201-Solder Side - PCB Version C MCM6147.jpg"
     }
   ]
 }

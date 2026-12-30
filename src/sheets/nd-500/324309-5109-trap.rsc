@@ -2,8 +2,8 @@
   "format": "nd-netlist",
   "formatVersion": 1,
   "file": {
-    "revision": 6,
-    "modified": "2026-12-30T12:52:52Z"
+    "revision": 7,
+    "modified": "2026-12-30T15:22:03Z"
   },
   "sheet": {
     "id": "5109",
@@ -325,7 +325,8 @@
         "place": "http://norsk-data.com/hardware/nd-500/nd-324309.html",
         "confidence": "read",
         "quote": "picture nd-324309-E1.jpg on the board's page"
-      }
+      },
+      "catalogueFile": "324309/324309-Component Side - PCB Version E.jpg"
     },
     {
       "file": "324309-5109-trap-files/photos/324309-solder-side-E.jpg",
@@ -338,7 +339,8 @@
         "place": "http://norsk-data.com/hardware/nd-500/nd-324309.html",
         "confidence": "read",
         "quote": "picture nd-324309-E2.jpg on the board's page"
-      }
+      },
+      "catalogueFile": "324309/324309-Solder Side - PCB Version E.jpg"
     },
     {
       "file": "324309-5109-trap-files/photos/324309-component-side-S.jpg",
@@ -351,7 +353,8 @@
         "place": "http://norsk-data.com/hardware/nd-500/nd-324309.html",
         "confidence": "read",
         "quote": "picture nd-324309-S1.jpg on the board's page"
-      }
+      },
+      "catalogueFile": "324309/324309-Component Side - PCB Version S.jpg"
     },
     {
       "file": "324309-5109-trap-files/photos/324309-solder-side-S.jpg",
@@ -364,7 +367,8 @@
         "place": "http://norsk-data.com/hardware/nd-500/nd-324309.html",
         "confidence": "read",
         "quote": "picture nd-324309-S2.jpg on the board's page"
-      }
+      },
+      "catalogueFile": "324309/324309-Solder Side - PCB Version S.jpg"
     },
     {
       "file": "324309-5109-trap-files/photos/324309-component-side-W.jpg",
@@ -377,7 +381,8 @@
         "place": "http://norsk-data.com/hardware/nd-500/nd-324309.html",
         "confidence": "read",
         "quote": "picture nd-324309-W1.jpg on the board's page"
-      }
+      },
+      "catalogueFile": "324309/324309-Component Side - PCB Version W.jpg"
     },
     {
       "file": "324309-5109-trap-files/photos/324309-solder-side-W.jpg",
@@ -390,7 +395,8 @@
         "place": "http://norsk-data.com/hardware/nd-500/nd-324309.html",
         "confidence": "read",
         "quote": "picture nd-324309-W2.jpg on the board's page"
-      }
+      },
+      "catalogueFile": "324309/324309-Solder Side - PCB Version W.jpg"
     }
   ]
 }

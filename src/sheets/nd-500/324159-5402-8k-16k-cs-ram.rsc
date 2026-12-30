@@ -2,8 +2,8 @@
   "format": "nd-netlist",
   "formatVersion": 1,
   "file": {
-    "revision": 4,
-    "modified": "2026-12-30T12:53:17Z"
+    "revision": 5,
+    "modified": "2026-12-30T15:21:58Z"
   },
   "sheet": {
     "id": "5402",
@@ -184,7 +184,8 @@
         "place": "http://norsk-data.com/hardware/nd-500/nd-324159.html",
         "confidence": "read",
         "quote": "picture nd-324159-A5.jpg on the board's page"
-      }
+      },
+      "catalogueFile": "324159/324159-Component Side - PCB Version A IMS1423.jpg"
     },
     {
       "file": "324159-5402-8k-16k-cs-ram-files/photos/324159-solder-side-A-IMS1423-nd-324159-A6.jpg",
@@ -198,7 +199,8 @@
         "place": "http://norsk-data.com/hardware/nd-500/nd-324159.html",
         "confidence": "read",
         "quote": "picture nd-324159-A6.jpg on the board's page"
-      }
+      },
+      "catalogueFile": "324159/324159-Solder Side - PCB Version A IMS1423.jpg"
     },
     {
       "file": "324159-5402-8k-16k-cs-ram-files/photos/324159-component-side-A-IMS1423-nd-324159-A1.jpg",
@@ -212,7 +214,8 @@
         "place": "http://norsk-data.com/hardware/nd-500/nd-324159.html",
         "confidence": "read",
         "quote": "picture nd-324159-A1.jpg on the board's page"
-      }
+      },
+      "catalogueFile": "324159/324159-Component Side - PCB Version A IMS1423 (nd-324159-A1).jpg"
     },
     {
       "file": "324159-5402-8k-16k-cs-ram-files/photos/324159-solder-side-A-IMS1423-nd-324159-A2.jpg",
@@ -226,7 +229,8 @@
         "place": "http://norsk-data.com/hardware/nd-500/nd-324159.html",
         "confidence": "read",
         "quote": "picture nd-324159-A2.jpg on the board's page"
-      }
+      },
+      "catalogueFile": "324159/324159-Solder Side - PCB Version A IMS1423 (nd-324159-A2).jpg"
     },
     {
       "file": "324159-5402-8k-16k-cs-ram-files/photos/324159-component-side-A-TMM2068.jpg",
@@ -240,7 +244,8 @@
         "place": "http://norsk-data.com/hardware/nd-500/nd-324159.html",
         "confidence": "read",
         "quote": "picture nd-324159-A3.jpg on the board's page"
-      }
+      },
+      "catalogueFile": "324159/324159-Component Side - PCB Version A TMM2068.jpg"
     },
     {
       "file": "324159-5402-8k-16k-cs-ram-files/photos/324159-solder-side-A-TMM2068.jpg",
@@ -254,7 +259,8 @@
         "place": "http://norsk-data.com/hardware/nd-500/nd-324159.html",
         "confidence": "read",
         "quote": "picture nd-324159-A4.jpg on the board's page"
-      }
+      },
+      "catalogueFile": "324159/324159-Solder Side - PCB Version A TMM2068.jpg"
     }
   ]
 }

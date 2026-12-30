@@ -2,8 +2,8 @@
   "format": "nd-netlist",
   "formatVersion": 1,
   "file": {
-    "revision": 5,
-    "modified": "2026-12-30T12:52:40Z"
+    "revision": 6,
+    "modified": "2026-12-30T15:22:03Z"
   },
   "sheet": {
     "id": "5107",
@@ -262,7 +262,8 @@
         "place": "http://norsk-data.com/hardware/nd-500/nd-324307.html",
         "confidence": "read",
         "quote": "picture nd-324307-C1.jpg on the board's page"
-      }
+      },
+      "catalogueFile": "324307/324307-Component Side - PCB Version C.jpg"
     },
     {
       "file": "324307-5107-control-2-files/photos/324307-solder-side-C.jpg",
@@ -275,7 +276,8 @@
         "place": "http://norsk-data.com/hardware/nd-500/nd-324307.html",
         "confidence": "read",
         "quote": "picture nd-324307-C2.jpg on the board's page"
-      }
+      },
+      "catalogueFile": "324307/324307-Solder Side - PCB Version C.jpg"
     },
     {
       "file": "324307-5107-control-2-files/photos/324307-component-side-J.jpg",
@@ -288,7 +290,8 @@
         "place": "http://norsk-data.com/hardware/nd-500/nd-324307.html",
         "confidence": "read",
         "quote": "picture nd-324307-J1.jpg on the board's page"
-      }
+      },
+      "catalogueFile": "324307/324307-Component Side - PCB Version J.jpg"
     },
     {
       "file": "324307-5107-control-2-files/photos/324307-solder-side-J.jpg",
@@ -301,7 +304,8 @@
         "place": "http://norsk-data.com/hardware/nd-500/nd-324307.html",
         "confidence": "read",
         "quote": "picture nd-324307-J2.jpg on the board's page"
-      }
+      },
+      "catalogueFile": "324307/324307-Solder Side - PCB Version J.jpg"
     }
   ]
 }

@@ -2,8 +2,8 @@
   "format": "nd-netlist",
   "formatVersion": 1,
   "file": {
-    "revision": 4,
-    "modified": "2026-12-30T12:53:13Z"
+    "revision": 5,
+    "modified": "2026-12-30T15:21:52Z"
   },
   "sheet": {
     "id": "5011",
@@ -219,7 +219,8 @@
         "place": "http://norsk-data.com/hardware/nd-500/nd-322511.html",
         "confidence": "read",
         "quote": "picture nd-322511-C1.jpg on the board's page"
-      }
+      },
+      "catalogueFile": "322511/322511-Component Side - PCB Version C using AM25S558.jpg"
     },
     {
       "file": "322511-5011-arith-3-files/photos/322511-solder-side-C-using-AM25S558.jpg",
@@ -233,7 +234,8 @@
         "place": "http://norsk-data.com/hardware/nd-500/nd-322511.html",
         "confidence": "read",
         "quote": "picture nd-322511-C2.jpg on the board's page"
-      }
+      },
+      "catalogueFile": "322511/322511-Solder Side - PCB Version C using AM25S558.jpg"
     },
     {
       "file": "322511-5011-arith-3-files/photos/322511-component-side-C-using-MMI67558.jpg",
@@ -247,7 +249,8 @@
         "place": "http://norsk-data.com/hardware/nd-500/nd-322511.html",
         "confidence": "read",
         "quote": "picture nd-322511-C3.jpg on the board's page"
-      }
+      },
+      "catalogueFile": "322511/322511-Component Side - PCB Version C using MMI67558.jpg"
     },
     {
       "file": "322511-5011-arith-3-files/photos/322511-solder-side-C-using-MMI67558.jpg",
@@ -261,7 +264,8 @@
         "place": "http://norsk-data.com/hardware/nd-500/nd-322511.html",
         "confidence": "read",
         "quote": "picture nd-322511-C4.jpg on the board's page"
-      }
+      },
+      "catalogueFile": "322511/322511-Solder Side - PCB Version C using MMI67558.jpg"
     },
     {
       "file": "322511-5011-arith-3-files/photos/322511-component-side-C-using-SN74S558.jpg",
@@ -275,7 +279,8 @@
         "place": "http://norsk-data.com/hardware/nd-500/nd-322511.html",
         "confidence": "read",
         "quote": "picture nd-322511-C5.jpg on the board's page"
-      }
+      },
+      "catalogueFile": "322511/322511-Component Side - PCB Version C using SN74S558.jpg"
     },
     {
       "file": "322511-5011-arith-3-files/photos/322511-solder-side-C-using-SN74S558.jpg",
@@ -289,7 +294,8 @@
         "place": "http://norsk-data.com/hardware/nd-500/nd-322511.html",
         "confidence": "read",
         "quote": "picture nd-322511-C6.jpg on the board's page"
-      }
+      },
+      "catalogueFile": "322511/322511-Solder Side - PCB Version C using SN74S558.jpg"
     }
   ]
 }

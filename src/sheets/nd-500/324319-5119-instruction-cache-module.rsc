@@ -2,8 +2,8 @@
   "format": "nd-netlist",
   "formatVersion": 1,
   "file": {
-    "revision": 4,
-    "modified": "2026-12-30T12:53:31Z"
+    "revision": 5,
+    "modified": "2026-12-30T15:22:07Z"
   },
   "sheet": {
     "id": "5119",
@@ -268,7 +268,8 @@
         "place": "http://norsk-data.com/hardware/nd-500/nd-324319.html",
         "confidence": "read",
         "quote": "picture nd-324319-A3.jpg on the board's page"
-      }
+      },
+      "catalogueFile": "324319/324319-Component Side - PCB Version A CY7C147.jpg"
     },
     {
       "file": "324319-5119-instruction-cache-module-files/photos/324319-solder-side-A-CY7C147.jpg",
@@ -282,7 +283,8 @@
         "place": "http://norsk-data.com/hardware/nd-500/nd-324319.html",
         "confidence": "read",
         "quote": "picture nd-324319-A4.jpg on the board's page"
-      }
+      },
+      "catalogueFile": "324319/324319-Solder Side - PCB Version A CY7C147.jpg"
     },
     {
       "file": "324319-5119-instruction-cache-module-files/photos/324319-component-side-A-HM6147.jpg",
@@ -296,7 +298,8 @@
         "place": "http://norsk-data.com/hardware/nd-500/nd-324319.html",
         "confidence": "read",
         "quote": "picture nd-324319-A1.jpg on the board's page"
-      }
+      },
+      "catalogueFile": "324319/324319-Component Side - PCB Version A HM6147.jpg"
     },
     {
       "file": "324319-5119-instruction-cache-module-files/photos/324319-solder-side-A-HM6147.jpg",
@@ -310,7 +313,8 @@
         "place": "http://norsk-data.com/hardware/nd-500/nd-324319.html",
         "confidence": "read",
         "quote": "picture nd-324319-A2.jpg on the board's page"
-      }
+      },
+      "catalogueFile": "324319/324319-Solder Side - PCB Version A HM6147.jpg"
     }
   ]
 }

@@ -622,6 +622,11 @@
             "type": "string",
             "description": "Which board the photo shows when there are several, such as old or new."
           },
+          "catalogueFile": {
+            "type": "string",
+            "pattern": "^[^/\\\\]+/[^/\\\\]+$",
+            "description": "The same picture in the ND PCB catalogue: the board's folder and the file name as the catalogue writes them, with a forward slash between. The catalogue's web site keeps the photo under this name."
+          },
           "caption": {
             "type": "string"
           },
