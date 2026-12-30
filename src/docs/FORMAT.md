@@ -609,6 +609,12 @@ numbers and letters a position code may use (the page reader reads codes only in
 come from the board type: the generation's numbers (all generations together when none is
 named) and the letters of the sheet's rows, else the type's rows, else its `codeLetters`.
 
+A board type may say `"stackedChips": true`: its drawings draw chips that do the same job on
+neighbouring bits as one tall column, cut by lines across it into one part per chip, each part
+with its own position code written in it and the type once at the foot of the column (the ND-500
+drawings: `33A`, `33B`, `33C`, `33D` as one column with `4 x F240` under it). The page reader then
+gives one chip box per part of such a column. Left out, a chip is one box of its own.
+
 ```json
 "pcb": { "template": "nd100-card", "generation": "nd100-0.4in",
   "rows": [ { "name": "A", "fromMm": 0, "toMm": 44.2 }, { "name": "B", "fromMm": 44.2, "toMm": 74.42 } ] }

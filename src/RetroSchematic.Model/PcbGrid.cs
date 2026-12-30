@@ -71,6 +71,12 @@ namespace RetroSchematic.Model
         public string? CodeLetters { get; set; }
 
         /// <summary>
+        /// True when the drawings of this board type draw chips on neighbouring bits as one tall
+        /// column cut into one part per chip (<see cref="CodeRange.StackedChips"/>).
+        /// </summary>
+        public bool StackedChips { get; set; }
+
+        /// <summary>
         /// What is known about the rows, in words.
         /// </summary>
         public string? RowsNote { get; set; }
@@ -197,7 +203,7 @@ namespace RetroSchematic.Model
                 letters = CodeLetters ?? "";
             if (first > last || letters.Length == 0)
                 return null;
-            return new CodeRange(first, last, letters);
+            return new CodeRange(first, last, letters) { StackedChips = StackedChips };
         }
 
         /// <summary>
@@ -390,6 +396,14 @@ namespace RetroSchematic.Model
     /// </param>
     public sealed record CodeRange(int FirstNumber, int LastNumber, string Letters)
     {
+        /// <summary>
+        /// True when the drawings of this board type draw chips on neighbouring bits as one tall
+        /// column cut into one part per chip (the ND-500 drawings: 33A, 33B, 33C and 33D as one
+        /// column with the type once at its foot). The page reader then splits such a column
+        /// into its chips.
+        /// </summary>
+        public bool StackedChips { get; init; }
+
         /// <summary>
         /// The range as text, such as "1-35 ABCDEFGHJ".
         /// </summary>

@@ -61,6 +61,7 @@
   "boardsMeasured": [
     "324306"
   ],
+  "stackedChips": true,
   "plugEdge": {
     "edge": "the 405 mm side",
     "order": "plugs A, B, C and D along that edge, D at the corner next to chip number 1 (chip layout page of drawing ND-324306)",

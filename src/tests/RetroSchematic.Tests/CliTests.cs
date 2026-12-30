@@ -5,6 +5,7 @@
 //
 
 using System;
+using System.Globalization;
 using System.IO;
 using NUnit.Framework;
 using RetroSchematic.Model;
@@ -70,6 +71,67 @@ namespace RetroSchematic.Tests
 
         // new-card makes an empty card for a machine, add-pages draws a PDF's pages into it: the
         // start of a card whose drawing is a PDF of its own (the ND-500 cards)
+        /// <summary>
+        /// analyse-page on sheet 1 of the ND-500 sequencer card (324306): every column of chips comes out
+        /// as one box per chip. The 32 places are a count by eye on the sheet, 2026-12-30.
+        /// </summary>
+        /// <remarks>
+        /// The position codes written in the boxes are read right on 17 of the 32 and the type notes at the
+        /// foot of the columns on none. The 17 are held
+        /// here; the other 15 and the type notes are an open fault in the project's fault list.
+        /// </remarks>
+        [Test]
+        public void AnalysePage_OnAnNd500Sheet_GivesOneChipBoxPerChipOfAColumn()
+        {
+            string card = Path.Combine(TestContext.CurrentContext.TestDirectory, "sheets", "nd-500", "324306-5106-sequencer.rsc");
+            Assert.That(Run(out string output, out string error, "analyse-page", card, "3"), Is.EqualTo(0), error);
+
+            // left edge, top edge, height, and the code where the reader has it right ("" = not held)
+            (int X, int Y, int H, string Code)[] want =
+            {
+                (331, 354, 261, "33A"), (331, 614, 261, ""), (331, 874, 260, "33C"), (331, 1133, 260, "33D"),
+                (470, 1636, 261, ""),
+                (846, 352, 263, ""), (846, 614, 261, ""), (846, 874, 261, "32C"), (846, 1134, 259, "32D"),
+                (1013, 2113, 119, ""),
+                (1479, 354, 262, "26A"), (1479, 615, 261, "26B"), (1477, 960, 261, "24A"), (1477, 1220, 259, "24B"),
+                (1766, 355, 261, ""), (1766, 615, 261, "27B"), (1766, 875, 260, "27C"), (1766, 1134, 261, ""),
+                (2023, 357, 262, ""), (2023, 618, 258, ""), (2023, 875, 262, "28C"), (2023, 1136, 258, "28D"),
+                (2308, 992, 260, ""),
+                (2480, 1753, 132, ""), (2480, 1884, 133, ""), (2480, 2016, 131, "30C"), (2480, 2146, 132, ""),
+                (2567, 360, 263, "30A"), (2567, 622, 260, "30B"), (2563, 995, 259, ""),
+                (2997, 365, 261, ""), (2997, 625, 260, "27G"),
+            };
+            string[] lines = output.Split('\n');
+            Assert.That(lines[0], Does.StartWith("page\t"));
+            bool[] met = new bool[want.Length];
+            int chips = 0;
+            for (int i = 0; i < lines.Length; i++)
+            {
+                string[] f = lines[i].TrimEnd('\r').Split('\t');
+                if (f[0] != "chip")
+                    continue;
+                chips++;
+                int x = int.Parse(f[1], CultureInfo.InvariantCulture);
+                int y = int.Parse(f[2], CultureInfo.InvariantCulture);
+                int h = int.Parse(f[4], CultureInfo.InvariantCulture);
+                int at = -1;
+                for (int k = 0; k < want.Length && at < 0; k++)
+                {
+                    if (!met[k] && Math.Abs(want[k].X - x) <= 3 && Math.Abs(want[k].Y - y) <= 3 && Math.Abs(want[k].H - h) <= 4)
+                        at = k;
+                }
+                Assert.That(at, Is.GreaterThanOrEqualTo(0), "a chip box where the sheet has no chip: " + lines[i]);
+                met[at] = true;
+                if (want[at].Code.Length > 0)
+                    Assert.That(f[6], Is.EqualTo(want[at].Code), "the code of the chip at " + x + "," + y);
+            }
+            Assert.That(chips, Is.EqualTo(want.Length));
+            Assert.That(output, Does.Contain("\nsmall word\t"), "the words read with the page made larger are listed too");
+
+            Assert.That(Run(out _, out error, "analyse-page", card), Is.EqualTo(2));
+            Assert.That(Run(out _, out error, "analyse-page", card, "3", "--scale", "9"), Is.EqualTo(2));
+        }
+
         [Test]
         public void NewCard_ThenAddPages_MakesACardWithItsOriginalPages()
         {

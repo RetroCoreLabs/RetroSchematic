@@ -228,6 +228,22 @@ From an agent: the MCP tools `list_review_boxes` (all, one page, one state, or o
 kinds (chip, gate) the page has no review boxes of yet; boxes already there are never marked
 again or changed, so no verdict is replaced.
 
+### Columns of chips (ND-500 drawings)
+
+The ND-500 drawings draw chips on neighbouring bits as one tall column cut by lines across it:
+one part per chip, its position code written in it, the type once at the foot with the count
+(`4 x F240`). For a board type marked `stackedChips` (docs/FORMAT.md) the page reader takes each
+chip box of the finder that lies on such a column, reads the column's outline and the lines
+across it off the page, and gives one box per chip; a dashed line across (a chip drawn in two
+halves) cuts too. The code written in each part is read with the letter network.
+
+`retroschematic analyse-page <sheet> <source>` prints what the reader finds on one page (symbols
+with box, code and type, and the words), and stores nothing; it is the tool to measure a change
+to the reader with. Measured on sheet 1 of the sequencer card 324306 against a count by eye of
+its 32 chips: 32 boxes, each on one chip (before: 22 boxes that cut across the chips); 17 of the
+32 codes read right (before: 1); the type notes at the foot of the columns are not read yet, so a
+chip on an ND-500 page has no type from the reader.
+
 ### From checked boxes to chips
 
 `place_checked_chips` (and `retroschematic place-checked <sheet>`) turns the checked boxes into

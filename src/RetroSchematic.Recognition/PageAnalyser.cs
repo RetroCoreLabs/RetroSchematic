@@ -125,8 +125,11 @@ public sealed class PageAnalyser : IDisposable
     public PageAnalysis Analyse(GreyImage source, BoardGrid board, IReadOnlyCollection<string> chipIds, PageStyle? style = null, ChipCatalog? catalog = null)
         => Analyse(source, RangeOf(board), chipIds, style, catalog);
 
-    // how much larger than the main reading the page is read for the parts list (Analyse)
-    private const double PartsListScale = 1.6;
+    /// <summary>
+    /// How much larger than the main reading the page is read for the parts list and other text
+    /// written in a smaller hand than the signal names (<see cref="WordsAtLargerScale"/>).
+    /// </summary>
+    public const double PartsListScale = 1.6;
 
     /// <summary>
     /// The board grid for a card's machine bus: ND-100 and ND-500 have their own, every other
@@ -160,7 +163,7 @@ public sealed class PageAnalyser : IDisposable
         => board switch
         {
             BoardGrid.Nd100 => new CodeRange(1, 29, "ABCDEFGHJ"),
-            BoardGrid.Nd500 => new CodeRange(1, 34, "ABCDEFGH"),
+            BoardGrid.Nd500 => new CodeRange(1, 34, "ABCDEFGH") { StackedChips = true },
             _ => new CodeRange(1, 19, "ABCDE"),
         };
 
@@ -771,6 +774,7 @@ public sealed class PageAnalyser : IDisposable
         private readonly LetterNet net;
         private readonly int[] gridN;
         private readonly string gridL;
+        private readonly bool stacked;
         private readonly byte[] ink;
         private readonly byte[] txt;
         private readonly byte[] hl;
@@ -792,6 +796,7 @@ public sealed class PageAnalyser : IDisposable
             // FIX9: the board grid of this board type (numbers and letters from its board type file)
             gridN = Range(range.FirstNumber, range.LastNumber);
             gridL = range.Letters;
+            stacked = range.StackedChips;
 
             int w = page.Width;
             int h = page.Height;
@@ -981,6 +986,11 @@ public sealed class PageAnalyser : IDisposable
                 }
             }
 
+            if (stacked)
+            {
+                chips = SplitStacks(chips, chipIds, codeBoxes);
+            }
+
             chips = OnePerSymbol(chips);
             gates = OnePerSymbol(gates);
 
@@ -1010,6 +1020,162 @@ public sealed class PageAnalyser : IDisposable
             all.AddRange(keptGates);
             all.AddRange(rest);
             return all;
+        }
+
+        /// <summary>
+        /// On drawings that draw chips as stacks (<see cref="CodeRange.StackedChips"/>): each chip box of the
+        /// detector that lies on a column gives way to the chips the column is cut into
+        /// (<see cref="ChipStacks.Split"/>), each read for its own code and type. Several boxes on one
+        /// column give its chips once. A box that lies on no column stays as it is.
+        /// </summary>
+        private List<PageFind> SplitStacks(List<PageFind> chips, IReadOnlyCollection<string> chipIds, List<double[]> codeBoxes)
+        {
+            List<PageFind> result = new List<PageFind>(chips.Count * 2);
+            List<StackSection> seen = new List<StackSection>();
+            double letter = LetterSize(page);
+            for (int i = 0; i < chips.Count; i++)
+            {
+                PageFind c = chips[i];
+                List<StackSection>? parts = ChipStacks.Split(ink, page.Width, page.Height, c.X, c.Y, c.Width, c.Height, letter);
+                if (parts == null)
+                {
+                    result.Add(c);
+                    continue;
+                }
+
+                for (int k = 0; k < parts.Count; k++)
+                {
+                    StackSection s = parts[k];
+                    bool had = false;
+                    for (int j = 0; j < seen.Count && !had; j++)
+                    {
+                        had = Math.Abs(seen[j].X - s.X) <= 6 && Math.Abs(seen[j].Y - s.Y) <= 6
+                            && Math.Abs(seen[j].Width - s.Width) <= 8 && Math.Abs(seen[j].Height - s.Height) <= 8;
+                    }
+
+                    if (had)
+                    {
+                        continue;
+                    }
+
+                    seen.Add(s);
+                    PageFind p = new PageFind { Kind = "chip", X = s.X, Y = s.Y, Width = s.Width, Height = s.Height, Score = c.Score };
+                    (string raw, string? typ) = TypeOf(p, chipIds);
+                    p.TypeText = raw;
+                    p.TypeId = typ;
+                    // the code written across the inside of the part wins; a chip that stands alone has
+                    // its code over its box, where the code boxes of the detector are tried
+                    if (!SetCodeWrittenInside(p, letter))
+                    {
+                        SetCode(p, codeBoxes);
+                    }
+
+                    result.Add(p);
+                }
+            }
+
+            return result;
+        }
+
+        /// <summary>
+        /// Reads the position code written across the inside of one part of a chip column ("26A", its
+        /// digits and letter often touching). The rows of the part where the writing fills a good share of
+        /// the inner width are taken as bands, each band of about one letter's height is read with the
+        /// sliding window (<see cref="Slide"/>), and the surest reading above the code floor is set.
+        /// </summary>
+        /// <returns>
+        /// True when a code was set.
+        /// </returns>
+        private bool SetCodeWrittenInside(PageFind p, double letter)
+        {
+            int w = page.Width;
+            int x0 = p.X + 6;
+            int x1 = p.X + p.Width - 7;
+            int y0 = p.Y + 4;
+            int y1 = p.Y + p.Height - 5;
+            int inner = x1 - x0 + 1;
+            if (inner < 16 || y1 <= y0)
+            {
+                return false;
+            }
+
+            string? best = null;
+            double bestSc = double.NegativeInfinity;
+            int from = -1;
+            for (int r = y0; r <= y1 + 1; r++)
+            {
+                int n = 0;
+                if (r <= y1)
+                {
+                    int at = r * w;
+                    for (int cx = x0; cx <= x1; cx++)
+                    {
+                        if (ink[at + cx] != 0)
+                        {
+                            n++;
+                        }
+                    }
+                }
+
+                // a row of the code: ink over a quarter of the inner width or more (a pin name at one
+                // side, or the slanted line of a driver, fills less)
+                if (n >= 0.25 * inner)
+                {
+                    if (from < 0)
+                    {
+                        from = r;
+                    }
+
+                    continue;
+                }
+
+                if (from < 0)
+                {
+                    continue;
+                }
+
+                int bandH = r - from;
+                int top = from;
+                from = -1;
+                if (bandH < 0.6 * letter || bandH > 1.8 * letter)
+                {
+                    continue;
+                }
+
+                // the band's writing from its first to its last inked column
+                int bx0 = int.MaxValue;
+                int bx1 = int.MinValue;
+                for (int cx = x0; cx <= x1; cx++)
+                {
+                    bool any = false;
+                    for (int rr = top; rr < top + bandH && !any; rr++)
+                    {
+                        any = ink[(rr * w) + cx] != 0;
+                    }
+
+                    if (any)
+                    {
+                        bx0 = Math.Min(bx0, cx);
+                        bx1 = Math.Max(bx1, cx);
+                    }
+                }
+
+                (string? code, double sc) = Slide(new double[] { bx0, top, bx1 - bx0 + 1, bandH });
+                if (code != null && sc > bestSc)
+                {
+                    best = code;
+                    bestSc = sc;
+                }
+            }
+
+            if (best == null || bestSc <= CodeFloor)
+            {
+                return false;
+            }
+
+            p.Code = best;
+            p.CodeScore = Math.Round(bestSc, 3);
+            return true;
         }
 
         private static bool IsCell(PageFind b, List<PageFind> bigc)

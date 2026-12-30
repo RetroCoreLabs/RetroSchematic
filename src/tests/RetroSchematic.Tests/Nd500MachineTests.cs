@@ -114,6 +114,15 @@ namespace RetroSchematic.Tests
             Assert.That(PageAnalyser.RangeOf(BoardGrid.Nd500).ToString(), Is.EqualTo("1-34 ABCDEFGH"));
             // the fixed range and the board type file say the same
             Assert.That(Nd500().CodeRangeFor(null, null), Is.EqualTo(PageAnalyser.RangeOf(BoardGrid.Nd500)));
+
+            // the ND-500 drawings draw chips in columns, one part per chip: the board type says so, and
+            // the range handed to the page reader carries it; the older machines' types do not
+            Assert.That(Nd500().StackedChips, Is.True);
+            Assert.That(Nd500().CodeRangeFor(null, null)!.StackedChips, Is.True);
+            Assert.That(BoardTemplate.Find(Catalog, "nd100-card")!.CodeRangeFor(null, null)!.StackedChips, Is.False);
+            Assert.That(BoardTemplate.Find(Catalog, "nord10-card")!.StackedChips, Is.False);
+            Assert.That(PageAnalyser.RangeOf(BoardGrid.Nd100).StackedChips, Is.False);
+            Assert.That(PageAnalyser.RangeOf(BoardGrid.Nord10).StackedChips, Is.False);
         }
 
         [Test]

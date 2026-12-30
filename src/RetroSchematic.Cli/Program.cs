@@ -45,6 +45,10 @@ namespace RetroSchematic.Cli
             "retroschematic pin-owners <sheet> <source> <chips.json>  store on every pin number box which chip it stands at\n" +
             "retroschematic pin-checks <sheet>                       ask about pin numbers that differ from the same place on the other chips of\n" +
             "    their type, or whose role does not fit where they stand; never changes a number; saves the sheet\n" +
+            "retroschematic analyse-page <sheet> <source> [--scale <n>]  print what the page analyser finds on one original page (source:\n" +
+            "    its number, 1 = first): a head line, one line per symbol found (kind, box in the page's pixels, score, position\n" +
+            "    code, type), one per word read and one per word read with the page made larger (small word), tabs between\n" +
+            "    the fields; nothing is stored\n" +
             "retroschematic premark-boxes <sheet>                     run the chip finder on every original page and store the\n" +
             "    chip and gate boxes of each kind the page has none of yet, as not checked; boxes already there and\n" +
             "    their verdicts are kept (docs/CARD-LIBRARY.md, \"Checking the chip boxes\")\n" +
@@ -397,6 +401,8 @@ namespace RetroSchematic.Cli
                         return ReadTextBoxes(args, netlist);
                     case "premark-boxes":
                         return PremarkBoxes(args[1], netlist);
+                    case "analyse-page":
+                        return AnalysePage(args, netlist);
                     case "place-checked":
                         return PlaceChecked(args[1], netlist);
                     case "read-wires":
@@ -895,6 +901,68 @@ namespace RetroSchematic.Cli
             }
             e.Save(args[1]);
             Console.WriteLine($"Wrote {args[1]}: {ReviewBoxes.Summary(e.Root, ReviewBoxes.KindPin)}; {ReviewBoxes.Summary(e.Root, ReviewBoxes.KindCode)}; {chips} chip and gate boxes got a code and type read");
+            return 0;
+        }
+
+        // analyse-page <sheet> <source>: what the page analyser finds on one original page, as text with tabs between
+        // the fields: a head line, then one line per find (symbol) and one per word read. Nothing is stored. For
+        // looking at what the readers make of a page before their finds are used (the MCP tool analyse_page gives the
+        // finds as sentences and keeps the analysis; this gives every number, and the words too).
+        private static int AnalysePage(string[] args, Netlist netlist)
+        {
+            double smallScale = PageAnalyser.PartsListScale;
+            bool scaleGiven = args.Length == 5 && args[3] == "--scale"
+                && double.TryParse(args[4], NumberStyles.Float, CultureInfo.InvariantCulture, out smallScale) && smallScale >= 1 && smallScale <= 4;
+            if ((args.Length != 3 && !scaleGiven) || !int.TryParse(args[2], NumberStyles.None, CultureInfo.InvariantCulture, out int source))
+            {
+                Console.Error.Write(Help);
+                return 2;
+            }
+            string? cat = ChipCatalog.FindForSheet(args[1]);
+            ChipCatalog? catalog = cat == null ? null : new ChipCatalog(cat);
+            System.Collections.Generic.HashSet<string> ids = new(StringComparer.Ordinal);
+            if (catalog != null)
+                ids.UnionWith(catalog.Types());
+            CodeRange range = BoardTemplate.CodeRangeOf(cat, netlist)
+                ?? PageAnalyser.RangeOf(PageAnalyser.GridOf(netlist.Sheet.Bus));
+            SheetEditor e = new(netlist, catalog) { Files = SheetAttachments.Load(args[1]) };
+            byte[] picture;
+            try
+            {
+                picture = e.SourcePicture(source, 300, out _);
+            }
+            catch (SheetEditException ex)
+            {
+                Console.Error.WriteLine($"{args[1]}: source {source}: {ex.Message}");
+                return 1;
+            }
+            using PageAnalyser analyser = new(PageAnalyser.DefaultModelsDir);
+            PageAnalysis a = analyser.Analyse(GreyImage.FromEncoded(picture), range, ids, null, catalog);
+            Console.WriteLine(string.Create(CultureInfo.InvariantCulture,
+                $"page\tstyle {(a.Style == PageStyle.Cad ? "cad" : "hand")}\tdetector {a.Detector}\tscale {a.Scale:0.###}\tletter size {a.LetterSize:0.#}\tturned {a.TurnCw}\tfinds {a.Finds.Count}\twords {a.Words.Count}"));
+            Console.WriteLine("kind\tx\ty\twidth\theight\tscore\tcode\tcode score\ttype read\ttype\tgate");
+            for (int i = 0; i < a.Finds.Count; i++)
+            {
+                PageFind f = a.Finds[i];
+                Console.WriteLine(string.Create(CultureInfo.InvariantCulture,
+                    $"{f.Kind}\t{f.X}\t{f.Y}\t{f.Width}\t{f.Height}\t{f.Score:0.###}\t{f.Code}{(f.CodeFromColumn ? " (column)" : "")}\t{f.CodeScore:0.###}\t{f.TypeText}\t{f.TypeId}\t{f.GateKind}"));
+            }
+            for (int i = 0; i < a.Words.Count; i++)
+            {
+                PageFind w = a.Words[i];
+                Console.WriteLine(string.Create(CultureInfo.InvariantCulture, $"word\t{w.X}\t{w.Y}\t{w.Width}\t{w.Height}\t{w.Score:0.###}\t\t\t{w.TypeText}\t\t"));
+            }
+            // the words read once more with the page made larger, as the parts list reading does for text
+            // written in a smaller hand than the signal names (kind "small word")
+            if (a.TurnCw == 0)
+            {
+                System.Collections.Generic.List<PageFind> small = analyser.WordsAtLargerScale(GreyImage.FromEncoded(picture), range, a.Scale, smallScale);
+                for (int i = 0; i < small.Count; i++)
+                {
+                    PageFind w = small[i];
+                    Console.WriteLine(string.Create(CultureInfo.InvariantCulture, $"small word\t{w.X}\t{w.Y}\t{w.Width}\t{w.Height}\t{w.Score:0.###}\t\t\t{w.TypeText}\t\t"));
+                }
+            }
             return 0;
         }
 
