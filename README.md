@@ -139,7 +139,7 @@ silicon) from a tag by `.github/workflows/release.yml`. Downloads are on the
   and B plugs, and card 3207's A and B plugs and SCSI socket (`src/catalog/connectors/`).
 - **Tests:** 1896, all passing (run 2026-12-02): 1791 for the libraries, 105 for the window. Run
   them with the command in Quick start. Known test problems are in `src/docs/BUGS.md`.
-- **Board types:** NORD-10 and ND-100 card grids (`src/catalog/boards/`), used to place chip
+- **Board types:** NORD-10, ND-100 and ND-500 card grids (`src/catalog/boards/`), used to place chip
   boxes and edge-finger labels on the photos.
 - **Outstanding work** (Verilog export, more cards,
   smaller downloads, a macOS app bundle) is in

@@ -182,19 +182,20 @@ namespace RetroSchematic.Model
 
         /// <summary>
         /// The ND machine name for the catalogue's "ndSystem" code: "10" is NORD-10, "100" is
-        /// ND-100. Other machines are not sheet machines yet and give null.
+        /// ND-100, "500" is ND-500. Other machines are not sheet machines yet and give null.
         /// </summary>
         /// <param name="code">
         /// The catalogue's code.
         /// </param>
         /// <returns>
-        /// NORD-10, ND-100 or null.
+        /// NORD-10, ND-100, ND-500 or null.
         /// </returns>
         public static string? MachineName(string? code)
             => code switch
             {
                 "10" => "NORD-10",
                 "100" => "ND-100",
+                "500" => "ND-500",
                 _ => null,
             };
 

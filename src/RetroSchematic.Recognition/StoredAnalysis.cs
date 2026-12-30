@@ -99,7 +99,7 @@ namespace RetroSchematic.Recognition
         /// A model file cannot be read.
         /// </exception>
         public static AnalysisKey KeyFor(byte[] picture, int? dpi, BoardGrid board, PageStyle? style, IReadOnlyCollection<string> chipIds, string modelsDir, double threshold, bool findTurn)
-            => KeyFor(picture, dpi, board == BoardGrid.Nd100 ? "nd-100" : "nord-10", style, chipIds, modelsDir, threshold, findTurn);
+            => KeyFor(picture, dpi, board == BoardGrid.Nd100 ? "nd-100" : board == BoardGrid.Nd500 ? "nd-500" : "nord-10", style, chipIds, modelsDir, threshold, findTurn);
 
         /// <summary>
         /// The key of a run that reads codes in a range from a board type file.

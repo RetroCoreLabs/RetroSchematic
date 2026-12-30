@@ -36,6 +36,7 @@ namespace RetroSchematic.Tests
             StringBuilder failed = new();
             int nd100 = 0;
             int nord10 = 0;
+            int nd500 = 0;
             string sep = Path.DirectorySeparatorChar.ToString();
             for (int i = 0; i < cards.Count; i++)
             {
@@ -53,6 +54,21 @@ namespace RetroSchematic.Tests
                     // every NORD-10 card file is a card of the drawings book: its pages are in it
                     Assert.That(cards[i].Facts.OriginalPages, Is.EqualTo(CardHas.InFile), cards[i].File);
                 }
+                if (cards[i].File.Contains(sep + "nd-500" + sep))
+                {
+                    nd500++;
+                    // An ND-500 card file is one board of the ND-500 CPU crate. ND gave several boards the same
+                    // card number, so the part number tells them apart: every file has it and is named by it.
+                    Assert.That(n.Board?.PartNumber, Is.Not.Null.And.Not.Empty, cards[i].File);
+                    Assert.That(Path.GetFileName(cards[i].File), Does.StartWith(n.Board!.PartNumber + "-" + n.Sheet.Id + "-"), cards[i].File);
+                    Assert.That(n.Board.NdSystem, Is.EqualTo("ND-500"), cards[i].File);
+                    Assert.That(n.Sheet.Bus, Is.EqualTo(MachineBus.Nd500), cards[i].File);
+                    Assert.That((n.Sources?.Count ?? 0) > 0 || n.Board.FactSources != null, Is.True, cards[i].File + " has pages or catalogue facts");
+                    // The I/O section is what a card does on the NORD-10 or ND-100 bus (IOX addresses, registers,
+                    // DMA). An ND-500 CPU board is not on that bus, and nothing is read off its drawing yet, so it
+                    // has no I/O section to demand (2026-12-30).
+                    continue;
+                }
                 Assert.That(cards[i].Facts.IoDescribed, Is.True, cards[i].File + " has an I/O section");
             }
             Assert.That(failed.ToString(), Is.Empty);
@@ -60,6 +76,8 @@ namespace RetroSchematic.Tests
             // cards from the drawings book (2A50 among them)
             Assert.That(nd100, Is.EqualTo(34));
             Assert.That(nord10, Is.EqualTo(166));
+            // 2026-12-30: 30 ND-500 boards with a drawing of their own and 17 more from the ND PCB catalogue
+            Assert.That(nd500, Is.EqualTo(47));
         }
 
         // the CPU cards carry the console terminal (300-307) and the real-time clock (10-13) as

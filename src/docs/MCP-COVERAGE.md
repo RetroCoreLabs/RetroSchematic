@@ -58,7 +58,7 @@ same pins, and `ReadFrom` still says which file they come from.
 
 | Window function | MCP tool |
 |---|---|
-| File > New sheet (NORD-10 card, ND-100 card, bus not known) | `new_sheet` |
+| File > New sheet (NORD-10 card, ND-100 card, ND-500 card, bus not known) | `new_sheet` |
 | File > Open sheet | `open_sheet` (read-only unless `edit`) |
 | Import card section of the right panel (the recipe's steps, done / open / not built, a button per step) | `import_steps` reads it; each step's button is a `ui.*` command run with `ui_run` |
 | File > Recent sheets | not a tool: it is the window user's own list of files. `list_cards` gives every card file |
@@ -142,6 +142,8 @@ same pins, and `ReadFrom` still says which file they come from.
 | `check <sheet>` | `check_sheet` (same `SheetCheck`; the command now also fails on a problem) |
 | `stats <sheet>` | `page_stats` (wire length, pieces and crossings per drawn page) |
 | `pack <sheet.rsc> <sheet.rsx>` | `open_sheet`, then `save_sheet` with a `.rsx` path |
+| `new-card <out.rsc> <id> <machine> <title>` | `new_sheet`, then `save_sheet` with the path |
+| `add-pages <sheet> <drawing.pdf> [first-last]` | no MCP tool draws a whole PDF into a card; `add_source` adds one page, linked or held |
 | `import-board <sheet> <pcb.json> [number] [--links]` | `import_board_from_catalogue` (`links`), then `save_sheet` |
 | `card <sheet> <facts.json>` | `set_card_facts`, then `save_sheet` |
 | `render <sheet> <out.svg> ...` | `export_svg` (same `SheetRender`) |

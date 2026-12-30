@@ -144,17 +144,18 @@ namespace RetroSchematic.Model
         /// The bus.
         /// </param>
         /// <returns>
-        /// NORD-10, ND-100 or unknown.
+        /// NORD-10, ND-100, ND-500 or unknown.
         /// </returns>
         public static string BusWord(MachineBus bus) => bus switch
         {
             MachineBus.Nord10 => "NORD-10",
             MachineBus.Nd100 => "ND-100",
+            MachineBus.Nd500 => "ND-500",
             _ => "unknown",
         };
 
         /// <summary>
-        /// Reads a bus name: nd-100 (also ND-110, ND-120, NORD-100) or nord-10.
+        /// Reads a bus name: nd-100 (also ND-110, ND-120, NORD-100), nord-10 or nd-500.
         /// </summary>
         /// <param name="text">
         /// The name.
@@ -163,7 +164,7 @@ namespace RetroSchematic.Model
         /// The bus.
         /// </param>
         /// <returns>
-        /// True when it is one of the two.
+        /// True when it is one of the three.
         /// </returns>
         public static bool TryParseBus(string text, out MachineBus bus)
         {
@@ -176,6 +177,11 @@ namespace RetroSchematic.Model
             if (t == "nd-100" || t == "nd100" || t == "nord-100" || t == "nd-110" || t == "nd-120")
             {
                 bus = MachineBus.Nd100;
+                return true;
+            }
+            if (t == "nd-500" || t == "nd500")
+            {
+                bus = MachineBus.Nd500;
                 return true;
             }
             bus = MachineBus.Unknown;

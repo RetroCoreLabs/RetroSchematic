@@ -112,7 +112,7 @@ namespace RetroSchematic.Desktop.Controls
             // the board facts
             _root.Children.Add(Header("Board"));
             BoardSection b = n.Board ?? new BoardSection();
-            _system = new ComboBox { ItemsSource = new[] { "not known", "NORD-10", "ND-100" }, SelectedItem = b.NdSystem ?? "not known", MinWidth = 160 };
+            _system = new ComboBox { ItemsSource = new[] { "not known", "NORD-10", "ND-100", "ND-500" }, SelectedItem = b.NdSystem ?? "not known", MinWidth = 160 };
             _card = Field(b.Number, "e.g. 1050");
             _number = Field(b.PartNumber, "e.g. 322049");
             _title = Field(b.Title, "e.g. Synchronous Modem Buffer");
@@ -144,7 +144,9 @@ namespace RetroSchematic.Desktop.Controls
 
             // the connectors
             _root.Children.Add(Header("Connectors"));
-            _root.Children.Add(Note(n.Sheet.Bus == MachineBus.Nd100
+            _root.Children.Add(Note(n.Sheet.Bus == MachineBus.Nd500
+                ? "ND-500: plugs A, B, C and D, each its own entry (P.A, P.B, P.C, P.D), rows a/b/c x 32 pins. What each pin carries is not in the bus catalogue yet."
+                : n.Sheet.Bus == MachineBus.Nd100
                 ? "ND-100: plugs A, B and C, each its own entry (P.A, P.B, P.C), rows a/b/c x 32 pins (DIN 41612). C is the ND-100 bus; A and B are card specific or not used."
                 : "NORD-10: one backplane connector (P, pins 0-99, no letter needed) and a front connector (F) if the card has one."));
             for (int i = 0; n.Connectors != null && i < n.Connectors.Count; i++)

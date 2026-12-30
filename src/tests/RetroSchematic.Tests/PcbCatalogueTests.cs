@@ -44,7 +44,7 @@ namespace RetroSchematic.Tests
               { "type": "component_side", "filename": "322049-Component Side - PCB Version I new.jpg", "version": "I", "variant": "new", "caption": "Component side, PCB version I, new", "source": "nd-322049-1.jpg" },
               { "type": "other", "filename": "box.jpg" } ],
             "sourceUrl": "http://norsk-data.com/hardware/nd-10/nd-322049.html", "folder": "322049" },
-          { "number": "1050", "partNumber": "322999", "title": "Another board", "ndSystem": "500", "specifications": { "size": "", "layers": 4 }, "images": [], "folder": "322999" }
+          { "number": "1050", "partNumber": "322999", "title": "Another board", "ndSystem": "5000", "specifications": { "size": "", "layers": 4 }, "images": [], "folder": "322999" }
         ] }
         """;
 
@@ -84,7 +84,9 @@ namespace RetroSchematic.Tests
             Assert.That(PcbCatalogue.SwitchPosition("no position here"), Is.Null);
             Assert.That(PcbCatalogue.MachineName("10"), Is.EqualTo("NORD-10"));
             Assert.That(PcbCatalogue.MachineName("100"), Is.EqualTo("ND-100"));
-            Assert.That(PcbCatalogue.MachineName("500"), Is.Null);
+            // 2026-12-30: the ND-500 became a sheet machine (Nd500MachineTests); the ND-5000 is not one
+            Assert.That(PcbCatalogue.MachineName("500"), Is.EqualTo("ND-500"));
+            Assert.That(PcbCatalogue.MachineName("5000"), Is.Null);
             BoardSize s = PcbCatalogue.ParseSize("156 x 149 mm")!;
             Assert.That(s.WidthMm, Is.EqualTo(156));
             Assert.That(s.HeightMm, Is.EqualTo(149));
@@ -124,8 +126,9 @@ namespace RetroSchematic.Tests
             Assert.That(e.Photos, Has.Count.EqualTo(3), "only component and solder side pictures");
 
             CatalogueEntry other = c.Find("322999")[0];
-            Assert.That(other.Board.NdSystem, Is.Null, "ND-500 is not a sheet machine");
-            Assert.That(other.CatalogueSystem, Is.EqualTo("500"));
+            // the example was an ND-500 board until 2026-12-30, when the ND-500 became a sheet machine
+            Assert.That(other.Board.NdSystem, Is.Null, "ND-5000 is not a sheet machine");
+            Assert.That(other.CatalogueSystem, Is.EqualTo("5000"));
             Assert.That(other.Board.Specifications!.Size, Is.Null);
         }
 
@@ -183,6 +186,42 @@ namespace RetroSchematic.Tests
             Assert.That(e.Root.Board!.PartNumber, Is.Null);
             Assert.That(e.Root.Photos, Is.Null);
             Assert.That(e.Root.Switches![1].MoreSources, Is.Null);
+        }
+
+        /// <summary>
+        /// Two photos of one board with the same side, print version and variant (two boards of
+        /// that version were photographed: 324159 in the real catalogue) are both imported, each
+        /// under its own name: the name of its picture on the catalogue's page is added.
+        /// </summary>
+        [Test]
+        public void Import_TwoPhotosOfOneVersionAndVariant_GetDifferentNames()
+        {
+            string dir = Path.Combine(_dir, "twice");
+            Directory.CreateDirectory(Path.Combine(dir, "324159"));
+            File.WriteAllText(Path.Combine(dir, "pcb.json"), """
+            { "pcbs": [
+              { "number": "5402", "partNumber": "324159", "title": "N-570 8K CS RAM", "ndSystem": "500", "specifications": { "size": "405 x 280 mm", "layers": 4 },
+                "images": [
+                  { "type": "component_side", "filename": "a.jpg", "version": "A", "variant": "IMS1423", "caption": "one board", "source": "nd-324159-A5.jpg" },
+                  { "type": "component_side", "filename": "b.jpg", "version": "A", "variant": "IMS1423", "caption": "another board", "source": "nd-324159-A1.jpg" },
+                  { "type": "component_side", "filename": "c.jpg", "version": "A", "variant": "TMM2068", "caption": "a third", "source": "nd-324159-A3.jpg" } ],
+                "sourceUrl": "http://norsk-data.com/hardware/nd-500/nd-324159.html", "folder": "324159" }
+            ] }
+            """, new UTF8Encoding(false));
+            File.WriteAllBytes(Path.Combine(dir, "324159", "a.jpg"), new byte[] { 0xFF, 0xD8, 1, 0xFF, 0xD9 });
+            File.WriteAllBytes(Path.Combine(dir, "324159", "b.jpg"), new byte[] { 0xFF, 0xD8, 2, 0xFF, 0xD9 });
+            File.WriteAllBytes(Path.Combine(dir, "324159", "c.jpg"), new byte[] { 0xFF, 0xD8, 3, 0xFF, 0xD9 });
+            CatalogueEntry entry = PcbCatalogue.Load(Path.Combine(dir, "pcb.json")).Find("324159")[0];
+            SheetEditor e = new(SheetEditor.NewSheet("5402", "test", MachineBus.Nd500), null) { ReadOnly = false };
+
+            e.ImportFromCatalogue(entry, null);
+            Assert.That(e.Root.Board!.NdSystem, Is.EqualTo("ND-500"));
+            Assert.That(e.Root.Photos, Has.Count.EqualTo(3));
+            Assert.That(e.Root.Photos![0].File, Is.EqualTo("photos/324159-component-side-A-IMS1423-nd-324159-A5.jpg"));
+            Assert.That(e.Root.Photos[1].File, Is.EqualTo("photos/324159-component-side-A-IMS1423-nd-324159-A1.jpg"));
+            Assert.That(e.Root.Photos[2].File, Is.EqualTo("photos/324159-component-side-A-TMM2068.jpg"), "a name nobody shares stays as it was");
+            Assert.That(e.Files.Read(e.Root.Photos[0].File)![2], Is.EqualTo(1));
+            Assert.That(e.Files.Read(e.Root.Photos[1].File)![2], Is.EqualTo(2));
         }
 
         /// <summary>

@@ -22,6 +22,11 @@ public enum BoardGrid
     /// ND-100 card: numbers 1-29, letters A-H and J (no I).
     /// </summary>
     Nd100,
+
+    /// <summary>
+    /// ND-500 card: numbers 1-34, letters A-H (printed on the board, catalog/boards/nd500-card.json).
+    /// </summary>
+    Nd500,
 }
 
 /// <summary>

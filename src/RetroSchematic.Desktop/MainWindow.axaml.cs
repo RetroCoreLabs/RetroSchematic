@@ -920,7 +920,12 @@ namespace RetroSchematic.Desktop
         private void OnNew(object? sender, RoutedEventArgs e) => NewSheet();
 
         private void OnNewForBus(object? sender, RoutedEventArgs e)
-            => NewSheet((sender as MenuItem)?.Tag as string == "nd-100" ? MachineBus.Nd100 : MachineBus.Nord10);
+            => NewSheet(((sender as MenuItem)?.Tag as string) switch
+            {
+                "nd-100" => MachineBus.Nd100,
+                "nd-500" => MachineBus.Nd500,
+                _ => MachineBus.Nord10,
+            });
 
         private async void OnOpen(object? sender, RoutedEventArgs e)
         {

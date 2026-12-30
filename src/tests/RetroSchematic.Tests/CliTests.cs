@@ -68,6 +68,55 @@ namespace RetroSchematic.Tests
             Assert.That(output, Does.Contain("wholeCard.longHop = 3000 drawing units (default 3000)"));
         }
 
+        // new-card makes an empty card for a machine, add-pages draws a PDF's pages into it: the
+        // start of a card whose drawing is a PDF of its own (the ND-500 cards)
+        [Test]
+        public void NewCard_ThenAddPages_MakesACardWithItsOriginalPages()
+        {
+            string dir = _out + "-dir";
+            if (Directory.Exists(dir))
+                Directory.Delete(dir, true);
+            Directory.CreateDirectory(dir);
+            try
+            {
+                string card = Path.Combine(dir, "324305-5105-cache-module.rsc");
+                string pdf = Path.Combine(dir, "ND-324305-E1-EN.pdf");
+                File.WriteAllBytes(pdf, BoardFileTests.TinyPdf(2));
+                Assert.That(Run(out string output, out string error, "new-card", card, "5105", "nd-500", "CACHE MODULE", "--source", "ND-324305-E1-EN.pdf", "--note", "a note",
+                    "--part", "324305", "ND-324305-E1-EN.pdf"), Is.EqualTo(0), error);
+                Assert.That(output, Does.Contain("card 5105, ND-500"));
+                Netlist n = NetlistReader.ReadFile(card);
+                Assert.That((n.Sheet.Id, n.Sheet.Title, n.Sheet.Machine, n.Sheet.Bus), Is.EqualTo(("5105", "CACHE MODULE", "ND-500", (MachineBus?)MachineBus.Nd500)));
+                Assert.That((n.Sheet.Source!.Document, n.Sheet.Note), Is.EqualTo(("ND-324305-E1-EN.pdf", "a note")));
+                Assert.That((n.Board!.Number, n.Board.PartNumber, n.Board.Title, n.Board.NdSystem), Is.EqualTo(("5105", "324305", "CACHE MODULE", "ND-500")));
+                Assert.That(n.Board.FactSources!["partNumber"].Document, Is.EqualTo("ND-324305-E1-EN.pdf"));
+                Assert.That(n.Board.FactSources["ndSystem"].Confidence, Is.EqualTo(Confidence.Inferred), "the title block does not print the machine");
+
+                // the file is there: refused, and left as it is
+                Assert.That(Run(out _, out error, "new-card", card, "1", "nd-100", "other"), Is.EqualTo(1));
+                Assert.That(error, Does.Contain("is there already"));
+                Assert.That(NetlistReader.ReadFile(card).Sheet.Id, Is.EqualTo("5105"));
+                Assert.That(Run(out _, out error, "new-card", Path.Combine(dir, "x.rsc"), "1", "vme", "t"), Is.EqualTo(2));
+                Assert.That(error, Does.Contain("nord-10, nd-100, nd-500 or unknown"));
+
+                Assert.That(Run(out output, out error, "add-pages", card, pdf, "2-2", "--note", "Scan by a test"), Is.EqualTo(0), error);
+                Assert.That(output, Does.Contain("ND-324305-E1-EN-p-02.png"));
+                n = NetlistReader.ReadFile(card);
+                Assert.That(n.Sources!, Has.Count.EqualTo(1));
+                Assert.That((n.Sources![0].Original!.File, n.Sources[0].Original!.PdfPage, n.Sources[0].Note), Is.EqualTo(("ND-324305-E1-EN.pdf", (int?)2, "Scan by a test")));
+                Assert.That(File.Exists(Path.Combine(dir, "324305-5105-cache-module-files", "sources", "ND-324305-E1-EN-p-02.png")), Is.True);
+                // a page the PDF does not have: exit 1, the card as it was
+                Assert.That(Run(out _, out error, "add-pages", card, pdf, "3-4"), Is.EqualTo(1));
+                Assert.That(error, Does.Contain("has 2 pages"));
+                Assert.That(NetlistReader.ReadFile(card).Sources!, Has.Count.EqualTo(1));
+                Assert.That(Run(out _, out _, "add-pages", card), Is.EqualTo(2));
+            }
+            finally
+            {
+                Directory.Delete(dir, true);
+            }
+        }
+
         [Test]
         public void Simulate_WritesJsonPerStep_AndAVcdFile()
         {

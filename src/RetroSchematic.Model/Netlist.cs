@@ -939,7 +939,7 @@ namespace RetroSchematic.Model
     }
 
     /// <summary>
-    /// The machine bus a card is for. Written in the file as nord-10, nd-100 or unknown.
+    /// The machine bus a card is for. Written in the file as nord-10, nd-100, nd-500 or unknown.
     /// </summary>
     public enum MachineBus
     {
@@ -960,6 +960,13 @@ namespace RetroSchematic.Model
         /// </summary>
         [System.Text.Json.Serialization.JsonStringEnumMemberName("nd-100")]
         Nd100,
+
+        /// <summary>
+        /// The ND-500 CPU crate: module plugs A, B, C and D (rows a, b, c). Added last, so the
+        /// numbers of the older values stay what they were.
+        /// </summary>
+        [System.Text.Json.Serialization.JsonStringEnumMemberName("nd-500")]
+        Nd500,
     }
 
     /// <summary>

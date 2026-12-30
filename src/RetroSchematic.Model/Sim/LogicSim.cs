@@ -297,7 +297,7 @@ namespace RetroSchematic.Model
         public string ChooseBus(MachineBus bus)
         {
             if (bus == MachineBus.Unknown)
-                throw new ArgumentException("Name the bus: nd-100 or nord-10.", nameof(bus));
+                throw new ArgumentException("Name the bus: nd-100, nord-10 or nd-500.", nameof(bus));
             return ChooseBus(BusCatalog.Load(_catalog?.Folder, bus));
         }
 
@@ -317,7 +317,7 @@ namespace RetroSchematic.Model
         {
             MachineBus bus = catalog.Bus;
             if (bus == MachineBus.Unknown)
-                throw new ArgumentException("Name the bus: nd-100 or nord-10.", nameof(catalog));
+                throw new ArgumentException("Name the bus: nd-100, nord-10 or nd-500.", nameof(catalog));
             MachineBus? sheetBus = _sheet.Sheet.Bus;
             if (sheetBus != null && sheetBus != MachineBus.Unknown && sheetBus != bus)
                 throw new ArgumentException("The sheet is for the " + SimBus.BusWord(sheetBus.Value) + " bus (its bus field), not " + SimBus.BusWord(bus) + ".", nameof(catalog));

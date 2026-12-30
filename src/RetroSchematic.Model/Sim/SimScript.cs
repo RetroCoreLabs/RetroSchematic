@@ -510,6 +510,9 @@ namespace RetroSchematic.Model
         /// </returns>
         public static string NoCycle(MachineBus bus, string kind)
         {
+            // IOX is a cycle of the NORD-10 and ND-100 I/O buses; the ND-500 CPU crate has none
+            if (bus == MachineBus.Nd500)
+                return "the ND-500 CPU crate has no IOX cycle (IOX belongs to the NORD-10 and ND-100 I/O buses), and no signal catalogue for the crate's backplane is written yet. Drive the lines yourself with set and pulse.";
             string doc = bus == MachineBus.Nord10 ? "ND-06.004.01 NORD-10 Input/Output System, printed pages 6-1 to 6-3" : "ND-06.016.01, printed pages III-2-7 to III-2-10";
             return "the " + SimBus.BusWord(bus) + " bus catalogue file holds no IOX " + kind + " cycle (its cycles entry is missing), and the simulator does not make one up; the cycle comes from " + doc
                 + " (docs/BUS-SIGNALS.md). Drive the lines yourself with set BA = ..., set BD = ... and pulse.";

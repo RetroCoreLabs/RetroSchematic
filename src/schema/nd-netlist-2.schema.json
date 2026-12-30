@@ -60,6 +60,7 @@
           "enum": [
             "nord-10",
             "nd-100",
+            "nd-500",
             "unknown"
           ]
         },
@@ -272,7 +273,8 @@
         "ndSystem": {
           "enum": [
             "NORD-10",
-            "ND-100"
+            "ND-100",
+            "ND-500"
           ],
           "description": "The ND machine the card plugs into."
         },

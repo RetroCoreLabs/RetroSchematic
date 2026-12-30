@@ -4,9 +4,11 @@
 // RetroCore Labs — https://github.com/RetroCoreLabs
 //
 
+using System;
 using System.IO;
 using PDFtoImage;
 using PDFtoImage.Exceptions;
+using SkiaSharp;
 
 namespace RetroSchematic.Render
 {
@@ -52,6 +54,55 @@ namespace RetroSchematic.Render
                 throw new IOException("The PDF page " + page + " cannot be drawn: " + e.Message, e);
             }
             return png.ToArray();
+        }
+
+        /// <summary>
+        /// Draws one page of a PDF as a PNG for keeping with a card: a page with no colour in it
+        /// (a scanned drawing) is stored with one grey value per point, which makes the file a
+        /// half to a third of the size; a page with colour is stored as <see cref="Render"/> gives it.
+        /// </summary>
+        /// <param name="pdf">
+        /// The PDF's bytes.
+        /// </param>
+        /// <param name="page">
+        /// The page, 1 = first.
+        /// </param>
+        /// <param name="dpi">
+        /// The resolution.
+        /// </param>
+        /// <returns>
+        /// The PNG's bytes.
+        /// </returns>
+        /// <exception cref="IOException">
+        /// The bytes are not a PDF that PDFium can open, or the page does not exist.
+        /// </exception>
+        public static byte[] RenderForKeeping(byte[] pdf, int page, int dpi)
+        {
+            byte[] png = Render(pdf, page, dpi);
+            using SKBitmap drawn = SKBitmap.Decode(png);
+            if (drawn == null || drawn.BytesPerPixel != 4)
+                return png;
+            ReadOnlySpan<byte> px = drawn.GetPixelSpan();
+            int count = drawn.Width * drawn.Height;
+            // the four bytes of a point are colour, colour, colour, cover in either byte order
+            for (int i = 0; i < count; i++)
+            {
+                int at = i * 4;
+                if (px[at] != px[at + 1] || px[at] != px[at + 2] || px[at + 3] != 255)
+                    return png;
+            }
+            using SKBitmap grey = new(new SKImageInfo(drawn.Width, drawn.Height, SKColorType.Gray8, SKAlphaType.Opaque));
+            Span<byte> g = grey.GetPixelSpan();
+            int stride = grey.RowBytes;
+            for (int y = 0; y < drawn.Height; y++)
+            {
+                int row = y * drawn.Width * 4;
+                int to = y * stride;
+                for (int x = 0; x < drawn.Width; x++)
+                    g[to + x] = px[row + (x * 4)];
+            }
+            using SKData data = grey.Encode(SKEncodedImageFormat.Png, 100);
+            return data.ToArray();
         }
 
         /// <summary>

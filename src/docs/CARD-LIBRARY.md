@@ -65,6 +65,14 @@ Something no source gives is written `unknown`. Never a guessed value.
   (the book's own scan resolution, so nothing is lost), black and white PNG. A page is about
   150-400 KB; the whole book is about 37 MB in 166 files.
 - Write `sheet` from the title block as printed. `sheet.source.document` names the PDF and page.
+- A card whose drawing is a PDF of its own (the ND-500 cards): `retroschematic new-card
+  <out.rsc> <id> <nord-10|nd-100|nd-500|unknown> <title> --source <text> --note <text>` makes
+  the file, and `retroschematic add-pages <card> <drawing.pdf> [first-last]` draws the pages into
+  `<card>-files/sources/` at 300 dpi and lists them, each with the PDF's name and page.
+- ND gave some ND-500 boards the same card number (5110 is both 324310 Cache Control and 324164
+  Memory Channel Control), so an ND-500 card file is named part number first:
+  `sheets/nd-500/324306-5106-sequencer.rsc`. Two files count as one card only when the card
+  number and the part number are both the same.
 
 ### 2. Board facts from the ND PCB catalogue
 
@@ -77,6 +85,9 @@ draw, so its photos are packed for the photo views. The board is found by part n
 boards share a part number (an NEC CCIS edition such as `322610NCCI`), the board whose photo
 folder is named the part number is taken, and the card note says the other exists. A card the
 catalogue lacks gets `board.number`, `board.title` and `board.ndSystem` by hand, and a note.
+`retroschematic new-card ... --part <part number> <document>` writes them when the card is made:
+card number, part number and title with the document's title block as their source, and the
+machine marked as inferred from the machine the card was made for.
 
 The catalogue writes a switch position row letter first (`E1`); our drawings write it column
 first (`1E`).

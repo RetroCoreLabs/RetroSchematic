@@ -237,11 +237,11 @@ namespace RetroSchematic.Model
                     }
                     if (n.Sheet.Bus == null || n.Sheet.Bus == MachineBus.Unknown)
                         continue;
-                    string key = CardKey(n);
+                    string key = FileKey(n);
                     if (cards.TryGetValue(key, out (string File, Netlist Sheet) had))
                     {
                         string keep = Path.GetFileName(had.File).Length <= Path.GetFileName(files[i]).Length ? had.File : files[i];
-                        note.Append("Card ").Append(key).Append(" is in two files; ").Append(Path.GetFileName(keep)).Append(" is used. ");
+                        note.Append("Card ").Append(CardKey(n)).Append(" is in two files; ").Append(Path.GetFileName(keep)).Append(" is used. ");
                         if (keep == had.File)
                             continue;
                     }
@@ -250,7 +250,7 @@ namespace RetroSchematic.Model
             }
             // the open sheet replaces its file: what is in memory is what is reported
             if (open != null && open.Sheet.Bus != null && open.Sheet.Bus != MachineBus.Unknown)
-                cards[CardKey(open)] = (openPath ?? "", open);
+                cards[FileKey(open)] = (openPath ?? "", open);
             List<string> ids = new(cards.Keys);
             ids.Sort(StringComparer.Ordinal);
             List<BusSignalUse> all = new();
@@ -272,6 +272,11 @@ namespace RetroSchematic.Model
         /// </returns>
         public static string CardKey(Netlist n)
             => string.IsNullOrWhiteSpace(n.Board?.Number) ? n.Sheet.Id : n.Board!.Number!;
+
+        // What tells two files of ONE card from two different boards: the card number and the board's part
+        // number. ND gave some ND-500 boards the same card number (5110 is both 324310 Cache Control and
+        // 324164 Memory Channel Control), so the card number alone would drop one of them as "in two files".
+        private static string FileKey(Netlist n) => CardKey(n) + "\n" + (n.Board?.PartNumber ?? "");
 
         /// <summary>
         /// Every backplane signal of one card.
@@ -361,7 +366,7 @@ namespace RetroSchematic.Model
             sb.Append("Made by RetroSchematic from the sheet files. For every backplane signal a card uses: the pin, and every chip pin the\n");
             sb.Append("signal reaches through the card's blocks, with what the pin does according to the chip catalogue. \"not catalogued\"\n");
             sb.Append("means the chip has no catalogue file yet; nothing is guessed.\n");
-            MachineBus[] order = { MachineBus.Nd100, MachineBus.Nord10, MachineBus.Unknown };
+            MachineBus[] order = { MachineBus.Nd100, MachineBus.Nord10, MachineBus.Nd500, MachineBus.Unknown };
             for (int b = 0; b < order.Length; b++)
             {
                 bool any = false;
@@ -369,7 +374,8 @@ namespace RetroSchematic.Model
                     any = uses[i].Bus == order[b];
                 if (!any)
                     continue;
-                sb.Append("\n## ").Append(order[b] == MachineBus.Nd100 ? "ND-100 bus (backplane plugs A, B and C)" : order[b] == MachineBus.Nord10 ? "NORD-10 bus (card-edge fingers)" : "Bus not known").Append("\n\n");
+                sb.Append("\n## ").Append(order[b] == MachineBus.Nd100 ? "ND-100 bus (backplane plugs A, B and C)" : order[b] == MachineBus.Nord10 ? "NORD-10 bus (card-edge fingers)"
+                    : order[b] == MachineBus.Nd500 ? "ND-500 CPU crate (backplane plugs A, B, C and D)" : "Bus not known").Append("\n\n");
                 // summary: signal x card
                 sb.Append("| Card | Signal | Pin | Bus catalogue | Driven by the card | Read by the card |\n|---|---|---|---|---|---|\n");
                 for (int i = 0; i < uses.Count; i++)

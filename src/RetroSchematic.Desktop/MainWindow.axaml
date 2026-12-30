@@ -26,6 +26,7 @@
           <MenuItem Header="_New sheet">
             <MenuItem Header="NORD-10 card" Tag="nord-10" x:Name="UiFileNewSheetNord10Card"/>
             <MenuItem Header="ND-100 card" Tag="nd-100" x:Name="UiFileNewSheetNd100Card"/>
+            <MenuItem Header="ND-500 card" Tag="nd-500" x:Name="UiFileNewSheetNd500Card"/>
             <MenuItem Header="Bus not known yet" x:Name="UiFileNewSheetBusNotKnownYet" HotKey="Ctrl+N" InputGesture="Ctrl+N"/>
           </MenuItem>
           <MenuItem Header="_Open sheet..." x:Name="UiFileOpenSheet" HotKey="Ctrl+O" InputGesture="Ctrl+O"/>

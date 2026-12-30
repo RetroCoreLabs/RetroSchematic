@@ -35,8 +35,8 @@ namespace RetroSchematic.Model
         public string? Title { get; set; }
 
         /// <summary>
-        /// The ND machine the card plugs into: "NORD-10" or "ND-100". (The catalogue writes
-        /// "10" and "100"; an import turns them into these names.)
+        /// The ND machine the card plugs into: "NORD-10", "ND-100" or "ND-500". (The catalogue
+        /// writes "10", "100" and "500"; an import turns them into these names.)
         /// </summary>
         public string? NdSystem { get; set; }
 

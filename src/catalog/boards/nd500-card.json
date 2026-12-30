@@ -1,0 +1,73 @@
+{
+  "id": "nd500-card",
+  "title": "ND-500 card, 405 x 280 mm",
+  "ndSystem": "ND-500",
+  "size": {
+    "widthMm": 405,
+    "heightMm": 280
+  },
+  "orientation": "The plug edge (the 405 mm side) at the top, component side up. x is mm from the left edge, y is mm from the plug edge. Seen this way plug A is at the left end and plug D at the right end, next to chip number 1. The catalogue photos show the board turned a quarter turn, plugs on the right; turning such a photo a quarter turn anticlockwise puts the plugs at the top. The solder side is the same grid mirrored left to right.",
+  "columns": {
+    "first": 1,
+    "last": 34,
+    "firstCentreMm": 12.9,
+    "pitchMm": 11.43,
+    "countFrom": "right"
+  },
+  "rows": [
+    {
+      "name": "A",
+      "fromMm": 0,
+      "toMm": 51.3
+    },
+    {
+      "name": "B",
+      "fromMm": 51.3,
+      "toMm": 80.5
+    },
+    {
+      "name": "C",
+      "fromMm": 80.5,
+      "toMm": 109.6
+    },
+    {
+      "name": "D",
+      "fromMm": 109.6,
+      "toMm": 138.8
+    },
+    {
+      "name": "E",
+      "fromMm": 138.8,
+      "toMm": 168.0
+    },
+    {
+      "name": "F",
+      "fromMm": 168.0,
+      "toMm": 197.1
+    },
+    {
+      "name": "G",
+      "fromMm": 197.1,
+      "toMm": 226.3
+    },
+    {
+      "name": "H",
+      "fromMm": 226.3,
+      "toMm": 280
+    }
+  ],
+  "rowsNote": "The letters are printed on the board at both ends of each band, A next to the plugs. The bands here are measured on one board (see measured); a sheet whose card differs gives its own rows in its pcb section, and those win.",
+  "measured": "Board size: the ND PCB catalogue (pcb.json, specifications.size) gives 405 x 280 mm for the ND-500 CPU cards. The grid is printed on the board: numbers 1 to 34 along the 405 mm side and letters A to H across. Measured 2026-12-30 on one photo, the component side of board 324306 (card 5106, Sequencer), print version E, and held against the chip layout page of its drawing (ND-324306, sheet 'Page 1 of 2', which carries a ruler). Numbers: the printed 1 and 34 are 33 steps apart and the steps come to 11.43 mm (0.45 inch) when the green board is taken as 405 mm long; on the layout page one number is 3 ruler units of the long side. The printed 1 is 12.9 mm from the board edge at the plug-D end, the printed 34 is 13.8 mm from the other end. Letters: A to H are 7 steps of 29.2 mm apart (on the layout page 11.5 ruler units of the short side), the printed A 36.7 mm from the outer face of the plugs; a band is taken as half a step to each side of its letter, band A from the plug face and band H to the far edge. Each figure is good to about 1.5 mm. Not settled: on that photo the span from the outer face of the plugs to the far edge of the green board is about 276 mm, and 286 mm with the card handles, against the catalogue's 280 mm; which span the 280 mm is has not been read anywhere.",
+  "boardsMeasured": [
+    "324306"
+  ],
+  "plugEdge": {
+    "edge": "the 405 mm side",
+    "order": "plugs A, B, C and D along that edge, D at the corner next to chip number 1 (chip layout page of drawing ND-324306)",
+    "chipRows": "the chip row letters start with A at the plug edge (printed on board 324306)",
+    "pinRows": "the layout page of drawing ND-324306 prints a, b, c at the end of plug A; which row is nearest the card edge has not been read",
+    "plugs324306": "board 324306 has four plugs with ELCO 8457 096 002 013 printed on the housing (read on the component-side photo, print version E)"
+  },
+  "confidence": "inferred",
+  "note": "ND writes a position code as number then letter (30B): the number is the column here, counted from the plug-D corner, the letter the row (band) counted from the plug edge. One board of one print version was measured; other ND-500 cards are taken to follow the same printed grid until one is found that does not."
+}

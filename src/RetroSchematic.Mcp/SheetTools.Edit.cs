@@ -232,13 +232,13 @@ namespace RetroSchematic.Mcp
         /// Sets which machine bus the card is for.
         /// </summary>
         /// <param name="bus">
-        /// nord-10, nd-100 or unknown.
+        /// nord-10, nd-100, nd-500 or unknown.
         /// </param>
         /// <returns>
         /// What was done.
         /// </returns>
-        [McpServerTool(Name = "set_bus"), Description("Set which machine bus the card is for: nord-10, nd-100 or unknown. It picks the bus-signal and connector catalogues. Like the window, allowed read-only (it changes no connection); undoable and saved with the sheet.")]
-        public string SetBus([Description("nord-10, nd-100 or unknown")] string bus)
+        [McpServerTool(Name = "set_bus"), Description("Set which machine bus the card is for: nord-10, nd-100, nd-500 (a card of the ND-500 CPU crate) or unknown. It picks the bus-signal and connector catalogues. Like the window, allowed read-only (it changes no connection); undoable and saved with the sheet.")]
+        public string SetBus([Description("nord-10, nd-100, nd-500 or unknown")] string bus)
         {
             SheetEditor e = Open();
             MachineBus b = ParseBus(bus);
@@ -327,8 +327,9 @@ namespace RetroSchematic.Mcp
         {
             "nord-10" => MachineBus.Nord10,
             "nd-100" => MachineBus.Nd100,
+            "nd-500" => MachineBus.Nd500,
             "unknown" => MachineBus.Unknown,
-            _ => throw new McpException("bus must be nord-10, nd-100 or unknown, not '" + text + "'."),
+            _ => throw new McpException("bus must be nord-10, nd-100, nd-500 or unknown, not '" + text + "'."),
         };
 
         private static GateKind ParseGateKind(string text) => text.Trim().ToLowerInvariant() switch

@@ -99,7 +99,7 @@ namespace RetroSchematic.Mcp
         /// <returns>
         /// One signal per line, each followed by its chip pins.
         /// </returns>
-        [McpServerTool(Name = "bus_use"), Description("Every backplane signal of every card (ND-100 plugs, NORD-10 edge fingers) as File > Bus use shows it: card, signal, backplane pins, the bus catalogue's name, D when a chip drives it and R when one reads it, then each chip pin on it down through the blocks (path, part, type, * when the pins come from another file of the 74 family, pin, pin name, what it does). The open sheet counts as it is in memory. Filter by signal (part of the name, any case), card (sheet number) and bus (nd-100 or nord-10).")]
+        [McpServerTool(Name = "bus_use"), Description("Every backplane signal of every card (ND-100 plugs, NORD-10 edge fingers, ND-500 plugs) as File > Bus use shows it: card, signal, backplane pins, the bus catalogue's name, D when a chip drives it and R when one reads it, then each chip pin on it down through the blocks (path, part, type, * when the pins come from another file of the 74 family, pin, pin name, what it does). The open sheet counts as it is in memory. Filter by signal (part of the name, any case), card (sheet number) and bus (nd-100 or nord-10).")]
         public string BusUseOf([Description("Part of a signal name, e.g. IOXE; empty for all")] string? signal = null,
             [Description("Card sheet number (2A50) or card number (1050); empty for all")] string? card = null,
             [Description("nd-100, nord-10, or empty for both")] string? bus = null)
@@ -245,7 +245,8 @@ namespace RetroSchematic.Mcp
             {
                 "nd-100" => MachineBus.Nd100,
                 "nord-10" => MachineBus.Nord10,
-                _ => throw new McpException("bus must be nd-100, nord-10 or empty, not '" + bus + "'."),
+                "nd-500" => MachineBus.Nd500,
+                _ => throw new McpException("bus must be nd-100, nord-10, nd-500 or empty, not '" + bus + "'."),
             };
             ChipCatalog? cat = CatalogOrNull();
             StringBuilder note = new();

@@ -25,6 +25,12 @@ namespace RetroSchematic.Cli
             "retroschematic check <sheet.rsc>                          check a netlist file\n" +
             "retroschematic stats <sheet.rsc>                          measure the drawing: wire length, pieces and crossings\n" +
             "retroschematic pack <sheet.rsc> <sheet.rsx>                save as one zipped file with every source page and photo inside\n" +
+            "retroschematic new-card <out.rsc> <id> <nord-10|nd-100|nd-500|unknown> <title> [--source <text>] [--note <text>] [--part <part number> <document>]\n" +
+            "    make a new, empty card file for that machine (id: the card number, such as 5106); refused when the file is there;\n" +
+            "    --source: where the drawing comes from (the document's name); --note: a note on the card\n" +
+            "retroschematic add-pages <sheet> <drawing.pdf> [first-last] [--note <text>]   add pages of a scanned drawing as original pages:\n" +
+            "    each PDF page (all, or first-last, 1 = first) is drawn to a PNG at 300 dpi into <sheet>-files/sources/ and listed\n" +
+            "    in the card with the PDF's name and page; the PDF is not stored; a page the card has already is left as it is\n" +
             "retroschematic import-board <sheet> <pcb.json> [number] [--links] [--skip-missing] fill the board info from the ND PCB catalogue (part or card number;\n" +
             "    default the sheet's own) and save the sheet; the photos are copied in;\n" +
             "    --links: the photos are written as web links in the card section instead (a card without our drawing);\n" +
@@ -96,6 +102,124 @@ namespace RetroSchematic.Cli
                 || !File.Exists(Path.Combine(folders.Old, "settings.json")))
                 return folders.Settings;
             return folders.Old;
+        }
+
+        // new-card <out.rsc> <id> <machine> <title> [--source text] [--note text]: step 3 of docs/IMPORT-WORKFLOW.md,
+        // "Make the card". The same empty card as File > New sheet in the window, with the machine's own name in it.
+        private static int NewCard(string[] args)
+        {
+            if (args.Length < 5)
+            {
+                Console.Error.Write(Help);
+                return 2;
+            }
+            string path = args[1];
+            if (File.Exists(path))
+            {
+                Console.Error.WriteLine($"{path} is there already; nothing was written.");
+                return 1;
+            }
+            MachineBus bus = MachineBus.Unknown;
+            if (args[3] != "unknown" && !SimBus.TryParseBus(args[3], out bus))
+            {
+                Console.Error.WriteLine($"The machine is nord-10, nd-100, nd-500 or unknown, not {args[3]}.");
+                return 2;
+            }
+            string? source = null, note = null, part = null, partFrom = null;
+            for (int a = 5; a < args.Length; a++)
+            {
+                if (args[a] == "--source" && a + 1 < args.Length)
+                    source = args[++a];
+                else if (args[a] == "--note" && a + 1 < args.Length)
+                    note = args[++a];
+                else if (args[a] == "--part" && a + 2 < args.Length)
+                {
+                    part = args[++a];
+                    partFrom = args[++a];
+                }
+                else
+                {
+                    Console.Error.Write(Help);
+                    return 2;
+                }
+            }
+            Netlist card = SheetEditor.NewSheet(args[2], args[4], bus);
+            if (bus != MachineBus.Unknown)
+                card.Sheet.Machine = SheetSession.BusText(bus);
+            // a card made here is for a scanned drawing, so the editor's own "drawn in the editor" texts do not fit
+            card.Sheet.Source = new SourceReference { Document = source ?? "not named yet" };
+            card.Sheet.Note = note;
+            if (part != null)
+            {
+                // a board the ND PCB catalogue lacks gets its number, part number and title by hand
+                // (docs/CARD-LIBRARY.md, step 2), each with the document they were read in
+                DescriptionSource read = new() { Kind = SourceKind.Drawing, Document = partFrom, Place = "title block", Confidence = Confidence.Read };
+                card.Board = new BoardSection
+                {
+                    Number = args[2],
+                    PartNumber = part,
+                    Title = args[4],
+                    FactSources = new Dictionary<string, DescriptionSource>(StringComparer.Ordinal)
+                    {
+                        ["number"] = read,
+                        ["partNumber"] = read,
+                        ["title"] = read,
+                    },
+                };
+                if (bus != MachineBus.Unknown)
+                {
+                    card.Board.NdSystem = SheetSession.BusText(bus);
+                    card.Board.FactSources["ndSystem"] = new DescriptionSource { Kind = SourceKind.Inferred, Note = "the machine the card file was made for", Confidence = Confidence.Inferred };
+                }
+            }
+            string? folder = Path.GetDirectoryName(Path.GetFullPath(path));
+            if (folder != null)
+                Directory.CreateDirectory(folder);
+            SheetEditor maker = new(card, null) { ReadOnly = false };
+            maker.Save(path);
+            Console.WriteLine($"Wrote {path}: card {args[2]}, {SheetSession.BusText(bus)}.");
+            return 0;
+        }
+
+        // add-pages <sheet> <drawing.pdf> [first-last] [--note text]: steps 1 and 2 of docs/IMPORT-WORKFLOW.md,
+        // "Pick the pages" and "Turn and render" (SheetEditor.AddPdfPages). The pages are stored as they lie in the PDF.
+        private static int AddPages(string[] args, Netlist netlist)
+        {
+            if (args.Length < 3)
+            {
+                Console.Error.Write(Help);
+                return 2;
+            }
+            int first = 0, last = 0;
+            string? note = null;
+            for (int a = 3; a < args.Length; a++)
+            {
+                if (args[a] == "--note" && a + 1 < args.Length)
+                {
+                    note = args[++a];
+                    continue;
+                }
+                int dash = args[a].IndexOf('-', StringComparison.Ordinal);
+                bool ok = dash < 0
+                    ? int.TryParse(args[a], System.Globalization.NumberStyles.None, System.Globalization.CultureInfo.InvariantCulture, out first)
+                    : int.TryParse(args[a].AsSpan(0, dash), System.Globalization.NumberStyles.None, System.Globalization.CultureInfo.InvariantCulture, out first)
+                        && int.TryParse(args[a].AsSpan(dash + 1), System.Globalization.NumberStyles.None, System.Globalization.CultureInfo.InvariantCulture, out last);
+                if (dash < 0)
+                    last = first;
+                if (!ok || first < 1 || last < first)
+                {
+                    Console.Error.WriteLine($"The pages are one number or first-last (1 = first), not {args[a]}.");
+                    return 2;
+                }
+            }
+            SheetEditor adder = new(netlist, null) { Files = SheetAttachments.Load(args[1]), ReadOnly = false };
+            Console.Write(adder.AddPdfPages(args[2], args[1], first, last, note));
+            if (adder.Modified)
+            {
+                adder.Save(args[1]);
+                Console.WriteLine($"Wrote {args[1]}");
+            }
+            return 0;
         }
 
         // card-index <sheets> <out.txt>: every card under the folder as one line of text (CardIndex in the Model).
@@ -188,6 +312,10 @@ namespace RetroSchematic.Cli
             // reading files are not a sheet: handled before a sheet is read
             if (args[0] == "readings")
                 return Readings(args);
+
+            // a new card has no file to read yet
+            if (args[0] == "new-card")
+                return NewCard(args);
 
             // the card index is made from the whole library folder, not one sheet
             if (args[0] == "card-index")
@@ -292,6 +420,8 @@ namespace RetroSchematic.Cli
                             return 0;
                         }
 
+                    case "add-pages":
+                        return AddPages(args, netlist);
                     case "import-board":
                         {
                             if (args.Length < 3)
@@ -776,7 +906,7 @@ namespace RetroSchematic.Cli
             if (catalog != null)
                 ids.UnionWith(catalog.Types());
             CodeRange range = BoardTemplate.CodeRangeOf(cat, netlist)
-                ?? PageAnalyser.RangeOf(netlist.Sheet.Bus == MachineBus.Nd100 ? BoardGrid.Nd100 : BoardGrid.Nord10);
+                ?? PageAnalyser.RangeOf(PageAnalyser.GridOf(netlist.Sheet.Bus));
             SheetEditor e = new(netlist, catalog) { Files = SheetAttachments.Load(path), ReadOnly = false };
             int sources = netlist.Sources?.Count ?? 0;
             int added = 0;

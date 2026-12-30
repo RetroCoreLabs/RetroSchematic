@@ -201,6 +201,31 @@ namespace RetroSchematic.Model
         }
 
         /// <summary>
+        /// The board type id a sheet names itself: its pcb section's template, else the standard
+        /// card of its board's ND machine. The bus is not asked (<see cref="IdFor"/> does that).
+        /// </summary>
+        /// <param name="n">
+        /// The sheet.
+        /// </param>
+        /// <returns>
+        /// The id, such as "nd500-card", or null when the sheet names no board type and its board
+        /// facts name no machine with a standard card.
+        /// </returns>
+        public static string? IdForBoard(Netlist n)
+        {
+            ArgumentNullException.ThrowIfNull(n);
+            if (n.Pcb?.Template != null)
+                return n.Pcb.Template;
+            return n.Board?.NdSystem switch
+            {
+                "NORD-10" => "nord10-card",
+                "ND-100" => "nd100-card",
+                "ND-500" => "nd500-card",
+                _ => null,
+            };
+        }
+
+        /// <summary>
         /// The board type id a sheet uses: its pcb section's template, else the one for its
         /// board's ND machine, else the one for its bus.
         /// </summary>
@@ -213,13 +238,16 @@ namespace RetroSchematic.Model
         public static string? IdFor(Netlist n)
         {
             ArgumentNullException.ThrowIfNull(n);
-            if (n.Pcb?.Template != null)
-                return n.Pcb.Template;
-            if (n.Board?.NdSystem == "NORD-10")
-                return "nord10-card";
-            if (n.Board?.NdSystem == "ND-100")
-                return "nd100-card";
-            return n.Sheet.Bus == MachineBus.Nd100 ? "nd100-card" : n.Sheet.Bus == MachineBus.Nord10 ? "nord10-card" : null;
+            string? id = IdForBoard(n);
+            if (id != null)
+                return id;
+            return n.Sheet.Bus switch
+            {
+                MachineBus.Nd100 => "nd100-card",
+                MachineBus.Nord10 => "nord10-card",
+                MachineBus.Nd500 => "nd500-card",
+                _ => null,
+            };
         }
 
         /// <summary>

@@ -129,8 +129,26 @@ public sealed class PageAnalyser : IDisposable
     private const double PartsListScale = 1.6;
 
     /// <summary>
+    /// The board grid for a card's machine bus: ND-100 and ND-500 have their own, every other
+    /// bus (NORD-10 and not known) reads as a NORD-10 card, as it always has.
+    /// </summary>
+    /// <param name="bus">
+    /// The card's bus, or null when the card does not say.
+    /// </param>
+    /// <returns>
+    /// The board grid.
+    /// </returns>
+    public static BoardGrid GridOf(MachineBus? bus)
+        => bus switch
+        {
+            MachineBus.Nd100 => BoardGrid.Nd100,
+            MachineBus.Nd500 => BoardGrid.Nd500,
+            _ => BoardGrid.Nord10,
+        };
+
+    /// <summary>
     /// The position-code range the analyser has always used for a board grid, when no board type
-    /// file is at hand: NORD-10 1-19 A-E, ND-100 1-29 A-H and J.
+    /// file is at hand: NORD-10 1-19 A-E, ND-100 1-29 A-H and J, ND-500 1-34 A-H.
     /// </summary>
     /// <param name="board">
     /// The board grid.
@@ -139,7 +157,12 @@ public sealed class PageAnalyser : IDisposable
     /// The range.
     /// </returns>
     public static CodeRange RangeOf(BoardGrid board)
-        => board == BoardGrid.Nd100 ? new CodeRange(1, 29, "ABCDEFGHJ") : new CodeRange(1, 19, "ABCDE");
+        => board switch
+        {
+            BoardGrid.Nd100 => new CodeRange(1, 29, "ABCDEFGHJ"),
+            BoardGrid.Nd500 => new CodeRange(1, 34, "ABCDEFGH"),
+            _ => new CodeRange(1, 19, "ABCDE"),
+        };
 
     /// <summary>
     /// Analyses one page, reading position codes only in <paramref name="range"/> (the board

@@ -183,6 +183,79 @@ namespace RetroSchematic.Tests
         }
 
         /// <summary>
+        /// The pages of a scanned drawing go into a card as original pages: each drawn to a PNG at
+        /// 300 dpi beside the .rsc, listed with the PDF's name and page; the PDF is not stored.
+        /// </summary>
+        [Test]
+        public void AddPdfPages_DrawsEachPageBesideTheCard_AndSaysWhereItCameFrom()
+        {
+            string dir = Path.GetDirectoryName(Scratch("pages/x"))!;
+            if (Directory.Exists(dir))
+                Directory.Delete(dir, recursive: true);
+            Directory.CreateDirectory(dir);
+            string pdf = Path.Combine(dir, "ND-324306-E1-EN.pdf");
+            File.WriteAllBytes(pdf, TinyPdf(3));
+            string card = Path.Combine(dir, "5106-sequencer.rsc");
+            SheetEditor e = new(SheetEditor.NewSheet("5106", "SEQUENCER", MachineBus.Nd500), null) { ReadOnly = false };
+            e.Save(card);
+            e = new(NetlistReader.ReadFile(card), null) { Files = SheetAttachments.Load(card), ReadOnly = false };
+
+            string said = e.AddPdfPages(pdf, card, 2, 3, "Scan by a test");
+            Assert.That(said, Does.Contain("Source page 1: 5106-sequencer-files/sources/ND-324306-E1-EN-p-02.png").And.Contain("Source page 2:"));
+            e.Save(card);
+            Netlist n = NetlistReader.ReadFile(card);
+            Assert.That(n.Sources!, Has.Count.EqualTo(2));
+            SourcePage two = n.Sources![0];
+            Assert.That(two.File, Is.EqualTo("5106-sequencer-files/sources/ND-324306-E1-EN-p-02.png"));
+            Assert.That(two.Title, Is.EqualTo("ND-324306-E1-EN, PDF page 2 of 3"));
+            Assert.That(two.Note, Is.EqualTo("Scan by a test"));
+            Assert.That((two.Original!.File, two.Original.PdfPage, two.Original.Dpi), Is.EqualTo(("ND-324306-E1-EN.pdf", (int?)2, (int?)300)));
+            Assert.That(two.PdfPage, Is.Null, "the picture is the source, not the PDF");
+            byte[] png = File.ReadAllBytes(Path.Combine(dir, "5106-sequencer-files", "sources", "ND-324306-E1-EN-p-02.png"));
+            // a 2 x 1 inch page at 300 dpi is 600 x 300 pixels (PNG header: width, height at 16)
+            Assert.That((BigEndian(png, 16), BigEndian(png, 20)), Is.EqualTo((600, 300)));
+            // an empty page has no colour, so it is kept as one grey value per point (PNG header: bit depth 8, colour type 0)
+            Assert.That((png[24], png[25]), Is.EqualTo(((byte)8, (byte)0)));
+            Assert.That(File.Exists(Path.Combine(dir, "5106-sequencer-files", "sources", "ND-324306-E1-EN-p-01.png")), Is.False, "page 1 was not asked for");
+
+            // given again with every page: the two the card has are left, page 1 is added
+            e = new(NetlistReader.ReadFile(card), null) { Files = SheetAttachments.Load(card), ReadOnly = false };
+            said = e.AddPdfPages(pdf, card, 0, 0, null);
+            Assert.That(said, Does.Contain("Page 2 of ND-324306-E1-EN.pdf is in the card already").And.Contain("Page 3 of").And.Contain("Source page 3: 5106-sequencer-files/sources/ND-324306-E1-EN-p-01.png"));
+            Assert.That(e.Root.Sources!, Has.Count.EqualTo(3));
+            Directory.Delete(dir, recursive: true);
+        }
+
+        /// <summary>
+        /// A page range the PDF does not have, a file that is no PDF, and a different picture
+        /// already at a page's place are refused, and the card is not changed.
+        /// </summary>
+        [Test]
+        public void AddPdfPages_RefusesWhatItCannotDo_AndChangesNothing()
+        {
+            string dir = Path.GetDirectoryName(Scratch("pages-bad/x"))!;
+            if (Directory.Exists(dir))
+                Directory.Delete(dir, recursive: true);
+            Directory.CreateDirectory(Path.Combine(dir, "c-files", "sources"));
+            string pdf = Path.Combine(dir, "d.pdf");
+            File.WriteAllBytes(pdf, TinyPdf(2));
+            string junk = Path.Combine(dir, "junk.pdf");
+            File.WriteAllBytes(junk, new byte[] { 1, 2, 3 });
+            string card = Path.Combine(dir, "c.rsc");
+            SheetEditor e = new(SheetEditor.NewSheet("c", "c", MachineBus.Nd500), null) { ReadOnly = false };
+            e.Save(card);
+            Assert.That(() => e.AddPdfPages(pdf, card, 2, 5, null), Throws.TypeOf<SheetEditException>().With.Message.Contains("has 2 pages"));
+            Assert.That(() => e.AddPdfPages(junk, card, 0, 0, null), Throws.TypeOf<SheetEditException>());
+            Assert.That(() => e.AddPdfPages(Path.Combine(dir, "none.pdf"), card, 0, 0, null), Throws.TypeOf<SheetEditException>().With.Message.Contains("There is no file"));
+            // another picture already lies where page 2 would go: nothing is written, page 1 neither
+            File.WriteAllBytes(Path.Combine(dir, "c-files", "sources", "d-p-02.png"), new byte[] { 9 });
+            Assert.That(() => e.AddPdfPages(pdf, card, 0, 0, null), Throws.TypeOf<SheetEditException>().With.Message.Contains("A different file is already at"));
+            Assert.That(File.Exists(Path.Combine(dir, "c-files", "sources", "d-p-01.png")), Is.False);
+            Assert.That(e.Root.Sources, Is.Null);
+            Directory.Delete(dir, recursive: true);
+        }
+
+        /// <summary>
         /// Bytes that are not a PDF, or a page that is not there, give the IOException that the
         /// callers (the board window, packing a .rsx) handle, not the PDF library's own error.
         /// </summary>
@@ -250,7 +323,7 @@ namespace RetroSchematic.Tests
         private static int BigEndian(byte[] b, int at) => (b[at] << 24) | (b[at + 1] << 16) | (b[at + 2] << 8) | b[at + 3];
 
         // a small valid PDF with the given number of empty 2 x 1 inch pages (144 x 72 points)
-        private static byte[] TinyPdf(int pages)
+        internal static byte[] TinyPdf(int pages)
         {
             StringBuilder sb = new();
             System.Collections.Generic.List<int> offsets = new();

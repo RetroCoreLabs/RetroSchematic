@@ -57,7 +57,7 @@ namespace RetroSchematic.Mcp
         /// The title.
         /// </param>
         /// <param name="bus">
-        /// nord-10, nd-100 or unknown.
+        /// nord-10, nd-100, nd-500 or unknown.
         /// </param>
         /// <returns>
         /// What was done.
@@ -66,7 +66,7 @@ namespace RetroSchematic.Mcp
         public string NewSheet(
             [Description("Sheet number, e.g. 2A51")] string id,
             [Description("Sheet title")] string title,
-            [Description("Which machine bus the card is for: nord-10, nd-100 or unknown. It picks the bus-signal and connector catalogues; unknown gives a warning.")] string bus = "unknown")
+            [Description("Which machine bus the card is for: nord-10, nd-100, nd-500 or unknown. It picks the bus-signal and connector catalogues; unknown gives a warning.")] string bus = "unknown")
         {
             MachineBus b = ParseBus(bus);
             if (Window != null)

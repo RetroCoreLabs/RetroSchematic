@@ -170,7 +170,8 @@ namespace RetroSchematic.Model
         /// <summary>
         /// True when a catalogue file's <c>machine</c> text is the given bus. NORD-10 and NORD-100
         /// are told apart exactly: "NORD-100" starts with "NORD-10", so a plain prefix test would
-        /// mix them. ND-110 and ND-120 files count as ND-100: one family, one bus.
+        /// mix them. ND-110 and ND-120 files count as ND-100: one family, one bus. ND-500 files
+        /// are for the ND-500 CPU crate.
         /// </summary>
         /// <param name="machine">
         /// The file's machine text, such as "NORD-10" or "NORD-100 (ND-100)".
@@ -195,6 +196,9 @@ namespace RetroSchematic.Model
                     // 2026-11-29); their files keep their own name in the title
                     return m.StartsWith("NORD-100", StringComparison.OrdinalIgnoreCase) || m.StartsWith("ND-100", StringComparison.OrdinalIgnoreCase)
                         || m.StartsWith("ND-110", StringComparison.OrdinalIgnoreCase) || m.StartsWith("ND-120", StringComparison.OrdinalIgnoreCase);
+                case MachineBus.Nd500:
+                    // the ND-500 CPU crate; "ND-100" and "ND-500" share no prefix, so a plain test is exact
+                    return m.StartsWith("ND-500", StringComparison.OrdinalIgnoreCase);
                 default:
                     return false;
             }

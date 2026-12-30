@@ -67,7 +67,11 @@ namespace RetroSchematic.Tests
         // as the same box as another type (models/types-B-alike.txt: 8123 and 74157) is never
         // taken from the network. The symbol finder det-L3.onnx is round R001 from the same day;
         // its file is in the stored key by its own hash (StoredAnalysis.ModelFiles)
-        private const string AnalyserSourceHash = "aabaa8a49cc5f493a98495a9f724f8cf1f0c567baff0dbac255940e4e6a7e9b5";
+        // 2026-12-30 (version stays 10): the ND-500 board grid was added (BoardGrid.Nd500, numbers
+        // 1-34 and letters A-H, and PageAnalyser.GridOf, which picks the grid from the card's bus).
+        // A NORD-10 or ND-100 page is read exactly as before, and no ND-500 page had a stored
+        // reading, so nothing stored can differ from a new run
+        private const string AnalyserSourceHash = "63cad270463f056805eb9360d01599b63b2b1e2e2cb929d3c42392bcd1a9d9e4";
 
         private static readonly string[] AnalyserSources = { "PageAnalyser.cs", "Networks.cs", "ImageOps.cs", "GreyImage.cs", "PageFind.cs", "PartsListTypes.cs", "TypeNet.cs" };
 

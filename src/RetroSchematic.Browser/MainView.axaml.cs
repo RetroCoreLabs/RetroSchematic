@@ -574,11 +574,12 @@ namespace RetroSchematic.Browser
             PageTabs.Closed += OnPageTabClosed;
             ToolTip.SetTip(_busUse, "Bus use, all cards: every backplane signal each card uses and the chip pins it reaches. Fetches every card first");
             _busUse.Click += OnBusUse;
-            ToolTip.SetTip(_new, "Start a new, empty sheet: for any machine, or a card for the NORD-10 or the ND-100 bus");
+            ToolTip.SetTip(_new, "Start a new, empty sheet: for any machine, or a card for the NORD-10, the ND-100 or the ND-500");
             MenuFlyout newMenu = new();
             newMenu.Items.Add(ExportItem("New sheet", OnNewSheet));
             newMenu.Items.Add(ExportItem("New NORD-10 card", OnNewNord10));
             newMenu.Items.Add(ExportItem("New ND-100 card", OnNewNd100));
+            newMenu.Items.Add(ExportItem("New ND-500 card", OnNewNd500));
             _new.Flyout = newMenu;
             ToolTip.SetTip(_zoomIn, "Zoom in on the middle of the drawing or picture");
             ToolTip.SetTip(_zoomOut, "Zoom out from the middle of the drawing or picture");
@@ -2499,6 +2500,8 @@ namespace RetroSchematic.Browser
         private void OnNewNord10(object? sender, RoutedEventArgs e) => Track(NewSheetAsync(MachineBus.Nord10));
 
         private void OnNewNd100(object? sender, RoutedEventArgs e) => Track(NewSheetAsync(MachineBus.Nd100));
+
+        private void OnNewNd500(object? sender, RoutedEventArgs e) => Track(NewSheetAsync(MachineBus.Nd500));
 
         /// <summary>
         /// Starts a new, empty sheet and switches edit mode on, as the desktop program's File >

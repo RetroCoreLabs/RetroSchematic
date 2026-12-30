@@ -62,7 +62,7 @@ the scan while the other is smudged.
 
 | Field | What it is |
 |---|---|
-| `sheet` | the drawing: id (`2A50`), title, machine (free text), `bus` (`nord-10`, `nd-100` or `unknown`: which machine bus the card is for; it picks the bus-signal and connector catalogues, a NORD-10 sheet never uses the ND-100 ones and the other way round; missing reads as `unknown`, shown as a warning), `company` (from the title block), drawing dates (`drawn`, `updated`), and `source` (`document`: the document file in `docs/sources/`; `pdfPage`; `image`: the page drawn out as a picture, a path relative to `src/`) |
+| `sheet` | the drawing: id (`2A50`), title, machine (free text), `bus` (`nord-10`, `nd-100`, `nd-500` or `unknown`: which machine bus the card is for; it picks the bus-signal and connector catalogues, a NORD-10 sheet never uses the ND-100 ones and the other way round; `nd-500` is a card of the ND-500 CPU crate, whose backplane has no signal catalogue yet; missing reads as `unknown`, shown as a warning), `company` (from the title block), drawing dates (`drawn`, `updated`), and `source` (`document`: the document file in `docs/sources/`; `pdfPage`; `image`: the page drawn out as a picture, a path relative to `src/`) |
 | `parts[]` | one chip: `ref` = its position on the board as printed on the drawing (`13D`, `7-8C-D`), `type` (`7442`), `function`, `confidence`, `note`, optional `position`, optional `turned` (true: drawn turned round, mirrored left to right, by hand; false: never turned; missing: the layout decides - it turns a chip whose line pins face away from their connector box; the hand choice wins; chips only, 2026-11-29) |
 | `gates[]` | one gate inside a part: `id` (`11D/1`), `part`, `kind` (`nand`, `nor`, `not`, `and`, `or`, `buffer`, `and-or-invert`, `other`; `and-or-invert` is the 7450/7451 gate: the inputs are taken in pairs in the order listed, each pair is ANDed and the output is the NOR of the pairs), `inputs` and `output` as pin numbers, optional `position`, optional `place` |
 | `nets[]` | one signal: `name` as on the drawing without subscript, `active` (`high` = subscript 1, `low` = subscript 0, `none`), `pins[]`, `note` |
@@ -452,7 +452,7 @@ outside the repository), wherever a field means the same, so an import is a stra
 | `number` | the card number ND gave the board, such as `1050` |
 | `partNumber` | the part number printed on the board, such as `322049` |
 | `title` | the board's name, such as `Synchronous Modem Buffer` |
-| `ndSystem` | `NORD-10` or `ND-100`: the machine the card plugs into (the catalogue writes `10` and `100`; an import turns them into these names and leaves other machines empty) |
+| `ndSystem` | `NORD-10`, `ND-100` or `ND-500`: the machine the card plugs into (the catalogue writes `10`, `100` and `500`; an import turns them into these names and leaves other machines empty) |
 | `group` | the catalogue's group code, such as `1C` (what the codes mean is not written there) |
 | `description` | what the board is, in words |
 | `printVersion`, `ecoVersion` | the print (PCB) version (`I`) and the engineering change version (`3`) |
